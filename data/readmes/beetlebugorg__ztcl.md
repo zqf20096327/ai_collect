@@ -34,7 +34,7 @@ It's a fresh Tcl interpreter written in Zig, with a JIT for the hot paths. Nothi
 - **Safe by default.** A script has no file, socket, or process access until your program turns on a capability. The compute limit and the memory cap are exact. [Security model](https://beetlebug.org/ztcl/security/).
 - **Small.** One static binary. Its one dependency outside the Zig standard library is libghostty-vt, which the build compiles from source into the binary for `ztcl::vt`.
 - **Portable.** Linux, macOS, Windows, WebAssembly in the browser, and Node.js.
-- **One binary for your program.** `ztcl build` puts the runtime and your scripts in one static binary for Linux, macOS, or Windows.
+- **One binary for your program.** `ztcl build` puts the runtime and your scripts in one static binary for each target. One machine can cross-compile the binaries for Linux, macOS, and Windows, on x86-64 and arm64.
 - **Made for code from an agent.** The [Learn course](https://beetlebug.org/ztcl/learn/01-read-a-command/) teaches Tcl to review agent code, and the [command reference](https://beetlebug.org/ztcl/reference/) and its `api.json` give an agent each synopsis, error, and capability.
 
 Coming, each in an open issue: the isolation levels `wasm` and `vm-confidential` for threads ([#209](https://github.com/beetlebugorg/ztcl/issues/209)), the rest of the WASI host ([#202](https://github.com/beetlebugorg/ztcl/issues/202)), and https with the HTTP/2 server ([#27](https://github.com/beetlebugorg/ztcl/issues/27)).
@@ -88,11 +88,11 @@ ztcl is experimental, and its APIs can change in any release. It passes 40,230 o
 
 ## Contributing
 
-A contribution starts in a [Discussion](https://github.com/beetlebugorg/ztcl/discussions): a bug with the smallest script that shows it, or an idea with the use that you have for it. A maintainer makes an issue from the Discussion, and an AI agent of the project does the work of the issue. Do not open an issue or a pull request yourself. [CONTRIBUTING.md](https://beetlebug.org/ztcl/contributing/) has the steps, and [DISCUSSIONS.md](https://github.com/beetlebugorg/ztcl/blob/main/DISCUSSIONS.md) has what a discussion of a bug, an idea, or a question must give.
+A contribution starts with an [issue](https://github.com/beetlebugorg/ztcl/issues/new/choose) of a form: a bug with the smallest script that shows it, or an idea with the use that you have for it. An AI agent of the project does the work of an issue that the owner approves. Do not open a pull request yourself. [CONTRIBUTING.md](https://beetlebug.org/ztcl/contributing/) has the steps, and [ISSUES.md](https://github.com/beetlebugorg/ztcl/blob/main/ISSUES.md) has what an issue of a bug, an idea, or a question must give.
 
 ## Contact
 
-Write to [opensource@beetlebug.org](mailto:opensource@beetlebug.org) about ztcl. Start a [Discussion](https://github.com/beetlebugorg/ztcl/discussions) for a bug or a request, and report a security problem as [SECURITY.md](https://beetlebug.org/ztcl/security/) says.
+Write to [opensource@beetlebug.org](mailto:opensource@beetlebug.org) about ztcl. Open an [issue](https://github.com/beetlebugorg/ztcl/issues/new/choose) for a bug, a request, or a question, and report a security problem as [SECURITY.md](https://beetlebug.org/ztcl/security/) says.
 
 ## License
 

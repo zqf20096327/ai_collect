@@ -69,7 +69,7 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-tools.svg"><img src="assets/tags/stat-tools.svg" alt="54 MCP tools" height="38" /></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-hooks.svg"><img src="assets/tags/stat-hooks.svg" alt="12 auto hooks" height="38" /></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-deps.svg"><img src="assets/tags/stat-deps.svg" alt="0 external DBs" height="38" /></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-tests.svg"><img src="assets/tags/stat-tests.svg" alt="5,700+ tests passing" height="38" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-tests.svg"><img src="assets/tags/stat-tests.svg" alt="5,900+ tests passing" height="38" /></picture>
 </p>
 
 <p align="center">
@@ -84,6 +84,7 @@
   <a href="#benchmarks">Benchmarks</a> &bull;
   <a href="#vs-competitors">vs Competitors</a> &bull;
   <a href="#works-with-every-agent">Agents</a> &bull;
+  <a href="#programmatic-access">Languages</a> &bull;
   <a href="#architecture">Architecture</a> &bull;
   <a href="#how-it-works">How It Works</a> &bull;
   <a href="#mcp-server">MCP</a> &bull;
@@ -95,6 +96,8 @@
 ---
 
 AgentMemory captures coding sessions, makes decisions and fixes searchable, and lets your agents recall them later. Keep one memory store across tools, inspect what was saved, and choose how much context reaches the model.
+
+[Build memory workers in Python, Go or Rust](examples/workers/). A Python agent can save a decision, a Go service can find it after a restart, and a Rust tool can open the full note. Any language with an HTTP client can use the [REST API](#api).
 
 - **Capture:** native hooks and plugins record supported session events, with secret scrubbing and offline replay.
 - **Recall:** keyword search works without an API key; local or remote embeddings add semantic search.
@@ -327,7 +330,9 @@ agentmemory works with any agent that supports hooks, MCP, or REST API. All agen
 
 <h2 id="architecture">Architecture</h2>
 
-One local server sits between your agents and your memory. Each lane runs locally by default; the dashed line marks what you opt into.
+One local server sits between your agents and your memory. Each lane runs locally by default. The dashed line marks the optional providers.
+
+The [iii engine](https://github.com/iii-hq/iii) is written in Rust and routes calls between workers by namespace and function name. AgentMemory ships its memory functions in a TypeScript worker that runs on Node.js. A worker in another language can register its own functions and call `mem::remember` or `mem::smart-search` through its own iii SDK. [See the handoff across three languages](examples/workers/).
 
 <p align="center">
   <img src="assets/diagrams/architecture.svg" alt="agentmemory architecture: coding agents reach one local server through hooks, MCP and REST. Capture, recall and store each run locally by default, and each optional provider is turned on by its own environment variable." width="100%" />
@@ -374,6 +379,7 @@ Latest release notes: [CHANGELOG.md](CHANGELOG.md).
 - **Secret stays off plain HTTP:** the CLI, MCP, hooks, plugin bridge, fs-watcher and OpenCode plugin refuse to send `AGENTMEMORY_SECRET` over `http://` to a host that is not loopback.
 - **Much smaller graph index:** older indexes upgrade to a compact layout at startup, about 2.6 KB per graph record instead of 19.1 KB.
 - **`stop` only stops agentmemory:** processes such as Docker Desktop's backend are never signalled, even with `--force`.
+- **State-store persistence checks:** for a managed engine, `status` prints `State store: <path>` (or `redis`, or `unverified (...)` if the Compose file cannot be read) when the check passes, and logs an error and exits 1 if the engine is not configured for persistent storage or has not created its store file; `doctor` reports `state-store-not-persistent`.
 - **Reflect no longer stalls the worker,** and replay keeps lessons as whole sentences.
 - **OpenRouter reasoning models:** a cut-off or blank answer is retried once, and `OPENROUTER_REASONING_EFFORT` sets the effort.
 - **Benchmarks:** LongMemEval-S, LoCoMo and BEAM run end to end with their official judges.
@@ -724,9 +730,15 @@ The agentmemory entry is the **same MCP server block** across every host that us
 
 ### Programmatic access
 
-Use the [REST API](#api) from any language or the [MCP tools](#mcp-server) from an agent. REST requests use JSON and bearer authentication; see the [save and search example](#validate-a-fresh-install-and-restart-persistence).
+| What you want to do | Where to start |
+| --- | --- |
+| Save and search from any language | [Authenticated REST with JSON](#validate-a-fresh-install-and-restart-persistence) |
+| Give an agent memory tools | [MCP server](#mcp-server) |
+| Grant a cloud agent or scheduled bot private or team access | [Scoped workspace credentials](docs/workspaces.md) |
+| Call the local memory functions directly | [Python client examples](examples/python/) |
+| Register your own memory functions | [Python, Go and Rust workers](examples/workers/) |
 
-For direct runtime integration, see the [Python examples](examples/python/).
+Keep the iii engine socket private to trusted workers. Project and agent filters narrow search results. Use workspace credentials to enforce access permissions.
 
 ### From source
 
@@ -1313,7 +1325,7 @@ The complete reference is [`.env.example`](.env.example), including provider cre
 
 <h2 id="api"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/section-api.svg"><img src="assets/tags/section-api.svg" alt="API" height="32" /></picture></h2>
 
-148 endpoints on port `3111`. The REST API binds to `127.0.0.1` by default. Protected endpoints require `Authorization: Bearer <secret>`, and mesh sync endpoints require an explicitly set `AGENTMEMORY_SECRET` on both peers.
+149 endpoints on port `3111`. The REST API binds to `127.0.0.1` by default. Protected endpoints require `Authorization: Bearer <secret>`, and mesh sync endpoints require an explicitly set `AGENTMEMORY_SECRET` on both peers.
 
 **Authentication is on by default.** When `AGENTMEMORY_SECRET` is not set (in the shell or in `~/.agentmemory/.env`), the CLI generates a random secret on first start and stores it at `~/.agentmemory/secret`, mirrored to the selected data directory as `secret`, with mode `0600` (the platform-specific default data directory is described above). Bundled clients read the canonical secret first when they talk to a local server: the CLI, the viewer, the hooks under `plugin/scripts`, the MCP server and the `@agentmemory/mcp` shim, the configs written by `agentmemory connect`, and the bundled OpenCode, Pi, OpenClaw, Hermes and filesystem-watcher integrations. The stored secret is only sent to loopback URLs (`localhost`, `127.0.0.0/8`, `::1`). An explicit `AGENTMEMORY_SECRET` always wins, and remote clients need the secret set in their environment. Repository-based Docker self-host deployments and the `deploy/` entrypoints generate and export their own secret. To call the API by hand:
 
@@ -1376,17 +1388,4 @@ When the server is down, does not answer in time or returns a 5xx, the hook appe
 
 **Resetting the graph.** Call `POST /agentmemory/graph/reset` to start a new graph generation. The previous graph becomes inaccessible to graph queries, node lookups, statistics, and MCP reads; new imports and extraction populate the new generation. Existing observations and memories remain available. Old graph storage is retained.
 
-**Upgrading from v0.9.30:** if you already reset the graph before upgrading, run `POST /agentmemory/graph/reset` again after the upgrade. Earlier reset timestamps are not used to infer a completed generation reset.
-
-**Compacting graph provenance.** Legacy provenance compaction is deferred at startup because it reads complete legacy scopes. `/agentmemory/status` reports `deferred`, or `off` with `AGENTMEMORY_GRAPH_COMPACT_ON_BOOT=false`. Run the manual compaction below during maintenance. Retrieval index migration is separate: use `agentmemory graph-index migrate --allow-legacy-scan` as described in the [maintenance guide](docs/reliability/graph-index-migration.md).
-
-To run it by hand, call `POST /agentmemory/graph/compact`. It walks the name and edge-key indexes instead of listing every node and edge, and is safe to re-run. When it trims ids it writes a `graph_compact` audit entry.
-
-```bash
-curl -X POST http://localhost:3111/agentmemory/graph/compact -H "Authorization: Bearer <secret>" -H "Content-Type: application/json" -d '{}'
-```
-
-On a large store, or when the call returns 504, run it in slices. Send `scope` (`nodes`, `edges` or `history`), `offset` and `limit`, then call again with the returned `nextOffset` until it is `null`. Do this for `nodes`, `edges` and `history`, and finish with one `{"scope":"snapshot"}` call, because a sliced run does not touch the cached snapshot.
-
-```bash
-curl -X POST http://localhost:3111/agentmemory/graph/compact -H "Authorization: Bearer <secret>" -H "Content-Type: application/json" -d '{"scope":"nodes","offset
+**Upgrading from v0.9.30:** if you already reset the graph before upgrading, run `POST /agentmemory/grap

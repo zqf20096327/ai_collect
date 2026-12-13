@@ -17,16 +17,16 @@
 
 ---
 
-**dota2.ai** is an AI-native Dota 2 replay coach (`v160`). Instead of guessing from end-of-game KDA, it downloads and parses your real Valve / Perfect World **`.dem` replay**, queries **23 lookup tools** paired with patch-accurate Dota 2 ability and item mechanics, and **fact-checks every timestamp, number, and reference in code** before showing you **what went wrong in THIS game and exactly how to play and build to win** — across **English, 简体中文, Русский, and Español**.
+**dota2.ai** is an AI-native Dota 2 replay coach (`v161`). Instead of guessing from end-of-game KDA, it downloads and parses your real Valve / Perfect World **`.dem` replay**, queries **23 lookup tools** paired with patch-accurate Dota 2 ability and item mechanics, and **fact-checks every timestamp, number, and reference in code** before showing you **what went wrong in THIS game and exactly how to play and build to win** — across **English, 简体中文, Русский, and Español**.
 
 ---
 
 ## What dota2.ai Shows You
 
-Built for how Dota 2 players actually review a loss or close win — high-contrast **Obsidian Forge** war-room design with **127 hero OKLCH backlights** and real Valve hero, item, and ability icons everywhere:
+Built for how Dota 2 players actually review a loss or close win — high-contrast **Obsidian Forge** war-room design with **128 hero OKLCH backlights** and real Valve hero, item, and ability icons everywhere:
 
 - **Focused Homepage, Community Discussions & Live Usage Monitor**: Lightweight landing page (`/`) with an interactive 0-network 2D tactical demo and 1-click **MCP / CLI / DeepSeek Harness** quick-connect cards, dedicated `/patch`, `/developers`, `/community` (anonymous login-free forum with match ID / hero links, replies & upvotes), and `/stats` (public zero-PII monitoring dashboard tracking visits, uses, unique users, and DAU across Web, BYOK, DSH, Remote/Local MCP, CLI, and HTTP API) routes, a **0-second live Copilot rail** (ask about any death, fight, or item before Deep Review even finishes; **Mobile Bottom Half-Sheet Copilot** on phones), and a **10-hero 1-click roster switcher** across every match.
-- **Hero Verdict, Progressive-Disclosure Playbook & Scannable War Room**: Adaptive-scale match verdict with clickable clock jumps, 3D hero cutout, K/D/A, LH/DN, Net Worth, GPM/XPM, Hero Damage, and your 6 final item icons with completion timings; flexible **v160** review flow with a full-width 2-column **Actionable Playbook** (`when` cue / `do` step + Valve item icons up front, collapsible `Why this works` rationale on demand), compact highlights & 3-column horizontal `tempo_check` scorecards with collapsible secondary replay evidence, a full-width collapsible causal `story` timeline drawer (expanded automatically when `tempo_check` is omitted), and an in-place **2-column 10-hero 2D Tactical Stage** with click-to-interrogate.
+- **Hero Verdict, Progressive-Disclosure Playbook & Scannable War Room**: Adaptive-scale match verdict with clickable clock jumps, 3D hero cutout, K/D/A, LH/DN, Net Worth, GPM/XPM, Hero Damage, and your 6 final item icons with completion timings; flexible **v161** review flow with a full-width 2-column **Actionable Playbook** (`when` cue / `do` step + Valve item icons up front, collapsible `Why this works` rationale on demand), compact highlights & 3-column horizontal `tempo_check` scorecards with collapsible secondary replay evidence, a full-width collapsible causal `story` timeline drawer (expanded automatically when `tempo_check` is omitted), and an in-place **2-column 10-hero 2D Tactical Stage** with click-to-interrogate.
 - **Unified Turning Point, 3-Tab Tactical Workbench & Trace v6 Evidence**: Minute-by-minute **Gold Lead Curve** + interactive **Fight Strip** + **5v5 Blueprint / 10 Players & Benchmarks / 1 Hz Tactical Map** tabs, backed by Trace v5/v6 signals (separate neutral artifact & enchantment slots, unconditional 7.40–7.42a Break/Anti-Heal/Defensive modifiers, causal smoke break telemetry, Tormentor damage/Shard attribution, TP interrupts, and source-labeled `exposed_to_enemy` strictly when `extractor.visibility_verified === true`).
 - **Zero-PII Cross-Match Player Coach, Agentic SSE Party Recap & Battle-Poster PNG**: Diagnose your last 30 Standard PvP matches (Ranked & Normal All Pick; Turbo / Bot / PVE excluded) via **role-isolated** (Core Pos 1–3 vs Support Pos 4–5) replay diagnostics and a stage-by-stage **How to Win Playbook** (`dota2.ai/player-review@2`) with zero-PII focus handoff to `/r/:matchId`; run **Agentic SSE Party Match Recaps** (`v4`, full `.dem` & OpenDota degraded modes) for 5-stacks, track up to 5 bound Steam accounts locally, ask the **Live Patch Advisor**, and export dark **`1200×900` Battle-Poster PNG** share cards.
 
@@ -115,9 +115,9 @@ One review engine powers four surfaces in **English (`en`), 简体中文 (`zh`),
 
 | Surface | Best for | Setup | API Key | Limits |
 | --- | --- | --- | --- | --- |
-| **[1. Web (`dota2.ai`)](https://dota2.ai)** | Instant browser review & battle-poster PNG sharing | Paste match ID, link, or friend code | None | Shared daily site cap |
+| **[1. Web (`dota2.ai`)](https://dota2.ai)** | Instant browser review & battle-poster PNG sharing | Paste match ID, link, or friend code | None (or optional browser-local BYOK DeepSeek key) | 2 free/day hosted cap; **unlimited** on own BYOK key |
 | **[2. DeepSeek Harness Desktop](#2-deepseek-harness-desktop-qianhaoqdsh-dota2ai)** *(Recommended)* | Unlimited private reviews with full embedded UI | Download desktop app + paste 1 sentence | Your own (in DSH) | **None** — local & private |
-| **[3. MCP Server (`dota2.ai/mcp`)](#3-mcp-server-claude-code-claude-desktop-codex-gemini-cli-cursor-vs-code)** | Coding & AI assistants | 1 command or 1-click install | None | Same hosted daily cap |
+| **[3. MCP Server (`dota2.ai/mcp`)](#3-mcp-server-claude-code-claude-desktop-codex-gemini-cli-cursor-vs-code)** | Coding & AI assistants (and Grok Bot) | 1 command or 1-click install | None | Same hosted daily cap |
 | **[4. CLI (`packages/cli`) & HTTP API](#4-cli-packagescli--http-api)** | Scripts, pipelines & `<5 ms` offline Dota 2 Wiki | Clone repo + `npm ci` | None | Per-caller rate limit |
 
 ### 1. Web (`https://dota2.ai`)
@@ -133,7 +133,7 @@ Run the full embedded `dota2.ai` review UI and **11 local DSH session tools** in
    ```text
    Install the dota2.ai Dota 2 replay coach plugin @qianhaoq/dsh-dota2ai into my active desktop profile, then tell me how to open dota2.ai in the left sidebar.
    ```
-3. **Click `dota2.ai` in the left sidebar** to open the full match review UI — or ask in chat: *"Review my Dota 2 match 9100904020 — I played Beastmaster."*
+3. **Click `dota2.ai` in the left sidebar** to open the full match review UI — or ask in chat: *"Review my Dota 2 match 9100904020 — I played Beastmaster."* Chat tool cards render localized Mechanics KB previews (with patch/conflict badges), Player Coach verdicts & game counts (`#player-coach`), and deep links to `/patch` or `/r/:matchId`.
 
 <details>
 <summary><b>Linux / terminal setup (<code>dsh web</code>) &amp; the 11 local DSH tools</b></summary>
@@ -146,15 +146,15 @@ dsh plugin --profile web add @qianhaoq/dsh-dota2ai
 DEEPSEEK_API_KEY=sk-... dsh web
 ```
 
-Shared `$DSH_HOME/dota2ai` local cache with 11 tools ([`packages/dsh`](packages/dsh/README.md)): `dota2ai_replay_review`, `dota2ai_recent_matches`, `dota2ai_match_scoreboard`, `dota2ai_replay_ask`, `dota2ai_hero_matchup`, `dota2ai_wiki_lookup`, `dota2ai_mechanics_lookup`, `dota2ai_player_history`, `dota2ai_player_trends`, `dota2ai_player_coach` (30-match Standard PvP cross-match & losing-streak coach), and `dota2ai_patch_advisor`.
+Shared `$DSH_HOME/dota2ai` local cache with 11 tools ([`packages/dsh`](packages/dsh/README.md)): `dota2ai_replay_review`, `dota2ai_recent_matches`, `dota2ai_match_scoreboard`, `dota2ai_replay_ask`, `dota2ai_hero_matchup`, `dota2ai_wiki_lookup`, `dota2ai_mechanics_lookup`, `dota2ai_player_history`, `dota2ai_player_trends`, `dota2ai_player_coach` (30-match Standard PvP cross-match & losing-streak coach), and `dota2ai_patch_advisor`. The embedded DSH UI shares live SSE streaming parity with Web across match chat, Party Match Recap (`/api/agent/:id/team-audit/stream`), Player Coach (`/api/agent/players/:id/coach` live tool steps), and Patch Advisor (`/api/patch/chat` incremental deltas and multi-turn `turn_manifest`).
 
-**Failure handling & diagnostics:** The review UI separates transient provider/network failures (which keep the **Retry** action) from non-retryable internal errors (`internal_error`, where **Retry** is hidden because retrying immediately will not fix a local bug or missing asset). In DeepSeek Harness, internal failures record redacted diagnostics (with secrets and home paths stripped) plus numeric-only per-call LLM timing metrics in the DSH host logs and guide you to check logs or update `@qianhaoq/dsh-dota2ai`.
+**Failure handling & diagnostics:** The review UI separates transient provider/network failures (which keep the **Retry** action) from non-retryable internal errors (`internal_error`, where **Retry** is hidden because retrying immediately will not fix a local bug or missing asset). In DeepSeek Harness, internal failures record redacted diagnostics (with secrets and home paths stripped) plus numeric-only per-call LLM timing metrics in the DSH host logs and guide you to check logs or update `@qianhaoq/dsh-dota2ai`. `dota2ai_player_coach` allows up to **240 s** for multi-turn cross-match replay drill-downs and slower reasoning models, while `dota2ai_replay_review` propagates cancellation immediately.
 
 </details>
 
 ### 3. MCP Server (Claude Code, Claude Desktop, Codex, Gemini CLI, Cursor, VS Code)
 
-Hosted Streamable HTTP endpoint at **`https://dota2.ai/mcp`** exposing **7 tools** (`replay_review`, `recent_matches`, `match_scoreboard`, `replay_ask`, `hero_matchup`, `wiki_lookup`, `mechanics_lookup`):
+Hosted Streamable HTTP endpoint at **`https://dota2.ai/mcp`** exposing **7 tools** (`replay_review`, `recent_matches`, `match_scoreboard`, `replay_ask`, `hero_matchup`, `wiki_lookup`, `mechanics_lookup`). Read-only tools and cached `replay_review` reads remain cross-origin accessible; starting hosted replay parsing, new reviews, or `replay_ask` rejects foreign browser `Origin` headers (non-browser MCP clients, same-origin, and `localhost` are allowed):
 
 | Client | Setup |
 | --- | --- |
@@ -184,6 +184,8 @@ After cloning the repo and running `npm ci`, add to `claude_desktop_config.json`
 </details>
 
 No MCP client? Point any web-capable agent at **[`https://dota2.ai/llms.txt`](https://dota2.ai/llms.txt)**.
+
+Dedicated Grok Bot channel: self-hosted/production deployments can set `GROK_CHANNEL_SECRET` (header `X-Dota2ai-Channel-Secret` or `Authorization: Bearer <secret>`, never URL query params) plus `GROK_CHANNEL_REVIEW_DAILY_MAX` / `GROK_CHANNEL_CHAT_DAILY_MAX` so Grok Bot traffic over `/mcp` gets its own daily quota instead of sharing one egress IP's 2/day cap, while global ceilings still apply and `/stats` tracks it under the `grok` channel.
 
 ### 4. CLI (`packages/cli`) & HTTP API
 

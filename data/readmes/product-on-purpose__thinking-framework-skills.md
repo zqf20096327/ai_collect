@@ -11,7 +11,7 @@ Every method is reduced to its working mechanism, graded honestly on how strong 
 <p>
   <img src="https://img.shields.io/badge/status-active-success?style=flat-square" alt="Status: Active">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="License: Apache-2.0"></a>
-  <img src="https://img.shields.io/badge/version-0.24.0-blue?style=flat-square" alt="Version 0.24.0">
+  <img src="https://img.shields.io/badge/version-0.25.0-blue?style=flat-square" alt="Version 0.25.0">
   <a href="#-conformance-what-advanced-gold-tier-means"><img src="https://img.shields.io/badge/tier-advanced%20(Gold)-B8860B?style=flat-square" alt="Conformance tier: advanced (Gold)"></a>
   <a href="#-the-catalog"><img src="https://img.shields.io/badge/frameworks-66-brightgreen?style=flat-square" alt="Frameworks: 66"></a>
   <a href="#-tools-meta-skills"><img src="https://img.shields.io/badge/tools-4-brightgreen?style=flat-square" alt="Tools: 4"></a>
@@ -171,7 +171,7 @@ flowchart TB
     PF --> DI --> PM --> SC --> AB --> RC --> DO --> SO --> EV --> RR --> SY --> MR
 ```
 
-*In text: frame the problem, generate options, see it from other angles, trace consequences, challenge assumptions, clarify the reasoning, decide between options, test strategy against alternative futures, weigh the moral trade-off, anticipate what could go wrong, synthesize, then reflect.* See the full color-coded map (by evidence tier) on the [live site](https://thinking-framework-skills.productonpurpose.com/explore/map/).
+*In text: frame the problem, generate options, see it from other angles, trace consequences, challenge assumptions, clarify the reasoning, decide between options, test strategy against alternative futures, weigh the moral trade-off, anticipate what could go wrong, synthesize, then reflect.* See every evaluated method, mapped by family and evidence tier, on the [live site](https://thinking-framework-skills.productonpurpose.com/explore/map/).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -189,9 +189,9 @@ Honest grading is the differentiator, so the key comes **before** the catalog: e
 | `V` | **Vendor** - originates from a consultancy or branded methodology |
 | `A` | **Anecdotal** - case reports and testimonials |
 | `C` | **Conceptual** - reasonable, not yet demonstrated |
-| `X` | **Poor/contradictory** - the evidence cuts against it (excluded, documented) |
+| `X` | **Poor/contradictory** - the evidence cuts against it (documented; shipped only as a caveat-first contested lens, if at all) |
 
-A few skills carry a **split grade** (for example `M/P` or `S/M`): the mechanism rests on one tier while a specific claim about it rests on another. Where a grade leans on **human-subject** research that has not been tested on an AI agent, the skill's dossier flags that transfer explicitly rather than overclaiming.
+A few skills carry a **split grade** (for example `M/P` or `S/M`): the mechanism rests on one tier while a specific claim about it rests on another. The more conservative of the two letters governs. Where a grade leans on **human-subject** research that has not been tested on an AI agent, the skill's dossier flags that transfer explicitly rather than overclaiming.
 
 A strong-evidence core anchors the library; everything else is honestly labeled around it. The [bibliography](https://thinking-framework-skills.productonpurpose.com/evidence/bibliography/) aggregates the graded sources so a skeptic can trace any claim to its grounding. See [`docs/concepts.md`](docs/concepts.md) for the short version.
 
@@ -465,13 +465,13 @@ Two Gold checks are **not applicable** here, and the library says so rather than
 
 ## 📊 Project status
 
-`v0.24.0` - **public and growing.** The library grows additively, and evidence grades are refreshed as the research does. User-facing highlights live in [`RELEASE-NOTES.md`](RELEASE-NOTES.md); the full technical history is in [`CHANGELOG.md`](CHANGELOG.md).
+`v0.25.0` - **public and growing.** The library grows additively, and evidence grades are refreshed as the research does. User-facing highlights live in [`RELEASE-NOTES.md`](RELEASE-NOTES.md); the full technical history is in [`CHANGELOG.md`](CHANGELOG.md).
 
 ### At a glance
 
 |  |  |
 |---|---|
-| **Current version** | [v0.24.0](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.24.0) |
+| **Current version** | [v0.25.0](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.25.0) |
 | **Frameworks** | 66, across 12 cognitive-operation families (59 core + 7 contested lenses) |
 | **Tools** | 4 meta-skills (a router, two applicators, the research engine) |
 | **Recipes** | 9 (skill chains shipped as workflow components), each runnable as a slash command |
@@ -510,7 +510,7 @@ thinking-framework-skills/
 | Path | What's in it |
 |---|---|
 | [`skills/`](skills/) | All 66 frameworks + 4 tools, each a self-contained unit (the site renders from these) |
-| [`frameworks/`](frameworks/) | `registry.mjs` (the single-source-of-truth catalog of 150 evaluated methods) + per-method dossiers |
+| [`frameworks/`](frameworks/) | `registry.mjs` (the single-source-of-truth catalog of 165 evaluated methods) + per-method dossiers |
 | [`_workflows/`](_workflows/) | The 9 recipes as workflow components - ordered skill chains with handoffs |
 | [`scripts/`](scripts/) | Generators (site, manifests, name-safety set) and [`check.mjs`](scripts/check.mjs), the conformance gate |
 | [`docs/`](docs/) | [Getting started](docs/getting-started.md), [architecture](docs/architecture.md), [concepts](docs/concepts.md), [contributing](docs/contributing.md), [conformance](docs/conformance.md) |
@@ -525,6 +525,7 @@ Full detail in [`CHANGELOG.md`](CHANGELOG.md); curated highlights in [`RELEASE-N
 
 | Version | Highlights |
 |---|---|
+| [**0.25.0**](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.25.0) | Minor. The first fresh routing run under the final `none` key (395 of 396 top-1, 0 false fires on 401) is on the trust page with its limits. `structured-self-critique` is admitted as a fold, and `think-red-team-light` gains an optional seed list of seven questions graded P. No governing-tier changes; catalog stays 59 core + 7 contested. |
 | [**0.24.0**](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.24.0) | Minor. Nine vetted wave-4 fold rows are admitted with full documentation pages, and four skills carry the wording those decisions approved. The `none` answer key is final at 128 no-tool, 73 category and 23 either, and the scorer reads the third answer in its own bucket. No eval ran, so its rescore figures are open-book. No governing-tier changes; catalog stays 59 core + 7 contested. |
 | [**0.23.0**](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.23.0) | Minor. Three new skills ship and are measured: a causal DAG adjustment check, objectives-first alternative generation and draft-blind verification. Framework routing scored 396/396 with 0 false fires on 401, and the eval can now split what `none` means in its answer key. No governing-tier changes; catalog grows to 59 core + 7 contested. |
 | [**0.22.0**](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.22.0) | Minor. The two wave-4 documentation candidates are vetted and admitted as document only. The research engine can read source pages, and the gate checks that every skill has its reference and evidence files. The site dependencies are current, with 0 audit findings. No governing-tier changes; catalog stays 56 core + 7 contested. |

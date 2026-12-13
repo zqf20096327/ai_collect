@@ -49,6 +49,8 @@ For AI crawler access, save the public HTML and robots.txt, then verify any craw
 
 [Check a deployed site](https://betterloopai.com/docs/install#verify) with the same snippet, or use the pageview examples for [Vite](examples/betterloop-first-pageview.md#count-pageviews-from-a-vite-bundle) and [Astro](examples/betterloop-first-pageview.md#send-a-first-pageview-from-astro). Once Betterloop receives an event, [read the pageview count in Claude Code](examples/betterloop-first-pageview.md#read-the-pageview-count-in-claude-code). With Docker Agent, [verify that your API key can list projects](https://betterloopai.com/docs/mcp/from-docker-agent).
 
+For an analytics setting change, [verify the published tags and test rollback](examples/published-analytics.md).
+
 On WordPress, [set up monitoring after statistics consent](https://betterloopai.com/docs/install/from-wordpress-readme). [Open a Free project](https://betterloopai.com/signup/from-wordpress-readme) for the write key and confirm the first pageview in Setup.
 
 **Preview an event landing page.** [Try a static English and Norwegian Bokmål example](examples/bilingual-event-page/README.md) with a demo contact path and existing API links.
@@ -114,13 +116,19 @@ In a new project folder, paste the system prompt into your coding agent. Then [t
 
 [Catch inflated order counts in a SQL report](examples/sql-order-count.md). Run the SQLite tests, fix the count, and confirm that the report keeps orders with no line items and customers with no orders.
 
+[Check a weekly session report](examples/weekly-session-report.md). Run a fictional week of room starts, joins, recorded stays, and returning members before adding a dashboard.
+
 [Check a password verifier with a coding agent](examples/password-verification.md). Run three fictional cases and prove the test fails when the verifier accepts every input.
 
 [Test whether an assistant can undo its own edit](examples/plainer-assistant-undo.md). Save a manual note, let the assistant create a second one, and check what survives Undo.
 
+[Check a launch schedule in a Gantt calendar](examples/plainer-gantt-calendar.md). Add a fictional task, move its deadline, and confirm both dates after a reload.
+
 [Read a board snapshot from ChatGPT](https://plainer.app/connections?client=chatgpt&utm_source=github&utm_medium=readme&utm_campaign=mcasp-plainer-chatgpt). Import the fictional board into a Plainer account used for testing. Choose **Read files** when connecting, then ask ChatGPT for the capture time and the next step under **Review the pilot guide**. [Sample and verification steps](https://github.com/fainir/plainer-code#try-a-read-only-board-snapshot).
 
 [Read a project note from Gemini CLI](examples/plainer-gemini-handoff.md). Install the Plainer extension on Free, grant read access to a sample workspace, and check that the answer quotes the source note and spots a missing detail.
+
+[Build a cited Markdown wiki with Plainer](https://github.com/fainir/plainer-code/blob/main/plugins/plainer-files/skills/plainer-static-wiki/SKILL.md#try-the-fictional-case). Use two fictional source notes to check that the compiled page cites both the current and the earlier opening rule.
 
 [Read a project handoff through Docker MCP Toolkit](examples/plainer-docker-handoff.md). Add Plainer to a profile from the MCP Registry, grant read access, and verify a release decision against the source note. For a board-shaped example, [import a fictional board snapshot and check that a fresh client read sees a later edit](https://github.com/fainir/plainer-code#try-a-read-only-board-snapshot).
 
@@ -178,6 +186,8 @@ To choose, add a line after the prompt, for example `Use harness-wrapper mode ar
 A small services team spending 10 hours a week on lead follow-up can capture enquiries in its CRM and draft replies for a person to approve. Start with one inbound channel and track how many drafts need edits. Run a fictional enquiry in your browser, then replay it to see how the example keeps one CRM record and one draft. [Try the sample handoff](https://aiyourwork.chat/guides/lead-follow-up-for-service-companies?utm_source=github&utm_medium=readme&utm_campaign=lead-follow-up-demo-en#sample-enquiry). [Request implementation help from AI Your Work](https://aiyourwork.chat/services?utm_source=github&utm_medium=readme&utm_campaign=agent-workflow-assessment#implementation-request).
 
 If your enquiry form can time out, try local checks for duplicate notifications and uncertain delivery. The exercises cover both a saved enquiry and an email-only form. [Run the enquiry retry exercises](examples/enquiry-retry.md). Use the [stepped form prototype](examples/stepped-enquiry.md) to test the path before submission.
+
+[Try a named consulting enquiry](examples/consulting-enquiry.md). Follow an offer into the form, check that retry preserves one receipt, and verify that a paused intake refuses new entries.
 
 ## What to expect
 
@@ -2436,31 +2446,4 @@ To move toward “running companies”, the system should eventually support:
 - compliance checklists
 - alert routing
 - proactive goal generation when the system detects drift, stagnation, outages, or missed opportunities
-- lifecycle pipelines such as lead -> qualified -> onboarding -> active -> expansion -> renewal
-- decision tiers such as auto-proceed, notify-and-proceed, require approval, and block-until-human
-- recurring cadences such as daily standups, weekly retros, monthly reporting, and quarterly planning
-- cross-workstream coordination across engineering, support, finance, growth, and operations
-- source reconciliation across CRM, billing, support, analytics, contracts, and internal docs before high-consequence actions
-- staged outbound actions where drafts, previews, and approvals are normal before external commitment
-
-Useful domain objects include:
-- projects
-- teams
-- departments
-- recurring operations
-- KPIs
-- revenue or cost events
-- documents
-- meetings
-- incidents
-- leads
-- tickets
-- contracts
-
-SCIENCE OPERATING SYSTEM CAPABILITIES
-
-To move toward “doing science end to end”, the system should eventually support:
-- question intake
-- literature search
-- literature clustering and synthesis
-- h
+- lifecycle pipelines such as lead -> qualified -> onboarding ->

@@ -14,7 +14,7 @@ It normalizes rows from different systems, matches transactions using explicit r
 
 ## Install
 
-Install Reconify from a release binary, with Go, or from source. Release binaries are published for macOS (Apple Silicon and Intel), Linux (amd64), and Windows (amd64).
+Install Reconify from a release binary, a container image, with Go, or from source. Release binaries are published for macOS (Apple Silicon and Intel), Linux (amd64 and arm64), and Windows (amd64). The container image is published for Linux (amd64 and arm64).
 
 Before installing, check whether Reconify is already available and identify a directory on `PATH` that is appropriate for this machine. Do not install a binary for a different operating system or CPU architecture.
 
@@ -44,6 +44,15 @@ reconify --version
 
 ~~~bash
 curl -L -o reconify https://github.com/ReconifyHQ/reconify/releases/latest/download/reconify-linux-amd64
+chmod +x reconify
+sudo mv reconify /usr/local/bin/
+reconify --version
+~~~
+
+#### Linux (arm64)
+
+~~~bash
+curl -L -o reconify https://github.com/ReconifyHQ/reconify/releases/latest/download/reconify-linux-arm64
 chmod +x reconify
 sudo mv reconify /usr/local/bin/
 reconify --version
@@ -88,6 +97,34 @@ make build
 
 The build uses linker flags for version and build time.
 
+### Container image
+
+Each release publishes `ghcr.io/reconifyhq/reconify` for `linux/amd64` and `linux/arm64`:
+
+| Tag | Points to |
+| --- | --- |
+| `0.8.0` | That exact release |
+| `0.8` | The latest `0.8.x` release |
+| `latest` | The latest stable release |
+
+Prereleases are published under their full version only. The image is a static, distroless image with no shell. It runs as the non-root user `65532`, uses `/work` as its working directory, and has `reconify` as its entrypoint. Mount your files at `/work` and run with networking off and a read-only root filesystem:
+
+~~~bash
+docker run --rm --network none --read-only \
+  -v "$PWD:/work" \
+  ghcr.io/reconifyhq/reconify:0.8 reconcile --agent --out result.json
+~~~
+
+- The container user must be able to write to the mounted directory. On Linux, files it writes are owned by uid `65532` with mode `0600`; add `--user "$(id -u):$(id -g)"` to write them as your own user instead.
+- Commands that need a temporary directory also need `--tmpfs /tmp` under `--read-only`: the disk and partitioned index backends (unless `index.spill_dir` points into `/work`), `verify`, and `--audit` written to stdout.
+- `reconify --version` and `reconify capabilities` report the image's release version.
+
+Images carry OCI labels, an SBOM, and signed SLSA build provenance. Verify an image with:
+
+~~~bash
+gh attestation verify oci://ghcr.io/reconifyhq/reconify:0.8.0 --owner reconifyhq
+~~~
+
 <details>
 <summary>Install the agent skills</summary>
 
@@ -122,6 +159,8 @@ reconify schema verification
 ### Where Reconify writes files
 
 Reconify reads local files. Your config controls input paths through `file_pattern`, `--left-file`, and `--right-file`. When using the disk index backend, Reconify writes temporary SQLite-backed index files to `index.spill_dir` or the system temporary directory.
+
+**No network access at runtime.** Reconify makes no network calls: there is no telemetry upload, update check, or license call, and progress and trace output (`--progress-out`, `RECONIFY_TRACE_FILE`) go to local files. `reconify mcp` talks over stdio. This is why the container image works with `--network none`. CI keeps it true: a test fails if any package in the CLI imports an HTTP, TLS, RPC, or SMTP package, except audited dependencies that make no network calls (excelize uses `net/http` only to detect picture content types), and the container job runs a real reconciliation with networking disabled.
 
 
 ## Quickstart
@@ -182,9 +221,11 @@ See [examples/reconify.yaml](examples/reconify.yaml) for a larger configuration 
 
 ## Inputs and normalization
 
-Sources can read CSV, JSON, NDJSON, XLSX, and XLSM files. Set `type: auto` or omit `type` to infer the parser from the file extension. Legacy `.xls` files are not supported; save them as `.xlsx` or `.csv` first.
+Sources can read CSV, JSON, NDJSON, XLSX, and XLSM files. Set `type: auto` or omit `type` to infer the parser from the file extension; `.csv`, `.tsv`, and `.txt` are read as CSV. Legacy `.xls` files are not supported; save them as `.xlsx` or `.csv` first.
 
-Every input row is normalized into a transaction. Amounts are stored as integer minor units: with `multiplier: 100`, `1500.00` becomes `150000`. Dates use Go layouts such as `2006-01-02`, and the parser can apply a configured timezone, decimal separator, and thousands separator.
+CSV sources may be separated by commas, semicolons, tabs, or pipes. Set `delimiter: ";"` for the semicolon exports of French and German banks and accounting tools (where `,` is the decimal separator), `delimiter: "\t"` for tabs, or `delimiter: "|"`. When `delimiter` is unset, `.tsv` files are tab-separated, `.txt` files have their separator detected from the header and first lines, and every other file, `.csv` included, stays comma-separated. `reconify inspect` detects and reports the separator of any delimited file, and `config infer` writes it into the proposed parser.
+
+Every input row is normalized into a transaction. Amounts are stored as integer minor units: with `multiplier: 100`, `1500.00` becomes `150000`. Dates use Go layouts such as `2006-01-02`, and the parser can apply a configured timezone, decimal separator, and thousands separator. An amount may carry one leading or trailing currency symbol (`$ € £ ¥ ₦ ₹ ₩ ₽` and others) or ISO 4217 code, with or without a space, and a sign anywhere: `$1,234.56`, `-$45.00`, `1 234,56 €`, `EUR 12,00`, `45.00-`. A column that mixes currencies (`$` on one row, `€` on another) fails with `INPUT_MIXED_CURRENCY` naming the row; set `strict_amounts: true` on the parser to reject symbols instead. `reconify inspect` and `config infer` report the shared symbol as the source `currency`.
 
 ### Financial effects and settlement checks
 
@@ -271,6 +312,22 @@ Use `--result-mode` to control emitted item events without changing the classifi
 
 For audits, `--audit` adds file hashes, timestamps, tool version, and the pair configuration snapshot. Combine it with `--audit-fixed-timestamp` when byte-identical reruns are required and the format supports audit data.
 
+## Find duplicate payments
+
+`reconify duplicates` scans one file for the same payment made twice, with no counterpart file:
+
+~~~bash
+reconify duplicates payments.csv --config reconify.yaml --source payments
+reconify duplicates payments.csv --auto --format csv --out duplicates.csv
+~~~
+
+Two rules run, each when the source has the column it needs:
+
+- `exact` groups rows sharing a non-empty key (`group_col`, else `ref_col`).
+- `fuzzy` groups rows of the same sign whose amounts are within `--amount-tolerance-minor`, whose dates are within `--date-window` (default `3d`), and whose counterparty names (`name_col`) share at least `--name-threshold` of their words (default `0.6`). This finds the same payment typed under a different reference.
+
+Each group reports the `rule`, a `score`, and the file, sheet, and row of every member, under `reconify.engine.duplicates.v1` (`reconify schema duplicates`). Output is deterministic, and each row is compared with at most `--max-candidates` others (default 50); `summary.candidate_limit_hits` reports when that limit skipped pairs. With `--auto` the date, amount, reference, and counterparty columns are inferred from the file; a column that is not confident only disables the rule that needs it. Finding duplicates exits `0`; add `--fail-if-duplicates` to exit `4`. The MCP tool is `find_duplicates`.
+
 ## Large files and resource limits
 
 The right-side index can use one of four backends:
@@ -293,6 +350,29 @@ index:
 
 Budgets are safeguards, not throughput guarantees. Reconify reports the selected backend and its estimates in structured output. A run fails before completion if the selected strategy cannot satisfy its configured memory or temporary-disk budget.
 
+### Input limits for untrusted files
+
+When the input files come from someone you do not trust (for example uploads to a hosted service), bound what one file can cost before any reconciliation runs:
+
+~~~yaml
+limits:
+  max_input_bytes: 104857600   # 100 MiB on disk, checked before parsing
+  max_rows: 1000000            # data rows, excluding the header
+  max_columns: 512             # header, CSV record, JSON object keys, XLSX row
+  max_cell_bytes: 65536        # one CSV field, JSON value, or XLSX cell
+  max_row_bytes: 1048576       # one CSV record, JSON row object, or XLSX row
+  xlsx:
+    max_unzip_bytes: 536870912 # total uncompressed workbook size (zip bombs)
+    max_xml_bytes: 16777216    # largest worksheet held in memory; larger ones spill to a temp file
+    max_sheets: 32
+~~~
+
+Each limit has a matching flag (`--max-input-bytes`, `--max-rows`, `--max-columns`, `--max-cell-bytes`, `--max-row-bytes`, `--xlsx-max-unzip-bytes`, `--xlsx-max-xml-bytes`, `--xlsx-max-sheets`) on `inspect`, `parse`, `config infer`, `config check-source`, `reconcile`, and `verify`. A flag overrides the config, and an explicit `0` disables a limit.
+
+Without `--agent`, unset limits are unbounded, so existing runs behave exactly as before. Under `--agent`, these defaults apply unless the config or a flag sets the limit: `max_columns: 16384`, `max_cell_bytes: 1048576` (1 MiB), `max_row_bytes: 16777216` (16 MiB), `xlsx.max_unzip_bytes: 2147483648` (2 GiB), and `xlsx.max_sheets: 1024`. File size and row count have no agent default, because large streaming inputs are a supported use case. `reconify capabilities` lists every limit with its flag and agent default.
+
+CSV and JSON limits are enforced while bytes are read, so one oversized field or record is rejected before it is held in memory. XLSX archives are checked from the zip directory before excelize inflates anything. A breach stops the command with exit code `2` and the `INPUT_LIMIT_EXCEEDED` diagnostic, whose `details` carry `limit`, `value` (the first observed value above the maximum), `max`, `source` (the source name, or the file path when no source mapping applies), `file`, and `row` when the breach is tied to a row.
+
 Read the [performance guide](docs/content/docs/cli/performance/index.md) before changing streaming, indexing, or large-file behavior. Read [partitioned parallelism](docs/architecture/partitioned-parallelism.md) before changing partition workers, result chunks, carry-forward, or queue behavior.
 
 ## Automation contract
@@ -313,7 +393,7 @@ Exit codes are stable for scripts and CI:
 | `1` | Unexpected or internal error |
 | `2` | Configuration, validation, usage, or verification error (unknown command or flag, wrong argument count, invalid flag value, failing `reconify verify` check); the diagnostic code distinguishes them |
 | `3` | Reconciliation completed with unmatched rows when `--fail-if-unmatched` is set |
-| `4` | Reconciliation completed with exception events when `--fail-if-exceptions` is set; takes precedence over `3` |
+| `4` | Reconciliation completed with exception events when `--fail-if-exceptions` is set; takes precedence over `3`. `reconify duplicates` also exits `4` when `--fail-if-duplicates` is set and duplicate groups were found |
 
 Usage errors previously exited `1` as `INTERNAL_ERROR`. They now exit `2` with diagnostic code `USAGE_ERROR`, `details.usage`, and, when a close match exists, `details.did_you_mean`.
 
@@ -335,7 +415,7 @@ It confirms that the config validates, that each source's `file_pattern` still r
 
 To record every invocation, set `RECONIFY_TRACE_FILE=/path/trace.jsonl`; each `reconify` process then appends one JSON line with `argv`, `exit_code`, `duration_ms`, and `diagnostic_code`.
 
-The versioned schemas are available through `reconify schema capabilities`, `reconify schema result`, `reconify schema diagnostic`, `reconify schema profile`, `reconify schema explanation`, `reconify schema verification`, and `reconify config schema`.
+The versioned schemas are available through `reconify schema capabilities`, `reconify schema result`, `reconify schema diagnostic`, `reconify schema profile`, `reconify schema explanation`, `reconify schema verification`, `reconify schema duplicates`, and `reconify config schema`.
 
 ## Go library
 
@@ -373,7 +453,7 @@ For large inputs, prefer the CLI streaming path or the engine streaming APIs doc
 
 ## Development
 
-Prerequisite: Go 1.25.0 or newer.
+Prerequisite: Go 1.26.0 or newer. CI, release binaries, and the container image are built with the toolchain pinned by the `toolchain` line in `go.mod` (currently go1.26.12); with the default `GOTOOLCHAIN=auto`, older Go 1.26 releases download it automatically. When bumping it, update the `golang` builder image in `Dockerfile.cli` too; CI fails when they differ.
 
 ~~~bash
 go mod download

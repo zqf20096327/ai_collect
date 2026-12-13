@@ -29,7 +29,7 @@ way: they are the [`fornax` command](https://fornax4j.org/docs/guides/cli/), run
 
 > Fornax was called **Kiln** until 0.1.0. Here's what changed:
 > - **Maven:** `org.kiln4j:kiln-*` is now `org.fornax4j:fornax-*`.
-> - **Packages:** `org.liberationdata.kiln` is now `org.liberationdata.fornax`.
+> - **Packages:** `org.liberationdata.kiln` is now `org.fornax4j`.
 > - **Settings:** `kiln.*` properties are now `fornax.*`, and `KILN_*` environment variables are now `FORNAX_*`.
 > - **Studio:** Fornax4j Studio keeps using an existing `~/.kiln-studio`.
 
@@ -148,7 +148,7 @@ that builds (Maven activates its profiles by OS and arch):
         <dependency>
             <groupId>org.fornax4j</groupId>
             <artifactId>fornax-bom</artifactId>
-            <version>0.3.14</version>
+            <version>0.4.0</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -176,7 +176,7 @@ val fornaxNatives =
     if (System.getProperty("os.name").startsWith("Mac")) "macos-aarch64-metal" else "linux-x86_64-vulkan"
 
 dependencies {
-    implementation(platform("org.fornax4j:fornax-bom:0.3.14"))
+    implementation(platform("org.fornax4j:fornax-bom:0.4.0"))
     implementation("org.fornax4j:fornax-llama")
     runtimeOnly("org.fornax4j:fornax-natives-$fornaxNatives")
 }
@@ -457,13 +457,13 @@ Or build it from source: it needs JDK 25 to build and Java 22 or newer to run (`
 `PATH`).
 
 ```sh
-native/build.sh vulkan                          # the engines (or -Pfornax.cli.nativesVersion=0.3.14, below)
+native/build.sh vulkan                          # the engines (or -Pfornax.cli.nativesVersion=0.4.0, below)
 ./gradlew :fornax-cli:installDist                 # -> fornax-cli/build/install/fornax-cli/{bin,lib}
 export PATH="$PWD/fornax-cli/build/install/fornax-cli/bin:$PATH"
 ```
 
 The distribution's `lib/` holds the natives jar of each platform built in `build/native/`; with
-`-Pfornax.cli.nativesVersion=0.3.14` it takes this platform's from Maven Central instead. `FORNAX_LIBRARY_PATH` points it
+`-Pfornax.cli.nativesVersion=0.4.0` it takes this platform's from Maven Central instead. `FORNAX_LIBRARY_PATH` points it
 at other native libraries. The launcher, `bin/fornax`, takes its Java, its jars and its natives from `FORNAX_JAVA`,
 `FORNAX_CLI_LIB` and `FORNAX_LIBRARY_PATH`, or from placeholders an installer fills in; see
 [The fornax command](https://fornax4j.org/docs/guides/cli/).
@@ -521,7 +521,17 @@ Hugging Face cache by `org/name:TAG` (with `--allow-downloads`, any model Fornax
 `org/name:TAG` or path, downloaded on first use), kept loaded in a `ModelPool` within `--budget-gb`; with
 `--load explicit`, a request loads nothing (a model not loaded is a 409) and only `/load` and `/pin` load one. It listens on 127.0.0.1, refuses a foreign `Host` (DNS rebinding) and web pages unless `--cors`
 allows their origin, and with `--keys` (named keys, made with `fornax server keys add`) or `--api-key` needs
-`Authorization: Bearer`, and answers a key holder's challenge so a client can tell it's the real server. See
+`Authorization: Bearer`, and answers a key holder's challenge so a client can tell it's the real server. With
+`--voice-plugin NAME`, beside `/v1` and under the same keys, it serves voice on this computer for an app beside it,
+through the plugin NAME, one that listens and speaks (such as [Mauna](https://github.com/liberation-data/mauna)):
+`GET /api/voice` says whether that plugin can listen and speak here now (`{available, reason, baseUrl}`: started, on
+loopback, a GPU here, and a speech recognition model and a voice it has; `baseUrl` its own listener, never another
+computer's), `POST /api/voice/keys {"user"}` makes a key for that user's listen and speak sockets only (`201 {keyId,
+key, baseUrl}`, a 409 with the reason while voice isn't available), and `DELETE /api/voice/keys/{keyId}` revokes one
+(204, or 404; 503 while the plugin isn't running). The plugin keeps the keys, asked with the caller's own key: they open
+nothing on `/v1`. A plugin that doesn't answer within the request's 4 seconds is a 502 to a POST or
+DELETE (`GET /api/voice` says so in `reason`). A server without keys refuses
+`--voice-plugin` when it listens past loopback ([#837](https://github.com/liberation-data/fornax4j/issues/837)). See
 [OpenAI-compatible server](https://fornax4j.org/docs/guides/openai-server/).
 
 ## Examples
@@ -672,6 +682,11 @@ there, on 127.0.0.1 or on every address), it listens on a free port instead rath
 (`[fornax-studio] server: listening on http://127.0.0.1:<port>, not on 54154, which is in use …`), `GET /api/placement`'s
 `server` is the address it listens on, and `portTaken` is 54154, the port it wanted (absent when it got it). Only the
 port changes, never the address ([#734](https://github.com/liberation-data/fornax4j/issues/734)).
+That server loads the plugins file the app names (`FORNAX_STUDIO_PLUGINS`, as `fornax server --plugins` takes one), so
+a plugin runs in Studio's process on Studio's models, and lets web pages from the origins the app names call it and its
+plugins (`FORNAX_STUDIO_CORS_ORIGINS`, comma-separated, as `--cors` takes them), and serves voice through the plugin
+the app names (`FORNAX_STUDIO_VOICE_PLUGIN`), as `fornax server --voice-plugin` does
+([#837](https://github.com/liberation-data/fornax4j/issues/837)).
 The model files view (`GET /api/models/files`, `POST /api/models/files/delete`) is this computer's cache alone: with a
 server it lists nothing (`"onServer": true`) and a delete is a 400
 ([#749](https://github.com/liberation-data/fornax4j/issues/749)).

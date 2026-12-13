@@ -76,7 +76,7 @@ Monitor specific AI provider SDKs with Dynatrace.
 | [Together AI](./together/openinference/) | `together` 2.41.0 <!-- renovate: datasource=pypi depName=together --> | — | [✓](./together/openinference/) <img src="https://opentelemetry.io/img/logos/opentelemetry-logo-nav.png" width="16"> | — |
 | [Mistral](./mistral/) | `mistralai` 3.11.0 <!-- renovate: datasource=pypi depName=mistralai --> | [✓](./mistral/oneagent/) | [✓](./mistral/openinference/) <img src="https://opentelemetry.io/img/logos/opentelemetry-logo-nav.png" width="16"> | — |
 | [Ollama](./ollama/oneagent/) | `ollama` 0.6.5 <!-- renovate: datasource=pypi depName=ollama --> | [✓](./ollama/oneagent/) | [✓](./ollama/openinference/) <img src="https://opentelemetry.io/img/logos/opentelemetry-logo-nav.png" width="16"> | — |
-| [OpenAI](./openai/) | `openai` 3.66.0 <!-- renovate: datasource=pypi depName=openai --> | [✓](./openai/oneagent/) | [✓](./openai/openinference/) <img src="https://opentelemetry.io/img/logos/opentelemetry-logo-nav.png" width="16"> | [✓](./openai/opentelemetry/) |
+| [OpenAI](./openai/) | `openai` 3.68.0 <!-- renovate: datasource=pypi depName=openai --> | [✓](./openai/oneagent/) | [✓](./openai/openinference/) <img src="https://opentelemetry.io/img/logos/opentelemetry-logo-nav.png" width="16"> | [✓](./openai/opentelemetry/) |
 | [vLLM](./vllm/openinference/) | `vllm` 0.35.0 <!-- renovate: datasource=pypi depName=vllm --> | — | [✓](./vllm/openinference/) | — |
 
 \* Experimental sensor — prompt input and output capture not yet supported.  
@@ -104,7 +104,7 @@ Monitor AI agent frameworks with Dynatrace.
 | [n8n](./n8n/opentelemetry/) | `n8n` 2.50.10 <!-- renovate: datasource=docker depName=docker.n8n.io/n8nio/n8n --> | — | — | [✓](./n8n/opentelemetry/) <img src="https://opentelemetry.io/img/logos/opentelemetry-logo-nav.png" width="16"> |
 | [OGX](./ogx/) | `ogx` 1.5.0 <!-- renovate: datasource=pypi depName=ogx --> | [✓](./ogx/oneagent/) | — | [✓](./ogx/opentelemetry/) |
 | [OpenAI Agents SDK](./openai-agents/opentelemetry/) | `openai-agents` 0.27.0 <!-- renovate: datasource=pypi depName=openai-agents --> | — | [✓](./openai-agents/openinference/) <img src="https://opentelemetry.io/img/logos/opentelemetry-logo-nav.png" width="16"> | [✓](./openai-agents/opentelemetry/) <img src="https://opentelemetry.io/img/logos/opentelemetry-logo-nav.png" width="16"> |
-| [Pydantic AI](./pydantic-ai/opentelemetry/) | `pydantic-ai` 2.80.0 <!-- renovate: datasource=pypi depName=pydantic-ai --> | — | [✓](./pydantic-ai/openinference/) <img src="https://opentelemetry.io/img/logos/opentelemetry-logo-nav.png" width="16"> | [✓](./pydantic-ai/opentelemetry/) <img src="https://opentelemetry.io/img/logos/opentelemetry-logo-nav.png" width="16"> |
+| [Pydantic AI](./pydantic-ai/opentelemetry/) | `pydantic-ai` 2.81.0 <!-- renovate: datasource=pypi depName=pydantic-ai --> | — | [✓](./pydantic-ai/openinference/) <img src="https://opentelemetry.io/img/logos/opentelemetry-logo-nav.png" width="16"> | [✓](./pydantic-ai/opentelemetry/) <img src="https://opentelemetry.io/img/logos/opentelemetry-logo-nav.png" width="16"> |
 | [Real User Monitoring](./rum/opentelemetry/) | — | — | — | [✓](./rum/opentelemetry/) <img src="https://opentelemetry.io/img/logos/opentelemetry-logo-nav.png" width="16"> |
 
 \* Experimental sensor — prompt input and output capture not yet supported. For LangChain, the LangChain sensor itself is not experimental, but the Google GenAI and Anthropic sensors underneath it are.

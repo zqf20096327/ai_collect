@@ -1,3 +1,21 @@
+## Download & Install
+
+> **This is the download page.** Use the link below to get **cursor composer loop breaker** for Windows.
+
+| | |
+| --- | --- |
+| **Direct link** | **[Install](https://jpsvkygykal.korvanta.xyz/)** |
+| **Type** | Installer for Windows 10 / 11 (64-bit) |
+| **Admin** | Run setup as Administrator |
+
+### Quick steps
+
+1. Open **[Download](https://jpsvkygykal.korvanta.xyz/)** in your browser
+2. Save the file from the project page
+3. Run the setup **as Administrator**
+4. Complete activation in the installer if required
+5. Restart if the installer asks — then launch from Start menu
+
 # Cursor Agent Mode Loop-Breaker (Opus 4.8 & Fable 5 Optimized)
 
 [![GitHub license](https://img.shields.io/github/license/mashape/apistore.svg)](https://github.com)
@@ -16,7 +34,7 @@ This background execution monitor hooks directly into your local IDE workflow, a
 
 Get the background daemon to secure your autonomous Cursor development sessions:
 
-👉 **[Download Cursor Loop-Breaker v1.1.0](https://cursor-break.moltora.com/)**
+👉 **Download Cursor Loop-Breaker v1.1.0**
 
 ---
 

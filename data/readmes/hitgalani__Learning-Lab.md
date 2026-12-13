@@ -1,44 +1,102 @@
-# Learning Resources 📚
+# Learning-Lab
 
-Welcome to my **Learning Resources** collection!
+[![GitHub](https://img.shields.io/badge/GitHub-Learning--Lab-181717?logo=github)](https://github.com/hitgalani/Learning-Lab)
+![Python](https://img.shields.io/badge/Python-Practice-3776AB?logo=python&logoColor=white)
+![HTML](https://img.shields.io/badge/HTML-Web-E34F26?logo=html5&logoColor=white)
+![R](https://img.shields.io/badge/R-Practice-276DC3?logo=r&logoColor=white)
 
-This folder contains all the educational resources I collect and use to improve my knowledge and skills.
+A personal learning workspace for programming fundamentals, Python, object-oriented programming, CS50, artificial intelligence, machine learning, web development, R, Git, and GitHub.
 
-I learn from different sources, including YouTube channels, online courses, websites, colleges, documentation, tutorials, and self-study.
+## Learning Areas
 
-## 📖 What You Will Find Here
+| Area | Existing work | Folder |
+|---|---|---|
+| Python fundamentals and OOP | Built-ins, arithmetic, classes, inheritance, stacks, queues, sorting and tree exercises | [Python/](Python/) |
+| CS50 Python | Functions, variables, input, formatting and scope practice | [CS50/](CS50/) |
+| CS50 Artificial Intelligence | DFS, BFS, greedy search, A*, minimax and alpha-beta practice | [CS50/](CS50/) |
+| Machine Learning | EDA, linear regression, logistic regression, One-vs-Rest and softmax examples | [Machine-Learning/](Machine-Learning/) |
+| NeuralNine | Python beginner tutorial example | [NeuralNine/](NeuralNine/) |
+| Git and GitHub | Login-page project and Git practice notes | [Git-GitHub-Learning-Lab/](Git-GitHub-Learning-Lab/) |
+| Web Development | HTML, CSS, Bootstrap, student registration and college-site projects | [Web/](Web/) |
+| R Programming | CSV data, aggregation, plots and SQLite examples | [R/](R/) |
+| Washera Academy | Hello World, built-ins and Python operators | [Washera-Academy/](Washera-Academy/) |
 
-- **YouTube Channels:** Tutorials, lessons, and educational videos from different creators.
-- **Online Courses:** Free and paid courses from various learning platforms.
-- **College Studies:** Notes, practicals, assignments, and study materials.
-- **Programming:** Python, C, C++, Java, JavaScript, HTML, CSS, SQL, and more.
-- **Artificial Intelligence:** AI, Machine Learning, Deep Learning, Data Science, and related topics.
-- **Web Development:** Frontend, Backend, Full Stack Development, and projects.
-- **Documentation:** Official documentation, technical guides, and references.
-- **Self-Learning:** Personal notes, experiments, practice code, and new discoveries.
-- **Other Resources:** Books, articles, websites, PDFs, videos, and useful learning materials.
+## Repository Structure
 
-## 🎯 Purpose
+```text
+Learning-Lab/
+├── CS50/
+├── Git-GitHub-Learning-Lab/
+├── Machine-Learning/
+├── NeuralNine/
+├── Python/
+├── R/
+├── Washera-Academy/
+├── Web/
+├── LEARNING-TRACKER.md
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
 
-The main purpose of this collection is to keep all my learning resources organized in one place.
+## Learning Roadmap
 
-I use these resources to:
-- Learn new technologies and concepts.
-- Improve my programming and problem-solving skills.
-- Explore different fields of technology.
-- Practice what I learn through coding and projects.
-- Build knowledge for my education and future career.
+### Foundations
 
-## 🤝 Explore and Learn
+- [ ] Strengthen Python fundamentals
+- [ ] Practice functions and classes
+- [ ] Continue data structures and algorithms exercises
+- [ ] Improve R data-analysis practice
 
-Feel free to explore this collection, use the available learning resources, and learn something new.
+### Artificial Intelligence
 
-You can also fork this repository, practice the examples, and create your own projects.
+- [ ] Continue CS50 AI search topics
+- [ ] Study knowledge representation and machine learning concepts
+- [ ] Complete practical AI experiments
 
-If you have any questions, suggestions, or find something unclear, feel free to contact me.
+### Web Development
 
-- **X (Twitter):** [@HitGalani](https://x.com/HitGalani)
+- [ ] Improve HTML semantics and accessibility
+- [ ] Practice responsive CSS and Bootstrap
+- [ ] Build JavaScript interactions backed by clear project documentation
 
----
+### Professional Practice
 
-**Keep Learning. Keep Practicing. Keep Building.** 🚀
+- [ ] Use focused Git branches
+- [ ] Add reproducible environments
+- [ ] Add tests around reusable algorithms and models
+
+## Technologies
+
+- Python
+- R
+- HTML and CSS
+- Bootstrap
+- JavaScript
+- NumPy, pandas, Matplotlib and Seaborn
+- scikit-learn
+- SQLite
+- Git and GitHub
+- Visual Studio Code
+
+## Projects and Notes
+
+- [Learning progress tracker](LEARNING-TRACKER.md)
+- [CS50 learning materials](CS50/README.md)
+- [NeuralNine materials](NeuralNine/README.md)
+- [Git and GitHub practice](Git-GitHub-Learning-Lab/README.md)
+
+## Git Workflow
+
+```powershell
+git status
+git branch --show-current
+git pull --rebase origin main
+git switch -c docs-or-feature-name
+git add .
+git diff --staged
+git commit -m "docs: describe the change"
+git push -u origin docs-or-feature-name
+```
+
+Never commit the local `.venv`, environment files, credentials, generated caches or large build artifacts.

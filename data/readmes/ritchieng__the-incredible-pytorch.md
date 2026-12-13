@@ -622,6 +622,7 @@ This is a curated list of tutorials, projects, libraries, videos, papers, books 
 - [OpenNMT](https://github.com/OpenNMT/OpenNMT-py)
 - [Deep Speech 2: End-to-End Speech Recognition in English and Mandarin](https://github.com/SeanNaren/deepspeech.pytorch)
 - [WeNet: Production First and Production Ready End-to-End Speech Recognition Toolkit](https://github.com/mobvoi/wenet)
+- [Tiny Audio: Minimal, Hackable Codebase for Training LLM-based Speech Recognition](https://github.com/alexkroman/tiny-audio)
 
 ## <a name='DocumentandTextClassification'></a>Document and Text Classification
 - [Hierarchical Attention Network for Document Classification](https://github.com/cedias/HAN-pytorch)
@@ -725,6 +726,7 @@ This is a curated list of tutorials, projects, libraries, videos, papers, books 
 
 ## <a name='LowLevelUtilities'></a>Low Level Utilities
 - [TorchSharp, .NET API with access to underlying library powering PyTorch](https://github.com/interesaaat/TorchSharp)
+- [rgpu: a PyTorch device whose tensors live on a remote GPU, reached over SSH](https://github.com/ymcrcat/rgpu)
 
 ## <a name='PyTorchUtilities'></a>PyTorch Utilities
 - [Functorch: prototype of JAX-like composable Function transformers for PyTorch](https://github.com/zou3519/functorch)
@@ -769,6 +771,7 @@ This is a curated list of tutorials, projects, libraries, videos, papers, books 
 - [pytorch360convert - Differentiable image conversions between 360° equirectangular images, cubemaps, and perspective projections](https://github.com/ProGamerGov/pytorch360convert)
 - [torchcurves - differentiable parametric curve modules for PyTorch](https://github.com/alexshtf/torchcurves)
 - [HeyTensor - browser-based tensor shape calculator for 14 PyTorch layer types, with layer chaining and shape-error debugging](https://heytensor.com/)
+- [torchvulkan: a Vulkan backend for PyTorch, train and run models on AMD, Intel, NVIDIA, and Apple Silicon GPUs without CUDA or ROCm](https://github.com/zainsharief/torchvulkan)
 
 
 ## <a name='PyTorchVideoTutorials'></a>PyTorch Video Tutorials

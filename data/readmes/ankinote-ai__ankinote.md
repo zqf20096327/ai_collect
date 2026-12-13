@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <strong>Turn any word, sentence, or STEM problem into a ready-to-review Anki card in seconds.</strong>
+  <strong>Turn any word, sentence, or study question into a ready-to-review Anki card in seconds.</strong>
 </p>
 
 <p align="center">
@@ -28,7 +28,7 @@
   <img src="https://raw.githubusercontent.com/ankinote-ai/ankinote/main/docs/img/demo-hero.gif" width="860" alt="AnkiNote demo: type a word, generate the card, flip to the back">
 </p>
 
-**Make every flashcard worth your time.** Making one takes seconds, and each card earns the reviews it costs. **AnkiNote** is a bring-your-own-key AI card studio that turns a word, phrase, sentence, or STEM problem into a complete, styled Anki card — with explanations, natural examples, memory hooks, illustrations, and audio — and saves it straight to your Anki.
+**Make every flashcard worth your time.** Making one takes seconds, and each card earns the reviews it costs. **AnkiNote** is a bring-your-own-key AI card studio that turns a word, phrase, sentence, or a question from your studies — a math problem, a grammar point, a concept — into a complete, styled Anki card — with explanations, natural examples, memory hooks, illustrations, and audio — and saves it straight to your Anki.
 
 No manual formatting. No copy-pasting between ChatGPT and Anki. Paste one API key, run it locally or on a home server, and review on your phone, tablet, or desktop.
 
@@ -39,13 +39,13 @@ No manual formatting. No copy-pasting between ChatGPT and Anki. Paste one API ke
 <table>
   <tr>
     <td width="50%" valign="top" align="center"><img src="https://raw.githubusercontent.com/ankinote-ai/ankinote/main/docs/img/device-word-night.png" width="380" alt="Language card: definition, illustration, examples"><br><sub>Language card: definition, illustration, examples</sub></td>
-    <td width="50%" valign="top" align="center"><img src="https://raw.githubusercontent.com/ankinote-ai/ankinote/main/docs/img/device-stem.png" width="380" alt="STEM card: formulas and a step-by-step solution"><br><sub>STEM card: formulas and a step-by-step solution</sub></td>
+    <td width="50%" valign="top" align="center"><img src="https://raw.githubusercontent.com/ankinote-ai/ankinote/main/docs/img/device-stem.png" width="380" alt="Knowledge card: formulas and a step-by-step solution"><br><sub>Knowledge card: formulas and a step-by-step solution</sub></td>
   </tr>
 </table>
 
-- **Four card modes, one thing per card** — Word, Phrase, Sentence, and STEM cards built to stay short, accurate, and spoiler-free. Irregular forms like *went* even get their own card (*go – went – gone*).
+- **Four card modes, one thing per card** — Word, Phrase, Sentence, and Knowledge cards (math and science problems, grammar points, concepts you're learning) built to stay short, accurate, and spoiler-free. Irregular forms like *went* even get their own card (*go – went – gone*).
 - **Written for your native language** — Confusions and notes target the mistakes speakers of your language actually make (for example, warning Japanese speakers that *claim* doesn't mean クレーム). Learn American English, explained in Chinese (Simplified or Traditional), Japanese, Korean, or Spanish, or in simple English (beta, word and phrase cards); Latin American Spanish, explained in English, Chinese, Japanese, or Korean; French (France), German (Germany), Japanese, or Korean, explained in English or Chinese; or Mandarin Chinese (Simplified characters, pinyin on the word learned), explained in English or Korean. More target languages follow once their cards pass review.
-- **Checked on real cards, not just prompted** — Every card type is tested on real output from Gemini, OpenAI, DeepSeek, Claude, and Alibaba Cloud Bailian (down to each provider's cheapest model), and language pairs ship only after passing review.
+- **Checked on real cards, not just prompted** — Every card type is tested on real output from Gemini, OpenAI, DeepSeek, Claude, Alibaba Cloud Bailian, and Volcengine Ark (down to each provider's cheapest model), and language pairs ship only after passing review.
 - **Live preview, inline editing & dark-mode themes** — Flip front/back and Light/Dark before saving, edit any field inline, or fix broken LaTeX in one click. Choose from **Rosé Pine**, **Kanagawa**, **Tokyo Night**, and **Gruvbox** — cards follow Anki's night mode automatically across desktop, AnkiDroid, and AnkiMobile.
 - **Works with your existing Anki** — Writes straight to Anki Desktop via AnkiConnect with no duplicate collection, or runs built-in Anki with AnkiWeb sync on a home server/NAS.
 
@@ -76,9 +76,9 @@ Switch **Generate** to **From text** and paste a sentence or paragraph. Tap the 
 - **Cards in context** — Each card is generated with its source sentence, so it covers only the sense used there.
 - **Review sentence by sentence** — Uncheck, edit, switch between word and phrase, or add a sentence card before generating.
 
-### Turn a missed STEM problem into a card
+### Turn a missed problem into a card
 
-Snap a photo of a homework or exam problem, switch **Generate** to **STEM**, and drop or paste the image (this needs a main model that accepts images, such as the recommended Gemini model):
+Snap a photo of a homework or exam problem, switch **Generate** to **Knowledge**, and drop or paste the image (this needs a main model that accepts images, such as the recommended Gemini model):
 
 - **Self-contained front, step-by-step back** — Rewrites the problem cleanly with MathJax formulas and highlights the clue that leads to the solution method, not just the algebra.
 - **Ask a tutor-style follow-up** — Save the card, type something like *"How would I come up with this myself?"*, and click **Rewrite** to create a companion card on deriving the strategy (**Save again** keeps both; **Undo** restores the first).
@@ -90,10 +90,10 @@ Snap a photo of a homework or exam problem, switch **Generate** to **STEM**, and
 </p>
 
 <details>
-<summary>See AI-generated STEM diagrams across subjects</summary>
+<summary>See AI-generated diagrams across subjects</summary>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ankinote-ai/ankinote/main/docs/img/stem-diagrams.png" width="860" alt="Six STEM diagrams: a projectile, a right triangle's altitude, a convex function's chord, the 68-95-99.7 rule, a binary search tree, and simple vs compound interest"><br>
+  <img src="https://raw.githubusercontent.com/ankinote-ai/ankinote/main/docs/img/stem-diagrams.png" width="860" alt="Six diagrams: a projectile, a right triangle's altitude, a convex function's chord, the 68-95-99.7 rule, a binary search tree, and simple vs compound interest"><br>
   <sub>Diagrams drawn directly from each card's own values across physics, geometry, calculus, statistics, data structures, and finance (labels follow the card's language)</sub>
 </p>
 </details>
@@ -116,7 +116,7 @@ uvx --from ankinote-ai@latest ankinote-web
 
 Open **<http://127.0.0.1:8000>** in your browser. On first launch, the **Setup Wizard** guides you through:
 
-1. **AI Provider** — Paste a single Gemini API key (covers text, images, and speech; in mainland China, an Alibaba Cloud Bailian key does the same), or pick OpenAI, Claude, DeepSeek or a custom endpoint and set up pictures and audio from their own rows (fal.ai, Google Cloud TTS…).
+1. **AI Provider** — Paste a single Gemini API key (covers text, images, and speech; in mainland China, an Alibaba Cloud Bailian key does the same), or pick OpenAI, Claude, DeepSeek, Volcengine Ark or a custom endpoint and set up pictures and audio from their own rows (fal.ai, Google Cloud TTS, Doubao Speech…).
 2. **Anki Connection** — Open Anki Desktop with the [AnkiConnect](https://ankiweb.net/shared/info/2055492159) add-on installed; the wizard connects and sets up the note types. *(On a server without Anki Desktop, choose **Built-in Anki** and sign in to AnkiWeb.)*
 3. **Languages, Theme & First Card** — Pick your languages and color palette, then generate and save your first card inside the wizard.
 
@@ -162,7 +162,7 @@ ankinote word batch --file words.txt --rpm 30
 
 - Run bare `ankinote` for an interactive settings menu.
 - Run `ankinote skill install` once (and again after upgrades) to teach your AI agent these commands.
-- See the [CLI Usage Guide](docs/cli-usage.md) for phrases, sentences, STEM, and context JSONL. *(CLI cards save straight to Anki; paste lists into the web app to preview first.)*
+- See the [CLI Usage Guide](docs/cli-usage.md) for phrases, sentences, knowledge cards, and context JSONL. *(CLI cards save straight to Anki; paste lists into the web app to preview first.)*
 
 ---
 
@@ -170,9 +170,9 @@ ankinote word batch --file words.txt --rpm 30
 
 | Capability | Built-in Presets & Compatibility |
 | --- | --- |
-| **Text Generation** | Gemini, OpenAI, Claude, DeepSeek, Alibaba Cloud Bailian, or any OpenAI-compatible endpoint (via `litellm`) |
-| **Image Generation** | Gemini, OpenAI (`gpt-image`), Alibaba Cloud Bailian, fal.ai |
-| **Text-to-Speech** | Gemini TTS, OpenAI TTS, Alibaba Cloud Bailian, Google Cloud TTS |
+| **Text Generation** | Gemini, OpenAI, Claude, DeepSeek, Alibaba Cloud Bailian, Volcengine Ark, or any OpenAI-compatible endpoint (via `litellm`) |
+| **Image Generation** | Gemini, OpenAI (`gpt-image`), Alibaba Cloud Bailian, Volcengine Ark, fal.ai |
+| **Text-to-Speech** | Gemini TTS, OpenAI TTS, Alibaba Cloud Bailian, Doubao Speech, Google Cloud TTS |
 
 All API keys and settings stay locally in `~/.config/ankinote/settings.json`. For supported language pairs, TTS accents, Google Cloud TTS setup, system requirements, and environment variables, see [Configuration, Providers & Languages](docs/configuration.md).
 
@@ -180,11 +180,11 @@ All API keys and settings stay locally in `~/.config/ankinote/settings.json`. Fo
 
 ## 📚 Documentation
 
-- [Card Types](docs/card-types.md) — what to type for each card type, what the card holds, and how to use From text and STEM
+- [Card Types](docs/card-types.md) — what to type for each card type, what the card holds, and how to use From text and Knowledge
 - [Anki Deck & FSRS Setup](docs/anki-setup.md) — recommended deck presets, sibling burying, and daily limits
 - [Configuration, Providers & Languages](docs/configuration.md) — supported languages, TTS details, system requirements, and environment variables
 - [Docker Deployment Guide](deploy/README.md) — headless & standard stacks, Tailscale, reverse proxies, and migration
-- [CLI Usage Guide](docs/cli-usage.md) — terminal commands, batch files, and STEM options
+- [CLI Usage Guide](docs/cli-usage.md) — terminal commands, batch files, and knowledge card options
 - [Note Types Reference](docs/NoteType.org) — card fields and template structure
 - [Agent Skill](src/ankinote/skills/ankinote-cli/SKILL.md) — for using AnkiNote with AI coding assistants
 

@@ -17,6 +17,21 @@ A **Kotlin Multiplatform** (KMP) application that runs Google's **Gemma LLM** co
 
 ## Talk demos
 
+### From photo to form
+
+Load a local Gemma model in **Runtime & Models**, then open **Offline Demos → Receipt**. Select **Full receipt** and tap **Fill with Gemma**. Repeat with **Cropped receipt**. Both buttons read bundled PNGs through the same offline OCR engine used by **Choose receipt photo**. The picker accepts a locally available photo on either platform.
+
+| Café Cedar sample (SAR) | Subtotal | Tax | Calculated sum | Amount paid |
+| --- | ---: | ---: | ---: | --- |
+| Full receipt | 24.00 | 1.80 | 25.80 | 25.80 |
+| Cropped after tax | 24.00 | 1.80 | 25.80 | Blank for review |
+
+Gemma proposes OCR line numbers. Shared Kotlin reads the amount from the referenced line and checks its label. The reviewer can edit each field. The demo supports English payment labels and decimal amounts like those on the sample receipts. [Presentation website](docs/photo-to-form/index.html)
+
+Run the shared checks with `./gradlew :composeApp:testDebugUnitTest`. On Android, `:composeApp:connectedDebugAndroidTest` exercises bundled OCR. Add `-Pandroid.testInstrumentationRunnerArguments.receiptModel=/absolute/device/path/to/model.litertlm` to include real inference with an app-readable model. With an iOS simulator booted, run `./gradlew :composeApp:iosSimulatorArm64ReceiptTest` for the Vision fixtures. Use `-PiosTestDevice=<simulator-UDID>` to select a particular booted simulator.
+
+### Other offline demos
+
 Open **Offline demos** from chat after loading a model to try note-to-action-item extraction and a bundled local FAQ with source quotes. Both share the existing on-device model, support cancellation, and show measured response times. See the [presentation website and local serving instructions](docs/talk/README.md), [timed speaker notes](docs/talk/speaker-notes.md), and [demo rehearsal guide](workshop/DEMO_EDITION.md). The [earlier Google Slides deck](https://docs.google.com/presentation/d/1t0TN-4Gq12jiaSv_b8fnPEvqBks4kRbE1EKkKoA67L8/edit) is also available.
 
 ## ✨ Features
@@ -114,7 +129,7 @@ LiteRT-LM is now the inference layer for **both Android and iOS**, replacing Med
 
 - Android uses LiteRT-LM's Kotlin API; callbacks are bridged to Kotlin `Flow`.
 - iOS uses a Swift wrapper and a notification bridge back to Kotlin.
-- Android currently tries GPU then CPU. iOS currently uses GPU and initializes lazily.
+- Android phones try GPU then CPU. iPhones use Metal. The Android emulator and iOS simulator use CPU inference.
 - Sampling configuration and native cancellation are not yet equivalent across platforms.
 - Runtime versions are pinned separately in `gradle/libs.versions.toml` and `iosApp/LiteRTWrapper/Package.swift`.
 

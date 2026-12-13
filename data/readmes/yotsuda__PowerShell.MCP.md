@@ -141,6 +141,7 @@ Old versions can be removed with `Uninstall-PSResource PowerShell.MCP -Version <
 |--------|------|--------|
 | `-NoProfile` | `--no-profile` | Start consoles without `$PROFILE`: faster, deterministic. `-NoProfile:$false` removes it. (Headless/CI always uses `-NoProfile`.) |
 | `-ConsoleLaunch <mode>` | `--console-launch <mode>` | Windows only — how new consoles open (below). `-ConsoleLaunch Auto` removes it. |
+| `-RequireAgentId` | `--require-agent-id` | Claude Desktop only: separate consoles per conversation (below). Written by default; `-RequireAgentId:$false` writes `--shared-consoles` instead. |
 
 ```json
 "mcpServers": {
@@ -169,6 +170,35 @@ Old versions can be removed with `Uninstall-PSResource PowerShell.MCP -Version <
 | `POWERSHELL_MCP_STANDBY_REAP_GRACE_SECONDS` | `60` | Seconds from warning to close |
 
 Set these as user or system environment variables, not in the MCP client's `env` block: consoles are separate terminal windows and do not inherit the proxy's environment.
+
+### Separate consoles per conversation in Claude Desktop (`--require-agent-id`)
+
+Claude Desktop runs one proxy for all its conversations, and its calls do not say which conversation they come from, so without this flag every conversation uses the same consoles: one conversation's `cd`, variables and running commands are the other's. With `--require-agent-id` in the `pwsh` entry's `args`, a console tool call without an `agent_id` is refused, and the AI is told to call `start_console` with `is_subagent=true` first in each conversation and pass the returned `agent_id` on every call, so each conversation gets consoles of its own. Not needed in Claude Code, which runs a proxy per session.
+
+`Add-PwshMcp ClaudeDesktop` writes it, to a new entry and to one added by a version before 1.18.0 alike. To have every conversation share the same consoles, as before: `Add-PwshMcp ClaudeDesktop -RequireAgentId:$false`, which writes `--shared-consoles` instead. Later runs keep the choice.
+
+A conversation's last console stays open when unused, as the main agent's does in Claude Code, while the conversation is among the three most recently used; an older conversation's console closes after 10 unused minutes, as a sub-agent's does (see above), and the next call opens a new one. Remote consoles stay shared by all conversations, and a remote result that outran its call arrives with the next call of any conversation.
+
+### Output truncation threshold
+
+By default, PowerShell.MCP saves command output longer than 15,000 characters to a temporary file and returns a head-and-tail preview. Set `POWERSHELL_MCP_OUTPUT_TRUNCATION_THRESHOLD` to an integer greater than 3,000 to change the threshold. Unset or invalid values use the 15,000-character default.
+
+Every character returned is context the AI spends, and most clients cap a tool result themselves (Claude Code: `MAX_MCP_OUTPUT_TOKENS`, 25,000 tokens by default), so a threshold beyond what the client accepts gains nothing.
+
+On **Windows**, set a user environment variable for new PowerShell consoles. This example sets the threshold to 50,000 characters.
+
+```powershell
+[Environment]::SetEnvironmentVariable(
+    'POWERSHELL_MCP_OUTPUT_TRUNCATION_THRESHOLD',
+    '50000',
+    'User')
+```
+
+On **Linux and macOS**, run this in the PowerShell console that handles MCP commands. To keep the setting, add the same line to the PowerShell profile loaded by that console.
+
+```powershell
+$env:POWERSHELL_MCP_OUTPUT_TRUNCATION_THRESHOLD = '50000'
+```
 
 ### Timeout ceiling
 

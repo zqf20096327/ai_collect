@@ -1,7 +1,5 @@
-# xbooster 🚀
-
 <div align="center">
-  <img src="examples/ims/xbooster.png" alt="xbooster" width="600"/>
+  <img src="https://raw.githubusercontent.com/xRiskLab/xBooster/main/examples/ims/xbooster.png" alt="xbooster" width="600"/>
 </div>
 
 <div align="center">

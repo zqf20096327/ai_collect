@@ -11,24 +11,28 @@
   <img src="docs/logo-animated.gif" alt="Xenon — a pixel runner sprints along the middle line and dissolves into the blocky XENON wordmark" width="440">
 </p>
 
-<h3 align="center">One loop. One ledger. One replayable truth.</h3>
+<h3 align="center">Your agent says it's done. Xenon checks.</h3>
 
-<p align="center">The model proposes; it cannot turn an unverified effect into a delivery.<br/>Xenon records every tool call as a typed receipt, binds every claim to a fact, and makes unverifiable work explicit debt or abstention.</p>
+Use **Audit** to compare a session log with Git, or call **MCP** to check file changes before an agent answers.
+Works with Claude Code, Codex, DeepSeek Harness, Pi, OpenHands and SWE-agent.
 
-<h3 align="center">An agent verification layer, not another coding agent.</h3>
+**Try an offline audit** from the repository root on `main` with Python 3.10+ and Git.
 
-<p align="center">Xenon decides what "done" counts as — for its own runs, and for <b>other agents</b>.</p>
+```bash
+python -m pip install -e .
+xenon demo
+```
 
-- **Audit the other agents** — point it at a Claude Code, Codex, DeepSeek Harness, Pi, OpenHands or SWE-agent log and separate *what the log claims* from *what the worktree shows*.
-- **Callable as an MCP server** — five tools let another harness verify its own work before it says "done".
-- **One ledger, one replayable truth** — every tool call is a typed receipt, every claim binds to a fact, and unverifiable work is explicit debt, never silently "done".
+The synthetic log claims three edits. The temporary repository shows changes to `calc.py` and `test_calc.py`, but none to `CHANGELOG.md`.
+The log mentions `pytest -q` without independent evidence that it ran. Use `xenon demo --json` for the structured report.
 
-> This is a **research beta**: mechanisms are in place and exercised on a limited set of real tasks (`docs/evidence/`), but the kernel path has not been re-benchmarked. Do not run it in production.
+**Scope** · External audits and default MCP verification check changed paths. Optional [Codex MCP checkpoints](docs/evidence/codex-checkpoints/) also compare literal text before and after edits. Both checks run without a model call. Neither establishes behavior or task completion.
 
-<p align="center">
-  <b>v1.1</b> · single-loop kernel · every turn recorded · TypeScript UI + local dashboard · callable by other agents (MCP server)<br/>
-  <b>4,200+</b> tests · <b>Python 3.10–3.12</b> · <b>Node.js 20+</b> (UI)
-</p>
+**Follow five edits.** Keep `add` and implement `multiply` and `double`. What disappeared in edit 3, and was it restored by delivery? Xenon shows reported roles alongside observed text changes.
+
+![Codex calls Xenon to track text that predates, survives or disappears during five edits](docs/evidence/codex-checkpoints/demo.gif)
+
+> **Research beta · development after v1.2.0** · The [nine offline cases](docs/evidence/false-completion/) use simulated receipts. The current kernel has not been re-benchmarked on SWE-bench. Do not use in production.
 
 <p align="center">
   <a href="#audit-the-other-agents">Audit</a> ·
@@ -75,6 +79,9 @@ verdict. No model, no key — anyone gets the same answer.
 
 ## As an MCP server
 
+[Track two Pi agents editing one Python function](docs/evidence/pi-checkpoints/). The optional [Pi extension](integrations/pi/xenon-checkpoints/) samples before and after tool calls. Start MCP with `--ledger-dir` to resume or replay by ID.
+Run `xenon replay docs/evidence/pi-checkpoints/session.jsonl` from the repository to trace the addition, deletion and restoration. [Experimental Codex and Claude Code hooks](integrations/hooks/)
+
 Xenon exposes one way to run a task and four ways to answer "does that claim count?" for other agents:
 
 ```bash
@@ -85,6 +92,12 @@ xenon mcp-serve --workspace /path/to/repo --permission read-only
 # register it in Claude Code (local config)
 claude mcp add xenon -- xenon mcp-serve --workspace /path/to/repo --permission read-only
 ```
+
+**DeepSeek Harness**: install it as a plugin from the market — enable **Custom plugin
+indexes**, then **Discover → Add index source** →
+`https://raw.githubusercontent.com/xianyu-sheng/Xenon/main/integrations/dsh-market/index.json`,
+search `xenon`, **Install**. Details (and the manual one-line alternative) in
+[AGENT_HARNESSES](docs/reference/AGENT_HARNESSES.md).
 
 | Tool | What it does |
 |---|---|
@@ -205,14 +218,14 @@ Requires **Python 3.10–3.12** and **Node.js 20+** (the interactive UI is a Typ
 
 ```bash
 pip install xenon-harness
-xenon --version   # 1.1.1
+xenon --version   # 1.2.0
 xenon             # first run: the UI tells you to type /setup if no key is configured
 ```
 
 > PyPI mirrors (Tsinghua, Aliyun, …) can lag the new release; if pip reports `No matching distribution found`, install the wheel straight from GitHub Releases (mirror-independent):
 >
 > ```bash
-> pip install https://github.com/xianyu-sheng/Xenon/releases/download/v1.1.1/xenon_harness-1.1.1-py3-none-any.whl
+> pip install https://github.com/xianyu-sheng/Xenon/releases/download/v1.2.0/xenon_harness-1.2.0-py3-none-any.whl
 > ```
 
 Windows: add pip's Scripts directory to `PATH`, or use `python -m xenon`.

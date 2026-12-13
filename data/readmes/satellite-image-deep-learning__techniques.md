@@ -457,6 +457,8 @@ Note that deforestation detection may be treated as a segmentation task or a cha
 
 ### Segmentation - Fire, smoke & burn areas
 
+- [Iberian burned-area mapping benchmark](https://github.com/hzsrbi/iberian-burned-area-mapping-benchmark) -> Compares Sentinel-1/2 inputs and Random Forest, U-Net, Siamese and Prithvi methods on held-out fire events in Spain and Portugal.
+
 - [SatelliteVu-AWS-Disaster-Response-Hackathon](https://github.com/SatelliteVu/SatelliteVu-AWS-Disaster-Response-Hackathon) -> fire spread prediction using classical ML & deep learning
 
 - [A Practical Method for High-Resolution Burned Area Monitoring Using Sentinel-2 and VIIRS](https://github.com/mnpinto/FireHR)
@@ -1166,6 +1168,4 @@ Object detection in remote sensing involves locating and surrounding objects of 
 
 Orinted bounding boxes (OBB) are polygons representing rotated rectangles. For datasets checkout DOTA & HRSC2016. Start with Yolov8
 
-- [mmrotate](https://github.com/open-mmlab/mmrotate) -> Rotated Object Detection Benchmark, with pretrained models and function for inferencing on very large images
-
-- [OrientedDet](https://github.com/DL4EO/oriented-det) -> a lightweight PyTorch framework for rotated object detection in aerial and satellite imagery, with ori
+- [mmrotate](https://github.com/open-mmlab/mmrotate) -> Rotated Object Detection Benc

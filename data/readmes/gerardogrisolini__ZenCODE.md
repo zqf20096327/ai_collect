@@ -69,7 +69,7 @@ ZenCODE supports several ways to run the model, all selected with `zen --setup`:
 
 ```bash
 curl -fsSL "https://raw.githubusercontent.com/gerardogrisolini/ZenCODE/main/Scripts/install.sh" \
-  | bash -s -- --ref v8.2.0
+  | bash -s -- --ref v9.0.0
 ```
 
 `--ref` pins the source checkout to the release tag. Replace it with the latest
@@ -93,7 +93,7 @@ requirements; confirm the selected compiler with `swift --version`.
 
 ```bash
 curl -fsSL "https://raw.githubusercontent.com/gerardogrisolini/ZenCODE/main/Scripts/install-linux.sh" \
-  | bash -s -- --ref v8.2.0
+  | bash -s -- --ref v9.0.0
 ```
 
 For a development build from the moving `main` branch:
@@ -221,7 +221,7 @@ troubleshooting.
 `/cron add 0 9 * * 1-5 Summarize the open pull requests` schedules a prompt in
 the crontab of your system user: cron runs it as a headless `zen -p` turn in
 the session's working directory with the default `Developer` profile, or with
-the profile named by `-agent` (`/cron add -agent Generic @daily …`), and
+the profile named by `-agent` (`/cron add -agent Assistant @daily …`), and
 mails the answer text (`/cron add -json …` runs with `--jsonl` and mails the
 JSONL records instead). `/cron add <schedule> -f <path>` reads the prompt from a
 file, checked when you add it and read again at every run. `/cron list` shows

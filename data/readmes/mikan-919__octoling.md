@@ -85,27 +85,22 @@ prefill の expert の計算を int8 にした commit cd7fe40 では、prefill �
 
 ### Strata 0.2.23 との比較（採用・見送りの方針）
 
-2026-11-29 時点（issue 14）で Strata の release notes（0.2.23）と `engine/src`・`engine/include/strata` を読んだ。
+Strata `v0.2.23` のソース（`docs/INKLING_SM120.md`、`engine/include/strata/core/ink_*.hpp`、`engine/src/inkling2/cuda/ink_*.cuh`）を確認し、RTX 5060 Ti 16 GB（`sm_120`）・SQ-10 で実測したうえで採用・見送りを整理した。品質を変える近似は既定で有効にせず、オプトインに留める。
 
-**採用候補（実機で検証する）**
-- ADAPT_FETCH=2（16 GiB sm_120 向け expert VRAM admission）— octoling は `OCTO_EXPERT_SLOTS` と `VRAM_MARGIN` で slot 数を既に決めている。引き継ぎを実測ベンチで確認してから採用。
-- DFlash2 の suffix drafter — 実装済み：`src/suffix.rs`（Strata 0.2.23 の `SuffixDrafter` 移植：min_match=3, max_match=32, WAYS=4, capacity_tokens=1<<19）。`OCTO_SUFFIX=1`（opt-in 既定 off）。`examples/spec_bench.rs` で suffix drafter モードを実装（greedy との一致確認: 32-token 英文プロント × 2 回 — greedy 92.4/98.6 tok/s、spec 89.4/100.6 tok/s、MATCH、accepted 1.07/step、sent 1.21/step）。
-- DSpark の slot placement — 検証要（小カード <24 GiB 向けの slot cap。OctoLing 側は slot 数は `OCTO_EXPERT_SLOTS` と VRAM マージンで既に決めているため未採用）。
-- Route tail skip（`STRATA_ROUTE_TAIL_SKIP`）— 実装済み：`OCTO_ROUTE_TAIL_SKIP=<rank>=7`（opt-in 既定 off・rank 7+、share <= 0.05、累積 drop 上限 0.08、renorm=1）。`src/model.rs` の `route()` で drop し、`moe_some`/`moe_batch`/`gpu.rs` の count loop と `on_gpu` 判定で weight==0 を skip する。実測（32-token 英文プロント、`OCTO_DRAFT=dspark`）：greedy 78.5/81.5/90.8、spec 62.9/73.2/90.4（accepted 1.54/step、送 2.10/step）。first diff at 35（greedy 150924 vs spec 168243）は base と同一 — 既知の MISMATCH で品質差はベース量と同一だが速さはベース spec 73.0 より遅め。
-- 4-row CPU expert（`STRATA_DOT_X4`）— ≥2 tokens の検証で効く。**ソース変更済み**：`src/kernels.rs` に `dot_4x4`（4 行 x 4 トークン）を追加し、`src/model.rs` の `block_gemm` で `OCTO_DOT_X4` 設定時に 4-row パスを使う。**実測（32-token 英文プロント / SQ-10 / RTX 5060 Ti）**：`octoling bench` ベース prefill 83 ms（386.0 tok/s）・生成 128 token 98.6 tok/s、`OCTO_DOT_X4=1` prefill 81 ms（394.1 tok/s）・生成 99.5 tok/s。`spec_bench`（`OCTO_CTX=16384` `OCTO_DRAFT=dspark`）：ベース 99.2 tok/s（accepted 1.72/step, 送 2.33/step）、`OCTO_DOT_X4=1` 99.4 tok/s（同一）、first diff at 35（greedy 150924 vs spec 168243, top-2 gap 0.05507）は不変。
+**採用・実装済み**
+- **QSA Indexer 生成・検証・複数ストリームバッチカーネルの coalesced 32-SM 並列化** — `src/gpu.cu` の `qsa_k_proj_small`・`qsa_k_commit_small`・`qsa_k_proj_batch`・`qsa_k_commit_batch`・`qsa_q_raw_small`・`qsa_q_norm_small`（および `qsa_emit_k_blk`）で 4,608 バイト跨ぎの非 coalesced 読み込みを解消し、32 CTA に分割して重み読み込みを並列化した（浮動小数点の加算順は単一ワープ内積と同一で出力不変）。無負荷の RTX 5060 Ti 16 GB・SQ-10・`OCTO_CTX=16384` の実測では、8 層合計の QSA キー更新時間（`OCTO_STAMP=1`）が `verify8` で 1,503 µs → 148 µs（10.2 倍高速化）、貪欲法 4 トークン目でも 871 µs → 108 µs に短縮され、32 トークン英文プロンプト → 128 トークン生成（`spec_bench` 2 回計測）で貪欲法 **101.9/102.3 → 110.6/111.6 tok/s（+9.0%）**、DFlash2 投機的デコード **133.3/137.5 → 148.6/152.0 tok/s（+10.9%）** に向上した（19 トークン日本語プロンプト → 128 トークン生成でも貪欲法 111.6/111.7 tok/s、DFlash2 投機的デコード 147.3/150.1 tok/s、`MATCH`）。
+- **`OCTO_ADAPT_FETCH=2`（公式重み向け適応型 expert VRAM キャッシュ）** — Strata 0.2.23 の `ink_expert_policy.hpp`・`adapt_coverage_rules.hpp` を `src/gpu.rs` の `XCache` に移植（オプトイン、既定 0）。VRAM 被覆率 15%〜65% の中域では 2 トークン周期・減衰 0.92（それ以外は 4 トークン周期・減衰 0.70）で指数移動平均を更新し、先頭 25% の可動枠をピン留めしたうえで、`usage >= 2.0` かつ `min_gain > 1.5` のヒステリシスを満たす hot expert だけを昇格させて PCIe スラッシングを防ぐ。
+- **下書きモデルの VRAM 常駐ガード（`ink_draft_rule.hpp`）** — 既定の下書きモデル読み込み時に VRAM 空きが 800 MiB 未満なら読み込みを見送り、KV との圧迫や OOM を防ぐ（`OCTO_DRAFT=1` / `dspark` 明示時は強制読み込み）。複数ストリーム同時生成（`n > 1` の `batch_step`）では下書きモデルを自動で切る。
+- **SuffixDrafter（`OCTO_SUFFIX=1`）** — Strata 0.2.23 の 4-way 接尾辞木ドラフタ（`src/suffix.rs`、`min_match=3`・`max_match=32`）を `spec_bench` に加えて `serve`・`chat` の `Engine` にも統合（オプトイン、既定 off）。重みファイル無しで反復パターンの下書きに使える。
+- **4-row CPU expert（`OCTO_DOT_X4=1`）と Route tail skip（`OCTO_ROUTE_TAIL_SKIP=<rank>`）** — `src/kernels.rs` の `dot_4x4`（32 トークン英文プロンプトで `bench` prefill 386.0 → 394.1 tok/s）と、`src/model.rs` `route()` の末尾 expert 省略（rank 7+、share <= 0.05、累積上限 0.08、再正規化あり）をオプトイン（既定 off）で実装済み。
+- **PDL（Programmatic Dependent Launch）および 0.2.22 互換仕様** — `griddepcontrol` によるカーネル起動待ち隠蔽（`src/gpu.cu` の `PDL()`）、`tool` メッセージの `name`、`reasoning_effort`、既定温度 1.0 はいずれも対応済み。
 
-**見送り / すでに実装済み**
-- Tool result に tool name を付ける（0.2.22）— octoling の `serve.rs` で tool name はすでに `name` フィールドで返却済み。
-- reasoning_effort の扱い（0.2.22）— octoling の `serve.rs` で reasoning_effort を扱う。
-- 温度 1.0 既定（0.2.22）— octoling で `temperature` は既定 1.0。
-- Deterministic prefill（0.2.23）— 未検証（0.2.23 ソース未確認）。現実の環境で検証して採用するか否か。
-- IQ3_S prefill 2x、L2 prefetch、Q8_0 one-row、expert mode 8 — 0.2.23 ソース非検証。現実の環境で検証して採用するか否か。
-- CPU prompt share、hyper-connection up-mix、L2 prefetch / Q8_0 / expert 8 — 単リクエスト SQ-10 には相乗効果なし。
-- Turbo / turbo-max、short-read（staged fo） — 単リクエスト用途では不合。
-- Fused MoE INT8 tensor core — SQ-10 自前 (SQ-10 カーネル/int8 ステージ) で相当機能有。
-- keep-alive / URL 参照は実機環境で検証。
-
-**検証時間** — Strata の 0.2.23 リリースは 2026-11-27 と発表されたため、0.2.17〜0.2.23 の部分のデータは現時点で未保持。実効の before/after は実機で測るが薬。
+**見送り（理由）**
+- **`STRATA_INK_SM120`（`COMPACT` / `EXACT`、`ink_sm120_table.hpp`）** — Strata の 5060 Ti 16 GB 向け `COMPACT` は **SQ-20** の 20〜23 層 MXFP8→SF4 変換・Q8 注意・FP8 KV であり（旧 `FP8_INPLACE` は FASTQ ツール呼び出しが 24/26 → 6/26 に劣化したため Strata 側でも廃止）、SQ-10 では octoling が既に全 expert の VRAM 常駐・Q8 注意（`mv3_q8`）・S6_K 出力層・8,192 超の FP8 KV を備えている。`EXACT` の NVFP4 L2 prefetch（`P_L2PF`）も SQ-20 の NVFP4 expert 向けで SQ-10（S2_K・S3_K）には該当しない。
+- **1 トークン生成の Tensor Core 注意（`ink_attn_tc.cuh`、`P_TC_ATTN`）** — FP16 確率の近似を伴うほか、Strata 0.2.23 でも RTX 5090 / RTX PRO だけで有効化されており、5060 Ti では短〜中文脈の 1 トークン生成が遅くなるため無効（octoling は複数トークン検証の `attn_tc` / `attn_tc_qsa` で既に Tensor Core を使用）。
+- **CPU prompt share（`pcie_share_rule.hpp`）・Layer-major coda prefill（`ink_rtx5060ti_opt.cuh`）** — 主記憶に溢れた expert の PCIe 転送向け（octoling は `hybrid_moe` で GPU/CPU の動的分担を実装済み）であり、全 expert が VRAM に入る SQ-10 には効果がない。
+- **Deterministic prefill** — 固定分割リダクションにより prefill が 3.5%〜5.4% 遅くなるため見送り。
+- **Turbo / turbo-max・Short-read** — 活性 expert 数や参照文脈長を削って答えを変える近似のため既定採用は見送り（オプトインの expert 省略は `OCTO_ROUTE_TAIL_SKIP` で対応）。
 
 ### prefill の速さ
 
@@ -298,11 +293,16 @@ prompt 22 tokens (10 reused, prefill 58 ms), generated 101 tokens (126.2 tok/s, 
 | `reasoning_effort` | 思考の量。下の表 | `high`（0.9） |
 | `max_tokens`・`max_completion_tokens` | 生成するトークン数の上限 | 文脈長の上限 |
 | `temperature`・`top_p`・`top_k` | サンプリングの設定。`temperature` が 0 なら貪欲法 | 1.0・1.0・0（使わない） |
+| `presence_penalty`・`frequency_penalty` | 生成済みトークンへの反復抑制ペナルティ（-2.0〜2.0）。出現済みトークンのロジットから `count * frequency_penalty + presence_penalty` を引く | 0.0・0.0 |
+| `logit_bias` | トークン ID（文字列キー、0〜200057）ごとのロジット加算値（-100.0〜100.0）のオブジェクト | なし |
+| `n` | 1 回のリクエストで生成する候補の数（1〜128）。各候補は独立な種（`seed` から派生）で生成して `choices` に返す | 1 |
 | `seed` | 乱数の種 | 時刻から決める |
+| `logprobs`・`top_logprobs` | `logprobs` を `true` にすると、生成した各トークンの対数確率を `choices[].logprobs`（本文は `content`、思考があるときは `reasoning_content`）に返す。`top_logprobs`（0〜20）で各位置の上位候補も返す | `false`・`0` |
 | `stream` | `true` で Server-Sent Events で流す | `false` |
 | `stream_options.include_usage` | 流す時に、最後にトークン数を送る | `false` |
 | `tools` | 関数の定義。モデルの呼び出しは `tool_calls` で返し、`finish_reason` は `tool_calls` | なし |
 | `stop` | 止めの文字列。文字列か配列で、その文字列が出たら生成を止め、`finish_reason` は `stop` になる | なし |
+| `response_format` | `{"type": "text"}` か `{"type": "json_object"}`。`json_object` は生成した本文を JSON オブジェクトとして検証し、不正なら HTTP 400（`invalid JSON`）を返す | `{"type": "text"}` |
 | `tool_choice` | `none` はツールを渡さない。`required` はツール呼び出しを強制し、関数名の指定は指定の関数だけを呼び出す | `auto` |
 
 <a name="reasoning_effort"></a>`reasoning_effort` は文字列か 0〜0.99 の数で、プロンプトの `Thinking effort level` に入ります。
@@ -316,11 +316,11 @@ prompt 22 tokens (10 reused, prefill 58 ms), generated 101 tokens (126.2 tok/s, 
 | `high` | 0.9 |
 | `xhigh`・`max` | 0.99 |
 
-#### 文脈の使い回し
+#### 文脈の使い回しと連続バッチ
 
-GPU は文脈を1つだけ持ちます。次のリクエストのプロンプトが GPU にある文脈の続きなら、増えた部分だけを prefill します。そうでない時は、主記憶に残した過去のプロンプトの文脈（合計で最大 `OCTO_KV_GB`、既定 4 GB）から、最も長く一致するものを GPU に戻してから続けます。チャットの次の番のように、前と同じ始まりのプロンプトで効きます。
+GPU は最大 `OCTO_STREAMS` 本（既定 4、最大 8、VRAM の空きに合わせて自動調整）のストリーム枠を持ちます。稼働中のストリームが 1 本だけのときは下書きモデル（または `SuffixDrafter`）で投機的デコードを行い、複数のリクエストや `n > 1` の候補が同時に走るときは連続バッチ（Continuous Batching）で並列に生成します。
 
-リクエストは1つずつ順に処理します。同時に来たリクエストは、前のものが終わるまで待ちます。後ろのリクエストが止まらないように、30 秒間読み書きが進まない接続は切ります。
+次のリクエストのプロンプトが GPU スロットにある文脈の続きなら、増えた部分だけを prefill します。そうでない時は、主記憶（合計で最大 `OCTO_KV_GB`、既定 4 GB）や任意の SSD キャッシュ（`OCTO_KV_DISK_GB` / `OCTO_KV_DIR`）に残した過去の文脈から最も長く一致するものを GPU に戻してから続けます。同時接続数がストリーム枠を超えたときは、`OCTO_SWAP_TOKENS`（既定 256 トークン）ごとに生成途中の文脈を主記憶 / SSD へ一時退避して待機中のストリームへ枠を譲ります。読み書きが 30 秒間進まない接続は切ります。
 
 ### 速さを測る（bench）
 
@@ -351,11 +351,17 @@ generated 128 tokens: 98.3 tok/s
 | `OCTO_QSA_BUDGET` | QSA 疎注意のトークン予算（`--qsa-budget` が優先） | 4096 |
 | `OCTO_QSA_LOCAL` | QSA で末尾に必ず残す local トークン数（`--qsa-local` が優先） | 256 |
 | `OCTO_QSA_SINK` | QSA で先頭に必ず残す sink トークン数（`--qsa-sink` が優先） | 16 |
-| `OCTO_DRAFT` | `0` で下書きモデルを使わない。`dspark` で、`dflash2.safetensors` があっても DSpark を使う。公式の重みでは `1` の時だけ使う（確かめる計算が遅く、下書きの分を取り返せないことが多いため） | SQ-10 は使う |
+| `OCTO_DRAFT` | `0` で下書きモデルを使わない。`dspark` で、`dflash2.safetensors` があっても DSpark を使う。公式の重みでは `1` の時だけ使う（確かめる計算が遅く、下書きの分を取り返せないことが多いため）。既定読み込み時は VRAM の空きが 800 MiB 未満なら見送る | SQ-10 は使う |
+| `OCTO_SUFFIX` | `1` で接尾辞木の下書き（`SuffixDrafter`）を使う（DFlash2 / DSpark の代わり、重み不要）。オプトイン、既定は無効 | 無効 |
 | `OCTO_TAU` | 下書きを止めるしきい値。下書きの第1候補の確率の積がこれを下回ったら、そこで下書きを止める。実際のしきい値は、それまでの当たり方で 0.5〜2 倍に補正する | 0.35 |
-| `OCTO_KV_GB` | serve が主記憶に残す文脈の合計の上限（GB） | 4 |
+| `OCTO_STREAMS` | `serve` が GPU に確保する同時ストリーム枠の数（1〜8。VRAM の空きに収まる数へ自動調整） | 4 |
+| `OCTO_SWAP_TOKENS` | 同時接続がストリーム枠を超えたとき、アクティブ枠を一時退避して待機ストリームへ譲るトークン間隔（`0` で退避無効） | 256 |
+| `OCTO_KV_GB` | `serve` が主記憶に残す KV スナップショットの合計上限（GB） | 4 |
+| `OCTO_KV_DISK_GB` / `OCTO_KV_DIR` | `serve` の SSD KV キャッシュの上限（GB）と保存先ディレクトリ（`OCTO_KV_DISK_GB > 0` または `OCTO_KV_DIR` 指定で有効化） | 無効 |
 | `OCTO_EXPERT_SLOTS` | 公式の重みで、主記憶の expert を VRAM に置く枠の数（最大 255） | VRAM の空きから決める |
-| `OCTO_DOT_X4` | 公式の重みで、CPU expert を 4 行分で積和する（4 行 x 4 トークン）。検証の検証バッチで効く（割り当て 8 以上）。オプトイン、既定は無効 | 無効 |
+| `OCTO_ADAPT_FETCH` | 公式の重みで、使用頻度（EMA）とヒステリシスに基づいて主記憶の hot expert を VRAM 枠へ昇格する（`2` で Strata 0.2.23 互換のピン留め・被覆率別周期を有効化）。オプトイン、既定は `0`（無効） | 0 |
+| `OCTO_DOT_X4` | 公式の重みで、CPU expert を 4 行分で積和する（4 行 x 4 トークン）。検証バッチで効く（割り当て 8 以上）。オプトイン、既定は無効 | 無効 |
+| `OCTO_ROUTE_TAIL_SKIP` | ルーターが選んだ末尾ランク（例：`7`）以下の重みの小さい expert を省略して再正規化する（品質を変える近似、オプトイン、既定は無効） | 無効 |
 | `OCTO_THREADS` | CPU の計算のスレッド数 | 論理コア数の半分 |
 | `OCTO_REPEAT` | bench・spec_bench で入力の列を繰り返す回数 | 1 |
 | `OCTO_STEP` | bench で prefill を使わず、1トークンずつ処理する | なし |
@@ -399,6 +405,8 @@ SQ-10 の expert は、量子化したまま GPU で展開してテンソルコ�
 | `src/model.rs` | CPU だけの順伝播（GPU 版と比べる基準） |
 | `src/gguf.rs` | GSQ-RCO `.gguf` の読み込みとデ量子化 |
 | `src/qsa.rs` | `QSAW` v1（QSA Indexer）の読み込みと CPU 参照実装 |
+| `src/kv_cache.rs`・`src/pool.rs` | RAM / SSD の 2 階層 KV キャッシュ、常駐スレッドプール |
+| `src/suffix.rs` | 接尾辞木の下書き（`SuffixDrafter`、`OCTO_SUFFIX=1`） |
 | `src/strata.rs` | `.strata` の読み込み |
 | `src/tq.rs` | `experts.tq`（トレリス量子化の expert）の読み込み |
 | `src/st.rs`・`src/nvfp4.rs`・`src/kernels.rs` | safetensors の読み込み、NVFP4 の展開、AVX-512 の内積 |
@@ -407,8 +415,8 @@ SQ-10 の expert は、量子化したまま GPU で展開してテンソルコ�
 
 - 文章だけを扱います。`content` に画像などの文章以外の部分があると HTTP 400 を返します。
 - モデルは Inkling-2 Mini だけです。
-- リクエストは1つずつ処理します。
-- サンプリングは `temperature`・`top_p`・`top_k`・`seed`・`stop` だけです。`stop` は文字列か配列で、その文字列が出たら生成を止め、`finish_reason` は `stop` にします。`n`・`logprobs`・`response_format` などは無視します。
+- サンプリング・出力指定は `temperature`・`top_p`・`top_k`・`presence_penalty`・`frequency_penalty`・`logit_bias`・`seed`・`stop`・`n`・`logprobs`・`top_logprobs`・`response_format` です。`user`・`service_tier` などその他の付帯項目は無視します。
+- `response_format` は `{"type": "text"}` と `{"type": "json_object"}` を受け付けます。`json_object` は生成後の本文を JSON オブジェクトとして検証し、検証に失敗したときは HTTP 400（`invalid JSON: ...`）を返します（トークン選択の文法強制はしないため、プロンプトでも JSON 出力を指示してください）。`{"type": "json_schema", ...}` は無視せず HTTP 400 を返します。
 - 投機的デコードの出力は、下書きなしの貪欲法の出力と同じとは限りません。確かめる計算（複数トークン）と1トークンずつの計算で足し算の順番が違い、第1候補と第2候補の差が小さい所で選ぶトークンが変わることがあります。
 - 認証はありません。外から接続できるアドレスで待ち受ける時は注意してください。
 
@@ -438,6 +446,7 @@ nix develop -c cargo test --release
 | `spec_test <重み> <トークン ID のファイル>` | 投機的デコードの部品（確かめる計算と巻き戻し、KV）が1トークンずつの計算と一致するかを確かめる。`MATCH` と `kv MATCH` が出れば一致 |
 | `spec_bench <重み> <入力;入力...> <トークン数>` | 下書きなしの貪欲法と投機的デコードの速さ、1ステップの内訳（下書き・確かめ・後処理の時間）、確定したトークン数の分布を出す。`OCTO_FORCE=ファイル` で生成する文を固定し、同じ文で速さを比べられる |
 | `prompt_ids <tokenizer.json> <reasoning_effort> <本文>` | serve と同じ形のプロンプトのトークン ID を出す |
+| `logprobs_check <重み> <@トークン ID のファイル> [トークン数] [top_logprobs]` | 1トークンずつの経路と投機的デコード経路で、各位置の `logprobs` / `top_logprobs` を比べる |
 | `kv_quality <重み> <@トークン ID のファイル> <prefill するトークン数> <1つずつ入れるトークン数> <出力ファイル>` | 長い入力の後ろの位置の logits を書き出す。KV の形式（`OCTO_KV`）を変えた 2 つの出力を `examples/kv_compare.py` で比べ、KL ダイバージェンスと第1候補の一致率を出す（numpy が要る） |
 
 ```sh

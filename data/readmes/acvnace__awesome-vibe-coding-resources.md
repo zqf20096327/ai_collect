@@ -160,6 +160,7 @@ Add resources that help people build, test, or ship software with AI. Use the re
 - [Ninja Builder](https://www.ninjabuilder.app/) - Desktop app for macOS, Windows, and Linux that works with your existing AI accounts, API keys, or local models. Build with agents, review changes in the live preview, and restore checkpoints. Closed source; 14-day free trial, then paid.
 - [Slipout](https://slipout.app/) - Native macOS away-screen for AI coding agents: locks keyboard and mouse across all displays with one shortcut while keeping your Mac awake, blurs code behind Frosted Glass (or switches to 100% transparent read-only lock), and displays live progress and amber approval alerts for Claude Code, Codex, Antigravity, Cursor, Gemini CLI, OpenCode, Kimi Code, and local stdio MCP. Closed source; 7-day free trial, then one-time license.
 - [Super Agent](https://super-agent.team/) - Desktop app for macOS and Windows plus a web app that runs Claude Code or Codex across your own computers, and you chat with its bots from a browser, including on your phone. Each bot has its own autonomy level, from read only to full access, and by default the agent's own reviewer decides so only possibly unsafe actions ask you; Pro adds an assistant that hands tasks to the right bot and reports back, plus WeChat and Telegram. Closed source; free plan, Pro $14.90/month.
+- [Verre](https://github.com/EveningStudy/verre) - Open-source (MIT) Rust and Tauri app for macOS, Windows and Linux, with a headless web mode (`verre serve`), that runs Claude Code, Codex and 20 ACP agents in one window without injecting prompts or MCP servers. Includes transcript search and phone approvals over Tailscale or the local network.
 
 ## Plugins and Extensions
 
@@ -229,6 +230,7 @@ Add resources that help people build, test, or ship software with AI. Use the re
 - [LogBrew](https://github.com/LogBrewCo/skills) - MIT-licensed agent skills and plugins with a hosted MCP server for adding error tracking, investigating production errors with related logs and traces, and comparing deployments. Requires a LogBrew account. Free plan available.
 - [Klar](https://github.com/klar-run/klar) - MIT-licensed Claude Code plugin and local MCP server (`klar-mcp`) that let coding agents add React chart components in plain SVG and example dashboards to an app; the charts also install with npm or the shadcn CLI.
 - [Importly](https://www.importly.io/docs/integrations/mcp) - Hosted MCP server that gives coding agents integration examples and tools to test media imports, transcripts, and metadata from supported sites.
+- [Rush](https://github.com/phnx-labs/rush-mcp) - MIT plugin for Claude Code, Codex, Cursor and Gemini CLI that sends a task to an agent on Rush’s hosted cloud through a remote MCP server and brings back a pull request, review, report or files. Needs a Rush account. Runs use your connected Claude or ChatGPT account, or Rush’s models during the free trial.
 
 ## Command Line Tools
 
@@ -294,6 +296,7 @@ Add resources that help people build, test, or ship software with AI. Use the re
 - [bdy](https://buddy.works/docs/cli) - Buddy.Works CLI that a coding agent or a person can drive from the terminal: create cloud sandboxes, run commands and apps in them and expose them on public endpoints, run pipelines, open tunnels to localhost, and proxy the Buddy MCP server with `bdy mcp`. Installs with `npm i -g bdy` or Homebrew.
 - [catude](https://github.com/catude/catude) - Terminal app and CLI that shows where Claude Code tokens go, what loads into each session's context, and what subagents cost, with per-project switches for skills and MCP servers. MIT, single Go binary, no telemetry.
 - [unbottled.ai](https://unbottled.ai/en-GLOBAL/docs/api#coding-tools) - Multi-model API gateway for Claude Code, Codex CLI, and OpenCode. The source is available for self-hosting, and hosted API access is paid.
+- [Endless Mind](https://github.com/freeideas/EndlessMind) - Open-source (MIT or Apache-2.0) `endlessmind` CLI that runs a multiplayer browser game written by a coding agent and gives it a public link through a relay. Players join in the browser with no install or account, and the link works while the host program keeps running.
 
 ## Security & Pre-Deploy Checks
 
@@ -346,6 +349,7 @@ AI-generated apps often ship with exposed secrets, open databases, or missing se
 - [vetkit](https://vetkit.dev/en/check/) - Free check of a public GitHub repo with no sign-in. Reads the latest commit and counts secret keys behind `VITE_` or `NEXT_PUBLIC_` variables, Supabase tables without RLS, policies that let a user change their own role, committed secrets and vulnerable dependencies. Shows counts only; sign in to see the file, line and a suggested fix. Also runs from an MCP server and a VS Code extension.
 - [agentwhy](https://github.com/karolkozer/agentwhy) - Apache-2.0 local CLI (`npx @agentwhy/cli`) that refuses an AI coding agent's obvious reads of `.env` files and keys, and reads the session records Claude Code, Codex and GitHub Copilot keep to show which private file the agent reached, why, and which key to change. Not a sandbox.
 - [DevLab MCP Scanner](https://github.com/devlab-group/mcp-scanner) - Apache-2.0 CLI that scans MCP server source and packages for unsafe data flows, checks remote servers for authentication, and reports findings and coverage gaps in SARIF for CI.
+- [BlackAudit](https://blackaudit.app) - Closed-source security scanner for web apps. The free preview shows a score and finding counts (confirmed email required). Audit ($99 once per app) and Watch ($39/month) add live checks after ownership verification, with evidence and fix suggestions for each finding.
 
 ## Documentation for AI Coding
 
@@ -408,10 +412,4 @@ AI-generated apps often ship with exposed secrets, open databases, or missing se
 - [PrototypeVerdict usage study](https://prototypeverdict.com/ai-app-builder-usage-study/) - Same three prompts in Lovable, Base44, Bolt.new and Softr, with the credits, tokens, minutes and fixes each build used, plus a CSV download and a free cost calculator.
 - [Awesome AI Coding Tools](https://github.com/mahmoudsajjadi/awesome-ai-coding-tools) - Curated 3-tier taxonomy of AI coding IDEs, CLI pair programmers, MCP servers, local GPU VRAM sizing guides, and starter `AGENTS.md` / `.cursor/rules` templates.
 - [RulesFile](https://rulesfile.pages.dev) - Free in-browser generator for AGENTS.md, CLAUDE.md, Cursor .mdc rules and Copilot instructions, with 46 stack pages and format guides. No sign-up.
-- [From Demo to Production (从 Demo 到商用)](https://luochen211.github.io/demo-to-production/) - Free, MIT-licensed Chinese book for beginners on taking an AI-coded demo to a paid, long-running project: scoping, splitting tasks for AI and reviewing its output, deployment and stability, payments and refunds, permissions and privacy, cost, quoting and delivery. Chapters are first drafts; not tied to one AI coding tool.
-- [Little Cups of Claude](https://littlecupsofclaude.com) - Short, focused tips for Claude Code, the Claude API, the Agent SDK and MCP, one per weekday.
-- [aicharts coding agents](https://aicharts.io/agents) - Codex, Claude Code and Antigravity CLI compared using official Terminal-Bench results, with scores and cost per task across model and effort settings. Free, no account.
-- [Free LLM API Hub](https://freellmapihub.com/) - Dated, sourced list of 60+ free LLM APIs, many OpenAI-compatible, for running AI coding tools without a paid key. MIT, with a no-auth JSON API.
-- [Mode VC LLM Inference Cost Calculator](https://modevc.com/tools/llm-inference-calculator) - Free browser calculator comparing monthly spend, gross margin, prompt caching, and hybrid routing across Claude, GPT, Gemini, DeepSeek, and Grok with no signup.
-- [ReUI](https://reui.io/docs) - shadcn registry with free UI components and examples. Its hosted MCP server helps coding agents find components, inspect their APIs, and get installation commands. MCP requires a ReUI account and has a daily limit on the free tier. Premium blocks, icons, and templates require a paid license.
-- [Self-Hosted Orbi Guide](https://orbi.build/guides/self-hosted-coding-agent/) - Guide to running the open-source Orbi coding agent with GitHub
+- [From Demo to Production (从 Demo 到商用)](https://luochen211.github.io/demo-to-production/) - Free, MIT-licensed Chinese book for beginners on taking an AI-coded demo to a paid, long-running project: scoping, splitting tasks for AI and reviewing its output, deployment and stability, payments and refunds, permissions and privacy, cost, quoting and delivery. Chapters are f

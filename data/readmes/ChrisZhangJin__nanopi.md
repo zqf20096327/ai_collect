@@ -331,7 +331,7 @@ nanopi separates **where a key works** from **how you work**:
 Quick tour:
 
 ```sh
-nanopi account add work          # wizard: URL, protocol, key source; probes one chat request
+nanopi account add work          # wizard: URL, protocol, key source; no model needed, probes the model list
 nanopi account add               # same, but the wizard also asks for the id (default e.g. `deepseek`)
 nanopi account list              # vendor, host, key source, discovery status (never key values)
 nanopi account show work         # protocol, adapter, credential source, offline discovery snapshot
@@ -341,8 +341,8 @@ nanopi migrate --dry-run         # preview importing legacy profiles into accoun
 nanopi                           # then /profile edit → configure routing
 ```
 
-In the TUI: `/account`, `/model` (session-only orchestrator model; `/model refresh` re-runs discovery),
-`/usage` (worker tokens by account and model, budget left), `/agents`
+In the TUI: `/account` (no argument opens the [settings panel](#the-account-settings-panel)), `/model` (session-only orchestrator model; `/model refresh` re-runs discovery),
+`/usage` (worker tokens by account and model, budget left, balances), `/agents`
 (`show`, `merge`, `resolve`, `stop`).
 
 Use `/account show <id>` or `nanopi account show <id>` for a single account. Discovery status describes a cache or catalogue, not live health. `/account edit <id>` and `nanopi account edit <id>` keep the ID and profile references. Enter keeps the saved value; the endpoint and credential inputs are hidden. A different URL origin requires a new key or a different environment variable/Keychain item. Nothing is written until you confirm, and no network probe is sent. Restart open nanopi sessions to apply the change; running workers are not modified.
@@ -460,6 +460,64 @@ remove `legacy_compat = true` from the generated `[orchestrator]` section.
 Profiles without a stored credential or with a cwd-relative credential path
 continue to work through the legacy settings without being imported.
 
+#### Balances and usage limits
+
+Accounts on DeepSeek, Moonshot, SiliconFlow and OpenRouter are queried for
+their balance with their own key; nothing else is probed unless configured.
+A self-hosted gateway must name its provider (LiteLLM uses `/key/info`).
+Accounts without a balance endpoint can track usage instead: this period's
+recorded tokens and requests against limits you set. No prices are involved;
+amounts show in the provider's own currency.
+
+```toml
+[accounts.gateway.balance]
+provider = "litellm"        # deepseek | moonshot | siliconflow | openrouter | litellm | usage
+limit_tokens = 50000000     # optional (usage needs at least one limit)
+limit_requests = 5000       # optional
+period = "month"            # day | week | month | total; default month
+low = 0.2                   # "low" below this remaining fraction
+low_amount = 10.0           # endpoint providers: "low" below this amount
+```
+
+The profile editor's account rows and `/usage` show the balance or usage
+(`$42.10`, `12.3M / 50M tokens this month`): yellow when low, red when
+exhausted, grey when stale. Opening either refreshes the cache in the
+background. A billing error marks the account exhausted; an exhausted account
+is skipped for workers (`balance exhausted`) and a low one scores lower.
+
+#### Enabling, disabling and token quotas
+
+Accounts and single models can be switched off globally (for every profile),
+and a model can get a token quota. A disabled account disables all of its
+models; the orchestrator never gives worker tasks to a disabled model or to
+one that has used up its quota (until the next period). Quotas count input +
+output tokens recorded in `usage_daily`.
+
+```toml
+[accounts.glm]
+enabled = true              # optional, default true; false disables every model
+
+[accounts.glm.models."glm-5.3-flash"]
+enabled = true              # optional, default true
+token_limit = 20000000      # optional, 0 or unset = unlimited
+period = "month"            # day | week | month | total; default month
+```
+
+#### The `/account` settings panel
+
+`/account` without arguments opens a panel with the accounts on the left and
+three tabs on the right. Tab/Shift+Tab or 1/2/3 switch tabs, ←/→ move between the
+list and the tab, `e` edits the selected account, Esc closes. Every change is
+written to `accounts.toml` at once.
+
+| Tab | Shows | Keys |
+|---|---|---|
+| **Settings** | Account switch and balance | Space toggles the account; Enter confirms it is already saved and returns to the list; ↑↓ changes the account |
+| **Models** | Chat models only, with switch, limit, period and usage | ↑↓ model; Space toggles; Enter edits the quota (`20M`, `500k`, `0` = unlimited), Tab cycles the period, Enter saves, Esc cancels |
+| **Stats** | Per model: calls, success rate, avg/p50/p90 response time, time to first byte, retries, tokens this period and in total, task success and samples | ↑↓ scroll; narrow terminals drop columns |
+
+If a save fails, the edit stays open; fix it and press Enter again.
+
 ### Worker routing
 
 Use `/profile create <name>` or `/profile edit [name]` to pick an
@@ -468,7 +526,10 @@ overlay: a home screen lists each section with its current value; Enter opens
 a section and "Review changes" shows old → new with warnings before
 `Back`/`Cancel`/`Save`. Both model pickers list account-qualified chat models
 from cached discovery or the offline catalogue, grouped by account with tier,
-latency or catalogue speed, context and capability tags. Type to filter; Tab
+latency or catalogue speed, context and capability tags. Non-chat models
+(image, video, 3D, speech, search/deep-research only) never appear in a
+picker, even when a gateway labels them chat; vision/VL chat models do.
+Type to filter; Tab
 shows dated snapshots (an exact ID always finds one). The Workers and disabled
 models checklists toggle with Space; Ctrl+A selects and Ctrl+R clears what the
 filter shows, and an empty Workers pool inherits the saved Orchestrator. Esc
@@ -487,9 +548,46 @@ use `/profile show` for the full roster and availability details.
 
 | Work preference | Worker selection |
 |---|---|
-| **High Quality** | Curated Frontier models first, then all others, with qualified IDs breaking ties. |
-| **Fast** | Lowest measured mean complete response time first. Unmeasured models sort after measured ones; cold starts and ties use qualified-ID order. There is no automatic exploration. |
-| **Auto** | Uniformly random among workers that pass every guard (pool, project restriction, capabilities, disabled rules, health, account circuit, budget). No model call, service or history is involved: the pick is local. If the first candidate's endpoint cannot be resolved, Auto moves on at random among the rest. |
+| **Auto** | Balanced (default). Scores success, cost and speed; draws each candidate's success from its Beta posterior (Thompson sampling) and explores uniformly 5% of the time (`auto_explore`). |
+| **High Quality** | Capability first: tier and measured success dominate, cost and time barely count. |
+| **Economy** | Cost first: trades up to 0.4 expected success for the cheapest worker. Replaces Fast; `preference = "fast"` in an old profile is read as `economy`. |
+
+Every preference scores only workers that pass every guard (pool, project
+restriction, capabilities, disabled rules, health, account circuit, budget,
+exhausted balance). The score is local — no model call or service — and is
+`utility = p − λc·cost − λt·time − penalty`:
+
+- `p` is the smoothed success for the model: a Beta prior from its tier
+  (frontier 0.85, mid 0.70, small 0.60, unknown 0.65; strength 4) updated with
+  recorded dispatch outcomes, each weighted by a 30-day half-life. High Quality
+  and Economy use the posterior mean; Auto samples it.
+- `cost` is the catalogue cost tag × mean tokens per dispatch, and `time` the
+  mean dispatch duration, both normalised across the candidates.
+- `(λc, λt)` is `(0.05, 0.05)` for High Quality, `(0.20, 0.10)` for Auto and
+  `(0.40, 0.10)` for Economy.
+- `penalty` is `0.10 × load` (running and queued workers ÷ account
+  concurrency) plus `0.20 × low balance`.
+
+A dispatch outcome scores 1.0 for a fully completed run, `0.5 × k/n` for a
+partial one, 0.2 for a failed verify or merge conflict and 0 for a failure;
+a run that a later dispatch `supersedes` keeps 0.3 of its score. User stops,
+interrupted runs and account-level provider faults (billing, auth, connect)
+are not counted. Outcomes and daily usage per account are stored in
+`~/.nanopi/stats.db` (schema v3). `nanopi stats backfill-outcomes [dir]`
+(or `/stats backfill-outcomes`) imports finished agent archives, default
+`.nanopi/agents`, once; `nanopi stats outcomes [filter]` (or `/stats outcomes`)
+shows the smoothed success per account/model × difficulty.
+
+Each pick records a one-line reason in `brief.md` and the scrollback, for
+example `Auto: org/coder — success 0.91 (n=14) · beats org/big 0.93 (n=9) (costlier)`;
+`(explore)` and `(low balance)` mark exploration and balance pressure.
+`/profile edit` and the roster show each model's success rate.
+
+```toml
+[orchestrator]
+auto_explore = 0.05         # 0 disables exploration; 0..=1
+auto_strategy = "random"    # previous behaviour: uniform shuffle (default "scored")
+```
 
 A preference never selects the Orchestrator. The orchestrator model never picks
 worker models either: the agent tool has no `model` field while worker routing
@@ -503,7 +601,7 @@ to an unannotated model. Bare IDs are relative to the Orchestrator account.
 ```toml
 [orchestrator]
 model = "anthropic/claude-opus-4-7"
-preference = "auto"                    # high_quality | fast | auto
+preference = "auto"                    # high_quality | economy | auto
 
 [workers]
 pool = ["anthropic/claude-sonnet-4-5", "gateway/org/coder"]
@@ -533,8 +631,7 @@ cumulative microseconds by exact account/model. It measures successful provider
 responses from request start to first nonblank visible text (if any) and to
 complete response. Tool-only responses can contribute to completion time;
 private reasoning does not count as visible text. It stores no credentials,
-prompts or response content. Workers share the file safely, and Fast reads
-fresh samples at dispatch. Delete the JSON file to reset the averages.
+prompts or response content. Workers share the file safely. Delete the JSON file to reset the averages.
 
 The roster uses relative scores, not prices. Worker model, account, selection
 source and reason are recorded in
@@ -584,8 +681,9 @@ Parallel writers can each work in their own git worktree. See
 
 | TUI | CLI | What it does |
 |---|---|---|
-| `/account [list]` | `nanopi account [list]` | Show vendor, host, credential source and discovery status, never credential values. |
-| `/account add [id]` | `nanopi account add [id]` | Create an account without changing the profile. Without an id, the wizard asks for one after the provider (default derived from the provider or endpoint host, e.g. `deepseek`, `ollama`). The wizard probes the selected model with a small chat request, then attempts discovery. |
+| `/account` | — | Open the settings panel (Settings / Models / Stats tabs; see [above](#the-account-settings-panel)). |
+| `/account list` | `nanopi account [list]` | Show vendor, host, credential source and discovery status, never credential values. |
+| `/account add [id]` | `nanopi account add [id]` | Create an account without changing the profile. Without an id, the wizard asks for one after the provider (default derived from the provider or endpoint host, e.g. `deepseek`, `ollama`). No model is asked for: the wizard prints `Probing GET <url> …` (no query or credentials) and probes the model-list endpoint. On success it reports the number of chat models found; on failure it shows the status, a redacted and truncated response body and a hint, and offers retry / edit / save anyway (`s`) / abort. |
 | `/account show <id>` | `nanopi account show <id>` | Show a single account and its offline discovery snapshot. |
 | `/account edit <id>` | `nanopi account edit <id>` | Edit endpoint, protocol, adapter and credentials without probing or changing the account ID. |
 | `/account test <id>` | `nanopi account test <id>` | Test the account's model-list endpoint; this does not test chat. |
@@ -635,7 +733,7 @@ doesn't know to `custom`:
 
 ```json
 {
-  "generated_by": "0.18.9",
+  "generated_by": "0.19.0",
   "custom": [
     { "id": "some-new-model", "vendor": "openai", "context_window": 2000000 }
   ],
@@ -1331,7 +1429,8 @@ Host-side plugin state survives a reload, deliberately: the plugin's host-store 
 
 | Version | Status | Size | Notes |
 |---|---|---|---|
-| **v0.18.6** | current | 3.5 MB | /goal preflight alignment interview (confirmed agreement; `NANOPI_GOAL_CRITERIA` for headless runs); unattended `/goal` and `/loop` never open `ask_user`; bash tool 120 s default timeout with `timeout_secs` (1..=3600) and process-group kill; provider failure diagnostics and `(recorded failure: …)` health text; watchdog per-agent events, repeated-failure warnings and independent-model LLM check; status strip and slash-palette paste fixes; generic vision detection; latency stats in milliseconds; new `docs/environment.md` |
+| **v0.19.0** | current | 3.7 MB | Measured worker routing: dispatch outcomes (`supersedes`, stop source, daily usage) in `stats.db` v3, `nanopi stats backfill-outcomes` and `/stats outcomes`; scored Auto (Thompson sampling, 5% exploration), High Quality and Economy (replaces Fast) with a reason per pick; account balances and usage limits in the profile editor, `/usage` and routing; Claude prompt-cache breakpoints and worker cache hit rates; slim worker reports, status-strip thinking ticker, panel dialog view, rotating tips; `/account` settings panel (Settings / Models / Stats), global account/model switches and per-model token quotas; `account add` probes the model list instead of asking for a model; non-chat models hidden from pickers |
+| v0.18.6 | released | 3.5 MB | /goal preflight alignment interview (confirmed agreement; `NANOPI_GOAL_CRITERIA` for headless runs); unattended `/goal` and `/loop` never open `ask_user`; bash tool 120 s default timeout with `timeout_secs` (1..=3600) and process-group kill; provider failure diagnostics and `(recorded failure: …)` health text; watchdog per-agent events, repeated-failure warnings and independent-model LLM check; status strip and slash-palette paste fixes; generic vision detection; latency stats in milliseconds; new `docs/environment.md` |
 | v0.18.5 | released | 3.5 MB | Background review pipeline (hidden read-only reviewer, `review_queue`, ratings.db v4) replaces `review_agent`; `[feedback] enabled` / `/feedback on\|off` switch; background parallel/chain dispatch in the TUI; transient provider errors retried and failed workers auto-continue; images kept for routed Claude models |
 | v0.18.4 | released | 3.2 MB | Ratings evaluated per model (`/feedback models` summary, `/feedback recent` shows the model); agents strip phase labels (`▶ <command> · Ns`, `thinking · after …`, `replying`), wrapped long commands and last 3 completed tool calls |
 | v0.18.3 | released | 3.2 MB | `review_agent` checklist reviews (ratings.db v2); SystemOne decision integration with circuit breaker and fallback ladder; local decision history (ratings.db v3); standalone `tools/systemone-sync`; agent strip with redacted real commands and honest busy bar |
@@ -1347,105 +1446,4 @@ Host-side plugin state survives a reload, deliberately: the plugin's host-store 
 | v0.14.0 | released | 1.8 MB | Orchestrator as the default main agent; user-editable `models.json`; context usage bar |
 | v0.13.0 | released | — | Orchestrator mode; background agent dispatch; agents strip (Ctrl+G) |
 | v0.12.x | released | — | One hook-event vocabulary, plugin capabilities, hot-reloadable extensions (`docs/releases/v0.12.0.md`); explicit DNS, `sh`/ripgrep fallbacks (0.12.1) |
-| v0.11.0 | closed | ~1.6 MB | WASM extensions with gated `host-fs-read` / `host-http-get` and plugin-registered slash commands; Pi lifecycle hooks (`before_agent_start`, `turn_start`, `turn_end`, `message_end`); mid-stream steering; configurable tool exec mode |
-| v0.10.0 | released | 1.6 MB | Custom system prompt (`--system-prompt`, `SYSTEM.md`); explicit `api_kind` beats the vendor sniff; readable tool failures in `-p`; UPX-packed release |
-| v0.9.x | released | ~3.9 MB | First-run wizard, `/settings` + `/keybindings`, 8-vendor dispatch, retry envelope (0.9.2–0.9.3); v0.9.1 fixed the v0.9.0 tool loop |
-| v0.9.0 | released | ~4.0 MB | Skills (PI-parity), `--skill`/`--no-skills`, folded TUI card, `UserPromptSubmit` hook |
-| v0.8.x | released | ~3.9 MB | Full ratatui TUI, `/fork`, `--continue`/`--session`, hooks, JSONL sessions |
-| v0.5.0 | released | ~3.0 MB | Tools (read/write/edit/bash), `-p` mode, JSON output, hooks |
-| v0.1.0 | released | 2.4 MB | Single-file OpenAI streaming demo (kept as `nanopi_v0_1` binary) |
-
-Sizes are the published musl artifact. From v0.10.0 that artifact is
-UPX-packed (`make`), so 1.6 MB is not comparable to the unpacked figures
-above it — the same build is 4.4 MB before packing. The v0.11.0 figure is
-approximate: it is measured from a development build, not a published tag.
-`—` marks sizes not recorded here.
-
-## Local diagnostics (`--diagnostics`)
-
-Optional, local-only performance and stall records for chasing slow turns or
-a frozen UI. **Off by default**: nothing is written and every hook is a no-op
-until you explicitly turn it on. Once on, the level is `basic` unless you also
-ask for `detailed`, which is meant for short local troubleshooting sessions:
-
-```bash
-nanopi --diagnostics ~/.nanopi/diagnostics                 # or NANOPI_DIAGNOSTICS_DIR=…
-nanopi --diagnostics ~/.nanopi/diagnostics --diagnostics-level detailed
-nanopi --diagnostics-summary ~/.nanopi/diagnostics         # JSON summary, no model needed
-```
-
-- **Where:** one `run-<id>/` directory per process under the directory you
-  give (created `0700`; files `0600`; symlinks refused). Event logs rotate at
-  2 MiB x 3, and the newest 8 completed + 8 abandoned runs are kept. Nothing
-  is sent anywhere.
-- **`basic` (default):** only fixed categories and numbers: turn, provider
-  request, response headers, first byte, first content, retry waits, stream
-  idle timeouts, tool call/execute times, bash/read sizes, steer queue,
-  TUI tick gaps, redraw time, queue depths, event-loop stalls (detected on a
-  separate thread), memory use. Tools outside the built-in set are recorded
-  as `external`.
-- **`detailed`** (opt-in: `--diagnostics-level detailed` or
-  `NANOPI_DIAGNOSTICS_LEVEL=detailed`) adds short text fields, each capped at
-  200 chars with best-effort masking applied: the actual tool name (MCP/plugin
-  names too), the first 80 chars of a bash command (URL tokens, Bearer /
-  authorization values, key-like high-entropy runs and `NAME=value` values
-  masked), model, account, the provider error text, the retry or
-  auto-continue reason, a path tool's file basename (the `file` field drops
-  the directory) and the session id.
-- **Not deliberately collected, at either level:** prompts, model replies,
-  tool output, file contents, credentials, environment values or full URLs.
-  No field is built from these on purpose, but at `detailed` they can still
-  appear **incidentally**: a command prefix can carry paths, quoted or
-  positional arguments, or a secret in a shape the masker does not recognize;
-  a provider error or retry reason can echo back parts of your request or
-  other user data. Truncation and masking are best effort and do **not**
-  guarantee that secrets, paths, arguments or user data are removed.
-- **Summary:** `--diagnostics-summary DIR` prints per-operation counts,
-  error counts and p50/p95/max durations, grouped by build, plus the most
-  frequent detail values when a run used `detailed`. It also says when
-  records were dropped or history rotated away. Each run's `summary.json`
-  carries the same detail value counts, so the caveat above applies to the
-  event logs **and** to both summaries.
-- **Before sharing:** review and redact `events*.jsonl`, `summary.json` and
-  `--diagnostics-summary` output from a `detailed` run before passing them to
-  anyone, and switch `detailed` (or diagnostics entirely) off once you are
-  done troubleshooting.
-
-See [docs/environment.md](docs/environment.md) for the two environment variables.
-
-## Roadmap
-
-No feature checklist. nanopi is the lightweight Rust take on Pi: the aim is to
-carry Pi's core surface in one small static binary, not to match everything Pi
-does. A feature gets in when it earns the weight it adds.
-
-Known gap: Linux aarch64 is not in the CI matrix yet — build it yourself with
-`cargo build --release --target aarch64-unknown-linux-musl` (see above).
-
-## Cargo mirror (China)
-
-Add to `~/.cargo/config.toml` for faster crate downloads:
-
-```toml
-[source.crates-io]
-replace-with = "rsproxy-sparse"
-
-[source.rsproxy-sparse]
-registry = "sparse+https://rsproxy.cn/index/"
-
-[target.x86_64-unknown-linux-musl]
-linker = "musl-gcc"
-```
-
-## Design notes
-
-- **musl + LTO + panic=abort + strip** → small static binary. rustls avoids the OpenSSL dep.
-- **Hand-written SSE parser** — no `reqwest-eventsource`, keeps the dep tree lean.
-- **JSONL over JSON** — append-only files survive crashes mid-write.
-- **Provider abstraction** landed in v0.6; native Anthropic + any OpenAI-compatible endpoint.
-
-See [`docs/v0.5-research.md`](https://github.com/ChrisZhangJin/nanopi/blob/main/docs/v0.5-research.md) and [`docs/PLAN.md`](https://github.com/ChrisZhangJin/nanopi/blob/main/docs/PLAN.md) for design + implementation notes, and [`docs/claims-and-races.md`](https://github.com/ChrisZhangJin/nanopi/blob/main/docs/claims-and-races.md) for what nanopi is allowed to claim about its own actions — plus the race table behind those rules, and [`docs/plugin-capabilities.md`](https://github.com/ChrisZhangJin/nanopi/blob/main/docs/plugin-capabilities.md) for the outbound surface a plugin gets (and the per-tool grant that keeps the sandbox worth paying for).
-
-## Credits
-
-- [Pi](https://github.com/earendil-works/pi) — the upstream TypeScript
+| v0.11.0 | closed | ~1.6 MB | WASM extensions with gate

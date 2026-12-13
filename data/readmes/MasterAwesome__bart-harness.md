@@ -86,6 +86,14 @@ bart login chat:work --url https://gateway.example/v1 \
 
 Switch models with `/model`, adjust reasoning effort with `/effort` (**Alt+=** / **Alt+-** while typing), and list available `provider/model` pairs with `bart models`. Use `bart models <provider>` for model names and supported effort levels.
 
+## Media
+
+Attach images, recordings, videos and documents with `/attach PATH` or `bart -p "Summarize this" --attach talk.mp3`. Check the active model’s supported inputs under `/settings` and configure image, audio or video generation under `/settings` → **Tools**. Unknown capabilities default to off.
+
+Python uses `read(path)` for both text and media. Generated files are available as `media[N]`.
+
+On supported Responses models, `/effort persistent` enables persistent reasoning. The picker shows it only when advertised. Use `/effort default` to reset.
+
 ## CLI and scripting
 
 ```sh
@@ -115,7 +123,7 @@ bart --approval manual --jail --no-network
 | `/compact` | Compact context and continue |
 | `/settings` | Configure approval mode, sandbox and preferences |
 
-For a Responses API provider, `/settings` → **Tool input** defaults to **Freeform** for tools that support it (currently Python). Choose **Function calls** if the endpoint or model rejects custom tools. The choice is saved per provider.
+ChatGPT and other Responses API providers use **Function calls** by default. To send Python source directly to a model that supports custom tools, choose **Freeform** under `/settings` → **Tool input**. The choice is saved per provider.
 
 ### MCP tools, `AGENTS.md` and skills
 

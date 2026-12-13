@@ -1,6 +1,6 @@
 # eda-flow-agent（`edaflow`）— 嘉立创 EDA 专业版多 Agent 全流程设计 Skill
 
-[![抖音：衫识](https://img.shields.io/badge/抖音-衫识-FE2C55?style=flat-square&logo=tiktok&logoColor=white)](https://v.douyin.com/PdVHX7_ujO0/)
+[![抖音：衫识](https://img.shields.io/badge/抖音-衫识-FE2C55?style=flat-square&logo=tiktok&logoColor=white)](https://v.douyin.com/PdVHX7_ujO0/) [![更新日志](https://img.shields.io/badge/Changelog-v1.0.2-2EA44F?style=flat-square)](./CHANGELOG.md) [![Gitee 国内镜像](https://img.shields.io/badge/Gitee-国内免梯子镜像-C71D23?style=flat-square&logo=gitee&logoColor=white)](https://gitee.com/shan-eda/eda-flow-agent)
 
 > **一句话让你的 AI 配好全流程画板 Skill**：直连 **嘉立创 EDA 专业版桌面客户端（V4.1.60+）官方内置原生 CLI（`lceda-pro.exe`）**，**零第三方扩展、零 MCP、零 Node.js 桥接**。  
 > 适配 **Codex / Claude Code / Antigravity / Cursor** 等支持 `SKILL.md` 的 AI 客户端。  
@@ -10,11 +10,20 @@
 
 ## 一、给使用者：30 秒完成配置
 
-打开你的 AI IDE / 客户端（Codex / Claude Code / Antigravity 等），**直接复制下面这句话发送即可**：
+打开你的 AI IDE / 客户端（Codex / Claude Code / Antigravity 等），**按你的网络环境复制下面任意一句发送即可**：
 
-```text
-去 GitHub 找 shan-eda/eda-flow-agent，按照仓库里的说明帮我把 edaflow Skill 和嘉立创原生 CLI 连接环境一次性配好
-```
+- **国内直连免梯子（推荐，走 Gitee 镜像）**：
+  ```text
+  去 Gitee 找 shan-eda/eda-flow-agent（https://gitee.com/shan-eda/eda-flow-agent），按照仓库里的说明帮我把 edaflow Skill 和嘉立创原生 CLI 连接环境一次性配好
+  ```
+- **GitHub 主仓（海外或已配置代理）**：
+  ```text
+  去 GitHub 找 shan-eda/eda-flow-agent，按照仓库里的说明帮我把 edaflow Skill 和嘉立创原生 CLI 连接环境一次性配好
+  ```
+- **已装旧版一键更新**（查看最新改动见 [`CHANGELOG.md`](./CHANGELOG.md)）：
+  ```text
+  帮我拉取 shan-eda/eda-flow-agent（国内优先走 Gitee 镜像 https://gitee.com/shan-eda/eda-flow-agent）的最新代码，更新本地的 edaflow Skill
+  ```
 
 ### 环境前置要求（极简）
 - **嘉立创 EDA 专业版桌面客户端 V4.1.60+**（内置 `lceda-pro.exe` 原生 CLI；网页版不支持本地 CLI 会话）
@@ -27,7 +36,7 @@
 
 1. **默认开启只读子 Agent 独立盲审（2 必跑 + 2 按需）**：
    - **默认必跑 2 次**：① **原理图完成、导入 PCB 前**（独立查错脚、漏外围、拼写断网与图面标注）；② **布线铺铜完成、导出交付前**（独立查完整 DRC、未连接、网表一致、真实铜线角度、过孔环距与丝印）。
-   - **按复杂度按需调用**：多颗芯片并发比选时调用只读查件子 Agent；双面高密度、带晶振/射频或多模块复杂板在布局定型后额外调用布局审查子 Agent。简单小板不拖泥带水。
+   - **按硬阈值调用**：多颗芯片并发比选时调用只读查件子 Agent；满足任一条件（双面贴片 / 含外置晶振或板载天线 / 器件数 `>= 25` / 含开关电源功率回路）时，布局定型后必跑布局审查子 Agent。极简小板不拖泥带水。
    - 支持在文档顶部按需关闭，若当前客户端不支持子 Agent 则自动降级为主 Agent 按同清单自检。
 2. **三份工作目录活文档驱动**：开画前在项目根部沉淀并全程维护 `DESIGN.md`（顶层白话确认摘要 + 工程详细设计与 PCB 前置策略）、`BOM.csv`（真实查件与参考报价，严禁编造料号或假价格）、`CHECKLIST.md`（带具体位号/网络/线宽的专属检查项）；途中方案或封装有变，一律先同步三文档再改图纸。
 3. **官方原生 CLI 直连 + 现场查文档**：封装脚本 `scripts/eda_bridge.py` 直接调用 `lceda-pro.exe` 与内置 `doc api`，严禁盲猜接口或层枚举；写入前强制校验当前会话、工程与活动文档 UUID。
@@ -77,6 +86,7 @@
 | [`scripts/eda_bridge.py`](./scripts/eda_bridge.py) | 纯 Python 3.8+ 标准库客户端，封装 `discover` / `sessions` / `probe` / `execute` / `api` / `mode` / `functions` / `validate` |
 | [`scripts/package_skill.py`](./scripts/package_skill.py) | Skill 完整性校验（Frontmatter、相对链接、Python 语法）与 `.skill` 打包脚本 |
 | [`dist/edaflow.skill`](./dist/edaflow.skill) | 预打包的 Skill 离线包（ZIP 格式，解压后顶层目录即 `edaflow/`） |
+| [`CHANGELOG.md`](./CHANGELOG.md) | 版本更新日志（记录各版本修复与新增特性） |
 | [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) | 官方文档与第三方参考链接说明 |
 
 本仓库仅交付可复用 Skill，不包含任何特定板卡工程、历史会话快照、账号凭证或固定工程 ID。
@@ -93,6 +103,11 @@
 # Antigravity: ~/.gemini/config/skills/edaflow
 # Claude Code: ~/.claude/skills/edaflow
 # Codex:       ~/.codex/skills/edaflow
+
+# 国内免梯子（Gitee 镜像，推荐）：
+git clone https://gitee.com/shan-eda/eda-flow-agent.git ~/.gemini/config/skills/edaflow
+
+# 或从 GitHub 主仓克隆：
 git clone https://github.com/shan-eda/eda-flow-agent.git ~/.gemini/config/skills/edaflow
 ```
 

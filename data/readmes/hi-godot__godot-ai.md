@@ -41,7 +41,7 @@ You need **Godot 4.7+**, [uv](https://docs.astral.sh/uv/getting-started/installa
    `your-project/addons/godot_ai/`.
 3. **Enable it:** **Project → Project Settings → Plugins → Godot AI**.
 4. **Connect your client:** in the **Godot AI** dock, press **Configure** next
-   to your client, or **Configure all**. Restart the client if it doesn't
+   to your client. Restart the client if it doesn't
    notice the change.
 
 <p align="center">
@@ -61,7 +61,7 @@ Cursor, VS Code, Antigravity, Gemini CLI, and Hermes Agent, and shows a
 
 - Use the dock-generated command: it pins the matching version, ports, and
   tool domains. v4 clients connect through `godot-ai attach` over stdio; a bare
-  `http://127.0.0.1:8000/mcp` entry cannot authenticate.
+  `http://127.0.0.1:8642/mcp` entry cannot authenticate.
 - Updates repin owned client entries automatically. The default scope is
   global, so this also redirects other projects still on an older version;
   update them too. Reconfigure after changing ports, telemetry preferences, or
@@ -145,7 +145,7 @@ it at your own risk.
 ```text
 MCP client
   → godot-ai attach (stdio)
-  → Python server (authenticated HTTP, port 8000)
+  → Python server (authenticated HTTP, port 8642)
   → Godot editor plugin (authenticated WebSocket, port 9500)
 ```
 

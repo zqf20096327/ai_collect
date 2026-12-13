@@ -216,6 +216,7 @@ Every row says which Maya release it was measured on.
 | --- | --- | ---: | ---: | --- | --- |
 | **8x RTX 5090 32 GB**, Xeon Gold 6530, 1 TB RAM | Maya-S, 512K context, `--parallel 4` | **184.2 tokens/s** | 2510 tokens/s | v1.1.34 | @etevrfed34-commits (#585) |
 | **10x RTX 3090 24 GB** (tensor parallel 2, PCIe 4.0 x4 each, 200 W), Xeon (24 threads), 64 GB RAM | EXL3 2.9 bpw, 1M context | **97.0 tokens/s** | 2390 tokens/s (128K) | v1.1.28 | @DoktorMincs (#494) |
+| **2x RTX 3090 24 GB + 1x RTX PRO 5000 Blackwell 48 GB**, EPYC 7302P, 224 GB DDR4-2666, Arch Linux | Maya-XS, 1M context, DSpark | **91.3 tokens/s** | 1344 tokens/s (716 at 2K) | v1.1.93 | @apriori (#1552) |
 | **4x RTX 4090 24 GB** (350 W each), EPYC 7702, 252 GB RAM | Maya-S, 256K context, DSpark | 89.8 tokens/s | 1101 tokens/s (523 at 2K) | v1.1.74 | @morlz (#1096) |
 | **RTX 6000D 85 GB** (PCIe 5.0 x16), Threadripper PRO 9965WX, 251 GB RAM | EXL3 2.9 bpw, 512K context | **89.3 tokens/s** | 1687 tokens/s (2836 at 33K) | v1.1.25 | @Ross-Yang-94 (#423) |
 | **1x RTX 4090 48 GB** (PCIe 4.0 x16), EPYC 9B14, 283 GB RAM | Maya-S, 256K context | 87.9 tokens/s | 1414 tokens/s (450 at 2K) | v1.1.65 | @wangminle (#1021) |
@@ -255,6 +256,7 @@ Every row says which Maya release it was measured on.
 | **RTX 4000 Ada 20 GB**, Xeon w7-3455, 255 GB DDR5, Windows 11 | Maya-XS, 256K context | 21.1 tokens/s | 518 tokens/s (20K) | v1.1.29 | @pietroMastro92 (#534) |
 | **2x Tesla V100 32 GB** (PCIe 3.0 x8 each), Ryzen 9 5900XT, 128 GB DDR4-3200 | Maya-S, 64K context | 20.8 tokens/s | 344 tokens/s | v1.1.34 | @pirosap (#586) |
 | **RX 7900 XTX 24 GB** (gfx1100, PCIe 4.0 x16), Core i7-14700KF, 63 GB RAM, ROCm 10.2 | Maya-XS, 64K context, DSpark | 18.4 tokens/s | 395 tokens/s (146 at 2K) | v1.1.46 | @Cayaf89 ([#757](https://github.com/mw00/project-maya/issues/757)) |
+| **2x RTX 5060 Ti 16 GB** (PCIe 4.0 x8 each, 180 W), Threadripper 3970X, 126 GB RAM, Ubuntu Linux | turboderp EXL3 2.25 bpw, 262K context, DSpark | 18.2 tokens/s | 344 tokens/s (122 at 2K) | v1.2.10 | @dWacing (#1676) |
 
 </details>
 
@@ -332,6 +334,10 @@ On one card part of Maya-S's experts run from RAM.
 | **AMD Radeon 8065S** (Ryzen AI Max+ PRO 495, 192 GB unified, 160 GB for the GPU, Gorgon Halo), Linux | unsloth UD-IQ1_S, 32K context, 8-bit KV, drafting off | 70.7 tokens/s (+25.0% vs v1.2.5) | **1,777 tokens/s** (+92.7%; 1,907 at 2K, +79.3%) | v1.2.6 | maintainer |
 | **AMD Radeon 8065S** (Ryzen AI Max+ PRO 495, 192 GB unified, 160 GB for the GPU, Gorgon Halo), Linux | unsloth UD-IQ1_S, 32K context, 8-bit KV, MTP drafting (`--mtp`) | **106.0 tokens/s** (+38.8% vs v1.2.5) | 1,677 tokens/s (+89.8%; 1,809 at 2K, +76.7%) | v1.2.6 | maintainer |
 | **Intel Arc B580 12 GB**, Core i5-12600T, 64 GB RAM, Windows 11 | unsloth UD-IQ1_S, 32K context, 8-bit KV, drafting off (default) | **74.2 tokens/s** (+38.2% vs v1.2.5) | **1,123 tokens/s** (+118.2%; 1,243 at 2K, +78.0%) | v1.2.6 | maintainer |
+| **2x Quadro RTX 5000 16 GB** (Turing, PCIe 3.0 x16 each), Xeon W-2133, 94 GB RAM, Linux | FITQ 4.0 bpw, 128K context, 8-bit KV, MTP + lookup | **101.3 tokens/s** | 2,158 tokens/s (1,952 at 2K) | v1.2.11 + local patches | @arpleasa (#1670) |
+| **2x Intel Arc PRO B70 32 GB** (64 GB VRAM), EPYC 7443P, 448 GB DDR, Ubuntu 26.04.1 LTS | FITQ 4.0 bpw, 512K context | **100.9 tokens/s** | 2,258 tokens/s (2,304 at 2K) | v1.2.12 | @vikcious (#1680) |
+| **Quadro P5200 16 GB** (Pascal, a laptop: HP ZBook 17 G5, PCIe 3.0 x16), Core i7-8850H, 64 GB DDR4-2667, Windows 11 | FITQ 4.0 bpw, 64K context, 8-bit KV, greedy, thinking off | 31.2 tokens/s | 511 tokens/s (585 at 2K) | v1.2.12 + #1685 | @Haukr777 (#1686) |
+| **1x Quadro P4000 8 GB** (Pascal, PCIe 3.0 x8), Xeon W-2133, 94 GB RAM, Linux | FITQ 4.0 bpw, 128K context, 8-bit KV, MTP + lookup | 29.6 tokens/s | 340 tokens/s (387 at 2K) | v1.2.11 + local patches | @arpleasa (#1670) |
 
 MTP drafting rows compare v1.2.6 with the updated Q8_0 `--mtp` drafter (draft window 4) against v1.2.5's built-in MTP drafter (window 8). On 12 GB Intel Arc cards drafting defaults to off.
 
@@ -396,15 +402,18 @@ slowest while the caches fill with what you use.
 | **GPU** | NVIDIA, compute capability 7.0 or newer (V100, RTX 20 and newer): one, or up to 16 that share the model. More VRAM is faster. Pascal (Tesla P40 / P100, GTX 10) is experimental, not validated yet. **AMD:** RX 7900 XT / XTX, Radeon AI PRO R9700 / RX 9070, Strix Halo and Gorgon Halo (Radeon 8060S / 8065S); RX 6800 / 6900 and Radeon PRO V620 / W6800 not validated yet; GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017 and Qwen4-35B-A3B read pictures there too - [docs/AMD_MAYA.md](docs/AMD_MAYA.md) |
 | **RAM** | 32 GB runs it. More RAM keeps more experts close and is faster |
 | **Disk** | **A fast NVMe SSD** with room for the model (~75 GB for GLM-5.3-Flash · Maya-XS, ~100 GB for GLM-5.3-Flash · Maya-S, ~160 GB for GLM-5.3-Flash · Maya-L, ~350 GB for DeepSeek V4.1 · Maya-S, ~470 GB for unsloth's Q8 GGUF of it, ~95 GB for MiniMax M3.1 · Maya-XS, ~110 GB for Hy4-Flash · Maya-XS, ~200 GB for MiniMax-M3.1-Flash's EXL3 quant) and its picture encoder (1.1 GB). Not a hard disk |
-| **System** | Linux (x86-64; a CPU with AVX2 is best), the NVIDIA driver, CUDA 12.x (CUDA 13 works for RTX 20 and newer, not for the V100 or Pascal), g++, Python 3.10+. Windows 10/11: [docs/WINDOWS.md](docs/WINDOWS.md). Not WSL2. AMD: ROCm 7 |
+| **System** | Linux (x86-64; a CPU with AVX2 is best), the NVIDIA driver, CUDA 12.x (CUDA 13 works for RTX 20 and newer, not for the V100 or Pascal), g++, Python 3.10+. Windows 10/11: [docs/WINDOWS.md](docs/WINDOWS.md). Not WSL2 (except Intel Arc). AMD: ROCm 7 |
 
 The setup checks all of this, prints the exact command for anything missing, and installs nothing system-wide.
 
 ## Install
 
-Run the two commands in [Quick start](#quick-start) and answer a few questions (Enter takes the recommended choice).
-The setup shows every download before it starts it, builds everything once (20-40 minutes plus the download) and
-**starts the model**. Then open `http://127.0.0.1:8080`. Ctrl+C stops it, and `./setup.sh` starts it again right away.
+Run the two commands in [Quick start](#quick-start) and answer a few questions (Enter takes the recommended choice,
+except the model download prompt, which defaults to skip so large downloads require typing `y` or passing
+`--download-model`).
+The setup checks disk space, tokens, and download confirmation before compiling, builds everything once (20-40 minutes
+plus the download) and **starts the model**. Then open `http://127.0.0.1:8080`. Ctrl+C stops it, and `./setup.sh`
+starts it again right away.
 
 - **Windows:** `START-MAYA.bat` instead of `./setup.sh` - see [docs/WINDOWS.md](docs/WINDOWS.md).
 - **AMD:** [docs/AMD_MAYA.md](docs/AMD_MAYA.md).

@@ -60,6 +60,10 @@ FRIHET_DEMO=1 npx -y @frihet/mcp-server
 
 Local installs need Node 22.23.4+, 24.22.1+ or 26.12.1+. Other clients are covered under [Client setup](#client-setup).
 
+**Try it in Google Colab.** Run the server in demo mode from a notebook, with no install and no key. Other notebooks in [`examples/colab`](examples/colab/README.md).
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Frihet-io/frihet-mcp/blob/main/examples/colab/01-quickstart-demo.ipynb)
+
 ---
 
 ## Distribution
@@ -640,7 +644,7 @@ npm run build   # must pass before submitting
 FRIHET_API_KEY=fri_xxx node dist/index.js
 ```
 
-Test with the [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector): `npx @modelcontextprotocol/inspector node dist/index.js`. Open an issue before large changes. Report vulnerabilities as described in [SECURITY.md](./SECURITY.md).
+Test with the [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector): `npx @modelcontextprotocol/inspector node dist/index.js`. Before you push, run `npm run verify:all`: it runs every step of the pull-request CI workflows in the same order (including the Worker typecheck and the per-package test-count gate), so a green local run means a green CI. Open an issue before large changes. Report vulnerabilities as described in [SECURITY.md](./SECURITY.md).
 
 ---
 

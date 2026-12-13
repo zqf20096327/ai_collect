@@ -50,7 +50,7 @@
 
 | 常见阅读痛点 | 音频研究工作台的做法 |
 |---|---|
-| 摘要堆砌术语，看不清方法到底怎样跑通 | 公开 **Reader** 长文控制在 **5,000–18,000 中文字**，直接按具体问题、核心机制与实验发现组织 5–9 节，配结构化实现规格与可选术语桥；13 节内部审计主分析与 Reader 分开保存，互不替代。 |
+| 摘要堆砌术语，看不清方法到底怎样跑通 | 公开 **Reader** 长文控制在 **5,000–18,000 中文字**，其中新稿散文至少 4,500 个汉字，直接按具体问题、核心机制与实验发现组织 5–9 节，配结构化实现规格与可选术语桥；13 节内部审计主分析与 Reader 分开保存，互不替代。 |
 | 指标幻觉、公式抄错、配图张冠李戴 | 分析前把官方 HTML 与 PDF 封存为四文件并计算 SHA-256；表格逐格回查原文、展示公式由程序写入原 TeX、原图逐张通过图文事实与图号核验。 |
 | “开源链接失效”或“篇篇高分” | 逐项探测代码、权重与 Demo 地址，仅实测 `available` 才标为已开源/可用；评分采用 **8 维分类型加权（`type-aware`）** 并由代码重算封顶。 |
 | 推送后才发现 404 或排版损坏 | 严格执行 `生成 → 三层审查 → 凭证差异推送 → Pages 部署确认 → 逐页 HTTP 200 与标题核验`，任一环失败均阻断放行。 |
@@ -148,7 +148,7 @@
 | 场景 | 命令与入口 |
 |---|---|
 | **当天日更** | `npm run digest:prepare -- YYYY-MM-DD`（`digest:api` 为等价别名）；见 [日更步骤](SKILL.md#1-日更) |
-| **开跑前体检与探源** | `npm run doctor -- --offline`（加 `--network` 探 arXiv）、`npm run config:check`、`npm run source:probe -- --date YYYY-MM-DD`、`npm run llm:accounts`、`npm run llm:accounts:quota -- sync` |
+| **开跑前体检与探源** | `npm run doctor -- --offline`（探测 arXiv 时改用 `--network`，不要同时传两项）、`npm run config:check`、`npm run source:probe -- --date YYYY-MM-DD`、`npm run llm:accounts`、`npm run llm:accounts:quota -- sync` |
 | **进度监控与记分卡** | `npm run digest:status -- --date YYYY-MM-DD --watch`、`npm run digest:scorecard -- --date YYYY-MM-DD` |
 | **失败诊断与恢复清单** | `npm run recover -- --date YYYY-MM-DD`、`npm run fact-feedback:new`、`npm run reader-retry:new`、`npm run manifest:new -- --spec SPEC.json`、`npm run table:check -- --draft FILE` |
 | **上线核验与收尾** | `npm run verify:web -- --date DATE --deploy OID`、`npm run publish:finish -- --date DATE` |
@@ -179,10 +179,10 @@
 把日期替换为**北京时间当天**：
 
 ```bash
-npm run digest:prepare -- YYYY-MM-DD
+npm run digest:prepare -- YYYY-MM-DD --wait-deploy
 ```
 
-程序依次执行：同步门户远端 → 边界补抓并按已发布页去重 → 关键词预筛与模型筛选 → 封存每篇官方 HTML 与 PDF → 多阶段深度分析、八维评分、九维分类与 Reader 长文写作 → 生成页面并通过三层审查 → 精确差异推送并登记本次不生图。推送完成后，继续确认 GitHub Pages 部署成功并逐页完成网页核验。
+程序依次执行：同步门户远端 → 边界补抓并按已发布页去重 → 关键词预筛与模型筛选 → 封存每篇官方 HTML 与 PDF → 多阶段深度分析、八维评分、九维分类与 Reader 长文写作 → 生成页面并通过三层审查 → 精确差异推送。上例显式等待 GitHub Pages 构建、部署和逐页网页核验，成功后登记不生图并重读状态。省略 `--wait-deploy` 时推送并登记后返回，仍须补齐部署、核验和状态检查。
 
 三条硬边界请提前知晓：
 

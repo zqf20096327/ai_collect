@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/_static/oxynet-mark.svg" alt="Oxynet" width="96" height="96">
   <h1>pyoxynet</h1>
-  <p>The open-source models from the Oxynet research papers, for cardiopulmonary exercise test (CPET) data.</p>
+  <p>Open research models for cardiopulmonary exercise test (CPET) data, built on the methods of the Oxynet papers.</p>
   <p>
     <a href="https://pypi.org/project/pyoxynet/"><img src="https://img.shields.io/pypi/v/pyoxynet" alt="PyPI version"></a>
     <a href="https://pypi.org/project/pyoxynet/"><img src="https://img.shields.io/pypi/pyversions/pyoxynet" alt="Python versions"></a>
@@ -43,7 +43,7 @@ versioned JSON. API keys are free: [app.oxynet.net/signup](https://app.oxynet.ne
   [app.oxynet.net/llms.txt](https://app.oxynet.net/llms.txt). Upload the vendor file
   unchanged and let Oxynet compute the physiology.
 
-Research software, not a diagnostic device. No result carries a confidence score.
+Research software, not a medical device. No result carries a confidence score.
 Oscillatory ventilation analysis is beta: it was developed on one heart failure cohort and
 its transportability is untested.
 
@@ -114,7 +114,7 @@ The columns `test_pyoxynet` reads:
 
 | `model=` | What it is | Paper |
 |---|---|---|
-| `'CNN'`, the default | Oxynet's convolutional network, fine-tuned on ramp tests | The open version of the CNN in Keir et al. (2026), which may differ from the one evaluated there |
+| `'CNN'`, the default | A convolutional network, fine-tuned on ramp tests | The open version of the CNN in Keir et al. (2026), which may differ from the one evaluated there |
 | `'LSTM'` | A recurrent network: one LSTM and one GRU layer | Follows the recurrent approach of Zignoli et al. (2019); not evaluated on its own |
 
 ```python
@@ -127,16 +127,16 @@ out_df, thresholds = pyoxynet.test_pyoxynet(input_df=df, model='LSTM')
   reports no confidence score.
 
 Where each file came from, how the two older ones were converted and how the conversion was
-checked: [pyoxynet/pyoxynet/models/README.md](pyoxynet/pyoxynet/models/README.md). The models
-offered before 1.0.0 (`murias_lab`, `AIS`, `NSWIS`, `TCN`, `LSTMGRUModel`) were removed. Asking
-for one raises an error that names the available ones, and the earlier releases remain on PyPI.
+checked: [pyoxynet/pyoxynet/models/README.md](pyoxynet/pyoxynet/models/README.md). The other
+models offered before 1.0.0 were removed. Asking for one raises an error that names the
+available ones.
 In 0.1.12, `'CNN'` loaded a different network (`regressor`), so 1.0 gives different thresholds
 than 0.1.12 on the same file.
 
 ## Synthetic and example tests
 
 pyoxynet includes a conditional generative adversarial network (GAN) that generates synthetic
-ramp tests, and 138 anonymised example tests.
+ramp tests, and 138 example tests.
 
 ```python
 generator = pyoxynet.load_generator()
@@ -210,7 +210,7 @@ If you use the CNN, cite:
 
 ## License and contact
 
-MIT, see [LICENSE.txt](LICENSE.txt). Andrea Zignoli, andrea.zignoli@unitn.it.
+MIT, see [LICENSE.txt](LICENSE.txt). Copyright 2022-2026 Andrea Zignoli.
 
 ## Disclaimer
 

@@ -23,7 +23,7 @@ Forge Neo Remi is a downstream branch of [Forge Neo](https://github.com/Haoming0
 ## Features
 
 - **Web interface**: light and dark themes, a phone layout, keyboard shortcuts and a command palette, and English / 简体中文 switching without a reload. Panels appear only for the models that support them, and **Workflow Advice** suggests settings for the loaded model.
-- **Queue and pipelines**: reorder, pause, edit, and duplicate jobs; search the job history. **Recipes** save reusable parameter sets, and **Linear Pipelines** chain prompt upsampling, generation, refinement, and finishing into one job. Open a run to see its own cache preview. Import legacy queues from the Queue menu. Live job progress stays visible when the WebSocket reconnects.
+- **Queue and pipelines**: reorder, pause, edit, and duplicate jobs; search the job history. **Recipes** save reusable parameter sets, and **Linear Pipelines** chain prompt upsampling, generation, refinement, and finishing into one job. Open a run to see its own cache preview. Import legacy queues from the Queue menu. Live job progress stays visible when the WebSocket reconnects. Generation runs in the server process by default; `--worker-process` / `--worker-gpus` opt into supervised Forge child workers and `--worker-mlx` into an Apple Silicon MLX sidecar (per-job `mlx_model`).
 - **Gallery and editing**: search and filter outputs, sort them into **Boards**, trace how an image was made (**lineage**), and compare two images side by side with a parameter diff. The img2img editor has layers, masks, and selections, and shows results in place on the canvas. New outputs appear automatically in the newest-first view.
 - **Prompt tools**: tag completion, history and favorites, a **Prompt Upsampler**, and a **JSON Builder** for layout-aware models (MOSS-Image, FLUX.3, Bria Fibo 2.0). The Networks editor reports when the browser cannot copy a generated prompt. Oversized training numbers are omitted from model summaries.
 - **Anima**: 2B, 2.9B, and 3.8B checkpoints, LoRA and ControlNet-LLLite reuse across model sizes, dedicated samplers and guidance methods, and **Anima Remi Presets** that switch off conflicting options before sampling ([details](docs/remi-webui/usage.md#anima-integration)).
@@ -55,14 +55,14 @@ The [usage guide](docs/remi-webui/usage.md#the-remi-webui) describes every page.
 **Linux and macOS**
 
 ```bash
-git clone --branch v0.0.1 https://github.com/beautifulrem/forge-neo-remi.git
+git clone --branch v0.1.0 https://github.com/beautifulrem/forge-neo-remi.git
 cd forge-neo-remi
 ./webui.sh
 ```
 
 **Windows**: clone the repository the same way, then run `webui-user.bat`.
 
-Use the tag of the [latest release](https://github.com/beautifulrem/forge-neo-remi/releases/latest) — `v0.0.1` above is just an example (the 0.0.x *alpha* series; changes are listed in the [CHANGELOG](CHANGELOG.md)); update with `git fetch origin --tags` and `git switch --detach <new tag>`. A single **Nightly** prerelease follows the `remi` tip once its push checks pass, and the `remi` branch itself is the development line. Before a new version first opens your data, Remi saves a snapshot of `remi-data/`, so you can roll back. See [Updating and Rolling Back](docs/remi-webui/usage.md#updating-and-rolling-back).
+Use the tag of the [latest release](https://github.com/beautifulrem/forge-neo-remi/releases/latest). `v0.1.0` is still in alpha. See the [changelog](CHANGELOG.md) for highlights. When you upgrade from `v0.0.1`, Remi saves a snapshot of your databases and settings. Restore that snapshot with the newer version before rolling back. [Updating and Rolling Back](docs/remi-webui/usage.md#updating-and-rolling-back) also covers Nightly builds and the `remi` development branch.
 
 Backup listings and rotation skip unreadable or malformed snapshot manifests without deleting those folders.
 
@@ -81,7 +81,7 @@ The usage guide covers [other install methods](docs/remi-webui/usage.md#quick-st
 | **FLUX.3, FLUX.2, FLUX.1 Kontext** | Multi-reference editing; layout boxes in JSON Builder |
 | **FLUX.1 Fill, Depth, Canny** | Fill inpaints the img2img image and mask, and outpaints with Resize and Fill; Depth and Canny (full models, or the Depth / Canny LoRA on FLUX.1 [dev]) take a ControlNet unit's image with Model "None"; they load as single files, GGUF or Diffusers folders ([details](docs/remi-webui/usage.md#dit-families-controlnet-union--acceleration)) *(FLUX.1 [dev] Non-Commercial licence)* |
 | **Z-Image, ERNIE-Image** | Z-Image Base and Turbo; ERNIE-Image 8B; `Z-Image-Turbo-Fun-Controlnet-Union` |
-| **MOSS-Image, Kromoss** | Structured layouts in JSON Builder; 8-step DMD2 LoRA advice |
+| **MOSS-Image, Kromoss** | Structured layouts in JSON Builder; 8-step DMD2 LoRA advice; official Color/Depth control and reference editing (**[Moss-Image] Reference Method**: `Disable` by default — `ai-toolkit` vision + latent, `Moss-Image-Edit` latent only, `Vision Only` vision only) |
 | **Krea 2, Identity Edit** | Reference editing with an Edit LoRA (**[Krea2] Enable Reference**) |
 | **Bria Fibo 2.0** | 8.1B Dev and 4-step Edit Turbo; VGL 2.0 JSON prompts *(weights are CC BY-NC 4.0, non-commercial only)* |
 | **Bria FIBO, Fibo-Edit** | FIBO 1.0, 6-step FIBO 1.5 and 8-step Fibo-lite; Fibo-Edit 1.0 and 1.5 (base, 4-step Turbo) edit the img2img image, with an inpaint mask (**[FIBO Edit] Enable Reference**); 1.5 also takes ImageStitch references; Diffusers folders and single files; VGL JSON prompts *(weights are CC BY-NC 4.0, non-commercial only)* |
@@ -106,7 +106,7 @@ Models that are not supported yet, image and video, are listed in the [roadmap](
 
 ## Contributing
 
-Bug reports go to the [issue tracker](https://github.com/beautifulrem/forge-neo-remi/issues). Reproduce the bug on the latest release or the `remi` branch with third-party extensions disabled, and include the version line Remi prints at startup (also on **Settings → Server and models**, e.g. `0.0.1 (alpha), stable 1a2b3c4d5`), OS, GPU, Python and PyTorch versions, the model and its format, your launch options, and the console output. Report security problems privately as described in [SECURITY.md](SECURITY.md). Please don't send Remi issues or pull requests to the upstream projects.
+Bug reports go to the [issue tracker](https://github.com/beautifulrem/forge-neo-remi/issues). Reproduce the bug on the latest release or the `remi` branch with third-party extensions disabled, and include the version line Remi prints at startup (also on **Settings → Server and models**, e.g. `0.1.0 (alpha), stable 1a2b3c4d5`), OS, GPU, Python and PyTorch versions, the model and its format, your launch options, and the console output. Report security problems privately as described in [SECURITY.md](SECURITY.md). Please don't send Remi issues or pull requests to the upstream projects.
 
 To contribute code, read [CONTRIBUTING.md](CONTRIBUTING.md) and run `tools/check.sh` before opening a pull request.
 

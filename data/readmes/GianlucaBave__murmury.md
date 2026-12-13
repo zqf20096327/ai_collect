@@ -2,15 +2,17 @@
   <img src="docs/assets/banner.png" alt="Murmury: a small elf for big calls. Live answers from your own documents, hidden from screen sharing." width="100%">
 </p>
 
-<h1 align="center">The open-source Cluely alternative for Mac</h1>
+<h1 align="center">The open-source AI harness for calls</h1>
 
 <p align="center">
-  Live answers from your own documents during Zoom, Meet and Teams calls,<br>
-  in a small window that screen sharing doesn't capture.
+  Your call's audio, your model, your documents.<br>
+  Live answers with their source during Zoom, Meet and Teams calls, in a window screen sharing doesn't capture.<br>
+  For Mac and Windows. The open-source Cluely alternative.
 </p>
 
 <p align="center">
-  <a href="https://github.com/GianlucaBave/murmury/releases/latest/download/Murmury.dmg"><img src="https://img.shields.io/badge/Download_for_Mac-Murmury.dmg-1fa463?style=for-the-badge&logo=apple&logoColor=white" alt="Download Murmury for Mac"></a><br>
+  <a href="https://github.com/GianlucaBave/murmury/releases/latest/download/Murmury.dmg"><img src="https://img.shields.io/badge/Download_for_Mac-Murmury.dmg-1fa463?style=for-the-badge&logo=apple&logoColor=white" alt="Download Murmury for Mac"></a>
+  <a href="https://github.com/GianlucaBave/murmury/releases/latest/download/Murmury-Windows.zip"><img src="https://img.shields.io/badge/Download_for_Windows-Murmury.zip-1fa463?style=for-the-badge&logo=windows&logoColor=white" alt="Download Murmury for Windows"></a><br>
   <sub>If Murmury helps you, a ⭐ helps others find it.</sub>
 </p>
 
@@ -18,6 +20,7 @@
   <a href="https://github.com/GianlucaBave/murmury/releases/latest"><img src="https://img.shields.io/github/v/release/GianlucaBave/murmury?color=1fa463&label=release" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-1fa463" alt="License: GPL-3.0"></a>
   <img src="https://img.shields.io/badge/macOS-Apple%20Silicon-0e2a1d" alt="macOS, Apple Silicon">
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0e2a1d" alt="Windows 10 and 11">
   <a href="https://github.com/GianlucaBave/murmury/stargazers"><img src="https://img.shields.io/github/stars/GianlucaBave/murmury?style=social" alt="GitHub stars"></a>
 </p>
 
@@ -50,13 +53,18 @@ You see the answers, the others see your slides. Measured, not promised: 0 px of
 <td width="33%" align="center" valign="top">
 <img src="docs/assets/elf-whisper.png" height="140" alt="">
 <h3>Private by design</h3>
-Speech is transcribed on your Mac with Whisper. No bot joins the call and nothing is saved. With Ollama or LM Studio on this Mac, nothing leaves the Mac at all.
+Speech is transcribed on your computer with Whisper. No bot joins the call and nothing is saved. With Ollama or LM Studio on your computer, nothing leaves it at all.
 </td>
 </tr>
 </table>
 
+**A harness, not another AI.** Murmury is an audio harness for calls: it takes the call's audio, transcribes
+it on your computer, runs the real questions through the model you choose with the documents you trust, and
+brings the answer back while the call is still going. Swap the model or the documents any time.
+
 **Your AI, your choice.** Use your own key for Claude, OpenAI, Gemini, Grok (xAI), Groq, Mistral or
-OpenRouter, or a model you run yourself, on your Mac or another computer, through Ollama or LM Studio.
+OpenRouter, a model you run yourself on your computer or another one through Ollama or LM Studio, or your
+company's own OpenAI-compatible server.
 Gemini, Groq and OpenRouter have free tiers; local models cost nothing.
 
 **Free and open source** (GPL-3.0).
@@ -65,10 +73,16 @@ Gemini, Groq and OpenRouter have free tiers; local models cost nothing.
 
 1. **Download** [Murmury.dmg](https://github.com/GianlucaBave/murmury/releases/latest) and drag it to
    Applications. Needs a Mac with Apple Silicon (M1 or newer) and macOS 13 or later.
-2. **Open it once from Settings.** The build is not notarized yet, so the first time macOS blocks it:
+2. **Open it once from Settings.** The first time, macOS asks you to confirm:
    System Settings, Privacy & Security, "Open Anyway". Then allow **Screen & System Audio Recording**.
 3. **Start a call.** Add your documents, pick an AI service (or Ollama / LM Studio), press
    **Start Listening**. The speech model (about 1.6 GB) downloads the first time.
+
+**On Windows 10/11 (64-bit):** download
+[Murmury-Windows.zip](https://github.com/GianlucaBave/murmury/releases/latest/download/Murmury-Windows.zip),
+right click, Extract All, and double click `Murmury.exe` in the `Murmury` folder. The
+first time, SmartScreen says "Windows protected your PC": More info, Run anyway. The speech model (about
+460 MB) downloads the first time you press Start Listening.
 
 **Try it without a call:** start Murmury with [`docs/demo/q3-review.md`](docs/demo/q3-review.md) as the
 document, press Start Listening, then run `zsh docs/demo/ask.sh`: a voice asks three questions through your
@@ -197,6 +211,82 @@ Ollama listens only on `localhost` by default. On the other computer, open it to
 `OLLAMA_HOST=0.0.0.0 ollama serve` (the Ollama app: set `OLLAMA_HOST` to `0.0.0.0` and restart it).
 Do this only on a network you trust: anyone who can reach that port can use the server, and Ollama has no
 login. You can try it on one computer: start Ollama that way and enter your own Mac's name, `http://<name>.local:11434`.
+
+#### Your company's own server
+
+A company that runs its own model (vLLM, TGI, LiteLLM, Ollama or any server that speaks the OpenAI chat
+format, on its own machines or in a data centre it rents) chooses **Your own server · OpenAI-compatible** and
+enters the server's address, like `https://llm.example.com/v1`. If the server asks for a key or token, press
+**Add key**: it is kept in the credential store, or read from `MURMURY_CUSTOM_API_KEY`. Transcription stays on
+the computer; the question text and the documents go only to that server.
+
+IT can fix this for everyone with one JSON file, put on each computer with MDM, Intune or Group Policy:
+
+| System  | Path |
+|---------|------|
+| macOS   | `/Library/Application Support/Murmury/managed.json` |
+| Windows | `%ProgramData%\Murmury\managed.json` |
+| Linux   | `/etc/murmury/managed.json` |
+
+```json
+{
+  "provider": "custom",
+  "address": "https://llm.example.com/v1",
+  "model": "qwen3-32b",
+  "ca_bundle": "/Library/Application Support/Murmury/company-ca.pem"
+}
+```
+
+With this file the setup screen offers only that server, its address cannot be changed, and Murmury sends no
+request to murmury.pages.dev (the suggested-models list). Optional keys: `allowed_providers` (a list of the
+services people may pick, default only `provider`), `locked` (default `true`) and `block_outside_requests`
+(default `true`). `ca_bundle` is the company's certificate authority for an `https://` server with an internal
+certificate. A file that exists but cannot be read stops every service and says why on the setup screen, so a
+typo never sends documents to a cloud service. To try a file without installing it, point
+`MURMURY_MANAGED_CONFIG` at it.
+
+#### Your company's documents through MCP
+
+Murmury can read context from MCP servers before a call: a shared folder, SharePoint, mail, a wiki, whatever
+the company already exposes through the [Model Context Protocol](https://modelcontextprotocol.io). It is
+read-only: Murmury reads resources, and calls a tool only when the server marks it read-only
+(`readOnlyHint`), so it cannot write, send or delete anything. Each person connects with their own
+credentials, so a call sees only what they may already see. What it reads stays in memory and becomes call
+material next to the documents you dropped.
+
+List the servers in `mcp.json`, in the shape other MCP apps use (macOS
+`~/Library/Application Support/Murmury/mcp.json`, Windows `%APPDATA%\Murmury\mcp.json`, Linux
+`~/.config/murmury/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "handbook": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/Users/me/Handbook"],
+      "tools": [{"name": "read_text_file", "arguments": {"path": "/Users/me/Handbook/pricing.md"}, "title": "Pricing"}]
+    },
+    "wiki": {
+      "url": "https://mcp.example.com/mcp",
+      "headers": {"Authorization": "Bearer ${keychain:wiki-token}"}
+    }
+  }
+}
+```
+
+For each server Murmury reads every resource it lists, the resources named in `"resources"` (URIs), and the
+output of the tools named in `"tools"`. `${env:NAME}` takes a value from the environment and
+`${keychain:NAME}` from the credential store (service `murmury-connectors`, account `mcp:NAME`), so no token
+sits in the file. At most 50 resources and 300,000 characters per server; anything beyond that is left out with a
+warning. IT can list the servers for everyone as `"mcp_servers"` in `managed.json` (same shape as
+`"mcpServers"`); when the file is locked, people's own `mcp.json` is ignored.
+
+#### Other apps follow the call
+
+Murmury is also an MCP server for apps on the same computer: Claude Code, Cursor, n8n or your own agent can read
+the questions and answers while you are on a call, and, if you allow it, add material and ask Murmury questions.
+Turn on **Other apps can follow the call** on the setup screen and press **Copy settings**. Off by default, you
+allow each app, and IT can turn it off in `managed.json`. See [docs/mcp-server.md](docs/mcp-server.md).
 
 ### Setup
 
@@ -334,22 +424,32 @@ expected to use API keys rather than a Claude subscription login.
 
 <img src="docs/assets/elf-drill.png" align="right" height="150" alt="">
 
-The full list, with what is done, is in [issue #10](https://github.com/GianlucaBave/murmury/issues/10).
+The full list, with what is done, is in [issue #10](https://github.com/GianlucaBave/murmury/issues/10). The goal
+for the end of 2026: an open-source, local-first harness for calls that a company can download, run with its own
+model, and connect to its own documents and tools. 0.2 brought the first part: your own server, settings IT
+fixes for everyone, company documents through MCP, and the Windows app.
 
-- Answers in your voice: a few things you wrote or said teach Murmury your phrasing, tone and length.
-- Global shortcuts (today they work when the window has focus).
-- Signed and notarized builds (Apple Developer ID), so macOS stops asking to "Open Anyway".
-- Bigger local models on another machine: a Mac mini or PC runs the model, your laptop or phone uses it ([#16](https://github.com/GianlucaBave/murmury/issues/16)).
-- Murmury on your phone ([#17](https://github.com/GianlucaBave/murmury/issues/17)) and memory across calls, opt-in and on your machine ([#18](https://github.com/GianlucaBave/murmury/issues/18)).
-- Your own model: an open-weight model tuned for call answers, then fine-tuned on your Mac (MLX, LoRA) on the answers you choose to keep.
-- Windows version, and context from your tools before the call: Google Drive, Notion, CRM.
+Now, by 31 December:
+- Windows: the screen kept awake during a call ([#143](https://github.com/GianlucaBave/murmury/issues/143))
+  and global shortcuts ([#144](https://github.com/GianlucaBave/murmury/issues/144)).
+- MCP servers on the setup screen, without editing a file.
+- Big document sets: retrieval with embeddings from the company's own server
+  ([#54](https://github.com/GianlucaBave/murmury/issues/54)).
+- An install guide for IT, and signed builds on macOS and Windows.
+
+Next: shared team knowledge in a store the company owns, connectors for SharePoint, Google Drive, mail and CRMs,
+and one place to decide which services, models and connectors are allowed. Later: answers in your voice,
+Murmury on your phone ([#17](https://github.com/GianlucaBave/murmury/issues/17)), memory across calls
+([#18](https://github.com/GianlucaBave/murmury/issues/18)) and a model tuned for call answers.
 
 ## Contributing
 
 Issues and pull requests are welcome; [CONTRIBUTING.md](CONTRIBUTING.md) has the setup, the map of the
-code, how to take an issue and the rules for AI-assisted work. Good first steps: the issues labelled
-[good first issue](https://github.com/GianlucaBave/murmury/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
-(for example [#16](https://github.com/GianlucaBave/murmury/issues/16), a local model on another computer),
+code, how to take an issue and the rules for AI-assisted work. We look for people who want to see Murmury
+work inside companies: a first pull request is a real piece of working code with its tests, and a draft is
+due within 3 days of taking an issue. Good first steps: a
+[level 2](https://github.com/GianlucaBave/murmury/issues?q=is%3Aopen+label%3A%22level+2%22+no%3Aassignee) or
+[level 3](https://github.com/GianlucaBave/murmury/issues?q=is%3Aopen+label%3A%22level+3%22+no%3Aassignee) issue,
 trying it with a service other than Anthropic and reporting what breaks
 ([#3](https://github.com/GianlucaBave/murmury/issues/3)), or improving the answer instructions in
 `copilot/answer.py` and measuring the change with `evals/run.py` on your own cases
@@ -357,7 +457,7 @@ trying it with a service other than Anthropic and reporting what breaks
 
 **Learn by contributing.** Students and newcomers: [LEARNING.md](LEARNING.md) is a path through the real
 code in four tracks (tests, answer evals, desktop features, the Windows port), each with what you learn,
-the files to read first and the open issues to start from. Most level 1 issues need no Mac.
+the files to read first and the open issues to start from. Most issues need no Mac.
 Instructors: [TEACHING.md](TEACHING.md) explains how to bring a class.
 
 ## License

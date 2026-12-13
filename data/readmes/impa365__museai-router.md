@@ -264,7 +264,7 @@ curl -X POST http://127.0.0.1:8787/v1/videos `
   -d '{\"prompt\":\"Um barco de papel em um lago ao pôr do sol\",\"duration\":5,\"size\":\"16:9\"}'
 ```
 
-Resposta imediata: `{"id":"task_...","status":"processing"}`. Consulte:
+Resposta imediata: `{"id":"task_...","status":"queued","status_detail":"Aguardando a conta do muse.ai ficar livre"}` (ou `processing`, se a conta já estava livre). Consulte:
 
 ```powershell
 curl http://127.0.0.1:8787/v1/videos/task_...
@@ -272,10 +272,28 @@ curl -L http://127.0.0.1:8787/v1/videos/task_.../content -o video.mp4
 ```
 
 - `images`: imagem inicial ou referências (data URL/URL/base64).
+- **Duração máxima: 60s por geração.** É o limite do próprio muse.ai. Acima disso a tarefa é recusada com `400 muse_video_max_duration` (o muse.ai pararia em 60s e perguntaria se pode continuar; a automação não responde essa pergunta e ficaria presa). Para um vídeo maior, gere em partes e junte fora do router.
+- `resolution` e `size` são pedidos em texto ao muse.ai; o router **não** limita nem reamostra a resolução — ele baixa o arquivo original que o muse.ai entregar.
 - A duração real pode variar (pedimos 5s e o muse.ai entregou 10s).
 - O vídeo fica em `data/media/` e é servido em `/v1/media/{arquivo}`.
+- Tarefas de imagem/vídeo ficam em `queued` esperando a conta livre (até 1h por padrão, `MUSE_ROUTER_MEDIA_QUEUE_SECONDS`). O campo `status_detail` diz o que está acontecendo.
 
-> O mesmo Chromium atende chat, imagem e vídeo, então as requisições são serializadas. Um vídeo em andamento bloqueia chats até terminar.
+> O mesmo Chromium atende chat, imagem e vídeo, então as requisições são serializadas. Um vídeo em andamento bloqueia chats até terminar. Se todas as contas estiverem ocupadas além da espera, a API responde `429 muse_accounts_busy` com `Retry-After` — não é falta de conta nem erro de resolução.
+
+#### Como o vídeo é detectado
+
+O router procura o resultado em várias camadas, porque o muse.ai nem sempre entrega um `<video src="...">` simples:
+
+1. `vSrc` do `<video>`, incluindo `<source>` e `data-src`;
+2. link direto `.mp4/.webm/.mov` na resposta ou no anexo;
+3. capa/poster clicável: abre o player e lê o `<video>` ou o link de download;
+4. URL de vídeo capturada da rede da própria página (quando o player usa `blob:`/MSE).
+
+O `status_detail` da tarefa mostra a etapa (`enviando prompt`, `aguardando vídeo`, `vídeo detectado`, `baixando arquivo`). Se o tempo esgotar ou o download falhar, o router grava `data/debug/{video|image}_<data>/` com `diagnostico.json`, `tela.png` e `pagina.html` (contém o texto da conversa; fica só no seu computador). O console também registra a cada 15s: anexos, vídeos, previews e URLs de vídeo encontradas.
+
+O avatar do painel de status do muse.ai (`hatch-status-panel` / `avatar-layer`), o vídeo de boas-vindas e qualquer mídia antes da última mensagem do usuário são ignorados. O anexo do chat tem prioridade e, no player, o vídeo do diálogo vence o avatar.
+
+Validação real em 2026-12-12: pedidos de 5s e 10s em 16:9 entregues em **1280×720, H.264/AAC**, com o conteúdo pedido (bicicleta vermelha e cachorro na neve).
 
 ### URL pública
 
@@ -321,7 +339,9 @@ Crie em **Painel → API keys**. Cada key escolhe:
 - **limite por dia** (0 = ilimitado);
 - **expiração** (opcional).
 
-A key só enxerga as contas escolhidas. Se a conta permitida estiver ocupada ou indisponível, a requisição falha com `409/429` e **não usa outra conta**. Tarefas de imagem/vídeo também ficam presas à key que as criou.
+A key só enxerga as contas escolhidas. Se a conta permitida estiver ocupada, a requisição espera e, se estourar a espera, falha com `429 muse_accounts_busy`; se não houver conta válida, falha com `409 no_muse_account_available`. Em nenhum caso usa outra conta. Se a conta do muse.ai foi reimportada (id novo), a key antiga aponta para um id que não existe mais: o router responde `409 api_key_account_scope_invalid` e basta editar a key no painel. Tarefas de imagem/vídeo também ficam presas à key que as criou.
+
+Variáveis úteis: `MUSE_ROUTER_MAX_VIDEO_SECONDS` (padrão 60), `MUSE_ROUTER_MEDIA_QUEUE_SECONDS` (padrão 3600).
 
 A chave bruta aparece **uma única vez**; o disco guarda só o hash. Se vazar, rotacione.
 
@@ -479,6 +499,13 @@ Com `stream: true`, o router lê o DOM a cada ~120ms e envia os deltas conforme 
 6. Depois da resposta, os cookies rotacionados são lidos do contexto e gravados no cofre.
 
 O endpoint `POST /accounts/{id}/probe` salva screenshot/HTML da página para depuração.
+
+### Testes
+
+```bash
+python tools/test_video_queue.py       # fila, 429/409/401, escopo da key, limite 60s
+python tools/test_media_detection.py   # detector de vídeo em DOM de mentira (Playwright)
+```
 
 ---
 

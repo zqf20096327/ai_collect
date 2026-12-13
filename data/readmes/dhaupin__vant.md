@@ -43,6 +43,8 @@ node bin/vant.js start     # or: npm link, then `vant start`
 vant setup
 ```
 
+Vant runs no code at install time. The package declares no `preinstall`, `install` or `postinstall` hook, and no package in the resolved dependency tree carries one either. The only lifecycle scripts here are `prepack` and `prepublishOnly`, and they run on the machine that packs or publishes, never on yours. Nothing at runtime calls a tool binary, so `npm ci --ignore-scripts` leaves a working install. `tests/install-scripts.test.js` holds that line: it reads the package, the lockfile and the installed tree, and it fails when a dependency arrives with a script that nobody allowed.
+
 ### For agents: connect over MCP
 
 Start the MCP server:
@@ -171,6 +173,10 @@ Full docs at **[docs.creadev.org/vant](https://docs.creadev.org/vant)**
 
 - [Runtime](https://docs.creadev.org/vant/runtime/runtime) - Programmatic API
 - [MCP](https://docs.creadev.org/vant/runtime/mcp) - Tools for AI agents
+
+### Security
+
+- [Cryptography and export control](https://docs.creadev.org/vant/security/crypto-export) - What ships, with the parameters read from code
 
 ### Reference
 

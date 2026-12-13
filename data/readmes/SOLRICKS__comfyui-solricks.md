@@ -22,7 +22,7 @@ Search for **SOLRICKS** in ComfyUI Manager, or clone this repository into `Comfy
 
 GPU inference optimization with automatic model detection, architecture-specific kernel fusion, adaptive kernel dispatch, attention optimization, GEMM autotuning, and memory scheduling.
 
-- **Multi-Model Fusion** — Custom Triton kernels for supported MiniMax H3, FLUX, Krea 2, Z-Image, Qwen-Image, Ideogram 4.0, and Stable Diffusion architectures.
+- **Multi-Model Fusion** — Architecture-specific Triton kernels for supported MiniMax H3, WAN 2.1/2.2, LTX-Video, HunyuanVideo, NVIDIA Cosmos Predict2, FLUX, Krea 2, Z-Image, Qwen-Image, Ideogram 4.0, Stable Diffusion 3/3.5, SDXL, and SD 1.5 architectures.
 - **Adaptive Kernel Dispatch** — Runtime kernel selection based on workload characteristics and measured performance, including H3 segment-aware dispatch and row-tiled kernels.
 - **Adaptive Residual Reuse** — Sampler-local reuse of transformer computations for supported MiniMax H3 and Lumina architectures.
 - **Adaptive Attention** — Evaluates compatible attention backends while preserving existing attention overrides.
@@ -44,7 +44,7 @@ Supports NVIDIA CUDA GPUs, with limited functionality on AMD ROCm. Optimization 
 | **Optimize** | Enables supported optimizations without approximate residual reuse. Recommended for quality-sensitive workflows. |
 | **Monitor** | Provides runtime diagnostics and GPU telemetry without enabling GPU Optimizer compute optimizations. |
 
-**Nightly:** GPU Optimizer v0.6.0 introduces Adaptive GEMM, adaptive kernel dispatch, residual reuse, memory scheduling, experimental sparse attention, and runtime profiling. These features are available through the latest source code. Stable release users remain on v0.5.0.
+**Nightly:** GPU Optimizer v0.6.0 introduces expanded multi-model fusion, Adaptive GEMM, adaptive kernel dispatch, residual reuse, memory scheduling, experimental sparse attention, and runtime profiling. These features are available through the latest source code. Stable release users remain on v0.5.0.
 
 **Attention quality:** Use **Preserve** (default) to retain the existing attention backend or **Adaptive dense** for automatic numerical validation and performance probing. Explicit attention modes bypass numerical probes. Quantized attention and experimental approximate computation may change generation results.
 

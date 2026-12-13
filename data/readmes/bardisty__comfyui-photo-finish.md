@@ -49,7 +49,7 @@ The Smart finishing nodes, Perspective Correct, and most pipeline nodes don't ne
 The example workflows are in [examples/](examples) and also show up in ComfyUI's template browser under `photo-finish`. Sample photos are hosted in [examples/media/](https://github.com/bardisty/comfyui-photo-finish/tree/main/examples/media) on GitHub because registry installs leave them out to keep the package small. Since GitHub doesn't download individual folders directly, the quickest way to grab all of them is the [repository zip](https://github.com/bardisty/comfyui-photo-finish/archive/refs/heads/main.zip). Copy the images straight into `ComfyUI/input/` (with the `shoebox` subfolder at `ComfyUI/input/shoebox/`). Then drag any workflow JSON onto the ComfyUI canvas, or open it from the template browser.
 
 > [!TIP]
-> Nodes you'll want to change for your own photos are colored green. Their main inputs are also grouped under **Favorited inputs** in the properties panel (top right of the canvas, with no node selected). Download links for the required models are built into the workflows, so ComfyUI's missing-models dialog gives you direct downloads for any files you don't have yet.
+> Nodes you'll want to change for your own photos are colored green, and their titles start with **Change:**. Their main inputs are also grouped under **Favorited inputs** in the properties panel (top right of the canvas, with no node selected). Download links for the required models are built into the workflows, so ComfyUI's missing-models dialog gives you direct downloads for any files you don't have yet.
 
 | Workflow | Highlights | Requirements | Time |
 | --- | --- | --- | --- |
@@ -57,10 +57,12 @@ The example workflows are in [examples/](examples) and also show up in ComfyUI's
 | [02 Restore and colorize a cabinet card](#restore-and-colorize-a-cabinet-card) ([JSON](examples/02_restore_and_colorize_a_cabinet_card.json)) | Perspective Correct, Fibo Edit Prompt, Fibo Fast Sampling, Color Only, Face Identity Check | Fibo 2, Qwen3.5 9B | ~3 min |
 | [03 Finish a generated image](#finish-a-generated-image) ([JSON](examples/03_finish_a_generated_image.json)) | Smart Tone, Saturation, Halation, Grain | None | A few seconds |
 | [04 Straighten a phone photo of a framed print](#straighten-a-phone-photo-of-a-framed-print) ([JSON](examples/04_straighten_a_phone_photo_of_a_framed_print.json)) | Perspective Correct, Smart finishing | None | A few seconds |
-| [05 Approve, animate and publish a restored photo](#approve-animate-and-publish-a-restored-photo) ([JSON](examples/05_approve_animate_and_publish.json)) | QA Gate, QA Video Gate, Run If, Web Export | [MiniMax H3 Pro](https://github.com/bardisty/comfyui-minimax-h3-pro), H3 models | ~9 min |
+| [05 Approve, animate and publish a restored photo](#approve-animate-and-publish-a-restored-photo) ([JSON](examples/05_approve_animate_and_publish.json)) | QA Gate, QA Video Gate, Run If, Web Export | [MiniMax H3 Pro](https://github.com/bardisty/comfyui-minimax-h3-pro) v0.7.0+, H3 models | ~9 min |
 | [06 Restore a damaged family photo](#restore-a-damaged-family-photo) ([JSON](examples/06_restore_a_damaged_family_photo.json)) | Full scan-to-web restoration with Fibo Fast Sampling and Color Only damage removal | Fibo 2, Anthropic API key (or Qwen3.5 9B) | ~3 min |
 | [07 Restore a shoebox of photos](#restore-a-shoebox-of-photos) ([JSON](examples/07_restore_a_shoebox_of_photos.json)) | Batch folder restoration with auto-approval and review triage | Fibo 2, Anthropic API key (or Qwen3.5 9B) | ~3 min / photo |
 | [08 Keep the original faces in any restoration](#keep-the-original-faces-in-any-restoration) ([JSON](examples/08_keep_the_original_faces_in_any_restoration.json)) | Color Only and Face Identity Check on any restored photo | None | ~8 s |
+| [09 Restore a damaged photo without colorizing it](#restore-a-damaged-photo-without-colorizing-it) ([JSON](examples/09_restore_a_damaged_photo_without_colorizing_it.json)) | Example 06's repair, kept black and white | Fibo 2, Anthropic API key (or Qwen3.5 9B) | ~3 min |
+| [10 Restore the color of a faded color photo](#restore-the-color-of-a-faded-color-photo) ([JSON](examples/10_restore_the_color_of_a_faded_color_photo.json)) | Smart Color Balance's faded color print mode | None | A few seconds |
 
 > [!NOTE]
 > The before-and-after compare slider at the end of most examples needs **Nodes 2.0** (`Settings > Comfy > Nodes 2.0 > Modern Node Design`). On the classic canvas it renders a placeholder, while the Save Image node next to it still shows the result. All runtimes above were measured on an RTX 5080.
@@ -116,7 +118,7 @@ With `aspect_ratio` on auto, Perspective Correct recovers the true print proport
 
 ### Approve, animate and publish a restored photo
 
-[05_approve_animate_and_publish.json](examples/05_approve_animate_and_publish.json) animates the restored 1903 portrait from example 02 using nodes from my [MiniMax H3 Pro](https://github.com/bardisty/comfyui-minimax-h3-pro) pack. Because video rendering and upscaling take time, the workflow pauses twice for your review before starting the slow stages.
+[05_approve_animate_and_publish.json](examples/05_approve_animate_and_publish.json) animates the restored 1903 portrait from example 02 using nodes from my [MiniMax H3 Pro](https://github.com/bardisty/comfyui-minimax-h3-pro) pack. It needs v0.7.0 or later, which adds the **Fast Sampling** node the workflow uses to speed up both video passes. Because video rendering and upscaling take time, the workflow pauses twice for your review before starting the slow stages.
 
 ![Animated clip of the restored 1903 portrait of a mother and her two children](docs/images/example_animate.webp)
 
@@ -154,6 +156,22 @@ Color Only recovers fine detail, while broader face shape and proportions still 
 
 To try this on your own photos, crop the scan in **Perspective Correct** to match the framing of your restoration, or click **Reset** if you restored the full scan. Beyond that, the restored image can be downscaled, stretched, or center-cropped. Color Only aligns it automatically and warns in its report if the two don't line up.
 
+### Restore a damaged photo without colorizing it
+
+[09_restore_a_damaged_photo_without_colorizing_it.json](examples/09_restore_a_damaged_photo_without_colorizing_it.json) repairs the same flaked 1907 family portrait as [example 06](#restore-a-damaged-family-photo) and keeps it black and white. **Fibo Edit Prompt** has its `output` set to `black and white`, so the caption describes every garment and surface by its tone (white, mid-gray, black) instead of a color, and the instruction asks Fibo for a black-and-white photograph with every tone as light or as dark as in the scan. **Color Only** has its `color` set to `none`, so the result is neutral gray, with the scan's own faces and fine detail wherever the print is intact.
+
+![The father's face from the 1907 portrait: the flaked scan, Fibo 2's black-and-white repair, and the final result](docs/images/black_and_white.jpg)
+
+Colorizing first and converting to gray afterward doesn't give the same result. The colorizer decides how bright each color is, so a dress that's mid-gray in the scan can come out nearly black once it has been painted dark purple. Restoring in black and white keeps the original's tones. To keep your own photo black and white in example 02 or 06, set the same two inputs, keep colors out of `known_facts`, and swap `monochrome, sepia` for `color tint, sepia` in the negative prompt.
+
+### Restore the color of a faded color photo
+
+[10_restore_the_color_of_a_faded_color_photo.json](examples/10_restore_the_color_of_a_faded_color_photo.json) runs with no models. The sample is a 1974 color slide whose dyes have faded unevenly, so the whole picture has turned red and magenta, with milky blacks and dull whites. **Smart Color Balance** in its `faded color print` mode moves each color channel's black and white points toward their average, which removes a cast that's different in the shadows than in the highlights, and then white-balances what's left. **Smart Tone** and **Smart Saturation** give back the contrast and some of the color.
+
+![The 1974 slide of a child laying pennies on a railroad track: the faded scan, the default white balance mode, and the faded color print mode](docs/images/faded_color.jpg)
+
+The default `white balance` mode applies one correction to every tone, so on a faded photo it removes only about half the cast: here it leaves `+0.014` on the OKLab red-green axis, and the platform stays yellow and the sky lavender. The faded mode brings that down to `+0.003`. Use it for prints and slides that have turned red, magenta, or yellow, and keep `white balance` for photos whose colors are meant to be strong, like a sunset, since the faded mode treats any difference between the channels as fading.
+
 ## Nodes
 
 [Finishing](#finishing) (5)&emsp;[Restoration](#restoration) (6)&emsp;[Pipeline](#pipeline) (6)
@@ -166,7 +184,7 @@ Chain these five nodes in the order listed below, ending with Smart Grain after 
 
 #### Smart Color Balance
 
-Neutralizes color casts by reading the tint of the most neutral pixels and applying white-balance gains in linear light. When even the most neutral pixels carry real color (such as a scene dominated by grass and sky), it lowers confidence and reduces the correction.
+Neutralizes color casts by reading the tint of the most neutral pixels and applying white-balance gains in linear light. When even the most neutral pixels carry real color (such as a scene dominated by grass and sky), it lowers confidence and reduces the correction. For a faded color print or slide, set `mode` to `faded color print`. Each color channel's black and white points then move toward the three channels' average before the white balance, since fading leaves a different cast in the shadows than in the highlights (see [example 10](#restore-the-color-of-a-faded-color-photo)).
 
 #### Smart Tone
 
@@ -198,7 +216,7 @@ Use this node with restoration models that take a plain-text prompt. None of the
 
 #### Fibo Edit Prompt
 
-Writes a structured JSON (VGL) caption of the finished photo plus a short imperative edit instruction in the format Fibo 2 expects. Runs on a local vision model via `Load CLIP` or through Claude via the Anthropic API. Anything in `known_facts` overrides the model's guesses. In `auto` mode, close portraits get full detail on people, while group shots and distant scenes mention people only in general terms because describing small figures in detail encourages Fibo 2 to invent extra people. It also runs the yes/no check for sky and water and detects padded borders for outpainting.
+Writes a structured JSON (VGL) caption of the finished photo plus a short imperative edit instruction in the format Fibo 2 expects. Runs on a local vision model via `Load CLIP` or through Claude via the Anthropic API. Anything in `known_facts` overrides the model's guesses. In `auto` mode, close portraits get full detail on people, while group shots and distant scenes mention people only in general terms because describing small figures in detail encourages Fibo 2 to invent extra people. It also runs the yes/no check for sky and water and detects padded borders for outpainting. With Claude, `claude_megapixels` sets how large an image Claude sees (default 2 MP, up to about 3.58 MP). A larger image shows Claude more of the scan's detail, which often gives a better prompt, for about a cent more per prompt. Set `output` to `black and white` to repair a photo without colorizing it: the caption then describes tones instead of colors, and the instruction asks for a black-and-white photograph (see [example 09](#restore-a-damaged-photo-without-colorizing-it)). Only the built-in prompts switch; instructions you've edited are used as written.
 
 <details>
 <summary>Screenshot</summary>
@@ -209,11 +227,17 @@ Writes a structured JSON (VGL) caption of the finished photo plus a short impera
 
 #### Fibo Fast Sampling
 
-Speeds up 50-step Fibo 2.0 sampling by about 2.6× on an RTX 5080 (about 2 minutes 20 seconds instead of 6 minutes 15 seconds at 3.4 MP) with no visible loss of quality. Place it between `Load Diffusion Model` and `KSampler`. Across the smooth middle steps, it forecasts flow velocity in sigma instead of evaluating every step, reuses the CFG guidance difference on alternating passes, and skips the negative pass on the final low-noise refinement steps. Pick `strict` (~2.0×) for an even tighter match to stock 50-step sampling, `fast` (~3.5×) to add Fibo-aware block-sparse attention after the initial 20% colorization phase (keeping text gist tokens dense so colors stay true), or `off` to pass the model through unchanged.
+Speeds up 50-step Fibo 2 sampling by about 2.6× on an RTX 5080 (about 2 minutes 20 seconds instead of 6 minutes 15 seconds at 3.4 MP) with no visible loss of quality. Place it between `Load Diffusion Model` and `KSampler`. Across the smooth middle steps, it forecasts flow velocity in sigma instead of evaluating every step, reuses the guidance difference from CFG on alternating passes, and skips the negative pass on the final refinement steps when noise is low. Pick `strict` (~2.0×) for an even tighter match to stock 50-step sampling, or `off` to pass the model through unchanged. The `fast` preset (~3.5×) adds block-sparse attention tuned for Fibo 2 after the initial colorization phase (the first 20% of steps), keeping the text's gist tokens dense so colors stay true.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/fibo_fast_benchmarks_dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/fibo_fast_benchmarks_light.png">
+  <img width="960" height="852" alt="Fibo 2 sampling speedup versus fidelity (PSNR) chart and single-step CUDA profile measured on an RTX 5080" src="docs/images/fibo_fast_benchmarks_dark.png">
+</picture>
 
 #### Color Only
 
-Combines color and broad light and shade from a colorized image with fine full-resolution detail (facial features, hair, texture) from the original, using guided filtering in OKLab so color stays clean along edges. It aligns the colorized output back to the original automatically, even if the image was stretched or center-cropped for the colorizer. With `remove_damage` enabled, it swaps in repaired detail wherever dust, scratches, cracks, or flaking were fixed, and outputs a `damage` mask showing what changed. Eyes get stricter thresholds so catchlights aren't mistaken for specks, while faces that are mostly gone are taken whole from the repair.
+Combines color and broad light and shade from a colorized image with fine full-resolution detail (facial features, hair, texture) from the original, using guided filtering in OKLab so color stays clean along edges. It aligns the colorized output back to the original automatically, even if the image was stretched or center-cropped for the colorizer. With `remove_damage` enabled, it swaps in repaired detail wherever dust, scratches, cracks, or flaking were fixed, and outputs a `damage` mask showing what changed. Eyes get stricter thresholds so catchlights aren't mistaken for specks, while faces that are mostly gone are taken whole from the repair. Set `color` to `none (black and white)` for a black-and-white repair: the result keeps the same light, shade and detail in neutral gray.
 
 #### Face Identity Check
 
@@ -288,6 +312,7 @@ Face detection uses kornia's lightweight YuNet detector, which downloads its wei
 - Lu Yuye and her classmates: Peng Ruilin, Taiwan, 1931 to 1935, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Portrait_photo_of_Lu_Yuye_with_classmates.jpg).
 - Two women in Miaoli: Zhang A-xiang, Taiwan, 1940 to 1945, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Women_in_dresses_in_By%C5%8Dritsu.jpg).
 - Family with three children: J. C. Knowles Collection at the [State Archives of North Carolina](https://www.flickr.com/photos/north-carolina-state-archives/8720643985/), no known copyright restrictions.
+- Child laying pennies on a railroad track in Albuquerque: Charles O'Rear for the EPA's DOCUMERICA project, June 1974, US National Archives, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A-child-places-pennies-on-the-track-at-the-albuquerque-new-mexico-train-station-and-will-wait-for-the-southwest-limited-to-flatten-them-as-a-souvenir-june-1974_7158191496_o.jpg), no known copyright restrictions.
 
 All other sample images are in the public domain.
 

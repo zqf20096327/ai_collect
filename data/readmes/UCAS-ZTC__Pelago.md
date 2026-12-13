@@ -8,11 +8,14 @@
   <p><em>Your AI agents shouldn't feel like a pile of disconnected chat tabs. Run them like a real organization — and switch into a focused coding workspace whenever you write code.</em></p>
 
   <p>
+    <a href="https://github.com/UCAS-ZTC/Pelago/stargazers">
+      <img src="https://img.shields.io/github/stars/UCAS-ZTC/Pelago?style=for-the-badge&logo=github&logoColor=white&color=d97706&label=Stars" alt="GitHub Stars" />
+    </a>
     <a href="https://github.com/UCAS-ZTC/Pelago/releases/latest">
       <img src="https://img.shields.io/github/v/release/UCAS-ZTC/Pelago?style=for-the-badge&color=0b766c&label=Release" alt="Latest Release" />
     </a>
     <img src="https://img.shields.io/badge/Local--First-BYOK_%26_Ollama-1e293b?style=for-the-badge" alt="Local-First BYOK and Ollama" />
-    <img src="https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-0f172a?style=for-the-badge" alt="Cross-platform" />
+    <img src="https://img.shields.io/badge/Windows_Installer_%7C_macOS_%26_Linux_Source-0f172a?style=for-the-badge" alt="Windows Installer, macOS and Linux from source" />
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/License-MIT-475569?style=for-the-badge" alt="MIT License" />
     </a>
@@ -68,7 +71,7 @@
 
 - **公司模式（组织统筹台）**：面向多线并行协作。你可以从简报一眼掌握全局脉搏，在组织架构图里排兵布阵，在共享大脑里维护团队规范与长期记忆，在自动化产线里把重复协作固化为标准流程。
 - **工程模式（专注编码室）**：面向深度写代码。收起全部组织噪音，只保留文件浏览、代码编辑、常驻集成终端与贴身编程助手，让你沉浸在具体仓库中编码、调试与审查改动。
-- **切换不断线**：写代码写到一半切去审批提案或派发调研，正在跑构建的终端和打开的代码原样保留；切回继续编码，后台的 AI 员工和产线依然持续推进。发现某条简报数据需要核对源码时，也能从公司模式一键跳回工程模式精准定位。
+- **切换不断线**：写代码写到一半切去审批提案或派发调研，正在跑构建的终端、打开的代码（含 Monaco 撤销栈与折叠状态）以及未发送的工程助手草稿与模式选择全部原样保留；切回继续编码，后台的 AI 员工和产线依然持续推进。发现某条简报数据需要核对源码或办公文档时，也能从公司模式一键跳回工程模式精准定位。
 
 ---
 
@@ -76,7 +79,7 @@
 
 > 团队不是一串孤立的 Bot 列表，而是由汇报线、共享大脑与授权边界构成的有机结构。
 
-- **金字塔汇报线与部门协作**：创始人不必直管每一位执行者。通过可视化组织画布设立总裁助理（幕僚长）与职能部门、跨部门专项小组，让指令逐层拆解、进度逐层汇总；称谓体系也可按你的习惯自由命名，并支持通过团队蓝图快速初始化或导出脱敏快照迁移整家公司。
+- **金字塔汇报线与部门协作**：创始人不必直管每一位执行者。通过可视化组织画布设立总裁助理（幕僚长）与职能部门，并在侧栏随时组建跨部门专项小组，让指令逐层拆解、进度逐层汇总；称谓体系可按你的习惯自由命名，并支持通过团队蓝图快速初始化或导出脱敏组织与规则快照（`.pelago.json` v2）迁移组织架构、AI 员工花名册、部门、规则、产线与共享大脑（含专题知识，严格零密钥）。
 - **入职即上手的「共享大脑」**：把公司准则（`SOUL`）、全局与部门记忆（`MEMORY`）、专题知识以及工具授权沉淀在组织层。新成员入职自动继承共同背景，任何共识更新实时惠及全员，告别反复粘贴提示词。
 - **三种放权梯度，随时拿捏控制权**：
 
@@ -99,10 +102,10 @@
 - **派出去的活，绝不石沉大海（零 Token 监管）**：
   - **忘汇报自动收割**：下级干完活忘了提交正式汇报，回合结束自动提取成果通知直属上级；
   - **故障即时冒泡**：任务失败、异常中断或成员暂停，第一时间向上升级给最近活跃的主管；
-  - **批量汇总屏障**：同时派发多项并行任务时静默暂存中间结果，全部完成后一次汇总汇报，任一失败立即熔断；
+  - **批量汇总屏障与熔断**：同时派发多项并行任务时静默暂存中间结果，全部完成后一次汇总汇报；启用 `fail_fast_cancel` 策略后，任一子任务失败、阻塞升级或超时停滞立即熔断取消同批其余活跃子任务并中断其运行回合，避免无效烧 Token；
   - **规则看门狗**：纯代码监控超时停滞并智能豁免正在等下级的主管，监管本身不消耗额外 Token。
-- **把成熟协作固化为 SOP 产线**：将多员工协作编排为「顺序交接」「并行协作」与「制作 → 检查 → 返工」循环。每个交接节点都可以配置确定性的质量门控（原文核验、条件判断、本地检查或人工签核）——不合格的草稿会带着具体问题自动退回上一步重做，你只需验收通过门控的成品。
-- **让每一条重要结论有据可查（原文溯源）**：面对文档、研报与代码，系统自动将 AI 提取的结论与原始文件建立确定性对应，拦截被篡改的数字、正负号或单位。在简报卡片、共享记忆或产线轨迹中点开核验标记，即可展开原文高亮逐条复核，并一键定位至原始文件对应行。
+- **把成熟协作固化为 SOP 产线**：将多员工协作编排为「顺序交接」「并行协作」「0-Token 条件分支」「可复用子产线」与「制作 → 检查 → 返工」循环，内置 7 套开箱蓝图（含一键可暴露的跨团队 A2A 只读技能），支持运行时入参弹窗（含本地文件选择）、失败/取消断点续跑、步骤级 Token 明细与 `.md`/`.json` 报告导出、输出动作（简报卡片 / 记忆 / IM 通知 / 工作区文件写入）以及零空闲 Cron 定时运转（支持可选 `catchUpWindowMinutes` 休眠唤醒与重启单次补跑并持久化防重）。每个交接节点都可以配置确定性的质量门控（原文核验、条件判断、本地检查或人工签核）——不合格的草稿会带着具体问题自动退回上一步重做，你只需验收通过门控的成品。
+- **让每一条重要结论有据可查（原文溯源）**：面对文本、代码、文本型 PDF 研报、全套 Office 文档（纯 TypeScript 解析 `.docx` 段落/表格、`.xlsx` 多工作表及日期解码、`.pptx` 幻灯片，零外部依赖）以及 CSV / TSV 数据表，系统自动将 AI 提取的结论与原始文件建立确定性对应，拦截被篡改的数字、正负号或单位。在简报卡片、共享记忆、产线轨迹或内置工具卡片中点开核验标记，即可展开原文高亮与内置只读 Office 富视图逐条复核，并一键定位至原始文件对应行、PDF 页码、幻灯片或工作表行列坐标。
 
 <p align="center">
   <img src="docs/assets/readme/pelago-ui-sop-pipeline.png" alt="Pelago SOP 产线与自动返工循环" width="100%" />
@@ -126,9 +129,9 @@
   <img src="docs/assets/readme/pelago-model-employee.jpg" alt="人模解耦 — 持久员工身份、按任务分级选模与自动容灾切换" width="100%" />
 </p>
 
-- **人模解耦与按需选模**：同一个员工的记忆与上下文保持连续，底层模型则按任务轻重随时切换——起草日常汇报用轻量档，攻克复杂难题切前沿档；遇到限流或异常自动平滑切换备用来源，不再“换模型就失忆”。
-- **开放接入与密钥自主**：不绑死任何单一厂商或重型外部外壳。直接填入你自己的 API 或连接本地模型（如 Ollama）即可开箱工作，同时也兼容接入你已有的各类本地 Agent 引擎。
-- **先在沙箱实测，再决定降本**：按公司、部门与员工三层设立成本账本与预算护栏；打算把某条日常产线换成更便宜或本地模型之前，可先在零副作用的隔离沙箱里用真实历史任务重放对比，看清成本变化与质量保持度后再做决定。
+- **人模解耦与按需选模**：同一个员工的记忆与上下文保持连续（内置 Pelago Direct 基于会话日志直接回放并支持 0-Token 自动压缩，跨引擎或切换供应商通过 3 级摘要交接衔接上下文），底层模型则按任务轻重随时切换——起草日常汇报用轻量档，攻克复杂难题切前沿档；配置路由组或多 Key 后遇到限流或 5xx 异常自动平滑切换备用来源，且对零工具调用的 Owner 回合可自动安全重试一次（带非折叠状态提示，绝不重复触发副作用），告别“换模型就失忆”。
+- **开放接入与密钥自主**：不绑死任何单一厂商或重型外部外壳。内置零外部依赖的 **Pelago Direct** 引擎支持多模态图片附件、原生宿主机与 Bot 私有 MCP 工具（支持在设置中独立开关及对话内 `/mcp` 实时状态/重连托盘），在首次向导或设置中填入自有 API Key 或连接本地 Ollama 即可开箱工作，同时也兼容接入你已有的各类本地 Agent CLI 引擎。
+- **先在沙箱实测，再一键降本**：按公司、部门子树与员工三层设立成本账本与聚合预算护栏（只紧不松，硬上限覆盖 Pelago Direct、SOP 产线及经由 Model Fabric 网关路由的外部 CLI 请求）；打算把某条日常产线（`direct_http` / `verified_artifact` 步骤）换成更便宜或本地模型之前，可先在零副作用的隔离沙箱里用真实历史任务重放对比，确认真实 Token 省钱比例与质量稳定后再一键应用回原产线。
 
 <p align="center">
   <img src="docs/assets/readme/pelago-ui-model-swap-eval.png" alt="Pelago 沙箱换模评估对比" width="100%" />
@@ -143,7 +146,8 @@
 > 数据与规则留在自己电脑里，指挥权随时装在口袋里。
 
 - **本地优先与安全边界**：对话、共享记忆、成本账本与密钥全部留在你的本地设备，默认不依赖云端中转；敏感凭据由系统钥匙串加密保护，文件读写与命令执行严格约束在工作区与员工沙箱边界内。
-- **官方协议远程指挥**：无需公网服务器、域名或第三方中转，通过飞书或 Telegram 官方渠道直连本机。离开电脑时，依然能在手机上收看运营晨报、发消息派活、查看产线进展，并实时审批关键决策。
+- **官方协议远程指挥（飞书 / Telegram）**：无需公网服务器、域名或第三方中转，桌面运行期间通过飞书长连接或 Telegram 轮询直连本机；离开电脑时依然能在手机上按自定义时间接收每日 0-Token 运营晨报（或随时发 `/briefing` / 一键测试推送）、用 `/pipeline run <id> key=value` 远程带参启动 SOP 产线、向员工派活，并远程处理治理提案、SOP 门控与工具调用三类审批。
+- **零信任跨团队互联（A2A v0.2.5）**：按需开启默认关闭的本地 A2A HTTP/SSE 服务端与防 SSRF 出站客户端（支持本机/局域网监听，跨公网互联时通过你自己的反向代理或 Tailscale 配置 `publicBaseUrl`），将只读 `direct_http` SOP 暴露为标准 Agent Card 并按技能白名单与额度签发最小权限 Bearer 令牌，调用外部团队 Agent 时可用本地 0-Token 原文溯源门控验收远程产出。
 
 ---
 
@@ -199,12 +203,13 @@
 
 ### 从源码运行（Windows / macOS / Linux）
 
-> 需要 Node.js `24+` 与 `pnpm`（可通过 `corepack enable` 启用）。
+> 需要 **Node.js `24`**（`engines.node: "24"`）与 `pnpm`（可通过 `corepack enable` 启用）。因项目使用自定义补丁的 `node-pty` 及本机插件，首次源码编译需要本机 C++ 构建工具链（Windows 需 Visual Studio C++ Build Tools 与 Python 3；macOS 需 Xcode Command Line Tools；Linux 需 `build-essential` 与 Python 3）。
 
 ```bash
 git clone https://github.com/UCAS-ZTC/Pelago.git
 cd Pelago
 pnpm install
+pnpm run build:cli   # 可选：若需在开发态终端内运行 orca CLI
 pnpm dev
 ```
 
@@ -222,14 +227,29 @@ pnpm dev
 
 Pelago 目前处于早期开源与持续演进阶段，完整版本发布记录请查看 [**GitHub Releases**](https://github.com/UCAS-ZTC/Pelago/releases)。接下来的演进重点包括：
 
-- [ ] **跨团队标准互联**：建立标准化的 Agent 能力卡片与跨组织任务协作协议
-- [ ] **纯独立运行模式**：提供可选的完全免账号本地独立形态
-- [ ] **全平台安装包**：完善 macOS 与 Linux 的预构建安装包及自动更新体验
+- [x] **跨团队标准互联**：内置默认关闭的 A2A v0.2.5 Agent Card、本地 HTTP/SSE 服务、防 SSRF 客户端与支持本地 0-Token 核验的远程协作步骤（`v0.1.8`）
+- [x] **原生 MCP 与多格式 0-Token 溯源**：Pelago Direct 原生主机 MCP 桥接、本地 PDF / CSV / TSV 原文溯源对齐与 `.pelago-pipeline.json` 单蓝图安全分享（`v0.1.9`）
+- [x] **全量 CI / 离线门禁与体验闭环**：默认免账号离线优先运行、Pelago Direct 多模态图片与 0-Token 压缩、三层聚合预算与 Model Fabric 网关硬拦截、SOP 运行入参/可视化 Sink 编排、PDF 页码定位与 IM 每日定时晨报（`v0.1.10` – `v0.1.11`）
+- [x] **Office 原文溯源与无人值守可靠性升级**：零依赖纯 TypeScript `.docx` / `.xlsx` 0-Token 溯源、批次熔断取消（`fail_fast_cancel`）与派发面板、SOP Cron 休眠唤醒补跑、限流零工具安全自动重试、Pelago Direct MCP 设置开关 / `/mcp` 实时托盘 / Bot 私有工具及双模式草稿保留（`v0.1.12`）
+- [x] **内置 Office 富视图、SOP 断点续跑与宣传 100% 闭环**：内置 `.xlsx`/`.csv`/`.tsv` 表格网格、`.docx` 阅读器与 `.pptx` 幻灯片只读视图、Excel 日期解码与纯 TS `.pptx` 0-Token 溯源；SOP 失败断点续跑、`write_file` 输出 Sink 与 `.md`/`.json` 导出；审批模式共享记忆提案队列、专题知识 CRUD、`.pelago.json` v2 无密钥完整迁移、IM `/pipeline run` 传参与晨报自定义、动态远程更新日志与工程编辑器跨模式 CSS 保活（`v0.1.13`）
+- [ ] **全平台安装包**：后续按需补充 macOS 与 Linux 预构建安装包及自动更新体验
 - [ ] **开放生态**：支持社区分享 SOP 产线蓝图、团队模板与桌面扩展
+
+---
+
+## Star History
+
+<a href="https://www.star-history.com/#UCAS-ZTC/Pelago&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=UCAS-ZTC/Pelago&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=UCAS-ZTC/Pelago&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=UCAS-ZTC/Pelago&type=Date" width="100%" />
+  </picture>
+</a>
 
 ---
 
 ## 参与共建与开源协议
 
 - 欢迎通过 [**GitHub Issues**](https://github.com/UCAS-ZTC/Pelago/issues) 反馈使用体验、提出想法或提交 Pull Request。
-- 本项目遵循 [**MIT License**](LICENSE) 开源。
+- 本项目基于开源项目 [**Orca**](https://github.com/stablyai/orca)（`v1.4.290`）构建与演进，遵循 [**MIT License**](LICENSE) 开源。

@@ -17,6 +17,20 @@ Run Large Language Models locally with HashiCorp Vault, GPG-signed commits, and 
 | **Disk** | 32 GB | 128+ GB for multiple models |
 | **OS** | Linux | Ubuntu 22.04+ tested |
 
+### Maintainer Test Environment
+
+The maintainer tests AIXCL in this environment. The model recommended in
+[Step 6](#step-6-test-inference-hello-world) was verified here.
+
+| Component | Value |
+|-----------|-------|
+| **OS** | Ubuntu 24.04 LTS on WSL2 (Linux kernel 6.18) |
+| **Container Engine** | Podman 4.9.3 (rootless), podman-compose 1.0.6 |
+| **CPU / RAM** | 16 cores / 48 GB |
+| **GPU** | NVIDIA GeForce RTX 4060 Laptop, 8 GB VRAM |
+| **Inference Engine** | Ollama 0.40.22 |
+| **Model verified** | `qwen3.5:4b`: all layers on the GPU at 32K context, about 72 tokens/s, structured tool calls |
+
 ---
 
 ## Quick Start
@@ -159,8 +173,14 @@ Check status:
 
 ### Step 6: Test Inference (Hello World)
 
+The stack starts with no model installed. Choosing and downloading a model
+is up to you. The recommended model is `qwen3.5:4b`, an official Ollama
+library model (Apache 2.0). In the
+[Maintainer Test Environment](#maintainer-test-environment) it runs fully on
+the 8 GB GPU at the platform's 32K context and returns structured tool calls.
+
 ```bash
-./aixcl models add qwen2.5-coder:0.5b
+./aixcl models add qwen3.5:4b
 ```
 
 Test via API:
@@ -168,7 +188,7 @@ Test via API:
 ```bash
 curl http://localhost:11434/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -d '{"model": "qwen2.5-coder:0.5b", "messages": [{"role": "user", "content": "Hello, are you working?"}]}'
+  -d '{"model": "qwen3.5:4b", "messages": [{"role": "user", "content": "Hello, are you working?"}]}'
 ```
 
 ## Access Points
@@ -180,7 +200,7 @@ curl http://localhost:11434/v1/chat/completions \
 | Grafana | http://localhost:3000 | Username: `admin`, Password: `./aixcl vault credentials` |
 | Vault UI | http://localhost:8200 | Method: Token; decrypt the root token: `gpg -d .security/vault-root-token.gpg` |
 | Prometheus | http://localhost:9090 | No auth (localhost only) |
-| Loki | http://localhost:3100 | API only -- use Grafana for log browsing |
+| Loki | http://localhost:3100 | API only -- stores logs that apps push to it; container logs are not shipped (use `./aixcl stack logs`) |
 | Alertmanager | http://localhost:9093 | No auth (localhost only) |
 | Ollama API | http://localhost:11434 | No auth (localhost only) |
 
@@ -334,7 +354,7 @@ See [docs/user/apps.md](docs/user/apps.md) for the complete app guide.
 
 ---
 
-1. **Add more models**: `./aixcl models add qwen2.5-coder:1.5b`
+1. **Add more models**: `./aixcl models add <model>` (use official Ollama library names)
 2. **Customize**: Edit `.env` for your environment
 3. **Learn**: See [docs/](docs/) for detailed guides
 4. **Contribute**: Read [CONTRIBUTING.md](CONTRIBUTING.md)

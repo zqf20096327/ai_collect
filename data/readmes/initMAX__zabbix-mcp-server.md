@@ -19,6 +19,7 @@
     <br>
     <a href="https://github.com/initMAX/zabbix-mcp-server/releases"><img alt="Version" src="https://img.shields.io/github/v/release/initMAX/zabbix-mcp-server?color=%231f65f4&label=version"></a>&nbsp;
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-AGPL--3.0-blue"></a>&nbsp;
+    <a href="https://github.com/initMAX/zabbix-mcp-server/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/initMAX/zabbix-mcp-server/actions/workflows/tests.yml/badge.svg?branch=main"></a>&nbsp;
     <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-blue">&nbsp;
     <img alt="Tools" src="https://img.shields.io/badge/tools-256-green">&nbsp;
     <img alt="Zabbix" src="https://img.shields.io/badge/zabbix-5.0--8.0-red">&nbsp;
@@ -1302,6 +1303,4 @@ The same contract guards the request: a sort field the method cannot sort by, a 
 
 Every message ends with the tool's parameters and never repeats a value. With `schema_constraints` on, the tool schemas state the same (`additionalProperties: false`). `[server].reject_unknown_arguments = false` restores the old behaviour for a client that adds keys of its own to every call.
 
-**What a client is told before a call.** Every tool carries the four MCP annotations, set from what the call does (`src/zabbix_mcp/api/annotations.py`), so a client that asks the user before a destructive call, or repeats an idempotent one after a lost answer, decides on facts:
-
-| Tools | `readOnlyHint` | `destructiveHint` | `idempotentH
+**What a client is told before a call.** Every tool carries the four MCP annotations, set from what the call does (`src/zab

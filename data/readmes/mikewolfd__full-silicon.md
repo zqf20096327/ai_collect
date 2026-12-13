@@ -139,6 +139,142 @@ curl --fail-with-body http://127.0.0.1:8080/v1/embeddings \
 
 The parent daemon stays pure-Python/zero-MLX (`~45 MiB` idle): each model lazy-loads inside a killable `SubprocessIdleEngineManager` worker coordinated by an LRU UMA budget (`--max-loaded-gb`, `--idle-unload-sec`), automatically integrates with `fast-worker` (`POST /v1/lifecycle/evict` + strict-bench respawn guard + `--batch-executor auto|fast-worker|local`), and enforces loopback-safe CORS/Origin checks by default (`--cors-origin` to allow additional origins).
 
+### Resume batches after a restart
+
+Set `--batch-storage-dir` to a private local directory and restart the gateway with the same directory, models and coordinator. One gateway can own a directory at a time. For example, with Gemma 4 staged and a local worker running, use this command.
+
+```bash
+.venv/bin/full-silicon serve --models gemma4 --batch-executor fast-worker --batch-storage-dir "$HOME/.local/state/full-silicon/batches"
+```
+
+The gateway saves inputs, completed rows and worker job IDs before publishing results. Poll the original batch ID after restart. It reconnects to submitted jobs, preserves output order and honors cancellation on both batch APIs. A shutdown leaves durable work resumable. If a submission might have succeeded but its identity or process exit cannot be verified, the gateway holds the batch for reconciliation. Check `fast-worker status --why --all` and the gateway log. Keep the journal and worker artifacts intact. Local execution can repeat an interrupted, uncommitted chunk. Omitting the directory keeps the original temporary storage behavior.
+
+Treat this directory as sensitive. It contains prompts and results. Active inputs stay pinned. Terminal batch records and generated files become eligible for cleanup after 24 hours when new work is admitted. Delete public uploads with the Files API after use. Stored batch Responses follow the response store's expiry and deletion rules. Single-request conversation history outside a batch remains in memory.
+
+Stage the model, any optional packs and any selected Qwen4 compact vocabulary map locally before accepting durable batches. The gateway reads the model files to compute SHA-256 hashes on first use and checks them again after restart. Keep files stable while jobs run. A change to the weights, tokenizer or pack policy, or a missing identity in an older journal, prevents pending rows from running. Completed results stay readable. Restoring the original bytes before reopening lets pending work resume. Once a batch has failed, submit a new batch to retry it.
+
+Drain outstanding jobs before upgrading and run the gateway and batch runner from the same build. For a software downgrade, use a separate storage directory and preserve the newer journal. Custom in-process engines must provide a trusted, nonempty `batch_model_identity` string identifying the weights and policy actually loaded. A path or model name alone is insufficient.
+
+By default, the gateway CLI pins worker jobs to a verified local node. A coordinator URL alone cannot authorize uploading prompts. Both temporary and durable batches refuse unverified placement before staging data. Image rows that require a multimodal adapter still run locally. A completion row with an array of prompts must fit within the configured chunk size.
+
+Use matching gateway and worker builds for offline GPU reservation checks. Updated workers identify their own reservation even without coordinator status. An older worker cannot provide this proof. The gateway still blocks unknown locks and independent strict jobs.
+
+### Control local batch execution
+
+The default is one batch at a time and one chunk per worker job. With a private storage directory and a local `--batch-executor fast-worker`, you can adjust three independent limits.
+
+| Option | Behavior |
+| --- | --- |
+| `--batch-chunk-size 2` | Run up to two generation prompts per model call. Accepts 1 through 32 and defaults to 32. |
+| `--batch-chunks-per-job 2` | Load the model once and run up to two compatible chunks in sequence. Accepts 1, 2 or 4. |
+| `--batch-concurrency 2` | Let two independent batches submit work. Each batch can have one outstanding job. The worker controls hardware admission. |
+
+The gateway rotates waiting durable batches after each committed group. It keeps different models, options and batches separate. Grouping stops at 1 MiB of serialized inputs and options or 65,536 requested generation tokens. Each group publishes together. A cancelled group can lose all its uncommitted rows. Keep the same chunk settings across restarts and retain enough slots to reconnect to every outstanding job. Grouping requires a local runner that understands `--run-batch-group`. It does not enable cross-job caching or distribute work across machines.
+
+**Keep one chunk per job for latency-sensitive work.** On a 24 GB M5, grouping raised throughput but delayed the first published group in all 24 comparisons. None met the 5% latency limit. Grouping remains an explicit opt-in.
+
+The table shows the range across admitted widths 1, 2, 4, 8, 16 and 32. The package benchmark ran 208 timed trials in alternating pairs under strict worker reservations with Gemma 4, MLX 0.32.5, greedy decoding and a 12-token limit. The comparisons used identical answers and token sequences with zero swap growth. The first-result measurement includes process startup and publication. It excludes queue time and competing interactive requests.
+
+| Inputs | Chunks per job | Correct answers per second vs. one chunk | Increase in first-result p95 |
+| --- | ---: | ---: | ---: |
+| Uniform | 2 | +82–88% | 6.7–9.7% |
+| Uniform | 4 | +208–237% | 18.6–29.6% |
+| Mixed lengths | 2 | +70–89% | 5.9–34.6% |
+| Mixed lengths | 4 | +163–237% | 18.5–65.9% |
+
+### Reuse a local batch model across jobs
+
+By default, each worker job starts a fresh process. A private loopback gateway can keep one Gemma 4 model loaded briefly between durable batch jobs. Use this experimental option only for a single trusted operator. Start a dedicated local worker with `FAST_WORKER_LOCAL_RESIDENT_SEC=5` in its environment and use a matching coordinator and agent. Then add `--batch-resident` to the gateway command.
+
+```bash
+.venv/bin/full-silicon serve --models gemma4 --batch-executor fast-worker --batch-resident \
+    --batch-storage-dir "$HOME/.local/state/full-silicon/batches"
+```
+
+Each job still enters the queue, gets its own lease and publishes its own results. The agent keeps the GPU lock during the idle interval and accounts for that memory. The gateway can ask an idle worker to release the GPU before loading an interactive model. Active reservations still take precedence. The model runner clears prompt, grammar and drafting state before acknowledging success. When the gateway has an interactive GPU model loaded or starting, new batch jobs use fresh processes to protect chat latency. Other models, disk-backed prefix caches and remote jobs also use fresh processes. The worker receipt includes `extra.resident` with the process ID, whether it reused the model, load time and generation time.
+
+To roll back, stop new submissions, let active jobs finish and restart the same gateway without `--batch-resident`. Keep the same private batch directory for recovery. Set the worker interval to zero on its next start to disable retention for all gateways. A gateway restart creates a new reuse scope.
+
+The following checks use the installed CLI and a private scheduler inside a hardware reservation. The benchmark compares four separate submissions per arm in fresh, resident, resident, fresh order. Add `--interactive` to measure a warmed chat request during each job and verify fresh execution under both settings. The optional `--handoff` probe measures how long a subsequent express job waits for the device. Reported memory is an estimate. These runs alone do not qualify a configuration as the default.
+
+```bash
+.venv/bin/fast-worker run --profile gpu --sync none --est-sec 150 -- \
+    .venv/bin/python -m pytest -q packages/fast-shared/tests/test_batch_resident_hw.py
+.venv/bin/fast-worker run --profile bench --cpu-cores 8 --sync none --est-sec 650 -- \
+    .venv/bin/python packages/fast-shared/scripts/benchmark_batch_resident.py --handoff --out resident.json
+.venv/bin/python packages/fast-shared/scripts/qualify_batch_lab.py --plan
+```
+
+The read-only lab check verifies the installed runner and, on macOS, the local coordinator process. It never uploads prompts or runs models. A successful synthetic test on two Macs cannot establish that protected jobs will stay on their assigned machines.
+
+### Reuse Gemma prefixes across local batch jobs
+
+This experimental mode lets a fresh Gemma 4 process restore exact prompt prefixes from disk. Use it on a private loopback gateway with one trusted operator. Add `--batch-cache-token-file PATH` to the durable local worker command above. Use a private regular file (mode `0600`) with a separate random token of at least 32 printable ASCII characters without spaces. Keep the interactive disk cache outside batch storage. Leave `--batch-resident` off.
+
+Send `Authorization: Bearer <token>` on both the OpenAI file upload and batch creation, or on Messages batch creation. Missing or invalid credentials, `Cache-Control: no-store`, or a row with `store: false` bypass reuse for the entire batch. This token controls prefix reuse only. It does not protect the batch API or change retention of inputs and results. Responses, embeddings and Qwen4 do not participate.
+
+The 2 GiB disk cache has one writer. A busy cache runs the next job cold. A change in model bytes, runtime or generation settings invalidates reuse. The native prefix tree checks exact token positions and saves intermediate checkpoints so that editing a tail can still reuse earlier blocks. Check OpenAI `prompt_tokens_details.cached_tokens`, Messages `cache_read_input_tokens` and worker `prefix_disk_restored_tokens` for actual reuse.
+
+Deleting a source, cancelling a batch or reaching the earliest contributing batch deadline revokes the entire private cache. To evict it explicitly, send an authenticated `POST /v1/cache/evict` with `{"model":"gemma4","clear_disk":true}` and check `batch_cache_cleared`. Restarting with the same storage and token permits reuse. Removing the option purges the batch cache on reopen.
+
+### Pin batch jobs to an approved worker
+
+Use this experimental mode only when the operator approves sending prompts to the coordinator and trusts **every agent and bearer holder** in its domain. The coordinator can retain uploaded inputs and results. Gateway file deletion does not erase those copies. Keep the gateway on loopback and use one approved node per gateway. Configure the same installed packages, interpreter, inference settings and offline Gemma 4 assets on each machine.
+
+Add `--batch-approved-node NODE --batch-trust-coordinator --fast-worker-url URL --fast-worker-token-file PATH` to the durable worker command. Use certificate-verified HTTPS or a private local macOS coordinator at its recorded `127.0.0.1` URL with the matching `--fast-worker-state-dir`. Both the coordinator and the agent must support protected jobs. Leave batch residency, disk reuse, parallel batches and multi-chunk jobs off.
+
+Before each upload the gateway submits a no-input job to the installed interpreter. It verifies the node, runtime, model content, lease and result receipt. The actual job runs once on the same node with a fresh lease and GPU reservation. The worker stops the process group if renewal stalls. An incompatible installation fails before upload. Placement does not select another node automatically.
+
+For rollback, drain active jobs, confirm teardown and restart with the placement options removed. Preserve the journal and coordinator artifacts if a submission still needs reconciliation. To test both options independently with synthetic requests in a private local lab, run
+
+```bash
+.venv/bin/fast-worker run --profile gpu --sync none --est-sec 180 -- \
+    .venv/bin/python -m pytest -q packages/fast-shared/tests/test_batch_cache_hw.py \
+    packages/fast-shared/tests/test_batch_placement_hw.py
+```
+
+### Inspect batch jobs
+
+For a private gateway bound to loopback and used by a single trusted operator, `--batch-job-views` enables `GET /v1/batches/{id}/jobs` and `GET /v1/messages/batches/{id}/jobs`. Both require durable storage. Use `?offset=0&limit=20` to start and follow `next_offset` until it is null. The maximum page size is 100. A page shows the group, attempt, execution mode, worker job ID, state and a short reason when available. Local calls appear after commit with a null job ID. Keep these views disabled on shared gateways. Worker authentication does not identify individual HTTP callers.
+
+### Check scheduled batches
+
+On Apple Silicon with Gemma 4, Qwen3 and BGE Small staged and a local authenticated worker running, run `make test-gateway-worker` directly from the repository root. It starts the installed CLI, kills it during real jobs, restarts it twice, and verifies worker IDs, results and both cancellation routes. The gateway submits its own GPU jobs. Keep this target outside an existing GPU reservation. The separate `make test-hw` suite covers local execution and the offline guard under a worker reservation.
+
+For a two-machine check, use an authenticated lab coordinator with one M4 Pro and one M5 online. Run the first command outside any worker reservation. It bundles Python sources and a fixed synthetic example, verifies model files and runtime versions before inference, and checks that both jobs overlap even after accounting for clock differences. It never enables portable gateway placement. Use `--chips` to specify a different pair.
+
+```bash
+.venv/bin/python packages/fast-shared/scripts/qualify_batch_lab.py --out /private/tmp/batch-lab.json
+.venv/bin/fast-worker run --profile bench --cpu-cores 4 --quiesce strict --sync none -- \
+  .venv/bin/python packages/fast-shared/scripts/benchmark_batch_groups.py \
+  --widths 1 2 4 8 16 32 --groups 2 4 --out /private/tmp/batch-groups.json
+```
+
+The benchmark compares fresh processes with groups of two or four sequential chunks. Add `--mixed` for uneven prompt lengths and a partial final chunk. Use `--cache-probe` separately to check native Gemma disk reuse across fresh processes in a temporary directory. Results cover admitted slots and time through publication. They cannot establish active decode width, interactive latency or scheduling fairness. Keep the worker receipt alongside each report.
+
+### Code completion and prefix caching
+
+With Qwen3.5 weights staged, send the text before the cursor as `prompt` and the text after it as `suffix`. The model generates the insertion. Both `/v1/completions` and `/api/generate` use Qwen’s native fill-in-the-middle tokens. Models without this capability reject `suffix`. For a continuation without a suffix, set `use_chat_template: false` on text completions or `raw: true` on Ollama.
+
+```bash
+curl --fail-with-body http://127.0.0.1:8080/v1/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"qwen3","prompt":"def combine(a, b):\n    return (","suffix":")\n\nassert combine(2, 3) == 5\n","max_tokens":10,"temperature":0}'
+```
+
+Single-prompt raw Qwen completions cache full 256-token chunks starting with the first request. The next edit can reuse unchanged leading chunks. Each request still generates a fresh answer. Text completion streams deliver a buffered result. For token-by-token output, use chat.
+
+| Generation API | Reused input tokens |
+| --- | --- |
+| OpenAI chat and text completions | `usage.prompt_tokens_details.cached_tokens` (set `stream_options.include_usage` for streams) |
+| Responses | `usage.input_tokens_details.cached_tokens` |
+| Anthropic Messages | `usage.cache_read_input_tokens` |
+| Ollama chat and generate | `prompt_eval_cached_count` in the final object |
+
+Use `GET /v1/cache` to check each loaded chat model’s prefix memory, budget, hits, misses, hit rate and evictions. Counters cover the current worker generation. Inspecting an unloaded model returns its state without starting it. Send `{"model":"qwen3"}` to `POST /v1/cache/evict` to clear memory while keeping weights loaded. A busy or unloaded worker returns HTTP 409.
+
+Start the server with `--prefix-disk-dir "$HOME/.cache/full-silicon/prefix" --prefix-disk-budget-mb 1024` to keep eligible repeated prefixes across worker eviction and restarts. The disk budget applies per model. Keep this directory private because cached state derives from prompts. Include `"clear_disk":true` in the eviction request to clear both tiers.
+
 ## Multi-machine job queue (`fast-worker`)
 
 [`fast-worker`](packages/fast-worker/README.md) coordinates GPU, ANE, CPU, and memory-heavy build jobs across 1-to-N Apple Silicon Macs and Linux hosts using pure Python 3.12+ stdlib (`< 10 ms` bare import, zero MLX/numpy deps, SQLite WAL):

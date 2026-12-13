@@ -15,7 +15,7 @@
 📖 **Monograph 3:** [Interpretability via feature interactions and additive models, 2006–2027](docs/monograph/additive.en.md) by Aleksei Boklag, in 9 languages ([all](docs/monograph/README.md)) · checklist [#1175](https://github.com/goodmai/basalt/issues/1175)
 
 [![Website](https://img.shields.io/badge/website-bas--alt.vercel.app-FF5E36.svg)](https://bas-alt.vercel.app)
-[![Release v0.18.0](https://img.shields.io/badge/release-v0.18.0-0A84FF.svg)](https://github.com/goodmai/basalt/releases/tag/v0.18.0)
+[![Release v0.18.1](https://img.shields.io/badge/release-v0.18.1-0A84FF.svg)](https://github.com/goodmai/basalt/releases/tag/v0.18.1)
 [![CI Release](https://github.com/goodmai/basalt/actions/workflows/release.yml/badge.svg)](https://github.com/goodmai/basalt/actions/workflows/release.yml)
 [![Security Audit](https://github.com/goodmai/basalt/actions/workflows/security-audit.yml/badge.svg)](https://github.com/goodmai/basalt/actions/workflows/security-audit.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
@@ -43,19 +43,12 @@
 
 **Five things in one repo:** a local inference server speaking OpenAI/Anthropic/MCP, universal any-to-any quantization & LoRA/PV-MACaQ training, declarative multi-model `basalt compose`, a live **Model X-Ray (Glass-Box)** (`xray` / `glassbox`) microscope, and a native macOS 27 Liquid Glass app.
 
-### What's new in v0.18.0 ([changelog](CHANGELOG.md))
+### What's new in v0.18.1 ([changelog](CHANGELOG.md))
 
-- **Wave-2 Top-25 real-weight verified models ([#1254](https://github.com/goodmai/basalt/issues/1254), [#1258](https://github.com/goodmai/basalt/issues/1258), [#1260](https://github.com/goodmai/basalt/issues/1260), [#1272](https://github.com/goodmai/basalt/pull/1272)–[#1289](https://github.com/goodmai/basalt/pull/1289)).** Verified real-weight pipelines for `Ideogram-4.6-dev` (Qwen3-VL + Flux2 VAE), `LTX-2.5` (48L AV-DiT + 3D VAE), `Cactus-Compute/mirage` (embedded `.cact` tokenizer + vision encoder), `Kandinsky-ImageSR-2.0` (split/unified VAE), `Magenta-RT3`, `SAM3`, `SAM3DBody`, `UniversalBrain`, and `Theta-3B`.
-- **Flagship PV-MACaQ packs & Glass-Box `Qwen4` ([#1262](https://github.com/goodmai/basalt/pull/1262), [#1280](https://github.com/goodmai/basalt/pull/1280)–[#1287](https://github.com/goodmai/basalt/pull/1287)).** `Qwen4-35B-A3B-PV-MACaQ-3bit` (`16.1 GB`, `34.3–37.7` tok/s resident; `13.2 GB` / `26.5` tok/s with `--expert-streaming` and `202` tok/s prefill) now ships full `PromptCache` prefix reuse + `Model X-Ray (Glass-Box)` `ForwardProbe`; joined by `gemma-4-26B-A4B-it-PV-MACaQ-4bit`, `cellgemma-e4b-PV-MACaQ-4bit`, `cohere_asr_v2`, `Amazon-FMR/Ergo` MXFP4, `PHOTON` U-Net upcycling, and `MACaQ` fused Metal flip kernel + 3D MoE GGUF support.
-- **`TS Solver v3` reaches 95.0% mastery ([#1067](https://github.com/goodmai/basalt/issues/1067), [#1278](https://github.com/goodmai/basalt/pull/1278)).** `ckpt-95` achieves **95.0%** 7-bucket mastery across the reasoning and puzzle benchmark suite.
-- **Adaptive runtime, `.bslt` RFC-001 & Monograph 3 (`28 / 28`, [#1175](https://github.com/goodmai/basalt/issues/1175), [#1217](https://github.com/goodmai/basalt/issues/1217)–[#1228](https://github.com/goodmai/basalt/issues/1228)).** `basalt explain`, `basalt lock`, frozen 16 KiB-aligned `.bslt` [RFC-001](docs/rfc/RFC-001.md) container, `BasaltAdditiveMLX`, and complete `Model X-Ray (Glass-Box)` / `xray` (`glassbox`) attribution across CLI, REST, and MCP.
-
-### Golden-tested reference models
-
-Checked on every inference change by [`GoldenLogitsTests`](Tests/BasaltTests/GoldenLogitsTests.swift) (per-family reference logits in [`Fixtures/ReferenceLogits`](Tests/BasaltTests/Fixtures/ReferenceLogits)):
-
-| Golden-tested model | Class | Fixture |
-|---|---|---|
+- **Apple Silicon Metal Boosts (`Qwen4-35B` `39.92` tok/s, `FLUNG-8B` `2.06×`, `GigaChat3.1` `118.61` tok/s, `Gemma 4 12B` K3 prefill, [#1307](https://github.com/goodmai/basalt/issues/1307), [#1313](https://github.com/goodmai/basalt/pull/1313), [#1314](https://github.com/goodmai/basalt/pull/1314)).** Tier B2 GPU `expertToSlot` LUTs + EMA optimistic windowing + zero-TG-memory MSL 3.2 kernels lift `Qwen4-35B-A3B-PV-MACaQ-3bit` (`--expert-streaming`) to **`8.12 s` load (`1.88×`)**, **`39.92` tok/s warm decode (`+27.6%`)**, **`+7.3%` prefill (`380.9` tok/s)**, and **`-32.1%` SSD misses**; `FLUNG-8B` hits **`8.14` tok/s (`2.06×`, `-4.27 GB` VRAM)** via precomputed modulation + 1-pass Metal Top-P (`20.7×`); `GigaChat3.1-10B-A1.8B` reaches **`118.61` tok/s (`+6.2%`)**; `Gemma 4 12B MXFP4` prefill rises to **`235.97` tok/s (`+7.05%`, `-1.55 s` TTFT)**.
+- **4 Real-Model Gate C Fixes, Wave 5 Encoders & Frontier Math Adapters ([#1292](https://github.com/goodmai/basalt/issues/1292), [#1295](https://github.com/goodmai/basalt/issues/1295), [#1309](https://github.com/goodmai/basalt/pull/1309), [#1310](https://github.com/goodmai/basalt/issues/1310), [#1312](https://github.com/goodmai/basalt/issues/1312)).** Fixed multi-component Diffusers integrity scan (`Ideogram-4.6`/`FLUX.3-Klein`/`Kandinsky-SR2`), HF Hub `snapshots → blobs` symlink containment (`Kandinsky-SR2` `256→512` `11.14 s`, `basalt explain` live pass), and PHOTON `ActiveWeightEstimator` (`bw_util` `2.078 → 0.628`); added `ModernBERT`/`DINOv2`/`DINOv3`/`SigLIP 2`/`LoopMDM`/`VAR`, 4 official OpenAI/Anthropic/Google DeepMind math adapters + `basalt bench math-watch` (`9/9` repos), Computable Roofline Optimum Protocol (`metal-kernel-boost`), and pinned Label Taxonomy (`#1312`).
+- **v0.18.0 Highlights:** Real-weight multimodal promotion (`FLUX.3-Klein`, `Ideogram-4.6`, `Kandinsky-SR2`, `Mirage`, `SAM3`/`SAM3DBody`/`Theta-3B`/`Magenta-RT3`), TS-20 `100.0%` neural Rubik `2×2–7×7` + live Lichess wins, Humanity's First Exam (`basalt bench --hfe`), auto-update CLI/GUI notifications + `--changelog` (`#1299`), family control-token guard (`#1300`), 11-locale READMEs & 9-language monographs.
+---|---|---|
 | [`mlx-community/gemma-4-26B-A4B-it-qat-4bit`](https://huggingface.co/mlx-community/gemma-4-26B-A4B-it-qat-4bit) | sliding-window + full attention, MoE | [golden](Tests/BasaltTests/Fixtures/golden/mlx-community--gemma-4-26B-A4B-it-qat-4bit.json) |
 | [`lukaskremla/Qwen3.8-27B-3bit-MLX-TextOnly`](https://huggingface.co/lukaskremla/Qwen3.8-27B-3bit-MLX-TextOnly) | hybrid linear/full attention, dense | [golden](Tests/BasaltTests/Fixtures/golden/lukaskremla--Qwen3.8-27B-3bit-MLX-TextOnly.json) |
 | [`LiquidAI/LFM2.5-24B-A2B-MLX-4bit`](https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-MLX-4bit) | hybrid conv + attention, MoE | [golden](Tests/BasaltTests/Fixtures/golden/LiquidAI--LFM2.5-24B-A2B-MLX-4bit.json) |

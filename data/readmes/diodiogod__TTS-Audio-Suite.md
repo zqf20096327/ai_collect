@@ -7,7 +7,7 @@
 [![Dynamic TOML Badge][version-shield]][version-url]
 [![Ko-Fi](https://img.shields.io/badge/Ko--fi-F16061?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/diogogo)
 
-# TTS Audio Suite v6.0.11
+# TTS Audio Suite v6.1.0
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/diogogo)
 
@@ -23,7 +23,7 @@ Subtitle workflows are still a core focus: the suite can transcribe to SRT, rebu
 
 <!-- ENGINE_COMPARISON_START -->
 
-## Quick Engine Comparison — 21 Engines
+## Quick Engine Comparison — 22 Engines
 
 | Engine | Languages | Size | Key Features |
 |--------|-----------|------|--------------|
@@ -42,6 +42,7 @@ Subtitle workflows are still a core focus: the suite can transcribe to SRT, rebu
 | **Echo-TTS** | 🇺🇸 | ~5.3GB + ~1.8GB | Diffusion-based (~30s best), Force Speaker KV (speaker drift control) |
 | **Fish Audio S2 Pro** | 🌐 80+ languages | ~10.3GB / ~8.0GB | Free-form sub-word emotion/prosody tags, Native multi-speaker and multi-turn dialogue with dynamic speaker references |
 | **Dots TTS** | 🇺🇸​🇨🇳​🇩🇪​🇪🇸​🇫🇷​🇮🇹 +13 | ~6GB | Official auto language detect / language control, SOAR and MeanFlow distilled variants |
+| **TADA** | 🇺🇸​🇨🇳​🇩🇪​🇪🇸​🇫🇷​🇮🇹 +4 | ~6.1GB / ~11GB with selected codec assets | Voice cloning, Optional model switching by language |
 | **DramaBox** | 🇺🇸 | ~16.4GB | Expressive scene prompting and stage directions, Native and SRT-aware duration targeting |
 | **OmniVoice** | 🌐 600+ languages | ~3.7GB | Inline non-verbal tags and pronunciation overrides, Reference-free voice design |
 | **ZONOS3-Mini** | 🌐 44 languages | ~10.3GB (+4GB full_mr) | Fast CUDA-graph inference, six-axis emotion vectors, voice and delivery steering, 30 built-in voices |
@@ -1644,6 +1645,7 @@ For offline/manual setup:
 | GigaAM ASR | `ComfyUI/models/TTS/gigaam_asr/` | ✅ | Downloads the selected ONNX or PyTorch weights on first use. |
 | Echo-TTS | `ComfyUI/models/TTS/echo-tts-base/` | ✅ | ~7.1GB total (base + dac); CC-BY-NC-SA |
 | Dots TTS | `ComfyUI/models/TTS/dots_tts/` | ✅ | Official base / soar / mf checkpoints with tokenizer, vocoder, speaker encoder |
+| TADA | `ComfyUI/models/TTS/tada/` | ✅ | Selected 1B or 3B-ML model plus language-specific codec assets and an exact hash-verified ungated Llama tokenizer redistribution |
 | DramaBox | `ComfyUI/models/TTS/dramabox/DramaBox/` | ✅ | ~16.4GB download; fast mode roughly 24GB VRAM; experimental FP8, staged, and sequential options can reduce VRAM, but no minimum GPU size is guaranteed; conditional LTX-2 Community License |
 | Fish Audio S2 Pro | `ComfyUI/models/TTS/fish_audio_s2_pro/` | ✅ | Official BF16 or optional community FP8 checkpoint; the official checkpoint can be quantized on load with BNB INT8/NF4; main T5 environment with process teardown for Clear VRAM; Fish Audio Research License |
 | OmniVoice | `ComfyUI/models/TTS/omnivoice/` | ✅ | Official OmniVoice model. Voice cloning in this suite requires explicit reference text. |
@@ -1701,5 +1703,4 @@ Your support helps maintain and improve this project for the entire community!
 | **⚙️ OmniVoice Engine Integration**    | OmniVoice multilingual TTS with cloning, voice design, and native duration control                            | ✅ **New in v4.28**   | [📁 JSON](example_workflows/OmniVoice%20Engine%20Integration.json)                                                  |
 | **⚙️ Fish Audio S2 Pro Integration**   | Fish S2 Pro multilingual cloning with native multi-speaker dialogue, inline control, and long-form generation | ✅ **New in v5.3**    | [📁 JSON](example_workflows/Fish%20Audio%20S2%20integration.json)                                                   |
 | **⚙️ DramaBox Integration**            | DramaBox expressive scene prompting with native SRT duration targeting                                        | ✅ **New in v5.6**    | [📁 JSON](example_workflows/DramaBox%20integration.json)                                                            |
-| **🌈 IndexTTS-2 Integration**          | IndexTTS-2 engine with advanced emotion control                                                               | ✅ **New in v4.9**    | [📁 JSON](example_workflows/🌈%20IndexTTS-2%20integration.json)                                                     |
-| **📝 F5 TTS + Text Normalizer**        | F5-TTS wi
+| **⚙️ TADA Engine Integration** | Tex

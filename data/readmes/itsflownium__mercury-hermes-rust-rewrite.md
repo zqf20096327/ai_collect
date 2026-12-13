@@ -36,15 +36,19 @@ Compared [Hermes Desktop 1.0.0](https://hermes-assets.nousresearch.com/releases/
 
 ## Downloads
 
-| Platform | Download |
-| --- | --- |
-| Windows (x64) | [Installer](https://github.com/itsflownium/mercury-hermes-rust-rewrite/releases/download/v0.3.0/Hermes-windows-AMD64-setup.exe) · [zip](https://github.com/itsflownium/mercury-hermes-rust-rewrite/releases/download/v0.3.0/Hermes-windows-AMD64.zip) |
-| macOS (Apple Silicon) | [Disk image](https://github.com/itsflownium/mercury-hermes-rust-rewrite/releases/download/v0.3.0/Hermes-macOS.dmg) · [zip](https://github.com/itsflownium/mercury-hermes-rust-rewrite/releases/download/v0.3.0/Hermes-macOS.zip) |
-| Linux (x86_64) | [Debian package](https://github.com/itsflownium/mercury-hermes-rust-rewrite/releases/download/v0.3.0/Hermes-linux-amd64.deb) · [tar.gz](https://github.com/itsflownium/mercury-hermes-rust-rewrite/releases/download/v0.3.0/Hermes-linux-x86_64.tar.gz) |
+Download [Mercury v0.3.1](https://github.com/itsflownium/mercury-hermes-rust-rewrite/releases/tag/v0.3.1) for your platform.
 
-These are the recommended [Mercury v0.3.0](https://github.com/itsflownium/mercury-hermes-rust-rewrite/releases/tag/v0.3.0) packages. Newer builds are on the [releases page](https://github.com/itsflownium/mercury-hermes-rust-rewrite/releases), and **Settings › About** can look for a newer release, download it and check its checksum.
+| Platform | Installer or disk image | Archive |
+| --- | --- | --- |
+| Windows (x64) | `Mercury-windows-AMD64-setup.exe` | `Mercury-windows-AMD64.zip` |
+| macOS (Apple Silicon) | `Mercury-macOS.dmg` | `Mercury-macOS.zip` |
+| Linux (x86_64) | `Mercury-linux-amd64.deb` | `Mercury-linux-x86_64.tar.gz` |
 
-Mercury is a native rewrite of the [Hermes Agent](https://github.com/NousResearch/hermes-agent) desktop app in Rust. The UI is [Iced](https://iced.rs) and the agent engine (turns, streaming, tools, approvals, MCP, subagents) is Rust too, so the app is one native program: no Electron, Tauri, Node or bundled Chromium, and no separate Python backend to install. The only Python is the CPython interpreter embedded to run Python plugins (see [Python plugins](#python-plugins)).
+On macOS, open `Mercury-macOS.dmg` and drag `Mercury.app` to Applications. You can keep the official `Hermes.app` alongside it. The legacy ZIP preserves the old bundle name for scripts. Avoid extracting that archive over the official app.
+
+In **Settings › About**, you can check for releases, including scheduled prereleases. Automatic checks run at startup and every six hours when enabled. Mercury downloads a package on request, verifies its SHA-256 checksum and opens the Windows installer, macOS disk image or Linux download folder when asked. You finish installation. Read the [upgrade and recovery steps](docs/local-runtime.md#upgrade-an-existing-installation) before switching versions.
+
+Mercury is an independent Rust desktop and agent engine for [Hermes Agent](https://github.com/NousResearch/hermes-agent). The [Iced](https://iced.rs) desktop runs the profile gateway. A separate bundled host embeds CPython for [Python plugins](#python-plugins).
 
 This is an independent community project, not an official Nous Research release. The upstream pull request is [NousResearch/hermes-agent#159125](https://github.com/NousResearch/hermes-agent/pull/159125).
 
@@ -52,15 +56,21 @@ Start with [your first chat](docs/first-chat.md), [the contributor guide](CONTRI
 
 ## About the downloads
 
-Every build comes from [the CI workflow](.github/workflows/build.yml), which runs the test suite on all three platforms, then starts each packaged app and requires its window. No build is notarized or signed with a developer certificate yet (the workflow signs when it is given certificates). On macOS, the first time you open the app, right-click it and choose **Open**. For the Linux tar archive, install WebKitGTK 4.1, GTK 3, and the X11 keyboard library (`libxkbcommon-x11-0` on Ubuntu). The Debian package declares these dependencies.
+Every build comes from [the CI workflow](.github/workflows/build.yml), which runs the test suite on all three platforms, then starts each packaged app and requires its window. Windows and macOS signing depend on the release credentials available to CI. macOS notarization also requires a notary key. For the Linux tar archive, install WebKitGTK 4.1, GTK 3, and the X11 keyboard library (`libxkbcommon-x11-0` on Ubuntu). The Debian package declares these dependencies.
 
-Packages built from this revision embed [Reliquary](https://github.com/Lokee86/Reliquary) for native profile memory. Reliquary is MPL-2.0 software. Each package includes its exact source revision, source-archive link and license links in `Reliquary-NOTICE` (under `Notices`, the macOS app's `Contents/Resources/Notices`, or Linux's `share/licenses/hermes`). The corresponding source for the pinned revision is also available directly from [GitHub](https://github.com/Lokee86/Reliquary/tree/e9fefc5e3d525aba4de6cf1179351962bf6a440e).
+Packages built from this revision embed [Reliquary](https://github.com/Lokee86/Reliquary) for native profile memory. Reliquary is MPL-2.0 software. Each package includes its exact source revision, source-archive link and license links in `Reliquary-NOTICE` (under `Notices`, the macOS app's `Contents/Resources/Notices`, or Linux's `share/licenses/mercury`). The corresponding source for the pinned revision is also available directly from [GitHub](https://github.com/Lokee86/Reliquary/tree/1a18e743c86e4b3ce139af8cf2adf2d04bc7479e).
 
 The pinned Core reads fixed-pool Dream journals in a profile's REL and PHY, including unfinished work saved before Mercury reopened the profile. Once the profile contains fixed-pool Dream records, it needs this Core revision or a compatible newer reader. To return to an older Mercury build, use a separate copy of a profile backup made before those records were written.
 
 To enable Perception for a Reliquary profile, configure General, Embedding and General Decision in Switchboard. Observation Contribution and Verify use the endpoint and model selected in **General Decision**. Perception waits when that route is unset. If you previously used the separate Perception picker, select a structured completion endpoint under General Decision. Mercury runs Perception on the profile’s writable General and project RELs. Enable **Private PHY Perception** to publish Observations in the active private PHY. Ordinary memory queries search Memories and current Observations across the chat’s assigned REL and active PHY using one ranked selection with exact owner-qualified references. Archive and Echo reads remain explicit REL operations.
 
 Enable **Reliquary Ego** under **Persistent memory** on a Reliquary profile to use its approved Identity, Pins and verified summaries in native chats. The Identity occupies the profile's existing persona slot, which uses `SOUL.md` when there is no approved Identity. Enter `/identity` to view the current Identity or `/identity <exact text>` to open a draft for approval. The active PHY contains the approved Identity and the summary history. [Ego controls and profile admission](crates/gateway/README.md#reliquary-ego)
+
+### Moving a chat between projects
+
+Close the chat before using the gateway’s [`catalog.session.move`](crates/gateway/README.md#supported-operations). Choose a destination project or pass `project_id: null` to move out of all projects. Mercury checks both scopes and preserves the transcript, files and branch history. Unbound chats change workspace directly. With native Reliquary, moving a chat transfers its surviving captured turns, Echoes, ordinary Memories and unfinished capture work to the destination REL. Explicit saves keep their request IDs. A Memory backed by more than one chat stays hidden while each REL processes its own remaining evidence. Moving back keeps intervening rewinds. Observations and Relationships stay with the REL that formed them. Changes between projects using the same REL keep the current capture chain.
+
+Use a Core build with REL 2.2 support on every reader. The first move between RELs upgrades any participating 2.1 files, keeps an offline original beside each one and leaves the PHY at 2.1. Allow disk space for each upgrade copy. Mercury reconciles pending rewinds and stages committed turns before transfer. Processing can resume after restart or once inference is available. If interrupted after a move starts, retry the same destination to finish the recorded handoff before resuming the chat.
 
 ### Reliquary memory context retrieval
 
@@ -76,7 +86,7 @@ In an eligible native Reliquary chat, ask the assistant to remember something an
 - **Chat:**
   - streamed Markdown, tool approvals;
   - `@file`, `@folder`, `@diff` and `@url` references;
-  - attachments, a prompt queue, group chats, subagents;
+  - attachments, a prompt queue, branches, group chats and subagents;
   - chats in their own windows, with the chat list kept in sync across windows.
 - **Long chats:** older messages are summarized when a chat outgrows the model. The saved chat stays whole.
 - **Accounts and models:**
@@ -97,17 +107,17 @@ In an eligible native Reliquary chat, ask the assistant to remember something an
 - **Voice:** dictation and conversation are recognized on this computer. Windows and Linux use the [built-in Rust recognizer](docs/native-voice.md), with a custom wake phrase if you turn listening on. macOS uses installed system speech recognition.
 - **Connections:** local and remote gateways (token or OAuth), SSH, Hermes Cloud discovery.
 
-[`FEATURE_PARITY.md`](FEATURE_PARITY.md) lists every screen against the Electron app and says what is verified live, covered by tests, or only built.
+[Feature parity](FEATURE_PARITY.md) compares desktop workflows and gateway methods with upstream. A local feature can work even when the corresponding stock RPC is unavailable.
 
 The [backend parity plan](BACKEND_PARITY_PLAN.md) gives contributors the implementation order and acceptance checks for Mercury’s gateway, runtime, and clients.
 
 ## Team gateways
 
-Desktop can connect to multiple gateways. Each gateway accepts its enrolled owner's OAuth login. The stock Teams plugin adds member enrollment and role-based access over General, project, Bot and Group chats. Teams can use Reliquary for governed RELs when enabled. [Gateway setup](crates/gateway/README.md#teams-member-profiles) · [Teams and governance spec](docs/teams-governance-spec-2026-12-02.md)
+Desktop can connect to multiple gateways. Each gateway accepts its enrolled owner's OAuth login. The stock Teams plugin adds member enrollment and role-based access over General, project, Bot and Group chats. An owner must enable member admission. Grants apply to specific scopes. Host shell access and unrestricted tool execution stay outside ordinary member access. Teams works with memory disabled and can also use governed Reliquary RELs. [Gateway setup](crates/gateway/README.md#teams-member-profiles) · [Teams and governance spec](docs/teams-governance-spec-2026-12-02.md)
 
 ## CLIProxyAPI
 
-Mercury releases use the desktop launcher from the `hermes-cliproxyapi-launcher` crate. It registers the stock provider plugin with the engine and starts the Mercury desktop. The stock `hermes-gateway` and `hermes-desktop` crates build independently.
+Mercury releases use the desktop launcher from the `mercury-cliproxyapi-launcher` crate. It registers the stock provider plugin with the engine and starts the Mercury desktop. The stock `mercury-gateway` and `mercury-desktop` crates build independently.
 
 Under **Providers → Custom Endpoints**, choose **Add CLIProxyAPI endpoint**. Enter the proxy URL and its client API key, then choose **Discover models**. The default URL is `http://127.0.0.1:8317/v1`. Mercury reads the proxy's public catalogs for context and output limits, image input, and supported reasoning levels. The model picker groups models by provider and uses the appropriate Chat Completions, Anthropic Messages, or Responses protocol.
 
@@ -120,10 +130,10 @@ Set a **Billing gateway URL** and key to route inference through that gateway. M
 For a headless gateway with CLIProxyAPI, run the launcher crate's gateway binary with the standard Mercury gateway arguments.
 
 ```bash
-cargo run --locked -p hermes-cliproxyapi-launcher --features gateway --bin hermes-cliproxyapi-gateway -- gateway
+cargo run --locked -p mercury-cliproxyapi-launcher --features gateway --bin mercury-cliproxyapi-gateway -- gateway
 ```
 
-Set `HERMES_RUST_PROVIDER_KIND=cliproxyapi` along with `HERMES_RUST_BASE_URL`, `HERMES_RUST_API_KEY`, and `HERMES_RUST_MODEL`. Optional settings go in the `HERMES_RUST_CLIPROXYAPI_SETTINGS` environment variable as JSON.
+Set `MERCURY_PROVIDER_KIND=cliproxyapi` along with `MERCURY_BASE_URL`, `MERCURY_API_KEY`, and `MERCURY_MODEL`. Optional settings go in the `MERCURY_CLIPROXYAPI_SETTINGS` environment variable as JSON.
 
 ```json
 {
@@ -148,6 +158,8 @@ Set `HERMES_RUST_PROVIDER_KIND=cliproxyapi` along with `HERMES_RUST_BASE_URL`, `
 
 All three settings sections are optional. You can also use the upstream plugin's `cliproxyapi.instances` section in the Mercury profile's `config.yaml` and supply its key variables through the profile's `.env`. Named instances are available as `cpa-<name>`, with a provider group suffix such as `cpa-main-devin`. Use `model.provider` and `model.default` to select a named default. The imported selection also honors `model.api_mode` and `model.base_url` when supplied. Set `model_overrides` or `catalog_provider` under `providers.<CPA profile name>` to override or fill in model metadata. Set `CPA_LOCAL_API_KEY` and optionally `CPA_LOCAL_BASE_URL` for the `cpa-local` instance. An unset key keeps that endpoint visible for setup.
 
+CLIProxyAPI reads the profile’s `.env` each time it loads settings. The `reload.env` RPC rereads that file and reports how many values are new or changed since the last reload for this profile. It leaves running sessions, the process environment and child processes unchanged.
+
 Native clients can list the current provider and saved CLIProxyAPI endpoints with `model.options`. Pass a provider or group handle from that response to `session.create` or the session model update. Clients can also use `generation_options.provider_group` to choose a group on the selected endpoint.
 
 Mercury saves the catalog after discovery, including group membership, model limits, and routing metadata. Startup loads it from disk. A new billing route can reuse the source catalog when it shares the proxy URL, client key, and management key. Opening the model picker or calling `model.options` refreshes a catalog after 30 seconds, with the saved list available if the refresh fails. A successful empty catalog clears the old models. When moving from Python, run discovery once to warm Mercury's credential-scoped cache. Choose **Refresh** in the model picker or pass `{"refresh":true}` to `model.options` to reload immediately.
@@ -162,13 +174,13 @@ Command Code only enables Zero Data Retention per request through an `x-cmd-zdr:
 
 ```bash
 # Headless: ZDR is on unless disabled.
-HERMES_RUST_PROVIDER_KIND=commandcode
-HERMES_RUST_API_KEY=...                     # or COMMAND_CODE_API_KEY / CMD_API_KEY
-HERMES_RUST_MODEL=claude-sonnet-5-5         # default: deepseek/deepseek-v4.1-flash
-HERMES_RUST_COMMANDCODE_ZDR=0               # or CMD_ZDR=0 to accept the default retention posture
+MERCURY_PROVIDER_KIND=commandcode
+MERCURY_API_KEY=...                     # or COMMAND_CODE_API_KEY / CMD_API_KEY
+MERCURY_MODEL=claude-sonnet-5-5         # default: deepseek/deepseek-v4.1-flash
+MERCURY_COMMANDCODE_ZDR=0               # or CMD_ZDR=0 to accept the default retention posture
 ```
 
-`HERMES_RUST_COMMANDCODE_ZDR` wins over `CMD_ZDR` for an environment-configured provider. A saved endpoint keeps its own retention setting. There is no usage or credits API; `provider.usage` reports that it is unavailable and billing lives in Command Code Studio (`https://commandcode.ai/studio`). A `403 upgrade_required` is surfaced with that link.
+`MERCURY_COMMANDCODE_ZDR` wins over `CMD_ZDR` for an environment-configured provider. A saved endpoint keeps its own retention setting. There is no usage or credits API; `provider.usage` reports that it is unavailable and billing lives in Command Code Studio (`https://commandcode.ai/studio`). A `403 upgrade_required` is surfaced with that link.
 
 ### Provider fallbacks
 
@@ -208,23 +220,23 @@ For Telegram configured through the desktop's manual setup, add the allowed user
 
 ## Python plugins
 
-Hermes plugins written in Python (`plugin.yaml` + `__init__.py` with `register(ctx)`) run without installing Python or the Python Hermes agent:
+Mercury runs compatible Python plugins (`plugin.yaml` and `__init__.py` with `register(ctx)`) using the bundled interpreter. Check the [plugin SDK contract](crates/engine/assets/plugin-sdk-contract.json) or `plugins.list` for supported registrations and when they take effect.
 
-- `hermes-python-host`, a small Rust program, embeds CPython through [PyO3](https://pyo3.rs). Each enabled Python plugin runs in its own host process, so a crashing plugin can't take the app down.
+- `mercury-python-host`, a small Rust program, embeds CPython through [PyO3](https://pyo3.rs). Each enabled Python plugin runs in its own host process, so a crashing plugin can't take the app down.
 - Each package ships a pinned, checksummed CPython 3.13 runtime from [python-build-standalone](https://github.com/astral-sh/python-build-standalone), with tests, IDLE, Tk and headers removed:
 
   | Platform | Interpreter library | Where it ships |
   | --- | --- | --- |
-  | Windows | `python313.dll` | `python\` next to `Hermes.exe` |
-  | macOS | `libpython3.13.dylib` | `Hermes.app/Contents/Resources/python` |
-  | Linux | `libpython3.13.so.1.0` | `lib/hermes/python` |
+  | Windows | `python313.dll` | `python\` next to `Mercury.exe` |
+  | macOS | `libpython3.13.dylib` | `Mercury.app/Contents/Resources/python` |
+  | Linux | `libpython3.13.so.1.0` | `lib/mercury/python` |
 
-- A plugin registers tools (with `check_fn`, `requires_env` and async handlers), hooks, slash commands and a memory provider, and reads its settings with `get_config`. Other `register_*` calls are skipped and listed under **Capabilities › Plugins**.
+- A plugin can register tools, slash commands, hooks, a memory provider, system prompt sections and `@` references. Prompt sections and references take effect at the next prompt snapshot. Mercury records a Python messaging platform registration without starting a native adapter.
 - Its tools run beside each other, so a slow one does not hold up other chats. Cancelling a reply stops an async tool at its next `await`; Python cannot interrupt one that blocks.
-- A desktop page (`desktop/plugin.js`) opens from **Capabilities › Plugins** in a web view without network, files or access to your chats. It gets React and the page part of the plugin SDK; panes docked into the app, themes and composer extensions are not supported.
-- These hooks run around every tool call: `pre_tool_call` (it can block the call), `transform_tool_result` and `post_tool_call`.
+- A desktop page (`desktop/plugin.js`) opens from **Capabilities › Plugins** in a web view without network, files or access to your chats. It gets React and the page part of the plugin SDK. Docked panes, themes, command palette and composer extensions remain unsupported.
+- Tool hooks include `pre_tool_call` (which can block a call), `transform_tool_result` and `post_tool_call`. The host also supports `on_session_end` and `on_session_delete`.
 - Approved Python dependency declarations are installed as wheels into a package generation in the plugin's data folder. Plugin entry points load when the harness uses the plugin.
-- A plugin that imports Hermes internals (`hermes_cli`, `tools`, ...) falls back to an installed Hermes Python agent, if there is one.
+- An import of an unavailable private Hermes module fails activation. Check the reported compatibility details or run that plugin through a compatible upstream installation.
 
 The [Python host reference](crates/python-host/README.md) documents process startup, protocol versioning, framing, cancellation, and verification.
 
@@ -255,13 +267,17 @@ To approve Python dependencies, add a `dependency_approvals` entry for the revie
 
 A source revocation uses `{"kind":"source","repository":"https://github.com/example-org/example-plugin"}`. Add `commit` to restrict it to one revision across that repository's plugin packages. Write policy changes with an atomic file replacement or the engine's `plugins::write_policy` API. The gateway's `plugins.list` reports the policy and artifact status separately from the saved enabled preference.
 
-In the desktop catalog, open a plugin review and choose **Check compatibility**. Mercury inspects the pinned package in temporary storage. The review names unavailable Desktop contributions and offers installation when the package has a supported part.
+In **Capabilities › Plugins**, open a plugin review and choose **Check compatibility**. Mercury inspects the pinned package in temporary storage. The review names unavailable desktop contributions and offers installation when the package has a supported part.
+
+The desktop checks the catalog at launch and the gateway checks daily. Automatic updates require matching provenance and a reviewed catalog pin for the same repository and subdirectory. A failed update keeps the installed copy. Disabled plugins stay disabled. A withdrawn package stays installed and stops receiving updates.
+
+In **Messaging**, Feishu / Lark, Weixin / WeChat and QQ Bot point to catalog packages. Review each package and authorize it again in the destination profile where supported. These entries provide no native connection. Mercury skips upstream Labs settings and credentials for DingTalk, WeCom and Yuanbao. See [migration limits](docs/limits.md#boundaries-that-affect-operators).
 
 Reinstall a legacy plugin from a reviewed catalog pin to record its evidence. Back up any local source edits before reinstalling a drifted plugin. If a package moves to a new repository or subdirectory, review the new source and uninstall the old package before installing from the new pin.
 
 ## Build from source
 
-Install a recent stable Rust (`rustup update stable`), Git, and [Zig 0.16.0](https://ziglang.org/download/). Put `zig` on `PATH`, or set `ZIG` to its absolute executable path. The `embedded-herdr` feature builds the pinned Herdr terminal core into Hermes; the Python plugin host is a separate binary that must be built beside the desktop executable.
+Install a recent stable Rust (`rustup update stable`), Git, and [Zig 0.16.0](https://ziglang.org/download/). Put `zig` on `PATH`, or set `ZIG` to its absolute executable path. The `embedded-herdr` feature builds the pinned Herdr terminal core into Mercury; the Python plugin host is a separate binary that must be built beside the desktop executable.
 
 Platform prerequisites:
 
@@ -286,8 +302,8 @@ while IFS= read -r setting; do
 done <<EOF
 $python_settings
 EOF
-cargo build --locked -p hermes-python-host
-cargo run --locked -p hermes-cliproxyapi-launcher --features embedded-herdr --bin hermes-cliproxyapi-desktop
+cargo build --locked -p mercury-python-host
+cargo run --locked -p mercury-cliproxyapi-launcher --features embedded-herdr --bin mercury-cliproxyapi-desktop
 ```
 
 On Windows, add the Python DLL directory to this shell's `PATH` and stage the pinned ConPTY helpers next to the debug executables:
@@ -295,12 +311,14 @@ On Windows, add the Python DLL directory to this shell's `PATH` and stage the pi
 ```powershell
 $env:PYO3_PYTHON = ./scripts/python-runtime.ps1
 $env:PATH = "$(Split-Path -Parent $env:PYO3_PYTHON);$env:PATH"
-cargo build --locked -p hermes-python-host
+cargo build --locked -p mercury-python-host
 $fixture = ./scripts/prepare-herdr.ps1
 $target = (cargo metadata --locked --no-deps --format-version 1 | ConvertFrom-Json).target_directory
 Copy-Item -LiteralPath (Join-Path (Split-Path -Parent $fixture) "conpty") -Destination (Join-Path $target "debug") -Recurse -Force
-cargo run --locked -p hermes-cliproxyapi-launcher --features embedded-herdr --bin hermes-cliproxyapi-desktop
+cargo run --locked -p mercury-cliproxyapi-launcher --features embedded-herdr --bin mercury-cliproxyapi-desktop
 ```
+
+To launch the desktop without the CLIProxyAPI provider, run `cargo run --locked -p mercury-desktop --bin mercury` in the same shell.
 
 Run the workspace tests in the same shell after setting up Python:
 
@@ -319,7 +337,7 @@ The [prerelease workflow](.github/workflows/daily-prerelease.yml) is scheduled f
 | `crates/engine` | Agent engine: providers (OpenAI-compatible, Anthropic, Responses), tools, MCP, subagents, accounts, plugins, references |
 | `crates/library` | Local storage: sessions, projects, bots and groups, webhooks, profiles |
 | `crates/gateway` | JSON-RPC gateway server and client, webhook receiver |
-| `crates/desktop` | The Iced app, which also runs the gateway (`hermes-desktop gateway`) |
+| `crates/desktop` | The Iced app, which also runs the gateway (`mercury gateway`) |
 | `crates/python-host` | Embedded CPython that runs Python plugins |
 | `benchmarks/` | Benchmark harness and results |
 
@@ -327,16 +345,14 @@ Chat history and the catalog live in `mercury.db`. The [session storage guide](c
 
 ## Credentials
 
-Saved API keys and sign-in tokens are encrypted with a key kept in the macOS Keychain, Windows Credential Manager or the Linux Secret Service. Without one (a headless Linux host), they stay in files only your account can read. Because builds are not signed with a developer certificate, macOS may ask once after an update whether Hermes may use the key.
+Saved API keys and sign-in tokens are encrypted with a key kept in the macOS Keychain, Windows Credential Manager or the Linux Secret Service. Without one (a headless Linux host), they stay in files only your account can read. macOS may ask after an update whether Mercury may use the key.
 
 ## Not done yet
 
-- **Not tried by hand:** Windows and Linux (CI tests them and starts the packaged apps), and connecting to a reachable cloud agent. SSH is tested against a real OpenSSH server on the same machine, with a stand-in for the remote Hermes.
-- **Missing:**
-  - signing and notarization, which need paid certificates;
-  - installing updates by itself: Hermes downloads, verifies and opens the installer when you ask;
-  - most of the stock gateway's methods ([`FEATURE_PARITY.md`](FEATURE_PARITY.md) lists them), and desktop plugin surfaces other than pages.
+- **Live verification.** Packaged Windows and Linux smoke tests and [CLIProxyAPI fixtures](crates/providers/cliproxyapi/PARITY_SPEC.md#local-acceptance-results) cover specific workflows. A reachable cloud agent, signed-in vendor accounts and live billing attribution need separate checks. SSH was tested against a local OpenSSH server with a stand-in for the remote Hermes.
+- **Updates.** Installation requires user confirmation. Signing and notarization depend on the release environment.
+- **Compatibility.** See the [stock gateway method inventory](FEATURE_PARITY.md#gateway-contract-inventory) and [desktop plugin limits](#python-plugins).
 
 ## License
 
-MIT; see [LICENSE](LICENSE). The app is derived from Hermes Agent by Nous Research, also MIT. Its notice is in [LICENSE-HERMES-AGENT](LICENSE-HERMES-AGENT). Official binaries embed MPL-2.0 Reliquary; see [RELIQUARY-NOTICE](RELIQUARY-NOTICE) for the pinned source and license. The Hermes name, wordmark and icon belong to Nous Research.
+MIT; see [LICENSE](LICENSE). The app is derived from Hermes Agent by Nous Research, also MIT. Its notice is in [LICENSE-UPSTREAM-AGENT](LICENSE-UPSTREAM-AGENT). Official binaries embed MPL-2.0 Reliquary; see [RELIQUARY-NOTICE](RELIQUARY-NOTICE) for the pinned source and license. The Hermes name, wordmark and icon belong to Nous Research.

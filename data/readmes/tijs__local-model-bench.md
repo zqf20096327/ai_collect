@@ -161,3 +161,8 @@ Do not use automatic config discovery as an active-roster selector.
 [Release history](docs/releases/)
 
 The [Pi coding track](docs/PI_CODING.md) runs independently for a selected local model and compares saved runs on file edits, executable tests and time to a passing patch.
+
+## License
+
+Original project code, documentation, and benchmark tasks are available under the
+[MIT License](LICENSE). Third-party material remains subject to its own terms.

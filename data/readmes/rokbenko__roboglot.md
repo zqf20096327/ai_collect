@@ -89,6 +89,8 @@ The honest label for today is *LLM driven, goal directed control of one real arm
 - [How it works (the simple version)](#how-it-works-the-simple-version)
 - [Example](#example)
 - [Which robots work](#which-robots-work)
+  * [The ten robots](#the-ten-robots)
+  * [What has run on a real robot, and what has not](#what-has-run-on-a-real-robot-and-what-has-not)
 - [Which models work](#which-models-work)
   * [Pilot LLMs](#pilot-llms)
   * [Decision LLMs](#decision-llms)
@@ -184,7 +186,7 @@ uvx --from "roboglot[microduck,anthropic]" roboglot run microduck-lookout --llm 
 uvx --from "roboglot[microduck,openai]" roboglot run microduck-lookout --llm ollama:qwen3:8b   # a local LLM, no key
 ```
 
-- **The square.** A wheeled base's mock keeps a pose that follows what it is told to drive, so `run --goal "walk in a square" --robot rosbridge:mock` ends with `closed the square 0.33 m from where it started, after four 0.50 m legs with a 90 degree turn between each`.
+- **The square.** A wheeled base's mock keeps a pose that follows what it is told to drive, so `run --goal "walk in a square" --robot rosbridge:mock` ends with `closed the square 0.00 m from where it started, after four 0.50 m legs with a 90 degree turn between each`.
 - **The ball.** Seven of the other mocks draw an orange one for the detector to find.
 - **Why every line has `--from`.** It names a body, because Roboglot itself ships none ([Installation](#installation)).
 - **Where a key goes.** In the environment or in a `.env` file ([Configuration](#configuration)). `roboglot doctor` tells you what is missing.
@@ -891,6 +893,8 @@ You need Python 3.11 or newer and [`uv`](https://docs.astral.sh/uv/), on Windows
 - **Into your environment:** `uv pip install "roboglot[microduck,anthropic]"`
 - **Or installing nothing:** `uvx --from "roboglot[microduck,anthropic]" roboglot run ...`
 
+**Coming from 0.34.0?** Nothing in this release reads the earlier name, and [docs/guides/upgrading.md](docs/guides/upgrading.md) is what to move, rename and replace, on your computer and on each robot, in order.
+
 **`uv pip install roboglot` installs no robot.** It brings the core: the loop, the executor and the contract. Each of the ten bodies is its own package on PyPI (`roboglot-microduck`, `roboglot-lerobot` and eight more) that the extra of the same name pulls in, so the only robot code on your machine is the robot you own. `roboglot[robots]` is all of them. Until one is installed, every command that needs a body refuses and says what to install. Which one a command means when you name none is in [Configuration](#configuration).
 
 <details>
@@ -1035,6 +1039,4 @@ Cloud or local, same command. [Pilot LLMs](#pilot-llms), in the section on model
 
 **`roboglot run`**
 
-- **The cost.** `--price` says what the pilot LLM costs in USD per million tokens (`in=3,out=15[,cache_read=0.3,cache_write=3.75]`), when Roboglot has no published rate for it or yours is negotiated.
-- **The map.** `--map-address` says where a real Microduck's own map, `mapd`, answers beside its robotd, in robotd's releases from `daemon-v0.21.0` (UNVERIFIED: it was read on a branch before that).
-- **The exit code.** 1 when a run does not succee
+- **The cost.** `--price` says what the pilot LLM costs in USD per million tokens (`in=3,out=15[

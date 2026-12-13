@@ -3,7 +3,7 @@
 # Blue Hour - Techdemo Restoration Project
 This project aims to bring **Vintage Nvidia Techdemos** to modern hardware, with a focus on correctness and future-proofing.
 
-[![Showcase Video](.github/showcase_thumb.jpg)](https://downloads.fdossena.com/Projects/BlueHour/bluehour_showcase_1080_20261205.mp4)
+[![Showcase Video](.github/showcase_thumb.jpg)](https://downloads.fdossena.com/Projects/BlueHour/bluehour_showcase_1080_20261212.mp4)
 
 ## Download
 **Blue Hour is currently only available for Linux.**
@@ -19,7 +19,13 @@ Here's a prebuilt binary package that should work on almost all distros: [Downlo
 If you prefer, you can also [build it yourself](docs/quickstart.md).
 
 ## Currently supported demos
-Blue Hour currently supports 19 techdemos. All demos run faithfully with their original graphics, for some demos (marked with a ⭐) we were also able to provide an "Enhanced" version with features such as widescreen, native resolution, unlocked framerates, antialiasing and anisotropic filtering; these features are fully optional.
+Blue Hour currently supports 23 techdemos. All demos run faithfully with their original graphics, for some demos (marked with a ⭐) we were also able to provide an "Enhanced" version with features such as widescreen, native resolution, unlocked framerates, antialiasing and anisotropic filtering; these features are fully optional.
+
+### GeForce 4 Ti era (~2002)
+* Grace ⭐
+* Wolfman ⭐
+* Squid ⭐
+* Tidepool ⭐
 
 ### GeForce FX era (~2003)
 * Dusk, Dusk Ultra ⭐

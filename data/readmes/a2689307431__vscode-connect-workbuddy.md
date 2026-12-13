@@ -91,6 +91,13 @@ Copilot 自带的**代码补全**（编辑器里灰色建议，按 Tab 应用）
 > 不需要手动装 Node.js。扩展按「设置里的 `nodePath` → 常见安装路径 → `PATH` →
 > VS Code 自带 Electron」的顺序找运行时，低于 v18 的会被跳过。
 > Insiders / VSCodium / Cursor / Windsurf 也支持。
+>
+> **macOS / Linux 用户**：从 Dock 或 Spotlight 启动的 VS Code 拿不到你 shell 里的
+> `PATH`（只有 `/usr/bin:/bin:/usr/sbin:/sbin`）。所以扩展会主动去常见位置找
+> node —— macOS 那边包括 Homebrew（`/opt/homebrew/bin`、`/usr/local/bin`）、
+> MacPorts 和 nvm/fnm 的版本目录；Linux 包括 `/usr/local/bin`、`~/.local/bin`。
+> 都找不到也不要紧，会自动退回 VS Code 自带的 Node（版本够用，只是启动稍慢）。
+> 如果确实想指定，把 `connect-workbuddy.nodePath` 设成 `which node` 的输出即可。
 
 **步骤**
 
@@ -264,10 +271,8 @@ WorkBuddy · 国内 · 初見       ← 两个区域都有账号时自动加区�
 WorkBuddy · 国际 · 初見
 ```
 
-> 为什么需要：账号 id 是按登录身份（uin）哈希出来的，**不看区域**。
-> 同一个 uin 在国内站和国际站各登一次，两边算出来的 id 完全相同 ——
-> 只按昵称命名会让两组重名，只按 id 过滤会让两边的模型串进同一个组。
-> 所以组名和模型 id 前缀里都带上了区域。
+> 同一个账号在两个站点分别登录时，两边的内部标识会重合，只按昵称或只按标识
+> 命名都会导致两组混在一起。所以组名里带上了区域。
 
 ---
 
@@ -348,9 +353,9 @@ WorkBuddy · 国际 · 初見
 
 | 平台 | 状态 |
 |---|---|
-| Windows | ✅ 主要开发平台，完整验证 |
-| macOS | ✅ 代码层面适配（路径 / 权限 / 子进程均有分支） |
-| Linux | ⚠️ 可用但真机验证较少 |
+| Windows | ✅ 完整验证 |
+| macOS | ✅ 已适配（路径 / 权限 / 子进程） |
+| Linux | ✅ 可用 |
 
 WorkBuddy 没有 Linux 客户端，但本扩展不需要它（登录走浏览器 OAuth）。Linux 上注意：
 
@@ -367,20 +372,19 @@ VS Code Copilot Chat
    本扩展  extension.js
         ↓  http://127.0.0.1:<随机端口>，进程内随机 Bearer token
    代理进程  proxy/workbuddy-proxy.mjs
-        ↓  import lib/host-heartbeat-*.js（第三方模块，请求整形）
-        ↓  HTTPS
+        ↓
    国内站 copilot.tencent.com / www.codebuddy.cn
    国际站 www.workbuddy.ai / www.codebuddy.ai
 ```
 
-**为什么隔一层代理**：凭据刷新只能由单一进程完成（两个进程同时刷新会让对方的
-refreshToken 失效）；子进程崩溃不影响扩展宿主；请求整形逻辑隔离在代理里便于随上游升级。
+扩展在后台启动一个**只监听本机**的小代理，由它负责登录、凭据刷新、多账号调度和请求转发。
+这样做是因为凭据刷新只能由单一进程完成，而且代理崩了也不影响 VS Code 本身。
 
-**两个区域的凭据完全隔离**（`vault/cn/` 与 `vault/global/`），模型清单各拉一份，
-冷却状态按区域分开记。国际站有两个品牌域（`workbuddy.ai` / `codebuddy.ai`），
-token 不跨域通用，所以按凭据自己的域名选网关。
+**两个区域完全隔离**（`vault/cn/` 与 `vault/global/`），各自独立的账号池、模型清单和
+冷却状态。国际站有两个品牌域（`workbuddy.ai` / `codebuddy.ai`），token 不跨域通用，
+扩展会按账号自己的域名选对网关。
 
-代理只监听 `127.0.0.1`、端口随机、每次启动生成随机 Bearer token。
+代理端口随机、每次启动生成随机 Bearer token，只接受本机连接。
 关闭 VS Code 时只结束自己拉起的那个进程。
 
 ### 数据放在哪
@@ -423,9 +427,7 @@ token 不跨域通用，所以按凭据自己的域名选网关。
 不是所有模型都有独立思考过程。上游是否返回 `reasoning_content` 由模型和服务端决定。
 能显示时，思考区是一整块、秒数持续增长。
 
-> 1.0.6 起思考内容**逐块实时上报**。之前为修「碎成一串 Thought for 1s」而加的攒批，
-> 会把上千个碎片压成几十块，看起来像「只思考了一点点」。现在显示的思考量与你
-> 实际消耗的思考 token 一一对应。
+> 思考内容会**实时逐块显示**，显示的思考量与计入计费的思考 token 一一对应。
 
 ### 积分掉得比以前快
 

@@ -35,7 +35,7 @@ you talk to either agent  ->  both remember  ->  your notes answer  ->  your pho
 | Agents, one memory | **2** | Claude Code and Codex read the same memory and see each other's latest messages |
 | Phone access | **1 repo** | Your private GitHub repo is the bridge. No server, no new app |
 | Health checks | **16+** | `doctor` checks every part at the start of every session and tells you the exact fix |
-| Tests | **317** | Hooks, installer and doctor tested against the real Claude Code payload, on macOS and Linux |
+| Tests | **300+** | Hooks, installer, doctor and duo tested against the real Claude Code payload, on macOS and Linux |
 
 ## Install in 30 seconds
 
@@ -52,9 +52,30 @@ Want the full stack?
 ./install.sh --vault ~/vault --name Ada --with-search --with-cron --with-phone
 ```
 
-Want to see the plan first? Add `--dry-run` to list every file the installer would write, link or merge. It changes nothing.
+Want to see the plan first? Add `--dry-run` to list every file the installer would write, link or merge. It changes nothing. `./install.sh --help` lists every option.
 
-Then open Claude Code in your vault and type `/boot`.
+Then check it and start:
+
+```bash
+~/ecx/bin/ecx doctor        # every part, with the exact fix for anything broken
+~/ecx/bin/ecx --version
+```
+
+Open Claude Code in your vault and type `/boot`. To see the two agents share a fact end to end, follow [your first handoff](docs/first-handoff.md). Something off? [Troubleshooting](docs/troubleshooting.md).
+
+### Before you install
+
+- **You need:** git, Python 3.9+, and Claude Code. Codex is optional (everything except agent-sync works without it). macOS, Linux or WSL; native Windows PowerShell is not supported.
+- **What it changes:**
+  - `~/.claude/settings.json`: global hooks (danger guard, MCP health, read auto-allow, tests before done, done notification, usage tracker).
+  - Your vault's `.claude/settings.json` and `.codex/hooks.json`, plus `~/.codex/hooks.json`: memory loading, inbox nudge, agent-sync, AI-tell guard, doctor at session start.
+  - Skill links in `~/.claude/skills` and `~/.agents/skills`, and `CLAUDE.md`, `AGENTS.md` and `.remember/hot.md` in your vault if they are missing.
+  - Only with `--with-search`: a venv in `~/.ecx/venv` and three MCP servers in the vault's `.mcp.json`.
+  - `--with-cron` adds up to four jobs (three nightly indexers and one morning tracker check). Each vault gets its own index under `~/.ecx/indexes/`, so several vaults can each have their own nightly jobs.
+  - `--with-phone` enables a git push after each reply and adds the inbox workflow if missing. Use a private remote.
+- **What the agents see of each other:** agent-sync reads the newest turns of your local Claude Code and Codex transcripts and hands them to the other agent. Nothing leaves your machine for this.
+- **Codex asks once:** Codex will not run new hooks until you trust them. In Codex, open `/hooks` and press `t`.
+- **Undo:** preview with `./install.sh --uninstall --vault ~/vault --dry-run`. Run again without `--dry-run` to remove ECX integrations. Your vault and search data stay in place.
 
 If ECX saves you time, a [star](https://github.com/saksham10arora-dotcom/everything-claude-codex/stargazers) helps other people find it.
 
@@ -104,7 +125,7 @@ everything-claude-codex/
 |-- statusline/      context bar + unread mail from Codex
 |-- templates/       CLAUDE.md, AGENTS.md (Codex boots knowing what Claude knows), hot.md
 |-- scripts/         install.py, uninstall.py, doctor.py
-`-- tests/           317 tests, macOS + Linux, Python 3.9 to 3.12
+`-- tests/           300+ tests, macOS + Linux, Python 3.9 and 3.12
 ```
 
 ## How it fits together
@@ -160,7 +181,7 @@ The two phone apps also differ in one capture step. The Claude app pushes the no
 - **Danger guard:** blocks `rm -rf ~`, disk formats and fork bombs; asks before force-pushes, `reset --hard` and `DROP TABLE`.
 - **AI-tell guard:** after you write in `content/` or `personal/`, warns about the em dash and the AI phrases in `hooks/ai_tells.txt` (`delve`, `tapestry`, "it's not just…"). Phrases match whole words, ignoring case and curly apostrophes; common phrases can still fire on human prose, so trim the list if they do. Edit that list, or point `ECX_AI_TELLS=/path/to/file` at your own. It warns and never blocks.
 - **MCP health:** refuses to call a server whose dependency is down (and tells you the fix) instead of letting it return empty answers.
-- **doctor:** 16+ checks across hooks, indexes, jobs and sync. It also runs at the start of every Claude Code and Codex session: silent when everything is healthy, a short warning with the fix (and the index's last update time) when not.
+- **doctor:** 16+ checks across hooks, indexes, jobs and sync. Run it any time with `ecx doctor` (`--json` for scripts). It also runs at the start of every Claude Code and Codex session: silent when everything is healthy, a short warning with the fix (and the index's last update time) when not.
 
 <p align="center"><img src="assets/doctor.png" alt="ECX doctor output: every check passing" width="70%" /></p>
 
@@ -191,6 +212,9 @@ duo solved every issue that either agent solved alone; neither alone got all of 
 
 ## Guides
 
+- **[Your first handoff](docs/first-handoff.md):** tell Codex something, ask Claude, see it arrive.
+- **[Troubleshooting](docs/troubleshooting.md):** every doctor warning and its fix.
+- **[Linux and WSL](docs/linux-wsl.md)**
 - **[The longform guide](https://saksham.digital/blog/25_my_second_brain_has_two_ais):** how the whole system was built, what broke, and why.
 - **[agent-sync deep dive](https://github.com/saksham10arora-dotcom/agent-sync)**
 
@@ -216,15 +240,21 @@ codex plugin marketplace add obsidianmd/obsidian-skills   # then install Obsidia
 
 **Does it overwrite my config?** Never. It merges, skips anything already there, and saves a `.ecx-bak` copy first.
 
-**How do I remove it?** Run `./install.sh --uninstall --vault ~/vault` with the same vault you installed with. It takes out exactly what ECX added (its hooks, status line, env values and vault-search MCP servers) and removes the skill links that point into this repo in `~/.claude/skills` and `~/.agents/skills`. Anything you changed in those files after installing stays, and skills you added yourself are left alone. Add `--dry-run` to see the plan first.
+**How do I remove it?** Run `./install.sh --uninstall --vault ~/vault` with the same vault you installed with. Add `--dry-run` to preview changes. This removes ECX hooks, status line, environment settings, matching search servers and skill links into this repo. It also removes cron lines matching the generated schedule and command for this vault and checkout. Re-timed jobs stay active. Review any reported lines with `crontab -l` and use `crontab -e` to remove them.
+
+Uninstall keeps your vault, `.ecx-bak` settings backups, the optional phone workflow (`.github/workflows/inbox-automerge.yml` in the vault), and local search files. Review the workflow separately if you enabled phone sync. If you no longer need search for **any** vault and have stopped its scheduled jobs, `rm -ri ~/.ecx/venv ~/.ecx/indexes ~/.ecx/index` prompts before deleting the shared environment, the per-vault indexes and the old shared index from before 1.1.
 
 ## Team setup
 
 Want ECX running for a whole team: one shared vault, Claude and Codex handing work to each other, your own skills and hooks? Paid setup for small teams is available. [Message @nerfsaksham on X](https://x.com/nerfsaksham) or [open an issue](https://github.com/saksham10arora-dotcom/everything-claude-codex/issues/new?title=Team%20setup) with your team size and the tools you use.
 
+## Maintainers
+
+Maintainers: Saksham Arora ([@saksham10arora-dotcom](https://github.com/saksham10arora-dotcom)), Akshat Bhaskar ([@aksbhaskar](https://github.com/aksbhaskar))
+
 ## Contributing
 
-Full guide: [CONTRIBUTING.md](CONTRIBUTING.md). New here? Start with an issue labelled [`good first issue`](https://github.com/saksham10arora-dotcom/everything-claude-codex/labels/good%20first%20issue). Each one names the exact files to touch.
+Full guide: [CONTRIBUTING.md](CONTRIBUTING.md). Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). New here? Start with an issue labelled [`good first issue`](https://github.com/saksham10arora-dotcom/everything-claude-codex/labels/good%20first%20issue). Each one names the exact files to touch.
 
 **How to pick an issue:**
 - `good first issue` is kept for people who haven't had a PR merged here yet. After your first one lands, pick from [`help wanted`](https://github.com/saksham10arora-dotcom/everything-claude-codex/labels/help%20wanted) instead, so newcomers always have a way in.

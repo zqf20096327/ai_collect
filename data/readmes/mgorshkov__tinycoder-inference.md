@@ -207,6 +207,41 @@ All are fetched automatically; no system packages beyond a compiler, CMake, and 
 Supported formats, checkpoints and the Inkling-2-Mini specifics are in
 [MODELS.md](MODELS.md).
 
+### Qwen4-35B-A3B (`qwen4exp`)
+
+The engine reads the Unsloth `Qwen4-35B-A3B-UD-IQ4_XS` checkpoint: a 41-block
+hybrid of 31 gated-delta-net and 10 full-attention blocks, a 256-expert top-8
+MoE with a shared expert in every block, four hyper-connection residual streams
+(4 x 2048 wide, mixed through a rank-256 low rank, which replaces the per-block
+RMSNorm), the QSA pooled-key indexer and the PLE n-gram embedding tables on
+block 1. The checkpoint ships as a two-part split GGUF and both parts are loaded;
+part 2 holds the 11.5 GB PLE table.
+
+**CPU forward implemented, logits parity checked.** The loader binds the whole
+checkpoint (`build/qwen4_load_probe` asserts the geometry: 41 blocks, 2048
+hidden, 16 Q / 2 KV heads, 256 experts top-8, 4 hyper-connection streams, PLE on
+block 1) and the CPU path runs a token-at-a-time forward: hyper-connection
+mixers, gated-delta-net and full-attention blocks, QSA, PLE, MoE and the
+head-side mixer. Measured against llama.cpp on the same token ids (`def hello`
+-> `727, 23066`), the top-1 continuation is id 4406 `()` at logit 17.605 versus
+llama.cpp's 17.622 with the same id, and the first four ids agree in order; the
+fifth slot flips by 0.25 logit because this engine quantises activations to Q8_K
+for its CPU GEMV kernels.
+
+Two paths: a **streamed GPU path** (every GEMV on the card, whole matrices
+cached resident, top-k experts gathered per layer — pp512 4.2 / tg128 4.00 on
+the 2080 Ti) and the CPU path (`TINYCODER_QWEN4_GPU=0`, 0.70 / 0.68 pp16/tg1).
+
+Limits that are real today: the GPU path is host-orchestrated rather than a
+device graph, so it is PCIe-bound and prefill is token-at-a-time, QSA runs as
+**dense** attention, which is exact inside the granted 2048-token window (all
+512 pools are selected there) and would diverge beyond it, the MTP block is
+bound but not executed, and a 30 GB checkpoint in 125 GB of RAM runs at about
+0.4 tok/s in both directions on this box (a 7-token factual question answers
+correctly: "The capital of France is Paris ..."). No benchmark rows are published until the text gate and the
+interleaved llama.cpp baseline exist. The milestone plan is in
+[docs/specs/2026-12-11-qwen4-35b-a3b.md](docs/specs/2026-12-11-qwen4-35b-a3b.md).
+
 ## Usage (C++ API)
 
 ```cpp
@@ -285,6 +320,26 @@ TINYCODER_EXL3_CHECKPOINT=~/qwen3.8-27B-exl3-1.60bpw \
 ```
 
 The `EXL3*` codec/reader/tokenizer tests are **always run** — they no longer require a model. Only the model-dependent suites (`ModelTest`, `ReferenceCompareTest`, `GPUCpuCompareTest`, `Qwen35Test`, `GGUFMetadataTest`, …) skip themselves when `TINYCODER_MODEL_PATH` (or `--model-path`) is unset or unresolvable; when it is unset the test binary falls back to the first existing default checkpoint (`qwen2.5` GGUF references, then the `qwen3.8-27B-exl3-1.60bpw` directory). Pointing `TINYCODER_MODEL_PATH` at an EXL3 directory exercises the full format-neutral `Model::load` path, including the Hugging Face `tokenizer.json` tokenizer.
+
+## Contributing
+
+Contributions are welcome, including **LLM-assisted** ones. Work produced with a coding agent is held to the same standard as any other contribution, so the author is responsible for everything a change does, whether or not they wrote each line themselves.
+
+The project is currently looking for:
+
+- **Testers and reporters.** Run the engine on your hardware and report the numbers: the benchmark pages under `benchmarks/` list many GPUs as "receipt pending" because no card has run the measurements here. `scripts/gpu_receipt.sh [arch]` runs the self-test, the parity probes and the text gate on your machine and turns one of those rows into evidence. If something breaks, crashes, produces wrong output or is slower than it should be, open a GitHub issue with the GPU, the driver and CUDA versions, the model, the exact command and its output.
+- **Contributors.** Anyone who wants to take part is welcome to send pull requests, whether for a bug fix, a new kernel, support for another model architecture or a documentation improvement.
+
+Before you open a pull request:
+
+- **Test the change thoroughly.** "It compiles" and "it runs" are not evidence. A change to a compute path needs the correctness gates that cover it: the unit suite, the parity probe for the kernel you touched, the logits probe on a short and a long prompt, and the text gate on a real checkpoint. See [Testing](#testing) and the "Correctness verification" section of [AGENTS.md](AGENTS.md).
+- **Never slow down a published benchmark result.** Every row in the `benchmarks/` files is a contract: after your change, each row your change can affect must be as fast as or faster than the number already in that file, measured with that file's protocol. A change that makes the engine faster on one card must not make it slower on another. If a correctness fix has to cost speed, say so in the pull request and update the benchmark row in the same change.
+- **Report what you measured.** Give the before and after numbers, the hardware, the command and the spread over several runs. A result you could not reproduce on the committed tree does not belong in the request.
+- **Say what did not work.** A measured negative result is as useful as a positive one, and recording it keeps the next person from repeating it.
+
+Pull requests are **reviewed thoroughly**: expect the code to be read closely, the reasoning behind a performance claim to be checked against the hardware's limits, and any number in the description to be re-measured. A pull request may be closed when its testing or benchmark evidence is incomplete.
+
+Build rules, the benchmark protocol and the verification steps are described in detail in [AGENTS.md](AGENTS.md).
 
 ## License
 

@@ -34,7 +34,7 @@
 
 ### 方式二：下载到电脑上阅读或搜索
 
-只要电脑上装了 **Python 3.9 及以上版本**就能用（不需要额外安装任何第三方库）：
+只要电脑上装了 **Python 3.10 及以上版本**就能用（不需要额外安装任何第三方库）：
 
 ```bash
 git clone https://github.com/chosenecho/weimingzi_archive.git
@@ -80,9 +80,10 @@ python scripts/restore.py --src-dir ./downloaded_release --preset light
 | **ASR 转录** (`asr`) | 基线 [`asr-base-2017.12.14-2026.11.26`](https://github.com/chosenecho/weimingzi_archive/releases/tag/asr-base-2017.12.14-2026.11.26) | 2017-12-14 ~ 2026-11-26 | 2,088 条记录、1,690.18h、2,088 份 `.txt`、2,088 份 `.srt`、1,983 份词级 `.json`；压缩 475.86 MiB；8 个分包；6,160 个文件 | [`asr_bili`](catalog/asr_bili_23191782.csv) · [`asr_yt`](catalog/asr_yt_wujixuanshi.csv) · [`MANIFEST`](manifests/asr-base-2017.12.14-2026.11.26/MANIFEST.json) |
 | **多平台归档** (`archive`) | 基线 [`archive-base-2017.12.14-2026.11.27-r2`](https://github.com/chosenecho/weimingzi_archive/releases/tag/archive-base-2017.12.14-2026.11.27-r2) | 2017-12-14 ~ 2026-11-27 | 1,799 条视频、2,776 条动态、71 篇专栏、216,971 条精选评论、1,906 份平台 `.srt`、4,527 张图片/封面；压缩 1.20 GiB；12 个分包；23,375 个文件 | [`videos_bili`](catalog/videos_bili_23191782.csv) · [`videos_yt`](catalog/videos_yt_wujixuanshi.csv) · [`dynamics`](catalog/dynamics_bili_23191782.csv) · [`articles`](catalog/articles_bili_23191782.csv) · [`MANIFEST`](manifests/archive-base-2017.12.14-2026.11.27-r2/MANIFEST.json) |
 | **多平台归档** (`archive`) | 增量 [`archive-delta-2026.11.30-2026.12.06`](https://github.com/chosenecho/weimingzi_archive/releases/tag/archive-delta-2026.11.30-2026.12.06) | 2026-11-30 ~ 2026-12-06 | 时间段新增或更新的发布内容与增量索引库；压缩 12.77 MiB；5 个分包；43 个文件 | [`MANIFEST`](manifests/archive-delta-2026.11.30-2026.12.06/MANIFEST.json) |
+| **多平台归档** (`archive`) | 增量 [`archive-delta-2026.12.06-2026.12.13`](https://github.com/chosenecho/weimingzi_archive/releases/tag/archive-delta-2026.12.06-2026.12.13) | 2026-12-06 ~ 2026-12-13 | 时间段新增或更新的发布内容与增量索引库；压缩 2.22 MiB；5 个分包；73 个文件 | [`MANIFEST`](manifests/archive-delta-2026.12.06-2026.12.13/MANIFEST.json) |
 | **润色精校** (`polished`) | 基线 [`polished-base-2017.12.14-2026.11.26-r4`](https://github.com/chosenecho/weimingzi_archive/releases/tag/polished-base-2017.12.14-2026.11.26-r4) | 2017-12-14 ~ 2026-11-26 | 1,797 条视频、2,088 个分P、24,106,964 字；压缩 24.01 MiB；3 个分包；1,798 个文件 | [`polished_bili`](catalog/polished_bili_23191782.csv) · [`polished_yt`](catalog/polished_yt_wujixuanshi.csv) · [`MANIFEST`](manifests/polished-base-2017.12.14-2026.11.26-r4/MANIFEST.json) |
 
-> 累计覆盖（基线 + 增量）：ASR 转录共 **2,088 条记录、1,690.18h、2,088 份 `.txt`、2,088 份 `.srt`、1,983 份词级 `.json`**（`2017-12-14 ~ 2026-11-26`）；多平台归档共 **1,799 条视频、2,784 条动态、71 篇专栏、217,010 条精选评论、1,501 份平台 `.srt`、4,161 张图片/封面**（`2017-12-14 ~ 2026-12-06`）；润色精校共 **1,797 条视频、2,088 个分P、24,106,964 字**（`2017-12-14 ~ 2026-11-26`）。完整统计见 [`catalog/stats.json`](catalog/stats.json)。
+> 累计覆盖（基线 + 增量）：ASR 转录共 **2,088 条记录、1,690.18h、2,088 份 `.txt`、2,088 份 `.srt`、1,983 份词级 `.json`**（`2017-12-14 ~ 2026-11-26`）；多平台归档共 **1,799 条视频、2,801 条动态、71 篇专栏、217,076 条精选评论、1,501 份平台 `.srt`、4,165 张图片/封面**（`2017-12-14 ~ 2026-12-13`）；润色精校共 **1,797 条视频、2,088 个分P、24,106,964 字**（`2017-12-14 ~ 2026-11-26`）。完整统计见 [`catalog/stats.json`](catalog/stats.json)。
 <!-- AUTO_SNAPSHOT_TABLE_END -->
 
 ## 下载选项（`--preset`）与本地文件夹说明
@@ -110,6 +111,7 @@ data/
 - [`CONTENT-RIGHTS.md`](CONTENT-RIGHTS.md) / [`LICENSE`](LICENSE)：内容权利归属说明与代码开源协议
 - [`docs/LAYOUT.md`](docs/LAYOUT.md)：仓库文件结构与数据库表字段说明
 - [`docs/MAINTENANCE.md`](docs/MAINTENANCE.md)：面向维护者的打包与发版流程
+- [重构开发计划](docs/REFACTOR_PLAN.md)涵盖性能基准、历史缺陷属性测试与兼容性验收。
 
 ```bash
 python -m compileall -q scripts tests
@@ -121,5 +123,5 @@ python -m unittest discover -s tests -v
 **weimingzi_archive** collects public video transcripts, subtitles, posts, articles, and selected comments from creator **Weimingzi** (未明子, Bilibili [`UID 23191782`](https://space.bilibili.com/23191782) / YouTube [`@wujixuanshi`](https://www.youtube.com/@wujixuanshi)).
 
 - **What's inside**: Proofread Markdown transcripts (`polished`, ~24.1M CJK chars), ASR `.txt` / `.srt` / word-level `.json` transcripts (`asr`, ~1,690h), and multi-platform metadata, comments (~217k), images, and a local SQLite FTS5 search database (`archive`). No `.mp4`/`.mkv`/`.m4a` video or audio binaries are hosted.
-- **How to use**: Browse the CSV indexes directly on GitHub under [`catalog/`](catalog/), or run `python scripts/restore.py --preset light` (Python 3.9+ standard library only) to download and verify local copies.
+- **How to use**: Browse the CSV indexes directly on GitHub under [`catalog/`](catalog/), or run `python scripts/restore.py --preset light` (Python 3.10+ standard library only) to download and verify local copies.
 - **Disclaimer**: Scripts and docs are MIT-licensed; archived content belongs to its original rights holders. **Using this project for derivative works grants no authorization from anyone.** See [`CONTENT-RIGHTS.md`](CONTENT-RIGHTS.md) for details.

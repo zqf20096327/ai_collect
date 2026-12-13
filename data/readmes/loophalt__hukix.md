@@ -75,7 +75,7 @@ a session, bare `/model` lists the models the local runtime reports
 switches to one of them.
 
 Anthropic and OpenAI are only two of the providers — Gemini,
-Moonshot (Kimi), Groq, OpenRouter, Mistral and DeepSeek are built in too, plus
+Moonshot (Kimi), Groq, OpenRouter, Mistral, DeepSeek, Cerebras and IteraCompute are built in too, plus
 the four local presets above and any OpenAI-compatible endpoint via
 `OPENAI_BASE_URL`. The full
 per-provider setup guides — where to get a key, which env vars each
@@ -153,8 +153,10 @@ A whole repository of skills and commands can be installed as a pack with `hukix
 own, see [docs/writing-skills.md](docs/writing-skills.md), which
 explains the SKILL.md format, when the model loads a skill versus when
 you run a slash command, how to test a skill locally, and common
-mistakes; two worked examples (`release-notes`, `test-writing`) ship
-in the repo. Sub-agent definitions are the same idea for reusable
+mistakes; three worked examples (`release-notes`, `test-writing`,
+`backend-patterns`, the ECC backend-patterns skill adapted for
+Hukix's Flask, FastAPI, Express and Next.js scaffolds) ship in the
+repo. Sub-agent definitions are the same idea for reusable
 agent roles. Three built-in roles ship with the agent — `explore`
 (read-only search that reports back with file:line findings), `plan`
 (read-only, produces a numbered step plan) and `general` (full
@@ -194,6 +196,22 @@ session. A memory file can split instructions across focused files with
 an `@path` line (e.g. `@testing.md`), resolved relative to the memory
 file; import cycles are reported and missing files warn instead of
 crashing.
+Put the project's hard intent in `INTENT.md` in the project root and
+Hukix loads it into every session like a memory file. Its
+machine-readable rules also power the intent drift alarm: bullets
+under a `Do not touch` heading are path globs the agent must not
+change, and bullets under `Must keep` must hold after a change
+(`src/auth.py contains "require_login"`,
+`src/auth.py must not contain "debug_bypass"`, `LICENSE exists`; a
+bare path under `Must keep` means the file must exist). The same
+rules can be written anywhere with `- forbid: <glob>` or
+`- require: <rule>`. After a file write, edit, delete or move that
+conflicts with a rule, the tool result carries an `[intent drift
+alarm]` note and the same warning is printed. The change is kept:
+fix it, or update `INTENT.md` if the intent has changed. Editing
+`INTENT.md` itself never alarms, prose in it is loaded for the model
+but ignored by the checker, and `hukix doctor` re-checks the
+`Must keep` rules against the files on disk when `INTENT.md` exists.
 `--system-prompt` / `--system-prompt-file` replace the built-in base
 prompt, and `--append-system-prompt` / `--append-system-prompt-file`
 append extra instructions; the effective prompt is always composed in
@@ -217,7 +235,8 @@ a `.vsix`; settings and the command list are in
 
 1. **Plans** — a visible todo list (`todo_write`) before any file is touched
 2. **Scaffolds** — deterministic templates (plain HTML, portfolio,
-   blog, dashboard, docs, Flask, FastAPI, Express, Next.js); the
+   blog, dashboard, docs, Flask, FastAPI, Express, Next.js,
+   Vite + React); the
    static scaffolds ship SEO-ready: unique
    title/meta per page, Open Graph, canonical, JSON-LD, sitemap.xml,
    robots.txt
@@ -234,26 +253,30 @@ a `.vsix`; settings and the command list are in
 
 | Tool | What it does |
 |---|---|
-| `read_file` / `read_many_files` / `view_image` / `write_file` / `edit_file` / `delete_file` / `move_file` | File work, confined to the project root; deletes and moves are undoable. `read_many_files` reads several files (each optionally a line range) in one call, with a per-file error section for missing or unreadable files. `view_image` shows a local image (png/jpg/gif/webp) to the model for visual verification of a site it built |
+| `read_file` / `read_many_files` / `view_image` / `write_file` / `edit_file` / `delete_file` / `move_file` | File work, confined to the project root; deletes and moves are undoable. `read_file` renders a Jupyter notebook (`.ipynb`) cell by cell, summarising cell outputs instead of dumping them. `read_many_files` reads several files (each optionally a line range) in one call, with a per-file error section for missing or unreadable files. `view_image` shows a local image (png/jpg/gif/webp) to the model for visual verification of a site it built |
 | `remember` | Save one distilled project fact to auto-memory (`.hukix/memory.md`, plain Markdown) so later sessions load it into context; secret-looking facts are refused, and `/memory` lists facts with their origin |
 | `list_files` / `grep` | Project navigation and regex search; `list_files` takes an optional glob pattern (e.g. `src/**/*.py`) and respects `.gitignore` unless `include_ignored` is set |
 | `repo_digest` | Pack a directory into one prompt-ready text digest: summary (files, bytes, estimated tokens), directory tree, then delimited file contents. Respects `.gitignore`, skips binary and secret-looking files (`.env`, `*.pem`, `*.key`) by name, and stops at a `max_chars` budget naming the files left out. Optional glob `pattern` |
+| `repo_diagram` | Draw a Mermaid architecture diagram from the real import graph (Python `ast`, JS/TS import/require scan), grouped by top-level directory, capped at `max_components` components (default 34). Every node links to a real file/directory path, validated before rendering; paste the output into any Mermaid renderer unchanged |
+| `repo_wiki` | Generate the repo wiki: index the tree, manifests, entry points and per-directory summaries, cached under `.hukix/wiki/` keyed by git HEAD, and write an overview plus one page per top-level module (with a mermaid architecture diagram from the import graph). Steering in `.hukix/wiki.json` excludes paths and forces top-level pages. Action `ask` answers a question over the index, citing real file paths; an answer with no matching source is labelled inference |
+| `setup_manual` | Derive a per-OS setup runbook from the repo's own evidence files only (README, CONTRIBUTING, manifests, Dockerfile, `.env.example`, lockfiles): licence, runtimes with versions, package manager, databases/services, required env var names (never values), ordered setup steps for the current OS, and the repo's documented commands quoted with secrets redacted. Unknowns are stated, never guessed; read-only, writes and runs nothing |
 | `search_code` | Regex search via ripgrep (pure-Python fallback); file:line matches with one line of context, optional glob, respects `.gitignore`, capped at 100 matches |
 | `lsp` | Ask a Python language server (pyright or jedi-language-server, started lazily on first use and shut down with the session) for the definition or references of the symbol at a 1-based line/column, or a file's diagnostics; locations come back as file:line:column with the source line, capped at 100. Needs a server installed (`pip install pyright` or `pip install jedi-language-server`; override the command with `HUKIX_LSP_PYTHON`) — without one it returns a clear error naming what to install |
 | `run_shell` | Shell commands — approval first unless allowed by config; `run_in_background` starts a long command (dev server, build, watcher) and returns a task id at once. Secret-looking environment variables are scrubbed from the command's environment (allowlist by name with `shell_env_allowlist` / `--allow-shell-env`), and `--no-network` blocks outbound network access where the platform supports it |
 | `task_output` / `task_stop` | Read a background shell task's output incrementally (pass back the returned offset) and stop a running one; tasks still running when the session ends are killed and their final output is summarised into the saved transcript |
 | `shell_session` / `write_stdin` | Persistent interactive session that stays alive across calls — a Python REPL, a database console, a debugger, a dev server that asks questions. `shell_session` opens (default: an interactive shell, so cwd and environment persist), lists or closes a session; `write_stdin` sends input verbatim (a line, a bare newline, or Ctrl+C to interrupt without killing the session; empty input polls) and returns the output since the last read. Opening is approved like a `run_shell` command; sessions are reaped after sitting idle (`shell_session_idle_timeout`, default 900s) and always when the agent session ends |
-| `scaffold_project` | Deterministic project templates (html/portfolio/blog/dashboard/docs/flask/fastapi/express/nextjs) |
+| `scaffold_project` | Deterministic project templates (html/portfolio/blog/dashboard/docs/flask/fastapi/express/nextjs/vite-react) |
 | `read_url` | Fetch a web page as clean text |
 | `web_search` | Search the web via the Yep Search API (Ahrefs index); key from `YEP_API_KEY`, otherwise falls back to keyless DuckDuckGo Lite |
 | `site_info` | Profile any site: title/meta/OG, tech stack, headings, sitemap, robots, contacts |
 | `site_check` | Audit generated HTML pages: titles, meta, H1, alt text, internal links, oversized assets |
-| `serve_site` | Preview a built site: serve a directory of built pages on a free loopback port in the background and report the URL and the port actually bound (the next free port when yours is taken). A framework dev server still goes through `run_shell` + `run_in_background` |
+| `serve_site` | Preview a web project: start its package.json dev/preview/start script as a dev server (approved like a shell command, refused in plan mode) or serve a directory of built pages statically, on a free loopback port in the background, and report the URL and the port actually bound (the next free port when yours is taken) |
 | `todo_write` | The agent's visible plan |
 | `ask_user` | One structured clarifying question mid-turn: 2–4 options plus free text in the REPL, answered as the tool result (question and answer land in the transcript). In one-shot/headless mode it picks no option and reports no user available instead of hanging |
 | `spawn_agent` | Delegate one self-contained sub-task to a fresh sub-agent with its own clean context (same project, same tools); returns only its final summary. Pass `agent` to run it as a named sub-agent definition (see below). Pass `isolation: worktree` to run the child in a temporary git worktree on a scratch branch, so parallel children editing the same file cannot corrupt each other; its changes come back as a patch (or are discarded with `on_complete: discard`) and the worktree is removed afterwards. For several at once, use `spawn_agents` |
 | `spawn_agents` | Run several independent sub-tasks concurrently, one sub-agent per task (configurable concurrency cap), and get one aggregated result back labelled per task; a failing child reports its error in its own slot without failing the others. Pass `isolation: worktree` to give each child its own temporary git worktree, as for `spawn_agent` |
 | `loophalt_scan` | Security-scan code with Loophalt and return findings |
+| `git_info` | Read-only git state without shelling out: `status` (branch with ahead/behind its upstream, staged, modified and untracked files) or `log` (recent commits, `count` capped at 50). Runs fixed git commands only, so it stays available in plan mode and to the read-only sub-agent roles |
 | `make_automation` | Create a scheduled automation (spec in `.hukix/automations/`) |
 | `list_automations` | List automations and their latest outcomes, or view a job's run history |
 | `remove_automation` | Delete an automation by name |
@@ -370,7 +393,7 @@ to its token count; `HUKIX_DEBUG=1` prints the budget in force.
 ## The family
 
 - **[loophalt/loophalt](https://github.com/loophalt/loophalt)** — the
-  security scanner (127 checks), standalone, GitHub Action, MCP server
+  security scanner (134 checks), standalone, GitHub Action, MCP server
 - **[loophalt/mergegate](https://github.com/loophalt/mergegate)** — PR
   triage for maintainers: slop scoring, duplicate-PR detection
 - **[loophalt/seo-agent-tools](https://github.com/loophalt/seo-agent-tools)**
@@ -380,7 +403,7 @@ to its token count; `HUKIX_DEBUG=1` prints the budget in force.
 ## Development
 
 ```bash
-python3 -m unittest tests.selftest   # 777 tests, no network or API key —
+python3 -m unittest tests.selftest   # 826 tests, no network or API key —
                                      # a scripted mock provider drives the
                                      # real loop and tools end to end
 ```
@@ -389,12 +412,15 @@ python3 -m unittest tests.selftest   # 777 tests, no network or API key —
 
 `.github/workflows/selftest.yml` runs the full selftest on every push
 to `main` and on every pull request, on Python 3.10 (oldest supported)
-and 3.14 (current) on Linux. The suite needs no network, API key, or
+and 3.14 (current) on Linux, plus Python 3.12 on macOS
+(`macos-latest`) so platform-sensitive paths — shell sessions,
+process groups/signals, path handling, `serve_site` port binding —
+get real coverage. The suite needs no network, API key, or
 third-party packages, so the workflow installs nothing and caches
 nothing; a run takes about a minute. To make failures block merge, a
-maintainer enables both matrix checks as required status checks: repo
+maintainer enables the checks as required status checks: repo
 Settings → Branches → branch protection for `main` → Require status
-checks → `selftest (3.10)` and `selftest (3.14)`.
+checks → `selftest (3.10)`, `selftest (3.14)` and `selftest-macos`.
 
 ## Roadmap
 

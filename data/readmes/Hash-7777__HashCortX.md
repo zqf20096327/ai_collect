@@ -11,6 +11,9 @@ on your keys and your machine. No backend, no telemetry, no account.
 
 **In the making since 1 May 2026.**
 
+If HashCortx is useful to you, a [star on GitHub](https://github.com/Hash-7777/HashCortX) helps other people find it.
+
+<a href="https://github.com/Hash-7777/HashCortX"><img alt="Star on GitHub" src="https://img.shields.io/github/stars/Hash-7777/HashCortX?style=flat-square&label=Star&logo=github&color=8b6d2c&labelColor=373e47&logoColor=e8eaed"></a>
 <a href="https://github.com/Hash-7777/HashCortX/releases/latest"><img alt="Download" src="https://img.shields.io/badge/Download-238636?style=flat-square&logo=apple&logoColor=ffffff"></a>
 <a href="https://hashcortx.com"><img alt="Website" src="https://img.shields.io/badge/Website-373e47?style=flat-square&logo=googlechrome&logoColor=e8eaed"></a>
 <a href="https://youtu.be/p-D_RkB2_3Y"><img alt="Watch the 4.5 film" src="https://img.shields.io/badge/4.5%20film-373e47?style=flat-square&logo=youtube&logoColor=e8eaed"></a>
@@ -75,7 +78,7 @@ The companion app: your music, your Mac's vital signs and its notices in the Mac
 <tr><td width="28%" valign="top"><b>HashCoder</b></td><td valign="top">A coding agent on your real project: file tree, diffs, terminal, Undo</td></tr>
 <tr><td width="28%" valign="top"><b>Agent Swarm</b></td><td valign="top">Teams of agents on any mix of models, built on a canvas or designed from your task</td></tr>
 <tr><td width="28%" valign="top"><b>3D Forge</b></td><td valign="top">Describe a part, get a dimensioned solid in its own colours. STL, OBJ, 3MF and STEP, in millimetres</td></tr>
-<tr><td width="28%" valign="top"><b>ERP</b></td><td valign="top">Describe your business; its agent builds a working app with records, stages and books, exported as one HTML file</td></tr>
+<tr><td width="28%" valign="top"><b>ERP</b></td><td valign="top">Describe your business; its agent builds a working app with records, stages and books, exported as one HTML file. A shop gets a till with receipts and a day close, stock that follows every sale, return and delivery, and reports of its profit after costs and expenses. Tell its agent "sold two shirts to Mona, card" and it shows the sale before saving it</td></tr>
 <tr><td width="28%" valign="top"><b>Finance</b></td><td valign="top">Statements, CSV, PDF and XLSX read into figures, every total and chart worked out by the app</td></tr>
 <tr><td width="28%" valign="top"><b>Sandbox</b></td><td valign="top">Agents that inspect untrusted code for malware, prompt injection and suspicious logic</td></tr>
 </table>
@@ -191,8 +194,8 @@ cargo test --manifest-path src-tauri/Cargo.toml --no-default-features     # and 
 Before a pull request, run what CI runs: every source check on Linux, the ones that could depend on the system (`npm run check:windows`) on Windows too, and the Rust tests on all three:
 
 ```bash
-npm run check                                     # 13,166 source checks
-cargo test --manifest-path src-tauri/Cargo.toml   # 267 Rust tests
+npm run check                                     # 13,555 source checks
+cargo test --manifest-path src-tauri/Cargo.toml   # 275 Rust tests
 ```
 
 Tauri v2 · Rust · vanilla JavaScript with no bundler, served as written.
@@ -230,6 +233,10 @@ More in the [Wiki](https://github.com/Hash-7777/HashCortX/wiki/FAQ).
 | [**HashNotch**](https://github.com/Hash-7777/HashNotch) | Turns the MacBook notch into a live activity island | GPL-3.0 |
 
 They connect through files on your disk, not a service: HashCortx records token counts in `~/.hashcortx/usage.jsonl` for **HashMeterAi**, and posts a short "finished" notice, a title and never a prompt or an answer, for **HashNotch**.
+
+## Stars over time
+
+<a href="https://star-history.com/#Hash-7777/HashCortX&Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Hash-7777/HashCortX&type=Date&theme=dark"><img alt="HashCortx stars over time" src="https://api.star-history.com/svg?repos=Hash-7777/HashCortX&type=Date" width="600"></picture></a>
 
 <br>
 

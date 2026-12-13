@@ -42,7 +42,56 @@ The map follows operator tools, mission control, compute, defense, and verificat
 
 R4D is Predator’s red team for authorized security testing. Its private research case files identify the approved environment, the checks performed, and what Aether has disclosed publicly.
 
-[Private research cases](#gen3-private-security) · [UCL](#ucl) · [P-BOX](#p-box) · [Crucible](#crucible-adaptive-quantum-threat-modeling) · [Operator tools](#engineering-and-operator-tools)
+[Console](#r4d-console) · [Private research cases](#gen3-private-security) · [UCL](#ucl) · [P-BOX](#p-box) · [Crucible](#crucible-adaptive-quantum-threat-modeling) · [Operator tools](#engineering-and-operator-tools)
+
+<a id="r4d-console"></a><a id="contract-walkthrough"></a>
+
+#### Console · One case, start to finish
+
+<p align="center">
+  <a href="docs/media/predator-console/contract-walkthrough.mp4"><img src="docs/media/predator-console/contract-walkthrough.gif" width="960" alt="A 70-second preview of the Predator console walkthrough on sample records. It opens on the question “A tool says it is fixed. How do you know?”, then shows a mission's one-sentence plan being signed, a hold answered with the operator's key, a finding that is signed but only Claimed, the fan-out depth of a run, a route that differs while every sensor reports, a repair package followed stage by stage as a preview, a passing re-test that is not tied to the repair and so does not close the finding, and the evidence pack passing the public verifier with networking removed, then failing after one byte is changed."></a><br>
+  <sub>A 70-second preview. <a href="docs/media/predator-console/contract-walkthrough.mp4"><b>Watch the full walkthrough</b></a> (7 min 48 s, MP4). Recorded from the console on sample records. No live system is shown, and what is only a preview is labelled on screen.</sub>
+</p>
+
+> **A tool says it is fixed. How do you know?**
+
+The walkthrough follows the order a reviewer asks in: who authorised the work, what is proven and what is only signed, what the machine did and under whose rule, what the defence saw, how a repair reaches a disconnected site, and whether “fixed” can be trusted. It ends outside the console, with the evidence checked by [`predator-verify`](packages/README.md) in a process that has no network. [Report pack format](docs/research/mission-pack-v1.md)
+
+<table>
+  <tr>
+    <td width="33%" valign="top"><img src="docs/media/predator-console/contract/chapter-1.jpg" width="100%" alt="Chapter 1 of the walkthrough, on sample records: Who allowed this, and on exactly what?"><br><sub>1 · 0:06</sub><br><b>Who allowed this, and on exactly what?</b><br>A signed scope receipt names the targets and when it ends. The test is pinned to one commit, and the operator signs one sentence saying what will run.</td>
+    <td width="33%" valign="top"><img src="docs/media/predator-console/contract/chapter-2.jpg" width="100%" alt="Chapter 2 of the walkthrough, on sample records: What can act without me, and how do I stop it?"><br><sub>2 · 1:09</sub><br><b>What can act without me, and how do I stop it?</b><br>A hold waits for a person and lapses closed. One page lists what may act alone, beside the record that allowed it, with one stop switch.</td>
+    <td width="33%" valign="top"><img src="docs/media/predator-console/contract/chapter-3.jpg" width="100%" alt="Chapter 3 of the walkthrough, on sample records: Is this proven, or only signed?"><br><sub>3 · 1:47</sub><br><b>Is this proven, or only signed?</b><br>A valid signature says who wrote a record. Proof is graded separately as Claimed, Supported or Verified, and never rounded up.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><img src="docs/media/predator-console/contract/chapter-4.jpg" width="100%" alt="Chapter 4 of the walkthrough, on sample records: What did the machine decide, and under whose rule?"><br><sub>4 · 2:37</sub><br><b>What did the machine decide, and under whose rule?</b><br>The run rebuilt from its own records: who decided each hold, what each role cost, which checks were assigned and what came of them.</td>
+    <td width="33%" valign="top"><img src="docs/media/predator-console/contract/chapter-5.jpg" width="100%" alt="Chapter 5 of the walkthrough, on sample records: Would you notice if nothing was down?"><br><sub>5 · 3:54</sub><br><b>Would you notice if nothing was down?</b><br>Every sensor is reporting, and traffic is still on a route that differs from the approved one. The page says what would close it.</td>
+    <td width="33%" valign="top"><img src="docs/media/predator-console/contract/chapter-6.jpg" width="100%" alt="Chapter 6 of the walkthrough, on sample records: How does a fix reach a site with no network?"><br><sub>6 · 4:34</sub><br><b>How does a fix reach a site with no network?</b><br>A repair travels as a signed package, stage by stage. <b>Preview on sample stage records: built, not run.</b></td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><img src="docs/media/predator-console/contract/chapter-7.jpg" width="100%" alt="Chapter 7 of the walkthrough, on sample records: A pass arrives. Does it describe the system now?"><br><sub>7 · 5:07</sub><br><b>A pass arrives. Does it describe the system now?</b><br>A passing re-test that is not tied to the repair, or to this generation of the target, could describe the system before the change.</td>
+    <td width="33%" valign="top"><img src="docs/media/predator-console/contract/chapter-8.jpg" width="100%" alt="Chapter 8 of the walkthrough, on sample records: Will it tell me the truth when a pass looks good?"><br><sub>8 · 5:50</sub><br><b>Will it tell me the truth when a pass looks good?</b><br>The finding is not closed. It reads “Pass recorded, apply link unverified” and names the evidence that is missing.</td>
+    <td width="33%" valign="top"><img src="docs/media/predator-console/contract/chapter-9.jpg" width="100%" alt="Chapter 9 of the walkthrough, on sample records: Can my own people check this without you?"><br><sub>9 · 6:39</sub><br><b>Can my own people check this without you?</b><br>The evidence pack is checked by the public verifier with networking removed. One changed byte fails it, and so do keys that do not trust the signer.</td>
+  </tr>
+</table>
+
+What is measured in this recording, and what is not yet:
+
+- **Run for the recording.** The two signing scenes use a real local signer with keys made for the run. The last scene runs `predator-verify mission-pack` under `unshare -n` on this repository's own sample pack: it passes, fails after one byte is changed, and fails under keys that do not trust the signer.
+- **Preview.** The offline repair in chapter 6 is drawn from sample stage records. No real package has been followed to a site yet.
+- **Not built yet.** The signed re-test tied to a repair, which is what lets a finding close. Today the console can decline to close; it cannot yet show a correct close.
+- **Sample records throughout.** The chapters draw on several sample cases, not one case end to end, and the late result in chapter 7 is already in the sample read.
+
+##### One working day, on one screen
+
+<p align="center">
+  <img src="docs/media/predator-console/console-working-day.gif" width="960" alt="One working day in the Predator console on sample records: the morning review puts what needs a person first and shows a sensor gone quiet as Blind; an authorized test is planned and its one-sentence plan signed; a run is rebuilt from its records; a finding shows its history and a rolled-back repair is not called fixed; a release gate names what to fix first; and the day ends with a record search and an export auditors can verify offline."><br>
+  <sub>Recorded from the console on sample records. No live system is shown.</sub>
+</p>
+
+One console covers R4D, BLU4 and ATL4S. Defend the systems you run, test them under signed authority, repair what the tests find, and keep the proof. A strip on every page says who the operator is, which scope is in force and what may act. Reading needs nothing else. Every change is one record signed on the operator's own machine, and when that signer is stopped the console shows no control that writes.
+
+A typed "yes" in chat approves nothing, and a hold nobody answers lapses closed. In a trial with a scripted model, the approved hold let one file write through, and the denied, lapsed and signer-down holds wrote nothing. Live chat over a model has not been run yet. The Next tab suggests up to five preregistered runs and starts none of them; its ranking has only been measured on sample runs. [Approval and task-start records](docs/research/console-approvals-v1.md) · [Next tab on sample records](docs/media/predator-console/r4d-next.gif)
 
 <a id="gen3-private-security"></a><a id="vercel-ai-sdk-redacted-local-p-box-replay"></a>
 
@@ -332,17 +381,6 @@ The CVE library connects chain references to vulnerability records by CVE ID. Th
 
 <a id="engineering-and-operator-tools"></a>
 
-<a id="r4d-console"></a>
-#### Console: approve, start, and read the results
-
-One console sits over R4D, BLU4 and ATL4S. A strip on every page says who the operator is, which scope receipt is in force and what may act. Reading needs nothing more. Every write is one record signed by a signer on the operator's own machine, and with that signer stopped the console draws no control that writes.
-
-![With the local signer stopped the console is read-only and a waiting hold says it will lapse. After pairing, chat drafts an answer, one click signs the approval, and the Start tab lists preregistered chains inside the scope receipt.](docs/media/predator-console/r4d-approvals.gif)
-
-The clip runs the console against its own sample records and a local signer started for the recording. A typed "yes" in chat approves nothing, and a hold nobody answers lapses closed. In a trial with a scripted model, an approved hold let one file write through and the denied, lapsed and signer-down holds wrote nothing. The times in that trial are machine times; nobody read a card. Live chat over a model has not been run. [Approval and task-start records](docs/research/console-approvals-v1.md)
-
-The Next tab reads signed range results and proposes up to five preregistered runs, each with its reason and the receipt it would need. It starts nothing. Its ranking rule was written before the code, and has only been measured on hand-written sample runs. [Next, on sample records](docs/media/predator-console/r4d-next.gif)
-
 #### Operator tools and coordination
 
 <a id="clean-worktrees-and-unlimited-context"></a>
@@ -619,6 +657,8 @@ The studies below identify the workload, comparison, and observation that suppor
 | :--- | :--- | :--- |
 | [CharLS Q3](docs/research/charls-q3.md) | Sixteen of 24 protected tests passed before the repair. All 24 passed afterward. | A dependent repair on real C++ source resolved a deliberately introduced fault and preserved every earlier pass. [Data](docs/research/charls-q3.json) |
 | [QPACK](docs/research/gen3-qpack-experiment1.md) | Feedback found five of eight introduced faults. The comparison without feedback found two. | The adaptive classical comparison was incomplete. The selector’s independent contribution remains unresolved. [Data](docs/research/gen3-qpack-experiment1.json) |
+| [Gen3 open-source fixes](docs/research/gen3-oss-upstream.md) | Of 27 pull requests to 19 projects, 13 merged and 2 more landed as our commit. Six are open and four were closed without landing. | Fixes to faults other people had reported. A person chose each issue and opened each pull request. Read on 12 December 2026. [Data](docs/research/gen3-oss-upstream.json) |
+| [Gen4 OSS repair study](docs/research/preregistrations/PREDATOR_GEN4_OSS_REPAIR_V1/PREREG.md) | Registered, not run. | Whether a Gen4 mission can find, prove, repair and deliver a fix with a person acting only at the gates. Targets, checks and thresholds are fixed before the first run. |
 
 <a id="model-1-experiments"></a><a id="replay-at-0-inference-solve-once-run-again-without-the-model"></a><a id="replay-path"></a>
 

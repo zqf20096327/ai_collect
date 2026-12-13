@@ -1,12 +1,15 @@
 # Phleet
 
 <p align="center">
-  <img src=".github/assets/phleet-hero.svg" alt="Phleet" width="720">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/phleet-logo-dark.svg">
+    <img src=".github/assets/phleet-logo-light.svg" alt="phleet" width="360">
+  </picture>
 </p>
 
 **A self-hosted team of AI agents that you run by talking to one of them.**
 
-Phleet runs Claude or Codex agents as Docker containers on your own machine. You message one agent, the co-CTO, in Telegram. It creates the other agents, hands them work, and runs workflows that design, implement and review changes, stopping for your approval at the gates you choose.
+Phleet runs Claude, Codex, Gemini, and local-model agents as Docker containers on your own machine. You message one agent, the co-CTO, in built-in Web Chat or Telegram. It creates the other agents, hands them work, and runs workflows that design, implement and review changes, stopping for your approval at the gates you choose.
 
 - **Yours.** Your provider credentials, your GitHub App, your host. Runtime state, workflow history and memory stay on your machine; outbound traffic goes only to the providers you configure.
 - **Reviewed.** Work passes a consensus review by several agents, usually on different models, before it reaches you.
@@ -43,32 +46,36 @@ After setup one agent is running: the co-CTO. It is the only agent with the full
 
 ## Quickstart
 
-> **Known issue:** on a host that has never pulled the MinIO images, setup currently fails, because those images were withdrawn. See [#399](https://github.com/anurmatov/phleet/issues/399).
-
 You need:
 
-- **Docker 24+ with Compose**, about 8 GB RAM and 20 GB free disk.
-- **A provider CLI signed in on the host**: `claude`, `codex`, or `agy` (Antigravity CLI). Setup copies its credentials for the agents. See [docs/providers/gemini.md](docs/providers/gemini.md) for Antigravity subscription setup.
-- **Two Telegram bots** from [@BotFather](https://t.me/BotFather): one for the co-CTO, one shared by every other agent.
-- **A GitHub App** with access to your repos: its App ID and private key file.
+- **Docker 24+ with Compose**, ~4–8 GB RAM and 20 GB free disk.
+- **An AI provider subscription or local model server**: Claude, Codex, Gemini (Antigravity), or a local Ollama / LM Studio server. No host CLI installs are required — `phleet auth` runs headless login inside the pinned agent image.
+- **Telegram & GitHub App are optional** — built-in Web Chat works out of the box, and you can connect Telegram or GitHub during the browser wizard or anytime later.
 
 ```bash
-git clone https://github.com/anurmatov/phleet.git
-cd phleet
-./setup.sh
+curl -fsSL https://raw.githubusercontent.com/anurmatov/phleet/main/install.sh | bash
+phleet init
 ```
 
-`setup.sh` asks for the tokens, builds the images and starts the stack. All runtime state goes under `./fleet/`, which is gitignored.
+`install.sh` downloads and SHA-256 verifies the standalone `phleet` binary (macOS & Linux; Windows binaries are attached to GitHub Releases). `phleet init` generates secrets, initializes `~/.phleet/` (or detects an existing `./fleet/.env`), pulls pinned GHCR images, starts the core stack with built-in Web Chat, and automatically opens the dashboard signed in via a one-time local link (pass `--no-open` to skip). Use `phleet init --build` inside a source checkout to build locally.
 
-1. Open the dashboard at **http://localhost:3700** and sign in with `ORCHESTRATOR_AUTH_TOKEN` from `./fleet/.env`.
-2. Click the **CTO template card** and follow the prompts.
-3. The co-CTO sends you a welcome DM. If it does not arrive, send `/start` to your CTO bot first.
+1. Follow the **3-step Setup Wizard** in the browser window that opens (or run `phleet open` anytime; on headless/SSH hosts open **http://localhost:3700** and sign in with `ORCHESTRATOR_AUTH_TOKEN` from `~/.phleet/.env`): authenticate an AI provider (`phleet auth claude|codex|gemini`, or pick Ollama / LM Studio), optionally connect Telegram or GitHub, and launch your first Co-CTO agent.
+2. Start chatting immediately in built-in **Web Chat** (or Telegram if connected).
 
 Existing installations must first follow the [mandatory identity migration](docs/agent-identity.md#existing-install-migration); upgrade requires the preserved shared signing key and verified signed callers.
 
-Later, `cd fleet && docker compose up -d` (or `down`) starts and stops the stack, and `./upgrade.sh` rebuilds and restarts it after a `git pull`. Check the [upgrade notes](docs/upgrading/README.md) before upgrading an existing installation.
+Day-to-day CLI commands:
 
-The full walk-through, including the optional Telegram group and how to fully reset, is in [docs/setup.md](docs/setup.md).
+```bash
+phleet open                        # open the dashboard signed in automatically
+phleet up / phleet down            # start or stop the stack
+phleet status / phleet doctor      # health, provider tokens, and preflight checks
+phleet auth claude|codex|gemini    # headless provider login + 30m auto-refresh schedule
+phleet enable telegram|voice|browser|secrets|temporal-ui
+phleet upgrade [v0.1.0] [--build]  # Qdrant-safe, pull-before-down upgrade
+```
+
+The full walk-through, including optional profiles, Telegram setup, and upgrades, is in [docs/setup.md](docs/setup.md).
 
 ## How it works
 
@@ -76,9 +83,9 @@ The full walk-through, including the optional Telegram group and how to fully re
   <img src=".github/assets/phleet-architecture.svg" alt="Phleet architecture: agents in containers connected by RabbitMQ, calling tools through MCP, with workflows running in Temporal" width="900">
 </p>
 
-1. The orchestrator bootstraps agents from `seed.json` into MySQL on first start.
-2. Each agent container starts, authenticates via a GitHub App JWT, and launches a persistent AI process (`claude -p`, `codex app-server`, or `agy acp`).
-3. Agents receive tasks via Telegram DM or RabbitMQ and stream responses back.
+1. The orchestrator seeds default roles and workflow definitions into MySQL on first start, and the 3-step Setup Wizard launches your first Co-CTO agent.
+2. Each agent container starts, loads its signed identity (`fa1`) and optional GitHub App JWT, and launches a persistent AI process (`claude -p`, `codex app-server`, or `agy acp`).
+3. Agents receive tasks via built-in Web Chat, Telegram, or RabbitMQ and stream responses back.
 4. Temporal workflows orchestrate multi-step, multi-agent tasks.
 5. Fleet Memory provides shared semantic memory across all agents (search, store, retrieve).
 
@@ -98,14 +105,14 @@ Runs on macOS (Apple silicon) and Linux. Windows through Docker Desktop and WSL2
 
 ## Optional features
 
-Each has its own page. Chat, push notifications, secret placeholders, primary-human priority and epic grants are off until you turn them on.
+Built-in Web Chat (`comms`) is enabled by default on fresh installs. Push notifications, secret placeholders, primary-human priority, autonomous delivery, and usage reporting are opt-in:
 
-- **Chat in the dashboard and the [iOS app](https://github.com/anurmatov/phleet-ios)**, one thread per agent: [docs/comms-deployment.md](docs/comms-deployment.md).
+- **Web Chat & iOS app ([phleet-ios](https://github.com/anurmatov/phleet-ios))**, one durable thread per agent: [docs/comms-deployment.md](docs/comms-deployment.md).
 - **Phone connection and push notifications** for waiting gates, failed workflows and agents that went down: [docs/phone-setup-code.md](docs/phone-setup-code.md), [docs/push-notifications.md](docs/push-notifications.md).
 - **Secret placeholders**, so a bound secret is never written into an agent container: [docs/secret-placeholders.md](docs/secret-placeholders.md). The same page covers **MCP endpoint headers**: an HTTP MCP endpoint sent headers whose values come from the agent's Env Refs, named but never typed. A bound Env Ref goes out as its placeholder and is never rendered; an unbound one is written as its `.env` value into the agent's owner-only MCP files.
 - **Credentials for Qdrant and Temporal**, for a deployment that has put an API key in front of its Qdrant or a bearer token in front of its Temporal: [docs/datastore-client-auth.md](docs/datastore-client-auth.md).
 - **Primary-human priority**, which puts your messages ahead of routine queued work: [docs/primary-human-priority.md](docs/primary-human-priority.md).
-- **Epic grants**, which let the co-CTO approve gates inside one scope you approved: [docs/epic-grants.md](docs/epic-grants.md).
+- **Autonomous delivery**, parameterized `Autonomous: true` runs, mid-flight `go-autonomous`, and durable continuations: [docs/autonomous-delivery.md](docs/autonomous-delivery.md).
 - **Human input requests**, exact questions an agent can put to you: [docs/human-input-requests.md](docs/human-input-requests.md).
 - **Usage feed and the Usage page**, token use and provider-reported cost per agent, model and hour: [Usage feed](#usage-feed) below.
 
@@ -128,14 +135,14 @@ Off by default. When it is on, each agent sends one row for every provider turn 
 ## Send a photo or file to Telegram
 
 An agent with the `mcp__fleet-telegram__send_message` grant can upload any image or file to the
-internal `telegram-media` bucket in MinIO (`mc cp /path/to/file fleet/telegram-media/{agent}/{file}`)
+internal `telegram-media` bucket of the share store (`mc cp /path/to/file fleet/telegram-media/{agent}/{file}`)
 and attach it via `file_url`:
 
 ```json
-{"chat_id":"123456789","file_url":"telegram-media/acto/chart.png","text":"Latest metrics"}
+{"chat_id":"123456789","file_url":"telegram-media/agent1/chart.png","text":"Latest metrics"}
 ```
 
-- `file_url` accepts a MinIO key (`telegram-media/...` or `fleet/telegram-media/...`), an internal MinIO URL (`http://fleet-minio:9000/telegram-media/...`), or an optional `Minio:PublicUrl`. Arbitrary external URLs and redirects are rejected.
+- `file_url` accepts a store key (`telegram-media/...` or `fleet/telegram-media/...`), an internal store URL (`http://fleet-minio:9000/telegram-media/...`), or an optional `Minio:PublicUrl`. Arbitrary external URLs and redirects are rejected.
 - `fleet/telegram-media` is internal to `fleet-net` (not proxied publicly) and expires objects automatically after 7 days.
 - `file_type` is optional (`auto` default, `photo` up to 10 MiB, or `document` up to 50 MiB). Auto mode sends `.png`/`.jpg`/`.jpeg`/`.webp` up to 10 MiB as a photo and everything else as a document.
 - `text` is attached as the caption when it fits within Telegram's 1024-character caption limit; longer text is sent as a follow-up message.
@@ -153,15 +160,18 @@ Set both to hide both Telegram tool displays without turning off name-only clien
 | Topic | Where |
 |---|---|
 | Setup in detail, start and stop, upgrading | [docs/setup.md](docs/setup.md) |
+| `phleet` CLI command & flag reference | [docs/cli.md](docs/cli.md) |
 | Services, task flow, consensus review, workflow editor | [docs/architecture.md](docs/architecture.md) |
-| Platforms and providers | [docs/platform-support.md](docs/platform-support.md) |
+| Agents, roles, project contexts, MCP grants, schedules | [docs/agents.md](docs/agents.md) |
+| Workflows, consensus review, visual editor & autonomy | [docs/workflows.md](docs/workflows.md) |
+| AI providers (Claude, Codex, Gemini, Local, GLM) | [docs/providers/](docs/providers/README.md), [docs/platform-support.md](docs/platform-support.md) |
 | Configuration files, size warnings, agent config fields | [docs/configuration.md](docs/configuration.md) |
 | Memory search: what it finds, filters, settings | [docs/memory-search.md](docs/memory-search.md) |
-| Sign-in and devices | [docs/sign-in.md](docs/sign-in.md) |
+| Sign-in, agent identity, secret placeholders | [docs/sign-in.md](docs/sign-in.md), [docs/agent-identity.md](docs/agent-identity.md), [docs/secret-placeholders.md](docs/secret-placeholders.md) |
 | Troubleshooting | [docs/troubleshooting.md](docs/troubleshooting.md) |
 | Upgrade notes for existing installations | [docs/upgrading/](docs/upgrading/README.md) |
 | Building and testing from source | [docs/development.md](docs/development.md) |
-| Client contracts | [docs/conversation-protocol.md](docs/conversation-protocol.md), [docs/first-party-api.md](docs/first-party-api.md), [workflow event values](docs/workflow-event-values.md) (control plane) |
+| Client & wire contracts | [docs/conversation-protocol.md](docs/conversation-protocol.md), [docs/first-party-api.md](docs/first-party-api.md), [docs/workflow-event-values.md](docs/workflow-event-values.md) |
 
 ## Community
 

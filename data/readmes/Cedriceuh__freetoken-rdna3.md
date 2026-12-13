@@ -41,30 +41,30 @@ running together share the cards, and each one is slower.
 
 | Model | RAM locked | Writing | Reading | Agent turn |
 |---|---:|---:|---:|---:|
-| Qwen4-35B-A3B, NVFP4 | 32 GiB | 218-269 tok/s | 6100-7000 tok/s | 0.20-0.24 s |
-| Qwen3.8-Flash-Next, EXL3 3.05 bpw | 63 GiB | 134-168 tok/s | 3480-3770 tok/s | 0.44-0.46 s |
-| Qwen3.8-Flash-Next, NVFP4 | 85 GiB | 107-133 tok/s | 3100-4020 tok/s | 0.56-0.65 s |
+| Qwen4-35B-A3B, NVFP4 | 32 GiB | 181-281 tok/s | 6000-7000 tok/s | 0.20-0.24 s |
+| Qwen3.8-Flash-Next, EXL3 3.05 bpw | 63 GiB | 135-172 tok/s | 3490-3770 tok/s | 0.45-0.46 s |
+| Qwen3.8-Flash-Next, NVFP4 | 85 GiB | 115-142 tok/s | 3160-4030 tok/s | 0.55-0.65 s |
 | ERNIE 5.5 Flash Preview, Q3_K_M | 105 GiB | 22-26 tok/s | 612 tok/s | 4.4-5.1 s |
 
 The ERNIE 5.5 Flash Preview row is its profile `ernie55-q3km` (2 requests at once, 32k tokens each), measured on its
 own prompts and with the RAM its container uses; its other profiles go up to 3 requests of 262k tokens in 113 GiB
 ([ernie55](docs/rdna3/ernie55.md)).
 
-**One RX 7900 XTX** (profile `xtx`: 1 request, 131k tokens of context)
+**One RX 7900 XTX** (profile `xtx`: 1 request, 131k tokens of context; 262k with `--ctx 262144`, at a lower decode speed)
 
 | Model | RAM locked | Writing | Reading | Agent turn |
 |---|---:|---:|---:|---:|
-| Qwen4-35B-A3B, NVFP4 | 26 GiB | 159-180 tok/s | 4800-5300 tok/s | 0.25-0.28 s |
-| Qwen3.8-Flash-Next, EXL3 3.05 bpw | 53 GiB | 67-74 tok/s | 2380-2670 tok/s | 0.79-0.91 s |
-| Qwen3.8-Flash-Next, NVFP4 | 74 GiB | 45-54 tok/s | 2360-2890 tok/s | 1.18-1.28 s |
+| Qwen4-35B-A3B, NVFP4 | 26 GiB | 156-179 tok/s | 4800-5200 tok/s | 0.26-0.28 s |
+| Qwen3.8-Flash-Next, EXL3 3.05 bpw | 53 GiB | 68-75 tok/s | 2380-2680 tok/s | 0.79-0.91 s |
+| Qwen3.8-Flash-Next, NVFP4 | 74 GiB | 46-55 tok/s | 2350-2900 tok/s | 1.18-1.28 s |
 
-**One RX 7900 XT** (profile `xt`: 1 request, 131k tokens of context)
+**One RX 7900 XT** (profile `xt`: 1 request, 131k tokens of context; 262k with `--ctx 262144`, at a lower decode speed)
 
 | Model | RAM locked | Writing | Reading | Agent turn |
 |---|---:|---:|---:|---:|
-| Qwen4-35B-A3B, NVFP4 | 26 GiB | 138-157 tok/s | 4300-4800 tok/s | 0.30-0.34 s |
-| Qwen3.8-Flash-Next, EXL3 3.05 bpw | 53 GiB | 52-58 tok/s | 2150-2400 tok/s | 0.91-1.04 s |
-| Qwen3.8-Flash-Next, NVFP4 | 74 GiB | 36-42 tok/s | 2170-2620 tok/s | 1.31-1.40 s |
+| Qwen4-35B-A3B, NVFP4 | 26 GiB | 138-157 tok/s | 4400-4700 tok/s | 0.31-0.34 s |
+| Qwen3.8-Flash-Next, EXL3 3.05 bpw | 53 GiB | 54-60 tok/s | 2160-2420 tok/s | 0.90-1.03 s |
+| Qwen3.8-Flash-Next, NVFP4 | 74 GiB | 37-43 tok/s | 2180-2630 tok/s | 1.30-1.39 s |
 
 Every measurement, by model: [Qwen4-35B-A3B](docs/rdna3/qwen4-35b.md), [Qwen3.8-Flash-Next](docs/rdna3/qwen3.8-flash-next.md) ([benchmarks](docs/rdna3/benchmarks.md)), [ERNIE 5.5 Flash Preview](docs/rdna3/ernie55.md).
 
@@ -90,7 +90,7 @@ limit on the 128 GB reference machine. No 64 GB machine was tried
 | | |
 |---|---|
 | GPUs | one or two RX 7900 XTX (24 GB) / RX 7900 XT (20 GB); other cards: [which GPUs](docs/rdna3/limits.md#which-gpus) |
-| Disk | the model (47 to 135 GB, [above](#models)) and ~27 GB for the image (~29 GB more while it builds) |
+| Disk | the model (47 to 139 GB, [above](#models)) and ~27 GB for the image (~29 GB more while it builds) |
 | System | Linux x86_64 with the in-kernel `amdgpu` driver, and Docker. ROCm, PyTorch and the rest come inside the image |
 
 `rdna3/serve.sh --check` looks at your machine, says what is missing, which profile fits your GPUs and what fits in your
@@ -107,7 +107,7 @@ rdna3/serve.sh xtx-xt --model ~/models/Qwen4-35B-A3B-NVFP4      # use the profil
 ```
 
 For Qwen3.8-Flash-Next: `rdna3/download.sh nvfp4` or `rdna3/download.sh exl3-3.05`, then `--model` with the directory
-the download prints (its NVFP4 checkpoint loads in ~2.5 minutes on the reference machine). The first start of a new
+the download prints (its NVFP4 checkpoint loads in ~1.5 minutes on the reference machine). The first start of a new
 image also compiles GPU kernels for a few minutes. The server is ready when `curl -s http://127.0.0.1:1919/health` answers `"ok"`. Then, from another terminal:
 
 ```bash
@@ -125,10 +125,12 @@ Every step explained, with client set-ups and running it as a service:
   `qwen3.8-flash-next` (the server answers whatever name a request carries), any API key.
 - **Run coding agents**: OpenCode through the OpenAI API (the client every agent measurement here used), or a client
   of the Anthropic API such as Claude Code (`ANTHROPIC_BASE_URL=http://127.0.0.1:1919`; not measured here). Tool calls
-  and thinking are supported. On two cards four requests run at once (six with `--agents 6`), so sub-agents work
+  and thinking are supported. On two cards four requests run at once (six with `xtx-xt-4x262k --agents 6`), so sub-agents work
   in parallel. Set-ups:
   [connect a client](docs/rdna3/getting-started.md#7-connect-a-client).
-- **Work on long inputs**: 262,144 tokens per conversation on two cards, 131,072 on one. With the attention K/V moved
+- **Work on long inputs**: 262,144 tokens per conversation on two cards; on one card 131,072 by default and 262,144
+  with `--ctx 262144`, which trades decode speed for it
+  ([measured](docs/rdna3/benchmarks.md#one-card-with-the-full-262144-tokens---ctx-262144)). With the attention K/V moved
   to RAM, several such conversations are held at once, and one can reach 1M tokens
   ([by model](#contexts-and-conversations-at-once)).
 - **Switch between conversations**: one pushed off the GPUs is kept in system RAM and resumes in ~2 s instead of being
@@ -145,8 +147,8 @@ A profile holds every setting for one set of cards; `rdna3/serve.sh <profile>` p
 | Your cards | Profile | Context | Requests at once | Status |
 |---|---|---:|---:|---|
 | RX 7900 XTX + RX 7900 XT | `xtx-xt` | 262k, shared by the requests | 4 | measured |
-| one RX 7900 XTX | `xtx` | 131k | 1 | measured |
-| one RX 7900 XT | `xt` | 131k | 1 | measured |
+| one RX 7900 XTX | `xtx` | 131k (262k with `--ctx 262144`) | 1 | measured |
+| one RX 7900 XT | `xt` | 131k (262k with `--ctx 262144`) | 1 | measured |
 | two RX 7900 XTX | `xtx-xtx` | 262k | 4 | untested |
 | two RX 7900 XT | `xt-xt` | 262k | 4 | untested |
 | one RX 7900 GRE | `gre` | 65k | 1 | untested |
@@ -163,9 +165,9 @@ RAM: `--agents N` says how many conversations, `--ctx C` how long each can be, a
 
 | Model | One card | Two cards, `xtx-xt` | Two cards, conversations in RAM | Longest conversation |
 |---|---|---|---|---|
-| [Qwen4-35B-A3B](docs/rdna3/qwen4-35b.md#contexts-and-conversations-at-once), NVFP4 | 1 of 131k | 4 sharing 262k | 4 of 262k in 47 GiB, 6 of 262k in 58 GiB, 6 of 500k or 3 of 1M in 88 GiB | 1M, as trained |
-| [Qwen3.8-Flash-Next](docs/rdna3/qwen3.8-flash-next.md#contexts-and-conversations-at-once), EXL3 3.05 bpw | 1 of 131k | 4 sharing 262k | 4 of 262k in 82 GiB | 1M with `xtx-xt-1m` (~80 GiB), past the 262k it was trained to |
-| [Qwen3.8-Flash-Next](docs/rdna3/qwen3.8-flash-next.md#contexts-and-conversations-at-once), NVFP4 | 1 of 131k | 4 sharing 262k | 3 of 262k in 97 GiB (four do not fit 128 GB) | 262k |
+| [Qwen4-35B-A3B](docs/rdna3/qwen4-35b.md#contexts-and-conversations-at-once), NVFP4 | 1 of 131k, or of 262k with `--ctx 262144` | 4 sharing 262k | 4 of 262k in 47 GiB, 6 of 262k in 58 GiB, 6 of 500k or 3 of 1M in 88 GiB | 1M, as trained |
+| [Qwen3.8-Flash-Next](docs/rdna3/qwen3.8-flash-next.md#contexts-and-conversations-at-once), EXL3 3.05 bpw | 1 of 131k, or of 262k with `--ctx 262144` | 4 sharing 262k | 4 of 262k in 82 GiB | 1M with `xtx-xt-1m` (~80 GiB), past the 262k it was trained to |
+| [Qwen3.8-Flash-Next](docs/rdna3/qwen3.8-flash-next.md#contexts-and-conversations-at-once), NVFP4 | 1 of 131k, or of 262k with `--ctx 262144` | 4 sharing 262k | 3 of 262k in 97 GiB (four do not fit 128 GB) | 262k |
 | [ERNIE 5.5 Flash Preview](docs/rdna3/ernie55.md#contexts-and-conversations-at-once), Q3_K_M | no | its own profiles: 2 of 32k in 105 GiB to 3 of 262k in 113 GiB | | 262k |
 
 With four agents at 257-260k tokens each, Qwen3.8-Flash-Next EXL3 3.05 bpw writes 29.6-31.6 tok/s for each of them
@@ -179,7 +181,7 @@ The figures above are for a profile started as it is. These options of `rdna3/se
 | Option | Use it when | System RAM | VRAM | Speed |
 |---|---|---|---|---|
 | `--vision` | you send images | +2 GiB | 0.4 GiB of the first card | unchanged on two cards, writing 1.5-2 % slower on one |
-| `--low-ram` | you have 64 GB of RAM and run Qwen3.8-Flash-Next EXL3 3.05 bpw | -9 GiB | unchanged | unchanged, but going back to a conversation that left the cards means reading it again (31-56 s for 116k-205k tokens, instead of 0.3 s) |
+| `--low-ram` | you have 64 GB of RAM and run Qwen3.8-Flash-Next EXL3 3.05 bpw | -11 GiB | unchanged | unchanged, but going back to a conversation that left the cards means reading it again (31-56 s for 116k-205k tokens, instead of 0.3 s) |
 | `--hybrid` | you have one card and run Qwen3.8-Flash-Next NVFP4 | unchanged | unchanged | writing +46 % on an XTX, +51 % on an XT; every CPU core is busy meanwhile, and the same prompt may not give the same answer twice |
 | `--no-mtp` | you want to turn off the draft head, which is on by default and only makes writing faster | -1 to -2 GiB | unchanged | writing falls from 122 to 79 tok/s on two cards, from 55 to 46 on an XTX |
 

@@ -4,7 +4,7 @@
 
 [![GitHub stars](https://img.shields.io/github/stars/cxknotjj/chinese-novel-atlas?style=social)](https://github.com/cxknotjj/chinese-novel-atlas)
 [![contract](https://github.com/cxknotjj/chinese-novel-atlas/actions/workflows/contract.yml/badge.svg)](https://github.com/cxknotjj/chinese-novel-atlas/actions/workflows/contract.yml)
-[![version](https://img.shields.io/badge/version-3.3.22-A6314A)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-4.6.0-A6314A)](CHANGELOG.md)
 [![downloads](https://img.shields.io/github/downloads/cxknotjj/chinese-novel-atlas/total?color=8A7254)](https://github.com/cxknotjj/chinese-novel-atlas/releases)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3D6B7D)](https://www.python.org/)
 [![tests](https://img.shields.io/badge/tests-CI-5A7A5E)](https://github.com/cxknotjj/chinese-novel-atlas/actions)
@@ -220,7 +220,7 @@ python skills/novel-atlas/scripts/atlas_map.py --project-root . audit  --book "o
 
 ## 🗂️ 数据契约
 
-`atlas/` 是唯一事实源（`manifest.json` + 按域切片），字段以 `scripts/validate.py` 与 `skills/novel-atlas/references/schema.md` 为准。投影时注入的派生字段：
+`atlas/` 是 merge 生成的最终产物（`manifest.json` + 按域切片），不要手改（下次 merge 会整体重建）；要改数据请改书目录的输入文件，见 `SKILL.md` 的「数据不对时改哪里」。字段以 `scripts/validate.py` 与 `skills/novel-atlas/references/schema.md` 为准。投影时注入的派生字段：
 
 | 字段 | 说明 |
 |---|---|
@@ -246,7 +246,7 @@ python skills/novel-atlas/scripts/atlas_map.py --project-root . audit  --book "o
 页面入口：
 
 ```text
-index.html           单文件地图集（固定名，不再产出 atlas.html）
+index.html           单文件地图集（固定名）
 anomalies.json       疑点索引
 ```
 
@@ -256,7 +256,7 @@ anomalies.json       疑点索引
 
 ```text
 output/我的书/
-  atlas/                  唯一事实源（manifest + 按域 JSON 切片）
+  atlas/                  merge 生成的最终产物（manifest + 按域 JSON 切片，不要手改）
     manifest.json         版本、条数、sha256
     entities.json ...     按域切片
   atlas-web/              link 发布形态（按域 JS，点击标签才加载）
@@ -264,7 +264,7 @@ output/我的书/
   anomalies-verdicts.json 人工复核（可选，不修改 anomalies.json）
   index.html              地图集入口（固定名）
   project-50/             只看前 50 章的投影副本（project.py 按需生成）
-    data.json             投影快照，供 build 使用
+    atlas/                投影后的分域切片，可直接 build / validate
   versions/
     v1.json / latest.json 版本快照
 ```
@@ -310,6 +310,8 @@ docs/功能文档.md       产品定义与验收标准
 docs/screenshots/     README 效果截图（含《凡人修仙传》真实运行）
 output/fictional/     虚构样例（随仓库分发，CI 使用）
 tests/                单元测试与契约回归
+design/               内部方案：TEMPLATE.md 模板，design/<module>/ 下的方案文件
+.agents/skills/grill/ 开发流程用的 grill 技能，只在本仓库生效
 ```
 
 `output/` 除 `fictional/` 外的分析产物与 `atlas-kit/_source/` 的原始源图只在本机保留，已写入 `.gitignore`，不进仓库。

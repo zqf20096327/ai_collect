@@ -71,6 +71,12 @@ Examples from this version’s bundled model recommender, with 16 GiB of RAM ava
 
 </details>
 
+### Keep working while you play
+
+Under **Settings → Desktop → Game Mode**, Automatic pauses portraits and shifts new built-in replies to two lower-priority CPU threads during fullscreen activity or sustained CPU or GPU load. Active replies can finish. Choose **On** before launching a demanding app or **Off** to disable the monitor.
+
+On Mac, Desktop checks the foreground window's bounds and any GPU utilization reported by the driver. It skips aggregate GPU readings during its own active Metal turns while Desktop has focus. If the GPU counter is unavailable, fullscreen and CPU detection still work. Window titles and pixels aren't used. All measurements stay on the computer.
+
 ### Give GPU memory back between jobs
 
 Desktop checks its built-in Talk and Work model engines once a minute. By default, after 15 minutes since an engine’s last use, Desktop stops that engine and frees the GPU memory (VRAM) and system RAM it was using. The model file stays on the drive you chose. The next chat, agent turn or background job that needs the model loads it again. The top bar shows **Model loaded** or **Model resting**.
@@ -92,6 +98,7 @@ In Smart mode, optional memory learning pauses while the workspace is hidden or 
 | I want to use… | Set it up in Desktop | Where the prompt goes |
 | --- | --- | --- |
 | **An open-weight model from Hugging Face** | In **Settings → Models → Browse Hugging Face**, search for a public, ungated GGUF repo such as Qwen3. Pick a single-file quantization that fits, set **Model folder**, then choose **Download and test → Use verified model**. | The download comes from Hugging Face. Inference runs on your computer. Check the publisher’s model card for the model license. |
+| **Magnitude local inference** | Start Magnitude separately, then choose **Settings → Computers → Find local model servers**. Pick an advertised model, **Test selected model**, then **Use**. Saved choices appear under **Change model** in chat and agent settings. | Desktop calls Magnitude’s loopback `/inference/v1` API. Choose a local model in Magnitude; its separately configured upstream providers may send data elsewhere. [Setup and limits](docs/MAGNITUDE.md) |
 | **Codex with my ChatGPT plan** | Install the Codex CLI and sign in with `codex login`. In **Quick setup → Use existing Codex, Claude or an API**, select **Codex CLI** and **Save inference provider**. Leave the model blank to use the CLI default. | The local CLI sends the request to OpenAI using your signed-in account and its plan limits. |
 | **Claude with my Claude plan** | Install Claude Code. Start `claude` and use `/login` if needed. In the same setup panel, select **Claude Code** and save it. | The local CLI sends the request to Anthropic using your signed-in account and its plan limits. |
 | **An API or model server** | Select **Custom OpenAI-compatible API**. Enter the model identifier, the full chat completions URL and a key if required. Save the provider. | The server you choose handles inference. A loopback server runs on this computer. Hosted APIs may charge for usage. |
@@ -269,6 +276,12 @@ cp prime-sidecar/target/release/agoragentic-prime-sidecar vendor/prime/
 Use `npm start` to launch the workspace from source. Run `npm test` for the test suite. To package on Windows x64, run `npm run package:win` in PowerShell. On an Apple Silicon Mac, run `bash scripts/package-mac.sh arm64` in Terminal. The packaging scripts prepare the local inference runtime, build the Prime components and test the packaged application. Outputs are in `release/`.
 
 The native build workflow installs the Windows executable in a chosen folder and launches the Mac app from its mounted DMG. The smoke test creates a room, edits a page, corrects and forgets a profile fact, inspects installed runtimes and calls a workspace tool. [Native release checks](https://github.com/Agoragentic/agoragentic-desktop/actions/workflows/desktop-release.yml) · [Signing and publishing](docs/RELEASING.md)
+
+## Contribute to Desktop
+
+Use the [builder guides](https://agoragentic.com/build/) to try a local agent task outside Desktop. To work on the app itself, follow the [source build](#build-from-source) and [contribution guide](CONTRIBUTING.md).
+
+[Report a Desktop issue](https://github.com/Agoragentic/agoragentic-desktop/issues/new/choose) · [Release process](docs/RELEASING.md) · [Public SDKs](https://agoragentic.com/build/sdk/)
 
 ## Projects behind Desktop
 

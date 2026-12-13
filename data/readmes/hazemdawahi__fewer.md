@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<h3 align="center">Fewer, an elephant's memory for Claude Code: <!--n:rounds-tokens-->89–94%<!--/n--> fewer tokens on <!--n:tasks-count-->9<!--/n--> everyday jobs added together, in every benchmark round. Same answers, nothing forgotten.</h3>
+<h3 align="center">Fewer for Claude Code: <!--n:rounds-tokens-->89–94%<!--/n--> fewer tokens on <!--n:tasks-count-->9<!--/n--> everyday jobs added together, in every benchmark round. Same answers, nothing forgotten.</h3>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-6366F1?style=flat-square" alt="License: Apache 2.0"></a>
@@ -14,10 +14,6 @@
 
 <p align="center">
   <a href="#install">Install</a> · <a href="#benchmark">Benchmark</a> · <a href="#how-it-works">How it works</a> · <a href="#use">Use</a> · <a href="#faq">FAQ</a>
-</p>
-
-<p align="center">
-  <img src="assets/cartoon.gif" alt="A cartoon: chat papers pile up on Claude Code, a small terminal whose glass head holds a goldfish for a brain; the goldfish goes dizzy and asks: wait, what were we doing? The elephant, Fewer, vacuums the papers up, and when the terminal asks for one page, sneezes back exactly that page; the goldfish is happy. Fewer tokens. Nothing forgotten." width="720">
 </p>
 
 ## Install
@@ -97,7 +93,7 @@ The same jobs on Sonnet 5.5, added together: <!--n:sonnet-tokens-->88.1–88.5%<
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works-dark.svg">
-    <img src="assets/how-it-works-light.svg" alt="Without Fewer, Claude Code (a little terminal with a goldfish for a brain) is buried in chat papers, because every reply it rereads the whole chat. With Fewer, the elephant hands Claude Code a short version instead, and the full text stays on your computer, word for word." width="880">
+    <img src="assets/how-it-works-light.svg" alt="Without Fewer, a long output (a test run, a log, a file, a web page) goes into the chat in full, and Claude reads the whole chat again at every reply. With Fewer, the chat gets a short version and Claude reads far less at every reply. The full text stays on your computer, word for word, and Claude gets any part back when it needs it." width="880">
   </picture>
 </p>
 
@@ -107,20 +103,6 @@ Claude Code sends the whole chat again with every reply: every file it opened, e
 - **Read-ahead.** The files your message names are read before Claude asks, so it often answers in one step.
 - **Fresh chats.** With Fewer's plugin, once a chat re-reads 80K tokens a reply, your next message goes to a fresh chat that picks up where you left off.
 - **Lighter helpers.** A helper that runs long hands its job to a fresh one, so it does not drag its whole history along.
-
-<details>
-<summary>The cartoon: the goldfish and the elephant</summary>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/cartoon/hero-dark.svg">
-    <img src="assets/cartoon/hero-light.svg" alt="Claude Code, drawn as a small terminal whose head is a glass dome shaped like a brain with a goldfish swimming in it, is buried in chat papers under a name tag that says Claude Code, while the elephant, Fewer, holds out the one exact page it needs." width="880">
-  </picture>
-</p>
-
-<p align="center">The goldfish: a chat that reads everything again at every reply. The elephant: Fewer, which keeps it all and hands back the exact page.</p>
-
-</details>
 
 ## Use
 

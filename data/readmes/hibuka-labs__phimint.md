@@ -8,7 +8,7 @@
 
 **A terminal AI coding agent written in Rust — one binary to download, and 1 core with 1 GB of RAM runs a full coding task.**
 
-No Node.js. Python is needed by one optional feature — CodeAct — and phimint runs fine without it.
+No Node.js. Python is optional — it gives the code road its full engine; without it the road falls back to an embedded JavaScript sandbox, and phimint runs fine either way.
 
 Built on [phi-agent](https://docs.phiagent.dev/) — the agent runtime ships as its own framework; phimint keeps only the terminal layer.
 
@@ -105,11 +105,15 @@ stated reason — a terminal teammate you can hand the keys to.*
 - **Parallel sub-agents** — several investigations at once: read-only by default,
   write access granted per launch; each pushes its report back and the task panel
   tracks them live.
-- **CodeAct — optional, needs Python** — bulk renames and data wrangling ride one
-  script instead of a long chain of single-purpose calls, in a session where last
-  call's variables are still around and intermediate data stays local. The
-  round-trips you don't make are the tokens you don't spend. phimint runs fine
-  without Python; this engine is the one feature that asks for it.
+- **CodeAct — optional, Python preferred** — bulk renames and data wrangling ride
+  one script instead of a long chain of single-purpose calls, in a session where
+  last call's variables are still around and intermediate data stays local. The
+  round-trips you don't make are the tokens you don't spend. Python 3 is the
+  preferred engine. With no Python on the machine, the tool road falls back to
+  an embedded QuickJS sandbox: same resident-session idea, narrower surface — no
+  filesystem, no network, no third-party libraries, so file work and network
+  fetches go through `sh.run`. (The CodeAct action road itself still needs
+  Python; without it that road resolves to the tool road.)
 
 ### Nothing goes off-script
 
@@ -173,9 +177,17 @@ scoop bucket add hibuka-labs https://github.com/hibuka-labs/scoop-bucket
 scoop install phimint                    # Scoop
 ```
 
+Also on Windows, [winget](https://learn.microsoft.com/windows/package-manager/winget/)
+(the Windows Package Manager, built into Windows 11 and recent Windows 10):
+
+```powershell
+winget install hibuka-labs.phimint       # winget
+```
+
 Upgrade: `phimint update` for one-liner installs, or `brew upgrade phimint` /
 `npm install -g phimint@latest` / `cargo install phimint --force` /
-`scoop update phimint` — matching how you installed.
+`scoop update phimint` / `winget upgrade hibuka-labs.phimint` — matching how
+you installed.
 
 `phimint update` verifies the artifact's SHA-256 *and* its minisign signature
 against the release key embedded in the binary — a checksum that arrives in

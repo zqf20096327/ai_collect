@@ -644,6 +644,7 @@ To speed up Long-context LLMs' inference, approximate and dynamic sparse calcula
 - [PySceneDetect](https://github.com/Breakthrough/PySceneDetect): Python and OpenCV-based scene cut/transition detection program & library.
 - [DOVER](https://github.com/VQAssessment/DOVER): Video Quality Assessment on User Generated Contents from Aesthetic and Technical Perspectives.
 - [ArtiMuse](https://github.com/thunderbolt215/ArtiMuse): Fine-Grained Image Aesthetics Assessment with Joint Scoring and Expert-Level Understanding.
+- [HyperFrames](https://github.com/heygen-com/hyperframes): Open-source (Apache 2.0) framework that renders HTML, CSS and JS animation to MP4 video, with a CLI and skills so coding agents such as Claude Code and Codex can create and edit videos.
 
 <div align="right">
     <b><a href="#Contents">↥ back to top</a></b>
@@ -1452,5 +1453,4 @@ MCP工具聚合：
 ## 技巧 Tips
 
 1. [What We Learned from a Year of Building with LLMs (Part I)](https://www.oreilly.com/radar/what-we-learned-from-a-year-of-building-with-llms-part-i/)
-2. [What We Learned from a Year of Building with LLMs (Part II)](https://www.oreilly.com/radar/what-we-learned-from-a-year-of-building-with-llms-part-ii/)
-3. [What We Learned from a Year of Building with LLMs (Part III): Strategy](https://www.oreilly.com/radar/what-we-learned-from-a-year-of-building-with-llms-part-iii-strategy
+2. [What We Learned from a Year of Building with LLMs (Part II)](https://www.oreil

@@ -3,10 +3,11 @@
 English | [Tiếng Việt](https://github.com/lehuuchinh/labelint-rust/blob/main/docs/i18n/README.vi.md) | [add your language](https://github.com/lehuuchinh/labelint-rust/issues/138)
 
 **A fast linter for computer-vision datasets.** labelint checks YOLO, COCO and
-Pascal VOC detection datasets, and image classification datasets in class
-folders, for the problems that silently hurt training: labels your trainer
-throws away, boxes outside the image, duplicate and conflicting boxes, missing
-files, and the same picture in both the training and the validation split.
+Pascal VOC detection datasets, the exports of CVAT and Label Studio, and image
+classification datasets in class folders, for the problems that silently hurt
+training: labels your trainer throws away, boxes outside the image, duplicate
+and conflicting boxes, missing files, and the same picture in both the training
+and the validation split.
 
 [![CI](https://github.com/lehuuchinh/labelint-rust/actions/workflows/ci.yml/badge.svg)](https://github.com/lehuuchinh/labelint-rust/actions/workflows/ci.yml)
 ![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)
@@ -85,6 +86,10 @@ make your metrics look better than they are:
 - **Duplicate and conflicting boxes** usually come from merged annotation
   exports or double-clicks in the labeling tool (`duplicate-box`,
   `conflicting-labels`).
+- **Objects with the wrong class**: a rhino labelled as a zebra teaches the
+  model that rhinos are zebras. With `--embed`, labelint compares the objects
+  with each other and reports those that look like another class
+  (`suspect-class`). You do not have to train a model first.
 - **COCO files that do not match the images**: wrong `width`/`height` (often
   EXIF rotation), annotations pointing at deleted images, duplicate ids
   (`size-mismatch`, `invalid-reference`, `missing-image`).
@@ -131,6 +136,32 @@ Expand-Archive labelint.zip -DestinationPath .
 Put the `labelint` binary somewhere on your `PATH`. All archives are on the
 [releases page](https://github.com/lehuuchinh/labelint-rust/releases).
 
+Or use the container image from the GitHub Container Registry, for
+`linux/amd64` and `linux/arm64`, tagged with the release version and `latest`:
+
+```sh
+docker run --rm -v "$PWD:/data" ghcr.io/lehuuchinh/labelint:latest lint /data/datasets/pets
+```
+
+The image runs as the non-root user `10001:10001`. Files in a bind mount keep
+their owner on the host, so `fix --write` needs `--user` with your own ids:
+
+```sh
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/data" \
+  ghcr.io/lehuuchinh/labelint:latest fix --write /data/datasets/pets
+```
+
+In GitLab CI, clear the image's entry point so the job script runs:
+
+```yaml
+labelint:
+  image:
+    name: ghcr.io/lehuuchinh/labelint:0.13.1
+    entrypoint: [""]
+  script:
+    - labelint lint datasets/pets --deep
+```
+
 Or install from [crates.io](https://crates.io/crates/labelint) with
 [Rust](https://rustup.rs) 1.88 or newer:
 
@@ -152,6 +183,7 @@ labelint lint site-cam --deep
 ```sh
 labelint lint path/to/dataset            # directory, data.yaml or COCO .json
 labelint lint data.yaml --deep           # also decode images: corrupt files, duplicates, leakage
+labelint lint project-3.json --images photos/   # a Label Studio or CVAT export
 labelint lint coco/ --output json        # machine-readable
 labelint lint data.yaml --deep -o html --output-file report.html   # review in a browser
 labelint lint data.yaml -o markdown --output-file comment.md   # a pull-request comment
@@ -173,12 +205,12 @@ errors (or warnings, with `-D`/`--deny-warnings`), and **2** when the dataset
 cannot be read. The JSON report has a stable, versioned format, described in
 [docs/json-report.md](https://github.com/lehuuchinh/labelint-rust/blob/main/docs/json-report.md).
 
-`convert` writes YOLO or COCO from any of the three formats. Boxes,
+`convert` writes YOLO or COCO from any detection format. Boxes,
 segmentation polygons and keypoints carry over, clipped to the image. A YOLO
 dataset holds one kind of line, so the output is a pose dataset when any object
-has keypoints and a segmentation dataset when any object has a polygon. In a
-segmentation dataset, boxes become rectangles and a polygon in several parts is
-joined into one. From COCO keypoint names with `left` and `right` in them,
+has keypoints, a segmentation dataset when any object has a polygon, and an OBB
+dataset when boxes are turned. In a segmentation dataset, boxes become
+rectangles and a polygon in several parts is joined into one. From COCO keypoint names with `left` and `right` in them,
 `convert` also writes the `flip_idx` Ultralytics needs to flip pose images.
 The summary says what was changed.
 
@@ -255,15 +287,22 @@ reports number them.
 ### Review in a browser
 
 `labelint lint data.yaml --deep -o html --output-file report.html` writes a
-single HTML file.
+single HTML file. Open it in any browser, or keep it as a CI artifact. Each
+issue shows its image with the boxes drawn and the problem box marked. A leaked
+or duplicate image appears next to the image it matches.
+
+Click a picture to enlarge it, or reach it with Tab and press Enter, and go on
+with the arrow keys. Filter by rule, split or file name, and copy the file names
+of all issues that match. The thumbnails are embedded in the file: by default
+for the first 20 issues of each rule, or for every issue with
+`--max-per-rule 0`.
 
 `--output-file` writes any report as UTF-8. Prefer it to `>` in Windows
-PowerShell 5, which writes UTF-16. Open it in any browser, or keep it as a CI artifact. Each issue shows its
-image with the boxes drawn and the problem box marked. A leaked or duplicate
-image appears next to the image it matches. Click a picture to enlarge it, and
-filter by rule, split or file name. The thumbnails are embedded in the file:
-by default for the first 20 issues of each rule, or for every issue with
-`--max-per-rule 0`.
+PowerShell 5, which writes UTF-16.
+
+If you use [FiftyOne](https://github.com/voxel51/fiftyone),
+[examples/fiftyone_tags.py](https://github.com/lehuuchinh/labelint-rust/blob/main/examples/fiftyone_tags.py)
+opens the dataset there with the rule of each issue as a tag on its image.
 
 <img src="https://raw.githubusercontent.com/lehuuchinh/labelint-rust/main/docs/report.png" width="880" alt="labelint HTML report: a box with an undefined class, a box wider than the image, and a val image shown next to the identical training image">
 
@@ -305,15 +344,62 @@ each class and reports images that are probably in the wrong folder
 (`wrong-class`): see [Find images in the wrong
 folder](https://github.com/lehuuchinh/labelint-rust/blob/main/docs/classification.md#find-images-in-the-wrong-folder).
 
+### Find wrong labels without a trained model
+
+`lint --embed` compares the labelled objects with each other. DINOv2, a vision
+model that was trained without labels, turns each one into a vector, and
+objects of one kind get similar vectors. An object that looks like those of
+another class is a `suspect-class`:
+
+```console
+$ hf download facebook/dinov2-small model.safetensors   # once, 88 MB
+$ labelint lint african-wildlife/data.yaml --embed
+warning[suspect-class]: labelled `zebra`, but looks like `rhino`: 20 of the 20 most similar objects in other images have that label
+  --> african-wildlife/labels/train/3 (373).txt:1
+```
+
+In african-wildlife (2,685 boxes, 4 classes) labelint reports seven boxes, and
+all seven are wrong: four rhinos labelled as zebras and three zebras labelled as
+buffalo. In HomeObjects-3K (22,292 boxes, 12 classes of furniture) it reports
+199. (Both are datasets of Ultralytics, in the versions from before their
+rebuild of 8 December 2026.) I looked at the first 24 of the 199 and at 48 drawn
+at random:
+
+| | Wrong label | Unclear (is an armchair a chair or a sofa?) | False alarm |
+| --- | --- | --- | --- |
+| The first 24 | 19 | 4 | 1 |
+| 48 at random | 16 | 21 | 11 |
+
+So start at the top, and use `-o html --output-file review.html` to see the
+pictures. The two datasets took 46 seconds and 7 minutes on the CPU of a laptop
+(Ryzen 7 6800H).
+
+- An object is reported when two tests agree. Among the 20 most similar objects
+  in other images, the other label leads its own by at least 14; and a linear
+  classifier made from other images finds the other class more likely by at
+  least 0.7. It is left alone when a labelled object of that class covers part
+  of it, as chairs do with a table.
+- Classes with fewer than 10 objects, and objects with a side shorter than 24
+  pixels, are not checked. If most of a class has the same wrong label, that
+  label looks right.
+- Everything runs on your computer. labelint does not download the model: it
+  uses the copy in the Hugging Face cache, or the file you name with
+  `--embed-model`.
+- Class folders work too, with one vector per image. Of 600 images I moved to
+  a wrong folder of CIFAR-10, it finds 545
+  ([details](https://github.com/lehuuchinh/labelint-rust/blob/main/docs/classification.md#without-a-trained-model)).
+
 ### Formats
 
 The format is detected from the path. You can force it with `--format`.
 
 | Format | What labelint reads |
 | --- | --- |
-| **YOLO** (Ultralytics, Darknet, Roboflow export) | `data.yaml` with `train`/`val`/`test` as directories, `.txt` image lists or lists of either. Label paths follow the Ultralytics rule (`.../images/...` becomes `.../labels/...`). Works without `data.yaml` too: `images/` + `labels/`, optional `classes.txt`. Boxes, segmentation polygons and pose keypoints (`kpt_shape`) are supported. |
+| **YOLO** (Ultralytics, Darknet, Roboflow export) | `data.yaml` with `train`/`val`/`test` as directories, `.txt` image lists or lists of either. Label paths follow the Ultralytics rule (`.../images/...` becomes `.../labels/...`). Works without `data.yaml` too: `images/` + `labels/`, optional `classes.txt`. Boxes, segmentation polygons, pose keypoints (`kpt_shape`) and oriented boxes (OBB, four corners) are supported. |
 | **COCO** | `instances_*.json` files, or a directory with `annotations/*.json`, or Roboflow's `<split>/_annotations.coco.json`. The image directory is found automatically or given with `--images`. |
 | **Pascal VOC** | `Annotations/*.xml` + `JPEGImages/`, splits from `ImageSets/Main/{train,val,test}.txt`, classes from the XML files or from `--classes`. |
+| **CVAT** | `annotations.xml` of "CVAT for images 1.1" or "CVAT for video 1.1", or the unzipped export. Boxes, polygons, ellipses and masks are checked, and a turned box as an oriented box. Subsets are the splits. `not-checked` counts what is left out: lines, points, skeletons, cuboids and image tags. |
+| **Label Studio** | The JSON or JSON-MIN export of an image project. It has only the addresses of the images, so give their directory with `--images`; the eight digits that Label Studio puts before the name of an upload may be missing. Boxes (also turned), polygons and ellipses are checked, and `not-checked` counts brush masks, keypoints and the rest. Of several annotations of a task, the oldest is checked, the one that Label Studio's YOLO export keeps. Classes are the labels in use, sorted by name, or the ones from `--classes`. |
 | **[Class folders](docs/classification.md)** (classification: torchvision `ImageFolder`, Ultralytics classify) | `<split>/<class>/<image>` with splits `train`, `val`, `valid`, `validation` and `test`, or `<class>/<image>` without splits. Each class folder is read with its subfolders, and class ids follow the sorted folder names. An image outside a class folder is reported as `missing-label`. `stats` counts the images of each class in each split, and `split --out NEW_DIR` copies the images into new splits. `convert` and `fix` work on detection datasets only. |
 
 ### Rules
@@ -322,17 +408,18 @@ The format is detected from the path. You can force it with `--format`.
 | --- | --- | --- |
 | `parse-error` | error | A label line or annotation record could not be parsed. |
 | `mixed-label-rows` | error | YOLO label file mixes box and polygon rows; Ultralytics skips the image. |
+| `mixed-label-files` | error | YOLO split has label files with boxes and others with polygons; Ultralytics refuses to train a segment or OBB model. A warning for the files with polygons when most files have boxes, since a detection model can still train. |
 | `class-count-mismatch` | error | `nc` in `data.yaml` does not match the number of `names`; Ultralytics refuses the file. |
 | `class-id-gap` | error | Class ids in `data.yaml` `names` do not run from 0 to n-1; Ultralytics refuses the file. |
 | `class-out-of-range` | error | Class id is negative or not defined in the class list. |
 | `not-normalized` | error | YOLO coordinate outside `[-0.01, 1.01]`; Ultralytics skips the whole image. |
 | `degenerate-box` | error | Box has zero or negative width or height. |
 | `missing-image` | error | Annotation refers to an image file that does not exist. |
-| `images-not-found` | error | A split or COCO file points to images that cannot be found. |
+| `images-not-found` | error | A split or annotation file points to images that cannot be found. |
 | `corrupt-image` | error | Image file cannot be read or decoded. |
 | `image-too-small` | error | Image is smaller than 10 pixels; Ultralytics skips it. |
 | `size-mismatch` | error | Image size in the annotation differs from the real image. |
-| `invalid-reference` | error | COCO file has duplicate ids or dangling references. |
+| `invalid-reference` | error | COCO file has duplicate ids, dangling references, or a category id that is another class in another file. |
 | `split-leakage` | error | The same image (or, with `--deep`, a near-identical one) is in two splits. |
 | `empty-class-folder` | error | Class folder has no images; torchvision's ImageFolder refuses to load the split. |
 | `box-out-of-bounds` | warning | Box extends beyond the image border. |
@@ -354,6 +441,8 @@ The format is detected from the path. You can force it with `--format`.
 | `misplaced-box` | warning | A model's box for the same class only partly overlaps the label (`--predictions`). |
 | `empty-label` | note | Label file is empty (background image). |
 | `no-class-names` | note | Class names not found, so class ids cannot be validated. |
+| `not-checked` | note | CVAT or Label Studio annotations that labelint does not check, such as lines and keypoints. |
+| `suspect-class` | warning | An object or image looks like those of another class (`--embed`). |
 | `unusable-prediction` | note | Predictions that cannot be read or match no image (`--predictions`). |
 
 Skip rules with `--allow missing-label,empty-label`. Thresholds can be changed
@@ -415,7 +504,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: lehuuchinh/labelint-rust@v0.11.0
+      - uses: lehuuchinh/labelint-rust@v0.13.1
         with:
           path: datasets/my-data/data.yaml
           args: --deep
@@ -425,12 +514,14 @@ jobs:
 | --- | --- | --- |
 | `path` | `.` | Dataset directory, `data.yaml` or COCO `.json`, relative to the repository root. |
 | `args` | | More flags for `labelint lint`, separated by spaces: `--deep -D --allow missing-label`. |
-| `version` | `latest` | The labelint release to run, such as `0.11.0`. Set it to keep the binary fixed when a new release comes out. |
+| `version` | `latest` | The labelint release to run, such as `0.13.1`. Set it to keep the binary fixed when a new release comes out. |
+| `summary` | `counts` | What to write to the job summary: `counts` is one line with the number of errors, warnings and notes; `full` is the whole Markdown report, with a table per rule. `full` runs labelint a second time, so with `--deep` it takes about twice as long. A report above 1 MiB, or a labelint before 0.11.0, gets the counts. |
 
 The action works on Linux (x86_64 and ARM64), macOS (Apple silicon) and
 Windows (x86_64) runners. GitHub shows at most 10 errors and 10 warnings of a
 step as annotations; the log lists all of them, and the job summary has the
-counts. labelint stays on the `PATH` for later steps, so a failed run can keep
+counts (or the whole report with `summary: full`). labelint stays on the
+`PATH` for later steps, so a failed run can keep
 the [HTML report](#review-in-a-browser):
 
 ```yaml
@@ -475,7 +566,7 @@ To lint the dataset before each commit that changes it, add a hook for
 # .pre-commit-config.yaml
 repos:
   - repo: https://github.com/lehuuchinh/labelint-rust
-    rev: v0.11.0
+    rev: v0.13.1
     hooks:
       - id: labelint
         args: [datasets/my-data/data.yaml]
@@ -552,7 +643,7 @@ On carparts-seg, whose val and test images are cropped, turned and recoloured
 copies of training photos, it reports all of them with the help of Roboflow's
 file names (59% in 0.10.0), and 14% from the pixels alone. `labelint split`
 keeps all of them together. Finding such copies from the pixels is the job of
-the planned image-embedding checks.
+a planned check on image vectors.
 
 ## Performance
 
@@ -591,14 +682,14 @@ fn main() -> Result<(), labelint::Error> {
   today; [#132](https://github.com/lehuuchinh/labelint-rust/issues/132)).
 - More classification datasets: CSV files and Hugging Face parquet, next to
   the class folders read today.
-- Image-embedding checks: find labels whose crop looks like another class, and
-  near-duplicates that differ in more than pixels.
+- More from the vectors of `lint --embed`: near-duplicates that differ in more
+  than pixels, such as crops and frames a second apart.
 - An optional second opinion from a vision-language model, local or through an
   API, on the labels the other checks doubt.
 - Video and tracking datasets: track ids that jump, labels that flicker between
   frames, and splits by video.
 - Polygon and mask checks (self-intersection, tiny areas) and keypoint checks.
-- More formats: CVAT, LabelMe, Label Studio.
+- More formats: LabelMe.
 
 Ideas and bug reports are welcome, especially false positives. If a rule fires
 on something that is fine, please open an issue with a small example.
@@ -655,8 +746,9 @@ any new rule.
 - [@duc1409-aiv](https://github.com/duc1409-aiv): `--output markdown`, a report
   to post on a pull request (#124).
 - [@flaviomartil](https://github.com/flaviomartil): the audit of tiger-pose
-  (#125), and the HTML report with the keyboard (#146) and with a button that
-  copies the file list (#145).
+  (#125), the HTML report with the keyboard (#146) and with a button that copies
+  the file list (#145), the container image (#147), the full report in the job
+  summary (#144) and the FiftyOne example (#149).
 - [@jay23606](https://github.com/jay23606): `show --other` draws a duplicate or
   leaked pair side by side (#142).
 

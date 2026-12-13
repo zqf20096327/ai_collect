@@ -1354,6 +1354,32 @@ assumes:
   position with no type, no fairness, or several and no `:via`. The rank
   ranges over every value of a position's type, not only reachable ones.
 
+An action property, TLA+'s `[][A]_v` (quint's `always(A.orKeep(v))`),
+relates each step's state before to its state after:
+
+```clojure
+;; quint's ewd840 NeverChangeColor, [](color' = color)_vars
+(temporal never-change-color
+  (always-action (fn [s t] (= (:color t) (:color s))) :keep [:active :color :tpos :tcolor]))
+```
+
+- Every step meets A, or leaves the view as it was (a stutter). The view
+  is the value's entries under `:keep`'s keys, or `(fn [s] ..)` of the
+  value; without `:keep` it is the whole state, the position and the
+  value. A is `(fn [s s'] ..)` or a fn's name; an outcome in `:out` is
+  read by the value the run ended with.
+- `g#temporal:name` searches for a step that breaks it, fairness aside;
+  the law's run ends with that step, its two states in `:meta :breaks`.
+- It is proved by induction: `g#temporal:name:keep:t` (the step keeps
+  the type) and `:act:t` (from the type, and the invariants `:invariant`
+  names, the step meets `[A]_v`) per transition, and the kernel's check of
+  the composition (`writ.lean.action`). A spec with `model-check` proves
+  it by the reachable set instead, `g#model:temporal:name:t`.
+- `(=> (eventually (always-action A ..)) (eventually p))`, or with
+  `(infinitely-often p)`, is a liveness property with `◇□[A]_v` as its
+  premise: a fair lasso whose loop takes only steps that meet `[A]_v`
+  breaks it. It is searched, not proved.
+
 ### Running the graph: writ.run
 
 `writ.run` is an executor for code that would rather not write routing.
@@ -2177,36 +2203,4 @@ the map form states reach instead:
 ```
 
 `:through` names fns `handle` must reach, directly or through any chain
-of the namespace's own fns; `:not` names fns it must never reach. A
-reach that breaks the rule is reported with its path:
-
-```
-the call graph of `handle` is not the one the spec gives
-  `handle` reaches `clojure.string/upper-case`, which the spec says it never does: handle -> normalize -> clojure.string/upper-case
-```
-
-The call graph is read from `f`'s source:
-
-- A simple name is one of the target's own fns. A qualified name is a fn
-  of another namespace, resolved through the spec's aliases, so
-  `str/trim` is `clojure.string/trim`.
-- A fn counts when it is called or referred to as a value, as in
-  `(map normalize xs)`.
-- `clojure.core`, host members and `f` calling itself are left out.
-  Recursion is the termination rule's business.
-- A local binding that shadows a fn is not a call to it. The body is
-  lowered and its locals renamed apart before the graph is read.
-
-A `calls` failure is reported beside the laws, and it fails the check:
-
-```
-the call graph of `handle` is not the one the spec gives
-  `handle` does not call `respond`, which the spec says it calls
-  `handle` calls `valid?`, which the spec does not list
-  the spec says `handle` calls exactly normalize, respond. Call through the layers the spec names instead of around them.
-```
-
-A passing report lists each fn's call set.
-
-`calls` also guards the line between pure code and effects. The static
-check lets calls into other namespaces through unchecked, so
+of the namespace's own fns; `:not` names fn

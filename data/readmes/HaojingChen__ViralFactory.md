@@ -1,179 +1,153 @@
 <div align="center">
 
-**English** · [简体中文](docs/readme/README_zh.md)
+<a href="https://haojingchen.github.io/ViralFactory/"><img src="docs/assets/banner.jpg" alt="ViralFactory: pick a skill, get a video" width="100%"></a>
 
-<img src="docs/assets/logo.svg" alt="ViralFactory logo" width="96">
+**English** | [简体中文](docs/readme/README_zh.md)
 
-# ViralFactory
-
-### A viral video factory, run by agents.
-
-**Hand your coding agent a video and a character. It recasts every shot, while the motion, camera and scene stay exactly as filmed.**
-
-[![MIT license](https://img.shields.io/badge/license-MIT-ff3d8b?style=flat-square)](LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/HaojingChen/ViralFactory?style=flat-square&logo=github&color=ff7a45)](https://github.com/HaojingChen/ViralFactory/stargazers)
-[![Agent](https://img.shields.io/badge/agent-Codex%20%C2%B7%20Claude%20Code-6c5cff?style=flat-square)](#-works-with-your-agent)
-[![Model](https://img.shields.io/badge/model-Wan%203.0-0ea5e9?style=flat-square)](#-bring-your-provider)
-
-<a href="https://haojingchen.github.io/ViralFactory/"><img alt="Watch the demos" src="https://img.shields.io/badge/%E2%96%B6%20Watch%20the%20demos-ff3d8b?style=for-the-badge" height="40"></a>
-<a href="https://github.com/HaojingChen/ViralFactory/subscription"><img alt="Watch for release" src="https://img.shields.io/badge/Watch%20for%20release-24292f?style=for-the-badge&logo=github&logoColor=white" height="40"></a>
-
-[Showcase](#-showcase) · [How it works](#-how-it-works) · [Why agents](#-why-an-agent) · [Roadmap](#-roadmap) · [FAQ](#-faq)
-
-<br>
-
-<a href="https://haojingchen.github.io/ViralFactory/#showcase"><img src="docs/assets/readme/duel.gif" alt="Original clip on the left, the agent's recast on the right" width="440"></a>
-
-<sub>Left: original · Right: recast by the agent · <a href="https://haojingchen.github.io/ViralFactory/">Drag-to-compare player with sound →</a></sub>
+[![MIT license](https://img.shields.io/badge/license-MIT-b9722f?style=flat-square)](LICENSE)
+[![Runs on](https://img.shields.io/badge/runs%20on-Linux%20%7C%20macOS%20%7C%20Windows-3b332b?style=flat-square)](#quick-start)
+[![Agents](https://img.shields.io/badge/agents-Codex%20%7C%20Claude%20Code-3b332b?style=flat-square)](#quick-start)
+[![Project page](https://img.shields.io/badge/project%20page-watch%20the%20films-c8963a?style=flat-square)](https://haojingchen.github.io/ViralFactory/)
 
 </div>
 
----
+ViralFactory gives your coding agent a set of **video skills**. Pick one, hand it a topic, a script, your own voice or a folder of photos and clips, and the agent writes, finds pictures, narrates and draws every shot on your own computer. You get an MP4 in portrait or landscape, and a project you can keep editing. Like a video you saw somewhere? Turn its form into a skill of your own and share it.
 
-The first workflow in ViralFactory is character recasting, a procedure a coding agent follows from start to finish: cut the video into shots, draw character sheets, paint reference frames, generate each shot with a video model, review its own results and redo what fails. You approve a plan and a budget once; the agent does the rest and hands back a finished clip on the original timeline, with the original sound.
+<a href="https://haojingchen.github.io/ViralFactory/"><img src="docs/assets/readme/reel.webp" alt="A cut from the example films: charts, maps, rankings and history stories in portrait and landscape" width="100%"></a>
+<p align="center"><sub>A cut from the example films, all made by the built-in skills and narrated in Chinese. <a href="https://haojingchen.github.io/ViralFactory/">Watch them with sound on the project page.</a></sub></p>
 
-> [!NOTE]
-> **The agent skill is here:** [`skills/viralfactory`](skills/viralfactory) (Codex, Claude Code, or any agent that reads Agent Skills folders). It is an early version: see its README for which models have run real jobs and which are written from vendor docs only.
->
-> ```text
-> Install the viralfactory skill from:
-> https://github.com/HaojingChen/ViralFactory/tree/main/skills/viralfactory
-> ```
+## Skills
 
-## 🎬 Showcase
-
-Every result below came from the same written procedure. GIFs are trimmed and compressed; the **[project page](https://haojingchen.github.io/ViralFactory/)** has full-length, full-quality clips with a drag-to-compare slider and sound.
+A skill is one kind of video: its look, voice, pace and structure, with example films, in a folder of its own. ViralFactory comes with nine. The eight explainers need nothing but an ordinary computer. Click a skill's name or picture to open its page and example films.
 
 <table>
 <tr>
-<th width="50%">Fated Duel</th>
-<th width="50%">Stage &amp; Interview</th>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/quick-science/DESCRIPTION.md"><img src="docs/assets/readme/skills/quick-science.webp" alt="Quick Science examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/quick-science/DESCRIPTION.md">Quick Science</a></b><br>One curious question, answered in under a minute.<br><sub>Portrait or landscape</sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/ranking/DESCRIPTION.md"><img src="docs/assets/readme/skills/ranking.webp" alt="Rankings examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/ranking/DESCRIPTION.md">Rankings</a></b><br>Top lists and tier boards, revealed one entry at a time.<br><sub>Portrait or landscape</sub></td>
 </tr>
 <tr>
-<td align="center"><a href="https://haojingchen.github.io/ViralFactory/#showcase"><img src="docs/assets/readme/duel.gif" alt="Club clip: balcony spectator and dancer recast as two characters"></a></td>
-<td align="center"><a href="https://haojingchen.github.io/ViralFactory/#showcase"><img src="docs/assets/readme/cxk.gif" alt="Trainee dance video recast"></a></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/one-minute/DESCRIPTION.md"><img src="docs/assets/readme/skills/one-minute.webp" alt="One-Minute Brief examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/one-minute/DESCRIPTION.md">One-Minute Brief</a></b><br>The background of one story, at a news pace.<br><sub>Portrait or landscape</sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/tech-decoded/DESCRIPTION.md"><img src="docs/assets/readme/skills/tech-decoded.webp" alt="Tech Decoded examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/tech-decoded/DESCRIPTION.md">Tech Decoded</a></b><br>One technology, taken apart and explained.<br><sub>Portrait or landscape</sub></td>
 </tr>
 <tr>
-<td><sub>15 s · 9:16 · 3 shots · 2 characters. Close-up, wide shot and spotlight keep their own depth, blur and light.</sub></td>
-<td><sub>59 s · 16:9 · 9 shots. Interview, dance with a coat taken off mid-move, basketball; costume and props tracked across shots.</sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/history-story/DESCRIPTION.md"><img src="docs/assets/readme/skills/history-story.webp" alt="History Stories examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/history-story/DESCRIPTION.md">History Stories</a></b><br>A cinematic narration of a place, a voyage or an era.<br><sub>Portrait or landscape</sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/fallacy-debunk/DESCRIPTION.md"><img src="docs/assets/readme/skills/fallacy-debunk.webp" alt="Fallacy Debunk examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/fallacy-debunk/DESCRIPTION.md">Fallacy Debunk</a></b><br>A belief that feels right, taken apart with numbers.<br><sub>Landscape</sub></td>
 </tr>
 <tr>
-<th width="50%">Live Concert</th>
-<th width="50%">No Ordinary Love</th>
-</tr>
-<tr>
-<td align="center"><a href="https://haojingchen.github.io/ViralFactory/#showcase"><img src="docs/assets/readme/mj.gif" alt="Concert footage recast"></a></td>
-<td align="center"><a href="https://haojingchen.github.io/ViralFactory/#showcase"><img src="docs/assets/readme/nol.gif" alt="Animated short: two characters recast"></a></td>
-</tr>
-<tr>
-<td><sub>50 s · 4:3 · 27 shots. Pyrotechnics, rain lights, crowd cutaways; only the performer is recast.</sub></td>
-<td><sub>15 s · 16:9 · 4 shots · 2 characters. A hand-drawn animated opening; each scene keeps its painted backgrounds and layout.</sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/history-film/DESCRIPTION.md"><img src="docs/assets/readme/skills/history-film.webp" alt="History Film examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/history-film/DESCRIPTION.md">History Film</a></b><br>Little-known facts about a historical figure, over classical paintings in a carved-wood film frame.<br><sub>Portrait</sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/study-notes/DESCRIPTION.md"><img src="docs/assets/readme/skills/study-notes.webp" alt="Study Notes examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/study-notes/DESCRIPTION.md">Study Notes</a></b><br>A method, explained like a page from a notebook.<br><sub>Portrait or 3:4</sub></td>
 </tr>
 </table>
 
-## 🧩 How it works
+[**Recast**](skills/viralfactory/skills/recast/DESCRIPTION.md), the ninth, keeps a clip's shots, timing, camera and sound and puts your own characters in it. It needs a video model, on your own GPU or hosted, and shows you the plan and the price before anything is spent. Use it only on footage you own or may use. [How a recast is made](skills/viralfactory/types/recast/README.md).
 
-One shot from *Fated Duel*, with the files the agent actually produced:
+**Your own.** Any skill you make sits in the list beside these. See [Make your own skill](#make-your-own-skill).
+
+## Start from what you have
+
+| You give it | What happens |
+| --- | --- |
+| **A topic** | "Why does an octopus have three hearts?" The agent looks it up and writes the script. |
+| **A script** | Your own words. Each line becomes a shot, as written. |
+| **Your voice** | A recording of you reading the narration. It is transcribed into shots and stays as the soundtrack. |
+| **Photos and clips** | A folder of your own pictures and videos. They go into the shots first; the agent searches only for what is missing, and adds no credit line for your own. |
 
 <table>
 <tr>
-<th>1 · Source shot</th>
-<th colspan="2">2 · Character sheets</th>
-<th colspan="3">3 · Reference frames</th>
-<th>4 · Depth</th>
-<th>5 · Result</th>
-</tr>
-<tr>
-<td><img src="docs/assets/pipeline/source.jpg" width="90"></td>
-<td><img src="docs/assets/pipeline/blue-head.jpg" width="170"></td>
-<td><img src="docs/assets/pipeline/blue-turnaround.jpg" width="170"></td>
-<td><img src="docs/assets/pipeline/guide-1.jpg" width="80"></td>
-<td><img src="docs/assets/pipeline/guide-2.jpg" width="80"></td>
-<td><img src="docs/assets/pipeline/guide-3.jpg" width="80"></td>
-<td><img src="docs/assets/pipeline/depth.jpg" width="90"></td>
-<td><img src="docs/assets/pipeline/result.jpg" width="90"></td>
+<td width="50%" valign="top"><img src="docs/media/apollo-in.jpg" alt="The photos and clips that went in" width="100%"><br><sub>In: a folder of ten NASA photos and two NASA clips from Apollo 11.</sub></td>
+<td width="50%" valign="top"><img src="docs/assets/readme/apollo11.webp" alt="The History Stories film that came out" width="100%"><br><sub>Out: a landscape History Stories film built around them.</sub></td>
 </tr>
 </table>
 
-```mermaid
-flowchart LR
-    V[🎞️ Video] --> S[✂️ Cut into shots]
-    C[🧑‍🎨 Character picture] --> K[Head sheet + four-view turnaround]
-    S --> R[🖼️ 3 reference frames per shot]
-    K --> R
-    R --> Q1{Self-review}
-    Q1 -- fail --> R
-    Q1 -- pass --> OK([👤 One confirmation: plan + cost])
-    OK --> G[🎬 Generate each shot]
-    S --> D[Depth video] --> G
-    G --> Q2{Self-review}
-    Q2 -- fail --> X[Re-cut the segment & redo] --> G
-    Q2 -- pass --> A[🎧 Assemble on the original timeline + sound]
+## What you get
+
+**A video, in the shape you need.** An MP4 ready to post, plus the project behind it. Need the other shape? One command makes the same film again with the same script and voice:
+
+```bash
+python3 scripts/vf.py reframe octopus octopus-wide --ratio 16:9
 ```
 
-Each input gets exactly **one job** in the generation prompt:
+**A skill other people can use.** The recipe for a kind of video, in a folder of text, data, pictures and films, with no code. Pack it into one .zip and send it; whoever imports it makes the same kind of video about their own topic.
 
-| Input | Used for | Never used for |
-| --- | --- | --- |
-| Original clip | motion, blocking, camera, framing, background | the character's look |
-| Depth video | who is in front of whom | silhouette, body shape |
-| Head sheet + turnaround | face, hair, outfit, body, art style | — |
-| Reference frames | composition and pose at their timestamps | overriding the sheets |
+```bash
+python3 scripts/vf.py skill pack my-style -o my-style.zip    # give it away
+python3 scripts/vf.py skill install my-style.zip              # on the other side
+```
 
-## 🤖 Why an agent
+**An editor in your browser.** Every video opens with the script on the left, the video in the middle, the agent on the right and the shots along the bottom. Edit a line and its shot follows; swap a picture, trim, reorder; or ask the agent, "use another picture in shot 3". Only what changed is made again.
 
-🧾 **One confirmation.** Before spending anything, the agent shows the shot list, character sheets, reference frames and a cost estimate. After that it only stops for real blockers.
+<img src="docs/assets/editor.jpg" alt="The editor: script, video, agent chat and shots" width="100%">
 
-🔍 **Self-review, written down.** Full-size face crops, motion timelines, residue and head-count checks are recorded per shot, not judged from thumbnails.
+## Quick start
 
-♻️ **Targeted redo.** When a segment fails, only that segment is re-cut, re-referenced and regenerated, out of a reserved budget. Every version is kept.
+Explainers run on one ordinary Linux, macOS or Windows computer. Install Python 3.10+, ffmpeg 6+, Node.js 18+ and Chrome (or Edge on Windows), then:
 
-<a id="-bring-your-provider"></a>🔌 **Bring your provider.** Wan 3.0 through Alibaba Cloud DashScope or any OpenAI-compatible `/v1/videos` relay. Jobs are recorded and resumed, never blindly resubmitted.
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/HaojingChen/ViralFactory.git
+cd ViralFactory && git sparse-checkout set skills/viralfactory && cd skills/viralfactory
 
-<a id="-works-with-your-agent"></a>🧠 **Works with your agent.** Built and tested with Codex. The procedure is plain Markdown, so Claude Code or any agent that can run shell commands can follow it.
+python3 scripts/vf.py setup                                  # checks what is there and what is missing
+python3 scripts/vf.py setup --install --tts --agent codex     # the rest, and the skill for Codex (or --agent claude)
+python3 scripts/vf.py studio ~/my-videos                     # the gallery and editor at http://localhost:8780
+```
 
-🎧 **Keeps the film.** Original cuts, timing and sound are kept. Only the people change.
+On Windows, type `py` instead of `python3`, or use WSL2. If something is missing, `setup` prints the install command for your system. The voice environment is about 2 GB, and each voice model downloads about 4 GB the first time it is used.
 
-## 🗺️ Roadmap
+Then ask your agent:
 
-- [x] End-to-end procedure: shots → sheets → reference frames → generation → self-review → redo
-- [x] Wan 3.0 via DashScope and OpenAI-compatible relays
-- [x] Project page with drag-to-compare demos
-- [ ] Publish the workflow spec
-- [x] Publish the agent skill (Codex / Claude Code)
-- [x] MiniMax H3 run locally (ComfyUI), whole films end to end
-- [ ] More video models and providers
+- *"Make a Quick Science video: why does an octopus have three hearts?"*
+- *"Make a landscape History Stories video from the photos and clips in ~/apollo."*
+- *"Turn this video into a skill: ~/Downloads/liked.mp4"*
 
-## ❓ FAQ
+<sub>Tested on Linux so far. macOS and Windows are supported in the code but have not been run yet; please open an issue if something breaks. Full install notes: [skills/viralfactory/README.md](skills/viralfactory/README.md#install).</sub>
+
+## Make your own skill
+
+Give the agent a video you like, a description, or a video you already made. It works in four steps:
+
+1. **Study.** It measures the cuts, pace, colours and sound, and looks at every shot.
+2. **Match.** It maps them to the layouts, styles and voices it can make, and shows you the plan once.
+3. **Write.** It writes the skill: how to write the script, which layouts to use, the voice and the pace.
+4. **Try.** It makes a test video on a new topic, compares it with the original, and keeps it as the skill's example.
+
+A skill learns the form, not the content: no words, pictures, brands or people are copied from the original.
+
+## FAQ
 
 <details>
 <summary><b>Do I need a GPU?</b></summary>
-
-Generation runs on a hosted video model, so no. A local GPU only speeds up the depth pass.
+<br>
+Not for explainers: the voice runs on the CPU and the shots are drawn in a browser. Recast needs a video model, either hosted (no GPU) or on your own GPU.
 </details>
 
 <details>
-<summary><b>How much does a clip cost?</b></summary>
-
-It depends on the provider and the number of shots. The agent prices the whole plan, including a reserve for redos, and asks you before it spends anything.
+<summary><b>What does a video cost?</b></summary>
+<br>
+Explainers cost nothing beyond your agent's usage: the voice, music, sound effects and picture search are free. A recast depends on the video model and the number of shots; the agent prices the whole plan, with a reserve for redos, and asks before it spends anything.
 </details>
 
 <details>
-<summary><b>Does it keep the original audio?</b></summary>
-
-Yes. Shots are placed back on the original timeline and the original sound track is muxed in unchanged.
+<summary><b>Portrait or landscape?</b></summary>
+<br>
+Each skill lists the shapes it is designed for: 9:16 for phones, 16:9 for everything else, 3:4 for some. Pick one when you start, or make an existing film again in another shape with <code>vf reframe</code>.
 </details>
 
 <details>
-<summary><b>Can it recast real people?</b></summary>
-
-Use characters you own or have permission to use, and don't use it to impersonate real people or mislead viewers. See the disclaimer below.
+<summary><b>Can it make English videos?</b></summary>
+<br>
+The built-in skills are written for Chinese videos. The voice model also speaks English, but English skills have not been made or tested yet.
 </details>
 
-## ⚖️ Disclaimer
+<details>
+<summary><b>Where do the pictures come from?</b></summary>
+<br>
+Your own first. Then Wikimedia Commons, which also holds NASA's public-domain archive (no key needed), or Pexels with a free key. Every picture keeps its source and licence, and the ones that ask for credit are credited in the film and in the text to post with it.
+</details>
 
-The original clips in the demos are shown for research and demonstration only; all rights remain with their owners. If you own one and want it removed, open an issue and it will be taken down.
+## Credits and licence
 
-## 📄 License
+The example films use pictures and clips from Wikimedia Commons and NASA under their stated licences, music by Kevin MacLeod (incompetech.com, CC BY) and CC0 sound effects; every source is listed on the [project page](https://haojingchen.github.io/ViralFactory/) and in each film. Headings on the project page use a subset of [Smiley Sans](https://github.com/atelier-anchor/smiley-sans) (SIL OFL 1.1); the fonts in the films are listed with their licences in [types/explainer/fonts](skills/viralfactory/types/explainer/fonts).
+
+Recast only footage you own or have permission to use. ViralFactory does not remove watermarks, logos or platform marks: a mark in a clip stays in the result.
 
 [MIT](LICENSE) © 2026 HaojingChen

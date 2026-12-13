@@ -121,4 +121,7 @@ python -m pytest -q
 
 ## License
 
-GPL-3.0 - See LICENSE.md for details
+Copyright (C) 2024-2026 Andrew M. Cox.
+
+GPL-3.0 - See [LICENSE.md](LICENSE.md) for the full terms and [NOTICE](NOTICE)
+for the project copyright notice.

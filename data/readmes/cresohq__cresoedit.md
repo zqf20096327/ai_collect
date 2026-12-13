@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/media/cresoedit.webp" width="96" height="96" alt="CresoEdit app icon">
+  <img src="docs/media/cresoedit-paper.webp" width="96" height="96" alt="CresoEdit app icon">
 </p>
 
 <h1 align="center">CresoEdit</h1>
@@ -14,6 +14,7 @@
 
 <p align="center">
   <strong><a href="https://github.com/cresohq/cresoedit/releases/latest">Download for Mac and Linux</a></strong>
+  · <a href="https://edit.creso.dev">Website</a>
   · <a href="#creso-pilot">Creso Pilot</a>
   · <a href="#agents">Agents</a>
   · <a href="#remote-companion">Remote Companion</a>
@@ -49,13 +50,13 @@ https://github.com/user-attachments/assets/32c74e51-f473-48f7-9e3d-ea640fb0672a
 - **Stays responsive.** File I/O, indexing, search, and Git run in the background, grammars load on demand, and every release is held to [performance budgets](#performance).
 - **Local-first and open source.** No telemetry, licensed under the GPL-3.0. The Remote Companion runs on your own network and is off until you turn it on.
 
-![CresoEdit with a Claude Code chat in the agent dock on the left, a Rust file in the editor, and the project explorer on the right.](docs/media/workspace.webp)
+![CresoEdit in the Paper theme with an OpenCode chat in the agent dock on the left, a Rust file in the editor, and the project explorer on the right.](docs/media/workspace.webp)
 
 ## Creso Pilot
 
-**Label an issue. Press Play. Get a pull request.** Open the AI workspace (`⌘I`) → **Creso Pilot** and press **Play**. The Pilot picks the repository's issues labeled `agent:ready` (`priority` first, then oldest, waiting for `Depends on #N`), runs each one in its own Git worktree as a normal agent chat you can follow live, and ends with an open PR or a merge into the base branch.
+**Label an issue. Press Play. Get a pull request.** Open the AI workspace (`⌘I`, `Ctrl+I` on Linux) → **Creso Pilot** and press **Play**. The Pilot picks the repository's issues labeled `agent:ready` (`priority` first, then oldest, waiting for `Depends on #N`), runs each one in its own Git worktree as a normal agent chat you can follow live, and ends with an open PR or a merge into the base branch.
 
-![Creso Pilot running: the current issue is being prepared, one issue waits for its dependency, two pull requests are open, and the agents' manual test notes are listed below.](docs/media/creso-pilot.webp)
+![The Creso Pilot view with three agent:ready issues in the queue, each with its provider order and thinking level, and the Play button ready to start.](docs/media/creso-pilot.webp)
 
 - **Provider fallback.** Put several agents in order. If one hits its usage limit or fails, the next continues the same issue; when none is available, the Pilot waits and retries.
 - **Product questions stay yours.** When an issue leaves something open, the agent asks on the issue, labels it `agent:blocked`, and the Pilot moves on.
@@ -64,17 +65,17 @@ https://github.com/user-attachments/assets/32c74e51-f473-48f7-9e3d-ea640fb0672a
 
 **Review and merge in the same window.** The **Pull requests** view lists the repository's open PRs with checks and review state. Read the description and changed files, comment, approve, or merge. **Review with agent** has any agent review the PR and posts its findings as one review comment. When a merge fails because of conflicts, **Fix and merge with agent** resolves them in a separate worktree, runs the checks, and merges.
 
-![A pull request in CresoEdit with the Review with agent menu open, listing Antigravity, Codex, Cursor, and Claude Code.](docs/media/pull-requests.webp)
+![The Pull requests view in the AI workspace listing three open pull requests with their branches, passing checks, and review state.](docs/media/pull-requests.webp)
 
 Everything goes through the GitHub CLI (`gh`), and nothing runs while the views are closed. See the [Creso Pilot guide](docs/creso-pilot.md).
 
 ## Agents
 
-**Two ways to work with an agent.** Open the dock with `⌘L` to keep the chat next to your code, or press `⌘I` to give the agent the whole window. Attach the current file or a selection with `⌘⇧L`.
+**Two ways to work with an agent.** Open the dock with `⌘L` (`Ctrl+L` on Linux) to keep the chat next to your code, or press `⌘I` (`Ctrl+I`) to give the agent the whole window. Attach the current file or a selection with `⌘⇧L` (`Ctrl+Shift+L`).
 
 **Switch providers or accounts inside the chat.** Change the provider from the chat header and keep the same tab; your next message carries recent history for context. Codex, Cursor, Claude Code, Copilot, Qwen Code, and Grok also support isolated profiles, so you can sign into each account once and pick it from the chat's account menu.
 
-![The full-window AI workspace with a finished agent chat and the provider menu open to switch to Antigravity, Codex, or Cursor.](docs/media/agents.webp)
+![The full-window AI workspace with a finished OpenCode chat, the provider tabs for all nine agents along the top, and the composer below.](docs/media/agents.webp)
 
 - **See what changed.** A **Changed files** bar above the composer lists every file the chat edited, with live `+added / −removed` counts. Undo the edits of a single message, or rewind a Codex chat.
 - **Reuse your prompts.** Type `/` to insert a saved skill or run an agent command such as Claude Code's `/compact` or Codex `/review`.
@@ -106,28 +107,28 @@ Available models, permissions, and account features depend on the provider.
 
 | Creso Pilot | Active chats | Live chat | Git status |
 | --- | --- | --- | --- |
-| ![The Pilot tab on the phone: running, the current issue, and pull requests that are open.](docs/media/remote-mobile-pilot.webp) | ![The chat list on the phone with Pilot, review, and fix chats.](docs/media/remote-mobile-chats.webp) | ![A finished agent reply on the phone with the message composer.](docs/media/remote-mobile-chat.webp) | ![The Git tab on the phone with the branch and changed files.](docs/media/remote-mobile-git.webp) |
+| ![The Pilot tab on the phone: running, the current issue in testing, the queue, and pull requests that are open.](docs/media/remote-mobile-pilot.webp) | ![The chat list on the phone with Pilot, review, and fix chats and a New Chat button.](docs/media/remote-mobile-chats.webp) | ![An OpenCode conversation on the phone with formatted replies, Read aloud buttons, and the message composer.](docs/media/remote-mobile-chat.webp) | ![The Git tab on the phone with the branch and its staged, modified, and untracked files.](docs/media/remote-mobile-git.webp) |
 
 **Private by design.** The Companion is off by default and opens no port until you enable it. Pairing codes expire after two minutes and work once, each device gets its own token (CresoEdit stores only its hash), and you can revoke devices at any time. Use it on your Wi-Fi, or behind an HTTPS reverse proxy (`nginx`, `tailscale serve`) as an installable web app. See the [Remote Companion guide](docs/remote-companion.md).
 
 ## Editor
 
-- **Quick Open does more than files.** Press `⌘T` and type `:42` to jump to a line, `@name` for a symbol in the current file, `#name` for a symbol anywhere in the project, or `>` for commands.
-- **Go to definition without a language server.** `⌘`-click or press `F12` on classes, functions, methods, and imports. Hover a symbol for a preview.
-- **Fast everyday editing.** Multi-cursor with `⌘D` and Select All Occurrences, comments with `⌘/`, folding, snippets, and Format on save.
+- **Quick Open does more than files.** Press `⌘T` (`Ctrl+T` on Linux) and type `:42` to jump to a line, `@name` for a symbol in the current file, `#name` for a symbol anywhere in the project, or `>` for commands.
+- **Go to definition without a language server.** `⌘`-click (`Ctrl`-click on Linux) or press `F12` on classes, functions, methods, and imports. Hover a symbol for a preview.
+- **Fast everyday editing.** Multi-cursor with `⌘D` (`Ctrl+D` on Linux) and Select All Occurrences, comments with `⌘/` (`Ctrl+/`), folding, snippets, and Format on save.
 - **See the whole file.** Outline, minimap, indent guides, sticky scroll, and optional whitespace markers and bracket pair colors.
 - **Large files stay smooth.** Multi-megabyte SQL dumps, logs, and minified bundles open, scroll, and edit without dropped frames.
-- **Git without leaving the window.** Stage, commit, sync, and publish; switch branches with `⌘⇧B`; read inline blame; and let your agent write the commit message.
-- **Terminal and tasks.** `⌘`-click a `file:line` in the integrated terminal to open it, and run saved commands such as `cargo test` with `⌘⌥R`.
-- **And more.** Split view, Markdown, image, and PDF previews, Local History, `.editorconfig` support, customizable shortcuts with an optional Emacs keymap, fonts, and file icons.
+- **Git without leaving the window.** Stage, commit, sync, and publish; switch branches with `⌘⇧B` (`Ctrl+Shift+B` on Linux); read inline blame; and let your agent write the commit message.
+- **Terminal and tasks.** `⌘`-click (`Ctrl`-click on Linux) a `file:line` in the integrated terminal to open it, and run saved commands such as `cargo test` with `⌘⌥R` (`Ctrl+Alt+R`). Switch named environments (Staging, Production, …) per project from the status bar; new terminals and tasks pick up their variables.
+- **And more.** Split view, Markdown, image, and PDF previews, Local History, `.editorconfig` support, customizable shortcuts with an optional Emacs keymap, fonts, file icons, and Workspace Profiles that switch layout, theme, and shortcuts per project.
 
-![The Git branch switcher with search, local and remote branches, and a New branch button.](docs/media/git-branch-switcher.webp)
+![The Git branch switcher with search, four branches with their last commit, and a New branch button.](docs/media/git-branch-switcher.webp)
 
 ## Themes
 
-**19 built-in themes, from Obsidian to Paper.** Use `⌘⇧K` to preview a theme in your workspace. Choose deep blacks, warm browns, light palettes, low-glare Matte lights, or high contrast. The editor and terminal both follow the selected theme.
+**19 built-in themes, from Obsidian to Paper.** Use `⌘⇧K` (`Ctrl+Shift+K` on Linux) to preview a theme in your workspace. Choose deep blacks, warm browns, light palettes, low-glare Matte lights, or high contrast. The editor and terminal both follow the selected theme.
 
-![Twelve CresoEdit themes side by side: Daylight, Paper, Matcha Light, One Dark, Obsidian, Espresso, Forest, Arctic, Abyssal, Neon Noir, Sakura Night, and Carbon High Contrast.](docs/media/themes-overview.webp)
+![All 19 CresoEdit themes side by side: Daylight, Paper, Matcha Light, Linen, Mist, Sage, Dusk Rose, E-Ink, Sand, One Dark, Obsidian, Espresso, Forest, Arctic, Abyssal, Neon Noir, Sakura Night, Graphite, and Carbon High Contrast.](docs/media/themes-overview.webp)
 
 **Matte light themes** (filter by the `Matte` badge in the theme picker): Creso Linen, Creso Mist, Creso Sage, Creso Dusk Rose, Creso E-Ink, and Creso Sand.
 
@@ -139,6 +140,16 @@ Available models, permissions, and account features depend on the provider.
 | Daylight | Paper | Matcha Light |
 | --- | --- | --- |
 | ![Creso Daylight](docs/media/theme-daylight.webp) | ![Creso Paper](docs/media/theme-paper.webp) | ![Creso Matcha Light](docs/media/theme-mint.webp) |
+
+### Matte light themes
+
+| Linen | Mist | Sage |
+| --- | --- | --- |
+| ![Creso Linen](docs/media/theme-linen.webp) | ![Creso Mist](docs/media/theme-mist.webp) | ![Creso Sage](docs/media/theme-sage.webp) |
+
+| Dusk Rose | E-Ink | Sand |
+| --- | --- | --- |
+| ![Creso Dusk Rose](docs/media/theme-dusk-rose.webp) | ![Creso E-Ink](docs/media/theme-e-ink.webp) | ![Creso Sand](docs/media/theme-sand.webp) |
 
 ### Dark themes
 
@@ -158,7 +169,7 @@ Available models, permissions, and account features depend on the provider.
 
 Open **Extensions** in the sidebar to browse, install, update, or remove add-ons. Filter with `type:language` for syntax highlighting or `type:extension` for other add-ons. For example, `type:language .py` finds the Python language pack.
 
-![The Extensions sidebar filtered to type:language, showing installed language packs next to the editor.](docs/media/language-extensions.webp)
+![The Extensions sidebar searching for Rust, with the installed Rust language pack shown next to the editor.](docs/media/language-extensions.webp)
 
 - **Tree-sitter language packs** add syntax highlighting to open files as soon as you install them.
 - **Color Picker** ships with CresoEdit and edits color literals directly in your code. **PDF Viewer** opens PDFs in a tab where you zoom, search, copy text, highlight, and rotate, delete, or reorder pages. **Joplin** connects to the Web Clipper service in Joplin Desktop.
@@ -169,6 +180,16 @@ The online catalog is signed. Native extensions run with your user permissions. 
 ## Performance
 
 CresoEdit's interface runs on [GPUI](https://www.gpui.rs/) and renders on the GPU. Project indexing, text search, and Git operations run in the background so you can keep editing. Fixes we make to the UI stack go back upstream to [gpui-kit](https://github.com/longbridge/gpui-kit) and [gpui-fast](https://github.com/longbridge/gpui-fast).
+
+Compared with Zed and VS Code on the same Linux desktop and project (Intel Core Ultra 9 285K, warm start, median of three launches):
+
+| Editor | Code on screen | Memory after 14 s |
+| --- | ---: | ---: |
+| CresoEdit 2.9.0 | 0.29 s | 128 MiB |
+| Zed (stable, Dec 2026) | 0.27 s | 246 MiB |
+| VS Code 1.150 | 0.99 s | 1,228 MiB |
+
+Memory is the proportional set size of every process the editor started. Zed ran without language servers and VS Code without extensions. Video, method, and what is still slow: [Half the RAM of Zed](https://edit.creso.dev/blog/editor-race-linux/).
 
 Release builds are checked against fixed budgets with `./scripts/bench.sh --check-budgets`:
 
@@ -225,7 +246,7 @@ CresoEdit checks for updates automatically; check manually with **CresoEdit → 
 
 > **Linux support is new, and Linux users are wanted.** CresoEdit is built and used every day on a Mac; the Linux version is tested on KDE Plasma, but not used daily. If you use it on Linux, your bug reports and feedback make the biggest difference: [open an issue](https://github.com/cresohq/cresoedit/issues/new) or post in [Discussions](https://github.com/cresohq/cresoedit/discussions), and mention your distribution, desktop (GNOME, KDE, …), Wayland or X11, and keyboard. The state of Linux support is tracked in the [Linux port notes](docs/linux-port.md).
 
-<p align="center"><img src="docs/media/linux/editor.png" width="800" alt="CresoEdit on KDE Plasma (Wayland) with a Rust file, the file tree, and the integrated terminal"></p>
+<p align="center"><img src="docs/media/linux/editor.png" width="800" alt="CresoEdit on Linux in the Paper theme with a Rust file, the agent dock, and the file tree"></p>
 
 CresoEdit runs natively on Linux under Wayland and X11, on x86_64 and aarch64. Releases that include Linux packages offer three downloads per architecture, each with a `.sha256` checksum file:
 
@@ -254,25 +275,25 @@ CresoEdit looks for a new release once a day (turn it off under **Settings → A
 
 ## Keyboard shortcuts
 
-| Shortcut | Action |
-| --- | --- |
-| `⌘P` / `⌘T` | Quick Open (files, `:line`, `@symbol`, `#symbol`, `>` commands) |
-| `⌘⇧F` | Search project contents |
-| `⌘⇧B` | Open the Git branch switcher |
-| `⌘\` | Toggle split view |
-| `⌘L` | Toggle the agent dock or return to it from the full-window agent workspace |
-| `⌘I` | Toggle the full-window agent workspace |
-| `⌘⌥P` | Open Creso Pilot (again: close the agent workspace) |
-| `⌘Y` | Toggle the terminal |
-| `⌘⌥R` | Run a saved project task |
-| `⌘D` | Select the next occurrence |
-| `⌘/` | Toggle line comment |
-| `F12` / `⌘`-click | Go to definition |
-| `⌘⇧W` | Reopen closed tab |
-| `⌘⇧K` | Preview and select a theme |
-| `⌘,` | Open settings |
+| macOS | Linux | Action |
+| --- | --- | --- |
+| `⌘P` / `⌘T` | `Ctrl+P` / `Ctrl+T` | Quick Open (files, `:line`, `@symbol`, `#symbol`, `>` commands) |
+| `⌘⇧F` | `Ctrl+Shift+F` | Search project contents |
+| `⌘⇧B` | `Ctrl+Shift+B` | Open the Git branch switcher |
+| `⌘\` | `Ctrl+\` | Toggle split view |
+| `⌘L` | `Ctrl+L` | Toggle the agent dock or return to it from the full-window agent workspace |
+| `⌘I` | `Ctrl+I` | Toggle the full-window agent workspace |
+| `⌘⌥P` | `Ctrl+Alt+P` | Open Creso Pilot (again: close the agent workspace) |
+| `⌘Y` | `Ctrl+J` | Toggle the terminal |
+| `⌘⌥R` | `Ctrl+Alt+R` | Run a saved project task |
+| `⌘D` | `Ctrl+D` | Select the next occurrence |
+| `⌘/` | `Ctrl+/` | Toggle line comment |
+| `F12` / `⌘`-click | `F12` / `Ctrl`-click | Go to definition |
+| `⌘⇧W` | `Ctrl+Shift+W` | Reopen closed tab |
+| `⌘⇧K` | `Ctrl+Shift+K` | Preview and select a theme |
+| `⌘,` | `Ctrl+,` | Open settings |
 
-See and change every shortcut under **Settings → Keyboard Shortcuts**, where an action can have several keys. Cursor movement and basic editing keys can be changed there too, and **Keymap preset → Emacs** adds `C-f` `C-b` `C-n` `C-p`, `M-f` `M-b`, `C-a` `C-e`, `C-v` `M-v`, `M-<` `M->`, `C-k`, `C-x C-s`, `C-x o`, and `M-x` (command search) without taking away the Cmd shortcuts; terminal panes keep sending these keys to the shell. On Linux, `⌘` is Ctrl (or Super with the macOS shortcut style), and the terminal copies and pastes with Ctrl+Shift+C / Ctrl+Shift+V.
+See and change every shortcut under **Settings → Keyboard Shortcuts**, where an action can have several keys. Cursor movement and basic editing keys can be changed there too, and **Keymap preset → Emacs** adds `C-f` `C-b` `C-n` `C-p`, `M-f` `M-b`, `C-a` `C-e`, `C-v` `M-v`, `M-<` `M->`, `C-k`, `C-x C-s`, `C-x o`, and `M-x` (command search) without taking away the Cmd shortcuts; terminal panes keep sending these keys to the shell. The Linux column shows the usual Linux shortcuts on Ctrl. With the macOS shortcut style, Linux uses the macOS keys with Super in place of `⌘` (and `⌥` as Alt), and the terminal copies and pastes with Ctrl+Shift+C / Ctrl+Shift+V.
 
 ## Build from source
 

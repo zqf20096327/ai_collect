@@ -166,30 +166,95 @@ what each engine adds.
 
 | Engine | Speed | Queue | Cache reuse | Engine memory | Also shows |
 | --- | :---: | :---: | :---: | :---: | --- |
-| [Ollama](https://github.com/ollama/ollama) | 🟡 after | — | 🟡 after | ✅ | Loaded models, CPU/GPU placement, quantization, context size |
-| [LM Studio](https://lmstudio.ai) | 🟡 after | — | 🟡 after | — | Loaded instances, quantization, context size, parallel requests |
+| [Ollama](https://github.com/ollama/ollama) | 🟢 proxy | ✅ proxy | ✅ proxy | ✅ | Loaded models, CPU/GPU placement, quantization, context size |
+| [LM Studio](https://lmstudio.ai) | 🟢 proxy | ✅ proxy | ✅ proxy | — | Loaded instances, quantization, context size, parallel requests |
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) | 🟢 live | ✅ | ✅ | — | Active slots; queue, cache and averages need `--metrics` |
 | [vLLM](https://github.com/vllm-project/vllm) | 🟢 live | ✅ | ✅ | — | KV-cache room, preemptions, draft tokens per pass, first-token time |
 | [SGLang](https://github.com/sgl-project/sglang) | 🟢 live | ✅ | ✅ | — | KV-cache room, retractions, where the scheduler's time goes |
 | [oMLX](https://github.com/jundot/omlx) | 🟢 live | ✅ | ✅ | ✅ | Requests with prefill progress; follows oMLX serving through Splash |
-| [MLX-LM](https://github.com/ml-explore/mlx-lm), [LocalAI](https://github.com/mudler/LocalAI), [Jan](https://github.com/janhq/jan), [GPT4All](https://github.com/nomic-ai/gpt4all), [Magnitude](https://github.com/magnitudedev/magnitude) | 🟡 after | — | 🟡 after | — | Model catalogue |
+| [MLX-LM](https://github.com/ml-explore/mlx-lm), [LocalAI](https://github.com/mudler/LocalAI), [Jan](https://github.com/janhq/jan), [GPT4All](https://github.com/nomic-ai/gpt4all), [Magnitude](https://github.com/magnitudedev/magnitude) | 🟢 proxy | ✅ proxy | ✅ proxy | — | Model catalogue |
 | [KoboldCpp](https://github.com/LostRuins/koboldcpp) | 🟡 last request | ✅ | — | — | Model name, the last request's token counts |
 | [Splash](https://github.com/incoai/splash) | 🟢 live | ✅ | ✅ | ✅ | Prefill progress, DFlash acceptance, first-token time, the model's quant, Engram table and loop adapter |
 | [mlx-serve](https://github.com/ddalcu/mlx-serve), [sushi](https://github.com/beamivalice/sushi) | 🟢 live | ✅ | ✅ | ✅ | Each running request's own speed (mlx-serve needs `--metrics`) |
 | [TensorFold](https://github.com/ashhart/TensorFold) | 🟢 live | ✅ | ✅ | ✅ | Draft tokens per pass, preemptions, refused requests |
-| [Strata](https://github.com/niko1221/strata) | 🟢 live | ✅ | ✅ | ✅ | KV-cache occupancy, first-token time |
+| [Strata](https://github.com/niko1221/strata) | 🟢 live | ✅ | ✅ | ✅ | KV-cache occupancy, first-token time, each finished request's prompt and cache share |
 | [Basalt](https://github.com/jesdga95/basalt) | 🟢 live | ✅ | ✅ | ✅ | First-token time; loading, asleep and unloaded models |
 
 - 🟢 **live**: the speed while a request runs.
-- 🟡 **after**: the speed and cached tokens of each finished request,
-  recorded by the [usage recorder](docs/USER_GUIDE.md#request-token-telemetry)
-  or the included [Python helper](scripts/record_usage.py).
+- 🟢 **proxy**: live, once you run `mlxtop proxy`. See
+  [proxy mode](#proxy-mode-for-quiet-engines) below.
+- 🟡 **last request**: the counts of the request that last finished.
 - ✅ the engine reports it. — it doesn't.
 
 mlxtop monitors one server at a time and finds its port from the engine's
 process. See [provider endpoints](docs/USER_GUIDE.md#provider-endpoints) for
 custom URLs and authentication, and the
 [user guide](docs/USER_GUIDE.md#omlx-telemetry) for each engine's details.
+
+### Proxy mode for quiet engines
+
+Ollama, LM Studio, MLX-LM, LocalAI, Jan, GPT4All and Magnitude report
+nothing while a request runs. Their speed and token counts travel only
+inside each answer, and the answer goes straight to your client. On its own,
+mlxtop shows these engines' memory and GPU, but no tokens per second, no
+queue and no cache reuse.
+
+`mlxtop proxy` closes that gap. It is a small pass-through on your machine.
+Your client talks to the proxy, the proxy forwards every request to the
+engine, and it counts each answer as it streams back. The dashboard picks up
+those counts by itself.
+
+1. Start the proxy with the engine's name. Leave it running.
+
+   ```sh
+   mlxtop proxy ollama
+   ```
+
+2. Point your client at port `10064` instead of the engine's own port.
+
+   ```sh
+   OLLAMA_HOST=127.0.0.1:10064 ollama run llama3
+   ```
+
+   An OpenAI-compatible client or agent sets its base URL to
+   `http://127.0.0.1:10064/v1`.
+
+3. Run `mlxtop` in another terminal.
+
+Overview then shows each request while it runs, its wait for the first
+token, the live speed, and how many requests are in flight. Each finished
+request keeps the engine's own counts: prompt, cached and output tokens.
+
+| Engine | Start with | Forwards to |
+| --- | --- | --- |
+| Ollama | `mlxtop proxy ollama` | `127.0.0.1:11434` |
+| LM Studio | `mlxtop proxy lmstudio` | `127.0.0.1:1234` |
+| MLX-LM | `mlxtop proxy mlx-lm` | `127.0.0.1:8080` |
+| LocalAI | `mlxtop proxy localai` | `127.0.0.1:8080` |
+| Jan | `mlxtop proxy jan` | `127.0.0.1:1337` |
+| GPT4All | `mlxtop proxy gpt4all` | `127.0.0.1:4891` |
+| Magnitude | `mlxtop proxy magnitude` | `127.0.0.1:10100` |
+
+If your engine listens elsewhere, add `--to http://HOST:PORT`. To run a
+second proxy for a second engine, give it its own port with
+`--listen 127.0.0.1:PORT`.
+
+What it means for you:
+
+- Your client gets the same answers. Nothing about the conversation changes.
+- Prompts and answers are never stored, logged or sent anywhere but the
+  engine. The proxy keeps counts and timings only.
+- It listens on loopback only, so other machines can't reach it.
+- While your client points at the proxy, the proxy must keep running. Stop
+  it, and the client can't reach the engine until you point it back.
+- Requests sent straight to the engine's own port aren't counted.
+
+`mlxtop doctor` and the Diagnostics view (`d`) suggest the proxy when they
+see one of these engines. If you'd rather not put mlxtop in the request
+path, a client can report finished requests with the
+[usage recorder](docs/USER_GUIDE.md#request-token-telemetry) instead. The
+[user guide](docs/USER_GUIDE.md#live-readings-through-mlxtop-proxy) covers
+exactly what the proxy does with each request.
 
 ## Platforms
 
@@ -242,18 +307,17 @@ so it can tell a slow model from a busy machine.
 Those are good monitors, and mlxtop doesn't replace them for general system
 work. For local inference, it is the only one of these that reads the engine.
 
-## What's new in 3.7
+## What's new in 3.8
 
-- **Qwen4-35B-A3B support.** Its 20 GiB n-gram table, streamed from SSD, has
-  its own lane on the runtime disk chart and is never mistaken for weights
-  read from disk.
-- **The engine's port is found from its process** (3.7.1), so a server on a
-  port other than its default needs no configuration.
-- **Bars in place of numbers** (3.7.1). Each Journal row draws a request's
-  cached share and where its time went, the KV cache chart grades a prompt
-  as a whole, and Processes charts the engine's memory footprint.
-- **What a token reads**, from the GGUF header: bytes per pass, active
-  parameters and bits per weight for Splash and llama.cpp models.
+- **Live readings for quiet engines.** `mlxtop proxy ollama` (or another
+  engine's name) shows each request as it runs on Ollama, LM Studio,
+  MLX-LM, LocalAI, Jan, GPT4All and Magnitude. No prompt is stored. See
+  [proxy mode](#proxy-mode-for-quiet-engines).
+- **The theme follows the terminal**: light on a light background, dark on
+  a dark one.
+- **Strata request history**, read from Strata's own list of finished
+  requests.
+- **Shortcuts on Cyrillic and Greek keyboards** act by the key's position.
 
 Every release is in the [changelog](CHANGELOG.md).
 

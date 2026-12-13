@@ -1,8 +1,20 @@
-# CellGemma, measured
+# CellGemma, measured: an independent evaluation of google/cellgemma-e4b
+
+Independent checks of Google DeepMind's **CellGemma** (`google/cellgemma-e4b`): what its predicted
+gene-expression changes actually depend on, and what to check before trusting one. Every number
+re-runs on a CPU; no GPU needed.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24933554.svg)](https://doi.org/10.5281/zenodo.24933554)
 
-[![For one gene in one run, moving its rank in the list changes the predicted delta 17.6x (tahoe) and 22.7x (k562) more than moving its baseline in your cell from p10 to p90](assets/rank-vs-cell.svg)](findings/how-much-is-your-cell.md)
+[![Animation with real CellGemma outputs (tahoe decoder): drug A enters a cell and the first five genes predicted to go up are AHNAK +0.26, PLEC +0.25, TRIO +0.27, ACTB +0.24, AHNAK2 +0.23; drug B gives five different genes, PPM1D +0.25, RPL21 +0.24, TNFRSF10D +0.25, RPS27L +0.24, PFKFB3 +0.23. Different drug, different genes, almost the same numbers.](assets/cellgemma-cell.gif)](findings/how-much-is-your-cell.md)
+
+**In plain words.** CellGemma writes a list of genes that go up or down after a drug or a gene edit,
+then gives each gene a number for how much it changes. That number depends mostly on where the gene
+sits in the list: the step that turns the list into numbers never sees which gene it is, and your
+cell moves the number 17–23× less than the place does (over our stored runs). So read the list, not
+the sizes, and run the checks below before trusting a result.
+
+<sub>Still version with the numbers from the 42 stored runs: [assets/rank-vs-cell.svg](assets/rank-vs-cell.svg).</sub>
 
 Preprint describing this work: *Measuring the setup, not the score: prompt format, rank-dominated magnitudes and evaluation-data ceilings in google/cellgemma-e4b*, [doi:10.5281/zenodo.24943842](https://doi.org/10.5281/zenodo.24943842).
 

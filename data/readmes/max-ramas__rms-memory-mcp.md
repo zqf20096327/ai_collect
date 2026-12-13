@@ -17,7 +17,7 @@ Stop re-explaining your architecture to Cursor, Zed, and Claude Code and other I
 [![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey)]()
 [![MCP](https://img.shields.io/badge/protocol-MCP-blueviolet)](https://modelcontextprotocol.io)
 
-[Features](#-key-features) • [Download](#-download) • [Install](#-installation) • [Quick Start](#-quick-start) • [CLI](#-cli-commands) • [MCP Tools](#-mcp-tools-exposed) • [Architecture](#-architecture-highlights)
+[Features](#-key-features) • [Benchmarks](#-benchmarks-and-field-notes) • [Download](#-download) • [Install](#-installation) • [Quick Start](#-quick-start) • [CLI](#-cli-commands) • [MCP Tools](#-mcp-tools-exposed) • [Architecture](#-architecture-highlights)
 
 </div>
 
@@ -95,6 +95,28 @@ You're developing a single project but switching between different agents — Cu
 | 🧠 **Audit Metadata** | Every record auto-receives `last_modified_by`, `timestamp`, `confidence`, `source` — agents can filter by reliability. |
 | 🔀 **Multi-Scope** | `--scope` flag supports arbitrary identifiers beyond filesystem paths (thread IDs, lead IDs, etc.). |
 | 🖥️ **Optional Companion GUI** | Paid Tauri desktop app: visual Markdown/graph editor, Git & Vault sync, Doctor dashboard, AI-assisted organizer/Wiki (BYOK), and cross-tool spend tracking — layered on top of the same vault, never required. See [GUI-README.md](./GUI-README.md). Install and open it from the terminal with `rms-memory gui`. |
+
+## 📊 Benchmarks and field notes
+
+We tested coding agents on a small synthetic Python project. Three tasks required team rules deliberately absent from the code: retry timing, an API rate limit, and a late-fee policy. The same model attempted each task with and without access to an isolated RMS Memory vault; hidden checks scored the solutions. Selected results from the [full benchmark](https://rms-ds.com/en/blog/rms-memory-benchmark):
+
+| Model (agent environment) | Checks passed without memory | With RMS Memory |
+|---|---:|---:|
+| Claude Haiku (Claude Code) | 16% | 94% |
+| GPT-6.3 Astra (Codex) | 36% | 100% |
+| Gemini 4 Neon (Antigravity CLI) | 50% | 100% |
+| Grok 4.7 (Grok Build CLI) | 26% | 100% |
+
+These are **within-model A/B comparisons**, not a ranking of models or agents: their harnesses differ. The tasks intentionally depend on missing project-specific rules, so the gains are an upper bound for this setup, not a promised improvement on every repository. The full article includes all tested models, the eight-task Claude results, methodology, confidence intervals, and the cases where an imprecise memory note made an answer worse.
+
+More from the series:
+
+| Article | Takeaway |
+|---|---|
+| [What project memory changes for an AI coding agent](https://rms-ds.com/en/blog/rms-memory-benchmark) | Full A/B results and limitations across Claude, GPT, Gemini, Grok, and DeepSeek. |
+| [GPT-6.3 Astra and Grok 4.7: strong models still do not know your rules](https://rms-ds.com/en/blog/gpt-6-3-astra-memory) | Astra passed 15/42 hidden checks without memory and 42/42 with it; its nine runs went from 0/9 to 9/9 fully correct. |
+| [Ask or guess?](https://rms-ds.com/en/blog/ask-or-guess) | Code examples show how plausible defaults can quietly replace an undocumented team policy, even when `make check` passes. |
+| [One agent, two memories](https://rms-ds.com/en/blog/claude-code-two-memories) | In 66 Claude Code sessions, 92% of the *text written to memory* went to RMS Memory versus 8% to built-in memory. This is an observed write distribution under a rule directing project knowledge to RMS Memory, **not** an A/B quality result or proof of an unaided preference. |
 
 ## 📥 Download
 
@@ -350,6 +372,7 @@ rms-memory embedding use bge-m3              # or: ollama:nomic-embed-text (loca
 | `rms-memory reindex [--vault\|--code\|--all]` | Refreshes Markdown memory (default), derived semantic code memory, or both. |
 | `rms-memory sync` | Incremental LanceDB delete-then-insert sync (also runs automatically during `serve`). |
 | `rms-memory gc` | Prunes orphaned LanceDB indices belonging to deleted vaults. |
+| `rms-memory compact [--apply] [--keep-hours N]` | Frees disk space: merges index fragments and removes old LanceDB versions (kept: last hour). Dry-run by default. It runs only when you call it. |
 | `rms-memory prune [--older-than-days N] [--apply]` | Archives superseded notes older than N days (default 30) under `artifacts/pruned/YYYY-MM-DD/`. Dry-run by default; never deletes. Distinct from `gc` (orphan DBs) and from supersession (lifecycle marking). |
 | `rms-memory file-history catch-up\|reindex\|query` | Derived `code_path` git file→commit cache (Lance). `reindex` requires `--project`. Prefer MCP `rms_file_history` for agents. |
 | `rms-memory update [--check\|--yes\|--rollback\|--force\|--json]` | Checks the RMS update server and installs a newer binary (signature, size and sha256 verified, atomic swap, `--rollback` restores the previous one). |
@@ -367,7 +390,7 @@ rms-memory embedding use bge-m3              # or: ollama:nomic-embed-text (loca
 | `rms-memory projects remove <key>` | Removes an erroneous project registration while preserving its vault files. |
 | `rms-memory projects attach-obsidian <PATH> [--key KEY]` | Registers an existing Obsidian vault in place, read-only: indexed and searchable, never modified. The read-only flag is kept in `~/.rms-memory` (`registry.toml` and `read-only-vaults`); if that directory is deleted or recreated, attach the vault again. |
 | `rms-memory embedding list\|use <id>\|eval` | Lists the bundled embedding models, switches the model (`ollama:<model>` for a local Ollama), or scores retrieval quality (hit@1, hit@k, MRR) on the project's vault, for embeddings alone and hybrid search. Restart MCP servers after `use`; the next sync builds the model's index. |
-| `rms-memory dialogs init\|mode\|collect\|index\|search\|session\|status\|read\|restore\|verify` | Optional local archive of your AI-assistant dialogs (Claude Code, Codex, Antigravity, OpenCode, Cursor, Zed, DeepSeek Harness), read from the files those tools already keep on disk; nothing is intercepted and nothing is sent anywhere. `init --encrypt` encrypts every file with [age](https://age-encryption.org) (passphrase only needed to read). Modes: `off`, `collect`, `collect-and-serve`. `collect --index` also builds a full-text index of user and assistant turns (encrypted when the archive is); `search` and `session` read it. See `docs/dialogs.md`. |
+| `rms-memory dialogs init\|mode\|collect\|index\|search\|session\|status\|read\|restore\|verify` | Optional local archive of your AI-assistant dialogs (Claude Code, Codex, Antigravity, OpenCode, Cursor, Zed, DeepSeek Harness), read from the files those tools already keep on disk; nothing is intercepted and nothing is sent anywhere. `init --encrypt` encrypts every file with [age](https://age-encryption.org) (passphrase only needed to read). Modes: `off`, `collect`, `collect-and-serve`. `collect --index` also builds a full-text index of user and assistant turns (encrypted when the archive is); `search` and `session` read it. Sessions idle for 30 days are removed from the archive monthly (`dialogs retention`, `dialogs cleanup`). See `docs/dialogs.md`. |
 | `rms-memory hook --event <e>` | Editor-agnostic continuity hook (`session_start`, `pre_compact`, `session_stop`); JSON on stdout. `--project <key>` or unique cwd resolution (fail-closed); `--apply` creates/updates or closes a checkpoint. |
 | **All commands** | Accept `--scope <id>` to target arbitrary isolated vaults (threads, leads, etc.). |
 

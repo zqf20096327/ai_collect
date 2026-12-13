@@ -6,7 +6,7 @@
 
 **Your agents keep the record. You keep the meaning.**
 
-Lantai reads the sessions your agents leave on your machine and drafts daily, weekly and monthly reports,<br>
+Lantai reads the sessions your agents leave on your machine and drafts daily, weekly, monthly and quarterly reports,<br>
 every point linked to its conversation. Beside them, you write what no session holds.
 
 [![License: MIT or Apache-2.0](https://img.shields.io/badge/license-MIT%20%7C%20Apache--2.0-1f2d45?style=flat-square)](#license)
@@ -78,7 +78,7 @@ Lantai reads each agent's session files incrementally and splits long sessions b
 
 **② Draft**
 
-Each session is condensed into a cached digest, and the model drafts the report by project: key points first, details and anchors below. Weekly and monthly reports build on the daily ones.
+Each session is condensed into a cached digest, and the model drafts the report by project: key points first, details and anchors below. Weekly, monthly and quarterly reports build on the level below.
 
 </td>
 <td width="33%" valign="top">
@@ -99,9 +99,11 @@ flowchart LR
   D --> E["Daily report"]
   E --> F["Weekly report"]
   F --> G["Monthly report"]
+  G --> Q["Quarterly report"]
   H["Your notes"] -.- E
   H -.- F
   H -.- G
+  H -.- Q
 ```
 
 ## Features
@@ -130,8 +132,8 @@ Kept working after the report was written? **Update** rewrites only the projects
 </td>
 <td valign="top">
 
-### Daily, weekly, monthly
-Weekly reports cluster each project's week into a few threads of work; monthly reports build on the weekly ones. The project view rolls any project up by day, week or month, notes included.
+### Daily to quarterly
+Weekly reports cluster each project's week into a few threads of work; monthly reports build on the weekly ones, and quarterly reports on the monthly ones. The project view rolls any project up by day, week, month or quarter, notes included.
 
 </td>
 </tr>
@@ -268,6 +270,7 @@ aj report daily      # write today's report
 aj scan                          Scan sessions incrementally and ingest them
 aj reslice                       Recompute daily slices after changing the day boundary
 aj days                          List recent days that have activity
+aj year [2026]                   Print the year in numbers
 aj sessions [--date 2026-11-16]  List the slices of a day, grouped by project
 aj show <session | S12>          Replay a session or slice in the terminal
 aj digest S12 [--lang en]        Show what is sent to the model and the cached digest
@@ -283,7 +286,9 @@ aj unassign <session...>         Remove a manual assignment
 aj report daily   [--date ...]  [--update] [--prompt name] [--model alias] [--dry-run]
 aj report weekly  [--week 2026-W47 | --date ...] [--update]
 aj report monthly [--month 2026-11 | --date ...] [--update]
-aj report history | show         List and print saved report versions
+aj report quarterly [--quarter 2026-Q4 | --date ...] [--update]
+aj report yearly  [--year 2026] [--update] [--motto]   Write the year in review from the monthly reports
+aj report history | show         List and print saved report versions (--year for the year in review)
 aj prompt list | show | new | edit | rename | delete | default
 aj export [--session <prefix>]   Export sessions in the IR exchange format
 aj models [--test] [--find]      List model aliases, test them, or find agent CLIs (--add claude|codex)
@@ -297,7 +302,7 @@ Run `aj <command> --help` for every option.
 
 ### Shape the prompts
 
-The prompt decides a report's structure, length and tone. Built-in prompts for daily, weekly and monthly reports can be edited in **Settings → Prompts**, or kept as several variants on the command line (`aj prompt new mine --from standard`, then `aj prompt default mine`). Anchor rules and the "stick to the material" instructions are appended by the program, so editing a prompt can't break traceability. The program's own prompts (digests, task clusters, the report rules) are listed read only below them, and `aj prompt show --internal digest` prints one. Every report version saves the prompt it was written with, and because digests are cached, trying a new prompt costs a single model call.
+The prompt decides a report's structure, length and tone. Built-in prompts for daily, weekly, monthly and quarterly reports and the year in review can be edited in **Settings → Prompts**, or kept as several variants on the command line (`aj prompt new mine --from standard`, then `aj prompt default mine`). Anchor rules and the "stick to the material" instructions are appended by the program, so editing a prompt can't break traceability. The program's own prompts (digests, task clusters, the report rules, the year in review's project reviews and rules) are listed read only below them, and `aj prompt show --internal digest` prints one. Every report version saves the prompt it was written with, and because digests are cached, trying a new prompt costs a single model call.
 
 ### Settings file
 
@@ -369,7 +374,7 @@ Lantai is a Rust workspace with a thin Tauri + React shell. Each agent's log for
 
 ## Versioning
 
-Lantai follows [Semantic Versioning](https://semver.org), and releases are tagged `vX.Y.Z`. Until `1.0.0`, a minor release may contain breaking changes; the [changelog](CHANGELOG.md) lists them under **Breaking**. See [docs/RELEASING.md](docs/RELEASING.md) for the policy and release steps.
+Lantai follows [Semantic Versioning](https://semver.org), and releases are tagged `vX.Y.Z`. Until `1.0.0`, any release may contain breaking changes, a patch release too; the [changelog](CHANGELOG.md) lists them under **Breaking**. See [docs/RELEASING.md](docs/RELEASING.md) for the policy and release steps.
 
 ## Why I built it
 

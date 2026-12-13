@@ -4,7 +4,7 @@ Connects Hermes to the [GetYouTubeTranscript](https://getyoutubetranscript.com) 
 
 ## What you get
 
-- **MCP server** `youtube-transcript` (Streamable HTTP, `https://getyoutubetranscript.com/api/mcp`). Tools include `get_youtube_transcript`, `get_transcript_languages`, `search_youtube`, `list_channel_videos`, `search_channel_videos`, `get_channel_latest_videos`, `list_channel_playlists`, `list_playlist_videos`, `get_related_videos` and `get_credits`. All tools are read-only.
+- **MCP server** `youtube-transcript` (Streamable HTTP, `https://getyoutubetranscript.com/api/mcp`). Tools include `get_youtube_transcript`, `get_transcript_languages`, `search_youtube`, `list_channel_videos`, `search_channel_videos`, `get_channel_latest_videos`, `list_channel_playlists`, `get_channel_about` (exact lifetime views, video count, join date, country, links), `get_channel_history` (daily subscribers, views and video count from the first time the channel was looked up on getyoutubetranscript.com), `list_playlist_videos`, `get_video_details`, `get_related_videos` and `get_credits`. All tools are read-only.
 - **Skills**: `fetch-transcript`, `search-youtube`, `summarize-video`, `channel-playlist-research`.
 
 ## Install

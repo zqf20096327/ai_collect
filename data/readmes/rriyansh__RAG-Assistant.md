@@ -37,18 +37,29 @@ flowchart LR
 
 Looking for **how to search your PDFs and cite a page**? Start with [document ingestion and example questions](#ask-questions-about-your-documents).
 
+## Quickstart & Run Commands
+
+```bash
+git clone https://github.com/rriyansh/RAG-Assistant.git && cd RAG-Assistant
+[ -f .env ] || cp .env.example .env
+# Keep provider credentials unset to smoke-test the UI and API without model calls.
+docker compose up --build api frontend
+```
+
+Requires Docker Engine/Desktop with Compose. Open http://127.0.0.1:3000 and check `curl --fail --silent --show-error http://127.0.0.1:8000/health` in another terminal. Stop with Ctrl+C. The Compose file already starts both services. For native development (Python 3.11 and Node.js 22), see [Run locally](#run-locally), which uses separate terminals. Provider credentials or local Ollama models are required only for the corresponding inference features, not startup.
+
 ## Run locally
 
-Use Python 3.11 and Node.js 20, matching the project's container images. From a terminal on macOS or Linux:
+Use Python 3.11 and Node.js 22, matching the main CI workflow. From a terminal on macOS or Linux:
 
 ```bash
 git clone https://github.com/rriyansh/RAG-Assistant.git
 cd RAG-Assistant
-cp .env.example .env
+[ -f .env ] || cp .env.example .env
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-npm --prefix frontend install
+npm --prefix frontend ci
 ```
 
 On Windows, create the environment with `py -3.11 -m venv .venv` and activate it in PowerShell with `.\.venv\Scripts\Activate.ps1`.
@@ -69,7 +80,7 @@ In a second terminal, from the repository root:
 npm --prefix frontend run dev
 ```
 
-Open the [workspace](http://localhost:3000), complete onboarding, and send a message. Check [API health](http://localhost:8000/health) or browse the [interactive API docs](http://localhost:8000/docs) if the frontend cannot reach the backend.
+Open the [workspace](http://localhost:3000) and complete onboarding. Loading the UI does not prove model access: configure and verify a provider before sending a message. If the frontend cannot connect, first check [API health](http://localhost:8000/health), then confirm the backend address under **Settings → Backend Connection**. The [interactive API docs](http://localhost:8000/docs) describe the API routes.
 
 **Docker alternative.** After configuring `.env`, run `docker compose up --build api frontend`. The web app uses port 3000 and the API uses port 8000. Compose mounts the host's `data/` directory into the API container so its files survive container replacement.
 
@@ -141,23 +152,17 @@ Use the same embedding provider and model for indexing and retrieval. If the API
 | Model access | Hosted NVIDIA, user-configured providers, Ollama, and custom OpenAI-compatible endpoints |
 | Deployment | Separate API and frontend containers, with shared application data persisted on the backend |
 
-## Configuration and source guide
-
 ## Capacitor mobile builds
 
-The mobile workspace is exported as static files from `frontend/` and calls the
-FastAPI service directly. Use `scripts/dev.sh` or `scripts/dev.ps1` to start the
-API with a Cloudflare Quick Tunnel. For changing tunnel URLs across devices,
-configure the optional Gist discovery values in a local, ignored `.env` and set
-`NEXT_PUBLIC_BACKEND_CONFIG_URL` once in Vercel and GitHub Actions. The device
-also accepts a manual URL in Settings → Backend Connection. See
-[docs/mobile-deployment.md](docs/mobile-deployment.md).
+The mobile app wraps the static frontend and needs a trusted, reachable HTTPS
+FastAPI backend. Enter it in **Settings → Backend Connection**.
 
-GitHub Actions builds an Android debug APK and an unsigned iOS IPA on pushes to
-`main`, publishes GitHub Releases, and uploads Capgo OTA bundles when the
-`CAPGO_TOKEN` repository secret is configured. The iOS IPA needs signing before
-installation. Changes to native plugins or permissions require a new native
-build; OTA applies web assets only.
+The **Verify mobile builds** workflow builds an Android debug APK and an iOS
+Simulator app as Actions artifacts. It does not publish to a store or sign a
+physical iPhone build. See the [mobile build and installation guide](docs/mobile-deployment.md)
+for backend setup, local builds, and Apple signing.
+
+## Configuration and source guide
 
 | Setting | Where to set it | Purpose |
 | --- | --- | --- |
@@ -192,25 +197,30 @@ To enable either (or both):
 ### Logout
 Settings → Account & Security → **Sign out** clears the Supabase session, removes local conversation history, resets the profile, and re-opens onboarding so the user can sign in again or continue anonymously. No keys or tokens are stored in the client bundle or git.
 
-## Production / OTA / Auth setup
+## Production and authentication setup
 
 ### Build and deploy
 - Frontend: Next.js static export (`output: "export"`) to `frontend/out`. Host on Vercel, Cloudflare Pages/Workers, or any static host.
 - Backend: FastAPI (`src.api.main:app`) behind Uvicorn, on port `PORT` (default `8000`). Persists Chroma indexes and settings under `CHROMA_PERSIST_DIR` (`data/`).
 - Mobile: Capacitor wraps the static web bundle for Android/iOS.
 
-### Capgo OTA
-The `build-mobile` GitHub Actions workflow exports the frontend bundle, builds native Android/iOS binaries, publishes a GitHub Release, and—when the `CAPGO_TOKEN` repository secret is set—uploads the web bundle to Capgo's `production` channel with auto-bump. Existing installed apps receive the web assets on launch; the native binary is unchanged.
-
-- `CAPGO_TOKEN` is never embedded in the client bundle. It is a GitHub Secret used only by CI.
-- When `CAPGO_TOKEN` is missing, OTA upload is skipped with a clear log message; native builds and releases continue.
-- Web-asset-only changes (UI, chat, onboarding, auth UI) ship via OTA without a new native binary.
-- Changes to Capacitor plugins, permissions, app id, or native config require a new native binary build and store update; OTA cannot patch native code.
-
-Register `com.rriyansh.ressoagent` in Capgo and create the default `production` channel before the first upload. See `docs/mobile-deployment.md` for details.
-
 ### Secrets never committed
-Provider API keys (`OPENAI_API_KEY`, `GROQ_API_KEY`, `NVIDIA_API_KEY`, etc.), `GH_GIST_TOKEN`, and `CAPGO_TOKEN` must be set as runtime environment variables or GitHub/CI secrets. `.env` is ignored by git; only `.env.example` (placeholders only) is committed.
+Provider API keys (`OPENAI_API_KEY`, `GROQ_API_KEY`, `NVIDIA_API_KEY`, etc.) and `GH_GIST_TOKEN` must be set as runtime environment variables or GitHub/CI secrets. `.env` is ignored by git; only `.env.example` (placeholders only) is committed.
+
+## Contributing and verification
+
+From the repository root, run the core checks used by [CI](.github/workflows/ci.yml):
+
+```sh
+python -m pip install -r requirements-dev.txt
+python -m pytest tests/
+python -m ruff check src tests scripts
+npm --prefix frontend ci
+npm --prefix frontend run lint
+npm --prefix frontend run build
+```
+
+CI also type-checks selected backend entry points and builds the API container. The [mobile build workflow](.github/workflows/build-mobile.yml) and [company rollout checks](.github/workflows/studio-rollout.yml) are separate. None of these checks verifies your live providers, mobile signing, or a company deployment.
 
 ## License
 

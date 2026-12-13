@@ -48,6 +48,7 @@
 
 Use Moltskin directly as a **profile-isolated stealth Chromium backend** for coding agents and browser automation — install from [PyPI](https://pypi.org/project/moltskin/) (first run auto-downloads & SHA-256 verifies the prebuilt Chromium `159` kernel; no desktop UI required for CDP):
 
+- **Auto Dual-Mode Agent Control (`--mode auto` · `fast` / `human`)**: Shared across both the built-in Side Agent and external Agents (`moltskin-browser` CLI / MCP / SDK) — runs normal tasks & forms in **`fast` mode** (`119 ms` headless / `152 ms` headed 25-round form median; `284 ms` / `328 ms` with `140 ms` async wait vs `~455 ms` on `ego-browser 0.6.4.33`; 4-window parallel snapshot `12 ms`) while automatically engaging **`human` biometric trajectories & keystroke cadence** on social media and high-risk commerce/payment/login pages. See the [reproducible benchmark](#reproducible-external-ai-agent-control-benchmark-moltskin-browser-vs-ego-lite).
 - **Claude Code / Codex / Cursor via MCP** *(isolated cookies, per-profile proxy & zero-`Runtime.enable` page control)*:
   ```bash
   claude mcp add moltskin -- uvx --from moltskin moltskin-mcp
@@ -75,9 +76,9 @@ Desktop builds ship with Chromium `159.0.8154.59` bundled out of the box across 
 
 | Platform | Package | Direct Download | Notes & Checksums |
 | :--- | :--- | :--- | :--- |
-| **macOS (`arm64`)** | Apple Silicon `.dmg` (`v1.0.6`) | [`Moltskin-1.0.6-macOS-arm64.dmg`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.6/Moltskin-1.0.6-macOS-arm64.dmg) | Developer ID signed & Apple-notarized (35/35 C++ capabilities) · [`.sha256`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.6/Moltskin-1.0.6-macOS-arm64.dmg.sha256) |
-| **Windows (`x64`)** | Installer `.exe` (`v1.0.4`) | [`Moltskin-1.0.4-Setup-x64.exe`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.4/Moltskin-1.0.4-Setup-x64.exe) | Windows 10/11 Inno Setup 6 installer (`v1.0.6` pending Windows build) · [`SHA256SUMS.txt`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.4/SHA256SUMS.txt) |
-| **Windows (`x64`)** | Portable `.zip` (`v1.0.4`) | [`Moltskin-1.0.4-Windows-x64.zip`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.4/Moltskin-1.0.4-Windows-x64.zip) | Extract to ASCII path & run `Moltskin.exe` · [`SHA256SUMS.txt`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.4/SHA256SUMS.txt) |
+| **macOS (`arm64`)** | Apple Silicon `.dmg` (`v1.0.6`) | [`Moltskin-1.0.6-macOS-arm64.dmg`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.6/Moltskin-1.0.6-macOS-arm64.dmg) | Developer ID signed & Apple-notarized (37/37 C++ capabilities on `main`, 35/35 in `v1.0.6` DMG) · [`.sha256`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.6/Moltskin-1.0.6-macOS-arm64.dmg.sha256) |
+| **Windows (`x64`)** | Installer `.exe` (`v1.0.6`) | [`Moltskin-1.0.6-Setup-x64.exe`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.6/Moltskin-1.0.6-Setup-x64.exe) | Windows 10/11 Inno Setup 6 installer (`v1.0.6` pending Windows build) · [`SHA256SUMS.txt`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.6/SHA256SUMS.txt) |
+| **Windows (`x64`)** | Portable `.zip` (`v1.0.6`) | [`Moltskin-1.0.6-Windows-x64.zip`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.6/Moltskin-1.0.6-Windows-x64.zip) | Extract to ASCII path & run `Moltskin.exe` · [`SHA256SUMS.txt`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.6/SHA256SUMS.txt) |
 | **Linux (`x86_64`)** | Ubuntu / Debian `.deb` (`v1.0.4`) | [`Moltskin-1.0.4-Linux-x64.deb`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.4/Moltskin-1.0.4-Linux-x64.deb) (`175 MB`) | Self-contained CPython 3.12 + Chromium `159` + AppArmor sandbox (`v1.0.6` pending Linux build) · [`SHA256SUMS-linux.txt`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.4/SHA256SUMS-linux.txt) |
 | **Linux (`x86_64`)** | Portable `.tar.gz` (`v1.0.4`) | [`Moltskin-1.0.4-Linux-x64.tar.gz`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.4/Moltskin-1.0.4-Linux-x64.tar.gz) (`249 MB`) | Extract & run `./moltskin` · [`SHA256SUMS-linux.txt`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.4/SHA256SUMS-linux.txt) |
 
@@ -95,8 +96,8 @@ Desktop builds ship with Chromium `159.0.8154.59` bundled out of the box across 
 
 | Platform | Current Release Status | Kernel & Distribution | Verification Scope |
 | :--- | :--- | :--- | :--- |
-| **macOS (`arm64`)** | **Beta (`v1.0.6`)** | Primary 10-patch Chromium `159` (`158`/`156` archived) · Developer ID signed & Apple-notarized `.dmg` | Local native compile + `35/35` C++ capability probe + `rebrowser-bot-detector` 16/16 + `scripts/verify_moltskin.py` + native CI on [v1.0.6](https://github.com/yushui2022/Moltskin-Browser/releases/tag/v1.0.6) |
-| **Windows (`x64`)** | **Beta (`v1.0.4`)** | Primary 10-patch Chromium `159` (`158`/`156` archived) · Inno Setup `.exe` & Portable `.zip` (unsigned; Azure Trusted Signing ready) | Native Windows `159` build published to [`v1.0.4`](https://github.com/yushui2022/Moltskin-Browser/releases/tag/v1.0.4) with `SHA256SUMS.txt` |
+| **macOS (`arm64`)** | **Beta (`v1.0.6`)** | Primary 10-patch Chromium `159` (`158`/`156` archived) · Developer ID signed & Apple-notarized `.dmg` | Local native compile + `37/37` C++ capability probe + `rebrowser-bot-detector` 16/16 + `scripts/verify_moltskin.py` + native CI on [v1.0.6](https://github.com/yushui2022/Moltskin-Browser/releases/tag/v1.0.6) |
+| **Windows (`x64`)** | **Beta (`v1.0.6`)** | Primary 10-patch Chromium `159` (`158`/`156` archived) · Inno Setup `.exe` & Portable `.zip` (unsigned; Azure Trusted Signing ready) | Native Windows `159` build published to [`v1.0.6`](https://github.com/yushui2022/Moltskin-Browser/releases/tag/v1.0.6) with `SHA256SUMS.txt` |
 | **Linux (`x86_64`)** | **Beta (`v1.0.4`)** | Primary 10-patch Chromium `159.0.8154.59` · Ubuntu/Debian `.deb` & Portable `.tar.gz` (plus source build via `chromium/build_linux.py`) | Native Ubuntu 24.04 x86_64 compile + `31/31` C++ capability probe + real desktop & Xvfb verification published to [`v1.0.4`](https://github.com/yushui2022/Moltskin-Browser/releases/tag/v1.0.4) with `SHA256SUMS-linux.txt` |
 
 ### Core vs. Experimental Scope
@@ -153,7 +154,7 @@ flowchart TB
         AgentUI["Optional Multi-Window LLM Assistant<br/>Approval / Auto / Solo Modes"]
     end
 
-    subgraph Core["Local Daemon · FastAPI on 127.0.0.1 (27 Modular APIRouters)"]
+    subgraph Core["Local Daemon · FastAPI on 127.0.0.1 (28 Modular APIRouters)"]
         direction LR
         Security["Host Allowlist · Origin Check<br/>Constant-Time Bearer Auth"]
         CDP["Python CDP Layer (cdp.py)<br/>Isolated World · Input Simulation"]
@@ -188,6 +189,7 @@ flowchart TB
 > **Maintenance Note**: Vertical workspaces (Social Ops, E-Commerce, Scraper, Sales & Inquiry preview) are classified as **Experimental / Community-Maintained**. Core maintenance prioritizes the patched Chromium `159` kernel, profile/proxy/credential isolation, and generic Agent/MCP browser primitives.
 
 Beyond core profile and kernel management, the local panel includes modular workspaces:
+- **[Find buyers in comments](docs/API.md#comment-discovery)** reads visible comments in selected windows or imports a file. AI or local rules identify purchase requests. Buyers, original comments and reasons go into the existing customer list. Uncertain comments wait for review. Discovery never sends messages.
 - **Proxy Pool & Parser**: Parses standard proxy strings and vendor `curl` snippets (Decodo, Oxylabs, Bright Data, etc.), checks latency/exit IP, and aligns profile timezone/locale to the proxy exit.
 - **Local Credential Vault & TOTP**: Encrypted per-profile credentials, 6-digit TOTP generation, and optional form autofill.
 - **Window Tiling & Synchronizer**: Grid/horizontal/cascade window arrangement and master-to-follower click/scroll/URL broadcast.
@@ -229,13 +231,18 @@ Drive isolated Moltskin profiles directly from **Google Antigravity**, **Claude 
   moltskin-browser site amazon product B09B8V1LZ3
   moltskin-browser site list --format md
   ```
-- **Token-efficient batch execution**: Run multi-step navigation, compact `@N` / `loc=` snapshots, stealth-default interactions (`isolated=True` world + humanized pacing), and `wait_for_human()` 2FA handoffs in a single heredoc without conflicting with Moltskin's built-in AI Control Center:
+- **Auto Dual-Mode Input (`auto` · `fast` · `human`) — Fast on Normal Tasks, Biometric on Social & High-Risk Sites**: Both the dashboard Side Agent and external Agents (`moltskin-browser`, `moltskin-mcp`, Python SDK, HTTP API) share the same underlying CDP input engine (`input_ops.py` + `input_mode.py`). Under the default `--mode auto`, normal web tasks, docs, forms, and local QA automatically run in low-latency **`fast` mode** (direct CDP events preserving `mousemove → mousedown → mouseup → click` ordering, hover-popup dialog safety, and zero artificial pauses), while social media platforms (X, TikTok, Instagram, Xiaohongshu, Douyin, YouTube, LinkedIn, Reddit, etc.) and high-risk commerce/payment/login pages (Amazon, Shopee, Shopify, PayPal, Stripe, `/login`, `/checkout`, `/2fa`) automatically engage **`human` biometric mode** (Fitts/Bézier mouse trajectories, Gaussian hitbox jitter, digraph typing cadence, inertial wheel scrolling, and randomized pacing). Override anytime via `--fast`, `--human`, `--mode auto|fast|human`, or `set_input_mode(...)` inside a script.
+- **Token-efficient batch execution**: Run multi-step navigation, compact `@N` / `loc=` snapshots (`scope="viewport"` for long pages), event-driven `wait_for(..., state="visible|attached|hidden")`, and `wait_for_human()` 2FA handoffs in a single heredoc without conflicting with Moltskin's built-in AI Control Center:
   ```bash
+  # Default --mode auto: fast on normal pages, biometric on social/high-risk platforms
   moltskin-browser run <<'EOF'
   use_profile("YouTube · Channel")
   open_or_reuse_tab("https://www.youtube.com")
-  log(snapshot_text(max_elements=8))
+  log(snapshot_text(scope="viewport", max_elements=12))
   EOF
+
+  # Force maximum speed everywhere (disables both pacing & biometric delays):
+  moltskin-browser run --fast -p "qa-sandbox" -c 'open_or_reuse_tab("https://example.com"); log(snapshot_text())'
   ```
 - **Live Agent Badges in Console**: Calls automatically identify the active agent (`Antigravity`, `Claude`, `Codex`, `Cursor`) and display its live icon badge beside each managed window in the Moltskin dashboard.
 
@@ -338,8 +345,8 @@ with MoltskinClient() as client:
 2. Open the disk image and drag **`Moltskin`** into **`Applications`**.
 3. Launch **`Moltskin`** from Applications (UI language can be switched under **Settings → Interface Language**).
 
-### Option 2: Windows 10 / 11 x64 (`v1.0.4`, Installer `.exe` or Portable `.zip`)
-1. Download [`Moltskin-1.0.4-Setup-x64.exe`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.4/Moltskin-1.0.4-Setup-x64.exe) (installer) or [`Moltskin-1.0.4-Windows-x64.zip`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.4/Moltskin-1.0.4-Windows-x64.zip) (portable) from [GitHub Releases](https://github.com/yushui2022/Moltskin-Browser/releases/tag/v1.0.4) (bundles Chromium `159.0.8154.59`; `158` & `156` kernels can be switched in **Settings → Kernel Manager**).
+### Option 2: Windows 10 / 11 x64 (`v1.0.6`, Installer `.exe` or Portable `.zip`)
+1. Download [`Moltskin-1.0.6-Setup-x64.exe`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.6/Moltskin-1.0.6-Setup-x64.exe) (installer) or [`Moltskin-1.0.6-Windows-x64.zip`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.6/Moltskin-1.0.6-Windows-x64.zip) (portable) from [GitHub Releases](https://github.com/yushui2022/Moltskin-Browser/releases/tag/v1.0.6) (bundles Chromium `159.0.8154.59`; `158` & `156` kernels can be switched in **Settings → Kernel Manager**).
 2. Run the installer, or extract the `.zip` to an ASCII path without spaces and launch **`Moltskin.exe`** (keep your `data\` folder when upgrading).
 
 ### Option 3: Linux x86_64 (`v1.0.4`, Ubuntu/Debian `.deb` or Portable `.tar.gz`)
@@ -393,11 +400,38 @@ python3 scripts/verify_moltskin.py --proxy socks5://user:pass@host:port
 
 ### Reproducible External AI Agent Control Benchmark (`moltskin-browser` vs `ego-lite`)
 
-Single-machine head-to-head observations (`2026-12-10`, macOS arm64, independently executed by Codex CLI across the same 10-task dual-origin fixture — **pure browser automation quality & speed only**, excluding anti-detect fingerprints, proxies, and Moltskin's `site` API shortcuts). Full protocol & local test server: [docs/AGENT_CONTROL_BENCHMARK_VS_EGOLITE.md](docs/AGENT_CONTROL_BENCHMARK_VS_EGOLITE.md) · [scripts/agent_bench_fixture.py](scripts/agent_bench_fixture.py).
+#### 1. Repeatable 25-Round Form & Control Pipeline Benchmark (`2026-12-12`)
 
-> **Fairness note**: Moltskin defaults to humanized pacing (`0.25–0.72 s` inter-action delay + Bezier mouse + per-keystroke typing) for anti-detect safety, while `ego-lite` (`ego-browser 0.6.4.33`, Chromium `158.0.8127.89`) runs at full speed by default. Both **Default (humanized)** and **`--fast`** timings are reported below.
+Measured on the same macOS arm64 machine against `ego-browser 0.6.4.33` (Chromium `158`) using the repeatable loopback fixture ([`scripts/agent_form_bench.py`](scripts/agent_form_bench.py) — full protocol in [docs/AGENT_CONTROL_BENCHMARK_VS_EGOLITE.md](docs/AGENT_CONTROL_BENCHMARK_VS_EGOLITE.md)). Each round navigates, snapshots, fills two fields, selects a `<select>` option, toggles a checkbox, clicks save, verifies `1|Case|Oslo|de|true` (catching missed inputs or duplicate clicks), then clicks a `140 ms` async details trigger and waits for the result.
 
-| Scenario | Moltskin `v1.0.5` (Default · Humanized) | Moltskin `v1.0.5` (`--fast`) | `ego-lite` (`0.6.4.33`) | Notes |
+> **Auto Dual-Mode Fairness Note**: Moltskin defaults to **`--mode auto`** — automatically using **`fast`** on normal forms/docs/localhost and **`human`** biometrics on social & high-risk platforms. Below shows Moltskin in `fast` mode alongside `ego-browser 0.6.4.33` and Moltskin's intentionally unaccelerated `human` biometric reference. Note that the two tools run different Chromium builds (`159` vs. `158`) and window modes; `ego-browser` remains slightly faster on isolated single-step typing/select calls, while Moltskin leads on end-to-end batch pipelines, viewport snapshots, event-driven waits, and multi-window parallelism.
+
+| Benchmark Metric (25-Round Median unless noted) | Moltskin (`fast`) | `ego-browser 0.6.4.33` | Notes |
+| :--- | :---: | :---: | :--- |
+| **Form fill + select + save + verify (Headless)** | **`119 ms`** | — | Preserves `mousemove → mousedown → mouseup → click` order & hover-alert safety |
+| **Full form + `140 ms` async wait (Headless)** | **`284 ms`** | `~455 ms` | ~38% faster than `ego-browser` on this fixture |
+| **Form fill + select + save + verify (Headed)** | **`152 ms`** | — | Visible desktop window |
+| **Full form + `140 ms` async wait (Headed)** | **`328 ms`** (`P95: 372 ms`) | `~455 ms` | ~28% faster than `ego-browser` in visible window |
+| **Cross-process CLI attach + snapshot (15 rounds)** | **`175 ms`** | `360 ms` | ~2.0× faster per standalone CLI turn |
+| **4-window parallel snapshot (12 rounds)** | **`12 ms`** | — | Per-window isolation verified across 4 concurrent tabs |
+| **Per-action process ownership check (100 runs)** | **`0.017 ms`** (`psutil`) | — | Live PID verification on every action (keeps `ps` fallback) |
+| **Removed/replaced `@ref` fail-fast** | **`48 ms`** | — | Prevents silent ref renumbering & accidental mis-clicks |
+| **3,001-button page bottom viewport snapshot (12 rounds)** | **`8.5 ms`** | — | `scope="viewport"` filters visible controls before `max_elements` truncation |
+| **Tab closed during `wait_for`** | **`~140 ms`** error | — | Fails fast with explicit error instead of waiting to timeout or switching tabs |
+| **Biometric `human` mode reference (`--paced`, 5 rounds)** | `~5.7 s` | N/A | Intentionally preserves realistic Fitts/Bézier & digraph timings on social/high-risk sites |
+
+Reproduce locally against any running Moltskin profile:
+
+```bash
+python -m scripts.agent_form_bench --profile bench-eval --rounds 25
+python -m scripts.agent_form_bench --profile bench-eval --rounds 5 --paced
+```
+
+#### 2. 10-Task Adversarial Cross-Origin & Open-Web Observations (`2026-12-10`)
+
+Single-machine head-to-head observations (macOS arm64, independently executed by Codex CLI across the same 10-task dual-origin fixture — **pure browser automation quality & speed only**, excluding anti-detect fingerprints, proxies, and Moltskin's `site` API shortcuts). Full protocol & local test server: [docs/AGENT_CONTROL_BENCHMARK_VS_EGOLITE.md](docs/AGENT_CONTROL_BENCHMARK_VS_EGOLITE.md) · [scripts/agent_bench_fixture.py](scripts/agent_bench_fixture.py).
+
+| Scenario | Moltskin (`human` · Biometric) | Moltskin (`--fast`) | `ego-lite` (`0.6.4.33`) | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | **Multi-control form (`httpbin.org/forms/post`)** | `11.23 s` CLI (`605` snapshot chars) | **`1.93 s`** CLI (`605` chars) | `2.23 s` CLI (`1,395` chars) | Accessible `<label>` names on all controls; 2.3× more compact snapshot |
 | **Long page snapshot (`news.ycombinator.com`)** | **`7,385` chars** (`4.42 s` E2E) | **`7,385` chars** (**`3.52 s`** E2E) | `36,685` / `44,429` chars (`3.67 s` E2E) | 5–6× lower snapshot context footprint; 2,000-row table snapshot: `13.6 ms` |
@@ -434,12 +468,12 @@ uv run python chromium/run_native_acceptance.py \
 ```text
 Moltskin/
 ├── chromium/                 # Pinned Chromium 159.0.8154.59 build, rebase, SLA & native acceptance scripts
-│   └── patches/              # 0001..0010 (10 orthogonal C++ subsystem patches, 100 Chromium files, +4,582/-73 diff lines)
+│   └── patches/              # 0001..0010 (10 orthogonal C++ subsystem patches, 100 Chromium files, +4,833/-73 diff lines)
 ├── moltskin/
 │   ├── _chromium/            # Namespaced standalone kernel catalog & helpers shipped inside PyPI wheels
 │   ├── _platforms/           # Host OS process, window & directory-lock adapters (macOS / Windows / Linux)
 │   ├── services/core/        # FastAPI core, ProxyBridge, Fernet/OS secret store, Sans-I/O cdp_ops, Python CDP & MCP server (63 tools)
-│   ├── services/routers/     # 27 modular FastAPI domain APIRouters
+│   ├── services/routers/     # 28 modular FastAPI domain APIRouters
 │   └── client.py             # Python SDK client
 ├── packages/js/              # Zero-dependency Node.js / TypeScript SDK & CLI
 ├── release/                  # macOS notarized DMG packager & Windows launcher/Inno Setup scripts

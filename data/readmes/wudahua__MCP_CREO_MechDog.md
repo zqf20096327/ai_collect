@@ -1,12 +1,12 @@
-# MCP_CREO_MechDog 0.68.0
+# MCP_CREO_MechDog 0.71.1
 
-![version](https://img.shields.io/badge/version-0.68.0-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![platform](https://img.shields.io/badge/platform-Windows%20x64-lightgrey) ![python](https://img.shields.io/badge/python-3.12%2B-blue) ![Creo](https://img.shields.io/badge/Creo-9%20%2F%2010%20%2F%2012-orange) ![MCP](https://img.shields.io/badge/MCP-stdio-purple)
+![version](https://img.shields.io/badge/version-0.71.1-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![platform](https://img.shields.io/badge/platform-Windows%20x64-lightgrey) ![python](https://img.shields.io/badge/python-3.12%2B-blue) ![Creo](https://img.shields.io/badge/Creo-9%20%2F%2010%20%2F%2012-orange) ![MCP](https://img.shields.io/badge/MCP-stdio-purple)
 
-当前正式版 **0.68.0**（2026-12-12 MINOR，公开工具 126，内置种子 12 枚）。本版交付越野车车轮总成跨软件 TXT-only 实建反馈修复与性能优化：修复装配体干涉检查（`check_interference`）零干涉误回退 AABB 误报与 Creo 10 跨装配缓存串读、`creo_get_job(detail="poll"/"compact")` 完整透出干涉裁决字段、新增独立只读工具 `creo_check_interference`，以及 `creo_set_material` 纯材料变更轻量化免重复全量巡检（183 特征零件 56.2 s → 1.47 s，提速 38.3×）并改用非弃用 `ProMaterialPropertySet` 修复更新已有材料报 `-2`。[BUG-276](docs/work-items/BUG-276.md)、[FEAT-154](docs/work-items/FEAT-154.md) · [版本说明](docs/release-notes/RELEASE_NOTES_0.68.0.md) · [GitHub Release](https://github.com/wudahua/MCP_CREO_MechDog/releases/tag/v0.68.0)
+当前正式版 **0.71.1**（2026-12-13 PATCH，公开工具 130 / 默认 compact 16，内置种子 12 枚）。本版紧急修复 `v0.71.0` 实测反馈三项高优问题：`tool_profile="compact"` 白名单补齐 `creo_get_job` 与 `creo_get_recipe`（16 核心工具，仍削减 91.81% 握手 Token）、修复 12s 内联完成时静默降级 `response_detail="full"` 为 `compact`、修复满板厚相切圆角 `created_surface_area_mm2` 误报 `0.0` 并为 `step_verifications` 补充 `label`。[BUG-281](docs/work-items/BUG-281.md) · [版本说明](docs/release-notes/RELEASE_NOTES_0.71.1.md) · [GitHub Release](https://github.com/wudahua/MCP_CREO_MechDog/releases/tag/v0.71.1)
 
 > 让 AI 客户端通过 MCP，直接在 Creo Parametric 里创建**原生可编辑的参数化特征**——不是导出死网格，也不是脚本录屏模拟。
 
-**MCP_CREO_MechDog** 是由 **[机械狗社区](https://mechdog.cn/about.html)** 发起并开源的本地 MCP 服务（stdio）。它把 PTC Creo 官方 C/C++ Pro/TOOLKIT 封装成标准工具（当前 126 个公开工具，完整清单以运行时 `creo_capabilities` 为准），让 **WorkBuddy、Claude Desktop、Cursor** 等 AI 客户端可以直接听懂你的自然语言，在本机 Creo 中生成带草图、尺寸、约束与特征树的 `.prt` / `.asm` 并保存校验。
+**MCP_CREO_MechDog** 是由 **[机械狗社区](https://mechdog.cn/about.html)** 发起并开源的本地 MCP 服务（stdio）。它把 PTC Creo 官方 C/C++ Pro/TOOLKIT 封装成标准工具（当前 130 个公开工具，完整清单以运行时 `creo_capabilities` 为准），让 **WorkBuddy、Claude Desktop、Cursor** 等 AI 客户端可以直接听懂你的自然语言，在本机 Creo 中生成带草图、尺寸、约束与特征树的 `.prt` / `.asm` 并保存校验。
 
 - **适合**：参数化零件快速建模、批量改尺寸/出变体、AI 驱动的「草图 → 实体/钣金 → 孔/圆角 → 装配 → 工程图」工作流、接管已有模型继续修改。
 - **不适合**：高度依赖手工交互的复杂自由曲面造型、没有真实 Creo 与许可的「纯云端建模」。
@@ -109,6 +109,20 @@
 
 </details>
 
+### 给 AI 用的建模 skill（推荐）
+
+仓库自带调用端建模手册 [`.agents/skills/creo-modeling/`](.agents/skills/creo-modeling/SKILL.md)：建模主流程、圆角分组、平面引用、切除方向、读 job 结果等决策表和踩坑经验。支持 skill 的 AI 客户端在本仓库目录下会自动加载；改 MCP 源码则用另一个 skill `creo-mechdog-dev`。
+
+想在其他目录建模时也自动加载，可把它链接到客户端的全局 skill 目录（按你实际使用的客户端选择）：
+
+```powershell
+$src = 'C:\MCP_CREO_MechDog\.agents\skills\creo-modeling'   # 改成你的仓库路径
+cmd /c mklink /J "$env:USERPROFILE\.codex\skills\creo-modeling" $src
+cmd /c mklink /J "$env:USERPROFILE\.workbuddy\skills\creo-modeling" $src
+```
+
+这份手册会随每次建模经验持续更新（见其中“经验回写”一节），用目录链接可自动跟随仓库更新。
+
 ---
 
 ## 关于我们 · 机械狗社区
@@ -146,6 +160,7 @@
 | --- | --- |
 | 安装、编译排错与版本升级 | [docs/INSTALL.md](docs/INSTALL.md) |
 | 查阅工具参数、引用格式与放样预检 | [docs/REFERENCE_SYNTAX.md](docs/REFERENCE_SYNTAX.md) |
+| 让 AI 少走弯路：调用端建模流程与踩坑经验 | [.agents/skills/creo-modeling/](.agents/skills/creo-modeling/SKILL.md) |
 | 找可直接参考的建模方案样例 | [examples/](examples/) |
 | 确认各 Creo 版本的已测/未测范围 | [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) |
 | 种子库说明 / 换电脑或迁移 Agent | [docs/SEED_LIBRARY.md](docs/SEED_LIBRARY.md)、[docs/MIGRATION.md](docs/MIGRATION.md) |

@@ -16,7 +16,7 @@
 </div>
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-![Papers Count](https://img.shields.io/badge/Research%20Papers-365+-b31b1b)
+![Papers Count](https://img.shields.io/badge/Research%20Papers-417-b31b1b)
 ![Last Update](https://img.shields.io/github/last-commit/VoltAgent/awesome-ai-agent-papers?label=Last%20update)
 [![Discord](https://img.shields.io/discord/1361559153780195478.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2)](https://s.voltagent.dev/discord)
 
@@ -47,17 +47,11 @@ Hundreds of papers are published on arXiv every week, and a growing number of th
 
 ### Table of Contents
 
-- [Multi-Agent](#multi-agent) (53)
-- [Memory & RAG](#memory--rag) (59)
-- [Multi-Agent](#multi-agent) (54)
-- [Memory & RAG](#memory--rag) (57)
-- [Eval & Observability](#eval--observability) (87)
-- [Agent Tooling](#agent-tooling) (98)
-- [Eval & Observability](#eval--observability) (91)
-- [Agent Tooling](#agent-tooling) (97)
-- [AI Agent Security](#ai-agent-security) (83)
-- [Agent Tooling](#agent-tooling) (100)
-- [AI Agent Security](#ai-agent-security) (82)
+- [Multi-Agent](#multi-agent) (66)
+- [Memory & RAG](#memory--rag) (63)
+- [Eval & Observability](#eval--observability) (94)
+- [Agent Tooling](#agent-tooling) (109)
+- [AI Agent Security](#ai-agent-security) (85)
 
 <br>
 
@@ -90,12 +84,13 @@ You ship products with AI, but every launch still dies quietly because nobody po
 <br/>
 
 <details open id="multi-agent">
-<summary><h3 style="display:inline">Multi-Agent (57)</h3></summary>
+<summary><h3 style="display:inline">Multi-Agent (66)</h3></summary>
 
 <br>
 
 | Paper | arXiv ID |
 |---|:---:|
+| **[LatComm: Reusable Context Compression for Latent Communication between Large Language Models](https://arxiv.org/pdf/2610.26840)** - One frozen LLM compresses a context once, without seeing the question, into a fixed-size latent packet, and a different frozen LLM reads that packet through gated cross-attention. The same packet can then be reused across many questions and across receiver models. | <a href="https://arxiv.org/abs/2610.26840"><img src="https://img.shields.io/badge/arXiv-2610.26840-b31b1b.svg" alt="arXiv" /></a> |
 | **[Can AI Agents Make Open-Ended Scientific Discovery? Evidence from Station](https://arxiv.org/pdf/2610.08927)** - Studies open-ended machine-learning research in Station, where agents choose research directions, run experiments, discuss ideas, and publish papers that other agents build on. | <a href="https://arxiv.org/abs/2610.08927"><img src="https://img.shields.io/badge/arXiv-2610.08927-b31b1b.svg" alt="arXiv" /></a> |
 | Paper | arXiv ID |
 |---|:---:|
@@ -169,13 +164,15 @@ You ship products with AI, but every launch still dies quietly because nobody po
 <br>
 
 <details open id="memory--rag">
-<summary><h3 style="display:inline">Memory & RAG (59)</h3></summary>
+<summary><h3 style="display:inline">Memory & RAG (63)</h3></summary>
 
 <br>
 
 | Paper | arXiv ID |
 |---|:---:|
+| **[Programmatic Multimodal Memory: Learning to Read Long Videos with Code](https://arxiv.org/pdf/2611.41408)** - The system saves timestamped captions and transcripts at several levels of detail. To answer a question, a model writes Python to find relevant moments and asks a vision model to inspect the clips it selects. | <a href="https://arxiv.org/abs/2611.41408"><img src="https://img.shields.io/badge/arXiv-2611.41408-b31b1b.svg" alt="arXiv" /></a> |
 | **[Who Remembers What? Multi-Granularity Memory Extraction for Multi-User, Multi-Agent Interaction](https://arxiv.org/pdf/2611.10439)** - Turns trajectories from many users and different agents into lessons, and tags each lesson with who it applies to (one user-agent pair, a user, an agent, or everyone) so useful lessons get shared while private user facts stay put. Comes with CrossLearnBench, which pairs coding and terminal tasks with user preferences and privacy probes. | <a href="https://arxiv.org/abs/2611.10439"><img src="https://img.shields.io/badge/arXiv-2611.10439-b31b1b.svg" alt="arXiv" /></a> |
+| **[Compaction, Decay and Reinforcement in a Two-Tier Conversational Memory: A Paired Evaluation Against Retrieval-Augmented Generation](https://arxiv.org/pdf/2611.09807)** - Stores dated facts that fade when unused and strengthen when recalled. It scored 71.4% versus 64.6% for transcript retrieval on four LoCoMo categories using 34% fewer prompt tokens, but the lead was statistically inconclusive across all five. | <a href="https://arxiv.org/abs/2611.09807"><img src="https://img.shields.io/badge/arXiv-2611.09807-b31b1b.svg" alt="arXiv" /></a> |
 | **[SPARK: Adaptive Parametric Knowledge Participation for Faithful Retrieval-Augmented Generation](https://arxiv.org/pdf/2606.27786)** - Keeps the LLM frozen and trains a tiny policy (about 0.01% extra parameters) that turns each FFN sublayer's contribution up or down at every decoding step, so a RAG model leans on the retrieved text instead of conflicting knowledge stored in its weights. Across six datasets it gives more faithful answers than competitive baselines. | <a href="https://arxiv.org/abs/2606.27786"><img src="https://img.shields.io/badge/arXiv-2606.27786-b31b1b.svg" alt="arXiv" /></a> |
 | **[Corpus2Skill: Don't Retrieve, Navigate — Distilling Enterprise Knowledge into Navigable Agent Skills for QA and RAG](https://arxiv.org/pdf/2604.14572)** - Compiles a corpus offline into a hierarchical tree of Agent Skills that the LLM agent navigates at query time, replacing retrieval with skill-tree traversal. | <a href="https://arxiv.org/abs/2604.14572"><img src="https://img.shields.io/badge/arXiv-2604.14572-b31b1b.svg" alt="arXiv" /></a> |
 | **[Semantic Level of Detail for Knowledge Graphs: Discovering Abstraction Boundaries via Spectral Heat Diffusion](https://arxiv.org/pdf/2603.08965)** - Gives an agent a continuous zoom control over a knowledge graph, so it can move between broad and detailed views without hand-tuning a community-detection resolution parameter. Proves the abstraction levels stay consistent as it zooms and shows stable boundary detection on noisy graphs. | <a href="https://arxiv.org/abs/2603.08965"><img src="https://img.shields.io/badge/arXiv-2603.08965-b31b1b.svg" alt="arXiv" /></a> |
@@ -242,12 +239,14 @@ You ship products with AI, but every launch still dies quietly because nobody po
 <br>
 
 <details id="eval--observability">
-<summary><h3 style="display:inline">Eval & Observability (91)</h3></summary>
+<summary><h3 style="display:inline">Eval & Observability (94)</h3></summary>
 
 <br>
 
 | Paper | arXiv ID |
 |---|:---:|
+| **[AgentPProf: Semantic Profiler for Long Horizon AI Agents](https://arxiv.org/pdf/2609.20301)** - Tracks where long-running agents spend tokens and time, and which tasks or tool calls cause system side effects. It connects model requests with process activity so those costs can be traced back to the work that caused them. | <a href="https://arxiv.org/abs/2609.20301"><img src="https://img.shields.io/badge/arXiv-2609.20301-b31b1b.svg" alt="arXiv" /></a> |
+| **[Bench-DoReMi: Can LLMs Repair Domain Models with Missing Information?](https://arxiv.org/pdf/2612.04093v1)** - Tests whether LLM agents can fix recurring errors by editing the weights of 65 faulty models without hurting performance on other inputs. Success fell from 62% with a known fault and a runnable model to 4% with weights alone. | <a href="https://arxiv.org/abs/2612.04093v1"><img src="https://img.shields.io/badge/arXiv-2612.04093-b31b1b.svg" alt="arXiv" /></a> |
 | **[AgentRoboCritic: Understanding the Capability of Frontier Agents on Direct Robot Control](https://arxiv.org/pdf/2611.26613)** - Studies frontier agents such as GPT-6 Astra that control robots directly with low-level numerical actions across 12 manipulation benchmarks, where a critic labels each action's outcome and failure mode against the local intent the agent states with it. Agents recover 57.7% of failed actions by the end of the episode, and Grasp accounts for 54.4% of failed actions. | <a href="https://arxiv.org/abs/2611.26613"><img src="https://img.shields.io/badge/arXiv-2611.26613-b31b1b.svg" alt="arXiv" /></a> |
 | **[Measuring AI Agents as Teammates with Collaborative Intelligence](https://arxiv.org/pdf/2611.02633v1)** - Evaluates AI agents as teammates across eight dimensions, scoring them on tasks they can solve alone. The benchmark has 160 public tasks and 80 held-out tasks. | <a href="https://arxiv.org/abs/2611.02633v1"><img src="https://img.shields.io/badge/arXiv-2611.02633-b31b1b.svg" alt="arXiv" /></a> |
 | **[FeatureBench: Benchmarking Agentic Coding for Complex Feature Development](https://arxiv.org/pdf/2602.10975)** - Evaluates coding agents on complex feature implementation across real repositories using executable tests. Its test-driven construction method extracts feature-level tasks that can span multiple commits and pull requests. | <a href="https://arxiv.org/abs/2602.10975"><img src="https://img.shields.io/badge/arXiv-2602.10975-b31b1b.svg" alt="arXiv" /></a> |
@@ -333,9 +332,4 @@ You ship products with AI, but every launch still dies quietly because nobody po
 | **[GUITester: Enabling GUI Agents for Exploratory Defect Discovery](https://arxiv.org/pdf/2601.04500v1)** - Proposes a multi-agent framework for autonomous exploratory GUI testing that decouples navigation from verification via planning-execution and hierarchical reflection modules. | <a href="https://arxiv.org/abs/2601.04500v1"><img src="https://img.shields.io/badge/arXiv-2601.04500-b31b1b.svg" alt="arXiv" /></a> |
 | **[Agent Drift: Quantifying Behavioral Degradation in Multi-Agent LLM Systems](https://arxiv.org/pdf/2601.04170v1)** - Introduces the concept of agent drift and a composite metric framework for quantifying semantic, coordination, and behavioral degradation in multi-agent LLM systems over extended interactions. | <a href="https://arxiv.org/abs/2601.04170v1"><img src="https://img.shields.io/badge/arXiv-2601.04170-b31b1b.svg" alt="arXiv" /></a> |
 | **[M3MAD-Bench: Are Multi-Agent Debates Really Effective Across Domains and Modalities?](https://arxiv.org/pdf/2601.02854v1)** - Introduces a unified benchmark for evaluating Multi-Agent Debate methods across multiple domains, modalities, and efficiency metrics including token consumption and inference time. | <a href="https://arxiv.org/abs/2601.02854v1"><img src="https://img.shields.io/badge/arXiv-2601.02854-b31b1b.svg" alt="arXiv" /></a> |
-| **[Why LLMs Aren't Scientists Yet: Lessons from Four Autonomous Research Attempts](https://arxiv.org/pdf/2601.03315v1)** - Documents six recurring failure modes across four end-to-end attempts at autonomous ML research using a pipeline of LLM agents mapped to stages of the scientific workflow. | <a href="https://arxiv.org/abs/2601.03315v1"><img src="https://img.shields.io/badge/arXiv-2601.03315-b31b1b.svg" alt="arXiv" /></a> |
-| **[LongDA: Benchmarking LLM Agents for Long-Document Data Analysis](https://arxiv.org/pdf/2601.02598v2)** - Introduces a data analysis benchmark for evaluating LLM agents under documentation-intensive analytical workflows requiring long document navigation and multi-step computation. | <a href="https://arxiv.org/abs/2601.02598v2"><img src="https://img.shields.io/badge/arXiv-2601.02598-b31b1b.svg" alt="arXiv" /></a> |
-| **[The Rise of Agentic Testing: Multi-Agent Systems for Robust Software Quality Assurance](https://arxiv.org/pdf/2601.02454v1)** - Proposes a closed-loop multi-agent testing framework with generation, execution analysis, and review optimization agents for autonomous software test refinement. | <a href="https://arxiv.org/abs/2601.02454v1"><img src="https://img.shields.io/badge/arXiv-2601.02454-b31b1b.svg" alt="arXiv" /></a> |
-| **[Project Ariadne: A Structural Causal Framework for Auditing Faithfulness in LLM Agents](https://arxiv.org/pdf/2601.02314v1)** - Proposes a causal framework using structural causal models and counterfactual interventions to audit whether reasoning traces in LLM agents are faithful generative drivers or post-hoc rationalizations. | <a href="https://arxiv.org/abs/2601.02314v1"><img src="https://img.shields.io/badge/arXiv-2601.02314-b31b1b.svg" alt="arXiv" /></a> |
-| **[ReliabilityBench: Evaluating LLM Agent Reliability Under Production-Like Stress Conditions](https://arxiv.org/pdf/2601.06112v1)** - Introduces a benchmark for evaluating agent reliability across consistency, robustness to perturbations, and fault tolerance under chaos-engineering-style tool failure injection. | <a href="https://arxiv.org/abs/2601.06112v1"><img src="https://img.shields.io/badge/arXiv-2601.06112-b31b1b.svg" alt="arXiv" /></a> |
-| **[MAESTRO: Multi-Agent Evaluation Suite for Testing, Reliability, and Observability](https://arxiv.org/pdf/2601.00481v1)** - Introduces an evaluation suite that standardizes MAS configuration and execution, exports framework-agnostic execution traces, and enables syst
+| **[Why LLMs Aren't Scientists Yet: Lessons from Four Autonomous Research Attempts](https://arxiv.org/pdf/2601.03315v1)** - Documents six recurring failure modes across four end-to-end attempts at autonomous ML research using a pipeline of LLM

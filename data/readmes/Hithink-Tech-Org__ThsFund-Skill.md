@@ -1,7 +1,7 @@
 <h1 align="center">同花顺爱基金 Skill (<code>thsfund</code>)</h1>
 
 <p align="center">
-  <strong>别只让 AI 帮你分析基金了，现在可以直接让它查持仓、下单、跑定投。</strong>
+  <strong>别只让 AI 帮你分析基金了：直连爱基金查真实持仓、避开 7 天 1.5% 赎回费，走同花顺钱包享大部分场外基金 0 折免申购费。</strong>
 </p>
 
 <p align="center">
@@ -12,6 +12,7 @@
   <a href="SKILL.md"><img src="https://img.shields.io/badge/Skill-v0.3.0-d92b32" alt="Skill v0.3.0"></a>
   <a href="references/install/install.md"><img src="https://img.shields.io/badge/Python-3.7%2B-3776ab" alt="Python 3.7+"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License"></a>
+  <a href="#用起来什么体验"><img src="https://img.shields.io/badge/%E9%92%B1%E5%8C%85%E7%94%B3%E8%B4%AD-%E5%A4%A7%E9%83%A8%E5%88%86%E5%9F%BA%E9%87%910%E6%8A%98-e11d48" alt="钱包申购大部分基金0折"></a>
   <a href="https://github.com/Hithink-Tech-Org/Financial-API"><img src="https://img.shields.io/badge/%E9%87%91%E8%9E%8D%E6%95%B0%E6%8D%AE-Financial--API-0f766e" alt="金融数据 Financial-API"></a>
 </p>
 
@@ -27,10 +28,21 @@
   <img src="assets/demo-zh.gif" alt="ThsFund-Skill 终端查持仓、赎回费提醒与人工二次确认演示" width="840">
 </p>
 
-`thsfund` 是同花顺爱基金官方交易 Agent Skill（仓库自带 Python SDK）。装进支持 Agent Skills 的 AI 工具后，查持仓、买卖基金、撤单都能直接打字搞定，不用来回切 App。
+`thsfund` 是同花顺爱基金官方交易 Agent Skill（仓库自带 Python SDK）。装进支持 Agent Skills 的 AI 工具后，查持仓、避开 7 天 1.5% 赎回费、买卖基金和撤单都能直接打字搞定；通过**同花顺钱包申购大部分场外基金享 0 折免申购费**（对比普通渠道常规 1 折，长期定投省下真金白银），不用来回切 App。
+
+> [!NOTE]
+> **担心让 AI 动真钱？完全可以只用「纯只读模式」**：默认全程只读不下单——不确认交易也能 1 分钟做持仓重仓穿透体检、核查 `<7 天` 1.5% 惩罚性赎回费雷区。
 
 > [!TIP]
 > 行情、净值、财务等金融数据可以从 [Financial-API](https://github.com/Hithink-Tech-Org/Financial-API)（`hithink-finance`）获取。两个搭着用，从看数据到下单全在 AI 里完成。
+
+## 3 秒看懂：和在手机 App 里手动买基有什么区别
+
+| 日常场景 | 传统手机 App 手动操作 | AI + `ThsFund-Skill` |
+| :--- | :--- | :--- |
+| **申购手续费** | 常规渠道大多 1 折，容易多花钱 | **走同花顺钱包，大部分场外基金享 0 折免申购费** |
+| **7 天 1.5% 赎回费** | 很容易忘算持有天数，手滑亏掉 1.5% | **卖出前自动核对每笔份额持有天数并标红预警** |
+| **多基重仓穿透** | 逐只翻季报对比前十大重仓，耗时费力 | **纯只读模式 1 分钟穿透持仓集中度，零资金风险** |
 
 ## 用起来什么体验
 
@@ -113,3 +125,12 @@ aijijin --version   # 输出 0.3.0 即成功，旧版升级加 --force-reinstall
 | [examples/](examples/) | 3 套拿来即用的基民实战案例（持仓体检 · 避开7天赎回费 · 纪律定投） |
 | [scripts/](scripts/) | 版本更新校验与升级脚本 |
 | [vendor/](vendor/) | 随包提供的 `aijijin-sdk` 安装包 |
+
+## Star 趋势
+
+<a href="https://www.star-history.com/#Hithink-Tech-Org/ThsFund-Skill&amp;Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Hithink-Tech-Org/ThsFund-Skill&amp;type=Date&amp;theme=dark">
+    <img src="https://api.star-history.com/svg?repos=Hithink-Tech-Org/ThsFund-Skill&amp;type=Date" alt="Hithink-Tech-Org/ThsFund-Skill 的 GitHub Star 趋势">
+  </picture>
+</a>

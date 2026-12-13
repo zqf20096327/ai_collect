@@ -9,8 +9,8 @@ Multi-format bidirectional translation proxy for LLM APIs. Translates between Op
 ```bash
 # Create your config
 mkdir -p ~/.rosetta-llm
-cp config.example.jsonc ~/.rosetta-llm/config.json
-# Edit ~/.rosetta-llm/config.json with your providers and API keys
+cp config.example.toml ~/.rosetta-llm/config.toml
+# Edit ~/.rosetta-llm/config.toml with your providers; keys come from env vars
 
 # Run instantly
 uvx rosetta-llm
@@ -19,10 +19,10 @@ uvx rosetta-llm
 Or point to a custom config:
 
 ```bash
-uvx rosetta-llm --config /path/to/config.json
+uvx rosetta-llm --config /path/to/config.toml
 
 # Equivalent via env var:
-ROSETTA_CONFIG=/path/to/config.json uvx rosetta-llm
+ROSETTA_CONFIG=/path/to/config.toml uvx rosetta-llm
 ```
 
 ### uv tool install (persistent)
@@ -30,7 +30,7 @@ ROSETTA_CONFIG=/path/to/config.json uvx rosetta-llm
 ```bash
 uv tool install rosetta-llm
 rosetta-llm --help
-rosetta-llm --config ~/my-config.json --port 9999
+rosetta-llm --config ~/my-config.toml --port 9999
 ```
 
 ### Command line
@@ -45,14 +45,14 @@ Options for `serve` and `check` (each overrides the config; precedence: flag > c
 
 | Option | Default |
 |--------|---------|
-| `--config`, `-c PATH` | `$ROSETTA_CONFIG`, else `~/.rosetta-llm/config.json` |
+| `--config`, `-c PATH` | see [Configuration](#configuration) for which file is read |
 | `--host HOST` | `127.0.0.1` |
 | `--port`, `-p PORT` | `7860` |
 | `--log-level {debug,info,warning,error}` | `info` |
 | `--log-completed` / `--no-log-completed` | off (see [Logging](#logging)) |
 | `--log-headers` / `--no-log-headers` | off; debug only |
 | `--log-bodies` / `--no-log-bodies` | off; debug only |
-| `--allow-unauthenticated` | off: a non-loopback host needs `proxy.api_keys` |
+| `--allow-unauthenticated` | off: a non-loopback host needs `proxy.api_keys` or `proxy.api_keys_env` |
 | `--proxy-headers` / `--no-proxy-headers` | off |
 | `--forwarded-allow-ips IPS` | `127.0.0.1` |
 
@@ -68,28 +68,28 @@ A missing, unreadable or invalid config, or an unsafe bind, prints the reason an
 
 ### Docker
 
-The image binds `0.0.0.0` inside the container, so the mounted config must set `proxy.api_keys` (or `proxy.allow_unauthenticated: true` when another layer authenticates) — otherwise the proxy refuses to start. Publish the port on loopback unless other machines need it:
+The image binds `0.0.0.0` inside the container, so the mounted config must set `proxy.api_keys_env` or `proxy.api_keys` (or `proxy.allow_unauthenticated = true` when another layer authenticates) — otherwise the proxy refuses to start. Publish the port on loopback unless other machines need it:
 
-```json
-{
-  "proxy": {"api_keys": ["sk-proxy-change-me"]},
-  "providers": {"...": "..."}
-}
+```toml
+[proxy]
+api_keys_env = ["ROSETTA_API_KEY"]
 ```
 
 ```bash
 docker run -p 127.0.0.1:7860:7860 \
-  -v ~/.rosetta-llm/config.json:/app/config.json \
+  -v ~/.rosetta-llm/config.toml:/app/config.toml \
+  -e ROSETTA_CONFIG=/app/config.toml \
+  -e ROSETTA_API_KEY=sk-proxy-change-me \
   -e ANTHROPIC_API_KEY=sk-ant-... \
   -e OPENAI_API_KEY=sk-... \
   ghcr.io/lokesh-chimakurthi/rosetta-llm:latest
 ```
 
-Clients then send `Authorization: Bearer sk-proxy-change-me` or `x-api-key: sk-proxy-change-me`.
+The image defaults `ROSETTA_CONFIG` to `/app/config.json`, so a mounted JSON config keeps working (deprecated) without the `-e ROSETTA_CONFIG` line. Clients then send `Authorization: Bearer sk-proxy-change-me` or `x-api-key: sk-proxy-change-me`.
 
 ### Network exposure and authentication
 
-- `host` defaults to `127.0.0.1`. Binding any non-loopback address with no `proxy.api_keys` is refused at startup (exit status 2) unless `proxy.allow_unauthenticated` is true.
+- `host` defaults to `127.0.0.1`. Binding any non-loopback address with no `proxy.api_keys` or `proxy.api_keys_env` is refused at startup (exit status 2) unless `proxy.allow_unauthenticated` is true.
 - With keys configured, every request needs `Authorization: Bearer <key>` or `x-api-key: <key>` matching any key, except `/health`, `/docs`, `/docs/oauth2-redirect` and `/openapi.json`. A 401 uses the error envelope of the API the path belongs to (Anthropic for `/v1/messages*`, and for `/v1/models*` when `anthropic-version` is sent).
 - `X-Forwarded-*` headers are ignored unless `proxy.trust_proxy_headers` is true, and then only from `proxy.forwarded_allow_ips` (default `127.0.0.1`).
 - Precedence for each of these: CLI flag (`--host`, `--allow-unauthenticated`, `--proxy-headers/--no-proxy-headers`, `--forwarded-allow-ips`) > config > default.
@@ -102,6 +102,85 @@ cd rosetta-llm
 uv sync
 python -m rosetta
 ```
+
+## Configuration
+
+Rosetta reads one [TOML 1.0](https://toml.io/en/v1.0.0) file. Which file — precedence: `--config` > `ROSETTA_CONFIG` > `~/.rosetta-llm/config.toml` > `~/.rosetta-llm/config.json` (deprecated). [`config.example.toml`](config.example.toml) shows every table. Its first line, `#:schema <url>`, binds [`config.v2.schema.json`](config.v2.schema.json) in editors that support the [directive](https://taplo.tamasfe.dev/configuration/directives.html) (Taplo, Even Better TOML), for completion and validation as you type.
+
+Every table rejects unknown keys and values of the wrong type (`"yes"` is not a boolean, `"600"` is not a number), and an invalid file stops startup (exit status 2) with each failing key's dotted path, for example `providers.openai.timeout.conect: Extra inputs are not permitted`. `rosetta-llm check` validates a file without serving.
+
+Connection settings live under `[providers.<key>]`; per-model settings live in a separate top-level `[models."<provider>/<model>"]` table keyed by the id clients send, so nesting stays two levels deep and a model cannot be configured twice.
+
+| Key | Default | Meaning |
+|-----|---------|---------|
+| `host` | `"127.0.0.1"` | Bind address |
+| `port` | `7860` | Bind port |
+| `log_level` | `"info"` | `debug`, `info`, `warning` or `error` (see [Logging](#logging)) |
+| `log_completed` | `false` | Also log `request_completed` for every request |
+| `log_headers`, `log_bodies` | `false` | At debug: add headers (credentials and every header value the config sets redacted) or bodies (first 64 KiB) |
+| `default_provider` | none | Provider for bare model names with no `<provider>/` prefix (see [Model ID Format](#model-id-format)) |
+| `[aliases]` | `{}` | Model id a client sends → the `<provider>/<model>` it means; a target cannot itself be an alias |
+| `[proxy] api_keys` | `[]` | Keys clients may send (Bearer or `x-api-key`) |
+| `[proxy] api_keys_env` | `[]` | Environment variables holding more keys |
+| `[proxy] allow_unauthenticated` | `false` | Serve a non-loopback host without keys |
+| `[proxy] trust_proxy_headers` | `false` | Honour `X-Forwarded-*` from `forwarded_allow_ips` |
+| `[proxy] forwarded_allow_ips` | `"127.0.0.1"` | Comma-separated IPs trusted for proxy headers |
+| `[proxy] max_request_bytes` | `33554432` (32 MiB, Anthropic's Messages limit) | Larger request bodies are refused with a 413 before parsing |
+| `[providers.<key>] format` | required | `openai_chat`, `openai_responses` or `anthropic` |
+| `[providers.<key>] base_url` | required | Provider root, an `http://` or `https://` URL (checked at load); Rosetta appends `/chat/completions`, `/responses` or `/messages` |
+| `[providers.<key>] api_key` / `api_key_env` | none | The key, or the variable holding it; at most one. With neither, no credential header is sent (local servers) |
+| `[providers.<key>] extra_headers` | `{}` | Headers added to every upstream request |
+| `[providers.<key>] extra_headers_env` | `{}` | Header name → variable holding its value; a header cannot be in both tables |
+| `[providers.<key>] forward_headers` | `["anthropic-*"]` for `anthropic`, `[]` otherwise | Inbound headers sent on; see [Headers forwarded upstream](#headers-forwarded-upstream) |
+| `[providers.<key>]` / `[models."<p>/<m>"]` `request_defaults`, `request_overrides`, `drop_params` | none | See [Request parameters](#request-parameters) |
+| `[providers.<key>] discover` | `false` | List the upstream's models on `/v1/models` |
+| `[providers.<key>] timeout` | `{ connect = 30, read = 600, pool = 10 }` | Seconds per phase; `write` defaults to `read`; `pool` is the wait for a free connection |
+| `[providers.<key>] limits` | `{ max_connections = 100, max_keepalive_connections = 20, keepalive_expiry = 5 }` | Connection pool; past `max_connections`, a request waits up to `timeout.pool`, then fails as a timeout |
+| `[providers.<key>] tls` | `{ verify = true }` | `ca_bundle`: a PEM file (a relative path is relative to the config file) that replaces the system trust store (as `SSL_CERT_FILE` does), checked at load; `verify = false` accepts any certificate and logs `tls_verification_disabled` at startup |
+| `[providers.<key>] forward_cache_control` | `true` | `openai_chat` only; see [Prompt caching](#prompt-caching) |
+| `[providers.<key>] auto_mode_review` | `"upstream"` | `anthropic` only; see [Auto mode classifier](#auto-mode-classifier) |
+| `[models."<p>/<m>"] upstream_name` | the model name | Name sent upstream |
+| `[models."<p>/<m>"] supports` | all `true` | `tools`, `vision`, `thinking`, `structured_output`, reported on `/v1/models` |
+| `[models."<p>/<m>"] forward_cache_control` | the provider's | `openai_chat` only |
+| `[auto_mode]` | off | See [Auto mode classifier](#auto-mode-classifier) |
+
+- A provider key matches `^[A-Za-z0-9_.-]+$`; `claude-code` is reserved. A `[models]` key is `<existing provider>/<model name>`.
+- Every variable named by `api_keys_env`, `api_key_env` or `extra_headers_env` must be set and non-empty, or startup fails naming it. Keys never appear in logs, `check` output or error messages.
+- A model needs no `[models]` entry to be used: any name is forwarded to a known provider. Without `discover`, `/v1/models` lists the provider's `[models]` entries; with it, the upstream's list, and the entries only configure those models.
+
+### Request parameters
+
+Providers and models can fill in, force or remove top-level fields of the request body Rosetta sends upstream, in the provider's own format — for example a `reasoning_effort` a gateway requires, or a `top_p` a model rejects:
+
+```toml
+[providers.gateway]
+request_defaults = { seed = 7 }          # used when the client sends no seed
+drop_params = ["top_p"]                  # removed whatever the client sends
+
+[models."gateway/kimi-k2.5"]
+request_overrides = { temperature = 0.6 } # replaces the client's value
+```
+
+- Precedence (top level only, right side wins): provider `request_defaults`, model `request_defaults`, the request, provider `request_overrides`, model `request_overrides`. Then every `drop_params` key of either is removed and recorded as `dropped_params`.
+- Applied to inference requests (`/v1/messages`, `/v1/chat/completions`, `/v1/responses`; passthrough and translated, streaming or not) and to the auto mode classifier's calls, not to `count_tokens` or model discovery. The classifier needs `tools`, `tool_choice` and its output-token limit for its forced verdict call, so startup fails when `request_overrides` or `drop_params` of its provider or `[models]` entry change one of them.
+- On a translated request, "the request" is the translated body. A field the target format requires but the client did not send comes from `request_defaults`, else from Rosetta: an `anthropic` provider receives the client's `max_tokens`, else a `request_defaults` value, else 4096.
+- `model` and `stream` cannot be set; `model`, `stream`, `messages` and `input` cannot be dropped; a table cannot both set and drop the same key (load errors).
+
+### Migrating from JSON
+
+A `config.json` still loads in this release, with a `config_deprecated` warning at startup; support ends in the next minor release. Convert it to TOML:
+
+| JSON (v1) | TOML |
+|-----------|------|
+| `"providers": {"openai": {...}}` | `[providers.openai]` |
+| `"models": ["*"]` on a provider | `discover = true` on the provider |
+| `"models": [{"id": "gpt-5", "upstream_name": "x"}]` on provider `openai` | `[models."openai/gpt-5"]` with `upstream_name = "x"` |
+| `"models": ["*", {"id": "gpt-5", ...}]` | `discover = true` plus `[models."openai/gpt-5"]` |
+| `"models_ttl_seconds": 300` | remove it: nothing read it (a `config_field_ignored` warning lists `where` it was set) |
+| `"thinking_budget_default": 12288` in a model entry | remove it: nothing read it (a `config_field_ignored` warning lists `where` it was set) |
+| `"proxy": {"api_keys": ["sk-..."]}` | `[proxy]` with `api_keys = ["sk-..."]`, or `api_keys_env = ["ROSETTA_API_KEY"]` to keep the key out of the file |
+
+Two JSON configs that loaded before now fail, because the JSON goes through the same strict validation: a key Rosetta does not know (it used to be ignored; remove it or fix its spelling), and a provider with both `api_key` and `api_key_env` (`api_key` used to win; keep one). Errors in a JSON file name the TOML path the setting converts to, so a model listed under `providers.openai.models` is reported as `models."openai/<id>"`.
 
 ## Features
 
@@ -132,12 +211,41 @@ python -m rosetta
 
 ## Model ID Format
 
-Models are addressed as `<provider_key>/<model_name>` where `provider_key` matches a key in your config's `providers` section.
+Models are addressed as `<provider_key>/<model_name>` where `provider_key` matches a key under `[providers]`. Every request resolves its `model` in this order:
+
+1. One leading `claude-code/` (the [model picker](#model-picker) prefix) is stripped.
+2. An exact `[aliases]` key is replaced by its target, which is always `<provider>/<model>`.
+3. The id splits at the first `/`; the prefix must be a provider key. The model name — everything after the slash, slashes included — is sent upstream, or the `[models]` entry's `upstream_name` instead.
+4. A bare id (no `/`) goes to `default_provider` when set, except after `claude-code/`, which the picker only adds to `<provider>/<model>` ids.
+5. Anything else is a 404: `not_found_error` on `/v1/messages`; `code: "model_not_found"`, `param: "model"` on the OpenAI endpoints. The message says which remedy applies. An unknown provider prefix is never rerouted to `default_provider`.
+
+Any model name is accepted for a known provider; the upstream decides whether it exists. An empty id or model name (`openai/`) is a 400.
+
+```toml
+default_provider = "openai"   # "gpt-5-mini" -> openai/gpt-5-mini
+
+[aliases]
+# Claude Code's background model, served by another provider
+"claude-haiku-4-5" = "gateway/kimi-k2.5"
+```
 
 Examples:
 - `abc/kimi-k2.5` — routes to the "abc" provider with model "kimi-k2.5"
-- `anthropic/claude-opus-4-7` — routes to the "anthropic" provider
-- `openai/gpt-5.4` — routes to the "openai" provider
+- `openrouter/moonshotai/kimi-k2` — routes to "openrouter" with model "moonshotai/kimi-k2"
+- `claude-code/openai/gpt-5.4` — the picker's form of `openai/gpt-5.4`
+
+## Errors
+
+Every error uses the envelope of the API the endpoint speaks: `{"type": "error", "error": {"type", "message"}, "request_id"}` on `/v1/messages*`, `{"error": {"message", "type", "code", "param"}}` on the OpenAI endpoints. The Anthropic `request_id` is the upstream's `request-id` when it sent one, else Rosetta's `x-request-id`.
+
+- **Request body**: on the inference routes and `/v1/messages/count_tokens`, a body larger than `proxy.max_request_bytes` is a 413 (`request_too_large` on Anthropic), and invalid JSON, a body that is not a JSON object, or a missing, non-string or empty `model` is a 400 (`param: "model"` for the last). Unknown paths are a 404, a wrong method a 405 with `Allow`, an out-of-range query parameter such as `/v1/models?limit=0` a 400, and an unexpected failure a 500 with a generic message; none of them uses FastAPI's `{"detail": ...}`.
+- **Same format as the provider**: the upstream's error status and body are returned byte for byte.
+- **Translated**: the upstream status and its own `error.message` are kept (the first 512 characters of the body when it is not a JSON error envelope); `code` and `param` are copied onto the OpenAI envelope. The `type` follows the status, per [Anthropic's](https://platform.claude.com/docs/en/api/errors#http-errors), OpenAI's and [Open Responses'](https://www.openresponses.org/specification#error-types) tables: for example a 429 is `rate_limit_error`, `rate_limit_error` and `too_many_requests`, a 5xx `api_error` (529 `overloaded_error`), `server_error` and `server_error`.
+- **Context window exceeded**: an upstream 400 or 413 with `code: "context_length_exceeded"`, or whose message mentions the maximum context length, context window, `prompt is too long`, too many tokens, Amazon Bedrock's `Input is too long` or Gemini's `exceeds the maximum number of tokens`, reaches Anthropic clients as a 400 whose message starts `prompt is too long: ` (the wording [Claude Code compacts on](https://code.claude.com/docs/en/claude-apps-gateway-config#upstream-error-messages); added only when the message doesn't already start with it) and OpenAI clients with `code: "context_length_exceeded"` and `param` `messages` (Chat) or `input` (Responses).
+- **Streams**: a `stream: true` request opens the upstream before answering, so an upstream error status reaches the client as that status with a JSON error body (per the rules above), never as HTTP 200 followed by an error event. Only a failure after the stream has started is an in-stream error event.
+- **Response headers**: every response that had an upstream reply, success or error, streamed or not, carries the upstream's `request-id`, `x-should-retry`, `anthropic-ratelimit-*`, `anthropic-priority-*` and `x-ratelimit-*` headers unchanged, its `x-request-id` as `x-upstream-request-id` (Rosetta's own `x-request-id` stays), and `retry-after` as integer seconds, the form [Claude Code reads](https://code.claude.com/docs/en/llm-gateway-protocol#response-headers): an HTTP-date (any of RFC 9110's three forms) becomes the seconds left (at least 0), `retry-after-ms` is rounded up to seconds when `retry-after` is absent, and an unreadable value is dropped. Values above 60 pass through unchanged; Claude Code then stops retrying.
+- **Provider unreachable**: 502 when the connection fails or breaks, 504 when it times out; the message names the provider key, never its URL.
+- **Untranslatable**: a request Rosetta cannot express in the provider's format is a 400, and an upstream reply it cannot translate back is a 502. The message names the direction, or the field and its remedy (for example `previous_response_id`); it never carries exception text.
 
 ## Claude Code Integration
 
@@ -174,7 +282,17 @@ For example, if your config has an OpenAI provider with `gpt-5.4`, it appears in
 
 ### Headers forwarded upstream
 
-Rosetta forwards Claude Code's session headers (`anthropic-beta`, `anthropic-version`, `X-Claude-Code-Session-Id`) to every upstream call, preserving prompt caching and feature detection.
+Each provider's `forward_headers` lists the inbound request headers it receives. Matching is case-insensitive, and a trailing `*` matches a prefix (`*` alone matches every header). The default is `["anthropic-*"]` for `anthropic` providers — Claude Code's `anthropic-beta`, `anthropic-version` and any `anthropic-*` header added later, as [Anthropic's gateway guide](https://code.claude.com/docs/en/llm-gateway-protocol#forward-as-open-lists) asks — and none for the OpenAI formats.
+
+```toml
+[providers.gateway]
+forward_headers = ["x-request-source", "x-team-*"]
+```
+
+- A header the client sends on several lines reaches the provider as one value, the lines joined by `, ` in order (RFC 9110 §5.3).
+- Never forwarded, whatever the list says: `authorization`, `x-api-key`, `proxy-authorization`, `cookie`, `host`, `content-length`, `content-encoding`, `transfer-encoding`, `accept-encoding`, `expect`, and the hop-by-hop fields of [RFC 9110 §7.6.1](https://www.rfc-editor.org/rfc/rfc9110#section-7.6.1): `connection`, `keep-alive`, `proxy-connection`, `te`, `trailer`, `upgrade`, and every field the inbound `Connection` header names. Naming one of the listed fields exactly in `forward_headers` fails the load; a prefix or `*` that matches one simply skips it.
+- Precedence: the provider's credential header > `extra_headers` > forwarded inbound headers > defaults (`anthropic-version: 2023-06-01` for `anthropic` providers, `user-agent`).
+- `X-Claude-Code-Session-Id` is not forwarded by default; at debug with `log_completed` it is logged as `session_id` (see [Logging](#logging)).
 
 ### Prompt caching
 
@@ -182,19 +300,18 @@ Claude Code marks what to cache with `cache_control` breakpoints. An `anthropic`
 
 Forwarding is on by default. Turn it off where the upstream rejects the field (strict Chat servers) or fails on it (LiteLLM's Gemini route answers 404 for large prompts):
 
-```jsonc
-"gateway": {
-  "format": "openai_chat",
-  "forward_cache_control": true,          // provider default; true when omitted
-  "models": [
-    "*",                                  // keep discovering models
-    { "id": "light", "forward_cache_control": false }
-  ]
-}
+```toml
+[providers.gateway]
+format = "openai_chat"
+forward_cache_control = true    # provider default; true when omitted
+discover = true                 # keep discovering models
+
+[models."gateway/light"]
+forward_cache_control = false
 ```
 
 - A model entry's `forward_cache_control` overrides the provider's.
-- Entries next to `"*"` configure discovered models without adding to the list `/v1/models` returns.
+- With `discover`, `[models]` entries configure discovered models without adding to the list `/v1/models` returns.
 - `openai_responses` providers never receive breakpoints; setting `forward_cache_control` on them or on `anthropic` providers is a config error.
 - A gateway that also serves the Messages API (LiteLLM does at `/v1/messages`) can instead be configured as an `anthropic` provider, which forwards Claude Code's requests unchanged.
 - A removed breakpoint appears as `cache_control` in `dropped_fields` (see [Logging](#logging)); `cache_read_tokens` and `cache_creation_tokens` show whether the upstream cached.
@@ -205,19 +322,16 @@ In [auto mode](https://code.claude.com/docs/en/permission-modes#server-side-clas
 
 | Provider | Who reviews | What Rosetta does |
 | --- | --- | --- |
-| `anthropic` with `auto_mode_review: "upstream"` (the default) | The provider, as the Anthropic API does | Forwards `safeguards`, the beta value and `safeguard_results` byte for byte, and never rewrites tool-use ids |
-| `anthropic` with `auto_mode_review: "rosetta"` | `auto_mode.classifier_model` | Strips `safeguards` and its beta value before forwarding, then adds the verdicts; every other event passes through byte for byte |
+| `anthropic` with `auto_mode_review = "upstream"` (the default) | The provider, as the Anthropic API does | Forwards `safeguards`, the beta value and `safeguard_results` byte for byte, and never rewrites tool-use ids |
+| `anthropic` with `auto_mode_review = "rosetta"` | `auto_mode.classifier_model` | Strips `safeguards` and its beta value before forwarding, then adds the verdicts; every other event passes through byte for byte |
 | `openai_chat`, `openai_responses` | `auto_mode.classifier_model` | Translates as usual, then adds the verdicts |
 
 Set `auto_mode.classifier_model` to any model in your config:
 
-```json
-{
-  "auto_mode": {
-    "classifier_model": "octo/qwen38-flash-next",
-    "instructions_file": "~/.rosetta-llm/auto-mode.md"
-  }
-}
+```toml
+[auto_mode]
+classifier_model = "octo/qwen38-flash-next"
+instructions_file = "~/.rosetta-llm/auto-mode.md"
 ```
 
 | Key | Default | Meaning |
@@ -227,7 +341,7 @@ Set `auto_mode.classifier_model` to any model in your config:
 | `max_output_tokens` | `4096` | Cap on the classifier's reply |
 | `builtin_rules` | `claude_cli` | `claude_cli` loads Claude Code's built-in rules at startup; `none` uses only the user's rules and your instructions |
 | `claude_cli` | `claude` | The Claude Code executable `builtin_rules` runs |
-| `instructions_file` | none | A Markdown file of your own instructions, added to the classifier's prompt |
+| `instructions_file` | none | A Markdown file of your own instructions, added to the classifier's prompt; a relative path is relative to the config file |
 
 Without `auto_mode`, a request Rosetta would have to review gets `400 invalid_request_error` naming `safeguards`, as [Anthropic's gateway guide](https://code.claude.com/docs/en/llm-gateway-protocol#feature-pass-through) specifies. Claude Code then stops asking for the review in that session and denies the calls, unless it was started with `CLAUDE_CODE_AUTO_MODE_SERVER=0` to use its own classifier.
 
@@ -267,7 +381,7 @@ Claude Code denies every `unavailable` call; nothing defaults to allowed. A resp
 
 **Data.** With `auto_mode` on, the transcript (your messages, CLAUDE.md and tool call inputs) and `classifier_context` (including your home directory, user identity and git remotes) go to the classifier's provider. Pick that provider as you would for the conversation itself.
 
-**Startup.** With `builtin_rules: "claude_cli"`, every start runs `claude auto-mode defaults` and `claude --version`, so the rules follow the Claude Code installed on the machine running Rosetta. That version can differ from your clients' versions. If the command fails, Rosetta refuses to start (exit status 2) and says why, as it does for an unreadable `instructions_file`. The Docker image does not include Claude Code: set `builtin_rules` to `none` there, or install Claude Code in a derived image. `rosetta-llm check` sets the classifier up the same way and prints a summary.
+**Startup.** With `builtin_rules = "claude_cli"`, every start runs `claude auto-mode defaults` and `claude --version`, so the rules follow the Claude Code installed on the machine running Rosetta. That version can differ from your clients' versions. If the command fails, Rosetta refuses to start (exit status 2) and says why, as it does for an unreadable `instructions_file`. The Docker image does not include Claude Code: set `builtin_rules` to `none` there, or install Claude Code in a derived image. `rosetta-llm check` sets the classifier up the same way and prints a summary.
 
 ## Translation Matrix
 
@@ -323,7 +437,7 @@ One JSON object per line on stdout, each with `ts`, `level` and `event`. Lines l
 |---------|-----------|------|---------|
 | Level: `debug`, `info`, `warning`, `error` | `log_level` | `--log-level` | `info` |
 | Log `request_completed` too | `log_completed` | `--log-completed` / `--no-log-completed` | off |
-| Add headers to debug events (credentials redacted) | `log_headers` | `--log-headers` / `--no-log-headers` | off |
+| Add headers to debug events (credentials and configured header values redacted) | `log_headers` | `--log-headers` / `--no-log-headers` | off |
 | Add bodies to debug events (capped at 64 KiB) | `log_bodies` | `--log-bodies` / `--no-log-bodies` | off |
 
 Precedence for each: flag > config > default. `log_headers` and `log_bodies` only take effect at `debug`.
@@ -332,11 +446,11 @@ Precedence for each: flag > config > default. `log_headers` and `log_bodies` onl
 
 ```json
 {"ts":"2026-09-30T13:31:07.402Z","level":"info","event":"startup","version":"0.2.2","host":"127.0.0.1","port":7860,"log_level":"info","providers":[{"key":"octo","format":"openai_chat","discover":true}]}
-{"ts":"2026-09-30T13:31:17.661Z","level":"info","event":"request_started","request_id":"b4f81a35294d4639","path":"/v1/messages","model":"octo/deepseek-v4.1-flash","route":"translate","stream":true}
+{"ts":"2026-09-30T13:31:17.661Z","level":"info","event":"request_started","request_id":"b4f81a35294d4639","path":"/v1/messages","model":"octo/deepseek-v4.1-flash","provider":"octo","route":"translate","stream":true}
 ```
 
 - `startup` — once at boot; providers carry `key`, `format`, `discover` (no URLs or secrets). With `auto_mode`, `auto_mode` carries `classifier_model`, `builtin_rules` (the Claude Code version and the rule count per section, or `null`) and `instructions_file`.
-- `request_started` — once per request, when the model is resolved (or when the response starts for requests that are not model calls): `path`, and when known `model`, `route` (`passthrough` or `translate`), `stream`.
+- `request_started` — once per request, when the model is resolved (or when the response starts for requests that are not model calls): `path`, and when known `model` (as the client sent it), `provider` (the key it resolved to), `route` (`passthrough` or `translate`), `stream`.
 - `models_refreshed` — after each model-list refresh: `total`, `elapsed_ms`.
 - `translation_failed` — `error` level, when a request or response cannot be translated: `direction`, `error`. The traceback is added at `debug`.
 - `auto_mode_review_failed` — `warning` level, when the classifier gives no usable verdict: `reason` (`timeout`, `input_too_long`, `refused` or `error`), `classifier_model`, `tool_calls`, and when they apply: `upstream_status`, `missing_verdicts`, `reply_fault` (why a successful reply held no verdicts: `unreadable_reply`, `no_verdict_tool_call` or `invalid_verdict_arguments`) and the reply's `stop_reason`. No prompt or tool input is logged.
@@ -344,8 +458,8 @@ Precedence for each: flag > config > default. `log_headers` and `log_bodies` onl
 With `log_completed`, each request also logs `request_completed` — at `info` for 2xx/3xx, `warning` for 4xx, `error` for 5xx — when the response finishes, the client disconnects, or the app raises:
 
 ```json
-{"ts":"2026-09-30T13:31:38.385Z","level":"info","event":"request_completed","request_id":"b4f81a35294d4639","path":"/v1/messages","status":200,"duration_ms":20725,"model":"octo/deepseek-v4.1-flash","route":"translate","stream":true,"ttft_ms":2568,"input_tokens":115104,"output_tokens":1860,"stop_reason":"end_turn"}
-{"ts":"2026-09-30T13:32:01.118Z","level":"warning","event":"request_completed","request_id":"9c2e71d0a4f84b21","path":"/v1/messages","status":429,"duration_ms":312,"model":"octo/deepseek-v4-pro","route":"translate","stream":false,"error":"upstream_status","upstream_status":429}
+{"ts":"2026-09-30T13:31:38.385Z","level":"info","event":"request_completed","request_id":"b4f81a35294d4639","path":"/v1/messages","status":200,"duration_ms":20725,"model":"octo/deepseek-v4.1-flash","provider":"octo","route":"translate","stream":true,"ttft_ms":2568,"input_tokens":115104,"output_tokens":1860,"stop_reason":"end_turn"}
+{"ts":"2026-09-30T13:32:01.118Z","level":"warning","event":"request_completed","request_id":"9c2e71d0a4f84b21","path":"/v1/messages","status":429,"duration_ms":312,"model":"octo/deepseek-v4-pro","provider":"octo","route":"translate","stream":false,"error":"upstream_status","upstream_status":429}
 ```
 
 | Field | Meaning |
@@ -353,7 +467,7 @@ With `log_completed`, each request also logs `request_completed` — at `info` f
 | `status`, `duration_ms` | Status sent and total time |
 | `ttft_ms` | Streams only: time to the first bytes sent |
 | `input_tokens`, `output_tokens`, `stop_reason` | Translated responses only, from the upstream usage and stop reason; `input_tokens` counts every prompt token, cached ones included |
-| `error` | `invalid_request`, `auto_mode_unreviewed`, `upstream_connect`, `upstream_timeout`, `upstream_protocol`, `upstream_status`, `translation_error`, or the exception class name |
+| `error` | `model_not_found`, `invalid_request`, `auto_mode_unreviewed`, `upstream_connect`, `upstream_timeout`, `upstream_protocol`, `upstream_status`, `translation_error`, `request_too_large`, or the exception class name |
 | `upstream_status` | With `error`, the status the provider returned |
 | `client_disconnected` | `true` when the client left before the response finished |
 | `auto_mode_review` | When Rosetta reviewed for auto mode: `reviewed`, `unavailable` (a call got no verdict) or `no_tool_calls` |
@@ -361,21 +475,21 @@ With `log_completed`, each request also logs `request_completed` — at `info` f
 
 ### Debug
 
-Adds `upstream_request` and `upstream_response`; with `log_completed`, `request_completed` also carries `cache_read_tokens`, `cache_creation_tokens`, `reasoning_tokens`, `upstream_stop_reason`, `upstream_status`, `session_id` (from `x-claude-code-session-id`) and `dropped_fields`. `dropped_fields` lists, by name only, the request fields translation dropped because the target format doesn't define them, and `cache_control` when the target model does not accept prompt-cache breakpoints (see [Prompt caching](#prompt-caching)). Between Chat and Responses, Rosetta forwards only the fields both define the same way: `parallel_tool_calls`, `prompt_cache_key`, `prompt_cache_options`, `prompt_cache_retention`, `safety_identifier`, `service_tier` and `store`. It forwards none between Anthropic and either OpenAI format.
+Adds `upstream_request` and `upstream_response`; with `log_completed`, `request_completed` also carries `cache_read_tokens`, `cache_creation_tokens`, `reasoning_tokens`, `upstream_stop_reason`, `upstream_status`, `session_id` (from `x-claude-code-session-id`), `dropped_fields` and `dropped_params` (keys removed by `drop_params`; see [Request parameters](#request-parameters)). `dropped_fields` lists, by name only, the request fields translation dropped because the target format doesn't define them, and `cache_control` when the target model does not accept prompt-cache breakpoints (see [Prompt caching](#prompt-caching)). Between Chat and Responses, Rosetta forwards only the fields both define the same way: `parallel_tool_calls`, `prompt_cache_key`, `prompt_cache_options`, `prompt_cache_retention`, `safety_identifier`, `service_tier` and `store`. It forwards none between Anthropic and either OpenAI format.
 
 ```json
 {"ts":"2026-09-30T13:31:17.664Z","level":"debug","event":"upstream_request","request_id":"b4f81a35294d4639","provider":"octo","path":"/v1/chat/completions","upstream_model":"deepseek-v4.1-flash","stream":true,"body_bytes":48211}
 {"ts":"2026-09-30T13:31:20.074Z","level":"debug","event":"upstream_response","request_id":"b4f81a35294d4639","status":200,"ttfb_ms":2410}
 ```
 
-`upstream_response` carries `upstream_request_id` when the provider sends a `request-id` or `x-request-id` header. With `log_headers`, `request_started`, `upstream_request` and `upstream_response` gain `headers`; values of `authorization`, `proxy-authorization`, `x-api-key`, `api-key`, `cookie` and `set-cookie` are replaced by `***`. With `log_bodies` they gain `body` (the first 64 KiB), `body_bytes`, and `body_truncated: true` when cut; a successful streaming response body is never logged.
+`upstream_response` carries `upstream_request_id` when the provider sends a `request-id` or `x-request-id` header. With `log_headers`, `request_started`, `upstream_request` and `upstream_response` gain `headers`; values of `authorization`, `proxy-authorization`, `x-api-key`, `api-key`, `cookie`, `set-cookie` and every header a provider sets from `extra_headers_env` are replaced by `***`. With `log_bodies` they gain `body` (the first 64 KiB), `body_bytes`, and `body_truncated: true` when cut; a successful streaming response body is never logged.
 
 ## Environment Variables
 
 | Variable | Purpose |
 |----------|---------|
-| `ROSETTA_CONFIG` | Path to config.json (default: `~/.rosetta-llm/config.json`) |
-| Provider-specific | Set via `api_key_env` in config (e.g., `ANTHROPIC_API_KEY`) |
+| `ROSETTA_CONFIG` | Config file path; see [Configuration](#configuration) for the precedence |
+| Named in the config | `api_key_env`, `api_keys_env` and `extra_headers_env` values (e.g., `ANTHROPIC_API_KEY`) |
 
 ## Development
 

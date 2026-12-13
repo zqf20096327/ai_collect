@@ -42,7 +42,8 @@ ports those matplotlib-only offline visualisations into a hosted SVG/React app
 with multi-user auth, R2 ingest, and live updates.
 
 Panels with no upstream counterpart — Activity Heatmap, Lines Added/Deleted,
-Cost/Tokens by Context Size and Cost/Tokens by Agent Type — originate here.
+Cost/Tokens by Context Size, Cost/Tokens by Agent Type and Context Impact by
+File — originate here.
 
 ## Features
 
@@ -148,7 +149,7 @@ Cost/Tokens by Context Size and Cost/Tokens by Agent Type — originate here.
   data refetch — no page reload.
 - **Auth**: user-id + password against an external auth DB's
   `users.config` PBKDF2 hashes, OR a guest mode (read-only, no project
-  filtering, no per-session detail).
+  filtering, no per-session detail, no Context Impact by File panel).
 
 ## Architecture
 
@@ -157,17 +158,20 @@ R2 (one or more buckets: claude, codex, kimi, …)
   ↓  hourly ingest  (APScheduler @ :15 UTC, or POST /admin/ingest)
 Postgres `claudit`
   • projects     (project_id PK)
-  • files        (file_key PK = <bucket>/<object-key>, ctx_ts TIMESTAMPTZ[],
+  • files        (file_id PK, file_key UNIQUE = <bucket>/<object-key>,
+                  ctx_ts TIMESTAMPTZ[],
                   ctx_line/ctx_input/ctx_output INTEGER[], prompt_ts TIMESTAMPTZ[],
                   rate_limit_hits JSONB)
-  • records      (file_key, line_num PK, per-request tokens + cost
+  • records      (file_id, line_num PK, per-request tokens
                   + text_chars for visible-response size
                   + reply_latency_s for the user→assistant gap
                   + generation_s / output_tokens_per_s (stored only)
-                  + stop_reason / effort / thinking_tokens
-                  + long_context for the Codex meter
-                  + cli_version / turn_flags / turn_tool_results)
-  • tool_uses    (file_key, line_num, idx PK, ts, tool_name, model,
+                  + stop_reason_id / effort_id / thinking_tokens
+                  + cli_version_id / turn_flags / turn_tool_results)
+  • records_price (file_id, line_num PK, cost_usd per request
+                  + long_context and the meter factors it billed at
+                  + pricing_version_id / rate_fingerprint_id)
+  • tool_uses    (file_id, line_num, idx PK, ts, tool_name_id, model_id,
                   tool_use_id, is_canonical, is_error, result_chars,
                   read_targets, read_kind, is_reread)
   • ingest_runs  (audit log)
@@ -177,7 +181,7 @@ FastAPI  →  /api/dashboard, /api/cache,
             /api/me, /api/projects, /api/models,
             /api/tool-usage, /api/tool-error-rate,
             /api/activity-heatmap, /api/cost-by-context,
-            /api/cost-by-agent, /api/reply-latency,
+            /api/cost-by-agent, /api/context-impact, /api/reply-latency,
             /api/events SSE, /api/export
   ↓
 React + in-browser Babel  →  /  (served by FastAPI)
@@ -280,7 +284,7 @@ events continue to be collected and stored.
 | `CLAUDIT_COLLECT_TURN_CONTEXT` | Turn flags, turn tool-result summaries, and CLI version |
 | `CLAUDIT_COLLECT_REQUEST_METADATA` | Reply stop reason and effort |
 | `CLAUDIT_COLLECT_CACHE_WRITE_TOKENS` | Cache-write token count |
-| `CLAUDIT_COLLECT_CONTEXT_INTAKE` | Tool-result size, read/write targets and read-kind metadata |
+| `CLAUDIT_COLLECT_CONTEXT_INTAKE` | Tool-result size, read/write targets and read-kind metadata; each transcript's start directory and the paths and sizes of its instruction files; the per-file context rollup |
 | `CLAUDIT_COLLECT_ERROR_TEXT` | Failed tool-result text |
 | `CLAUDIT_COLLECT_FILE_EXTRAS` | File model list and prompt/turn counts |
 | `CLAUDIT_COLLECT_TOOL_ERROR_KINDS` | Tool error classification and its optional rollup |
@@ -321,6 +325,7 @@ transcript objects and their disk-cache copies are unaffected.
 | `CLAUDIT_FEATURE_PROJECT_PICKER` | Project picker, project-list endpoint, and project-filter affordance |
 | `CLAUDIT_FEATURE_EXPORT_PNG` | PNG button and export endpoint |
 | `CLAUDIT_FEATURE_LIVE_UPDATES` | EventSource, live-update indicator, and SSE endpoint |
+| `CLAUDIT_FEATURE_CONTEXT_IMPACT` | Context Impact by File, and its endpoint; off whenever `CLAUDIT_COLLECT_CONTEXT_INTAKE` is |
 
 ### Client-side internet requirement
 
@@ -533,11 +538,12 @@ count still costs longer). The login rate limiter counts 5 failures
 per IP+user pair and 20 per IP, per 5-minute window.
 Sessions are HMAC-signed cookies with a 7-day TTL. A **Continue as
 guest** button mints a read-only guest session (no project filter, no
-per-session transcript access; cookie invalidates on every server
-restart). Guest login is enabled by default; `CLAUDIT_GUEST_LOGIN=0` turns it
-off: the button and "or" divider disappear, `/login/guest` returns 404,
-and existing guest cookies are refused. Exporting or erasing one person's
-data is an operator procedure, documented in [`PRIVACY.md`](PRIVACY.md).
+per-session transcript access, no Context Impact by File panel; cookie
+invalidates on every server restart). Guest login is enabled by default;
+`CLAUDIT_GUEST_LOGIN=0` turns it off: the button and "or" divider
+disappear, `/login/guest` returns 404, and existing guest cookies are
+refused. Exporting or erasing one person's data is an operator procedure,
+documented in [`PRIVACY.md`](PRIVACY.md).
 
 ## Layout
 
@@ -549,9 +555,9 @@ data is an operator procedure, documented in [`PRIVACY.md`](PRIVACY.md).
 - `src/` — React JSX modules. Served at `/src/*` with mtime-based
   cache-bust.
 - `scripts/` — `plots/ccusage_plot_db.py`, our DB-backed usage-plotting
-  script (queries the claudit Postgres `records` table), and `ci/`, the
-  CI entry points that are too big to live inside a workflow's `run:`
-  block (`smoke.py`, `suite_bench.py`).
+  script (queries the claudit Postgres `records` and `records_price`
+  tables), and `ci/`, the CI entry points that are too big to live inside
+  a workflow's `run:` block (`smoke.py`, `suite_bench.py`).
 - `tests/` — pytest suite (parser fixtures, ingest, API).
 - `fixtures/` — small JSONL + zip samples for parser tests.
 - `examples/` — sample systemd service file.

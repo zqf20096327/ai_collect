@@ -1,6 +1,8 @@
 <div align="center">
 
-https://github.com/user-attachments/assets/326a7438-c71c-4e00-9520-74821749dbf5
+<a href="https://fruyorsan.github.io/Kiro/media/kiro-demo.mp4" target="_blank" rel="noopener"><img src="docs/media/poster.webp" alt="Kiro in 68 seconds — the notch, live panels, seventeen effects, AI in the notch and the dock. Click to watch." width="820" /></a>
+
+<sub><b>▶ Watch the 68-second tour</b> — the notch, live panels, seventeen effects, AI in the notch and the dock.</sub>
 
 <br />
 
@@ -33,9 +35,9 @@ level and boosts the game instead of competing with it.
 
 </div>
 
-<img src="docs/screenshots/season-winter.webp" alt="Kiro's notch, dock and Control Center with the Snow &amp; Ice seasonal effect over a fullscreen game" />
+<img src="docs/screenshots/season-winter.webp" alt="Kiro over Red Dead Redemption 2: the notch at the top, the Control Center and the dock on top of the game" />
 
-<div align="center"><sub>Snow &amp; Ice on the notch rim and the dock edge — one of seventeen seasonal themes, each with its own rim decoration, falling particles and pet. Go fullscreen and it all steps aside at the OS level, so the game keeps its direct-to-screen flip.</sub></div>
+<div align="center"><sub>The notch, the Control Center and the dock over Red Dead Redemption 2, with the Snow &amp; Ice seasonal effect on the rim. Go fullscreen and it all steps aside at the OS level, so the game keeps its direct-to-screen flip.</sub></div>
 
 ## Why Kiro
 
@@ -72,6 +74,7 @@ out of the way the moment a game goes fullscreen.
 | **Made for your setup** | Every monitor, one monitor, or a specific one. English and Turkish. Every option lives in a plain `settings.json`. |
 | **Light on the system** | Audio capture, cursor tracking and thumbnail work pause themselves when nothing needs them. Seasonal particles are compositor-only and stop in games. Memory Saver hands unused RAM back to Windows. |
 | **Notes with pictures** | A small notebook in the dock: name a note, give it a colour, attach up to six pictures and export it as text. Pictures are downscaled so the notebook stays light. |
+| **Focus, without a timer app** | Pomodoro and guided breathing live in the notch: 25/5, 50/10 and 15/3 presets or your own, pause and restart, break alerts, 4-4-4, box and 4-7-8 breathing, and Do Not Disturb switched on for you while a session runs. |
 | **Automatic Performance Mode** | When a fullscreen game or app is in front, Kiro stops capturing previews/icons, slows background polling, disables blur and animation work, stops trimming memory, and hides its always-on-top windows at the OS level so the game keeps direct-to-screen flip. Everything returns on exit. |
 
 <div align="center"><sub>Kiro's core is free and open source. Optional premium themes and pets are sold as one-time purchases; sponsoring or a star keeps the weekly releases coming.</sub></div>
@@ -85,7 +88,7 @@ lives in **Settings › Appearance**, behind a live preview of the notch and doc
 <img src="docs/screenshots/season-snow-frost.webp" height="104" alt="The notch with the Snow &amp; Ice theme: frost spreading over the rim, hanging icicles and a snowman on the snow bank" />
 <img src="docs/screenshots/season-blossom.webp" height="104" alt="The notch with the Blossom seasonal effect" />
 <img src="docs/screenshots/season-wave.webp" height="104" alt="The notch with the Great Wave seasonal effect and its crab pet" />
-<img src="docs/screenshots/season-tentacle.webp" height="104" alt="The notch with the Black Tentacles seasonal effect and its octopus pet" />
+<img src="docs/screenshots/season-tentacle.webp" height="104" alt="The notch in a dark seasonal theme" />
 <img src="docs/screenshots/season-eclipse.webp" height="104" alt="The notch with the Black Eclipse seasonal effect and its owl pet" />
 </div>
 
@@ -176,7 +179,7 @@ API instead. If the CLI is missing or logged out, the request falls through to
 another provider whose key you have saved, so the panel does not just sit there
 thinking.
 
-<img src="docs/screenshots/ai.webp" width="560" alt="Asking an AI model from the notch" />
+<img src="docs/screenshots/season-christmas-notch.webp" width="484" alt="The notch clock with the Christmas garland, red baubles and warm lights curling along its edge" />
 
 Provider keys stay in your local settings and are only sent to the provider you
 chose. The model is yours to pick, and Kiro remembers the one that worked last —
@@ -215,6 +218,13 @@ Read the full design in [docs/fps-boost.md](docs/fps-boost.md).
 
 <div align="center">
 
+<img src="docs/screenshots/desktop-night.webp" alt="The Kiro desktop at night with a warm accent theme on the notch and the dock" />
+<br />
+<sub><b>The whole desktop</b> — notch, dock and theme, with nothing else on the screen.</sub>
+
+<br />
+<br />
+
 <img src="docs/screenshots/control-center.webp" width="560" alt="Control Center" />
 <br />
 <sub><b>Control Center</b> — Wi-Fi, Bluetooth, sound and light in one card you arrange yourself.</sub>
@@ -229,6 +239,13 @@ Read the full design in [docs/fps-boost.md](docs/fps-boost.md).
 <br />
 <br />
 
+<img src="docs/screenshots/pomodoro.webp" width="660" alt="Pomodoro focus timer in the notch, with Focus and Breathing tabs, a preset row and a pause button" />
+<br />
+<sub><b>Pomodoro &amp; Breathing</b> — a focus timer in the notch: presets, a pause, a restart, a running clock and optional do-not-disturb while a session runs.</sub>
+
+<br />
+<br />
+
 <img src="docs/screenshots/notes.webp" width="560" alt="Notes" />
 <br />
 <sub><b>Notes</b> — a small notebook with colours, pictures and export.</sub>
@@ -239,6 +256,20 @@ Read the full design in [docs/fps-boost.md](docs/fps-boost.md).
 <img src="docs/screenshots/dock-menu.webp" width="280" alt="Dock right-click menu" />
 <br />
 <sub><b>Dock menu</b> — pin, add an app, open Settings or toggle FPS Boost.</sub>
+
+<br />
+<br />
+
+<img src="docs/screenshots/season-christmas.webp" alt="The Kiro dock with the Christmas garland and warm lights along the dock edge" />
+<br />
+<sub><b>Christmas</b> — a garland of pine, red baubles and warm fairy lights around the dock and the clock.</sub>
+
+<br />
+<br />
+
+<img src="docs/screenshots/season-night.webp" alt="The Kiro dock at night, the rim lit in cold silver under a moon" />
+<br />
+<sub><b>Night</b> — the rim lit in cold silver under a full moon.</sub>
 
 <br />
 <br />

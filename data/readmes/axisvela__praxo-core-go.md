@@ -8,11 +8,11 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | --- | --- |
 | Package | `github.com/axisvela/praxo-core/v2` |
 | Registry | [Go module proxy / pkg.go.dev](https://pkg.go.dev/github.com/axisvela/praxo-core/v2) |
-| Install | `go get github.com/axisvela/praxo-core/v2@v2.14.0` |
-| Source version | `v2.15.0` |
-| Published version | `v2.14.0` |
-| Publication status | published v2.14.0; source tag v2.15.0 |
-| Canonical source tag | [`v2.15.0`](https://github.com/axisvela/praxo-core/tree/v2.15.0) |
+| Install | `go get github.com/axisvela/praxo-core/v2@v2.16.0` |
+| Source version | `v2.16.0` |
+| Published version | `v2.16.0` |
+| Publication status | published v2.16.0; source tag v2.16.0; portable configuration |
+| Canonical source tag | [`v2.16.0`](https://github.com/axisvela/praxo-core/tree/v2.16.0) |
 | Tier | Core (reference) |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/ |
@@ -30,7 +30,7 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 Install the published package:
 
 ```bash
-go get github.com/axisvela/praxo-core/v2@v2.14.0
+go get github.com/axisvela/praxo-core/v2@v2.16.0
 ```
 
 See the [full Go README](language/go/README.md) for complete installation, build, and verification commands.
@@ -54,7 +54,7 @@ Runnable examples live under [`language/go/examples`](language/go/examples).
 | Example | What it shows |
 | --- | --- |
 | [checkpoint](language/go/examples/checkpoint) | This example shows the product-owned checkpoint boundary: |
-| [consumer-go](language/go/examples/consumer-go) | This module installs published Core `2.14.0`, without local replacements or optional adapters. It is the current-package starter, separate from the historical `2.5.0` compatibility baseline in `tests/consumer`. |
+| [consumer-go](language/go/examples/consumer-go) | This module installs published Core `2.16.0`, without local replacements or optional adapters. It is the current-package starter, separate from the historical `2.5.0` compatibility baseline in `tests/consumer`. |
 | [echo](language/go/examples/echo) |  |
 | [ecosystem](language/go/examples/ecosystem) | These adapters show how AxisVela components plug into PRAXO-CORE's interfaces. Each adapter accepts a callback, so product code can supply its own client without adding product dependencies to the framework. These skeletons intentionally do not import ecosystem SDKs. For a real Core-backed adapter, see [`../ecosystem-sdk`](https://github.com/axisvela/praxo-core/blob/main/language/go/examples/ecosystem-sdk) (NOETIVELA). |
 | [ecosystem-sdk](language/go/examples/ecosystem-sdk) | This is a separate example module that uses real AxisVela SDKs instead of the callback skeletons in [`../ecosystem`](https://github.com/axisvela/praxo-core/blob/main/language/go/examples/ecosystem). |

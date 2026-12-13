@@ -1,0 +1,82 @@
+# Pro ATC: free AI voice ATC for X-Plane 12
+
+Talk to air traffic control in X-Plane 12 with your own voice. Pro ATC is a free, open-source app that plays every controller, from clearance to landing, IFR or VFR, at any airport in the sim.
+
+## Download
+
+| Your system | Download | First start |
+|---|---|---|
+| **Windows** 10 or 11 | [ProATC-windows-x64-setup.exe](https://github.com/gustavorubim/proatc/releases/latest/download/ProATC-windows-x64-setup.exe) | "More info", then "Run anyway" |
+| **macOS** 12 or newer, Apple Silicon (M1 or newer) | [ProATC-mac-arm64.dmg](https://github.com/gustavorubim/proatc/releases/latest/download/ProATC-mac-arm64.dmg) | System Settings > Privacy & Security > "Open Anyway" |
+| **Linux** x64 | [ProATC-linux-x86_64.AppImage](https://github.com/gustavorubim/proatc/releases/latest/download/ProATC-linux-x86_64.AppImage) | `sudo apt install libportaudio2`, then `chmod +x` and run |
+
+These links always give the newest version. [All releases](https://github.com/gustavorubim/proatc/releases) · [Installing on each system](docs/install.md)
+
+![Pro ATC window, in the Panels layout](docs/screenshot.png)
+
+## What you get
+
+- **Two layouts.** "Panels", above, or "Flight strip": your flight as a controller's strip across the top and your controllers down the side. Choose in Settings. [See it](#two-layouts).
+
+- **Real ATC, not a script.** Controllers use the sim's real frequencies, taxiways, SIDs, STARs, approaches and airspace. Nothing is made up.
+- **Arrivals paced like real ones.** Approach slows you down where real airliners slow down, measured on 48,400 real arrivals: nothing below 250 knots while you are still high, 220 or 210 on the way round, 180 near final. No two arrivals are slowed at exactly the same mile. Your final is as long as the traffic makes it: about 9 miles when nobody else is landing, 12 behind three others, measured on 20,370 real arrivals. Approach leaves you on the arrival you filed for as long as it takes you where it would. You can ask for normal speed or for a short approach, and a centre may give you a shortcut. [How it works](docs/how-it-works.md).
+- **Airport map.** Your taxi route is highlighted on a map of the airport, with the runway to hold short of.
+- **Speak, click or type.** Every call you can make is also a button, so you never get stuck.
+- **Help when you need it.** "What do I say?" gives you the next call, "Phraseology" turns what you type in your own words into the proper call, and a copilot can do the radio for you.
+- **Real-world traffic.** The real aircraft around you on a live map, with controllers who see them and fit you in. You get the runway they are really using, and you hear them on the frequency. [More below](#real-world-traffic).
+- **Datalink (CPDLC), on trial.** Clearances, levels and hand-offs by text on the aircraft's own screens, for the Zibo 737 and the ToLiss Airbuses. All on your computer, with no network account. [How to use it](docs/cpdlc.md).
+- **Plan and sim on the same data.** Pro ATC shows which navigation data cycle (AIRAC) your sim has and whether it is the current one, and tells you when a SimBrief plan was made on another one, naming a filed departure or arrival the sim does not have.
+- **Review my flight.** After a flight, the app reads its own record of it and tells you in plain words what went wrong: a controller that went quiet, a hand-off far too early, a clearance that never came.
+- **Free.** Voices and speech recognition run on your computer. Understanding what you said uses your own [OpenRouter](https://openrouter.ai) key (about a cent per flight) or a free local model.
+
+## Get started
+
+1. Download the file for your system from the table above and install it. The app is not signed, so the system warns the first time ([what to do](docs/install.md)).
+2. Open Pro ATC and wait for the first-time setup (a few minutes, about 3 GB).
+3. Click "Add OpenRouter key" and paste a key from [openrouter.ai/keys](https://openrouter.ai/keys).
+4. Start X-Plane 12, load a flight, click a frequency in the app and hold right Ctrl to talk.
+
+Needs X-Plane 12.4 or newer. Works with SimBrief and Navigraph. No plugin to install.
+
+Windows is the system Pro ATC is developed and flown on. The Mac and Linux versions are new: they are built and started by automated tests, and not yet flown. If you try one, [tell us how it went](https://github.com/gustavorubim/proatc/issues/new/choose). Intel Macs are not supported yet.
+
+## Two layouts
+
+![The Flight strip layout: the flight across the top, the conversation in the middle, the controllers on the right](docs/layout-strip.png)
+
+The window comes in two layouts, and both show the same things. "Panels" is the picture at the top of this page: the tuned frequency, your flight, the plan and the airport on the left, the conversation beside them, and the controllers of your flight across the top. "Flight strip", here, shows the flight as a controller's strip, with the runway to hold short of or an emergency at its head, and the controllers you have spoken to, the one you are with and the one you were told to call next down the right. Choose under Settings > Window. The choice is kept on each device, so a tablet beside you can use one and the computer the other.
+
+## Real-world traffic
+
+![The traffic map: a departure at Los Angeles held for a real aircraft on a two mile final](docs/traffic-map.png)
+
+Switch on "Real-world traffic" in Settings and the aircraft flying right now around where you are in the sim appear on a live map in the window. The controllers see them too: tower holds your departure for a real aircraft on final, tells you that you are number two, and radar calls the traffic that will pass close.
+
+Under the aircraft the map shows your route, the terrain, the water, borders, airspace and the names of cities: each can be switched on and off under "Layers". Terrain, water, borders and airspace come from your own X-Plane, so nothing is downloaded for them. With real-world traffic off the map is still there, without the real aircraft, and sends nothing.
+
+![A real arrival on a two mile final holds the departure, with the time left to wait](docs/traffic-map-panel.png)
+
+- **You are fitted in, never stopped.** Real aircraft cannot give way to you, so every wait has an end (two minutes for a departure), a clearance once given stands, and a real aircraft never sends you around.
+- **The runway they are using is yours.** The controllers read the runway in use from the real aircraft landing and departing, at any airport the feed covers, so you are not sent against the traffic.
+- **You hear them.** With chatter on, the other flights on your frequency are the real aircraft around you. When one is given a new level or heading, is cleared to land or takes off, you hear the controller say it to its real callsign, and the aircraft is marked on the map.
+- **Nothing is drawn in the sim.** The aircraft are on the map and in what the controllers say, not out of the window.
+- **Off unless you switch it on.** The data is open, from [adsb.lol](https://adsb.lol) (ODbL). To ask for it, your sim position rounded to about six miles is sent every 15 to 60 seconds. With a flight plan loaded, the position of your destination airport is sent too, from 200 miles out, to read its runways before you get there. Nothing else is sent. No account or key is needed.
+
+This is new. It has been run against recorded traffic, and not yet flown for a whole flight: [tell us how it went](https://github.com/gustavorubim/proatc/issues/new/choose). [How the controllers fit you in](docs/how-it-works.md).
+
+## Good to know
+
+- Other aircraft are heard and seen, but not controlled.
+- There is no window inside the sim yet, so it is awkward in VR.
+- English only.
+
+## Help and details
+
+- Something wrong? Click **Report a problem** in the app and [open an issue](https://github.com/gustavorubim/proatc/issues/new/choose) with the file it writes.
+- A flight that went oddly? Click **Review flight**. It lists what there is to look at, and can save an anonymous copy of the flight (your callsign replaced, nothing sent anywhere) to attach to an issue: replayed, it becomes a test that keeps the fault from coming back.
+- [Installing on each system](docs/install.md): the first-run warnings, and what macOS and Linux need.
+- [How it works](docs/how-it-works.md): everything the controllers do.
+- [Development](docs/development.md): build from source, releases.
+- [Verifying a change](docs/testing.md): tests, golden flights, log replay, benchmarks.
+
+Licence: [MIT](LICENSE). City names on the traffic map: [Natural Earth](https://www.naturalearthdata.com/) (public domain). Not affiliated with Laminar Research, Navigraph, SimBrief or OpenRouter. For flight simulation only.

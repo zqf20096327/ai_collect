@@ -19,6 +19,8 @@ Choose from built-in browser AI, a local model server such as Ollama or LM Studi
 
 ### Web page summaries and AI chat
 
+Each new conversation starts in Chat. Use `/computer`, `/automate`, or `/chat` with your message to switch modes. Waffy remembers the last mode in that conversation, including when you reopen it from history.
+
 - Ask questions about the current page or right-click it and choose **Summarize this page**. Waffy can read page text and look at screenshots for visual context.
 - Type `@` in chat to include another open tab or choose **Capture area** on Waffy’s in-page toolbar to attach part of the page as a screenshot.
 - Attach images, plain text, or PDFs up to 5 MB per file. Pin prompts you use often and revisit earlier conversations in chat history.
@@ -67,6 +69,10 @@ Use `/computer` to have Waffy run tasks in the guest. For example, ask it to clo
 
 To share a shell with the agent, ask it to work in the live console and hand it back when finished. Open **Settings → Computer → Console** to watch the output. Keyboard input pauses while the agent has control. It returns when the agent finishes or you select **Stop** in chat. You can also use **Take back control** in the console.
 
+Click the folder icon beside the paperclip to share a local folder with Waffy's Computer. Use `/computer` to access all its files and subfolders at `/mnt/shared`. Edits and deletions affect the original files. Click **×** above the composer to disconnect. Changing conversations, closing the panel, or restarting the computer also disconnects the folder.
+
+Ask Waffy's Computer to share files from the guest. Chrome downloads them automatically using your download settings.
+
 Offline is the default network in setup. For `git clone`, package installation, or tools such as OpenCode, choose a network in setup or in **Settings → Computer → Networking**. Reboot the computer after changing its network in Settings. The guest uses its own credentials. Computer mode uses Chrome's connection for web searches and page fetches when **Web Search** is enabled.
 
 Configure the required **Computer Model** in **Settings → Models**.
@@ -77,7 +83,7 @@ Choose a provider and a model for each stage in **Settings → Models**.
 
 | Stage     | What it does                                                     |
 | --------- | ---------------------------------------------------------------- |
-| Base      | Chat, web research, Draft & Rewrite, titles, and memory summaries |
+| Chat      | Chat, web research, Draft & Rewrite, titles, and memory summaries |
 | Computer  | Runs tasks in Waffy's Computer                                   |
 | Planning  | Turns a request into an automation plan                          |
 | Execution | Uses screenshots to interact with web pages                      |

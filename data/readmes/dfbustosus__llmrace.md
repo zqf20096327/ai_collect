@@ -4,445 +4,239 @@
 
 **The same request, every provider, one verdict.**
 
-Latency · TTFT · tokens/s · p95 · cost · task success — live. Then a CI gate that names the prompt that got worse.
+*`hyperfine` + a statistical CI quality gate + an interactive local Web Studio (`--ui`) for LLMs — live F1 race track, TTFT, tokens/s, p95, reasoning split, prompt-cache savings, `$/pass`, and Welch's t-test.*
 
 [![CI](https://img.shields.io/github/actions/workflow/status/dfbustosus/llmrace/ci.yml?style=flat-square&logo=githubactions&label=CI)](https://github.com/dfbustosus/llmrace/actions)
 [![Crates.io](https://img.shields.io/crates/v/llmrace?style=flat-square&logo=rust&color=3390FF)](https://crates.io/crates/llmrace)
+[![Crates.io Downloads](https://img.shields.io/crates/d/llmrace?style=flat-square&logo=rust&color=3390FF&label=crates)](https://crates.io/crates/llmrace)
+[![PyPI](https://img.shields.io/pypi/v/llmrace?style=flat-square&logo=pypi&color=3390FF)](https://pypi.org/project/llmrace/)
 [![Codecov](https://img.shields.io/codecov/c/github/dfbustosus/llmrace?style=flat-square&logo=codecov&color=3390FF)](https://codecov.io/gh/dfbustosus/llmrace)
 [![License](https://img.shields.io/crates/l/llmrace?style=flat-square&color=8B949E)](#license)
-[![Made with Rust](https://img.shields.io/badge/built%20with-Rust-DEA584?style=flat-square&logo=rust)](https://www.rust-lang.org)
-[![MSRV](https://img.shields.io/badge/MSRV-1.88-DEA584?style=flat-square&logo=rust)](./Cargo.toml)
+[![MSRV](https://img.shields.io/badge/MSRV-1.88-DEA584?style=flat-square&logo=rust)](Cargo.toml)
 
-*A single static binary. No telemetry. Works with cloud APIs and local models.*
+*Single static binary · 100% safe Rust · Zero telemetry · 26+ cloud & local providers · Built-in MCP server*
+
+**[🌐 Live Interactive Playground (No Install)](https://dfbustosus.github.io/llmrace/studio/)** · **[Documentation](https://dfbustosus.github.io/llmrace/)** · **[Quick Start](#quick-start)** · **[CI Gate](#ci-quality-gate)** · **[Live Benchmarks](docs/guide/benchmarks.md)** · **[MCP Server](#mcp-server-python-api--rust-library)** · **[Roadmap](ROADMAP.md)**
 
 </div>
 
 ---
 
-## Why
+![llmrace Studio live demo](docs/studio-demo.gif)
 
-Every provider says it is fast. `llmrace` sends one streaming request to all of them at the same time and ranks what came back.
-
-- **The race.** TTFT, tokens/s, p95, inter-token gaps, cost, and goodput. A lane that dropped half its rounds cannot win on the rounds that survived.
-- **The answer.** A workload checks each prompt (`exact`, `contains`, or `regex`). The report shows that prompt's pass count. A fast wrong answer is still a miss.
-- **The gate.** `--baseline` exits 1 when a prompt's success falls, or when the request itself changed. `race.json` names the provider, the metric, and the prompt id.
-- **The noise check.** Welch's t-test on the top two lanes. A gap that could be noise is labeled, and `--require-significance` will not fail the build on it.
-
-## Contents
-
-- [Why](#why) · [Demo](#demo) · [Install](#install) · [Quick start](#quick-start)
-- [CI quality gate](#using-llmrace-as-a-ci-quality-gate) · [Distributed probes](#distributed-probes) · [Results](#real-world-results)
-- [Tracking over time](#tracking-providers-over-time) · [Diagnosing](#diagnosing-your-setup) · [Pricing](#pricing)
-- [What it measures](#what-it-measures) · [Reports](#reports) · [Comparison](#how-it-compares)
-- [Engineering](#engineering) · [Contributing](#contributing) · [License](#license)
-
-## Demo
-
-![llmrace demo](docs/demo.gif)
-
-*No API key. Two mock lanes, the significance line, and the podium. Recorded from [`docs/demo.tape`](docs/demo.tape) with [vhs](https://github.com/charmbracelet/vhs).*
+*`llmrace --ui` — live SSE streaming race, Welch's t-test verdict, interactive `$/pass` decision sliders & Pareto frontier, monthly ROI simulator, 2× Retina share card designer, and offline CI regression diff workbench (zero API keys needed for the 4-model showcase). Works offline with `mock` or locally with `ollama`, `vllm`, `sglang`, `mlx`, `lmstudio`, and `llamacpp`.*
 
 ## Install
 
-**Homebrew (macOS & Linux):**
-
 ```bash
+# Homebrew (macOS & Linux)
 brew install dfbustosus/tap/llmrace
-```
 
-**Prebuilt binary** (no Rust toolchain needed):
+# Python (zero-install with uv, or pip — ships compiled binary + typed Python API)
+uvx llmrace mock mock --no-tui -n 3 --warmup 0 --winner
+pip install llmrace
 
-```bash
+# Node.js (zero-install wrapper for prebuilt platform binaries)
+npx @dfbustosus/llmrace mock mock --no-tui -n 3 --warmup 0 --winner
+
+# Shell / PowerShell (SHA-256 verified) or Nix
+curl -fsSL https://raw.githubusercontent.com/dfbustosus/llmrace/main/install.sh | sh
+nix run github:dfbustosus/llmrace -- mock mock --no-tui -n 3 --warmup 0 --winner
+
+# Prebuilt binary via cargo-binstall (or GitHub Releases)
 cargo binstall llmrace
-```
 
-Or grab a binary for your platform from the [releases page](https://github.com/dfbustosus/llmrace/releases) — Linux (x86_64), macOS (Apple Silicon & Intel), Windows (x86_64), each with SHA-256 checksums.
-
-**Docker** (no Rust, no Homebrew needed):
-
-```bash
+# Docker (3 MB FROM-scratch static musl image also available)
 docker run --rm -e OPENAI_API_KEY ghcr.io/dfbustosus/llmrace openai -n 5
-# 3 MB FROM-scratch static image (musl):
-docker run --rm -e OPENAI_API_KEY ghcr.io/dfbustosus/llmrace-scratch:scratch openai -n 5
-# reports land in /report — mount a volume to keep them:
-docker run --rm -v "$PWD:/report" -e OPENAI_API_KEY ghcr.io/dfbustosus/llmrace openai --json
 ```
 
-**GitHub Actions** (one line in any workflow):
+Also available via `cargo install llmrace`, [GitHub Releases](https://github.com/dfbustosus/llmrace/releases) (Linux/macOS/Windows with SHA-256 checksums), and as a one-line GitHub Action (`dfbustosus/llmrace-action@v1`). See [Getting Started & Installation](docs/guide/getting-started.md).
 
-```yaml
-- uses: dfbustosus/llmrace-action@v1
-  with:
-    providers: openai groq
-    args: "-n 5 --winner --json"
-  env:
-    OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-    GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-```
+## Interactive local Web Studio (`llmrace --ui`) & Live Playground
 
-**Shell completions:**
+Try the **[Interactive Browser Playground (zero install)](https://dfbustosus.github.io/llmrace/studio/)** right now (Cloud Coding, Reasoning Thinking Split, and Local Apple Silicon MLX vs Ollama vs llama.cpp shootouts, plus client-side `race.json` drop-in inspection) — or run `llmrace --ui` to launch the full local Studio on `127.0.0.1` against your own providers with zero accounts, zero external CDNs, and zero telemetry:
 
-```bash
-llmrace --completions zsh > ~/.zfunc/_llmrace   # or bash/fish/powershell/elvish
-```
+![llmrace Studio interactive telemetry workbench](docs/studio-preview.png)
 
-**From crates.io:**
-
-```bash
-cargo install llmrace
-```
-
-**From source:**
-
-```bash
-git clone https://github.com/dfbustosus/llmrace
-cd llmrace && cargo install --path .
-```
+*Live SSE telemetry track with dual-phase TTFT/decode bars & sparklines, Welch's t-test verdict, real-time decision weight sliders, interactive Pareto frontier (`TTFT vs Goodput` & `$/pass vs Accuracy`), 95% CI latency decomposition, monthly migration ROI simulator, side-by-side output & judge diff inspector, offline `baseline.json` vs `candidate.json` Regression Diff workbench, and 1-click **2× Retina PNG** / SVG race card designer.*
 
 ## Quick start
 
 ```bash
-# No API key. Two lanes, a podium, and whether the gap is noise.
+# 1. Launch the interactive local Web Studio (no API keys needed — 1-click demo, live F1 track, sliders, Pareto chart & 2x PNG cards)
+llmrace --ui
+
+# 2. Or try the CLI right now with zero API keys — podium + Welch significance verdict
 llmrace mock mock --no-tui -n 3 --warmup 0 --winner
 
-# The same command on the providers you pay for.
-llmrace openai anthropic groq gemini --winner
+# 3. Race cloud and local providers head-to-head (or `--local` to auto-discover running Ollama/MLX/llama.cpp/vLLM servers + stamp host hardware)
+llmrace --local --winner --card
+llmrace openai anthropic groq gemini ollama=llama3.2:1b --winner
 
-# One workload, every lane, the same prompt on the same round.
-llmrace openai groq --workload examples/workloads/short-answer.jsonl --winner
+# 4. Run a curated benchmark pack with zero setup, rank by $/pass, stamp hardware/ROI, and export a shareable SVG card + HTML diff explorer
+llmrace openai anthropic gemini \
+  --preset coding --winner --card --html \
+  --tag "us-east-1" --monthly-requests 1m \
+  --weights ttfb=20,tps=20,task=30,cost_per_pass=30
+
+# 5. Turn recorded race history directly into a production LiteLLM router config
+llmrace --recommend --export litellm --out litellm_config.yaml
 ```
 
-```bash
-# Tool-calling: race argument validity (tasks: weather, math, lookup)
-llmrace openai groq --tools math
-
-# Starter config with example profiles
-llmrace --init
-
-# Race every provider you have configured (auto-detected from env vars)
-llmrace
-
-# Race specific providers
-llmrace openai anthropic groq
-
-# Include your local Ollama models
-llmrace ollama groq -m llama-3.3-70b-versatile
-
-# Mixed race: different models per provider (cloud + local)
-llmrace openai ollama -m gpt-4o-mini -m ollama=llama3.2:1b
-
-# Same provider, several models, head-to-head in one race
-llmrace openai=gpt-4o-mini openai=gpt-4.1 ollama=llama3.2:1b --winner
-
-# Saturation throughput: 8 parallel requests per provider
-llmrace openai groq -c 8 -n 5
-
-# Saturation curve: race at each concurrency level, find the throughput knee
-llmrace openai groq --ramp 1,2,4,8 -n 3
-
-# Time-bounded runs keep every round in memory for statistics
-# (~2 KB/round/lane: inter-token gaps dominate). A 24 h --duration run at
-# one round per lane every ~2 s holds roughly 100 MB per lane — for
-# horizon monitoring prefer --watch, which aggregates each round instead.
-
-# CI gate: fail if any provider exceeds 500ms TTFB
-llmrace openai groq --max-ttfb 500 --quiet
-
-# Reproducible race: pin sampling and stamp it into the report.
-# Omit the flags to keep each provider's own default.
-llmrace openai groq --temperature 0 --top-p 1 --seed 1 --system "Be concise."
-# Or fill only the controls still unset (temperature 0, top-p 1, seed 0).
-llmrace openai groq --reproducible
-
-# Declare an overall winner (weighted ttfb/tps/p95/cost composite)
-llmrace openai groq --winner
-llmrace openai groq --winner --weights ttfb=50,tps=50
-llmrace openai groq --winner --weights tps=60,cost=40   # price-aware podium
-
-# Retry failed rounds up to 3 times (flaky providers, CI runs)
-llmrace openai groq --retries 3
-
-# A/B compare two saved reports (no race, prints diff table)
-llmrace --compare old.json,new.json
-
-# Prompt-variant sweep: same race across prompt shapes
-llmrace openai groq --sweep short,long,code,json,reasoning
-
-# Custom variants (define your own prompts in llmrace.toml)
-llmrace openai groq --sweep sql, summarizes
-
-# Race ANY OpenAI-compatible endpoint (vLLM, LiteLLM, Together…)
-llmrace --endpoint http://localhost:8000/v1/chat/completions \
-        --provider-name vllm --api-key-env VLLM_API_KEY \
-        openai groq
-
-# Markdown to stdout (pipe into CI step summaries), JSON alongside
-llmrace openai groq -n 5 --out - --json > "$GITHUB_STEP_SUMMARY"
-
-# Benchmark suite: multiple races, one combined report
-llmrace --suite examples/llmrace.suite.toml
-
-# Custom prompt (inline or from a file), JSON + CSV output for CI
-llmrace openai groq -p "Explain transformer attention in 3 sentences." -n 5 --json --csv
-llmrace openai groq --prompt-file prompts/attention.txt
-
-# Same workload on every lane: a race, a suite entry, or a ramp
-llmrace openai groq --workload examples/workloads/short-answer.jsonl --ramp 1,2,4
-```
-
-Every provider with a matching env var races automatically — no config file:
-
-| Provider | Env var | Default model |
-|----------|---------|---------------|
-| `openai` | `OPENAI_API_KEY` | `gpt-4o-mini` |
-| `anthropic` | `ANTHROPIC_API_KEY` | `claude-3-5-haiku-latest` |
-| `gemini` | `GEMINI_API_KEY` | `gemini-3.5-flash-lite` |
-| `groq` | `GROQ_API_KEY` | `llama-3.3-70b-versatile` |
-| `deepseek` | `DEEPSEEK_API_KEY` | `deepseek-chat` |
-| `mistral` | `MISTRAL_API_KEY` | `mistral-small-latest` |
-| `together` | `TOGETHER_API_KEY` | `Llama-3.3-70B-Instruct-Turbo` |
-| `fireworks` | `FIREWORKS_API_KEY` | `llama-v3p3-70b-instruct` |
-| `cerebras` | `CEREBRAS_API_KEY` | `llama-3.3-70b` |
-| `deepinfra` | `DEEPINFRA_API_KEY` | `meta-llama/Meta-Llama-3.1-8B-Instruct` |
-| `hyperbolic` | `HYPERBOLIC_API_KEY` | `meta-llama/Meta-Llama-3.1-70B-Instruct` |
-| `xai` | `XAI_API_KEY` | `grok-3-mini` |
-| `perplexity` | `PERPLEXITY_API_KEY` | `sonar` |
-| `cohere` | `CO_API_KEY` | `command-a-03-2025` |
-| `openrouter` | `OPENROUTER_API_KEY` | `openai/gpt-4o-mini` |
-| `ollama` | — (local) | `llama3.2` |
-| `bedrock` | `AWS_ACCESS_KEY_ID` + `AWS_SECRET_ACCESS_KEY` + `AWS_REGION` | `anthropic.claude-3-5-haiku-20241022-v1:0` — **experimental**¹ |
-| `vertex` | `GOOGLE_APPLICATION_CREDENTIALS` + `GOOGLE_CLOUD_PROJECT` + `GOOGLE_CLOUD_REGION` | `gemini-3.5-flash-lite` — **experimental**¹ |
-| `lmstudio` | — (opt-in local, port 1234) | loaded model |
-| `llamacpp` | — (opt-in local, port 8080) | loaded model |
-| azure | `AZURE_OPENAI_API_KEY` (library: `ProviderSpec::azure_openai`) | per deployment |
-| custom | `--endpoint` + `--api-key-env` | any OpenAI-compatible server |
-
-Opt-in local daemons (`lmstudio`, `llamacpp`) only race when named explicitly, so they never pollute auto-detected runs with error lanes.
-
-¹ Bedrock speaks the Converse Stream API (one request body for every model family) and Vertex speaks Gemini `streamGenerateContent`. SigV4, the event-stream decoder and the Vertex JWT are verified against published test vectors. The Gemini and Vertex default model id is `gemini-3.5-flash-lite`. On 2026-12-01 Google routes `gemini-2.5-flash` to that id and bills it at the Flash-Lite rate. The live account path has still not been run here — no AWS or Google credentials were available — so both stay experimental ([#126](https://github.com/dfbustosus/llmrace/issues/126), [#127](https://github.com/dfbustosus/llmrace/issues/127)).
-
-## What it measures
-
-| Metric | Definition |
-|--------|------------|
-| **TTFT** | Time to first token. Same clock as TTFB: from just before the request is sent to the first streamed token (includes connection, TLS and queueing). Reports print TTFT; JSON keeps `mean_ttfb_ms` and adds `ttft_ms` |
-| **TPOT** | Time per output token: the effective generation window divided by completion tokens. JSON reports the median (`tpot_p50_ms`) and p95 (`tpot_p95_ms`) across rounds |
-| **Saturation peak** | `--ramp` races at each concurrency level and marks the concurrency where goodput peaks (⬇ flags a goodput drop of more than 10% past it). JSON names the first level whose failure rate crosses 5% |
-| **Tokens/s** | Completion tokens divided by the *effective generation window* (total − TTFB, widened to the provider-reported server processing time when longer); with `--concurrency N`, total tokens of all N parallel requests over the round window — i.e. saturation throughput |
-| **ITL p50 / p95** | Distribution of inter-token gaps while streaming — how *smooth* the stream feels, not just how fast it finishes |
-| **Stutters** | Inter-token gaps over 250 ms — visible streaming hiccups, counted per lane |
-| **Latency p50 / p95** | Distribution of round time-to-last-token (linear-interpolation percentiles) |
-| **Mean ± 95% CI** | Student-t confidence interval on the mean latency |
-| **Significance** | Welch's t-test on per-run latencies between the top two lanes — the report states whether the gap is real or could be noise (p < 0.05) |
-| **Cost/run** | Public per-model prices × billed input and output tokens. Input tokens come from the provider's usage report (system prompt and tool schemas included). Cache reads and cache writes use the published discount when this crate has one for the model; a model with cache tokens but no cached price is billed at the input rate and the report says so. Hourly cache storage is not in the per-request usage and is not included. When a provider omits usage, the user prompt is estimated and the markdown table marks the figure with `~` |
-
-Methodology notes:
-
-- One **warmup round** per provider (excluded from stats) to absorb connection setup and TLS handshakes. A warmup failure is not a measured failure
-- **Failed measured rounds stay in the report.** Latency, tokens/s and cost/run use successful rounds only. The rank uses goodput (tokens/s × the success rate), so a provider that timed out half its calls cannot win on the calls that happened to succeed. Retries are counted and not priced: a failed attempt does not return token usage. `--record`, `--baseline` and `--recommend` keep the same failure rate, goodput, retry count and cost. A history file or baseline written before those fields existed still loads; the gate skips a metric the baseline did not record
-- Rounds are **concurrent across providers** but sequential within a provider, so providers don't throttle each other. Exception: `provider=model` lanes of the *same* provider race concurrently — the provider's rate limits and capacity are then shared between those lanes, which is exactly what a mixed-model race measures in practice
-- Rounds with 3σ latency outliers are flagged with `†`
-- **ITL caveat**: inter-token gaps are timestamped when the runtime polls the event, so they include local scheduling jitter (sub-millisecond on a quiet machine, more under heavy concurrent load) — compare ITL across providers measured in the *same* race, not across machines
-- Token counts prefer **provider-reported usage** (`include_usage` on OpenAI-compatible APIs, `message_delta` on Anthropic) and fall back to stream-event counting
-- `--workload` is a JSONL file (`id`, `prompt`, optional `expect`, optional `match`). `match` is `exact` when omitted, or `contains` or `regex`. `contains` is a case-sensitive substring of the trimmed answer. `regex` is compiled when the file is read, with a 1 MiB size limit, and an invalid pattern is rejected before any request. An exact line keeps the request hash it has today. Every lane draws the same prompt on a given round, in order, and wraps. The report adds a per-prompt table so a slow prompt is visible, with a pass count when that prompt had a task. The gate fails when one prompt's success falls by more than the threshold, even when the lane average stays inside it. A baseline that omitted per-prompt rates skips them. `--suite` entries set `workload` to the same file. `--prompt-file` is still one prompt
-- **Pass** is task successes over measured rounds. `--tools` checks that the tool arguments are valid. `expect` checks an exact short answer (the trimmed text, a JSON object, or a number). A wrong answer is still a successful request, and `--winner` can rank it last. A race with no task leaves Pass blank and the podium weights unchanged
-- All requests in a run share `max_tokens` and sampling parameters. Omit a workload and they also share one prompt. Omit `--temperature`, `--top-p`, `--seed` and `--system` to keep each provider's own default. `--reproducible` fills whichever of temperature, top-p and seed are still unset, after the profile is applied, with 0, 1 and 0. A flag or a profile value already set wins. When you set them, the values are stamped into the markdown, JSON and HTML reports, and the request hash changes, so the gate will not compare a pinned race with an unpinned one. OpenAI reasoning models (gpt-5, o-series) ignore temperature, top-p and seed, because those APIs reject the fields; the system prompt is still sent
-- Per-request timeouts (`--timeout`) are enforced mid-stream; panics in a single request never abort the race
-- **Reasoning models** (gpt-5, o-series): TTFT honestly includes thinking time — the model emits nothing visible while it reasons. When the provider reports server processing time, tokens/s uses the wider of the observed streaming window and the server window, so burst delivery after thinking cannot inflate throughput ([#125](https://github.com/dfbustosus/llmrace/issues/125)). Gemini `thoughtsTokenCount` is billed as output on top of `candidatesTokenCount`. OpenAI `completion_tokens` already includes `reasoning_tokens`, so that count is recorded and not added again. When the provider sends no count, the visible-stream estimate remains
-
-## Reports
-
-```bash
-llmrace openai groq --out race.md --json --csv --html
-```
-
-- `race.md` — ranked table with **mean ± 95% CI**, p50/p95, TTFB, tokens/s and cost, ready to paste into GitHub issues or blog posts
-- `race.json` — full per-run data, confidence intervals and outliers for CI pipelines. It names `pricing_as_of`, the workload ids in measured-round order (empty for one prompt), `prompt_sha256` of the prompt texts those rounds sent, and `request_sha256` of the whole request (prompt or workload, `expect`, `max_tokens`, sampling, system prompt, tool task). When `--baseline` is set it also writes `regression`: `ok`, `request_mismatch`, and each failure's provider, metric, and prompt id. A baseline that recorded a different `request_sha256` fails the gate without comparing metrics. A baseline that omitted the field still compares. `--trend` only averages rows that share the latest request
-- `race.csv` — per-run rows for spreadsheets and dashboards
-- `race.html` — self-contained dark-theme page with podium, ranked table and per-run latency bars (TTFB vs generation split), shareable as a single file
-
-## Distributed probes
-
-Run region-distributed probes from any workflow with the reusable [probe workflow](.github/workflows/probe.yml):
-
-```yaml
-jobs:
-  probe:
-    uses: dfbustosus/llmrace/.github/workflows/probe.yml@main
-    with:
-      providers: groq openai
-      runs: 5
-    secrets: inherit
-```
-
-Each run stamps its region into the report (`--region`) and uploads a region-tagged JSON artifact. Download the artifacts and compare regions — the fastest region per model is marked ⚡ (TTFB) and 🚀 (throughput):
-
-```bash
-llmrace --merge probe-São\ Paulo.json,probe-Virginia.json,probe-Frankfurt.json
-```
-
-Add `--json` to also write a machine-readable merged report.
-
-## Diagnosing your setup
-
-```bash
-llmrace --doctor            # keys, endpoint egress, Ollama, config, history
-llmrace --doctor --json     # structured output for CI
-llmrace --list --json       # full provider registry with availability
-llmrace --models groq       # models the provider currently offers
-llmrace --models myvllm --endpoint http://localhost:8000/v1/chat/completions --provider-name myvllm
-llmrace --schema > schema.json   # JSON Schema for race.json (CI validation)
-```
-
-Any HTTP response counts as endpoint reachability — even a 401 proves DNS, TLS and routing work, so `--doctor` distinguishes "missing key" from "network blocked".
-
-## Pricing
-
-Cost columns use a built-in table. OpenAI, Anthropic and Gemini rows were read on 2026-11-20 from [OpenAI pricing](https://developers.openai.com/api/docs/pricing), [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing) and [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing). Those rows include the models people race now (`gpt-5.4` and its mini and nano, `claude-sonnet-4-6`, `claude-haiku-4-5`, `gemini-2.5-flash`). `gemini-3.5-flash-lite` was read on 2026-11-21 from the same Gemini page ($0.30 / $2.50, cache read $0.03). The table is not a row for every model id. Other providers were not re-read that day. Cache reads and cache writes use the published discount for models whose cached rate is in the table. Override per model (repeatable, USD per million tokens). A two-part override replaces the whole row and does not keep the built-in cache discount; add `:cached`, `:write` and `:write_1h` when you want those rates:
-
-```bash
-llmrace openai --price openai/gpt-4o-mini=1.25:5
-llmrace openai --price openai/gpt-4o-mini=0.15:0.60:0.075
-```
-
-## Tracking providers over time
-
-Record every race to a local history file (JSONL under `~/.local/share/llmrace/`):
-
-```bash
-# Prometheus metrics to a file (no pushgateway needed)
-llmrace openai groq --prom-output /path/to/textfile.collector/llmrace.prom
-
-llmrace openai groq --record
-```
-
-Then analyze drift — TTFB/throughput changes versus the rolling median, with model-swap annotations:
-
-```bash
-llmrace --trend              # last 30 days, all providers
-llmrace --trend --days 7 groq
-llmrace --recommend           # which provider should I use?
-llmrace --recommend --json    # structured output for CI
-```
-
-**Continuous monitoring with alerts:**
-
-```bash
-# watch every 15 min, alert after 2 consecutive degraded rounds,
-# page Slack/Discord when providers degrade
-llmrace openai groq --watch --every 900 --alert-rounds 2 \
-  --alert-webhook https://hooks.slack.com/services/... --record
-
-# desktop notification when the race completes (macOS/Linux/Windows)
-llmrace openai groq --notify-desktop
-```
-
-## Using llmrace as a CI quality gate
-
-Record a baseline of the workload once, then fail the pipeline when a prompt's success falls. A race with no `expect` has no task, so that gate does not move.
-
-```bash
-# 1. Record the baseline. --json writes the sibling JSON; commit that file.
-llmrace openai groq -n 10 --warmup 2 \
-  --workload examples/workloads/short-answer.jsonl \
-  --json --out baseline/llmrace-report.md
-
-# 2. In CI: the same workload. Exits 1 when a prompt falls or the request changed.
-llmrace openai groq -n 10 --warmup 2 \
-  --workload examples/workloads/short-answer.jsonl \
-  --baseline baseline/llmrace-report.json \
-  --max-regression 15 --require-significance \
-  --json --out llmrace-report.md
-```
-
-`llmrace-report.json` then has `regression.ok`, `regression.request_mismatch`, and `regression.failures[]` with `provider`, `metric`, and `prompt_id`. Read that object. The terminal table is for a person.
-
-The check compares mean latency, p95 and TTFT (increases) and tokens/s (decreases) against the threshold. When the baseline recorded them, it also fails if the failure rate rises by more than the threshold in percentage points, if goodput or task success falls by more than the threshold, or if cost/run rises by more than the threshold. A baseline that omits those fields skips them. When both the baseline and this race record `request_sha256` and the hashes differ, the gate fails and does not compare metrics. A baseline that omitted the hash still compares. A race with no task has no task-success metric, so a plain latency gate does not move. The report prints an old → new diff table with per-metric Welch p-values, and flags providers that are new or missing from the baseline. With `--require-significance`, a latency or tokens/s breach fails the gate only when the difference is statistically significant (p < 0.05 on per-run data). Failure rate, goodput, cost and task success are ratios of the whole sample, so a threshold breach on those counts without a t-test:
-
-```bash
-llmrace openai groq --baseline llmrace-report.json --max-regression 15 --require-significance
-```
-
-A ready-to-copy workflow lives in [`docs/example-latency-gate.yml`](docs/example-latency-gate.yml). With `--sweep`, each variant lane compares against that provider's matching variant baseline entry, falling back to a plain (variant-less) entry. A run where **every** provider failed exits non-zero — a green pipeline over a total outage is never silent.
-
-## Real-world results
-
-Measured 2026-11-15 from South America — three OpenAI models head-to-head vs local inference (Ollama on Apple M5 Pro / 48 GB), 5 rounds each, warmup excluded:
-
-| Provider | Model | TTFB | p95 | Tokens/s | ITL p95 | Notes |
-|---|---|---:|---:|---:|---:|---|
-| openai | `gpt-4o-mini` | 625 ms | 1647 ms | **209.9** | 14 ms | fastest all-round |
-| openai | `gpt-5-nano` | 1778 ms | 1870 ms | 163.2 | — | 🧠 1275 hidden reasoning tokens |
-| openai | `gpt-4.1` | 548 ms | 2416 ms | 122.4 | 29 ms | long generations, spikier ITL |
-| ollama | `llama3.2:1b` | 109 ms | 2697 ms | 75.6 | 18 ms | local, ~0 network |
-
-And the statistic llmrace exists to surface: **`⚖ gpt-4o-mini vs gpt-5-nano: Δ −351 ms, significant (p=0.010)`** — the classic model really is faster end-to-end, while gpt-5-nano spends 1.8 s thinking before its first visible token (🧠 1275 of its token budget). Reproduce:
-
-```bash
-llmrace openai=gpt-4o-mini openai=gpt-4.1 openai=gpt-5-nano -n 5 --warmup 1 --winner
-```
-
-PRs with results from other regions are welcome — record with `--json` and extend this table.
+![llmrace CLI live terminal race](docs/demo.gif)
+
+## Why llmrace
+
+Every provider claims to be the fastest. `llmrace` sends the same streaming request to all of them simultaneously, refuses to let noise or broken rounds cheat, and stays in CI to catch silent regressions:
+
+- **Interactive local Web Studio (`llmrace --ui`):** Embedded React 19 + TypeScript + Tailwind CSS telemetry workbench served straight from the single safe-Rust binary (strictly `127.0.0.1`, strict `'self'` CSP, zero external CDNs, zero telemetry) — live SSE race track with sparklines, real-time decision weight sliders + interactive Pareto frontier + 95% CI latency decomposition, monthly migration ROI simulator, side-by-side output/tool/judge diff inspector, offline `baseline.json` vs `candidate.json` Regression Diff workbench, customizable **2× Retina PNG** & SVG card designer, History & LiteLLM Router export, and drag-and-drop `race.json` analysis.
+- **Honest speed & reliability:** Measures TTFT, TPOT, ITL p50/p95/p99, stutters (>250 ms), and **goodput** (`tokens/s × success_rate`) — a lane dropping half its rounds never wins on survivors.
+- **Statistical rigor, not vibes:** Student-t 95% CIs, 3σ outlier flags, and **Welch's t-test** between the top two lanes (`p < 0.05`) so you know whether a gap is real or noise.
+- **Reasoning & cache honesty:** Separates hidden reasoning tokens (`🧠`) from visible output, prevents post-thinking burst inflation, and benchmarks native prefix caching (`--prompt-cache 5m|1h --warmup-mode probe`) with cold-vs-warm TTFT and net `cache_savings_usd`.
+- **Quality + cost in one pass:** Checks `exact`, `contains`, `regex`, `json_schema`, multi-tool selection across all 7 streaming wires, and post-measurement `--judge` grading — surfacing exact **`$/pass`** and an interactive side-by-side **Outputs & Judge Diff** inspector in `race.html` without contaminating latency.
+- **CI gates that name the prompt:** `--baseline` and declarative `--slo` fail builds with JUnit (`<testcase>` per prompt), SARIF 2.1.0 (GitHub Code Scanning), and split-job offline `--compare --gate`.
+- **Real load testing:** Closed-loop `--ramp 1,2,4,8` and open-loop Poisson `--rps` / `--ramp-rps` arrival scheduling (avoiding coordinated omission) with per-request p99 tails and `achieved_rps`.
 
 ## How it compares
 
-| | llmrace | provider CLIs | load testers (k6/vegeta) | router dashboards |
-|---|---|---|---|---|
-| Multi-provider streaming race | ✅ 18 + any OpenAI-compatible | one at a time | ✝ hand-written scripts | ❌ passive |
-| Statistical significance (Welch p-values) | ✅ built-in | ❌ | ❌ | ❌ |
-| Provider recommendation from history | ✅ `--recommend` | ❌ | ❌ | ❌ |
-| Value-for-money (tok/s per $/M) | ✅ built-in | ❌ | ❌ | ❌ |
-| Benchmark suites (multi-race batteries) | ✅ `--suite` | ❌ | ✝ heavy scripting | ❌ |
-| Alert webhooks (Slack/Discord) | ✅ `--alert-webhook` | ❌ | ✝ custom | ❌ |
-| Desktop notifications | ✅ `--notify-desktop` | ❌ | ❌ | ❌ |
-| TTFB / tokens/s / p95 / t-CI / ITL | ✅ built-in | varies | ✝ you build it | ✅ but only routed traffic |
-| Failed rounds kept; rank is goodput (tokens/s × success rate) | ✅ | ❌ | partial | partial |
-| Reasoning-model honesty (🧠 split) | ✅ built-in | ❌ | ❌ | ❌ |
-| Live terminal race view | ✅ | ❌ | ❌ | ❌ |
-| CI regression gate with significance | ✅ `--require-significance` | ❌ | ✝ heavy scripting | ❌ |
-| The gate names the prompt that fell, and refuses a different request | ✅ | ❌ | ❌ | ❌ |
-| Saturation curves (`--ramp`) | ✅ built-in | ❌ | ✝ complex | ❌ |
-| Longitudinal trends + model-swap detection | ✅ | ❌ | ❌ | partial |
-| Cost per run from billed input, cached input and output tokens | ✅ | ❌ | ❌ | partial |
-| Cross-region probe merging | ✅ `--merge` | ❌ | ❌ | ❌ |
-| Reproducible sampling (temperature, top-p, seed, system) stamped on the report | ✅ | ❌ | ✝ | ❌ |
-| Retries honor `Retry-After`; permanent 4xx fails fast | ✅ | ❌ | partial | ❌ |
-| Single static binary, no config file | ✅ | ❌ | ❌ | ❌ |
-| 100% safe Rust, fuzzed parsers | ✅ | — | — | — |
-| Docker (2.9 MB scratch) + GitHub Action | ✅ | ❌ | partial | ❌ |
+| Capability | **llmrace** | Promptfoo / DeepEval | vLLM bench / infermark | Artificial Analysis |
+| :--- | :---: | :---: | :---: | :---: |
+| Single static binary, zero runtime deps | ✅ | ❌ (Node / Python) | ❌ (Python) | ❌ (hosted web) |
+| Live side-by-side TUI race + 26+ built-in providers | ✅ | ❌ | ❌ (1 endpoint) | ❌ (passive) |
+| Welch t-test significance & `--require-significance` | ✅ | ❌ | ❌ | ❌ |
+| Reasoning token split & prefix-cache cold/warm TTFT | ✅ | ❌ | partial | partial |
+| Open-loop Poisson load curves (`--rps`, `--ramp-rps`) | ✅ | ❌ | ✅ | ❌ |
+| Prompt pass/fail, multi-tool & LLM-as-judge (`$/pass`) | ✅ | ✅ | ❌ | ❌ |
+| Per-prompt CI regression gate + declarative `--slo` + JUnit/SARIF | ✅ | partial | ❌ | ❌ |
+| Built-in MCP server (`llmrace --mcp`) & Rust library API | ✅ | ❌ | ❌ | ❌ |
 
-✝ possible with effort — llmrace exists so you don't spend that effort.
-Missing a capability you need? [Open an issue](https://github.com/dfbustosus/llmrace/issues/new/choose).
+## CI quality gate
 
-## Engineering
+Record a baseline once, then gate every PR on per-prompt accuracy, latency, and cost — or enforce declarative thresholds with `--slo`:
 
-- `#![deny(missing_docs)]`, `#![deny(clippy::unwrap_used)]` and `#![forbid(unsafe_code)]` — **100% safe Rust, enforced at compile time**; the binary's runtime paths contain zero `unwrap`/`expect` calls
-- Typed errors via `thiserror`; `anyhow` only at the binary edge
-- Zero-alignment-allocation SSE parser that survives arbitrary network chunk boundaries (exhaustively tested at every split point)
-- The race HTTP client sizes its idle pool to the concurrency, caps the connect timeout at 10s, and keeps TCP and HTTP/2 connections alive so warmup is the round that pays for the handshake
-- Criterion benchmarks for the parsing and statistics hot paths
-- Panic containment: a failing request becomes an error row, never a crash
-- CI on Linux/macOS/Windows: fmt + clippy `-D warnings` + tests + end-to-end mock race
+```bash
+# Gate against a committed baseline (exits 1 on regression, dead lane, or request hash change)
+llmrace openai groq -n 10 --warmup 2 \
+  --preset coding \
+  --baseline baseline/llmrace-report.json \
+  --max-regression 15 --require-significance \
+  --json --junit --sarif --pr-comment pr-comment.md --out llmrace-report.md
 
-## Stability
+# Or enforce declarative multi-metric SLOs without a baseline file
+llmrace openai groq -n 5 \
+  --slo max_ttfb_p95_ms=1500,max_error_rate=0.01,min_goodput_tps=40,max_cost_per_pass_usd=0.02 \
+  --json --junit --sarif
+```
 
-**From 1.0.0 the surface is frozen:**
+Use as a one-line GitHub Action (`dfbustosus/llmrace-action@v1`) with sticky PR comments, copy [`docs/example-latency-gate.yml`](docs/example-latency-gate.yml), or run as a `pre-commit` hook (`rev: v1.53.0`). See [CI Quality Gates, SLOs & Distributed Probes](docs/guide/ci-gates.md).
 
-- **CLI**: flags are a contract — deprecations get one minor release of dual support before removal
-- **Library**: semver — breaking API changes only in a new major version; new fields arrive only additively in minors
-- **MSRV**: Rust 1.88, enforced in CI; MSRV bumps are minor-release changes announced in the changelog
-- **Reports**: `race.json` / `race.csv` field changes are additive-only; `--baseline` and `--compare` keep parsing older reports (written since 0.3)
+```yaml
+- uses: dfbustosus/llmrace-action@v1
+  with:
+    providers: "openai groq"
+    args: "--preset coding --baseline baseline/llmrace-report.json --max-regression 15 --require-significance"
+    post-comment: "true"
+```
 
-## Roadmap
+<details>
+<summary>Preview: sticky PR comment posted automatically on every pull request</summary>
 
-- **v1.x** — more providers, richer reasoning-model metrics (usage vs visible token split, reasoning-time breakdown), community results across regions
-- **Stability freeze is in effect** — new features land additively
+> ### ✅ llmrace CI Gate — Passed
+>
+> | Rank | Lane | Goodput | TTFT | p95 | Pass | $/pass |
+> |---:|---|---:|---:|---:|---:|---:|
+> | 🥇 | `groq` (`llama-3.3-70b-versatile`) | **284.2 tok/s** | 142 ms | 318 ms | 5/5 | $0.00004 |
+> | 🥈 | `openai` (`gpt-4o-mini`) | 94.8 tok/s | 310 ms | 612 ms | 5/5 | $0.00002 |
+>
+> ⚖ **Welch t-test:** `groq` vs `openai` — Δ −294 ms, statistically significant (`p = 0.002`)
 
-Most provider additions are tagged [`good first issue`](https://github.com/dfbustosus/llmrace/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) — grab one.
+</details>
 
-## Contributing
+## Real-world results
 
-PRs welcome — adding a provider is ~40 lines (see `src/provider.rs`). Fork it, add your favorite provider, ship it.
+Measured 2026-11-24 — OpenAI direct plus three frontier models through OpenRouter on [`demo-local.jsonl`](examples/workloads/demo-local.jsonl) (3 rounds, warmup excluded). Exported directly via `llmrace --card`:
+
+![llmrace shareable SVG race card](docs/sample-card.svg)
+
+| Provider | Model | TTFT | p95 | Tokens/s | Pass | Cost/run | Podium |
+|---|---|---:|---:|---:|---|---:|---|
+| openrouter | `anthropic/claude-haiku-4.5` | 719 ms | 784 ms | **1103.0** | 3/3 | $0.000067 | 🥇 72.9 |
+| openrouter | `meta-llama/llama-3.3-70b-instruct` | **351 ms** | **465 ms** | 85.4 | 3/3 | $0.000021 | 🥈 22.7 |
+| openrouter | `deepseek/deepseek-chat-v3.1` | 443 ms | 628 ms | 82.6 | 3/3 | $0.000010 | 🥉 21.4 |
+| openai | `gpt-4o-mini` | 577 ms | 796 ms | 19.7 | 3/3 | $0.000006 | 5.9 |
+
+Verdict: **`⚖ Δ +302 ms, statistically significant (p = 0.003)`** — cost spans 11× while every lane passes 3/3. Reproduce:
+
+```bash
+llmrace openai=gpt-4o-mini \
+  openrouter=anthropic/claude-haiku-4.5 \
+  openrouter=deepseek/deepseek-chat-v3.1 \
+  openrouter=meta-llama/llama-3.3-70b-instruct \
+  --workload examples/workloads/demo-local.jsonl -n 3 --warmup 1 --winner
+```
+
+## MCP server, Python API & Rust library
+
+Wire `llmrace` into **Claude Code**, **Cursor**, **Windsurf**, or **VS Code** (`server.json` MCP Registry manifest included; 4 cancel-safe tools with `format: "json"` + `structuredContent`):
+
+```bash
+# Claude Code one-liner
+claude mcp add llmrace -- llmrace --mcp
+```
+
+```json
+{
+  "mcpServers": {
+    "llmrace": { "command": "llmrace", "args": ["--mcp"] }
+  }
+}
+```
+
+Or run gates natively from **Python / pytest** (`pip install llmrace`) or **Rust** (`cargo test`, [`examples/cargo_test_gate.rs`](examples/cargo_test_gate.rs)):
+
+```python
+import llmrace
+res = llmrace.gate(["openai", "groq"], preset="coding", slo={"max_ttfb_p95_ms": 1500})
+llmrace.assert_gate_passes(res)
+```
+
+```rust
+use llmrace::provider::ProviderSpec;
+use llmrace::race::{GatePolicy, Race};
+
+let outcome = Race::new([ProviderSpec::mock(), ProviderSpec::mock()])
+    .runs(4).warmup(0).reproducible().run().await?;
+let baseline = llmrace::regression::BaselineReport::from_json_str(&outcome.json())?;
+assert!(!outcome.gate(&baseline, GatePolicy::ci_default()).gate_failed(true));
+```
+
+## Documentation
+
+| Guide | What's inside |
+|---|---|
+| [Getting Started & Installation](docs/guide/getting-started.md) | All install channels, profiles (`llmrace.toml`), saturation & `--rps` load curves, `--doctor` |
+| [Providers, Gateways & Pricing](docs/guide/providers.md) | All 26+ built-in providers (incl. `sglang`, `mlx`, `vllm`), Azure/custom gateways, pricing overrides |
+| [Workloads, Evals, Judge & Caching](docs/guide/workloads-and-evals.md) | JSONL workloads, JSON Schema, multi-tool selection, `--judge`, `$/pass`, `--reasoning-effort`, `--prompt-cache` |
+| [CI Gates, SLOs & Distributed Probes](docs/guide/ci-gates.md) | `--baseline`, `--slo`, `--compare --gate`, JUnit/SARIF, pre-commit, cross-region `--merge` |
+| [Monitoring, Trends & Prometheus](docs/guide/monitoring.md) | `--record`, `--trend`, `--recommend --export litellm`, `--dashboard`, `--watch` webhooks, OpenMetrics export |
+| [Open LLM Benchmark Index](docs/guide/benchmarks.md) | Reproducible frontier & local model latency, goodput, `$/pass`, and Welch p-value reference runs |
+| [Methodology, Statistics & Reports](docs/guide/methodology.md) | Exact formulas, Welch t-test, open-loop scheduling, `request_sha256`, `docs/schema.json` |
+| [MCP Server & Rust Library API](docs/guide/mcp-and-rust-api.md) | MCP stdio tools, cancel-safety, `Race` builder, live progress handles, `PriceBook` |
+
+## Engineering & Stability
+
+- **100% safe Rust:** `#![forbid(unsafe_code)]`, `#![deny(clippy::unwrap_used)]`, `#![deny(missing_docs)]`, 9 fuzz targets (`fuzz/`), Criterion hot-path benchmarks (`benches/`), and bounded untrusted-input parsers (1 MiB SSE/NDJSON/regex caps).
+- **Stability (frozen since 1.0.0):**
+  - **CLI:** flags are a contract — deprecations receive at least one minor release of dual support before removal.
+  - **Library:** strict Semver enforced by `cargo-semver-checks` — breaking API changes require a major version; new struct fields and enum variants arrive additively in minors.
+  - **MSRV:** Rust **1.88** for default features; optional `--features sqlite` requires Rust **1.89** (`rusqlite`). Both are verified in CI.
+  - **Reports:** `race.json` / `race.csv` changes are additive-only; `--baseline` and `--compare` remain backward-compatible with older reports.
+
+## Roadmap & Contributing
+
+See [ROADMAP.md](ROADMAP.md) for the active milestones (docs site, interactive Web Studio & live browser playground, shareable SVG/PNG race cards & Pareto charts, scoped npm wrapper, typed Python API, sticky PR comments, built-in `--preset` benchmark packs, long-context prefill sweeps, and daily live benchmark index).
+
+PRs are welcome — adding an OpenAI-compatible provider takes ~40 lines in [`src/provider/spec.rs`](src/provider/spec.rs). Check [`good first issue`](https://github.com/dfbustosus/llmrace/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) and [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

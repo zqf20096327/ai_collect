@@ -2,7 +2,7 @@
 
 <h3 align="center">Every local service, one menu bar.</h3>
 <p align="center">
-  Start and watch the services of all your projects, on real HTTPS <code>.local</code> domains, from the menu bar or the terminal.
+  Run your real domains, like <code>https://yourapp.ro</code>, on your own machine with real HTTPS. Start and watch every service of every project from the menu bar or the terminal.
 </p>
 
 <p align="center">
@@ -26,8 +26,8 @@ Close both and your services keep running; the daemon starts again at login with
 
 <table>
   <tr>
-    <td valign="top" width="50%"><b>Domains</b><br>Every <code>.local</code> address and what answers on it.<br><br>
-      <img src="docs/media/app/rundev-panel-domains.png" alt="The Domains tab: each .local domain with the service and port behind it" width="100%" /></td>
+    <td valign="top" width="50%"><b>Domains</b><br>Every domain you run locally and what answers on it.<br><br>
+      <img src="docs/media/app/rundev-panel-domains.png" alt="The Domains tab: each domain with the service and port behind it" width="100%" /></td>
     <td valign="top" width="50%"><b>Logs</b><br>Every service's output, grouped by service, links clickable.<br><br>
       <img src="docs/media/app/rundev-panel-logs.png" alt="The Logs tab: lines grouped under their service, stderr in red" width="100%" /></td>
   </tr>
@@ -40,7 +40,9 @@ Close both and your services keep running; the daemon starts again at login with
 </table>
 
 - What needs you first: a crashed service shows its last error line.
-- One menu per service: start or stop, restart, open its domain, a shell with its env, diagnose. Deploy is in the project's menu.
+- One menu per URL, inside the panel: start or stop, restart, open its domain, logs, a shell with its env, diagnose, deploy. A deploy shows its progress and outcome under its URL.
+- The shell opens in a Run.dev window: the URL's CPU, memory, port and last deploy, its repo (branch, HEAD, uncommitted files, ahead of origin), and Commit all to main, Push and Deploy beside the terminal.
+- The Logs tab filters by domain, and the menu bar shows how many URLs are live.
 - Four tabs: Services, Domains, Deploys, Logs, each with search and filters.
 - Settings edit the same project files the terminal dashboard uses; an edit made in the terminal
   meanwhile is reloaded, never overwritten.
@@ -63,7 +65,7 @@ unlock" on, the daemon keeps them in memory for restarts and deploys and drops t
 
 ## Works with Bton
 
-The daemon's `preview` action runs a project from another git worktree at `<branch>.<project>.local`, on free
+The daemon's `preview` action runs a project from another git worktree at `<branch>.<project domain>`, on free
 ports, beside your main copy. Two branches can run side by side. It is the hook Bton's review flow uses.
 
 ## For agents
@@ -93,7 +95,7 @@ MAMP? Nginx configs? Docker Compose YAML files longer than your lease agreement?
 Run.dev is a single Rust binary that replaces all of that. It gives you:
 
 - **A nice dashboard** — see every project and service at a glance, start/stop with a keystroke
-- **Automatic local domains** — `api.myapp.local`, `frontend.myapp.local`, with real HTTPS
+- **Your real domains, locally** — `myapp.ro`, `api.myapp.ro` answer from your machine with real HTTPS, not from production
 - **Zero-config SSL** — mkcert-trusted certs, with rcgen fallback. No manual cert management
 - **Reverse proxy** — SNI-based routing with WebSocket support, from pretty URLs to `localhost:whatever`
 - **Process management** — spawn, monitor, restart. CPU and RAM stats per service, live
@@ -110,7 +112,7 @@ Run.dev is a single Rust binary that replaces all of that. It gives you:
   ╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═══╝  ╚═════╝ ╚══════╝  ╚═══╝       [/] ask the AI anything
 
   Daniel Tamas
-  hello@danieltamas.com                                       2 projects  configured  v0.4.6
+  hello@danieltamas.com                                       2 projects  configured  v0.4.8
 
   projects ────────────────────────────────────────────────────────────────────────
           service                            url                       local           mem   cpu
@@ -169,7 +171,7 @@ make install
 Run.dev
 run.dev
 
-# Press [a] to create a project → give it a name → get a .local domain
+# Press [a] to create a project → give it a name → enter its real domain (e.g. myapp.ro)
 # Press [a] again on the project → point it at a folder
 # Run.dev scans it, suggests a start command, picks a port
 # Your service is running. With SSL. On a pretty URL. In 30 seconds.
@@ -180,7 +182,7 @@ run.dev
 ```
 Browser                   Run.dev                       Your services
   │                          │                              │
-  │  https://api.myapp.local │                              │
+  │  https://api.myapp.ro    │                              │
   ├─────────────────────────►│  /etc/hosts → 127.0.0.1 + ::1     │
   │                          │  port 443 → 1112 (pfctl)    │
   │                          │  TLS + SNI → pick SSL cert   │
@@ -205,6 +207,7 @@ rundev status               # Quick status check (no TUI)
 rundev list                 # List all projects and services
 rundev logs <url>            # Last log lines (or deploy:<url> for its deploy log)
 rundev shell <url>           # Shell in the URL's folder with its env (.env, YAML, Cloak)
+rundev env <url>             # Env names and their source (.env, YAML, Cloak); --values adds values
 rundev deploy <url>          # Deploy that URL's repo: show what ships, confirm with "y" (needs a terminal)
 rundev preview <project> <branch> <path>  # Run a worktree at <branch>.<domain> on free ports
 rundev preview-stop <project> <branch>   # Stop that preview
@@ -341,8 +344,8 @@ Everything lives in `~/.config/rundev/` (or `~/Library/Application Support/runde
 │   ├── myapp.yaml
 │   └── side-project.yaml
 ├── certs/              # Auto-generated SSL certificates
-│   ├── myapp.local.pem
-│   └── myapp.local-key.pem
+│   ├── myapp.ro.pem
+│   └── myapp.ro-key.pem
 ├── config.yaml         # Global settings (Claude proxy, theme)
 └── state.json          # PID persistence for background mode
 ```

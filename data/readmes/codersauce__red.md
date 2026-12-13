@@ -7,25 +7,35 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-7289DA?logo=discord&logoColor=white)](https://discord.gg/5PWvAUNRHU)
 
-> The Vim-style terminal editor where your coding agent works through your editor.
-
-Vim muscle memory, editor-aware agents, focused inline assistance, and
-modern code intelligence in one self-contained Rust binary. Red works without
-configuration. The optional Agent pane can use Codex or Claude Code.
+Red is a Vim-style terminal editor. Open a file and start editing without
+configuration. If you use Codex or Claude Code, you can watch edits in Red
+without moving your cursor.
 
 [Website](https://getred.dev) ·
-[Download](https://github.com/codersauce/red/releases/latest) ·
+[Install](#install) ·
+[First five minutes](#first-five-minutes) ·
 [Getting started](docs/GETTING_STARTED.md) ·
 [Documentation](#documentation) ·
 [Community](https://discord.gg/5PWvAUNRHU)
 
-<!-- current-release: 0.14.0 -->
+<!-- current-release: 0.15.1 -->
 The current documented release is
-[v0.14.0](https://github.com/codersauce/red/releases/tag/v0.14.0).
+[v0.15.1](https://github.com/codersauce/red/releases/tag/v0.15.1).
 
 ![Red editing its Rust rendering pipeline with the project tree open](docs/images/editor-overview.jpg)
 
+**Desktop preview** — [Download Revide](https://github.com/codersauce/red/releases/latest)
+for macOS (Apple Silicon or Intel), Windows x64 or Linux x86_64. Revide opens Red
+in a native window and runs without a separate Red installation.
+[Choose a workspace and configure Revide](crates/revide/README.md#choose-a-workspace).
+
 ## Install
+
+[Download a release](https://github.com/codersauce/red/releases/latest) or
+choose an installer below. Red bundles its default settings, plugins and themes.
+
+<details>
+<summary>Homebrew, Nix or Scoop</summary>
 
 ### Homebrew
 
@@ -54,7 +64,10 @@ scoop install codersauce/red-editor
 
 Run `red-editor` to open the editor. Use `scoop update red-editor` to upgrade.
 
-### macOS and Linux
+</details>
+
+<details>
+<summary>macOS and Linux installers, DEB and RPM</summary>
 
 ```shell
 curl --proto '=https' --tlsv1.2 -fsSL https://getred.dev/install.sh | sh
@@ -76,7 +89,17 @@ sudo dnf install ./red-editor-*.x86_64.rpm
 
 Both packages provide the `red-editor` command.
 
-### Windows
+To pin a release or choose another directory:
+
+```shell
+RED_VERSION=0.15.1 RED_INSTALL_DIR="$HOME/bin" \
+  sh -c "$(curl --proto '=https' --tlsv1.2 -fsSL https://getred.dev/install.sh)"
+```
+
+</details>
+
+<details>
+<summary>Windows PowerShell installer</summary>
 
 ```powershell
 irm https://getred.dev/install.ps1 | iex
@@ -85,35 +108,10 @@ irm https://getred.dev/install.ps1 | iex
 The PowerShell installer verifies the release checksum, installs to
 `%LOCALAPPDATA%\Programs\Red\bin`, and adds that directory to your user PATH.
 
-To pin a release or choose another directory:
+</details>
 
-```shell
-RED_VERSION=0.14.0 RED_INSTALL_DIR="$HOME/bin" \
-  sh -c "$(curl --proto '=https' --tlsv1.2 -fsSL https://getred.dev/install.sh)"
-```
-
-You can also download a
-[prebuilt archive](https://github.com/codersauce/red/releases/latest) or
-[build from source](#development). Red's editor, default configuration, themes,
-and plugins are bundled into the executable.
-
-Official standalone installations can check or install the latest stable release:
-
-```shell
-red update --check
-red update
-```
-
-Inside the editor, use `:update` or **Update Red** in the command palette. By default
-Red checks once per day and installs a newer stable release in the background after
-verifying its signed checksums; running sessions keep their version until restarted.
-Use your package manager to upgrade packaged installations. For Homebrew, run
-`brew upgrade codersauce/tap/red`. For source builds, use your existing build process. If you installed Red before v0.8.2 or extracted an
-archive manually, rerun the official installer once into the same directory to
-enable managed updates. See [Updating Red](docs/UPDATING.md) for migration commands,
-restart behavior, and switching to notify-only or disabling automatic checks.
-
-### Shell completions
+<details>
+<summary>Shell completions</summary>
 
 `red completions` prints a completion script for bash, zsh, fish, PowerShell,
 or Elvish. The script completes the `red` command.
@@ -144,58 +142,19 @@ red completions elvish > ~/.config/elvish/lib/red-completions.elv
 # Then, in Elvish: use red-completions
 ```
 
-The Agent pane defaults to Codex CLI 0.144.1 or newer. Run `codex login` to
-sign in. To use [Claude Code](docs/AGENT_WORKFLOW.md#claude-code) 2.1.322 or
-newer, sign in with `claude auth login` and start Red with
-`red -c agent.backend=claude`. Inline assist and commit messages still require Codex.
+</details>
 
-## Why Red
-
-- **Keep your Vim muscle memory.** Familiar modes, motions, operators, text
-  objects, splits, and keyboard-first pickers work alongside Tree-sitter and LSP.
-- **Give your agent the real editor.** Your agent sees open buffers, unsaved changes,
-  diagnostics, and selections. Its validated edits pass through Red's editor
-  transactions and save paths instead of modifying files behind the editor.
-- **Ask right where you are.** Inline assistance reviews, explains, or refactors
-  an exact selection or enclosing function; code changes stay unsaved and undoable.
-- **Keep the whole workflow in your terminal.** File search, language servers,
-  a full Git workspace, plugins, themes, and sessions are bundled with Red.
-- **Reconnect without losing your work.** On macOS and Linux, detachable
-  sessions retain buffers, plugins, LSP state, and running agents across
-  terminal or SSH disconnects.
-
-## New in v0.11.0
-
-![A Markdown file in Red with hidden link markup, an inline chart, and a rendered table](docs/images/markdown.jpg)
-
-- **Markdown that reads like the document.** Tables draw as grids, link URLs
-  and emphasis markers take no space, and images appear in the buffer at full
-  resolution in terminals that support graphics. Move onto a line to edit its
-  source. See the [Markdown guide](docs/MARKDOWN.md).
-- **Follow links and tick tasks.** `gx` opens files, headings, and `file:line`
-  references, `Ctrl-w x` keeps the document beside them, and `gT` toggles a task.
-- **Explore code without asking a model.** `Space e e` opens a sidebar that
-  follows names, dims a function to the calls that matter, and keeps a trail
-  back. See [Code explore](docs/EXPLORE.md). The error list moved to `Space D`.
-- **Change a setting for one launch.** `red -c theme=onedark.json` sets any
-  dotted key for a single run.
-
-See the [release notes](https://github.com/codersauce/red/releases/latest) for
-everything else.
+Standalone installs update in the background by default. Restart Red to use
+the new version. For package manager installs, use your package manager.
+See [Updating Red](docs/UPDATING.md) or [build from source](#development).
 
 ## First five minutes
 
-Open a file:
+Open a file with `red path/to/file` (`red-editor` for Scoop, Nix profiles, DEB and RPM).
+Press `Esc` to leave the welcome screen if it appears.
 
-```shell
-red path/to/file
-```
-
-The first interactive launch offers a guided tour, release
-highlights, and an immediate exit into the editor. The tour uses a disposable
-practice buffer and safe Git/agent demonstrations; reopen it with `:welcome` or
-`:tutorial`. Starter configuration remains optional: embedded defaults,
-plugins, and themes are enough to begin editing.
+Try the guided tour in a disposable buffer with `:tutorial`. To edit your
+file, press `i`, type, press `Esc`, then enter `:w` to save or `:wq` to save and quit.
 
 | Key | Action |
 | --- | --- |
@@ -217,42 +176,24 @@ versioned behavior contract.
 
 ![Red preparing a contextual agent prompt over the active source file](docs/images/agent-workflow.jpg)
 
-### The full Agent workspace
+| What you want | Start here | What gets saved |
+| --- | --- | --- |
+| Change a selection or function | `Space i` with Codex | Inline edits stay unsaved. Press `u` to undo. |
+| Work across files | `Space A` with Codex or Claude Code | Red saves edits to clean files and asks before saving your unsaved work. |
+| Run tests | Ask the Agent after saving | Commands see files on disk. Native writes bypass Red’s undo history. |
 
-Press `Space A` to ask about your selection or request a change. Red's editor
-tools can read unsaved work and check the file revision before editing. They
-save ordinary edits to clean files and ask before saving your unsaved work.
-Queue follow-ups, resume earlier conversations or follow links to review
-comments in your code.
+**Watch an edit** with `Alt-f`. Your cursor stays put. **Changes** opens the
+edited lines. Use `:AgentHistory` to review or revert edits made through Red.
 
-Red 0.14.0 defaults to **Native** Codex.
-Red asks you to trust the workspace before its first Native session.
-Once approved, Codex can run commands such as `cargo test` under its
-configured policy, sometimes without asking again. Commands and native
-patches work on disk, outside Red's edit history.
-To keep editor tools only, set `native_codex = false` under `[agent]` in
-your Red configuration.
+**Set up the Agent** with `codex login` or [Claude Code](docs/AGENT_WORKFLOW.md#claude-code).
+Run `red --agent-check` to check the selected CLI. Inline assist and commit
+messages require Codex.
 
-Click **Follow** or press `Alt-f` to watch editor edits without changing
-permissions or moving your cursor. **Changes** links to edited lines.
-`:AgentHistory` shows the editor transactions you can review or revert.
+Red asks before trusting a workspace for native Codex commands. Once trusted,
+your Codex policy may let commands run without another prompt. For editor tools
+only, launch `red -c agent.native_codex=false` with Codex.
 
-### Focused inline assistance
-
-Press `Space i` to review, explain, or refactor the enclosing function, falling
-back to the current line when syntax is unavailable. In Visual or Visual Line
-mode, the target is exactly the selected text. Requests use an ephemeral Codex
-thread with bounded read-only project context; visual-block targets are not
-supported. Inline code edits form one **unsaved, undoable editor transaction**.
-
-An exact-target edit may apply immediately when its original popup is in the
-foreground; set `[agent] auto_apply_inline_edits = false` to review it first.
-Background results and wider same-file proposals always require an explicit
-review and approval. Use `Space H` to revisit inline history or `A` to prepare
-a full Agent follow-up without sending it automatically.
-
-The [agent workflow and safety contract](docs/AGENT_WORKFLOW.md) explains
-prerequisites, path protections, exact boundaries, commands, and failure modes.
+See [Agent workflow](docs/AGENT_WORKFLOW.md) for approvals, inline review and recovery.
 
 ## What Red ships today
 
@@ -261,10 +202,10 @@ The current release includes:
 - Normal, Insert, Visual, Visual Line, Visual Block, and Command modes with
   expanding Vim motion and editing compatibility
 - optional [Helix editing](#helix-editing), built in and off by default
-- tree-sitter highlighting for Rust, Markdown, JavaScript, TypeScript/TSX,
-  JSON, TOML, YAML, HTML, Bash, PowerShell, Lua, and Husk
+- tree-sitter highlighting for Rust, Python, Markdown, JavaScript, TypeScript/TSX,
+  JSON, TOML, YAML, HTML, Bash, Fish, PowerShell, Lua, and Husk
 - a first-party Husk language server plus built-in LSP defaults for Rust,
-  TypeScript/JavaScript, Markdown, JSON, TOML, YAML, and Lua
+  Python, Fish, TypeScript/JavaScript, Markdown, JSON, TOML, YAML, and Lua
 - command and keymap discovery, fuzzy files, buffer navigation, symbols,
   references, project search, and diagnostics
 - native Git gutter signs, hunk actions, and a full-screen workspace for
@@ -375,9 +316,13 @@ Markdown comes back. `gx` follows links to files, headings, and `file:line`
 references, `Ctrl-w x` keeps the document open beside what it links to, and
 `gT` toggles a task. See the [Markdown guide](docs/MARKDOWN.md).
 
+Python files and type stubs work out of the box. Red uses Pyright when
+`pyright-langserver` is on `PATH`. See [Python support](docs/LANGUAGES.md#python)
+for optional Black formatting and migration from the old pack.
+
 Add new highlighting, exact filenames, comment syntax, indentation, and language
 servers through a unified `[languages.<id>]` configuration or an installable
-language pack. Native Tree-sitter grammars require explicit digest-bound trust;
+language pack. External native Tree-sitter grammars require explicit digest-bound trust.
 `:languages reload` applies validated changes without restarting the editor.
 See the [language extensions guide](docs/LANGUAGES.md).
 
@@ -441,7 +386,7 @@ platform details.
 | [Markdown](docs/MARKDOWN.md) | Rendered tables, hidden markup, inline images, links, and tasks |
 | [Code explore](docs/EXPLORE.md) | Reading mode: symbol follow, sidebar, skeleton dimming, review trail |
 | [Husk language server](docs/HUSK_LSP.md) | Husk editor features, external crates, configuration, and safety boundaries |
-| [Language extensions](docs/LANGUAGES.md) | Custom syntax, trusted Tree-sitter grammars, language packs, LSP settings, and live reload |
+| [Language extensions](docs/LANGUAGES.md) | Automatic filetype detection, syntax, trusted grammars, language packs, LSP settings and live reload |
 | [Vim compatibility](docs/VIM_COMPATIBILITY.md) | Supported behavior and intentional differences |
 | [Agent workflow](docs/AGENT_WORKFLOW.md) | Codex and Claude Code setup, commands, and edit safety |
 | [Plugin system](docs/PLUGIN_SYSTEM.md) | Lua authoring, fixtures, runtime and agent skills |
@@ -478,7 +423,7 @@ cargo clippy --all-targets --all-features -- -D warnings
 Use narrower commands while iterating on a specific crate or test:
 
 ```shell
-cargo test -p red --lib editor::tests::
+cargo test -p red --lib agent_follow
 cargo test --workspace --exclude red --all-features --tests
 python3 scripts/doctest_packages.py --no-default-features
 ```

@@ -8,11 +8,11 @@
 
 **English** · [简体中文](./README.zh-CN.md)
 
-**[Install on Chrome Web Store (5.0★)](https://chromewebstore.google.com/detail/agentlimb/hldldfepjhljhbcneojddjkkodkjglof)** · **[Official Website](https://agentlimb.com/)** · [Offline Releases](https://github.com/hooosberg/AgentLimb/releases/latest) · [Guide & Examples](https://hooosberg.com/en/apps/agentlimb/) · [Video Courses](https://hooosberg.com/en/courses/)
+**[Install on Chrome Web Store (5.0★)](https://chromewebstore.google.com/detail/agentlimb/hldldfepjhljhbcneojddjkkodkjglof)** · **[Official Website](https://agentlimb.com/)** · [Offline Releases](https://github.com/hooosberg/AgentLimb/releases/latest) · [Guide & Examples](https://hooosberg.com/en/apps/agentlimb/?utm_source=agentlimb&utm_medium=readme) · [Video Courses](https://hooosberg.com/en/courses/?utm_source=agentlimb&utm_medium=readme)
 
-Current version: **v0.9.1 / l24** · **MIT Open Source (Free for personal & commercial use)** (see [CHANGELOG.md](./CHANGELOG.md)).
+Current version: **v0.9.3 / l26** · **MIT Open Source (Free for personal & commercial use)** (see [CHANGELOG.md](./CHANGELOG.md)).
 
-> **What's new in v0.9.1 / l24**: Per-tab parallel execution lanes (a hung tab never blocks `tab_close`, `tabs_context`, `ping`, or other tabs), real `8000ms` `pageMessage` fast-fail timeouts, parallel CDP domain attach, Shadow DOM + same-origin `iframe` penetration in `find`, `"ref=N"` / `"N"` normalization, and anti-guess multi-browser instructions.
+> **What's new in v0.9.3 / l26**: Adds CDP isolated-world fallback (`Page.createIsolatedWorld` + `window.__agentlimbDispatch`) for pre-reload tabs lacking static content scripts, precise `file://` permission diagnostics, always-on `connectedBrowsers` metadata in `tabs_context` (eliminating browser-name guessing), and a pre-zip Zero-PII audit gate in `scripts/package.mjs`.
 
 **AgentLimb is a cross-platform, MIT open-source Chrome extension + 100% local MCP bridge (`127.0.0.1`) that lets any MCP-capable AI agent control your real Chrome browser.** Works out of the box with **Claude Code, OpenAI Codex, Cursor, Antigravity, Windsurf, Trae, Tencent WorkBuddy, Doubao MCP, Cline, Roo Code**, and any standard MCP client across **Windows, macOS, and Linux** (Chrome / Edge / Brave / Arc).
 
@@ -26,7 +26,7 @@ Current version: **v0.9.1 / l24** · **MIT Open Source (Free for personal & comm
 
 ### Comparison with Other Browser MCP Tools
 
-| Feature | **AgentLimb (v0.9.1)** | Playwright / Puppeteer MCP | Typical Single-Tab Extension MCP |
+| Feature | **AgentLimb (v0.9.3)** | Playwright / Puppeteer MCP | Typical Single-Tab Extension MCP |
 |---|---|---|---|
 | **License** | **MIT (Free & Commercial OK)** | Apache-2.0 / MIT | Varies |
 | **Chrome Web Store** | **Yes (5.0★ · 560+ users)** | No (CLI / Headless) | Often unpacked only |
@@ -228,8 +228,8 @@ Browse AgentLimb's exposed MCP tool definitions, inspect its quality score, or t
 | GitHub | https://github.com/hooosberg/AgentLimb |
 | Glama MCP Registry | https://glama.ai/mcp/servers/hooosberg/AgentLimb |
 | Companion Workflow Spec (`SOP.md`) | https://github.com/hooosberg/SOP.md |
-| SOP.md Starter Templates & Field Notes | https://hooosberg.com/sop/ |
-| Guides & Practical Courses | https://hooosberg.com/en/apps/agentlimb/ · https://hooosberg.com/en/courses/ |
-| Native Mac Companion Tools | [LeanTake (4.6 MB Screen Recorder)](https://leantake.hooosberg.com/) · [NeedleVox (Offline Voice Dictation)](https://needlevox.hooosberg.com/) |
+| SOP.md Starter Templates & Field Notes | https://hooosberg.com/sop/?utm_source=agentlimb&utm_medium=readme |
+| Guides & Practical Courses | https://hooosberg.com/en/apps/agentlimb/?utm_source=agentlimb&utm_medium=readme · https://hooosberg.com/en/courses/?utm_source=agentlimb&utm_medium=readme |
+| Native Mac & Desktop Companion Tools | [LeanTake (4.6 MB Screen Recorder)](https://leantake.hooosberg.com/?utm_source=agentlimb&utm_medium=readme) · [NeedleVox (Offline Voice Dictation)](https://needlevox.hooosberg.com/?utm_source=agentlimb&utm_medium=readme) · [Tedcub (Free AI Chat OS)](https://tedcub.hooosberg.com/?utm_source=agentlimb&utm_medium=readme) |
 
 If AgentLimb saves you setup time, star the repository on GitHub: https://github.com/hooosberg/AgentLimb

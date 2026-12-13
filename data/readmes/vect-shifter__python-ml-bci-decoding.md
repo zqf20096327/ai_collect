@@ -37,7 +37,6 @@ write a first paper.
 - [Who this is for](#who-this-is-for)
 - [How the course is built](#how-the-course-is-built)
 - [Course roadmap](#course-roadmap)
-- [Repository structure](#repository-structure)
 - [Quick start](#quick-start)
 - [Phase 0: Python Foundations](#phase-0-python-foundations)
 - [Phase 1: NumPy and Scientific Python](#phase-1-numpy-and-scientific-python)
@@ -93,7 +92,7 @@ curriculum, not an afterthought. A single-seed result is treated as an anecdote.
 | 0 | [Python Foundations](#phase-0-python-foundations) | 5 | ~10 | Complete |
 | 1 | [NumPy and Scientific Python](#phase-1-numpy-and-scientific-python) | 5 | ~10 | Complete |
 | 2 | [Machine Learning Foundations](#phase-2-machine-learning-foundations) | 8 | ~22 | Complete |
-| 3 | [EEG Signal Processing](#phase-3-eeg-signal-processing) | 7 | ~16 | In progress, 4 of 7 published |
+| 3 | [EEG Signal Processing](#phase-3-eeg-signal-processing) | 7 | ~16 | Complete |
 | 4 | [Classical BCI Decoding](#phase-4-classical-bci-decoding) | 7 | ~18 | Upcoming |
 | 5 | [Deep Learning for EEG](#phase-5-deep-learning-for-eeg) | 6 | ~16 | Upcoming |
 | 6 | [Transfer Learning and Research Frontier](#phase-6-transfer-learning-and-research-frontier) | 5 | ~14 | Upcoming |
@@ -101,100 +100,6 @@ curriculum, not an afterthought. A single-seed result is treated as an anecdote.
 
 Phase folders are published as the lectures are written. Nothing is pre-created
 and left empty.
-
-## Repository structure
-
-```text
-python-ml-bci-decoding/
-├── README.md
-├── requirements.txt
-├── LICENSE
-├── docs/
-│   └── what-is-bci.md        field primer for beginners, no code
-├── phase-00-python-foundations/
-│   ├── README.md
-│   ├── lecture-01-setup-and-first-program/
-│   │   ├── notes.md          lecture notes, in order
-│   │   ├── hello.py          the first program
-│   │   ├── check_env.py      verifies your environment
-│   │   └── exercises.py      practice tasks for this lecture
-│   ├── lecture-02-variables-and-types/
-│   │   ├── notes.md
-│   │   ├── bmi_calculator.py
-│   │   └── exercises.py
-│   ├── lecture-03-lists-tuples-dicts/
-│   │   ├── notes.md
-│   │   ├── eeg_metadata.py
-│   │   └── exercises.py
-│   ├── lecture-04-loops-and-conditions/
-│   │   ├── notes.md
-│   │   ├── fizzbuzz_filter.py
-│   │   └── exercises.py
-│   ├── lecture-05-functions-and-modules/
-│   │   ├── notes.md
-│   │   ├── utils.py
-│   │   ├── main.py
-│   │   └── exercises.py
-│   └── project-eeg-trial-organizer/
-│       ├── README.md
-│       ├── eeg_trial_organizer.py
-│       └── check_project.py
-├── phase-01-numpy-scientific/
-│   ├── README.md
-│   ├── lecture-01-numpy-arrays-vs-lists/
-│   │   ├── notes.md
-│   │   ├── numpy_benchmark.py
-│   │   └── exercises.py
-│   ├── lecture-02-indexing-slicing-and-copies/
-│   │   ├── notes.md
-│   │   ├── view_vs_copy_examples.py
-│   │   └── exercises.py
-│   ├── lecture-03-broadcasting/
-│   │   ├── notes.md
-│   │   ├── normalize_loop_free.py
-│   │   └── exercises.py
-│   ├── lecture-04-axes-reductions-and-reshaping/
-│   │   ├── notes.md
-│   │   ├── eeg_shape_playground.py
-│   │   └── exercises.py
-│   ├── lecture-05-matplotlib-and-pandas/
-│   │   ├── notes.md
-│   │   ├── plots_and_csv.py
-│   │   └── exercises.py
-│   └── project-eeg-data-explorer/
-│       ├── README.md
-│       ├── explorer.py
-│       └── check_project.py
-├── phase-02-machine-learning-foundations/
-│   ├── README.md
-│   ├── lecture-01-what-ml-is/
-│   │   ├── notes.md
-│   │   ├── ml_pipeline.py
-│   │   └── exercises.py
-│   ├── ...            lectures 02 to 08, same three files each
-│   └── project-classification-bake-off/
-│       ├── README.md
-│       ├── bake_off.py
-│       ├── leakage_demo.py
-│       ├── report_template.md
-│       └── check_project.py
-└── phase-03-eeg-signal-processing/
-    ├── README.md
-    ├── lecture-01-brain-signals-and-eeg-basics/
-    │   ├── notes.md
-    │   ├── raw_eeg_plot.py
-    │   └── exercises.py
-    ├── lecture-02-frequency-bands-and-smr/
-    │   ├── notes.md
-    │   ├── erd_topomap.py
-    │   └── exercises.py
-    ├── lecture-03-digital-filtering/
-    │   ├── notes.md
-    │   ├── filter_before_after.py
-    │   └── exercises.py
-    └── lecture-04-artifacts-ica-and-temporal-leakage/
-        └── ica_and_edge_demo.py
-```
 
 Each lecture folder is self-contained: notes, runnable code, and exercises.
 
@@ -327,28 +232,32 @@ python check_project.py
 
 ## Phase 3: EEG Signal Processing
 
-*7 lectures, ~16 hours. 4 published so far.*
+*7 lectures, ~16 hours. The phase that turns a recording into a table.*
 
 | ID | Lecture | Topics and output |
 | :--- | :--- | :--- |
 | L3.1 | [Brain signals and EEG basics](phase-03-eeg-signal-processing/lecture-01-brain-signals-and-eeg-basics/notes.md) | Neurons, the 10-20 system, Nyquist, montages, MNE `Info` and `RawArray`. Output: a six-channel trace and a layout. |
 | L3.2 | [Frequency bands and sensorimotor rhythm](phase-03-eeg-signal-processing/lecture-02-frequency-bands-and-smr/notes.md) | Delta through gamma, mu rhythm, ERD/ERS, the contralateral rule, Welch band power, P300, SSVEP. Output: an ERD topomap. |
 | L3.3 | [Digital filtering](phase-03-eeg-signal-processing/lecture-03-digital-filtering/notes.md) | FIR versus IIR, the 4 to 40 Hz band-pass, 50/60 Hz notch, zero-phase filtering. Output: before and after spectra. |
-| L3.4 | [Artifacts, ICA, temporal leakage](phase-03-eeg-signal-processing/lecture-04-artifacts-ica-and-temporal-leakage/ica_and_edge_demo.py) | EOG/EMG/ECG removal, train-only ICA, filter edge effects. Output: ICA components and an edge-effect demo. |
-| L3.5 | Epoching and the MNE workflow | Events, `mne.Epochs`, baseline correction, rejection, ERPs. Output: clean epochs and ERP plots. |
-| L3.6 | EEG feature extraction | Band power, covariance matrices, Hjorth parameters, wavelets, CSP preview. Output: covariance heatmaps. |
-| L3.7 | Covariance in depth | Symmetry, positive semi-definiteness, Ledoit-Wolf shrinkage, whitening. Output: the Phase 3 project. |
+| L3.4 | [Artifacts, ICA, temporal leakage](phase-03-eeg-signal-processing/lecture-04-artifacts-ica-and-temporal-leakage/notes.md) | EOG/EMG/ECG removal, train-only ICA, filter edge effects. Output: ICA components and an edge-effect demo. |
+| L3.5 | [Epoching and the MNE workflow](phase-03-eeg-signal-processing/lecture-05-epoching-and-mne-workflow/notes.md) | Events, `mne.Epochs`, baseline correction, rejection, ERPs. Output: clean epochs and ERP plots. |
+| L3.6 | [EEG feature extraction](phase-03-eeg-signal-processing/lecture-06-eeg-feature-extraction/notes.md) | Band power, covariance matrices, Hjorth parameters, wavelets, CSP preview. Output: covariance heatmaps. |
+| L3.7 | [Covariance in depth](phase-03-eeg-signal-processing/lecture-07-covariance-in-depth/notes.md) | Symmetry, positive semi-definiteness, Ledoit-Wolf shrinkage, whitening. Output: the Phase 3 project. |
 
-Lecture 3.4 notes and lectures 3.5 to 3.7 are being written and are not linked
-yet. Their titles and outputs above are the plan, not published files.
-
-**Project: EEG Preprocessing Pipeline.** A reusable module:
+**Project: [EEG Preprocessing Pipeline](phase-03-eeg-signal-processing/project-eeg-preprocessing-pipeline/README.md).**
+A reusable module:
 `raw -> 4-40 Hz band-pass -> 50 Hz notch -> train-only ICA -> epoching -> shrinkage covariance`,
-plus a demo notebook. Fitting ICA on the full recording fails the project.
+plus a demo notebook. Fitting ICA on the full recording fails the project. The
+checker grades fifteen criteria.
+
+```bash
+cd phase-03-eeg-signal-processing/project-eeg-preprocessing-pipeline
+python check_project.py
+```
 
 ## Phase 4: Classical BCI Decoding
 
-*7 lectures, ~18 hours.*
+*7 lectures, ~18 hours. Planned, not published yet.*
 
 | ID | Lecture | Topics and output |
 | :--- | :--- | :--- |
@@ -423,10 +332,10 @@ Data is downloaded to `~/mne_data` and is excluded from this repository by
 - Blankertz et al. (2008), CSP optimisation
 - Stieger et al. (2021), REVE
 
-Documentation: [MNE](https://mne.tools/stable) ·
-[MOABB](https://moabb.neurotechx.com/docs) ·
-[pyriemann](https://pyriemann.readthedocs.io) ·
-[braindecode](https://braindecode.org/stable) ·
+Documentation: [MNE](https://mne.tools/stable) |
+[MOABB](https://moabb.neurotechx.com/docs) |
+[pyriemann](https://pyriemann.readthedocs.io) |
+[braindecode](https://braindecode.org/stable) |
 [scikit-learn](https://scikit-learn.org/stable/user_guide.html)
 
 ## License

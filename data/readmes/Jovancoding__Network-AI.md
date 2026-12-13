@@ -5,9 +5,9 @@
 [![Website](https://img.shields.io/badge/website-network--ai.org-4b9df2?style=flat&logo=web&logoColor=white)](https://network-ai.org/)
 [![CI](https://github.com/Jovancoding/Network-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Jovancoding/Network-AI/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/Jovancoding/Network-AI/actions/workflows/codeql.yml/badge.svg)](https://github.com/Jovancoding/Network-AI/actions/workflows/codeql.yml)
-[![Release](https://img.shields.io/badge/release-v7.4.1-blue.svg)](https://github.com/Jovancoding/Network-AI/releases)
+[![Release](https://img.shields.io/badge/release-v8.0.0-blue.svg)](https://github.com/Jovancoding/Network-AI/releases)
 [![npm](https://img.shields.io/npm/dw/network-ai.svg?label=npm%20downloads)](https://www.npmjs.com/package/network-ai)
-[![Tests](https://img.shields.io/badge/tests-5148%20passing-brightgreen.svg)](#testing)
+[![Tests](https://img.shields.io/badge/tests-5704%20passing-brightgreen.svg)](#testing)
 [![Adapters](https://img.shields.io/badge/frameworks-32%20supported-blueviolet.svg)](#adapter-system)
 [![License](https://img.shields.io/badge/license-MIT-brightgreen.svg)](LICENSE)
 [![Socket](https://socket.dev/api/badge/npm/package/network-ai)](https://socket.dev/npm/package/network-ai/overview)
@@ -45,7 +45,7 @@ Network-AI is a TypeScript/Node.js multi-agent orchestrator that adds coordinati
 
 **Use Network-AI as:**
 - A **TypeScript/Node.js library** — `import { createSwarmOrchestrator } from 'network-ai'`
-- An **MCP server** — `npx -y -p network-ai@7.4.1 network-ai-server --port 3001`
+- An **MCP server** — `npx -y -p network-ai@8.0.0 network-ai-server --port 3001`
 - A **CLI** — `network-ai bb get status` / `network-ai audit tail`
 - A **Claude Code plugin** — `/plugin install network-ai@network-ai`
 - A **Gemini CLI extension** — `gemini extensions install https://github.com/Jovancoding/Network-AI`
@@ -90,7 +90,7 @@ const result = await adapter.executeAgent('analyst', { action: 'Summarize Q3 res
 
 ### OWASP Agentic AI Top 10 (2026) — engine coverage
 
-Verify programmatically with `verifyOwaspCoverage()` (exported from `network-ai`):
+Verify programmatically with `verifyOwaspCoverage()` (exported from `network-ai`). Each risk also cites named attack tests; [`docs/owasp-evidence.md`](docs/owasp-evidence.md) shows them passing, and `npm run owasp:evidence -- --check` reproduces it.
 
 | Risk | Status | Primary control |
 |---|---|---|
@@ -169,6 +169,7 @@ Three invariants hold whatever the configuration:
 | **`StateSnapshotter` / `SelfHealer`** | HMAC-signed, hash-chained blackboard snapshots; canary failure ⇒ failing health (renewal stops), rollback to the last verified snapshot, session purge. |
 | **`BudgetBalancer`** | Picks the cheapest approved source with headroom, throttles effort (`full` → `reduced` → `minimal` → `stopped`), feeds spend into lease heartbeats. |
 | **Zero-day containment** (v6.0.0) | k-of-n authorities, a deployment posture gate (`perpetual doctor`), operator-signed human checkpoints, honeytokens that revoke runs, attestation-gated renewal, no-network microVM agents behind a fixed-schema vsock relay (or a one-way spool), a hardened Node profile, HSM/KMS signers, an RFC 9162 Merkle audit with a witness, capability-evaluation gating, and a pure decision core modelled in Lean 4. See [docs/hardened-deployment.md](docs/hardened-deployment.md). |
+| **Hardware-enforced termination** (v8.0.0, Linux) | An out-of-band `perpetual supervisor` (separate OS user) halts a run's cgroup v2 leaf — freeze, sever, forensics, `cgroup.kill` — when its lease is invalid, expired, or revoked, even if the agent disabled `LeaseGuard`. Operator-signed eBPF cut-off of held sockets, GPU device cut-off, seccomp profiles without `io_uring`, microVMs required for high-risk work, a TPM NV counter against authority-state rollback across reboots, and lease- and attestation-gated key release (`KeyReleaseGate`). |
 
 ```bash
 # The operator key stays off the authority host (keep it offline or on a hardware token).
@@ -244,13 +245,26 @@ const alice = generateAgentKeys('alice');                       // stays in alic
 directory.add(signAgentKeyCard(alice, orchestratorKey));        // orchestrator vouches for the key
 
 const channel = new AgentChannel({ keys: alice, directory });
-const msg = channel.seal('bob', { task: 'review PR 42' });     // encrypted by default ({ encrypt: false } to opt out)
+const msg = channel.seal('bob', { task: 'review PR 42' });     // always encrypted; receivers refuse plaintext (8.0)
 // bob: bobChannel.open(msg) → { from: 'alice', payload, encrypted: true }; tampering, replay, or spoofing throws
 // bob: bobChannel.rotatePrekey() → senders using this directory now get forward secrecy
 
 // Across hosts: signed, encrypted requests and responses with automatic prekey exchange, no shared secret
 const client = new SwarmTransportClient({ url: 'https://bob:4000', channel, serverId: 'bob' });
 ```
+
+### 🚨 Active defence (opt-in)
+
+Assume an agent will be compromised, then limit what it can do and how fast you notice. One `BlastRadiusGovernor` sits at every choke point (egress proxy, `AgentRuntime`, `LockedBlackboard`, `AgentChannel`, `AdapterRegistry`) and caps each agent's actions per minute, distinct secrets, resources and destinations, and bytes sent out. `DetectionEngine` watches for exfiltration, unusual destinations, credentials outside the plan, injected messages, and probing; in `enforce` mode it refuses the action and calls `QuarantineManager`, which revokes the agent's lease and directory card, blocks its egress, and can freeze its process. Release needs an operator signature. Agents hold short-lived capability handles instead of credentials (`CapabilityStore`), MCP tools are pinned by hash and their results scanned (`ToolPinStore`, `scanToolResult`), MCP servers launch only from an allowlist (`McpServerAllowList`), and security events stream to your SIEM as OCSF, CEF, syslog, or OTLP (`SiemSink`).
+
+```bash
+network-ai incident contain <runId>                          # revoke the run's lease at the authority
+network-ai incident snapshot --out evidence/                 # copy evidence with a SHA-256 manifest
+network-ai incident export --bundle evidence/ --key op.key   # operator-sign the bundle
+network-ai incident verify --bundle evidence/ --pub op.pub   # check signature, hashes, no extra files
+```
+
+`test-adversarial.ts` plays the compromised agent: it impersonates peers, replays messages, steals handles, floods halts, smuggles bypass flags, launches unlisted MCP servers, and tries to rewrite its own policy, guarded files, and quarantine. Every attempt must fail. See [SECURITY.md](SECURITY.md#incident-driven-hardening) for how new real-world incidents become new attacks in that suite.
 
 ---
 
@@ -410,7 +424,7 @@ Requires Node.js 20.19 or later. No native dependencies, no build step. Adapters
 Start the server (no config required, zero dependencies):
 
 ```bash
-npx -y -p network-ai@7.4.1 network-ai-server --port 3001
+npx -y -p network-ai@8.0.0 network-ai-server --port 3001
 # or from source:
 npx ts-node bin/mcp-server.ts --port 3001
 ```
@@ -476,7 +490,7 @@ Network-AI ships as a [Claude Code](https://code.claude.com) plugin — the MCP 
 /plugin install network-ai@network-ai
 ```
 
-That's it — `blackboard_read`, `budget_status`, `audit_query`, `token_create`, and the rest load as native Claude Code tools. Under the hood the plugin runs `npx -y -p network-ai@7.4.1 network-ai-server --stdio` (stdio MCP transport), pinned to the exact published npm version.
+That's it — `blackboard_read`, `budget_status`, `audit_query`, `token_create`, and the rest load as native Claude Code tools. Under the hood the plugin runs `npx -y -p network-ai@8.0.0 network-ai-server --stdio` (stdio MCP transport), pinned to the exact published npm version.
 
 The plugin lives in its own folder, so the directory only reads plugin files:
 
@@ -499,7 +513,7 @@ Validate locally with `claude plugin validate ./plugins/network-ai` and `claude 
     "PreToolUse": [{
       "matcher": "Bash|Write|Edit|WebFetch",
       "hooks": [{ "type": "command",
-                  "command": "npx -y -p network-ai@7.4.1 network-ai hook pre-tool-use --mode enforce" }]
+                  "command": "npx -y -p network-ai@8.0.0 network-ai hook pre-tool-use --mode enforce" }]
     }]
   }
 }
@@ -516,7 +530,7 @@ Network-AI also runs as an [OpenAI Codex](https://developers.openai.com/codex) M
 **Add it with one command** (uses the published npm package):
 
 ```bash
-codex mcp add network-ai -- npx -y -p network-ai@7.4.1 network-ai-server --stdio
+codex mcp add network-ai -- npx -y -p network-ai@8.0.0 network-ai-server --stdio
 ```
 
 In the Codex TUI, run `/mcp` to confirm `network-ai` is connected.
@@ -526,7 +540,7 @@ In the Codex TUI, run `/mcp` to confirm `network-ai` is connected.
 ```toml
 [mcp_servers.network-ai]
 command = "npx"
-args = ["-y", "-p", "network-ai@7.4.1", "network-ai-server", "--stdio"]
+args = ["-y", "-p", "network-ai@8.0.0", "network-ai-server", "--stdio"]
 ```
 
 Either route exposes the full tool set (`blackboard_read`, `budget_status`, `audit_query`, `token_create`, …) over stdio MCP — no API keys, no running server to manage.
@@ -588,7 +602,7 @@ network-ai auth token my-bot --resource blackboard
 | `network-ai doctor` | Self-diagnostics — validate data dir, env routing, audit log, WAL, kill-switch, MCP secret |
 | `network-ai inspect <key>` | Inspect a blackboard key — value, metadata, pending history, audit trail |
 | `network-ai pause` / `resume` | Kill switch — write/remove `SYSTEM_PAUSED` sentinel |
-| `network-ai perpetual` | Perpetual Runtime — keygen, sign-policy, authority, proxy, sentry, status, pause, resume, revoke, tighten, install-policy, sign-guarded, sign-budget, snapshot, rollback, doctor, checkpoint, tripwires, sign-capability-eval, capability-eval |
+| `network-ai perpetual` | Perpetual Runtime — keygen, sign-policy, authority, proxy, sentry, status, pause, resume, revoke, tighten, install-policy, sign-guarded, sign-budget, snapshot, rollback, doctor, checkpoint, tripwires, sign-capability-eval, capability-eval, seccomp-profile, supervisor |
 
 Global flags on every command: `--data <path>` (data directory, default `./data`) · `--env <name>` (environment) · `--json` (machine-readable output) · `--minimal` (skip WAL replay + sweep — CI/test fast startup)
 
@@ -748,12 +762,18 @@ npx ts-node test-asi.ts   # ASI Strict Mode
 npx ts-node test-perpetual.ts         # Perpetual Runtime: leases, egress proxy, CLI
 npx ts-node test-perpetual-safety.ts  # Perpetual Runtime: guarded paths, sandbox, sentries, pipeline, self-healing, budget
 npx ts-node test-perpetual-phase5.ts  # Perpetual Runtime Phase 5: k-of-n, posture, checkpoints, tripwires, relay, attestation, Merkle, core, Lean
+npx ts-node test-hw-enforcement.ts    # Hardware-enforced termination: supervisor, cgroup halt, eBPF, TPM counter, key release
 npx ts-node test-perpetual-fuzz.ts    # Seeded fuzzing of every control door (NAI_FUZZ_SEED / NAI_FUZZ_ITERATIONS)
 npm run test:pq                       # Post-quantum signatures (Ed25519 + ML-DSA-65)
 npm run test:assurance                # Adversarial assurance (veto chain at commit)
+npm run test:conformance              # Same attacks against every HTTP server in lib/
+npm run test:defence                  # Active defence (blast radius, quarantine, tool supply chain)
+npm run test:adversarial              # Compromised-agent attack suite
+npm run test:owasp                    # OWASP Agentic Top 10 evidence checks
+npm run owasp:evidence                # Regenerate docs/owasp-evidence.md
 ```
 
-**5,148 passing assertions across 49 test suites** (`npm run test:all`):
+**5,704 passing assertions across 54 test suites** (`npm run test:all`):
 
 | Suite | Assertions | Covers |
 |---|---|---|
@@ -774,14 +794,14 @@ npm run test:assurance                # Adversarial assurance (veto chain at com
 | `test-streaming.ts` | 32 | Streaming adapters, chunk shapes, fallback, collectStream |
 | `test-phase5b.ts` | 55 | Pluggable backend part 2, consistency levels |
 | `test-phase5.ts` | 42 | Named multi-blackboard base |
-| `test-security.ts` | 34 | Tokens, sanitization, rate limiting, encryption, audit |
+| `test-security.ts` | 35 | Tokens, sanitization, rate limiting, encryption, audit |
 | `test-cli.ts` | 65 | CLI layer: bb, auth, budget, audit commands |
 | `test-qa.ts` | 67 | QA orchestrator: scenarios, feedback loop, regression, contradictions |
 | `test-phase7.ts` | 94 | Deferred init, hook middleware, flow control, skill composer, semantic search |
 | `test-phase8.ts` | 146 | Phase pipeline, confidence filter, matcher-based hooks, fan-out/fan-in |
 | `test-phase9.ts` | 293 | Agent runtime, sandbox policy, shell executor, file accessor, approval gate, console UI, orchestrator wiring, pipe mode, strategy agent |
 | `test-phase10.ts` | 153 | Goal decomposer, task DAG validation, topological layers, JSON parsing, team runner, concurrency, timeouts, events, runTeam one-liner, dependency injection, LLM planner |
-| `test-phase11.ts` | 55 | TTL background sweep, WAL crash recovery, CircuitBreaker, `ITelemetryProvider` / OTel hooks |
+| `test-phase11.ts` | 59 | TTL background sweep, WAL crash recovery, durable (fsync) commits, network-filesystem detection, CircuitBreaker, `ITelemetryProvider` / OTel hooks |
 | `test-topology.ts` | 304 | WorkTree, ControlPlane, dashboard server, topology visualization, WebSocket protocol |
 | `test-rlm-phases.ts` | 123 | FederatedBudget child spending, blackboard metadata API, best-partial result, HookContext depth, sub-goal recursion, semaphore fan-out, PhasePipeline compaction, RLMAdapter end-to-end |
 | `test-phase12.ts` | 65 | Context Throttler, Partition Planner, Coverage Gate, Route Classifier, EVALUATING FSM state, runTeam integration |
@@ -795,16 +815,21 @@ npm run test:assurance                # Adversarial assurance (veto chain at com
 | `test-phase17.ts` | 15 | `ApprovalInbox` GHSA-m4jg-6w3q-gm86 fix: read-route auth gating, token validation, fail-closed default without a secret, CORS allowlist |
 | `test-phase18.ts` | 85 | `ClaudeHookBridge` observe/enforce gating, MCP elicitation channel + fail-closed approval callback, `A2AServer` agent card / tasks / auth / eviction |
 | `test-phase19.ts` | 78 | `ContextComposer` ranking/budget/pinning/staleness/layout, `estimateTokens`, `context_pack` + `blackboard_search` MCP tools (lexical + semantic modes) |
-| `test-phase20.ts` | 229 | Security regressions: `ClaudeHookBridge` full-target and all-field deny matching (GHSA-743h-jr5x-mpcr, GHSA-9p2w-prp8-5722), deny/allow regex validation + fail-closed hook exit code, `SandboxPolicy` canonicalized command matching (GHSA-9v4f-j8cv-fhxw), `DashboardServer` Origin/Host validation (GHSA-hr6v-mfxm-4438), MCP SSE loopback-only CORS (GHSA-4pvg-m42h-c3x2), per-instance orchestrator token + MCP server-held identity, `sanitizePath` segment-boundary containment (GHSA-5mm5-4mh4-6gm6), `FileJobStore` / `AgentVCR` name confinement (GHSA-v64j-mc7x-c7x7, GHSA-mfxv-jg44-xj48), `A2AServer` fail-closed auth (GHSA-qvf5-9prv-7r9c), `ApprovalInbox` / `SwarmTransportServer` fail-closed auth with replay protection, `ControlPlane` / `WorkTreeDashboard` Host/Origin checks, `AgentChannel` secure agent messaging (spoofing, tampering, replay, misdelivery, encryption, signed transport requests and responses), encryption by default, ASI audit/enforce handling of plaintext, forward-secret prekeys (signing, rotation, erasure, revocation), transport prekey exchange and server-restart recovery, dashboard sign-in off loopback (GHSA-wxq3-qcg9-f8w2), bounded WebSocket frames (GHSA-vcpg-f7j9-7hrc), constant-time MCP secret check (GHSA-mv6j-6w7m-f6w2), malformed request targets |
+| `test-phase20.ts` | 235 | Security regressions: `ClaudeHookBridge` full-target and all-field deny matching (GHSA-743h-jr5x-mpcr, GHSA-9p2w-prp8-5722), deny/allow regex validation + fail-closed hook exit code, `SandboxPolicy` canonicalized command matching (GHSA-9v4f-j8cv-fhxw), `DashboardServer` Origin/Host validation (GHSA-hr6v-mfxm-4438), MCP SSE loopback-only CORS (GHSA-4pvg-m42h-c3x2), per-instance orchestrator token + MCP server-held identity, `sanitizePath` segment-boundary containment (GHSA-5mm5-4mh4-6gm6), `FileJobStore` / `AgentVCR` name confinement (GHSA-v64j-mc7x-c7x7, GHSA-mfxv-jg44-xj48), `A2AServer` fail-closed auth (GHSA-qvf5-9prv-7r9c), `ApprovalInbox` / `SwarmTransportServer` fail-closed auth with replay protection, `ControlPlane` / `WorkTreeDashboard` Host/Origin checks, `AgentChannel` secure agent messaging (spoofing, tampering, replay, misdelivery, encryption, signed transport requests and responses), encryption by default, ASI audit/enforce handling of plaintext, forward-secret prekeys (signing, rotation, erasure, revocation), transport prekey exchange and server-restart recovery, dashboard sign-in off loopback (GHSA-wxq3-qcg9-f8w2), bounded WebSocket frames (GHSA-vcpg-f7j9-7hrc), constant-time MCP secret check (GHSA-mv6j-6w7m-f6w2) and the source scan for any secret, token, or credential compared with `===`, malformed request targets |
 | `test-asi.ts` | 153 | ASI Strict Mode: config parsing/tightening, `ProofGate`, `ConsensusEngine`, auditor receipts, `HaltCoordinator`, trust tiers, cognitive caps, canaries, hash-chained export |
-| `test-perpetual.ts` | 169 | Perpetual Runtime: signing, `LeaseAuthority` (renewal, stop conditions, revoke/pause/tighten, HTTP API, durable signed state: restart keeps revocations, latch, pause, spend; tampered, missing, foreign, rolled-back state starts latched; reboot keeps state; competing rotation latches), `LeaseGuard` dead-man switch, `EgressProxy`, integration hooks, key/route files, out-of-process CLI authority and operator controls |
+| `test-perpetual.ts` | 170 | Perpetual Runtime: signing, `LeaseAuthority` (renewal, stop conditions, revoke/pause/tighten, HTTP API, durable signed state: restart keeps revocations, latch, pause, spend; tampered, missing, foreign, rolled-back state starts latched; reboot keeps state; competing rotation latches), `LeaseGuard` dead-man switch, `EgressProxy`, integration hooks, key/route files, out-of-process CLI authority and operator controls |
 | `test-perpetual-safety.ts` | 152 | Perpetual Runtime: `GuardedPaths` (I2), sandbox runner, sentry detectors + quorum + authenticated identities, `ImprovementPipeline` tiers/receipts, verified snapshots + `SelfHealer`, `BudgetBalancer` (I3), egress financial limits |
-| `test-perpetual-phase5.ts` | 323 | Perpetual Runtime Phase 5: high-risk policies, signers + `--signer-cmd`, human checkpoints, tripwires, posture gate + `doctor`, hardened Node (real permission-model run), k-of-n authorities (I4), vsock relay + microVM runners + spool, attestation (drill 3), capability evaluations, Merkle audit + witness + claims, pure core property tests, Lean model + certificates |
-| `test-perpetual-fuzz.ts` | 44 | Seeded fuzzing of every control door: authority router, egress proxy, relay frames, lease/policy/checkpoint/eval verification, co-signing, Merkle proofs, routes, sandbox requests, tripwire manifests, snapshots |
-| `test-pq-crypto.ts` | 122 | Post-quantum: hybrid Ed25519 + ML-DSA-65 / SLH-DSA tamper/stripping/mixing attacks, legacy Ed25519 gate, strict PEM parsing, known-answer key derivation (cross-checked against independent FIPS 204 and FIPS 205 implementations), split HSM signing, key rotation (proof of possession, chains, authority switch), PQ TLS key-exchange check against live local servers, downgrade attempts on perpetual artifacts, `post-quantum-keys` posture check, legacy-key warning and ASI audit/enforce, `EgressProxy` `requirePqTls` against live local TLS upstreams (no downgrade, scrubbing, decoding, size limit) |
+| `test-perpetual-phase5.ts` | 326 | Perpetual Runtime Phase 5: high-risk policies, signers + `--signer-cmd`, human checkpoints, tripwires, posture gate + `doctor`, hardened Node (real permission-model run), k-of-n authorities (I4), vsock relay + microVM runners + spool, attestation (drill 3), capability evaluations, Merkle audit + witness + claims, pure core property tests, Lean model + certificates |
+| `test-perpetual-fuzz.ts` | 54 | Seeded fuzzing of every control door: authority router, egress proxy, relay frames, lease/policy/checkpoint/eval verification, co-signing, Merkle proofs, routes, sandbox requests, tripwire manifests, snapshots; shared boundary parsers (`WsFrameReader`, `parseRequestTarget`, `parseJsonObject`, `isPathInside`) |
+| `test-hw-enforcement.ts` | 188 | Hardware-enforced termination: seccomp profiles (`io_uring` refused), isolation requirements and microVM teardown order, cgroup v2 halt (freeze → sever → forensics → kill, D-state latch), out-of-band `LeaseSupervisor` (tampered, foreign, missing, revoked, expired leases; symlinked, non-regular, and oversized lease files; halt retry and latch; unregistered cgroups; heartbeat), TPM NV counter rollback across reboots, operator-signed eBPF manifests and network cut-off, device allow lists, attestation-gated key release (replay, swapped GPU, one GPU in two slots, unpinned device, wrong run, revoked lease), new posture checks |
+| `test-pq-crypto.ts` | 123 | Post-quantum: hybrid Ed25519 + ML-DSA-65 / SLH-DSA tamper/stripping/mixing attacks, legacy Ed25519 gate, strict PEM parsing, known-answer key derivation (cross-checked against independent FIPS 204 and FIPS 205 implementations), split HSM signing, key rotation (proof of possession, chains, authority switch), PQ TLS key-exchange check against live local servers, downgrade attempts on perpetual artifacts, `post-quantum-keys` posture check, legacy-key warning and ASI audit/enforce, `EgressProxy` `requirePqTls` against live local TLS upstreams (no downgrade, scrubbing, decoding, size limit) |
 | `test-assurance.ts` | 263 | Adversarial assurance: veto-chain receipts (binding, tamper, expiry, untrusted gate, required checks), fail-closed checks, random reviewer never the proposer, no-bypass blackboard (direct writes refused, replayed and borrowed receipts refused), prompt injection and canaries planted in shared state, same-model echo chamber rejected by consensus, known-answer spot checks and trust ledger (saboteur quarantined, AuthGuardian trust capped), vendor-diverse consensus (family stacking, disguised family names), commit-reveal cross-checks (copying, equivocation, silence), staged commits (hold, latched veto, k-of-n approvals, observe mode), plan-versus-action enforcement, red-team run of the full chain on a real blackboard, fact checking and citations, TPM-anchored audit, Shirudo attestation (unloaded shields, foreign TPM, replay), shielded sandboxes, and shield governance (self-approval, changed source, latched refusal), and quarantines, revocations, used authorizations, and vetoes restored after a restart |
 | `test-skill-scripts.ts` | 66 | ClawHub Python skill scripts run against a throwaway project: reads, writes, deletes, renames, and mkdir through a linked `data/`, `data/<env>/`, or `pending_changes/` are refused by every script, and hard-linked state files are never written; pending files never resolved or followed (real symlinks on Linux CI; junctions and non-regular entries everywhere), containment by path components |
+| `test-server-conformance.ts` | 70 | Every server in `lib/` found from source and attacked the same way: non-loopback bind without a secret, wrong credentials, oversized body (413), malformed targets and `Host` (4xx, no crash), Host/Origin checks, timeouts, connection caps, vsock relay frame and connection limits; a server missing from the table fails the suite |
 | `test-plugin-pins.ts` | 19 | Launchers and run instructions pin `network-ai@<version>`; manifest versions match `package.json`; no floating tags, no `npx` in npm scripts |
+| `test-defence.ts` | 196 | Active defence: `BlastRadiusGovernor` at every choke point, capability handles, quarantine, tool pinning + result scanning + MCP server allowlist, detection rules, SIEM sink, incident evidence bundles, off-host replication, threat-intel sweep |
+| `test-adversarial.ts` | 49 | Compromised-agent attacks: manipulating other agents (impersonation, replay, re-addressing, injected messages, revoked agents), evading permissions (stolen or guessed capability handles, flooding, forged or revoked leases, bypass flags in nested arguments, MCP allowlist bypasses), modifying its own governance (guarded-path tricks, self-approval, agent-signed policy, loosening limits) |
+| `test-owasp.ts` | 33 | OWASP Agentic Top 10 evidence: every risk cites at least 3 real tests, every cited test exists in a registered suite, `docs/owasp-evidence.md` shows them all passing |
 | `test.ts` | 39 | Core orchestrator smoke tests |
 
 ---
@@ -818,6 +843,9 @@ npm run test:assurance                # Adversarial assurance (veto chain at com
 | [BENCHMARKS.md](BENCHMARKS.md) | Provider performance, rate limits, local GPU, `max_completion_tokens` guide |
 | [SECURITY.md](SECURITY.md) | Security module, permission system, trust levels, audit trail, OWASP Agentic Top 10 coverage, post-quantum signatures, adversarial assurance, Perpetual Runtime controls, disclosure SLA, ClawHub scan findings |
 | [THREAT_MODEL.md](THREAT_MODEL.md) | Adversary profiles (incl. self-modifying long-running agents, quantum-capable attackers, attackers between agents), trust boundaries, explicit non-goals, security controls summary |
+| [docs/owasp-evidence.md](docs/owasp-evidence.md) | Generated OWASP Agentic Top 10 evidence: the tests behind each risk and their last result |
+| [docs/audit-scope.md](docs/audit-scope.md) | Scope pack for the external cryptographic review and penetration test: constructions, signed formats, invariants, open questions |
+| [MIGRATION-8.0.md](MIGRATION-8.0.md) | Upgrading to 8.0: receivers refuse plaintext by default, upgrade order, temporary opt-out |
 | [docs/hardened-deployment.md](docs/hardened-deployment.md) | Production deployment of the Perpetual Runtime: keys and signers, posture gate, durable authority state, tripwires, checkpoints, attestation, audit, compromise runbook, drills |
 | [DATA_LOCATIONS.md](DATA_LOCATIONS.md) | Every file Network-AI creates — path, purpose, data classification, operator responsibilities (incl. Perpetual Runtime keys, audits, snapshots) |
 | [SUPPLY_CHAIN.md](SUPPLY_CHAIN.md) | Runtime dependencies, what runs at install, package contents, network surface (incl. lease authority and egress proxy), SLSA/npm provenance verification |
@@ -860,7 +888,7 @@ import tools from './claude-tools.json' assert { type: 'json' };
 
 **Custom GPT Actions:**
 In the GPT editor → Actions → Import from URL, or paste the contents of `openapi.yaml`.
-Set the server URL to your running `npx -y -p network-ai@7.4.1 network-ai-server --port 3001` instance.
+Set the server URL to your running `npx -y -p network-ai@8.0.0 network-ai-server --port 3001` instance.
 
 **Claude Projects:**
 Copy the contents of `claude-project-prompt.md` (below the horizontal rule) into a Claude Project's Custom Instructions field. No server required for instruction-only mode.

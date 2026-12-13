@@ -98,7 +98,9 @@ res = freehand(
 print(res.output, f"({res.turns} turns, ${res.cost_usd:.4f}, pruned {res.tokens_pruned} tok)")
 ```
 
-Inspired by [Freehand (arXiv:2612.02442)](https://arxiv.org/abs/2612.02442): gives frontier models a ~175-word descriptive prompt, one `bash(command, timeout)` tool with model-chosen timeouts, an editable `transcript.json` for context self-pruning (with automatic rollback on invalid edits), and a live `[meter]` footer. Works across all four `agentu` drivers (`ClaudeDriver`, `OpenAIDriver`, `GeminiDriver`, `OllamaDriver`). In `bench/eval_freehand.py` across 4 tasks, FreeHand cuts tool calls by `73.1%` (`26 → 7`), input tokens by `96.6%`, and cost by `95.9%` vs a preset multi-tool harness.
+Inspired by [Freehand (arXiv:2612.02442)](https://arxiv.org/abs/2612.02442): gives frontier models a ~175-word descriptive prompt, one `bash(command, timeout)` tool with model-chosen timeouts, an editable `transcript.json` for context self-pruning (with automatic rollback on invalid edits), and a live `[meter]` footer. Works across all four `agentu` drivers (`ClaudeDriver`, `OpenAIDriver`, `GeminiDriver`, `OllamaDriver`). In live side-by-side runs of `bench/eval_freehand.py` across 4 real disk tasks (4/4 pass, zero mocks), FreeHand cuts input tokens by `77.2%` / cost by `73.3%` / tool calls by `51.7%` on `gemini-2.5-flash`, and cuts tool calls by `81.6%` / input tokens by `59.7%` / cost by `50.2%` on `gemini-4-neon`.
+
+For multi-agent sequential pipelines (`a >> b >> c`), pass `concise_handoffs=True` to `.run()` to keep intermediate hops bullet-only while the final agent writes the full response. In live 12-task controlled runs (`bench/eval_concise_handoffs.py`), `concise_handoffs=True` cuts cost by `51.8%` (`-39.0%` tokens, `-21.7%` latency, `p=0.0001`) on `gemini-2.5-flash` and `16.4%` cost / `17.9%` latency (`12/12` pass, `p=0.004`) on `gemini-4-neon`.
 
 ## Structured outputs + tools
 

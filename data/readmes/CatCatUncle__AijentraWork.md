@@ -1,9 +1,9 @@
 <p align="center"><img src="build/icon.png" width="64" alt="Aijentra Work"></p>
 <h1 align="center">艾景特工作 · Aijentra Work</h1>
 <p align="center">Aijentra Work 原名 <b>OpenWorkBuddy</b>，仍是同一个项目。现有安装包和 <code>openworkbuddy</code> 命令沿用旧名。Aijentra Work 与腾讯 WorkBuddy 无隶属关系。</p>
-<p align="center"><b>本机优先、可私有化部署的企业 AI 搭建平台。把公司的业务流程搭成公司的 AI。</b><br>
-给经常做周报、PPT、表格和文档的人，也给需要自托管的团队。<br>
-使用你选择的模型，查看执行过程，在成果区核对交付文件。</p>
+<p align="center"><b>一款运行在 Mac 和 Windows 上的本地桌面 AI Agent，也支持团队自托管。</b><br>
+读项目资料、整理表格、写周报，交付能继续编辑的 PPT、Word 和 Excel。<br>
+可接本机模型、云 API 或已有的 Codex、Claude Code。使用远程服务时，任务所需内容会发给相应服务商。</p>
 <p align="center"><a href="#quick-start"><b>▶ 做一份项目汇报 PPT</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest">下载安装包</a> · <a href="https://openworkbuddy.work/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=first_result">项目网站</a> · <a href="#文档">文档</a> · <a href="README.en.md">English</a></p>
 <p align="center"><a href="https://github.com/CatCatUncle/AijentraWork/releases/latest"><img src="https://img.shields.io/github/v/release/CatCatUncle/AijentraWork?style=flat-square" alt="正式发布版本"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20NC-5b5ff7?style=flat-square" alt="PolyForm Noncommercial 许可证"></a> <a href="https://github.com/CatCatUncle/AijentraWork/stargazers"><img src="https://img.shields.io/github/stars/CatCatUncle/AijentraWork?style=flat-square&label=Star&color=5b5ff7" alt="收藏项目"></a></p>
 <p align="center"><a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives" width="378" height="28"></a></p>
@@ -43,7 +43,7 @@
 
 ```bash
 git clone https://github.com/CatCatUncle/AijentraWork.git
-cd Aijentra Work
+cd AijentraWork
 npm ci
 npm start
 ```
@@ -230,7 +230,7 @@ Aijentra Work：源码可查看的 AI 办公工作台，跑在自己的电脑上
 ## 放服务器给团队用：多人、私有化部署
 
 ```bash
-git clone https://github.com/CatCatUncle/AijentraWork.git && cd openworkbuddy
+git clone https://github.com/CatCatUncle/AijentraWork.git && cd AijentraWork
 bash deploy.sh --domain buddy.example.com # Docker + 自动 HTTPS
 ```
 
@@ -396,7 +396,7 @@ Aijentra Work 是独立的源码可查看项目，按 PolyForm Noncommercial 1.0
 
 首次成功的试用流程、计时口径与缺失指标 → [采用与反馈](docs/采用与反馈.md)。
 
-在线文档：**[用户指南](https://openworkbuddy.work/guides/quick-start/)** · **[开发者指南](https://openworkbuddy.work/developers/)** · [中英文项目网站](https://openworkbuddy.work/)
+在线文档：[快速开始](https://openworkbuddy.work/guides/quick-start/) · [桌面端用户指南](https://catcatuncle.github.io/AijentraWork/zh/guides/user.html) · [源码开发指南](https://catcatuncle.github.io/AijentraWork/zh/guides/developer.html) · [中英文项目网站](https://openworkbuddy.work/)
 
 | 文档 | 一句话 | 文档 | 一句话 |
 |---|---|---|---|

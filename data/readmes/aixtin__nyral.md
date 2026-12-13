@@ -11,7 +11,7 @@ Android 端个人 AI Agent。数据存在本机，推理走用户自填的 OpenA
 </p>
 
 - 包名：`io.github.aixtin.nyral`
-- 版本：2.18.3（versionCode 170）
+- 版本：2.18.4（versionCode 171）
 - 平台：Android 12+（minSdk 31，targetSdk 36），仅 `arm64-v8a`
 - 许可：MIT
 
@@ -218,7 +218,7 @@ JDK 17，Android SDK 36。
 - `-Dnyral.fuzz.iters=200000`：fuzz 轮数（默认 20000）。
 - `-Probolectric.localM2=true`：Robolectric 用本机 `~/.m2` 离线解析。
 
-发版流程（版本号、tag、Release、必改清单）见 `docs/RELEASE_PROCESS.md`。
+发版流程（版本号、tag、Release、必改清单）见 `docs/RELEASE_PROCESS.md`。完整编译说明（工具链、四关验证、参数、常见问题）见 `docs/BUILD.md`。
 
 `local.properties` 的 `crashToken` 控制崩溃上报：留空关闭上报；保留占位符 `local-dev-placeholder` 会被服务端 401。
 

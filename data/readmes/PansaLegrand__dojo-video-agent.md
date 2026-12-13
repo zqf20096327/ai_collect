@@ -11,6 +11,18 @@
 
 <!-- dojo-demo-gallery:start -->
 
+### AMD earnings · from script to narrated video
+
+[![Animated excerpts from the AMD earnings brief showing a chip, revenue bars and a data center sales chart](docs/assets/showcase/amd-earnings/preview.gif)](docs/assets/showcase/amd-earnings/AMD-Q3-2026.mp4)
+
+[Watch with sound (63 seconds)](docs/assets/showcase/amd-earnings/AMD-Q3-2026.mp4) · [Download the editable project](https://raw.githubusercontent.com/PansaLegrand/dojo-video-agent/main/examples/amd-earnings/AMD-Q3-2026.dojoproject) · [English subtitles](docs/assets/showcase/amd-earnings/AMD-Q3-2026.srt)
+
+A 953-character script turns [AMD’s Q3 2026 results](https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results) into six animated scenes. Change the revenue chart, retime a caption or replace the narration on the same timeline.
+
+**Try it without an API key.** [Run the editor](#run-locally), choose **New video → Project package → Import into empty project**, then select the downloaded `.dojoproject` file.
+
+This demo used scripted agent calls and excerpts from an existing ElevenLabs recording. [Explore the project](examples/amd-earnings/README.md) or [record your own voiceover](#add-narration-with-elevenlabs).
+
 ### North Studio · a chart becomes a portrait film
 
 [![Animated portrait chart with a coral peak, mint Week one label and North Studio logo ending](docs/assets/showcase/north-studio/preview.gif)](docs/assets/showcase/north-studio/portrait.mp4)
@@ -56,10 +68,11 @@ https://github.com/user-attachments/assets/32125d51-061f-4a0f-b0ab-e15f79edb770
 An original Lottie story, handwriting drawn stroke by stroke, and expressive editable text.
 
 <details>
-<summary>Watch all 19 individual films</summary>
+<summary>Watch all 20 individual films</summary>
 
 | Film                                                                      | Creative direction              |
 | ------------------------------------------------------------------------- | ------------------------------- |
+| [AMD Q3 2026](docs/assets/showcase/amd-earnings/AMD-Q3-2026.mp4)           | Narrated earnings brief         |
 | [North Studio](docs/assets/showcase/north-studio/portrait.mp4)            | Portrait chart and brand ending |
 | [Night Garden · Nocturne](docs/assets/showcase/night-garden/nocturne.mp4) | Botanical motion identity       |
 | [Night Garden · Ink Press](docs/assets/showcase/night-garden/press.mp4)   | Print-inspired motion identity  |
@@ -99,7 +112,7 @@ Formerly **Dojo Video Harness** (`dojo-video-harness`). The repository name chan
 | [Dojo Video Engine](https://github.com/PansaLegrand/dojo-video-engine) | Build scene rendering, playback, inspection, and export into your own application | TypeScript packages and browser media APIs                   |
 | [DojoClip](https://dojoclip.com/en/applications/video-edit-ai)         | Use the hosted editor and managed AI services                                     | An account in the commercial product; no local server setup  |
 
-Dojo Video Agent includes the shared editor UI, command validation, timeline history, captions, editable graphics, browser preview/export, and a bounded model/tool loop. It deliberately excludes commercial authentication, billing, Postgres/Prisma, Redis queues, cloud-storage configuration, production workers, and deployment credentials. Local image/video-generation adapters are not shipped; the optional BYOK music adapter is available.
+Dojo Video Agent includes the shared editor UI, command validation, timeline history, captions, editable graphics, browser preview/export, and a bounded model/tool loop. It deliberately excludes commercial authentication, billing, Postgres/Prisma, Redis queues, cloud-storage configuration, production workers, and deployment credentials. Local image/video-generation adapters are not shipped; optional ElevenLabs voiceover and Kie music adapters use your own accounts.
 
 No DojoClip database or commercial environment file is needed. Projects and receipts use local files; imported originals use browser IndexedDB. The UI is English-only, while media text and provider-supported captions can use other languages. See [the scope and synchronization policy](docs/open-source-scope.md).
 
@@ -217,6 +230,26 @@ Or:
 
 These can be native grouped graphics with editable text and animation. They do not require generating another video asset. You can move, trim, split, or edit the graphic and export it with the footage. Trimming cuts animation beats; it does not automatically retime them or ripple neighboring clips. See [the intro/outro tests and limitations](docs/intro-outro-items-2026-11-04.md).
 
+### Add narration with ElevenLabs
+
+1. In **Provider settings → Voiceover · ElevenLabs**, save your own key.
+   Alternatively, set `TTS_API_KEY` on the server. An existing ElevenLabs
+   speech recognition key can also be used. The app never includes a key.
+2. Open **Voiceover · ElevenLabs** in the editor chat panel. Write up to
+   1,000 characters, select a voice or enter an ElevenLabs voice ID, choose
+   an audio track and move the playhead to the desired starting frame.
+   Choose **Prepare voiceover**. The panel works without a GPT key.
+3. For chat, choose **Whole project** and try “Add a voiceover at the start.
+   Read these words exactly: ‘Welcome to the quarterly briefing.’” Review
+   the script and placement. **Generate and insert voiceover** sends one paid
+   request to your account. The full clip can extend the project.
+
+The local editor saves an MP3, measures its duration and places it on the
+approved track. If you edited the timeline during generation, check the
+placement and choose **Use saved voiceover**. If the provider outcome is
+unknown, check your ElevenLabs history first. Undo changes the timeline
+and leaves provider charges intact.
+
 ### Optional: generate background music — Kie key
 
 Configure **Background music · Kie** in `/en/settings`, then use the Background music panel or ask through chat. The panel works without a GPT key. **Generate and insert music** approves one paid job and its displayed placement, length, and volume. The first returned track is stored locally and inserted when ready. Undo removes an edit; it does not repeat generation or refund a provider charge. See [music setup and recovery](docs/basic-workflows-and-music-2026-11-03.md).
@@ -228,6 +261,7 @@ Configure **Background music · Kie** in `/en/settings`, then use the Background
 | Manual edits, subtitle import, preview, MP4 export | None                                  |
 | Chat edits and caption translation                 | Your compatible GPT Responses API key |
 | Speech transcription                               | Your ASR key, configured separately   |
+| Optional voiceover generation                     | Your ElevenLabs key                   |
 | Optional instrumental music generation             | Your Kie music key                    |
 
 Use **Provider settings** to enter the base URL, exact model ID, and matching key. Settings take effect for new requests; active jobs keep their original configuration. Advanced defaults can use [`.env.example`](.env.example), copied to your private `.env`. App settings override those defaults.
@@ -267,8 +301,10 @@ The [R39 speech candidate](docs/speech-workflow-r39-2026-12-03.md) adds cleanup
 before translation, retained source-cue context, source-aware captions/callouts,
 manual-preserving follow-ups and bounded schema discovery. All six scripted
 chains/twelve turns passed with real browser/media checks and zero provider calls.
-The current product still needs six fresh actual-model chains; stable defaults
-are unchanged, and direct MCP tool parity is not claimed.
+The candidate now gives the agent one chance to act after an advice-only
+answer to a clear edit request. Both interview tests reached the tools.
+A timeout and a callout styling error left the two workflows incomplete.
+The subsequent fix has offline coverage. Stable defaults are unchanged.
 
 See [the scope policy](docs/open-source-scope.md), [synchronization evidence](docs/synchronization-readiness-2026-11-08.md), and [UI sync instructions](docs/syncing-product-ui.md).
 
@@ -282,7 +318,7 @@ Start with [the guided walkthrough](docs/learn-the-harness.md) and [architecture
 | `packages/agent-kit/`, `packages/agent/src/tools.ts` | Shared tool definitions, skills, and native host ports              |
 | `skills/`                                            | Trusted Markdown guidance for existing tools                        |
 | `packages/core/src/lib/video-project/`               | Document, validated commands, source evidence, and history          |
-| `packages/adapters/src/`                             | GPT, ASR, and music transports                                      |
+| `packages/adapters/src/`                             | GPT, ASR, voiceover and music transports                                      |
 | `packages/ui/src/host/`                              | Local user, copy, and provider adapters                             |
 | `apps/server/src/`                                   | Local files, durable runs, consent, provider settings, and receipts |
 

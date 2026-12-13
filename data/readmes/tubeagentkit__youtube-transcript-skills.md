@@ -6,7 +6,7 @@
 
 > Get YouTube transcripts, search videos, browse channels, and pull playlists — from any AI agent, with no dashboard visit required to get started.
 
-An [Agent Skill](https://skills.sh) that teaches Claude, Cursor, Antigravity, Windsurf, and any other Agent Skills-compatible tool how to fetch YouTube transcripts, search YouTube (videos or channels), resolve channel handles, browse a channel's uploads, Shorts, live streams, playlists and posts, search inside a channel, fetch a channel's banner, pull playlist contents, find related videos, read a video's estimated likes and dislikes, and get a video's details (views, likes, upload date, tags) and comments — all through the [getyoutubetranscript.com](https://getyoutubetranscript.com/?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills) public API.
+An [Agent Skill](https://skills.sh) that teaches Claude, Cursor, Antigravity, Windsurf, and any other Agent Skills-compatible tool how to fetch YouTube transcripts, search YouTube (videos or channels), resolve channel handles, browse a channel's uploads, Shorts, live streams, playlists and posts, search inside a channel, fetch a channel's banner, About panel (lifetime views, join date, country) and daily subscriber and view history, pull playlist contents, find related videos, read a video's estimated likes and dislikes, and get a video's details (views, likes, upload date, tags) and comments — all through the [getyoutubetranscript.com](https://getyoutubetranscript.com/?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills) public API.
 
 Works with Claude Code, Cursor, Antigravity, Windsurf, Cline, Codex, and 70+ other agent runtimes via [skills.sh](https://skills.sh), and via [ClawHub](https://clawhub.ai) for OpenClaw/ClawdBot/Moltbot.
 
@@ -73,6 +73,8 @@ Just install and ask. No config, no code — talk to your agent in plain English
 | **Get a channel's Shorts or live streams** | "Show @mkbhd's most popular Shorts" |
 | **Get a channel's playlists or posts** | "What playlists does @veritasium have?" |
 | **Get a channel's banner** | "Download the banner of @mkbhd" |
+| **Get a channel's lifetime stats** | "When did @mkbhd start, and how many total views does the channel have?" |
+| **Track channel growth** | "How have @mkbhd's subscribers and views changed over the last 30 days?" |
 | **Find related videos** | "What else should I watch after this video? [URL]" |
 | **Get estimated dislikes** | "How many dislikes does this video have? [URL]" |
 | **Get video stats** | "How many views and likes does this video have, and when was it uploaded? [URL]" |
@@ -139,7 +141,9 @@ Plans, prices and credits are on the [pricing page](https://getyoutubetranscript
 | `502 AI_FAILED` | The AI transcript could not be made | Credits were refunded; retry once later |
 | `404 LANGUAGE_NOT_AVAILABLE` | The video doesn't have a transcript in the language you asked for | Omit `language` to get whatever's available, or try a different one |
 | `429 RATE_LIMITED` | Too many requests for your plan tier | Back off — don't hammer it in a retry loop |
-| `503 UPSTREAM_UNAVAILABLE` / `UPSTREAM_TIMEOUT` | Transient upstream hiccup | Safe to retry once after a short delay |
+| `429 UPSTREAM_RATE_LIMITED` | Temporary capacity limit on our side, not your plan's limit | Retry with back-off (no `Retry-After` header); not charged |
+| `503 UPSTREAM_UNAVAILABLE` | Temporary problem reaching YouTube | Safe to retry after a short delay; not charged |
+| `504 UPSTREAM_TIMEOUT` | YouTube took longer than 25 seconds to answer | Safe to retry after a short delay; not charged |
 
 Two more things worth knowing:
 

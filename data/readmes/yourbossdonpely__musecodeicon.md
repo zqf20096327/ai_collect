@@ -39,6 +39,16 @@ MuseCodeIcon drives **Meta Muse Code** (your paid subscription) through the offi
 
 **Start here →** [MuseCodeIcon, the desktop app](muse-cli-gui-desktop/README.md). It is the current app and the one to reach for on a desktop; everything below is about it. The bridge GUI ([`bridge-gui/`](bridge-gui/README.md)) is in maintenance mode: frozen for fixes only and kept for its OpenCode/FreeBuff proxy, while new GUI work lands in MuseCodeIcon.
 
+> **The 100x rule (notarized):** nothing in this codebase is built outside the
+> [100x](https://github.com/DeadInternetStudios/100x-engineer-skill) system —
+> properties recorded in `verify/ledger.tsv`, written self-challenges, proof
+> from running the real thing. See the full rule at the top of
+> [`muse-cli-gui-desktop/README.md`](muse-cli-gui-desktop/README.md). 100x is
+> development tooling vendored in `muse-cli-gui-desktop/skills/`; it is never
+> part of the installers.
+
+> **Introducing MuseCodeIcon Frosted Glass** — a brand-new edition of the desktop app in a macOS frosted-glass design language: translucent panels floating over a pastel mesh, a floating pill header instead of a flat top bar, a glass composer, light as the hero theme. **Out now in v5.5.3**: every release ships **both** editions — classic and Frosted Glass — for Windows, macOS and Linux, and updating from an earlier version lands on Frosted Glass. See it in the [MuseCodeIcon README](muse-cli-gui-desktop/README.md#introducing-musecodeicon-frosted-glass); the full design language (tokens, recipes, screenshots) is the [`theme-design/`](muse-cli-gui-desktop/theme-design/README.md) folder.
+
 ## 🖥️ MuseCodeIcon — the desktop app
 
 **[Its full write-up — features, screenshots, install steps and caveats — is in `muse-cli-gui-desktop/README.md`](muse-cli-gui-desktop/README.md).** This section is the short version.

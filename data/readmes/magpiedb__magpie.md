@@ -9,7 +9,7 @@
 ## Features
 
 - **Search** prompts and replies by word, phrase, prefix or part of a word.
-- **Whole-trace queries**: conditions on different steps of the same run, for example "a tool failed and model X answered in a later step".
+- **Whole-trace queries**: conditions on different steps of the same run, for example "a tool failed, and model X answered in the same run". Steps in an order ("... in a **later** step") are not in 0.1.0: they come with the next release.
 - **Sums** of tokens, cost and scores per model, user or time range.
 - **OpenTelemetry in**: OTLP over HTTP (protobuf or JSON) and gRPC, with the GenAI semantic conventions mapped to spans.
 - **Private data masked before it is stored**: no file of the store holds the original text (`--mask`, off by default).
@@ -17,34 +17,33 @@
 
 ## Quick start
 
-Get `magpie-server` for macOS or Linux from the [release](https://github.com/magpiedb/magpie/releases/latest) (the commands: [quick start, "Download"](docs/guide/quick-start.md#download)), or run the Docker image (amd64 and arm64):
+On macOS or Linux, install the server and start it:
 
 ```sh
-docker run --rm -p 127.0.0.1:4318:4318 -p 127.0.0.1:4317:4317 -v magpie-data:/data ghcr.io/magpiedb/magpie-server:0.1.0
+curl -fsSL https://magpiedb.com/install.sh | sh
+magpie-server --dir traces
 ```
 
-Or build it from this repo (stable Rust), then send a sample agent run from a second terminal and open the viewer:
+In a second terminal, send a made-up agent run:
 
 ```sh
-cargo build --release -p magpie-server
-target/release/magpie-server --dir ./traces
+curl -fsSL https://magpiedb.com/sample.sh | bash
 ```
+
+Open <http://127.0.0.1:4318> and search for `refund`.
+
+Your own app needs no address and no key on the same machine, because Magpie listens on the standard OpenTelemetry ports. For a Python app that calls the OpenAI SDK:
 
 ```sh
-scripts/send-trace.sh     # in a second terminal
-open http://127.0.0.1:4318/
+pip install openinference-instrumentation-openai opentelemetry-distro opentelemetry-exporter-otlp
+opentelemetry-instrument python app.py
 ```
 
-Point any OpenTelemetry SDK at the server:
+Other SDKs and agent frameworks: [OpenTelemetry](https://docs.magpiedb.com/guides/opentelemetry). Docker, a download by hand, a build from source: [Install](https://docs.magpiedb.com/install).
 
-```sh
-export OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318
-export OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
-```
+**No server:** the library runs inside your app, like SQLite. `pip install magpiedb`, `npm install magpiedb` or `cargo add magpiedb` ([quick start](https://docs.magpiedb.com/library-quickstart)).
 
-The library, with no server (it runs in your app, like SQLite): `cargo add magpiedb`, `npm install magpiedb` or `pip install magpiedb` ([quick start, part 5](docs/guide/quick-start.md#5-or-the-library-in-your-app)).
-
-Next: [queries](docs/guide/queries.md) and [operations](docs/guide/operations.md) (keys, TLS, tenants, retention, masking, backups) before you expose the server to other machines.
+Read [operations](docs/guide/operations.md) (keys, TLS, tenants, retention, masking, backups) before you open the server to other machines.
 
 ## Where to start
 
@@ -76,7 +75,7 @@ All the tables, every engine and every limit: [results/TABLES.md](results/TABLES
 
 - OpenObserve gives only an estimate of its live size: ~1,589.4 MB on `heavy` and ~398.8 MB on `real-wildchat`, under Magpie's. On `real-wildchat` the bytes its disk really allocated (470.3 MB) are also under Magpie's (523.8 MB): a loss.
 - On `heavy`, ClickHouse has no result with its best settings (it ran out of memory); its older text index variant needs 1,841.1 MB there (Magpie 12% smaller).
-- Stores with no text index can be smaller: DuckDB as a plain table (`duckdb/scan`: 450.4 MB on `small`, 885.8 MB on `heavy`) and ClickHouse with Mastra's table (460.6 MB on `real-wildchat`). These three take 0.57 to 16.4 seconds to find a word (Q1).
+- Stores with no text index can be smaller: DuckDB as a plain table (`duckdb/scan`: 450.4 MB on `small`, 885.8 MB on `heavy`) and ClickHouse with a plain trace table, no text index (`clickhouse/mastra` in the tables: 460.6 MB on `real-wildchat`). These three take 0.57 to 16.4 seconds to find a word (Q1).
 
 **Load** (seconds for the whole file; lower is better). This is Magpie's clear loss.
 
@@ -87,6 +86,8 @@ All the tables, every engine and every limit: [results/TABLES.md](results/TABLES
 | `heavy` | 158.7 | 166.8 | Tantivy 34.3 | **4.6x slower** |
 
 Magpie loaded with 1 indexing thread (its default), Tantivy with 8, DuckDB with one per core; whether more threads close the gap is not measured. Stores with no text index load faster than Magpie too (DuckDB as a plain table, `duckdb/scan`: 6.4 s on `small`, 1.9 s on `real-wildchat`, 38.3 s on `heavy`).
+
+The next release loads 3 to 7 times as fast with nothing to set: 11.7 s on `small`, 8.9 s on `real-wildchat` and 17.9 s on `heavy`, on the same machine type on 2026-12-12 (release 0.1.0 is the table above). That day DuckDB took 12.2, 12.0 and 173.4 s there, and Tantivy 13.5, 21.2 and 32.6 s. Their times hold all of their work; after its load Magpie joins its files in the background for 6 to 26 s more ([F155](docs/FINDINGS.md)). One more change is in that release: on another machine of that type, on 2026-12-13, it takes `heavy` from 17.8 to 10.1 s, `small` from 10.8 to 10.3 s and `real-wildchat` from 8.5 to 7.9 s ([F160](docs/FINDINGS.md)): Magpie reads only the new part of a text that starts with an earlier one.
 
 **Queries** (ms, median of 7 warm runs, one query at a time; Magpie against the fastest other engine of that query).
 
@@ -116,4 +117,4 @@ All of them: [docs/guide/limits.md](docs/guide/limits.md).
 
 ## License
 
-[Apache-2.0](LICENSE)
+[Apache-2.0](LICENSE). The folder `crates/tantivy` is our copy of [Tantivy](https://github.com/quickwit-oss/tantivy), with a few changes, under its own license: [MIT](crates/tantivy/LICENSE).

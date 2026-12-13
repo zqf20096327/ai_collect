@@ -281,7 +281,7 @@ Nine AI-generated posters -- six portrait and three landscape -- produced from t
 | `HindSight` | [![arXiv](https://img.shields.io/badge/arXiv-2603.15164-b31b1b?style=flat-square&logo=arxiv)](https://arxiv.org/abs/2603.15164)<br>HindSight: Evaluating LLM-Generated Research Ideas via Future Impact | arXiv '26 | - | - |
 | `Rubric Rewards` | [![arXiv](https://img.shields.io/badge/arXiv-2512.23707-b31b1b?style=flat-square&logo=arxiv)](https://arxiv.org/abs/2512.23707)<br>Training AI Co-Scientists Using Rubric Rewards | arXiv '25 | - | - |
 | `DeepInnovator` | [![arXiv](https://img.shields.io/badge/arXiv-2602.18920-b31b1b?style=flat-square&logo=arxiv)](https://arxiv.org/abs/2602.18920)<br>DeepInnovator: Triggering the Innovative Capabilities of LLMs | arXiv '26 | - | [![GitHub](https://img.shields.io/github/stars/HKUDS/DeepInnovator)](https://github.com/HKUDS/DeepInnovator) |
-| `FlowPIE` | [![arXiv](https://img.shields.io/badge/arXiv-2603.29557-b31b1b?style=flat-square&logo=arxiv)](https://arxiv.org/abs/2603.29557)<br>FlowPIE: Test-Time Scientific Idea Evolution with Flow-Guided Literature Exploration | arXiv '26 | - | - |
+| `FlowPIE` | [![arXiv](https://img.shields.io/badge/arXiv-2603.29557-b31b1b?style=flat-square&logo=arxiv)](https://arxiv.org/abs/2603.29557)<br>FlowPIE: Test-Time Scientific Idea Evolution with Flow-Guided Literature Exploration | arXiv '26 | [Project](https://flowpie.wangqiyao.me/) | [![GitHub](https://img.shields.io/github/stars/AIforIP/FlowPIE)](https://github.com/AIforIP/FlowPIE) |
 | `SoundnessBench` | [![arXiv](https://img.shields.io/badge/arXiv-2605.30329-b31b1b?style=flat-square&logo=arxiv)](https://arxiv.org/abs/2605.30329)<br>SoundnessBench: Can Your AI Scientist Really Tell Good Research Ideas from Bad Ones? | arXiv '26 | [Project](https://hosytuyen.github.io/projects/SoundnessBench/) | [![GitHub](https://img.shields.io/github/stars/hosytuyen/SoundnessBench)](https://github.com/hosytuyen/SoundnessBench) |
 | `LLM-Judge Novelty` | [![arXiv](https://img.shields.io/badge/arXiv-2606.12071-b31b1b?style=flat-square&logo=arxiv)](https://arxiv.org/abs/2606.12071)<br>On the Limits of LLM-as-Judge for Scientific Novelty Assessment | arXiv '26 | - | - |
 | `LigBench` | [![arXiv](https://img.shields.io/badge/arXiv-2608.13136-b31b1b?style=flat-square&logo=arxiv)](https://arxiv.org/abs/2608.13136)<br>LigBench: A Unified and Human-Aligned Benchmark for LLM-based Research Idea Generation | arXiv '26 | - | - |
@@ -653,11 +653,4 @@ Nine AI-generated posters -- six portrait and three landscape -- produced from t
 | `AI Scientist` | [![arXiv](https://img.shields.io/badge/arXiv-2408.06292-b31b1b?style=flat-square&logo=arxiv)](https://arxiv.org/abs/2408.06292)<br>The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery | Nature '26 | - | [![GitHub](https://img.shields.io/github/stars/SakanaAI/AI-Scientist)](https://github.com/SakanaAI/AI-Scientist) |
 | `APRES` | [![arXiv](https://img.shields.io/badge/arXiv-2603.03142-b31b1b?style=flat-square&logo=arxiv)](https://arxiv.org/abs/2603.03142)<br>APRES: An Agentic Paper Revision and Evaluation System | arXiv '26 | - | - |
 | `LECTOR` | [![arXiv](https://img.shields.io/badge/arXiv-2605.25964-b31b1b?style=flat-square&logo=arxiv)](https://arxiv.org/abs/2605.25964)<br>LECTOR: Joint Optimization of Scientific Reasoning Graphs and Introduction Generation | arXiv '26 | - | - |
-| `RWGBench` | [![arXiv](https://img.shields.io/badge/arXiv-2606.24894-b31b1b?style=flat-square&logo=arxiv)](https://arxiv.org/abs/2606.24894)<br>RWGBench: Evaluating Scholarly Positioning in Related Work Generation | arXiv '26 | - | - |
-||
-
-### Societal Analysis
-
-> In chronological order, from the earliest to the latest.
-
-| Model | P
+| `RWGBench` | [![arXiv](https://img.shields.io/badge/arXiv-2606.24894-b31b1b?style=flat-square&logo=arxiv)](https://arxiv.org/abs/2606.24894)<br>RWGBench: Evaluating Scholarly Positioning in Relate

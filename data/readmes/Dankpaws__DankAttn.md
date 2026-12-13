@@ -45,13 +45,26 @@ Models and architectures will be built out as the frontier expands. DankAttn cur
 
 ## Hardware
 
-Only what has actually been checked is listed. Every merge to `main` passes the exactness gate on the M5 Ultra; other rows come from contributors' runs and name the commit and date they were checked on.
+Hardware status applies to the model and code path tested. The M5 Ultra is **maintainer-tested** on
+every merge to `main`. **Community-verified** results cover the listed chip, commit and date.
+Contributors have [no ongoing testing obligation](CONTRIBUTING.md#hardware--verification-requirements).
+
+**Experimental** features require explicit opt-in and correctness checks on the target hardware.
+Paths with no current results are **unverified**. **Known incompatible** paths can give incorrect
+output and should stay disabled.
 
 | Mac                 | Status                                                                                       | Evidence                     |
 | :------------------ | :------------------------------------------------------------------------------------------- | :--------------------------- |
 | M5 Ultra            | Gated on every merge                                                                         | `studio-gate` runs           |
-| M4 Max              | **Qwen4 gives wrong output today.** A startup check and an opt-in M4 path are in review (#12, #13) | M4 Max, 2026-12-09 (#11)     |
+| M5 | Qwen4 QSA selector only. Both pipelines checked against CPU and real Prime block IDs. | `8cdd998`, 2026-12-12 |
+| M4 Max              | **Qwen serving disabled by default** after incorrect output (#11). For validation only, set `DANKATTN_ALLOW_UNVERIFIED_M4_MAX=1`. See #12 and #13 for the proposed layout fixes. | M4 Max, 2026-12-09 (#11)     |
 | Anything else       | Untested. Reports are welcome through the bug template                                       |                              |
+
+## Qwen4 prefill and concurrent drafting
+
+On an M5 Ultra, a Qwen4 Prime pool can keep a lead chat and up to three long workers in memory together. The CLI still defaults to a single conversation. See [long conversations](docs/qwen4-prefill-lanes.md#long-conversations) for the tested configuration, limits and rollback.
+
+For long Qwen4 prompts, `DANKATTN_QSA_COMPACT_NB` sets the block threshold and `DANKATTN_QSA_SLAB_ROWS` can bound score storage. The M5 Ultra can batch draft projections and sparse indexing across lanes. See [prefill and lane controls](docs/qwen4-prefill-lanes.md) for model shapes, comparison flags, diagnostics and rollback.
 
 ## Get started
 
@@ -69,7 +82,9 @@ and prints what it picked. `dankattn models` shows what fits your Mac, and any p
 models may need macOS to allow more GPU memory. DankAttn prints the exact
 command when that happens.
 
-To update later, run `dankattn update`.
+By default Qwen4 saves text conversation prefixes on disk in `pcache_q4/` with a shared 40 GB budget. Set `DANKATTN_PCACHE=0` before launch to disable SSD caching. The files contain unencrypted conversation data. See [storage, migration and cleanup](docs/install.md#ssd-prefix-cache-storage) before sharing an installation.
+
+To update later, run `dankattn update`. If an older install reports local changes after a download or stays on the same version, [recover the installation](docs/install.md#recovering-an-older-release-install) without removing your models.
 
 ## Fast edits (Predicted Outputs & Burst Editing)
 
@@ -117,6 +132,10 @@ are CLI runs on short test prompts, not yet protocol runs.
 
 On Qwen4-35B-A3B, Inkling-2-Mini and Hy4-flash, the speculation column produces the same output as
 the plain one. That's the point. ERNIE-5.5 doesn't meet that yet: see its notes for why and `E5_EXACT`.
+
+## Inkling 2 Mini global attention
+
+On M5 Ultra with KV8, global verification can share key/value reads across two positions. `INK_VERIFY_KV_ROWS=1` disables pairing and `INK_VERIFY_KV_MIN` sets the minimum prefix length. See [paired verification](docs/inkling-verify.md) for the benchmark and eligibility checks.
 
 ## Going deeper
 

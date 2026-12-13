@@ -95,7 +95,7 @@ It is recommended to use eegFloss within a dedicated Anaconda or Miniconda envir
 - Generates visualizations such as *usability graphs* (shows channel-wise data usability) and *hypnograms* (shows the overall outcomes) to better illustrate the model's outputs.
 
 Here is a streamlined overview of the script’s internal workflow:
-<img src="https://github.com/Niloy333/eegFloss/blob/base/figures/package_workflow.png" alt="script workflow" width="600"> 
+<img src="https://github.com/Niloy333/eegFloss/blob/base/figures/package_workflow.png" alt="script workflow" width="750"> 
 
 >Figure 1: A simplified workflow of 1.eegFloss_check_usability_mobility.py.
 
@@ -281,6 +281,8 @@ And cite the package as:
 
 We are exploring some of these work packages, but we can achieve much more through active collaboration. If this sounds interesting, and you would like to get involved, please feel free to reach out.
 
-**This package is provided *as is*, without any warranties, express or implied. eegFloss is released under the MIT License and is free to use, modify, and integrate with other software, provided that appropriate credit is given.**
-
 For questions, assistance, suggestions, or further information: [contact the developer](mailto:niloy.sikder@protonmail.com).
+
+---
+
+**This package is provided *as is*, without any warranties, express or implied. eegFloss is released under the MIT License and is free to use, modify, and integrate with other software, provided that appropriate credit is given.**

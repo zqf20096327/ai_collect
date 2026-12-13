@@ -2,15 +2,15 @@
 
 <h1 align="center"><a href="https://whatmodel.sh"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/banner-dark.svg"><img alt="whatmodel.sh: find the best AI models you can run" src="docs/images/banner-light.svg" width="600"></picture></a></h1>
 
-<p align="center"><b>The open AI model leaderboard.</b> Every model is ranked by one score built from 46,066 published benchmark results, with its price, the memory it needs and the command to run it.<br>Filter by your computer or budget at <a href="https://whatmodel.sh">whatmodel.sh</a>, or read the same leaderboard below. <a href="#about-this-repo">About this repo</a></p>
+<p align="center"><b>The open AI model leaderboard.</b> Every model is ranked by one score built from 46,127 published benchmark results, with its price, the memory it needs and the command to run it.<br>Filter by your computer or budget at <a href="https://whatmodel.sh">whatmodel.sh</a>, or read the same leaderboard below. <a href="#about-this-repo">About this repo</a></p>
 
 **llm** · [image](pages/image.md) · [video](pages/video.md) · [tts](pages/tts.md) · [stt](pages/stt.md) · [decision](pages/decision.md)
 
-updated 2026-12-11 22:18 UTC · 963 models · scores combine 576 benchmarks · [how it works](pages/method.md) · [benchmark your machine](https://whatmodel.sh/bench) · [interactive version](https://whatmodel.sh/)
+updated 2026-12-12 22:15 UTC · 965 models · scores combine 576 benchmarks · [how it works](pages/method.md) · [benchmark your machine](https://whatmodel.sh/bench) · [interactive version](https://whatmodel.sh/)
 
 <details><summary>Extra: filter models and choose a score scale</summary>
 
-[All sets](https://whatmodel.sh/) · [LMArena (text) · 1226 models](https://whatmodel.sh/?set=lmarena-text) · [ARC Challenge · 8 models](https://whatmodel.sh/?set=arc-challenge%40paper-2005.14165v4) · [ANLI Round 1 (prompted) · 8 models](https://whatmodel.sh/?set=anli-r1%40paper-2112.06905v2) · [LAMBADA (OpenAI version), last-word accuracy · 7 models](https://whatmodel.sh/?set=lambada-openai%40paper-2112.11446v2) · [AndroidWorld · 4 models](https://whatmodel.sh/?set=androidworld%40card4-microsoft-sico-gui) · [ARC Challenge · 3 models](https://whatmodel.sh/?set=arc-challenge%40first-party-aleph-alpha) · [ARC Challenge · 2 models](https://whatmodel.sh/?set=arc-challenge%40first-party-ai21) · [GPQA Diamond · 2 models](https://whatmodel.sh/?set=gpqa-diamond%40first-party-liquid-scores) · [BFCL v3 · 2 models](https://whatmodel.sh/?set=bfcl-v3%40tencent-wepm-report) · [C-Eval · 2 models](https://whatmodel.sh/?set=c-eval%40first-party-tencent-hy4-cards)
+[All sets](https://whatmodel.sh/) · [LMArena (text) · 1226 models](https://whatmodel.sh/?set=lmarena-text) · [ARC Challenge · 8 models](https://whatmodel.sh/?set=arc-challenge%40paper-2005.14165v4) · [ANLI Round 1 (prompted) · 8 models](https://whatmodel.sh/?set=anli-r1%40paper-2112.06905v2) · [LAMBADA (OpenAI version), last-word accuracy · 7 models](https://whatmodel.sh/?set=lambada-openai%40paper-2112.11446v2) · [AndroidWorld · 4 models](https://whatmodel.sh/?set=androidworld%40card4-microsoft-sico-gui) · [ARC Challenge · 3 models](https://whatmodel.sh/?set=arc-challenge%40first-party-aleph-alpha) · [GPQA Diamond · 3 models](https://whatmodel.sh/?set=gpqa-diamond%40first-party-microsoft-ai-scores) · [ARC Challenge · 2 models](https://whatmodel.sh/?set=arc-challenge%40first-party-ai21) · [GPQA Diamond · 2 models](https://whatmodel.sh/?set=gpqa-diamond%40first-party-liquid-scores) · [BFCL v3 · 2 models](https://whatmodel.sh/?set=bfcl-v3%40tencent-wepm-report) · [C-Eval · 2 models](https://whatmodel.sh/?set=c-eval%40first-party-tencent-hy4-cards)
 
 Filtering keeps overall scores. On the site, choose **within selected set** to use only that set’s evaluations. Models without a shared score scale are marked **not yet calibrated**.
 
@@ -538,5 +538,4 @@ curl.exe "whatmodel.sh/?ram=$((gcim Win32_ComputerSystem).TotalPhysicalMemory)&v
 440  <a href="pages/model/lfm2-24b-a2b.md">LFM2 24B-A2B</a>                              51±1   local                 ~14GB                  33k  <a href="pages/model/lfm2-24b-a2b.md#run-it-on-your-own-machine">LM Studio ›</a>
 441  <a href="pages/model/gemini-1-5-flash-001.md">Gemini 1.5 Flash (001)</a>                    51±1   comparison only
 442  <a href="pages/model/qwen3-4b.md">Qwen3 4B</a>                                  51±1   local                  ~4GB                  33k  <a href="pages/model/qwen3-4b.md#run-it-on-your-own-machine">LM Studio ›</a>
-443  <a href="pages/model/deepseek-coder-33b-instruct.md">DeepSeek-Coder 33B Instru…</a>                51±1   local                 ~21GB                  16k  <a href="pages/model/deepseek-coder-33b-instruct.md#run-it-on-your-own-machine">LM Studio ›</a>
-444  <a href="pages/model/glm-4-0116.md
+443  <a href="pages/model/deepseek-coder-33b-instruct.md">DeepSeek-Coder 33B Instru…</a>                51±1   local                 ~21GB                  16k  <a href="pages/model/deepseek-cod

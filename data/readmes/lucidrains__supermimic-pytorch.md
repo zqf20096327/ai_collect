@@ -120,25 +120,50 @@ $ uv run train_unitree_dog.py
 
 <img src="./assets/go2/go2_convergence.png" width="500px"></img>
 
-[MicroDuck](https://github.com/pollen-robotics/microduck) bipedal experiment - learns a walking gait from scratch (no reference mocap, CPG, or phase clock) with a deployable proprioceptive actor, converging in ~5 minutes (~80k env steps)
+[MicroDuck](https://github.com/pollen-robotics/microduck) bipedal experiment - learns a walking gait from scratch (no reference mocap, CPG, or phase clock) with a deployable proprioceptive actor, converging in ~5 minutes (~80k env steps). Pass `--use_contact_aux` for 2-foot anticipatory contact prediction (`0.40s` lookahead):
 
 ```bash
 $ uv run train_microduck.py
+
+# with 2-foot anticipatory contact prediction (0.40s lookahead)
+$ uv run train_microduck.py --use_contact_aux
 ```
 
 <a href="./assets/microduck/microduck_supermimic.mp4"><img src="./assets/microduck/microduck_supermimic.webp" width="500px"></img></a>
 
 <img src="./assets/microduck/microduck_convergence.png" width="700px"></img>
 
+MicroDuck stand-up - recovers 4/4 (sitting, prone, side, supine) into a flat-footed, calm neutral stance (`11.5–11.6 cm`) without post-standup hopping. Pass `--use_contact_aux` to `train_microduck_standup.py` for 8-body anticipatory contact prediction (`2` feet + shins, hips, trunk, head; `0.40s` lookahead):
+
+```bash
+$ uv run train_microduck_standup.py --use_contact_aux
+```
+
+<a href="./assets/microduck/microduck_standup.mp4"><img src="./assets/microduck/microduck_standup.webp" width="700px"></img></a>
+
+MicroDuck 360° vision dodgeball - mounts 8 equidistant spider-eye cameras around the head (`10x80` circular panorama) to evade `120 g` dodgeballs thrown from random 360° directions using SuperMimic WM-BPTT + `NeuralSpiderCam` and 4-channel anticipatory contact prediction (`2` feet + `ball_hit`, `ball_near`; `0.64s` lookahead):
+
+```bash
+$ uv run train_microduck_dodge.py --use_contact_aux
+```
+
+<a href="./assets/microduck/microduck_dodge.mp4"><img src="./assets/microduck/microduck_dodge.webp" width="700px"></img></a>
+
 ### Wonik Allegro
 
-[Wonik Allegro](https://github.com/google-deepmind/mujoco_menagerie/tree/main/wonik_allegro) full 6-DoF SE(3) in-hand cube rotation from scratch - co-trains PPO with PCGrad-projected world-model BPTT (`bptt_updates = 6`, `bptt_pcgrad = True`) through the initial jump, then switches to pure PPO polish; reaches `ret 152.7` / `+3.87` mean revs (peak `+4.02`) at `100%` survival vs `ret 60.7` / `+1.20` revs for pure PPO (`1.4M` env steps)
+[Wonik Allegro](https://github.com/google-deepmind/mujoco_menagerie/tree/main/wonik_allegro) 6-DoF SE(3) in-hand rotation from scratch - co-trains PPO + PCGrad(WM-BPTT), then polishes with pure PPO (`cube`: `ret 152.7` / `+3.87` mean revs at `100%` survival vs `+1.20` for pure PPO in `1.4M` steps). Pass `--distill-vision` to distill into a 3-camera `48x48` [VisionSimba](https://pypi.org/project/x-mlps-pytorch/) student via [DaggerDistiller](https://pypi.org/project/x-ppo/) (`+3.87` revs, `100%` survival in `107k` steps), or `--shape` for additional polyhedra (`icosahedron` `+5.31`, `tri_prism` `+2.86`, `tetrahedron` `+2.29`, all `100%` survival):
 
 ```bash
 $ uv run train_allegro_rotate.py
+$ uv run train_allegro_rotate.py --distill-vision
+$ uv run train_allegro_rotate.py --shape tetrahedron   # cube | tri_prism | tetrahedron | octahedron | dodecahedron | icosahedron
 ```
 
 <a href="./assets/allegro/allegro_ppo_vs_cotrain.mp4"><img src="./assets/allegro/allegro_ppo_vs_cotrain.webp" width="700px"></img></a>
+
+<a href="./assets/allegro/allegro_vision_student.mp4"><img src="./assets/allegro/allegro_vision_student.webp" width="700px"></img></a>
+
+<a href="./assets/allegro/allegro_icosahedron.mp4"><img src="./assets/allegro/allegro_icosahedron.webp" width="350px"></img></a>
 
 <img src="./assets/allegro/allegro_convergence.png" width="700px"></img>
 
@@ -420,5 +445,41 @@ $ uv run train_allegro_rotate.py
     archivePrefix = {arXiv},
     primaryClass = {cs.LG},
     url       = {https://arxiv.org/abs/2001.06782},
+}
+```
+
+```bibtex
+@misc{yang2026pacman,
+    title   = {PAC-MAN: Perception-Aware CBF-RL for Whole-Body Safety in Humanoid Dodgeball},
+    author  = {Lizhi Yang and Junheng Li and Aaron D. Ames},
+    year    = {2026},
+    eprint  = {2607.28623},
+    archivePrefix = {arXiv},
+    primaryClass = {cs.RO},
+    url     = {https://arxiv.org/abs/2607.28623},
+}
+```
+
+```bibtex
+@misc{zhang2026humanoiddodgeball,
+    title   = {Humanoid Dodgeball: Learning Fast Dynamic Obstacle Avoidance Motions for Humanoids},
+    author  = {Aoqian Zhang and Chunzheng Wang and Haoran Chen},
+    year    = {2026},
+    eprint  = {2610.40003},
+    archivePrefix = {arXiv},
+    primaryClass = {cs.RO},
+    url     = {https://arxiv.org/abs/2610.40003},
+}
+```
+
+```bibtex
+@misc{tian2026agilehumanoiddodgeball,
+    title   = {Learning Agile Humanoid Dodgeball with Onboard Monocular Vision},
+    author  = {Feng Tian and Yulin An and Chenhao Li and Matthias Heyrman and Marco Hutter},
+    year    = {2026},
+    eprint  = {2611.01197},
+    archivePrefix = {arXiv},
+    primaryClass = {cs.RO},
+    url     = {https://arxiv.org/abs/2611.01197},
 }
 ```

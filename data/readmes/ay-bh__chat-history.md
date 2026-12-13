@@ -1,6 +1,6 @@
 # chat-history
 
-CLI for **agents** to search, inspect, and export **Claude Code**, **OpenAI Codex**, and **Cursor** conversation history.
+CLI for **agents** to search, inspect, and export **Claude Code**, **OpenAI Codex**, **Cursor**, and **Grok Build desktop** conversation history.
 
 Most usage is via an agent skill (`SKILL.md`) that tells Claude Code / Codex / Cursor when and how to call this tool — not interactive human browsing.
 
@@ -20,6 +20,8 @@ The first time you run `chat-history` / `ch`, it quietly installs the bundled ag
 
 - `~/.claude/skills/history/SKILL.md` for Claude Code, typed as `/history`
 - `~/.agents/skills/history/SKILL.md` for Codex (typed as `$history`) and Cursor (`/history`); both read this shared location
+
+Set `CHAT_HISTORY_NO_AUTO_INSTALL` to skip automatic skill installation and refresh when testing builds side by side. Explicit installation still works.
 
 To use another name, run `chat-history install-skill --name <name>` (1-64 lowercase letters, digits and single hyphens; Claude Code's built-in command names such as `resume` or `export` are refused because a skill would silently replace them). The name is saved in `~/.chat-history/skill-name` only once the skill is installed under it, so later upgrades keep it; copies under the previous name are removed where the new one replaced them, including later in a folder that was blocked at the time. A skill of the same name that this tool did not install is left alone unless you pass `--force`.
 
@@ -111,7 +113,7 @@ These filters apply to session listing, `search`, and `--last` selection. Explic
 
 ```bash
 # Listing / search / --last filters
-chat-history --source claude              # claude | codex | cursor | cursor-agent | cursor-ide
+chat-history --source claude              # claude | codex | cursor | cursor-agent | cursor-ide | grok-desktop
                                           # cursor = cursor-agent = transcripts + CLI metadata; cursor-ide = sidebar
 chat-history --project chat-history
 chat-history --branch feature-xyz
@@ -152,7 +154,7 @@ Human-readable results include an 8-char UUID prefix, longer when another sessio
 
 ### Interpreting output
 
-- Display tags: `claude` = Claude Code, `codex` = Codex, `cursor-agent` = Agent transcripts / CLI chats, `cursor-ide` = Cursor IDE sidebar
+- Display tags: `claude` = Claude Code, `codex` = Codex, `cursor-agent` = Agent transcripts / CLI chats, `cursor-ide` = Cursor IDE sidebar, `grok-desktop` = native Agents Window chat
 - Cursor IDE **Agent mode** writes SQLite **and** a jsonl with the same composer id. Search lists that pair **once** as `cursor-ide`. `--source cursor` / `cursor-agent` includes transcripts and CLI chat metadata; `--source cursor-ide` is SQLite.
 - Cursor rows marked `[metadata only]` support `find`, `resume`, and title search, but not `inspect`, `view`, `export`, or message search.
 - Header line: source, date, short id, score, `DIR:` spawn directory (`$HOME` shown as `~`)
@@ -174,7 +176,14 @@ Human-readable results include an 8-char UUID prefix, longer when another sessio
 | Cursor Agent | `~/.cursor/projects/*/agent-transcripts/` (`--source cursor`, alias `cursor-agent`) |
 | Cursor CLI metadata | `~/.cursor/chats/*/*/{meta.json,store.db}` (same source; discovers CLI-only sessions) |
 | Cursor IDE | `.../Cursor/User/globalStorage/state.vscdb` (`CURSOR_USER_DIR`; `--source cursor-ide`) |
+| Grok Build desktop | `$GROK_HOME/agent-host-daemon/sessions/<id>/{meta.json,session.sqlite}` (`--source grok-desktop`). An empty or unset `GROK_HOME` defaults to `~/.grok`. |
 | Cursor subagents | `.../agent-transcripts/*/subagents/*.jsonl` |
+
+The desktop reader covers chats created in the Grok Build Agents Window with `host-native` provenance. Search, view and export read the per-session SQLite database, including committed WAL records. Session dates come from the desktop metadata. Messages take the time of their turn from the minute-level `<timestamp>` the desktop adds to its prompt; turns without one are excluded from message-time searches. The reader preserves wrapped queries and plain human turns in the same chat, including markup typed by the user. It filters recognized desktop context such as rules, MCP tool lists, notifications and compaction summaries. `resume` prints the workspace and title for opening the chat in the Agents Window.
+
+If the desktop subagent registry exists but cannot be read, the CLI warns and hides all Grok desktop chats until it can identify the subagents again. Use `--sidechains` to include them explicitly.
+
+Use the Cursor sources for existing legacy copies of migrated chats. Desktop continuations of migrated chats and Grok terminal sessions are outside this first increment.
 
 Cursor Agent chats found in both transcript and IDE data are shown once as `cursor-ide`. Noise is filtered automatically. Transcripts are read to the end. The search index keeps the first 12 KiB and last 4 KiB of each tool output, marking the gap `[…]`; `view` and `export` show tool output whole.
 
@@ -182,9 +191,15 @@ Cursor Agent chats found in both transcript and IDE data are shown once as `curs
 
 chat-history reads the transcripts the agents keep; it does not archive them. **Claude Code deletes CLI session transcripts 30 days after their last activity by default**, and they then disappear from chat-history too. To keep them, raise the limit in `~/.claude/settings.json`, for example `"cleanupPeriodDays": 3650`. Codex and Cursor keep their history until you delete it (Codex compresses older sessions, which chat-history reads).
 
+### Diagnosing search refreshes
+
+Set `CHAT_HISTORY_TRACE=1` for aggregate discovery and sync timings on stderr. Leave it unset, empty or set to `0` to disable tracing. The trace distinguishes disk and memory, reports a hashed directory ID and profile ID, and counts new, deferred, reparsed, restamped and removed sessions. Restamping updates metadata without replacing the indexed messages. The trace omits queries, paths and transcript text.
+
+Changing provider roots can change BM25 rankings. The first profile uses `search-v4.db` at the cache root. Additional profiles get separate subdirectories. The first search builds a fresh index per profile. Older binaries can keep using `search-v3.db` without affecting the new rankings.
+
 ### Metadata cache
 
-Session discovery caches titles, first-prompt previews, and other extracted metadata from unchanged sources in `~/.chat-history/cache/catalog-v1.db`. This metadata cache does not store transcripts. BM25 uses a separate, disposable `search-v3.db` containing message text and full-text postings; it refreshes only changed sessions. Search results themselves are not cached. Discovery and workspace/store checks remain live, so added or deleted transcripts still appear immediately. On one local profile, a warm Claude extraction fell from about 300ms to 10ms.
+Session discovery caches titles, first-prompt previews, and other extracted metadata from unchanged sources in `~/.chat-history/cache/catalog-v1.db`. This metadata cache does not store transcripts. BM25 uses a separate, disposable `search-v4.db` containing message text and full-text postings; it refreshes only changed sessions. Search results themselves are not cached. Discovery and workspace/store checks remain live, so added or deleted transcripts still appear immediately. On one local profile, a warm Claude extraction fell from about 300ms to 10ms.
 
 The cache tracks file metadata and SQLite WAL/journal changes. Unavailable, corrupt, or locked caches fall back to reading the sources. If the default directory is not writable, for example inside an agent sandbox, both caches move to a user-private copy under the temp directory (see [Running inside agent sandboxes](#running-inside-agent-sandboxes)). Set `CHAT_HISTORY_NO_CACHE=1` to bypass it or `CHAT_HISTORY_CACHE_DIR` to move it; deleting the cache rebuilds it on the next command. New cache directories and databases are user-private on Unix.
 

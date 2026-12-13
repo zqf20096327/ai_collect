@@ -112,9 +112,9 @@ OpenBrowser is a framework for intelligent browser automation. The framework com
 - **15 LLM Providers** - OpenAI, Anthropic, Google, Groq, AWS Bedrock, Azure, Ollama, DeepSeek, Cerebras, OpenRouter, OCI, and more
 - **MCP Server** - Model Context Protocol for Claude Desktop, Claude Code, Codex, OpenCode, and other AI assistants.
   Modern clients use explicit contexts and isolated profiles. The server includes read-only status and reset tools.
-- **CAPTCHA handoff** - `detect_captcha()` classifies the challenge locally, `wait_for_captcha()` waits for a human or provider, and explicit `solve_captcha()` uses an authorized 2Captcha or CapSolver key for Turnstile, reCAPTCHA v2, Friendly Captcha, MTCaptcha (CapSolver), and Prosopo Procaptcha (2Captcha), or the local `audio` provider for reCAPTCHA v2 audio challenges. The audio provider needs the `captcha-audio` extra and no API key, uses local Whisper transcription, trims the challenge tone edges before recognition, opens the checkbox challenge when only the anchor is present, follows the challenge page language, clicks play and verify with trusted CDP input, retries an empty transcript in English by default, reports Whisper confidence, offers an opt-in low-confidence retry gate that also retries in English, and is bounded to three rounds. A provider cookie or provider script alone is not a challenge; DataDome, PerimeterX, Akamai, and Kasada need a challenge frame or widget, and `solved` needs a solution form field. Solving is opt-in, with typed errors and bounded polling
+- **CAPTCHA handoff** - `detect_captcha()` classifies the challenge locally across the focused document, open shadow roots, and every reachable cross-origin frame, `wait_for_captcha()` waits for a human or provider, and explicit `solve_captcha()` uses an authorized 2Captcha or CapSolver key for Turnstile, reCAPTCHA v2, Friendly Captcha, MTCaptcha (CapSolver), and Prosopo Procaptcha (2Captcha), or the local `audio` provider for reCAPTCHA v2 audio challenges. The audio provider needs the `captcha-audio` extra and no API key, uses local Whisper transcription, trims the challenge tone edges before recognition, opens the checkbox challenge when only the anchor is present, follows the challenge page language, clicks play and verify with trusted CDP input that follows the real parent frame chain and binds to the selected sitekey, including enterprise and multi-widget frames, mutes playback on the `playing` event and restores it on `ended` or a 10 second fallback, waits with a frame-local MutationObserver with a bounded timeout, calls top-page `grecaptcha.reset` for the selected widget before a retry reload, retries an empty transcript in English by default, can navigate the selected challenge frame to `hl=en` with `OPENBROWSER_CAPTCHA_AUDIO_FORCE_ENGLISH=true`, reports Whisper confidence, offers an opt-in low-confidence retry gate that also retries in English, and is bounded to three rounds. A provider cookie or provider script alone is not a challenge; DataDome, PerimeterX, Akamai, and Kasada need a challenge frame or widget, and `solved` needs a solution form field. Solving is opt-in, with typed errors and bounded polling
 - **CLI Daemon** - Persistent browser daemon with `-c` flag for direct code execution from Bash. It provides explicit startup ownership, health and recovery status, saved login state, and 10-minute auto-shutdown.
-- **CLI frontends** - OpenBrowser 0.1.135 platform wheels send eligible warm `-c` calls through a native client. The native frontend also handles `daemon stop`, `daemon force-stop`, `daemon reset`, and `-c CODE --reset-before`. The Python backend owns startup and the remaining CLI commands. Global options before `warm`, such as `--proxy-url`, `--headless`, and `--user-data-dir`, use the Python backend and apply to the daemon environment. See the [CLI frontend reference](https://docs.openbrowser.me/customize/integrations/native-cli). `scrape --no-browser` uses OpenBrowser no-browser mode: a light console entry that starts no Chrome, Blink, or V8 process and does not import the browser or configuration stack
+- **CLI frontends** - OpenBrowser 0.1.156 platform wheels send eligible warm `-c` calls through a native client. The native frontend also handles `daemon stop`, `daemon force-stop`, `daemon reset`, and `-c CODE --reset-before`. The Python backend owns startup and the remaining CLI commands. Global options before `warm`, such as `--proxy-url`, `--headless`, and `--user-data-dir`, use the Python backend and apply to the daemon environment. See the [CLI frontend reference](https://docs.openbrowser.me/customize/integrations/native-cli). `scrape --no-browser` uses OpenBrowser no-browser mode: a light console entry that starts no Chrome, Blink, or V8 process and does not import the browser or configuration stack
 - **Batch scraping** - `scrape_pages` and the CLI batch scrape multiple URLs with bounded concurrency. An explicit `--no-browser` or `--engine http` batch starts no browser
 - **Explicit Lifecycle State** - Browser, CDP, navigation, focus, storage, downloads, agent runs, and CodeAgent runs report typed phases that replace log inspection
 - **Workflow Recording** - Record, replay, and export browser sessions to Jupyter notebooks or API crawler code
@@ -169,7 +169,7 @@ uv tool install openbrowser-ai
 
 Run without installing the CLI. `uvx` downloads and caches the package.
 
-OpenBrowser `0.1.135` provides the canonical `web-search` command. The examples below run the published package with `uvx`.
+OpenBrowser `0.1.156` provides the canonical `web-search` command. The examples below run the published package with `uvx`.
 
 ```bash
 # MCP server mode
@@ -696,39 +696,39 @@ Prefer indexed actions whenever an element index exists. Coordinate actions use 
 
 ## 13. Benchmark: Native Local Lanes
 
-Section 13.1 reports the current native local baseline on OpenBrowser `0.1.121`.
+Section 13.1 reports the current native local baseline on OpenBrowser `0.1.154`.
 
 ### 13.1. Native Local Benchmarks
 
-Last updated: December 10, 2026.
+Last updated: December 13, 2026.
 
-The benchmark reports OpenBrowser `0.1.121`, the cohort release. The published native wheel and the source tree used for the scraping latency lane share one application digest. The interactive lanes and the scraping resource lane run the published `0.1.121` native wheel. The scraping latency lane runs the byte-identical source package. Raw artifacts preserve the measured version strings and the pinned release commit `14f22359`.
+The benchmark reports OpenBrowser `0.1.154`, the cohort release. The published native wheel and the source tree used for the scraping latency lane share one application digest. The interactive lanes and the scraping resource lane run the published `0.1.154` native wheel. The scraping latency lane runs the byte-identical source package. Raw artifacts preserve the measured version strings and the pinned release commit `3e46ee7e`.
 
-The interactive lanes use OpenBrowser `0.1.121`. Comparator versions are agent-browser CLI `0.45.0`, browser-use CLI `1.0.12`, Chrome DevTools MCP `1.16.0`, Playwright CLI `0.1.26`, and Playwright MCP `0.0.87`. Every Chromium arm uses Chrome for Testing `159.0.8154.59`, revision 1739869.
+The interactive lanes use OpenBrowser `0.1.154`. Comparator versions are agent-browser CLI `0.45.0`, browser-use CLI `1.0.12`, Chrome DevTools MCP `1.16.0`, Playwright CLI `0.1.26`, and Playwright MCP `0.0.87`. Every Chromium arm uses Chrome for Testing `159.0.8154.59`, revision 1739869.
 
-The scraping lanes use OpenBrowser `0.1.121` from the same content. The latency lane runs the Python source package. The resource lane runs the native wheel built from that source. Scraping comparators are Firecrawl Local `0.1.1`, Lightpanda `1.0.7`, Playwright CLI `0.1.26`, and Playwright MCP `0.0.87`. The render path uses QuickJS `0.15.0`.
+The scraping lanes use OpenBrowser `0.1.154` from the same content. The latency lane runs the Python source package. The resource lane runs the native wheel built from that source. Scraping comparators are Firecrawl Local `0.1.1`, Lightpanda `1.0.8`, Playwright CLI `0.1.26`, and Playwright MCP `0.0.87`. The render path uses QuickJS `0.15.0`.
 
 All lanes use local deterministic fixtures with exact oracles. The full method, raw artifacts, and caveats are in [benchmarks/scraping/README.md](benchmarks/scraping/README.md), [benchmarks/interactive/README.md](benchmarks/interactive/README.md), and [the comparison page](https://docs.openbrowser.me/comparison).
 
-**Interactive cold.** N=6 collected, five scored. All 210 rows passed. Both OpenBrowser surfaces win 50 of 50 median groups, 49 of 50 p95 groups, and 249 of 250 pairs. MCP has the lowest cold p50 on all five tasks and the lowest cold p95 on `tabs` and `auth`. CLI has the lowest cold p95 on `wizard`, `modal`, and `download`. The single p95 and pair loss is CLI `auth` against Playwright MCP.
+**Interactive cold.** N=11 collected, ten scored. All 385 rows passed. Both OpenBrowser surfaces win 50 of 50 median groups and 50 of 50 p95 groups. CLI wins 248 of 250 sample pairs against the five other interfaces; MCP wins 249 of 250. The losses are against Playwright MCP. OpenBrowser MCP holds the lowest cold p50 on all five tasks and the lowest cold p95 on `modal`, `download`, `tabs`, and `auth`. OpenBrowser CLI holds the lowest cold p95 on `wizard`. MCP wins the 50-pair OpenBrowser head-to-head 37 to 13.
 
-**Warm-session readiness.** N=6 collected, five scored. All 168 rows passed. MCP has the lowest warm p50 and p95 on all four tasks. Both surfaces win 40 of 40 warm p50 and p95 groups. MCP wins 20 of 20 pairs against each of the five other interfaces and 17 of 20 head-to-head pairs. CLI wins 20 of 20 pairs against each of the five other interfaces and 3 of 20 head-to-head pairs.
+**Warm-session readiness.** N=6 collected, five scored. All 168 rows passed. MCP has the lowest warm p50 and p95 on all four tasks. Both surfaces win 40 of 40 warm p50 and p95 groups. MCP wins 20 of 20 pairs against each of the five other interfaces and 20 of 20 head-to-head pairs. CLI wins 20 of 20 pairs against each of the five other interfaces and 0 of 20 head-to-head pairs.
 
-**Warm resources.** The valid lane covers 168 of 168 observations. Both surfaces win 40 of 40 median groups and 40 of 40 maximum groups for RSS, footprint, and CPU. They win 240 of 240 RSS pairs, 240 of 240 footprint pairs, and 237 of 240 CPU pairs: 717 of 720 pairs across the three metrics. The three CPU pair losses are against Playwright MCP. OpenBrowser uses `520.1` to `528.4 MiB` RSS task medians, `355.4` to `366.4 MiB` footprint task medians, and `0.075` to `0.165 s` CPU task medians. Playwright MCP uses `667.3` to `699.1 MiB` RSS and `448.7` to `459.3 MiB` footprint.
+**Warm resources.** The valid lane covers 140 of 140 observations. Both surfaces win 40 of 40 median groups and 40 of 40 maximum groups for RSS, footprint, and CPU. They win all 600 of 600 pairs across the three metrics. OpenBrowser uses `526.6` to `531.1 MiB` RSS task medians, `320.0` to `331.7 MiB` footprint task medians, and `0.053` to `0.103 s` CPU task medians. Playwright MCP uses `768.8` to `780.4 MiB` RSS and `452.5` to `468.7 MiB` footprint.
 
 **Cold resources.** Not published for this release. Two independent full-lane attempts produced a harness-level resource verification failure in a comparator cleanup, even when every task oracle passed. No cold memory value is used in a public claim.
 
-**Scraping latency.** N=10 after two warmups, interleaved. All 350 rows passed. OpenBrowser wins 60 of 60 p50 groups and 60 of 60 p95 groups. It wins 598 of 600 paired samples. The two pair losses are `openbrowser-no-render` against Playwright MCP on `asset_heavy` sample 2 (`35.075` against `28.474 ms`) and on `js_list` sample 6 (`29.499` against `27.488 ms`).
+**Scraping latency.** N=10 after two warmups, interleaved. All 350 rows passed. OpenBrowser wins 60 of 60 p50 groups and 60 of 60 p95 groups. It wins 597 of 600 paired samples. The three pair losses are `openbrowser-no-render` against Playwright MCP on `js_list`.
 
 The `asset_heavy` oracle checks 20 JavaScript-rendered headlines. The render modes load different subresources. The task measures configured render policy. It makes no claim of equal asset transfer.
 
-**Scraping resources.** N=5 after one warmup. OpenBrowser wins 180 of 180 published cells and 180 of 180 strict cells, with zero losses, zero unknowns, and zero validation errors. OpenBrowser service-tree RSS spans a `2.891 MiB` task median to a `6.000 MiB` sample maximum. Lightpanda 1.0.7 strict child RSS has a `25.094` to `27.312 MiB` median range and a `27.328 MiB` sample maximum. Playwright MCP and CLI service-tree RSS spans a `773.234 MiB` task median to a `973.359 MiB` sample maximum.
+**Scraping resources.** N=5 after one warmup. OpenBrowser wins 180 of 180 published cells and 180 of 180 strict cells, with zero losses, zero unknowns, and zero validation errors. OpenBrowser service-tree RSS spans a `2.781 MiB` task median to a `5.938 MiB` sample maximum. Lightpanda 1.0.8 strict child RSS has a `25.156` to `27.484 MiB` median range and a `27.562 MiB` sample maximum. Playwright MCP and CLI service-tree RSS spans a `772.516 MiB` task median to a `993.938 MiB` sample maximum.
 
-**Startup modes.** The product default for a headless extension-free profile is the Playwright headless shell. A retained runtime check measured base child-tree RSS of `554.0 MiB` and a `tabs` p50 of `511.5 ms` in full Chrome. It measured `324.9 MiB` and `373.6 ms` in the headless shell, and `183.7 MiB` and `344.9 ms` in the opt-in low-memory mode.
+**Startup modes.** Interactive CLI and MCP sessions use full Chrome by default. The Playwright headless shell is an explicit opt-in for scraping, headless text work, and memory-constrained runs. On 2026-12-12, full Chrome (Chrome for Testing 159.0.8154.59) used `639.4` to `645.3 MiB` warm process-tree RSS and `372.0` to `381.9 MiB` child footprint on the four interactive tasks, while the shell used `356.3` to `359.8 MiB` RSS and `109.3` to `113.2 MiB` footprint. The shell was `123` to `372 ms` faster on cold starts, but failed five of six public anti-bot detectors; full Chrome passed six of six, including the system Chrome default. A separate 2026-12-13 external sweep passed all six detector pages on the 0.1.154 native wheel at 390x844, 768x1024, and 1280x800 with Chrome for Testing. An earlier 0.1.152 sweep also passed at 1280x800 with the system Chrome default. This is dated detector evidence scoped to these six pages. Set `OPENBROWSER_USE_HEADLESS_SHELL=1` to opt into the shell, or `0` to force full Chrome. The opt-in single-process low-memory mode remains available for memory-constrained scripted work.
 
 **Deep research.** Retained checks record the low-memory fallback at `164.0 MiB` at rest, `194.4 MiB` after three tabs, and `43.9 MiB` scrape peak. The fast search chain has a `2.02 s` median and zero zero-result runs in the controlled A/B. The legacy route has a `17.81 s` median and two zero-result runs.
 
-**Typing budget.** A paired interleaved N=10 A/B on the Python CLI to daemon `send_keys` path, against a 23-character email and an exact value oracle, measured baseline p50/p95/p99 `512.21` / `520.67` / `538.91 ms` and candidate `56.22` / `58.45` / `61.54 ms`. Candidate won 10 of 10 pairs; median paired saving `455.69 ms` with bootstrap 95% CI `452.13` to `462.97 ms`. All 20 values matched exactly.
+**Typing budget.** A paired interleaved N=10 A/B on the Python CLI to daemon `send_keys` path, against a 23-character email and an exact value oracle, measured baseline p50/p95/p99 `527.98` / `540.91` / `571.35 ms` and candidate `53.39` / `54.13` / `54.37 ms`. Candidate won 10 of 10 pairs; median paired saving `475.22 ms` with bootstrap 95% CI `470.85` to `482.30 ms`. All 20 values matched exactly.
 
 Charts, full tables, and per-sample evidence are on [the comparison page](https://docs.openbrowser.me/comparison).
 
@@ -762,13 +762,13 @@ No browser process ran during those three commands. The raw measurements are in 
 
 The deep-research fallback starts no Chrome on its no-browser path. The first browser fallback starts the dedicated daemon and Chrome lazily. Retained checks record the low-memory fallback at `164.0 MiB` at rest, `194.4 MiB` after three tabs, and `43.9 MiB` scrape peak.
 
-The warm lane reaches `46.2 ms` p50 on `wizard` with one long-lived MCP context. The cold lane has the lowest p50 on all five tasks with MCP.
+The warm lane reaches `60.8 ms` p50 on `wizard` with one long-lived MCP context. The cold lane has the lowest p50 on all five tasks with MCP.
 
 These lanes do not ablate session reuse, request granularity, or batching. Model-driven Agent and CodeAgent lanes, matched request-granularity lanes, and matched HTTP-only and browser-only lanes remain open.
 
 ## 14. CLI Usage
 
-OpenBrowser 0.1.135 compatible wheels provide a native frontend for the exact form `openbrowser-ai -c CODE` against a warm daemon. Source and editable installs use Python. Use `openbrowser-ai-py` to select the Python client explicitly. The [CLI frontend reference](https://docs.openbrowser.me/customize/integrations/native-cli) covers platform tags, the JSON response limit, and recovery after a send or response failure.
+OpenBrowser 0.1.156 compatible wheels provide a native frontend for the exact form `openbrowser-ai -c CODE` against a warm daemon. Source and editable installs use Python. Use `openbrowser-ai-py` to select the Python client explicitly. The [CLI frontend reference](https://docs.openbrowser.me/customize/integrations/native-cli) covers platform tags, the JSON response limit, and recovery after a send or response failure.
 
 ```bash
 # Run a browser automation task with an LLM agent
@@ -813,7 +813,7 @@ Then run the calls in the same environment. The daemon keeps Python variables be
 
 Use `--render-mode full`, `--render-mode lightweight`, or `--render-mode no-render` to choose a one-shot rendering policy. Use `--no-render` as a shortcut for the last one. No-render mode disables screenshots and visual-only actions. For asset control without a mode change, use `--text-only` to block external CSS, images, fonts, media, and text tracks while keeping scripts and screenshots. You can also use one of `--no-css`, `--no-images`, `--no-fonts`, `--no-media`, or `--no-scripts`. The `scrape` command accepts `--no-css`, `--no-images`, `--no-fonts`, `--no-media`, and `--render-mode`.
 
-`--no-scripts` is available on the one-shot prompt interface. The `scrape` browser fallback uses the Playwright headless shell by default. Set `OPENBROWSER_USE_HEADLESS_SHELL=0` to force full Chrome.
+`--no-scripts` is available on the one-shot prompt interface. The `scrape` browser fallback uses the Playwright headless shell by default. Interactive CLI and MCP sessions use full Chrome. Set `OPENBROWSER_USE_HEADLESS_SHELL=1` to opt into the shell outside scrape, or `0` to force full Chrome.
 
 The `-c` flag connects to a persistent browser daemon over a Unix socket (localhost TCP on Windows). Variables persist across calls while the daemon is running when `OPENBROWSER_NATIVE_SPEC` is unset. The measured fast path executes one cell per request and does not persist variables. The daemon starts automatically on first use and shuts down after 10 minutes of inactivity. The `-c` path needs no separate OpenAI, OpenBrowser, or MCP API key.
 

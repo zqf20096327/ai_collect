@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.1.0-2563eb" alt="version">
+  <img src="https://img.shields.io/badge/version-1.3.1-2563eb" alt="version">
   <img src="https://img.shields.io/badge/python-3.12-3776ab" alt="python">
   <img src="https://img.shields.io/badge/node-20%2B-339933" alt="node">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-555" alt="platform">
@@ -39,42 +39,53 @@ Details: [Installation](#️-installation) · [Usage](#-usage) · the in-app **G
 
 ## 🆕 What's new
 
-### v1.1.0 · Benchmarked against Cline: every finding fixed, successful tasks no longer reported unfinished
+### v1.3.1 · No false "last command failed", long commands keep running
 
-**v1.1.0 adds an agent benchmark against Cline and fixes everything it and the 9 December review found.** The same 12 tasks, the same model and the same moment for both agents; the first attempt counts. With both NVIDIA Nemotron models AI IQ 300 won 11 of 12 tasks and used 44-67% fewer tokens ([results below](#-benchmark-ai-iq-300-vs-cline)).
+**v1.3.1 fixes two things a real research + PDF task showed:** a failed side step (a `git clone` for more context) no longer turns a delivered, verified result into "the last command still fails", and a command still working is not cut at the short time limit the model gave it.
 
 | | Highlight |
 |---|---|
-| 📊 | **Agent benchmark:** [eval/agents-benchmark](eval/agents-benchmark/README.md), 12 tasks from L1 to L6, every run in its own folder with its report |
-| ✅ | **A finished task stays finished:** a single wrong open record no longer brings a resume button and an undo card |
-| ✏️ | **Safer edits:** no call-format leak into files, half SEARCH/REPLACE blocks are not deletions, an edit that breaks Python / JSON is not saved |
-| 🧬 | **One family profile everywhere:** Qwen 3.5-4, Gemma 4, GLM, MiMo, GPT-6, Claude, Gemini 3, Kimi, MiniMax, DeepSeek, Devstral; native tools on NVIDIA |
-| 🔌 | **Providers and MCP:** automatic Responses API switch for OpenAI, capabilities read from `/models/{id}`, MCP tools as native functions |
-| 🪟 | **Fewer failed calls:** root files first in the file tree, same-name file resolution, `2>/dev/null` and `python -c` in PowerShell 5.1 |
-| 📚 | **Skills by section:** long skills load their rules and an index; the model asks for the rest with `part=` |
+| ✅ | **No false failure note:** a failed fetch (clone, download, API call) the result does not need is not an open failure once the work is delivered another way |
+| ⏳ | **Soft model time limits:** a command still writing or printing gets more time, up to the app's limit (300 s); an idle one still ends on time |
+| 📊 | **From v1.3.0:** benchmark against Cline, OpenCode, Roo Code and Continue, with the highest mean score with both Nemotron models in round 3 |
 
 Every version from v0.6 to today: **[CHANGELOG.md](CHANGELOG.md)** · Downloads: [GitHub releases](https://github.com/AppsTRDesign/AI-IQ-300/releases)
 
-## 📊 Benchmark: AI IQ 300 vs Cline
+## 📊 Benchmark: AI IQ 300 vs Cline, OpenCode, Roo Code and Continue
 
-Both agents got the same task at the same moment, with the same model, through the same measuring proxy. Nothing was retried or corrected; the first attempt is the result. 12 tasks (L1 simple fix → L6 large repository and long project), 48 runs on 2026-12-10, AI IQ 300 at commit `4107a34` (v1.1.0; the run's report shows 1.0.1 because the version number was raised after the run) against Cline 3.0.76 with its default settings.
+Every agent got the same task with the same model, through the same measuring proxy, one after another. Nothing was retried or corrected; the first attempt is the result. **Round 3** (2026-12-12) has 20 tasks no fix was tuned on: 12 new ones (a rate limiter, a race condition, flaky tests, a static site generator, a cron parser, a PDF report from web research, Word + Excel documents from data and more) and 8 hidden ones (Node.js, TypeScript, PHP, Java, CSV to SQLite, a bug in an unknown project and more). 200 runs: five agents × 20 tasks × two Nemotron models. AI IQ 300 1.2.0 against Cline 3.0.76, OpenCode 2.4.5, Roo Code 0.1.17 and Continue 1.5.47, each with its default settings.
 
-<p align="center"><img src="eval/agents-benchmark/runs/2026-12-10_0420_after-findings-31-35/report/charts/en/score_level.jpg" alt="Mean score per level, AI IQ 300 vs Cline, two Nemotron models" width="100%"></p>
+<p align="center"><img src="eval/agents-benchmark/runs/2026-12-12_0043_r3-nvidia/report/charts/en/score_level.jpg" alt="Mean score per level, five agents, two Nemotron models, round 3" width="100%"></p>
 
-| Model | | AI IQ 300 | Cline |
-|---|---|---|---|
-| Nemotron 3 Ultra 550B | Mean score (0-100) | **97.1** | 87.9 |
-| | Task wins | **11** | 1 |
-| | Total tokens | **2.80M** | 5.01M |
-| | Total time | **19.6 min** | 36.6 min |
-| | Failed tool calls | **12** | 60 |
-| Nemotron 3.5 Super 120B | Mean score (0-100) | **99.8** | 91.4 |
-| | Task wins | **11** | 1 |
-| | Total tokens | **1.60M** | 4.79M |
-| | Total time | **17.2 min** | 25.2 min |
-| | Failed tool calls | **6** | 60 |
+| Model | | AI IQ 300 | Cline | OpenCode | Roo Code | Continue |
+|---|---|---|---|---|---|---|
+| Nemotron 3.5 Super 120B | Mean score (0-100) | **95.2** | 88.7 | 76.0 | 77.5 | 81.4 |
+| | Fully successful (of 20) | 18 | **19** | 14 | 16 | 15 |
+| | Task wins | **9** | 1 | 2 | 1 | 7 |
+| | Total tokens | 2.47M | 15.51M | 3.62M | 6.95M | **2.32M** |
+| | Total time | 23.3 min | 53.6 min | 27.4 min | 45.6 min | **20.3 min** |
+| Nemotron 3 Ultra 550B | Mean score (0-100) | **89.3** | 58.5 | 73.9 | 87.6 | 81.8 |
+| | Fully successful (of 20) | 16 | 8 | 9 | **18** | 13 |
+| | Task wins | 6 | 1 | 1 | 3 | **7** |
+| | Total tokens | 5.61M | **5.26M** | 6.01M | 7.64M | 10.24M |
+| | Total time | **39.2 min** | 49.3 min | 59.4 min | 58.9 min | 77.4 min |
 
-Full report: [REPORT.md](eval/agents-benchmark/runs/2026-12-10_0420_after-findings-31-35/report/REPORT.md) · every run: [runs/INDEX.md](eval/agents-benchmark/runs/INDEX.md) · method: [METHODOLOGY.md](eval/agents-benchmark/METHODOLOGY.md) · what each run found and how it was fixed: [FINDINGS.md](eval/agents-benchmark/FINDINGS.md)
+AI IQ 300 has the highest mean score with both models and the most points per 100K tokens with 120B (77.2; next Continue 70.2). Cline finished one more task with 120B and Roo Code two more with 550B. On 550B the rivals shared two keys while AI IQ 300 had its own, so 550B times are not fully comparable (FINDINGS3 M3-1).
+
+**After the round-3 fixes**, the 10 tasks where something went wrong were run again with AI IQ 300 alone (2026-12-12): with 120B all 10 pass every check (9 of 10 in round 3) with the same input tokens as round 3 (1.65M against 1.63M); with 550B 6 of 10 pass (7 in round 3, 5 in the checks in between) with 37% fewer tokens (2.89M against 4.59M). Reports: [120B](eval/agents-benchmark/runs/2026-12-12_1916_f3-final-120b/report/REPORT.md) · [550B](eval/agents-benchmark/runs/2026-12-12_1917_f3-final-550b/report/REPORT.md)
+
+| Round | Date | Tasks | Model | AI IQ 300 | Best other agent |
+|---|---|---|---|---|---|
+| [Round 3](eval/agents-benchmark/runs/2026-12-12_0043_r3-nvidia/report/REPORT.md) | 2026-12-12 | 20, five agents | Nemotron 3.5 Super 120B | **95.2** | Cline 88.7 |
+| | | | Nemotron 3 Ultra 550B | **89.3** | Roo Code 87.6 |
+| [Round 3, EVREN](eval/agents-benchmark/runs/2026-12-12_0830_r3-evren/report/REPORT.md) (incomplete) | 2026-12-12 | 12 of 20, five agents | evren:auto | 89.3 | **OpenCode 92.9** |
+| [Round 2](eval/agents-benchmark/runs/2026-12-11_0641_full5-nvidia/report/REPORT.md) | 2026-12-11 | 17, five agents | Nemotron 3.5 Super 120B | **94.0** | Continue 93.6 |
+| | | | Nemotron 3 Ultra 550B | **92.8** | Continue 91.9 |
+| [Round 1, local](eval/agents-benchmark/runs/2026-12-10_2054_simple-cyber/report/REPORT.md) | 2026-12-10 | 8, with Cline | Cyber Coder (CPU) | **99.6** | Cline 79.4 |
+| [Run 4](eval/agents-benchmark/runs/2026-12-10_0420_after-findings-31-35/report/REPORT.md) | 2026-12-10 | 12, with Cline | Nemotron 3 Ultra 550B | **97.1** | Cline 87.9 |
+| | | | Nemotron 3.5 Super 120B | **99.8** | Cline 91.4 |
+
+Every run: [runs/INDEX.md](eval/agents-benchmark/runs/INDEX.md) · method: [METHODOLOGY.md](eval/agents-benchmark/METHODOLOGY.md) · how to run it: [eval/agents-benchmark](eval/agents-benchmark/README.md) · what each round found and how it was fixed: [FINDINGS.md](eval/agents-benchmark/FINDINGS.md) (rounds 1-2) · [FINDINGS2.md](eval/agents-benchmark/FINDINGS2.md) (round 2, five agents) · [FINDINGS3.md](eval/agents-benchmark/FINDINGS3.md) (round 3 and the final checks)
 
 ## 🎬 Promo video
 
@@ -444,7 +455,7 @@ The full project state (vision, architecture and folder layout, every completed 
 - 🇬🇧 **English:** [PROJECT_STATE.md](PROJECT_STATE.md)
 - 🇹🇷 **Türkçe:** [PROJECT_STATE.tr.md](PROJECT_STATE.tr.md)
 
-**Now:** v1.1.0 is complete: an agent benchmark against Cline (AI IQ 300 won 11 of 12 tasks with both Nemotron models, with 44-67% fewer tokens) and every finding of it fixed, from safer file edits to one model-family profile everywhere. Every earlier version is in [CHANGELOG.md](CHANGELOG.md).
+**Now:** v1.3.1 is complete: no false "last command failed" over a delivered result, and commands still working are not cut at the model's short time limit. It builds on v1.3.0, a benchmark against four coding agents (Cline, OpenCode, Roo Code, Continue) in which AI IQ 300 had the highest mean score with both Nemotron models in round 3, with every finding of it fixed. Every earlier version is in [CHANGELOG.md](CHANGELOG.md).
 
 | Area | State |
 |---|---|

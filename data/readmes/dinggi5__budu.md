@@ -22,6 +22,14 @@
 
 <br />
 
+### 피칭 영상
+
+https://github.com/user-attachments/assets/54d6d680-d10b-498d-a43e-80e2f7b9d894
+
+<p align="center">(해당 영상은 팀 부두 예설우 님의 발표로 진행되었습니다)</p>
+
+<br />
+
 ### 데모 영상
 
 https://github.com/user-attachments/assets/e4b1a2dd-da76-4c58-8c37-28d7ce29a9d8

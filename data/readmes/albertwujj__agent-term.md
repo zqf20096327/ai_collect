@@ -70,38 +70,40 @@ For example, ask your agent for a curated review with `@produce-r`, which comple
 
 ## Quick start
 
-AgentTerm runs directly from the rolling `main` branch of a source checkout. There is no installer or release to download.
+AgentTerm runs from a source checkout. There is no installer or release to download. On macOS the checkout follows `stable/mac`, and on Windows `stable/windows`: each is the newest commit from `main` that has been in use on that platform. A pull brings yours up to it.
 
 ### Ask your agent
 
 The recommended setup installs the terminal with guides for plans, reviews, checkout locks, long jobs, and voice interpretation. Copy this prompt:
 
 ```text
-Clone https://github.com/albertwujj/agent-term to ~/agent-term.
-Follow the recommended setup in its docs/setup.md for my current
-project, then launch AgentTerm there.
+Clone https://github.com/albertwujj/agent-term to ~/agent-term,
+at stable/mac on macOS or stable/windows on Windows. Follow the
+recommended setup in its docs/setup.md for my current project,
+then launch AgentTerm there.
 ```
 
 ### Or start with the terminal, plans, and reviews
 
 Install Node.js first. Reviews also need Python 3 with its `markdown-it-py` package. On Windows, use WSL for the checkout and project, and install Node.js in both WSL and Windows; the [platform instructions](docs/dev/install.md#windows-with-wsl) have the prerequisites.
 
-```bash
-git clone https://github.com/albertwujj/agent-term ~/agent-term
-```
-
-On macOS, install dependencies once:
+On macOS, clone `stable/mac` and install dependencies once:
 
 ```bash
+git clone -b stable/mac https://github.com/albertwujj/agent-term ~/agent-term
 npm --prefix ~/agent-term ci
 ```
 
-On Windows, the start command installs the native window's dependencies itself.
-
-Then, from your project's directory, add the document and review guides and launch:
+On Windows, clone `stable/windows` in WSL. The start command installs the native window's dependencies itself.
 
 ```bash
-git clone https://github.com/albertwujj/agent-threads ai/agent-threads
+git clone -b stable/windows https://github.com/albertwujj/agent-term ~/agent-term
+```
+
+Then, from your project's directory, add the document and review guides and launch. The guides change together with AgentTerm, so clone them at the same `stable/` one, `stable/windows` on Windows:
+
+```bash
+git clone -b stable/mac https://github.com/albertwujj/agent-threads ai/agent-threads
 npm --prefix ~/agent-term run start
 ```
 

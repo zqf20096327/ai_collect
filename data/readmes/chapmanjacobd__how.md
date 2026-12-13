@@ -33,6 +33,33 @@ cd how
 go install .
 ```
 
+For a machine without Go, download the latest stable Linux or macOS binary.
+The installer selects the current release and matching architecture, so it
+does not depend on a versioned URL that will go stale:
+
+```console
+curl --fail --silent --show-error --location \
+  https://raw.githubusercontent.com/chapmanjacobd/how/main/scripts/install.sh | sh
+```
+
+This requires `curl`, `jq`, and `tar`. Add `~/.local/bin` to `PATH` if needed.
+
+### Windows PowerShell
+
+PowerShell can install the latest Windows release without Go or an external
+package manager:
+
+```powershell
+irm https://raw.githubusercontent.com/chapmanjacobd/how/main/scripts/install.ps1 | iex
+```
+
+The script installs to `$HOME\bin`, updates the user `PATH`, and supports the
+`amd64` and `arm64` release zips. Open a new PowerShell session if another
+terminal does not see the updated `PATH`.
+
+Both installers replace an existing binary when run again; the PowerShell
+installer also avoids adding a duplicate `$HOME\bin` entry to the user `PATH`.
+
 If the shell cannot find `how` after installing, see
 [Troubleshooting](#troubleshooting).
 
@@ -46,15 +73,35 @@ Install scripts and package maintainers can run the same command as a
 post-install step. `make install` and `make install-local` run it automatically;
 pass `WARM=0` to skip it for offline builds or staged package installs.
 
+On Windows, run the same setup and acceptance path from PowerShell:
+
+```powershell
+how index                         # first run: download and build the index
+how "convert png to jpg"          # query the local index
+how index --rebuild               # force a rebuild from pinned snapshots
+how doctor                        # verify Windows paths and cache status
+how init powershell | Out-String | Invoke-Expression
+```
+
+The first `how index` downloads the pinned model and snapshots and captures
+available local documentation. `--rebuild` repeats that work even when an
+index is present. `doctor` does not download anything, and `init powershell`
+prints the widget setup for `$PROFILE`.
+
 ## First run
 
-The first query downloads three pinned assets and verifies their checksums:
+The first query downloads the pinned model files and two source snapshots, then
+verifies their checksums:
 
 | Asset | Size | Location |
 |---|---:|---|
 | `blink-8M` static embedding model | ~30 MB | `$XDG_DATA_HOME/how/models/blink-8M/` |
 | tldr-pages snapshot | ~7 MB | `$XDG_CACHE_HOME/how/` |
 | cheat/cheatsheets snapshot | ~100 KB | `$XDG_CACHE_HOME/how/` |
+
+On Windows, the model, index, and downloads use
+`%LOCALAPPDATA%\how\`; the configuration file uses
+`%APPDATA%\how\config.toml`.
 
 It then embeds the reference entries and captures options, documented value
 choices, and completion value types from local man pages and completion files,
@@ -101,6 +148,9 @@ a harmless request. **how** instead retrieves from a curated reference table:
 4. Placeholder filling for URLs, hosts, ports, sizes, and file extensions
    that appear in the request. Paths, sources, and destinations are always left
    as `{{placeholders}}` for you to fill in.
+5. A small boost for commands whose program is installed on the current
+   `PATH`, while still allowing a missing tool to be returned when it is the
+   only relevant match.
 
 **how** is deterministic, starts in well under a second on a laptop, uses
 about 30 MB of model weights, and returns only commands that come from a
@@ -267,8 +317,10 @@ current directory, and is only available while you are inside that project.
 The file uses the same array shape as the built-in recipe book. Each entry
 needs `title`, `description`, and `command`; `keywords` is optional. Unlike the
 built-in book, a user entry may also declare `platform`, `shell`, and
-`display_server`, using the same values as the command-line filters. Invalid
-files are reported instead of being ignored.
+`display_server`, using the values supported for user recipes. `platform`
+accepts `common`, `unix`, or a named platform; `shell` accepts a shell family;
+and `display_server` accepts `common`, `x11`, or `wayland`. Invalid files are
+reported instead of being ignored.
 
 `how` looks for `.how-recipes.json` from the current directory upward and uses
 the nearest file. Commit it with the project so commands specific to that
@@ -297,18 +349,19 @@ how --display-server x11 <description>
                                   show recipes for a specific display environment
 how -- <description beginning with a hyphen>
                                   search a query that starts with -
-how random [-n 3] [--table] [--verbose]
+how random [-n 3] [--json] [--table] [--verbose]
                                   print random commands from the index
-how gallery [--query TEXT] [--platform NAME] [--shell NAME]
+how gallery [--all] [--query TEXT] [--platform NAME] [--shell NAME]
             [--display-server NAME] [--no-color]
                                   browse the reference table in a read-only TUI
 ```
 
-Each command printed on stdout is preceded by its `# title — description` line
-on stderr. That line is red on an interactive terminal; set `NO_COLOR` to keep
-stderr plain. Pass `--no-description` when another program consumes stdout and
-the descriptions would be noise. `--table` keeps the description beside the
-command on stdout instead.
+In normal output, each command printed on stdout is preceded by its
+`# title — description` line on stderr. That line is red on an interactive
+terminal; set `NO_COLOR` to keep stderr plain. `--json` emits only JSON, while
+`--table` keeps the description beside the command on stdout. Pass
+`--no-description` when another program consumes stdout and the descriptions
+would be noise.
 
 When ranking evidence is weak, `-v` or `--verbose` labels the human-readable
 result as a low-confidence match. JSON results carry the same `"confidence"`
@@ -325,7 +378,7 @@ ss -tulpn
 
 `how random` picks commands at random from the same reference table. It honors
 the platform, shell, and display-environment filters, so `how random --shell
-fish` only prints recipes that run in fish. Add `-n 3` for several commands or
+fish` filters out recipes for other shells. Add `-n 3` for several commands or
 `--table` to browse descriptions and commands together.
 
 The active shell comes from `$SHELL` when it is set. On Windows, where
@@ -420,14 +473,18 @@ how init fish | source
 how init powershell | Out-String | Invoke-Expression
 ```
 
+For cmd.exe, install [Clink](https://chrisant996.github.io/clink/) and save
+`how init cmd` as `%LocalAppData%\clink\how.lua`. Reload Clink or start a new
+Clink-enabled cmd.exe session. Stock cmd.exe has no programmable input buffer,
+so the widget and completions require Clink.
+
 The widget uses the current command line as the query. Type a description,
 press <kbd>Ctrl</kbd>+<kbd>G</kbd>, and edit the returned command before
 pressing Enter.
 
 > [!NOTE]
-> cmd.exe has no programmable editing buffer, so `how init` prints an error
-> there. Run `how init powershell` from PowerShell, or use the Git Bash
-> integration.
+> Without Clink, run `how init powershell` from PowerShell, or use the Git Bash
+> integration instead.
 
 ### Picking from several results
 
@@ -453,14 +510,16 @@ zle -N _how_pick; bindkey '^G' _how_pick
 
 ### Gallery
 
-`how gallery` opens the whole reference table in a full-screen, read-only
-browser. It never executes a command: <kbd>Enter</kbd> prints the selected
-command after closing the browser, and <kbd>c</kbd> copies it with the terminal's
-OSC 52 clipboard sequence.
+`how gallery` opens the installed-command slice of the reference table in a
+full-screen, read-only browser. It never executes a command: <kbd>Enter</kbd>
+prints the selected command after closing the browser, and <kbd>c</kbd> copies
+it with the terminal's OSC 52 clipboard sequence. Use `--all` to include
+commands whose program is not installed on `PATH`.
 
 ```console
 $ how gallery
 $ how gallery --query docker --platform linux --shell fish
+$ how gallery --all
 ```
 
 The left pane groups entries by command name. A family with more than one entry
@@ -474,10 +533,12 @@ every typed word to match.
 | Key | Action |
 |---|---|
 | <kbd>↑</kbd>/<kbd>↓</kbd>, <kbd>j</kbd>/<kbd>k</kbd> | Move the selection |
-| <kbd>PgUp</kbd>/<kbd>PgDn</kbd>, <kbd>←</kbd>/<kbd>→</kbd> | Page |
+| <kbd>PgUp</kbd>/<kbd>PgDn</kbd> | Page |
+| <kbd>←</kbd>/<kbd>→</kbd> | Scroll the selected command in the left pane |
 | <kbd>g</kbd>/<kbd>G</kbd>, <kbd>Home</kbd>/<kbd>End</kbd> | First or last command |
 | <kbd>/</kbd> | Search |
 | <kbd>Tab</kbd>, <kbd>f</kbd>/<kbd>F</kbd> | Next or previous library |
+| <kbd>r</kbd> | Select a random visible command |
 | <kbd>c</kbd> | Copy the command with OSC 52 |
 | <kbd>Enter</kbd> | Print the command and close |
 | <kbd>q</kbd>, <kbd>Ctrl</kbd>+<kbd>C</kbd> | Close without printing |
@@ -500,6 +561,10 @@ how completions fish | source
 # PowerShell
 how completions powershell | Out-String | Invoke-Expression
 ```
+
+For cmd.exe, save `how completions cmd` as
+`%LocalAppData%\clink\completions\how.lua` in a UTF-8 file. The completion
+script requires Clink 1.3.23 or newer.
 
 The scripts complete **how**'s own subcommands, flags, platform names, shell
 families, and display environments.
@@ -525,9 +590,15 @@ platform = "auto"
 # index = "index/my-index.idx"
 ```
 
-A custom `index` path is treated as user-managed: `how` reuses it when its
-model and format match, and does not rebuild or prune it automatically. Delete
+A custom `index` path is treated as user-managed: `how` reuses a compatible
+file even when pinned snapshots or built-in recipes change, and does not remove
+or replace it automatically. If the file is missing or incompatible, `how`
+rebuilds it at that path; pass `how index --rebuild` to force a rebuild. Delete
 it or point `index` elsewhere to pick up new snapshot revisions.
+
+Path overrides may be absolute or relative to the data directory. A `~/...`
+prefix expands to the current user's home directory; Windows also accepts the
+native `~\...` spelling.
 
 Environment variables override the file:
 
@@ -536,7 +607,7 @@ Environment variables override the file:
 | `HOW_MODEL` | Model name |
 | `HOW_MODEL_DIR` | Custom model directory |
 | `HOW_INDEX` | Custom index file |
-| `HOW_PLATFORM` | tldr platform (cheat sheets are platform-neutral) |
+| `HOW_PLATFORM` | Platform filter for tldr pages and recipes (cheat sheets are platform-neutral) |
 | `HOW_RESULTS` | Default number of results |
 
 ### Models
@@ -610,8 +681,9 @@ Always read a command before running it, especially anything involving
 
 ### `how` is not found after install
 
-`go install` writes binaries to `$(go env GOPATH)/bin`, which is not on `PATH`
-by default. Add it for your shell:
+`go install` writes binaries to `$(go env GOBIN)` when `GOBIN` is set;
+otherwise it uses `$(go env GOPATH)/bin`. The destination is not always on
+`PATH` by default, so add the applicable directory for your shell:
 
 ```bash
 # bash — ~/.bashrc

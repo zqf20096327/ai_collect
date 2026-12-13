@@ -47,27 +47,16 @@
 
 ## 最新更新
 
-### 2026-12-12 · v0.9.2
-
-#### 新增
-
-- 公开体验空间支持可选内置免费体验模型池（兼容 ModelScope 魔搭等 OpenAI 兼容服务商，支持多源优先级切换、按北京时间自然日分级配额、可选 Turnstile 验证及管理面板实时开关），并在自备 API Key 表单中增加 ModelScope 预设与开源可查的隐私承诺说明。
-
-#### 优化
-
-- 长篇自动写作与手动写章、修章统一使用主线正文流程（保留截断续写、省用量预设、仿写专名与时间线合并抽取），并在写入正文前校验章节版本，避免生成期间覆盖并发编辑的正文。
-- 自动批次中断恢复时可复用同章已完成的初稿与首次验收结果，减少重复调用，同时在正文、规划或模型变更时自动重新评估。
+### 2026-12-13 · v0.9.4
 
 #### 修复
 
-- 生成或修文期间作者改过正文时，系统保留作者最新内容并让章节回到待审校，不再一直停留在生成中，也不会自动重跑覆盖这次修改。
-- 公开体验空间（含内置免费体验通道与自备 Key 通道）按真实上游地址正确识别并关闭混合思考模型，取消内置通道单次 4096 Token 输出截断限制，并将导演开书失败页的恢复按钮调整为体验空间可用的重试与切换模型入口。
-- 修复局部补丁修文在消息中段插入 `system` 角色导致部分严格校验对话模板的 OpenAI 兼容本地模型（如 vLLM Qwen）返回 HTTP 400 的问题。
-- 修复英文短篇（1500～2999 词）在短篇规划阶段因 Schema 下限写死 3000 导致校验失败的问题。
+- 修复「AI 对话开书」在模型生成较长的参考承接方案、故事定位、核心设定或快捷回复选项时，因收尾校验超长导致整轮失败、方案丢失且反复重试持续消耗额度的问题：方案合并与保存前会按字段上限平滑收束并正常展示结果，同时引导参考承接方案保持简练。
+- 修复「AI 对话开书」单轮失败时仅显示笼统提示且在页面上重复显示两次的问题：真实失败原因会清晰记录并直接展示在当前轮次中，方便快速定位并调整重试。
 
 [查看完整更新历史](docs/releases/release-notes.md) · [角色功能开发计划](docs/plans/character-system-upgrade-plan.md) · [查看已发布的桌面安装包](https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant/releases/latest)
 
-正式桌面版以 GitHub Release 的 **v0.9.2** 五平台安装包为准。新包发布前，可从 [GitHub Releases](https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant/releases/latest) 下载当前正式版。`v0.9.1`、`v0.9.0`、`v0.8.14`、`v0.8.13`、`v0.8.12`、`v0.8.11`、`v0.8.10`、`v0.8.9`、`v0.8.8`、`v0.8.7` 和 `v0.8.6` 均提供完整五平台安装包，`v0.8.5` 亦为完整五平台，`v0.8.4` 缺 Windows 包，`v0.8.3` 标签曾推送但打包失败、无安装包，`v0.8.2` 附注标签也不对应可下载版本。功能与致谢见[完整更新历史](docs/releases/release-notes.md)。开发版功能需要在源码环境中验证。
+正式桌面版以 GitHub Release 的 **v0.9.4** 五平台安装包为准。新包发布前，可从 [GitHub Releases](https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant/releases/latest) 下载当前正式版。`v0.9.3`、`v0.9.2`、`v0.9.1`、`v0.9.0`、`v0.8.14`、`v0.8.13`、`v0.8.12`、`v0.8.11`、`v0.8.10`、`v0.8.9`、`v0.8.8`、`v0.8.7` 和 `v0.8.6` 均提供完整五平台安装包，`v0.8.5` 亦为完整五平台，`v0.8.4` 缺 Windows 包，`v0.8.3` 标签曾推送但打包失败、无安装包，`v0.8.2` 附注标签也不对应可下载版本。功能与致谢见[完整更新历史](docs/releases/release-notes.md)。开发版功能需要在源码环境中验证。
 
 ## 赞助与支持
 
@@ -144,8 +133,16 @@ V2 单章默认上限为 **100,000 Tokens**，累计包含该章的生成、检�
 
 | 选择 | 下载文件 | 适合谁 |
 | --- | --- | --- |
-| 安装版 | `Biz-Novel-Studio-<版本>-setup-x64.exe` | 长期使用，按安装向导完成安装 |
-| 便携版 | `Biz-Novel-Studio-<版本>-portable-x64.exe` | 希望从独立目录直接启动 |
+| Windows 安装版 | `Biz-Novel-Studio-<版本>-setup-x64.exe` | 长期使用，按安装向导完成安装 |
+| Windows 便携版 | `Biz-Novel-Studio-<版本>-portable-x64.exe` | 希望从独立目录直接启动 |
+| macOS 安装包 | `Biz-Novel-Studio-<版本>-mac-arm64.dmg` / `mac-x64.dmg` | Apple Silicon（M 系列）选 `arm64`，Intel Mac 选 `x64` |
+| Linux 便携包 | `Biz-Novel-Studio-<版本>-linux-x86_64.AppImage` | Linux 桌面用户直接赋权运行 |
+
+> **macOS 首次启动提示**：当前 macOS 安装包采用完整 ad-hoc 签名，尚未接入 Apple Developer 公证。将 `Biz Novel Studio.app` 拖入「应用程序」后，如系统提示「无法验证开发者」或阻止打开，可在**系统设置 → 隐私与安全性**点击**仍要打开**，或在终端执行一次去隔离命令后再启动：
+>
+> ```bash
+> xattr -dr com.apple.quarantine "/Applications/Biz Novel Studio.app"
+> ```
 
 **[前往最新桌面版下载页 →](https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant/releases/latest)**
 

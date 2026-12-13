@@ -15,6 +15,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
 [![MCP Compatible](https://img.shields.io/badge/MCP-Streamable%20HTTP-8A2BE2?style=for-the-badge&logo=anthropic)](https://modelcontextprotocol.io)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge)](https://github.com/slashman413/cowork/pulls)
+[![Emerging in Awesome AI Agents](https://img.shields.io/badge/Emerging_in-Awesome_AI_Agents-0969da?style=for-the-badge)](https://github.com/NipunaRanasinghe/awesome-ai-agents/blob/main/EMERGING.md)
 
 [![slashman413/cowork MCP server](https://glama.ai/mcp/servers/slashman413/cowork/badges/score.svg)](https://glama.ai/mcp/servers/slashman413/cowork)
 
@@ -1260,7 +1261,7 @@ GitHub stars tell us which agent integrations (Cursor MCP, Windsurf, Roo-Code, G
 Cowork Pro is the paid add-on for solo developers: a workflow template pack —
 quickstarts for Claude Code, Codex and local LLMs, plus scenario templates for
 parallel development, bug fixing and more, with two new templates every month —
-and priority support, for US$19/month.
+and priority support, for US$19/month: https://slashmaster6.gumroad.com/l/cqruyc
 
 Already bought the previous one-time Cowork Pro package? You keep your rights;
 nothing changes for you.

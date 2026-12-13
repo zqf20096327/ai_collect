@@ -10,21 +10,17 @@
 | --- | --- |
 | 应用名 | Pocket Harness |
 | 包名 | `com.snoworwind.phoh` |
-| 版本 | `0.1.2.1`（versionCode 12） |
+| 版本 | `0.2.0.0`（versionCode 15） |
 | 最低 / 目标 API | HarmonyOS 5.1.0（API 18）/ API 24 |
-| 引擎 | `@deepseek-ai/dsh` 0.2.2-rc.5（web profile） |
-| 主要运行时 | Node 24.22.1（`--jitless`）、Bash 5.3、Git 2.56.0、CPython 3.12.14、ripgrep 14.1.1、LibreOffice（ARM64）、toybox、libarchive、curl、jq、gh、Git LFS、Vim 等（完整清单见 [docs/SOURCES.md](docs/SOURCES.md)） |
+| 引擎 | `@deepseek-ai/dsh` 0.3.0-rc.1（web profile） |
+| 主要运行时 | Node 26.15.0（`--jitless`）、Bash 5.3、Git 2.56.0、CPython 3.12.14、ripgrep 14.1.1、LibreOffice（ARM64）、toybox、libarchive、curl、jq、gh、Git LFS、Vim 等（完整清单见 [docs/SOURCES.md](docs/SOURCES.md)） |
 | 分发方式 | GitHub Release：未签名 arm64 HAP + arm64 原生库（**暂不计划上架华为应用市场**） |
 
 ## 截图
 
-| 主界面 | 通用设置 |
-| :---: | :---: |
-| <a href="docs/images/home.jpg"><img src="docs/images/home.jpg" width="320" alt="主界面：工作区、模式选择与输入框"></a> | <a href="docs/images/settings.jpg"><img src="docs/images/settings.jpg" width="320" alt="设置：通用设置"></a> |
-
-| 内置终端 | 文件浏览 |
-| :---: | :---: |
-| <a href="docs/images/terminal.jpg"><img src="docs/images/terminal.jpg" width="320" alt="右侧栏内置终端"></a> | <a href="docs/images/files.jpg"><img src="docs/images/files.jpg" width="320" alt="右侧栏文件浏览"></a> |
+| 主界面 | 通用设置 | 文件预览 |
+| :---: | :---: | :---: |
+| <a href="docs/images/home.jpg"><img src="docs/images/home.jpg" width="240" alt="主界面：工作区、模式选择与输入框"></a> | <a href="docs/images/settings.jpg"><img src="docs/images/settings.jpg" width="240" alt="设置：通用设置与鸿蒙适配开关"></a> | <a href="docs/images/files.jpg"><img src="docs/images/files.jpg" width="240" alt="右侧栏文件预览"></a> |
 
 ## 核心功能
 
@@ -49,7 +45,7 @@ docs/                 架构说明、真机验收、组件来源与安全边界�
 ### 1. 原生运行时（WSL / Linux）
 
 ```bash
-bash native/toolchain/build-node24.sh        # Node 24.22.1（--jitless）
+bash native/toolchain/build-node24.sh        # Node 26.15.0（--jitless）
 bash native/build-bash.sh                    # Bash 5.3
 bash native/iec/scripts/build_toybox.sh      # toybox
 bash native/iec/scripts/build_libarchive.sh  # libarchive
@@ -76,12 +72,13 @@ node scripts/build.mjs --clean               # 改动原生库或归档后使用
 node scripts/test.cjs                  # 宿主侧自动化测试
 node scripts/test-fetch-polyfill.cjs   # fetch 补丁测试
 node tests/fetch-redirect.cjs          # 重定向安全测试
+node scripts/runtime-manifest.mjs check # 有运行时归档时校验清单
 npm run secrets:scan                   # 敏感信息扫描
 ```
 
 ## 已知边界
 
-- 首次安装或运行时版本变化需解包运行时资源；之后冷启动约 11–15 秒。
+- 首次启动、运行时版本变化或安装校验失败时会解包。只更新原生库（如终端）或壳层插件时，覆盖安装后可复用已有运行时。Mate 80 Pro Max 实测普通冷启动（不含解包）约 6 秒，详细测量范围见[验证说明](docs/VALIDATION.md)。
 - `dsh web` 仅监听 `127.0.0.1`；进程级沙箱（bwrap / Landlock）在鸿蒙不可用，能力边界依赖 permission preset 与工具开关。
 - 设备端无 `make`/`cc`/`gcc`，带原生扩展的 pip/npm 包需在构建机预编译。
 - 后台保活采用定位连续任务（需授权模糊定位，拒绝仅影响后台存活）。

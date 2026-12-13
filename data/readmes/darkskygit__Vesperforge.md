@@ -112,8 +112,8 @@ Each format loads every variant except these:
   with `--mtp` in single-prompt runs when wired memory headroom allows
   (`--no-mtp` or `VESPERFORGE_MTP=0` disables it), switches automatically to
   `4x` YaRN scaling past `256K` through `1M`, and supports optional `Q8` KV
-  caching (`VESPERFORGE_BAILING_KV_Q8=1`). Disk prompt snapshots
-  (`--context-cache`) are not supported. In v0.0.23 through v0.0.35, Ling-3.2's
+  caching (`VESPERFORGE_BAILING_KV_Q8=1`) and streaming disk prompt snapshots
+  (`--context-cache`). In v0.0.23 through v0.0.35, Ling-3.2's
   shared block-`FP8` prefill and batched decode code can read the original
   projections after packing frees them. The same code also serves prompts beyond
   the nominal `8K` used in diagnostics. See the
@@ -121,10 +121,10 @@ Each format loads every variant except these:
 - Inkling-2-Mini uses the checkpoint's packed NVFP4 and MXFP8 expert weights
   directly. The loader validates `hf_quant_config.json` and skips the vision
   tower. The optional `mtp.safetensors` draft head uses DSpark by default at
-  `W=1` when wired memory permits and the prompt has fewer than 262,144 tokens
-  (`--no-mtp` or `VESPERFORGE_MTP=0` disables it). Inkling-2-Mini supports text input and
-  in-memory session rollback, and does not support `--context-cache` or
-  `--mtp-probe`.
+  `W=1..4` when wired memory permits and the prompt has fewer than 262,144 tokens
+  (`--no-mtp` or `VESPERFORGE_MTP=0` disables it). Inkling-2-Mini supports text input,
+  in-memory session rollback and streaming disk prompt snapshots (`--context-cache`),
+  and does not support `--mtp-probe`.
 - ERNIE-5.5-Flash-Preview loads the native `154.5 GiB` SafeTensors checkpoint
   directly (packed `MXFP4` routed experts, `BF16` HCA-C128 and sparse MLA-DSA
   attention, and its optional 3-layer DSpark speculative head by default at
@@ -235,7 +235,7 @@ fixed-length prompts. The retained `512K` and `1M` points use 4× YaRN, with
 | Ling-3.2-air | SafeTensors (`FP8`) | 1M | 1 | Vesperforge | 746.8 | 19.0 (19.0) | 1,345.5 | 1,338.8 | 132.7 |
 | Ling-3.2-air | SafeTensors (`FP8`) | 1M | 4 | Vesperforge | 652.0 | 28.1 (28.1) | 6,151.6 | 6,133.6 / 6,133.6 | 152.2 |
 | Inkling-2-Mini | SafeTensors (`NVFP4`/`MXFP8`) | 1M | 1 | Vesperforge | 980.3 | 6.7 (6.7) | 1,038.9 | 1,019.9 | 58.2 |
-| Inkling-2-Mini | SafeTensors (`NVFP4`/`MXFP8`) | 200K | 4 | Vesperforge | 2,804.1 | 51.0 (51.0) | 294.9 | 284.9 / 284.9 | 47.5 |
+| Inkling-2-Mini | SafeTensors (`NVFP4`/`MXFP8`) | 200K | 4 | Vesperforge | 3,002.7 | 59.5 (59.5) | 264.7 | 256.2 / 256.2 | 48.7 |
 | Qwen3.8-27B | SafeTensors | 200K | 1 | Vesperforge | 867.9 | 46.8 (46.8) | 233.6 | 230.9 | 33.1 |
 | Qwen3.8-27B | SafeTensors | 200K | 1 | oMLX | 862.0 | 26.6 | 237.3 | 232.5 | 34.0 |
 | Qwen3.8-27B | SafeTensors | 200K | 1 | `vllm-metal 0.34.0` | 646.5 | 27.4 | 314.6 | 310.0 | 71.7 |
@@ -355,6 +355,9 @@ native 3-layer DSpark speculative drafter at `W=1` (`0 ULP` verification). The o
 (`120.4 GiB`) with its `NextN` speculative head at `W=1`. The original v0.0.22
 `Inkling-2-Mini` runs used `thinkingmachines/Inkling-2-Mini` in native `NVFP4`/`MXFP8`
 SafeTensors (`18.3 GiB`) with its 3-layer DSpark speculative head at `W=1`.
+On M5 Ultra, the v0.0.36 `Inkling-2-Mini` `200K` runs at `W=1` and `W=4`
+cut prompts at natural conversation boundaries. The v0.0.35 `8K` runs and
+the v0.0.22 `1M` run used concatenation and truncation.
 Since v0.0.33, Inkling uses DSpark at `W=1` when eligible and skips it for prompts
 of 262,144 tokens or more.
 `Qwen3.8-27B` GGUF rows run
@@ -387,6 +390,16 @@ The archives are also attached to each
 `@executable_path/../lib`, and `include/` the runtime Metal headers compiled
 inline by custom kernels, so the unpacked directory can live anywhere.
 
+### Standalone harness
+
+The release workflow publishes a separate
+`vesperforge-harness-<version>-aarch64-apple-darwin.tar.gz` for Apple silicon
+on macOS 26.2 or newer. Verify its companion `.tar.gz.sha256` and unpack it
+to get `bin/vesperforge-harness`. The executable serves the bundled Web
+client and Recovery and also supports ACP and JavaScript worker mode.
+It runs without Apple MLX and connects to a model endpoint you provide.
+See the [harness startup and source build instructions](docs/vf-harness-architecture.md#12-distribution-and-source-builds).
+
 ### From source
 
 Requirements: macOS on Apple silicon, Rust 1.92 or newer, and Apple MLX
@@ -407,7 +420,8 @@ libraries from the `mlx-metal` wheel into `<dir>/mlx`. Without `MLX_ROOT`,
 diffusion and super-resolution Metal kernels compile inline and run on any
 standard MLX `0.32.5` installation without external `.metallib` files.
 Pushing a `v*` tag runs `.github/workflows/release.yml`, which builds, tests,
-packages and publishes the release archive.
+packages and publishes the inference archive. A parallel job builds and tests
+the standalone harness, which is attached to the same release when ready.
 
 ## Usage
 
@@ -423,7 +437,9 @@ qwen27=/path/to/models/Qwen3.8-27B
 ./target/release/vesperforge --model "$qwen27" --mtp --json --prompt 'Name the capital of Japan.'
 ```
 
-`--prompt` (or `-p`, plus piped stdin when non-interactive, or `--prompt-file -`) generates until EOS (up to the model's `max_position_embeddings`) unless `--max-tokens` / `-n` sets a cap or `--context-length` overrides the runtime KV budget. `--model` accepts `-m` and `--flag=value` syntax. `--image` may be repeated in order, `--system` sets a system message, `--thinking` enables the checkpoint's reasoning mode, `--hide-thinking` hides `<think>...</think>` blocks on stdout, `--raw` skips chat-template formatting for base-model continuation, `--quiet` (`-q`) suppresses non-fatal stderr diagnostics and `--dry-run` renders and tokenizes without loading weights. Text runs support stateless sampling via `--temperature`, `--top-p`, `--top-k`, `--seed` (`u64` or `random`, which samples from the OS CSPRNG when `temperature > 0`) and repeatable `--stop` sequences (`1..=4` strings). `--json` prints one result object with `text`, `prompt_tokens`, `cached_tokens`, `generated_tokens`, `stop_reason`, `prefill_seconds` and `generation_seconds`, plus `reasoning` when reasoning events are emitted, `seed` when sampling, and `glm_wired`, `mtp` and `dspark` when applicable. Flash route counters print to stderr on single-prompt runs, while process memory and route counters are reported in the final summary record of `--requests` batch mode. `--context-cache DIR` works with text-only `--prompt` and `--requests` runs and restores the longest cached prefix of a text prompt from `DIR` before storing the new prefix, so a repeated or extended prompt skips the prefill of its cached part with the same output bits. Pass `--context-cache-max-gib N` alongside `--context-cache DIR` to collect old segments above `N` GiB at the end of the run. If another process already holds the lock on `DIR`, the CLI prints a note on stderr and continues without disk caching. It is not supported on `Ling-3.2-air`, `Inkling-2-Mini` or `ERNIE-5.5-Flash-Preview`. Use `-V` / `--version` to print the build version and `--glm-sparse-nax` to force the GLM sparse NAX route. Replace a checkpoint file with an atomic rename while a model runs. Writing into a file that the model streams makes every later request fail until a restart.
+`--prompt` (or `-p`, plus piped stdin when non-interactive, or `--prompt-file -`) generates until EOS (up to the model's `max_position_embeddings`) unless `--max-tokens` / `-n` sets a cap or `--context-length` overrides the runtime KV budget. `--model` accepts `-m` and `--flag=value` syntax. `--image` may be repeated in order, `--system` sets a system message, `--thinking` enables the checkpoint's reasoning mode, `--hide-thinking` hides `<think>...</think>` blocks on stdout, `--raw` skips chat-template formatting for base-model continuation, `--quiet` (`-q`) suppresses non-fatal stderr diagnostics and `--dry-run` renders and tokenizes without loading weights. Text runs support stateless sampling via `--temperature`, `--top-p`, `--top-k`, `--seed` (`u64` or `random`, which samples from the OS CSPRNG when `temperature > 0`) and repeatable `--stop` sequences (`1..=4` strings). `--json` prints one result object with `text`, `prompt_tokens`, `cached_tokens`, `generated_tokens`, `stop_reason`, `prefill_seconds` and `generation_seconds`, plus `reasoning` when reasoning events are emitted, `seed` when sampling, and `glm_wired`, `mtp` and `dspark` when applicable. Flash route counters print to stderr on single-prompt runs, while process memory and route counters are reported in the final summary record of `--requests` batch mode. `--context-cache DIR` works with text-only `--prompt` and `--requests` runs and restores the longest cached prefix of a text prompt from `DIR` before storing the new prefix, so a repeated or extended prompt skips the prefill of its cached part with the same output bits. Pass `--context-cache-max-gib N` alongside `--context-cache DIR` to collect old segments above `N` GiB at the end of the run. If another process already holds the lock on `DIR`, the CLI prints a note on stderr and continues without disk caching. It is not supported on `ERNIE-5.5-Flash-Preview`. Use `-V` / `--version` to print the build version and `--glm-sparse-nax` to force the GLM sparse NAX route. Replace a checkpoint file with an atomic rename while a model runs. Writing into a file that the model streams makes every later request fail until a restart.
+
+For text prompts without an external draft, `--json` includes `output_tokens_sha256`. Compare it with the digest in the external draft receipt to verify token parity.
 
 Use `--wired-gib N` to override the text model's Metal wired budget in GiB. Set
 `VESPERFORGE_ENGRAM_STREAM=auto|always|never` to control table placement.
@@ -441,7 +457,8 @@ and either `prompt` or `prompt_ids`. Optional fields are `system`, `thinking`,
 (or pass `--stream` / `VESPERFORGE_BATCH_STREAM=1` for all requests),
 `sampling` (`temperature`, `top_p`, `top_k`, `seed`, `stop_token_ids`),
 `output` (`json_object` or `json_schema`), `tools`, `parallel_tool_calls`,
-`strict_tools` and `warmup`. `prompt_ids` cannot be combined with `system`,
+`strict_tools`, `warmup` and `return_token_ids`. Set `return_token_ids` to include the generated IDs as
+`token_ids` in the completed request row. `prompt_ids` cannot be combined with `system`,
 `thinking` or `tools`, and `strict_tools` requires `tools`. A request with
 `"warmup": true` stays out of the `timed_*` fields of the summary.
 
@@ -460,10 +477,10 @@ Results are JSONL in completion order. Failed request lines preserve `"status": 
 | --- | --- | --- |
 | `--precision` | `auto` (default), `exact`, `fast` | `exact` runs canonical exact kernels (`TF32`/`FP32` for `MOSS-Image`). `auto` enables ragged cohort prefill sharing, `AUTO_CERTIFIED` plans in `src/precision.rs`, the approved sparse QSA prefill attention kernel with bit-exact block selection, `Ling-3.2` fused Metal kernels, `ERNIE-5.5` prefill kernels, and native `BF16` block projections with an `FP32` residual trunk for `MOSS-Image`. `fast` adds plans in `FAST_CERTIFIED`, which is currently empty so text runs match `auto`. Set `VESPERFORGE_CANDIDATE_PLAN` to select a candidate plan for gating. A request's `"precision"` overrides the flag, and while an exact request is active, new `auto` requests also run exact. |
 | `--sentinel` | `off`, `shadow` (default), `active` | Batch mode only. Watches each lane for non-finite logits, repeated-token loops and a broken output `"contract"` (`"json"` or `{"json_schema": ...}`). `shadow` counts only. `active` replays a lossy lane once with the exact plan from its prompt frontier if nothing was streamed yet (subject to a 2% wall-clock token bucket with a 60 s burst, recording `fallback_suppressed` when exhausted), otherwise marks it `fallback_recommended`. Exact lanes are only counted. |
-| `--mtp` / `--no-mtp` | | In `--requests` batch mode, `Qwen4-35B-A3B` and `Qwen3.8-Flash-Next` MTP (at `--streams` 1, 2 or 4), `GLM-5.3-Flash` NextN and `Ling-3.2-air` NextN load by default. DSpark loads by default when wired memory headroom allows in both single-prompt (`W=1`) and `--requests --streams 1` runs on `DeepSeek-V4.1-Flash`, `Inkling-2-Mini` and `ERNIE-5.5-Flash-Preview`. Inkling-2-Mini uses ordinary decoding when the prompt reaches 262,144 tokens. Single-prompt runs enable MTP or NextN with `--mtp` (not allowed with `--image`). A single Flash-Next or Qwen4 MoE stream also verifies up to six tokens copied from a 6-gram history match anchored on the draft (`VESPERFORGE_COPY_DRAFT=0` turns this off). `--no-mtp` disables MTP, NextN, and `Inkling-2-Mini` or `ERNIE-5.5-Flash-Preview` DSpark, while `VESPERFORGE_MTP=0` (or `VESPERFORGE_DSV41_DSPARK=0` for DeepSeek, `VESPERFORGE_FLASH_MTP=0` for Flash-Next/Qwen4, `VESPERFORGE_GLM_MTP=0` for GLM) disables speculative heads including `DeepSeek-V4.1-Flash` DSpark. `--mtp-probe` reports the head's hit rate without using it (single-prompt only, unsupported on `DeepSeek-V4.1-Flash`, `Inkling-2-Mini` and `ERNIE-5.5-Flash-Preview`). |
+| `--mtp` / `--no-mtp` | | In `--requests` batch mode, `Qwen4-35B-A3B` and `Qwen3.8-Flash-Next` MTP (at `--streams` 1, 2 or 4), `GLM-5.3-Flash` NextN and `Ling-3.2-air` NextN (at `--streams` 1, 2 or 4) load by default. DSpark loads by default when wired memory headroom allows in single-prompt (`W=1`) and `--requests --streams 1` runs on `DeepSeek-V4.1-Flash` and `ERNIE-5.5-Flash-Preview`, and in both single-prompt (`W=1`) and `--requests` (`--streams` 1, 2 or 4) runs on `Inkling-2-Mini`. Inkling-2-Mini uses ordinary decoding when the prompt reaches 262,144 tokens. Single-prompt runs enable MTP or NextN with `--mtp` (not allowed with `--image`). A single Flash-Next or Qwen4 MoE stream also verifies up to six tokens copied from a 6-gram history match anchored on the draft (`VESPERFORGE_COPY_DRAFT=0` turns this off). `--no-mtp` disables MTP, NextN, and `Inkling-2-Mini` or `ERNIE-5.5-Flash-Preview` DSpark, while `VESPERFORGE_MTP=0` (or `VESPERFORGE_DSV41_DSPARK=0` for DeepSeek, `VESPERFORGE_FLASH_MTP=0` for Flash-Next/Qwen4, `VESPERFORGE_GLM_MTP=0` for GLM) disables speculative heads including `DeepSeek-V4.1-Flash` DSpark. `--mtp-probe` reports the head's hit rate without using it (single-prompt only, unsupported on `DeepSeek-V4.1-Flash`, `Inkling-2-Mini` and `ERNIE-5.5-Flash-Preview`). |
 | `--mtp-file` | GGUF file | Enable the matching single-layer Flash-Next or Qwen4 MoE MTP head for a GGUF `--model` without embedded MTP. Requires greedy unconstrained decoding and an MTP-compatible precision plan. Conflicts with `--no-mtp` and `--draft-model`. |
-| `--draft-model` | directory | Opt-in external Apache-2.0/MIT DFlash2 speculative draft model directory (`Qwen3.8-27B` `W=1..4`, `Qwen4-35B-A3B` / `Qwen3.8-Flash-Next` `W=1`). Supports greedy and unconstrained sampled decoding. Batch requests with an output grammar use ordinary decoding. Unsupported with `--image`, `--mtp` or `--mtp-probe`. |
-| `--draft-quant` | `q4` (default), `q8`, `bf16` | Weight layout for `--draft-model`. Requires `--draft-model`. |
+| `--draft-model` | directory | Opt-in external Apache-2.0/MIT DFlash2 speculative draft model directory (`Qwen3.8-27B` `W=1..4`, `Qwen4-35B-A3B` / `Qwen3.8-Flash-Next` `W=1`). Supports greedy and unconstrained sampled decoding. On a NAX GPU, `auto` and `fast` use NAX projections for eligible eight-row Qwen3.8-27B verification at `W=1`. Batch requests with an output grammar use ordinary decoding. Unsupported with `--image`, `--mtp` or `--mtp-probe`. |
+| `--draft-quant` | `q4` (default), `q8`, `bf16` | Weight layout for `--draft-model`. Requires `--draft-model`. Eight-row NAX projection verification requires a Q4 draft with a block size of at least eight and supported affine target projections. |
 | `--convert-target` | `auto` (default), `bf16`, `q8`, `oq4` | Layout of Hugging Face `FP8` and activation-order `GPTQ` weights. `auto` picks the widest layout whose weights fit in half of the host memory. `oq4` packs routed experts at `4-bit` and the other weights at `8-bit`. |
 | `--quant-cache` | directory | Keeps converted Hugging Face or GGUF checkpoints as MLX shards and loads them from there next time. Set `VESPERFORGE_QUANT_CACHE_DIR` to opt in without passing `--quant-cache` (an explicit `--quant-cache` takes precedence, and there is no default directory). |
 
@@ -601,6 +618,22 @@ for the wire contract and daemon configuration.
   confirm verification at each requested width. MTP probes default to 64 steps
   at widths `[1, 2, 4]`.
 
+## Measure your Mac
+
+`vesperforge probe` measures memory bandwidth, GEMM, quantized, MoE and
+attention kernels on synthetic data and writes one JSON result. Pass
+`--model PATH` to measure a local checkpoint through the single-stream CLI batch
+path with the same report schema.
+
+```sh
+vesperforge probe
+vesperforge probe --model /path/to/model
+vesperforge probe compare before.json after.json
+```
+
+See [`docs/probe.md`](docs/probe.md) for the cases, the timing protocol and the
+result fields.
+
 ## Repository layout
 
 | Path | Contents |
@@ -610,7 +643,7 @@ for the wire contract and daemon configuration.
 | `crates/vf-serve/` | `vesperforge-serve` HTTP/SSE + WebSocket `Responses API` and image-job daemon |
 | `native/` | C++20 model graphs and Metal kernels behind a small C ABI |
 | `native/vendor/` | Adapted third-party Metal kernels (Apache-2.0) |
-| `docs/` | Subsystem architecture, benchmark methodology and protocol specifications (`architecture.md`, `benchmarks.md`, `text-api.md`, `context-store.md`, `images.md`, `runtime.md`, `operations.md`) |
+| `docs/` | Subsystem architecture, benchmark methodology and protocol specifications (`architecture.md`, `benchmarks.md`, `probe.md`, `text-api.md`, `context-store.md`, `images.md`, `runtime.md`, `operations.md`) |
 | `tests/` | Native operator parity suites, Rust integration tests and Python harness tests |
 | `tools/` | Validation, quality and benchmark harnesses; `release.sh` release packaging |
 | `Formula/` | Homebrew formula for the prebuilt release |

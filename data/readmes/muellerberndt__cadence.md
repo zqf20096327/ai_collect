@@ -18,10 +18,10 @@ way: its connections change locally while the brain keeps running.
 ## Install
 
 ```sh
-python -m pip install cadence-net==0.108.0
+python -m pip install cadence-net==0.108.1
 ```
 
-Python 3.11 or later and NumPy. `"cadence-net[fast]==0.108.0"` adds Numba and SciPy for speed
+Python 3.11 or later and NumPy. `"cadence-net[fast]==0.108.1"` adds Numba and SciPy for speed
 (recommended); `[apple]` adds MLX for Apple silicon GPUs and `[accel]` PyTorch for NVIDIA GPUs.
 
 ## A first brain
@@ -56,12 +56,12 @@ is no backward pass and no switch between training and use.
 More guides: [a continuing life](https://github.com/muellerberndt/cadence/blob/main/docs/life.md), [train a brain](https://github.com/muellerberndt/cadence/blob/main/docs/teach.md), [learning from reward](https://github.com/muellerberndt/cadence/blob/main/docs/reward.md),
 [memory](https://github.com/muellerberndt/cadence/blob/main/docs/memory.md), [tune and read a living brain](https://github.com/muellerberndt/cadence/blob/main/docs/tune.md),
 [backends](https://github.com/muellerberndt/cadence/blob/main/docs/backends.md); the [documentation index](https://github.com/muellerberndt/cadence/blob/main/docs/README.md) lists them all. The
-[released documentation](https://github.com/muellerberndt/cadence/blob/v0.108.0/docs/README.md)
+[released documentation](https://github.com/muellerberndt/cadence/blob/v0.108.1/docs/README.md)
 describes the installed package. Integrated learned world prediction, repair localized to what
 failed and cheap stable operation are work in progress; Cadence is alpha research software.
 
 <p align="center">
-  <a href="https://cadence.floatingpragma.ai/"><img src="https://raw.githubusercontent.com/muellerberndt/cadence/main/docs/assets/cadence-live-demos.jpg" alt="Cadence live demos: one brain design that sees, moves, plays and keeps learning. Robot arm, robot arena, Atari, Castlevania, Patch World and Tron, all running live in the browser. 363 of 400 games won against the perfect Connect Four solver." width="100%"></a>
+  <a href="https://cadence.floatingpragma.ai/"><img src="https://raw.githubusercontent.com/muellerberndt/cadence/main/docs/assets/cadence-live-demos.jpg" alt="Cadence live demos: one brain design that sees, moves, plays and keeps learning. A Cadence brain plays the first level of Freedoom from what its eye sees, beside Cadance Radio, Behind the Van, Out of Sight, Robot Arm, Connectome, Castlevania, Tron and Connect Four." width="100%"></a>
 </p>
 <h3 align="center">▶ <a href="https://cadence.floatingpragma.ai/">Try the brains live: cadence.floatingpragma.ai</a></h3>
 

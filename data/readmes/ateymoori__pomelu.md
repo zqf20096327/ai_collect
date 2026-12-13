@@ -75,10 +75,12 @@ https://github.com/user-attachments/assets/26f26178-d87c-4ea2-8e9b-badebdbd9699
 - **One chat per bot**, like a messenger. Every Hermes profile is a bot in
   the side menu; a new conversation starts in the same chat.
 - **Live answers** in Markdown with code, tables, tool activity and the
-  agent's plan while a task runs. Stop a turn at any time.
+  agent's plan while a task runs. Stop a turn at any time. Links show as
+  cards with the page's title and picture; a tap on code copies it.
 - **Answer the agent**: questions, approvals and secret input show up as
   cards in the chat and as notifications.
 - **Voice, photos, video and files both ways**, plus a place from a map.
+  Paste a picture straight into the message field.
   Replies can be read aloud in the bot's own voice.
 - **Share from any app** into a bot. Your bots sit in the share sheet and
   in the app icon's menu.
@@ -89,6 +91,10 @@ https://github.com/user-attachments/assets/26f26178-d87c-4ea2-8e9b-badebdbd9699
   touch, keyboard, paste and drag and drop, then hand it back. Needs a Linux
   gateway host with [Bot Screen](https://hermes-agent.nousresearch.com/docs/user-guide/features/bot-screen)
   set up.
+- **Voice call** (Android): talk live with your Hermes, tools included, when
+  the gateway has the [Hermes Talk](https://github.com/TheSmokeDev/hermes-talk)
+  plugin ready (native voice mode). The phone's audio goes straight to the
+  voice provider the plugin uses (OpenAI Realtime), over WebRTC.
 - **Notifications** for replies and questions. On Android the app can stay
   connected in the background.
 - **Private by design**: no analytics, no ads, no tracking. The sign-in is

@@ -52,6 +52,7 @@ python -m fantasybot scout <player>      # multi-season scouting report (points,
 python -m fantasybot scout --team        # full squad scouting audit
 python -m fantasybot sell <playerId> <price>     # list a player for sale
 python -m fantasybot bid <marketId> <amount>     # bid on a market player
+python -m fantasybot offer <marketId> <amount>   # offer for another manager's player
 python -m fantasybot cancel-bid <marketId> <bidId>
 python -m fantasybot clause <playerId> <amount>  # pay a buyout clause
 python -m fantasybot bid-plan <marketId> <max>   # schedule a last-minute bid
@@ -86,11 +87,12 @@ programmatic consumption (that's how the autonomous agent reads them).
 
 ## Autonomous agent (Hermes)
 
-To have it run on its own on a VPS —reviewing, deciding, acting and scheduling its
-own reminders— fantasybot is deployed on top of
+To have it run on its own on a VPS or Raspberry Pi —reviewing, deciding, acting
+and scheduling its own reminders— fantasybot is deployed on top of
 [Hermes Agent](https://hermes-agent.nousresearch.com): an agent runtime that
-provides the **brain** (an LLM — Claude — plus persistent memory, native cron and
-code execution), while `fantasybot` is its **toolbox**, called via the CLI.
+provides the **brain** (an LLM — Claude with an Anthropic key, otherwise OpenAI
+Codex, or any other Hermes provider — plus persistent memory, native cron and code execution),
+while `fantasybot` is its **toolbox**, called via the CLI.
 
 What Hermes adds on top of the deterministic agent:
 
@@ -114,6 +116,7 @@ preferences), `MEMORY.md` (its working memory) and `skills/fantasy-manager/SKILL
 ```bash
 python -m fantasybot agent [--days N]  # review + PLAN of actions (touches nothing)
 python -m fantasybot agent --execute   # ACTS: sets the lineup and bids for real
+python -m fantasybot agent --execute --offers  # also offers for other managers' players
 python -m fantasybot tasks             # the week's pending tasks
 python -m fantasybot tasks --done 3    # mark task #3 as done
 python -m fantasybot due               # fire due reminders (for the cron)
@@ -122,8 +125,15 @@ python -m fantasybot due               # fire due reminders (for the cron)
 ### Autonomy
 
 With `--execute`, the agent does ON ITS OWN (without asking): sets the best
-**lineup** and places/cancels **bids** on the market for profitable flips (it may
-use the whole balance). **Buyout clauses are NOT automatic** (irreversible spend):
+**lineup** and places/cancels **bids** on the system market for profitable flips
+(it may use the whole balance, minus what pending bids/offers already commit).
+With `--offers` it also sends **direct offers** to other managers for available
+starters (**50%**+ starter probability) that fill real squad gaps; they are off by
+default because they reach other people in your league. Optional limits for both:
+`--reserve` (cash left untouched, default 0) and `--max-operation` (cap per bid or
+offer, default none), or the `FANTASYBOT_MIN_RESERVE`, `FANTASYBOT_MAX_OPERATION`
+and `FANTASYBOT_MIN_START_PROB` environment variables.
+**Buyout clauses are NOT automatic** (irreversible spend):
 they're left as a notice and a task for you to confirm. Without `--execute`, it
 just shows the plan.
 

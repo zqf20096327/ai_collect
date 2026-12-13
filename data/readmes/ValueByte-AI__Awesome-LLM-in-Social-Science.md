@@ -217,7 +217,9 @@ Welcome to contribute and discuss!
 - **Diverging Preferences: When do Annotators Disagree and do Models Know?**, 2024.10, [[paper]](https://arxiv.org/abs/2410.14632).
 
 ###  3.6. <a name='Ability'></a>🧠 Ability 
+- **CogBattery: Human-Referenced Evaluation of Cognitive Task Behavior and Structure in Language Models**, arXiv, 2026.07, [[paper]](https://arxiv.org/abs/2607.24999), [[code]](https://github.com/dengzhe-hou/CogBattery).
 - **Large language models surpass human experts in predicting neuroscience results**, Nature Human Behaviour, 2025.02, [[paper]](https://www.nature.com/articles/s41562-024-02046-9).
+- **The Asymmetric Burden of Proof: LLMs Show a Null-Result Asymmetry in a Matched-Vignette Benchmark**, Zenodo working paper, 2026.03, [[paper]](https://doi.org/10.5281/zenodo.18867694).
 - **Quantifying large language model usage in scientific papers**, Nature Human Behaviour, 2025, [[paper]](https://www.nature.com/articles/s41562-025-02273-8).
 - **Large language models without grounding recover non-sensorimotor but not sensorimotor features of human concepts**, Nature Human Behaviour, 2025, [[paper]](https://www.nature.com/articles/s41562-025-02203-8).
 - **Visual cognition in multimodal large language models**, Nature Machine Intelligence, 2025.01, [[paper]](https://www.nature.com/articles/s42256-024-00963-y).
@@ -237,6 +239,7 @@ Welcome to contribute and discuss!
 - **Machine Psychology: Investigating Emergent Capabilities and Behavior in Large Language Models Using Psychological Methods**, 2023, [[paper]](https://arxiv.org/abs/2303.13988).
 - **Using cognitive psychology to understand GPT-3**, 2023.02, PNAS, [[paper]](https://www.pnas.org/doi/full/10.1073/pnas.2218523120?doi=10.1073%2Fpnas.2218523120).
 - **Large language models as a substitute for human experts in annotating political text**, 2024.02, [[paper]](https://journals.sagepub.com/doi/10.1177/20531680241236239).
+- **Cross-Task Dissociation in Frontier Vision-Language Model Theory of Mind**, EMNLP 2026 Findings, 2026.07, [[paper]](https://arxiv.org/abs/2608.00261).
 
 ### 3.7. <a name='Risk'></a>❤️ Risk and Safety
 - **Social-Bias Vulnerabilities in Multi-Agent Safety Deliberation**, arXiv, 2026.11, [[paper]](https://arxiv.org/abs/2611.04289).

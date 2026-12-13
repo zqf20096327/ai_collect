@@ -879,6 +879,16 @@ How builders are monetizing vibe-coded apps in 2026.
 
 > **Getting started:** [Build your first app](https://www.taskade.com/create) → Clone an [App Kit from Taskade App Factory](https://www.taskade.com/apps) → Customize → Deploy on your own domain (Pro and up) → Accept payments through Stripe (paid plans).
 
+### Bring Your Own Key (BYOK)
+
+Some tools let you connect an API key from an AI provider. You pick the model, and the provider bills the model use.
+
+| Tool | Where your key works | Plan |
+|------|----------------------|------|
+| [Taskade Genesis](https://www.taskade.com/learn/account/byok) | Your key runs custom AI agents, Taskade EVE app builds and automation AI steps, with a Taskade step fee for EVE and automation steps (without a key, TSK-Auto picks a model for each request). | OpenAI, Anthropic and Google on Pro and up. OpenRouter, Fireworks, Groq, Mistral, DeepSeek and more on Business and up. |
+| [Smallwright](https://github.com/Mouhand-Kaddo/smallwright) | Your key runs the model that writes and builds native Android apps on the phone. | Free |
+| [DevIntern](https://github.com/getdevintern/devintern) | Your keys run ticket-to-PR jobs on your own machines. | Free tier |
+
 ---
 
 ## Security & Pre-Deploy Checks
@@ -1052,10 +1062,4 @@ High-signal Hacker News threads where practitioners share real-world vibe coding
 | [What is Vibe Coding?](https://www.taskade.com/blog/what-is-vibe-coding) | Taskade | Workflow, best practices, and examples. |
 | [Vibe Coding Tools 2026](https://www.taskade.com/blog/best-vibe-coding-tools) | Taskade | Seven platforms compared, with live cloneable Taskade Genesis apps. |
 | [Free AI App Builders](https://www.taskade.com/blog/free-ai-app-builders) | Taskade | Compares what the free plan of each AI app builder lets you publish. |
-| [The Origin of Living Software](https://www.taskade.com/blog/origin-of-living-software) | Taskade | How living software replaces static apps. |
-| [Build Without Permission](https://www.taskade.com/blog/build-without-permission) | Taskade | The philosophy behind vibe coding. |
-| [How Workspace DNA Works](https://www.taskade.com/blog/how-workspace-dna-works) | Taskade | Architecture of workspace-powered apps. |
-| [What Are AI Agents?](https://www.taskade.com/blog/what-are-ai-agents) | Taskade | Understanding autonomous AI. |
-| [Agentic AI Systems](https://www.taskade.com/blog/agentic-ai-systems) | Taskade | How agentic workflows and multi-agent orchestration operate. |
-| [Multi-Agent Systems](https://www.taskade.com/blog/multi-agent-systems) | Taskade | How multiple AI agents coordinate to solve complex problems. |
-| [Open Source AI Agents](https://www.taskade.com/blog/open-source
+| [

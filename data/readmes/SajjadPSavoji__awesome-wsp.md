@@ -5,7 +5,7 @@
 **Language models that read, edit and write the weights of other neural networks directly, without gradient descent.**
 
 [![Last commit](https://img.shields.io/github/last-commit/SajjadPSavoji/awesome-weight-space-programming?color=green)](https://github.com/SajjadPSavoji/awesome-weight-space-programming/commits/main)
-![Entries](https://img.shields.io/badge/entries-789-blue)
+![Entries](https://img.shields.io/badge/entries-792-blue)
 ![Updated](https://img.shields.io/badge/updated-daily-orange)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](https://github.com/SajjadPSavoji/awesome-weight-space-programming/blob/main/CONTRIBUTING.md)
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](LICENSE)
@@ -18,6 +18,9 @@
 
 ## 🔥 Recently Added
 
+- **2026-12-12** · [BioWSP: LLM Agents are Strong Weight-space Programmers for Diverse Biomedical ML Tasks](https://github.com/tomtommyyuan/bioWSP) (Scientific Models)
+- **2026-12-12** · [awesome-weight-space-programming](https://github.com/mrtrunghieu1/awesome-weight-space-programming) (Other Curated Lists)
+- **2026-12-12** · [Qwen3.5-0.8B joy and anger control by direct weight editing](https://github.com/shogo0x2e/weight-space-programming) (Repairing behavior)
 - **2026-12-11** · [Claude Fable 5.1 vs 5.2 on the weight-space programming challenge](https://github.com/onls294/fable-5-1-vs-5-2-weight-space) (Analyses and Critiques)
 - **2026-12-11** · [Weight Space Misfolding](https://arxiv.org/abs/2612.17230) (Analyses and Critiques)
 - **2026-12-11** · [Learn, Then Edit: LLM-Agent Weight-Space Programming for Continual VLA Learning](https://arxiv.org/abs/2612.16706) (Vision-language-action models)
@@ -27,9 +30,6 @@
 - **2026-12-10** · [Weight-space experiments on a MacBook](https://github.com/swmeyer1979/weight-space-programming) (Repairing behavior)
 - **2026-12-10** · [Programming weights by reading them](https://github.com/nipunbatra/wsp-tiny) (Other Domains)
 - **2026-12-10** · [wspml — AutoML by weight-space programming](https://github.com/lusob/wsp-automl) (Tools, Harnesses and Agent Skills)
-- **2026-12-10** · [weight-space-cannot-stop](https://doi.org/10.5281/zenodo.25061478) (Analyses and Critiques)
-- **2026-12-10** · [From Diagnosis to Repair: An Empirical Study of Weight-Space Programming](https://arxiv.org/abs/2612.14947) (Other Domains)
-- **2026-12-10** · [Coding Agents Can Hide and Restore Facts in Model Weights](https://arxiv.org/abs/2612.15395) (Analyses and Critiques)
 
 ## 🧭 Milestones
 
@@ -42,8 +42,8 @@
 ## Contents
 
 - [🌟 The Original Report](#-the-original-report) (1)
-- [💬 Language Models](#-language-models) (72)
-  - [Repairing behavior](#repairing-behavior) (54)
+- [💬 Language Models](#-language-models) (73)
+  - [Repairing behavior](#repairing-behavior) (55)
   - [Reading and predicting from weights](#reading-and-predicting-from-weights) (2)
   - [Writing networks from scratch](#writing-networks-from-scratch) (12)
   - [Implanting behavior (backdoors)](#implanting-behavior-backdoors) (4)
@@ -58,9 +58,9 @@
 - [🧪 Quantum Circuits](#-quantum-circuits) (3)
 - [🧪 Diffusion and Generative Media Models](#-diffusion-and-generative-media-models) (2)
 - [🧪 Audio and Speech Models](#-audio-and-speech-models) (2)
-- [🧪 Other Curated Lists](#-other-curated-lists) (4)
+- [🧪 Other Curated Lists](#-other-curated-lists) (5)
 - [🧪 Medical Imaging](#-medical-imaging) (2)
-- [🧪 Scientific Models](#-scientific-models) (4)
+- [🧪 Scientific Models](#-scientific-models) (5)
 - [📊 Benchmarks and Evaluations](#-benchmarks-and-evaluations) (25)
 - [🛠️ Tools, Harnesses and Agent Skills](#-tools-harnesses-and-agent-skills) (25)
 - [🔍 Analyses and Critiques](#-analyses-and-critiques) (65)
@@ -121,7 +121,7 @@
 <a id="repairing-behavior"></a>
 
 <details>
-<summary><b>Repairing behavior (54)</b></summary>
+<summary><b>Repairing behavior (55)</b></summary>
 
 - **[Weight-space experiments on a MacBook](https://github.com/swmeyer1979/weight-space-programming)**  
   swmeyer1979 · *GitHub* · 2026-12-10 · `💻 code / results`  
@@ -147,6 +147,11 @@
   groxaxo · *GitHub* · 2026-12-02 · `💻 code / results`  
   [[Code](https://github.com/groxaxo/qwen35-weight-space-knowledge-transfer)] ![GitHub stars](https://img.shields.io/github/stars/groxaxo/qwen35-weight-space-knowledge-transfer?style=social)  
   Adapts Weight-Space Programming to write 18 selected facts into Qwen3.5-0.8B with sparse MLP weight patches built from student-space contextual residuals. The edited model answered 47/54 held-out phrasings, against 2/54 before editing, with +3.77% relative perplexity. Three individual regressions appeared on unrelated questions. Teacher-to-student hidden-state swaps failed the activation gates.
+
+- **[Qwen3.5-0.8B joy and anger control by direct weight editing](https://github.com/shogo0x2e/weight-space-programming)**  
+  shogo0x2e · *GitHub* · 2026-11-30 · `💻 code / results`  
+  [[Code](https://github.com/shogo0x2e/weight-space-programming)] ![GitHub stars](https://img.shields.io/github/stars/shogo0x2e/weight-space-programming?style=social)  
+  Edits Qwen3.5-0.8B output weights and MLP columns, with no gradients, to set joy and anger levels in Japanese replies. On 12 unseen questions at 5 levels, a single-axis anger edit kept content and changed tone at three levels for 5 of 12. The author says the success criterion was not met.
 
 - **[malodetz/wsp-vocab: Vocabulary editing by weight-space programming (no fine-tuning)](https://github.com/malodetz/wsp-vocab)**  
   malodetz · *GitHub* · 2026-11-29 · `💻 code / results`  
@@ -877,8 +882,4 @@
 
 - **[sachgaur/WSP](https://github.com/sachgaur/WSP)**  
   sachgaur · *GitHub* · 2026-11-06 · `💻 code / results`  
-  [[Code](https://github.com/sachgaur/WSP)] ![GitHub stars](https://img.shields.io/github/stars/sachgaur/WSP?style=social)  
-  LeNet/MNIST pilot testing whether an agent can diagnose a failure from bounded numerical queries and repair it by editing the final classifier without training. Paired comparison of Astra and DeepSeek editors on fault and shortcut cases over seeds 42, 43 and 44, with a protocol fixed before evaluation.
-
-- **[Can a Language Model Write the Weights? An Empirical Study of LLM-Written Scoring Networks for Column Generation and MILP Branching, with a Bus-Driver Scheduling Application](https://arxiv.org/abs/2611.09559)**  
-  BIS — Butkeraites Intelligent Solutions · *Preprint* · 2026-11-06 · `📝
+  [

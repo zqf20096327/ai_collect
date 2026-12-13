@@ -113,10 +113,18 @@ Talk directly with **Gemini** or **OpenAI** by voice. Live has its own provider,
 
 1. In provider settings, enter a **Gemini** or **OpenAI** API key and click **Save**. Verification, fetching models, and enabling text-chat models are optional for Live.
 2. Click the **microphone in the chat header**, then choose the Live **Provider**, **Model**, and **Voice**.
-3. Choose chat context, Vault reading, Vault writing, and a RAG index independently using the options below.
+3. Choose whether to turn on **Use current chat settings**. Leave it off to configure Live separately, or turn it on to use your chat model, skills, and tools.
 4. Click **Start conversation**. Setup closes and the existing chat sidebar shows the transcript as you speak. Use the controls below the messages to **Mute** / **Unmute**, **Stop**, or **End conversation**.
 
-![OpenAI call settings with vault writing enabled and auto-approval scoped to the work/ folder](docs/images/llm_live.png)
+<img src="docs/images/llm_live.png" width="600" alt="OpenAI Live with Chat context enabled, Use current chat settings unchecked, and Vault access, Web search, and RAG off">
+
+**Share recent messages only.** In the OpenAI example above, **Chat context** lets Live follow the conversation. Vault reading and writing, Web search, and RAG are all off. Chat skills and MCP servers stay unavailable in this mode.
+
+**Run a skill by voice.** Select the skill in chat, then turn on **Use current chat settings** in **Call settings**. Review the chat model, Vault permissions, auto-approval target, skills, MCP servers, and search settings before starting. For example, with a weekly review skill enabled, say “Run my weekly review workflow.” Live handles the conversation and passes the task to chat, which uses its usual tools and approvals. The models share recent history, and chat sends the text result to the voice provider. Both models may incur charges.
+
+**Show workflow progress** is off by default for each Live call. Turn it on to see the progress window when a skill runs a workflow. Required prompts and approvals still appear, and workflow history is saved either way.
+
+With **Use current chat settings** off, you can choose each Live option independently.
 
 | Option | What it enables |
 |--------|-----------------|
@@ -132,7 +140,7 @@ You can edit notes, hide the sidebar, or switch to Search/Workflow while the cal
 
 RAG embedding credentials are independent of the Live provider. For example, OpenAI Live can search an index created with Gemini Embedding 2 using the index's embedding key or a registered Gemini key, even if that Gemini provider is disabled for text chat. RAG evaluation uses the selected decision model: Jev with its own key or the configured OpenRouter key, or Gemini Decisions API (fixed to `gemini-decision-1`) with a registered provider key, independently of chat model selections. The call controls show whether RAG was called, its result count, and actual tool errors.
 
-Live connects to the official Gemini/OpenAI APIs using the saved key for the provider selected in the dialog. API charges apply, and the response voice is AI generated. Session setup uses the configured HTTP proxy; realtime audio connects directly to the provider and may be unavailable on networks that require a proxy. Deletion, skills, scripts, and MCP are unavailable in Live. Audio recordings are not saved. Stopping, disconnecting, or closing the view releases microphone and playback resources.
+Live connects to the official Gemini/OpenAI APIs using the saved key for the provider selected in the dialog. API charges apply, and the response voice is AI generated. Session setup uses the configured HTTP proxy; realtime audio connects directly to the provider and may be unavailable on networks that require a proxy. Deletion, skills, scripts, and MCP are unavailable in standalone Live. Audio recordings are not saved. Stopping, disconnecting, or closing the view releases microphone and playback resources.
 
 ## Web Search
 

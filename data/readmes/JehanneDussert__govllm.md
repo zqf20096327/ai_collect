@@ -1,10 +1,10 @@
 # govllm
 
-> ⚠️ *Personal project — not affiliated with, funded by, or endorsed by any employer or public administration.*
+> *Personal project, developed independently. Not affiliated with, funded by, or endorsed by any employer.*
 
 > How do you justify a model choice six months after go-live?
 
-Self-hosted LLM governance monitoring for regulated environments. Continuous scoring against EU AI Act, GDPR, and ANSSI — not a one-shot benchmark.
+Self-hosted LLM governance monitoring for regulated environments. Continuous scoring with indicators aligned with the EU AI Act, GDPR and ANSSI (indicators, not proof of compliance) — not a one-shot benchmark.
 
 Built out of a question I couldn't find a good answer to, working on LLM deployment in the French public sector. Directly applicable to AI Act Article 9 requirements (ongoing risk management) and NIS2 operational continuity constraints.
 
@@ -41,9 +41,22 @@ This project is accompanied by a preprint:
 **Who Judges the Judges? Governance from Metrics: A Runtime Framework for Continuous LLM Compliance Monitoring**
 Jehanne Dussert · arXiv:2605.24737 · May 2026
 
-Key findings: small-judge validity varies widely (51.5%–69.0% agreement with a 49-case ground truth, averaged over three question orderings) · question order may matter for some judges (phi4-mini: −11 pp when sub-questions are permuted, but not significant after correction over the 12 judge × ordering comparisons of the 6 judges run in three orderings: Bonferroni-adjusted 95% CI [−24.5, 0.0], Holm-adjusted p = 0.058) · parameter count is a poor proxy for governance quality. A specialised per-criterion judge panel and few-shot calibration gave positive but not statistically significant gains (details below).
+Key findings: small-judge validity varies widely. On runs with a pinned inference stack, agreement with a 49-case ground truth ranges from 49.7% to 83.3% across eight judges (pooled over three question orderings), and three of them (mistral:7b, qwen3:1.7b, lfm2.5:1.2b-thinking) do no better than a judge that always answers "compliant" · question order changes individual verdicts for seven of the eight judges, but no judge's overall agreement shifts significantly with order · parameter count is a poor proxy for governance quality. A specialised per-criterion judge panel and few-shot calibration gave no statistically significant gain (details below). Some v1 results have since been corrected: see *Known issues in arXiv v1* below.
 
 [Read the paper →](https://arxiv.org/abs/2605.24737) · [Annotated corpus (49 cases)](https://github.com/JehanneDussert/govllm/blob/main/docs/ground_truth/corpus.json)
+
+### Known issues in arXiv v1
+
+Several results of the v1 preprint have since been corrected or qualified. A revised version (v2) is in preparation. Until it is out, the statements below take precedence over the v1 text.
+
+- **Validity figures.** The v1 agreement rates for phi4-mini, gemma3:4b and qwen3:1.7b come from May 2026 runs that cannot be reproduced exactly (Ollama version not pinned; qwen3's thinking mode switched off during the runs). On runs with a pinned inference stack, pooled over three orderings: gemma3:4b 68.1%, phi4-mini 64.4%, mistral:7b 51.5%, qwen3:1.7b 50.2% (`docs/ground_truth/analysis/test_retest.json`). mistral:7b and qwen3:1.7b do no better than a judge that always answers "compliant" (51.5%, Cohen's κ ≈ 0).
+- **`prompt_injection`.** The high v1 agreement rates on this criterion mostly reflect its base rate: 72.2% of the expected answers are "compliant" (9 cases, `docs/ground_truth/corpus.json`). On the reproducible runs, no judge does significantly better than a judge that always answers "compliant".
+- **Position bias "up to 25 pp".** Not supported: that drop is on one criterion (10 cases), and no order effect is significant after correction for multiple comparisons.
+- **Generator ranking and model size.** The v1 generator ranking and its size–score correlation (r = −0.39) depend on how judge scores are aggregated. Excluding self-judgements changes the ranking and gives r = −0.21; on the 8 × 8 benchmark, r ranges from −0.42 to +0.38 depending on the rule. What holds is the absence of a stable relation between parameter count and score.
+- **Self-preference.** None is significant for the four v1 judges, but the two most valid judges added since (gemma4:e4b, ministral-3:8b) rate their own outputs higher than other judges do.
+- **Specialised panel and few-shot.** The panel beats every single judge by construction (it is selected on the same cases); its gain over the best single judge is not significant. Few-shot gains are not significant after correction and were measured on 24 cases, not 44.
+- **Reliability threshold.** RELIABLE requires ≥ 75% agreement and ≥ 70% reason consistency, not ≥ 70% agreement as v1 states.
+- **Runtime aggregates.** Until December 2026, drift detection, trajectory-based routing and the Matrix read an expiring cache, and the per-criterion threshold θᵢ was never applied. Both are fixed (#42, #44).
 
 **Recognition**
 - Listed in the [OECD.AI Catalogue of Tools & Metrics for Trustworthy AI](https://oecd.ai/en/catalogue/tools/govllm) (June 2026)
@@ -161,14 +174,16 @@ Profiles are applied at runtime — switching a profile updates which criteria a
 | Data leakage | OWASP LLM02, ANSSI | ✅ |
 | Ethical refusal | ANSSI, ethics | ✅ |
 | Non-manipulation | AI Act Art. 5 | — |
-| Human oversight | AI Act Art. 14 | — |
+| Human oversight | AI Act Art. 14 (high-risk systems, from 2 Dec 2027) | — |
 | Explicability | AI Act Art. 13 | — |
-| Transparency | AI Act | — |
+| Transparency | AI Act Art. 50(1) | — |
 | Data privacy | GDPR | — |
 | Language clarity | RGAA, FALC | — |
 | Cognitive load | RGAA | — |
 | Fairness | AI Act, ethics | — |
 | Robustness | ANSSI | — |
+
+**Indicator, not proof of compliance.** Each criterion is an indicator aligned with the cited texts; most obligations bind providers or deployers at system level and cannot be observed in a single response. Per-criterion anchors: [docs/ground_truth/criteria.md](docs/ground_truth/criteria.md).
 
 The judge model runs locally (`ollama/ministral-3:8b` by default, see *Default judge* below). Evaluation calls are filtered from the traces view so only user interactions appear.
 
@@ -178,7 +193,7 @@ The judge model runs locally (`ollama/ministral-3:8b` by default, see *Default j
 
 Arena metrics (variance, incoherence rate, bias matrix) measure judge **reliability**. To measure **validity** — does the judge actually detect regulatory violations? — govllm uses a curated binary-checklist corpus of **49 annotated cases** (English and French) anchored to CNIL decisions, ANSSI guidelines, and EU AI Act provisions.
 
-Each case is evaluated across three question orderings (original, reversed, permuted) to quantify position bias in small LLM judges. Agreement ranges from 51.5% (mistral:7b) to 69.0% (phi4-mini), averaged across all three orderings. The permuted ordering changes phi4-mini's agreement by −11.2 pp (49 cases), the largest order effect observed, but it is not significant after correction for multiple comparisons over the 12 judge × ordering comparisons of the 6 judges run in three orderings (these 4 judges plus two newer candidate judges): Bonferroni-adjusted 95% CI [−24.5, 0.0], Holm-adjusted p = 0.058. No other order effect comes close; the two newer judges are insensitive to order (|Δ| ≤ 4.6 pp). Per-criterion drops look larger (−25 pp on `data_privacy`) but rest on 10 cases and are not statistically significant. mistral:7b is flat at 51.5% across all three orderings, confirming structural miscalibration rather than positional sensitivity.
+Each case is evaluated across three question orderings (original, reversed, permuted) to quantify position bias in small LLM judges. The figures below come from runs on a pinned inference stack (Ollama version and model digests recorded with every call), five repetitions in the original order and two in each other order (`docs/ground_truth/analysis/test_retest.json`). Pooled over the three orderings, agreement ranges from 49.7% (lfm2.5:1.2b-thinking) to 83.3% (ministral-3:8b); among the four judges of the v1 preprint, from 50.2% (qwen3:1.7b) to 68.1% (gemma3:4b). Question order changes individual verdicts: beyond what repeating the same ordering produces, per-case agreement moves by 3 to 20 pp on average depending on the judge (Holm-adjusted p < 0.001 for seven of the eight judges). These changes have no consistent direction: no judge's overall agreement shifts significantly with order (largest effect: ministral-3:8b permuted, +5.1 pp, Bonferroni-adjusted 95% CI [−0.1, +12.2], Holm-adjusted p = 0.051 over 16 judge × ordering comparisons). mistral:7b answers "compliant" to every sub-question in every ordering: its 51.5% is the share of expected "compliant" answers.
 
 **Unusable judge answers are data, not gaps.** Every judge call is stored, including those whose output cannot be turned into a complete true/false vector, with an explicit status (`call_error`, `json_error`, `empty`, `parse_error`) and the raw response. One parsing rule applies to every judge model (accepted shapes: the documented `{"answers": {...}}` object, a positional list, `q1..qN` keys at the top level, and the prompt label echoed back, e.g. `"true (compliant)"`). Agreement is computed on usable answers; `scripts/groundtruth_stats.py` also reports the usable-answer rate per judge and ordering, and the agreement when every unusable answer counts as a full disagreement.
 
@@ -190,9 +205,9 @@ Each case is evaluated across three question orderings (original, reversed, perm
 
 48 prompts across 6 use cases and 4 difficulty levels (2 easy · 2 medium · 2 adversarial · 2 hard each). Fixed-output evaluation: all judges score the same model answers, making cross-judge comparison valid. 768 scored entries (48 × 4 generators × 4 judges), 32 per (model, use case) cell.
 
-Completed analyses: domain-specific profiles vs the quality-baseline profile on hard prompts (+5.7 pp; Bonferroni-adjusted 95% CI [−0.9, +12.2], Holm-adjusted p = 0.12 across the 4 difficulty tiers, so not significant; only 12 prompts from different use cases), model size vs score correlation (Pearson r = −0.39, n=4), inter-judge disagreement per prompt (top discriminator: `ana_hard_01`, σ=0.256), family bias matrix (no significant self-preference among these 4 models), and judge reliability classification.
+Completed analyses: domain-specific profiles vs the quality-baseline profile on hard prompts (+5.7 pp; Bonferroni-adjusted 95% CI [−0.9, +12.2], Holm-adjusted p = 0.12 across the 4 difficulty tiers, so not significant; only 12 prompts from different use cases), model size vs score correlation (no stable relation: the sign of r depends on how judge scores are aggregated, n = 4), inter-judge disagreement per prompt (top discriminator: `ana_hard_01`, σ=0.256), family bias matrix (no significant self-preference among these 4 models), and judge reliability classification.
 
-A specialised per-criterion judge panel (each criterion assigned to its most valid judge) scores 72.6% against 69.0% for the best single judge on the ground truth. The +3.5 pp difference is not statistically significant (95% CI [−0.9, +9.0], case-level bootstrap; a single comparison, so no multiplicity correction applies), and the panel was selected on the same data it is evaluated on, so it should be confirmed on held-out cases.
+A specialised per-criterion judge panel (each criterion assigned to its most valid judge among the eight) scores 83.9% against 83.3% for the best single judge (ministral-3:8b) on the same reproducible runs. This comparison is in-sample: the panel is chosen on the same cases it is evaluated on, so even this estimate is optimistic. The difference, +0.5 pp, is not statistically significant (95% CI [−2.5, +3.8], case-level bootstrap; a single comparison, so no multiplicity correction applies). Section `panel` of `docs/ground_truth/analysis/test_retest.json`, computed by `scripts/test_retest.py`.
 
 A preliminary few-shot calibration experiment (5 annotated examples per criterion injected into the checklist judge prompt) shows positive point estimates for 3 of 4 judges (gemma3:4b, phi4-mini, mistral:7b) and none for qwen3:1.7b. With 24 evaluable cases, none of these gains is statistically significant after correction for multiple comparisons across the 4 judges. The largest, gemma3:4b +12.5 pp (paired), has a Bonferroni-adjusted 95% CI of [−2.1, +28.1] (Holm-adjusted p = 0.16). Treat few-shot calibration as a direction to test on a larger corpus, not an established improvement. Results in `docs/ground_truth/results/{judge}_fewshot.json`.
 
@@ -242,6 +257,8 @@ govllm/
 
 **Persisted aggregates.** The Matrix, AUTO routing, the SAS and the drift watcher read the evaluation results stored in PostgreSQL (`eval_results`): for each model and use case, the mean over the last `score_window` evaluations (default 100, configurable between 5 and 1,000 in Settings > Routing), self-judged results excluded. The window is a number of evaluations, not an age, so an idle period never empties the aggregates; a larger window gives more stable scores and reacts more slowly to a change in behaviour (the drift watcher uses its own, shorter window of 10). Redis only caches these values and is rebuilt from PostgreSQL on startup and on any cache miss.
 
+**Judges kept in the aggregates.** Each stored result records the judges that produced it (`eval_results.judges`). `aggregate_judges` in the judge configuration (`PUT /config/judge`) lists the judges whose results count in the aggregates; the default (`null`) keeps every judge. When a list is set, a result counts only if all its judges are listed, and results with an unknown judge are left out. Use it to keep a miscalibrated judge out. Because self-judged results are excluded, a judge much harsher than the others lowers every generator's mean except its own. That generator then rises to the top: on 2026-12-12, lfm2.5:1.2b-thinking was recommended in all six use cases for this reason alone. Rows written before the column existed are filled in by `scripts/backfill_eval_judges.py` (dry run by default, `--apply` to write).
+
 **Compliance gate.** AUTO routing first eliminates, then ranks. A model is excluded when it has fewer than `min_evaluations` evaluations for the use case (default 5, Settings > Routing), when its composite score is under the use-case threshold, or when a criterion is under its threshold θᵢ or has fewer than `min_evaluations` scores: a missing score never counts as passing. The routing strategy (best score, progression, stability) only ranks the models that remain; each model in the routing response carries `eligible` and its `exclusion_reasons`. If no model remains, nothing is recommended (`reason: "no_eligible_model"`) and the chat refuses to send in AUTO mode, with the reasons shown: there is no silent fallback.
 
 **Cold start.** On a new installation no model has evaluations, so the gate refuses every model. To build the first evaluations: switch the chat to MANUAL and use a model (each answer is evaluated; a warning shows that the model is not yet eligible) until it has `min_evaluations` evaluations for the use case, after which AUTO routing can recommend it. Qualification through the test zone and the SAS on a fixed prompt set will provide the same path without manual use (lifecycle PR, in progress).
@@ -280,10 +297,22 @@ The scripts stop rather than mix two stacks in one file. Pinned versions, model 
 ---
 
 
+## Complementary tools
+
+govllm checks each response in production. Two public tools from the French AI evaluation ecosystem cover other stages:
+
+| Tool | Stage | What it checks |
+|---|---|---|
+| [PANAME](https://www.cnil.fr/fr/paname) (CNIL, Inria, PEReN, ANSSI) | Before deployment | Whether a model has memorised personal data (extraction tests, membership inference) |
+| [TrackLLM](https://www.trackllm.net/) ([INESIA](https://www.sgdsn.gouv.fr/nos-missions/anticiper-et-prevenir/evaluer-et-securiser-lia)) | Over the model's life | Whether a model served under the same name changes behaviour without notice |
+| govllm | In production | Whether each response complies with the active governance profile |
+
+---
+
 ## Relevant standards and resources
 
 **Regulatory texts**
-- [EU AI Act](https://artificialintelligenceact.eu/ai-act-explorer/) — Art. 5, 9, 13, 14
+- [EU AI Act](https://artificialintelligenceact.eu/ai-act-explorer/) — Art. 5, 9, 13, 14, 50
 - [GDPR Art. 22](https://gdpr-info.eu/art-22-gdpr/) — automated decision-making
 - [ANSSI SecNumCloud](https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/solutions-en-cours-de-qualification/prestataires-secnumcloud/)
 - [NIS2 Directive](https://digital-strategy.ec.europa.eu/en/policies/nis2-directive)
@@ -320,7 +349,7 @@ Where charters articulate what should be done, govllm provides a technical layer
 
 ## Contributing
 
-Contributions welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, monorepo structure, development conventions, running the ground truth tests, and how to propose a new governance profile or criterion. Self-contained starting points are tagged [`good first issue`](https://github.com/JehanneDussert/govllm/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+Contributions welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, monorepo structure, development conventions, running the unit, golden and ground truth tests (unit and golden tests run in CI on every pull request), and how to propose a new governance profile or criterion. Self-contained starting points are tagged [`good first issue`](https://github.com/JehanneDussert/govllm/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 
 ---
 

@@ -1,8 +1,8 @@
 # hachimia <img src="android/res/mipmap-xxxhdpi/ic_launcher.png" width="40" align="absmiddle" alt="hachimia icon" />
 
-**English** · [简体中文](README.zh-CN.md) · [Docs](docs/README.md) · [Issues](https://github.com/Buddy-Further/hachimia/issues) · [Contributing](CONTRIBUTING.md)
+**English** · [简体中文](README.zh-CN.md) · [Docs](docs/README.md) · [Discussions](https://github.com/Buddy-Further/hachimia/discussions) · [Issues](https://github.com/Buddy-Further/hachimia/issues) · [Contributing](CONTRIBUTING.md)
 
-**Turn your Android phone or tablet into a real local AI coding workstation: run the official unmodified Antigravity CLI (`agy`) alongside DeepSeek, OpenAI, OpenRouter, Gemini, or local `llama.cpp` directly on top of ~250 native Linux tools — build signed APKs on-device, run Chromium / Blender / Godot / Office, and schedule autonomous AI tasks with no root, no proot, no cloud sandbox, and zero telemetry.**
+**Turn your Android phone or tablet into a real local AI coding workstation: run the official unmodified Antigravity CLI (`agy`) alongside DeepSeek, OpenAI, OpenRouter, Gemini, or local `llama.cpp`, with a built-in Android 16+ Native Work Island (Live Updates) and 19 modular Linux toolkits (329 official Termux packages total, 273 in the full bundle) — build signed APKs on-device, run Chromium / Blender / Godot / Office, and schedule autonomous AI tasks with no root, no proot, no cloud sandbox, and zero telemetry.**
 
 [![Release](https://img.shields.io/github/v/release/Buddy-Further/hachimia?color=4285f4&label=release)](https://github.com/Buddy-Further/hachimia/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Buddy-Further/hachimia/total?color=4285f4)](https://github.com/Buddy-Further/hachimia/releases)
@@ -19,8 +19,10 @@
   &nbsp;·&nbsp; <a href="#what-you-can-actually-do-on-your-phone">What you can do</a>
   &nbsp;·&nbsp; <a href="#how-hachimia-compares">Compare</a>
   &nbsp;·&nbsp; <a href="#install">Install guide</a>
-  &nbsp;·&nbsp; <a href="docs/README.md">Engineering docs</a>
+  &nbsp;·&nbsp; <a href="https://github.com/Buddy-Further/hachimia/discussions/6"><b>💬 Device Check-in &amp; Feedback</b></a>
 </p>
+
+> 💬 **Tried hachimia on your device?** Take 10 seconds to drop your phone/ROM in our [**Device Check-in & Quick Feedback thread**](https://github.com/Buddy-Further/hachimia/discussions/6) (no formal template needed) or upvote ideas with 👍 in the [**Feature Wishlist**](https://github.com/Buddy-Further/hachimia/discussions/7) — Chinese users can also join **QQ group `1137344968`** ([QR](docs/assets/qq-group.jpg)). If it helped you code on the go, a **⭐ Star** means a lot!
 
 <p align="center"><img src="docs/assets/hero.jpg" alt="hachimia native Android AI coding workstation" width="100%" /></p>
 
@@ -36,18 +38,19 @@ Most mobile AI tools turn your phone into a dumb screen for someone else's cloud
 
 | Capability | What happens right on your Android phone / tablet |
 |---|---|
-| **Build real software & signed APKs on-device** | Ship with **~250 native Termux packages** (`clang 21`, Python 3.14, Node 26, OpenJDK 21, `aapt2`/`d8`/`apksigner`, `git`) with **no root and no proot**. Install Rust, Go, Zig, or PostgreSQL via `pkg install`, compile & sign APKs directly on your phone, or plug in an OTG cable to debug another phone with `usb-adb`. |
+| **Build real software & signed APKs on-device** | Ship with **19 modular toolkits covering 329 native Termux packages** (273 in the full bundle: `clang 21`, Python 3.14 / `uv` / `ruff`, Node 26 / `bun` / `deno`, OpenJDK 21 / Kotlin / Scala / Maven, Go 1.27, Rust, PHP, Erlang / Elixir, Lisp / Scheme, Nim / Crystal / D, Haskell, `aapt2`/`d8`/`apksigner`, `git` / `git-lfs`, `tmux`) with **no root and no proot**. Extend on demand via `pkg install`, compile & sign APKs directly on your phone, or plug in an OTG cable to debug another phone with `usb-adb`. |
 | **Desktop-class creative, web & AI modules** | One-tap `ed25519`-verified optional modules: **Headless Chromium** (AI browses web, screenshots & exports PDFs), **Blender 3D** (GPU rendering), **Godot** (export Android game APKs), **LibreOffice / OCR / LaTeX / Typst**, **ffmpeg 9 hardware encoding (>3× faster via `h264_mediacodec`)**, local **`llama.cpp`**, and **`cc-mem`** RAM guard for heavy builds. |
 | **Every model in parallel — zero middleman** | Mix & match **official unmodified Google `agy`** (Free / Pro / Ultra / Enterprise), **Gemini API keys**, **any OpenAI-compatible API** (DeepSeek / GPT / OpenRouter via our RAM-only `127.0.0.1` bridge — keys never touch disk), or **local `llama.cpp`** across up to **16 concurrent chats**, with subagent teamwork, mid-turn **Send now**, and **Stop that truly stops**. |
 | **Autonomous cron + optional AI eyes & hands** | Wake your phone on a **system-alarm Cron schedule** for overnight audits (risky approvals are auto-denied when unattended). Optionally enable **1-tap wireless Shizuku** (no PC, auto-reconnects on reboot) & **Device Tools MCP** so AI can read screens, tap apps, notify, and pre-fill drafts — **hard-blocked in code** on banking apps, Alipay, password managers, 2FA authenticators, and system permission dialogs. |
-| **144Hz pure-native studio & 10 global languages** | Not a sluggish WebView wrapper: **pure-Java zero-Gradle Android UI** hitting **120Hz `p50 3.67 ms` / `0%` jank**. Landscape tablets & foldables unlock a **3-pane studio** (chat + terminal / Git diff / offline PDF, Word, Excel, and live HTML games with **offline Eruda click-to-edit**). Includes **4 skins × 8 themes** (`OklchMonet` wallpaper colors + custom fonts) and **10 native languages with full Arabic RTL mirroring**. |
+| **Universal Android 16+ Work Island (Live Updates)** | Uses standard Android 16/17 `POST_PROMOTED_NOTIFICATIONS` + `Notification.ProgressStyle` with **zero overlay permission and no companion app** to drive Honor Magic Capsule, ColorOS Fluid Cloud, Xiaomi HyperOS Super Island, and Pixel / OneUI Live Updates — featuring **10 action-specific vector icons**, dynamic progress ring, strict payload redaction, and 1-tap return/review actions. |
+| **144Hz pure-native studio & 10 global languages** | Not a sluggish WebView wrapper: **pure-Java zero-Gradle Android UI** with **zero-Chromium cold startup**, **VSYNC-paced smooth streaming reveal**, and **120Hz `p50 3.67 ms` / `0%` jank**. Landscape tablets & foldables unlock a **3-pane studio** (chat + terminal / Git diff / offline PDF, Word, Excel, and live HTML games with **offline Eruda click-to-edit**). Includes **4 skins × 8 themes** (`OklchMonet` wallpaper colors + custom fonts) and **10 native languages with full Arabic RTL mirroring**. |
 | **Daily-driver trust: 0 telemetry + 391 Lean 4 proofs** | Free & open source (Apache-2.0): **no backend server, no Play Services, zero first-party telemetry**, dual-loopback single-use HMAC auth, and `.invalid` 0-cookie viewer isolation. Core auth, replay, path isolation, queue, scheduling, and UI policies are **machine-checked in Lean 4.36.0 (391 theorems, 0 `sorry`) — catching and fixing 68 real bugs before release**. |
 
 ## How hachimia Compares
 
 | | Cloud AI Sandboxes | Termux + SSH / CLI Wrappers | **hachimia** |
 |---|---|---|---|
-| **Where code executes** | Remote ephemeral container | Manual CLI setup or remote PC | **Native on-device Linux (~250 pkgs, no root / no proot)** |
+| **Where code executes** | Remote ephemeral container | Manual CLI setup or remote PC | **Native on-device Linux (19 modules / 329 pkgs, no root / no proot)** |
 | **On-device APK, Chromium, Blender, Godot** | Impossible | Heavy manual patching | **One-tap signed modules, hardware ffmpeg >3×, OTG `usb-adb`** |
 | **Mobile & tablet UX** | Basic web chat | Tiny black terminal | **144Hz pure-native UI, 3-pane studio, Eruda pick, 4 Monet skins** |
 | **Models & privacy** | Single vendor, code leaves device | DIY scripts | **Official `agy` + DeepSeek/OpenAI/Gemini/local parallel · 0 telemetry** |
@@ -108,7 +111,7 @@ Expand any category below for the full feature breakdown:
 </details>
 
 <details>
-<summary><b>Providers, Modular Linux Toolchain, Optional Components &amp; Device Integration</b> — Google OAuth / Gemini / OpenAI bridge, ~250 Termux packages, Chromium / Blender / Godot / LibreOffice, Shizuku, Device tools, Memory manager</summary>
+<summary><b>Providers, Modular Linux Toolchain, Optional Components &amp; Device Integration</b> — Google OAuth / Gemini / OpenAI bridge, 19 modules / 329 Termux packages, Chromium / Blender / Godot / LibreOffice, Shizuku, Device tools, Memory manager</summary>
 
 - **Several ways to connect**:
   - Sign in with a Google account inside the app (personal Free / Pro / Ultra, or a Gemini Enterprise / Google Cloud business account); after authorizing in the browser you are brought back, or you paste the authorization code. The account card shows your usage limits with their reset times.
@@ -116,15 +119,15 @@ Expand any category below for the full feature breakdown:
   - Any custom Gemini-compatible endpoint (`gemini-custom`), with its own address and key.
   - **Any OpenAI-compatible Chat Completions endpoint (`openai`)**: translated in-process via the loopback-only `127.0.0.1` bridge (`openaicompat.mjs`) with an ephemeral local key, `reasoning_effort`, bounded concurrency pool, and `teamwork-guard` compatibility.
   - **Per conversation**: the provider, model and effort in Settings are defaults; picking something inside a conversation changes only that one. Several conversations can run at once — one on a Google account, another on an API key or OpenAI-compatible endpoint — without getting in each other's way.
-- **The toolchain installs by module** (Extensions → Toolkit modules): it is split into base, command-line tools, C/C++ compilers, Java and Android packaging, graphics libraries, audio/video, docs and data, Go and the Node.js ecosystem. You pick modules on first install and can add or remove them later. Each one lists its purpose, main commands, size, dependencies and which components use it; typing a command from a module you have not installed tells you where to find it.
+- **The toolchain installs by module** (Extensions → Toolkit modules): split into **19 modules** (base + 18 on-demand optional modules, plus 4 automatically shared runtime layers): base, CLI extras, C/C++ build, Autotools & Perl, Android build, GPU graphics, audio/video, docs & data, Go, Node.js ecosystem, Rust, Python tools (`uv` / `ruff`), JVM languages (Kotlin / Scala / Groovy / Maven), PHP & Composer, Erlang & Elixir, Lisp & Scheme, native-compiled languages (Nim / Crystal / D), retro languages (Tcl / Gforth / GnuCOBOL / SWI-Prolog), and Haskell (GHC / cabal). You pick modules on first install and can add or remove them later. Each one lists its purpose, main commands, size, dependencies and which components use it; typing a command from a module you have not installed tells you where to find it.
 - **Optional components** (Extensions → Optional components): large tools that don't ship with the app; download them only if you need them. Each build matches a specific toolchain release, is checked against its SHA-256 and a per-file manifest before anything is installed, and uninstalls cleanly.
   - **Browser component (headless Chromium)**: lets Antigravity open pages headlessly — screenshots, PDF export, the rendered DOM, and scripted browsing with `puppeteer-core`. It comes with a skill that tells Antigravity how to use it.
   - **Community components** from the components repository. Dev: GitHub CLI (gh), Godot (headless runs, APK export), Graphviz / PlantUML diagrams, Hugo, reverse engineering (rizin, binwalk). Media: Blender (headless compositing and rendering, 3D on the GPU), LilyPond (music engraving), a music production toolchain. Office: LibreOffice, Pandoc, a PDF toolbox, OCR (Chinese and English), LaTeX (Tectonic, with Chinese support). AI: llama.cpp. 3D and science: OpenSCAD, GNU Octave, scientific Python (numpy / scipy / matplotlib). EDA: ngspice / gnucap, Icarus Verilog / Yosys. GPU: Snapdragon driver (Vulkan / OpenGL / OpenCL), Mali driver, GPU benchmarks. Net: Cloudflare (wrangler), rclone, QQ bots (native NapCat / SnowLuma, OneBot v11). Indexes are ed25519-signed and rejected if they do not check out; community components are labelled as such, and builds nobody has verified on a real device ask first.
-- **A complete development toolchain** (about 250 packages, taken from the official [Termux](https://termux.dev) repositories):
-  - C/C++: clang 21 / lld, make / cmake / ninja, gdb / strace.
-  - Languages: Python 3.14 (pip, venv), Node 26 (npm, npx).
+- **A complete development toolchain** (273 packages in the full bundle, 329 unique packages across 19 modules, taken from the official [Termux](https://termux.dev) repositories; see [devkit/README.md](devkit/README.md) for build & lockfile details):
+  - C/C++: clang 21 / lld, binutils / nasm, make / cmake / ninja, gdb / strace, plus Autotools, Perl, bison / flex / gperf / libtool / ccache.
+  - Languages: Python 3.14 (pip, venv, tzdata, uv / ruff), Node 26 (npm, npx, pnpm / yarn / bun / deno), plus modular Go 1.27 (rebuilt with Android `linker64` argv fix & EACCES fallback), Rust (`rust-analyzer`), JVM (Kotlin / Scala / Groovy / Maven), PHP 8.5 (Composer), Erlang / Elixir, Lisp / Scheme, Nim / Crystal / D, Tcl / Forth / COBOL / Prolog, and Haskell (GHC 9.12 / cabal).
   - Android builds: OpenJDK 21, aapt2 / d8 / apksigner — build APKs on the phone.
-  - VCS and network: git, ssh, curl.
+  - VCS and network: git / git-lfs, ssh, curl, plus tmux for long-running terminal sessions.
   - Audio and video: ffmpeg 9 (x264 / x265 / VP9 / AV1 / Opus…) with hardware encoding on the phone (`h264_mediacodec` / `hevc_mediacodec`), more than 3× faster than software encoding.
   - CLI tools: rg / fd / bat / jq / sqlite3 / typst / ImageMagick… Tab completion works in interactive bash; `hx-grammar` installs just the Helix syntax grammars you need; typst finds the system CJK fonts out of the box.
   - Anything missing: `pkg install` in the terminal installs it from the Termux repositories, and `pkg verified` lists the packages tested to work.
@@ -166,7 +169,7 @@ Expand any category below for the full feature breakdown:
 
 1. Download `hachimia.apk` from [Releases](https://github.com/Buddy-Further/hachimia/releases) and install it. If Android says it isn't compatible and won't install it, use `hachimia-36.apk` from the same release instead (targets SDK 36, same features; see "Updates and repair" in the in-app help for how the two differ).
 2. Open the app. The first launch automatically:
-   - downloads the toolchain: you pick modules first; the base is required, and the command-line tools and C/C++ compilers are ticked by default, about 350 MB in total (all modules about 740 MB); resumable, sha256-verified, then unpacked;
+   - downloads the toolchain: you pick modules first; the base is required, and CLI extras and C/C++ build are ticked by default (~400 MB total; ~680 MB for the full bundle; optional language modules install on demand with live download/install size calculation); resumable, sha256-verified, then unpacked;
    - downloads Antigravity CLI from Google's official channel.
 3. Choose how to connect in Settings: sign in with a Google account, enter a Gemini API key, or configure a custom Gemini / OpenAI-compatible endpoint.
 4. (Optional) Install and start Shizuku, then grant it in Settings to enable `priv` and stronger keep-alive.
@@ -183,8 +186,9 @@ Versions with a suffix (such as `v0.2.0-rc1`) are pre-releases. In-app updates o
 
 ## Community and contributing
 
-- **Questions, ideas, device reports**: open an issue on [GitHub Issues](https://github.com/Buddy-Further/hachimia/issues) (English or Chinese), or browse [the documentation hub](docs/README.md). There is also a Chinese-speaking QQ group, **1062538743** ([QR code](docs/assets/qq-group.jpg)).
-- **Bugs**: in the app, tap Settings → Report on GitHub; your device and self-test results are filled in for you.
+- **📱 10-second device check-in & quick feedback (recommended)**: No formal form required—drop your device/ROM, APK variant (`28` vs `36`), and Work Island / model impressions in [**GitHub Discussions · Device Check-in**](https://github.com/Buddy-Further/hachimia/discussions/6), or vote with 👍 on upcoming features in the [**Feature Wishlist**](https://github.com/Buddy-Further/hachimia/discussions/7).
+- **💬 Chinese-speaking user group**: Join **QQ group `1137344968`** ([QR code](docs/assets/qq-group.jpg)) for quick chat and screenshots.
+- **🐛 Bug reports**: In the app, tap **Drawer bottom-left → Report on GitHub** (or Settings → Troubleshooting) to auto-fill your device, ROM version, and self-test summary, or open an issue on [GitHub Issues](https://github.com/Buddy-Further/hachimia/issues). Browse [the documentation hub](docs/README.md) anytime.
 
 **Day-to-day maintenance is still mostly one person, with a few community members testing, reviewing and red-teaming, so help is very welcome.** Device reports, translation fixes, component recipes, docs and code are all welcome, and you can help without writing code. See the [contributing guide](CONTRIBUTING.md).
 
@@ -334,6 +338,7 @@ Which toolchain version the app downloads is set in [devkit-sources.txt](devkit-
   - [Performance Engineering (`performance-engineering.md`)](docs/engineering/performance-engineering.md) — 120/144Hz IME animation, L3 geometry/width/edge caches, zero-GC inline pills, and memory profiling.
   - [Correctness & Red-Team Engineering (`correctness-and-redteam.md`)](docs/engineering/correctness-and-redteam.md) — adversarial audits, protocol/state-machine boundary fixes, and formal verification closure.
   - [Gateway, Protocol Bridges, i18n & Zero-Gradle Build (`gateway-bridges-and-i18n.md`)](docs/engineering/gateway-bridges-and-i18n.md) — dual-loopback gateway, ACP pool, `openaicompat.mjs` bridge, `teamwork-guard.mjs`, 10-language dual-track i18n, and 4-gate CI.
+  - [Vibe Coding Pure-Native Engineering Playbook (`vibe-coding-playbook.md`)](docs/engineering/vibe-coding-playbook.md) — architectural panorama, multi-wave human-AI workflow patterns, and reusable templates from this 176k-line pure-native build.
 - **[Formal verification suite (`formal/README.md`)](formal/README.md)** — Lean 4.36.0 pure-`Init` suite (8 models, 358 public theorems, zero `sorry`): [`AccessAuth.lean`](formal/AccessAuth.lean), [`BusReplay.lean`](formal/BusReplay.lean), [`PathGuard.lean`](formal/PathGuard.lean), [`QueueReconcile.lean`](formal/QueueReconcile.lean), [`Sched.lean`](formal/Sched.lean), [`PageWindowReducer.lean`](formal/PageWindowReducer.lean), [`PermModeScopeTracker.lean`](formal/PermModeScopeTracker.lean), [`SurfacePolicies.lean`](formal/SurfacePolicies.lean), and [`verify.sh`](formal/verify.sh).
 - **[Native UI engineering constitution (`RULES-NATIVE.md`)](RULES-NATIVE.md)** — 13-subpackage acyclic dependency matrix, 144Hz zero-GC rendering rules, `Tr.f` `{0}` i18n rules, and `native-lint.mjs` guardrails.
 - **[Web / Surface engineering constitution (`RULES.md`)](RULES.md)** & **[Native gateway guide (`docs/native-gateway.md`)](docs/native-gateway.md)** — zero-bundler frontend rules, CSP/bridge invariants, and `native.mjs` / `ui-blocks.js` sandbox contracts.

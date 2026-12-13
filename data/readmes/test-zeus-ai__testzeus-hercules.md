@@ -79,7 +79,7 @@ Set up Hercules by TestZeus (open-source end-to-end testing) for this project.
 
 More in [Set up Hercules with your coding agent](docs/guide/agent-setup.md).
 
-> This is Hercules v2 (`2.0.3`), a rewrite of v1. Coming from v1? See
+> This is Hercules v2 (`2.2.0`), a rewrite of v1. Coming from v1? See
 > [Migrating from v1](docs/guide/migrating-from-v1.md).
 
 ## Three ways to use it
@@ -501,6 +501,7 @@ hercules cloud bundle <run-id> --cloud saucelabs --out signin-sauce.zip   # the 
 | [BrowserStack](https://www.browserstack.com) | Hercules runs the test in a BrowserStack browser | BrowserStack devices |
 | [Sauce Labs](https://saucelabs.com) | `saucectl` runs it in Sauce's cloud | Sauce Labs devices |
 | [TestMu AI](https://www.testmuai.com) | Hercules runs the test in a TestMu browser | TestMu real devices |
+| [WebRouter](https://github.com/Nimbleway/webrouter) (`pip install 'testzeus-hercules[webrouter]'`) | Hercules runs the test in Chromium on a WebRouter backend: `local` (no key) or a cloud backend | Not supported |
 
 Keys are never shown, logged or written into exported files. See
 [Running tests on clouds](docs/guide/clouds.md).
@@ -560,7 +561,9 @@ app: `hercules scan --base-url http://localhost:8000`, or a `security` step in a
 Playwright Test or pytest-playwright code (`hercules export`, see
 [Exporting runs as code](docs/guide/exporting-code.md)). Cases run in Chromium, Chrome, Edge,
 Firefox or WebKit, with any Playwright launch and context option: locale, time zone, a
-signed-in auth JSON, headers, a proxy (see [Browsers and browser options](docs/guide/browsers.md)). Mobile web and native app testing are in v2 (see
+signed-in auth JSON, headers, a proxy (see [Browsers and browser options](docs/guide/browsers.md)). A run can also
+drive a remote Chromium over CDP, such as [Browser Use](https://browser-use.com) cloud browsers: set
+`HERCULES_CDP_ENDPOINT` (see [A remote browser over CDP](docs/guide/browsers.md#a-remote-browser-over-cdp)). Mobile web and native app testing are in v2 (see
 [Mobile testing](docs/guide/mobile-testing.md)).
 
 ## Contributing

@@ -47,7 +47,7 @@
 
 It unifies four major local AI capabilities into one high-performance desktop interface:
 1. **🎨 Image Generation (Stable Diffusion):** Generate and edit high-quality images offline using `.safetensors`, `.gguf`, or `.ckpt` model weights.
-2. **💬 Text Chat (LLMs):** Converse privately with open-source language models (GGUF format) powered by official, high-performance `llama.cpp` backends.
+2. **💬 Text Chat (LLMs):** Converse privately with open-source language models (GGUF format) powered by official, high-performance `llama.cpp` backends. Attach text/code files or PDFs (up to 5 files, 10 MB each, 25 MB per message); PDF text is extracted locally, and the composer shows a token estimate before sending. Each conversation keeps its own system instruction, reusable instruction library, temperature, reply limit and local model choice. The library exports and imports as JSON, and a second tab editing the same conversation raises a conflict warning.
 3. **🎙️ Speech-to-Text (Whisper):** Transcribe voice recordings and speech to text in real-time with an integrated `whisper.cpp` engine.
 4. **🗣️ Text-to-Speech (Kokoro TTS):** Convert text outputs into highly natural, lifelike vocal audio offline using the `Kokoro-82M` ONNX model.
 
@@ -55,12 +55,16 @@ It unifies four major local AI capabilities into one high-performance desktop in
 
 ## <a id="key-features"></a>🌟 Key Features
 
-*   **100% Offline & Private:** Run inferences locally. No internet, telemetry, cloud logging, or API keys required.
+*   **100% Offline & Private:** Run inferences locally. No internet, telemetry, cloud logging, or API keys required. Fonts are bundled, so the UI makes no third-party request.
 *   **Zero-Install Portability:** Entire runtime (Node.js, models, GPU backends) is self-contained. Zero global system environment changes.
+*   **🔒 Safe by default:** the studio listens on `127.0.0.1` only. Phone/tablet access is opt-in in **Settings → Phone & Network Access**, protected by a 6-digit code and a 30-day session. Remote devices cannot open a terminal, run agents or plugins, export a backup, install an update, or read the code. Foreign origins are rejected and every response carries a strict Content Security Policy. See [docs/SECURITY.md](docs/SECURITY.md).
 *   **Auto-Configured Acceleration:** Auto-detects hardware specs to load CUDA (Nvidia), ROCm (AMD), Vulkan (Intel/AMD/NVIDIA), Metal (macOS), or OpenVINO (Intel NPU) backends.
-*   **Integrated Model Manager:** Paste any Hugging Face **model-page or direct-file link** (the studio resolves it to the right file and folder automatically), drag-and-drop local weights to import them, or **batch-download** any number of library models in one go — image and text models download **in parallel (up to 3 at once)** for maximum speed, with live per-model progress. **An interrupted download resumes from the byte it reached** instead of starting again. The built-in catalog includes uncensored and vision models.
+*   **Integrated Model Manager:** Paste any Hugging Face **model-page or direct-file link** (the studio resolves it to the right file and folder automatically), drag-and-drop local weights to import them, or **batch-download** any number of library models in one go — image and text models download **in parallel (up to 3 at once)** for maximum speed, with live per-model progress. **An interrupted download resumes from the byte it reached** instead of starting again. The built-in catalog includes uncensored and vision models. A **Start here** list offers 3 small Q4 models with exact size and SHA-256; every recommended file is checked after download, and **Test local model** runs a real short generation with response time and tokens per second.
+*   **Reliable chat controls:** Copy any answer, edit a sent question and restart from it, or regenerate the last answer with a fresh seed. A live bar shows elapsed time and tokens while the model works, and its Stop button cancels the request. The unsafe q4_0 KV cache is disabled: the UI offers Q8_0 and F16 only, and the server refuses q4_0 with a clear notice.
+*   **Model integrity at load:** a downloaded model gets a SHA-256 sidecar. The file is hashed again before every load; a damaged file is refused with a clear message and an **Open Model Manager** action. Imported models get their baseline checksum on first load.
+*   **USB-safe daily use:** a download resumes from the bytes on disk after a network drop or a server stop, and its final SHA-256 is checked. Before writing, the studio verifies the free space on the models drive, counts an existing partial file and keeps 64 MB of headroom. If the models folder disappears, the loaded model stays up, conversations stay in `app/chat-history`, a clear warning appears, and the model list reloads when the folder returns.
 *   **Smart Hugging Face Import:** Paste any `huggingface.co/.../resolve/main/...` URL — the studio detects the model type from the file extension (GGUF → chat, safetensors → image, bin → speech) and saves it into the right folder automatically.
-*   **📡 Global Activity Centre:** A button in the top bar follows every long job from any screen — model downloads (single and parallel), video renders, backend installs and the USB copy — with live progress, speed and ETA. When a job finishes or fails, a toast offers **View** to jump to the screen that owns it, and the tab title shows the running count. The last 8 results stay for 30 minutes. See [docs/TUTORIAL.md](docs/TUTORIAL.md#11-activity-centre).
+*   **📡 Global Activity Centre:** A button in the top bar follows every long job from any screen — model downloads (single and parallel), video renders, backend installs and the USB copy — with live progress, speed and ETA. When a job finishes or fails, a toast offers **View** to jump to the screen that owns it, and the tab title shows the running count. The last 8 results stay for 30 minutes. See [docs/TUTORIAL.md](docs/TUTORIAL.md#12-activity-centre).
 *   **Live Performance Monitor:** Track CPU, RAM, GPU, and VRAM utilization in real-time directly inside the web UI.
 *   **🎨 Image Style Presets:** 12 one-click looks (portrait, cinematic, anime, concept art, product shot, landscape, dark fantasy, watercolour, pixel art, 3D render, cyberpunk, line art) that add style words and matching steps/CFG/size without overwriting your prompt.
 *   **🍎 Mac Executables:** releases ship `PortableAIStudio-macos-arm64` (Apple Silicon) and `PortableAIStudio-macos-x64` alongside the Windows and Linux builds — no Node.js install.
@@ -138,7 +142,7 @@ Known-good image models available from the Model Manager:
 
 | Workspace | Supported model files | Put files in | Notes |
 | :--- | :--- | :--- | :--- |
-| Text Chat | `.gguf` llama.cpp models | `app/llm-models/` | Use single-file GGUF chat/instruct models. Vision models may also require a matching `mmproj` file. |
+| Text Chat | `.gguf` llama.cpp models | `app/llm-models/` | Use single-file GGUF chat/instruct models. Vision models may also require a matching `mmproj` file. Attach `.txt`/`.md`/code files or PDFs from the composer; PDF extraction stays local. Conversation instructions and advanced settings are saved with each chat. |
 | Speech-to-Text | whisper.cpp `.bin` models | `app/speech-models/` | Use Whisper GGML/whisper.cpp model files. |
 | Text-to-Speech | Kokoro `.json` manifests and model assets | `app/tts-models/` / `app/tts-runtime/` | Use the built-in Kokoro setup and Model Manager entries. |
 
@@ -268,6 +272,12 @@ Ensure you have a modern web browser installed. Follow the quick guide below for
 > - **Linux runtime libraries:** The prebuilt backends require `libgomp.so.1`; Vulkan additionally requires `libvulkan.so.1` and a working GPU driver. The setup script now checks these before installing a backend and prints the exact distro package command when one is missing.
 > - **Linux OpenVINO NPU:** Intel Core Ultra, x86_64 Linux, kernel 6.6+, a working `/dev/accel/accel0` device, Python 3 with `venv`, and the Intel Linux NPU driver are required.
 
+> [!WARNING]
+> **Platform test status — no unverified claims.**
+> - **Windows is not tested on a real Windows PC.** The v1.54.0 x64 executable (PE32+ console, x86-64) was started with **Wine 12.0** on Linux. It answered `/api/version` with version 1.54.0 and `platform: win32`, and served the web UI. The Windows UI was not opened, no local model was loaded, and no real Windows hardware was used.
+> - **macOS is not tested.** No Mac hardware was available. The arm64 and x64 executables are built by CI, but they were not executed.
+> - **Linux is the only platform tested here** (server, UI, local generation). CI compiles the Windows and macOS binaries; a successful build is not a runtime test.
+
 ---
 
 ## <a id="troubleshooting-faq"></a>🛠️ Troubleshooting & FAQ
@@ -340,7 +350,7 @@ Beyond the classic four workspaces, the studio now ships a full plugin ecosystem
 
 > **Setup, language and models:** The wizard now starts with a language (10 choices) that drives the suggested chat models, voice and Jarvis; then it shows a curated shelf — chat, code, **uncensored**, **MoE** (Qwen3 30B-A3B, Mixtral, DeepSeek V2 Lite), vision, SDXL/FLUX, Whisper and video — filtered by your RAM/VRAM, with **Download everything recommended** queued one file at a time. Every agent permission is granted by default so long tasks are not interrupted, and optional cloud API keys can be pasted there.
 
-> **Android:** The repo now has an `android/` companion app — a WebView for the studio running on your computer with microphone support. CI builds `PortableAIStudio-android.apk` on every `v*` tag and attaches it to the release (`.github/workflows/android.yml`); see [android/README.md](android/README.md).
+> **Android:** The repo now has an `android/` companion app — a WebView for the studio running on your computer with microphone support. Turn on **Settings → Phone & Network Access** on the host first, then open the Wi-Fi URL in the app. CI builds `PortableAIStudio-android.apk` on every `v*` tag and attaches it to the release (`.github/workflows/android.yml`); see [android/README.md](android/README.md).
 
 > **AI Agents:** Open the **AI Agents** tab → pick an agent (e.g. Qwen Code) → press **⚡ Auto-install** (or follow the one-line install command in a terminal) → press **Refresh** → optionally press **Connect local** to run it against your loaded local model → write a prompt and press **Run**. Output streams into the on-screen console. The **Installed on this computer** panel scans your real PATH: press **Open terminal** on any detected agent to get a live session with it, or **Install** the ones you are missing.
 
@@ -350,16 +360,51 @@ Beyond the classic four workspaces, the studio now ships a full plugin ecosystem
 
 ---
 
+## 🚀 Your First Chat
+
+A fresh stick opens **Text Chat**, not an empty box. The start panel has three steps:
+
+1. **Choose a model or an API key** — download a local GGUF from the Model Manager, or connect an OpenAI-compatible API (OpenAI, OpenRouter, Groq, Mistral, or your own URL).
+2. **Test the connection** — a real, very short prompt. A bad key, a wrong URL or no network is shown in plain text, not a generic error.
+3. **Send your first message** — the reply appears in the chat and the conversation is saved.
+
+API replies arrive in pieces as the model writes them. A blinking caret shows the answer is still coming; **Stop** cuts the request and keeps the text already shown. If the server sends one block, the reply still appears normally.
+
+Your conversations stay on the stick. The browser keeps one copy and the app folder keeps another. After a reload, the chat you were in comes back. The **History** button opens the conversation list: start a new chat, rename it, delete it, search by title or message text (the matching passage is highlighted), or export it as Markdown or JSON. The newest 100 chats are kept. **Clear all** removes every chat after a confirmation.
+
+The API key stays in the browser tab and is sent only to the URL you entered. The setup wizard stays available in **Control Center** for hardware suggestions and permissions.
+
+---
+
+## 📱 Phone & Network Access
+
+By default only this computer can open the studio (`http://localhost:1420`).
+
+1. Open **Settings → Phone & Network Access** and press **Turn on phone access**.
+2. On the phone, open the shown Wi-Fi URL and enter the 6-digit code.
+3. The session lasts 30 days. **New code** signs out every device.
+4. **Turn off phone access** closes the network port immediately.
+
+A phone can chat, generate images, use speech and read the history. It cannot open a terminal, run agents or plugins, export a backup, install an update, or read the code. The page uses HTTP on the local network, so use it only on a Wi-Fi you trust. Full threat model: [docs/SECURITY.md](docs/SECURITY.md).
+
+---
+
 ## ⌨️ Keyboard Shortcuts
 
 | Shortcut | Action |
 | :--- | :--- |
-| `Ctrl/Cmd + K` | Open the command palette (any tab or quick action) |
+| `Enter` | Send the message in Text Chat |
+| `Shift + Enter` | Add a new line without sending |
+| `Ctrl/Cmd + K` | Search conversations in Text Chat; open the command palette on other tabs |
+| `Esc` | Stop a running reply; close the palette, a light box or a dialog |
 | `Ctrl/Cmd + B` | Show / hide the sidebar |
 | `Ctrl/Cmd + Shift + L` | Switch light / dark theme |
 | `↑` `↓` `Enter` | Move through and run a palette entry |
-| `Esc` | Close the palette, a lightbox or a dialog |
 | `Tab`, then `Enter` / `Space` | Move through the sidebar and open the focused entry |
+
+The same list is in the **Help** guide. Each downloaded text model also has a
+card with its size, measured RAM and measured speed; press **Measure on this PC**
+to run a real generation and fill in the numbers.
 
 > Backups live in **Settings → Backup & Restore**: choose *Settings only* for a
 > tiny archive of your configuration and histories, or *Settings + generated
@@ -367,6 +412,7 @@ Beyond the classic four workspaces, the studio now ships a full plugin ecosystem
 
 ## 📚 Documentation
 
+* [**Verify on your PC**](docs/VERIFIER.md) — eight steps, each with the result you should see.
 * [**Full Tutorial**](docs/TUTORIAL.md) — complete walkthrough from first launch to advanced use.
 * [**Troubleshooting & Common Errors**](docs/TROUBLESHOOTING.md) — every known error and its fix.
 * [**Model Downloads**](docs/MODELS.md) — the curated model list with direct Hugging Face links.
@@ -375,6 +421,7 @@ Beyond the classic four workspaces, the studio now ships a full plugin ecosystem
 * [**Coach Studio**](docs/COACH.md) — plans, check-ins, metrics, skills, MCP servers and the coach API.
 * [**Control Center, Setup & Migration**](docs/CONTROL.md) — auto model pilot, agent permissions, first-run wizard, USB migration, Jarvis and the new agent tools.
 * [**Video Models, Sound & Agent Terminals**](docs/MEDIA.md) — the local video catalog, hardware fit, downloads, ffmpeg, soundtracks and effects, detected CLI agents, system actions and installable plugins.
+* [**Portable USB Folder**](docs/PORTABLE.md) — what to copy, what stays on the key or the PC, cold start, exact tested size and the installation check.
 * [**Portable Bundle & CLI**](docs/CLI.md) — the `.tar.gz` bundle, `studio` commands and auto-update.
 
 ---

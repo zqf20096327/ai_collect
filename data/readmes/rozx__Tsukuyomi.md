@@ -1,128 +1,139 @@
 <div align="center">
 
-<img src="public/icons/android-chrome-192x192.png" width="112" height="112" alt="Tsukuyomi 月詠" />
+<h1>
+  <a href="https://tsukuyomi.rozx.moe/"><img src="docs/assets/tsukuyomi.svg" alt="Tsukuyomi · 月詠，AI 小说翻译工作台" width="100%" /></a>
+</h1>
 
-# Tsukuyomi · 月詠
+**「今夜，想和妾身一起读哪一本？」**
 
-**面向小说的 AI 导入、阅读与翻译工作台**
+**Tsukuyomi（月詠）是一款 AI 小说翻译工作台。** 逐段对照原文，试几种译法，留下最喜欢的那句。<br />
+原文不限语言，可译为简中、繁中或英文。特别支持日文网络小说和轻小说。
 
-原文不限语言，可译为简体中文、繁體中文或 English，对日文网络小说与轻小说有专门支持。<br />
-使用你自己的 API Key，数据保存在你自己的设备上。
+<sub>自带 API 密钥 · 书库保存在本机 · 可选跨设备同步</sub>
 
-[![Release](https://img.shields.io/github/v/release/rozx/Tsukuyomi?style=flat-square&color=7c8cd9)](https://github.com/rozx/Tsukuyomi/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/rozx/Tsukuyomi/total?style=flat-square&color=7c8cd9)](https://github.com/rozx/Tsukuyomi/releases)
-[![Stars](https://img.shields.io/github/stars/rozx/Tsukuyomi?style=flat-square&color=e3b341)](https://github.com/rozx/Tsukuyomi/stargazers)
-[![License](https://img.shields.io/badge/license-Apache_2.0-blue?style=flat-square)](LICENSE)
-[![Last commit](https://img.shields.io/github/last-commit/rozx/Tsukuyomi?style=flat-square)](https://github.com/rozx/Tsukuyomi/commits/main)
+[![Release](https://img.shields.io/github/v/release/rozx/Tsukuyomi?style=flat-square&labelColor=36344f&color=7770b6)](https://github.com/rozx/Tsukuyomi/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/rozx/Tsukuyomi/total?style=flat-square&labelColor=36344f&color=536f9c)](https://github.com/rozx/Tsukuyomi/releases)
+[![Stars](https://img.shields.io/github/stars/rozx/Tsukuyomi?style=flat-square&labelColor=36344f&color=a17558)](https://github.com/rozx/Tsukuyomi/stargazers)
+[![License](https://img.shields.io/badge/license-Apache_2.0-blue?style=flat-square&labelColor=36344f&color=6561a1)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/rozx/Tsukuyomi?style=flat-square&labelColor=36344f&color=546281)](https://github.com/rozx/Tsukuyomi/commits/main)
 
-[**打开网页版**](https://tsukuyomi.rozx.moe/) · [**下载桌面版**](https://github.com/rozx/Tsukuyomi/releases/latest) · [使用文档](#-文档) · [更新日志](https://github.com/rozx/Tsukuyomi/releases) · [反馈问题](https://github.com/rozx/Tsukuyomi/issues)
+[**打开网页版**](https://tsukuyomi.rozx.moe/) · [**下载桌面版**](https://github.com/rozx/Tsukuyomi/releases/latest) · [**快速开始**](#quick-start)<br />
+[界面预览](#界面预览) · [使用文档](#docs) · [更新日志](https://github.com/rozx/Tsukuyomi/releases) · [反馈问题](https://github.com/rozx/Tsukuyomi/issues)
 
 **简体中文** · [繁體中文](README.zh-TW.md) · [English](README.en-US.md)
 
-<a href="https://tsukuyomi.rozx.moe/">
-  <img src="public/screenshots/zh-CN/desktop-reader-chat.webp" alt="Tsukuyomi 的双语阅读器与月詠助手" width="100%" />
-</a>
+<p>
+  <a href="https://tsukuyomi.rozx.moe/">
+    <img src="public/screenshots/zh-CN/desktop-reader-chat.webp" alt="Tsukuyomi 的双语阅读器与月詠助手" width="100%" />
+  </a>
+</p>
+
+<img src="docs/assets/starlight.svg" width="26%" align="middle" alt="" />
+<img src="public/assistant/running.svg" width="96" height="96" align="middle" alt="" />
+<img src="docs/assets/starlight.svg" width="26%" align="middle" alt="" /><br />
+<sub>读《银河铁道之夜》时，问问月詠</sub><br />
+「銀河」和「天の川」都译成银河吗？
 
 </div>
 
-## ✨ 特性
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### 📥 AI 导入工作台
-
-提供小说网址，或 TXT、Markdown、HTML、EPUB 文件，月詠会检查来源、提取正文、整理卷章。确认导入方案后才写入书库，导入后还能撤销。
-
-</td>
-<td width="50%" valign="top">
-
-### 📖 双语阅读与多版本译文
-
-按段落对照原文和译文，整章或单段翻译、润色、校对。同一段落可以保留不同模型的多个版本，随时切换。
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-### 🧩 术语、角色与记忆
-
-术语表统一译名，角色设定记录性别、口吻和别名，记忆库沉淀世界观与伏笔。翻译时自动带上相关内容，也可以开启本地嵌入做语义检索。章节搜索结合独立标题、正文与本地摘录，主动搜索可选用 Horizon 重排序。
-
-助手和 MCP 的 Agent 可按书籍语言用 `subqueries` 提交两个独立主题，或用一个改写追溯首次发生的事件。请结合正文确认结果。助手和 MCP 的章节搜索结果中，`diagnostics` 会区分模型是否返回分数、是否采用重排及回退原因。在本机已启用重排时，可保持其他参数不变，传入 `rerank: false` 对照初排。它只影响本次查询。运行 `bun run eval:retrieval` 可对比九条探针，并在另一组合成章节中查看事件排名和上下文对照。
-
-对容易混淆的施事和受事，助手和 MCP 还可以用 `contrast` 提交一句交换双方的描述，结合 `diagnostics.ranks` 中的 `direction` 和原文核对方向。
-
-在书籍详情页打开「任务」→「向量化」→「更多操作」→「测试向量查询」，查询章节后展开「排名对照」。可查看初排、有效精排和实际权重。采用重排时，四档权重上限共用同一次推理。评测另含八条合成探针，分别测试自动摘录和关联梗概。
-
-</td>
-<td valign="top">
-
-### 📋 任务中心
-
-整章的翻译、润色、校对进入全局队列：批量启动、设置并发数、随时暂停或停止，并查看每个任务的实时日志。
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-### 💬 月詠助手
-
-结合当前书籍回答问题，并通过工具直接维护术语、角色、记忆和特殊指令。遇到软件用法问题，它会查阅内置帮助文档。
-
-</td>
-<td valign="top">
-
-### 🔌 外部 Agent / MCP
-
-让 Claude Code 等本地 Agent 通过 MCP 读写书库、分块翻译，用你已有的订阅额度完成整本书。
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-### 🔑 自带密钥（BYOK）
-
-接入 OpenAI 兼容接口、Gemini 和 Anthropic。翻译、校对 / 润色、术语翻译和助手可以分别指定默认模型，单本书还能单独覆盖。
-
-</td>
-<td valign="top">
-
-### ☁️ 本地优先，可选同步
-
-数据保存在本机 IndexedDB，已保存的内容可以离线阅读和编辑。需要多设备时，可以同步到你自己的 GitHub Gist。
-
-</td>
-</tr>
-</table>
-
-网页版与 Windows、macOS、Linux 桌面版共用一套代码，桌面、平板和手机各有专门的界面；界面与帮助文档提供简体中文、繁體中文和 English。
-
-## 🆕 v0.21.1 更新亮点
-
-- **双签名缓存，消除无效重算**：章节向量新增原文语义签名，原文未变时改译文、改章名译名或切换书籍目标语言原地刷新预览并直接复用既有向量；精准收敛编辑维护范围，空章节与长单段记忆不再循环重算。
-- **队列计数准确与多标签页协调**：嵌入队列严格维护进行中、等待、完成与失败的计数守恒，记忆与章节分别估算剩余时间，合并并发扫描，并通过浏览器锁与广播避免多标签页重复推理。
-- **任务中心与记忆面板联动升级**：任务中心「后台 · 向量化」区显示扫描态、含进行中项的未完成总数与重建实时会话进度，主动点击「补齐缺失」/「重建」自动恢复手动暂停；记忆面板进度横幅仅反映记忆维度。
-
-[阅读 v0.21.1 发布说明](public/releaseNotes/RELEASE_NOTES_v0.21.1.md) · [全部更新日志](https://github.com/rozx/Tsukuyomi/releases)
+<a name="quick-start"></a>
 
 ## 🚀 快速开始
 
-1. **打开应用**：使用[网页版](https://tsukuyomi.rozx.moe/)，或[下载桌面版](https://github.com/rozx/Tsukuyomi/releases/latest)。不需要注册账号。
-2. **添加模型**：打开「AI 列表」，填入 API Key 添加模型，并为翻译、校对 / 润色和助手选择默认模型。
-3. **导入小说**：打开「AI 导入」新建任务，添加小说网址或文件，点击「让月詠开始整理」，检查卷章草稿后确认导入。
-4. **开始翻译**：在书籍详情页打开章节，点击「翻译本章」；也可以在目录里多选章节批量启动，在任务中心查看进度。
+1. **打开月詠。** 选择[网页版](https://tsukuyomi.rozx.moe/)或[桌面版](https://github.com/rozx/Tsukuyomi/releases/latest)，无需注册月詠账号。
+2. **选好模型。** 在「AI 列表」中填入 API Key，添加模型，为翻译、校对与润色、助手选择默认模型。
+3. **带来一本书。** 在「AI 导入」中新建任务，添加网址或文件，点击「让月詠开始整理」。看过卷章草稿，再确认导入。
+4. **先译一章。** 打开书籍和章节，点击「翻译本章」。满意后，可以在目录里多选章节，批量启动并在任务中心查看进度。
 
 > [!TIP]
 > 日文小说网站 `ncode.syosetu.com`、`novel18.syosetu.com`、`kakuyomu.jp`、`syosetu.org` 有内置规则，可以在书库中选择「从网站导入」直接抓取，之后在书库里检查更新。
 
 更详细的步骤见[快速开始](public/help/zh-CN/front-page.md)和 [AI 导入工作台指南](public/help/zh-CN/import-guide.md)。
 
+## 🆕 v0.22.0 更新亮点
+
+- **查找情节**。按章名、原文摘录和梗概搜索，用[本地重排序](public/help/zh-CN/local-embedding.md)对照候选章节。
+- **阅读背景**。桌面和平板可在[设置](public/help/zh-CN/settings-guide.md)中选择「月下读书」或「银蓝星轨」。
+- **大书库同步**。Gist 同步复用未改动书籍的哈希，整库备份分块生成，减少内存占用。
+
+[阅读 v0.22.0 发布说明](public/releaseNotes/RELEASE_NOTES_v0.22.0.md) · [全部更新日志](https://github.com/rozx/Tsukuyomi/releases)
+
+## ✨ 特性
+
+支持网页、Windows、macOS 和 Linux。桌面、平板与手机各有专门的布局，界面和帮助文档均提供简体中文、繁體中文和 English。
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+📥 **[AI 导入工作台](public/help/zh-CN/import-guide.md)**
+
+给月詠一个小说网址，或交给她 TXT、Markdown、HTML、EPUB 文件。她会提取正文、整理卷章，等你确认后再入库。导错了也可以撤销。
+
+</td>
+<td width="50%" valign="top">
+
+📖 **[双语阅读与多版本译文](public/help/zh-CN/book-details-translation.md)**
+
+同一句话，直译好还是意译好？保留多个模型的译文，逐段对照、切换，也可以选一段或整章翻译、润色和校对。
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+🧩 **[术语、角色与记忆](public/help/zh-CN/book-details-memory.md)**
+
+把译名记进术语表，在角色设定里记录性别、别名和说话习惯。翻译时，月詠会自动参考这些条目和相关记忆，照应前文埋下的伏笔。
+
+</td>
+<td valign="top">
+
+📋 **[任务中心](public/help/zh-CN/book-details-translation.md)**
+
+在目录里选好几章，让翻译、润色和校对排队进行。你可以调整并发数，暂停或停止任务，也可以展开日志看进展。
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+💬 **[月詠助手](public/help/zh-CN/chat-assistant-guide.md)**
+
+「她第一次叫他哥哥，是在哪一章？」让月詠回书里找线索，帮你更新术语、角色、记忆和特殊指令。问起软件用法，她还会翻阅内置帮助。
+
+</td>
+<td valign="top">
+
+🔌 **[外部 Agent / MCP](public/help/zh-CN/agent-mcp-guide.md)**
+
+通过 MCP 让 Claude Code 等本地 Agent 读写书库、分块翻译。也可以用已有的 Agent 订阅额度处理整本书。
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+🔑 **[自带密钥（BYOK）](public/help/zh-CN/ai-models-guide.md)**
+
+接入 OpenAI 兼容接口、Gemini 或 Anthropic。翻译、校对与润色、术语翻译和助手可以各选模型，还能为某一本书单独指定。
+
+</td>
+<td valign="top">
+
+☁️ **[本地优先，可选同步](public/help/zh-CN/settings-guide.md)**
+
+书籍和译文存放在本机，离线也能阅读和编辑。换设备时，可用自己的 GitHub Gist 同步书库和设置。开启前请先看[隐私与数据](#隐私与数据)。
+
+</td>
+</tr>
+</table>
+
+<a name="界面预览"></a>
+
 ## 📸 界面预览
+
+### 桌面
 
 <table>
 <tr>
@@ -143,15 +154,12 @@
 </tr>
 </table>
 
-<details>
-<summary><b>平板与手机</b></summary>
-<br />
-
-平板采用原文、译文并排的双栏阅读：
+### 平板
 
 <img src="public/screenshots/zh-CN/tablet-reader.webp" alt="平板阅读器" width="100%" />
+<p align="center">原文与译文并排显示</p>
 
-手机使用底部标签栏和上滑面板：
+### 手机
 
 <table>
 <tr>
@@ -161,10 +169,11 @@
 <td width="25%"><img src="public/screenshots/zh-CN/mobile-chat.webp" alt="手机月詠助手" /></td>
 </tr>
 </table>
-
-</details>
+<p align="center">底部标签栏与上滑面板</p>
 
 <sub>截图中的演示书库取自<a href="https://www.aozora.gr.jp/">青空文库</a>的公有领域作品，封面由截图脚本生成。</sub>
+
+<a name="隐私与数据"></a>
 
 ## 🔒 隐私与数据
 
@@ -173,6 +182,8 @@
 - **密钥**：模型 API Key 随模型配置保存在本机，应用不会额外加密；开启 Gist 同步后会随模型配置一起上传。GitHub 同步 Token 只留在当前设备。
 - **本地嵌入**：记忆与章节的语义检索在浏览器或桌面版内部运行，不把文本上传到外部嵌入服务。
 - **Gist 同步**：默认关闭。开启后同步书籍、记忆、模型、封面和应用设置；AI 导入任务与草稿只留在当前设备。
+
+<a name="docs"></a>
 
 ## 📖 文档
 
@@ -247,14 +258,22 @@ bun run dev
 2. 运行时逻辑的改动先写失败的测试，再实现（测试在 `src/__tests__/`）。
 3. 界面改动在桌面、平板和手机三种宽度下验证，并遵循 [AGENTS.md](AGENTS.md) 的设备变体规则。
 
+<details>
+<summary><b>PR 检查与覆盖率</b></summary>
+
 日常 PR 检查运行 ESLint、类型检查、静态 Fallow 和受影响的测试，并单独运行 Electron 安全、卷章标题、翻译键和三语帮助测试。应用内帮助 Markdown 也走这条路径。检索评测的 `browser-retrieval.ts` 和 `event-probes.ts` 也按源码检查。涉及翻译资源、IndexedDB、章节向量或本地重排模块时，受影响测试分三片并行运行。纯文档改动跳过应用检查。仅新增或修改工作流、CI 范围选择脚本及其测试时，只运行 actionlint 和 CI 自测。混合变更还会运行相应的应用检查。删除源码、修改依赖或测试配置会触发全量检查。
 
 合并前请确认**最新提交**通过了完整检查。转为可评审、批准评审或进入合并队列时会运行全量测试和覆盖率分析。若之后又推送了代码，可在 **Actions → CI → Run workflow** 选择该分支运行。直接合并不会自动触发合并前检查。默认分支每天 03:17 UTC 生成全仓报告。
+
+</details>
 
 ## 📄 许可证
 
 [Apache License 2.0](LICENSE)
 
 <div align="center">
-<sub>Tsukuyomi · 让每一次翻页都如月光般流畅</sub>
+<img src="docs/assets/starlight.svg" width="26%" align="middle" alt="" />
+<img src="public/assistant/idle.svg" width="96" height="96" align="middle" alt="" />
+<img src="docs/assets/starlight.svg" width="26%" align="middle" alt="" /><br />
+「说好只读一章的呀……再翻一页？」
 </div>

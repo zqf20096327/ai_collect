@@ -108,6 +108,15 @@ node skills/meta/install-kit.cli.js install
 
 It uses the folder above the clone as your project, prints that assumption, and asks the rest as numbered questions (`<` goes back one step).
 
+**Optional, after the install: the `learnings-inject` mod.** The installer copies skills only and never installs mods. Many skills end by appending a lesson to a project-local `learnings.md`, and their start-of-skill step reads that file only when this mod supplied it. Without the mod, the file is never read back. Run these two commands in a terminal, replacing `<path-to-ai-dev-kit>` with the full path of your clone:
+
+```shell
+claude plugin marketplace add "<path-to-ai-dev-kit>/mods"
+claude plugin install learnings-inject@ai-dev-kit-mods --scope user
+```
+
+> **What this does, exactly.** The first command registers this kit's `mods/` folder as a local Claude Code marketplace named `ai-dev-kit-mods` (skip it if you already added it). The second installs one mod from it. The mod runs when a skill loads: it adds that skill's `learnings.md` (if one exists) to the result, once per skill per session, capped at 3000 characters. It observes and adds context only, never blocks, and fails open; it reads the `USERPROFILE` and `HOME` environment variables and makes no network calls. `--scope user` enables it for every project; use `--scope project` for the current project only. Mods run with your permissions, so read [`mods/learnings-inject`](mods/learnings-inject) first. Remove it with `claude plugin uninstall learnings-inject@ai-dev-kit-mods`. Requires Claude Code only. Other mods and the guided review: say `set up mods` ([`mod-setup`](skills/meta/mod-setup.md)).
+
 <details>
 <summary><strong>Every <code>install-kit.cli.js</code> command and flag</strong></summary>
 
@@ -138,6 +147,8 @@ Run as `node <path-to-ai-dev-kit>/skills/meta/install-kit.cli.js <command> [flag
 | `--agent-ready` | Switches on rule UI-BTN-19: a button that deletes, pays or sends carries `data-agent-confirm`, and `code-audit` checks it (`"agentReady": true` in `.claude/code-audit.json`). |
 | `--ai review=code+ollama`, `--ai goldfish=unified`, `--ai tests=ollama+unified`, `--ai image=unified`, `--ai coding=kaggle+unified` | Which outside models may do a job, so Claude spends fewer tokens: `code` is the free hidden-state scan, then `ollama`, `kaggle`, `unified` (tried in that order, Claude last). `none` is an empty list; `--yes` ticks nothing. Written to `.claude/ai-backends.json`. `--reviewer auto\|ollama\|static` still works and maps to the review list. |
 | `--usage on\|off`, `--usage-notify on\|off` | Feature-usage tracking and its one-line notices. `on` also installs and enables the `feature-usage` mod; if that step fails the install prints the two commands to run by hand. |
+| `--mods recommended\|all\|none\|a,b` | Installs Claude Code mods together with the skills they need, so a skill and the mod that enforces it are never left half installed. `recommended` is every mod whose skills, standards or context code are really in this install (`guard`, `precommit-gate`, `edit-check`, `output-compact`, `debug-nudge`, `eta-nudge`, `state-audit`, plus `standards-chain` with the standards and `marker-guard` with a context code); `all` adds every other mod whose needs are met; `none` installs nothing. A named mod pulls in the skills it needs; one that needs standards, a context code or a ready Laya is skipped with the exact fix and nothing is half installed. Needs the `claude` command; Claude Code only. The table of needs is [`install-kit.mods.json`](skills/meta/install-kit.mods.json). Without it the interactive install asks right after the skills are chosen, and a non-interactive install prints which mods pair with what was installed. |
+| `--mods-scope project\|user` | Where the mods from `--mods` are enabled. Default project. |
 | `--batch on\|off` | Installs or removes the `batch` mod at project scope. |
 | `--web-digest on\|off` | Installs or removes the `web-digest` mod at project scope (needs the `web-digest` add-on; Obscura and the free router make it work, anything missing leaves Claude's own fetch in charge). |
 | `--web-search on\|off` | Installs or removes the `web-search` mod at project scope (needs the `web-search` add-on and `UNIFIED_API_KEY`; anything missing leaves Claude's own search in charge). |
@@ -251,7 +262,7 @@ If an editor shows *Error loading webview … Could not register service worker*
 | Slash commands | type them: `/audit`, `/commit-check`, `/pickup`, `/wrap-up`, `/next tsk-note <task>` and more ([full list](#slash-commands)) |
 | A skill on purpose | type `/<skill-name>` (for example `/debug-protocol`) |
 | Optional MCP tools | say `set up MCP servers` |
-| Claude Code mods | say `set up mods` |
+| Claude Code mods | pick them in the install questions, `--mods recommended`, or say `set up mods` |
 | Git hooks for every tool | type `/githooks` |
 
 ## What's in the kit
@@ -343,7 +354,7 @@ Pipeline for a new, non-trivial ask: `intent-capture` (pin *what*) → `plan-fir
 | Skill | Purpose |
 |---|---|
 | [handover](skills/workflow/handover.md) | Session continuity via handover.md — resume cold with zero re-explaining; also hosts the agent-handover mechanism |
-| [agent-usage](skills/workflow/agent-usage.md) | Default-never Agent-tool policy — two scope-anchored exceptions, an approval gate, chaining-pattern efficiency rules |
+| [agent-usage](skills/workflow/agent-usage.md) | Default-never Agent-tool policy — two scope-anchored exceptions, an ask-before-every-dispatch rule (a plan lists its agents), chaining-pattern efficiency rules |
 | [mode-kernel](skills/workflow/mode-kernel.md) | Central table for how agent-usage/debug-protocol/coding-standards/perf-audit's stop-and-wait gates behave per session mode |
 | [debug-protocol](skills/workflow/debug-protocol.md) | Reproduce → one hypothesis → cheapest disproof; no shotgun edits |
 | [intent-capture](skills/workflow/intent-capture.md) | Goal + constraints + done-when before planning, for ambiguous asks |
@@ -563,7 +574,7 @@ Two opt-in add-ons, never installed by default. `narrate` reads Claude's replies
 
 ## Claude Code mods (all twenty)
 
-Mods are small, optional Claude Code plug-ins in [`mods/`](mods/). They run in code, so unlike skills they fire every time. Each one fails open (if it breaks, your work continues), none depends on another, and nothing in the kit needs them. Install them by saying `set up mods`; [`mod-setup`](skills/meta/mod-setup.md) reviews what each one touches first. Claude Code only.
+Mods are small, optional Claude Code plug-ins in [`mods/`](mods/). They run in code, so unlike skills they fire every time. Each one fails open (if it breaks, your work continues), none depends on another, and nothing in the kit needs them. The install offers each mod right after you choose the skill it pairs with (`--mods recommended` does the same without questions), and `node skills/meta/install-kit.cli.js mods --root <project> --mods recommended` adds them to a project that is already installed. A mod whose skill, standards or context code is missing is skipped with the fix, the skill a mod needs stays active instead of being archived, and the installer reports any enabled mod whose skill is later removed. You can still say `set up mods`; [`mod-setup`](skills/meta/mod-setup.md) reviews what each one touches first. Claude Code only.
 
 | Mod | What it does | Kind | Needs or pairs with |
 |---|---|---|---|
@@ -576,7 +587,7 @@ Mods are small, optional Claude Code plug-ins in [`mods/`](mods/). They run in c
 | `debug-nudge` | One reminder at the first failed test or build, and one at the second failed fix, to stop editing and apply `debug-protocol`; also reads failure text hidden by pipes | reminds | the `debug-protocol` skill |
 | `design-audit-offer` | After the second UI file edit in a project with a design doc or Figma context, one line asking the model to offer a UI/UX audit; never audits unasked | reminds | `ui-design` and `design-standards.md` |
 | `gap-log` | Logs each `STANDARDS GAP: <what is not covered>` line an answer contains to `.claude/standards-gaps.jsonl` (time, session, gap), so the holes in the standards pile up for the maintainer. Adds no text to the answer or the context; fails open; stops at 1 MB. Add the file to `.gitignore` if you do not want it committed. | observer | none |
-| `marker-guard` | Enforces AI-01: when a reply lacks the `[CX]` marker (which shows the user the AI has not forgotten the project context), shows one warning line beneath it; never fakes the marker | reports | the session-protocol file (`CLAUDE.md`/`AGENTS.md`) |
+| `marker-guard` | Enforces AI-01: reads the Context code the install wrote to the protocol file (bare or in square brackets) and checks only the start of every reply, in code, with no model call; when it is missing, malformed, without the code, or carries a wrong or unexpected code, shows one warning line beneath it saying which (the marker shows the user the AI has not forgotten the project context); never fakes the marker | reports | the session-protocol file (`CLAUDE.md`/`AGENTS.md`) |
 | `eta-nudge` | Reminds the agent to state a time estimate when a call is backgrounded, and every 10 minutes after the first 5 | reminds | the `plan-first` skill |
 | `skill-hint` | Matches keywords in your prompt (code, no model call) and attaches one line naming skills that may apply, once per skill per session; an archived skill is named with the `/archive restore` command to run. On a perf prompt (slow, bundle, lighthouse, page weight) it also runs `perf-audit/weigh.js` once per session and attaches the table For `debug-protocol` and `plan-first` it also asks a local model (`skill-scope/semantic.js`) when the keywords miss, and attaches one role line per session. | hints and one read-only table, never moves a skill | the skills it names; `perf-audit` for the table |
 | `learnings-inject` | Adds a skill's `learnings.md` to the Skill call result once per session, so the start-of-skill read needs no tool call | adds context | the skills' `learnings.md` step |

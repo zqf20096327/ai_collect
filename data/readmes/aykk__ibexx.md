@@ -26,7 +26,7 @@
 </p>
 
 - A coding agent harness, like Claude Code or Pi: it works in your project folder with the model you pick. The desktop app and the command line share the same sessions.
-  - Desktop app for [Windows](https://github.com/aykk/ibexx/releases/download/v0.9.5/Ibexx-0.9.5-windows-x64-setup.exe) or [Mac](https://github.com/aykk/ibexx/releases/download/v0.9.5/Ibexx-0.9.5-macos.dmg)
+  - Desktop app for [Windows](https://github.com/aykk/ibexx/releases/download/v0.9.6/Ibexx-0.9.6-windows-x64-setup.exe) or [Mac](https://github.com/aykk/ibexx/releases/download/v0.9.6/Ibexx-0.9.6-macos.dmg)
   - `curl -fsSL https://www.ibexx.dev/install.sh | sh` for the command line on Mac and Linux
   - `irm https://www.ibexx.dev/install.ps1 | iex` in PowerShell for the command line on Windows
   - `ibexx update` installs a newer release; it says once a day when one is out, unless `"update_check": false` is in your settings
@@ -41,17 +41,19 @@
   - `ibexx fork <id> <dir>` writes a save point out as a new folder
 - You decide what runs without asking: file edits, network, shell commands.
   - `--allow read,write` reads and edits without asking, and still asks before commands and the network
+  - with commands allowed, a command that names a path outside the project folder still asks first; a run with nobody to ask is not stopped
 - Keeps a long session going: past 500,000 tokens it drops the output of old tool calls, and your messages and its replies stay word for word.
   - `--shorten-at 60000` moves the mark and `--shorten-at 0` never shortens; in the app, Settings has a box for it
   - a summary is written only when nothing is left to drop
 - Climbs to a goal: it only keeps code that beats your benchmark (accuracy, speed, tests passed), checked on tests the agent never sees.
   - `ibexx climb "raise the accuracy of train.py" --score "python score.py dev" --holdout "python score.py heldout"`
   - `--score` prints the number to beat, `--holdout` scores on data the agent never sees
-  - `--hide data/heldout` keeps a folder out of the agent's sight, `--protect score.py` stops it editing the scorer
-  - `--sandbox` runs the scorer and an `--agent` command in an OS sandbox; on Windows run `ibexx sandbox setup` once first
+  - `--hide data/heldout` keeps a folder out of the agent's sight and the scorer's, in an OS sandbox; on Windows run `ibexx sandbox setup` once first. `--protect score.py` stops it editing the scorer
+  - `--sandbox` runs the held-out command and an `--agent` command in the sandbox too
   - `--judge` in place of `--score`, for a goal with no number: a fresh reviewer compares each attempt with the best so far, asked twice with the two swapped, and it is kept only when both answers name it; not yet measured against one round of work
   - the agent can read its earlier attempts whole, and `--no-attempts` leaves that out; on 9 small tasks it read them in most attempts and ended no higher ([test A](benchmarks/README.md))
   - in the app, Climb is a mode under the message box: a note typed while it climbs reaches the try that is running and every try after it
+  - a climb started in a chat is a turn of that chat: its tries start from the conversation (fresh while a file is hidden), and what came of it is told to the conversation; with Score left blank the reviewer decides
 - Keeps working until your checks pass and a fresh reviewer agrees it is done.
   - `ibexx run "<task>" --until "cargo test" --review`
   - `--until auto` uses the project's own tests; a round that breaks a passing check is undone
@@ -84,8 +86,8 @@
   - `ibexx skills` lists the skills it found
   - `--mcp name=command` starts an MCP server; `--mcp name=https://...` reaches one over HTTP
   - `--mcp-header 'name=Authorization: Bearer ${TOKEN}'` sends a token, read from that environment variable
-- Benchmarks, every run counted: on 30 real bug fixes run twice on Opus 5.5, Ibexx fixed 49 of 60, Pi 48 and Claude Code 52, too close to call; one fix cost $0.12 with Ibexx, $0.11 with Pi and $0.18 with Claude Code.
+- Benchmarks: on 30 real bug fixes run twice on Opus 5.5, Ibexx fixed 49 of 60 and Claude Code 52, too close to call; one fix cost $0.12 with Ibexx and $0.18 with Claude Code.
   - the tests, their scripts and every result, the ones Ibexx lost included: [benchmarks](benchmarks/README.md)
-- Starts in **47 ms** on Windows · **28,000** lines of Rust · **26** dependencies · Windows · macOS · Linux
+- Starts in **47 ms** on Windows · **28,300** lines of Rust · **26** dependencies · Windows · macOS · Linux
 
 Docs: [ibexx.dev/docs](https://www.ibexx.dev/docs)

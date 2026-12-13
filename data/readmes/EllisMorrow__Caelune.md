@@ -38,10 +38,14 @@ The desktop app manages data roots, Runtime components, models, knowledge-base b
 | I want to… | Start here |
 | --- | --- |
 | Install the Windows app and build my first index | [Getting Started](https://github.com/EllisMorrow/Caelune/wiki/Getting-Started) |
-| Understand Runtime, models, CPU, CUDA, or resource messages | [Runtime and Models](https://github.com/EllisMorrow/Caelune/wiki/Runtime-and-Models) |
+| Understand Runtime, models, CPU, CUDA, DirectML, or resource messages | [Runtime and Models](https://github.com/EllisMorrow/Caelune/wiki/Runtime-and-Models) |
 | Keep indexes current after editing notes | [Knowledge Bases and Live Watch](https://github.com/EllisMorrow/Caelune/wiki/Knowledge-Bases-and-Live-Watch) |
 | Connect an AI client through MCP | [MCP Integration](https://github.com/EllisMorrow/Caelune/wiki/MCP-Integration) |
 | Diagnose a problem safely | [Troubleshooting](https://github.com/EllisMorrow/Caelune/wiki/Troubleshooting) |
+
+**Upgrading from 0.7.0?** Keep your data directory, model and runtime to reuse the index. [See what changed in 0.7.1](https://github.com/EllisMorrow/Caelune/releases/tag/v0.7.1).
+
+**Optional GPU acceleration** · NVIDIA users can start with Torch + CUDA. ONNX + DirectML lets compatible AMD and Intel GPUs accelerate semantic indexing, search and reranking. [Set up and verify acceleration](https://github.com/EllisMorrow/Caelune/wiki/Runtime-and-Models#onnx-acceleration)
 
 ## Interface preview
 These v0.6.0 previews use fictional notes. Search from the console, then filter matches and inspect a passage before copying context.
@@ -80,16 +84,16 @@ Open the [latest release](https://github.com/EllisMorrow/Caelune/releases/latest
 
 ## Highlights
 
-The v0.6.0 desktop build adds optional local query history, table and card views, a reading outline and optional release checks. The download badge tracks the latest published release.
-
+- **Broad CPU and GPU support** — Choose the device that performs best for your workload under Config → Index & performance. Start with Auto or select GPU or CPU explicitly.
 - **Local-first storage** — indexes, configuration, models, logs, and Runtime payloads stay under the active local data root.
 - **Markdown and Logseq awareness** — understands Markdown content plus common Logseq properties, block references, and embeds.
+- **Reading and recall** — Switch between tables and cards, navigate long passages with the outline and focus mode, and opt into local query history and release checks.
 - **Hybrid retrieval** — combines SQLite FTS5, structure-aware scoring, LanceDB vector search, `BAAI/bge-m3`, and optional `BAAI/bge-reranker-v2-m3`.
 - **PDF and Tika extensions** — maintains separate extension indexes and returns unified results with explicit source labels. The Tika catalog exposes 1,290 format entries; real compatibility still depends on the source file and parser.
   In v0.5.12, run the desktop extension incremental update once to refresh previously indexed webpages. The update extracts article text, filters common webpage noise, and clearly reports when a task is stopping or has stopped.
 - **Event-driven live watch** — reacts to real file changes, waits for the configurable quiet period, and performs incremental updates in disposable worker processes.
 - **Visible query stages** — preparing, lexical recall, semantic recall, fusion, reranking, finalization, and context packing remain visible in the Query Console.
-- **Resource-aware execution** — Auto mode prefers a usable NVIDIA CUDA path and falls back safely when Windows Commit, physical memory, or GPU memory is insufficient.
+- **Resource-aware execution** — Auto can use CUDA or verified DirectML. Batch size adapts to memory pressure.
 - **Hardened local parsing** — runs PDF preflight and parsing in memory-capped worker subprocesses, verifies Tika/JRE checksums with `127.0.0.1` peer PID checks, and blocks out-of-root symlink escapes.
 - **Read-only MCP access** — MCP clients can inspect readiness and search, but cannot build indexes, delete data, or change configuration.
 
@@ -100,7 +104,7 @@ Caelune is local-first, not a promise that every possible workflow is permanentl
 - Source files are read for indexing; normal build and source-removal operations do not delete or rewrite the original notes or documents.
 - Downloads of Runtime components, models, Java or Tika use the network.
 - **Update checks are off by default.** Under **Config → Appearance & reading**, check manually or enable a background check about 30 seconds after startup and at most once per 24 hours while running. A small link in Config opens [GitHub Releases](https://github.com/EllisMorrow/Caelune/releases/latest) for manual download. No automatic installation.
-- Automatic checks request only the latest release’s `latest.json` from GitHub. Manual checks and fallback when the asset is missing use GitHub’s latest release API. No notes, queries, paths or unique device IDs are sent. GitHub and its download infrastructure receive normal network metadata such as IP address, request time and a generic client name. The asset download count can indicate check volume, including repeat or automated downloads. It cannot measure unique users.
+- Since v0.7.0, both modes query GitHub’s latest release API. For automatic checks only, a local marker limits requests for each release’s version-specific `latest.json` to one attempt per Windows installation across restarts and user accounts. The marker is an empty file named after the release under `%ProgramData%\Caelune\release-checks`. If the marker cannot be created, the manifest request is skipped. A failed attempt is not repeated. Clearing markers or reinstalling Windows can repeat a count. Published v0.6.0 clients may still fetch the file daily. No notes, queries, paths or unique device IDs are sent. GitHub and its download infrastructure receive normal network metadata such as IP address, request time and a generic client name. The asset download count can indicate check volume, including repeat or automated downloads. It cannot measure unique users.
 - Retrieved text leaves the app only when you copy it, export it, or explicitly let an MCP client request it.
 - Third-party AI clients and anything you paste into them remain subject to their own privacy policies.
 
@@ -112,7 +116,7 @@ Keep backups of important source material and review retrieved context before us
 2. Extract the archive and launch `Caelune.exe`.
 3. Wait for the automatic Runtime detection to finish.
 4. Choose the local data root and add one or more Markdown knowledge-base directories.
-5. Install or repair the CPU/CUDA Runtime and local models from the Runtime page when prompted.
+5. Follow the runtime and model prompts for your selected backend.
 6. Run a full build once.
 7. Search from the Query Console. Enable live watch if you want later edits to enter the index automatically.
 
@@ -123,7 +127,7 @@ Detailed instructions: [Getting Started](https://github.com/EllisMorrow/Caelune/
 - 64-bit Windows
 - Enough disk space for the application, external Runtime, local models, and indexes
 - Internet access for the initial Runtime/model downloads unless the payloads are installed manually
-- CPU execution is supported; a compatible NVIDIA GPU and driver are optional
+- CPU execution is supported. GPU acceleration requires compatible drivers and hardware.
 - Windows automatic paging-file management is recommended for large knowledge bases and local AI models
 
 The Runtime and models are external sidecars so healthy components can be reused across application versions. See [Runtime and Models](https://github.com/EllisMorrow/Caelune/wiki/Runtime-and-Models).

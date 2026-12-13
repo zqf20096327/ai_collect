@@ -11,7 +11,6 @@
   <a href="https://github.com/pivoshenko/kasetto/actions/workflows/ci.yaml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/pivoshenko/kasetto/ci.yaml?style=flat-square&logo=github&logoColor=white&label=CI&color=0a6847"></a>
   <a href="https://github.com/pivoshenko/kasetto/releases"><img alt="Release" src="https://img.shields.io/github/v/release/pivoshenko/kasetto?style=flat-square&logo=github&logoColor=white&color=4856cd&label=Release"></a>
   <img alt="Rust" src="https://img.shields.io/badge/Rust-Stable-f74c00?style=flat-square&logo=rust&logoColor=white">
-  <a href="https://github.com/pivoshenko/kasetto/blob/main/LICENSE-MIT"><img alt="License" src="https://img.shields.io/badge/License-MIT%20%7C%20Apache--2.0-0a6847?style=flat-square&logo=opensourceinitiative&logoColor=white"></a>
   <a href="https://stand-with-ukraine.pp.ua"><img alt="Stand with Ukraine" src="https://img.shields.io/badge/Stand_With-Ukraine-ffd700?style=flat-square&labelColor=0057b7"></a>
 </p>
 
@@ -21,7 +20,7 @@
 
 **About the name**
 
-Name comes from the Japanese word **カセット** (*kasetto*) - cassette. Think of Skills, MCPs, commands, subagents, instructions, and plugins as cassettes you plug in, swap out, and share across machines.
+Name comes from the Japanese word **カセット** (_kasetto_) - cassette. Think of Skills, MCPs, commands, subagents, instructions, and plugins as cassettes you plug in, swap out, and share across machines.
 
 <a href="https://twitter.com/yachima_tana/status/1647153787923234816"><img width="24" alt="Kasane Teto, artwork by yachima tana" src="https://static.zerochan.net/Kasane.Teto.1024.4077055.webp"></a> Someone commented under a Reddit post about Kasetto that the name also reminded them of **Kasane Teto** (重音テト), the virtual singer. That turns out to fit the project just as well, so both origins are canon and Teto is the patron saint of Kasetto.
 
@@ -131,20 +130,20 @@ kst doctor                  # version, paths, last sync status
 
 ## Commands
 
-| Command                   | What it does                                                                        |
-| ------------------------- | ----------------------------------------------------------------------------------- |
-| `kst init`                | Generate a starter `kasetto.yaml` (local, or `--global`)                            |
-| `kst add <source>`        | Append a source to the config and sync it in                                        |
-| `kst remove <source>`     | Drop entries from the config and prune the now-unconfigured assets (alias `rm`)     |
-| `kst lock`                | Re-resolve every source and pin it into `kasetto.lock` without installing           |
+| Command                   | What it does                                                                                   |
+| ------------------------- | ---------------------------------------------------------------------------------------------- |
+| `kst init`                | Generate a starter `kasetto.yaml` (local, or `--global`)                                       |
+| `kst add <source>`        | Append a source to the config and sync it in                                                   |
+| `kst remove <source>`     | Drop entries from the config and prune the now-unconfigured assets (alias `rm`)                |
+| `kst lock`                | Re-resolve every source and pin it into `kasetto.lock` without installing                      |
 | `kst sync`                | Install skills, MCPs, commands, subagents, and instructions, enable plugins, honoring the lock |
-| `kst list`                | Print a table of installed assets from the lock file                                |
-| `kst audit`               | Security verdicts for installed skills (skills.sh) and MCPs (OSV, deps.dev)         |
-| `kst doctor`              | Local diagnostics: version, paths, last sync status, broken skills                  |
-| `kst clean`               | Remove tracked assets of every kind for a scope; clear caches                       |
-| `kst self update`         | Fetch the latest release, verify SHA256, replace the binary in place                |
-| `kst self uninstall`      | Remove installed assets, data, and the binary                                       |
-| `kst completions <shell>` | Emit a shell completion script (`bash`/`zsh`/`fish`/`powershell`)                   |
+| `kst list`                | Print a table of installed assets from the lock file                                           |
+| `kst audit`               | Security verdicts for installed skills (skills.sh) and MCPs (OSV, deps.dev)                    |
+| `kst doctor`              | Local diagnostics: version, paths, last sync status, broken skills                             |
+| `kst clean`               | Remove tracked assets of every kind for a scope; clear caches                                  |
+| `kst self update`         | Fetch the latest release, verify SHA256, replace the binary in place                           |
+| `kst self uninstall`      | Remove installed assets, data, and the binary                                                  |
+| `kst completions <shell>` | Emit a shell completion script (`bash`/`zsh`/`fish`/`powershell`)                              |
 
 Most commands accept `--json`, `--color <auto|always|never>`, `-q`/`--quiet` (repeat for stricter silence), and `--project | --global`. `--plain` is still accepted as a deprecated alias for `--color never`.
 
@@ -162,6 +161,7 @@ When `--config` is omitted, Kasetto looks for config in this order:
 Run `kst init` to scaffold a local config, or `kst init --global` for the global one.
 
 <!-- kasetto-config:start -->
+
 ```yaml
 agent:
   - codex
@@ -220,6 +220,7 @@ plugins:
     plugins:
       - pstack
 ```
+
 <!-- kasetto-config:end -->
 
 Full key reference, merge rules, and `extends:` inheritance live in the [configuration docs](https://kasetto.dev/docs/configuration).
@@ -255,7 +256,7 @@ To pin exactly one source, use the tagged form `${kst:<source>:<ref>}`:
 - **`pass`**: Pass / GoPass
 - **`keychain`**: macOS Keychain
 
-Each external manager inherits your existing CLI session, so Kasetto stores no tokens of its own. A missing secret fails the sync (exit non-zero) unless you pass `--allow-missing-secrets`. The resolved value never lands in `kasetto.lock`, so the lock stays commit-safe. Rotated a secret? A plain `sync` won't touch the live entry, so run `kst sync --update` to push it. Full details in the [secret-injection docs](https://kasetto.dev/docs/secrets).
+A pack fetched from a remote source resolves only the placeholders you list under `secrets:` on that source in your own config, so a third-party pack cannot pick which of your secrets to send where. Placeholders in a local-path source or an inline definition resolve as written. Each external manager inherits your existing CLI session, so Kasetto stores no tokens of its own. A missing secret fails the sync (exit non-zero) unless you pass `--allow-missing-secrets`. The resolved value never lands in `kasetto.lock`, so the lock stays commit-safe. Rotated a secret? A plain `sync` won't touch the live entry, so run `kst sync --update` to push it. Full details in the [secret-injection docs](https://kasetto.dev/docs/secrets).
 
 ## Supported Agents
 
@@ -303,6 +304,6 @@ Don't see your agent? Use the `destination` field to point at any path.
 
 ## Private Repositories & Enterprise
 
-Private GitHub, GitLab, Bitbucket, Codeberg, Gitea, and self-hosted instances work via env-var tokens (`GITHUB_TOKEN`, `GITLAB_TOKEN`, `BITBUCKET_TOKEN`, `GITEA_TOKEN`, etc.). No login command, no credentials file. The same tokens apply to remote `--config` and `extends` URLs. Self-hosted Gitea and Forgejo instances named `gitea.*` or `forgejo.*` use `GITEA_TOKEN`.
+Private GitHub, GitLab, Bitbucket, Codeberg, Gitea, and self-hosted instances work via env-var tokens (`GITHUB_TOKEN`, `GITLAB_TOKEN`, `BITBUCKET_TOKEN`, `GITEA_TOKEN`, etc.). No login command, no credentials file. The same tokens apply to remote `--config` and `extends` URLs. A token goes only to its provider's own hosts over HTTPS: list a GitHub Enterprise, self-hosted GitLab, or self-hosted Gitea/Forgejo host in `KASETTO_GITHUB_HOSTS`, `KASETTO_GITLAB_HOSTS`, or `KASETTO_GITEA_HOSTS` to send it there.
 
 Full host table and auth resolution rules in the [authentication docs](https://kasetto.dev/docs/authentication).

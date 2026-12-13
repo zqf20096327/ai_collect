@@ -1,35 +1,57 @@
-# <img src="docs/assets/logo.svg" width="40" height="40" alt="" align="top"> Cody
+<div align="center">
 
-[![Latest release](https://img.shields.io/github/v/release/SASUKE40/cody?color=3155ed)](https://github.com/SASUKE40/cody/releases/latest)
-[![Rust](https://img.shields.io/badge/Rust-edition_2024-995231?logo=rust)](Cargo.toml)
-[![One tool](https://img.shields.io/badge/one_tool-code-3155ed)](docs/reference.md#how-it-works)
-[![GitHub stars](https://img.shields.io/github/stars/SASUKE40/cody?style=flat)](https://github.com/SASUKE40/cody/stargazers)
+<img src="docs/assets/logo.svg" width="96" height="96" alt="Cody logo">
 
-A Rust coding agent built around one persistent Python session.
+# Cody
 
-[Website](https://sasuke40.github.io/cody/) · [Docs](docs/reference.md) · [Build from source](docs/reference.md#build-from-source) · [Benchmarks](docs/reference.md#compare-cody-and-pi) · [TLA+ model](spec/README.md)
+Cody is a coding agent for the terminal and desktop.<br>
+It uses one Python tool, [`code`](docs/reference.md#how-it-works), to edit files and run tests.
 
-## Quick start
+[![Latest release](https://img.shields.io/github/v/release/SASUKE40/cody?color=14171f&label=release)](https://github.com/SASUKE40/cody/releases/latest)
+[![GitHub stars](https://img.shields.io/github/stars/SASUKE40/cody?color=14171f&style=flat)](https://github.com/SASUKE40/cody/stargazers)
 
-Linux or macOS (x86-64 or ARM64) with Python 3 and curl.
+[Website](https://sasuke40.github.io/cody/) · [Reference](docs/reference.md) · [Benchmarks](docs/reference.md#compare-cody-and-pi) · [TLA+ model](spec/README.md)
+
+</div>
+
+## Install
+
+Install [Python 3](https://www.python.org/downloads/).
+
+On Linux or macOS, run this command in a terminal.
 
 ```sh
 curl -fsSL https://github.com/SASUKE40/cody/releases/latest/download/install.sh | sh
 ```
 
-Add `~/.local/bin` to your `PATH` if needed. [View providers](docs/reference.md#choose-a-model) with `cody --providers`.
+[Windows CLI](https://github.com/SASUKE40/cody/releases/latest/download/cody-windows-x86_64.exe) · [Desktop downloads](https://github.com/SASUKE40/cody/releases/latest) · [Build from source](docs/reference.md#build-from-source)
 
-**Use an isolated workspace.** Cody runs code with your permissions. [`--ask`](docs/reference.md#permissions) prompts before each tool call.
+## Quick start
+
+1. Open a terminal in your project folder.
+2. Set your [API key](docs/reference.md#providers-and-keys). This example uses Gemini and Bash.
+
+   ```sh
+   export GEMINI_API_KEY="your-api-key"
+   ```
+
+3. Run `cody` to start a chat.
+4. Enter a task such as `Fix the failing test in cart.py`.
+
+To use an [existing account](docs/reference.md#accounts), skip step 2. Type `/login` before you enter a task.
+
+### Run one task
 
 ```sh
-# With GEMINI_API_KEY set
-cody --ask --provider gemini "Fix the failing test"
-
-# With Ollama running and qwen3 installed
-cody --ask --model ollama/qwen3 "Explain this project"
+cody --ask "Run the tests"
 ```
 
-Run `cody` to chat or [`cody --continue`](docs/reference.md#sessions-and-steering) to resume.
+## [Cody Desktop](desktop/README.md)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/desktop-dark.png">
+  <img src="docs/assets/desktop-light.png" width="760" alt="Cody corrects a discount calculation in cart.py. All 14 tests pass.">
+</picture>
 
 ## Star history
 

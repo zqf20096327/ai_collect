@@ -5,7 +5,7 @@
 > **MIT License; your outputs remain yours.** You may use, modify, redistribute and sell the app, including in paid products and services, without individual permission from FURU. Retain the copyright and MIT license notices in copies or substantial portions of the software. External API fees and third-party terms are separate. / **アプリはMITライセンス。成果物の権利は従来どおり利用者に帰属します。** アプリの利用・改変・再配布・販売、有料商品やサービスへの組み込みに、FURUへの個別許可は不要です。ソフトウェアの複製または重要な部分には著作権表示とMITの許諾表示を残してください。外部API料金と第三者の条件は別です。
 
 
-> Current source version: **v8.7.2** / 現在のソース版: **v8.7.2**
+> Current source version: **v8.7.3** / 現在のソース版: **v8.7.3**
 
 MCP-compatible production AI can use this same manga engine to create multipage works in color or monochrome, carry character/prop/background references across pages, and save PNG + JSON. / MCP対応の制作AIから同じ漫画エンジンを使い、人物・小道具・背景を引き継いだカラー／白黒の複数ページ作品を作り、PNG＋JSONで保存できます。
 
@@ -299,6 +299,8 @@ OpenAI and Gemini support free composition with four to eight panels in color or
 
 In OpenAI free layout, ask for diagonal borders or a distinct inset panel in STEP2. For direct control, edit the `PageComposition` line before the first panel. Use `layout:"free"` and give each frame its page position and size (`x,y,w,h`). Add `corners` as four local 0–1 points clockwise from top left for a slanted frame. Add `insetOf` with the enclosing panel number for a fully contained inset, then place it immediately after its parent in the reading order. A character can cross a shared diagonal border. Rebuild STEP3 before generating in STEP4. / OpenAIの自由配置では、STEP2で斜め枠や独立した差し込み小コマを希望できます。直接指定する場合は、最初のコマの前にある `PageComposition` を編集します。`layout:"free"` とし、各コマの位置と大きさを `x,y,w,h` で指定します。斜め枠は `corners` にコマ内の0〜1座標を左上から時計回りに4点指定します。差し込みは枠全体を親コマの内側に置き、`insetOf` に親番号を入れて読順で親の直後に並べます。斜めの共有辺にも人物の枠越えを指定できます。編集後はSTEP3を作り直してからSTEP4で生成します。
 
+If a new STEP2 draft places the large panel to the left of a reaction that comes after it, STEP2 can correct the reading order by moving rectangular frames in the affected section. It keeps panel sizes, the numbered script, and any supported crossings, then checks the corrected composition again. Review the accepted script before STEP3. Layouts with explicit placement or effects that need a fixed edge still use the layout check and STEP2 retry. / 新しいSTEP2台本で、大ゴマの後に読む反応コマが大ゴマの右に来た場合などは、対象部分の矩形枠の位置を補正できます。枠の大きさ・コマ番号付きの台本・補正可能な枠越えの指定を保ち、構成を再検査します。STEP3へ進む前に採用された台本を確認してください。枠の位置を指定した場合や、特定の辺が必要な演出がある場合は、引き続き配置検査とSTEP2の再試行が働きます。
+
 For a large foreground figure, list the panels it overlaps in `foregrounds.over`. In `placement`, name the body part and edge and reserve space where the same contour stays visible on both sides of the border. STEP3 draws that crossing as part of the source pose and keeps each receiving scene's own actions and dialogue. / 大きな前景の人物を描くときは、`foregrounds.over` に重なるコマを並べます。`placement` には、越える部位と辺、同じ輪郭を枠の内外で追える余白を書きます。STEP3では越境する身体を元コマの姿勢につなぎ、重なり先の場面の動作と台詞を保ちます。
 
 For MCP production, use the same line in the page script and read back the saved script and drawing prompt before generation. For a local change, open the editor under the finished page and select a panel. / MCP制作でもページ台本に同じ行を記し、作画前に保存済み台本と描画指示を読み戻します。部分修正は完成原稿の「ページ全体／コマを選んで修正」を開き、「コマごと」を選びます。
@@ -470,8 +472,4 @@ STEP1の上にある「サンプルキャラシート２枚を読み込む」は
 
 Large OpenAI Vision batches are prepared for transfer without replacing the originals. The app first keeps their dimensions and uses a white background and high-quality encoding; it reduces dimensions only if the batch still exceeds its transfer budget. Reference IDs and image order stay unchanged. This preparation applies to analysis input, not to the saved source files. / OpenAIの画像解析へ大容量の資料を送る場合は、原本を保持して送信画像だけを調整します。まず解像度を保った白地化・高品質の圧縮を行い、それでもアプリの送信容量を超える場合だけ縮小します。資料IDと並び順は変えず、保存済みの原本を上書きしません。
 
-Dialogue and page-layout safeguards / 台詞とコマ割り: Printable dialogue is kept separate from speaker routing metadata, with malformed quotes rejected before copying or API submission. In four-panel mode, both provider prompts retain four full-width horizontal panels in one vertical column, including after long-prompt compaction. Rebuild STEP3 after changing the script or settings. Both image generation and QA can make mistakes; visual inspection of the actual image remains necessary. / 台詞本文と話者メタデータを分離し、括弧が壊れた本文はコピー・API送信前に拒否します。4コマモードでは両provider・長文圧縮後も、横長4コマを縦1列に積む指定を保持します。台本や設定を変更したらSTEP3でプロンプトを再構築してください。生成AIの描画と画像QAには誤りが残り得るため、実画像の目視確認は必要です。
-
-Gemini quality review compares the image transcription and balloon order with the final prompt used for generation, including dialogue edits made there before generation. / Geminiの画像検査では、画像から転記した台詞と吹き出しの読順を、生成に使った最終プロンプトと照合します。生成前に最終プロンプトで編集した台詞も照合対象です。
-
-STEP2 accepts camera origins rela
+Dialogue and page-layout safeguards / 台詞とコマ割り: Printable dialogue is kept separate from speaker routing metadata, with malformed quotes rejected before copying or API submission. In four-panel mode, both provider prompts retain four full-width horizontal panels in one vertical column, including after l

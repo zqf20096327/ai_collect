@@ -2,10 +2,10 @@
   <img src="https://raw.githubusercontent.com/Jacksunwei/agy-companion/main/plugin/assets/logo.svg" width="88" height="88" alt="Antigravity Companion logo" />
 </p>
 
-<h1 align="center">❤️ Antigravity Companion ❤️</h1>
+<h1 align="center">Antigravity Companion</h1>
 
 <p align="center">
-  <strong>A tiny, blazing-fast Rust proxy that plugs the AI subscriptions you already pay for into Antigravity.</strong><br />
+  <strong>A tiny, Rust-implemented Antigravity plugin that connects the AI subscriptions you already pay for.</strong><br />
   Use your <strong>ChatGPT</strong> (OpenAI Codex) plan, <strong>Ollama Cloud</strong> account, <strong>OpenRouter</strong> key, <strong>OpenCode Go</strong> subscription, and <strong>Gemini API</strong> key in Antigravity's native model picker — next to your built-in models — with live context, prompt-cache, and cost tracking.
 </p>
 
@@ -39,39 +39,41 @@
 </p>
 
 <table>
-  <thead>
+  <tbody>
     <tr valign="top">
-      <td align="center" width="25%">
+      <td align="center" width="50%">
         <strong>Model Picker</strong><br />
         <sub>Built-in, AI Studio, Codex, Ollama &amp; OpenRouter</sub>
       </td>
-      <td align="center" width="25%">
+      <td align="center" width="50%">
         <strong>Settings</strong><br />
         <sub>Connect ChatGPT, Ollama, OpenRouter, OpenCode Go &amp; Gemini</sub>
       </td>
-      <td align="center" width="25%">
+    </tr>
+    <tr valign="middle">
+      <td align="center" width="50%">
+        <img src="https://raw.githubusercontent.com/Jacksunwei/agy-companion/main/docs/assets/model-picker.png" width="370" alt="Antigravity's native model picker showing built-in Gemini and Claude models alongside AI Studio, OpenAI Codex, and Ollama Cloud models with provider icons and a checkmark on the selected Ollama Cloud model" />
+      </td>
+      <td align="center" width="50%">
+        <img src="https://raw.githubusercontent.com/Jacksunwei/agy-companion/main/docs/assets/settings.png" width="420" alt="Settings tab — connect ChatGPT, Ollama Cloud, OpenRouter, and Gemini API, check your usage allowance and spend limits, and choose enabled models" />
+      </td>
+    </tr>
+    <tr valign="top">
+      <td align="center" width="50%">
         <strong>Monitor</strong><br />
         <sub>Live context, cache hits &amp; cost</sub>
       </td>
-      <td align="center" width="25%">
+      <td align="center" width="50%">
         <strong>Usage</strong><br />
         <sub>Multi-day spend &amp; cache savings</sub>
       </td>
     </tr>
-  </thead>
-  <tbody>
-    <tr valign="top">
-      <td align="center" width="25%">
-        <img src="https://raw.githubusercontent.com/Jacksunwei/agy-companion/main/docs/assets/model-picker.png" alt="Antigravity's native model picker showing built-in Gemini and Claude models alongside AI Studio, OpenAI Codex, and Ollama Cloud models with provider icons and a checkmark on the selected Ollama Cloud model" />
+    <tr valign="middle">
+      <td align="center" width="50%">
+        <img src="https://raw.githubusercontent.com/Jacksunwei/agy-companion/main/docs/assets/monitor.png" width="420" alt="Monitor tab — live context fill, prompt cache hit rate, call health, and per-model breakdown" />
       </td>
-      <td align="center" width="25%">
-        <img src="https://raw.githubusercontent.com/Jacksunwei/agy-companion/main/docs/assets/settings.png" alt="Settings tab — connect ChatGPT, Ollama Cloud, OpenRouter, and Gemini API, check your usage allowance and spend limits, and choose enabled models" />
-      </td>
-      <td align="center" width="25%">
-        <img src="https://raw.githubusercontent.com/Jacksunwei/agy-companion/main/docs/assets/monitor.png" alt="Monitor tab — live context fill, prompt cache hit rate, call health, and per-model breakdown" />
-      </td>
-      <td align="center" width="25%">
-        <img src="https://raw.githubusercontent.com/Jacksunwei/agy-companion/main/docs/assets/usage.png" alt="Usage tab — 7-day token and cost chart with model and provider breakdown" />
+      <td align="center" width="50%">
+        <img src="https://raw.githubusercontent.com/Jacksunwei/agy-companion/main/docs/assets/usage.png" width="420" alt="Usage tab — 7-day token and cost chart with model and provider breakdown" />
       </td>
     </tr>
   </tbody>
@@ -83,15 +85,15 @@
 
 - **One model picker for every subscription** — Your **ChatGPT** plan, **Ollama Cloud** account, **OpenRouter** key, **OpenCode Go** subscription, and **Gemini API** key appear in Antigravity's native model picker, right beside the built-in Antigravity models. Switch between them mid-project instead of leaving your editor. *(Microsoft Copilot, local Ollama, and other OpenAI-compatible endpoints are next.)*
 - **Tiny and fast by construction** — One static Rust executable, with the entire side-panel UI compiled into the binary. Nothing else to install — no Node, Python, or Electron at runtime. It starts with Antigravity and answers on loopback.
-- **Byte-for-byte on the path that matters** — Gemini API requests are forwarded untouched, so implicit prompt caching keeps working and cache discounts still apply. Proxy-provided models are translated in one hop and metered for input, cached, and output tokens.
+- **Byte-for-byte on the path that matters** — Gemini API requests are forwarded untouched, so implicit prompt caching keeps working and cache discounts still apply. Connected third-party models are translated in one hop and metered for input, cached, and output tokens.
 - **Live context, cache, and spend** — A native **Monitor | Usage | Settings** panel shows context-window fill, prompt-cache savings, per-model breakdowns, and daily/monthly cost. It records traffic for built-in Antigravity models even before you connect an account.
-- **No middleman** — Requests go straight from your machine to the provider you configured, through a proxy that binds `127.0.0.1` only. Credentials stay in local owner-only files.
+- **No middleman** — Requests go straight from your machine to the provider you configured, through a local plugin sidecar that binds `127.0.0.1` only. Credentials stay in local owner-only files.
 
 ---
 
 ## How it works
 
-Antigravity speaks the Gemini API. Antigravity Companion runs a local proxy that Antigravity points at: Gemini API traffic is passed through byte-for-byte, and OpenAI Codex, Ollama Cloud, OpenRouter, and OpenCode Go turns are translated in one hop. The same stream feeds the side panel, which is how model picker entries, token usage, prompt-cache hits, and cost stay in sync. One Rust process, one loopback port, no cloud service in the middle.
+Antigravity speaks the Gemini API. Antigravity Companion runs as a local Antigravity plugin sidecar on loopback: Gemini API traffic is passed through byte-for-byte, and OpenAI Codex, Ollama Cloud, OpenRouter, and OpenCode Go turns are translated in one hop. The same stream feeds the side panel, which is how model picker entries, token usage, prompt-cache hits, and cost stay in sync. One Rust process, one loopback port, no cloud service in the middle.
 
 ---
 
@@ -111,7 +113,7 @@ Antigravity speaks the Gemini API. Antigravity Companion runs a local proxy that
 
 The curated Ollama Cloud catalog is **DeepSeek V4 Pro**, **DeepSeek V4.1 Flash**, **Gemma 4 31B**, **GLM-5.3**, **GLM-5.3 Flash**, **GPT-OSS 120B**, **Hunyuan 4**, **Kimi K3.1 Pro**, **MiMo V2.6 Pro**, **MiniMax M3.1 Flash**, **Mistral Large 4**, and **Muse Spark Open** — four enabled by default. In the picker each appears with an `(Ollama)` suffix. Each entry carries its publisher, context window, the thinking-effort levels that model actually supports (for example `low`/`medium`/`high`/`max`, or an on/off thinking toggle), and a list-price rate card in its tooltip so you can see cost per 1M tokens before you pick it.
 
-OpenCode Go models are listed straight from OpenCode's public model catalog and refreshed every few hours, so new models show up without a companion update. They appear with an `(OpenCode Go)` suffix; **DeepSeek V4.1 Flash** and **Muse Spark 1.3** are enabled by default, and you can switch on any other model in **Settings**. Models that OpenCode Go serves only through Anthropic- or Gemini-native APIs are not offered yet.
+OpenCode Go models are listed straight from OpenCode's public model catalog and refreshed every few hours, so new models show up without a companion update. They appear with an `(OpenCode Go)` suffix; **DeepSeek V4.1 Flash** and **Kimi K3.1 Pro** are enabled by default, and you can switch on any other model in **Settings**. Models that OpenCode Go serves only through Anthropic- or Gemini-native APIs are not offered yet.
 
 ---
 
@@ -169,13 +171,13 @@ See [`docs/design/dock-launcher-and-install.md`](https://github.com/Jacksunwei/a
    - **Ollama Cloud:** Paste your [Ollama API key](https://ollama.com/settings/keys), click **Save**, then **Test** to confirm the connection. Toggle the curated models you want in your picker. The same card shows how much of your included usage allowance is left and when it resets, plus a purchased-credit balance only when your account has one.
    - **OpenRouter:** Paste your [OpenRouter API key](https://openrouter.ai/settings/keys), click **Save**, then **Test**. Toggle curated frontier models or search OpenRouter's live catalog (`Coding-ready`, `Vision`, `ZDR`, `:free`) with live `$/1M` pricing, and optionally turn on **Zero Data Retention (ZDR)** to enforce zero-retention routing.
    - **Gemini API:** Paste your [Gemini API key](https://aistudio.google.com/api-keys) and click **Save** — your enabled Gemini models appear right alongside Antigravity's built-in models.
-4. **Pick a model and work** — open the model picker and choose any enabled proxy model, or switch back to a built-in Antigravity model mid-conversation.
+4. **Pick a model and work** — open the model picker and choose any enabled plugin model, or switch back to a built-in Antigravity model mid-conversation.
 
 ---
 
 ## Privacy & Security
 
-Antigravity Companion runs strictly locally — the proxy binds `127.0.0.1` only and re-checks its bound address before serving. Provider API keys are stored outside your main config in owner-only files, local usage tracking records token counts, model and provider attribution, latency, and identifiers for correlating requests — never prompt or response text — and there is no companion cloud service between you and the provider. See [`SECURITY.md`](https://github.com/Jacksunwei/agy-companion/blob/main/SECURITY.md) for vulnerability reporting and security details.
+Antigravity Companion runs strictly locally — the plugin sidecar binds `127.0.0.1` only and re-checks its bound address before serving. Provider API keys are stored outside your main config in owner-only files, local usage tracking records token counts, model and provider attribution, latency, and identifiers for correlating requests — never prompt or response text — and there is no companion cloud service between you and the provider. See [`SECURITY.md`](https://github.com/Jacksunwei/agy-companion/blob/main/SECURITY.md) for vulnerability reporting and security details.
 
 ---
 

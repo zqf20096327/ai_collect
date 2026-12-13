@@ -1,10 +1,8 @@
 # Microsoft Work IQ — Plugin Marketplace
 
-> The official Microsoft Work IQ plugin collection for GitHub Copilot ✨
+> The official Microsoft Work IQ plugin collection for GitHub Copilot and other agents. ✨
 
-Extend the power of GitHub Copilot with Work IQ plugins — MCP servers, skills, and tools that connect AI assistants to your Microsoft 365 data.
-
-> ⚠️ **Public Preview:** Features and APIs may change.
+Extend the power of agents with Work IQ plugins — MCP server, skills, and tools that connect AI assistants to your Microsoft 365 data.
 
 To access Microsoft 365 tenant data, the WorkIQ CLI and MCP Server need to be consented to permissions that require administrative rights on the tenant. On first access, a consent dialog appears. If you are not an administrator, contact your tenant administrator to grant access.
 
@@ -15,8 +13,8 @@ For more information, see Microsoft's [User and Admin Consent Overview](https://
 ## 📋 Prerequisites
 
 The `workiq` plugin connects to a hosted MCP endpoint; it does not need a local
-Node.js runtime or launch an NPX server. Tenant consent and appropriate Microsoft
-365 licensing are still required.
+Node.js runtime or launch an NPX server. Tenant consent and tenant billing must
+be setup prior to using Work IQ.
 
 **Node.js 18+** is needed for the separate local WorkIQ CLI and CLI-backed
 productivity skills below. Optional WorkIQ Files CLI transfers require
@@ -52,11 +50,12 @@ You: Find documents I worked on yesterday
 
 ## Migrating from workiq-preview
 
-Stable **3.0.0** replaces stable **2.0.2** with retrieve-first evidence gathering
+Stable **3.0.0** replaced stable **2.0.2** with retrieve-first evidence gathering
 and local synthesis, explicit Copilot/named-agent delegation, progressive
 guidance and exact entity operations. Retrieval availability remains
 tenant-dependent; installation does not enable it, and missing retrieval never
-silently falls back to `ask`. See the [stable plugin guide](plugins/workiq/README.md).
+silently falls back to `ask`. Stable **3.7.3** keeps this model; see the
+[changelog](plugins/workiq/CHANGELOG.md) and the [stable plugin guide](plugins/workiq/README.md).
 
 The public `workiq-preview` package is retired. Remove an existing installation
 before installing/updating stable, since older preview skills claim
@@ -189,7 +188,7 @@ workiq mcp
 
 | Plugin | Description |
 |--------|-------------|
-| [**workiq**](./plugins/workiq/) | **3.0.0:** Source-based retrieval and local synthesis, explicit delegation, and structured Microsoft 365 reads/writes. |
+| [**workiq**](./plugins/workiq/) | **3.7.3:** Native SharePoint reads, Copilot connector routing, source-based retrieval and local synthesis, explicit delegation, and structured Microsoft 365 reads/writes. |
 | [**microsoft-365-agents-toolkit**](./plugins/microsoft-365-agents-toolkit/) | Toolkit for building and evaluating M365 Copilot declarative agents — scaffolding, manifest authoring, capability configuration, and eval workflows. |
 | [**workiq-productivity**](./plugins/workiq-productivity/) | Read-only WorkIQ productivity insights — email triage, meeting costs, org charts, channel audits, and more. |
 

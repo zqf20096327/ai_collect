@@ -51,8 +51,15 @@
 
 ## Download & Run
 
-### 1. macOS Apple Silicon App (Double-Click, Zero Terminal)
-Download **`PodLocal-macOS-AppleSilicon.zip`** from the latest [GitHub Release](https://github.com/JinghaoZhao/podlocal/releases), unzip, and double-click **`PodLocal.app`** — automatically bootstraps `uv`, launches the local Web Reader, and opens `http://127.0.0.1:8765`.
+### 1. Native Desktop Apps (Standalone Window, Zero Browser Popups)
+Download the compiled installer for your OS from the latest [GitHub Release](https://github.com/JinghaoZhao/podlocal/releases/latest):
+
+| Platform | Download | Notes |
+| --- | --- | --- |
+| **macOS (Apple Silicon & Intel)** | **[`PodLocal-macOS-Universal.dmg`](https://github.com/JinghaoZhao/podlocal/releases/latest/download/PodLocal-macOS-Universal.dmg)** | Native SwiftUI Universal `.app` — **Developer ID signed & Apple Notarized** (zero Gatekeeper warning, zero browser redirect) |
+| **macOS & iOS / iPadOS Beta** | **[Join Apple TestFlight →](https://testflight.apple.com/join/AHvpt3Fr)** | Official Apple-signed native SwiftUI app for iPhone, iPad & Mac |
+| **Windows (x64)** | **[`PodLocal-Windows-x64-Setup.exe`](https://github.com/JinghaoZhao/podlocal/releases/latest/download/PodLocal-Windows-x64-Setup.exe)** | Standalone native-window desktop installer (WebView2, zero Python required) |
+| **Linux (x86_64)** | **[`.AppImage`](https://github.com/JinghaoZhao/podlocal/releases/latest/download/PodLocal-Linux-x86_64.AppImage)** · **[`.deb`](https://github.com/JinghaoZhao/podlocal/releases/latest/download/PodLocal-Linux-x86_64.deb)** | Standalone native-window desktop app (WebKitGTK, zero Python required) |
 
 ### 2. Zero-Clone 1-Liner (`uvx` — macOS / Linux)
 Try the full interactive Web Reader in seconds with zero `git clone` and zero venv setup:
@@ -161,6 +168,7 @@ Open **`⚙️ Settings` (`⌘,`)** in the Web Reader to pick any provider in 1 
   - **Speech Recognition (ASR)**: [`mlx-community/Qwen3-ASR-1.7B-8bit`](https://huggingface.co/mlx-community/Qwen3-ASR-1.7B-8bit) via `mlx-audio` — `35.91s` for 234 turns / 20,940 chars (~93× RT), excelling at English, Mandarin, Japanese, Korean, and mid-sentence code-switching.
 - **Cross-Platform Fallback (`--asr-backend faster-whisper`, automatic on Linux / Windows / Docker)**:
   - Lazy imports keep zero Apple-specific dependencies outside macOS arm64, using `faster-whisper` (`int8` on CPU / `float16` on NVIDIA CUDA).
+  - **Zero-Token Cross-Platform Speaker Diarization (`--backend sherpa-onnx` or automatic fallback)**: Install `pip install 'podlocal[whisper,diarize-onnx]'` to enable open-weight [Sherpa-ONNX](https://github.com/k2-fsa/sherpa-onnx) Pyannote 3.0 segmentation + 3D-Speaker embeddings on Linux, Windows, and Docker with **zero `HF_TOKEN`** required.
 
 ---
 

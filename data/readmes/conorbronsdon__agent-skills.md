@@ -20,6 +20,8 @@ Production-tested agent skills. Drop-in markdown files that teach a coding agent
 
 These are patterns I built for my own daily work and generalized for anyone to use. They work with Claude Code out of the box, install into Codex, Cursor, and OpenCode with one flag (see [Other agents](#other-agents)), and follow the [agentskills.io](https://agentskills.io) standard where applicable. The through-line is trust infrastructure for agents — mostly its proportionate-review leg: review scaled to what a mistake would cost, from a quick drift check after parallel sessions to a full adversarial multi-agent pass before a high-stakes merge.
 
+[Skill tests and upstream drift checks](docs/drift.md) run on pull requests and weekly.
+
 ## Field skills
 
 [Eight additional workflows](field-skills/README.md) cover interview prep, content repurposing, fact checking, decision reviews, repository health, context diagnostics, skill audits and behavior tests. They use a separate installer and are outside the nine-skill ClawHub manifest. Preview the destination with `python3 field-skills/install.py /path/to/project/.agents/skills --dry-run`.
@@ -68,13 +70,26 @@ That's the whole installation: the directory name becomes the command, supportin
 Or use the bundled installer, which also handles updates and drift checks against your installed copies:
 
 ```bash
+./install.sh --dry-run install ssot-check ~/my-project
 ./install.sh install ssot-check ~/my-project     # copy in
+./install.sh status ~/my-project                 # check every installed collection skill
 ./install.sh diff    ssot-check ~/my-project     # what changed upstream since you installed?
 CONFIRM_UPDATE=yes ./install.sh update ssot-check ~/my-project     # refresh
 TARGET_SCOPE=user ./install.sh install reconcile # install to the user-level skills dir
 ```
 
 Diff exits 0 for identical copies and 1 for differences. An update that changes files requires `CONFIRM_UPDATE=yes` after reviewing the diff. The previous directory is kept next to the skills root. Its path is printed during the update.
+
+Use `--dry-run` before `install`, `update` or `uninstall` to preview without writing.
+A confirmed `uninstall` moves the directory to a backup outside the skills root,
+including any local additions. Restore it by moving the printed backup back to
+its original path once the destination is vacant.
+
+`status` checks installed copies of this collection, including companion files.
+It ignores unrelated and uninstalled skills. Exit 0 means no differences
+found, 1 indicates changed copies, and 2 indicates a comparison or path
+problem. For a user installation, omit the project argument and use
+`TARGET_SCOPE=user ./install.sh status`.
 
 ### Other agents
 
@@ -139,7 +154,7 @@ Use after merging worktree branches, after crashes, or whenever something feels 
 
 Drift auditor for facts that are canonical in one file but hand-copied into others (episode counts, prices, subscriber numbers, versions). Discover mode scans the repo for drift-prone values and proposes a `.ssot.yaml` manifest mapping each fact to its canonical file and known copies, with regex capture groups so values can be extracted and compared. Check mode reads the manifest, verifies every copy against the canonical value, and reports IN SYNC / DRIFTED / CANONICAL MOVED / UNVERIFIED with `file:line` evidence and proposed diffs. Never auto-applies fixes. Reads cross-repo copies (a landing page in a sibling clone) without writing to those repos, and ends with a one-line summary built for a pre-commit habit.
 
-Use before commits that touch docs, after updating any canonical number, or on any repo with a "grep for other files with this number" rule that people forget to follow. A separate, tool-backed take on the same problem lives at [ssot-check](https://github.com/conorbronsdon/ssot-check): a deterministic stdlib CLI with a pre-commit hook and a GitHub Action. The two have diverged and neither tracks the other — pick the CLI when you want reproducible, CI-enforceable checks, and this skill when you want the model to do the curation and interpretation.
+Use before commits that touch docs, after updating any canonical number, or on any repo with a "grep for other files with this number" rule that people forget to follow. A separate, tool-backed take on the same problem lives at [context-drift](https://github.com/conorbronsdon/context-drift): a deterministic stdlib CLI with a pre-commit hook and a GitHub Action. The two have diverged and neither tracks the other — pick the CLI when you want reproducible, CI-enforceable checks, and this skill when you want the model to do the curation and interpretation.
 
 ### [Recover](recover/)
 
@@ -206,7 +221,7 @@ Skills that graduated out of this repo into their own:
 - **[agent-workspace](https://github.com/conorbronsdon/agent-workspace)** — Session management, reconcile, and recover as one package with a configurable state layout
 - **[agent-skill-builder](https://github.com/conorbronsdon/agent-skill-builder)** — Standalone home of the skill-creator here: adds a machine-checkable validator and weekly spec-drift CI
 - **[eval-integrity](https://github.com/conorbronsdon/eval-integrity)** — The benchmark audit as 36 scoreable sub-checks, with a JSON result schema and fixtures
-- **[ssot-check](https://github.com/conorbronsdon/ssot-check)** — The drift auditor as a deterministic CLI, pre-commit hook, and GitHub Action
+- **[context-drift](https://github.com/conorbronsdon/context-drift)** — The drift auditor as a deterministic CLI, pre-commit hook, and GitHub Action
 
 Skills built standalone:
 

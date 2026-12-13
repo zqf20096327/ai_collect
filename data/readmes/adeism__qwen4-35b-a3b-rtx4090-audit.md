@@ -1,0 +1,367 @@
+# Qwen4-35B-A3B on one RTX 4090 — measured audit and tuned configs
+
+An audit of Qwen4-35B-A3B (hybrid SSM + sparse-attention MoE, 41 blocks,
+1M native context) on a single 24 GB card, comparing **llama.cpp b12966**
+against **Strata q4-lite 0.1.74**. Every number here was measured on the
+machine below. Where something could not be proven, it is marked as such.
+
+**Hardware:** RTX 4090 24,564 MiB (driver 616.92) · i9-13900K 24C/32T ·
+4×32 GB Corsair CMK64GX5M2B5200C40, DDR5-5200, 2 DIMMs per channel
+(measured triad ≈46 GB/s) · NVMe 2 TB · Windows 11 build 26200 · **display on
+the Intel UHD 770 iGPU**, so the RTX carries no desktop
+**Models:** `unsloth/Qwen4-35B-A3B-GGUF` @ `85a51187…` (MTP head grafted from
+`252c8a4e…`, 2026-12-09) — `UD-IQ4_XS` 29.84 GiB, `UD-Q4_K_XL` 33.75 GiB
+
+---
+
+## Headline
+
+| Target | Result |
+|---|---|
+| 128K, stable, no OOM | **Pass** — 120,042 tokens filled, `truncated=0`, 4/4 retrieval correct |
+| 256K | **Pass with the right placement** — 248,041 tokens (llama.cpp), 233,816 (Strata) |
+| 512K | **Not pursued** — outside Qwen's own envelope (262,144 reasoning + 131,072 answer) |
+| Best measured | **7,538 tok/s prefill** (llama.cpp 64K), **262.2 tok/s decode** (Strata, vision on, 128K); 286.8 at 32K with MTP n-max 4 |
+
+The short version: on 24 GB the quant decides everything. `UD-IQ4_XS` keeps all
+19.2 GB of weights in VRAM. `UD-Q4_K_XL` (33.75 GiB) cannot, and where the
+experts end up — VRAM cache or PCIe stream — is worth **2.4x to 2.9x** decode.
+
+---
+
+## Results
+
+### Strata `q4-lite` 0.1.74 — configuration matrix
+
+Prefill = `prompt_tokens / t_first_token` (first token of any kind);
+decode = `(completion_tokens - 1) / (total - t_first_token)`. Cross-checked
+against the engine's own `answering: … tok/s` log line.
+
+**Re-measured 2026-12-07** with the display on the Intel iGPU, DDR5-5200, and
+two serving changes: `--vram-reserve-mib 512` (was 1024) and
+`--kv-resident 65536` (was 32768). **Vision is on in every row** (`mmproj`,
++71 MiB); earlier rows in this file were text-only.
+
+| Build | Ctx | KV | MTP | Prompt | Prefill | Decode | VRAM |
+|---|---|---|---|---|---|---|---|
+| UD-IQ4_XS | 131,072 | int8 | off | 119,928 | 7,236 | 197.8 | 20,988 |
+| **UD-IQ4_XS** | **131,072** | **int8** | **on** | 119,926 | 7,242 | **250.9** | 21,934 |
+| UD-IQ4_XS | 131,072 | fp16 | on | 119,927 | 5,552 | 243.9 | 22,588 |
+| UD-Q4_K_XL | 131,072 | int8 | on | 119,930 | 7,117 | 216.4 | 22,856 |
+| UD-IQ4_XS | 262,144 | int8 | off | 233,816 | 6,565 | 176.5 | 21,186 |
+| UD-IQ4_XS | 262,144 | int8 | on | 233,816 | 6,562 | 227.0 | 22,132 |
+| UD-IQ4_XS | 262,144 | q4_0 | on | 233,816 | 6,368 | 231.7 | 21,822 |
+| UD-Q4_K_XL | 262,144 | int8 | on | 233,817 | 6,512 | 186.8 | 22,854 |
+
+What changed and what did not:
+
+* **The freed desktop VRAM buys settings, not speed.** IQ4_XS was already fully
+  resident; prefill and decode at 128K moved by ~1%, inside noise. The gain
+  shows up where the extra room is spent: Q4_K_XL prefill 6,597 → 7,117 and
+  decode 209.4 → 216.4 at 128K, and at 256K from 4,736-5,248 prefill /
+  153-161 decode to **6,512 / 186.8** with `--kv-resident 65536`.
+* **fp16 KV is still *slower* than int8** (5,552 vs 7,242 prefill), same cause:
+  the larger cache displaces expert-cache room. Do not pick fp16 "for quality".
+* **`q4_0` KV at 256K is no longer a clear win**: 231.7 vs 227.0 int8 (+2%,
+  inside noise), not the +14% measured before `--kv-resident 65536`. The larger
+  resident KV removes most of q4_0's advantage.
+* **MTP-off decode dropped to 176–198 tok/s** in this run, while MTP-on held at
+  227–251. With MTP off, speed depends on prompt-lookup draft acceptance, which
+  varies with the text; decode here is a single 368-token sample. Treat the
+  MTP-off rows as one sample, not a stable baseline — the earlier +3.8% MTP
+  result did not reproduce either.
+* **Retest 2026-12-09 (new MTP head, `252c8a4e`):** MTP-on at 128K is 262.2
+  tok/s (was 250.9). Depth now helps: llama.cpp 212.0 / 251.6 / 260.2 at
+  n-max 2 / 3 / 4 with identical peak VRAM. See "MTP update" below.
+
+### Basalt-RTX40 v0.3.3 — same prompts
+
+A community Ada fork of Basalt (`FahadAlAlawi/basalt-RTX40`, MIT, v0.3.3) runs
+Qwen4-35B-A3B from its own **42.3 GiB NVFP4 `.basalt` pack**, not GGUF. Same
+prompt builder, prose question, 368 output tokens, thinking off, 2026-12-07.
+
+| Context | Strata IQ4_XS | Strata Q4_K_XL | Basalt NVFP4 |
+|---|---|---|---|
+| 32K | 7,154 / 254.3 | — | 8,555 / 200.0 |
+| 120K | 7,242 / 250.9 | 7,117 / 216.4 | 10,481 / 183.9 |
+| 233K | 6,562 / 227.0 | 6,512 / 186.8 | 10,392 / 155.9 |
+
+Prefill / decode, tok/s.
+
+* **Basalt's prefill is 47-59% higher; Strata's decode is 15-45% higher.** At
+  233K Basalt read the prompt in 22.3 s against Strata's ~35 s; Strata generated
+  at 227 tok/s against Basalt's 156.
+* At 233K Basalt reported `hit=100.0% pcie=0.3%`, 21.0 GB VRAM used (3.1 GB
+  free) and ~68 GB RAM: the experts are genuinely resident, the n-gram table in
+  RAM.
+* The six-problem quality test gives the **same outcome on both engines**: 4/6
+  with thinking off (C and E wrong), 6/6 with thinking on.
+* Not a pure engine comparison: the Basalt pack is NVFP4 while the Strata rows
+  are IQ4_XS / Q4_K_XL GGUF.
+* No CUDA 13 toolkit was installed: the CUDA 13 runtime already present for
+  torch/Strata was enough. The release binary is unsigned and was run as a
+  plain user process.
+
+### llama.cpp b12966 — context curve
+
+`UD-Q4_K_XL`, f16 KV, ubatch 2048, 149,248-token pool.
+
+| Prompt filled | Prefill | Decode | Peak VRAM |
+|---|---|---|---|
+| 2,000 | 2,189 | 101.7 | 23,746 |
+| 7,964 | 2,315 | 101.4 | 23,746 |
+| 32,000 | 2,395 | 95.8 | 23,746 |
+| 63,832 | 2,334 | 88.8 | 23,830 |
+| 120,036 | 2,235 | 86.6 | 23,834 |
+
+Prefill is flat: only 10 of 41 layers keep a growing KV cache.
+
+### llama.cpp vs Strata, same quant
+
+| Quant | Engine | Prompt | Prefill | Decode | Ratio |
+|---|---|---|---|---|---|
+| UD-IQ4_XS | llama.cpp + MTP | 110,056 | 7,083 | 145.0 | — |
+| UD-IQ4_XS | **Strata** + MTP (vision on) | 119,926 | **7,242** | **250.9** | 1.02x / **1.73x** |
+| UD-Q4_K_XL | llama.cpp | 120,036 | 2,235 | 86.6 | — |
+| UD-Q4_K_XL | **Strata** + MTP (vision on) | 119,930 | **7,117** | **216.4** | **3.18x / 2.50x** |
+
+llama.cpp rows are from 2026-12-05 (text only, measured with the display on the
+RTX) and were not re-run; treat the ratios as indicative.
+
+On IQ4_XS prefill is **at parity** and Strata wins decode 1.7x. The large gap
+appears on Q4_K_XL, where llama.cpp streams ~20 GB of experts over PCIe while
+Strata holds ~99% of them in a GPU cache.
+
+### MTP update (2026-12-09)
+
+Unsloth re-released the MTP draft head on 2026-12-07 (repo revision
+`252c8a4e`). `UD-IQ4_XS` and `UD-Q4_K_XL` shard 1 were grafted to it with the
+official `MTP/graft_mtp.py`; the resulting sha256 matches Hugging Face
+(`9ac1d6d2…` / `df7f699d…`). Strata rebuilt its own `mtp-rt` on 2026-12-08.
+
+Same prompt builder, 30K fill for llama.cpp (32K ctx) / 120K for Strata, 368
+output tokens:
+
+| Engine | Arm | Decode | Draft acceptance (per position) |
+|---|---|---|---|
+| llama.cpp | MTP off | 146.0 | — |
+| llama.cpp | old MTP, n-max 2 | 231.1 | 0.897 (1.000 / 0.794) |
+| llama.cpp | new MTP standalone `-md`, n-max 2 | 243.1 | 0.992 (1.000 / 0.984) |
+| llama.cpp | new MTP grafted, n-max 2 | 244.0 | 0.988 (1.000 / 0.976) |
+| llama.cpp | new MTP grafted, n-max 3 | 277.2 | 0.982 (0.989 / 0.978 / 0.978) |
+| llama.cpp | new MTP grafted, n-max 4 | **286.8** | 0.920 (1.000 / 0.962 / 0.886 / 0.797) |
+| llama.cpp 128K | new MTP grafted, n-max 2 | 212.0 | 0.901 (0.939 / 0.863) |
+| llama.cpp 128K | new MTP grafted, n-max 3 | 251.6 | 0.986 (1.000 / 0.978 / 0.968) |
+| llama.cpp 128K | new MTP grafted, n-max 4 | 260.2 | 0.990 (1.000 / 0.986 / 0.986 / 0.986) |
+| Strata 128K | MTP off | 188.4 | — |
+| Strata 128K | new MTP | **262.2** | — |
+
+* The new head moves the gain to draft position 2: **0.794 → 0.984**. That is
+  why n-max 2 is no longer the ceiling — depth 3 and 4 now pay off (+14% and
+  +3.5%), where the old head made depth 3 slower.
+* Strata MTP-on at 128K: 250.9 (2026-12-07) → **262.2**.
+* The standalone file and the grafted built-in layer measure the same (243.1
+  vs 244.0), so `-md` is only needed to try a head without touching the model
+  file.
+* At 128K the same depth trend holds with identical peak VRAM (23,390 MiB):
+  212.0 / 251.6 / 260.2 for n-max 2/3/4, so `run-speed.ps1` now uses n-max 3.
+  Strata's 262.2 and llama.cpp's 260.2 at 128K are within one sample of each
+  other (different prompt builders).
+* `UD-Q4_K_XL` after the graft: with `--cpu-moe` and a 12 GB expert cache,
+  acceptance 1.000 at n-max 3 (32K), 167.5 tok/s decode. Without the forced
+  layout the same file collapses to 100.4 prefill / 27.0 decode.
+* Still one 368-token sample per cell at temperature 1.0: treat single-arm
+  differences under ~5% as noise.
+
+### Real chat-API tests (not just throughput)
+
+A long technical document with four facts planted at 5% / 30% / 62% / 93%,
+answered through `/v1/chat/completions` with thinking enabled.
+
+| Test | Prompt | Result | Prefill | Decode | Wall |
+|---|---|---|---|---|---|
+| Retrieve 4 facts | 110,056 | **4/4 correct** | 7,083 | 145.0 | 16.2 s |
+| Report them in order | 85,717 | **4/4 in correct order** | 7,597 | 165.2 | 13.3 s |
+
+### Reasoning effort A/B (2026-12-07)
+
+Six problems with machine-checkable answers (inclusion-exclusion count, LIS
+length, CRT, divisor parity, digit sum of 2^100, staircase count). One prompt,
+`temperature 0.7` / `top_p 0.9` / `seed 42`, two runs per arm, UD-IQ4_XS at
+262,144 with vision on, `strict_model` on.
+
+| Arm | Correct | Reasoning tokens (server) | Wall | Engine decode |
+|---|---|---|---|---|
+| `off` (no thinking) | **4/6** (C and E wrong) | 0 | 1.3–1.7 s | 341–342 tok/s |
+| `high` | **6/6** | 1,783 | 4.9–5.4 s | 365 tok/s |
+| `xhigh`, budget 20,000 | **6/6** | 6,046–11,760 | 16.4–32.2 s | 367–369 tok/s |
+| `xhigh` + "think >= 10,000 tokens" | **6/6** | 8,937–9,951 | 25.2–26.8 s | 367–372 tok/s |
+
+* Without thinking the model answered `C=820` (correct 269) and `E=136`
+  (correct 115); both are arithmetic slips, and both disappear with thinking.
+* **`high` is the sweet spot on this task**: 6/6 with 1,783 tokens and 4.9–5.4 s —
+  the same correctness as `xhigh` at 3–6x less wall time.
+* Thinking costs **10-25x wall time** here; engine decode throughput itself is
+  unchanged (341 vs 368 tok/s), so the time goes into more tokens.
+* The "minimum 10,000 tokens" instruction **did not force 10,000**: runs used
+  8.9k and 9.9k tokens, and the unmodified `xhigh` arm was already 6/6.
+  `reasoning_budget_tokens` is a **cap, not a floor** — there is no minimum
+  thinking setting in the model.
+* Two runs per arm, same seed; six problems is not a general quality benchmark.
+
+
+### Vision
+
+`--vision yes` with `mmproj-BF16.gguf` in the model folder.
+
+| Test | Image | Prompt | First token | Result |
+|---|---|---|---|---|
+| Invoice number, total, shape count, region | 13.3 KB PNG | 362 tok | 1.27 s | **4/4 correct** |
+
+Cost for text work, same 131,072 configuration (2026-12-05, display on the RTX):
+
+| | Prefill | Decode | VRAM |
+|---|---|---|---|
+| text only | 7,176 | 250.4 | 22,036 |
+| vision loaded | 6,972 | 253.4 | 22,107 |
+
+Effectively free: ~1–3% (inside noise) and +71 MiB.
+
+Since 2026-12-07 **every benchmark row in this file was run with vision on**;
+the 128K IQ4_XS row is 7,242 prefill / 250.9 decode / 21,934 MiB.
+
+Catch: Strata's own fetch of the picture reader failed here
+(`the picture reader could not be fetched: pictures are off`), so the file has
+to be placed manually — `mmproj-BF16.gguf`, 902,822,144 bytes,
+sha256 `db3ccef7…`.
+
+### Codebase presets, 64K – 256K
+
+Workload shape: one large prompt (many files), short answer — so **prefill
+dominates** and llama.cpp is the natural default below 128K.
+
+| Preset | Engine | Quant | Ctx | Filled | Prefill | Decode | VRAM |
+|---|---|---|---|---|---|---|---|
+| 64K | llama.cpp | IQ4_XS | 65,536 | 56,164 | **7,538** | **202.5** | 21,947 |
+| 96K | llama.cpp | IQ4_XS | 98,304 | 88,231 | 7,387 | 136.6 | 22,743 |
+| 128K | llama.cpp | IQ4_XS | 131,072 | 120,042 | 7,101 | 126.1 | 23,555 |
+| 128K quality | llama.cpp | Q4_K_XL f16 | 131,072 | 120,042 | 1,853 | 89.1 | 22,767 |
+| 192K | llama.cpp | Q4_K_XL | 196,608 | 183,611 | 1,803 | 52.5 | 22,097 |
+| 256K quality | llama.cpp | Q4_K_XL | 262,144 | **248,041** | 1,754 | 61.3 | 23,167 |
+| **256K speed** | **Strata** | IQ4_XS | 262,144 | 233,816 | **6,562** | **227.0** | 22,132 |
+
+192K decode (52.5) is below the 60–80 target. That is context length, not the
+cache: the MoE cache is active at 11,995 MiB / 57% resident.
+
+---
+
+## What was actually wrong (and how it was found)
+
+Every one of these looked like "the model is slow" and was not. All were found
+in the per-buffer breakdown of the server logs.
+
+1. **`--load-mode auto` silently uses pageable expert memory.** mmap leaves
+   experts in a `CPU_Mapped` buffer instead of pinned `CUDA_Host`. Measured
+   **61.3 → 75.8 tok/s** from `--load-mode none` alone.
+2. **The engram must be pinned.** `-ot per_layer_token_embd=CPU` keeps the
+   ~11 GB PLE table off the GPU: prefill 5,207 → 7,083 tok/s.
+3. **Automatic placement fails in both directions.** For a resident build it
+   once left 2,054 MiB on the GPU and pushed 17,501 MiB to host; for a spilling
+   build it packed 23,290 MiB onto the GPU and left 88 MiB free, collapsing
+   prefill to 68.9 tok/s. Fix: force the layout (`-ngl` vs `--cpu-moe`).
+4. **`--cpu-moe` + `--moe-cache-mib auto` allocates a zero-sized cache.**
+   13,902 MiB idle, no "MoE cache size" line. With an explicit size, cache
+   11,995 MiB and decode at 128K went **43.4 → 89.1 tok/s**.
+5. **Ubatch is a cliff, not a dial.** For an all-resident build, ubatch 2048 at
+   128K leaves ~300 MiB free and prefill falls to 2,390 tok/s; ubatch 1024
+   keeps it at 7,101. For a spilling build the opposite is true.
+6. **The CUDA runtime matters.** `ggml-cuda.dll` links CUDA 13, but the toolkit
+   on PATH was CUDA 12.9. Without the CUDA 13 directory, llama-server **falls
+   back to CPU silently** and still looks healthy.
+7. **MTP is not a free win with the wrong head or depth.** `ngram-mod` stacked
+   on MTP made it worse (119.0 → 101.5 tok/s), and the old MTP head returned
+   only +3.8% on Strata. The 2026-12-07 head changes that: draft position 2
+   acceptance 0.794 → 0.984, and depth 3-4 now helps instead of hurting (see
+   "MTP update" above).
+
+---
+
+## Use it
+
+| Need | Command |
+|---|---|
+| Fast chat, 128K | `.\strata-speed.ps1 -Run` |
+| 256K | `.\strata-balanced.ps1 -Run` |
+| Best quality | `.\strata-quality.ps1 -Run` |
+| Read a codebase, 64K–256K | `.\run-codebase.ps1 -Kb 128 -Run` |
+| llama.cpp daily 128K | `.\run-speed.ps1 -Run` |
+
+Default coding profile on this machine (2026-12-07): `qwen4-q4kxl-262k` = Q4_K_XL, 262K, vision, effort `high`, thinking capped at 8,192 tokens; chat: `qwen4-iq4xs-262k` with effort `off`.`n`nAll launchers are **dry-run by default**: they print the exact command and
+exit. Add `-Run` to start. They refuse to start when the port is busy.
+
+Full configuration guide: **[PROFILES.md](PROFILES.md)**
+Full audit: **[REPORT.md](REPORT.md)**
+Cross-read comparison tables and the test backlog: **[COMPARISONS.md](COMPARISONS.md)**
+
+---
+
+## Not proven
+
+* **Vision** — one image check (4/4), not a vision benchmark.
+* **Quality beyond retrieval** — one needle test at 256K plus the six-problem
+  reasoning A/B above; still no scored codebase benchmark. The quant-quality
+  claims come from upstream KLD tables.
+* **Basalt on other packs or contexts** — one NVFP4 pack, one day, thinking off;\n  the engine and the quant differ from the Strata rows at the same time.\n* **Expert count and attention scale** — the architecture has 256 experts with 8
+  active and a sparse indexer (`top_k 2048`), but neither llama.cpp nor Strata
+  exposes a knob to change them; the video-style "8 -> 16 experts" and "8x
+  attention" tweaks could not be tested here.
+* **`--ple q8`** (21.8 GB engram) — untested; upstream reports ~6% lower KLD.
+* **UD-IQ3_XXS** — would add ~2 GB headroom for 192K+ at a quality cost.
+* **512K**, on any engine.
+* **MTP on/off as a real comparison** — one 368-token sample per cell; MTP-off
+  speed depends on prompt-lookup draft acceptance and moved 22% between runs.
+  The 2026-12-09 retest used the new head: Strata 128K MTP-on improved, but
+  Q4_K_XL was grafted and hash-verified without re-benchmarking.
+* **llama.cpp rows under the new hardware state** — not re-run since the display
+  moved to the iGPU (2026-12-07).
+* **RAM speed in earlier runs** — the reports before 2026-12-07 recorded only
+  "128 GB", not the memory clock. The 2026-12-07 retest changed RAM speed,
+  display placement, `--vram-reserve-mib` and `--kv-resident` *together*, so no
+  measured delta in this file can be attributed to RAM speed alone.
+
+---
+
+## Repo layout
+
+```
+run-*.ps1, strata-*.ps1   launchers (llama.cpp and Strata profiles)
+scripts/                  benchmark clients, resource sampler, GGUF reader,
+                          VRAM estimator, preset drivers
+results/                  raw JSON for every run in this document
+COMPARISONS.md            cross-read tables (quant, engine, spec type) and backlog
+llama-server-help.txt     the actual --help of the installed build
+model-meta.json           parsed GGUF metadata
+```
+
+---
+
+## 2026-12-08 update — MTP Dec 7 and the RadixArk Basalt pack
+
+- **Strata MTP Q8_0 (Dec 7)** vs Dec 5: decode **+6.1%** for UD-Q4_K_XL
+  (227.6 -> 241.5 tok/s), **+6.6% to +13.0%** for UD-IQ4_XS at 128K (up to
+  256.6 tok/s), **+13.6% at 256K** for IQ4_XS (219.1 -> 249.0 tok/s) and
+  **+7.2% at 256K** for Q4_K_XL (205.1 -> 219.9 tok/s); prefill and MTP
+  VRAM unchanged. The rate metric falls because the new drafter accepts longer
+  chains (drafts 2-3), not because it is worse.
+- **Basalt rebuilt from RadixArk NVFP4**: weights equivalent (164.3 tok/s without
+  drafting on both), but its MTP drafter reaches **263.3 tok/s** vs 196.3 tok/s for
+  the old pack's DFlash2 (**+34%**) at 128K, and **+7.0% at 256K**
+  (200.2 -> 214.2 tok/s). The quality table is closer to BF16
+  (KLD 0.0196 vs 0.0230, top-1 95.69% vs 95.19%).
+- **2026-12-07 matrix** (smoke subset): overall **8% (Basalt) vs 22% (Strata)**;
+  aider 20% vs 80%, gpqa 20% vs 30%, arc_agi 40% vs 40%, hle/swe both 0.
+  Aider is the only large gap and n=5, so it is a signal, not proof.
+
+Details, tables and caveats: [MTP-AND-BASALT-2026-12-08.md](MTP-AND-BASALT-2026-12-08.md).
+Raw data: `results/mtp-ab-*`, `results/basalt-ab-*`, `results/aider-*`,
+`results/benchmark-matrix-2026-12-07.csv`.

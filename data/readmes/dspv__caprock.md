@@ -2,6 +2,11 @@
 
 ### See every coding agent you run, wherever it runs: who is waiting on you, who is stuck, how close the limit is, and every pull request to release with what it cost.
 
+> **TL;DR:** Caprock is a free, open-source desktop app that shows every Claude Code, Codex, OpenCode and Gemini CLI session
+> on your machine in one place: who is waiting on you, what each repo costs, and how close the limit is.
+> For developers who run several coding agents at once. Install: `brew install --cask dspv/tap/caprock-app`
+> (Windows and Linux downloads are below). Nothing leaves your machine: no account, no telemetry.
+
 Caprock is a free, open-source (Apache-2.0) desktop app for macOS, Windows and Linux that runs and tracks every
 Claude Code, Codex, OpenCode and Gemini CLI session on your machine in one place: agents side by side in tabs,
 spend per repo against your plan limits, a searchable history of every session, and your agents from your phone.
@@ -1070,7 +1075,7 @@ restart it only when it *crashes*, never when you shut it down on purpose.
 - 🐛 **Hit a bug?** [Open an issue](https://github.com/dspv/caprock/issues).
 - 🤖 **Contribute with your AI** — [one prompt for your agent](docs/contributing-with-ai.md); the rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-*Running agents across a team? [Caprock for Teams](https://caprock.dev/teams/?ref=gh-footer#trial) puts every laptop on one screen, in your own VPC.*
+*Running agents across a team? [Caprock for Teams](https://caprock.dev/teams/?ref=gh-footer#pricing) puts every laptop on one screen, in your own VPC.*
 
 ## More
 

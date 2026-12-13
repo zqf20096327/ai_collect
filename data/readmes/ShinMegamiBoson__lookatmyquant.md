@@ -39,9 +39,9 @@ Both disk-streaming splits (`qwen4-packed-1-split`) keep dense layers, the outpu
 
 Six all-in-memory versions (`3.9 GB` to `12.8 GB`) and one mobile memory-and-disk split (`3.9+5.6 GB`) of [`thinkingmachines/Inkling-2-Mini`](https://huggingface.co/thinkingmachines/Inkling-2-Mini) (26.4B parameters, 5.4B active across 48 logical layer visits, 18.89 GB native text weights) compiled with LookAtMyQuant v4 (`lookatmyquant >= 0.8.0`). All six all-in-memory tiers pack cleanly into `.safetensors` with zero steering-adapter overhead, retain the untouched 636.6 MB BF16 vision tower, and run natively on Apple Silicon (MLX) and NVIDIA CUDA with optional lossless speculative decoding via the 179 MB [4-bit DSpark drafters](https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-drafter).
 
-All six builds share one 24-layer, 48-visit candidate library with 4 KB SRAM hashed block-vector and row-trellis codes, loop-aware Hessians across all three recurrent passes of layers 6–17, and exact native `NVFP4` passthrough on high-sensitivity expert buckets at `8.9–12.8 GB`, allocated under exact byte budgets by multi-visit Rate-Constrained Optimization (RCO). Because three recurrent loop passes magnify quantization error below two bits per weight, the `5.4 GB`, `4.7 GB`, and `3.9 GB` builds add a 160-step zero-byte distillation pass (`qad_spine`) over continuous spine parameters, bounded MoE routers, and existing FP16 row scales while freezing all quantized codes.
+All six builds share one 24-layer, 48-visit candidate library with 4 KB SRAM hashed block-vector and row-trellis codes, loop-aware Hessians across all three recurrent passes of layers 6–17, and exact native `NVFP4` passthrough on high-sensitivity expert buckets at `8.9–12.8 GB`, allocated under exact byte budgets by multi-visit Rate-Constrained Optimization (RCO). Because three recurrent loop passes magnify quantization error below two bits per weight, the `4.7 GB` and `3.9 GB` builds add a 160-step zero-byte distillation pass (`qad_spine`) over continuous spine parameters, bounded MoE routers, and existing FP16 row scales while freezing all quantized codes, and the `5.4 GB` build reclaims 43.7 MB via lossless BF16 `steering.safetensors` for budget-shifted RCO followed by 640 micro-steps of native-format end-to-end quantization-aware training (QAT) with three accepted Viterbi trellis refreshes at zero extra bytes.
 
-That single compiler refresh cuts 13-language KL divergence by 21% to 38% across every tier relative to the earlier v5 releases while dropping their 121.8 MB steering adapters:
+That single compiler refresh cuts 13-language KL divergence by 21% to 44% across every tier relative to the earlier v5 releases while dropping their 121.8 MB steering adapters:
 
 | Build | Text size (GB) | Bits per parameter | General English KL (nats) | 13-Language KL (nats) | 6-Class Templated KL (nats) | Held-Out Thinking KL (nats) | Method |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -49,24 +49,24 @@ That single compiler refresh cuts 13-language KL divergence by 21% to 38% across
 | **[12.8 GB](https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-12.8GB)** | 12.74 | 3.91 | 0.0106 | **0.0159** | 0.0597 | **0.0101** | One-shot v4 RCO + NVFP4 |
 | **[11.2 GB](https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-11.2GB)** | 11.16 | 3.42 | 0.0166 | **0.0243** | 0.0741 | **0.0151** | One-shot v4 RCO + NVFP4 |
 | **[8.9 GB](https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-8.9GB)** | 8.85 | 2.72 | 0.0348 | **0.0497** | 0.0930 | **0.0296** | One-shot v4 RCO + NVFP4 |
-| **[5.4 GB](https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB)** | 5.38 | 1.65 | 0.1169 | **0.1657** | 0.1591 | **0.1107** | v4 RCO + 160-step zero-byte QAD |
+| **[5.4 GB](https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB)** | 5.38 | 1.65 | 0.1062 | **0.1504** | 0.1313 | **0.0973** | Budget-shifted v4 RCO + native QAT |
 | **[4.7 GB](https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-4.7GB)** | 4.72 | 1.45 | 0.1735 | **0.2518** | 0.1987 | **0.1506** | v4 RCO + 160-step zero-byte QAD |
 | **[3.9 GB](https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-3.9GB)** | 3.85 | 1.18 | 0.2590 | **0.3935** | 0.2467 | **0.2469** | v4 RCO + 160-step zero-byte QAD |
 
-On our full 1,206-item held-out evaluation covering high-effort thinking (8,192-token budget, `temp = 1.0`), non-thinking tasks, 16K multi-needle recall, and vision, the `5.4 GB` v4 build solves **938 / 1,206 items (77.8%)** versus **766 / 1,206 (63.5%)** for v5 (`+211` wins / `-39` losses, paired sign test `p = 9.6e-30`), lifting AIME from `10.0%` to `48.3%`, GPQA from `18.7%` to `46.0%`, MMLU-Pro from `58.0%` to `74.5%`, MATH-500 from `62.0%` to `77.5%`, and restoring `16 / 16` 16K recall. Compared with Majorana-1 (`5.59 GB`, full end-to-end QAT), `5.4 GB` v4 is `214 MB` smaller, cuts 13-language KL divergence in half (`0.1657` vs `0.3310` nats), ties AIME (`48.3%`), and edges ahead on MMLU-Pro (`74.5%` vs `73.0%`):
+On our full 1,206-item held-out evaluation covering high-effort thinking (8,192-token budget, `temp = 1.0`), non-thinking tasks, 16K multi-needle recall, and vision, the 5.4 GB v4 build solves **942 / 1,206 items (78.1%)** versus **766 / 1,206 (63.5%)** for v5 (216 paired wins, 40 losses, two-sided sign test p = 2.2e-30), lifting AIME from 10.0% to 50.0%, GPQA Diamond from 18.7% to 48.5%, MMLU-Pro from 58.0% to 73.5%, MATH-500 from 62.0% to 76.5%, no-thinking HumanEval from 86.0% to 95.7%, and restoring 16 / 16 16K recall:
 
-| Suite (Items) | Untouched BF16 (18.89 GB) | LookAtMyQuant v4 5.4 GB (5.38 GB) | Previous v5 5.4 GB (5.38 GB) | Majorana-1 (5.59 GB) |
-|---|---:|---:|---:|---:|
-| **AIME (60, high effort)** | 53.3% (32/60) | **48.3% (29/60)** | 10.0% (6/60) | 48.3% (29/60) |
-| **MATH-500 (200, high effort)** | 77.0% (154/200) | **77.5% (155/200)** | 62.0% (124/200) | 78.0% (156/200) |
-| **GPQA (198, high effort)** | 57.6% (114/198) | **46.0% (91/198)** | 18.7% (37/198) | 54.0% (107/198) |
-| **HumanEval (164, high effort)** | 97.6% (160/164) | **92.1% (151/164)** | 83.5% (137/164) | 96.3% (158/164) |
-| **MMLU-Pro (200, high effort)** | 75.5% (151/200) | **74.5% (149/200)** | 58.0% (116/200) | 73.0% (146/200) |
-| **GSM8K (200, no thinking)** | 96.0% (192/200) | **96.0% (192/200)** | 93.5% (187/200) | 97.0% (194/200) |
-| **HumanEval (164, no thinking)** | 97.0% (159/164) | **92.1% (151/164)** | 86.0% (141/164) | 93.9% (154/164) |
-| **16K Multi-Needle Recall (16)** | 100.0% (16/16) | **100.0% (16/16)** | 87.5% (14/16) | 100.0% (16/16) |
-| **Vision VQA (4)** | 100.0% (4/4) | **100.0% (4/4)** | 100.0% (4/4) | 100.0% (4/4) |
-| **Total Solved (1,206)** | **81.4% (982/1,206)** | **77.8% (938/1,206)** | 63.5% (766/1,206) | 79.9% (964/1,206) |
+| Suite (Items) | Untouched BF16 (18.89 GB) | Updated LookAtMyQuant v4 (5.38 GB) | Previous v5 (5.38 GB) |
+|---|---:|---:|---:|
+| **AIME (60, high effort)** | 53.3% (32/60) | **50.0% (30/60)** | 10.0% (6/60) |
+| **MATH-500 (200, high effort)** | 77.0% (154/200) | **76.5% (153/200)** | 62.0% (124/200) |
+| **GPQA Diamond (198, high effort)** | 57.6% (114/198) | **48.5% (96/198)** | 18.7% (37/198) |
+| **HumanEval (164, high effort)** | 97.6% (160/164) | **91.5% (150/164)** | 83.5% (137/164) |
+| **MMLU-Pro (200, high effort)** | 75.5% (151/200) | **73.5% (147/200)** | 58.0% (116/200) |
+| **GSM8K (200, high effort)** | 96.0% (192/200) | **94.5% (189/200)** | 93.5% (187/200) |
+| **HumanEval (164, no thinking)** | 97.0% (159/164) | **95.7% (157/164)** | 86.0% (141/164) |
+| **16K Multi-Needle Recall (16)** | 100.0% (16/16) | **100.0% (16/16)** | 87.5% (14/16) |
+| **Visual Question Answering (4)** | 100.0% (4/4) | **100.0% (4/4)** | 100.0% (4/4) |
+| **Total Solved (1,206)** | **81.4% (982/1,206)** | **78.1% (942/1,206)** | 63.5% (766/1,206) |
 
 The updated [3.9+5.6 GB mobile flash split](https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-3.9-5.6GB) (`inkling2-split-v2`, `lookatmyquant >= 0.8.0`) is rebuilt from the LookAtMyQuant v4 `8.9 GB` checkpoint (`0.0296` nats held-out thinking KL, `-35%` lower than Majorana-1). It keeps 583 high-precision hot experts, all dense projections, dual mode-switched flash routers, a 256 MB cold-expert LRU cache, and 16K KV cache inside `3.88 GB` of resident RAM (`3.878 GB` measured budget), streaming the remaining 2,489 cold experts (`6.13 GB`) and layer-18 flash memory (`0.23 GB`, `9.374 GB` total on disk) on demand from flash storage.
 
@@ -269,6 +269,33 @@ curl http://localhost:8080/v1/chat/completions -H 'Content-Type: application/jso
 - **Batching and prompt caching:** For Inkling on Apple Silicon MLX, `lamq serve` runs continuous batching by default (`--max-batch 32`) with paged KV pools, automatic zero-copy shared-prefix reuse on loopback (`--no-prefix-cache` disables it), interleaved chunked prefill (`--prefill-step 512`), and load-adaptive DSpark (`--dspark-max-batch 4`). Pass `--max-batch 1` for single-stream serving, where `--prompt-cache N` keeps up to `N` in-memory KV snapshots and `--prompt-cache-dir PATH` persists incremental deltas to disk across restarts (capped by `--prompt-cache-gb`, default `20`; passing `--prompt-cache-dir` selects single-stream mode automatically). Prefix and prompt caching are disabled when auth or non-loopback binding is active. In Python, pass `prompt_cache=PromptCache()` from `runtime_mlx.inkling` to `stream_dspark` or `stream_serial`.
 - **Limits, guard, and auth:** `--context` (default `32768`) caps prompt plus completion with llama.cpp's context-overflow error for agent compaction; requests cap at 1 MiB JSON and return HTTP 503 when all admission slots are full. A stateless tool-loop repetition guard is enabled by default (`--no-repeat-guard` or `LAMQ_REPEAT_GUARD=0` disables it). The server binds to `127.0.0.1` by default; set `LAMQ_API_KEY` to require bearer / `x-api-key` auth (required for network listeners; put a TLS-terminating proxy in front on untrusted networks).
 
+### LoRA Training and Adapters
+
+Low-rank adaptation (LoRA) trains only the adapter matrices. The frozen base weights stay compressed during training and inference on Apple Silicon (MLX) and NVIDIA GPUs (PyTorch/CUDA). Both runtimes support `lamq.json`, `opgraph-packed-1`, `turbo4-packed-1`, `qwen4-packed-1`, and `inkling2-packed`.
+
+Replace `<model>` with a local folder or Hugging Face repo ID. Each line in `train.jsonl` is a JSON object with `text`, a `prompt` and `completion` pair, or chat `messages`. Training saves a Hugging Face PEFT adapter by default.
+
+```bash
+lamq lora train <model> --data train.jsonl --output ./my_lora -r 8
+lamq lora info ./my_lora
+lamq lora convert ./my_lora ./my_lora_mlx --to mlx
+lamq generate <model> --adapter ./my_lora -p "Your prompt"
+```
+
+Repeat `--adapter PATH[:SCALE]` to stack adapters and scale each one in `lamq generate` or `lamq serve`. On MLX, `--adapter-q8` quantizes adapters to 8 bits for `opgraph-packed-1` models.
+
+`runtime_cuda.load_lamq_torch` returns a PyTorch model and tokenizer for `lamq.json`, `opgraph-packed-1`, and `turbo4-packed-1`. The model is compatible with unmodified Hugging Face `peft.get_peft_model`, `PeftModel.from_pretrained`, and TRL’s `SFTTrainer`.
+
+These measurements cover rank-8 adapters (alpha 16) on all layers with gradient checkpointing and one 512-token sequence per batch.
+
+| Model | Hardware | Peak training memory (GB) | Training speed (tokens/s) |
+|---|---|---:|---:|
+| Qwen3.5-4B | NVIDIA L4 | 3.075 | 114.2 |
+| Gemma 4 E2B | Apple M5 Max | 6.747 | 619.8 |
+| Qwen4-35B-A3B | Apple M5 Max | 21.380 | 87.9 |
+
+On the Apple M5 Max, the same Qwen3.5-4B run used 9.498 GB at 686.2 tokens/s.
+
 ### Sentinel monitoring (`lamq audit`)
 
 `runtime_mlx/sentinel.py` is an opt-in sidecar monitor built on `fast_q35` that detects covert code backdoors, deceptive responses, sandbagging, and emergent misalignment using any of the four published [Sentinel checkpoints](#sentinel-08b-to-9b-local-deception-monitors-039-gb-to-45-gb) (`0.39 GB` to `4.5 GB`, each bundling a 4-bit `Qwen3.5-Base` backbone and a hot-swappable 8-bit Auditor LoRA cartridge via `LoRACartridgeBank`, <0.1 ms swap; see [the Sentinel paper](https://lookatmyquant.com/sentinel/)).
@@ -400,6 +427,8 @@ python run_batch.py --list
 | `math_bench.py`, `math_eval.py`, `text_kl.py` | Exact-answer math benchmark, runner, and text KL evaluation |
 | `gguf_compiler.py`, `public_eval.py`, `eval_tasks.py` | llama.cpp GGUF compiler, public quantization scorer, and task benchmarks |
 | `pyproject.toml`, `runtime_mlx/runtime.py`, `runtime_mlx/cli.py` | Installable runtime package, unified `load` / `Runtime` Python API, and `lamq` CLI |
+| `runtime_mlx/lora.py`, `runtime_mlx/lora_io.py`, `runtime_mlx/chunk_gdn.py` | MLX LoRA training, shared adapter and dataset loaders, and differentiable chunkwise GatedDeltaNet |
+| `runtime_cuda/lamq_torch.py`, `runtime_cuda/lora.py` | Compressed PyTorch layers, LoRA training, and inference adapters |
 | `runtime_mlx/server.py`, `runtime_mlx/prompt_cache_disk.py`, `runtime_mlx/chat.html` | `lamq serve` HTTP server (OpenAI + Anthropic endpoints), disk prompt cache, and `--ui` chat page |
 | `lamq_export.py`, `runtime_mlx/lamq.py`, `runtime_mlx/model.py` | `lamq.json` exporter and Apple Silicon MLX runner for Lloyd–Max and trellis plans |
 | `runtime_mlx/fast_q35.py`, `runtime_mlx/block_q35.py`, `runtime_mlx/block_argmax_q35.py`, `runtime_mlx/pack_dense.py`, `runtime_mlx/modal_pack.py` | Packed Qwen3.5-4B / Qwen3.8-27B MLX runtime (serial, block-8/16, hot-swappable `LoRACartridgeBank`), and dense packer |
@@ -426,6 +455,8 @@ OPGRAPH_DEVICE=cpu python -m unittest discover -s tests
 ```
 
 Or run any file directly: `tests/test_frame.py`, `tests/test_grammar.py`, `tests/test_codes.py`, `tests/test_elements.py`, `tests/test_nested.py`, `tests/test_rowgroup_alloc.py`, `tests/test_reallocation.py`, `tests/test_compiler_upgrades.py`.
+
+`runtime_mlx/test_chunk_gdn.py` and `runtime_mlx/test_lora_mlx.py` check MLX gradients and training. `runtime_cuda/tests/test_lora_cuda.py` covers PyTorch, PEFT, and TRL. `tests/test_lora_io.py` and `tests/test_lora_cli_e2e.py` check adapter conversion, training, generation, and serving.
 
 **Apple Silicon (MLX) tests:**
 

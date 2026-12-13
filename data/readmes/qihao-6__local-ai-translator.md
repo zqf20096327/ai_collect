@@ -1,77 +1,47 @@
 # 纯本地离线AI双语翻译
 
-> **真免费 · 数据不外传 · 纯本地运行（免装 Ollama）**
->
-> 直接在桌面 Chrome 内通过 **WebGPU** 运行 **Google TranslateGemma 4B** 本地大模型：不买会员、不配 API Key、不限字数，待译文字不上传任何翻译服务器，就绪后断网照样翻。
+读英文技术文档时，可以先看原文，遇到生词划一下，整段没读懂再展开中文。读论文时，打开带文字层的本地 PDF，左右对照原文和译文。**模型准备好后，断网也能翻译已打开的内容。**
 
-[![Chrome 应用商店](https://img.shields.io/badge/Chrome_%E5%BA%94%E7%94%A8%E5%95%86%E5%BA%97-%E5%85%8D%E8%B4%B9%E5%AE%89%E8%A3%85-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/pbekhadgdleijipeodikedbnkkinionb?utm_source=github&utm_medium=readme&utm_campaign=launch_187)
-![数据不外传](https://img.shields.io/badge/%E9%9A%90%E7%A7%81-%E6%95%B0%E6%8D%AE%E4%B8%8D%E5%A4%96%E4%BC%A0_%7C_%E6%97%A0%E9%81%A5%E6%B5%8B-193F3B)
-![纯本地运行](https://img.shields.io/badge/%E6%A8%A1%E5%BC%8F-%E5%85%8D_Ollama_%E7%BA%AF%E6%9C%AC%E5%9C%B0%E7%A6%BB%E7%BA%BF-C77952)
+[在 Chrome 应用商店免费安装](https://chromewebstore.google.com/detail/pbekhadgdleijipeodikedbnkkinionb?utm_source=github&utm_medium=readme&utm_campaign=reader_191_dev_a) · [查看隐私说明](https://local-bilingual-reader-privacy.pages.dev/) · [反馈问题](https://github.com/qihao-6/local-ai-translator/issues)
 
-👉 **[立即前往 Chrome 应用商店免费安装](https://chromewebstore.google.com/detail/pbekhadgdleijipeodikedbnkkinionb?utm_source=github&utm_medium=readme&utm_campaign=launch_187)**
+**安装前请先确认设备。** 需要桌面 Chrome 130 或更新版本、可用的 WebGPU 和足够的本机存储。首次下载或导入约 **3.90 GB** 的 Google TranslateGemma 4B 模型。无需安装 Ollama，无需 API Key，翻译不按字数收费。偶尔查一个词、网络流量有限或设备不支持 WebGPU 时，建议先考虑这笔下载成本。
 
----
+## 第一次怎么用
 
-## 为什么做这个插件？（核心差异只有 3 点）
+1. 固定扩展，点击工具栏的「译」，进入 4B 模型准备页。1.9.1 版可先检查设备，实际能否运行还取决于可用显存等条件。
+2. 阅读并同意模型使用条款，下载模型或导入已有文件。下载支持暂停续传，校验成功后可在同一个 Chrome 配置中复用。
+3. 在 1.9.1 版可先点「在本机试译」。接着打开一篇自己正要读的英文网页，点「翻译正文」或按 `Alt+A`，在英文段落下方看中文。商店安装版由 Chrome 自动更新，具体功能以当前已安装版本为准。
 
-市面上成熟的云端双语翻译插件功能已经很全，但总绕不开三个问题。**纯本地离线AI双语翻译** 只解决这三件最核心的事：
+**想验证离线翻译？** 模型就绪后，先打开「PDF 与文本」，断开网络，再粘贴一句新的英文，例如 `The client can cancel a pending request before the server responds.`，运行翻译。也可以选择本机的文字型 PDF。下载模型、打开新的在线网页或检查更新仍需要联网。
 
-1. **真免费，无字数焦虑**：不用买翻译会员、不用申请和充值 API Key、没有每日额度限制。
-2. **数据绝不外传**：无论是未公开论文、内部资料、私有 PDF 还是私人草稿，待译文字全程只在本机处理，绝不发往外部翻译服务器，无广告、无使用行为遥测。
-3. **纯本地，且不用折腾 Ollama**：直接用 Chrome 内置 WebGPU 运行 Google TranslateGemma 4B（推理运行库全量随包），不用额外安装本地客户端或配置跨域环境变量，模型下完一次后断网也能翻。
+## 常用场景
 
----
+| 读到哪里 | 怎么用 |
+| --- | --- |
+| 英文文档、GitHub 讨论 | 用 `Alt+A` 切换正文对照和原文。开启「划词即译」后，选中单词或短语看原句中的含义。需要翻译菜单时用 `Alt+W`。 |
+| 本地 PDF、论文摘要 | 打开「PDF 与文本」对照阅读。可添加专业术语、标记「读不懂」的句子并回看。扫描件需要先做 OCR。 |
+| 英文视频 | 在支持的视频上启用英文字幕和「双语字幕」。视频需有英文字幕或可用文字稿。 |
+| 回复英文讨论 | 在输入框写中文，按 `Alt+Shift+E` 转成英文，核对后自己决定是否发送。 |
 
-## 技术实现路径（无外部进程，全浏览器端闭环）
-
-为了在 Chrome Manifest V3 下把 4B 大模型稳定塞进浏览器并保持日常流畅，整体采用纯端侧分层架构：
-
-- **MV3 + Offscreen Document + Dedicated Worker**：Service Worker 负责消息路由与多标签调度，真实推理运行在独立 Offscreen Document 派生的专用 Worker 中，避免阻塞网页渲染，也规避 Service Worker 空闲回收导致的模型反复冷启动。
-- **MediaPipe LLM Inference（LiteRT Web）+ WebGPU**：推理引擎与 WASM 运行时全部随扩展本地打包（零远程执行代码），直接调用浏览器原生 WebGPU 驱动 **TranslateGemma 4B（int8 `.task`）** 完成端侧推理。
-- **OPFS 持久化存储 + Web Locks + SHA-256 校验**：约 3.90 GB 的模型文件直接落盘在扩展专属的 **Origin Private File System（OPFS）** 中，利用 **Web Locks API** 防止多页面并发写入冲突；支持断点续传与本地文件导入，通过完整 **SHA-256** 校验后写入凭据，重启浏览器免重下、断网可直接加载。
-- **划词抢占与断点续译调度**：整页翻译进行中随时划词查义，调度层会通过 `AbortController` 优雅挂起当前长段任务并保存未译分片，优先流式返回划词结果后再无缝续译正文；支持英文页提前预热模型以缩短首次划词等待。
-- **场景化提示与本地组件**：按正文、原句语境划词、口语字幕、中文草稿转英文分设推理模板，按词边界动态命中注入自定义术语表并对原文特殊控制标记做转义防护；本地 PDF 文本提取基于随包 **PDF.js**，划词卡片视口避让基于 **Floating UI**。
-
----
-
-## 日常高频功能，该有的全都有
-
-不需要为了免费和隐私委屈体验，常用阅读和写作场景已一次配齐：
-
-- **网页双语对照 & 整页切换**（支持滚动自动续翻，`Alt+A` 切原文，`Alt+W` 翻整页）
-- **结合原句的语境划词**（带入所在句判断词义，如河畔语境 `bank` →「河岸」）
-- **本地文字型 PDF 双栏对照** + 自定义专业术语表 +「读不懂」本地导出 JSONL
-- **视频同步双语字幕**（支持英语 CC 与 YouTube 带时码文字稿）
-- **输入框中文直转英文**（光标留框内按 `Alt+Shift+E`，支持一键撤销，绝不代发）
-
----
-
-## 效果预览
-
-| 双语对照阅读 | 原句语境划词查义 |
-| :---: | :---: |
+| 原文和译文 | 划词看语境 |
+| --- | --- |
 | ![双语对照](screenshots/01-原文与译文.png) | ![语境划词](screenshots/02-划词与语境.png) |
-
-| 输入框中文直转英文（`Alt+Shift+E`） | 浏览器内准备 TranslateGemma 4B 模型 |
-| :---: | :---: |
+| **中文草稿转英文** | **首次准备模型** |
 | ![草稿转英文](screenshots/03-草稿转英文.png) | ![模型准备](screenshots/04-首次准备模型.png) |
 
----
+截图展示操作场景，按钮名称和布局可能随版本变化。
 
-## 快速开始
+## 翻译与隐私
 
-1. 使用 **桌面版 Chrome 130+**（需支持 WebGPU 并开启 Chrome 图形加速），从 [Chrome 应用商店](https://chromewebstore.google.com/detail/pbekhadgdleijipeodikedbnkkinionb?utm_source=github&utm_medium=readme&utm_campaign=launch_187) 安装并固定到工具栏。
-2. 点击「译」图标 →「下载 4B 模型」，同意 Gemma 使用条款后下载（首次约 3.90 GB，支持暂停续传与本地文件导入，校验 SHA-256）。
-3. 模型只下一次，保存在当前 Chrome 配置中，重启浏览器可直接离线复用。
+翻译推理在本机完成，待译文字无需提交给云端翻译服务。以下两项共享**默认关闭、分别同意、可随时关闭**。关闭共享也可以正常翻译。
 
----
+- **使用统计**。开启后按日发送模型准备、功能使用次数和复用情况等汇总数字，不含阅读内容或网址。
+- **「读不懂」片段共享**。可能包含主动标记的文字及相应原文或译文。开启后，网页标记仍需逐条预览确认，插件阅读器里的新标记可以直接发送。历史标记不补传，旧版片段授权需重新确认。
 
-## 运行边界与反馈
+详见[公开隐私政策](https://local-bilingual-reader-privacy.pages.dev/)。请勿在公开反馈中附上私人文档、账户信息或密钥。
 
-- 仅支持桌面版 Chrome 130+ 与支持 WebGPU 的设备（配备独立显卡可获得更流畅体验）。
-- PDF 目前仅支持**带文字层的 PDF**，不支持扫描件 OCR。
-- 欢迎直接在 **[Issues](../../issues)** 反馈具体站点排版问题、Mac / 不同显卡实测体验或建议！
+## 给开发者
 
-## 隐私政策
+Chrome Manifest V3 的后台负责消息调度，推理在离屏文档的独立 Worker 中运行。LiteRT Web 通过 WebGPU 加载 TranslateGemma 4B 的 int8 模型，运行库随扩展提供。模型在扩展专用的 OPFS 中保存，通过 SHA-256 校验。清除扩展数据、卸载扩展或更换 Chrome 配置后，可能需要重新准备模型。
 
-待译文本全程在本机处理，不发往外部翻译服务器；无广告、无使用分析或遥测上报（「读不懂」难点反馈默认仅保存在本机，仅在用户主动同意共享后才提交新标记的选定片段用于改进产品）。详见 [公开隐私政策](https://local-bilingual-reader-privacy.pages.dev/)。
+如遇设备检查、模型加载或排版问题，欢迎在 [Issues](https://github.com/qihao-6/local-ai-translator/issues) 留下 Chrome 版本、出错步骤和可公开的最小复现示例。

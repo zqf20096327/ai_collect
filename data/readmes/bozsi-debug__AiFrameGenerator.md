@@ -4,9 +4,13 @@ AI frame generation for any window on Windows. Play a film in your browser, pick
 
 [**Download the latest release**](https://github.com/bozsi-debug/AiFrameGenerator/releases/latest) · [Quick start](#quick-start) · [Benchmark](docs/benchmarks.md) · [Build from source](#build-from-source) · [Results](docs/advanced-frame-generation.md) · [License](LICENSE)
 
-> **New in 1.2:** the output matches your display's refresh rate by default (144, 165, 240 Hz or any other), HDR displays show the right brightness, and the app tells you why the output is below target. **Copy diagnostics** helps with bug reports. The **Benchmark** button from 1.1 measures your card in about a minute: [results so far](docs/benchmarks.md).
+> **New in 1.3:** **FSR 1 sharpening** on any graphics card, with a 0–200% slider and Low / Medium / High presets, and FSR 1 upscaling for the fullscreen crop. The interface now speaks **25 European languages** and comes in **9 colour themes**; both switch at once, also while a video plays.
+>
+> **Since 1.2:** the output matches your display's refresh rate by default (144, 165, 240 Hz or any other), HDR displays show the right brightness, and the app tells you why the output is below target. The **Benchmark** button measures your card in about a minute: [results so far](docs/benchmarks.md).
 
-![The main window while a film plays at 200 FPS](docs/images/main-window.png)
+![The main window while a film plays at 200 FPS, with FSR 1 sharpening](docs/images/main-window.png)
+
+![The same window in four of the nine themes and in German, Hungarian, French and Russian](docs/images/themes-languages.png)
 
 ## Features
 
@@ -16,7 +20,8 @@ AI frame generation for any window on Windows. Play a film in your browser, pick
 - **Output rates.** By default a frame on every refresh of your display, whatever its rate. Or 2×, 3× or 4× the source, or a fixed rate from 48 FPS up to the display's own. When the card cannot keep up, the output steps down to every second refresh instead of stuttering.
 - **HDR displays.** With Windows HDR on, frames are captured in 16 bits and shown at the same brightness as in the browser.
 - **Clean cuts.** Scene changes are detected, also in dark and letterboxed films, so different shots are never blended.
-- **Picture.** Optional 21:9, 2.35:1 and 2.39:1 crops and automatic black-bar removal for wide screens. Optional NVIDIA RTX Video upscaling.
+- **Picture.** Optional 21:9, 2.35:1 and 2.39:1 crops and automatic black-bar removal for wide screens. Optional AMD FSR 1 sharpening with a strength slider, and FSR 1 upscaling of a crop, on any graphics card. Optional NVIDIA RTX Video upscaling.
+- **25 languages and 9 colour themes.** The interface speaks English, Bulgarian, Croatian, Czech, Danish, Dutch, Estonian, Finnish, French, German, Greek, Hungarian, Italian, Latvian, Lithuanian, Norwegian, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish, Swedish and Ukrainian, and comes in green (the default), blue, teal, violet, rose, crimson, amber, graphite or light. Both switch at once, also while a video runs.
 - **Benchmark.** One button plays a built-in test film and measures the AI time per frame, the displayed FPS and dropped frames with every engine the card can run. The result can be shared as a GitHub issue, so cards can be compared.
 - **Honest numbers.** Source, generated and displayed FPS come from capture and display counters. GPU load, VRAM, clocks and temperature come from the NVIDIA driver. When the output is below target, the status block says why, and **Copy diagnostics** copies the details for a bug report.
 - **Leaves no trace.** It does not run in the background and does not start with Windows. Closing the window ends every process it started.
@@ -37,7 +42,7 @@ The first time a model and picture size are used with TensorRT, the network is c
 
 | | |
 |---|---|
-| Windows | Windows 11 24H2 or newer, 64-bit. Windows 10 22H2 is in beta: it should work, but it has not been tested. |
+| Windows | Windows 11 24H2 or newer, 64-bit. Windows 10 22H2 is in beta: since 1.2.1 frame generation starts there, but it has not been tested on Windows 10 itself. Windows 10 may keep the yellow capture border around the video window. |
 | Graphics | A DirectX 12 graphics card. TensorRT needs an NVIDIA RTX card of the 20, 30, 40 or 50 series. |
 | Disk | 400 MB, plus about 600 MB for TensorRT |
 
@@ -60,6 +65,7 @@ Results from other graphics cards are collected with the Benchmark button: see [
 - At a fixed output rate RIFE 4.6 or 4.7 runs in place of most other versions, because they place motion more evenly. The window says when this happens.
 - DRM-protected video and exclusive fullscreen games may not be capturable.
 - **Filter duplicate frames** is meant for game streams that send each picture twice. Leave it off for films.
+- FSR 1 sharpening and upscaling apply to the picture the overlay shows, so they need frame generation or another picture option to be running. FSR 1 upscaling has something to enlarge only when a crop or the black-bar removal zooms the picture: the overlay is as large as the window, and the browser has already scaled the video to it.
 - AI upscaling depends on the RTX Video setting of the NVIDIA driver and supports pictures up to about 2560 × 1440.
 
 ## Build from source
@@ -84,6 +90,7 @@ bozsi-debug directed the project and tested it on real films. The code was writt
 - [Interpolate-it](https://github.com/Erik84/Interpolate-it) by Erik Robberts, the engine this application is based on. MIT.
 - [Practical-RIFE](https://github.com/hzwer/Practical-RIFE) by hzwer, the RIFE networks and weights. MIT.
 - [vs-rife](https://github.com/HolyWu/vs-rife) by HolyWu, network definitions and the weight mirror. MIT.
+- [AMD FidelityFX Super Resolution 1](https://github.com/GPUOpen-Effects/FidelityFX-FSR) (1.0.2), the sharpening and crop upscaling. MIT.
 - [ONNX Runtime](https://github.com/microsoft/onnxruntime), Windows ML, DirectML, .NET and [Vortice.Windows](https://github.com/amerkoleci/Vortice.Windows).
 
 The full list with all license texts is in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt). TensorRT is NVIDIA's proprietary software and is not part of this repository or the download. The program fetches it from NVIDIA only when you ask for it.

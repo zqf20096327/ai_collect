@@ -135,6 +135,7 @@ Island and the Pi Bot Browser extension; images, video and the Media Desk.
   subscription sign-ins.
 - **More devices, optional.** An Android app, runners on other computers or servers, a relay you
   can host yourself, and use from editors over ACP.
+- **Community client:** [HarmonyOS NEXT](../../tree/community/harmony) (unofficial, maintained by its author).
 
 Pi Bot runs on macOS 13 Ventura or later, Windows 10 / 11 and 64-bit Linux. It has no telemetry,
 and Pi Bot's own servers never receive your chats or files. Besides the model provider you choose,
@@ -225,18 +226,18 @@ Thank you to everyone who has contributed to Pi Bot. See the
   <tbody>
     <tr>
       <td align="center" valign="top"><a href="https://github.com/w01fb0ss"><img src="https://github.com/w01fb0ss.png?size=96" width="64" height="64" alt="@w01fb0ss" /><br /><sub><b>@w01fb0ss</b></sub></a></td>
+      <td align="center" valign="top"><a href="https://github.com/Pybsama"><img src="https://github.com/Pybsama.png?size=96" width="64" height="64" alt="@Pybsama" /><br /><sub><b>@Pybsama</b></sub></a></td>
       <td align="center" valign="top"><a href="https://github.com/agooll"><img src="https://github.com/agooll.png?size=96" width="64" height="64" alt="@agooll" /><br /><sub><b>@agooll</b></sub></a></td>
       <td align="center" valign="top"><a href="https://github.com/rajnishmanitiwari"><img src="https://github.com/rajnishmanitiwari.png?size=96" width="64" height="64" alt="@rajnishmanitiwari" /><br /><sub><b>@rajnishmanitiwari</b></sub></a></td>
       <td align="center" valign="top"><a href="https://github.com/brainsparker"><img src="https://github.com/brainsparker.png?size=96" width="64" height="64" alt="@brainsparker" /><br /><sub><b>@brainsparker</b></sub></a></td>
       <td align="center" valign="top"><a href="https://github.com/yuearc"><img src="https://github.com/yuearc.png?size=96" width="64" height="64" alt="@yuearc" /><br /><sub><b>@yuearc</b></sub></a></td>
-      <td align="center" valign="top"><a href="https://github.com/juemimgcd"><img src="https://github.com/juemimgcd.png?size=96" width="64" height="64" alt="@juemimgcd" /><br /><sub><b>@juemimgcd</b></sub></a></td>
     </tr>
     <tr>
+      <td align="center" valign="top"><a href="https://github.com/juemimgcd"><img src="https://github.com/juemimgcd.png?size=96" width="64" height="64" alt="@juemimgcd" /><br /><sub><b>@juemimgcd</b></sub></a></td>
       <td align="center" valign="top"><a href="https://github.com/coolpope"><img src="https://github.com/coolpope.png?size=96" width="64" height="64" alt="@coolpope" /><br /><sub><b>@coolpope</b></sub></a></td>
       <td align="center" valign="top"><a href="https://github.com/Burakceliks"><img src="https://github.com/Burakceliks.png?size=96" width="64" height="64" alt="@Burakceliks" /><br /><sub><b>@Burakceliks</b></sub></a></td>
       <td align="center" valign="top"><a href="https://github.com/eltociear"><img src="https://github.com/eltociear.png?size=96" width="64" height="64" alt="@eltociear" /><br /><sub><b>@eltociear</b></sub></a></td>
       <td align="center" valign="top"><a href="https://github.com/KGKallasmaa"><img src="https://github.com/KGKallasmaa.png?size=96" width="64" height="64" alt="@KGKallasmaa" /><br /><sub><b>@KGKallasmaa</b></sub></a></td>
-      <td align="center" valign="top"><a href="https://github.com/Pybsama"><img src="https://github.com/Pybsama.png?size=96" width="64" height="64" alt="@Pybsama" /><br /><sub><b>@Pybsama</b></sub></a></td>
     </tr>
   </tbody>
 </table>

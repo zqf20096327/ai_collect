@@ -7,11 +7,13 @@
   </p>
   <p>
     <a href="https://www.producthunt.com/products/olympus-coder?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-olympus-coder" target="_blank" rel="noopener noreferrer"><img alt="Olympus Coder - Open-source desktop &amp; VPS workbench for 18+ AI coding agents | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1325960&amp;theme=light&amp;t=1795331946472" /></a>
+    <a href="https://apps.microsoft.com/detail/9PJ33719DWDF" target="_blank" rel="noopener noreferrer"><img alt="Download Olympus Coder from the Microsoft Store" height="54" src="docs/badges/ms-store-dark.svg" /></a>
   </p>
   <p>
     <a href="https://olympuscoder.com/"><strong>Website</strong></a> ·
     <a href="https://github.com/martianacademy/olympus-coder/releases/latest"><strong>Download v0.3.13</strong></a> ·
     <a href="https://github.com/martianacademy/homebrew-tap"><strong>Homebrew Tap</strong></a> ·
+    <a href="https://apps.microsoft.com/detail/9PJ33719DWDF"><strong>Microsoft Store</strong></a> ·
     <a href="PRIVACY.md"><strong>Privacy Policy</strong></a> ·
     <a href="mailto:support@olympuscoder.com"><strong>support@olympuscoder.com</strong></a>
   </p>
@@ -35,6 +37,12 @@ brew trust martianacademy/tap
 brew install --cask martianacademy/tap/olympus-coder
 ```
 
+Windows 10/11 via the **[Microsoft Store](https://apps.microsoft.com/detail/9PJ33719DWDF)** (installs without the SmartScreen prompt and updates through the Store), or from a terminal:
+
+```powershell
+winget install 9PJ33719DWDF --source msstore
+```
+
 Or download an installer from **[Releases](https://github.com/martianacademy/olympus-coder/releases/latest)** (`SHA256SUMS.txt` included):
 
 | Platform | Installer |
@@ -45,9 +53,9 @@ Or download an installer from **[Releases](https://github.com/martianacademy/oly
 | Linux · x64 (Debian/Ubuntu) | [`olympus-coder_0.3.13_amd64.deb`](https://github.com/martianacademy/olympus-coder/releases/latest/download/olympus-coder_0.3.13_amd64.deb) |
 | Linux · x64 (any distro) | [`Olympus.Coder-0.3.13.AppImage`](https://github.com/martianacademy/olympus-coder/releases/latest/download/Olympus.Coder-0.3.13.AppImage) |
 
-Builds are not code-signed yet:
+The installers on GitHub Releases are not code-signed yet:
 - **macOS:** if Gatekeeper warns, run `xattr -dr com.apple.quarantine "/Applications/Olympus Coder.app"` once.
-- **Windows:** on the SmartScreen prompt choose **More info → Run anyway**.
+- **Windows:** on the SmartScreen prompt choose **More info → Run anyway** (or use the Microsoft Store version above).
 - **Linux:** install the `.deb` with `sudo apt install ./olympus-coder_0.3.13_amd64.deb`. The AppImage needs `chmod +x` and FUSE 2 (`libfuse2`; on Ubuntu 24.04 the package is `libfuse2t64`). If the AppImage exits with a sandbox error on Ubuntu 24.04+, use the `.deb` or start it with `--no-sandbox`.
 
 ### Headless Linux / macOS VPS Server (Zero Electron, Control from Phone or Browser)
@@ -211,14 +219,16 @@ OLYMPUS_TEST_HIDDEN=1 npx electron . --user-data-dir=/tmp/olympus-e2e --remote-d
 
 ## Code signing policy
 
-- **Status:** macOS builds are ad-hoc signed. Windows installers are not code-signed yet. We are applying for the open-source program of SignPath Foundation (not approved yet). If approved, Windows releases will carry: *Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).*
-- **What gets signed:** only Windows installers built by GitHub Actions ([`build.yml`](.github/workflows/build.yml)) from a tagged commit of this public repository, after the packaged-app smoke test ([`smoke.yml`](.github/workflows/smoke.yml)) passes. Binaries built anywhere else are never signed.
+- **Status:** macOS builds are ad-hoc signed. The Windows installers on GitHub Releases are not code-signed. The [Microsoft Store](https://apps.microsoft.com/detail/9PJ33719DWDF) copy is signed by the Microsoft Store when it is published. SignPath Foundation's free program for open-source projects turned down our application in November 2026: it asks for wider public adoption first, so we will apply again later. If it is approved, Windows releases will carry: *Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).*
+- **What we will sign:** only Windows installers built by GitHub Actions ([`build.yml`](.github/workflows/build.yml)) from a tagged commit of this public repository, after the packaged-app smoke test ([`smoke.yml`](.github/workflows/smoke.yml)) passes. Binaries built anywhere else are never signed.
 - **Open-source contents only:** installers ship only open-source components. Anthropic's proprietary Claude Agent SDK is not included. Olympus Coder downloads it from the public npm registry, and verifies its sha512 checksum, the first time you start Claude Code.
 - **Team roles:**
   - Committers and reviewers: [Martian Academy](https://github.com/martianacademy) (maintainer). Outside contributions arrive as pull requests and are reviewed by a maintainer before merge.
   - Approvers: [Martian Academy](https://github.com/martianacademy) approves every signing request.
-- **Privacy:** this program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. The only automatic requests are:
-  - the update check against GitHub Releases, which can be turned off in **Settings → General → Updates**;
+- **Privacy:** this program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. There is no analytics or telemetry. The only automatic requests are:
+  - the update check against GitHub Releases, which can be turned off in **Settings → General → Updates** (the Microsoft Store copy never makes it: the Store updates it);
+  - the public model list from `models.dev` (model tags and context sizes for the model pickers), at most once every 7 days;
+  - plan-limit reads for the agents you are logged in to, every few minutes: through the agent itself, or for OpenCode as read-only requests to the providers it is logged in to, with its saved login;
   - the one-time Claude Agent SDK download, made when you choose Claude Code.
 
   Details: [PRIVACY.md](PRIVACY.md).

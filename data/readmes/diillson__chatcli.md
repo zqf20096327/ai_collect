@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <sub>14 LLM providers · an autonomous coder agent · a seven-pattern quality harness<br>
+  <sub>15 LLM providers · an autonomous coder agent · a seven-pattern quality harness<br>
   Mixture-of-Agents with cross-review · a live APM-style dashboard</sub>
 </p>
 
@@ -105,7 +105,7 @@ ChatCLI keeps itself current with `/update` (Homebrew, `go install` or a signatu
 <td width="50%" valign="top">
 
 ### 🤖 Coder agent
-A ReAct loop with 50 builtin tools: files, search, shell, git, tests, LSP navigation and rename, JSON/YAML and diffs, secrets and archives, a real browser, Git forges, background processes. Every call goes through an allow/ask/deny policy; edits are checkpointed in a shadow repository; an optional OS sandbox confines commands. [Coder mode →](https://chatcli.edilsonfreitas.com/usage/coder-mode)
+A ReAct loop with 52 builtin tools: files, search, shell, git, tests, LSP navigation and rename, JSON/YAML and diffs, secrets and archives, a real browser, Git forges, background processes. Every call goes through an allow/ask/deny policy; edits are checkpointed in a shadow repository; an optional OS sandbox confines commands. [Coder mode →](https://chatcli.edilsonfreitas.com/usage/coder-mode)
 
 </td>
 <td width="50%" valign="top">
@@ -178,8 +178,8 @@ Measured, not claimed: on [LongMemEval-S](https://chatcli.edilsonfreitas.com/con
 <tr>
 <td valign="top">
 
-### ⏱️ Scheduler
-Durable jobs with cron, wait-until conditions and dependencies; a daemon keeps them running with the terminal closed; agents can park themselves and wake on a condition. [Scheduler →](https://chatcli.edilsonfreitas.com/tools/scheduler)
+### ⏱️ Scheduler and bots
+Durable jobs with cron, wait-until conditions and dependencies; a daemon keeps them running with the terminal closed; agents can park themselves and wake on a condition. **Bots** are recurring agent tasks you create with `/bot` or by asking: they use builtin and MCP tools, deliver the result to a chat and remember their last runs. [Scheduler →](https://chatcli.edilsonfreitas.com/tools/scheduler) · [Bots →](https://chatcli.edilsonfreitas.com/tools/bots)
 
 </td>
 <td valign="top">
@@ -208,7 +208,7 @@ Durable jobs with cron, wait-until conditions and dependencies; a daemon keeps t
 
 ## Providers
 
-14 built-in providers behind one interface, with a fallback chain, cross-provider reasoning control (`/thinking`) and prompt caching where the provider offers it. Provider plugins add more without rebuilding ChatCLI.
+15 built-in providers behind one interface, with a fallback chain, cross-provider reasoning control (`/thinking`) and prompt caching where the provider offers it. Provider plugins add more without rebuilding ChatCLI.
 
 | Provider | `LLM_PROVIDER` | Auth |
 |---|---|---|
@@ -222,6 +222,7 @@ Durable jobs with cron, wait-until conditions and dependencies; a daemon keeps t
 | Moonshot Kimi | `MOONSHOT` | `MOONSHOT_API_KEY` |
 | MiniMax | `MINIMAX` | `MINIMAX_API_KEY` |
 | OpenRouter | `OPENROUTER` | `OPENROUTER_API_KEY` |
+| NVIDIA (Nemotron and partner models) | `NVIDIA` | `NVIDIA_API_KEY` |
 | GitHub Copilot | `COPILOT` | `/auth login github-copilot` (device flow) or `GITHUB_COPILOT_TOKEN` |
 | Ollama | `OLLAMA` | local, no key |
 | StackSpot AI | `STACKSPOT` | `CLIENT_ID` and `CLIENT_KEY` |

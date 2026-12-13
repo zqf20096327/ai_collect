@@ -93,7 +93,7 @@ ChatVector is a backend-first RAG engine with strong defaults. History-aware ses
 
 **Ingestion and documents**
 - PDF, plain text, Markdown, HTML, and DOCX, with a pluggable extractor registry
-- Flat document metadata and exact-match / `in` retrieval filters, scoped to the tenant
+- Flat document metadata and exact-match / `in` retrieval filters, scoped to the tenant (under session scope, narrows within the active document; under tenant scope, searches matching documents across the tenant)
 - In-place replacement (`replace_document_id`) that keeps the last good content retrievable until cutover; this is not historical versioning
 - Job status over HTTP and SSE, including non-terminal `retrying` until retries are exhausted
 - Optional HMAC webhooks for terminal `ingestion.completed` and `ingestion.failed` only
@@ -354,9 +354,10 @@ with ChatVectorClient("http://localhost:8000", api_key="cv_live_...") as client:
         session_id=session.id,
         scope="session",
     )
-    print(answer.answer, answer.latency_ms, answer.model)
-    for source in answer.sources:
-        print(source.file_name, source.page_number, source.score, source.score_type)
+    if answer.status == "ok":
+        print(answer.answer, answer.latency_ms, answer.model)
+        for source in answer.sources:
+            print(source.file_name, source.page_number, source.score, source.score_type)
 
     for event in client.stream_chat("Summarize in one paragraph.", doc.document_id, session_id=session.id):
         if event.type == "token":
@@ -395,7 +396,9 @@ const answer = await client.chat({
   sessionId: session.id,
   scope: "session",
 });
-console.log(answer.answer);
+if (answer.status === "ok") {
+  console.log(answer.answer);
+}
 ```
 
 See [sdk/typescript/README.md](sdk/typescript/README.md) for streaming chat,

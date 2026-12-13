@@ -7,15 +7,15 @@
 
 # dsh-laya
 
-当前发布 tag `v0.1.11`（本次修复版本 `0.1.13` 待发布；npm latest 可能停在 `0.1.10`）。
+当前发布 tag `v0.1.11`（本次修复版本 `0.1.14` 待发布；npm latest 可能停在 `0.1.10`）。
 
 **把「是/否、选哪个、打几分」变成一次本地前向传播——概率回到 Host，state 不出这台机器。**
 
 Laya 的有类型决策（`noul`、`choice`、`score`）以一等 Cordis 服务 `ctx.laya` 与两个模型可见工具 `laya_ask` / `laya_plan` 接入 DeepSeek Harness：它不写散文，只回标签、标定过的概率与刻度位置。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-alpha.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
 
-[安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
+[安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
 [![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.0%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
@@ -54,9 +54,9 @@ Laya 是一个只回答有类型判断的模型：`noul` 给出「真」的概�
 
 ## 三步上手
 
-![dsh-laya 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-demo.gif)
+![dsh-laya 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-laya/main/docs/assets/dsh-laya-demo.gif)
 
-*本仓库真实运行的动图回放（2026-11-21）。*
+*示意动图（Illustrative mockup，2026-11-21 由真实命令输出渲染；不是真实截图）。*
 
 两块，因为 Laya 是 PyTorch，无法住在一个 Node 插件里。
 
@@ -308,7 +308,7 @@ profile patch 覆盖示例：
 
 ## 生态与质量
 
-- [npm 包](https://www.npmjs.com/package/dsh-laya)（npm latest 可能落后于本仓库 tag `v0.1.11`；本次核验时 npm 为 `0.1.10`，`0.1.11` / `0.1.13` 尚未发布，以 npm 页面为准）
+- [npm 包](https://www.npmjs.com/package/dsh-laya)（npm latest 可能落后于本仓库 tag `v0.1.11`；本次核验时 npm 为 `0.1.10`，`0.1.11` / `0.1.14` 尚未发布，以 npm 页面为准）
 - [dshfind 插件页](https://dshfind.com/plugins/PerryLink/dsh-laya)（安装量与排名；徽章同源）
 - [Laya 上游仓库](https://github.com/NandhaKishorM/laya)（模型权重与推理代码，Apache-2.0）
 - [laya-mcp sidecar](https://github.com/PerryLink/laya-mcp)（PyPI 包 `laya-mcp`，由 PerryLink 维护，Apache-2.0）

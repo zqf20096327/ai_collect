@@ -214,6 +214,11 @@ A relative path reads from `input`. A folder walk (Load Images, Load file once, 
 never follows a junction or symlink out of these folders. Anything else is refused: the message names the input and
 how to allow it, never the server's folders, and one warning line in ComfyUI's log names them.
 
+A folder walk reads each folder's files and subfolders in name order on every system, as Windows lists them (compared
+in upper case), so a folder of frames loads in the same order on Windows and Linux. Load Images runs again, past
+ComfyUI's cache and its own `cache_images`, when an image in its folder is re-rendered, added or removed; when its
+`dir` is linked from another node, that node's own change decides instead, since ComfyUI asks before it runs.
+
 To open more folders, list them in a text file named `lf_nodes_roots.txt` in ComfyUI's base folder (beside
 `main.py`, or the `--base-directory` ComfyUI starts with), one folder a line, absolute or relative to that folder; blank lines and `#` comments are skipped. It is
 read at each use, so no restart is needed:
@@ -229,6 +234,26 @@ unwritable even if you list the base folder. The list is kept out of
 `extra_model_paths.yaml` on purpose: a key there becomes a model type, which ComfyUI's own routes list and serve.
 
 Load Images' folder browser starts from these folders.
+
+## Endpoints the nodes may reach
+
+An endpoint URL a node is given (the LLM nodes' `url`, the LM Studio nodes' endpoint) must be an `http` or `https`
+URL with no user name or password, whose host is this machine (`localhost`, a loopback address, or the address and
+port ComfyUI itself listens on), or a path on this ComfyUI server such as an LF proxy (`/api/lf-nodes/proxy/kobold`).
+Redirects are never followed. The LF routes fetch no address at all: a model card's CivitAI cover is fetched by your
+browser, which sends the image itself.
+
+To reach an endpoint on another machine, list its host in a text file named `lf_nodes_hosts.txt` beside
+`lf_nodes_roots.txt`, one `host` (any port) or `host:port` a line (`[fd00::7]:1234` for an IPv6 address); blank lines
+and `#` comments are skipped. It is read at each use, so no restart is needed:
+
+```text
+# hosts LF Nodes may send to
+llm-box.lan:1234
+api.example.com
+```
+
+Anything else is refused before a request is sent, and the message names the file to list the host in.
 
 ## Notes
 

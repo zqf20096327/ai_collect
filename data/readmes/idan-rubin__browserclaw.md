@@ -1,16 +1,14 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png" />
-    <img src="assets/logo.png" alt="BrowserClaw" width="360" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-tagline-dark.png" />
+    <img src="assets/logo-tagline.png" alt="browserclaw: efficient browsing for AI agents" width="480" />
   </picture>
 </p>
 
-<h1 align="center">The browser tool, not the agent.<br />You bring the brain.</h1>
-
 <p align="center">
-  Eyes and hands for AI agents. browserclaw turns any web page into a text snapshot with numbered refs,<br />
-  then clicks and types on the exact element your model picks.<br />
-  <b>No CSS selectors. No XPath. No vision model.</b>
+  <b>Snapshot in, ref out.</b> browserclaw turns any page into text with numbered refs.<br />
+  Your agent picks a ref, and browserclaw clicks or types on exactly that element.<br />
+  A fraction of the tokens of a screenshot, with no vision model and no selectors.
 </p>
 
 <p align="center">
@@ -29,12 +27,6 @@
   <a href="./PATTERNS.md">Agent patterns</a>
 </p>
 
-<p align="center">
-  <img src="assets/how-it-works.svg" alt="How browserclaw works: snapshot() turns the page into text where every control has a numbered ref, your model reads it and picks refs, and browserclaw acts on exactly those elements through Playwright locators" width="880" />
-</p>
-
-Snapshot in, ref out, act. That is the whole integration:
-
 ```typescript
 import { BrowserClaw } from 'browserclaw';
 
@@ -48,37 +40,48 @@ await page.type(ref, 'Buy groceries', { submit: true }); // act on exactly that 
 await browser.stop();
 ```
 
+## How it works
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/how-it-works-narrow.svg" />
+    <img src="assets/how-it-works.svg" alt="How browserclaw works: snapshot() turns the page into text where every control has a numbered ref, your model reads it and picks refs, and browserclaw acts on exactly those elements through Playwright locators" width="880" />
+  </picture>
+</p>
+
 ## Why browserclaw
 
 Most other tools in this space ship a complete AI agent: they take your task, own the LLM loop, decide what to click, and click it. Great — until you already _have_ an agent. Then you've got two brains fighting over who's in charge.
 
-browserclaw is just the eyes and hands. Your model reads text, the thing it's best at, and hands back a ref. browserclaw resolves that ref to one exact element through a Playwright locator and acts. The reasoning stays in _your_ code.
+browserclaw is the browser tool, not the agent. Your model reads text, the thing it's best at, and hands back a ref. browserclaw resolves that ref to one exact element through a Playwright locator and acts. The reasoning stays in _your_ code.
 
 <table>
   <tr>
-    <td width="33%" valign="top">
+    <td width="50%" valign="top">
       <b>Deterministic</b><br />
       One ref, one element. Same page state, same ref, same result. No coordinate guessing, no LLM re-interpreting which element it meant.
     </td>
-    <td width="33%" valign="top">
+    <td width="50%" valign="top">
       <b>Cheap and fast</b><br />
       A text snapshot is a fraction of the tokens of a screenshot, and there is no vision API round-trip in the targeting loop.
     </td>
-    <td width="33%" valign="top">
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
       <b>Refs that fail loudly</b><br />
       A ref stays with its element across snapshots and is never reused. Once the element is gone, the ref fails at once instead of clicking whatever took its place.
     </td>
-  </tr>
-  <tr>
-    <td width="33%" valign="top">
+    <td width="50%" valign="top">
       <b>Secure by default</b><br />
       Private-network addresses are blocked, including through redirects and in tabs a page opens. Password, one-time-code and card values reach your model as <code>[redacted]</code>.
     </td>
-    <td width="33%" valign="top">
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
       <b>Built on Playwright</b><br />
       Playwright's auto-wait and locator engine, not homegrown DOM poking. Need something browserclaw doesn't wrap? <code>page.playwrightPage()</code> hands you the raw page.
     </td>
-    <td width="33%" valign="top">
+    <td width="50%" valign="top">
       <b>Yours to compose</b><br />
       No framework opinions, no agent loop, no hosted platform. An npm library that runs headless on a server, in CI, or in a container, with your code deciding every action.
     </td>
@@ -91,7 +94,7 @@ browserclaw is just the eyes and hands. Your model reads text, the thing it's be
 npm install browserclaw
 ```
 
-Needs Node.js 22 or newer and a Chromium-based browser you already have (Chrome, Brave, Edge, or Chromium). There are no Playwright browsers to download.
+Needs Node.js 22 or newer and a Chromium-based browser you already have (Chrome, Brave, Edge, or Chromium). There are no Playwright browsers to download: browserclaw drives your installed browser, and falls back to a Chromium in Playwright's browser cache if it finds none.
 
 No model needed for a first run. This opens a to-do app, prints what your model would read, and adds an item by ref:
 
@@ -102,7 +105,7 @@ const browser = await BrowserClaw.launch({ url: 'https://demo.playwright.dev/tod
 try {
   const page = await browser.currentPage();
   await page.waitFor({ text: 'todos' });
-  const { snapshot, refs } = await page.snapshot({ interactive: true });
+  const { snapshot, refs } = await page.snapshot();
   console.log(snapshot);
   const input = Object.entries(refs).find(
     ([, element]) => element.role === 'textbox' && element.name === 'What needs to be done?',
@@ -114,13 +117,21 @@ try {
 }
 ```
 
-It prints the page the way your model reads it:
+It prints the page the way your model reads it. These are the lines for the to-do box:
 
 ```text
-- link "real TodoMVC app." [ref=e3] [cursor=pointer]:
-- textbox "What needs to be done?" [active] [ref=e6]
-  - link "Remo H. Jansen" [ref=e10] [cursor=pointer]:
-  - link "TodoMVC" [ref=e12] [cursor=pointer]:
+  - generic [ref=e4]:
+    - heading "todos" [level=1] [ref=e5]
+    - textbox "What needs to be done?" [active] [ref=e6]
+```
+
+Pointing it at your own dev server? Private-network addresses are blocked by default, and `localhost` is one of them. Allow it by name:
+
+```typescript
+const browser = await BrowserClaw.launch({
+  url: 'http://localhost:3000',
+  ssrfPolicy: { allowedHostnames: ['localhost'] },
+});
 ```
 
 ### Use it from your coding agent
@@ -132,7 +143,25 @@ npm install browserclaw
 npx skills add idan-rubin/browserclaw
 ```
 
-Prefer plugins? In Claude Code, `/plugin marketplace add idan-rubin/browserclaw`, then `/plugin install browserclaw@browserclaw`. In Codex, `codex plugin marketplace add idan-rubin/browserclaw`, then `codex plugin add browserclaw@browserclaw`. Then ask your agent: `Use browserclaw to open https://demo.playwright.dev/todomvc, add "Buy milk", and check that it appears.`
+Prefer plugins? In Claude Code:
+
+```text
+/plugin marketplace add idan-rubin/browserclaw
+/plugin install browserclaw@browserclaw
+```
+
+In Codex:
+
+```bash
+codex plugin marketplace add idan-rubin/browserclaw
+codex plugin add browserclaw@browserclaw
+```
+
+Then ask your agent:
+
+```text
+Use browserclaw to open https://demo.playwright.dev/todomvc, add "Buy milk", and check that it appears.
+```
 
 The skill has the agent run `npx browserclaw skill`, which prints the guide for the version you installed, and `npx browserclaw help page.click` for any method. Unknown options fail with the right call instead of being ignored.
 
@@ -195,9 +224,9 @@ Here's a real snapshot of a signup page, trimmed to the interactive rows. This i
 - button "Create workspace" [ref=e21]
 ```
 
-That whole page, 14 interactive elements, is **1,371 characters**. A screenshot of the same page is tens of kilobytes per step and needs a vision model to read; the text snapshot needs neither.
+The full snapshot of that page, 26 elements of which 14 are interactive, is **1,371 characters**: about 1.4 kB of text. A screenshot of the same page is tens of kilobytes per step and needs a vision model to read it.
 
-- **Long page?** `scope: 'viewport'` lists only what is on screen: about 2.5k characters instead of 40k on a 300-row list.
+- **Long page?** `scope: 'viewport'` lists only what is on screen: a few thousand characters instead of tens of thousands on a 300-row list.
 - **Saving a script?** `locators: true` prints a durable `loc=` locator next to elements. Unlike a ref, it still works after a reload or in a new session.
 - **Secrets stay out.** A password, one-time-code or card field prints as `[redacted]`, so the field you just filled does not hand the secret to the model or your logs.
 - **Marked as untrusted.** Every snapshot carries `untrusted: true`, so your agent can treat page text as potentially adversarial.
@@ -206,17 +235,21 @@ All snapshot options are in the [API reference](./docs/api.md#snapshot-core-feat
 
 ## How browserclaw compares
 
-Choose by the integration surface your application needs. Competitor details checked against their official documentation on October 10, 2026 (ego lite on November 24, 2026):
+Choose by what your application needs to integrate:
 
-| Tool                                                          | Integration surface                                                                                                                 | Action selection                                                                                                               |
-| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| [browserclaw](https://github.com/idan-rubin/browserclaw)      | JS/TS library; caller owns the loop                                                                                                 | Snapshot refs → Playwright locators; no model calls inside the library                                                         |
-| [browser-use](https://github.com/browser-use/browser-use)     | Python agent library; [Python/TypeScript Cloud SDK](https://github.com/browser-use/sdk) for hosted tasks and browser infrastructure | Agent-driven tasks, or caller-controlled managed browsers                                                                      |
-| [Stagehand](https://github.com/browserbase/stagehand)         | SDK with browser methods and AI primitives; local or Browserbase browsers                                                           | Direct locators plus natural-language `act`, `observe`, and `extract`; repeated AI calls can be cached                         |
-| [Playwright MCP](https://github.com/microsoft/playwright-mcp) | MCP tools; supports programmatic server creation                                                                                    | Snapshot refs or selectors through Playwright tools                                                                            |
-| [ego lite](https://github.com/citrolabs/ego-lite)             | Desktop browser app for macOS and Windows; agent CLIs drive it through the `ego-browser` skill, inside your logged-in profile       | Agent-written JavaScript calling in-page tools (snapshot, click, fill); snapshot refs come from its customized Chromium engine |
+| Tool                                                          | What you integrate                                                                                                           | How an element gets picked                                                   |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| **[browserclaw](https://github.com/idan-rubin/browserclaw)**  | JS/TS library; your code owns the loop                                                                                       | Snapshot refs resolved to Playwright locators; no model calls in the library |
+| [browser-use](https://github.com/browser-use/browser-use)     | Python agent library, plus a [Python/TypeScript Cloud SDK](https://github.com/browser-use/sdk) for hosted tasks and browsers | The agent decides, or your code drives a managed browser                     |
+| [Stagehand](https://github.com/browserbase/stagehand)         | SDK with browser methods and AI primitives; local or Browserbase browsers                                                    | Locators, plus natural-language `act`, `observe` and `extract`               |
+| [Playwright MCP](https://github.com/microsoft/playwright-mcp) | MCP server and tools                                                                                                         | Snapshot refs or selectors, through Playwright tools                         |
+| [ego lite](https://github.com/citrolabs/ego-lite)             | Desktop browser app for macOS and Windows; agent CLIs drive it inside your signed-in profile                                 | Agent-written JavaScript calling in-page tools (snapshot, click, fill)       |
+
+<sub>Checked against each project's official documentation on October 10, 2026 (ego lite on November 24, 2026).</sub>
 
 browserclaw exposes snapshots and actions directly in application code. It ships no agent loop or hosted browser service. browser-use, Stagehand, and Playwright MCP also support composing browser operations into your application; their APIs, hosting options, and model involvement differ.
+
+Playwright MCP is the closest in approach: it also targets elements by snapshot ref. Use it when your agent speaks MCP. Use browserclaw when you are writing the loop yourself and want the browser as plain function calls in your own process.
 
 ego lite solves a different problem. It is a browser you install so a coding agent on your own computer (Claude Code, Codex, Cursor) can work in the sites you are already signed in to, in its own workspace beside your tabs. If that is the job, use it. browserclaw is what you build with: an npm library that runs headless on a server, in CI, or in a container, against any Chromium-based browser, with your code deciding every action. By default it also blocks private-network addresses, including through redirects and in tabs a page opens ([how it works](./docs/api.md#ssrf-policy-navigating-agent-supplied-urls)).
 
@@ -265,14 +298,6 @@ npx tsx examples/basic.ts
 ```
 
 For recurring agent problems such as keeping credentials out of the model's history, see [PATTERNS.md](./PATTERNS.md).
-
-## Requirements
-
-- **Node.js** >= 22
-- **Chromium-based browser** installed (Chrome, Brave, Edge, or Chromium)
-- **playwright-core** >= 1.63 (installed automatically as a dependency)
-
-No need to install Playwright browsers — browserclaw uses your system's existing Chrome installation via CDP. If none is found, it falls back to a Chromium already in Playwright's browser cache.
 
 ## Contributing
 

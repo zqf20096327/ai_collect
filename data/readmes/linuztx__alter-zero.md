@@ -12,7 +12,7 @@ Use the same tools for cybersecurity research, technical investigation, and ever
 <p>
   <a href="https://www.rust-lang.org"><img src="https://img.shields.io/badge/Built_with-Rust-F5A97F?style=for-the-badge&amp;logo=rust&amp;logoColor=white&amp;labelColor=181825" alt="Built with Rust" height="32"></a>
   <a href="#quick-start"><img src="https://img.shields.io/badge/Platforms-Linux_%7C_macOS_%7C_Windows-89B4FA?style=for-the-badge&amp;labelColor=181825" alt="Platforms: Linux, macOS, and Windows" height="32"></a>
-  <a href="https://github.com/linuztx/alter-zero/releases"><img src="https://img.shields.io/badge/Version-0.22.0-89DCEB?style=for-the-badge&amp;logo=github&amp;logoColor=white&amp;labelColor=181825" alt="Version: 0.22.0" height="32"></a>
+  <a href="https://github.com/linuztx/alter-zero/releases"><img src="https://img.shields.io/badge/Version-0.23.0-89DCEB?style=for-the-badge&amp;logo=github&amp;logoColor=white&amp;labelColor=181825" alt="Version: 0.23.0" height="32"></a>
   <br>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-A6E3A1?style=for-the-badge&amp;logo=apache&amp;logoColor=white&amp;labelColor=181825" alt="License: Apache 2.0" height="32"></a>
   <a href="#support-the-project"><img src="https://img.shields.io/badge/Support-Donate-CBA6F7?style=for-the-badge&amp;logo=githubsponsors&amp;logoColor=white&amp;labelColor=181825" alt="Support Alter Zero" height="32"></a>
@@ -58,6 +58,17 @@ Alter Zero is an open-source AI coding agent written in Rust, inspired by Claude
 | **Your choice of model** | Connect with a supported subscription or API key, run local models with Ollama or LM Studio, or add an OpenAI-compatible provider. |
 | **Room to extend** | Add specialist subagents, reusable skills, lifecycle hooks, and MCP servers to fit your workflow. |
 | **A native terminal experience** | A single Rust binary designed with a small memory footprint, persistent sessions, inline images, and keyboard-driven controls. |
+
+**Idle RAM.** On the same Linux machine, with each agent configured and waiting for its first message in this repository, we measured:
+
+| Coding agent | Version | Median idle RAM (RSS) |
+| --- | --- | ---: |
+| **Alter Zero** | **0.23.0** | **12.45 MiB** |
+| OpenCode | 2.5.1 | 171.79 MiB |
+| Claude Code | 2.1.345 | 187.62 MiB |
+| Codex CLI | 0.177.1 | 271.06 MiB |
+
+See the [idle RAM benchmark](docs/performance/memory.md#idle-ram-across-configured-coding-harnesses) for shared memory accounting, test conditions, and how to reproduce the results.
 
 ## Quick start
 
@@ -432,6 +443,17 @@ Prefer GitHub? Sponsor the developer at [github.com/sponsors/linuztx](https://gi
 > **Important:** Send only on a network listed for that address. Confirm that the asset and selected network match before sending. An address may look valid on another network, but funds sent on an unlisted or mismatched network may be unrecoverable.
 
 Thank you.
+
+Alter Zero receives code reviews from [CodeRabbit](https://www.coderabbit.ai) through its open-source program.
+
+<p>
+  <a href="https://www.coderabbit.ai">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://www.coderabbit.ai/content/assets/logo-for-dark-backgrounds-media.png">
+      <img src="https://www.coderabbit.ai/content/assets/logo-for-light-backgrounds-media.png" alt="CodeRabbit" height="28">
+    </picture>
+  </a>
+</p>
 
 ## License
 

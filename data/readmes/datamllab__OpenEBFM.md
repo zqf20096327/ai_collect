@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://arxiv.org/pdf/2610.33005"><img src="https://img.shields.io/badge/arXiv-2610.openesm-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv"/></a>
+  <a href="https://arxiv.org/pdf/2610.33005"><img src="https://img.shields.io/badge/arXiv-2610.33005-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv"/></a>
   <a href="https://github.com/datamllab/openebfm"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
   <a href="https://huggingface.co/collections/guan-wang/openebfm"><img src="https://img.shields.io/badge/HuggingFace-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="HuggingFace"/></a>
 </p>
@@ -35,7 +35,7 @@
 
 ## 🎉 Updates
 
-- **2026-10-23** — ✨✨ Technical report released. See the [technical report](docs/EBFM-technical-report.pdf).
+- **2026-10-23** — ✨✨ Technical report released. See the [technical report](https://arxiv.org/pdf/2610.33005).
 - **2026-10-07** — ✨✨ Full codebase released.
 
 
@@ -111,7 +111,7 @@ Replace the model ID with any repository listed in the collection.
 ## 💬 Chat Demo
 
 <p align="center">
-  <img src="figs/chat.jpg" alt="EBFM Chat web interface" width="850">
+  <img src="figs/chat.jpg" alt="EBFL Chat web interface" width="850">
 </p>
 
 Run the browser chat with the published SFT model:
@@ -190,7 +190,9 @@ outputs/<run-name>/
 └── results/
 ```
 
-When training finishes, `checkpoints_hf/` holds a clean Hugging Face model exported from the final checkpoint.
+Pretraining and SFT export the weights with the lowest finite validation bits per byte (`valid_bpb`) to `checkpoints_hf/`. The final optimizer step is always considered when validation is enabled. If the regular schedule missed that step, the trainer validates the saved final checkpoint with the same validation settings. A tie favors the final checkpoint. `export_provenance.json` records the source checkpoint, optimizer step, and BPB.
+
+The full final checkpoint remains available for resuming. Keep `checkpoints/hf_candidates/` and any adjacent `final-*.valid_bpb.json` with the run to preserve the best score across resumes. Training checkpoint retention still uses the configured monitor. If validation is disabled or yields no finite BPB, the HF export is skipped.
 
 ## Load from Hugging Face
 
@@ -300,11 +302,14 @@ python -m scripts.chat --help
 If you found this work helpful, please star and cite this work:
 
 ```bibtex
-@article{pu2026openesm,
-  title={OpenESM: Energy-Steered Models Are Scalable Foundation Learners},
-  author={Pu, Yuan and Lu, Yudong and Wang, Ting and Hong, Zhicong and Li, Qinuo and Wu, Xuansheng and Zou, Na and Hu, Xia and Wang, Guanchu},
-  journal={arXiv preprint arXiv:2610.33005},
-  year={2026}
+@misc{pu2026openesmenergysteeredmodelsscalable,
+  title = {OpenESM: Energy-Steered Models Are Scalable Foundation Learners},
+  author = {Yuan Pu and Yudong Lu and Ting Wang and Zhicong Hong and Qinuo Li and Xuansheng Wu and Na Zou and Xia Hu and Guanchu Wang},
+  year = {2026},
+  eprint = {2610.33005},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url = {https://arxiv.org/abs/2610.33005},
 }
 ```
 

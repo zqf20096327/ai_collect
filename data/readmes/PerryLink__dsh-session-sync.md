@@ -7,15 +7,15 @@
 
 # dsh-session-sync
 
-当前版本 `0.3.10`。
+当前版本 `0.3.13`。
 
 **把会话存储镜像成你自己控制的 git 仓库——跨设备同步，冲突两边都留，绝不丢一轮。**
 
 面向 DeepSeek Harness 的纯主机端同步插件：会话文件按不透明字节复制，append-only 三方合并，远端由你选（默认明文 git，可选 age 加密），无云服务、无第三方存储。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-alpha.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
 
-[安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
+[安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
 [![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.1.2%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
@@ -114,7 +114,7 @@ $DSH_HOME/sessions ──镜像──▶ 提交 ──推送──▶ [sessions]
 | `/sync status` | ✅ | — | 分支、脱敏远端、领先/落后、未提交文件、fork 文件、最近推/拉 |
 | `/sync diff` | ✅ | — | 未提交变更 + `HEAD..remote` 统计（只读） |
 | `/sync log` | ✅ | — | 同步仓库最近提交 |
-| `/sync pull` | | ✅ | fetch + 合并（两边保留语义；本地保留、远端留存为 fork） |
+| `/sync pull` | | ✅ | fetch + 合并（两边保留语义；本地保留、远端留存为 fork），并把镜像里本机缺失的会话补回（即使远端无新提交） |
 | `/sync push` | | ✅ | 镜像 + 提交 + 推送；绝不强推，被拒时拉取调和后重试一次 |
 | `sync_status` | ✅ | — | 为模型提供 `/sync status` 同样的信息 |
 | `sync_pull` | | ✅ | 模型可调用的拉取 |

@@ -2,7 +2,7 @@
 
 # Baicodex
 
-**简体中文** · [English](README.en.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
+**简体中文** · [English](README.en.md) · [Русский](README.ru.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
 
 **一个 Android Agent 智能体。** 它不只是聊天：你说「帮我做个软件并构建」「这个报错帮我定位」「写个脚本跑一下」，它会自己看屏幕、拆步骤、调工具、写代码、编译构建，做完再把结果交回来。
 
@@ -11,7 +11,6 @@
 **隐私**：模型直连，对话、文件、密钥都留在本机，不经过任何中转服务器。
 
 - 官网：<https://agent.ai.baiccb.cn>
-- 教程（如何精通 AndroidAgent）：<https://agent.ai.baiccb.cn/docs/>
 
 ---
 
@@ -144,7 +143,7 @@
 - **悬浮聊天窗**：在别的 App 上层直接聊，支持配置样式
 - **会话管理**：置顶、长按多选、改名、删除、跨会话收藏、每会话独立草稿
 - **插件广场**：浏览、安装、上传、版本历史、评论
-- **五语界面**：简体中文 / 繁體中文 / English / 日本語 / Français
+- **六语界面**：简体中文 / 繁體中文 / English / Русский / 日本語 / Français
 
 ### 数据与发布
 

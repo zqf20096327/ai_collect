@@ -53,13 +53,16 @@ Six reasons to move your work here:
    vLLM or llama.cpp, with the same memory, tools and subagents as the rest.
    A weekly check runs every program you have through the same short tests and tells you in the Inbox where an update
    changed what Hydor relies on.
+   [Inbox suggestions](docs/guide/15-inbox.md#suggestions-what-to-do-next) show their sources and let you answer questions,
+   delegate work and follow it until you confirm completion or a check succeeds.
 2. **[A usage limit doesn't stop the work.](docs/guide/16-agents-models.md#use-all-your-accounts-switch-at-a-limit)**
    Sign in more than one Claude, ChatGPT or Grok account, a work and a personal one say. Each session starts on the one
    with the most usage left, and when one hits its limit, the session moves to another by itself, with its history, and
    carries on.
 3. **[One memory for all of them.](docs/guide/06-memory.md)** Tell one agent once and every agent knows, on every
    model. Read, edit or undo any note, bring in what ChatGPT and Claude already know about you, and keep your chats
-   with them where your agents can search them.
+   with them where your agents can search them. You can give an outside agent
+   [read-only access to one project’s memory](docs/guide/20-devices.md#connect-other-agents-to-this-app).
 4. **[Answers you can use.](docs/guide/10-apps.md)** Charts, maps, tables and UIs instead of walls of text, 45
    ready-made apps, and apps of your own that an agent builds from a description. Documents, slides and spreadsheets
    you edit in place.
@@ -362,10 +365,12 @@ On a Mac, the app puts the command on your PATH by itself.
   turning points (with a swarm, its members work on what does not hold yet each round), and only it says the goal is reached ([goals](docs/guide/29-goals.md)).
 - Scheduled tasks, watchers (a new email, deal, file or ticket in a connected app, or the half hour before a meeting),
   webhooks, and goals an agent keeps working on, all on one week view ([tasks](docs/guide/12-tasks.md)).
+- **Send later and repeat**: the arrow beside send holds a message for this evening, tomorrow morning, a time you pick or every weekday, and posts it as your own message when the time comes ([sessions](docs/guide/02-sessions.md#send-later-and-repeat)).
 - **Your email**: connect any mail account with an app password, and agents search, read, sort, draft and send.
 
 **Research, answers and what you keep**
 
+- [Web search](docs/search-providers.md) follows your provider order across agents and subagents. Naget Search is first by default. Only a provider failure triggers a fallback.
 - Research with cited sources, deep research reports, and a browser you can watch and take over
   ([research](docs/guide/08-research.md)). In the desktop apps that browser runs inside the app, with nothing to install.
 - **A browser of your own** in the desktop app: tabs, an address bar that finds your tabs, bookmarks and history by
@@ -396,7 +401,8 @@ On a Mac, the app puts the command on your PATH by itself.
   like, within a monthly cap ([pages, documents and pictures](docs/guide/11-library.md)).
 - Pictures, video, music and voice-overs made with AI, and edits to your own.
 - **Word suggestions** as you type: the rest of the word in grey after the cursor, and the next word dimmer (Tab takes it),
-  also inside a text, and the right word for one typed wrong, in any language. They come from a small model
+  also inside a text, and the right word for one typed wrong, in any language; as a preview you turn on, a sentence you finish is
+  corrected whole, every change taken with one Tab. They come from a small model
   that learns from what you write and, when the computer has the memory, Qwen3.5-0.8B beside it, both run by
   [Grayling](https://github.com/algoprog/grayling) on your computer (on from the start: about 1.2 GB downloaded the first time
   you type). Nothing you type leaves it

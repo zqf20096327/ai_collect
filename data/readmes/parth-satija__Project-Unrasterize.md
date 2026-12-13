@@ -6,7 +6,9 @@ and run them live on a GPU with a Rust + TensorRT + CUDA engine.
 Everything the networks learn from is a set of multi-view renders of an asset (RGB, world normals, z-depth, mask, camera
 pose). Everything they produce is a **G-buffer** for a new camera: `rgb`, world-space `normal`, `alpha` and `depth`.
 
-> **Primary research direction: the asset-signature model** (`train_neural_texture_geometry_signature.py`, section 6).
+> **Primary research direction: Co6Funcnet, the function-set model** (section 6c). **Design only: nothing in 6c is implemented, trained or measured yet.** It extends the warp-based Model 1 with exact, resolution-independent curves (the outline and the major interior components of the object) that are given as inputs for the source views and predicted for novel views, and that are used algorithmically to sharpen edges above the 256 px native resolution. The first step is a small curve-only test model, `fu7functest` (6c.7).
+>
+> **Secondary research direction: the asset-signature model** (`train_neural_texture_geometry_signature.py`, section 6), formerly the primary direction. It stays in the repository and is documented below, but it is no longer the focus.
 > The other two architectures are warp-based models that sit on the same data pipeline. They are the baselines and stepping
 > stones that tell us how much the signature model has to learn on its own.
 >
@@ -14,7 +16,7 @@ pose). Everything they produce is a **G-buffer** for a new camera: `rgb`, world-
 > Its architecture, losses and PyTorch scripts are documented as they exist today (sections 5.3, 6). Only its parameter count, benchmark timings
 > and that one stored validation figure are reported (12.2, 12.5).
 >
-> **Engineering direction: refinement stages M4 and M5** (section 6b), planned next to the signature model. Where Model 3 asks *whether a 512-number code can replace the source views*, M4 and M5 ask *how to make the proven warp-based Model 1 look sharp and detailed at screen sizes above its 256 px cap*, as cheaply as the scene renderer allows. **Design only: nothing in 6b is implemented, trained or measured yet.**
+> **Engineering direction: refinement stages M4 and M5** (section 6b), planned alongside the research directions above. Where Model 3 asks *whether a 512-number code can replace the source views*, M4 and M5 ask *how to make the proven warp-based Model 1 look sharp and detailed at screen sizes above its 256 px cap*, as cheaply as the scene renderer allows. **Design only: nothing in 6b is implemented, trained or measured yet.**
 
 ## Demo Videos (current)
 Video showing past scene representation: https://www.youtube.com/watch?v=mvlTu_DMaM8
@@ -29,11 +31,13 @@ Every model has an ID of the form `<category><number><word>`: a two-letter categ
 |---|---|---|---|---|
 | `co1impostor` | `co`: core view synthesis | Model 1 | `impostor` | trained, exported |
 | `co2texgeo` | `co`: core view synthesis | Model 2 | `texgeo` | trained, exported |
-| `co3signature` | `co`: core view synthesis | Model 3 | `signature` | training in development |
+| `co3signature` | `co`: core view synthesis | Model 3 | `signature` | training in development (secondary research direction) |
+| `co6funcnet` | `co`: core view synthesis | none | none yet | design only, primary research direction (6c) |
+| `fu7functest` | `fu`: function-only model | none | none yet | design only, the viability test of `co6funcnet` (6c.7) |
 | `re4edge` | `re`: resolution enhancement | M4 | none yet | design only, no training script |
 | `re5detail` | `re`: resolution enhancement | M5 | none yet | design only, no training script |
 
-The IDs are used for checkpoints, tables and headings. Running text and section titles still say "Model 1/2/3" and "M4/M5" as shorthand for the IDs above.
+The IDs are used for checkpoints, tables and headings. Running text and section titles still say "Model 1/2/3" and "M4/M5" as shorthand for the IDs above. The category `fu` marks a function-only model: it works on curves, not pixels, and cannot render an object by itself.
 
 **Legacy checkpoint names.** Five older checkpoints in `models/` are kept under their old names so that other tools that load them by filename keep working. For these five only, the old name may still appear on disk (and in tool output, engine cache folders and `.meta.json` files). Treat both names as the same checkpoint:
 
@@ -54,7 +58,9 @@ Every new checkpoint uses the new convention only.
 | Data generation, calibration, `.gzc` cache, the three loading modes | Functional; under continued refinement |
 | `co1impostor` (Model 1): training, validation, ONNX/TensorRT export, Rust runtime | Functional (checkpoint `co1impostor_s50k_a60_r2`); evaluation and tuning ongoing |
 | `co2texgeo` (Model 2): training, export, Rust runtime | Trained and exported (checkpoint `co2texgeo_s50k_a60_r1`); evaluation, runtime benchmark and parity check **work in progress** |
-| **`co3signature` (Model 3, primary research direction)** | **Work in progress**: architecture and scripts implemented; training, evaluation and diagnostics are in development; decode-only Rust/TensorRT runtime implemented (orbit viewer; no scene mode, parity and timings WIP) |
+| **`co6funcnet` (Co6Funcnet, primary research direction)** | **Planned, design only** (6c): nothing implemented. Needs a mesh-derived curve export in the render pass; the first step is the curve-only test model `fu7functest` with pass/fail gates (6c.7) |
+| **`fu7functest` (Fu7Functest, viability test of Co6Funcnet)** | **Planned, design only** (6c.7): nothing implemented. Curves in, curves out, no rgb; needs the same mesh-derived curve export as Co6Funcnet |
+| **`co3signature` (Model 3, secondary research direction)** | **Work in progress**: architecture and scripts implemented; training, evaluation and diagnostics are in development; decode-only Rust/TensorRT runtime implemented (orbit viewer; no scene mode, parity and timings WIP) |
 | Dedicated benchmark section (multi-seed, three-model comparison, generalisation gap) | **Work in progress** (12.8) |
 | Scene mode: render-on-demand, sprite cache, pass budget, per-object LOD (9.3.1) | Implemented; not yet benchmarked (12.6) |
 | Scene mode: DLSS Super Resolution (`sr_plan.rs`, `dlss/`) | **Work in progress**: planning logic and Streamline backend exist, not wired into scene mode, disabled by default (9.3.1) |
@@ -103,7 +109,7 @@ NeRF and 3DGS **fit one scene at a time**: given posed photos, they optimise a r
 
 ### The three models side by side
 
-Parameter counts, speeds and PSNR values are the ones reported in sections 5 and 12. "WIP" means not measured yet.
+Parameter counts, speeds and PSNR values are the ones reported in sections 5 and 12. "WIP" means not measured yet. Co6Funcnet (6c) is design only and is not in this table.
 
 | | `co1impostor` (Model 1) | `co2texgeo` (Model 2) | `co3signature` (Model 3, WIP) |
 |---|---|---|---|
@@ -137,7 +143,7 @@ Parameter counts, speeds and PSNR values are the ones reported in sections 5 and
 | Same runtime path as Model 1 (exportable as `texgeo`) | Its "signature" is only a conditioning vector on top of the full warp, so it carries none of Model 3's storage or generalisation benefits |
 | | Final-step validation, runtime benchmark and parity check are all WIP (12.2, 12.6) |
 
-**`co3signature` (Model 3; primary research direction, work in progress)**
+**`co3signature` (Model 3; secondary research direction, work in progress)**
 
 | Advantages (by design, **not yet demonstrated**) | Disadvantages and open risks |
 |---|---|
@@ -163,8 +169,9 @@ Parameter counts, speeds and PSNR values are the ones reported in sections 5 and
 3. [Core concepts and conventions](#3-core-concepts-and-conventions)
 4. [The data pipeline](#4-the-data-pipeline)
 5. [The three model architectures](#5-the-three-model-architectures)
-6. [Primary research direction: the asset signature](#6-primary-research-direction-the-asset-signature)
+6. [Secondary research direction: the asset signature](#6-secondary-research-direction-the-asset-signature)
 6b. [Engineering direction: refinement stages M4 and M5](#6b-engineering-direction-refinement-stages-m4-and-m5)
+6c. [Primary research direction: Co6Funcnet, the function-set model](#6c-primary-research-direction-co6funcnet-the-function-set-model)
 7. [Setup](#7-setup)
 8. [Training workflows (end to end)](#8-training-workflows-end-to-end)
 9. [The Rust GUI](#9-the-rust-gui)
@@ -181,6 +188,7 @@ Parameter counts, speeds and PSNR values are the ones reported in sections 5 and
 |---|---|
 | Understand the idea and the three models | sections 1, 3, 5, 6 |
 | See how Model 1 is meant to reach sharp, high-resolution objects in scene mode (planned) | section 6b |
+| See the primary research direction (exact curve sets for sharper edges above 256 px, planned) | section 6c |
 | See how this differs from NeRF / 3D Gaussian Splatting, with pros and cons of each model | [Positioning](#positioning-how-this-differs-from-nerf-and-3d-gaussian-splatting) |
 | Train a model | sections 7, 8, 4.5, 5.6 |
 | Add new assets / understand the data | sections 3, 4 |
@@ -208,7 +216,7 @@ Parameter counts, speeds and PSNR values are the ones reported in sections 5 and
 | Calibration + loading | `train_neural_impostor.py` (`Asset`, `ChunkStreamer`), `convert_gpu_cache.py`, `gzc_format.py`, `gpu_zstd_data.py` | Per-asset scale `R`, normal space, tight crop; three data-loading modes |
 | Model 1 | `train_neural_impostor.py` | `ImpostorNet`: one U-Net that blends warped source views |
 | Model 2 | `train_neural_texture_geometry.py` | `TextureGeometryNet`: encoder, asset signature, texture decoder + geometry decoder (still warp-fed) |
-| **Model 3 (primary)** | `train_neural_texture_geometry_signature.py` | `Compositor`: **signature-only** encoder / decoders / upscaler, no warp |
+| **Model 3 (secondary research direction)** | `train_neural_texture_geometry_signature.py` | `Compositor`: **signature-only** encoder / decoders / upscaler, no warp |
 | Training speed-ups | `cuda_graph_step.py` | The whole training step captured as two CUDA graphs |
 | Inspection | `test_neural_impostor.py`, `view_impostor_3d.py`, `view_montage.py`, `view_normal_montage.py` | Python viewers and metric reports |
 | Runtime | `impostor_trt/` | Rust GUI + viewer + scene mode, CUDA kernels, TensorRT shim, ONNX export tools |
@@ -223,7 +231,7 @@ D:\project
 ├── requirements.txt                            Python dependencies (see 7.2)
 ├── train_neural_impostor.py                    MODEL 1 + shared library (data, warp, losses, metrics, training helpers)
 ├── train_neural_texture_geometry.py            MODEL 2 (imports everything shared from the impostor script)
-├── train_neural_texture_geometry_signature.py  MODEL 3, primary (imports the shared pieces too)
+├── train_neural_texture_geometry_signature.py  MODEL 3, secondary research direction (imports the shared pieces too)
 ├── train_neural_texture_geometry_legacy.py     the original "Project Unrasterize" script (history; see 5.9)
 ├── cuda_graph_step.py                          optional CUDA-graph training step (--cuda_graph)
 ├── gpu_zstd_data.py  gzc_format.py             --data_mode gpuzstd: GPU-resident zstd store + .gzc container format
@@ -556,7 +564,7 @@ design round; `bench_gpu_decode.py` is the feasibility test of "keep the compres
 
 ### 5.0 How to read them
 
-| | `co1impostor` (Model 1) | `co2texgeo` (Model 2) | `co3signature` (Model 3, primary) |
+| | `co1impostor` (Model 1) | `co2texgeo` (Model 2) | `co3signature` (Model 3) |
 |---|---|---|---|
 | Script | `train_neural_impostor.py` | `train_neural_texture_geometry.py` | `train_neural_texture_geometry_signature.py` |
 | Class | `ImpostorNet` | `TextureGeometryNet` | `Compositor` |
@@ -627,7 +635,7 @@ Defaults: `--signature_dim 512 --cond_dim 128 --view_freqs 4 --base_ch 32`. Appr
 **Important distinction.** The "signature" of this model is a *conditioning vector*, not a bottleneck: the decoders still see the full-resolution warp features and the skip pyramid. It adds a global, asset-level and view-level
 modulation on top of the warp. That is why it is a warp model, and why the **signature-only** model (5.3) is a different experiment even though both use the word "signature".
 
-### 5.3 `co3signature` (primary): the signature `Compositor`
+### 5.3 `co3signature`: the signature `Compositor`
 
 > **Work in progress.** The architecture and scripts below are implemented and pass their selftest design, but the model is still being trained and evaluated. Its decode-only runtime path (baked signatures, ONNX/TensorRT export) exists (6.6); scene mode and the parity and timing checks are not done.
 
@@ -772,9 +780,11 @@ Model 3 keeps those fixes. `runs/poc/` and `poc_signature.pt` come from it.
 
 ---
 
-## 6. Primary research direction: the asset signature
+## 6. Secondary research direction: the asset signature
 
 > **Work in progress.** Training is under development and the runtime path is decode-only (6.6). This section describes the design and the plan, not results.
+>
+> This was the primary research direction until Co6Funcnet (6c) took over that role. The work and the checkpoints are kept as they were.
 
 ### 6.1 The idea
 
@@ -850,7 +860,7 @@ Model 1 renders a sprite at up to 256 px, the resolution of its source views. Wh
 | Risk | the idea may not generalise (6.4) | cost and temporal stability (6b.7), not whether the idea works |
 | Model 1 changes | none | none (Model 1 stays the first pass, unchanged) |
 
-The two directions are independent. M4 only needs an output G-buffer, so it could also follow Model 3 later; M5 needs source views and therefore only applies to warp-based models (1 and 2).
+The two directions are independent. M4 only needs an output G-buffer, so it could also follow Model 3 later; M5 needs source views and therefore only applies to warp-based models (1 and 2). Section 6c tests whether exact curves are a better route than M4 for edges above 256 px (6c.2); M4 below 256 px is unaffected.
 
 ### 6b.2 The pipeline and its priority order
 
@@ -926,187 +936,115 @@ Baselines every stage has to beat, measured on the held-out assets at the target
 
 ---
 
-## 7. Setup
+## 6c. Primary research direction: Co6Funcnet, the function-set model
 
-### 7.1 Hardware and OS
+> **Design only.** Nothing in this section is implemented, trained or measured. Every cost and quality statement is an estimate or a hypothesis, and is marked as such. The numeric thresholds of the pass/fail gates in 6c.7 are to be fixed before the pilot is run, so the results cannot be argued after the fact.
 
-The project was developed on **Windows 11 with an RTX 5070 Laptop GPU (Blackwell, sm_120, 8 GB)**; training is usually run inside **WSL2** (nvCOMP, CUDA graphs, cooler CPU) and everything else on Windows.
-Any NVIDIA GPU with enough VRAM works. **Blackwell (RTX 50-series) needs a PyTorch build with CUDA >= 12.8** and, for the Rust runtime, a CUDA Toolkit >= 12.8. Defaults are sized for 8 GB (`batch 8`, `--gpu_budget_gb 3`).
+### 6c.1 The idea
 
-### 7.2 Python environment
+`co6funcnet` (Co6Funcnet) is a sibling of Model 1. It keeps everything Model 1 does (the same warp, the same source views, the same training data and the same G-buffer output contract, 3.6) and adds a second kind of input and output: **a set of exact mathematical curves**, one function per curve.
 
-```powershell
-python -m venv .venv                      # use a NEW venv on Windows: the existing venv / .venv folders are WSL venvs
-.\.venv\Scripts\Activate.ps1
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
-pip install -r requirements.txt
-```
+* **Input.** For each of the K source views, the outline of the object and the outlines of its major interior components, as parametric curves (piecewise cubic Bezier or B-spline segments), each with an edge type, a persistent identity and a visibility flag (6c.3).
+* **Output.** The same kind of curve set for the **target** view, including novel camera directions the network has never seen, next to Model 1's G-buffer.
+* **Use.** The predicted curves are not drawn as an overlay. They are used algorithmically to make Model 1's edges and region boundaries sharp at any output resolution (6c.6).
 
-`requirements.txt`: `Pillow, imageio, lpips, numpy, scipy, torch, torchvision, blosc2==4.14.1 (Python >= 3.11), zstandard==0.25.0, nvidia-nvcomp-cu12==6.0.0.12`.
+The curves are derived from the **meshes at render time** (6c.4), so they are exact, and they do not depend on any output of Model 1. Viability is tested first by a function-only model, `fu7functest` (6c.7), before any Co6Funcnet sibling is trained.
 
-**Environment the benchmarks in 12.5 were measured in:** WSL2, a Linux venv on Python 3.14, PyTorch 2.15.0 with CUDA 13.2 (`torch 2.15.0+cu132`), Triton 3.9, RTX 5070 Laptop GPU (sm_120, 8 GiB).
+**How this relates to the other directions.** Model 3 asks whether a compact code can replace the source views. Co6Funcnet keeps the source views and the warp, which is the proven path, and asks whether exact curves in addition give sharper results. M4 and M5 (6b) refine Model 1's pixels; Co6Funcnet adds geometric information that a 256 px raster cannot carry. The curves do not create texture detail (6c.6), so M5 remains the tool for that.
 
-| Needed for | Packages |
-|---|---|
-| Any training / validation / viewers | `torch numpy scipy pillow` (the three training scripts import only these; `lpips` is optional, `zstandard` for the cache) |
-| `--data_mode gpuzstd` | `zstandard`, `nvidia-nvcomp-cu12` (the version has **four** numbers; the converter does not need nvCOMP) |
-| ONNX export for the runtime | torch with CUDA (fp16 export), optionally `onnxruntime` (verifies the ONNX; the **dynamic** export self-check only runs if it is installed) |
-| `tools/bisect_trt.py` | `onnx` plus `trtexec` from the TensorRT package |
-| `objaverse_curator.py` | see 4.1 |
-| Blender | a Blender install; the curator takes `--blender <path>` (for example `D:\3D\blender.exe`) |
+### 6c.2 Scope: only above the native resolution
 
-### 7.3 Where the data lives (a trap)
+Curves are used only for sprites larger than the RGB model's native maximum resolution (256 px, the resolution of the source views). At or below it, Model 1 is used as today, with M4's non-learned baseline if wanted.
 
-The scripts' default `--data_root` is `D:\project\renders`, but the curator writes to **`D:\project\assets2`**, and every document, the converter and the Rust runtime use `assets2`. **Always pass `--data_root D:\project\assets2`.**
-Paths such as `D:\x\y` are converted to `/mnt/d/x/y` automatically when a script runs under Linux/WSL. Reading the renders through `/mnt/d` is slow (9p); with `--data_mode gpuzstd` only poses, calibration and validation assets
-are read from it, which is why that mode is the recommended WSL path.
+* Far objects never load curves. Only the nearest objects use this path (the DLSS planner caps near objects at 4, 6b.7), so a generous curve-segment budget per object is affordable (estimate).
+* If curves beat the current magnification path, `re4edge` needs only the 256 px and lower data, and the 1024 px mask and depth pack for M4 (6b.4) becomes unnecessary. If curves lose, M4's above-256 px path stays.
+* An object growing past 256 px switches paths and can pop. Plan hysteresis or a cross-fade, and a check that both paths agree at 256 px.
 
-### 7.4 Rust runtime prerequisites (Windows)
+### 6c.3 What a curve set contains
 
-| Prerequisite | Notes |
-|---|---|
-| Rust (stable, MSVC target) + Visual Studio Build Tools (C++) | the `cc` crate compiles the C++ TensorRT shim |
-| NVIDIA driver | provides `nvcuda.dll`; `cudarc` loads it dynamically |
-| CUDA Toolkit **12.8 or newer** (12.9 recommended) | needed for `cuda_runtime_api.h` at build time and `nvrtc64_*.dll` at run time (kernels are compiled at start-up with NVRTC). `CUDA_PATH` is set by the installer |
-| TensorRT 10.x zip matching the CUDA major version | developed and tested with TensorRT 10.16.1 with the "CUDA 12.0 to 12.9" package. For CUDA 13.x take the 13.x zip and change the `cudarc` feature `cuda-12080` to `cuda-13000` in `Cargo.toml` |
-| Python with torch + CUDA | **only** for the ONNX export, i.e. for the GUI's "prepare" job |
-
-```powershell
-cd D:\project\impostor_trt
-$env:TENSORRT_DIR = "C:\TensorRT-10.16.1.x"                  # folder with include\ and lib\
-$env:PATH += ";$env:TENSORRT_DIR\lib;$env:TENSORRT_DIR\bin"  # DLLs: in bin\ for TensorRT >= 10.16, in lib\ before
-cargo run --release                                          # no arguments = the GUI
-```
-
-Build-time environment variables read by `build.rs`: `TENSORRT_DIR` (or `TRT_DIR`), `CUDA_PATH` (or `CUDA_HOME`), `TRT_LIB_SUFFIX` (default autodetected from `nvinfer_<N>.lib`, `_10` on Windows),
-`IMPOSTOR_NO_TRT=1` (skip the shim; `cargo check` only, the binary will not link), `IMPOSTOR_NO_PROGRESS=1` (compile without TensorRT's `IProgressMonitor`: no build progress bar or cancel).
-
-### 7.5 First-run checklist
-
-```powershell
-# 1. data
-python train_neural_impostor.py --mode validate --data_root D:\project\assets2 --out_dir D:\project\runs\impostor
-python convert_gpu_cache.py --data_root D:\project\assets2 --out_dir D:\project\runs\impostor --cache_dir D:\project\gpu_cache
-# 2. code sanity (no data needed)
-python train_neural_impostor.py --mode selftest
-python train_neural_texture_geometry.py --mode selftest
-python train_neural_texture_geometry_signature.py --mode selftest
-# 3. speed / memory on your GPU
-python train_neural_texture_geometry_signature.py --mode bench
-```
-
----
-
-## 8. Training workflows (end to end)
-
-All commands from `D:\project`. Replace paths as needed; add `--cuda_graph --step_sleep_ms 25` on a laptop.
-
-**Model 1: impostor**
-```powershell
-python train_neural_impostor.py --mode train --data_root D:\project\assets2 --out_dir D:\project\runs\impostor
-python train_neural_impostor.py --mode train --data_root D:\project\assets2 --out_dir D:\project\runs\impostor --multires      # tight crops at random resolutions
-```
-
-**Model 2: texture + geometry** (share the calibration with the impostor)
-```powershell
-python train_neural_texture_geometry.py --mode train --data_root D:\project\assets2 `
-    --out_dir D:\project\runs\texture_geometry --calib_dir D:\project\runs\impostor\calib_cache
-```
-
-**Model 3: signature (primary, work in progress)**
-```powershell
-python train_neural_texture_geometry_signature.py --mode train --data_root D:\project\assets2 `
-    --out_dir D:\project\runs\texture_geometry_signature --calib_dir D:\project\runs\impostor\calib_cache
-python train_neural_texture_geometry_signature.py --mode bake --checkpoint <ckpt_best.pt> --data_root D:\project\assets2 `
-    --out_dir D:\project\runs\texture_geometry_signature --calib_dir D:\project\runs\impostor\calib_cache
-```
-
-**How the two current checkpoints were trained** (reconstructed from their stored `args`, defaults omitted; run from the project folder, so the relative paths resolve):
-```bash
-python3 train_neural_impostor.py --data_root assets2 --out_dir runs/t1_s50k_a60 --steps 50000 \
-    --data_mode gpuzstd --cache_dir gpu_cache --compile --multires                      # -> models/co1impostor_s50k_a60_r2.pt
-python3 train_neural_texture_geometry.py --data_root assets2 --out_dir runs/t1_s50k_a60 --steps 50000 \
-    --data_mode gpuzstd --cache_dir gpu_cache --compile --multires                      # -> models/co2texgeo_s50k_a60_r1.pt
-```
-The stored `args` do not record the exact command line, only the resulting values. Use a different `--out_dir` per run to avoid the overwrite described in 2.
-
-**WSL fast path** (whole set compressed in VRAM, CUDA graphs, cool CPU):
-```bash
-python train_neural_impostor.py --data_root /mnt/d/project/assets2 --out_dir ~/runs/impostor --data_mode gpuzstd \
-    --cache_dir /mnt/d/project/gpu_cache --step_sleep_ms 25 --cuda_graph
-```
-Copy `runs/impostor/calib_cache` into the WSL `--out_dir` (or pass `--calib_dir`) so the cache's baked `R` matches.
-
-**Inspect a checkpoint (Python)**
-```powershell
-python test_neural_impostor.py --ckpt runs\impostor\ckpt_best.pt                  # tk viewer: every output next to ground truth, baselines, error maps, view-sphere minimap
-python test_neural_impostor.py --mode export --assets val                         # headless: metrics.csv, summary.json/txt, PSNR maps, worst-view montages
-python view_impostor_3d.py --ckpt runs\impostor\ckpt_best.pt                      # live browser viewer on http://localhost:8765
-```
-These Python tools target `ImpostorNet`; use the Rust viewer for Model 2 and the PyTorch scripts for Model 3.
-
-**Take a model to the runtime**: copy the checkpoint into `models\` and follow section 9, or run `tools\export_onnx.py` yourself (10.5).
-
----
-
-## 9. The Rust GUI
-
-`cargo run --release` (no arguments) opens an egui window (`eframe 0.31`, OpenGL backend, 1360x860) for the whole workflow:
-
-```
-pick a checkpoint ─► it is inspected (architecture, standard/multires, resolutions, step) ─► big button
-   ─► missing ONNX files / TensorRT engines are exported and built in the background (log, progress bar, Cancel)
-   ─► the model renders live in the same window
-```
-
-### 9.1 The workflow
-
-1. **Model panel.** Everything under `..\runs` and `..\models` is listed; *Browse* picks others. `tools\inspect_ckpt.py` reads the checkpoint (architecture, signature / conditioning dims, multires, `res_set`, resolution, `k_max`, base channels, step, best validation PSNR, parameter count, file size)
-   without importing the training code.
-2. **Build.** Missing ONNX files are exported (`tools\export_onnx.py`) and compiled to engines with progress and **Cancel**. Engines are **cached** in `engines\<run>__<checkpoint>\<weights>_k<K>_<precision>_r<res or dyn>.{onnx,engine,meta.json}`, stamped with the
-   checkpoint size / mtime, the GPU name and the TensorRT version, and **rebuilt automatically** when any of them changes.
-3. **View.** Orbit (drag), dolly (wheel), double-click resets. Settings are saved to `impostor_gui.json`.
-4. **Python.** Point *Python* at a Windows interpreter with torch + CUDA, **or** tick *Advanced > Run Python inside WSL* and give the interpreter as seen from WSL (e.g. `/mnt/d/project/.venv/bin/python`). The WSL option shells out through `wsl.exe -d <distro> -e <python>` and converts `D:\x` to `/mnt/d/x`.
-   *Test Python* (header bar) shows what was found.
-5. **Multires models** add a *Target resolutions* list (each ticked resolution is its own cached engine; *Add resolution* accepts any multiple of 8 up to the source resolution), or **one dynamic-resolution engine** (tick *One dynamic-resolution engine*, set the smallest size, default 32)
-   that renders any multiple of 8 chosen at run time. A *Multires target camera* panel offers resolution (`T`), crop **Tight / Fit to zoom / Full frame** (`X`) and *loosen crop* (`,` `.`). Ground truth, compare and error views are cropped identically.
-
-### 9.2 Controls (GUI and `impostor_trt run`; same as the browser viewer)
-
-| Input | Action |
-|---|---|
-| drag / wheel / double-click or `R` | orbit / dolly (1.6 to 4.0 R; the models train at 2.5 R) / reset |
-| `1` `2` `3` `4` | RGB / normals / RGB + normals / RGB + normals + depth |
-| `N`, `D` | toggle normals, toggle depth |
-| `O`, `C` | cycle source (neural, original, compare, error) / toggle compare |
-| `V`, `H` | snap to dataset views / hold-out (remove that view from the sources so the network is not given the answer) |
-| arrows, `Space` | rotate 5 deg / auto-orbit |
-| `P`, `+` `-` | smooth or pixelated scaling / tile size |
-| `[` `]` | previous / next asset (assets tagged `VAL` were held out of training) |
-| `T`, `X`, `,` `.` | multires: target resolution / crop mode / tighter, looser crop |
-| `Esc` | quit |
-
-The **error** views are heat-maps against the real render: colour error scale 0.25, normal error scale 30 deg, depth error scale 0.1 R. Elevation is clamped to +-88 deg (the roll convention is undefined on the poles).
-The window title shows fps, GPU ms per frame and the source views in use.
-
-### 9.3 Scene mode ("4 Scene")
-
-Walk through a 3D world and place neural assets in it. **Every object is drawn by the network** (warp plus engine); the floor, sky and light blocks are ray-traced analytically in the same CUDA pass.
-The network does not run for every object on every frame: a frame is only rendered when something changed, an object's network output is cached and re-used while it still looks right, and the passes that are needed are prioritised, budgeted and sized by how big the object is on screen. These optimisations are described in 9.3.1.
-
-* **Player:** first-person capsule (eye 1.7 m, radius 0.3, height 1.8; walk 3.2 m/s, sprint 6.5 m/s, jump 6.5 m/s, gravity 20 m/s^2), WASD + mouse look, collision with placed assets (cylinders).
-* **Placing:** pick an asset in the panel (or `1`-`9` / wheel; slot 1 is the light block), aim at the floor, left click to place, right click or `X` to remove. `Q`/`E` rotate, `R`/`F` scale, `G` snaps to a 0.5 m grid, `F5` / `F9` save / load `scene.json`. A translucent ghost shows the landing spot (red = blocked). Reach 12 m, pick reach 16 m, draw distance 120 m.
-* **Light blocks** (up to 64 placed, 8 shading a frame): glowing cubes whose Lambert light uses **the network's predicted normals**; colour, intensity and range are adjustable; lower *ambient* for night.
-* **How an object is drawn:** a "sprite camera" sits exactly at the player's eye, looks at the object and is expressed in the object's local frame as the target camera of the unchanged warp / network. Far objects use a virtual camera within 4 R and the sprite is zoomed back to size. The network's rgb / normal / alpha / depth are z-buffer composited (`k_sprite`),
-  alpha-weighted so transparent texels do not bleed. Up to **8 different assets** stay resident in VRAM; the **256 nearest** visible objects are drawn (`MAX_OBJ`; nothing beyond 120 m); off-screen objects skip their network run.
-* **Per-object LOD** (*Per-object resolution (LOD)*, default on for multires + dynamic engines): each object runs the network at a size matching its screen size (steps 32, 48, 64, 96, 128, 192, 256, 384, 512), with a *LOD quality* slider. See `DYNAMIC_RESOLUTION.md`.
-* **Limitations:** no shadows, perspective of far objects is a billboard approximation, standing right next to an object is outside the 1.6-4 R range the models trained on. A cached sprite can lag the camera slightly (by at most the reuse tolerance), and under load a new object can appear a few frames after it comes into view (9.3.1).
-
-#### 9.3.1 Scene workload optimisations
-
-A scene frame has a fixed cost (sky, floor, light cubes, compositing, read-back) plus one network pass per object that needs one. The optimisations below cut the number and the size of those passes, and skip frames that would be identical. None of them changes the network, the warp maths or the orbit viewer (which keeps its CUDA graph); scene frames are issued eagerly because the object list changes every frame (`render_scene` in `pipeline/scene_gpu.rs`).
-
-| Optimisation | What it does | Where |
+| Edge type | View-dependent? | How it transfers to a target view |
 |---|---|---|
-| **Render only when needed** | `Session::render_scene_on_demand` hashes everything that decides the image (window size, K, resolution, LOD settings and ladder, and `SceneState::fingerprint()`: player pose, FOV, ambient, fog, every object and light, the placement ghost and its settings, the crosshair target and what it hits, the resident assets). If the hash equals the last submitted frame's and the `dirty` flag is not raised, **nothing is submitted**: the GPU idles and the last frame is only flushed to the window. The player pose and aim point are quantised (1 um / 1 urad) so float jitter from collision push-out never causes a redraw. egui is asked to repaint only after a submitted frame, while the benchmark checkbox (*continuous*) is on, or to hide the on-screen message; otherwise it wakes on input events by itself | `session.rs`, `scene.rs::fingerprint`, `gui/scene_ui.rs` |
-| **Sprite cache** (re-use) | An object's network output (fp16 rgb, normal, alpha, depth) stays in a GPU **sprite slot**. The sprite camera sits at the player's eye, so turning the head, changing lights, fog, ambient or the crosshair highlight never changes what the network would produce: those frames only composite. A cached sprite is re-used while all of these hold: same asset and placement, the same K source views selected, the virtual sprite camera moved by less than the **sprite reuse** tolerance (default 0.5 deg, relative to its distance), and the cached resolution is between 1x and 2x of what is needed now (more than 2x would alias without mip-maps). A re-used sprite is composited with the *current* camera, framed by its own crop and virtual distance, so walking toward a far object just rescales it
+| Occluding contour (the silhouette and interior depth discontinuities) | yes: it slides across the surface as the camera moves | stored per view; a source's contour only brackets the target's, so this is where the network has to learn |
+| Crease (sharp feature edge) | no, fixed in 3D | stored with 3D points and persistent edge IDs; projected into the target, duplicates from the K sources merged by ID; expected to transfer almost exactly |
+| Material boundary | no, fixed in 3D | same as crease; only for assets where the mesh splits are meaningful (a single-material asset has none) |
+
+Each curve stores its type, its identity, its control points in 3D (R units, so they can be projected through any camera) and a per-view visibility flag. The final list of types is open: "major interior components" depends on how an artist split the mesh, which is inconsistent across assets, so the first version uses the three types above and adds material boundaries only where they are meaningful.
+
+### 6c.4 Ground truth and data
+
+**The meshes are the source of truth; the renders validate them.** The export is a planned extension of `blender_render_asset.py` (it does not exist yet), run by the curator pipeline so that a new dataset can be produced quickly.
+
+* Curves are computed from the **evaluated, post-modifier geometry**, as `compute_bounds` already does, and projected through exactly the same camera as the render (3.2). A half-pixel convention error would remove the gain, and convention mismatches have caused most of this project's past bugs.
+* **Visibility** is set per view by a depth test against that view's rendered depth, with a tolerance on the order of the existing `vis_tol` (0.04 R).
+* **Alignment gate** (in the style of `Asset.calibrate`, 3.4): the visible contour curves must agree with the high-resolution mask boundary, and the creases with the depth and normal discontinuities, within a threshold. An asset that fails is **excluded, not corrected**. This also catches the known mesh versus render mismatches: alpha-cutout textures, transparent or emissive materials, displacement, normal-mapped silhouettes, and dense scans whose creases are noise.
+* **Poses.** Use the same `--n_views` and `--seed` as `assets2`, and render at 1024 px, so one re-render serves this direction and M4 / M5 (6b.6). The views must share poses and calibrated `R` with the 256 px sources.
+* **Leave-one-out.** The target view's own curves must never reach the inputs. The exporter stores every view's curves separately so the loader can enforce this. The static 3D creases and material boundaries are a separate question: see variant B in 6c.7.
+* **Storage.** Curves are kilobytes per view (estimate), against about 3 MiB per 1024 px detail band for M5. The `.gzc` random-access scheme (4.6) could fetch the curve data of only the nearest objects.
+
+### 6c.5 The model
+
+Co6Funcnet takes Model 1's inputs plus the source curve sets **warped into the target camera** (the explicit 3D points projected through the target camera; optionally also rasterised into a few low-resolution auxiliary channels for the convolutional trunk). Model 1's heads are unchanged. The curve heads act on the warped curve points:
+
+* a keep-or-drop **gate** and a small **offset** per point, which is the same warp-and-gate pattern as Model 1's blend weights and M5's gates;
+* heads zero-initialised, so at step 0 the output is plain non-learned curve transfer and the network can only improve on it;
+* losses: a point-to-curve distance (Chamfer-style) per edge type against the exact ground-truth curves, plus Model 1's losses unchanged.
+
+Creases and material boundaries should need little learning. The occluding contours are where learning is expected to help (hypothesis). Curves that appear in none of the K sources cannot be gated in; whether the model should also create curves is open.
+
+**Joint model or separate pass (open).** A shared trunk (Model 1 plus curve heads, trained jointly as multi-task) would run on every Model 1 pass and could not be deferred, which breaks the priority rule of 6b.4. A separate network on the warp inputs can be deferred like M4 and M5 but repeats the encoder cost. The leaning is towards the separate network; the pilot's pipeline test (6c.7) decides.
+
+### 6c.6 Using the curves
+
+The sharpening is non-learned and deferrable:
+
+1. **Alpha** is computed from the distance to the outline curves, with analytic anti-aliasing at the output resolution, instead of bilinear magnification of Model 1's alpha.
+2. **Region-constrained upsampling** of rgb, normals and depth: interpolation is blocked across curves, pixels near a curve take their colour from the same side, and interior colour is pushed outward to the curve so that Model 1's soft 256 px silhouette leaves no halo or background fringe. This is expected to be the make-or-break part.
+3. **Guide for M5**: detail bands are not applied across a curve.
+
+**Cost (estimate, to be benchmarked).** A raster pass costs per pixel, so doubling the resolution quadruples it; Model 1 run natively at 1024 px would cost about 16 times its 256 px cost (6b.7). Sharpening only touches a thin band around the edges, so its cost should grow roughly with the resolution rather than its square. The network can stay at 128 to 256 px while the curves are evaluated at output size. The curves are flattened to short line segments, binned into screen tiles and evaluated only inside the band, with a per-object segment cap.
+
+**What curves cannot do.** They sharpen only at their own location; they do not restore texture detail inside a region, and a painted detail with no geometric or material boundary has no curve at all. A material boundary does not always coincide with a visible colour change. At 4x magnification a razor-sharp edge over soft interior colour can look mismatched, so the result needs a perceptual check as well as numbers. Ideas for the interior colour are collected in 6c.10 (deferred).
+
+### 6c.7 Pilot first: `fu7functest`, a curve-only model
+
+Before training a Co6Funcnet sibling, train **one small model that does only the curve pipeline**: `fu7functest` (Fu7Functest), the function-only model whose job is to test whether Co6Funcnet is viable. It takes the K source curve sets and the target camera and returns the target curve set, with no rgb and no normals, so it isolates the curve question from everything Model 1 already does. It is not a view-synthesis model and cannot render an object by itself; its curves only become an image through the sharpening algorithm (6c.6) together with a Model 1 render. Checkpoints follow the usual convention, `fu7functest_s<steps>k_a<assets>_r<revision>`. The parameter budget is to be decided; it should be small enough to train quickly on the new curator dataset.
+
+**What its result decides.** If the gates below pass, Co6Funcnet inherits the curve design (inputs, gates and offsets, losses) and the sharpening algorithm, and the open question of a joint model versus a separate pass (6c.5) is settled by the pipeline test. If they fail, Co6Funcnet is not built in this form, and the baseline ladder shows which part failed (transfer, contour learning, or sharpening).
+
+**Two variants.** A uses only the K sources' per-view curves. B adds the static per-asset 3D creases and material boundaries. B is a sparse mesh skeleton, which would change the "no mesh" positioning of this project, so the A versus B result decides whether that cost is worth paying.
+
+**Baseline ladder** (edge error in pixels at 1024 px, on the same held-out split as Model 1, plus more held-out assets):
+
+| # | Baseline | Role |
+|---|---|---|
+| 1 | Model 1's own sub-pixel contour taken from its soft alpha | the headroom: how far Model 1's contour is from the exact outline |
+| 2 | the nearest source's curves, reprojected, no learning | simplest transfer |
+| 3 | barycentric transfer of all K sources with a visibility test against the warped target depth, no learning | the non-learned curve baseline |
+| 4 | the learned pilot | must beat 3 |
+
+**Metrics, per edge type:** median and 90th-percentile edge error, boundary F-score at 1 px and 2 px, and corner and thin-feature error reported separately, since a median hides exactly the cases the curves are meant to preserve.
+
+**Pipeline test without a sibling.** Run the pilot's curves together with the frozen `co1impostor_s50k_a60_r2` through the sharpening algorithm (6c.6) at 512 and 1024 px, and compare with (a) plain bilinear magnification and (b) M4's non-learned sharp baseline, using alpha edge error, IoU, LPIPS, stability when orbiting, and GPU ms with a fixed curve-segment cap. The existing `re4sharpedge.py` LOD configurations (`256:2`, `256:4`) are the natural way to set this up.
+
+**Go / no-go gates** (thresholds fixed before running):
+
+1. the non-learned transfer (baseline 3) must beat Model 1's own contour on creases and material boundaries;
+2. the learned pilot must clearly beat baseline 3 on contours, judged on the 90th percentile and the F-score at 1 px, not only the median;
+3. the end-to-end sharpening must beat M4's non-learned baseline.
+
+If the pipeline test already reaches most of the gain, the right architecture is a deferrable pass like M4 and M5, and a joint Co6Funcnet may not be needed. A sibling is justified only if feeding curve information into Model 1 improves hole filling and blend weights beyond that.
+
+### 6c.8 Risks and open questions
+
+* **Prediction accuracy is bounded by geometry.** The network sees the same K warped sources as Model 1, plus the exact source curves. Model 1's held-out depth error of 0.0087 R is roughly 3 to 4 px at 1024 (one pixel at 1024 px spans about 0.0025 R, 6b.5), so the visibility test in the target and the contour position are the weak points.
+* **A sharp edge in the wrong place is worse than a soft one in the right place.** Colour must follow the curve (6c.6), or fringes and halos appear.
+* **Contours transfer only approximately**, because they move with the view; they are the least certain part and the closest to the silhouette goal.
+* **Component labels** depend on artist-made mesh splits and are inconsistent across assets.
+* **Mesh versus render mismatches** (6c.4) must be caught by the alignment gate.
+* **Thin features and corners** are where an approximate curve representation fails first; report them separately.
+* **Threshold crossing** at 256 px can pop (6c.2).
+* **Evidence is thin today:** nothing here is measured, and Model 1's own validation rests on one seed and three held-out assets (12.2).
+
+### 6c.9 Order of work
+
+1. Extend the render and curator pipeline: 1024 px passes, per-view curves with types and visibility, static 3D creases and material boundaries with persistent IDs, and the alignment gate. Also export a per-pixel UV pass, a chart-ID pass and an 

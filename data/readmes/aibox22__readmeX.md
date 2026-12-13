@@ -41,7 +41,9 @@
 
 readmex is an Agent Skill for writing, reviewing, and improving READMEs. It asks the agent to read your repository before writing. For an existing README, a standalone review gives you a scorecard before changing the text.
 
-**Maintained.** The `skill` branch ships an Agent Skill, not a standalone README generation CLI.
+**Maintained.** The `main` branch ships an Agent Skill, not a standalone README generation CLI.
+
+This repository and `readmex.com` are maintained by different teams. The [PyPI package](https://pypi.org/project/readmex/0.3.0/) is the legacy Python CLI and will not receive new releases. Get the current Agent Skill from [GitHub Releases](https://github.com/aibox22/readmeX/releases).
 
 <p align="right">(<a href="#top">back to top</a>)</p>
 
@@ -88,14 +90,13 @@ Use a tool that supports [Agent Skills](https://agentskills.io/).
 
 ### Installation
 
-From the root of this repository’s `skill` branch, copy the entire [skill directory](skills/readmex/SKILL.md) into your host’s skills directory. For a first-time user-level install in Cursor:
+Paste this line into a coding agent that can run terminal commands, or run it yourself from the project where you want to use readmex:
 
 ```bash
-mkdir -p "$HOME/.cursor/skills"
-cp -R skills/readmex "$HOME/.cursor/skills/"
+npx skills add aibox22/readmeX --skill readmex
 ```
 
-When upgrading, check which directory your host actually loads and replace the whole skill rather than updating just its entry file. Then open your **target project** and start a new chat.
+Select your host (for example, Cursor, Claude Code, or Codex) and choose project scope if prompted. This installer requires Node.js 22.20+ and `npx`; you do not need to clone this repository or copy files manually. After installation, start a new chat in the target project.
 
 <p align="right">(<a href="#top">back to top</a>)</p>
 
@@ -166,7 +167,7 @@ Key paths in this repository:
 
 ## Contributing
 
-Report a problem or suggest an improvement in [GitHub Issues](https://github.com/aibox22/readmeX/issues). For skill issues, mention the `skill` branch, your host, the prompt you used, and steps to reproduce.
+Report a problem or suggest an improvement in [GitHub Issues](https://github.com/aibox22/readmeX/issues). For skill issues, mention the skill version or commit, your host, the prompt you used, and steps to reproduce.
 
 <p align="right">(<a href="#top">back to top</a>)</p>
 

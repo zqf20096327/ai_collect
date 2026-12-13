@@ -260,7 +260,7 @@ Open Bot in Telegram (/start) -> Send Session Password (auto-deleted from chat)
 | **macOS Experience** | ✅ Native SwiftUI menu bar (`AI MAC`) + Dock window | ❌ Manual SSH, `tmux` & `caffeinate` | ⚠️ Browser-only |
 | **Network Security** | ✅ Outbound Telegram HTTPS polling (zero open ports) | ❌ Requires VPN / Tailscale / port forward | ⚠️ Source code leaves your Mac |
 | **Real Local Workspaces** | ✅ Shares live Desktop chats, local monorepos & files | ✅ Local shell | ❌ Isolated remote container |
-| **Git & CI/CD Iteration**| ✅ "Add Fix", auto-revert & AI error recovery from phone | ❌ Clunky CLI typing | ⚠️ No local LAN Jenkins access |
+| **Git & CI/CD Iteration** | ✅ "Add Fix", auto-revert & AI error recovery from phone | ❌ Clunky CLI typing | ⚠️ No local LAN Jenkins access |
 | **Power Management** | ✅ Auto-starts at login & prevents Mac sleep while running | ❌ Mac sleeps mid-build | ✅ Cloud-hosted |
 
 ---
@@ -357,6 +357,17 @@ npm run build:app   # Compiles standalone ./mac.app bundle
 - **[Sticky-AI (`sai.app` / `SAI`)](https://github.com/madmicrowave/sticky-ai)** — Free, open-source native Swift macOS menu bar (`SAI`) & always-on-top floating **Google Gemini** desktop app toggled anywhere on macOS with **`Option + Space` (`⌥ + Space`)**.
 
 If **Mobile Agent Control (`mac.app`)** speeds up your mobile coding & deployment workflow, please give the repository a **⭐️ Star on GitHub** — it helps other macOS developers discover the project!
+
+---
+
+## Terms & Privacy Policy
+
+By using **Mobile Agent Control (`mac.app` / AI MAC)**, you agree to the following terms and operational policies:
+
+- **Mac Sleep Prevention:** Whenever the Telegram bot is started (**Start...** or **Restart...**), `mac.app` acquires a native macOS `PreventUserIdleSystemSleep` assertion (`IOKit` + `caffeinate`) so your Mac will not go to sleep while waiting for Telegram commands, running AI agents, or executing builds. Clicking **Stop** or **Quit AI MAC** immediately releases sleep prevention and restores normal macOS power settings.
+- **Automatic Updates:** When **Auto-Update** is enabled in **General** settings (checked by default), `mac.app` checks GitHub Releases (`madmicrowave/mobile-agent-control`) on application launch at most once per hour. If a newer version is available, `mac.app` displays an update window, downloads `mac-macOS.zip` from GitHub, installs the new bundle, and automatically restarts. You can disable automatic updates anytime in **General** or trigger a check manually from the menu bar (**Check for Updates...**).
+- **Local-Only Data & Privacy:** All settings, tokens, and API keys are stored locally on your Mac in `data/config.json` (`0600` permissions). Session passwords are kept in RAM (or encrypted locally with AES-GCM only when auto-start persistence is active). Outbound network requests are made only to Telegram (`api.telegram.org`), GitHub (for updates and optional GitHub CI/CD), and the AI/CI/CD endpoints you configure.
+- **No Warranty & User Responsibility:** Provided "AS IS" under the MIT License. You are responsible for reviewing AI-generated code changes, git commits/pushes, CI/CD deployments, and any API usage or billing incurred with third-party AI providers.
 
 ---
 

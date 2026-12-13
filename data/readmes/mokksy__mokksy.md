@@ -14,29 +14,35 @@
 ![Kotlin API](https://img.shields.io/badge/Kotlin-2.4-%237F52FF.svg?logo=kotlin&logoColor=white)
 ![Java](https://img.shields.io/badge/JVM-17-%23ED8B00.svg)
 
-[Mokksy](https://mokksy.dev/) is a mock server with support for response streaming and Server-Sent Events (SSE).
-This repository mocks LLM and agent APIs with it, for tests and development.
+<img src="docs/mokksy-mascot-256.png" alt="Mokksy mascot" width="256" align="right">
+
+[Mokksy](https://mokksy.dev/) is a mock HTTP server with true response streaming and Server-Sent Events (SSE),
+built for testing LLM and agent clients where WireMock-style mocks fall short. One standalone Rust binary serves
+the mocks; thin Java, Kotlin and TypeScript clients register stubs, and the real provider SDK under test talks to it.
+
+Full documentation: https://mokksy.dev/. If you are an LLM or agent, read https://mokksy.dev/llms.txt.
 
 [![Buy me a Coffee](https://cdn.buymeacoffee.com/buttons/default-orange.png)](https://buymeacoffee.com/mailsk)
 
 ## Supported APIs
 
-Mokksy mocks the following AI services:
 1. [OpenAI](https://platform.openai.com/docs/api-reference/)
 2. [Anthropic](https://docs.anthropic.com/en/api)
 3. [Google Gemini (Gen AI SDK, Vertex AI and Gemini API)](https://cloud.google.com/vertex-ai/generative-ai/docs/model-reference/inference)
 4. [Ollama](https://github.com/ollama/ollama/blob/main/docs/api.md)
 5. [Agent-to-Agent (A2A) Protocol](https://a2a-protocol.org/latest/specification/)
+6. [Model Context Protocol (MCP)](https://modelcontextprotocol.io/specification)
 
-## Feature Support Matrix
+| Feature              | OpenAI         | Anthropic | Gemini | Ollama   | A2A                    | MCP              |
+|----------------------|----------------|-----------|--------|----------|------------------------|------------------|
+| **Chat / messages**  | ✅              | ✅         | ✅      | ✅        | ✅ (any JSON-RPC method) | ✅ (results, errors) |
+| **Streaming**        | ✅              | ✅         | ✅      | ✅ NDJSON | ✅ SSE events           | ✅ SSE `message`  |
+| **Tool calls**       | ✅              | ✅         | ✅      | ✅        | -                      | `tools/call`     |
+| **Embeddings**       | ✅              | -         | ❌      | ✅        | -                      | -                |
+| **Moderation**       | ✅              | -         | -      | -        | -                      | -                |
+| **Additional APIs**  | Responses (sync and SSE) | -  | -      | Generate | Agent card             | -                |
 
-| Feature              | OpenAI    | Anthropic | GenAI  | Ollama   | A2A                                  |
-|----------------------|-----------|-----------|--------|----------|--------------------------------------|
-| **Chat Completions** | ✅         | ✅         | ✅      | ✅        | ✅                                    |
-| **Streaming**        | ✅         | ✅         | ✅      | ✅        | ✅                                    |
-| **Embeddings**       | ✅         | ❌         | ❌      | ✅        | ❌                                    |
-| **Moderation**       | ✅         | ❌         | ❌      | ❌        | ❌                                    |
-| **Additional APIs**  | Responses | -         | -      | Generate | Full A2A Protocol<br/>(11 endpoints) |
+Plain HTTP, generic SSE and scripted or live streams work for any API without a dedicated provider.
 
 
 ## Mokksy server
@@ -54,7 +60,7 @@ the admin API (`/__mokksy/*`). Matching, SSE/NDJSON streaming, delays and the re
 | [`typescript/mokksy`](typescript/mokksy/)       | Zero-dependency TypeScript server launcher and client (Node 24+)            |
 | [`typescript/examples`](typescript/examples/)   | Examples with the official SDKs, run as conformance tests                      |
 
-The former `ai-mocks-*` Kotlin mock modules were removed; the Rust server replaces them (see `MIGRATION-TESTS.md`).
+The former `ai-mocks-*` Kotlin mock modules were removed; the Rust server replaces them.
 
 ### Rust workspace layout
 
@@ -63,7 +69,7 @@ The former `ai-mocks-*` Kotlin mock modules were removed; the Rust server replac
 | `mokksy-client`     | Rust client and admin API types, generated from its `openapi.yaml`                              |
 | `mokksy-core`       | Transport-neutral engine: stub model, matching, stub store, journal, provider `Registry`        |
 | `mokksy-openai`     | OpenAI chat completions (sync and SSE), responses, embeddings, moderation                       |
-| `mokksy-genai`      | Gemini `generateContent` (sync and SSE)                                                         |
+| `mokksy-gemini`      | Gemini `generateContent` (sync and SSE)                                                         |
 | `mokksy-anthropic`  | Anthropic messages (sync and SSE)                                                               |
 | `mokksy-ollama`     | Ollama chat, generate (sync and NDJSON) and embed                                               |
 | `mokksy-a2a`        | A2A: JSON-RPC results, errors and SSE event streams for any method name (1.0.0 `SendMessage`; 0.3.0 `message/send` also works) |
@@ -91,7 +97,7 @@ Java client, and every call that talks to the server is `suspend`:
 ```kotlin
 // In common code, connect to a server you started separately (see "Remote server").
 // On the JVM, MokksyServer.start() launches one for you.
-val mokksy = MokksyServer.connect("http://127.0.0.1:8080")
+val mokksy = MokksyServer.connect("http://127.0.0.1:4242")
 
 mokksy.openai().chat().model("gpt-4o").userMessageContains("stream me") respondsStream {
     chunks = listOf("All", " we", " need")
@@ -126,6 +132,10 @@ The JVM clients run the first server binary they find:
 In this repository, run `cargo build` in `rust/` once and JUnit tests start straight from the IDE (rebuild after
 changing Rust code).
 
+For Gemini, use `gemini()` in Java and Kotlin and `gemini.generate` or `gemini.generate.stream` in raw stubs.
+Existing clients can still use the deprecated `genai()` entry point and the `genai.generate` and
+`genai.generate.stream` response kinds.
+
 ### Install the server
 
 JVM users can skip this: the jar already contains the server. Otherwise, with Homebrew (macOS and Linux):
@@ -150,18 +160,18 @@ tar -xzf mokksy-<version>-<platform>.tar.gz
 Run the server anywhere, from the binary or the jar:
 
 ```shell
-mokksy --host 0.0.0.0 --port 8080
-java -jar mokksy-server.jar --host 0.0.0.0 --port 8080
+mokksy --host 0.0.0.0 --port 4242
+java -jar mokksy-server.jar --host 0.0.0.0 --port 4242
 ```
 
 Then connect to it instead of starting one:
 
 ```java
-var mokksy = MokksyServer.connect("http://mokksy.internal:8080"); // Java; in Kotlin, a suspend call
+var mokksy = MokksyServer.connect("http://mokksy.internal:4242"); // Java; in Kotlin, a suspend call
 ```
 
 ```ts
-const mokksy = await MokksyClient.connect("http://mokksy.internal:8080");
+const mokksy = await MokksyClient.connect("http://mokksy.internal:4242");
 ```
 
 `close()` leaves a remote server running. Its stubs and journal are shared, so `reset()` and
@@ -244,31 +254,39 @@ In TypeScript `reply*` returns the stub id: `await mokksy.requests(id)`.
 
 ### Admin API
 
+The contract is the OpenAPI 3 document [`openapi.yaml`](rust/crates/mokksy-client/openapi.yaml), published at
+<https://mokksy.github.io/mokksy/api/mokksy.oas3.yaml>.
+
 | Endpoint                         | Purpose                                                                |
 |----------------------------------|------------------------------------------------------------------------|
 | `POST /__mokksy/stubs`           | Register a stub (`{method, path, match, once, respond}`); returns `id`  |
 | `GET /__mokksy/stubs`            | Registered stubs with their `matchCount`                                |
-| `DELETE /__mokksy/stubs/{id}`    | Remove one stub                                                         |
-| `DELETE /__mokksy/stubs`         | Remove all stubs                                                        |
+| `DELETE /__mokksy/stubs/{id}`    | Remove one stub; ends its open live streams                             |
+| `DELETE /__mokksy/stubs`         | Remove all stubs; ends open live streams                                |
 | `GET /__mokksy/requests`         | Journal of all received requests; `?stub={id}` for those one stub served |
 | `DELETE /__mokksy/requests`      | Clear the journal and match counts, keep the stubs                      |
 | `GET /__mokksy/unmatched`        | Requests that matched no stub (answered with `404`)                     |
-| `POST /__mokksy/reset`           | Clear stubs and journal                                                 |
+| `POST /__mokksy/reset`           | Clear stubs and journal; ends open live streams                         |
+| `GET /__mokksy/kinds`            | Registered `respond` kinds and the fields each one reads                |
 | `GET /__mokksy/health`           | Liveness                                                                |
 
 Registration fails with `400` on unknown fields (including fields of `respond` that its `kind` does not use), on a
-`respond` field of the wrong type, on a matcher without `equals`, `contains` or `near`, and on a matcher path that is
-not empty and does not start with `/`.
+`respond` field of the wrong type, on a matcher without `equals`, `equalsOrMissing`, `contains`, `matches` or `near`, and
+on a matcher path that is not a body pointer or a known target.
 
-`?scope={id}` limits any of these calls to one scope; a stub registered with it matches only paths under
-`/__scope/{id}`.
+`?scope={id}` limits admin listing, removal, clearing and reset to one scope. Use `?unscoped=true` to limit
+those operations to stubs, requests and streams without a scope. Omitting both filters covers every scope.
+A stub registered with `?scope={id}` matches only requests under `/__scope/{id}`.
 
 To check that every stub was used, call `verifyNoUnmatchedStubs()` on the Java, Kotlin or TypeScript client. It
 fails if a registered stub has not matched any request since the journal was last cleared.
 
 Stub matchers are JSON paths with `*` and `[key=value]` filters (for example `/messages/[role=user]/content`);
-the most specific matching stub wins, then the higher `priority`, then the one registered first (the request log
-warns when only the registration order decided; `once` stubs are exempt, as they queue that way on purpose). `respond.kind` selects the encoder (`raw`, `sse`, `openai.chat`,
+a matcher `path` can also be `header:<name>`, `query:<name>`, `cookie:<name>`, `path` or `method`, and `matches` is a regular
+expression over the whole value (for example `{"path": "header:x-tenant", "matches": "ac.*"}`);
+the server prefers a matching stub in the request's scope, then more matching conditions, higher `priority`,
+an exact path over a regex path, and finally earlier registration. The request log warns when registration order
+breaks the tie, except for `once` stubs, which queue in that order. `respond.kind` selects the encoder (`raw`, `sse`, `openai.chat`,
 `openai.chat.stream`, `anthropic.messages`, `ollama.chat`, ...); `delayMs` and `chunkDelayMs` apply to all of them,
 and `respond.headers` adds response headers.
 
@@ -277,6 +295,8 @@ The clients' `header(name, value)` requires a request header, for example an API
 Besides `method`, `path`, `headers` and `match`, a stub can require `query`, `cookies`, `cookiePatterns`,
 `absentCookies` and `bodyContains` (substrings of the raw body), and can set `pathIsRegex`. A URL-encoded or multipart
 body is matched by field name: `/user`, `/avatar/filename`. A `404` names the closest stub and the conditions it failed.
+
+The server also speaks cleartext HTTP/2 (prior knowledge) on the same port. `--quiet` silences the request log.
 
 ### Tool calls
 
@@ -300,8 +320,25 @@ optional `id`, on `openai.chat`, `anthropic.messages` and their `.stream` kinds.
 ### Config file
 
 `mokksy --config stubs.yaml` (or `MOKKSY_CONFIG=stubs.yaml`) registers stubs before the port opens. The format
-is the one of [Mokksy's file-based configuration](https://mokksy.dev/docs/mokksy/file-config/).
-`sse` and `stream` responses are always `200`: any other `status` on them is rejected at startup.
+is a list of `stubs`, each in the admin API `Stub` format, with provider kinds, `match`, `priority` and `once`:
+
+```yaml
+stubs:
+  - name: hello
+    method: POST
+    path: /v1/chat/completions
+    match:
+      - path: /model
+        equals: gpt-4o
+    respond:
+      kind: openai.chat
+      text: Hello
+```
+
+An entry with `response` instead of `respond` is the deprecated legacy format of
+[Mokksy's file-based configuration](https://mokksy.dev/docs/mokksy/file-config/).
+In legacy entries `sse` and `stream` responses are always `200`: any other `status` on them is rejected at startup.
+Admin-format entries may set `status` on `sse`, `stream` and `live` (default `200`).
 
 ### Scripted and live streams
 
@@ -327,18 +364,6 @@ live.chunk("hello").error("slow down");
 live.close();
 ```
 
-### Rust server support
-
-| Feature              | OpenAI       | Anthropic | GenAI | Ollama      | A2A |
-|----------------------|--------------|-----------|-------|-------------|-----|
-| **Chat Completions** | ✅            | ✅         | ✅     | ✅           | ✅   |
-| **Streaming**        | ✅            | ✅         | ✅     | ✅           | ✅   |
-| **Embeddings**       | ✅            | -         | ❌     | ✅           | -   |
-| **Moderation**       | ✅            | -         | -     | -           | -   |
-| **Additional APIs**  | Responses ✅  | -         | -     | Generate ✅  | -   |
-
-Plain HTTP and generic SSE stubs (`raw`, `sse`) work for any API that has no dedicated provider yet.
-
 ### A2A
 
 `mokksy.a2a()` mocks Agent2Agent JSON-RPC (`POST /`); `mokksy.agentCard(json)` serves the agent card. The server only
@@ -352,6 +377,10 @@ mokksy.a2a().method("SendStreamingMessage").delayBetweenChunks(Duration.ofMillis
 Kotlin has a typed DSL over the 1.0.0 models (`A2aMock`: `sendMessage() responds { task { ... } }`); `a2a-client` is
 the matching 1.0.0 client (`SendMessage`, `GetTask`, `SendStreamingMessage`, `SubscribeToTask`, ...). Stub paths can be
 prefixed (`a2a(path)`) so tests share one server.
+Verified with the official `@a2a-js/sdk` over JSON-RPC and HTTP+JSON streaming in
+[`typescript/examples/a2a.test.ts`](typescript/examples/a2a.test.ts). For the HTTP+JSON binding, stub
+`a2a(prefix + "/message:stream").bareEvents().replyEvents(...)`; unary HTTP+JSON replies are not enveloped, so use a
+`raw` stub.
 Not ported: push-notification receiving, because the Rust server does not initiate webhook callbacks.
 
 ### MCP
@@ -371,7 +400,7 @@ covered by [`typescript/examples/mcp.test.ts`](typescript/examples/mcp.test.ts);
 ## Conformance suite
 
 `jvm/conformance/` runs the original OpenAI, Anthropic and Ollama integration tests against `mokksy`
-through a thin shim; they are the guardrails for the Rust server. See [MIGRATION-TESTS.md](MIGRATION-TESTS.md).
+through a thin shim; they are the guardrails for the Rust server.
 
 ## How to build
 
@@ -400,6 +429,8 @@ Rust and client targets:
 
 The client tests start the real `mokksy` binary and drive it with the official OpenAI and Anthropic SDKs.
 Requires a Rust toolchain (`cargo`), JDK 17+ and Node 24+.
+`make ci` (what CI runs) also needs `cargo-deny` and `cargo-llvm-cov`; `make rust-tools` installs them (`rustup component add llvm-tools-preview`, then
+`cargo install cargo-deny cargo-llvm-cov --locked`). `make ci` stops early if either is missing.
 
 ## License
 
@@ -411,4 +442,3 @@ Release archives list the licenses of the bundled third-party crates in `NOTICES
 ## Contributing
 
 I do welcome contributions! Please see the [Contributing Guidelines](CONTRIBUTING.md) for details.
-

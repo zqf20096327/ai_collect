@@ -46,7 +46,7 @@ Project bootstrap is now focused on:
 
 Current implemented bridge pieces:
 
-- Core session routing with WeChat-friendly slash commands, including `/helps`, `/status`, `/usage`, `/login`, `/stop`, `/review`, `/plan`, `/skills`, `/plugins`, `/automation`, `/weibo`, `/new`, `/uploads`, `/as`, `/log`, `/todo`, `/remind`, `/note`, `/provider`, `/models`, `/model`, `/personality`, `/instructions`, `/fast`, `/threads`, `/search`, `/next`, `/prev`, `/open`, `/peek`, `/rename`, `/permissions`, `/allow`, `/deny`, `/reconnect`, `/retry`, `/restart`, and `/lang`
+- Core session routing with WeChat-friendly slash commands, including `/helps`, `/status`, `/delivery`, `/cloud`, `/usage`, `/login`, `/stop`, `/review`, `/plan`, `/skills`, `/plugins`, `/automation`, `/weibo`, `/new`, `/uploads`, `/as`, `/log`, `/todo`, `/remind`, `/note`, `/provider`, `/models`, `/model`, `/personality`, `/instructions`, `/fast`, `/threads`, `/search`, `/next`, `/prev`, `/open`, `/peek`, `/rename`, `/permissions`, `/allow`, `/deny`, `/reconnect`, `/retry`, `/restart`, and `/lang`
 - `/open` now rebinds the current scope and immediately returns a short recent-turn preview, so users can resume an old thread with one command instead of calling `/peek` first
 - File-backed JSON repositories for persistent bridge state
 - WeChat platform skeleton for Hermes-compatible iLink config loading, QR account state reuse, inbound DM normalization, long-poll client/poller wiring, context-token persistence, text chunking, and outbound text/typing delivery
@@ -172,7 +172,9 @@ Recommended entrypoints:
 
 ### `/models` and `/ms`
 
-List available models for the current provider profile.
+List available models for the current provider profile. ChatGPT conversations and automations follow the default advertised by the active account. A supported session model or profile override takes precedence.
+
+If a text reply is interrupted, use `/delivery` in the same WeChat conversation to check its delivery status. [WeChat command guide](docs/usage/weixin-slash-commands.md#delivery)
 
 Examples:
 
@@ -180,6 +182,20 @@ Examples:
 /models
 /ms
 ```
+
+### Official Codex Cloud sessions
+
+Anyone who can message the bot privately can sign in to their own Codex account. Send `/lg -c` in your WeChat DM and follow the device sign-in instructions. If you scanned the bridge’s WeChat login QR code and the operator explicitly granted your WeChat ID access to the host account, your DM can reuse that Codex login. Use `/lg -c -s` to check the account for your DM.
+
+| In your WeChat DM | What happens |
+| --- | --- |
+| `/th -c` | Lists Codex Cloud threads visible to your signed-in account, including threads started outside WeChat. Ordinary ChatGPT conversations remain in ChatGPT. |
+| `/th -c -nx` or `/th -c -pv` | Shows the next or previous page of the Cloud directory. |
+| `/o -c 2` | Opens the thread labelled **Cloud #2**. Send a message to continue that thread from WeChat. |
+| `/nc` or `/nc Summarize this repository` | Starts a new Cloud conversation with your next message or with the supplied task. |
+| `/st` or `/o -l` | Shows where your next message will go, or switches it back to the local conversation. |
+
+The bridge needs a Codex CLI with `codex exec --cloud`. Your account needs access to Codex Cloud and to the environment or GitHub repository used for a new task. [WeChat Cloud commands and setup](docs/usage/weixin-slash-commands.md#cloud)
 
 ### `/automation` and `/auto`
 
@@ -322,7 +338,7 @@ All slash commands support command-scoped help flags:
 Best-practice rule:
 
 - use `/helps` for command discovery
-- use `/login` and `/login list` to manage the host Codex account pool before switching accounts with `/login <index>`
+- use `/lg -c` to sign in to your own Codex Cloud account. The explicitly authorized QR scanner can also manage host accounts with `/login list` and `/login <index>`
 - use `/review`, `/review base <branch>`, or `/review commit <sha>` when you want a native Codex code review without changing the current thread binding
 - use `/plan on` when you want later turns in the current session to prioritize planning first, and `/plan off` when you want to restore the default collaboration mode
 - use `/skills` to inspect what Codex can currently see in the active project, `/skills search <keyword>` for related matches, and `/skills show <index>` to understand what a skill is for before enabling or disabling it
@@ -547,6 +563,9 @@ bash ./scripts/service/restart-systemd-user.sh
 bash ./scripts/service/logs-systemd-user.sh
 bash ./scripts/service/logs-systemd-user.sh --follow
 ```
+
+On any supported platform, run `node --import tsx src/cli.ts weixin status --state-dir <state-dir>` from the checkout. It reports the service heartbeat, recent WeChat inbound and send acknowledgements, reauthorization state, and installed and running Codex versions for each provider. The running version comes from the app-server handshake. After a CLI update the service validates replacement backends with a model-list request, then switches at an idle poll boundary after WeChat tasks and embedded API requests finish. In WeChat, `/status` shows the Codex version and `/status details` includes recent traffic times.
+
 
 The installer uses `Restart=always` and attempts to enable `loginctl linger` so the user service can continue after logout. If linger cannot be enabled automatically, run:
 

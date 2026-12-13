@@ -4,7 +4,7 @@
 
 # 🧠 Ultralytics Agent Skills
 
-Agent skills for [Ultralytics Platform](https://platform.ultralytics.com), the [`ultralytics`](https://github.com/ultralytics/ultralytics) Python package, and the `yolo` CLI. They teach AI coding agents (Claude Code, Codex, Cursor, and any agent that reads the [Agent Skills format](https://agentskills.io)) the full computer-vision lifecycle: data/annotation → training → tuning → inference/tracking → export/deployment.
+Agent skills for [Ultralytics Platform](https://platform.ultralytics.com), the [`ultralytics`](https://github.com/ultralytics/ultralytics) Python package, and the `yolo` CLI. They teach AI coding agents (Claude Code, Codex, Antigravity CLI, Cursor, and any agent that reads the [Agent Skills format](https://agentskills.io)) the full computer-vision lifecycle: data/annotation → training → tuning → inference/tracking → export/deployment.
 
 [![CI](https://github.com/ultralytics/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/ultralytics/skills/actions/workflows/ci.yml) [![Ultralytics Actions](https://github.com/ultralytics/skills/actions/workflows/format.yml/badge.svg)](https://github.com/ultralytics/skills/actions/workflows/format.yml)
 
@@ -23,7 +23,7 @@ Agent skills for [Ultralytics Platform](https://platform.ultralytics.com), the [
 | [`yolo-export`](plugins/yolo/skills/yolo-export/SKILL.md)       | Platform/local ONNX/TensorRT/CoreML/Core AI/OpenVINO/LiteRT/NPU export, quantization, benchmarking                               |
 | [`platform-cli`](plugins/yolo/skills/platform-cli/SKILL.md)     | Scripting Platform with `ul cloud`: resources, dataset inspection, cloud training, model analysis, exports, deployments, billing |
 
-Each skill is a `SKILL.md` of procedures, decision tables, and gotchas, with Codex and ChatGPT presentation metadata in `agents/openai.yaml`. Version-volatile catalogs (weight names, argument tables, export formats) live in companion files beside it. Package facts are grounded against `ultralytics` v8.4.218; Platform flows are grounded against the current [Platform documentation](https://docs.ultralytics.com/platform).
+Each skill is a `SKILL.md` of procedures, decision tables, and gotchas, with Codex and ChatGPT presentation metadata in `agents/openai.yaml`. Version-volatile catalogs (weight names, argument tables, export formats) live in companion files beside it. Package facts are grounded against `ultralytics` v8.4.235; Platform flows are grounded against the current [Platform documentation](https://docs.ultralytics.com/platform).
 
 ## 📦 Install
 
@@ -35,7 +35,7 @@ Install the `ultralytics` package, including all [requirements](https://github.c
 pip install ultralytics
 ```
 
-On Python 3.11+ this also installs the `ul` CLI used by the `platform-cli` skill; it ships in the [`ultralytics-platform`](https://pypi.org/project/ultralytics-platform/) dependency, which can also be installed on its own.
+On Python 3.11+ this also installs the `ul` CLI used by the `platform-cli` skill; it ships in the [`ultralytics-platform`](https://pypi.org/project/ultralytics-platform/) dependency, which can also be installed on its own. Run `ul version` to check that your shell found the Platform CLI. If macOS runs `/usr/bin/ul`, activate the Python environment where you installed the package or use `python -m ultralytics_platform.cli version`.
 
 For alternative installation methods, including [Conda](https://anaconda.org/conda-forge/ultralytics), [Docker](https://hub.docker.com/r/ultralytics/ultralytics), and building from source via Git, please consult the [Quickstart Guide](https://docs.ultralytics.com/quickstart).
 
@@ -106,7 +106,15 @@ Restart Codex after edits. To pull new versions of the GitHub source, run `codex
 
 </details>
 
-### Other agents (Cursor, Gemini CLI, ...)
+### Antigravity CLI
+
+```bash
+agy plugin install https://github.com/ultralytics/skills/tree/main/plugins/yolo
+```
+
+To update, run the same command again; it replaces the installed copy.
+
+### Other agents (Cursor, ...)
 
 Copy (or symlink) the folders under `plugins/yolo/skills/` into your agent's skills directory, or follow the [installation guide](https://docs.ultralytics.com/integrations/agent-skills#installation).
 
@@ -119,6 +127,7 @@ Server URL: `https://platform.ultralytics.com/mcp`
 ```bash
 claude mcp add --transport http ultralytics https://platform.ultralytics.com/mcp # Claude Code
 codex mcp add ultralytics --url https://platform.ultralytics.com/mcp             # Codex
+agy mcp add ultralytics https://platform.ultralytics.com/mcp                     # Antigravity CLI
 ```
 
 Claude and ChatGPT list the skills and the MCP server as two separate entries. Add either one, or both:
@@ -128,7 +137,7 @@ Claude and ChatGPT list the skills and the MCP server as two separate entries. A
 | **Ultralytics YOLO** | The skills in this repository: guidance for YOLO code, the `yolo` CLI, and Platform workflows | None to install; `platform-cli` needs an API key | [Plugin directory](https://claude.ai/customize/plugins/id/3966d8c7-1a2b-4b66-84ea-b278977cbfe6%40anthropic-plugin-directory?via=directory) | [Plugin directory](https://chatgpt.com/plugins/plugins_6ac51f0691748191b2d31e8c84d99c62)         |
 | **Ultralytics**      | The MCP server: tools that act in your Ultralytics account                                    | Sign in with Ultralytics                         | [Connectors directory](https://claude.ai/directory/ultralytics)                                                                            | [Plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b161c4bb8888191b55172570e3b5203) |
 
-The [setup guide](https://docs.ultralytics.com/platform/mcp#connect) has the steps for each app, Cursor, VS Code, and Gemini CLI.
+The [setup guide](https://docs.ultralytics.com/platform/mcp#connect) has the steps for each app, including Antigravity CLI, Cursor, and VS Code.
 
 ## 🛠️ Design notes
 

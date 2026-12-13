@@ -32,7 +32,7 @@ agent that reads `AGENTS.md`. Those agents get the skills and an always-on direc
 the per-turn re-statement, which is a Claude Code hook
 ([per-agent detail](docs/MULTI-AGENT.md)), and no lift has yet been measured through them.
 
-Under the hood: **43 skills (350 files, ~95k lines)** of state-of-the-art 2026
+Under the hood: **43 skills (351 files, ~95k lines)** of state-of-the-art 2026
 practice, each **instruction** file under 500 lines so only the matching rules load —
 the cap applies to `skills/**` alone, never to README/CHANGELOG/`docs/` — every fast-moving
 claim web-verified against a primary source **as of the last full sweep** (the root
@@ -84,8 +84,8 @@ in **any** project, not just this one:
 
 | | When | What it does |
 |---|---|---|
-| **`/sota-init`** | in a new repo, or again in one already set up (it adds only what is missing) | Inventories what exists (licence, `.gitignore`, secret scanning, gates, agent file, where project data lives), agrees a plan, then **adds only what is missing**: never overwrites a file, never chooses your licence, creates conditional docs only when their trigger fires, and ends in **one commit `git revert` undoes**. **`/sota-init data`** is its opt-in second phase: audit and fix where an existing project's data lives, each move asked for |
-| **`/sota-resume`** | **start** of a session | Finds the open work — every tracker, checkbox and `TODO` marker, swept with a **controlled** search — classifies it (ready · needs a decision · deferred · not an item · **already done and never ticked off, or made unnecessary by a control that already covers the gap**), shows you the table, then executes what you agree to against the project's own CI. |
+| **`/sota-init`** | in a new repo, or again in one already set up (it adds only what is missing) | Inventories what exists (licence, `.gitignore`, secret scanning, gates, agent file, where project data lives, the toolchain), agrees a plan, then **adds only what is missing**: never overwrites a file, never chooses your licence, creates conditional docs only when their trigger fires, and ends in **one commit `git revert` undoes**. **`/sota-init data`** is its opt-in second phase: audit and fix where an existing project's data lives, each move asked for |
+| **`/sota-resume`** | **start** of a session | Checks the declared toolchain first (a missing tool, a passed EOL), then finds the open work — every tracker, checkbox and `TODO` marker, swept with a **controlled** search — classifies it (ready · needs a decision · deferred · not an item · **already done and never ticked off, or made unnecessary by a control that already covers the gap**), shows you the table, then executes what you agree to against the project's own CI. |
 | **`/sota-auto`** | **unattended**, e.g. overnight | `/sota-resume`'s inventory without the stop: decides what is reversible, **queues** what is not (merges, releases, deletes, anything outside the repo, spend without a `budget=`), never waits on you, and ends with a **report of every decision taken on your behalf** (security decisions first), each with how to reverse it |
 | **`/sota-close`** | **end** of a session | The closure pass: **retract first**, record open items where the next session will trip over them, update what the session made false, **re-derive every number from its source**, say what is not done and blocked on whom, then commit the evidence. |
 | **`/sota-audit`** | **work finished**, or a codebase you did not write | Audits what is in front of you against the library: agrees and pins the scope (a diff's callers included), maps the trust boundaries, runs the scanners that are installed, maps every surface to its owning skills and **says which rules files nobody opened**, walks each Audit checklist item by item, then fixes what you agree to. |
@@ -1201,7 +1201,4 @@ skill, *scope* to one rule file, or *stack* an exact combo.
 
 > Add a RAG search feature over our docs, and write the evals first.
 
-> Scaffold the GitHub Actions pipeline for this repo: SHA-pinned actions, OIDC,
-> SBOM + signing.
-
-> We
+> Scaffold the 

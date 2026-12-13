@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Node >= 22](https://img.shields.io/badge/node-%E2%89%A522-339933)](https://nodejs.org)
-[![Tests](https://img.shields.io/badge/tests-passing-brightgreen)](test/)
+[![CI](https://github.com/MajidAsghariTabrizi/free-best-router/actions/workflows/ci.yml/badge.svg)](https://github.com/MajidAsghariTabrizi/free-best-router/actions/workflows/ci.yml)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 ```text
@@ -68,6 +68,8 @@ Free AI models are amazing and they are a mess. They are:
 
 ## Quick start (60 seconds)
 
+Works on Linux, macOS, and Windows (Node >= 22; CI runs Node 22/24 on Ubuntu, first boot verified on Windows).
+
 ```bash
 # 1. Install
 git clone https://github.com/MajidAsghariTabrizi/free-best-router.git
@@ -81,9 +83,14 @@ cp .env.example .env
 
 # 3. Start
 npm start
+
+# 4. (Optional) Verify your installation — runs the full offline test suite
+npm test
 ```
 
 That's it. You now have a running OpenAI-compatible router on `http://127.0.0.1:4098/v1`.
+
+> **First boot takes a moment.** The router discovers and warm-up-probes every provider catalog before it is ready to serve. Poll `GET /health` until it returns `{"status":"ok"}` (typically a few seconds; longer with many providers configured).
 
 ```bash
 # Health check
@@ -106,9 +113,26 @@ curl -X POST http://127.0.0.1:4098/v1/chat/completions \
 
 > The router picks a different model every time you ask — that's the point. See `x-free-router-model` in the response headers to see which one it picked.
 
+**Real first-boot output (captured on Windows 11 / Node 22, no API keys configured):**
+
+```text
+$ npm start
+… provider discovery + warm-up probes …
+
+$ curl http://127.0.0.1:4098/health
+{"status":"ok","route":"free-best"}
+
+$ curl http://127.0.0.1:4098/v1/models
+{"object":"list","data":[{"id":"free-best","object":"model","owned_by":"free-router"}]}
+```
+
+---
+
+**If free-best-router saves you the provider-glue code it saves us, a ⭐ on the repo helps other developers find it.** Bugs, ideas, and PRs are welcome — see [Contributing](CONTRIBUTING.md).
+
 ## DeepSeek Harness
 
-Free Best Router integrates with [DeepSeek Harness](https://github.com) as a first-class OpenAI-compatible provider. Add this to your DSH `settings.yaml`:
+Free Best Router integrates with [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) as a first-class OpenAI-compatible provider. Add this to your DSH `settings.yaml`:
 
 ```yaml
 llm-pi-ai:

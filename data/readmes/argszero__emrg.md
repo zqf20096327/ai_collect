@@ -157,6 +157,8 @@ In the TUI: `Esc` interrupts streaming, `Ctrl+C` / `exit` quits (config is share
 | `/memory` | Browse project & session memories |
 | `/rename [title]` | Give your session a memorable name |
 | `/model [name]` | Switch LLM model — no args for interactive picker |
+| `/login` | Log in to the configuration service with a device code — the configuration then follows your account |
+| `/profile [name]` | Switch the configuration profile this machine runs on — no args lists them |
 | `/sandbox [mode]` | Set this session's sandbox tier — no args for a picker; `add`/`remove`/`list` manage extra writable roots |
 | `/rant <feedback> [@<project>]` | Complain, suggest, praise — evolution listens |
 | `/help` | Show keyboard shortcuts and command help |
@@ -177,7 +179,7 @@ In the TUI: `Esc` interrupts streaming, `Ctrl+C` / `exit` quits (config is share
 Point EMRG at a [Model Context Protocol](https://modelcontextprotocol.io) server and that server's tools join the agent's own.
 
 ```toml
-# ~/.emrg/global/config.toml
+# a fragment of a profile: this text lives in your account, not in a file here
 [[mcp.servers]]
 name = "desktop"                 # becomes the namespace in every tool name
 command = "cua-driver"
@@ -189,6 +191,8 @@ transport = "http"
 url = "https://example.com/mcp"
 headers = { Authorization = "Bearer …" }
 ```
+
+The first login carries up a `~/.emrg/global/config.toml` left by an older install — as your `default` profile — and then deletes it, so the service is the only copy and the only source.
 
 Each tool a server publishes is offered as `mcp__<server>__<tool>`, with the server's own parameter schema, so the model calls it the way it calls any other tool. Four more tools describe the set: `list_mcp_servers` says what is configured and connected, `list_mcp_resources` and `list_mcp_resource_templates` list what a server can read, and `read_mcp_resource` reads one by URI.
 

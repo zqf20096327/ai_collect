@@ -699,6 +699,7 @@ Console.WriteLine((await chatClient.GetResponseAsync("用一句话介绍博客�
     - [List and Cancel Batches](#list-and-cancel-batches)
     - [Cleanup](#cleanup)
   - [Model Deployment](#model-deployment) - Publish a model as an online service: the catalog of deployable models, the model unit, LoRA, preset and dedicated throughput plans, scale, rate limits, stop, start and delete
+  - [Model Routing](#model-routing) - Route every call to one of the candidate models of a routing model version: the versions, the strategies, edit and delete
 - [Model Training](#model-training) - Fine-tune, compress and import models, and manage their checkpoints
   - [Fine-Tuning](#fine-tuning) - Create and manage fine-tune jobs of the text, image, video and speech models: datasets, hyper parameters, training log, cancel and delete
   - [Checkpoints](#checkpoints) - The checkpoints of a fine-tune job: list them, export one as a deployable model, read the validation previews of the image and video models
@@ -2526,7 +2527,4 @@ var response = await client.GetMultimodalGenerationAsync(
         }
     });
 var url = response.Output.Choices[0].Message.Content[0].Image;
-Console.WriteLine($"Generated image url: {url}");
-```
-
-Set `ResponseFormat` to `DashScopeResponseFormat.B64Json` to receive the generated image as a base64 data url (`data:image/png;base64,...`) in `Content[0
+Console.WriteLine($"Generated image url: {url}")

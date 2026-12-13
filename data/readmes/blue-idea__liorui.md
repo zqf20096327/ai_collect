@@ -5,8 +5,8 @@
 <h1>✨ LiorUI</h1>
 
 <p>
-  <strong>A free, local-first alternative to v0, Google Stitch, Figma Make, Lovable and Bolt.</strong><br />
-  Turn a prompt or a screenshot into a runnable React / Next.js / Expo project you can edit element by element — on your own machine, with your own model key.
+  <strong>A free, local-first AI Code Design tool for Web, Desktop and App.</strong><br />
+  LiorUI builds Web, Desktop and Mobile UI prototypes with AI and outputs deliverable React / Next.js / React Native projects — on your own machine, with your own model key.
 </p>
 
 <p>
@@ -50,9 +50,11 @@
 
 | Platform | Command / file | Notes |
 | --- | --- | --- |
-| 🍎 **macOS** (Apple Silicon) | `brew install --cask blue-idea/tap/liorui` | Recommended — the tap clears the quarantine flag for you |
+| 🍎 **macOS** (Apple Silicon) | `brew update && brew install --cask blue-idea/tap/liorui` | Recommended — the tap clears the quarantine flag for you |
 | 🪟 **Windows** (x64) | `LiorUI-*-win-x64.exe` from [Releases](https://github.com/blue-idea/liorui/releases/latest) | SmartScreen → *More info* → *Run anyway* |
 | 🐧 **Linux** (x64) | `.deb` / `.rpm` / standalone binary from [Releases](https://github.com/blue-idea/liorui/releases/latest) | Binary needs `chmod +x` |
+
+**macOS update:** `brew update && brew upgrade --cask liorui`
 
 > **Local build prerequisites:** Building React, Next.js, and React Native projects requires `pnpm` to be correctly installed and available in your local environment.
 > If you plan to build an app, LiorUI currently uses Expo; make sure your local Expo environment is configured correctly. Expo SDK 54 is recommended.
@@ -110,10 +112,25 @@ Those are excellent cloud products, and LiorUI does not try to beat them at host
 
 ## 💡 What LiorUI is (and isn't)
 
+**Why we built it:** most tools in this category are cloud services with subscriptions that keep your project files on their servers. We wanted something that runs locally, has no monthly fee, is fully customizable, ships code you can deliver, and looks genuinely good. Everything is built on code — no drag-and-drop design, and not a replacement for Codex or Claude. LiorUI uses a Local-First architecture: data lives in a local SQLite database, responses are immediate, and your privacy stays intact. What you get is a deliverable project, not HTML, images or a proprietary format.
+
 LiorUI targets the stage of software creation where fast feedback matters most: describing an idea, aligning on product direction, generating a runnable prototype, and iterating continuously with code and live preview.
 
 > [!TIP]
-> LiorUI is **not a replacement for Claude Code, Cursor, or other coding agents**. It is a complementary prototyping workspace: get to a runnable, editable prototype fast, then keep building in your normal editor.
+> LiorUI is **not a replacement for Claude Code, Cursor, or other coding agents**. It is a complementary Code Design workspace: get to a runnable, editable prototype fast, then keep building in your normal editor.
+
+### ✨ Core features
+
+1. **Free & local-first** — completely free, with the whole workflow on your machine; covers Code Design for Web, Desktop and App.
+2. **Local Edit** — click any element to pinpoint its component file and line number, then make scoped style or AI edits without regenerating the page; manual pinpoint editing is supported too.
+3. **Local sandbox + self-healing** — project creation, dependency install and live preview all happen in a local sandbox; build verification plus automatic repair keep the prototype running.
+4. **Component ecosystem** — connect shadcn/ui, Expo, Figma, Playwright, Magic UI, Remotion, Lucide and other component/MCP ecosystems.
+5. **Design styles** — built-in Linear, Stripe, Supabase, Vercel and Notion presets; extract a style from a URL or an image in one click and save it to the Style Center.
+6. **Version Time Machine** — every AI iteration creates a local Git snapshot; review the diff and roll back safely at any time.
+7. **Any model** — OpenAI, DeepSeek and local Ollama, each configured independently with a built-in connectivity test. LiorUI does not include free model credits; bring your own.
+8. **Skill system** — supports built-in skills and importing external skills.
+9. **Built-in localization and themes** — every generated Web, Desktop and App project ships with multi-language support and light/dark switching.
+10. **Every platform** — macOS (Homebrew Tap), Windows and Linux.
 
 ### 🧩 Supported frameworks
 
@@ -122,8 +139,6 @@ LiorUI targets the stage of software creation where fast feedback matters most: 
 - 📱 **React Native** — mobile prototypes powered by Expo, NativeWind, Expo Router
 
 ### 🎬 Demo
-
-![LiorUI demo animation](assets/readme/LiorUI.gif)
 
 ![LiorUI Home: platform picker, style presets, and model selector](assets/readme/LiorUI1.gif)
 

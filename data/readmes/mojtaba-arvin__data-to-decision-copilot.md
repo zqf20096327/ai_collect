@@ -2,22 +2,38 @@
 
 An embeddable, evidence-first Python analytics and decision engine. Turn natural-language questions over governed data into bounded, read-only queries with verifiable evidence and explicit decision traces.
 
-> Status: functional local alpha. Version `0.0.2` is published to PyPI and available as a GitHub pre-release. Its wheel and source distribution were built, checked, installed in an isolated environment, and published by the successful Trusted Publishing workflow. This is an alpha snapshot, not a production-ready decision platform.
+> **Published package:** `0.0.2` remains the current PyPI/GitHub alpha. The `main` branch and GHCR `latest` image now contain the forthcoming `0.1.0` Beta candidate, including the authenticated browser/Compose host and optional remote MCP host. The v0.1.0 support matrix and release notes were approved and merged in [PR #371](https://github.com/mojtaba-arvin/data-to-decision-copilot/pull/371) as `8c0d62a9cb0e44f6de76dddf9b9da3d9961440eb`. The `v0.1.0` tag now exists and the Docker image is published with digest-bound SBOM/provenance. PR #373 fixed the artifact-upload path defect from the first tag-triggered run, and PR #376 replaced the unsupported SPDX-specific SBOM action with generic CycloneDX predicate attestation. Validation-only run [#49054559774](https://github.com/mojtaba-arvin/data-to-decision-copilot/actions/runs/49054559774) completed successfully on `main` SHA `b23496d1d0adc1254f77c9db6b2a7bd4237451c9`, with `tag=v0.1.0` and `publish=false`. It verified that the build checkout, CycloneDX SBOM, and offline bundle metadata bind to the peeled tag commit `97f4a1173098f0b36858ec5397238f1808f896ef`; independent provenance/SBOM verification and negative-evidence rejection both passed. PyPI publication and GitHub Release creation were skipped. The tag and package remain unchanged; publication still requires the independent `release-approval` Environment, reviewer/Prevent self-review, protected `v*` tag rules, and a separate single-repository Release App. The published `0.0.2` wheel does not contain the later host/Compose features.
 
-> **Current alpha:** Install `data-to-decision-copilot==0.0.2` using the [installation guide](docs/installation/pypi-alpha.md). The release workflow successfully published the wheel and sdist to PyPI and attached both artifacts to the GitHub pre-release. The package remains DuckDB-backed; PostgreSQL connectivity is not included. The public Python Engine facade, bounded query execution, evidence and trace journals, host-supplied `ExecutionContext`, CLI, REST, MCP query tools, and browser UI are available. The optional tenant-resource registry provides an opt-in, Linux-only, single-process REST runtime with separate resources per authenticated tenant; see [ADR 0020](docs/adr/0020-tenant-scoped-runtime.md). The adversarial cross-tenant acceptance suite for this opt-in Linux single-process runtime is complete in [#236](https://github.com/mojtaba-arvin/data-to-decision-copilot/issues/236); the supported topology remains one active process per tenant data root. Cross-process/multi-replica fencing and crash/network-partition behavior remain separate and unimplemented in [#276](https://github.com/mojtaba-arvin/data-to-decision-copilot/issues/276); this does not claim active/active or general production multi-replica support. Browser sessions and MCP caller authentication belong to the embedding host. The opt-in `--isolated-worker` mode provides process separation and resource limits only; it is not an OS sandbox. Linux deployments can explicitly select the additional Docker worker backend with `--sandbox-image` and an immutable local image ID; see [the Docker sandbox operations guide](docs/operations/docker-sandbox.md). That boundary requires a trusted local Docker Engine, whose daemon access is effectively host-root authority; it does not cover macOS/Windows Docker Desktop or imply production qualification. Autonomous decision generation remains disabled pending [#31](https://github.com/mojtaba-arvin/data-to-decision-copilot/issues/31) and [#35](https://github.com/mojtaba-arvin/data-to-decision-copilot/issues/35).
+> **Published package 0.0.2:** Install `data-to-decision-copilot==0.0.2` using the [alpha installation guide](docs/installation/pypi-alpha.md). This released wheel provides the DuckDB-backed Python Engine, bounded read-only queries, evidence and trace journals, CLI, REST, local MCP tools, and browser UI; it does not include the later authenticated browser/MCP reference host. The `main` branch and current GHCR `latest` image add an optional first-party browser host with first-admin bootstrap, secure sessions, local user lifecycle, CSRF/Host/Origin checks, and role authorization, plus an opt-in Streamable HTTP MCP host using OAuth 2.1 client credentials, resource-bound tokens, server-derived tenant identity, scoped tools, and credential revocation. These newer host features are integrated in the clean-machine Compose path and are included in the approved v0.1.0 Beta candidate merged in [PR #371](https://github.com/mojtaba-arvin/data-to-decision-copilot/pull/371); they are not yet part of a published Python package release. The Engine remains DuckDB-backed; PostgreSQL connectivity is not included. The optional tenant-resource registry and authenticated host keep one active process per tenant data root; adversarial cross-tenant acceptance is complete in [#236](https://github.com/mojtaba-arvin/data-to-decision-copilot/issues/236). Cross-process/multi-replica fencing and crash/network-partition behavior remain unimplemented in [#276](https://github.com/mojtaba-arvin/data-to-decision-copilot/issues/276); active/active is unsupported. The opt-in `--isolated-worker` mode provides process separation and resource limits only; it is not an OS sandbox. Linux deployments can explicitly select the additional Docker worker backend with `--sandbox-image` and an immutable local image ID; see [the Docker sandbox operations guide](docs/operations/docker-sandbox.md). That boundary requires a trusted local Docker Engine, whose daemon access is effectively host-root authority; it does not cover macOS/Windows Docker Desktop or imply production qualification. Autonomous/model-generated decision planning is excluded from current scope; [#31](https://github.com/mojtaba-arvin/data-to-decision-copilot/issues/31) and [#35](https://github.com/mojtaba-arvin/data-to-decision-copilot/issues/35) were closed as not planned.
 
 ## Try it locally with Docker (no Git or Python required)
 
 Install Docker Desktop (Windows/macOS) or Docker Engine with the Compose plugin
-(Linux), download [compose.yaml](compose.yaml) into an empty folder, then run:
+(Linux), download [compose.yaml](compose.yaml) into an empty folder, then create
+the first administrator interactively (no default password is shipped):
 
 ```sh
+docker compose run --rm --entrypoint d2d copilot host bootstrap \
+  --tenant-root /data --auth-db /data/auth/auth.sqlite --tenant-id local --username admin
 docker compose up -d
 ```
 
-Open [http://localhost:8765](http://localhost:8765). On first start the
-container creates a synthetic sales catalog; try `count rows in sales`.
-Application data persists in a named Docker volume across restarts.
+The optional authenticated MCP Streamable HTTP endpoint is available through
+`docker compose --profile mcp up -d`. Provision a client first with
+`d2d host mcp client-create`; the client secret is displayed once. See
+[the local Docker guide](docs/operations/local-docker-install.md) for scopes,
+revocation, TLS proxy configuration, and full data/auth-volume backup and
+restore.
+
+Open [http://127.0.0.1:8765](http://127.0.0.1:8765) and sign in with the
+administrator credentials you just created. On first start the container
+creates a synthetic sales catalog; try `count rows in sales`. Catalog,
+evidence, query history, and decision traces persist in the data volume;
+local users, sessions, and MCP client credentials persist in a separate auth
+volume. Existing single-volume installs migrate their browser-host database
+on first startup after an image update. See the [no-Git Docker installation
+guide](docs/operations/local-docker-install.md) for migration, rollback,
+security boundaries, and data lifecycle details.
 
 ```sh
 docker compose logs -f   # view logs

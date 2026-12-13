@@ -43,8 +43,8 @@ runs on your computer.
 > brings you only the calls that need you.
 
 > [!TIP]
-> **New in 0.5.9: one approval for the same email to many people.** Michael also turns standing
-> work into a job change card, and Approve makes a held calendar change for you.
+> **New in 0.6.0: email links and To do reminders hold up.** A very long From line no longer
+> stalls an email's link, and a Linux build for Ubuntu and Debian is in testing.
 
 ## Contents
 
@@ -404,5 +404,5 @@ The **source code** is licensed under the **MIT License**. See [`LICENSE`](./LIC
 
 ## Acknowledgements
 
-- Munder Difflin by Chaitanya G, for the inspiration. Don't Be Michael is a complete rewrite, built from the ground up so AI agents can run the everyday work of a small business.
+- Munder Difflin by Chaitanya G, for the inspiration. Don't Be Michael is largely rewritten, built so AI agents can run the everyday work of a small business.
 - [xterm.js](https://xtermjs.org/) · [node-pty](https://github.com/microsoft/node-pty) · [electron-vite](https://electron-vite.org/) · [CodeMirror](https://codemirror.net/) for the libraries this is built on.

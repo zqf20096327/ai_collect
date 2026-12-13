@@ -3,8 +3,8 @@
 # 🚗 AlphaAD · Autonomous Driving Research
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![Last Update](https://img.shields.io/badge/Last%20Updated-2026--12--11-blue)
-![Total Papers](https://img.shields.io/badge/Papers-1410-green)
+![Last Update](https://img.shields.io/badge/Last%20Updated-2026--12--12-blue)
+![Total Papers](https://img.shields.io/badge/Papers-1392-green)
 ![Auto Update](https://img.shields.io/badge/Auto--Update-Daily-brightgreen)
 
 **A daily, explainable research signal for autonomous driving.**<br>
@@ -20,20 +20,20 @@ Browse one primary topic per paper, then refine the signal with method and resou
 
 ## Browse by topic
 
-All 1410 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
+All 1392 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
 
 | Topic | Papers | Latest | Jump |
 |:--|--:|:--|:--|
-| Perception & Sensor Fusion | 225 | 2026-12-09 | [View papers](#category-perception-sensor-fusion) |
+| Perception & Sensor Fusion | 221 | 2026-12-09 | [View papers](#category-perception-sensor-fusion) |
 | Prediction & World Models | 116 | 2026-12-10 | [View papers](#category-prediction-world-models) |
-| Planning & Decision-Making | 87 | 2026-12-09 | [View papers](#category-planning-decision-making) |
+| Planning & Decision-Making | 86 | 2026-12-09 | [View papers](#category-planning-decision-making) |
 | Control & Vehicle Dynamics | 59 | 2026-12-09 | [View papers](#category-control-vehicle-dynamics) |
 | Mapping & Localization | 42 | 2026-12-10 | [View papers](#category-mapping-localization) |
-| End-to-End & VLA | 175 | 2026-12-10 | [View papers](#category-end-to-end-vla) |
-| Safety, Security & Verification | 202 | 2026-12-09 | [View papers](#category-safety-security-verification) |
-| Systems, Deployment & Connectivity | 150 | 2026-12-08 | [View papers](#category-systems-deployment-connectivity) |
-| Human Factors & Policy | 29 | 2026-12-01 | [View papers](#category-human-factors-policy) |
-| Cross-cutting / Other | 325 | 2026-12-10 | [View papers](#category-cross-cutting-other) |
+| End-to-End & VLA | 173 | 2026-12-10 | [View papers](#category-end-to-end-vla) |
+| Safety, Security & Verification | 198 | 2026-12-09 | [View papers](#category-safety-security-verification) |
+| Systems, Deployment & Connectivity | 149 | 2026-12-08 | [View papers](#category-systems-deployment-connectivity) |
+| Human Factors & Policy | 28 | 2026-12-01 | [View papers](#category-human-factors-policy) |
+| Cross-cutting / Other | 320 | 2026-12-10 | [View papers](#category-cross-cutting-other) |
 
 ---
 
@@ -45,25 +45,25 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 | Tag | Papers | Filter |
 |:--|--:|:--|
-| Dataset | 102 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Dataset) |
-| Benchmark | 99 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Benchmark) |
-| Simulation | 199 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Simulation) |
-| Synthetic Data | 29 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Synthetic+Data) |
-| Cooperative / V2X | 113 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Cooperative+%2F+V2X) |
+| Dataset | 101 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Dataset) |
+| Benchmark | 98 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Benchmark) |
+| Simulation | 197 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Simulation) |
+| Synthetic Data | 27 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Synthetic+Data) |
+| Cooperative / V2X | 111 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Cooperative+%2F+V2X) |
 | VLA | 95 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=VLA) |
-| World Model | 133 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
-| Reinforcement Learning | 136 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Reinforcement+Learning) |
+| World Model | 130 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
+| Reinforcement Learning | 133 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Reinforcement+Learning) |
 | Imitation Learning | 29 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Imitation+Learning) |
 | Hardware / Real-Time | 93 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Hardware+%2F+Real-Time) |
 | Survey | 26 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Survey) |
-| Explainability | 91 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Explainability) |
+| Explainability | 88 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Explainability) |
 | Human Interaction | 19 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Human+Interaction) |
 
 ---
 
 <a id="category-perception-sensor-fusion"></a>
 
-## Perception & Sensor Fusion · 225 papers
+## Perception & Sensor Fusion · 221 papers
 
 <a id="paper-2612-15425"></a>
 
@@ -159,7 +159,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2612-07716"></a>
 
-### LExUS: LiDAR Outlier Exposure for 3D Unknown Segmentation in Autonomous Driving ![New](https://img.shields.io/badge/New-red)
+### LExUS: LiDAR Outlier Exposure for 3D Unknown Segmentation in Autonomous Driving ![Recent](https://img.shields.io/badge/Recent-orange)
 
 **Authors:** Alessandro Marinai, Shyam Nandan Rai, Carlo Masone, Tatiana Tommasi<br>
 **Published:** 2026-12-04<br>
@@ -170,7 +170,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2612-08529"></a>
 
-### Cross-View Predictive Uncertainty Alignment for Bird's-Eye-View Segmentation from Multi-Camera Images ![New](https://img.shields.io/badge/New-red)
+### Cross-View Predictive Uncertainty Alignment for Bird's-Eye-View Segmentation from Multi-Camera Images ![Recent](https://img.shields.io/badge/Recent-orange)
 
 **Authors:** Tianhao Wang, Kangshuo Li, Ali Riahi Samani, Leo Dai, Feng Chen<br>
 **Published:** 2026-12-04<br>
@@ -1369,7 +1369,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2609-14185"></a>
 
-### Bi-Level Routing and Sparse Spatial Attention based Multi-View BEV 3D Object Detection for Autonomous Driving ![Fresh](https://img.shields.io/badge/Fresh-yellow)
+### Bi-Level Routing and Sparse Spatial Attention based Multi-View BEV 3D Object Detection for Autonomous Driving
 
 **Authors:** Jing Zhang, Jiaqi Liu, Zibo Wang<br>
 **Published:** 2026-09-12<br>
@@ -1640,4 +1640,4 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 **Authors:** Christopher Lang, Alexander Braun, Abhinav Valada<br>
 **Published:** 2026-08-17<br>
-**Links:** [arXiv abstract](https://arxiv.org/abs/2608.17178) | [PDF](https://arxiv.org/pdf
+**Links:** [arXiv abstract](https://arxiv.org/abs/2608.17178) | [PDF](https://arxiv.org/pdf/2608.17178.pdf) | [↑ BackToTop](#

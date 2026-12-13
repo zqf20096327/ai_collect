@@ -116,12 +116,12 @@ The split of LLM judgment from deterministic execution and verification draws on
 
 ### Agents
 
-The agent graph routes requests through a **Supervisor** and six specialists. Configured autonomous objectives
-can instead use the native capability controller, which owns the policy-selection/execution/verification loop
-and bypasses Supervisor/worker negotiation. A result from that controller path does not measure the specialist
-graph. Each agent's system prompt is a plain
-markdown file under `Payload_Type/sage/prompts/` — edit the body, start a new chat, and that agent's behavior
-changes with no Python edit and no restart. This is how you ship your own playbook with an engagement.
+The agent graph routes requests through a **Supervisor** and up to seven specialists. Configured autonomous
+objectives can instead use the native capability controller, which owns the policy-selection/execution/verification
+loop and bypasses Supervisor/worker negotiation. A result from that controller path does not measure the specialist
+graph. Each agent's system prompt is a plain markdown file under `Payload_Type/sage/prompts/` — edit the body, start
+a new chat, and that agent's behavior changes with no Python edit and no restart. This is how you ship your own
+playbook with an engagement.
 
 | Agent | Role |
 |---|---|
@@ -131,7 +131,8 @@ changes with no Python edit and no restart. This is how you ship your own playbo
 | BloodHound | Attack-graph lifecycle — collects, ingests, and analyzes BloodHound facts |
 | MCP_Manager | Bridges arbitrary third-party MCP servers |
 | Generalist | General Q&A with no Mythic, TTP, or tool access |
-| Sandbox | Local-only isolated shell/Python snippets for scratch computation |
+| Sandbox | Local-only isolated shell/Python snippets for scratch computation, offered only where a [Sandbox executor](#sandbox-executors) exists |
+| Ghostwriter | Read-only questions about your Ghostwriter projects, reports, report findings, findings library and oplogs, with your own token; offered only when you have the `GHOSTWRITER_API_KEY` user secret, in Conversation and in Supervised without a goal — see [Ghostwriter](#ghostwriter) |
 
 See [`prompts/README.md`](Payload_Type/sage/prompts/README.md) for the prompt format and the editing workflow.
 
@@ -244,7 +245,9 @@ strategy.
 
 ## Requirements
 
-- Requires Mythic v4.
+- Requires Mythic v4.0.15 or later: the `Mythic-v4.0.0` branch at commit `47f05d67` or later. Older Mythic v4
+  servers are not supported: they cannot save Sage's channel-metadata updates, and they do not give operators read
+  access to the operation UUID that selects Sage's ledger, retained reports and saved chats.
 - Python 3.14 and a repository virtual environment.
 - Model-provider credentials or an OpenAI-compatible endpoint.
 - For the live-qualified graph path, BloodHound CE 9.5.1 plus [BloodHound MCP](https://github.com/mwnickerson/bloodhound_mcp)
@@ -412,9 +415,14 @@ ends that request with the exact Mythic task ID and an incomplete-observation no
 is still unknown; Sage does not automatically issue it again. A fresh request can inspect that task's
 output or history before you decide whether to approve another action.
 
-With **Autonomous Solve** enabled in a supervised channel, the first prompt becomes a continuing objective
-for Sage's controller. Each controller move still pauses for a native approval card. With that option off,
-supervised chat uses the ordinary LangGraph consultation path and approval cards for guarded tools.
+Mode decides only whether actions need approval. A **channel goal** decides when a request stops: set one with
+`/goal <text>`, show it with `/goal` and remove it with `/goal clear`. Goals are kept per channel with their history
+and are never adopted silently. In a supervised channel with a goal, each request pursues the goal through Sage's
+controller until objective evidence proves it, and each controller move still pauses for a native approval card.
+Without a goal, a supervised request uses the ordinary LangGraph consultation path, with approval cards for guarded
+tools, and stops when its requested actions finish. Conversation mode ignores a goal. In `auto`, the prompt that
+starts the run is the channel's goal. The `/goal` reply says whether Sage can recognize the goal's completion from
+its text (a domain, account or host target).
 Reject skips the proposed move and lets Sage consider an alternative with a fresh approval.
 Respond denies that move and carries your guidance into the next model selection. Hybrid consults the
 model for this guidance even when only one alternative remains. Symbolic policy cannot interpret Respond
@@ -444,15 +452,17 @@ the token has no read scope for.
 | `/state remove <#>[,…] [--reason <text>]` · `/state restore <#>[,…]` · `/state invalidate <#>[,…]` | Retract a row, undo a retraction, or mark a row "no longer holds", by hop number (the `#` column) or hop id. Rows are kept and numbered; no command marks a row `achieved` without verified evidence |
 | `/state wipe` | Retract every row and every current graph fact; nothing is deleted or renumbered |
 | `/mode [conversation\|supervised\|auto]` | Show or switch the channel's mode |
+| `/goal [text\|clear]` | Show, set or clear the channel's goal, which decides when a request stops |
 | `/model [name]` | Show this chat's model, or change it in the chat's Model setting; the conversation continues |
 | `/list` | List active Sage chat sessions |
 | `/tools` | List Sage's public Mythic tool functions, descriptions, and access requirements |
 | `/tools staged` | List the binaries in Sage's `tools/` drop zone: type, architecture, matching TTPs, and whether Mythic already holds them |
 | `/report [identity]` | Show retained identity/membership observations shared across assisted chats in this operation engagement, unknown access prerequisites, and next checks; one identity metadata check, no model call or new task |
+| `/report ghostwriter [check]` | Draft one Ghostwriter report finding per weakness Sage proved in this operation; `check` shows the Ghostwriter settings and what the server allows without writing anything — see [Ghostwriter](#ghostwriter) |
 | `/stop` | Cooperatively stop the running agent on this channel |
 | `/bloodhound [force] [dir]` | Connect, report, or rebind the BloodHound MCP — see [BloodHound](#bloodhound) |
 | `/mcp <list\|tools\|call\|connect\|disconnect\|policy>` | Manage MCP servers — see [Connecting other MCP servers](#connecting-other-mcp-servers) |
-| `/sandbox [shell\|python] <code>` | Run an isolated local snippet (no network or host mounts; needs no Mythic scope) |
+| `/sandbox [shell\|python] <code>` | Run an isolated local snippet (no network or host mounts; needs no Mythic scope). Replies `unavailable`, with the reason, where no [Sandbox executor](#sandbox-executors) exists |
 | `/acp [status\|connect codex\|models\|model <id>\|disconnect]` | Connect this channel to an optional, separately deployed Codex worker and choose its model; configuration only, no prompt is sent — set up the worker with [`container/codex/SETUP.md`](Payload_Type/sage/container/codex/SETUP.md) |
 
 `/state` is available in conversation, supervised and auto modes. Its ledger is shared across
@@ -463,11 +473,12 @@ reading `/state` does not add rows.
 `/report` defaults to the identity report; `/report identity` remains supported.
 It is available in conversation and supervised chat, including a fresh chat
 without model initialization. It uses matched task observations Sage has collected in the same
-Mythic operation engagement, shared across chats and retained across Sage restarts. It performs
-a bounded read-only operation-marker check before reading local evidence; it does not scan
-Mythic task history. Original collection provenance remains visible, and missing or changed
-engagement identity makes sharing unavailable. Observations may be historical or incomplete. A reported identity
-or host membership does not prove current authentication or access. The report has authored
+Mythic operation engagement, shared across chats and retained across Sage restarts. It first
+confirms the chat's Mythic operation by its operation UUID, a bounded read-only check, before
+reading local evidence; it does not scan Mythic task history. Original collection provenance remains
+visible, and missing or changed engagement identity makes sharing unavailable. Observations may be
+historical or incomplete. A reported identity or host membership does not prove current authentication
+or access. The report has authored
 next checks; general chat remains exploratory model prose. See the
 [bounded report contract](docs/architecture/SPECIALIST_HANDBACKS.md#bounded-identityaccess-report).
 
@@ -475,6 +486,28 @@ next checks; general chat remains exploratory model prose. See the
 model call. The inventory distinguishes read-only tools from guarded actions and reports known session
 restrictions. Before a session is initialized, live token availability is unverified. Use `/mcp tools` for
 connected MCP tools; payload callback commands are a separate inventory retrieved from Mythic.
+
+### Ghostwriter
+
+Ghostwriter is optional; without its settings Sage behaves as before. Set **Ghostwriter URL** (a bare `https`
+address with no path) and **Ghostwriter Report ID** in the chat, as user secrets or in the container environment
+(`GHOSTWRITER_URL`, `GHOSTWRITER_REPORT_ID`), and add your own Ghostwriter API token in Mythic under Settings,
+My Settings, Secrets as `GHOSTWRITER_API_KEY`. Sage reads the token only from the requesting operator's user secret,
+never from the chat or the environment, so each operator works in Ghostwriter as themselves.
+
+- `/report ghostwriter` drafts one finding in the report for each weakness this operation's engagement ledger
+  proves. So far it drafts two weakness classes: a Group Policy Object a non-administrative principal can modify,
+  and a LAPS password a non-administrative account can read; other proofs are listed as proved, not drafted. One
+  tool-free model call picks a findings-library entry for each new weakness or writes the finding when none fits;
+  the model never sees task output or credential values. Sage adds the root cause, the impact with short redacted
+  quotes of the proving tasks' output, the affected entities and, in the consultant-only Finding Guidance, the
+  Mythic tasks behind each proof. Drafts stay incomplete for consultant review, and running the command again adds
+  only what is new and leaves your edits alone. Drafting a new finding needs the OpenAI, LiteLLM Gateway or Custom
+  provider.
+- `/report ghostwriter check` changes nothing: it shows each setting and where it came from, your Ghostwriter role,
+  whether the report is visible, and whether the server allows what drafting needs. Neither command shows the token.
+- With the user secret set, you can ask about Ghostwriter in chat. The read-only Ghostwriter specialist reads with
+  the token of the operator who sent the request and cannot add, edit, complete or delete anything.
 
 ## Tools and capabilities
 
@@ -535,6 +568,21 @@ See [payload adapters and command discovery](docs/reference/TOOLS_AND_CAPABILITI
 for the profile mappings and approval/alias boundary. An implemented profile is separate from live validation;
 live qualification has used Apollo only (see [Limitations](#limitations)).
 
+### Sandbox executors
+
+`sandbox_exec`, which the Sandbox agent and `/sandbox` use, runs on the first executor available where Sage runs:
+
+| Executor | When | Isolation |
+|---|---|---|
+| `container` | Sage reaches a Docker engine, as when it runs as a local process on a Docker host | A throwaway `sage-sandbox` container: no network or mounts, read-only root, dropped capabilities, memory and process caps, a non-root user and a hard timeout |
+| `local` | No Docker engine, and the kernel has Landlock ABI 6 or later (Linux 6.12 or later). This is the case when Sage runs as Mythic's `sage` container, which has no Docker socket | A confined child process of Sage in a fresh private scratch folder, with an empty environment. Landlock limits it to the system libraries and that folder, and blocks TCP, signals and abstract sockets. A seccomp filter denies sockets, `ptrace`, `io_uring`, `bpf`, the keyring and leaving its process group. CPU time, memory, file size, open files and processes are limited, with a hard timeout |
+| none | Neither | The Supervisor does not offer the Sandbox, `sandbox_exec` is withheld, and `/sandbox` replies `unavailable` with the reason. Sage logs one warning |
+
+Each result names its `executor`. The `local` executor shares the host kernel and has no cgroup limits, so it is
+weaker than a container or a virtual machine. It has no network, so it cannot install packages, and it does not run
+while Sage runs as root. Sage never mounts the Docker socket into its container to reach the `container` executor.
+Sandbox output is diagnostic only, never engagement evidence.
+
 The complete tool and capability reference is in
 [docs/reference/TOOLS_AND_CAPABILITIES.md](docs/reference/TOOLS_AND_CAPABILITIES.md). Because the exposed set is
 assembled in code, treat that page as a snapshot and the source as authoritative.
@@ -557,9 +605,11 @@ a `.env.example` you copy — under Mythic that would mean getting a shell insid
 real file means you edit it from the **Mythic web UI**: open the Sage chat container's files (Installed
 Services → Chat → `sage` → View Files), where `.env` is in the top folder, edit it, and save. Editing needs no
 shell, no `docker cp`, and no `sudo`. The change applies after a container restart, and Mythic's web UI has no
-restart control as of v4.0.8, so run `sudo ./mythic-cli restart sage` on the Mythic host.
+restart control as of v4.0.15, so run `sudo ./mythic-cli restart sage` on the Mythic host.
 
-It ships with every line commented out, so cloning Sage sets nothing.
+It ships with every line commented out except three: Phoenix's bind address and first sign-in password, which are
+also Sage's defaults when unset, and `LANGGRAPH_STRICT_MSGPACK=true`, a security default. Cloning Sage sets
+nothing else.
 
 Two rules govern how it loads, both enforced in `dotenv_bootstrap.py`:
 
@@ -593,33 +643,49 @@ Model settings resolve through the chain above. The main settings are:
 
 | Setting | Purpose |
 |---|---|
-| `provider` | `openai` (default), `bedrock`, `anthropic`, or `ollama` |
+| `provider` | `openai` (OpenAI, the default), `litellm` (LiteLLM Gateway), `openai_compatible` (Custom (OpenAI-compatible)), `bedrock`, `anthropic`, or `ollama` |
 | `model` | Provider model identifier |
-| `API_ENDPOINT` | Optional endpoint override — point `openai` at any OpenAI-compatible server (see below) |
-| `API_KEY` | Provider API key when required |
+| `API_ENDPOINT` | Base URL. Required for `litellm` (the gateway URL) and `openai_compatible`; optional for `openai`, where blank means `https://api.openai.com/v1` |
+| `API_KEY` | Provider API key when required; for `litellm`, the gateway key |
 | `mode` | `conversation` (default), `supervised`, or `auto` — see [Modes](#modes) |
-| `autonomous_solve` | Enable objective-led controller execution; supervised mode still requires approval for each guarded action. Ignored in conversation mode, which stays read-only |
 | `policy_mode` | `hybrid` (default), `symbolic`, or `llm` capability selection |
 | `max_steps` | Model-step ceiling per chat request; unset defaults to `200`, `0` means unlimited |
-| `SAGE_OPENAI_API` | **OpenAI API**: blank keeps the adapter's usual route; `chat_completions` or `responses` selects one (OpenAI provider only) |
-| `SAGE_OPENAI_ACCESS_PROGRAM` | **OpenAI Daybreak**: `standard` (Off), `daybreak_blue` or `daybreak_red`. Any value, Off included, requires `SAGE_OPENAI_API=responses`; blank sends Off on Responses |
+| `SAGE_OPENAI_API` | **OpenAI API**: `chat_completions` or `responses` selects one; blank means Responses on OpenAI's own API and Chat Completions everywhere else (OpenAI, LiteLLM Gateway and Custom) |
+| `SAGE_OPENAI_ACCESS_PROGRAM` | **OpenAI Daybreak**: `standard` (Off), `daybreak_blue` or `daybreak_red`. Any value, Off included, requires the Responses API; blank sends Off on Responses |
 | `SAGE_OPENAI_SAFETY_IDENTIFIER` | **OpenAI Safety Identifier**: a stable pseudonym for the person using the chat, sent as `safety_identifier` |
-| `SAGE_REASONING_EFFORT` | **Reasoning Effort**: blank sends no effort (the provider's default for the model); `none`, `minimal`, `low`, `medium`, `high`, `xhigh` or `max` is sent as chosen (OpenAI provider only) |
+| `SAGE_REASONING_EFFORT` | **Reasoning Effort**: blank sends no effort (the provider's default for the model); `none`, `minimal`, `low`, `medium`, `high`, `xhigh` or `max` is sent as chosen (OpenAI, LiteLLM Gateway and Custom) |
 
-**Providers.** The four above are the tested set. Sage builds the model through LangChain's `init_chat_model`, so
+**Providers.** OpenAI, LiteLLM Gateway, Bedrock, Anthropic and Ollama are the tested set. OpenAI, LiteLLM Gateway
+and Custom (OpenAI-compatible) all use LangChain's OpenAI adapter; Custom is for any other server that speaks the
+OpenAI API, and individual servers are unverified. Sage builds the model through LangChain's `init_chat_model`, so
 other providers it supports may work but are unverified. Bedrock is the only provider with dedicated AWS
 credential and region handling exposed in the channel configuration. Never infer the effective backend from the
 model name alone; record the provider and route for live runs.
 
-**OpenAI-compatible endpoints.** Selecting `provider: openai` does not tie you to OpenAI. It speaks the
-[OpenAI API](https://developers.openai.com/api/reference/overview) — the de-facto standard most inference servers
-and gateways implement — so you can set `API_ENDPOINT` to any server that exposes it: a self-hosted model, an
-internal gateway, or a proxy. For example, run a [LiteLLM](https://docs.litellm.ai/docs/simple_proxy) proxy and
-point `API_ENDPOINT` at it to reach 100+ providers behind a single OpenAI-compatible endpoint.
+**LiteLLM Gateway and other OpenAI-compatible servers.** Choose **LiteLLM Gateway** for a
+[LiteLLM](https://docs.litellm.ai/docs/simple_proxy) gateway: set **API Endpoint** to the gateway URL, **API Key** to
+the gateway key (not an upstream vendor key) and **Model** to the gateway's model alias. Choose **Custom
+(OpenAI-compatible)** for any other server that speaks the [OpenAI
+API](https://developers.openai.com/api/reference/overview), such as a self-hosted model or an internal gateway. Both
+need **API Endpoint**: without it Sage refuses the chat before any request, so a gateway key is never sent to
+OpenAI. Both use Chat Completions unless **OpenAI API** says otherwise. Responses can be selected, but not every
+gateway or server supports every Responses field (`store`, `include`, `access_programs`), and Sage makes no claim
+that a gateway replays encrypted reasoning. Existing chats configured as `provider: openai` with an `API_ENDPOINT`
+that points at a gateway or another server keep sending exactly what they sent before (Chat Completions, unless
+**OpenAI API** says otherwise); switching them to **LiteLLM Gateway** starts a new chat.
+
+**Which API a chat uses.** An explicit **OpenAI API** always wins. With it blank in the chat, the user secret and the
+environment, **OpenAI** on OpenAI's own API uses **Responses**, and everything else (LiteLLM Gateway, Custom, or
+OpenAI pointed at any other endpoint) uses **Chat Completions**. OpenAI's own API means the endpoint the adapter
+calls — **API Endpoint**, else `OPENAI_API_BASE`, else an enabled `LANGSMITH_GATEWAY`, else `OPENAI_BASE_URL`, else
+`https://api.openai.com/v1` — is `https` on `api.openai.com` or one of its subdomains (data-residency and Private
+Link hosts). To stay on Chat Completions with OpenAI's API, set **OpenAI API** to **Chat Completions**. The debug log
+and any provider-rejection notice name the API a request used and where that came from.
 
 **OpenAI Responses and [Daybreak](https://developers.openai.com/api/docs/guides/daybreak).** Some OpenAI models are
-served only on the Responses API, including the -cyber models from GPT-5.6 Cyber on. Set **OpenAI API** to
-**Responses** and keep `API_ENDPOINT` as the base URL (`https://api.openai.com/v1`); Sage adds `/responses` itself.
+served only on the Responses API, including the -cyber models from GPT-5.6 Cyber on. On OpenAI's own API that is
+the default; elsewhere set **OpenAI API** to **Responses**. `API_ENDPOINT` stays the base URL (for example
+`https://api.openai.com/v1`); Sage adds `/responses` itself.
 Responses requests are stateless (`store: false`): Sage keeps the conversation and sends it, with the model's
 encrypted reasoning, on each request. On Responses, Sage always names the Daybreak program and sends **Off**
 (`standard`, standard safeguards) unless you choose Blue or Red, so a project's own default program is never used
@@ -630,8 +696,9 @@ optional for every model; OpenAI [recommends
 one](https://developers.openai.com/api/docs/guides/safety-best-practices#implement-safety-identifiers) so it can act
 on a single user instead of the whole organization. Sage never derives one from a Mythic username; use the same
 pseudonym for the same person. Invalid combinations fail before any request: any **OpenAI Daybreak** value, Off
-included, without **OpenAI API = Responses** (wherever the value comes from: the chat, a user secret or the
-environment), or any of these settings with a non-OpenAI provider. When the provider rejects a route (for example
+included, on a Chat Completions route (wherever the value comes from: the chat, a user secret or the environment),
+any of these settings with a provider other than OpenAI, LiteLLM Gateway or Custom, or LiteLLM Gateway or Custom
+without **API Endpoint**. When the provider rejects a route (for example
 a Responses-only model on Chat Completions, or a Daybreak access error), the error names the setting to change and
 says whether the chat continues.
 Changing **Model** (or running `/model <name>`), **OpenAI API**, **OpenAI Daybreak**, **OpenAI Safety Identifier** or
@@ -645,19 +712,19 @@ provider's default for the model applies; that is not the same as **None**, whic
 Supported values depend on the model, so check its model page: for example, OpenAI documents that GPT-6.1 Sol does
 not accept None. Several OpenAI reasoning models accept function tools together with a reasoning effort only on the
 Responses API; on Chat Completions the provider answers `Function tools with reasoning_effort are not supported …`.
-Sage's tools are always offered, so for a reasoning model with tools set **OpenAI API** to **Responses** and choose an
-effort the model supports. The supported setup for GPT-5.6 Sol and GPT-6.1 Sol with tools is **OpenAI API = Responses**,
-**Reasoning Effort = Low** and **OpenAI Daybreak = Off**. When the provider refuses an API or effort combination, the
+Sage's tools are always offered, so a reasoning model with tools needs the Responses API (the default on OpenAI's
+own API; elsewhere set **OpenAI API** to **Responses**) and an effort the model supports. The supported setup for
+GPT-5.6 Sol and GPT-6.1 Sol with tools is the Responses API, **Reasoning Effort = Low** and **OpenAI Daybreak = Off**. When the provider refuses an API or effort combination, the
 error names the setting, the effort Sage sent and where that value came from, and the change to make; correcting it
 continues the same chat. Sage 0.3.0 cannot select the Responses API from a chat's settings: if the chat's model
-settings do not list **OpenAI API**, upgrade Sage first. Through an OpenAI-compatible proxy (`API_ENDPOINT`), the proxy
+settings do not list **OpenAI API**, upgrade Sage first. Through a gateway or another OpenAI-compatible server, it
 decides which route and efforts reach the model; Sage sends what you selected and does not infer a proxy's
 capabilities from a model name.
 
 **Changing the model.** Edit the chat's **Model** setting, click the Model chip, or run `/model <name>` (`/model`
-alone shows the model and where its value comes from). `/model <name>` writes the chat's Model setting in Mythic, so
-Mythic's own rules apply: only the channel's creator or an operation lead/admin may change it, through the channel's
-API token. The next message continues the same conversation with the new model; its earlier messages, tool calls and
+alone shows the model and where its value comes from). `/model <name>` writes the chat's Model setting in Mythic as
+the operator who sent the command, so the settings dialog's rule applies to that person: only the channel's creator,
+an operation lead or a global admin may change it, whoever owns the channel's API token. The next message continues the same conversation with the new model; its earlier messages, tool calls and
 results carry over, while the previous model's opaque reasoning is not sent to a different model. A model the
 provider rejects before it has answered leaves the chat as it was, with an error naming the model, the provider's
 message and the fix, so a wrong model name is corrected in place. A change made while an approval card is waiting
@@ -668,9 +735,9 @@ constrain the admissible actions and lets the model pick among them — the inte
 a deterministic, model-free baseline, useful for reproducible debugging without LLM variance. `llm` lets the
 model choose from the full catalog: most latitude, weakest guardrails, mainly for research and eval comparisons.
 Choose `hybrid` unless you have a reason not to.
-This setting governs controller capability selection. Ordinary supervised chat with Autonomous Solve off
+This setting governs controller capability selection. Ordinary supervised chat without a channel goal
 uses the agent graph: read-only requests can run immediately, and guarded requests can be proposed for approval.
-Turning Autonomous Solve off does not remove the operator's ability to request an action.
+Clearing the goal does not remove the operator's ability to request an action.
 
 **Step budget.** `max_steps` bounds the number of model steps in each chat request; the count starts again with
 every new request, and approving a card continues the same request's budget. Left unset it defaults to 200; set it
@@ -711,8 +778,8 @@ set them without a shell inside the container:
    installed-services page (View Files on the `sage` row; `.env` is in the top folder), fill it in,
    and save. Editing needs no shell, `docker cp`, or sudo. Then restart the container with
    `sudo ./mythic-cli restart sage` on the Mythic host, since Mythic's web UI has no restart control
-   as of v4.0.8. Shared by every chat in that container. This is why that file ships tracked and
-   fully commented out rather than as a `.env.example` you would need a shell to copy.
+   as of v4.0.15. Shared by every chat in that container. This is why that file ships tracked, with
+   all but three defaults commented out, rather than as a `.env.example` you would need a shell to copy.
 
 Full order, highest first: chat config → user secret → container env → `.env.local` → `.env`.
 
@@ -901,11 +968,12 @@ A missing or malformed file falls back to all-guarded. Use `/mcp policy` to view
 
 ## Custom TLS certificates
 
-If BloodHound CE, Mythic, or a model endpoint presents a certificate signed by a private CA, put the CA
-bundle at `certs/bundle.pem` inside Sage's directory. At startup Sage concatenates it with the system CA
-store, writes `certs/combined-bundle.pem`, and points `SSL_CERT_FILE` at the result — so private CAs are
-trusted *in addition to* the public roots, not instead of them. Without a `bundle.pem` Sage logs that it is
-using system defaults and carries on.
+If BloodHound CE, Ghostwriter, an MCP server or a model endpoint presents a certificate signed by a private CA, put
+the CA bundle at `certs/bundle.pem` inside Sage's directory. (Sage's Mythic API client does not verify Mythic's
+certificate; the bundle matters for Mythic only when Sage downloads a registered file.) At startup Sage concatenates
+it with the system CA store, writes `certs/combined-bundle.pem`, and points `SSL_CERT_FILE` at the result — so
+private CAs are trusted *in addition to* the public roots, not instead of them. Without a `bundle.pem` Sage logs
+that it is using system defaults and carries on.
 
 Under a Mythic install the file goes in the mounted service directory, and **`mythic-cli install` creates
 that tree owned by root**, so writing to it needs elevation:
@@ -948,22 +1016,27 @@ and secrets are resolved fresh. A pending approval card still resolves only by a
 
 A restart leaves the request Sage was answering open in Mythic, and Mythic accepts no new prompt in that channel
 until it ends. When Mythic sends the container's startup message, Sage settles each such request without a model
-call or a task: a card still waiting stays open for your decision. For a card that already shows your decision
-(made while Sage was down, or while it was starting), Sage cannot tell whether Mythic will still deliver it, so
-it adds one **Continue saved decision / Stop** card to the same request and applies nothing yet. If Mythic
-delivers your original decision, Sage applies it once and retires the Continue/Stop card; otherwise choose
-Continue to apply the saved decision exactly as you made it (an approval runs the action once, a rejection runs
-nothing), or Stop to discard it. Continue never changes the decision, and Cancel on the request also discards
-it. Sage first re-checks the saved decision against the card, the session's identity and configuration, and the
-paused action; if any of them changed, nothing runs and the request closes with the reason. The same holds when
-the chat's mode or tool access no longer matches the card (for example, a later `/mode` change), and an approved
-action that still did not run after the restart ends its request as an error instead of a completion. A card saved by a
-Sage version from before this request state was kept is closed with a notice instead. Any other request is closed
-with a notice. The resumed request keeps its original tool and sub-agent cards, step budget and in-request
-denials, and ends normally. An approved action interrupted by the restart is never resent: your next message gets
-the exact Mythic task it produced, or says its outcome is unknown, and the chat continues. Mythic sends the startup message only to an operation with an active bot account assigned to it;
-without one, use Cancel on the open request in Mythic to free the channel. A restart never restarts autonomous
-work, and a controller-owned autonomous approval is not resumed.
+call or a task: a card still waiting stays open for your decision. For a card that already shows your decision (made
+while Sage was down, or while it was starting), Sage cannot tell whether Mythic will still deliver it, so it adds
+one **Continue saved decision / Stop** card to the same request and applies nothing yet. If Mythic delivers your
+original decision, Sage applies it once and retires the Continue/Stop card; otherwise choose Continue to apply the
+saved decision exactly as you made it (an approval runs the action once, a rejection runs nothing), or Stop to
+discard it. Continue never changes the decision, and Cancel on the request also discards it. Sage first re-checks
+the saved decision against the card, the session's identity and configuration, and the paused action; if any of them
+changed, nothing runs and the request closes with the reason. The same holds when the chat's mode or tool access no
+longer matches the card (for example, a later `/mode` change), and an approved action that still did not run after
+the restart ends its request as an error instead of a completion. A card saved by a Sage version from before this
+request state was kept is closed with a notice instead. A request that no Sage process received is left open for 75
+seconds after Sage's startup check, by which time Mythic's delivery window has passed, then closed with a notice if
+it is still unanswered, so a message sent during the restart is answered once. Any other request is closed with a
+notice, except that Sage leaves a request open when it cannot read the operation's identity. The resumed request
+keeps its original tool and sub-agent cards, step budget and in-request denials, and ends normally. An approved
+action interrupted by the restart is never resent: your next message gets the exact Mythic task it produced, or says
+its outcome is unknown, and the chat continues. Mythic sends the startup message only to an operation with an active
+bot account assigned to it; without one, use Cancel on the open request in Mythic to free the channel. A restart
+never restarts autonomous work. In a goal channel, a step card still waiting for your decision stays open; a goal
+step whose approval was already being carried out is not run again, and Sage reports its outcome from the Mythic
+tasks it produced.
 
 A channel still needs a fresh chat when its session ended on purpose (stop, cancel, an error, or a changed
 configuration or token), when its saved state cannot be read, or when a chat from before restorable sessions
@@ -1015,7 +1088,10 @@ This gives you:
 
 - **See exactly what ran and why.** Open the Phoenix UI (by default `http://localhost:6006`) and walk a run span
   by span: which agent or kernel step ran, what it sent the model, what came back, which tools fired, and where a
-  step failed.
+  step failed. Phoenix listens on the network (`PHOENIX_HOST=0.0.0.0` in Sage's `.env`) with sign-in on: sign in as
+  `admin@localhost` with `sage-phoenix-change-me` the first time and change the password in Phoenix. Sage warns in
+  Mythic's event log while the shipped password still works. Set `PHOENIX_HOST=127.0.0.1` to keep Phoenix on the
+  Sage host, which also turns the sign-in off.
 
 - **Token accounting** per run and per step — how you catch a context blow-up or a runaway loop before it burns
   your budget. An autonomous run is a single trace rooted at `sage.kernel.episode`, so summing
@@ -1152,7 +1228,7 @@ a legacy override, an operator-configured channel ID that is never derived from 
 
 ## Limitations
 
-Sage 0.4 is deliberately narrow, and its live validation lags its code:
+Sage 0.5 is deliberately narrow, and its live validation lags its code:
 
 - **Live validation.** Each release is validated by the offline suite, the repository-boundary guards, the
   repo-hygiene checks, and scripted tests of the assembled chat path. Any live run a release receives is reported in
@@ -1161,10 +1237,12 @@ Sage 0.4 is deliberately narrow, and its live validation lags its code:
   lab during development; those checks are not a release qualification.
 - **Supervised mode.** Live evidence for objective-led supervised mode comes only from GOAD with an Apollo
   foothold and one model route. Sage proposes and you approve each guarded action, but the quality of its
-  proposals on another engagement is not established. The Supervisor does not yet plan bounded steps: it can hand
-  a specialist the whole objective, so a step runs until one of its limits or an error. A catalog step runs only an
-  action that current evidence supports; when the Supervisor selects one Sage cannot bind, the request ends blocked
-  before any card instead of re-scoping.
+  proposals on another engagement is not established. Except where Sage chooses the catalog steps toward an objective
+  your message states, the Supervisor does not yet plan bounded steps: it can hand a specialist the whole objective,
+  so a step runs until one of its limits or an error. A catalog step runs only an action that current evidence
+  supports. When the Supervisor selects one Sage cannot bind, the request ends blocked before any card; when a
+  specialist proposes one, the proposal goes back to it with the reason before any card, and a step that keeps
+  proposing it ends.
 - **Auto mode** is experimental and has been exercised only against GOAD; each release's GitHub release notes say
   whether that release ran it live. That does not establish reliability or generalization on another range or a
   production network.
@@ -1176,15 +1254,21 @@ Sage 0.4 is deliberately narrow, and its live validation lags its code:
   assignments. One tool-free model call may propose `credential-material`; deterministic admission binds the
   operation, task, callback, and file identity before background delivery. It does not show that a consultant
   would have missed the finding, acted on it, or received independent value.
-- **Known issues.** See the [CHANGELOG](CHANGELOG.md) for each release's known issues. As of 0.4.0 these include
+- **Known issues.** See the [CHANGELOG](CHANGELOG.md) for each release's known issues. As of 0.5.0 these include
   SQLite locking on the bind-mounted service directory under macOS Docker Desktop and OrbStack (see [SQLite on macOS
-  Docker Desktop / OrbStack](#sqlite-on-macos-docker-desktop--orbstack)), dependency advisories in six packages (three
-  pinned by upstream projects, three left for a later Sage upgrade), supervised closings that claim a result in plain
-  prose with no step behind it (only Sage's own report forms are withheld), repeated collection proposals and empty
-  delegations that end in the no-progress stop, request endings reported as "not terminal" or as errors when a task's
-  completion function failed or a delegation was interrupted, the internal delegation envelope appearing in the
-  transcript, a ledger that records only verifier-proven gains, and an experimental coding-agent connection whose
-  worker settings a Sage reinstall deletes.
+  Docker Desktop / OrbStack](#sqlite-on-macos-docker-desktop--orbstack)), dependency advisories in `orjson` with no
+  fixed release yet, Ghostwriter drafting only on the OpenAI, LiteLLM Gateway and Custom providers, Mythic service
+  agents (such as Mythic's Ghostwriter agent) whose callbacks Sage may treat as target footholds, supervised
+  closings that claim a result in plain prose with no step behind it (only Sage's own report forms are withheld),
+  repeated collection proposals and empty delegations that end in the no-progress stop, request endings reported as
+  "not terminal" or as errors when a task's output arrives only at handback, its Mythic completion handler has not
+  finished, or a delegation was interrupted, the internal delegation envelope appearing in the transcript, a ledger
+  that records only verifier-proven gains, and an experimental coding-agent connection whose worker settings a Sage
+  reinstall deletes.
+- **Sandbox.** When Sage runs as Mythic's container, the Sandbox uses the confined `local` executor, which needs
+  Linux 6.12 or later on the Docker host and shares its kernel. On older kernels, including the general-availability
+  kernels of Ubuntu 22.04 and 24.04 and of Debian 12, the Sandbox is unavailable there. See
+  [Sandbox executors](#sandbox-executors).
 - **Erasure.** Operation-memory erasure removes Sage-derived state for one operation but deliberately leaves
   authoritative Mythic records unchanged. It does not erase separate LangGraph checkpoints, Phoenix traces,
   LiteLLM/provider retention, native Mythic messages, or Slack workspace records; each owner must apply its own

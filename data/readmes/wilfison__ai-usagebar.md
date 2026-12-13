@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="https://raw.githubusercontent.com/wilfison/ai-usagebar/main/icons/mascot-happy.svg" width="128" alt="The AI Usage Bar mascot, a smiling robot">
+
 # AI Usage Bar
 
 **See how much of your AI plan you have left, right in the GNOME top bar.**
@@ -22,6 +24,19 @@
 - 🪣 Turns a prepaid balance into a bar, once you say how much you put in.
 - 🔒 No tracking: your keys only go to the provider they belong to.
 
+## 😊 The mascot
+
+Its mouth is a usage bar, and its mood tells how close you are to the limit:
+
+| <img src="https://raw.githubusercontent.com/wilfison/ai-usagebar/main/icons/mascot-happy.svg" width="80" alt="Happy mascot"> | <img src="https://raw.githubusercontent.com/wilfison/ai-usagebar/main/icons/mascot-suspicious.svg" width="80" alt="Suspicious mascot"> | <img src="https://raw.githubusercontent.com/wilfison/ai-usagebar/main/icons/mascot-angry.svg" width="80" alt="Angry mascot"> | <img src="https://raw.githubusercontent.com/wilfison/ai-usagebar/main/icons/mascot-sparking.svg" width="80" alt="Sparking mascot"> | <img src="https://raw.githubusercontent.com/wilfison/ai-usagebar/main/icons/mascot-broken.svg" width="80" alt="Broken mascot"> |
+| :---: | :---: | :---: | :---: | :---: |
+| **Happy** | **Suspicious** | **Angry** | **Sparking** | **Broken** |
+| up to 49% | 50% to 74% | 75% to 89% | 90% to 99% | 100% |
+
+You meet it at the bottom of the popup, in the mood of your fullest provider, and
+in the notifications. To have it on the top bar too, turn on **Mascot instead of
+the logo** under *Panel* in the settings.
+
 ## 🤖 Supported providers
 
 | Provider | What you see | What you need |
@@ -31,14 +46,15 @@
 | **Z.AI / GLM** | Plan usage and reset times | API key |
 | **OpenRouter** | Credit balance and usage | API key |
 | **DeepSeek** | Balance, optional tank bar | API key |
-| **Kimi** | Weekly quota and 5h window, plan | API key |
+| **Kimi** | Weekly quota and 5h window, plan | Be logged in to Kimi Code, or an API key |
 | **Ollama Cloud** | Session and weekly usage, or monthly credits | API key ([create one](https://ollama.com/settings/keys)) |
 | **Moonshot** | API balance (global or China), optional tank bar | API key |
 | **MiniMax** | Token Plan interval and weekly usage, video pool | Token Plan API key |
 | **Mistral** | Monthly API and Vibe Code budgets | API key with billing read access |
+| **Grok (xAI)** | Prepaid API credit, optional tank bar (not the SuperGrok plan) | xAI management key |
 | **Custom** | Anything from your own JSON endpoint | URL and an optional key |
 
-Claude and Codex need no setup: the extension reads the login those tools already saved. The first time it sees an API-key provider whose key is already set (environment variable or settings), it turns that provider on; turn one off and it stays off.
+Claude and Codex need no setup: the extension reads the login those tools already saved. Kimi can use the Kimi Code login the same way, once you switch it on. The first time it sees an API-key provider whose key is already set (environment variable or settings), it turns that provider on; turn one off and it stays off.
 
 ## 📦 Install
 
@@ -66,8 +82,9 @@ Open the settings with the ⚙️ button at the bottom of the popup (or run
 2. Paste the API key where one is needed. You can also set it as an environment
    variable (`ZAI_API_KEY`, `OPENROUTER_API_KEY`, `DEEPSEEK_API_KEY`,
    `KIMI_API_KEY`, `OLLAMA_API_KEY`, `MOONSHOT_API_KEY`, `MINIMAX_API_KEY`,
-   `MISTRAL_API_KEY`). Moonshot and MiniMax also ask for the region: **Global**
-   or **China**.
+   `MISTRAL_API_KEY`, `XAI_MANAGEMENT_KEY`). Moonshot and MiniMax also ask for
+   the region: **Global** or **China**. Grok takes a *management* key from
+   [console.x.ai](https://console.x.ai), not the API key you use to call the models.
 3. Under **General**, pick where the label goes, what it shows and how often it
    refreshes.
 
@@ -82,7 +99,7 @@ Open the settings with the ⚙️ button at the bottom of the popup (or run
 | ⏳ **Refresh** | Every 5 minutes at most (providers block faster checks). If a provider asks to slow down, it waits 5 minutes. |
 | 🔔 **Alerts** | One notification per window at 97% (you can change it). Another only after usage drops or resets. A weekly window that will reset with half its quota unused also warns you, once, the day before; both numbers can be changed in *Behavior*. |
 | ▲ **Outages** | When Claude or Codex has an incident, its name turns yellow, orange or red in the popup. |
-| 🆕 **Updates** | A link appears in the popup when a new version is out. |
+| 🆕 **Updates** | A notification tells you once when a new version is out, and a link stays in the popup. |
 
 ## 🌍 Languages
 
@@ -147,13 +164,13 @@ in it you get an error instead of the other currency.
 </details>
 
 <details>
-<summary><b>Balance tank (DeepSeek, Moonshot)</b></summary>
+<summary><b>Balance tank (DeepSeek, Moonshot, Grok)</b></summary>
 
 These providers only report how much money is left, so there is no bar. On the
 provider's page, set **Balance tank** to how much you put in (in the
 currency shown). The popup then shows a bar like `75% of $200.00 used ($50.00 left)`,
-the label colors follow how much is spent, and `{session_pct}` (also `{ds_pct}`
-or `{mns_pct}`) carries the percentage. Set it back to 0 for the plain balance.
+the label colors follow how much is spent, and `{session_pct}` (also `{ds_pct}`,
+`{mns_pct}` or `{grok_pct}`) carries the percentage. Set it back to 0 for the plain balance.
 
 </details>
 
@@ -161,8 +178,9 @@ or `{mns_pct}`) carries the percentage. Set it back to 0 for the plain balance.
 <summary><b>Claude Code context monitor</b></summary>
 
 On the Anthropic page, **Show session context** lists your latest Claude Code
-sessions and how full each context window is. It reads `~/.claude/projects` only
-while the option is on. Set a window size to see a percentage instead of a token
+sessions and how full each context window is, and says how many of them are
+working or waiting for you. It reads `~/.claude/projects` and the session state
+files in `~/.claude/sessions` only while the option is on. Set a window size to see a percentage instead of a token
 count.
 
 </details>
@@ -172,15 +190,19 @@ count.
 
 - Claude: `~/.claude/.credentials.json` (refreshed automatically).
 - Codex: `~/.codex/auth.json`.
+- Kimi: `~/.kimi-code/credentials/kimi-code.json` (refreshed automatically), used
+  only without an API key.
 - Mistral: the key must be allowed to read billing usage (the organization
   needs the `see_org_inference_usage` permission); the card says so when it
   is not.
 - MiniMax: a Token Plan key, for the region it was created in; a pay-as-you-go
   key does not work.
+- Grok: a management key of a whole organization, not of one team, also needs
+  the **Team ID** on the provider's page.
 - OpenRouter also takes an optional management key
   (`OPENROUTER_MANAGEMENT_API_KEY`) to list your two latest models.
 - An environment variable wins over the key typed in settings. Variable names and
-  both paths can be changed in settings.
+  these paths can be changed in settings.
 
 </details>
 

@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Runtime: Python 3](https://img.shields.io/badge/runtime-python3-blue.svg)](https://www.python.org/)
-[![Version: 0.4.0](https://img.shields.io/badge/version-0.4.0-2ea44f.svg)](VERSION)
+[![Version: 0.5.0](https://img.shields.io/badge/version-0.5.0-2ea44f.svg)](VERSION)
 
 **English** | [中文](./README.zh-CN.md)
 
@@ -63,13 +63,13 @@ command into a shell.
 | Need | Command |
 | --- | --- |
 | Create a timestamped checkpoint | `save_checkpoint.py --title "work"` |
-| Update one active handoff | `save_checkpoint.py --current --title "active-lane"` |
+| Initialize an absent current handoff | `save_checkpoint.py --current --title "active-lane"` |
 | Keep a checkpoint indefinitely | `save_checkpoint.py --expires-in 0` |
 | Resume the active lane | `resume_snapshot.py` |
 | List checkpoints and status | `resume_snapshot.py list` |
 | Validate structure and metadata | `resume_snapshot.py validate` |
 | Reject unfinished `TODO`s too | `resume_snapshot.py validate --strict` |
-| Keep the five newest snapshots | `resume_snapshot.py prune 5` |
+| Preview cleanup keeping five | `resume_snapshot.py prune 5` |
 
 For example:
 
@@ -77,7 +77,7 @@ For example:
 CHECKPOINT=~/.agents/skills/repo-checkpoint/scripts/save_checkpoint.py
 RESUME=~/.agents/skills/repo-resume/scripts/resume_snapshot.py
 
-python3 "$CHECKPOINT" --current --title "fix-login-flow" --agent codex
+python3 "$CHECKPOINT" --title "fix-login-flow" --agent codex
 python3 "$RESUME" validate
 python3 "$RESUME" list
 ```
@@ -85,11 +85,10 @@ python3 "$RESUME" list
 The generated file is a scaffold. Replace every `TODO` with concrete session
 information before handing the repository to another agent.
 
-## Features in 0.4.0
+## Features in 0.5.0
 
-- **Active lane:** `--current` atomically updates
-  `.agents/checkpoints/current.md`; it takes precedence over timestamped
-  snapshots when resuming.
+- Complete a timestamped snapshot and run `resume_snapshot.py publish FILENAME`. This validates before replacing current.md, retaining a private .bak in that directory. Do not commit backups. --current is for initialization only. Resume prefers a valid current file. Check branch, expiry and HEAD before use.
+- `validate --strict --current` checks the current handoff only. Without --current, history is checked too. Prune previews by default. Only use --apply after reviewing and authorizing the list.
 - **Expiry tracking:** new checkpoints expire after 30 days by default.
   Use `--expires-in 0` to disable expiry.
 - **Git association:** checkpoints record the branch and base commit. Resume

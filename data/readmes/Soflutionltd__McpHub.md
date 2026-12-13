@@ -1,42 +1,52 @@
 <p align="center">
-  <img src="docs/assets/hero.svg" alt="McpHub, one secure hub for all your MCP servers" width="100%"/>
+  <a href="#downloads"><img src="docs/assets/mcphub-banner.png" alt="McpHub. More tools. Fewer tokens. One local MCP gateway for all your AI apps." width="100%"/></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Soflutionltd/McpHub/releases/latest/download/mcphub.mcpb"><img src="https://img.shields.io/badge/Claude%20desktop%20app-extension-D97757?style=for-the-badge&logoColor=white" alt="Extension for the Claude desktop app"/></a>
-  &nbsp;
-  <a href="#-install"><img src="https://img.shields.io/badge/Install-two%20commands-F5B301?style=for-the-badge&logo=gnubash&logoColor=0F172A" alt="Install"/></a>
-  &nbsp;
-  <a href="https://github.com/Soflutionltd/McpHub/releases/latest/download/McpHub-macos-universal.tar.gz"><img src="https://img.shields.io/badge/macOS%20binary-Apple%20Silicon%20%2B%20Intel-0F172A?style=for-the-badge&logo=apple&logoColor=white" alt="macOS binary for the command line"/></a>
+  <strong>Connect your MCP servers once. Use them across Claude Code, Cursor, Claude Desktop, VS Code and Windsurf.</strong><br/>
+  The native Rust client gives your agent seven tools to search the catalog, run calls and bring back just the results it needs.
 </p>
 
-<p align="center">
-  <a href="https://github.com/Soflutionltd/McpHub/releases/latest"><img src="https://img.shields.io/github/v/release/Soflutionltd/McpHub?color=F5B301&label=release" alt="Latest release"/></a>
-  <img src="https://img.shields.io/badge/MCP-2025--11--25-2563EB" alt="MCP 2025-11-25"/>
-  <img src="https://img.shields.io/badge/written%20in-Rust-B7410E?logo=rust&logoColor=white" alt="Rust"/>
-  <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux-0F172A?logo=apple" alt="macOS and Linux"/>
-  <img src="https://img.shields.io/badge/license-MIT-16A34A" alt="MIT"/>
-  <a href="https://glama.ai/mcp/servers/Soflutionltd/McpHub"><img src="https://glama.ai/mcp/servers/Soflutionltd/McpHub/badges/score.svg" alt="Soflutionltd/McpHub MCP server on Glama"/></a>
-</p>
+<div align="center">
 
-<p align="center">
-  <b>McpHub</b> sits between your AI editors and all your MCP servers.<br/>
-  Your agents see <b>3 tools instead of hundreds</b>, every call goes through <b>the same security guards</b>,<br/>
-  and your servers run <b>once, sandboxed</b>, shared by Cursor, Claude, Windsurf and VS Code.
-</p>
+### Downloads
 
-<p align="center">
-  <img src="docs/assets/demo.gif" alt="McpHub demo: 7 MCP servers and 127 tools behind 3 tools; the agent searches, finds github/list_issues and calls it; the dashboard shows 97% of the context saved" width="100%"/>
-</p>
+[**Claude Desktop**](https://github.com/Soflutionltd/McpHub/releases/latest/download/mcphub.mcpb) &nbsp; · &nbsp; [**macOS**](https://github.com/Soflutionltd/McpHub/releases/latest/download/McpHub-macos-universal.tar.gz) &nbsp; · &nbsp; [**Windows x64**](https://github.com/Soflutionltd/McpHub/releases/latest/download/McpHub-windows-amd64.zip) &nbsp; · &nbsp; [**Linux x64**](https://github.com/Soflutionltd/McpHub/releases/latest/download/McpHub-linux-amd64.tar.gz) &nbsp; · &nbsp; [**Linux ARM64**](https://github.com/Soflutionltd/McpHub/releases/latest/download/McpHub-linux-arm64.tar.gz)
 
-**Quick start** (macOS and Linux): install the binary, then connect Claude Code, Cursor and the Claude desktop app in one step.
+[Setup guide](#-install) &nbsp; · &nbsp; [Dashboard](#-dashboard) &nbsp; · &nbsp; [Benchmarks](#token-savings) &nbsp; · &nbsp; [Release notes](https://github.com/Soflutionltd/McpHub/releases/latest) &nbsp; · &nbsp; [MIT license](LICENSE)
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/Soflutionltd/McpHub/main/get.sh | bash
-~/.local/bin/McpHub setup
-```
+</div>
 
-In the Claude desktop app, without a terminal: install [`mcphub.mcpb`](https://github.com/Soflutionltd/McpHub/releases/latest/download/mcphub.mcpb). Details and other paths in [Install](#-install).
+## What changes for your agent
+
+Ask for the five most recent open issues. McpHub finds the right tool, calls it and can return just five titles and links. Your agent doesn't need the full GitHub catalog or every field of every issue in its context.
+
+<table>
+  <tr>
+    <td align="center" width="33%"><h2>90.5%</h2><strong>less MCP overhead</strong><br/><sub>10,013 to 953 extra input tokens on the first message</sub></td>
+    <td align="center" width="34%"><h2>12.5%</h2><strong>fewer input tokens</strong><br/><sub>219,547 to 192,181 across a complete folder listing task</sub></td>
+    <td align="center" width="33%"><h2>60/60</h2><strong>right server first</strong><br/><sub>46/60 with direct connections in a separate routing test</sub></td>
+  </tr>
+</table>
+
+Measured in Claude Code with tool search enabled. The [token benchmark](#token-savings) compares medians across five sessions per setup. The [routing benchmark](#does-the-agent-reach-the-right-server) checks the first server chosen, not task completion.
+
+### Inside the next release
+
+The shared Rust engine now reuses live tool catalogs and can free memory by stopping idle servers under pressure. Your editor setup stays the same.
+
+These changes are in development, **not in the [v5.23.0 downloads](https://github.com/Soflutionltd/McpHub/releases/tag/v5.23.0)**. [Read all upcoming changes](CHANGELOG.md#unreleased).
+
+- **Ask a follow-up without repeating the call.** Filter, sort or group up to [10,000 rows](#private-results-and-bounded-local-processing) from a complete stored JSON result. For example, count failed jobs by region without downloading the log again.
+- **Keep projects separate.** The shared service rechecks workspace rules, including access to saved jobs, prompts and resources. Private result references expire.
+- **Avoid duplicate reads.** Opt in to combining identical, simultaneous reads of stateless tools when the project, session and permissions match. Each request still gets its own permission check and audit entry.
+- **Pick up updates between calls.** On macOS and Linux, an idle native client can restart on the new binary without closing the conversation. Local in-memory results do not survive the restart.
+
+**Measured on Apple Silicon with 128 test tools:** the native client sent **7,668 bytes** of instructions and tool definitions at startup, compared with **17,939 bytes** directly (57.3% less). This [offline benchmark](docs/engine-bench.md) measures bytes, not tokens or end-to-end speed.
+
+---
+
+### Documentation
 
 <p align="center">
   <a href="#-install">Install</a> ·
@@ -54,26 +64,16 @@ In the Claude desktop app, without a terminal: install [`mcphub.mcpb`](https://g
 
 ---
 
-## 🤔 Is it for you?
+<details>
+<summary><strong>Is McpHub right for my setup?</strong></summary>
 
 - **Yes, if you use several MCP servers**, or the same ones in more than one app (Claude Code and Cursor, say): McpHub starts each server once for all of them, lets you move their secrets out of your settings files into the system keychain, runs them in a sandbox and records every call.
 - **Probably not, if you only use the connectors built into Claude** (Gmail, Google Drive, Canva…). Those keep working exactly as before, with or without McpHub: it neither replaces nor improves them. On its own, McpHub adds no capability.
-- **It runs on your computer.** It works with the Claude desktop app, Claude Code, Cursor, VS Code and Windsurf, not with claude.ai in a web browser or on a phone.
-
-## ✨ At a glance
-
-<table>
-  <tr>
-    <td align="center" width="25%"><h3>-99.9%</h3>tokens of tool definitions<br/><sub>1,054,593 → 918 on a 928-tool setup, against a client that loads them all</sub></td>
-    <td align="center" width="25%"><h3>1 process</h3>for every editor<br/><sub>servers start once, survive editor restarts</sub></td>
-    <td align="center" width="25%"><h3>8 layers</h3>of security<br/><sub>Keychain, pinning, sandbox, audit...</sub></td>
-    <td align="center" width="25%"><h3>0 runtime</h3>dependencies<br/><sub>a single signed Rust binary</sub></td>
-  </tr>
-</table>
+- **Local by default.** Hosted assistants cannot connect to localhost. For supported web connectors, see [remote access](#-remote-access-gemini-claudeai-chatgpt).
 
 | | Each server wired into each editor | **Through McpHub** |
 |---|---|---|
-| Tool definitions in every prompt | all of them, in a client that loads every definition (Claude Code and Cursor now load them on demand) | **3 tools**, schemas loaded on demand, in every client |
+| Tool discovery | depends on the editor and its search settings | [Seven native client tools](#the-client-of-each-conversation), individual server schemas on demand |
 | Server processes | one copy per editor | **one shared copy** |
 | Secrets | plain text in every editor config | **macOS Keychain**, `${NAME}` references |
 | A server silently changes a tool | nobody notices | **quarantined** until you approve |
@@ -84,11 +84,13 @@ In the Claude desktop app, without a terminal: install [`mcphub.mcpb`](https://g
 | Your agent needs a tool you lack | you install it by hand | the agent **installs it itself** from the registry, sandboxed, if it is trusted enough |
 | A second machine, a Linux server | redo everything, copy tokens around | **same binary**, bubblewrap sandbox, **encrypted sync** of servers and secrets |
 
+</details>
+
 ---
 
 ## 🚀 Install
 
-McpHub is a program that runs on your computer. It works with apps that can start a local program: **the Claude desktop app, Claude Code, Cursor, VS Code, Windsurf**. It cannot be added to claude.ai in a web browser or to the mobile apps: those only reach connectors hosted on the internet.
+Install McpHub on the computer running your MCP servers. For a hosted assistant such as claude.ai, set up [remote access](#-remote-access-gemini-claudeai-chatgpt) separately.
 
 ### The Claude desktop app, without a terminal
 
@@ -126,7 +128,7 @@ An agent with a terminal (Claude Code, Cursor) can do all of the above. Tell it:
 |---|---|---|
 | Claude Code, Cursor or another agent with a terminal on your computer | Yes | The agent, with the two commands above, or you |
 | The Claude desktop app | Yes | You, with the extension: an assistant without a terminal cannot install software |
-| claude.ai in a web browser, the mobile apps | No | Nobody: McpHub listens on `127.0.0.1` of your computer, which a hosted assistant cannot reach |
+| Hosted assistants with custom connector support | Not via localhost | You enable [remote access](#-remote-access-gemini-claudeai-chatgpt) on the host and authorize the connector |
 
 Once connected, an agent adds servers through McpHub itself (`mcphub_call` with `server: "mcphub"`, tools `registry_search`, `registry_info`, `registry_install`). By default an install is refused when the server's trust score is below 60, and an agent can never supply a secret: you add such a server in the dashboard. The score rule is yours to change, and agent installs can be turned off entirely, in [`settings.registry`](#-library).
 
@@ -305,6 +307,12 @@ A project can pin any argument of any server with `pinnedArgs`:
 - Three aliases are shortcuts for a pin: `aliases.supabaseProjectId` pins `project_id` of `supabase`, `aliases.appStoreAppId` pins `appId` of `app-store-connect` and `appstore-operator`, `aliases.cloudflareProject` pins `cf_project_name` of `cf-orchestrator` (in `mcphub_call` and `mcphub_batch`, on its `add_project` tool only; write it in `pinnedArgs` to cover every tool). An alias may also be a list (`"cloudflareProject": ["acme", "acme-site"]`) when a project legitimately has several: any listed value is accepted, another is refused, and McpHub does not fill the argument in for you. In a project that leaves one of these aliases out, that argument is refused and the refusal names the alias to add, in `mcphub_call`, in `mcphub_batch` and inside an `mcphub_run` script alike.
 - A `pinnedArgs` that cannot be read (not an object, a value that is not a string, a number or a boolean, a server or an argument named twice, a value that contradicts an alias) is an error on every call until the file is fixed.
 
+#### Private results and bounded local processing
+
+Treat all handles as opaque, private references. Use the exact returned handle, not a legacy counter such as `c1`. `call_result` handles belong to the client process; finished calls expire after 30 minutes. Daemon `job_result` references are checked against the original tenant, session, application, profile, working directory and project rules, and expire 30 minutes after completion. An in-place client upgrade retains the daemon session, not local in-memory results. If a reference is unavailable, check whether the operation took effect before retrying.
+
+`read_result` and `search_result` accept `{"handle":"<returned handle>","process":{"filter":{"field":"status","op":"eq","value":"failed"},"group_by":"region","aggregate":{"op":"count"}}}` as their inner arguments. Processing runs locally on a complete stored JSON array of flat objects (also accepted under one key). It never reruns the upstream call. Use `sort` with `field` and `order` (`asc` or `desc`), and `limit` from 1 to 100. Aggregates are `count`, `sum`, `min`, `max` and `avg`; all except `count` require an integer `field`. Partial inputs, ambiguous keys and unsupported numbers are rejected. Up to 10,000 input rows, 64 columns, 200,000 cells and 1,000 groups. The client keeps at most 16 cut results for 15 minutes.
+
 #### Memory server for `mcphub_bootstrap`
 
 `mcphub_bootstrap` asks one server for the context of the folder. Which one is the `memory` entry under `settings` in `~/.McpHub/config.json`, read again at each bootstrap:
@@ -321,7 +329,7 @@ A project can pin any argument of any server with `pinnedArgs`:
 ```
 
 - `server` and `tool`: the server of your hub and its tool to call. The call carries `working_dir`, `hints` (the task keywords, `project context` when none are given) and `project` when the folder belongs to one, plus the fixed `arguments` you list (one named like those replaces it). The text it returns comes back as `memory`.
-- `injectionTrace` (optional, an absolute path): a JSON file `{ "/path/of/workspace": "2026-01-01T10:00:00.000Z" }` in which a session-start hook of your agent writes when it last put that context in a conversation. In Claude Code, a time less than 10 minutes old for the folder (or a parent folder other than your home folder) means the context is already there: `mcphub_bootstrap` says so and does not recall it a second time. Other agents always get the full recall.
+- `injectionTrace` (optional, an absolute path): the hook writes a version 2 JSON object with an `injections` array. Each receipt contains `workspace`, `at_ms` (Unix milliseconds) and `conversation_sha256` (lowercase SHA-256 of `session-start:v2`, `claude` and the conversation id, separated by NUL bytes). Skipping repeated context requires one matching receipt less than ten minutes old and the current Claude Code thread id supplied by the host in `tools/call` metadata (`com.soflution.mcphub/conversationId` and `io.modelcontextprotocol/clientInfo`). A missing id, a workspace-only legacy trace or an ambiguous receipt results in normal recall. This optimization is not an access grant.
 - Without the entry, McpHub calls MemoryPilot (`recall`, with its own injection trace, after which only the episodes matching the hints are asked for); a hub that has no such server answers without memory, and without an error. `"memory": { "server": "MemoryPilot" }` is the same thing written out, and `arguments` or `injectionTrace` replace the default ones (with another `tool`, none of the defaults apply).
 - `"memory": false`: no memory server, nothing is called.
 - An entry that cannot be read (wrong type, unknown field, a server your hub does not have), or a `config.json` that is not valid JSON, leaves the rest of the bootstrap intact and comes back as `memoryError`, with what to fix, and nothing is recalled. The dashboard does not edit this entry: write it in `config.json`. The description of the `mcphub_bootstrap` tool names the server set when the client started; restart the agent's MCP server to refresh it.
@@ -430,21 +438,15 @@ A named instance never imports the servers declared in your editors, refuses the
 
 ## 🧭 How it works
 
-<p align="center"><img src="docs/assets/architecture.svg" alt="Architecture: AI clients, the McpHub pipeline, local and remote servers" width="100%"/></p>
-
-1. Your editor connects once to the McpHub daemon (Streamable HTTP, SSE or stdio).
-2. The agent sees three tools: `mcphub_search` (BM25 search over every tool), `mcphub_call` (run one tool) and `mcphub_run` (code mode).
+1. Your editor starts a small [native client](#the-client-of-each-conversation) over stdio or connects directly to the shared service over HTTP.
+2. The native client exposes seven tools. The core workflow is `mcphub_search` to find a tool, `mcphub_call` to use it, or `mcphub_run` to chain calls when code mode is available.
 3. Each call is authenticated, filtered by the client profile, checked against the tool pins and permissions, then routed to the right server, which is started on demand and stopped when idle.
 4. Local servers run under the macOS sandbox with a minimal environment; remote servers are reached directly over HTTP with OAuth tokens kept in the Keychain.
 5. Every call lands in the audit log.
 
 ### Token savings
 
-<p align="center"><img src="docs/assets/tokens.svg" alt="Tool definitions: 1,054,593 tokens when a client loads them all, 918 tokens through McpHub" width="100%"/></p>
-
-In a client that loads every tool schema into every conversation, dozens of MCP servers cost a lot: on the setup above (35 servers, 928 tools) the definitions alone are over a million tokens, more than any context window. McpHub replaces them with three small tools and loads a schema only when the agent actually needs it.
-
-**What that figure is, and is not.** It is the size of the tool definitions, measured on the author's own setup, compared with loading all of them. It is not what you save in every client: [Claude Code](https://code.claude.com/docs/en/mcp#scale-with-mcp-tool-search) and [Cursor](https://cursor.com/blog/dynamic-context-discovery) now defer MCP tool definitions themselves, so there the saving is smaller (measured below). The `mcphub_savings` tool reports the comparison for your own servers.
+[Claude Code](https://code.claude.com/docs/en/mcp#scale-with-mcp-tool-search) and [Cursor](https://cursor.com/blog/dynamic-context-discovery) can already defer tool definitions. The most useful comparison is with that feature **on**. `mcphub_savings` compares the size of tool definitions on your setup, not the cost of a conversation.
 
 **Measured in Claude Code, which defers tool definitions.** Claude Code 2.1.334 (Opus 5.5), 14 local MCP servers (254 tools) plugged in directly, against the same machine with McpHub (45 servers behind it). Token counts are the ones Claude Code reports itself (`claude -p --output-format json`), 5 fresh sessions per case, median; every run of a case gave the same count within 0.02 %.
 
@@ -454,7 +456,7 @@ In a client that loads every tool schema into every conversation, dozens of MCP 
 | Cost of the servers in that message | | +10,013 | +130,290 | **+953** |
 | A task through an MCP tool (list a folder, 2 to 3 turns, input summed over the turns) | fails: no tool | 219,547 | 385,770 | **192,181** |
 
-Even with Claude Code's own deferral, the servers cost 10× fewer tokens per message through McpHub, and the task 12 % fewer; against a client that loads every definition, 137× and 50 %. The answer was right in 5 of 5 runs of every case with an MCP server. The baseline (62,439) is the author's own Claude Code setup (rules, skills, plugins): yours differs, the differences do not. Reproduce it with `bench/claude_code.py`.
+Subtracting the no-server baseline gives **90.5% less MCP overhead** on the first message. Across the folder listing task, total input fell by **12.5%** with tool search enabled. All five runs with each MCP setup returned the correct answer. Your rules, skills, plugins and workload will affect the numbers. See the [benchmark script](bench/claude_code.py).
 
 ### Does the agent reach the right server?
 
@@ -811,7 +813,9 @@ The **Statistics** tab shows what your agents used through McpHub over 7, 30 or 
 
 Two sub-tabs read the audit log on this Mac, for the same periods. **Measures**: how well agents' calls go (the share that worked the first time, the mistakes that cost a round trip, the ones McpHub fixed, call times, searches and their tokens). **Failures**: the well-formed calls that failed on the server's side (an error from the tool, a refused connection, no answer in time), per day, per server and grouped by cause, with the latest message of each cause, so you can see what to fix in McpHub or in a server. Both come from `GET /api/quality?since=YYYY-MM-DD`. **Savings** (`GET /api/savings`): what McpHub saved against the same servers connected directly, per day and added up, in euros (API) or tokens (subscription). The headline is realistic (each conversation would have loaded the servers it called), with a range from Claude Code's names-only loading to every server loaded in every conversation. The daemon keeps the catalog size of each day and the ECB euro rates for it.
 
-**Resources** (`GET /api/resources`): the memory and processor McpHub uses on this computer right now. It shows the daemon, then each local server it started, counting the server's whole process group (a hidden browser a crawler opens counts for that crawler). Last come the McpHub clients that agent conversations start, grouped by application (Claude Code, Claude, Cursor). The values are read from `ps` every 5 seconds while the tab is open; nothing is sampled in the background.
+**Resources** (`GET /api/resources`): the memory and processor McpHub uses on this computer right now. It shows the daemon, then each local server it started, counting the server's whole process group (a hidden browser a crawler opens counts for that crawler). Last come the McpHub clients that agent conversations start, grouped by application (Claude Code, Claude, Cursor). The dashboard reads `ps` every 5 seconds while the tab is open. Under macOS memory pressure, idle cleanup can also request a separate numeric snapshot of process groups and resident sizes.
+
+Live server and tool errors include MCP `isError: true` replies as well as transport errors. Failed tools do not get a search ranking boost. `McpHub benchmark` reports local process-group RSS after startup and ping, not the peak. For isolated timing, peak memory, concurrency and regression checks against the messages agents see, use the [offline engine benchmark](docs/engine-bench.md).
 
 Where the figures come from, and what they are worth:
 
@@ -946,7 +950,9 @@ A server that keeps state in memory (the tabs of a driven browser, a booted simu
 }
 ```
 
-A server can also say so itself, with no setting ([for server authors](#for-mcp-server-authors-which-project-which-conversation)). `mcphub_status` shows why a running server is spared (`keptAlive`: `idleTimeout: false`, `preloaded` or `holds state`). A number of seconds written on a server always wins: it stops that server even if it is preloaded or says it holds state.
+A server can also say so itself, with no setting ([for server authors](#for-mcp-server-authors-which-project-which-conversation)). `mcphub_status` shows why a running server is spared (`keptAlive`: `idleTimeout: false`, `preloaded`, `active session` or `holds state`). A number of seconds written on a server always wins: it stops that server even if it is preloaded or says it holds state.
+
+On macOS, a memory pressure warning allows one additional idle local server pool to stop per cleanup pass after 90 seconds of inactivity. Critical pressure allows up to two after 30 seconds. Larger resident groups go first. Frequent calls buy up to five minutes of protection from early cleanup. It skips busy, stateful, session-aware and kept-warm pools and servers with their own idle setting. Without a supported pressure signal, only ordinary idle cleanup runs.
 
 ### Response cache
 
@@ -969,6 +975,11 @@ McpHub can answer a repeated call from memory instead of asking the server again
 - An answer is reused only for the same server, tool, arguments and project folder, and never across client accounts. A cached answer carries `"_cache": { "hit": true, "age_ms": … }`, and `bypass_cache: true` on `mcphub_call` forces a real call.
 - Any call on the same server that is not a read drops that server's cached answers, so a write followed by a read sees the write. Errors are never cached.
 - A listed tool is still not cached when its server declares `readOnlyHint: false` or when its name looks like a write (`create`, `update`, `delete`, `execute`…).
+- To also coalesce simultaneous reads, explicitly set `shareStatelessReads: true` on a listed tool object. Use only for stateless, side-effect-free reads. Each request is authorized and audited independently. Scope, live tool safety, arguments, cache generation and active server state must agree. A forced refresh never joins an outstanding read. If requests cannot be joined, the ordinary cache rules still apply.
+
+The daemon rechecks workspace restrictions and pinned arguments through the same Rust project rules used by the client. This includes prompt, resource and relayed skill reads. Without a verified workspace, project-owned servers are unavailable on these paths. The daemon does not treat its own current directory as the user's workspace. Set `MCPHUB_FAIR_CALLS=1` on the service to opt into FIFO admission limits: four active calls per session and account, eight per account on a server, sixteen per server. Requests waiting past the configured timeout are refused before dispatch. This is off by default.
+
+When present, `cache.coalesced_reads` in `GET /api/metrics` counts requests that joined an in-flight read, including failed exchanges. These are neither cache hits nor additional server calls and do not affect latency percentiles. The field is omitted when zero.
 
 To choose what to list, look at the figures: `GET /api/metrics` returns, under `cache`, how many calls were answered from the cache (`served_from_cache`) and how many went to the server (`sent_to_server`), per server and per tool, since the daemon started. A tool that is called often with the same arguments, and whose answer does not change within the minute, is a good candidate. The dashboard shows the same figures per tool in Settings, under **Cached tools**, with whether each tool is in the list.
 
@@ -1068,39 +1079,4 @@ Then install the hook once: `McpHub hook install` (it writes `~/.claude/settings
 - What `match` reads depends on the tool. **Bash**, **Monitor** and **PowerShell**: each command of the line, split on `&&`, `||`, `;`, `|`, `&` and new lines outside quotes, read **from its start**: the expression must match at the beginning of the command, after `VAR=x` assignments, the prefixes `env`, `sudo`, `time`, `timeout N`, `nice`, `nohup`, `command`, `exec`, `npx`, `bunx`, `pnpx`, `pnpm dlx`, `pnpm exec`, `yarn dlx`, `npm exec`, `bun x` (and their options) and the shell keywords `then`, `do`, `else`, `elif`, `!`, `{`, `(`, with the program's path reduced to its name. So `cd site && npx wrangler deploy` is caught, while `git commit -m "wrangler deploy"`, `echo "wrangler deploy"` and the body of a here-document (`<<'EOF'`) are not; `which X`, `command -v X` and `type X` never match. The text given to `bash -c`, `sh -c`, `zsh -c` and `eval`, and the inside of `$(…)` and backquotes, are read as command lines in turn (best effort; `pnpm <script>` is not looked into). Variable assignments (`NAME=value`: the value, the whole word, and a command made only of assignments) are matched anywhere in their text, so a route on `\\.cf-orchestrator/projects\\.json` catches `f=~/.cf-orchestrator/projects.json; jq . "$f"`; a value holding a space is text (a message, a command kept for later) and is never matched. **WebFetch**: the URL. **WebSearch**: the query. **Agent** (subagents): `subagent_type`, to catch a `web-fetch` subagent. **`mcp__McpHub__mcphub_call`**: `server/tool`; `mcphub_batch`: each `server/tool` of `calls`; `mcphub_run`: each `call('server', 'tool'` written literally in the script; a call to the route's own server is never refused. **Any other tool**: its `url` field, otherwise its input as compact JSON.
 - A disabled server never triggers, nor one the project of the agent's folder cannot see (`projects.json`: `allowedServers`, `ownedServers`, client accounts).
 - The hook reads `config.json` itself (no daemon round trip): about 4 ms per call, process start included. A config it cannot read, or any other error, never blocks the agent: the call goes through and one line goes to stderr. A rule with an invalid expression is refused when the config loads, with the server named. Set `MCPHUB_ROUTE_GUARD=0` in the environment to turn the guard off.
-- `McpHub hook status` says whether it is installed and lists the active routes; `McpHub hook uninstall` removes only its own entry; `McpHub doctor` checks it. Installing merges with your other hooks, keeps the order of your settings, saves a copy next to the file first (`settings.json.avant-mcphub-hook-*`, only the latest one is kept), writes through a symbolic link to its target (the link stays) and does nothing the second time. The hook runs for `Bash`, `Monitor`, `PowerShell`, `WebFetch`, `WebSearch`, `Agent`, McpHub's `mcphub_call`, `mcphub_batch` and `mcphub_run`, and the `claude-in-chrome`, `Claude_Browser` and `computer-use` tools; routes decide first.
-
-**Without a route, the hub's own search decides.** A call no route names is read against a built-in table of what common commands are for, in plain words and naming no server: `xcrun simctl io booted screenshot` is "iOS simulator screenshot", `npm outdated` "outdated dependencies", `curl https://api.stripe.com/...` "Stripe", a WebSearch "web search", a WebFetch "read web page". The hook asks the running daemon (`GET /api/route-hint`, the same search as `mcphub_search`, on `127.0.0.1` with the dashboard token) which connected server does that job, among those the project of the agent's folder can see, and acts on how sure the answer is:
-
-- **Sure**: the best server's tool holds every word of the need, and every other server close to it does too (two servers doing the same job count as sure; common words that many tools share do not). The call is refused once, naming the server and its tool (and a second one when two do the job), with `[McpHub route]` first. The agent can run the same command again: it then goes through. One refusal per conversation and need, remembered for a day in `route-notes.json` in McpHub's folder.
-- **Likely** (most of the words), or sure on a need where a command often has a plain local purpose (a `curl` on any URL, a page fetch): the call goes through with a note naming the server, once per conversation and need.
-- Otherwise, or when the daemon is not running or does not answer within 1.5 seconds: nothing, the call goes through.
-
-Keep `routes` for what must never go elsewhere (deploys, pages behind your sign-in): a route refuses every time, the search refuses once.
-
-### Profiles per client
-
-Profiles decide what each client may see and call: `servers` and `excludeServers` (globs), `excludeTools` (`"server/tool"` globs) and `readOnly`. Select one with `http://127.0.0.1:24680/mcp/<profile>`, `/sse?profile=<profile>`, or `MCPHUB_PROFILE=<profile>` in stdio mode.
-
-### Modes
-
-- `discover` (default): the agent sees `mcphub_search`, `mcphub_call` and `mcphub_run`.
-- `passthrough`: every tool is exposed directly as `server__tool` (full visibility, higher token cost).
-
----
-
-### 🔒 Privacy and usage reports
-
-Once a day the daemon sends an anonymous report: counts of calls, errors, cache hits, refusals and average duration per well-known public server (every other server pooled as `other`), the McpHub version, OS, a random id and crash locations in McpHub's code. Never arguments, results, prompts, paths, names or error text. Nothing is sent until 24 hours after the notice the daemon prints the first time. `McpHub telemetry show` prints the exact next report; `McpHub telemetry off`, the dashboard switch, `"telemetry": false` in the settings, or `MCPHUB_TELEMETRY=0` / `DO_NOT_TRACK=1` in the daemon's environment (not just your shell) turn it off. Every field, the retention (13 months) and the receiver are in [PRIVACY.md](PRIVACY.md).
-
-## 🧰 CLI
-
-```bash
-McpHub serve              # HTTP daemon (Streamable HTTP /mcp, SSE /sse, dashboard)
-McpHub stdio              # stdio mode for editors that spawn the process
-McpHub install            # start at login · McpHub uninstall
-McpHub generate           # start every server and index its tools
-McpHub status | doctor    # configuration, cache and health diagnostics
-McpHub search "send email"
-McpHub dashboard          # open the dashboard (one-time link)
-McpHub logs      
+- `McpHub hook status` says whether it is installed and lists the active routes; `McpHub hook uninstall` removes only its own entry; `McpHub doctor` checks it. Installing merges with your other hooks, keeps the order of your settings, saves a copy next to the file first (`settings.json.avant-mcphub-hook-*`, only the latest one is kept), writes through a symbolic link to its target (the link stays) and does nothing the second time. The hook

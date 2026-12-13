@@ -1,11 +1,11 @@
 # SearchGal Frontend
 
-> Galgame 聚合搜索前端 - 基于 Vue 3 + TypeScript + Tailwind CSS
+> Galgame 聚合搜索前端 - 基于 React 19 + TypeScript + Cloudflare Kumo
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Vue 3](https://img.shields.io/badge/Vue-3.5-brightgreen.svg)](https://vuejs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue.svg)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.1-38bdf8.svg)](https://tailwindcss.com/)
+[![React 19](https://img.shields.io/badge/React-19-149eca.svg)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.0-blue.svg)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.3-38bdf8.svg)](https://tailwindcss.com/)
 
 🌐 **在线访问**: [searchgal.top](https://www.searchgal.top)
 
@@ -15,29 +15,30 @@
 - 🚀 **流式响应** - SSE 实时流式显示搜索进度和结果
 - 🏷️ **智能标签** - 自动标注资源特性（直接下载、需登录、BT/磁力等）
 - 📚 **游戏信息** - 集成 VNDB 数据库，显示游戏详情和截图
-- 🤖 **AI 翻译** - 自动翻译游戏简介为中文
+- 🤖 **AI 翻译** - 在作品介绍中手动翻译简介、标签和语录
 - 💬 **评论系统** - 基于 Artalk 的评论功能
-- 🖼️ **随机背景** - IndexedDB 缓存的随机背景图片系统
+- 🖼️ **随机背景** - 可自定义图片来源的随机背景
 - 📱 **响应式设计** - 完美适配桌面和移动设备
-- ⚡ **性能优化** - NProgress 进度条、Fancybox 图片预览
-- 📲 **PWA 支持** - 可安装为桌面/移动应用，支持离线访问
+- ⚡ **性能优化** - 加载进度条、图片预览
+- 📲 **PWA 支持** - 可安装为桌面或移动应用
 
 ## 🛠️ 技术栈
 
 ### 核心框架
-- **Vue 3.5** - 渐进式 JavaScript 框架
-- **TypeScript 5.9** - 类型安全的 JavaScript 超集
-- **Vite 7** - 下一代前端构建工具
-- **Pinia 3** - Vue 状态管理库
+- **React 19 + React Router 8** - 客户端单页应用
+- **Motion** - 首页入场、背景运镜、结果卡和弹窗进出动画，支持站内动效开关与系统减少动态效果设置
+- **Paraglide** - 简体中文、日语和英语，消息文件位于 `messages/`
+- **TypeScript 7** - 类型安全的 JavaScript 超集
+- **Vite 8** - 下一代前端构建工具
 
 ### UI 框架
-- **Tailwind CSS 4.1** - 实用优先的 CSS 框架
+- **Tailwind CSS 4** - 实用优先的 CSS 框架
+- **[Cloudflare Kumo](https://kumo-ui.com/)** - 组件基础
 - **Lucide Icons** - 现代化 SVG 图标库
 
 ### 功能库
-- **Artalk 2.9** - 评论系统
-- **Fancybox 6** - 图片和内容预览
-- **NProgress** - 页面加载进度条
+- **Artalk** - 评论系统
+- **Prism** - 自定义代码语法高亮
 
 ### API 集成
 - **Cloudflare Workers API** - 搜索聚合后端
@@ -77,6 +78,8 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
+开发环境的 `/api/translate` 使用同一份 Pages Function。要测试实际翻译，在本地 `.env.local` 配置测试用的 `CHOOSEC_API_KEY`。缺少测试密钥时，接口返回 503。
+
 ### 构建生产版本
 ```bash
 bun run build
@@ -90,7 +93,7 @@ bun run preview
 ### 检查与测试
 
 ```bash
-bun run check  # Vue 类型检查和 Biome
+bun run check  # TypeScript 类型检查和 Biome
 bun run test   # Vitest
 ```
 
@@ -100,26 +103,18 @@ bun run test   # Vitest
 frontend/
 ├── public/              # 静态资源
 │   ├── favicon-*.png   # 网站图标
-│   └── sw.js           # Service Worker
+│   ├── manifest.webmanifest # PWA 安装清单
+│   └── sw.js           # 旧 Service Worker 退役入口
 ├── src/
 │   ├── api/            # API 接口
 │   │   └── search.ts   # 搜索和 VNDB API
-│   ├── components/     # Vue 组件
-│   │   ├── SearchHeader.vue      # 搜索头部
-│   │   ├── SearchResults.vue     # 搜索结果
-│   │   ├── PlatformNav.vue       # 平台导航
-│   │   ├── FloatingButtons.vue   # 浮动按钮
-│   │   ├── CommentsModal.vue     # 评论弹窗
-│   │   └── VndbPanel.vue         # 游戏信息面板
-│   ├── stores/         # Pinia 状态管理
-│   │   └── search.ts   # 搜索状态
-│   ├── utils/          # 工具函数
-│   │   └── imageDB.ts  # IndexedDB 图片缓存
-│   ├── types/          # TypeScript 类型定义
-│   │   ├── pace-js.d.ts
-│   │   └── artalk.d.ts
-│   ├── App.vue         # 根组件
-│   └── main.ts         # 入口文件
+│   ├── react/          # React 页面、状态和 Cloudflare Kumo 组件
+│   │   ├── main.tsx    # 客户端入口
+│   │   ├── SearchPage.tsx
+│   │   └── searchSession.ts
+│   ├── styles/         # 主题和全局样式
+│   ├── utils/          # 存储、主题和格式化
+│   └── types/          # TypeScript 类型定义
 ├── index.html          # HTML 模板
 ├── vite.config.ts      # Vite 配置
 ├── package.json        # 项目配置
@@ -154,20 +149,26 @@ frontend/
 - 集成 VNDB 数据库
 - 显示游戏封面、截图、标题、别名
 - 游戏时长评估
-- AI 自动翻译简介
+- 角色、语录和 PV 在打开作品面板时加载。手动翻译的内容在当前页面内复用，作品查询和详情缓存有效期为 30 分钟。
 
 ### 4. 随机背景系统
-- 每秒从 API 获取新图片
-- 每 5 秒自动切换背景
-- IndexedDB 本地缓存（最多 9999 张）
-- Fisher-Yates 洗牌算法确保完整遍历
-- 预加载机制避免白屏闪烁
+- 每 30 秒预加载下一张图，加载成功后再切换
+- 按输入框作品名、暗色模式和手机竖屏请求合适的图片。加载失败时逐步去掉筛选参数
+- 自定义图源同样会收到作品名。下载受限时可以打开原图手动保存
 
 ### 5. 评论系统
 - 基于 Artalk 的现代化评论系统
 - 支持 Markdown 语法
 - 表情包支持
 - 嵌套回复
+
+### 友链图标
+
+将图标原文件放在 `public/friend-icons/original/`，文件名使用小写字母、数字和连字符，每个文件名主干对应一套图标。在 `src/data/friends.json` 的 `logo` 中填写站内路径，例如 `/friend-icons/original/vndb.ico`。不同友链可以共用同一张图。新增 SVG 时只保留不含脚本和外部引用的静态文件。
+
+更新图标时，在安装了 libvips 的环境执行 `node scripts/generate-friend-icons.mjs`，将原图、生成的图片和 `src/data/friend-avif.json` 清单一并提交。需要支持 WebP、AVIF 和 ICO 解码（本次使用带 ImageMagick 的 libvips 8.18.5）。日常构建无需安装图像工具或访问图源。
+
+SVG 直接使用本地原图，不生成位图副本。位图生成时逐张比较文件大小，移除大于 WebP 的 AVIF。清单内的图标依次尝试 AVIF、WebP 和原图，其余位图直接从 WebP 开始。两种压缩图的质量均为 70，最长边 160 像素，小图不放大。原图为 WebP 或 AVIF 时另生成兼容 PNG。全部失败后使用站内占位图。
 
 ## 🔧 配置
 
@@ -179,7 +180,7 @@ frontend/
 const apiUrl = 'https://cf.api.searchgal.top'
 ```
 
-支持自定义 API 地址，在搜索页面输入框中填写即可。
+在站点设置中查看节点的连接耗时、选择节点或填写自定义地址。仅当当前节点连续两次无法连接、默认节点可用时才自动回退。
 
 ### 本地开发 API
 如果使用本地 API 进行开发：
@@ -242,7 +243,7 @@ bun run build
 
 ### 代码规范
 - 使用 TypeScript 编写代码
-- 遵循 Vue 3 Composition API 风格
+- 使用 TypeScript 编写 React 函数组件
 - 使用 Tailwind CSS 进行样式编写
 - 保持代码简洁和可读性
 

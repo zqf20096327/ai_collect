@@ -913,7 +913,9 @@ Kevin V. Bigting, Shubhadeep Nag, Yaxin An.
 
 
 
-
+* **A linear-scaling charge-aware foundation potential for atomistic simulations** [2026]  
+Ko, T.W., Liu, R., Mishra, A.R. et al.  
+[Nat Comput Sci (2026)](https://doi.org/10.1038/s43588-026-01074-x) | [code](https://github.com/materialyzeai/matgl) | [Zenodo](https://doi.org/10.5281/zenodo.22787755)  
 
 * **AI agents write the fastest GPU molecular dynamics engine** [2026]  
 Gianni De Fabritiis, Stefan Doerr.  
@@ -1176,7 +1178,9 @@ Wang, Han, Linfeng Zhang, Jiequn Han, and E. Weinan.
 
 
 
-
+* **Decoupling Solute Alignment from Internal Sampling: Relative Solvation Free Energies with Empirical and Machine-Learned Potentials** [2026]  
+Anna Katharina Picha, Stefan Boresch.  
+  [ChemRxiv.(2026)](https://doi.org/10.26434/chemrxiv.15013453/v1) | [code](https://github.com/cbc-univie/anchor-4D/tree/restraints_helper)  
 
 * **SinAE: A Single-Architecture Flow-Matching Autoencoder for Cross-Domain Atomic Systems** [2026]  
 Yuxuan Ren, Fan Yang, Jianhua Yao, Yatao Bian.  
@@ -1515,13 +1519,4 @@ Nicolas Wong, Julia H. Yang.
 [arXiv:2603.10159 (2026)](https://doi.org/10.48550/arXiv.2603.10159) | [code](https://github.com/YangLab-GT/uMLIP_Finetuning)  
 
 * **Constructing Diabatic Potential Energy Matrices with Quantum Dynamic Accuracy: A Neural Network Based Δ-Machine Learning Approach** [2026]  
-Siting Hou, Zejie Zhang, and Changjian Xie.  
-[J. Chem. Theory Comput. (2026)](https://doi.org/10.1021/acs.jctc.5c01758)  
-
-* **Resolving the body-order paradox of machine learning interatomic potentials** [2026]  
-Sanggyu Chong, Tong Jiang, Michelangelo Domina, Filippo Bigi, Federico Grasselli, Joonho Lee, Michele Ceriotti.  
-[J. Chem. Phys.(2026)](https://doi.org/10.1063/5.0303302)  
-
-* **AceFF: A State-of-the-Art Machine Learning Potential for Small Molecules** [2026]  
-Stephen E. Farr, Stefan Doerr, Antonio Mirarchi, Francesc Sabanes Zariquiey, Gianni De Fabritiis.  
-[arXiv:2601.00581 (2026)](https://doi.org/10.48550/arXiv.2601.00581) | [code](https://hug
+Siting Hou, Zejie Zhang, and Changjia

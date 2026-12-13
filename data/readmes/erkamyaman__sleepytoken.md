@@ -15,6 +15,10 @@ Your AI usage resets at 3am with 40% still unused. sleepytoken spends it. It rea
   <a href="https://github.com/erkamyaman/sleepytoken"><img src="https://img.shields.io/github/stars/erkamyaman/sleepytoken?style=social" alt="GitHub stars"></a>
 </p>
 
+<p align="center">
+  <a href="https://trendshift.io/repositories/403871?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-403871" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/403871/daily?language=Rust" alt="erkamyaman%2Fsleepytoken | Trendshift" width="250" height="55"/></a>
+</p>
+
 <p align="center"><b><a href="#quick-start">Install</a></b> · <a href="https://github.com/erkamyaman/sleepytoken/releases">Releases</a> · <a href="#works-with">Agents</a> · <a href="#where-the-ideas-come-from">Idea sources</a> · <a href="#safety">Safety</a><br>
 Made in Türkiye 🇹🇷 by <a href="https://github.com/erkamyaman">erKam Yaman</a> · <a href="https://github.com/sponsors/erkamyaman">❤️ Sponsor me</a></p>
 
@@ -107,8 +111,10 @@ sleepytoken replay    # the whole night in 20 seconds
 ```
 
 Prebuilt binaries for macOS, Linux and Windows are on each
-[GitHub release](https://github.com/erkamyaman/sleepytoken/releases). On macOS it keeps the machine
-awake for the night (`caffeinate`); leave the laptop plugged in with the lid open.
+[GitHub release](https://github.com/erkamyaman/sleepytoken/releases). It keeps the machine
+awake for the night: `caffeinate` on macOS, `systemd-inhibit` on Linux (skipped when it is not installed) and
+`SetThreadExecutionState` on Windows. It lets go when the night ends or on Ctrl-C. Leave the laptop plugged in with the lid
+open.
 
 ### Works with
 
@@ -118,7 +124,7 @@ Every agent installed on your `PATH` takes part. Each one runs headless, in the 
 | --- | --- | --- |
 | Claude Code | `claude -p`, edits accepted, `git push`, `gh` and publishing blocked | its session logs: limit messages and reset time |
 | Codex | `codex exec --sandbox workspace-write` | its session files: 5-hour and weekly windows, used percent and reset time |
-| Gemini CLI | `gemini --approval-mode yolo` | its quota message |
+| Gemini CLI | `gemini --approval-mode yolo` | its quota message; with `daily_requests` set, an estimate from the replies in its session files over the last 24 hours (it stores no quota itself) |
 | Antigravity CLI (`agy`) | `agy -p --mode accept-edits --sandbox`, `proceed-in-sandbox`, `git push`, `gh` and publishing denied | `agy usage --json`: 5-hour and weekly windows, remaining percent and reset time |
 | Grok CLI | `grok --prompt` | its limit message |
 | Cursor | `cursor-agent -p --force` | its limit message |
@@ -136,9 +142,10 @@ its notes, and the agent comes back when its window resets, if that is before yo
 | Source | What it reads |
 | --- | --- |
 | Agent sessions | what you asked Claude Code, Codex, Gemini CLI, Antigravity CLI, Copilot, Cursor, OpenCode, Qwen and Goose in the last 21 days, and how each session ended |
-| Markdown notes | unchecked `- [ ]` boxes, `Idea:` / `TODO:` / `Next:` lines and lists under headings like *Ideas* or *Next steps*, in Obsidian, Logseq, `~/notes`, Claude's memory files, and `TODO.md` / `IDEAS.md` / `ROADMAP.md` in your repositories |
+| Markdown notes | unchecked `- [ ]` boxes, `Idea:` / `TODO:` / `Next:` lines and lists under headings like *Ideas* or *Next steps*, in Obsidian, Logseq, `~/notes`, Claude's memory files, and `TODO.md` / `IDEAS.md` / `ROADMAP.md` / `BACKLOG.md` / `NOTES.md` / `PLAN.md` in your repositories |
 | Org notes | every `.org` file in your org folders (up to 8 levels deep, files up to 4 MiB): open entries using each file's own `#+TODO:` keywords (so custom states like NEXT, WAIT or SOMEDAY work as is), open checkboxes and `Idea:` lines, and plain headings edited recently, as note snippets. REF, REFERENCE, NOTE and NOTES entries count as notes, not tasks. Skipped: done entries and their children, `COMMENT` and `:ARCHIVE:` subtrees, files tagged `#+FILETAGS: :ARCHIVE:`, `archive.org` and `*_archive.org` files and `archive/` folders found in org folders (a file you list by name in `sources.org` is always read) |
 | Bear and Apple Notes | the same lines, from notes changed in the last four months |
+| Apple Reminders | open reminders from every list (title and notes), skipping reminders that were due in the past week |
 | Your repositories | `TODO:` and `FIXME:` comments in repositories you committed to recently, and aider's chat history |
 | GitHub | open issues assigned to you or opened by you (`gh`) |
 | Notion, Linear, Jira | recent pages and your open issues, when `NOTION_TOKEN`, `LINEAR_API_KEY` or `JIRA_URL` + `JIRA_EMAIL` + `JIRA_API_TOKEN` are set |
@@ -175,24 +182,31 @@ next night (`sleepytoken pin "continue <folder>"`), or throw it away.
 
 | Command | Does |
 | --- | --- |
-| `sleepytoken run [prompt]` | the night: `--until 07:30` or `--for 6h`, `--agents claude,codex`, `--max-tasks 6`, `--dry-run` |
+| `sleepytoken run [prompt]` | the night: `--until 07:30` or `--for 6h` (or `1h30m`), `--agents claude,codex`, `--max-tasks 6`, `--run-minutes 60` (longest single agent run, instead of `run_minutes`), `--reserve 20` (keep 20% for the morning on agents that report usage), `--dry-run` |
 | `sleepytoken ideas` | the ranked ideas (`--json`, `--limit`) |
 | `sleepytoken status` | every known agent, whether it is installed, and its budget |
 | `sleepytoken pin <text>` | queue something for the next night |
 | `sleepytoken report` | the latest morning report |
 | `sleepytoken replay` | play a night back in a few seconds (`--seconds 20`), made for screen recordings |
+| `sleepytoken init` | create a starter `~/.sleepytoken/config.toml` tailored to installed agents (`--yes` for no questions, `--force` to overwrite) |
+| `sleepytoken config` | validate and print the active configuration |
 
 ## Config
 
-Optional, in `~/.sleepytoken/config.toml`:
+Optional, in `~/.sleepytoken/config.toml` (run `sleepytoken init` to create a starter file, and `sleepytoken config` to check and print the active configuration):
 
 ```toml
 wake = "07:30"        # default wake time
+out = "~/sleepytoken" # where the night folders go
+days = 21             # how far back sessions, TODO comments and notes are read
 max_tasks = 6         # most tasks in one night
 first_pick = 3        # tasks picked at the start; more are picked when those are done
 run_minutes = 90      # longest single agent run
+retry_minutes = 45    # how long an agent waits after a limit message with no reset time
 save_at_percent = 1   # save and refresh the report when an agent reports this much left
 picker = "claude"     # which agent picks the work
+notify_url = "https://ntfy.sh/my-sleepytoken"  # also POST the morning summary here (needs https:// or http://);
+                                               # SLEEPYTOKEN_NO_NOTIFY=1 turns off the desktop notification
 
 [sources]
 skip = ["apple-notes"]          # or only = ["markdown", "claude"]
@@ -202,7 +216,8 @@ org = ["~/org"]                 # org folders or files (default: the markdown fo
 repos = ["~/code"]              # where your repositories are
 
 [agents.gemini]
-enabled = false
+enabled = false                 # skip an agent
+daily_requests = 1000           # or give Gemini your account's daily request limit, so `status` can show what is left
 
 [agents.mine]                   # any other agent
 command = ["my-agent", "--yes", "{prompt}"]

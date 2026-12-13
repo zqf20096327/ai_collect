@@ -53,6 +53,9 @@ A comprehensive Model Context Protocol (MCP) server for Google integration, prov
 - Create folders
 - Rename files
 
+### Google Photos
+- Upload new photos/videos to the library
+
 ### Google Docs
 - Create new documents with optional initial content
 - Read document content
@@ -125,6 +128,7 @@ Before using this server, you need to set up Google Cloud credentials:
    - Google Forms API
    - Google Chat API
    - Google Meet REST API
+   - Photos Library API
 
 ### 2. Create OAuth 2.0 Credentials
 
@@ -255,12 +259,14 @@ pass `savePath` for anything larger, up to 25 MB.
 | Tool | Description |
 |------|-------------|
 | `calendar_list` | List all calendars |
+| `calendar_delete` | Permanently delete a non-primary calendar and everything on it |
 | `calendar_get` | Get calendar details |
 | `calendar_list_events` | List events from calendar |
 | `calendar_get_event` | Get event details |
 | `calendar_create_event` | Create new event |
 | `calendar_update_event` | Update existing event |
 | `calendar_delete_event` | Delete an event |
+| `calendar_move_event` | Move an event to a different calendar, keeping its ID |
 | `calendar_quick_add` | Add event via natural language |
 | `calendar_get_freebusy` | Check availability |
 | `calendar_today` | Get today's events |
@@ -307,6 +313,11 @@ pass `savePath` for anything larger, up to 25 MB.
 | `drive_move_file` | Move file to folder |
 | `drive_copy_file` | Copy a file |
 | `drive_rename_file` | Rename a file |
+
+### Google Photos
+| Tool | Description |
+|------|-------------|
+| `photos_upload_media_item` | Upload a new photo/video from base64 content or a local filePath |
 
 ### Google Docs
 | Tool | Description |

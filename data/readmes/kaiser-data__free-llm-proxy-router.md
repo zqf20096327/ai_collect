@@ -100,7 +100,11 @@ LiteLLM and [OmniRoute](https://github.com/diegosouzapw/OmniRoute) are great whe
 
 ## What's new
 
-Latest release: [**v0.1.16**](https://github.com/kaiser-data/free-llm-proxy-router/releases/tag/v0.1.16) (12 Dec 2026). Full notes on the [releases page](https://github.com/kaiser-data/free-llm-proxy-router/releases); credits in [Contributors](#contributors).
+Latest release: [**v0.1.17**](https://github.com/kaiser-data/free-llm-proxy-router/releases/tag/v0.1.17) (12 Dec 2026). Full notes on the [releases page](https://github.com/kaiser-data/free-llm-proxy-router/releases); credits in [Contributors](#contributors).
+
+- **Multi-turn chats no longer fail when they fall over to Groq.** Groq answers 400 when an earlier assistant message carries `reasoning_content`, `reasoning_details` or `annotations`, fields that reasoning models on other providers return and clients send back. The proxy now drops those three fields from requests to Groq only, and keeps `reasoning`, which Groq accepts (checked 12 Dec 2026) ([#92](https://github.com/kaiser-data/free-llm-proxy-router/pull/92), reported in [#54](https://github.com/kaiser-data/free-llm-proxy-router/issues/54) by [@BenediktChlopik](https://github.com/BenediktChlopik)).
+
+In [v0.1.16](https://github.com/kaiser-data/free-llm-proxy-router/releases/tag/v0.1.16) (12 Dec 2026):
 
 - **Router models named `auto` or `free` no longer borrow another provider's context window.** Their window depends on whichever model the router picks, so `free-llm-scan update` only fills it from the router's own models.dev entry and otherwise leaves it at 0. Before, iteracompute `Auto` and bazaarlink `auto` got a wrong 32,000 tokens from another provider's listing ([#88](https://github.com/kaiser-data/free-llm-proxy-router/pull/88)).
 - **Onomeo is removed.** Every Onomeo URL answers 404 "Application not found" (checked 11 Dec 2026). The entry was already disabled; if your own `config.yaml` still has an `onomeo` entry, delete it ([#89](https://github.com/kaiser-data/free-llm-proxy-router/pull/89)).
@@ -113,7 +117,7 @@ In [v0.1.14](https://github.com/kaiser-data/free-llm-proxy-router/releases/tag/v
 
 - **Config now lives in `~/.config/free-llm-proxy-router/`** (`$XDG_CONFIG_HOME/free-llm-proxy-router/` if set). The old `~/.free-llm-proxy-router/` is still read, with a one-line log hint to move it; new files are written to the new directory ([#82](https://github.com/kaiser-data/free-llm-proxy-router/pull/82), from [#50](https://github.com/kaiser-data/free-llm-proxy-router/pull/50) by [@BenediktChlopik](https://github.com/BenediktChlopik)).
 - **GitHub Models is removed.** GitHub [retired the service](https://docs.github.com/en/github-models) on 30 July 2026. If your own `config.yaml` still has a `github-models` entry, delete it or set `enabled: false`, so no fallback attempt is spent on it.
-- **`free-llm-scan update` fills missing context windows** from [models.dev](https://models.dev), so `context-fit` and `long_context` can size models whose provider lists no window: 546 of 822 in the bundled catalog (7 Dec 2026). It uses the provider's own entry if there is one, also where models.dev names the provider differently ([#84](https://github.com/kaiser-data/free-llm-proxy-router/pull/84)), otherwise the smallest window listed ([#78](https://github.com/kaiser-data/free-llm-proxy-router/pull/78), by [@zedtux](https://github.com/zedtux)).
+- **`free-llm-scan update` fills missing context windows** from [models.dev](https://models.dev), so `context-fit` and `long_context` can size models whose provider lists no window: 537 of 822 in the bundled catalog (12 Dec 2026). It uses the provider's own entry if there is one, also where models.dev names the provider differently ([#84](https://github.com/kaiser-data/free-llm-proxy-router/pull/84)), otherwise the smallest window listed ([#78](https://github.com/kaiser-data/free-llm-proxy-router/pull/78), by [@zedtux](https://github.com/zedtux)).
 - **`fallback.max_models_per_provider` sets how many models of one provider a request tries** before moving on (default 3, as before; `0` walks every ranked model of the provider) ([#77](https://github.com/kaiser-data/free-llm-proxy-router/pull/77), by [@zedtux](https://github.com/zedtux)).
 
 In [v0.1.13](https://github.com/kaiser-data/free-llm-proxy-router/releases/tag/v0.1.13) (4 Dec 2026):

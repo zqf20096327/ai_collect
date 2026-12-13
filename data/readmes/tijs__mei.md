@@ -12,7 +12,7 @@ inference runs on your Mac; Mei serves one model per process.
 
 [Website](https://mei.computer/) · [Releases](https://github.com/tijs/mei/releases/latest) · [API compatibility](docs/OPENAI-COMPATIBILITY.md)
 
-Current stable release: [Mei 0.31.1](https://github.com/tijs/mei/releases/tag/v0.31.1).
+Current stable release: [Mei 0.31.7](https://github.com/tijs/mei/releases/tag/v0.31.7).
 See the [changelog](CHANGELOG.md) for recent releases.
 
 ## What you need
@@ -139,6 +139,15 @@ n-gram table before accepting connections. A direct named launch uses a 32K
 context cap, high reasoning, and greedy decoding. Setup saves a window and reply
 allowance for the use you choose.
 
+On an M1 Max with at least 32 GiB of memory, the CLI can reuse the beginning
+of a Qwen4 JANGHT3.0 conversation across turns. This works with the named or
+saved model and default settings. It applies to temperature-zero chat prompts
+of 1,024–8,448 tokens, including tool calls. Structured output and raw
+completions bypass reuse. Mei checks for at least 8 GiB free on the temporary
+volume and limits the disk cache to 1 GiB. Total writes can exceed that limit.
+Mei removes its temporary files on normal shutdown, Ctrl-C or SIGTERM.
+Reuse can change generated text. Use `--cache-mode off` for the previous behavior.
+
 To switch a saved Qwen3.6 setup to Qwen4, stop Mei and run:
 
 ```sh
@@ -153,7 +162,8 @@ profiles can still be started with `mei --model qwen3.6-35b-a3b-text`.
 On a 16 GB Mac, start with Gemma. It peaked at 5.11 GiB of process memory
 with an 8,192-token window on a 32 GiB M1 Max. On a 32 GB or larger Mac,
 choose Inkling 2-bit if you want Inkling with more memory left for other apps.
-It peaked at 10.37 GiB with a 4,096-token window on the same Mac. See the
+On the same Mac, it peaked at 11.52 GiB during a long-chat test with a
+4,096-token window. See the
 [Gemma guide](docs/MODELS.md#gemma-4-e4b-4-bit) and
 [Inkling guide](docs/INKLING.md#visualinference-2-bit) for the tested workloads.
 

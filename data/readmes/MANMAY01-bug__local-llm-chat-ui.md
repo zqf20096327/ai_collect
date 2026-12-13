@@ -1,16 +1,16 @@
 <div align="center">
 
-# 🪟 windows-local-llm-chat-ui
+# 🪟 local-llm-chat-ui
 
-**A portable Windows `.exe` that turns any `.gguf` model into a browser chat — no install, no cloud, no API keys.**
+**A portable Windows app that turns any `.gguf` model into an autonomous local browser agent — completely offline, with zero installs and no API keys.**
 
+[![Version](https://img.shields.io/badge/version-v1.1.0-2ea44f?style=for-the-badge)](#)
 [![Platform](https://img.shields.io/badge/Windows%2010%2F11-x64-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://www.microsoft.com/windows)
-[![Portable](https://img.shields.io/badge/Portable-no%20installer-blueviolet?style=for-the-badge)](#-quick-start)
+[![Agent](https://img.shields.io/badge/Browser-Agent-blue?style=for-the-badge)](#-agent-capabilities)
 [![Offline](https://img.shields.io/badge/Offline-100%25-green?style=for-the-badge)](#-privacy)
-[![GGUF](https://img.shields.io/badge/Models-GGUF-orange?style=for-the-badge)](#-picking-a-model)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE.txt)
 
-[Quick Start](#-quick-start) · [The files](#-the-files) · [How it works](#-how-it-works) · [Models](#-picking-a-model) · [Troubleshooting](#-troubleshooting)
+[Quick Start](#-quick-start) · [v1.1.0 Update](#-whats-new-in-v110) · [Capabilities](#-agent-capabilities) · [Benchmarks](#-real-world-benchmark-rtx-3060-12gb)
 
 </div>
 
@@ -18,53 +18,76 @@
 
 ## What this is
 
-A **single portable Windows executable** for running GGUF language models locally. You launch it, pick a `.gguf` file you already downloaded, and it opens a familiar chat interface in your usual browser — complete with text input, settings, chat history, and code highlighting.
+A **single portable Windows executable** that launches an autonomous AI agent right in your web browser. 
 
-There is **no installer and no default model**. The program ships without any bundled weights; you always bring your own `.gguf`.
+**Version 1.1.0 is a major update:** we completely redesigned the interface and shifted the core concept from a simple chat window to a fully-fledged **AI Agent**. It can process multi-step instructions, maintain complex contexts, and execute tasks dynamically. 
+
+You launch the `.exe`, pick a `.gguf` model file, and a powerful browser-based workspace opens. There is **no installer and no default model**. You bring your own weights, and the agent brings the capabilities.
 
 > [!NOTE]
 > Windows 10 22H2+ / Windows 11, **x64 only**. ARM64 is not supported.
 
 ---
 
-## 🚀 Quick Start
+## 🚀 What's new in v1.1.0
 
-1. Drop these three files into any folder:
-   - `llm-win1.0.exe`
-   - `gup.xml`
-   - `libcurl.dll`
-2. Double-click `llm-win1.0.exe`
-3. In the window that opens, select your `.gguf` model file
-4. Your default browser opens automatically to the local chat page
-5. Start typing.
-
-There is no installation step. No command line, no config files to write by hand, no accounts. If all three files are in the same folder, double-clicking the `.exe` is the whole setup.
-
-> [!IMPORTANT]
-> All three files must stay **in the same folder**. The `.exe` will not start without `libcurl.dll` next to it, and it needs `gup.xml` to load your settings — this is the #1 issue people hit on Windows.
+- **🧠 Complete Agent Architecture:** The system is no longer just a chat. It now operates as an agent capable of executing complex, multi-turn tasks.
+- **🎨 Fully Redesigned UI:** A brand-new interface built from the ground up for agentic workflows, tool usage, and better readability.
+- **⚙️ Advanced Control Panel:** Easily manage agent behavior with new sliders, presets (*Creative*, *Precise*, *Code*), and improved parameter handling.
+- **📊 Live Agent Telemetry:** Watch the agent think and act with real-time token generation stats (tok/s) and latency tracking.
 
 ---
 
-## 📦 The files
+## 📦 The files (v1.1.0)
 
 | File | Required | What it does |
 |---|---:|---|
-| `llm-win1.0.exe` | ✅ | Main program — loads the model, starts a local HTTP server, serves the chat UI, and opens the browser |
-| `gup.xml` | ✅ | Configuration file — stores generation settings, server port, and UI preferences |
+| `llm-win1.1.exe` | ✅ | Main program — runs the agent server and opens the browser workspace |
+| `gup.xml` | ✅ | Configuration file — stores agent behaviors, generation settings, and UI preferences |
 | `libcurl.dll` | ✅ | HTTP transport. Must sit next to the `.exe`; the program will not start without it |
+
+---
+
+## 🚀 Quick Start
+
+1. Drop these three files into any folder:
+   - `llm-win1.1.exe`
+   - `gup.xml`
+   - `libcurl.dll`
+2. Double-click `llm-win1.1.exe`.
+3. Select your `.gguf` model file.
+4. Your browser opens automatically to the new Agent Workspace.
+5. Give the agent a task or start chatting.
+
+There is no installation step. No command line, no config files to write by hand, no accounts. 
+
+> [!IMPORTANT]
+> All three files must stay **in the same folder**. The `.exe` will not start without `libcurl.dll` next to it, and it needs `gup.xml` to load your settings.
+
+---
+
+## 🤖 Agent Capabilities
+
+The new interface is built for active AI agents, not just passive chatting:
+
+- **Autonomous Task Execution:** The agent can process multi-step instructions and run tools directly in the browser.
+- **Advanced Parameter Control:** Fine-tune the agent's behavior with live sliders (Temperature, Top-P, Top-K, Context, Seed).
+- **System Prompting & Personas:** Define the agent's role, rules, and boundaries before it starts working.
+- **Live Telemetry:** See exactly how the agent is performing with real-time tok/s and latency stats.
+- **Local-First Architecture:** Everything happens on your machine. The browser UI communicates securely with the local server via `127.0.0.1`.
 
 ---
 
 ## 🔧 How it works
 
-The program runs as **two cooperating pieces on your own machine**:
+The program runs as two cooperating pieces on your own machine:
 
 ```text
 ┌─────────────────────────┐         ┌──────────────────────────┐
-│  llm-win1.0.exe         │  HTTP   │  Your browser            │
-│  (local HTTP server     │◄───────►│  (renders the chat UI,   │
-│   on 127.0.0.1, runs    │ localhost│  sends prompts, receives │
-│   the model, serves UI) │         │  streamed replies)       │
+│  llm-win1.1.exe         │  HTTP   │  Your browser            │
+│  (local HTTP server     │◄───────►│  (renders the agent UI,  │
+│   on 127.0.0.1, runs    │localhost│  executes actions,       │
+│   the model, serves UI) │         │  sends prompts)          │
 └─────────────────────────┘         └──────────────────────────┘
               │
               ▼
@@ -72,22 +95,9 @@ The program runs as **two cooperating pieces on your own machine**:
        (loaded from disk)
 ```
 
-- The `.exe` loads the model into RAM/VRAM, exposes a small HTTP API on `127.0.0.1`, and serves the chat interface directly to your browser.
-- The browser opens the chat UI, which talks to that API using standard `fetch()` calls.
-- `gup.xml` is read on startup to apply your saved settings (port, context size, temperature, etc.).
+- The `.exe` loads the model into RAM/VRAM, exposes a local HTTP API on `127.0.0.1`, and serves the agent interface to your browser.
+- The browser runs the UI and sends/receives data via standard `fetch()` calls.
 - **Nothing leaves the machine.** The server binds to loopback only.
-
-This is why `libcurl.dll` ships alongside: the program handles its own HTTP transport rather than relying on whatever the system provides.
-
----
-
-## ✨ What you get in the chat
-
-- **Text input** with send button and keyboard shortcuts
-- **Settings panel** — context size, temperature, system prompt
-- **Chat history** — persisted locally between launches
-- **Code highlighting** — fenced code blocks render with syntax colours
-- **Streaming replies** — tokens appear as they're generated, no waiting for the full answer
 
 ---
 
@@ -97,22 +107,27 @@ You bring the model — the program doesn't download anything and ships with no 
 
 | Your GPU VRAM (or system RAM if CPU-only) | Comfortable model size (Q4_K_M) |
 |---|---|
-| 4 GB | 3B |
-| 6 GB | 3B–7B |
-| 8 GB | 7B–8B |
-| 12 GB | 7B–14B |
-| 16 GB | 13B–14B |
-| 24 GB | 13B–32B |
-| 48 GB+ | up to 70B |
+| 4 GB | 8B-9B |
+| 8 GB | 14B-16B |
+| 12 GB | 22B |
+| 16 GB | 35B |
+| 24 GB+ | up to 70B |
 
-`Q4_K_M` is the usual sweet spot between quality and size for GGUF models. Larger quantizations (`Q5_K_M`, `Q6_K`, `Q8_0`) improve quality slightly and cost proportionally more memory.
+`Q4_K_M` is the usual sweet spot between quality and size for GGUF models.
 
 > [!WARNING]
 > The numbers above are **weights only**. Context and runtime overhead add roughly **15–20%**. If your model "almost fits" — it probably doesn't. Pick the next tier down.
 
-### Where to find GGUF models
+### ⚡ Real-world benchmark: RTX 3060 12GB
 
-The program doesn't ship models or point to a specific host. Common sources are Hugging Face repositories tagged `gguf` — search by model family (Llama, Qwen, Mistral, Gemma, Phi) plus `gguf`. Download a single `.gguf` file, not a whole repo.
+Based on local testing on Windows 11 (llama.cpp backend), here is how the 12GB tier performs for agentic tasks:
+
+| Model | Quantization | Gen Speed (tok/s) | Notes |
+|---|---|---:|---|
+| **Qwen-4B-35B-A3B** | Q4_K_M | **40** | MoE architecture. Incredible speed for a 35B parameter model. |
+| **Qwen-FlashNext** | IQ3_XS | **25** | Ultra-compressed. Extremely small VRAM footprint. |
+
+> 💡 *Why is a 35B model faster than a typical 14B dense model? It uses a Mixture of Experts (MoE) architecture. While it has 35B total parameters, it only activates ~3B per token, drastically reducing compute and memory bandwidth requirements.*
 
 ---
 
@@ -121,20 +136,6 @@ The program doesn't ship models or point to a specific host. Common sources are 
 - The HTTP server binds to **`127.0.0.1`** — nothing is exposed to your local network.
 - No telemetry, no analytics, no "phone home".
 - No accounts, no API keys, no cloud inference.
-- Chat history lives on your disk, in whatever folder you launched from.
-
-The only network activity is whatever **your browser** does independently (and there shouldn't be any once the chat page loads).
-
----
-
-## 📋 Requirements
-
-- Windows 10 22H2 or Windows 11, x64
-- A modern browser (Edge, Chrome, Firefox — anything from 2022+)
-- A `.gguf` model file of your choice
-- Enough RAM/VRAM for the model you pick (see table above)
-
-No .NET runtime, no Visual C++ Redistributable, no Python, no extra installs.
 
 ---
 
@@ -145,57 +146,23 @@ No .NET runtime, no Visual C++ Redistributable, no Python, no extra installs.
 | `libcurl.dll was not found` | DLL missing or blocked | Keep all files together; unblock the zip before extracting (Properties → Unblock) |
 | `0xc000007b` on launch | 32-bit DLL next to 64-bit exe | Re-download the release; ensure the bundled `libcurl.dll` is the x64 one |
 | Browser shows "site can't be reached" | Local server didn't start or port busy | Check the console window for the exact URL; close other programs on that port and retry |
-| Browser doesn't open automatically | Default browser not registered | Manually open the URL printed in the console window |
-| Nothing to chat with on first run | No model selected (there is no default) | Pick a `.gguf` file when prompted |
+| Agent gets stuck / loops | Model context too small | Increase context size in settings or switch to a larger model |
 | Settings are not saving | `gup.xml` is missing or read-only | Ensure `gup.xml` is in the same folder and not marked as read-only |
-| Model loads but replies are very slow | Model too large for GPU → falling back to CPU | Pick a smaller model or a lower quantization |
-| SmartScreen warning on first run | Unsigned build | Verify SHA256 against the release page; click "More info" → "Run anyway" |
-
----
-
-## ❓ FAQ
-
-**Does it download models for me?**
-No. You download the `.gguf` yourself and point the program at it. There is no default model and no catalog.
-
-**Does it need an installer?**
-No. Three files in a folder, double-click the `.exe`. Uninstalling = deleting the folder.
-
-**Can I use it on macOS or Linux?**
-No. This is Windows-only by design.
-
-**Does it work without a GPU?**
-Yes, but slowly. CPU-only inference on a small model (3B Q4) is usable for casual chat; anything larger gets frustrating quickly.
-
-**Is my conversation sent anywhere?**
-No. Everything stays on your machine. See [Privacy](#-privacy).
-
-**Why three files instead of one?**
-`libcurl.dll` is a shared dependency — bundling it statically would balloon the `.exe` and complicate updates. `gup.xml` is kept separate so you can easily edit or back up your settings without rebuilding the program.
 
 ---
 
 ## 📝 Changelog
 
+### v1.1.0 — 2026-12-15
+- **Major Update:** Completely changed the concept from a simple chat to an **AI Agent**.
+- **New Interface:** Fully redesigned UI tailored for agentic workflows.
+- Added better live telemetry (tok/s, latency) for agent actions.
+- Improved settings panel with new presets and sliders.
+
 ### v1.0.0 — 2026-12-01
 - Initial release
 - Portable `.exe` + `gup.xml` + `libcurl.dll`
-- Loads any GGUF model, serves a local chat UI on `127.0.0.1`
-- Settings: context size, temperature, system prompt (stored in `gup.xml`)
-- Persisted chat history
-- No bundled models, no default model, no installer
-
----
-
-## 🤝 Contributing
-
-Bug reports are most useful when they include:
-- Windows version (`winver`)
-- The exact error text or a screenshot
-- The model file's name and quantization (e.g. `qwen2.5-7b-instruct-q4_k_m.gguf`)
-- Whether GPU acceleration is active
-
-Open an issue in the **Issues** tab of this repository.
+- Local browser-based Chat UI
 
 ---
 
@@ -204,16 +171,14 @@ Open an issue in the **Issues** tab of this repository.
 This project is released under the **MIT License** — see [LICENSE.txt](LICENSE.txt).
 
 Bundled third-party component:
-
 - `libcurl.dll` — [curl license](https://curl.se/docs/copyright.html), see [LICENSE-libcurl.txt](LICENSE-libcurl.txt)
 
 <div align="center">
 
-**If this saved you an evening of setup — ⭐ the repo.**
-
-<!-- ================= SEO KEYWORDS ================= -->
-<!-- The following block contains 100 popular AI, LLM, and Windows tags to improve repository discoverability. -->
-**Tags:** ai, artificial-intelligence, machine-learning, deep-learning, neural-network, neural-networks, generative-ai, genai, llm, large-language-models, small-language-models, slm, local-llm, offline-llm, private-ai, secure-ai, on-device-ai, edge-ai, edge-computing, chatgpt-alternative, openai-alternative, ollama-alternative, lm-studio-alternative, gpt4all-alternative, localai, ai-assistant, ai-chat, ai-chatbot, chatbot, conversational-ai, text-generation, natural-language-processing, nlp, prompt-engineering, fine-tuning, rag, retrieval-augmented-generation, embeddings, vector-database, quantization, gguf, ggml, llama-cpp, huggingface, mistral, llama, qwen, gemma, phi, stable-diffusion, transformers, attention-mechanism, inference, inference-engine, local-inference, cpu-inference, gpu-inference, cuda, vulkan, opencl, directml, apple-silicon, windows, windows-10, windows-11, windows-app, win32, win64, x64, portable, single-exe, no-install, standalone, offline, air-gapped, no-cloud, no-telemetry, privacy, privacy-first, data-security, self-hosted, local-first, desktop-app, desktop-ai, web-ui, browser-based, html, xml, javascript, python, cpp, c-plus-plus, dotnet, libcurl, http-server, localhost, rest-api, openai-compatible-api.
-<!-- ================================================= -->
+**If this agent saved you an evening of setup — ⭐ the repo.**
 
 </div>
+
+<!-- ================= SEO KEYWORDS ================= -->
+**Tags:** ai-agent, browser-agent, autonomous-agent, local-llm, offline-llm, private-ai, secure-ai, on-device-ai, edge-ai, ai, artificial-intelligence, machine-learning, deep-learning, neural-network, generative-ai, genai, llm, large-language-models, chatgpt-alternative, ollama-alternative, lm-studio-alternative, localai, ai-assistant, ai-chat, chatbot, conversational-ai, text-generation, nlp, prompt-engineering, rag, embeddings, vector-database, quantization, gguf, ggml, llama-cpp, huggingface, mistral, llama, qwen, gemma, phi, transformers, inference, local-inference, cpu-inference, gpu-inference, cuda, vulkan, windows, windows-10, windows-11, portable, single-exe, offline, air-gapped, no-cloud, no-telemetry, privacy, privacy-first, self-hosted, local-first, web-ui, browser-based, libcurl.
+<!-- ================================================= -->

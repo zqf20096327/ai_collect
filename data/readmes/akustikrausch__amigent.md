@@ -17,7 +17,7 @@ Amigent connects your PC or Mac to your real Amiga over the home network.
 ## Set up in three steps
 
 **1. On the Amiga:** copy [`amigentd`](https://github.com/akustikrausch/amigent/blob/main/src/amigent/amiga/bin/amigentd)
-over (`amigentd.000` on a 68000) and start it with `amigentd SETUP` in a Shell.
+over (`amigentd.000` on a 68000, `amigentd.os4` on AmigaOS 4) and start it with `amigentd SETUP` in a Shell.
 
 **2. On the PC or Mac:** paste this into your AI agent:
 
@@ -49,7 +49,8 @@ Once connected, you can:
   [How it stays fast](https://github.com/akustikrausch/amigent#made-for-slow-machines-and-slow-wires).
 
 Both at the same time: you see every click the agent makes and can take over at
-any moment.
+any moment. You always come first: while you use the Amiga's own mouse and keyboard,
+or the remote desktop, the agents wait, and one key on the Amiga stops them all.
 
 ![The remote desktop with a Shell on the Workbench screen and the keyboard panel](https://raw.githubusercontent.com/akustikrausch/amigent/main/docs/screenshots/viewer.png)
 
@@ -85,7 +86,7 @@ screen to you. Both can work at once.
 ### On the Amiga
 
 **1.** Copy [`amigentd`](https://github.com/akustikrausch/amigent/blob/main/src/amigent/amiga/bin/amigentd) to the Amiga (`amigentd.000` on a
-68000), or unpack the archive from the
+68000, `amigentd.os4` on AmigaOS 4), or unpack the archive from the
 [releases](https://github.com/akustikrausch/amigent/releases).
 
 **2.** Start it with `amigentd SETUP` in a Shell, or double-click its icon.
@@ -139,7 +140,8 @@ working as before; the new features need both.
 
 ## What you need
 
-- An Amiga with AmigaOS 2.04 or newer, any CPU from the 68000 on, a network connection
+- An Amiga with AmigaOS 2.04 or newer, any CPU from the 68000 on, or AmigaOS 4 on
+  PowerPC ([what its build leaves out](https://github.com/akustikrausch/amigent/blob/main/docs/GUIDE.md#amigaos-4)), a network connection
   (a plipbox on the parallel port is enough) and a TCP/IP stack such as Roadshow.
   An encrypted connection needs OS 3.0 and AmiSSL 5.1 or newer; updating at the
   Amiga itself needs ARexx (RexxMast).
@@ -196,7 +198,8 @@ On a 1920×1080 graphics-card screen over a plipbox (about 50 KB/s):
 ![Seconds per screen update over a plipbox, bar lengths to scale: whole screen as raw pixels 124 s each time; Amigent 1.9 s for the first picture (64 times faster), 170 ms for a typed line (730 times), 7 ms when nothing changed (18,000 times)](https://raw.githubusercontent.com/akustikrausch/amigent/main/docs/screenshots/speed.svg)
 
 The orange bars are what moving the whole screen as raw 24-bit pixels costs on
-that wire, every time; the blue ones are Amigent, measured on a real A1200.
+that wire, every time; the blue ones are Amigent, measured on a real A1200 with
+the picture in 256 colours.
 All numbers, how they were taken and how to repeat them are in
 [docs/PERFORMANCE.md](https://github.com/akustikrausch/amigent/blob/main/docs/PERFORMANCE.md).
 
@@ -205,12 +208,22 @@ All numbers, how they were taken and how to repeat them are in
 ### Everyday use
 
 - **New address after a restart?** Amigent finds the Amiga again by itself. It
-  takes only the one that proves to be yours.
+  takes only the one that proves to be yours; with amigentd 1.8.0 the search
+  does not send your key.
+- **A graphics card?** Its screens come in full colour. Over a slow line,
+  photos and gradients come roughly first and sharpen once the screen is still;
+  windows you drag move as an outline and land once.
 - **Several Amigas?** `amigent-viewer` opens **Your Amigas**, with a machine
   selector, connection status and controls to rename or manage each machine.
   One MCP server can control them all: name the targets in your request.
 - **Watching from the Amiga?** `amigent-monitor` in the Amigent folder opens a
   window there that lists, line by line, what the agent is doing.
+- **Several agents, one Amiga?** They take turns. Looking is always free; for an
+  install or a test run an agent takes a turn, the others wait in line and are
+  told who has the Amiga and why. You go first: the agents hold back while you
+  use the mouse or keyboard, and **Ctrl Alt H** on the Amiga, *Pause agents*
+  in the remote desktop, or switching Amigent off in Exchange keeps their hands
+  off until you let them go on. `amigent-status` shows whose turn it is.
 - **Trying out software?** The agent can record an installation and take it
   back completely, and fetch programs from Aminet straight from the PC.
 - **Big copies?** The agent shows the plan first, and copies can be limited
@@ -223,7 +236,9 @@ All numbers, how they were taken and how to repeat them are in
 - **A hang, a stutter, a guru?** The agent tells what a task waits for, who
   holds a lock, how much CPU each task takes, and what a guru code means.
 - **After a freeze or a restart**, amigentd's flight recorder shows the agent
-  what ran, what waited and what ran short in the minutes before. A disk that
+  what ran, what waited and what ran short in the minutes before; after a warm
+  restart it still has them, and the kprintf log goes on. The agent can also
+  keep the last pictures before a hang on the PC. A disk that
   stops answering no longer holds amigentd up; the agent names the handler.
 - **Slower than before?** `amiga_benchmark` measures CPU, memory, disk,
   graphics and network and keeps a history, so a change shows up in numbers.
@@ -237,7 +252,9 @@ All numbers, how they were taken and how to repeat them are in
 
 - **Developing for the Amiga?** The agent builds and runs your program and
   reads its kprintf and Enforcer output, and keeps a copy of a growing log on
-  the PC that survives a crash.
+  the PC that survives a crash. Programs that read the mouse buttons from the
+  hardware, such as ProTracker, get clicks and mouse moves through the mouse
+  port itself, and the agent can picture a display they set up on their own.
 - **Running a test or a benchmark?** *Pause the picture* in the remote desktop
   (or `PAUSE` by ARexx) gives the Amiga's CPU back to it for a while; mouse,
   keys and files keep working.
@@ -266,6 +283,12 @@ All numbers, how they were taken and how to repeat them are in
 <p align="center"><img src="https://raw.githubusercontent.com/akustikrausch/amigent/main/docs/screenshots/monitor.png" width="772" alt="amigent-monitor on the Amiga: the agent's tool calls, commands and screen reads line by line, next to link, traffic and memory figures"></p>
 
 More in the [guide](https://github.com/akustikrausch/amigent/blob/main/docs/GUIDE.md) and the [FAQ](https://github.com/akustikrausch/amigent/blob/main/docs/FAQ.md).
+
+## Donate
+
+Amigent is free. If you like it, you can support its author:
+
+<a href="https://paypal.me/akustikrausch"><img src="https://img.shields.io/badge/PayPal-paypal.me%2Fakustikrausch-00457C?logo=paypal&logoColor=white" alt="Donate with PayPal: paypal.me/akustikrausch"></a>
 
 ## License
 

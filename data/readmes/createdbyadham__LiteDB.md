@@ -3,17 +3,23 @@
 A desktop database client for SQLite, PostgreSQL and MySQL that lets AI agents
 in without letting them loose. When Claude Code, Cursor or any MCP agent wants to
 change your data, LiteDB shows you the statement, the exact row count and the
-rows it changes, and nothing runs until you click **Approve**. Every change,
-an agent's or your own, can be undone from the audit log.
+rows it changes, and nothing runs until you click **Approve**. An agent's
+change, or your own, can be undone from the audit log.
 
 It is also an everyday client: a real SQL editor with Text to SQL, inline
 editing, saved connections, SSH tunnels and production tags.
 
+To try it in about a minute, click **Try it on a sample shop database** on the
+first screen. A guide takes you from connecting Claude Code to Undo.
+
+<sub>Not the LiteDB embedded database for .NET, which is
+[litedb-org/LiteDB](https://github.com/litedb-org/LiteDB).</sub>
+
 <div align="center">
 
-[![Download for macOS](https://img.shields.io/badge/macOS-Download-111111?style=for-the-badge&logo=apple)](https://github.com/createdbyadham/LiteDB/releases/tag/v2.10.0)
-[![Download for Windows](https://img.shields.io/badge/Windows-Download-0078D4?style=for-the-badge&logo=windows)](https://github.com/createdbyadham/LiteDB/releases/tag/v2.10.0)
-[![Download for Linux](https://img.shields.io/badge/Linux-Download-E95420?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/createdbyadham/LiteDB/releases/tag/v2.10.0)
+[![Download for macOS](https://img.shields.io/badge/macOS-Download-111111?style=for-the-badge&logo=apple)](https://github.com/createdbyadham/LiteDB/releases/tag/v2.11.1)
+[![Download for Windows](https://img.shields.io/badge/Windows-Download-0078D4?style=for-the-badge&logo=windows)](https://github.com/createdbyadham/LiteDB/releases/tag/v2.11.1)
+[![Download for Linux](https://img.shields.io/badge/Linux-Download-E95420?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/createdbyadham/LiteDB/releases/tag/v2.11.1)
 
 </div>
 
@@ -28,23 +34,25 @@ If this would make you trust an agent with your database, a ⭐ helps others fin
 ## Install
 
 - **macOS:** `brew install --cask createdbyadham/tap/litedb`, or download the
-  [Apple silicon](https://github.com/createdbyadham/LiteDB/releases/download/v2.10.0/LiteDB_2.10.0_aarch64.dmg)
-  or [Intel](https://github.com/createdbyadham/LiteDB/releases/download/v2.10.0/LiteDB_2.10.0_x64.dmg)
+  [Apple silicon](https://github.com/createdbyadham/LiteDB/releases/download/v2.11.1/LiteDB_2.11.1_aarch64.dmg)
+  or [Intel](https://github.com/createdbyadham/LiteDB/releases/download/v2.11.1/LiteDB_2.11.1_x64.dmg)
   .dmg. Signed and notarized by Apple.
 - **Windows:** Scoop (below), `winget install AdhamEhab.LiteDB` once its winget
   listing is approved, or download the
-  [installer](https://github.com/createdbyadham/LiteDB/releases/download/v2.10.0/LiteDB_2.10.0_x64-setup.exe)
-  or [.msi](https://github.com/createdbyadham/LiteDB/releases/download/v2.10.0/LiteDB_2.10.0_x64_en-US.msi).
-  The installers are not code-signed yet, so SmartScreen may warn: choose
+  [installer](https://github.com/createdbyadham/LiteDB/releases/download/v2.11.1/LiteDB_2.11.1_x64-setup.exe).
+  The installer is not code-signed yet, so SmartScreen may warn: choose
   **More info**, then **Run anyway**.
-- **Linux:** [AppImage](https://github.com/createdbyadham/LiteDB/releases/download/v2.10.0/LiteDB_2.10.0_amd64.AppImage),
-  [.deb](https://github.com/createdbyadham/LiteDB/releases/download/v2.10.0/LiteDB_2.10.0_amd64.deb)
-  or [.rpm](https://github.com/createdbyadham/LiteDB/releases/download/v2.10.0/LiteDB-2.10.0-1.x86_64.rpm).
+- **Linux:** [AppImage](https://github.com/createdbyadham/LiteDB/releases/download/v2.11.1/LiteDB_2.11.1_amd64.AppImage),
+  [.deb](https://github.com/createdbyadham/LiteDB/releases/download/v2.11.1/LiteDB_2.11.1_amd64.deb)
+  or [.rpm](https://github.com/createdbyadham/LiteDB/releases/download/v2.11.1/LiteDB-2.11.1-1.x86_64.rpm).
 
 ```powershell
 scoop bucket add litedb https://github.com/createdbyadham/scoop-bucket
 scoop install litedb/litedb
 ```
+
+No account and no telemetry: [Privacy](PRIVACY.md) lists every request the app
+makes and everything it keeps.
 
 ## Connect Claude Code in 30 seconds
 
@@ -72,7 +80,7 @@ scoop install litedb/litedb
 More hosts, and what the agent can and cannot do: [Connect an agent](docs/connect-an-agent.md).
 
 Without the app, the same tools run as [`litedb-mcp`](mcp/README.md) on npm,
-listed in the [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.createdbyadham/litedb)
+listed in the [MCP Registry](https://registry.modelcontextprotocol.io/?q=io.github.createdbyadham/litedb)
 and on [Glama](https://glama.ai/mcp/servers/createdbyadham/LiteDB).
 
 [![LiteDB desktop MCP server](https://glama.ai/mcp/servers/createdbyadham/LiteDB/badges/score.svg)](https://glama.ai/mcp/servers/createdbyadham/LiteDB)
@@ -84,12 +92,13 @@ and on [Glama](https://glama.ai/mcp/servers/createdbyadham/LiteDB).
 - **Approve in the app.** An agent's write waits in the LiteDB window with the
   exact row count and the rows it changes, even when the agent's app runs tools
   without asking.
-- **Undo any change.** Agents, Text to SQL, the editor, grid edits, imports and
-  new tables: what a change touches is saved before it runs, and Undo puts it
-  back without overwriting anything changed since. [What Undo covers](docs/write-safety.md#undo).
-- **Audit log** of every statement that ran, who or what wrote it, and who
-  approved it.
-- **Production tag**: the connection opens read-only for you and for agents,
+- **Undo, whoever made the change.** Agents, Text to SQL, the editor, grid
+  edits, imports and new tables: what a change touches is saved before it runs,
+  and Undo puts it back without overwriting anything changed since.
+  [What Undo covers](docs/write-safety.md#undo).
+- **Audit log** of every statement a model writes and every change you make by
+  hand, with who or what wrote it and who approved it.
+- **Production tag**: the connection starts read-only for you and for agents,
   with a red title bar.
 - **Built-in MCP server**: `LiteDB --mcp`, no Node needed. Agents follow the
   connection on screen and work through the app's own connection.
@@ -108,7 +117,8 @@ and on [Glama](https://glama.ai/mcp/servers/createdbyadham/LiteDB).
   Anthropic, Gemini, any OpenAI-compatible endpoint, or Ollama on your machine.
 - **Table editor**: edit cells, insert and duplicate rows, filter, follow
   foreign keys, edit JSON, copy rows as CSV, JSON, INSERT or Markdown.
-- **CSV, Excel and JSON files** open like a database, and CSV imports into a table.
+- **CSV, Excel and JSON files** open like a database, read-only, and save as a
+  SQLite database to edit. CSV also imports into a table.
 - **Schema diagram** with auto-layout, exported as PNG or SVG.
 - **pgvector semantic search** with local embedding models.
 
@@ -144,19 +154,21 @@ please open an issue.
 | --- | :---: | :---: | :---: | :---: | :---: |
 | SQLite + PostgreSQL | ✓ | ✓ | ✓ | ✓ | ✓ |
 | MySQL / MariaDB | ✓ | ✓ | ✓ | ✓ | ✓ |
-| SQL Server, Oracle and the rest | ✗ | plugins | ✓ | ✓ | ✓ |
+| SQL Server, Oracle and the rest | ✗ | plugins | ✓ | SQL Server free, Oracle paid | ✓ |
 | SSH tunnel / jump host | ✓ | ✓ | ✓ | ✓ | ✓ |
-| ERD | ✓ | ✓ | paid | plugins | ✓ |
+| ERD | ✓ | ✓ | ✓ | paid | ✓ |
 | SQL notebooks | ✗ | ✓ | ✗ | ✗ | ✗ |
-| Text to SQL (local or cloud) | ✓ | ✓ | ✗ | ✗ | Pro AI |
-| Write safety (classify, approve, audit) | ✓ | ✓ | ✗ | ✗ | ✗ |
-| MCP server for agents | ✓ | ✓ | ✗ | ✗ | PRO 26.3 |
-| An agent's write waits for Approve | ✓ | ✓ | ✗ | ✗ | asks per tool |
+| Text to SQL (local or cloud) | ✓ | ✓ | ✓ | paid | ✓ |
+| Write safety (classify, approve, audit) | ✓ | ✓ | partial | read-only mode | partial |
+| MCP server for agents | ✓ | ✓ | macOS only | ✗ | PRO 26.3 |
+| An agent's write waits for Approve | ✓ | ✓ | macOS only | ✗ | unclear |
 | Approval shows the row count and the rows it changes | ✓ | plan only | ✗ | ✗ | ✗ |
+| Write held to the approved row count as it runs | ✓ | ✗ | ✗ | ✗ | ✗ |
 | Undo a change after it ran, from the audit log | ✓ | ✗ | ✗ | ✗ | ✗ |
 | pgvector semantic search in the app | ✓ | ✗ | ✗ | ✗ | ✗ |
 | JDBC / every obscure driver | ✗ | ✗ | ✗ | ✗ | ✓ |
 | Native polish / years of query UX | ✗ | ✗ | ✓ | ✗ | ✗ |
+| Free and open source | ✓ | ✓ | ✗ | Community edition | Community edition |
 
 The loss that matters in practice is **three dialects**. If you need SQL Server
 or Oracle, use those tools. Use this one when a model is allowed near the
@@ -166,11 +178,16 @@ pgvector is the point.
 **Tabularis** is the closest: an open-source Tauri client whose MCP server
 also classifies an agent's SQL, has a read-only mode, and holds writes for
 approval with the SQL and its query plan. It has more drivers through
-plugins, and SQL notebooks. What LiteDB adds is an approval that shows how
-many rows a write changes and which ones, and Undo after it ran.
+plugins, and SQL notebooks, and its editor can preview a sample of the rows a
+PostgreSQL write would hit. What LiteDB adds is an approval with the exact
+count and the rows a write changes, a write held to that count as it runs,
+and Undo after it ran.
+**TablePlus** on macOS has a built-in MCP server. Its tokens can be
+read-only, an Activity window logs each request, and by default an agent's
+write waits on a sheet that shows its SQL.
 **DBeaver PRO** (Lite, Enterprise and Ultimate) runs a local MCP server from
-26.3, turned on per connection, and each of its AI tools can be set to ask
-before it runs.
+26.3, turned on per connection. Its docs do not say whether an outside
+agent's write waits for a person.
 
 ## Docs
 
@@ -179,7 +196,12 @@ before it runs.
 - [Write safety](docs/write-safety.md): how statements are classified, the
   four modes, approval, the audit log and Undo
 - [Connect an agent](docs/connect-an-agent.md) and the [MCP server](docs/mcp.md)
+- [Least privilege for agents](docs/least-privilege.md): database accounts
+  that only read or write chosen tables, column and time limits, and SQLite
+  files
 - [Text to SQL](docs/text-to-sql.md) and its [benchmark](evals/README.md)
+- [Privacy](PRIVACY.md): every request the app makes, and what it keeps on your
+  machine
 - [Architecture](docs/architecture.md), [Contributing](CONTRIBUTING.md),
   [Roadmap](ROADMAP.md), [Changelog](CHANGELOG.md)
 
