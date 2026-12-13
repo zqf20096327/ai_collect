@@ -5075,13 +5075,16 @@
    "TypeScript": 69,
    "JavaScript": 31
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261213",
   "dim_ts": {
    "release": "20261210",
    "security": "20261210",
    "contrib": "20261210",
-   "lang": "20261210"
-  }
+   "lang": "20261210",
+   "commit": "20261213"
+  },
+  "commit_90d": 24,
+  "commit_7d": 7
  },
  "yaojingang/jobai": {
   "rel_ver": "v1.0.0",
@@ -5205,6 +5208,53 @@
    "security": "20261212",
    "contrib": "20261212",
    "lang": "20261212"
+  }
+ },
+ "Andgihat/strata-flint": {
+  "rel_ver": "v1.2.0",
+  "rel_pub": "2026-11-03",
+  "rel_days": 40,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 299,
+  "lang": {
+   "C++": 43,
+   "Python": 29,
+   "Cuda": 12,
+   "JavaScript": 8,
+   "TypeScript": 3
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
+  }
+ },
+ "lukaszraczylo/llm-abliteration-patches": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "Shell": 0
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
   }
  }
 }

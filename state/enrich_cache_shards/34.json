@@ -4847,13 +4847,16 @@
    "HTML": 3,
    "Shell": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261213",
   "dim_ts": {
    "release": "20261118",
    "security": "20261118",
    "contrib": "20261118",
-   "lang": "20261118"
-  }
+   "lang": "20261118",
+   "commit": "20261213"
+  },
+  "commit_90d": 182,
+  "commit_7d": 16
  },
  "ChrisVip001/Jeeves": {
   "commit_90d": 1,

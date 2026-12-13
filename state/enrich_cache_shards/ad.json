@@ -5712,5 +5712,32 @@
    "contrib": "20261212",
    "lang": "20261212"
   }
+ },
+ "magicx-ai/ai-autocomplete-js": {
+  "rel_ver": "@magicx-eng/ai-autocomplete-vanilla@0.83.0",
+  "rel_pub": "2026-12-03",
+  "rel_days": 10,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 6,
+  "lang": {
+   "TypeScript": 88,
+   "CSS": 10,
+   "JavaScript": 1,
+   "HTML": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
+  }
  }
 }

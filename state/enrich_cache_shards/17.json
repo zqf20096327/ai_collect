@@ -5286,5 +5286,29 @@
    "contrib": "20261212",
    "lang": "20261212"
   }
+ },
+ "Rezkymaulanaidh/rezky-agent-skill": {
+  "rel_ver": "v2.0.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 0,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 99,
+   "Shell": 1
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
+  }
  }
 }

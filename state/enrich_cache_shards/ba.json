@@ -140,11 +140,11 @@
   }
  },
  "pykeio/ort": {
-  "commit_90d": 188,
-  "commit_7d": 27,
+  "commit_90d": 194,
+  "commit_7d": 7,
   "rel_ver": "v2.0.0-rc.15",
   "rel_pub": "2026-10-19",
-  "rel_days": 47,
+  "rel_days": 55,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -159,10 +159,10 @@
    "TypeScript": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

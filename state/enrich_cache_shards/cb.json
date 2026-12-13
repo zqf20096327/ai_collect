@@ -4946,5 +4946,34 @@
    "contrib": "20261211",
    "lang": "20261211"
   }
+ },
+ "GetSteno/Steno": {
+  "rel_ver": "v1.0.2",
+  "rel_pub": "2026-12-12",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 1,
+  "sec_worst": "critical",
+  "sec_last": "2026-12-01",
+  "sec_ids": [
+   "GHSA-3pmv-65hc-v8jw(-,critical)"
+  ],
+  "contrib_n": 6,
+  "lang": {
+   "Rust": 62,
+   "TypeScript": 20,
+   "Svelte": 9,
+   "Swift": 7,
+   "CSS": 1
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
+  }
  }
 }

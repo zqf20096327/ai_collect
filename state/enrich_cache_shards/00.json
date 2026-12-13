@@ -5592,5 +5592,32 @@
    "contrib": "20261212",
    "lang": "20261212"
   }
+ },
+ "nicolasramos/odooclaw": {
+  "rel_ver": "v1.2.4",
+  "rel_pub": "2026-12-04",
+  "rel_days": 9,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Go": 57,
+   "Python": 39,
+   "HTML": 2,
+   "Shell": 1,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
+  }
  }
 }

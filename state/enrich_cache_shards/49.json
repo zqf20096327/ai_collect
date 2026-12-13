@@ -343,12 +343,12 @@
   }
  },
  "NeoLabHQ/context-engineering-kit": {
-  "commit_90d": 43,
-  "commit_7d": 0,
-  "rel_ver": "v3.10.0",
-  "rel_pub": "2026-08-26",
-  "rel_days": 52,
-  "rel_n90": 8,
+  "commit_90d": 10,
+  "commit_7d": 9,
+  "rel_ver": "v3.10.2",
+  "rel_pub": "2026-12-12",
+  "rel_days": 1,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -362,10 +362,10 @@
    "Shell": 9,
    "Python": 7
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6445,6 +6445,26 @@
    "security": "20261212",
    "contrib": "20261212",
    "lang": "20261212"
+  }
+ },
+ "sionic-ai/opengateway": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Python": 53,
+   "TypeScript": 47
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
   }
  }
 }

@@ -5425,5 +5425,32 @@
    "contrib": "20261212",
    "lang": "20261212"
   }
+ },
+ "olo-labs/olo": {
+  "rel_ver": "v2.0.0",
+  "rel_pub": "2026-12-05",
+  "rel_days": 8,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 12,
+  "lang": {
+   "Java": 42,
+   "Python": 22,
+   "Rust": 17,
+   "TypeScript": 8,
+   "PHP": 6
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
+  }
  }
 }

@@ -521,11 +521,11 @@
   }
  },
  "mikekeith52/scalecast": {
-  "commit_90d": 5,
-  "commit_7d": 4,
+  "commit_90d": 18,
+  "commit_7d": 14,
   "rel_ver": "0.1.4",
   "rel_pub": "2021-07-01",
-  "rel_days": 1935,
+  "rel_days": 1991,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -537,10 +537,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5481,6 +5481,33 @@
    "security": "20261210",
    "contrib": "20261210",
    "lang": "20261210"
+  }
+ },
+ "Minhaj401/localhostai": {
+  "rel_ver": "v0.3.6",
+  "rel_pub": "2026-12-11",
+  "rel_days": 2,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 51,
+   "Dart": 29,
+   "HTML": 11,
+   "Python": 6,
+   "Kotlin": 2
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
   }
  }
 }

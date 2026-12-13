@@ -427,8 +427,8 @@
   }
  },
  "spring-ai-alibaba/examples": {
-  "commit_90d": 18,
-  "commit_7d": 18,
+  "commit_90d": 20,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -443,10 +443,10 @@
    "Vue": 7,
    "Python": 4
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5895,6 +5895,26 @@
    "security": "20261210",
    "contrib": "20261210",
    "lang": "20261210"
+  }
+ },
+ "robot-agent-exploration/skills-lib": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Python": 83,
+   "Shell": 17
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
   }
  }
 }

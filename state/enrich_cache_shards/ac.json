@@ -30,12 +30,12 @@
   }
  },
  "CoplayDev/unity-mcp": {
-  "commit_7d": 4,
-  "commit_90d": 284,
+  "commit_7d": 8,
+  "commit_90d": 180,
   "rel_ver": "v10.3.0",
   "rel_pub": "2026-10-04",
-  "rel_days": 49,
-  "rel_n90": 2,
+  "rel_days": 70,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -50,10 +50,10 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5161,6 +5161,33 @@
    "security": "20261212",
    "contrib": "20261212",
    "lang": "20261212"
+  }
+ },
+ "bxljoy/permitnav": {
+  "rel_ver": "eval-corpus-2026-12-13",
+  "rel_pub": "2026-12-13",
+  "rel_days": 0,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 84,
+   "TypeScript": 12,
+   "CSS": 1,
+   "Shell": 1,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
   }
  }
 }

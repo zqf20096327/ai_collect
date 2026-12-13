@@ -5447,5 +5447,28 @@
    "contrib": "20261212",
    "lang": "20261212"
   }
+ },
+ "ibra-kdbra/Math-Problems": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "C++": 35,
+   "Python": 27,
+   "JavaScript": 16,
+   "Java": 7,
+   "C": 6
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
+  }
  }
 }

@@ -4129,16 +4129,16 @@
    "CSS": 20,
    "HTML": 6
   },
-  "enriched_at": "20261129",
+  "enriched_at": "20261213",
   "dim_ts": {
    "release": "20261129",
    "security": "20261030",
    "contrib": "20261030",
    "lang": "20261030",
-   "commit": "20261031"
+   "commit": "20261213"
   },
-  "commit_90d": 86,
-  "commit_7d": 86
+  "commit_90d": 183,
+  "commit_7d": 0
  },
  "erickluna015kmparaviaje374-crypto/CoreGold---Anti-Link-Virtual-Card-Engine-for-Bulk-Account-Scaling": {
   "rel_ver": null,

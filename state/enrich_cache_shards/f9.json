@@ -5320,5 +5320,32 @@
    "contrib": "20261211",
    "lang": "20261211"
   }
+ },
+ "JunyangLian/SourceLoom": {
+  "rel_ver": "v0.7.0",
+  "rel_pub": "2026-12-11",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 82,
+   "TypeScript": 15,
+   "CSS": 3,
+   "Rust": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
+  }
  }
 }

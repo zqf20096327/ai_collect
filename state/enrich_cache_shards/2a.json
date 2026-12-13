@@ -142,11 +142,11 @@
   }
  },
  "AgriciDaniel/claude-blog": {
-  "commit_7d": 5,
-  "commit_90d": 48,
+  "commit_7d": 1,
+  "commit_90d": 47,
   "rel_ver": "v2.4.0",
   "rel_pub": "2026-12-02",
-  "rel_days": 4,
+  "rel_days": 11,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -162,10 +162,10 @@
    "Shell": 1,
    "HTML": 0
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

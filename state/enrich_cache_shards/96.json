@@ -6082,5 +6082,53 @@
    "contrib": "20261212",
    "lang": "20261212"
   }
+ },
+ "experimaestro/experimaestro-python": {
+  "rel_ver": "v3.1.1",
+  "rel_pub": "2026-12-10",
+  "rel_days": 3,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "Python": 94,
+   "TypeScript": 5,
+   "CSS": 0,
+   "SCSS": 0,
+   "Jinja": 0
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
+  }
+ },
+ "naet001/vale": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "V": 99,
+   "Makefile": 0,
+   "C": 0
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
+  }
  }
 }

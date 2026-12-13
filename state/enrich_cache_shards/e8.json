@@ -410,7 +410,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.1",
   "rel_pub": "2026-11-25",
-  "rel_days": 10,
+  "rel_days": 18,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -423,10 +423,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

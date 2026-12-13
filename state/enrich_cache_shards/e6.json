@@ -4981,13 +4981,16 @@
    "CSS": 2,
    "PowerShell": 1
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261213",
   "dim_ts": {
    "release": "20261210",
    "security": "20261210",
    "contrib": "20261210",
-   "lang": "20261210"
-  }
+   "lang": "20261210",
+   "commit": "20261213"
+  },
+  "commit_90d": 332,
+  "commit_7d": 332
  },
  "BBuf/RWKV-World-HF-Tokenizer": {
   "rel_ver": null,

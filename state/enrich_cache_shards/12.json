@@ -4949,13 +4949,16 @@
   "sec_ids": [],
   "contrib_n": 2,
   "lang": {},
-  "enriched_at": "20261210",
+  "enriched_at": "20261213",
   "dim_ts": {
    "release": "20261210",
    "security": "20261210",
    "contrib": "20261210",
-   "lang": "20261210"
-  }
+   "lang": "20261210",
+   "commit": "20261213"
+  },
+  "commit_90d": 0,
+  "commit_7d": 0
  },
  "upgundecha/applied-ai": {
   "rel_ver": null,

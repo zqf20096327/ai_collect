@@ -5557,5 +5557,55 @@
    "contrib": "20261212",
    "lang": "20261212"
   }
+ },
+ "Ferhat-Yasinoglu/pusula": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-02",
+  "rel_days": 11,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "TypeScript": 95,
+   "JavaScript": 4,
+   "CSS": 0,
+   "Shell": 0,
+   "Python": 0
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
+  }
+ },
+ "azure5100/huahua-edge0-manager": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-04",
+  "rel_days": 9,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Kotlin": 100
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
+  }
  }
 }

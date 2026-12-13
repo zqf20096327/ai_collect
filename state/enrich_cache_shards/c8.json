@@ -5334,13 +5334,16 @@
    "Java": 1,
    "Shell": 0
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261213",
   "dim_ts": {
    "release": "20261206",
    "security": "20261206",
    "contrib": "20261206",
-   "lang": "20261206"
-  }
+   "lang": "20261206",
+   "commit": "20261213"
+  },
+  "commit_90d": 233,
+  "commit_7d": 34
  },
  "anymouschina/TapCanvas": {
   "commit_90d": 74,
@@ -5389,6 +5392,23 @@
    "security": "20261211",
    "contrib": "20261211",
    "lang": "20261211"
+  }
+ },
+ "sanjoykumarmalik/forward-deployed-engineer-guide": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
   }
  }
 }

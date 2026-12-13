@@ -5045,5 +5045,32 @@
    "contrib": "20261212",
    "lang": "20261212"
   }
+ },
+ "lntangu/AMDE-Autonomous-ML-Discovery-Engine": {
+  "rel_ver": "v7.0.0a1",
+  "rel_pub": "2026-12-12",
+  "rel_days": 1,
+  "rel_n90": 6,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 86,
+   "Rust": 7,
+   "HTML": 2,
+   "Jupyter Notebook": 1,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
+  }
  }
 }

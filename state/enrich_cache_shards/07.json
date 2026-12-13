@@ -1562,16 +1562,16 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261213",
   "dim_ts": {
    "release": "20261119",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261021"
+   "commit": "20261213"
   },
-  "commit_90d": 14,
-  "commit_7d": 4
+  "commit_90d": 20,
+  "commit_7d": 1
  },
  "danijar/ninjax": {
   "rel_ver": null,
@@ -5624,6 +5624,29 @@
    "security": "20261212",
    "contrib": "20261212",
    "lang": "20261212"
+  }
+ },
+ "racstan/opencode-freellmapi": {
+  "rel_ver": "v0.2.1",
+  "rel_pub": "2026-12-05",
+  "rel_days": 8,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 100
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
   }
  }
 }

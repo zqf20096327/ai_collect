@@ -611,11 +611,11 @@
   }
  },
  "tryAGI/LangChain": {
-  "commit_7d": 1,
-  "commit_90d": 38,
+  "commit_7d": 2,
+  "commit_90d": 24,
   "rel_ver": "v0.15.0",
   "rel_pub": "2024-06-27",
-  "rel_days": 870,
+  "rel_days": 899,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -627,10 +627,10 @@
   "lang": {
    "C#": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5334,6 +5334,55 @@
    "security": "20261212",
    "contrib": "20261212",
    "lang": "20261212"
+  }
+ },
+ "Anarcadia/obsidian-chuanban-suite": {
+  "rel_ver": "v2.0.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "CSS": 90,
+   "Python": 6,
+   "JavaScript": 4,
+   "Shell": 0
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
+  }
+ },
+ "Bytgon/bytgon": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 65,
+   "HTML": 29,
+   "CSS": 3,
+   "Shell": 1,
+   "Kotlin": 0
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
   }
  }
 }

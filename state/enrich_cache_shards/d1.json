@@ -122,11 +122,11 @@
   }
  },
  "vaexio/vaex": {
-  "commit_90d": 42,
-  "commit_7d": 0,
+  "commit_90d": 43,
+  "commit_7d": 1,
   "rel_ver": "vaexpaper_v1",
   "rel_pub": "2018-03-29",
-  "rel_days": 3152,
+  "rel_days": 3181,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -142,10 +142,10 @@
    "HTML": 3,
    "PHP": 1
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -6091,6 +6091,33 @@
    "security": "20261211",
    "contrib": "20261211",
    "lang": "20261211"
+  }
+ },
+ "johnlaff/incident-sense": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-10-22",
+  "rel_days": 52,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 45,
+   "Python": 32,
+   "CSS": 18,
+   "HTML": 4,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
   }
  }
 }

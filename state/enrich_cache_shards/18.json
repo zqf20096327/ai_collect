@@ -5634,5 +5634,35 @@
    "contrib": "20261212",
    "lang": "20261212"
   }
+ },
+ "yangheng95/opencorvus": {
+  "commit_90d": 3676,
+  "commit_7d": 496,
+  "rel_ver": "v0.2.0-beta",
+  "rel_pub": "2026-12-12",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 70,
+   "Python": 10,
+   "HTML": 8,
+   "PowerShell": 3,
+   "JavaScript": 3
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "commit": "20261213",
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
+  }
  }
 }

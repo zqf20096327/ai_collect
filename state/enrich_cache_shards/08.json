@@ -747,11 +747,11 @@
   }
  },
  "smixs/agent-second-brain": {
-  "commit_90d": 1,
+  "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": "v3.0.3",
   "rel_pub": "2026-06-20",
-  "rel_days": 120,
+  "rel_days": 176,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -764,10 +764,10 @@
    "Python": 94,
    "Shell": 6
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5422,6 +5422,53 @@
    "security": "20261212",
    "contrib": "20261212",
    "lang": "20261212"
+  }
+ },
+ "material-hub/promat": {
+  "rel_ver": "v1.0",
+  "rel_pub": "2026-12-06",
+  "rel_days": 7,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Jupyter Notebook": 100,
+   "Python": 0
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
+  }
+ },
+ "sreehariworks8471-star/ShadowTrace": {
+  "rel_ver": "V2.0.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
   }
  }
 }

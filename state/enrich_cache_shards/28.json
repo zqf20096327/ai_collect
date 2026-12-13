@@ -2548,13 +2548,16 @@
    "C++": 3,
    "Shell": 2
   },
-  "enriched_at": "20261022",
+  "enriched_at": "20261213",
   "dim_ts": {
    "release": "20261022",
    "security": "20261022",
    "contrib": "20261022",
-   "lang": "20261022"
-  }
+   "lang": "20261022",
+   "commit": "20261213"
+  },
+  "commit_90d": 0,
+  "commit_7d": 0
  },
  "mustafahasankhan/duckdb-mcp-server": {
   "rel_ver": null,

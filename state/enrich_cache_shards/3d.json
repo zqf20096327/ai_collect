@@ -363,7 +363,7 @@
   "commit_90d": 10,
   "rel_ver": "v1.3.6",
   "rel_pub": "2026-10-02",
-  "rel_days": 60,
+  "rel_days": 72,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -381,10 +381,10 @@
    "Makefile": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

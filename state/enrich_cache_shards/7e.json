@@ -5107,5 +5107,55 @@
    "contrib": "20261211",
    "lang": "20261211"
   }
+ },
+ "sesantanajr/hermes-atlas-intelligent-ui": {
+  "rel_ver": "v1.3.1",
+  "rel_pub": "2026-12-10",
+  "rel_days": 3,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 49,
+   "Python": 43,
+   "CSS": 7,
+   "JavaScript": 1,
+   "HTML": 0
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
+  }
+ },
+ "Evosif/obsidian-transport": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C": 93,
+   "Python": 4,
+   "Makefile": 2,
+   "Shell": 1,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
+  }
  }
 }

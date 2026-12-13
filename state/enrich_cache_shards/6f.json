@@ -30,12 +30,12 @@
   }
  },
  "blader/humanizer": {
-  "commit_7d": 8,
-  "commit_90d": 71,
-  "rel_ver": "v4.0.0",
-  "rel_pub": "2026-11-10",
-  "rel_days": 10,
-  "rel_n90": 3,
+  "commit_7d": 22,
+  "commit_90d": 77,
+  "rel_ver": "v5.0.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 0,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -46,10 +46,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

@@ -5828,5 +5828,85 @@
    "contrib": "20261212",
    "lang": "20261212"
   }
+ },
+ "seanyourhighness/L0xRE-Runtime": {
+  "rel_ver": "l0xre-v0.1.8",
+  "rel_pub": "2026-12-12",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Cuda": 49,
+   "C++": 34,
+   "Python": 8,
+   "C": 6,
+   "PowerShell": 3
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
+  }
+ },
+ "zamansheikh/smolflock": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Dart": 79,
+   "C++": 5,
+   "HTML": 3,
+   "CSS": 3,
+   "CMake": 3
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
+  }
+ },
+ "HLY-0601/mcpscope": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 89,
+   "HTML": 8,
+   "Shell": 2,
+   "Makefile": 1
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
+  }
  }
 }

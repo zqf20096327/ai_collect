@@ -5108,13 +5108,16 @@
    "Shell": 1,
    "CSS": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261213",
   "dim_ts": {
    "release": "20261201",
    "security": "20261201",
    "contrib": "20261201",
-   "lang": "20261201"
-  }
+   "lang": "20261201",
+   "commit": "20261213"
+  },
+  "commit_90d": 31,
+  "commit_7d": 18
  },
  "navbuildz/multi-account-gmail-mcp": {
   "rel_ver": "v1.0.0",
@@ -5400,6 +5403,27 @@
    "security": "20261212",
    "contrib": "20261212",
    "lang": "20261212"
+  }
+ },
+ "0xdeadf1sh/polyphemus-ai": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "Shell": 0,
+   "Rust": 0
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
   }
  }
 }

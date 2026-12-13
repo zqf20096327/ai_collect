@@ -5501,5 +5501,55 @@
    "contrib": "20261210",
    "lang": "20261210"
   }
+ },
+ "Chenxuan-Xie/antigravity-gemini-pet": {
+  "rel_ver": "v4.0.0",
+  "rel_pub": "2026-12-08",
+  "rel_days": 5,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 91,
+   "Shell": 4,
+   "PowerShell": 4,
+   "VBScript": 0,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
+  }
+ },
+ "gchatrian/olaf": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 56,
+   "PowerShell": 18,
+   "Shell": 11,
+   "Python": 10,
+   "HTML": 3
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
+  }
  }
 }

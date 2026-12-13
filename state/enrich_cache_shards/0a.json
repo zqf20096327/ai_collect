@@ -5426,5 +5426,32 @@
    "contrib": "20261212",
    "lang": "20261212"
   }
+ },
+ "eulercodes/Loom": {
+  "rel_ver": "v0.3.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 0,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "C++": 73,
+   "Python": 25,
+   "CMake": 1,
+   "Inno Setup": 0,
+   "C": 0
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
+  }
  }
 }

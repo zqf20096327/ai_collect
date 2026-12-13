@@ -128,12 +128,12 @@
   }
  },
  "AgriciDaniel/claude-ads": {
-  "commit_7d": 8,
-  "commit_90d": 47,
+  "commit_7d": 0,
+  "commit_90d": 33,
   "rel_ver": "v3.0.0",
   "rel_pub": "2026-12-01",
-  "rel_days": 1,
-  "rel_n90": 3,
+  "rel_days": 12,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -147,10 +147,10 @@
    "TypeScript": 4,
    "Shell": 4
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261213",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261213",
+   "release": "20261213",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -6907,6 +6907,27 @@
    "security": "20261212",
    "contrib": "20261212",
    "lang": "20261212"
+  }
+ },
+ "ekas-7/SageX": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 96,
+   "CSS": 3,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261213",
+  "dim_ts": {
+   "release": "20261213",
+   "security": "20261213",
+   "contrib": "20261213",
+   "lang": "20261213"
   }
  }
 }
