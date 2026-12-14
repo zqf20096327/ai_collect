@@ -5058,5 +5058,25 @@
    "contrib": "20261213",
    "lang": "20261213"
   }
+ },
+ "686f6c61/iaparagentecuriosa-notebooks": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Jupyter Notebook": 94,
+   "Python": 6
+  },
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
+  }
  }
 }

@@ -190,8 +190,8 @@
   }
  },
  "leofan90/Awesome-World-Models": {
-  "commit_90d": 48,
-  "commit_7d": 2,
+  "commit_90d": 34,
+  "commit_7d": 4,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -202,10 +202,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

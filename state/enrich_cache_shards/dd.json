@@ -1299,11 +1299,11 @@
   }
  },
  "begin0808/LiveCaption": {
-  "commit_90d": 4,
-  "commit_7d": 0,
+  "commit_90d": 8,
+  "commit_7d": 8,
   "rel_ver": "v2026.06.21",
   "rel_pub": "2026-06-21",
-  "rel_days": 119,
+  "rel_days": 176,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1318,10 +1318,10 @@
    "Python": 16,
    "CSS": 3
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5596,6 +5596,83 @@
    "security": "20261213",
    "contrib": "20261213",
    "lang": "20261213"
+  }
+ },
+ "SeraphimSerapis/tool-eval-bench": {
+  "commit_90d": 186,
+  "commit_7d": 7,
+  "rel_ver": "v3.3.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 0,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 23,
+  "lang": {
+   "Python": 98,
+   "JavaScript": 1,
+   "CSS": 0,
+   "HTML": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "commit": "20261214",
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
+  }
+ },
+ "SStan1/ConTra-Context-That-Travels": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 54,
+   "HTML": 46
+  },
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
+  }
+ },
+ "qxii2027/Qxai-Screen-Control": {
+  "rel_ver": "v1.2.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 2,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 66,
+   "CSS": 16,
+   "C#": 11,
+   "JavaScript": 4,
+   "HTML": 2
+  },
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
   }
  }
 }

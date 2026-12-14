@@ -4173,13 +4173,16 @@
   "lang": {
    "JavaScript": 100
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261214",
   "dim_ts": {
    "release": "20261122",
    "security": "20261122",
    "contrib": "20261122",
-   "lang": "20261122"
-  }
+   "lang": "20261122",
+   "commit": "20261214"
+  },
+  "commit_90d": 41,
+  "commit_7d": 6
  },
  "blowhorn-ai/tells": {
   "rel_ver": "v0.3.12",

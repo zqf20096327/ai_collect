@@ -994,11 +994,11 @@
   }
  },
  "thedaviddias/souls-directory": {
-  "commit_90d": 1,
-  "commit_7d": 0,
+  "commit_90d": 2,
+  "commit_7d": 2,
   "rel_ver": "souls-studio-v0.1.2",
   "rel_pub": "2026-03-17",
-  "rel_days": 215,
+  "rel_days": 272,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1014,10 +1014,10 @@
    "JavaScript": 1,
    "MDX": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

@@ -336,8 +336,8 @@
   }
  },
  "robertknight/ocrs": {
-  "commit_7d": 4,
-  "commit_90d": 39,
+  "commit_7d": 2,
+  "commit_90d": 34,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -352,10 +352,10 @@
    "Python": 2,
    "JavaScript": 2
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5813,6 +5813,28 @@
    "security": "20261213",
    "contrib": "20261213",
    "lang": "20261213"
+  }
+ },
+ "NJUAgent/ChinaTravel": {
+  "commit_90d": 2,
+  "commit_7d": 0,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 6,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "commit": "20261214",
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
   }
  }
 }

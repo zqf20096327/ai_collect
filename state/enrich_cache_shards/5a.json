@@ -384,11 +384,11 @@
   }
  },
  "UbiquitousLearning/mllm": {
-  "commit_90d": 4,
+  "commit_90d": 3,
   "commit_7d": 1,
   "rel_ver": "2.0.0",
   "rel_pub": "2026-02-16",
-  "rel_days": 292,
+  "rel_days": 301,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -404,10 +404,10 @@
    "CMake": 1,
    "C": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5624,6 +5624,27 @@
    "security": "20261213",
    "contrib": "20261213",
    "lang": "20261213"
+  }
+ },
+ "nethangabrielb/qwen4-ad107-forge": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 88,
+   "PowerShell": 11,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
   }
  }
 }

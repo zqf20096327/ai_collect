@@ -5343,5 +5343,83 @@
    "contrib": "20261212",
    "lang": "20261212"
   }
+ },
+ "nostrface/nostrface": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 94,
+   "JavaScript": 4,
+   "CSS": 1,
+   "HTML": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
+  }
+ },
+ "lufox-digital/german-technical-writing-skill": {
+  "rel_ver": "v1.6.3",
+  "rel_pub": "2026-12-06",
+  "rel_days": 8,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 6,
+  "lang": {},
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
+  }
+ },
+ "JurisForce/jurisforce-vade-mecum": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
+  }
+ },
+ "nisarnis-prog/Build-Your-Own-IT-Helpdesk-Using-Codex": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
+  }
  }
 }

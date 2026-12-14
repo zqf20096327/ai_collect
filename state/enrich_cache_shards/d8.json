@@ -54,11 +54,11 @@
   }
  },
  "wanshuiyin/Auto-claude-code-research-in-sleep": {
-  "commit_7d": 13,
-  "commit_90d": 207,
+  "commit_7d": 15,
+  "commit_90d": 209,
   "rel_ver": "v0.4.28",
   "rel_pub": "2026-09-28",
-  "rel_days": 67,
+  "rel_days": 77,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -73,10 +73,10 @@
    "HTML": 8,
    "PowerShell": 3
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5526,6 +5526,56 @@
    "security": "20261212",
    "contrib": "20261212",
    "lang": "20261212"
+  }
+ },
+ "esneyder/atta": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 0,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 86,
+   "HTML": 10,
+   "JavaScript": 3,
+   "CSS": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
+  }
+ },
+ "B4Dr-L/distributed-inventory-insights": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 55,
+   "JavaScript": 22,
+   "Java": 21,
+   "Dockerfile": 1,
+   "CSS": 1
+  },
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
   }
  }
 }

@@ -5146,16 +5146,16 @@
    "JavaScript": 1,
    "Python": 1
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261214",
   "dim_ts": {
    "release": "20261212",
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205",
-   "commit": "20261206"
+   "commit": "20261214"
   },
-  "commit_90d": 15,
-  "commit_7d": 15
+  "commit_90d": 110,
+  "commit_7d": 95
  },
  "lufox-digital/composer-agent-skill-plugin": {
   "rel_ver": "v2.1.1",

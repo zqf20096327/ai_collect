@@ -229,11 +229,11 @@
   }
  },
  "RubixML/ML": {
-  "commit_7d": 6,
-  "commit_90d": 233,
-  "rel_ver": "3.3.1",
-  "rel_pub": "2026-11-22",
-  "rel_days": 2,
+  "commit_7d": 1,
+  "commit_90d": 162,
+  "rel_ver": "3.3.2",
+  "rel_pub": "2026-12-14",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -245,10 +245,10 @@
   "lang": {
    "PHP": 100
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4189,7 +4189,7 @@
   }
  },
  "RustingStudio/RustingStrata": {
-  "rel_ver": "v1.4.5",
+  "rel_ver": "v1.8.4",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -4203,17 +4203,17 @@
    "Python": 3,
    "Shell": 0
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "release": "20261201",
-   "security": "20261101",
+   "release": "20261214",
+   "security": "20261214",
    "contrib": "20261101",
    "lang": "20261101",
-   "commit": "20261207"
+   "commit": "20261214"
   },
-  "commit_90d": 1705,
-  "commit_7d": 483,
-  "rel_pub": "2026-11-30",
+  "commit_90d": 2165,
+  "commit_7d": 430,
+  "rel_pub": "2026-12-13",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false
@@ -5253,6 +5253,50 @@
    "security": "20261212",
    "contrib": "20261212",
    "lang": "20261212"
+  }
+ },
+ "kun-lawyer/tianshu-legal-hub": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 48,
+   "Python": 41,
+   "TypeScript": 7,
+   "JavaScript": 2,
+   "Shell": 1
+  },
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
+  }
+ },
+ "JurisForce/acervo-juridico-brasileiro": {
+  "rel_ver": "decisoes-2026-12-13",
+  "rel_pub": "2026-12-13",
+  "rel_days": 1,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
   }
  }
 }

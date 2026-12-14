@@ -287,8 +287,8 @@
   }
  },
  "loganthorneloe/ai-for-software-engineers": {
-  "commit_7d": 0,
-  "commit_90d": 4,
+  "commit_7d": 1,
+  "commit_90d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -297,10 +297,10 @@
   "sec_ids": [],
   "contrib_n": 3,
   "lang": {},
-  "enriched_at": "20261116",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

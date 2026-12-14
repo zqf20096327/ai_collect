@@ -314,7 +314,7 @@
   }
  },
  "bytedance/SALMONN": {
-  "commit_90d": 2,
+  "commit_90d": 1,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -324,10 +324,10 @@
   "sec_ids": [],
   "contrib_n": 4,
   "lang": {},
-  "enriched_at": "20261116",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261024",
-   "release": "20261024",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -382,12 +382,12 @@
   }
  },
  "yeahhe365/Gemini-Nexus": {
-  "commit_90d": 25,
+  "commit_90d": 6,
   "commit_7d": 1,
   "rel_ver": "v5.7.0",
   "rel_pub": "2026-11-13",
-  "rel_days": 1,
-  "rel_n90": 5,
+  "rel_days": 31,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -401,10 +401,10 @@
    "HTML": 0,
    "TypeScript": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

@@ -127,11 +127,11 @@
   }
  },
  "ChunelFeng/CGraph": {
-  "commit_90d": 30,
+  "commit_90d": 26,
   "commit_7d": 1,
   "rel_ver": "v3.3.0",
   "rel_pub": "2026-10-24",
-  "rel_days": 31,
+  "rel_days": 51,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -147,10 +147,10 @@
    "CMake": 1,
    "Starlark": 1
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1199,8 +1199,8 @@
   }
  },
  "manzolo/openai-whisper-docker": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 7,
+  "commit_7d": 7,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1211,10 +1211,10 @@
   "lang": {
    "Dockerfile": 100
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

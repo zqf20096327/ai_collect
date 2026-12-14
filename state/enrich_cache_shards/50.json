@@ -5142,13 +5142,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261214",
   "dim_ts": {
    "release": "20261212",
    "security": "20261212",
    "contrib": "20261212",
-   "lang": "20261212"
-  }
+   "lang": "20261212",
+   "commit": "20261214"
+  },
+  "commit_90d": 5,
+  "commit_7d": 5
  },
  "davidsorianop021-cmd/coregold-usdt-vcc-openai-gpt5-o3-retirement-dec11-api-migration-finops-guide": {
   "rel_ver": null,
@@ -5185,6 +5188,26 @@
    "security": "20261212",
    "contrib": "20261212",
    "lang": "20261212"
+  }
+ },
+ "Trustworthy-and-Responsible-AI-Lab/Qu-ANTI-zation": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 97,
+   "Shell": 3
+  },
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
   }
  }
 }

@@ -5480,13 +5480,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261214",
   "dim_ts": {
    "release": "20261119",
    "security": "20261119",
    "contrib": "20261119",
-   "lang": "20261119"
-  }
+   "lang": "20261119",
+   "commit": "20261214"
+  },
+  "commit_90d": 333,
+  "commit_7d": 52
  },
  "Fisheriks/GTA-6-Switch-Version--PC-Emulator-2026": {
   "rel_ver": null,
@@ -6186,6 +6189,23 @@
    "security": "20261212",
    "contrib": "20261212",
    "lang": "20261212"
+  }
+ },
+ "Rainoverboiler/Ollama-GGUF-Model-Vault": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
   }
  }
 }

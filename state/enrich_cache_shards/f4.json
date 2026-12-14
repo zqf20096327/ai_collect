@@ -5077,13 +5077,16 @@
    "Python": 0,
    "HTML": 0
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261214",
   "dim_ts": {
    "release": "20261210",
    "security": "20261210",
    "contrib": "20261210",
-   "lang": "20261210"
-  }
+   "lang": "20261210",
+   "commit": "20261214"
+  },
+  "commit_90d": 433,
+  "commit_7d": 176
  },
  "faceair/oh-my-antigravity": {
   "rel_ver": null,

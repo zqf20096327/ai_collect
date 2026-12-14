@@ -1330,9 +1330,9 @@
  },
  "AienTech/dossier": {
   "commit_7d": 1,
-  "commit_90d": 42,
-  "rel_ver": "v1.15.3",
-  "rel_pub": "2026-12-06",
+  "commit_90d": 43,
+  "rel_ver": "v1.16.0",
+  "rel_pub": "2026-12-13",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -1349,10 +1349,10 @@
    "PLpgSQL": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261207",
-   "release": "20261207",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261119",
    "contrib": "20261020",
    "lang": "20261020"
@@ -5394,6 +5394,56 @@
    "security": "20261212",
    "contrib": "20261212",
    "lang": "20261212"
+  }
+ },
+ "landpai/cwick": {
+  "commit_90d": 19,
+  "commit_7d": 5,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C": 85,
+   "Objective-C": 6,
+   "JavaScript": 5,
+   "CSS": 2,
+   "HTML": 1
+  },
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "commit": "20261214",
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
+  }
+ },
+ "zhangshaozaici/GeminiOVO": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 0,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 77,
+   "JavaScript": 23
+  },
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
   }
  }
 }

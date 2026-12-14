@@ -81,11 +81,11 @@
   }
  },
  "Usagi-org/ai-goofish-monitor": {
-  "commit_7d": 7,
-  "commit_90d": 18,
+  "commit_7d": 1,
+  "commit_90d": 19,
   "rel_ver": "2.5",
   "rel_pub": "2026-10-09",
-  "rel_days": 58,
+  "rel_days": 66,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -101,10 +101,10 @@
    "Shell": 2,
    "JavaScript": 1
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -274,8 +274,8 @@
   }
  },
  "Acly/comfyui-inpaint-nodes": {
-  "commit_90d": 2,
-  "commit_7d": 0,
+  "commit_90d": 3,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -286,10 +286,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5578,13 +5578,16 @@
    "Shell": 51,
    "PowerShell": 49
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261214",
   "dim_ts": {
    "release": "20261211",
    "security": "20261211",
    "contrib": "20261211",
-   "lang": "20261211"
-  }
+   "lang": "20261211",
+   "commit": "20261214"
+  },
+  "commit_90d": 3,
+  "commit_7d": 3
  },
  "Yhoanes/openclaw-android": {
   "rel_ver": "v2026.12.1-r1",

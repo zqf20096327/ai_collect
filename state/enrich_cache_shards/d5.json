@@ -5143,5 +5143,82 @@
    "contrib": "20261213",
    "lang": "20261213"
   }
+ },
+ "CerebralCoding/refract": {
+  "rel_ver": "v0.3.0-experimental",
+  "rel_pub": "2026-12-14",
+  "rel_days": 0,
+  "rel_n90": 3,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Zig": 83,
+   "Metal": 16,
+   "Objective-C": 1,
+   "C": 0
+  },
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
+  }
+ },
+ "soulsimulation/soulsimulation": {
+  "rel_ver": "v0.192",
+  "rel_pub": "2026-12-14",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "JavaScript": 34,
+   "TypeScript": 33,
+   "Rust": 32,
+   "Shell": 1,
+   "CSS": 0
+  },
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
+  }
+ },
+ "Swih/pob-verdict": {
+  "rel_ver": "v0.37.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 1,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Lua": 62,
+   "JavaScript": 38
+  },
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
+  }
  }
 }

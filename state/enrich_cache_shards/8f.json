@@ -248,11 +248,11 @@
   }
  },
  "BehaviorTree/BehaviorTree.CPP": {
-  "commit_7d": 29,
-  "commit_90d": 84,
+  "commit_7d": 16,
+  "commit_90d": 96,
   "rel_ver": "4.11.0",
   "rel_pub": "2026-11-08",
-  "rel_days": 6,
+  "rel_days": 36,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -267,10 +267,10 @@
    "Python": 0,
    "Shell": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1117,10 +1117,10 @@
    "TypeScript": 98,
    "HTML": 2
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -2085,7 +2085,7 @@
  "adityaarsharma/youtube-marketing-skills": {
   "rel_ver": "v2.2.0",
   "rel_pub": "2026-05-13",
-  "rel_days": 160,
+  "rel_days": 215,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2098,9 +2098,9 @@
    "JavaScript": 96,
    "Shell": 4
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "release": "20261020",
+   "release": "20261214",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
@@ -5932,6 +5932,76 @@
    "security": "20261212",
    "contrib": "20261212",
    "lang": "20261212"
+  }
+ },
+ "zstech-labs/ai-native-software-maker": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
+  }
+ },
+ "DefensiveSniper/Waisland": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 57,
+   "Swift": 24,
+   "JavaScript": 8,
+   "HTML": 5,
+   "Python": 4
+  },
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
+  }
+ },
+ "Shimizu233/DSH-LivingMemory-Next": {
+  "rel_ver": "v0.5.3",
+  "rel_pub": "2026-12-09",
+  "rel_days": 5,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 66,
+   "JavaScript": 26,
+   "CSS": 7,
+   "HTML": 2
+  },
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
   }
  }
 }

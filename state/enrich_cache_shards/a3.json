@@ -1155,12 +1155,12 @@
   }
  },
  "apisec-inc/AI-Surface": {
-  "commit_90d": 7,
-  "commit_7d": 0,
-  "rel_ver": "v1.1.1",
-  "rel_pub": "2026-10-08",
-  "rel_days": 10,
-  "rel_n90": 3,
+  "commit_90d": 24,
+  "commit_7d": 19,
+  "rel_ver": "v1.2.1",
+  "rel_pub": "2026-12-14",
+  "rel_days": 0,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1175,10 +1175,10 @@
    "HTML": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5550,6 +5550,29 @@
    "security": "20261213",
    "contrib": "20261213",
    "lang": "20261213"
+  }
+ },
+ "Himanshu-Sangshetti/managed-deep-agents-templates": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
   }
  }
 }

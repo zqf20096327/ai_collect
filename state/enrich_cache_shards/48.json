@@ -1088,8 +1088,8 @@
   }
  },
  "wjq-learning/EEGMamba": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 1,
+  "commit_90d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1100,10 +1100,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261019",
-   "release": "20261019",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019"

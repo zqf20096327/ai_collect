@@ -5280,5 +5280,32 @@
    "contrib": "20261212",
    "lang": "20261212"
   }
+ },
+ "kiemtn-98/cc-ai-stack": {
+  "rel_ver": "cli--v0.14.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 0,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 56,
+   "Shell": 20,
+   "JavaScript": 8,
+   "Go": 5,
+   "HCL": 4
+  },
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
+  }
  }
 }

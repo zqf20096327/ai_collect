@@ -383,12 +383,12 @@
   }
  },
  "nitrictech/nitric": {
-  "commit_7d": 0,
-  "commit_90d": 16,
-  "rel_ver": "v1.28.4",
-  "rel_pub": "2026-10-17",
-  "rel_days": 14,
-  "rel_n90": 8,
+  "commit_7d": 13,
+  "commit_90d": 29,
+  "rel_ver": "v1.28.12",
+  "rel_pub": "2026-12-14",
+  "rel_days": 0,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -403,10 +403,10 @@
    "Dockerfile": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261031",
-   "release": "20261031",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

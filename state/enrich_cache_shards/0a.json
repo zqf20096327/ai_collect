@@ -156,11 +156,11 @@
   }
  },
  "ChatLab/ChatLab": {
-  "commit_7d": 3,
+  "commit_7d": 5,
   "commit_90d": 73,
   "rel_ver": "v0.37.9",
   "rel_pub": "2026-11-30",
-  "rel_days": 6,
+  "rel_days": 14,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -176,10 +176,10 @@
    "Rust": 1,
    "CSS": 0
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -991,7 +991,7 @@
   "commit_90d": 474,
   "rel_ver": "v3.16.0",
   "rel_pub": "2026-11-19",
-  "rel_days": 18,
+  "rel_days": 25,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1005,10 +1005,10 @@
    "HTML": 13,
    "JavaScript": 10
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261207",
-   "release": "20261207",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261117",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5452,6 +5452,52 @@
    "security": "20261213",
    "contrib": "20261213",
    "lang": "20261213"
+  }
+ },
+ "JocelynVelarde/rag-template": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
+  }
+ },
+ "samkerrcode/opengent": {
+  "rel_ver": "v0.4.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 4,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Rust": 73,
+   "Svelte": 11,
+   "TypeScript": 10,
+   "JavaScript": 3,
+   "HTML": 1
+  },
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
   }
  }
 }

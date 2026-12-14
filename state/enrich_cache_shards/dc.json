@@ -472,11 +472,11 @@
  },
  "keras-team/keras-hub": {
   "commit_7d": 14,
-  "commit_90d": 123,
-  "rel_ver": "v0.33.0",
-  "rel_pub": "2026-11-03",
-  "rel_days": 13,
-  "rel_n90": 5,
+  "commit_90d": 136,
+  "rel_ver": "v0.34.1",
+  "rel_pub": "2026-12-11",
+  "rel_days": 3,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -489,11 +489,11 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
-   "security": "20261017",
+   "commit": "20261214",
+   "release": "20261214",
+   "security": "20261214",
    "contrib": "20261017",
    "lang": "20261017"
   }

@@ -5063,5 +5063,55 @@
    "contrib": "20261211",
    "lang": "20261211"
   }
+ },
+ "tianma-if/leeef-reader": {
+  "rel_ver": "v2.38.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 66,
+   "Rust": 24,
+   "Astro": 4,
+   "Kotlin": 3,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
+  }
+ },
+ "craftlab-ai/ferrum-browser": {
+  "rel_ver": "v0.5.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 100
+  },
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
+  }
  }
 }

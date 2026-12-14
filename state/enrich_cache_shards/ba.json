@@ -5328,5 +5328,32 @@
    "contrib": "20261212",
    "lang": "20261212"
   }
+ },
+ "Kronnartist/ComfyUI-EDGE-Monitor": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "JavaScript": 46,
+   "HTML": 33,
+   "CSS": 19,
+   "Batchfile": 1,
+   "VBScript": 1
+  },
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
+  }
  }
 }

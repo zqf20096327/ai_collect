@@ -303,10 +303,10 @@
    "Cuda": 2,
    "C++": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5493,6 +5493,38 @@
    "security": "20261212",
    "contrib": "20261212",
    "lang": "20261212"
+  }
+ },
+ "0xWhiteMage/tameru-compaction-system": {
+  "rel_ver": "v1.10.0",
+  "rel_pub": "2026-11-23",
+  "rel_days": 21,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 6,
+  "sec_worst": "high",
+  "sec_last": "2026-11-29",
+  "sec_ids": [
+   "GHSA-6994-xw9f-2rmq(-,high)",
+   "GHSA-hmpw-8v7v-wfvw(-,low)",
+   "GHSA-mf34-mg8m-qjvh(-,medium)",
+   "GHSA-rx84-8x47-hww4(-,low)",
+   "GHSA-g6pw-m8h2-q6mh(-,medium)",
+   "GHSA-q4j2-j5qj-3xgv(-,medium)"
+  ],
+  "contrib_n": 5,
+  "lang": {
+   "Python": 100,
+   "Shell": 0,
+   "DIGITAL Command Language": 0
+  },
+  "enriched_at": "20261214",
+  "dim_ts": {
+   "release": "20261214",
+   "security": "20261214",
+   "contrib": "20261214",
+   "lang": "20261214"
   }
  }
 }

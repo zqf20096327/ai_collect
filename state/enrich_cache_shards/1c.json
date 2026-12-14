@@ -5681,12 +5681,15 @@
    "Go": 36,
    "Shell": 1
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261214",
   "dim_ts": {
    "release": "20261213",
    "security": "20261213",
    "contrib": "20261213",
-   "lang": "20261213"
-  }
+   "lang": "20261213",
+   "commit": "20261214"
+  },
+  "commit_90d": 65,
+  "commit_7d": 65
  }
 }
