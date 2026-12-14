@@ -1364,16 +1364,16 @@
    "CSS": 1,
    "Makefile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261214",
   "dim_ts": {
    "release": "20261118",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261114"
+   "commit": "20261214"
   },
-  "commit_90d": 1039,
-  "commit_7d": 80
+  "commit_90d": 1657,
+  "commit_7d": 147
  },
  "RagView/RagView": {
   "rel_ver": null,

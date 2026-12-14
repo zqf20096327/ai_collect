@@ -387,11 +387,11 @@
   }
  },
  "CopilotKit/aimock": {
-  "commit_90d": 993,
-  "commit_7d": 62,
-  "rel_ver": "v1.49.3",
-  "rel_pub": "2026-12-06",
-  "rel_days": 1,
+  "commit_90d": 1182,
+  "commit_7d": 296,
+  "rel_ver": "v1.59.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -407,10 +407,10 @@
    "Go Template": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261207",
-   "release": "20261207",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

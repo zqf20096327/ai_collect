@@ -82,11 +82,11 @@
   }
  },
  "mylxsw/aidea": {
-  "commit_7d": 3,
-  "commit_90d": 3,
+  "commit_7d": 4,
+  "commit_90d": 7,
   "rel_ver": "2.0.0",
   "rel_pub": "2025-02-20",
-  "rel_days": 655,
+  "rel_days": 662,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -102,10 +102,10 @@
    "CMake": 1,
    "Inno Setup": 1
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261207",
-   "release": "20261207",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4596,8 +4596,8 @@
   }
  },
  "luA822/manus--ai": {
-  "commit_90d": 3,
-  "commit_7d": 3,
+  "commit_90d": 49,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4606,10 +4606,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261114",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261114",
    "contrib": "20261114",
    "lang": "20261114"
@@ -4990,11 +4990,11 @@
   }
  },
  "TheSpaghettiDetective/obico-server": {
-  "commit_90d": 127,
-  "commit_7d": 16,
+  "commit_90d": 122,
+  "commit_7d": 0,
   "rel_ver": "2026.12.5",
   "rel_pub": "2026-12-05",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -5010,10 +5010,10 @@
    "HTML": 10,
    "SCSS": 2
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261207",
-   "release": "20261207",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261123",
    "contrib": "20261123",
    "lang": "20261123"

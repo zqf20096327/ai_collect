@@ -1575,16 +1575,16 @@
    "CSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261214",
   "dim_ts": {
    "release": "20261121",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261114"
+   "commit": "20261214"
   },
-  "commit_90d": 27,
-  "commit_7d": 0
+  "commit_90d": 122,
+  "commit_7d": 2
  },
  "arsbr/Veritensor": {
   "rel_ver": "v1.9.4",

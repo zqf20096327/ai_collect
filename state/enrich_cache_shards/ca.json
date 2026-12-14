@@ -5168,8 +5168,8 @@
   }
  },
  "jopetkin-code/ai--manus": {
-  "commit_90d": 3,
-  "commit_7d": 3,
+  "commit_90d": 5,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -5178,18 +5178,18 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261114",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261114",
    "contrib": "20261114",
    "lang": "20261114"
   }
  },
  "OlekTheModda/manus--ai": {
-  "commit_90d": 3,
-  "commit_7d": 3,
+  "commit_90d": 47,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -5198,10 +5198,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261114",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261114",
    "contrib": "20261114",
    "lang": "20261114"
@@ -5245,10 +5245,10 @@
   }
  },
  "liyupi/awesome-vibe-coding-websites": {
-  "rel_ver": "launch",
-  "rel_pub": "2026-11-14",
-  "rel_days": 0,
-  "rel_n90": 1,
+  "rel_ver": "model-minimax-m4",
+  "rel_pub": "2026-12-05",
+  "rel_days": 9,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5257,9 +5257,9 @@
   "sec_ids": [],
   "contrib_n": 2,
   "lang": {},
-  "enriched_at": "20261123",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "release": "20261114",
+   "release": "20261214",
    "security": "20261114",
    "contrib": "20261114",
    "lang": "20261114",

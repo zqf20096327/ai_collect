@@ -5162,24 +5162,28 @@
   }
  },
  "Orchis-ai-LLC/Konnect-EDA": {
-  "commit_90d": 5,
-  "commit_7d": 3,
-  "rel_ver": null,
-  "rel_none": true,
+  "commit_90d": 11,
+  "commit_7d": 1,
+  "rel_ver": "v0.25.0",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 2,
   "lang": {},
-  "enriched_at": "20261114",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261114",
    "contrib": "20261114",
    "lang": "20261114"
-  }
+  },
+  "rel_pub": "2026-12-07",
+  "rel_days": 7,
+  "rel_n90": 3,
+  "rel_pre": true
  },
  "CoxswainCalm/ai--manus": {
   "rel_ver": null,

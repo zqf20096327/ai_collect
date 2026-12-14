@@ -5470,16 +5470,16 @@
    "JavaScript": 2,
    "HTML": 0
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261214",
   "dim_ts": {
    "release": "20261213",
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206",
-   "commit": "20261207"
+   "commit": "20261214"
   },
-  "commit_90d": 18,
-  "commit_7d": 18
+  "commit_90d": 23,
+  "commit_7d": 5
  },
  "etemcankvrc/AI-Local-Image-Studio": {
   "rel_ver": "1.9.9",

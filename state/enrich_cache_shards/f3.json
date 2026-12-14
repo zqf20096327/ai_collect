@@ -113,11 +113,11 @@
   }
  },
  "NVlabs/Sana": {
-  "commit_7d": 1,
-  "commit_90d": 27,
+  "commit_7d": 3,
+  "commit_90d": 26,
   "rel_ver": "2.1",
   "rel_pub": "2026-11-30",
-  "rel_days": 7,
+  "rel_days": 14,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -133,10 +133,10 @@
    "CSS": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261207",
-   "release": "20261207",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

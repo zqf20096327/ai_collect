@@ -231,8 +231,8 @@
   }
  },
  "sambecker/exif-photo-blog": {
-  "commit_90d": 241,
-  "commit_7d": 20,
+  "commit_90d": 180,
+  "commit_7d": 11,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -245,10 +245,10 @@
    "CSS": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261207",
-   "release": "20261207",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

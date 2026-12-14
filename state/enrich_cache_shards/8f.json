@@ -874,10 +874,10 @@
    "JavaScript": 5,
    "CSS": 1
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261207",
-   "release": "20261207",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

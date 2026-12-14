@@ -501,12 +501,12 @@
   }
  },
  "jofizcd/Soul-of-Waifu": {
-  "commit_90d": 8,
-  "commit_7d": 8,
-  "rel_ver": "v3.0.0",
-  "rel_pub": "2026-12-06",
+  "commit_90d": 23,
+  "commit_7d": 15,
+  "rel_ver": "v3.0.3",
+  "rel_pub": "2026-12-13",
   "rel_days": 1,
-  "rel_n90": 2,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -521,10 +521,10 @@
    "CSS": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261207",
-   "release": "20261207",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

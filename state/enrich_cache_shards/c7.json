@@ -30,12 +30,12 @@
   }
  },
  "epoko77-ai/im-not-ai": {
-  "commit_90d": 163,
-  "commit_7d": 32,
-  "rel_ver": "v2.4.8",
-  "rel_pub": "2026-11-23",
-  "rel_days": 14,
-  "rel_n90": 9,
+  "commit_90d": 192,
+  "commit_7d": 33,
+  "rel_ver": "v2.5.4",
+  "rel_pub": "2026-12-09",
+  "rel_days": 5,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -47,10 +47,10 @@
    "Python": 94,
    "Shell": 6
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261207",
-   "release": "20261207",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

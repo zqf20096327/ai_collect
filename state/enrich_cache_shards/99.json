@@ -4486,11 +4486,11 @@
   }
  },
  "modelflare-ai/AnyModelBot": {
-  "commit_90d": 344,
-  "commit_7d": 11,
-  "rel_ver": "v0.1.53",
-  "rel_pub": "2026-12-03",
-  "rel_days": 4,
+  "commit_90d": 351,
+  "commit_7d": 7,
+  "rel_ver": "v0.1.54",
+  "rel_pub": "2026-12-13",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4506,10 +4506,10 @@
    "Astro": 3,
    "HTML": 3
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261207",
-   "release": "20261207",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261202",
    "contrib": "20261102",
    "lang": "20261102"

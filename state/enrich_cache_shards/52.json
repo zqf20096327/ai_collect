@@ -1399,11 +1399,11 @@
   }
  },
  "zereight/gitlab-mcp": {
-  "commit_7d": 95,
-  "commit_90d": 1323,
-  "rel_ver": "v3.1.2",
-  "rel_pub": "2026-12-03",
-  "rel_days": 4,
+  "commit_7d": 150,
+  "commit_90d": 1494,
+  "rel_ver": "v3.1.4",
+  "rel_pub": "2026-12-12",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1428,10 +1428,10 @@
    "Python": 0,
    "Nix": 0
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261207",
-   "release": "20261207",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261118",
    "contrib": "20261019",
    "lang": "20261019"
@@ -4965,8 +4965,8 @@
   }
  },
  "derBelonix/ai--manus": {
-  "commit_90d": 3,
-  "commit_7d": 3,
+  "commit_90d": 7,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4975,10 +4975,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261114",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261114",
    "contrib": "20261114",
    "lang": "20261114"

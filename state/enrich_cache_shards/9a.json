@@ -4403,8 +4403,8 @@
   }
  },
  "aaeriih/manus--ai": {
-  "commit_90d": 3,
-  "commit_7d": 3,
+  "commit_90d": 46,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4413,10 +4413,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261114",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261114",
    "contrib": "20261114",
    "lang": "20261114"

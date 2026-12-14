@@ -398,8 +398,8 @@
   }
  },
  "ant-research/AntOmniEvo": {
-  "commit_7d": 0,
-  "commit_90d": 74,
+  "commit_7d": 22,
+  "commit_90d": 112,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -414,10 +414,10 @@
    "JavaScript": 0,
    "HTML": 0
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261207",
-   "release": "20261207",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4862,12 +4862,12 @@
  },
  "ShiftHackZ/SDAI-KMP": {
   "commit_90d": 107,
-  "commit_7d": 6,
-  "rel_ver": "1.4.0",
-  "rel_pub": "2026-12-05",
-  "rel_days": 2,
+  "commit_7d": 0,
+  "rel_ver": "nightly",
+  "rel_pub": "2026-06-14",
+  "rel_days": 183,
   "rel_n90": 4,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -4881,10 +4881,10 @@
    "JavaScript": 1,
    "Shell": 1
   },
-  "enriched_at": "20261209",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261207",
-   "release": "20261207",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261209",
    "contrib": "20261109",
    "lang": "20261109"
@@ -4956,8 +4956,8 @@
   }
  },
  "bk9cj/manus--ai": {
-  "commit_90d": 3,
-  "commit_7d": 3,
+  "commit_90d": 50,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4966,10 +4966,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261114",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261114",
    "contrib": "20261114",
    "lang": "20261114"

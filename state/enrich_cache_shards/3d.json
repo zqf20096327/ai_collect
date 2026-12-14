@@ -421,8 +421,8 @@
   }
  },
  "CaviraOSS/PageLM": {
-  "commit_7d": 5,
-  "commit_90d": 36,
+  "commit_7d": 2,
+  "commit_90d": 37,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -437,10 +437,10 @@
    "Dockerfile": 0,
    "PowerShell": 0
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261207",
-   "release": "20261207",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -684,8 +684,8 @@
   }
  },
  "amitshekhariitbhu/ai-system-design": {
-  "commit_7d": 22,
-  "commit_90d": 116,
+  "commit_7d": 17,
+  "commit_90d": 130,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -696,10 +696,10 @@
   "lang": {
    "Markdown": 100
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261207",
-   "release": "20261207",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261120",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4814,8 +4814,8 @@
   }
  },
  "Kingston5390/manus--ai": {
-  "commit_90d": 3,
-  "commit_7d": 3,
+  "commit_90d": 48,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4824,18 +4824,18 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261114",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261114",
    "contrib": "20261114",
    "lang": "20261114"
   }
  },
  "javohir4real-cpu/manus--ai": {
-  "commit_90d": 3,
-  "commit_7d": 3,
+  "commit_90d": 46,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4844,10 +4844,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261114",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261114",
    "contrib": "20261114",
    "lang": "20261114"

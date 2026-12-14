@@ -1630,16 +1630,16 @@
    "TypeScript": 94,
    "JavaScript": 6
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261214",
   "dim_ts": {
    "release": "20261118",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261114"
+   "commit": "20261214"
   },
-  "commit_90d": 288,
-  "commit_7d": 10
+  "commit_90d": 141,
+  "commit_7d": 7
  },
  "tamzid958/claude-architect": {
   "rel_ver": "v.2.0.0",

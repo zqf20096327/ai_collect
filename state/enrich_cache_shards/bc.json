@@ -4291,10 +4291,10 @@
   }
  },
  "NeuralNomadsAI/CodeNomad": {
-  "commit_90d": 4287,
-  "commit_7d": 670,
-  "rel_ver": "v2.0.0-dev-20261206-ae6724cc",
-  "rel_pub": "2026-12-06",
+  "commit_90d": 4631,
+  "commit_7d": 360,
+  "rel_ver": "v2.0.0-dev-20261213-134836-b1dbe364",
+  "rel_pub": "2026-12-13",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": true,
@@ -4311,10 +4311,10 @@
    "CSS": 2,
    "PowerShell": 0
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261207",
-   "release": "20261207",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261202",
    "contrib": "20261102",
    "lang": "20261102"

@@ -98,10 +98,10 @@
  },
  "MODSetter/SurfSense": {
   "commit_7d": 0,
-  "commit_90d": 3124,
+  "commit_90d": 2894,
   "rel_ver": "v2.4.0",
   "rel_pub": "2026-11-24",
-  "rel_days": 13,
+  "rel_days": 20,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -117,10 +117,10 @@
    "JavaScript": 0,
    "CSS": 0
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261207",
-   "release": "20261207",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5195,16 +5195,16 @@
    "HTML": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261214",
   "dim_ts": {
    "release": "20261212",
    "security": "20261112",
    "contrib": "20261112",
    "lang": "20261112",
-   "commit": "20261114"
+   "commit": "20261214"
   },
-  "commit_90d": 17,
-  "commit_7d": 10,
+  "commit_90d": 22,
+  "commit_7d": 3,
   "rel_pub": "2026-12-11",
   "rel_days": 1,
   "rel_n90": 1,

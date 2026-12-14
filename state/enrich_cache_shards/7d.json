@@ -77,8 +77,8 @@
   }
  },
  "EmbraceAGI/awesome-chatgpt-zh": {
-  "commit_7d": 7,
-  "commit_90d": 105,
+  "commit_7d": 36,
+  "commit_90d": 141,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -89,10 +89,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261207",
-   "release": "20261207",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4373,16 +4373,16 @@
    "Python": 1,
    "HTML": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261214",
   "dim_ts": {
    "release": "20261211",
    "security": "20261202",
    "contrib": "20261028",
    "lang": "20261028",
-   "commit": "20261207"
+   "commit": "20261214"
   },
-  "commit_90d": 2132,
-  "commit_7d": 414
+  "commit_90d": 2413,
+  "commit_7d": 281
  },
  "ahmadjamilofficial/AI-VOICE-CALL-MVP-SAAS": {
   "rel_ver": null,
@@ -4865,11 +4865,11 @@
   }
  },
  "kazupon/gunshi": {
-  "commit_90d": 215,
-  "commit_7d": 53,
-  "rel_ver": "v1.0.0-rc.7",
-  "rel_pub": "2026-11-13",
-  "rel_days": 1,
+  "commit_90d": 281,
+  "commit_7d": 8,
+  "rel_ver": "v1.0.0-rc.13",
+  "rel_pub": "2026-11-23",
+  "rel_days": 21,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -4885,10 +4885,10 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261114",
+  "enriched_at": "20261214",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261214",
+   "release": "20261214",
    "security": "20261114",
    "contrib": "20261114",
    "lang": "20261114"
