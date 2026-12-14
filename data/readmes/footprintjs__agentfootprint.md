@@ -110,8 +110,10 @@ exclusive capabilities or measured superiority in answer accuracy.
 npm install agentfootprint footprintjs
 ```
 
-Agentfootprint requires FootprintJS `^14.3.0` as a peer, so install it
-explicitly as shown above. Foottrace comes with Agentfootprint as a dependency.
+AgentFootprint requires FootPrintJS `^14.11.0` as a peer and installs Foottrace
+`^3.1.0` as a dependency. If your app also reads records, align its Foottrace
+dependency and run `npm ls foottrace --all` to check that the engine and agent
+share one physical copy. Unsupported evidence stays unknown.
 
 ```typescript
 import { Agent, defineTool } from 'agentfootprint';
@@ -260,7 +262,7 @@ A: decision ← [control: "DTI above the 0.43 affordability ceiling"] ← dti 0.
    (decide() evidence + the causal slice — every hop is a real recorded edge)
 
 Q: Did removing a piece of context change the outcome in these reruns?
-A: ablating fact 'vip-override' flipped the outcome in 3/3 seeded reruns
+A: ablating fact 'vip-override' flipped the outcome in 3/3 reruns
    (localizeContextBug — evidence from those counterfactual trials)
 
 Q: Does this exported bundle pass its integrity check?

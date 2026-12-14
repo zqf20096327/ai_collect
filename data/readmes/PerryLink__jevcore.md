@@ -368,7 +368,7 @@ that could be mistaken for a real judgment would be worse than no mock at all.
 Honest accounting of what has and has not been verified.
 
 **Verified**
-- 885 tests pass across four packages (610 core, 122 DSH, 58 MCP, 95 CLI), with no network access and no
+- 886 tests pass across four packages (610 core, 123 DSH, 58 MCP, 95 CLI), with no network access and no
   `TYPESAFE_API_KEY`. CI clears the variable and expects the suite to pass anyway.
 - **The OpenRouter route is verified against the real API.** `pnpm --filter jevcore run
   probe:live` drives the provider and `pnpm --filter jevcore-mcp run smoke:live` drives the whole MCP
@@ -459,7 +459,15 @@ No test requires a credential or a network connection, and CI enforces that by r
 
 ![jevcore test suite: a real pnpm test run — core 610, CLI 95, DSH 122 and MCP 58 tests pass across four packages](docs/assets/jevcore-demo.gif)
 
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
+
 *Animated: the real `pnpm test` run in this checkout on 2026-11-21 — four packages, 885 tests, no network and no credential.*
+
+**Real DSH Web UI screenshot** (2026-12-13, DSH 0.3.0-rc.1): the Plugins → Installed detail page after installing jevcore-dsh into an isolated `DSH_HOME` with `dsh plugin --profile web add` and serving it with `dsh web` — the name jevcore-dsh, the v0.4.3 badge, the package id jevcore-dsh, the description, the enable toggle and the Components status `1 total · 1 running`.
+
+![jevcore-dsh real DSH Web UI screenshot: the Plugins → Installed plugin detail page showing the name jevcore-dsh, the v0.4.3 badge and the component status 1 total · 1 running](docs/assets/jevcore-plugins-card-2026-12-13.png)
+
+*This image is a real DSH Web UI screenshot, not a render; the older images above remain illustrative mockups.*
 
 ## PerryLink DSH Plugin Family
 
@@ -580,3 +588,8 @@ TypeSafe, Jev, and System One are trademarks of TypeSafe AI. This project is an 
 integration and is not affiliated with or endorsed by TypeSafe AI.
 
 <p align="center"><sub>工具链：<a href="https://github.com/PerryLink/dsh-plugin-guide">dsh-plugin-guide</a> · <a href="https://github.com/PerryLink/dsh-standards">dsh-standards</a> · <a href="https://github.com/PerryLink/dsh-plugin-start">dsh-plugin-start</a></sub></p>
+
+## 兼容性
+
+- DeepSeek Harness：`dsh-v0.3.0-rc.1`（2026-12-13 验证）
+- Node 与运行时要求：见 `package.json#engines`

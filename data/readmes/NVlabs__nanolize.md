@@ -17,7 +17,7 @@
   alt="Join the nanolize community to ask questions, share nano repositories, and discuss ideas."></picture>
 </p>
 
-## 💡 TLDR: *nanolize* rewrites a repository from scratch into a nano one. Half the tokens, and preserve all (selected) behaviors.
+## 💡 TLDR: Rewrite any repo into a nano one. Half the tokens, and preserve all (selected) behaviors.
 
 Agents write more of our code every day, and codebases bloat. Bloat is cognitive load. Agents pay for it in tokens, every time they read, edit or run the code. *nanolize* rewrites the code so that every one of those tasks costs less. Install *nanolize* once, name a repository, and the coding agent you already use does the rewrite.
 

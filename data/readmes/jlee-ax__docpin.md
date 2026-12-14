@@ -54,7 +54,7 @@
 
 ## Installation
 
-DocPin runs on **Macs with Apple silicon and x64 Windows PCs**. These instructions use [v0.1.45](https://github.com/jlee-ax/docpin/releases/tag/v0.1.45). See the [changelog](CHANGELOG.md) for changes between versions.
+DocPin runs on **Macs with Apple silicon and x64 Windows PCs**. These instructions use [v0.1.48](https://github.com/jlee-ax/docpin/releases/tag/v0.1.48). See the [changelog](CHANGELOG.md) for changes between versions.
 
 **<img src="docs/images/badges/step-register.png" width="43" height="22" alt="Step 1"> Register the plugin** → **<img src="docs/images/badges/step-launch.png" width="43" height="22" alt="Step 2"> Install and open DocPin**
 
@@ -66,9 +66,11 @@ DocPin runs on **Macs with Apple silicon and x64 Windows PCs**. These instructio
 Run these commands in Terminal on macOS or PowerShell on Windows.
 
 ```sh
-codex plugin marketplace add https://github.com/jlee-ax/docpin --ref v0.1.45
+codex plugin marketplace add https://github.com/jlee-ax/docpin --ref v0.1.48
 codex plugin add docpin@docpin
 ```
+
+<sub>If you registered the plugin with a version tag, [switch to the stable channel](docs/MANAGEMENT.md) once to enable automatic plugin updates.</sub>
 
 </details>
 
@@ -91,14 +93,9 @@ Install DocPin and open it.
 
 </details>
 
-[Installation guide](docs/INSTALL.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
+[Installation guide](docs/INSTALL.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Installation and recovery test results](docs/evaluation/installation.md)
 
-<details open>
-<summary>Installation and update checks for 0.1.44</summary>
-
-The installation tests used a Mac with Apple silicon and an x64 Windows virtual machine. Neither had Docker installed. In the Windows test that required a restart, an administrator approved the change to enable virtualization. Setup resumed when the same user signed back in. On both platforms, a port conflict during the update triggered a rollback to 0.1.43. Once the port was free, the test PDFs, annotations and answers could be reopened. [Test conditions and results](docs/evaluation/installation.md)
-
-</details>
+> <sub>**Updates** · Codex updates the DocPin plugin automatically. The DocPin app updates only with your approval.</sub><br><sub>Available since v0.1.48. If you’re using an earlier version, [update to the latest version](docs/MANAGEMENT.md#stable-updates).</sub>
 
 ## Data handling
 
@@ -107,11 +104,9 @@ The installation tests used a Mac with Apple silicon and an x64 Windows virtual 
 | Research storage | The original PDFs, annotations, questions, answers and knowledge graph are stored in the local data directory. |
 | Model inference | During drafting, independent review or background analysis, DocPin may send questions, document passages, selected content and page images to your chosen OpenAI model through Pi. The policies for your linked account govern how the material is used and retained. |
 | External literature search | DocPin sends search terms to search providers and retrieves documents from selected sites. Uploaded PDFs, document body text and selected passages are excluded from search requests. |
-| Network access | DocPin is designed for one user on a local machine. Do not expose the app, parser or search service ports to the public internet. |
+| Data retention | Your research data and settings remain on your computer after you uninstall the app. |
 
 The [privacy policy](PRIVACY.md) describes which data DocPin sends to external services. To report a vulnerability, follow the [security policy](SECURITY.md).
-
-After updating the plugin, update the installed DocPin app as well. Application updates preserve your research and settings. Uninstalling DocPin leaves your research data on disk. You can erase that data separately.
 
 ## Features
 
@@ -287,7 +282,7 @@ The two examples below show how DocPin’s answers were assessed. In the first, 
 
 ## Terms of use
 
-The [**DocPin Source-Available License 1.1**](docs/license.md) permits personal use, research and internal business use, including private modifications. You may offer the unmodified official release as a free web service. Hosting a modified version for free or distributing separate copies outside your organization requires prior written permission. Selling copies or charging for access to a hosted version is prohibited. For a tagged release, use the license included in that release. The installation instructions currently use [v0.1.45](https://github.com/jlee-ax/docpin/blob/v0.1.45/LICENSE), which includes license 1.0.
+The [**DocPin Source-Available License 1.1**](docs/license.md) permits personal use, research and internal business use, including private modifications. You may offer the unmodified official release as a free web service. Hosting a modified version for free or distributing separate copies outside your organization requires prior written permission. Selling copies or charging for access to a hosted version is prohibited. See the [license included in v0.1.48](https://github.com/jlee-ax/docpin/blob/v0.1.48/LICENSE) for the full terms.
 
 Report bugs in [GitHub Issues](https://github.com/jlee-ax/docpin/issues) or propose code and documentation changes in a pull request from your fork. You retain copyright in your work. The PR form asks for your consent to include the contribution in official GitHub and plugin marketplace releases. The maintainer decides what goes into `main`.
 

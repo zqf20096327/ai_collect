@@ -67,6 +67,8 @@ https://github.com/user-attachments/assets/32c74e51-f473-48f7-9e3d-ea640fb0672a
 
 ![The Pull requests view in the AI workspace listing three open pull requests with their branches, passing checks, and review state.](docs/media/pull-requests.webp)
 
+**Watch your CI next to the code.** The **Actions** view lists the latest GitHub Actions runs with workflow, branch, commit, and status. Open a run to see its jobs and failed steps, read or copy a job's log, rerun failed jobs, cancel a run, or start a `workflow_dispatch` workflow with its inputs. Every action asks you to confirm first.
+
 Everything goes through the GitHub CLI (`gh`), and nothing runs while the views are closed. See the [Creso Pilot guide](docs/creso-pilot.md).
 
 ## Agents
@@ -80,12 +82,13 @@ Everything goes through the GitHub CLI (`gh`), and nothing runs while the views 
 - **See what changed.** A **Changed files** bar above the composer lists every file the chat edited, with live `+added / −removed` counts. Undo the edits of a single message, or rewind a Codex chat.
 - **Reuse your prompts.** Type `/` to insert a saved skill or run an agent command such as Claude Code's `/compact` or Codex `/review`.
 - **Agents come back on their own.** When Claude schedules a wake-up or starts background work, its chat keeps running and shows when it wakes up or what is still running. Creso Pilot waits for the answer instead of giving up.
+- **Routines run prompts on a schedule.** "Every weekday at 08:00" or every two weeks on Monday and Thursday: each run starts a new full-auto chat in the project or its own worktree, with its own agent, model, and thinking, and falls back to the Creso Pilot providers when a usage limit is hit. Create, pause, or run them by hand under **Routines** in the AI workspace.
 - **Out of usage? Schedule the next message.** Use the clock in the composer to pick a time. Planned messages send on their own while CresoEdit is running, even when the project's window is closed.
 - **Dictate a prompt, listen to the reply.** Offline dictation with a downloadable Whisper model, and Piper voices that read replies aloud (**Settings → Speech**).
 
 ### Supported agents
 
-Install, update, enable, or disable every CLI under **Settings → Agents**. CresoEdit checks for CLI updates on startup and every four hours, and **Update All** applies them at once.
+Install, update, enable, or disable every CLI under **Settings → Agents**. CresoEdit checks the CLIs the first time you use an agent feature and every four hours after that (nothing runs at startup if you don't use agents), and **Update All** applies them at once.
 
 | Provider | CLI | Multiple accounts | Notes |
 | --- | --- | :---: | --- |
@@ -113,14 +116,15 @@ Available models, permissions, and account features depend on the provider.
 
 ## Editor
 
-- **Quick Open does more than files.** Press `⌘T` (`Ctrl+T` on Linux) and type `:42` to jump to a line, `@name` for a symbol in the current file, `#name` for a symbol anywhere in the project, or `>` for commands.
+- **Quick Open does more than files.** Press `⌘T` (`Ctrl+T` on Linux) and type `:42` to jump to a line, `@name` for a symbol in the current file, `#name` for a symbol anywhere in the project, `!` for the project's `TODO`, `FIXME`, and `HACK` markers, or `>` for commands.
+- **Remote SSH projects.** **File → Connect to SSH Host…** opens a folder on another machine with your SSH config, keys, and agent. Edit and save files there; terminals, tasks, search, Git, and agents run on the host and never fall back to your computer. Unsaved changes survive a dropped connection, and a click on **SSH: user@host** in the status bar reconnects.
 - **Go to definition without a language server.** `⌘`-click (`Ctrl`-click on Linux) or press `F12` on classes, functions, methods, and imports. Hover a symbol for a preview.
 - **Fast everyday editing.** Multi-cursor with `⌘D` (`Ctrl+D` on Linux) and Select All Occurrences, comments with `⌘/` (`Ctrl+/`), folding, snippets, and Format on save.
 - **See the whole file.** Outline, minimap, indent guides, sticky scroll, and optional whitespace markers and bracket pair colors.
 - **Large files stay smooth.** Multi-megabyte SQL dumps, logs, and minified bundles open, scroll, and edit without dropped frames.
 - **Git without leaving the window.** Stage, commit, sync, and publish; switch branches with `⌘⇧B` (`Ctrl+Shift+B` on Linux); read inline blame; and let your agent write the commit message.
 - **Terminal and tasks.** `⌘`-click (`Ctrl`-click on Linux) a `file:line` in the integrated terminal to open it, and run saved commands such as `cargo test` with `⌘⌥R` (`Ctrl+Alt+R`). Switch named environments (Staging, Production, …) per project from the status bar; new terminals and tasks pick up their variables.
-- **And more.** Split view, Markdown, image, and PDF previews, Local History, `.editorconfig` support, customizable shortcuts with an optional Emacs keymap, fonts, file icons, and Workspace Profiles that switch layout, theme, and shortcuts per project.
+- **And more.** Split view, Markdown, image, and PDF previews, video playback through your system's FFmpeg, Local History, `.editorconfig` support, customizable shortcuts with an optional Emacs keymap, fonts, file icons, and Workspace Profiles that switch layout, theme, and shortcuts per project.
 
 ![The Git branch switcher with search, four branches with their last commit, and a New branch button.](docs/media/git-branch-switcher.webp)
 
@@ -173,9 +177,12 @@ Open **Extensions** in the sidebar to browse, install, update, or remove add-ons
 
 - **Tree-sitter language packs** add syntax highlighting to open files as soon as you install them.
 - **Color Picker** ships with CresoEdit and edits color literals directly in your code. **PDF Viewer** opens PDFs in a tab where you zoom, search, copy text, highlight, and rotate, delete, or reorder pages. **Joplin** connects to the Web Clipper service in Joplin Desktop.
-- **Build your own** editor commands in WebAssembly or document providers as native extensions. Install your package from a ZIP to try it locally.
+- **Creso Tables** opens CSV and TSV files in an editable grid with sorting, filters, and search, and Excel workbooks (`.xlsx`, `.xlsm`) with sheets, formatting, and formulas, keeping macros when you save.
+- **Hex Editor** opens binary files with offsets, hex bytes, and text side by side. Overwrite or insert bytes, search for bytes or text, and jump to an offset; only the rows on screen are read, so huge files open at once.
+- **GitHub Stars** shows the star count of the project's repository in the status bar.
+- **Build your own** in Rust: commands, status bar items, sidebar trees, and full editor tabs that CresoEdit draws while your extension keeps the file and undo. An extension runs only while one of its items or tabs is in use. Editor commands in WebAssembly work too. Install your package from a ZIP to try it locally.
 
-The online catalog is signed. Native extensions run with your user permissions. [Extension guide and packaging examples](extensions/README.md)
+The online catalog is signed. Native extensions run with your user permissions. [Build an extension](docs/extension-api.md) · [Extension guide and packaging examples](extensions/README.md)
 
 ## Performance
 
@@ -189,7 +196,15 @@ Compared with Zed and VS Code on the same Linux desktop and project (Intel Core 
 | Zed (stable, Dec 2026) | 0.27 s | 246 MiB |
 | VS Code 1.150 | 0.99 s | 1,228 MiB |
 
-Memory is the proportional set size of every process the editor started. Zed ran without language servers and VS Code without extensions. Video, method, and what is still slow: [Half the RAM of Zed](https://edit.creso.dev/blog/editor-race-linux/).
+After a few minutes of real work (the whole repository with ten files open, a terminal run, a project search, one minute idle), the editors used:
+
+| Editor | Project open | After terminal and search |
+| --- | ---: | ---: |
+| CresoEdit 2.9.0 | 165 MiB | 203 MiB |
+| Zed | 275 MiB | 1,458 MiB |
+| VS Code 1.150 | 1,029 MiB | 900 MiB |
+
+Memory is the proportional set size of every process the editor started. Zed ran without language servers and VS Code without extensions. CresoEdit's project search lists at most 200 matches, Zed and VS Code found all 998. Video, method, and what is still slow: [Half the RAM of Zed](https://edit.creso.dev/blog/editor-race-linux/).
 
 Release builds are checked against fixed budgets with `./scripts/bench.sh --check-budgets`:
 
@@ -215,7 +230,9 @@ CresoEdit only connects to the network for:
 | App updates | GitHub: the signed Sparkle feed on macOS, the latest release on Linux | macOS: hourly while open. Linux: once a day. Turn off under **Settings → Application** |
 | Extensions and language packs | GitHub (signed catalog) | When you browse or install extensions |
 | Speech models and voices | Hugging Face | Only when you download a model or voice |
-| Agent CLI versions | Provider release feeds, the npm registry, or the CLI's own update check | On startup and every four hours |
+| Agent CLI versions | Provider release feeds, the npm registry, or the CLI's own update check | The first time you use an agent feature, then every four hours |
+| GitHub data (Pilot, pull requests, Actions, GitHub Stars) | GitHub, through your own `gh` CLI | While those views are open or the GitHub Stars badge is shown |
+| Remote SSH projects | The host you connect to, through your own `ssh` | Only after you connect to a host |
 | Agent chats | The provider you chose, through its own CLI | When you send a message |
 
 The Remote Companion serves only your own devices on your network or reverse proxy and stays off until you enable it.
@@ -232,11 +249,11 @@ brew install --cask cresohq/tap/cresoedit
 
 **Manual download**
 
-1. Download the `CresoEdit-…-macOS-arm64.zip` asset from the [latest release](https://github.com/cresohq/cresoedit/releases/latest).
+1. Download [`CresoEdit-macOS-arm64.zip`](https://github.com/cresohq/cresoedit/releases/latest/download/CresoEdit-macOS-arm64.zip) from the [latest release](https://github.com/cresohq/cresoedit/releases/latest).
 2. Unzip it and move `CresoEdit.app` to **Applications**.
 3. Open the app in Finder. Release builds are signed with an Apple Developer ID certificate and notarized by Apple.
 
-The release build requires **Apple Silicon and macOS 13 Ventura or later**. Install `git` to use the Git panel. An internet connection is required to fetch extensions, speech models, voices, and app updates.
+The release build requires **Apple Silicon and macOS 13 Ventura or later**. Install `git` to use the Git panel and `ffmpeg` (for example with Homebrew) to play videos. An internet connection is required to fetch extensions, speech models, voices, and app updates.
 
 To open files and folders from the Terminal, choose **CresoEdit → Install "cresoedit" Command…** or **Settings → Application → Terminal Command** once (the first-run setup offers it, too); then `cresoedit .` or `cresoedit <file or folder>` opens them in CresoEdit. CresoEdit is also listed under **Open With** in Finder for text files and folders.
 
@@ -252,11 +269,13 @@ CresoEdit runs natively on Linux under Wayland and X11, on x86_64 and aarch64. R
 
 | Package | Install |
 | --- | --- |
-| `CresoEdit-…-x86_64.AppImage` | `chmod +x CresoEdit-*.AppImage`, then run it |
-| `cresoedit_…_amd64.deb` | `sudo apt install ./cresoedit_*.deb` (Debian, Ubuntu, and relatives) |
-| `cresoedit-…-linux-x86_64.tar.gz` | `tar -xzf cresoedit-*.tar.gz -C ~/.local --strip-components=1` puts `cresoedit` into `~/.local/bin` and adds it to the application menu |
+| [`CresoEdit-x86_64.AppImage`](https://github.com/cresohq/cresoedit/releases/latest/download/CresoEdit-x86_64.AppImage) | `chmod +x CresoEdit-*.AppImage`, then run it |
+| [`cresoedit_amd64.deb`](https://github.com/cresohq/cresoedit/releases/latest/download/cresoedit_amd64.deb) | `sudo apt install ./cresoedit_*.deb` (Debian, Ubuntu, and relatives) |
+| [`cresoedit-linux-x86_64.tar.gz`](https://github.com/cresohq/cresoedit/releases/latest/download/cresoedit-linux-x86_64.tar.gz) | `tar -xzf cresoedit-*.tar.gz -C ~/.local --strip-components=1` puts `cresoedit` into `~/.local/bin` and adds it to the application menu |
 
-The packages need glibc 2.39 or later (for example Ubuntu 24.04, Debian 13, Fedora 40, or a current Arch) and a graphics driver with Vulkan or OpenGL ES.
+On aarch64, download [`CresoEdit-aarch64.AppImage`](https://github.com/cresohq/cresoedit/releases/latest/download/CresoEdit-aarch64.AppImage), [`cresoedit_arm64.deb`](https://github.com/cresohq/cresoedit/releases/latest/download/cresoedit_arm64.deb), or [`cresoedit-linux-aarch64.tar.gz`](https://github.com/cresohq/cresoedit/releases/latest/download/cresoedit-linux-aarch64.tar.gz). The versioned files with their checksums are on the [release page](https://github.com/cresohq/cresoedit/releases/latest).
+
+The packages need glibc 2.39 or later (for example Ubuntu 24.04, Debian 13, Fedora 40, or a current Arch) and a graphics driver with Vulkan or OpenGL ES. Install `ffmpeg` from your distribution to play videos.
 
 On first start CresoEdit asks which **shortcut style** you want: the usual Linux shortcuts on Ctrl, or the macOS layout with the Super key in place of Cmd. Change it later under **Settings → Keyboard Shortcuts**. `cresoedit <file or folder>` opens the path in the running window.
 

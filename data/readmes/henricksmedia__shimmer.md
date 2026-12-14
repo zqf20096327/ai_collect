@@ -51,49 +51,53 @@ Shimmer does two jobs, in the right order:
 That order matters. Fix first, master second. If you master first, you
 just make the fizz louder.
 
-## New in 2.4
+## New in 2.7
 
-Shimmer 2.4.0 upgrades the Master tab into a full-canvas studio while keeping
-the same single-path 2.x audio engine:
+Shimmer 2.7 adds local neural-vocoder artifact detection & cleaning, full Seed
+JSON archives, automatic generator-tag stripping, faster full-song live
+audition, and DAW-style Trim & Fades looping on top of the 2.x studio:
 
-- **3-Zone Master Studio.** A collapsible, drag-resizable Hero Stage
-  (Waveform, AI Sweep, Trim & Fades, Spectrogram, Both, What Changed) sits
-  above three signal-order zones — **1. Cleanup**, **2. How should it
-  sound?**, and **3. Loudness & Export** — with a mirrored **Clean & Master**
-  button always visible in the top bar.
-- **Full-song live streaming & 0 ms live edits.** Live audition now streams
-  your **full processed song** automatically (starting with a fast 5-second
-  slice right at your playhead), while keeping 10 / 20 / 30 s loop windows a
-  click away. Trim & Fades, Tone Tilt, and the centered **12-Band Parametric
-  EQ** modal audition at 0 ms while you adjust them.
-- **8 Mastering Styles.** Pick **Standard Polish**, **Warm Analog**,
-  **Crisp & Punchy**, **Vocal Clarity**, **Wide Cinematic**, **Transparent**
-  (zero compression or tape), **Match Reference**, or **No Mastering** — tuned
-  with a 150 Hz glue sidechain and 3 dB gain-reduction cap so heavy bass stays
-  solid without pumping.
-- **Midrange Shimmer (`1–4.5 kHz`) + High Sheen (`5–12.5 kHz`) & `Gentle / Strong / Heavy`.**
-  Two non-overlapping cards clean both midrange metallic `"shhh"` wash (while
-  protecting singing vocals and drum attacks) and glassy top-end cymbal fizz,
-  joined by a **Phasiness** phase stabilizer, **Gentle / Strong / Heavy**
-  strength pills on every active fix, and a **Review Queue (`.json`)** mode
-  for stepping through an album one track at a time.
-- **Smarter, plain-English AI Sweep.** Automatically detects **Shimmer**
-  (`1–4.5 kHz`), **High Sheen** (`5–12.5 kHz`), and **Phasiness** alongside
-  Vocal grain, Sibilance, Harshness, Fixed tones, and Low-mid build-up, scans
-  the worst 15-second chorus/peak window, and surfaces mild spots under
-  **Worth a quick listen** with 1-click **Jump & Try Fix** (zero dB/Hz jargon,
-  never auto-armed).
-- **Trim & Fades Studio + opt-in Auto-Start / Auto-End.** Color-coded Head
+- **Local AI Detector tab & pre-master vocoder comb cleaner.** A dedicated
+  **AI Detector** tab in the left menu scans individual tracks or whole folders
+  (with subfolder support) 100% locally using a 4-gate neural-vocoder spectral
+  comb detector — zero uploads, zero rate limits. Clean past mastered tracks in
+  bulk with **Clean vocoder artifacts only** (zero mastering, zero EQ, zero
+  re-limiting, preserving tags and originals) and audition them inline with
+  **`1` Original · `2` Cleaned · `3` Removed**. In Master & Batch,
+  **Auto-clean vocoder artifacts** (on by default) surgically levels verified
+  `1–20 kHz` vocoder combs before mastering and auto-bypasses bit-exact on clean
+  songs.
+- **Live AI Vocoder Shield & granular export modal.** When the AI Detector
+  triggers during **Clean & Master**, the cancelable progress modal opens a
+  live `1–8 kHz` micro-spectrum visualizer flattening detected comb spikes,
+  live status chips for every active fix, a live elapsed timer, and a
+  server-verified before → after score on the Download step.
+- **Full Seed JSON archives & automatic generator-tag stripping.** Every export
+  saves its complete recipe (cleanup, vocoder comb before/after scores, style,
+  EQ, loudness measurements, and trim/fades) under an 8-character Recipe Seed
+  (`#a3f9c21b`) in both `%APPDATA%\Shimmer\recipes\` and readable
+  `<save_folder>\_Shimmer_Seeds\` sidecar files, with **Save seed JSON** and
+  **Load .json…** (or drag-and-drop) controls. Third-party AI generator
+  comments are stripped automatically from exported audio tags by default
+  (with an opt-in keep switch in **Settings**).
+- **3×–5× faster full-song Live Audition & ambient studio HUD.** Live audition
+  streams your **full processed song** automatically with whole-song stage
+  caching, a **1.5-second** grace window on edits so accidental clicks don't
+  start renders, a soft non-blocking screen shimmer + top-center live action
+  pill while processing, and 0 ms live **Trim & Fades**, **Tone Tilt**, and
+  **12-Band Parametric EQ**.
+- **Trim & Fades Studio with click-to-play & drag-to-loop.** Color-coded Head
   and Tail controls, live playheads on both waveforms, 25-step Undo
-  (`Ctrl+Z`), level-dip snap pins, and opt-in edge cleanup.
-- **Recipe Seeds (`#a3f9c21b`) & clean per-track resets.** Every new track
-  starts completely neutral so previous settings never bleed across songs.
-  Every export saves its full recipe under the 8-character seed in its
-  filename (and comment tag) plus the source file's hash — re-drop an
-  original file to restore settings in one click, or paste any seed into the
-  top-bar **Seed** button.
-- **Cancelable export modal.** Live progress across every stage, truthful
-  per-style subtitles, and **Cancel (Esc)** support.
+  (`Ctrl+Z`), level-dip snap pins, opt-in Auto-Start / Auto-End, single-click
+  anywhere to play from that millisecond, and click-and-drag across any section
+  to loop it live while dialing in fades or A/B switching `1 / 2 / 3`.
+- **3-Zone Master Studio, 8 Mastering Styles & plain-English AI Sweep.**
+  Signal-order zones (**1. Cleanup**, **2. How should it sound?**, **3. Loudness
+  & Export**), **Midrange Shimmer (`1–4.5 kHz`) + High Sheen (`5–12.5 kHz`)**,
+  **Phasiness**, **Gentle / Strong / Heavy** pills, **8 Mastering Styles**
+  (Standard Polish, Warm Analog, Crisp & Punchy, Vocal Clarity, Wide Cinematic,
+  Transparent, Match Reference, No Mastering), and **Review Queue (`.json`)**
+  for stepping through an album track by track.
 
 Full history and sound measurements: [CHANGELOG.md](CHANGELOG.md) and
 [docs/SOUND-CHANGES.md](docs/SOUND-CHANGES.md).
@@ -208,7 +212,7 @@ reports from other platforms are genuinely useful.
 
 ### Updating from 1.1.1
 
-Get 2.5.0 the same way you got 1.1.1 (a new release zip, or `git pull` in
+Get 2.7.2 the same way you got 1.1.1 (a new release zip, or `git pull` in
 your clone), then launch it as before.
 
 - **A git clone keeps itself up to date.** From now on, `start.bat` and
@@ -532,9 +536,11 @@ Every tab sends your song through one function, `render()`, in this order:
    release copies are 44.1 kHz), the song is resampled first. That way the
    limiter's ceiling holds at the rate that is written.
 2. **Fixes.** One tool per card that is on: the notch filter first, then
-   the spectral de-noise, the de-esser, and the dynamic EQ. Each tool works
-   out its plan once from the whole song, so a preview window gets the same
-   treatment as the export.
+   the pre-master **spectral comb cleaner** (on by default, auto-bypasses
+   bit-exact whenever no verified periodic vocoder comb is detected), then the
+   spectral de-noise, the de-esser, and the dynamic EQ. Each tool works out its
+   plan once from the whole song, so a preview window gets the same treatment
+   as the export.
 3. **Tone.** With mastering on, the tone curve moves the song toward
    finished masters (Standard), the built-in target, or your reference
    track.
@@ -639,6 +645,8 @@ python -m shimmer input.wav output.wav --target cd
 python -m shimmer input.wav output.wav --fix tones=0.5 --no-auto
 python -m shimmer input.wav release.wav --master --release
 python -m shimmer --suggest input.mp3
+python -m shimmer --comb-check "path/to/track_or_folder"
+python -m shimmer --comb-clean-only "path/to/folder" --out-dir "path/to/out"
 python -m shimmer --list
 ```
 

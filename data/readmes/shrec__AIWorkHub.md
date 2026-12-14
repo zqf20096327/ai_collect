@@ -264,13 +264,15 @@ inherit the manager's launch capability.
 - **semantic-edit-historical-cap-boundary**: historical capped a/b observation at 20k/200k ops shows a 29.329% reduction; this is a capped historical sample, not eligible as a live guarantee.
 - **context-bundle-v2-structural-only**: structural-only validation; live fleet remeasurement pending.
 
-## What's new in 0.13.31
+## What's new in 0.13.34
 
-- Worker supervisors detach from the MCP server process tree so live workers survive a VS Code window reload and are re-adopted on restart.
-- Validation rows track progress evidence rather than a fixed wall clock, with configurable per-repo stall/backstop windows and cooperative cancel on `validation_hung` so `retry_finalization` works without reloading the window.
-- Windows temp disposal clears read-only git object bits cleanly, combined-tree validation ignores submodule gitlinks, and concurrent neighbour xdist runs respect the per-run core budget.
-- Source Graph `bodygrep` stream-scans explicitly targeted oversized files, `symbols` binds rows to query tokens (or labels `scope=file_fallback`), and `focus` ranks first-party matches above equal-score vendored paths.
-- Cleaner failure diagnostics and dashboard layout: `manager_callback_watch --follow` rides out transient store hiccups, exit-0 no-write runs surface bounded findings, and the Tasks inspector no longer overlaps the task list.
+- Workers waste fewer runs: they learn before they exit that a neighbour test is red or a module is over its line limit, and a broken card is reported in one call instead of worked around.
+- Accept is faster again: results whose inputs did not change are reused, only affected neighbour tests re-run, and heavy runs are admitted by measured host load and priority.
+- Long manager chats stay lean: rotate with explicit keep and drop notes, close finished topics, and get a bounded brief back after a compaction.
+- Source Graph indexes CMake, links SQL in JSON templates and call literals across languages, and searches bodies with a bounded regular expression.
+- Rework loses less: a Claude rework resumes its earlier session, a reject can amend immutable inputs and host commands, and replays survive base drift and cleanup.
+- Safer gates: protected paths need a literal grant, hidden Unicode is refused, and `deny_read` globs and a private-name guard keep denied content out of the stores.
+- The dashboard connects sooner, recovers from an extension-host restart and shows what a processing card is doing.
 - The full release history is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Documentation

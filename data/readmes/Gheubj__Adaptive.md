@@ -81,6 +81,22 @@ For the optional Optuna TPE search strategy, install `python -m pip install -e '
 Adaptive expects a user-provided llama.cpp runtime and a user-provided GGUF model. It never
 downloads a model automatically. The optional Model Hub flow is explicit:
 
+For the owner-approved Linux x86_64 Quick Setup milestone, the guided path uses stable
+owner-owned storage and does not require editing TOML by hand:
+
+```bash
+adaptive setup --preflight-only
+adaptive setup                 # review the pinned recommendation and consent before download
+adaptive integrate continue
+adaptive integrate open-webui
+```
+
+The current Quick Setup prerelease can generate the configuration and token without a model using
+`adaptive setup --skip-download --non-interactive`. Runtime distribution remains gated on an
+authenticated provenance record and uses the owner-authorized Linux x86_64 CPU prerelease recorded
+in `docs/QUICK_SETUP_RUNTIME_DISTRIBUTION.md`. Quick Setup currently supports Linux x86_64 CPU
+only; it does not claim Windows, macOS, GPU, Agent Mode or function-calling support.
+
 ```bash
 adaptive doctor
 adaptive hardware inspect
@@ -91,6 +107,7 @@ adaptive runtime select /path/to/model.gguf --engine auto --json
 adaptive runtime install --artifact llamacpp-a300a9c-linux-x86_64-cpu-local
 adaptive run /path/to/model.gguf --prompt "Reply with exactly: ok" --max-tokens 8
 adaptive run /path/to/model.gguf --prompt "Explain recursion briefly." --stream
+adaptive serve --port 8080  # optional loopback OpenAI-compatible API
 adaptive search "GGUF" --limit 10
 adaptive recommend "GGUF" --task "general chat"
 # Review repository, license, revision, filename, and size first; then:
@@ -104,6 +121,11 @@ protection without changing unrelated processes:
 ```bash
 adaptive run /path/to/model.gguf --prompt "Reply with exactly: ok" --resource-management
 ```
+
+`adaptive serve` is also explicitly opt-in. It binds to `127.0.0.1`, creates an owner-only bearer
+token at `.adaptive/api.token`, and exposes only the documented `/v1/models` and
+`/v1/chat/completions` subset. Configure OpenAI-compatible clients with the printed token; the
+service does not download models or expose LAN access.
 
 An additional experimental affinity path requires both explicit flags and a verified Adaptive-owned
 llama.cpp child; it is not enabled by default and has no validated performance claim:

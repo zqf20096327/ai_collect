@@ -19,9 +19,9 @@
 </p>
 
 <p align="center">
-  <a href="https://gr-ant.github.io/Topwater/"><strong>Try it out in your browser →</strong></a>
+  <a href="https://tpwtr.com/"><strong>Try it out in your browser →</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://gr-ant.github.io/Topwater/replay.html">Replay viewer</a>
+  <a href="https://tpwtr.com/replay.html">Replay viewer</a>
 </p>
 
 Topwater gives a model the interface it knows best, a bash prompt on Ubuntu, without giving it a computer. The shell,
@@ -65,7 +65,7 @@ What else is in the box:
   and clicks, fills and submits with `echo`, every request under the web policy.
 - **[Snapshots, recordings and replay](docs/snapshots-and-recordings.md).** Undo, fork, save and load the machine;
   record a session, replay it as a regression test, or step through it in the
-  [replay viewer](https://gr-ant.github.io/Topwater/replay.html).
+  [replay viewer](https://tpwtr.com/replay.html).
 - **[An audit trail](docs/audit.md)** (.NET, experimental). One hash-chained record per call, for your security
   team: who the agent acted for, every request it sent, every approval and refusal, and a digest of what the model saw.
   `AuditLog.Verify` finds any record that was changed or removed.
@@ -183,11 +183,11 @@ dotnet tool install -g Topwater.Cli --prerelease                      # needs .N
 Each release also carries a standalone binary that needs no .NET:
 
 ```bash
-curl -fsSL https://gr-ant.github.io/Topwater/install.sh | sh          # Linux, macOS
+curl -fsSL https://tpwtr.com/install.sh | sh          # Linux, macOS
 ```
 
 ```powershell
-irm https://gr-ant.github.io/Topwater/install.ps1 | iex               # Windows
+irm https://tpwtr.com/install.ps1 | iex               # Windows
 ```
 
 And a container image (linux/amd64 and linux/arm64; Docker Desktop on macOS and Windows runs it too), with nothing to
@@ -262,23 +262,11 @@ never by host, and the model never sees the credential (`api get jira /issue/PRO
 
 ## Services through Mirage
 
-In .NET, `MirageSource` (experimental, `TW009`) mounts a [Mirage](https://github.com/strukto-ai/mirage) server that you
-run, so each service it connects appears as an ordinary folder (`/mnt/notion`, `/mnt/slack`) that the agent reads
-with `ls`, `cat`, `grep` and `jq`, under Topwater's approvals, labels and audit trail. Topwater supports Mirage 0.1.0,
-which offers:
-
-| Kind | Services |
-|---|---|
-| Files and documents | Google Drive, Google Docs, Google Sheets, Google Slides, Dropbox, Box, Notion, Airtable, OneDrive, SharePoint |
-| Work and messages | Slack, Discord, Gmail, Email, Google Calendar, GitHub, Linear, Trello |
-| Object storage | Amazon S3, Google Cloud Storage, Cloudflare R2, Backblaze B2, Wasabi, MinIO, Ceph, SeaweedFS, DigitalOcean Spaces, Scaleway, OCI Object Storage, Alibaba OSS, Tencent COS, QingStor, Supabase Storage, Databricks Volumes, Nextcloud, SSH |
-| Databases | Postgres, SQL databases, MongoDB, GridFS, Redis, TiDB Cloud |
-| AI and ML | Hugging Face (buckets, datasets, models, spaces), Chroma, Qdrant, LanceDB, Mem0, Langfuse, Weights & Biases, Dify, Jaeger |
-
-The list is Mirage's, not a promise: Topwater's tests run against Mirage's memory and disk stores only, and each
-service behaves as Mirage implements it. For OneDrive, SharePoint and the rest of Microsoft 365, the native
-[Graph connector](docs/connectors/graph.md) needs no Mirage server. Setup, version pinning and limits:
-[docs/connectors/mirage.md](docs/connectors/mirage.md). Topwater is not affiliated with Strukto AI.
+In .NET, `MirageSource` (experimental, `TW009`) mounts a folder of a [Mirage](https://github.com/strukto-ai/mirage) server
+that you run. Mirage connects services such as Notion, Slack and S3. Topwater's side has been tested only with Mirage's
+memory and disk stores, **not with any of those services yet**. For OneDrive and SharePoint, use the native
+[Graph connector](docs/connectors/graph.md). Setup and limits: [docs/connectors/mirage.md](docs/connectors/mirage.md).
+Topwater is not affiliated with Strukto AI.
 
 ## Save, move and replay
 
@@ -294,7 +282,7 @@ Snapshots and recordings are one file, the [`.topwater` file](docs/snapshots-and
 with the machine and, for a recording, every call and checkpoints to roll back to. All three implementations read
 and write it, so a machine saved in one opens in another.
 
-The [replay viewer](https://gr-ant.github.io/Topwater/replay.html) opens a recording in the browser. Step through
+The [replay viewer](https://tpwtr.com/replay.html) opens a recording in the browser. Step through
 it turn by turn, see the files after each turn and a diff of what the turn changed, compare any two moments, and
 continue from any turn in a terminal. What you type there becomes a branch you can compare and download.
 
@@ -317,7 +305,7 @@ What is not there:
 
 | | |
 |---|---|
-| Python, Node, Perl, compilers | `command not found`, as bash prints it |
+| Python, Node, Perl, compilers | `command not found`, as bash prints it. In .NET, separate packages add a sandboxed [`python3`](docs/python.md), [`pwsh`](docs/powershell.md) and [`sqlite3`](docs/sqlite.md) |
 | Network | None by default. `curl` and `wget` exist and fail as on an offline machine, until you [allow a list of sites](docs/web.md). There is no `ssh`, and `git clone`, `fetch` and `push` say there is no network |
 | Packages | `apt` and `dpkg` exist only to say that nothing can be installed |
 | Background jobs and job control | `cmd &` runs to completion |
@@ -396,7 +384,7 @@ TypeScript packages are frozen at their current features and still get fixes. [C
 | **.NET** | NuGet: [Topwater](https://www.nuget.org/packages/Topwater), [Topwater.Mcp](https://www.nuget.org/packages/Topwater.Mcp), [Topwater.AI](https://www.nuget.org/packages/Topwater.AI), [Topwater.Agents](https://www.nuget.org/packages/Topwater.Agents), [Topwater.Containers](https://www.nuget.org/packages/Topwater.Containers), [Topwater.Replay](https://www.nuget.org/packages/Topwater.Replay), [Topwater.Cli](https://www.nuget.org/packages/Topwater.Cli), [Topwater.Mcp.Server](https://www.nuget.org/packages/Topwater.Mcp.Server), [Topwater.Python](https://www.nuget.org/packages/Topwater.Python), [Topwater.Sqlite](https://www.nuget.org/packages/Topwater.Sqlite), [Topwater.PowerShell](https://www.nuget.org/packages/Topwater.PowerShell) | `0.1.0-preview.10` |
 | **Python** | PyPI: [topwater](https://pypi.org/project/topwater/) | `0.1.0a10` (`pip install --pre topwater`) |
 | **TypeScript** | npm: [topwater](https://www.npmjs.com/package/topwater) | `0.1.0-preview.10` (`npm install topwater@next`) |
-| **Browser** | [demo](https://gr-ant.github.io/Topwater/), [`typescript/`](typescript/README.md#in-the-browser) | the TypeScript build in a Web Worker |
+| **Browser** | [demo](https://tpwtr.com/), [`typescript/`](typescript/README.md#in-the-browser) | the TypeScript build in a Web Worker |
 
 The `bc` calculator is in .NET only, and the tables above show what Python and TypeScript do not have yet.
 

@@ -33,6 +33,8 @@ It sets up four things:
 | **Proven red** | A CI job that runs every new test against the old code and fails when the test passes there. A test that cannot fail proves nothing. |
 | **Ratchets** | Counts of known problems, such as the lint backlog or files over 400 lines. They may go down, never up. |
 | **Playbooks** | The facts the project learned the hard way, written down so the next session does not learn them again. |
+| **Stop gate** | A harness hook that runs the gates covering the change when the agent tries to end its turn, and sends it back to work while one is red. |
+| **Tamper gate** | Fails a change that edits gates, baselines, or instruction files, deletes or skips tests, or drops assertions, unless a code owner approves. Without it an agent can make any other gate pass by weakening it. |
 
 It also installs [slop-mop](https://github.com/pliablepixels/slop-mop),
 a sibling skill, so the agent's docs, commit messages, and PR bodies read
@@ -70,7 +72,18 @@ session.
 
 ## Update
 
-Every push to `main` is a new version. With the skills CLI:
+Every push to `main` is a new version. From inside a session:
+
+```
+/gap-trap update
+```
+
+It shows what differs between your installed copy and GitHub, replaces
+the copy, and tells you the commit it installed. The new version
+applies from your next session. `sh ~/.claude/skills/gap-trap/update.sh`
+does the same from a shell, and `--check` only lists the differences.
+
+With the skills CLI:
 
 ```
 npx skills update gap-trap
@@ -86,7 +99,9 @@ cp -r gap-trap/gap-trap ~/.claude/skills/
 ```
 
 A repository you already set up keeps the files setup wrote. Updating
-the skill changes what the next `setup` or `refine` run does.
+the skill changes what the next `setup` or `refine` run does. When an
+update brings a gate script the repository lacks, `/gap-trap update`
+lists it and offers to add it.
 
 ## Run
 
@@ -104,6 +119,43 @@ files, proves each gate red, and commits. It does not push. At the end
 it asks whether to check the repo against the new framework. On yes, it
 lists the existing violations by contract and rule and changes nothing.
 
+To have an agent build something end to end:
+
+```
+/gap-trap build "let users export their saved searches as CSV"
+```
+
+It turns the request into acceptance lines with IDs, asks one round of
+questions only where the answer changes what gets built, writes a
+failing test per line, implements, runs every gate, and gets two
+reviews in separate contexts. Then it opens a PR and queues auto-merge
+for a low-risk change. Anything touching gates, dependencies, or paths
+you mark as human-only gets a `needs-human` label instead.
+
+It does only the steps the change needs. `scripts/scope.sh` reads the
+diff and prints each step as run or skipped: a docs-only change skips
+the issue, the tests, and the reviews, and a small change skips the
+plan. In Claude Code a workflow script runs the steps, so `/workflows`
+shows each one live and the agent that wrote the code does not brief
+its own reviewers. In Codex and other harnesses the agent follows the
+same steps from `reference/build.md`.
+
+A second review and a fixer inside GitHub Actions
+(`templates/gates/agent-loop.yml`) are optional. They need an API key
+and a push token as repo secrets; nothing else does.
+
+To review a pull request someone else wrote:
+
+```
+/gap-trap review 123
+```
+
+It fetches the PR into a worktree, runs the gates over it, and gets the
+same two reviews. It shows you a verdict, each gate's result, and the
+findings, and posts a comment only when you ask. It never fixes, pushes,
+or merges. On a fork PR it runs only the gates that read the diff,
+because the others run the PR's tests on your machine.
+
 Later, after the first incidents or about once a month:
 
 ```
@@ -112,7 +164,10 @@ Later, after the first incidents or about once a month:
 
 This looks for rules without gates, contracts that name code that no
 longer exists, and lessons in the commit history nobody wrote down. It
-proposes one PR.
+also reads the run ledger: every build and review run records the gates
+that went red and what its reviews found, including defects fixed before
+merge, which no commit shows. A kind of finding that keeps coming back
+becomes a gate. It proposes one PR.
 
 ## Where it comes from
 
@@ -150,9 +205,11 @@ a tag marks a version rather than gating one.
 
 ```
 gap-trap/
-  SKILL.md          the skill: model gate, setup, refine
-  reference/        the framework, discovery, gates, refine
+  SKILL.md          the skill: model gate, setup, build, review, refine, update
+  update.sh         replaces an installed copy with the one on GitHub
+  reference/        the framework, discovery, gates, build, review, refine
   templates/        AGENTS.md, AGENTS.project.md, playbooks, gate scripts
+  workflows/        build.js and review.js, the Claude Code workflows for those modes
 ```
 
 ## License

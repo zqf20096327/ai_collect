@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-mcp-panel/main/docs/assets/dsh-mcp-panel-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-mcp-panel/main/docs/assets/dsh-mcp-panel-hero-zh-light.webp" width="100%" alt="dsh-mcp-panel 配图：左列是插件名与两行价值句；右侧是设置 → 插件 → MCP 页的服务器列表——github connected、filesystem unknown、fetch waiting，含传输、工具数与重连，下方是只追加的 cordis.patch.yml 片段与审批、备份、loader 复验三枚回执">
-</picture>
+<a href="https://raw.githubusercontent.com/PerryLink/dsh-mcp-panel/main/docs/assets/dsh-mcp-panel-hero-real.png"><img src="https://raw.githubusercontent.com/PerryLink/dsh-mcp-panel/main/docs/assets/dsh-mcp-panel-hero-real.png" width="100%" alt="dsh-mcp-panel 真实截图：DSH Web GUI 的设置 → 插件 → MCP 页——c2-demo 服务器 Connected、2 Tools；展开后显示 Source: MCP manager、状态字段、stdio 目标、只读管理说明与工具清单"></a>
+
+*真实截图（2026-12-13，DSH Web GUI 1440×900）：由真实运行的 dsh-mcp-panel 渲染，服务器来自官方 MCP manager，面板只读展示。此前的双主题示意 hero 仍保留在 `docs/assets/dsh-mcp-panel-hero-{zh,en}-{light,dark}.webp`。*
 
 # dsh-mcp-panel
 
-当前版本 `0.6.40`。
+当前版本 `0.6.45`。
 
 **把 MCP 服务器的增删改和工具试用收进一个设置页——状态诚实、写入可逆。**
 
@@ -15,7 +14,7 @@
 
 最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
 
-[安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
+[安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
 [![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.2%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
@@ -40,11 +39,11 @@ dsh plugin --profile <name> add dsh-mcp-panel
 
 ## 它是什么
 
-![dsh-mcp-panel 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-mcp-panel/main/docs/assets/dsh-mcp-panel-demo.gif)
+![dsh-mcp-panel：真实 UI 动图（DSH Web GUI 的 Plugins → MCP 面板）](https://raw.githubusercontent.com/PerryLink/dsh-mcp-panel/main/docs/assets/dsh-mcp-panel-demo-real.gif)
 
-*本仓库一次真实运行的动图回放。*
+*真实 UI 动图（非合成）：DSH Web GUI 的 Plugins → MCP 面板实拍——展开官方 MCP manager 持有的 `c2-demo` 服务器，显示 `2 Tools`、工具清单与只读说明（2026-12-13，960×540，10 fps，7.7 秒）。*
 
-官方 MCP client 是桥接层：每个 MCP 服务器一行 `@deepseek-ai/dsh-mcp-client`，由它连接传输、同步工具、注册 `mcp__<server>__<tool>`。`dsh-mcp-panel` 是架在这层之上的控制台——通过 `mcp/status` seam、工具注册表和 loader 读取事实，把增删改操作渲染成 `cordis.patch.yml` 的片段。写入**默认关闭**，显式开启后仍需过 consent gate，先备份、写完复验、失败回滚。传输、OAuth 与协议一概不碰。
+官方 MCP client 是桥接层：每个 MCP 服务器一行 `@deepseek-ai/dsh-mcp-client`，由它连接传输、同步工具、注册 `mcp__<server>__<tool>`。0.3 标准 web/SDK profile 改由官方 `@deepseek-ai/dsh-mcp-manager` 持有一组服务器（`config.servers` 与插件注册），因此 `dsh-mcp-panel` 优先从 `ctx.mcpManager` 读取服务器清单与连接状态，只有没有 manager 的旧 profile 才回退到独立 `dsh-mcp-client` 行；工具注册表与 loader 继续提供工具清单与配置事实。控制台把增删改操作渲染成 `cordis.patch.yml` 的片段。写入**默认关闭**，显式开启后仍需过 consent gate，先备份、写完复验、失败回滚。传输、OAuth 与协议一概不碰。
 
 面板给的是只读运行时视图：每个 server 的 transport、目标、工具数、连接状态、最近错误与重连计数，加上健康诊断、Resources 浏览与工具试用台。控制台与手写 `cordis.yml` 的差别，只是把易错的 YAML 编辑换成了表单、预览与安全落地。
 
@@ -183,7 +182,7 @@ Unknown MCP server "nope" (configured: github)
                                 └───────────────────────────┘    │
 ```
 
-控制台通过官方 client 的 `mcp/status` 可观测 seam（事件 + `mcpStatus` 查询服务；上游尚未发布，按特性探测）读取状态，并读取工具注册表与 loader；**写入**只发生在 profile 的 patch 层——默认关闭、显式开启后走 consent gate、只追加、自动备份。传输、OAuth 与协议完全不动。
+数据源优先级：官方 MCP manager（`ctx.mcpManager`，含 `config.servers` 与插件注册）→ 独立 `@deepseek-ai/dsh-mcp-client` 行（旧 profile 回退，其状态经 `mcp/status` 可观测 seam：事件 + `mcpStatus` 查询服务，按特性探测）。空态会区分「未配置任何服务器」与「manager 已组合但本面板读不到它的服务器 API」。工具注册表与 loader 仍用于工具清单与配置事实；**写入**只发生在 profile 的 patch 层——默认关闭、显式开启后走 consent gate、只追加、自动备份。传输、OAuth 与协议完全不动。
 
 ### 控制台 vs 手写 cordis.yml
 
@@ -337,7 +336,7 @@ node scripts/verify-headless.mjs
 
 `pnpm run typecheck` 解析本地 harness checkout 的新鲜类型面（tsconfig `paths`），`typecheck:ci` 解析 npm 已发布的 `0.1.7-rc.2` 类型面；两条都要绿。`scripts/verify-headless.mjs` 启动真实 web profile 并打印 `/mcp` 实际输出。发布：`node scripts/release.mjs <x.y.z>` 跑全量门禁、提交并本地打 `v<x.y.z>` 标签（绝不推送）。
 
-配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python + Pillow 画 hero、手写 SVG 画结构图）：hero 输出 `docs/assets/dsh-mcp-panel-hero-{zh,en}-{light,dark}.webp`，结构图输出 `docs/assets/dsh-mcp-panel-flow-v5-{light,dark}.svg`，可重复执行。
+配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python + Pillow 画 hero、手写 SVG 画结构图）：hero 输出 `docs/assets/dsh-mcp-panel-hero-{zh,en}-{light,dark}.webp`，结构图输出 `docs/assets/dsh-mcp-panel-flow-v5-{light,dark}.svg`，可重复执行。hero 自 2026-12-13 起改用真实截图 [`docs/assets/dsh-mcp-panel-hero-real.png`](docs/assets/dsh-mcp-panel-hero-real.png)（DSH Web GUI 0.3.0-rc.1，1440×900）；动图自 2026-12-13 起也改为真实 UI 动图 [`docs/assets/dsh-mcp-panel-demo-real.gif`](docs/assets/dsh-mcp-panel-demo-real.gif)（同一次真实采集，960×540，10 fps，25 帧）。旧双主题 hero webp 与旧示意动图保留为 illustrative mockup。
 
 Topics：`dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `mcp`, `mcp-client`, `observability`, `panel`
 

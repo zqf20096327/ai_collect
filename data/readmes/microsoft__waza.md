@@ -147,7 +147,7 @@ Or browse the [GitHub Releases](https://github.com/microsoft/waza/releases) page
 
 ### Install from Source
 
-Requires Go 1.26+, Git LFS, Make, Node.js 22.23.4+ on the 22.x line or Node.js 24+ (recommended), and npm 9.6.5+. This shared development baseline also supports the docs site; the dashboard alone supports Node.js 20.19+ on 20.x or 22.13+ on 22.x, or 24+. Engine compatibility does not replace running the relevant checks. The source build generates the dashboard assets before embedding them in the binary.
+Prerequisites depend on the revision: current source/HEAD requires Go 1.27.4+, while the `v0.42.5` tag checked out below declares Go 1.26.4 and requires Go 1.26.4+. Both revisions require Git LFS, Make, Node.js 22.23.4+ on the 22.x line or Node.js 24+ (recommended), and npm 9.6.5+. This shared development baseline also supports the docs site; the dashboard alone supports Node.js 20.19+ on 20.x or 22.13+ on 22.x, or 24+. Engine compatibility does not replace running the relevant checks. The source build generates the dashboard assets before embedding them in the binary.
 
 Note: due to the use of LFS artifacts you cannot install waza using `go install`. To install waza outside of a normal release, clone the repository:
 
@@ -1180,7 +1180,12 @@ Compare results from multiple evaluation runs side by side — per-task score de
 | `--collection-dir <dir>` | | New paired collection sidecars; missing/invalid/inconclusive selected evidence exits `1` |
 
 `gate` accepts the same explicit policy selection. Its ordinary regression,
-golden, task-set defaults and `0/1/2/3` exits remain unchanged. Policy metadata in
+golden, task-set defaults and `0/1/2/3` exits remain unchanged. Without a
+release policy, `gate` also lists tasks that regressed from passed in every
+output format (`--on-task-regression allow|warn|fail`, default `allow`) and
+reports when the baseline and current results differ in eval name, skill,
+model or trials per task (`--on-incomparable allow|warn|fail`, default `warn`).
+Policy metadata in
 an ordinary results file is **not** enforcement; older executables reject the
 new flags. Use `waza compare-plan` to bind an explicit design to inspected
 sources and `waza compare-collect` for fresh paired attempts. The default mock
@@ -1882,10 +1887,4 @@ Convert a [Harbor](https://github.com/harbor-framework/harbor) job directory int
 
 Graders an imported trial cannot support, such as `trigger`, workspace graders without a verifier reward, `prompt` with `continue_session`, or `behavior` limits without usage evidence, are reported as unsupported and make the run an error. `--skip-unsupported` records them in `metadata.harbor.skipped_graders` instead.
 
-`program` graders that the Harbor verifier did not score (the default unless exported with `--filesystem-programs`) execute local commands, so they run on the host only with `--eval` (relative paths resolve against the eval directory) or `--programs-dir`. They get the imported output on stdin, the transcript context file, and an empty `WAZA_WORKSPACE_DIR`, because Harbor does not capture the agent workspace.
-
-| Flag | Description |
-|------|-------------|
-| `--eval <path>` | Original `eval.yaml` that supplies grader configuration |
-| `--dataset <dir>` | Exported Harbor dataset directory containing `waza-export.json` metadata |
-| 
+`program` graders that the Harbor verifier did not score (the default unless exported with `--filesystem-programs`) execute local commands, so they run

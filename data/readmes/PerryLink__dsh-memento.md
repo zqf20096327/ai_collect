@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-memento/main/docs/assets/dsh-memento-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-memento/main/docs/assets/dsh-memento-hero-zh-light.webp" width="100%" alt="dsh-memento：跨会话记忆接缝——写入经审批门落进本地 SQLite，两轨两层各有硬字符预算（user 2000 / agent 4000），下次会话把冻结快照注入 systemPrompt，审计由审批对、审计表与快照行组成">
-</picture>
+<a href="https://raw.githubusercontent.com/PerryLink/dsh-memento/main/docs/assets/dsh-memento-hero-real.png"><img src="https://raw.githubusercontent.com/PerryLink/dsh-memento/main/docs/assets/dsh-memento-hero-real.png" width="100%" alt="真实截图：DeepSeek Harness Web UI 中 dsh-memento 自挂的 Memory 抽屉——五条由真实 /memory 命令写入的条目分属 user/workspace、agent/workspace、agent/user-global、user/user-global 四层，右侧是各层字符预算条与审计尾部"></a>
+
+*真实截图（2026-12-13，DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI，1440×900）：dsh-memento 自挂的 Memory 抽屉，五条条目由真实 `/memory` 命令经审批门写入（writePolicy auto 下 command 来源自动放行），右侧是真实的分层字符用量与审计尾部。采集命令、选择器与断言见 <a href="capture.json">capture.json</a>；同一 Web UI 的设置页真实截图见 [`docs/assets/dsh-memento-settings-real.png`](https://raw.githubusercontent.com/PerryLink/dsh-memento/main/docs/assets/dsh-memento-settings-real.png)（该宿主构建下配置表单报只读，见 capture.json 的 blockedSurfaces）；此前的双主题示意 hero webp 仍保留在 `docs/assets/`，不再被 README 引用。*
 
 # dsh-memento
 
-当前版本 `0.5.37`。
+当前版本 `0.5.41`。
 
 **让模型跨会话记住该记的事，同时每一次写入都过审批门、留审计痕。**
 
@@ -15,7 +14,7 @@
 
 最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
 
-[安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
+[安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
 [![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.2%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
@@ -40,9 +39,9 @@ dsh plugin --profile <name> add dsh-memento
 
 ## 它是什么
 
-![dsh-memento 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-memento/main/docs/assets/dsh-memento-demo.gif)
+![dsh-memento 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-memento/main/docs/assets/dsh-memento-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 写下一条值得记住的事，它就在下一次会话开头等着模型——而那次写入过了审批门、留了审计行。、`dsh-memento` 给 DeepSeek Harness 补的是**能力接缝**，不是又一个记忆仓库：一个类型安全的 `ctx.memory` 服务、一个本地 SQLite 提供方（`node:sqlite`，WAL，权限 `0600`，默认 `$DSH_HOME/dsh-memento/memory.db`），以及它的两个消费方——`memory` 工具与注入系统提示的冻结快照。两条轨道（`user` / `agent`）× 两个层级（`user-global` / `workspace`）× 按 `agentPreset` 隔离，每轨每层都有硬字符预算；`dsh-memento-mcp` 另提供一个只读 stdio MCP 入口。
 
@@ -128,9 +127,9 @@ dsh plugin --profile <name> add dsh-memento
 
 | 表面 | 类型 | 说明 |
 |---|---|---|
-| `memory` | 工具 | 带 Save/Skip 指引的 add/replace/remove/consolidate/query；写入走审批门 |
+| `memory` | 工具 | 带 Save/Skip 指引的 add/replace/remove/consolidate/query/propose；写入走审批门（propose 只排队提案，批准后才写） |
 | `memory_recall` | 工具 | 有界的记忆匹配 + 近期会话历史匹配（片段只取可见文本，不含思维链） |
-| `/memory` | 命令 | `list` · `query` · `add` · `remove` · `consolidate` · `proposals` · `budgets` · `audit` · `export` · `import <path>` · `adapters` |
+| `/memory` | 命令 | `list` · `query` · `add` · `remove` · `consolidate` · `curate` · `proposals [approve|dismiss|capture]` · `budgets` · `audit` · `export` · `import <path>` · `adapters` |
 | Web 面板 | 客户端抽屉 | 只读：浏览条目、搜索、预算条、审计尾部；悬浮入口按钮可隐藏（`panel.enabled`） |
 | 设置分区 | DSH 设置侧栏 → `dsh-memento` | 免改文件编辑除 `enabled` 外的全部配置字段（`0.1.7` 线上 namespace = `memento` profile entry，之前是 `dsh-memento` 设置 namespace）；即时/重载生效时机在页面内标注 |
 
@@ -306,7 +305,7 @@ Claude Desktop（`claude_desktop_config.json`）配置示例：
 | `retrieval.vector` | `false` | 语义召回开关：`true` 且探测到嵌入 provider 时 `memory_recall` 走向量召回（伪嵌入），否则优雅降级回 substring |
 
 <details>
-<summary>完整配置表（25 个键）</summary>
+<summary>完整配置表（26 个键）</summary>
 
 | 键 | 默认值 | 含义 |
 |---|---|---|
@@ -319,6 +318,7 @@ Claude Desktop（`claude_desktop_config.json`）配置示例：
 | `budgets.agent.workspace` | `4000` | agent 轨 workspace 层的硬字符预算 |
 | `writePolicy` | `'ask'` | 默认写策略：`ask` / `auto` / `off`（模型不可见；`auto` 只自动放行可信来源，其它来源回退 `ask`） |
 | `writePolicies` | `{}` | 按轨/作用域或按来源的覆盖（如 `user/workspace`）；`source:<name>: auto` 是对该来源的显式信任（含外部来源），未列出的来源在 `auto` 下回退 `ask` |
+| `unattendedWrites` | `false` | 无人值守写：在插件层按 writePolicy 自决（auto→放行、off→拒绝、ask→失败封闭），不经审批 seam；面向 ApprovalPolicy=never（完全权限/无人值守）、无法弹出审批的场景 |
 | `language` | `'en'` | 模型可见文本与命令输出语言：`en` / `zh` |
 | `snapshotOrder` | `-50` | 快照段顺序（在 harness 身份之后、persona 之前） |
 | `maxEntriesPerQuery` | `20` | 每次查询默认结果上限（硬上限 1000） |

@@ -387,6 +387,89 @@ handler = RerunnerCallbackHandler("cassettes/langchain_callbacks.jsonl", mode="r
 graph.invoke({"input": "research quantum computing"}, config={"callbacks": [handler]})
 ```
 
+#### LlamaIndex query engines, retrievers, and agents
+
+The workflow wrappers support **llama-index-core 0.14.26** (the range
+`>=0.14.26,<0.14.27`). They record and replay model and embedding requests sent
+through the injected HTTPX clients. The engine or retriever runs normally on replay, so
+you can regression-test retrieval and response synthesis offline. The existing
+`LlamaIndexRerunnerHandler` remains available for callback event counting.
+
+Pass a builder so the SDK objects can receive the scoped clients through their public
+constructors. The OpenAI example and provider tests use
+`llama-index-llms-openai==0.9.1` and `llama-index-embeddings-openai==0.8.0`.
+A preconfigured index can supply its persisted nodes or local vector store to the builder.
+
+```python
+from llama_index.core import VectorStoreIndex
+from llama_index.embeddings.openai import OpenAIEmbedding
+from llama_index.llms.openai import OpenAI
+
+from rerunner.integrations import wrap_llamaindex_query_engine
+
+
+def build_engine(clients):
+    embedder = OpenAIEmbedding(http_client=clients.sync)
+    model = OpenAI(model="gpt-4o-mini", http_client=clients.sync)
+    return VectorStoreIndex(nodes, embed_model=embedder).as_query_engine(llm=model)
+
+
+with wrap_llamaindex_query_engine(build_engine, "rag.jsonl", mode="record") as engine:
+    recorded = engine.query("What is in the knowledge base?")
+
+with wrap_llamaindex_query_engine(build_engine, "rag.jsonl", mode="replay") as engine:
+    replayed = engine.query("What is in the knowledge base?")
+```
+
+Use `wrap_llamaindex_retriever` with a builder returning a retriever and call
+`retrieve()` or `aretrieve()`. For async calls, use `async with` and inject
+`clients.async_client` via the provider's `async_http_client` argument. Consume
+responses and streams within the scope. Tests can provide `httpx.MockTransport` via
+`transport` and `async_transport`. For offline runs, make the tokenizer vocabulary
+available locally before starting the scope.
+
+`wrap_llamaindex_agent` accepts a builder returning a fresh `FunctionAgent` or
+`ReActAgent` with statically registered tools. Use `async with` and call
+`await wrapped.run(user_msg)`. An HTTP or tool replay miss raises
+`LlamaIndexReplayError` before the wrapper returns an agent result, even when
+LlamaIndex catches the original error. Tool bodies and tool callbacks are skipped
+during replay. Tool inputs must be JSON-compatible. For an agent with tools, pass the
+same `tool_fingerprint_key` of exactly 32 cryptographically random bytes when recording
+and replaying. Keep it in your test secret store, separately from the cassette. Tool
+entries store an HMAC-SHA256 fingerprint without raw arguments or the key. Credential
+fields are excluded from the fingerprint so configured tool credentials can rotate.
+Changing the fingerprint key requires re-recording, as do older unkeyed agent cassettes.
+The replayed output omits `ToolOutput.raw_input` and preserves its content blocks
+and JSON-compatible raw values, a raw SDK content block, or a list of raw SDK content
+blocks. Pass tool credentials through `FunctionTool.partial_params` or closures and
+keep them out of model prompts and tool schemas. Keep credentials out of tool results,
+exceptions, and logs too. Output scrubbing is best-effort. In stored tool results,
+the wrapper redacts recognized fields in structured data. In text, including exception
+messages, it applies the cassette sanitizer and replaces literal string credentials
+it can see in configured tool arguments. These checks can miss opaque or transformed
+credentials, numeric credentials echoed under ordinary field names, and credentials
+held only in closures. Tool code and SDK instrumentation can emit their own logs
+outside the wrapper's control.
+
+HTTP-backed agent recording supports buffered OpenAI-compatible Chat Completions
+responses through the injected clients. Set `streaming=False` on the agent. Recording
+stops before saving model responses with recognized credential fields in tool arguments,
+malformed arguments, or arguments that the cassette sanitizer would change. At tool
+dispatch, both HTTP-backed and in-process models are blocked from supplying recognized
+credential fields before their arguments are combined with configured tool parameters.
+The check covers nested fields regardless of value type. A secret supplied under an
+ordinary input name is indistinguishable from ordinary model data.
+
+Supported scopes are local cassettes in explicit record or replay mode. Use a
+separate cassette path for each concurrent recording. Dynamic tool
+retrievers, custom agent subclasses, multi-agent workflows, context-aware tools,
+custom ReAct output parsers, and custom structured-output callbacks are rejected.
+The agent wrapper exposes the awaited SDK result. Workflow event streams are outside
+this interface. Recording covers the
+injected provider clients and registered tool calls. Other network I/O, such as
+calls by a remote vector store or a provider that uses a different client, is outside
+the replay scope.
+
 ---
 
 ## ⚡ Official GitHub Action
@@ -403,6 +486,55 @@ Add zero-latency deterministic caching and automated token savings reports to yo
     cassette-dir: 'tests/cassettes'
     report-savings: 'true'
 ```
+
+Optionally enable a recorded cost regression gate by preparing a trusted baseline
+directory (for example, cassettes from the base commit in a separate checkout)
+and candidate cassettes before invoking the action:
+
+For example, in a pull request job after checking out the candidate and installing
+Rerunner:
+
+```yaml
+- uses: actions/checkout@v4
+  with:
+    ref: ${{ github.event.pull_request.base.sha }}
+    path: .rerunner-baseline
+    persist-credentials: false
+
+- uses: aakash1552005/rerunner@main
+  with:
+    cassette-dir: 'tests/cassettes'
+    cost-baseline-dir: '.rerunner-baseline/tests/cassettes'
+    cost-tolerance-pct: '15'
+```
+
+The opt-in gate runs before cassette cache restoration. It compares mean recorded
+tokens and estimated USD per cassette, using the same current pricing configuration
+for both sets. Keep the workload and relative cassette paths identical; matching
+paths do not prove semantic equivalence, so the caller must ensure the scenarios
+are comparable. For an enforced policy, keep the baseline, comparator and pricing
+configuration trusted by the caller. All HTTP responses must have explicit, valid recorded input and output
+token counts with consistent totals (including separately reported cache tokens).
+Total-only usage, mixed non-model HTTP traffic, unsupported streaming usage formats,
+corrupt or missing cassettes make the comparison unavailable rather than treating
+missing data as zero or using blended rates for incomplete usage.
+Nonzero nested cache hits (`prompt_tokens_details.cached_tokens` or
+`input_tokens_details.cached_tokens`) are rejected: the existing estimator
+does not price these included input tokens correctly. Explicit zero nested hits
+are accepted. Custom pricing must specify both numeric, finite, non-negative
+rates; incomplete, invalid or conflicting entries fail the gate instead of
+silently falling back. This stricter validation applies only to cost regression,
+not to the existing savings reports.
+No model requests are made. USD values are estimates (including reference-rate
+fallbacks), not actual billed costs or offline replay costs.
+
+The gate writes a Markdown comparison to the GitHub step summary and exits nonzero
+if either metric increases by more than the tolerance (exact threshold is allowed;
+estimated USD comparisons allow relative floating-point noise of 1e-12 at the boundary).
+A positive value against a measured zero baseline is a regression with no defined
+percentage. Missing or invalid comparisons also fail the gate. Without the baseline
+input the original action behavior is unchanged. Run locally with
+`rerunner cost-regression .rerunner-baseline/tests/cassettes tests/cassettes --tolerance-pct 15`.
 
 Automatically renders an executive savings table directly on your GitHub Actions summary:
 
@@ -470,6 +602,9 @@ rerunner doctor session.jsonl session.jsonl.zst session.jsonl.gz
 # Scrub secrets and re-sign cryptographic SHA-256 hash chains across existing cassettes
 rerunner scrub session.jsonl
 
+# Preserve supported PII formats using deterministic synthetic values
+rerunner scrub session.jsonl --pseudonymize --output synthetic.jsonl
+
 # Launch interactive terminal flight deck to visually inspect multi-turn agent steps
 rerunner tui session.jsonl
 
@@ -497,6 +632,9 @@ rerunner inspect session.jsonl --export-html trace.html
 # Start cross-language HTTP/SSE replay proxy for TypeScript, Go, Rust, or Docker agents
 rerunner serve session.jsonl --mode replay --port 8080
 
+# Replay 50 concurrent copies of a recorded HTTP session locally
+rerunner load-gen session.jsonl --concurrency 50 --json
+
 # Start stdio MCP server or auto-configure Claude Code, Cursor, and Codex
 rerunner mcp
 rerunner setup --clients claude,cursor,codex
@@ -508,6 +646,89 @@ rerunner merge shard1.jsonl shard2.jsonl -o combined.jsonl
 rerunner keygen -o .keys
 rerunner sign session.jsonl --private-key .keys/rerunner_ed25519.key
 ```
+
+In a color-capable terminal, `rerunner diff` highlights added steps in green and
+removed steps in red. Redirected output stays plain; set `NO_COLOR=1` to disable
+colors in the terminal.
+
+With `--pseudonymize`, scrub replaces recognized emails, UUIDs, US SSNs and
+Luhn-valid 16-digit card strings with deterministic synthetic values. Emails use
+the reserved documentation domain `example.org` so Pydantic `EmailStr` accepts
+them. Credentials, sensitive headers, query parameters and matching payload keys, plus custom redaction
+patterns still use redaction; unsupported PII continues to use existing
+redaction where detected. The default scrub mode is unchanged.
+
+Use `RERUNNER_PSEUDONYM_SEED` with a private, high-entropy seed for sensitive
+work; `--seed` is useful for synthetic tests but is visible in command history
+and process arguments. Without a seed the existing public default is used.
+Pseudonymization is not anonymization, and the strict leak scanner intentionally
+continues to flag PII-shaped synthetic values. Review the output before sharing.
+The original request matching keys are retained, as in ordinary scrub, so replay
+with the original test requests remains possible; this does not re-key requests
+for a new pseudonymized input corpus. `--dry-run` does not write output.
+
+### Synthetic cassette fault injection
+
+```bash
+rerunner fuzz synthetic.jsonl -o synthetic-429.jsonl --strategy rate-limit --seed 42 --rate 0.5
+rerunner fuzz synthetic.jsonl -o synthetic-context.jsonl --strategy context-spill
+rerunner fuzz synthetic.jsonl -o synthetic-corrupt.jsonl --strategy corrupt-json
+rerunner fuzz synthetic.jsonl -o synthetic-abort.jsonl --strategy stream-abort
+```
+
+Use only sanitized, local, uncompressed JSONL cassettes. The output must be a
+new file in an existing directory. The command verifies the input hash chain,
+preserves request keys and entry ordering, regenerates the output hash chain,
+and never contacts an upstream provider. It emits eligible, mutated and total
+entry counts as JSON. `--rate` is a probability per eligible entry (0 to 1),
+not a fixed percentage. The same source bytes, seed and options produce the
+same output bytes.
+
+`rate-limit` (HTTP 429 with Retry-After) and `context-spill` (HTTP 400) support
+successful POST responses from the canonical OpenAI Chat Completions, OpenAI
+Responses and Anthropic Messages endpoints. `corrupt-json` truncates one
+valid string-encoded function argument in a buffered OpenAI Chat Completions
+or Responses payload while preserving the outer JSON envelope. Other
+providers, already-failed responses, and unsupported argument representations
+are not mutated. A strategy with no eligible entries fails without writing
+an output. These are synthetic representative error fixtures, not a guarantee
+of every provider's possible response.
+
+`stream-abort` supports text SSE streams with at least two recorded characters
+at the same three endpoints. It retains the first half of the recorded text (on Unicode character
+boundaries), preserving the retained chunk delays, and marks the response
+with `terminal_stream_fault: "connection_drop"`. Sync and async HTTPX replay
+yield the prefix then raise `httpx.RemoteProtocolError`; proxy replay sends an
+incomplete HTTP/1.1 chunked response and closes the connection without a
+terminating chunk. Normal streams still end normally.
+
+The optional fault field is omitted entirely when unset, so existing serialized
+entries and their SHA-256/HMAC chains remain unchanged. Fault-injected cassettes
+require a reader that supports the new field: older integrity-checking readers
+reject the changed hash, and older readers with verification disabled may
+ignore the field and replay an ordinary EOF. Use the supported HTTPX or proxy
+replay paths to exercise the injected transport failure. This does not change
+record-mode capture of real transport failures.
+
+### Synthetic load generation
+
+`rerunner load-gen` replays the HTTP interactions of a local, integrity-checked
+cassette once per concurrent session (1–100). Each session uses an independent
+replay-only mock proxy bound to loopback, preserving the order of its HTTP
+requests and isolating its replay cursors. No provider requests or redirects are made, recorded request headers are not
+forwarded, and tool executions or side effects are not performed. Non-HTTP steps
+are counted as skipped. Unsupported HTTP methods or base64 responses are rejected
+before the run. Strict request matching is used: a cassette whose sanitized
+request no longer matches its recorded key is reported as a replay mismatch.
+
+Use `--timeout` to set the socket I/O timeout in seconds (default: 10).
+The report contains request counts, HTTP errors (non-2xx recorded responses),
+replay mismatches, transport errors, end-to-end throughput (including mock server
+startup and shutdown), and nearest-rank p50/p95 request latency. The latency
+includes the complete response read, including streamed content; recorded
+timing is not simulated. Use `--json` for CI automation. The command exits
+nonzero on invalid input or any failed request. This measures the local replay
+stack, not the live provider or the agent's decision-making performance.
 
 ### Pre-commit cassette security audit
 

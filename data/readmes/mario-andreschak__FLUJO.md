@@ -11,7 +11,7 @@
 [**Install FLUJO ↓**](#-quick-install-recommended) · [**Explore features ↓**](#-key-features) · [**Watch the walkthrough →**](https://flujo.com.co/film/) · [**Website →**](https://flujo.com.co/) · [**Online demo →**](https://try.flujo.com.co/)
 
 [![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-3.49.8-green.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-3.49.9-green.svg)](package.json)
 
 </div>
 
@@ -31,7 +31,7 @@ Your workspace is stored on your computer. Cloud models and connected services r
 
 ## Quick install
 
-The installers set up FLUJO and useful tool runtimes such as Git, Node.js, Python, uv and ripgrep. They download dependencies and need an internet connection.
+The installers set up FLUJO and useful tool runtimes such as Git, Node.js, Python, uv and ripgrep. They download dependencies and need an internet connection. On Windows, FLUJO comes ready-made: nothing is built on your computer.
 
 **Windows installer:** [Download the latest flujo-setup.exe](https://github.com/mario-andreschak/FLUJO/releases/latest/download/flujo-setup.exe).
 
@@ -53,7 +53,7 @@ curl -fsSL https://raw.githubusercontent.com/mario-andreschak/FLUJO/main/scripts
 npx flujo-ai@latest
 ```
 
-Open [localhost:4200](http://localhost:4200) and keep the FLUJO server running. Some connected tools need additional runtimes or credentials. Shell installers follow the development branch by default; check the release notes for a Windows installer's version and channel.
+Open [localhost:4200](http://localhost:4200) and keep the FLUJO server running. Some connected tools need additional runtimes or credentials. The Windows installers install a released version; the Linux/macOS shell installer builds the development branch by default.
 
 [All installation choices](docs/start-here/install.md) · [Windows](docs/start-here/windows.md) · [Linux/macOS](docs/start-here/unix.md) · [npm](docs/start-here/npm.md) · [Docker](docs/start-here/docker.md) · [Build from source](docs/start-here/source.md)
 

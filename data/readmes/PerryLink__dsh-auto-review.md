@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-auto-review/main/docs/assets/dsh-auto-review-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-auto-review/main/docs/assets/dsh-auto-review-hero-zh-light.webp" width="100%" alt="dsh-auto-review 裁决夹：approval/request 认领 ai 策略请求，只读审查室（agent 子代理 / 本地 Phocinae）读取脱敏证据，返回 {decision, reason, riskLevel}；deny 的理由经 callId 回注被拒工具结果，fallback 走 rejected / delegate / allow-once">
-</picture>
+<a href="https://raw.githubusercontent.com/PerryLink/dsh-auto-review/main/docs/assets/dsh-auto-review-hero-real.png"><img src="https://raw.githubusercontent.com/PerryLink/dsh-auto-review/main/docs/assets/dsh-auto-review-hero-real.png" width="100%" alt="dsh-auto-review 真实截图：DSH Web GUI 会话头部 AI Review 动作打开的审查面板——State ON、本回合 AI 裁决/失败/缓存命中、累计统计与最近裁决空状态；上方完成一次真实回合，下方是 /auto-review status 命令输出"></a>
+
+*真实截图（2026-12-13，DSH Web GUI 1440×900）：会话头部 AI Review 面板由真实运行的 dsh-auto-review 渲染；此前的双主题示意 hero 仍保留在 `docs/assets/dsh-auto-review-hero-{zh,en}-{light,dark}.webp`。*
 
 # dsh-auto-review
 
-当前版本 `0.15.9`。
+当前版本 `0.15.12`。
 
 **让第二个模型在审批链上替你裁决——人类零点击，危险操作零漏网。**
 
@@ -40,9 +39,9 @@ dsh plugin --profile <name> add dsh-auto-review
 
 ## 它是什么
 
-![dsh-auto-review 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-auto-review/main/docs/assets/dsh-auto-review-demo.gif)
+![dsh-auto-review 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-auto-review/main/docs/assets/dsh-auto-review-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 当某个动作越过沙箱边界，`dsh-auto-review` 把审批决定交给第二个模型：一个只读审查子代理读取真实工作区（经 `read`/`glob`/`grep` 白名单）、已流式传出的工具调用参数（敏感值已脱敏）、请求理由与你的风险规则，返回结构化裁决 `{ decision, reason, riskLevel }`——人类无需批准任何事，也没有任何不安全的东西蒙混过关。拒绝裁决会把理由反馈给调用模型，让代理学会原因而不是盲目重试；每一次决策都能从会话日志重建。审查子代理默认由随包注册的只读 Agent Preset 组成；若宿主不提供 preset 注册服务或可挂载 preset 的 provider，审查会明确降级为无工具单次模型调用（见「三步上手」）。
 
@@ -378,7 +377,7 @@ Claude Desktop（`claude_desktop_config.json`）配置示例：
 | `reviewerTimeoutMs` | `60000` | 裁决截止时间；超时后应用 fallback 策略 |
 
 <details>
-<summary>完整配置表（32 个键）</summary>
+<summary>完整配置表（34 个键）</summary>
 
 | 键 | 默认值 | 含义 |
 |---|---|---|
@@ -401,6 +400,7 @@ Claude Desktop（`claude_desktop_config.json`）配置示例：
 | `reviewerTimeoutMs` | `60000` | 裁决截止时间；超时后应用 fallback 策略 |
 | `reviewerTools` | `[read, glob, grep]` | 旧 `start` 接缝的工具白名单（必须非空）；activation 路径由 Agent Preset 限定，随包 `auto-review-reader` 固定为 `read`/`glob`/`grep`，要改工具面请显式配置 `reviewerPreset` |
 | `fallbackPolicy` | `rejected` | 审查器失败时的策略：`rejected`（失败关闭）/ `delegate` / `allow-once` |
+| `denyPolicy` | `reject` | 审查器 deny 裁决的处理：`reject`（最终拒绝，默认）/ `ask`（继续交给人类审批链；审核记录保留 deny 但无 outcome，且不注入拒绝理由反馈） |
 | `maxReviewsPerTurn` | `10` | 每个开放轮次真实 AI 裁决的预算；超出后请求委派给人类 |
 | `maxFailuresPerTurn` | `10` | 每个开放轮次审查器失败的预算（默认等于 `maxReviewsPerTurn`） |
 | `reasonMaxChars` | `2000` | 审查理由与脱敏参数预览的上限 |
@@ -580,7 +580,7 @@ config:
 
 | 方面 | 状态 |
 |---|---|
-| 宿主 | DeepSeek Harness `dsh-v0.2.2-rc.4`（2026-11-18 验证）：`engines.dsh >=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`；P0 兼容路径已有回归测试。 |
+| 宿主 | DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12 核验）：`engines.dsh >=0.2.2-0 <0.3.0`；P0 兼容路径已有回归测试。 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | 平台 | 全部（宿主 answerer；可选 Web 审查面板，依赖会话投影能力） |
 | 模型 | 任意生成式模型（审查器默认继承会话代理的路由；`reviewerModel` 可覆盖），或本机非生成式的 `Phocinae-Largha-150M-v1` 决策模型（`reviewerBackend: phocinae`） |
@@ -609,7 +609,7 @@ pnpm pack                   # 发布产物
 
 仓库布局：`src/index.ts`（插件契约）· `src/config.ts`（Schemastery schema + 解析）· `src/runtime.ts`（answerer、命令、拒绝理由注入）· `src/review.ts`（审查编排、提示、净化）· `src/phocinae.ts`（可选的本地决策模型审查器）· `src/events.ts`（会话事件词汇 + 折叠）· `src/audit.ts`（宿主 `ignorable` 标记能力探测）· `src/projection.ts` + `src/projection-types.ts`（`autoReview` 会话投影）· `src/invariant.ts`（invariant 配套）· `src/eval/`（dsh-eval 引擎）· `eval/`（随附评估组合）· `bin/dsh-eval.mjs`（CLI 启动器）· `src/client/`（浏览器侧）· `test/` · `fixtures/`。
 
-基准复现：`node bench/phocinae-bench.mjs`（版本化命令集 [`bench/phocinae-commands.json`](bench/phocinae-commands.json)），结果见「实测数据」。配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python + Pillow），可重复执行。
+基准复现：`node bench/phocinae-bench.mjs`（版本化命令集 [`bench/phocinae-commands.json`](bench/phocinae-commands.json)），结果见「实测数据」。配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python + Pillow），可重复执行。README 的 hero 现为真实截图 [`docs/assets/dsh-auto-review-hero-real.png`](docs/assets/dsh-auto-review-hero-real.png)（2026-12-13，DSH Web GUI 0.3.0-rc.1，1440×900）；早期双主题 hero webp 与示意动图保留为 illustrative mockup。
 
 Topics：`deepseek-harness`、`dsh`、`dsh-plugin`、`cordis`、`approval`、`auto-review`、`second-model`、`ai-safety`、`sandbox`、`subagent`
 

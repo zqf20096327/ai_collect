@@ -96,7 +96,7 @@ link ─► yt-dlp (≤4K SDR + Opus) ─► Demucs voice isolation ─► Whisp
 
 | Surface | What you get |
 | --- | --- |
-| **Web app** (`clippy start`, http://127.0.0.1:7860) | chats on the left, the conversation in the middle; finished clips appear as playable cards with download, copy text and edit |
+| **Web app** (`clippy start`, http://127.0.0.1:7860) | chats on the left, the conversation in the middle; finished clips appear as playable cards with download, copy text, live **Style** studio (caption position, font, size, custom colours and safe-zone guides), prompt edit and post metrics |
 | **Chat agent** | understands requests in plain words and turns them into jobs: generate, more clips, edit clips (with attached images, music, video or LUTs), delete |
 | **Live progress** | queue position, a step bar (download, voice, transcript, timing, picking, render), percentage, detail (*Reading part 3 of 8*, *Clip 2 of 4*) and a self-calibrating time-left estimate |
 | **Command line** | `clippy clip` runs the same pipeline without the browser; `--only-select` + `--from-json` let you edit the plan by hand |
@@ -167,10 +167,11 @@ version with a **change card** listing what changed and a one-click **undo**.
 | speed | slow motion or faster, for the whole clip or a part (the voice keeps its pitch) |
 | format | 9:16 (TikTok, Shorts, Reels), 1:1 and 4:5 (feed posts), 16:9 (YouTube: the whole source frame) |
 | effects | punch-in zoom, shake, flash, dip to black, black and white, blur, vignette, at a word or a second |
+| hiding | blur or pixelate a face (it is followed) or a box of the frame, for a span (*"blur the face on the left from 0:10 to 0:20"*) |
 | stickers | any emoji in colour, with a pop, bounce, float or fade |
 | sound | music with ducking, sound effects (pop, ding, boom, click, whoosh, riser, bleep) or your own file at a moment, speech volume |
 | pictures and video | logo or image overlay, B-roll from an attached video (full frame or small), colour, LUTs |
-| sequence | intro / outro with a transition, other clips of the chat joined after this one |
+| sequence | intro / outro with a transition, other clips of the chat joined after this one (a join can lead or lag its sound by up to 0.5 s: J-cut, L-cut) |
 | other | framing, dead-air cutting, sound processing, post title, undo |
 
 Rendering is split in two: the camera-framed **base** is rendered once per cut and cached, every later caption,
@@ -269,6 +270,53 @@ tiny question. The choice, the model of each mode and an OpenRouter key are kept
 repository); a key is never shown again, and the AI can only be changed on the computer that runs Clippy. The two
 subscription modes run the tools without tools or file access of their own and without an API key; their use counts
 against your subscription's limits.
+
+*The model catalogue.* `GET /api/llm/providers` tells for each provider whether it is configured and ready, its plan
+when it reports one, and whether it is cooling down after a failure; `GET /api/llm/catalog` (`?provider=`) lists the
+models each provider offers: the installed Ollama models with their size, OpenRouter's free ones, the model names
+Clippy offers for the Claude and Codex subscriptions (cost `subscription`), and always the default and the saved one,
+marked when not installed. The Claude plan is shown when `claude auth status` reports it; Codex's tool reports none, so
+its tier is never marked as verified. Only the report's plan name is read, never a token or an auth file. The models in your local Hugging Face cache
+(`HF_HUB_CACHE`, else `HF_HOME/hub`, else `~/.cache/huggingface/hub`) are listed too, also at `GET /api/llm/local/hf`, but
+only as information: nothing serves them, so Clippy cannot call them. A provider's list is kept for a while and shown as stale when a
+refresh fails; saving the AI settings drops it, and a refresh (`?refresh=true`, `POST /api/llm/catalog/refresh`) is
+possible only on the computer that runs Clippy. No key is ever part of an answer. A model that reads pictures carries the capability `vision` there, set only where the
+provider's own listing says so (Ollama's `capabilities`, OpenRouter's `architecture.input_modalities`, Anthropic's
+`capabilities.image_input`); the OpenAI and Gemini lists say nothing about it, so they never get one.
+
+A chain step that names a model the provider no longer lists (an Ollama model you removed, a free OpenRouter model that
+was withdrawn) is skipped when the chain is built and the next step answers; the provider's entry in
+`GET /api/llm/providers` carries a `notices` list that says which step was left out. Only a fresh listing can do that: a
+list that cannot be read, or an old one, never drops a step, a step without a model is never judged, and a chain whose
+every step is gone is left as it is so the call reports the real problem.
+
+*Looking at the picture.* The edit planner can be shown a few frames of the clip (at most 6, long side at most 512
+pixels) when it plans an edit: the chat option `edit_vision`, off by default, or `"options": {"edit_vision": true}` in an
+edit job's payload, and only for a chain step whose model has the capability `vision` (Ollama, OpenRouter and Anthropic
+steps can be sent pictures; every other step is asked the same question without them). See
+[docs/quality.md](docs/quality.md#planning-an-edit-with-the-picture-off-by-default).
+
+A step of a chain can ask for an `effort` (`low`, `medium` or `high`) where its provider takes one; the catalogue lists
+the efforts of each model, and a step asking for one the provider cannot give is refused when the chain is saved. For
+Claude it is passed to the app's `--effort` option. For Ollama it steers the reasoning: `low` never reasons, `medium`
+reasons where the step asks for it within about 2000 tokens, `high` always reasons. For OpenRouter it is sent as
+`reasoning.effort`, only for a model whose own listing advertises it (`reasoning.supported_efforts`); Anthropic's models
+advertise theirs in their model list and it goes out as `output_config.effort`. Codex, OpenAI and Gemini take none, and a
+step without an effort behaves as it always did.
+
+*Providers that bill every call.* Anthropic (`anthropic`), OpenAI (`openai_api`) and Google Gemini (`gemini`) can be used
+with your own API key, but only on purpose: they are never part of a default chain or a preset, never the single AI of
+`clippy llm`, and Clippy makes no call to them (not even to list their models) until you have stored the key in
+*Settings* and put the provider into a chain yourself. The key is kept in `data/web/llm.json` like the OpenRouter key
+and is only ever shown masked (`GET /api/llm` lists them apart from the modes, under `metered`); a key in the environment never turns one of them on. Their models, listed from the
+provider's own model list, are marked `metered` in the catalogue and each has no default: you choose the model. They
+fail over like any other step, so a rate limit, a refused key or an outage moves the chain on to its next step.
+
+*Jobs through the API.* `POST /api/jobs` starts a generate job in a chat of its own from `{mode, source | sources[],
+prompt, options}` and `GET /api/jobs/<id>` returns its `state` (`queued`, `running`, `retrying`, `needs_source`, `done`,
+`failed`, `cancelled`), the `reasons` when no clip was good enough, and the clips made. The modes are `podcast_clip` (the
+default), `funny_montage` and `custom_edit`; see [docs/quality.md](docs/quality.md#modes-of-a-generate-job). Both calls
+work only on the computer that runs Clippy, need the `X-Clippy-Request` header, and take public links only.
 
 ## Configuration
 

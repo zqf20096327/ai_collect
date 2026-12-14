@@ -98,6 +98,20 @@ the tool description and the block `silica-core setup claude` writes say so. The
 contract, the reply shapes and the acceptance checks are in
 [TOOLS.md](TOOLS.md). Nothing needs an API key or a network.
 
+## Library
+
+```python
+from silica_core import Engine
+eng = Engine("path/to/folder")
+eng.search("compaction", within=["projects/lsm"])
+eng.read("projects/lsm/notes.md", section="Flush", within=["projects/lsm"])
+eng.files(within=["projects/lsm"])
+```
+
+One `Engine` is live per process: constructing another retires the first.
+`within` scopes the statistics too: a scoped reply's scores, counts and word lists are computed over the listed files alone.
+Outside `within` a file reads as missing.
+
 ## How search says no
 
 A ranked list always has a top, even when the corpus does not answer. Three
@@ -197,7 +211,8 @@ for anything else. The server serves the folder the client opens in;
 Every written block, and the Claude Code plugin, run `silica-core mcp --retrieval
 local-hybrid`: `potion-retrieval-32M` in the server process, index and
 vectors built in the background at start, the search lexical and `dense:
-warming` until they land. Nothing leaves the machine; the one download is
+warming` until they land; on later starts the first search waits up to 3 s for
+the vectors on disk. Nothing leaves the machine; the one download is
 the model, once. `npx skills add kiycoh/silica-core` installs the skills (the one
 that tells an agent when to reach for the tools, and five that explain,
 summarize, compare, schematize and diagram from the indexed documents), and
@@ -354,4 +369,6 @@ is for.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+AGPL-3.0-only: see [LICENSE](LICENSE). Running silica-core as it ships, from the command line, as an MCP server or behind an agent harness, costs nothing for any purpose, paid work included, and neither does building on it inside your own organization. A closed product or service built on it, by importing it or by reusing its code, needs a commercial license: see [LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md).
+
+Versions up to and including 0.14.1 were released under MIT and remain under it.

@@ -104,6 +104,13 @@ go run ./cmd/la config set models.endpoints.chat.credential_ref openai-main
 go run ./cmd/la config set agent.enable_citations true
 ```
 
+首次对话前先授权 sandbox 模式。新 home 没有默认模式，未授权时所有对话都会被拒绝（`sandbox mode is not authorized`），`init` 不会代为授权。进入 REPL 后输入一次 `/set dev`（终端命令在宿主执行）。`workspace-write` 和 `iso` 需要会话有明确的工作目录，用法见 [sandbox 模式](docs/sandbox-modes.md)：
+
+```bash
+go run ./cmd/la chat
+# 在 REPL 中输入：/set dev
+```
+
 开始一次本地对话：
 
 ```bash
@@ -165,6 +172,16 @@ docker compose -f docker-compose.prod.yml up -d luckyagent
 docker compose -f docker-compose.prod.yml --profile telegram up -d
 docker compose -f docker-compose.prod.yml --profile napcat up -d
 ```
+
+镜像启动时不会授权 sandbox 模式，未授权的对话都会被拒绝。首次部署后授权一次：
+
+```bash
+# 生产环境在 compose 后加 -f docker-compose.prod.yml
+docker compose exec -it luckyagent luckyagent chat
+# 在 REPL 中输入：/set dev
+```
+
+也可以在已接入的 Telegram/QQ 里发送 `/set dev`。授权保存在数据卷里，重建容器后仍然有效。
 
 不要把 README 中的简短命令当作完整生产配置。生产部署前应按照部署知识库确认 `HOME`、配置挂载、`server.addr`、端口、防火墙、访问白名单和网关 token。
 
@@ -232,6 +249,8 @@ Agent 的行为 prompt 位于：
 ```
 
 常见文件包括 `SOUL.md`、`AGENTS.md`、`core.md`、`tool_policy.md`、`skill_policy.md` 和 `memory_policy.md`。修改 prompt 后，后续请求会使用新的内容，通常不需要重新编译程序。
+
+在 `lh serve` 和 `lh msg-gateway start` 中，Agent 每隔配置轮询间隔（5 秒）检查 `soul_path` 指向的 SOUL 文件，修改时间或大小变化后用于后续轮次；`AGENTS.md` 在构造提示词时按修改时间和大小读取。`skills.dir` 下的技能增删改在目录稳定一个轮询间隔后重新加载，`skills.dir` 和 `skills.auto_enable` 的变化在下一次轮询重新加载；新目录解析失败时保留上一代技能。新一代加载前已经发出的、指向被移除技能工具的调用会返回找不到工具。插件的安装、启用和信任变化仍需重启。
 
 本地开发或测试时，可以隔离运行目录：
 

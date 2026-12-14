@@ -90,9 +90,9 @@ The Web workbench uses one GXW import flow and supports mixed-language POU switc
 
 | Language | Typical GXW edits |
 | --- | --- |
-| Ladder | Edit existing instructions and networks, operands, labels, and comments |
+| Ladder | Edit instructions, networks, operands, labels and comments. Inspect decode gaps by network and FB pin bindings by instance. Use `edit_gxw_project` in a labelled simple project to create a Ladder FB and wire multiple instances with BOOL pins. |
 | ST | Edit Program, FB, and FUNCTION bodies and declarations; check affected callers when interfaces change |
-| FBD | Edit networks, objects, connections, and existing FB instances; use `create_fbd_candidate` with `operation="create_st_fb"` to create an ST FB or `operation="import_library"` to transfer supported ST library implementations (excluding FBD library bodies) |
+| FBD | Edit networks, objects, connections and FB instances. Use `create_fbd_candidate` offline to create an ST FB with its interface and body (`create_st_fb`) or register an empty FBD FB in a saved project (`create_fb`). |
 | SFC | Edit supported charts, steps, transitions, actions, child sources, and project registrations |
 
 ![GX Works2 GXW editing examples showing a ladder diagram, ST source, FBD networks, and an SFC chart](resources/assets/feature-languages-en.png)
@@ -211,3 +211,11 @@ For specification-driven generation, read `get_project_spec`, submit `changes` t
 Before commissioning any machine, verify generated logic against the actual CPU, wiring, operating modes, and mechanical limits, and validate the project in the corresponding GX editor before writing through vendor software. Emergency stops, safety interlocks, and overtravel protection must be implemented in independent hardware safety circuits or safety systems.
 
 Originally created by [Arienax](https://github.com/Arienax). Contributor-owned source is licensed under [AGPL-3.0](LICENSE). See [license scope](LICENSE-SCOPE.md), [third-party notices](THIRD_PARTY_NOTICES.md), and [NOTICE](NOTICE). [Contributing](CONTRIBUTING.md) · [Issues](https://github.com/Arienax/gxworks-agent/issues)
+
+---
+
+## ☕ Buy me a coffee
+
+If GXWorks Agent has saved you time, you can buy me a coffee on [Afdian](https://ifdian.net/a/arienax) or scan the code below with WeChat. Thanks for your support!
+
+<img src="resources/assets/wechat-reward.jpg" width="320" alt="WeChat tip code">

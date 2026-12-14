@@ -23,6 +23,10 @@ CairnMark puts local and hosted model providers in one browser interface. Reques
 
 ---
 
+<img src="./manual/homepage.jpg" width="85%" alt="Dashboard">
+
+---
+
 ## Highlights
 
 - **Tabbed chats** and **response tabs**: run parallel conversations, and answer one prompt again with another model or settings. Individual per tab settings for generation parameters.
@@ -43,7 +47,7 @@ CairnMark puts local and hosted model providers in one browser interface. Reques
 
 ### Model setup
 
-<img src="manual/setup-models.jpg" width="50%" alt="Model setup workspace">
+<img src="manual/setup/setup-models.jpg" width="50%" alt="Model setup workspace">
 
 Connect llama.cpp, vLLM, major hosted APIs, or a custom OpenAI-compatible endpoint. Discover model catalogs, switch models on and off individually, check live reachability, and keep hosted API keys encrypted at rest.
 
@@ -51,7 +55,7 @@ Connect llama.cpp, vLLM, major hosted APIs, or a custom OpenAI-compatible endpoi
 
 ### Chat workspace
 
-<img src="manual/homepage.jpg" width="50%" alt="Chat workspace">
+<img src="./manual/chat/chat-main.jpg" width="50%" alt="Chat workspace">
 
 Chat with any enabled model using saved system prompts, generation controls, streaming Markdown, attachments, and context metering. Save, import, and export conversations. Failed requests stay visible as diagnostic replies with the full request body.
 
@@ -69,7 +73,7 @@ Templates use the same pages, controls, HTML, and JavaScript. Only the matching 
 
 ### MCP tools
 
-<img src="manual/tool-setting.jpg" width="50%" alt="MCP tool setting">
+<img src="manual/tools/tool-setting.jpg" width="50%" alt="MCP tool setting">
 
 Global, service, and subtool switches limit what the model can call. Execution limits, tool-use policy, and webpage-preview settings are saved locally. Each reply shows which tools it used.
 
@@ -85,7 +89,7 @@ Global, service, and subtool switches limit what the model can call. Execution l
 
 ### Benchmark creation and checking (work in progress)
 
-<img src="manual/create-benchmark.jpg" width="50%" alt="Benchmark creator">
+<img src="manual/benchmark/create-benchmark.jpg" width="50%" alt="Benchmark creator">
 
 Generate benchmark JSON from topics and custom prompts, organize files by category and difficulty, edit metadata, and run every request against an enabled model.
 

@@ -8,7 +8,7 @@ It runs Qwen4-35B-A3B on an 8 GB Mac by streaming experts from the SSD. The mode
 </p>
 
 <p align="center">
-<a href="https://github.com/ferdinandobons/pockettitan/releases/tag/v0.3.1"><b>Latest pre-release · v0.3.1</b></a> · <a href="CHANGELOG.md">Changelog</a> · <a href="#quick-start"><b>Quick start</b></a> · <a href="#no-shortcuts">No shortcuts</a> · <a href="#why-not-just-a-small-model">Why not a small model?</a> · <a href="#fast-or-exact-every-engine-chooses">Fast or exact</a> · <a href="#use-it-from-apps">Use it from apps</a> · <a href="#results-in-detail">Results</a> · <a href="#how-it-works">How it works</a> · <a href="#faq">FAQ</a>
+<a href="https://github.com/ferdinandobons/pockettitan/releases/tag/v0.4.0"><b>Latest pre-release · v0.4.0</b></a> · <a href="CHANGELOG.md">Changelog</a> · <a href="#quick-start"><b>Quick start</b></a> · <a href="#no-shortcuts">No shortcuts</a> · <a href="#why-not-just-a-small-model">Why not a small model?</a> · <a href="#fast-or-exact-every-engine-chooses">Fast or exact</a> · <a href="#use-it-from-apps">Use it from apps</a> · <a href="#results-in-detail">Results</a> · <a href="#how-it-works">How it works</a> · <a href="#faq">FAQ</a>
 </p>
 
 | Test machine | RAM during generation | Decode speed | MMLU (1,000 questions) |
@@ -81,6 +81,8 @@ On larger Macs, `pockettitan doctor` warns when the estimated memory needed at f
 ### 3. Start a chat
 
 Standard chat can send searches to Bing and open public HTTPS pages automatically. Local file actions require approval. For a private chat without web or file tools, replace the last line with **`pockettitan --offline`**.
+
+To try fewer speculative SSD reads during generation, use `pockettitan --prefetch-history` with Qwen4 GSQ. This experimental option is off by default. It leaves the model weights and expert selection unchanged. See [engine options](docs/USAGE.md).
 
 Once the check says `ready`, open Terminal in any folder and run this command. No environment activation is needed.
 

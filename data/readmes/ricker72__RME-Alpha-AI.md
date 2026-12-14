@@ -1,742 +1,731 @@
 <p align="center">
-  <img
-    width="100%"
-    alt="RME Alpha AI animated banner"
-    src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:0D1117,35:4C1D95,70:7C3AED,100:22D3EE&amp;height=260&amp;section=header&amp;text=RME%20Alpha%20AI&amp;fontSize=64&amp;fontColor=FFFFFF&amp;animation=fadeIn&amp;fontAlignY=36&amp;desc=AI-powered%20OpenTibia%20map%20editor&amp;descAlignY=58&amp;descSize=20"
-  />
+
+# 🗺️ RME Alpha AI
+
+[![Version](https://img.shields.io/badge/version-v1.0.5--alpha-blue?style=for-the-badge&logo=github)](ReleaseNotes.md)
+[![License](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.11+-yellow?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![PySide6](https://img.shields.io/badge/PySide6-6.8+-orange?style=for-the-badge&logo=qt&logoColor=white)](https://doc.qt.io/qtforpython/)
+[![Status](https://img.shields.io/badge/status-active_development-brightgreen?style=for-the-badge)](ReleaseNotes.md)
+[![Client](https://img.shields.io/badge/client-15.33.8f27df-6a5cff?style=for-the-badge)](ReleaseNotes.md)
+[![Privacy](https://img.shields.io/badge/privacy-100%25_local-brightgreen?style=for-the-badge&logo=shield)](ReleaseNotes.md)
+
+**An AI-powered map editor and assistant for OpenTibia.**
+*The classic Remere's Map Editor workflow, rebuilt with semantic planning, visual validation and RME visual parity.*
+
 </p>
 
 <p align="center">
-  <a href="https://github.com/ricker72/RME-Alpha-AI/releases/latest">
-    <img src="https://img.shields.io/github/v/release/ricker72/RME-Alpha-AI?include_prereleases&amp;sort=semver&amp;style=for-the-badge&amp;logo=github&amp;color=7C3AED" alt="Latest release">
-  </a>
-  <a href="https://github.com/ricker72/RME-Alpha-AI/actions/workflows/ci.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/ricker72/RME-Alpha-AI/ci.yml?branch=main&amp;style=for-the-badge&amp;logo=githubactions&amp;logoColor=white&amp;label=CI" alt="CI status">
-  </a>
-  <a href="https://github.com/ricker72/RME-Alpha-AI/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/ricker72/RME-Alpha-AI?style=for-the-badge&amp;color=22C55E" alt="MIT License">
-  </a>
-  <img src="https://img.shields.io/badge/Python-3.11%20to%203.14-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="Python 3.11 to 3.14">
-  <img src="https://img.shields.io/badge/PySide6-6.8%2B-41CD52?style=for-the-badge&amp;logo=qt&amp;logoColor=white" alt="PySide6 6.8+">
-  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=for-the-badge&amp;logo=windows11&amp;logoColor=white" alt="Windows 10 and 11">
+  <img width="800" height="400" alt="Rme01" src="https://github.com/user-attachments/assets/f301706d-a9fc-43c1-b30b-228c73e079d2" />
 </p>
+
+---
+
+## 📑 Contents
+
+- [🚀 What is RME Alpha AI?](#-what-is-rme-alpha-ai)
+- [✨ Key features](#-key-features)
+- [👾 Creatures, NPCs & spawns](#-creatures-npcs--spawns)
+- [🧭 RME parity highlights](#-rme-parity-highlights)
+- [🗺️ Supported client versions](#️-supported-client-versions)
+- [🤖 The AI Planner](#-the-ai-planner)
+- [🔄 Material Sync system](#-material-sync-system)
+- [🌙 Subcore Lua + Lua Studio](#-subcore-lua--lua-studio)
+- [🗂️ Nueva Paleta + Inspector SQLite](#-nueva-paleta--inspector-sqlite)
+- [🧹 Herramientas de limpieza](#-herramientas-de-limpieza)
+- [🔌 MCP servers](#-mcp-servers)
+- [📡 Live](#-live)
+- [🛡️ Privacy](#️-privacy)
+- [🔥 House Creator → Extension](#-big-news-house-creator-becomes-an-extension)
+- [🆕 What's new in v1.0.5-alpha](#-whats-new-in-v105-alpha)
+- [🖥️ Requirements](#️-requirements)
+- [⬇️ Download & verify](#️-download--verify)
+- [🧭 Getting started](#-getting-started)
+- [📊 Project status](#-project-status)
+- [👤 Creator](#-creator)
+- [📄 License](#-license)
+
+---
+
+## 🚀 What is RME Alpha AI?
+
+An **early-stage** map editor for OpenTibia that **merges the power of RME with artificial intelligence**. Its goal is to evolve the classic mapping workflow by adding:
+
+- 🤖 **AI assistant** to generate and validate structures.
+- 🧠 **Semantic planner** that understands biomes, houses, spawns and quests.
+- ✅ **Automatic validation** of maps (OTBM) and visual error detection.
+- 🎨 **Smart brush system** with auto-bordering.
+- 🌙 **Subcore Lua + Lua Studio** — runtime sandboxed con API `app/Map/Tile/Brushes/Selection/Position`, escritura atómica con undo.
+- 🗂️ **Nueva Paleta + Inspector SQLite** — segundo dock flotante; inspector read-only de `materials.db` (schema v6).
+- 🧹 **Herramientas de limpieza** — Map Cleanup, Remove Corpses, Unreachable, Invalid Houses, Modified State (con confirm y undo).
+
+This *alpha* is built for testing, feedback and continuous improvement. Every update brings generated-map quality closer to that of an **expert human mapper**.
+
+[![Watch video](https://ejemplo.com/miniatura.jpg)](https://www.image2url.com/r2/default/videos/1784798715343-bbcb278a-c6a2-4b6f-9879-5d6c9062000e.mp4)
+
+<img width="1919" height="1019" alt="Screenshot_1" src="https://github.com/user-attachments/assets/aa529d8c-914b-4d83-b92a-213f65fdfc56" />
+
+---
+
+## ✨ Key features
+
+| Icon | Feature |
+|------|---------|
+| 🧩 | **Semantic planning** of biomes, houses, spawns, NPCs and quests. |
+| 🤖 | **AI Planner** with support for Ollama, OpenRouter and PaxSenix — 100% híbrido (cualquier `appearances-*.dat`). |
+| 🔍 | **OTBM validation** and automatic error correction. |
+| 🖌️ | **Smart brushes** and material-based auto-bordering. |
+| 📊 | **Knowledge base** (SQLite) for learning and recommendations. |
+| 🎯 | **Multi-model consensus** for better decisions. |
+| 🖥️ | **Modern, responsive GUI** built with PySide6 (Qt). |
+| 👾 | **True creature rendering** — official looktype registry + your server's Lua, readable NPC labels, spawn icons. |
+| 🔍 | **RME-style dialogs** — Jump, Search, Replace and Map Properties with the Remere layout. |
+| 🏠 | **House gallery** by official name with live sprite previews and mini-viewport. |
+| 💡 | **RME-parity lighting** with Light Control HUD (intensity, shadow, collision-aware occlusion). |
+| 🎞️ | **Canary-faithful animations** with frame cache, preview toggle and speed control. |
+| 🖱️ | **Creature context menu** — Select Npc/Monster plus Npc/Monster Properties dialogs. |
+| ⚡ | **Frame-cached viewport** with progressive chunk rendering for large maps. |
+| 🛡️ | **Privacy HUD** (`About › Privacidad`) with local-first guarantees. |
+| 🔌 | **Local MCP bridge** (STDIO) with certified, validated operations only. |
+| 🌙 | **Subcore Lua + Lua Studio** — sandboxed runtime, API app/Map/Tile/Brushes/Selection/Position, atomic writes with undo. |
+| 🗂️ | **Nueva Paleta + Inspector SQLite** — segundo dock flotante, inspector read-only de `materials.db` schema v6. |
+| 🧹 | **Herramientas de limpieza** — Map Cleanup, Remove Corpses, Unreachable, Invalid Houses, Modified State (con confirm y undo). |
+| 🌐 | **Hybrid client support** — 10 versiones Dudantas (13.20–15.25) sin inventar IDs. |
+
+---
+
+## 👾 Creatures, NPCs & spawns
+
+Monsters and NPCs render exactly where RME puts them — with outfits resolved from the bundled official registry (1834 monsters + 1080 NPCs), falling back to your server's `monster/` + `npc/` Lua directories from Preferences:
+
+```diff
++ File sidecars (<map>-monster.xml / <map>-npc.xml) load with upstream RME discard rules
++ Indexed OTBM chunks propagate creatures AND spawns into every tile (no more black squares)
++ Unknown looks fall back to outfit 197 (the Carl-bot tribute, upstream BlitCreature parity)
++ NPC labels: OTClient-blue bold + HP bar + soft plate, anchored to the real sprite head
++ Spawn centers: custom 16 px semi-transparent icons on their own layer, always under the creature
++ Right-click: Select Npc / Select Monster + Npc/Monster Properties (name, spawn time, direction)
+```
+
+> [!TIP]
+> Spawns stay visible without covering creatures, and per-kind toggles (`Show monsters / NPCs / monster spawns / NPC spawns`) work independently.
+
+---
+
+## 🧭 RME parity highlights
+
+| Area | Parity delivered |
+|:-----|:-----------------|
+| 🔍 Dialogs | `Jump to Item` (`Ctrl+J`), `Search for Item` (`Ctrl+F`), `Replace Items` (`Ctrl+Shift+F`), `Map Properties` (`Ctrl+P`) — 4-column Remere layout, 32 px icons, real names |
+| 🏠 Houses | Official names from `world-house.xml`, real sprite previews, floor −/+, 2D rotation, live mini-viewport |
+| 🗺️ Minimap | Floor buttons that always respond |
+| 💡 Light | Single scene-level pass from item flags; `View > Lights > Light Control…` (`Shift+Alt+L`): 0–100% light/shadow, wall occlusion via the client's own `unsight` flag |
+| 🎞️ Animation | `appearances.proto` loop types, per-phase timing, sync + random-start clocks, static-base/animated-overlay fast path |
+| 🖌️ Brushes | Ground/wall/door/carpet/table/doodad + flag tools with real flags; kind-checked creature erasers |
+| 🧱 Viewport | Progressive chunks, LRU pixmap caches, deadline-ordered animation refresh |
+| 🛡️ Safety | OTBM gate (magic, 512 MiB cap, rate limiting), guarded XML parsing everywhere |
+
+---
+
+## 🗺️ Supported client versions
+
+Client packs are **fingerprinted by their `appearances-*.dat` hash** — the editor always resolves materials, brushes and IDs against the pack you actually loaded. Unknown packs report hash + counts instead of being guessed.
+
+| Version | Status |
+|---------|--------|
+| **15.24 Targuna** | ✅ Base materials, fallback for every version |
+| **15.30 (Summer 2026)** | ✅ Dedicated `data-15.30` tree + items overlay |
+| **15.33 (CipSoft)** | ✅ Dedicated `data-15.33` tree + items overlay |
+| **15.33.b21348 (live)** | ✅ Fingerprinted live build, full `data-15.33` inheritance |
+| **15.33.4b397e** | ✅ Fingerprint desde `package.json.version`, 43 518 objetos + 5 084 hojas |
+| **15.33.8f27df (live client)** | ✅ Hereda el árbol completo `data-15.33`; delta vs 15.30: +2 objetos |
+| **Dudantas OTClient 13.20–15.25** | ✅ Hybrid filter (10 tags, no hashes invented) |
+
+> [!NOTE]
+> `Supported versions` lists every registered asset profile as `active` / `registered` / `missing`, plus `unidentified` rows for new packs. AI proposals carry the active-client context so models only cite IDs present in your pack.
+
+---
+
+## 🤖 The AI Planner
+
+The **Planner** connects to different AI providers to assist with map generation and review:
+
+- **Ollama** (local)
+- **OpenRouter** (multi-model, cloud)
+- **PaxSenix** (specialized service)
+
+With **automatic selection** and **multi-model consensus** modes to:
+
+- Review building proposals.
+- Detect visual and density errors.
+- Tune biomes and structures.
+- Improve generation logic.
+
+**100% híbrido:** el planner, AI Studio y el materializador semántico ya no resuelven contra el catálogo completo sin filtrar. Solo exponen los brushes visibles en el pack activo, leídos de su propio `appearances-*.dat`. Cualquier versión —curada, dudantas o futura— trabaja con sus materiales correspondientes.
+
+**IA construye casas:** la IA manda `layers: ["houses"]` + `house: {name, rent?}` y el core genera el ID (los IDs mandados por la IA se rechazan), valida solape, un solo piso, nombre y entrada transitable, pinta `house_id`, crea el registro y audita con rollback total ante cualquier fallo.
+
+**Respawns en áreas:** selector de área semántica → HUD con nivel, perfil (`easy/balanced/hard/raid`), Analizar, Generar preview y Aplicar transacción. El core elige los monstruos del catálogo oficial y solo aplica tras validación de accesibilidad.
+
+> ⚠️ **Important:** models **never write item IDs directly**. Every proposal goes through material catalogs, certified brush engines, OTBM validation and visual QA. This keeps generated maps compatible and playable.
+
+The Planner is **100% hybrid**: it works against any `appearances-*.dat` (curated, dudantas or future), exposing only brushes visible in the active pack.
+
+---
+
+## 🔄 Material Sync system
+
+The **Sync Materials** HUD updates the versioned trees from your active Tibia client folder:
+
+- **Targets:** `items_xml` · `tilesets` (~100 files) · `brushs` (16 files) · `borders`
+- **Read-only-first:** Scan reports `dead_refs` vs `new_ids` — nothing writes without a confirmed diff, every write keeps a `.bak` backup
+- **Safety rules:** client folder is read-only, `resources/materials` (15.24 base) is untouchable, fluid OTB IDs 1–20 excluded
+- **AI-assisted curation** (free models only, key in memory/env only) with valid/rejected accounting
+
+---
+
+## 🌙 Subcore Lua + Lua Studio
+
+Runtime **lupa** sandboxed con API `app/Map/Tile/Brushes/Selection/Position`:
+
+- Escritura atómica con undo.
+- Menú Lua antes de About.
+- HUD flotante: editor con highlight, run, consola, referencia API, autocomplete, lint, formateo, brackets arcoíris, navegador ƒx, botón limpiar.
+
+---
+
+## 🗂️ Nueva Paleta + Inspector SQLite
+
+Segundo dock flotante con:
+
+- Inspector read-only de `materials.db` (schema v6): Summary, Brushes, Tilesets.
+- Nueva paleta independiente para explorar materiales y brushes.
+
+---
+
+## 🧹 Herramientas de limpieza
+
+Todas con confirm y undo:
+
+- **Map Cleanup**
+- **Remove Corpses** (tileset Corpses, respeta complejos)
+- **Unreachable** (caja RME 21×17)
+- **Invalid Houses** (town huérfano + unassign)
+- **Modified State**
+
+---
+
+## 🔌 MCP servers
+
+Local STDIO bridge (`mcp_server.py`) proxied to the running Qt process over authenticated local IPC:
+
+- **Semantic operations only** — models never get a raw tile/OTBM write primitive
+- **Tools:** `rme_open_map` · `rme_planner_query` · `rme_create_proposal` · previews · block approval (`confirm=true` + `RME_MCP_ALLOW_APPROVAL=1`) · validated CLI batch specs
+- **Multi-client safety:** proposals carry an owner — a second client can't touch another client's proposal (fail-closed)
+
+---
+
+## 📡 Live
+
+Top-level `Live` menu (`Ctrl+Shift+L`) with a floating HUD: local session handshake, peers, cursor sharing and chat — packet types verbatim from RME's `live_packets.h`, honestly labeled while networking lands.
+
+---
+
+## 🛡️ Privacy
+
+`About › 🔒 Privacidad` opens an animated floating HUD with our guarantees:
+
+| Guarantee | Meaning |
+|:----------|:--------|
+| 🔒 100% local | Maps, preferences and knowledge live on your PC — no accounts, no user-data storage |
+| 🚫 Zero third parties | No telemetry, no tracking, no analytics |
+| 🤖 Memory-less AI | Models never store your maps, prompts or keys |
+| 🔑 Keys stay safe | API keys only in memory / env vars / OS secret store — audited by `secret_guard.py` on every package |
+| 📦 Clean distribution | Binaries only via GitHub Releases with SHA-256; the repo never receives builds (95 MiB gate) |
+
+---
+
+## 🔥 Big news: House Creator becomes an extension
+
+> [!IMPORTANT]
+> The in-product **House Creator is removed** in `v1.0.3-alpha` — not cut, **graduated**. Inside RME Alpha AI it was hitting its limits; as a dedicated **extension** it has far greater potential.
+
+| 🏗️ Coming in the extension | ✨ |
+|:---------------------------|:---|
+| 📐 House blueprints | Design real **plans** first, then materialize |
+| 🎨 Designs & decorations | Curated presets + smart decoration passes |
+| 🏢 Sublevels | Basements, upper floors, split levels |
+| 🏠 Roofs | Pitched, flat and Tibia-style roofs |
+| 🌿 Patios & balconies | Terraces, railings and access |
+| 🧩 More combos | Wider tile / ground / wall choice per style |
+
+Your existing houses and maps are 100% safe. The extension will be announced here. 🔔
+
+---
+
+## 🆕 What's new in v1.0.5-alpha
+
+### Rev. 14
+- 🐢 **Doodad `turtle` vuelve a pintar** — `thickness="1/500"` se trata como conteo de objetos con piso 1, no como probabilidad por tile.
+- 🔎 **Select RAW abre su paleta** — materializa `RAW Palette` antes de buscar el combo.
+- 📦 **Pack Tibia `15.33.4b397e`** — huella registrada desde `package.json.version`; carga 43 518 objetos + 5 084 hojas.
+- ✅ **Verificación** — regresiones dirigidas 80 passed / 2 skipped; suite completa 617 passed / 3 skipped; `secret_guard` PASS.
+
+### Rev. 13
+- 🧱 **RAW universal + borders 4621–4632** — cualquier ID del pack activo sin entrada de catálogo obtiene RAW sintético validado.
+- 🖱️ **Menú paridad RME** — `Rotate item`, `Open/Close door`, `Select House`.
+- 🚪 **Properties** — campo Door ID (0–255, solo house tiles) + fix crash de `get_item_type_info`.
+- 📥📤 **Import Monsters/NPCs + Export Minimap/Tilesets**.
+- 🧹 **Herramientas de limpieza** — Map Cleanup, Remove Corpses, Unreachable, Invalid Houses, Modified State.
+- 🔍 **Reload (F5) + Find Monster** — búsqueda de monstruos por nombre, tope 2000.
+- 🪟 **Nueva Paleta + SQLite Inspector** — inspector read-only de `materials.db` schema v6.
+- 🌙 **Subcore Lua + Lua Studio** — runtime lupa sandboxed, API `app/Map/Tile/Brushes/Selection/Position`, escritura atómica con undo.
+- ⚡ **Paneo fluido** — índice espacial de áreas + extracción de chunks en worker.
+- 🏠 **Tinte casa/PZ Multiply por píxel** — modulación de textura paridad RME.
+
+### Rev. 12 (ya documentada en v1.0.3-alpha)
+- ⬛ Fix cuadros negros en NPC/monstruos · 🏷️ Nombres de NPC legibles · 👁️ Iconos de spawn bajo la criatura · 🖱️ Clic derecho en criaturas · 📦 Pack `15.33.b21348` · 🛡️ About › Privacidad HUD.
+
+📜 Full history lives in [`ReleaseNotes.md`](ReleaseNotes.md) (rev. 1 → rev. 14).
+
+<img width="1919" height="1024" alt="Screenshot_2" src="https://github.com/user-attachments/assets/acce6923-3ab9-4996-a912-299e23dd12b0" />
+
+---
+
+## 🖥️ Requirements
+
+| Requirement | Details |
+|-------------|---------|
+| 🪟 OS | Windows 10/11, 64-bit |
+| 🎮 Client assets | A Tibia client `/assets` folder with `appearances-*.dat` + `catalog-content.json` (asked for on first launch; **not bundled** for legal reasons) |
+| 🎨 GPU | Recommended for the accelerated viewport (software fallback included) |
+| 💾 RAM | 4 GB minimum, 8 GB recommended for large maps |
+| 🐍 Source runs only | Python 3.11+ and `pip install PySide6`, then `python main.py` |
+
+### AI providers (optional but recommended)
+
+- **Ollama:** local AI processing, installed separately.
+- **OpenRouter:** API key for cloud multi-model access.
+- **PaxSenix:** API key for the specialized service.
+- **Internet:** required for cloud providers only — the editor itself is fully offline.
+
+---
+
+## ⬇️ Download & verify
+
+| File | Use |
+|:-----|:----|
+| `RME.Alpha.AI.zip` | 📦 User install for the GitHub Release |
+| `RME.Alpha.AI.zip.sha256` | 🔐 Verification hash (`hash  filename` format) |
+
+```powershell
+Get-FileHash "RME.Alpha.AI.zip" -Algorithm SHA256
+```
+
+> [!WARNING]
+> The unzipped product is ~400 MiB (EXE + `_internal/`). It ships as a local folder — **never** through Git.
+
+---
+
+## 🧭 Getting started
+
+1. **Download the latest release.**
+2. **Run** the portable executable (keep `RME_Alpha_AI.exe` next to `_internal/`).
+3. **Point it at your assets folder** when asked.
+4. **Explore** the editor and try the AI Planner.
+
+> This version ships a User Manual — please read it before starting: `MANUAL_USUARIO.md`
+
+<img width="1919" height="1022" alt="Screenshot_3" src="https://github.com/user-attachments/assets/4abe2a8c-b96f-4503-8709-76016f89cdbb" />
+
+---
+
+## 📊 Project status
+
+| Status | Description |
+|--------|-------------|
+| 🧪 **Alpha** | Under active development, stable for testing. |
+| 🔄 **Updates** | Regular, driven by feedback. |
+| 🐛 **Bugs** | Expected — reports are welcome. |
+| 🗺️ **Compatibility** | Progressing with RME/Canary and OpenTibia standards. |
+
+> **This project is Open Source** and every contribution is welcome.
+
+---
+
+## 👤 Creator
+
+**Developed by [@ricker72](https://github.com/ricker72)**
+Passionate about OpenTibia, AI and creative tooling.
 
 <p align="center">
-  <a href="https://github.com/ricker72/RME-Alpha-AI/stargazers">
-    <img src="https://img.shields.io/github/stars/ricker72/RME-Alpha-AI?style=flat-square&amp;logo=github&amp;color=F59E0B" alt="GitHub stars">
+  <a href="https://github.com/ricker72">
+    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
   </a>
-  <a href="https://github.com/ricker72/RME-Alpha-AI/network/members">
-    <img src="https://img.shields.io/github/forks/ricker72/RME-Alpha-AI?style=flat-square&amp;logo=github&amp;color=06B6D4" alt="GitHub forks">
-  </a>
-  <a href="https://github.com/ricker72/RME-Alpha-AI/issues">
-    <img src="https://img.shields.io/github/issues/ricker72/RME-Alpha-AI?style=flat-square&amp;logo=github&amp;color=EF4444" alt="Open issues">
-  </a>
-  <a href="https://github.com/ricker72/RME-Alpha-AI/commits/main">
-    <img src="https://img.shields.io/github/last-commit/ricker72/RME-Alpha-AI?style=flat-square&amp;logo=git&amp;color=8B5CF6" alt="Last commit">
-  </a>
-  <img src="https://img.shields.io/github/repo-size/ricker72/RME-Alpha-AI?style=flat-square&amp;logo=github&amp;color=14B8A6" alt="Repository size">
-  <img src="https://img.shields.io/badge/status-alpha-F97316?style=flat-square" alt="Alpha status">
-  <img src="https://img.shields.io/badge/privacy-local--first-10B981?style=flat-square&amp;logo=shield&amp;logoColor=white" alt="Local-first">
-</p>
-
-<p align="center">
-  <a href="https://git.io/typing-svg">
-    <img
-      alt="Animated project capabilities"
-      src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&amp;weight=600&amp;size=19&amp;duration=2800&amp;pause=900&amp;color=8B5CF6&amp;center=true&amp;vCenter=true&amp;multiline=false&amp;repeat=true&amp;width=800&amp;height=45&amp;lines=Edit+OTBM+maps+with+RME+visual+parity;Plan+biomes%2C+houses%2C+spawns+and+quests+with+AI;Render+official+Tibia+client+appearance+data;Automate+editor+operations+through+MCP;Keep+your+maps+and+workflows+local"
-
+  <a href="https://ricker72.github.io">
+    <img src="https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=About.me&logoColor=white" />
   </a>
 </p>
 
-<p align="center">
-  <strong>The classic Remere's Map Editor workflow, rebuilt with semantic planning, visual validation and local AI assistance.</strong>
-</p>
-
-<p align="center">
-  <a href="#overview">Overview</a> •
-  <a href="#features">Features</a> •
-  <a href="#quick-start">Quick start</a> •
-  <a href="#client-assets">Client assets</a> •
-  <a href="#planner">AI Planner</a> •
-  <a href="#live">Live</a> •
-  <a href="#architecture">Architecture</a> •
-  <a href="#build">Build</a> •
-  <a href="#testing">Testing</a> •
-  <a href="#security">Security</a> •
-  <a href="#contributing">Contributing</a>
-</p>
-
-<p align="center">
-  <a href="ReleaseNotes.md">Release notes</a> •
-  <a href="CHANGELOG.md">Changelog</a> •
-  <a href="MANUAL_USUARIO.md">User manual</a> •
-  <a href="docs/ARCHITECTURE.md">Architecture</a> •
-  <a href="docs/RME_ALPHA_AI_MCP_INTEGRATION.md">MCP integration</a>
-</p>
-
-<a id="overview"></a>
-
-<h2>
-  <img src="https://img.shields.io/badge/OVERVIEW-7C3AED?style=for-the-badge" alt="Overview">
-</h2>
-
-<pre><code>RME Alpha AI is an experimental OpenTibia map editor that combines the familiar Remere's Map Editor workflow with a local semantic planning system.
-
-It can open, edit and export OTBM maps, render official client appearance data and generate or validate map structures through an AI-assisted planning pipeline.</code></pre>
-
-The project is designed around three principles:
-
-• 🗺️ RME-compatible editing: preserve the workflows map creators already know.
-• 🤖 Local AI assistance: plan biomes, houses, spawns and quests without sending map data to an external service by default.
-• 🔍 Visual parity: validate generated content against official appearance data and RME rendering behaviour.
-
-[!IMPORTANT]
-RME Alpha AI is currently alpha software. Keep backups of production maps and validate exported OTBM files before deploying them to a live server.
-
-[!NOTE]
-Everything runs locally by default. Network access is only used when you explicitly configure an optional AI provider or run the update checker.
-
-<p align="center">
-  <img
-    src="assets/images/rme_agent_ai_banner.png"
-    width="920"
-    alt="RME Alpha AI interface preview"
-
-</p>
-
-<a id="features"></a>
-
-<h2>
-  <img src="https://img.shields.io/badge/CORE_FEATURES-06B6D4?style=for-the-badge" alt="Core features">
-</h2>
-
-<pre><code>The editor combines classic OpenTibia map editing, official client rendering, semantic generation, controlled automation and local-first AI workflows.</code></pre>
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>🧭 RME-compatible editing</h3>
-      <pre><code>Import and export OTBM maps with terrain, tileset, sprite, house and spawn workflows inspired by Remere's Map Editor.</code></pre>
-    </td>
-    <td width="50%" valign="top">
-      <h3>🤖 Semantic AI Planner</h3>
-      <pre><code>Plan biomes, settlements, houses, spawns and quests using a local knowledge base and an optional LLM provider.</code></pre>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>🎨 Official appearance rendering</h3>
-      <pre><code>Read official appearances-.dat and sprites-.bmp.lzma client files directly for visual parity checks.</code></pre>
-    </td>
-    <td width="50%" valign="top">
-      <h3>🔎 Visual validation</h3>
-      <pre><code>Run preview and comparison passes to check generated structures against expected RME rendering behaviour.</code></pre>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>🌋 Procedural map generation</h3>
-      <pre><code>Coordinate biome, terrain and material generation through deterministic map-generation pipelines.</code></pre>
-    </td>
-    <td width="50%" valign="top">
-      <h3>↩️ Atomic undo</h3>
-      <pre><code>Apply Lua and automated operations through controlled transactions that can be reverted safely.</code></pre>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>🔌 MCP server</h3>
-      <pre><code>Expose controlled editor operations to compatible external AI agents through a secured local MCP server.</code></pre>
-    </td>
-    <td width="50%" valign="top">
-      <h3>🔐 Local-first security</h3>
-      <pre><code>Use loopback-only connections, per-session tokens, environment variables and the Windows secret store.</code></pre>
-    </td>
-  </tr>
-</table>
+---
+
+## 📄 License
+
+This project is under the **MIT** license.
+See [LICENSE](LICENSE) for details.
+
+---
+
+<div align="center">
+
+**Thank you for your interest! 💚**
+Your support and feedback are key to making RME Alpha AI the definitive map-creation tool for OpenTibia. 🗺️✨
 
-<details>
-<summary><strong>✨ Additional capabilities</strong></summary>
+</div>
 
-• Terrain, tileset and sprite palettes.
-• Automatic border generation.
-• House and spawn editing tools.
-• Sandboxed Lua scripting.
-• Biome and material orchestration.
-• Interactive and batch command-line tools.
-• Planner experience database.
-• Multilingual user interface infrastructure.
-• Workspace IPC and runtime metrics.
-• Browser-based Live viewer with per-session tokens.
-• Human feedback loop stored as a separate learned Planner corpus.
-• Contextual region inpainting and map remastering.
-• NPC and quest population, layered compilation, ecology and sidecar export.
-• PyInstaller-based Windows packaging.
-• Smoke tests and automated GitHub workflows.
-• Optional OpenAI-compatible or Ollama-backed assistance.
 
-</details>
+---
 
-<a id="requirements"></a>
+## 🧬 Pipeline RME-DSL-1.0: Database → dataset.jsonl → DSL → MCP
 
-<h2>
-  <img src="https://img.shields.io/badge/SYSTEM_REQUIREMENTS-8B5CF6?style=for-the-badge" alt="System requirements">
-</h2>
+RME Alpha AI incluye un pipeline completo para construir datasets de entrenamiento y ejecutar mapeo generativo mediante el lenguaje declarativo **RME-DSL-1.0**:
 
-<pre><code>RME Alpha AI targets modern 64-bit Windows environments and requires a complete Tibia client asset package for sprite rendering.</code></pre>
+```
+Base de datos SQLite (chunks, biomas, materiales)
+        ↓
+scripts/db_to_dataset.py
+        ↓
+dataset.jsonl (ChatML)
+        ↓
+RME-DSL-1.0
+        ↓
+dsl_validator.py / dsl_executor.py
+        ↓
+mcp_operations.py / Subcore Lua
+```
 
-Component	Minimum	Recommended	Notes
-:--	:--	:--	:--
-Operating system	Windows 10 64-bit	Windows 11 64-bit	Current build scripts target Windows
-Python	3.11	3.14	Python 3.11–3.14 supported
-RAM	8 GB	16 GB or more	Large maps and Planner operations use more memory
-Disk space	Approximately 2 GB	4 GB or more	Includes dependencies and build output
-pip	Current supported version	Latest version	Upgrade before installing dependencies
-Client assets	Tibia 15.33 assets	Complete asset package	Required for sprite rendering
-Architecture	64-bit	64-bit	32-bit Python cannot load large sprite packs reliably
+### Componentes del pipeline
 
-[!WARNING]
-Use a 64-bit Python interpreter. A 32-bit environment cannot reliably load the large sprite packages required by the renderer.
+| Componente | Archivo | Responsabilidad |
+|------------|---------|-----------------|
+| Catálogo inverso ID→Brush | `rme_alpha/brushes_catalog.py` | Resuelve item_ids a brushes (Ground, Wall, Doodad, Carpet, Table) desde materials.db |
+| Plantillas reverse-prompting | `rme_alpha/prompt_templates.py` | Genera prompts de usuario desde metadatos de chunk |
+| Pipeline DB → JSONL | `scripts/db_to_dataset.py` | Paso 1 (ID→Brush), Paso 2 (reverse-prompt), Paso 3 (export JSONL ChatML) |
+| Especificación DSL | `docs/RME-DSL-1.0.md` | Definición completa del lenguaje RME-DSL-1.0 |
+| JSON Schema DSL | `schemas/rme_dsl_1.0.schema.json` | Schema draft-07 para validación estructural |
+| Validador DSL | `rme_alpha/dsl_validator.py` | 8 reglas de validación: dsl, meta, layers, brushes, spawns |
+| Ejecutor DSL → MCP | `rme_alpha/dsl_executor.py` | Traduce DSL a operaciones MCP/Lua con soporte undo |
+| Inyección de contexto | `rme_alpha/context_injection.py` | Inyecta brushes disponibles por bioma en el System Prompt |
+| Hook MCP bridge | `mcp_server_bridge.py` | Herramienta `rme_dsl_translate` para traducción prompt→DSL |
+| Hook generation | `generation_integration.py` | `dsl_translate_prompt`, `dsl_validate_and_execute`, `dsl_generate_system_prompt` |
+| Integración orquestador | `map_biome_orchestrator.py` | `orchestrator_task_to_dsl`, `validate_dsl_against_orchestrator` |
+| Integración combinaciones | `biome_material_combinations.py` | `biome_recipe_to_dsl_ground`, `combination_result_to_dsl_layers` |
+| Integración operaciones | `mcp_operations.py` | `record_dsl_operation`, `dsl_execute_and_track` |
+| Tests | `tests/test_db_to_dataset.py` | 6 tests para el pipeline DB → dataset.jsonl |
+| Tests | `tests/test_dsl_executor.py` | 6 tests para el ejecutor DSL |
+| Smoke-test | `scripts/smoke_test.py` | Test end-to-end de 6 pasos |
 
-Main Python dependencies
+### Estructura del DSL RME-DSL-1.0
 
-<pre><code>The runtime uses PySide6 for the desktop interface, Lua integration for scripting, Pillow and NumPy for image operations, and PyInstaller for Windows packaging.</code></pre>
+Un documento DSL válido contiene:
 
-Package	Purpose
-:--	:--
-PySide6	Qt 6 desktop interface
-requests	Optional network requests and update checks
-lupa	Embedded Lua runtime
-PyYAML	YAML configuration
-psutil	Process and runtime monitoring
-py7zr	7-Zip archive support
-Pillow	Image processing
-numpy	Numerical and rendering operations
-defusedxml	Safer XML processing
-matplotlib	Optional visual diagnostics
-PyInstaller	Windows application packaging
-pytest	Automated test suite
+- **`dsl`**: identificador fijo `"RME-DSL-1.0"`
+- **`meta`**: bioma, estilo, dimensiones del chunk, piso, ciudad, arquetipo
+- **`layers`**: ground, borders_and_paths, structures, nature_and_doodads, raw_accents, spawns
 
-All required runtime dependencies are declared in requirements.txt (requirements.txt) and pyproject.toml (pyproject.toml).
+Ejemplo:
 
-<a id="quick-start"></a>
+```json
+{
+  "dsl": "RME-DSL-1.0",
+  "meta": {
+    "biome": "swamp_dark",
+    "style_profile": "classic_tibia",
+    "chunk_size": [16, 16]
+  },
+  "layers": {
+    "ground": {
+      "primary_brush": "muddy_floor",
+      "secondary_brushes": [{ "brush": "swamp_water", "coverage": 0.25 }]
+    },
+    "spawns": {
+      "profile": "balanced",
+      "level_range": [1, 10],
+      "creatures": ["Swamp Troll", "Bog Raider"]
+    }
+  }
+}
+```
 
-<h2>
-  <img src="https://img.shields.io/badge/QUICK_START-22C55E?style=for-the-badge" alt="Quick start">
-</h2>
+### Ejecutar el smoke-test
 
-<pre><code>Clone the repository, create a virtual environment, install dependencies and start the desktop editor from main.py or the Windows launcher.</code></pre>
+```bash
+python scripts/smoke_test.py
+```
 
-1. Clone the repository
+El smoke-test verifica: materials.db, catálogo de brushes, validador DSL, ejecutor DSL, pipeline DB→JSONL, e integración con MCP bridge y generation_integration.
 
-git clone https://github.com/ricker72/RME-Alpha-AI.git
-cd RME-Alpha-AI
+### Tests
 
-2. Create an isolated Python environment
+```bash
+python -m pytest tests/ -v
+```
 
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+Ejecuta los tests de `test_db_to_dataset.py` (6 tests) y `test_dsl_executor.py` (6 tests).
 
-If PowerShell blocks the activation script for the current session:
+---
 
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\.venv\Scripts\Activate.ps1
 
-3. Install the dependencies
+---
 
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+## 🏰 Pipeline de Nivel CipSoft (T21–T30)
 
-4. Start RME Alpha AI
+RME Alpha AI ha evolucionado de "generar elementos sueltos" a "diseñar espacios con intención" al nivel de los mapas de CipSoft (biomas, ciudades, puentes, varcos, templos, mazmorras). El pipeline se extiende con los siguientes componentes:
 
-python main.py
+### 21. Biomas Jerárquicos (`rme_alpha/biome_definitions.py`)
 
-You can also use the Windows launcher:
+Define biomas con herencia padre→hijo. Un bioma hijo hereda campos no especificados de su padre.
 
-.\RME_Alpha_AI.bat
+Biomas base: `swamp`, `swamp_dark`, `venore_swamp`, `grass`, `forest`, `forest_pine`, `desert`, `city`, `dungeon`, `temple`.
 
-On the first run, the application asks for:
+### 22. Zonificación Urbana (`rme_alpha/urban_zoning.py`)
 
-1. Your interface language.
-2. The location of the Tibia client assets.
-3. Optional Planner and AI-provider settings.
+Genera ciudades con zonas funcionales al estilo Tibia/Venore: residential, commercial, temple_zone, docks, slums, castle_keep, market, residential_rich, residential_poor. Cada zona tiene su propio brush de suelo, pared, elementos decorativos y tipos de estructura.
 
-The selected asset path is stored under:
+### 23. Plantillas Estructurales (`rme_alpha/structural_templates.py`)
 
-%APPDATA%\Agente RME\RME Workspace\startup_assets.json
+7 plantillas predefinidas con coordenadas relativas: `bridge_wood_10x3`, `bridge_stone_8x2`, `temple_small_12x12`, `ship_wood_6x4`, `castle_tower_6x6`, `dungeon_room_8x8`, `house_tibian_10x6`.
 
-<a id="client-assets"></a>
+### 24. Transiciones de Suelo (`rme_alpha/ground_transitions.py`)
 
-<h2>
-  <img src="https://img.shields.io/badge/CLIENT_ASSETS-F59E0B?style=for-the-badge" alt="Client assets">
-</h2>
+Define transiciones entre tipos de suelo por borde (norte, sur, este, oeste). Carga desde `reference_ground_transitions` o usa 12 transiciones por defecto.
 
-<pre><code>Tibia client sprites are proprietary and are not redistributed with this repository. Provide your own complete Tibia 15.33 asset directory before launching the editor.</code></pre>
+### 25. Ecosistema de Spawns (`rme_alpha/spawn_ecosystem.py`)
 
-Required asset structure:
+Tabla de spawns por bioma (9) × perfil de dificultad (4: easy/balanced/hard/raid). Cada spawn tiene criatura, rango de nivel, densidad y facción.
 
-assets/
-├── catalog-content.json
-├── appearances-*.dat
-├── sprites-*.bmp.lzma
-├── minimap-*.bmp.lzma
-├── satellite-*.bmp.lzma
-└── subarea-*.bmp.lzma
+### 26. Validador de Reachability (`rme_alpha/reachability.py`)
 
-The startup validator checks the directory before creating the main window. If the assets are missing or incomplete, the application displays the asset configuration dialog.
+BFS/flood fill para verificar que todo el suelo es caminable. Detecta zonas inaccesibles (dead zones) y sugiere arreglos.
 
-Set the asset directory manually
+### 27. Capa de Preview (`rme_alpha/preview_layer.py`)
 
-$env:RME_AGENT_ASSET_PATH = "C:\path\to\tibia-15.33\assets"
-python main.py
+Permite previsualizar un DSL sin mutar el mapa real. Solo se aplica mediante `commit()`, y solo si pasa la validación de reachability.
 
-If the files cannot be validated, the application reports:
+### 28. Bucle de Retroalimentación Humana (`rme_alpha/human_feedback.py`)
 
-PMX-07-ASSET-BLOCKER
+Recopila calificaciones (1-5 estrellas), comentarios y tags de usuarios sobre mapas generados. Aprende reglas: ajuste de densidad, nivel de criatura, preferencias de brushes y criaturas.
 
-Override the material definitions
+### Pruebas
 
-$env:RME_MATERIAL_ROOT = "C:\path\to\materials"
-python main.py
+```bash
+# Pipeline base (T00-T20)
+python scripts/smoke_test.py
 
-[!CAUTION]
-Client assets, map files and Tibia trademarks are not covered by this repository's MIT licence.
+# Pipeline nivel CipSoft (T21-T28)
+python scripts/smoke_test_cipsoft.py
 
-<a id="planner"></a>
+# Tests unitarios
+python -m pytest tests/ -v
+```
 
-<h2>
-  <img src="https://img.shields.io/badge/AI_PLANNER-EC4899?style=for-the-badge" alt="AI Planner">
-</h2>
+---
 
-<pre><code>The Planner combines appearance metadata, material definitions, reference data and curated experiences to generate semantic map plans.</code></pre>
 
-The full knowledge database is approximately 130 MB, exceeding GitHub's 100 MB per-file limit. For this reason, it is not committed to the repository.
+---
 
-Place the database at:
+## 🏠 Integracion House Builder (T31-T40)
 
-exports\planner_knowledge\RME_PLANNER_KNOWLEDGE.sqlite3
+RME Alpha AI se integra con **House Builder** (editor y generador de casas para Tibia 11+/12+) para permitir crear casas, pueblos y ciudades con herramientas avanzadas, y luego pegarlas directamente en el viewport de RME.
 
-If the database is missing, RME Alpha AI still starts and automatically falls back to direct experience mode.
+### Componentes de la integracion
 
-Rebuild the knowledge database
+| Componente | Archivo | Responsabilidad |
+|------------|---------|-----------------|
+| Adaptador World→TileState | `rme_alpha/house_builder_adapter.py` | Convierte el modelo de mundo de House Builder (World.tiles) a TileState de RME y viceversa |
+| Panel flotante | `rme_alpha/house_builder_dock.py` | Dock Qt con lanzar HB, importar JSON, copiar al portapapeles, pegar al viewport |
+| Drag-and-drop | `rme_alpha/house_builder_dragdrop.py` | Arrastra archivos .json/.otbm de HB sobre el viewport de RME |
+| Conversión de IDs | `rme_alpha/appearance_id_converter.py` | Traduce appearance IDs entre versiones de cliente Tibia (15.30 ↔ 15.33) |
+| Código core HB | `rme_alpha/hb_core/` | World, Tile, HouseProject, AssetCatalog, MaterialCatalog portados de HB |
+| Registro en menú | `mainwindow.py` | Menú Creator → House Builder, dock registrado |
 
-python scripts\build_planner_knowledge.py --world-otbm "C:\path\to\world.otbm"
+### Flujo de trabajo
 
-You can also define the source map through an environment variable:
+1. **Lanzar House Builder**: Desde **Creator → House Builder** se abre el dock flotante
+2. **Diseñar en HB**: Crea casas, pueblos o ciudades en la aplicación externa de House Builder
+3. **Exportar JSON**: Guarda el mundo como archivo .json desde House Builder
+4. **Importar en RME**: Desde el dock, selecciona "Importar JSON" y carga el archivo
+5. **Copiar al portapapeles**: El dock convierte el mundo al formato TileState de RME
+6. **Pegar en viewport**: Haz clic en "Pegar al Viewport" para colocar la estructura en el mapa actual
 
-$env:RME_WORLD_OTBM = "C:\path\to\world.otbm"
-python scripts\build_planner_knowledge.py
+Alternativamente, arrastra un archivo .json de House Builder directamente sobre el viewport de RME.
 
-Or place it at:
+### Conversión de appearance IDs entre versiones
 
-projects\world\world.otbm
+El conversor automático traduce appearance IDs entre versiones de cliente Tibia por coincidencia de nombre:
 
-Optional sidecar files are loaded from the same directory when present:
+```python
+from rme_alpha.appearance_id_converter import convert_appearance_id
 
-• world-house.xml
-• world-monster.xml
-• world-npc.xml
-• world-zones.xml
+# Convertir un ID de la versión 15.30 a 15.33
+new_id = convert_appearance_id(100, "15.30", "15.33")
 
-The build process:
+# Reporte detallado de conversión
+report = get_conversion_report([100, 200, 300], "15.30", "15.33")
+# report = {"converted": 2, "unverified": 1, "unverified_ids": [300], ...}
+```
 
-1. Loads the vendored appearance catalogs.
-2. Reads material and reference data.
-3. Processes the supplied world map.
-4. Builds a new SQLite knowledge database.
-5. Runs an integrity check.
-6. Preserves the previous database if validation fails.
+IDs sin equivalente en la versión destino se marcan como `UNVERIFIED` para revisión manual.
 
-Learned feedback corpus
+### Código core de House Builder (hb_core)
 
-Feedback collected through the Live layer is stored locally and converted into a separate learned database:
+El código core de House Builder está integrado en `rme_alpha/hb_core/` para que RME Alpha AI no dependa de lanzar House Builder como proceso externo:
 
-exports\planner_knowledge\RME_PLANNER_LEARNED.sqlite3
+- `hb_core/model/world.py` - Modelo World/Tile con tiles indexados por (x, y, z)
+- `hb_core/model/house.py` - Proyecto de casa con metadatos
+- `hb_core/model/house_meta.py` - HouseRecord, TownRecord (servidor)
+- `hb_core/model/creature.py` - Criaturas
+- `hb_core/model/light.py` - Luces
+- `hb_core/config.py` - TILE_SIZE=32, GROUND_FLOOR_Z=7, etc.
+- `hb_core/assets/catalog.py` - Catálogo de assets del cliente Tibia
+- `hb_core/client_folder.py` - Detección de carpeta de assets
 
-python scripts\enrich_jsonl_to_sqlite.py exports\planner_knowledge\human_feedback.jsonl
+Ejemplo de uso directo:
 
-The reference database and the rich APPEARANCE_ITEM_CATALOG.json are protected from accidental overwrite. The learned database is runtime data, is ignored by Git, and never replaces the reference knowledge database.
+```python
+from rme_alpha.hb_core import World, Tile
 
-Optional AI providers
+world = World()
+world.set_ground(0, 0, 7, 100)  # grass
+world.add_item(0, 0, 7, 200)     # mesa
+world.add_item(0, 0, 7, 201)     # silla
+```
 
-<pre><code>RME Alpha AI can operate without an LLM. Optional AI providers can be configured when semantic interpretation or assistant-driven planning is required.</code></pre>
+### Pruebas
 
-Supported configuration targets:
+```bash
+# Pipeline base (T00-T20)
+python scripts/smoke_test.py
 
-• A locally running Ollama instance.
-• A compatible local model server.
-• An OpenAI-compatible endpoint.
+# Pipeline nivel CipSoft (T21-T28)
+python scripts/smoke_test_cipsoft.py
 
-Credentials must be provided through environment variables or the Windows secret store. Do not write API keys directly into source files or configuration committed to Git.
+# Integracion House Builder (T31-T38)
+python scripts/smoke_test_house_builder.py
+python scripts/smoke_test_hb_integration.py
 
-<a id="live"></a>
+# Tests unitarios
+python -m pytest tests/ -v
+```
 
-<h2>
-  <img src="https://img.shields.io/badge/LIVE_FEEDBACK-8B5CF6?style=for-the-badge" alt="Live feedback">
-</h2>
+---
 
-<pre><code>Share an editing session with a reviewer in the browser while the desktop editor remains the source of truth.</code></pre>
 
-The Live layer is local-first and opt-in:
+---
 
-• Start the browser canvas and WebSocket feed on 127.0.0.1:8765:
-  python rme_cli.py --live-web --token "session-token"
-• Connect as a spectator to a host:
-  python rme_cli.py --spectate HOST:PORT --token "session-token"
-• Reviewers receive tile deltas in real time; AI and human edits are recorded separately.
-• Feedback notes are stored locally and converted into the learned Planner corpus.
+## 🖌️ Sistema de Brushes (T41-T50)
 
-The Live web viewer is shipped in assets/web_live and requires no external service.
+RME Alpha AI incluye un sistema completo de brushes para pintar terrenos, paredes, elementos decorativos y más en el viewport. El sistema se basa en el catálogo de materiales de `materials.db` y permite pintar con cualquier brush disponible en el pack activo del cliente Tibia.
 
-<a id="architecture"></a>
+### Componentes del sistema de brushes
 
-<h2>
-  <img src="https://img.shields.io/badge/PROJECT_ARCHITECTURE-0EA5E9?style=for-the-badge" alt="Project architecture">
-</h2>
+| Componente | Archivo | Responsabilidad |
+|------------|---------|-----------------|
+| Catálogo inverso ID→Brush | `rme_alpha/brushes_catalog.py` | Resuelve item_ids a brushes (Ground, Wall, Doodad, Carpet, Table) desde materials.db |
+| Estado de brocha | `widgets/brush_state.py` | Estado global de la brocha activa con selección automática de brush por defecto |
+| Brocha de suelo | `workspace_core/brushes/ground_brush.py` | Pinta suelos con validación de walkable |
+| Brocha de pared | `workspace_core/brushes/wall_brush.py` | Pinta paredes con auto-conexiones |
+| Brocha de doodad | `workspace_core/brushes/doodad_brush.py` | Pinta elementos decorativos con variaciones |
+| Brocha de alfombra | `workspace_core/brushes/carpet_brush.py` | Pinta alfombras en interiores |
+| Brocha de mesa | `workspace_core/brushes/table_brush.py` | Pinta mesas con auto-bordes |
+| Brocha aleatoria | `workspace_core/brushes/random_brush.py` | Pinta con distribución ponderada de tiles |
+| Brocha de reemplazo | `workspace_core/brushes/replace_brush.py` | Reemplaza tiles existentes por otro tipo |
 
-<pre><code>The codebase separates UI, workspace services, certified core engine boundaries, rendering, Planner logic, generators, validators and MCP automation.</code></pre>
+### Brush por defecto
 
-RME-Alpha-AI/
-├── main.py                       # Desktop application entry point
-├── mainwindow.py                 # Main Qt window and editor integration
-├── app_theme.py                  # Application theme configuration
-├── i18n.py                       # Internationalisation infrastructure
-│
-├── core/                         # Certified vendored RME engine
-├── rme_rendering/                # Rendering tables and compatibility layer
-├── rme_alpha/                    # AI, DSL and brush workspace layer
-├── workspace_core/               # Startup, adapters, rendering and IPC
-│
-├── panels/                       # Main interface panels
-├── viewport/                     # Map viewport implementation
-├── widgets/                      # Reusable Qt widgets
-│
-├── generators/                   # Content and map generators
-├── schemas/                      # Shared generation and macro schemas
-├── validators/                   # Map and configuration validators
-├── rag/                          # Retrieval and knowledge components
-├── skills/                       # AI skill definitions
-├── blueprints/                   # Generation blueprints
-│
-├── mcp_server.py                 # MCP server entry point
-├── mcp_server_core/              # Modular MCP implementation
-├── mcp_security.py               # MCP security controls
-├── mcp_operations.py             # Exposed editor operations
-├── mcp_tools_registry.py         # Map, blueprint and live MCP tool definitions
-│
-├── resources/                    # Materials, icons and versioned resources
-├── assets/                       # Appearance metadata and project images
-├── data/                         # Runtime data
-├── config/                       # Configuration
-├── templates/                    # Project templates
-├── projects/                     # Reference maps and project data
-├── exports/                      # Generated Planner data and exports
-│
-├── scripts/                      # Build, validation and smoke-test scripts
-├── runtime_hooks/                # PyInstaller runtime hooks
-├── tests/                        # Pytest suite
-│
-├── build_release.py              # Release build pipeline
-├── rme_workspace.spec            # PyInstaller specification
-├── requirements.txt              # Python dependencies
-└── pyproject.toml                # Package and tool configuration
+Al iniciar RME Alpha AI, se selecciona automáticamente un brush de suelo válido (ground "void" con item_id=100) para que la pintura funcione inmediatamente sin necesidad de seleccionar un brush manualmente.
 
-For deeper technical documentation, see:
+### Conversión de appearance IDs
 
-• docs/ARCHITECTURE.md (docs/ARCHITECTURE.md)
-• PROJECT_ARCHITECTURE_ANALYSIS.md (PROJECT_ARCHITECTURE_ANALYSIS.md)
-• MCP_ARCHITECTURE.md (MCP_ARCHITECTURE.md)
-• docs/RME_ALPHA_AI_MCP_INTEGRATION.md (docs/RME_ALPHA_AI_MCP_INTEGRATION.md)
-• docs/RME-DSL-1.0.md (docs/RME-DSL-1.0.md)
+El conversor de IDs (`rme_alpha/appearance_id_converter.py`) permite traducir appearance IDs entre versiones de cliente Tibia (ej. 15.30 → 15.33) por coincidencia de nombre. Los IDs sin equivalente en la versión destino se marcan como `UNVERIFIED`.
 
-<a id="cli"></a>
+### Pruebas
 
-<h2>
-  <img src="https://img.shields.io/badge/COMMAND_LINE_TOOLS-14B8A6?style=for-the-badge" alt="Command-line tools">
-</h2>
+```bash
+# Smoke test de brushes
+python scripts/smoke_test_brushes.py
 
-<pre><code>RME Alpha AI includes desktop, batch and MCP entry points for interactive editing, scripted map operations and controlled external automation.</code></pre>
+# Smoke test completo (DB → dataset → DSL → MCP)
+python scripts/smoke_test.py
 
-Interactive CLI
+# Smoke test nivel CipSoft
+python scripts/smoke_test_cipsoft.py
 
-python rme_cli.py --help
+# Smoke test House Builder
+python scripts/smoke_test_house_builder.py
+python scripts/smoke_test_hb_integration.py
 
-Batch map operations
+# Tests unitarios
+python -m pytest tests/ -v
+```
 
-python rme_batch_cli.py --help
+---
 
-Local MCP server
 
-python mcp_server.py
+---
 
-Live viewer and remote spectating
+## 🖌️ Sistema de Brushes Mejorado (T43-T58)
 
-python rme_cli.py --live-web --token "session-token"
-python rme_cli.py --spectate HOST:PORT --token "session-token"
+RME Alpha AI incluye un sistema completo de brushes para pintar terrenos, paredes, elementos decorativos y más en el viewport. El sistema se basa en el catálogo de materiales de `materials.db` y permite pintar con cualquier brush disponible en el pack activo del cliente Tibia.
 
-Package command entry points:
+### Componentes del sistema de brushes
 
-Command	Entry point	Purpose
-:--	:--	:--
-rme-workspace	main:main	Launch the desktop editor
-rme-alpha-ai-mcp	mcp_server:main	Start the MCP server
-rme-alpha-ai-batch	rme_batch_cli:main	Run batch operations
+| Componente | Archivo | Responsabilidad |
+|------------|---------|-----------------|
+| Catálogo inverso ID→Brush | `rme_alpha/brushes_catalog.py` | Resuelve item_ids a brushes (Ground, Wall, Doodad, Carpet, Table) desde materials.db |
+| Estado de brocha | `widgets/brush_state.py` | Estado global de la brocha activa con selección automática de brush por defecto |
+| Brocha de suelo | `workspace_core/brushes/ground_brush.py` | Pinta suelos con validación de walkable |
+| Brocha de pared | `workspace_core/brushes/wall_brush.py` | Pinta paredes con auto-conexiones |
+| Brocha de doodad | `workspace_core/brushes/doodad_brush.py` | Pinta elementos decorativos con variaciones |
+| Brocha de alfombra | `workspace_core/brushes/carpet_brush.py` | Pinta alfombras en interiores |
+| Brocha de mesa | `workspace_core/brushes/table_brush.py` | Pinta mesas con auto-bordes |
+| Brocha aleatoria | `workspace_core/brushes/random_brush.py` | Pinta con distribución ponderada de tiles |
+| Brocha de reemplazo | `workspace_core/brushes/replace_brush.py` | Reemplaza tiles existentes por otro tipo |
 
-<a id="build"></a>
+### Brush por defecto
 
-<h2>
-  <img src="https://img.shields.io/badge/BUILDING_THE_APPLICATION-F97316?style=for-the-badge" alt="Building the application">
-</h2>
+Al iniciar RME Alpha AI, se selecciona automáticamente un brush de suelo válido (ground "void" con item_id=100) para que la pintura funcione inmediatamente sin necesidad de seleccionar un brush manualmente.
 
-<pre><code>The supported Windows build produces a self-contained onedir distribution with the curated runtime files required by the editor.</code></pre>
+### Conversión de appearance IDs
 
-python build_release.py
+El conversor de IDs (`rme_alpha/appearance_id_converter.py`) permite traducir appearance IDs entre versiones de cliente Tibia (ej. 15.30 → 15.33) por coincidencia de nombre. Los IDs sin equivalente en la versión destino se marcan como `UNVERIFIED`.
 
-Expected output:
+### Pruebas
 
-dist_current/
-└── RME_Alpha_AI/
-    ├── RME_Alpha_AI.exe
-    └── _internal/
-        └── ...
+```bash
+# Smoke test de brushes
+python scripts/smoke_test_brushes.py
 
-The release script:
+# Smoke test mejorado (T43-T58)
+python scripts/smoke_test_brushes_v2.py
 
-1. Packages the curated Planner experience database when available.
-2. Runs PyInstaller using rme_workspace.spec (rme_workspace.spec).
-3. Removes stale build and distribution artifacts.
-4. Promotes the staging build to dist_current\RME_Alpha_AI\.
-5. Generates the release version recommendation and GitHub release text.
+# Smoke test completo (DB → dataset → DSL → MCP)
+python scripts/smoke_test.py
 
-Build against another engine checkout
+# Smoke test nivel CipSoft
+python scripts/smoke_test_cipsoft.py
 
-$env:RME_AGENT_CORE_PATH = "C:\path\to\agente_rme"
-python build_release.py
+# Smoke test House Builder
+python scripts/smoke_test_house_builder.py
+python scripts/smoke_test_hb_integration.py
 
-Create a user installation and release archive
+# Tests unitarios
+python -m pytest tests/ -v
+```
 
-$env:RME_USER_INSTALL_DIR = "C:\Users\<you>\RME Alpha AI"
-python build_release.py --deploy-user
+---
+# Observation knowledge
 
-The build script refuses to deploy the application inside the source repository.
-
-<a id="testing"></a>
-
-<h2>
-  <img src="https://img.shields.io/badge/TESTING-10B981?style=for-the-badge" alt="Testing">
-</h2>
-
-<pre><code>The repository includes automated tests, smoke tests and a secret guard to validate editor behaviour and prevent sensitive data from entering source control.</code></pre>
-
-Run the automated test suite
-
-python -m pytest tests -q
-
-Run the smoke tests
-
-python scripts\smoke_test.py
-python scripts\smoke_test_brushes.py
-
-Some integration tests require complete Tibia client assets or a controlled OTBM fixture. Those tests skip automatically when the required fixture is unavailable.
-
-Run the secret guard
-
-python scripts\secret_guard.py --path .
-
-The repository includes GitHub workflows for:
-
-• Continuous integration.
-• Windows builds.
-• Release automation.
-• Security checks.
-
-<a id="troubleshooting"></a>
-
-<h2>
-  <img src="https://img.shields.io/badge/TROUBLESHOOTING-EAB308?style=for-the-badge" alt="Troubleshooting">
-</h2>
-
-<pre><code>Most startup issues are related to missing client assets, an incomplete core runtime, incompatible PySide6 installation or a broken Python environment.</code></pre>
-
-Symptom	Likely cause	Recommended action
-:--	:--	:--
-Certified Agente RME runtime not found	The vendored core/ directory is missing	Restore core/ or set RME_AGENT_CORE_PATH
-PMX-07-ASSET-BLOCKER	Client assets are incomplete or unavailable	Set RME_AGENT_ASSET_PATH to a complete asset directory
-Planner server does not become ready	Knowledge database is missing	Add the SQLite database or continue in direct experience mode
-Qt platform plugin or DLL error	Broken or incompatible PySide6 installation	Reinstall PySide6 in the active virtual environment
-Build cannot find a module	Dependencies were installed in another environment	Activate .venv and reinstall requirements.txt
-Packaged executable is blocked	Antivirus flags the PyInstaller bootloader	Sign the binary or whitelist the distribution directory
-Sprites do not render	Asset version or material definitions do not match	Validate the asset directory and material root
-PowerShell cannot activate .venv	Script execution policy blocks local scripts	Use a process-scoped Bypass execution policy
-
-To reinstall PySide6:
-
-python -m pip install --force-reinstall "PySide6>=6.8,<7"
-
-Runtime logs include startup phases such as:
-
-STARTUP_BEGIN
-ASSET_VALIDATION
-SETUP_DIALOG
-CORE_PROGRESSIVE_INITIALIZATION_READY
-
-Logging configuration is implemented in:
-
-workspace_core/logging_setup.py
-
-<a id="security"></a>
-
-<h2>
-  <img src="https://img.shields.io/badge/SECURITY-EF4444?style=for-the-badge" alt="Security">
-</h2>
-
-<pre><code>RME Alpha AI follows a local-first security model with environment-based credentials, Windows secret storage, loopback-only MCP access and controlled execution boundaries.</code></pre>
-
-Security principles:
-
-• Credentials are loaded from environment variables or the Windows secret store.
-• API keys must never be committed to source control.
-• The MCP server binds to the loopback interface only.
-• MCP sessions require a per-session token.
-• Lua operations run through controlled and sandboxed execution paths.
-• XML data is processed with safer parsing components.
-• Automated security checks run through the repository workflow.
-
-Read the full security documentation:
-
-• docs/SECURITY.md (docs/SECURITY.md)
-• docs/RME_ALPHA_AI_MCP_SECURITY_DESIGN.md (docs/RME_ALPHA_AI_MCP_SECURITY_DESIGN.md)
-
-[!IMPORTANT]
-Do not report sensitive vulnerabilities in a public issue. Contact the repository maintainer privately and include the affected version, reproduction steps and potential impact.
-
-<a id="contributing"></a>
-
-<h2>
-  <img src="https://img.shields.io/badge/CONTRIBUTING-A855F7?style=for-the-badge" alt="Contributing">
-</h2>
-
-<pre><code>Contributions, bug reports and technical feedback are welcome. Keep pull requests focused, tested and free from credentials or proprietary client assets.</code></pre>
-
-Recommended workflow
-
-1. Fork the repository.
-2. Create a branch from main.
-3. Install the development dependencies.
-4. Make a focused change.
-5. Add or update tests.
-6. Run the test suite and secret guard.
-7. Open a pull request with a clear description.
-
-git checkout -b feature/short-description
-python -m pip install -r requirements.txt
-python -m pytest tests -q
-python scripts\secret_guard.py --path .
-
-Use conventional and descriptive commit messages where possible:
-
-feat: add biome preview validation
-fix: prevent invalid asset path persistence
-docs: improve Planner setup instructions
-test: cover OTBM export failure handling
-refactor: isolate MCP session validation
-
-Before opening a pull request, confirm that:
-
-• The application starts from a clean environment.
-• Existing tests pass.
-• New behaviour includes appropriate tests.
-• No credentials or proprietary client assets are included.
-• Documentation reflects user-visible changes.
-• The change remains compatible with 64-bit Windows.
-
-<p align="center">
-  <a href="https://github.com/ricker72/RME-Alpha-AI/issues">
-    <img src="https://img.shields.io/badge/REPORT_A_BUG-EF4444?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Report a bug">
-  </a>
-  <a href="https://github.com/ricker72/RME-Alpha-AI/pulls">
-    <img src="https://img.shields.io/badge/OPEN_A_PULL_REQUEST-22C55E?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Open a pull request">
-  </a>
-  <a href="https://github.com/ricker72/RME-Alpha-AI/releases/latest">
-    <img src="https://img.shields.io/badge/LATEST_RELEASE-7C3AED?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Latest release">
-  </a>
-</p>
-
-<a id="roadmap"></a>
-
-<h2>
-  <img src="https://img.shields.io/badge/PROJECT_DIRECTION-3B82F6?style=for-the-badge" alt="Project direction">
-</h2>
-
-<pre><code>The roadmap focuses on stronger OTBM compatibility, better visual parity, safer deterministic automation and broader Planner coverage.</code></pre>
-
-Current development areas include:
-
-• Expanded OTBM compatibility validation.
-• Improved RME visual parity.
-• Additional biome and settlement generators.
-• Stronger Planner knowledge coverage.
-• More deterministic AI-assisted operations.
-• Broader automated test coverage.
-• Improved release packaging and diagnostics.
-• Additional editor automation through MCP.
-
-The roadmap may change while the application remains in alpha.
-
-<a id="documentation"></a>
-
-<h2>
-  <img src="https://img.shields.io/badge/DOCUMENTATION-6366F1?style=for-the-badge" alt="Documentation">
-</h2>
-
-<pre><code>Project documentation covers the user manual, architecture, MCP integration, security model, CI setup, DSL specification and release notes.</code></pre>
-
-Document	Description
-:--	:--
-MANUAL_USUARIO.md (MANUAL_USUARIO.md)	User manual
-ReleaseNotes.md (ReleaseNotes.md)	Current release notes
-CHANGELOG.md (CHANGELOG.md)	Version history
-docs/ARCHITECTURE.md (docs/ARCHITECTURE.md)	Application architecture
-MCP_ARCHITECTURE.md (MCP_ARCHITECTURE.md)	MCP architecture and components
-docs/RME_ALPHA_AI_MCP_INTEGRATION.md (docs/RME_ALPHA_AI_MCP_INTEGRATION.md)	MCP integration guide
-docs/RME_ALPHA_AI_MCP_SECURITY_DESIGN.md (docs/RME_ALPHA_AI_MCP_SECURITY_DESIGN.md)	MCP security design
-docs/RME-DSL-1.0.md (docs/RME-DSL-1.0.md)	RME DSL specification
-docs/CI.md (docs/CI.md)	Continuous integration notes
-docs/CROSS_PLATFORM.md (docs/CROSS_PLATFORM.md)	Cross-platform considerations
-PROJECT_ARCHITECTURE_ANALYSIS.md (PROJECT_ARCHITECTURE_ANALYSIS.md)	Detailed architecture analysis
-
-<a id="license"></a>
-
-<h2>
-  <img src="https://img.shields.io/badge/LICENSE-22C55E?style=for-the-badge" alt="License">
-</h2>
-
-<pre><code>The source code is distributed under the MIT License. Tibia client assets, map files and third-party trademarks are proprietary materials and are not redistributed here.</code></pre>
-
-The source code is distributed under the MIT License (LICENSE).
-
-Tibia client assets, map files and third-party trademarks are proprietary materials and are not distributed with this repository or covered by its MIT licence.
-
-This project is an independent community project and is not affiliated with, endorsed by or sponsored by CipSoft GmbH.
-
-<p align="center">
-  <strong>Built for OpenTibia creators, map designers and developers.</strong>
-</p>
-
-<p align="center">
-  If RME Alpha AI helps your project, consider starring the repository.
-</p>
-
-<p align="center">
-  <a href="https://github.com/ricker72/RME-Alpha-AI">
-    <img src="https://img.shields.io/badge/⭐_STAR_RME_ALPHA_AI-0D1117?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Star RME Alpha AI">
-  </a>
-</p>
-
-<p align="center">
-  <img
-    width="100%"
-    alt="Animated footer"
-    src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:22D3EE,45:7C3AED,100:0D1117&amp;height=130&amp;section=footer"
-
-</p>
+Map scan, floor coverage, normalized JSONL recording format, local replay, MCP,
+and optional aggregate-only Neon sharing are documented in
+[`docs/MAP_OBSERVATION_RECORDING.md`](docs/MAP_OBSERVATION_RECORDING.md).

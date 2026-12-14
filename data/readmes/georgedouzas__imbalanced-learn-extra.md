@@ -61,6 +61,9 @@
 - The Geometric SMOTE algorithm. It is a geometrically enhanced drop-in replacement for SMOTE, that handles numerical as well as
 categorical features.
 
+- Regression oversampling with `RegressionOverSampler`, which converts any oversampler into one that oversamples the rare
+  values of a continuous target.
+
 ## Installation
 
 For user installation, `imbalanced-learn-extra` is currently available on the PyPi's repository, and you can
@@ -108,6 +111,26 @@ X_resampled, y_resampled = clustering_based_oversampler.fit_resample(X, y)
 
 ## Citing `imbalanced-learn-extra`
 
+If you use `imbalanced-learn-extra` in your work, please cite its software paper:
+
+- Douzas, G., Bacao, F. (2026). imbalanced-learn-extra: A Python Package for Novel Oversampling Algorithms. Journal of
+  Open Research Software, 14(1), 1. <https://doi.org/10.5334/jors.459>
+
+```bibtex
+@article{douzas2026imbalanced,
+  title   = {imbalanced-learn-extra: A Python Package for Novel Oversampling Algorithms},
+  author  = {Douzas, Georgios and Bacao, Fernando},
+  journal = {Journal of Open Research Software},
+  volume  = {14},
+  number  = {1},
+  pages   = {1},
+  year    = {2026},
+  doi     = {10.5334/jors.459}
+}
+```
+
+If you use a specific algorithm, please also cite its paper.
+
 Publications using clustering-based oversampling:
 
 - [G. Douzas, F. Bacao, "Self-Organizing Map Oversampling (SOMO) for imbalanced data set learning", Expert Systems with
@@ -132,6 +155,10 @@ Publications using Geometric-SMOTE:
   Learning in Land Cover Classification: Improving Minority Classes’
   Prediction Accuracy Using the Geometric SMOTE Algorithm. Remote Sensing,
   11(24), 3040. <https://doi.org/10.3390/rs11243040>
+
+- Camacho, L., Douzas, G., Bacao, F. (2022). Geometric SMOTE for regression.
+  Expert Systems with Applications, 193, 116387.
+  <https://doi.org/10.1016/j.eswa.2021.116387>
 
 ## User Support
 

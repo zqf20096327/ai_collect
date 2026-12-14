@@ -4,26 +4,27 @@
 
 # eomoe - everyman's own MoE: big open models on one 8 GB GPU
 
-A single-binary Rust server that runs mixture-of-experts and hybrid models (Q4_K_M / Q4_0 / MXFP4 / NVFP4 / IQ2_XXS / IQ2_S / ternary Q2_0 GGUF) on one 8 GB GPU: Qwen4-35B-A3B, Qwen3.6-35B-A3B, Qwen3-Coder-30B-A3B, Qwen3-Coder-Next, gpt-oss-20b, GLM-4.7-Flash, gemma-4-26B-A4B, Qwen3.8-27B, Qwen3.8-Flash-Next (125B-A6B), Ternary-Bonsai-2.5-27B, Nemotron 3.5 Bolt (74B-A9B) and Recursive Flint 1.1 (40B-A2.5B). It speaks the same HTTP APIs as llama-server, so Claude Code, Codex and OpenAI clients work unchanged.
+A single-binary Rust server that runs mixture-of-experts and hybrid models (Q4_K_M / Q4_0 / MXFP4 / NVFP4 / IQ2_XXS / IQ2_S / IQ2_M / ternary Q2_0 GGUF) on one 8 GB GPU: Qwen4-35B-A3B, Qwen3.6-35B-A3B, Qwen3-Coder-30B-A3B, Qwen3-Coder-Next, gpt-oss-20b, GLM-4.7-Flash, gemma-4-26B-A4B, Qwen3.8-27B, Qwen3.8-Flash-Next (125B-A6B), Ling-3.0-flash (124B-A5.1B), Ternary-Bonsai-2.5-27B, Nemotron 3.5 Bolt (74B-A9B) and Recursive Flint 1.1 (40B-A2.5B). It speaks the same HTTP APIs as llama-server, so Claude Code, Codex and OpenAI clients work unchanged.
 
 NVIDIA GPUs only (CUDA, sm_80 and newer; sm_75 / RTX 20xx is experimental, slower, and not yet tested on a real card); there is no AMD, Vulkan or ROCm backend. Hardware, coding ability and long-session questions: [docs/faq.md](docs/faq.md).
 
-Experts live in RAM (models bigger than RAM read the rest from NVMe). The ones in use are cached in VRAM, and misses are streamed over PCIe while compute runs. Prefill / decode tok/s on an RTX 5060 8 GB, measured with `tools/bench.py` (~5K-token prompt, 128 tokens out; details in [STATUS.md](STATUS.md)). eomoe leads on 22 of the 24 numbers, ties one and trails on one (decode on dense Qwen3.8):
+Experts live in RAM (models bigger than RAM read the rest from NVMe). The ones in use are cached in VRAM, and misses are streamed over PCIe while compute runs. Prefill / decode tok/s on an RTX 5060 8 GB, measured with `tools/bench.py` (~5K-token prompt, 128 tokens out; details in [STATUS.md](STATUS.md)). eomoe leads on 24 of the 26 numbers, ties one and trails on one (decode on dense Qwen3.8):
 
 | Model | eomoe | Best tuned llama.cpp | RustingStrata v1.4.2 |
 |---|---|---|---|
-| Qwen3.8-Flash-Next (125B-A6B qwen4exp, UD-IQ2_XS, 64 GB RAM, 7K-token prompt) | **570 / 23.7** | 363 / 21.2 | does not load (pre-tokenizer) |
-| Qwen4-35B-A3B (hyper-connections, n-gram engram, QSA sparse attention) | **1088 / 51.5** | 317 / 33.4 | does not load (pre-tokenizer) |
-| Qwen3.6-35B-A3B | **1539 / 70.1** | 990 / 49.9 | 1308 / 62.7 |
-| Qwen3-Coder-30B-A3B | **1455 / 64.4** | 935 / 39.6 | loads, replies empty |
-| gpt-oss-20b | **2291 / 48.9** | 1804 / 44.7 | does not load |
-| GLM-4.7-Flash | **1093 / 34.8** | 863 / 29.2 | does not load |
-| Qwen3-Coder-Next (80B-A3B, 64 GB RAM) | **1046 / 43.1** | 389 / 26.1 | does not load |
-| Nemotron 3.5 Bolt (74B-A9B Mamba-2 hybrid, 24 GB GGUF) | **812 / 33.8** | 480 / 32.2 | not tested |
-| Recursive Flint 1.1 (40B-A2.5B, sliding window + sinks) | **1423 / 49.9** | 293 / 44.2 | not tested |
-| Ternary-Bonsai-2.5-27B (dense, Q2_0) | 796 / **27.4** | 793 (tie) / 23.3 | not tested |
-| Qwen3.8-27B (dense, MTP drafts on both) | **374** / 6.7 | 306 / **7.3** | not tested |
-| gemma-4-26B-A4B (Q4_0, dense MLP + 128 experts) | **1425 / 55.8** | 537 / 36.9 | not tested |
+| Qwen3.8-Flash-Next (125B-A6B qwen4exp, UD-IQ2_XS, 64 GB RAM, 7K-token prompt) | **566 / 22.7** | 363 / 21.2 | does not load (pre-tokenizer) |
+| Ling-3.0-flash (124B-A5.1B bailingmoe3, IQ2_M, 64 GB RAM) | **896 / 44.1** | 420 / 29.2 | does not load (pre-tokenizer) |
+| Qwen4-35B-A3B (hyper-connections, n-gram engram, QSA sparse attention) | **1089 / 52.9** | 317 / 33.4 | does not load (pre-tokenizer) |
+| Qwen3.6-35B-A3B | **1536 / 73.2** | 990 / 49.9 | 1308 / 62.7 |
+| Qwen3-Coder-30B-A3B | **1452 / 70.5** | 935 / 39.6 | loads, replies empty |
+| gpt-oss-20b | **2282 / 49.1** | 1804 / 44.7 | does not load |
+| GLM-4.7-Flash | **1090 / 35.4** | 863 / 29.2 | does not load |
+| Qwen3-Coder-Next (80B-A3B, 64 GB RAM) | **1043 / 45.4** | 389 / 26.1 | does not load |
+| Nemotron 3.5 Bolt (74B-A9B Mamba-2 hybrid, 24 GB GGUF) | **806 / 33.5** | 480 / 32.2 | not tested |
+| Recursive Flint 1.1 (40B-A2.5B, sliding window + sinks) | **1427 / 50.7** | 293 / 44.2 | not tested |
+| Ternary-Bonsai-2.5-27B (dense, Q2_0) | 788 / **27.3** | 793 (tie) / 23.3 | not tested |
+| Qwen3.8-27B (dense, MTP drafts on both) | **371** / 7.0 | 306 / **7.3** | not tested |
+| gemma-4-26B-A4B (Q4_0, dense MLP + 128 experts) | **1416 / 55.7** | 537 / 36.9 | not tested |
 
 Models without an MTP head draft from the conversation itself (prompt lookup, as llama.cpp's n-gram drafts): when the last eight tokens appeared earlier, the tokens after them are verified in one step (seven at first, fewer after a miss). Code rewrites decode 2x faster (Coder-30B 45 → 90 tok/s, 95% of drafts kept), with the same output as plain decoding up to batched-numerics near-ties (gated: top-5 logprobs within 0.01); prose rarely drafts, so it runs at plain speed. Drafting runs while one reply is being written; with several at once each decodes plainly.
 

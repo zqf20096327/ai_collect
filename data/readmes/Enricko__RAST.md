@@ -57,10 +57,11 @@ Files, mail, live metrics, Docker Compose stacks, browser terminals, NAS-style p
 | **App Center** | Install, update, switch and roll back runtimes and apps from a signed catalog, server components (such as LibreOffice), and packages from GitHub Releases. |
 | **Terminal** | Tabbed browser shells that survive reloads: root shells for administrators (after `sudo rast terminal enable`) and sandboxed shells for accounts they allow. See [Terminal](docs/TERMINAL.md). |
 | **VS Code** *(App Center)* | Visual Studio Code (code-server) in a window, per person in a sandbox with their home folder; new code-server releases arrive as App Center updates. See [VS Code](docs/VSCODE.md). |
+| **MySQL and phpMyAdmin** *(App Center)* | Each account's own MySQL server, in a sandbox with its databases in the home folder, and phpMyAdmin for it, signed in. See [MySQL and phpMyAdmin](docs/MYSQL.md). |
 | **Resource Monitor** | Live and 30-day CPU, memory, swap, disk, network, process and container metrics, per core, per disk and per interface. |
 | **Docker** *(optional)* | Deploy and manage Docker Compose stacks through an isolated worker. |
 | **Backup Center** *(optional)* | Database and configuration backups, optional full-server rollback snapshots, schedules, retention and restore. |
-| **Sandbox Studio** | For administrators: run and preview web projects (desktop, tablet, phone), publish them at `/app/<name>`, and package them as RAST apps. |
+| **Web Apps** | For administrators: deploy websites and web apps from a folder. RAST builds them, runs each in a container of its own at `/app/<name>`, and rolls back to the deployment before; they can also be packaged as RAST apps. |
 | **Activity Logs** | Who did what, when, and with what result — for every action. |
 | **Control Panel** | Profile and 2-factor sign-in, appearance, users and groups, shared folders, storage, mail, **Network**, **Security** (sign-in policy, firewall, iptables, fail2ban, Auto Block, certificates, CPU mitigations), components, **Update** and settings. |
 

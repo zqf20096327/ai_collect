@@ -4,7 +4,6 @@
 
 <p>
   <a href="https://github.com/gogoymh/git-ontology-agent/stargazers"><img src="https://img.shields.io/github/stars/gogoymh/git-ontology-agent?style=social" alt="GitHub stars"></a>
-  <a href="https://github.com/gogoymh/git-ontology-agent/actions/workflows/ci.yml"><img src="https://github.com/gogoymh/git-ontology-agent/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&logoColor=white" alt="Python 3.9+">
   <img src="https://img.shields.io/badge/dependencies-0-brightgreen" alt="Zero dependencies">
@@ -322,19 +321,20 @@ The engine is Python 3.9+ with zero dependencies, standard library only. Answers
 ╰───────────────────────────────────────────────────────────────╯
 
 R1 › Plan my Busan business trip next week
-   ◐ Got it, I've started on “Busan trip plan”. I'll keep you posted as it goes.
+   ◐ Got it, I've started on “Busan trip plan”. I'll keep you
+     posted as it goes.
      interim · req/1@5f6e368
 
 R2 › Oh, keep the budget under 500,000 won
-   ◐ KTX is set: Tue 08:00 KTX (Seoul→Busan). Applying your ₩500,000 budget, I'm picking the hotel
-     again.
+   ◐ KTX is set: Tue 08:00 KTX (Seoul→Busan). Applying your
+     ₩500,000 budget, I'm picking the hotel again.
      interim · req/1@0cbc2c6 · k1 supplement
 
- ⠼ req/1 Busan trip plan · hotel.candidates: redo (Hotel A, Hotel B)
-╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ ›  Talk any time, even while it works                                                            │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
- enter send · /resume · /connect · /help · ctrl+c quit                 claude-code · 1 open request
+ ⠼ req/1 Busan trip plan · hotel.candidates: redo (Hotel A, B)
+╭───────────────────────────────────────────────────────────────╮
+│ ›  Talk any time, even while it works                         │
+╰───────────────────────────────────────────────────────────────╯
+ enter send · /resume · /help      claude-code · 1 open request
 ```
 
 - **The prompt never locks.** A message sent mid-task gets in between two work steps, and every open `req/<n>` shows its latest commit live.
@@ -396,7 +396,7 @@ Two ways in: sign in with the plan you already pay for, or bring an API key. Any
 | `claude-code` | your Claude subscription, through Claude Code (`claude -p`) | `goa login claude` |
 | `codex` | your ChatGPT plan, through the Codex CLI (`codex exec`) | `goa login codex` |
 
-goa never reads or stores an OAuth token. The official CLI signs in and keeps its own credentials, and goa only hands it a prompt on stdin. Routing, judging and replies run with no tools, no saved session and an empty working folder. A work step works in the folder you started `goa` in (the one holding `.goa`, or `GOA_WORKSPACE`): it reads, edits and runs commands there (`Read`, `Glob`, `Grep`, `Edit`, `Write`, `Bash` for Claude; Codex's `workspace-write` sandbox), so "explain this repo" is answered from its files and "add a test for it" is done, not described. `GOA_WRITE=0` keeps it read-only. By default, GOA reads `AGENTS.md` from that project folder (walking from the git repository root down to the working folder) and passes it to the worker across all online providers—both sign-ins and API keys—while keeping routing and replies clean; set `GOA_AGENTS_MD=0` to disable it. Each work step and reply carries the latest turns of the conversation, read from `answers`, so a follow-up such as "make that shorter" knows what it refers to. It withholds `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` so the subscription is billed rather than a key in `.env`. `goa auth` lists every sign-in and key with what `auto` would pick; `goa auth --use codex` saves the default.
+goa never reads or stores an OAuth token. The official CLI signs in and keeps its own credentials, and goa only hands it a prompt on stdin. Routing, judging and replies run with no tools, no saved session and an empty working folder. A work step works in the folder you started `goa` in (the one holding `.goa`, or `GOA_WORKSPACE`): it reads, edits and runs commands there (`Read`, `Glob`, `Grep`, `Edit`, `Write`, `Bash` for Claude; Codex's `workspace-write` sandbox), so "explain this repo" is answered from its files and "add a test for it" is done, not described. `GOA_WRITE=0` keeps it read-only. By default, GOA reads both the user-wide global `AGENTS.md` (`~/.config/goa/AGENTS.md` beside `goa/env`, or `GOA_GLOBAL_AGENTS_MD`) and project `AGENTS.md` files (walking from the git repository root down to the working folder) into the worker's system prompt across all online providers—both sign-ins and API keys—while keeping routing and replies clean; set `GOA_AGENTS_MD=0` to disable it. Each work step and reply carries the latest turns of the conversation, read from `answers`, so a follow-up such as "make that shorter" knows what it refers to. It withholds `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` so the subscription is billed rather than a key in `.env`. `goa auth` lists every sign-in and key with what `auto` would pick; `goa auth --use codex` saves the default.
 
 With `--llm auto` (the default for `goa`, `ask`, `chat` and `serve`) the order is: `GOA_LLM`, then the default you saved, then a ready sign-in (Claude, then Codex), then the first API key, then offline. The judge follows the model you connected (`llm:claude-code`), uses Jev on OpenRouter for `openrouter`, and stays `local` offline.
 

@@ -250,7 +250,7 @@ weather.remove();
 
 Explicit stub IDs must be nonempty and unique among active stubs and retained request matches. Clear the matching request history before reusing a served stub’s ID. A scoped client can remove only its own stubs.
 
-In TypeScript `reply*` returns the stub id: `await mokksy.requests(id)`.
+In TypeScript `reply*` returns a `RegisteredStub` with `id`, `matchCount()`, `requests()`, `remove()` and `verify({ times })`. A failed `verify` throws an `AssertionError` that lists the unmatched requests that came closest to the stub.
 
 ### Admin API
 
@@ -314,8 +314,12 @@ mokksy.openai().chat().userMessageContains("weather")
 
 `anthropic().messages()` has the same methods; match its tool result with `matchContains("", "tool_result")`. The Kotlin
 and TypeScript clients have `toolCall` and `replyToolCalls` too. In raw JSON the field is `"toolCalls": [{"name": "get_weather", "arguments": {...}}]`, with an
-optional `id`, on `openai.chat`, `anthropic.messages` and their `.stream` kinds. The finish reason defaults to
-`tool_calls` or `tool_use`. Ollama stubs take the provider's own `tool_calls` array: `ollama().chat().toolCalls(json)`.
+optional `id`, on `openai.chat`, `anthropic.messages`, `gemini.generate`, `ollama.chat` and their `.stream` kinds
+(Gemini sends an `id` only when set; Ollama has no call id and rejects it). Every LLM kind uses the same reply field names: `text`,
+`chunks`, `toolCalls`, `finishReason`, `messageId`, `model`; a kind rejects a field it cannot honour. The finish reason
+defaults to `tool_calls` or `tool_use` (OpenAI, Anthropic); Gemini defaults to `STOP` and Ollama to `stop`. Deprecated aliases still work: Anthropic `stopReason` (for `finishReason`) and
+Gemini `functionCalls` with `args` (for `toolCalls` with `arguments`); setting both is rejected. Ollama
+`ollama().chat().toolCalls(json)` also still takes the provider's own `tool_calls` array.
 
 ### Config file
 

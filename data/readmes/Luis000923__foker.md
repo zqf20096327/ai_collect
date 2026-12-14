@@ -1,0 +1,126 @@
+<p align="center">
+  <img src="assets/foker-logo.png" width="100%" alt="Foker: Build with AI. Use fewer tokens.">
+</p>
+
+<p align="center">
+  <strong>Infraestructura determinista para agentes de IA que desarrollan software.</strong><br>
+  Menos contexto, verificación automática y ninguna clave de API.
+</p>
+
+<p align="center">
+  <a href="CHANGELOG.md"><img alt="Versión" src="https://img.shields.io/github/package-json/v/Luis000923/Foker?filename=packages%2Fcli%2Fpackage.json&label=versi%C3%B3n&color=blue"></a>
+  <a href="https://www.npmjs.com/package/@foker/cli"><img alt="npm" src="https://img.shields.io/npm/v/@foker/cli?label=npm&color=blue"></a>
+  <a href="https://github.com/Luis000923/Foker/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Luis000923/Foker/ci.yml?branch=main&label=CI"></a>
+  <a href="LICENSE"><img alt="Licencia" src="https://img.shields.io/badge/licencia-Apache--2.0-blue"></a>
+  <img alt="Estado" src="https://img.shields.io/badge/estado-beta-orange">
+</p>
+
+<p align="center">
+  <a href="https://foker.pdsx.org/">Web</a> ·
+  <a href="docs/README.md">Documentación</a> ·
+  <a href="docs/getting-started.md">Primeros pasos</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
+
+> **EN:** Foker is deterministic infrastructure for AI coding agents: project maps, minimal context packs,
+> an MCP server and automatic validation gates for TypeScript monorepos.
+
+## ¿Qué es Foker?
+
+Foker es una CLI y un servidor MCP que se instalan en tu repositorio. Da a tu agente de IA (Claude Code,
+Codex, OpenCode o Google Antigravity) un mapa del proyecto, el contexto mínimo de cada tarea y checks
+deterministas que deciden cuándo una tarea está terminada. Foker no llama a ningún LLM: el agente usa su
+propia sesión.
+
+Para desarrolladores y equipos pequeños que usan agentes en monorepos TypeScript.
+
+| Objetivo | Cómo lo aborda | Estado |
+|---|---|---|
+| Menos tokens | Context Packs acotados; repetidos con `task_id` ocupan un 84–89 % menos | Medido por superficie; En proceso |
+| Contexto persistente | Estado de cada tarea en `.foker/`, fuera de la memoria del agente | Implementado |
+| Menos coste y tiempo | Menos lecturas y menos reintentos | Objetivo |
+| Automatización | Autofoker reparte el trabajo entre agentes especializados | Implementado; verificación por anfitrión pendiente |
+| Seguridad | Comandos autorizados, alcance por tarea, secretos, dependencias | Implementado |
+| Rendimiento | Núcleo en Rust y mapa incremental | Implementado |
+
+## Tecnologías
+
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Rust](https://img.shields.io/badge/Rust-000000?logo=rust&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A522.14-5FA04E?logo=nodedotjs&logoColor=white)
+![napi-rs](https://img.shields.io/badge/napi--rs-555555)
+![tree-sitter](https://img.shields.io/badge/tree--sitter-555555)
+![MCP](https://img.shields.io/badge/MCP-555555)
+![pnpm](https://img.shields.io/badge/pnpm-F69220?logo=pnpm&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&logoColor=white)
+![Biome](https://img.shields.io/badge/Biome-60A5FA?logo=biome&logoColor=white)
+
+## Características principales
+
+- **Project Map**: símbolos, imports y dependencias con tree-sitter y PageRank, sin gastar tokens.
+- **Context Engine**: elige de forma reproducible qué ve el agente.
+- **Tareas con gates**: alcance explícito, checks autorizados y evidencia sellada.
+- **MCP y `foker sync`**: la misma configuración, skills y roles en los cuatro anfitriones.
+- **Seguridad por defecto**: `foker trust`, escáner de secretos, `check-security` y `check-deps`.
+- **Autofoker**: de la idea a un MVP con agentes especializados (`/autofoker --full`).
+- **Integridad**: aprobaciones firmadas con SSHSIG, commits atestados y recuperación transaccional.
+
+## Inicio rápido
+
+Requisitos: Node.js 22.14 o superior y Git, en macOS, Linux (glibc) o Windows x64. Desde la raíz del proyecto:
+
+```sh
+npm install -D @foker/cli
+npx foker init --targets claude-code   # también codex, opencode, antigravity
+npx foker trust                        # una persona revisa y autoriza los comandos
+npx foker map
+```
+
+Abre el proyecto en el agente. Flujo de cada tarea:
+
+```sh
+npx foker task begin "Corregir el cálculo" --scope 'src/**' --json
+npx foker context --task <task_id> --anchor src/calculo.ts
+npx foker task submit <task_id> --summary "Cálculo corregido"
+```
+
+La tarea termina cuando `submit` devuelve `COMPLETED`. Más en [Primeros pasos](docs/getting-started.md).
+
+## Métricas de rendimiento
+
+Versión 0.1.5, medida en Linux x64 (i7-13620H). Tokens estimados con `bytes-lf/3.2@1`.
+
+| Métrica | Valor |
+|---|---:|
+| Context Pack del repo Foker | 5594–5904 tokens |
+| Pack repetido con `task_id` | 641–950 tokens |
+| Ahorro frente a un agente sin Foker | No demostrado |
+| Arranque de la CLI | 106 ms |
+| `foker init` / crear proyecto `nextjs-turbo` | 226 ms / 274 ms |
+| Memoria de `map` y `context` | 142–144 MiB |
+| Compilación del addon Rust / TypeScript | 51,9 s / 1,5 s |
+| Paquete comprimido (Linux x64) | 3,5 MB |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/benchmarks/charts/tokens-context-dark.svg">
+  <img src="docs/benchmarks/charts/tokens-context-light.svg" width="100%" alt="Context Pack de 0.1.5: el primer pack ocupa entre 5594 y 5904 tokens y el repetido con task_id entre 641 y 950">
+</picture>
+
+Metodología y resultados completos: [benchmarks](docs/benchmarks/README.md).
+
+## Documentación
+
+| | |
+|---|---|
+| [Primeros pasos](docs/getting-started.md) | [Integración con IA](docs/ai-integration.md) |
+| [Arquitectura](docs/architecture.md) | [CLI](docs/cli.md) |
+| [Autofoker](docs/autofoker/README.md) | [Benchmarks](docs/benchmarks/README.md) |
+| [Historial de versiones](docs/versions/README.md) | [Roadmap](docs/roadmap.md) |
+
+Índice completo: [docs/README.md](docs/README.md).
+
+## Comunidad
+
+- [Contribuir](CONTRIBUTING.md) y [desarrollo](docs/development.md).
+- [Reportar un error](https://github.com/Luis000923/Foker/issues) o [una vulnerabilidad](SECURITY.md).
+- Licencia [Apache-2.0](LICENSE). Créditos en [COLLABORATORS.md](COLLABORATORS.md) y [NOTICE](NOTICE).

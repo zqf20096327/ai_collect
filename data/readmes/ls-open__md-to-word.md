@@ -12,7 +12,7 @@
 
 [English](README_EN.md) | **简体中文** | [在线样张预览](https://ls-open.github.io/md-to-word/)
 
-把 Markdown 确定性编译为规范 Word（`.docx`）。专为学位论文、技术报告、学术论文与公文排版打造，也是面向 AI Agent 设计的确定性排版引擎。
+把 Markdown 确定性编译为规范 Word（`.docx`）。适用于学位论文、学术论文、技术报告、公文等多种场景，也是面向 AI Agent 设计的确定性排版引擎。
 
 解决通用工具导出 Word 时的格式漂移、公式无法二次编辑、三线表跨页无表头、无法独立分节分页码等问题。内容写在 Markdown 中，格式规则写在纯文本 `format.txt` 里，随稿件进 Git 版本管理。
 
@@ -99,17 +99,9 @@ npx skills add ls-open/md-to-word
 
 ---
 
-### 现成 Word 模板支持
+### 已有 Word 模板
 
-- **反推格式声明**：从已有 `.docx` 模板反推 `format.txt`：
-  ```bash
-  md-to-word-template 模板.docx -o format.txt
-  ```
-- **正文灌入底模**：原样保留学校或单位模板的封面与授权书：
-  ```bash
-  md-to-word 论文.md -f format.txt --base-template 模板.docx --keep-until 作者签名 -o 论文.docx
-  ```
-  `--keep-until` 写你想保留的**最后一行**（含这一行）；单节和多节底模都在这一段之后切开，想留整页就写这一页的最后一行，想留整节用 `--cover-sections N`。底模与格式的兼容模式、镜像边距、标点压缩、奇偶页设置必须一致，不一致会直接拒绝。
+已有学校/单位 `.docx` 模板时，可保留其封面（正文灌入底模）或从中反推格式草稿，规则见手册 §9.3。
 
 ---
 
@@ -131,7 +123,7 @@ npx skills add ls-open/md-to-word
 
 - **逐字节一致限同平台**：跨平台受系统底层 zlib deflate 压缩实现差异影响，二进制会略有不同。
 - **不便支持的复杂版式**：受 Markdown 与单栏样式模型所限，暂不支持单元格合并、斜线表头、多栏混排及文字环绕浮动图。
-- **PDF 导出**：`--pdf` 在 Word 渲染器可用时优先用它（目录与页码域展开，分页与交付对象一致），否则用 LibreOffice（域同样展开，分页为近似值）；都没有时跳过 PDF，`.docx` 正常生成。
+- **PDF 导出**：`--pdf` 展开目录域依赖 macOS 系统的 Word 环境；无 Word 环境时跳过 PDF，`.docx` 正常生成。
 - **字体与打开软件**：`.docx` 只记录字体名、不嵌入字体；打开机器缺少声明字体时 Word 会替换，分页可能变化。WPS 能打开，但目录域不会自动展开，`STYLEREF` 章名页眉可能显示错误；正式交付以 Microsoft Word 打开核对为准。
 - **引文**：引文与文献表是导出时写成的静态文本，不是 Word 域；改稿后重新导出，需要 Word 内实时更新请用 Zotero 插件。CSL `class="note"`（脚注/ibid）及少数高级构造会明确报错；中文作者-年份的姓名排序按字符编码，不按拼音。详见手册 §4/§6。
 

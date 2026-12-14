@@ -1,4 +1,4 @@
-**English** | [中文](./README_CN.md)
+**English** | [中文](./docs/zh-CN/README.md)
 
 <p align="center">
   <img src="./public/logo.png" width="100" height="100" style="border-radius: 20%;" alt="AgentSCAD Logo" />
@@ -7,7 +7,7 @@
 <h1 align="center">AgentSCAD</h1>
 
 <p align="center">
-  <strong>AI CAD that gets measured, not just rendered.</strong>
+  <strong>An open-source CAD agent that designs, verifies, and iterates.</strong>
 </p>
 
 <p align="center">
@@ -17,183 +17,212 @@
   <img src="https://img.shields.io/badge/Benchmark-13_families-2ea44f" alt="Benchmark" />
 </p>
 
-![AgentSCAD workbench showing the guided slider-crank and editable parameters](./docs/images/agentscad-slider-crank-workspace.png)
+Describe a part or import a dimensioned drawing locally to generate editable OpenSCAD, an STL mesh and a PNG preview. You can also edit an existing STEP solid locally. After each change, inspect the rebuilt geometry and see which checks ran.
 
-AgentSCAD is a local-first, open-source AI CAD workspace. Natural-language requests become editable parametric OpenSCAD, compiled by a real geometry engine and checked by deterministic code instead of visual guesswork.
+[Live workspace](https://agentscad.vercel.app) · [Quick start](#quick-start) · [Drawing and STEP](#import-a-drawing-or-edit-a-step-file) · [Coding agents](#use-agentscad-from-coding-agents) · [Benchmarks](#geometry-checks-and-benchmarks) · [Docs](./docs/README.md)
 
-**Live demo:** [agentscad.vercel.app](https://agentscad.vercel.app)
-
-## Why AgentSCAD
-
-Most text-to-CAD demos stop at "the shape looks right." For mechanical parts and assemblies, the hard work starts after the render:
-
-- **Deterministic STL measurement.** Parses binary STL meshes, builds BVH collision queries, probes cross-sections and clearances, re-renders controlled source poses, and checks export reconstruction. The model never grades its own geometry.
-- **Five explicit evidence states.** Every check returns `PASS`, `FAIL`, `SKIP`, `ERROR`, or `NOT_RUN`. Unobserved or unmeasured checks stay `NOT_RUN` and never turn into a silent pass.
-- **Version-bound evidence (`assembly-evidence/v19-*`).** Reports bind source SHA-256, specification SHA-256, confirmed requirement fingerprints, per-part STL hashes, and checker/backend versions. Stale results stay historical and cannot pass for a revised design.
-- **Local-first BYO-key workflow.** Jobs, artifacts, SQLite history, and provider keys stay on your machine. Parameters extracted from OpenSCAD can be nudged and rebuilt without another LLM call, and an append-only `JobOutcome` ledger tracks user acceptance separately from pipeline `DELIVERED` state.
-
-## How it works & what it measures
-
-```text
-Prompt ─▶ Intent check (clarify if ambiguous) ─▶ Parametric OpenSCAD ─▶ Native / WASM render (STL + PNG) ─▶ Deterministic checks & bounded repair ─▶ Parameter tuning & version-bound export
-```
-
-- Ambiguous requests pause in `HUMAN_REVIEW` before generation ([see human review UI](./docs/images/human_review.png)).
-- A single-cylinder vertical slice — the 6-part guided slider-crank (`bench/slider`, `slider-crank-guided-8-28`: 8 mm crank, 28 mm rod, eccentric key, front guide; correct removal `guide_front → eccentric_key → slider → rod → crank`, while pulling key/slider first is blocked by `guide_front`) — exercises fits, sampled motion, removal order, and source-driven poses end to end.
-
-![Rendered 6-part guided slider-crank specimen](./docs/images/agentscad-slider-crank-detail.png)
-
-| Layer | What is measured |
-|---|---|
-| Parts & identity | Distinct exported parts, selectors, instance identity |
-| Topology | Solid connectivity and assembly frame connectivity |
-| Fit | Diametral clearance, bearing fit, guide clearance, thread coaxiality, contact gap, bore/head clearance |
-| Rigid motion | Sampled rigid-body motion, pairwise BVH collision, motion range |
-| Retention | Axial retention and unresolved retention requirements |
-| Paths & tool access | Declared insertion/removal order and sampled cylindrical tool reachability |
-| Source motion | Independent OpenSCAD re-rendering across controlled pose parameters |
-| Reconstruction | Exported bundle re-import and instance reassembly |
+![Light workspace with a guided slider-crank, editable dimensions, checks and the Composer](./docs/images/agentscad-workspace-light-en.png)
 
 ## Quick start
 
-Prerequisites: [Bun](https://bun.sh) and the [OpenSCAD CLI](https://openscad.org/downloads.html) on your `PATH` (or set `OPENSCAD_BIN`). Local development defaults to native OpenSCAD; serverless and Docker builds use the checksum-pinned OpenSCAD WASM runtime. Full setup notes are in [Development](./docs/DEVELOPMENT.md).
+Install [Bun](https://bun.sh) and [OpenSCAD](https://openscad.org/downloads.html). Clone the repository once, then choose the workspace or CLI. You can use either independently.
 
 ```bash
 git clone https://github.com/Kevoyuan/AgentSCAD.git
 cd AgentSCAD
-bun install
+```
+
+### Browser workspace
+
+Make sure `openscad` is on your PATH or set `OPENSCAD_BIN` in `.env` before starting the server.
+
+```bash
+bun install --frozen-lockfile
 cp .env.example .env
+mkdir -p db && touch db/dev.db
+bun run db:generate
 bun run db:push
 bun run dev
 ```
 
-No Bun? Run with Docker Compose:
+1. Open [localhost:3000](http://localhost:3000) → **Settings → Providers**. Choose a [provider](./src/lib/provider-catalog.ts), enter a key if required, test the connection and save.
+2. Select a model in the Composer and try the [mounting plate example](#one-design-loop-in-the-composer). Expand the trace above the input to inspect tool calls and errors.
+
+The local workspace uses SQLite and saves provider settings in `.agentscad/providers.json`. The phrase `no web` skips web research. Model requests still go to the selected provider. For platform-specific instructions, see [development setup](./docs/DEVELOPMENT.md).
+
+To run the workspace in Docker, prepare `.env` in the repository root and run `docker compose up --build`.
+
+### CLI
+
+On macOS or Linux, put Python 3, [uv](https://docs.astral.sh/uv/), Bun and `openscad` on your PATH. From the repository root, install the CLI and try the included hinge pin without a model key.
 
 ```bash
-cp .env.example .env && docker compose up --build
+python3 scripts/package/install-cli.py
+export PATH="$HOME/.local/bin:$PATH"
+agentscad doctor
+agentscad inspect examples/verify/two-part-hinge/pin.stl --json
+agentscad rebuild examples/verify/two-part-hinge/pin.scad --set length_mm=16 --out pin-build
+agentscad inspect pin-build/pin.stl --json
 ```
 
-Open [http://localhost:3000](http://localhost:3000), then go to **Settings ⚙️ → Providers**: choose a preset, paste your API key, click **Test**, and click **Save** ([provider settings screenshot](./docs/images/providers.png)). Keys stay local in `.agentscad/providers.json`.
+Compare `result.bounds.size` in the two JSON responses. It should change from `[8, 8, 12]` to `[8, 8, 16]` mm. The rebuilt source, mesh and preview are in `pin-build/`. Choose a fresh directory to repeat the example.
 
-Describe a part and press `⌘/Ctrl + Enter`:
+The [CLI installer](./docs/integrations/CLI.md#running-it) creates a snapshot with its own database and provider settings. Rerun it after updating the checkout. Add `~/.local/bin` to your shell profile for future sessions.
 
-```text
-Create a wall-mountable phone holder with rounded corners and two screw holes.
+## One design loop in the Composer
+
+| Action | Try it in the bottom input |
+| --- | --- |
+| Create | Ask for an 80 × 40 × 5 mm mounting plate with two 4 mm through holes. Confirm the interpretation if prompted. |
+| Edit | Select a part with editable thickness and enter `set thickness to 6 mm`. A matched parameter rebuilds without another model call. |
+| Ask | Enter `/ask Which parameter controls the hole spacing?` to discuss the current design without changing it. |
+| Check and repair | Use `check` to rerun checks or `view checks` to inspect existing results. Enter `repair` to request a fix. |
+| Reuse | Open **Cases** to use an example or save a parameterized skill. Attach a suggested browser-local reference to include it in a new job. |
+
+### Example · Six-part guided slider-crank
+
+![Six-part guided slider-crank with an orange connecting rod](./docs/images/agentscad-slider-crank-detail.png)
+
+*Illustrative render. Workspace colors distinguish disconnected mesh regions and carry no part identity or verification status.*
+
+The screenshot shows the [benchmark reference source](./bench/slider/submissions/slider-crank-guided-8-28/reference.scad) rendered with an 8 mm crank radius and a 28 mm rod. Try `rod_length = 30` on this design, then rerun the checks for the new version.
+
+The [original task](./bench/slider/tasks/slider-crank-guided-8-28.json) asks whether the front guide blocks the eccentric key when removal is attempted out of order. The screenshot shows the geometry. The versioned measurement report records the removal checks.
+
+<details>
+<summary>Original benchmark prompt</summary>
+
+> Build a single-cylinder slider-crank with an 8 mm crank and a 28 mm rod, plus an eccentric retaining key and a front guide. A correct removal takes the guide before the key; the wrong order must be blocked by the guide. All six parts must export separately.
+
+</details>
+
+## Import a drawing or edit a STEP file
+
+Use the local workspace at [localhost:3000](http://localhost:3000). The hosted demo does not accept these imports. The CLI installer already sets up the shared Python environment.
+
+<details>
+<summary>Workspace only? Install the Python tools with uv</summary>
+
+```bash
+cad_env="$HOME/.local/share/agentscad/.agentscad/python"
+test -x "$cad_env/bin/python" || uv venv --python 3.12 "$cad_env"
+uv pip install --python "$cad_env/bin/python" 'build123d==0.10.0' 'cadquery-ocp<8' trimesh manifold3d scipy opencv-python-headless pyyaml
 ```
 
-Once rendered, adjust the extracted dimensions with the parameter steppers to rebuild STL/PNG locally without another model call.
+To use another interpreter, set `AGENTSCAD_CAD_PYTHON` to its absolute path before starting the workspace.
 
-**CSG backend note:** `AGENTSCAD_OPENSCAD_CSG_BACKEND` defaults to `auto`, which probes the OpenSCAD binary and prefers Manifold when `--backend` is supported (OpenSCAD `2026+` and the bundled WASM runtime), falling back to CGAL on OpenSCAD `2021.01`. Set `AGENTSCAD_OPENSCAD_CSG_BACKEND=cgal` (or `manifold`) to force a specific backend. Manifold is substantially faster, though its tessellation differs from CGAL and is therefore not gate-equivalent to a CGAL mesh. See [CSG backend selection](./docs/DEVELOPMENT.md#csg-backend-selection-v19-evidence).
+</details>
 
-## Verify any existing STL assembly (CLI)
+Click the **paperclip** beside the Composer to select or drop a file up to 32 MB. Each successful import creates a job.
 
-The standalone verifier checks STL meshes produced by AgentSCAD or any external CAD tool against a declarative specification (`AssemblySpec`):
+- **PNG, JPEG or WebP** — Choose a vision model, add a hint about units or views and select **Build from drawing**. The model receives the image. AgentSCAD executes generated OpenSCAD locally, measures the mesh and compares projections. One repair attempt is enabled by default. Review uncertain dimensions in **Measurements**.
+- **STEP or STP** — For a single solid, try `Shrink the diameter of the largest bore by 5mm.` Supported English edits include selected bore and spacing changes, hole removal and planar extension. **For offline edits, turn off vision before submitting.** Otherwise an ambiguous match can send projected views and dimensions to a model.
+
+![A STEP edit in the Composer with a measured 7 mm bore](./docs/images/agentscad-step-import.png)
+
+Use **STEP** and **Import report** to download the import snapshot. The local readback checks solid validity. Work with trusted inputs and keep the response cache in `.agentscad/import-cache` private.
+
+## Use AgentSCAD from coding agents
+
+| If you want to… | Start here |
+|---|---|
+| Give a coding agent reusable CAD instructions | Install the [Agent Skill](./docs/integrations/AGENT_SKILL.md#install) from `agent-skills/agentscad/` alongside the CLI. |
+| Automate a terminal workflow | [Install the CLI](#cli), then use `--help` for examples and `--json` for scripts. |
+| Let an MCP client call CAD tools | Configure a local [stdio server](./docs/integrations/MCP.md) and choose a profile below. |
+| Embed the engine in TypeScript | Import `createAgentSCAD` from `src/sdk/index.ts`. See the [SDK examples](./docs/integrations/SDK.md). |
+
+### Drawing and STEP commands
+
+Run these examples from a folder containing your own files. For image generation, configure a vision provider in the CLI environment, for example by exporting `DEEPSEEK_API_KEY`. The STEP example uses a separate single solid with a bore larger than 2 mm. It runs offline.
+
+```bash
+agentscad drawing build plate.png --out plate-build --json
+```
+
+```bash
+agentscad step inspect part.step --json
+agentscad step edit part.step "Shrink the diameter of the largest bore by 2mm." --no-vision --out modified
+agentscad step inspect modified/model.step --json
+```
+
+Choose new output directories. Check `reviewRequired` and the measurements in `summary.json` before using the exported solid.
+
+### Choose a CLI task
+
+<!-- task-guide -->
+| Task | Examples and usage |
+|---|---|
+| Check the installation | `agentscad doctor --help` |
+| Identify a drawing format offline | `agentscad drawing inspect --help` |
+| Read dimensions from an image with vision | `agentscad drawing interpret --help` |
+| Build a model from a drawing with vision | `agentscad drawing build --help` |
+| Extrude a DXF or SVG outline | `agentscad drawing extrude --help` |
+| Measure a STEP solid offline | `agentscad step inspect --help` |
+| Edit a STEP solid in English | `agentscad step edit --help` |
+| Change an OpenSCAD parameter | `agentscad edit --help` |
+| Render OpenSCAD to STL and PNG | `agentscad render --help` |
+| Check an STL against dimensions | `agentscad validate --help` |
+| Check supplied assembly meshes | `agentscad verify --help` |
+| Start a managed job from text | `agentscad create --help` |
+<!-- /task-guide -->
+
+### MCP profiles
+
+Use `modeling` (default) for OpenSCAD, `verification` for assembly checks, `agent` for jobs and knowledge, or `core` for discovery. The `full` profile combines shared tools. Drawing interpretation, image-to-CAD, STEP inspection and editing require the separate [local `cad-import` profile](./docs/integrations/MCP.md#local-drawing-and-step-tools).
+
+From the repository root, start the server with a workspace containing your files. Replace `"$PWD"` with the absolute design directory if it is elsewhere.
+
+```bash
+bun src/mcp/server.ts --profile cad-import --workspace "$PWD"
+```
+
+For offline editing, pass `"vision": false` to `cad_step_edit`. Remote MCP is disabled by default and excludes the four local import tools.
+
+[Examples](./docs/integrations/EXAMPLES.md) · [Remote MCP](./docs/integrations/REMOTE_MCP.md) · [Packaging](./docs/integrations/PACKAGING.md) · [Security](./docs/integrations/SECURITY.md) · [Integration checks](./docs/AGENT_INTEGRATION.md)
+
+## How the agent works
+
+```mermaid
+flowchart TD
+  A[Composer] --> L[Import a drawing or STEP solid]
+  L --> M[Build from an image or edit a solid]
+  M --> N[Read back STEP and save the import snapshot]
+  A --> B[Route intent]
+  B --> C[Answer or view checks]
+  B --> D[Rebuild parameters]
+  B --> E[Create or repair]
+  E --> F[Runtime and tool registry]
+  F --> G[Clarify, plan and generate as needed]
+  G --> H[Render with OpenSCAD]
+  D --> H
+  H --> I[Geometry checks]
+  I -->|Failure within budget| J[Revise repair strategy]
+  J --> F
+  I -->|Pass or review| K[Artifacts and evidence]
+```
+
+Simple primitives can run locally. Dimensioned requests can combine interpretation and generation, while complex requests can use a separate intake step. Automatic repair defaults to one attempt. Explore the [architecture](./docs/ARCHITECTURE.md), [skills](./docs/SKILLS.md) and [design memory](./docs/MEMORY.md).
+
+## Geometry checks and benchmarks
+
+From the repository root after installing Bun dependencies, use the supplied two-part hinge to verify existing STL meshes without a model key.
 
 ```bash
 bun run verify --spec examples/verify/two-part-hinge/verify.json --out report.json
 ```
 
-`verify.json` declares parts, instances, joints, fit bands, motions, and removal operations. The CLI hashes the supplied STLs and outputs the same `PASS / FAIL / SKIP / ERROR / NOT_RUN` report. Because it does not compile OpenSCAD, `sourceMotion` stays `NOT_RUN`; pass `--strict` to exit non-zero on any remaining `NOT_RUN`.
+The [verifier](./docs/VERIFY_CLI.md) checks meshes against a specification and reports `PASS`, `FAIL`, `SKIP`, `ERROR` or `NOT_RUN`. With STL alone, source motion stays `NOT_RUN`. Passing sampled poses cannot establish collision-free continuous motion or physical manufacturability.
 
-→ [Verify CLI guide](./docs/VERIFY_CLI.md) · [Two-part external STL example](./examples/verify/two-part-hinge/README.md)
+**AgentSCAD Functional Assembly Benchmark, 2026-12-05** · 13 families and 126 cases. All 27 researcher-authored references passed. Of 93 adversarial submissions, 82 were rejected and 11 explicitly unsupported. Six replays were unscored. This run made zero model calls. Autonomous generation baselines for L3–L5 remain `NOT_RUN`.
 
-## Functional assembly benchmark
+[Full report](./docs/BENCHMARK_REPORT.md) · [Reproduction steps](./bench/README.md) · [Evidence scope](./docs/EVIDENCE_MODEL.md) · [Failure atlas](./docs/FAILURE_ATLAS.md)
 
-The `bench/` suite tests whether the deterministic verifier separates working mechanisms from plausible-looking decoys across 13 native families (`assembly`, `gear`, `slider`, `l4`, `twin`, `vtwin`, `declaration`, `v8`, `planetary`, `planetary3`, `product`, `thread`, `cam`).
+**CADGenBench** evaluates drawing reconstruction and STEP edits separately. The [runner guide](./bench/cadgenbench/README.md) covers dataset setup, model calls and the official submission checker. The assembly results above do not measure CADGenBench performance.
 
-**13-family public gate (full native run, 2026-12-05, OpenSCAD 2021.01, zero model calls):**
+## Development and contributions
 
-| Measure | Value | Scope / notes |
-|---|---:|---|
-| Native families | 13 | Overall gate: `PASS` |
-| Total cases | 126 | 27 references + 93 adversarial + 6 unscored replays |
-| Researcher-authored references | 27 | All 27 `PASS` |
-| Adversarial submissions | 93 | 82 rejected (`FAIL` / refusal), 11 explicitly unsupported, 0 unresolved |
-| Unscored replays | 6 | Recorded DeepSeek v4 flash replays on `bench/assembly` |
-| Evidence layers observed | 426 / 624 | Sum of passed/observed layer entries across cases (not a pass rate) |
+Built with Next.js, React, TypeScript and Three.js. Rendering uses native OpenSCAD or WASM. Hosted deployments use PostgreSQL and Vercel Blob.
 
-The aggregate self-check contract passes only when every reference passes and every adversarial submission is rejected or explicitly listed in [`bench/unsupported-adversarial.json`](./bench/unsupported-adversarial.json). A plain `NOT_RUN`, `SKIP`, or `ERROR` on an adversarial case fails the gate.
+[Contributing](./.github/CONTRIBUTING.md) · [Troubleshooting](./docs/TROUBLESHOOTING.md) · [Changelog](./docs/CHANGELOG.md) · [MIT license](./LICENSE)
 
-**Model baseline status:**
-
-- **L1/L2 assembly baseline (`bun run bench:baseline`, `bench/assembly`, 6 tasks):** DeepSeek v4 flash scored **6 / 6 PASS** in the recorded run (Run 3, English prompt and output contract, 0.391 CNY; prior runs under Chinese prompts scored 4/6 and 5/6; single sample at temperature 0, saturated on L1/L2).
-- **L3–L5 mechanism ladder:** Autonomous model baselines across the harder slider-crank, gear, thread, cam, and V8 families remain **`NOT_RUN`**. The 27 passing gate references are researcher-authored fixtures verifying the deterministic harness, not model autonomy.
-
-**Reproduce locally (zero model calls):**
-
-```bash
-# ~10-minute path (schema tests, one real WASM render check, assembly self-check)
-bun install
-bun run bench:test
-bun run cad:eval:render
-bun run bench:assembly:check
-
-bun run bench:core            # default release gate
-bun run bench:extended        # additional mechanism checks
-# Full native gate (CPU-bound across all 13 families, requires native OpenSCAD)
-bun run bench:all
-bun run test:openscad
-bun run test
-```
-
-→ [Benchmark report](./docs/BENCHMARK_REPORT.md) · [Benchmark model & matrix](./bench/README.md) · [Failure atlas](./docs/FAILURE_ATLAS.md) · [Evidence model](./docs/EVIDENCE_MODEL.md)
-
-## Boundaries — what it does not prove
-
-- **Sampled, not continuous.** Disjoint sampled poses do not prove continuous motion between samples.
-- **No physical validation.** No force, friction, material deformation, tolerance stack-up, manufacturing verification, or user acceptance.
-- **No L3–L5 autonomous generation claim.** The 6/6 DeepSeek v4 flash baseline covers only the 6 L1/L2 tasks (single sample at temperature 0, saturated); autonomous baselines for L3–L5 mechanisms are `NOT_RUN`, and all 27 gate references are researcher-authored.
-- **No independent hidden evaluation yet.** External hidden-split plumbing exists, and development copies report `independentHiddenEvaluation = NOT_RUN`.
-- **No STEP / BOM / 2D drawings.** Current outputs are OpenSCAD, STL, PNG, and version-bound evidence bundles.
-
-A `PASS` means the declared deterministic check succeeded on the recorded geometry under its stated scope — never that a physical part is ready for manufacture.
-
-## Tech stack & status
-
-| Layer | Choice |
-|---|---|
-| Runtime | Bun (primary), Node.js fallback |
-| App | Next.js 16, React 19, TypeScript |
-| UI | Tailwind CSS v4, shadcn/ui, Three.js / React Three Fiber |
-| CAD | Native OpenSCAD CLI / optional headless `openscad-daemon`, plus warm checksum-pinned WASM worker pool, defaulting to `auto` CSG backend selection (Manifold / CGAL) |
-| Data | Prisma + SQLite locally; PostgreSQL + Vercel Blob for hosted deployments |
-| Models | OpenAI-compatible providers, OpenRouter / DeepSeek / MiMo presets |
-| Tests | Bun test, native OpenSCAD suite, 13-family assembly benchmark |
-
-**Status (`v0.6.1.0`):** Local-first workspace with no user account system. Functional assembly milestones A01–A14 are in progress; the single-cylinder slider-crank path is the primary vertical slice, while the V8 rungs (`bench/v8`) serve as multi-throw packaging and clearance carriers rather than a complete combustion engine.
-
-- **Unit tests (2026-12-08):** **1,577 passed, 4 skipped** across **243 files** (`bun run test:unit`; **1,580 passed, 1 skipped** with `AGENTSCAD_MESH_VALIDATOR_PYTHON`; excludes native OpenSCAD and WASM suites).
-- **Native OpenSCAD & build (2026-12-08):** **87 passed, 1 skipped** (`19.53 s`, or **88 passed, 0 skipped** in `22.98 s` with `AGENTSCAD_MESH_VALIDATOR_PYTHON`) across **19 files** (`bun run test:openscad`), `bun run test:wasm` passed (**1 passed, 0 failed**), and `bun run build` passed. The native suite is intentionally excluded from CI (see [Development](./docs/DEVELOPMENT.md)); run `bun run native:gate` locally when changing geometry code.
-
-## Commands
-
-| Task | Command |
-|---|---|
-| Start dev server | `bun run dev` |
-| Production build | `bun run build` |
-| Unit tests | `bun run test` |
-| Bench schema & harness tests | `bun run bench:test` |
-| Default release gate | `bun run bench:core` |
-| Extended mechanism gate | `bun run bench:extended` |
-| Full 13-family native gate | `bun run bench:all` |
-| Refresh one benchmark family | `bun run bench:refresh --family v8` |
-| Native OpenSCAD suite | `bun run test:openscad` |
-| Build headless native daemon (optional) | `bun run runtime:openscad:daemon:build` |
-| Changed-file native gate | `bun run native:gate` |
-| Verify external STL assembly | `bun run verify --spec verify.json --out report.json` |
-| Reset local database | `bun run db:reset` |
-
-In the app, `⌘/Ctrl + K` opens the command palette and `Space` toggles all floating panels for an unobstructed 3D viewport.
-
-## Documentation
-
-- [Architecture](./docs/ARCHITECTURE.md) · [Development & CI](./docs/DEVELOPMENT.md) · [Development rules](./docs/DEVELOPMENT_RULES.md)
-- [Benchmark report](./docs/BENCHMARK_REPORT.md) · [Benchmark model](./bench/README.md) · [Evaluation commands](./docs/BENCHMARK.md)
-- [Evidence model](./docs/EVIDENCE_MODEL.md) · [Failure atlas](./docs/FAILURE_ATLAS.md) · [Case study](./docs/CASE_STUDY.md) · [Verify CLI](./docs/VERIFY_CLI.md)
-- [Property tests & invariants](./docs/PROPERTY_TESTS_AND_INVARIANTS.md) · [Assembly evidence log](./docs/ASSEMBLY_EVIDENCE_LOG.md)
-- [Functional assembly plan](./docs/FUNCTIONAL_ASSEMBLY_PLAN.md) (中文) · [Execution backlog](./docs/ASSEMBLY_EXECUTION_BACKLOG.md)
-- [Skills & routing](./docs/SKILLS.md) · [Design system](./DESIGN.md) · [Changelog](./CHANGELOG.md) · [Contributing](./CONTRIBUTING.md)
-
-## License
-
-MIT. See [LICENSE](./LICENSE).
+After changing CLI task descriptions in `src/cli/guide.ts`, run `bun scripts/sync-cli-guide.ts` to refresh both READMEs, the CLI guide and the Agent Skill.

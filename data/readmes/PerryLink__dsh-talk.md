@@ -1,13 +1,14 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-hero-zh-light.webp" width="100%" alt="dsh-talk 语音闭环：按下输入框麦克风录音、VAD 自动收尾，转写落回输入框；agent 回合之后 speak() 用 piper / edge-tts / 浏览器语音朗读，本地合成的音频落盘并以 audioPath 返回；你一开口说话就打断播放">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-plugins-tab-real.png" width="100%" alt="DSH Web UI 真实截图：dsh-talk 在「插件」页注册的「语音」标签页（Talk），含语音转文字/文字转语音引擎、语言、事件播报与打断开关和保存按钮">
 </picture>
+
+*DSH Web UI 真实截图：dsh-talk 注册的「语音」设置标签页（插件页 → Talk；1440×900，dsh-v0.3.0-rc.1，采集于 2026-12-13）。*
 
 # dsh-talk
 
-当前版本 `0.3.37`。
+当前版本 `0.3.39`。
 
 **按下麦克风说话，回复被念出来——你一开始说话，播报就停。**
 
@@ -40,9 +41,9 @@ dsh plugin --profile <name> add dsh-talk
 
 ## 它是什么
 
-![dsh-talk 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-demo.gif)
+![dsh-talk 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-talk/main/docs/assets/dsh-talk-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图；上方 hero PNG 为 DSH Web UI 真实截图。*
 
 , `dsh-talk` 给 DeepSeek Harness 补上声音的两端。输入端：输入框旁的麦克风按钮录音，浏览器 Web Speech、FunASR HTTP 服务或本地 `whisper.cpp` 把话转成文字，回填草稿或直接提交。输出端：agent 调用 `speak` 工具朗读回复，浏览器语音、`edge-tts` 或 `piper` 把文字变成声音。回合完成、待审批、出错这三类事件也能自动播报，而你一开口说话就会打断正在播放的语音——整个过程不需要云端账号，本地引擎可以全程离线。
 
@@ -342,7 +343,7 @@ profile patch 覆盖示例：
 
 | 方面 | 状态 |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.2.3-alpha.4`（2026-12-11 适配：peer 第三段 + `engines.dsh` + `manifestVersion: 1`，月度 Compat workflow 已锚定该线）；门禁链于 2026-12-11 全绿（双 typecheck 尺子、108 个测试、build、self-contained、artifacts、pack）。npm 开发/测试线 `0.2.3-alpha.4`，peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`。 |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12 已核验）。`engines.dsh` = `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`；npm dev/test 钉号 `0.3.0-rc.1`。 |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | 浏览器 | Web Speech + MediaRecorder（Chrome/Edge 最佳）；其余场景用宿主侧转写/TTS 引擎 |
 
@@ -370,7 +371,7 @@ pnpm run check:readmes          # 五语 README 一致性
 pnpm pack           # 发布用 tarball
 ```
 
-配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python + Pillow 画 hero，手写 SVG 画结构图），产出 `docs/assets/dsh-talk-hero-{zh,en}-{light,dark}.webp` 与 `docs/assets/dsh-talk-flow-v5-{light,dark}.svg`，可重复执行。
+配图分两部分：hero 横幅 `docs/assets/dsh-talk-plugins-tab-real.png` 是 DSH Web UI 的真实截图（1440×900，dsh-v0.3.0-rc.1），采集命令与选择器记录在 [`capture.json`](capture.json)；结构图仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（手写 SVG）。`python scripts/gen-readme-assets.py` 仍会写出旧的合成 hero `docs/assets/dsh-talk-hero-{zh,en}-{light,dark}.webp` 与结构图 `docs/assets/dsh-talk-flow-v5-{light,dark}.svg`；旧的合成 hero WebP 保留在 `docs/assets/` 中不删，但 README 已不再引用。
 
 Topics：`dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `voice`, `speech`, `tts`, `stt`, `speech-to-text`, `text-to-speech`, `microphone`
 

@@ -19,8 +19,12 @@
   <img src="https://img.shields.io/badge/License-MIT-lightgrey.svg" alt="MIT License">
 </p>
 
+<p align="center">
+  <img src="assets/screenshots/start-screen.svg" alt="PPCodeAgent Start Screen" width="760">
+</p>
+
 ```text
-█·█·█  PPCodeAgent v1.4.8
+█·█·█  PPCodeAgent v1.4.10
  ▀ ▀   AI everywhere
 
  [gemini / gemini-2.5-flash]  mode: manual
@@ -103,6 +107,22 @@ code
 # or directly without installing: perl code-agent.pl
 ```
 
+### Command-Line Flags
+
+```bash
+code                                  # Start an interactive session
+code -c                               # Resume most recent session for current directory (or start new)
+code --continue                       # Same as -c
+code -p 'Explain src/cli.pl'          # Run one prompt non-interactively, print response, save, and exit
+code --print='Explain src/cli.pl'     # Same as -p (also supports --print '...')
+code -c -p 'Follow up on that'        # Resume latest project session (or start new) and run one prompt
+code --session <id>                   # Resume a specific session by ID or unique prefix
+```
+
+- **Project-scoped `-c` / `--continue`**: Looks up the most recently updated saved session matching the current working directory (`cwd`). If no session exists for the current directory, it falls back to starting a new session. Cannot be combined with `--session`.
+- **One-shot `-p` / `--print`**: Suppresses the startup banner, interactive REPL prompt, and `Goodbye.` footer, prints the assistant response, saves the session, and exits (`0` on success; `1` on empty prompt, blocked hook, API error, or interrupt).
+- **Headless tool execution**: `-p` / `--print` preserves `confirm_tool()` safety gating. For automated/non-TTY runs that execute file writes, shell commands, or remote MCP calls, set `CODE_AUTO_MODE=1` (e.g., `CODE_AUTO_MODE=1 code -p 'Run tests'`).
+
 ---
 
 ## 🎮 Interactive Slash Commands
@@ -150,6 +170,18 @@ Available commands:
 | `/openai`, `/local` | Switch active provider to **Local / OpenAI endpoint** (Ollama / LAN LLM). Interactively prompts for base URL (default `http://localhost:11434/v1`) and normalizes/persists config if unset. |
 | `/mcp` | **Model Context Protocol**: Manage, inspect, and connect remote MCP servers, tools, and skills (`/mcp list`, `add`, `remove`, `refresh`, `skills`). |
 | `/exit`, `/quit` | Exit the agent and return to shell. |
+
+<p align="center">
+  <img src="assets/screenshots/models-selection.svg" alt="PPCodeAgent Interactive Model Selection (/models)" width="760">
+</p>
+
+<p align="center">
+  <img src="assets/screenshots/sessions-example.svg" alt="PPCodeAgent Interactive Sessions Switcher (/sessions)" width="760">
+</p>
+
+<p align="center">
+  <img src="assets/screenshots/systeminfo-screen.svg" alt="PPCodeAgent System Environment Table (/sysinfo)" width="760">
+</p>
 
 ### Keyboard Shortcuts
 
@@ -204,6 +236,9 @@ When dealing with large codebases or exploratory analysis, running multiple tool
      │ [Turn 2/50] read_file   src/tools.pl   L1-40
      └── [Sub-agent: plan] Completed in 2 turn(s)
    ```
+   <p align="center">
+     <img src="assets/screenshots/sub-agents.svg" alt="PPCodeAgent Sub-Agent Execution Tree" width="760">
+   </p>
 6. **Confirmation Transparency**: In manual mode, destructive actions by a build sub-agent are explicitly labeled:
    ```text
    [Confirm] [Sub-agent: build] Edit file 'src/tools.pl' (lines 10-20)?
@@ -274,6 +309,10 @@ Inspect live session health and token economics at any time during an interactiv
 - **Multi-Provider Token Usage**: Monitor input, output, and total tokens across Anthropic, Gemini, and OpenAI, including cache read and write tokens when available.
 - **Tool Invocations Breakdown**: Live audit of total tool executions with an alphabetical per-tool breakdown and sub-agent invocation count.
 - **Compaction Savings**: Track cumulative compaction events and total bytes saved from context optimization.
+
+<p align="center">
+  <img src="assets/screenshots/stats-example.svg" alt="PPCodeAgent Session Statistics (/stats)" width="760">
+</p>
 
 ---
 

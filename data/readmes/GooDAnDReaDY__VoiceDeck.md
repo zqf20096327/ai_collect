@@ -1,0 +1,156 @@
+<div align="center">
+  <img src=".github/assets/banner.png" alt="VoiceDeck — offline voice typing for Windows and Linux" width="100%" />
+</div>
+
+<div align="center">
+  <p>
+    <a href="https://github.com/GooDAnDReaDY/VoiceDeck/releases/latest"><img src="https://img.shields.io/github/v/release/GooDAnDReaDY/VoiceDeck?style=for-the-badge&labelColor=1e1b4b&color=6366f1" alt="Latest release" /></a>
+    <a href="https://github.com/GooDAnDReaDY/VoiceDeck/releases"><img src="https://img.shields.io/github/downloads/GooDAnDReaDY/VoiceDeck/total?style=for-the-badge&labelColor=1e3a8a&color=3b82f6" alt="Downloads" /></a>
+<a href="https://github.com/GooDAnDReaDY/VoiceDeck/stargazers"><img src="https://img.shields.io/github/stars/GooDAnDReaDY/VoiceDeck?style=for-the-badge&labelColor=451a03&color=f59e0b" alt="Stars" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-10b981?style=for-the-badge&labelColor=064e3b" alt="MIT license" /></a>
+    <img src="https://img.shields.io/badge/Windows%20%7C%20Linux-x64-8b5cf6?style=for-the-badge&labelColor=2e1065" alt="Windows and Linux, x64" />
+  </p>
+  <p>
+    <a href="https://github.com/GooDAnDReaDY/VoiceDeck/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/GooDAnDReaDY/VoiceDeck/ci.yml?branch=main&style=for-the-badge&label=build&labelColor=27272a&color=52525b" alt="Build status" /></a>
+    <a href="src-tauri/src/catalog.json"><img src="https://img.shields.io/badge/Models-80%20ASR-0ea5e9?style=for-the-badge&labelColor=082f49" alt="80 ASR models" /></a>
+    <a href="https://goodandready.app/"><img src="https://img.shields.io/badge/GooDAnDReaDY-projects-ff4500?style=for-the-badge&logo=rocket&logoColor=white&labelColor=1a1a2e" alt="GooDAnDReaDY projects" /></a>
+  </p>
+  <a id="readme-languages"></a>
+  <p><sub>
+    <strong lang="en">🇬🇧 English</strong> · <a href="README.ru.md" lang="ru">🇷🇺 Русский</a>
+  </sub></p>
+  <p>
+    <a href="https://voicedeck.dev"><b>Website</b></a> ·
+    <a href="https://github.com/GooDAnDReaDY/VoiceDeck/releases/latest"><b>Download</b></a> ·
+    <a href="#install"><b>Quick start</b></a> ·
+    <a href="https://github.com/GooDAnDReaDY/VoiceDeck/issues"><b>Report an issue</b></a> ·
+    <a href="#documentation"><b>Docs</b></a>
+  </p>
+  <br />
+</div>
+
+<p align="center">
+  <img src=".github/assets/voicedeck-ui-showcase-en.png" alt="VoiceDeck Studio — Command Deck theme" width="92%" /><br />
+  <sub>VoiceDeck Studio · tray flyout · dark Command Deck theme · SLM models section</sub>
+</p>
+
+<table align="center">
+  <tr><td align="center">
+    ⭐ <strong>If VoiceDeck saves you time, star the repository</strong> — stars directly motivate the author to keep developing the project.<br /><br />
+    🐛 <strong>Found a bug or missing a feature?</strong> Open an issue — and pull requests with new functionality are very welcome: they make the product grow faster.
+  </td></tr>
+</table>
+
+**VoiceDeck — an open-source, offline alternative to Wispr Flow for Windows and Linux.** Dictate into any app, transcribe system audio, translate and refine text with local AI. No subscription. No mandatory account. Your hardware, your data.
+
+Press or hold a global shortcut and speak — the finished text lands at the cursor in Codex, Claude Code, Cursor, Telegram, or any text editor. Recognition, translation and text refinement run on your machine: audio and transcripts never leave it, and there are no accounts or telemetry.
+
+<p align="center">
+  <img src=".github/assets/demo-en.gif" alt="Hold Ctrl+Space and speak — VoiceDeck types at the cursor" width="80%" />
+</p>
+
+Written in Rust, Tauri 2, React, and TypeScript (transcribe.cpp / ggml). The current release ships after repeated security audits covering IPC permissions, runtime checksum verification, and signed, downgrade-protected update manifests. Windows is the primary platform, Linux X11 is a working preview, Wayland depends on compositor key bindings, and macOS builds are not currently released. Windows installers are unsigned, so SmartScreen may display a warning — see the [code signing policy](#code-signing).
+
+## What you can do
+
+| Feature | What it gives you |
+|---|---|
+| Local recognition on transcribe.cpp (ggml) | Speech and text stay on your computer by default, no mandatory cloud accounts |
+| Catalog of 80 ASR models + a language-ID detector + custom GGUF by URL (SHA-256) | Pick a model for your language and hardware, or plug in your own verified GGUF file |
+| Native live streaming (7 models) + phrase segmentation | Tentative text appears during dictation where the model supports it, other models return finished phrases |
+| Microphone and system audio capture + media pause and mute | Dictate notes or transcribe audio from a window without interrupting background music or video |
+| Silero VAD and long-form chunking with overlap | Long recordings and audio files are split at pauses without losing words at fragment boundaries |
+| History (2000 entries / unlimited) and MD/JSON/TXT export | Search past dictations, replay WAV audio, mark favourites, export your archive in the format you need |
+| Local OPUS-MT / M2M100 / NLLB and llama.cpp assistant | Local translation and editing run on a loopback server with a bearer token and no web interface |
+| LLM post-processing (opt-in) + second hotkey + JSON hook | Run text through an LLM preset with a second hotkey, or plug in your own post-processing script |
+| PowerToys Run (`vd`), CLI commands, LAN sync (AES-256-GCM) | Fast keyboard control, plus encrypted settings transfer between your own machines by pairing code |
+
+## Install
+
+### Windows
+
+Download `VoiceDeck_<version>_x64-setup.exe` from the [latest release](https://github.com/GooDAnDReaDY/VoiceDeck/releases/latest), run the per-user installer and launch VoiceDeck from the Start menu. The app lives in `%LOCALAPPDATA%\VoiceDeck`; settings and history live in the Tauri app-data directory. WebView2 is required and is present on current Windows 10/11 systems.
+
+### Linux
+
+Debian/Ubuntu:
+
+```bash
+sudo apt install ./VoiceDeck_<version>_amd64.deb
+```
+
+AppImage:
+
+```bash
+chmod +x VoiceDeck_<version>_amd64.AppImage
+./VoiceDeck_<version>_amd64.AppImage
+# Without FUSE:
+./VoiceDeck_<version>_amd64.AppImage --appimage-extract-and-run
+```
+
+<details>
+<summary><strong>Dependencies and Wayland notes</strong></summary>
+
+The `.deb` needs WebKitGTK 4.1 and GTK 3; the AppImage additionally
+needs the ALSA library, whose package name differs between Ubuntu
+releases (`libasound2t64` on 24.04 and newer, `libasound2` on 22.04):
+
+```bash
+sudo apt update
+sudo apt install libwebkit2gtk-4.1-0 libgtk-3-0 \
+  libayatana-appindicator3-1 libasound2t64
+```
+
+For X11 cursor paste install `xdotool` and `xclip` or `xsel`. For Wayland install `wtype` and `wl-clipboard`; compositors usually reserve global shortcuts, so bind `voicedeck --toggle` to the key press and `voicedeck --record-stop` to the release (or use `voicedeck --toggle`). System audio uses `parec` from `pulseaudio-utils` (PipeWire/PulseAudio).
+
+</details>
+
+## Privacy
+
+- Audio and transcripts stay on the machine by default.
+- Remote post-processing and remote translation are disabled until you configure a provider and opt in.
+- API keys are stored in Windows Credential Manager or the Linux Secret Service, not in `settings.json`.
+- LAN sync is opt-in and has no public relay configured by default. The relay receives an opaque lookup id and an AES-256-GCM container, not the pairing code or plaintext settings.
+- No analytics, crash reporting or background telemetry.
+
+## Platform support
+
+| | Windows 10/11 (x64) | Linux (x64) |
+|---|---|---|
+| Dictation → paste at the cursor | ✓ | ✓ (X11; Wayland via compositor binding) |
+| System-audio capture | ✓ WASAPI loopback | ✓ PipeWire monitor |
+| Native live-streaming models | ✓ | ✓ |
+| Local translation (OPUS-MT / M2M100 / NLLB) | ✓ | — (cloud and LLM providers work) |
+| Local llama.cpp assistant | ✓ | — |
+| GPU backends (Vulkan / CUDA) | ✓ | CPU only |
+| Media pause during dictation | ✓ GSMTC | ✓ MPRIS |
+| Signed background auto-updates | ✓ | ✓ |
+| Global hotkey | ✓ | X11 ✓ · Wayland: bind `voicedeck --toggle` |
+
+## Model licenses
+
+VoiceDeck does not bundle speech-model weights. Models are downloaded from the URLs in the catalog and may carry their own licenses — check the upstream repository before use. See [THIRD_PARTY.md](THIRD_PARTY.md) for the full inventory.
+
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [Model catalog](src-tauri/src/catalog.json) | All 80 catalog entries with language ratings and Live / translate / language-ID badges |
+| [CHANGELOG](CHANGELOG.md) | Release history in English and Russian |
+| [THIRD_PARTY](THIRD_PARTY.md) | Third-party components and licenses |
+| [CONTRIBUTING](CONTRIBUTING.md) | How to build, test and contribute |
+| [SECURITY](SECURITY.md) | Private vulnerability reporting |
+
+## Contributing
+
+Contributions of any size are welcome: code, documentation, translations, testing, ideas. Feedback shapes the roadmap. Share VoiceDeck with someone who works by voice.
+
+For security issues use the private advisory flow in [SECURITY.md](SECURITY.md), not a public issue.
+
+## Code signing
+
+Windows installers and Linux packages are not code-signed yet, so SmartScreen or antivirus software may show a warning. Free code signing through [SignPath.io](https://about.signpath.io/) (certificate by the SignPath Foundation) is planned for upcoming releases, along with post-quantum ML-DSA-65 signatures for installers and update manifests next to the current minisign updater signatures.
+
+## License
+
+MIT — see [LICENSE](LICENSE). Third-party components are listed in [THIRD_PARTY.md](THIRD_PARTY.md).

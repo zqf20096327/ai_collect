@@ -11,14 +11,13 @@
 </p>
 
 <p align="center">
-  <a href="https://www.gnu.org/licenses/gpl-3.0.html"><img src="https://img.shields.io/badge/License-GPLv3-blue" alt="GPLv3"></a>
-  <a href="https://github.com/taishan666/MaxKB4j/actions/workflows/ci.yml"><img src="https://github.com/taishan666/MaxKB4j/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://openjdk.org/projects/jdk/21/"><img src="https://img.shields.io/badge/Java-21%2B-green" alt="Java21plus"></a>
-  <a href="https://spring.io/projects/spring-boot"><img src="https://img.shields.io/badge/Spring%20Boot-3.x-brightgreen" alt="SpringBoot3"></a>
-  <a href="https://github.com/langchain4j/langchain4j"><img src="https://img.shields.io/badge/LangChain4j-1.x-green" alt="LangChain4j"></a>
+  <a href="https://www.gnu.org/licenses/gpl-3.0.html"><img src="image/badge-license.svg" alt="GPLv3"></a>
+  <a href="https://openjdk.org/projects/jdk/21/"><img src="image/badge-java.svg" alt="Java21plus"></a>
+  <a href="https://spring.io/projects/spring-boot"><img src="image/badge-springboot.svg" alt="SpringBoot3"></a>
+  <a href="https://github.com/langchain4j/langchain4j"><img src="image/badge-langchain4j.svg" alt="LangChain4j"></a>
   <a href="https://gitee.com/taisan/MaxKB4j"><img src="https://gitee.com/taisan/MaxKB4j/badge/star.svg" alt="GiteeStars"></a>
   <a href="https://gitee.com/taisan/MaxKB4j/members"><img src="https://gitee.com/taisan/MaxKB4j/badge/fork.svg" alt="GiteeForks"></a>
-  <a href="https://gitee.com/taisan/MaxKB4j/issues"><img src="https://img.shields.io/badge/Issues-Welcome-orange" alt="IssuesWelcome"></a><br/>
+  <a href="https://gitee.com/taisan/MaxKB4j/issues"><img src="image/badge-issues.svg" alt="IssuesWelcome"></a><br/>
   [<a href="README_CN.md">中文（简体）</a>] | [<a href="README.md">English</a>]
 </p>
 
@@ -27,7 +26,7 @@
 </p>
 
 <p align="center">
-  🚀 <a href="#quick-start">Quick Start</a> · 🌐 <a href="http://43.143.235.194:8080/">Live Demo</a> (demo / demo@123456) · 🗒️ <a href="CHANGELOG.md">Changelog</a> · 📄 <a href="#documentation">Docs</a> · 🤝 <a href="CONTRIBUTING.md">Contributing</a>
+  ✨ <a href="#-key-capabilities">Key Capabilities</a> · 🚀 <a href="#-quick-start">Quick Start</a> · 🌐 <a href="http://43.143.235.194:8080/">Live Demo</a> (demo / demo@123456) · 📄 <a href="#-documentation">Docs</a> · 🗒️ <a href="CHANGELOG.md">Changelog</a> · 🤝 <a href="CONTRIBUTING.md">Contributing</a>
 </p>
 
 ---
@@ -79,52 +78,85 @@ Enterprises face four common challenges when adopting LLM applications, and MaxK
 
 ### Requirements
 
-- Java 21+
-- PostgreSQL 12+ (with pgvector extension enabled)
-- MongoDB 6.0+ (full-text search and file storage)
+| Deployment method | Dependencies |
+|:---|:---|
+| Docker | Docker and Docker Compose v2 |
+| Source | JDK 21+, Maven 3.6+, PostgreSQL 12+ (pgvector enabled), MongoDB 6.0+ |
 
 ### Option 1: Docker Compose (recommended)
 
+1. To specify the initial admin password, optionally create a `.env` file in the project root:
+
+   ```dotenv
+   SYSTEM_DEFAULT_PASSWORD=tarzan@123456
+   ```
+
+   No JWT configuration is required. A secret is generated on first startup, stored in the database, and reused on
+   subsequent startups. You can explicitly override it with `SA_TOKEN_JWT_SECRET_KEY`.
+
+2. Start the services and check their status:
+
+   ```bash
+   docker compose up -d
+   docker compose ps
+   ```
+
+3. Open `http://localhost:8080/admin/login` and sign in as `admin` with the password configured above. The database
+   is initialized automatically on first startup.
+
 ```bash
-docker-compose up -d
+# Follow application logs
+docker compose logs -f maxKB4j
+
+# Stop services while preserving database and uploaded data
+docker compose down
 ```
 
-Then open `http://localhost:8080/admin/login` (default `admin` / `tarzan@123456`). The database is initialized
-automatically on first startup.
+> Do not use the example password in production. Change the admin password after your first login.
 
 ### Option 2: Docker single container
 
+Use this option when PostgreSQL and MongoDB are already available. The example accesses databases on the host through
+`host.docker.internal`; replace the host, credentials, and database names with your actual values:
+
 ```bash
 docker run --name maxkb4j -d --restart always -p 8080:8080 \
-  -e SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/MaxKB4j \
+  --add-host=host.docker.internal:host-gateway \
+  -e SYSTEM_DEFAULT_PASSWORD=tarzan@123456 \
+  -e SPRING_DATASOURCE_URL=jdbc:postgresql://host.docker.internal:5432/MaxKB4j \
   -e SPRING_DATASOURCE_USERNAME=postgres \
   -e SPRING_DATASOURCE_PASSWORD=123456 \
-  -e SPRING_DATA_MONGODB_URI=mongodb://admin:123456@localhost:27017/MaxKB4j?authSource=admin \
-  registry.cn-hangzhou.aliyuncs.com/tarzanx/maxkb4j
+  -e SPRING_DATA_MONGODB_URI=mongodb://admin:123456@host.docker.internal:27017/MaxKB4j?authSource=admin \
+  registry.cn-hangzhou.aliyuncs.com/tarzanx/maxkb4j:latest
 ```
 
 ### Option 3: One-click install script
 
-Interactive installers in `deploy/` handle environment checks, image pulling / building, and docker-compose
-orchestration (Linux / macOS / Windows):
+Interactive installers in `deploy/` handle environment checks, image pulling / building, and Docker Compose
+orchestration:
 
 ```bash
 # Linux / macOS
 chmod +x deploy/install.sh
 ./deploy/install.sh
+
 # Windows
 deploy\install.bat
 ```
 
 ### Option 4: Build from source
 
+Start the database dependencies and configure their connections in
+`maxkb4j-start/src/main/resources/application-dev.yml`:
+
 ```bash
+docker compose -f docker-compose.dev.yml up -d
 mvn clean package -DskipTests
-java -jar maxkb4j-start/target/maxkb4j-start.jar
+java -jar maxkb4j-start/target/maxkb4j-start.jar --spring.profiles.active=dev
 ```
 
-Profiles: `maxkb4j-start/src/main/resources/application-{dev,prod}.yml`, switch with
-`--spring.profiles.active=dev`.
+The JWT secret is generated and persisted automatically on first startup. To override the default admin password, set
+`SYSTEM_DEFAULT_PASSWORD`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full build and test commands.
 
 ### Deploy to cloud platforms
 
@@ -133,17 +165,17 @@ servers, no proxy needed, auto-scaling).
 
 ## 🌐 Live Demo
 
-- Live demo: http://43.143.235.194:8080/ (account `demo` / password `demo@123456`, normal-user permissions)
-- Local default admin: `admin` / `tarzan@123456`
+- Live demo: http://43.143.235.194:8080/ (account `demo` / password `demo@123456`, standard-user permissions)
+- Local default admin: `admin` / `tarzan@123456` (override with `SYSTEM_DEFAULT_PASSWORD`)
 
-<img src="image/maxkb4j.gif" alt="MaxKB4jUI" />
+<img src="image/maxkb4j.gif" alt="MaxKB4j product demo" />
 
 ## 🛠 Tech Stack & Project Structure
 
 | Category       | Tech                                                    |
 |:---------------|:--------------------------------------------------------|
 | Backend        | Java 21, Spring Boot 3, Virtual Threads, Sa-Token       |
-| AI framework   | LangChain4j 1.x, Docling document parsing, Volcengine Ark SDK |
+| AI framework   | LangChain4j 1.x, local document parsing, Volcengine Ark SDK |
 | Storage        | PostgreSQL 15 + pgvector, MongoDB 6.0+, Caffeine cache  |
 | Frontend       | Element Plus, Vue 3, Node.js v20.16.0                    |
 | Script sandbox | groovy-sandbox                                          |

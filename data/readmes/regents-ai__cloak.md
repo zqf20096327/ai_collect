@@ -14,10 +14,10 @@
 ![Regents Cloak](docs/media/cloak-hero.jpg)
 
 > **Desktop releases**
-> - **macOS** [0.10.10 (919)](https://github.com/regents-ai/cloak/releases/tag/0.10.10-919) is the same build for Stable and Beta. It preserves settings for verified GGUF reimports and checks Taskmarket IDs.
+> - **macOS** Stable is [0.10.10 (919)](https://github.com/regents-ai/cloak/releases/tag/0.10.10-919); the separate **Beta** feed offers [0.11.0 Beta (985)](https://github.com/regents-ai/cloak/releases/tag/0.11.0-985) with isolated Taskmarket drafts and 40-integration hardening.
 > - **Upgrading from 0.10.8 (774)?** In **All modes**, choose **Check for Updates…** in the Cloak menu. See [Mac update instructions](docs/release.md#updating-cloak-on-macos) for offline installation and future previews.
-> - **Windows 11** [windows-0.10.7-beta.1](https://github.com/regents-ai/cloak/releases/tag/windows-0.10.7-beta.1) includes Setup and MSI installers.
-> - **Linux** [linux-0.10.7-beta.1](https://github.com/regents-ai/cloak/releases/tag/linux-0.10.7-beta.1) includes DEB and RPM packages for x64 and arm64, plus an x64 AppImage.
+> - **Windows 11** [windows-0.11.0-beta.1](https://github.com/regents-ai/cloak/releases/tag/windows-0.11.0-beta.1) includes Setup and MSI installers with a signed in-app update feed.
+> - **Linux** [linux-0.11.0-beta.1](https://github.com/regents-ai/cloak/releases/tag/linux-0.11.0-beta.1) includes DEB and RPM packages for x64 and arm64, plus an x64 AppImage.
 > - **Fast-follow releases** keep Windows and Linux close behind each Mac release. Each follows promptly once its own checks pass. Both use GitHub prereleases so the Mac updater keeps its Latest feed. Check your platform’s tag before relying on a feature in [Unreleased](CHANGELOG.md#unreleased).
 > - **Security & beta notice:** Regents Cloak is **beta software** and has not yet undergone an independent third-party security audit. Formal verification (`formal/`) runs **44 Everystate TLA+ models (205 configs)**, **6 decisive OpenShell Z3 containment checks**, and **13 Lean 4 `CloakPPv2` theorems (`0` `sorryAx`)** during development/CI (not at runtime and not a substitute for an external audit). Keep wallet balances small, back up or withdraw funds before wiping your machine, and read [Wallet Security, Recovery & 30-Day zkAPI Limit](docs/wallet-security.md) ([web copy](https://regents.sh/docs/cloak/wallets)).
 
@@ -25,9 +25,13 @@
 
 ### macOS (Apple Silicon, macOS 26+; macOS 27+ for optional Darkbloom Earn)
 
-**Update Cloak on Mac.** If **Connections** is set to **All modes**, choose **Check for Updates…** in the Cloak menu. Build 774 checks Stable with either channel selected. When offered **0.10.10**, choose **Install Update**, then **Install and Relaunch**. If you already have build 919, you can skip installation.
+**[Mac 0.11.0 Beta (985)](https://github.com/regents-ai/cloak/releases/tag/0.11.0-985) is live on the separate Beta feed** (Stable remains [0.10.10 (919)](https://github.com/regents-ai/cloak/releases/tag/0.10.10-919)). In Work → Taskmarket, choose Cloak Isolated Chat to open the brief and checks in an editable Local Chat draft. Your earlier draft and attachments stay in their own conversation while Cloak is open. Check the ID, network and destination before sending. If the task changes, refresh and inspect it again. Check the copy result before pasting a launch command. Opening the workspace does not run the command.
 
-**Future previews.** In **All modes**, open **Settings → General → Update Channel**. Select **Beta** or leave it selected. Choose **Stable** for public releases. See [how to confirm your build](docs/release.md#updating-cloak-on-macos).
+**Update Cloak on Mac.** In **All modes**, choose **Check for Updates…** in the Cloak menu (or **Settings → General → Check Now**).
+- **Stable (`0.10.10 (919)`):** Build 774 checks Stable with either channel selected. When offered **0.10.10**, choose **Install Update**, then **Install and Relaunch**.
+- **Beta (`0.11.0 Beta (985)`):** On build 878 or 919, open **Settings → General → Update Channel**, select **Beta**, and choose **Check Now**. Build 919 updates to 985 via a 15 MB binary delta; build 878 updates on the Beta feed or via the full `Regents-Cloak-0.11.0-985.dmg` installer. If you previously clicked **Skip This Version** on builds 774–919 and **Check Now** stays on **Up to Date**, see [Skip This Version recovery](docs/release.md#updating-cloak-on-macos).
+
+**Update channels.** In **All modes**, open **Settings → General → Update Channel**. Select **Beta** for previews (`0.11.0 (985)`) or **Stable** for public releases (`0.10.10 (919)`). See [how to confirm your build](docs/release.md#updating-cloak-on-macos).
 
 **Homebrew** still installs [0.10.8 (774)](https://github.com/regents-ai/cloak/releases/tag/0.10.8-774) and puts the `cloak` CLI on `PATH`.
 
@@ -67,7 +71,7 @@ Both the DMG and `Cloak.app` are signed with Apple Developer ID (team `367G3Z7G3
 
 ### Windows 11 & Linux
 
-For Windows, choose Setup or MSI from the [Windows beta](https://github.com/regents-ai/cloak/releases/tag/windows-0.10.7-beta.1). On Linux, download the [Linux package](https://github.com/regents-ai/cloak/releases/tag/linux-0.10.7-beta.1) for your processor. Linux updates are manual. Quit Cloak, install the new DEB or RPM with your package manager, or replace the x64 AppImage and mark it executable. Reopen Cloak.
+For Windows, choose Setup or MSI from the [Windows beta](https://github.com/regents-ai/cloak/releases/tag/windows-0.11.0-beta.1). On Linux, download the [Linux package](https://github.com/regents-ai/cloak/releases/tag/linux-0.11.0-beta.1) for your processor. Linux updates are manual. Quit Cloak, install the new DEB or RPM with your package manager, or replace the x64 AppImage and mark it executable. Reopen Cloak.
 
 See the [desktop platform guide](docs/windows-plan.md) for system requirements.
 
@@ -127,7 +131,7 @@ Each conversation locks its mode on turn 1. The **Guarantees** pill at the botto
 - **Best Local Models, Local Model Studio, `Qwen4-35B-A3B` & Cloak Mesh** — Hardware-matched **Best Local Models** onboarding (`Qwen4-35B-A3B` Everyday MoE, `Inkling 2 Mini`, `Qwen 3.8 Flash Next`), Local Model Studio (bounded HTTP `Range` Hugging Face inspection, Pareto GGUF ranking, side-by-side pinning & evals, Apple Silicon QLoRA planner, scrubbed JSONL data recipes), 8-way parallel downloads, AEAD-encrypted KV prefix cache, pure-Swift MLX (`vmlx-swift` + `MLXVLM`), `nanoattention` DFlash 2, Metal/CUDA/Vulkan `llama.cpp` + `libmtmd` vision, loopback `127.0.0.1` auto-discovery (**Splash**, **TensorFold**, **mlx-serve**, **LM Studio**, **Ollama**, **Darkbloom Local**), and `Cloak Mesh` SSE streaming & mobile companion pairing (`handoff/`).
 - **Cloud providers** — Responsive 4-column **Cloud Providers** gallery with multi-type notch filters (`Private Cloud`, `ZK`, `Direct`, `Gateway`), real company marks (`ProviderMarks` / `ProviderLogos`) + circle-framed ETH mark for `zkAPI`, and 2-part Chat Provider + Model picker covering **Anon Inference (`zkAPI`)**, **NEAR AI TEE**, **Boundless (Tempo MPP)**, **Venice**, **Surplus (`:zdr`)**, **Orbio Suite** (`Incognito` E2EE + 737-model `Gateway`, sealed PKCE), **OpenGradient** (OHTTP + Base `$OPG` x402), **Chutes** (attested `ML-KEM-768` E2EE, macOS/Linux), **Prime Intellect**, **OpenRouter**, **Engy**, **DeepInfra**, and **AkashML**, plus offline EVM wallet creation/import and 12-pair Cross-Rail Bridging.
 - **Native Secrets & SSH Broker (`nearai/op-broker`, MIT)** — Cross-OS biometric broker across macOS (Touch ID/Login Password), Windows (Named Pipes + Windows Hello), and Linux (`SO_PEERCRED` Unix sockets + Polkit/PAM) for 1Password secrets (`op-remote`), Git commit signing (`git-ssh-sign`), OpenSSH 8.9+ hostbound timed SSH approvals, and hardened reverse SSH tunnels to cloud VMs — zero static `.env` secrets or private SSH keys on agent disks.
-- **Cloak Private Funds *(beta / dev-gated components)*** — Unified **EVM Shielded** and **Zcash (ZEC, Testnet Beta)** private wallet with `SM-1`–`SM-7` anti-footgun guardrails. Privacy Pools v2 (Base, Ethereum, Sepolia) ships behind a local Beta Terms gate + on-demand Apple-notarized `anon_funds_ppv2` Runtime Pack with an interactive Pool Explorer, live privacy advisor, incremental `.state2` checkpoints, bulk-only ASP firewall over fresh per-tx rotating Tor circuits, inbound note discovery, unified ETH recovery, and per-feed Chainlink oracle heartbeats (`1h` `ETH/USD`, `24h` `USDC/USD`). **Zcash Private Funds** ([guide](docs/zcash-wallet.md)) adds an isolated 24-word ZIP-32 shielded-only wallet (`utest1…` Unified Addresses, SQLCipher DB encryption, Tor-first `lightwalletd`/`Zaino` routing, durable pre-broadcast journal + `outcomeUnknown` reconciliation, and inert plain-text memos via on-demand `anon_funds_zcash`; Mainnet compile-time locked until Phase 4 audit). **Honest scope:** full RAILGUN flows, `cloak-wallet-testchain`, and experimental PQ-Frames / LeanPCS prototypes remain strictly dev-gated (`-DCLOAK_SHIELDED_WALLET_DEV`, `0` symbols in production `Cloak.app`), and Cloak Private Funds still awaits live funded Sepolia/Base dry runs, physical Ledger/Trezor USB verification, and an independent external security audit.
+- **Cloak Private Funds *(beta / dev-gated components)*** — Unified **EVM Shielded** and **Zcash (ZEC, Testnet Beta)** private wallet with `SM-1`–`SM-7` anti-footgun guardrails. Privacy Pools v2 (Base, Ethereum, Sepolia) ships behind a local Beta Terms gate + on-demand Apple-notarized `anon_funds_ppv2` Runtime Pack with an interactive Pool Explorer, live privacy advisor, incremental `.state2` checkpoints, bulk-only ASP firewall over fresh per-tx rotating Tor circuits, inbound note discovery, unified ETH recovery, and per-feed Chainlink oracle heartbeats (`1h` `ETH/USD`, `24h` `USDC/USD`). **Zcash Private Funds** ([guide](docs/zcash-wallet.md)) adds an isolated 24-word ZIP-32 shielded-only wallet (`utest1…` Unified Addresses, SQLCipher DB encryption, Tor-first `lightwalletd`/`Zaino` routing, durable pre-broadcast journal + `outcomeUnknown` reconciliation, and inert plain-text memos via on-demand `anon_funds_zcash`; Mainnet compile-time locked until Phase 4 audit). **Mac 0.10.10 (919)** includes the EVM wallet helper and Tor. The testchain helper stays in development builds. Funded Sepolia and Base checks, physical Ledger and Trezor checks and an independent audit are still pending.
 - **Work** includes [Taskmarket](https://regents.sh/docs/cloak/work/taskmarket) for finding and requesting tasks. Darkbloom Earn uses idle Apple Silicon on macOS 27 or later.
 - **Connected Apps (Cloak Incognito), Private Data Mask, Hermes 1.0, Yukon & Rex Settings** — Localhost (`127.0.0.1:8742`) gateway with unified app containers, automatic non-polluting health checks, live-only grant badges, 1-Click Connect across 14+ tools (Claude Code, Codex, Hermes 1.0 Phases 1–2, Prime Agent, Grok Build, OpenCode, Goose, Pi, Antigravity, Aider, Cline, Continue, Zed, `fx`), **Private Data Mask** (formerly Secret Tripwire) + fail-closed `NewmeanPII`, corrupt-ledger-quarantining **Spend Guardrails** & **Shielded Grant Ledger**, **Compete on Yukon** (`mlx.fast`), 10-pane Rex-style Settings (Search Settings, theme galleries + Ghostty/iTerm2 import), Rex menu bar/tray panel, 2-Ring Radial Command Wheel, Quick Bar (`⌥Space`), and direct redacted Sentinel feedback.
 - **Formal Verification & Trust Proofs (`formal/`)** — **44 Everystate TLA+ state-machine models (205 configs)** with safety invariants, temporal liveness, and planted-bug checks, **6 decisive OpenShell Z3 containment checks** (`0` undecided), and **13 Lean 4 `CloakPPv2` theorems** (`0` `sorryAx`), surfaced in **Settings → Status & Proofs** and `cloak trust status` / `cloak trust verify`.
@@ -139,6 +143,12 @@ Each conversation locks its mode on turn 1. The **Guarantees** pill at the botto
 1. Keep `Cloak.app` running in your menu bar and open **Settings → Connected Apps**.
 2. Click **Connect** next to **Claude Code** (or **Connect App… → Create Key** for a one-time `cloak-<64 hex>` key).
 3. Click **Rules…** next to an app to pick its route under **Run with**, its **Model override**, or its **Spending Limits**. **Backup provider** never moves an app off **Local**.
+
+**Desktop inference preview (unreleased).** Mac Chat displays text as an external local server sends it. A server that returns a single answer still works. If a stream breaks, check the server and try again. Cloak does not resend the prompt automatically. Connected Apps on Mac still waits for a complete reply before translating it.
+
+In **Local Models**, reselect a previously guessed TensorFold entry after discovery. Cloak shows **Local server** when it cannot identify the software on port 8080. An engine name describes what the server reports. Another app on the same computer can still forward data elsewhere.
+
+For connected apps, Cloak checks the whole group of tool calls before passing it along. On an interrupted tool reply, check the client’s history before retrying. On Windows and Linux, Hermes may reuse a running Basalt CUDA slot for the same local chat. Its temporary identifier changes at five-minute boundaries and when Cloak restarts. This preview does not install an engine or change the default model.
 
 **Claude Code (Anthropic Messages API):**
 
@@ -176,7 +186,7 @@ The unreleased [LM Studio add-on](lmstudio-plugin/README.md) routes text chats t
 
 ### Work
 
-On Mac builds 878 and 919, open **Work** in **All modes**. Taskmarket starts disabled on a fresh installation. Check the status above **Earn** before searching. The Windows and Linux updates are in development.
+On Mac builds 878, 919, and 0.11.0 Beta (985), open **Work** in **All modes**. Taskmarket starts disabled on a fresh installation. Check the status above **Earn** before searching. Windows (`windows-0.11.0-beta.1`) and Linux (`linux-0.11.0-beta.1`) also ship **Work → Taskmarket** and **Arkhai SCM**.
 
 - **Taskmarket → Earn** starts on **All**, including bounties. Find **Highlighted Tasks** above Live Tasks. To open a brief, paste `taskmarket.dev/tasks/<id>` into **Search** and press Return. You can include `https://`. Keep the site name and full task ID. Switch to the task’s network before working on it. Only eligible, open Claim tasks can be claimed.
 - **[Arkhai SCM](INTEGRATIONS.md#arkhai-scm)** compares up to three quotes you enter (4,096 bytes total) for a fixed-term GPU rental. Use the price for the whole VM per hour, total fees and a UTC expiry. My deals keeps a local review. Sell estimates gross revenue. Agents & activity prepares an unsent Local Chat brief. Review any existing text in Chat before sending. Cloak makes no reservation, listing or payment.
@@ -211,6 +221,20 @@ Build 919 first shipped on Beta. [Check your channel after updating from 774 or 
 - Declining a recommended install keeps your current model. If **Chat** is unavailable, check the message beside the model. Install a missing MLX engine in Local Models. **Local only** blocks engine downloads. If **Unfiltered** needs an adapter, select the model, open **Behavior** and install the adapter or turn off **Unfiltered**.
 
 The **Check which model answered** warning above still applies to build 919, including loopback comparisons.
+
+### Windows and Linux 0.11.0-beta.1
+
+**Check before sending.** A configured server can forward requests even if its address is on this computer. Choose a built-in model to keep inference on this computer. When you continue a conversation, folder search stays off. Closing Review returns to the draft.
+
+Live prereleases are published at [windows-0.11.0-beta.1](https://github.com/regents-ai/cloak/releases/tag/windows-0.11.0-beta.1) (NSIS Setup + MSI with signed in-app updates) and [linux-0.11.0-beta.1](https://github.com/regents-ai/cloak/releases/tag/linux-0.11.0-beta.1) (x64/arm64 DEB/RPM + x64 AppImage). If you are migrating from an earlier preview, see the [0.10.7-beta.1 backup notes](#windows-and-linux-0107-beta1) below.
+
+**Taskmarket.** In **Work → Taskmarket → Earn**, choose **Inspect Brief** on a highlighted task or a search result. You can also paste `taskmarket.dev/tasks/<id>` into search with the full task ID. Check the network, instructions and acceptance checks. If you switch networks, reopen the task. If the brief fails to load, choose **Retry**. If the task or network differs from the card, refresh the list and inspect it again.
+
+Start work from the open brief. **Work in Isolated Chat** opens the instructions and checks in a separate, editable draft. This conversation leaves out your project context, Local notes, profile, memory and device details. If you choose **Try a cloud model**, check the copied text and optional answer. The linked draft keeps the same exclusions even if you switch back to Local. Check the model and server before choosing **Send**. A local server can forward requests. Selecting an agent prepares a command to copy. Check the tool path, especially if you have the same tool in Windows and WSL. If you started from a card on 0.10.7, [back up your work first](#windows-and-linux-0107-beta1).
+
+**Local Chat.** Check the model and the full server address under **Chat destination** before sending a photo. A server on this computer can forward requests. Changing the model or server address leaves earlier images out of the next request. Earlier text, including text extracted from files, can still be included. Start a new chat to leave the conversation behind.
+
+**Retry a message.** If a local server fails to answer a message without attachments, you can switch to an installed built-in model in **Local → Models**. Return to Chat, check the model named above **Ask Again**, then choose **Ask Again**. Your unsent draft stays with its conversation while Cloak is open. The **Local notes** switch keeps its setting across ordinary chats while the app is open. Quitting discards unsent drafts and resets the switch. For a message with a file or photo, return to the original model and server before retrying.
 
 ### Windows and Linux 0.10.7-beta.1
 

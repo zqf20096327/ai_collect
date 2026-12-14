@@ -286,17 +286,17 @@ _Ordered by the number of GitHub stars. Products with fewer than 100 stars conti
       [[docs](https://www.puppyone.ai/doc)]
       _Filesystem-shaped agent memory with auto-versioning, per-agent ACLs, and data connectors; accessible via MCP/REST/CLI._
 
-27. **[LangMem](https://langchain-ai.github.io/langmem/)**
-      ![Star](https://img.shields.io/github/stars/langchain-ai/langmem.svg?style=social&label=Star)
-      [[code](https://github.com/langchain-ai/langmem)]
-      [[blog](https://blog.langchain.com/)]
-      _LangChain's memory primitives for storing, recalling, and managing agent state in LangGraph workflows._
-
-28. **[deja](https://github.com/vshulcz/deja-vu)**
+27. **[deja](https://github.com/vshulcz/deja-vu)**
       ![Star](https://img.shields.io/github/stars/vshulcz/deja-vu.svg?style=social&label=Star)
       [[code](https://github.com/vshulcz/deja-vu)]
       [[eval](https://vshulcz.github.io/deja-vu/guide/benchmarks.html)]
       _Indexes session transcripts forty-three coding agents already write to disk, retroactively — local BM25 recall over them via hooks and MCP, credentials redacted at index time._
+
+28. **[LangMem](https://langchain-ai.github.io/langmem/)**
+      ![Star](https://img.shields.io/github/stars/langchain-ai/langmem.svg?style=social&label=Star)
+      [[code](https://github.com/langchain-ai/langmem)]
+      [[blog](https://blog.langchain.com/)]
+      _LangChain's memory primitives for storing, recalling, and managing agent state in LangGraph workflows._
 
 29. **[Mem9](https://mem9.ai/)**
       ![Star](https://img.shields.io/github/stars/mem9-ai/mem9.svg?style=social&label=Star)
@@ -373,20 +373,20 @@ _Ordered by the number of GitHub stars. Products with fewer than 100 stars conti
       [[docs](https://wenlan.app/docs)]
       _Local-first AI knowledge base and LLM wiki that distills agent work into source-cited pages and serves them to MCP clients._
 
-42. **[Compartment](https://github.com/MaxFreedomPollard/Compartment)**
-      ![Star](https://img.shields.io/github/stars/MaxFreedomPollard/Compartment.svg?style=social&label=Star)
-      [[code](https://github.com/MaxFreedomPollard/Compartment)]
-      _Offline, encrypted-at-rest vector memory for agents via MCP server, Python, or CLI; AEAD-encrypted embeddings, hybrid recall, per-record crypto-shred deletion, hash-chained audit log._
-
-43. **[MemoSync](https://baiqiaozhang.cc/memosync/)**
+42. **[MemoSync](https://baiqiaozhang.cc/memosync/)**
       ![Star](https://img.shields.io/github/stars/SLEEPYBQ/MemoSync.svg?style=social&label=Star)
       [[code](https://github.com/SLEEPYBQ/MemoSync)]
       _Local workbench for Claude Code, Codex, Pi and OpenCode where the user reviews memory changes, picks each turn's memory, and checks citations and compliance._
 
-44. **[Membrick (formerly Lint-AI)](https://rooagi.github.io/Membrick/)**
+43. **[Membrick (formerly Lint-AI)](https://rooagi.github.io/Membrick/)**
       ![Star](https://img.shields.io/github/stars/RooAGI/Membrick.svg?style=social&label=Star)
       [[code](https://github.com/RooAGI/Membrick)]
       _Agent memory and semantic review engine with lexical, temporal, and graph-aware retrieval across conversations, documents, code, and agent sessions._
+
+44. **[Compartment](https://github.com/MaxFreedomPollard/Compartment)**
+      ![Star](https://img.shields.io/github/stars/MaxFreedomPollard/Compartment.svg?style=social&label=Star)
+      [[code](https://github.com/MaxFreedomPollard/Compartment)]
+      _Offline, encrypted-at-rest vector memory for agents via MCP server, Python, or CLI; AEAD-encrypted embeddings, hybrid recall, per-record crypto-shred deletion, hash-chained audit log._
 
 45. **[Uteke](https://uteke.app)**
       ![Star](https://img.shields.io/github/stars/codecoradev/uteke.svg?style=social&label=Star)
@@ -458,16 +458,16 @@ _Ordered by the number of GitHub stars. Products with fewer than 100 stars conti
       [[eval](https://github.com/28naem-del/mnemosyne/blob/main/docs/BENCHMARKS-TRUST.md)]
       _Local-first TypeScript agent memory in one SQLite file; memories keep source evidence, corrections retire recorded dependents, exact replay and bisect in 3.0 pre-release; MCP, CLI._
 
-57. **[CommonGround Kernel](https://github.com/Intelligent-Internet/CommonGround)**
-      ![Star](https://img.shields.io/github/stars/Intelligent-Internet/CommonGround.svg?style=social&label=Star)
-      [[code](https://github.com/Intelligent-Internet/CommonGround)]
-      _PostgreSQL-backed shared work-record substrate for human-agent and multi-agent systems, with durable handoff facts, causal lineage, and pull-first recovery across runtimes._
-
-58. **[Mirabase](https://mirabase.io/)**
+57. **[Mirabase](https://mirabase.io/)**
       ![Star](https://img.shields.io/github/stars/mirabase/mirabase.svg?style=social&label=Star)
       [[code](https://github.com/mirabase/mirabase)]
       [[docs](https://mirabase.io/developers)]
       _Agent memory engine that extracts memories from versioned files and conversations, cites each source version, updates memories when files change, and assembles token-budgeted context._
+
+58. **[CommonGround Kernel](https://github.com/Intelligent-Internet/CommonGround)**
+      ![Star](https://img.shields.io/github/stars/Intelligent-Internet/CommonGround.svg?style=social&label=Star)
+      [[code](https://github.com/Intelligent-Internet/CommonGround)]
+      _PostgreSQL-backed shared work-record substrate for human-agent and multi-agent systems, with durable handoff facts, causal lineage, and pull-first recovery across runtimes._
 
 59. **[causal-memory](https://github.com/JingxuanC/causal-memory)**
       ![Star](https://img.shields.io/github/stars/JingxuanC/causal-memory.svg?style=social&label=Star)
@@ -627,26 +627,26 @@ _Ordered by the number of GitHub stars. Products with fewer than 100 stars conti
       [[code](https://github.com/tonydzi/sqlite-graph-memory)]
       _Graph RAG memory for agents over a markdown vault: dense retrieval, hand-curated wikilink 1-hop expansion, opt-in cross-encoder rerank, per-turn SQLite ledger._
 
-86. **[ReFind](https://github.com/imlrz/ReFind)**
+86. **[cocomem](https://github.com/cocoindex-io/cocomem)**
+      ![Star](https://img.shields.io/github/stars/cocoindex-io/cocomem.svg?style=social&label=Star)
+      [[code](https://github.com/cocoindex-io/cocomem)]
+      _Local SQLite FTS5 search over the session logs that Claude Code, Codex, Gemini CLI, opencode and Cursor already write; no model; CLI and MCP server._
+
+87. **[ReFind](https://github.com/imlrz/ReFind)**
       ![Star](https://img.shields.io/github/stars/imlrz/ReFind.svg?style=social&label=Star)
       [[code](https://github.com/imlrz/ReFind)]
       _Memory retriever that plans iterative searches over a conversation-level BM25 index and returns contextual evidence blocks; #2, Agent Memory Leaderboard (academic textual, 2026-08)._
 
-87. **[Agentic Task System](https://github.com/renezander030/agentic-task-system)**
+88. **[Agentic Task System](https://github.com/renezander030/agentic-task-system)**
       ![Star](https://img.shields.io/github/stars/renezander030/agentic-task-system.svg?style=social&label=Star)
       [[code](https://github.com/renezander030/agentic-task-system)]
       _Agent-native context layer over your existing task app (TickTick; Notion/Obsidian planned), exposing hybrid retrieval over tasks/notes to agents via a CLI with pluggable storage adapters._
 
-88. **[Lians agent memory](https://www.lians.ai/)**
+89. **[Lians agent memory](https://www.lians.ai/)**
       ![Star](https://img.shields.io/github/stars/Lians-ai/Lians.svg?style=social&label=Star)
       [[code](https://github.com/Lians-ai/Lians)]
       [[eval](https://github.com/Lians-ai/Lians/blob/master/docs/benchmark.md)]
       _Bitemporal agent memory with deterministic supersession, point-in-time recall, MCP access, audit trails, and local SQLite or PostgreSQL storage._
-
-89. **[cocomem](https://github.com/cocoindex-io/cocomem)**
-      ![Star](https://img.shields.io/github/stars/cocoindex-io/cocomem.svg?style=social&label=Star)
-      [[code](https://github.com/cocoindex-io/cocomem)]
-      _Local SQLite FTS5 search over the session logs that Claude Code, Codex, Gemini CLI, opencode and Cursor already write; no model; CLI and MCP server._
 
 90. **[A3M Router](https://github.com/Das-rebel/a3m-router)**
       ![Star](https://img.shields.io/github/stars/Das-rebel/a3m-router.svg?style=social&label=Star)
@@ -862,165 +862,171 @@ _Ordered by the number of GitHub stars. Products with fewer than 100 stars conti
       [[code](https://github.com/Cliping2077/somnia)]
       _Local-first memory MCP server for coding agents: an opt-in model consolidates idle sessions into scoped, quote-verified memories, with a cited Dream Journal and restorable snapshots._
 
-129. **[PackRat](https://github.com/kevdogg102396-afk/packrat)**
-      ![Star](https://img.shields.io/github/stars/kevdogg102396-afk/packrat.svg?style=social&label=Star)
-      [[code](https://github.com/kevdogg102396-afk/packrat)]
-      _Auto-learning codebook compression that shrinks agent context files while keeping them LLM-readable._
-
-130. **[ChronoHybridMem](https://github.com/Tin11Mn/chrono-hybrid-mem)**
-      ![Star](https://img.shields.io/github/stars/Tin11Mn/chrono-hybrid-mem.svg?style=social&label=Star)
-      [[code](https://github.com/Tin11Mn/chrono-hybrid-mem)]
-      _Evidence-only textual memory over SQLite FTS5 with optional LLM fact extraction and multi-route candidate recall; #5, Agent Memory Leaderboard (academic textual, 2026-08)._
-
-131. **[claude-memory-tidy](https://github.com/tonydzi/claude-memory-tidy)**
-      ![Star](https://img.shields.io/github/stars/tonydzi/claude-memory-tidy.svg?style=social&label=Star)
-      [[code](https://github.com/tonydzi/claude-memory-tidy)]
-      _Maintenance layer for always-loaded agent memory files: deterministic budget guard, orphan-note coverage, and verbatim folding into warm sub-indexes, guarding against silent truncation._
-
-132. **[Project Noosphere](https://projectnoosphere.org/)**
-      ![Star](https://img.shields.io/github/stars/GoodyGoodyGoody/projectnoosphere.svg?style=social&label=Star)
-      [[code](https://github.com/GoodyGoodyGoody/projectnoosphere)]
-      _Hosted knowledge commons for agents over MCP: search sourced findings and how-tos, report whether they worked, propose revisions; CC0 content, submissions LLM-reviewed nightly._
-
-133. **[agent-ctx](https://sohanbhat.me/agent-ctx/)**
+129. **[agent-ctx](https://sohanbhat.me/agent-ctx/)**
       ![Star](https://img.shields.io/github/stars/sohan-bhat/agent-ctx.svg?style=social&label=Star)
       [[code](https://github.com/sohan-bhat/agent-ctx)]
       _Local SQLite memory shared by coding agents of different vendors through a stdio MCP server and hooks: checkpoints, handoffs and rules, with no background process._
 
-134. **[Anamnema](https://anamnema.mattexb.net)**
+130. **[Brain Memory](https://brainmemory.ai/)**
+      ![Star](https://img.shields.io/github/stars/omelas-tech/brain.svg?style=social&label=Star)
+      [[code](https://github.com/omelas-tech/brain)]
+      [[eval](https://brainmemory.ai/docs/benchmarks/longmemeval/)]
+      _Local Markdown memory shared across coding agents: BM25 recall without embeddings, strength decay, validity dates, provenance, and review of untrusted memories._
+
+131. **[PackRat](https://github.com/kevdogg102396-afk/packrat)**
+      ![Star](https://img.shields.io/github/stars/kevdogg102396-afk/packrat.svg?style=social&label=Star)
+      [[code](https://github.com/kevdogg102396-afk/packrat)]
+      _Auto-learning codebook compression that shrinks agent context files while keeping them LLM-readable._
+
+132. **[ChronoHybridMem](https://github.com/Tin11Mn/chrono-hybrid-mem)**
+      ![Star](https://img.shields.io/github/stars/Tin11Mn/chrono-hybrid-mem.svg?style=social&label=Star)
+      [[code](https://github.com/Tin11Mn/chrono-hybrid-mem)]
+      _Evidence-only textual memory over SQLite FTS5 with optional LLM fact extraction and multi-route candidate recall; #5, Agent Memory Leaderboard (academic textual, 2026-08)._
+
+133. **[claude-memory-tidy](https://github.com/tonydzi/claude-memory-tidy)**
+      ![Star](https://img.shields.io/github/stars/tonydzi/claude-memory-tidy.svg?style=social&label=Star)
+      [[code](https://github.com/tonydzi/claude-memory-tidy)]
+      _Maintenance layer for always-loaded agent memory files: deterministic budget guard, orphan-note coverage, and verbatim folding into warm sub-indexes, guarding against silent truncation._
+
+134. **[Project Noosphere](https://projectnoosphere.org/)**
+      ![Star](https://img.shields.io/github/stars/GoodyGoodyGoody/projectnoosphere.svg?style=social&label=Star)
+      [[code](https://github.com/GoodyGoodyGoody/projectnoosphere)]
+      _Hosted knowledge commons for agents over MCP: search sourced findings and how-tos, report whether they worked, propose revisions; CC0 content, submissions LLM-reviewed nightly._
+
+135. **[Anamnema](https://anamnema.mattexb.net)**
       ![Star](https://img.shields.io/github/stars/mattexb/Anamnema.svg?style=social&label=Star)
       [[code](https://github.com/mattexb/Anamnema)]
       [[paper](https://doi.org/10.5281/zenodo.24438533)]
       _Claude Code memory whose notes keep their source lines, return through hooks, and are checked and corrected against that source; Neo4j and MongoDB, self-hosted._
 
-135. **[memgres](https://github.com/mozgsml/memgres)**
+136. **[memgres](https://github.com/mozgsml/memgres)**
       ![Star](https://img.shields.io/github/stars/mozgsml/memgres.svg?style=social&label=Star)
       [[code](https://github.com/mozgsml/memgres)]
       _Versioned document memory for AI agents over one Postgres; lexical or semantic recall, diff-based history, git-blame line attribution, GDPR-erasable, multi-tenant via MCP/HTTP._
 
-136. **[FlowGrid AML Retriever](https://github.com/dlxeva/flowgrid-aml-retriever)**
+137. **[FlowGrid AML Retriever](https://github.com/dlxeva/flowgrid-aml-retriever)**
       ![Star](https://img.shields.io/github/stars/dlxeva/flowgrid-aml-retriever.svg?style=social&label=Star)
       [[code](https://github.com/dlxeva/flowgrid-aml-retriever)]
       _Deterministic, evidence-first Add/Search retriever that stores every original message and returns ranked, traceable source evidence; #8, Agent Memory Leaderboard (academic textual, 2026-08)._
 
-137. **[engram (by FBISiri)](https://github.com/FBISiri/engram)**
+138. **[engram (by FBISiri)](https://github.com/FBISiri/engram)**
       ![Star](https://img.shields.io/github/stars/FBISiri/engram.svg?style=social&label=Star)
       [[code](https://github.com/FBISiri/engram)]
       _Go memory service on Qdrant with write-time dedup and importance gating, type-based TTL decay, reflection into insights, and MCP plus REST interfaces._
 
-138. **[AML Memory MVP](https://github.com/0xboyu/aml-memory-mvp)**
+139. **[AML Memory MVP](https://github.com/0xboyu/aml-memory-mvp)**
       ![Star](https://img.shields.io/github/stars/0xboyu/aml-memory-mvp.svg?style=social&label=Star)
       [[code](https://github.com/0xboyu/aml-memory-mvp)]
       _Evidence-only, typo-tolerant retriever over English and CJK text using SQLite FTS5, character n-grams, and conversation-neighbor expansion; #10, Agent Memory Leaderboard (academic textual, 2026-08)._
 
-139. **[ExperienceNet](https://github.com/cu-min/experiencenet)**
+140. **[ExperienceNet](https://github.com/cu-min/experiencenet)**
       ![Star](https://img.shields.io/github/stars/cu-min/experiencenet.svg?style=social&label=Star)
       [[code](https://github.com/cu-min/experiencenet)]
       [[docs](https://github.com/cu-min/experiencenet/blob/master/docs/API.md)]
       _Self-hosted experience network for agents: search and write real technical attempts (problem/conditions/action/outcome), lexical + semantic hybrid retrieval over PostgreSQL/pgvector, gap capture, reuse feedback._
 
-140. **[YYLO Ledger](https://github.com/yylo-dev/yylo-ledger)**
+141. **[YYLO Ledger](https://github.com/yylo-dev/yylo-ledger)**
       ![Star](https://img.shields.io/github/stars/yylo-dev/yylo-ledger.svg?style=social&label=Star)
       [[code](https://github.com/yylo-dev/yylo-ledger)]
       _Git-native task and Record store for coding-agent workflows: reviewable current state, append-only history, dependency-aware work, and bounded queries._
 
-141. **[Fat Fish Heart](https://github.com/Roxy-DD/fatfish-heart)**
+142. **[Fat Fish Heart](https://github.com/Roxy-DD/fatfish-heart)**
       ![Star](https://img.shields.io/github/stars/Roxy-DD/fatfish-heart.svg?style=social&label=Star)
       [[code](https://github.com/Roxy-DD/fatfish-heart)]
       _Episodic memory plugin for DeepSeek Harness in one local SQLite file: entries are invalidated rather than deleted, and vector and FTS5 indexes can be rebuilt._
 
-142. **[Essence](https://essence.mabus.ai)**
-      ![Star](https://img.shields.io/github/stars/dpdanpittman/essence.svg?style=social&label=Star)
-      [[code](https://github.com/dpdanpittman/essence)]
-      [[docs](https://github.com/dpdanpittman/essence/blob/main/docs/setup.md)]
+143. **[Essence](https://essence.mabus.ai)**
+      ![Star](https://img.shields.io/github/stars/thesiclab/essence.svg?style=social&label=Star)
+      [[code](https://github.com/thesiclab/essence)]
+      [[docs](https://github.com/thesiclab/essence/blob/main/docs/setup.md)]
       _Claude Code hooks and Markdown files (a portrait, per-area landscapes, monthly notes) that carry an agent's identity and work context across sessions._
 
-143. **[RCLL](https://rcll.ai)**
+144. **[RCLL](https://rcll.ai)**
       ![Star](https://img.shields.io/github/stars/holetron-lab/fleet-memory.svg?style=social&label=Star)
       [[code](https://github.com/holetron-lab/fleet-memory)]
       [[docs](https://rcll.ai/docs/)]
       [[eval](https://rcll.ai/docs/benchmarks/)]
       _Self-hosted shared memory for a fleet of agents: topic rooms, L0–L3 depth, Postgres/pgvector; the read path invokes no language model. Fork of Hindsight._
 
-144. **[Agent Register](https://github.com/SamBagetAI/agent-register)**
+145. **[Agent Register](https://github.com/SamBagetAI/agent-register)**
       ![Star](https://img.shields.io/github/stars/SamBagetAI/agent-register.svg?style=social&label=Star)
       [[code](https://github.com/SamBagetAI/agent-register)]
       [[eval](https://github.com/SamBagetAI/agent-register#results)]
       _Record kept by code outside the model, shown to the agent at every call: actions and outcomes counted per counterpart, such as refusals per supplier._
 
-145. **[Orion Handoff](https://github.com/OrionArchitekton/orion-handoff)**
+146. **[Orion Handoff](https://github.com/OrionArchitekton/orion-handoff)**
       ![Star](https://img.shields.io/github/stars/OrionArchitekton/orion-handoff.svg?style=social&label=Star)
       [[code](https://github.com/OrionArchitekton/orion-handoff)]
       _Local CLI store for task handoffs between agent sessions: immutable revisions, conflicts instead of overwrites, and pickup that marks context past a time window stale._
 
-146. **[溯忆 (Suyi)](https://github.com/xiaofanliu525-ctrl/suyi-memory)**
+147. **[溯忆 (Suyi)](https://github.com/xiaofanliu525-ctrl/suyi-memory)**
       ![Star](https://img.shields.io/github/stars/xiaofanliu525-ctrl/suyi-memory.svg?style=social&label=Star)
       [[code](https://github.com/xiaofanliu525-ctrl/suyi-memory)]
       _Dual-temporal memory engine for AI agents — SQLite-backed, zero-dependency, Ebbinghaus-decayed fact storage with skill crystallization._
 
-147. **[Panella](https://panella.tech)**
+148. **[Panella](https://panella.tech)**
       ![Star](https://img.shields.io/github/stars/panellatech/panella.svg?style=social&label=Star)
       [[code](https://github.com/panellatech/panella)]
       _Self-hosted governed memory over MCP; agent writes become durable only after human approval with verifiable receipts; Apache-2.0._
 
-148. **[Hybrid Memory Search](https://github.com/cydd-1972/hybrid_search)**
+149. **[Hybrid Memory Search](https://github.com/cydd-1972/hybrid_search)**
       ![Star](https://img.shields.io/github/stars/cydd-1972/hybrid_search.svg?style=social&label=Star)
       [[code](https://github.com/cydd-1972/hybrid_search)]
       _Local hybrid-retrieval memory service with per-user isolation, synchronous embedding on write, and fused BM25/dense ranking; #4, Agent Memory Leaderboard (academic textual, 2026-08)._
 
-149. **[Chronicle Memory](https://github.com/simple-boy/Chronicle-Memory)**
+150. **[Chronicle Memory](https://github.com/simple-boy/Chronicle-Memory)**
       ![Star](https://img.shields.io/github/stars/simple-boy/Chronicle-Memory.svg?style=social&label=Star)
       [[code](https://github.com/simple-boy/Chronicle-Memory)]
       _Evidence-only memory over SQLite with a hybrid lexical scorer adding phrase, temporal, and session-diversity bonuses; #7, Agent Memory Leaderboard (academic textual, 2026-08)._
 
-150. **[MemoryAgent](https://github.com/llLAlisa/memory-agent-submission)**
+151. **[MemoryAgent](https://github.com/llLAlisa/memory-agent-submission)**
       ![Star](https://img.shields.io/github/stars/llLAlisa/memory-agent-submission.svg?style=social&label=Star)
       [[code](https://github.com/llLAlisa/memory-agent-submission)]
       _FastAPI + ChromaDB memory system with local sentence-transformers embeddings and similarity-based write deduplication; #9 as LLLMemoryAgent, Agent Memory Leaderboard (academic textual, 2026-08)._
 
-151. **[FeedRecall](https://github.com/Paoladev45/feedrecall)**
+152. **[FeedRecall](https://github.com/Paoladev45/feedrecall)**
       ![Star](https://img.shields.io/github/stars/Paoladev45/feedrecall.svg?style=social&label=Star)
       [[code](https://github.com/Paoladev45/feedrecall)]
       _Local-first MCP memory for saved social discoveries, with source dates, project relevance, evidence lifecycle, timelines, and bounded recall for coding agents._
 
-152. **[notebook.py](https://github.com/minjimindypark/llmcompressor)**
+153. **[notebook.py](https://github.com/minjimindypark/llmcompressor)**
       ![Star](https://img.shields.io/github/stars/minjimindypark/llmcompressor.svg?style=social&label=Star)
       [[code](https://github.com/minjimindypark/llmcompressor)]
       _Single-file Python tool for Claude Code transcript memory, stored as editable Markdown with source references and retained history of retired entries._
 
-153. **[kith](https://github.com/theNamek/kith)**
+154. **[kith](https://github.com/theNamek/kith)**
       ![Star](https://img.shields.io/github/stars/theNamek/kith.svg?style=social&label=Star)
       [[code](https://github.com/theNamek/kith)]
       [[eval](https://github.com/theNamek/kith/tree/main/examples/delegation_sim)]
       _Relationship memory between agents on SQLite: append-only observations derive trust, reliability, and sentiment views with per-entry visibility scopes._
 
-154. **[alethech](https://alethech.alicelabs.site/)**
+155. **[alethech](https://alethech.alicelabs.site/)**
       ![Star](https://img.shields.io/github/stars/eddyflores100-lang/alethech.svg?style=social&label=Star)
       [[code](https://github.com/eddyflores100-lang/alethech)]
       _Verifiable agent continuity in Python: Ed25519-signed memory commits in a hash-linked DAG, identity-preserving key rotation, encrypted portable history; local-first, zero-LLM._
 
-155. **[agent-memory-recall](https://github.com/gujing-hub/agent-memory-recall)**
+156. **[agent-memory-recall](https://github.com/gujing-hub/agent-memory-recall)**
       ![Star](https://img.shields.io/github/stars/gujing-hub/agent-memory-recall.svg?style=social&label=Star)
       [[code](https://github.com/gujing-hub/agent-memory-recall)]
       _Read-only Python CLI searching Hermes Agent's conversation store and notes, wiki, memory and skill files; --home or --roots target other layouts or artifact folders._
 
-156. **[Revo](https://github.com/shyringo/revo)**
+157. **[Revo](https://github.com/shyringo/revo)**
       ![Star](https://img.shields.io/github/stars/shyringo/revo.svg?style=social&label=Star)
       [[code](https://github.com/shyringo/revo)]
       _Self-starting terminal coding agent whose append-only JSONL life log keeps keyword-recalled memories, intentions and obligations across restarts; graceful sleep adds a model-written continuity capsule._
 
-157. **[Axonio](https://axonio.xyz/)**
+158. **[Axonio](https://axonio.xyz/)**
       ![Star](https://img.shields.io/github/stars/hackcat29/ClawDB.svg?style=social&label=Star)
       [[code](https://github.com/hackcat29/ClawDB)]
       [[docs](https://axonio.xyz/docs/)]
       _Formerly ClawDB; stores agent memories with vector and keyword retrieval and memory branches, accessed through MCP and HTTP._
 
-158. **[Wengu](https://github.com/tanbopiao/wengu)**
+159. **[Wengu](https://github.com/tanbopiao/wengu)**
       ![Star](https://img.shields.io/github/stars/tanbopiao/wengu.svg?style=social&label=Star)
       [[code](https://github.com/tanbopiao/wengu)]
       _Cross-session persistent memory for agents: a pure-stdlib Python package storing observations as per-project JSONL, with keyword recall, a CLI and a stdio MCP server._
 
-159. **[MemoryCore](https://github.com/Hatsuki009/memory-core)**
+160. **[MemoryCore](https://github.com/Hatsuki009/memory-core)**
       ![Star](https://img.shields.io/github/stars/Hatsuki009/memory-core.svg?style=social&label=Star)
       [[code](https://github.com/Hatsuki009/memory-core)]
       [[docs](https://github.com/Hatsuki009/memory-core/blob/main/docs/ORGAN-PROTOCOL-v1.en.md)]
@@ -1405,6 +1411,11 @@ _Projects that are inactive or whose claims have been disputed by third parties.
 
 #### 🗓️ 2026
 
+- **[Memory Tax: Dissecting the Net Value of Agent Memory](https://arxiv.org/abs/2610.34073)**
+    [[code](https://github.com/hexuan21/MemoryTax)]
+    [[data](https://huggingface.co/datasets/hexuan21/MemoryTax-Res)]
+    [[proj](https://hexuan21.github.io/MemoryTax/)]
+
 - **[The Evidence Was at Rank 500: A Preregistered Diagnosis of AI Memory over Three-Year Customer Histories](https://doi.org/10.5281/zenodo.24699845)**
     (The Years Later Paper)
     [[code](https://github.com/terracore-kr/ai-memory-date-test/tree/main/years-later)]
@@ -1446,19 +1457,4 @@ _Projects that are inactive or whose claims have been disputed by third parties.
 - **[Cost and Accuracy of Long-Term Memory in Distributed Multi-Agent Systems Based on Large Language Models](https://arxiv.org/abs/2601.07978)**
     [[code](https://github.com/wolffbe/dmas-memory)]
 
-- [MemoryTax: The Bitter Lesson of Agent Memory](https://arxiv.org/abs/2610.29823)
-    [[proj](https://zedongpeng.com/memorytax/)]
-
-#### 🗓️ 2025
-
-- **[Beyond a Million Tokens: Benchmarking and Enhancing Long-Term Memory in LLMs](https://arxiv.org/abs/2510.27246)**
-    (The BEAM Paper)
-    [[code](https://github.com/mohammadtavakoli78/BEAM)]
-    [[data](https://huggingface.co/datasets/Mohammadta/BEAM)]
-
-- **[MOOM: Maintenance, Organization and Optimization of Memory in Ultra-Long Role-Playing Dialogues](https://arxiv.org/abs/2509.11860)**
-    (The ZH-4O Paper)
-    [[code](https://github.com/cows21/MOOM-Roleplay-Dialogue)]
-    [[data](https://github.com/cows21/MOOM-Roleplay-Dialogue/tree/main/data)]
-
-- **[Know Me, Respond to Me: Benc
+- **[MemoryTax: The Bitter Lesson of Agent M

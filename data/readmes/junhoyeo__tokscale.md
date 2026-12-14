@@ -88,7 +88,7 @@
 | <img width="48px" src=".github/assets/client-crush.png" alt="Crush" /> | [Crush](https://crush.ai/) | `$XDG_DATA_HOME/crush/projects.json` (project registry; fallback: `~/.local/share/crush/projects.json`) |
 | <img width="48px" src=".github/assets/client-goose.png" alt="Goose" /> | [Goose](https://github.com/aaif-goose/goose) | `~/.local/share/goose/sessions/sessions.db` / `%APPDATA%\Block\goose\data\sessions\sessions.db` (+ macOS Application Support, legacy Block/goose paths; override via `GOOSE_PATH_ROOT`) |
 | <img width="48px" src=".github/assets/client-antigravity.png" alt="Antigravity" /> | [Google Antigravity](https://antigravity.google/) | Cached via `tokscale antigravity sync` to `~/.config/tokscale/antigravity-cache/sessions/*.jsonl` (live RPC against the local language server) |
-| <img width="48px" src=".github/assets/client-antigravity.png" alt="Antigravity CLI" /> | [Antigravity CLI](https://antigravity.google/) | `~/.gemini/antigravity-cli/conversations/*.db` (override the Gemini home via `GEMINI_CLI_HOME`; local SQLite, read directly — no `antigravity sync` needed) |
+| <img width="48px" src=".github/assets/client-antigravity.png" alt="Antigravity CLI" /> | [Antigravity CLI](https://antigravity.google/) | `~/.gemini/antigravity-cli/conversations/*.db` (override the Gemini home via `GEMINI_CLI_HOME`; local SQLite, read directly — no `antigravity sync` needed)<br>Orca agent homes — Linux `$XDG_CONFIG_HOME/orca/agy-sessions/*/conversations/*.db` or `~/.config/orca/agy-sessions/*/conversations/*.db`<br>macOS `~/Library/Application Support/orca/agy-sessions/*/conversations/*.db`<br>Windows `%APPDATA%\orca\agy-sessions\*\conversations\*.db` or `~/AppData/Roaming/orca/agy-sessions/*/conversations/*.db`<br>When Orca copies a conversation, shared usage counts once and new calls in either copy still count. With `--home`, Orca discovery ignores `$XDG_CONFIG_HOME` and `%APPDATA%`. |
 | <img width="48px" src=".github/assets/client-antigravity.png" alt="Antigravity IDE Extension" /> | [Antigravity IDE Extension](https://www.antigravity.google/docs/ide/extensions/) | `~/.gemini/antigravity/conversations/*.db` (local SQLite, read directly) |
 | <img width="48px" src=".github/assets/client-trae.png" alt="Trae" /> | [Trae IDE](https://www.trae.ai/) / [Trae Solo](https://www.trae.ai/solo) (international) | Cached via `tokscale trae sync` to `~/.config/tokscale/trae-cache/sessions/*.json` (account-level usage from the official API) |
 | <img width="48px" src="https://github.com/warpdotdev.png" alt="Warp" /> | [Warp](https://www.warp.dev/) / Oz | Cached via `tokscale warp sync` to `~/.config/tokscale/warp-cache/usage.json` (aggregate requests and spend only; no token transcripts) |
@@ -115,8 +115,8 @@
 | <img width="48px" src="https://github.com/augmentcode.png" alt="Augment Code" /> | [Augment Code](https://www.augmentcode.com/) (Auggie CLI) | `~/.augment/sessions/*.json` |
 | <img width="48px" src=".github/assets/client-synthetic.png" alt="Synthetic" /> | [Synthetic](https://synthetic.new/) | Re-attributed from other sources via `hf:` model prefix or `synthetic` provider (+ [Octofriend](https://github.com/synthetic-lab/octofriend): `~/.local/share/octofriend/sqlite.db`) |
 | <img width="48px" src="https://github.com/deepseek-ai.png" alt="DeepSeek Harness" /> | [DeepSeek Harness](https://github.com/deepseek-ai/DeepSeek-Harness) | `~/.dsh/sessions/**/session.jsonl.zstd` (or `session.jsonl` when written uncompressed, plus versioned `session.v<N>.jsonl[.zstd]` spellings; override via `DSH_HOME`) |
-| <img width="48px" src="https://github.com/MiniMax-AI.png" alt="MiniMax Code" /> | [MiniMax Code](https://github.com/MiniMax-AI) | `~/.config/tokscale/headless/mcode/*.jsonl` (headless capture of `mcode exec --output-format stream-json`; override via `TOKSCALE_HEADLESS_DIR`) |
-| <img width="48px" src=".github/assets/client-fx.png" alt="Fx" /> | [fx](https://github.com/vercel-labs/fx) | `~/.fx/sessions/<sessionId>/usage-v2.json` (per-session aggregates) |
+| <img width="48px" src="https://github.com/MiniMax-AI.png" alt="MiniMax Code" /> | [MiniMax Code](https://github.com/MiniMax-AI) | `~/.config/tokscale/headless/mcode/*.jsonl` (headless capture of `mcode exec --output-format stream-json`; override via `TOKSCALE_HEADLESS_DIR`), [optional shared runtime history](#minimax-code-runtime-history) |
+| <img width="48px" src=".github/assets/client-fx.png" alt="Fx" /> | [fx](https://github.com/vercel-labs/fx) | `~/.fx/sessions/v2/<sessionId>/log.jsonl` or legacy `~/.fx/sessions/<sessionId>/usage-v2.json` (per-session aggregates) |
 | <img width="48px" src="https://github.com/meta-models.png" alt="Muse Code" /> | [Muse Code](https://dev.meta.ai/docs/muse-code) | `~/.local/share/muse/sessions/**/session.jsonl` (same XDG-style path on Windows; subagent transcripts under `subagent/<uuid>/` included) |
 | <img width="48px" src=".github/assets/client-aside.png" alt="Aside" /> | [Aside](https://asidehq.com) | `~/.aside/u/<account>/sessions/<session>/messages.jsonl` |
 | <img width="48px" src="https://github.com/mistralai.png" alt="Mistral Vibe" /> | [Mistral Vibe](https://github.com/mistralai/mistral-vibe) | `~/.vibe/logs/session/<session-dir>/meta.json` (same path on Windows; override the root via `VIBE_HOME`) |
@@ -125,7 +125,7 @@
 | <img width="48px" src="https://github.com/alibaba.png" alt="Qoder" /> | [Qoder](https://qoder.com) | `~/.qoder/projects/**/*.jsonl`, `~/.qoder-cn/projects/**/*.jsonl` (override roots via `QODER_CONFIG_DIR` / `QODERCN_CONFIG_DIR`) |
 | <img width="48px" src=".github/assets/client-capy.png" alt="Capy" /> | [Capy](https://capy.ai) | `~/.config/tokscale/capy-cache/usage.json` (API sync via `tokscale capy login` + `tokscale capy sync`) |
 | <img width="48px" src=".github/assets/client-devin.jpg" alt="Devin Cloud" /> | [Devin Cloud](https://devin.ai) | `~/.config/tokscale/devin-cloud-cache/usage.json` (API sync via `tokscale devin-cloud login` + `tokscale devin-cloud sync`) |
-| <img width="48px" src=".github/assets/client-droid.png" alt="Factory Cloud" /> | [Factory Cloud](https://factory.ai) | `~/.config/tokscale/factory-cloud-cache/usage.json` (BYOK API sync via `tokscale factory-cloud login` + `tokscale factory-cloud sync`; requires Enterprise Manager/Owner Analytics access) |
+| <img width="48px" src=".github/assets/client-droid.png" alt="Factory Cloud" /> | [Factory Cloud](https://factory.ai) | `~/.config/tokscale/factory-cloud-cache/usage.json` (`tokscale factory-cloud sync`; BYOK analytics need an Enterprise Manager/Owner key, subscription consumption only a signed-in Droid CLI) |
 | <img width="48px" src="packages/frontend/public/assets/v2/agents/raven.png" alt="Raven" /> | [Raven](https://github.com/EverMind-AI/Raven) | `~/.raven/telemetry/usage-*.jsonl` (`$RAVEN_HOME/telemetry/` when set; usage from `openai_api` HTTP sub-agents is not counted until Raven marks delegated rows) |
 | <img width="48px" src=".github/assets/client-empryo.png" alt="Empryo" /> | [Empryo](https://empryo.com) | Unix: `~/.empryo/usage/usage-<YYYY-MM>.jsonl` (an absolute `$EMPRYO_HOME` replaces `~`). Windows: `%LOCALAPPDATA%\Empryo\usage\usage-<YYYY-MM>.jsonl` (fallback: `%USERPROFILE%\AppData\Local\Empryo\usage\`). |
 
@@ -319,6 +319,7 @@ The interactive TUI mode provides:
   - `g`: Open group-by picker dialog (model, client+model, client+provider+model, workspace+model, session+model, client+session+model)
   - `h`: Toggle Daily/Hourly chart granularity (Overview tab)
   - `v`: Toggle Table/Profile view (Hourly tab)
+  - In Stats, use `m` to choose a metric, `f` to filter sources, and `M` to filter models. The calendar, summary and footer cover the last 52 weeks (364 local dates including today) within the report filters. A session counts once if it used a selected model in that window.
   - `%`: Toggle cache reuse multiplier / input-token hit rate. The hit rate is the share of input tokens served from cache (cache reads divided by input + cache writes + cache reads). Rows with known incomplete cache or input counts show `—` (`-` in ASCII mode), including totals that contain those rows. The TUI remembers your choice.
   - `b`: Toggle subagent session roll-up into parent sessions (Sessions tab)
   - `y`: Copy selected row to clipboard
@@ -674,9 +675,9 @@ Devin Cloud and Factory Cloud are excluded from default submissions. A Devin ser
 
 ### Cursor IDE Commands
 
-Cursor IDE support uses Cursor's usage-events API. Tokscale caches usage at `~/.config/tokscale/cursor-cache/usage.json` (or `${TOKSCALE_CONFIG_DIR}/cursor-cache/` when overridden) for the active account and `usage.account-<sha256-of-exact-account-id>.json` for each other account, with verified ownership metadata. Unmarked legacy JSON/CSV caches are preserved in `cursor-cache/archive/` before sync or an account change; see the migration details below. Tokscale does not parse local Cursor Agent CLI state under `~/.cursor`, and it does not treat the desktop SQLite DB as a usage ledger.
+Cursor IDE support uses Cursor's account usage and billing APIs. Tokscale caches usage at `~/.config/tokscale/cursor-cache/usage.json` (or `${TOKSCALE_CONFIG_DIR}/cursor-cache/` when overridden) for the active account and `usage.account-<sha256-of-exact-account-id>.json` for each other account, with verified ownership metadata. Unmarked legacy JSON/CSV caches are preserved in `cursor-cache/archive/` before sync or an account change; see the migration details below. Tokscale does not parse local Cursor Agent CLI state under `~/.cursor`, and it does not treat the desktop SQLite DB as a usage ledger.
 
-When the Cursor desktop app is installed and signed in, reports, submit, and wrapped can import `cursorAuth/accessToken` from `state.vscdb` when no Cursor login is saved yet. Wrapped only does this when Cursor is included in the requested clients. Reports skip syncing while the usage cache is fresh. Whenever a sync runs, including explicit `tokscale cursor sync`, it refreshes the desktop token when available and can switch the active account to that desktop login. A saved login remains usable when no desktop session is available. Usage rows still come only from Cursor's usage-events API, not from local `~/.cursor` transcripts.
+When the Cursor desktop app is installed and signed in, reports, submit, and wrapped can import `cursorAuth/accessToken` from `state.vscdb` when no Cursor login is saved yet. Wrapped only does this when Cursor is included in the requested clients. Reports skip syncing while the usage cache is fresh. Whenever a sync runs, including explicit `tokscale cursor sync`, it refreshes the desktop token when available and can switch the active account to that desktop login. A saved login remains usable when no desktop session is available.
 
 Setup (desktop auto-login):
 
@@ -713,6 +714,9 @@ tokscale cursor sync --json
 # Give a slow or very large account more time (overall budget in seconds)
 tokscale cursor sync --timeout 600
 
+# Start Billing V2 or backfill it from a UTC date (YYYY-MM-DD)
+tokscale cursor sync --billing-since 2025-01-01
+
 # Switch active account (controls which account syncs to cursor-cache/usage.json)
 tokscale cursor switch work
 
@@ -747,7 +751,19 @@ When you log out, Tokscale moves cached usage to `cursor-cache/archive/` so it i
 }
 ```
 
-When an account has a JSON cache, Cursor sync fetches new usage plus the hour before that account's newest cached event. This bounded overlap refreshes recent billing corrections without downloading the full history on every report. Corrections older than this one-hour window remain as cached; older cached events are preserved, and a first sync without a usable cache still fetches the full history. Each account uses its own cache to determine the window. Only rows accepted by the report parser with positive timestamps no more than five minutes ahead of the sync's start time can set that window or stop pagination; other raw rows are preserved without advancing sync progress. A timed-out delta leaves the cache unchanged so the next sync cannot skip an incomplete interval.
+Ordinary sync uses the legacy usage endpoint for accounts that have not started Billing V2. Run `tokscale cursor sync --billing-since YYYY-MM-DD` to start Billing V2 or backfill from the given UTC date. Like other sync options, this command visits all saved accounts. Once an account cache has a `cursorBillingV2` section, subsequent syncs (including submit) continue Billing V2 for that account. The initial attempt checks recent usage as well as any older windows needed to reach the requested date. Each request window is at most seven days.
+
+Billing items are deduplicated by Billing V2 item ID. Legacy usage-events and Billing V2 share no stable request ID. A legacy row is replaced only when its timestamp, model, and four token counters uniquely match one V2 row. Tokscale retains the original legacy row in `cursorBillingV2.matchedLegacyEvents`. Ambiguous or unmatched overlaps remain in `cursorBillingV2.pendingEvents`, excluded from reports to avoid double-counting. Pending overlaps can remain unresolved if matching data never arrives.
+
+For V2-only rows, cost reports use Cursor's stated contracted USD charge when available, including zero. This is a billed charge, not a separate metered token price. Missing or non-USD amounts can fall back to local estimation. For an unchanged proven legacy match, a reported legacy metered cost takes precedence over the V2 charge.
+
+A fresh JSON cache also attempts to fetch older legacy history. Sibling `usage*.csv` files keep upstream scan/archive behavior: after a successful JSON write, the matching `usage*.csv` sibling is archived so reports do not double-count. Automatic CSV-to-ledger migration remains out of scope for this change. For accounts that stay on the legacy endpoint, the first sync still requests the full legacy history.
+
+After the first sync, each account fetches new usage plus the hour before the newest cached billing event to pick up recent corrections. History coverage (`cursorBillingV2.history`) is tracked separately from the incremental watermark. Only fully paginated windows advance it, including inspected empty windows. `tokscale cursor sync --billing-since YYYY-MM-DD` walks older windows from that date at UTC midnight. If a later window fails, previously completed windows in the same run remain saved.
+
+Incomplete explicit backfills store the requested bounds in `cursorBillingV2.pendingBackfill`. A healthy sync clears older operational warnings and reports any still-unchecked portion of the stored range. Fully checking that range clears the pending status. Run the explicit sync again to resume unfinished older windows. Background sync keeps its short default budget.
+
+Until the report includes V2 rows, Tokscale can still refresh legacy usage when V2 is unavailable, a V2 request fails, or V2 returns no rows or only pending overlaps. An inspected empty V2 window records coverage but does not replace legacy usage. Once reportable V2 rows exist, regular sync no longer refreshes the legacy feed while the reportable cache is nonempty. If V2 then fails before any window completes, the existing cache and coverage are kept without a legacy fallback. Billing V2 does not guarantee complete coverage across both feeds.
 
 ### Antigravity Commands
 
@@ -925,7 +941,7 @@ In the TUI, navigate to the **Usage** tab to see subscription data. Use `[Refres
 |----------|-------------|---------|-------|
 | **Claude** | OAuth (credentials file or macOS Keychain) | Session (5hr), Weekly, model-scoped quotas | Run `claude` to log in |
 | **Codex** (OpenAI) | OAuth (Codex auth, saved Tokscale accounts, or OpenCode's `$XDG_DATA_HOME/opencode/auth.json`) | Session, Weekly quotas | Use `[Add Codex]`, run `codex`, import with `tokscale codex import --name work`, or connect OpenAI with ChatGPT Plus/Pro in OpenCode |
-| **Z.ai** | API key (env var) | Token limits, Web Searches | Set `ZAI_API_KEY` or `GLM_API_KEY` |
+| **Z.ai** | API key (env var) | Token limits, Web Searches | Set `ZAI_API_KEY` or `GLM_API_KEY` (set `ZAI_API_REGION=cn` or `GLM_API_REGION=cn` for `open.bigmodel.cn`) |
 | **Amp** | API key (`~/.local/share/amp/secrets.json`) | Free tier balance, Credits | Run `amp` to log in |
 | **GitHub Copilot** | GitHub token (keychain or `~/.config/gh/hosts.yml`) | Premium interactions, Chat quotas | Run `gh auth login` |
 | **Devin** | Devin CLI credential or personal access token | Daily/Weekly self-serve quota | Run `devin auth login`, or create a PAT in Settings → Devin API → PATs → Create token and set `DEVIN_API_KEY` or `DEVIN_WINDSURF_API_KEY` |
@@ -934,9 +950,9 @@ In the TUI, navigate to the **Usage** tab to see subscription data. Use `[Refres
 | **Grok Bot** | Cursor desktop JWT (with macOS Keychain refresh when available) | Weekly personal quota | Sign in to Cursor desktop; shown when a personal quota is available |
 | **Grok** | OAuth (`~/.grok/auth.json`) | Included credits (weekly or monthly), subscription plan | Run `grok login` |
 | **Kimi** | OAuth (`~/.kimi/credentials/kimi-code.json`) | Session, Weekly quotas | Run `kimi` to log in |
-| **MiniMax** | API key (env var) | Prompt quotas per model | Set `MINIMAX_API_KEY` or `MINIMAX_API_TOKEN` |
+| **MiniMax** | API key (env var) | Prompt quotas per model | Set `MINIMAX_API_KEY` or `MINIMAX_API_TOKEN` (set `MINIMAX_API_REGION=cn` for `api.minimaxi.com`) |
 | **MiniMax Token Plan** | API key (env var) | Interval + weekly remaining-percent quotas (per region: CN minimaxi.com + Global minimax.io) | Set `MINIMAX_TOKEN_PLAN_CN_KEY` and/or `MINIMAX_TOKEN_PLAN_GLOBAL_KEY` |
-| **OpenCode Go** | API key (`~/.local/share/opencode/auth.json` or env var) | Rolling, Weekly, Monthly quotas | Run `/connect` in OpenCode, or set `OPENCODE_API_KEY` |
+| **OpenCode Go** | OpenCode v2 session (read-only `$XDG_DATA_HOME/opencode/opencode.db`, default `~/.local/share/opencode/opencode.db`), then `$XDG_DATA_HOME/opencode/auth.json` (default `~/.local/share/opencode/auth.json`) or an environment key | Rolling, Weekly, Monthly quotas | Run `/connect` in OpenCode, or set `OPENCODE_API_KEY` |
 | **Sakana** (Fugu) | Session cookie (env var or file) — billing-console HTML scrape, no public API | 5-hour, Weekly quota windows (plan tier + monthly price as metadata) | Set `SAKANA_SESSION_COOKIE` (see [docs/providers/sakana.md](docs/providers/sakana.md)) |
 
 Providers are auto-detected — only those with valid credentials are shown. If a provider is missing, ensure you've logged in or set the required environment variable.
@@ -971,6 +987,9 @@ tokscale codex status --name personal --json
 # Fetch the active Codex app-server account activity separately from local totals
 tokscale codex activity
 tokscale codex activity --json
+
+# Inspect one thread by its Codex UUID
+tokscale codex activity --thread 019fc8ab-1fb2-7000-8000-000000000123 --json
 ```
 
 When saved Codex accounts exist, `tokscale usage --json` includes structured account metadata for each Codex entry and the TUI displays those entries under one Codex group. Without saved accounts, Tokscale falls back to the current Codex auth discovery path (`CODEX_HOME/auth.json`, `~/.config/codex/auth.json`, `~/.codex/auth.json`, then macOS Keychain).
@@ -1185,7 +1204,7 @@ export TOKSCALE_HEADLESS_DIR="$HOME/my-custom-logs"
 | **Codex CLI** | `codex exec --json "implement feature" > ~/.config/tokscale/headless/codex/ci-run.jsonl` |
 | **MiniMax Code** | `mcode exec --output-format stream-json "implement feature" > ~/.config/tokscale/headless/mcode/ci-run.jsonl` |
 
-MiniMax Code usage is counted only when the final `exec.result` includes `model.providerId` and `model.modelId`. Partial captures and older MiniMax Code releases that omit this identity are skipped instead of being priced against a guessed model.
+MiniMax Code headless usage is counted only when the final `exec.result` includes `model.providerId` and `model.modelId`. Partial captures and older MiniMax Code releases that omit this identity are skipped instead of being priced against a guessed model.
 
 **Diagnostics:**
 
@@ -1211,6 +1230,26 @@ tokscale sources --json
 ```
 
 > **Note**: Headless capture is supported for Codex CLI and MiniMax Code. If you run either CLI directly, redirect stdout to its matching headless directory as shown above.
+
+### MiniMax Code runtime history
+
+By default, Tokscale reads MiniMax Code headless captures. To also count interactive CLI, TUI and Desktop calls, add the absolute path to your runtime's `v2/sessions` directory under `scanner.extraScanPaths.mcode` in [settings.json](#configuration). For a relocated store, use its actual location.
+
+```json
+{
+  "scanner": {
+    "extraScanPaths": {
+      "mcode": ["/Users/alice/.minimax/v2/sessions"]
+    }
+  }
+}
+```
+
+All surfaces share the `mcode` client. The runtime does not label the originating app. The extra history contributes to reports and to submissions that include `mcode`. Remove the path to return to headless-only scans. This has no effect on previously submitted totals.
+
+Tokscale uses the model, provider, timestamp and four usage buckets on each assistant call. It follows the active history's snapshot chain and skips an inconsistent session until a later scan. A legacy `snapshot.json` is used only when active history is absent. Ledger-only events and unreachable snapshots are excluded.
+
+When a capture and a session share a turn ID, matching bucket totals let Tokscale keep individual calls and mark them as headless. If any bucket differs, the capture wins for that turn. Legacy calls without turn IDs are skipped when the same session has a capture.
 
 ## Frontend Visualization
 
@@ -1314,6 +1353,10 @@ You can also use a shields.io-style badge for a more compact display:
 2. **Submit** - Run `tokscale submit` to upload your usage data
 3. **View** - Visit the web platform to see your profile and the leaderboard
 
+### Hiding Clients or Models
+
+Settings > Hidden clients and models stops naming chosen clients (for example a local LM Studio setup) or models on your public profile, model pages, explore rankings and filtered leaderboard searches. Totals and ranks still include them. In the profile's model table, their combined usage appears as one unnamed "Hidden by owner" row. Your submitted data is not changed.
+
 ### Data Validation
 
 Submitted data goes through Level 1 validation:
@@ -1348,132 +1391,3 @@ The generated image includes:
 
 - **Total Tokens** - Your total token consumption for the year
 - **Top Models** - Your 3 most-used AI models ranked by cost
-- **Top Clients** - Your 3 most-used platforms (OpenCode, Claude Code, Cursor, etc.)
-- **Messages** - Total number of AI interactions
-- **Active Days** - Days with at least one AI interaction
-- **Cost** - Estimated total cost based on LiteLLM pricing
-- **Streak** - Your longest consecutive streak of active days
-- **Contribution Graph** - A visual heatmap of your yearly activity
-
-The generated PNG is optimized for sharing on social media. Share your coding journey with the community!
-
-## Development
-
-> **Quick setup**: If you just want to get started quickly, see [Development Setup](#development-setup) in the Installation section above.
-
-### Prerequisites
-
-```bash
-# Bun (required for JS tooling)
-bun --version
-
-# Rust (for native CLI binary)
-rustc --version
-cargo --version
-```
-
-### How to Run
-
-After following the [Development Setup](#development-setup), you can:
-
-```bash
-# Build native module (optional but recommended)
-bun run build:core
-
-# Run in development mode (launches TUI)
-cd packages/cli && bun src/index.ts
-
-# Or use legacy CLI mode
-cd packages/cli && bun src/index.ts --light
-```
-
-<details>
-
-<summary>Run with self-hosting</summary>
-
-### Container Setup
-
-The repo ships a `Makefile` and Docker/Podman Compose stack for a **single-host deployment**. No local Rust or Bun install is required. The stack auto-detects `podman` over `docker`.
-
-**First run** — image builds do not connect to a database. Migrations run when the app container starts, after Compose marks Postgres healthy:
-
-```bash
-make docker/build   # build and tag the frontend image (tokscale:latest)
-make up             # start Postgres and the frontend on http://localhost:3333
-```
-
-`make up` uses the pre-built `tokscale:latest` image — it does not trigger a compose rebuild.
-
-**Subsequent runs** — the image is already built; just start the services:
-
-```bash
-make up
-```
-
-**TUI** — runs independently of the web stack, reading session data directly from host filesystem mounts:
-
-```bash
-make tui/build   # build once
-make tui         # launch
-```
-
-`make tui` runs the container with your current host UID and GID, creates only `~/.config/tokscale` and `~/.cache/tokscale` if needed, and mounts those two directories read-write. Session-data mounts stay read-only, so the container cannot create root-owned files in your client directories. If you call Compose directly instead of `make tui`, set `TOKSCALE_UID=$(id -u)` and `TOKSCALE_GID=$(id -g)` and create those two writable directories yourself.
-
-The default TUI profile deliberately does **not** bind client-data directories: rootful Docker creates a missing bind source as root even for read-only mounts. Opt in only to paths that already exist on your machine, for example:
-
-```bash
-TOKSCALE_UID=$(id -u) TOKSCALE_GID=$(id -g) \
-  docker compose --profile tui run --rm \
-  -v "$HOME/.claude:/home/tokscale/.claude:ro" tui
-```
-
-Add equivalent `-v` flags for the clients you use. This keeps the default command from creating arbitrary host client directories.
-
-**Other common targets:**
-
-```bash
-make down         # stop all services
-make logs/app     # tail app logs
-make help         # full target list
-```
-
-**Custom credentials** — set all four variables together before running `make up`. Compose cannot derive `DATABASE_URL` from the `POSTGRES_*` variables automatically. The hostname `db` is valid only for the app container on the Compose network; do not use it from your host shell or as a Docker build argument:
-
-```bash
-export POSTGRES_USER=myuser
-export POSTGRES_PASSWORD=mypass
-export POSTGRES_DB=mydb
-export DATABASE_URL=postgresql://myuser:mypass@db:5432/mydb
-```
-
-The defaults (`tokscale`/`tokscale`/`tokscale`) are for local dev only.
-
-**Public deployments** — this Compose file binds both ports to loopback and is intended to sit behind a reverse proxy that terminates TLS. Set `APP_URL` to the public HTTPS origin before `make up` (for example, `https://tokscale.example.com`) and configure that URL in the proxy; it drives OAuth redirects, CSRF defaults, canonical metadata, sitemap, and robots at runtime. Keep `DATABASE_SSL=false` only for the bundled local Postgres service. For a managed database, put `DATABASE_URL`, `DATABASE_SSL=require`, `APP_URL`, and optional GitHub OAuth credentials in a protected `.env`/secret store, then run `docker compose -f docker-compose.external-db.yml up -d`. That file has no `db` service or local-database dependency. The sample defaults intentionally do not enable OAuth.
-
-Because one reusable image must emit the runtime `APP_URL` in page metadata and social cards, the root layout is request-dynamic. This intentionally trades full-route static/ISR output for correct per-deployment public origins; data fetches still use their existing cache tags and revalidation policies.
-
-</details>
-
-<details>
-<summary>Advanced Development</summary>
-
-### Project Scripts
-
-| Script | Description |
-|--------|-------------|
-| `bun run cli` | Run CLI in development mode (TUI with Bun) |
-| `bun run build:core` | Build native Rust module (release) |
-| `bun run build:cli` | Build CLI TypeScript to dist/ |
-| `bun run build` | Build both core and CLI |
-| `bun run dev:frontend` | Run frontend development server |
-
-**Package-specific scripts** (from within package directories):
-- `packages/cli`: `bun run dev`, `bun run tui`
-- `packages/core`: `bun run build:debug`, `bun run test`, `bun run bench`
-
-**Note**: This project uses **Bun** as the package manager for development.
-
-### Testing
-
-```bash
-# Test native module (R

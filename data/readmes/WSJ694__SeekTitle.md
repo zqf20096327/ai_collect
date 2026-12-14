@@ -10,7 +10,7 @@
 
 A Windows desktop tool for Douyin keyword research and AI-assisted title creation.
 
-[![Download for Windows](https://img.shields.io/badge/下载_Windows_版-v1.0.1-2563eb?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/WSJ694/SeekTitle/releases/download/v1.0.1/SeekTitle-1.0.1-Windows-x64.zip)
+[![Download for Windows](https://img.shields.io/badge/下载_Windows_版-v1.0.2-2563eb?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/WSJ694/SeekTitle/releases/download/v1.0.2/SeekTitle-1.0.2-Windows-x64.zip)
 [![Latest Release](https://img.shields.io/github/v/release/WSJ694/SeekTitle?label=最新版本&style=for-the-badge)](https://github.com/WSJ694/SeekTitle/releases/latest)
 
 [下载与安装](#下载与安装) · [功能介绍](#功能介绍) · [界面预览](#界面预览) · [使用指南](docs/使用指南.md) · [常见问题](#常见问题) · [问题反馈](https://github.com/WSJ694/SeekTitle/issues/new/choose)
@@ -31,11 +31,11 @@ A Windows desktop tool for Douyin keyword research and AI-assisted title creatio
 
 | 下载入口 | 说明 |
 | --- | --- |
-| **[直接下载 Windows 64 位版 ZIP](https://github.com/WSJ694/SeekTitle/releases/download/v1.0.1/SeekTitle-1.0.1-Windows-x64.zip)** | 当前版本 **1.0.1**，文件名 `SeekTitle-1.0.1-Windows-x64.zip` |
+| **[直接下载 Windows 64 位版 ZIP](https://github.com/WSJ694/SeekTitle/releases/download/v1.0.2/SeekTitle-1.0.2-Windows-x64.zip)** | 当前版本 **1.0.2**，文件名 `SeekTitle-1.0.2-Windows-x64.zip` |
 | [打开最新版本发布页](https://github.com/WSJ694/SeekTitle/releases/latest) | 查看版本介绍、更新记录与全部附件 |
-| [下载 SHA256 校验文件](https://github.com/WSJ694/SeekTitle/releases/download/v1.0.1/SHA256SUMS.txt) | 可选，用于检查下载完整性 |
+| [下载 SHA256 校验文件](https://github.com/WSJ694/SeekTitle/releases/download/v1.0.2/SHA256SUMS.txt) | 可选，用于检查下载完整性 |
 
-1. 点击上方的 **直接下载 Windows 64 位版 ZIP**。如果进入发布页，展开底部 **Assets（附件）**，点击 `SeekTitle-1.0.1-Windows-x64.zip`。
+1. 点击上方的 **直接下载 Windows 64 位版 ZIP**。如果进入发布页，展开底部 **Assets（附件）**，点击 `SeekTitle-1.0.2-Windows-x64.zip`。
 2. 等待下载完成，右键 ZIP，选择 **全部解压缩**，解压到你准备存放软件的文件夹。
 3. 打开解压后的文件夹，双击 **搜索标题生成器.exe**。保持 `_internal` 文件夹与 EXE 在一起。
 4. 进入左下角 **设置 → 连接与偏好**，选择 AI 服务，填写**你自己的 API Key**，并测试连接。
@@ -56,10 +56,11 @@ A Windows desktop tool for Douyin keyword research and AI-assisted title creatio
 | 搜索线索采集 | 整理同行标题与话题、评论区「大家都在搜」蓝黄词、普通评论需求、搜索联想、相关搜索与逐层扩展 |
 | 图文与官方来源 | 识别可见封面/画面文字，尝试读取当前账号有权限访问的官方关键词与趋势等来源；逐项展示实际结果 |
 | AI 需求分析 | 从作品和评论材料中分析用户想找什么，扩展与主题相关的搜索表达 |
-| 标题与五话题编排 | 每批 1–100 条；固定话题紧挨、原顺序保留，其余话题补足并轮换；话题整组的位置可变 |
+| 主题相关性审核 | 搜索词、评论蓝词、同行话题与 AI 导语逐项审核；旁支任务和不兼容设备词不进入标题，原始素材仍保留供查看 |
+| 标题与五话题编排 | 每批 1–100 条；固定话题紧挨、原顺序保留，其余话题补足并轮换；话题整组从正文之后换位，不占标题开头或首行 |
 | 项目独立设置 | 每个项目单独保存固定话题与禁用词，可随时修改 |
 | 字数与时间设置 | 设置标题字符上限与每个词的采集预算；63 秒、90 秒等整数时长都可用，登录等待另计 |
-| 复制、导出和复用 | 逐条/批量复制、收藏、历史、TXT / CSV 导出；可复用本轮研究重新生成 |
+| 复制、导出和复用 | 逐条/批量复制、收藏、历史、TXT / CSV 导出；查看历史后可退出历史并从空白工作台开始新创作 |
 | AI 服务配置 | 预设 DeepSeek、OpenAI；其他 OpenAI Chat Completions 兼容服务可填写接口地址和模型名称 |
 | 深浅色与桌面体验 | 深色/浅色切换、液态玻璃控件、蓝色话题标识；平时在后台采集，需要本人登录或验证时显示窗口 |
 | 帮助与更新 | 设置内含使用说明、问题反馈和关于作者；通过 GitHub Releases 检查更新，无需额外更新服务器 |
@@ -68,7 +69,7 @@ A Windows desktop tool for Douyin keyword research and AI-assisted title creatio
 
 ## 界面预览
 
-以下是 **1.0.1 Windows 正式程序**在隔离的新用户环境中的实际界面，没有使用作者密钥或个人历史。截图展示操作布局，输入框内容为示例，不代表已取得采集结果。
+以下是 **1.0.2 Windows 正式程序**在隔离的新用户环境中的实际界面，没有使用作者密钥或个人历史。截图展示操作布局，输入框内容为示例，不代表已取得采集结果。
 
 | 浅色工作台 | 内置使用说明 |
 | --- | --- |
@@ -79,10 +80,10 @@ A Windows desktop tool for Douyin keyword research and AI-assisted title creatio
 ## 第一次生成
 
 1. **设置服务。** 选择 DeepSeek 或 OpenAI，填写自己的 Key。使用其他兼容服务时，同时填写该服务商的 API 地址和模型 ID。
-2. **设置项目。** 给项目起名，填写固定话题；需要时添加项目禁用词。固定话题会连续保留原顺序。
+2. **设置项目。** 给项目起名，按当前主题填写固定话题；需要时添加项目禁用词。新项目不预填产品示例话题，固定话题会连续保留原顺序。
 3. **输入主题。** 搜索框每行一个关键词，例如 `圣诞树代码`。按需设置生成数量、字数上限与挖词时间。
 4. **点击生成。** 软件依次完成采集、需求分析与标题编排。遇到抖音登录或验证码时，由本人完成，识别成功后继续。
-5. **核对并导出。** 在「标题结果」复制或导出；在「搜索词库」「AI 需求」「采集报告」查看来源依据与缺口。请结合作品实际内容核对标题。
+5. **核对并导出。** 在「标题结果」复制或导出；在「搜索词库」「AI 需求」「采集报告」查看来源依据与缺口。AI 会审核候选词与导语是否围绕本次主题，没通过的词会从标题中排除、仍留在原始采集记录中。请结合作品实际内容核对标题。
 
 ## 常见问题
 
@@ -94,7 +95,11 @@ A Windows desktop tool for Douyin keyword research and AI-assisted title creatio
 
 **设置 63 秒后，为什么整个任务超过 63 秒？** 挖词时间是每个关键词的采集预算。本人登录/验证等待与后续 AI 分析、生成单独计时；多关键词依次执行。
 
-**如何更新？** 关闭软件，下载并完整解压新版。项目、历史和加密设置保存在 `%LOCALAPPDATA%\SoutiDesktop`。**从 1.0.0 升级的用户请手动下载一次 1.0.1**，本版已将内置更新地址切换到 SeekTitle；之后继续通过新仓库检查更新。
+**如何退出历史记录并开始新创作？** 在历史中点“查看结果”会进入工作台显示这次记录；点击工作台右上方“新建创作”或历史提示条中的“退出历史，开始新创作”，输入框会清空，历史记录、项目设置和收藏保留。
+
+**相关词会不会混进同软件的其他任务？** 1.0.2 会在生成前审核搜索词、评论蓝词、同行话题和 AI 导语；同一软件或设备但任务无关的词会被排除。审核不确定或没有相关词时，不会用旁支词填充标题。
+
+**如何更新？** 关闭软件，下载并完整解压新版。项目、历史和加密设置保存在 `%LOCALAPPDATA%\SoutiDesktop`。1.0.1 及之后版本可通过新仓库检查更新；从 1.0.0 升级的用户按此前说明先手动下载一次 1.0.1，再使用更新检查。
 
 **旧仓库地址还能用吗？** GitHub 会将原 `WSJ694/search-title-generator` 项目地址重定向到此仓库。分享时建议使用 **https://github.com/WSJ694/SeekTitle**。搜索可输入 `SeekTitle user:WSJ694`，若改名尚未同步到搜索，直接链接即可访问。
 

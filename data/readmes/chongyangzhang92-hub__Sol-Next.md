@@ -15,7 +15,7 @@
 
 Sol Next opens Android apps, reads the screen and brings the results back to your conversation. Halfway through, you can say “Only include official stores” or ask “Which shop is still pending?” If a shop asks you to sign in, take over that screen while the other search continues.
 
-**[ARM64 APK](https://dl.solnext.app/Sol-Next-latest-arm64.apk)** — recommended · **[Universal APK](https://dl.solnext.app/Sol-Next-latest-universal.apk)** · **[GitHub download](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-arm64.apk)** · **[Latest release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/latest)** · **[Obtainium 1-Click](https://solnext.app/obtainium/sol-next.json)** · **[Interactive website](https://solnext.app/)** · **[Creator page](https://solnext.app/creator.html)** · **[Global press kit](https://solnext.app/press.html)**
+**[ARM64 APK](https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1043-arm64.apk)** — recommended · **[Universal APK](https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1043-universal.apk)** · **[GitHub download](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1043/Sol-Next-v0.3.7-build.1043-arm64.apk)** · **[Latest release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1043)** · **[Obtainium 1-Click](https://solnext.app/obtainium/sol-next.json)** · **[Interactive website](https://solnext.app/)** · **[Creator page](https://solnext.app/creator.html)** · **[Global press kit](https://solnext.app/press.html)**
 
 <p align="center"><img src="docs/media/v035/home.png" width="29%" alt="Sol Next · home"> <img src="docs/media/v035/night.png" width="29%" alt="Sol Next · night"> <img src="docs/media/v035/workspace.png" width="29%" alt="Sol Next · workspace"></p>
 
@@ -28,7 +28,7 @@ Sol Next opens Android apps, reads the screen and brings the results back to you
 </picture>
 </a>
 
-<sub>Android 10–17 · Official domain `solnext.app` · [Watch the demo](#live-demos) · [Compare workflows](#why-sol-next) · [Games and tasks](#capabilities) · [Screenshots](#screenshots) · [Compute grants](#grants) · [Checksums](SHA256SUMS.txt) · [Mac mirroring](#mac-mirror) · [User guide](docs/guides/v036-en.md)</sub>
+<sub>Android 10–17 · Official domain `solnext.app` · [Watch the demo](#live-demos) · [Compare workflows](#why-sol-next) · [Games and tasks](#capabilities) · [Screenshots](#screenshots) · [Compute grants](#grants) · [Checksums](SHA256SUMS.txt) · [Mac mirroring](#mac-mirror) · [User guide](docs/guides/v037-en.md)</sub>
 
 ---
 
@@ -93,6 +93,10 @@ For the shopping request above, Sol shows which searches can run independently a
 - Check `/status` for verified results, unanswered questions and blocked steps. Keep successful work and retry eligible unfinished searches.
 - Use the floating panel to answer a question for one screen. Double-tap the companion to speak, or drop text or a picture into a draft for review.
 
+<!-- sol037-workflows -->
+Use `/hub` to find work tools, `/handoff` to review task handoffs and `/recall` to inspect reusable memory and its sources. Touch checks cover taps, holds, changing drag direction and multiple pointers. Calibration is enabled only after independent samples and real replays improve the result. Requested hold and movement durations are preserved, and an unhelpful fit leaves the original coordinates in use.
+<!-- /sol037-workflows -->
+
 ### Ask about the yellow tree on the right
 
 Choose **圈搜** (Circle search) in a photo preview or hold **截屏** (Screenshot) on the floating panel. If two trees match, tap the one you mean. You can draw a circle or adjust a rectangle before searching.
@@ -123,7 +127,7 @@ Open **＋ → Personal assistant** or type `/assist` to choose a tool.
 | Reading and replying | Listen to a web summary, read a selected passage aloud or ask Sol to check clipboard text. Write a social post or draft a review from your own experience. |
 | Editing media | Move or erase a subject, apply a cartoon or oil-paint effect, turn a sketch into artwork, make a wallpaper or reduce background noise in a recording. |
 
-[Explore the 17 tools and their requirements](docs/guides/assistant-036.md) · [Workspace guide](docs/guides/v036-en.md)
+[Explore the 17 tools and their requirements](docs/guides/assistant-036.md) · [Workspace guide](docs/guides/v037-en.md)
 
 ### Keep track of replies
 
@@ -212,12 +216,12 @@ Virtual screens run on your phone. If you connect a remote model, the provider m
 
 | Build | Size | Device | Download |
 | --- | --- | --- | --- |
-| **ARM64** | 200.1 MiB | Most Android phones | [Direct](https://dl.solnext.app/Sol-Next-latest-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-arm64.apk) |
-| **Universal** | 353.0 MiB | ARM64 and basic x86_64 support | [Direct](https://dl.solnext.app/Sol-Next-latest-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.6/Sol-Next-v0.3.6-universal.apk) |
+| **ARM64** | 200.7 MiB | Most Android phones | [Direct](https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1043-arm64.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1043/Sol-Next-v0.3.7-build.1043-arm64.apk) |
+| **Universal** | 353.5 MiB | ARM64 and basic x86_64 support | [Direct](https://dl.solnext.app/v0.3.7/Sol-Next-v0.3.7-build.1043-universal.apk) · [GitHub](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.7-build.1043/Sol-Next-v0.3.7-build.1043-universal.apk) |
 
 Updating an official build? Open **Settings → Check for Updates**. You can install the public build over your current public installation. Android may ask you to confirm.
 
-**Android 10–17 only.** HarmonyOS and iOS are not supported. Verify your download against [SHA256SUMS.txt](SHA256SUMS.txt), read the [changelog](CHANGELOG.md), or visit the [release page](https://github.com/chongyangzhang92-hub/Sol-Next/releases/latest).
+**Android 10–17 only.** HarmonyOS and iOS are not supported. Verify your download against [SHA256SUMS.txt](SHA256SUMS.txt), read the [changelog](CHANGELOG.md), or visit the [release page](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.7-build.1043).
 
 ---
 

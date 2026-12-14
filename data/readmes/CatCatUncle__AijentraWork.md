@@ -39,7 +39,7 @@
 **计时方式**：从开始安装计到首次打开且核对通过，分别记录下载、启动、模型配置和任务等待。“三分钟”是优化目标，实际时间取决于网络、模型准备情况和任务执行，当前没有发布实测成功率。
 
 <details>
-<summary><b>从源码运行：Node.js 22+、npm 与 Git</b></summary>
+<summary><b>从源码运行：Node.js 22.13+（22.x）或 24+，以及 npm 和 Git</b></summary>
 
 ```bash
 git clone https://github.com/CatCatUncle/AijentraWork.git
@@ -57,7 +57,7 @@ npm start
 | 卡在哪 | 下一步 |
 |---|---|
 | 系统阻止首次打开 | 按 [安装与启动](docs/安装与启动.md) 对应系统的说明处理 |
-| `npm ci` 在 Electron 下载处失败 | 核对网络与 Node 版本，查看 [源码启动排错](docs/安装与启动.md#启动时容易卡住的几件事) |
+| 依赖安装或首次启动桌面版时下载失败 | 核对网络与 Node 版本，查看 [源码启动排错](docs/安装与启动.md#启动时容易卡住的几件事) |
 | 服务启动报端口占用 | macOS / Linux 用 `PORT=3801 npm start`；Windows cmd 用 `set PORT=3801 && npm start`，打开新端口 |
 | 测试连接失败，或任务报上游错误 | 核对服务商的 API 地址、型号、Key 和额度，见 [模型配置](docs/配置模型.md) |
 | 任务在等批准或答复 | 查看输入框上方的审批卡或收件箱，处理后继续 |

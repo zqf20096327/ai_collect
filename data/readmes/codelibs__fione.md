@@ -1,7 +1,7 @@
 # Fione
 
 Fione is an open-source AutoML server that makes predictions your AI can use. Train a model from a
-CSV, then use its predictions from AI tools such as Claude or Codex over MCP, from your own
+CSV, Excel or Parquet file or a ZIP of documents or images, then use its predictions from AI tools such as Claude or Codex over MCP, from your own
 service through the REST API or Fione Serving, or in the browser. It runs on your own server with
 one `docker compose up`, and no machine-learning expertise is needed.
 
@@ -20,9 +20,11 @@ Documentation: [fione.codelibs.org](https://fione.codelibs.org/) (English) and
   predictions as a CSV; the result page also shows the reasons for the first rows.
 - **AutoML screens** for experts (the detailed view): column statistics and charts,
   correlations, leak warnings, every training setting, the job list, leaderboards, variable
-  importance, score history, CV metrics, model export and import.
+  importance, score history, CV metrics, model export and import, and export as an MLflow model
+  directory.
 - **Model explanations**: diagnostics from the cross-validation predictions (confusion matrix,
-  per-class metrics, ROC and precision-recall curves, calibration, residuals), importance from
+  per-class metrics, ROC and precision-recall curves, calibration, residuals, and for two classes
+  the counts and profit at each decision threshold), importance from
   each column's contributions, partial dependence curves, and each prediction's contributions
   in the UI, the API, batch predictions and Fione Serving. Columns that predict the answer
   suspiciously well are flagged as possible leaks.
@@ -34,10 +36,13 @@ Documentation: [fione.codelibs.org](https://fione.codelibs.org/) (English) and
   averages extra seeds of the best models when time is left.
 - **Fione Serving**: a small prediction API (`/invocations`, `/model`, `/ping`) for any trained
   model, as one shared Docker image and the model files.
+- **Database import**: make a dataset from a query on a PostgreSQL, MySQL or MariaDB database
+  an administrator has added (or the server's configuration has).
 - **Users and sharing**: administrators, editors and viewers; projects are shared per user.
   API tokens and a REST API (`/api/v1`) for scripts.
 - **Python modules** for data operations (built-in frame operations, k-means, Gaussian
-  mixture clustering, low-rank factorization; administrators can upload their own).
+  mixture clustering, low-rank factorization; administrators can upload their own), run from a
+  dataset's page with a form built from each module's parameters, or through the API and MCP.
 - **Python client** `fione-sdk` for scripts and notebooks of your own.
 - **Storage** on SeaweedFS or any S3-compatible service; metadata in SQLite.
 - English and Japanese, light and dark themes, usable on phones.

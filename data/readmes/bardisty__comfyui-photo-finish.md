@@ -58,14 +58,17 @@ The example workflows are in [examples/](examples) and also show up in ComfyUI's
 | [03 Finish a generated image](#finish-a-generated-image) ([JSON](examples/03_finish_a_generated_image.json)) | Smart Tone, Saturation, Halation, Grain | None | A few seconds |
 | [04 Straighten a phone photo of a framed print](#straighten-a-phone-photo-of-a-framed-print) ([JSON](examples/04_straighten_a_phone_photo_of_a_framed_print.json)) | Perspective Correct, Smart finishing | None | A few seconds |
 | [05 Approve, animate and publish a restored photo](#approve-animate-and-publish-a-restored-photo) ([JSON](examples/05_approve_animate_and_publish.json)) | QA Gate, QA Video Gate, Run If, Web Export | [MiniMax H3 Pro](https://github.com/bardisty/comfyui-minimax-h3-pro) v0.7.0+, H3 models | ~9 min |
-| [06 Restore a damaged family photo](#restore-a-damaged-family-photo) ([JSON](examples/06_restore_a_damaged_family_photo.json)) | Full scan-to-web restoration with Fibo Fast Sampling and Color Only damage removal | Fibo 2, Anthropic API key (or Qwen3.5 9B) | ~3 min |
-| [07 Restore a shoebox of photos](#restore-a-shoebox-of-photos) ([JSON](examples/07_restore_a_shoebox_of_photos.json)) | Batch folder restoration with auto-approval and review triage | Fibo 2, Anthropic API key (or Qwen3.5 9B) | ~3 min / photo |
+| [06 Restore a damaged family photo](#restore-a-damaged-family-photo) ([JSON](examples/06_restore_a_damaged_family_photo.json)) | Full scan-to-web restoration with Fibo Fast Sampling and Color Only damage removal | Fibo 2, Qwen3.5 9B (or an Anthropic API key) | ~3 min |
+| [07 Restore a shoebox of photos](#restore-a-shoebox-of-photos) ([JSON](examples/07_restore_a_shoebox_of_photos.json)) | Batch folder restoration with auto-approval and review triage | Fibo 2, Qwen3.5 9B (or an Anthropic API key) | ~3 min / photo |
 | [08 Keep the original faces in any restoration](#keep-the-original-faces-in-any-restoration) ([JSON](examples/08_keep_the_original_faces_in_any_restoration.json)) | Color Only and Face Identity Check on any restored photo | None | ~8 s |
-| [09 Restore a damaged photo without colorizing it](#restore-a-damaged-photo-without-colorizing-it) ([JSON](examples/09_restore_a_damaged_photo_without_colorizing_it.json)) | Example 06's repair, kept black and white | Fibo 2, Anthropic API key (or Qwen3.5 9B) | ~3 min |
+| [09 Restore a damaged photo without colorizing it](#restore-a-damaged-photo-without-colorizing-it) ([JSON](examples/09_restore_a_damaged_photo_without_colorizing_it.json)) | Example 06's repair, kept black and white | Fibo 2, Qwen3.5 9B (or an Anthropic API key) | ~3 min |
 | [10 Restore the color of a faded color photo](#restore-the-color-of-a-faded-color-photo) ([JSON](examples/10_restore_the_color_of_a_faded_color_photo.json)) | Smart Color Balance's faded color print mode | None | A few seconds |
+| [11 Extend a tightly cropped photo](#extend-a-tightly-cropped-photo) ([JSON](examples/11_extend_a_tightly_cropped_photo.json)) | Pad Image outpainting on all four sides | Fibo 2, Qwen3.5 9B (or an Anthropic API key) | ~3 min |
 
 > [!NOTE]
 > The before-and-after compare slider at the end of most examples needs **Nodes 2.0** (`Settings > Comfy > Nodes 2.0 > Modern Node Design`). On the classic canvas it renders a placeholder, while the Save Image node next to it still shows the result. All runtimes above were measured on an RTX 5080.
+>
+> The Fibo examples write their edit prompts with the local Qwen3.5 9B, which needs no API key. The results on this page were made with Claude writing the prompts, which gives better captions: set `provider` to `claude` in Fibo Edit Prompt to get the same (see [Credentials](#credentials)).
 
 ### Finish a faded print
 
@@ -73,7 +76,7 @@ The example workflows are in [examples/](examples) and also show up in ComfyUI's
 
 ![Before and after wipe of a yellowed 1920s wedding portrait and the finished result](docs/images/example_print.webp)
 
-Every Smart node prints what it measured and changed in a report box right on the node. On this print, Smart Color Balance applied RGB gains of `0.88`, `1.01`, and `1.17`, and Smart Tone lowered the black point from `0.169` to `0.103`. Smart Saturation and Smart Grain saw that the photo is nearly monochrome and already grainier than the target, so both stayed out of the way.
+Every Smart node prints what it measured and changed in a report box right on the node. On this print, Smart Color Balance applied RGB gains of `0.88`, `1.01`, and `1.17`, and Smart Tone, at full strength here, lowered the black point from `0.169` to `0.033`. Smart Saturation and Smart Grain saw that the photo is nearly monochrome and already grainier than the target, so both stayed out of the way.
 
 ### Restore and colorize a cabinet card
 
@@ -130,7 +133,7 @@ Because the restored portrait is already included in `examples/media/`, you don'
 
 ### Restore a damaged family photo
 
-[06_restore_a_damaged_family_photo.json](examples/06_restore_a_damaged_family_photo.json) produced the hero image at the top of this page. It takes a badly flaked 1907 family portrait through the complete restoration and web export pipeline. Claude writes the Fibo edit prompt, Fibo 2 Dev repairs and colorizes the print, and Color Only keeps original faces and fine texture everywhere the paper is still intact. The final image and web files wait behind QA Gate until you approve the output.
+[06_restore_a_damaged_family_photo.json](examples/06_restore_a_damaged_family_photo.json) produced the hero image at the top of this page. It takes a badly flaked 1907 family portrait through the complete restoration and web export pipeline. Fibo Edit Prompt writes the edit prompt (here with Claude), Fibo 2 Dev repairs and colorizes the print, and Color Only keeps original faces and fine texture everywhere the paper is still intact. The final image and web files wait behind QA Gate until you approve the output.
 
 ![Four-panel comparison of the father's face: flaked scan, red damage mask, Fibo 2 repair, and final blend](docs/images/family_damage.jpg)
 
@@ -150,7 +153,7 @@ Instead of stopping on every photo, **QA Gate** auto-approves any result where e
 
 ![Close-up of the boy's face from the 1903 cabinet card: original scan, Fibo 2 restoration at 0.94, and Color Only result at 0.98](docs/images/any_restoration.jpg)
 
-**Face Identity Check** scores every face twice so you can compare the input restoration against the Color Only output. Both versions pass because the node treats `0.80` and up as the same person (harmless differences like JPEG compression score `0.82` to `1.0`). Fibo 2's output scores `0.94` to `0.97` across the three faces, but it still smoothed the skin and redrew the eyes and brows. After Color Only, the original features come back and all three faces reach `0.98`. The crop of the boy's face above (`0.94` to `0.98`) shows that difference much more clearly than the numbers alone. The scan's paper texture returns in the plain background too; lower `detail_size` if you want less of it.
+**Face Identity Check** scores every face twice so you can compare the input restoration against the Color Only output. Both versions pass because the node treats `0.80` and up as the same person (harmless differences like JPEG compression score `0.82` to `1.0`). Fibo 2's output scores `0.94` to `0.97` across the three faces, but it still smoothed the skin and redrew the eyes and brows. After Color Only, the original features come back and the faces reach `0.97` to `0.98`. The crop of the boy's face above (`0.94` to `0.98`) shows that difference much more clearly than the numbers alone. The scan's paper texture returns in the plain background too; lower `detail_size` if you want less of it.
 
 Color Only recovers fine detail, while broader face shape and proportions still come from the restoration. If a tool reshapes or shifts someone's face, most of that change carries through. On an Ideogram 4.6 restoration of the two women from Miaoli (in the [example 07](#restore-a-shoebox-of-photos) shoebox), the lower of the two face scores only moved from `0.86` to `0.89`. When a face still scores low after Color Only, the base restoration needs another run.
 
@@ -171,6 +174,14 @@ Colorizing first and converting to gray afterward doesn't give the same result. 
 ![The 1974 slide of a child laying pennies on a railroad track: the faded scan, the default white balance mode, and the faded color print mode](docs/images/faded_color.jpg)
 
 The default `white balance` mode applies one correction to every tone, so on a faded photo it removes only about half the cast: here it leaves `+0.014` on the OKLab red-green axis, and the platform stays yellow and the sky lavender. The faded mode brings that down to `+0.003`. Use it for prints and slides that have turned red, magenta, or yellow, and keep `white balance` for photos whose colors are meant to be strong, like a sunset, since the faded mode treats any difference between the channels as fading.
+
+### Extend a tightly cropped photo
+
+[11_extend_a_tightly_cropped_photo.json](examples/11_extend_a_tightly_cropped_photo.json) restores a 1917 studio portrait framed so tightly that the actress's cap touches the top edge and the post she stands on runs off the bottom, and extends it on all four sides. It's example 06's pipeline with one extra node: **Pad Image for Outpainting** adds a flat gray band around the photo. **Fibo Edit Prompt** finds the band, describes the photo without it, and tells Fibo to extend the scene into it: more painted sky above her cap, more painted sea at the sides, more of the post below. Fibo's result goes straight to the finish, so the photo and the new bands share one surface. **Use Color Only** is off here: it would bring back the scan's dust, paper texture and grain, which stop where the bands begin and show as an edge.
+
+![The 1917 portrait padded on all four sides, the extended result, and a close-up of her cap at the top edge before and after](docs/images/extend.jpg)
+
+Two settings make it work. `subject_detail` is set to portrait, so the caption describes her costume (on auto, a figure this small counts as a scene and is left undescribed). The known facts give the costume's colors and the painted backdrop: each color names a visible area, like "the dark panel on the right side as you look at her", and without the backdrop described, Fibo turns the painted sky and sea into a real seascape. Extend where the new parts are simple, like sky, sea or a plain backdrop. Below seated people, Fibo has to invent legs and furniture. Everything outside the scan is invented and QA Gate scores only the face, so check the new bands by eye.
 
 ## Nodes
 
@@ -232,7 +243,7 @@ Speeds up 50-step Fibo 2 sampling by about 2.6× on an RTX 5080 (about 2 minutes
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/fibo_fast_benchmarks_dark.png">
   <source media="(prefers-color-scheme: light)" srcset="docs/images/fibo_fast_benchmarks_light.png">
-  <img width="960" height="852" alt="Fibo 2 sampling speedup versus fidelity (PSNR) chart and single-step CUDA profile measured on an RTX 5080" src="docs/images/fibo_fast_benchmarks_dark.png">
+  <img width="960" alt="Fibo 2 on RTX 5080. Strict clears 45 dB on both photos at 1.98x and 1.97x speed. Balanced reaches 2.68x at 49.38 dB and 2.74x at 44.79 dB. Fast reaches 3.47x and 3.63x below 45 dB. Skipping 61 of 100 CFG passes saves work across all CUDA stages." src="docs/images/fibo_fast_benchmarks_dark.png">
 </picture>
 
 #### Color Only
@@ -262,7 +273,7 @@ Generates consistent `filename_prefix` paths for save nodes so all outputs for a
 
 #### QA Gate
 
-Pauses execution until you review and approve the incoming image. The panel shows an interactive before-and-after slider (when `original` is connected), per-face similarity scores, and optional text. **Approve & continue** re-runs the workflow with upstream nodes cached; **New seed & run** rolls the nearest upstream sampler seed; **Load image...** swaps in an image from disk without re-running upstream nodes. Because approval matches the exact image and text fingerprint, a new seed or prompt locks the gate again.
+Pauses execution until you review and approve the incoming image. The panel shows an interactive before-and-after slider (when `original` is connected), per-face similarity scores, and optional text. **Approve & continue** re-runs the workflow with upstream nodes cached; **New seed & run** rolls a new seed on the node shown in **New seed on**; **Load image...** swaps in an image from disk without re-running upstream nodes. **New seed on** starts at Auto, the nearest seed behind the image (usually its sampler). To get a new prompt instead, or a new seed on any other upstream node, pick that node there. **Everything upstream** changes every seed behind the gate at once, for a whole new take: a new prompt and a new image from it. The choice is saved with the workflow. Because approval matches the exact image and text fingerprint, a new seed or prompt locks the gate again.
 
 For unattended batches, set `auto_approve_faces` to pass photos automatically when every face is judged at or above the threshold (with none missing, added, or too small to judge). The `held` boolean marks the rest so a batch can save them for review. The panel is shown during a run in [Approve, animate and publish a restored photo](#approve-animate-and-publish-a-restored-photo).
 
@@ -312,6 +323,7 @@ Face detection uses kornia's lightweight YuNet detector, which downloads its wei
 - Lu Yuye and her classmates: Peng Ruilin, Taiwan, 1931 to 1935, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Portrait_photo_of_Lu_Yuye_with_classmates.jpg).
 - Two women in Miaoli: Zhang A-xiang, Taiwan, 1940 to 1945, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Women_in_dresses_in_By%C5%8Dritsu.jpg).
 - Family with three children: J. C. Knowles Collection at the [State Archives of North Carolina](https://www.flickr.com/photos/north-carolina-state-archives/8720643985/), no known copyright restrictions.
+- Francelia Billington, American film actress: 1917, J. Willis Sayre Collection of Theatrical Photographs, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Actress_Francelia_Billington_(SAYRE_7602).jpg).
 - Child laying pennies on a railroad track in Albuquerque: Charles O'Rear for the EPA's DOCUMERICA project, June 1974, US National Archives, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A-child-places-pennies-on-the-track-at-the-albuquerque-new-mexico-train-station-and-will-wait-for-the-southwest-limited-to-flatten-them-as-a-souvenir-june-1974_7158191496_o.jpg), no known copyright restrictions.
 
 All other sample images are in the public domain.

@@ -35,7 +35,7 @@ A box is checked only after the tool was run on real software: program written, 
 - [ ] Mitsubishi GX Works3 (iQ-F / iQ-R): blocked, GX Works3 crashes on the development machine
 - [ ] Siemens TIA Portal V21: backend supports it, not yet run here
 - [ ] Omron: broader vendor-runtime scenarios, communications, indirect/FB/interrupt coverage and untested electrical/product variants. CX-Simulator attempts on CP1L M and CJ2M CPU31 currently fail before transfer with a CX-Server communication error.
-- [ ] Beckhoff CX7000 device configuration, CX7028 terminal mapping and physical I/O tests
+- [ ] Verify the installed CX7000, electrical wiring and physical I/O behavior on a test bench
 - [ ] Delta ISPSoft — separate target, installation and verification pending
 - [ ] Schneider EcoStruxure Machine Expert (M241/M251/M262)
 - [ ] Rockwell Connected Components Workbench (Micro800)
@@ -56,14 +56,14 @@ A box is checked only after the tool was run on real software: program written, 
 | Mitsubishi | GX Works2 1.580 and 1.635 | [Wayan123/gxworks-agent](https://github.com/Wayan123/gxworks-agent) (fork of [Arienax/gxworks-agent](https://github.com/Arienax/gxworks-agent)) | Drives the GX Works2 UI: CSV import of the program and device comments | 1.580.0.1 English UI, FX3U: program and comments imported, Check Program "No error found" |
 | Siemens | TIA Portal V20 / V21 | [bulaofen0036-coder/TIA_Portal_Openness_MCP](https://github.com/bulaofen0036-coder/TIA_Portal_Openness_MCP) v2.7.8 | Official TIA Openness API: LAD as S7DCL text, timers/counters as SCL external source | V20, S7-1200 1212C: FB + FC + OB1 + tags imported, compile 0 errors / 0 warnings |
 | Omron | CX-Programmer 9.x, CP1E / CP1H / CP2E / CP1L / CJ2M / CJ2H | [BlackUppsss/Cx-Proggrammer-MCP](https://github.com/BlackUppsss/Cx-Proggrammer-MCP); local CPU corrections not bundled | Edits `.cxt`/`.cxp`; [original examples and guarded MCP loader](examples/omron/REBUILD.md) | 9.75: original seven CPU probes retain 0 errors / 0 warnings. [28 extended profiles](examples/omron/cpu-probes/extended/) each compile with 0 errors / 2 documented SET/RSET warnings, save/reopen/recompile and matching saved-CXP MCP read-back. Their Python model checks are not a vendor simulator, and CX-Simulator was blocked on two attempted profiles. A [separate CP2E-E20DR-A bench example](examples/omron/cp2e-e20dr-a-six-lamps/) passed program comparison and three physical lamp cycles; transfer was outside MCP. |
-| Omron | Sysmac Studio 1.47 (NX/NJ) | [`backends/sysmac`](backends/sysmac) | Generates IEC 61131-10 XML, imports it with Tools > IEC 61131-10 XML > Import through UI Automation, builds, reads the stored ladder back | 1.47.0.64008, NX1P2-1040DT: 6 rungs imported (new and replaced program), build 0 errors / 0 warnings, read-back matches |
+| Omron | Sysmac Studio 1.47 (NX/NJ) | [`backends/sysmac`](backends/sysmac) | Imports IEC 61131-10 XML, assigns PrimaryTask, saves, reopens, builds and checks the native ladder and task | 1.47.0.64008, NX1P2-1040DT: [five-rung interlock](examples/sysmac/01-digital-interlock/) matched, Program0 first with initial status Run, build and rebuild 0 errors / 0 warnings. Offline only. |
 | CODESYS | CODESYS V3.5 SP21 | [`backends/codesys`](backends/codesys) | Official ScriptEngine, headless (`--noUI --runscript`): new project, PLCopen XML LD import, build, export back | 3.5.21.0, Control Win V3 x64: 6 rungs, "Compile complete -- 0 errors, 0 warnings", exported logic matches |
-| Schneider | EcoStruxure Machine Expert - Basic 1.3 (M221) | [`backends/schneider`](backends/schneider) | Writes the rungs as IL into the `.smbp` XML project, then compiles in the tool through UI Automation (optional IL → LD conversion by the tool) | 1.3.0.215, TM221M16R: 6 rungs, status "No error", read-back matches |
-| Delta | WPLSoft 2.52 (DVP-ES2/SS2) | [`backends/delta`](backends/delta) | Writes the program words into the `.dvp` file, then runs WPLSoft's Instruction ⇄ Ladder compile and saves | 2.52.0.0, DVP-SS2: [7-rung conveyor](examples/delta/01-dvp-ss2-conveyor/), native save, matching saved IL/aliases, fresh reopen/recompile, 0 grammar errors; warning count unavailable; no simulator/hardware claim |
+| Schneider | EcoStruxure Machine Expert - Basic 1.3 (M221) | [`backends/schneider`](backends/schneider) | Writes IL to `.smbp`, compiles offline and optionally converts it to LD in the editor | 1.3.0.215: TM221M16R/G (6 rungs) and [TM221C24R](examples/schneider/08-batch-progress/) (7 rungs), "No error", saved logic matches |
+| Delta | WPLSoft 2.52 (DVP-ES2/SS2) | [`backends/delta`](backends/delta) | Writes `.dvp` program words and uses WPLSoft for native compilation, segment layout and save | [ES2 batch](examples/delta/08-es2-batch-progress/) and [SS2 conveyor](examples/delta/01-dvp-ss2-conveyor/): fresh reopen/recompile, matching IL, aliases and rung comments on new writes, 0 grammar errors; warning count unavailable; no simulation or hardware |
 | Delta | DIADesigner 1.15 (DVP28SV3) | [`backends/diadesigner`](backends/diadesigner/) | `delta_dia_`: pinned local empty LD template, attended editor entry and independent compiler text export | English 1.15.0.334: [7-rung conveyor](examples/diadesigner/01-dvp28sv3-conveyor/), fresh rebuild 0 errors / 0 warnings, active task and 23 IL lines matched. No hardware or simulation claim. |
-| Beckhoff | TwinCAT XAE 4026.27 / PLC integration 7.1.3 | [`backends/beckhoff`](backends/beckhoff) | Public Automation Interface: PLCopen LD import, save/reopen, compile and independent export | [RT x64](examples/beckhoff/01-twincat-rt-x64-conveyor/) and [CX7000 ARMV7-M](examples/beckhoff/03-cx7000-conveyor/): 6 rungs, 11 declarations, 10 ms task match; 0 errors / 0 warnings. Logical I/O only. |
+| Beckhoff | TwinCAT XAE 4026.27 / PLC integration 7.1.3 | [`backends/beckhoff`](backends/beckhoff) | Public Automation Interface: PLCopen LD import, save/reopen, compile and independent export | [RT x64](examples/beckhoff/01-twincat-rt-x64-conveyor/) and [CX7000 ARMV7-M](examples/beckhoff/03-cx7000-conveyor/): 6 rungs, 11 declarations, 10 ms task match; 0 errors / 0 warnings. [CX7028 revision 0121](examples/beckhoff/04-cx7028-digital-conveyor/): eight saved digital links, no physical test. |
 | Outseal | Outseal Studio 3.6 (Nano / Mega boards) | [`backends/outseal`](backends/outseal) | Writes the `.plc` project file directly, then runs Studio's Test through UI Automation | V.3.6 Beta5, Nano V5: 7 rungs written, Test 0 errors, hex generated; codec round-trips all 18 bundled examples |
-| Haiwell | Haiwell Happy 2.2.13 (C/T/N/H series) | [`backends/haiwell`](backends/haiwell) | Types rungs into the LD editor with its keyboard shortcuts, then exports IL and compares it with the expected IL | V2.2.13.240603, AT16S0T/P: 7 rungs written, IL read-back identical, compile 0 errors / 0 warnings |
+| Haiwell | Haiwell Happy 2.2.13 (C/T/N/H series) | [Backend and setup](backends/haiwell) | Import a generated `.hwb` into a new AT16S0T/P project, or type into an existing project copy | V2.2.13.240603, AT16S0T/P: seven-rung conveyor, matching IL, 0 errors / 0 warnings |
 | Mitsubishi | GX Works3 | none yet | Planned: ladder editor [Edit] → [Import File] CSV | Not supported. On the development machine GX Works3 1.055H crashes on [Project] > [New]; see [ROADMAP.md](ROADMAP.md) |
 
 "Verified on" lists only what was actually run. Other CPUs, versions and UI languages may work, but they have not been tested. Planned targets (Delta ISPSoft, Rockwell, Keyence, Inovance, LS and more) are listed in [ROADMAP.md](ROADMAP.md).
@@ -180,7 +180,9 @@ TIA Portal V20 examples use genuine LAD networks with SCL timer/cycle helpers. A
 
 ### Delta examples
 
-These examples use **WPLSoft DVP-SS2**. The separate [DVP28SV3 examples](examples/diadesigner/) use the opt-in [DIADesigner backend](backends/diadesigner/). `delta_dia_new_template` creates the empty project in the installed editor. Pin it locally before writing ladder. Reserve the unlocked Windows desktop, keyboard and mouse for the entire job. The backend never opens a live PLC connection.
+These examples use **WPLSoft DVP-SS2 or DVP-ES2**. Use the same model for `delta_validate(model=...)` and `delta_new_project(template=...)`. SS2 is the default. Close WPLSoft and reserve the unlocked Windows desktop, keyboard and mouse for the entire job. The backend never opens a live PLC connection.
+
+The separate [DVP28SV3 examples](examples/diadesigner/) use the opt-in [DIADesigner backend](backends/diadesigner/). `delta_dia_new_template` creates the empty project in the installed editor. Pin it locally before writing ladder.
 
 | Example | PLC / offline configuration | Topic |
 | --- | --- | --- |
@@ -188,6 +190,7 @@ These examples use **WPLSoft DVP-SS2**. The separate [DVP28SV3 examples](example
 | [01 - Digital I/O](examples/delta/01-digital-interlock/) | DVP-SS2 | Start/stop, interlock and warning horn |
 | [02 - Digital I/O](examples/delta/02-digital-start-stop/) | DVP-SS2 | Start/stop and warning horn |
 | [07 - Traffic light](examples/delta/07-traffic-light/) | DVP-SS2; internal lamp relays | Four approaches and a pedestrian phase |
+| [08 - Batch progress](examples/delta/08-es2-batch-progress/) | DVP-ES2; internal devices | Rising/falling edges, comparisons, arithmetic, guarded division and native segment comments |
 
 ### Schneider examples
 
@@ -196,6 +199,7 @@ These examples use **WPLSoft DVP-SS2**. The separate [DVP28SV3 examples](example
 | [01 - Digital I/O](examples/schneider/01-digital-interlock/) | M221 TM221M16R/G | Start/stop, interlock and warning horn |
 | [02 - Digital I/O](examples/schneider/02-digital-start-stop/) | M221 TM221M16R/G | Start/stop and warning horn |
 | [07 - Traffic light](examples/schneider/07-traffic-light/) | M221 TM221M16R/G; internal lamp bits | Four approaches and a pedestrian phase |
+| [08 - Batch progress](examples/schneider/08-batch-progress/) | M221 TM221C24R | Five-unit countdown, comparisons, guarded division and integer percent |
 
 ### CODESYS examples
 
@@ -209,13 +213,14 @@ These use the **Control Win V3 x64 software-PLC fixture**. Named signals are log
 
 ### Beckhoff examples
 
-The six-rung conveyor has separate RT x64 and CX7000 ARMV7-M builds. Named signals are logical variables without verified terminal mapping. The original conveyor has a native step GIF. The OIP pilot adds an eight-rung physical-edge controller, native build/readback and an actual internal-simulation GIF. Its same nine scenarios / 54 checks passed on OIP IEC/Jolt, real OpenPLC v4.3.2 over Modbus TCP and native Beckhoff Usermode Runtime 1.27.1 over ADS. The earlier native timing miss is retained; usermode timing is not deterministic. Runtime evidence applies to the pilot, not automatically to every fixture below.
+The six-rung conveyor has separate RT x64 and CX7000 ARMV7-M builds. Only the CX7028 example links PLC symbols to onboard channels. This verifies the offline project, not wiring. The original conveyor has a native step GIF. The OIP pilot adds an eight-rung physical-edge controller, native build/readback and an actual internal-simulation GIF. Its same nine scenarios / 54 checks passed on OIP IEC/Jolt, real OpenPLC v4.3.2 over Modbus TCP and native Beckhoff Usermode Runtime 1.27.1 over ADS. The earlier native timing miss is retained; usermode timing is not deterministic. Runtime evidence applies to the pilot, not automatically to every fixture below.
 
 | Example | PLC / offline configuration | Topic |
 | --- | --- | --- |
 | [Conveyor](examples/beckhoff/01-twincat-rt-x64-conveyor/) | TwinCAT RT x64 | Start/stop, 3 s warning horn and 10-part batch |
 | [OIP conveyor pilot](examples/beckhoff/02-oip-conveyor/) | Native TwinCAT x64 + OIP; OpenPLC v4.3.2; Beckhoff Usermode 1.27.1 | Eight LD rungs; 9 scenarios / 54 checks on each engine; actual ADS/cargo traces; E-stop negative control; internal-simulation GIF; no hardware claim |
 | [CX7000 conveyor](examples/beckhoff/03-cx7000-conveyor/) | TwinCAT OS (ARMV7-M) | Offline compiler and saved LD verification, no CX7028 mapping |
+| [CX7028 digital conveyor](examples/beckhoff/04-cx7028-digital-conveyor/) | CX7000 ARMV7-M + CX7028-0000-0121 | Four digital slots, five inputs and three outputs checked after reopening |
 | [01 - Digital I/O](examples/beckhoff/01-digital-interlock/) | TwinCAT RT x64 | Start/stop, interlock and warning horn |
 | [02 - Digital I/O](examples/beckhoff/02-digital-start-stop/) | TwinCAT RT x64 | Start/stop and warning horn |
 | [07 - Traffic light](examples/beckhoff/07-traffic-light/) | TwinCAT RT x64; logical lamp signals | Four approaches and a pedestrian phase |
@@ -233,6 +238,8 @@ The original recordings below are continuous runs: the agent's MCP calls appear 
 ### Mitsubishi GX Works2 1.580 (FX3U)
 
 The agent imports 5 rungs and 11 device comments into MAIN, and Check Program reports "No error found".
+
+The [three FX3U teaching examples](examples/mitsubishi/) are separate from this demo. They include the English editor exports, saved-project MCP readbacks and GX Simulator2 observations for interlock, timed start/stop and pedestrian traffic control.
 
 ![GX Works2 demo](docs/demo/demo-gxworks2.gif)
 
@@ -353,15 +360,15 @@ Downloading to a physical Omron PLC is a separate opt-in Windows tool, [`tools/o
 
 ## Per-backend notes
 
-- **GX Works2.** Native compile and live ST/FBD sessions still require 1.635.0.1. On 1.580, only Ladder CSV import and export are enabled. Save the project in GX Works2 yourself, because the tool won't save an unnamed project. The 1.580 support lives in the fork; upstream focuses on editing `.gxw` files directly ([Arienax/gxworks-agent#11](https://github.com/Arienax/gxworks-agent/pull/11)).
+- **GX Works2.** The native compiler adapter and live ST/FBD sessions require 1.635.0.1. With the [1.580 fork](https://github.com/Wayan123/gxworks-agent), build and save unnamed Ladder projects in the editor. On English 1.580E the session snapshot parser rejected the CSV header. Use `mitsubishi_inspect_gxw_project` on the saved file and [verify MAIN and the comments](examples/mitsubishi/). Successful CSV import alone is not sufficient.
 - **TIA Portal.** Add your Windows user to the `Siemens TIA Openness` group yourself and sign in again before the first start. Otherwise the server tries to do it through UAC and exits if that fails. TIA Portal asks for Openness access on every connect unless you choose "Yes to all".
 - **CX-Programmer.** The backend edits one project file, set by `--project`. Close that project before MCP writes; reopen the saved result rather than overwriting it from a stale editor. The upstream backend began with CP1E. The [extended probes](examples/omron/cpu-probes/extended/) require documented local CPU/EM-bank/multiword corrections, not bundled without a redistribution license. Their native acceptance is not full CPU instruction coverage or a CS-series claim.
-- **Sysmac Studio.** Started by the backend with `-elevate`, which keeps Sysmac in the normal user session so UI Automation works (a plain launch restarts itself as Administrator, and then nothing can automate it). It writes into the open project, or creates an NX1P2 project if none is open. Read-back parses Sysmac's stored ladder listing, observed on 1.47. Map I/O to variables yourself. About 1 minute per write.
+- **Sysmac Studio.** Start with Sysmac closed. The first `sysmac_write_program` opens a new non-elevated editor and creates a project. Keep the same MCP session for subsequent writes, `sysmac_build` and `sysmac_read_program`. Use a unique `project_name` or omit it for an automatic name. Replacing an existing POU requires `overwrite: true` and a new backup, except for the blank Program0 in a fresh project. The writer refuses changes that would reorder other programs. Leave the desktop idle during automation. The editor stays open for review. Map I/O separately.
 - **CODESYS.** Runs CODESYS headless with your installed profile (`--profile`, default `CODESYS V3.5 SP21`); no window appears. Creates a new `.project` per write (an existing file is replaced only with `overwrite=true`, keeping a `.bak`). Variables are named IEC variables, optionally with `%IX`/`%QX` addresses. About 30 s per write. CODESYS 3.5 SP22+ also offers an official, licensed MCP Server add-on; this backend does not need it.
-- **Machine Expert - Basic.** Replaces all rungs of the first POU of a `.smbp`. Only the TM221M16R template is bundled; for another M221 save an empty project from the tool and pass its path. `compile` takes about 1 minute (2.5 minutes with `to_ladder`).
-- **WPLSoft.** Replaces the whole program of a `.dvp` and adds device comments; rung (segment) comments are not written yet. Only the DVP-SS2 template is bundled. Menus are clicked by position inside WPLSoft's own window, so another version or UI language may need adjustment.
+- **Machine Expert - Basic.** Replaces all rungs of the first POU in a `.smbp`. Choose `TM221M16R` (default, 8 inputs/8 outputs) or `TM221C24R` (14/10); for other M221 models supply an empty project saved by the editor. Use `schneider_instructions` for `%MW` operations, comparisons and counters. Validate against the project path: both templates allocate `%MW0`–`%MW1999`. `to_ladder` saves the conversion. Pass `rungs` to check saved IL, LD expressions and counter presets separately from the displayed IL.
+- **WPLSoft.** Use English 2.52 at 100% or 125% scaling. `delta_write_ladder` verifies the saved model, IL, requested device comments and segment placement before replacing the destination. A populated project requires `overwrite: true`: it is rebuilt from its model template, not merged. A unique `.bak` preserves the previous file. Use printable ASCII comments up to 60 characters. `MUL` and `DIV` reserve two successive registers. A register divisor requires an explicit series `NE`, `GT` or `LT` comparison with `K0`; a parallel branch is not a guard.
 - **Outseal Studio.** `outseal_write_project` writes the file without the GUI; `outseal_compile` opens it in Outseal Studio and clicks Test. Addresses are checked against the board's I/O count. The backend never uploads to a board.
-- **Haiwell Happy.** There is no ladder import, so `haiwell_write_ladder` types into the editor. Don't use the keyboard or mouse while it runs (about 2 minutes for 7 rungs); it stops if another window takes focus. It replaces the first program block and keeps a `.bak` copy. Supported: NO/NC contacts, parallel branches (first leg one contact, no nesting), one output per rung: OUT, SET, RST, TON (1 s base), CTU. Only the AT16S0T/P template is bundled; for other CPUs create the project in Haiwell Happy and pass its path.
+- **Haiwell Happy.** [Block import](backends/haiwell) (`method: "hwb"`) creates a new AT16S0T/P `.gpc` inside `--workspace`. It supports two branch levels and TON bases of 10 ms, 100 ms and 1 s. Happy reopens the project, exports the saved block and IL, and compiles before the file is published. The default keyboard method requires an existing project copy, `overwrite: true` and a free `.bak` path. Close Happy first and leave the mouse and keyboard idle for either method.
 
 Backends that drive a desktop program run one call at a time. Don't run two GUI backends at once on the same desktop.
 

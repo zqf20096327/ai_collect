@@ -31,7 +31,9 @@ out of it.
   disk until a vacuum. Deleting a vault note does not remove it from Hermes's own session database, so
   `session_search` can still find it (see [privacy note](#privacy-note)).
 - **On a public benchmark the result holds.** On LongMemEval-S (all 500 questions, Haiku reader) the vault approach
-  scored 79.0%, Hermes's `session_search` 78.2%, ripgrep 73.2% and agentsview 71.2%.
+  scored 79.0%, Hermes's `session_search` 78.2%, ripgrep 73.2% and agentsview 71.2%. A paid hosted memory API
+  did beat it there: Wontopos WOS Tablet 2 scored 91.0% with the same reader and judge, against the vault's 78.0% in
+  the same run, on vendor-provided credit ([8d](report/ROUND8D.md)).
 
 One user, one month of real agent work. Each report lists its caveats.
 
@@ -155,6 +157,14 @@ did not test.
   73.0 at 33k. Round 7 decisions: 93.8 native and 87.5 at 33k, tying the vault (89.6 and 83.3). Deleting a note file
   left each fact in a day index line that recall still returned; removing those lines cleaned recall, but the text
   stays in ReMe's session and agent logs. 7,964 Haiku calls ($12.12 API-equivalent).
+- **Round 8d** ([report/ROUND8D.md](report/ROUND8D.md)) runs Wontopos WOS, a paid hosted memory API, on all 500
+  LongMemEval-S questions with round 6's Haiku reader and judge. The run was paid with vendor-provided credit (a
+  $300 grant plus a $100 top-up); we paid nothing, and only public LongMemEval-S text was sent. Tablet 2 with
+  `verify: 3` scored 91.0% (without `expand: true`, so not the vendor's full published setting; corrected
+  2026-12-13), against the same-run vault's 78.0% (paired +13.0, CI
+  +9.2 to +16.8). Search and recall at defaults scored 86.2% and 82.8%. The gain is in multi-session (+29.3) and
+  temporal (+18.0) questions. The vendor's 95.7% used Claude Opus 5 as the reader and gpt-4o as the judge. WOS never
+  saw the 42-question corpus, so it is not in the table above. All 500 stores were deleted after scoring.
 - **Round 9** ([report/ROUND9.md](report/ROUND9.md)) tests two memory pairs, each a profile that is always present
   plus exact lookups: the live Honcho + vault setup, and Brutha v1.0.3's default Character loaded by its `primer`
   tool, with playbooks on demand, plus `memory_search`. Neither pair beat the vault alone (round 6: 63.6 and 60.0
@@ -162,6 +172,14 @@ did not test.
   questions, Brutha's Character alone (36.7) beat Honcho's injected profile alone (13.3), but the search halves
   answered most of them anyway. At the live config, Honcho's peer card is cut before it reaches the model. Character,
   playbooks and primer all worked in Brutha's free mode.
+- **Round 10** ([report/ROUND10.md](report/ROUND10.md)) lays a derived current-value table over the unchanged notes
+  and BM25 on LongMemEval-S knowledge-update questions. Control scored 92.8%. A narrow backfill had no effect (-2.6,
+  CI -6.4 to +0.5), a simulated decision-time write hurt (-10.8) by crowding gold sessions out of the budget, and even
+  a gold-built table gained only +1.8 (not significant).
+- **Round 10b** ([report/ROUND10B.md](report/ROUND10B.md)) adds round 10's missed arm E: a keyword classifier routes
+  current-state questions to the latest note per topic and leaves history questions on the control's retrieval, with
+  0 LLM calls. It labelled only 15 of 78 knowledge-update questions as current-state and changed 6 contexts: no
+  effect (-0.8, CI -2.1 to 0.0; guard unchanged).
 - **Long-term shadow test** ([report/long-term-shadow/](report/long-term-shadow/)) has been running since
   2026-12-08. Five systems ingest each night's real sessions and are asked frozen weekly questions at 0, 1, 4
   and 12 weeks. It publishes numbers only, and one week of 10 questions swings about ±25 points, so read the trend.
@@ -220,7 +238,7 @@ Anthropic-compatible endpoint on 127.0.0.1 ([`bakeoff/sdk_proxy.py`](bakeoff/sdk
 | Path | What it is |
 |---|---|
 | [`REPORT.md`](REPORT.md) | Results, method, caveats and tradeoffs: plain files vs Obsidian, vault vs Honcho vs hybrid, summaries vs full sessions |
-| [`report/`](report/) | Scrubbed questions and gold answers; every grade per system per question ID; [round 2](report/ROUND2.md), [round 3](report/ROUND3.md), [round 4](report/ROUND4.md), [round 5](report/ROUND5.md), [round 5b](report/ROUND5B.md), [round 6](report/ROUND6.md), [round 6b](report/ROUND6B.md), [round 6c](report/ROUND6C.md), [round 6d](report/ROUND6D.md), [round 7](report/ROUND7.md), [round 8](report/ROUND8.md), [round 8b](report/ROUND8B.md), [round 8c](report/ROUND8C.md) and [round 9](report/ROUND9.md) write-ups, grades and scorecards; [`long-term-shadow/`](report/long-term-shadow/) weekly numbers |
+| [`report/`](report/) | Scrubbed questions and gold answers; every grade per system per question ID; [round 2](report/ROUND2.md), [round 3](report/ROUND3.md), [round 4](report/ROUND4.md), [round 5](report/ROUND5.md), [round 5b](report/ROUND5B.md), [round 6](report/ROUND6.md), [round 6b](report/ROUND6B.md), [round 6c](report/ROUND6C.md), [round 6d](report/ROUND6D.md), [round 7](report/ROUND7.md), [round 8](report/ROUND8.md), [round 8b](report/ROUND8B.md), [round 8c](report/ROUND8C.md), [round 8d](report/ROUND8D.md), [round 9](report/ROUND9.md), [round 10](report/ROUND10.md) and [round 10b](report/ROUND10B.md) write-ups, grades and scorecards; [`long-term-shadow/`](report/long-term-shadow/) weekly numbers |
 | `__init__.py`, `plugin.yaml`, [`vault_memory/`](vault_memory/), [`skills/`](skills/) | The **vault-memory** Hermes plugin |
 | [`templates/cron/`](templates/cron/) | Optional nightly digest and morning brief prompts |
 | [`bakeoff/`](bakeoff/) | The harness, to rerun the bake-off on your own history (with an offline sample mode) |

@@ -7,44 +7,55 @@
   <img src="packages/tokens/src/brand/comfyshop-wordmark.svg" alt="ComfyShop 字标" width="192" />
 </p>
 
-**面向团队的开源、自托管 ComfyUI 工作台。**
+**把 ComfyUI 工作流变成能直接使用的创作表单。** 在本机选素材、改参数、看成品。和团队一起创作时，可以在自己的服务器上共享工作流、项目与 TV 分镜，保留每次执行的输入和输出。
 
-一个人调好 ComfyUI 工作流，同事在浏览器里选素材、填参数，用团队自己的工作机生成。每次执行都保留工作流版本、实际参数和原始成品，方便改参重做、选片和打包交付。平台和数据由团队自行部署。
-
-[看真实演示](https://comfyshop-org.github.io/ComfyShop/#zh) · [跑出第一张图](#docker-快速启动) · [用同一份商品图工作流试用](examples/product-background/README.md#简体中文)
-
-[![批量生成商品图并选择交付成品](docs/showcase/product-background.jpg)](https://comfyshop-org.github.io/ComfyShop/#zh)
+[第一次使用](docs/quickstart.md) · [安装包与版本](https://github.com/ComfyShop-ORG/ComfyShop/releases) · [Docker 部署](#docker-快速启动) · [一分钟演示](docs/showcase/start.mp4) · [参与贡献](CONTRIBUTING.md) · [反馈问题](https://github.com/ComfyShop-ORG/ComfyShop/issues/new/choose)
 
 [![GitHub Actions CI](https://github.com/ComfyShop-ORG/ComfyShop/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ComfyShop-ORG/ComfyShop/actions/workflows/ci.yml) · [MIT 许可证](LICENSE)
 
-## 团队如何使用
+![个人版精选案例](docs/showcase/cases.jpg)
+
+## 从这里开始
+
+| 使用场景         | 第一步                                                                                                                                                      | 运行条件                           |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| 本机已有 ComfyUI | [个人客户端](apps/desktop/README.md) 自动连接本机，默认检测 `8188` 和 `8000`                                                                                | Apple 芯片 Mac 或 Windows x64      |
+| 想先看看效果     | [四段演示和字幕](docs/showcase.md) · [样例与工作流](apps/desktop/starters/SOURCES.md)                                                                       | 浏览样片无需 GPU                   |
+| 需要多人协作     | [Docker 快速启动](#docker-快速启动) · [团队部署](docs/docker-team-setup.md)                                                                                 | 自托管 Web 服务和可访问的工作机    |
+| 准备接入工具     | [ComfyUI 工作机](integrations/comfyui/README.md) · [RunningHub](integrations/runninghub-worker/README.md) · [Skill](integrations/skills/comfyshop/SKILL.md) | 按接入方式配置账号、权限与执行环境 |
+
+个人版第一次打开有两条示例。进入「工作流 → 精选案例 → 静物换景」，点「导入个人空间」。从项目里打开「商品换底色」，选蓝色水瓶试跑。也可以从账号菜单切换到只读的 Demo 团队，先看素材、结果和 TV 画布。
+
+**七组案例，十二条工作流。** 七条改编自 ComfyUI 官方模板，五条由项目编写。九条无需额外模型，另外三条在详情里写明模型要求。案例含真实输出、输入与参数。详情见[筛选与复现方法](docs/curation.md)。客户端不会代装 ComfyUI 或下载模型。
+
+界面支持简体中文、台湾繁体中文、英文、日文和韩文。精选案例提供简体中文和英文，作者内容保留原文。
+
+## 从工作流到成品
 
 1. **让流程可以复用。** 在 ComfyUI 调好节点并导出 API JSON。在 ComfyShop 导入后，作者可以整理表单字段、提示和默认值。工作流版本完成一次真实执行后即可发布，新草稿可以继续调试。
-2. **用同一套参数批量生成。** 在项目里选择资产库中的素材，或导入带逐行参数的 CSV。团队工作机执行任务，同事在项目里看进度。任务、素材和成品归团队空间，并记录实际提交人。
-3. **改一行并交付选中的结果。** 从批次里打开一行的参数，修改后重新提交。新旧成品都保留。选中要交付的原件并下载 ZIP，清单记录每件成品对应的批次行、工作流版本和文件路径。
+2. **从网页提交生成。** 选择工作流，填写提示词、参考素材和其他参数。ComfyUI 工作流使用自己的在线工作机，RunningHub 工作流使用自己在相应站点的连接，官方模型由平台分配工作机。提交后可以跟踪排队和执行进度。
+3. **追溯每一次执行。** 一次提交可以执行多次。每次执行都保留工作流版本、实际参数和原始输出，包含种子的流程会保留实际使用的种子。在「我的 → 结果」里，即使同一批次后续失败，也能查看先前成功的结果，并从历史执行载入参数重跑。
+4. **按需共享作品。** 从一次成功执行中选择成品和封面。网页默认选中「公开完整输入（含素材）」，访客可查看参数并下载列出的参考文件。选择「公开参数」或「仅公开成品」可让参考文件保持私有。
 
-应用支持简体中文、繁体中文、英文、日文和韩文。个人和团队还可使用 [RunningHub 连接](integrations/runninghub-worker/README.md)。[功能与使用](docs/requirements.md) · [参与试用](https://github.com/ComfyShop-ORG/ComfyShop/issues/new?template=pilot.yml)
+作者可按 [工作流导入与验收指南](docs/workflow-import-guide.md) 准备源图、配置表单和样例，并验证新版本。工作流、任务和成品的详细规则见 [功能与使用](docs/requirements.md)。
 
 ## 运行
 
 ### Docker 快速启动
 
-在装有 Docker 和 Docker Compose 的机器上启动平台。从 [v0.1.1 Release](https://github.com/ComfyShop-ORG/ComfyShop/releases/tag/v0.1.1) 下载适合 Docker 主机的镜像文件。x86-64 选 `linux-amd64.tar.gz`，ARM64（包括 Apple Silicon 的 Docker Desktop）选 `linux-arm64.tar.gz`。
+在安装了 Docker 和 Docker Compose 的机器上启动平台。下面的命令仅供同机试用。让其他设备接入前，先按[部署指南](docs/deployment.md)配置网络、允许的来源和公开地址，再修改监听地址。
 
 ```sh
-docker load -i comfyshop-v0.1.1-linux-amd64.tar.gz
-git clone --branch v0.1.1 --depth 1 https://github.com/ComfyShop-ORG/ComfyShop.git
+git clone https://github.com/ComfyShop-ORG/ComfyShop.git
 cd ComfyShop
-COMFYSHOP_IMAGE=comfyshop:v0.1.1 docker compose up -d --no-build --pull never --wait
+COMFYSHOP_BIND=127.0.0.1 docker compose up -d --build --wait
 ```
 
-1. 打开平台地址，在登录弹框创建账号。平台和工作机同机运行时，可在该机器上打开 `http://localhost:8688`。工作机在另一台机器上时，使用工作机能访问的服务器 IP 或域名打开网页。
+1. 打开平台地址，在登录弹框创建账号。平台和工作机同机运行时，可在该机器上打开 `http://127.0.0.1:8688`。工作机在另一台机器上时，使用工作机能访问的服务器 IP 或域名打开网页。
 2. 在「工作机」页下载启动包。包内 `worker.json` 默认记录下载时访问的平台地址，也可用 `COMFYSHOP_PUBLIC_URL` 指定对外地址。在已运行 ComfyUI 的 GPU 机器上解压并启动，再到网页确认接入。
-3. 在「我的 → 工作流」导入一份 **ComfyUI API JSON**，选择工作机并提交生成。可以用演示里的 [免模型工作流和样例素材](examples/product-background/README.md#简体中文) 先跑一次。完成后可在「我的 → 结果」查看和下载原文件。
+3. 在「我的 → 工作流」导入 **ComfyUI API JSON**。从图片输入、结果、资产库或 TV 打开「图片编辑」。裁剪、调色、标注和多图层合成可直接在浏览器完成。局部重绘和智能扩图使用当前空间的工作机，需先安装 [Qwen 节点与模型](docs/deployment.md#图片编辑)。生成后可继续编辑或撤销，点击「应用到输入」只替换选中的图片。
 
-`docker load` 读取实际下载的文件路径。使用 PowerShell 时，在执行 `docker compose` 前通过 `$env:COMFYSHOP_IMAGE = 'comfyshop:v0.1.1'` 设置镜像。
-
-全新部署从空库开始。基础版默认将 SQLite 和媒体保存在挂载到 `/data` 的数据卷中，也可使用外部 S3 兼容存储。团队版使用 PostgreSQL，可选本地文件、本地 RustFS 或外部 S3。公开工作流和作品可由任何能访问该实例的访客浏览。用于团队内部时，将实例放在团队可访问的网络或访问控制之后。[发布版本](https://github.com/ComfyShop-ORG/ComfyShop/releases) · [从源码构建、HTTPS 和备份](docs/deployment.md)
+基础版默认将 SQLite 和媒体保存在挂载到 `/data` 的数据卷中，也可使用外部 S3 兼容存储。团队版使用 PostgreSQL，可选本地文件、本地 RustFS 或外部 S3，拥有独立的配置示例。公开工作流和作品可由任何能访问该实例的访客浏览。用于团队内部时，将实例放在团队可访问的网络或访问控制之后。端口、HTTPS 和备份见 [Docker 部署](docs/deployment.md)。
 
 ### 本地开发
 
@@ -58,19 +69,15 @@ pnpm dev
 
 默认开发网页为 `http://127.0.0.1:5173`，API 文档为 `http://127.0.0.1:8688/docs`。使用 `pnpm build` 和 `pnpm start` 可在本机启动同源的生产构建。
 
-## 界面截图
+## 界面与演示
 
-![ComfyShop 桌面端公开工作流库](docs/screenshots/desktop-catalog.jpg)
+| [整理素材与项目](docs/showcase/start.mp4) | [编辑图片](docs/showcase/edit.mp4)         |
+| ----------------------------------------- | ------------------------------------------ |
+| ![项目素材](docs/showcase/project.jpg)    | ![调色与另存](docs/showcase/editor.jpg)    |
+| [TV 三镜头预演](docs/showcase/tv.mp4)     | [浏览 Demo 团队](docs/showcase/spaces.mp4) |
+| ![TV 画布](docs/showcase/storyboard.jpg)  | ![Demo 团队](docs/showcase/demo.jpg)       |
 
-### 桌面端工作流与公开作品
-
-![桌面端工作流详情与公开作品](docs/screenshots/desktop-workflow.jpg)
-
-### 手机端
-
-|                                      公开工作流库                                      |                                       登录                                       |
-| :------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------: |
-| <img src="docs/screenshots/mobile-catalog.jpg" alt="手机端公开工作流库" width="280" /> | <img src="docs/screenshots/mobile-login.jpg" alt="手机端登录弹框" width="280" /> |
+[手机宽度下的案例页](docs/showcase/mobile.jpg) · [团队公开目录](docs/screenshots/desktop-catalog.jpg) · [演示字幕与离线站点](docs/showcase.md)
 
 ## 连接工作机
 
@@ -78,7 +85,7 @@ pnpm dev
 
 ## 安装并使用 Skill
 
-在部署实例打开「账户 → 安装 Skill」或访问安装页 `/skill`，配置 Codex 或 Claude Code。Skill 使用自己的登录会话，沿用对应账号权限，可以查询工作流、准备多组参数、提交生成任务及取回成品。每组不同输入会作为独立任务入队。 [Skill 用法](integrations/skills/comfyshop/SKILL.md) · [平台操作](integrations/skills/comfyshop/references/operations.md)
+在部署实例打开「账户 → 安装 Skill」或访问安装页 `/skill`，配置 Codex 或 Claude Code。Skill 使用自己的登录会话，沿用对应账号权限，可以查询工作流、准备多组参数、提交生成任务及取回成品。每组不同输入会作为独立任务入队。 [Skill 用法](integrations/skills/comfyshop/SKILL.md) · [平台操作](integrations/skills/comfyshop/SKILL.md#命令行子技能)
 
 ## 数据与迁移
 
@@ -88,6 +95,7 @@ pnpm dev
 
 | 目录           | 内容                                               |
 | -------------- | -------------------------------------------------- |
+| `apps/desktop` | 个人客户端与精选案例                               |
 | `apps/web`     | React 界面                                         |
 | `apps/api`     | FastAPI、任务与权限规则、Alembic 迁移              |
 | `packages`     | 类型化 API 客户端、组件和设计 tokens               |
@@ -100,10 +108,16 @@ pnpm check
 pnpm format:check
 pnpm test
 pnpm build
+pnpm site:build
+pnpm site:test
 ```
 
 GitHub Actions 还会核对 OpenAPI 生成结果和数据库模型是否与迁移一致。 [架构](docs/architecture.md) · [设计规则](docs/design-system.md) · [验证说明](docs/verification.md) · [CI 工作流](https://github.com/ComfyShop-ORG/ComfyShop/actions/workflows/ci.yml)
 
+## 社区
+
+[贡献指南](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md) · [安全报告](SECURITY.md) · [路线图](ROADMAP.md) · [更新记录](CHANGELOG.md) · [开发与扩展](docs/extensions.md) · [构建与发布](docs/release.md) · [开源成熟度审计](docs/open-source-audit.md)
+
 ## 许可证
 
-ComfyShop 使用 MIT 许可证。 [LICENSE](LICENSE)
+ComfyShop 源码采用 [MIT 许可证](LICENSE)。案例素材与上游模板的来源和许可见[素材清单](apps/desktop/starters/SOURCES.md)。模型与第三方组件按各自的许可使用。

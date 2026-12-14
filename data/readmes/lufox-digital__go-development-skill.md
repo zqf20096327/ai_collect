@@ -126,7 +126,6 @@ go-development-skill/
 │       ├── reusable-workflows.md             # Reusable GitHub workflows for Go repos
 │       ├── single-build-release.md           # Single-build release pipeline
 │       └── testing.md                        # Build tags, race and Fiber v2 gotchas
-├── Build/                                    # Plugin version check and pre-push hook
 ├── scripts/verify-harness.sh                 # Agent harness consistency checker
 ├── tests/                                    # Behavioural tests for the scripts
 └── docs/ARCHITECTURE.md                      # Architecture of this repository
@@ -227,15 +226,13 @@ This skill focuses on Go code patterns and quality. For complete project setup:
 
 ## Tests
 
-This section is about the tests of this repository; the Go test commands above are what the skill recommends for Go projects. The behavioural tests live in `tests/` and run offline; they need bash, git, python3 and the usual coreutils, find, grep, sed and awk. No Go toolchain is needed:
+This section is about the tests of this repository; the Go test commands above are what the skill recommends for Go projects. The behavioural tests live in `tests/` and run offline; they need bash and the usual coreutils, find, grep, sed and awk. No Go toolchain is needed:
 
 ```bash
-bash tests/verify-go-project.sh    # skills/go-development/scripts/verify-go-project.sh
-bash tests/check-plugin-version.sh # Build/Scripts/check-plugin-version.sh and Build/hooks/pre-push
+bash tests/verify-go-project.sh  # skills/go-development/scripts/verify-go-project.sh
 ```
 
 - `tests/verify-go-project.sh` runs the verifier against fixture projects with a stub `go` on `PATH` that records where `go vet` ran and exits with a chosen status, or with no `go` on `PATH` at all. It checks the exit codes, that every section runs after a failed item, the error and warning counts, and that a relative project path is resolved correctly.
-- `tests/check-plugin-version.sh` builds throwaway git repositories and checks that a semver tag at `HEAD` must match the version in `.claude-plugin/plugin.json`, and that the pre-push hook passes the result on.
 
 Each check prints `ok` or `FAIL`; a `FAIL` line names the expectation that was not met and is followed by the script's output. A test file exits 1 when any check failed. In CI, the Skill Tests workflow (`.github/workflows/tests.yml`) runs every `tests/**/*.sh` on each pull request and on pushes to `main`, and fails when the repository ships scripts under `skills/*/scripts/` but no test ran.
 

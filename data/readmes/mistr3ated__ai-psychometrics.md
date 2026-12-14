@@ -24,10 +24,9 @@ The folders follow the six parts of the book. Each one links to the chapter it b
 | [`optimization`](part2-how-llms-learn/optimization) | Weight updates with plain SGD, and the loss over 100 steps | [Optimization](https://psychometrics.ai/optimization) |
 | [`seedling`](part2-how-llms-learn/seedling) | Seedling, an LLM written from the ground up (see below) | [Seedling](https://psychometrics.ai/llm-training) |
 
-**Seedling** is a GPT-style language model written from scratch in PyTorch to show that psychologists can build and study their own LLMs.
+**Seedling** is a suite of language models written from scratch in PyTorch to show that psychologists can build and study their own LLMs. Every model has about 124 million parameters and is trained identically, on the same data in the same order with the same seed and tokenizer, so only the architecture differs. The suite includes `seedling-124m-gpt2` (released), with `seedling-124m-llama`, `seedling-124m-llama-deep`, `seedling-124m-moe` and `seedling-124m-mamba` to follow.
 
-- [**v1**](part2-how-llms-learn/seedling/v1) (released 7 July 2025): about 50 million parameters in a single script, validation loss 4.64. Kept exactly as first published; see also the `seedling-v1` release.
-- [**v2**](part2-how-llms-learn/seedling/v2) (December 2026): about 124 million parameters, modular code with one file per chapter of the book, trained on 20 billion tokens of FineWeb and FineWeb-Edu on a rented A100 for US$65.74: validation loss 3.15 (perplexity 23), WikiText-2 .956 bits per byte. Tested against six open models of 124M–410M parameters in [`seedling/eval`](part2-how-llms-learn/seedling/eval).
+[**seedling-124m-gpt2**](part2-how-llms-learn/seedling/gpt2) (December 2026) has about 124 million parameters, in modular code with one file per chapter of the book. It was trained on 20 billion tokens of FineWeb and FineWeb-Edu on a rented A100 for US$65.74, reaching a validation loss of 3.150 (perplexity 23) and .956 bits per byte on WikiText-2. It was tested against six open models of 124M–410M parameters in [`seedling/eval`](part2-how-llms-learn/seedling/eval); see the `seedling-124m-gpt2` release. It follows Seedling v1 (released 7 July 2025), a single script with about 50 million parameters that reached a validation loss of 4.639.
 
 ## Part 3: Psychometric AI methods & tools
 
@@ -67,7 +66,7 @@ The folders follow the six parts of the book. Each one links to the chapter it b
 
 ## Papers
 
-Preprints and conference material referred to in the book are in [`papers`](papers): convex hulls for Likert scoring, free text factor analysis, pseudo intercepts, vision transformers for matrix reasoning item parameters, and the July 2026 European Conference on Personality presentation.
+Preprints and conference material referred to in the book are in [`papers`](papers): pseudo factor analysis from the Psychometric Society conference and EPM journal, convex hulls for Likert scoring, free text factor analysis, pseudo intercepts, vision transformers for matrix reasoning item parameters, and the July 2026 European Conference on Personality presentation.
 
 ## Licensing
 

@@ -7,7 +7,7 @@
 
 # dsh-session-sync
 
-当前版本 `0.3.13`。
+当前版本 `0.3.17`。
 
 **把会话存储镜像成你自己控制的 git 仓库——跨设备同步，冲突两边都留，绝不丢一轮。**
 
@@ -40,9 +40,15 @@ dsh plugin --profile <name> add dsh-session-sync
 
 ## 它是什么
 
-![dsh-session-sync 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-session-sync/main/docs/assets/dsh-session-sync-demo.gif)
+![dsh-session-sync 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-session-sync/main/docs/assets/dsh-session-sync-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
+
+**真实 DSH Web UI 截图**（2026-12-13 在隔离的 `DSH_HOME` 中用 `dsh plugin --profile web add` 安装本包后由 `dsh web` 捕获：Plugins → Installed 插件详情页，显示名称、版本与组件状态 `1 total · 1 running`）：
+
+![dsh-session-sync 的真实 DSH Web UI 截图：Plugins → Installed 插件详情页，显示名称 Session Sync、版本 v0.3.17 与组件状态 1 total · 1 running](https://raw.githubusercontent.com/PerryLink/dsh-session-sync/main/docs/assets/dsh-session-sync-plugins-card-2026-12-13.png)
+
+*本图是真实 DSH Web UI 截图，不是渲染图；上方旧图仍标注为 Illustrative mockup 示意渲染。*
 
 `dsh-session-sync` 把 DSH 会话存储（`$DSH_HOME/sessions`）镜像到一个专用 git 工作树，再同步到**你自己**控制的远端：没有云服务，没有第三方存储。会话文件按不透明字节复制，插件从不解析 JSONL/zstd——物理编码属于 harness，插件的职责只是搬运字节、合并 append-only 历史并报告状态。发生分歧时走 append-only 三方合并：**两边都保留**，远端版本留存为 fork 文件，绝不静默覆盖。默认 `backend: git` 是明文镜像；`backend: encrypted` 在镜像之上加一层 age 加密；自动模式全部可配置、可逆。
 
@@ -116,9 +122,11 @@ $DSH_HOME/sessions ──镜像──▶ 提交 ──推送──▶ [sessions]
 | `/sync log` | ✅ | — | 同步仓库最近提交 |
 | `/sync pull` | | ✅ | fetch + 合并（两边保留语义；本地保留、远端留存为 fork），并把镜像里本机缺失的会话补回（即使远端无新提交） |
 | `/sync push` | | ✅ | 镜像 + 提交 + 推送；绝不强推，被拒时拉取调和后重试一次 |
+| `/sync prune` | | ✅（`--apply` 时） | 列出或删除已提交的旧 fork：`--older-than <days> [--apply]`（默认预演；`--apply` 需确认，删除后提交，字节仍可从镜像历史恢复） |
 | `sync_status` | ✅ | — | 为模型提供 `/sync status` 同样的信息 |
 | `sync_pull` | | ✅ | 模型可调用的拉取 |
 | `sync_push` | | ✅ | 模型可调用的推送 |
+| `sync_prune` | | ✅（`--apply` 时） | 模型可调用的 fork 清理（默认预演） |
 
 ### 示例
 
@@ -127,11 +135,12 @@ $DSH_HOME/sessions ──镜像──▶ 提交 ──推送──▶ [sessions]
 **详细示例** —— 命令 `/sync help`：
 
 ```text
-sync: usage — /sync [status | pull | push | diff | log | help]
+sync: usage — /sync [status | pull | push | diff | prune | log | help]
   status  show mirror state (default): branch, remote, ahead/behind, dirty, forks
   pull    fetch + merge remote changes (keep-both; confirms first)
   push    mirror + commit + push local changes (confirms first)
   diff    uncommitted changes + HEAD..remote stat (read-only)
+  prune   list or delete fork files: --older-than <days> [--apply] (dry run without --apply)
   log     last commits in the sync repository
 ```
 
@@ -164,10 +173,12 @@ sync: cancelled: approval requires an open turn; /sync commands run between turn
 | `pullIntervalMinutes` | `0` | 每 N 分钟周期拉取（`0` = 关闭，最大 `10080`） |
 | `cwdMap` | `[]` | 恢复期 cwd 投影表 `[{from, to}]`（最长前缀优先；未命中的跨平台 cwd 归一到 `<sessionRoot>/--unmapped--`，只读） |
 | `followSessionSymlinks` | `false` | 是否跟随 realpath 仍在 `sessionRoot` 内的符号链接（Android/proot 诊断） |
+| `importMode` | `all` | 下行导入过滤：`all` 恢复镜像里全部会话；`non-archived` 跳过标记归档的会话（上行永远完整；取消后下一次拉取补全完整列表） |
+| `forkRetentionDays` | `0` | fork 保留窗口（天）：`0`（默认）保留全部 fork；`N` 表示每次推送前清理超过 `N` 天的已提交 fork（`30` 即按月策略）。未提交的 fork 永不触碰；删除的字节仍留在镜像历史里 |
 | `confirmVia` | `auto` | 确认通道：`auto`（优先 userQuestions，其次 approval）、`userQuestions`、`approval` |
 
 <details>
-<summary>完整配置表（24 个键）</summary>
+<summary>完整配置表（27 个键）</summary>
 
 | 键 | 默认值 | 含义 |
 |---|---|---|
@@ -187,6 +198,8 @@ sync: cancelled: approval requires an open turn; /sync commands run between turn
 | `pullIntervalMinutes` | `0` | 每 N 分钟周期拉取（`0` = 关闭，最大 `10080`） |
 | `cwdMap` | `[]` | 恢复期 cwd 投影表 `[{from, to}]`（最长前缀优先；未命中的跨平台 cwd 归一到 `<sessionRoot>/--unmapped--`，只读） |
 | `followSessionSymlinks` | `false` | 是否跟随 realpath 仍在 `sessionRoot` 内的符号链接（Android/proot 诊断） |
+| `importMode` | `all` | 下行导入过滤：`all` 恢复镜像里全部会话；`non-archived` 跳过标记归档的会话（上行永远完整；取消后下一次拉取补全完整列表） |
+| `forkRetentionDays` | `0` | fork 保留窗口（天）：`0`（默认）保留全部 fork；`N` 表示每次推送前清理超过 `N` 天的已提交 fork（`30` 即按月策略）。未提交的 fork 永不触碰；删除的字节仍留在镜像历史里 |
 | `confirmVia` | `auto` | 确认通道：`auto`（优先 userQuestions，其次 approval）、`userQuestions`、`approval` |
 | `graceMs` | `10000` | git 终止宽限（毫秒） |
 | `commandTimeoutMs` | `120000` | 单条命令超时（毫秒） |
@@ -195,6 +208,7 @@ sync: cancelled: approval requires an open turn; /sync commands run between turn
 | `commitEmail` | `dsh-session-sync@localhost` | 提交者邮箱 |
 | `registerCommand` | `true` | 注册 `/sync` 命令 |
 | `registerTools` | `true` | tools 服务存在时注册 `sync_*` 工具 |
+| `repairAfterPull` | `true` | pull 后补齐派生缓存（标题投影 + workspace 分组），避免新会话显示"未命名/未分组" |
 
 </details>
 
@@ -277,6 +291,7 @@ sync: cancelled: approval requires an open turn; /sync commands run between turn
 
 - **密钥与 age 身份由你管理。** 接收方/身份文件从不由插件随包分发、存储或轮换。密钥泄露会使它保护的镜像内容暴露。请使用无口令身份并把它放在仓库之外。
 - **远端实际仍是私有仓库。** git 元数据——提交信息、`.gitignore`、`encrypted/` 路径结构、分支名与推拉活动——对远端主机依然可见。加密隐藏的是*内容*，不是你在同步这个事实，也不是会话树的形态。
+- **增量清单会暴露内容哈希。** `encrypted/.enc-manifest.json` 随密文树提交，记录每个明文文件的相对路径与明文 SHA-256（用于跳过重加密）。它不含会话字节，路径本已由 `.age` 文件名暴露，但哈希可用于确认已知候选内容；请始终把远端当作私有仓库。
 - **明文仍存在于本地。** `<repoDir>/sessions/` 的镜像在磁盘上是明文；加密保护的是传输中/远端的那份，而非本地磁盘加密或正在使用的会话存储。
 - **优雅降级意味着明文。** 使用 `backend: encrypted` 时，若 `age` 缺失，或 `ageRecipient`/`ageIdentity` 为空，插件会回退到明文 git 路径**并在状态/日志中显式告警**——它绝不假装已经加密。在把远端当作已加密之前，先检查 `/sync status` 中的告警。
 
@@ -303,6 +318,10 @@ cwdMap:
 - `sync_status` 新增 `skippedSymlinks` / `skippedSymlinkPaths`（数量与路径样本）、`followedSymlinks`，push 结果也会带同类 warning；
 - `followSessionSymlinks: true`（默认 `false`）只跟随 `realpath` 仍落在 `sessionRoot` 内的链接，越界链接一律跳过并计数。
 
+### 归档状态与导入过滤
+
+上行（sync up）永远完整：归档与否，所有会话都镜像并推送；每台使用明文 git 后端的设备还会把自己的归档集合发布到 `status/<deviceId>.json`（按会话取 `at` 最新者；取消归档写一条墓碑）。下行可选：`importMode: non-archived` 时，拉取只导入未被标记归档的会话，其余留在镜像里、不会删除本地副本。导入步骤在每次拉取时都会执行（即使远端没有新提交），因此取消勾选后下一次拉取就会补全整个列表。归档状态读自宿主的 workspace 注册表（已打开的 `workspace` 存储领域，退回会话根目录旁的 `storages/workspace.json`）；本机注册表与远端清单都读不到时按旧行为全量导入，且仅在完全没有任何归档状态可用时于拉取结果中警告一次。归档状态发布与导入过滤仅适用于明文 git 后端；加密后端只合并镜像。
+
 ## 已知限制
 
 - **加密可选、age 为外部依赖。** `backend: encrypted` 增加一层 age 加密（见上文「加密与威胁模型」）；`age` 缺失或 `ageRecipient`/`ageIdentity` 为空时显式告警并降级明文，口令保护的 identity 不可用（解密会阻塞在 TTY 提示上，因此失败关闭）。`backend: git`（默认）下，会话字节以未加密形式存放在**你的** git 远端——请使用私有仓库。
@@ -317,7 +336,7 @@ cwdMap:
 
 | 项目 | 状态 |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.2.2-rc.4`（GitHub tag，2026-11-18 已核验：完整门控链，针对钉住的 `0.1.7-rc.2` peers）。npm 依赖线 `0.1.7-rc.2`，peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.2-0 <0.3.0`。（2026-11-18 已适配）：冲突 fork 通知携带插件自有的 producer-owned 消息 source kind——宿主已退役共享的 `plugin` kind，读回时一律拒收。 |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12 已核验）。`engines.dsh` = `>=0.2.0-0 <0.4.0-0 \|\| >=0.2.3-0 <0.3.0-0`；npm dev/test 钉号 `0.3.0-rc.1`，peer 范围见 `package.json`。冲突 fork 通知携带插件自有的 producer-owned 消息 source kind——宿主已退役共享的 `plugin` kind，读回时一律拒收。 |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | 平台 | 任何能运行 `git` 和 DSH 的环境（基于 git 镜像；无平台特定代码） |
 | 模型 | 纯文本模型即可完整支持；无需视觉或额外模型能力 |

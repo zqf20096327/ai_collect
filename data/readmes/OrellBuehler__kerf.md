@@ -15,7 +15,7 @@ frames it's editing. Nothing is re-encoded until you export.
 
 [![CI](https://github.com/OrellBuehler/kerf/actions/workflows/ci.yml/badge.svg)](https://github.com/OrellBuehler/kerf/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/OrellBuehler/kerf?color=e29d2e&label=release)](https://github.com/OrellBuehler/kerf/releases)
-[![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial-22b4c4.svg)](./LICENSE.md)
+[![License](https://img.shields.io/badge/license-MIT-22b4c4.svg)](./LICENSE.md)
 [![Rust](https://img.shields.io/badge/Rust-1.95+-dea584.svg?logo=rust&logoColor=white)](https://rustup.rs)
 [![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB.svg?logo=tauri&logoColor=white)](https://tauri.app)
 [![Stars](https://img.shields.io/github/stars/OrellBuehler/kerf?style=flat&color=e29d2e)](https://github.com/OrellBuehler/kerf/stargazers)
@@ -107,6 +107,25 @@ cargo run -p kerf-app            # launches the app (runs the frontend dev serve
 You need **Rust ≥ 1.95**, **Bun ≥ 1.2**, the platform WebView/GTK libraries for Tauri,
 and (for the default `ffmpeg` feature) the FFmpeg development libraries + `clang`. See
 [Building](#building) for per-platform setup and the no-FFmpeg path.
+
+---
+
+## The built-in assistant
+
+No agent to set up? Open the **Agent** panel, add your own Anthropic API key in Settings › Agent
+(or click *Add an API key* in the panel), and describe what you want in the chat. Kerf runs the
+model and the tool loop itself, with the same tools an external agent gets, and its edits stage
+into a proposal you review exactly like any agent's. The model is a setting (Sonnet 5.5 by default).
+
+- **Your key, your bill.** Requests go from the app straight to `api.anthropic.com` on your
+  account. The key lives in a file in Kerf's settings folder that only your user can read; it never
+  reaches the webview, `get_settings` or the logs.
+- **What leaves your computer.** To look at your footage the assistant sends frames and transcripts
+  of it to Anthropic. Nothing else is uploaded, and without a key nothing is sent.
+- **Stop** ends a run at any time; closing the app does too. A run is capped in requests and tool calls.
+- The conversation is kept in memory for the open project and is not saved with it.
+
+Prefer an agent you already use? It connects as below, and the panel's *External agent* half keeps its task queue.
 
 ---
 
@@ -240,7 +259,7 @@ Now ask the agent to work on the project you have open — _"skim the interview 
 the dead air, and drop in captions."_ It will claim a task, use the tools below, and hand
 back a reviewable result.
 
-### The tools (212)
+### The tools (216)
 
 <details>
 <summary><b>See / analyze</b></summary>
@@ -248,6 +267,7 @@ back a reviewable result.
 `get_editing_guide` (how the tools fit together) · `list_assets` (`fields: "compact"` for a big library, `imported_after` for what an import added, `tags` to filter by label) · `list_tags` (the labels in use) · `import_asset` · `get_asset_metadata` · `analyze_asset` · `get_transcript` (lines with
 their speakers; the timed words on request) · `get_cut_transcript` (what the cut says, in timeline time) · `speaker_ranges` · `find_filler_words` ·
 `search_transcripts` (where anything is said across the library, and whether the cut uses it) · `refine_transcript` ·
+`list_shots` · `set_shot_notes` · `clear_shot_notes` (what each shot of the footage shows, written down once by the agent that looked) · `search_footage` (find footage by what it shows, and whether the cut uses it) ·
 `get_analysis_detail` · `get_timeline_state` · `timeline_summary` · `get_editor_context` (what the user has
 selected and where the playhead is) · `get_scopes` (waveform / parade / vectorscope / histogram numbers of a
 frame) · `get_waveform` · `get_energy` ·
@@ -393,10 +413,10 @@ built `--enable-whisper`; a build from source falls back to that filter unless y
 
 ## Architecture
 
-Kerf is a Cargo workspace of **three Rust crates** plus a Tauri-embedded SvelteKit frontend.
+Kerf is a Cargo workspace of **four Rust crates** plus a Tauri-embedded SvelteKit frontend.
 `kerf-core` is the UI-agnostic engine, `kerf-gpu` an opt-in wgpu preview compositor, and `kerf-app` a thin adapter that exposes that one
 `Project` API **twice** — as Tauri commands to the webview and as MCP tools to a connected
-LLM — over one shared, locked project.
+LLM — over one shared, locked project. `kerf-evals` is a developer tool that scores an agent on fixed editing tasks (not shipped).
 
 ```
 kerf/
@@ -407,9 +427,11 @@ kerf/
 │   │   ├── analysis.rs       #   pluggable Transcriber / SceneDetector / SilenceDetector
 │   │   └── engine/           #   cli.rs (binaries, always on) + ffmpeg.rs (in-process libav)
 │   ├── kerf-gpu/             # wgpu compositor for the opt-in GPU preview
+│   ├── kerf-evals/           # agent evals: fixed tasks run against the headless MCP server, scored on the .kerf
 │   └── kerf-app/             # Tauri v2 shell
 │       ├── lib.rs            #   one Arc<Mutex<Project>> shared by both surfaces
-│       └── mcp.rs (+ mcp/)   #   embedded rmcp streamable-HTTP MCP server, auth, jobs
+│       ├── mcp.rs (+ mcp/)   #   embedded rmcp streamable-HTTP MCP server, auth, jobs
+│       └── agent/            #   the built-in assistant: Messages API loop, in-process tool calls
 ├── frontend/                 # SvelteKit 3 / Svelte 5 (runes) / Tailwind 4 / shadcn-svelte
 └── site/                     # Hugo landing site (deployed to GitHub Pages)
 ```
@@ -439,6 +461,6 @@ Contributions welcome — see [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 ## License
 
-[PolyForm Noncommercial License 1.0.0](./LICENSE.md) — free for noncommercial use.
+[MIT License](./LICENSE.md).
 </content>
 </invoke>

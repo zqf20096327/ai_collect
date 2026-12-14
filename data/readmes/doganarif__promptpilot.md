@@ -1,3 +1,5 @@
+![PromptPilot — Version and compare prompts](https://raw.githubusercontent.com/doganarif/promptpilot/main/.github/cover.png)
+
 # PromptPilot
 
 A fast, lightweight Python library and CLI tool for versioning, testing, and optimizing your AI prompts across multiple providers.

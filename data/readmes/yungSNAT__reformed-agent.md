@@ -9,7 +9,7 @@
 
 <div align="center">
 
-[![CI](https://github.com/yungSNAT/reformed-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yungSNAT/reformed-agent/actions/workflows/ci.yml?query=branch%3Amain) [![Codecov](https://codecov.io/gh/yungSNAT/reformed-agent/branch/main/graph/badge.svg)](https://app.codecov.io/gh/yungSNAT/reformed-agent/tree/main) [![Audit](https://github.com/yungSNAT/reformed-agent/actions/workflows/audit.yml/badge.svg?branch=main)](https://github.com/yungSNAT/reformed-agent/actions/workflows/audit.yml?query=branch%3Amain) [![SonarCloud](https://sonarcloud.io/api/project_badges/measure?project=yungSNAT_reformed-agent&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=yungSNAT_reformed-agent)<br> [![VirusTotal lookup](.github/assets/badges/virustotal.svg)](https://www.virustotal.com/gui/home/search)
+[![CI](https://github.com/yungSNAT/reformed-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yungSNAT/reformed-agent/actions/workflows/ci.yml?query=branch%3Amain) [![Codecov](https://codecov.io/gh/yungSNAT/reformed-agent/branch/main/graph/badge.svg)](https://app.codecov.io/gh/yungSNAT/reformed-agent/tree/main) [![Mutation score (cron notifications)](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FyungSNAT%2Freformed-agent%2Fmain%2F.github%2Fmutation-score%2Fbadge.json)](.github/mutation-score/report.md) [![Audit](https://github.com/yungSNAT/reformed-agent/actions/workflows/audit.yml/badge.svg?branch=main)](https://github.com/yungSNAT/reformed-agent/actions/workflows/audit.yml?query=branch%3Amain) [![SonarCloud](https://sonarcloud.io/api/project_badges/measure?project=yungSNAT_reformed-agent&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=yungSNAT_reformed-agent)<br> [![VirusTotal lookup](.github/assets/badges/virustotal.svg)](https://www.virustotal.com/gui/home/search)
 [![rust: 1.99.1](.github/assets/badges/rust.svg)](rust-toolchain.toml) [![licence: MIT](.github/assets/badges/licence.svg)](#licence)
 
 [![CodeQL](https://github.com/yungSNAT/reformed-agent/actions/workflows/github-code-scanning/codeql/badge.svg?branch=main)](https://github.com/yungSNAT/reformed-agent/actions/workflows/github-code-scanning/codeql) [![OpenSSF Scorecard](https://img.shields.io/ossf-scorecard/github.com/yungSNAT/reformed-agent?label=Scorecard&labelColor=000000&style=flat)](https://scorecard.dev/viewer/?uri=github.com/yungSNAT/reformed-agent)
@@ -103,12 +103,49 @@ release with the new names it is `reformed-agent-linux-x86_64.tar.gz`:
 gh attestation verify hermes-linux-x86_64.tar.gz --repo yungSNAT/reformed-agent
 ```
 
+### Container image
+
+Releases after v0.23.1 also publish a Linux image (`amd64`, `arm64`) holding the release's
+own binary on Debian 13 with `sh`, `bash` and `git` for the agent's terminal and git tools.
+`<version>` is the release without its `v`; `latest` names the highest stable release.
+The image runs as user 10000 and keeps its profile in `/data`; for a bind mount, add
+`--user "$(id -u):$(id -g)"`.
+
+```bash
+docker run --rm ghcr.io/yungsnat/reformed-agent:<version> --version
+```
+
+To confirm that this repository's release workflow built and signed an image, look up
+the digest its tag names and verify that digest with cosign 3.1.3 or later and the GitHub
+CLI: the signature, the build provenance and the SBOM. Then run the image by that digest.
+
+```bash
+image=ghcr.io/yungsnat/reformed-agent
+digest="$(docker buildx imagetools inspect "$image:<version>" --format '{{.Manifest.Digest}}')"
+cosign verify "$image@$digest" \
+  --certificate-identity https://github.com/yungSNAT/reformed-agent/.github/workflows/release.yml@refs/tags/v<version> \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+for type in https://slsa.dev/provenance/v1 https://cyclonedx.org/bom; do
+  gh attestation verify "oci://$image@$digest" --repo yungSNAT/reformed-agent \
+    --signer-workflow yungSNAT/reformed-agent/.github/workflows/release.yml \
+    --source-ref refs/tags/v<version> --predicate-type "$type"
+done
+docker run --rm "$image@$digest" --version
+```
+
+The release workflow signs the image index and each platform's image, so `cosign verify`
+also accepts the digest of the `amd64` or `arm64` image.
+
 ### Desktop app
 
 From v0.23.0, download the desktop installer for your platform from
 [Releases](https://github.com/yungSNAT/reformed-agent/releases) and check it
 against `SHA256SUMS`. Use the MSI on Windows x86_64, the DMG on Apple silicon
 or the AppImage on Linux x86_64.
+
+If the Windows installer finished but v0.23.0 did not open, install
+[v0.23.1](./docs/releases/v0.23.1.md) or later. The app and its bundled
+engine now start without a separate Visual C++ runtime.
 
 On Linux, the AppImage needs `libxkbcommon-x11` to open a window under X11.
 If it reports a missing `libxkbcommon-x11.so` on Debian or Ubuntu, run
@@ -119,6 +156,34 @@ directory.
 chmod +x reformed-desktop-linux-x86_64.AppImage
 ./reformed-desktop-linux-x86_64.AppImage
 ```
+
+#### Keep a turn running after closing the window
+
+The desktop normally starts a private engine.
+Closing the window stops that engine. When you reopen the same profile, the
+app warns you about an interrupted turn. Check whether any tools ran before
+choosing **Dismiss**. The app does not resend the prompt.
+
+On first use, open the desktop without `--attach-gateway`, then close it.
+The desktop creates its profile folder if it is missing.
+
+To let a turn continue, start a shared gateway for an existing profile and
+open the desktop with `--attach-gateway`. On Windows, use matching builds of
+both executables. The v0.23.0 and v0.23.1 installers predate Windows attachment.
+
+```powershell
+$install = Join-Path $env:ProgramFiles 'Reformed Agent Desktop'
+& "$install\reformed.exe" gateway ensure --json
+if ($LASTEXITCODE -eq 0) {
+    & "$install\reformed-desktop.exe" --attach-gateway
+}
+```
+
+Reopen with the same option and profile. The window can rejoin a running
+turn or show its completed reply. Keep the gateway running until the result
+appears. If the gateway restarts, the app may have to report an unknown
+outcome. Check the gateway with `reformed gateway status` and stop it with
+`reformed gateway stop` when finished.
 
 ### Upgrading an existing install
 
@@ -306,7 +371,20 @@ Gateway mode, in the foreground. Without chat platforms the gateway serves only 
 reformed gateway run
 ```
 
-On Linux and macOS, `gateway run` also serves [Hermes Desktop](https://github.com/NousResearch/hermes-agent/tree/v0.23.5/apps/desktop)'s local mode: the desktop starts and finds the local gateway, then chats over its session protocol (`hermes-gateway-v1`): new sessions, prompts with streamed replies and reopening a saved session. Turns run without tools, and a prompt sent whilst a turn runs is refused rather than queued. `gateway run` holds `gateway.lock` in the Hermes home, so a second `gateway run` for the same home exits at start-up. It listens on one 127.0.0.1 port, answers the desktop on `gateway.sock` (mode 0600) and writes `gateway_state.json`. SIGTERM stops it as Ctrl+C does. Upstream Hermes Desktop invokes `hermes gateway ensure --json`. To start the fork's gateway for its selected profile directly, run `reformed gateway ensure --json`. Local mode is off, with a warning, in a home too deep for a socket path or where `gateway.lock` cannot be locked safely (some network file systems). Creating, renaming and deleting profiles from the desktop is not served yet.
+On Windows, Linux and macOS, `reformed gateway run` also serves the local
+desktop over loopback. For an existing profile, run
+`reformed gateway ensure --json` to start the gateway if needed. It serves
+one profile and issues a fresh one-use ticket for each connection. See
+[how to keep a turn running](#keep-a-turn-running-after-closing-the-window).
+
+On Windows the control channel is a local named pipe. Use a local profile
+directory and run both programs under the same Windows sign-in and elevation.
+On Linux and macOS the gateway holds `gateway.lock`, answers on `gateway.sock`
+(mode 0600) and writes `gateway_state.json`. It warns and disables local mode
+if the socket path is too long or it cannot safely lock the home. SIGTERM
+stops it as Ctrl+C does. The local protocol also serves [Hermes Desktop](https://github.com/NousResearch/hermes-agent/tree/v0.23.5/apps/desktop)
+on Unix. Creating, renaming and deleting profiles from the desktop remains
+unsupported.
 
 Deep diagnostics bundle:
 
@@ -359,7 +437,7 @@ let reply = agent.ask("What time is it?").await?; // reply.text, reply.ending
 - By default the agent runs in its own empty home, removed when it is dropped, and reads nothing of the person running the program: no `SOUL.md`, memories or skills from `HERMES_HOME`, and no `AGENTS.md`, `@file:` references, code index or LSP notes from the working folder. It posts no checkpoint anywhere. `.home(path)` points it at a Hermes home instead.
 - A model is required, and `max_turns` defaults to 30. `reply.ending` says whether the run finished or stopped at the turn limit, the cost cap, an interrupt or another reason.
 
-[Try it without an API key](./README_QUICKSTART.md#check-the-install-without-an-api-key) · [Downloads](https://github.com/yungSNAT/reformed-agent/releases/tag/v0.22.0) · [Release smoke proof](./docs/demo.md#release-artefact-smoke)
+[Check the install without an API key](./README_QUICKSTART.md#check-the-version-and-profile) · [Downloads](https://github.com/yungSNAT/reformed-agent/releases/latest) · [Release smoke proof](./docs/demo.md#release-artefact-smoke)
 
 ## Against Hermes Agent
 
@@ -370,7 +448,7 @@ What Reformed has against [Hermes Agent v0.23.1](https://github.com/NousResearch
 | Runtime | One Rust binary; no Python or Node.js ([Footprint](#footprint)) | Python 3.14, Node.js, npm, pnpm, ripgrep and FFmpeg, from its installer ([README](https://github.com/NousResearch/hermes-agent/blob/v0.23.1/README.md?plain=1#L53-L55)) |
 | Start-up and size | 35.5 ms cold `--version`; 59.7 MB binary ([Footprint](#footprint)) | 881 ms cold `--version`; 901.6 MB install directory ([Footprint](#footprint)) |
 | Install | Prebuilt release binaries (Linux, macOS and Windows) via [`scripts/install.sh`](./scripts/install.sh), [`scripts/install.ps1`](./scripts/install.ps1) and [Homebrew formula](#install), plus `cargo install` from source; no Termux APT repository or MSIX package ([Install](#install)) | One-line installers for Linux, macOS, WSL2 and Windows, a Termux APT repository and an MSIX package ([README](https://github.com/NousResearch/hermes-agent/blob/v0.23.1/README.md?plain=1#L35-L61)) |
-| Desktop app | None | Hermes Desktop ([`apps/desktop`](https://github.com/NousResearch/hermes-agent/tree/v0.23.1/apps/desktop)) |
+| Desktop app | None on 16 November. [Desktop installers](#desktop-app) from v0.23.0 | Hermes Desktop ([`apps/desktop`](https://github.com/NousResearch/hermes-agent/tree/v0.23.1/apps/desktop)) |
 | Terminal UI | Yes, on Ratatui ([`hermes-cli/src/tui`](./crates/hermes-cli/src/tui)) | Yes ([README](https://github.com/NousResearch/hermes-agent/blob/v0.23.1/README.md?plain=1#L24)) |
 | Chat platforms | 17 built in: BlueBubbles, DingTalk, Discord, Email, Feishu, Home Assistant, Matrix, Mattermost, ntfy, QQ Bot, Signal, Slack, SMS, Telegram, WeCom, Weixin and WhatsApp ([`platforms`](./crates/hermes-gateway/src/platforms), enabled by [`gateway-adapters-all`](./crates/hermes-cli/Cargo.toml)) | 26 bundled, adding A2A, Buzz, Google Chat, IRC, LINE, Photon, Raft, SimpleX, Teams and WhatsApp Cloud ([`plugins/platforms`](https://github.com/NousResearch/hermes-agent/tree/v0.23.1/plugins/platforms)); Home Assistant is an official plugin ([catalogue](https://github.com/NousResearch/hermes-agent/blob/v0.23.1/plugin-catalog/homeassistant.yaml)) |
 | API server and webhooks | Yes ([`api_server`](./crates/hermes-gateway/src/platforms/api_server.rs), [`webhook`](./crates/hermes-gateway/src/platforms/webhook.rs)) | Yes ([`api_server.py`](https://github.com/NousResearch/hermes-agent/blob/v0.23.1/gateway/platforms/api_server.py), [`webhook.py`](https://github.com/NousResearch/hermes-agent/blob/v0.23.1/gateway/platforms/webhook.py)) |
@@ -392,7 +470,7 @@ What Reformed has against [OpenClaw v2026.11.4](https://github.com/openclaw/open
 | Runtime | One Rust binary; no Python or Node.js ([Footprint](#footprint)) | Node.js 24.16 or later, or 26.1 or later; its installers provide one when needed ([README](https://github.com/openclaw/openclaw/blob/v2026.11.4/README.md?plain=1#L26-L41)) |
 | Start-up and size | 46.7 ms cold `--version`; 44.8 MB binary ([Footprint](#footprint), measured against v2026.11.3) | 577 ms cold `--version`; 546.8 MB npm prefix, at v2026.11.3 ([Footprint](#footprint)) |
 | Install | Prebuilt release binaries for Linux, macOS, WSL2 and Windows, Homebrew formula, and `cargo install` from source; no npm package ([Install](#install)) | Installers for macOS, Linux, WSL2 and Windows, and the `openclaw` npm package ([README](https://github.com/openclaw/openclaw/blob/v2026.11.4/README.md?plain=1#L24-L47)) |
-| Desktop and mobile apps | None | Apps for macOS, iOS, Android, Windows and Linux ([README](https://github.com/openclaw/openclaw/blob/v2026.11.4/README.md?plain=1#L18), [`apps`](https://github.com/openclaw/openclaw/tree/v2026.11.4/apps)) |
+| Desktop and mobile apps | None on 16 November. [Desktop installers](#desktop-app) from v0.23.0 | Apps for macOS, iOS, Android, Windows and Linux ([README](https://github.com/openclaw/openclaw/blob/v2026.11.4/README.md?plain=1#L18), [`apps`](https://github.com/openclaw/openclaw/tree/v2026.11.4/apps)) |
 | Chat platforms | 17 built in ([Against Hermes Agent](#against-hermes-agent)); OpenClaw has no channel for BlueBubbles, DingTalk, Home Assistant, ntfy, QQ Bot, WeCom or Weixin | 25 bundled channel plugins, adding Buzz, ClickClack, Google Chat, iMessage, IRC, LINE, Microsoft Teams, Nextcloud Talk, Nostr, Raft, Synology Chat, Tlon, Twitch, X, Zalo and Zalo Personal (the plugins in [`extensions`](https://github.com/openclaw/openclaw/tree/v2026.11.4/extensions) whose `openclaw.plugin.json` has the `channels` category); email arrives through an IMAP trigger ([`imap`](https://github.com/openclaw/openclaw/blob/v2026.11.4/extensions/imap/openclaw.plugin.json)) |
 | Importing another agent | From Hermes ([`migrate`](./crates/hermes-cli/src/commands/hermes_migrate.rs)), Claude Code, Codex and Cursor ([`import-agent`](./crates/hermes-cli/src/agent_import.rs)) and OpenClaw ([`claw migrate`](./crates/hermes-cli/src/claw_migrate.rs)) | From Hermes, Claude Code and Claude Desktop ([`migrate-hermes`](https://github.com/openclaw/openclaw/blob/v2026.11.4/extensions/migrate-hermes/openclaw.plugin.json), [`migrate-claude`](https://github.com/openclaw/openclaw/blob/v2026.11.4/extensions/migrate-claude/openclaw.plugin.json)) |
 | Licence | MIT ([LICENSE](./LICENSE)) | MIT ([LICENSE](https://github.com/openclaw/openclaw/blob/v2026.11.4/LICENSE)) |
@@ -502,6 +580,8 @@ Run it on Linux; it is not supported on Windows.
 The Rust toolchain is pinned in [`rust-toolchain.toml`](./rust-toolchain.toml). See [docs/demo.md](./docs/demo.md) for the one-command demo/readiness path.
 
 Interested in helping? Start with [CONTRIBUTING.md](./CONTRIBUTING.md) for setup, PR expectations, parity rules, and the no-stub completeness gate.
+
+Questions and ideas are welcome in [Discussions](https://github.com/yungSNAT/reformed-agent/discussions).
 
 ## Runtime features
 

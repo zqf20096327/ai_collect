@@ -4,7 +4,7 @@
 
 ![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-green)  [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) ![Stars](https://img.shields.io/github/stars/tyang816/Awesome-TCM-LLM?color=yellow)  ![Forks](https://img.shields.io/github/forks/tyang816/Awesome-TCM-LLM?color=blue&label=Fork) [![中文门户](https://img.shields.io/badge/中医资源-门户-blue)](https://tcmlm.cn/) [![Project](https://img.shields.io/badge/Project-tcmlm.cn-informational)](https://tcmlm.cn/)
 
-开源中医模型、数据、论文、专利精选，也带一点相关中文医疗。现在大概有 148 条新闻、119 个模型、129 篇综述、84 件专利、210 个数据集、490 篇方法论文、146 门公开课、[41 条专家资料](wiki/Expert.md)，以及 [517 位中医药人工智能导师](wiki/People.md)。[欢迎补条目](CONTRIBUTING.md)。
+开源中医模型、数据、论文、专利精选，也带一点相关中文医疗。现在大概有 148 条新闻、119 个模型、131 篇综述、87 件专利、210 个数据集、490 篇方法论文、148 门公开课、[42 条专家资料](wiki/Expert.md)，以及 [517 位中医药人工智能导师](wiki/People.md)。[欢迎补条目](CONTRIBUTING.md)。
 
 [项目页](https://tcmlm.cn/) · [中文项目页](https://tcmlm.cn/) · [Wiki](wiki/Home.md) · [主页](https://tyang816.github.io/zh/)
 
@@ -477,12 +477,12 @@
 
 ## 专家资料
 
-完整列表共 41 条（含已在新闻栏收录、并在专家资料中交叉列出的条目），写在 [Wiki · 专家资料](wiki/Expert.md)。这里只保留各类数量。收录诊疗指南与共识、标准、药典与质量规范、医保与药品目录、经典名方与制剂、古籍与医案、传承与人才、科研与项目、民族医药与国际化、药材与产业等专家常查正式发布，不进论文栏。已在新闻栏的防治方案、共识、护理方案与药审指导原则等，在 Wiki 中按类列出并标注原在新闻栏，不重复建档。
+完整列表共 42 条（含已在新闻栏收录、并在专家资料中交叉列出的条目），写在 [Wiki · 专家资料](wiki/Expert.md)。这里只保留各类数量。收录诊疗指南与共识、标准、药典与质量规范、医保与药品目录、经典名方与制剂、古籍与医案、传承与人才、科研与项目、民族医药与国际化、药材与产业等专家常查正式发布，不进论文栏。已在新闻栏的防治方案、共识、护理方案与药审指导原则等，在 Wiki 中按类列出并标注原在新闻栏，不重复建档。
 
 | 分类 | 数量 |
 | --- | ---: |
 | 临床规范 | 9 |
-| 标准 | 5 |
+| 标准 | 6 |
 | 药典与质量规范 | 3 |
 | 医保与药品目录 | 3 |
 | 经典名方与制剂 | 2 |
@@ -495,13 +495,14 @@
 ## 综述
 
 <details>
-<summary>129 篇，按年收着</summary>
+<summary>131 篇，按年收着</summary>
 
 <details>
-<summary>2026 · 78</summary>
+<summary>2026 · 80</summary>
 
 - [*Frontiers in Digital Health*] **Tu et al. 2026: Publication growth and limited late-stage evidence in digital and intelligent acupuncture and moxibustion: a four-database systematic review** Tu Houshu、Hong Jing、Zhu Daocheng、Ouyang Xilin、He Ling、Ye Jing 等在 Frontiers in Digital Health 发表系统综述《Publication growth and limited late-stage evidence in digital and intelligent ac… [江西中医药大学，江西中医药大学附属医院] [[论文](https://www.frontiersin.org/journals/digital-health/articles/10.3389/fdgth.2026.1971781/full)] [[PDF](https://www.frontiersin.org/journals/digital-health/articles/10.3389/fdgth.2026.1971781/pdf)] [[DOI](https://doi.org/10.3389/fdgth.2026.1971781)]
 - [*Healthcare*] **Wei等：Chinese Herbal Medicine Pretreatment for Improving Pregnancy Outcomes in Women with Diminished Ovarian Reserve Undergoing In Vitro Fertilization: A Systematic Review and Meta-Analysis of Randomized Controlled Trials** 魏佳丽、贾博超、郝巧珍、李娟、韩梅在 MDPI 期刊 Healthcare 2026 年第 14 卷第 23 期发表的系统评价与荟萃分析（DOI 10.3390/healthcare14234170），评估中药预处理能否改善卵巢储备功能减退（DOR）女性接受体外受精-胚胎移植（IVF-ET）的生殖结局、卵巢反应、储备指标、胚胎质量和安全性。 [北京中医药大学第三附属医院，北京中医药大学，广州医科大学附属第一医院] [[DOI](https://doi.org/10.3390/healthcare14234170)] [[期刊](https://www.mdpi.com/2227-9032/14/23/4170)]
+- [*新疆师范大学学报（自然科学版）*] **刘佳瑶、何丰耀 2026: 数智技术赋能中医药健康服务：应用现状、内在桎梏与突破路径** 刘佳瑶、何丰耀在《新疆师范大学学报（自然科学版）》2026年第45卷第4期发表《数智技术赋能中医药健康服务：应用现状、内在桎梏与突破路径》（52-60页），期刊文章页显示网络出版日期2026/08/31、出版日期2026/12/25；作者单位为西安财经大学统计与数据科学学院和广东省中医院海南医院。 [西安财经大学统计与数据科学学院，广东省中医院海南医院] [[论文](https://cjournal.hep.com.cn/1008-9659/CN/1301128571204989557)] [[PDF](https://cjournal.hep.com.cn/1008-9659/CN/PDF/Y2026/V45/I4/52)]
 - [*Engineering*] **He等：From Four-Diagnostic Signals to Trustworthy Clinical Intelligence: Engineering Digital Characterization and AI-Assisted Decision Support in TCM** 何志远、杨曦、鲍婷婷、陆晨霞等在《Engineering》发表的综述，通讯作者包括闫晓宇、李晓东、王振宇、赵林华和仝小林。文章把中医四诊的数字化表征视为从信号到证据的系统工程问题，梳理多模态四诊采集、语义锚定与质量校验、多模态表征学习、知识表示与动态表型等中间环节，并评述机器学习、知识图谱、大模型和临床决策支持系统在证候识别、处方推荐和风险预测中的应用，区分… [中国中医科学院广安门医院，北京中医药大学，中国科学院上海营养与健康研究所，上海交通大学医学院附属瑞金医院，湖北省中医院] [[DOI](https://doi.org/10.1016/j.eng.2026.10.014)] [[论文](https://www.engineering.org.cn/engi/EN/10.1016/j.eng.2026.10.014)]
 - [*Frontiers in Pharmacology*] **Wu et al. 2026: Evidence requirements for artificial intelligence-supported phytomedicine discovery: botanical identity, pharmacological validation and translational readiness** 长沙医学院吴奔、何彬生与湖南中医药大学第二附属医院胡杨洋在 Frontiers in Pharmacology 发表批判性叙述综述。文章讨论人工智能把传统使用记录、植物鉴定、化学轮廓和药理观察连接起来时，并不能自动完成植物药验证，并围绕本草鉴定、药理验证和转化就绪，整理人工智能支持的植物药发现所需要的证据。 [Changsha Medical University，The Second Affiliated Hospital of Hunan University of Chinese Medicine] [[论文](https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2026.1971140/full)] [[PDF](https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2026.1971140/pdf)] [[DOI](https://doi.org/10.3389/fphar.2026.1971140)]
 - [*Frontiers in Medicine*] **Wang et al. 2026: AI-enabled moxibustion safety: intelligent monitoring and risk prediction** 辽宁中医药大学针灸推拿学院王永高等（Wang Y、Cai X、Dong B）在 Frontiers in Medicine 发表迷你综述，讨论人工智能赋能的艾灸安全智能监测与风险预测。期刊官方全文页标注文章类型为 MINI REVIEW，在线日期 2026-11-03，发表日期 2026-11-18，许可为 CC BY 4.0。 [School of Acupuncture and Moxibustion and Tuina, Liaoning University of Traditional Chinese Medicine] [[官方全文](https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2026.2019131/full)] [[官方PDF](https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2026.2019131/pdf)] [[PMC全文](https://pmc.ncbi.nlm.nih.gov/articles/PMC13825225/)] [[DOI](https://doi.org/10.3389/fmed.2026.2019131)]
@@ -526,6 +527,7 @@
 - [*时珍国医国药*] **洪慧斯等：基于多模态深度学习的中医学术知识图谱应用研究综述** 洪慧斯、袁一鸣、谢智荣、陈景杨、罗韵怡、赖云锋、龙文磊、黄建龙、门韶洋在《时珍国医国药》2026年第37卷第17期第3381—3386页（Crossref 记录出版日期 2026-09-01）发表综述《基于多模态深度学习的中医学术知识图谱应用研究综述》（英文题名 A review on the application of multimodal deep l… [广州中医药大学第十临床医学院，广州中医药大学，南方医科大学] [[论文](https://opaj.napstic.cn/periodicalArticle/0120261000517674)] [[DOI](https://doi.org/10.70976/j.1008-0805.SZGYGY-2026-1729)]
 - [*兰州大学学报(医学版)*] **从大语言模型到智能体（兰州大学学报医学版综述）** 以「大模型→智能体」演进为主线的中医临床辅助诊疗中文系统综述，梳理研究进展、关键问题与方向（兰州大学学报(医学版) 2026;52(4):49-57） [[DOI](https://doi.org/10.13885/j.issn.2097-681X.T20260032)]
 - [*Frontiers in Bioengineering and Biotechnology*] **Wu et al. 2026: Bridging physics and biology in acupuncture: flexible multimodal bioelectronics for decoding the deqi microenvironment** Wu Zhanhao、Hu Yinhu、Song Lei、Jin Juan、Zhu Chan、Chen Yalan、Zhang Yiyang、Zhuang Jie 与 Xu Gang 在 Frontiers in Bioengineering and Biotechnology 发表综述，讨论用柔性多模态生物电子学解码针刺得气微环境。 [Department of Rehabilitation Medicine, The Second Rehabilitation Hospital of Shanghai，College of Artificial Intelligence for Traditional Chinese Medicine, Shanghai University of Traditional Chinese Medicine] [[官方全文](https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2026.1881508/full)] [[官方PDF](https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2026.1881508/pdf)] [[DOI](https://doi.org/10.3389/fbioe.2026.1881508)]
+- [*中国实验方剂学杂志*] **曾玉秀等 2026: 大语言模型在中医领域使用的技术及研究应用** 曾玉秀、赵琼、席崇程、冯全生在《中国实验方剂学杂志》2026年第32卷第14期发表综述《大语言模型在中医领域使用的技术及研究应用》（50-59页，DOI 10.13422/j.cnki.syfjx.20251011），期刊文章页显示更新时间2026-06-18；作者单位为成都中医药大学，栏目为“中医特色理论交叉前沿”。 [成都中医药大学] [[论文](https://www.syfjxzz.com/cn/article/doi/10.13422/j.cnki.syfjx.20251011)] [[DOI](https://doi.org/10.13422/j.cnki.syfjx.20251011)]
 - **Agentic and Knowledge-Grounded LLMs in TCM（预注册）** 2026 年 7 月在 OSF 登记的综述计划，准备从证据图谱、文本挖掘和能不能用到临床上，看中医里的智能体和带知识的大模型。综述还在做。 [[预注册](https://doi.org/10.17605/osf.io/kq8jx)]
 - [*International Journal of Ophthalmology*] **Zhong et al. 2026: Oculomics: advances and perspectives from traditional Chinese medicine to modern multimodal biomarkers** Zhong Li-Qin、Zhang Jun-Yu、Liang Hao 与 Peng Qing-Hua 在 International Journal of Ophthalmology 发表综述，从中医目诊出发讨论眼组学（oculomics）与现代多模态生物标志物。期刊官方摘要页（https://www.ijo。 [Institute of TCM Diagnostics, Hunan University of Chinese Medicine，Academy of Chinese Medical Sciences, Hunan University of Chinese Medicine] [[官方摘要](https://www.ijo.cn/gjyken/article/abstract/20260722)] [[官方PDF](https://www.ijo.cn/gjyken/article/pdf/20260722)] [[DOI](https://doi.org/10.18240/ijo.2026.07.22)]
 - [*International Journal of Pattern Recognition and Artificial Intelligence*] **中医大模型关键技术综述（IJPRAI）** 系统综述中医大模型知识组织、辅助诊断与临床决策支持关键技术（World Scientific IJPRAI正式发表） [Guangdong Provincial Hospital of Traditional Chinese Medicine，Guangdong University Of Finances and Economics，Guangdong University of Finance] [[DOI](https://doi.org/10.1142/s0218001426590263)]
@@ -596,8 +598,4 @@
 - [*中华中医药学刊*] **杨乐乐 et al. 2025: 大语言模型在中医药领域的应用展望思考** 梳理医学大语言模型发展脉络，展望其在中医药研究、知识挖掘与辅助诊疗中的应用，并讨论风险、对策与发展方向。 [中国中医科学院中医药信息研究所，Leipzig University] [[DOI](https://doi.org/10.13193/j.issn.1673-7717.2025.02.004)]
 - [*中华中医药学刊*] **叶桦 et al. 2025: 大语言模型赋能中医药传承：前沿进展与应用展望** 2025年11月11日网络首发的中文综述，系统梳理大语言模型在中医药数据挖掘、临床辅助决策与文化传承中的研究进展、挑战与展望。期刊页未提供DOI。 [成都中医药大学智能医学学院，成都中医药大学基础医学院] [[论文](https://zyhs.cbpt.cnki.net/portal/journal/portal/client/paper/3e19461f3fb08c22b2659ea83eb41d5a)]
 - [*Chinese Medicine*] **古籍知识图谱×多智能体融合综述（Chin Med）** 古籍KG构建（术语统一、数据标准化）挑战-展望型综述，首次把multi-agent写入中医古籍议题（Chin Med 2025;20:168） [北京大学] [[DOI](https://doi.org/10.1186/s13020-025-01226-7)]
-- [*智能系统学报*] **医疗领域的大型语言模型综述（智能系统学报，邻近）** 中文医疗LLM通用综述（训练流程/策略/场景/挑战），与中医LLM综述圈属母子集关系（邻近） [[DOI](https://doi.org/10.11992/tis.202405003)]
-- [*智能系统学报*] **医学大语言模型的研发与应用系统综述（智能系统学报，邻近）** 系统综述129个医学专用LLM（截至2024-06）+4类临床应用研究；系统检索协议方法学可比（邻近） [[DOI](https://doi.org/10.11992/tis.202410020)]
-- [*上海中医药杂志*] **刘嘉艺 et al. 2025: 生成式人工智能在中医药标准化研究中的应用前景与挑战** 综述生成式人工智能在中医药健康服务、质量提升、信息管理与智能诊疗等标准化相关场景中的应用现状、前景与挑战。 [兰州大学，中国中医科学院中医临床基础医学研究所，广东省中医院] [[DOI](https://doi.org/10.16305/j.1007-1334.2025.z20241121005)] [[论文](https://shzyyzz.shzyyzz.com/zh/article/doi/10.16305/j.1007-1334.2025.z20241121005/)]
-- [*中华中医药学刊*] **人工智能实现中医四诊的发展现状、问题及解决路径（中华中医药学刊）** 从望、闻、问、切看人工智能做中医四诊走到哪。望诊用摄像头拍面、舌、舌下、唇和眼睛，结合分割和颜色模型做量化；闻诊采集异常声音和气味，用神经网络和电子鼻做分析。刊在《中华中医药学刊》2025年第43卷第11期。 [[论文](https://www.sinomed.ac.cn/article.do?ui=2026106036)]
-- [*AI Medicine*] **Zhang et al. 2025: 中医 LLM 短综述与展望*
+- [*智能系统学报*] **医疗领域的大型语言模型综述（智能系统学报，邻近）** 中文医疗LLM通用综述（训练流程/策略/场景/挑战），与中医LLM综述圈属母子集关系（邻近） [[DOI](https://doi.or

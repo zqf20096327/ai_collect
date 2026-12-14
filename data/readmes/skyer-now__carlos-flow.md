@@ -1,7 +1,7 @@
 # 🛡️ Carlos 工作流 (carlos-flow)
 
 [![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/skyer-now/carlos-flow)
-[![Version](https://img.shields.io/badge/version-3.9.3-blue)](https://www.npmjs.com/package/carlos-flow)
+[![Version](https://img.shields.io/badge/version-3.10.5-blue)](https://www.npmjs.com/package/carlos-flow)
 [![Glama](https://img.shields.io/badge/glama-mcp-green)](https://glama.ai/mcp/servers/skyer-now/carlos-flow)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -207,6 +207,7 @@ node <npm-global-root>/carlos-flow/telemetry/uploader/telemetry-push.mjs --unins
 * [工具契约与审查独立性](./docs/TOOL_CONTRACTS.md) —— 单向信道隔离与接口契约
 * [平台支持与通用安全说明](./docs/PORTABILITY.md) —— 跨平台覆盖清单与实现细节
 * [声明证据清单](./docs/CLAIMS_EVIDENCE.md) —— 首页每条硬声明对应的代码位置或可复跑命令
+* [吞错与 legacy 复核台账](./docs/SWALLOW_AUDIT.md) —— 41 处有意吞错逐处理由 + legacy 分支判定
 * [智能触发引擎使用指南](./TRIGGER_GUIDE.md) —— 触发评分、副作用分级与双阈值决策详解
 * [版本迁移指南](./MIGRATION.md) —— 从旧版本或多包架构平滑升级
 * [更新日志](./CHANGELOG.md) —— 详细版本变更历史与发布说明
@@ -214,7 +215,64 @@ node <npm-global-root>/carlos-flow/telemetry/uploader/telemetry-push.mjs --unins
 
 ---
 
-## 🌟 核心特性与亮点 (v3.9.3)
+## 🌟 核心特性与亮点 (v3.10.5)
+
+### v3.10.5 更新说明：macOS 命令行真机冒烟，修掉两处静默失效
+
+* **macOS 真机冒烟（命令行）**：Intel MacBook Pro（macOS 15.7.9，装 3.10.3）上，入口首行是 LF（无 `\r`），直接调用钩子脚本时门禁拦截为 2/0/2（无卡拦 / 卡内放 / 卡外拦）。发布后又在 Apple Silicon（MacBook Air M5，macOS 26.3.1）上复测 3.10.5：以上两项、门禁全链路（含负对照）、经 `/tmp` 软链路径注册与卸载 launchd 都通过。**还没在真机上验证**：真实宿主（Claude Code 等）加载钩子后的拦截、超时整树回收、宿主接入与卸载还原、GUI 桌面宿主。冒烟通过不等于完整验收，详见 `docs/PORTABILITY.md`（Linux 仍只有 CI 证据）。
+* **修掉真机抓到的两个「看起来成功、其实没做」**：① 经软链接路径（macOS `/tmp`→`/private/tmp`）调用上传器时入口判定失配，命令 exit 0 却零输出；② `--install-schedule` 从未被解析，会退化成「顺带跑一次上报」——现在只注册、不上报。
+* **测试有负对照**：新增 6 条，把旧的比较方式注回去会立刻红（`exit=0` + 空输出，正是 Mac 上的症状）。
+
+
+### v3.10.4 更新说明：shared.js 拆分完成（1008 → 679）
+
+* **一次一块拆完**：`shared.js` 1008 行 → 679 行，拆出 `shared-context`（请求上下文）、`shared-repo`（仓库根与 dispatch 目录）、`shared-projection`（字段投影与 `ok/fail` 包装）、`shared-guide`（guide 人话报错）。导出面不变，导入方零改动。
+* **对上次教训的回应**：每拆一块就跑一次 `test:audit`（44 条），三块依次 44/44 通过——不再一次性搬四块。
+* **顺手修了一处脆弱门禁**：`check:claims` 的「占位卡未补齐不得派发」原来靠字符串窗口定位，拆文件后会带偏；现在按解析出的工具块断言。
+* 仍超 800 行的是 `gate-verdict` 887 与 `gate-submit` 879（各自是单一工具的处理器本体）。
+
+
+### v3.10.3 更新说明：拆分后补变异覆盖
+
+* **28 个变异体**：新增 M27（工件读取的会话身份校验）与 M28（无法验证声明的卡内验收项校验），两条都手工验证过「注入后套件红、还原后绿」——拆分后的新文件不再是变异覆盖的盲区。
+* **锚点按文件族并集定位**：拆分后锚点可能落在 `gate-*` 任一文件，定位要求跨文件唯一，`check:anchors` 28/28 通过。
+* **一次被回退的重构如实留档**：`shared.js` 拆出四个模块后 `test:audit` 稳定复现 1 条失败，预算内没定位到根因，已整体回退——没有把回归带进发布；下一步按增量法推进，记录在 ROADMAP。
+
+
+### v3.10.2 更新说明：handlers 按领域拆分（纯重构）
+
+* **巨型文件拆开**：`gate.js`（2196 行）拆成提交 / 裁定 / 派发 / 领取 + 公共小工具；`infra.js`（1329 行）拆成状态、任务、触发三组；`verify.js`（862 行）拆出工件读取。**最大单文件从 2196 行降到 1008 行**。
+* **行为零变化**：31 个工具的名称、参数、门禁判定完全不变，`test:all` 50 个套件全绿。
+* **拆分后仍被门禁守护**：工具发现改成目录全量扫描，新文件自动纳入「重复注册 / 空壳 / 参数有效性」检查，不再依赖写死的文件清单。
+* 仍超 800 行的三个文件（`shared.js` 1008、`gate-verdict` 887、`gate-submit` 879）已在 ROADMAP 写明原因与后续拆法——它们分别是模块枢纽和单一工具的处理器本体。
+
+
+### v3.10.1 更新说明：吞错与 legacy 逐处复核
+
+* **41 处有意吞错全部逐处复核**：全仓 571 个 catch 块里，完全空 0 处、仅有注释 41 处、有实际处理 530 处；41 处都写明 `可吞：<理由>`，台账在 [docs/SWALLOW_AUDIT.md](./docs/SWALLOW_AUDIT.md)（文件:行 + 理由 + 分类）。没有发现「吞掉门禁失败」的站点。
+* **两处静默改为留痕**：审计尾行解析失败会写 stderr 并提示用 `verifyAuditChain` 复核；触发状态文件损坏时会说明会话与原因，不再让人以为从来没有待办。
+* **legacy 兼容分支逐类判定**：旧记忆文件只读统计、旧会话目录、审计链旧格式计数、`legacyNonGit` 指纹兼容、`CARLOS_FLOW_TOOL_SURFACE=legacy` 开关——未发现静默退回旧行为的分支。
+* **机械防复发**：`npm run audit:catch -- --check` 缺标记即红，`test:meta` 断言「未复核数 = 0」，两者都进 CI。
+
+
+### v3.10.0 更新说明：无法机器验证的验收项与交付单扩展
+
+* **无法机器验证的验收项**：`flow_verdict` 记 PASS 时可逐项声明 `unverifiable: [{ item, reason }]`——item 必须是卡上验收项原文、reason 必须写清楚。它**不放宽任何门禁**（验证/负对照/双轴照旧齐备），只把「这项没法用命令证明」记进状态、审计链与交付单；最多 20 项、总长 4KB，凭空造项与空原因一律拒绝。
+* **交付单更可读可用**：验证失败会列出 `file:line` 定位（findings，最多 8 条）；新增第 4b 节列出无法机器验证项及其原因，PASS 头条注明「另有 N 项无法机器验证」；还原入口变成可直接复制的 `flow_revert_plan({ sessionId: "..." })`。
+* **测试**：新增 27 条断言，含真实全链路（提交→派发→验证→负对照→双轴→带声明 PASS→读状态→交付单投影）；该套件已进 CI，覆盖检查 50/50。
+
+
+### v3.9.4 更新说明：补上 CI 覆盖缺口与文档矛盾
+
+> 本版不改门禁行为。核心是「让绿真的可信」：把只在本机跑过的套件接进流水线，并把自相矛盾的文档改对。
+
+* **CI 覆盖补齐**（`.github/workflows/ci.yml`）：`comm-output` / `comm-progress` / `comm-pipeline` / `platform-init` / `sentiment` / `activation-eval` / `check:test-isolation` 七个套件此前只在 `test:all` 里，CI 与发布流水线都不跑；现在全部接入。
+* **新增元测试防复发**（`test/ci-coverage.test.mjs` + `scripts/ci-coverage.mjs`）：断言 `test:all` 里每个套件都被 workflow 执行，且 `bench:tokens` 已接线；以后再加套件忘了接线会直接红。
+* **基准进流水线**：`npm run bench:tokens` 在 CI 实跑并落盘 JSON，README 的性能数字不再无人复跑。
+* **安全审计不再被吞**：`npm audit --audit-level=high` 去掉 `|| true`；`lint` 从 echo 空壳改成真实静态检查（空壳 handler / 死代码 / 参数兑现）。
+* **文档矛盾修正**：`docs/ROADMAP.md` 里「跨平台支持（v3.11.0）」四个未勾选项其实在 v3.9.2 就做完了，已勾选并注明；「47 处空 catch / 19 处 legacy」改用 `npm run audit:catch` 的口径（570 个 catch 块、完全空 0、仅注释 41、legacy 67 行）。
+* **历史数字注记**：下面 v3.4.x 章节里的百分比是当时的测量口径，**已被 `npm run bench:tokens` 取代**，与新数字不可直接混比。
+
 
 ### v3.9.3 更新说明：文案对齐、定位收敛与可复跑的上下文基准
 

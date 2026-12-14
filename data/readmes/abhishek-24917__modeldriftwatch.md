@@ -81,6 +81,13 @@ Install shapes: `pip install modeldriftwatch` (SDK/CLI + drift math, no server),
 | Docker image | Slim lock: `[server,streaming,challengers]` (no Evidently stack) |
 | `.[dev]` | Test/lint/type tools (with `.[all]` for the full suite) |
 
+> **Minimum versions note:** base installs currently require
+> `numpy>=2.2.5` and `scipy>=1.14.1`. Those floors are set by River 0.27.0
+> (the `[streaming]`/`[challengers]` floor), whose metadata requires both —
+> at lower exact pins the resolver rejects combined `[all]` installs — so
+> the declared floors match the oldest combination CI actually tests across
+> all extras, rather than lower base-only versions.
+
 ## SDK and CLI
 
 ```python
@@ -113,7 +120,16 @@ Public-demo model: the hosted demo is seeded and explorable read-only by
 default. With `DRIFTWATCH_DEMO_SIMULATION=true` (enabled on the Render demo),
 anonymous visitors may also run the rate-limited stream simulator
 (`stream/start`, `simulate`, and their controls) — every other write still
-requires the API key. The UI says so in its 401 messages.
+requires the API key. The UI says so in its 401 messages. Rate-limit
+client IP on the Render demo comes from `CF-Connecting-IP`
+(`DRIFTWATCH_CLIENT_IP_HEADER=CF-Connecting-IP`, verified on the live demo
+2026-12-13: it derived the real client ignoring a forged `X-Forwarded-For`,
+and a request that supplied its own `CF-Connecting-IP` got a 403 (apparently
+from Render's edge, before reaching the app)). XFF proxy counting
+(`DRIFTWATCH_FORWARDED_TRUSTED_PROXY_COUNT`, default `0`) is only a fallback
+there — Render's XFF chain ends in an internal hop, so a proxy count of 1
+keyed every visitor to that one internal IP (larger counts were not tested).
+See `SECURITY.md`.
 
 ## Architecture
 
@@ -192,9 +208,27 @@ prediction drift in 26/36 (earlier than dataset drift), measured accuracy fell
 Reruns at delays 0/5 reproduce the outcome; a second real dataset
 (INSECTS abrupt, multiclass) shows accuracy collapsing to 0.101 mean after its
 first known changepoint with detection within one batch — plus one early
-false-ish alarm from reference staleness, documented honestly. Majority-class
-and retrain-on-window baselines for both streams are in the case study
-(retraining on a recent window does not beat the frozen model on either).
+false-ish alarm from reference staleness, documented honestly.
+
+**What RETRAIN means here.** It is two-tier: *R4a (validated)* when drift +
+measured degradation coincide **and** a challenger has beaten the frozen
+champion — a remedy is proven; *R4b (unvalidated)* when drift + degradation
+fire RETRAIN without a validated remedy — evidence says "sick champion", not
+yet "better model", and the copy recommends running a challenger before
+promoting anything. Both real streams above are R4b-shaped: retrain-on-window
+baselines do not beat the frozen model on either (Elec2 0.722 vs 0.733;
+INSECTS 0.484 vs 0.551).
+
+Two hand-built synthetic controls (not real data) pin the engine's behavior
+end to end in `tests/integration/test_synthetic_controls.py`. An abrupt
+concept flip on stationary features (`docs/case-study/synthetic_recovery.py`:
+offline retrain-on-window 0.632 vs frozen 0.127 post-shift, no gain pre-shift
+0.868 vs 0.871) never fires dataset drift, so through the real engine it
+reaches **R5 (INVESTIGATE)** — degradation without drift, correctly *not*
+RETRAIN. Only the second control — covariate drift **and** a concept change,
+with a real LightGBM/River challenger beating the frozen predictions —
+reaches **R4a**. Full numbers: `docs/case-study.md`.
+
 Reproducible via `python docs/case-study/run_case_study.py` and
 `run_insects.py`; raw outputs and figures in `docs/case-study/`.
 

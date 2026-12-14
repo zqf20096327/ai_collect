@@ -1,12 +1,12 @@
 > **Assessment workspace:** [capabilities, limits and two-day handover](ASSESSMENT_HANDOVER.md). Website observations, public-business phone attribution, CVE references and SARIF report import.
 
-> **V2 upgrade:** [feature ledger, usage and validation](V2_RELEASE.md).
+> **V2 upgrade:** [features, instructions and tests](V2_RELEASE.md).
 
 <div align="center">
 
 # SkyRecon
 
-**A threat intelligence and detection platform where the database is encrypted, the audit log is tamper-evident, and every detection explains itself.**
+**SkyRecon explains why it flags an alert. It encrypts the database and helps you spot changes to the audit log.**
 
 [![CI](https://github.com/Ganatra-Ruchir/skyrecon/actions/workflows/ci.yml/badge.svg)](https://github.com/Ganatra-Ruchir/skyrecon/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://python.org)

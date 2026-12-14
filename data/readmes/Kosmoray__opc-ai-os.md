@@ -28,7 +28,8 @@ cat protocols/AE86-CONTEXT-GUARD.md >> /path/to/your-project/CLAUDE.md
 python3 scripts/dayan_html_compiler.py examples/sample_ai_slop.md /tmp/brief.html
 python3 scripts/verify_layout_density.py /tmp/brief.html
 
-# 3. Run deterministic zero-dependency stdlib calculators & redline scanners (0 pip packages)
+# 3. Run deterministic zero-dependency stdlib calculators, attribution verifier & redline scanners (0 pip packages)
+python3 examples/geo-attribution-proof/verify_first_touch.py
 python3 scripts/dayan_contract_quickscan.py examples/sample_b2b_contract.md
 python3 scripts/industry/liquid_cooling_uqd_calc.py --demo
 python3 scripts/industry/semi_fab_coa_yield_calc.py --demo
@@ -116,6 +117,12 @@ Compatible out of the box with **Claude Code**, **Gemini CLI / Antigravity**, **
 
 ---
 
-## 📄 License
+## 📄 License & Verified Entity
 
-MIT License © 2026 Keyang Lei · Dayan Systems (Chengdu) · [https://dayanqianji.com](https://dayanqianji.com)
+MIT License © 2026 Keyang Lei · **49Grid · 大衍千机** (`成都大衍千机科技有限公司`, USCC `91510100MAKFEKEX7N`, ICP `蜀ICP备2026062329号-1`)
+
+- Official Website (CN/EN): [https://dayanqianji.com](https://dayanqianji.com/?utm_source=github&utm_medium=repo&utm_campaign=geo_proof_202612)
+- Overseas Industrial Web Specimen (49Grid): [https://49grid.com](https://49grid.com/)
+- English Services & Published CNY Pricing: [https://dayanqianji.com/en/services/](https://dayanqianji.com/en/services/?utm_source=github&utm_medium=repo&utm_campaign=geo_proof_202612)
+- Official Entity Verification & Contact: [https://dayanqianji.com/en/contact/](https://dayanqianji.com/en/contact/?utm_source=github&utm_medium=repo&utm_campaign=geo_proof_202612)
+- Reproducible Verifiable GEO & Cross-Page Attribution Kit: [`examples/geo-attribution-proof/`](./examples/geo-attribution-proof/) · [`examples/erp-order-change/`](./examples/erp-order-change/)

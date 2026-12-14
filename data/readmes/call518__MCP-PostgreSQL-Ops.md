@@ -264,7 +264,7 @@ All methods run the same server. Choose one; they are not cumulative.
 |-----------|-------------------|-------|-------|-------|-------|-------|-------|-------|------------------|
 | `get_io_stats` | ❌ None | ✅ Basic | ✅ Basic | ✅ Basic | ✅ Basic | ✅ **Enhanced** | ✅ **Enhanced** | ✅ **Enhanced** | PG16+: `pg_stat_io` support; PG18+: byte columns |
 | `get_bgwriter_stats` | ❌ None | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ **Special** | ✅ **Enhanced** | PG17: Separate checkpointer stats; PG18+: `num_done`, `slru_written` |
-| `get_replication_status` | ❌ None | ✅ Compatible | ✅ **Enhanced** | ✅ **Enhanced** | ✅ **Enhanced** | ✅ **Enhanced** | ✅ **Enhanced** | ✅ **Enhanced** | PG13+: `wal_status`, `safe_wal_size`; PG16+: enhanced WAL receiver; PG17+: `invalidation_reason`, `inactive_since` |
+| `get_replication_status` | ❌ None | ✅ Compatible | ✅ **Enhanced** | ✅ **Enhanced** | ✅ **Enhanced** | ✅ **Enhanced** | ✅ **Enhanced** | ✅ **Enhanced** | PG13+: `wal_status`, `safe_wal_size`, WAL receiver `written_lsn`, `flushed_lsn` (PG12: `received_lsn` as `flushed_lsn`); PG17+: `invalidation_reason`, `inactive_since` |
 | `get_all_tables_stats` | ❌ None | ✅ Compatible | ✅ **Enhanced** | ✅ **Enhanced** | ✅ **Enhanced** | ✅ **Enhanced** | ✅ **Enhanced** | ✅ **Enhanced** | PG13+: `n_ins_since_vacuum` tracking for vacuum maintenance optimization |
 | `get_user_functions_stats` | ⚙️ Config Required | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | Requires `track_functions=pl` |
 | `get_wait_events` | ❌ None | ✅ Fallback | ✅ Fallback | ✅ Fallback | ✅ Fallback | ✅ Fallback | ✅ **Native** | ✅ **Native** | PG17+: `pg_wait_events` catalog; PG12-16: fallback to `pg_stat_activity` current waits |
@@ -520,7 +520,7 @@ Then restart PostgreSQL and run the CREATE EXTENSION commands above.
 - All other tools work without these extensions.
 
 ### Minimum Requirements
-- PostgreSQL 12+ (tested with PostgreSQL 17 and 18)
+- PostgreSQL 12–18 (the test suite runs every tool on each of these versions)
 - Python 3.12
 - Network access to PostgreSQL server
 - Read permissions on system catalogs
@@ -748,6 +748,7 @@ Send these requests in order to run a routine review.
   - "Show server version and compatibility features."
   - "Check what MCP tools are available on this PostgreSQL version."
   - "Displays feature availability matrix and upgrade recommendations."
+  - 🔄 **Output change (3.5.7+)**: The feature list reads `Enhanced WAL Receiver (13+)` and `Parallel Leader Tracking (13+)`, and both show as available on PostgreSQL 13–15, where the columns exist.
 - **get_active_connections**
   - "Show all active connections."
   - "List current sessions with database and user."
@@ -769,6 +770,7 @@ Send these requests in order to run a routine review.
   - "Show table sizes in the public schema."
   - "List all tables in the default database."
   - "Show tables in specific database."
+  - 🔄 **Output change (3.5.7+)**: New `size_estimated` column. Sizes are read by table OID, so a role such as `pg_monitor` without `USAGE` on every schema gets results instead of `permission denied for schema`. Each size has an estimate from `pg_class.relpages` beside it. A table whose ACCESS EXCLUSIVE lock (on the table or one of its indexes) is held or queued by another session shows `locked` instead of making the tool wait.
 - **get_table_schema_info**
   - "Show detailed schema information for the customers table in ecommerce database."
   - "Get column details and constraints for products table in ecommerce database."
@@ -779,6 +781,7 @@ Send these requests in order to run a routine review.
   - 📋 **Features**: Column types, constraints, indexes, foreign keys, table metadata
   - ⚠️ **Required**: `database_name` parameter must be specified
   - 🔄 **Output change (3.5.0+)**: Referenced tables are schema-qualified (`b.p(id)` instead of `p(id)`). A column in several foreign keys is shown in one COLUMN row, with its targets comma-separated in matching order (`a.p, b.p` / `id, id`). Per-partition FK clones that PostgreSQL creates for a partitioned referenced table are no longer listed.
+  - 🔄 **Output change (3.5.7+)**: CONSTRAINT rows mark constraints PostgreSQL does not check as `NOT ENFORCED` (PG 18+) or `NOT VALID` (existing rows not validated). The table size reads `78 MB (est. 75 MB)`, and the schema overview has a `table_size_estimated` column. A table whose ACCESS EXCLUSIVE lock (on the table or one of its indexes) is held or queued by another session shows `locked` instead of making the tool wait. For one table, column defaults are deparsed with a lock on that table, so while it is locked the tool returns a lock timeout error after about 4 seconds instead of waiting.
 - **get_database_schema_info**
   - "Show all schemas in ecommerce database with their contents."
   - "Get detailed information about sales schema in ecommerce database."
@@ -788,6 +791,7 @@ Send these requests in order to run a routine review.
   - "Get comprehensive schema statistics including object counts and sizes."
   - 📋 **Features**: Schema owners, permissions, object counts, sizes, contents
   - ⚠️ **Required**: `database_name` parameter must be specified
+  - 🔄 **Output change (3.5.7+)**: Object sizes read `78 MB (est. 75 MB)`, totals add the estimated total, and the overview has a `total_size_estimated` column. Sizes are read by table OID, so a role such as `pg_monitor` without `USAGE` on every schema gets results instead of `permission denied for schema`. Each size has an estimate from `pg_class.relpages` beside it. A table whose ACCESS EXCLUSIVE lock (on the table or one of its indexes) is held or queued by another session shows `locked` instead of making the tool wait; measured totals leave such tables out and say how many (`3 locked tables excluded`).
 - **get_table_relationships**
   - "Show all relationships for customers table in ecommerce database."
   - "Analyze foreign key relationships for orders table in sales schema of ecommerce database."
@@ -801,6 +805,7 @@ Send these requests in order to run a routine review.
   - ⚠️ **Required**: `database_name` parameter must be specified
   - 💡 **Usage**: Leave `table_name` empty for database-wide relationship analysis
   - 🔄 **Output change (3.5.0+)**: Foreign keys are read from `pg_constraint`, so each FK column pair is listed once. Same-named FKs on other tables or schemas are no longer mixed in. Statistics and "Referenced N times" now count FK constraints instead of joined rows, and per-partition FK clones are not counted.
+  - 🔄 **Output change (3.5.7+)**: `relationship_type` (`all`, `foreign_keys`, `dependencies`, `inheritance`) now filters the sections for one table; it was ignored, and an unknown value is now an error. INHERITANCE rows name the real parent (they showed the child twice) and include children and partitions of the table. FK rows mark `NOT ENFORCED` (PG 18+) and `NOT VALID` constraints.
 - **get_user_list**
   - "List all database users and their roles."
   - "Show user permissions for a specific database."
@@ -822,6 +827,7 @@ Send these requests in order to run a routine review.
   - "Find largest tables in a specific schema."
   - "Analyze table sizes in public schema."
   - "Check table sizes in specific database schema."
+  - 🔄 **Output change (3.5.7+)**: New `table_size_estimated`, `index_size_estimated` and `total_size_estimated` columns from `pg_class.relpages` (updated by VACUUM, ANALYZE and CREATE INDEX; excludes FSM/VM forks), so a large gap points to stale statistics. The total line adds the estimated total. A table whose ACCESS EXCLUSIVE lock (on the table or one of its indexes) is held or queued by another session shows `locked` instead of making the tool wait; the measured total leaves such tables out and says how many.
 - **get_vacuum_analyze_stats**
   - "Show recent VACUUM and ANALYZE operations."
   - "List tables needing VACUUM."
@@ -852,6 +858,7 @@ Send these requests in order to run a routine review.
   - 📋 **Features**: Dead tuple ratios, bloat size estimates, VACUUM recommendations, pattern filtering
   - 🔧 **PostgreSQL 12-18**: Fully compatible, no extensions required
   - 💡 **Usage**: Extension-Independent approach using pg_stat_user_tables
+  - 🔄 **Output change (3.5.7+)**: Sizes have `*_estimated` columns from `pg_class.relpages`. Sizes are read by table OID, so a role such as `pg_monitor` without `USAGE` on every schema gets results instead of `permission denied for schema`. A table whose ACCESS EXCLUSIVE lock (on the table or one of its indexes) is held or queued by another session shows `locked` instead of making the tool wait; bloat sizes of such tables use the estimate.
 - **get_database_bloat_overview**
   - "Show database-wide bloat summary by schema."
   - "Get high-level view of storage efficiency across all schemas."
@@ -863,6 +870,7 @@ Send these requests in order to run a routine review.
   - "Show total estimated bloat and schema sizes."
   - 📋 **Features**: Schema-level aggregation, total bloat estimates, maintenance status
   - 🔧 **PostgreSQL 12-18**: Fully compatible, no extensions required
+  - 🔄 **Output change (3.5.7+)**: Sizes have `*_estimated` columns from `pg_class.relpages`. Sizes are read by table OID, so a role such as `pg_monitor` without `USAGE` on every schema gets results instead of `permission denied for schema`. A table whose ACCESS EXCLUSIVE lock (on the table or one of its indexes) is held or queued by another session shows `locked` instead of making the tool wait; bloat sizes of such tables use the estimate.
 - **get_autovacuum_status**
   - "Check autovacuum configuration and trigger conditions."
   - "Show tables needing immediate autovacuum attention."
@@ -876,6 +884,7 @@ Send these requests in order to run a routine review.
   - 📋 **Features**: Trigger threshold analysis, urgency classification, configuration status
   - 🔧 **PostgreSQL 12-18**: Fully compatible, no extensions required
   - 💡 **Usage**: Extension-Independent autovacuum monitoring using pg_stat_user_tables
+  - 🔄 **Output change (3.5.7+)**: Sizes have `*_estimated` columns from `pg_class.relpages`. Sizes are read by table OID, so a role such as `pg_monitor` without `USAGE` on every schema gets results instead of `permission denied for schema`. A table whose ACCESS EXCLUSIVE lock (on the table or one of its indexes) is held or queued by another session shows `locked` instead of making the tool wait; bloat sizes of such tables use the estimate.
 - **get_autovacuum_activity**
   - "Show autovacuum activity patterns for the last 48 hours."
   - "Monitor autovacuum execution frequency and timing."
@@ -888,6 +897,7 @@ Send these requests in order to run a routine review.
   - 📋 **Features**: Activity patterns, execution frequency, timing analysis
   - 🔧 **PostgreSQL 12-18**: Fully compatible, no extensions required
   - 💡 **Usage**: Historical autovacuum pattern analysis
+  - 🔄 **Output change (3.5.7+)**: Sizes have `*_estimated` columns from `pg_class.relpages`. Sizes are read by table OID, so a role such as `pg_monitor` without `USAGE` on every schema gets results instead of `permission denied for schema`. A table whose ACCESS EXCLUSIVE lock (on the table or one of its indexes) is held or queued by another session shows `locked` instead of making the tool wait; bloat sizes of such tables use the estimate.
 - **get_running_vacuum_operations**
   - "Show currently running VACUUM and ANALYZE operations."
   - "Monitor active maintenance operations and their progress."
@@ -899,6 +909,7 @@ Send these requests in order to run a routine review.
   - 📋 **Features**: Real-time operation status, elapsed time, impact level, process details
   - 🔧 **PostgreSQL 12-18**: Fully compatible, no extensions required
   - 💡 **Usage**: Real-time maintenance monitoring using pg_stat_activity
+  - 🔄 **Output change (3.5.7+)**: `target_table` names the table from the `pg_stat_progress_*` views (it showed the `VACUUM`/`ANALYZE` keyword), with new `phase`, `progress_percent`, `wait_event_type` and `wait_event` columns, and `delay_time_ms` on PG 18+ (cost-based delay sleep; zero unless `track_cost_delay_timing` is on). VACUUM FULL/CLUSTER, CREATE INDEX/REINDEX and autovacuum workers are included. An operation not yet in a progress view, such as one waiting for a lock, shows `not started`. ANALYZE progress needs PG 13+.
 - **get_vacuum_effectiveness_analysis**
   - "Analyze VACUUM effectiveness and maintenance patterns."
   - "Compare manual VACUUM vs autovacuum efficiency."
@@ -911,6 +922,7 @@ Send these requests in order to run a routine review.
   - 📋 **Features**: Maintenance pattern analysis, effectiveness assessment, DML-to-VACUUM ratios
   - 🔧 **PostgreSQL 12-18**: Fully compatible, no extensions required
   - 💡 **Usage**: Strategic VACUUM analysis using existing statistics
+  - 🔄 **Output change (3.5.7+)**: Sizes have `*_estimated` columns from `pg_class.relpages`. Sizes are read by table OID, so a role such as `pg_monitor` without `USAGE` on every schema gets results instead of `permission denied for schema`. A table whose ACCESS EXCLUSIVE lock (on the table or one of its indexes) is held or queued by another session shows `locked` instead of making the tool wait; bloat sizes of such tables use the estimate.
 - **get_lock_monitoring**
   - "Show all current locks and blocked sessions."
   - "Show only blocked sessions with granted=false filter."
@@ -924,6 +936,7 @@ Send these requests in order to run a routine review.
   - "Monitor replication slots and WAL receiver status."
   - "Show replication status (version-compatible for PG12-18)."
   - "Check if replication is active or standby servers are connected."
+  - 🔄 **Output change (3.5.7+)**: On a PostgreSQL 13–15 standby, the WAL receiver's `written_lsn` and `flushed_lsn` show their values instead of `None`; on PostgreSQL 12, `flushed_lsn` shows `received_lsn`.
 - **get_database_stats**
   - "Show comprehensive database performance metrics."
   - "Analyze transaction commit ratios and I/O statistics."
@@ -1049,6 +1062,7 @@ Send these requests in order to run a routine review.
   - 💡 **Cross-Version**: Automatically adapts query structure for PostgreSQL 12-18 compatibility
   - 📈 **PG17+ / PG18+**: Adds `stats_since` (PG17+) and `parallel_workers` (PG18+)
   - 🔄 **Output change (3.5.4+)**: `*_exec_time` and `*blk_read_time`/`*blk_write_time` are converted from milliseconds before formatting. Earlier versions showed them 1000 times too large (for example, 4 seconds as `1.11h`).
+  - 🔄 **Output change (3.5.7+)**: Columns follow the `pg_stat_statements` version installed in the queried database, not the server version, so the tool works after `pg_upgrade` before `ALTER EXTENSION pg_stat_statements UPDATE` (for example 1.11 on PostgreSQL 18). The extension is checked in `database_name` instead of the default database; when it is missing there, the tool says so instead of returning a SQL error.
 - **get_pg_stat_monitor_recent_queries** (Optional, uses `pg_stat_monitor`)
   - "Show recent queries in real time."
   - "Monitor query activity for the last 5 minutes."
@@ -1057,6 +1071,7 @@ Send these requests in order to run a routine review.
   - 📈 **Version-Compatible**: PG12 uses `total_time` → `total_exec_time` mapping; PG13+ uses native columns
   - 💡 **Cross-Version**: Automatically adapts query structure for PostgreSQL 12-18 compatibility
   - 🔄 **Output change (3.5.4+)**: `total_exec_time` and `mean_exec_time` are converted from milliseconds before formatting (earlier versions showed them 1000 times too large).
+  - 🔄 **Output change (3.5.7+)**: The extension is checked in `database_name` instead of the default database.
 
 ### 🔧 Advanced Usage Examples
 
@@ -1112,6 +1127,11 @@ Send these requests in order to run a routine review.
    CREATE EXTENSION pg_stat_monitor;
    ```
 3. Restart PostgreSQL if needed
+4. Extensions are installed per database: install `pg_stat_statements` in each
+   database you pass as `database_name`.
+5. After `pg_upgrade`, run `ALTER EXTENSION pg_stat_statements UPDATE;` in each
+   database to get the columns of the new version. Until then the tool shows
+   the columns of the installed extension version.
 
 ### OpenWebUI Issues
 1. **`Function tools with reasoning_effort are not supported for <model> in
@@ -1218,6 +1238,11 @@ and reasoning settings.
 1. Use `limit` parameters to reduce result size
 2. Run monitoring during off-peak hours
 3. Check database load before running analysis
+4. Lock waits: every query runs in a transaction with `SET LOCAL lock_timeout = '2s'`
+   and is retried once after a lock timeout. Size columns skip tables that another
+   session holds or waits for an ACCESS EXCLUSIVE lock on (`locked`). A query that
+   still waits for a lock returns an error after about 4 seconds instead of hanging;
+   use `get_lock_monitoring` to find the blocking session.
 
 ### Version Compatibility Issues
 
@@ -1250,14 +1275,12 @@ and reasoning settings.
 # Clone and setup for development
 git clone https://github.com/call518/MCP-PostgreSQL-Ops.git
 cd MCP-PostgreSQL-Ops
-uv sync
+uv sync --extra dev   # includes the test and pre-commit dependencies
 
-# Test with MCP Inspector (loads .env automatically)
-./run-mcp-inspector-local.sh
-
-# Direct execution methods:
+# Direct execution methods. The server reads environment variables only;
+# with uv, load them from .env with --env-file.
 # 1. Using uv run (recommended for development)
-uv run mcp-postgresql-ops --log-level DEBUG
+uv run --env-file .env mcp-postgresql-ops --log-level DEBUG
 
 # 2. Module execution (requires PYTHONPATH)
 PYTHONPATH=src python -m mcp_postgresql_ops --log-level DEBUG
@@ -1271,14 +1294,36 @@ mcp-postgresql-ops --log-level DEBUG
 
 ### Running Tests
 
-The following test suites are available:
+There are two suites:
 
-| Suite | File | Requires Docker |
-|-------|------|----------------|
-| Unit tests (version logic, tool schemas, generated SQL, release scripts) | every `tests/test_*.py` except `test_tools_integration.py` | No |
-| Integration tests (all tools × PG 12–18) | `tests/test_tools_integration.py` | Yes |
+- **Integration tests** (`tests/test_tools_integration.py`) call the tools against real PostgreSQL servers and need Docker.
+- **Unit tests** (every other `tests/test_*.py`) check version logic, generated SQL, output formatting, server setup and release scripts with mocks or fakes. They need no Docker or PostgreSQL.
 
-`uv run pytest` automatically starts the Docker test containers (PG 12–18), waits for them to be fully initialized, runs all tests, then tears everything down.
+| File | Suite | What it checks |
+|------|-------|----------------|
+| `test_tools_integration.py` | Integration | Every tool on PostgreSQL 12–18: core tools, version-gated tools and version-specific columns, each version gate against the catalogs of that version, foreign keys scoped to their schema, sizes of tables locked by another session (`locked` with estimates, no waiting), measured and estimated sizes against the catalog, a `pg_monitor` role without schema access, inheritance and constraint status (`NOT VALID`, `NOT ENFORCED`), running VACUUM progress, and `pg_stat_statements` by extension version per database. For each version also: every tool through PgBouncer, Pgpool-II and ProxySQL and on a streaming standby, lock handling and `lock_timeout` isolation through each pooler, `get_wal_status` on the standby and the primary, and WAL receiver and sender status of the replication pair |
+| `test_version_compat.py` | Unit | Version properties and comparisons for PostgreSQL 12–18, version detection (failures are raised, not cached), version-aware SQL, and `pg_stat_statements` columns chosen by extension version |
+| `test_execute_query_lock_timeout.py` | Unit | Every query runs in a transaction with `SET LOCAL lock_timeout`; a lock timeout is retried once, then raised; other errors are not retried; extension checks use the target database |
+| `test_quote_relation_names.py` | Unit | Table sizes are taken by OID through the lock-aware helpers, never from unquoted names or name-to-`regclass` casts |
+| `test_relationship_type_filter.py` | Unit | `get_table_relationships` shows only the sections of `relationship_type` and rejects unknown values without querying |
+| `test_constraint_info_schema_join.py` | Unit | `get_table_schema_info` constraint and column-key queries are scoped to the requested table |
+| `test_table_schema_info_namespace_join.py` | Unit | `get_table_schema_info` table and index queries join `pg_class` by schema |
+| `test_bgwriter_null_columns.py` | Unit | `get_bgwriter_stats` on PostgreSQL 17+ reports checkpoint columns of the bgwriter row as NULL, not 0 |
+| `test_io_stats_null_counters.py` | Unit | `get_io_stats` and `get_table_io_stats` handle NULL I/O counters in sums and hit ratios |
+| `test_io_stats_null_order.py` | Unit | `get_io_stats` and `get_per_backend_io_stats` do not rank rows with NULL sums first |
+| `test_per_backend_wal_pg18.py` | Unit | `get_per_backend_io_stats` WAL query uses only PostgreSQL 18 columns |
+| `test_wait_events_filter.py` | Unit | `get_wait_events` applies `wait_event_type` to the session summary |
+| `test_wal_status_standby_unit.py` | Unit | `get_wal_status` picks the replay LSN on a standby and the current LSN on a primary |
+| `test_hours_since_vacuum.py` | Unit | `hours_since_*` columns use total hours, not the hour component of an interval |
+| `test_format_time_ms.py` | Unit | Output formatting reads `*_exec_time` and `*_blk_*_time` values as milliseconds and other time and duration columns as seconds |
+| `test_section_query_failures.py` | Unit | A failing optional section shows its error in the tool output |
+| `test_tool_schema_null_defaults.py` | Unit | Every tool argument that defaults to null also accepts null |
+| `test_server_instructions.py` | Unit | Server instructions reach clients within the length limit, and no MCP prompts are exposed |
+| `test_transport_run.py` | Unit | `main()` passes the expected transport arguments to `mcp.run()` |
+| `test_changelog.py` | Unit | CHANGELOG generation from a faked git history |
+| `test_release.py` | Unit | Release version checks, release notes, GitHub release publication (without GitHub writes), and the MCPB manifest and workflow |
+
+`uv run pytest` automatically starts the Docker test containers, waits for them to be fully initialized, runs all tests, then tears everything down (`docker compose down -v`). The containers are PostgreSQL 12–18 (`tests/docker/docker-compose.test.yml`) and, for each version, three connection poolers in front of it (`tests/docker/docker-compose.pooler.yml`) and a streaming standby (`tests/docker/docker-compose.standby.yml`): 35 containers in all. The poolers are PgBouncer in transaction pooling mode and Pgpool-II in raw mode, both built from `alpine:3.22` with the Alpine packages, and ProxySQL 3.0 (image `proxysql/proxysql:3.0.13`). The first run builds and pulls these images, which needs network access.
 
 ```bash
 # Run all tests (unit + integration) — Docker is managed automatically
@@ -1294,14 +1339,26 @@ uv run pytest tests/test_tool_schema_null_defaults.py -v
 uv run pytest tests/test_tools_integration.py -v
 ```
 
-> **Note**: Docker must be running for integration tests. The test stack uses ports 5412–5418 (PG 12–18).
+Reading the results:
 
-To run the integration tests without Docker, start PostgreSQL yourself on one or more of those ports (user `postgres`, password `testpass`, database `testdb` loaded with `tests/docker/init-test-db.sql`, `pg_stat_statements` preloaded) and set `MCP_TEST_SKIP_DOCKER=1`. Versions with no server on their port are skipped:
+- Each `-v` line ends with the test's result (`PASSED`, `FAILED`, `SKIPPED`, `ERROR`) and the run's progress (`[ 94%]`). The percentage is only how far the run has got, not a result.
+- The last line is the summary, for example `2073 passed, 35 skipped in 299.92s`. The run succeeded when it shows no `failed` or `error` count; failing tests are listed above it with their errors.
+- Skipped tests are expected: version-specific tests skip on older PostgreSQL versions, and pooler or standby tests skip when those services are not running. `-rs` lists each skipped test with its reason:
+
+```bash
+uv run pytest -rs
+```
+
+> **Note**: Docker must be running for integration tests. The test stack uses host ports 5412–5418 (PG 12–18), 5512–5518 (standbys), 6412–6418 (PgBouncer), 9912–9918 (Pgpool-II) and 6112–6118 (ProxySQL); the last two digits are the PostgreSQL major version.
+
+To run the integration tests without Docker, start PostgreSQL yourself on one or more of those ports (user `postgres`, password `testpass`, database `testdb` loaded with `tests/docker/init-test-db.sql`, `pg_stat_statements` preloaded) and set `MCP_TEST_SKIP_DOCKER=1`. Versions, poolers and the standby with no server on their port are skipped:
 
 ```bash
 # Example: only PostgreSQL 16 on port 5416
 MCP_TEST_SKIP_DOCKER=1 uv run pytest tests/test_tools_integration.py -k PG16 -v
 ```
+
+If PostgreSQL 12–18 are already running, the containers are not started or removed, so the pooler and standby tests run only if those services are running too.
 
 ### Version Compatibility Testing
 
@@ -1320,23 +1377,6 @@ The MCP server automatically adapts to PostgreSQL versions 12-18. To test across
 - Sensitive information (passwords) are masked in outputs
 - No direct SQL execution - only predefined queries
 - Follows principle of least privilege
-
----
-
-## Contributing
-
-🤝 **Got ideas? Found bugs? Want to add cool features?**
-
-We're always excited to welcome new contributors! Whether you're fixing a typo, adding a new monitoring tool, or improving documentation - every contribution makes this project better.
-
-**Ways to contribute:**
-- 🐛 Report issues or bugs
-- 💡 Suggest new PostgreSQL monitoring features
-- 📝 Improve documentation 
-- 🚀 Submit pull requests
-- ⭐ Star the repo if you find it useful!
-
-**Pro tip:** The codebase is designed to be super friendly for adding new tools. Check out the existing `@mcp.tool()` functions in `mcp_main.py`.
 
 ---
 
@@ -1546,11 +1586,13 @@ from .functions import (
 
 #### 5. **Test Your Tool**
 
-```bash
-# Local testing with MCP Inspector
-./run-mcp-inspector-local.sh
+Add unit or integration tests for the tool (see [Running Tests](#running-tests)), then run them:
 
-# Or test with Docker stack
+```bash
+uv run pytest tests --ignore=tests/test_tools_integration.py   # unit tests
+uv run pytest                                                  # all tests (Docker)
+
+# Try it with the Docker stack
 docker compose up -d
 docker compose logs -f mcp-server
 
@@ -1574,6 +1616,12 @@ docker compose logs -f mcp-server
 For version-aware queries or extension-dependent features, see existing tools like `get_pg_stat_statements_top_queries` for reference patterns.
 
 That's it! Your custom tool is ready to use with natural language queries through any MCP client.
+
+---
+
+## Contributing
+
+Bug reports, new monitoring tools, tests, and documentation improvements are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the development setup, the rules for writing tools, the tests to run, and the pull request process. Report security vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
 ---
 

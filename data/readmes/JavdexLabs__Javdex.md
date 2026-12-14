@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  以番号为核心 · 本地优先 · Windows / macOS / Linux · 可选 NAS 部署
+  厂商制作与个人拍摄 · 本地优先 · Windows / macOS / Linux · 可选 NAS 部署
 </p>
 
 <p align="center">
@@ -33,13 +33,14 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/library.webp" alt="媒体库：竖版封面浏览、搜索、筛选与排序" width="1200">
+  <img src="docs/images/library.webp" alt="液态玻璃白天模式下的媒体库，横版封面显示清晰度标签，顶部可搜索、筛选和排序" width="1200">
 </p>
 
-<p align="center"><sub>截图来自当前版本，影片、人物与图片均为虚构演示资料。</sub></p>
+<p align="center"><sub>影片、人物与图片均为虚构演示资料。</sub></p>
 
 ## 为什么选择 Javdex
 
+- **个人拍摄媒体库**：支持按文件直接导入无番号的个人拍摄、自拍与独立创作者作品，自动补齐封面或手动选帧；影片详情支持整理播放版本与分盘，在内置播放器和 Web 中切换分盘或连续播放。
 - **扫描即建库**：选好目录，自动识别文件名中的番号，跳过样片和预告，也支持直接以文件名作为番号导入；本地视频、STRM、直链、网页、Magnet、ED2K 都能挂到同一部影片下。
 - **一键补齐与翻译资料**：通过刮削插件获取标题、封面、样张、演员与标签，支持按字段组合来源、刮削后自动翻译与后台批量翻译（可对照编辑或直接应用）；不确定的结果进入“任务中心 → 待确认”，不会静默覆盖。
 - **内置原生播放**：基于 libmpv，支持音轨、外挂与内嵌字幕、倍速、续播和底部迷你播放器；也可随时改用外部播放器。
@@ -50,7 +51,7 @@
 - **NAS 常驻与多端观看**：单个 Docker 容器持续扫描，多台电脑授权连接；开启网页服务后，手机、平板和电视既可用浏览器直接观看，也可通过只读 Jellyfin 接口接入 Infuse、网易爆米花等播放器（支持原片串流与外挂／AI 字幕）。
 
 <p align="center">
-  <img src="docs/images/video-detail.webp" alt="影片详情：封面、主题背景、评分、演员、简介和关联资源" width="1000" loading="lazy">
+  <img src="docs/images/video-detail.webp" alt="液态玻璃夜晚模式下的影片详情，展示封面、背景、评分、演员、简介、播放版本和影片资源" width="1200" loading="lazy">
 </p>
 
 ## 下载
@@ -71,7 +72,7 @@
 
 1. **创建媒体库**：打开“设置 → 媒体库”，新建媒体库并选择影片所在目录。
 2. **扫描影片**：创建时勾选立即扫描，或稍后在媒体库设置中手动扫描。
-3. **补齐资料**：在“设置 → 刮削插件”选择来源，对影片执行单部或批量刮削，也可按需开启批量翻译。
+3. **补齐资料**：在“设置 → 刮削来源”选择来源，对影片执行单部或批量刮削，也可按需开启批量翻译。
 4. **开始观看**：浏览影片与演员，加入收藏或稍后观看，点开即用内置播放器播放。
 
 详细步骤见 [5 分钟首次建库指南](https://javdexlabs.github.io/Javdex/getting-started/quickstart/)。
@@ -87,7 +88,7 @@
 两种资料库可通过“备份与恢复”互相导入。各模式的能力边界见 [选择运行模式](https://javdexlabs.github.io/Javdex/getting-started/choose-mode/)。
 
 > [!IMPORTANT]
-> 跨版本升级前请先退出程序并完整备份数据与图片目录。新版首次启动可能会单向升级数据库，升级后的数据不能再交给旧版打开；Docker 服务端从 0.9.3 及更早版本升级至 0.9.4 需更换镜像（从 0.8.0 升级还需新增 `/program` 卷）。请先阅读 [升级与兼容性](https://javdexlabs.github.io/Javdex/operations/upgrade-and-compatibility/)。
+> 跨版本升级前请先退出程序并完整备份数据与图片目录。0.10.0 会将 0.9.4 的资料库从 schema 22 升至 23。回退需要恢复升级前备份。Docker 服务端从 0.9.3 及更早版本升级至 0.10.0 需更换镜像（从 0.8.0 升级还需新增 `/program` 卷）。请先阅读 [升级与兼容性](https://javdexlabs.github.io/Javdex/operations/upgrade-and-compatibility/)。
 
 ## 文档
 

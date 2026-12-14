@@ -147,7 +147,7 @@ Set `--batch-storage-dir` to a private local directory and restart the gateway w
 .venv/bin/full-silicon serve --models gemma4 --batch-executor fast-worker --batch-storage-dir "$HOME/.local/state/full-silicon/batches"
 ```
 
-The gateway saves inputs, completed rows and worker job IDs before publishing results. Poll the original batch ID after restart. It reconnects to submitted jobs, preserves output order and honors cancellation on both batch APIs. A shutdown leaves durable work resumable. If a submission might have succeeded but its identity or process exit cannot be verified, the gateway holds the batch for reconciliation. Check `fast-worker status --why --all` and the gateway log. Keep the journal and worker artifacts intact. Local execution can repeat an interrupted, uncommitted chunk. Omitting the directory keeps the original temporary storage behavior.
+The gateway saves inputs, completed rows and worker job IDs before publishing results. Poll the original batch ID after restart. It reconnects to submitted jobs, preserves output order and honors cancellation on both batch APIs. A shutdown leaves durable work resumable. If a submission might have succeeded but its identity or process exit cannot be verified, the gateway holds the batch for reconciliation. Check `fast-worker status --why --all` and the gateway log. Keep the journal and worker artifacts intact. The gateway records local calls before execution. An interrupted group without committed results is reported as an error to prevent replay. Older local or automatic batches can lack enough information to resume. Follow the [rollback procedure](docs/WORKLOAD_ROLLBACK.md) before changing builds. Omitting the directory keeps the original temporary storage behavior.
 
 Treat this directory as sensitive. It contains prompts and results. Active inputs stay pinned. Terminal batch records and generated files become eligible for cleanup after 24 hours when new work is admitted. Delete public uploads with the Files API after use. Stored batch Responses follow the response store's expiry and deletion rules. Single-request conversation history outside a batch remains in memory.
 
@@ -283,17 +283,12 @@ Start the server with `--prefix-disk-dir "$HOME/.cache/full-silicon/prefix" --pr
 # Single-machine zero-config (auto-starts a local loopback daemon; local --sync none auto-pins to this Mac)
 .venv/bin/fast-worker run --profile bench --label "medium-2m" -- make bench-medium-2m
 .venv/bin/fast-worker run --profile cpu --pausable -- .venv/bin/pytest -q packages/fast-worker/tests
-.venv/bin/fast-worker submit --profile gpu --tag sweep-1 --dedupe-key sweep-1 -- .venv/bin/python scripts/stage0_probe.py
-.venv/bin/fast-worker wait --tag sweep-1 --json
+.venv/bin/fast-worker submit --profile express --tag hw-check --dedupe-key hw-check-1 -- make hw-check
+.venv/bin/fast-worker wait --tag hw-check --json
 .venv/bin/fast-worker status --why
-
-# Two-Mac LAN / Tailscale mode (pull-only HTTP agent; zero inbound SSH needed on remote Macs)
-.venv/bin/fast-worker up --bind 0.0.0.0 --port 7842 --token-file "$HOME/.config/fast-worker/token" --base-repo-dir "$PWD"
-.venv/bin/fast-worker agent --coordinator http://<coord-host>:7842 --token-file "$HOME/.config/fast-worker/token" --base-repo-dir "$PWD"
-.venv/bin/fast-worker run --profile gpu --require has_nax=true --sync bundle --cow-overlay -- .venv/bin/python scripts/stage0_probe.py
 ```
 
-See [packages/fast-worker/README.md](packages/fast-worker/README.md) for profiles (`bench`, `gpu`, `express`, `cpu`, `mem-heavy`, `ane`), live knobs, `fast-worker gc`, Row-61 receipts, and macOS/Linux service setup.
+For a LAN or Tailscale deployment, follow the [multi-machine setup and bundle example](packages/fast-worker/README.md#multi-machine-lab-mode). The worker guide also covers profiles, live tuning, and Row-61 receipts.
 
 ## Agent guides & skills
 

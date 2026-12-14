@@ -114,7 +114,7 @@ This is an independent community project, not affiliated with or endorsed by Dra
 
 ## Install
 
-1. Download **`DT-Hub-2.4.0-macOS-arm64.dmg`** from the [latest release](https://github.com/EXistenz-78/dt-hub/releases/latest).
+1. Download **`DT-Hub-2.4.1-macOS-arm64.dmg`** from the [latest release](https://github.com/EXistenz-78/dt-hub/releases/latest).
 2. Open it and drag **DT Hub.app** into `/Applications`. The disk image also holds the licence and notes of the server (the `Docs` folder).
 3. Read **First launch** below before you open it.
 4. Optional: add the plug-ins (they are in the same release, see [`Plugins/`](Plugins/README.md#install)).
@@ -126,7 +126,7 @@ The image server is inside the app, so there is nothing else to install (see [Th
 
 At launch DT Hub asks GitHub, once, whether the [latest release](https://github.com/EXistenz-78/dt-hub/releases/latest) is newer than what you have (at every launch; switch it off in **Preferences › Updates**, where **Check now** also lives). It reads one small file, `dthub-release.json`, from the release. No account, no API token, and nothing of yours is sent. If GitHub cannot be reached it stays quiet and tries again at the next launch.
 
-When something is newer, a banner under the header says so: DT Hub itself, and the plug-ins you have installed whose version is higher (a plug-in you do not have is never offered by the banner). **Preferences › Plug-ins › Available in the repository** lists every plug-in of the latest release: **Install** a new one or **Update** an installed one in one click, with the same checks; **Add…** and dragging a `.dthubplugin` still install by hand. **Details…** shows what would be downloaded, from where and how much; nothing is downloaded until you press **Download and install**. **Later** hides the banner until a newer version comes out.
+When something is newer, a banner under the header says so: DT Hub itself, and the plug-ins you have installed whose version is higher (a plug-in you do not have is never offered by the banner). **Preferences › Plug-ins** shows one list, by name, of the plug-ins you have and of every plug-in of the latest release: an installed one has its switch and its trash button (and **Update** when there is a newer version), the others have **Install**, all in one click with the same checks; **Add…** and dragging a `.dthubplugin` still install by hand. **Details…** shows what would be downloaded, from where and how much; nothing is downloaded until you press **Download and install**. **Later** hides the banner until a newer version comes out.
 
 Each file is checked against the sha256 in the release before it is unpacked. A plug-in is installed the same way as with **Add…** (it takes effect at the next launch). The app replaces itself in place after `codesign` accepts the new copy, keeps the old one in the Trash, and offers **Restart now**; if its folder cannot be written, the new app is left in your Downloads folder and shown in Finder. A release made without the manifest (0.9.0 and older) is simply not offered.
 
@@ -288,7 +288,7 @@ The interface of the app and of the plug-ins is available in **English and Itali
 
 > **Video (in development).** Support for video models (MiniMax H3, LTX-2.3) is still under development: some functions may not work as expected.
 
-Version 2.4.0, used daily by its author. Feedback, bug reports and ideas are welcome: open an [Issue](../../issues).
+Version 2.4.1, used daily by its author. Feedback, bug reports and ideas are welcome: open an [Issue](../../issues).
 
 ## License
 

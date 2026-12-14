@@ -300,6 +300,10 @@ The current phase is deliberately narrow: preserve frozen evidence, correct stru
 
 No new domain, language, frontend, or existing-repository mode is required to close this phase.
 
+## External listings
+
+- [Awesome AI Coding Tools: Coding Agents](https://github.com/ai-for-developers/awesome-ai-coding-tools#coding-agents) added Derivative on [18 September 2026](https://github.com/ai-for-developers/awesome-ai-coding-tools/pull/634).
+
 ## License
 
 Derivative is released under the [MIT License](LICENSE).

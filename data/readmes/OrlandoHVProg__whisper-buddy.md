@@ -1,35 +1,47 @@
-<p align="center">
-  <img src="docs/media/whisperbuddy-banner.webp" alt="WhisperBuddy" width="100%">
-</p>
-
-<p align="center"><strong>Asistente de reuniones para macOS. Interfaz y transcripción local en español e inglés.</strong></p>
+# WhisperBuddy · Transcripción local de reuniones para macOS
 
 <p align="center">
-  <a href="https://github.com/OrlandoHVProg/whisper-buddy/releases/latest"><strong>Descargar para Mac</strong></a> ·
-  <a href="#primera-reunión">Empezar</a> ·
-  <a href="docs/DEVELOPMENT.md#compilar-desde-una-clonación-limpia">Compilar</a> ·
-  <a href="https://whisperdev.es/">WhisperDev</a> ·
-  <a href="README.en.md">English</a>
+  <img src="docs/media/whisperbuddy-banner.webp" alt="WhisperBuddy de WhisperDev" width="100%">
 </p>
 
-WhisperBuddy transcribe el micrófono y el audio de la llamada por separado. Mientras conversas, puedes preguntar qué se acordó o pedir una sugerencia para responder. Las citas te llevan al minuto de la reunión, a una página de PDF, a una nota Markdown o a una línea de un repo que hayas autorizado.
+**WhisperBuddy es el asistente de reuniones y entrevistas de código abierto de [WhisperDev](https://whisperdev.es/#whisperbuddy).** Transcribe en tu Mac el micrófono y el audio de la llamada por separado, en español e inglés. Durante la conversación puedes preguntar qué se acordó y abrir la cita para comprobar el minuto, la página de un PDF o la línea de código.
 
-![Una reunión ficticia con transcripción bilingüe y una respuesta que cita el acuerdo de 30 días y la propuesta pendiente de 90 días](docs/media/whisperbuddy-live.webp)
+[**Descargar para Mac**](https://github.com/OrlandoHVProg/whisper-buddy/releases/latest) · [Novedades de la 0.1.52](https://github.com/OrlandoHVProg/whisper-buddy/releases/tag/v0.1.52) · [Ver la demo en WhisperDev](https://whisperdev.es/#whisperbuddy) · [Primera reunión](#primera-reunión) · [English](README.en.md)
 
-*En esta reunión ficticia, la respuesta cita el acuerdo de 30 días y la propuesta pendiente de 90.*
+![Reunión ficticia con la transcripción bilingüe y una respuesta que cita el acuerdo de 30 días y la propuesta pendiente de 90 días](docs/media/whisperbuddy-live.webp)
 
-[Novedades de 0.1.48](CHANGELOG.md#0148) · [Pruebas y límites conocidos](docs/validacion-mac-0.1.48.md)
+## Actas, preparación de entrevistas y búsqueda de código
+
+| Pregunta durante la llamada | Qué puedes comprobar |
+| --- | --- |
+| «¿Acordamos 30 días o 90?» | Vuelve al momento de la conversación y confirma la decisión para el acta y las tareas. |
+| «¿Qué experiencia de mi CV cubre este requisito?» | Compara el currículum en inglés con una oferta en español. Abre las páginas citadas de los PDF, incluidos los escaneos con OCR. |
+| «¿El código refleja lo que decidimos?» | Contrasta la transcripción con las notas de Obsidian o Markdown y la implementación del repositorio Git. La cita abre las líneas pertinentes. |
+
+La transcripción se ejecuta en el Mac. Para las respuestas de IA puedes usar un modelo local con Ollama o configurar Gemini con tu propia clave. Tú eliges qué fuentes pueden enviar fragmentos a Gemini. Gemini Live requiere un permiso adicional para el audio. [Datos y permisos](docs/whisperbuddy.md#proveedores) · [Reproducir las pruebas de código](src-tauri/tests/fixtures/technical-qa/README.es.md)
+
+## Qué cambia en la 0.1.52
+
+Si vienes de la 0.1.50, ahora puedes añadir PDF en cualquiera de los dos pasos de preparación y distinguir los permisos de dos archivos con el mismo nombre. En el flotante puedes reintentar cada pista de audio por separado. La respuesta y la transcripción siguen ocupando el mismo espacio.
+
+La búsqueda bilingüe local comprueba las cifras, las unidades y los periodos de cada proyecto. En 60 comparaciones inéditas entre PDF con texto, encontró ambas citas en 59 casos, frente a 49 en la versión de prueba 0.1.51. **Comprueba el dato en la página citada.** Cuando faltaba la información, el buscador devolvió pasajes con más frecuencia, tanto en texto como en escaneos. [Resultados y límites de la búsqueda en PDF](docs/validacion-mac-0.1.52.md) · [Historial de cambios](CHANGELOG.md)
 
 ## Instalar
 
-Necesitas un **Mac con Apple Silicon y macOS 14.2 o posterior**. Abre el [DMG de la última versión](https://github.com/OrlandoHVProg/whisper-buddy/releases/latest) y arrastra **WhisperBuddy** a **Aplicaciones**. El DMG tiene firma ad hoc y está sin notarizar. Consulta cómo verificar su suma y abrirlo en macOS, o construye tu propia copia. [Instalación](docs/whisperbuddy.md#abrir-en-apple-silicon) · [Compilar desde una clonación limpia](docs/DEVELOPMENT.md#compilar-desde-una-clonación-limpia).
+Necesitas un **Mac con Apple Silicon y macOS 14.2 o posterior**. Abre el [DMG de la última versión](https://github.com/OrlandoHVProg/whisper-buddy/releases/latest) y arrastra **WhisperBuddy** a **Aplicaciones**. El DMG tiene firma ad hoc y está sin notarizar. Puedes instalarlo o compilar el código sin pagar una suscripción de desarrollador de Apple. Consulta cómo verificar su suma y abrirlo en macOS, o construye tu propia copia. [Instalación](docs/whisperbuddy.md#abrir-en-apple-silicon) · [Compilar desde una clonación limpia](docs/DEVELOPMENT.md#compilar-desde-una-clonación-limpia).
+
+**¿Ya tienes WhisperBuddy?** Termina la captura antes de actualizar. [Guía de actualización](docs/whisperbuddy.md#actualizar-whisperbuddy)
+
+- **Edición comunitaria 0.1.50.** Al abrir la app, elige **Ver actualización** en la biblioteca y luego **Instalar y reiniciar**. La app verifica la firma del paquete. En **Ajustes → Actualizaciones** puedes buscar manualmente o desactivar la comprobación al inicio.
+- **0.1.48 o anterior.** Haz una copia de los datos, cierra la app e instala el nuevo DMG una vez. Actualiza los repositorios vinculados para incorporar las nuevas pistas de búsqueda.
+- **Escaneos antiguos.** Si de un PDF solo se recuperó el número de página, vuelve a adjuntar el original para que el OCR lea también el texto junto a los márgenes.
 
 ## Primera reunión
 
 WhisperBuddy sigue el idioma preferido de macOS. Puedes elegir **Sistema**, **Español** o **English** en **Ajustes → Ventana e idioma → Idioma de la interfaz**. El idioma de transcripción se elige al preparar cada reunión.
 
 1. Pulsa **Nueva reunión** y elige el idioma. Para una sesión bilingüe, descarga **Parakeet Ultra**. Para fijar español o inglés, elige **Whisper Turbo**. La descarga se hace una vez y la transcripción se ejecuta en el Mac.
-2. Elige un proveedor de asistencia. Puedes empezar con **Simulador** para probar el flujo con respuestas de ejemplo o configurar tu proveedor en **Ajustes → Asistencia**. En **Predeterminado para nuevas reuniones** puedes dejar Gemini Flash, Gemini Live u Ollama. Cada sesión conserva su proveedor y su modelo. La captura local funciona sin clave.
+2. Elige un proveedor de asistencia. Puedes empezar con **Simulador** para probar el flujo con respuestas de ejemplo o configurar tu proveedor en **Ajustes → Asistencia**. En **Proveedor por defecto** puedes dejar Gemini Flash, Gemini Live u Ollama. Cada sesión conserva su proveedor y su modelo. La captura local funciona sin clave.
 3. Pulsa **Crear e iniciar captura**. Si vas a revisar las fuentes antes de grabar, elige **Crear reunión** y luego **Iniciar captura**. Concede acceso al micrófono y al audio del sistema cuando macOS lo solicite. Comprueba los dos indicadores de audio. Usa **Responder ⌘↩** para pedir una sugerencia o **Flotante** para seguir la llamada con los dos paneles a mano.
 4. Abre **Revisar y entregar** al terminar. Confirma los acuerdos e indica cuáles pasan a tickets. **Preparar entrega** reúne transcripción, acta, tickets y brief. También puedes editar el resumen y guardarlo como PDF, Markdown o nota fechada.
 
@@ -66,6 +78,10 @@ WhisperBuddy sigue el idioma preferido de macOS. Puedes elegir **Sistema**, **Es
 | Entender el código o contribuir | [Arquitectura](docs/ARCHITECTURE.md) · [Desarrollo](docs/DEVELOPMENT.md) · [Pruebas](docs/validation.md) · [Contribuir](CONTRIBUTING.md) |
 | Informar de un problema | [Issues](https://github.com/OrlandoHVProg/whisper-buddy/issues) · [Privacidad y seguridad](SECURITY.md) |
 
+## Sobre WhisperDev
+
+[WhisperDev](https://whisperdev.es/) es el estudio independiente que desarrolla WhisperBuddy. Puedes [explorar la demo interactiva](https://whisperdev.es/#whisperbuddy) o [contribuir al proyecto](CONTRIBUTING.md). Si comunicas un fallo, usa datos ficticios.
+
 ## Licencia
 
-WhisperBuddy usa la licencia MIT y parte de NexQ v2.37.0. El proyecto conserva los avisos originales y los de las dependencias y modelos. [Licencia MIT](LICENSE.es.md) · [Procedencia](docs/provenance.md) · [Avisos de terceros](docs/licenses/README.md) · [WhisperDev](https://whisperdev.es/).
+WhisperBuddy usa la licencia MIT y parte de NexQ v2.37.0. El proyecto conserva los avisos originales y los de las dependencias y modelos. [Licencia MIT](LICENSE.es.md) · [Procedencia](docs/provenance.md) · [Avisos de terceros](docs/licenses/README.md).

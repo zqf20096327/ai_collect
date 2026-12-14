@@ -23,6 +23,33 @@ _In June 2023, I wrote the blog post [The How and Why of Reading 300 Papers in 5
 
 #### Papers Read in 2026:
 
+##### [26-12-13] [paper633]
+- Understanding the Role of the Projector in Knowledge Distillation
+ [[pdf]](https://arxiv.org/abs/2303.11098) [[annotated pdf]](https://github.com/fregu856/papers/blob/master/commented_pdfs/Understanding%20the%20Role%20of%20the%20Projector%20in%20Knowledge%20Distillation.pdf)
+- `AAAI 2024`
+- [Miscellaneous] 
+```
+Fairly interesting paper. This is the distillation method used in the G2L paper I read just before. It is indeed simple: linear projection layer on the student features, batchnorm on both student and teacher, and then this LogSum loss. Don't quite understand the theoretical analysis in Section 3, or whether that's meaningful in practice. The LogSum loss is quite interesting though, the fact that it's doing the opposite of a robust loss like L1. So there are papers using L1 or smoothL1, and papers using this LogSum, seemingly getting good results with both approaches. Which is kind of odd? Which type of loss is actually better for doing distillation? And is there an intuitive explanation why?
+```
+
+##### [26-12-13] [paper632]
+- G2L: From Giga-Scale to Cancer-Specific Large-Scale Pathology Foundation Models via Knowledge Distillation
+ [[pdf]](https://arxiv.org/abs/2510.11176) [[annotated pdf]](https://github.com/fregu856/papers/blob/master/commented_pdfs/G2L%20From%20Giga-Scale%20to%20Cancer-Specific%20Large-Scale%20Pathology%20Foundation%20Models%20via%20Knowledge%20Distillation.pdf)
+- `AAAI Workshops 2026`
+- [Computational Pathology] 
+```
+Quite interesting paper. Short paper, ~4.5 pages. They use just 1,000 slides to do the distillation, and the distillation method itself seems very simple, just a single loss applied to the final patch-level features. I'm confused about the TP53 evaluation though, because if they use 1k TCGA-BRCA slides to do the distillation, and exclude any slides used for G2L in the TP53 task, how can they still end up with 511 slides? Seems like there's probably some overlap between the slides/patients seen during training/distillation and the evaluation data for this task. So, the strong TP53 results (the only task where the student substantially outperforms the teacher) should probably be taken with a grain of salt. Nevertheless, I think the results in Table 2 seem relatively impressive, as the student is very close to or even a tiny bit better than the teacher across all tasks. And, improves the robustness index in Table 3 as well.
+```
+
+##### [26-12-13] [paper631]
+- Generative Models in Industrial Drug Discovery: Perspectives from REINVENT
+ [[pdf]](https://pubs.rsc.org/sc/article/doi/10.1039/d6sc06542b/1386871/Generative-models-in-industrial-drug-discovery) [[annotated pdf]](https://github.com/fregu856/papers/blob/master/commented_pdfs/Generative%20Models%20in%20Industrial%20Drug%20Discovery%20Perspectives%20from%20REINVENT.pdf)
+- `Chemical Science, 2026`
+- [ML for Drug Discovery]
+```
+Fairly interesting paper. Gave a pretty good overview and some background, I think it was fairly useful for me to read this.
+```
+
 ##### [26-12-11] [paper630]
 - Looped Vision Transformers Retain More of a Pathology Foundation Model per Parameter
  [[pdf]](https://www.biorxiv.org/content/10.64898/2026.12.03.771197v1) [[annotated pdf]](https://github.com/fregu856/papers/blob/master/commented_pdfs/Looped%20Vision%20Transformers%20Retain%20More%20of%20a%20Pathology%20Foundation%20Model%20per%20Parameter.pdf)
@@ -1016,36 +1043,4 @@ Interesting paper, pretty quick and easy to read. Quite impressive datasets, int
 ```
 
 ##### [25-08-16] [paper520]
-- Artificial Intelligence for Hemodynamic Monitoring With a Wearable Electrocardiogram Monitor
- [[pdf]](https://www.nature.com/articles/s43856-024-00730-5) [[annotated pdf]](https://github.com/fregu856/papers/blob/master/commented_pdfs/Artificial%20Intelligence%20for%20Hemodynamic%20Monitoring%20With%20a%20Wearable%20Electrocardiogram%20Monitor.pdf)
-- `Communications Medicine, 2025`
-- [ML for Medicine/Healthcare], [ECGs]
-```
-Interesting and really well-written paper, I enjoyed reading this. Everything is clearly explained, the medical background is interesting and easy to understand, the approach makes sense, interesting datasets etc. High-quality stuff.
-```
-
-##### [25-08-15] [paper519]
-- SensorLM: Learning the Language of Wearable Sensors
- [[pdf]](https://arxiv.org/abs/2506.09108) [[annotated pdf]](https://github.com/fregu856/papers/blob/master/commented_pdfs/SensorLM%20Learning%20the%20Language%20of%20Wearable%20Sensors.pdf)
-- `NeurIPS 2025`
-- [ML for Medicine/Healthcare], [Time Series], [Vision-Language Models]
-```
-Interesting paper, the general idea of signal-language models is definitely interesting, just not entirely sure how useful it would be in practice? The zero-shot classification capability seems like it could be useful, I think. The results in Figure 5, Table 19 and Table 20 are not overly impressive though, if you compare with the results for LSM-1 and LSM-2 in Table 2 and Table 4 in "LSM-2: Learning from Incomplete Wearable Sensor Data". SensorLM has similar performance to all the SSL baselines, which are clearly outperformed by both LSM-1 and LSM-2. I.e., it seems like the masked autoencoder approach of LSM is more effective. But of course, the signal-language approach also adds novel capabilities (in particular, zero-shot prediction), some kind of trade-off I suppose.
-```
-
-##### [25-08-15] [paper518]
-- LSM-2: Learning from Incomplete Wearable Sensor Data
- [[pdf]](https://arxiv.org/abs/2506.05321) [[annotated pdf]](https://github.com/fregu856/papers/blob/master/commented_pdfs/LSM-2%20Learning%20from%20Incomplete%20Wearable%20Sensor%20Data.pdf)
-- `arxiv, 2025-06`
-- [ML for Medicine/Healthcare], [Time Series]
-```
-Quite interesting and well-written paper, this is a direct follow-up of "Scaling Wearable Foundation Models" (LSM-1). The method difference compared to LSM-1 seems reasonable, to better handle missingness in the input data, relatively small/simple changes. The difference in performance on the downstream tasks (Table 2 and 4) is quite small indeed though. But both LSM-1 and LSM-2 clealry outperform the contrastive-based baselines (SimCLR, DINO, MSN) here at least. Not sure how much reading this paper added compared to just reading the LSM-1 paper, but still quite interesting to see Google's most recent model within this domain.
-```
-
-##### [25-08-15] [paper517]
-- Scaling Wearable Foundation Models
- [[pdf]](https://openreview.net/forum?id=yb4QE6b22f) [[annotated pdf]](https://github.com/fregu856/papers/blob/master/commented_pdfs/Scaling%20Wearable%20Foundation%20Models.pdf)
-- `ICLR 2025`
-- [ML for Medicine/Healthcare], [Time Series]
-```
-Quite
+- Artificial Intelligence for Hemodynamic Monitoring With a Wearable Electrocardiogram Monit

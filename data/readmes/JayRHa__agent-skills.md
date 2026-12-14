@@ -18,14 +18,13 @@
 
 ## Overview
 
-A collection of Agent Skills with instructions, scripts, references and examples for coding agents.
+Pick a task, inspect its `SKILL.md` and try a worked example. The local collection covers engineering, cloud, data, writing and planning.
 
+**Using Copilot?** Try the [Microsoft 365 agent skill](https://github.com/JayRHa/m365-agent-toolkit/blob/main/skills/microsoft-365-agent/SKILL.md) with a [fictional workday](https://github.com/JayRHa/m365-agent-toolkit/blob/main/examples/workday.md). The separate [toolkit](https://github.com/JayRHa/m365-agent-toolkit) includes 15 skills and packages for Cowork, Microsoft 365 and GitHub Copilot CLI.
 
+[Explore the Copilot Catalog](https://jayrha.github.io/copilot-catalog/) · [Compare a draft in Prompt Optimizer for Chrome and Edge](https://jayrha.github.io/copilot-prompt-optimizer/)
 
-Plug-and-play `SKILL.md` packages — instructions, references, scripts, and examples — that teach AI agents to do real work, from code review to career coaching.
-
-
-`74 Skills` · `10 Categories` · `460 Files` · `Open Standard` · `Community Maintained`
+`75 Skills` · `10 Categories` · `461 Files` · `Open Standard` · `Community Maintained`
 
 
 This repository is a growing library of [Agent Skills](https://agentskills.io). Each skill is a self-contained folder with a `SKILL.md` (instructions + when to use it) plus supporting **references, runnable scripts, examples, and templates**. Compatible agents — Claude Code, the Claude apps, Codex, Gemini CLI, Cursor and more — automatically discover a skill from its description and load the full body only when it's relevant, so skills are cheap until used.
@@ -33,6 +32,14 @@ This repository is a growing library of [Agent Skills](https://agentskills.io). 
 > Each skill is a folder right here in the repo root. Browse the [catalog](#skill-catalog) below — from code review and Terraform to threat modeling, interview prep, budgeting, and trip planning.
 
 ## Quickstart
+
+Try a small, read-only exercise using the [sample Intune change](https://github.com/JayRHa/foundry-labs/blob/main/examples/intune-change-briefing/change.example.json).
+
+1. Give [intune-change-review](intune-change-review/SKILL.md) the [before](https://github.com/JayRHa/foundry-labs/blob/main/examples/intune-change-briefing/before.json) and [after](https://github.com/JayRHa/foundry-labs/blob/main/examples/intune-change-briefing/after.json) snapshots. Ask “Who receives the update after this change?”
+2. Check that the review spots the move beyond a 50-device pilot, names the new exclusion and leaves the actual device count unknown.
+3. Compare the [worked example](https://github.com/JayRHa/foundry-labs/blob/main/examples/intune-change-briefing/review.example.md). Use [project-planner](project-planner/) to plan the missing checks. No tenant connection is needed.
+
+The generated catalog counts top-level skill folders. The nested `skills/xquik-social-data` directory is outside this catalog and its installation examples. Run `python scripts/gen_readme.py` after changing the collection.
 
 ### Install a skill into Claude Code
 ```bash
@@ -87,10 +94,11 @@ flowchart LR
 | [`performance-profiler`](./performance-profiler) | Systematically finds and fixes performance bottlenecks by measuring first, profiling hot paths, reducing algorithmic and I/O cost, and verifying gains with before/after benchmarks. |
 | [`error-handling-patterns`](./error-handling-patterns) | Designs robust, production-grade error handling — choosing between result types and exceptions, implementing retries with exponential backoff and jitter, applying timeouts and deadlines, adding circuit breakers, and building graceful degradation and fallbacks. |
 
-### DevOps & Cloud (10)
+### DevOps & Cloud (11)
 
 | Skill | What it does |
 | --- | --- |
+| [`intune-change-review`](./intune-change-review) | Compare two Microsoft Intune policy snapshots with a change request and flag unexpected assignment changes. |
 | [`github-actions-builder`](./github-actions-builder) | Builds reliable, fast, and secure GitHub Actions CI/CD workflows with dependency caching, build matrices, scoped secrets, concurrency control, and reusable/composite workflows. |
 | [`terraform-module-author`](./terraform-module-author) | Authors reusable, production-grade Terraform modules with clean typed variables, well-documented outputs, version pinning, state hygiene, and built-in validation. |
 | [`kubernetes-manifest-author`](./kubernetes-manifest-author) | Authors production-grade Kubernetes manifests — Deployments, Services, Ingress, probes, resource requests/limits, security contexts, and ConfigMaps/Secrets wiring — following hardening and reliability best practices. |

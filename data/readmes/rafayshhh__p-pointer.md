@@ -1,179 +1,83 @@
 ![P-Pointer](assets/p-pointer%20logo.png)
 
-# P-Pointer
+# P-Pointer 2.0
 
-An autonomous Windows desktop agent powered by the **Google Gemini Interactions API (Computer Use)** to interact with creative software and desktop workflows with layered safety guardrails.
+A supervised Windows desktop and creative operator with OpenAI, Claude and Gemini adapters, routed planning, persistent recovery, optional voice and a Qt control center. Physical actions require review; completion requires outcome verification. The MIT license, branding and original Gemini diagnostics are preserved.
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![AI Model](https://img.shields.io/badge/Model-Gemini%204%20Hydrogen-orange.svg)](https://aistudio.google.com/docs/computer-use)
-[![Automation](https://img.shields.io/badge/Engine-PyAutoGUI-green.svg)](https://pyautogui.readthedocs.io/)
+## Windows installation
 
----
+Use Python 3.11+ on an unlocked interactive desktop. The verified environment uses Python 3.15. No local GPU is required.
 
-## Overview
-
-**P-Pointer** enables Gemini Computer Use (`ENVIRONMENT_DESKTOP`) to observe your Windows desktop via screenshots, reason through multi-turn UI steps (`client.interactions.create` + `previous_interaction_id`), and safely execute mouse, keyboard, drag, and scroll actions via PyAutoGUI.
-
-Originally designed to automate creative tools such as Adobe Photoshop, P-Pointer enforces strict human-in-the-loop safety guardrails, handles Gemini-to-PyAutoGUI key translation, supports Unicode typing, and keeps Windows desktop coordinate mapping consistent.
-
----
-
-## Key Safety Guardrails
-
-P-Pointer enforces **5 mandatory layers of defense** before and during execution:
-
-| Guardrail | Mechanism | Behavior |
-| :--- | :--- | :--- |
-| **1. Emergency Kill Switch** | Global `Esc` key listener (`pynput`) | Pressing `Esc` at any moment immediately aborts execution and halts the loop. |
-| **2. Corner Failsafe** | `pyautogui.FAILSAFE = True` | Slamming the cursor into any screen corner raises `FailSafeException` and halts safely. Intentional corner clicks `(0, 0)` are offset inward by 1 px so the agent cannot self-trip. |
-| **3. Dry-Run Default** | `dry_run=True` (`--live` to actuate) | Simulates coordinates, normalized keys, drag targets, and scroll ticks without moving the mouse or typing. |
-| **4. Confirmation Prompt** | Interactive `y/n` + Gemini `safety_decision` | Prompts before live actuation (`--auto-approve` skips routine steps, but Gemini `safety_decision: require_confirmation` **always** forces user approval). |
-| **5. Hard Step Limit** | `max_steps` cap (default `5` in CLI, `1` in executor) | Bounds total actions per run to prevent runaway automation loops. |
-
----
-
-## Supported Action Catalog (`ENVIRONMENT_DESKTOP`)
-
-`src/executor.py` translates Gemini Computer Use `function_call` steps (and legacy aliases) into native Windows actions:
-
-- **Mouse Actions**:
-  - `click` / `left_click` / `click_at` — Left-click at normalized `(x, y)`
-  - `right_click` / `context_click` — Right-click context menu
-  - `double_click` / `triple_click` / `middle_click` — Selection & canvas navigation
-  - `mouse_down` / `mouse_up` — Hold and release left button (e.g., painting/drawing)
-  - `move` / `hover` / `hover_at` / `cursor_position` — Move cursor without clicking
-- **Drag & Drop**:
-  - `drag_and_drop` / `drag` / `drag_to` — Supports `start_x`/`start_y` + `end_x`/`end_y`, `destination_x`/`destination_y`, and `to_x`/`to_y`
-- **Keyboard Automation** *(with X11/Gemini key normalization)*:
-  - `type` / `type_text_at` / `write` — Click optional target `(x, y)`, honor `clear_before_typing` and `press_enter`, with clipboard fallback (`pyperclip`) for Unicode text
-  - `press_key` / `press` / `key_press` — Automatically translates Gemini tokens (`Return`, `Control`, `Escape`, `BackSpace`, `Page_Up`, `ArrowUp`, `Super_L`) into valid PyAutoGUI keys (`enter`, `ctrl`, `esc`, etc.)
-  - `key_down` / `key_up` — Modifier holds (`Control`, `Shift`, `Alt`, `Space`)
-  - `hotkey` / `keyboard_shortcut` / `key_combination` — Simultaneous chords (e.g., `["Control", "s"]` -> `ctrl+s`)
-- **Viewport & Timing**:
-  - `scroll` / `scroll_at` / `scroll_document` — Supports `direction` (`up`, `down`, `left`, `right`) + `magnitude_in_pixels` (vertical `scroll` and horizontal `hscroll`)
-  - `take_screenshot` — Refresh screenshot state cleanly in multi-turn loops
-  - `wait` — Deterministic pause (`seconds` / `duration`)
-
----
-
-## Architecture
-
-```
-P-Pointer/
-├── main.py                  # CLI entrypoint & multi-turn Observe -> Reason -> Act -> Observe loop
-├── src/
-│   ├── screen.py            # 64-bit Win32 desktop-attached capture, geometry & PNG/base64 helpers
-│   ├── agent.py             # Gemini Interactions API ComputerUseSession (gemini-4-hydrogen)
-│   └── executor.py          # Coordinate/bbox parsing, key normalization, action dispatch & 5 guardrails
-├── tests/                   # Automated offline unit test suite (no API key required)
-│   ├── test_screen.py       # Capture geometry and in-memory PNG/base64 tests
-│   ├── test_executor.py     # Key mapping, scroll/drag, safety_decision & guardrail tests
-│   ├── test_agent.py        # Key sanitization & mocked Interactions API multi-turn tests
-│   └── test_main.py         # Closed-loop orchestrator dry-run and live-turn tests
-├── test_step2.py            # Manual screen capture diagnostic
-├── test_step3.py            # Single-turn Gemini Computer Use perception test
-├── test_step4.py            # Guardrails & desktop action dry-run/interactive test
-├── requirements.txt         # Core dependencies (google-genai>=3.5.0, pyperclip, etc.)
-└── .env.example             # Environment template
-```
-
----
-
-## Installation & Setup
-
-### 1. Prerequisites
-- Windows 10 or 11 (64-bit)
-- Python 3.10+
-- A Gemini API key from [Google AI Studio](https://aistudio.google.com/app/apikey)
-
-### 2. Clone & Create Virtual Environment
 ```powershell
-git clone https://github.com/rafayshhh/p-pointer.git
-cd p-pointer
-
 python -m venv venv
-.\venv\Scripts\Activate.ps1
-```
-
-### 3. Install Dependencies
-```powershell
-pip install -r requirements.txt
-```
-
-### 4. Configure Environment
-```powershell
+.\venv\Scripts\python.exe -m pip install -r requirements-desktop.txt
 Copy-Item .env.example .env
-```
-Edit `.env` and set your API key (`.env` is strictly git-ignored):
-```env
-GEMINI_API_KEY=AIzaSy...
-# Optional overrides:
-# GEMINI_MODEL=gemini-4-hydrogen
-# GEMINI_THINKING_LEVEL=medium
+.\venv\Scripts\python.exe main.py --gui
 ```
 
----
+requirements.txt installs the CLI/provider engine; requirements-desktop.txt adds Qt, audio, Credential Manager and UI Automation. requirements-windows.txt pins the verified Windows environment. Always invoke the project virtual environment: the system Python may lack its dependencies.
 
-## Usage
+Store keys through Settings → credential vault, or environment variables / local .env. Settings JSON rejects API-key fields.
 
-### Run the Autonomous Agent (`main.py`)
-By default, `main.py` runs in **safe dry-run mode** (captures the screen, asks Gemini for the next action, and simulates without touching mouse or keyboard):
+| Provider | Key | Model setting | Implemented tool modes |
+|---|---|---|---|
+| OpenAI | OPENAI_API_KEY | OPENAI_MODEL or explicit model ID | Responses custom vision tool; native computer |
+| Claude | ANTHROPIC_API_KEY | ANTHROPIC_MODEL or explicit model ID | Messages custom vision tool; native computer toolset |
+| Gemini | GEMINI_API_KEY | GEMINI_MODEL; CLI default gemini-4-hydrogen | Interactions custom vision tool; native computer use |
+
+Choose an account-accessible model supporting the selected tool mode. Test / Models queries availability without a screenshot; listing does not certify vision/native-tool support. Provider contracts are tested offline; account/model compatibility requires live credentials. Native action batches are rejected.
+
+## Start and control tasks
+
+Choose a visible window or launch an explicitly configured application. Enter a task and start with physical control unchecked. Restore the target during the five-second countdown. Dry-run still sends observations to the selected provider but never injects input.
+
 ```powershell
-.\venv\Scripts\python.exe main.py "Open the Windows Start menu"
+.\venv\Scripts\python.exe main.py --provider openai --model YOUR_MODEL --allow-window Notepad "Write two lines in this new document"
+# Add --live for physical input; --native selects native tools.
+.\venv\Scripts\python.exe main.py --config examples/settings.json "Revise the current design" --photoshop --live
 ```
 
-Run live with interactive `y/n` approval per action:
+The GUI supports pause, fresh-observation resume, Send revision, Stop / Take over, screenshot preview, milestones, usage, encrypted history, output inspection, asset import, microphone selection and spoken updates. Esc and the PyAutoGUI corner failsafe stop input. Stop discards active recordings. Compact controls hide if Windows capture exclusion fails.
+
+Settings supports single, auto and custom routing. Roles are planner, executor, perception, creative and evaluation. Auto ranks configured capability/priority/cost/latency metadata; it does not benchmark models. Fallback requires allow_fallback plus authorized_providers. Only the selected role receives that request. See [example settings](examples/settings.json). With --config, JSON supplies task settings instead of individual CLI budget/provider flags.
+
+Action/time/token/context limits are enforced. max_usd is a conservative local request-admission budget using configured prices or reservations, **not a provider billing-account cap**. Unknown billing consumes the reservation; actual charges can exceed estimates. Image and voice utilities are outside the task ledger.
+
+persist_history / --history opts into Windows DPAPI-encrypted checkpoints. --resume ID --history or Task history resumes from a fresh observation, carries budgets and never blindly replays uncertain actions. Provider/window scope must match. --save-screenshots separately opts into plaintext local images. --all-monitors enables virtual-desktop capture with negative origins and DPI-aware mapping.
+
+## Creative work and Photoshop
+
+Enable Photoshop creative workflow for design direction, milestones, editable-layer guidance and bounded visual critique. Imported assets retain rights/provenance records and placement guidance keeps smart objects and typography separate. Output verification checks actual bytes, dimensions, hashes and optional text/time. PSD headers/screenshots cannot establish layer editability: inspect the reopened document.
+
 ```powershell
-.\venv\Scripts\python.exe main.py "Open Notepad and type Hello World" --live --max-steps 5
+.\venv\Scripts\python.exe -m src.utilities generate-image --provider openai --model YOUR_IMAGE_MODEL --prompt "An original cinematic chess asset, no lettering"
+# Optional --edit PATH uploads that source image.
 ```
 
-Common CLI flags:
-- `--live` — Enable physical mouse/keyboard execution
-- `--auto-approve` — Skip routine per-step `y/n` prompts in live mode (`safety_decision` confirmations, `Esc`, corner failsafe, and `--max-steps` remain enforced)
-- `--max-steps 8` — Cap maximum actions in the session (default `5`)
-- `--model gemini-4-argon` — Override model for the run
-- `--thinking-level high` — Set reasoning depth (`low`, `medium`, `high`, `xhigh`)
-- `--save-screenshots` — Save turn screenshots into `screenshots/` (git-ignored)
+Physical Photoshop operation is the default. The optional [UXP precision panel](photoshop-uxp/README.md) is a visibly separate, manually reviewed mode for six typed operations. It cannot execute arbitrary generated scripts.
 
----
+## Voice
 
-## Verification & Testing
+Capture starts only on Record voice command. Recordings stay in memory, are bounded to 30 seconds, and go to OpenAI after recording ends. Optional VAD stops after speech and trailing silence. Streaming text is shown; commands include stop, pause, resume, status, undo, save and export. Free-form English/Urdu task text remains reviewable before starting. Recognition quality is not verified without credentials and a microphone test.
 
-### Automated Offline Test Suite
-Run all unit tests without an API key or moving the cursor:
+Spoken updates are opt-in and labeled AI-generated. Select Windows speech for local TTS or OpenAI for generated speech. Recording interrupts playback. Realtime adapters have an explicit CLI:
+
 ```powershell
-.\venv\Scripts\python.exe -m unittest discover tests -v
+.\venv\Scripts\python.exe -m src.utilities realtime-voice --provider openai --seconds 10
+.\venv\Scripts\python.exe -m src.utilities realtime-voice --provider gemini --model YOUR_LIVE_MODEL --seconds 10
 ```
 
-### Step-by-Step Manual Harnesses
+These visibly activate the microphone, stream one bounded turn, print transcription, and never authorize desktop actions. Ctrl+C stops them. Gemini audio callbacks are available programmatically; the CLI presents text to avoid microphone feedback.
+
+## Test and troubleshoot
+
 ```powershell
-# Step 2: Screen capture & display dimensions
-.\venv\Scripts\python.exe test_step2.py
-
-# Step 3: Live Gemini Computer Use single-turn perception (requires .env)
-.\venv\Scripts\python.exe test_step3.py
-
-# Step 4: Desktop action simulation & step-limit checks (add --interactive for live click test)
-.\venv\Scripts\python.exe test_step4.py
+.\venv\Scripts\python.exe -m unittest discover -s tests -v
+node --test tests/uxp.test.js
+.\venv\Scripts\python.exe -m compileall -q src main.py
+.\venv\Scripts\python.exe -m pip check
 ```
 
----
+See [acceptance](ACCEPTANCE.md), [architecture](ARCHITECTURE.md), [security](SECURITY.md), [delivery](DELIVERY.md) and [phase status](IMPLEMENTATION.md). Mocks do not certify physical workflows or professional designs. Live API/Photoshop acceptance is blocked by prerequisites; the Notepad helper retry also failed. No successful poster/PSD is claimed.
 
-## Windows Display Scaling & Coordinates
-
-Gemini Computer Use operates on a normalized `0–999` grid regardless of screen resolution. On Windows, importing `pyautogui` initializes system DPI awareness (`SetProcessDPIAware()`), and `src/screen.py` queries `pyautogui.size()` while attached to the active input desktop so captured image dimensions and PyAutoGUI coordinates stay aligned.
-
----
-
-## Legal & Trademarks
-
-- **Experimental & Unofficial**: P-Pointer is an experimental research project exploring autonomous desktop agents.
-- **Adobe Trademark Notice**: Not affiliated with, endorsed by, or sponsored by Adobe Inc. *Photoshop* is a registered trademark of Adobe Inc.
-- **Google Gemini**: Gemini and Google GenAI are trademarks of Google LLC.
-
----
-
-## License
-
-This project is licensed under the [MIT License](LICENSE).
+For startup failures use the virtual environment and check model/key configuration. Restore the exact permitted application for focus failures. Check an unlocked desktop for black capture. Select a microphone and check Windows permissions manually for audio failures. DPAPI requires the original Windows account/machine. A stopped nonstreaming request may take until timeout to return, but cannot authorize subsequent input.

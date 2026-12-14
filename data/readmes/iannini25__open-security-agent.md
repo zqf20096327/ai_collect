@@ -7,7 +7,9 @@
 [![Python](https://img.shields.io/pypi/pyversions/open-security-agent?labelColor=0b100d)](https://pypi.org/project/open-security-agent/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-a3e635?labelColor=0b100d)](LICENSE)
 
-Open Security Agent helps you and your coding agent review a change before shipping it. Run the checks against a checkout, open the findings report, then run them again after the fix. Each finding points to the file to inspect. Built-in checks cover selected web frameworks, cryptography, Kubernetes and agent configuration. Mobile and desktop reviews also need evidence from the platform build and its tests.
+Open Security Agent helps developers and coding agents review security changes from design through deployment. Start with the rule your software must enforce. Use local reports to decide what needs attention, run your application's tests and leave the release owner a record of what changed and what remains open.
+
+**[Review a production change](docs/production-review.md)** · [Results from three production systems](docs/case-studies/README.md) · [Benchmark methods](docs/validation.md)
 
 **Try it on the sample project.** [Download the repository](https://github.com/iannini25/open-security-agent/archive/refs/heads/main.zip) and extract it. From the project root, run this command with Python 3.11 or later:
 
@@ -15,7 +17,15 @@ Open Security Agent helps you and your coding agent review a change before shipp
 python -m open_security_agent assess --scope examples/before --name demo --out ../osa-demo
 ```
 
-Open `../osa-demo/findings-report.html` to see the findings for the sample Kubernetes worker. The [pilot guide](docs/pilots.md) walks through the second scan and the fixes report.
+Open `../osa-demo/remediation-plan.md` first. It lists the documents to read, review questions and the locations behind each finding. The [worked example](docs/production-review.md#compare-the-revisions) shows how to compare both versions.
+
+### How to review a change
+
+1. **Read the design.** Pick one documented promise, such as “only the invoice owner can download it.” Record the relevant revision and who makes that decision.
+2. **Check the evidence.** Have Red question the assumption and look for an explanation that would clear the finding. Keep conflicting or missing evidence visible.
+3. **Verify the fix.** Run the application's own regression tests after the approved change. Compare the two reports and record what still needs review.
+
+[Architecture checklist and worked example](docs/security-roadmap.md) · [First run](docs/getting-started.md)
 
 [Project site](https://opensec.bernardoiannini.com/) · [Reports guide](docs/reports.md) · [Install as a plugin](#use-it-inside-your-coding-agent) · [What was measured](#what-was-measured) · [Changelog](CHANGELOG.md)
 
@@ -28,7 +38,7 @@ open-security-agent assess --scope ./my-app --out ./reports/before --name "My Ap
 # Read reports/before/remediation-plan.md, approve the plan, then apply the fixes in my-app.
 # On a monorepo add --split 'apps/*,packages' so one large part cannot make the whole run incomplete.
 open-security-agent assess --scope ./my-app --out ./reports/after --name "My App"
-open-security-agent fixes-report --before reports/before/assessment.json --after reports/after/assessment.json --out reports/fixes-report.html --manual ledger.md
+open-security-agent fixes-report --before reports/before/assessment.json --after reports/after/assessment.json --out reports/fixes-report.html
 ```
 
 `--manual` is optional: a markdown checklist of what the reviewers confirmed and fixed by hand (`- [x] M1 | medium | path:line | title | commit`), so the fix rate counts manual work next to what the analyzers verified. When the project authorizes through its own helpers (`requireOwner`, `denyUnlessAdmin`), `route-audit` learns them from the code; add names it cannot see with `--guards name1,name2` or `.osa.toml`.
@@ -36,7 +46,7 @@ open-security-agent fixes-report --before reports/before/assessment.json --after
 | Findings report | Fixes report |
 | --- | --- |
 | [![Findings report for OWASP Juice Shop](site/reports/findings-report.jpg)](https://opensec.bernardoiannini.com/reports/juice-shop-findings.html) | [![Fixes report for dvpwa](site/reports/fixes-report.jpg)](https://opensec.bernardoiannini.com/reports/dvpwa-fixes.html) |
-| Counts, severity, the types of problem in plain language, the files most affected, and each finding's location and fix. [Live example](https://opensec.bernardoiannini.com/reports/juice-shop-findings.html) · [PT](https://opensec.bernardoiannini.com/reports/juice-shop-findings-pt.html) | Fix rate, fixed, still open and new findings, progress by severity and type, and proof that the code changed for every fix. [Live example](https://opensec.bernardoiannini.com/reports/dvpwa-fixes.html) · [PT](https://opensec.bernardoiannini.com/reports/dvpwa-fixes-pt.html) |
+| Counts, severity, the types of problem in plain language, the files most affected, and each finding's location and fix. [Live example](https://opensec.bernardoiannini.com/reports/juice-shop-findings.html) · [PT](https://opensec.bernardoiannini.com/reports/juice-shop-findings-pt.html) | Fix rate, fixed, still open and new findings, progress by severity and type, and the evidence behind each closure. [Live example](https://opensec.bernardoiannini.com/reports/dvpwa-fixes.html) · [PT](https://opensec.bernardoiannini.com/reports/dvpwa-fixes-pt.html) |
 
 Each report is one self-contained HTML file in the project's design, plus a PDF written next to it by default (`--no-pdf` skips it; the plan and the final handoff get one too). Both open offline, make no network request and are available in English or Portuguese (`--lang pt`). Paths the repository's `.gitignore` excludes, such as local backups and personal agent settings, are listed as local-only instead of being analyzed (`--include-ignored` analyzes them). Comparable assessments use file hashes to measure static closure. Confirm each fix with a regression test. A risk the owner accepts goes into an exceptions file with an owner, a reason and an expiry within a year (`assess --exceptions`): the finding stays in the report and leaves the count until the exception expires. [How the reports work](docs/reports.md)
 
@@ -59,9 +69,9 @@ Bring results from scanners you already use with `--scanner trivy=trivy.json` (C
 
 ## Use it inside your coding agent
 
-Open your project in Antigravity, Claude Code, Codex, Cursor, Windsurf, GitHub Copilot, Gemini CLI, OpenCode or DeepSeek and paste:
+Open your project in Antigravity, Claude Code, Codex, Cursor, Windsurf, GitHub Copilot, Gemini CLI, OpenCode or DeepSeek and use the matching install command below. Then paste this request:
 
-> Install the Open Security Agent plugin from `https://github.com/iannini25/open-security-agent` into this project. Run `uvx open-security-agent@0.17.0 install --client all --project .` (or clone the repo and run `python3 -m open_security_agent install --client all --project <this-project>` if `uvx` is unavailable). Once installed, activate the `cybersec-discovery` skill, fingerprint this repository's stack, map trust boundaries and STRIDE threats, and lead an evidence-based Red Team review of our highest-risk controls.
+> Start with the project README, architecture decisions and API contract. Use `cybersec-discovery` to summarize the change and who can access the affected data. Show me the evidence, any conflicting information and the smallest proposed fix. Wait for approval before editing. Then run the relevant regression tests and show what remains open.
 
 | Coding agent | Install |
 | --- | --- |
@@ -77,7 +87,7 @@ Open your project in Antigravity, Claude Code, Codex, Cursor, Windsurf, GitHub C
 
 These commands install version 0.17.0 from [PyPI](https://pypi.org/project/open-security-agent/). With pip: `pip install open-security-agent==0.17.0`. Every [release](https://github.com/iannini25/open-security-agent/releases) carries the wheel, the source archive, a CycloneDX SBOM and a build provenance attestation you can check with `gh attestation verify <file> --repo iannini25/open-security-agent`. The installer never overwrites files you changed unless you pass `--force`. [Agent setup guide](docs/clients.md)
 
-The agents get ten skills (discovery, audit, architecture, web and API, infrastructure, dependencies, AI and MCP, offensive methodology, black-box execution, retest), 31 read-only MCP tools, and the knowledge base: 157 notes in 22 domains, each with primary sources and mapped to OWASP Top 10:2025, OWASP ASVS 5.0 and MITRE ATT&CK.
+The checkout contains 10 skills and 162 notes across 23 domains. The local MCP server exposes 33 tools. The [standards index](docs/standards-coverage.md) covers the knowledge directory. The search catalog also includes architecture notes. See [the client guide](docs/clients.md) for available layouts and [client validation](docs/validation.md) for tested capabilities.
 
 ## Meet the team
 
@@ -139,19 +149,31 @@ Try it without installing anything else: `uvx open-security-agent@0.17.0 demo` r
 
 ## What was measured
 
-- **Static benchmark on five public applications** (OWASP Juice Shop, pygoat, dvpwa, Vulnerable-Flask-App, Google microservices-demo) at pinned commits, every finding classified by hand. `taint-slice` found the one SQL injection in dvpwa through two functions with no false positive, all 7 pygoat lab weaknesses, and Juice Shop's login and search SQL injection; `route-audit` reports 19 of Juice Shop's 560 routes, including its known access-control challenges. Known misses are listed. [Results](docs/case-studies/static-access-control-and-taint.md)
-- **First production pilot** on a private monorepo (5 apps, 3,669 files) and its server: 82% of the first 28 actionable findings were real, 96% in the agent harness and 0 of 4 in application code; the scanner found about 6% of the 50 problems five auditor agents confirmed and none of the 5 on the server. Each problem the pilot exposed is mapped to the change it caused. [Pilot](docs/case-studies/first-production-pilot.md)
-- **Second and third production pilots** on a multi-tenant SaaS and a payments platform (Next.js, two Expo apps, nginx, Compose): 84% and 99.6% of the first-pass candidates were not actionable, and every root cause is now a regression test. [Pilots 2 and 3](docs/case-studies/pilots-2-and-3.md)
-- **Earlier case studies** on Kubernetes Goat, Juice Shop and microservices-demo record each command, the counts, and what changed in later releases. [Case studies](docs/case-studies/README.md)
-- **Kubernetes policy** against the official Pod Security Admission restricted test cases: 100% precision and 100% recall on 98 labeled Pods with the Linux profile. [Method](docs/validation.md#kubernetes-policy-benchmark)
-- **Cryptography** on 482 labeled Java cases from OWASP BenchmarkJava: cipher recall 100% with 27 false positives, hash recall 68.99% with none. [Method](docs/validation.md#independent-java-cryptography-cases)
-- **Sigma**: without PyYAML, the validator's own YAML reader produces the same result as PyYAML on every YAML file of the public SigmaHQ repository (3,802 files). [Changelog](CHANGELOG.md)
-- **Retrieval**: the expected note ranks first for 93 of 93 labeled queries, and all 3 unrelated queries return nothing. `python3 evaluation/benchmark.py` reproduces it. [Cases](evaluation/results.json)
-- **Tests**: 349 unit and integration tests run on Linux (Python 3.11 and 3.12) and Windows on every push, together with CodeQL and `evaluation/vuln_benchmark.py`. [Validation](docs/validation.md)
+### Three production reviews
+
+The project owners reported these results from private deployments. The figures describe the stated versions and review criteria. The original customer data stays private.
+
+| System | First pass | What changed in the review process |
+| --- | --- | --- |
+| [Five-application monorepo](docs/case-studies/first-production-pilot.md) · 0.13.0 | Reviewers confirmed 23 of 28 candidates. All 23 were in the agent configuration or tooling. | Track application and agent findings separately. Require direct evidence for deployed services. |
+| [Multi-tenant SaaS](docs/case-studies/pilots-2-and-3.md) · 0.15.0 | Reviewers marked 65 of 77 candidates as non-actionable. | Check framework behavior and report incomplete analysis before interpreting totals. |
+| [Payments platform](docs/case-studies/pilots-2-and-3.md) · 0.16.0 | 236 of 237 candidates were non-actionable as originally stated. Reviewers recorded about 30 fixes across the broader review. | Preserve manual decisions alongside automated results and record which checks were repeated. |
+
+The follow-up regression tests use synthetic examples. Updated precision on those three private deployments remains unmeasured.
+
+### Published benchmarks
+
+| Scope | Recorded result |
+| --- | --- |
+| [Kubernetes Restricted v1.35](docs/validation.md#kubernetes-policy-benchmark) | The Linux profile classified 76 rejected and 22 accepted fixtures correctly. One Windows fixture was outside that profile. |
+| [OWASP BenchmarkJava](docs/validation.md#independent-java-cryptography-cases) | Across 482 cases, cipher recall was 100% with 27 false positives. Hash recall was 68.99% with zero false positives. |
+| [Knowledge retrieval](evaluation/results.json) | The expected note ranked first on 100 of 100 labeled searches. All three unrelated queries returned no matches. This measures search relevance. |
+
+[Public application studies](docs/case-studies/README.md) · [Test scope and reproduction](docs/validation.md) · [Latest CI runs](https://github.com/iannini25/open-security-agent/actions)
 
 ## Limits
 
-**What it does not cover.** Mobile apps (Expo, React Native), Caddy and Traefik, and dependency advisories unless you import a scanner export (`--scanner osv=...`) are not analyzed yet. Business logic, object-level authorization beyond neighbouring-route differences, and data-protection duties (LGPD, GDPR) need a reviewer; in the first production pilot they held most of the real problems. The running server is outside static analysis: collect `sshd -T`, `ufw status verbose` and `ss -tlnH` output for `host-evidence`. Treat a 100% fix rate as "every finding this scan can see is closed", not as "the software is secure".
+**Coverage boundaries.** Mobile apps (Expo, React Native), Caddy and Traefik, and dependency advisories unless you import a scanner export (`--scanner osv=...`) are not analyzed yet. Business logic, object-level authorization beyond neighbouring-route differences, and data-protection duties (LGPD, GDPR) need a reviewer; the first production review found most of its confirmed issues through manual review. The running server is outside static analysis: collect `sshd -T`, `ufw status verbose` and `ss -tlnH` output for `host-evidence`. Treat a 100% fix rate as "every finding this scan can see is closed", not as "the software is secure".
 
 The static analyzers read source code; they do not run it. `authz-replay` tests only loopback servers (or an exact `--authorized-host` for local container testing) using benign requests and environment-supplied credentials, and `public-response` sends at most one `HEAD /` request without following redirects. Dynamic dispatch, reflection and Helm templates are not rendered. Confirm each static candidate at its location, cover the fix with a regression test, and test runtime behaviour only within an authorized engagement.
 

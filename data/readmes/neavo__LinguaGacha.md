@@ -11,7 +11,7 @@
 - [ [中文](./README.md) | [English](./README_EN.md) | [日本語](./README_JA.md) | [한국어](./README_KO.md) | [Deutsch](./README_DE.md) | [Português](./README_PT.md) | [Tiếng Việt](./README_VI.md) ]
 
 ## 📢 概述
-- [LinguaGacha](https://github.com/neavo/LinguaGacha) (/ˈlɪŋɡwə ˈɡɑːtʃə/)，翻译特化的次世代 `AGENT Harness`
+- [LinguaGacha](https://github.com/neavo/LinguaGacha) (/ˈlɪŋɡwə ˈɡɑːtʃə/)，翻译特化的次世代 `AGENT Harness`　　👉👉 [视频介绍](https://www.bilibili.com/video/BV1b1C2zgENi) 👈👈
 - `一键`
   - 生肉进，熟肉出
   - 无需人工介入，全自动多语言互译
@@ -55,7 +55,8 @@
   - `ASMR` `动画` `影视剧` `动态漫画`
 - 游戏引擎
   - `MTool` `Tyrano` `Godot` `RenPy` `WOLFRPG` `GALGAME` `RPGMAKER` `ACTION GAME MAKER`
-  - `Unity` `Naninovel` `Kirikiri` `SRPG Studio` `RPG Developer Bakin` `LiveMaker` `RealLive` `Escude`
+  - `Unity` `Naninovel` `Kirikiri` `SRPG Studio` `RPG Developer Bakin` `RealLive` `Escude`
+  - `Bruns` `YU-RIS` `Selene` `Artemis` `LiveMaker`
 
 ## 🛸 基本流程
 - 从 [发布页](https://github.com/neavo/LinguaGacha/releases) 下载应用
@@ -96,12 +97,12 @@
 - 你可以在 [Wiki](https://github.com/neavo/LinguaGacha/wiki) 找到各项功能的更详细介绍
 
 ## 📅 近期更新
-- 20261212 v0.148.1
-  - `GPT-6.3-Astra` 模型配置
-  - `灵瓜娘` 会跳了 …! [#1206](../../issues/1206)
-  - `LiveMaker` 引擎格式技能 [#1209](../../issues/1209)
-  - `图片` 和 `音视频` 的识别速度和准确度显著提升 [#1207](../../issues/1207) [#1211](../../issues/1211)
-  - 修复与改进 [#1205](../../issues/1188) [#1208](../../issues/1190) [#1212](../../issues/1212)
+- 20261213 v0.149.0
+  - 新增 `GALGAME` 类格式技能
+    - `Bruns` [#1218](../../issues/1218) `YU-RIS` [#1215](../../issues/1215)
+    - `Selene` [#1219](../../issues/1219) `Artemis` [#1221](../../issues/1221)
+  - 显著加强音频翻译时间轴的准确性 [#1214](../../issues/1214)
+  - 修复与改进 [#1216](../../issues/1216) [#1220](../../issues/1220)
 
 ## ❓ 常见问题
 - 可以不使用 `AGENT` 翻译吗\

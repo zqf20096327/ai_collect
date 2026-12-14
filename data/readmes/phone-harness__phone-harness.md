@@ -120,6 +120,35 @@ phone-harness cloud reservations cancel ID   # leave the queue; the deposit stil
 
 `--type` is `iphone` or `iphone-esim`, and `--plan` is `monthly` or `annual`. Reservations are for iPhones only (with or without eSIM). Cloud Android emulators are on the $20 plan and are not reserved. The plan starts when a phone is handed over; the deposit comes off its first bill and is then no longer refundable. An account can have five unpaid reservations an hour, and cancelling one does not free a place.
 
+A cloud iPhone can also send and receive iMessages: iMessage only, no SMS. Phone Harness switches it on for each phone on request, free. Recipients see a message come from the phone's number when it has an eSIM, and otherwise from its Apple Account's email address.
+
+```bash
+phone-harness cloud imessage request                  # ask for iMessage on the account's iPhone
+phone-harness cloud imessage setup                    # once it is on: pair the phone, once
+phone-harness cloud imessage send ios +14155550123 "On my way"
+phone-harness cloud imessage list                     # what it sent and received, newest first
+phone-harness cloud imessage watch                    # each text that arrives, as one line of JSON
+```
+
+To receive texts, nothing has to be hosted: `watch` prints each message that arrives, once, as one line of JSON on stdout, and nothing else (notes and errors go to stderr). Each read waits on the API until a message arrives. `watch` is `list --follow --json`, and `phone-harness imessage watch` is short for `phone-harness cloud imessage watch`. It runs until Ctrl-C, or until what reads it goes away:
+
+```bash
+phone-harness imessage watch | head -n 1      # wait for the next text, print it, and end
+```
+
+A script reads the messages line by line:
+
+```python
+import json, subprocess
+
+watch = subprocess.Popen(["phone-harness", "cloud", "imessage", "watch"], stdout=subprocess.PIPE, text=True)
+for line in watch.stdout:               # one new message a line, as it arrives
+    message = json.loads(line)
+    print(message["from"], message["text"])
+```
+
+`list --follow` waits for new messages the same way and prints each once, as it arrives, in a table; with `--json`, stdout is JSON Lines, as from `watch`.
+
 ## How it works
 
 Every phone sits behind the same helpers, so a script written for one runs on the others.

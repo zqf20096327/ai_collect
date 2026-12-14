@@ -372,8 +372,8 @@ to the consuming command, for example `jfp show idea-wizard --prompt-source regi
 Registry lookups use the installed public catalog and work offline; the default
 lookup and `--prompt-source local` continue to include local overrides.
 Ordinary searches and `--local` use the installed catalog without signing in or
-contacting the account service. Offline account snapshots remain a Bun CLI
-feature; native account searches require a connection.
+contacting the account service. Use `jfp sync` to make your account library
+available to explicit offline commands as described below.
 
 Native exports accept account prompt IDs alongside public/local IDs. The default
 lookup tries the installed catalog first, then a user document for UUIDs, and
@@ -391,6 +391,97 @@ Private documents stay out of the installed SQLite catalog, retain their account
 attribution, and are checked against the active session before publication.
 `--all`, curated bundles, and workflows continue to use the installed catalog;
 account exports require explicit prompt IDs.
+
+### Native account sync and offline use
+
+The Rust CLI downloads a complete owned, saved, and pack library with `jfp sync`.
+It keeps full template definitions, including authored input constraints and
+guidance, in a separate private SQLite snapshot. Every page must validate before
+the new snapshot replaces the previous one. A failed download or a session
+change leaves the last complete snapshot usable; a successful empty download
+removes stale entries.
+
+```bash
+jfp sync
+jfp sync --status --json
+jfp list --saved --offline
+jfp search "release review" --mine --saved --offline --json
+jfp search "release review" --all --offline
+```
+
+Offline search results return `promptSource: "cache"`. Pass that source to
+`show`, `render`, `copy`, or `export` to use the exact cached template without a
+network request or a local scratchpad override. For an ID stored in `PROMPT_ID`:
+
+```bash
+jfp show "$PROMPT_ID" --prompt-source cache --json
+jfp render "$PROMPT_ID" --prompt-source cache --PROJECT=Atlas
+jfp export "$PROMPT_ID" --prompt-source cache --inputs inputs.json --stdout
+```
+
+Each native snapshot is bound to its API endpoint and account. Stored login
+sessions keep their snapshot across token rotation; an environment `JFP_TOKEN`
+gets its own one-way fingerprint. Offline reads can use an expired local session
+without trying to refresh it. They require a matching complete snapshot and
+check that the selected session has not changed before returning private data.
+Run `jfp sync` online when the requested account has no complete snapshot.
+Use `jfp sync --force` to repair an incomplete or invalid snapshot row; the
+replacement still requires a complete successful download.
+
+Native snapshots live under the configured `library/native/` directory. They do
+not enter the public `jfp.db`, its JSONL backups, or the Bun CLI's JSON snapshot.
+The native commands use explicit offline selection; they do not hide rejected
+online requests by silently substituting cached data.
+
+Account template constraints are validated for both online and cached use.
+Server-authored file defaults are discarded: provide a file path explicitly
+when preparing a file input, so downloading a template cannot choose a file on
+your machine.
+
+### Native bookmarks
+
+The Rust CLI can save and remove public or account prompts, with personal labels
+and a rating. Labels belong to the bookmark; the prompt's authored tags stay
+separate. Ratings accept half-point increments from 0 to 5, or `none` to clear.
+
+```bash
+jfp save idea-wizard --labels planning,reuse --rating 4.5
+jfp save "$PROMPT_ID" --clear-labels --rating none
+jfp unsave "$PROMPT_ID"
+jfp list --saved --offline --json
+```
+
+A confirmed save updates an existing complete native snapshot, including the
+full template and bookmark metadata. Removing a bookmark retains any owned or
+pack membership for the same prompt. These changes serialize with sync and
+preserve the timestamp of the last complete download. If the remote mutation
+succeeds but the local snapshot cannot be updated, the command reports success
+with a cache warning; run `jfp sync` to reconcile offline use. Saving one prompt
+does not create a complete account snapshot. Public IDs select the installed
+catalog even when a scratchpad prompt shadows that ID.
+
+### Native collections
+
+Use the Rust CLI to list, inspect, create, and populate account collections.
+Collection names can contain spaces or other Unicode characters.
+
+```bash
+jfp collections
+jfp collections create "Release review" --description "Prompts for the next release"
+jfp collections add "Release review" idea-wizard
+jfp collections "Release review" --add "$PROMPT_ID"
+jfp collections "Release review" --json
+jfp collections export "Release review" --stdout
+jfp collections "Release review" --export
+```
+
+Exports contain reusable Markdown templates in collection order, with public
+or account attribution, variable guidance, and usage notes. The command
+resolves every member and checks all destination paths before publishing files;
+unavailable members and incomplete responses fail visibly. `--stdout` streams
+the combined document, while `--json` returns structured results. Collection
+management and export currently require an online account session. Skill
+exports are handled by `jsm`.
 
 ### Local Markdown prompts
 
@@ -417,6 +508,25 @@ Frontmatter is optional. The body must contain at least 20 characters. A local
 prompt with the same ID as a catalog prompt takes precedence on your machine.
 
 ### Use a workflow from the web builder
+
+Choose **Create workflow** in the basket or **Customize as workflow** on a
+bundle to save the selected prompts and open them in the builder. The handoff
+preserves their order, repeated bundle steps, and bundle guidance. Your existing
+draft asks for confirmation before replacement; cancelling keeps the incoming
+definition in **My workflows** for later. The definition is saved before
+navigation, so it remains recoverable if opening the builder fails.
+
+Basket preparation also survives **Back to basket** and closing the sidebar
+within the current page. Changing the selection starts a fresh preparation.
+Filled inputs and extra context remain in memory for that session.
+
+Use **Save to My workflows** to keep a reusable workflow on the current browser/device,
+or **Save as copy** to retain a separate version. The **My workflows** tab lets
+you reopen, duplicate, remove, or download saved definitions. Saving preserves
+ordered and repeated steps, handoff notes, and guidance; filled variables, file
+contents, extra context, and private shared prompt snapshots are not stored in
+the saved definition. Save failures and stale-edit conflicts remain visible so
+you can download editable JSON or save a separate copy without losing edits.
 
 In the workflow builder, choose **Download editable JSON** and place the
 `*.workflow.json` file in the Bun CLI's local prompt directory. Run

@@ -87,6 +87,8 @@ The companion app: your music, your Mac's vital signs and its notices in the Mac
 
 Plus **Agents**, nine built-in specialists and a builder for your own, **Split**, one prompt answered by two models side by side, and **Connections**: a business system you connect over MCP (Odoo, GitHub, Stripe and Supabase are ready-made), whose key never reaches a page or a model and whose every change asks you first. [How](docs/SECURITY.md#connected-systems).
 
+**Suggestions as you type**: in the message boxes of Chats, HashCoder, the ERP agent and the Agent Swarm, the rest of a phrase you used before in that box shows faint as you type, and in the first three, when a reply asks you something, a likely answer waits in the empty box. The arrow key takes it and nothing is sent by itself; what it learns stays on this computer. [How](docs/SECURITY.md#suggestions-as-you-type).
+
 ## HashCoder and its harness
 
 It works on your real files. Every edit is a diff with **Keep** and **Undo**, tests run in the built-in terminal, and screenshots, PDFs and files attach by paste or drop. Around the model sits a harness: what the model is shown, what it may do without asking, and what it has to prove before a run may end are decided by HashCortx, not by the model.
@@ -103,6 +105,7 @@ It works on your real files. Every edit is a diff with **Keep** and **Undo**, te
 - **Offers a way on when it stops short.** A run that ends stuck, at its limit or with parts of a several-part request still open offers once more with a hint, or a fresh start on a stronger model you have, from your request and what it already did.
 - **Hands off part of a big task, if you switch it on.** New, and not yet proven on real runs, so it is off until you turn it on: a strong model can start sub-agents on the same model, and any model at full size can when your request asks for them, one that reads and reports or one that changes only the files it is given, and HashCortX checks each report before the model reads it.
 - **Keeps out of your own folders.** It does not list or search your home folder, Desktop, Documents or Downloads unless your request asks it to look there, and a folder it makes for your request becomes the project.
+- **Works in your own Chrome, if you connect it.** On sites you list in Settings, HashCoder reads pages through the HashCortX extension, and types or presses only after you allow that one step on a card in the conversation. A sign-in or a check that you are a person stops it and hands the tab back to you. [How](docs/SECURITY.md#hashcoder-in-your-own-chrome).
 - **Asks as much as you choose.** Manual asks before every change and is where it starts; Accept edits writes project files freely; Auto adds a fixed list of read, search and check commands.
 
 <img src="docs/assets/screenshots/coder.png" alt="HashCoder after a run on a scripted stand-in model: the request to make npm test pass, the run signal across its checking, reading, changing and checking phases, the answer, the edit to range.js with Keep and Undo, and the receipt saying npm test passed" width="100%">
@@ -194,8 +197,8 @@ cargo test --manifest-path src-tauri/Cargo.toml --no-default-features     # and 
 Before a pull request, run what CI runs: every source check on Linux, the ones that could depend on the system (`npm run check:windows`) on Windows too, and the Rust tests on all three:
 
 ```bash
-npm run check                                     # 13,555 source checks
-cargo test --manifest-path src-tauri/Cargo.toml   # 275 Rust tests
+npm run check                                     # 13,752 source checks
+cargo test --manifest-path src-tauri/Cargo.toml   # 292 Rust tests
 ```
 
 Tauri v2 · Rust · vanilla JavaScript with no bundler, served as written.

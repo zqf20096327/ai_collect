@@ -1,8 +1,8 @@
 <div align="center">
 
-<a href="https://fruyorsan.github.io/Kiro/media/kiro-demo.mp4" target="_blank" rel="noopener"><img src="docs/media/poster.webp" alt="Kiro in 68 seconds — the notch, live panels, seventeen effects, AI in the notch and the dock. Click to watch." width="820" /></a>
+https://github.com/user-attachments/assets/d560db98-0c37-41a0-8f66-23fa8ddc2805
 
-<sub><b>▶ Watch the 68-second tour</b> — the notch, live panels, seventeen effects, AI in the notch and the dock.</sub>
+<sub>68 seconds: the notch, live panels, seventeen effects, AI in the notch and the dock.</sub>
 
 <br />
 
@@ -26,6 +26,12 @@ level and boosts the game instead of competing with it.
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011%20%C2%B7%20Linux-FCC624?style=for-the-badge&logo=linux&logoColor=white)](https://fruyorsan.github.io/Kiro/)
 [![Sponsor](https://img.shields.io/badge/Sponsor-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/fruyorsan)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/fruyorsan)
+
+<br />
+
+[![Instagram](https://img.shields.io/badge/Instagram-kirotaskbar-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/kirotaskbar/)
+[![TikTok](https://img.shields.io/badge/TikTok-@kirotaskbar-000000?style=for-the-badge&logo=tiktok&logoColor=white)](https://www.tiktok.com/@kirotaskbar)
+[![YouTube](https://img.shields.io/badge/YouTube-@Fruyorsans-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@Fruyorsans)
 
 <a href="https://fruyorsan.github.io/Kiro/" target="_blank" rel="noopener"><strong>Download</strong></a> &nbsp;·&nbsp; [Features](#features) &nbsp;·&nbsp; [Themes](#themes-and-seasons) &nbsp;·&nbsp; [AI](#ai-in-the-notch) &nbsp;·&nbsp; [FPS Boost](#fps-boost) &nbsp;·&nbsp; [Screenshots](#screenshots) &nbsp;·&nbsp; [Install](#install) &nbsp;·&nbsp; [Settings](SETTINGS.md) &nbsp;·&nbsp; [Press](PRESS.md) &nbsp;·&nbsp; [Support](#support) &nbsp;·&nbsp; [Report a bug](https://github.com/fruyorsan/Kiro/issues/new/choose)
 
@@ -179,8 +185,6 @@ API instead. If the CLI is missing or logged out, the request falls through to
 another provider whose key you have saved, so the panel does not just sit there
 thinking.
 
-<img src="docs/screenshots/season-christmas-notch.webp" width="484" alt="The notch clock with the Christmas garland, red baubles and warm lights curling along its edge" />
-
 Provider keys stay in your local settings and are only sent to the provider you
 chose. The model is yours to pick, and Kiro remembers the one that worked last —
 Google retires model ids every few months, so Kiro follows the new one instead of
@@ -281,7 +285,7 @@ Read the full design in [docs/fps-boost.md](docs/fps-boost.md).
 <br />
 <br />
 
-<img src="docs/screenshots/season-rdr.webp" alt="The Kiro dock with the RDR Frontier seasonal effect over a running game" />
+<img src="docs/screenshots/season-rdr.webp" alt="The Kiro dock with the RDR Frontier seasonal effect" />
 <br />
 <sub><b>RDR Frontier</b> — tumbleweeds and desert dust rolling along the dock edge.</sub>
 
@@ -495,6 +499,17 @@ feature ships to everyone, sponsored or not.
 
 If you would rather help without money, a star, a bug report and a screenshot of
 your setup help just as much.
+
+## Contact
+
+There is no support inbox, so pick whichever fits:
+
+| Where | For |
+| --- | --- |
+| [Issues](https://github.com/fruyorsan/Kiro/issues) | bugs, build problems, feature requests |
+| [Instagram](https://www.instagram.com/kirotaskbar/) | quick questions, screenshots of your setup |
+| [TikTok](https://www.tiktok.com/@kirotaskbar) | short clips and replies |
+| [YouTube](https://www.youtube.com/@Fruyorsans) | longer demos and walkthroughs |
 
 ## Forks
 

@@ -169,7 +169,7 @@ busy. A real run reached chunk 9 of 12 and started getting `503 UNAVAILABLE`,
 with an 11.9 GB download and a 29-minute transcription already paid for.
 
 Retrying Google does not fix Google being busy. So there is a fallback ladder:
-**Gemini → Groq → OpenRouter → Ollama → OpenAI → Claude**, free before paid, switching on a spent quota *or* on
+**Gemini → Groq → OpenRouter → Ollama → Custom → OpenAI → Claude**, free before paid, switching on a spent quota *or* on
 the retry budget running out. A [free Groq key](https://console.groq.com) takes a
 minute and no card, and is the single best insurance for a long run.
 [OpenRouter](https://openrouter.ai/keys) is one key in front of models from every
@@ -1661,4 +1661,4 @@ Ranking and rendering are separate on purpose, because they fail for different r
 
 **Then read the picks.** They're plain JSON with timestamps. Nudge a start time back three seconds, drop the one that didn't land, retitle the good ones.
 
-**Re-render from the edited list** — with no LLM calls at all. On Gemini's free tier this matters: re-ranking a long VOD burns quota, and once you've hand-picked five timestamps, re-ranking is pure waste. The rate-limit handler parses the `retry in Xs` hint out of a 429 and honours it rather than dropping the whole run 
+**Re-render from the edited list** — with no LLM calls at all. On Gemini's free tier this matters: re-ranking a long VOD burns quota, and once you've hand-picked five timestamps, re-ranking is pure waste. The rate-limit handler parses the `retry in Xs` hint out of a 429 and honours it rather than dropping the w

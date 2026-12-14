@@ -168,6 +168,7 @@ From **LLMs** to **computer vision**, **MLOps** to **AI ethics**, this repo is y
 - [Tabnine](https://www.tabnine.com/) – AI assistant for code completion
 - [Windsurf](https://codeium.com/windsurf) – Agentic IDE by Codeium
 - [Claude Code](https://docs.claude.com/en/docs/claude-code) – Command-line AI coding agent
+- [Super Agent](https://super-agent.team/) – Always-on agent that runs Claude Code or Codex across your computers, controlled from web, phone, WeChat or Telegram
 
 ### AI Testing & QA
 - [agent-qa](https://github.com/vostride/agent-qa) – Self-improving QA agent for natural-language web and mobile tests, with CLI and MCP integration
@@ -182,10 +183,12 @@ From **LLMs** to **computer vision**, **MLOps** to **AI ethics**, this repo is y
 - [Anthropic Claude](https://www.anthropic.com/api)
 - [Cohere](https://cohere.com/)
 - [GetYouTubeTranscript API](https://getyoutubetranscript.com/docs) – REST API that returns YouTube video transcripts as text or timestamped JSON for LLM, RAG and summarization pipelines.
+- [Free LLM API Hub](https://freellmapihub.com/) – Dated, sourced directory of free-tier and trial-credit LLM API providers, also as a no-auth JSON API and CSV.
 
 ### Sales & Outreach
 - [ZeroGTM](https://www.gtm-zero.com/) – Open-source AI SDR agent for automated outbound sales prospecting and outreach
 - [Pulse](https://pulsecorp.co) – AI-moderated customer interviews for market research.
+- [MimikFlow](https://mimikflow.com/) – AI SDR that finds hot leads (buying signals, post engagers, profile visitors), follows up on LinkedIn, email and WhatsApp, and books meetings.
 
 ### Design & Content
 - [Midjourney](https://www.midjourney.com/)
@@ -193,6 +196,7 @@ From **LLMs** to **computer vision**, **MLOps** to **AI ethics**, this repo is y
 - [ElevenLabs](https://elevenlabs.io/)
 - [Wavegrain](https://wavegrain.com/) – Makes TikTok slideshows and Instagram carousels from your brand and photos, then schedules and posts them.
 - [DESIGN:OS Studio](https://jangtrinh.github.io/design-os-studio/) – Free native design app built in Rust that opens and saves .fig files and ships a local MCP server, so a coding agent can inspect and edit the open file; source-available (PolyForm Shield).
+- [Starpop](https://starpop.ai) – AI ad agent that researches customer language and winning ads, then generates UGC, static and video ads for e-commerce, apps and SaaS.
 
 ---
 

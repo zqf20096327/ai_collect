@@ -76,6 +76,7 @@ A huge list of great stuff you can get for free!
 | [Diggernaut](https://www.diggernaut.com) | Cloud-based web scraping and data extraction platform for turning any website into the dataset or to work with it as with an API. Free plan includes 5k page requests monthly. |
 | [Equibles](https://equibles.com) | US stock market data for AI agents and developers: a hosted MCP server for Claude, ChatGPT and other agents, plus a REST API, covering SEC filings, financial statements, earnings call transcripts, insider and congressional trades and 13F holdings. The free plan includes 100 requests per day across MCP and REST, with no credit card. |
 | [ExtendsClass](https://extendsclass.com/csv-generator.html) | Data generator tool for generating test data in CSV, SQL, XML, and JSON formats. |
+| [Fair Value Calculator](https://fairvalue-calculator.com) | Fair value estimates and quality scores for 40,000+ listed stocks worldwide. A free account includes a hosted MCP server for ChatGPT, Claude and other assistants with 3 full verdicts and 30 quick snapshots a day. No credit card. |
 | [Free LLM API Hub](https://freellmapihub.com) | Open dataset (MIT) of free tiers and trial credits for LLM APIs, each entry dated and sourced to the provider's docs. Free JSON API with no key or account, plus CSV and llms.txt. |
 | [FreeFlarum](https://freeflarum.com) | FreeFlarum is a free Flarum hosting service that allows users to quickly create and manage Flarum-based forums without the need for technical expertise or server management. |
 | [ImmigrationHelp](https://immigrationhelp.fyi) | Directory of DOJ-authorized immigration legal providers by US city from EOIR public registers. Free REST API and MCP endpoint, no key. |
@@ -94,6 +95,7 @@ A huge list of great stuff you can get for free!
 | [RealMarketAPI](https://realmarketapi.com) | Real-time and historical market data for gold, forex, crypto and stocks. The free plan includes 5,000 requests per month with no credit card required. |
 | [Requesty](https://www.requesty.ai/free-models) | OpenAI compatible LLM API gateway. The free plan gives access to the free models in the catalog with 200 requests per day and no credit card required. |
 | [Robotaxis](https://robotaxis.fyi) | Directory of robotaxi services by city: operating status, service area, airports and booking apps. Free REST API and MCP endpoint, no key. |
+| [Schema Price Check](https://schemacorp.com) | Compare Shopify product exports with a planned price CSV to find missed and unexpected changes. Free browser tool, no signup. Up to 10,000 data rows and 5 MiB per file. |
 | [Scraper's Proxy](https://scrapersproxy.com) | Simple HTTP proxy API made for scraping. Scrape anonymously without having to worry about restrictions, blocks, or captchas. First 100 successful scrapes per month free including JavaScript rendering (more are available if you contact support). |
 | [ScraperBox](https://scraperbox.com) | Undetectable web scraping API using real Chrome browsers and proxy rotation. Use a simple API call to scrape any web page. Free plan has 1000 requests per month. |
 | [ScrapingAnt](https://scrapingant.com) | Headless Chrome scraping API and free checked proxies service. JavaScript rendering, premium rotating proxies, CAPTCHAs avoiding. Free plans available. |
@@ -126,6 +128,7 @@ A huge list of great stuff you can get for free!
 | [Microsoft Copilot](https://copilot.microsoft.com) | You can ask complex questions, find comprehensive answers, get summarized information, find inspiration to build upon all in a side-by-side view, with no need to flip between tabs. |
 | [Mistral](https://mistral.ai) | Mistral AI offers open-source and commercial AI models including Mistral Large 2 and Mistral Small 3.1. Features multilingual support, code generation, and can run on consumer hardware. |
 | [Off Grid AI Desktop](https://getoffgridai.co) | Free desktop app for macOS, Windows and Linux that runs AI models on your own computer: chat, image generation, file search and voice. No account, nothing leaves the device. Open-source core (AGPL-3.0); an optional Pro tier is paid. |
+| [Orkas](https://github.com/Orkas-AI/Orkas) | Free MIT-licensed desktop workspace for macOS and Windows. Coordinate AI agents in projects for research, writing and code. Use a compatible local model endpoint or your own provider. Optional managed models and cloud services have separate pricing. |
 | [Perplexity.ai](https://perplexity.ai) | OpenAI GPT-model powered AI chatbot that's connected to the web. Find articles or ask for current info. |
 | [Phind](https://phind.com) | AI chatbot built for developers in a chat-like form. |
 | [Poe](https://poe.com) | Poe is chat-based AI. Uses GPT-3.5. |
@@ -280,6 +283,7 @@ A huge list of great stuff you can get for free!
 | [Appwrite](https://appwrite.io) | Appwrite is a backend platform for developing Web, Mobile, and Flutter applications. |
 | [Elasticsearch](https://www.elastic.co/elasticsearch) | Elasticsearch is a distributed, RESTful search and analytics engine capable of addressing a growing number of use cases. |
 | [Firebase](https://firebase.google.com) | Firebase is an app development platform that helps you build and grow apps and games users love. Backed by Google and trusted by millions of businesses around the world. |
+| [KobeanSQL](https://github.com/kobenguyent/KobeanSQL) | A modern, high-performance SQL database client for desktop — built with Electron, React, and an Apple-inspired glassmorphism UI. |
 | [MongoDB](https://www.mongodb.com) | MongoDB is an open source database server, for fast building, scalability and data security. They offer a free database plan on [MongoDB Cloud](https://cloud.mongodb.com). |
 | [Neon](https://neon.com) | Neon is an open-source serverless Postgres database platform. It separates storage and compute and substitutes the PostgreSQL storage layer by redistributing data across a cluster of nodes. |
 | [Nhost](https://nhost.io) | Nhost is an open-source backend and development platform that enables developers to build and scale their web and mobile apps. |
@@ -334,6 +338,7 @@ A huge list of great stuff you can get for free!
 | [ItsPaint](https://itspaintmac.com) | Free, open-source native macOS paint and screenshot markup app. Crop, annotate, add numbered step badges, pixelate, and export to 8 formats. |
 | [kdpbook.io KDP Cover Size Calculator](https://kdpbook.io/kdp/cover-size-calculator) | Free full-wrap KDP cover size calculator for any trim, paper and page count, paperback or hardcover, with a downloadable SVG cover template (bleed, spine, safe area and barcode guides) that opens at true size in Illustrator, Affinity, Inkscape or Canva. No account needed. |
 | [Kite](https://kite.new) | Collaborative design canvas that AI agents (Claude, ChatGPT, Cursor, Codex) can draw in through a hosted MCP server, creating real editable layers next to your team. Free plan with unlimited editors, 3 files and 200 agent actions a day. |
+| [Lucentra](https://github.com/kobenguyent/Lucentra) | Lucentra is a native, Metal-accelerated macOS studio application built with SwiftUI, CoreImage, AVFoundation, and Apple Vision for non-destructive photo & movie editing. |
 | [Lunacy](https://icons8.com/lunacy) | Free design software that keeps your flow with AI tools and built-in graphics. |
 | [MDBootstrap](https://mdbootstrap.com) | Free for personal & commercial use Bootstrap, Angular, React, and Vue UI Kits with over 700 components, stunning templates, 1-min installation, extensive tutorials & huge community. |
 | [Mint Free 3D Models](https://mint.gg/free-3d-models) | 8,573+ free CC0 1.0 GLB 3D models across 38 categories with a public no-key JSON catalog API and browser GLB viewer/optimizer utilities. Commercial use, no signup or attribution required. |
@@ -341,7 +346,9 @@ A huge list of great stuff you can get for free!
 | [Offline GIF Editor](https://offlinegifeditor.com) | Free browser-local animated GIF, WebP, and APNG editor, optimizer, resizer, text animator, and WebCodecs video-to-GIF converter with 35 tools. Files are processed locally in the browser with zero uploads and no account needed. |
 | [Photopea](https://photopea.com) | A free and online alternative to Adobe Photoshop and support for the `.psd` file format. |
 | [Pic2Vector](https://pic2vector.com) | Free PNG, JPG and WebP to layered SVG converter. Images are traced locally in the browser with WebAssembly and never uploaded. No sign-up, no watermark. |
+| [SnapApp](https://snapapp.im) | Native macOS screenshot and snipping tool (free core editor for area capture, arrows, shapes, text and highlights with no account or cloud uploads) plus free browser-local screenshot markup, redaction, mockup and OCR utilities. |
 | [Tailwind Elements](https://tailwind-elements.com) | Free Bootstrap components recreated with Tailwind CSS, but with better design and more functionalities. |
+| [tomai.uk](https://tomai.uk/en) | 109 free online tools (IP checks, temp mail, PDF/image/text utilities), no signup, in 11 languages. |
 | [ToolsDock Image Format Converter](https://toolsdock.online/en/tools/image-format-converter) | Free browser-based converter for JPEG, PNG and WebP that preserves pixel dimensions. Files are processed locally, and no account is required. |
 | [UI Gradients](https://uigradients.com) | A collection of beautiful gradients that can be used for UI backgrounds, buttons, and other design elements. |
 | [unDraw Open source illustrations](https://undraw.co) | unDraw is a set of Open-source illustrations for any idea you can imagine and create. Files included PNG, SVG. Attribution Not Required. |
@@ -484,6 +491,7 @@ A huge list of great stuff you can get for free!
 | [formspark.io](https://formspark.io) | Form to Email service, file upload, forever free plan allows 50 submissions per month, form logic. Free plan allows 100 submissions per month. |
 | [Formspree.io](https://formspree.io) | Send email using an HTTP POST request. Free tier limits to 50 submissions per form per month. |
 | [Formsubmit.co](https://formsubmit.co) | Easy form endpoints for your HTML forms. Free Forever. No registration required. |
+| [FormVoxo](https://www.formvoxo.com) | Hosted endpoint for existing HTML forms, with a submissions inbox and email notifications. The free plan includes one form and 50 submissions per month. |
 | [getform.io](https://getform.io) | Form backend platform for designers and developers, teams and integrations to Google Sheets, Telegram & Slack bot, Unlimited Domains & 250 Submissions per month. |
 | [Google Forms](https://docs.google.com/forms) | A widely-used tool, created by Google, that allows users to effortlessly create forms. |
 | [HeroTofu.com](https://herotofu.com) | Forms backend with bot detection and encrypted archive. Forward submissions via UI to email, 250 submissions per month, 250MB file storage, ActiveCampaign, and Zapier. |

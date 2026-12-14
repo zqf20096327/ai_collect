@@ -107,7 +107,8 @@ plus Prompt and Completion token usage.
 ![Session history](https://raw.githubusercontent.com/zmy15/DeepSeek-for-VisualStudio/master/docs/images/en_us/10.png)
 
 The session history list: titles are generated automatically by AI (e.g. "Demo handoff verification to Plan
-agent", "DeepSeek VSIX Project Structure Analysis"), sorted newest first, each removable.
+agent", "DeepSeek VSIX Project Structure Analysis"), sorted newest first, each removable; a badge marks
+sessions whose agent is still running in the background.
 
 ### Quick Settings
 
@@ -125,8 +126,9 @@ remain in the original options page.
 **Conversational** — streaming chat with collapsible *Thinking Process* blocks for reasoning-capable models,
 where tool calls stay collapsed behind a summary bar and expand to replay each individual call; Markdown,
 tables, syntax highlighting, KaTeX math, Mermaid diagrams (SVG export); per-turn elapsed time; multiple
-sessions with AI-generated titles; message retry/edit/copy plus version and branch navigation; direct image
-viewing on vision models.
+sessions with AI-generated titles — switching or creating a session leaves a running agent alive in the
+background and restores its progress when you come back; message retry/edit/copy plus version and branch
+navigation; direct image viewing on vision models.
 
 **Agentic** — five specialised agents (Ask / Explore / Plan / Edit / Build) that hand work off to each other;
 30 built-in tools plus any number of MCP tools; an autonomous tool loop that reads, searches, edits, builds,
@@ -188,12 +190,21 @@ a custom OpenAI-compatible endpoint can be configured instead.
    two connection modes under the **Model Settings** category:
    - **DeepSeek official models (default):** fill in `01. DeepSeek API Key` only and leave
      `02. API Endpoint (Base URL)` empty — the model list is fetched from the official catalog automatically.
-   - **Custom OpenAI-compatible endpoint:** enter the endpoint URL in `02. API Endpoint (Base URL)`
-     (for example `https://api.example.com/v1`) and its key in `03. API Key (Custom Endpoint)`, then add
-     models under `05. Model Settings` (**+ Add model** → **Fetch from endpoint...**, or type the model names
-     manually) and pick an entry suffixed with **(Custom)** in `06. Selected Model` or the chat dropdown.
+   - **Custom endpoint (three wire protocols):** enter the endpoint URL in `02. API Endpoint (Base URL)`,
+     its key in `03. API Key (Custom Endpoint)`, then pick the wire protocol in the endpoint manager's
+     **Protocol** dropdown:
+     - **OpenAI Chat compatible (default)** — `chat/completions`, e.g. `https://api.example.com/v1`;
+     - **Anthropic Messages** — `messages`, e.g. `https://api.anthropic.com/v1` (`x-api-key` auth, `max_tokens` defaults to 4096);
+     - **OpenAI Responses** — `responses`, e.g. `https://api.openai.com/v1` (system messages fold into `instructions`).
+     Then add models under `05. Model Settings` (**+ Add model** → **Fetch from endpoint...**, or type the model
+     names manually) and pick an entry suffixed with **(Custom)** in `06. Selected Model` or the chat dropdown.
      Setting the endpoint enables custom mode by default, so requests use that endpoint's key and models
      (you can still switch back to an official model in the chat dropdown).
+
+     > Known limits for the new protocols: the DeepSeek conversation-title extension is not supported;
+     > Responses always uses `store: false` and never keeps server-side conversation state; balance and
+     > pricing remain DeepSeek-official-only (session usage still reports token counts); inline completion
+     > (FIM) still targets OpenAI Chat compatible endpoints.
 
    Use `04. Test Connection` to verify whichever endpoint, model, and key are currently active.
    Both keys are stored in **Visual Studio Credential Storage**, not in plain text in the settings store.
@@ -265,7 +276,8 @@ User request
 The Plan Agent produces a step-by-step plan and waits for confirmation: each step names the files and key points
 involved, and the plan is also written to `%LocalAppData%\DeepSeekVS\plans\plan.md`. Clicking
 **Start Implementation** hands off to the Edit Agent, while the **steps pending** panel at the bottom tracks
-progress (0/2) live.
+progress (0/2) live. Asking for an adjustment afterwards revises that existing plan incrementally instead of
+re-running research, and steps already completed or in progress stay locked.
 
 The Ask Agent can also surface a structured question card when multiple-choice options are not enough to pin
 down requirements:

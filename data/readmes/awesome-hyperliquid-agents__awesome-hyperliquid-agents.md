@@ -3,7 +3,7 @@
 
 A curated list of what an AI agent can use to research, simulate and trade on Hyperliquid: agents, connectors and plugins for AI assistants, MCP servers, skills, simulators, data sources and SDKs. Maintained by Senpi (senpi.ai) and open to contributions.
 
-**Disclosure:** Senpi builds an AI trading agent for Hyperliquid and maintains this list. Senpi's own tools are listed under the same rules as every other entry and are marked `maintainer's own`. Entries are sorted alphabetically, nothing is ranked, and no placement is paid for. A listing is not an endorsement. Additions and fixes from anyone are welcome: see [Contributing](#contributing).
+**Disclosure:** Senpi builds an AI trading agent for Hyperliquid and Jason and Alex from Senpi maintain this list. Senpi's own tools are listed under the same rules as every other entry and are marked `maintainer's own`. Entries are sorted alphabetically, nothing is ranked, and no placement is paid for. A listing is not an endorsement. We will be onboarding more curators very soon, have the entire thing community moderated. Additions and fixes from anyone are welcome: see [Contributing](#contributing).
 
 **For agents:** the same list is available as JSON, with every tag explained in the file: [entries.json](https://raw.githubusercontent.com/awesome-hyperliquid-agents/awesome-hyperliquid-agents/main/entries.json).
 

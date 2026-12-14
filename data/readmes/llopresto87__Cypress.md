@@ -67,7 +67,7 @@ When in doubt the session classifies up. Nothing refuses a task classified too l
 
 ## Who it is for and not for
 
-It is for developers who work in a code repository through a coding [harness](DOCUMENTATION.md#term-harness) the installer supports: Claude Code, Prime Agent, opencode, Codex or GitHub Copilot. Support is not the same on each: Claude Code, opencode (OpenCode 2) and Prime Agent are first-class, and Codex and GitHub Copilot are deprecated, installed only when you name them and given no new features. The [host capability matrix's support table](documentation/host-capability-matrix.md#support-tiers-adr-0009) and the host support decision records ([tiers](docs/decisions/adr-0009-host-support-tiers.md), [opencode](docs/decisions/adr-0033-opencode-first-class-on-opencode-2.md)) say what each level means.
+It is for developers who work in a code repository through a coding [harness](DOCUMENTATION.md#term-harness). Claude Code, opencode (OpenCode 2), Prime Agent and Codex CLI are first-class and install with `install.sh all`. GitHub Copilot is frozen and installs only when named. See the [host capability matrix](documentation/host-capability-matrix.md#support-tiers-adr-0009).
 
 The method assumes no language, framework or stack. The reference [corpora](DOCUMENTATION.md#term-corpus) that ship with it are narrower: the library notes lean toward Java, with .NET, Node.js and Python the next largest sets, and the legal citations cover one national jurisdiction. Both are placed in your project only when you ask: the library notes page by page, from a list the installer proposes, and the legal citations whole. The [corpora reference](documentation/corpora-and-integrations-reference.md) has the breakdown.
 
@@ -148,7 +148,7 @@ This is T3, because it adds behavior and touches a contract.
 2. If the request is vague, `brainstorm` narrows it to a problem statement and a first slice.
 3. `specify` produces `docs/graph/specs/SPEC-NNNN-<slug>.md`. The `product` specialist writes the behavior and acceptance, the `architect` writes the contracts as Given/When/Then, and each contract names how it will be checked: a test, a run, a review or an existing check.
 4. `grill`, the planning protocol, extends `docs/graph/plans/grill.md` with increments mapped to those contracts. A new dependency, such as a CSV library, first goes through `ingest-library`, which writes a page in `docs/graph/libraries/`.
-5. `test-first` runs per increment. The `tester` writes a failing test only where the specification's evidence row justifies a new one, because the default is no new test. The `implementer` makes it pass and the `reviewer` reads the result. The `security` specialist joins on trust paths.
+5. `test-first` runs per increment. The `tester` writes a failing test only where the specification's evidence row justifies a new one, because the default is no new test. The `implementer` makes it pass and the `reviewer` reads the result. The `security` specialist joins on trust paths. The session collects the findings on the tested revision before asking for a fix. Changed files need fresh verdicts. See [the review handoff](DOCUMENTATION.md#the-cycle-driver-reads-the-cycles-state).
 6. `verify` records each gate as executed, discovered or absent in `docs/graph/runbooks/verification.md`.
 7. `canonize`, the close-out, files what was learned into the graph, and `deliver` writes one `docs/graph/changelog.md` entry that ends with a single next step.
 
@@ -184,7 +184,7 @@ Of the hooks, only the two refusing ones are hard controls, and only for what th
 
 **Share lessons.** `HARVEST_PROMPT.md` proposes a grown project's general lessons back to the seed. Only the seed's steward starts it, it writes only to the seed, and it ends in a proposal. An ordinary user of CYPRESS never runs it.
 
-**Remove.** No uninstall command ships. [The install guide](INSTALL.md#uninstalling) gives one `rm -rf` line for each of Claude Code, opencode, Codex and GitHub Copilot; none is listed for Prime Agent. Your notes under `docs/graph/`, `.cypress/` and `EXPERT_SEED_INSTALL_PROMPT.md` stay in place on purpose.
+**Remove.** No uninstall command ships. [The install guide](INSTALL.md#uninstalling) lists the paths to remove for Claude Code, opencode, Codex and GitHub Copilot. Your notes under `docs/graph/`, `.cypress/` and `EXPERT_SEED_INSTALL_PROMPT.md` stay in place on purpose.
 
 ## The Workspace desktop app
 
@@ -200,7 +200,7 @@ On the left are the project's specifications, in the middle an agent console bes
 
 | Figure | What it covers, and how it was obtained |
 |---|---|
-| 66 949 bytes | per session on Claude Code: the kernel, the one-line description of every agent and skill, and the orchestrator's charter with its always-loaded nodes, computed from the [seed](DOCUMENTATION.md#term-seed)'s files by this repository's test run; a lower bound, not a live reading |
+| 67 063 bytes | per session on Claude Code: the kernel, the one-line description of every agent and skill, and the orchestrator's charter with its always-loaded nodes, computed from the [seed](DOCUMENTATION.md#term-seed)'s files by this repository's test run; a lower bound, not a live reading |
 | 11% more tokens | per task, against a session with no method: 131 583 tokens against 118 973. The same run took 20% more tool calls (72 against 60) and 20% more wall-clock time (12 min 40 s against 10 min 32 s), and the run without the method found a defect that the run with the method missed. Measured once, on one small, well-specified task, on the seed at revision d7588e2 (7.15.0, September 2026) and not on this release ([evidence record](docs/plans/grill-7.29.0-front-door/method-overhead-evidence.md)) |
 
 The always-loaded figure leaves out the notes a session opens on demand, each worker it starts, the text the hooks add to each prompt, and the one-time pass that builds the graph. The [host capability matrix](documentation/host-capability-matrix.md) gives the figure for each other harness. No money figure exists.

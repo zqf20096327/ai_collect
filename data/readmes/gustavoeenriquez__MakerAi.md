@@ -36,7 +36,11 @@ Whether you need a simple one-provider integration or a multi-agent, multi-provi
 
 ---
 
-## 🚀 What's New in v4.1.1
+## 🚀 What's New in v4.1.2
+
+A fix release: **the packages compile again on Delphi 11**. Three translated messages were longer than the 255 characters Delphi 11 allows in a string literal. `MakerAI`, `MakerAi.RAG.Drivers` and `MakerAiDsg` build on Delphi 11 (Win32/Win64); `MakerAi.UI` needs Skia, which ships with Delphi only from version 12 (on Delphi 11 install [Skia4Delphi](https://github.com/skia4delphi/skia4delphi)). No behaviour changes.
+
+## What's New in v4.1.1
 
 ### New default models
 `TAiChatConnection` and the direct components now start on **`gpt-6.2-sol`** (OpenAI, same price as `gpt-6-sol`) and **`claude-haiku-5-5`** (Claude: ten times cheaper than Haiku 4.5, 1M context). Only code that leaves `Model` empty is affected; see *Behaviour changes*.
@@ -621,7 +625,7 @@ Compile and install in this exact order:
 
 1. `Source/Packages/MakerAI.dpk` — Runtime core (~100 units)
 2. `Source/Packages/MakerAi.RAG.Drivers.dpk` — database back-ends via FireDAC: PostgreSQL/pgvector, SQL Server and SQLite for RAG, graph RAG on PostgreSQL, DB checkpoints for agents, and `TAiMemory`
-3. `Source/Packages/MakerAi.UI.dpk` — FMX visual components (requires Skia)
+3. `Source/Packages/MakerAi.UI.dpk` — FMX visual components (requires Skia: included from Delphi 12; on Delphi 11 install Skia4Delphi)
 4. `Source/Packages/MakerAiDsg.dpk` — Design-time editors (requires VCL + DesignIDE)
 
 Open `Source/Packages/MakerAiGrp.groupproj` to compile all packages at once.
@@ -779,6 +783,9 @@ Small consoles with asserts that reproduce a specific issue against the live API
 
 ## 🔄 Changelog
 
+### v4.1.2 (2026-12-13)
+- Fix: **the packages did not compile on Delphi 11** (`E2056 String literals may have at most 255 elements`): the `utils.python.arch` message in the English, Spanish and Portuguese tables was longer. It is now split in two literals (same text). `MakerAI`, `MakerAi.RAG.Drivers` and `MakerAiDsg` build on Delphi 11 (Win32/Win64); `MakerAi.UI` needs Skia, which Delphi 11 does not include (Skia4Delphi)
+
 ### v4.1.1 (2026-12-12)
 - ⚠️ Change: **new default models for OpenAI and Claude**. They only affect code that leaves `Model` empty, or a `TAiOpenChat`/`TAiClaudeChat` created in code or dropped on a form without setting `Model`; a saved `Model` is kept. **OpenAI: `gpt-6.2-sol`** (was `gpt-6-sol`; same price, $2/$10). It rejects effort `none`, so `ThinkingLevel = tlNone` is sent as `low` and costs a few more output tokens. **Claude: `claude-haiku-5-5`** (was `claude-haiku-4-5-20251001`): ten times cheaper ($0.10/$0.50 vs $1/$5) with 1M context instead of 200K. It thinks by default (effort `medium`), rejects `temperature`/`top_p`/`top_k` (not sent), and its tokenizer counts about 30% more tokens for the same text. The direct `TAiClaudeChat` now starts with `Max_Tokens = 16000` (was 4096, too tight once thinking counts against it), the same as the registry. To keep the old models, set `Model := 'gpt-6-sol'` / `'claude-haiku-4-5-20251001'`. Tested live with an empty `Model` through `TAiChatConnection` and with the direct components (text, `tlNone`, image)
 - **December 2026 model review, checked against the live APIs** (13/13 live through `TAiChatConnection`). New: `gpt-6.2-sol` ($2/$10), `gpt-6.2-astra` and `gpt-6.3-astra` ($8/$40), `gpt-image-2.6-flare` / `-sunburst`; `gemini-4-carbon`, `gemini-4-neon`, `gemini-4-hydrogen`, `gemini-nano-banana-3`, `gemini-omni-1.2-flash` (Gemini from the docs only: no working key); `grok-4.7` / `grok-4.6` (500K, $2/$6), `grok-imagine-image-2.0`, `grok-imagine-video-1.5-lite`; `glm-5.4` (forced thinking; registered without vision, since it did not see a base64 image in the test); `mistral-large-latest` is now Large 4 (reasoning, vision) and `voxtral-mini-tts-3`. Aliases for what Google now reroutes: `gemini-4-argon` → `gemini-4-carbon` (from Dec 15, at Carbon rates), `gemini-2.5-pro` → `gemini-3.8-flash`, `gemini-2.5-flash` → `gemini-3.5-flash-lite`, `gemini-omni-1.1-flash` → `-1.2-flash`, and the `aa_gemini-2.5-*` profiles → `gemini-3.8-flash`; `pixtral-large-latest` (retired) → `mistral-large-latest`
@@ -869,5 +876,4 @@ Small consoles with asserts that reproduce a specific issue against the live API
 - Fix: `EnforceStrictSchema` crashed on JSON Schema union types (`"type": ["integer", "string"]`); Claude `code_execution` files keep their real names
 - New: **palette icons for every component** — 76 were missing (A2A, bridges, realtime, Jev, Qwen, GLM, Cohere, llama.cpp, tools, embeddings…), and the `MakerAi.UI` and `MakerAi.RAG.Drivers` packages had none because only `MakerAI` linked a resource. Each package now links its own `.res`. Generator and category sheet in `Source/Resources/`
 - Fix: **debug logs wrote to `C:\Temp` unconditionally** — the SChannel TLS transport (`schannel_diag.txt`), the Gemini Veo upload (`responses.txt`, which also leaked a stream) and the MakerAI realtime driver; the MCP client shutdown log did so in every Debug build. All off by default (opt-in: `MAKERAI_SCHANNEL_DIAG`, `MAKERAI_MCP_SHUTDOWN_LOG`). `MakerAiGrp.groupproj` now builds in the documented order and demo 059 lost an absolute `E:` path. Reported in #130
-- Fix: **`TAiMemory.Delete`, `Link` and `Unlink` return `Boolean`** — after the namespace isolation of 3.8 an operation on a foreign id does nothing, but the `memory_delete` / `memory_link` MCP tools still answered "deleted"/"linked". They now return `False` (existing calls still compile) and the tools answer `not_found`. `IAiMemoryStorage` is unchanged
-- New: **`TAiOpenAiLiveChat` — OpenAI GPT-Live** (`gpt-live-1`, DriverName `OpenAiLive`), full-duplex voice: it listens while it speaks and delegates reasoning. By default to a Responses model run by OpenAI, with web search and your `TAiFunctions` executed locally; or, assigning `DelegateChat`, to **any `TAiChatConnection`** (Claude, Ollama, an agent graph, RAG) — the driver builds the task from the transcript and speaks the answer back. Turns are rebuilt from the session timeline, so overlapping speech no longer splits answers. Tested live: conversation, interruptions, a 2-minute story, local function (≈ 2 s delegation round trip) and `DelegateChat` (≈ 4.9 s). Demo `092-GPTLiveVoice
+- Fix: **`TAiMemory.Delete`, `Link` and `Unlink` return `Boolean`** — after the namespace isolation of 3.8 an operation

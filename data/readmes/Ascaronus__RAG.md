@@ -9,7 +9,7 @@
 [![M8ven Score](https://m8ven.ai/badge/mcp/ascaronus/rag)](https://m8ven.ai/mcp/ascaronus/rag?s=readme)
 
 <p>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="Apache 2.0 license"></a>
   <a href="https://github.com/Ascaronus/RAG/releases"><img src="https://img.shields.io/github/v/release/Ascaronus/RAG" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/self--hosted-yes-2e8b57" alt="Self-hosted">
   <img src="https://img.shields.io/badge/GPU-not_required-2e8b57" alt="No GPU required">
@@ -116,7 +116,7 @@ The search combines meaning-based matching with keyword matching, including file
 - **Configuration without code changes.** Set sources, search parameters and management users through configuration; ready-to-use snippets simplify client setup.
 - **Operational transparency.** Service status, resource usage, errors, request metrics and management audits help diagnose problems.
 - **Flexible deployment.** Docker Compose, Linux and Windows scripts, TAR and DEB packages, and a Helm chart for Kubernetes. Service images are published to GitHub Container Registry (GHCR) on tagged releases.
-- **Open source.** The MIT license lets you use, adapt and extend the service for your own needs.
+- **Open source.** The Apache License 2.0 lets you use, adapt and extend the service for your own needs.
 
 ## Quick start
 
@@ -251,7 +251,7 @@ Guides for installing, configuring, operating and extending RAG.
 | [FAQ](docs/FAQ.md) | Frequently asked questions |
 | [Integrations](docs/integrations.md) | Ollama, LM Studio and other external tools |
 
-**Project information:** [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Change plan](CHANGE-PLAN.md) · [License](LICENSE) · [Releases](https://github.com/Ascaronus/RAG/releases)
+**Project information:** [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Privacy Policy](PRIVACY.md) · [Change plan](CHANGE-PLAN.md) · [License](LICENSE) · [Releases](https://github.com/Ascaronus/RAG/releases)
 
 **Technical resources:** [Environment reference](.env.example) · [Grafana resources](deploy/grafana/) · [Benchmarks](bench/README.md) · [Search evaluation](eval/README.md)
 
@@ -267,4 +267,16 @@ If RAG helps you with your work, consider giving the repository a star. It helps
 
 ## License
 
-[MIT](LICENSE) — free to use, modify and distribute under the license terms.
+Copyright © 2026 Igor Demin.
+
+This project is licensed under the Apache License 2.0.
+See the [LICENSE](LICENSE) file for details.
+
+## Contact
+
+**Igor Demin** — project maintainer.
+
+- GitHub: [@Ascaronus](https://github.com/Ascaronus)
+- Email: [vicommsk@gmail.com](mailto:vicommsk@gmail.com)
+- Discord: @giper_kh
+- Phone: +381638854907

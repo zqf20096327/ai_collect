@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-permission-rules/main/docs/assets/dsh-permission-rules-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-permission-rules/main/docs/assets/dsh-permission-rules-hero-zh-light.webp" width="100%" alt="dsh-permission-rules 的裁决台账：有序规则链首个匹配命中、deny 裁决卡，以及 shell 出站流量的代理侧带">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-permission-rules/main/docs/assets/dsh-permission-rules-hero-real.png" width="100%" alt="真实截图：dsh-permission-rules 在 DeepSeek Harness Web UI 的 Settings → Permission Rules 页——网络策略（whitelist 模式与本地代理端口）、一条真实的 ask 拦截记录，以及从 .dsh/rules.yaml 载入的规则编辑器">
+
+<sub>真实截图：DeepSeek Harness <code>dsh-v0.3.0-rc.1</code> Web UI → Settings → Permission Rules（2026-12-13），不是渲染示意图。采集命令、选择器与断言见 <a href="capture.json">capture.json</a>；旧版示意图仍保留在 <code>docs/assets/</code>。</sub>
 
 # dsh-permission-rules
 
-当前版本 `0.8.11`。
+当前版本 `0.8.15`。
 
 **把工具调用的裁决权拿回自己手里——每一条 allow / deny / ask 都写在 YAML 里，确定、即时、可审计。**
 
@@ -15,7 +14,7 @@
 
 最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
 
-[安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
+[安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
 [![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.1.2%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
@@ -40,9 +39,9 @@ dsh plugin --profile <name> add dsh-permission-rules
 
 ## 它是什么
 
-![dsh-permission-rules 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-permission-rules/main/docs/assets/dsh-permission-rules-demo.gif)
+![dsh-permission-rules 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-permission-rules/main/docs/assets/dsh-permission-rules-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 `dsh-permission-rules` 在 `tools/pre-execute` waterfall 上为每次工具调用前置一份有序的 **`allow` / `deny` / `ask`** 规则列表——确定、即时、可审计，由你用纯 YAML 编写。规则裁决已知的调用；没把握的交给官方审批接缝，由评审模型或人裁决。它另外带一层 Codex 风格的进程级网络策略：shell 子进程的出站流量经内置本地 HTTP/CONNECT 代理，由网络规则或映射到官方沙箱预设的三档模式裁决。
 
@@ -385,7 +384,7 @@ pnpm run pack:check     # build + pack (the published artifact)
 node scripts/check-readme-sync.mjs   # 五语 README 一致性门（CI 同款）
 ```
 
-无头端到端验证记录见 [VERIFICATION.md](VERIFICATION.md)。README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Pillow 绘制 1440×576 中英深浅双版 hero，手写 1100×660 双通道结构 SVG），可重复执行。
+无头端到端验证记录见 [VERIFICATION.md](VERIFICATION.md)。README 头图是 2026-12-13 从运行中的 DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI 直接截取的**真实截图**（采集命令、选择器与断言见 [`capture.json`](capture.json)/[`screenshots.json`](screenshots.json)）；其余配图仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（手写 1100×660 双通道结构 SVG 等），可重复执行。旧的 hero 示意帧保留在 `docs/assets/` 中不再引用。
 
 Topics：`dsh`, `dsh-plugin`, `deepseek-harness`, `permission`, `policy`, `allow-deny-ask`, `approval`, `safety`, `network`, `network-policy`, `proxy`
 

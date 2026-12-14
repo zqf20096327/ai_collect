@@ -23,11 +23,143 @@ For saved work, run `tt session list` and `tt session select 1` from your projec
 
 Restart your agent in the repo. In Codex, review and trust the tagteam hooks from `/hooks` in the CLI or **Settings → Hooks** in the desktop app. Add a rule with `tagteam constraint "Don't change the payment gateway" --paths "src/payments/**"`.
 
+## The simple guide
+
+Think of tagteam as a notebook your AI agents share. While one works, tagteam writes down where it is. The next one
+reads the notebook and carries on.
+
+### Step 1: set up once
+
+1. Open a terminal in your project folder.
+2. Install tagteam:
+   ```
+   npm i -g tagteam-ai
+   ```
+3. Set it up:
+   ```
+   tagteam setup
+   ```
+   tagteam finds Claude Code and Codex on your computer. If you have both, it asks once: "When one stops on a usage
+   limit, start the other one by itself?" Type `y` for yes.
+4. Sign in to every account you have, all at once. Type the line that fits you:
+
+   | You have | Type |
+   |---|---|
+   | One Claude Code account and one ChatGPT (Codex) account | `tt auth` |
+   | Two Claude Code accounts | `tt auth claude` |
+   | Two ChatGPT (Codex) accounts | `tt auth chatgpt` |
+
+   A browser opens for each account. Check it shows the right account, then sign in. Then check that every account
+   says `signed in`:
+   ```
+   tt auth plans
+   ```
+5. Add the plugins, so you can just talk to your agent instead of typing commands.
+
+   In Claude Code:
+   ```
+   claude plugin marketplace add MHRabea/tagteam-ai
+   claude plugin install tagteam@tagteam
+   ```
+   In Codex:
+   ```
+   codex plugin marketplace add MHRabea/tagteam-ai
+   codex plugin add tagteam@tagteam
+   ```
+
+If something isn't ready later (an account signed out, or Codex hasn't trusted tagteam's hooks yet), the agent tells
+you at the start of the session, with the command that fixes it.
+
+### Step 2: you don't need to save by hand
+
+tagteam saves for you. After every reply the agent gives, it saves a checkpoint: the task, the files changed, the
+latest test results and your rules. It saves again when the session ends and before the chat is compacted. So the
+notebook is never more than one reply behind, even if the agent stops without warning.
+
+This works in Claude Code (terminal and desktop app) and in the Codex CLI, once Codex trusts tagteam's hooks. The one
+exception is the ChatGPT desktop app's Work mode: see "Codex Work mode" below.
+
+Want to save right now anyway? Say:
+```
+save a tagteam handoff
+```
+
+### Step 3: pick what is happening right now
+
+**Starting new work.** Just start working. tagteam loads the notebook by itself. In a terminal:
+```
+tt run claude
+```
+(or `tt run codex`)
+
+**You want the other AI to take over.** In Claude Code, say `hand this to Codex`. In Codex, say
+`hand this to Claude Code`. It saves and opens the other one: the desktop app if you're in one, a terminal otherwise.
+In a terminal:
+```
+tt switch codex
+```
+(or `tt switch claude`)
+
+**The agent stopped (usage limit, crash, closed window).** You can't ask a stopped agent to save, and you don't need
+to: the last checkpoint is already there. Open the other AI in the same project and say:
+```
+continue from the tagteam handoff
+```
+In a terminal, `tt switch codex` or `tt switch claude` does the same. Before the next agent trusts the checkpoint,
+tagteam compares it with git, so edits from the last reply are included too. If you started with `tt run` and said
+yes to auto-switch, tagteam starts the other AI by itself.
+
+**The chat got long and was compacted.** Nothing to do. tagteam reminds the agent of your rules and unfinished checks.
+
+**You want the other AI to do one small job while you keep working.** Say `/tagteam:delegate <the job>` in Claude
+Code, or `give Claude Code this task: <the job>` in Codex. In a terminal:
+```
+tt delegate --task <short-name> "<the job>"
+```
+
+**A big job, and you want both AIs on it at once.** Commit your changes first, then say
+`split this between Claude and Codex: <the job>`. In a terminal:
+```
+tt split <short-name> "<the job>"
+```
+Each AI works on different files, on its own branch. When they finish, merge the parts that passed:
+```
+tt split merge <short-name>
+```
+
+**Coming back tomorrow.** Say `continue from the tagteam handoff`. To pick an older task in a terminal:
+```
+tt session list
+tt session select 1
+```
+
+### Codex Work mode: save as you go
+
+Work mode in the ChatGPT desktop app runs on OpenAI's servers, so tagteam's hooks don't run there and nothing is
+saved by itself. tagteam asks the agent to save after every step that changes files. But if it hits a usage limit before its next save, that last step's notes are lost. Your files aren't: every file it
+changed is still in your project, and the next agent sees those changes through git.
+
+To stay safe in Work mode:
+- Use the Codex CLI (terminal) for long jobs. It has the hooks.
+- Or say `save a tagteam handoff` after each big step.
+
+### Two accounts of the same AI
+
+To move to your second account, type `tt switch claude2` or `tt switch codex2`. tagteam never does that by itself:
+it's your choice, and only for an account that's really yours to use (for example, work and personal). Using extra
+accounts to get past a usage limit can break the provider's terms.
+
+More detail: [step-by-step quick start](docs/quick-start.md) (also `tt guide`).
+
 ## First handoff
 
 **New here, or have two accounts?** Follow the [step-by-step quick start](docs/quick-start.md), or run `tt guide`.
 
 See the [complete Windows user guide](docs/user-guide.md) for setup, terminal recovery, and switching between Claude Code and Codex in the terminal or desktop apps.
+
+After saving a handoff, run **`tt app codex`** or **`tt app claude`** in the checkout. Add `--task fix-retries` for a named task or `--dry-run` to preview. This requests a new local project draft with the exact saved handoff ID. Check the folder and model in the app, then send. The app controls the model and account. The draft also asks the agent to save a handoff before it stops: Codex in Work mode runs the conversation on ChatGPT's servers, so tagteam's hooks do not fire there and that handoff has no conversation record. Work mode also lets the agent write only inside the project, so tagteam queues the save in `.tagteam/inbox` (ignored by git) and moves it into place the next time tagteam runs outside that sandbox.
+
+Run `tt destination codex desktop` or `tt destination claude desktop` to prefer that app for MCP handoffs in this checkout. Run `tt destination` to see both preferences. Use `terminal` to reset either one. An explicit `continue_in` request such as `{"to":"codex","destination":"desktop"}` overrides the preference. Other profiles and `tt run` still use a terminal.
 
 1. Sign in to each agent you want to use. For Codex CLI, run `codex login` and finish the browser sign-in. For the desktop app, sign in there and open your project.
 2. In a terminal in your Git checkout, run `tagteam setup` once. It wires every agent it finds and adds a `claude`
@@ -160,6 +292,7 @@ tagteam fixes all four with a small local CLI.
 | | Native resume | Memory / rules files | Provider switchers | **tagteam** |
 |---|:-:|:-:|:-:|:-:|
 | Works across different agents (Claude Code, Codex, any MCP client) | – | partial | – | ✅ |
+| **After compaction:** lists the rules, open steps and checks the agent's own summary left out | – | – | – | ✅ |
 | **Drift detection:** warns when the repo changed since the handoff | – | – | – | ✅ |
 | **Handoff check:** tells the agent what its handoff is missing, while it can still fix it | – | – | – | ✅ |
 | Handoff written even when the agent hit its limit or crashed | – | – | – | ✅ |
@@ -170,6 +303,27 @@ tagteam fixes all four with a small local CLI.
 | **Team rules in CI:** the same rules fail a pull request (GitHub Action) | – | – | – | ✅ |
 | Nothing added to your repo (unless you opt in to shared rules) | ✅ | – | ✅ | ✅ |
 | Secrets redacted before anything is saved | n/a | – | n/a | ✅ |
+
+### After compaction: what the summary left out
+
+When Claude Code compacts a long session, the agent goes on from a summary it wrote itself, and a rule you gave at
+the start may not be in it. tagteam saves a handoff just before compaction. Right after it, the agent gets a note
+that this is the same session (nothing crashed, no other agent took over) and what the session had before compaction:
+your last request, its plan, the files it changed and anything that failed.
+
+Claude Code writes the compaction summary a moment after that, so with your next message tagteam reads it and tells
+the agent which rules, open plan steps and unfinished checks **the summary does not mention**. If it kept them all,
+tagteam says nothing.
+
+```
+### ⚠ The compaction summary left these out — they still apply
+- Rule: Never change the public API of fetch.js
+- Open step: Add tests for backoff
+- Not checked yet: Refund flow on the sandbox
+```
+
+The match is by words, so a reworded item still counts as kept and an item can be listed when it was only
+paraphrased. Codex encrypts its summary, so after a Codex compaction tagteam lists every rule, open step and check.
 
 ### Drift detection
 
@@ -230,7 +384,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: MHRabea/tagteam-ai@v0.8.4
+      - uses: MHRabea/tagteam-ai@v0.9.5
 ```
 
 The same rule your AI agent was told about at session start is the one your CI checks, so an agent (or a person) can't quietly change a file you protected.
@@ -258,7 +412,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: MHRabea/tagteam-ai@v0.8.4
+      - uses: MHRabea/tagteam-ai@v0.9.5
         with:
           comment: true
 ```
@@ -376,7 +530,9 @@ tagteam profile add other  --agent custom --command "my-agent --prompt-file {con
 | `tagteam resume` | Print the context pack |
 | `tagteam log` / `tagteam show [id]` | Handoff history |
 | `tagteam constraint` / `tagteam decision` | Add a rule (`--shared`: for the whole team, in the repo) or record a decision. `constraint list`, `edit <n>` and `remove <n>` manage saved rules; `decision list` and `remove <n>` manage decisions |
-| `tagteam setup [--agent a,b] [--dry-run]` | Register the repo, wire every agent found on this machine (or the ones named) and add login profiles for Claude Code and Codex |
+| `tagteam setup [--agent a,b] [--dry-run]` | Register the repo, wire every agent found on this machine (or the ones named) and add login profiles for Claude Code and Codex. Asks once whether to switch to the other AI by itself on a usage limit |
+| `tt split <name> "<task>" [--test cmd] [--dry-run] [--yes]` | Split one task between Claude Code and Codex: a planner splits it into pieces that change different files, each runs on its own branch at the same time, and `tt split merge <name>` merges the ones that passed |
+| `tt auto-switch [on\|off]` | When one AI stops on a usage limit, start the other one (terminal: `tt run`; desktop: opens the other app). Never a second login of the same AI |
 | `tagteam delegate --task <id> "<brief>"` | Hand one task to Codex (ChatGPT login or OpenAI key) in its own worktree and branch, then report files changed, rule hits, scope and your tests. `delegate status <id>` shows the result |
 | `tagteam install <agent>` | Per-repo wiring: `claude`, `gemini`, `antigravity`, `codex`, `opencode`, `cursor`, `cline`, `aider` |
 | `tagteam share [on\|off]` | Team mode: write handoffs to `.tagteam/handoff.json` for teammates |

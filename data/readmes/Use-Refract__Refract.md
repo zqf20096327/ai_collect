@@ -91,7 +91,7 @@ Select text and a toolbar offers **Improve**, **Shorten**, **Fix grammar**, **Ta
 
 ### Projects, history and sync
 
-- Create a blank project, or import a Prism export (.zip) or a folder. Imports are checked: up to 200 MB and 5,000 files, nothing outside the project, no symlinks.
+- Create a blank project, or import a Prism or Overleaf export (.zip) or a folder. Imports are checked: up to 200 MB and 5,000 files, nothing outside the project, no symlinks. Refract compiles with XeLaTeX (Tectonic), while Overleaf uses pdfLaTeX by default: the project's checks point out what won't work here and how to change it, such as packages that need shell escape, fonts missing from the project, or pdfTeX-only settings like `\pdfminorversion=7` (delete them, or wrap them in `\ifdefined\pdfminorversion … \fi`).
 - **New → From a template…** starts a project from an article, thesis, Beamer presentation, letter or CV. The starters include styled typography, a restrained colour palette and editable metadata at the top of `main.tex`: an article with equations, a results table and references; a thesis with a cover, contents, research chapters and appendix; eight widescreen slides; a formal letter with a personal letterhead; and a one-page CV. Choose **English** or **Español** for a built-in starter; the picker defaults to the current Refract interface language and lets you switch before creating the project. Metadata and layout stay in `main.tex`, which uses `\input` to assemble separate files in `sections/` for English or `secciones/` for Spanish. Section filenames also follow the selected language: for example `sections/introduction.tex` and `sections/methods.tex`, or `secciones/introduccion.tex` and `secciones/metodos.tex`. Sample text, headings, automatic labels and dates use the selected language. Saved personal templates keep their original content and language. Sample text and clearly labelled illustrative data show how to use each layout. All five compile with Tectonic without external images or bibliography tools; standard TeX packages may download on first use. You can still choose **Blank project** in the same picker. Changes to built-in starters apply to newly created projects; existing projects and saved templates keep their source.
 - **Save as template…** in a project's menu (or its row in the project list) keeps a private copy of its current source files and selected main file. Open editor changes are saved first. Your templates appear in the new-project picker, are visible only to you, and can be deleted there. Each project created from one has independent files and a fresh history; chats, remote connections and build output are not copied. Editing or deleting the original or template does not change projects already created from it. Deleted templates move to the trash and can be restored there; restored templates return to the template picker.
 - Every project is a git repository. Compiling, accepting AI changes and restoring old versions all create commits. The history view shows each version's diff and restores a file or the whole project, as a new commit.
@@ -255,7 +255,7 @@ Set `REFRACT_PUBLIC_URL` to the address people open Refract at: Refract then ref
 
 Each release publishes the image for amd64 and arm64 as `latest`, as `0.1` (the newest 0.1.x, which only gets fixes) and as the exact version, such as `0.1.0`. To build it yourself instead, run `docker build -t refract .` in this repository, or `make docker`, which also tests it for both architectures.
 
-**Keep the encryption key safe and stable.** It encrypts the stored ChatGPT credentials, API keys and git tokens. With a different key, those can't be read back and users have to connect again. For Docker secrets or systemd credentials, set `REFRACT_SECRET_KEY_FILE` to the key file path inside the service. See [Read secrets from files](#read-secrets-from-files).
+**Keep the encryption key safe and stable.** It encrypts the stored ChatGPT credentials, API keys and git tokens. With a different key, those can't be read back: they show as not connected (Settings says so for API providers), the log names each one once, and users connect again, which replaces them. For Docker secrets or systemd credentials, set `REFRACT_SECRET_KEY_FILE` to the key file path inside the service. See [Read secrets from files](#read-secrets-from-files).
 
 **Decide who you trust before you invite anyone.** By default (`REFRACT_PROFILE=personal`) Tectonic runs with the server's own permissions: a document can `\input` any file the server can read, including the database (accounts, sessions, encrypted credentials) and every other account's projects. That is fine for one person, or for people who would trust each other with all of that. If the people signing in don't, run the [team profile](#run-it-for-a-team): every compile is isolated, and Refract refuses to start if it can't be. Without it, Refract warns at startup when several accounts compile without isolation.
 
@@ -295,7 +295,7 @@ What the three `--security-opt` do, and why: bubblewrap builds each compile's sa
 
 To run it for a team without Docker, see [Run it without Docker](#run-it-without-docker).
 
-`scripts/smoke-team.sh <image>` checks a deployment like this one end to end: the refusals, a compile, and that one account's document can't see the database or another account's project (while the same probe sees both without the profile). Biber isn't available in the sandbox of this image yet: bibliographies need BibTeX (`natbib`, or `biblatex` with `backend=bibtex`). (With `REFRACT_BIBER_BIN` set, the sandbox mounts only that executable, read-only, as `/run/refract-biber/tectonic-biber` and puts that folder on its `PATH`; it must be self-contained or rely only on what the sandbox already mounts, such as `/usr`, otherwise bundle it. A bundled biber's own folder is mounted whole.)
+`scripts/smoke-team.sh <image>` checks a deployment like this one end to end: the refusals, a compile, and that one account's document can't see the database or another account's project (while the same probe sees both without the profile). The image carries biber 2.17 for `biblatex` (in `/usr/local/libexec/refract/biber/`, built for its Alpine), and the sandbox mounts its folder read-only. (With `REFRACT_BIBER_BIN` set, the sandbox mounts only that executable, read-only, as `/run/refract-biber/tectonic-biber` and puts that folder on its `PATH`; it must be self-contained or rely only on what the sandbox already mounts, such as `/usr`, otherwise bundle it. A bundled biber's own folder is mounted whole.)
 
 ### Run it without Docker
 
@@ -811,13 +811,4 @@ When a section exceeds its maximum, a floating **Suggest a shorter version**
 button identifies the innermost limited section or fragment containing the cursor or selection, including
 section headings. Outside a limited range, the button is hidden. It asks the connected AI to preserve the main ideas, facts,
 citations and valid LaTeX while fitting the limit. Without a connected AI, it
-opens Assistant settings. The suggestion must pass the same counter before it
-appears as an inline diff. Review and accept or reject it before replacing any
-text. Edits during a request invalidate its response.
-
-Limits follow edits and are saved per project and file in this browser. They survive
-file and folder renames, and undoing a heading deletion restores its limit. Manual
-ranges reset if the file changes outside this editor. Automatic sections are
-rediscovered when the file is opened again.
-
-PDF selections count extra
+opens Assistant settings. The suggestion

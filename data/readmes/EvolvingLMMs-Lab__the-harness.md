@@ -147,6 +147,7 @@ Capabilities outside the lightweight core ship as packages that install automati
 | [browser](https://harness.lmms-lab.com/packages/browser/) | Search and browse the web in a background browser |
 | [computer](https://harness.lmms-lab.com/packages/computer/) | Control a computer: its desktop, its applications in the background, displays of its own |
 | [discord](https://harness.lmms-lab.com/packages/discord/) | A Discord Bot channel with Gateway WebSocket events, owner binding, pairing and guild channel/thread policies |
+| [email](https://harness.lmms-lab.com/packages/email/) | An email space for IMAP notifications, mailbox actions, drafts and explicit SMTP sends |
 | [eval](https://harness.lmms-lab.com/packages/eval/) | Evaluate the agent: experiments over tasks and seeds, their suites, locks, run pages and self-improvement |
 | [external-agents](https://harness.lmms-lab.com/packages/external-agents/) | ACP, terminal and cloud coding sessions, and bounded Claude Code and Codex delegates |
 | [feishu](https://harness.lmms-lab.com/packages/feishu/) | A Feishu / Lark bot channel with WebSocket events, owner binding, pairing and group policies |
@@ -156,6 +157,7 @@ Capabilities outside the lightweight core ship as packages that install automati
 | [mcp-server](https://harness.lmms-lab.com/packages/mcp-server/) | The Harness as an MCP server (harness mcp), for apps, editors and agents that are MCP clients |
 | [perception](https://harness.lmms-lab.com/packages/perception/) | See: segmentation, pointing, scenes, generic vision and vision-language models |
 | [qq](https://harness.lmms-lab.com/packages/qq/) | A QQ account as a space: its groups and private chats over OneBot 11, through the Agent Space Protocol |
+| [slack](https://harness.lmms-lab.com/packages/slack/) | Slack DMs, mentions and thread replies over Socket Mode in selected conversations |
 | [telegram](https://harness.lmms-lab.com/packages/telegram/) | A Telegram Bot channel with HTTPS long-polling, owner binding, pairing and group policies |
 | [watch](https://harness.lmms-lab.com/packages/watch/) | Overleaf commits, Hugging Face notifications and Weights & Biases runs as spaces, read with the logins their own tools keep |
 | [workspace](https://harness.lmms-lab.com/packages/workspace/) | Operate project files and processes in a bound working directory |

@@ -25,7 +25,17 @@ Eva runs coding agents on your computer. Close the tab while a test runs, pick u
 | [Work](docs/work.md) | Start a session in the project. Ask the agent to reproduce the error, then queue a leap day check. |
 | [Build](docs/web.md) | Save the check for the next run. Inspect the test result and the change in its own Git worktree. |
 
-**New on main** · Enter `/watch-factory` in Chat. Pick a project to see staged runs, live sessions and supported agents started outside Eva. [Replay an exchange](docs/web.md#watch-factory) to see who sent a message or raised a concern. The [browser demo](https://jamesarslan.github.io/eva-agent-workspace/#watch-factory) uses sample data. Watch factory arrived after the 0.16.0 release.
+## What needs you?
+
+Open [Today](docs/today.md) or type `eva today` in a terminal. Follow a question back to its chat, review a paused run or see which revision passed its checks. Choose **Start here** to open Today first in this browser.
+
+![Today with sample requests, live sessions and task shortcuts](docs/images/today.png)
+
+Try `/settings Open Today first` in Chat. [The settings guide](docs/guide.md) works in English and Swedish before you connect a model. Review the change and choose whether to save it in this browser.
+
+Keep **Agent default** for your usual setup or [connect an agent account](docs/agent-sign-ins.md) in Models. Choose who answers the next message and review a switch before sharing chat history. For an OpenRouter Free account, [try one file in Work](docs/model-connections.md). The provider receives your prompts and tool results.
+
+Start with a [bug report, meeting recap or release check](docs/recipes.md), or [draft a skill from two examples](docs/templates.md#a-first-run-in-english-or-swedish). Eva includes [27 templates](docs/templates.md). To follow work as it happens, type `/watch-factory` in Chat. [Play the sample](https://jamesarslan.github.io/eva-agent-workspace/#watch-factory) without installing Eva.
 
 ## Quick start
 
@@ -45,9 +55,10 @@ eva open
 Expand-Archive eva-*-windows-x86_64.zip .
 cd eva-*-windows-x86_64
 .\install.ps1
-eva setup
-eva open
+& "$env:LOCALAPPDATA\Programs\Eva\eva.exe" setup
 ```
+
+On Windows, follow the start and open commands that setup prints. If you chose a different install folder, use the exact setup command from the installer. To [try Eva beside an existing install](docs/first-steps.md#installing-beside-another-eva), select a new data folder before setup.
 
 The install script checks `SHA256SUMS`, copies `eva`, `eva-d`, `wb` and `eva-evals` into your own bin folder (`~/.local/bin`, or `%LOCALAPPDATA%\Programs\Eva`), never uses `sudo`, and downloads nothing. `eva setup --dry-run` shows every setup step before anything changes. When the browser asks for your sign-in token, run `eva setup token --copy`.
 
@@ -106,7 +117,7 @@ A folder is a project. Add it once with `eva project add <folder>` (or `--sandbo
 
 ## What it does
 
-- **[Work sessions](docs/work.md)** keep OMP, FreeHand, Claude Code and Codex working on the host. Read live output, queue a follow-up or review an approval. Available controls depend on the tool.
+- **[Work sessions](docs/work.md)** keep OMP, FreeHand, Claude Code and Codex working on the host. Preview the current task and queue from your project list. Open a session to steer it or review a request. Available controls depend on the tool.
 - **[Repeatable runs](docs/web.md)** start with `eva look <folder>`. Save a recipe and at least one check using `eva factory new`. Review the branch and its evidence before merging.
 - **[Web Terminal](docs/web.md)** gives the signed-in owner a terminal on the host when enabled. Outside agents can be previewed only when Eva can verify their pane.
 - **[Tools](docs/plugins.md)** connect through MCP. [Routines](docs/routines.md) run saved requests by hand, on a schedule or after a run. [Packs](docs/packs.md) add optional capabilities.

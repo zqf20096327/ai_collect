@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-doublecheck/main/docs/assets/dsh-doublecheck-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-doublecheck/main/docs/assets/dsh-doublecheck-hero-zh-light.webp" width="100%" alt="dsh-doublecheck 配图：左侧是插件名与「先证后交」；右侧是一次 /gate run 定下的交付报告——需求拷问 6/6 通过，测试证据因覆盖率 61% 低于 80% 下限亮红灯，实现一致性只有一条 minor 警告、不翻转裁决，最终裁决为 rework（1 个红灯）">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-doublecheck/main/docs/assets/dsh-doublecheck-tool-card-2026-12-13.png" width="100%" alt="dsh-doublecheck 真实工具结果卡片：DeepSeek Harness Web UI 中 doublecheck_skills 工具调用展开后的输入参数与工具真实返回的内置纪律 skill 目录（四项：delivery-proof / delivery-review / grill-requirements / red-green-tdd，各含何时使用的说明）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>doublecheck_skills</code> 工具结果的真实渲染——输入为仓内 `skills/` 内置的四项纪律 skill，输出是工具真实返回的内置纪律 skill 目录（四项：delivery-proof / delivery-review / grill-requirements / red-green-tdd，各含何时使用的说明）。会话由真实工具输出构造成 fixture 再交给宿主读取并渲染，非示意图。</sub>
 
 # dsh-doublecheck
 
-当前版本 `0.9.41`。
+当前版本 `0.9.43`。
 
 **把交付从「自称完成」变成有证据的裁决：需求先拷问，测试先红后绿，交接之前由四阶段门禁给出可交付 / 返工。**
 
@@ -40,9 +39,9 @@ dsh plugin --profile <name> add dsh-doublecheck
 
 ## 它是什么
 
-![dsh-doublecheck 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-doublecheck/main/docs/assets/dsh-doublecheck-demo.gif)
+![dsh-doublecheck 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-doublecheck/main/docs/assets/dsh-doublecheck-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 `dsh-doublecheck` 装进来的不是一段提示词，而是两个插件行：`doublecheck-grill` 把需求拷问清楚并落成 spec，`doublecheck-guard` 在改动、测试与交接的每个边界上把关。两者读的是同一份持久会话日志——恢复、分叉、重启之后，它们看到的证据完全一样。
 
@@ -435,7 +434,7 @@ profile patch 覆盖示例：
 
 | 方面 | 状态 |
 |---|---|
-| Harness | DeepSeek Harness `>=0.2.2-0 <0.3.0`（2026-12-05 在 `0.2.3-alpha.4` 上核验）。`0.2.2` 线同样可加载：两个仅 0.2.3 才发布的会话包改为在 append 能力探针内部懒加载，模块缺失时探针返回 `false`（开关保持进程内），不会导致插件加载失败。0.2.3 上 `Session` 来自 `@deepseek-ai/dsh-session-store`，探针用 `ArraySessionData` + `Session.fromData` 构造。 |
+| Harness | DeepSeek Harness `>=0.2.2-0 <0.3.0`（2026-12-12 在 `dsh-v0.3.0-rc.1` 上核验）。`0.2.2` 线同样可加载：两个仅 0.2.3 才发布的会话包改为在 append 能力探针内部懒加载，模块缺失时探针返回 `false`（开关保持进程内），不会导致插件加载失败。0.2.3 上 `Session` 来自 `@deepseek-ai/dsh-session-store`，探针用 `ArraySessionData` + `Session.fromData` 构造。 |
 | Node | `^24.22.3 \|\| >=26.13.1` |
 | 平台 | 全部（纯宿主；无原生代码，自身不发起网络请求） |
 | 模型 | 任意（守卫本身从不调用模型；批评者与评审者阶段作为宿主 subagent 运行） |
@@ -464,6 +463,8 @@ pnpm run test:coverage   # vitest run --coverage
 pnpm run pack:check      # build + 打包 tarball
 pnpm run check:readmes   # 五语 README 一致性门禁
 ```
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-doublecheck-tool-card-2026-12-13.png`：`doublecheck_skills` 在仓内 `skills/` 内置的四项纪律 skill上真实运行（本地执行 `tool.execute()` + `tool.output.render()`；输入与 provider 回答取自仓内测试夹具或内置资源，构造说明记在同目录 `capture.json`），其输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH dsh-v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用，均为示意图。
 
 `lib/` 是刻意提交的：git 安装渠道无需构建即可解析本包，源码改动后请重新 `pnpm run build` 并一并提交。README 的配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成：hero 横幅用 Pillow 画成中/英 × 深/浅四版 WebP，结构图用手写 SVG 画成 flow-v5 深/浅两版；脚本可重复执行、幂等覆盖。旧的单版流程图与演示图保留在 `docs/assets/` 供外链使用，README 只引用新的 hero 与 flow-v5。
 

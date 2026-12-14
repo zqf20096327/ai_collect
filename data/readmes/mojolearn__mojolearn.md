@@ -13,7 +13,7 @@ Mojolearn does this for over 100 machine-learning algorithms in over a dozen
 families, from decision trees to transformers, for training and for inference,
 on Apple M-series, NVIDIA and AMD GPUs and on Arm and x86-64 CPUs.
 
-One core library serves 433 estimators and 540 functions, with packages for
+One core library serves 435 estimators and 562 functions, with packages for
 Python, C, C++, R, Rust, Go, Julia, Mojo, MATLAB and GNU Octave.
 
 **The proof.** Two instances of a 162-million-parameter GPT-3 Small-shaped model
@@ -147,7 +147,7 @@ free, so each backend can be tuned for its own hardware without changing a
 bit. The kernels are Mojolearn's own, written in Mojo, and replace vendor
 math routines wherever their results would depend on the backend. Everything
 runs in one core library written in Mojo, behind a plain C interface
-(`capi/mojolearn_core.h`); each language package passes its arrays to that
+(`src/capi/mojolearn_core.h`); each language package passes its arrays to that
 library and returns its results, and computes nothing itself.
 
 ## Numeric modes
@@ -205,10 +205,13 @@ pip install mojolearn-amd      # Linux: mojolearn-core + AMD
 
 Both platforms also support CPU training and inference.
 
+On Windows, use [WSL 2](https://learn.microsoft.com/windows/wsl/install): inside it Mojolearn installs and runs
+as on Linux x86-64. The same holds for the other language packages.
+
 Optional extras install the libraries of optional front-ends; none changes a numerical result:
 
 ```sh
-pip install "mojolearn[torch]"      # PyTorch and ONNX export, for run_torch
+pip install "mojolearn[torch]"      # PyTorch, for run_torch (torch.onnx.export also needs onnx and onnxscript)
 pip install "mojolearn[anndata]"    # anndata and mudata, for the AnnData and MuData front-ends
 ```
 
@@ -223,7 +226,7 @@ The AMD wheel includes `gfx942` kernels for MI300X and MI325X. See [NVIDIA PTX](
 The other language packages load the core library of one device and mode:
 `libmojolearn_core` (the CPU, `identical`) or
 `libmojolearn_core_<target>_<identical|fast>` for a GPU (`metal`, `sm_80`,
-`sm_89`, `gfx942`). Each package's README in this repository ([C](capi/README.md),
+`sm_89`, `gfx942`). Each package's README in this repository ([C](src/capi/README.md),
 [C++](cpp/README.md), [R](r/README.md), [Rust](rust/README.md),
 [Go](go/mojolearn/README.md), [Julia](julia/Mojolearn.jl/README.md),
 [MATLAB and Octave](matlab/README.md), [Python over C](python_capi/README.md))

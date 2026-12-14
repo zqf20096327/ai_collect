@@ -2,11 +2,11 @@
 
 # ai-surface
 
-**Find the AI attack surface your code is about to ship. Locally, offline, before the PR merges.**
+**`npm audit` for your AI agents and MCP servers. It runs inside Claude Code, Cursor and CI, tells you when an agent can move money or delete data with no human in the loop, and confirms when you fix it.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
-[![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)](https://github.com/apisec-inc/AI-Surface/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.2.1-blue.svg)](https://github.com/apisec-inc/AI-Surface/blob/main/CHANGELOG.md)
 [![Tests](https://img.shields.io/badge/tests-passing-brightgreen.svg)](https://github.com/apisec-inc/AI-Surface/tree/main/tests)
 [![Runs offline](https://img.shields.io/badge/no_telemetry-runs_offline-brightgreen.svg)](https://github.com/apisec-inc/AI-Surface/blob/main/docs/PRIVACY.md)
 
@@ -26,6 +26,14 @@ Try it without installing:
 uvx --from apisec-ai-surface ai-surface scan .
 ```
 
+Or let your coding agent install it. Paste this into Claude Code, Cursor, Codex or OpenCode:
+
+```text
+Install ai-surface by reading https://github.com/apisec-inc/AI-Surface/blob/main/llms.txt
+```
+
+The agent installs the CLI, wires its own MCP server (and the post-edit hook in Claude Code) with `ai-surface init --agent <name>`, and verifies with `ai-surface doctor`. The agent skill that tells it when to run a check installs with `npx skills add apisec-inc/AI-Surface`. Three prompts to try afterwards: "what AI does this repo contain", "does the refund tool have a human approval step", "what AI surface did my last change add".
+
 If ai-surface is useful to you, [star the repo](https://github.com/apisec-inc/AI-Surface) so more engineers find it.
 
 Findings map to the OWASP LLM Top 10 and the EU AI Act, NIST AI RMF, and ISO 42001, so the AI-BOM doubles as governance evidence (see [Compliance](#compliance-and-governance)). Runtime exploit validation is out of scope for this OSS scanner.
@@ -34,7 +42,7 @@ Findings map to the OWASP LLM Top 10 and the EU AI Act, NIST AI RMF, and ISO 420
 
 ![ai-surface attack surface map](https://raw.githubusercontent.com/apisec-inc/AI-Surface/main/docs/images/surface-map.png)
 
-<sub>The optional <code>--ui</code> map shows detected AI surfaces as nodes grouped by category. It is served on loopback and runs locally.</sub>
+<sub>The map for the openai-agents-python repository: one hue per category, assessed risks ringed by severity, and a category past 24 nodes folded into a "+N more" node. The same viewer runs locally with <code>--ui</code> and serves shared reports.</sub>
 
 </div>
 
@@ -223,11 +231,12 @@ Two pieces, both local, offline, and read-only:
 Set both up for a repo with one command:
 
 ```bash
-pip install "apisec-ai-surface[mcp]"   # the MCP server needs Python 3.10+; the hook has no extra needs
-ai-surface init --claude-code
+pipx install "apisec-ai-surface[mcp]"   # the MCP server needs Python 3.10+; the hook has no extra needs
+ai-surface init --agent claude-code      # or: cursor, vscode, opencode, codex, windsurf
+ai-surface doctor                        # confirms what is wired
 ```
 
-This writes the hook into `.claude/settings.json` and the server into `.mcp.json`, merging with anything already there. Start `claude` in the repo and approve both when prompted.
+For Claude Code this writes the hook into `.claude/settings.json` and the server into `.mcp.json`, merging with anything already there; start `claude` in the repo and approve both when prompted. For Cursor, VS Code and OpenCode it writes the MCP server into their project config; for Codex and Windsurf it prints the lines for their home-directory config. The agent skill, which tells the agent when to run a check without being asked, installs with `npx skills add apisec-inc/AI-Surface` ([skills.sh listing](https://skills.sh/apisec-inc/ai-surface)).
 
 For Cursor and other MCP clients, register the server as a stdio command:
 
@@ -245,7 +254,7 @@ After installing `ai-surface`, you can open the interactive AI attack-surface ma
 ai-surface scan . --ui
 ```
 
-The UI shows detected AI surfaces as nodes grouped by category, with risk indicators, governance badges, evidence, and AI-BOM download where available.
+The UI shows detected AI surfaces as a radial map, one hue per category, with assessed risks marked by severity and a glowing ring. Hover a node for its name, category, verdict and file; click it for the evidence, remediation and runtime notes; click a category hub to list that category. Governance badges link to the framework pages, and the AI-BOM downloads from the top bar. The same viewer serves a shared report at `share.ai-surface.apisec.ai`.
 
 The UI is served locally over `127.0.0.1` from a temporary directory.
 
@@ -371,7 +380,9 @@ Editor and agent integrations:
 
 | Command | What it does |
 |---|---|
-| `ai-surface init --claude-code` | Wire the hook and the MCP server into this repo's Claude Code config |
+| `ai-surface init --agent <name>` | Wire the editor integration for `claude-code` (hook + MCP), `cursor`, `vscode`, `opencode`, `codex` or `windsurf` (MCP server); `--claude-code` is kept as an alias |
+| `ai-surface doctor` | Check the install: binary on PATH, Python, the `[mcp]` extra, and which agent configs in this repo reference ai-surface |
+| `ai-surface share [path] [--private]` | Scan and upload the findings summary, print a 90-day link; `--private` makes viewers verify a work email with a one-time code |
 | `ai-surface mcp` | Run the MCP server over stdio (needs the `[mcp]` extra, Python 3.10+) |
 | `ai-surface hook claude-code` | The Claude Code `PostToolUse` / `SessionStart` hook; reads the payload on stdin |
 | `ai-surface hook claude-code --reset` | Forget the hook's rolling baseline for the current repo |
@@ -472,6 +483,7 @@ Trivy checks container images, Gitleaks checks git history, an SCA checks depend
 
 | Version | Status | What's in it |
 |---|---|---|
+| v1.2 | Shipped | `ai-surface share` with a hosted report page and `--private` links (viewer verifies a work email); agent skill on skills.sh; `llms.txt`; `init --agent` for six coding agents; `doctor`. |
 | v1.1 | Shipped | MCP server (`ai-surface mcp`) for Claude Code, Cursor, Windsurf, Cline; Claude Code post-edit hook; `ai-surface init --claude-code`. |
 | v1.1.1 | Shipped | Fix confirmation: the hook and the MCP diff report cleared risks, so a fix gets an all-clear; once an approval gate is detected the remediation says so instead of asking for one. |
 | v1.0 | Shipped | 8-category mapping, MCP + agent + RAG audits, OWASP + EU/NIST/ISO governance mapping, AI-BOM + SARIF, interactive `--ui` map, frozen schema 1.0, GitHub Action with PR diff comments, `--baseline` and `--fail-on` gates. |
@@ -538,3 +550,13 @@ MIT. See [LICENSE](https://github.com/apisec-inc/AI-Surface/blob/main/LICENSE).
 Maintained by [APIsec](https://apisec.ai). Part of the APIsec Labs OSS family.
 
 </div>
+## Share a report with your team
+
+```bash
+ai-surface share .
+```
+
+Scans, then uploads the findings summary and prints a link to the hosted viewer (the same viewer `scan --ui` serves locally). Send the link to a security lead instead of pasting a terminal. A work email is asked for once; `ai-surface share --forget` removes it.
+
+What is sent: the JSON report (surfaces, risk flags, file paths, framework mappings). What is not: source code, secret values, or the local path. The report is kept for 90 days. No other command makes a network request, and there is no telemetry.
+

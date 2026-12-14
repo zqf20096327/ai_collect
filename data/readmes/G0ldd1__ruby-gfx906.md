@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img alt="v2.1.0" src="https://img.shields.io/badge/release-v2.1.0-d4143f">
+  <img alt="v2.1.1" src="https://img.shields.io/badge/release-v2.1.1-d4143f">
   <img alt="gfx906" src="https://img.shields.io/badge/GPU-MI50%20%2F%20MI60%20%2F%20Radeon%20VII-d4143f">
   <img alt="ROCm 7.14" src="https://img.shields.io/badge/ROCm-7.14-informational">
   <img alt="tested on MI50 32 GB" src="https://img.shields.io/badge/tested%20on-1%20or%202%20MI50%2032%20GB-success">
@@ -34,21 +34,21 @@ Every kernel is checked against llama.cpp on the same file with a KLD gate, at s
 
 <a href="models/qwen4-35b-a3b/README.md">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/v2-hero-dark.svg">
-    <img alt="New in Ruby 2.0: Qwen4-35B-A3B on one MI50 at 232 tok/s editing (3.5x llama.cpp) and 167 tok/s chat (2.5x) with MTP, 1721 tok/s prefill (1.8x)." src="assets/v2-hero-light.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/v211-hero-dark.svg">
+    <img alt="Ruby 2.1.1: Qwen4-35B-A3B on one MI50 with MTP at 296 tok/s editing (4.4x llama.cpp), 216 tok/s code (3.2x) and 157 tok/s chat (2.3x); prefill 1786 tok/s (1.6x)." src="assets/v211-hero-light.svg" width="100%">
   </picture>
 </a>
 
-**Qwen4-35B-A3B on Ruby 2.0**, one MI50 32 GB, UD-Q4_K_XL, through the server with the MTP head file
-([mtp-head.md](docs/mtp-head.md)), same session as llama.cpp 15dd330:
+**Qwen4-35B-A3B on Ruby 2.1.1**, one MI50 32 GB, UD-Q4_K_XL, through the server with MTP ([mtp-head.md](docs/mtp-head.md)), tok/s:
 
-| <img width="1000" height="0"> | Chat <img width="1000" height="0"> | Code <img width="1000" height="0"> | Edit <img width="1000" height="0"> | Prefill 512 <img width="1000" height="0"> | Prefill 4K <img width="1000" height="0"> |
-|---|--:|--:|--:|--:|--:|
-| Ruby 2.0 | **167** (2.5x) | **191** (2.8x) | **232** (3.5x) | **1721** (1.8x) | **1579** (1.4x) |
-| Ruby 1.1.8 (built-in head) | 153 | 158 | 187 | 1719 | 1573 |
-| llama.cpp | 67.4 | 67.6 | 67.0 | 960 | 1150 |
+| <img width="1000" height="0"> | Chat <img width="1000" height="0"> | Code <img width="1000" height="0"> | Edit <img width="1000" height="0"> | Prefill 512 <img width="1000" height="0"> |
+|---|--:|--:|--:|--:|
+| Ruby 2.1.1 | **157** (2.3x) | **216** (3.2x) | **296** (4.4x) | **1786** (1.6x) |
+| Ruby 2.1.0 | 148 | 195 | 231 | 1808 |
+| llama.cpp | 67.4 | 67.6 | 67.0 | 1150 |
 
-Speed depends on the text: an edit repeats much of its input, so MTP drafts more of it. Several chats at once: about
+Same card and GGUF file; the llama.cpp 15dd330 numbers are from 5 and 9 December and were measured
+with other prompts; its speed hardly changes with the text. Ruby's does: an edit repeats much of its input, so MTP drafts more of it. Several chats at once: about
 340 tok/s in total with 8 slots in 2.1 (306 in 2.0). Seven Qwen4 quants are tested, UD-IQ2_M to UD-Q5_K_XL, and context goes up to 1M
 tokens with the KV cache in host RAM. Details: [Qwen4-35B-A3B](models/qwen4-35b-a3b/README.md).
 
@@ -61,10 +61,10 @@ tokens with the KV cache in host RAM. Details: [Qwen4-35B-A3B](models/qwen4-35b-
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="bench/charts/headline-dark.svg">
-  <img alt="Ruby vs llama.cpp, decode and prefill speed, same session" src="bench/charts/headline-light.svg" width="100%">
+  <img alt="Ruby vs llama.cpp, decode and prefill speed, same card and file" src="bench/charts/headline-light.svg" width="100%">
 </picture>
 
-One Instinct MI50 32 GB, both engines measured in the same session on the same GGUF file, cool GPU, 190 W cap. Qwen4 rows: Ruby 2.0 through the server with the MTP head file (2026-12-09); the per-quant table below has the v1.1 g9-gen numbers.
+One Instinct MI50 32 GB, both engines on the same card and GGUF file, cool GPU, 190 W cap. Qwen4 rows: Ruby 2.1.1 through the server with MTP; the per-quant tables below are from earlier releases, measured with g9-gen.
 
 Click a model for its quants. Speed is Ruby's, with the speed-up over llama.cpp on the same file in brackets.
 Quality is the mean KL divergence against llama.cpp's own output (0 is identical).
@@ -123,7 +123,42 @@ Details: [models/inkling-2-mini](models/inkling-2-mini).
 Each model folder has the logs and the scripts to reproduce these numbers; every run over time, with its commit
 and notes, is in [bench/](bench/README.md).
 
-## What's in 2.1.0
+## What's in 2.1.1
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/v211-agents-dark.svg">
+  <img alt="New in Ruby 2.1.1: the main chat keeps writing while an agent works. Qwen4-35B-A3B on one MI50, 2.1.0 to 2.1.1: the long reply 21 to 104 tok/s with short chats and 21 to 85 with a 90K-token chat, its longest pause 12.2 to 0.1 s, a short question during a 100K-token prompt 96 to 0.5 s. The agent's own turns take longer, 2.5 to 3.1 s." src="assets/v211-agents-light.svg" width="100%">
+</picture>
+
+2.1.1 builds on the slots from 2.1.0, mainly for coding agents: a main chat with subagents beside it. It isn't finished. The goal is for
+each of them to run as fast as it would alone, and they still slow each other down.
+
+- **A reply keeps going while another slot reads its prompt**, with MTP on. Before, it waited for the whole prompt. One long reply with an
+  agent doing 12 short turns beside it, 2.1.0 against 2.1.1 (Qwen4-35B-A3B UD-Q4_K_XL, one MI50, 190 W):
+
+  | | 2.1.0 | 2.1.1 |
+  |---|--:|--:|
+  | Long reply, short chats | 21 tok/s | **104 tok/s** |
+  | Long reply, 90K-token chat, KV in system RAM | 21 tok/s | **85 tok/s** |
+  | Longest pause of the long reply, short / 90K-token chat | 4.3 / 12.2 s | **0.1 / 0.1 s** |
+  | The agent's own turn, short chats | **2.5 s** | 3.1 s |
+  | The agent's own turn, 90K-token chat | **3.1 s** | 3.8 s |
+  | A short question sent while a 100K-token prompt is read | 96 s | **0.5 s** |
+
+  **The trade-off:** the agent's own turns take longer, because the long reply no longer stops for them. With a 30K-token main chat and three
+  subagents the main chat goes from 9 to 68 tok/s, and a subagent's turn from 8.1 to 10.5 s. `G9_DECODE_SHARE` sets the balance.
+  To try it on your own setup: [docs/agent-benchmark.md](docs/agent-benchmark.md).
+- **One chat is faster with MTP**, with the same replies. Qwen4-35B-A3B: chat 148 -> 157 tok/s, code 195 -> 216, edits
+  231 -> 296. Qwen3.8-27B UD-IQ3_XXS with `--mtp 3`: edits 73 -> 83 tok/s, rewrites 73 -> 81.
+- **Prompts are read faster** (Qwen4): after a restart, with the n-gram table not in RAM yet, 8K tokens in 5.6 s instead of 33.8 s. With the KV
+  in system RAM, a 31K prompt is 9 % faster and a 77K prompt another 2 %.
+- **Two new ways to use two cards**, both optional and off by default: [Two GPUs](#two-gpus).
+- **Long pauses with `--kv-host`:** fixed for chats that fit the pinned memory pool, which all programs on the machine share (about half the RAM).
+  **Known limit:** the part that doesn't fit can still stop replies for seconds, 16.5 s at worst in our tests. Ruby's log says when this
+  applies; a smaller context or fewer slots avoids it.
+
+<details>
+<summary><b>What was new in 2.1.0</b></summary>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/v21-slots-dark.svg">
@@ -139,6 +174,8 @@ and notes, is in [bench/](bench/README.md).
   host RAM, so returning to one restores it instead of reading it again (a 12K-token Qwen4 chat: 13.4 s -> 0.9 s to
   the first word). `--sys-checkpoint` lets new chats that share a long system prompt and tools skip reading it.
 - **Faster:** Qwen4 prefill +5 % (pp512 1807 tok/s), Inkling decode +6 % (same card, same session as 2.0.1).
+
+</details>
 
 Earlier releases: [Releases](https://github.com/G0ldd1/ruby-gfx906/releases) and the [changelog](CHANGELOG.md).
 
@@ -162,7 +199,7 @@ Earlier releases: [Releases](https://github.com/G0ldd1/ruby-gfx906/releases) and
   <img alt="Two GPUs, one model: Qwen4-35B-A3B prefill 2320 tok/s on two cards vs 1574 on one; one Qwen4 chat 144 vs 152; one Qwen3.8-27B chat 75 vs 56 with the tensor split." src="assets/v2-gpus-light.svg" width="100%">
 </picture>
 
-Ruby runs one model across two cards in two ways:
+Everything here is optional: without these settings Ruby uses one card. It can split one model across two cards in two ways:
 
 | <img width="1000" height="0"> | Layer split (`-e G9_SPLIT=1,0`) <img width="1000" height="0"> | Tensor split (`-e G9_TSPLIT=0,1`), opt-in <img width="1000" height="0"> |
 |---|---|---|
@@ -175,6 +212,18 @@ Ruby runs one model across two cards in two ways:
 A single chat does not get faster with the layer split: each token still passes every layer in turn. The tensor
 split is refused on Qwen4 in 2.0 (with several slots its replies differed from solo ones, and with one it was slower
 than one card); see [known issues](https://github.com/G0ldd1/ruby-gfx906/issues/24). Numbers and settings: [docs/multi-gpu.md](docs/multi-gpu.md).
+
+New in 2.1.1, for two 32 GB cards and off by default; replies are the same as on one card:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/v211-gpus-dark.svg">
+  <img alt="New in Ruby 2.1.1: one Qwen4 chat on two cards against one: an 8K prompt 1958 vs 1607 tok/s, chat 175 vs 158, edits 367 vs 298. With a copy on each card, 8 chats write 563 tok/s in total." src="assets/v211-gpus-light.svg" width="100%">
+</picture>
+
+- **Row split** (`-e G9_RSPLIT=0,1`, Qwen4-35B-A3B): both cards work on every token of one chat. Against one card: an 8K prompt
+  is read about 22 % faster (1607 -> 1958 tok/s), edits are written 23 % faster (298 -> 367 tok/s) and chat 11 % faster (158 -> 175).
+- **A full copy on each card** (`-e G9_CARDS=0,1`): requests run on separate cards behind one server, so they don't slow each other down:
+  563 tok/s in total with 8 chats. One chat isn't faster.
 
 ## Images and video
 
@@ -239,7 +288,7 @@ with a simulated 16 GB limit). Other gfx906 cards should work but are untested.
 
 ## What's next
 
-**Known issues, limits and what's planned** are kept in one place: [issue #24](https://github.com/G0ldd1/ruby-gfx906/issues/24). What 2.1.0 changed is in the [changelog](CHANGELOG.md).
+**Known issues, limits and what's planned** are kept in one place: [issue #24](https://github.com/G0ldd1/ruby-gfx906/issues/24). What 2.1.1 changed is in the [changelog](CHANGELOG.md).
 
 ## How it works
 

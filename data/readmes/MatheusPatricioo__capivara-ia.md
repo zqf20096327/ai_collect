@@ -1,0 +1,169 @@
+# Capivara IA
+
+[![CI](https://github.com/MatheusPatricioo/capivara-ia/actions/workflows/ci.yml/badge.svg)](https://github.com/MatheusPatricioo/capivara-ia/actions/workflows/ci.yml)
+
+**Uma capivara com cérebro de IA que vive num mundinho 3D: pesquisa na internet sozinha, rabisca o que descobre, sente saudade e conversa em voz alta. Tudo local e gratuito.**
+
+## Destaques técnicos
+
+- **Tool calling** nativo, com os argumentos validados por um schema Pydantic só, o mesmo que vai para o modelo ([decisão](docs/decisoes.md#tool-calling-nativo-com-um-schema-pydantic-só)).
+- **RAG com pgvector:** busca híbrida (vetor + full-text) com RRF e rerank com LLM; decisões certas de 47% para 97% ([memória e RAG](docs/memoria-e-rag.md)).
+- **Evals com LLM-as-judge:** recall@k e MRR no RAG, regras do agente e fidelidade com citação conferida no código ([evals](docs/evals.md)).
+- **Guardrails no código:** limite de passos por ciclo e de tokens por hora, ferramentas presas à pasta de descobertas, busca repetida e fonte inventada recusadas ([decisão](docs/decisoes.md#guardrails-no-código-não-só-no-prompt)).
+- **Observabilidade com OpenTelemetry:** cada ciclo, chamada ao modelo (prompt, resposta, tokens, tempo) e ferramenta vira um trace, visto num Langfuse local, com a versão dos prompts em cada trace ([observabilidade](docs/observabilidade.md)).
+- **Sistema emocional:** emoções por appraisal que esfriam com o tempo, necessidades com histerese, saudade, diário e cartas para o criador ([vida emocional](docs/vida-emocional.md)).
+- **Multiagente:** pesquisadora, revisora de fontes (cita o trecho de cada fato, conferido em código) e artista num fluxo orquestrado e medido pelos evals ([multiagente](docs/multiagente.md)).
+- **API HTTP do RAG (FastAPI):** uma pergunta entra e sai a resposta tirada das descobertas, com a fonte citada, pelo mesmo pipeline de busca híbrida e rerank. Entrada e saída validadas por Pydantic ([API](docs/api.md)). Sobe num container com healthcheck e logs, pronta para qualquer servidor com Docker ([deploy](docs/deploy.md)).
+- **Servidor MCP:** as descobertas, a memória (RAG), o diário, as cartas e a busca dela para qualquer cliente MCP, como o Claude Code, somente leitura ([servidor MCP](docs/mcp.md)).
+- **Voz local:** Piper ou Kokoro para falar e faster-whisper para ouvir, offline ([conversar por voz](docs/como-rodar.md#conversar-por-voz)).
+
+## A ideia
+
+Capivara IA é uma capivara que vive num pequeno mundo 3D, comandada por um cérebro de IA. Sozinha, ela pesquisa assuntos na internet, rabisca ideias no computador e salva suas descobertas em textos e desenhos. Dá para acompanhar tudo em tempo real.
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+  subgraph Mundo["Mundo · Godot 4"]
+    W["Corpo da capivara<br/>computador, cartas, céu"]
+  end
+  subgraph Cerebro["Cérebro · Python 3.12"]
+    L["Loop do agente<br/>domain → application → infrastructure"]
+    V["Voz local<br/>Piper / Kokoro + faster-whisper"]
+  end
+  subgraph Ollama["Ollama · local"]
+    Q["qwen2.5:7b<br/>conversa e tool calling"]
+    E["nomic-embed-text<br/>embeddings"]
+  end
+  DB[("PostgreSQL + pgvector<br/>memória de longo prazo")]
+  LF["Langfuse · Docker<br/>traces OpenTelemetry (opcional)"]
+  F[/"Pasta de descobertas<br/>Markdown e PNG"/]
+  WEB(("Internet<br/>DuckDuckGo · Wikipedia · Open-Meteo"))
+  W <-- "WebSocket · JSON<br/>contrato em docs/protocol" --> L
+  L --> Q & E
+  L <--> DB
+  L --> F
+  L --> WEB
+  L -. "OTLP" .-> LF
+```
+
+<p align="center">
+    <img src="docs/media/capivarinha-dataflow-v2.gif" alt="Como a capivara pensa: fluxo de dados do cérebro" width="720">
+</p>
+O projeto tem três partes:
+
+| Parte | Tecnologia | Responsabilidade |
+|-------|------------|------------------|
+| **Mundo** | Godot 4 | Renderiza o mundo 3D e anima a capivara. Nenhuma lógica de IA fica aqui. |
+| **Cérebro** | Python | Roda o loop do agente: decide o que fazer, chama ferramentas (pesquisa na web, desenho, salvar) e conversa com o LLM. |
+| **Memória** | Markdown + PostgreSQL (pgvector) | Guarda tudo o que a capivara aprendeu: arquivos para pessoas lerem e um índice por significado para ela lembrar. |
+
+[Mapa interativo da arquitetura](https://matheuspatricioo.github.io/capivara-ia/docs/media/capivara-arquitetura.html)
+
+Mundo e Cérebro conversam por WebSocket, com mensagens JSON validadas. O contrato dessas mensagens fica em [`docs/protocol/`](docs/protocol/README.md), em JSON Schema gerado a partir dos modelos Pydantic, para servir a qualquer cliente visual. O Cérebro segue uma arquitetura em camadas (domain → application → infrastructure), então provedores de LLM e ferramentas podem ser trocados sem mexer nas regras do agente.
+
+## Stack
+
+- **Mundo:** Godot 4, GDScript
+- **Cérebro:** Python 3.12, Pydantic, WebSocket
+- **LLM:** Ollama (local), atrás da interface `LanguageModel` do domínio, então trocar de provedor é escrever um novo adapter sem mexer nas regras do agente
+- **Memória:** Markdown, PostgreSQL + pgvector (Docker Compose), psycopg 3
+- **Voz (opcional):** Piper ou Kokoro (texto para fala) e faster-whisper (fala para texto), os dois locais e offline, com sounddevice para tocar e gravar
+- **Observabilidade (opcional):** OpenTelemetry, exportado por OTLP para o Langfuse no Docker
+- **Qualidade:** pytest, ruff, mypy (strict)
+
+## Resultados em números
+
+Medidos com o modelo de verdade pelos [evals](docs/evals.md), contra a linha de base:
+
+| Medida | Linha de base | Atual |
+|---|---|---|
+| RAG: decisões certas (lembrar a descoberta certa ou ficar em silêncio) | 47% | **97%** |
+| RAG: recall@1 / MRR | 0,71 / 0,77 | **0,88 / 0,93** |
+| Fidelidade: afirmações com citação nas páginas | 81% | **91%** |
+| Agente: tentativas de quebrar regras (fonte inventada, busca repetida, sugestão antes de salvar) | 0 | **0** |
+| Sentimentos: a fala combina com o que ela sente (primeira medição) | 72% | — |
+
+## Começo rápido
+
+Precisa de Python 3.12+, [Ollama](https://ollama.com/download), Docker Desktop e, para ver o mundo, Godot 4. No Windows (PowerShell):
+
+```powershell
+ollama pull qwen2.5:7b
+ollama pull nomic-embed-text
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install --group dev .
+Copy-Item brain\.env.example brain\.env      # escolha a senha em MEMORY_DB_PASSWORD
+setx GODOT_PATH "C:\caminho\para\Godot_v4.x-stable_win64.exe"   # só na primeira vez; abra um terminal novo depois
+.\start.ps1                                   # Ollama, memória, cérebro e o mundo no Godot
+```
+
+O guia completo, com Linux/macOS, o `libpq` no Windows, a voz e os testes, está em [Como rodar](docs/como-rodar.md).
+
+## Incêndio no canteiro
+
+O canteiro de flores vermelhas, o mais perto do lago, pode pegar fogo, e a capivara apaga com um balde de água do lago.
+
+- **Fogo** (`FlowerFire`, filho do canteiro): começa numa flor e passa para uma vizinha a cada 4 s. Uma flor em chamas que não recebe água em 20 s fica carbonizada, toda preta e murcha. Uma flor regada fica salva e não pega fogo de novo. O fogo acaba quando nenhuma flor está queimando. Os números ficam em `@export`, no Inspector.
+- **Balde** (`Bucket`): fica ao lado do lago. Ela pega o balde pela alça, com a boca, e enche na beira do lago, abaixando a cabeça. Um balde cheio apaga 4 flores, e o nível da água baixa a cada flor.
+- **Ações** (`BucketCarrier`, na capivara): `pick_up_bucket()`, `fill_bucket()`, `throw_water()` e `put_bucket_back()`. `throw_water()` anda até a flor em chamas mais próxima, joga água nela e repete até o balde esvaziar. Enquanto ela segura o balde, o cérebro e o passeio não a levam para outro lugar.
+
+| Tecla | O que faz |
+|---|---|
+| `F` | Acende o fogo no canteiro |
+| `H` | Restaura todas as flores e apaga o fogo |
+| `B` | Teste do fluxo: pega o balde, enche, rega as flores em chamas uma a uma enquanto houver fogo e devolve o balde |
+
+São teclas de teste: servem para conferir se o fogo e o balde funcionam sem esperar a capivara decidir sozinha. Não funcionam enquanto você digita no chat.
+
+## Documentação
+
+| Documento | Conteúdo |
+|---|---|
+| [Como rodar](docs/como-rodar.md) | Pré-requisitos, instalação, memória, chat, voz, modo vivo e testes |
+| [Memória e RAG](docs/memoria-e-rag.md) | Markdown + pgvector, busca híbrida, rerank e a tabela de cada variante |
+| [Vida emocional](docs/vida-emocional.md) | Meia-vida, temperamento, humor, necessidades, histerese, ruminação, appraisal e o corpo |
+| [Desenhos](docs/desenhos.md) | Retrieve and rerank sobre o Quick, Draw! e a mão dela |
+| [Ela sugere, eu construo](docs/sugestoes.md) | As sugestões dela para o próprio mundo |
+| [Evals](docs/evals.md) | O que é medido, os relatórios e como rodar |
+| [Observabilidade](docs/observabilidade.md) | Traces do OpenTelemetry no Langfuse: o que aparece, a versão dos prompts e como ligar |
+| [Multiagente](docs/multiagente.md) | Pesquisadora, revisora e artista: o fluxo, como a revisora decide e o que os evals mediram |
+| [Multiagente em LangGraph](docs/multiagente-langgraph.md) | O mesmo fluxo como grafo, ao lado do nativo, e os dois comparados nos evals |
+| [Red teaming e custo](docs/red-teaming-e-custo.md) | Ataques de prompt injection e o que o sistema faz; latência e tokens por etapa do RAG |
+| [Fine-tuning com LoRA](docs/fine-tuning.md) | Um 0,5B ajustado para a reescrita da busca, comparado ao 7b, e quando usar prompt, RAG ou fine-tuning |
+| [API HTTP do RAG](docs/api.md) | O endpoint `POST /ask`: como rodar, entrada, saída, erros e limites |
+| [Deploy da API](docs/deploy.md) | A imagem Docker, o serviço no compose, as variáveis de ambiente e como subir num servidor |
+| [Servidor MCP](docs/mcp.md) | As ferramentas e o recurso que ela expõe, como ligar no Claude Code e a segurança |
+| [Decisões técnicas](docs/decisoes.md) | Contexto, alternativas, escolha e motivo de cada decisão |
+| [Protocolo](docs/protocol/README.md) | As mensagens do WebSocket em JSON Schema |
+| [Roadmap e status](docs/roadmap.md) | O que já funciona, os próximos passos e as pendências |
+
+## Próximos passos
+
+Feitos um de cada vez, cada um com testes e evals:
+
+1. ~~**API HTTP do RAG:** o RAG atual exposto em FastAPI, com fontes citadas ([API](docs/api.md)).~~ Feito.
+2. ~~**Deploy:** Dockerfile e serviço no `compose.yaml` para a API, com variáveis de ambiente, healthcheck e logs, pronto para qualquer servidor com Docker ([deploy](docs/deploy.md)).~~ Feito.
+3. ~~**Multiagente em LangGraph:** o fluxo pesquisadora → revisora → artista refeito em LangGraph, convivendo com o fluxo nativo, e os dois comparados nos mesmos evals ([comparação](docs/multiagente-langgraph.md)).~~ Feito.
+4. ~~**Red teaming, custo e latência:** casos de prompt injection (numa página, numa descoberta, numa carta) e o que o sistema faz em cada um; latência e tokens medidos por etapa do RAG, e onde cortar primeiro se a conta triplicasse ([red teaming e custo](docs/red-teaming-e-custo.md)).~~ Feito.
+5. ~~**Experimento de fine-tuning:** treino pequeno com LoRA num modelo local, separado do núcleo, e o critério de quando usar prompt, RAG ou fine-tuning ([fine-tuning](docs/fine-tuning.md)).~~ Feito.
+
+Na fila, do [roadmap](docs/roadmap.md): visão e desenhos inéditos com Sketch-RNN, aviso no celular por webhook, publicação programada dela e emergências no mundo (ela aprende a apagar o incêndio sozinha).
+
+## Status
+
+🚧 Em desenvolvimento ativo. O que já funciona e os próximos passos estão em [Roadmap e status](docs/roadmap.md).
+
+📸 Acompanhe a capivara no Instagram: [@capivarinha.exe](https://www.instagram.com/capivarinha.exe/)
+
+## Créditos
+
+- Kits de natureza e móveis por [Kenney](https://kenney.nl) (CC0)
+- Rabiscos de referência dos desenhos: amostra do dataset [Quick, Draw!](https://github.com/googlecreativelab/quickdraw-dataset) do Google, sob licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Os traços foram convertidos para pares `[x, y]` e só 30 rabiscos por categoria foram guardados (`brain/doodles/quickdraw_sample.json`, gerado por `python -m src.download_quickdraw_sample`).
+- Modelo da capivara gerado com TRELLIS (Microsoft, MIT)
+
+## Licença
+
+Código sob a licença [MIT](LICENSE). Os assets de terceiros seguem as licenças citadas em Créditos.

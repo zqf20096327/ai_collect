@@ -422,7 +422,6 @@ jobs:
       # id-token: write  # required when registry: https://registry.npmjs.org
     with:
       staging-version: ${{ inputs.staging-version }}
-      downstream: api web
     secrets:
       APP_ID: ${{ secrets.APP_ID }}
       APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
@@ -740,8 +739,10 @@ source commit, and moves `latest`.
   already released keeps the list it was released with. A package with no
   TypeScript project, or whose analysis fails, is published without one, with
   a warning; its consumers then report it as unknown, never as using nothing.
-- `downstream` repositories receive an `internal-package-published` dispatch after
-  each publication, using the `APP_ID` and `APP_PRIVATE_KEY` GitHub App.
+- Each publication sends `photon-hq/renovate` an `internal-package-published`
+  dispatch, so the repositories that use the package get their upgrade pull
+  requests without waiting for its 15-minute schedule. It needs the `APP_ID` and
+  `APP_PRIVATE_KEY` GitHub App; a caller without them relies on the schedule.
 
 Local validation: `node --test test/package-*.test.mjs test/release-version.test.mjs` (after
 `npm ci --prefix .github/package-release`) and `python3 -m unittest discover -s test`
@@ -1009,7 +1010,12 @@ application-manifest's main can assume), so the usage list of every running
 commit is already there; run it by hand to backfill. A run stops after an hour
 (the Compat App token's life), and the next run goes on. An analysis that could
 not read a wrapper is never stored. Without the variables a check computes what
-it needs, and **Produce** fails. The bucket and roles are in infra-tf
+it needs, and **Produce** fails. The Compat App must be installed on every
+deployed service's repository, except those application-manifest's
+`.github/compat.yaml` lists under `unanalyzed`: code the analysis cannot read
+(not TypeScript). Compat never fetches them, so what they call stays undecided,
+and the comment lists the ones a pull request adds. The field is read only from
+application-manifest. The bucket and roles are in infra-tf
 (`aws/photon-production-usw2/compat-cache.tf`).
 
 #### Per-repository config
@@ -1041,6 +1047,7 @@ exemptions:
     key: production/example@<sha>  # optional; so are location (a glob) and app
     reason: Rolled back by hand; the hotfix is being reverted
     expires: 2027-01-31            # optional
+unanalyzed: [example-org/go-service] # read only from application-manifest: services compat never fetches
 ```
 
 An exemption waives a failure, never a result the check could not decide. It is
@@ -1772,20 +1779,4 @@ The label-driven pipeline that Swift Stage and Promote replaces. Complete releas
 | `jamf-url` | string | No | `""` | Jamf Pro instance URL (leave empty to skip Jamf upload) |
 | `jamf-package-priority` | string | No | `""` | Package priority in Jamf Pro |
 | `jamf-package-name` | string | No | `""` | Package name to match in Jamf Pro |
-| `use-blacksmith` | boolean | No | `false` | Use Blacksmith Linux runners for Linux jobs |
-
-#### Secrets
-
-| Secret | Required | Description |
-|--------|----------|-------------|
-| `OPENAI_API_KEY` | Yes | For AI-powered versioning and release notes |
-| `SECRET_ENV_VARS` | No | Compile-time env vars written to `.env` |
-| `JAMF_CLIENT_ID` | No | Jamf Pro API client ID |
-| `JAMF_CLIENT_SECRET` | No | Jamf Pro API client secret |
-| `APP_ID` | No | GitHub App ID for private SwiftPM dependencies |
-| `APP_PRIVATE_KEY` | No | GitHub App private key for private SwiftPM dependencies |
-
-#### Example
-
-```yaml
-j
+|

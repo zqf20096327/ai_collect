@@ -35,6 +35,7 @@ bedrock-lens --live                 # tail mode, refreshes every 5s
 bedrock-lens --since 1h --live      # live tail for the last hour
 bedrock-lens --live --threshold 2   # alert when spend crosses $2
 bedrock-lens --setup                # one-time setup wizard
+bedrock-lens --log-group my/group   # custom log group (auto-detected by default)
 ```
 
 ```bash
@@ -51,6 +52,8 @@ bedrock-lens --setup
 ```
 
 This creates the CloudWatch log group, an IAM role for Bedrock to write to it, and enables model invocation logging. Takes about 10 seconds. After that, every Bedrock call shows up within ~30 seconds.
+
+Safe to re-run: it keeps your existing logging settings and repairs logging that silently stopped working (for example a deleted IAM role).
 
 By default, the log group is created with no retention policy (AWS keeps logs forever). Use `--retention` to control this:
 
@@ -83,9 +86,10 @@ Token counts are always accurate for every model regardless of pricing status. T
 
 ## Requirements
 
-- Python 3.9+
+- Python 3.10+
 - AWS credentials with:
   - `logs:FilterLogEvents` on `/aws/bedrock/model-invocations`
   - `bedrock:ListFoundationModels` and `bedrock:ListInferenceProfiles` for live model discovery
-  - `pricing:ListPriceLists` and `pricing:GetPriceListFileUrl` for live pricing
+  - `bedrock:GetModelInvocationLoggingConfiguration` to find your log group
+  - `pricing:ListPriceLists`, `pricing:GetPriceListFileUrl` and `pricing:GetProducts` for live pricing
 - Bedrock model invocation logging enabled (run `--setup` if not)

@@ -681,7 +681,7 @@
 
 <a name="category-3"></a>
 
-<h2>Agent 与自动化 <sub>(27)</sub></h2>
+<h2>Agent 与自动化 <sub>(28)</sub></h2>
 
 <table>
     <thead>
@@ -762,6 +762,11 @@
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/8ef93d48705083b316c15f06.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://openai.com/zh-Hans-CN/codex/">Codex</a></td>
         <td>Codex 应用专为多代理工作流程而设计，是代理编码的指挥中心。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/bafc0de60d001fdbddb2b3fd.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://super-agent.team/">Super Agent</a></td>
+        <td>🆕个人任务助手，可在用户自己的电脑上调度 Claude Code 或 Codex，并集中查看任务进度和授权请求。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/4ce029781476c761ba684def.png" alt="" width="32" height="32"></td>
@@ -1273,7 +1278,7 @@
 
 <a name="category-6"></a>
 
-<h2>图像、设计与视觉创作 <sub>(41)</sub></h2>
+<h2>图像、设计与视觉创作 <sub>(42)</sub></h2>
 
 <table>
     <thead>
@@ -1369,6 +1374,11 @@
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/4468a0832885d841f29bbf20.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://gonnai.com/">closeai.red</a></td>
         <td>🔑AI对话、文生图、文字生成PPT</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/4cc7912a0b486cc739c1bf3d.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://youyangstudio.com/zh">有样 Youyang</a></td>
+        <td>🆕包装设计工作台，可编辑盒型刀线和图案、预览 3D 折叠效果，并导出 PNG、SVG 或 PDF。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/92f3fb7b4a4a426750969558.png" alt="" width="32" height="32"></td>
@@ -1492,7 +1502,7 @@
 
 <a name="category-7"></a>
 
-<h2>音频、视频与数字人 <sub>(29)</sub></h2>
+<h2>音频、视频与数字人 <sub>(33)</sub></h2>
 
 <table>
     <thead>
@@ -1528,6 +1538,26 @@
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/b211bd64b96bafb2b198a199.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://ai.yunyan.chat/chat">云衍AI</a></td>
         <td>🔑3.5模型永久免费。对接官网全部GPTS应用，无需自己再写提示词，一站式AI应用，AI对话，AI绘画，AI音乐，AI视频，一套全搞定！！</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/5586b09b9e4f93bd719d5402.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://live.zyue.wiki/">云播切片</a></td>
+        <td>🆕提供网页和桌面直播录制，支持云端回放、下载、弹幕分析和录制片段整理。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/c4b4a2e065f5e0aa494b6690.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://isupervideo.com/">iSuperVideo 创视台</a></td>
+        <td>🆕AI 视频创作工作台，支持通过文字、静态图片和参考素材生成视频镜头。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/1957c0250a1a0e1488f5f24b.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://cleanvoice.app/">Clean Voice</a></td>
+        <td>🆕在线处理音频和视频中的背景噪声，可在保留视频画面的同时清理音轨。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/89e3a198ba6bd1cd013d7dfc.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://motionswap.org/">MotionSwap</a></td>
+        <td>🆕浏览器视频编辑工具，支持替换角色、服装、产品或背景，并尽量保留原有的镜头运动和构图。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/befd1acd1e9deea78c263614.png" alt="" width="32" height="32"></td>
@@ -1651,7 +1681,7 @@
 
 <a name="category-8"></a>
 
-<h2>写作、办公与知识管理 <sub>(32)</sub></h2>
+<h2>写作、办公与知识管理 <sub>(33)</sub></h2>
 
 <table>
     <thead>
@@ -1709,6 +1739,11 @@
         <td>🔑</td>
     </tr>
     <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/155658e1e777e7c87376c6c3.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://texthuman.org/">TextHuman</a></td>
+        <td>🆕英文文本润色工具，可调整措辞和句式，让表达更自然并尽量保留原意。</td>
+    </tr>
+    <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/6429e2b72aa4a1d4f72d0a26.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://zidliu11-ops.github.io/piaohui">票汇 Pro（Piaohui）</a></td>
         <td>🆕开源电子发票整理工具，可在浏览器中处理 PDF、OFD 和 XML，支持发票查重、Excel 报销明细导出及 A4 拼版打印。</td>
@@ -1746,38 +1781,4 @@
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/c1f7c2a723aa9b26a04fa0aa.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://oranoai.com/">ORANO</a></td>
-        <td>🆕将收藏的视频、文章和 PDF 整理为可搜索的摘要、要点和行动计划，支持网页及移动端，另有 Pro 订阅。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/c6ee84d255ab69baf493e7d2.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://www.mangatranslate.com/zh-CN">漫画翻译器</a></td>
-        <td>🆕识别并翻译漫画图片中的文字，支持批量翻译、在线校对与排版编辑，并提供 API 接入。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/96fdb7de747c17f3995fdc56.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://doc2x.noedgeai.com/">Doc2X</a></td>
-        <td>🆕AI 文档解析与翻译工具，将 PDF、扫描件和图片转换为 Word、Markdown 或 LaTeX，识别公式与表格，提供插件和 API。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/fec366ed9f6c930cb12ea5b1.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://www.humanizeaiwork.com/">HumanizeAI</a></td>
-        <td>🆕将 AI 生成的英文草稿改写为更自然的文字，支持多种风格，提供免注册使用入口。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/0d745eef5a38f01d79fcd9f4.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://voxt.actnow.dev/">Voxt</a></td>
-        <td>AI 语音生产力应用，提供转录、翻译、语音对话、笔记、自动化以及会议字幕和摘要。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/596d101ea7bebc31cfaf8b6f.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://www.talks-ai.com/">Talks-AI</a></td>
-        <td>😄5分钟训练你的专属AI聊天机器人，秒懂文档，类似chatpdf\chatdoc\quivr\chatgpt，效率神器。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/0dcc8f8a1d652477f3bf5618.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://chatdoc.com/">ChatDOC </a></td>
-        <td>AI Chat with PDF Documents | 与文件交谈获取即时答案，并附带引用来源。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/43ff79ca09bed18274494842.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://docsgpt.arc53.com/">DocsGPT
+        <td>🆕将收藏的视频、文章和 PDF 整理为可搜索的摘要、要点和行动计划，支持网页及移动端，另有 P

@@ -2,14 +2,17 @@
 
 **English** · [简体中文](README.zh-CN.md) · [Docs](docs/README.md) · [Discussions](https://github.com/Buddy-Further/hachimia/discussions) · [Issues](https://github.com/Buddy-Further/hachimia/issues) · [Contributing](CONTRIBUTING.md)
 
-**Turn your Android phone or tablet into a real local AI coding workstation: run the official unmodified Antigravity CLI (`agy`) alongside DeepSeek, OpenAI, OpenRouter, Gemini, or local `llama.cpp`, with a built-in Android 16+ Native Work Island (Live Updates) and 19 modular Linux toolkits (329 official Termux packages total, 273 in the full bundle) — build signed APKs on-device, run Chromium / Blender / Godot / Office, and schedule autonomous AI tasks with no root, no proot, no cloud sandbox, and zero telemetry.**
+> [!IMPORTANT]
+> **📢 Repository Migration Notice**: The independently evolved flagship build **HachiNeo** (free · zero ads · zero telemetry, 144Hz full-speed / 270+Hz headroom pure-native Android UI) has moved to 👉 **[`chenshi723/hachineo`](https://github.com/chenshi723/hachineo)** ([Latest APK Releases](https://github.com/chenshi723/hachineo/releases/latest) · [Migration Announcement](https://github.com/Buddy-Further/hachimia/discussions/9) · **QQ Group `1137344968`**). This repository remains preserved as the Apache-2.0 open-source baseline.
+
+**Turn your Android phone or tablet into a real local AI coding workstation: run the official unmodified Antigravity CLI (`agy`) with Google OAuth, Gemini API keys, or custom Gemini-compatible endpoints, a built-in Android 16+ Native Work Island (Live Updates), and 19 modular Linux toolkits (329 official Termux packages total, 273 in the full bundle) — build signed APKs on-device, run Chromium / Blender / Godot / Office, and schedule autonomous AI tasks with no root, no proot, no cloud sandbox, and zero telemetry.**
 
 [![Release](https://img.shields.io/github/v/release/Buddy-Further/hachimia?color=4285f4&label=release)](https://github.com/Buddy-Further/hachimia/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Buddy-Further/hachimia/total?color=4285f4)](https://github.com/Buddy-Further/hachimia/releases)
 [![Stars](https://img.shields.io/github/stars/Buddy-Further/hachimia?color=4285f4)](https://github.com/Buddy-Further/hachimia/stargazers)
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3ddc84)
 ![10 Languages](https://img.shields.io/badge/Languages-10_(incl._RTL)-0ea5e9)
-[![Lean 4](https://img.shields.io/badge/Lean_4-391_theorems_%C2%B7_0_sorry-16a34a)](formal/README.md)
+[![Lean 4](https://img.shields.io/badge/Lean_4-7_models_%C2%B7_304_public_theorems_%C2%B7_0_sorry-16a34a)](formal/README.md)
 [![Obtainium](https://img.shields.io/badge/Obtainium-Track_Updates-7A6AF5)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22ha.chi.mia%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FBuddy-Further%2Fhachimia%22%2C%22author%22%3A%22Buddy-Further%22%2C%22name%22%3A%22hachimia%22%7D)
 [![License](https://img.shields.io/github/license/Buddy-Further/hachimia)](LICENSE)
 
@@ -28,7 +31,7 @@
 
 ## 45-Second Product Showcase
 
-> **Sound on recommended** — original synth soundtrack + bilingual EN/ZH captions covering multi-model parallel runs & cron, on-device APK builds & desktop-class Linux ecosystem, 3-pane Eruda studio & Bank/2FA-shielded device tools, live 10-language switching (with full Arabic RTL mirroring), 4 Monet skins, zero telemetry, and 391 Lean 4 proofs.
+> **Sound on recommended** — original synth soundtrack + bilingual EN/ZH captions covering multi-model parallel runs & cron, on-device APK builds & desktop-class Linux ecosystem, 3-pane Eruda studio & Bank/2FA-shielded device tools, live 10-language switching (with full Arabic RTL mirroring), 4 Monet skins, zero telemetry, and Lean 4 formal proofs.
 
 https://github.com/user-attachments/assets/81e55efa-8032-4b1e-8182-8b3631fcdb4e
 
@@ -40,11 +43,11 @@ Most mobile AI tools turn your phone into a dumb screen for someone else's cloud
 |---|---|
 | **Build real software & signed APKs on-device** | Ship with **19 modular toolkits covering 329 native Termux packages** (273 in the full bundle: `clang 21`, Python 3.14 / `uv` / `ruff`, Node 26 / `bun` / `deno`, OpenJDK 21 / Kotlin / Scala / Maven, Go 1.27, Rust, PHP, Erlang / Elixir, Lisp / Scheme, Nim / Crystal / D, Haskell, `aapt2`/`d8`/`apksigner`, `git` / `git-lfs`, `tmux`) with **no root and no proot**. Extend on demand via `pkg install`, compile & sign APKs directly on your phone, or plug in an OTG cable to debug another phone with `usb-adb`. |
 | **Desktop-class creative, web & AI modules** | One-tap `ed25519`-verified optional modules: **Headless Chromium** (AI browses web, screenshots & exports PDFs), **Blender 3D** (GPU rendering), **Godot** (export Android game APKs), **LibreOffice / OCR / LaTeX / Typst**, **ffmpeg 9 hardware encoding (>3× faster via `h264_mediacodec`)**, local **`llama.cpp`**, and **`cc-mem`** RAM guard for heavy builds. |
-| **Every model in parallel — zero middleman** | Mix & match **official unmodified Google `agy`** (Free / Pro / Ultra / Enterprise), **Gemini API keys**, **any OpenAI-compatible API** (DeepSeek / GPT / OpenRouter via our RAM-only `127.0.0.1` bridge — keys never touch disk), or **local `llama.cpp`** across up to **16 concurrent chats**, with subagent teamwork, mid-turn **Send now**, and **Stop that truly stops**. |
+| **Multiple accounts & endpoints in parallel** | Mix & match **official unmodified Google `agy`** (Free / Pro / Ultra / Enterprise), **Gemini API keys**, or **custom Gemini-compatible endpoints** across up to **16 concurrent chats**, with subagent teamwork, mid-turn **Send now**, and **Stop that truly stops**. |
 | **Autonomous cron + optional AI eyes & hands** | Wake your phone on a **system-alarm Cron schedule** for overnight audits (risky approvals are auto-denied when unattended). Optionally enable **1-tap wireless Shizuku** (no PC, auto-reconnects on reboot) & **Device Tools MCP** so AI can read screens, tap apps, notify, and pre-fill drafts — **hard-blocked in code** on banking apps, Alipay, password managers, 2FA authenticators, and system permission dialogs. |
 | **Universal Android 16+ Work Island (Live Updates)** | Uses standard Android 16/17 `POST_PROMOTED_NOTIFICATIONS` + `Notification.ProgressStyle` with **zero overlay permission and no companion app** to drive Honor Magic Capsule, ColorOS Fluid Cloud, Xiaomi HyperOS Super Island, and Pixel / OneUI Live Updates — featuring **10 action-specific vector icons**, dynamic progress ring, strict payload redaction, and 1-tap return/review actions. |
 | **144Hz pure-native studio & 10 global languages** | Not a sluggish WebView wrapper: **pure-Java zero-Gradle Android UI** with **zero-Chromium cold startup**, **VSYNC-paced smooth streaming reveal**, and **120Hz `p50 3.67 ms` / `0%` jank**. Landscape tablets & foldables unlock a **3-pane studio** (chat + terminal / Git diff / offline PDF, Word, Excel, and live HTML games with **offline Eruda click-to-edit**). Includes **4 skins × 8 themes** (`OklchMonet` wallpaper colors + custom fonts) and **10 native languages with full Arabic RTL mirroring**. |
-| **Daily-driver trust: 0 telemetry + 391 Lean 4 proofs** | Free & open source (Apache-2.0): **no backend server, no Play Services, zero first-party telemetry**, dual-loopback single-use HMAC auth, and `.invalid` 0-cookie viewer isolation. Core auth, replay, path isolation, queue, scheduling, and UI policies are **machine-checked in Lean 4.36.0 (391 theorems, 0 `sorry`) — catching and fixing 68 real bugs before release**. |
+| **Daily-driver trust: 0 telemetry + 304 public Lean 4 proofs** | Free & open source (Apache-2.0): **no backend server, no Play Services, zero first-party telemetry**, dual-loopback single-use HMAC auth, and `.tools.hachimia.invalid` 0-cookie isolated tool containers. Core auth, replay, path isolation, queue, scheduling, pagination, and permission-scope state machines are **machine-checked in Lean 4.36.0 (7 models, 304 public theorems / 325 total, 0 `sorry`) — catching and fixing 62 real bugs before release**. |
 
 ## How hachimia Compares
 
@@ -53,18 +56,18 @@ Most mobile AI tools turn your phone into a dumb screen for someone else's cloud
 | **Where code executes** | Remote ephemeral container | Manual CLI setup or remote PC | **Native on-device Linux (19 modules / 329 pkgs, no root / no proot)** |
 | **On-device APK, Chromium, Blender, Godot** | Impossible | Heavy manual patching | **One-tap signed modules, hardware ffmpeg >3×, OTG `usb-adb`** |
 | **Mobile & tablet UX** | Basic web chat | Tiny black terminal | **144Hz pure-native UI, 3-pane studio, Eruda pick, 4 Monet skins** |
-| **Models & privacy** | Single vendor, code leaves device | DIY scripts | **Official `agy` + DeepSeek/OpenAI/Gemini/local parallel · 0 telemetry** |
-| **Global reach & verification** | Usually English-only | No GUI | **10 languages (full Arabic RTL) · 391 Lean 4 formal proofs** |
+| **Models & privacy** | Single vendor, code leaves device | DIY scripts | **Official `agy` + Google OAuth / Gemini API key / custom Gemini endpoints · 0 telemetry** |
+| **Global reach & verification** | Usually English-only | No GUI | **10 languages (full Arabic RTL) · 7 Lean 4 models (304 public theorems)** |
 
-<p align="center"><img src="docs/assets/gallery.jpg" alt="hachimia native chat, 4 skins, OpenAI bridge & Lean 4, Git & terminal" width="100%" /></p>
+<p align="center"><img src="docs/assets/gallery.jpg" alt="hachimia native chat, 4 skins, Lean 4, Git & terminal" width="100%" /></p>
 
 <details>
-<summary><b>Under the hood for systems engineers</b> — 13 acyclic <code>ui/*</code> packages, L3 zero-GC rendering, 10-char binary relocation, <code>seccomp-enosys</code> &amp; 8 Lean 4 models</summary>
+<summary><b>Under the hood for systems engineers</b> — 15 acyclic <code>ui/*</code> packages, L3 zero-GC rendering, 10-char binary relocation, <code>seccomp-enosys</code> &amp; 7 Lean 4 models</summary>
 
-- **Zero-Gradle Pure-Java Native UI**: 13 acyclic `ui/*` subpackages (`model` → `shell`) + minimal audited `RecyclerView 1.4.0` closure ([`third_party/androidx/`](third_party/androidx/README.md)); 4 skins × light/dark (`shise`, `native`, `qiusuo`, `zhuyue`) with pure-JVM `OklchMonet`; GPU `translationY` 120/144Hz IME animation (0 measure/layout per frame); warm scroll `p50 3.67 ms` / `p95 4.67 ms` / `0` jank frames at 120Hz; L3 rendering caches (`ParagraphGeometryCache` + `CodeWidthCache` + `CodeEdgeMetricsCache`), zero-GC inline code pills (`onLayout` flattened `float[]`), blast isolation (`BlockShellFrame` + `SafeBlockBinder`), and on-device custom font import (`u:<id>`).
+- **Zero-Gradle Pure-Java Native UI**: 15 acyclic `ui/*` subpackages (`model` → `shell`, including native `ui/pages/` and `ui/settings/`) + minimal audited `RecyclerView 1.4.0` closure ([`third_party/androidx/`](third_party/androidx/README.md)); 4 skins × light/dark (`shise`, `native`, `qiusuo`, `zhuyue`) with pure-JVM `OklchMonet`; GPU `translationY` 120/144Hz IME animation (0 measure/layout per frame); warm scroll `p50 3.67 ms` / `p95 4.67 ms` / `0` jank frames at 120Hz; L3 rendering caches (`ParagraphGeometryCache` + `CodeWidthCache` + `CodeEdgeMetricsCache`), zero-GC inline code pills (`onLayout` flattened `float[]`), blast isolation (`BlockShellFrame` + `SafeBlockBinder`), and on-device custom font import (`u:<id>`).
 - **No-Root Native Linux Execution**: 10-char same-length prefix relocation (`com.termux` → `ha.chi.mia`), `seccomp-enosys.c` shim, and `targetSdk 36` `exec-shim.c` + bundled glibc loader — dual APKs (`targetSdk 28` & `36`) built without Gradle.
-- **Isolated Hybrid Surface & Local Bridge**: Offline Docked Web Surface runs on per-instance random `.invalid` origins (`https://<uuid>.surface.hachimia.invalid`) with 0 gateway cookies, strict CSP, disabled SSE, allowlisted `WebMessagePort` proxy (`SurfaceRoutePolicy`), and 3-minute warm standby. Loopback `127.0.0.1` OpenAI bridge ([`gateway/gw/openaicompat.mjs`](gateway/gw/openaicompat.mjs)) adds `reasoning_effort` (`low` / `medium` / `high` / `xhigh`), bounded concurrency pool (1–16), and non-OAuth `teamwork-guard` (native Google OAuth `/teamwork` and `/boost` pass through untouched).
-- **Lean 4.36.0 Formal Suite ([`formal/`](formal/README.md))**: 8 pure-`Init` models (0 Mathlib), 391 theorems (358 public + 33 private), 0 `sorry`, 68 reproduced bugs fixed & regression-tested.
+- **On-Demand Isolated Tool Containers & Native ACP Runtime**: All core workspace UI, 9 center management pages (`ui/pages/`), and 9-category settings (`ui/settings/`) are 100% pure-Java native with zero persistent WebViews. Only D-class on-demand tools (terminal, PDF/Office viewer, in-app browser, math preview) mount `ToolWebPane` under per-instance random `.tools.hachimia.invalid` origins with 0 gateway cookies, strict CSP, disabled SSE, lazy hardening (`ToolWebPane.ensureWebViewHardened()`), and no host `CCApp` bridge. Connects directly to unmodified official `agy` ACP (native `/teamwork` and `/boost` pass through untouched).
+- **Lean 4.36.0 Formal Suite ([`formal/`](formal/README.md))**: 7 pure-`Init` models (0 Mathlib), 325 theorems (304 public + 21 private), 0 `sorry`, 62 reproduced bugs fixed & regression-tested.
 
 </details>
 
@@ -111,14 +114,13 @@ Expand any category below for the full feature breakdown:
 </details>
 
 <details>
-<summary><b>Providers, Modular Linux Toolchain, Optional Components &amp; Device Integration</b> — Google OAuth / Gemini / OpenAI bridge, 19 modules / 329 Termux packages, Chromium / Blender / Godot / LibreOffice, Shizuku, Device tools, Memory manager</summary>
+<summary><b>Providers, Modular Linux Toolchain, Optional Components &amp; Device Integration</b> — Google OAuth / Gemini endpoints, 19 modules / 329 Termux packages, Chromium / Blender / Godot / LibreOffice, Shizuku, Device tools, Memory manager</summary>
 
 - **Several ways to connect**:
   - Sign in with a Google account inside the app (personal Free / Pro / Ultra, or a Gemini Enterprise / Google Cloud business account); after authorizing in the browser you are brought back, or you paste the authorization code. The account card shows your usage limits with their reset times.
   - Gemini API key (Google AI Studio).
   - Any custom Gemini-compatible endpoint (`gemini-custom`), with its own address and key.
-  - **Any OpenAI-compatible Chat Completions endpoint (`openai`)**: translated in-process via the loopback-only `127.0.0.1` bridge (`openaicompat.mjs`) with an ephemeral local key, `reasoning_effort`, bounded concurrency pool, and `teamwork-guard` compatibility.
-  - **Per conversation**: the provider, model and effort in Settings are defaults; picking something inside a conversation changes only that one. Several conversations can run at once — one on a Google account, another on an API key or OpenAI-compatible endpoint — without getting in each other's way.
+  - **Per conversation**: the provider, model and effort in Settings are defaults; picking something inside a conversation changes only that one. Several conversations can run at once — one on a Google account, another on a Gemini API key or custom Gemini endpoint — without getting in each other's way.
 - **The toolchain installs by module** (Extensions → Toolkit modules): split into **19 modules** (base + 18 on-demand optional modules, plus 4 automatically shared runtime layers): base, CLI extras, C/C++ build, Autotools & Perl, Android build, GPU graphics, audio/video, docs & data, Go, Node.js ecosystem, Rust, Python tools (`uv` / `ruff`), JVM languages (Kotlin / Scala / Groovy / Maven), PHP & Composer, Erlang & Elixir, Lisp & Scheme, native-compiled languages (Nim / Crystal / D), retro languages (Tcl / Gforth / GnuCOBOL / SWI-Prolog), and Haskell (GHC / cabal). You pick modules on first install and can add or remove them later. Each one lists its purpose, main commands, size, dependencies and which components use it; typing a command from a module you have not installed tells you where to find it.
 - **Optional components** (Extensions → Optional components): large tools that don't ship with the app; download them only if you need them. Each build matches a specific toolchain release, is checked against its SHA-256 and a per-file manifest before anything is installed, and uninstalls cleanly.
   - **Browser component (headless Chromium)**: lets Antigravity open pages headlessly — screenshots, PDF export, the rendered DOM, and scripted browsing with `puppeteer-core`. It comes with a skill that tells Antigravity how to use it.
@@ -171,7 +173,7 @@ Expand any category below for the full feature breakdown:
 2. Open the app. The first launch automatically:
    - downloads the toolchain: you pick modules first; the base is required, and CLI extras and C/C++ build are ticked by default (~400 MB total; ~680 MB for the full bundle; optional language modules install on demand with live download/install size calculation); resumable, sha256-verified, then unpacked;
    - downloads Antigravity CLI from Google's official channel.
-3. Choose how to connect in Settings: sign in with a Google account, enter a Gemini API key, or configure a custom Gemini / OpenAI-compatible endpoint.
+3. Choose how to connect in Settings: sign in with a Google account, enter a Gemini API key, or configure a custom Gemini-compatible endpoint.
 4. (Optional) Install and start Shizuku, then grant it in Settings to enable `priv` and stronger keep-alive.
 
 Requirements: Android 8.0+, arm64, about 4 GB free space.
@@ -196,18 +198,16 @@ Versions with a suffix (such as `v0.2.0-rc1`) are pre-releases. In-app updates o
 
 ```mermaid
 flowchart LR
-  subgraph APK["hachimia.apk (Pure Java, Zero Gradle)"]
-    UI["Native Android UI (13 acyclic ui/* subpackages, RecyclerView 1.4.0, OklchMonet, 144Hz IME)"]
-    SURF["Docked Web Surface (random .invalid origin, 0 cookies, strict CSP, no SSE, 3m standby)"]
-    BRIDGE["WebMessagePort + SurfaceRoutePolicy"]
-    SURF <--> BRIDGE
-    BRIDGE <--> UI
+  subgraph APK["hachimia.apk (P4 Single APK · Pure Java, Zero Gradle)"]
+    UI["100% Pure-Native Android UI (15 acyclic ui/* subpackages incl. pages & settings, RecyclerView 1.4.0, OklchMonet, 144Hz IME)"]
+    TOOLS_WEB["On-Demand D-Class ToolWebPane (Terminal / PDF & Office / Browser / Math · random .tools.hachimia.invalid, 0 cookies, strict CSP)"]
+    UI -.->|"On-demand mount (no CCApp)"| TOOLS_WEB
   end
 
   subgraph GW["Dual-Loopback Node Gateway (files/gw/ isolated runtime)"]
     G2["127.0.0.2 UI & /api/native/* + SSE Bus"]
-    G1["127.0.0.1 Local Tools & OpenAI-Compat Bridge (ephemeral key)"]
-    GUARD["AccessAuth + PathGuard + TeamworkGuard + Pre-Layout Sandbox"]
+    G1["127.0.0.1 Local Tools & Loopback API"]
+    GUARD["AccessAuth + PathGuard + Pre-Layout Sandbox"]
     G2 --- GUARD
     G1 --- GUARD
   end
@@ -218,19 +218,17 @@ flowchart LR
   end
 
   UI <-->|"HMAC X-CC-Sig + Native SSE"| G2
-  BRIDGE -->|"Allowlisted REST Proxy"| G2
   GUARD <-->|"ACP JSON-RPC 2.0"| AGY
-  G1 <-->|"Gemini → OpenAI Chat Completions"| AGY
   AGY --> TOOLS
 ```
 
-> Visual reference: [`docs/diagrams/`](docs/diagrams/README.md) ([light PNG](docs/diagrams/hachimia-architecture.en-light.png) · [dark PNG](docs/diagrams/hachimia-architecture.en-dark.png) · [interactive HTML](docs/diagrams/hachimia-architecture.en.html)) provides source-cited architecture diagrams of the core system and toolchain pipeline.
+> Historical visual reference (`v0.2.10` snapshot): [`docs/diagrams/`](docs/diagrams/README.md) ([light PNG](docs/diagrams/hachimia-architecture.en-light.png) · [dark PNG](docs/diagrams/hachimia-architecture.en-dark.png)) archives earlier source-cited diagrams of the system and toolchain pipeline (interactive HTML snapshots live in git history; see [`docs/diagrams/README.md`](docs/diagrams/README.md)).
 
 - **Same-length prefix relocation**: Termux binaries bake the 10-character package prefix `com.termux` into their Android app-data path at build time (`<app-data>/com.termux/`). Because `ha.chi.mia` has the exact same 10-character length as `com.termux`, a byte-for-byte prefix replacement fixes every RUNPATH, shebang and config path — no `LD_LIBRARY_PATH`, wrapper scripts or binary patching. Entries inside zip / jmod archives are rewritten too. See [devkit/README.md](devkit/README.md).
 - **seccomp**: Android installs a syscall allow-list on app processes and kills anything outside it with SIGSYS. Android 14 does not allow `epoll_pwait2`, so a glibc program would be killed at startup. [`seccomp-enosys.c`](android/native/seccomp-enosys.c) turns such calls into ENOSYS so programs take their own fallback path; `enosys-run` does the same from outside (ptrace) for static binaries.
 - **targetSdk 36**: since Android 10, apps targeting SDK 29 or later can't execute files in their own data directory. The regular APK still targets 28. The 36 build puts the glibc loader in the APK's native library directory, which the system does allow, starts bionic programs through `/system/bin/linker64`, and an exec shim ([`exec-shim.c`](android/native/exec-shim.c)) rewrites every program launch into one of those two forms. Both APKs have the same features; every component has been run on a real device with the 36 build.
-- **Gateway access control**: the gateway listens on two loopback addresses: `127.0.0.2`, dedicated to the UI, and `127.0.0.1` for local tools (plus the in-process OpenAI-compatible bridge). Every `/api/*` request must carry a 256-bit token from the app private directory, and Host and Origin are checked. The session cookie is honored only on requests that arrive at `127.0.0.2`, the Docked Web Surface holds zero gateway cookies under a random `.invalid` origin, and the built-in browser blocks `127.0.0.2`, so the cookie never reaches other services on the device. The app itself never sends the raw token: each request is signed once (an HMAC over a timestamp, a single-use nonce, the boot ID, the listening address, the method and the body hash), so a captured request cannot be replayed. Before handing over any credentials, the app also challenges the gateway to answer an HMAC keyed with the token, proving that whatever answers on the port is the real gateway. Other apps and web pages on the device cannot drive it.
-- **Credentials**: account sign-in is done by Antigravity CLI itself. The gateway hands the authorization URL to the system browser and never reads or stores Google credentials; it does not handle the one-time authorization code either (see [Terms and compliance](#terms-and-compliance)). Third-party API keys live in the app's private directory; Gemini keys reach `agy` through environment variables, while OpenAI-compatible upstream URLs and keys stay strictly in gateway memory (`agy` receives only an ephemeral per-process loopback key).
+- **Gateway access control**: the gateway listens on two loopback addresses: `127.0.0.2`, dedicated to the UI, and `127.0.0.1` for local tools. Every `/api/*` request must carry a 256-bit token from the app private directory, and Host and Origin are checked. The session cookie is honored only on requests that arrive at `127.0.0.2`, on-demand D-class tool containers (`ToolWebPane`) hold zero gateway cookies under random `.tools.hachimia.invalid` origins, and the built-in browser blocks `127.0.0.2`, so the cookie never reaches other services on the device. The app itself never sends the raw token: each request is signed once (an HMAC over a timestamp, a single-use nonce, the boot ID, the listening address, the method and the body hash), so a captured request cannot be replayed. Before handing over any credentials, the app also challenges the gateway to answer an HMAC keyed with the token, proving that whatever answers on the port is the real gateway. Other apps and web pages on the device cannot drive it.
+- **Credentials**: account sign-in is done by Antigravity CLI itself. The gateway hands the authorization URL to the system browser and never reads or stores Google credentials; it does not handle the one-time authorization code either (see [Terms and compliance](#terms-and-compliance)). Third-party API keys live in the app's private directory and reach `agy` through environment variables.
 
 Rules the project holds to:
 
@@ -245,7 +243,7 @@ Rules the project holds to:
 See **[PRIVACY.md](PRIVACY.md)** for the full breakdown. hachimia has **no user accounts, no backend server, no cloud chat sync, and zero first-party telemetry or proprietary analytics SDKs** — every control and boundary below can be verified directly in the source tree:
 
 - **Zero first-party telemetry, zero external CDNs & honest upstream CLI boundary**:
-  - hachimia itself generates no persistent install ID (`iid`), uploads no usage or crash telemetry, and bundles no Google Play Services, ML Kit, Firebase, Sentry, or ad SDKs; all native UI assets and Docked Web Surface scripts/fonts ship offline in [`gateway/web/vendor/`](gateway/web/vendor/).
+  - hachimia itself generates no persistent install ID (`iid`), uploads no usage or crash telemetry, and bundles no Google Play Services, ML Kit, Firebase, Sentry, or ad SDKs; all native UI assets and D-class offline tool scripts/fonts ship offline in [`gateway/web/vendor/`](gateway/web/vendor/).
   - **Upstream Antigravity CLI (`agy`) boundary**: hachimia launches Google's official, unmodified proprietary `agy` binary downloaded on first run (verified by SHA-256, never patched; see [`android/assets/scripts/install-agy.mjs`](android/assets/scripts/install-agy.mjs)). `agy` connects directly to Google's services for authentication and inference, and may carry Google's own internal diagnostics/telemetry governed by [Google's Privacy Policy](https://policies.google.com/privacy); none of that traffic goes through any hachimia server. Subprocess environments built by [`gateway/gw/claude.mjs`](gateway/gw/claude.mjs) (`claudeEnv`) also set `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1"`.
 - **Credential isolation, local fonts, local usage & scrubbed diagnostics**:
   - `android:allowBackup="false"` in [`android/AndroidManifest.xml`](android/AndroidManifest.xml) keeps chats, settings, credentials, and locally imported user fonts (`u:<id>`, [`gateway/gw/fonts.mjs`](gateway/gw/fonts.mjs), [`UserFontStore.java`](android/java/ha/chi/mia/ui/theme/UserFontStore.java)) strictly inside the app's private directory (`files/home/`) and out of Android cloud backups — custom fonts are never uploaded.
@@ -256,7 +254,7 @@ See **[PRIVACY.md](PRIVACY.md)** for the full breakdown. hachimia has **no user 
 
 | Purpose | Default & Switch | Destinations | Trust Anchor & Source |
 |---|---|---|---|
-| Model inference & sign-in | When you chat or sign in | Google's official endpoints (via `agy` ACP), your custom Gemini-compatible endpoint (`gemini-custom`), or your user-configured OpenAI-compatible endpoint (via local `127.0.0.1` bridge direct to your URL) | [`gateway/gw/acp.mjs`](gateway/gw/acp.mjs), [`gateway/gw/openaicompat.mjs`](gateway/gw/openaicompat.mjs), [`gateway/gw/providers.mjs`](gateway/gw/providers.mjs), [`gateway/gw/login.mjs`](gateway/gw/login.mjs) |
+| Model inference & sign-in | When you chat or sign in | Google's official endpoints (via `agy` ACP), or your custom Gemini-compatible endpoint (`gemini-custom`) | [`gateway/gw/acp.mjs`](gateway/gw/acp.mjs), [`gateway/gw/providers.mjs`](gateway/gw/providers.mjs), [`gateway/gw/login.mjs`](gateway/gw/login.mjs) |
 | Automatic update checks & verified list | On (updates every 6h, verified list every 3h); turn off both in **Settings → Updates → Automatic updates** | `api.github.com` (`Buddy-Further/hachimia`), `raw.githubusercontent.com`, `antigravity.google`, official `agy` manifest service | APK signing cert + SHA-256; pinned SHA-256 / `ed25519` for devkit; official manifest SHA-256 + `ed25519` `.sig` for `agy` ([`android/java/ha/chi/mia/Updater.java`](android/java/ha/chi/mia/Updater.java) `AUTO_EVERY`, [`android/assets/scripts/install-agy.mjs`](android/assets/scripts/install-agy.mjs), [`gateway/gw/ccverified.mjs`](gateway/gw/ccverified.mjs) `refreshVerified`) |
 | Signed maintainer notices (every 3h) | On; turn off in **Settings → Updates → Maintainer notices** | `raw.githubusercontent.com/Buddy-Further/hachimia` (static `GET`, no device parameters) | Pinned `ed25519` public key detached `.sig` ([`gateway/gw/notices.mjs`](gateway/gw/notices.mjs) `refreshNotices`) |
 | Third-party GitHub proxy (`gh-proxy.com`) | **Off by default**; opt in via **Settings → Updates → GitHub third-party proxy fallback** | `gh-proxy.com` (external public proxy; sees your IP and target URL if enabled) | Pinned SHA-256 and signatures still enforced ([`android/java/ha/chi/mia/Installer.java`](android/java/ha/chi/mia/Installer.java) `ghProxyEnabled`, [`gateway/gw/pget.mjs`](gateway/gw/pget.mjs) `ghProxy`) |
@@ -298,12 +296,11 @@ TARGET_SDK=36 sh scripts/build.sh                  # targetSdk 36 build; scripts
 node devkit/devkit.mjs build --target ha.chi.mia   # build the toolchain (CI can do this too)
 
 # 2. Four-gate verification suite
-node scripts/appjs.mjs && node scripts/contrast.mjs && node i18n/scan.mjs --all
-node scripts/native-lint.mjs && node scripts/test-native-surface.mjs
-sh scripts/java-tests.sh && node --test scripts/test-native-reference-dom.mjs
+node i18n/scan.mjs --all && node scripts/native-lint.mjs && node scripts/test-native-tools-browser.mjs
+sh scripts/java-tests.sh
 node scripts/test.mjs
 node scripts/verify-apk-no-devbridge.mjs dist/hachimia.apk
-sh formal/verify.sh                                # optional: Lean 4.36.0 (8 models, 358 theorems, 0 sorry)
+sh formal/verify.sh                                # optional: Lean 4.36.0 (7 models, 304 public theorems, 0 sorry)
 ```
 
 **No setup needed**: GitHub Actions builds both APKs for every pull request and every push to main after running the test suite; download them from that run's Artifacts (see [.github/workflows/apk.yml](.github/workflows/apk.yml)). Builds from main are signed with the release key and install over the released app. Pull requests from forks are signed with a throwaway test key, so you have to uninstall the released app first; a spare device is best.
@@ -319,12 +316,12 @@ Which toolchain version the app downloads is set in [devkit-sources.txt](devkit-
 
 | Directory | Contents |
 |---|---|
-| `android/java/ha/chi/mia/ui/` | Pure-Java native Android UI: 13 acyclic subpackages (`model`, `store`, `theme`, `net`, `widgets`, `chat/contract`, `chat/blocks`, `chat/core`, `composer`, `drawer`, `files`, `web`, `shell`), each with a `≤ 30`-line `README.md` |
-| `android/` | Host shell (`MainActivity`, `Share`, `Updater`, `NativeHostBridge`), Manifest, resources, 9 native `assets/i18n/java-*.json` dictionaries, Docked Web Surface shim (`assets/native-surface/`), terminal helpers (`assets/bin/`), native C helpers (`native/`), bundled glibc loader (`prebuilt/glibc/`) |
-| `gateway/` | Dual-loopback Node.js gateway (`server.mjs` + `gw/`: ACP, `openaicompat.mjs`, `teamwork-guard.mjs`, `native.mjs`, `ui-blocks.js`) and zero-bundler Web frontend (`web/`) for Docked Web Surface & viewers |
-| `formal/` | Lean 4.36.0 pure-`Init` formal verification suite (8 models, 358 theorems, 0 `sorry`) + `verify.sh` |
+| `android/java/ha/chi/mia/ui/` | Pure-Java native Android UI: 15 acyclic subpackages (`model`, `store`, `theme`, `net`, `widgets`, `chat/contract`, `chat/blocks`, `chat/core`, `composer`, `drawer`, `files`, `pages`, `settings`, `web`, `shell`), each with a `≤ 30`-line `README.md` |
+| `android/` | Host shell (`MainActivity`, `Share`, `Updater`, `NativeHostBridge`), Manifest, resources, 9 native `assets/i18n/java-*.json` dictionaries, D-class tool assets (`assets/native-terminal/`, `assets/native-documents/`, `assets/native-fonts/`), terminal helpers (`assets/bin/`), native C helpers (`native/`), bundled glibc loader (`prebuilt/glibc/`) |
+| `gateway/` | Dual-loopback Node.js gateway (`server.mjs` + `gw/`: ACP, `native.mjs`, `ui-blocks.js`, sessions, files, git, schedules, components) and zero-bundler D-class offline tool assets, i18n dictionaries, and built-in help (`web/`) |
+| `formal/` | Lean 4.36.0 pure-`Init` formal verification suite (7 models, 304 public theorems, 0 `sorry`) + `verify.sh` |
 | `third_party/androidx/` | Minimal audited 18-artifact Apache-2.0 `RecyclerView 1.4.0` closure (zero Gradle); `third_party/` also holds `shizuku/` (MIT), `glibc/` (LGPL), `7zip/` (LGPL), `node-forge/` (BSD-3-Clause) |
-| `i18n/` | Web / Docked Surface translation tables (`lang-*.txt`), generator (`mkdict.mjs`), and completeness scanner (`scan.mjs`), see [i18n/README.md](i18n/README.md) |
+| `i18n/` | Gateway / D-class web translation tables (`lang-*.txt`), generator (`mkdict.mjs`), and completeness scanner (`scan.mjs`), see [i18n/README.md](i18n/README.md) |
 | `devkit/` | Toolchain build script and manifests ([devkit/README.md](devkit/README.md)) |
 | `scripts/` | Build, release, static lint, contract & regression tests, release APK autopsy, toolchain pinning |
 | `docs/engineering/` | Engineering deep-dives, architecture decisions, and native/formal postmortems (indexed from [docs/README.md](docs/README.md)) |
@@ -333,15 +330,15 @@ Which toolchain version the app downloads is set in [devkit-sources.txt](devkit-
 
 - **[Documentation hub (`docs/README.md`)](docs/README.md)** — unified index of user guides, engineering deep-dives, contributor standards, and historical archives.
 - **Engineering deep-dives (`docs/engineering/`)**:
-  - [Pure-Native Architecture (`native-architecture.md`)](docs/engineering/native-architecture.md) — single-APK pure-Java layers, 13-subpackage dependency matrix, store flow, and rendering pipeline.
-  - [UI Porting Playbook (`ui-porting-playbook.md`)](docs/engineering/ui-porting-playbook.md) — visual fidelity porting, 4-skin token system, `OklchMonet`, and Docked Web Surface contracts.
+  - [Pure-Native Architecture (`native-architecture.md`)](docs/engineering/native-architecture.md) — single-APK pure-Java layers, 15-subpackage dependency matrix, store flow, and rendering pipeline (historical snapshot).
+  - [UI Porting Playbook (`ui-porting-playbook.md`)](docs/engineering/ui-porting-playbook.md) — visual fidelity porting, 4-skin token system, `OklchMonet`, typography, and component contracts (historical snapshot).
   - [Performance Engineering (`performance-engineering.md`)](docs/engineering/performance-engineering.md) — 120/144Hz IME animation, L3 geometry/width/edge caches, zero-GC inline pills, and memory profiling.
   - [Correctness & Red-Team Engineering (`correctness-and-redteam.md`)](docs/engineering/correctness-and-redteam.md) — adversarial audits, protocol/state-machine boundary fixes, and formal verification closure.
-  - [Gateway, Protocol Bridges, i18n & Zero-Gradle Build (`gateway-bridges-and-i18n.md`)](docs/engineering/gateway-bridges-and-i18n.md) — dual-loopback gateway, ACP pool, `openaicompat.mjs` bridge, `teamwork-guard.mjs`, 10-language dual-track i18n, and 4-gate CI.
+  - [Gateway, ACP Runtime, i18n & Zero-Gradle Build (`gateway-bridges-and-i18n.md`)](docs/engineering/gateway-bridges-and-i18n.md) — dual-loopback gateway, ACP pool, 10-language dual-track i18n, and 4-gate CI (historical snapshot).
   - [Vibe Coding Pure-Native Engineering Playbook (`vibe-coding-playbook.md`)](docs/engineering/vibe-coding-playbook.md) — architectural panorama, multi-wave human-AI workflow patterns, and reusable templates from this 176k-line pure-native build.
-- **[Formal verification suite (`formal/README.md`)](formal/README.md)** — Lean 4.36.0 pure-`Init` suite (8 models, 358 public theorems, zero `sorry`): [`AccessAuth.lean`](formal/AccessAuth.lean), [`BusReplay.lean`](formal/BusReplay.lean), [`PathGuard.lean`](formal/PathGuard.lean), [`QueueReconcile.lean`](formal/QueueReconcile.lean), [`Sched.lean`](formal/Sched.lean), [`PageWindowReducer.lean`](formal/PageWindowReducer.lean), [`PermModeScopeTracker.lean`](formal/PermModeScopeTracker.lean), [`SurfacePolicies.lean`](formal/SurfacePolicies.lean), and [`verify.sh`](formal/verify.sh).
-- **[Native UI engineering constitution (`RULES-NATIVE.md`)](RULES-NATIVE.md)** — 13-subpackage acyclic dependency matrix, 144Hz zero-GC rendering rules, `Tr.f` `{0}` i18n rules, and `native-lint.mjs` guardrails.
-- **[Web / Surface engineering constitution (`RULES.md`)](RULES.md)** & **[Native gateway guide (`docs/native-gateway.md`)](docs/native-gateway.md)** — zero-bundler frontend rules, CSP/bridge invariants, and `native.mjs` / `ui-blocks.js` sandbox contracts.
+- **[Formal verification suite (`formal/README.md`)](formal/README.md)** — Lean 4.36.0 pure-`Init` suite (7 models, 304 public theorems / 325 total, zero `sorry`): [`AccessAuth.lean`](formal/AccessAuth.lean), [`BusReplay.lean`](formal/BusReplay.lean), [`PathGuard.lean`](formal/PathGuard.lean), [`QueueReconcile.lean`](formal/QueueReconcile.lean), [`Sched.lean`](formal/Sched.lean), [`PageWindowReducer.lean`](formal/PageWindowReducer.lean), [`PermModeScopeTracker.lean`](formal/PermModeScopeTracker.lean), and [`verify.sh`](formal/verify.sh).
+- **[Root engineering constitution (`RULES.md`)](RULES.md)** — unified repository constitution entry, authority hierarchy, universal engineering laws, and required delivery gates.
+- **[Native UI engineering constitution (`RULES-NATIVE.md`)](RULES-NATIVE.md)** & **[Native gateway guide (`docs/native-gateway.md`)](docs/native-gateway.md)** — 15-subpackage acyclic dependency matrix, 144Hz zero-GC rendering rules, `Tr.f` `{0}` i18n rules, `native-lint.mjs` guardrails, and `native.mjs` / `ui-blocks.js` sandbox contracts.
 - **User & reference guides**: [Design philosophy](docs/design-philosophy.md) · [Large-screen layout](docs/large-screen.md) · [Architecture diagrams](docs/diagrams/README.md) · [Download sources](docs/download-sources.md) · [Permissions](docs/permissions.md) · [Memory management](docs/memory-management.md) · [Known issues](docs/known-issues.md) · [Operit2 on-device build case study](docs/operit2-on-device-build.md) · [PDF Toolbox](docs/pdf-tools.md) · [v0.1.0 initial migration archive](docs/archive/HACHIMIA-MIGRATION.md).
 
 ## Special thanks

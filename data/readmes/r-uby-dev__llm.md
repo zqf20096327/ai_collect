@@ -47,9 +47,9 @@ This version works with older rubies and dependencies (ie: json v2).
 gem install llm.rb -v 17.0.1
 ```
 
-##### Latest (v23)
+##### Latest (v24)
 
-v23 is the recommended release. <br>
+v24 is the recommended release. <br>
 Requires Ruby4+, JSON v3, and the latest versions of 
 ActiveRecord|Sequel (optional).
 
@@ -1973,7 +1973,7 @@ a large-ish company.
       </p>
     </td>
     <td align="right" valign="middle" width="128">
-      <a title="r.uby.dev" href="https://www.youtube.com/watch?v=pFqe2VK5ivY"> <img src="palestine.png" width="128" alt="r.uby.dev">
+      <a title="لَا إِلَٰهَ إِلَّا ٱللَّٰهُ مُحَمَّدٌ رَسُولُ ٱللَّٰهِ‎" href="https://www.youtube.com/watch?v=KIge7j4ifRQ"> <img src="palestine.png" width="128" alt="لَا إِلَٰهَ إِلَّا ٱللَّٰهُ مُحَمَّدٌ رَسُولُ ٱللَّٰهِ‎">
       </a>
     </td>
   </tr>

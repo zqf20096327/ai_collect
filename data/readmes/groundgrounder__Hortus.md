@@ -24,8 +24,6 @@
   <a href="#linux"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/btn-linux-dark.svg"><img alt="Download for Linux (DEB · RPM · Nix)" src="docs/images/btn-linux-light.svg" width="176" height="54"></picture></a>
   &nbsp;
   <a href="#android"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/btn-android-dark.svg"><img alt="Download for Android (ARM64 · APK)" src="docs/images/btn-android-light.svg" width="176" height="54"></picture></a>
-  &nbsp;
-  <a href="#ios"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/btn-ios-dark.svg"><img alt="Download for iOS (Sideload · IPA)" src="docs/images/btn-ios-light.svg" width="176" height="54"></picture></a>
 </p>
 
 </div>
@@ -36,7 +34,7 @@
   <sub>The same 81-node Mermaid tree at 700 px: Mermaid default layout (left) beside Hortus native Rust columns (right)</sub>
 </p>
 
-Hortus runs on **macOS 26.0+**, **Linux (GTK4)**, **Android**, and **iOS**. All four apps share one Rust core without a WebView, opening plain Markdown folders, existing Obsidian folders (ignoring `.obsidian`), or standalone single files on macOS and Linux while combining reading, editing, 22 Mermaid diagram types, and built-in AI Agent terminal workflows.
+Hortus runs on **macOS 26.0+**, **Linux (GTK4)**, and **Android**. All three apps share one Rust core without a WebView, opening plain Markdown folders, existing Obsidian folders (ignoring `.obsidian`), or standalone single files on macOS and Linux while combining reading, editing, 22 Mermaid diagram types, and built-in AI Agent terminal workflows.
 
 ## Comparison
 
@@ -88,6 +86,8 @@ On macOS and Linux, double-click anywhere in reading view or press `⌘E` (`Ctrl
 
 - Editing shares the same typography as reading: the active line expands its Markdown source while formulas, images, Mermaid cards, and embeds remain rendered in place, and YAML frontmatter collapses to a single line.
 - Click or double-click code blocks and table cells to edit them in place; code blocks provide live syntax highlighting and tables offer in-cell editing. While editing, press `⌘/` on macOS or `Ctrl+/` on Linux to toggle between Live Preview and Source Mode.
+- On macOS and Linux, the native bottom format toolbar is available in Live Preview and Source Mode in both Folder Mode and single-file windows. It offers 25 actions in 5 groups, an overflow menu for narrow windows, single-step native undo, and inline formatting in table cells. Actions disable in protected regions and during input method composition. Use `⌘B` / `⌘I` on macOS or `Ctrl+B` / `Ctrl+I` on Linux for bold and italic.
+- In **Settings**, choose **Body Font**, **Code Font**, and **Terminal Font** independently. The searchable pickers provide live previews and verify that Code Font and Terminal Font selections are monospace. Changes apply immediately across all open windows. Switching between reading and editing keeps the scroll position steady, and font settings leave Mermaid and KaTeX unchanged.
 - macOS and Linux open and edit 7 companion plain-text formats inside the folder (`.txt`, `.yaml`, `.yml`, `.toml`, `.json`, `.csv`, `.tsv`) in monospace, with syntax highlighting for YAML, TOML, and JSON. Quick Open and full-text search index these files, while the knowledge graph excludes them.
 - Editing supports `[[` wikilink completion and list continuation; renaming a note or folder automatically updates links across the folder.
 - Saving uses atomic file replacement while preserving permissions; the Settings window syncs two-way with `~/.config/hortus/config.toml` without stripping manual comments.
@@ -132,14 +132,14 @@ Click `[[wikilinks]]` (including heading anchors) in reading view to jump to the
   <sub>Native Rust layout: nested subgraphs, orthogonal routing, and Mermaid v11 node shapes</sub>
 </p>
 
-Hortus includes a Rust Mermaid layout engine supporting 22 native diagram types with identical layouts across all four apps and the CLI:
+Hortus includes a Rust Mermaid layout engine supporting 22 native diagram types with identical layouts across all three apps and the CLI:
 
 - **Core**: `mindmap`, `flowchart`, `sequenceDiagram`, `stateDiagram`, `classDiagram`, `erDiagram`.
 - **Data**: `pie`, `quadrantChart`, `xychart-beta`, `radar-beta`, `sankey-beta`, `treemap-beta`, `packet-beta`.
 - **Planning**: `timeline`, `gantt`, `gitGraph`, `journey`, `kanban`.
 - **System**: `block-beta`, `requirementDiagram`, `architecture-beta`, and the C4 family (`C4Context`, `C4Container`, `C4Component`, `C4Dynamic`, `C4Deployment`).
 
-For mindmaps and tree-shaped flowcharts, the engine wraps branches into columns at body text size and remembers folded branches. Flowcharts support up to 8 levels of nested `subgraph` blocks, links across container boundaries, and Mermaid v11 `@{ shape, label }` node shapes. All 22 types accept YAML frontmatter (`title` and `config`). Unsupported types such as `zenuml` remain visible as source.
+All 8 edge-based diagram types share one orthogonal routing and edge label placement engine. For mindmaps and tree-shaped flowcharts, the engine wraps branches into columns at body text size and remembers folded branches. Flowcharts support up to 8 levels of nested `subgraph` blocks, links across container boundaries, and Mermaid v11 `@{ shape, label }` node shapes. All 22 types accept YAML frontmatter (`title` and `config`). Unsupported types such as `zenuml` remain visible as source.
 
 - Click `[[wikilinks]]` in diagram nodes to follow them, or `⌘-click` to locate the source.
 - Focus Mode (`⇧⌘D` on macOS, `Ctrl+Shift+D` on Linux) provides 25%–400% vector zoom, panning, a minimap, and node search; its floating top bar hides automatically after inactivity on macOS and Linux.
@@ -197,12 +197,11 @@ Connect any MCP-compatible Agent over stdio:
 
 ## Platforms
 
-All four native apps share one Rust core and the same 22 Mermaid diagram types without a WebView.
+All three native apps share one Rust core and the same 22 Mermaid diagram types without a WebView.
 
 - **macOS**: built with AppKit and SwiftUI featuring edge-to-edge translucent sidebars and a single-layer Liquid Glass top bar, multi-window folder workspaces, standalone single-file editing, Finder file associations, dockable tool tabs, and English and Simplified Chinese interfaces.
-- **Linux**: built with GTK4, libadwaita, and VTE4 with folder workspaces, standalone single-file editing, desktop file associations, single-instance routing, a verified monospace font picker, Portal file dialogs, and `fcitx5` input.
+- **Linux**: built with GTK4, libadwaita, and VTE4 with folder workspaces, standalone single-file editing, desktop file associations, single-instance routing, independent Body, Code, and Terminal font pickers, Portal file dialogs, and `fcitx5` input.
 - **Android**: uses Jetpack Compose to open local synced folders for reading, editing, embeds, and knowledge graph browsing, requesting no `INTERNET` permission.
-- **iOS**: uses SwiftUI, Core Text, and Core Graphics on iPhone and iPad for local reading, editing, embeds, LaTeX math, and SVG export.
 
 ## Performance
 
@@ -230,23 +229,21 @@ Measured on the original [CC0 demo folder](fixtures/demo-vault/README.md); each 
 
 ## Install
 
-All `v1.3.0` packages and native SHA-256 digests are published on [GitHub Releases](https://github.com/groundgrounder/Hortus/releases/latest):
+All `v1.4.0` packages and native SHA-256 digests are published on [GitHub Releases](https://github.com/groundgrounder/Hortus/releases/latest):
 
-| Platform | Requirements | Packages (`v1.3.0`) |
+| Platform | Requirements | Packages (`v1.4.0`) |
 | --- | --- | --- |
-| **macOS** | macOS 26.0+, Apple Silicon | [`Hortus-1.3.0-arm64.dmg`][dl-mac-dmg] · [`hortus-cli-1.3.0-arm64.tar.gz`][dl-mac-cli] |
-| **Linux** | `x86_64`, GTK4 ≥ 4.16, libadwaita ≥ 1.6, VTE4 ≥ 0.76 | [`hortus-linux_1.3.0_amd64.deb`][dl-linux-deb] · [`hortus-linux-1.3.0-1.x86_64.rpm`][dl-linux-rpm] · [`hortus-linux-1.3.0-x86_64-linux.tar.gz`][dl-linux-tar] · [`hortus-cli-1.3.0-x86_64-linux.tar.gz`][dl-linux-cli] |
-| **Android** | Android 10+ (API 29+), `arm64-v8a` | [`Hortus-1.3.0-android-arm64.apk`][dl-android] |
-| **iOS** | iOS or iPadOS 18.0+, `arm64` | [`Hortus-1.3.0-ios-arm64-unsigned.ipa`][dl-ios] |
+| **macOS** | macOS 26.0+, Apple Silicon | [`Hortus-1.4.0-arm64.dmg`][dl-mac-dmg] · [`hortus-cli-1.4.0-arm64.tar.gz`][dl-mac-cli] |
+| **Linux** | `x86_64`, GTK4 ≥ 4.16, libadwaita ≥ 1.6, VTE4 ≥ 0.76 | [`hortus-linux_1.4.0_amd64.deb`][dl-linux-deb] · [`hortus-linux-1.4.0-1.x86_64.rpm`][dl-linux-rpm] · [`hortus-linux-1.4.0-x86_64-linux.tar.gz`][dl-linux-tar] · [`hortus-cli-1.4.0-x86_64-linux.tar.gz`][dl-linux-cli] |
+| **Android** | Android 10+ (API 29+), `arm64-v8a` | [`Hortus-1.4.0-android-arm64.apk`][dl-android] |
 
-[dl-mac-dmg]: https://github.com/groundgrounder/Hortus/releases/download/v1.3.0/Hortus-1.3.0-arm64.dmg
-[dl-mac-cli]: https://github.com/groundgrounder/Hortus/releases/download/v1.3.0/hortus-cli-1.3.0-arm64.tar.gz
-[dl-linux-deb]: https://github.com/groundgrounder/Hortus/releases/download/v1.3.0/hortus-linux_1.3.0_amd64.deb
-[dl-linux-rpm]: https://github.com/groundgrounder/Hortus/releases/download/v1.3.0/hortus-linux-1.3.0-1.x86_64.rpm
-[dl-linux-tar]: https://github.com/groundgrounder/Hortus/releases/download/v1.3.0/hortus-linux-1.3.0-x86_64-linux.tar.gz
-[dl-linux-cli]: https://github.com/groundgrounder/Hortus/releases/download/v1.3.0/hortus-cli-1.3.0-x86_64-linux.tar.gz
-[dl-android]: https://github.com/groundgrounder/Hortus/releases/download/v1.3.0/Hortus-1.3.0-android-arm64.apk
-[dl-ios]: https://github.com/groundgrounder/Hortus/releases/download/v1.3.0/Hortus-1.3.0-ios-arm64-unsigned.ipa
+[dl-mac-dmg]: https://github.com/groundgrounder/Hortus/releases/download/v1.4.0/Hortus-1.4.0-arm64.dmg
+[dl-mac-cli]: https://github.com/groundgrounder/Hortus/releases/download/v1.4.0/hortus-cli-1.4.0-arm64.tar.gz
+[dl-linux-deb]: https://github.com/groundgrounder/Hortus/releases/download/v1.4.0/hortus-linux_1.4.0_amd64.deb
+[dl-linux-rpm]: https://github.com/groundgrounder/Hortus/releases/download/v1.4.0/hortus-linux-1.4.0-1.x86_64.rpm
+[dl-linux-tar]: https://github.com/groundgrounder/Hortus/releases/download/v1.4.0/hortus-linux-1.4.0-x86_64-linux.tar.gz
+[dl-linux-cli]: https://github.com/groundgrounder/Hortus/releases/download/v1.4.0/hortus-cli-1.4.0-x86_64-linux.tar.gz
+[dl-android]: https://github.com/groundgrounder/Hortus/releases/download/v1.4.0/Hortus-1.4.0-android-arm64.apk
 
 ### macOS
 
@@ -278,18 +275,14 @@ nix profile add github:groundgrounder/Hortus
 
 Install the signed APK and grant folder access to open a local synced folder. The APK requests no `INTERNET` permission.
 
-### iOS
-
-Download the unsigned `.ipa` and sign it with your personal Apple ID via AltStore, SideStore, or Sideloadly.
-
 ## Architecture
 
-One Rust workspace (`crates/`) handles directory watching, file management, Markdown parsing, embeds, link and tag indexing, layout for 22 Mermaid diagram types, RaTeX math, full-text search, session snapshots, configuration, and offline CLI and MCP queries. Four native apps (`apps/macos/`, `apps/linux/`, `apps/android/`, `apps/ios/`) draw directly with platform frameworks without a WebView. Hortus generated the diagram below with `hortus mermaid render`.
+One Rust workspace (`crates/`) handles directory watching, file management, Markdown parsing, embeds, link and tag indexing, layout for 22 Mermaid diagram types, RaTeX math, full-text search, session snapshots, configuration, and offline CLI and MCP queries. Three native apps (`apps/macos/`, `apps/linux/`, `apps/android/`) draw directly with platform frameworks without a WebView. Hortus generated the diagram below with `hortus mermaid render`.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture-dark.png">
-    <img alt="One shared Rust core feeds four native Hortus apps" src="docs/images/architecture-light.png" width="700">
+    <img alt="One shared Rust core feeds three native Hortus apps" src="docs/images/architecture-light.png" width="700">
   </picture>
 </p>
 
@@ -324,11 +317,9 @@ flowchart TD
   mac[macOS: AppKit, SwiftUI, TextKit 2, SwiftTerm]
   linux[Linux: GTK4, libadwaita, VTE4, Cairo/Pango]
   android[Android: Jetpack Compose, Canvas, UniFFI]
-  ios[iOS: SwiftUI, Core Text, Core Graphics]
   clients --> mac
   clients --> linux
   clients --> android
-  clients --> ios
 ```
 
 </details>

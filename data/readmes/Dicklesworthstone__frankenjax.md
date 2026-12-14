@@ -101,10 +101,27 @@ Replay this example with `./scripts/run_api_readme_examples.sh --enforce`.
 
 ### Python callable transforms
 
-Use `fj.asarray` to import NumPy arrays, scalars, or rectangular nested lists.
-`fj.Array.from_numpy` is an alias for the same conversion. NumPy arrays retain
-their supported dtype and shape, including noncontiguous views, rank-zero
-arrays, and empty dimensions:
+Use `fj.asarray` to construct arrays from Python numbers, rectangular nested
+lists/tuples, existing arrays, or traced values. Native construction needs no
+NumPy dependency, preserves wide integer values, and infers one common dtype
+across the complete nested input before converting any row. Explicit dtype
+names and the builtin `bool`, `int`, `float`, and `complex` types are supported.
+Nested traced inputs assemble into differentiable array operations:
+
+```python
+import frankenjax as fj
+
+@fj.jit
+def features(x):
+    return fj.asarray([[x, x * x], [2 * x, 1.0]])
+
+assert features(3.0).tolist() == [[3.0, 9.0], [6.0, 1.0]]
+assert fj.jit(fj.grad(lambda x: features(x).sum()))(3.0).item() == 9.0
+```
+
+`fj.asarray` also imports NumPy arrays; `fj.Array.from_numpy` is an alias for
+the same conversion. NumPy arrays retain their supported dtype and shape,
+including noncontiguous views, rank-zero arrays, and empty dimensions:
 
 ```python
 import numpy as np
@@ -126,10 +143,31 @@ FrankenJAX array when its dtype matches; `copy=True` creates a copy, while
 `fj.asarray` also preserves or casts tracers inside compiled functions.
 
 Supported dtypes are bool, int32/int64, uint32/uint64, float16/float32/float64,
-complex64/complex128, and bfloat16 when its NumPy dtype is registered. Other
-source dtypes, including int8/int16, object, and structured arrays, require an
-explicit supported `dtype` where NumPy can perform the requested conversion.
+complex64/complex128, and bfloat16. Native bfloat16 construction works directly;
+NumPy import/export of bfloat16 additionally requires a registered NumPy dtype.
+Other source dtypes, including int8/int16, object, and structured arrays, require
+an explicit supported `dtype` where NumPy can perform the requested conversion.
 For example, use `fj.asarray(small_integer_data, dtype=np.int32)`.
+
+Use `.at[index]` for immutable indexed updates. Both arrays and tracers support
+`set`, `add`, `subtract`, `multiply`, `min`, and `max`, with slices, negative
+strides, ellipsis, and broadcast integer-array indices. Repeated addition
+indices accumulate; the source array remains unchanged:
+
+```python
+weights = fj.asarray([10.0, 20.0, 30.0])
+indices = fj.asarray([0, 0, 2], dtype='int32')
+updated = fj.jit(lambda x: x.at[indices].add([1.0, 2.0, 4.0]))(weights)
+assert updated.tolist() == [13.0, 20.0, 34.0]
+assert weights.tolist() == [10.0, 20.0, 30.0]
+```
+
+Update values broadcast to the selected shape. Arithmetic uses a common dtype,
+and the returned array retains the source dtype. Negative indices wrap by
+default; use `wrap_negative_indices=False`
+to disable wrapping. Out-of-bounds writes are dropped by default, while
+`mode='clip'` clips each indexed axis. Updates compose with JIT, gradients,
+JVPs, vectorization, and scan carries.
 
 Array and tracer methods `sum`, `prod`, `mean`, `min`, `max`, `var`, and `std`
 accept `axis=None`, an integer axis, or a tuple of axes, including negative
@@ -184,6 +222,46 @@ only a dynamic input's values reuses the cached trace. Each wrapper retains up
 to 128 specializations and exposes `clear_cache()`. When only `static_argnums`
 or `static_argnames` is supplied, the other is inferred from the callable's
 signature, so a selected parameter can be passed positionally or by keyword.
+
+Register custom model and optimizer containers with `fj.tree_util`. Dynamic
+fields become array leaves, while immutable, hashable metadata stays part of
+the tree structure and JIT specialization:
+
+```python
+from dataclasses import dataclass, field
+
+@fj.tree_util.register_dataclass
+@dataclass
+class Model:
+    weight: object
+    bias: object
+    activation: str = field(default="linear", metadata={"static": True})
+
+def loss(model, x):
+    prediction = x * model.weight + model.bias
+    if model.activation == "relu":
+        prediction = fj.nn.relu(prediction)
+    return (prediction * prediction).mean()
+
+model = Model(fj.asarray(2.0), fj.asarray(1.0))
+value, gradient = fj.jit(fj.value_and_grad(loss))(
+    model, fj.asarray([1.0, 2.0])
+)
+assert value.item() == 17.0
+assert isinstance(gradient, Model)
+assert gradient.weight.item() == 13.0
+assert gradient.bias.item() == 8.0
+assert gradient.activation == "linear"
+```
+
+For other classes, use `register_pytree_node(type, flatten, unflatten)` or the
+`register_pytree_node_class` decorator with `tree_flatten` and `tree_unflatten`
+methods. The flatten callback returns `(children, metadata)`; reconstruction
+receives `(metadata, children)`. Registered nodes work in argument and output
+trees, gradients, mapped axes, and control-flow carries. `tree_flatten`,
+`tree_unflatten`, `tree_leaves`, `tree_structure`, and `tree_map` use the same
+registry. Arrays belong in dynamic children; changing static metadata selects
+a separate JIT specialization even when leaf shapes and dtypes are unchanged.
 
 `fj.lax.scan(f, init, xs=None, length=None, reverse=False)` runs a sequence body
 returning `(next_carry, output)` and returns `(final_carry, stacked_outputs)`.

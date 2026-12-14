@@ -61,18 +61,18 @@ insights with strategic decision-making and the practical planning of digital in
 In addition to the enhanced modules, BizDiag-Premium comprises a `ReferenceModels` subdirectory, which consists of EA 
 models in ArchiMate format, designed specifically utilizing modern EA modeling and development mythodologies and 
 frameworks, each of whose reference models represent a practical EA modeling framework. The `ReferenceModels` folder 
-will be constantly updated, and more ArchiMate reference Reference Models will be added to it, each demonstrating a 
-modern enterprise architecture modeling and developments framework and methodlogy. BizDiag-Premium users will receive 
+will be constantly updated, and more ArchiMate Reference Models will be added to it, each demonstrating a 
+modern enterprise architecture modeling and developments framework and methodology. BizDiag-Premium users will receive 
 all the new added reference enterprise models, regardless of the time of their payment.
 
 <p align="center"><img src="images/Archielectro.png" alt="Archielectro Reference Enterprise Model, Capability-Based Planning" width="100%"></p>
 
 “BizDiag-Premium™” is an umbrella product with high-end EA applications for specific EA modeling frameworks and 
-methodologies. However, its core selling point, other than its indutry-tested ***enhanced*** reasearch-dirven modules, 
+methodologies. However, its core selling point, other than its industry-tested ***enhanced*** reasearch-dirven modules, 
 is the inclusion of a wide variety of Enterprise architecture frameworks and methodologies. For instance, `Archielectro` 
 is a real-world reference enterprise model, designed based on CBPEA, leveraging all the aspects of Capability-based 
 planning enterprise architecture modeling, applied on an electronics components online retailer. Archielectro reference 
-model could be dovetailed with BizDiag-Premium's`Capability_Based_Planning` script module, in s atraightforward manner, 
+model could be dovetailed with BizDiag-Premium's`Capability_Based_Planning` script module, in s straightforward manner, 
 providing enterprise architects, stakeholders, and digital strategists with a practical reference for exploring, 
 demonstrating, and applying capability-based planning within an enterprise.
 
@@ -84,7 +84,7 @@ Representing a simulated electronics retail enterprise, Archielectro provides an
 foundation for demonstrating, testing, and exploring BizDiag's automation and intelligence capabilities. Archielectro is 
 a fictitious reference enterprise designed to represent a realistic small-to-medium-sized online electronics retail 
 business. ArchiElectro reference model lives in the `ReferenceModels` directory of BizDiag-Premium. and is accessible 
-through the execuutable `BizDiag-Premium-GUI.ajs`.
+through the executable `BizDiag-Premium-GUI.ajs`.
 
 Although the enterprise, its identity, and its organizational representation are fictional, its business characteristics, 
 operational practices, processes, information structures, and architectural scenarios are grounded in actual business
@@ -106,6 +106,31 @@ future industry-specific intelligence capabilities.
 
 **Availability:** Archielectro is included in the private **BizDiag-Premium** repository and is distributed under its 
 Commercial Proprietary License. It is not part of the public BizDiag distribution.
+
+### II.ii EA6 — Cube Framework
+
+BizDiag-Premium also introduces the **EA6 Cube Framework**, a proprietary Enterprise Architecture framework module
+developed for a structured, multidimensional view of EA practice. The framework brings an additional strategic
+perspective to the Premium edition, complementing the enhanced BizDiag modules and reference enterprise models with
+a focused approach to enterprise architecture assessment and transformation.
+
+<p align="center"><img src="images/E6Cube.png" alt="E6 Cube Framework for Holistic Enterprise Architecture" width="100%"></p>
+
+The EA6 Cube Framework is designed to provide a structured, multidimensional view of enterprise architecture practice. 
+It is based on the EA6 Cube concept, which organizes enterprise architecture into different domains, each representing a 
+critical aspect of enterprise architecture. The framework is intended to support architects and decision-makers in 
+assessing and transforming their enterprise architecture. The EA6 Cube Framework is an exclusive BizDiag-Premium 
+capability and is not included in the public BizDiag distribution.
+
+### II.iii Complimentary Enterprise Architecture Consultation
+
+Every purchase of BizDiag-Premium™ includes 7 hours of online Enterprise Architecture consultation with the developer, 
+providing professional guidance and insights to help you get the most out of BizDiag-Premium. This consultation is 
+available to customers worldwide, regardless of their location.
+
+The consultation is delivered through three online sessions, focusing on helping you use BizDiag-Premium more 
+effectively, become familiar with its features and capabilities, address your specific Enterprise Architecture needs, 
+and get the greatest practical value from the software suite.
 
 ---
 
@@ -724,7 +749,7 @@ diagnostics, application rationalization, business–IT alignment, and digital t
 
 Therefore, the UML module complements BizDiag's business diagnostics and digital strategy capabilities by providing
 alternative UML-like representations of ArchiMate views. By overcoming Archi's lack of native multi-metamodel support,
-it enables architectural information to be visualized from different modelling perspectives, facilitating the
+it enables architectural information to be visualized from different modeling perspectives, facilitating the
 interpretation, communication, and analysis of business structures, processes, systems, and their relationships. This
 contributes to a more flexible understanding of the enterprise architecture landscape, supporting business diagnostics,
 business–IT alignment, and informed digital strategy development.
@@ -1726,37 +1751,4 @@ the architecture.
 ### 17.3 Open Architecture
 
 The suite builds on ArchiMate and Archi, with jArchi, Java, GraalJS, and 
-JavaScript supporting model automation and integration. Its components use
-established formats and interfaces—including JSON/JSONL, CSV, SQL databases,
-REST, and TCP—where appropriate, so architecture information can participate 
-in different analysis and reporting workflows. The source is available for
-inspection and adaptation under the repository's license.
-
-### 17.4 Practical Intelligence
-
-Analysis is intended to produce actionable evidence, not an opaque declaration
-that an architecture is “good” or “bad.” For example, Business–IT Alignment
-reports identify model conditions for review, while Capability-Based Planning
-calculates results from explicit ratings, impacts, targets, and actions and
-shows them in generated views. Findings and calculated outputs remain bounded
-by their model evidence and input quality.
-
-### 17.5 Human-in-the-Loop
-
-Architects and stakeholders remain responsible for evaluating evidence,
-choosing strategy and ratings, validating goals and actions, and deciding what
-to change. Automated checks expose conditions in the model for investigation;
-they do not establish that the same conditions exist in organizational
-practice. Optional local Ollama discovery can propose provisional Capability
-candidates with source evidence, but those candidates require architect
-review and do not supply maturity or strategic-impact assessments.
-
-### 17.6 Modular Design
-
-BizDiag is organized as distinct tools rather than one mandatory,
-all-or-nothing workflow. Business–IT Alignment, ClientServer_DB,
-BizModelCanvas, and the root-level UML, DocMaker, and Capability-Based Planning
-modules can serve different needs;
-inside Capability-Based Planning, setup and assessment continuation are
-separate stages supported by focused helper modules. This separation lets
-teams use relevant capabilities ind
+JavaScript supporting model automation and integration. Its

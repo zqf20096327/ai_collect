@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-library/main/docs/assets/dsh-library-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-library/main/docs/assets/dsh-library-hero-zh-light.webp" width="100%" alt="dsh-library 配图：左列是插件名与两行价值句；右侧从进库带开始——spec.md 切成 4 片、256 维哈希嵌入——下面是带 [1]…[8] 标记的命中页（最强两片钉在首尾），最后是引用与清除两条探针">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-library/main/docs/assets/dsh-library-tool-card-2026-12-13.png" width="100%" alt="dsh-library 真实工具结果卡片：DeepSeek Harness Web UI 中 library_search 工具调用展开后的输入参数与工具真实返回的检索结果（Library dsh-library-docs: 3 result(s)，带 [1]…[3] 标记的命中片段；同一轮 2 次 library_add 把仓内 compatibility.md / storage-batching.md 入库，共 3+13 个 chunk）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>library_search</code> 工具结果的真实渲染——输入是查询与库名，输出是工具真实返回的带 [n] 标记命中片段（3 条结果，来自仓内 compatibility.md 与 storage-batching.md 的真实段落）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-library
 
-当前版本 `0.4.3`。
+当前版本 `0.4.6`。
 
 **把本地 Markdown、纯文本、PDF 与 Word 文档变成带引用编号、可逐条核验的检索库。**
 
@@ -40,9 +39,9 @@ dsh plugin --profile <name> add dsh-library
 
 ## 它是什么
 
-![dsh-library 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-library/main/docs/assets/dsh-library-demo.gif)
+![dsh-library 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-library/main/docs/assets/dsh-library-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 `dsh-library` 把你的 Markdown、纯文本、PDF 与 Word 文档变成 agent 可查询的本地知识库。`library_add` 按路径读入文档（PDF/docx 先抽取文本）、做滑窗切片并写入宿主的 `dsh_library` 存储域，内容 + 嵌入器 + 分块参数都没变时直接复用索引（零嵌入调用）；`library_search` 用语义 + 关键词混合打分、MMR 多样性重排、相关性过滤与中段规避，返回带 `[n]` 来源标记的结果页。引用可以用 `library_cite_check` 逐条核验，删除可以用 `library_remove` 的清除验证探针复查残留。默认零模型下载、零网络请求——打分是确定性哈希与词法数学。
 
@@ -108,7 +107,7 @@ dsh plugin --profile <name> add dsh-library
 | `library_add` | `{ path, library, name? }` → 文档 id；支持 `.md`/`.txt`/`.pdf`/`.docx`，文件经 harness 文件系统服务读取 |
 | `library_remove` | `{ library, documentId }` → 删除摘要 + 清除判定（残留即报告） |
 | `library_list` | `{ library? }` → 文档元数据（绝不含正文） |
-| `library_search` | `{ query, library, topK?, inject? }` → 带 `[n]` 标记的排序命中；`inject: true` 注入调用 agent |
+| `library_search` | `{ query, library, topK?, inject?, citeHint? }` → 带 `[n]` 标记的排序命中；`inject: true` 注入调用 agent |
 | `library_cite_check` | `{ library, query, answer }` → 逐条引用有效/无效判定（模糊 + 语义） |
 | `library_diagnose` | `{ library }` → 切片统计、重复、自检索、中段惩罚 |
 | `/library [name]` | 命令：每个知识库的文档/切片摘要 |
@@ -175,7 +174,7 @@ isError=true; error.message=cannot read "/nonexistent/dsh-library-missing.txt": 
 | `injection.enabled` / `maxChars` | `true` / `12000` | `library_search` 注入行为与预算 |
 
 <details>
-<summary>完整配置表（18 组键）</summary>
+<summary>完整配置表（20 组键）</summary>
 
 | 键 | 默认值 | 含义 |
 |---|---|---|
@@ -195,12 +194,14 @@ isError=true; error.message=cannot read "/nonexistent/dsh-library-missing.txt": 
 | `search.hybridWeight` | `0.6` | 旧权重，仅在 `search.fusion = weighted` 时使用 |
 | `search.minRelevance` | `0.15` | 低于该相关性阈值的切片被过滤 |
 | `search.diversityLambda` | `0.5` | MMR 权衡：1 = 纯相关，0 = 纯多样 |
+| `search.mmrPoolSize` | `96` | MMR 多样性重排的候选池上限（1–500）；先按相关性预筛，再只对池内候选做二次方重排 |
 | `search.lostMiddleHead` / `lostMiddleTail` | `1` / `1` | 最强切片钉在首 / 尾 |
 | `search.maxResultChars` | `16000` | 模型可见结果页字符预算 |
 | `injection.enabled` / `maxChars` | `true` / `12000` | `library_search` 注入行为与预算 |
 | `citation.windowChars` / `minScore` / `minSemantic` | `150` / `40` / `0.1` | `library_cite_check` 阈值 |
 | `purge.signatureLength` / `maxProbes` | `4` / `24` | 清除验证签名与探测预算 |
 | `diagnose.maxDuplicatePairs` / `sampleCap` / `positionBins` | `24` / `200` / `5` | `library_diagnose` 预算上限 |
+| `libraryDescriptions` | `{}` | 每个库的一句话简介（库名 → 描述），用于 `library_list` 分组视图与 `/library` 命令；默认空，无需迁移 |
 
 </details>
 
@@ -309,6 +310,8 @@ pnpm run verify:artifacts       # 构建产物 ESM 面 + bundle patch 齐全
 pnpm run check:readmes          # 五语 README 一致性
 pnpm pack           # 发布用 tarball
 ```
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-library-tool-card-2026-12-13.png`：工具在仓内真实输入（自带 test fixtures / 文档）上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)，本批 spec / fixture / facts / 断言归档在 `00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-u/`）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成：hero 横幅用 Pillow 画（`docs/assets/dsh-library-hero-{zh,en}-{light,dark}.webp`），结构图用手写 SVG 画（`docs/assets/dsh-library-flow-v5-{light,dark}.svg`），可重复执行。旧的单版流程图保留在 `docs/assets/` 供外链使用，README 只引用新生成的 hero 与 flow-v5。
 

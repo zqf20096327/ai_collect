@@ -9,7 +9,7 @@ This repo contains the resources software engineers need to build a foundational
 3. [LLMs](#llms)
 4. [Engineering](#engineering)
 
-This guide assumes the reader has prior experience with programming. Feel free to skip around between resources as you see fit. I share more great resources as I find them on [X](https://x.com/loganthorneloe) and [Substack](substack.com/@loganthorneloe).
+This guide assumes the reader has prior experience with programming. Feel free to skip around between resources as you see fit. I share more great resources as I find them on [X](https://x.com/loganthorneloe) and [Substack](https://substack.com/@loganthorneloe).
 
 Subscribe to my newsletter, [**AI for Software Engineers**](https://aiforswes.com/subscribe), for more AI/ML engineering resources.
 

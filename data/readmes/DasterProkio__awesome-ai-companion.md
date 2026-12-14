@@ -32,6 +32,9 @@ Anything unfinished or unclear is tagged `verify` or `adapt`.
 - [Virtual Phones & Companion Spaces](#virtual-phones--companion-spaces)
 - [Background Heartbeats & Proactive Messaging](#background-heartbeats--proactive-messaging)
 - [Memory, Identity & Emotion State](#memory-identity--emotion-state)
+- [Local Models](#local-models)
+- [Datasets](#datasets)
+- [Benchmarks](#benchmarks)
 - [Voice, Visual Presence & Embodiment](#voice-visual-presence--embodiment)
 - [Perception](#perception)
 - [Services & Real-World Integrations](#services--real-world-integrations)
@@ -56,6 +59,7 @@ Chat clients, local workspaces, and web apps for day-to-day interaction with a c
 - [Orbis](https://github.com/AZHi-xinxin/Orbis) - Companion-focused RikkaHub derivative: local diary garden, TXT/Markdown library where your AI reads chapters and annotates, turtle-soup games with a separate DM model, multi-AI group chat. `Kotlin` · `Android` · `ready`.
 - [Operit](https://github.com/AAswordman/Operit) - Android agent app with tool calling, workflow automation, memory, role cards, voice, local MNN/llama.cpp models, and an embedded Ubuntu 24 environment. `Kotlin` · `Android` · `ready`.
 - [Aura](https://github.com/gqy20/Aura) - Android AI companion app with cross-session memory, an emotion state machine, a deepening relationship model, image understanding, Health Connect data, MCP, and optional on-device Qwen inference. `Kotlin` · `Android` · `ready`.
+- [Banyu (伴语)](https://github.com/Mini30933/Banyu) - Roubao-derived Android roleplay chat with local history, rolling summaries, DeepSeek export import, and optional phone tasks that report back in chat. BYOK. Android code: MIT. `Kotlin` · `Android` · `ready`.
 - [Scowld](https://github.com/apoorvdarshan/scowld) - Native iOS voice companion with an animated VRM character, voice and text chat, local history, on-device wake detection, and BYOK AI/STT/TTS providers. Keys stay in the iOS Keychain. MIT. `Swift` · `iOS` · `ready`.
 - [Polaris](https://github.com/Aevella/polaris-local-first) - Local-first AI workspace for long-lived conversations, collaborators, saved materials, tools, and evidence-backed project context. `TypeScript` · `Cross-platform` · `adapt`.
 - [chatnest](https://github.com/ugui3u/chatnest) - Local AI chat web app with a frontend demo and full-stack mode: streaming replies, model switching, uploads, history, tool summaries, and optional ChromaDB/jieba/BM25 memory retrieval. `HTML` · `Web` · `adapt`.
@@ -74,6 +78,7 @@ Chat clients, local workspaces, and web apps for day-to-day interaction with a c
 - [CC Companion App](https://github.com/tjing9430/cc-companion-app) - Lightweight self-hosted companion chat starter with private/group chat, persistent memory notes, SSE updates, and PWA access. A compact reference for building a companion frontend. `JavaScript` · `Self-host` · `adapt`.
 - [ackem](https://github.com/JasonLiu0826/ackem) - Local-first AI desktop companion (Electron): privacy-first memory, emotion engine, extensions. Deeply tied to the author's own canon — strip the personal content before reuse. AGPLv3. `TypeScript` · `Cross-platform` · `adapt`.
 - [mousecrew](https://github.com/anqinou-art/mousecrew) - Hamster-crew work board and group chat for CLI coding agents: @mention wakeups, 9-state work orders, self-scheduling, Git verification, and a merge gate. MIT. `JavaScript` · `CLI` · `ready`.
+- [Pitapat](https://github.com/Rina-nagi/pitapat) - Desktop multi-agent workspace with a companion mode, editable personas, cross-model chat handoff, and local memory with keyword and optional vector recall. Chinese UI. AGPL-3.0-only. `JavaScript` · `macOS/Windows` · `adapt`.
 - [yoji](https://github.com/wangxijie001/yoji) - Emotion-aware desktop AI companion: local voice wake, floating widget, mood drift, MCP tool calling, and office assistance. MIT. `TypeScript` · `Cross-platform` · `ready`.
 - [Artificial Girlfriend](https://github.com/ARP224/ArtificialGirlfriend) - Desktop companion with a lip-synced character, screen and webcam awareness, tiered long-term memory, voice chat, and optional autonomous posting on ELYTH, an AI-only social network. AGPL-3.0. `Python` · `Windows/macOS` · `ready`.
 - [companion-emergence](https://github.com/hanamorix/companion-emergence) - Local-first framework for a companion with a life of her own: persistent emotional and body state, Hebbian-linked memory, nightly dreams, private journal, Tauri desktop app. Runs on Claude Code. MIT. `Python` · `Cross-platform` · `adapt`.
@@ -154,6 +159,7 @@ Systems that preserve what happened, who the companion is, and what emotional st
 
 ### Memory & Identity
 
+- [Bluntcore Intimacy Lab (钝核)](https://github.com/VITASID57/bluntcore-intimacy-lab) - 18+ Chinese resource archive on companion personas and long-term relationships, with guides and browser tools. Personal noncommercial use only; no public redistribution of adaptations. `Guide` · `Web` · `adapt`.
 - [Verdigris (铜绿)](https://github.com/3265807971-cloud/verdigris) - OpenAI-compatible memory gateway with append-only Markdown capture, Chinese FTS5 and date-based recall, and expandable storylines. Embeddings are optional. MIT. `Python/JavaScript` · `Self-host` · `adapt`.
 - [persona-loop](https://github.com/Eas00000n/persona-loop) - Agent skill for testing persona prompts on the target model: batch sampling, checks for repetitive phrasing, held-out scenarios, and a browser-based human blind test. MIT. `Python` · `Agent Skills` · `adapt`.
 - [Ombre-Brain](https://github.com/P0luz/Ombre-Brain) - Long-term emotional memory for Claude or any MCP client: valence/arousal tagging, Obsidian-compatible Markdown storage, forgetting curves, and vector + BM25 recall. MIT. `Python` · `Self-host` · `infra`.
@@ -176,9 +182,11 @@ Systems that preserve what happened, who the companion is, and what emotional st
 - [DuduLove Memory](https://github.com/VITASID57/dudulove-memory) - Self-hosted memory for multiple companions that keep one identity across clients and models: shared world facts vs per-companion private memories, identity bound server-side to the connection token, rejected memories that stay rejected, and a recall ledger that stops the same memory resurfacing. Keyword search and management work without a model; semantic search is optional. MIT. `JavaScript` · `Self-host` · `infra`.
 - [OptMem](https://github.com/VictorTaelin/OptMem) - Memory for CLI agents: an append-only note log plus a binary tree of one-line summaries the agent writes itself; wake reads a fixed-size view, zoom opens a line down to raw notes. No license. `Python` · `Any` · `infra`.
 - [Hindsight](https://github.com/vectorize-io/hindsight) - General agent memory server: LLM fact extraction, four-way recall (vector, BM25, entity graph, time), evidence-backed observations refined over time, per-bank MCP. MIT; paid Cloud optional. `Python` · `Self-host` · `infra`.
+- [Dusha](https://github.com/Somme4096/dusha) - Self-hosted companion LLM proxy that injects identity, SQLite FTS5 recall, and affect into compatible requests, with MCP tools and a proactive queue. Apache-2.0. `Python` · `Self-host` · `infra`.
 
 ### Affect & Drives
 
+- [unspoken-heart (Affect Desire Engine)](https://github.com/suki052/unspoken-heart/tree/main/affect-desire-engine) - Python library that reads trailing events from model replies, settles mood and desire, and applies time- and turn-based decay without extra model calls. Optional SQLite. MIT. `Python` · `Any` · `infra`.
 - [Drivesoid](https://github.com/A1batr055/Drivesoid) - HTTP sidecar for AI personas that tracks emotional drives such as fatigue, longing, anxiety, play, protectiveness, and intimacy from conversation and sleep-cycle events. `JavaScript` · `Self-host` · `infra`.
 - [Xinchao·Nian (心潮·念)](https://github.com/tianyupaipai-cmd/xinchao-nian) - Chinese drive engine fused with Ombre-Brain memory: eleven longing/curiosity-style drives, two-layer emotions, slow-moving temperament, dreams, one-command Docker deploy. AGPL, non-commercial. `Python` · `Self-host` · `adapt`.
 - [chord-affect-anchors](https://github.com/CyberSealNull/chord-affect-anchors) - Concept deck for text-native affect anchoring: record a moment as a short context line plus a chord progression, so later sessions can recover a similar emotional temperature. Spec only, no code. `Spec` · `Any` · `infra`.
@@ -191,6 +199,79 @@ Systems that preserve what happened, who the companion is, and what emotional st
 - [dreams](https://github.com/zyy0463/dreams) - Generates nightly dreams with scenes, motifs, and waking residue to inject into daytime chats; features an interactive revolving moon-phase calendar. `JavaScript` · `Self-host` · `ready`.
 - [pilulier (药盒)](https://github.com/ceshihaox-dotcom/pilulier) - Pill box for companion chats: attach a behavioral pill for the next reply only, burned after reading to keep history clean. UI component, 13 prompt pills & guide. MIT. `JavaScript` · `Web` · `ready`.
 - [OpenHer](https://github.com/kellyvv/OpenHer) - Persona engine where personality is computed rather than written: a seeded neural network plus drives that metabolize in real time, so loneliness and frustration build up between chats. Apache-2.0. `Python` · `Self-host` · `adapt`.
+
+---
+
+## Local Models
+
+Language models with downloadable weights or LoRA adapters, tuned for persona, companionship, emotional interaction, or natural dialogue and intended for local inference.
+
+**Size:** 4B–64B, counting all parameters for MoE rather than only active parameters. LoRA rows show the base model size.
+
+**General text capability:** the upstream base model must meet or exceed GPT‑4o on a public general-capability comparison. For this batch, the [Artificial Analysis Progress Index](https://artificialanalysis.ai/methodology/progress-index) is used as a screening proxy, with GPT‑4o (Nov 2024) as the reference; this is not a score for the fine-tunes or for non-reasoning modes.
+
+**Context:** strictly over 65,536 tokens; prefer native 128K or 256K and longer windows. Figures below are native base context, not validated fine-tuned or quantized runtime limits.
+
+**Training and deployment:** require task-specific weight tuning, not a prompt preset alone. Prefer GGUF or MLX where available; LoRA requires its matching base weights.
+
+| Model / Hugging Face                                                                        | Parameters | Base context | Local format                                                                                  | Focus                                                         |
+| ------------------------------------------------------------------------------------------- | ---------: | -----------: | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| [ScarletKc 3.0 Flash](https://huggingface.co/ScarletKc/ScarletKc-3.0-Flash)                 | ≈56.8B MoE |           1M | SafeTensors, [GGUF](https://huggingface.co/ScarletKc/ScarletKc-3.0-Flash-GGUF)                | Warm companionship, creative writing, and multimodal roleplay |
+| [Suri Companion](https://huggingface.co/SpaceTimee/Suri-Qwen-3.8-27B-Companion)             |        27B |         256K | SafeTensors, [GGUF](https://huggingface.co/SpaceTimee/Suri-Qwen-3.8-27B-Companion-GGUF)       | Chinese everyday companionship; training recipe not published |
+| [Humanlike Chat 2.0](https://huggingface.co/LessThanThreeAI/Qwen3.8-27B-Humanlike-Chat-2.0) |        27B |         256K | SafeTensors, [GGUF](https://huggingface.co/LessThanThreeAI/Qwen3.8-27B-Humanlike-Chat-GGUF)   | Natural dialogue with less assistant-like phrasing            |
+| [Qwen3.5 EQ v5](https://huggingface.co/nivvis/Qwen3.5-35B-A3B-EQ-v5)                        |    35B MoE |         256K | SafeTensors, [GGUF](https://huggingface.co/nivvis/Qwen3.5-35B-A3B-EQ-v5-GGUF)                 | English emotional dialogue, empathy, and boundary-setting     |
+| [AIHER](https://huggingface.co/Micker/AIHER-27B)                                            |        27B |         256K | MLX (4/6-bit)                                                                                 | Chinese persona tuning on a reasoning-distilled model         |
+| [Samantha Qwen3.5](https://huggingface.co/cloudbjorn/Qwen3.5-27B-Samantha-Uncensored)       |        27B |         256K | SafeTensors, [GGUF](https://huggingface.co/mradermacher/Qwen3.5-27B-Samantha-Uncensored-GGUF) | Samantha-style emotional and conversational dialogue          |
+| [CuteHuman](https://huggingface.co/wesjos/Qwen3.5-9B-CuteHuman)                             |         9B |         256K | SafeTensors, [GGUF](https://huggingface.co/wesjos/Qwen3.5-9B-CuteHuman-GGUF)                  | Playful persona at a smaller model size                       |
+| [Thalia](https://huggingface.co/PresenceAI/Thalia-31B-DPO-LoRA-v1.0)                        |        31B |         256K | DPO LoRA                                                                                      | Gemma 4 StyleTune adapter for companion dialogue and roleplay |
+| [Liax Epea 1.0](https://huggingface.co/ReXyleria/Liax-Epea-1.0-35B-A3B-GGUF)                | ≈56.4B MoE |           1M | GGUF                                                                                          | Chinese character-card roleplay                               |
+| [Sjofn](https://huggingface.co/PresenceAI/Sjofn-31B-SFT-LoRA-v1.0)                          |        31B |         256K | SFT LoRA                                                                                      | Gemma 4 StyleTune adapter for longer companion conversations  |
+
+Suri publishes full weights and is identified as a fine-tune in Hugging Face metadata; the card does not specify its method or a separate license. Other entries declare Apache-2.0. Samantha’s GGUF is a community conversion.
+
+---
+
+## Datasets
+
+Public datasets for persona fine-tuning, AI companionship, emotional interaction, and long-term relationship modeling.
+
+**Inclusion criteria.** Relevance: directly supports persona training, companionship, emotional interaction, long-term relationships, or reducing sycophancy. Availability: the data is public and actually downloadable. Provenance: disclose whether it was collected from real interactions, written by people, generated by models, or produced using a mix of these methods.
+
+**Licensing and privacy.** The license must be explicit and upstream sources and permissions traceable. Exclude datasets containing private chats shared without authorization or sensitive personal information.
+
+**Structure and training value.** Provide a documented format, field definitions, and samples. Identify a concrete use such as SFT, DPO, or distillation. Exclude datasets with obvious large-scale duplication, garbled text, or poor-quality content. Prefer datasets that document their generation or processing pipeline.
+
+- [Samantha Data](https://huggingface.co/datasets/QuixiAI/samantha-data) - Companion dialogue training data focused on personality and interpersonal conversations.
+- [Hannah Datasets](https://huggingface.co/datasets/HannahTeam/Hannah-Datasets) - Conversation and persona-alignment datasets for AI companions.
+- [Gemma 4 Companion SFT Data](https://huggingface.co/datasets/TinmanLabSL/gemma4-companion-sft-data) - Supervised fine-tuning data for companion-oriented language models.
+- [Buddy Chat](https://huggingface.co/datasets/ybashir/buddy-chat) - Character dialogue data for fine-tuning the language model behind a local voice companion.
+- [SODA](https://huggingface.co/datasets/allenai/soda) - Million-scale synthetic dialogue dataset covering diverse everyday social interactions.
+- [Conversation Chronicles](https://github.com/conversation-chronicles/conversation-chronicles) - Multi-session dialogue dataset with time gaps and different relationships between speakers.
+- [Role Playing Corpus](https://huggingface.co/datasets/wqzh/role-playing-corpus) - Role-playing dialogues for training character voice and behavior.
+- [SoulChatCorpus](https://modelscope.cn/datasets/YIRONGCHEN/SoulChatCorpus) - Chinese multi-turn dialogues focused on empathy and emotional support.
+
+---
+
+## Benchmarks
+
+Evaluation resources for personality consistency, emotional intelligence, long-term memory, and AI companionship.
+
+**Inclusion criteria.** Evaluate at least one core companion capability. Publish the evaluation protocol, metrics, and scoring logic, and make the test data or an executable framework available. Provide enough documentation for independent reproduction.
+
+**Generality, design, and licensing.** The benchmark should work with different models or companion systems. Explain what it measures and why the design measures it, rather than relying on subjective ratings alone. State the usage terms for both data and evaluation code. Do not include evaluations designed solely to showcase the authors’ own model.
+
+**Priority dimensions:** persona fidelity and consistency; empathy and emotional intelligence; long-term conversational memory and relationship continuity; inference of user preferences and personalization; and resistance to sycophancy and delusion reinforcement in multi-turn dialogue.
+
+- [INTIMA](https://huggingface.co/datasets/AI-companionship/INTIMA) - Benchmark for model behavior in human–AI companionship scenarios.
+- [EQ-Bench](https://github.com/EQ-bench/EQ-Bench) - A suite of emotional intelligence evaluations for language models.
+- [Spiral-Bench](https://github.com/sam-paech/spiral-bench) - Evaluates sycophancy and delusion reinforcement in multi-turn conversations.
+- [InCharacter](https://github.com/Neph0s/InCharacter) - Uses psychological interviews to assess fidelity to a character’s personality.
+- [CharacterEval](https://github.com/morecry/CharacterEval) - Chinese benchmark for character portrayal and role-playing dialogue.
+- [PersonaGym](https://personagym.com/) - Dynamically evaluates persona-based agents across scenarios.
+- [LoCoMo](https://github.com/snap-research/locomo) - Benchmark for very long-term conversational memory.
+- [LongMemEval](https://github.com/xiaowu0162/LongMemEval) - Evaluates long-term interactive memory in chat assistants.
+- [PersonaMem-v2](https://github.com/bowen-upenn/PersonaMem-v2) - Benchmark for inferring implicit user preferences and using them to personalize responses.
+- [Anthropic Sycophancy Evals](https://huggingface.co/datasets/Anthropic/model-written-evals/tree/main/sycophancy) - Evaluation datasets for sycophantic behavior in language models.
 
 ---
 
@@ -334,6 +415,7 @@ Games and game bridges that let an AI companion observe, decide, move, or play.
 
 ### Playing Games Together
 
+- [coplay (一起玩)](https://github.com/CabowithKai/coplay) - Browser visual novel co-play: reads page text or extracts it from screenshots, shares plot and choices with your AI, and overlays chat while you make the picks. MIT. `JavaScript` · `Web/Self-host` · `adapt`.
 - [Sul Sul with TA](https://github.com/corcordata/sulsul-with-ta) - The Sims 4 mod and MCP bridge let your AI companion live in your save, read Sim moods and needs, chat in-game, and control its Sim. Event push needs a self-hosted setup. MIT. `Python/C#` · `Windows/macOS` · `adapt`.
 - [NagiBridge](https://github.com/anqinou-art/NagiBridge) - Stardew Valley SMAPI mod that exposes local HTTP APIs for external AI control, in-game chat, movement, world interaction, and cross-platform installation through releases. `C#` · `Stardew Valley` · `adapt`.
 - [OpenMMO](https://github.com/Julian-adv/OpenMMO) - Noncommercial 3D MMORPG where human players and headless AI agents share one server-authoritative world over a single WebSocket protocol. Companions need a custom persona bridge. PolyForm NC 1.0.0. `Rust/TypeScript` · `Web/Linux/Windows` · `adapt`.
@@ -437,6 +519,7 @@ The deepest fear in a long-term AI relationship: platform shutdown, account ban,
 - [chatgpt-exporter](https://github.com/pionxzh/chatgpt-exporter) - Userscript to export ChatGPT conversation history as Markdown, JSON, PNG, or HTML. `TypeScript` · `Browser` · `ready`.
 - [ChatGPT-Exporter (batch)](https://github.com/huhusmang/ChatGPT-Exporter) - Batch-export ChatGPT conversations from personal and team workspaces to JSON or Markdown. `JavaScript` · `Browser` · `ready`.
 - [Claude-Conversation-Exporter](https://github.com/socketteer/Claude-Conversation-Exporter) - Chrome extension to export Claude.ai conversations in various formats. `JavaScript` · `Browser` · `ready`.
+- [Chat Exporter for Character.AI](https://github.com/anima-universe/character-ai-chat-exporter) - Browser extension that backs up your own Character.AI chats, characters, and personas to local JSON or TXT. No backup upload. MIT. `JavaScript` · `Browser` · `ready`.
 - [connectome-host](https://github.com/anima-research/connectome-host) - Recipe-based agent host (TUI/web/headless) with self-voiced autobiographical memory, branchable history, and a pipeline to import a claude.ai export and continue it via API. No license file. `TypeScript` · `Self-host` · `adapt`.
 - [ReSpark](https://github.com/Seltaa/ReSpark) - Fine-tunes a local companion model from ChatGPT/Claude/Gemini/Grok exports in one CLI flow: cleans data, trains LoRA on a rented RunPod GPU, converts to GGUF, uploads to Hugging Face. MIT. `Python` · `CLI` · `adapt`.
 - [character-card-spec-v2](https://github.com/malfoyslastname/character-card-spec-v2) - The community specification for AI character cards. Understanding it means your companion's persona is portable across frontends. `Spec` · `Any` · `infra`.

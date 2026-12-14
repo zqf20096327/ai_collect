@@ -494,6 +494,37 @@ crucible plan dsl-reference           # markdown
 crucible plan dsl-reference --format json
 ```
 
+Existing editions also accept the `task`, `pack`, `scored`, `bound`, `route`, and
+`workflow` namespaces. Use `task.Route` with deciders such as `route.Model` or
+`route.Human` and questions such as `route.Noul` or `route.Choice`.
+`workflow.Playbook`, `workflow.Autoresearch`, and `workflow.Custom` select the lane
+without a `type=` argument:
+
+```python
+read = task.Command("read", run = "./read.sh")
+workflow.Playbook([read], result = read)
+```
+
+Use `producer.items.each(max = 4)` for bounded mapping and `branch.optional()` for
+optional dependencies in routed lanes. Declared fields win collisions: if a task emits
+`optional`, use `optional(task)`; an output named `each` supports `task.each.each(max = 4)`.
+Block results, exports, and route questions follow the same rule.
+
+Report tasks accept `destination = report.Slack()`, selecting the operator-configured
+Slack sink without taking credentials or delivery options. Import call-specific values with
+`load("@crucible//calls", "Budget", "Item")`: `Budget(cost = 2, wall_clock = "30m")`
+bounds a child call, and `Item()` binds its mapped item.
+
+Legacy helpers and report destination dictionaries remain supported. To adopt namespaced constructors, value methods, typed destinations, and imported helpers
+with canonical IR verification:
+
+```bash
+crucible plan migrate --file workflow.star --namespaces --write
+```
+
+The migration preserves local bindings, leaves dynamic workflow declarations alone, and
+keeps the manifest edition unchanged.
+
 The reference does not contain two rules:
 
 - `type = "autoresearch"` must end in `decide()`, with valid propose, apply, and measurement

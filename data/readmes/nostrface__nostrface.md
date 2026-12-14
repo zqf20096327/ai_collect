@@ -1,0 +1,411 @@
+<p align="center">
+  <a href="https://nostrface.co">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nostrface/.github/main/profile/banner-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/nostrface/.github/main/profile/banner-light.svg" />
+      <img alt="NostrFace — Uncensorable AI weights, verified by math." src="https://raw.githubusercontent.com/nostrface/.github/main/profile/banner-dark.svg" width="100%" />
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://nostrface.co"><strong>nostrface.co</strong></a> ·
+  <a href="https://nostrface.co/discover"><strong>Discover</strong></a> ·
+  <a href="https://nostrface.co/swarm"><strong>Swarm</strong></a> ·
+  <a href="https://nostrface.co/swarm/3d"><strong>3D Galaxy</strong></a> ·
+  <a href="https://nostrface.co/cli"><strong>CLI &amp; Node</strong></a> ·
+  <a href="https://pwa.cash/s/xbtoshi?r=nostrface"><strong>Donate</strong></a> ·
+  <a href="https://x.com/nostrface"><strong>@nostrface</strong></a>
+</p>
+
+# NostrFace (`nostrface.co` / `nostrface.com`)
+
+A **Nostr-native, censorship-resistant discovery and coordination layer for
+open-weight AI models**. Publish and discover verified BitTorrent magnets via
+signed NIP-35 (kind 2003) events; actual file transfer is BitTorrent —
+BEP-52 hybrid v1+v2 torrents moved peer-to-peer by the built-in engine
+(trackers + DHT), with web seeds (BEP-19 or flat, e.g. pinned Hugging Face
+revisions) as fallback. No central indexer, no website, no telemetry — the
+network is the relay set you choose. Models **and datasets** are first-class.
+
+Requirements: `docs/OpenWeights-PRD.md`. Stack decisions: `DESIGN.md`.
+
+## Architecture
+
+```
+                ┌──────────────────────────────────────────────────┐
+                │                    Nostr relays                   │
+                │  (ws:// — user-chosen; public or self-hosted)     │
+                │   kind 2003 models · 2004 comments · 2005 seeds   │
+                │   1984 reports · strict signature verification    │
+                └───────▲──────────────────────────────▲────────────┘
+                        │ NIP-01 EVENT/REQ            │
+        ┌───────────────┴──────────┐      ┌───────────┴───────────────┐
+        │  nf CLI (apps/cli)       │      │  Web client (apps/web)    │
+        │  publish/search/info/    │      │  Discover/Search/Detail/  │
+        │  download/verify/torznab/ │     │  Publish/Settings · NIP-07 │
+        │  hf-import/seed/scrape/  │      │  Swarm · static gateway   │
+        └───────────────┬──────────┘      └───────────┬───────────────┘
+                        │  share @nostrface/core (packages/core)
+                        │  kind-2003/2005 events · BEP-52 hybrid (v1+v2)
+                        │  metainfo · magnets · health classes · SHA-256
+                        ▼
+        ┌──────────────────────────────────────────────────────────┐
+        │  BitTorrent (trackers + DHT + web seeds) — any client     │
+        │  nf CLI engine: webtorrent (TCP/uTP/WebRTC) + HTTP seeds  │
+        │  magnet:?xt=urn:btih:<v1>&xt=urn:btmh:1220<v2>&tr=…&ws=… │
+        └──────────────────────────────────────────────────────────┘
+
+        ┌──────────────────────────────────────────────────────────┐
+        │  server/relay (nf-relay): self-hostable minimal relay    │
+        │  NIP-01 EVENT/REQ/EOSE/OK/CLOSE · NIP-09 deletion ·      │
+        │  --data <file> JSON persistence · --help self-hosting    │
+        │  --scrape-interval: in-process kind-2005 health bot      │
+        └──────────────────────────────────────────────────────────┘
+```
+
+## Quickstart
+
+### 1-Command CLI & Autopilot Seeder (macOS / Linux)
+
+```bash
+curl -fsSL https://nostrface.co/install.sh | sh
+nf pledge   # interactive wizard: disk cap, upload cap, boot autostart, auto-rescues endangered models
+```
+
+### 1-Command Docker Seeder (`amd64` + `arm64`, zero Node setup)
+
+```bash
+# Autopilot rescue seeder (50G disk cap, 5 MB/s upload cap)
+docker run -d --name nostrface-seeder --restart unless-stopped \
+  -p 51413:51413/tcp -p 51413:51413/udp \
+  -v nf-data:/data \
+  ghcr.io/nostrface/nf pledge --disk 50G --upload-limit 5M --yes
+
+# Or cross-seed existing Hugging Face / Ollama / LM Studio caches (0 extra disk)
+docker compose -f docker-compose.seeder.yml up -d
+```
+
+### Build from Source
+
+```bash
+pnpm install                # install workspace deps
+pnpm -r rebuild              # ONCE per checkout: fetch native addons (see below)
+pnpm -r build                # build every package
+```
+
+> **Native addons.** The BitTorrent engine (`webtorrent`) loads two native
+> N-API addons, `node-datachannel` (WebRTC) and `utp-native` (uTP). They are
+> allow-listed in `pnpm-workspace.yaml` (`onlyBuiltDependencies`), but pnpm 10
+> does not re-run install scripts on an existing checkout, so run
+> `pnpm -r rebuild` once. If the engine still fails to load, `nf download`
+> warns and falls back to web seeds; `NF_ENGINE=none` disables the engine
+> entirely (web seeds only, no BitTorrent sockets opened).
+
+Start a local relay (self-hosted, durable):
+
+```bash
+node server/relay/dist/index.js --port=7284 --data=/var/lib/nf-relay/events.json
+node server/relay/dist/index.js --help   # documents self-hosting
+
+# optional: in-process swarm-health bot (same code as `nf scrape --all --publish`)
+NF_SCRAPE_NSEC=nsec1... node server/relay/dist/index.js --port=7284 \
+  --data=/var/lib/nf-relay/events.json --scrape-interval=15m \
+  [--scrape-tracker=udp://extra.tracker:6969]... [--scrape-timeout=8s]
+# (--scrape-nsec=nsec1... works too; minimum interval 1m)
+```
+
+Preview the web client:
+
+```bash
+pnpm --filter @nostrface/web preview   # serves the built static bundle
+```
+
+CLI examples (every command prints JSON for agents):
+
+```bash
+# publish a local model directory as a signed kind-2003 event
+nf publish ./model-dir \
+  --id openweights/demo-model --title "Demo Model" \
+  --license apache-2.0 --arch llama --quant Q4_K_M --params 8B \
+  --nsec <nsec1...|64-hex> --relays ws://127.0.0.1:7284 \
+  --webseed http://my-seed.example/files/ --out ./out
+
+# publishes a BEP-52 hybrid (v1+v2) torrent; default public UDP trackers are
+# added (override: --tracker <url>... / --no-default-trackers).
+# --webseed = BEP-19 seed (torrent url-list + magnet ws=); --flat-webseed =
+# base URL joined as base + <file path> (event only, see "Web seeds" below)
+
+# prefill from a Hugging Face repo (metadata; no download required).
+# Records the commit sha as `revision`, upstream LFS sha256 per file, formats,
+# size, and a flat web seed https://huggingface.co/[datasets/]<id>/resolve/<sha>/
+# (HF_TOKEN env is passed through for gated/private repos)
+nf hf-import meta-llama/Llama-3-70B
+nf hf-import HuggingFaceFW/fineweb-edu --dataset
+nf publish ./model-dir --id meta-llama/Llama-3-70B --from-hf meta-llama/Llama-3-70B --nsec ...
+# local bytes must match the pinned upstream revision, or publish fails
+nf publish ./ds-dir --from-hf acme/corpus --dataset --nsec ...
+nf publish ./my-data --id me/my-data --type dataset --nsec ...   # formats auto-detected
+
+# import live swarms from OpenFace (MIT JSONL snapshot) or PirateFace (public API)
+# Publishes signed kind-2003 events with hybrid v1+v2 infohashes, trackers, per-file
+# SHA-256 digests, and BEP-19/flat web seeds (deduplicated by infohash on the relay).
+# Use --with-health for upstream claimed counts, or --scrape to verify live via trackers.
+nf import openface --limit 50 --min-seeders 1 --with-health --nsec ... --relays ws://127.0.0.1:7284
+nf import pirateface --limit 25 --with-health --nsec ... --relays ws://127.0.0.1:7284
+nf import pirateface meta-llama/Llama-3.1-8B-Instruct --scrape --nsec ... --relays ws://127.0.0.1:7284
+nf import openface --dry-run --limit 10   # preview without signing or publishing
+
+# search / info / download / verify
+nf search "qwen 72b" --relay ws://127.0.0.1:7284
+nf info openweights/demo-model --relay ws://127.0.0.1:7284
+nf download openweights/demo-model --dir ./models --relay ws://127.0.0.1:7284
+nf download meta-llama/Llama-3-70B --revision <sha> --author <npub> --dir ./models --relay ws://127.0.0.1:7284
+nf verify --event-file out/openweights-demo-model.event.json --dir ./models
+
+# P2P: peers first (trackers + DHT), then web seeds for anything missing;
+# every file is sha256-re-verified against the event either way
+nf download openweights/demo-model --dir ./models --seed                 # keep seeding until Ctrl-C
+nf download openweights/demo-model --dir ./models --seed-ratio 2        # …or until ratio 2
+nf download openweights/demo-model --dir ./models --seed-time 1h        # …or for 1 hour
+nf download openweights/demo-model --dir ./models --no-dht --tracker udp://my.tracker:6969
+nf download openweights/demo-model --dir ./models --no-p2p              # web seeds only
+# --peer-timeout 15s (120s when there are no web seeds), --stall-timeout 60s
+
+# pull, SHA-256 verify on disk before load, and boot local llama-server / mlx_lm / vllm / ollama
+nf run OBLITERATUS/Inkling-2-Mini-OBLITERATED --port 8080
+nf run Qwen/Qwen3-8B-GGUF --chat -- -ngl 99 -c 8192
+
+# seed files you already have (rebuilds the hybrid torrent, checks it
+# matches the event's infohash, then announces)
+nf seed ./models --id openweights/demo-model [--torrent demo-model.torrent] [--seed-time 24h]
+
+# turn your local ~/.cache/huggingface/hub into live BitTorrent seeds (zero extra disk)
+nf seed-hf-cache --dry-run                                 # preview local HF snapshots vs relays
+nf seed-hf-cache                                           # verify & seed already-indexed snapshots
+nf seed-hf-cache --publish --nsec $NF_NSEC                 # index unindexed snapshots + seed all
+
+# cross-seed by SHA-256 across Ollama, LM Studio, ModelScope, HF cache & NAS (0 bytes copied)
+nf cross-seed --auto --dry-run                             # preview matched swarms across local stores
+nf cross-seed --auto --dir /mnt/nas/models --daemon        # stage 0-byte symlinks + auto-adopt every 30m
+
+# swarm health: BEP-15 UDP / BEP-48 HTTP tracker scrape (max across trackers)
+nf scrape openweights/demo-model
+nf scrape --all --publish --nsec <scraper nsec>   # sign kind-2005 tracker-scrape events
+
+# social: comment (2004), seeding status (2005), report (1984 NIP-56)
+nf comment openweights/demo-model --content "works great" --nsec ... --relay ws://127.0.0.1:7284
+nf seed-status openweights/demo-model --nsec ... --relay ws://127.0.0.1:7284
+nf report openweights/demo-model --type spam --nsec ... --relay ws://127.0.0.1:7284
+
+# Torznab indexer for Sonarr/Radarr/Prowlarr-style automation
+nf torznab --port 9117 --relay ws://127.0.0.1:7284
+curl "http://127.0.0.1:9117/api?t=caps"
+curl "http://127.0.0.1:9117/api?t=search&q=demo"
+nf torznab --port 9117 --relay ws://127.0.0.1:7284 --json   # JSON mode for agents
+```
+
+## Event tags (kind 2003)
+
+All P2P-slice tags are additive; older events still parse. New tags are
+**bold**.
+
+| Tag | Meaning |
+|---|---|
+| `["title", t]` + `["t", t]` | title. **`title`** is the NIP-35 tag; `t` is the legacy title, still emitted this release (see DESIGN.md §8) |
+| `["d", "org/name"]` | model / dataset id (HF-style) |
+| `["x", v1hex]` | BitTorrent v1 infohash (NIP-35) |
+| **`["i", "btmh:1220<v2hex>"]`** | BitTorrent v2 infohash (multihash, like magnet `urn:btmh`) |
+| **`["tracker", url]`** | repeatable announce URL (NIP-35) |
+| **`["type", "model" \| "dataset"]`** | missing ⇒ `model` |
+| **`["revision", sha]`** | upstream commit the bytes are pinned to (e.g. HF commit) |
+| **`["upstream", url]`** | e.g. `https://huggingface.co/<id>` |
+| **`["format", fmt]`** | repeatable, derived from file extensions (`gguf`, `safetensors`, `parquet`, …) |
+| **`["size", bytes]`** | total payload size |
+| `["file", name, size, piecesRoot?]` | repeatable; **4th element** = v2 per-file pieces root (hex) |
+| `["sha256", name, hex]` | official per-file SHA-256 — the download trust boundary |
+| `["webseed", url, "flat"?]` | repeatable; **`"flat"`** ⇒ file URL = `url + path` (see below) |
+| `license` / `architecture` / `quantization` / `params` / `category` | metadata |
+| `["seeders", n]` / `["leechers", n]` | optional publisher self-report (shown as "claimed") |
+
+Swarm health is a separate kind-**2005** event with
+`["source","tracker-scrape"]`, `x`, optional `i` btmh, `t` = model id,
+`seeders`, `leechers`, `completed` and the `tracker`s that answered.
+
+## Hybrid torrents, trackers and DHT
+
+- `nf publish` builds a **BEP-52 hybrid (v1+v2)** torrent: one info dict
+  carrying v1 `pieces` + BEP-47 pad files *and* the v2 `file tree` /
+  `piece layers`. Its v1 and v2 infohashes are byte-identical to
+  libtorrent's (golden fixtures in `packages/core/test/fixtures/hybrid/`).
+  Magnets carry both `xt=urn:btih:` and `xt=urn:btmh:1220…`. Piece length
+  is a power of two ≥ 16 KiB (`--piece-length`, else picked from size).
+- **Default trackers** (`DEFAULT_TRACKERS` in `packages/core/src/trackers.ts`;
+  added to `announce-list`, magnets and `tracker` tags):
+  `udp://tracker.opentrackr.org:1337/announce`,
+  `udp://open.stealth.si:80/announce`,
+  `udp://tracker.torrent.eu.org:451/announce`,
+  `udp://exodus.desync.com:6969/announce`. Explicit `--tracker <url>`
+  (repeatable) goes first; `--no-default-trackers` drops the defaults
+  (`nf publish`, and `nf scrape`, which otherwise falls back to them for
+  events without `tracker` tags).
+- The CLI engine also uses the **DHT** by default; `--no-dht` turns it off.
+  LSD and UPnP/NAT-PMP are always off.
+
+> **Privacy: trackers and DHT peers see your IP.** Announcing to a public
+> tracker (or the DHT) tells its operator and every peer which infohash your
+> IP is fetching or seeding. For anonymity use `--no-default-trackers`
+> + `--no-dht` with your own tracker, `--no-p2p` (web seeds only, ideally via
+> Tor/proxy), or `NF_ENGINE=none`. Relays and web seeds never learn more
+> than they already did.
+
+## Web seeds: BEP-19 vs flat
+
+- `["webseed", url]` (`--webseed`): BEP-19. Goes into the torrent `url-list`
+  and the magnet `ws=`, so every BitTorrent client can use it.
+- `["webseed", url, "flat"]` (`--flat-webseed`): the file URL is simply
+  `url + <file path>`. This is what Hugging Face serves:
+  `https://huggingface.co/[datasets/]<id>/resolve/<revision>/` — pinned to
+  the commit, so the bytes can't drift. BEP-19 would append
+  `<torrent-name>/<path>`, which doesn't match HF's layout, so flat seeds are
+  **event-only** (not in `url-list`/`ws=`); `nf download` uses them, other
+  clients still get peers + BEP-19 seeds.
+
+## Datasets and revisions
+
+- `nf hf-import <id> --dataset` / `nf publish --from-hf <id> --dataset` use
+  `/api/datasets/<id>`; `nf publish --type dataset` (or `--dataset`) for
+  local data. Formats are auto-detected from extensions.
+- `--from-hf` records `revision` (HF commit sha), `upstream`, per-file LFS
+  sha256 from the HF tree API, `format`, `size`, and a flat HF web seed.
+  Local bytes must match the pinned upstream revision, or publish fails.
+- `nf download <id> --revision <sha|≥7-char prefix>` picks the event for that
+  revision; otherwise the newest event (from `--author`/`NF_TRUSTED_AUTHORS`
+  when set) wins.
+- The web client has Models | Datasets tabs, facets (format, size bucket,
+  license, health, architecture, quantization), sorting and pagination.
+
+## Swarm health and its trust model
+
+- `nf scrape <id> | --all` scrapes the event's trackers (BEP-15 UDP, BEP-48
+  HTTP), takes the max across trackers and classifies: **endangered** < 3
+  seeders, **vulnerable** 3–9, **immortal** ≥ 10.
+- `--publish --nsec <key>` signs kind-2005 `tracker-scrape` events. A relay
+  operator can run the same bot in-process with
+  `--scrape-interval=15m --scrape-nsec=…` (or `NF_SCRAPE_NSEC`).
+- **Anyone can sign a scrape event, so the web client shows health as
+  "trusted" only for scrape events signed by pubkeys you follow** (Settings →
+  Web-of-Trust follow list). Everything else — scrapes from unfollowed keys
+  and the publisher's own `seeders`/`leechers` tags — is labelled "claimed".
+  With an empty follow list every number is "claimed".
+- **Operators:** publish your scraper's **npub** (README of your relay, your
+  site, a pinned note). **Users:** add that npub in Settings to see trusted
+  health. Use a dedicated scraper key, not your publishing key.
+
+## Security & privacy model
+
+- **NIP-07 in the browser**: the web client signs with an extension when
+  present; otherwise it generates a local nsec kept in localStorage with a
+  clear warning. Keys never leave the client.
+- **Strict signature verification** (PRD §6): every ingest path — the pool
+  client, the relay server, and the event parser — runs nostr-tools
+  `verifyEvent` and rejects/drops bad-signature events. Unverified or
+  hash-mismatched publishers are flagged in the UI.
+- **Tor / proxy notes**: the CLI and web client speak plain WebSocket;
+  route them through Tor (e.g. `torsocks node apps/cli/dist/cli.js ...`) or
+  your own proxy for privacy. No telemetry, no analytics, no phone-home
+  endpoints exist anywhere in this codebase.
+- **Hash verification**: downloads are SHA-256-verified against the hashes
+  published in the kind-2003 event; tampered files are reported as `tampered`
+  with a non-zero exit code. This holds for P2P too: BitTorrent piece hashes
+  only prove the bytes match the torrent; the event's `sha256` tags are the
+  trust boundary, and `--seed` never seeds a file that failed them.
+- **BitTorrent exposure**: see the privacy note under "Hybrid torrents,
+  trackers and DHT" (`--no-default-trackers`, `--no-dht`, `--no-p2p`,
+  `NF_ENGINE=none`).
+
+## PRD requirement → implementation map
+
+| PRD section | Requirement | Implementation |
+|---|---|---|
+| §5.1 Publishing | Signed kind-2003 event: title, infohash, files+sizes, SHA-256, modelId, license/arch/quant/params, web seeds, categories | `packages/core/src/nip35.ts` (`createModelEvent`/`parseModelEvent`), `nf publish` |
+| §5.1 | v1 + v2 (BEP-52) infohashes "where relevant" | BEP-52 hybrid torrents (`createHybridTorrent`, libtorrent golden vectors); `x` + `i btmh:1220…` tags; dual-`xt` magnets (DESIGN.md §6) |
+| §5.1 | One-click publish from local files or Hugging Face repo | `nf publish <dir>` + `nf hf-import` / `nf publish --from-hf` prefill |
+| §5.2 Discovery | Query relays for kind 2003; filters by name/org, license, arch, recency | `RelayPool.query`, `nf search`, web Discover/Search |
+| §5.2 | Web-of-trust filtering | Follow-list filter in web client (kind 10000-style WoT) |
+| §5.3 Download | Magnet from event, web seeds, resume, auto SHA-256 verify | `nf download`: webtorrent peers (trackers/DHT) → BEP-19/flat web-seed fallback with resume → SHA-256 re-verify; `--seed`, `nf seed`, `nf verify` |
+| §5.2/§5.4 | Seeding status / swarm health | `nf scrape [--publish]`, relay `--scrape-interval`; kind-2005 `tracker-scrape`; web health badges + Swarm page (trusted = followed scraper) |
+| §5.4 Social | Comments (2004), seeding status (2005), report (1984), mute | `nf comment`, `nf seed-status`, `nf report`; web threads + trust badges |
+| §5.5 Agents | CLI with JSON output; Torznab endpoint; simple agent API | all `ow` commands print JSON; `nf torznab` serves `/api?t=caps|search|tvsearch` (+ `--json`) |
+| §4 Relays | Self-hostable relay | `server/relay` (`nf-relay`): NIP-01 + NIP-09 deletion, `--data` persistence, strict sig verification |
+| §6 Privacy | No telemetry, keys stay client-side, Tor/proxy support | no network calls except user-chosen relays + optional Hugging Face API |
+| §6 Security | Strict signature verification, low-trust warnings | `verifyEvent` everywhere; UI trust badges |
+| §10 Success | Publish → discover → download with zero websites | verified live in `docs/verification/e2e-run.log`; P2P (peer-only download + scrape → health event) in `docs/verification/p2p-verification.md` |
+
+## Verification
+
+P2P slice: `docs/verification/p2p-verification.md` (e2e transcript of
+hybrid publish → peer-only download → tracker scrape → signed health event,
+plus Search-facets / Swarm / Detail-health screenshots).
+
+The full live transcript (publish → search → info → download → verify,
+tamper detection, missing-file detection) is committed at
+`docs/verification/e2e-run.log`. The exact commands it ran:
+
+```bash
+nohup node server/relay/dist/index.js --port=7777 > /tmp/nf-relay.log 2>&1 &
+nohup node scripts/ow-static-server.mjs /tmp/ow-fixture 8099 > /tmp/ow-http.log 2>&1 &
+
+node apps/cli/dist/cli.js publish /tmp/ow-fixture \
+  --id openweights/demo-model --title 'NostrFace Demo' \
+  --license apache-2.0 --arch llama --quant Q4_K_M --params 8B \
+  --nsec <64-hex> --relays ws://127.0.0.1:7777 \
+  --webseed http://127.0.0.1:8099/ --out /tmp/ow-out
+
+node apps/cli/dist/cli.js search demo-model --relay ws://127.0.0.1:7777
+node apps/cli/dist/cli.js info openweights/demo-model --relay ws://127.0.0.1:7777
+node apps/cli/dist/cli.js download openweights/demo-model --dir /tmp/ow-dl --relay ws://127.0.0.1:7777
+node apps/cli/dist/cli.js verify --event-file /tmp/ow-out/ev.json --dir /tmp/ow-dl   # exit 0
+# one-byte tamper of a downloaded file, then:
+node apps/cli/dist/cli.js verify --event-file /tmp/ow-out/ev.json --dir /tmp/ow-dl   # tampered, exit 1
+# delete a file, then:
+node apps/cli/dist/cli.js verify --event-file /tmp/ow-out/ev.json --dir /tmp/ow-dl   # missing, exit 1
+```
+
+Torznab live output (kind-2003 event → Torznab item):
+
+```console
+$ curl "http://127.0.0.1:9118/api?t=search&q=demo"
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:attr="http://www.newznab.com/DTD/2010/feeds/attributes/">
+  <channel>
+    <title>NostrFace</title>
+    <item>
+      <title>NostrFace Demo</title>
+      <link>magnet:?xt=urn:btih:d4544bb1589f0864804ea7e4f8be570f8f4ca038&amp;dn=openweights%2Fdemo-model&amp;xl=65549</link>
+      <pubDate>Fri, 11 Dec 2026 18:25:50 GMT</pubDate>
+      <size>65549</size>
+      <category xbtid="2000" name="AI Models" />
+      <attr name="infohash">d4544bb1589f0864804ea7e4f8be570f8f4ca038</attr>
+      ...
+    </item>
+  </channel>
+</rss>
+```
+
+## Tests
+
+```bash
+pnpm --filter @nostrface/core test   # protocol unit tests
+pnpm --filter @nostrface/cli test    # CLI tests (publish/download/hf-import/torznab/social, local swarm + scrape)
+pnpm --filter @nostrface/e2e test     # local e2e: smoke + P2P (relay + local tracker, no internet, DHT off)
+pnpm -r build && pnpm typecheck && pnpm -r test   # everything
+```
+
+No test touches public trackers or the DHT: `apps/cli/vitest.config.ts`
+sets `NF_ENGINE=none` for the suite, and the swarm tests / e2e opt in with a
+local `bittorrent-tracker` and `dht: false`.
+
+## License
+
+MIT (PRD §6 "MIT or GPL-3.0+").

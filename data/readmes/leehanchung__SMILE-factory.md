@@ -17,7 +17,7 @@ It's all one thing — eight zones of the same factory:
 
 | Zone | Where | What |
 |------|-------|------|
-| Task generation | [`data/datagen`](data/datagen/) | synthetic deep-research task gen |
+| Task generation | [`tools/datagen`](tools/datagen/) | synthetic deep-research task gen |
 | Eval | [`eval`](eval/README.md) | BenchFlow agentic eval harness |
 | Agent loop | [`libs/dr_agent`](libs/dr_agent/) | shared loop / tools / reward registry (imported everywhere) |
 | Tool service | [`services/search_server`](services/search_server/) | search/tool HTTP server |
@@ -26,7 +26,11 @@ It's all one thing — eight zones of the same factory:
 | Orchestrator | [`apps/delulu_discord`](apps/delulu_discord/) · [`apps/delulu_sandbox_modal`](apps/delulu_sandbox_modal/) | Discord → Claude Code → ephemeral Modal sandboxes |
 | Infra | [`infra`](infra/) | shared managed-agents platform |
 
-The deep-research loop is the spine: `data/datagen` → `eval` → `training/rl_deepresearch`,
+[HStack](tools/hstack/README.md) provides the shared skills for Claude Code, Codex and Cursor.
+[Install from this repository](tools/hstack/README.md#installation) or edit the
+[skill definitions](tools/hstack/plugins/hstack/skills/) directly.
+
+The deep-research loop is the spine: `tools/datagen` → `eval` → `training/rl_deepresearch`,
 all over the shared `libs/dr_agent`. Architecture + rationale in
 [docs/prd/deep-research-training-eval-infra.md](docs/prd/deep-research-training-eval-infra.md).
 Two zones have their own walkthroughs below: **[Delulu](#delulu)** (the active

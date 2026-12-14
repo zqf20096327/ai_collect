@@ -16,12 +16,15 @@ from a little island at the top of your screen. **No subscription. No account. N
 ![Gemini](https://img.shields.io/badge/Powered%20by-Gemini-ff5680?style=flat-square&logo=googlegemini&logoColor=white)
 ![No admin](https://img.shields.io/badge/Setup-1%20minute%2C%20no%20admin-2a2d4a?style=flat-square)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0%20open%20source-2a2d4a?style=flat-square)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/Sh1fuIs/urPal?style=flat-square&logo=github&label=Stars&color=ffc46b)](https://github.com/Sh1fuIs/urPal/stargazers)
 
 <br>
 
 <img src="docs/media/youtube.gif" width="820" alt="Asked to find NASA's newest YouTube video, urPal researches it, opens and plays it, then sums it up in one line">
 
 <sub><i>"Find NASA's newest YouTube video, play it, and tell me in one line what it's about."</i> One sentence, done.</sub>
+
+<sub>⭐ <b>Like it? Star the repo.</b> It's free, takes one click, and helps other people find urPal.</sub>
 
 </div>
 
@@ -141,6 +144,8 @@ While idle it cycles the weather, your battery and how much free Gemini quota is
 2. **Download [`urPal-Setup.exe`](https://github.com/Sh1fuIs/urPal/releases/latest)** and run it.
 3. **Paste your key and click Install.** Pal's eyes appear at the top of your screen. Ask away.
 
+Working for you? A [⭐ star](https://github.com/Sh1fuIs/urPal/stargazers) is the best way to say thanks.
+
 Setup installs just for you, with **no admin prompt**. urPal shows up in the Start menu and in **Settings → Apps**, where you can uninstall it any time. To update, run the newest Setup: your key and history are kept.
 
 > Needs the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/), already on most Windows 10/11 PCs. Python and everything else come bundled.
@@ -241,7 +246,7 @@ Gemini runs in a loop. It **researches** with web search and by reading pages, *
 - Once every 6 hours at most, urPal asks GitHub which version is newest and shows a popup if there's an update. **Download** only opens the official Releases page; nothing is downloaded or installed by itself. Turn it off in **Settings → Updates**.
 - History and preferences stay in `%LOCALAPPDATA%\Jarvis`. Clear task history from the chat panel any time.
 
-Found a security problem? Please report it privately: see [SECURITY.md](SECURITY.md).
+Full details: [privacy policy](PRIVACY.md). Found a security problem? Please report it privately: see [SECURITY.md](SECURITY.md).
 </details>
 
 ## ❓ FAQ

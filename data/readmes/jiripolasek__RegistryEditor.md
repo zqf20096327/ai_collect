@@ -1,0 +1,69 @@
+<div align="center">
+
+<img src="./art/logo.svg" alt="" width="96" height="96">
+<h1>Modern Registry Editor</h1>
+
+Browse the Windows registry in tabs, undo edits, and watch keys change in real time.
+
+[Download for Windows](https://github.com/jiripolasek/RegistryEditor/releases/latest) · [User guide](docs/user/Guide.md) · [Project website](https://registryeditor.jiripolasek.com/)
+
+</div>
+
+![Modern Registry Editor showing the selected BatchSize DWORD and its value in the preview pane](./art/screenshot_03.png)
+
+## Features
+
+### Browse and edit
+
+- *Browse in tabs* and drag them between windows. Save tabs, searches, and watches as a workspace.
+- *Search* names, value data, and notes. Filter by value type or the date a key last changed.
+- *Edit values* as text, numbers, or raw bytes. Preview `.reg` files before importing them.
+
+### Investigate
+
+- *[Agent chat (preview)](docs/user/Guide.md#agent-chat-preview)* lets you ask about the current key with GitHub Copilot, Codex, Claude Code, or a custom ACP agent. Review proposed edits before applying them.
+- *Find anomalies* scans a branch for broken registry links and malformed values.
+- *Registry Usage* ranks subkeys by how much value data they store.
+- *Track changes* with live watches on local keys. Compare a branch with a saved snapshot or revert an edit from the journal.
+
+### Manage and automate
+
+- *Manage key permissions* in the Windows security dialog, including ownership and auditing. Reopen a local key as administrator when needed.
+- *Remote registry (preview).* Browse `HKLM` or `HKU` on another computer in the 32-bit or 64-bit view.
+- *Back up a branch* as a hive file that preserves permissions. Load it under a temporary key for inspection, then unload it.
+- *Script changes* by copying selected snapshot differences as PowerShell or `reg.exe` commands. Open the experimental PowerShell 7 terminal at a local key.
+
+[User guide](docs/user/Guide.md) · [What’s new in 0.3.0](CHANGELOG.md#030---2026-12-12) · [Keyboard shortcuts](docs/user/Guide.md#keyboard)
+
+## Installation
+
+Download the latest [release](https://github.com/jiripolasek/RegistryEditor/releases/latest). Installers and portable ZIPs are available for x64 and ARM64.
+
+For the portable version, extract the ZIP and run `regedit2.exe`. Current installers are unsigned.
+
+See [Development](docs/dev/readme.md) to build and run from source.
+
+## Usage
+
+Open a registry location with the address bar, or pass a path to the executable:
+
+```powershell
+.\regedit2.exe 'HKCU\Software\Microsoft'
+.\regedit2.exe 'HKLM\SOFTWARE' --32
+```
+
+After the first launch, `regedit2://` links can open local registry locations. See [paths and links](docs/user/Guide.md#open-a-registry-path-or-link) for syntax and remote connections.
+
+Direct registry edits apply immediately. Agent proposals require your review and confirmation. See [data and permissions](docs/user/Guide.md#data-and-permissions) for backup, import, and recovery behavior.
+
+## Development
+
+[Development guide](docs/dev/readme.md)
+
+## Licence
+
+[Apache License 2.0](LICENSE.txt)
+
+## Author
+
+[Jiří Polášek](https://jiripolasek.com)

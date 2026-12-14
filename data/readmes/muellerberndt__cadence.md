@@ -1,10 +1,10 @@
 <p align="center">
-  <a href="https://cadence.floatingpragma.ai/"><img src="https://raw.githubusercontent.com/muellerberndt/cadence/main/docs/assets/cadence-logo.png" alt="Cadence: a continuing brain with local state, memory and repair. Try the brains live at cadence.floatingpragma.ai" width="100%"></a>
+  <img src="https://raw.githubusercontent.com/muellerberndt/cadence/main/docs/assets/cadence-settling.png" alt="Settling, not feed-forward: real-time neural networks inspired by biology. Left, a typical feed-forward model: signals pass once from input to output, it is trained by backpropagation, then deployed with fixed weights, and it sees only its context window. Right, Cadence, a settling brain: senses drive regions whose links carry signals both ways, through association and working memory to the act. It settles before every act and learns from two settles while it acts. Heads read a recall bank into association, and what the brain keeps using is consolidated into its synapses. No backpropagation, no frozen weights, no context window." width="100%">
 </p>
 
 # Cadence
 
-[**Live demos**](https://cadence.floatingpragma.ai/) · [Pragma Research](https://floatingpragma.ai/) · [Documentation](https://github.com/muellerberndt/cadence/blob/main/docs/README.md) · [Application demos](https://github.com/muellerberndt/cadence-demos) · [Paper](https://philpapers.org/rec/MUECAP-2) · [PyPI](https://pypi.org/project/cadence-net/) · [Contact](mailto:info@floatingpragma.ai)
+[**Web demos**](https://cadence.floatingpragma.ai/) · [Demo code](https://github.com/muellerberndt/cadence-demos) · [Pragma Research](https://floatingpragma.ai/) · [Documentation](https://github.com/muellerberndt/cadence/blob/main/docs/README.md) · [Paper](https://philpapers.org/rec/MUECAP-2) · [PyPI](https://pypi.org/project/cadence-net/) · [Contact](mailto:info@floatingpragma.ai)
 
 [![CI](https://github.com/muellerberndt/cadence/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/muellerberndt/cadence/actions/workflows/ci.yml)
 [![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue.svg)](https://github.com/muellerberndt/cadence/blob/main/LICENSE)
@@ -50,7 +50,7 @@ is no backward pass and no switch between training and use.
 | 2 | [Assemble a brain](https://github.com/muellerberndt/cadence/blob/main/docs/assembly.md) | senses by name, a map of things, memories, attention, an ear and a voice, in four whole brains |
 | 3 | [Space: tracking what is where](https://github.com/muellerberndt/cadence/blob/main/docs/space.md) | a map that keeps things out of view and follows a hidden thing that moves |
 | 4 | [Sounds as symbols](https://github.com/muellerberndt/cadence/blob/main/docs/memory.md#records-of-bound-moments-opt-in) | a sound heard alone brings its thing back, a voice says it, a reward makes it the answer |
-| | [Live demos](https://cadence.floatingpragma.ai/) | brains that see, move, play and keep learning, in the browser |
+| | [Web demos](https://cadence.floatingpragma.ai/) | brains that see, move, play and keep learning, in the browser |
 | | [API reference](https://github.com/muellerberndt/cadence/blob/main/docs/api.md) | every public name, with its signature and refusals |
 
 More guides: [a continuing life](https://github.com/muellerberndt/cadence/blob/main/docs/life.md), [train a brain](https://github.com/muellerberndt/cadence/blob/main/docs/teach.md), [learning from reward](https://github.com/muellerberndt/cadence/blob/main/docs/reward.md),
@@ -59,11 +59,6 @@ More guides: [a continuing life](https://github.com/muellerberndt/cadence/blob/m
 [released documentation](https://github.com/muellerberndt/cadence/blob/v0.108.1/docs/README.md)
 describes the installed package. Integrated learned world prediction, repair localized to what
 failed and cheap stable operation are work in progress; Cadence is alpha research software.
-
-<p align="center">
-  <a href="https://cadence.floatingpragma.ai/"><img src="https://raw.githubusercontent.com/muellerberndt/cadence/main/docs/assets/cadence-live-demos.jpg" alt="Cadence live demos: one brain design that sees, moves, plays and keeps learning. A Cadence brain plays the first level of Freedoom from what its eye sees, beside Cadance Radio, Behind the Van, Out of Sight, Robot Arm, Connectome, Castlevania, Tron and Connect Four." width="100%"></a>
-</p>
-<h3 align="center">▶ <a href="https://cadence.floatingpragma.ai/">Try the brains live: cadence.floatingpragma.ai</a></h3>
 
 <a id="get-started"></a>
 

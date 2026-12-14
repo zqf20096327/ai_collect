@@ -78,6 +78,7 @@
 - [CrewAI Learning Resources](https://github.com/crewai-inc/crewai) – Documentation and guided tutorials.
 - [SmolAgents Tutorials](https://github.com/huggingface/smolagents) – Examples of code-first agent development.
 - [Learn Agentic Patterns](https://learnagenticpatterns.com/) – Interactive curriculum covering agentic AI design patterns, including planning, tool use, and multi-step workflows.
+- [Yople](https://yople.org/) – Practice cases for reviewing agent delegation, handoffs and approval decisions against worked answers.
 
 ## Related Awesome Lists
 

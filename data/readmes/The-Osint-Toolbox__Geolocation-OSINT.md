@@ -78,6 +78,8 @@
   <p>GPX editor allows users to create or edit GPX files.</p>  
  <li><a href="https://gridreferencefinder.com/">Grid Reference Finder UK</a></li>
    <p>UK National Grid Map Reference Conversion for any location by simply right-clicking on the map. Postcode finder and bulk conversion tools.</p>
+ <li><a href="https://historicaerialview.com/">Historic Aerial View</a></li>
+   <p>Free viewer that compares historic aerial photos and old satellite imagery by year, 1924-2026.</p>
  <li><a href="https://www.huntintel.io/">Huntintel</a></li>
    <p>Find social media posts surrounding a location.</p>
  <li><a href="https://instantstreetview.com/">Instant Streetview</a></li>
@@ -102,6 +104,8 @@
    <p>Map App, for biking, hiking & camping.</p>
  <lI><a href="http://map.orhyginal.fr/">Map Orhyginal</a></lI>
    <p>Map source aggregator.</p>
+ <li><a href="https://maxintel.org/photo-location-finder.html">Max Intel Photo Location Finder</a></li>
+   <p>Free browser tool that reads signs, plants, buildings and EXIF in one or more photos, adds an optional on-device AI location guess and ranks likely places. Photos are not uploaded.</p>
  <li><a href="https://neshan.org/">Neshan</a></li>
    <p>Persian / Iranian version of Google Maps</p>
   <li><a href="https://oceanir.ai/">Oceanir</a></li>

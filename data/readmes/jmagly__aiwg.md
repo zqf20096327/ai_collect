@@ -20,8 +20,9 @@ The simplest setup is to paste this into a supported AI provider:
 ```text
 Install or repair AIWG for this project by following
 https://aiwg.io/setup.aiwg.yaml
-Explain the plan before changing anything, preserve my existing work, and ask
-me only for choices you cannot safely determine.
+Inspect without changing anything, then show the plan and wait for my approval.
+Preserve my existing work. After approval, run the guided setup interview,
+review my choices, and wait for my approval before applying the saved plan.
 ```
 
 The installer detects old, broken, duplicate, and development-mode installs,
@@ -1652,5 +1653,4 @@ See [cross-platform overview](docs/integrations/cross-platform-overview.md) for 
 | OpenHuman | `aiwg use all --provider openhuman` | Provider-managed | Skills, with other assets indexed | Experimental. See [OpenHuman quickstart](docs/integrations/openhuman-quickstart.md). |
 | Warp Terminal | `aiwg use all --provider warp` | `WARP.md` | Skills, with context aggregated into `WARP.md` | See [Warp quickstart](docs/integrations/warp-terminal-quickstart.md). |
 | Grok Bot | `aiwg use all --provider grokbot` | `AGENTS.md` | Discover-first; native skills with `--scope user` and `AIWG_GROKBOT_SKILLS_DIR` | Stable; not Cursor / not xAI Grok Build. See [Grok Bot reference](docs/agents/providers/grokbot.md). |
-| Grok Build | `aiwg use all --provider grok-build` | `WORKSPACE.md` via generated `AGENTS.md` | `.grok/skills/` kernel; `$GROK_HOME` user skills | Experimental; distinct from Grok Bot and Grok web Build. [Quickstart](docs/integrations/grok-build-quickstart.md), [reference](docs/agents/providers/grok-build.md), [qualification](docs/providers/grok-build-qualification.md). |
-| Muse Code | `aiwg use all --provider muse` | `AGENTS.md` | `.agents/skills/` pr
+| Grok Build | `aiwg use all --provider grok-build` | `WORKSPACE.md` via generated `AGENTS.md` | `.grok/skills/` kernel; `$GROK_HOME` user skills | Experimental; distinct from Grok Bot and Grok web Build. [Quickstart](docs/integrations/grok-build-quickstart.md), [reference](docs/agents/providers/grok-build.md), [qualification](docs/providers/grok-buil

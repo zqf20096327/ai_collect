@@ -191,7 +191,7 @@ While the app opens, the icon alone, centred.
 
 **Llama Mono** is its monospaced sibling, for code, commands and numbers in columns: every character in one cell, its coding ligatures included.
 
-Both carry the Llama icon as glyphs: U+E000 for headlines, and U+E002, the lockup in one character, typed straight before the name. Llama Sans also has U+E001, the icon at 1.24 times the cap height, for small text and buttons; Llama Mono has no U+E001. Both are under the SIL Open Font License 1.1. See [`fonts/`](./fonts) for the details, the builds and the specimen.
+Both carry the Llama icon as glyphs: U+E000 for headlines, and U+E002, the lockup in one character, typed straight before the name. Llama Sans also has U+E001, the icon at 1.24 times the cap height, for small text and buttons; Llama Mono has no U+E001, and its U+E000 fits one cell, so it also has U+E003, the icon at the cap height like Llama Sans's U+E000. Both are under the SIL Open Font License 1.1. See [`fonts/`](./fonts) for the details, the builds and the specimen.
 
 ---
 
@@ -260,4 +260,4 @@ The logo assets are licensed under CC BY-NC 4.0, see [`LICENSE`](./LICENSE).
 
 Distributions, packagers, and anyone referring to the project should read [`BRAND-USAGE.md`](./BRAND-USAGE.md), which grants the permissions that use needs.
 
-The CSS in [`css/`](./css) is under the MIT License, see [`css/LICENSE`](./css/LICENSE), so software can ship its colours and stylesheets under its own licence. The fonts are released under the SIL Open Font License 1.1, see [`fonts/OFL.txt`](./fonts/OFL.txt). The Llama icon they carry at U+E000, U+E001 and U+E002 stays under the logo licence above.
+The CSS in [`css/`](./css) is under the MIT License, see [`css/LICENSE`](./css/LICENSE), so software can ship its colours and stylesheets under its own licence. The fonts are released under the SIL Open Font License 1.1, see [`fonts/OFL.txt`](./fonts/OFL.txt). The Llama icon they carry at U+E000 to U+E003 stays under the logo licence above.

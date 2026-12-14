@@ -60,7 +60,7 @@ HawkEars can use a [CUDA-compatible NVIDIA GPU](https://developer.nvidia.com/cud
 
 To install the GUI on Windows, run [this installer](https://github.com/jhuus/HawkEars/releases/download/2.3.0/HawkEars-2.3.0-Windows-x64.exe). Launch HawkEars using its shortcut; the first launch will ask where to store model data and download the required resources. See the [GUI guide](GUI.md) for the project workflow. Note that the Windows installer does not install the CLI or API - just the GUI.
 
-For a pip installation on Windows, macOS or Linux, use a virtual environment, such as a [Python venv](https://docs.python.org/3/library/venv.html). Once you have the environment set up, install HawkEars using pip (this installs the CLI, GUI and API):
+For a pip installation on Windows, macOS or Linux, use a [virtual environment](https://docs.python.org/3/library/venv.html) with Python 3.11 or newer. For BirdCODE, use Python 3.12 and follow the [BirdCODE installation instructions](#installing-birdcode-for-the-cli). For a standard installation including the CLI, GUI and API, run:
 
 ```
 pip install hawkears
@@ -82,20 +82,63 @@ hawkears init
 ```
 This creates and populates several directories under the current working directory, and downloads the model checkpoint files. For an upgrade, this replaces the old model checkpoint files with new ones. Use `--dest <path>` to specify an alternative location, then change to that directory before running CLI analysis.
 
-To preview BirdCODE from a local model bundle, install the compatible loader wheel in the HawkEars environment. Keep the ZIP and its `.sha256` file together, then run:
+### Installing BirdCODE for the CLI
 
-```
-hawkears init --models birdcode --birdcode-archive /path/to/birdcode-canada-v3.zip
+BirdCODE requires Python 3.12 or newer in a virtual environment. Install
+compatible torch, torchvision and torchaudio builds first, including the CUDA
+builds if desired. The BirdCODE assets include both Canada/Northern USA and
+Global outputs in one checkpoint. Global analysis support will be added later;
+current HawkEars analysis continues to use Canada/Northern USA.
+
+The full dual-scope model bundle and verified runtime wheel download automatically.
+Run:
+
+
+```sh
+hawkears init --models birdcode
 hawkears analyze recordings -o results --model-mode birdcode
 ```
 
-Use `--models both` to also download the regular HawkEars checkpoints. See [the BirdCODE packaging notes](packaging/birdcode/README.md) for the local build and the [model modes guide](region-data/canada/README.md) for combined-mode usage.
+The CLI verifies the runtime wheel and installs its dependencies while pinning
+your installed PyTorch package versions. If you manage dependencies yourself,
+install the wheel with pip and use `--no-install-dependencies` instead.
+The `hawkears[birdcode]` extra remains available when supplying the patched wheel
+to pip. The Python initialization API does not install dependencies.
+
+Installation preserves existing settings and data. Running it again skips
+verified models; `--force` reinstalls selected models while preserving settings.
+Use `--models both` to also install the regular HawkEars checkpoints. Legacy
+regional archives and the private Linux transfer ZIP do not contain both scopes.
+See [the packaging notes](packaging/birdcode/README.md) for preparation,
+development installation and publication details.
+
+### Installing BirdNET for the CLI
+
+Run `hawkears init --models birdnet` to download BirdNET+ Preview 3.1 from
+Zenodo. Use `--model-mode bn` to analyze with BirdNET, or `--model-mode bc+bn`
+if you have also installed BirdCODE. See the
+[BirdNET model guide](region-data/canada/README.md#birdnet-preview-31) for
+model and attribution details.
+
+### Launching the GUI
 
 You can launch the GUI from the command-line on Windows, macOS or Linux as follows:
 ```
 hawkears gui
 ```
+
+On **Analyze**, choose a model or combination under **Models**. The selection
+is saved with the project and each run. Choose **Install BirdNET** or
+**Install BirdCODE** when the selected model files are missing. These models
+use the Canada/Northern USA analysis scope.
+
+BirdCODE also needs the patched Python runtime. For a Python installation,
+run `hawkears init --models birdcode --dest <data-directory>` in the same
+environment used to launch the GUI. A standalone executable needs a build
+that includes the BirdCODE runtime.
+
 ## Analyzing Recordings
+
 ### Overview
 To run analysis (aka inference) with the CLI, type:
 

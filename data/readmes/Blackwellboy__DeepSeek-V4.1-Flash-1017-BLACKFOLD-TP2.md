@@ -2,7 +2,6 @@
 
 # BLACKFOLD: DeepSeek-V4.1-Flash-1017 TP2 recipe
 
-> **Taking over this project?** See [HANDOFF.md](HANDOFF.md) ("Handoff for Aaron's agent").
 
 
 **Uncensored, fast, and checked.** DeepSeek-V4.1-Flash-1017 (763B MoE) on two DGX Sparks: JailbreakBench

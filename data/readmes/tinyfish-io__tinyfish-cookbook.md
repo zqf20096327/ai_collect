@@ -117,6 +117,12 @@ npx skills add github.com/tinyfish-io/tinyfish-cookbook --skill use-tinyfish
 
 Browse it on [skills.sh/tinyfish-io/tinyfish-cookbook/use-tinyfish](https://skills.sh/tinyfish-io/tinyfish-cookbook/use-tinyfish).
 
+Building your own integration? The `tinyfish-api` skill gives your coding agent the API reference: which of TinySearch, TinyFetch and TinyAgent to call, request and response fields, error handling and common mistakes.
+
+```bash
+npx skills add github.com/tinyfish-io/tinyfish-cookbook --skill tinyfish-api
+```
+
 ### SDKs
 
 ```bash
@@ -227,6 +233,7 @@ A small business's whole marketing agency as skills: a lead that gets to know th
 |--------|-------------|
 | [code-reference-finder](./code-reference-finder) | Find real-world usage examples for any code snippet from GitHub and Stack Overflow |
 | [fast-qa](./fast-qa) | No-code QA testing platform with parallel test execution and live browser previews |
+| [strands-tinyfish-mcp](./strands-tinyfish-mcp) | Give a Strands agent TinyFish search and fetch through the hosted MCP server |
 | [tinyskills](./tinyskills) | Generates comprehensive SKILL.md guides from docs, GitHub, and developer blogs |
 
 ### Finance & Decisioning

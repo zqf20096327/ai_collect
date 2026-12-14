@@ -8,7 +8,7 @@
 
 不问「你想知道什么」，只在「你应该知道的时候」，把该看的推到你面前
 
-[![Tests](https://img.shields.io/badge/tests-1732%20passed-brightgreen)]()
+[![Tests](https://img.shields.io/badge/tests-1754%20passed-brightgreen)]()
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue)]()
 [![React](https://img.shields.io/badge/React-18-61dafb)]()
 [![License](https://img.shields.io/badge/usage-仅供学习-orange)]()
@@ -81,7 +81,12 @@
 
 同一批股票，**A2（午后成本区）以「1★ 缩量下跌」为主，O2 却以「6★」为主**——按全天均量看，这些差异会被完全抹平。
 
-全 A 股 5,573 只标的、8 个区间实测 **22,869 条规则命中**，区间扫描 P95 **2.9 秒**。
+全 A 股约 5,570 只标的、8 个区间实测 **22,869 条规则命中**，区间扫描 P95 **2.9 秒**。
+
+同一套链路每天都能复现：最近三个交易日各跑 8 个边界，**24/24 全部成功**，
+单日命中 **5.6 万条**（12-11：55,965 · 12-10：56,592 · 12-09：57,026 行落库）。
+用 `python tools/scan_iv.py --days 3` 即可重跑——**不是演示数据，是真实分时算出来的**。
+
 这就是「时间驱动」在数据上的意义：**不是把一天当一个数据点，而是当 8 次独立的判断机会。**
 
 ---
@@ -262,6 +267,48 @@ cd frontend && npm install && npm run dev
 
 **默认零配置即可运行**——不配 LLM 时走纯规则模板，判断、预案、风控、验证**全部功能可用**。
 
+### 区间扫描产线（可选，但要真实命中就需要它）
+
+区间判断的计算层在 `scanner_core`（独立的 scanner 仓库），不在本仓库内。
+把它加进 `PYTHONPATH` 后，下面这条命令每天都能产出真实命中：
+
+```bash
+set PYTHONPATH=C:\...\opentdx\scanner;C:\...\Kagent
+python tools/scan_iv.py --days 3            # 最近 3 个交易日 × 8 个区间
+python tools/scan_iv.py --day 2026-12-11 --iv M1,O3   # 只补某天某几个区间
+```
+
+找不到计算层时脚本**以退出码 2 明确失败**，不会静默写出空结果——「没跑」和「没命中」
+在 UI 上必须是两件事。（`PRE` 集合竞价不在 09:30–15:00 分钟网格内，本身不产生区间向量，
+因此不在扫描边界里。）
+
+### 内置样本：不装计算层也能看到真实命中
+
+仓库带了 **`data/iv_sample/`**（3 个交易日 · 11,316 行 · 539 KB），是从上面这份产线
+真实结果里裁出来的——**不是编的演示数据**：
+
+```bash
+# 让后端读样本目录，而不是默认的 var/iv
+set IV_OUT_DIR=data/iv_sample
+python run_backend.py 8000
+```
+
+裁剪规则是**按 (区间 × 规则) 分层取头部**，所以 14 条规则、8 个区间一个不少：
+
+| | 产线（一天） | 样本（一天） |
+|---|---|---|
+| 行数 | 55,965 | 3,723 |
+| 体积 | 2.8 MB | 179 KB |
+| 规则覆盖 | 14 条 | **14 条** |
+| 区间覆盖 | 8 个 | **8 个** |
+
+> 第一版按「每区间 strength 取前 N」采样，结果 14 条规则只剩 5 条——因为 `20`/`6★`/`19`
+> 这些规则的 strength 是固定值（0.35~0.45），被高强度规则整片挤掉。样本里看不见它们，
+> 「同一批股票在不同区间主导规则不同」这个结论就没了。现在由
+> [`tests/test_iv_sample.py`](tests/test_iv_sample.py) 守着：规则数 < 10 直接失败。
+
+重新生成样本：`python tools/export_iv_sample.py --days 3`（先跑过 `scan_iv.py`）。
+
 ### 接入你自己的模型（可选）
 
 任何 **OpenAI 兼容**接口都能接，换模型只改环境变量：
@@ -291,12 +338,15 @@ python run_backend.py 8000
 | ![工作台](docs/ui-shots/readme-board.png) | ![判断卡](docs/ui-shots/readme-judge.png) |
 | **证据抽屉：5 个 TAB，每个数字可回溯到字段路径** | **个股：周期切换 + 常驻筹码 / 竞价逐笔** |
 | ![证据抽屉](docs/ui-shots/readme-evidence.png) | ![个股](docs/ui-shots/readme-stock.png) |
-| **区间扫描：当日每个边界的规则命中（不过滤）** | **分时分析：多周期 / 历史日 / 筹码 / 规则标注** |
+| **区间扫描：O1 开盘探路 6,472 条命中（不过滤）** | **分时分析：多周期 / 历史日 / 筹码 / 规则标注** |
 | ![区间扫描](docs/ui-shots/readme-ivscan.png) | ![分时分析](docs/ui-shots/readme-ivchart.png) |
 
 右侧「团队讨论」里，**ReviewAgent / FlowAgent / IntradaySentinel / RiskAgent** 各自发言，每条都带 `已采信` / `仅推测` / `仅注` 的置信标记，底部写着 **「无聊天输入 · 判断只通过卡片按钮确认」**——**主动不等于独断**。
 
-> 截图随代码走：界面改动后用 `node scripts/readme-shots.mjs ../docs/ui-shots`（在 `frontend/` 下，需 Chrome CDP + 后端 8000）重新采集，脚本每一步都断言「真的点进去了」，不会产出假图。
+> 截图随代码走：界面改动后在 `frontend/` 下执行 `npm run shots:readme`（需 Chrome CDP + 后端 8000）重新采集。
+> 脚本每一步都断言「真的点进去了」——判断卡必须出现「← 返回对比」、分时分析必须真的画出图、
+> 区间扫描必须有命中条目而不是空态；断言不过直接退出，**不产出假图**。
+> 区间扫描页默认停在「今天」，周末没有当日数据，用 `SHOT_DAY=2026-12-11` 指定有真实产线数据的交易日。
 
 ---
 
@@ -324,7 +374,7 @@ python run_backend.py 8000
 
 ## 工程质感
 
-- **1,732 项自动化测试通过**（`python -m pytest tests/ -q`）
+- **1,754 项自动化测试通过**（`python -m pytest tests/ -q`）
 - **契约零漂移**：pydantic v2 模型 → JSON Schema 自动导出，前后端类型同源
 - **决策全程留痕**：每张卡、每个阈值、每次人工确认都可回溯到具体字段
 - **矛盾不回避**：仓位达到上限时，界面直接写 `BLOCK 不可被 Agent 覆盖；人工复核可覆盖但需留理由`——**主动的 Agent 必须明说自己的边界**

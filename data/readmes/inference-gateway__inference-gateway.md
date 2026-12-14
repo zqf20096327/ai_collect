@@ -225,7 +225,7 @@ Image generation (requires `IMAGES_ENABLED=true`):
 ```bash
 curl -X POST http://localhost:8080/v1/images/generations \
   -d '{
-    "model": "openai/gpt-image-2",
+    "model": "openai/gpt-image-2.6-flare",
     "prompt": "A pirate ship sailing into a neon sunset",
     "n": 1,
     "size": "1024x1024"
@@ -310,7 +310,7 @@ curl -fsSL https://raw.githubusercontent.com/inference-gateway/inference-gateway
 **Install specific version:**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/inference-gateway/inference-gateway/main/install.sh | VERSION=v0.22.3 bash
+curl -fsSL https://raw.githubusercontent.com/inference-gateway/inference-gateway/main/install.sh | VERSION=v0.71.3 bash
 ```
 
 **Install to custom directory:**
@@ -328,6 +328,7 @@ curl -fsSL https://raw.githubusercontent.com/inference-gateway/inference-gateway
 - Automatically detects your operating system (Linux/macOS) and architecture (x86_64/arm64/armv7)
 - Downloads the appropriate binary and `checksums.txt` from GitHub releases
 - Verifies the `checksums.txt` Sigstore signature with `cosign` when it is installed (and warns when it is not)
+- With `cosign` installed, refuses releases older than v0.26.1 - they ship no `checksums.txt.sigstore.json` to verify
 - Refuses to install when the archive's sha256 does not match `checksums.txt`
 - Extracts and installs to `/usr/local/bin` (or custom directory)
 - Verifies the installation
@@ -692,9 +693,12 @@ metrics. The `a2a_*` series carry only their own labels, listed below.
 tool metrics add `gen_ai_tool_type` and `gen_ai_tool_name` - token usage adds `gen_ai_token_type` -
 `error_type` (HTTP status string) is present only on errors. `gen_ai_operation_name` is set on the
 token usage and request duration metrics, but not on `inference_gateway_tool_calls_total` or
-`inference_gateway_guardrails_total`. Gateway-recorded series take `team` from the caller's verified
-bearer token: `TELEMETRY_TEAM_FROM_CLAIM` names the claim to read, so one gateway serves many teams and
-each request is labelled with its own. With `TELEMETRY_TEAM_FROM_CLAIM=team` and an identity provider
+`inference_gateway_guardrails_total`. The series the telemetry middleware records -
+`gen_ai_server_request_duration_seconds`, `gen_ai_client_token_usage`, `inference_gateway_cost_usd_total`,
+and `inference_gateway_tool_calls_total` for tool calls in chat completion responses - take `team` from
+the caller's verified bearer token: `TELEMETRY_TEAM_FROM_CLAIM` names the claim to read, so one gateway
+serves many teams and each request is labelled with its own. Guardrail evaluations and MCP tool
+executions always record `team="unknown"` (see below). With `TELEMETRY_TEAM_FROM_CLAIM=team` and an identity provider
 that puts `"team": "platform"` into Alice's token and `"team": "data"` into Bob's, their requests land
 under `team="platform"` and `team="data"`. It requires `AUTH_ENABLED` - when it is unset, auth is off,
 or the token lacks the claim or carries a non-string one such as a `groups` array, the request records
@@ -708,11 +712,12 @@ can drift from the provider's invoice when list prices change between table sync
 
 `inference_gateway_guardrails_total` carries `guardrail_phase`, `guardrail_action`, `guardrail_path`,
 `source` and `team`, plus `gen_ai_request_model` when the model is known - it has no
-`gen_ai_provider_name` label.
+`gen_ai_provider_name` label. Its `team` is always `unknown`, for both the request/response and the tool
+guardrails, whatever `TELEMETRY_TEAM_FROM_CLAIM` and the token say.
 
 Tool calls executed by the MCP agent loop and by `POST /mcp` are counted with empty
-`gen_ai_provider_name` and `gen_ai_request_model`, so provider or model breakdowns of
-`inference_gateway_tool_calls_total` do not include them.
+`gen_ai_provider_name` and `gen_ai_request_model` and with `team="unknown"`, so provider, model or team
+breakdowns of `inference_gateway_tool_calls_total` do not include them.
 
 ```promql
 # Input tokens used by OpenAI models in the last hour
@@ -864,6 +869,9 @@ inside. Each domain folder has one README and one subfolder per tool - the
   [kubernetes](examples/hybrid/kubernetes/README.md))
 - [Routing](examples/routing/README.md) - round-robin model pools
   ([docker-compose](examples/routing/docker-compose/README.md))
+- [Model policy](examples/model-policy/README.md) - `ALLOWED_MODELS` /
+  `DISALLOWED_MODELS` model access lists
+  ([docker-compose](examples/model-policy/docker-compose/README.md))
 - [Monitoring](examples/monitoring/README.md) - Prometheus and Grafana
   ([docker-compose](examples/monitoring/docker-compose/README.md),
   [kubernetes](examples/monitoring/kubernetes/README.md))
@@ -877,6 +885,9 @@ inside. Each domain folder has one README and one subfolder per tool - the
   ([docker-compose](examples/tools/mcp-client/docker-compose/README.md))
 - [Agent](examples/agent/README.md) - a logs-analyzer agent built on the SDK
   ([kubernetes](examples/agent/kubernetes/README.md))
+- [Local engines](examples/local-engines/README.md) - the provider-less
+  `local/qwen3-tts`, `local/whisper-tiny` and `local/musetalk` models
+  ([docker-compose](examples/local-engines/docker-compose/README.md))
 - [REST endpoints](examples/rest-endpoints/README.md) - curl examples for the
   standard endpoints
 

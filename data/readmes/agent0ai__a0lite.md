@@ -16,18 +16,19 @@
 
 # Agent Zero Lite - smaller than Pi, more extensible
 
-<img src="https://raw.githubusercontent.com/agent0ai/a0lite/main/.github/assets/benchmark.svg" width="100%" alt="Peak RAM during a print quote task — A0 Lite 34 MiB, Pi 122 MiB, Claude Code 184 MiB, Codex CLI 372 MiB. A0 Lite has zero external dependencies, one tool and 552 system tokens including tools and skills. It averaged 40% fewer tokens than Pi on 100 completed pairs.">
+<img src="https://raw.githubusercontent.com/agent0ai/a0lite/main/.github/assets/benchmark.webp" width="100%" alt="Peak RAM during a print quote task — A0 Lite 34 MiB, Pi 122 MiB, Claude Code 184 MiB, Codex CLI 372 MiB. A0 Lite has zero external dependencies, one tool and 552 system tokens including tools and skills. It averaged 40% fewer tokens than Pi on 100 completed pairs.">
 
 Agent Zero’s extension system, plugins and code execution, rebuilt into the smallest possible terminal agent.
 
 - **One tool, the terminal.** More efficiency, freedom, power.
 - **Zero runtime dependencies.** A0 Lite runs on the Python standard library.
 - **Extensible all the way down.** Extensions can wrap or replace core functions and extend each other.
-- **Settings at every level.** Configure globally, per project or per folder. The closest setting wins.
+- **Settings at every level.** Configure globally, per folder or per chat. The closest setting wins.
 - **Zero telemetry.** Your agent, not ours.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/agent0ai/a0lite/main/.github/assets/session.svg" alt="A0 Lite building and checking a small site in the terminal" width="100%">
+  <img src="https://raw.githubusercontent.com/agent0ai/a0lite/main/.github/assets/session.webp" alt="A0 Lite building a bakery website on desktop and checking system health on an iPhone" width="100%"><br>
+  <em>A0 Lite running in a desktop terminal and on an iPhone 17 via Pocket Distro. Fully functional, no jailbreak required.</em>
 </p>
 
 ## Install
@@ -43,6 +44,22 @@ pip install a0lite
 ```
 
 Then run `a0` or `a0lite`.
+
+## Launch settings
+
+Pass a JSON object before the command to override settings for one process. Later edits still save normally.
+
+```sh
+a0lite --config='{"model":"my-model"}'
+```
+
+Add `--isolated` to save those overrides immediately and keep subsequent edits and secrets in the chat folder. `a0lite resume <id>` restores them. A standalone message waits for the answer.
+
+```sh
+a0lite --isolated --config='{"model":"my-model"}' message "Review the changes"
+```
+
+The child inherits your settings and shell permissions. Keep chat folders private. They can contain a `.env` file.
 
 ## A0 Lite vs Pi
 

@@ -4,7 +4,7 @@
 
 Navigate, search, and edit large codebases, logs, and data files that exceed AI context limits.
 
-[![CI](https://img.shields.io/github/actions/workflow/status/peteretelej/largefile/ci.yml?branch=main&logo=github)](https://github.com/peteretelej/largefile/actions/workflows/ci.yml) [![PyPI version](https://img.shields.io/pypi/v/largefile.svg)](https://pypi.org/project/largefile/) [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![CI](https://img.shields.io/github/actions/workflow/status/peteretelej/largefile/ci.yml?branch=main&logo=github)](https://github.com/peteretelej/largefile/actions/workflows/ci.yml) [![PyPI version](https://img.shields.io/pypi/v/largefile.svg)](https://pypi.org/project/largefile/) [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ## Why Largefile?
 
@@ -50,7 +50,7 @@ uv tool install diffchunk
 | `get_overview`     | File structure and semantic outline before diving in   |
 | `search_content`   | Finding patterns, counting occurrences, regex matching |
 | `read_content`     | Reading specific sections; tail/head modes for logs    |
-| `read_enclosing`   | Full function/class containing a given line            |
+| `read_enclosing`   | Full function, class, or Markdown section for a line   |
 | `edit_content`     | Safe search/replace with automatic backups             |
 | `revert_edit`      | Recovering from bad edits                              |
 | `list_directory`   | Browse directory trees with recursive depth control    |
@@ -135,7 +135,7 @@ Other file types use text-based analysis with graceful fallback.
 
 | Size     | Strategy                                |
 | -------- | --------------------------------------- |
-| < 50MB   | Full memory loading with AST caching    |
+| < 50MB   | Full memory loading                     |
 | 50-500MB | Memory-mapped access                    |
 | > 500MB  | Streaming (tail/head modes recommended) |
 

@@ -97,23 +97,23 @@ Lecture notes for courses [MIT 6.S965, Fall 2022 | MIT 6.5940, Fall 2023â€¢2024â
 
   ---
 
-- [Neural Architecture Search: basic concepts & manually-designed neural networks](https://github.com/erectbranch/MIT-Efficient-AI/tree/master/2022/lec07/summary01)
+- [Neural Architecture Search, Manually-designed CNN](https://github.com/erectbranch/MIT-Efficient-AI/tree/master/2022/lec07/summary01)
 
-  > AlexNet, VGGNet, SqueezeNet(fire module), ResNet(bottleneck, residual connection), ResNeXt(grouped convolution)
+  > AlexNet, VGGNet, SqueezeNet, ResNet(Bottleneck, Residual Connection), ResNeXt
 
-  > MobileNet(depthwise-separable, width/resolution multiplier), MobileNetV2(inverted bottleneck), ShuffleNet(channel shuffle), SENet(squeeze-and-excitation), MobileNetV3(h-swish)
+  > MobileNet, MobileNetV2(Inverted Bottleneck), ShuffleNet, SENet(Squeeze-and-Excitation), MobileNetV3
 
-- [Neural Architecture Search: Search Space](https://github.com/erectbranch/MIT-Efficient-AI/tree/master/2022/lec07/summary02)
+- [NAS Search Space, Search Strategy](https://github.com/erectbranch/MIT-Efficient-AI/tree/master/2022/lec07/summary02)
 
-  > Search Space: Macro, Chain-Structured, Cell-based(NASNet), Hierarchical(Auto-DeepLab, NAS-FPN)
+  > Search Space: Cell-based, Network-based
 
-  > design search space: Cumulative Error Distribution, FLOPs distribution, zero-cost proxy
+  > Search Strategy: Reinforcement Learning, Evolutionary Algorithm, Gradient-based
 
-- [Neural Architecture Search: Performance Estimation & Hardware-Aware NAS](https://github.com/erectbranch/MIT-Efficient-AI/tree/master/2022/lec08)
+- [Hardware-aware NAS](https://github.com/erectbranch/MIT-Efficient-AI/tree/master/2022/lec08/summary01)
 
-  > Weight Inheritance, HyperNetwork, Weight Sharing(super-network, sub-network)
+  > Weight Inheritance, Hypernetwork
 
-  > Performance Estimation Heuristics: Zen-NAS, GradSign
+  > Hardware-aware NAS: ProxylessNAS, Once-for-All, Jet-Nemotron
 
   ---
 

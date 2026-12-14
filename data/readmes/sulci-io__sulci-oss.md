@@ -170,6 +170,12 @@ has no effect there. 📌 Since 0.10.1, passing a non-zero `context_window` to t
 per-call `session_id=`, or call `Cache.cached_call(..., session_id=...)` directly
 (see *Context-Aware Blending* below for what blending does and does not do).
 
+**Chat models (1.11.0).** A chat model's request applies Sulci Cloud's chat completions rules, as `sulci-proxy`
+does: only a conversation's first question is cached and keyed, never a follow-up, a question about one record or
+right now, personal details or a model bound to tools, and the system prompt is part of the scope, so two users'
+system prompts never share an answer. On `backend="sulci"` a request with a system prompt is not cached. A completion
+LLM's plain prompt keeps its key.
+
 ```python
 from langchain_core.globals import set_llm_cache
 from sulci.integrations.langchain import SulciCache
@@ -284,9 +290,31 @@ export ANTHROPIC_BASE_URL=http://localhost:8787
 Serves `POST /v1/chat/completions` and `POST /v1/messages`, plus `/healthz`
 and `/stats`. Every response carries `x-sulci-cache: hit | miss |
 miss-followup | miss-session-unavailable | miss-uncacheable | bypass`; hits also carry
-`x-sulci-similarity`. The proxy's own `x-sulci-*` request headers are not forwarded upstream.
+`x-sulci-similarity`, and a response that skipped the cache says why in `x-sulci-reason`. The proxy's own `x-sulci-*`
+request headers are not forwarded upstream.
 
-Scope a lookup with the `x-sulci-tenant-id` and `x-sulci-session-id` headers.
+**What the proxy caches (1.10.0).** The rules of Sulci Cloud's chat completions route, applied here
+(`sulci.chat_rules`), so a chat app that only sets a base URL is safe without any header:
+- **Only a conversation's first question** is looked up and stored. A request carrying earlier turns (a user,
+  assistant or tool message before the last question) is answered upstream and not stored (`miss-followup`,
+  `not_first_turn`), and so is one whose question leans on what came before ("How do I fix it?", `followup_words`).
+- **Never cached** (`bypass`): questions about one person's record or about right now ("Where is my order?", "status
+  of", "today"), anything carrying an email address, phone or card number (the system prompt included), streams, and
+  requests that offer tools.
+- **Part of the key:** the system prompt and answer-shaping settings (`response_format`, `stop`, …; not `temperature`,
+  `top_p`, `seed` or `max_tokens`), besides the model. A request with neither keeps the key it had in 1.9.0.
+- **Never stored** (`miss-uncacheable`): refusals, an answer naming other identifiers than the question (an E42 answer
+  never answers E24), and an answer carrying personal details. A hit naming other identifiers is turned away too.
+
+Scope a lookup with headers: `x-sulci-user-id` for one end user's answers (the proxy builds its `Cache` with
+`personalized=True`; a request without the header uses the shared scope, as before), `x-sulci-tenant-id` (local
+backends), and `x-sulci-session-id` for a conversation. With `x-sulci-session-id` the library's session rules apply
+instead of the first-question rule: the lookup is blended with the conversation and an answer after its first turn is
+not stored (below). On `--backend sulci` a request with a system prompt or answer-shaping settings is not cached
+(`fingerprint_on_managed`): the managed backend cannot take them into the key. Send such apps to Sulci Cloud's chat
+completions route (Pro and above), which applies the same rules on the server
+([Customer Guide, section 6.6](https://sulci.io/documentation/customer-guide.html#isolation-account-customer-conversation)).
+
 In a session, a miss after the first turn is a follow-up: it is answered and
 recorded, not stored, and reads `miss-followup` (the rule since 1.1.1, the label since 1.2.0; on `--backend sulci`
 the managed gateway decides and the label stays `miss`). Send
@@ -349,6 +377,23 @@ caches are wired. Pass the conversation id as
 `metadata={"sulci_standalone": True}` to store a follow-up that stands on its
 own (LlamaIndex: `complete(..., session_id=..., standalone=True)`; MCP:
 `cache_store(..., standalone=true)`).
+
+**What it caches (1.11.0).** A chat call applies Sulci Cloud's chat completions rules: only a conversation's
+first question is cached and keyed (with `sulci_session_id`, the session's rules); follow-ups, questions about one
+record or right now, personal details, tools, `n` > 1 and streams are not; the system prompt is part of the scope (not
+cached on `backend="sulci"`). `metadata={"sulci_user_id": ...}` keeps one end user's answers apart. LiteLLM does not
+tell a sync lookup which model a call is for, so answers are shared across models unless you pass
+`metadata={"sulci_model": ...}` (or one adapter per model); the adapter says so once. Before 1.11.0 the default
+`namespace_by_model=True` meant a sync call was never served.
+
+
+## Try it from your editor
+
+[`examples/editors/`](examples/editors/) has ready-made VS Code tasks and launch configurations, MCP configs for VS
+Code, `.mcp.json` and JetBrains AI Assistant, and the same recipe as a JetBrains run configuration. They run your app
+through `sulci-proxy --observe` on `127.0.0.1`: every call still goes to your model, and Sulci records what it would
+have served for you to review. They're for trying Sulci on an app you are building. Putting Sulci in front of your
+editor's own coding assistant saves almost nothing, because those tools stream and make tool calls.
 
 
 ## ⚠️ The MCP, proxy, LiteLLM and LlamaIndex extras need Python 3.10+
@@ -780,6 +825,17 @@ else:
     # call your LLM here
     pass
 ```
+
+> **Per-user answers?** Answers are shared by everyone whose calls reach the same cache. On Sulci Cloud
+> (`backend="sulci"`) that is your whole Sulci account: every API key on it, and every app, environment and user
+> behind those keys. Self-hosted it is everything pointing at the same store (the same `db_path`, or the same Qdrant,
+> Redis or Milvus server), divided by `tenant_id` if you pass one. So an answer about one person's account can be
+> served to someone else who asks something similar. To keep answers per person, build the cache with
+> `Cache(personalized=True)` and pass that person's `user_id` on every `get` and `set` (or `cached_call`); without
+> `personalized=True`, `user_id` is ignored. Or leave such calls uncached. A `session_id` doesn't keep answers apart:
+> it keeps one conversation's follow-ups with that conversation. See [Tenant and user isolation](#tenant-and-user-isolation),
+> [`examples/isolation_scenarios.py`](examples/isolation_scenarios.py) and the
+> [Customer Guide, section 6.6](https://sulci.io/documentation/customer-guide.html#isolation-account-customer-conversation).
 
 ### Context-aware (v0.2 style)
 

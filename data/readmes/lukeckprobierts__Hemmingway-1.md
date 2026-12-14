@@ -108,6 +108,14 @@ print(tok.decode(out[0][ids.shape[-1]:], skip_special_tokens=True))
 | Licence | CC BY-NC 4.0, free for non-commercial use; commercial use by agreement |
 | Made by | [Hemmingway AI (Pty) Ltd](https://hemmingway.io/about/), South Africa |
 
+## Cloud API & Benchmarks
+
+- [Hemmingway-1.5 Hosted Model](https://cloud.hemmingway.io/models/hemmingway-1-5/) — Managed OpenAI-compatible inference
+- [Inference Provider Benchmarks](https://cloud.hemmingway.io/compare/groq-vs-together-vs-fireworks-vs-deepinfra/) — Latency & cost comparison vs Groq, Together, Fireworks, and DeepInfra
+- [OpenClaw & Coding Agent Alternatives](https://cloud.hemmingway.io/compare/openclaw-alternatives/) — Compare low-latency open coding backends
+- [Claude Code Pricing & Open-Weight Math](https://cloud.hemmingway.io/blog/claude-code-pricing/) — Token cost breakdown across agent workflows
+- [Hemmingway Desktop & Web Suite](https://hemmingway.io/) — Writing studio across Mac, Windows, and Android
+
 ## Licence
 
 Hemmingway-1 is free for personal, research and other non-commercial use under

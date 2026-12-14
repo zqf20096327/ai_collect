@@ -91,7 +91,7 @@ provider. Tools, setup and limits: [transcripts for AI agents](https://transcrib
 
 ## Requirements
 
-Mac with Apple Silicon (M1 or newer), macOS 14 Sonoma or newer (AI features: macOS 26 with Apple Intelligence),
+Mac with Apple Silicon (M1 or newer), macOS 14 Sonoma or newer (dictation cleanup and file names: macOS 26 with Apple Intelligence),
 about 8 GB of free disk space, 16 GB of memory recommended. Internet only for installation (and for a cloud model, if
 you choose one). For local AI evaluation: a local language model, e.g. in Ollama or LM Studio.
 

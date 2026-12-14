@@ -1,5 +1,4 @@
 # MCP Git Ingest
-[![smithery badge](https://smithery.ai/badge/mcp-git-ingest)](https://smithery.ai/server/mcp-git-ingest)
 
 A Model Context Protocol (MCP) server that helps read GitHub repository structure and important files.
 
@@ -30,9 +29,9 @@ Inspired by [gitingest](https://gitingest.com/).
 - a single file is capped at 512 KiB (`MCP_GIT_INGEST_MAX_FILE_BYTES` overrides);
 - `repo_url` must be `https://`, `ssh://` or scp-style `user@host:path` — `file://`, `ext::` and bare local paths are refused; set `MCP_GIT_INGEST_ALLOWED_HOSTS=github.com,gitlab.com` to restrict hosts.
 
-`git_directory_structure` never descends into symlinks (a repo could point one at `/`).
+`git_directory_structure` applies the same `repo_url` rules (every clone is validated) and never descends into symlinks (a repo could point one at `/`).
 
-Fixed in 0.1.1; thanks to Li-c-hui for the report (issue #19).
+Fixed in 0.1.1; thanks to Li-c-hui for the report (issue #19). 0.1.2 extends the `repo_url` check to `git_directory_structure`; thanks to Kaïs Hammache (@kais-hammache) for the private report.
 
 ## Usage
 

@@ -160,11 +160,25 @@ config.sensitiveActions.policies[.send] = .allow
 
 ## Privacy and safety
 
-- Password, card and one-time-code fields never reach the model. It sees `value="(filled)"`, and the hand-back summary names the fields the person filled, never what they typed.
+For a personal assistant, configure the browser before it starts.
+
+```swift
+var config = BrowserAgentConfiguration.default
+config.protectsPrivatePages = true
+let agent = BrowserAgent(configuration: config)
+```
+
+This starts each run with an in-memory WebKit data store and uses the interactive loop. When it detects a private form, the browser pauses before producing a snapshot. The person uses the site and explicitly returns control. A hand-back does another check on the same page. No takeover note, field values or callback parameters are included in the hand-back summary. Show the live HTTPS host and let the person check it. If `await engine.checkedBlockers()` returns `nil`, the page couldn’t be checked. Keep the assistant paused.
+
+You can also use `usesEphemeralDataStore` independently. Set `sessionVault` only if the person chooses to save cookies. When signing out or revoking permission call `vault.lock()`, remove the vault from the agent and close the active session. Forgetting a saved site invalidates the current store’s ability to write that session back.
+
+Page checks are heuristic. Custom login forms, cross-origin frames and content a website displays as ordinary text can escape detection. After hand-back the model can read visible signed-in content. A compromised site or device can expose data. Keep credentials out of tasks, notes, model prompts and logs.
+
+- Recognized password, card and one-time-code values are masked during ordinary observation.
 - The page script runs in its own WebKit content world, so a page cannot read or rewrite it.
 - Page text is fenced in the prompt as untrusted data that never changes the task.
 - Only `http` and `https` addresses open. An address without a scheme opens over HTTPS, and a plain-HTTP load the system refuses is retried over HTTPS.
-- Cookie banners are dismissed only inside a real consent dialog. Captchas, code fields and card forms hand the page to the person, but only when they are actually on screen.
+- In protected mode the person reviews cookie consent. The form check includes controls below the fold.
 
 ## What the model sees
 

@@ -16,6 +16,8 @@
 
 <p align="center"><sub><b>English</b>&ensp;·&ensp;<a href="README.zh-CN.md">简体中文</a></sub></p>
 
+**Single NVIDIA DGX Spark • 131 GB memory • single stream • cold start**
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/assets/speed-dark.png">
@@ -128,7 +130,7 @@ stblarge run Qwen/Qwen4-35B-A3B
 
 ### `stblarge run`
 
-`stblarge run MODEL` downloads the model and makes its converted copies when they are missing, then opens a chat in the terminal. With a prompt after the model, with `-p`, or with text from a pipe, it prints one answer and exits. Piped text goes before the prompt.
+`stblarge run MODEL` downloads the model and makes its converted copies when they are missing, then opens a chat in the terminal. With a prompt after the model, with `-p`, or with text from a pipe, it prints one answer and exits. Piped text goes before the prompt. When the copies cannot be made or used, it runs from the original weights, more slowly, and says why each time it starts. With `HF_HUB_OFFLINE=1`, nothing is downloaded.
 
 - `-p, --prompt TEXT`: one prompt; the answer is printed and the command exits.
 - `-n, --max-tokens N`: tokens per answer at most (default 4096).
@@ -142,8 +144,6 @@ stblarge run Qwen/Qwen4-35B-A3B
 - `--reserve GIB`: memory left to other programs (default 0, the fastest). The answers stay the same.
 - `--prefill-chunk-s S`: in the chat, feed a long prompt in pieces of about S seconds, so Ctrl+C stops it within about S seconds. The answer is the same as when the prompt goes in at once, but each piece adds a small fixed cost, so the prefill is slightly slower (default 3; 0 feeds the prompt at once). A prompt given with `-p`, after the model, or from a pipe always goes in at once.
 - `--revision REV`: revision of the Hugging Face repo (default: the revision this release was checked with; when only another complete revision is on this machine, that one is used, with a note, and nothing is downloaded; a newer upstream revision is only reported).
-- `--no-download`: a model that is not on this machine is an error; nothing is downloaded.
-- `--no-convert`: missing copies are not made; the model runs from its original weights, more slowly.
 - `--state-dir DIR`: where the engine keeps its measurements of the machine (default `~/.cache/stblarge`).
 
 In the chat, `/?` lists every command.
@@ -197,11 +197,10 @@ In the chat, `/?` lists every command.
 - `--mid-system inline|merge|reject`: a system message in the middle of a conversation stays where it is (as a user message inside `<system-reminder>` tags when the chat template cannot place it there), goes into the first system message, or is a 400 (default inline).
 - `--prefill-chunk-s S`: feed a streamed request's long prompt in pieces of about S seconds, so a client that disconnects stops it at the next piece. The output is the same, but the prefill is slightly slower. A request without `stream` goes in at once (default 0, off).
 - `--no-prompt-checkpoint`: do not save a conversation's state where each prompt's history ends (saved by default).
-- `--message-checkpoints`: also save a conversation's state at earlier message boundaries, so a history changed in the middle is prefilled again only from the last boundary before the change. They share `--session-budget-gib`. The first one also measures the state's size; when the budget cannot hold three states of a full context, no more are saved, and the log says so (default off). It works on Qwen3.8-Flash-Next and Qwen4-35B-A3B.
+- `--message-checkpoints`: also save a conversation's state at earlier message boundaries, so a history changed in the middle is prefilled again only from the last boundary before the change. They share `--session-budget-gib`. The first one also measures the state's size; when the budget cannot hold three states of a full context, no more are saved, and the log says so (default off).
 - `--responses-store N`: keep the last N responses of `/v1/responses` in memory, for `previous_response_id` and `GET /v1/responses/{id}`. The least recently used go first, and all are lost at a restart (default 256; 0 keeps none).
 - `--responses-strict-tools`: on `/v1/responses`, a hosted tool is a 400 instead of being skipped (default off).
 - `--slot-save-path DIR`: the folder where `/slots` saves and restores files (default: none, and save and restore answer 501).
-- `--no-download`, `--no-convert`: as in `stblarge run`.
 - `--revision REV`, `--state-dir DIR`: as above.
 
 Endpoints and request parameters: [docs/server.md](docs/server.md).
@@ -217,8 +216,8 @@ To run the server in Docker, with a model directory `M` already on the machine (
 docker build -t stblarge . && mkdir -p ~/.cache/stblarge
 docker run --rm --gpus all --init --hostname stblarge --user "$(id -u):$(id -g)" \
   --ulimit memlock=-1 --security-opt seccomp=docker/seccomp-io_uring.json \
-  -p 127.0.0.1:8008:8008 -v "$M:$M:ro" -v ~/.cache/stblarge:/home/stbl/.cache/stblarge \
-  stblarge serve "$M" --host 0.0.0.0 --port 8008 --no-download --no-convert
+  -p 127.0.0.1:8008:8008 -v "$M:$M:ro" -v ~/.cache/stblarge:/home/stbl/.cache/stblarge -e HF_HUB_OFFLINE=1 \
+  stblarge serve "$M" --host 0.0.0.0 --port 8008
 ```
 
 </details>

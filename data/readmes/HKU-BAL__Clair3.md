@@ -512,6 +512,22 @@ The full ONT [Rerio](https://github.com/nanoporetech/rerio) catalog converted to
 
 For other chemistries and basecaller versions (R10.4.1 E8.2 260 bps, R10.4 E8.1, earlier Guppy `g6xx` / `g5015`, v4.0.0 / v4.2.0), browse the full [model directory](https://www.bio8.cs.hku.hk/clair3/clair3_models_rerio_pytorch/) and pick the one matching your chemistry and basecaller (Dorado / Guppy) version.
 
+### Community-contributed models
+
+The models below are contributed by Clair3 community users and hosted for convenience; see each model's related documents for details and limitations.
+
+| Model | Organism | Chemistry | `--platform` | Licence / archive |
+| --- | --- | --- | :-: | --- |
+| `r1041_e82_400bps_sup_v430_moryzae_finetuned` | *Pyricularia oryzae* (rice blast fungus; haploid, ~42 Mb) | **R9.4.1** (Guppy 3–4) | `ont` | BSD 3-Clause — [doi:10.5281/zenodo.25050397](https://doi.org/10.5281/zenodo.25050397) (TensorFlow for v1, PyTorch for v2) |
+
+> **`moryzae`**: fine-tuned from `r1041_e82_400bps_sup_v430_bacteria_finetuned`, and it
+> inherits `r1041` from that base model — but it was trained and evaluated on **R9.4.1-era
+> reads and is not validated on R10.4.1 data**. Against the chemistry-matched
+> `r941_prom_hac_g360+g422` on a held-out isolate it improves indel F1 to 0.813 from 0.754
+> through precision, with no change in SNP accuracy, and the two are indistinguishable once
+> low-complexity sequence is included. Details, limitations and the label-quality method:
+> [Fine-tuning Clair3 for a haploid fungus](docs/fine-tuning_Clair3_for_a_haploid_fungus.md).
+
 ---
 
 ## Quick Demo
@@ -733,50 +749,9 @@ docker run -it \
     --enable_variant_calling_at_sequence_head_and_tail
 ```
 
-#### Report adjacent SNPs as MNPs (haploid or single-haplotype regions)
+#### Report adjacent SNPs as MNPs
 
-Clair3 calls each position independently, so a substitution that changes several adjacent bases is written as separate SNPs. ClinVar and haplotype-based callers (e.g. DRAGEN) often use a single MNP/delins record instead. To emit the MNP representation:
-
-```bash
-docker run -it \
-  -v ${INPUT_DIR}:${INPUT_DIR} \
-  -v ${OUTPUT_DIR}:${OUTPUT_DIR} \
-  hkubal/clair3:latest \
-  /opt/bin/run_clair3.sh \
-    --bam_fn=${INPUT_DIR}/input.bam \
-    --ref_fn=${INPUT_DIR}/ref.fa \
-    --threads=${THREADS} \
-    --platform=ont \
-    --model_path=/opt/models/${MODEL_NAME} \
-    --output=${OUTPUT_DIR} \
-    --enable_phasing \
-    --merge_adjacent_snps_into_mnp
-```
-
-`--enable_phasing` is recommended: it writes phased genotypes (`0|1`/`1|0`) and `PS`, which lets the merge step combine phased cis heterozygous runs. Without it, heterozygous SNPs remain `0/1`, cis/trans cannot be distinguished, and only homozygous-alt runs are merged (HG003: 23,063 unphased vs 57,833 phased). `--haploid_sensitive` is only for haploid samples and is not required for this step. Only unambiguously cis calls are merged (haploid, homozygous-alt, or phased cis sharing the same `PS`). Both this option and final-output phasing are **off by default**; the recommended combination for clinical/database matching is `--enable_phasing --merge_adjacent_snps_into_mnp`. Without final-output phasing the final VCF is unphased, so only homozygous-alt runs are merged. The output files are:
-
-- `merge_output.vcf.gz` — the MNP representation;
-- `merge_output.before_merging_snps_into_mnp.vcf.gz` — the original Clair3 VCF;
-- `merge_output.mnp_list.tsv` — mapping from each MNP back to its SNPs.
-
-If phasing produced `phased_merge_output.vcf.gz`, it is rewritten the same way
-(`phased_merge_output.before_merging_snps_into_mnp.vcf.gz`, `phased_merge_output.mnp_list.tsv`); its phase sets are what
-allow safe cis merging. When phasing is enabled, both `merge_output.vcf.gz` (unphased final) and
-`phased_merge_output.vcf.gz` (phased final) are rewritten; use the phased file for
-phasing-aware downstream.
-
-**Which VCF should downstream tools use?**
-
-- Use `merge_output.before_merging_snps_into_mnp.vcf.gz` when the downstream matches or annotates
-  **one SNP record at a time** (ClinVar SNP entries, gnomAD frequencies, legacy tools, QC/IGV).
-  Merged loci no longer have per-SNP records in the MNP VCF.
-- Use `merge_output.vcf.gz` when the downstream expects or benefits from **MNP/delins records**
-  (ClinVar delins/MNP entries, HGVS reporting, joint codon consequences, DRAGEN/haplotype-caller
-  comparison). It still contains all unmerged SNPs; only the merged loci change representation.
-- If both views are needed, keep both files; `merge_output.mnp_list.tsv` maps each MNP back to
-  its original SNPs.
-
-For unphased heterozygous data, add `--force_merging_unphased_snps_into_mnp` only if you know the calls are on the same haplotype. See [MNP representation](docs/mnp_representation.md).
+See [Convert consecutive SNPs into MNP](#convert-consecutive-snps-into-mnp) under Post-processing scripts for the recommended command, output files, and downstream guidance.
 
 ---
 
@@ -833,16 +808,34 @@ pypy3 ${CLAIR3_PATH}/clair3.py SwitchZygosityBasedOnSVCalls \
   --threads 8
 ```
 
-#### `MergeAdjacentSNPsAsMNP`
+#### `Convert consecutive SNPs into MNP`
 
-Given a Clair3 VCF, this module merges runs of adjacent SNPs that lie on the same haplotype
-(haploid calls, homozygous-alt calls, or phased cis calls sharing the same `PS`) into a single
-MNP / delins record — the representation used by ClinVar and by haplotype-based callers such as
-DRAGEN. Unphased heterozygous calls are ambiguous and are left untouched unless
-`--force_merging_unphased_snps_into_mnp` is given. QUAL/GQ/DP/AD/AF are set to the minimum over the merged records and `PL` is set to `.`,
-because per-site values cannot be combined into an MNP likelihood; the original positions are
-recorded in `MERGED_SNP_POS`. The output haplotype is unchanged. See
-[MNP representation](docs/mnp_representation.md).
+Clair3 calls each candidate position independently. When a substitution spans several adjacent
+bases on one haplotype, it is written as a run of consecutive SNVs, while ClinVar and
+haplotype-based callers (DRAGEN, GATK HaplotypeCaller) often use a single **MNP**
+(multi-nucleotide polymorphism) or delins record. Although the two representations describe the same
+haplotype, they could cause matching problems in downstream tasks: ClinVar represents a multi-base substitution as one `delins`/MNP record,
+so matching adjacent SNVs one by one would miss those entries.
+
+Therefore, Clair3 now provides an optional post-processing step to convert consecutive SNVs into MNP records. It changes the representation only.
+
+##### How to run
+
+1. As part of the main workflow (recommended combination, with `--enable_phasing`):
+
+```bash
+run_clair3.sh \
+  --bam_fn ... --ref_fn ... --model_path ... --output ... \
+  --enable_phasing \
+  --merge_adjacent_snps_into_mnp
+```
+
+`--enable_phasing` is recommended because the merging only combines calls whose cis/trans
+orientation is known. Without final-output phasing, heterozygous adjacent SNVs are unphased and
+left untouched, so only homozygous-alt runs merge; with phasing, phased cis runs can be merged
+safely as well (on HG003 with Clair3 v1.0.11 this raised the safe merge count from 23,063 to 57,833).
+
+2. For an existing VCF:
 
 ```bash
 python3 ${CLAIR3_PATH}/clair3.py MergeAdjacentSNPsAsMNP \
@@ -851,21 +844,55 @@ python3 ${CLAIR3_PATH}/clair3.py MergeAdjacentSNPsAsMNP \
   --mapping_fn merge_output.mnp_list.tsv
 ```
 
-The optional mapping file lists, for every merged MNP, the original SNPs (one row per SNP).
+Only unambiguously cis calls are merged (haploid, homozygous-alt, or phased cis sharing the same
+`PS`); unphased heterozygous calls require `--force_merging_unphased_snps_into_mnp`. Both this step and final-output phasing
+are **off by default**.
 
-The same step can be enabled in the main workflow with `--merge_adjacent_snps_into_mnp`. The merged VCF
-replaces `merge_output.vcf.gz` (or `pileup.vcf.gz` with `--pileup_only`), the original is kept
-as `merge_output.before_merging_snps_into_mnp.vcf.gz` (or `pileup.before_merging_snps_into_mnp.vcf.gz`), and the mapping is written to
-`merge_output.mnp_list.tsv` (or `pileup.mnp_list.tsv`):
+Main workflow outputs:
 
-```bash
-python3 ${CLAIR3_PATH}/run_clair3.py \
-  ... \
-  --enable_phasing \
-  --merge_adjacent_snps_into_mnp
-# optional:
-#   --force_merging_unphased_snps_into_mnp
-```
+- `merge_output.vcf.gz` — the MNP representation;
+- `merge_output.before_merging_snps_into_mnp.vcf.gz` — the original Clair3 VCF;
+- `merge_output.mnp_list.tsv` — mapping from each MNP back to its SNPs;
+
+With the standalone script, the merged output is written to `--output_fn` (e.g.
+`merge_output.mnp.vcf.gz`); the input VCF is left unchanged, and the mapping file is written only
+when `--mapping_fn` is given.
+
+> **Note:** Merged loci no longer have per-SNV records. If the downstream task focuses on
+> SNV-only matching or annotation (ClinVar SNV entries, gnomAD frequencies, legacy tools,
+> QC/IGV), use the original VCF rather than the merged VCF. The merged VCF is intended for
+> MNP/delins-aware downstream (ClinVar delins/MNP entries, HGVS, joint codon consequences);
+> `merge_output.mnp_list.tsv` links the two views.
+
+##### Example: HG003 Sample
+
+On the HG003 sample (Clair3 output, PacBio HiFi 30×, 5,342,447 records, phased with WhatsHap),
+the safe merge produced **57,833 MNP records**, absorbing **121,595 SNPs**
+and reducing the VCF by 63,762 records. Structural checks confirm that the haplotype is
+identical before and after.
+
+For ClinVar matching:
+
+- ClinVar contains 12,716 true MNPs of 2–10 bp; HG003 carries 42 of them (all constituent ALT
+  bases present), of which 37 have a consistent genotype (22 homozygous, 15 phased cis; other 5 with
+  mixed genotypes were excluded).
+- Before merging, 0/37 of these loci matched the ClinVar MNP record exactly; after merging,
+  37/37 (100%) matched.
+- All 37 received the corresponding ClinVar ID in an annotation test. Merging also removed 689
+  per-SNV ClinVar IDs at merged loci (62 replaced by 31 MNP IDs; 627 without an MNP replacement),
+  which is why the original VCF is kept for per-SNV use.
+
+##### Validation against HPRC2
+
+MNP alleles can also be checked against the HPRC2 pangenome catalog (pantree VCF,
+`VT=MNP`, 233 samples). HG003 is not one of the HPRC2 samples, so this is an
+**allele-presence** check, not a sample-level truth comparison: of 54,709 HG003 MNPs
+(Clair3 v2.0.6), **27,084 (49.5%)** occur as the same MNP allele in at least one HPRC2
+sample. See [MNP representation](docs/mnp_representation.md#checking-mnp-alleles-against-hprc2)
+for details.
+
+See [MNP representation](docs/mnp_representation.md) for field semantics, the mapping file, and
+`--force_merging_unphased_snps_into_mnp` usage.
 
 ---
 

@@ -1363,6 +1363,8 @@ synthadoc stop -w my-wiki
 synthadoc uninstall my-wiki
 ```
 
+Uninstalling also removes what the wiki keeps under `~/.synthadoc`: its users, API keys and other secrets, its cross-wiki links, and its name as the saved default.
+
 For Obsidian plugin commands see [Appendix A — Obsidian Plugin Command Reference](docs/user-quick-start-guide.md#appendix-a--obsidian-plugin-commands) in the Quick-Start Guide.
 
 ---
@@ -1420,4 +1422,4 @@ tail -f .synthadoc/logs/synthadoc.log | jq 'select(.level == "ERROR")'
 tail -f .synthadoc/logs/synthadoc.log | jq 'select(.job_id == "abc123")'
 ```
 
-**Log rotation:** When `synthadoc.log` reaches `max_file_mb`, it is renamed to `synthadoc.log.1`; the previous `.1` becomes `.2`; files beyond `backup_count` are deleted. Total disk ≈ `max
+**Log rotation:** When 

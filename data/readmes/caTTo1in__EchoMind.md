@@ -6,6 +6,7 @@
 
 <p align="center"><b>简体中文</b> | <a href="./README_EN.md">English</a></p>
 
+[![CI](https://github.com/caTTo1in/EchoMind/actions/workflows/ci.yml/badge.svg)](https://github.com/caTTo1in/EchoMind/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-14151A.svg)](./LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB.svg)](https://www.python.org/)
 [![React 19 + TypeScript](https://img.shields.io/badge/React-19%20%7C%20TS-0F5E59.svg)](https://react.dev/)
@@ -36,6 +37,7 @@
 
 - **高密度连续听写流（左侧）**：
   - 支持 **本地免费离线 SenseVoice（`sherpa-onnx`）+ Silero 神经网络 VAD** 精准断句（抗风扇/键盘噪声，自动防声学回声重复）与逐字实时流式预览，自动合并短句成连贯段落，无冗余碎片格子；
+  - 支持 **自定义专业术语 / 热词纠偏词典**（如 `单飞 -> SingleFlight`），实时转写自动纠偏，且任意听写段落均支持 **双击就地修正错别字**；
   - 检测到易混概念、隐含假设或值得追问的知识点时，直接在对应段落下方内嵌简洁的 **`? 疑问胶囊`**，点击 **`回答`** 即可在听写流就地流式展开精炼答案，并可一键 **`+ 记入笔记`**。
 - **离线录音文件批量导入（顶栏「导入录音」按钮）**：
   - 课后或会后手头有录音文件？一键导入 `.wav`（原生免依赖解析）或 `.mp3` / `.m4a` / `.aac` / `.ogg` / `.flac` / `.webm`（本机装有 `ffmpeg` 时自动解码），自动执行 **Silero 神经 VAD 切段 + 本地免费 SenseVoice 批量转写**、自动保存可回放音频并生成结构化课程纪要。
@@ -43,8 +45,8 @@
   - 自由记录随堂灵感与重点公式（自动持久化），随时切换 **`AI Chat`** 标签基于当前课堂上下文、课件与纪要向 AI 自由追问。
 - **实时结构化课程纪要（右下）**：
   - 随听写推进自动维护滚动上下文记忆，并整理为清晰的 Markdown 分节纪要（核心原理、风险点、工程对策等）。
-- **课件上传与原文件直开（顶栏「课件」按钮）**：
-  - 支持上传 `.pptx` / `.pdf` / `.docx` / `.md` / `.txt` 课件与补充笔记，上传后既供 AI 检索问答，也可直接点击用本机 PowerPoint / Word / PDF 阅读器打开原文件。
+- **课件上传、BM25 精准检索与出处标注（顶栏「课件」按钮）**：
+  - 支持上传 `.pptx` / `.pdf` / `.docx` / `.md` / `.txt` 课件与补充笔记，内置 **Okapi BM25 + 页码/Slide 感知检索**，AI 回答下方自动附带参考出处标签（如 `分布式系统.pdf · 第 14 页` / `STAR 闪卡`），上传的原文件也可直接点击用本机 PowerPoint / Word / PDF 阅读器打开。
 - **全场景双轨收音、设备自选与网课小窗（底部悬浮坞）**：
   - 支持 **Windows 原生 WASAPI 双轨内录**（同时采集电脑网课声音 + 麦克风，自动区分主讲与自己，并实时混音保存完整双轨 WAV 录音支持进度条回放）；
   - 多耳机/蓝牙/外接声卡用户可在设置中**手动指定内录扬声器与麦克风设备**，音频设备热插拔断连时自动提示；
@@ -108,8 +110,10 @@
 - **草稿箱 vs 资料库清晰分层**：
   - 未生成总结的临时听写与备考会话自动留在 **`草稿箱`**（支持重命名、手动归档或彻底删除连同录音）；
   - 点击「结束并总结」或手动归档后的记录自动进入 **`资料库`**。
-- **文件夹树与原生拖拽归类**：
+- **文件夹树、原生拖拽归类、一键导出与全局全文搜索**：
   - 支持新建/删除自定义文件夹（如 `计算机系统`、`机器学习`、`面经复盘`），直接把听写条目**拖到目标文件夹**即可完成分类；
+  - 支持 **一键导出完整 Markdown**（合并复盘总结 + 随堂笔记 + 问答出处 + 逐字稿，直接导入 Obsidian / Notion / 飞书）与 **导出 `.srt` 时间轴字幕**；
+  - 顶栏搜索支持 **跨会话全局全文检索**（穿透搜索所有会话的听写原文、笔记、纪要、回答与课件），实时预览命中片段并一键跳转；
   - 右侧支持查看完整 Markdown 复盘总结、切换听写原文、回放保存的 WAV 录音、追加补充课件或直接用本机软件打开原文件。
 
 ---
@@ -159,7 +163,7 @@ EchoMind/
 │   │   ├── models/schemas.py    # Pydantic 数据模型
 │   │   └── services/
 │   │       ├── agent_engine.py  # 路由 / 实时应答 / 疑问 / 追问 / 纪要 / 模拟面试
-│   │       ├── doc_parser.py    # PDF / DOCX / PPTX / MD 解析与检索
+│   │       ├── doc_parser.py    # PDF / DOCX / PPTX / MD 解析、BM25 检索与页码出处标注
 │   │       ├── llm_client.py    # OpenAI 兼容异步流式客户端（连接池复用 + 连通测试）
 │   │       ├── system_audio.py  # Windows 原生 WASAPI 双轨内录与设备枚举
 │   │       ├── audio_importer.py# 离线录音解码（原生 WAV / ffmpeg）与批量转写切段
@@ -168,6 +172,7 @@ EchoMind/
 │   │       ├── vad.py           # Silero 神经 VAD 实时断句、流式滑窗与能量兜底
 │   │       └── asr/             # 可插拔 ASR（sherpa-onnx 后台预热 / Cloud Whisper / Mock）
 │   ├── scripts/download_local_asr.py  # 一键下载免费本地 SenseVoice 模型
+│   ├── tests/                   # pytest 自动化单元测试与全链路接口测试
 │   └── requirements.txt
 ├── frontend/                    # React 19 + TypeScript + Vite + Tailwind CSS v4
 │   └── src/components/          # TopNavBar / ClassroomView / InterviewPrepView / InterviewHudView / FloatingMemoWindow / MaterialsLibraryView 等

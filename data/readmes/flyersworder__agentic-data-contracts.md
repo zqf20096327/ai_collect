@@ -1006,7 +1006,7 @@ A `from_sql` is written against physical tables while the metric's expression na
 
 `data` is an object. The legacy `custom_extensions` stored it as a JSON *string*; that form is still read, with a warning. Restored decompositions and `drill_by` go through the same validators as `YamlSource`, failing loudly at load, and a bare `"tier": "gold"` is promoted to a list exactly as `YamlSource` does. Another vendor's malformed payload is carried verbatim and logged rather than raised on — a neighbour's typo must not stop your contract from being enforced.
 
-`expected_extras` does not apply to an Ossie source: its extras are synthesized by the parser under fixed keys, not authored as free top-level sections. Declaring it on a non-`yaml` source logs a warning rather than being silently dropped. The extras keep their names, `ossie_custom_extensions` included, so a renderer configured with them keeps working.
+`expected_extras` does not apply to an Ossie source: its extras are synthesized by the parser under fixed keys, not authored as free top-level sections. Declaring it on a non-`yaml` source logs a warning rather than being silently dropped. Freezing such a source sets `expected_extras` to the extras the snapshot holds, so the frozen contract reloads strictly (v0.72.0+; before, a policy that did not list the parser's `ossie_*` keys, such as `[]`, made the frozen copy fail to load). The extras keep their names, `ossie_custom_extensions` included, so a renderer configured with them keeps working.
 
 `dialect` applies only to an Ossie source, and on any other logs a warning. Like `expected_extras` it is not part of `contract_digest`: freezing the contract snapshots the expressions the dialect chose and clears the setting, so the digest covers its effect. Versions before 0.66.0 ignore the key without a warning.
 
@@ -1031,7 +1031,7 @@ semantic:
       expected_extras: [column_hints]
 ```
 
-Each entry takes the settings a single `source` takes (`dialect`, `expected_extras`, `inline`). An `inline` entry is read as `yaml`, so one with another `type` is a load error. A `yaml` entry's `expected_extras` also governs its annotations: in strict mode an unknown key inside an annotated value, such as a misspelt decomposition `convention`, is an error, as it would be in an addition. Setting `source` and `sources` together, or `sources: []`, is a load error, as is a blank `name` or one with leading or trailing whitespace, which a `use` could never match. In a `yaml` entry's file every top-level key must be text: an unquoted `2024:` reads as a number, which freezing cannot write, so it is a load error asking you to quote it. A single `source` is unchanged. An error loading one entry is prefixed `semantic.sources entry '<name>': ...`, and a missing file raises `SemanticSourceUnavailableError` naming the entry, so the contract fails closed.
+Each entry takes the settings a single `source` takes (`dialect`, `expected_extras`, `inline`, `digest`, `origin`). An `inline` entry is read as `yaml`, so one with another `type` is a load error. A `yaml` entry's `expected_extras` also governs its annotations: in strict mode an unknown key inside an annotated value, such as a misspelt decomposition `convention`, is an error, as it would be in an addition. Setting `source` and `sources` together, or `sources: []`, is a load error, as is a blank `name` or one with leading or trailing whitespace, which a `use` could never match. In a `yaml` entry's file every top-level key must be text: an unquoted `2024:` reads as a number, which freezing cannot write, so it is a load error asking you to quote it. A single `source` is otherwise unchanged. **From 0.71.0, an unknown key on a `source` entry or a `sources` entry is a load error** (`digets:` for `digest:`), where before it was ignored. **From 0.72.0, so is an unknown key directly under `semantic:`** (`soruces:` for `sources:`), which before dropped the whole layered list and left the contract with no semantics. An error loading one entry is prefixed `semantic.sources entry '<name>': ...`, and a missing file raises `SemanticSourceUnavailableError` naming the entry, so the contract fails closed.
 
 The agent team's file holds what only an agent needs. Its ordinary sections are *additions*; the `annotations` section touches what an earlier source declared:
 
@@ -1075,9 +1075,60 @@ column_hints: {}
 - **Validation errors name their source.** A merged decomposition, `drill_by` or `sensitivity` error names the source that declared the failing field.
 - **Composite joins** cannot be added or annotated. `OssieSource` still skips them with a warning.
 
-**Freezing and the digest.** `freeze_semantic_source()` writes the merged result as one inline `source` and clears `sources`, so a frozen layered contract looks like a frozen single-source one and its digest covers the merged semantics. A product version bump changes the digest when it changes the merged snapshot; freezing drops the entry paths, so copying a product to a new versioned filename with the same content leaves the digest as it was. `sources` and each entry's `name` are excluded from the digest, so contracts without `sources` keep their digests. `contract_canonical_bytes` refuses to content-address a contract whose `sources` survived freezing. If any entry declared `expected_extras`, the frozen source's list is the extras keys actually present in the merged result. In the bridge, `source_of_truth` is a list of the entry paths for a `sources` contract, and the prompt's semantic-source fallback renders one entry per source.
+**Freezing and the digest.** `freeze_semantic_source()` writes the merged result as one inline `source` and clears `sources`, so a frozen layered contract looks like a frozen single-source one and its digest covers the merged semantics. A product version bump changes the digest when it changes the merged snapshot; freezing drops the entry paths, so copying a product to a new versioned filename with the same content leaves the digest as it was. `sources`, each entry's `name`, and a source's `digest` and `origin` are excluded from the digest, so contracts without `sources` keep their digests. `contract_canonical_bytes` refuses to content-address a contract whose `sources` survived freezing. If any entry declared `expected_extras`, the frozen source's list is the extras keys actually present in the merged result. In the bridge, `source_of_truth` is a list of the entry paths for a `sources` contract, and the prompt's semantic-source fallback renders one entry per source.
 
-> **Pin `agentic-data-contracts>=0.67.0` in any deployment that uses `sources`.** `SemanticConfig` does not reject unknown keys, so a library older than 0.67.0 ignores `semantic.sources` without a warning and loads the contract with no semantic source at all: no metric or join enforcement, and no discovery tools.
+> **Pin `agentic-data-contracts>=0.67.0` in any deployment that uses `sources`.** `SemanticConfig` rejected no unknown keys before 0.72.0, so a library older than 0.67.0 ignores `semantic.sources` without a warning and loads the contract with no semantic source at all: no metric or join enforcement, and no discovery tools.
+
+### Pinning a source
+
+A data product team publishes its Ossie document at a release tag. A pin makes the contract load that release and nothing else: an entry can carry the file's `digest`, and the load fails closed if the file has changed.
+
+```yaml
+semantic:
+  sources:
+    - name: sales
+      type: ossie
+      path: products/sales.ossie.yml
+      origin: https://gitlab.example.com/data-products/sales/-/raw/v2.3.0/sales.ossie.yml
+      digest: sha256:9f2c1d4e7b8a0c3d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5
+```
+
+`digest` is `sha256:` and 64 hex characters; whitespace is stripped and any case is accepted, and it is stored lowercase. It needs a `path`, so it is a load error with `inline`. Pins work the same on a single `semantic.source`, and on every file-backed type (`yaml`, `ossie`, `dbt`, `cube`). `origin` is free text for the reader of a mismatch; by convention it is the GitLab raw URL of the file at the release tag. It is never fetched or checked, and it can be set without a `digest`.
+
+**Computing the pin.** The library computes it the way it checks it:
+
+```bash
+uv run python -c "from agentic_data_contracts import semantic_source_digest as d; print(d('products/sales.ossie.yml'))"
+```
+
+`semantic_source_digest(path)` resolves a relative `path` against the working directory and lets file errors propagate; it is an authoring tool, not a load.
+
+**What is hashed.** Every contract-driven load reads a pinned file once, hashes those bytes, decodes them as UTF-8, and parses that same text, so the file cannot change between the check and the parse. Line endings are ignored: CRLF, then any lone CR, count as LF, so a Windows checkout with `core.autocrlf=true` matches a digest computed on Linux. Every other byte counts, comments and trailing whitespace included. A pinned file that is not valid UTF-8 is a load error. A mismatch raises `SemanticSourceUnavailableError` naming the entry, both digests and the `origin`, and saying the file differs from the pinned release. A missing file keeps its existing "unavailable" error.
+
+**Upgrading.** A new tag means a new `origin` and a new `digest`, in one reviewed change to the contract. Compute the new digest from the file at the new tag, review the diff of the two releases, and merge. Until then the contract keeps loading the old release, or fails closed if the file on disk no longer matches it.
+
+**Impact analysis.** Because `origin` is a URL in the agent team's contract, a data product team that wants to know who pins its repository searches GitLab for its repo URL. Every contract that pins one of its releases turns up.
+
+**Freezing.** `freeze_semantic_source()` verifies the pin first, so a mismatch fails there too, then clears `digest` and `origin` along with `path` and `dialect`. Both are excluded from `contract_digest`, so pinning a source moves no existing digest, and a frozen contract carries no pin: it holds the content the pin vouched for. `contract_digest()` on a live contract freezes it in place, so it consumes the pin in memory; call `dc.load_semantic_source()` before it, or on a fresh load, if you still need the pin checked.
+
+**Boundary: a source the caller supplies is not checked.** The library checks a pin only on a source it loads. A pinned contract is loaded with `dc.load_semantic_source()`, which verifies the pin, and the result is passed on:
+
+```python
+dc = DataContract.from_yaml("contract.yml")
+source = dc.load_semantic_source()  # verifies the pin
+tools = create_tools(dc, semantic_source=source)
+```
+
+`create_tools`, `Validator`, `to_system_prompt`, `check_schema_drift`, `validate_examples` and the framework adapters accept a source object built by the caller, and cannot tell where it came from. There is no runtime warning, because passing the result of `load_semantic_source()` is the documented pattern. How each entry point behaves:
+
+- With `semantic_source` left out, `create_tools`, `to_system_prompt` and `check_schema_drift` load from the contract, and so check the pin. A mismatch raises from the first two; `check_schema_drift` returns an unchecked report with `ok == False`.
+- `to_system_prompt(None)` renders without semantics.
+- `Validator` and `validate_examples` load nothing unless given a source.
+- A framework adapter handed prebuilt tools never loads.
+
+A `YamlSource("overlay.yml")` built by hand bypasses the pin, so the shipped examples load through the contract.
+
+> **Pin `agentic-data-contracts>=0.71.0` in any deployment that uses `digest`.** A library older than 0.71.0 ignores `digest` and `origin` without a warning and loads whatever file is on disk, so the pin protects nothing there.
 
 ## Table Relationships
 
@@ -1397,55 +1448,4 @@ if not (report.ok and answers.ok):
 
 Note what `answers.ok` means before you paste that gate in: it is True only when at least one assertion was actually *checked* **and** every checked one matched. An **empty** answer report is therefore False, not True — a gate that quietly stopped asserting anything fails rather than passing. The consequence to expect: adopt the recipe before any row carries an `expected` and the build goes red on a corpus with nothing wrong with it. Add the first assertion, or leave `answers.ok` out of the gate until you do.
 
-`check_example_answers` takes `report` — the output of `validate_examples` — not the raw examples. That is deliberate, not incidental: it means the pipeline cannot hand it unvalidated SQL. A row that violates the tenant-filter rule is precisely the query that must not be sent to the warehouse to see what it returns, so a row is executed only when it is `status == "valid"` **and** declares an `expected` or `expected_rows`; everything else (a violation, an unverified or unchecked row, or a valid row with no assertion) produces no result at all. Note the two functions also take different adapter *kinds*: `validate_examples` takes an `ExplainAdapter` (plans only, never runs a query), while `check_example_answers` takes a `DatabaseAdapter` (executes) — the execute-capable adapter enters the pipeline only at this second, already-filtered stage.
-
-Each result lands in exactly one `status` — `match`, `mismatch`, `unassertable`, or `error`. What a `mismatch` carries depends on which assertion it came from: a scalar `expected` populates `expected` / `actual` / `abs_diff` / `rel_diff`, while a breakdown leaves all four `None` and reports through `expected_rows`, `actual_row_count`, and `row_differences` instead. **A SQL statement using a relative time window is refused, not executed**: `WHERE created_at >= CURRENT_DATE - 30` degrades correctly as fixture data ages, so the certified answer would too, for a reason the corpus author never touched. The checker scans for that before running anything — `CURRENT_DATE` / `CURRENT_TIMESTAMP` and friends, plus function-call spellings like `NOW()`, `GETDATE()`, and `TODAY()` — and marks the row `unassertable` when it finds one. Set `time_scoped: true` once you've confirmed the window is pinned some other way (e.g. the SQL binds explicit dates from application code) to run it anyway.
-
-The default tolerance is deliberately tight — `rel_tol=1e-9`, `abs_tol=0.0` — because a certified answer is meant to be *the* number, not an approximation; the default absorbs only floating-point representation noise. Widen `rel_tol` / `abs_tol` per example when the certified answer itself has limited precision — e.g. it was read off a dashboard that rounds to whole dollars — rather than loosening the call-level default for the whole corpus.
-
-One more consequence worth knowing before you write `expected: 0`: the tolerance's relative term is `rel_tol * abs(expected)`, so at `expected == 0` it's always zero and only the absolute term can pass a near-miss. A row asserting "zero failed orders in Q1" matches only an *exact* zero unless you also set an `abs_tol`.
-
-**`expected_rows`: certifying a breakdown, not just a scalar.** A certified answer isn't always a single number — revenue by region, a top-N list, any `GROUP BY` has nowhere to put its answer in `expected`. `expected_rows` is `expected`'s sibling for exactly that shape, and a row declares one or the other, never both:
-
-```yaml
-- id: revenue-by-region
-  question: "total revenue by region"
-  sql: >
-    SELECT c.region, SUM(o.amount) AS revenue
-    FROM analytics.orders o JOIN analytics.customers c ON o.customer_id = c.id
-    WHERE o.tenant_id = 'acme' AND o.status = 'completed'
-    GROUP BY c.region
-  expected_rows:
-    - [EMEA, 5000.00]
-    - [APAC, 3000.00]
-    - [AMER, 2700.00]
-
-- id: top-3-regions
-  ordered: true                # order IS the answer
-  expected_rows:
-    - [EMEA, 5000.00]
-    - [APAC, 3000.00]
-    - [AMER, 2700.00]
-```
-
-Row identity is inferred from the cells themselves, not declared: a non-numeric cell is a key (the group), a numeric cell is a value (the measurement). Comparison pairs rows by key and is **unordered by default** — a `GROUP BY` without an `ORDER BY` has no guaranteed row order, so a correct query should never fail on the order it happens to come back in. Set `ordered: true` when order *is* the answer (a top-N list); comparison then pairs rows by position instead of by key.
-
-A certified answer of "no rows" — the shape of every data-quality invariant ("no orders without a tenant", "no negative amounts") — is written with `expected`, not `expected_rows: []` (which is rejected as almost certainly a mistake, not a valid assertion): `SELECT COUNT(*) FROM ... WHERE ...` with `expected: 0`.
-
-**`{{ metric:NAME }}`: certifying the metric's own SQL.** A certified example written in plain SQL repeats the metric's logic by hand, so editing the metric changes no certified answer. The metric's `sql_expression` never runs anywhere: it reaches the agent only through `lookup_metric`, and the agent uses it as given. A placeholder makes the example execute the contract's *current* definition instead:
-
-```yaml
-- id: rules-matching-one-payment
-  sql: >
-    SELECT count(*)
-    FROM payments p
-    JOIN merchant_data m ON m.merchant = p.merchant
-    CROSS JOIN fees f
-    WHERE p.psp_reference = 12345
-      AND {{ metric:fee_rule_matches_transaction }}
-  expected: 57
-```
-
-Pass the contract's semantic source to `validate_examples(..., semantic_source=source)`. Each placeholder expands to `(<sql_expression>\n)` before anything else sees the SQL. The parentheses keep a metric's top-level `OR` from binding to the example's `AND`, and the newline keeps a trailing `--` comment in the metric from commenting out the closing parenthesis. The Validator, the EXPLAIN dry-run and `check_example_answers` all get the expanded text, which is recorded as `ExampleResult.sql`, so the metric's SQL is also checked against the contract's table rules. The example binds every table alias the expression reads (`p`, `m`, `f` above). When someone edits the metric, the certified answer moves and the row turns `mismatch`.
-
-Expansion is plain text substitution, applied before any `sql_normalizer`, so it works for dialects sqlglot can parse but cannot emit. Every row is expanded before any is validated. A placeholder that cannot expand faithfully raises `ValueError` naming the 
+`check_example_answers` takes `report` — the output of `validate_examples` — not the raw examples. That is deliberate, not incidental: it means the pipeline cannot hand it unvalidated SQL. A row that violates the tenant-filter rule is precisely the query that must not be sent to the warehouse to see what it returns, so a row is executed only when it is `status == "valid"` **and** declares an `expected` or `expected_rows`; everything else (a violation, an unverified or unchecked row, or a valid row with no assertion) produces no result at all. Note the two functions also take different adapter *kinds*: `validate_examples` takes an `ExplainA

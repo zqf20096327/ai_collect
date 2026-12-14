@@ -21,7 +21,7 @@ See parallel work at a glance, keep context visible, and resume exactly where yo
 
 ## 📣 Important Announcement
 
-**OpenCove 0.5.3 opens terminal file links that used to fail, keeps the CLI and Desktop on their own profile, and fixes Install CLI on Windows. Run `opencove skill` in a canvas terminal to see how agents use the canvas.**
+**OpenCove 0.6.0 lets agents do from the `opencove` command line what you do in the app: read the whole canvas, arrange windows and Spaces, and run commands in terminals. Every install starts at the Operator level, where an agent can do everything you can; choose Collaborator in Settings → Agent → Permissions → Agent control to keep agents to their own project. macOS 13 or later is now required.**
 
 ## 📖 What is OpenCove?
 
@@ -122,24 +122,25 @@ opencove worker start --hostname 0.0.0.0 --web-ui-password 'change-me'
 
 This prints the Web UI URL and enables password login for browser access. Keep the password set whenever you expose the Web UI beyond localhost.
 
-### Coordinate agents from the CLI
+### Use the canvas from the CLI
+
+Every canvas terminal has `opencove` on its `PATH`, bound to its node. Agents start with the
+bundled guide (`opencove skill`); people can script the same commands.
 
 ```sh
-opencove whoami --fields lineageQuota
-opencove context --fields self.lineageQuota
+opencove tree
+opencove search "login flow"
+opencove node create note --near @self --title "Progress" --text "Review started"
+opencove terminal run "pnpm test" --near @self --title Tests --wait
+opencove node create agent --near @self --title Reviewer --prompt "Review the tests in src/app" --wait --read
 opencove agent read --node "Reviewer" --node "Lead"
-opencove agent read --node "Reviewer" --node "Lead" --screen --lines 20
 ```
 
-Quota uses the Worker's spawn-admission census: depth ≤3 and up to 6 live agent-created
-runtimes per tree, excluding the user root. Older Workers omit quota fields. Spawn refusals name
-occupying nodes: agents use `opencove agent stop --node <id>`; for terminals, retrieve
-`node.sessionId` with `opencove node get --node <id> --fields sessionId`, then run
-`opencove session kill --session <sessionId>`. Multiple reads (up to 10 selectors) return an ordered
-JSON array with per-target `node`, `ok`, and reply fields or `error`.
-Failures preserve the other results; exit is 0 for all successes, otherwise the first failing target's
-exit code. `--turn` requires a single target; `--expect-turn` is unsupported by `agent read`.
-See [CLI documentation](docs/cli/README.md) or `opencove skill read` for details.
+Results are JSON on stdout; errors on stderr carry `next`, commands you can run as written.
+Destructive commands take `--dry-run`. `agent read` takes up to 10 `--node` targets; `--turn`
+requires a single target and `--expect-turn` is unsupported by `agent read`. What agents may do is
+set in Settings → Agent → Permissions → Agent control; see [Agent access](docs/cli/AGENT_ACCESS.md).
+See the [CLI documentation](docs/cli/README.md) or `opencove help` for every command.
 
 ### Building from Source
 

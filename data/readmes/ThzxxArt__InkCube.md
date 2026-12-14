@@ -5,9 +5,9 @@
 <div align="center">
 
 [![CI](https://github.com/ThzxxArt/InkCube/actions/workflows/ci.yml/badge.svg)](https://github.com/ThzxxArt/InkCube/actions/workflows/ci.yml)
-[![Tests](https://img.shields.io/badge/tests-890%20passed-4FAE7A?style=for-the-badge&logo=vitest&logoColor=white)](./tests)
-[![Coverage](https://img.shields.io/badge/coverage-95.22%25%20stmts-C8A15A?style=for-the-badge&logo=vitest&logoColor=white)](./vitest.config.ts)
-[![Version](https://img.shields.io/badge/version-0.1.53-C8A15A?style=for-the-badge&logo=semver&logoColor=white)](./CHANGELOG.md)
+[![Tests](https://img.shields.io/badge/tests-953%20passed-4FAE7A?style=for-the-badge&logo=vitest&logoColor=white)](./tests)
+[![Coverage](https://img.shields.io/badge/coverage-95.25%25%20stmts-C8A15A?style=for-the-badge&logo=vitest&logoColor=white)](./vitest.config.ts)
+[![Version](https://img.shields.io/badge/version-0.1.59-C8A15A?style=for-the-badge&logo=semver&logoColor=white)](./CHANGELOG.md)
 
 [![License](https://img.shields.io/badge/license-MIT-4FAE7A?style=flat-square&logo=opensourceinitiative&logoColor=white)](./LICENSE)
 [![Electron](https://img.shields.io/badge/electron-45.5-47848F?style=flat-square&logo=electron&logoColor=white)](https://www.electronjs.org/)
@@ -22,7 +22,7 @@
 
 </div>
 
-> **正式发行版 · v0.1.53**：针对 v0.1.51 / v0.1.52 做全面回归与修复——修正文风雷达长独白超过 500 字时对话占比被截断、修订罗盘 1:1 改写被重复计数、切换版本/项目后旧报告残留、关注引文超过 500 字导致工具校验失败，以及官方内置插件通过市场升级后工具桥误判为第三方；新增 CRLF、超大段数兜底、长独白与可信升级链测试。真实 OpenCode Go `deepseek-v4.1-flash` 跑完整 15 场景 QA 矩阵与 Provider 矩阵。
+> **正式发行版 · v0.1.59**：把“去 AI 味 / 反文青病”从一句规则摘要升级为可执行的写作与评审口径。执笔、评审、章卡与蓝图 system prompt 新增人味指南与对照改写；P3/P4/P5 会收到人味体检（翻译腔、AI 套话、空泛大词、句长均匀度、对白毛边），但只作参考、不替代门控。翻译腔机检从单词表改为结构模式；规则包升至 1.1.0。同时修复指挥台“生成第 N 章”弹框左右贴边。真实模型全矩阵结果见发布说明。
 
 ---
 
@@ -69,7 +69,7 @@
     <td align="center" width="25%" valign="top">
       <img src="./docs/assets/icons/gate.svg" width="34" alt="" /><br />
       <strong>15 道门控</strong><br />
-      <sub>PG-01…PG-15 + 可扩展 XG；67 条规则码、29 条 blocking 规则；R-S 由 P4 风格评审。</sub>
+      <sub>PG-01…PG-15 + 可扩展 XG；67 条规则码、28 条 blocking 规则；R-S 由 P4 风格评审。</sub>
     </td>
   </tr>
   <tr>
@@ -194,7 +194,7 @@ flowchart LR
 | 流水线 | **P0–P9** | 立项、世界观、章卡、初稿、评审、修订、一致性、账本、终审、归档 |
 | 人工闸门 | **5 个** | G-A 风格、G-B 蓝图、G-C 归档抽查、G-D 重开、G-E 插件权限 |
 | 门控 | **15 条** | PG-01…PG-15；插件可注册 `XG-*` 扩展门控 |
-| 规则码 | **67 条** | R-F / R-L / R-P / R-C / R-X 机检 + R-S 由 P4 风格评审；29 条 blocking |
+| 规则码 | **67 条** | R-F / R-L / R-P / R-C / R-X 机检 + R-S 由 P4 风格评审；28 条 blocking |
 | 评分 | **15 维 / 150 分** | A 组 90、B 组 45、C 组 15；机检覆盖 5 维 29 分 |
 | 账本 | **8 类** | 实体、物品、伏笔、时间线、势力、能力、称谓、禁忌 |
 | 数据表 | **26 表 + 5 索引** | SQLite 索引 + 文件真相，WAL 单写者 |
@@ -329,9 +329,9 @@ pnpm dev                # 启动 Electron + Vue 工作台
 | `pnpm dev` | Electron 开发模式（主进程 + preload + renderer HMR） |
 | `pnpm build` | 构建桌面应用 |
 | `pnpm package` | electron-builder 打包（Windows NSIS / macOS DMG / Linux AppImage + deb） |
-| `pnpm test` | Vitest 单测 / 集成测试（890 个 / 97 文件） |
+| `pnpm test` | Vitest 单测 / 集成测试（953 个 / 104 文件） |
 | `pnpm test:coverage` | 覆盖率门禁（per-file ≥ 85%） |
-| `pnpm test:e2e` | Playwright Chromium E2E + 视觉回归（85 个测试） |
+| `pnpm test:e2e` | Playwright Chromium E2E + 视觉回归（100 个测试） |
 | `pnpm test:electron` | 真实 Electron：启动冒烟 + 22 张 1280×900 截图基线 + 布局断言 + IPC 主链路 |
 | `pnpm lint` / `pnpm format:check` | ESLint / Prettier |
 | `pnpm typecheck` | Node + Electron main + Vue 三端类型检查 |
@@ -343,6 +343,8 @@ pnpm dev                # 启动 Electron + Vue 工作台
 | `pnpm check:providers` | 真实 Provider 场景矩阵：3 接口族 × 流式/非流式 × 思考 off/low/high/max + 输出上限（OpenCode 128K / DeepSeek 384K，需真实 Key，默认不进 CI） |
 | `pnpm check:onboarding` | 真实开书回归：P1 蓝图 + P2 批量章卡、8 标签、评分门槛、严格模式（需 OpenCode/InkCube Key，默认不进 CI） |
 | `pnpm check:style` | 真实 P4 风格评审回归：风格说明进入 prompt、跑偏稿给中文原因与定位、严格模式 PG-14 阻断（需 OpenCode/InkCube Key，默认不进 CI） |
+| `pnpm check:human` | 真实人味探针：冷硬悬疑 / 都市现实 / 甜宠言情各生成一章，检查翻译腔、AI 套话、空泛大词、句长均匀度与对白毛边（需 OpenCode/InkCube Key，默认不进 CI） |
+| `pnpm check:cache` | 真实前缀缓存探针：同书两章 system 逐字一致、执笔/评审真实请求缓存命中（需 OpenCode/InkCube Key，默认不进 CI） |
 | `pnpm plugin:validate` / `plugin:checksum` / `plugin:seal` / `plugin:sign` / `plugin:release` / `plugin:pack` | 第三方插件校验 / 包摘要 / 写回校验 / ed25519 清单签名 / 生成 GitHub Release 资产 / `.inkpkg` 打包 |
 | `pnpm check:scale` | 600 章夹具性能基准 |
 | `pnpm cli --help` | Headless CLI：init / generate / lint / count / schema / export / import / report / bundle / restore / submission |
@@ -413,12 +415,12 @@ inkcube/
 
 | 类别 | 当前基线 |
 | --- | --- |
-| Vitest | **890 个测试 / 97 个文件**，全部通过 |
-| 覆盖率 | 语句 **95.22%** / 分支 **88.91%** / 函数 **97.39%** / 行 **96.51%** |
-| Chromium E2E | **85 个**（56 交互 + 14 验收 + 15 视觉基线） |
-| Electron | **6 个**：启动冒烟 + 渲染失败兜底页 + 22 张 1280×900 页面基线 + 1024/1440/1920 布局断言 + IPC 主链路 + 本地兼容模型 P0–P9 生成归档 + 非流式 transport 回归 + 文风雷达页与 `prose.radar` 工具调用 + 修订罗盘页与 `revision.impact` 工具调用；另有 3 个真实模型 opt-in（单章 / 3 章夜航 / 3 章中断续跑，无 key 跳过） |
+| Vitest | **953 个测试 / 104 个文件**，全部通过 |
+| 覆盖率 | 语句 **95.25%** / 分支 **88.95%** / 函数 **97.47%** / 行 **96.53%** |
+| Chromium E2E | **100 个**（71 交互 + 14 验收 + 15 视觉基线） |
+| Electron | **6 个**：启动冒烟 + 渲染失败兜底页 + 22 张 1280×900 页面基线 + 1024/1440/1920 布局断言 + IPC 主链路 + 本地兼容模型 P0–P9 生成归档 + 非流式 transport 回归 + 文风雷达页与 `prose.radar` 工具调用 + 修订罗盘页与 `revision.impact` 工具调用；另有 4 个真实模型 opt-in（单章 / 3 章夜航 / 3 章中断续跑 / 指挥台蓝图与续写闭环，无 key 跳过） |
 | 门控夹具 | 15 门控 × 4 夹具 = **60** |
-| 规则码 | **67 条**（59 条机检 + 8 条 P4 风格评审），blocking **29 条** |
+| 规则码 | **67 条**（59 条机检 + 8 条 P4 风格评审），blocking **28 条** |
 | CI | **15 个 job**：Quality / Test × 3 OS / Coverage / E2E / Electron / 打包与安装冒烟；tag 额外运行 Release job |
 
 真实模型回归（付费 Key 只在进程环境变量）：
@@ -427,23 +429,31 @@ inkcube/
 OPENCODE_API_KEY=... INKCUBE_MATRIX_PROVIDER=opencode pnpm check:providers
 OPENCODE_API_KEY=... pnpm check:onboarding
 OPENCODE_API_KEY=... pnpm check:qa
+OPENCODE_API_KEY=... pnpm check:cache
+OPENCODE_API_KEY=... pnpm check:human
 OPENCODE_API_KEY=... INKCUBE_STYLE_THINKING=on INKCUBE_STYLE_EFFORT=max pnpm check:style
-DEEPSEEK_API_KEY=... xvfb-run -a pnpm exec playwright test \
+DEEPSEEK_TEST_PROVIDER=opencode \
+DEEPSEEK_TEST_BASE_URL=https://opencode.ai/inference/go/openai/v1 \
+DEEPSEEK_TEST_ANTHROPIC_BASE_URL=https://opencode.ai/inference/go/anthropic/v1 \
+DEEPSEEK_TEST_MODEL=deepseek-v4.1-flash DEEPSEEK_API_KEY=... INKCUBE_LLM_API_KEY=... \
+xvfb-run -a pnpm exec playwright test \
   --config playwright.electron.config.ts tests/electron/real-deepseek.spec.ts
+# 指挥台真实闭环：生成蓝图 → 接受 G-B → 从指挥台续写第一章
+xvfb-run -a pnpm exec playwright test \
+  --config playwright.electron.config.ts tests/electron/command-cockpit.spec.ts
+# 可选：DEEPSEEK_TEST_FAMILY=chat|responses|anthropic / _STREAM=0 / _THINKING=off|on|adaptive / _EFFORT=low|high|max
 # 可选：INKCUBE_STYLE_STREAM=0 / INKCUBE_STYLE_THINKING=off / INKCUBE_STYLE_EFFORT=low|high|max
 # 可选：INKCUBE_QA_SCENARIOS=tiny-600-low-stream,standard-2200-low-stream 只跑指定 QA 场景
 # 可选：INKCUBE_QA_REVISE_ROUNDS=2 开启自动修订；默认 0 只测首轮
-# DEEPSEEK_TEST_FAMILY=chat|responses|anthropic / _STREAM=0 / _THINKING=off|on|adaptive / _EFFORT=low|high|max
 ```
 
-**v0.1.53 回归修复与完整 QA（2026-12-13）：**
+**v0.1.59 去 AI 味 / 反文青病（2026-12-14）：**
 
-- **文风雷达**：对话引号统计改为成对扫描，超过 500 字的独白不再被截断；支持 `“”` / `「」` / `『』` / ASCII 双引号，未闭合引号不计入。
-- **修订罗盘**：1:1 改写不再重复计算段落；切换版本/章节/项目会清空旧报告，加载与工具调用带请求令牌；关注引文上限从 500 提到 2,000 字，长锚点不再阻塞整次对比。
-- **插件工具桥**：官方内置插件通过市场升级为 installed 后仍按官方仓库可信，不再误判为第三方；第三方仓库或无 repository 的安装包仍被拒绝。
-- **P4 风格评审**：真实风格包项目强制要求 `styleReview`，缺失时先结构修复、仍缺失则 P4 失败；评审输出预算 16K → 24K，避免 high effort 截断后静默通过；`check:style` 同时校验跑偏稿 deviates 与贴合稿 aligned。真实复跑：跑偏稿 29.5 分 / 5 条 R-S、严格 28.5 分 / 4 条 blocking、贴合稿 113.5 分 / 0 条 R-S / aligned。
-- **真实模型回归**：OpenCode Go `deepseek-v4.1-flash` Provider 矩阵 **27/27**；完整 15 场景 QA 矩阵 **15/15 流水线正确，9 归档 / 6 干净阻断**（300–9000 字、流式/非流式、思考 off/low/high/max、严格风格与两章连续）；自动修订、开书与风格评审结果见发布说明。
-- **测试基线**：Vitest **890 个 / 97 文件**；覆盖率语句 **95.22%** / 分支 **88.91%** / 函数 **97.39%** / 行 **96.51%**；Chromium E2E **85 个**；Electron **6 通过 + 3 真实模型 opt-in 跳过**。
+- **人味指南进入 system**：执笔、评审、章卡、蓝图均新增“AI 味不是词表 / 文青病不是写得美”的完整口径、对照改写与落笔自检，不再只靠“反文青病”一句摘要。
+- **人味体检进 P3/P4/P5**：翻译腔、AI 套话、空泛大词、句长均匀度、对白毛边以确定性统计注入，但明确只作参考，不替代门控；避免模型机械删比喻、短句、口语和方言。
+- **机检翻译腔结构模式**：R-L-13 从“使得 / 对于 / 来说”单词表改为完整结构识别，正常“对于这件事”不再误报；规则包升至 **1.1.0**。
+- **生成弹框修复**：指挥台“生成第 N 章”弹框固定为 680px 窄卡片，1024/1440/1920 下保留左右安全边距，不再贴满视口。
+- **测试基线**：Vitest **953 个 / 104 文件**，覆盖率语句 **95.25%** / 分支 **88.95%** / 函数 **97.47%** / 行 **96.53%**；Chromium E2E **100**；Electron **6 通过 + 4 个真实模型 opt-in 跳过**；E2E、Electron、Provider 矩阵、15 场景 QA 与人味探针结果见发布说明。
 
 > 历史版本说明见 [CHANGELOG](./CHANGELOG.md) 与 [发布说明](./docs/release/)；本节只保留当前版本摘要。
 >
@@ -455,7 +465,7 @@ DEEPSEEK_API_KEY=... xvfb-run -a pnpm exec playwright test \
 
 | 文档 | 回答什么问题 |
 | --- | --- |
-| [需求书](./docs/InkCube-需求书.md) | 做什么、做到什么程度算完成（100 FR / 41 NFR / 15 AC） |
+| [需求书](./docs/InkCube-需求书.md) | 做什么、做到什么程度算完成（100 FR / 42 NFR / 15 AC） |
 | [设计书](./docs/InkCube-设计书.md) | 给谁用、长什么样、怎么用（五区骨架 / 10 个主界面路由 + 插件视图深链 / “墨与光”视觉系统） |
 | [架构书](./docs/InkCube-架构书.md) | 系统边界、进程、服务契约、数据层、安全模型（10 条产品级 ADR；另有 16 条工程 ADR） |
 | [规则书](./docs/InkCube-规则书.md) | **唯一判定权威**：15 门控 / 15 维 150 分 / 67 规则码 / 44 错误码 |
@@ -479,7 +489,7 @@ DEEPSEEK_API_KEY=... xvfb-run -a pnpm exec playwright test \
 | **M3 多智能体** | 8 角色、子代理、夜航、预算 | 夜航连跑 10 章，阻断率 < 25% |
 | **M4 生态** | 插件市场、官方插件、文档与示例 | 第三方插件 ≥ 3 个可用 |
 
-当前版本 **0.1.53** 已覆盖 M0–M2 的主要链路，并补齐 M3 的 headless P0–P9 生成入口；真实 DeepSeek / OpenCode Go 项目完成端到端、300–9000 字 QA 矩阵、开书素材注入、P4 风格评审与 P0–P9 归档验证；M3/M4 持续演进中。
+当前版本 **0.1.59** 已覆盖 M0–M2 的主要链路，并补齐 M3 的 headless P0–P9 生成入口；真实 DeepSeek / OpenCode Go 项目完成端到端、300–9000 字 QA 矩阵、开书素材注入、P4 风格评审与 P0–P9 归档验证；M3/M4 持续演进中。
 
 ---
 

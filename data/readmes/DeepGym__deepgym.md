@@ -30,6 +30,18 @@ DeepGym scores that `return -1` at 0, runs each answer apart from the verifier w
 task allows, and gives a run no verdict when the infrastructure failed rather than the
 policy, so you can keep that run out of training.
 
+## A gym built by an agent
+
+The DeepGym UI shows a gym that Codex built from the python-slugify source with
+[`deepgym build`][build-with-an-agent], next to its QA gate: the reference solution scores
+1.00 on all 31 cases, while an empty answer and five shortcut answers score 0.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/DeepGym/deepgym/main/deepgym/docs/images/build-qa-gate-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/DeepGym/deepgym/main/deepgym/docs/images/build-qa-gate-light.png">
+  <img alt="The DeepGym UI with a gym that Codex built from python-slugify: the gym's files, its task and a passed QA gate" src="https://raw.githubusercontent.com/DeepGym/deepgym/main/deepgym/docs/images/build-qa-gate-light.png">
+</picture>
+
 ## Install
 
 ```bash
@@ -75,7 +87,7 @@ belong in a [sandbox provider][sandboxes].
 | You get | What it does |
 |---|---|
 | A QA gate | Before you train, `deepgym qa` attacks each environment with answers that should earn nothing: empty, stubbed or reward-hacking ones, depending on the task. If any of them earns reward, the environment fails ([QA gate][qa-gate]) |
-| No verdict on infrastructure failures | When the provider or network fails (but for some failures on a [Windows desktop][windows-desktops] once the agent has acted, and two in a CLI run: one that holds up the polls of a run with no deadline for two minutes while the host is awake, and a poll the sandbox provider garbled once the CLI started or after an earlier step: see [agent harnesses][agents]), or the sandbox or verifier fails before the answer is in play, the run gets no verdict in place of a 0. The trainer integrations keep it out of training where the trainer allows ([reward contract][reward-contract]) |
+| No verdict on infrastructure failures | When the provider or network fails (but for some failures on a [desktop][desktop-failures] once the agent's first action is sent, and two in a CLI run: one that holds up the polls of a run with no deadline for two minutes while the host is awake, and a poll the sandbox provider garbled once the CLI started or after an earlier step: see [agent harnesses][agents]), or the sandbox or verifier fails before the answer is in play, the run gets no verdict in place of a 0. The trainer integrations keep it out of training where the trainer allows ([reward contract][reward-contract]) |
 | Traces | Agent episodes are recorded step by step with their provenance, token usage and cost, and exported as JSONL, Parquet rows for verl and TRL, or ATIF, the Agent Trajectory Interchange Format ([traces][traces]) |
 | The DeepGym UI | A local web app: browse environments, score solutions on any provider, replay episodes step by step with screenshots, and read QA reports ([DeepGym UI][ui]) |
 
@@ -259,7 +271,7 @@ The rules are in [the reward contract][reward-contract], [the QA gate][qa-gate] 
 |---|---|
 | Environments | 38 built-ins with 29 coding tasks, 5 computer-use desktops with 8 seeded variants each, 2 tool-use tasks and 2 cyber tasks ([list][built-ins]). Single-turn, multi-turn (one live sandbox per episode, from Python or over HTTP) and computer use (screenshots in, mouse and keyboard out, scored on the state the agent leaves) |
 | Benchmarks | SWE-bench Pro, Terminal-Bench 2.0 and any other Harbor dataset, BigCodeBench, HumanEval, MBPP, EvalPlus, MiMo-V2.6-RL code tasks, CyberGym, and 16 OSWorld LibreOffice tasks ([importers][importers]); `MixedEnvironment` puts several behind one reward function |
-| Sandboxes | Docker, Apple container, Daytona (cloud or self-hosted), Modal and E2B; `local` for development. Desktop tasks need Daytona ([sandboxes][sandboxes]) |
+| Sandboxes | Docker, Apple container, Daytona (cloud or self-hosted), Modal and E2B; `local` for development. Linux desktops run on E2B or Daytona; Windows desktops need Daytona ([sandboxes][sandboxes]) |
 | Agents | Claude Code and Codex CLI inside the sandbox, Anthropic and OpenAI computer-use and API tool agents, with turn, time and cost budgets ([agents][agents]) |
 | Training and eval | [verl][verl] (reward function and agent loops), [TRL][trl], [OpenRLHF][openrlhf], [Axolotl][axolotl], [lm-evaluation-harness][lm-eval], `RewardFunction` for your own loop, and a Gymnasium-style `reset`/`step` API |
 | Authoring | `deepgym new`, `check` and `qa`, controls, mutation testing and approvals ([authoring][authoring], [verifiers][verifiers]); Hugging Face Hub sharing |
@@ -273,6 +285,7 @@ The rules are in [the reward contract][reward-contract], [the QA gate][qa-gate] 
 | Extra | Adds |
 |---|---|
 | `deepgym[daytona]`, `deepgym[modal]`, `deepgym[e2b]` | Those sandbox providers |
+| `deepgym[e2b-desktop]` | Linux desktops on E2B |
 | `deepgym[server]` | `deepgym serve` and the DeepGym UI (`deepgym console`) |
 | `deepgym[hf]` | Hugging Face Hub sharing and dataset loaders |
 | `deepgym[lm_eval]` | lm-evaluation-harness tasks |
@@ -287,7 +300,7 @@ The same pages, with search, are at [deepgym.io/docs](https://deepgym.io/docs).
 | Topic | Pages |
 |---|---|
 | Start here | [Core concepts][concepts] (how a run moves through environment, sandbox, verifier and trainer), [examples][examples] (every integration and workflow as code), [CLI reference][cli] (every `deepgym` command and its main flags) |
-| Environments | [Built-ins][built-ins], [importers][importers], [sessions][sessions], [computer use][computer-use] |
+| Environments | [Built-ins][built-ins], [importers][importers], [sessions][sessions], [computer use][computer-use], [run in Harbor][run-in-harbor] |
 | Authoring | [New, check, qa][authoring], [verifiers][verifiers], [the QA gate][qa-gate], [approvals][approvals] |
 | Training | [The reward contract][reward-contract], [rubric judge][rubric], [verl][verl], [TRL][trl], [OpenRLHF][openrlhf], [Axolotl][axolotl], [lm-eval][lm-eval] |
 | Running | [Sandboxes][sandboxes], [agents][agents], [DeepGym UI][ui], [API server][api-server] |
@@ -320,14 +333,16 @@ Commercial use needs a license: [contact@deepgym.io](mailto:contact@deepgym.io).
 [rubric]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/training/rubric-judge.md
 [built-ins]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/environments/built-ins.md
 [importers]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/environments/importers.md
+[run-in-harbor]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/environments/run-in-harbor.md
 [computer-use]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/environments/computer-use.md
-[windows-desktops]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/environments/computer-use.md#windows-desktops
+[desktop-failures]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/environments/computer-use.md#desktop-failures
 [sessions]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/environments/sessions.md
 [agents]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/agent-harnesses.md
 [authoring]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/authoring/new-check-qa.md
 [verifiers]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/authoring/verifiers.md
 [qa-gate]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/authoring/qa-gate.md
 [approvals]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/authoring/approvals.md
+[build-with-an-agent]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/authoring/build-with-an-agent.md
 [verl]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/training/verl.md
 [trl]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/training/trl.md
 [openrlhf]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/training/openrlhf.md

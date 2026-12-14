@@ -8,27 +8,29 @@ Metal and CUDA itself.
 ### Train a small model on your own private data, on your own machine, checked by real tools
 
 If a training step does not fit your memory limit, frugl refuses before it
-runs and names the line that would make it fit.
+runs and names the line that would make it fit ([demo](#will-training-fit)).
 
 Today frugl fine-tunes small dense text models such as SmolLM2, Qwen3,
-Llama 3.2 and Gemma 3, on a Mac, on Linux or on an NVIDIA GPU. The "checked by
-real tools" part is coming next: GRPO, which trains on scores from tools such
-as a compiler or a test suite.
+Llama 3.2 and Gemma 3, on a Mac, on Linux or on an NVIDIA GPU. For the "checked
+by real tools" part, frugl trains with GRPO on scores from a command you write,
+such as a compiler or a test suite. A [small example](docs/guide.md#training-with-a-reward-grpo)
+teaches SmolLM2-135M-Instruct to add two-digit numbers in about 6 minutes on a
+fanless MacBook Air, after the download.
+
+Here `frugl new --grpo` writes the program of that example and frugl trains
+it. `reward.py` scores each reply 1 if its last number is the sum and 0 if
+not:
+
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/frugl-grpo-phone.svg">
+  <img src="assets/frugl-grpo.svg" width="830" alt="A terminal: frugl new --grpo --lora 16 writes a GRPO training program for SmolLM2-135M-Instruct, with a reward line that runs python3 reward.py. A small diff sets 50 steps and an evaluation on the 20 test prompts every 25. Training, sped up 60x, prints the mean reward of each step, and the mean reward on the test prompts goes from 0.0563 before training to 0.1812 after 25 steps and 0.4688 after 50. Asked 'What is 41 + 56?', the downloaded model writes 41 + 56 = 97 and keeps going to 97 + 56 = 143. The trained model answers '41 + 56 = 97.'">
+</picture>
+
+*Training is sped up 60x and the waits for compiling are cut short. The question was picked from the 10 test prompts that the trained model answers right at temperature 0. Before training it answered none of the 20 right.*
 
 **[Check if training fits](https://ambujone.github.io/frugl/)** in your browser,
 with the Hugging Face id of a Llama, Mistral, Qwen2.5, Qwen3 or text-only Gemma 3
 model of up to about 8B. Or **[try frugl on your computer in 5 minutes](#try-it-in-5-minutes)**.
-
-Here a small chat model learns to talk like a pirate. Training doesn't fit the
-450 MiB limit at first, so frugl stops and names the line to add. With that
-line it fits:
-
-<picture>
-  <source media="(max-width: 600px)" srcset="assets/frugl-demo-phone.svg">
-  <img src="assets/frugl-demo.svg" width="830" alt="A terminal: frugl new writes SmolLM2-135M-Instruct as a program and a small edit adds a trainable gain to each MLP neuron. frugl plan refuses the training step at 450 MiB, 34 MiB over, and names the allow line that makes it fit. With that line it plans 447 MiB instead of 1.13 GiB. After a short fine-tune on 207 pirate chats, the model answers 'Where should I go on holiday?' with 'Arr, I recommend the island of Tortuga, matey, where the gold doubloons are worth a king's ransom.'">
-</picture>
-
-*Training and compiling are sped up, and the question was picked from 10. Only a small part added to the model is trained. The 447 MiB is frugl's plan for a training step, and the whole process peaked at 623 MB.*
 
 [![Open in Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/code/adwee59412/frugl-quickstart)
 
@@ -110,7 +112,7 @@ M4 Mac. This downloads SmolLM2-135M-Instruct (269 MB), a small chat model.
 the replies in 207 pirate chats that come with frugl:
 
 ```
-curl -fL --retry 5 --fail-early -C - --create-dirs -o "smol/#1" \
+curl -fL --retry 5 --retry-all-errors --fail-early -C - --create-dirs -o "smol/#1" \
   "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/resolve/main/{config.json,model.safetensors,tokenizer.json,tokenizer_config.json}" &&
 frugl new smol/config.json --lora 16 --chat -o smol/pirate.frugl
 cp examples/chat/train.jsonl examples/chat/val.jsonl smol/
@@ -125,13 +127,32 @@ Arr, choose a port on the open sea, or a small island on the mainland.
 
 Before, the same model said "Where to go on holiday can vary greatly depending
 on your preferences, budget, and interests." The question is not in the chats
-it learned from. On an M4 MacBook Air the 100 steps took 48 seconds, after 49
-seconds of compiling the first time. On a 4-CPU Linux machine without a GPU
-they took 4 to 6 minutes. With an NVIDIA GPU and `nvcc` from the CUDA toolkit,
-add `--backend cuda` to the `train` and `chat` lines. If the download stops,
-run the command again and it picks up where it stopped.
+it learned from. On an M4 MacBook Air the 100 steps took 48 seconds, after 14
+seconds of compiling the first time. On a free 4-CPU Kaggle machine without a
+GPU they took 9 to 14 minutes, after 1.5 to 2.5 minutes of compiling. With an
+NVIDIA GPU and `nvcc` from the CUDA toolkit, add `--backend cuda` to the
+`train` and `chat` lines. If the download stops, run the command again and it
+picks up where it stopped.
 
-**4. Use your own data.** Put your conversations in `smol/train.jsonl`,
+**4. Run it in Ollama.** `frugl export --gguf` writes the fine-tuned model
+as one GGUF file, which [Ollama](https://ollama.com/download) can run:
+
+```
+frugl export smol/pirate.frugl --load pirate.ck --merge-lora --gguf -o pirate.gguf
+cat > Modelfile <<'EOF'
+FROM ./pirate.gguf
+SYSTEM You are a helpful AI assistant named SmolLM, trained by Hugging Face
+PARAMETER temperature 0
+EOF
+ollama create pirate -f Modelfile
+ollama run pirate "Where should I go on holiday?"
+```
+
+In Ollama 0.40.21 on an M4 MacBook Air it gave the same reply as `frugl chat`.
+[Use your model in Ollama](docs/guide.md#use-your-model-in-ollama) explains
+the Modelfile and which models export this way.
+
+**5. Use your own data.** Put your conversations in `smol/train.jsonl`,
 one a line in the format of OpenAI's chat API. Put a few others in
 `smol/val.jsonl`, which frugl uses to check the model on chats it does not
 learn from:
@@ -145,7 +166,7 @@ For longer ones, add `--context 512` to the `frugl new` line. The
 [guide](docs/guide.md#fine-tuning-on-conversations) covers system messages and
 tool calls.
 
-**5. Chat with it.** Leave out `echo` to keep talking, and press Ctrl-D when
+**6. Chat with it.** Leave out `echo` to keep talking, and press Ctrl-D when
 you are done:
 
 ```
@@ -160,6 +181,25 @@ wrong. To try the pirate model without training it, run
 
 [docs/guide.md](docs/guide.md) covers every command, the other examples,
 checkpoints and the data formats.
+
+## For teams
+
+frugl can train a small model for one of your team's tasks, on hardware you
+own, so your data stays on your machines. Your own checker scores the model's
+answers: a test suite, a compiler or a sanitizer. You get a report that
+compares the model before and after training.
+
+Early pilots are free, with 3 slots in January. I help set up your checker and
+guide the training run. In return I ask for a feedback call and a short case
+study that you approve before anything is published. frugl trains small dense
+text models only (see [Limits](#limits)).
+
+[examples/grpo](examples/grpo) shows the idea at its smallest, with a Python
+script that checks sums. [examples/memsafe](examples/memsafe) is a checker for
+fixes to memory-safety bugs in C, built on clang and AddressSanitizer.
+
+To ask for a pilot, open a
+[free pilot request](https://github.com/ambujone/frugl/issues/new?template=pilot_request.yml).
 
 ## When to use something else
 
@@ -207,6 +247,17 @@ Older versions are on the
 [releases page](https://github.com/ambujone/frugl/releases).
 
 ## Will training fit?
+
+In this demo a small chat model learns to talk like a pirate. Training
+doesn't fit the 450 MiB limit at first, so frugl stops and names the line to
+add. With that line it fits:
+
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/frugl-demo-phone.svg">
+  <img src="assets/frugl-demo.svg" width="830" alt="A terminal: frugl new writes SmolLM2-135M-Instruct as a program and a small edit adds a trainable gain to each MLP neuron. frugl plan refuses the training step at 450 MiB, 34 MiB over, and names the allow line that makes it fit. With that line it plans 447 MiB instead of 1.13 GiB. After a short fine-tune on 207 pirate chats, the model answers 'Where should I go on holiday?' with 'Arr, I recommend the island of Tortuga, matey, where the gold doubloons are worth a king's ransom.'">
+</picture>
+
+*Training and compiling are sped up, and the question was picked from 10. Only a small part added to the model is trained. The 447 MiB is frugl's plan for a training step, and the whole process peaked at 623 MB.*
 
 Without `--task`, `frugl fit` plans a full fine-tune, which updates every
 weight:
@@ -600,8 +651,8 @@ adds is one budget for the params, the optimizer state and the packed
 buffers together, and a compile error with a report when the step cannot
 fit.
 
-The part that the demo at the top adds to the model is the feed-forward part of
-[(IA)³](https://arxiv.org/abs/2205.05638), which Hugging Face PEFT also has.
+The part that the [pirate demo](#will-training-fit) adds to the model is the
+feed-forward part of [(IA)³](https://arxiv.org/abs/2205.05638), which Hugging Face PEFT also has.
 
 ## Docs and roadmap
 

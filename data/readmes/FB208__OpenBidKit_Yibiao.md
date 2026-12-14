@@ -174,6 +174,8 @@
 
 桌面客户端代码位于 `client/`，建议使用 Node.js 22；调试 Open XML 功能或本地打包还需要安装 .NET 10 SDK。
 
+首次运行 `npm run dev` 或本地打包时，会自动下载源码并编译招标 PDF 转 Word 工具 `mutool`，需要 Git 和网络连接。后续按架构复用本地产物。Windows x64 需安装 Visual Studio 2022 的「使用 C++ 的桌面开发」工作负载（含 v143 工具集和 Windows SDK），macOS 需安装 Xcode Command Line Tools。
+
 ### 安装与启动
 
 ```powershell
@@ -256,6 +258,7 @@ AI 标书还处于初级阶段，一片蓝海，友商团结起来，才能把 A
 - 感谢所有用户的支持与信任
 - 特别鸣谢 <a href="https://linux.do/" rel="nofollow">linuxdo</a> 佬友们的支持与鼓励
 - 感谢以下开源项目：[antvis/Infographic](https://github.com/antvis/Infographic)、[wheresryan22/anatomy](https://github.com/wheresryan22/anatomy)、[cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design)
+- 招标文件 PDF 转 Word 使用 [ArtifexSoftware/mupdf](https://github.com/ArtifexSoftware/mupdf) 提供的 `mutool` 工具。
 
 
 ### 🦞非开发人员贡献

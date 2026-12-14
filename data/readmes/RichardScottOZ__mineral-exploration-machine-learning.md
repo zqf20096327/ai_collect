@@ -271,8 +271,12 @@ Suggestions welcome: open a discussion, issue or pull request.
 * [Sub3DNet1.0: a deep-learning model for regional-scale 3D subsurface structure mapping](https://gmd.copernicus.org/articles/14/3421/2021/)
 
 ## Stratigraphy
+* [geolex](https://github.com/earthhistoryviz/geolex) -> Geolex allows you to deploy a lexicon site for a single geographic region
+ * [website](https://geolex.org)
+ * [USGS geolex](https://ngmdb.usgs.gov/Geolex) - separate USGS lexicon
 * [Predicatops](https://github.com/JustinGOSSES/predictatops) -> Stratigraphic predication designed for hydrocarbon
 * [stratal-geometries](https://github.com/jessepisel/stratal-geometries) -> Predicting Stratigraphic Geometries from Subsurface Well Logs
+
 
 ## Structural
 * [APGS](https://github.com/ondrolexa/apsg) -> Structural geology package
@@ -324,6 +328,7 @@ Suggestions welcome: open a discussion, issue or pull request.
   * [paper](https://www.sciencedirect.com/science/article/pii/S0098300425002468?via%3Dihub)
 * [Paleocoordinates Calculator](https://zenodo.org/records/19332776) -> A user-friendly online tool for paleocoordinate calculation and 3D visualization 
   * [paper](https://www.nature.com/articles/s41598-026-46309-z#ref-CR30)
+* [pyyBasinSubs[(https://github.com/GeoLarryLai/pyBasinSubs) -> 1D and 2D backstripping and decompaction basin analysi
   
 ## Geophysics
 ### General
@@ -1199,9 +1204,4 @@ https://pubs.usgs.gov/of/2005/1294/e/OF05-1294-E.pdf
 * [Geology of Paraguay](https://www.geologiadelparaguay.com.py/Mapas.htm)
 ### Peru
 * [Ingemmet GeoPROMINE](https://ingemmet-peru.maps.arcgis.com/apps/webappviewer/index.html?id=95abc980a2ad441191fde60d66266d2b) -> Geological Survey of Peru
- * [GeoMAPE](https://ingemmet-peru.maps.arcgis.com/apps/webappviewer/index.html?id=6581aa545eca4547acdc1fc7136f1fcd)
-### Uruguay
-* [Dimage](http://visualizadorgeominero.dinamige.gub.uy/DINAMIGE_mvc2/)
-
-## Europe
-* [EGDI](https://www.europe-geology.eu/) -> European Geological Data Infrastructure Pan-European geological data portal with 800+ map layers including mineral occurrences and cr
+ * [GeoMAPE](https://ingemmet-per

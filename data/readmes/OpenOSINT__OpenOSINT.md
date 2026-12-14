@@ -45,9 +45,17 @@ Checks: email OK, registration OK (passive)
 
 Real output, trimmed and re-wrapped. More commands: [CLI reference](https://openosint.tech/docs/cli/) · [install guide](https://openosint.tech/docs/install/).
 
+**Optional: live search results.** `uvx openosint setup brightdata` connects [Bright Data](https://get.brightdata.com/openosint-signup?sid1=readme&sid2=setup&utm_source=openosint&utm_medium=readme&utm_campaign=setup)¹ so `search_dorks_live` and `search_footprint` return live Google results (free tier; the target is sent to Bright Data).
+
 ### Not a developer?
 
 The same engine powers the OpenOSINT Investigator Board, a hosted case board for investigators: company lookups with sources, confirmed connections and a signed PDF report. See a sample case rebuilt from public records: [Azerbaijani Laundromat](https://app.openosint.tech/cases/azerbaijani-laundromat?utm_source=github&utm_medium=readme). For a one-off check on a company, website or email sender, use [Quick check](https://app.openosint.tech/check?utm_source=github&utm_medium=readme) in the browser; the first check is free, no account needed.
+
+After a successful investigation, OpenOSINT shows one short note about the Investigator Board, once per session (in the web UI until you dismiss it). Nothing is sent anywhere unless you click the link. `OPENOSINT_NO_BOARD_INVITE=1`, in the environment or in `config.env`, turns it off; it is off already with Ollama, and with an OpenAI-compatible endpoint unless that endpoint is a well-known hosted API such as api.openai.com.
+
+## Guides
+
+By the maintainer: [AI OSINT Complete Kit (v2)](https://tommasodev.gumroad.com/l/ai-osint-complete-kit) (paid): the 42-page Operator's Playbook, a 31-prompt pack and one real case walkthrough · [Free starter prompts](https://tommasodev.gumroad.com/l/free-osint-prompts)
 
 ## What you can do
 
@@ -73,9 +81,9 @@ What it can look up. Per-tool docs: [openosint.tech/tools](https://openosint.tec
 | [`search_censys`](https://openosint.tech/tools/#search_censys) | Hosts and certificates | Yes |
 | [`search_virustotal`](https://openosint.tech/tools/#search_virustotal) | URL, domain and IP reputation | Yes |
 | [`search_abuseipdb`](https://openosint.tech/tools/#search_abuseipdb) | IP abuse reports | Yes |
-| [`search_dorks_live`](https://openosint.tech/tools/#search_dorks_live) | Live dork results via [Bright Data SERP API](https://get.brightdata.com/jx2wfi?sid1=readme&sid2=setup&sid3=search_dorks_live&utm_source=openosint&utm_medium=readme&utm_campaign=setup&utm_content=search_dorks_live)¹ | Yes |
-| [`search_footprint`](https://openosint.tech/tools/#search_footprint) | Web footprint via [Bright Data SERP API](https://get.brightdata.com/jx2wfi?sid1=readme&sid2=setup&sid3=search_footprint&utm_source=openosint&utm_medium=readme&utm_campaign=setup&utm_content=search_footprint)¹ | Yes |
-| [`scrape_url`](https://openosint.tech/tools/#scrape_url) | Page content via [Bright Data Web Unlocker](https://get.brightdata.com/openosint-unlocker?sid1=readme&sid2=setup&sid3=scrape_url&utm_source=openosint&utm_medium=readme&utm_campaign=setup&utm_content=scrape_url)¹ (touches target) | Yes |
+| [`search_dorks_live`](https://openosint.tech/tools/#search_dorks_live) | Live dork results via [Bright Data SERP API](https://openosint.tech/docs/bright-data/) | Yes |
+| [`search_footprint`](https://openosint.tech/tools/#search_footprint) | Web footprint via [Bright Data SERP API](https://openosint.tech/docs/bright-data/) | Yes |
+| [`scrape_url`](https://openosint.tech/tools/#scrape_url) | Page content via [Bright Data Web Unlocker](https://openosint.tech/docs/bright-data/) (touches target) | Yes |
 | [`search_username`](https://openosint.tech/tools/#search_username) | Username across platforms (sherlock; noisy) | No |
 | [`search_email`](https://openosint.tech/tools/#search_email) | Accounts tied to an email (holehe; noisy) | No |
 | [`search_domain`](https://openosint.tech/tools/#search_domain) | Subdomains (sublist3r; noisy) | No |

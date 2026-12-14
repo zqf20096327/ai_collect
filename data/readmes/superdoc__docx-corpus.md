@@ -5,13 +5,13 @@
 <h1 align="center">docx-corpus</h1>
 
 <p align="center">
-  736K+ real Word documents from the public web, classified and open.
+  1.1M+ real Word documents from the public web, classified and open.
   <br>
   Built by <a href="https://superdoc.dev">SuperDoc</a> · <a href="https://docxcorp.us">docxcorp.us</a> · <a href="https://huggingface.co/datasets/superdoc-dev/docx-corpus">Hugging Face</a> · <a href="https://api.docxcorp.us/stats">API</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/superdoc/docx-corpus/releases"><img src="https://img.shields.io/github/v/release/superdoc/docx-corpus?filter=cdx-filter-v*&label=cdx-filter" alt="CDX Filter"></a>
+  <a href="https://github.com/superdoc/docx-corpus/releases"><img src="https://img.shields.io/github/v/release/superdoc/docx-corpus?label=release" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-yellow.svg" alt="Code license: MIT"></a>
   <a href="https://opendatacommons.org/licenses/by/1-0/"><img src="https://img.shields.io/badge/data-ODC--BY_1.0-blue.svg" alt="Data license: ODC-BY 1.0"></a>
 </p>
@@ -26,15 +26,28 @@ wget --content-disposition -i manifest.txt -P ./corpus/
 
 Metadata, the API and the [Hugging Face dataset](https://huggingface.co/datasets/superdoc-dev/docx-corpus) are open. Without a key, file downloads are limited to 100 requests per UTC day per IPv4 address or IPv6 /64, and every `GET` counts, including failed and range requests.
 
-## Quick start
+## Used by
 
-Requires [Bun](https://bun.sh) and Docker. `bun run corpus --help` lists every command, and [CONTRIBUTING.md](CONTRIBUTING.md) covers development.
+<!-- used-by:start -->
+- [Apryse](https://apryse.com): compared its DOCX-to-PDF conversion with LibreOffice on corpus files.
+- [Cowork-Gym (arXiv 2610.17670)](https://arxiv.org/abs/2610.17670): lists the corpus among the data sources for its synthesized work environments.
+- [docx4j (Plutext)](https://github.com/plutext/docx4j): scored its PDF output against Word on 400 neurotic_docx_bench documents.
+- [Marin](https://github.com/marin-community/marin): adds English text from the corpus to its open foundation-model data pipeline.
+- [OfficeIMO](https://github.com/EvotecIT/OfficeIMO): scores its Word output against Microsoft Word on neurotic_docx_bench fixtures.
+- [OS-Helix (arXiv 2610.22234)](https://arxiv.org/abs/2610.22234): lists the corpus among the data sources for its computer-use agent tasks.
+- [Univer](https://github.com/dream-num/univer): checked its Word pagination on multi-page documents from the corpus.
+- [Wordcraft](https://github.com/storytold/wordcraft): measured its document compare against Word on 100 neurotic_docx_bench pairs.
+
+[See all 48 projects built on the corpus](https://docxcorp.us/built-on).
+<!-- used-by:end -->
+
+## Verify the work
+
+The pipeline runs on our infrastructure, and the code is here so you can check it. Requires [Bun](https://bun.sh). [CONTRIBUTING.md](CONTRIBUTING.md) says how to run the checks.
 
 ```bash
 bun install
-cp .env.example .env
-docker compose up -d
-bun run corpus status
+bun run lint && bun run typecheck && bun test
 ```
 
 ## Takedown requests

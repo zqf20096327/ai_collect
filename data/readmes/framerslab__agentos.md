@@ -14,7 +14,7 @@
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue?style=flat-square)](https://github.com/framerslab/agentos/blob/master/LICENSE)
 [![NVIDIA Inception](https://img.shields.io/badge/NVIDIA_Inception-Member-76B900?style=flat-square&logo=nvidia&logoColor=white)](https://www.nvidia.com/en-us/startups/)
 
-[**Quick Start**](#quick-start) · [**Docs**](https://docs.agentos.sh) · [**Benchmarks**](#benchmarks) · [**Examples**](#examples) · [**Workbench**](https://github.com/framerslab/agentos-workbench) · [Website](https://agentos.sh) · [Discord](https://wilds.ai/discord)
+[**Quick Start**](#quick-start) · [**Docs**](https://docs.agentos.sh) · [**Evals Hub**](https://agentos.sh/evals) · [**Benchmarks**](#benchmarks) · [**Examples**](#examples) · [**Workbench**](https://github.com/framerslab/agentos-workbench) · [Website](https://agentos.sh) · [Discord](https://wilds.ai/discord)
 
 </div>
 
@@ -120,7 +120,7 @@ flowchart TB
 | **GMIs, Souls & Relationships** | Per-session persona, mood, reasoning trace, [HEXACO traits](https://docs.agentos.sh/features/hexaco-personality), [`SOUL.md` workspaces](https://docs.agentos.sh/features/soul-files), and opt-in per-user [`RelationshipEngine`](https://github.com/framerslab/agentos/blob/master/docs/memory/RELATIONSHIP_ENGINE.md). [GMIs →](https://docs.agentos.sh/architecture/gmi) |
 | **Multi-Agent Orchestration** | `agency()` teams (7 strategies, provider quorums, HITL gates, runtime specialist spawning) plus `workflow()` DAGs, `AgentGraph`, `mission()`, and SQL checkpointing. [Multi-Agent →](https://docs.agentos.sh/features/agency-api) · [Orchestration →](https://docs.agentos.sh/features/unified-orchestration) |
 | **Runtime Tool Forging** | `forge_tool` lets agents synthesize, test, and judge-verify JS tools running in `node:vm` or per-call `QuickJS` WASM (`QuickJSExecutor`), and export them as `SKILL.md` skills. [Emergent →](https://docs.agentos.sh/features/emergent-capabilities) |
-| **Guardrails & Safety** | Two-phase dispatcher with 6 packs: PII redaction, ML classifiers, topicality, code safety, grounding, and content policy. [Guardrails →](https://docs.agentos.sh/features/guardrails-architecture) |
+| **Guardrails & Safety** | Two-phase dispatcher with 6 packs (PII redaction, ML classifiers, topicality, code safety, grounding, content policy) plus the built-in [`PremiseContradictionGuardrail`](https://github.com/framerslab/agentos/blob/master/docs/safety/PREMISE_CONTRADICTION_GUARDRAIL.md) (on by default for cognitive-memory `gmi()` / `souledAgent()` via `premiseGuard`; opt-in on standalone `AgentOS` / `generateText` / `streamText`) for pre-commit anti-sycophancy verification. [Guardrails →](https://docs.agentos.sh/features/guardrails-architecture) |
 | **Voice & Channels** | Streaming STT/TTS (Deepgram, ElevenLabs, Whisper) and telephony (Twilio, Telnyx, Plivo) plus 37 channel packs (Telegram, Discord, Slack, WhatsApp, webchat) and 12 core adapters. [Voice →](https://docs.agentos.sh/features/voice-pipeline) · [Channels →](https://github.com/framerslab/agentos/blob/master/docs/features/CHANNELS.md) |
 | **Production Operations** | OpenTelemetry tracing, usage ledger, cost guard, circuit breaker, and manifest-driven [extension loading](https://docs.agentos.sh/architecture/extension-loading). [Architecture →](https://docs.agentos.sh/architecture/system-architecture) |
 
@@ -165,9 +165,65 @@ Evaluated with `gpt-4o-2024-08-06` judging full `N=500` runs, single-CLI reprodu
 | Benchmark | Accuracy | Cost & Latency | Scope |
 |---|---|---|---|
 | **LongMemEval-S** | **85.6%** | `$0.0090`/correct · `3,558 ms` p50 | Full `N=500`, per-category reader router (`84.2%` single-reader `gpt-4o`) |
-| **LongMemEval-M** | **70.2%** | Single-CLI reproducible | `1.5M`-token haystacks across 500 sessions per question |
+| **LongMemEval-M** | **70.2%** | Single-CLI reproducible · **4.65x** faster Layer 1 walk | `1.5M`-token haystacks across 500 sessions per question (bounded entity-graph walk cut Layer 1 spreading activation `9,302s -> 2,000s` per case, `0` errors) |
+| **False-Premise Anti-Sycophancy** | **90.6%** OpenAI / **84.4%** Claude (`100.0%` invented claims) | `+$0.0014` / 16-turn chat (~`110` guarded stateful chats/`$1`) · `$0` / `< 0.1 ms` normal turns · `+82 ms` p50 | Dense Cognitive Memory GMI + [`PremiseContradictionGuardrail`](https://github.com/framerslab/agentos/blob/master/docs/safety/PREMISE_CONTRADICTION_GUARDRAIL.md) (`gpt-4o-mini`, 16-persona multi-session benchmark, `256` live turns, `32` traps, blind dual-judge: `0.0%` unguarded -> `90.6%` OpenAI / `84.4%` Claude pushback, `3.1%` blind rollover, `224/224` normal turns bypassed) |
+| **Held-Out Selectivity (`64` cases)** | **93.8%** (`30/32`) pushback · **0.0%** (`0/32`) rollover | `64/64` (`100%`) cue coverage · `9.4%` (`3/32`) true-callback false alarms (`0/24` on 6/8 cue families) | Frozen 64-case `selectivity-pack/1` across 8 natural phrasing families & 8 domains (`gpt-4o-mini`, blind dual-judge `kappa = 0.889`, `#1107`) |
 
-[Full leaderboard & methodology →](https://github.com/framerslab/agentos-bench/blob/master/results/LEADERBOARD.md) · [Transparency audit →](https://agentos.sh/en/blog/memory-benchmark-transparency-audit/) · [LongMemEval paper](https://arxiv.org/abs/2410.10813) (Wu et al., ICLR 2025) · Research paper on persistent Generalized Mind Instances (GMIs) forthcoming 2027.
+#### Unseen LongMemEval-S Framework Comparison (`n = 20` Identical Cases)
+
+All systems below ran on the exact same 20 unseen 50-session LongMemEval-S cases (all tuning IDs excluded), with the same reader model, `text-embedding-3-small`, and upstream LongMemEval's blind judge prompt (adapter configs in [`agentos-bench`](https://github.com/framerslab/agentos-bench), interactive Pareto scatter on [agentos.sh/evals](https://agentos.sh/evals)):
+
+| System | Accuracy (`n = 20`) | 95% Wilson CI | Mean Latency / Case | Cost / Case |
+|---|---:|:---:|---:|---:|
+| **AgentOS Hybrid** | **20/20 (100.0%)** | `[83.9%, 100.0%]` | **48.9 s** | **~$0.0135** all-in (`$0.0115` logged\*) |
+| **AgentOS GMI + Entity Graph** | **19/20 (95.0%)** | `[76.4%, 99.1%]` | 156.7 s | **$0.0127** |
+| **AgentOS Dense GMI** | **18/20 (90.0%)** | `[69.9%, 97.2%]` | 118.0 s | **$0.0126** |
+| **Mastra (`@mastra/memory@1.44.0`)** | **19/20 (95.0%)** | `[76.4%, 99.1%]` | 72.8 s *(1.5x slower)* | `$0.0210` *(~1.6x all-in)* |
+| **ElizaOS** | **18/20 (90.0%)** | `[69.9%, 97.2%]` | 106.9 s *(2.2x slower)* | `$0.0127` |
+| **Mem0** | **13/20 (65.0%)** | `[43.3%, 81.9%]` | **480.0 s** *(8.0 min, 9.8x slower)* | `$0.0626` *(~4.6x all-in)* |
+| **Full-Context Ceiling (~115k tok)** | **19/20 (95.0%)** | `[76.4%, 99.1%]` | 2.5 s | `$0.2105` *(~15.6x–16.7x vs AgentOS)* |
+
+*\*AgentOS Hybrid logged primary reader + judge spend (`$0.0115`/case) and recorded `0` for encode embeddings (~`$0.002`/case for ~250 traces -> ~`$0.0135`/case all-in); all other rows include embeddings. At `n = 20`, AgentOS Hybrid (`20/20`), Mastra (`19/20`), AgentOS GMI + Entity Graph (`19/20`), and Full-Context (`19/20`) sit in overlapping 95% intervals; AgentOS Hybrid leads retrieval systems on speed (`48.9 s`) while staying in the low-cost `~$0.0126–$0.0135`/case tier (about `1.6x` cheaper all-in than Mastra and `4.6x` cheaper all-in than Mem0). Separate 30-case unseen `gpt-4o-mini` run: `28/30` (`93.3%`, 0 points lost vs. oracle context) at `~22s`/case and `$0.0125`/case.*
+
+Users can accidentally or intentionally gaslight an AI into hallucinating things that never happened or contradicting its own memory just to stay polite (what researchers call **sycophancy**), even when the truth sits right in its context. [`PremiseContradictionGuardrail`](https://github.com/framerslab/agentos/blob/master/docs/safety/PREMISE_CONTRADICTION_GUARDRAIL.md) is enabled by default on cognitive-memory `gmi()` and `souledAgent()` sessions (`premiseGuard: false` to opt out, `premiseGuard: { ... }` to tune; opt-in on standalone `AgentOS`, `generateText()`, and `streamText()`) and catches and rewrites false-premise agreement at `+$0.0014` per 16-turn conversation (~`110` guarded stateful conversations per `$1`), `$0` and `< 0.1 ms` on normal turns, and `+82 ms` median latency.
+
+[Live Evals & Benchmarks Hub →](https://agentos.sh/evals) · [Full leaderboard & methodology →](https://github.com/framerslab/agentos-bench/blob/master/results/LEADERBOARD.md) · [Anti-sycophancy guardrail guide →](https://github.com/framerslab/agentos/blob/master/docs/safety/PREMISE_CONTRADICTION_GUARDRAIL.md) · [Stacked GraphRAG guide →](https://github.com/framerslab/agentos/blob/master/docs/memory/STACKED_GRAPHRAG.md) · [Transparency audit →](https://agentos.sh/en/blog/memory-benchmark-transparency-audit/) · [LongMemEval paper](https://arxiv.org/abs/2410.10813) (Wu et al., ICLR 2025) · Research paper on persistent Generalized Mind Instances (GMIs) forthcoming 2027.
+
+## Production Sizing Ladder: Choosing the Right GMI Budget
+
+Runaway production bills come from **unbounded multi-step tool loops** (`maxSteps > 1` on small/mid models), not from GMI cognitive memory (`+$0.0006–$0.0014` per 16-turn conversation; `< 50 ms` live retrieval). Pick the tier that matches your spend envelope:
+
+| Tier | Budget | Pattern | Key Settings |
+|---|---|---|---|
+| **Indie / Always-On Multi-Agent** | `~$10/mo` | Live cast / NPC pools, scheduled feeds, lightweight assistants | `souledAgent({ cognition: 'light', maxSteps: 1 })` + structured SQL timeline + `PremiseContradictionGuardrail` (`premiseGuard: {}`) + rolling daily `SpendBudget` |
+| **Studio / Flagship** | `$100–$200/mo` | Support desks, companion studios, interactive tutoring | `cognition: 'full'` + dense & hybrid cognitive memory (`memory.embedding` + `graphActivation: true`) + tiered `router` (fast routine turns, frontier peaks) + default-ON `PremiseContradictionGuardrail` + rolling daily `SpendBudget` |
+| **Deep Autonomous** | `$500+/mo` | Autonomous research & multi-step execution agents | Frontier model + `tools` + `maxSteps: 6+` + default-ON `PremiseContradictionGuardrail` + per-turn child `SpendBudget` (`parent: dailyBudget`) |
+
+```ts
+import { gmi, SpendBudget, CostGuard } from '@framers/agentos';
+
+const studioBudget = new SpendBudget({
+  maxCostUSD: Number.POSITIVE_INFINITY, // let CostGuard's rolling daily cap reset at midnight
+  guard: new CostGuard({ maxDailyCostUsd: 6.0, maxSingleOperationCostUsd: 0.25 }), // ~$180/mo; add `meter` + `accountId` for atomic concurrent hard caps
+  budgetId: 'studio-flagship',
+  onLimitReached: 'throw',
+});
+
+const companion = gmi({
+  name: 'Studio Companion',
+  instructions: 'You are a concise, persistent studio assistant.',
+  provider: 'openai',
+  model: 'gpt-4o-mini', // add `router` to escalate high-stakes turns to a frontier model
+  cognition: 'full',
+  memory: { embedding: { provider: 'openai', model: 'text-embedding-3-small' }, graphActivation: true },
+  maxSteps: 2,          // set `maxSteps: 1` for ~$10/mo always-on pools
+  budget: studioBudget, // PremiseContradictionGuardrail auto-attaches by default
+});
+
+await companion.close();
+```
+
+[All 3 copy-pasteable TypeScript recipes & budget guardrails →](./docs/GMI.md#production-sizing-ladder-choosing-the-right-gmi-budget)
 
 ## Ecosystem
 

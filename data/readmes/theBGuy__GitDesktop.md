@@ -394,7 +394,8 @@ on a commit's files, in Compare, on a pull request's Files and Commits tabs,
 on local pull requests, in View stashes, in Recover lost work and in an
 agent session's changes, type in the field above the list, or press
 `Ctrl`/`⌘`+`F` while the list or the diff has focus, or anywhere on the
-Compare tab while it lists files. Commits are dated by when they were
+Compare tab while it lists files. When a commit's comments have focus and
+text to search, the shortcut opens find. Commits are dated by when they were
 written (the author date), so a range you rebase or reword keeps its dates,
 and the commit detail names the committed date too when the two are a
 minute or more apart.
@@ -1515,6 +1516,31 @@ review via its subscription login. The full list is under
   discussion conversations get scroll-aware arrow buttons by the scrollbar
   that take you to the top or the newest activity at the bottom, with
   **Jump to the top / bottom of the thread** in the command palette.
+- **Find in page**: search the text you're reading in release notes, in pull
+  request, issue and discussion conversations (local and Jira ones included),
+  in the comments listed under a commit, a project's status update history, a
+  README in Explore, the description of a Dependabot alert, a security
+  advisory or a GitLab finding, the AI review you run on a pull request, an
+  agent's replies in a session, plan or research run, and in the user guide.
+  Every match is highlighted with a count such as "2 of 13", **Match case**
+  and **Match whole word** narrow the search, and `Enter` / `Shift`+`Enter`
+  in the find field, or `F3` / `Shift`+`F3` outside a text box, step through
+  the matches. Open it with `Ctrl`+`Alt`+`F` (`⌘`+`⌥`+`F` on macOS), or press
+  the filter shortcut (`Ctrl`/`⌘`+`F`) anywhere in the pane you're reading,
+  its comment box included, or a second time from the list filter. In the
+  user guide and Explore, the shortcut opens find from anywhere. On Projects,
+  it does so only while the status history is expanded and has text to
+  search. When the history is folded, the shortcut does nothing. With the
+  sidebar collapsed on any tab but Compare, the shortcut opens find outside
+  file lists and diffs if there's text to search. When a file filter is on
+  screen, pressing the shortcut in the file list or its diff focuses that
+  filter. On Compare, this applies across the tab while it lists files,
+  except in a commit's comments with text to search, where it opens find. To
+  search a reading pane from a file list or its diff, use `Ctrl`+`Alt`+`F`
+  (`⌘`+`⌥`+`F` on macOS) or press `F3` outside a text box. On a pane with no
+  text to search, find stays out of the way and the shortcut does its usual
+  job, focusing the list or file filter where the screen has one. Outside a
+  text box, `F3` opens find on your last search.
 - **Keyboard-first**: rebindable shortcuts (single keys included) with
   GitHub-Desktop-compatible defaults, a generated cheat sheet (`Ctrl`/`⌘`+`/`),
   a command palette (`Ctrl`/`⌘`+`K`), a filterable shortcut list in Settings
@@ -1539,30 +1565,4 @@ review via its subscription login. The full list is under
   switch hides every AI surface and pauses your automations.
 - **Tasks**: save your own scripts (your release or build flow, say) and run
   them from a dedicated **Tasks** tab or the command palette ("**Run a
-  task…**"), without dropping to a terminal. Point a task at an **existing
-  script in the repo** (it runs the live file, so edits take effect next
-  run) or write one **inline**; with an AI provider connected, **generate**
-  an inline script from a plain description, or **Analyze with AI** to read
-  the script and fill in its name, description, and the **arguments it
-  accepts** (`--help`-style docs, shown as a reference when you run). Each
-  task carries a description and default **arguments** (e.g. `--preview`;
-  quoted values stay intact), and a confirm-gated run lets you **adjust the
-  arguments per run**. Runs happen in an **interactive** in-app terminal in
-  the repo's folder, so scripts that prompt you (a version to release, a
-  yes/no) work and keep their colour; **Stop** kills the run and its child
-  processes, **Rerun** starts a fresh one. A run **keeps going while you
-  switch tabs or repositories**, one per folder (a linked worktree is a
-  folder of its own), and shows in the **Activity** bell's **In progress**
-  list with **Stop**; a click opens its folder on the **Tasks** tab
-  (**Open in new tab** on its right-click menu, or a middle-click, opens
-  it in its repository's tab, adding that tab if it has none), and runs that
-  finished while you were elsewhere stay listed until you see or dismiss
-  them (a new run in the same folder takes its row), and the Activity bell
-  shows a check with the number of those runs. Quitting from GitDesktop (its
-  menu or Cmd+Q on macOS, the tray, or the window's close button with the
-  tray option off) or installing an update **asks first** while a task runs;
-  quitting from the macOS Dock or logging out stops running tasks without
-  asking, and removing or renaming a worktree, moving a repository folder to
-  the trash, or removing a submodule stops a task running inside it first
-  and names it in the dialog. When git is certain to refuse a removal (such
-  as uncommitted changes, a lock or a submodule inside), t
+  task…**"), without dropping to a terminal. Poi

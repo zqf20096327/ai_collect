@@ -26,7 +26,8 @@ GPU inference optimization with automatic model detection, architecture-specific
 - **Adaptive Kernel Dispatch** — Runtime kernel selection based on workload characteristics and measured performance, including H3 segment-aware dispatch and row-tiled kernels.
 - **Adaptive Residual Reuse** — Sampler-local reuse of transformer computations for supported MiniMax H3 and Lumina architectures.
 - **Adaptive Attention** — Evaluates compatible attention backends while preserving existing attention overrides.
-- **Adaptive GEMM** — Experimental, opt-in shape-specific kernel autotuning for supported FP32, FP16, BF16, INT8, INT4, and FP8 computation paths, with numerical validation and native fallback.
+- **Adaptive GEMM** — Experimental, opt-in shape-specific kernel autotuning for supported FP32, FP16, BF16, INT8, INT4, FP8, MXFP8, and NVFP4 computation paths, including Blackwell-specific acceleration, with numerical validation and native fallback.
+- **Persistent Autotuning** — Reuses measured GEMM, adaptive dense attention, and H3 kernel dispatch plans across sessions, reducing repeated benchmarking overhead through automatic compatibility checks, numerical validation, and native fallback.
 - **Adaptive Memory Scheduler** — Adjusts native prefetch behavior according to available memory and runtime pressure.
 - **Adaptive Sparse Attention** — Experimental, opt-in reduction of attention computation with numerical validation and native fallback.
 - **Dynamic VRAM** — Retains ComfyUI's native memory management and offloading.
@@ -36,7 +37,9 @@ GPU inference optimization with automatic model detection, architecture-specific
 
 Supports NVIDIA CUDA GPUs, with limited functionality on AMD ROCm. Optimization availability and performance depend on GPU architecture, model compatibility, numerical validation, and runtime conditions.
 
-### Operating Modes
+**Performance:** Up to 32.6% lower sampling wall time observed in MiniMax H3 warm-run testing.
+
+### Modes
 
 | Mode | Description |
 | :--- | :--- |
@@ -44,7 +47,7 @@ Supports NVIDIA CUDA GPUs, with limited functionality on AMD ROCm. Optimization 
 | **Optimize** | Enables supported optimizations without approximate residual reuse. Recommended for quality-sensitive workflows. |
 | **Monitor** | Provides runtime diagnostics and GPU telemetry without enabling GPU Optimizer compute optimizations. |
 
-**Nightly:** GPU Optimizer v0.6.0 introduces expanded multi-model fusion, Adaptive GEMM, adaptive kernel dispatch, residual reuse, memory scheduling, experimental sparse attention, and runtime profiling. These features are available through the latest source code. Stable release users remain on v0.5.0.
+**Nightly:** GPU Optimizer v0.6.0 introduces expanded multi-model fusion, Adaptive GEMM, persistent autotuning, adaptive kernel dispatch, residual reuse, memory scheduling, experimental sparse attention, and runtime profiling. These features are available through the latest source code. Stable release users remain on v0.5.0.
 
 **Attention quality:** Use **Preserve** (default) to retain the existing attention backend or **Adaptive dense** for automatic numerical validation and performance probing. Explicit attention modes bypass numerical probes. Quantized attention and experimental approximate computation may change generation results.
 
@@ -120,7 +123,7 @@ https://github.com/user-attachments/assets/9772e56f-6c9f-4dc0-a8c9-03701fb25102
 <details>
 <summary>Included models, controls, and video chunks</summary>
 
-The pack includes `DLAANet.safetensors` for edge cleanup and `DLAATexture.safetensors` for optional texture refinement. Keep both files beside `VideoTAADLAA.py`.
+The pack includes `DLAANet.safetensors` for edge cleanup and `DLAATexture.safetensors` for optional texture refinement. Keep both files in `nodes/taa_dlaa/`.
 
 | Control | Effect |
 |---|---|

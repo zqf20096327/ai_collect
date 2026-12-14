@@ -1,13 +1,18 @@
-# 🧠 Novus Rag
+<div align="center">
 
-[![PyPI v11.9.243](https://img.shields.io/pypi/v/novus-rag?color=blue)](https://pypi.org/project/novus-rag/)
+<img src="https://raw.githubusercontent.com/JSNavas/novus-rag/main/docs/img/novus-rag-full.png" alt="Novus Rag" width="300">
+
+**See what a code change affects — routes, callers, tables, and rules — before your AI agent edits.**
+
+[![PyPI v11.9.248](https://img.shields.io/badge/pypi-v11.9.248-blue)](https://pypi.org/project/novus-rag/11.9.248/)
 [![Python 3.12–3.15](https://img.shields.io/badge/python-3.12--3.15-blue)](https://pypi.org/project/novus-rag/)
+[![CI publish — tests + release](https://github.com/JSNavas/novus-rag/actions/workflows/publish.yml/badge.svg)](https://github.com/JSNavas/novus-rag/actions/workflows/publish.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/JSNavas/novus-rag/blob/main/LICENSE)
-[![CI tests](https://github.com/JSNavas/novus-rag/actions/workflows/tests.yml/badge.svg)](https://github.com/JSNavas/novus-rag/actions/workflows/tests.yml)
 [![MCP](https://img.shields.io/badge/MCP-stdio-purple)](https://github.com/JSNavas/novus-rag/blob/main/docs/MCP-TOOLS.md)
 [![M8ven Verified](https://m8ven.ai/badge/mcp/jsnavas-novus-rag-wghvtf?variant=verified&v=c81f916bb0d52ce2077ae91c55080582)](https://m8ven.ai/mcp/jsnavas-novus-rag-wghvtf?s=readme)
 
-> **See what a code change affects—routes, callers, tables, and rules—before your AI agent edits.**
+</div>
+
 
 Novus Rag is an MCP server and CLI that builds a local structural map of your repositories for **OpenCode, Codex, Claude Code, Cursor, Antigravity, Pi, Gemini, and Claude Desktop**. Instead of burning turns grepping blind across repos, your agent gets real dependencies, cross-repo route chains, DB writes, documented business rules, and measured project conventions—anchored with `path:line` evidence.
 
@@ -135,7 +140,7 @@ After editing, `review_change` runs the project's compiler/linter and checks nam
 
 Measured on the repository's own demo tasks (3 runs per side on the shipment task with `opencode-go/deepseek-v4.1-flash`, plus small-model executor runs):
 
-![Before and after comparison: without RAG vs with Novus Rag](https://raw.githubusercontent.com/JSNavas/novus-rag/main/docs/img/before-after.gif)
+![Novus Rag benchmark: measured results with the current model chain](https://raw.githubusercontent.com/JSNavas/novus-rag/main/docs/img/benchmark.svg)
 
 | Metric (shipment task, median of 3 runs) | With Novus Rag | Without RAG |
 |---|---:|---:|

@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-industry-research/main/docs/assets/dsh-industry-research-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-industry-research/main/docs/assets/dsh-industry-research-hero-zh-light.webp" width="100%" alt="dsh-industry-research 封面：左列是插件名、标题「行业研究可核查」、两行价值句（四个工具一条可回放的证据链；每个数字带来源与日期，缺口如实声明）、流程副标与 meta；右侧是一份教学样例研究档案——白酒产业链三层（上游高粱种植 价格 10 元 · S1 · 2026-01-01；中游酿造与下游渠道为待补缺口）、证据登记 E-chain / E-timeline / E-company-&lt;slug&gt; 各带 sha256、交付契约 4/4（区块齐全 / 来源/日期校验 / 占位符 0 / claims→证据）、以及 reports/&lt;YYYYMMDD-HHmmss&gt;/report.md + manifest.json 的封存与降级两条交付路径；底部是 versions.jsonl 版本账本">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-industry-research/main/docs/assets/dsh-industry-research-tool-card-2026-12-13.png" width="100%" alt="dsh-industry-research 真实工具结果卡片：DeepSeek Harness Web UI 中 industry_map 工具调用展开后的输入参数与真实输出">
+
+<sub>真实工具结果卡片：`industry_map` 用仓库自带的白酒 fixtures 建出 4 节点 / 3 边的产业链图，如实声明「高粱亩产」「经销渠道占比」两处缺口并标出 1 个漏斗型瓶颈；同一轮还真实调用了 `company_scan`（样例酒业速览卡，6 条数字候选行）与 `industry_report`（builtin-fallback 报告，claims 全部标 unverified）。仅供研究，不构成投资建议。</sub>
 
 # dsh-industry-research
 
-当前版本 `0.3.31`。
+当前版本 `0.3.34`。
 
 **把一份行业研究做成可核查的证据链——每个数字带来源与日期，每个缺口如实声明。**
 
@@ -15,7 +14,7 @@
 
 最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
 
-[安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
+[安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
 [![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.2%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
@@ -40,9 +39,11 @@ dsh plugin --profile <name> add dsh-industry-research
 
 ## 它是什么
 
-![dsh-industry-research 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-industry-research/main/docs/assets/dsh-industry-research-demo.gif)
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-industry-research-tool-card-2026-12-13.png`：工具的真实输出经 `make-session.mjs` 构造成宿主编校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；本仓无 `samples/quickstart`，输入是按工具 schema/README 构造的最小合法输入，spec 中标注 `input_constructed: true`；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
-*本仓库一次真实运行的动图回放。*
+![dsh-industry-research 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-industry-research/main/docs/assets/dsh-industry-research-demo.gif)
+
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 `dsh-industry-research` 把行业研究拆成一条可回放的流水线：先建产业链结构图，再跟踪公开源政策与要闻，然后扫描公司出速览卡，最后组装成可核查报告。每个带值的指标必须带 `sourceRef`，每个缺口是显式槽位而不是编造的数字；报告要么交给封存引擎，要么走内置降级路径并如实标注。它只做研究支持：不接交易、不预测价格、不使用付费或需登录的数据源。
 
@@ -58,7 +59,7 @@ dsh plugin --profile <name> add dsh-industry-research
    ```sh
    # git 通道（钉 commit；首次 add 会在 profile 的 pnpm-workspace.yaml 写入 allowBuilds 条目）
    dsh plugin --profile demo add "github:PerryLink/dsh-industry-research#<sha>"
-   # npm 通道（已发布 0.3.25）
+   # npm 通道（npm 发布滞后：registry latest=0.3.29，截至 2026-12-14；本地版本 0.3.34 已发布 GitHub Release，待 npm 通道恢复后跟进）
    dsh plugin --profile demo add dsh-industry-research
    ```
 

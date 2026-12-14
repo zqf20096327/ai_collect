@@ -8,9 +8,9 @@
 
 **作者主导的开源 AI 长篇写作软件：你主笔，书童打下手。**
 
-免费 · Windows / macOS · 作品存在本机 · 接你自己的模型（DeepSeek、OpenAI、Gemini，或 Ollama 本地模型）
+免费 · Windows / macOS / Linux（预览） · 作品存在本机 · 接你自己的模型（DeepSeek、OpenAI、Gemini，或 Ollama 本地模型）
 
-<a href="https://github.com/EthanYoQ/Pagekin/releases/latest"><img src="https://img.shields.io/badge/%E5%85%8D%E8%B4%B9%E4%B8%8B%E8%BD%BD-Windows%20%7C%20macOS-2b4c8c?style=for-the-badge" alt="免费下载 Windows 与 macOS 安装包" /></a>
+<a href="https://github.com/EthanYoQ/Pagekin/releases/latest"><img src="https://img.shields.io/badge/%E5%85%8D%E8%B4%B9%E4%B8%8B%E8%BD%BD-Windows%20%7C%20macOS%20%7C%20Linux%EF%BC%88%E9%A2%84%E8%A7%88%EF%BC%89-2b4c8c?style=for-the-badge" alt="免费下载 Windows、macOS 与 Linux（预览）安装包" /></a>
 <a href="https://github.com/EthanYoQ/Pagekin"><img src="https://img.shields.io/github/stars/EthanYoQ/Pagekin?style=for-the-badge&logo=github&label=Star&color=e3a008" alt="在 GitHub 上 Star 书童 Pagekin" /></a>
 
 <sub>原名「AI 小说作家 / AI Novel Writer」</sub>
@@ -40,7 +40,7 @@
 
 ## 三步开始
 
-1. 从 [Releases](https://github.com/EthanYoQ/Pagekin/releases/latest) 下载对应系统的安装包（Windows 也可以 `winget install --id EthanYoQ.Pagekin --exact --source winget`）。
+1. 从 [Releases](https://github.com/EthanYoQ/Pagekin/releases/latest) 下载对应系统的安装包（Windows 也可以 `winget install --id EthanYoQ.Pagekin --exact --source winget`）。打不开时看[安装指南](docs/guide/install.zh.md)。
 2. 在设置里添加一个模型：填服务商、模型名和 API Key，或填本机 Ollama 地址。
 3. 新建作品，按「设定 → 架构 → 蓝图 → 正文」往下写。
 
@@ -52,8 +52,9 @@
 | Windows x64 | `ai-novel-writer-setup-<版本号>.exe` |
 | macOS Apple Silicon（M1 到 M4 等） | `ai-novel-writer-mac-arm64-<版本号>-installer.dmg` |
 | macOS Intel | `ai-novel-writer-mac-x64-<版本号>-installer.dmg` |
+| Ubuntu 24.04（预览，x64） | `ai-novel-writer-linux-x64-<版本号>.deb` |
 
-Windows 安装程序未进行代码签名，可能提示未知发布者。Mac 安装包为 ad-hoc 签名，未使用 Developer ID 签名或公证，Gatekeeper 可能阻止打开。请确认安装包来自本项目的官方 GitHub Release 后再允许打开，步骤见[下载与安装](docs/guide/install.zh.md)。
+Windows 安装程序未进行代码签名，可能提示未知发布者。Mac 安装包为 ad-hoc 签名，未使用 Developer ID 签名或公证，Gatekeeper 可能阻止打开。请确认安装包来自本项目的官方 GitHub Release 后再允许打开，步骤见[下载与安装](docs/guide/install.zh.md)。Linux 的 deb 也未签名，没有应用内更新。
 
 </details>
 
@@ -76,7 +77,7 @@ Windows 安装程序未进行代码签名，可能提示未知发布者。Mac �
 
 **书童免费吗？** 免费，GPL-3.0 开源。调用云端模型的费用由你和服务商结算；用 Ollama 本地模型不需要付费。
 
-**作品会上传吗？** 作品存在你自己的电脑上。写作、审稿等需要模型的操作，会把相关正文和设定发给你配置的模型服务。建立、检查或重建向量索引时，知识库里的段落会发给检索模型；检索时，检索词（写章时取自本章蓝图和你填的检索词）发给检索模型，配了重排模型的话，检索词和搜到的段落发给重排模型。没配检索模型时，标了向量用途的默认模型会顶替。绑定 WebDAV 并发起备份时，作品存档会上传到那里。要离线写，默认模型、「分工模型」、检索和重排模型都要在本机或局域网；检索和重排模型都没配、默认模型也没标向量用途时，检索用本地全文检索，不需要网络。中文界面会先说明匿名使用统计，点「知道了」或自己在设置里打开后才开始：每周发送一次，新用户另发几次进度，都不含作品内容，随时可以在设置里关闭。详见[数据与隐私](docs/guide/faq.zh.md)。
+**作品会上传吗？** 作品存在你自己的电脑上。写作、审稿等需要模型的操作，会把相关正文和设定发给你配置的模型服务。建立、检查或重建向量索引时，知识库里的段落会发给检索模型；检索时，检索词（写章时取自本章蓝图和你填的检索词）发给检索模型，配了重排模型的话，检索词和搜到的段落发给重排模型。没配检索模型时，标了向量用途的默认模型会顶替。绑定 WebDAV 并发起备份时，作品存档会上传到那里。要离线写，默认模型、「分工模型」、检索和重排模型都要在本机或局域网；检索和重排模型都没配、默认模型也没标向量用途时，检索用本地全文检索，不需要网络。书童有一个自愿参加的软件改进计划，只在中文界面询问，点「参与」或自己在设置里打开后才开始。参与后每周匿名发送一次功能使用情况，另含版本、系统等少量概况，新用户另发几次进度。不发送写作内容、书名、提示词、文件路径和 API Key，随时可以在设置里退出。完整清单见[参与软件改进计划会发送什么](docs/guide/faq.zh.md#参与软件改进计划会发送什么)，其他见[数据与隐私](docs/guide/faq.zh.md)。
 
 **能写多长？前后会矛盾吗？** 总章数由你定，没有固定上限。每章给 AI 的是这一章需要的蓝图、人物、世界观、前文摘要、上一章全文、要处理的伏笔，以及知识库里检索到的相关段落，不是整本书。人物状态按章取值。有了人物时间线后，「AI 检查」会对照时间线检查已保存、未定稿的蓝图。
 

@@ -63,6 +63,10 @@ npm install -g ai-renamer
 ai-renamer /path
 ```
 
+### What computer you need
+
+Ollama and LM Studio run the model on your computer. For good names they need 16 GB of memory (RAM) and an Apple Silicon Mac or a graphics card with 8 GB of memory (VRAM). With 8 GB of RAM a small model like `gemma3:4b` works, but names take longer and are less accurate. OpenAI, OpenRouter, Google AI Studio and other cloud servers need no special computer.
+
 ### Docker
 
 The Docker image has ffmpeg in it. Mount the folder to rename at `/files`, and keep the settings and logs in a volume so `--undo` and the saved settings work in the next runs. It uses Ollama on your computer.
@@ -202,8 +206,11 @@ npx ai-renamer /path --provider=lm-studio --base-url=http://127.0.0.1:1234
 A template decides how a name is put together. The AI only fills in its fields, so the names of invoices, receipts or photos always look the same. A template is a pattern of `{fields}`, or the name of a template you saved.
 
 ```bash
-npx ai-renamer ./invoices --template "{date}_{company}_{amount}_{number}"
-# 2024-07-16_acme_1250.00-EUR_INV-001.pdf
+npx ai-renamer ./invoices --template "{date}_{company}_{amount}_{currency}_{number}"
+# 2024-07-16_acme_1250.00_EUR_INV-001.pdf
+
+npx ai-renamer ./receipts --template '{date} - {company} - ${amount} ({original})' --date-format YYMMDD --case no-case
+# 240716 - Blue Bottle - $12.50 (IMG_2041).jpg
 
 npx ai-renamer ./photos --template "{taken}_{title}"
 # 2024-07-16_family-picnic.jpg
@@ -217,7 +224,7 @@ npx ai-renamer ./scans --template "{date} - {person} - {title}" --date-format DD
 Save a pattern under a name with `--save-template`, then use it by its name.
 
 ```bash
-npx ai-renamer --template "{date}_{company}_{amount}_{number}" --save-template invoices
+npx ai-renamer --template "{date}_{company}_{amount}_{currency}_{number}" --save-template invoices
 npx ai-renamer ./invoices --template invoices
 
 # List your templates
@@ -251,7 +258,8 @@ The AI reads these fields from the file:
 | `{date}` | The main date in the file, like the invoice, letter or photo date |
 | `{company}` | The company or organization that issued or sent it |
 | `{person}` | The main person it is for or about |
-| `{amount}` | The total amount with its currency, like 1250.00 EUR |
+| `{amount}` | The total amount as a number, like 1250.00 |
+| `{currency}` | The currency code of the amount, like USD or EUR |
 | `{number}` | The document number, like an invoice, order or case number |
 | `{type}` | The kind of file, like Invoice, Receipt, Contract or Photo |
 
@@ -265,11 +273,15 @@ These come from the file itself, a template of only these needs no AI:
 | `{taken}` | The date a photo was taken |
 | `{today}` | Today's date |
 
-Any other word is a field of its own, `{author}` asks the AI for the author. A field without a value is left out with the text in front of it. Without a date in the file, `{date}` is the photo or created date.
+Any other word is a field of its own, `{author}` asks the AI for the author. Fields are read without case, `{Company}` is `{company}`. A field without a value is left out with the text in front of it, and brackets or a sign like `$` go with their field, so a receipt without an amount leaves no `$` behind. Without a date in the file, `{date}` is the photo or created date.
+
+`--date-format` takes any [moment format](https://momentjs.com/docs/#/displaying/format/), like `YYMMDD` or `DD.MM.YYYY`. Use single quotes around a template with a `$` in it, in double quotes the shell reads `${amount}` as a variable.
+
+Small models often write dates like 12/26/2025 or amounts like $1,250.00 instead of what they are asked for. These are read and written in the template's format, so the names stay the same whatever the model. Templates you saved with an older version, when `{amount}` had the currency in it, get `{currency}` after `{amount}` once, so their names stay the same too.
 
 To keep the original name, use `--template "{original}_{title}"` or `"{title}_{original}"`.
 
-`--chars` limits the whole name. With a template it is 60 unless you set it. When a name is too long the title is shortened first, dates, amounts and numbers are never cut.
+`--chars` limits the whole name. With a template it is 60 unless you set it. When a name is too long the title is shortened first, then the other text fields, and each keeps at least its first word. Dates, amounts, numbers and the original name are never cut.
 
 ## Audio files
 
@@ -303,6 +315,40 @@ npx ai-renamer ~/Desktop --watch --pattern "Screenshot*"
 ```
 
 A file is renamed once it has stopped growing, so downloads are renamed when they are done. A file you rename yourself in the folder is not renamed again. The renames of a watch are saved in one log, so `--undo` puts them all back.
+
+## Subfolders
+
+`--subfolders` puts the renamed files in folders. It is saved like the other settings, and `--subfolders off` turns it off.
+
+| Value | Folders |
+| --- | --- |
+| `ai` | Once every file has its new name, the AI reads all the names together and sorts the files into folders that fit the whole list, like Invoices, Screenshots or Vacation Photos |
+| `file-type` | Images (with camera raw), Videos, Audio, Documents (PDFs and office documents), Emails and Text |
+| `date` | A folder for each year and month, like `2026/12`. The date the AI read from the file when the template has `{date}`, else the date a photo was taken or the date the file was made |
+| A field, like `company` | The AI reads the field from each file, like the company of an invoice. It can be `person`, `type`, `currency` or a field of your template. A file without it stays where it is |
+
+```bash
+# See the folders first, then move the files there
+npx ai-renamer ~/Downloads -s --subfolders ai --dry-run
+npx ai-renamer --apply
+
+npx ai-renamer ~/Photos -s --subfolders date
+npx ai-renamer ~/Desktop --subfolders file-type
+npx ai-renamer ./scans --subfolders company --template "{date}_{title}"
+```
+
+The folders are made in the folder you give, so with `-s` the files of its subfolders are gathered into the new folders at its top. A file you give on its own gets its folder next to it. The subfolders the files leave empty are removed, but never the folder you gave. No file is written over, a name that is taken gets a number like `beach-sunset-2.jpg`.
+
+With `ai`, a long list is sorted in parts: the AI plans the folders from names across the whole list first, then puts each part into them. The folders already in the folder you give are used when they fit, with their own names, unless there are more than 60 of them. Folder names follow `--case`, and a folder that is there in another letter case is used as it is.
+
+With a field the template doesn't have, the AI is asked for it too. Without a template, the AI fills in a title as well, which is the new name.
+
+It works with the other options:
+
+- `--dry-run` shows the folder in front of each new name, like `invoices/acme-invoice.pdf`. With `ai` it sorts the files at the end and shows the folders, and `--apply` moves the files there without asking the AI again
+- `--confirm` asks before each rename. With `ai` it shows the folders once the files have their names, and asks once before moving them
+- `--undo` puts the files back in their old folders, and removes the folders the run made when they are empty
+- `--watch` puts each new file in its folder as it comes. With `ai` the AI picks the folder of each file, with the folders already in the watched folder as its context
 
 ## More options
 
@@ -396,13 +442,17 @@ Options:
   -l, --language                The language of the names, like English or
                                 Turkish (default English)               [string]
   -s, --include-subdirectories  Rename the files in subfolders too     [boolean]
+      --subfolders              Put the renamed files in subfolders: ai (folders
+                                the AI picks for all the files), file-type, date
+                                (like 2026/12) or a field like company. "off"
+                                turns it off                            [string]
   -r, --custom-prompt           Extra instructions for the AI, like "Only
                                 describe the background"                [string]
   -t, --template                A name template: a pattern like
                                 "{date}_{company}_{amount}", or the name of one
                                 you saved                               [string]
-  -d, --date-format             How template dates are written, like YYYY-MM-DD
-                                or DD.MM.YYYY                           [string]
+  -d, --date-format             How template dates are written, like YYYY-MM-DD,
+                                YYMMDD or DD.MM.YYYY                    [string]
       --save-template           Save the --template under a name, then use it
                                 like --template <name>                  [string]
       --delete-template         Delete a saved template                 [string]
@@ -450,9 +500,13 @@ Examples:
   ai-renamer ~/Photos -s --dry-run          See the new names of every photo,
                                             subfolders too
   ai-renamer ./invoices --template          Name invoices like
-  "{date}_{company}_{amount}"               2024-07-16_acme_1250.00-EUR
+  "{date}_{company}_{amount}"               2024-07-16_acme_1250.00
   ai-renamer . -g "Screenshot*" --confirm   Rename screenshots, asking before
                                             each one
+  ai-renamer ~/Downloads -s --subfolders    See the folders the AI would sort
+  ai --dry-run                              every download into
+  ai-renamer ./scans --subfolders company   Put each file in a folder named
+                                            after its company
   ai-renamer ~/Downloads --watch            Rename new downloads as they come
   ai-renamer --apply                        Rename the files to the names of the
                                             last dry run

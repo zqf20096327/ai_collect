@@ -17,11 +17,13 @@ Run strong open models at home, on gaming cards or a Mac, and plug them into the
 
 </div>
 
-## New in 0.7.3
+## New in 0.7.4
 
-- 🍎 **Speedy runs on Apple Silicon Macs.** Qwen4-35B-A3B at **47 tok/s with 200K context** on a 32 GB M2 Pro.
-- 🧩 **New model: GLM-5.3-Flash** (experimental). Text, pictures and tool calls on two gaming cards plus system RAM.
-- 🎯 **More accurate Qwen4 on small cards.** A shortcut that hurt answers on cards up to 13 GB is now off by default; writing is slower there.
+- 🔄 **Updates that really update.** `./speedy-update` now also replaces the Qwen4 engine; before, it kept the old one.
+- ⚡ **Qwen4 writes 2-3% faster** on our RTX 3080 cards (UD-Q4_K_XL).
+- 🔍 **[What is lossy](docs/QWEN4.md#what-is-lossy-besides-the-quant)**: one honest list, and how to turn the settings off.
+
+<sub>New in 0.7.3: Apple Silicon Macs, GLM-5.3-Flash (experimental), more accurate Qwen4 on small cards.</sub>
 
 ## Speed
 
@@ -51,6 +53,19 @@ All tables and methods: <a href="docs/QWEN4.md">Qwen4</a>, <a href="docs/MAC.md"
 | ~950K tokens | **113** | |
 
 A fact hidden in the prompt was found 3 out of 3 times at every length, up to 950K tokens.
+
+### 🍎 On a Mac
+
+Qwen4-35B-A3B on an **M2 Pro with 32 GB**, 200K context, our tuned drafter:
+
+| | UD-Q3_K_XL | UD-Q2_K_XL |
+|:---|---:|---:|
+| Writing, 1,200-token coding answer | **47 tok/s** | **48 tok/s** |
+| Writing, short coding answer | 43 tok/s | 47 tok/s |
+| Writing, short prose answer | 39 tok/s | 43 tok/s |
+| Reading, 190K-token prompt | 325 tok/s | |
+
+The fact hidden in that 190K-token prompt was found. Medians of three runs for writing; other Macs are not tested yet ([details](docs/MAC.md)).
 
 ## Install
 
@@ -82,7 +97,7 @@ git clone https://github.com/DevDock-AI/Speedy.git speedy && cd speedy
 Needs about 55 GB of free disk. Turn Low Power Mode off for full speed.
 
 **That's it.** Setup downloads the model (about 39 GB on a PC, 31 GB on a Mac) and writes a config for your hardware.
-On a Mac it then starts the server. On a PC, run `./setup.sh` (Windows: `START-HERE.bat`) once more to start it.
+On a Mac it then starts the server. On a PC, start it with `./setup.sh --port 8080` (Windows: `START-HERE.bat --port 8080`).
 
 Already have the files? Add `--reuse-from DIR` on a PC.
 

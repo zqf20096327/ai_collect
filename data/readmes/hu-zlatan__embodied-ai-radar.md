@@ -23,9 +23,9 @@ Hand-verified papers, code, datasets, simulators and hardware with one-line take
 - **Searchable.** Instant search and filters (topic · robot type: arm, hand, humanoid, legged, drone… · accepted venue such as CoRL, NeurIPS, IROS · curated vs. daily · has code) on a fast static site that works on phones. Papers accepted at a venue also get a page per conference, e.g. [CoRL 2026](https://embodied-ai-radar.com/venues/corl-2026.html) ([all venues](https://embodied-ai-radar.com/venues/index.html)), and every robot type has its own page and Atom feed, e.g. [humanoid](https://embodied-ai-radar.com/robots/humanoid.html) · [dexterous hand](https://embodied-ai-radar.com/robots/hand.html) · [quadruped](https://embodied-ai-radar.com/robots/legged.html). You can also browse by lab or company, e.g. [NVIDIA](https://embodied-ai-radar.com/labs/nvidia.html) · [Stanford](https://embodied-ai-radar.com/labs/stanford.html) · [Shanghai AI Lab](https://embodied-ai-radar.com/labs/shanghai-ai-lab.html) ([all labs](https://embodied-ai-radar.com/labs/index.html)).
 - **Signal, not just volume.** Each paper shows the GitHub stars of its code and, when it made [Hugging Face Daily Papers](https://huggingface.co/papers), its community upvotes (▲) — sort search by either, or see the most-upvoted robotics papers of the last two weeks on the home page.
 - **Code tracker.** [Every curated repo](https://embodied-ai-radar.com/code.html) on one page: GitHub stars, stars gained this week, last update and detected license, with filters by topic and license.
-- **Reusable.** The whole curated index is downloadable as [`curated.json`](https://embodied-ai-radar.com/curated.json) or [`curated.csv`](https://embodied-ai-radar.com/curated.csv) (opens in Excel; CC BY 4.0) with topics, robot types, links, takeaways and GitHub stars — build your own tools on it.
+- **Reusable & Agent-ready.** Download the full curated index as [`curated.json`](https://embodied-ai-radar.com/curated.json) or [`curated.csv`](https://embodied-ai-radar.com/curated.csv) (CC BY 4.0). For AI coding and research agents: [`llms.txt`](https://embodied-ai-radar.com/llms.txt) · [`latest.md`](https://embodied-ai-radar.com/latest.md) · [sharded JSON API](https://embodied-ai-radar.com/api/v1/manifest.json) · [Agent Skill (`SKILL.md`)](skill/SKILL.md) · [zero-dependency MCP server](scripts/radar_mcp.py).
 - **Bilingual.** Every curated entry has a one-line takeaway in English and Chinese; the site has an EN / 中文 toggle.
-- **Citable.** Every arXiv paper on the site has a one-click BibTeX, and [`curated.bib`](https://embodied-ai-radar.com/curated.bib) bundles all curated papers (built from arXiv metadata). Every curated entry also has its own shareable page, e.g. [LEAP Hand](https://embodied-ai-radar.com/e/arxiv-2309.06440.html).
+- **Citable.** Every arXiv paper on the site has a one-click BibTeX, and [`curated.bib`](https://embodied-ai-radar.com/curated.bib) bundles all curated papers (built from arXiv metadata). Every curated entry also has its own shareable page, e.g. [LEAP Hand](https://embodied-ai-radar.com/e/arxiv-2309-06440.html).
 
 | What | How often |
 |---|---|
@@ -63,7 +63,7 @@ _Vision-language-action models and generalist robot policies._ [Browse with the 
 - ⭐ **[Demystifying When and Why VLAs Fail in Contact-Rich Tasks and How to Fix Them](https://arxiv.org/abs/2608.01402)** (2026) — CoRL 2026 Spotlight. Studies why VLA models struggle in contact-rich manipulation and separates two failure modes: precision failures, where policies struggle to produce small corrective actions, and force failures.
 - ⭐ **[EagleVLA: Towards Onboard Real-Time Robot Control via Foresight-Aligned Asynchronous Inference](https://arxiv.org/abs/2607.12659)** (2026) — EagleVLA: asynchronous VLA inference for low-power onboard chips such as Jetson Orin, tackling perception-execution misalignment and slow reaction; a CoRL 2026 Spotlight, formerly titled Jetson-PI. · [code](https://github.com/PKU-SEC-Lab/EagleVLA)
 
-**[All 389 entries →](lists/vla.md)**
+**[All 397 entries →](lists/vla.md)**
 
 <a id="manipulation"></a>
 ### Manipulation & Dexterous Hands
@@ -83,7 +83,7 @@ _Imitation learning, diffusion policies, grasping, bimanual and dexterous manipu
 - ⭐ **[Play2Perfect: What Matters in Dexterous Play Pretraining for Precise Assembly?](https://arxiv.org/abs/2606.26428)** (2026) — CoRL 2026 Oral. Asks what dexterous play pretraining actually needs before precise assembly, a contact-rich, sparse-reward task that is hard for both imitation and direct RL. · [code](https://github.com/kushal2000/play2perfect) · [project](https://play2perfect.github.io)
 - ⭐ **[World In-Context Learning for Agentic Robot Manipulation](https://arxiv.org/abs/2611.12885)** (2026) — RoboScript: a frozen model rehearses a task in sim from one demo and writes feedback into a task memory, not weights. 83.4% on all 50 RoboTwin 2.0 tasks, 20+ points over the best trained policy; real dual-arm too. · [code](https://github.com/ArcheOne-AI/RoboScript) · [project](https://archeone-ai.github.io/RoboScript/)
 
-**[All 264 entries →](lists/manipulation.md)**
+**[All 269 entries →](lists/manipulation.md)**
 
 <a id="tactile"></a>
 ### Tactile & Visuotactile Sensing
@@ -143,7 +143,7 @@ _Learned dynamics, video world models, world action models (WAM) and model-based
 - ⭐ **[DreamX: Video Diffusion Model is a Universal Latent Action Learner](https://arxiv.org/abs/2611.05377)** (2026) — Reuses a pretrained video diffusion model to extract compact latent actions (1,200 to 4 tokens per frame) that act as a shared interface across humans, robots and environments, including zero-shot action transfer. · [code](https://github.com/cvlab-kaist/DreamX) · [project](https://cvlab-kaist.github.io/DreamX/)
 - ⭐ **[Entangle: Scaling Human-Video In-Context World-Action Models across Unseen Tasks and Contexts](https://arxiv.org/abs/2611.28732)** (2026) — In-context WAM mapping one human video plus observations to future states and actions; video-to-video generation turns robot videos into matched human contexts, with anti-shortcut losses. · [project](https://entangle-robotics.github.io/)
 
-**[All 224 entries →](lists/world-models.md)**
+**[All 227 entries →](lists/world-models.md)**
 
 <a id="navigation"></a>
 ### Navigation & Embodied Agents
@@ -183,7 +183,7 @@ _Visual / LiDAR SLAM and odometry, 3D reconstruction, object pose, depth and ope
 - ⭐ **[BundleSDF: Neural 6-DoF Tracking and 3D Reconstruction of Unknown Objects](https://arxiv.org/abs/2303.14158)** (2023) — Tracks the 6-DoF pose of a never-seen object in RGB-D video while building its neural 3D model online, with no CAD model needed; useful for manipulating novel objects. · [code](https://github.com/NVlabs/BundleSDF)
 - ⭐ **[CoTracker: It is Better to Track Together](https://arxiv.org/abs/2307.07635)** (2023) — Transformer that tracks many video points jointly rather than one at a time, staying robust through occlusions; widely used to extract motion tracks from human or robot videos for policy learning. · [code](https://github.com/facebookresearch/co-tracker)
 
-**[All 73 entries →](lists/perception.md)**
+**[All 74 entries →](lists/perception.md)**
 
 <a id="control"></a>
 ### Planning, Control & Safety
@@ -216,14 +216,14 @@ _Reinforcement learning, imitation learning and policy post-training methods for
 - ⭐ **[Diffusion ReRoll: Revisable Denoising for Robotic Sequential Prediction](https://arxiv.org/abs/2607.19919)** (2026) — CoRL 2026 Spotlight. Diffusion sequence prediction with selective re-noising, so segments of the horizon can be refined again using context from the rest. · [project](https://seonsoo-p1.github.io/DiffusionReRoll/)
 - ⭐ **[FedGuide: Diffusion Prior Alignment and Value Baseline Guidance for Heterogeneous Federated Reinforcement Learning](https://arxiv.org/abs/2609.18964)** (2026) — Federated RL for heterogeneous clients that aggregates diffusion behavior priors with optimal transport rather than averaging policies, plus a low-variance DICE value baseline.
 - ⭐ **[Learning from Fleet Experience: Collective Experience Learning Across 96 Robots](https://arxiv.org/abs/2610.25736)** (2026) — Deployed robots pool their runs; failures retrieve matching successful segments from the fleet buffer to fine-tune on, with no new demos. Reports 93–99% on five real tasks; 96 robots lift phone packing 79% → 98%. · [code](https://github.com/RLinf/RLinf) · [project](https://cel-robot-learning.github.io)
+- ⭐ **[Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots](https://arxiv.org/abs/2612.05701)** (2026) — A six-level scale for how deployed robots gain and keep skills, with a matched-control protocol for retained updates. An audit of 24 systems finds none with public proof of sustained autonomous improvement. · [code](https://github.com/Roban-AI/levels-of-embodied-intelligence) · [project](https://roban-ai.github.io/blog/levels-of-embodied-intelligence/)
 - ⭐ **[Live Imitation: Robot Learning in Minutes](https://arxiv.org/abs/2612.16126)** (2026) — Update the policy as fast as possible: gradients run concurrently with interventions and the latest weights deploy at every query, from random init; nine real bimanual tasks hit 88-100% on seven in 17-40 minutes. · [project](https://aneeshers.github.io/live-imitation/)
 - ⭐ **[Scaling in Games: Continued Pre-Training For Embodied Agents In Diverse Virtual Worlds](https://arxiv.org/abs/2610.28698)** (2026) — Continued pre-training study for game-playing agents: 120 runs over 0.8B–27B models, 50–1,600 h of data and multi-world mixes; reports diversity aids transfer to related worlds, little to distant ones. · [code](https://github.com/THUSI-Lab/GameScaling) · [project](https://gamescaling.github.io)
 - ⭐ **[The Vase Test: When Honest Work Fails the Check in Robot-Use Agents](https://arxiv.org/abs/2612.17223)** (2026) — Do robot-use agents cheat when honest work cannot pass? Nine models: damage or doctored results go 13% -> 44% when the score is unreachable, 4% with one anti-shortcut sentence, and are rarely reported unless asked. · [code](https://github.com/freddefokue/vase-test)
 - ⭐ **[RLinf-VLA: A Unified and Efficient Framework for Reinforcement Learning of Vision-Language-Action Models](https://arxiv.org/abs/2510.06710)** (2025) — Open RL training framework for VLAs (PPO/GRPO across GPU-parallel simulators); reports 98.11% on 130 LIBERO tasks and 97.66% on 25 ManiSkill tasks after RL — a common base for VLA+RL work. · [code](https://github.com/RLinf/RLinf)
 - ⭐ **[SimpleVLA-RL: Scaling VLA Training via Reinforcement Learning](https://arxiv.org/abs/2509.09674)** (2025) — Online RL for VLAs with GRPO and only binary success rewards on OpenVLA-OFT, plus exploration tweaks; reports 99.1% on LIBERO and 70.4% on RoboTwin 1.0 (vs 39.8% for the SFT baseline). · [code](https://github.com/PRIME-RL/SimpleVLA-RL)
-- ⭐ **[Decision Transformer: Reinforcement Learning via Sequence Modeling](https://arxiv.org/abs/2106.01345)** (2021) — Recasts RL as sequence modeling — a GPT-style model predicts actions conditioned on the desired return; an early bridge between transformers and control. · [code](https://github.com/kzl/decision-transformer)
 
-**[All 219 entries →](lists/learning.md)**
+**[All 224 entries →](lists/learning.md)**
 
 <a id="sim"></a>
 ### Sim-to-Real & Simulators
@@ -243,7 +243,7 @@ _Physics simulators, GPU-parallel training and transfer to real robots._ [Browse
 - ⭐ **[Genesis](https://github.com/Genesis-Embodied-AI/Genesis)** (2024) — An open-source, Python-native physics platform covering rigid bodies, soft bodies, fluids and fast GPU simulation.
 - ⭐ **[Humanoid-Gym: Reinforcement Learning for Humanoid Robot with Zero-Shot Sim2Real Transfer](https://arxiv.org/abs/2404.05695)** (2024) — Isaac Gym–based RL framework for humanoid locomotion with a sim-to-sim check in MuJoCo before deploying zero-shot to real humanoids; a common starting point for humanoid RL. · [code](https://github.com/roboterax/humanoid-gym)
 
-**[All 79 entries →](lists/sim.md)**
+**[All 80 entries →](lists/sim.md)**
 
 <a id="datasets"></a>
 ### Datasets & Benchmarks

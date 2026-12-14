@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-fund-research/main/docs/assets/dsh-fund-research-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-fund-research/main/docs/assets/dsh-fund-research-hero-zh-light.webp" width="100%" alt="dsh-fund-research 封面：左侧标题「基金研究可回溯」；右侧是一份真实报告的封存数字回溯表——招商中证白酒指数(LOF)A（161725）的五个关键数字（最新单位净值 0.5617、近1年收益 -27.27%、最新规模 197.40 亿元、前三大合计 47.50%、股票仓位 94.79%）各自对回 snapshot.json 路径并标记 verified，底部 verified 5 / mismatch 0 / not-found 0 / unverifiable 0 与封存印章">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-fund-research/main/docs/assets/dsh-fund-research-tool-card-2026-12-13.png" width="100%" alt="dsh-fund-research 真实工具结果卡片：DeepSeek Harness Web UI 中 fund_research 工具调用展开后的输入参数与真实输出">
+
+<sub>数字回溯 verified 43 / mismatch 0 / not-found 0 / unverifiable 0；快照卡最新净值 0.5617（2026-08-17）、规模 197.4 亿元、基金经理 侯昊；同一轮还真实调用了 fund_snapshot。</sub>
 
 # dsh-fund-research
 
-当前版本 `0.5.10`。
+当前版本 `0.5.12`。
 
 **输入六位基金代码，拿到一份每个数字都可回溯、缺口显式声明的封存研究报告。**
 
@@ -40,9 +39,11 @@ dsh plugin --profile <name> add dsh-fund-research
 
 ## 它是什么
 
-![dsh-fund-research 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-fund-research/main/docs/assets/dsh-fund-research-demo.gif)
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-fund-research-tool-card-2026-12-13.png`：工具的真实输出经 `make-session.mjs` 构造成宿主编校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；本仓无 `samples/quickstart`，输入是按工具 schema/README 构造的最小合法输入，spec 中标注 `input_constructed: true`；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
-*本仓库一次真实运行的动图回放。*
+![dsh-fund-research 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-fund-research/main/docs/assets/dsh-fund-research-demo.gif)
+
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 给模型一个六位基金代码，`dsh-fund-research` 会采集这只基金的公开数据、跑一套确定性指标、在封存前把每个关键数字对照源快照核查一遍，然后把报告连同快照、采集记录与清单一起写进工作区。报告附录里每个数字都有「数值 ↔ 快照 JSON 路径 ↔ 核查结论」的对应关系——你可以按文档口径从 `raw.*` 重算，反过来审计插件本身。数据源失败或降级时，报告里会出现显式的「数据缺口」声明，插件绝不用编造的数字填坑。纯宿主插件：不交易、不预测、不构成投资建议。
 

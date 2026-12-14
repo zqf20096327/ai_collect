@@ -1,109 +1,86 @@
-# ИИкона — AI-коннектор для 1С:Предприятие
+<p align="center">
+  <img src="docs/images/iikona.svg" width="100%" alt="ИИкона — языковые модели в 1С:Предприятии">
+</p>
 
-Расширение для работы с языковыми моделями прямо из 1С. Чат с экспертами,
-инструменты для обращения к данным базы, поиск по знаниям, мониторинг ошибок
-с ИИ-анализом и генерация диаграмм работают через общий коннектор.
+<p align="center">
+  <a href="https://infostart.ru/1c/articles/2585691/">
+    <img src="https://infostart.ru/bitrix/templates/sandbox_empty/assets/tpl/abo/img/logo.svg" alt="Инфостарт" width="180">
+  </a>
+</p>
 
-[![Лицензия MIT](https://img.shields.io/badge/Лицензия-MIT-yellow.svg)](LICENSE)
-[![1С:Предприятие](https://img.shields.io/badge/1С-8.3-blue)](https://1c.ru)
-[![Версия](https://img.shields.io/badge/версия-1.9.7-green)](https://github.com/andromanpro/1c-ai-connector/releases/latest)
-[![Тесты](https://img.shields.io/badge/YAxUnit-1175_main_tests-brightgreen)](#quality)
-
-<a href="https://infostart.ru/1c/articles/2585691/">
-  <img src="https://infostart.ru/bitrix/templates/sandbox_empty/assets/tpl/abo/img/logo.svg" alt="Инфостарт" width="180">
-</a>
-
-[Скачать готовый выпуск](https://github.com/andromanpro/1c-ai-connector/releases/latest) ·
-[Руководство пользователя](https://github.com/andromanpro/1c-ai-connector-guide) ·
-[Статья на Инфостарте](https://infostart.ru/1c/articles/2585691/) ·
-[История выпусков](docs/releases/README.md)
+<p align="center">
+  <strong><a href="https://github.com/andromanpro/1c-ai-connector/releases/download/v1.9.9/IIkona-1.9.9.cfe">Скачать 1.9.9</a></strong> &nbsp; · &nbsp;
+  <a href="https://github.com/andromanpro/1c-ai-connector-guide/tree/main/начало-работы">Установка</a> &nbsp; · &nbsp;
+  <a href="https://github.com/andromanpro/1c-ai-connector-guide">Руководство</a>
+</p>
 
 <a id="about"></a>
 
-## Что умеет ИИкона
+**ИИкона** — расширение для 1С:Предприятия. В чате можно сравнить договоры, найти пункт регламента или запросить данные из базы. Разработчик может вызвать ту же модель из кода 1С или подключить внешний клиент по MCP.
 
-| Возможность | Сценарий |
-| --- | --- |
-| Чат с экспертом | Беседы с собственной историей, моделью, черновиком и вложениями |
-| Инструменты 1С | Модель уточняет метаданные и получает доступные пользователю данные выбранных баз |
-| База знаний и RAG | Поиск по документам и знаниям эксперта, встроенный поиск или Qdrant |
-| MCP-сервер | Внешние ИИ-агенты обращаются к инструментам 1С через HTTP |
-| Мониторинг ошибок | Сбор журнала регистрации, ИИ-разбор, статистика и уведомления в Telegram |
-| Диаграммы | Mermaid, PlantUML, GraphViz и BPMN по текстовому описанию |
-| Контроль персональных данных | Подстановки перед внешней отправкой, настройки каналов и моделей, журнал решений |
+## ИИкона в работе
 
-[Подробное описание возможностей и ограничений](docs/features.md).
+| [Сравнить договоры](https://github.com/andromanpro/1c-ai-connector-guide/blob/main/сценарии/README.md#сравнить-две-редакции-договора) | [Проверить отсрочку](https://github.com/andromanpro/1c-ai-connector-guide/blob/main/сценарии/README.md#проверить-условия-отсрочки) | [Разобрать ошибку](https://github.com/andromanpro/1c-ai-connector-guide/blob/main/сценарии/README.md#найти-причину-отказа-в-отгрузке) |
+| :---: | :---: | :---: |
+| [![Чат с таблицей условий оплаты](https://raw.githubusercontent.com/andromanpro/1c-ai-connector-guide/main/%D1%81%D1%86%D0%B5%D0%BD%D0%B0%D1%80%D0%B8%D0%B8/images/chat.png)](https://github.com/andromanpro/1c-ai-connector-guide/blob/main/сценарии/README.md#сравнить-две-редакции-договора) | [![Поиск по регламенту](https://raw.githubusercontent.com/andromanpro/1c-ai-connector-guide/main/%D1%81%D1%86%D0%B5%D0%BD%D0%B0%D1%80%D0%B8%D0%B8/images/policy-search.png)](https://github.com/andromanpro/1c-ai-connector-guide/blob/main/сценарии/README.md#проверить-условия-отсрочки) | [![Дашборд ошибок](https://raw.githubusercontent.com/andromanpro/1c-ai-connector-guide/main/%D1%81%D1%86%D0%B5%D0%BD%D0%B0%D1%80%D0%B8%D0%B8/images/errors.png)](https://github.com/andromanpro/1c-ai-connector-guide/blob/main/сценарии/README.md#найти-причину-отказа-в-отгрузке) |
 
-## Модели и подключения
+[Четыре примера со снимками 1С](https://github.com/andromanpro/1c-ai-connector-guide/blob/main/сценарии/README.md) · [Две редакции договора в Word](https://github.com/andromanpro/1c-ai-connector-guide/blob/main/сценарии/README.md#сравнить-две-редакции-договора) · [Письмо об акте сверки](https://github.com/andromanpro/1c-ai-connector-guide/blob/main/сценарии/README.md#запросить-акт-сверки)
 
-Поддерживаются OpenAI-совместимые API, Anthropic, Google Gemini, YandexGPT и GigaChat.
-Через совместимые API подключаются OpenRouter, DeepSeek, Mistral, Qwen и другие
-провайдеры, а также локальные Ollama и LM Studio.
-
-Для личных подписочных подключений предусмотрен [отдельный адаптер](subscription-adapter/README.md).
-Доступность инструментов и вложений зависит от выбранной модели и её API.
+Снимки сделаны в учебной базе с ИИконой 1.9.9. Данные вымышлены, ответы и векторы для поиска подготовил локальный имитатор.
 
 <a id="install"></a>
 
 ## Установка
 
-Текущий выпуск проверен на **1С:Предприятии 8.3.27.1989** и **БСП 3.1.11.466**.
-Для облачных моделей нужен доступ к API провайдера. Qdrant, Kroki и сервис
-распознавания имён подключаются для соответствующих возможностей.
+Нужны **1С:Предприятие 8.3.27** или новее, **БСП 3.1.10** или новее и доступ к модели с компьютера, на котором выполняется запрос. Для первого диалога достаточно одного подключения.
 
-1. Скачайте `.cfe` из готового выпуска.
-2. Подключите его через «Администрирование → Расширения конфигурации» и обновите базу данных.
-3. Откройте «ИИкона → Администрирование → Модели ИИ» и заполните предустановленные модели.
-4. Настройте авторизацию нужной модели и проверьте подключение в её карточке.
-5. Создайте эксперта, выберите модель и задайте системный промпт.
-
-API-ключи хранятся в защищённом хранилище БСП. Подробный порядок установки,
-настройка прав и дополнительных сервисов приведены в руководстве пользователя.
-
-[Установка и настройка](https://github.com/andromanpro/1c-ai-connector-guide) ·
-[Получение API-ключей](docs/api-keys.md) · [Обновление](docs/releases/README.md)
+1. Сохраните резервную копию базы. В [выпуске](https://github.com/andromanpro/1c-ai-connector/releases/latest) выберите файл **`IIkona-1.9.9.cfe`**. Файл с `tests` в имени предназначен для отдельной тестовой базы.
+2. Проверьте источник и [контрольную сумму](https://github.com/andromanpro/1c-ai-connector/releases/download/v1.9.9/SHA256SUMS.txt). Добавьте файл через «Расширения конфигурации». В проверенном варианте установки отключите «Безопасный режим» **только у ИИконы**. Перезапустите сеанс.
+3. Назначьте [роли](https://github.com/andromanpro/1c-ai-connector-guide/blob/main/начало-работы/README.md#2-выдать-права). Администратор настраивает подключения, пользователи работают с готовыми экспертами.
 
 <a id="quick-start"></a>
 
-## Начало работы
+## Первый вопрос
 
-Откройте «Чат с экспертом», выберите эксперта и задайте вопрос.
-Отправка выполняется кнопкой или сочетанием **Ctrl+Enter**.
-Беседы переключаются в списке слева, панель сворачивается вбок.
-Кнопка рядом с вопросом позволяет прикрепить файл.
+1. **Модели ИИ.** Откройте «ИИкона → Администрирование → Модели ИИ». В пустом справочнике нажмите «Заполнить модели». Выберите модель для чата, настройте авторизацию, запишите карточку и нажмите «Проверить запрос к сервису».
+2. **Эксперты ИИ.** В группе «Работа с ИИ» создайте эксперта. Укажите модель и инструкцию, например «Отвечай по приложенным документам и ссылайся на пункты».
+3. **Чат с экспертом.** Выберите эксперта, прикрепите документы и задайте вопрос. Для новой беседы нажмите **+** слева. Кнопка «Диалоги» скрывает и возвращает список.
 
-Разработчики могут вызывать общий коннектор из своего кода.
-[Примеры программных вызовов](docs/development/api-examples.md).
+Поддерживаются OpenAI-совместимые API, Anthropic, Google Gemini, GigaChat и YandexGPT. Для локальной модели можно использовать Ollama или LM Studio. Доступность файлов и инструментов зависит от модели и провайдера.
+
+[Настройка моделей](https://github.com/andromanpro/1c-ai-connector-guide/tree/main/настройка-моделей) · [Ключи API](docs/api-keys.md) · [Если нет ответа](docs/faq.md) · [Обновление](https://github.com/andromanpro/1c-ai-connector-guide/blob/main/начало-работы/README.md#обновление)
 
 <a id="documentation"></a>
 
-## Документация
+## Что можно подключить
 
-- [Руководство пользователя](https://github.com/andromanpro/1c-ai-connector-guide)
-- [Возможности, форматы провайдеров и ограничения](docs/features.md)
-- [Частые вопросы](docs/faq.md)
-- [MCP-прокси для stdio-клиентов](https://github.com/andromanpro/1c-ai-connector-mcp-proxy)
-- [REST-мост аудитора кода](https://github.com/andromanpro/1c-ai-connector-audit-shim)
-- [Материалы для разработчика и планы](docs/development/README.md)
-- [Изменения по версиям](docs/releases/README.md)
-- [Безопасность и доступ к данным](SECURITY.md)
+| Задача | С чего начать |
+| --- | --- |
+| Отвечать по инструкциям и регламентам | [База знаний](https://github.com/andromanpro/1c-ai-connector-guide/tree/main/rag) с поиском в 1С или Qdrant |
+| Уточнять структуру конфигурации и данные | [Инструменты в чате](https://github.com/andromanpro/1c-ai-connector-guide/blob/main/эксперты/README.md#инструменты-в-чате) и [подключения к другим базам](https://github.com/andromanpro/1c-ai-connector-guide/tree/main/подключения-баз) |
+| Проверять текст перед отправкой | [Контроль персональных данных](https://github.com/andromanpro/1c-ai-connector-guide/tree/main/контроль-персональных-данных) и [распознавание имён и адресов](https://github.com/andromanpro/1c-ai-connector-ner-shim) |
+| Подключить внешний MCP-клиент | [Streamable HTTP напрямую](https://github.com/andromanpro/1c-ai-connector-guide/tree/main/mcp-сервер) или [прокси для stdio](https://github.com/andromanpro/1c-ai-connector-mcp-proxy) |
+| Разбирать ошибки из журнала регистрации | [Мониторинг](https://github.com/andromanpro/1c-ai-connector-guide/tree/main/анализ-ошибок) и [сервис аудитора кода](https://github.com/andromanpro/1c-ai-connector-audit-shim) |
+| Построить диаграмму по описанию | [Mermaid, PlantUML, Graphviz и BPMN](https://github.com/andromanpro/1c-ai-connector-guide/tree/main/диаграммы) |
+| Использовать модель из своей обработки | [Примеры на встроенном языке](docs/development/api-examples.md) и [адаптер личных подключений](subscription-adapter/README.md) |
+
+**Перед подключением к данным** проверьте права пользователя и получателя запроса. Текстовая проверка не читает содержимое изображений и PDF. Внешний агент через MCP получает данные в пределах прав пользователя 1С без подстановок чата. [Безопасность](SECURITY.md) · [Возможности и ограничения](docs/features.md)
+
+Для [аудитора кода](https://github.com/andromanpro/1c-ai-connector-guide/blob/main/анализ-ошибок/аудитор-кода.md#шаг-3-настроить-1с) с версии 1.9.9 требуется явное разрешение на чтение исходников. По умолчанию оно выключено.
 
 <a id="quality"></a>
 
 ## Проверки
 
-Выпуск **1.9.7** прошёл **1178 основных тестов через EDT**, **105 ролевых выполнений** и проверку компиляции. Sonar Quality Gate — **OK**, открытых замечаний **0**.
+Выпуск **1.9.9** прошёл **1 201 основной тест** через EDT и **108 проверок** под тремя ограниченными ролями. Установка и компиляция проверены на 1С:Предприятии 8.3.27.2342 с БСП 3.1.11.466. Sonar Quality Gate — OK, открытых замечаний нет.
 
-[Квитанция выпуска](VERIFICATION.json) ·
-[JUnit и проверочная оснастка](https://github.com/andromanpro/1c-ai-connector-tests/tree/v1.9.7/verification/1.9.7) ·
-[Открытые issues](https://github.com/andromanpro/1c-ai-connector/issues)
+[Файлы выпуска](https://github.com/andromanpro/1c-ai-connector/releases/latest) · [Результаты](VERIFICATION.json) · [Тесты и JUnit](https://github.com/andromanpro/1c-ai-connector-tests/tree/v1.9.9/verification/1.9.9) · [История выпусков](docs/releases/README.md) · [Разработчикам](docs/development/README.md)
 
-## Участие в проекте
+## Обсуждение и поддержка
 
-[Сообщить об ошибке](https://github.com/andromanpro/1c-ai-connector/issues) ·
-[Обсудить развитие](https://github.com/andromanpro/1c-ai-connector/discussions)
+[Статья на Инфостарте](https://infostart.ru/1c/articles/2585691/) · [Сообщить об ошибке](https://github.com/andromanpro/1c-ai-connector/issues) · [Обсудить развитие](https://github.com/andromanpro/1c-ai-connector/discussions)
 
-## 🙏 Благодарности
+## Благодарности
 
 - **Сергей Бойко** — за участие в развитии ИИконы: регулярное тестирование
   на «Управлении торговлей», подробные журналы и воспроизводимые сценарии,

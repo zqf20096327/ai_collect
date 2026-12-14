@@ -42,8 +42,8 @@ ports those matplotlib-only offline visualisations into a hosted SVG/React app
 with multi-user auth, R2 ingest, and live updates.
 
 Panels with no upstream counterpart — Activity Heatmap, Lines Added/Deleted,
-Cost/Tokens by Context Size, Cost/Tokens by Agent Type and Context Impact by
-File — originate here.
+Cost/Tokens by Context Size, Cost/Tokens by Agent Type, Context Impact by File
+and API Errors — originate here.
 
 ## Features
 
@@ -86,6 +86,10 @@ File — originate here.
   client tool calls.
 - **Tool Error Rate over Time** — per-model EMA progression with
   per-tool toggleable lines (top-3 default ON), plus an Aggregate line.
+- **API Errors** — failed requests over time, stacked by kind, each kind
+  toggleable, with the count of lost responses (answers that broke off
+  mid-way) beside the total. Errors of a kind claudit does not recognise
+  are listed below the chart with their stored fields and text.
 - **Reply Latency over Time** — per-(bucket, model) p10–p90 ribbon
   with a median line and top/bottom 1% outlier dots (only when the
   bucket has ≥100 replies); log y-axis from 0.1s to max p90. Latency
@@ -149,7 +153,8 @@ File — originate here.
   data refetch — no page reload.
 - **Auth**: user-id + password against an external auth DB's
   `users.config` PBKDF2 hashes, OR a guest mode (read-only, no project
-  filtering, no per-session detail, no Context Impact by File panel).
+  filtering, no per-session detail, no Context Impact by File panel, no
+  list of unrecognised API errors).
 
 ## Architecture
 
@@ -174,12 +179,14 @@ Postgres `claudit`
   • tool_uses    (file_id, line_num, idx PK, ts, tool_name_id, model_id,
                   tool_use_id, is_canonical, is_error, result_chars,
                   read_targets, read_kind, is_reread)
+  • api_errors   (file_id, line_num PK, ts, api_error_kind_id, uuid,
+                  is_canonical; an unknown kind's fields and text)
   • ingest_runs  (audit log)
   ↓  on-demand
 FastAPI  →  /api/dashboard, /api/cache,
             /api/sessions*, /api/context-growth/*,
             /api/me, /api/projects, /api/models,
-            /api/tool-usage, /api/tool-error-rate,
+            /api/tool-usage, /api/tool-error-rate, /api/api-errors,
             /api/activity-heatmap, /api/cost-by-context,
             /api/cost-by-agent, /api/context-impact, /api/reply-latency,
             /api/events SSE, /api/export
@@ -291,6 +298,7 @@ events continue to be collected and stored.
 | `CLAUDIT_COLLECT_DISPATCH_ANALYTICS` | Dispatch model/prompt metadata and its optional rollups |
 | `CLAUDIT_COLLECT_GENERATION_SPEED` | Generation duration and output tokens per second for all formats; backend parser only, stored only |
 | `CLAUDIT_COLLECT_NOOP_COMMANDS` | Whether a Claude-format shell call did nothing (`true`, `:`, literal `echo`/`printf`); backend parser only, stored only |
+| `CLAUDIT_COLLECT_API_ERRORS` | API errors of Claude-format transcripts, each with a kind, and the text and fields of an unrecognised one; their optional rollup |
 
 The exact stored columns and rollup tables for each group are listed in the
 [collection switch inventory](PRIVACY.md#collection-switch-inventory). Raw
@@ -326,6 +334,7 @@ transcript objects and their disk-cache copies are unaffected.
 | `CLAUDIT_FEATURE_EXPORT_PNG` | PNG button and export endpoint |
 | `CLAUDIT_FEATURE_LIVE_UPDATES` | EventSource, live-update indicator, and SSE endpoint |
 | `CLAUDIT_FEATURE_CONTEXT_IMPACT` | Context Impact by File, and its endpoint; off whenever `CLAUDIT_COLLECT_CONTEXT_INTAKE` is |
+| `CLAUDIT_FEATURE_API_ERRORS` | API Errors, and its endpoint; off whenever `CLAUDIT_COLLECT_API_ERRORS` is |
 
 ### Client-side internet requirement
 
@@ -538,12 +547,12 @@ count still costs longer). The login rate limiter counts 5 failures
 per IP+user pair and 20 per IP, per 5-minute window.
 Sessions are HMAC-signed cookies with a 7-day TTL. A **Continue as
 guest** button mints a read-only guest session (no project filter, no
-per-session transcript access, no Context Impact by File panel; cookie
-invalidates on every server restart). Guest login is enabled by default;
-`CLAUDIT_GUEST_LOGIN=0` turns it off: the button and "or" divider
-disappear, `/login/guest` returns 404, and existing guest cookies are
-refused. Exporting or erasing one person's data is an operator procedure,
-documented in [`PRIVACY.md`](PRIVACY.md).
+per-session transcript access, no Context Impact by File panel, no list
+of unrecognised API errors; cookie invalidates on every server restart).
+Guest login is enabled by default; `CLAUDIT_GUEST_LOGIN=0` turns it off:
+the button and "or" divider disappear, `/login/guest` returns 404, and
+existing guest cookies are refused. Exporting or erasing one person's
+data is an operator procedure, documented in [`PRIVACY.md`](PRIVACY.md).
 
 ## Layout
 

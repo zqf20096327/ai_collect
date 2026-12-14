@@ -1,7 +1,7 @@
 # Vibe Coding 作品展
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![Items](https://img.shields.io/badge/items-1296-2563eb)](https://soycodetrail.github.io/vibe-coding-gallery/)
+[![Items](https://img.shields.io/badge/items-1305-2563eb)](https://soycodetrail.github.io/vibe-coding-gallery/)
 [![Categories](https://img.shields.io/badge/categories-13-059669)](#内容导航)
 [![Live Showcase](https://img.shields.io/badge/Live-GitHub%20Pages-0ea5e9)](https://soycodetrail.github.io/vibe-coding-gallery/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-16a34a)](CONTRIBUTING.md)
@@ -14,7 +14,7 @@
 >
 > **关注我们**：小红书「豆奶与程序猫」 · 微信 `beancode2665` · [B站](https://search.bilibili.com/upuser?keyword=%E8%B1%86%E5%A5%B6%E4%B8%8E%E7%A8%8B%E5%BA%8F%E7%8C%AB) · [抖音](https://www.douyin.com/search/%E8%B1%86%E5%A5%B6%E4%B8%8E%E7%A8%8B%E5%BA%8F%E7%8C%AB?type=user) · [GitHub @soycodetrail](https://github.com/soycodetrail)
 >
-> 最近同步：`2026-12-12 16:39:15 UTC`（由脚本自动同步自 豆码涌现学习站（BeanCode Emergence））
+> 最近同步：`2026-12-13 16:01:02 UTC`（由脚本自动同步自 豆码涌现学习站（BeanCode Emergence））
 
 ## 系列展示站（豆码涌现学习站（BeanCode Emergence） · 更多精选内容）
 
@@ -24,23 +24,23 @@
 
 <a id="内容导航" name="内容导航"></a>
 
-## 内容导航（1296 个精选条目 / 13 个分类）
+## 内容导航（1305 个精选条目 / 13 个分类）
 
 > 各分类内部按热度优先、同热度按名称排序；点击任意分类即可跳转，也可在[在线卡片站](https://soycodetrail.github.io/vibe-coding-gallery/)中按关键字与标签即时筛选。
 
 - [Web 应用](#cat-web-应用)（72）
-- [游戏](#cat-游戏)（90）
-- [效率工具](#cat-效率工具)（164）
+- [游戏](#cat-游戏)（91）
+- [效率工具](#cat-效率工具)（166）
 - [Agent](#cat-agent)（175）
 - [AI 工具](#cat-ai-工具)（267）
-- [金融财经](#cat-金融财经)（42）
+- [金融财经](#cat-金融财经)（43）
 - [AI办公](#cat-ai办公)（133）
-- [教育学习](#cat-教育学习)（78）
-- [设计创意](#cat-设计创意)（118）
+- [教育学习](#cat-教育学习)（79）
+- [设计创意](#cat-设计创意)（120）
 - [电商营销](#cat-电商营销)（52）
 - [音乐音频](#cat-音乐音频)（29）
-- [医疗健康](#cat-医疗健康)（48）
-- [社交社区](#cat-社交社区)（28）
+- [医疗健康](#cat-医疗健康)（49）
+- [社交社区](#cat-社交社区)（29）
 
 ---
 
@@ -195,7 +195,7 @@
 
 <a id="cat-游戏" name="cat-游戏"></a>
 
-### 游戏（90）
+### 游戏（91）
 
 - [《八十亿分之一》One in 8 Billion](https://1in8b.life) — 韩国开发者 Jin's Earth 用 Claude Opus 约 4 小时开发的人生模拟互动作品，单帖 5700 万+ 浏览、《勇者斗恶龙》堀井雄二转发、2 万+ 同时在线，是 vibe coding 的现象级叙事实验。  
   标签：5700万浏览 / 堀井雄二转发 / 2万+在线 / 人生模拟
@@ -315,6 +315,8 @@
   标签：5619 Star / 一人游戏工作室 / 游戏画布 / 开源
 - [Oyster Arcade](https://arcade.oyster.to) — 复古 CRT 风格的街机合集，内含太空侵略者等多款小游戏，宣称端到端用 Claude Code 构建。  
   标签：街机 / 复刻 / 合集
+- [Pixelcore - 让 Agent 做像素游戏的技能包](https://github.com/xikhar/pixelcore) — 开源的 Agent Skill，让编码助手按规范化流程制作像素艺术游戏与动画，涵盖精灵、场景与逐帧动画，GitHub 2,685 星，AI 创作新玩法。  
+  标签：像素艺术 / 游戏开发 / Agent Skills / 动画
 - [PokeBonk - 一人用 AI 两周搓出的 3D 宝可梦割草爆款](https://pokebonk.com/) — 西班牙独立开发者 Charcher 借助 Blender + Claude Opus 生成 3D 资产、AI 辅助写代码，两周独自完成的 3D 宝可梦幸存者游戏：关都 151 只宝可梦、进化链、属性克制、多人联机一应俱全；2026-10-14 上线后预告片吸引 100 万人围观、注册玩家突破 50.4 万、数日内总玩家破 100 万，服务器被挤爆紧急扩容，登顶国内外游戏热榜。  
   标签：100 万+玩家 / 一人开发 / 两周完成 / 3D 割草 / 宝可梦
 - [PortWatch VI - GTA VI 到底能不能在 PC 上跑](https://github.com/4lwayz/portwatch-vi) — 实时追踪「GTA VI 到底能不能在 PC 上跑」的社区移植进展，把全球玩家的逆向、重编译与模拟努力汇总成一个页面，话题性拉满；GitHub 7,907 星（2026-12-01 实测），单周暴涨约 7,450 星、登顶 GitHub 飙升榜第 6。  
@@ -380,7 +382,7 @@
 
 <a id="cat-效率工具" name="cat-效率工具"></a>
 
-### 效率工具（164）
+### 效率工具（166）
 
 - [个人财务仪表盘](https://github.com/maybe-finance/maybe) — 开源个人收支与净资产管理工具，支持多账户、预算设置、投资组合与图表分析。  
   标签：React / Chart.js / Supabase / PWA
@@ -546,6 +548,8 @@
   标签：MCP / HTML 转 Markdown / Node.js
 - [i-have-adhd - 让 Agent 别把答案埋起来](https://github.com/ayghri/i-have-adhd) — ayghri 开源的 ADHD 友好型 Agent 输出技能：强制编码 Agent 把关键结论、答案与下一步直接亮在显眼处，而不是藏进冗长输出里；GitHub 5.4 万+ Star、GitHub Trending 周榜第一，解决「答案被埋」的普遍痛点。  
   标签：5.4万 Star / Agent 输出 / ADHD 友好
+- [iDroid - 手机上原生运行 iOS 的硬核项目](https://github.com/tiann/idroid) — 无需刷机、无需 root、不靠 CPU 模拟，在安卓 arm64 手机上以 App 形式原生启动未修改的 iOS 系统，GitHub 9,929 星，本周飙升榜第 2。  
+  标签：iOS / Android / 系统模拟 / 开源
 - [Immich Photo Manager](https://github.com/drolosoft/immich-photo-manager) — 为自托管照片库 Immich 打造的自然语言管理界面，用一句话完成照片搜索、整理与批量操作。  
   标签：Immich / NL Interface / Photos
 - [IrisGo - 一人公司的「示教式」自动化](https://irisgo.ai/solopreneur) — Product Hunt 2026-10-07 日榜热门（356 票）：演示一次操作，把收件箱、会议纪要、待办等重复工作转成可复用流程，全程本地运行、敏感数据不外流，专为独立开发者与一人公司打造。  
@@ -656,6 +660,8 @@
   标签：TypeScript / ai / automatic / automation
 - [ShortGPT](https://github.com/RayVentura/ShortGPT) — ShortGPT - Experimental AI framework for youtube shorts / tiktok channel automation  
   标签：Python / ai / artificial-intelligence / automation
+- [simbox - Linux上近原生跑苹果生态](https://github.com/anshpay/simbox) — 在 Linux 上以近原生速度运行 iOS/iPadOS/watchOS/tvOS 模拟器，零虚拟机、免 Mac 开发 SwiftUI 与 XCTest，316ms 唤醒 macOS KVM，GitHub 2,828 星。  
+  标签：iOS模拟器 / Linux / 跨平台开发 / 开源
 - [Site Spy - 把任意网页变成 RSS 监控源](https://sitespy.app) — 浏览器扩展 + 网页面板：监控任意页面的变化并以 diff 形式呈现，支持元素级精准追踪（只盯价格 / 库存 / 标题），变化即推送，还能把每个监控导出为 RSS、并开放 MCP 给 AI Agent。Hacker News 2026-03-11 登顶 320 分，是 Visualping / Distill 的轻量替代。  
   标签：HN 320 分 / 元素级监控 / RSS 导出 / MCP
 - [skills](https://github.com/browser-act/skills) — Browser automation CLI built for AI agents. Break through anti-bot walls, hand off to humans across platforms when stuck. Parallel multi-task executio  
@@ -1035,12 +1041,4 @@
   标签：PH #1 / 410 票 / 云端 Agent / 跨工具协作
 - [Skyvern](https://github.com/skyvern-ai/skyvern) — 利用 LLM 与计算机视觉自动完成浏览器工作流，提供 Playwright 兼容 SDK，可导航从未见过的网站并完成表单填写与数据提取。  
   标签：Python / Computer Vision / Playwright
-- [Soloop - 审批优先型 Agent OS](https://soloop.io) — 面向独立创始人的 agentic 公司构建系统：AI CEO 规划统筹、AI CTO 构建迭代、AI CMO 找用户卖货，重要决策回 founder 审批。从创意到营收，Product Hunt 日榜第二（约 470 票）。  
-  标签：PH 日榜 #2 / 约 470 票 / AI CEO/CTO/CMO / 审批优先
-- [Strix](https://github.com/usestrix/strix) — 自主 AI 渗透测试智能体，像真实黑客一样动态运行代码发现漏洞并验证真实性，可与 GitHub Actions 集成到 CI/CD 流程。  
-  标签：Python / Security / CI/CD
-- [Subagents 精选集](https://github.com/wshobson/agents) — 收录 100 余个面向 Claude Code 的领域专用子智能体集合，覆盖后端、前端、运维等场景，按需装配即用。  
-  标签：Subagents / Collection / MCP
-- [Suna - 开源通用 AI 智能体](https://suna.so) — Kortix 开源的通用 AI 智能体，可自主完成网页浏览、数据抓取、文件处理、命令行执行与建站等真实任务；GitHub 20K+ Star，支持自托管，被誉为「开源版 Manus」。  
-  标签：开源 / 通用 Agent / 20K Star / 自托管
-- [SurfSense](https
+- [Soloop - 审批优先型 Agent OS](https://soloop.io) — 面向独立创始人的 agentic 公司构建系统：AI CEO 规划统筹、AI CTO 构建迭代、AI CMO 找用户卖货，重要决策回 fou

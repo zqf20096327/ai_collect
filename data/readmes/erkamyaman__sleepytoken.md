@@ -40,7 +40,7 @@ Made in Türkiye 🇹🇷 by <a href="https://github.com/erkamyaman">erKam Yaman
     </td>
     <td width="25%" valign="top">
       <b>Grill</b><br>
-      Each idea is grilled one decision at a time, and the agent answers every question itself from your own notes. The result is a <code>SPEC.md</code>.
+      Each idea is grilled one decision at a time, and the agent answers every question itself from your own notes. Answers your notes can't back are marked as guesses. The result is a <code>SPEC.md</code>.
     </td>
     <td width="25%" valign="top">
       <b>Build</b><br>
@@ -60,7 +60,7 @@ each result is.
 A night looks like this (example):
 
 ```text
-☾ sleepytoken v1.0.4
+☾ sleepytoken v1.1.0
 until Wed 07:30 · results in ~/sleepytoken/2026-12-08
   claude   ············ no usage report · runs until claude says stop
   codex    ███████░░░░░  56% left · resets 01:40 · week 93% left
@@ -87,7 +87,7 @@ until Wed 07:30 · results in ~/sleepytoken/2026-12-08
 ## Quick start
 
 ```sh
-brew install erkamyaman/tap/sleepytoken   # or: npm install -g sleepytoken, cargo install sleepytoken
+brew install sleepytoken   # or: npm install -g sleepytoken, cargo install sleepytoken
 sleepytoken status             # which agents you have, and how much is left
 sleepytoken ideas              # what it would pick from, ranked
 sleepytoken run --until 07:30  # go to sleep
@@ -166,7 +166,7 @@ in several places, or recently, ranks higher; `sleepytoken ideas` shows the list
   events.jsonl         every step, for `replay`
   grok-adapter/        one folder per task
     TASK.md            the idea, why it was picked, and the notes it came from
-    GRILL.md           every question the agent asked itself, and its answers
+    GRILL.md           every question the agent asked itself, its answers and their sources
     SPEC.md            what it decided to build
     NOTES.md           progress, so another agent can take over
     DONE.md            what was made, how to try it, what is left
@@ -184,9 +184,9 @@ next night (`sleepytoken pin "continue <folder>"`), or throw it away.
 | --- | --- |
 | `sleepytoken run [prompt]` | the night: `--until 07:30` or `--for 6h` (or `1h30m`), `--agents claude,codex`, `--max-tasks 6`, `--run-minutes 60` (longest single agent run, instead of `run_minutes`), `--reserve 20` (keep 20% for the morning on agents that report usage), `--dry-run` |
 | `sleepytoken ideas` | the ranked ideas (`--json`, `--limit`) |
-| `sleepytoken status` | every known agent, whether it is installed, and its budget |
+| `sleepytoken status` | every known agent, whether it is installed, and its budget (`--json`) |
 | `sleepytoken pin <text>` | queue something for the next night |
-| `sleepytoken report` | the latest morning report |
+| `sleepytoken report` | the latest morning report (`--json`) |
 | `sleepytoken replay` | play a night back in a few seconds (`--seconds 20`), made for screen recordings |
 | `sleepytoken init` | create a starter `~/.sleepytoken/config.toml` tailored to installed agents (`--yes` for no questions, `--force` to overwrite) |
 | `sleepytoken config` | validate and print the active configuration |
@@ -249,7 +249,8 @@ limit_patterns = ["out of credits"]
 The grilling step follows Matt Pocock's [grill-me](https://github.com/mattpocock/skills) method (MIT):
 map the idea as a tree of decisions, settle them round by round, and look facts up instead of
 guessing. sleepytoken's change is that nobody is awake to answer, so the agent answers each question
-itself, citing the notes and sessions the idea came from.
+itself, citing the notes and sessions the idea came from. An answer nothing backs is marked
+`Source: guess`, and the morning report lists those guesses first, with what would settle each one.
 
 ## Sponsors
 

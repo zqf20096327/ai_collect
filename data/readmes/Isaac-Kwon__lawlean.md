@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/lawlean-logo-dark.svg">
+    <img src="docs/brand/lawlean-logo.svg" alt="Lawlean" width="280">
+  </picture>
+</p>
+
 # Lawlean — formalizing Korean statutes in Lean 4 / 한국 법령 → Lean 4 형식화
 
 <!-- dataset not uploaded yet; re-enable when published: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25047670.svg)](https://doi.org/10.5281/zenodo.25047670) -->
@@ -9,6 +16,15 @@ What it reports are review candidates, not verdicts: legal discretion and interp
 ## Install
 
 Python 3, git, and Lean 4 (only for the Lean steps). See [QUICKSTART.md](QUICKSTART.md#install).
+
+## License
+
+- Code: Apache License 2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE)); every source file carries an `SPDX-License-Identifier` line, checked by `scripts/dev/spdx.py --check`.
+- Corpus-derived data published in lawlean-data, and the separate lawlean-lean repository, are under CC BY-NC-SA 4.0.
+- Korean statute texts are public works and are not covered by the project license.
+- Third-party components keep their own licenses ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
+
+코드는 Apache License 2.0 입니다. lawlean-data 의 법령 파생 데이터와 별도 저장소 lawlean-lean 은 CC BY-NC-SA 4.0 입니다. 법령 원문은 공공저작물이라 프로젝트 라이선스의 적용 대상이 아닙니다.
 
 ## Documentation
 
@@ -22,7 +38,7 @@ Python 3, git, and Lean 4 (only for the Lean steps). See [QUICKSTART.md](QUICKST
 | [docs/layout.md](docs/layout.md) | repository layout |
 
 - Website: https://lawlean.isaack.dev/ (한국어: https://lawlean.isaack.dev/ko/), analysis: https://lawlean.isaack.dev/analysis/
-- Framework documentation site: https://isaack.dev/lawlean/ (source in `website/`)
+- Usage and protocol documentation: https://isaack.dev/lawlean/ (source in `website/`)
 
 <!-- dataset not uploaded yet; re-enable when published:
 ## Citation / 인용

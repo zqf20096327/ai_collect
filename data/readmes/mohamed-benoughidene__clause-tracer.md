@@ -19,7 +19,7 @@ With **Clause Tracer**, you write a **playbook**, your rules for a good deal: "p
 
 It runs on your own computer, with your own [OpenRouter](https://openrouter.ai) key. Names and addresses are replaced before anything is sent to an AI model. There's no account, no server run by the project and no telemetry.
 
-> **Status: in build.** The spec, design system and a clickable HTML prototype are done. Build stages 1 to 8 of 12 are done: the pure rules that pick labels and check the AI's words, the reading of text, Markdown, pasted text, Word files and PDFs with real text into clauses and sentences, with hidden text flagged, the links between clauses, defined terms and documents that are not loaded, the privacy check that swaps names, addresses and numbers for placeholders and puts them back, the first commands, which save each review encrypted on the user's computer, the Presidio detector, which finds people and companies on the user's computer, and the checks that test each AI answer against the contract, with the message builder and Re-run. The checks run over a scripted AI fake. No real AI call is made yet, and no app feature is usable yet. [Try the prototype](#try-the-prototype) and [watch the repo](https://github.com/mohamed-benoughidene/clause-tracer) to follow along.
+> **Status: in build.** The spec, design system and a clickable HTML prototype are done. Build stages 1 to 9 of 12 are done: the pure rules that pick labels and check the AI's words, the reading of text, Markdown, pasted text, Word files and PDFs with real text into clauses and sentences, with hidden text flagged, the links between clauses, defined terms and documents that are not loaded, the privacy check that swaps names, addresses and numbers for placeholders and puts them back, the first commands, which save each review encrypted on the user's computer, the Presidio detector, which finds people and companies on the user's computer, and the checks that test each AI answer against the contract, with the message builder and Re-run. The checks run over a scripted AI fake. Stage 9 added the link to OpenRouter and control of the list of names, and a first real AI run was made on the sample contract with a developer tool. The app's own command still sends nothing, and no app feature is usable yet. [Try the prototype](#try-the-prototype) and [watch the repo](https://github.com/mohamed-benoughidene/clause-tracer) to follow along.
 
 ## Why Clause Tracer
 
@@ -36,7 +36,7 @@ AI contract review tools are quick, but they can be wrong, and they rarely show 
 1. **Load the contract.** Load a PDF, a Word file (.docx), a text or Markdown file, or paste the text.
 2. **Pick a playbook and your side.** For example, you're the "service provider".
 3. **Check the clauses.** See how the contract was split into clauses. Hidden text is found and shown.
-4. **Check the privacy.** Personal data is highlighted and replaced with placeholders such as `Person 1` and `Company 1`. You see the estimated cost before you send.
+4. **Check the privacy.** Personal data is highlighted and replaced with placeholders such as `Person 1` and `Company 1`.
 5. **Read the review.** The contract appears as its own pages, with a label on every clause a position covers:
 
    | Label | Meaning |
@@ -75,7 +75,7 @@ Then open http://localhost:8767. Start at First launch, or go to `states.html` f
 | --- | --- |
 | **Platforms** | Linux and Windows desktop. Mac comes later. |
 | **Contracts** | English. PDF with real text, .docx, .txt, .md, or pasted text. |
-| **AI** | Models on OpenRouter, using your own key (bring your own key). You pay OpenRouter directly, and the cost is shown before and during each review. |
+| **AI** | Models on OpenRouter, using your own key (bring your own key). You pay OpenRouter directly. |
 | **Privacy** | Personal data is replaced on your computer. Private mode is on by default. Data is encrypted at rest. Reviews are deleted automatically after 7, 30 or 90 days. |
 | **Security** | The AI has no tools and can't run code. Contract text is always shown as plain text, and links in the contract open only after a warning. |
 | **Not in version 1** | Scanned PDFs, other languages (Arabic and French are planned next), legal opinions, and accounts or cloud sync. |

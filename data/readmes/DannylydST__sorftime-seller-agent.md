@@ -19,13 +19,28 @@
 [![GitHub Release](https://img.shields.io/github/v/release/DannylydST/sorftime-seller-agent?label=Release&color=blue)](https://github.com/DannylydST/sorftime-seller-agent/releases/latest)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)](https://python.org)
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey)]()
-[![MCP](https://img.shields.io/badge/MCP-132%20tools%20%C2%B7%208%20endpoints-orange)]()
+[![MCP](https://img.shields.io/badge/MCP-133%20tools%20%C2%B7%208%20endpoints-orange)]()
 [![Free Trial](https://img.shields.io/badge/Trial-Free-brightgreen)]()
 [![Agent-Agnostic](https://img.shields.io/badge/Agent-Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Antigravity%20%7C%20OpenClaw-purple)]()
+[![Sorftime Seller Agent MCP server](https://glama.ai/mcp/servers/DannylydST/sorftime-seller-agent/badges/score.svg)](https://glama.ai/mcp/servers/DannylydST/sorftime-seller-agent)
 
 <p align="center">
   <img src="assets/company-intro.png" alt="Sorftime — The most comprehensive overseas e-commerce data company globally. 97% market segment coverage across global platforms. Real-time consumer trend insights from social media. Core philosophy: marketplace data reflects transactions that already happened, social media reveals demand that is brewing." width="100%">
 </p>
+
+---
+
+## 🆕 What's New (December 14, 2026) — v5.2.18: 11-Site Global Launch Planner & Amazon Review Filtering
+
+- **🌍 11-Site Global Launch Planner (`multisite_launch_global`)**: New Amazon & root-endpoint analysis framework comparing product forms, price bands, and buyer demand across 11 sites (Amazon `US / GB / DE / FR / JP / CA / SA / BR` + Shopee `MY / ID / TH`) paired with 1688 supplier verification (root 132 → **133 tools**, amazon 55 → **56**).
+- **⭐ Amazon Review Filtering (`product_reviews`)**: Added optional `star` (`1–5`, `10`=1–3 stars negative, `11`=4–5 stars positive, comma-separated e.g. `1,2,3`) and `query_startdt` (`yyyy-MM-dd`) parameters for targeted review mining. **[Full changelog →](CHANGELOG.md)**
+
+---
+
+## 🆕 What's New (December 9, 2026) — v5.2.17: Zero-Binary Package Guard & Official MCP Registry Automation
+
+- **🌐 Official MCP Registry live (`io.github.DannylydST/sorftime-seller-agent`)**: Published via GitHub Actions OIDC (`server.json` + `.github/workflows/publish-mcp.yml`) with `v5.2.16` and `v5.2.17` (`isLatest: true`) active at [registry.modelcontextprotocol.io](https://registry.modelcontextprotocol.io/v0.1/servers?search=sorftime).
+- **📦 Zero-binary root package builder**: Removed two unreferenced workflow PNG files from source and added fail-closed `assert_no_binaries()` checks in `build/build_packages.py` + `build/build_root_package.py`. Tooling scope remains **132 MCP tools** across **8 platform-scoped endpoints** (`55` Amazon tools). **[Full changelog →](CHANGELOG.md)**
 
 ---
 
@@ -105,7 +120,7 @@
 - **⚖️ Amazon patent suite (v5.2.0)**: 3 live-verified tools — `patent_search_from_image` (design-patent image search, up to 100 hits with similarity scoring; `query_mode` effectively required), `patent_search_from_keyword` (keyword / company / inventor / publication-number search, filterable by patent type, legal status, country, applicant, classification), and `patent_request` (full detail by publication number — LOC/IPC/CPC classes, legal status, dates, patent figures). Data via Zhihuiya.
 - **📦 Richer product & keyword data (v5.2.0)**: `walmart_product_content` and `shopee_product_content` (complete image sets, attributes, variant details; Shopee adds shop coupons & location); `product_trend` gains `DailySalesVolume`; `keyword_search_results` gains `position_type` (all / organic / ads only). Root endpoint: 113 → **118 tools**.
 - **🌏 Official dual-site registration (v5.1)**: mainland [open.sorftime.com](https://open.sorftime.com) (phone/WeChat, CNY) and international [open-intl.sorftime.com](https://open-intl.sorftime.com) (email/Google, PayPal/Stripe). Register on whichever site suits you — its Account-SK works across ALL platform endpoints with a shared quota; each site's pricing is shown on its own page.
-- **🔌 Dual-channel data access (v5.0.0)**: Channel A — one-key configure the official `sorftime-<platform>` native MCP services from the site's MCP 服务 page; this skill auto-detects them and serves as the knowledge layer (data queries need no local key; batch scripts still want a one-time key via install.py). Channel B — the built-in bridge via `install.py` (default). Auto-routed; no config juggling.
+- **🔌 Dual-channel data access (v5.0.0)**: Channel A — one-key configure the official `sorftime-<platform>` native MCP services from the site's **MCP Service** page; this skill auto-detects them and serves as the knowledge layer (data queries need no local key; batch scripts still want a one-time key via install.py). Channel B — the built-in bridge via `install.py` (default). Auto-routed; no config juggling.
 - **🧱 Same-source platform packages**: all 8 platform editions rebuild from this single repo (fix once, rebuild all); each ships a user README with a 3-step quickstart.
 - **[Full changelog →](CHANGELOG.md)**
 
@@ -113,7 +128,7 @@
 
 ## 🆕 What's New (October 10, 2026) — v4.0.0: Platform-Split Endpoints & Modular Packages
 
-- **🌐 MCP split by platform (8 endpoints)**: Sorftime MCP now ships one endpoint per platform — `mcp.sorftime.com/{amazon|walmart|shopee|tiktok|temu|1688|mercado|social}` — with the root endpoint kept as the all-platform compatible default (118 tools = exact union of the 8 endpoints at that time; 120 as of 2026-11-06). One Account-SK works across all endpoints with a shared quota. Endpoint resolution: `SORFTIME_MCP_URL` env > per-package `config/platform.json` > root.
+- **🌐 MCP split by platform (8 endpoints)**: Sorftime MCP now ships one endpoint per platform — `mcp.sorftime.com/{amazon|walmart|shopee|tiktok|temu|1688|mercado|social}` — with the root endpoint kept as the all-platform compatible default (118 tools = exact union of the 8 endpoints at that time; 120 as of 2026-11-06). One Account-SK works across all endpoints with a shared quota. Endpoint resolution: `SORFTIME_MCP_URL` env > per-package `platform.json` (generated from `config/platforms.json`) > root.
 - **📦 Platform packages via a single-source builder**: `build/build_packages.py` generates 8 self-contained skill packages (`sorftime-amazon`, `sorftime-walmart`, `sorftime-shopee`, `sorftime-tiktok`, `sorftime-temu`, `sorftime-ali1688`, `sorftime-mercado`, `sorftime-social`) from this repo — each with a platform-tailored hot layer, its own platform knowledge page, and a pre-wired endpoint. Fix once, rebuild all.
 - **🧠 Knowledge restructured for progressive disclosure**: SKILL.md shrinks 58KB → 7KB; onboarding scripts, per-platform tool tables, gotchas, content QA and script guides move into `references/` (8 new `references/platforms/*.md` pages). The model reads what it needs, when it needs it.
 - **🎵 TikTok suite fully renamed server-side (breaking)**: the old 7 tools are retired; 18 new tools ship under the `*_request` / `*_search_from_name` convention — now with product search (30+ filters) plus five new search families: **shops, authors, brands, videos, hashtags**. Same-args renames are auto-remapped; behavior-changed tools fail cleanly instead of mis-calling.
@@ -132,13 +147,60 @@
 | OpenClaw | your active workspace's skills directory |
 | Other Agent-Skills-compatible tools | that tool's skills directory |
 
-**2. Get your Account-SK** — sign up / log in at the entrance convenient for you: mainland China [open.sorftime.com](https://open.sorftime.com) (phone/WeChat, CNY) or international [open-intl.sorftime.com](https://open-intl.sorftime.com) (email/Google, PayPal/Stripe); both grant a free trial package (200 credits / 7 days; 500 credits / 7 days with a promo code) → open the **MCP 服务** page → subscribe → copy the Account-SK. One subscription covers all platforms; usage is billed in credits across all channels (1 Request = 5 credits on former Request-metered endpoints).
+**2. Get your Account-SK** — sign up / log in at the entrance convenient for you: mainland China [open.sorftime.com](https://open.sorftime.com) (phone/WeChat, CNY) or international [open-intl.sorftime.com](https://open-intl.sorftime.com) (email/Google, PayPal/Stripe); both grant a free trial package (200 credits / 7 days; 500 credits / 7 days with a promo code) → open the **MCP Service** page → subscribe → copy the Account-SK. One subscription covers all platforms; usage is billed in credits across all channels (1 Request = 5 credits on former Request-metered endpoints).
 
 **3. Tell your AI**: *"Configure Sorftime for me, my key is <paste Account-SK>"* — it installs, verifies, and runs your first query. Manual alternative: `python scripts/install.py --key <KEY>` (Windows: use `python`, not `python3`).
 
-Prefer the official one-click path? The **MCP 服务** page generates a copy-paste instruction for your AI (single- or multi-platform), configuring native MCP servers named `sorftime-<platform>` — this skill then automatically serves as the knowledge layer for data queries (no extra key setup needed; batch scripts still want a one-time local key via install.py).
+Prefer the official one-click path? The **MCP Service** page generates a copy-paste instruction for your AI (single- or multi-platform), configuring native MCP servers named `sorftime-<platform>` — this skill then automatically serves as the knowledge layer for data queries (no extra key setup needed; batch scripts still want a one-time local key via install.py).
 
 **Skill family**: this repo is the **all-platform master skill**; the official download slot `oss.sorftime.com/download/skill/sorftime-mcp.zip` is being updated to this build (it currently serves an older v3.x). Platform-specific editions (`sorftime-amazon`, `sorftime-walmart`, `sorftime-shopee`, `sorftime-tiktok`, `sorftime-temu`, `sorftime-ali1688`, `sorftime-mercado`, `sorftime-social`) are built from the same source — same Account-SK works everywhere.
+
+---
+
+## 🔑 Configure `SORFTIME_MCP_KEY` (Claude Code, Cursor & Antigravity)
+
+`SORFTIME_MCP_KEY` holds your Account-SK credential provisioned from [open-intl.sorftime.com](https://open-intl.sorftime.com) (international, Email/Google sign-up with a 200-credit / 7-day free trial) or [open.sorftime.com](https://open.sorftime.com) (Mainland China).
+
+### 1. Persist `SORFTIME_MCP_KEY` locally (`~/.sorftime/env`)
+
+```bash
+# Unattended installer — saves SORFTIME_MCP_KEY to ~/.sorftime/env and registers MCP config
+python3 scripts/install.py --unattended --key <YOUR_ACCOUNT_SK>
+
+# Or set in your current shell session (macOS / Linux):
+export SORFTIME_MCP_KEY="<YOUR_ACCOUNT_SK>"
+
+# Windows PowerShell:
+$env:SORFTIME_MCP_KEY = "<YOUR_ACCOUNT_SK>"
+```
+
+### 2. Streamable HTTP MCP config for Claude Code, Cursor & Google Antigravity
+
+Add `sorftime` to `.mcp.json` (Claude Code), `~/.cursor/mcp.json` (Cursor), or `~/.gemini/antigravity/mcp_config.json` (Google Antigravity):
+
+```json
+{
+  "mcpServers": {
+    "sorftime": {
+      "type": "streamable-http",
+      "url": "https://mcp.sorftime.com/?key=<YOUR_ACCOUNT_SK>"
+    }
+  }
+}
+```
+
+For lower tool-selection noise, replace the root URL with any platform-scoped endpoint: `https://mcp.sorftime.com/amazon`, `/walmart`, `/shopee`, `/tiktok`, `/temu`, `/1688`, `/mercado`, or `/social` (appending `?key=<YOUR_ACCOUNT_SK>`).
+
+---
+
+## 🔍 Try & Inspect on Glama
+
+[![Sorftime Seller Agent MCP server](https://glama.ai/mcp/servers/DannylydST/sorftime-seller-agent/badges/score.svg)](https://glama.ai/mcp/servers/DannylydST/sorftime-seller-agent)
+
+Inspect the verified listing on [Glama MCP Servers](https://glama.ai/mcp/servers/DannylydST/sorftime-seller-agent) before installing locally:
+
+- Browse all 133 MCP tools and review the quality & health score
+- Test the server online directly via [MCP Inspector](https://glama.ai/mcp/inspector)
 
 ---
 
@@ -393,7 +455,7 @@ Both open-source projects draw from the same Sorftime multi-marketplace data pip
 
 | Dimension | **Sorftime Seller Agent** (this repo) | **[Sorftime Data CLI](https://github.com/DannylydST/sorftime-data-cli)** |
 |---|---|---|
-| **Interface** | **132 MCP tools** across 8 platform endpoints | **148 API endpoints** via `sorftime api <Endpoint> '<json>'` |
+| **Interface** | **133 MCP tools** across 8 platform endpoints | **148 API endpoints** via `sorftime api <Endpoint> '<json>'` |
 | **Best For** | Conversational AI research, competitor deep-dives, VOC & financial modeling | Automated ETL pipelines, cron monitoring, batch ASIN/keyword scripts (`jq`/Python) |
 | **Output Style** | Agent-ready structured markdown & methodology workflows | Deterministic raw JSON responses |
 | **Runtime** | Python 3.10+ (`mcp>=1.0.0,<2.0.0`) | npm package `sorftime-cli` |

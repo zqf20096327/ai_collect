@@ -40,6 +40,7 @@ Unread session badges and the floating “new messages” control count AI respo
 Bots rows show main-chat activity and gateway-scoped unread reply counts. Group rows count member replies rather than room bookkeeping events, and show running and finished marks separately from unread replies.
 
 The session list keeps unread counts and status icons in a narrow leading column so titles have more room. The unread count appears only when there is no approval, question, running, or error indicator. In long histories, a verified unread count can appear while earlier failed turns are still being checked. An unseen failed turn shows a red triangle there, including in All profiles. Opening the conversation acknowledges the history warning and retains the error details in the transcript.
+Read, idle sessions with verified counts check their history less often. Changes to the session or its read status still refresh the badge.
 
 [![Herm driving a shared browser with a live agent cursor](docs/media/browser-demo-poster.webp)](docs/media/browser-demo.mp4)
 
@@ -168,6 +169,8 @@ Right-click the notch or pet and choose **Call pet home** to return it. Roaming
 is local to Herm, defaults off, and is disabled by Reduce Motion.
 
 ### What the notch shows
+
+The top notch keeps the **Tasks** and **Quota** tabs inset from the preview edge.
 
 The notch changes to reflect what Hermes is doing, so you don't have to keep a terminal open:
 
@@ -498,6 +501,31 @@ Shared tabs carry their selection highlight between choices. Navigation glyphs r
 Shared interface motion includes smoothly updating progress meters and section counts, short tab and navigation selection transitions, rotating disclosures, and subtle page and modal reveals. Loading screens, pending actions, and running session indicators use a four-tile mosaic. Each tile lifts and brightens in clockwise order, including on the Chats rail when the inspector is closed. These indicators follow the active skin and stay still with Reduce Motion or a motion-free skin. Controls remain usable and keep their layout footprint.
 
 ### Conversations
+
+Press **⌘W** to close the workspace and keep Herm running in the menu bar.
+Use **⌘Q** or **Settings → General → Quit Herm** to exit the app.
+
+The chat composer updates its height to fit the draft when you finish resizing
+the window or a pane.
+
+In macOS **System Settings → Focus**, add **Herm** under Focus Filters to allow
+all Herm notifications, only approvals and failures, or none. Routine notices
+have their own toggle. Herm resumes its usual notification settings when the
+Focus ends.
+
+Herm accepts external links for exact IDs in the current workspace and profile:
+`herm://session/<id>`, `herm://new?project=<id>&prompt=<text>`,
+`herm://kanban/<task-id>`, and `herm://approvals`. A project link requires an
+available local project folder. Encode each value separately: for example,
+`herm://new?project=p_demo&prompt=Review%20A%2BB%20%26%20notes` uses `%20` for
+spaces, `%2B` for plus, and `%26` for ampersand. The new chat opens with an
+editable draft; review and send it manually. Approvals opens Chats Needs you;
+each approval requires your action. Opening a saved chat from a link pauses its queued messages until you send them.
+
+Manual `/compact` and `/compress` target the current conversation and profile, including a bot's main chat.
+Herm distinguishes confirmed compression, no change, refusal and unconfirmed completion.
+
+Standalone HTML MEDIA deliveries preserve complete local paths containing spaces; missing local files remain unavailable.
 
 Saved conversation images are restored from Hermes history when reopening a session, including images stored within message content. Images in view are prepared first so an image-heavy session can stay responsive while the rest load. Images already shown in a cached preview carry over without duplicating them.
 Emoji reactions on your messages sit on the corner of the message bubble or its image attachments.
@@ -880,6 +908,7 @@ The composer’s **@** picker shows each bot’s actual name, with its descripti
 - **Attachments**: files, pasted images, prompt snippets, several images or PDFs at once (up to 25 MB per PDF). PDFs are sent as original files for the agent to read, without requiring `pdftoppm`; sent images show previews and documents show file-type labels. Gateway chats include uploaded images in the agent’s turn, and keep the draft if Hermes cannot confirm the attachment. Drop Markdown, text, source, and other files into the composer as removable attachments (up to 8 MB each); uploads require Hermes protected file attachment support. **Files** and **Images** open a native attachment picker; **Folder** opens a directory picker and inserts its path into the draft.
 - **Video replies** play inline with native playback, seeking, volume, and fullscreen controls. Playback starts when you press Play and stops when the attachment leaves the view. Open and Download remain available; formats or codecs macOS cannot play show an unavailable message.
 - **Model picker** grouped by provider, with search. A conversation's reported model can appear before the model catalog finishes loading; provider routing still comes from the catalog. **Edit available models… → Unselect All** hides every model except the active one; selections are saved locally.
+- An open chat can switch models before its live session appears in stored history, once Hermes confirms the session and its current revision.
 - The composer shows the reported thinking level while the transcript and model catalog load. Thinking choices become available when the catalog loads.
 - Provider labels in chats, model pickers, settings, and Usage include the provider icon. Completed replies show the reported provider and model below the response when Hermes supplies a turn receipt.
 - Changing a model in an open chat applies to that session. Confirmed model switches appear inline in chat with the model, provider, and time. Notices come from Hermes session history and return when you reopen the chat.
@@ -916,6 +945,4 @@ The voice stage keeps worktree details out of the conversation view.
 - **Spoken approvals and clarifications** when on-device recognition is available. You can say “yes” or “I allow it” for **Allow once**, even while Herm is reading the request. For clarification, say an option name or “option two.” You can also join several options with “and” when the question allows it. Say “option two” or “choose” followed by the name to answer before the readout finishes. If sending fails, the notch keeps listening and lets you retry. The notch shows the request in its caption instead of a card. Spoken answers go to the current call’s pending request, and the interactive card stays in chat. A separate chat request queues behind the pending task without changing the decision. Local time and arithmetic questions can still be answered. If the decision isn’t clear, the notch briefly shows what it heard and keeps listening without repeating the readout. Questions such as “can you run it?” do not authorize execution. If an action was denied, ask Herm to try again to start a fresh attempt with its normal approval requirements. Permanent **Always allow** approvals still require the on-screen control.
 - Talking over a local spoken reply stops playback and keeps the recognized words for your next request. Reply-echo filtering uses the currently spoken caption. No extra speech package or provider key is required.
 - **Follow-up and wake behavior**: with on-device recognition, a 30-second quiet follow-up window can pause into wake-phrase listening. Say “Hey” followed by the displayed bot name or your custom wake name to resume.
-- **Talk from any app**: press **⌥⇧ Space** (change it in Settings → Keyboard shortcuts) to start or end voice without opening Herm; the shortcut and notch mic open the notch assistant. General requests reuse your default bot’s existing main chat across calls while your workspace window or floating panel stays on its current view. If the main chat is unavailable, Herm asks you to open it and try again. Full voice mode also shows a live view of the agent's work beside the orb (the files it searched and the lines it read or changed, web results, the browser page, terminal output), rewritten on device by Apple Intelligence when available; say "open the browser" or "show the terminal" to see that tab there. Wherever Herm's panel is docked, voice appears at the top: a compact dark Liquid Glass widget grows out of the camera notch (or drops below the menu bar on a Mac without one) with your bot's face (its mood follows the conversation, and helper bots appear beside the status while they work), what's happening, and your words or the reply. Voice captions shift softly between turns while your live words update in place. The notch shows when the conversation is being compacted instead of saying “Thinking.” Approvals and open-ended questions use the caption. When a clarification has choices, the notch shows a read-only numbered preview so you can say the option name or number. When the answer has a visual (a chart, table or preview), it appears in its own floating glass panel below the top notch or beside a side notch, without repeating the spoken text or expanding the caption. The hands-free preview shows the read-only parts of a reply, including charts, comparisons, diagrams, timelines, and findings. Forms, checklists, commands, and live widgets are omitted from the voice preview. Both stretch and settle like liquid as they change size. It keeps the same dark look whatever skin Herm wears, floats over your desktop so the browser and terminal stay in their real windows, and provides mic and End voice controls. Minimize voice keeps the call running while you hover to open the quick notch. Click the mic in the quick preview to show the call again.
-- **Faster, more accurate voice**: on macOS 26 Herm transcribes with Apple's newer on-device speech model (downloaded once; the classic recognizer is the fallback), primes it with your agent and helper names, uses alternate spellings only for wake matching, and waits for its final transcript before sending. Herm keeps the speech model’s corrections, including words it withdraws, and separates consecutive segments. Quiet or empty turns stay listening, and brief recognition failures are retried instead of immediately pausing. Speech recognition stays on the Mac; see [Voice on Apple's native speech stack](docs/voice-native.md). Spoken replies start on the first finished sentence, even when a visual follows. Use **Settings → Voice → Conversation voice** to select Hermes Agent, Apple Speech, Natural, or Kokoro. With a local voice, replies, timer announcements, and confirmations share your choice. See [voice setup and previews](docs/voice-native.md#choose-a-voice). With Apple Intelligence, **Understand commands with Apple Intelligence** recognizes short phrasings like “get rid of that” or “pull up the browser” on this Mac; anything else goes to the agent as you said it.
-- **Optional wake word**: turn on **Listen for “Hey …”** in Sett
+- **Talk from any app**: press **⌥⇧ Space** (change it in Settings → Keyboard shortcuts) to start or end voice without opening Herm; the shortcut and notch mic open the notch assistant. General requests reuse your default bot’s existing main chat across calls while your workspace window or floating panel stays on its current view. If the main chat is unavailable, Herm asks you to open it and try again. Full voice mode also shows a live view of the agent's work beside the orb (the files it searched and the lines it read or changed, web results, the browser page, terminal output), rewritten on device by Apple Intelligence when available; say "open the browser" or "show the terminal" to see that tab there. Wherever Herm's panel is docked, voice appears at the top: a compact dark Liquid Glass widget grows out of the camera notch (or drops below the menu bar on a Mac without one) with your bot's face (its mood follows the conversation, and helper bots appear beside the status while they work), what's happening, and your words or the reply. Voice captions shift softly between turns while your live words update in place. The notch shows when the conversation is being compacted instead of saying “Thinking.” Approvals and open-ended questions use the caption. When a clarification has choices, the notch shows a read-only numbered preview so you can say the option name or number. When the answer has a visual (a chart, table or preview), it appears in its own floating glass panel below the top notch or beside a side notch, without repeating the spoken text or expanding the caption. 

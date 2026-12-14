@@ -1,8 +1,8 @@
-# MCP_CREO_MechDog 0.71.1
+# MCP_CREO_MechDog 0.75.0
 
-![version](https://img.shields.io/badge/version-0.71.1-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![platform](https://img.shields.io/badge/platform-Windows%20x64-lightgrey) ![python](https://img.shields.io/badge/python-3.12%2B-blue) ![Creo](https://img.shields.io/badge/Creo-9%20%2F%2010%20%2F%2012-orange) ![MCP](https://img.shields.io/badge/MCP-stdio-purple)
+![version](https://img.shields.io/badge/version-0.75.0-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![platform](https://img.shields.io/badge/platform-Windows%20x64-lightgrey) ![python](https://img.shields.io/badge/python-3.12%2B-blue) ![Creo](https://img.shields.io/badge/Creo-9%20%2F%2010%20%2F%2012-orange) ![MCP](https://img.shields.io/badge/MCP-stdio-purple)
 
-当前正式版 **0.71.1**（2026-12-13 PATCH，公开工具 130 / 默认 compact 16，内置种子 12 枚）。本版紧急修复 `v0.71.0` 实测反馈三项高优问题：`tool_profile="compact"` 白名单补齐 `creo_get_job` 与 `creo_get_recipe`（16 核心工具，仍削减 91.81% 握手 Token）、修复 12s 内联完成时静默降级 `response_detail="full"` 为 `compact`、修复满板厚相切圆角 `created_surface_area_mm2` 误报 `0.0` 并为 `step_verifications` 补充 `label`。[BUG-281](docs/work-items/BUG-281.md) · [版本说明](docs/release-notes/RELEASE_NOTES_0.71.1.md) · [GitHub Release](https://github.com/wudahua/MCP_CREO_MechDog/releases/tag/v0.71.1)
+当前正式版 **0.75.0**（2026-12-14 MINOR，公开工具 130 / 默认 compact 19，内置种子 12 枚）。本版整合四旋翼无人机与五花开合机构两轮跨软件实建反馈：修复同圆心同半径不相交圆弧误判轮廓相交（改用角度区间重叠判定）、`compact` 白名单补齐 `creo_callback_status`/`creo_new_loft_part`/`creo_list_seeds`（16→19 工具）、成功盲切回执新增实切区间 `cut_interval_mm`、`creo_inspect_model(section="features", label=...)` 大小写不敏感、`geometry_selector` 新增 `circle_policy="all_arcs"`、边巡检统一 `endpoints_mm`、修复亚 `1e-5 mm` 端点展宽误导文案并新增 `weldability.kernel_snap_risk` 与 `volume_tolerance_mm3` 别名，同步升级 `creo-modeling` 调用端 Skill。[FEAT-163](docs/work-items/FEAT-163.md)、[BUG-285](docs/work-items/BUG-285.md) · [版本说明](docs/release-notes/RELEASE_NOTES_0.75.0.md) · [GitHub Release](https://github.com/wudahua/MCP_CREO_MechDog/releases/tag/v0.75.0)
 
 > 让 AI 客户端通过 MCP，直接在 Creo Parametric 里创建**原生可编辑的参数化特征**——不是导出死网格，也不是脚本录屏模拟。
 

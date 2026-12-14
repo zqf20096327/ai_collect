@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/mechanist-logo-dark.svg">
-    <img src="docs/mechanist-logo.svg" alt="Mechanist" width="400">
+    <source media="(prefers-color-scheme: dark)" srcset="plugins/mechanist/docs/mechanist-logo-dark.svg">
+    <img src="plugins/mechanist/docs/mechanist-logo.svg" alt="Mechanist project logo" width="400">
   </picture>
 </p>
 
@@ -11,11 +11,11 @@
 
 <p align="center">
   <a href="http://mechanist.openkg.cn">Website</a> ·
-  <a href="docs/README_zh.md">中文</a>
+  <a href="README_zh.md">中文</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/zjunlp/Mechanist/blob/main/LICENSE">
+  <a href="LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT">
   </a>
   <a href="https://claude.ai/code">
@@ -29,48 +29,47 @@
   </a>
 </p>
 
----
-
 ## ⭐ Key News
 
-**[2026-11] Mechanist-Light is out.** Today's base models can plan research on their own. Faced with a new question, they can also judge what to look up or try next. An overly complex system design may end up constraining what frontier models can do. Rather than prescribing a process, it is better to give them freedom and good resources. So [Mechanist-Light](https://github.com/zjunlp/Mechanist/tree/Mechanist-Light) does not preset a fixed experimental workflow. Instead, it gives frontier models resources beyond the edge of their own abilities: 32 mechanism research methods, notes from experienced researchers, literature search, and consultation with other AI models.
-
-<p align="center"><a href="https://github.com/zjunlp/Mechanist"><img src="docs/assets/mechanist-versions-left.png" alt="Mechanist: structured four-stage workflow" width="50%"></a><a href="https://github.com/zjunlp/Mechanist/tree/Mechanist-Light"><img src="docs/assets/mechanist-versions-right.png" alt="Mechanist Light: model-directed research" width="50%"></a></p>
+**[2026-11] Mechanist-Light is out.** Today's base models can plan research on their own. Faced with a new question, they can also judge what to look up or try next. An overly complex system design may end up constraining what frontier models can do. Rather than prescribing a process, it is better to give them freedom and good resources. So [Mechanist-Light](plugins/mechanist-light/README.md) does not preset a fixed experimental workflow. Instead, it gives frontier models resources beyond the edge of their own abilities: 32 mechanism research methods, notes from experienced researchers, literature search, and consultation with other AI models.
 
 We used Mechanist-Light in the following study:
 
 - **[Can We See the Poison in a Model? Auditing LLMs from the Inside](http://mechanist.openkg.cn/#/research/weight-audit-poisoning)** Reading only an open-weight model's weights and activations, can Claude Opus 5.5 tell whether it has been poisoned? With Mechanist-Light, Claude got all 12 paired tests right, each pairing a safe model with a poisoned one.
 
----
-
 ## 📖 Table of Contents
 
-- [📖 Overview](#-overview)
-- [🔄 How It Works](#-how-it-works)
-- [🔧 Installation](#-installation)
-  - [1. Install Claude Code and uv](#1-install-claude-code-and-uv)
-  - [2. Install Mechanist plugin for Claude Code](#2-install-mechanist-plugin-for-claude-code)
-  - [3. Configure the external review model](#3-configure-the-external-review-model)
-  - [4. Prepare the Python environment where experiments run](#4-prepare-the-python-environment-where-experiments-run-optional)
-- [🚀 Quick Start](#-quick-start)
-  - [1. Create a working directory](#1-create-a-working-directory)
-  - [2. Start Claude Code](#2-start-claude-code)
-  - [3. Tell `/mguide` what you want](#3-tell-mguide-what-you-want)
-  - [4. Follow the run, then read the results](#4-follow-the-run-then-read-the-results)
+- [⭐ Key News](#-key-news)
+- [🧩 Editions](#-editions)
+  - [Mechanist](#mechanist)
+  - [Mechanist-Light](#mechanist-light)
+- [🔧 Installation and Quick Start](#-installation-and-quick-start)
 - [📖 Further Reading](#-further-reading)
 - [🏆 Contributors](#-contributors)
 - [🙏 Acknowledgements](#-acknowledgements)
 - [📄 Citation](#-citation)
 
----
+## 🧩 Editions
 
-## 📖 Overview
+<p align="center">
+  <a href="plugins/mechanist/README.md"><img src="docs/assets/mechanist-versions-left.png" alt="Mechanist structured research workflow" width="49%"></a>
+  <a href="plugins/mechanist-light/README.md"><img src="docs/assets/mechanist-versions-right.png" alt="Mechanist-Light model-directed research workflow" width="49%"></a>
+</p>
+
+| | Mechanist | Mechanist-Light |
+| --- | --- | --- |
+| **Workflow** | A structured cycle of claims, experiments, verification, and iteration. | The agent plans the investigation around the research question and adapts as evidence comes in. |
+| **Research tools** | A claims ledger, experiment audits, and external reviews help track how conclusions were reached. | Interpretability methods, practical guidance, literature retrieval, and external consultation are available as needed. |
+| **Good fit** | Studies that benefit from explicit review checkpoints and a record of how claims evolve. | Exploratory investigations that benefit from flexibility in choosing methods and keeping records. |
+| **Start a study** | `/mechanist:mguide` | `/mechanist-light:mguide` |
+| **Documentation** | [Mechanist guide](plugins/mechanist/README.md) | [Mechanist-Light guide](plugins/mechanist-light/README.md) |
+| **中文文档** | [Mechanist 使用指南](plugins/mechanist/docs/README_zh.md) | [Mechanist-Light 使用指南](plugins/mechanist-light/docs/README_zh.md) |
+
+### Mechanist
 
 **Mechanist** converts a research question about the internal mechanisms of large language models into **evidence-backed findings**. It coordinates a complete research workflow: literature retrieval, hypothesis formulation, experiment implementation and execution, robustness validation, and iterative refinement — all within a single autonomous pipeline.
 
-**Mechanist ships as a Claude Code plugin** — no repository clone required. Install it in minutes, hand it a research question, and it runs the experiments on your own machine and GPUs, then hands back a verifiable research report. (Codex support is coming soon.)
-
-### Key Capabilities
+#### Key Capabilities
 
 | Stage | Description |
 |:---|:---|
@@ -80,9 +79,7 @@ We used Mechanist-Light in the following study:
 | **Verification** | Evaluates claims under alternate models, datasets, and methods for robustness. |
 | **Iteration** | Reviews failed or weak results, updates the plan, and reruns the relevant stages. |
 
----
-
-## 🔄 How It Works
+#### How It Works
 
 ```
  research question ──▶ claim ──▶ experiment ──▶ verify ──▶ iterate ──▶ findings
@@ -98,195 +95,49 @@ The research pipeline consists of an **orchestrator** that dispatches four seque
 
 All results are tracked in a **Claim Ledger** (`CLAIMS_LEDGER.md`) that records every claim's journey from hypothesis to final verdict.
 
----
+### Mechanist-Light
 
-## 🔧 Installation
+Mechanist Light is a lightweight version of [Mechanist](https://github.com/zjunlp/Mechanist), shipped as a Claude Code plugin. Give it a research question about the internal mechanisms of a neural network, in plain language. The base model plans and carries out the research on its own, then reports what the evidence supports, what remains uncertain, and where the limits are.
 
-### 1. Install Claude Code and uv
+#### Design
 
-Mechanist runs inside Claude Code — install Claude Code CLI.
+The full Mechanist organizes research into a fixed pipeline (claim → experiment → verify → iteration), with a claims ledger, audit gates, and several rounds of external review. That process makes the work traceable, but it also hard-codes many decisions that should stay flexible.
 
-```bash
-# Install Claude Code, restart your terminal, then verify
-curl -fsSL https://claude.ai/install.sh | bash
-claude --version
-```
+Light starts from a different premise: **today's base models are strong enough that, rather than prescribing a process, it is better to give them freedom and good resources.** So:
 
-Mechanist's MCP servers use uv to manage Python environments — install uv next.
+- **No prescribed process.** There are no required stages, step types, global memory format, or experiment log files. The model decides the research route, how to split up the work, which methods to combine, and whether and how to keep records.
+- **Resources only.** The parts of the full version that proved most useful (method knowledge, practical experience, retrieval channels, and outside perspectives) are packaged as capabilities the model can call when it needs them.
+- **Advice, not rules.** The guidance inside each capability is a suggestion. The model weighs it against the question and the evidence at hand.
 
-```bash
-# Mechanist's MCP servers use uv to bootstrap temporary Python environments
-curl -LsSf https://astral.sh/uv/install.sh | sh
-uv --version
-```
-
-### 2. Install Mechanist plugin for Claude Code
-
-Inside a Claude Code session:
-
-```text
-/plugin marketplace add zjunlp/Mechanist
-/plugin install mechanist@mechanist
-```
-
-Then activate and verify it:
-
-```text
-/reload-plugins
-/mechanist        # listed as /mechanist:auto, /mechanist:msearch, /mechanist:mhistory ...
-/mcp              # llm-chat and mechanic-db should both be "connected"
-```
-
-> Commands still missing after that? Restart Claude Code and try again.
-
-### 3. Configure the external review model
-
-Mechanist cross-validates its own ideas, experiment designs, and conclusions with an external reviewer at every stage — a second model, independent of Claude, so the same model never grades itself. **Do not use a Claude-series model for this role.** GPT-5.4 via [platform.openai.com](https://platform.openai.com) is recommended — with a standard OpenAI key the defaults below are already correct. For Azure, DeepSeek, Qwen, or a third-party proxy, set all three variables to an OpenAI-compatible endpoint.
-
-| Variable | Required | Default / example | Purpose |
-|:---|:---|:---|:---|
-| `LLM_API_KEY` | **Yes** | `sk-…` | API key for the external review model (cross-validation). |
-| `LLM_MODEL` | No | `gpt-5.4` | External review model name. |
-| `LLM_BASE_URL` | No | `https://api.openai.com/v1` | Base URL for the LLM provider. Set this to your proxy URL if you use one. |
-
-To set the variables above, add the following lines to `~/.bashrc` (or `~/.zshrc`):
-
-```bash
-# --- Mechanist (add to ~/.bashrc or ~/.zshrc) ---
-export LLM_API_KEY="sk-..."                       # required: external review model key
-export LLM_MODEL="<your_model_name>"              # optional, default: gpt-5.4
-export LLM_BASE_URL="<your_base_url>"             # optional, default: official endpoint
-```
-
-Load the new variables, then confirm the key is set:
-
-```bash
-source ~/.bashrc            # or open a brand-new terminal
-echo "$LLM_API_KEY"         # should print your key, not an empty line
-```
-
-> [!NOTE]
-> **Variables are read only when Claude Code starts.** Exporting them inside an already-running session changes nothing. Edit `~/.bashrc` → `source` it (or open a new terminal) → restart Claude Code.
-
-### 4. Prepare the Python environment where experiments run (Optional)
-
-Mechanist runs experiments in the Python environment the Claude session was started in. If you do not yet have the basic packages for running experiments (PyTorch, NumPy, scikit-learn, etc.), use the commands below to create a conda environment. The `scientist` environment we provide covers the common tools Mechanist may need while running experiments.
-
-```bash
-# Example: a dedicated conda env named scientist
-conda create -n scientist python=3.11 -y
-conda activate scientist
-pip install -r <(curl -sSL https://raw.githubusercontent.com/zjunlp/Mechanist/main/requirements.txt)
-```
-
-Once the steps above are done, proceed to [Quick Start](#-quick-start).
-
----
-
-## 🚀 Quick Start
-
-Create a folder as working directory, start Claude Code inside it, and tell `/mguide` what you want in plain language. It works out your research requirements with you and writes `task.md` — the task spec everything downstream builds on — then starts the autonomous pipeline once you confirm. Here are the details:
+#### Architecture
 
 ```
- /mguide "what you want"
-     │   it works out your research requirements with you
-     ▼
- task.md
-     │   the task spec it writes for you — the run starts once you confirm
-     ▼
- claim ──▶ experiment ──▶ verify ──▶ iteration
-     │   the autonomous pipeline: hypothesize → run → validate → refine
-     ▼
- CLAIMS_LEDGER.md + AUTO_PIPELINE_REPORT.md
-     (the findings)
+              /mechanist-light:mguide  <your research instructions>
+                           │
+                 ┌─────────▼─────────┐
+                 │  Mechanist entry  │   scientist prompt
+                 └─────────┬─────────┘
+       ┌───────────────┬───┴───────────┬────────────────┐
+       ▼               ▼               ▼                ▼
+   Mechanism        Human        Information        Model
+    methods       expertise       retrieval      consultation
 ```
 
-### 1. Create a working directory
+The entry point is a scientist prompt that introduces four capabilities the agent can call:
 
-Create a new empty folder for your research task. Mechanist will work inside this folder and write all outputs here.
+| Capability | Directory | What it provides |
+| --- | --- | --- |
+| Mechanism methods | `skills/mechanism-methods/` | Selection guidance, papers, API docs, and code templates for 32 methods in 11 method families |
+| Human expertise | `skills/human-expertise/` | A situation-based index and 11 notes from practice, covering phenomenon discovery, research strategy, feature selection, steering layer and strength, fine-tuning learning rates, data and evidence, answer measurement, image preprocessing, training diagnostics, and research judgment |
+| Information retrieval | `skills/information-retrieval/` | Finds and fetches papers, blog posts, GitHub projects, documentation, and other external sources, using the host's own search tools together with built-in scripts for Mechanic DB, arXiv, Semantic Scholar, DeepXiv, and Exa |
+| Model consultation | `skills/model-consultation/` | Lets the agent discuss research questions with other AI models, for example when it is unsure what to do next, or to check a claim's novelty, an experiment design, code, or conclusions. The agent decides when to use it |
 
-```bash
-mkdir my-experiment && cd my-experiment   # one research question per directory
-```
+## 🔧 Installation and Quick Start
 
-### 2. Start Claude Code
-
-> [!NOTE]
-> **Use an Opus-series model.** We recommend `claude-opus-4-8` for good performance — inside a running session you can switch with `/model claude-opus-4-8`. Weaker models degrade the whole pipeline.
-
-Start Claude Code in the project root (i.e. the folder you created in step 1):
-
-```bash
-claude --model claude-opus-4-8
-```
-
-### 3. Tell `/mguide` what you want
-
-`/mguide` is Mechanist's entry point. Type it at the Claude Code prompt and describe your task in plain language — it works out the rest with you from there.
-
-Here is what you can ask it to do:
-
-#### Research runs *(runs the full research pipeline)*
-
-- **Explore a mechanism**  
-  A known model behavior — find which internal component causes it.
-
-- **Reproduce a paper**  
-  Both the finding and the method are already known — re-run them faithfully at the stated scale.
-
-  ```text
-  /mguide Reproduce this paper: LLMs encode harmfulness and refusal separately
-  ```
-
-- **Validate a suspected phenomenon**  
-  You have a concrete hypothesis, but no paper (or prior run) has confirmed it yet.
-
-- **Open-ended discovery**  
-  Only a research direction — let Mechanist mine a new phenomenon, then investigate it.
-
-#### Literature *(answers only — no pipeline run)*
-
-- **Find literature**  
-  Search the 14k-paper interpretability corpus, the 157M-node citation graph, and the web.
-
-  ```text
-  /mguide find me papers on sparse autoencoder feature absorption in large language models
-  ```
-
-- **See how a field developed**  
-  A timeline of the key papers, turning points, debates, and open problems.
-
-  ```text
-  /mguide I'd like to know how circuit-level interpretability got to where it is today
-  ```
-
-### 4. Follow the run, then read the results
-
-If what Mechanist takes on is a **research run**, it enters the full research pipeline below. Literature requests return an answer directly and stop there.
-
-Mechanist executes the four stages in order: **claim → experiment → verify → iteration**, and writes each stage's relevant documents to disk before the next stage begins. Reading these documents lets you track what has been completed, what is planned next, and what has been discovered:
-
-| Stage | Artifact | What's inside |
-|:---|:---|:---|
-| **claim** | `idea-stage/IDEA_REPORT.md` | Ranked candidate ideas, or the behavior and claims captured from your task.md. |
-| | `refine-logs/FINAL_PROPOSAL.md` | The refined method proposal — how the claims will be tested. |
-| | `refine-logs/EXPERIMENT_PLAN.md` | Per-claim milestones: models, data, sample sizes, and success criteria. |
-| **experiment** | `refine-logs/MECHANISM_ROUTING.md` | Which interpretability method was chosen, the candidates considered, and why. |
-| | `refine-logs/EXPERIMENT_RESULTS.md` | Per-claim results, one-line headlines, and baseline verdicts (supported / not-supported). |
-| | `runs/` | Per-run code, logs, and GPU cost records for each experiment job. |
-| **verify** | `verify/VERIFY_REPORT.md` | Per-claim robustness verdicts and a cross-claim summary. |
-| | `verify/INTEGRITY_AUDIT.md` | What the honesty audits found on the original results and each swap run. |
-| **iteration** | `review-stage/AUTO_REVIEW.md` | Round-by-round review log: scores, flagged problems, and the fixes taken. |
-| | `review-stage/AUTO_ITERATION_FINAL_REPORT.md` | What changed per claim across the fix loops, with unresolved items at the end. |
-
-When it finishes, read these two files at the project root:
-
-| File | What's inside |
-|:---|:---|
-| `CLAIMS_LEDGER.md` | Per-claim scoreboard: final verdicts, robustness, and caveats. |
-| `AUTO_PIPELINE_REPORT.md` | The run's journey, an index of every artifact, and any Open Items still needing your action. |
-
----
+| Edition | Installation | Quick Start |
+| --- | --- | --- |
+| Mechanist | [Installation](plugins/mechanist/README.md#-installation) | [Quick Start](plugins/mechanist/README.md#-quick-start) |
+| Mechanist-Light | [Installation](plugins/mechanist-light/README.md#-installation) | [Quick Start](plugins/mechanist-light/README.md#-quick-start) |
 
 ## 📖 Further Reading
 
@@ -332,14 +183,14 @@ We welcome contributions from the community! If you'd like to contribute, please
 
 ## 🙏 Acknowledgements
 
-We would like to express our heartfelt gratitude for the contribution of ARIS to our project, as we have utilized portions of their source code in our project. 
-Many thanks to all the colleagues in the community for submitting issues and providing technical support. 
+We would like to express our heartfelt gratitude for the contribution of ARIS to our project, as we have utilized portions of their source code in our project.
+Many thanks to all the colleagues in the community for submitting issues and providing technical support.
 
 ---
 
 ## 📄 Citation
 
-If you use Mechanist, please cite:
+If you use either edition in your research, please cite the Mechanist paper.
 
 ```bibtex
 @article{wang2026mechanist,

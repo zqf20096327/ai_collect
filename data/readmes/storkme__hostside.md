@@ -6,9 +6,13 @@ hostside gives each client a Firecracker microVM of its own, on a Linux
 host you run. Here a *client* is one identity of the broker: your tooling,
 with a Unix socket of its own (`hostside-agent`, the program that is PID 1 in
 every guest, is not that). The machine has a disk and a toolchain and nothing worth
-stealing: no network card and, by default, no token or key. (An operator can
-deliberately let named environment variables of a command carry a credential
-into a guest, with `secret_env_allow`; SPEC.md describes it.) Data can reach
+stealing: no network card and, by default, no token or key. (The broker puts
+none there, and refuses a command whose arguments or environment hold a
+credential's shape. An operator can deliberately let named environment
+variables of a command carry a credential into a guest, with
+`secret_env_allow`. What a client uploads is taken as sent, and an operator
+can have uploads that hold a credential's shape refused, with
+`uploads_secret_check`; SPEC.md describes both.) Data can reach
 anything beyond the host in exactly three ways, and each one is a process on
 the host that checks, limits and records what goes through. The runner also
 keeps each guest's serial console in a file on the host, readable by root
@@ -124,7 +128,8 @@ the refusals scenario, which uses 4 KiB upload and stream caps so
 a client so the refusal past `long_calls_max` does, and a small CPU budget,
 so every `cap` word a client can meet is in it. Between them the files hold
 every refusal code but `broker_internal` and `broker_client_gone` (which no
-client ever receives: it is logged when a client hangs up on a read), and
+client ever receives: it is logged when a client hangs up on a read or while
+a create or resume waits for room), and
 `broker_resume_policy`, reserved and never sent. The files are golden: a run that differs fails, and leaves what it
 got in `target/contract-broker-<name>.json`. After an intended change:
 
@@ -256,6 +261,9 @@ socket = "/tmp/sb/runner.sock"
 [sweep]
 interval_secs = 0
 [budgets.mybot]
+[profiles.deps-npm]
+allow = ["registry.npmjs.org"]
+
 [clients.mybot]
 budget = "mybot"
 listen = { kind = "unix", path = "/tmp/sb/mybot/api.sock", uid = $(id -u) }
@@ -263,7 +271,7 @@ persistent_allowed = true
 max_persistent = 2
 timeout_max_ms = 600000
 extend_max_ms = 60000
-profiles.deps-npm = { allow = ["registry.npmjs.org"] }
+profiles = ["deps-npm"]
 EOF
 target/release/hostsided --check-config /tmp/sb/config.toml
 target/release/hostsided --config /tmp/sb/config.toml &
@@ -302,8 +310,9 @@ Nothing in a request can move it to another client's sandboxes or caps.
   unit sees only its own directory (a drop-in on the client's units).
 - There is no TCP listener. An earlier version had one, with a bearer token
   each; a config with `kind = "tcp"` is refused by `--check-config`. The
-  secret-shape check still refuses those tokens' shape (`sbk_` and 43
-  base64url characters) in uploads, args and env.
+  secret-shape check still knows those tokens' shape (`sbk_` and 43
+  base64url characters): it is refused in args and env, and in an upload
+  from a client whose `uploads_secret_check` is on.
 
 ## Capabilities
 
@@ -429,7 +438,8 @@ status keys and the refusal codes. In short:
   its commands and their list are read from the table. Resume explicitly.
 - The runner's errors become `broker_upstream` (always 502) with
   `upstream_status` and `upstream_code`, never its message; its `limit` is
-  `broker_quota` with `cap: "capacity"`. A grant of a create that the host
+  `broker_quota` with `cap: "capacity"`, while `too_big` is
+  `broker_bad_request` naming the host maximum. A grant of a create that the host
   refused (the gateway's menu lacks it, or the runner has no capability
   setup) is `broker_grant_refused` (409) with the `grant` and a closed
   `word`: the client learns which of its own grants to ask the operator
@@ -438,10 +448,12 @@ status keys and the refusal codes. In short:
 - Caps are checked at create, resume and command, and `broker_quota` says
   which (`cap`, and `scope` for the group's and the client's own); there are
   no mid-run stops.
-- A call runs to its end even if the client hangs up, and calls that change
-  one sandbox take turns (the sweep too). A guest the runner runs that the
-  table doesn't count as running is stopped by the sweep and ledgered. A
-  create whose client hung up before the answer is deleted again.
+- A call runs to its end once an attempt is under way, even if the client
+  hangs up. A create or resume still waiting for room is dropped at once and
+  logged as `broker_client_gone`. Calls that change one sandbox take turns
+  (the sweep too). A guest the runner runs that the table doesn't count as
+  running is stopped by the sweep and ledgered. A create whose client hung up
+  before the answer is deleted again.
 - Only guests of this database's tag are ever deleted as orphans; anything
   else on a runner is logged and counted, never touched.
 

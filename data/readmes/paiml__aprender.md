@@ -186,6 +186,7 @@ The `apr` commands:
 | `apr readme` | README.md rendered from docs/readme/: render, comply, score |
 | `apr map` | Map artefacts (APR-MAP-001 MAP-4): `bundle` writes a parquet bundle from shapes and a CSV |
 | `apr bio` | Bioinformatics file operations (BIO-CLI-001): inspect, validate, convert, index, featurize. Pure Rust; the logic is `aprender_bio::cli_ops` |
+| `apr project` | Project base-layer tools: digest, materialize, and dematerialize FCPXML projects |
 
 ## Serve a model
 
@@ -310,6 +311,7 @@ Workspace crates:
 | `aprender-train-distill` | End-to-end knowledge distillation CLI |
 | `aprender-train-inspect` | SafeTensors model inspection and format conversion |
 | `aprender-train-lora` | LoRA/QLoRA configuration optimizer and memory planner |
+| `aprender-train-protocol` | Typed training protocol, cache-padded event payloads, and recipe contract schema constants |
 | `aprender-train-shell` | Interactive REPL for HuggingFace model exploration and distillation |
 | `aprender-train-wasm` | WASM bindings for Entrenar training monitor |
 | `aprender-tsp` | Local TSP optimization with personalized .apr models |

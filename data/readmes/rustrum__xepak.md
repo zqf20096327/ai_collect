@@ -176,15 +176,14 @@ scoop install xepak
 
 ## Performance
 
-I haven't run proper performance tests but you can look into [simple API example](./examples/simple-api/)
-which does provide simple tests scenarios for text queries and the same stuff wrapped in Lua scripts.
+`(˶°ㅁ°)!!` over 300000 req/sec  `ヽ(°〇°)ﾉ`
 
-On a single core you can expect something like 500-900 req/sec.
-Two-four cores could boost performance to 2000-3500 req/sec.
+A have some simple tests ran on different hardware.
+The results are weird in a good way.
+Basically you should be conserned about how fast Xepak could be instead how slow is it.
+Because it is not slow at all.
 
-Lua script makes things slower but not so much.
-The main bottleneck here is SQLite.
-Data roundtrip via Lua script without touching DB is much faster than running raw SQL queries.
+See [Xepak performance tests](./README-TESTS.md) report.
 
 
 ## License

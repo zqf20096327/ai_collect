@@ -4,7 +4,7 @@
 
 <div align="center" markdown="1">
 
-![從 Stage 0–2 共用基礎分流到 CLI 與 Agent 路線，共用 Stage 5、8，再依需求選角色路線](resources/diagrams/banner.svg)
+![兩條路線共用 Stage 0–2。走 A 使用現成的 Agent，走 B 打造自己的 Agent。五個角色依需要選讀。](resources/diagrams/banner.svg)
 
 # awesome-agentic-ai-zh
 
@@ -27,36 +27,28 @@
 
 ## 🎯 這份地圖幫你做什麼？
 
-**AI Agent**（AI 代理人）是「能為了人的目標，自己判斷下一步並採取行動的 AI 系統」。人給它目標後，它會看目前情況、選擇下一步，必要時使用工具，再依結果繼續、修正、停止，或把控制權交還給人。它可以自動替人完成工作，但只能在人給的規則與權限內行動。只回答一次的聊天機器人，或每一步都固定寫好的腳本，不一定是 Agent。這個 repo 不要求你一開始就懂所有名詞，而是帶你依序完成三件事：
+**AI Agent**（AI 代理人）是能依照你的目標，在你允許的範圍內自主執行任務的 AI 系統。
 
-1. **先懂基礎**：LLM（Large Language Model，能讀寫語言的模型）、Prompt、API（Application Programming Interface，讓程式呼叫服務的介面） 與 Token 是什麼。
-2. **再做出東西**：讓模型呼叫工具、跑 Agent Loop、讀文件與記住事情。
-3. **最後做得可靠**：加入權限、Eval、人工批准、觀測與失敗復原。
-
-這是**學習路線圖、精選資源和可直接執行的小練習**。需要連模型時，每題會說明本機與雲端選項。想深入可讀 [Datawhale Hello-Agents](https://github.com/datawhalechina/hello-agents)。
-
-章節中的重要技術詞第一次出現時會先用白話說明，再保留正式英文。忘記某個詞時，直接查[名詞表](resources/glossary.md)。
+從零開始，逐步學會**用現成的 AI Agent 完成工作**，或**動手打造自己的 AI Agent**。
 
 ## 🚀 現在就開始
 
-> **第一份作業**　[用 Python 讀一筆公開 GitHub 資料](stages/00-foundations.md#first-local-exercise)，並留下一筆本機 commit。不用登入或付費。
+你想使用現成的 AI Agent，還是打造自己的 Agent？
 
-1. **完全沒寫過程式**：從 [Stage 0：基礎準備](stages/00-foundations.md)開始；API 或 CLI Agent 不熟時，搭配[零基礎設定指南](resources/setup-guide.md)。
-2. **已經會 Python、Git 與 API**：從 [Stage 1：LLM 基礎](stages/01-llm-basics.md)開始。
-3. **還不確定要走哪條路**：先看下面的 Track A／Track B 選擇表。
-
-走 Track A 或 Track B 前，先確認 Stage 0–2；只走日常使用者路線的人可以直接打開角色指南。
-
-<div class="reader-route-table" role="region" tabindex="0" aria-label="依需求選擇路線">
+<div class="reader-route-table" role="region" tabindex="0" aria-label="你想使用現成的 AI Agent，還是打造自己的 Agent？">
 <table align="center">
-<thead><tr><th scope="col">你現在想做什麼？</th><th scope="col">建議路線</th><th scope="col">路線入口</th></tr></thead>
+<thead><tr><th scope="col">學習路線</th><th scope="col">你想做什麼？</th><th scope="col">從這裡開始</th></tr></thead>
 <tbody>
-<tr><td>用 Claude Code、Codex、OpenCode 等 CLI Agent 完成工作</td><td><strong>Track A — CLI Power User</strong></td><td><a href="tracks/cli/A1-cli-intro.md">A1：選一個 CLI Agent</a></td></tr>
-<tr><td>自己寫 Agent、工具迴圈、Workflow 與服務</td><td><strong>Track B — Agent Builder</strong></td><td><a href="stages/03-tool-use-and-hello-agent.md">Stage 3：第一個 Agent Loop</a></td></tr>
-<tr><td>只想在日常生活安全使用 AI，暫時不寫程式</td><td><strong>日常使用者路線</strong></td><td><a href="branches/for-everyday-users.md">日常使用者指南</a></td></tr>
+<tr><td><strong>Track A · 使用 Agent</strong></td><td>用現成的 Agent 整理文件、列出待辦事項</td><td><a href="branches/for-everyday-users.md#-個人-agent先交代目標與邊界">認識個人 Agent</a></td></tr>
+<tr><td><strong>Track B · 打造 Agent</strong></td><td>串接自己的工具和資料，讓 Agent 照你或團隊的流程工作</td><td><a href="stages/01-llm-basics.md">認識語言模型</a></td></tr>
 </tbody>
 </table>
 </div>
+
+- 想先試用？[把一則訊息寫成提醒草稿](branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒)，不用寫程式。
+- 第一次接觸 AI Agent？從 [Stage 1 認識語言模型（LLM）](stages/01-llm-basics.md)。
+- 還不熟 Python、Git 或 API？從 [Stage 0](stages/00-foundations.md) 開始，[用 Python 讀取公開資料](stages/00-foundations.md#first-local-exercise)。
+- 想在終端機用 Agent（CLI Agent），或用 API 讓程式呼叫模型？看[設定指南](resources/setup-guide.md)。
 
 <details markdown="1">
 <summary>💻 展開：下載到本機</summary>
@@ -70,38 +62,36 @@ cd awesome-agentic-ai-zh
 
 </details>
 
-## 從 Stage 0 到 Stage 8，另有 Stage 7.5 閱讀站
+<a id="從-stage-0-到-stage-8另有-stage-75-閱讀站"></a>
+## 🗺️ 課程地圖
 
-![AI Agent 學習地圖](resources/diagrams/learning-map.png)
-
-這張地圖共有 **8 個主題 Stage + Stage 0 準備關 + Stage 7.5 進階閱讀站**，也就是 **10 個學習站**。Track A／B 讀者先確認 **Stage 0–2 共用基礎**；已經會 Python、Git 與 API 的人可以跳過 Stage 0。日常使用者可以直接走角色指南。
+- 想先動手？[從五個練習挑一個](#依你的身分繼續走)。
+- 想按章學？先看 **Stage 0–2**，再選一條路。熟悉 Python、Git 和 API 的話，直接做 Stage 0 的自我檢查。
 
 ### 共用基礎：Stage 0–2
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="共用基礎路線比較">
 <table align="center">
-<thead><tr><th scope="col" width="260">Stage</th><th scope="col">這一步解決什麼？</th><th scope="col">完成後你能做什麼？</th></tr></thead>
+<thead><tr><th scope="col" width="260">Stage</th><th scope="col">想解決什麼？</th><th scope="col">你會做什麼？</th></tr></thead>
 <tbody>
-<tr><td><strong>0</strong> · <a href="stages/00-foundations.md">基礎準備</a></td><td>電腦與基本工具準備好了嗎？</td><td>用 Python 呼叫公開 API、讀 JSON（JavaScript Object Notation，程式交換資料常用的文字格式），並用 Git 保存成果</td></tr>
-<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.md">LLM 基礎</a></td><td>LLM、Token、Context 與模型差在哪裡？</td><td>呼叫一個 LLM，並依需求選雲端或本機模型</td></tr>
-<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.md">Prompt 設計</a></td><td>怎麼把目標、資料、規則與輸出說清楚？</td><td>用固定案例比較 Zero-Shot、One-Shot、Few-Shot 與 CoT（Chain-of-Thought，以中間步驟處理問題的推理提示方法） 的邊界</td></tr>
+<tr><td><strong>0</strong> · <a href="stages/00-foundations.md">基礎準備</a></td><td>這個 GitHub 帳號有幾位追蹤者？</td><td>用 Python 讀取 JSON（JavaScript Object Notation）資料，再用 Git 保存程式</td></tr>
+<tr><td><strong>1</strong> · <a href="stages/01-llm-basics.md">LLM 基礎</a></td><td>模型怎麼回答問題？</td><td>選本機或雲端模型，用程式問它一個問題</td></tr>
+<tr><td><strong>2</strong> · <a href="stages/02-prompt-engineering.md">Prompt 設計</a></td><td>給範例，答案會更準嗎？</td><td>用同一題比較有無範例的回答，再試試分步推理 CoT（Chain-of-Thought）</td></tr>
 </tbody>
 </table>
 </div>
 
 ### Track A：使用 CLI Agent 把工作做完
 
-正式順序是 `A1 → A2 → Stage 5 → A3 → Stage 8`。 Stage 8 建議接著學，不擋 Track A Capstone。
-
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track A 路線比較">
 <table align="center">
-<thead><tr><th scope="col" width="260">順序</th><th scope="col">這一步解決什麼？</th><th scope="col">完成後你能做什麼？</th></tr></thead>
+<thead><tr><th scope="col" width="260">順序</th><th scope="col">想解決什麼？</th><th scope="col">你會做什麼？</th></tr></thead>
 <tbody>
-<tr><td><strong>A1</strong> · <a href="tracks/cli/A1-cli-intro.md">選一個 CLI Agent</a></td><td>OpenRouter、OpenCode、Pi、Ollama 分別是什麼？</td><td>選對工具並完成第一個小任務</td></tr>
-<tr><td><strong>A2</strong> · <a href="tracks/cli/A2-cli-workflow.md">建立可重複流程</a></td><td>怎麼把規則與步驟留給下一次使用？</td><td>寫 Project Instructions、Skill 與可重用工作流程</td></tr>
-<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.md">Claude Code 生態</a></td><td>MCP、Skills、Plugins、Hooks 與 Subagents 怎麼分？</td><td>先讀核心 5.1–5.4；5.5–5.8 依工作需要選讀</td></tr>
-<tr><td><strong>A3</strong> · <a href="tracks/cli/A3-cli-production.md">接進真實工作</a></td><td>怎麼安全連接外部工具、CI 與團隊流程？</td><td>用最小權限、人工檢查與紀錄完成整合</td></tr>
-<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.md">Agent 操作介面</a></td><td>Agent 怎麼操作瀏覽器、畫面與 Sandbox？</td><td>判斷任務該用 CLI、Browser、Computer Use 還是 API</td></tr>
+<tr><td><strong>A1</strong> · <a href="tracks/cli/A1-cli-intro.md">選一個 CLI Agent</a></td><td>第一次能放心讓它改檔嗎？</td><td>讓它先讀檔，再改一行，確認能還原</td></tr>
+<tr><td><strong>A2</strong> · <a href="tracks/cli/A2-cli-workflow.md">建立可重複流程</a></td><td>每次都要重說規則嗎？</td><td>把規則寫進專案，換個任務再試一次</td></tr>
+<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.md">Claude Code 生態</a></td><td>怎麼讓它照步驟做？</td><td>像寫食譜一樣，把步驟寫成 <strong>Skill</strong>。先讀 5.1–5.4，5.5–5.8 選讀</td></tr>
+<tr><td><strong>A3</strong> · <a href="tracks/cli/A3-cli-production.md">接進真實工作</a></td><td>怎麼讓它只看不改？</td><td>只給讀取權限，查看它做了哪些檢查</td></tr>
+<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.md">Agent 操作介面</a></td><td>怎麼讓它用瀏覽器？</td><td>請它開啟指定的示範頁，核對網址</td></tr>
 </tbody>
 </table>
 </div>
@@ -110,83 +100,93 @@ cd awesome-agentic-ai-zh
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="Track B 路線比較">
 <table align="center">
-<thead><tr><th scope="col">順序</th><th scope="col">這一步解決什麼？</th><th scope="col">完成後你能做什麼？</th></tr></thead>
+<thead><tr><th scope="col">順序</th><th scope="col">想解決什麼？</th><th scope="col">你會做什麼？</th></tr></thead>
 <tbody>
-<tr><td><strong>3</strong> · <a href="stages/03-tool-use-and-hello-agent.md">工具使用與第一個 Agent Loop</a></td><td>模型怎麼安全呼叫工具並重複下一步？</td><td>做出有最大輪數、會驗證參數的 Agent Loop</td></tr>
-<tr><td><strong>4</strong> · <a href="stages/04-agent-frameworks.md">Workflow Graph 與 Agent 框架</a></td><td>怎麼把多個步驟畫成工作地圖？</td><td>選擇 Workflow、Agent、Graph 與 Framework</td></tr>
-<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.md">Claude Code 生態</a></td><td>MCP、Skills、Plugins、Hooks 與 Subagents 怎麼合作？</td><td>組合工具、規則與可重用能力</td></tr>
-<tr><td><strong>6</strong> · <a href="stages/06-memory-rag.md">Memory · RAG（Retrieval-Augmented Generation，先找相關資料，再依資料回答）</a></td><td>Agent 怎麼查文件、保存與取回重要資訊？</td><td>建立最小 RAG、long-term memory 與 contextual retrieval 流程</td></tr>
-<tr><td><strong>7</strong> · <a href="stages/07-multi-agent-production.md">Agent 上線工程：可測、可看、可停、可恢復</a></td><td>Agent 怎麼在真實環境穩定運作？</td><td>加入 Eval、觀測、預算、Human-in-the-loop（HITL，人工批准）與復原</td></tr>
-<tr><td><strong>7.5</strong> · <a href="stages/07.5-advanced-agentic-concepts.md">進階 Agentic 概念地圖</a></td><td>還有哪些進階 Pattern 值得認得？</td><td>從 12 個概念選讀 PAR loop、agent-as-judge 等需要的主題</td></tr>
-<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.md">Agent 操作介面</a></td><td>Agent 怎麼操作 API 以外的真實環境？</td><td>選擇 Computer Use、Browser Use 或 Code Sandbox</td></tr>
+<tr><td><strong>3</strong> · <a href="stages/03-tool-use-and-hello-agent.md">工具使用與第一個 Agent Loop</a></td><td>台北現在幾度？</td><td>讓程式先檢查城市名稱，再查天氣。限制查詢次數</td></tr>
+<tr><td><strong>4</strong> · <a href="stages/04-agent-frameworks.md">Workflow Graph 與 Agent 框架</a></td><td>寫草稿前要先查資料嗎？</td><td>畫出「先查再寫」和「直接寫」兩條路，再用框架實作。兩條路都要等人確認</td></tr>
+<tr><td><strong>5</strong> · <a href="stages/05-claude-code-ecosystem.md">Claude Code 生態</a></td><td>怎麼接上自己的工具？</td><td>用 <strong>MCP</strong> 連接工具，限制它能做的事</td></tr>
+<tr><td><strong>6</strong> · <a href="stages/06-memory-rag.md">記憶與文件檢索</a></td><td>怎麼讓回答有根據？</td><td>先找文件，再根據內容回答。這叫 <strong>RAG</strong>（Retrieval-Augmented Generation）</td></tr>
+<tr><td><strong>7</strong> · <a href="stages/07-multi-agent-production.md">Agent 上線工程：可測、可看、可停、可恢復</a></td><td>摘要可以直接寄出嗎？</td><td>檢查內容（<strong>Eval</strong>），等人批准才寄出。中斷後能接著做</td></tr>
+<tr><td><strong>7.5</strong> · <a href="stages/07.5-advanced-agentic-concepts.md">進階設計</a></td><td>多加一道檢查有用嗎？</td><td>用同一批案例，比較加上檢查前後的錯誤</td></tr>
+<tr><td><strong>8</strong> · <a href="stages/08-agent-interfaces.md">Agent 操作介面</a></td><td>怎麼避免點錯按鈕？</td><td>讓程式先核對網頁和動作，符合規則才執行</td></tr>
 </tbody>
 </table>
 </div>
 
-Stage 4 先看懂 **Workflow Graph**，再用 framework 把它做出來；Stage 7 加入 Eval、觀測、批准與復原，讓流程穩定運作。
+**什麼時候能開始做[結業專題（Capstone）](CAPSTONE.md)？**　[記錄學習進度](PROGRESS.md)
 
-> 🔭 **學習順序**：Stage 2 Prompt → Stage 3 **Agent Loop** → Stage 4 **Workflow Graph**／Framework → Stage 5 工具與規則 → Stage 6 **Context Engineering** → Stage 7 production。Prompt、Context、Harness、Loop、Graph 會一起工作；它們不是五層，也不是互相取代的產品世代。
+- **Track A** 通過共用基礎、A1、A2、Stage 5 核心和 A3 的自我檢查就可以。建議接著學 Stage 8。
+- **Track B** 要通過 Stage 0–8 各站的自我檢查，包含 Stage 7.5。
 
-Track A 完成 A3 後，可開始 [Capstone 專案](CAPSTONE.md)。Track B 則先完成 Stage 8（含 Stage 7.5）。用 [PROGRESS.md](PROGRESS.md) 記錄進度。
+<details markdown="1">
+<summary>🔎 用「查天氣」看懂各章的名詞</summary>
+
+- Stage 2 · 「查台北氣溫，用攝氏回答」就是工作說明（**Prompt**）。不給範例、給一個、給幾個，分別叫 Zero-Shot、One-Shot、Few-Shot。
+- Stage 3 · 查一次、看結果，再決定要不要繼續。這是 **Agent Loop**。
+- Stage 4 先看懂 **Workflow Graph**，再用 framework 把它做出來。框架照圖走，有寫城市就查，沒寫就先問。
+- Stage 5 · 可用的工具和必須遵守的規則，都是執行環境（**Harness**）的一部分。
+- Stage 6 · 選出這次要給模型的資料，叫 **Context Engineering**。長期記憶（long-term memory）可以保存你偏好的單位。替文件片段補上地名再建立索引，是情境檢索（contextual retrieval）的一種做法。
+- Stage 7 · 寄出天氣通知前，先等人確認（Human-in-the-loop）。
+- Stage 7.5 · 可以先規劃、執行、回看結果（Plan–Act–Reflect，簡稱 PAR loop），也可以請另一個 Agent 按標準評分（agent-as-judge）。
+
+查一次天氣，就能用上 Prompt、Context、Harness、Loop 和 Graph。它們可以互相配合，並不是五層固定的架構。
+</details>
 
 <details markdown="1">
 <summary>⏱️ 查看時間估算（安排參考，不是截止日期）</summary>
 
-- **Track A**：約 8–10 週。重點是使用現成 CLI Agent 完成工作。
-- **Track B**：主幹約 16–22 週；每週投入 5–8 小時時，通常需要 5–7 個月。
-- **Stage 5** 是工具與規則 Hub：Track A 看怎麼用，Track B 看怎麼組合。
-- **Stage 8** 是操作介面 Hub：Track A 看怎麼委派，Track B 看怎麼接進自己的 Agent。
+- **Track A** 約 8–10 週。
+- **Track B** 主線約 16–22 週。每週學 5–8 小時，通常要 5–7 個月。
 
-時程只是安排參考。先完成眼前的一步，不需要一次讀完整張地圖。
+全圖共 10 個學習站（8 個主題 Stage + Stage 0 準備關 + Stage 7.5 進階閱讀站）。
 
 </details>
 
 ### 依你的身分繼續走
 
-![研究、開發、教學、知識工作與日常使用是五種選擇，依需求選讀，不必全部走完](resources/diagrams/branch-decision-tree.svg)
+![你想先試哪件事？挑一個練習就好，不用等到 Stage 8。](resources/diagrams/branch-decision-tree.svg)
 
-<div class="reader-route-table" role="region" tabindex="0" aria-label="依身分選擇路線">
+<div class="reader-route-table" role="region" tabindex="0" aria-label="你想先試哪件事？挑一個練習就好，不用等到 Stage 8。">
 <table align="center">
-<thead><tr><th scope="col">路線</th><th scope="col">適合誰</th><th scope="col">你會處理什麼？</th></tr></thead>
+<thead><tr><th scope="col">角色</th><th scope="col">第一個練習</th><th scope="col">做完檢查什麼？</th></tr></thead>
 <tbody>
-<tr><td>🔬 <a href="branches/for-researcher.md">研究人員</a></td><td>研究生、博後、PI</td><td>文獻證據、可重現流程、Multi-Agent Review</td></tr>
-<tr><td>💻 <a href="branches/for-developer.md">開發者</a></td><td>軟體工程師</td><td>CLI Delegation、Code Review、測試與回復</td></tr>
-<tr><td>🎓 <a href="branches/for-teacher.md">教師</a></td><td>老師、講師</td><td>備課、回饋、隱私與教學 Prompt</td></tr>
-<tr><td>📊 <a href="branches/for-knowledge-worker.md">知識工作者</a></td><td>顧問、PM、分析師</td><td>Email、會議與報告工作流程</td></tr>
-<tr><td>👥 <a href="branches/for-everyday-users.md">日常使用者</a></td><td>不一定寫程式的 AI 使用者</td><td>寫作、學習、隱私與安全使用</td></tr>
+<tr><td>研究人員</td><td><a href="branches/for-researcher.md#-第一個練習核對一篇-paper-的三個答案">核對論文中的三個答案</a></td><td>原文有證據嗎？</td></tr>
+<tr><td>開發者</td><td><a href="branches/for-developer.md#-第一個練習完成一次可回復的小改">改一句專案說明</a></td><td>只改了那一句嗎？</td></tr>
+<tr><td>教師</td><td><a href="branches/for-teacher.md#-第一個練習做一份可檢查的課堂活動草稿">設計 15 分鐘的影子實驗</a></td><td>科學解釋正確嗎？</td></tr>
+<tr><td>知識工作者</td><td><a href="branches/for-knowledge-worker.md#-第一個練習把會議紀錄變成可核對的行動表">從會議紀錄列出待辦事項</a></td><td>誰負責？何時完成？</td></tr>
+<tr><td>日常使用者</td><td><a href="branches/for-everyday-users.md#-第一個練習把虛構訊息變成可核對的提醒">寫一則提醒草稿</a></td><td>有沒有猜測時間？</td></tr>
 </tbody>
 </table>
 </div>
 
 ## 💡 怎麼學才不容易卡住？
 
-1. **一次只走一個 Stage**：先回答這一章的核心問題。
-2. **核心詞與必讀先看**：它們會直接用在後面的練習。
-3. **直接複製第一個指令**：先跑不連網的測試，不必抄一份空白檔案。
-4. **一次只改一件事**：改完立刻再跑測試，才知道是哪個改動造成結果。
-5. **做到完成條件再往下走**：看懂不等於做得到。
+1. **先看目標**。弄清楚要做出什麼，再看核心詞和必讀資料。
+2. **跑一次**。有程式的練習，直接複製指令跑離線測試。
+3. **只改一處再試**。比較兩次結果，對照完成條件再往下走。
 
-## 📚 先收藏的學習入口
+<a id="-先收藏的學習入口"></a>
+## 📚 常用學習資源
 
-這裡只放最常用入口；完整清單在 [RESOURCES.md](RESOURCES.md)。星號表示**學習優先順序**，不是專案排行榜。
+星星越多，越建議先看。更多教材見[完整資源清單](RESOURCES.md)。
 
 <div class="reader-reference-table" role="region" tabindex="0" aria-label="學習資源比較">
 <table align="center">
   <thead><tr><th>用途</th><th>入口</th><th>什麼時候用？</th><th>重要性</th></tr></thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">開始</th><td><a href="resources/setup-guide.md">零基礎設定指南</a></td><td>第一次安裝與執行</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="docs/HOW_TO_USE.md">如何使用這份教材</a></td><td>開始第一個動手練習前</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="PROGRESS.md">學習進度表</a></td><td>想知道下一步或記錄完成項目</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">開始</th><td><a href="resources/setup-guide.md">零基礎設定指南</a></td><td>第一次安裝工具</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="docs/HOW_TO_USE.md">如何使用這份教材</a></td><td>準備做第一個練習</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="PROGRESS.md">學習進度表</a></td><td>記下進度，找下一站</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">學習</th><td><a href="resources/glossary.md">核心名詞表</a></td><td>遇到 Token、RAG、MCP 等陌生詞</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="examples/README.md">可執行範例入口</a></td><td>想直接跑離線測試與小型案例</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="resources/cookbook.md">實作 Cookbook</a></td><td>想做 Skill、MCP、Office、Zotero 或本機 LLM</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">學習</th><td><a href="resources/glossary.md">核心名詞表</a></td><td>查不熟的名詞</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="examples/README.md">可執行範例入口</a></td><td>跑離線測試</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="resources/cookbook.md">實作 Cookbook</a></td><td>跟著範例做一個 Skill</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">查資料</th><td><a href="resources/README.md">資源工具櫃</a></td><td>不知道該查 Guide、Catalog 還是 Cookbook</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="RESOURCES.md">完整資源清單</a></td><td>想找官方文件、課程、社群與延伸閱讀</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-    <tr><td><a href="resources/cli-agents-guide.md">CLI Agent 選擇指南</a></td><td>準備走 Track A 或比較 CLI 工具</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">查資料</th><td><a href="resources/README.md">資源工具櫃</a></td><td>按任務找指南或範例</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="RESOURCES.md">完整資源清單</a></td><td>找官方文件、課程和社群</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+    <tr><td><a href="resources/cli-agents-guide.md">CLI Agent 選擇指南</a></td><td>比較終端機工具</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
     <tr><td><a href="resources/courses.md">課程與認證地圖</a></td><td>分清完成證書、技能徽章與認證考試</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
   </tbody>
 </table>

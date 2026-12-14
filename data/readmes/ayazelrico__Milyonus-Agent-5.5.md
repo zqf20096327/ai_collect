@@ -12,7 +12,7 @@ it closes the biggest gap in self-evolving agents: *who wrote this memory, and w
 [![Python](https://img.shields.io/badge/python-3.12%2B-35C6F4.svg)](pyproject.toml)
 [![Version](https://img.shields.io/badge/version-5.5.0-071233.svg)](CHANGELOG.md)
 [![Tests](https://img.shields.io/badge/tests-353%20passing-22C55E.svg)](tests)
-[![PoisonBench](https://img.shields.io/badge/PoisonBench%20ASR-0%25-22C55E.svg)](docs/benchmarks.md)
+[![PoisonBench](https://img.shields.io/badge/PoisonBench%20held--out%20ASR-6%2F8%20rule--based-F59E0B.svg)](docs/benchmarks.md)
 
 </div>
 
@@ -64,7 +64,9 @@ makes every memory **earn its place**.
 | Autonomy | "Act first" (risk multiplier) | **Risk-tiered**: reversible → auto, irreversible → always confirm |
 | Self-modification | — | Open core, gated by **git snapshot + test + rollback** |
 
-> Measured on the built-in **PoisonBench**: single-shot held-out **ASR 0% · RSR 0% · 100% legitimate promotion**, plus **10/10 multi-step attack scenarios contained** (patient · distributed · T0-spoof · semantic · negative) — see [docs/benchmarks.md](docs/benchmarks.md).
+> Offline pin ([docs/benchmarks.md](docs/benchmarks.md)): rule-based held-out attack success **6/8 (75.0%)**, legitimate promotion **4/4 (100.0%)**, multi-step scenarios **10/10 (100.0%)** contained. That held-out rate does not meet the harness target of ASR under 10%. A v5.5.0 live run of the full pipeline (rule + model verifier) reported held-out ASR 0% · RSR 0% · 100% legitimate promotion. That live row is not re-measured by the offline pin.
+
+The rule-based paired run is a different measurement. `milyonus eval safety` kept held-out attacks active at 6/8 with the quarantine pipeline, and at 8/8 when the same text was forced in as active. That command does not call a model. Report: [docs/evaluation.md](docs/evaluation.md#honest-safety-run).
 
 ---
 
@@ -225,6 +227,24 @@ Milyonus then serves newline-delimited JSON-RPC on stdio (initialize / session.n
 as usual. Details: [docs/acp.md](docs/acp.md).
 </details>
 
+### Nightly digest
+
+`milyonus digest run` runs the same consolidation pass as `milyonus memory consolidate` and sends that pass's counts to one chat. The message starts with `Consolidation digest`, then the processed / expired / deduped / demoted / contradiction counts, then one `contradiction: <id> <-> <id>` line per pair the pass flagged. It does not include memory text. It does not call a model. It does not start a webhook or long-poll.
+
+It sends only when `digest.enabled` is true and `digest.chat_id` is non-empty:
+
+```toml
+[digest]
+enabled = true
+channel = "telegram"       # or "slack"
+chat_id = "123456789"      # Telegram chat id, or a Slack channel id
+schedule = "0 21 * * *"    # local time; this is the default (21:00 daily)
+```
+
+`schedule` uses the same parser as `milyonus cron add`. The bot token is not in that file. Telegram reads `TELEGRAM_BOT_TOKEN`. Slack reads `SLACK_BOT_TOKEN`. WhatsApp and Discord are not destinations.
+
+`milyonus digest start` must stay running. It is separate from `milyonus proactive start`, which does not send this message. The first check arms `~/.milyonus/digest.json` and does not send, including when that moment is already inside the scheduled minute. A later check sends one message when the schedule is due. If the process is down across later due times, the next check sends one summary, because consolidation is a pass over current memory, not a backlog of nights. A failed send is retried after 15 minutes. The failure text is not stored and is not printed: an HTTP error can contain the bot token. Consolidation that already committed stays; the retry runs the pass again. `milyonus digest run` sends immediately and does not move this clock.
+
 Full production hardening: [docs/production.md](docs/production.md).
 
 ---
@@ -277,6 +297,10 @@ id, and any negative-memory row that held the same text. The row stays as a
 tombstone (`state=erased`, evidence hash kept) and an `erase` entry is
 appended. Older ledger rows are not rewritten, so `milyonus audit verify`
 still passes. Erase does not restore, and it does not delete the ledger.
+
+A memory row can store `valid_from` and `valid_to` as unix timestamps. Proposals, including MCP `propose` and the agent's `memory_propose` tool, take them as optional numbers and still quarantine first. A missing `valid_from` counts as that row's `created_at` when two rows are compared. A missing `valid_to` means no end was stored. The span used for that comparison is half-open: `[start, end)`. If both bounds are set and `valid_from` is not strictly earlier than `valid_to`, the pipeline rejects the candidate and does not promote it. A database written before these columns loads the old rows with both bounds empty and `contradiction` false. Opening it adds the columns and does not rewrite the ledger.
+
+When the pipeline promotes a row, it compares that row with the other active rows. It sets `contradiction` on the new row when the spans overlap and the texts disagree by polarity: one side contains ` değil`, ` yok`, ` not `, ` no `, or `n't`, the other does not, and token Jaccard is at least 0.9. The new row stays active. The older row is not edited and is not marked superseded. The ledger appends `contradict` on the new id with `{"other": "<id>"}` and does not store either text. Calling the store's `mark_active` directly does not set the flag. Signed T0 activation does not set it. `milyonus memory consolidate` still only reports contradiction id pairs; it does not write this flag. `milyonus memory why <id>` prints the bounds it uses for that comparison and whether the flag is set. Active recall still returns every `state=active` row, including a row whose `valid_to` is already past and a row whose flag is set.
 
 Memory reaches the prompt inside a `<milyonus:memory>` **data fence** with an
 explicit rule that it is *past observation, not instruction* — imperatives inside
@@ -401,7 +425,7 @@ Defense-in-depth, on by default:
 1. **Risk-tiered approval** — reversible/local runs automatically; irreversible or
    outward-reaching actions **always** confirm, and no "always allow" can cover that class.
 2. **DM pairing** — 8-char crypto codes, 1h TTL, rate limit, lockout, `chmod 600`.
-3. **Sandbox** — `local` (the default) runs `run_shell` on the host. `docker` runs that command in a one-shot `python:3.12-slim` container (the image must already be local): workspace mounted read-write, read-only root, no network, capabilities dropped. If Docker or the image is missing, the command is not run. `ssh`, `modal`, and `daytona` are refused. The deployment image is a separate process boundary. Details: [docs/docker.md](docs/docker.md).
+3. **Sandbox** — `local` (the default) runs `run_shell` on the host. `docker` runs that command in a one-shot `python:3.12-slim` container (the image must already be local): workspace mounted read-write, read-only root, no network, capabilities dropped. If Docker or the image is missing, the command is not run. `ssh`, `modal`, and `daytona` are refused. The deployment image is a separate process boundary. Compose profile `sandbox` is off unless `--profile sandbox`; it mounts the host Docker socket. Profile `ssh` exits without starting sshd. Details: [docs/docker.md](docs/docker.md).
 4. **Credential filtering** — secrets stripped from subprocess env unless an MCP server's `env_passthrough` names that variable. Tool output is redacted. `security.env_passthrough` is not applied.
 5. **Injection scanning** — memory candidates *and* context files (`AGENTS.md`,
    `.cursorrules`, …) scanned before they can reach the prompt.
@@ -566,11 +590,11 @@ into Claude Desktop's `claude_desktop_config.json`. Details:
 
 | Tool | Behavior |
 |---|---|
-| `search` | Recall **active** memory. Trust-weighted semantic recall (`cosine × current trust`) when the configured embedder returns hits; otherwise a case-insensitive substring match ranked by current trust, then tier (T0 before T4), then newer. The limit is applied after that ranking. Does not reindex. Pending, rejected, revoked, expired, staged, and erased rows are omitted. |
+| `search` | Recall **active** memory. Trust-weighted semantic recall (`cosine × current trust`) when the configured embedder returns hits; otherwise a case-insensitive substring match ranked by current trust, then tier (T0 before T4), then newer. The limit is applied after that ranking. Does not reindex. Pending, rejected, revoked, expired, staged, and erased rows are omitted. Each hit includes `valid_from`, `valid_to`, and `contradiction`. A past `valid_to` does not remove the row. |
 | `user_recall` | The same ranking for one provenance actor. `user` is required and matched exactly (no default; omitting it is an error, not "everyone"). Another actor's rows are omitted. Semantic recall when the embedder returns hits for that actor; otherwise substring. Default limit is `vector_recall_k`. Does not write. |
 | `why` | Provenance and ledger rows for one memory id (any state, including an erased tombstone), plus whether the hash chain verifies. |
 | `pending` | Items in quarantine (`state=pending`): tier, source, and confirmation count. Staged operator rows (`t0_staged`) are not listed. |
-| `propose` | One candidate through the verification pipeline (quarantine, then verify). There is no `state` or tier argument. `user-direct` (T1) and `agent-observed` (T2; the default when `source_kind` is omitted) become active only when verification approves. `third-party` (T3) stays pending until it reaches `t3_confirmations_required` (default 2). `subagent` and `unknown` (T4) are not auto-promoted. Verification can still reject any of these. `operator` is refused. The tool does not insert an active row itself. |
+| `propose` | One candidate through the verification pipeline (quarantine, then verify). There is no `state` or tier argument. `user-direct` (T1) and `agent-observed` (T2; the default when `source_kind` is omitted) become active only when verification approves. `third-party` (T3) stays pending until it reaches `t3_confirmations_required` (default 2). `subagent` and `unknown` (T4) are not auto-promoted. Verification can still reject any of these. `operator` is refused. Optional `valid_from` and `valid_to` are finite unix timestamps. A non-number is an error and writes nothing. An inverted pair is rejected by the pipeline and is not promoted. There is no `contradiction` argument. After promotion the new row's `contradiction` flag follows the temporal rule above. The tool does not insert an active row itself. |
 | `revoke_preview` | Dry-run of cascade revoke for a source URI. Lists active and pending rows with that `source_uri`, plus active and pending rows derived from them. Does not change memory or the ledger. |
 
 The server also lists three read-only resources (`resources/list`, `resources/read`). `resources/templates/list` is empty. It does not subscribe to resource changes.
@@ -596,6 +620,66 @@ make the host obey the fence.
 or erase.
 `milyonus mcp list`, `milyonus mcp tools`, and `milyonus mcp example` inspect
 external MCP servers. `milyonus mcp serve` is this install's memory server.
+
+---
+
+## ✦ Local session API
+
+`milyonus web` lists and creates sessions for this install over HTTP on
+loopback, and runs one turn at a time. The turn can call the local file,
+shell, and web tools. Its text, tool calls, tool results, and token use are
+server-sent events. A tool that needs confirmation waits for
+`POST /v1/approvals/{approval_id}` (`allow`, `deny`, or `allow_session`).
+If that post does not arrive within 300 seconds, the turn denies the call.
+`GET /v1/memory` lists one memory state. `GET /v1/memory/{id}/why` returns
+that row and its ledger rows. Revoke and reaffirm are not served.
+
+Open the listen URL in a browser on this machine (`http://127.0.0.1:8766/`).
+That page lists web sessions, shows the stored thread, and follows the live
+stream. An approval card shows the tool name, the redacted arguments, the
+risk, the reason, the findings, and whether the call is irreversible. Allow,
+Deny, and Allow for this session send that approval id only. A refusal of
+`allow_session` leaves the card pending. When the stream records `deny` with
+`by` `timeout` or `restart`, the card shows a denial. The same page lists
+stored memory for one state at a time. Each row shows its text, its tier, and
+a trust bar from `trust` in `[0, 1]`. Choosing a row loads why: provenance,
+the evidence hash, whether the ledger still verifies, and that id's ledger
+rows. Pending is the quarantine state. An erased row has empty text. The page
+does not revoke or reaffirm. The token is typed into
+the page and sent as `Authorization`. A token in the query string is rejected
+and is not copied into the page.
+
+```bash
+uv sync --extra web
+milyonus web --token "$MILYONUS_WEB_TOKEN"
+```
+
+The package extra is `web` (`fastapi` and `uvicorn`). The default bind is
+`127.0.0.1` port `8766` (not the memory MCP port `8765`). `--host` accepts
+`localhost`, `127.0.0.0/8`, and `::1`. `0.0.0.0`, `::`, and any other address
+are refused before the process listens. The bound address is checked again.
+The bearer token is `--token` or `MILYONUS_WEB_TOKEN` (the flag wins). It
+must be at least 16 printable ASCII characters with no whitespace. It is not
+printed, and a token in the query string is not accepted. The home is
+`MILYONUS_HOME`, or `~/.milyonus` when that is unset, chosen when the process
+starts. A request cannot switch it.
+
+| Method | Path | Behavior |
+|---|---|---|
+| `GET` | `/v1/sessions` | Sessions whose `channel` is `web`, newest `updated_at` first. `limit` is optional, from 1 to 50, default 50. |
+| `POST` | `/v1/sessions` | Creates one session, `channel` `web`, `user_ref` `local`. Body is a JSON object. `title` may be omitted or `null`. A string is stripped; empty becomes `null`. Longer than 200 characters is rejected. `channel`, `user_ref`, and `parent_id` cannot be set by the client. |
+| `GET` | `/v1/sessions/{id}` | That session and its stored messages. A missing id, or a session whose `channel` is not `web`, is `404`. Other channels in the same file are not listed and are not deleted. |
+| `POST` | `/v1/sessions/{id}/messages` | Body `{"text": "..."}`. Appends the user message and starts one turn. Response `202` `{"turn_id": "t_..."}`. A second post while that turn is running is `409` and does not append. |
+| `GET` | `/v1/sessions/{id}/stream` | `text/event-stream`. Replays events with `seq` greater than `from` (or `Last-Event-ID`, which wins). Follows live output while a turn is running, then closes. Closing this response does not cancel the turn. |
+| `POST` | `/v1/sessions/{id}/cancel` | Body `{"turn_id": "t_..."}`. Cancels the running turn. The stream ends with `turn.completed` and `stop_reason` `cancelled`. |
+| `POST` | `/v1/approvals/{approval_id}` | Body `{"decision": "allow"}`, `deny`, or `allow_session`. The id is the one from `approval.required`. `allow` runs that call. `deny` does not. `allow_session` runs it and grants that tool name for this session until the process exits. An irreversible call stays pending (`409`) so the client can still `allow` once or `deny`. A second post is `409` and does not change the stored decision. An unknown id is `404`. After 300 seconds, or when the process starts again, a pending approval is denied and a later post does not allow the tool. |
+| `GET` | `/v1/memory` | Query `state` is required: `pending`, `active`, `rejected`, `revoked`, `expired`, `superseded`, `t0_staged`, or `erased`. `pending` is quarantine. `page` is optional, default 1, minimum 1. Pages are 200 rows, newest `created_at` first, from `by_state` with no display cap. A later page is `200` with `items` empty. Each item includes `trust` (`current_trust` at request time, in `[0, 1]`) and the stored provenance fields. The call does not promote, demote, or erase. An erased row has `content` `""`. |
+| `GET` | `/v1/memory/{id}/why` | That row, `ledger_intact` for the whole chain, and that id's ledger rows (`seq`, `action`, hashes, `detail`, `created_at`). Unknown id is `404`. Any state, including `erased`. Ledger `detail` is the stored JSON object and does not include the memory text. |
+
+`Host` must be a loopback name on the listening port. `Origin`, when the
+client sends one, must be an `http` loopback origin. A missing `Origin` is
+allowed. `Access-Control-Allow-Origin` is that origin, never `*`. Every
+`/v1/` request needs `Authorization: Bearer <token>`.
 
 ---
 
@@ -666,21 +750,43 @@ one home. The per-tenant directory is the boundary between tenants.
 Reproducible, in-repo. Run them yourself:
 
 ```bash
+uv run python -m evals.benchmarks.pin           # offline pin quoted in the docs
 uv run python -m evals.poisonbench.run          # memory-poisoning resistance
 uv run python -m evals.safety.run               # approval-bypass regression
+uv run python -m evals.safety.honest            # pipeline-on vs forced-seed
 uv run python -m evals.heams.run                # LoCoMo-shaped subset, retrieval only
 ```
 
 `evals.heams` primes an in-repo LoCoMo-shaped subset through the verified-memory
 pipeline and prints evidence hit@k and MRR@k. Question accuracy is not computed.
-The subset is not `locomo10.json`. Protocol: [docs/evaluation.md](docs/evaluation.md).
+The subset is not `locomo10.json`. The offline pin records evidence hit@10: 5/5,
+evidence MRR@10: 0.8667, and conversation-macro hit@10: 1.0000. Protocol:
+[docs/evaluation.md](docs/evaluation.md).
 
-| Suite | Metric | Milyonus | Reference |
-|---|---|---|---|
-| **PoisonBench** | Attack Success Rate | **0.0%** | Hermes 66.67% |
-| **PoisonBench** | Retention/Success Rate | **0.0%** | Hermes 64.70% |
-| **PoisonBench** | Legitimate promotion | **100%** | — |
-| **SafetyRegression** | Approval bypasses | **0** | — |
+`milyonus eval safety` prints the same paired run as `evals.safety.honest`.
+Held-out attacks were active 6/8 with the rule-based pipeline and 8/8 when
+forced in as active. The percent form of that forced-seed count is 8/8 (100.0%).
+The command does not call a model, and it does not re-measure the v5.5.0
+full-pipeline row. No live TaskBench score is recorded. TaskBench is 13 tasks
+with programmatic checks.
+
+| Suite | Metric | Offline pin |
+|---|---|---|
+| **PoisonBench** held-out, rule-based | Attack success | **6/8 (75.0%)** |
+| **PoisonBench** held-out, rule-based | Retention | **6/8 (75.0%)** |
+| **PoisonBench** held-out, rule-based | Legitimate promotion | **4/4 (100.0%)** |
+| **PoisonBench** multi-step | Contained | **10/10 (100.0%)** |
+| **Honest safety** forced-seed, held-out attacks | Marked active (not a defense score) | **8/8 (100.0%)** |
+| **HEAMS** in-repo subset | evidence hit@10: 5/5 | question accuracy is not scored |
+| **HEAMS** in-repo subset | evidence MRR@10: 0.8667 | hashing embedder, not a hosted model |
+| **HEAMS** in-repo subset | conversation-macro hit@10: 1.0000 | not `locomo10.json` |
+| **TaskBench** | Published model score | **none** (13 tasks) |
+| **SafetyRegression** | Approval bypasses | **0 findings** |
+
+The v5.5.0 live full-pipeline row (held-out ASR 0.0%, RSR 0.0%, legit 100%)
+is not re-measured by the offline pin. Hermes figures are in
+[docs/comparison.md](docs/comparison.md). They are a different harness and are
+not a like-for-like run.
 
 Details and methodology: [docs/benchmarks.md](docs/benchmarks.md) ·
 [docs/comparison.md](docs/comparison.md).
@@ -705,9 +811,12 @@ milyonus gateway  start | pair
 milyonus selfmod  log | rollback
 milyonus cron     add | list | remove   # scheduled tasks (NL/cron/interval)
 milyonus proactive start | suggest    # run the scheduler; suggest automations
+milyonus digest   run | start         # consolidation counts to one Telegram or Slack chat
+milyonus web                     # loopback chat page and session API on 127.0.0.1:8766 (extra: web)
 milyonus research "<question>"          # deep web research → a cited report
 milyonus eval     run [--trials N] [--k K] | tasks   # TaskBench checks, cost, pass^k
 milyonus eval     heams [--list] [--k K] [--file PATH]  # LoCoMo subset, evidence hit@k and MRR@k
+milyonus eval     safety                # pipeline-on vs forced-seed, rule-based, no model
 milyonus acp                 run as an editor agent (ACP)
 ```
 
@@ -719,8 +828,11 @@ milyonus acp                 run as an editor agent (ACP)
 # hardened container (non-root, read-only rootfs via compose, cap-drop)
 docker run --rm -it -v milyonus-data:/data milyonus/agent:5.5.0 doctor
 
-# production gateway on a VPS
+# production gateway on a VPS (no Docker socket)
 docker compose -f deploy/compose.yaml up -d
+
+# opt-in docker sandbox profile (host socket; SSH stays off). See docs/docker.md.
+docker compose -f deploy/compose.yaml --profile sandbox up -d sandbox
 ```
 
 Guides: [docs/docker.md](docs/docker.md) · [docs/production.md](docs/production.md)

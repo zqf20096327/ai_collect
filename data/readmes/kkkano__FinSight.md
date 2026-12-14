@@ -1,363 +1,116 @@
-<p align="center">
-  <img src="frontend/public/logo.svg" alt="FinSight AI Logo" width="80" height="80" />
-</p>
-
+<p align="center"><img src="frontend/public/logo.svg" alt="FinSight AI" width="80" height="80" /></p>
 <h1 align="center">FinSight AI</h1>
+<p align="center"><strong>可信行情、可验证 AI 判断与证据化金融研究</strong></p>
 
-<p align="center">
-  <strong>Multi-Agent Financial Research Platform powered by LangGraph</strong>
-</p>
+FinSight 用真实行情、财报、新闻和可回读来源支持提问、追问、股票比较、研究报告和预测复盘。主工作区为 Today、Dashboard、Chat、History，公开战绩和只读分享保持独立。组合管理、筛选、回测与自动交易不属于当前产品。
 
-<p align="center">
-  <a href="./README.md">English</a> |
-  <a href="./README_CN.md">中文</a> |
-  <a href="./docs/DOCS_INDEX.md">Docs Index</a>
-</p>
+更新：2026-12-13。本文与当前源码一致；研究模型默认配置为 APIKL `gpt-6.1-terra`，已完成研究交付原子化重构（单事务 4 表原子交付、`expire_lease` 终态租约防失活、核查预算预留 `review_reserve`、分类型 TTL 追问资料自动恢复、SQL 轻投影会话摘要）与全站终端级 UI/UX 打磨并发布上线（`delivery-refactor-20261213-9013762cf9`），完整发布身份与线上验收结果以[生产运行手册](docs/11_PRODUCTION_RUNBOOK.md)为准。
 
-<p align="center">
-  🌐 <strong>Live Demo:</strong> <a href="https://finsight-ai.chat">finsight-ai.chat</a>
-</p>
+## 开发与部署入口
 
----
-
-**FinSight AI** is a production-grade, multi-agent financial research system built on **LangGraph**. It unifies conversational AI, a 6-tab professional dashboard, autonomous task execution (Workbench), real-time execution tracking, and proactive email alerts into one coherent platform.
-
-<p align="center">
-  <img src="images/cb70fece-c319-4964-91fc-d7be91211b91.png" alt="FinSight AI Dashboard" width="100%"/>
-</p>
-
----
-
-## ✨ Key Features
-
-| Category | Highlights |
-|----------|-----------|
-| **Multi-Agent Research** | 7 specialized agents (Price, News, Fundamental, Technical, Macro, Risk, DeepSearch) running in parallel execution groups |
-| **LangGraph Pipeline** | Evidence-first intent contract: conversation router → semantic decomposition → policy gate → parallel execution → conflict-aware synthesis |
-| **Professional Dashboard** | 6 analytical tabs (Overview, Financial, Technical, News, Research, Peers) with real-time ECharts + 5 AI insight scorers |
-| **Execution Console** | Three-mode tracking (User / Expert / Dev) with parallel waterfall, budget priority, LLM token/cost stats |
-| **Hybrid RAG** | bge-m3 (1024-dim Dense + Sparse) with bge-reranker-v2-m3 cross-encoder; 3-layer eval gate (12/12 PASS, CR=0.0) |
-| **Smart Charts** | Dual-mode LLM charts: `<chart>` (inline data) + `<chart_ref>` (real API data) |
-| **Workbench** | Autonomous task execution, portfolio rebalancing with LLM enhancement, report timeline |
-| **Proactive Alerts** | 3 schedulers (Price / News / Risk) with email notification via SMTP |
-| **Resilience** | 11-source price cascade, LLM circuit breaker, planner stub fallback, RAG hash degradation |
-| **Hallucination Defense** | Regex pattern matching + evidence cross-validation + placeholder scrubbing ([details](docs/HALLUCINATION_MITIGATION.md)) |
-| **Phase Labs** | Conversational price alerts, stock screener, A-share market data, strategy backtesting |
-
----
-
-## 🚀 Quick Start
+Python 3.11+、Node.js 20.19+ 或 22.12+；先创建并激活项目虚拟环境，使用当前 npm 锁文件。数据库、认证及模型配置的准备步骤见[贡献指南](CONTRIBUTING.md)，真实配置放入被忽略的环境文件。
 
 ```bash
-git clone https://github.com/kkkano/FinSight.git
-cd FinSight
-cp .env.server.example .env.server
-# Edit .env.server — minimum: set OPENAI_COMPATIBLE_API_KEY
-docker compose --env-file .env.server up -d --build
+python -m pip install -r requirements.txt
+# 先配置开发数据库 FINSIGHT_POSTGRES_DSN 并完成 Alembic migration。
+python scripts/run_agent_runtime.py --env-file .env.runtime.local
+npm ci --prefix frontend
+npm run dev --prefix frontend
 ```
 
-Open **http://localhost:5173** (frontend) · API at **http://localhost:8000**
+容器部署需要 Docker 与 Compose v2。服务端配置参考 `.env.server.example`，完整容器环境使用 `docker compose --env-file .env.server up -d --build`。生产发布还需要已迁移数据库、真实认证、质量/容量与回滚检查，详见[贡献指南](CONTRIBUTING.md)和[运行手册](docs/11_PRODUCTION_RUNBOOK.md)。默认配置不下载本地 embedding/reranker；开放代码由独立 compute profile 执行。
 
-<details>
-<summary>API Keys</summary>
+## 源码与文档地图
 
-| Key | Required? | Purpose |
-|-----|-----------|---------|
-| `OPENAI_COMPATIBLE_API_KEY` | **Yes** | Default LLM endpoint |
-| `OPENAI_COMPATIBLE_API_BASE` | **Yes** | LLM base URL |
-| `FMP_API_KEY` | Recommended | Financial data (fallback: yfinance) |
-| `FINNHUB_API_KEY` | Optional | Real-time quotes & news |
-| `TAVILY_API_KEY` | Optional | Web search (fallback: DuckDuckGo) |
-| `FRED_API_KEY` | Optional | Macro economic data |
+| 路径 | 当前用途 |
+|---|---|
+| backend/api | HTTP/SSE、认证、owner、参数与受理 |
+| backend/agent_runtime | 主/专业角色循环、工具信封、数据、压缩、核查与交付 |
+| backend/analysis_worker | 隔离作业及确定性 finsight 计算库 |
+| backend/services / rag | 持久化、行情、独立预测和按作用域知识 |
+| frontend/src | 页面、对话、按域状态、分域 API 和懒加载图表 |
+| tests/agent_eval | 60 题固定评测、同资料回放、独立评分和冻结对照 |
+| docs | 当前规范；archive 保存过时规范和历史证据 |
 
-All non-required APIs have automatic fallbacks. See [`.env.server.example`](.env.server.example) for the full list.
+研究模型使用 `https://apikl.ai/v1` 与 `gpt-6.1-terra`，凭据留在本机/服务器私密配置。131072 上下文与 16384 输出是本轮显式运行预算，未声称供应商最大窗口；固定 US20 的模型与策略保持独立。此前请求的 gpt-6-luna 被接口明确拒绝，模型由用户重新指定，详见[模型规范](docs/MODEL_SELECTION.md)。
 
-</details>
+## 当前能力与边界
 
-<details>
-<summary>Manual Setup (without Docker)</summary>
+| 范围 | 当前实现 |
+|---|---|
+| 自主研究 | 唯一原生工具调用循环；主研究员与专业角色共用模型协议、资料和预算，工具能力不支持时明确拒绝 |
+| 工具与技能 | `ToolResult` 统一信封；Markdown 技能目录供用户选择及模型 `load_skill`，技能不增加权限 |
+| 资料与来源 | 原始记录按 owner/session/run 隔离，来源采用整数编号；`read_data` 分页回读，`run_python` 在隔离计算服务重算 |
+| 图表与表格 | `render_chart`、`render_table` 从真实句柄生成产物；数值直接来自保存的数据，不依赖模型重抄 |
+| 只读核查 | 数据回答默认核查，报告必须核查；核查员只提交 findings/coverage，最多 4 轮、90 秒，不改已显示正文 |
+| 修订与补交 | 聊天问题标注后由用户点“按核查意见修订”；缺少交付事项可自动追加一次，报告可在发布前修订一次并保留旧版本 |
+| 过程与交付 | 正文、工具、产物和核查按真实事件展示；正文完成先可读，核查与持久化结束后交付唯一终态 |
+| 预测战绩 | 用户 Prediction/Outcome 与固定 US20 公开账本分别采样、存储和评分；冻结预测协议不随研究重构改变 |
+| 知识库 | memory / working set / knowledge base；默认词法检索，可选托管语义 API 或独立 local-ml worker |
 
-```bash
-# Backend
-python -m venv .venv && source .venv/bin/activate  # or .venv\Scripts\activate on Windows
-pip install -r requirements.txt
-cp .env.server.example .env.server  # edit with your keys
-python -m uvicorn backend.api.main:app --host 0.0.0.0 --port 8000
-
-# Frontend
-cd frontend && pnpm install && pnpm dev
-```
-
-</details>
-
----
-
-## 📸 Platform Preview
-
-<table>
-<tr>
-<td width="50%">
-
-**Dashboard — AI Score Ring, Agent Coverage, Risk Metrics**
-
-<img src="images/4dc0e95c-2963-4422-ba3e-d86a3788b4b1.png" width="100%"/>
-</td>
-<td width="50%">
-
-**Chat + "Ask About This" — Conversational AI with Portfolio Panel**
-
-<img src="images/chat-report.png" width="100%"/>
-</td>
-</tr>
-<tr>
-<td width="50%">
-
-**Deep Research Report — Agent Confidence, Catalysts, Risk Alerts**
-
-<img src="images/report1.png" width="100%"/>
-</td>
-<td width="50%">
-
-**Execution Timeline + Agent Summary Cards**
-
-<img src="images/78247136de4dd9db0d96c6ca5f574e3f.png" width="100%"/>
-</td>
-</tr>
-<tr>
-<td width="50%">
-
-**Workbench — Task Execution, Rebalancing, Report Timeline**
-
-<img src="images/workbench.png" width="100%"/>
-</td>
-<td width="50%">
-
-**Thinking Process — Collapsible Reasoning Sections**
-
-<img src="images/2b674275d75b4838f1e77de5d5980dfc.png" width="100%"/>
-</td>
-</tr>
-</table>
-
-<details>
-<summary>More Screenshots</summary>
-
-| RAG Inspector — Runs & Events | RAG Inspector — Source & Chunks |
-|:-:|:-:|
-| <img src="images/142bc537-d76f-4ab1-9a84-4d86a0db2af5.png" width="100%"/> | <img src="images/6352da18-d7e9-418a-a219-15150cbeebcb.png" width="100%"/> |
-
-| Chat with Inline Charts | Console & SSE Events |
-|:-:|:-:|
-| <img src="images/019a9f4cfab8326ea62828c13c4d6aca.png" width="100%"/> | <img src="images/console.png" width="100%"/> |
-
-</details>
-
----
-
-## 🏗️ System Architecture
-
-```mermaid
-graph TB
-    subgraph "Frontend (React + Vite)"
-        UI[Dashboard / Chat / Workbench / Settings]
-        STORE[Zustand Stores<br/>dashboardStore · executionStore · useStore]
-        CONSOLE[Execution Console<br/>ExecutionPanel · ParallelWaterfall · ExecutionStats]
-        API_CLIENT[API Client · SSE parseSSEStream]
-    end
-
-    subgraph "Backend (FastAPI + 22 Routers)"
-        ROUTER[API Routers<br/>chat · dashboard · execute · alerts · ...]
-        subgraph "LangGraph Pipeline (21 Nodes)"
-            UNDERSTAND[understand_request<br/>LLM Router · ReplyContract]
-            FRAME[IntentContract<br/>facets → required_evidence]
-            POLICY[policy_gate]
-            PLANNER[planner_stub]
-            EXEC[execute_plan<br/>parallel agent groups]
-            SYNTH[synthesize<br/>conflict detection · hallucination scrub]
-            RENDER[chat_renderer]
-        end
-        AGENTS[7 Research Agents + 5 Insight Scorers]
-        TOOLS[38 Tool Modules]
-    end
-
-    subgraph "Data Layer"
-        RAG[Hybrid RAG<br/>bge-m3 · bge-reranker-v2-m3]
-        DB[(SQLite / PostgreSQL<br/>Checkpoints · Reports · Portfolio)]
-    end
-
-    subgraph "External"
-        YFINANCE[yfinance] & FMP[FMP] & FINNHUB[Finnhub]
-        TAVILY[Tavily / Exa / DDG] & FRED[FRED] & SEC[SEC EDGAR]
-        LLM_API[LLM Provider]
-    end
-
-    UI --> API_CLIENT --> ROUTER
-    API_CLIENT -.->|SSE trace| STORE --> CONSOLE
-    ROUTER --> UNDERSTAND --> FRAME --> POLICY --> PLANNER --> EXEC
-    EXEC --> SYNTH --> RENDER
-    EXEC --> AGENTS --> TOOLS
-    TOOLS --> YFINANCE & FMP & FINNHUB & TAVILY & FRED & SEC
-    AGENTS --> LLM_API & RAG
-```
-
----
-
-## 🔄 LangGraph Pipeline
-
-The chat runtime is a LangGraph stateful graph. `conversation_router` resolves intent, `intent_contract` compiles semantic facets into `required_evidence`, and the policy/planner/executor chain runs agents in parallel groups. Evidence is separated from tool diagnostics — failed tools go to `artifacts.tool_diagnostics`, never to `evidence_pool`.
-
-```mermaid
-flowchart TD
-    START((Start)) --> INIT["build_initial_state"]
-    INIT --> PREPARE["prepare_context"]
-    PREPARE --> CHATRESP["chat_respond<br/><i>pure social only</i>"]
-    CHATRESP -->|"greeting/thanks"| END_CHAT((End))
-    CHATRESP -->|"all other"| UNDERSTAND{"understand_request<br/><i>LLM router + tasks</i>"}
-    UNDERSTAND -->|"direct/clarify"| END_CHAT
-    UNDERSTAND -->|"alert"| ALERT["alert_extractor → alert_action"]
-    ALERT --> END_CHAT
-    UNDERSTAND -->|"research"| POLICY["policy_gate"] --> PLAN["planner"]
-    PLAN --> EXEC["execute_plan"]
-    EXEC --> SYNTH["synthesize"] --> RENDER["render"] --> END((End))
-
-    subgraph "Execution Engine"
-        direction LR
-        G1["Group 1<br/>price · news"] --> G2["Group 2<br/>fundamental · technical"] --> G3["Group 3<br/>macro · risk · deep_search"]
-    end
-    EXEC -.-> G1
-```
-
-> **Deep dive**: [Pipeline architecture](docs/LANGGRAPH_PIPELINE_DEEP_DIVE.md) · [Intent contract & GraphState](docs/01_ARCHITECTURE.md) · [Event protocol](docs/execution-event-contract.md)
-
----
-
-## 🤖 Agent Ecosystem
-
-### 7 Research Agents
-
-Each agent inherits from `BaseFinancialAgent` with reflection loops, tool calling, and evidence collection.
-
-| Agent | Tools | Specialty |
-|-------|-------|-----------|
-| **PriceAgent** | `get_stock_price`, options, search | 11-source price cascade (yfinance → FMP → Finnhub → ...) |
-| **NewsAgent** | company news, sentiment, calendar, search | Source reliability scoring, breaking news detection |
-| **FundamentalAgent** | financials, company info, earnings, EPS, search | Revenue/margin trend analysis, 8-quarter data |
-| **TechnicalAgent** | historical data, search | RSI, MACD, Bollinger, Stochastic, ADX, 8 MAs |
-| **MacroAgent** | FRED, sentiment, events, search | Macro-micro linkage analysis |
-| **RiskAgent** | risk eval, factor exposure, stress test | Beta, VaR(95%), max drawdown, Sharpe |
-| **DeepSearchAgent** | Tavily → Exa → DDG, doc fetcher | Self-RAG loop with convergence tracking, SSRF protection |
-
-### 5 Dashboard Insight Scorers
-
-Lightweight scorers (not autonomous agents) generating AI insight cards per dashboard tab via a single LLM call + deterministic fallback. Served by `/api/dashboard/insights`, independent from the research pipeline.
-
-> **Details**: [Agent & Tool guide](docs/AGENTS_GUIDE.md) · [Dashboard development](docs/DASHBOARD_DEVELOPMENT_GUIDE.md)
-
----
-
-## 🔭 Execution Tracking & Observability
-
-The bottom **Execution Console** turns the raw SSE stream into a live, structured view of every run. `ChatInput` bridges the chat SSE stream into `executionStore`, whose reducer parses `plan_ready`, `step_start/step_done`, `agent_*`, and `decision_note` events.
-
-| Mode | Shows |
-|------|-------|
-| **User** | Phase progress ring + agent cards with data-source chips |
-| **Expert** | Stage bar · plan summary · **parallel execution waterfall** · decision flow · token/cost stats |
-| **Dev** | Raw SSE event stream |
-
-**Parallel waterfall**: steps grouped by `parallel_group`; bar width ∝ `duration_ms`, color-coded tool (amber) vs agent (violet).
-
-**LLM token metering**: per-run `ContextVar` accumulator at the unified LLM entry; `done.metrics` carries `total_tokens` / `total_cost_usd` / `tokens_by_model`.
-
-> **Details**: [Event protocol](docs/execution-event-contract.md) · [Architecture §10](docs/01_ARCHITECTURE.md)
-
----
-
-## 🔍 RAG Engine
+## 架构
 
 ```mermaid
 flowchart LR
-    Q["Query"] --> R["RAG Router<br/>SKIP / PRIMARY"]
-    R -->|PRIMARY| E["bge-m3<br/>1024-dim Dense + Sparse"]
-    E --> D["Dense Search"] & S["Sparse Search"]
-    D & S --> RRF["RRF Fusion + Scope Boost"]
-    RRF --> RE["bge-reranker-v2-m3<br/>Top-30 → Top-8"]
-    RE --> OUT["rag_context → synthesize"]
+    UI[React 终端级工作区] -->|HTTP / SSE| API[FastAPI 执行入口 / strict_selection]
+    API -->|TTL 自动继承 recent_run_ids| LOOP[原生研究循环 / review_reserve 预算保护]
+    LOOP <--> MODEL[当前用户所选模型]
+    LOOP --> TOOLS[工具注册表与统一信封]
+    TOOLS --> DATA[RunData 原始资料与整数来源账本]
+    DATA --> LOOP
+    TOOLS --> ART[真实图表与表格]
+    TOOLS -. 可选 compute .-> JOB[隔离 Python 与 finsight 计算库]
+    TOOLS --> RAG[按作用域检索知识]
+    LOOP --> ANSWER[已流出的正文]
+    ANSWER --> REVIEW[只读核查 / 独占预算池]
+    REVIEW --> NOTE[结构化标注与交付覆盖]
+    NOTE --> FOLLOW[有界追加或保留版本的修订]
+    FOLLOW --> ATOMIC[单事务 4 表原子交付 + expire_lease]
+    NOTE --> ATOMIC
+    ATOMIC -->|persistence_status=saved| UI
+    ATOMIC -->|SQL summary_only 轻投影| UI
+    ATOMIC --> PG[(PostgreSQL)]
+    RAG --> PG
+    API --> USERPRED[用户 Prediction / Outcome]
+    USERPRED --> PG
+    API --> BENCH[固定 US20 公开账本]
+    BENCH --> LEDGER[(独立持久 SQLite)]
 ```
 
-| Component | Model / Algorithm |
-|-----------|-------------------|
-| Embedder | `BAAI/bge-m3` — 1024-dim Dense + Sparse |
-| Reranker | `BAAI/bge-reranker-v2-m3` Cross-Encoder |
-| Store | In-Memory or PostgreSQL (pgvector) |
+当前源码的生产入口只依赖 `backend/agent_runtime/`，不保留旧研究运行时选择开关。旧图与已退役源码用于 `tests/agent_eval/reference/` 对照，排除在生产镜像之外；27 个冻结预测依赖按清单保留，不能因目录名含旧架构就删除。
 
-RAG Quality V2: 3-layer eval (Mock → Real Retrieval → E2E), **12/12 PASS**, CR=0.0 across all layers. [Full report](tests/rag_qualityV2/REPORT.md)
+主研究员可以通过 `spawn_agents` 并行委派，专业角色不能嵌套。核查员复用同一循环但只开放 `read_data/run_python/submit_review`，使用同一用户身份和共享额度；换核查模型必须显式传入，不能借用其他用户凭据。
 
-> **Details**: [RAG architecture](docs/05_RAG_ARCHITECTURE.md) · [Evaluation guide](docs/rag-evaluation-guide.md)
+## 数据、权限与恢复
 
----
+- owner 只来自已验证身份，客户端 body、session、UI 上下文和外部资料不能授权跨用户读取或写操作。
+- 自选增删通过结构化提案与确认卡执行；显式“自选增删免确认”账户设置可复用授权，不从自然语言关键词猜测同意。
+- 私有思考按账户设置展示、限制长度并与公开正文分离；核查员的内部推理不公开。
+- unknown 单位、财期、复权、股息或来源时间保持未知；工具失败、核查不可用与“资料不足以核实”分别处理。
+- 会话、权威消息、研究终态、报告与用户 Prediction/Outcome 以 PostgreSQL 为事实源。短期资料文件、额度/操作收据 SQLite 和固定公开账本各有独立用途。
+- 当前仍要求单 API 进程/副本；持久终态不代表已经实现跨实例运行任务、取消或配额调度。
+- 断线恢复读取同 owner/session/run 的已提交 blocks 与终态，不重新发起付费研究。报告修订保留 `revision_of`，用户发起的新轮修订保存 `review_revision` 关系。
 
-## 🔧 Tech Stack
+## 配置与部署
 
-| Layer | Technology |
-|-------|-----------|
-| **Backend** | Python 3.11 · FastAPI · LangGraph · LangChain · Langfuse · APScheduler · Pydantic |
-| **Frontend** | React 19 · Vite 6 · TypeScript 5 · Zustand 5 · ECharts 5 · TailwindCSS 4 |
-| **Models** | Configurable LLM (OpenAI / Gemini / DeepSeek / Anthropic) · bge-m3 (1024d) · bge-reranker-v2-m3 |
-| **Data** | PostgreSQL + pgvector · SQLite · JSON file stores |
-| **Infra** | Docker Compose · Cloudflare Tunnel · Nginx |
+配置模板为 `.env.example` 与 `.env.server.example`。研究使用 `FINSIGHT_AGENT_API_BASE/MODEL/API_KEY`；Step 5 按量选项使用独立 `FINSIGHT_AGENT_STEPFUN_API_KEY`，不覆盖 Step Plan 或冻结预测默认。用户自带模型优先，未知模型使用保守预算，详情见[模型选择](docs/MODEL_SELECTION.md)。
 
----
+默认 Compose 运行 PostgreSQL、API 和前端；`compute`、`local-ml` 均为显式可选 profile。开放 Python 不回退到 API 进程；计算未配置、资源不足或缺少 result 都要如实返回。模型、认证与计算密钥只通过安全配置或环境变量提供，不写入仓库、镜像构建参数或公开诊断。
 
-## 📁 Project Structure
+本轮配置的研究/brief 时间上限为 300 秒、报告 600 秒；核查上限 90 秒，必要追加或保留版本修订最多 120 秒，始终受本轮总预算约束。
 
-```
-FinSight/
-├── backend/
-│   ├── api/              # FastAPI routers (28 modules)
-│   ├── graph/            # LangGraph pipeline core (21 nodes)
-│   ├── agents/           # 7 research agents + base class
-│   ├── tools/            # 38 tool modules
-│   ├── dashboard/        # Dashboard data service & AI insight scorers
-│   ├── rag/              # Hybrid RAG engine (embedder, reranker, router)
-│   ├── services/         # Background services (alerts, memory, LLM usage)
-│   └── tests/
-├── frontend/
-│   └── src/
-│       ├── api/          # API client + SSE streaming
-│       ├── store/        # Zustand stores (3)
-│       ├── components/   # Dashboard, chat, execution, workbench
-│       ├── hooks/
-│       └── types/
-├── docs/                 # Technical documentation
-├── tests/                # Regression tests & evaluators
-├── docker-compose.yml
-├── requirements.txt
-└── .env.server.example
-```
+本地运行入口为 `scripts/run_agent_runtime.py`；它显式加载本地配置。正式启动需要匹配的数据库 schema、认证及 provider 配置。镜像身份、迁移、容量检查、发布与回滚操作统一见[运行手册](docs/11_PRODUCTION_RUNBOOK.md)，文档更新不触发安装、迁移或重启。
 
----
+## 验证与阅读入口
 
-## 📚 Documentation
+评估位于 `tests/agent_eval/`：固定题集和工具回放、独立内容评分、核查员注错与未注错样本分开计分。按用户最新要求，M3 保持答案质量与完整性门槛，耗时保留统计但不再要求优于基线；M4 检出率/误报率、浏览器验收和真实生产会话必须分别提供证据。原始 before 不因新代码或 fixture 通过而改判。
 
-Full index: [`docs/DOCS_INDEX.md`](docs/DOCS_INDEX.md)
+- [当前架构](docs/01_ARCHITECTURE.md) · [Agent 指南](docs/AGENTS_GUIDE.md) · [事件合同](docs/execution-event-contract.md)
+- [只读核查与事实治理](docs/HALLUCINATION_MITIGATION.md) · [报告与图表](docs/REPORT_CHART_SPEC.md)
+- [RAG](docs/05_RAG_ARCHITECTURE.md) · [固定公开预测账本](docs/PREDICTION_TRACK_RECORD.md)
+- [设计合同](DESIGN.md) · [文档索引](docs/DOCS_INDEX.md) · [LangGraph 历史定位](docs/archive/2026-11-13_documentation_refresh/LANGGRAPH_FLOW.md)
+- [历史实施发布](docs/reports/2026-11-07_agent_runtime_implementation.md) · [历史真实 before](docs/reports/2026-11-07_natural_response_compute/BEFORE.md) · [历史研究恢复](docs/reports/2026-11-08_research_recovery/LIVE_RESEARCH.md)
 
-| Document | Content |
-|----------|---------|
-| [Architecture](docs/01_ARCHITECTURE.md) | System modules, data flow, intent contract, execution tracking |
-| [Pipeline Deep Dive](docs/LANGGRAPH_PIPELINE_DEEP_DIVE.md) | 21-node graph, GraphState fields, token metering |
-| [Agent Guide](docs/AGENTS_GUIDE.md) | Agent capabilities, tool matrix, budget priority |
-| [Dashboard Guide](docs/DASHBOARD_DEVELOPMENT_GUIDE.md) | 6-tab dashboard, components, ExecutionPanel |
-| [Event Contract](docs/execution-event-contract.md) | SSE event types, phases, trace protocol |
-| [Production Runbook](docs/11_PRODUCTION_RUNBOOK.md) | Deploy, rollback, troubleshooting |
-| [Contributing](CONTRIBUTING.md) | Dev environment, workflow, testing |
+## 免责声明
 
----
-
-## 📄 License
-
-[MIT License](./LICENSE)
-
-<p align="center">
-  Built with LangGraph + React + ECharts
-</p>
+本项目用于金融研究和工程实践，输出不构成投资建议。

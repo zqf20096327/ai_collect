@@ -59,6 +59,25 @@ curl -fsSL https://github.com/leeguooooo/agent-cli-to-api/releases/latest/downlo
 
 The installer defaults to `~/.agent-cli-to-api`, installs/updates `uv`, installs/updates Codex CLI for the Codex provider, creates `.env`, and uses the latest GitHub release. Set `AGENT_CLI_TO_API_REF=main` to install unreleased `main`.
 
+Keep a launchd install on the newest release automatically (macOS):
+
+```bash
+curl -fsSL https://github.com/leeguooooo/agent-cli-to-api/releases/latest/download/install.sh | INSTALL_LAUNCHD=1 INSTALL_AUTOUPDATE=1 sh
+# or, in an existing checkout:
+scripts/install_autoupdate.sh --port 8000          # --interval 3600 by default
+```
+
+Every hour the job checks GitHub's latest release. It only moves forward to a newer
+release tag (never to unreleased `main`, never backwards), skips a checkout with local
+changes, waits until the gateway has no request in flight, then fast-forwards, runs
+`uv sync --frozen` and restarts the service. If `/healthz` doesn't report the new
+version within 90 seconds it rolls back to the previous commit; if the old version then
+comes back healthy, the tag is remembered in
+`~/.cache/agent-cli-to-api/autoupdate-bad-versions` and not retried (a failed `uv sync`
+or restart is retried next run). Log:
+`~/Library/Logs/com.codex-api.gateway.autoupdate.log`. Dry run:
+`.venv/bin/python -m codex_gateway.autoupdate --dry-run`.
+
 ### Option B: uv
 
 ```bash
@@ -146,7 +165,7 @@ Supported presets:
 ### Multi-provider routing
 
 Use `CODEX_PROVIDER=auto` and select providers per-request by prefixing `model`:
-- Codex: `"gpt-6.1-sol"`
+- Codex: `"gpt-6.3-astra"`
 - Cursor: `"cursor:<model>"`
 - Claude: `"claude:<model>"`
 - Gemini: `"gemini:<model>"`
@@ -158,11 +177,42 @@ Use `CODEX_PROVIDER=auto` and select providers per-request by prefixing `model`:
   OpenAI models are picked up without upgrading the gateway. `/v1/models` advertises the
   same live list. Set `CODEX_MODEL=<slug>` to pin one, or `CODEX_ADVERTISED_MODELS` to
   override the list.
+- The backend gates models by the Codex client version the gateway reports. The gateway
+  reports the newest version it can find (the `codex` CLI, `~/.codex/models_cache.json`,
+  `~/.codex/version.json`) and re-checks it every 10 minutes, so a CLI upgrade needs no
+  restart. `CODEX_CODEX_VERSION` pins it.
+- Clients need not care which model names exist: a model the Codex list does not have
+  (`gpt-5.5`, `gpt-4o-mini`, `claude-…`) is answered by the default model straight away,
+  and the reply's `model` names the model that answered. Models on the list are used as
+  asked. If the backend still rejects a model, the gateway re-checks the client version
+  and retries the same model if it changed, then answers with the default model
+  (`X-Gateway-Model-Fallback: <requested> -> <used>`). `CODEX_MODEL_FALLBACK=0` returns
+  the upstream error (400 for an unsupported model) instead.
+- Upstream errors keep their status (e.g. 429 with `Retry-After`; `X-Should-Retry: false`
+  when the plan's usage limit is reached). An error during a stream is sent as an
+  OpenAI `{"error": ...}` event (Anthropic `event: error` on `/v1/messages`) with no
+  finish chunk, never as assistant text.
+- `GET /healthz` returns the gateway version, git commit and the Codex client version.
+- Token refreshes (Codex `auth.json`, Claude OAuth creds) are serialized in-process and
+  across processes (`<file>.lock`), skipped when another refresh already replaced the
+  token, finished even if the client hangs up, and written atomically (0600) keeping
+  every other field. The Codex access token is refreshed ahead of expiry. A refresh token
+  the server no longer accepts returns 401 `signin_required` (run `codex login`).
 - Web search is enabled by default for the Codex backend API (`CODEX_ENABLE_SEARCH=1`).
   The gateway adds the native Responses `web_search` tool to Codex `/responses`
   requests.
 - `CODEX_CODEX_ALLOW_TOOLS=0` to disable Codex backend tool calls (default: enabled).
-- OpenAI `tools`/`tool_choice` are mapped for Codex backend, Claude OAuth, and Gemini CloudCode (best-effort).
+- OpenAI `tools`/`tool_choice` are mapped for Codex backend, Claude OAuth, and Gemini CloudCode,
+  and the calls come back as `tool_calls` (streaming deltas carry each call's `index`).
+- Codex backend requests follow what the Codex `/models` list says about each model: its own
+  instructions (sent first in the input for GPT-6.2 and later, as Codex does) and its reasoning
+  levels. `reasoning_effort` / `reasoning.effort` may be `none`, `minimal`, `low`, `medium`,
+  `high`, `xhigh`, `max` (or Codex's `ultra`); a level the model doesn't take is lowered to the
+  closest one it does. A request that names no level gets the lowest level the model offers
+  (`CODEX_MODEL_REASONING_EFFORT`, default `lowest`).
+- `system` / `developer` messages are sent as developer messages, not user messages.
+- Each conversation gets its own prompt cache key (a hash of how it starts; a client's
+  `prompt_cache_key` or session id header wins), so later turns hit the cache.
 
 ### Claude direct API (recommended)
 
@@ -223,7 +273,7 @@ curl -s http://127.0.0.1:8000/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer devtoken" \
   -d '{
-    "model":"gpt-6.1-sol",
+    "model":"gpt-6.3-astra",
     "messages":[{"role":"user","content":"总结一下这个仓库结构"}],
     "reasoning": {"effort":"low"},
     "stream": false
@@ -321,7 +371,7 @@ python - <<'PY' > /tmp/pdf-payload.json
 import base64, json
 pdf_b64 = base64.b64encode(open("label.pdf","rb").read()).decode()
 print(json.dumps({
-  "model": "gpt-6.1-sol",
+  "model": "gpt-6.3-astra",
   "stream": False,
   "messages": [{
     "role": "user",
@@ -365,7 +415,7 @@ curl -sS http://127.0.0.1:8000/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer devtoken" \
   -d '{
-    "model": "gpt-6.1-sol",
+    "model": "gpt-6.3-astra",
     "stream": false,
     "messages": [
       {"role": "user",
@@ -385,7 +435,7 @@ from openai import OpenAI
 
 client = OpenAI(base_url="http://127.0.0.1:8000/v1", api_key="devtoken")
 resp = client.chat.completions.create(
-    model="gpt-6.1-sol",
+    model="gpt-6.3-astra",
     messages=[{"role": "user", "content": "Use the image_generation tool to render a watercolour cat."}],
 )
 m = re.search(r"data:image/(\w+);base64,([A-Za-z0-9+/=]+)", resp.choices[0].message.content)
@@ -461,7 +511,7 @@ from openai import OpenAI
 
 client = OpenAI(base_url="http://127.0.0.1:8000/v1", api_key="devtoken")
 resp = client.chat.completions.create(
-    model="gpt-6.1-sol",
+    model="gpt-6.3-astra",
     messages=[{"role": "user", "content": "Hi"}],
 )
 print(resp.choices[0].message.content)
@@ -478,7 +528,7 @@ const client = new OpenAI({
 });
 
 const resp = await client.chat.completions.create({
-  model: "gpt-6.1-sol",
+  model: "gpt-6.3-astra",
   messages: [{ role: "user", content: "Hi" }],
 });
 
@@ -535,7 +585,7 @@ export CODEX_CLI_HOME=$PWD/.codex-gateway-home
 mkdir -p "$CODEX_CLI_HOME/.codex"
 cp ~/.codex/auth.json "$CODEX_CLI_HOME/.codex/auth.json"   # or set CODEX_API_KEY instead
 cat > "$CODEX_CLI_HOME/.codex/config.toml" <<'EOF'
-model = "gpt-6.1-sol"
+model = "gpt-6.3-astra"
 model_reasoning_effort = "low"
 
 [projects."/path/to/your/workspace"]

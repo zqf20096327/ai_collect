@@ -4,15 +4,16 @@ Fuel Gauge pairs an Orca plugin with an agent skill. The plugin reads provider a
 
 ![Provider readings flow through the plugin and local snapshot into the routing skill](docs/architecture.svg)
 
-## What's new in 0.5.0: Worker Rescue, fast polling and zero-setup skill sync
+## What's new in 0.6.0: safe, bot-owned worker alerts
 
-- **Provider-independent Worker Rescue:** Runs in Fuel Gauge's Node.js `trusted-worker` process, so it stays alive even if a coordinator bot is locked out on an exhausted provider.
-- **Auto-shift before a provider runs out:** Automatically shifts active or rate-limit-halted repo worktree workers off a provider once it crosses the shift threshold (default **85%**) — continuing in the exact same worktree and branch on the best healthy provider (subscriptions first, metered APIs last), preserving the Run, owning coordinator, and linked items, and posting clear comments on every linked item on both success and failure. A pre-flight safety guard guarantees Fuel Gauge never stops a worker if it cannot resolve the owning coordinator or find a healthy fallback. Bot Home Chats and folder workspaces are never touched.
-- **2-minute adaptive fast polling:** Automatically polls every 2 minutes instead of the normal refresh interval while any provider running active Orca workers is at or above **70%** on any window.
-- **Zero-setup companion skill sync:** Automatically installs and keeps the Fuel Gauge companion skill synced to `~/.agents/skills/fuel-gauge`, `~/.claude/skills/fuel-gauge`, and (when present) `~/.gemini/skills/fuel-gauge` — so every bot and coding agent on your machine knows about Worker Rescue and headroom routing out of the box, with no manual symlinking or briefing. User-created custom folders and existing symlinks are never overwritten or deleted.
-- **Usage panel controls:** Includes **Preview (Dry run)**, 1-click **Shift workers now**, a collapsible **Recent shifts** audit log in the **Usage** tab, and live companion skill sync status in **Settings**.
+- **Why this changed:** In 0.5.0, Worker Rescue tried to stop at-risk workers and start replacements automatically. In practice, Orca does not let plugins start workers, message bots, or write bot Items from a plugin identity (see [docs/rescue-identity-notes.md](docs/rescue-identity-notes.md)), so 0.5.0 could stop a worker but every replacement launch failed, leaving work dead.
+- **What happens now:** Fuel Gauge **never stops workers, starts workers, sends bot mail, or writes Items**. Instead, it detects at-risk and rate-limit-halted repo worktree workers, writes per-bot `alerts` into `~/.local/share/fuel-gauge/latest.json` (each with a ready-made `recommendedAction` command), logs the event in `~/.local/share/fuel-gauge/shifts.jsonl`, and shows a desktop notification. Only workers with a real terminal (PTY) may also receive a typed prompt asking them to commit and escalate; structured chat workers are alert-only. Bot Home Chats and folder workspaces are never touched.
+- **What a bot sees:** Every bot gets the Fuel Gauge companion skill automatically (via **Install companion skill for all agents**, on by default). Whenever a bot reads `latest.json`, or Orca tells it a worker stopped or an item has nothing running, the skill tells it to check `alerts` for its own bot name and act using its own Orca identity — never restarting on the exhausted provider before reset.
+- **Short-window setting:** By default, when a crossing window resets within **60 minutes** and the provider's other windows still have room, Fuel Gauge records one heads-up per worker and window, leaves the worker running, and recommends resuming on the same provider after reset. Configurable from 1 to 1440 minutes (or toggle **Wait for a soon-resetting window** off in **Settings**).
+- **2-minute adaptive fast polling:** Still polls every 2 minutes while any provider with active Orca workers is at or above **70%** on any window.
+- **Limitations:** Because Orca does not yet let a plugin wake a bot directly, a bot sees new `alerts` the next time it checks usage or when Orca notifies it that a worker stopped. Desktop notifications and the Usage panel surface alerts immediately for you in the meantime.
 
-> **Every new feature can be toggled off:** Worker Rescue and companion skill auto-sync are **on by default** in 0.5.0, and **every piece can be turned off** in Fuel Gauge's **Settings** tab (or **Settings → Plugins → Fuel Gauge**). Flip **Enable Worker Rescue** off to disable automatic worker shifting, disable 2-minute fast polling, and hide the Worker Rescue card from the Usage view — returning Fuel Gauge to classic usage-monitoring-only mode. Turn **Install companion skill for all agents** off to cleanly remove Fuel Gauge's managed skill copies. You can also keep Worker Rescue on and fine-tune **Auto-shift running workers**, **Fast polling when low**, and **Shift threshold (%)** individually.
+> **Every feature can be toggled off:** Worker Rescue and companion skill auto-install are **on by default**, and **every piece can be turned off** in Fuel Gauge's **Settings** tab (or **Settings → Plugins → Fuel Gauge**). Flip **Enable Worker Rescue** off to disable worker alerts, disable 2-minute fast polling, and hide the Worker Rescue card from the Usage view — returning Fuel Gauge to classic usage-monitoring-only mode. Turn **Install companion skill for all agents** off to cleanly remove Fuel Gauge's managed skill copies. Version 0.6.0 adds Orca's `terminal:send` and `notifications:show` capabilities, so Orca will ask you to approve a new fingerprint when installing or updating.
 
 ## Usage overview
 
@@ -108,7 +109,7 @@ Run:
 orca plugin install adamski93/fuel-gauge-for-orca
 ```
 
-Or, in Orca, go to **Settings → Plugins**, choose **Install plugin** and paste the GitHub link, `https://github.com/adamski93/fuel-gauge-for-orca`. Orca installs the newest release tag (such as `v0.5.0`).
+Or, in Orca, go to **Settings → Plugins**, choose **Install plugin** and paste the GitHub link, `https://github.com/adamski93/fuel-gauge-for-orca`. Orca installs the newest release tag (such as `v0.6.0`).
 
 Either way, nothing is installed until you approve it in the next step.
 
@@ -127,8 +128,8 @@ No Git? On the [GitHub page](https://github.com/adamski93/fuel-gauge-for-orca), 
 **Nothing is installed yet.** The first run only shows you what the plugin will be allowed to do, followed by a code called a fingerprint. Part of the output looks like this:
 
 ```text
-local.fuel-gauge 0.5.0 needs approval before it can run.
-Approving Fuel Gauge (local.fuel-gauge 0.5.0) grants:
+local.fuel-gauge 0.6.0 needs approval before it can run.
+Approving Fuel Gauge (local.fuel-gauge 0.6.0) grants:
 - Runs its own code in a separate Node.js process on the Orca host, with your user account’s access to that machine.
 ...
 Fingerprint: ap1-0123456789abcdef0123456789abcdef
@@ -162,7 +163,7 @@ orca plugin enable local.fuel-gauge --approve <fingerprint>
 
 Replace `<fingerprint>`, including the `<` and `>`, with the code Orca printed.
 
-### 5. Companion skill (automatic in 0.5.0)
+### 5. Companion skill (automatic since 0.5.0)
 
 You don't need to link anything manually. When Fuel Gauge starts with **Install companion skill for all agents** enabled (on by default), it automatically syncs its bundled `skill/` directory to:
 
@@ -170,7 +171,7 @@ You don't need to link anything manually. When Fuel Gauge starts with **Install 
 - `~/.claude/skills/fuel-gauge` (used by Claude Code and Claude-based Orca bots)
 - `~/.gemini/skills/fuel-gauge` (only if `~/.gemini/skills` already exists)
 
-That gives every bot on your machine automatic awareness of `latest.json`, `shifts.jsonl`, and Worker Rescue without any manual briefing. Fuel Gauge marks its managed copies with `.fuel-gauge-managed` and never overwrites custom user folders or existing symlinks. Turning the toggle off in **Settings** cleanly removes only the managed copies.
+That gives every bot on your machine automatic awareness of `latest.json` alerts, `shifts.jsonl`, and Worker Rescue without any manual briefing. Fuel Gauge marks its managed copies with `.fuel-gauge-managed` and never overwrites custom user folders or existing symlinks. Turning the toggle off in **Settings** cleanly removes only the managed copies.
 
 If you prefer to manage the skill yourself (or use it without the plugin on macOS/Linux with Bash and Python 3), turn **Install companion skill for all agents** off and symlink `skill/` from a local checkout:
 
@@ -204,7 +205,7 @@ Your snapshot, history and ignored-providers files in `~/.local/share/fuel-gauge
 - **I see two Fuel Gauges.** You have a GitHub copy and a folder copy. Run `orca plugin list`, then `orca plugin uninstall` the one you don't want.
 - **Clicking Fuel Gauge doesn't open the panel.** Check `orca plugin list` shows it as `running`. You can also run **Fuel Gauge: Open overview** from the command palette.
 - **A provider is missing from the Usage tab.** It only appears once Fuel Gauge has read usage for it. Sign in to that agent, then choose **Refresh now**. Also check it isn't switched off in **Settings** or listed in `ignored-providers.json`.
-- **How do I update?** Installed from GitHub: run `orca plugin update`, or the install command again. From a folder: if you used Git, go into the folder and run `git pull`; if you used the ZIP, download it again and replace your old folder with the new one, keeping the same name and location. Then run `orca plugin install .` again. If Orca asks for approval, review the access and run it again with the **new** fingerprint. Expect this when the plugin's files or contributions (such as its panels and commands) have changed.
+- **How do I update?** Installed from GitHub: run `orca plugin update`, or the install command again. From a folder: if you used Git, go into the folder and run `git pull`; if you used the ZIP, download it again and replace your old folder with the new one, keeping the same name and location. Then run `orca plugin install .` again. If Orca asks for approval, review the access and run it again with the **new** fingerprint. Expect this when the plugin's files, capabilities, or contributions (such as its panels and commands) have changed.
 
 ## Configuration
 
@@ -214,7 +215,7 @@ Click **Fuel Gauge** in the status bar to open its side panel. It has two tabs.
 
 ### Usage tab
 
-The panel opens here. Each provider gets a card with its logo, and a bar for each usage window it reports: 5-hour, weekly, model pools or anything else. Each bar fills to the percent used and shows the time until it resets. Balances (such as DeepSeek's) show as amounts. New or renamed windows appear on their own. **Refresh now** checks every provider straight away. When **Worker Rescue** is enabled (on by default), the **Usage** tab also displays the **Worker Rescue** section (with **Preview (Dry run)**, 1-click **Shift workers now**, a collapsible **Recent shifts** log, and a **Fast poll · 2m** badge while fast polling is active). Turn off **Worker Rescue** in **Settings** to hide it and return to the classic usage-only view. The panel follows Orca's light and dark themes.
+The panel opens here. Each provider gets a card with its logo, and a bar for each usage window it reports: 5-hour, weekly, model pools or anything else. Each bar fills to the percent used and shows the time until it resets. Balances (such as DeepSeek's) show as amounts. New or renamed windows appear on their own. **Refresh now** checks every provider straight away. When **Worker Rescue** is enabled (on by default), the **Usage** tab also displays the **Worker Rescue** section (with **Preview (Dry run)**, **Alert workers now**, a collapsible **Recent rescue notices** log, and a **Fast poll · 2m** badge while fast polling is active). Turn off **Worker Rescue** in **Settings** to hide it and return to the classic usage-only view. The panel follows Orca's light and dark themes.
 
 - **Claude Agent Teams** uses your Claude allowance, so it shares Claude's reading and appears on the Claude card.
 - **Rate limits.** If a provider rate limits Fuel Gauge, its card keeps the last good reading on screen, with its age, while Fuel Gauge backs off. It waits as long as the provider asks (Retry-After), otherwise 15 minutes, doubling up to 1 hour. Orca's own usage display reads the same Claude usage endpoint with the same login, so the two share one allowance of requests. Fuel Gauge makes one Claude call per check and doesn't check early after a restart.
@@ -226,7 +227,7 @@ The **General** card holds:
 - **Refresh interval (minutes).** A whole number from 1 to 1440, used for every provider. Choose **Save interval** or press Enter. The default is 15 minutes, and invalid input uses it. Use a shorter interval for heavy sessions and a longer one for light use: during heavy testing, slower checks missed allowances running out and some jobs stopped on usage limits.
 - **Show usage summary on hover.** Off by default.
 
-The **Worker Rescue** card holds the master **Enable Worker Rescue** switch (on by default), plus individual controls for **Auto-shift running workers**, **Shift threshold (%)**, and **Fast polling when low**. Turning **Enable Worker Rescue** off collapses the sub-controls and returns Fuel Gauge to classic usage-monitoring mode.
+The **Worker Rescue** card holds the master **Enable Worker Rescue** switch (on by default), plus individual controls for **Alert running workers**, **Shift threshold (%)**, **Fast polling when low**, **Wait for a soon-resetting window**, and **Short-window period (minutes)**. Turning **Enable Worker Rescue** off collapses the sub-controls and returns Fuel Gauge to classic usage-monitoring mode.
 
 The **Companion skill** card holds **Install companion skill for all agents** (on by default) with live sync status.
 
@@ -243,29 +244,37 @@ Installed agents with no usage data are listed at the bottom of the tab. The sam
 | Show usage summary on hover | Off | The one-line hover summary. |
 | Providers hidden from the overview | Empty | Provider IDs to leave out of the panel and the hover summary, comma-separated, such as `codex, deepseek`. |
 | Show in status bar | Empty | Provider IDs to add to the status bar text, comma-separated, such as `antigravity, claude`. |
-| Worker Rescue | On | Master switch for Worker Rescue. Turn off to disable automatic worker shifting, disable fast polling when low, and hide the Worker Rescue section from the Usage view (classic Fuel Gauge behavior). |
-| Auto-shift running workers | On | Automatically shifts active or rate-limit-halted repo worktree workers off a provider that crosses the shift threshold onto a healthy provider in the same worktree. Bot Home Chats are never touched. (Requires Worker Rescue on.) |
-| Shift threshold (%) | 85 | Usage percentage (50 to 99) on any window that triggers worker shifting. Halted workers are always eligible. (Requires Worker Rescue on.) |
+| Worker Rescue | On | Master switch for Worker Rescue. Turn off to disable worker safety alerts, disable fast polling when low, and hide the Worker Rescue section from the Usage view (classic Fuel Gauge behavior). |
+| Alert running workers | On | Writes alerts for at-risk workers and sends a handoff prompt to real terminal (PTY) workers so they can escalate and pause safely. Never stops workers or starts replacements. (Requires Worker Rescue on.) |
+| Shift threshold (%) | 85 | Usage percentage (50 to 99) on any window that triggers a worker alert. Halted workers are always recorded and surfaced. (Requires Worker Rescue on.) |
 | Fast polling when low | On | Automatically polls every 2 minutes while any provider with active Orca workers is at or above 70% on any window. (Requires Worker Rescue on.) |
+| Wait for a soon-resetting window | On | Records one heads-up and leaves the worker running when the crossing window resets within the configured short-window period and other windows have room. (Requires Worker Rescue on.) |
+| Short-window period (minutes) | 60 | How soon a usage window must reset for the short-window rule to apply (1 to 1440). (Requires Worker Rescue on.) |
 | Install companion skill for all agents | On | Automatically syncs the bundled Fuel Gauge skill to `~/.agents/skills/fuel-gauge`, `~/.claude/skills/fuel-gauge`, and (if present) `~/.gemini/skills/fuel-gauge` so every bot knows about Worker Rescue without manual setup. Turning it off removes only Fuel Gauge's managed copies. |
 
-You can also use **Fuel Gauge: Refresh now** and **Fuel Gauge: Shift workers on low providers** from the command palette.
+You can also use **Fuel Gauge: Refresh now** and **Fuel Gauge: Alert workers nearing a limit** from the command palette.
 
-### Worker Rescue & auto-shift
+### Worker Rescue alerts
 
-**Worker Rescue is active by default in 0.5.0**, and every part of it can be turned off at any time:
+**Worker Rescue is active by default**, and every part of it can be turned off at any time:
 
-- Turn off the single **Worker Rescue** master switch in **Settings** to disable auto-shift, turn off 2-minute fast polling, and hide the **Worker Rescue** card from the **Usage** tab (returning to classic Fuel Gauge behavior).
-- Or leave **Worker Rescue** on and adjust individual controls — for example, turn off **Auto-shift running workers** to use manual **Preview (Dry run)** and 1-click **Shift workers now** only, turn off **Fast polling when low** to stay strictly on your normal refresh interval, or adjust **Shift threshold (%)** between 50 and 99%.
+- Turn off the single **Worker Rescue** master switch in **Settings** to disable worker alerts, turn off 2-minute fast polling, and hide the **Worker Rescue** card from the **Usage** tab (returning to classic usage-monitoring-only mode).
+- Or leave **Worker Rescue** on and adjust individual controls — turn off **Alert running workers** to use manual **Preview (Dry run)** and **Alert workers now** only, turn off **Fast polling when low** to stay strictly on your normal refresh interval, adjust **Shift threshold (%)** between 50 and 99%, or configure **Wait for a soon-resetting window** and **Short-window period (minutes)**.
 
-Because Fuel Gauge runs in a Node.js `trusted-worker` process (independent of Claude, Codex, or Antigravity), it stays alive even if a coordinator bot is locked out on an exhausted provider. When an active worker's provider hits ≥70%, Fuel Gauge speeds up polling to every 2 minutes. Once a provider crosses the shift threshold (default 85%) or a worker halts on a usage limit, Fuel Gauge stops the affected repo worktree worker cleanly (preserving its worktree, branch, and uncommitted files) and starts a replacement worker in that exact same worktree on the best healthy provider (subscriptions first, metered APIs last), with a continuation spec and recent progress summary. Bot Home Chats and folder workspaces are never touched, and a 30-minute per-worktree cooldown prevents shift loops.
+Because Fuel Gauge runs in a Node.js `trusted-worker` process (independent of Claude, Codex, or Antigravity), it stays alive even if a coordinator bot is on an exhausted provider. When an active worker's provider hits ≥70%, Fuel Gauge speeds up polling to every 2 minutes. Once a provider crosses the threshold (default 85%) or a worker halts on a usage limit:
 
-You can also preview or run shifts from the command line via `./skill/scripts/shift-workers.sh --dry-run` (or `--execute`, `--history`, `--json`).
+- Fuel Gauge writes an entry into `latest.json` → `alerts` with the owning bot, worker, task, workspace, branch, provider window, reset time, state, and a literal `recommendedAction` command for the bot to run with its own identity.
+- Fuel Gauge logs the event in `~/.local/share/fuel-gauge/shifts.jsonl` and requests a rate-limited desktop notification.
+- Only workers with a real terminal (PTY) may also receive a typed prompt asking them to commit safe work, escalate to their coordinator, and pause. Structured chat workers have no terminal input and are recorded as **alert-only**. Already-halted workers cannot receive a prompt.
+- If the crossing window resets within the short-window period (60 minutes by default) and the provider's other windows are below threshold, Fuel Gauge records one heads-up per worker and window, leaves the worker running, and recommends resuming on the same provider after reset.
+- Bot Home Chats and folder workspaces are never touched, and alerts clear automatically once the worker resolves or its usage window resets.
+
+You can also preview or check history from the command line via `./skill/scripts/shift-workers.sh --dry-run` (or `--execute`, `--history`, `--json`). The command-line script runs outside the plugin host, so it records at-risk workers without sending terminal prompts or desktop notifications, and never stops or restarts workers.
 
 ### Best practices
 
-- **Keep at least two healthy subscriptions signed in** (for example, Claude + Antigravity or Codex) so Worker Rescue always has a subscription fallback before ever touching a metered API.
-- **Leave companion skill auto-sync on** so every bot automatically reads `~/.local/share/fuel-gauge/latest.json` before starting workers (avoiding providers above ~80%) and checks `~/.local/share/fuel-gauge/shifts.jsonl` and item comments before restarting an unexpectedly stopped worker.
+- **Keep at least two healthy subscriptions signed in** (for example, Claude + Antigravity or Codex) so your bots have a same-tier provider with headroom when a worker needs to continue elsewhere.
+- **Leave companion skill auto-sync on** so every bot automatically reads `~/.local/share/fuel-gauge/latest.json` before starting workers (avoiding providers above ~80%) and checks `alerts` in `latest.json`, `~/.local/share/fuel-gauge/shifts.jsonl`, and the worktree before restarting after a warning or stop.
 - **Spread parallel worker batches early:** Avoid launching 3–5 concurrent workers on a provider already above ~65–70%; split the batch across healthy subscriptions so your coordinator bot keeps enough headroom to review results.
 - **Want monitoring only?** Flip **Enable Worker Rescue** off in **Settings** (and optionally **Install companion skill for all agents** off) for classic usage-monitoring-only mode.
 
@@ -304,19 +313,24 @@ The plugin atomically replaces `~/.local/share/fuel-gauge/latest.json`. This fic
       "setUp": true, "ok": true, "lastOkAt": "2026-01-01T10:00:00Z", "error": null,
       "windows": [{"name": "5h", "usedPercent": 23, "resetsAt": "2026-01-01T12:00:00Z", "minutes": 300}]
     }
-  }
+  },
+  "alerts": []
 }
 ```
 
-Balance readings include a `balances` array of currency and total pairs. A failed reading includes an error and the last successful timestamp if known. A rate-limited reading may keep the last good windows or balances, marked `"stale": true` with `"ok": false`, so the skill still treats that provider as not reporting. The skill keeps up to 500 history lines in `readings.jsonl` and tracks quiet-provider notices in `provider-state.json`. Ignored providers are omitted. The plugin also keeps each provider's last successful time and any rate-limit wait in its own Orca storage.
+When Worker Rescue is enabled and a repo worker is at risk or halted, `alerts` holds one entry per affected worker with the owning bot, worker/task details, worktree, branch, provider window, reset time, state (`at-risk`, `short-window`, or `halted`), and a literal `recommendedAction` command. Balance readings include a `balances` array of currency and total pairs. A failed reading includes an error and the last successful timestamp if known. A rate-limited reading may keep the last good windows or balances, marked `"stale": true` with `"ok": false`, so the skill still treats that provider as not reporting. The skill keeps up to 500 history lines in `readings.jsonl` and tracks quiet-provider notices in `provider-state.json`. Ignored providers are omitted. The plugin also keeps each provider's last successful time and any rate-limit wait in its own Orca storage.
 
 ## Privacy and limitations
 
-The plugin uses local logins. Direct authenticated requests go only to the corresponding provider host and reject redirects. Antigravity delegates to the local provider CLI. Clicking the status bar item runs the local `orca` command to open the panel. Some usage endpoints are unofficial and may change. A missing login, incompatible CLI or changed response can leave a provider without a reading. The skill keeps a local history and tracks providers that stop reporting. Treat snapshots, balances and transcripts as private. See [Security](SECURITY.md).
+The plugin uses local logins. Direct authenticated requests go only to the corresponding provider host and reject redirects. Antigravity delegates to the local provider CLI. Clicking the status bar item runs the local `orca` command to open the panel. Worker Rescue uses Orca's `terminal:send` (for real PTY workers only) and `notifications:show` capabilities.
+
+Orca does not currently let a plugin wake a bot directly, message another bot, start or stop workers, or write to bot Items (see [docs/rescue-identity-notes.md](docs/rescue-identity-notes.md)). Because of that, a bot sees new `alerts` when it next checks usage or when Orca tells it a worker stopped.
+
+Some usage endpoints are unofficial and may change. A missing login, incompatible CLI or changed response can leave a provider without a reading. The skill keeps a local history and tracks providers that stop reporting. Treat snapshots, balances and transcripts as private. See [Security](SECURITY.md).
 
 ## FAQ
 
-**Does the plugin launch jobs?** By default, the orchestrating agent makes new job routing decisions, while Fuel Gauge's optional **Worker Rescue** can automatically move active or rate-limit-halted repo worktree workers to a healthy provider when a provider nears its limit. Turn off **Worker Rescue** (or **Auto-shift running workers**) in **Settings** if you want pure monitoring only.
+**Does the plugin stop or launch workers?** No. Fuel Gauge never stops workers or starts replacements. It monitors usage, writes per-bot `alerts` with recommended commands into `latest.json`, shows desktop notifications, and optionally prompts real terminal (PTY) workers to commit and escalate. Your bots make the routing and restart decisions using their own Orca identity. Turn off **Worker Rescue** in **Settings** if you want pure usage monitoring only.
 
 **Can the skill run without the plugin?** When a snapshot is absent or older than twice its refresh interval, the reader checks local Codex session logs and Claude limit rejections. Antigravity quota and DeepSeek balance then require an owner-supplied reading.
 

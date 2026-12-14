@@ -15,7 +15,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-111?style=flat-square)](LICENSE)
 [![Awesome](https://img.shields.io/badge/awesome-yes-ff69b4?style=flat-square)](https://awesome.re)
 ![Updated](https://img.shields.io/badge/updated-December%202026-2563eb?style=flat-square)
-![Tools](https://img.shields.io/badge/tools-360-22c55e?style=flat-square)
+![Tools](https://img.shields.io/badge/tools-363-22c55e?style=flat-square)
 ![PRs Welcome](https://img.shields.io/badge/PRs-welcome-8b5cf6?style=flat-square)
 
 **[ Quick find ](#quick-find)** &nbsp;·&nbsp; **[ Pick your role ](#pick-your-role)** &nbsp;·&nbsp; **[ The index ](#the-index)** &nbsp;·&nbsp; **[ Sources ](#sources)**
@@ -32,7 +32,7 @@ A curated, opinionated index of AI tools - categorized by the **job to be done**
 
 1. **[Quick find](#quick-find)**: one-line "I want to..." → category map. Fastest path.
 2. **[Pick your role](#pick-your-role)**: eight ready-made stacks: engineers, researchers, marketers, creators, designers, founders, students, knowledge workers.
-3. **[Browse the index](#the-index)**: 360 tools across five clusters and 23 categories.
+3. **[Browse the index](#the-index)**: 363 tools across five clusters and 23 categories.
 
 > **Conventions** &nbsp; `OSS` open source &nbsp;·&nbsp; `Local` runs on your machine &nbsp;·&nbsp; `Free` meaningful free tier &nbsp;·&nbsp; **Bold** in role tables = the safe default. &nbsp;·&nbsp; **Also listed** = community submissions, not yet hand-tested.
 
@@ -432,6 +432,7 @@ Make things - words, images, video, sound.
 | [MakeImg](https://makeimg.ai/) | Text-to-image and reference-photo edits across 11 models, with free daily credits |
 | [Pet Tarot Cards](https://pettarotcards.com/) | Custom 78-card tarot deck painted from a photo of your pet |
 | [Nor Canvas](https://norcanvas.com/) | Infinite canvas for generating and combining images and short videos |
+| [FreeAIGenerator.ai](https://freeaigenerator.ai/) | Browser-based free image generator, no sign-up, one image per 30 days |
 
 ### Image editing & object work
 
@@ -512,6 +513,7 @@ Make things - words, images, video, sound.
 | [MakeAICreator](https://makeaicreator.com) | Face-consistent AI influencer photos and voiceover videos |
 | [Valmera](https://valmera.io) | Upload existing footage, describe cuts and captions, then revise the preview by chat |
 | [CutVoke](https://github.com/frankShan001/CutVoke) | `OSS` `Local` `Free` Video editor where AI agents edit the same timeline via MCP |
+| [HyperFrames Studio](https://hyperframes.studio) | `Free` HeyGen video editor: edit your clips by asking; captions, transcript cuts, motion graphics |
 
 ### Voice & speech
 
@@ -580,6 +582,7 @@ Make things - words, images, video, sound.
 | Also listed | Best for |
 | :-- | :-- |
 | [Is This Song AI](https://isthissongai.app/) | `Free` Estimates whether a track was AI-generated (Suno, Udio, etc.) from a link or upload; 5/day |
+| [Name in Tune](https://nameintune.com/) | Personalized English song gifts from names and memories, with editable lyrics and paid recordings |
 
 ### Stem separation & practice
 
@@ -651,6 +654,7 @@ Get the day's work done.
 | Also listed | Best for |
 | :-- | :-- |
 | [Tudo](tools/tudo.md) | AI task capture and personal planning |
+| [Chime Scheduler](https://schedule.getchime.co) | Schedules posts to 15 networks from ChatGPT or Claude; free except X posts |
 
 ### Agents & browser automation
 
@@ -732,6 +736,7 @@ Connect apps and trigger AI in multi-step pipelines.
 | [Kite](https://kite.new) | Shared design canvas where AI agents draw editable layers via hosted MCP |
 | [Wavegrain](https://wavegrain.com) | TikTok slideshows and Instagram carousels from your brand and photos; schedules and posts them |
 | [Tweenery](https://tweenery.com) | Chat agent that writes and designs Instagram carousels and TikTok slideshows from an idea |
+| [TrueDraft CAD](https://www.truedraftcad.com) | `OSS`; traces sketches and PDFs into editable 2D/3D floor plans; exports DXF, PDF, STL |
 
 ### Data, analysis & spreadsheets
 
@@ -908,6 +913,7 @@ For developers building on top of models.
 | [Morse](https://trymorse.ai/inference) | Uncensored open-weight models via a private OpenAI-compatible API; zero data retention |
 | [Vectoree](https://vectoree.ai) | OpenAI-compatible gateway plus auth, Postgres and object storage |
 | [Giky API](https://gikyapi.com/) | Prepaid text- and image-to-video jobs with asynchronous REST polling and public model pricing |
+| [Atlara](https://atlara.ai) | Local-first OpenAI-compatible API; open models on your computer, cloud models on one key |
 
 <sub>[⤴ back to top](#top)</sub>
 

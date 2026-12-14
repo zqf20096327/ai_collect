@@ -5,7 +5,7 @@
 **Language models that read, edit and write the weights of other neural networks directly, without gradient descent.**
 
 [![Last commit](https://img.shields.io/github/last-commit/SajjadPSavoji/awesome-weight-space-programming?color=green)](https://github.com/SajjadPSavoji/awesome-weight-space-programming/commits/main)
-![Entries](https://img.shields.io/badge/entries-792-blue)
+![Entries](https://img.shields.io/badge/entries-801-blue)
 ![Updated](https://img.shields.io/badge/updated-daily-orange)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](https://github.com/SajjadPSavoji/awesome-weight-space-programming/blob/main/CONTRIBUTING.md)
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](LICENSE)
@@ -18,18 +18,18 @@
 
 ## 🔥 Recently Added
 
+- **2026-12-13** · [Reusing Robot Rollouts](https://github.com/jhyeong687/robot-wsp) (Vision-language-action models)
+- **2026-12-13** · [Weight-Space Programming for Dyck-2 Recognition](https://github.com/pmogrelia/Dyck-WeightSpaceProgramming) (Other Domains)
+- **2026-12-13** · [drdecurto/wsp-decomposition](https://github.com/drdecurto/wsp-decomposition) (Analyses and Critiques)
+- **2026-12-13** · [tomcburkart/weight-space-programming-physics-models](https://github.com/tomcburkart/weight-space-programming-physics-models) (Scientific Models)
+- **2026-12-13** · [vasanthsreeram/weight-space-lfm](https://github.com/vasanthsreeram/weight-space-lfm) (Repairing behavior)
+- **2026-12-13** · [promptadvisers/weight-space-programming-arena](https://github.com/promptadvisers/weight-space-programming-arena) (Repairing behavior)
+- **2026-12-13** · [Representing Unseen Tokens by Direct Weight Editing: An LLM-Agent Study on Security-Patch Classifiers](https://arxiv.org/abs/2612.17823) (Classical NLP models)
+- **2026-12-13** · [Sim-to-Real Policy Repair using Weight-Space Programming](https://arxiv.org/abs/2612.17806) (RL control policies)
+- **2026-12-13** · [fastwsp](https://github.com/FastWSP/fastwsp) (Tools, Harnesses and Agent Skills)
 - **2026-12-12** · [BioWSP: LLM Agents are Strong Weight-space Programmers for Diverse Biomedical ML Tasks](https://github.com/tomtommyyuan/bioWSP) (Scientific Models)
 - **2026-12-12** · [awesome-weight-space-programming](https://github.com/mrtrunghieu1/awesome-weight-space-programming) (Other Curated Lists)
 - **2026-12-12** · [Qwen3.5-0.8B joy and anger control by direct weight editing](https://github.com/shogo0x2e/weight-space-programming) (Repairing behavior)
-- **2026-12-11** · [Claude Fable 5.1 vs 5.2 on the weight-space programming challenge](https://github.com/onls294/fable-5-1-vs-5-2-weight-space) (Analyses and Critiques)
-- **2026-12-11** · [Weight Space Misfolding](https://arxiv.org/abs/2612.17230) (Analyses and Critiques)
-- **2026-12-11** · [Learn, Then Edit: LLM-Agent Weight-Space Programming for Continual VLA Learning](https://arxiv.org/abs/2612.16706) (Vision-language-action models)
-- **2026-12-11** · [UnWSP: Discovering Concept Unlearning Interventions through Weight-Space Programming](https://arxiv.org/abs/2612.16657) (Diffusion and Generative Media Models)
-- **2026-12-11** · [DriveSurgeon: LLM Agents Repair Autonomous Driving Policies by Weight Space Editing](https://arxiv.org/abs/2612.16385) (Autonomous driving)
-- **2026-12-11** · [gym-wsp: an LLM plays Gymnasium games through Weight-Space Programming](https://github.com/krmonline/gym-wsp) (Games)
-- **2026-12-10** · [Weight-space experiments on a MacBook](https://github.com/swmeyer1979/weight-space-programming) (Repairing behavior)
-- **2026-12-10** · [Programming weights by reading them](https://github.com/nipunbatra/wsp-tiny) (Other Domains)
-- **2026-12-10** · [wspml — AutoML by weight-space programming](https://github.com/lusob/wsp-automl) (Tools, Harnesses and Agent Skills)
 
 ## 🧭 Milestones
 
@@ -42,28 +42,28 @@
 ## Contents
 
 - [🌟 The Original Report](#-the-original-report) (1)
-- [💬 Language Models](#-language-models) (73)
-  - [Repairing behavior](#repairing-behavior) (55)
+- [💬 Language Models](#-language-models) (75)
+  - [Repairing behavior](#repairing-behavior) (57)
   - [Reading and predicting from weights](#reading-and-predicting-from-weights) (2)
   - [Writing networks from scratch](#writing-networks-from-scratch) (12)
   - [Implanting behavior (backdoors)](#implanting-behavior-backdoors) (4)
-- [🦾 Robotics and Control](#-robotics-and-control) (26)
-  - [Vision-language-action models](#vision-language-action-models) (9)
+- [🦾 Robotics and Control](#-robotics-and-control) (28)
+  - [Vision-language-action models](#vision-language-action-models) (10)
   - [Humanoids and locomotion](#humanoids-and-locomotion) (2)
-  - [RL control policies](#rl-control-policies) (13)
+  - [RL control policies](#rl-control-policies) (14)
   - [Autonomous driving](#autonomous-driving) (1)
-- [🧩 Other Domains](#-other-domains) (56)
-  - [Classical NLP models](#classical-nlp-models) (3)
+- [🧩 Other Domains](#-other-domains) (58)
+  - [Classical NLP models](#classical-nlp-models) (4)
 - [🎮 Games](#-games) (14)
 - [🧪 Quantum Circuits](#-quantum-circuits) (3)
 - [🧪 Diffusion and Generative Media Models](#-diffusion-and-generative-media-models) (2)
 - [🧪 Audio and Speech Models](#-audio-and-speech-models) (2)
 - [🧪 Other Curated Lists](#-other-curated-lists) (5)
 - [🧪 Medical Imaging](#-medical-imaging) (2)
-- [🧪 Scientific Models](#-scientific-models) (5)
+- [🧪 Scientific Models](#-scientific-models) (6)
 - [📊 Benchmarks and Evaluations](#-benchmarks-and-evaluations) (25)
-- [🛠️ Tools, Harnesses and Agent Skills](#-tools-harnesses-and-agent-skills) (25)
-- [🔍 Analyses and Critiques](#-analyses-and-critiques) (65)
+- [🛠️ Tools, Harnesses and Agent Skills](#-tools-harnesses-and-agent-skills) (26)
+- [🔍 Analyses and Critiques](#-analyses-and-critiques) (66)
 - [📜 Foundations: Weight Programming Before WSP](#-foundations-weight-programming-before-wsp) (192)
   - [Hand-set and compiled weights](#hand-set-and-compiled-weights) (18)
   - [Rule insertion and extraction](#rule-insertion-and-extraction) (12)
@@ -121,7 +121,17 @@
 <a id="repairing-behavior"></a>
 
 <details>
-<summary><b>Repairing behavior (55)</b></summary>
+<summary><b>Repairing behavior (57)</b></summary>
+
+- **[vasanthsreeram/weight-space-lfm](https://github.com/vasanthsreeram/weight-space-lfm)**  
+  vasanthsreeram · *GitHub* · 2026-12-13 · `💻 code / results`  
+  [[Code](https://github.com/vasanthsreeram/weight-space-lfm)] ![GitHub stars](https://img.shields.io/github/stars/vasanthsreeram/weight-space-lfm?style=social)  
+  Gradient-free weight edits on LiquidAI/LFM2.5-8B-A1B, replicating the Weight-Space Programming Experiment 8 method. Editing 0.0046% of weights raises held-out accuracy by 5.83pp (+13.33pp IFEval, +6.67pp GSM8K); overall accuracy is 67.50% against 61.67% for the base. A random-edit control scores 60.83%.
+
+- **[promptadvisers/weight-space-programming-arena](https://github.com/promptadvisers/weight-space-programming-arena)**  
+  Mark Kashef, Prompt Advisers · *GitHub* · 2026-12-12 · `💻 code / results`  
+  [[Code](https://github.com/promptadvisers/weight-space-programming-arena)] ![GitHub stars](https://img.shields.io/github/stars/promptadvisers/weight-space-programming-arena?style=social)  
+  Three frontier AIs hand-write weight edits to Qwen3-1.7B (1,720,574,976 weights) with no training and no system prompt. Round 1 removes chatbot-style habits. Round 2 targets single-word parity answers. Edits are graded on sealed held-out sets against the unedited model. Round 1 edits touch 236,210 and 26,590 weights.
 
 - **[Weight-space experiments on a MacBook](https://github.com/swmeyer1979/weight-space-programming)**  
   swmeyer1979 · *GitHub* · 2026-12-10 · `💻 code / results`  
@@ -528,7 +538,12 @@
 <a id="vision-language-action-models"></a>
 
 <details>
-<summary><b>Vision-language-action models (9)</b></summary>
+<summary><b>Vision-language-action models (10)</b></summary>
+
+- **[Reusing Robot Rollouts](https://github.com/jhyeong687/robot-wsp)**  
+  Lee Jin Hyeong · *GitHub* · 2026-12-13 · `💻 code / results`  
+  [[Code](https://github.com/jhyeong687/robot-wsp)] [[Project](https://jhyeong687.github.io/robot-wsp/)] ![GitHub stars](https://img.shields.io/github/stars/jhyeong687/robot-wsp?style=social)  
+  Simulation study of when a previous robot rollout can be reused after a policy's weights are edited. Covers Panda MLP policies (3,072 random-edit evaluations), two ACT policies and the 450M SmolVLA on LIBERO. Includes a 765-pair held-out audit and released records. The restoration follow-up is incomplete.
 
 - **[Learn, Then Edit: LLM-Agent Weight-Space Programming for Continual VLA Learning](https://arxiv.org/abs/2612.16706)**  
   Nanyang Technological University; MMLab, The Chinese University of Hong Kong · *Preprint* · 2026-12-10 · `📝 preprint`  
@@ -597,7 +612,12 @@
 <a id="rl-control-policies"></a>
 
 <details>
-<summary><b>RL control policies (13)</b></summary>
+<summary><b>RL control policies (14)</b></summary>
+
+- **[Sim-to-Real Policy Repair using Weight-Space Programming](https://arxiv.org/abs/2612.17806)**  
+  Aalto University · *Preprint* · 2026-12-11 · `📝 preprint`  
+  [[Paper](https://arxiv.org/abs/2612.17806)]  
+  LLMs are given logged training and deployment rollouts, infer what changed under the sim-to-real shift and edit the policy weights without gradient updates. LLM-edited policies outperform finetuned policies under the same rollout budget in all 16 simulated manipulation shift settings. Real-world task success on a Boston Dynamics Spot increases by up to 79%.
 
 - **[wsp-agent-lab: Weight-Space Programming on a tiny gridworld agent](https://github.com/Adityakk9031/wsp-agent-lab)**  
   Adityakk9031 · *GitHub* · 2026-12-04 · `💻 code / results`  
@@ -683,7 +703,12 @@
 *Classifiers, small decision networks and anything else.*
 
 <details>
-<summary><b>General (53)</b></summary>
+<summary><b>General (54)</b></summary>
+
+- **[Weight-Space Programming for Dyck-2 Recognition](https://github.com/pmogrelia/Dyck-WeightSpaceProgramming)**  
+  Paz Mogrelia, Tejas Mani, Daniel Ahossou, Max Xu · *GitHub* · 2026-12-13 · `💻 code / results`  
+  [[Code](https://github.com/pmogrelia/Dyck-WeightSpaceProgramming)] ![GitHub stars](https://img.shields.io/github/stars/pmogrelia/Dyck-WeightSpaceProgramming?style=social)  
+  Grok 4.7 and GPT-6 Astra repair or write from scratch the weights of a 2,163-parameter LSTM for Dyck-2. Repairs matched a bias-only fit. Grok's scratch checkpoint scored 99.80% balanced accuracy on the deeper-and-longer split, against 81.35% for the trained LSTM.
 
 - **[Programming weights by reading them](https://github.com/nipunbatra/wsp-tiny)**  
   Sustainability Lab, IIT Gandhinagar · *GitHub* · 2026-12-10 · `💻 code / results`  
@@ -857,29 +882,4 @@
 
 - **[Rohitthimaya/weight-space-programming](https://github.com/Rohitthimaya/weight-space-programming)**  
   Rohitthimaya · *GitHub* · 2026-11-07 · `💻 code / results`  
-  [[Code](https://github.com/Rohitthimaya/weight-space-programming)] ![GitHub stars](https://img.shields.io/github/stars/Rohitthimaya/weight-space-programming?style=social)  
-  Edits Stable Diffusion 1.5 weights directly, with no training, so cat prompts produce dogs. Round 1 copies 3 token-embedding rows (2,304 weights, 0.00022%). Round 2 edits only the UNet, applying a rank-3 map to 32 cross-attention to_k/to_v matrices (1.79%). CLIP labels 15 of 15 cat images as dog, with 3 control prompts unchanged.
-
-- **[Weight-space programming on a character recognizer](https://github.com/apetcu/weight-space-programming)**  
-  apetcu · *GitHub* · 2026-11-07 · `💻 code / results`  
-  [[Code](https://github.com/apetcu/weight-space-programming)] ![GitHub stars](https://img.shields.io/github/stars/apetcu/weight-space-programming?style=social)  
-  Claude as a coding agent repairs a planted defect (50% of E relabeled V) in a 108,271-parameter EMNIST CNN by rewriting 35 weights, no gradients: E accuracy 75.2% to 97.0% (seed 0). Reports five seeds, weights-only and data-assisted tiers, and a fine-tuning control.
-
-- **[Weight-space programming on a regulatory-genomics CNN: public release 1](https://github.com/brunicardoso/weight-space-programming-genomics)**  
-  Bruni Cardoso · *GitHub* · 2026-11-07 · `💻 code / results`  
-  [[Code](https://github.com/brunicardoso/weight-space-programming-genomics)] ![GitHub stars](https://img.shields.io/github/stars/brunicardoso/weight-space-programming-genomics?style=social)  
-  Preregistered, blinded test of whether Claude Opus 5.5 in Claude Code can detect and remove a planted shortcut in a CTCF-binding CNN from its weights, without gradients. 56 sessions on 18 planted and 10 clean models. Detection: D = 0.396 [0.021, 0.792], one-sided p = 0.0177. Repair: 2 of 36 planted-model sessions met the fix criterion.
-
-- **[WSP4Rec: Exploring weight-space programming for recommender systems](https://github.com/Jyonn/WSP4Rec)**  
-  Jyonn · *GitHub* · 2026-11-07 · `💻 code / results`  
-  [[Code](https://github.com/Jyonn/WSP4Rec)] ![GitHub stars](https://img.shields.io/github/stars/Jyonn/WSP4Rec?style=social)  
-  Controlled study of Astra editing MovieLens-100K factorization-machine recommenders, with three training seeds, eight editor conditions, and calibration, random and title-smoothing controls. Mean test NDCG@10 base / no-title WSP / WSP+titles: 0.05801 / 0.07328 / 0.07534 (MSE), 0.10441 / 0.10490 / 0.10566 (BPR). EASE: 0.12031.
-
-- **[LLM-directed weight-space programming on a network encoder](https://github.com/Raufnarejo505/llm-directed-weight-space-programming)**  
-  Abdul Rauf · *GitHub* · 2026-11-07 · `💻 code / results`  
-  [[Code](https://github.com/Raufnarejo505/llm-directed-weight-space-programming)] ![GitHub stars](https://img.shields.io/github/stars/Raufnarejo505/llm-directed-weight-space-programming?style=social)  
-  Closed-form rank-1 edits to snlucsb/netFound-small, a network-traffic encoder. Between-class distance rises linearly from 17.28 to 34.54 at the strongest dose, yet macro F1 stays 0.9889 with zero decision flips under a nearest-centroid readout. A negative-control tensor moves nothing.
-
-- **[sachgaur/WSP](https://github.com/sachgaur/WSP)**  
-  sachgaur · *GitHub* · 2026-11-06 · `💻 code / results`  
-  [
+  [[Code](https://github.com/Rohitthimaya/weight-space-programming)] ![GitHub stars](https://img.shields.io/github/stars/Rohitthimaya/weight-

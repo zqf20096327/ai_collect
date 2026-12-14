@@ -3,8 +3,8 @@
 # 🚗 AlphaAD · Autonomous Driving Research
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![Last Update](https://img.shields.io/badge/Last%20Updated-2026--12--12-blue)
-![Total Papers](https://img.shields.io/badge/Papers-1392-green)
+![Last Update](https://img.shields.io/badge/Last%20Updated-2026--12--13-blue)
+![Total Papers](https://img.shields.io/badge/Papers-1385-green)
 ![Auto Update](https://img.shields.io/badge/Auto--Update-Daily-brightgreen)
 
 **A daily, explainable research signal for autonomous driving.**<br>
@@ -20,20 +20,20 @@ Browse one primary topic per paper, then refine the signal with method and resou
 
 ## Browse by topic
 
-All 1392 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
+All 1385 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
 
 | Topic | Papers | Latest | Jump |
 |:--|--:|:--|:--|
-| Perception & Sensor Fusion | 221 | 2026-12-09 | [View papers](#category-perception-sensor-fusion) |
-| Prediction & World Models | 116 | 2026-12-10 | [View papers](#category-prediction-world-models) |
-| Planning & Decision-Making | 86 | 2026-12-09 | [View papers](#category-planning-decision-making) |
+| Perception & Sensor Fusion | 219 | 2026-12-09 | [View papers](#category-perception-sensor-fusion) |
+| Prediction & World Models | 114 | 2026-12-10 | [View papers](#category-prediction-world-models) |
+| Planning & Decision-Making | 85 | 2026-12-09 | [View papers](#category-planning-decision-making) |
 | Control & Vehicle Dynamics | 59 | 2026-12-09 | [View papers](#category-control-vehicle-dynamics) |
-| Mapping & Localization | 42 | 2026-12-10 | [View papers](#category-mapping-localization) |
+| Mapping & Localization | 41 | 2026-12-10 | [View papers](#category-mapping-localization) |
 | End-to-End & VLA | 173 | 2026-12-10 | [View papers](#category-end-to-end-vla) |
 | Safety, Security & Verification | 198 | 2026-12-09 | [View papers](#category-safety-security-verification) |
 | Systems, Deployment & Connectivity | 149 | 2026-12-08 | [View papers](#category-systems-deployment-connectivity) |
 | Human Factors & Policy | 28 | 2026-12-01 | [View papers](#category-human-factors-policy) |
-| Cross-cutting / Other | 320 | 2026-12-10 | [View papers](#category-cross-cutting-other) |
+| Cross-cutting / Other | 319 | 2026-12-10 | [View papers](#category-cross-cutting-other) |
 
 ---
 
@@ -46,12 +46,12 @@ Each paper has one primary topic and may carry several method or resource tags. 
 | Tag | Papers | Filter |
 |:--|--:|:--|
 | Dataset | 101 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Dataset) |
-| Benchmark | 98 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Benchmark) |
-| Simulation | 197 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Simulation) |
-| Synthetic Data | 27 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Synthetic+Data) |
+| Benchmark | 97 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Benchmark) |
+| Simulation | 196 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Simulation) |
+| Synthetic Data | 26 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Synthetic+Data) |
 | Cooperative / V2X | 111 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Cooperative+%2F+V2X) |
 | VLA | 95 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=VLA) |
-| World Model | 130 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
+| World Model | 129 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
 | Reinforcement Learning | 133 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Reinforcement+Learning) |
 | Imitation Learning | 29 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Imitation+Learning) |
 | Hardware / Real-Time | 93 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Hardware+%2F+Real-Time) |
@@ -63,7 +63,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="category-perception-sensor-fusion"></a>
 
-## Perception & Sensor Fusion · 221 papers
+## Perception & Sensor Fusion · 219 papers
 
 <a id="paper-2612-15425"></a>
 
@@ -544,7 +544,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2611-16742"></a>
 
-### Fog-FWL: A Large-Scale Full-Waveform LiDAR Dataset for Recovering Fog-Hidden Objects ![Recent](https://img.shields.io/badge/Recent-orange)
+### Fog-FWL: A Large-Scale Full-Waveform LiDAR Dataset for Recovering Fog-Hidden Objects ![Fresh](https://img.shields.io/badge/Fresh-yellow)
 
 **Authors:** Kazuma Ikeda, Kotaro Oishi, Ryosei Hara, Ryo Yoshida, Takahiro Kado, et al.<br>
 **Published:** 2026-11-12<br>
@@ -1640,4 +1640,4 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 **Authors:** Christopher Lang, Alexander Braun, Abhinav Valada<br>
 **Published:** 2026-08-17<br>
-**Links:** [arXiv abstract](https://arxiv.org/abs/2608.17178) | [PDF](https://arxiv.org/pdf/2608.17178.pdf) | [↑ BackToTop](#
+**Links:** [arXiv abstract](https://arxiv.org/abs/2608.17178) | [PDF](https://arxiv.org/pdf/2608.17178.pdf) | [↑ BackToTop](#br

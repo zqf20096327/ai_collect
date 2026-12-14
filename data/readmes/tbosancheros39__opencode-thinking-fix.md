@@ -145,9 +145,16 @@ causing cross-provider poisoning. v3.1 fixes that:
   filled all three fields, so a GLM turn stored under `reasoning` could poison a later
   DeepSeek replay that expects `reasoning_content`.
 - **Legacy DeepSeek aliases vs V4.** DeepSeek retired the `deepseek-chat` / `deepseek-reasoner` aliases on 2026-07-24; the current catalog is `deepseek-v4-flash`, `deepseek-v4-pro`, and the experimental `deepseek-v4-flash-vision-exp`. While the R1 alias was live it had the inverted contract (echoed reasoning → 400), which is why the proxy carries a `strip` route: it actively removes reasoning fields before forwarding, kept today only as a compatibility guard for clients that still send the old name. V4 thinking mode uses the normal passback contract instead.
-- **Never fabricate reasoning.** Unknown models and providers that reject echo
-  (Qwen, GPT, Claude, Gemini, Llama, Mistral, Cerebras-hosted GLM) default to
-  `reasoningKey: null` — the body is forwarded untouched.
+- **Never fabricate reasoning.** Providers that reject echo
+  (Qwen, GPT, Claude, Gemini, Llama, Mistral, Cerebras-hosted GLM) use
+  `reasoningKey: null` — the body is forwarded untouched. A model with no
+  route at all fails closed instead (see Model routing below).
+
+On the Anthropic wire the proxy now replays thinking **verbatim**: it captures each `thinking` block with its signature (from `signature_delta` on streams, or the buffered block) and each `redacted_thinking` block's `data`, records the block's position in the content array, and splices the real block back at that index on the next turn — never a fabricated unsigned block at the front. If a cached block has no non-empty signature it is skipped fail-closed (counted as `skipped` in `/health`) and the message is left unchanged, because Anthropic-compatible endpoints reject a thinking block whose signature is missing or wrong.
+
+Cache keys are content anchors, not merely ordinal positions: a captured turn is stored under its tool-call ids, under a verified fingerprint of its visible text plus tool ids, and only then under its assistant index as a verified last resort. Lookup tries the tool anchor first, then the fingerprint, then the index — and an index hit is accepted only for a legacy entry or when the fingerprint still matches. That matters when a client compacts its history by summarising or dropping turns: index *N* after compaction is a different turn than index *N* before it, so the old ordinal key could silently inject one turn's reasoning into another turn's body. Compaction now degrades to a cache miss instead of a misinjection, and every refused index match is counted as `rejected` in `/health` so the audit can see it. Two different turns with identical visible text make their shared fingerprint ambiguous: that anchor is then never injected, by fingerprint or by index, because position alone cannot tell the turns apart — tool anchors, which are unique per call, still resolve.
+
+**On-disk persistence (`CACHE_DB`, on by default).** The in-memory cache keeps 200 turns, so a long session silently forgets everything older — measured on a real 3,681-turn session, memory only replayed 200 turns (5.4%) while the default SQLite file replayed 3,679 (99.95%). Captured turns are mirrored to `~/.local/share/opencode/reasoning-cache.db` (Node 24's built-in `node:sqlite`, WAL journal mode) keyed by the same session and content anchors, and read back on memory misses in the same tool → fingerprint → verified-index order, so the compaction refusal below also survives a restart. Rows older than `CACHE_DB_TTL_DAYS` (default 7) are deleted at open and periodically during a run, then the oldest rows until the table is within `CACHE_DB_MAX_ROWS` (default 20000). `CACHE_DB=off` restores memory-only behaviour; an explicit path overrides the default. `/health` reports `db: { "open": true|false }` without leaking the path; a database that cannot be opened is fatal at boot rather than silently degrading to memory-only.
 
 ## v3.4 — Z.ai Preserved Thinking (F12, intel-driven)
 
@@ -167,10 +174,12 @@ The reasoning-drop is fixed at the wire layer by the proxy, so you have three op
 | Approach | Pros | Cons |
 |----------|------|------|
 | **Proxy-only (recommended)** — keep a *slim* plugin that only tags sessions with `x-session-id`, let the proxy do all note-handling | Real reasoning replay, near-zero overhead, correct across all turns | One extra localhost process to run |
-| **Native / disable thinking** — point at the provider's Anthropic-compatible endpoint (e.g. DeepSeek `/anthropic`) or set `thinking: disabled` | No extra process, simplest | Loses ~20–40% reasoning quality on hard coding tasks |
+| **Native / disable thinking** — point at the provider's Anthropic-compatible endpoint (e.g. DeepSeek `/anthropic`) or set `thinking: disabled` | No extra process, simplest | The model stops carrying its prior reasoning at all; how much that costs on real tasks is **unmeasured** — this repo has no paired quality eval, so it makes no percentage claim |
 | **Full plugin + proxy** (old default) | Maximum safety net | Plugin's per-message transform adds overhead inside OpenCode |
 
 **Recommendation:** run the proxy, and slim the plugin down to *just* the `x-session-id` header injection (delete its message-transform hook). That gives you real reasoning replay with the least overhead.
+
+> **Note on numbers.** An earlier revision of this table claimed the native route "loses ~20–40% reasoning quality". That figure was never measured; it has been removed rather than dressed up. The dataset in `proof/` counts drops and characters, which is all it can support.
 
 ## v3.4.1 — InclusionAI Ling 3.0 Flash route (F19)
 
@@ -338,7 +347,7 @@ Your model sees its full chain-of-thought from turn 1 on every subsequent turn. 
 
 #### Five local ports
 
-The proxy runs as **five instances of the same `proxy.js` binary**, one per upstream wire:
+The proxy runs as **seven instances of the same `proxy.js` binary**, one per upstream wire:
 
 | Port | Purpose | Environment |
 |---|---|---|
@@ -347,8 +356,34 @@ The proxy runs as **five instances of the same `proxy.js` binary**, one per upst
 | **3459** | OpenCode Zen free lane — fixed upstream | `PORT=3459` `UPSTREAM_URL=https://opencode.ai/zen/v1` `REASONING_KEY=reasoning_content` |
 | **3462** | OpenRouter — fixed upstream | `PORT=3462` `UPSTREAM_URL=https://openrouter.ai/api/v1` `REASONING_KEY=reasoning_content` |
 | **3463** | OpenCode Go — Anthropic messages wire | `PORT=3463` `UPSTREAM_URL=https://opencode.ai/inference/go/anthropic/v1` |
+| **3464** | Command Code — chat + Responses wires | `PORT=3464` `UPSTREAM_URL=https://api.commandcode.ai/provider/v1` `REASONING_KEY=reasoning_content` |
+| **3456** | Command Code — reserved/alternate lane, same upstream | `PORT=3456` `UPSTREAM_URL=https://api.commandcode.ai/provider/v1` `REASONING_KEY=reasoning_content` |
 
 Port 3457 auto-routes by model name through the built-in route table. The other four pin a single upstream each, because the wire path or the passback key differs per lane. The Zen lane's free-tier entries track the live catalogue — 8 free ids on 2026-10-23 — and ids that upstream retired are removed rather than left pointing at an endpoint that answers 410 `ModelDeprecated` or 400 `Model is unavailable`.
+
+#### Command Code: one host, three wire families (measured 2026-11-07)
+
+[`commandcode.ai/docs/provider`](https://commandcode.ai/docs/provider) publishes five routes, all under a single prefix:
+
+| Endpoint | Format |
+|---|---|
+| `POST /provider/v1/chat/completions` | OpenAI Chat Completions |
+| `POST /provider/v1/responses` | OpenAI Responses |
+| `POST /provider/v1/messages` | Anthropic Messages — **Claude models only** |
+| `GET  /provider/v1/models` | live catalogue; every id carries `supported_endpoints` |
+| `POST /provider/v1/systemone` | typesafe/jev decision model — returns probabilities, never text |
+
+Auth is `Authorization: Bearer <CMD_API_KEY>` on every route (`x-api-key` is also accepted on `/messages`). The wire rule is strict: a model is served by exactly one endpoint family, and the catalogue is the authority for which. Sending a Claude id to `/chat/completions`, or a non-Anthropic id to `/messages`, is a `400 invalid_request_error` — measured, not read.
+
+**Which field carries the reasoning.** A live `deepseek/deepseek-v4.1-flash` chat completion returned `choices[].message.reasoning_content`, so both Command Code lanes set `REASONING_KEY=reasoning_content`. Measured 2026-11-07 on port 3456: a two-turn exchange with the assistant turn's `reasoning_content` blanked came back `cacheHits: 1, stored: 2`, and turn 2 correctly recalled turn 1.
+
+**Catalogue shape (2026-11-07):** 96 ids — 72 on chat + `/responses`, 13 chat-only, 11 `/messages`-only (all Claude).
+
+**GLM through Command Code is a Z.ai-reachable lane.** `api.commandcode.ai` fronts Z.ai for its `z-ai/*` and `zai-org/*` ids, so it is on the Preserved Thinking allowlist and gets the same `thinking.clear_thinking: false` injection as the direct route. Verified live: `z-ai/glm-5.3-flash` through port 3456 answered 200 and the injection logged.
+
+**Provider-prefixed ids need explicit route entries.** On the universal 3457 lane, ids like `deepseek/deepseek-v4.1-flash` would otherwise be swallowed by the bare `deepseek` prefix and sent to `api.deepseek.com` — where the Command Code key is rejected. The Command Code ids are therefore listed *ahead* of the bare prefixes they shadow, and `route()` lowercases the incoming name, so `zai-org/GLM-5.3` is keyed as `zai-org/glm-5.3`. A test asserts no Command Code id is shadowed.
+
+> **Restart the lane after editing `core.js`.** The route table is read at process start. A change to `proxy/core.js` does not reach a running lane until that unit restarts — measured: after adding the routes, port 3457 (started 2026-11-03) still sent a Command Code key to `api.deepseek.com` and got `Authentication Fails`.
 
 #### OpenCode Go: four wires, three base URLs (measured 2026-10-23)
 
@@ -590,7 +625,7 @@ The proxy auto-routes by model name prefix. All routes:
 
 </details>
 
-Unknown models fall back to `https://api.deepseek.com` with reasoning disabled.
+Unknown models fail closed: the proxy answers `400` (`unrouted_model`) and never picks a vendor on the client's behalf — an unknown model is never silently sent to DeepSeek carrying the client's credentials. Prefix matches also need a boundary — a separator or digit after the vendor key (and a digit after the separator for bare `glm-…` ids) — so a crafted id like `deepseekXYZevil` cannot borrow a vendor, and a non-string `model` value fails closed instead of crashing the handler. To opt in to a catch-all upstream instead, set `DEFAULT_UPSTREAM` (and optionally `DEFAULT_REASONING_KEY`) on the universal lane, add the model to `ROUTES`, or pin a fixed upstream with `UPSTREAM_URL`.
 
 ### OpenRouter (port 3462)
 

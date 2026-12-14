@@ -122,7 +122,7 @@ to a published design (`source == "simulated"`), including the
 Callaway–Sant'Anna `mpdta` panel used below; their numbers are not the numbers
 from the original data.
 
-At a glance: 1,851 registered functions across 93 submodules; 860k LOC (core) + 604k LOC (tests). Run `python scripts/registry_stats.py` to reproduce these numbers.
+At a glance: 1,858 registered functions across 94 submodules; 860k LOC (core) + 604k LOC (tests). Run `python scripts/registry_stats.py` to reproduce these numbers.
 
 ---
 
@@ -765,6 +765,10 @@ For Claude Desktop, Cursor, and other clients:
 See the [MCP workflow guide](docs/guides/economist_mcp_workflow.md) for data
 handoff, result handles, and the recommended detect → estimate → audit loop.
 
+The server's tools and schemas can also be browsed on its Glama listing:
+
+[![brycewang-stanford/StatsPAI MCP server](https://glama.ai/mcp/servers/brycewang-stanford/StatsPAI/badges/score.svg)](https://glama.ai/mcp/servers/brycewang-stanford/StatsPAI)
+
 **As a Claude Code skill** — `statspai skill install` copies the packaged
 `statspai-analysis` skill (applied-econ / epidemiology / ML-causal pipelines
 with paper-ready exports) into `~/.claude/skills`; `statspai skill validate`
@@ -793,11 +797,11 @@ release; `sp.list_functions(validation_status=...)` gives the live numbers):
 | `validation_status` | Meaning | Functions |
 | --- | --- | ---: |
 | `certified` | compared with a named external reference implementation (R, Stata, or the method authors' Python package) on identical inputs, within a pre-registered tolerance | 605 |
-| `validated` | known-truth simulation, published-number, coverage, or documented-convention evidence, but not in the main R/Stata harness | 523 |
-| `api_stable` | stable public interface; unit tests exist, but **no numerical-validation claim** | 719 |
+| `validated` | known-truth simulation, published-number, coverage, or documented-convention evidence, but not in the main R/Stata harness | 524 |
+| `api_stable` | stable public interface; unit tests exist, but **no numerical-validation claim** | 722 |
 | `experimental` | method or API may still change | 4 |
 
-In other words, 1,128 of the 1,851 registered functions carry numerical
+In other words, 1,129 of the 1,855 registered functions carry numerical
 evidence. Breadth is not the same as validation; check the tier of the
 functions you depend on.
 

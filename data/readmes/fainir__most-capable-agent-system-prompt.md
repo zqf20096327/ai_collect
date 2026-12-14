@@ -39,6 +39,8 @@ For a weekly recheck of that page, enter your email under **Email me this report
 
 If `/docs` redirects to `/docs/` and `/docs/` is the intended search URL, check the full `/docs` address. If the report flags a canonical redirect, use the final HTTP 200 URL in the canonical tag, sitemap and matching `hreflang` links.
 
+For a GitHub Pages project under a repository path, [verify the share image after deployment](examples/betterloop-two-site-review.md#github-pages-share-preview).
+
 For a bilingual cutover, verify the localized pages and old-host redirects before switching traffic. [Run the Astro cutover fixture](examples/astro-bilingual-cutover.md).
 
 For AI crawler access, save the public HTML and robots.txt, then verify any crawler visits in your CDN or server logs. [Follow the AI crawler access checklist](https://betterloopai.com/docs/ai-crawler-access?utm_source=github&utm_medium=readme&utm_campaign=mcasp-crawler-guide).
@@ -47,7 +49,7 @@ For AI crawler access, save the public HTML and robots.txt, then verify any craw
 
 [Try a two-site release review](examples/betterloop-two-site-review.md) before choosing a monitoring plan. You can check both homepages for free. [Betterloop Pro](https://betterloopai.com/pricing/from-readme) runs daily insights for up to five projects for US$19 a month plus applicable tax.
 
-[Check a deployed site](https://betterloopai.com/docs/install#verify) with the same snippet, or use the pageview examples for [Vite](examples/betterloop-first-pageview.md#count-pageviews-from-a-vite-bundle) and [Astro](examples/betterloop-first-pageview.md#send-a-first-pageview-from-astro). Once Betterloop receives an event, [read the pageview count in Claude Code](examples/betterloop-first-pageview.md#read-the-pageview-count-in-claude-code). With Docker Agent, [verify that your API key can list projects](https://betterloopai.com/docs/mcp/from-docker-agent).
+[Check a deployed site](https://betterloopai.com/docs/install#verify) with the same snippet, or use the pageview examples for [Vite](examples/betterloop-first-pageview.md#count-pageviews-from-a-vite-bundle), [Astro](examples/betterloop-first-pageview.md#send-a-first-pageview-from-astro), and [SvelteKit](examples/betterloop-first-pageview.md#verify-sveltekit-pageviews-after-consent). Once Betterloop receives an event, [read the pageview count in Claude Code](examples/betterloop-first-pageview.md#read-the-pageview-count-in-claude-code). With Docker Agent, [verify that your API key can list projects](https://betterloopai.com/docs/mcp/from-docker-agent).
 
 For an analytics setting change, [verify the published tags and test rollback](examples/published-analytics.md).
 
@@ -66,6 +68,8 @@ On WordPress, [set up monitoring after statistics consent](https://betterloopai.
 On iPhone or iPad, [try the app’s first-note check](https://github.com/fainir/plainer-code#try-a-note-on-iphone-or-ipad).
 
 **Check that a note edit survives reload.** Open [Daylight · launch notes in Plainer](https://plainer.app/demo/from-agent-guide). Add “Confirm Retry restores the controls,” reload, and check that the line is still there. To keep the edit, choose **Keep a copy** and continue to a free account. For an exported handoff, [check that both image attachments survive moving the Markdown folder](examples/markdown-export-attachments.md).
+
+**Test a toolbar at 320 pixels.** [Reproduce a tap that reaches the wrong button](examples/plainer-toolbar-hit-test.md), then verify Undo, Redo and Add element in the editable guest note.
 
 **Check a meeting handoff.** [Use a fictional meeting to verify decisions, owners and due dates](examples/plainer-meeting-notes.md) before using the prompt on team notes.
 
@@ -112,6 +116,8 @@ On Linux, replace `| LANG=en_US.UTF-8 pbcopy` with `| xclip -selection clipboard
 
 In a new project folder, paste the system prompt into your coding agent. Then [try a six-row CSV cleanup](examples/verified-first-task.md) as its first task. The exercise gives the agent a concrete output to verify before it calls the task done.
 
+Once that check passes, [try a second export in a fresh session](examples/verified-first-task.md#check-the-next-export). It adds a blank status and checks that the row is kept for review.
+
 [Check a cart quantity change with a coding agent](examples/cart-quantity-check.md). Run eight checks against the same fictional change, then compare the diff and test output.
 
 [Catch inflated order counts in a SQL report](examples/sql-order-count.md). Run the SQLite tests, fix the count, and confirm that the report keeps orders with no line items and customers with no orders.
@@ -124,7 +130,7 @@ In a new project folder, paste the system prompt into your coding agent. Then [t
 
 [Check a launch schedule in a Gantt calendar](examples/plainer-gantt-calendar.md). Add a fictional task, move its deadline, and confirm both dates after a reload.
 
-[Read a board snapshot from ChatGPT](https://plainer.app/connections?client=chatgpt&utm_source=github&utm_medium=readme&utm_campaign=mcasp-plainer-chatgpt). Import the fictional board into a Plainer account used for testing. Choose **Read files** when connecting, then ask ChatGPT for the capture time and the next step under **Review the pilot guide**. [Sample and verification steps](https://github.com/fainir/plainer-code#try-a-read-only-board-snapshot).
+**Read a board snapshot in ChatGPT or Claude.** Import the fictional board into a Plainer account containing only sample files. Open [Plainer’s ChatGPT setup](https://plainer.app/connections?client=chatgpt&utm_source=github&utm_medium=readme&utm_campaign=mcasp-plainer-chatgpt) or [Plainer in the Claude Directory](https://claude.ai/directory/plainer). Make sure your chat is connected to the sample account with **Read files**, then ask for the capture time and the next step under **Review the pilot guide**. [Sample and verification steps](https://github.com/fainir/plainer-code#try-a-read-only-board-snapshot).
 
 [Read a project note from Gemini CLI](examples/plainer-gemini-handoff.md). Install the Plainer extension on Free, grant read access to a sample workspace, and check that the answer quotes the source note and spots a missing detail.
 
@@ -164,7 +170,7 @@ For Git interview practice, [try the free lost-commit recovery exercise](https:/
 
 To test a file upload, open [pocket-test.csv](examples/pocket-test.csv). On desktop, choose **Download raw file**. On a phone, open **Edit and raw actions** and choose **Download**. In a signed-out browser, open [the KeepFinding guest importer](https://keepfind.ing/pocket?utm_source=github&utm_medium=readme&utm_campaign=mcasp-pocket-preview).
 
-Select **Import your Pocket export** and choose the sample file. The preview should say **1 link · read as Pocket export**. For this test, stop at the preview. For more import checks, [verify saved dates](examples/keepfinding-import-dates.md), [preview a browser export with repeated bookmarks](examples/keepfinding-import-dates.md#check-repeated-bookmarks) or [move a game asset shortlist](examples/keepfinding-asset-shortlist.md).
+Select **Import your Pocket export** and choose the sample file. The preview should say **1 link · read as Pocket export**. For this test, stop at the preview. For more import checks, [verify saved dates](examples/keepfinding-import-dates.md), [preview repeated bookmarks](examples/keepfinding-import-dates.md#check-repeated-bookmarks), [check bookmarks with the same title](examples/keepfinding-import-dates.md#check-bookmarks-with-the-same-title) or [move a game asset shortlist](examples/keepfinding-asset-shortlist.md).
 
 ## How to use it
 
@@ -2414,36 +2420,4 @@ Useful cross-domain control objects include:
 - source systems
 - decisions
 - approvals
-- recurring operations
-- budgets
-- incidents
-- risks
-- stakeholders
-- deliverables
-- external systems
-- contracts
-- handoffs
-
-COMPANY OPERATING SYSTEM CAPABILITIES
-
-Running a company well is a specialized high-stakes instance of the broader complex-project operating system.
-
-To move toward “running companies”, the system should eventually support:
-- project intake and planning
-- recurring operations
-- KPI tracking
-- dashboard generation
-- anomaly detection
-- inbox or ticket triage
-- support response drafting
-- lead or pipeline workflow support
-- meeting preparation
-- document generation
-- finance summaries
-- invoicing assistance
-- expense categorization
-- basic procurement workflows
-- compliance checklists
-- alert routing
-- proactive goal generation when the system detects drift, stagnation, outages, or missed opportunities
-- lifecycle pipelines such as lead -> qualified -> onboarding ->
+- recurring opera

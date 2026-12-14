@@ -1,6 +1,31 @@
 # Reso Agent: PDF Question Answering With Citations
 
+<img src="docs/brand/project-icon.svg" width="88" height="88" alt="Reso Agent project icon">
+
+
 Reso Agent is a retrieval-augmented generation (RAG) workspace for asking questions about PDFs and opening the source page behind an answer. It pairs a Next.js interface with a Python FastAPI backend, Chroma search, optional local Ollama embeddings, and separately configured chat and tool-enabled modes.
+
+More developer tools by [Reyansh Dixit](https://github.com/rriyansh).
+
+## Download & Installation
+
+Choose a build from [GitHub Releases](https://github.com/rriyansh/RAG-Assistant/releases/latest). The desktop app includes Python and the local API. Configure your own model provider or local Ollama separately.
+
+| Platform | Installer | Archive |
+| --- | --- | --- |
+| Mac · Apple Silicon (M1/M2/M3/M4 or later) | [DMG](https://github.com/rriyansh/RAG-Assistant/releases/latest/download/ResoAgent-mac-arm64.dmg) | [ZIP](https://github.com/rriyansh/RAG-Assistant/releases/latest/download/ResoAgent-mac-arm64.zip) |
+| Mac · Intel (64-bit) | [DMG](https://github.com/rriyansh/RAG-Assistant/releases/latest/download/ResoAgent-mac-intel-x64.dmg) | [ZIP](https://github.com/rriyansh/RAG-Assistant/releases/latest/download/ResoAgent-mac-intel-x64.zip) |
+| Windows · x64 | [Setup](https://github.com/rriyansh/RAG-Assistant/releases/latest/download/ResoAgent-win-x64-setup.exe) | [Portable ZIP](https://github.com/rriyansh/RAG-Assistant/releases/latest/download/ResoAgent-win-x64-portable.zip) |
+| Windows 11 · ARM64 | [Setup](https://github.com/rriyansh/RAG-Assistant/releases/latest/download/ResoAgent-win-arm64-setup.exe) | [Portable ZIP](https://github.com/rriyansh/RAG-Assistant/releases/latest/download/ResoAgent-win-arm64-portable.zip) |
+
+**macOS first launch** (Big Sur 11 deployment target, use the latest available Safari update)
+
+1. Verify the download against [SHA256SUMS](https://github.com/rriyansh/RAG-Assistant/releases/latest/download/SHA256SUMS). Open the DMG or extract the ZIP and drag **Reso Agent** to Applications.
+2. Right-click **Reso Agent** and choose **Open**. These builds lack Apple notarization. If blocked, use **System Settings → Privacy & Security → Open Anyway** only if you trust the build. On Big Sur use **System Preferences → Security & Privacy → General**.
+
+**Windows** — Run Setup or extract the entire ZIP and open **ResoAgent.exe**. Windows may warn about the unsigned publisher. ARM64 uses a native window and Windows 11 x64 emulation for the bundled Python service. Both formats store user data outside the installation directory.
+
+**Maintainers** — Push a new semantic version tag such as `v2.1.1` or bump `desktop/VERSION` on main. The desktop workflow packages all four targets, tests the bundled service and checks the uploaded files before publishing.
 
 ![Reso Agent preview with the workspace logo on a soft black and lavender gradient](frontend/public/reso-preview.jpg)
 
@@ -46,7 +71,43 @@ git clone https://github.com/rriyansh/RAG-Assistant.git && cd RAG-Assistant
 docker compose up --build api frontend
 ```
 
-Requires Docker Engine/Desktop with Compose. Open http://127.0.0.1:3000 and check `curl --fail --silent --show-error http://127.0.0.1:8000/health` in another terminal. Stop with Ctrl+C. The Compose file already starts both services. For native development (Python 3.11 and Node.js 22), see [Run locally](#run-locally), which uses separate terminals. Provider credentials or local Ollama models are required only for the corresponding inference features, not startup.
+Requires Docker Engine/Desktop with Compose. Open http://127.0.0.1:3000 and check `curl --fail --silent --show-error http://127.0.0.1:8000/health` in another terminal. Stop with Ctrl+C. The Compose file already starts both services. For native development (Python 3.11 and Node.js 22), see [Run locally](#run-locally), which includes a one-command loopback-only launcher. Provider credentials or local Ollama models are required only for the corresponding inference features, not startup.
+
+### Local Ollama + Supabase sign-in
+
+Use Docker Desktop with Compose and install [Ollama](https://ollama.com/download) on the same computer. Start the Ollama app (or run `ollama serve` in a separate terminal), then run:
+
+```bash
+ollama pull llama3.2
+ollama pull nomic-embed-text
+git clone https://github.com/rriyansh/RAG-Assistant.git
+cd RAG-Assistant
+[ -f .env ] || cp .env.example .env
+```
+
+Set these lines in the root `.env` (replace the Supabase placeholders, or leave both blank to continue anonymously):
+
+```dotenv
+LLM_PROVIDER=ollama
+OLLAMA_BASE_URL=http://host.docker.internal:11434/v1
+OLLAMA_MODEL=llama3.2
+EMBEDDING_PROVIDER=ollama
+EMBEDDING_MODEL_OLLAMA=nomic-embed-text
+NEXT_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<publishable-or-legacy-anon-key>
+```
+
+In Supabase, set the Site URL to `http://localhost:3000` and add `http://localhost:3000/auth/callback/` to Redirect URLs. Enable at least one provider under Authentication → Providers and register its Supabase callback with that provider. Keep OAuth client secrets in Supabase; never put a secret or service-role key in a `NEXT_PUBLIC_*` setting. See [Google and GitHub OAuth setup](#google-login-optional) below.
+
+After this one-time setup, one command starts both the API and the web UI:
+
+```bash
+docker compose up --build api frontend
+```
+
+Open `http://localhost:3000` exactly (OAuth treats `127.0.0.1` as a different origin). In another terminal, run `curl --fail --silent --show-error http://localhost:8000/health` to check the API without calling a model. Finish onboarding and send a Chat message to test Ollama; use a model documented to support tool calling before testing Agent mode. Supabase handles optional web sign-in; it does not run models or enable Company mode. When changing a `NEXT_PUBLIC_*` setting, rebuild the frontend with the same Compose command.
+
+The Docker address above is correct for an Ollama process on a Docker Desktop host. If running the API natively instead, use `http://localhost:11434/v1`. On native Linux Docker, host Ollama must listen on an address reachable from the Docker bridge; don't expose it publicly. If the UI loads but inference fails, verify that Ollama is running and both models appear in `ollama list`. Keep this local-mode stack on your trusted computer; browser OAuth does not secure the local API for public access.
 
 ## Run locally
 
@@ -68,17 +129,22 @@ For hosted NVIDIA chat, put your `NVIDIA_API_KEY` in the root `.env` and keep `L
 
 Remote MCP servers can be connected from **Settings → Connectors & Tools → MCP servers**. Discovered MCP tools are registered for Agent mode and continue to use Reso's explicit consent step before execution.
 
-Start the API in the activated Python environment:
+Start the API and frontend together on macOS or Linux, from the repository root:
 
 ```bash
-uvicorn src.api.main:app --reload --port 8000
+./scripts/run-local.sh
 ```
 
-In a second terminal, from the repository root:
+Wait until it prints the workspace link. Both services listen on loopback only; this
+command never starts a tunnel or publishes a backend URL. It uses ports **8000**
+and **3000**, and Ctrl+C stops both services. If this browser has a saved
+remote backend, set **Settings → Backend Connection** to
+`http://127.0.0.1:8000` before testing locally. The mobile/tunnel workflow is
+separate; see the [mobile deployment guide](docs/mobile-deployment.md).
 
-```bash
-npm --prefix frontend run dev
-```
+On Windows, use separate terminals: start `python -m uvicorn src.api.main:app
+--host 127.0.0.1 --port 8000` in the activated virtual environment, then run
+`npm --prefix frontend run dev -- --hostname 127.0.0.1` from the repo root.
 
 Open the [workspace](http://localhost:3000) and complete onboarding. Loading the UI does not prove model access: configure and verify a provider before sending a message. If the frontend cannot connect, first check [API health](http://localhost:8000/health), then confirm the backend address under **Settings → Backend Connection**. The [interactive API docs](http://localhost:8000/docs) describe the API routes.
 
@@ -181,7 +247,7 @@ Reso Agent works without an account. On first launch the onboarding modal asks f
 
 ### Google Login (optional)
 When `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are set, a **Sign in with Google** button appears as an early onboarding step. Signing in:
-- Creates/restores a Supabase session that persists in the browser and across Capacitor mobile sessions.
+- Creates a Supabase session in the browser. This web callback does not implement the native Capacitor OAuth return flow.
 - Links the local profile to the authenticated user id (`supabaseUserId`) without replacing the name/mode/provider setup.
 - Keeps anonymous/local mode fully available for users who skip auth.
 
@@ -189,9 +255,9 @@ When `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are set, a *
 When the same Supabase variables are set, a **Sign in with GitHub** button also appears alongside Google. It works identically, authenticating through GitHub via Supabase OAuth.
 
 To enable either (or both):
-1. Create a Supabase project and copy the project URL and `anon` (public) key into `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
-2. In Supabase, go to Authentication → Providers, enable Google and/or GitHub, and enter each provider's OAuth client ID/secret.
-3. Add your OAuth redirect callback URL (e.g. `https://your-app.com/auth/callback`) to both the provider's console redirect URIs and Supabase's redirect URL allowlist.
+1. Create a Supabase project and set `NEXT_PUBLIC_SUPABASE_URL` to its URL and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to its publishable (or legacy anon) key in the frontend build environment. Use the root ignored `.env` for Docker Compose. Never use a secret or service-role key.
+2. In the OAuth provider console, register the **Supabase callback** shown under Authentication → Providers, typically `https://<project-ref>.supabase.co/auth/v1/callback`. Enable the provider in Supabase and enter its OAuth client ID and secret there, not in this application's environment.
+3. In Supabase Authentication → URL Configuration, set the Site URL to your frontend origin. Add the exact **app callback** (e.g. `https://your-app.com/auth/callback/`) to Redirect URLs. For local development, also add `http://localhost:3000/auth/callback/` if needed. Company email confirmation separately uses `/company/`; see [company mode](docs/company-mode.md).
 4. Rebuild/redeploy the frontend so the values are embedded in the static bundle.
 
 ### Logout
@@ -225,3 +291,14 @@ CI also type-checks selected backend entry points and builds the API container. 
 ## License
 
 Released under the [MIT License](LICENSE).
+
+## Atmospheric workspace and mobile builds
+
+Run these commands from the repository root. Use Node 22 and npm. The Android command requires JDK 21, Android SDK platform 35 and build tools 35.0.0. The iOS command requires macOS, Xcode with the iOS Simulator and CocoaPods.
+
+- Android debug APK: `bash frontend/scripts/native.sh android`. Output is `frontend/android/app/build/outputs/apk/debug/app-debug.apk`.
+- iOS simulator: `bash frontend/scripts/native.sh ios`. Output is `frontend/ios-simulator-build/Build/Products/Debug-iphonesimulator/App.app`. For a device IPA, open `frontend/ios/App/App.xcworkspace`, select your signing team and device destination, then Archive and Distribute App.
+
+Set `NEXT_PUBLIC_RAG_API_URL` in the shell before building or in GitHub Actions repository variables. Use the public HTTPS FastAPI base URL without /api or credentials. For local mobile testing use Tailscale Serve over HTTPS to forward to port 8000. Without a bundled URL, select Settings → Backend Connection. The web development default is http://127.0.0.1:8000. Keep your web origin, https://localhost and capacitor://localhost in CORS_ALLOWED_ORIGINS. Redeploy FastAPI with the web client.
+
+Chat processes up to ten documents per tab. The backend extracts text without saving files. Chat ranks passages by query terms locally and includes up to five in each model request. Remove documents from Explore workspaces to stop including them in new questions. New threads share Chat documents. Recent threads and excerpts are held in memory until reload. Agent keeps its separate tool approval flow.

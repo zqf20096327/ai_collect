@@ -1,0 +1,160 @@
+# Refract
+
+[![macOS 26.0+ Apple Silicon](https://img.shields.io/badge/macOS_26.0%2B-Apple_Silicon-1d1d1f?style=flat-square&logo=apple&logoColor=white)](#requirements)
+[![Zig 0.17.1](https://img.shields.io/badge/Zig-0.17.1-f7a41d?style=flat-square&logo=zig&logoColor=white)](https://ziglang.org)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-0969da?style=flat-square)](LICENSE)
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=kofi&logoColor=white)](https://ko-fi.com/cerebralcoding/goal?g=1)
+
+Hardware-native **Zig + Metal 4** inference and hierarchical autoregressive engine for **Apple Silicon** (`macOS 26.0+ arm64`), supporting:
+
+- **Canonical Pure 8-Bit `HINT8-PC` + Apple M5 NAX W8A8:** 256-point signed Walsh–Hadamard rotated per-channel `int8` weights with native `int8 × int8 → int32` Apple M5 (`MTLGPUFamilyApple10`) Neural Accelerator (NAX) execution, native Metal 4 command queues & residency sets, and `INT8` KV caches.
+- **`Qwen4-35B-A3B` MoE (`qwen4-moe`):** 40-layer hybrid Gated DeltaNet + Qwen Sparse Attention + 256-expert top-8 MoE + 4-stream Hyper-Connections + 1M context, 20 GiB CPU-mmap Engram N-gram tables (`0 B` GPU VRAM), embedded 27-layer Vision tower, embedded INT8 `DFlash-2` block-diffusion + SuffixDecoding cascade drafter, and continuous batched MoE decode.
+- **`Qwen3.8-27B` / `Qwen3.5` Hybrid PHOTON (`qwen38-hybrid-photon`):** Gated DeltaNet + full attention + Asymmetric Hybrid PHOTON coarse compression, embedded Vision tower (3D M-RoPE), and lossless speculative drafting (`MTP-1`, `SuffixDecoding`, `DFlash-2`, and `cascade`).
+- **PHOTON Hierarchical Architecture (`photon-hierarchical`):** Clean-room implementation of the ACL 2026 **PHOTON** hierarchical architecture with Split-Region SWA (`W=128`), JEPA/EMA + scheduled `RecGen` (`0` lower-encoder decode dispatches), `INT8 KV^(2)`, trainable Lightning-Indexer sparse recall (`H=16` halo), optional SigLIP Vision tower, and pure-Zig + Metal training/distillation.
+
+> [!WARNING]
+> **Experimental / Pre-Release Software (`0.3.0-experimental`)**
+>
+> Refract is an **experimental research inference engine** under active development and is **not production-ready**. CLI flags, HTTP/SSE serving endpoints, internal Zig/Metal APIs, and the `RFRT v1` binary checkpoint format may change without notice prior to `1.0`.
+>
+> - **Independent research implementation:** Refract has no official affiliation with, endorsement by, or compatibility certification from Fujitsu Limited, Qwen / Alibaba Cloud, or Apple, and makes no claim of patent clearance or compatibility with unpublished proprietary weights or conversion pipelines.
+> - **No bundled weights in git:** Model checkpoints (`.rfrt`) are never committed to this repository and live locally in gitignored `zig-out/models/` (pre-converted checkpoints are published on Hugging Face: [CerebralCoding/Qwen4-35B-A3B-Refract-HINT8](https://huggingface.co/CerebralCoding/Qwen4-35B-A3B-Refract-HINT8) and [CerebralCoding/Qwen3.8-27B-Refract-HINT8](https://huggingface.co/CerebralCoding/Qwen3.8-27B-Refract-HINT8)).
+
+## Requirements
+
+- **Hardware / OS:** macOS `26.0+` on Apple Silicon (`aarch64-macos.26.0`, Mach-O `minos 26.0`; verified live on Apple M5 Max, 128 GiB UMA, macOS `27.2.1`)
+- **Compiler:** Zig `0.17.1`
+- **Metal Toolchain:** Xcode `27.2` Metal Toolchain (`-std=metal4.0` / AIR 2.8 default for `macOS 26.0+`; `-std=metal4.1` / AIR 2.9 automatic on `-Dtarget=aarch64-macos.27.0` or explicit `-Dmetal-std=metal4.1`)
+- **Runtime Dependencies:** Native Apple frameworks only (`Metal`, `Foundation`, `ImageIO`, `CoreGraphics`, `CoreFoundation`, `libobjc`, `libSystem`) — zero Python, JavaScript, MLX, PyTorch, or llama.cpp dependencies
+
+## Architecture Highlights
+
+- **Unified `RFRT v1` Binary Format ([docs/CHECKPOINT_SCHEMA.md](docs/CHECKPOINT_SCHEMA.md)):** Single `FORMAT_VERSION = 1` container with 64-byte aligned payloads, SHA-256 integrity checks, and header-dispatched `arch_tag` (`"photon-hierarchical"`, `"qwen38-hybrid-photon"`, `"qwen4-moe"`).
+- **Pure 8-Bit `HINT8-PC` & Metal 4 NAX:** Deterministic 256-point signed Fast Walsh–Hadamard Transform (`H_256 · D(seed)`) + per-channel FP32-scaled `int8` weights (inspired by David Tai's [HINT8 / TurboNAX](https://github.com/davidtai/turbonax)), native M5 NAX `W8A8` (`int8 × int8 → int32`) prefill and grouped MoE kernels, fused FWHT-256 decode GEMV, and continuous batched decode.
+- **Pure-Zig OpenAI Serving & Chat (`refract serve` + `refract chat`):** Native HTTP/1.1 + SSE server (`127.0.0.1:8080` default) auto-detecting `RFRT v1` `arch_tag`, pure-Zig Hugging Face Jinja2 chat-template engine (`src/serve/jinja.zig`) with special-token provenance, streaming `<think>` reasoning separation, multi-family tool-call parsing & JSON Schema constrained decoding, multimodal `image_url` decoding via Apple `ImageIO`, LRU prefix caching, `--api-key` auth, and Prometheus `/metrics`.
+
+## Pre-Converted Pure 8-Bit Checkpoints (Hugging Face)
+
+| Model | Hugging Face Repo | Size | Architecture & Bundled Components | Recommended Mac |
+|---|---|---:|---|---|
+| **Qwen4-35B-A3B** | [CerebralCoding/Qwen4-35B-A3B-Refract-HINT8](https://huggingface.co/CerebralCoding/Qwen4-35B-A3B-Refract-HINT8) | `54.28 GiB` (`34.01 GiB` GPU) | `qwen4-moe` (`HINT8-PC`), 1M ctx, 20 GiB CPU-mmap Engram, 27L Vision, embedded `DFlash-2-Agent` | `>= 64 GiB` UMA |
+| **Qwen3.8-27B** | [CerebralCoding/Qwen3.8-27B-Refract-HINT8](https://huggingface.co/CerebralCoding/Qwen3.8-27B-Refract-HINT8) | `32.57 GiB` (`28.88 GiB` GPU) | `qwen38-hybrid-photon` (`HINT8-PC`), 256K ctx, 27L Vision, MTP-1, embedded `DFlash-2` | `>= 48 GiB` UMA |
+
+## Verified Apple M5 Max Benchmarks
+
+### 1. `Qwen4-35B-A3B` Pure 8-Bit Showdown (`llmprobe`, Apple M5 Max 128 GiB)
+
+Head-to-head `llmprobe` v2 benchmark (192-token forced decode, `prefill_chunk = 8,192`, `1M` max context, `kv_quant = 8`) comparing **Refract ([CerebralCoding/Qwen4-35B-A3B-Refract-HINT8](https://huggingface.co/CerebralCoding/Qwen4-35B-A3B-Refract-HINT8): official BF16-derived `HINT8-PC` + embedded `DFlash-2-Agent` + SuffixDecoding cascade, `34.01 GiB` GPU weights, `956.2 ms` cold load, `20 GiB` CPU-mmap Engram)** against **`mlx-serve 26.12.3` ([ddalcu/Qwen4-35B-A3B-MLX-Serve-8bit](https://huggingface.co/ddalcu/Qwen4-35B-A3B-MLX-Serve-8bit): 8-bit Affine-G64 + MTP-6 + PLD)**:
+
+| Metric | Refract (`HINT8-PC` + `DFlash-2` cascade) | `mlx-serve 26.12.3` (`8-bit` + MTP/PLD) | Delta |
+|---|---:|---:|---:|
+| Short-prompt decode (median) | **`175.7 tok/s`** (`187.1` max, `188.8` steady) | `173.2 tok/s` | **`+1.4%`** med / **`+8.0%`** max |
+| Short-prompt TTFT (median) | **`62 ms`** | `85 ms` | **`1.37×` faster** |
+| Prefill (`10.4K` prompt, median) | **`6,552.2 tok/s`** | `5,895.3 tok/s` | **`+11.1%`** |
+| Unseen prefill (`6.9K` prompt, median) | **`6,751.2 tok/s`** | `6,052.2 tok/s` | **`+11.5%`** |
+| Speculative decode (predictable / novel) | **`443.0`** / **`138.1 tok/s`** (`3.21×`) | `370.9` / `135.3 tok/s` (`2.74×`) | **`+19.4%`** / **`+2.1%`** |
+| Prefix cache warm TTFT (`10.5K` exact / next-turn) | **`2 ms`** (`817×`) / **`79 ms`** (`20.9×`) | `56 ms` (`32.1×`) / `131 ms` (`13.9×`) | **`28×`** / **`1.66×`** |
+| Concurrent batching (`4` / `8` streams agg.) | **`250.5`** / **`340.0 tok/s`** | `202.9` / `264.2 tok/s` | **`+23.5%`** / **`+28.7%`** |
+| Context scaling `16K` (decode / prefill / spec) | `140.2` / **`6,534`** / **`286.1 tok/s`** | **`140.7`** / `5,927` / `163.8 tok/s` | `-0.4%` / **`+10.2%`** / **`+74.7%`** |
+| Load stability (`loadDrift`) | **`+7.5%`** (`175.7 → 188.8`, `steady`) | `+1.8%` (`steady`) | — |
+
+### 2. `Qwen3.8-27B` Pure 8-Bit Showdown (`llmprobe`, Apple M5 Max 128 GiB)
+
+Head-to-head `llmprobe` v2 benchmark (192-token forced decode, `kv_quant = i8`, official [`Qwen/Qwen3.8-27B`](https://huggingface.co/Qwen/Qwen3.8-27B) weights on both sides) comparing **Refract ([CerebralCoding/Qwen3.8-27B-Refract-HINT8](https://huggingface.co/CerebralCoding/Qwen3.8-27B-Refract-HINT8): `HINT8-PC` + embedded Vision + `incoai/Qwen3.8-27B-DFlash2` block-16 + SuffixDecoding cascade, `28.88 GiB` GPU weights, zero-blit ping-pong GDN verify & 32-row GQA NAX SDPA)** against **`mlx-serve 26.12.3` ([ddalcu/Qwen3.8-27B-MLX-Serve-8bit](https://huggingface.co/ddalcu/Qwen3.8-27B-MLX-Serve-8bit): 8-bit Affine-G64 + MTP + DFlash-2 + PLD, `kv8`)**:
+
+| Metric | Refract (`HINT8-PC` + `DFlash-2` cascade) | `mlx-serve 26.12.3` (`8-bit` + MTP/DFlash/PLD) | Delta |
+|---|---:|---:|---:|
+| Short-prompt decode (median) | **`203.9 tok/s`** (`230.2` max) | `88.8 tok/s` | **`2.30×` faster** |
+| Short-prompt TTFT (median) | **`138 ms`** | `198 ms` | **`1.43×` faster** |
+| Prefill (`10.4K` prompt, median) | **`1,486.9 tok/s`** | `1,205.5 tok/s` | **`+23.3%`** |
+| Unseen prefill (`6.9K` prompt, median) | **`1,591.5 tok/s`** | `1,219.0 tok/s` | **`+30.6%`** |
+| Speculative decode (predictable / novel) | **`249.2`** / `43.2 tok/s` (`5.77×`) | `186.7` / **`58.2 tok/s`** (`3.21×`) | **`+33.5%`** spec |
+| Prefix cache warm TTFT (`10.5K` exact / next-turn) | **`2 ms`** (`3,573×`) / **`198 ms`** (`36.5×`) | `101 ms` (`87.9×`) / `361 ms` (`24.8×`) | **`50.5×`** / **`1.82×`** |
+| Concurrent batching (`2` / `4` / `6` / `8` streams agg.) | **`170.7`** / **`170.2`** / **`160.5`** / **`167.8 tok/s`** | `54.1` / `95.6` / `75.4` / `87.4 tok/s` | **`1.78×–3.16×`** |
+| Context scaling prefill (`512` / `4.2K` / `8.2K` / `16.3K`) | **`1,918`** / **`1,657`** / **`1,566`** / **`1,314 tok/s`** | `1,060` / `1,255` / `1,181` / `1,138 tok/s` | **`1.15×–1.81×`** |
+| Context scaling `16K` decode | **`70.4 tok/s`** | `66.9 tok/s` | **`+5.2%`** |
+
+## Install, Build & Standalone CLI
+
+```sh
+# Install pre-built Apple Silicon binary via Homebrew (macOS 26.0+ / Metal 4)
+brew install CerebralCoding/tap/refract
+
+# Or build standalone release binary from source (macOS 26.0+ arm64, embedded MSL 4.0 / AIR 2.8 metallibs)
+zig build -Doptimize=ReleaseFast
+
+# Optional: select Metal Shading Language target explicitly
+zig build -Dmetal-std=metal4.0
+zig build -Dmetal-std=metal4.1
+
+# Run full Apple Silicon verification matrix
+zig build test --summary all
+
+# Hardware & Metal 4 capability probe + GPU self-test
+./zig-out/bin/refract probe
+./zig-out/bin/refract --version
+```
+
+### Standalone `refract` CLI Examples
+
+```sh
+# Convert official BF16 (or 8-bit MLX) Qwen4-35B-A3B checkpoint (+ optional DFlash-2 drafter) to canonical pure 8-bit HINT8-PC RFRT v1
+./zig-out/bin/refract convert-qwen4 \
+  --source /path/to/Qwen4-35B-A3B \
+  --dflash2-dir /path/to/Qwen4-35B-A3B-DFlash2-Agent \
+  --output zig-out/models/qwen4-35b-a3b-hint8.rfrt
+
+# Serve any RFRT v1 checkpoint (auto-detects qwen4-moe, qwen38-hybrid-photon, or photon-hierarchical)
+./zig-out/bin/refract serve \
+  --model zig-out/models/qwen4-35b-a3b-hint8.rfrt \
+  --tokenizer /path/to/tokenizer.json \
+  --chat-template /path/to/chat_template.jinja \
+  --host 127.0.0.1 --port 8080
+
+# Standalone Qwen4-35B-A3B generation (text or vision + DFlash-2 cascade)
+./zig-out/bin/refract generate-qwen4 \
+  --model zig-out/models/qwen4-35b-a3b-hint8.rfrt \
+  --tokenizer /path/to/tokenizer.json \
+  --chat --prompt "Explain Hadamard-rotated INT8 quantization concisely." \
+  --max-tokens 256
+
+# Convert & generate with Qwen3.8-27B Hybrid PHOTON + Vision + DFlash-2
+./zig-out/bin/refract convert-qwen38 \
+  --teacher-dir /path/to/Qwen3.8-27B \
+  --draft-dir /path/to/Qwen3.8-27B-DFlash2 \
+  --out zig-out/models/qwen38-27b-hint8.rfrt
+./zig-out/bin/refract generate-qwen38 \
+  --model zig-out/models/qwen38-27b-hint8.rfrt \
+  --tokenizer /path/to/tokenizer.json \
+  --prompt "Write a Zig ring buffer:" --draft-mode cascade --stats
+
+# Inspect any RFRT v1 checkpoint (header metadata, tensor count, SHA-256 validation)
+./zig-out/bin/refract inspect --model zig-out/models/qwen4-35b-a3b-hint8.rfrt
+./zig-out/bin/refract inspect --model zig-out/models/qwen38-27b-hint8.rfrt
+```
+
+## Repository Layout
+
+- `src/core/` — Core Tensor ABI (`dtype`, `shape`, `tensor`, `quant` including `HINT8-PC`, `errors`)
+- `src/metal/` — Objective-C/C Metal 4 ABI bridge (`bridge.h`, `bridge.m` with native Metal 4 command queues, residency sets, and chunked `>4 GiB` blits) and kernel/runtime wrappers
+- `src/photon/` — Normative FP32 PHOTON config, parameter accounting, `f64`-accumulated reference ops, and forward/loss passes
+- `src/qwen4/` — `Qwen4-35B-A3B` MoE (`qwen4-moe`) CPU oracle, `HINT8-PC` GPU converter, `RFRT v1` I/O + CPU-mmap Engram tables, Vision + `DFlash-2` cascade, and continuous batched Metal 4 runtime
+- `src/qwen38/` — `Qwen3.8-27B` / `Qwen3.5` Gated DeltaNet + Hybrid PHOTON (`qwen38-hybrid-photon`) converter, Vision (3D M-RoPE), `DFlash-2` / `MTP` / `SuffixDecoding` drafters, and Metal 4 runtime
+- `src/model/` — Unified `RFRT v1` schema, validator, zero-copy reader/writer, `SafetensorsFile`, and `ByteTokenizer`/`BpeTokenizer`
+- `src/generation/`, `src/vision/`, `src/scheduler/` — CPU/Metal `HierGen`/`RecGen`, SigLIP ViT + Apple `ImageIO`, memory budgets, and `ConcurrentScheduler`
+- `src/training/`, `src/conversion/` — Pure-Zig autograd, Metal GPU trainer, Streaming WSP compiler, Offline-Teacher LoRA, and BF16-NAX distillation
+- `src/serve/` — OpenAI HTTP/1.1 + SSE server, pure-Zig HF Jinja2 template engine (`jinja.zig`), streaming `<think>`/tool-call parser, JSON Schema logit masking, LRU prefix cache, and `refract chat`
+- `src/cli.zig`, `src/main.zig` — Standalone `refract` CLI
+- `kernels/` — Independently authored Metal 4 (`metal4.0` / `metal4.1`) compute kernels (`probe.metal`, `photon_ops.metal`, `photon_int8.metal`, `photon_train.metal`, `vision_ops.metal`, `qwen38_gdn.metal`, `qwen38_dflash2.metal`, `qwen4_moe.metal`)
+- `tests/` — 46 verification suites covering core ABI, PHOTON parity/long-context/vision/serving, Jinja2/JSON Schema, NAX W8A8, pure 8-bit GPTQ, `Qwen3.8-27B` Hybrid PHOTON + `DFlash-2`, and `Qwen4-35B-A3B` MoE `HINT8-PC`
+- `benchmarks/` — Serialized benchmark driver (`bench.zig`) and flat Vanilla comparison baseline (`vanilla_metal.zig`)
+- `docs/` — [PHOTON_SPEC.md](docs/PHOTON_SPEC.md), [TENSOR_ABI.md](docs/TENSOR_ABI.md), [CHECKPOINT_SCHEMA.md](docs/CHECKPOINT_SCHEMA.md), [PROVENANCE.md](docs/PROVENANCE.md), and ADRs (`docs/adr/`)
+- `research/` — [sources.lock.md](research/sources.lock.md), [EXPOSURE_LOG.md](research/EXPOSURE_LOG.md), and [PAPER_DISCREPANCIES.md](research/PAPER_DISCREPANCIES.md)
+
+## Sponsor & Support
+
+Refract is an independent open-source project built from scratch in Zig and Metal 4. If you find Refract useful or want to help accelerate its development, consider supporting the project via [Ko-fi](https://ko-fi.com/cerebralcoding/goal?g=1) or [GitHub Sponsors](https://github.com/sponsors/CerebralCoding). Contributions directly support continued independent engineering, additional compute and training hardware for larger open checkpoints, and upcoming Linux/CUDA backend support.
+
+## License
+
+Refract is licensed under the **Apache License, Version 2.0** (`Copyright 2026 Sebastian Christiansen`). See [LICENSE](LICENSE), [NOTICE](NOTICE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and [docs/PROVENANCE.md](docs/PROVENANCE.md) for license terms, acknowledgements, attribution, and clean-room provenance details.

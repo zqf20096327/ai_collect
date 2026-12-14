@@ -19,14 +19,14 @@
 <br/>
 
 <a href="https://vibepaw.app">
-  <img src="assets/vibepaw-hero.png" width="100%" alt="VibePaw 主视觉 — 2x Retina 无描边水豚噜噜、稳态暖纸感双行 AI HUD 与暖心气泡、4×17 态动态鼠标光标及手办级 3D 萌宠画廊" />
+  <img src="assets/vibepaw-hero.png" width="100%" alt="VibePaw 主视觉 — 2x Retina 无描边水豚噜噜、稳态暖纸感双行 AI HUD 与暖心气泡、17 态动态鼠标光标及手办级 3D 萌宠画廊" />
 </a>
 
 <p align="center">
-  <a href="https://vibepaw.app/#downloads"><img src="assets/download-macos-zh.svg" height="52" alt="下载 macOS 版 (Apple 芯片 &amp; Intel · .dmg)" /></a>&nbsp;&nbsp;<a href="https://dl.vibepaw.app/releases/v1.9.2/VibePaw_1.9.2_x64-setup.exe"><img src="assets/download-windows-zh.svg" height="52" alt="下载 Windows 版 (Windows 10/11 x64 · .exe)" /></a>&nbsp;&nbsp;<a href="https://vibepaw.app"><img src="assets/download-web-zh.svg" height="52" alt="浏览器在线试玩 (3D 桌宠 &amp; 创意工坊 · 免安装)" /></a>
+  <a href="https://vibepaw.app/#downloads"><img src="assets/download-macos-zh.svg" height="52" alt="下载 macOS 版 (Apple 芯片 &amp; Intel · .dmg)" /></a>&nbsp;&nbsp;<a href="https://dl.vibepaw.app/releases/v1.9.4/VibePaw_1.9.4_x64-setup.exe"><img src="assets/download-windows-zh.svg" height="52" alt="下载 Windows 版 (Windows 10/11 x64 · .exe)" /></a>&nbsp;&nbsp;<a href="https://vibepaw.app"><img src="assets/download-web-zh.svg" height="52" alt="浏览器在线试玩 (3D 桌宠 &amp; 创意工坊 · 免安装)" /></a>
 </p>
 
-<sub>当前版本 <b>v1.9.2</b> · 默认零上传按键与蓝图 · 隐私边界清晰可控 · 零订阅 · 多源择优签名自动更新 · 跨平台静默开机自启</sub>
+<sub>当前版本 <b>v1.9.4</b> · 默认零上传按键与蓝图 · 隐私边界清晰可控 · 零订阅 · 多源择优签名自动更新 · 跨平台静默开机自启</sub>
 
 [核心亮点](#-核心亮点) · [视觉画廊](#-视觉画廊) · [隐私与架构](#-隐私与架构) · [下载与进阶](#-下载与进阶) · [请我喝杯咖啡](#-请我喝杯咖啡)
 
@@ -34,13 +34,18 @@
 
 ---
 
+## 🐾 第一次用？
+
+- **先试玩：** [打开在线舞台](https://vibepaw.app/#stage-wrap)，敲几下键盘，或点一下宠物的头，不用安装。
+- **装到桌面：** [选择 macOS 或 Windows 安装包](https://vibepaw.app/#downloads)，打开 VibePaw 后先试键盘反馈。Mac 如有权限提示，按应用内引导开启「输入监控」。
+
 ## 🌟 核心亮点
 
 <table>
   <tr>
     <td width="33.3%" valign="top">
       <b>🐾 7+ 款 3D 键鼠宠 &amp; 动态光标</b><br/>
-      内置水豚噜噜、轻松熊、Hello Kitty 等 7 款 3D 宠 + <a href="https://vibepaw.app/workshop">3D 捏宠工坊</a> 与 <a href="https://vibepaw.app/plaza">工坊广场</a>（<code>VP-XXXXXX</code> 一键领养），配套 <b>4×17 态原生动态鼠标光标</b>一键联动；全 8 角色支持 <code>aiThinking</code> 托腮思考与 24.5Hz 轻柔呼噜。
+      内置水豚噜噜、轻松熊、Hello Kitty 等 7 款 3D 宠 + <a href="https://vibepaw.app/workshop">3D 捏宠工坊</a> 与 <a href="https://vibepaw.app/plaza">工坊广场</a>（<code>VP-XXXXXX</code> 一键领养），配套 <b>7×17 态原生动态鼠标光标</b>一键联动；全 8 角色支持 <code>aiThinking</code> 托腮思考与 24.5Hz 轻柔呼噜。
     </td>
     <td width="33.3%" valign="top">
       <b>🤖 Orca / AI 陪伴 &amp; 稳态暖纸感 HUD</b><br/>
@@ -56,12 +61,14 @@
 ## ✨ 视觉画廊
 
 <div align="center">
-  <img src="assets/showcase-pets-and-cursors.png" width="100%" alt="VibePaw 全 7 款程序化 3D 键鼠萌宠与 4 套 17 态动态鼠标光标实拍" /><br/>
-  <sub><b>全 7 款内置 3D 键鼠萌宠 &amp; 4×17 态动态鼠标光标</b> · Retina 2x 清晰键帽与清爽键鼠间距 · macOS &amp; Windows 原生生效（32–112px 实时缩放）</sub>
+  <img src="assets/showcase-pets-and-cursors.png" width="100%" alt="VibePaw 全 7 款程序化 3D 键鼠萌宠与 部分 17 态动态鼠标光标实拍" /><br/>
+  <sub><b>全 7 款内置 3D 键鼠萌宠 &amp; 7×17 态动态鼠标光标</b> · Retina 2x 清晰键帽与清爽键鼠间距 · macOS &amp; Windows 原生生效（32–112px 实时缩放）</sub>
   <br/><br/>
   <img src="assets/showcase-companion-hud.png" width="100%" alt="VibePaw 无遮挡 AI HUD、密码框零穿模捂眼盾、3D 捏宠工坊与今日多维战报海报实拍" /><br/>
   <sub><b>四大核心体验实拍</b> · 稳态暖纸感双行 AI HUD（全角色自适应配色） · 密码框瞬间熔断捂眼 · 零基础 3D 捏宠工坊 · 今日多维 Vibe 战报海报</sub>
 </div>
+
+**源码版光标试玩**：[下载离线试验台](tools/cursor-lab/index.html) 后在浏览器打开，无需安装。尾迹、点击和拖选反馈只在体验区内展示；系统指针播放原生循环动画。已发布安装包以对应版本为准。
 
 ## 🔒 隐私与架构
 
@@ -73,10 +80,10 @@
 
 ## 📦 下载与进阶
 
-| 平台 | 国内高速直连 &amp; GitHub 下载（v1.9.2） | 说明 |
+| 平台 | 国内高速直连 &amp; GitHub 下载（v1.9.4） | 说明 |
 | :--- | :--- | :--- |
-| **macOS (Apple / Intel)** | **国内直连**：[**M 芯片**](https://dl.vibepaw.app/releases/v1.9.2/VibePaw_1.9.2_aarch64.dmg) · [**Intel**](https://dl.vibepaw.app/releases/v1.9.2/VibePaw_1.9.2_x64.dmg)<br/>**GitHub**：[M 芯片](https://github.com/Arongjun/VibePaw/releases/download/v1.9.2/VibePaw_1.9.2_aarch64.dmg) · [Intel](https://github.com/Arongjun/VibePaw/releases/download/v1.9.2/VibePaw_1.9.2_x64.dmg) | 拖入 Applications，支持 APFS 一键原地自动更新与 `LaunchAgent` 静默自启 |
-| **Windows 10 / 11 (x64)** | **国内直连**：[**Windows (.exe)**](https://dl.vibepaw.app/releases/v1.9.2/VibePaw_1.9.2_x64-setup.exe)<br/>**GitHub**：[Windows (.exe)](https://github.com/Arongjun/VibePaw/releases/download/v1.9.2/VibePaw_1.9.2_x64-setup.exe) | 原生 17 态 `.ani` 指针、左键托盘控制中心与静默自启；SmartScreen 点 **更多信息 → 仍要运行** |
+| **macOS (Apple / Intel)** | **国内直连**：[**M 芯片**](https://dl.vibepaw.app/releases/v1.9.4/VibePaw_1.9.4_aarch64.dmg) · [**Intel**](https://dl.vibepaw.app/releases/v1.9.4/VibePaw_1.9.4_x64.dmg)<br/>**GitHub**：[M 芯片](https://github.com/Arongjun/VibePaw/releases/download/v1.9.4/VibePaw_1.9.4_aarch64.dmg) · [Intel](https://github.com/Arongjun/VibePaw/releases/download/v1.9.4/VibePaw_1.9.4_x64.dmg) | 拖入 Applications，支持 APFS 一键原地自动更新与 `LaunchAgent` 静默自启 |
+| **Windows 10 / 11 (x64)** | **国内直连**：[**Windows (.exe)**](https://dl.vibepaw.app/releases/v1.9.4/VibePaw_1.9.4_x64-setup.exe)<br/>**GitHub**：[Windows (.exe)](https://github.com/Arongjun/VibePaw/releases/download/v1.9.4/VibePaw_1.9.4_x64-setup.exe) | 原生 17 态 `.ani` 指针、左键托盘控制中心与静默自启；SmartScreen 点 **更多信息 → 仍要运行** |
 | **免安装在线试玩 & 工坊** | [vibepaw.app](https://vibepaw.app) · [全平台直连](https://vibepaw.app/#downloads) · [3D 捏宠工坊](https://vibepaw.app/workshop) | 浏览器直玩 7 款 3D 宠与 16 套盲盒模板，短链或 `.vibepaw-pet.json` 1 秒导入桌面 |
 
 > **🍎 macOS 一键免「已损坏」直装**（自动识别 M 芯片 / Intel、免梯子下载并清除隔离属性）：

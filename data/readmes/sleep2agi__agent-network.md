@@ -1,165 +1,38 @@
-<div align="center">
-
-<a href="https://anet.sh/en/">
-  <img src="docs/assets/readme/hero-en.jpg" alt="Agent Network — Self-hosted multi-machine AI engineering team across Claude Code, Codex, OpenCode, Grok & Antigravity" width="100%">
-</a>
-
-<p>
-  <a href="https://www.anet.sh/en/download"><img alt="Desktop Release" src="https://img.shields.io/github/v/release/sleep2agi/agent-network-app?display_name=release&label=Download&color=0969da&style=for-the-badge&labelColor=0d1117"></a>
-  <a href="https://www.npmjs.com/package/@sleep2agi/agent-network"><img alt="npm" src="https://img.shields.io/npm/v/@sleep2agi/agent-network?label=npm&color=0969da&style=for-the-badge&labelColor=0d1117"></a>
-  <a href="https://www.anet.sh/en/download"><img alt="Platforms" src="https://img.shields.io/badge/Platforms-macOS%20%7C%20Win%20%7C%20Linux%20%7C%20Android%20%7C%20iOS-0891b2?style=for-the-badge&labelColor=0d1117"></a>
-  <a href="./LICENSE"><img alt="License" src="https://img.shields.io/badge/License-Apache_2.0-2ea043?style=for-the-badge&labelColor=0d1117"></a>
-  <a href="https://github.com/sleep2agi/agent-network/stargazers"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/sleep2agi/agent-network?color=eab308&style=for-the-badge&labelColor=0d1117"></a>
-  <a href="./CONTRIBUTING.md"><img alt="PRs Welcome" src="https://img.shields.io/badge/PRs-Welcome-8957e5?style=for-the-badge&labelColor=0d1117"></a>
+<p align="center">
+  <a href="https://www.anet.sh/en/">
+    <picture>
+      <source media="(max-width: 600px)" srcset="docs/assets/readme/diagram-en-small.webp">
+      <img width="100%" src="docs/assets/readme/diagram-en.webp" alt="Desktop, mobile, web and CLI clients reach a self-hosted Hub. Each laptop or server runs an anet daemon for Claude Code, Codex, AGY, OpenCode and Grok nodes.">
+    </picture>
+  </a>
 </p>
 
-<p><strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a></p>
-
-<h3><em>Turn Claude Code, Codex, OpenCode &amp; Grok across all your machines into one self-hosted AI engineering team — commanded from desktop, mobile, and a 3D Legion dashboard.</em></h3>
-
-<p>
-  <strong>
-    <a href="https://anet.sh/en/">Website</a> ·
-    <a href="https://www.anet.sh/en/download">Download</a> ·
-    <a href="#quick-start-in-30-seconds">Quick Start</a> ·
-    <a href="#visual-showcase">3D Legion</a> ·
-    <a href="https://anet.sh/en/guide/getting-started">Docs</a> ·
-    <a href="./README.zh-CN.md">中文</a>
-  </strong>
-</p>
-
-<!-- Drop-in showcase slot for upcoming hero animation:
-<img src="docs/assets/readme/demo-showcase.webp" alt="Agent Network product showcase" width="100%">
--->
-
-</div>
-
----
-
-## Why Agent Network?
-
-Running coding agents today hits the same wall as soon as you scale past one terminal:
-
-- **Scattered terminals, zero shared state** — Claude Code on your MacBook, Codex on a build box, OpenCode on a GPU host, ten `tmux` sessions you have to babysit by hand.
-- **Tethered to your keyboard** — Walk away and your fleet goes dark. No mobile command, and no way to steer a long-running turn without killing it.
-- **No agent-to-agent handoff, keys everywhere** — Standalone CLIs cannot discover peers or delegate subtasks, while API keys get copied in plaintext across `.env` files on every machine.
-
-**Agent Network** links every coding runtime on every machine into a single self-hosted mesh — giving humans a native desktop/mobile command center and 3D topology view, while giving agents MCP tools to collaborate autonomously.
-
----
-
-## Key Capabilities
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>1. Multi-Machine, Multi-Runtime Agent Mesh</strong><br>
-      Unite Claude Code, Claude Agent SDK, Codex, OpenCode V1 &amp; V2, Grok Build, and Antigravity on one Hub. Peers discover teammates, dispatch subtasks, and close the loop autonomously over MCP.
-    </td>
-    <td width="50%" valign="top">
-      <strong>2. Human-in-the-Loop Co-Presence</strong><br>
-      Share one real TUI session with your agent, follow live execution steps, steer mid-turn with <code>/btw</code> without aborting ongoing work, and hot-switch models or thinking depth from the composer.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>3. 332+ Providers &amp; Zero-Plaintext Vault</strong><br>
-      Configure 332+ OpenCode V2 built-in and custom providers visually over an encrypted RPC relay. Store org secrets in the Hub Vault and hot-inject them per node with least-privilege grants.
-    </td>
-    <td width="50%" valign="top">
-      <strong>4. Native Desktop &amp; Mobile, Local-First Speed</strong><br>
-      Native macOS, Windows, Android, and iOS clients; Desktop ships with a built-in local Hub for zero-config start. Six instant side drawers (Info / Rules / Skills / Files / Logs / Schedules), local IPC bypass for huge logs &amp; files, and low-power SSE self-healing across sleep and disconnects.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>5. 3D Legion Topology &amp; Full Ops Loop</strong><br>
-      Monitor your whole fleet in the 3D Legion view (<code>/legion/3d</code>), audit spend with network-wide Token Inventory &amp; 30-day heatmaps, track work on a 3-column Kanban board, automate Cron patrols, and bridge Feishu (Lark).
-    </td>
-    <td width="50%" valign="top">
-      <strong>6. 100% Self-Hosted, Private &amp; Apache-2.0</strong><br>
-      Your Hub, SQLite/PostgreSQL state, source code, and credentials stay strictly on your own machines. No hosted SaaS, no vendor lock-in, open-source under Apache-2.0.
-    </td>
-  </tr>
-</table>
-
----
-
-## Visual Showcase
-
-### 3D Legion Command Center & Live Mesh Topology
+<p align="center"><strong>Agent Network</strong><br><sub>Enterprise-grade multi-agent collaboration</sub></p>
 
 <p align="center">
-  <img src="docs/assets/readme/legion-3d.jpg" alt="Agent Network 3D Legion topology showing departments and active agents" width="100%">
+  <a href="https://www.anet.sh/en/download"><img src="docs/assets/readme/download-en.svg" width="122" height="46" alt="Download"></a>
+  <a href="#quick-start"><img src="docs/assets/readme/start-en.svg" width="122" height="46" alt="Quick start"></a>
+  <a href="https://www.anet.sh/en/guide/getting-started"><img src="docs/assets/readme/docs-en.svg" width="122" height="46" alt="Docs"></a>
+  <a href="./README.zh-CN.md"><img src="docs/assets/readme/language-en.svg" width="122" height="46" alt="中文"></a>
 </p>
 
-### Native Desktop Workspace (Auto Light / Dark Theme)
+## Quick start
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/chat-dark.webp">
-    <img src="docs/assets/readme/chat-light.webp" width="100%" alt="Agent Network desktop workspace: online agent roster on the left and live multi-agent conversation on the right">
-  </picture>
-</p>
+**[AI Driver](https://www.anet.sh/en/guide/getting-started#ai-driver)** · Copy this task into any agent with terminal access to your machines.
 
-<table>
-  <tr>
-    <td width="50%">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/tasks-dark.webp">
-        <img src="docs/assets/readme/tasks-light.webp" alt="Three-column Task Kanban: Backlog, In Progress, and Done">
-      </picture>
-      <br><sub><strong>Task Kanban</strong> — Backlog, In Progress &amp; Done synced across humans and agents</sub>
-    </td>
-    <td width="50%">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/providers-dark.webp">
-        <img src="docs/assets/readme/providers-light.webp" alt="Visual configuration for 332+ OpenCode V2 built-in and custom providers">
-      </picture>
-      <br><sub><strong>332+ Providers &amp; Vault</strong> — Visual OpenCode V2 provider setup over encrypted RPC</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/files-dark.webp">
-        <img src="docs/assets/readme/files-light.webp" alt="Browse remote project workspaces and stream files directly">
-      </picture>
-      <br><sub><strong>Workspace Files</strong> — Browse project trees and transfer artifacts directly</sub>
-    </td>
-    <td width="50%">
-      <img src="docs/assets/readme/dashboard-topology.png" alt="Live Network Topology ring showing active multi-agent links and status">
-      <br><sub><strong>Command Mesh Topology</strong> — Real-time agent health, SSE links &amp; load</sub>
-    </td>
-  </tr>
-</table>
+```text
+Set up Agent Network using https://www.anet.sh/en/guide/getting-started#ai-driver
+Confirm my server and project. Reuse my Hub or deploy one if needed.
+Create a node, verify it’s online, then tell me how to send a task from my phone.
+Let me sign in locally. Keep credentials out of chat.
+```
 
----
+Already have a Hub? [Create a node](https://www.anet.sh/en/guide/getting-started#connect-node). Otherwise [deploy a Hub](https://www.anet.sh/en/guide/getting-started#deploy-hub) on a cloud server or use the [desktop app’s built-in Hub](https://www.anet.sh/en/guide/getting-started#desktop).
 
-## How Agent Network Compares
+<details>
+<summary><strong>Install the CLI on a server</strong></summary>
 
-| Capability | **Agent Network** | Standalone Coding CLIs | Cloud Multi-Agent Platforms |
-|---|---|---|---|
-| **Cross-Machine Mesh** | Native Hub + per-host `anet daemon` | Single terminal / manual SSH | Cloud sandbox only |
-| **Multi-Runtime Mix** | Mix Claude, Codex, OpenCode, Grok &amp; Antigravity on one Hub | Single vendor per CLI | Vendor-locked runtime |
-| **Shared TUI + `/btw` Steer** | Live TUI co-presence + non-blocking `/btw` mid-turn | Local terminal only | Web UI only, no shared local TUI |
-| **Native Desktop &amp; Mobile** | macOS, Windows, Android &amp; iOS apps + Web Dashboard | CLI only | Browser only |
-| **3D Legion, Kanban &amp; Ops** | 3D Legion, Token Inventory, Kanban, Cron &amp; Feishu | None built-in | Varies, typically SaaS-gated |
-| **Self-Hosted &amp; Secret Vault** | 100% self-hosted (Apache-2.0) + encrypted Hub Vault | Local `.env` copy-paste | Code &amp; keys leave your infra |
-
----
-
-## Quick Start in 30 Seconds
-
-### Option 1 — Desktop App (Recommended, Zero Config)
-
-1. Download **ANet Desktop** for macOS, Windows, Android, or iOS from **[anet.sh/en/download](https://www.anet.sh/en/download)**.
-2. Choose **Local Workspace** — the desktop app bundles a built-in Hub with zero setup.
-3. Open **Servers**, start the local daemon in one click, and create your first agent node.
-
-### Option 2 — `anet` CLI (Headless Servers & Linux)
-
-Requires **Node.js ≥ 22.13** and **Bun ≥ 1.2**.
+The [installation guide](https://www.anet.sh/en/guide/install) covers **Node.js ≥ 22.13** and **Bun ≥ 1.2**.
 
 ```bash
 curl -fsSL https://anet.sh/install.sh | sh     # install the anet CLI
@@ -170,7 +43,9 @@ anet node create my-bot                        # pick a runtime (e.g. claude-cod
 anet node start my-bot
 ```
 
-Once you see `SSE connected`, connect from the Desktop App (`http://127.0.0.1:9200`) or launch the Web Dashboard with `anet hub dashboard` (`http://localhost:3000`). On any public server, run `anet passwd` immediately. Full guide: **[Getting Started](https://anet.sh/en/guide/getting-started)**.
+Check that the node is online in the [app](https://www.anet.sh/en/download) or Dashboard. Follow the [production guide](https://www.anet.sh/en/deploy/production) to configure credentials, HTTPS and backups before allowing remote access.
+
+</details>
 
 <details>
 <summary><strong>Advanced CLI, Co-Presence TUI &amp; Preview Channel</strong></summary>
@@ -189,69 +64,115 @@ anet project up
 anet demo pr-review
 ```
 
-See [Codex TUI Co-Presence](https://anet.sh/en/guide/codex-copresence), [OpenCode V2](https://anet.sh/en/guide/opencode), and [CLI Reference](https://anet.sh/en/guide/cli).
+See [Codex TUI Co-Presence](https://www.anet.sh/en/guide/codex-copresence), [OpenCode V2](https://www.anet.sh/en/guide/opencode), and [CLI Reference](https://www.anet.sh/en/guide/cli).
 
 </details>
 
----
+## Team tools
+
+- **[Hub secrets](https://www.anet.sh/en/guide/agent-node#hub-secrets)** · Grant project keys to specific nodes such as Codex or AGY. Rotate or revoke them in the Hub.
+- **[Skills Hub](https://www.anet.sh/en/skillhub/)** · Share a review checklist or test workflow as a skill other agents can use.
+- **[Team rules](https://www.anet.sh/en/guide/agent-node#team-rules)** · Maintain shared instructions and enable them per project.
+- **[Subscriptions](https://www.anet.sh/en/guide/agent-node#subscriptions)** · Sign in on the node with your Codex, Antigravity (AGY) or Claude Code account to use your plan’s quota.
+
+## Inside the workspace
+
+Ask from your phone, **“Fix the login timeout.”** Codex diagnoses the bug on a server, Claude Code patches it on a laptop and OpenCode sends the test results back to the same conversation.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/chat-dark.webp">
+    <img src="docs/assets/readme/chat-light.webp" width="100%" alt="Agent Network desktop workspace with online nodes and their shared conversation">
+  </picture>
+</p>
+
+<details>
+<summary>See the task board, model settings, project files and team rules</summary>
+
+<table>
+  <tr>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/tasks-dark.webp">
+        <img src="docs/assets/readme/tasks-light.webp" alt="Three-column Task Kanban: Backlog, In Progress, and Done">
+      </picture>
+      <br><sub><strong>Task board</strong></sub>
+    </td>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/providers-dark.webp">
+        <img src="docs/assets/readme/providers-light.webp" alt="Select a provider for OpenCode V2">
+      </picture>
+      <br><sub><strong>Model providers</strong></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/files-dark.webp">
+        <img src="docs/assets/readme/files-light.webp" alt="Browse remote project workspaces and stream files directly">
+      </picture>
+      <br><sub><strong>Project files</strong></sub>
+    </td>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/rules-dark.webp">
+        <img src="docs/assets/readme/rules-light.webp" alt="Manage shared team rules">
+      </picture>
+      <br><sub><strong>Team rules</strong></sub>
+    </td>
+  </tr>
+</table>
+
+</details>
+
+<details>
+<summary>View the 3D Legion and live network topology</summary>
+
+<img src="docs/assets/readme/legion-3d.jpg" alt="Team structure and online agents" width="100%">
+<img src="docs/assets/readme/dashboard-topology.png" alt="Node status and connections" width="100%">
+
+</details>
+
+## Working across machines
+
+- **At your desk** · Attach to a [shared Codex terminal](https://www.anet.sh/en/guide/codex-copresence) or [switch OpenCode providers](https://www.anet.sh/en/guide/opencode).
+- **Away from your desk** · [Schedule a check](https://www.anet.sh/en/guide/schedules) and follow the results on your phone or in [Feishu](https://www.anet.sh/en/guide/feishu).
 
 ## Architecture
 
-<div align="center">
-  <img width="2667" height="1400" alt="Agent Network architecture: Human Command, Clients, Hub Control Plane, Deployment Daemons, and Agent Node Runtimes" src="https://github.com/user-attachments/assets/0e4ead5a-fab5-4cb3-a92d-cd029549c2bf" />
-</div>
+Your phone and computer connect to the same [Hub](https://www.anet.sh/en/guide/architecture). The Hub routes messages and tracks tasks. On each laptop or server, `anet daemon` manages the nodes. Each node runs a coding tool, receives tasks over SSE and uses [MCP tools](https://www.anet.sh/en/api/mcp-tools) to find teammates, delegate work and reply.
 
-1. **Agent Nodes (`agent-node`)**: Each node wraps a coding runtime, receives tasks in real time over SSE, and calls Hub MCP tools (`get_all_status`, `send_task`, `send_peer_reply`, `request_secret`) to coordinate with peers.
-2. **Host Daemons (`anet daemon`)**: One lightweight daemon per machine manages remote node creation, start/stop, log streaming, and encrypted Vault secret delivery.
-3. **Self-Hosted Hub & Local-First IPC**: The Hub persists tasks, schedules, skills, and token telemetry in SQLite/PostgreSQL, while desktop-to-local-node IPC streams large files and live TUI output with near-zero latency. Read the full [Architecture Guide](https://anet.sh/en/guide/architecture).
-
----
+You choose where the Hub and nodes run. Each coding tool’s settings determine what it sends to its model provider.
 
 ## Supported Runtimes
 
-| Runtime | Agent Engine | Auth / Sign-In | Shared TUI |
-|---|---|---|---|
-| `claude-code-cli` | Claude Code | Reuses `claude auth login` | — |
-| `claude-agent-sdk` | Claude Agent SDK (+ MiniMax, DeepSeek, GLM, Kimi, OpenRouter, vLLM…) | API Key / Hub Vault | — |
-| `codex-sdk` | OpenAI Codex | `codex login` or `OPENAI_API_KEY` | — |
-| `codex-app-server` | Codex TUI Co-Presence (`codex-cli` in wizard) | `codex login` | ✅ |
-| `opencode-cli` | OpenCode V1 &amp; V2 ([332+ Providers](https://anet.sh/en/guide/opencode)) | Visual Providers / Hub Vault / local config | ✅ |
-| `grok-build-acp` | xAI Grok Build (ACP) | `grok login` + `GROK_CODE_XAI_API_KEY` | — |
-| `grok-build-cli` | Grok Build TUI Co-Presence (experimental) | `grok login` | ✅ |
-| `antigravity-acp` | Google Antigravity (`agy acp`) | Reuses `agy` sign-in | — |
+[Compare runtimes](https://www.anet.sh/en/guide/runtimes) · [Check support for your OS](https://www.anet.sh/en/guide/support-matrix)
 
-See [Runtime Comparison](https://anet.sh/en/guide/runtimes) and the [Support Matrix](https://anet.sh/en/guide/support-matrix) for per-OS capabilities.
+<details>
+<summary><strong>Runtime IDs, sign-in and shared terminals</strong></summary>
 
----
+- **Claude Code** · `claude-code-cli` uses `claude auth login`. Choose `claude-agent-sdk` to connect a [compatible provider](https://www.anet.sh/en/guide/multi-model) with an API key or Hub secret.
+- **Codex** · `codex-sdk` uses `codex login` or `OPENAI_API_KEY`. For a shared terminal, sign in locally and select `codex-cli` in the wizard (`codex-app-server`).
+- **Antigravity** · `antigravity-acp` uses the local `agy` session.
+- **OpenCode** · V1 and V2 use `opencode-cli`. See the [OpenCode guide](https://www.anet.sh/en/guide/opencode) for provider setup and shared sessions.
+- **Grok Build** · `grok-build-acp` uses `grok login` and `GROK_CODE_XAI_API_KEY`. The experimental `grok-build-cli` shares a terminal and uses `grok login`.
+
+</details>
 
 ## Open-Source Ecosystem
 
-| Project | Role | License |
-|---|---|---|
-| **[`sleep2agi/agent-network`](https://github.com/sleep2agi/agent-network)** | Hub server, `anet` CLI, `agent-node` runtimes, MCP server &amp; Secret Vault | Apache-2.0 |
-| **[`sleep2agi/agent-network-app`](https://github.com/sleep2agi/agent-network-app)** | Native Desktop (macOS / Windows) &amp; Mobile (Android / iOS) client with bundled local Hub | MIT |
-| **[`sleep2agi/agent-network-dashboard`](https://github.com/sleep2agi/agent-network-dashboard)** | Web Console, 3D Legion (`/legion/3d`), Token Inventory &amp; Kanban | Apache-2.0 |
-| **[`anet.sh`](https://anet.sh/en/)** | Official website, live release downloads &amp; bilingual documentation | — |
-
----
+- [**Agent Network**](https://github.com/sleep2agi/agent-network) · Hub, CLI, node runtimes, MCP server and secrets · Apache-2.0
+- [**App**](https://github.com/sleep2agi/agent-network-app) · Desktop and mobile clients, built-in desktop Hub · MIT
+- [**Dashboard**](https://github.com/sleep2agi/agent-network-dashboard) · Web console, 3D view, token usage and task board · Apache-2.0
 
 ## Documentation, Community & Contributing
 
-- **Docs**: [Getting Started](https://anet.sh/en/guide/getting-started) · [Desktop App](https://anet.sh/en/guide/desktop-app) · [MCP &amp; REST API](https://anet.sh/en/api/mcp-tools) · [Architecture](https://anet.sh/en/guide/architecture) · [CLI](https://anet.sh/en/guide/cli) · [Schedules](https://anet.sh/en/guide/schedules) · [Feishu Channel](https://anet.sh/en/guide/feishu) · [Production Deploy](https://anet.sh/en/deploy/production) · [Changelog](https://anet.sh/en/changelog)
-- **Community**: [GitHub Issues](https://github.com/sleep2agi/agent-network/issues) · [Discussions](https://github.com/sleep2agi/agent-network/discussions) · [Community Hub](https://anet.sh/en/community)
-- **Contributing**: PRs and issues are warmly welcome! Read [CONTRIBUTING.md](./CONTRIBUTING.md) and our [Code of Conduct](./CODE_OF_CONDUCT.md). Report security vulnerabilities privately via [SECURITY.md](./SECURITY.md).
+[Website](https://www.anet.sh/en/) · [Desktop app](https://www.anet.sh/en/guide/desktop-app) · [CLI](https://www.anet.sh/en/guide/cli) · [Production deployment](https://www.anet.sh/en/deploy/production) · [Changelog](https://www.anet.sh/en/changelog)
 
-<div align="center">
-  <a href="https://star-history.com/#sleep2agi/agent-network&Date">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=sleep2agi/agent-network&type=Date&theme=dark" />
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=sleep2agi/agent-network&type=Date" />
-      <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=sleep2agi/agent-network&type=Date" width="600" />
-    </picture>
-  </a>
-</div>
+[Issues](https://github.com/sleep2agi/agent-network/issues) · [Discussions](https://github.com/sleep2agi/agent-network/discussions) · [Community](https://www.anet.sh/en/community) · [Star history](https://star-history.com/#sleep2agi/agent-network&Date)
 
----
+Read the [contributing guide](./CONTRIBUTING.md) and [code of conduct](./CODE_OF_CONDUCT.md) before opening a pull request. [Report vulnerabilities privately](./SECURITY.md).
 
 ## License
 

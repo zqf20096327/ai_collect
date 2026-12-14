@@ -51,6 +51,8 @@ A .deb or .rpm install, and macOS, ask first. See [Updates](docs/GUIDE.md#update
   above the message box: whether each is working, waiting on a long command
   or quiet, the step it is in, and what it has done so far. Prompter also recognizes commands and patches
   wrapped in Codex `exec` calls, and labels waits for terminal output.
+- **[Codex progress updates](docs/GUIDE.md#codex-progress-updates)** can
+  highlight key decisions or explain each step as Codex works.
 - **Questions and permission prompts are cards in the reply.** Answer with a
   click: allow once, for the turn, always, or deny with a reason.
 - **Chat or terminal, same session.** Ctrl+` switches to the CLI in a real
@@ -113,12 +115,16 @@ working time per day, model and provider.
 
 - **Split view**: two chats side by side, each with its own model and reply.
 - **Terminal and browser panes** next to the chat, for your shell and your dev
-  server. A command in a reply has a Run button that runs it in the terminal.
+  server. Press F5 in the browser to reload the active tab. A command in a
+  reply has a Run button that runs it in the terminal.
 - **Agents that wait**: an agent can wait for a build, a CI run or a timer and
   is woken when it is done. A reply keeps running when Prompter restarts.
 - **Built-in MCP server**: agents can use the browser and terminal panes, and
   any MCP client can look at and drive Prompter itself (`prompter --mcp`, see
   [MCP](docs/MCP.md)).
+- **[Dictation](docs/GUIDE.md#dictation)** with your choice of local Whisper
+  model. Your draft updates as you speak, even when Prompter is minimized.
+  Right-click the microphone to change models.
 - **On-device model** (optional): a small local model names chats and suggests
   replies, without a request on your plan.
 - **Themes** in dark and light, see [Themes](docs/THEMES.md).

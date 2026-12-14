@@ -50,9 +50,12 @@ and report bugs in the[[https://fossil.lambda-symbolics.com][Fossil bug tracker]
 
 Support us using Ko-Fi at [[https://ko-fi.com/lambdasymbolics]].
 
+*Paid setup and support for teams.* Lambda Symbolics OÜ can set up and
+customize Autolith for your usecase. We also offer ongoing support on retainer.
+Email Lukáš at [[mailto:lukas@lambda-symbolics.com][lukas@lambda-symbolics.com]].
+
 * Sections
 
-- [[file:docs/clanker-guide.org][Clanker guide]]
 - [[file:docs/architecture.org][Architecture]]
 - [[file:docs/skills.org][Skills]]
 - [[file:docs/mcp.org][MCP]]
@@ -122,6 +125,11 @@ If you want to pull an update, you can do so easily:
 #+END_SRC
 
 Or do *autolith update* in your shell.
+
+* Supporters
+[[file:docs/manic-systems-logo.svg]]
+
+[[https://manic.systems][Manic Systems]] and [[https://github.com/amaanq][@amaanq]] for providing us with CI runners
 
 * Friends of Autolith
 | [[https://github.com/yogthos/samizdat/][samizdat]]       | [[https://github.com/browep/cl-sm-harness][sm-harness]]  |

@@ -8,7 +8,7 @@
 
 A local-first native LaTeX and Typst workspace for macOS, with your papers, your co-authors and an AI agent in the same window
 
-[Download](https://github.com/lattice-writer/lattice/releases/latest)&emsp;[Try it in your browser](https://lattice-writer.github.io/lattice/demo/)&emsp;[User guide](docs/guide/README.md)&emsp;[Website](https://lattice-writer.github.io/lattice/)&emsp;[Watch the film](https://lattice-writer.github.io/lattice/#film)&emsp;[Release notes](https://github.com/lattice-writer/lattice/releases)&emsp;[Developer docs](docs/README.md)&emsp;[Issues](https://github.com/lattice-writer/lattice/issues)&emsp;[中文](README.zh-CN.md)&emsp;[Türkçe](README.tr.md)
+[Download](https://github.com/lattice-writer/lattice/releases/latest)&emsp;[Try it in your browser](https://lattice-writer.github.io/lattice/demo/)&emsp;[User guide](https://lattice-writer.github.io/lattice/guide/)&emsp;[Website](https://lattice-writer.github.io/lattice/)&emsp;[Watch the film](https://lattice-writer.github.io/lattice/#film)&emsp;[Release notes](https://github.com/lattice-writer/lattice/releases)&emsp;[Developer docs](docs/README.md)&emsp;[Issues](https://github.com/lattice-writer/lattice/issues)&emsp;[中文](README.zh-CN.md)&emsp;[Türkçe](README.tr.md)
 
 [![Release](https://img.shields.io/github/v/release/lattice-writer/lattice?style=flat-square&label=release&color=556324)](https://github.com/lattice-writer/lattice/releases/latest)
 [![CI](https://img.shields.io/github/actions/workflow/status/lattice-writer/lattice/ci.yml?branch=main&style=flat-square&label=checks)](https://github.com/lattice-writer/lattice/actions/workflows/ci.yml)
@@ -41,6 +41,7 @@ Start a project from a NeurIPS, ICML, ICLR, ACL, CVPR (including rebuttal), AAAI
 **Export for arXiv** writes one ZIP that builds on its own.
 Open the built-in **Terminal** panel (`⌃\``) to run your login shell in the project folder, search scrollback, or run code files with `⌘R`.
 Dock any panel anywhere, switch between Writing, Reading and Bibliography layouts, or save your own workspaces.
+Web links you follow open in your default browser, or in a **Browser panel** docked beside the editor and PDF, which keeps its own sign-ins (Settings › Editor & builds › Open links in).
 
 ## Revise
 
@@ -58,7 +59,7 @@ Or connect your own OpenAI- or Anthropic-compatible API in Settings › Agent �
 Lattice comes with no model and no AI subscription of its own.
 The agent reads your project and papers, fixes build errors and edits files; every change shows as a diff you can review or undo.
 It can also use the MCP servers you add to that CLI, such as Zotero or Heptabase: see [Zotero, Heptabase and the Agent panel](docs/zotero-and-notes.md).
-Going the other way, one click in Settings › Agent › MCP connects any external agent on your Mac—such as Claude Code, Codex or Cursor—to Lattice's own tools over MCP: see [A CLI with Lattice's tools](docs/guide/agent-cli.md).
+Going the other way, one click in Settings › Agent › MCP connects any external agent on your Mac, Windows or Linux computer—such as Claude Code, Codex or Cursor—to Lattice's own tools over MCP (Windows and Linux offer 14 of the tools): see [A CLI with Lattice's tools](docs/guide/agent-cli.md).
 
 ## Research
 

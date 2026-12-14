@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-checkpoint-rewind/main/docs/assets/dsh-checkpoint-rewind-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-checkpoint-rewind/main/docs/assets/dsh-checkpoint-rewind-hero-zh-light.webp" width="100%" alt="dsh-checkpoint-rewind 横幅：回到任意一步——工作区、配置、会话三态检查点，一条经批准的命令回退；右侧是设置页的检查点时间线：保护 / 自动 / 手动三行、三态对比与复制 /rewind 入口">
-</picture>
+<a href="https://raw.githubusercontent.com/PerryLink/dsh-checkpoint-rewind/main/docs/assets/dsh-checkpoint-rewind-hero-real.png"><img src="https://raw.githubusercontent.com/PerryLink/dsh-checkpoint-rewind/main/docs/assets/dsh-checkpoint-rewind-hero-real.png" width="100%" alt="真实截图：DeepSeek Harness Web UI 的设置 → 检查点时间线——插件在临时 git 工作区里真实捕获的 4 个检查点：3 条 manual（docs update / add mul helper / baseline before refactor）与 1 条 auto，每行带真实 tree SHA、文件/字节计数与恢复入口"></a>
+
+*真实截图（2026-12-13，DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI，1440×900）：设置 → 检查点，插件在临时 git 工作区里真实捕获的 4 个检查点（3 manual + 1 auto），顶部合计 618 B 存储。采集命令、选择器与断言见 <a href="capture.json">capture.json</a>；此前的双主题示意 hero webp 仍保留在 `docs/assets/`，不再被 README 引用。*
 
 # dsh-checkpoint-rewind
 
-当前版本 `0.6.42`。
+当前版本 `0.6.44`。
 
 **把「回到第 N 步」变成一条命令——工作区、配置、会话三态检查点，经确认后一次回滚。**
 
@@ -40,9 +39,9 @@ dsh plugin --profile <name> add dsh-checkpoint-rewind
 
 ## 它是什么
 
-![dsh-checkpoint-rewind 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-checkpoint-rewind/main/docs/assets/dsh-checkpoint-rewind-demo.gif)
+![dsh-checkpoint-rewind 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-checkpoint-rewind/main/docs/assets/dsh-checkpoint-rewind-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 `dsh-checkpoint-rewind` 捕获一个**三态统一检查点**——工作区、会话游标与插件配置——并用一条经批准的命令恢复其中一个或全部。工作区快照优先走无副作用的 git 原语（`stash create` / `commit-tree`），非 git 目录（以及尚无 HEAD 的仓库）自动降级为带硬链接复用的增量 `copy` 快照。会话回退不截断原会话：它从检查点边界 fork 出一个新的子会话，原会话保留完整历史。变更工具执行前、自动间隔、手动 `/checkpoint` 以及每次回退前都会自动捕获；设置页还提供一条带逐行 diff 的检查点时间线。
 
@@ -400,7 +399,7 @@ git-provider 快照不持有任何 ref。它们在设计上是未引用的 `stas
 
 | 维度 | 状态 |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.2.2-rc.4`（GitHub tag，2026-11-18 已核验；npm 钉号 `0.1.7-rc.2`，peer 依赖范围 `>=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.2-0 <0.3.0`）（2026-11-18 已适配）：宿主删除了 `@deepseek-ai/dsh-settings-file`，并把 `ctx.settings` 的命名空间注册面换成 `SettingsForms` —— 它把每个 Loader 条目的 `Config` 投影成设置页表单、编辑落到 profile patch；插件配置字段因此标为 `volatile()` 并按当前值读取，typert strict codec 只保留 `create()` 工厂，回退通知改用自己的消息来源 `kind`。`0.1.5-rc.2`/`0.1.6-alpha.2` 宿主仍走旧的 `settings.register` 路径。2026-11-18 已针对 `dsh-v0.1.7-alpha.1` 检出版核验（alpha.1 类型面 typecheck + 全量单测 + 组装式 headless 集成）。 |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1`（GitHub tag，2026-12-12 已核验；npm 钉号 `0.3.0-rc.1`，peer 依赖范围 `>=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.2-0 <0.3.0`）（2026-11-18 已适配）：宿主删除了 `@deepseek-ai/dsh-settings-file`，并把 `ctx.settings` 的命名空间注册面换成 `SettingsForms` —— 它把每个 Loader 条目的 `Config` 投影成设置页表单、编辑落到 profile patch；插件配置字段因此标为 `volatile()` 并按当前值读取，typert strict codec 只保留 `create()` 工厂，回退通知改用自己的消息来源 `kind`。`0.1.5-rc.2`/`0.1.6-alpha.2` 宿主仍走旧的 `settings.register` 路径。2026-11-18 已针对 `dsh-v0.1.7-alpha.1` 检出版核验（alpha.1 类型面 typecheck + 全量单测 + 组装式 headless 集成）。 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | 平台 | 全部（宿主命令 + 监听器；通过 settings 能力提供可选设置页时间线） |
 | 模型 | 任意（不调用模型 —— 快照与恢复是确定性的） |
@@ -439,7 +438,7 @@ npm run lint               # oxlint
 | `client/` | 设置页时间线（浏览器半） |
 | `cordis.patch.yml` | bundle 声明：`insert` checkpoint-rewind 行 |
 | `test/` | 单测 + `test/integration/` 组装式集成验证 |
-| `docs/assets/` | README 配图（hero 横幅 + 深浅双版结构图） |
+| `docs/assets/` | README 配图（真实截图 hero + 深浅双版结构图；旧双主题示意 hero 仅存档） |
 | `scripts/` | 机械门禁 + README 配图生成脚本 |
 | `ARCHITECTURE.md` | 三角色 seam 架构图与全部设计决策 |
 

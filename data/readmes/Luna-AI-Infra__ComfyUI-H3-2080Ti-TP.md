@@ -33,6 +33,13 @@ This experimental custom-node pack builds on [Comfy-H3-MultiStream](https://gith
 
 An explicit experimental `performance-disk-packs.json` preset moves host packs into reclaimable disk mappings without changing precision. It requires a scratch directory and trades speed for host-memory capacity; the default performance preset stays pinned. See its validation scope and rollback in the host-memory guide.
 
+E107 adds an opt-in `performance-memory-balanced.json` profile: keep fast pinned
+backbone packs and GPU prefetch, release completed Qwen packs, and discard
+superseded weights in the private staged VAE. Auto selection accounts for cgroup
+limits and available memory; it needs no extra disk pack copies. The original
+input models/precision remain intact. Latest-candidate full generation and throughput
+validation stopped at a monitor failure; see [policy, limits and rollback](docs/HOST_MEMORY.md).
+
 - **TP2 for the H3 transformer:** INT8 ConvRot linear layers, direct event-driven GPU-to-GPU exchange, chunked activation communication, and grouped double-buffered weight streaming.
 - **Reuse instead of repacking:** immutable canonical CPU packs survive changes in token count; `auto_tokens` chooses bounded GPU groups/slots. This helps repeated jobs with different video lengths.
 - **Faster conditioning:** Qwen H3 GGUF CPU streaming/TP2, plus a separate reference-encoder DP node for eligible multi-reference inputs.
@@ -200,3 +207,91 @@ speed default and existing auto preset remain unchanged. CPU storage/budget
 checks do not establish GPU parity, full-generation capacity or a speedup.
 Rollback: stop the candidate process, select the original preset, unset host-pack
 variables and restart. Scratch is process-private, not a reusable model cache.
+
+### E107 validation status (12 December 2026)
+
+Variant f93cbe2 completed one 5-second 480p request under a 64GiB/no-swap cgroup: 1007.990s cold E2E including NAS reads and initial packing, 10.26–10.91s for each packed 50-block execution, and 17.885s video VAE. It closed 15.525GiB of owned Qwen packs and discarded 4.502GiB of private VAE sources, with no OOM or new Xid. This is not physical-64GB certification or a warm-throughput claim.
+
+Candidate 6ee8bfa bounds language-pack capacity to 0.576GiB versus 14.412GiB, uses meta layout scanning and an explicit cache policy. Actual conditioning SHA256 matches the completed variant. Initial-noise records were empty and do not establish noise parity. Its independent monitor stopped during backbone preparation when a GPU-process query exceeded 10 seconds; full sampling and warm throughput remain unmeasured. No automatic retry, publishing or default change followed. See [sanitized validation](docs/validation/E107-host-lifecycle.json).
+
+
+### E108: SSD and constrained-memory follow-up (12 December 2026)
+
+With all five checkpoints on a verified local SSD, the explicit registered-pinned allocator (39074f0) completed cold and first hot 5-second 480p requests under a 64GiB/no-swap cgroup: **589.795s / 225.583s E2E**. Hot conditioning, sampler and video VAE took 107.959 / 91.103 / 16.924 seconds. The next hot request stopped with GPU1 Xid13/43 and a CUDA illegal instruction; no allocator OOM/retry was observed. This is not queue-stability or physical-64GB certification. No matched speed-profile, longer-video or higher-resolution result is available. Optional exact file-backed VAE policies have two complete GPU videos but failed repeated-request acceptance; they are not defaults. Old empty noise/sampler records do not prove parity or finite intermediate latents; real decoded float-media checks remain valid. See [sanitized results](docs/validation/E108-ssd-memory.json).
+
+
+### Experimental source flush batching
+
+Optional `H3_HOST_SOURCE_FLUSH=batch` performs one final flush before committing
+file-backed original VAE sources; `per_tensor` remains the default. CPU byte,
+identity and failure-atomicity fixtures passed. The corrected `37d8d86` chain
+completed ten baseline generations; no isolated flush speedup is established.
+Increased transient dirty pages may affect RAM usage.
+This is not an established acceleration. See [host policies](docs/HOST_MEMORY.md).
+
+Linux mapped-source flushes now call synchronous `msync` with the Python GIL
+released. This preserves the completed-write barrier and error propagation
+while allowing monitoring threads to run during SSD I/O; no safety timeout is
+relaxed. Seventeen Linux CPU checks and ten protected baseline generations
+passed; see the dated acceptance update below.
+
+Optional `H3_HOST_VAE_KEEP_GPU=1` in compact mode retains exact prepared decoder
+shards on GPU after a successful decode, then releases their CPU pack copies.
+Oversized donated buffers are compacted first. This targets the observed 8GiB
+CPU pinned reserve at the cost of about 2.3GiB per GPU between requests. It can
+reduce available sampler VRAM; admission reserves 2GiB before compaction and
+does not catch/retry allocation errors. Full pack bytes matched and host reserve
+fell 40→32GiB, but hot reuse failed with GPU1 Xid13/43. Keep it off; see
+[host policy](docs/HOST_MEMORY.md).
+
+`H3_HOST_QWEN_RELEASE_VISION=1` separately frees the compact encoder's CPU vision
+pack after its H2D event completes. GPU bytes/layout remain for later reference
+images in the same request; original parameters are restored normally. This
+targets its ~2GiB transient pinned reserve during language encoding. CPU actual
+forward/reuse/failure tests pass; GPU validation is pending. Default is off.
+
+### E108: measured file-backed follow-up
+
+Candidate `06f50f3` completed cold/hot1 videos under a 64GiB/no-swap quota in **764.122 / 294.549 seconds**. Sampled anonymous peak fell from 63.247 to 46.667GiB, but low-loss end-to-end speed was not achieved: hot conditioning/sampler/video VAE took 159.434 / 107.655 / 17.895 seconds. Hot2 again stopped at its fifth step with GPU1 Xid13/43 and an illegal instruction. Passing four short resident dense-Flash/no-LoRA block diagnostics does not certify production Kitchen/LoRA/streaming reuse. The corrected collector proves nonempty noise/conditioning parity across three requests, eight finite callbacks per success and four before failure; both completed media decode. Same-input repeats differ: sampled raw-frame PSNR 21.530dB, audio RMSE 0.005296. The cause is unresolved; do not claim lossless output or subjective quality. This optional policy is not a speed default; matched speed/long/high-resolution tests remain unrun. See [sanitized evidence](docs/validation/E108-ssd-memory.json).
+
+### 2026-12-13 memory-chain follow-up
+
+Candidate `37d8d86` completed ten protected generations at 200W/GPU. Hot E2E:
+480p/5s **133.192–136.474s** (128GiB), 480p/10s **279.081s** and
+1280×736/5s **297.027s** (128GiB). The 64GiB 480p/5s control completed in
+**248.950/272.095s**: encoding took 124.432/145.537s and reread about 16.66GB
+from SSD, while sampler/VAE remained about 96–99/18s. It runs, but the low-loss
+64GB target is incomplete. Different shapes/groups are not strict speed ratios.
+
+The optional GPU-VAE candidate `773c4a1` proved complete CPU/GPU pack byte
+parity and released measured host allocator reserve **40→32GiB**, then failed
+hot1 at its third sampling step with GPU1 Xid13/43 and an illegal instruction.
+No allocator OOM/retry was observed; the last GPU1 sample was 51°C with about
+8GB free VRAM. Cause is unresolved. Its cold success includes checksum and an
+extra decode and is not ordinary performance. Same-latent VAE outputs differ;
+no lossless claim. **Keep GPU VAE retention off; queue acceptance failed.**
+Vision-release `f219fd9`, 60GiB headroom and CUDA-event traces remain GPU-untested.
+New flags remain off by default. See [sanitized results](docs/validation/E108-memory-chain-20261213.json).
+
+### Experimental segmented VAE host packs (CPU validation only)
+
+`H3_HOST_VAE_SEGMENTED=1` (default `0`) requires `H3_HOST_MEMORY_PROFILE=compact`, `H3_HOST_PACK_STORAGE=pinned`, and `H3_HOST_VAE_PACK_STORAGE=inherit`. Restart to change it. CPU packs use power-of-two pinned chunks of at most 1GiB, copied into the original contiguous GPU layout on the existing copy stream. Tensor dtypes, computation, GPU residency and precision options are unchanged; no disk fallback is added. For the measured two pack sizes, requested chunk bytes total 4.515GiB instead of an 8GiB power-of-two allocator request, a potential 3.485GiB saving. This is size accounting, not measured GPU allocator/E2E performance. CPU tests exercise actual Pack construction/binding, cross-chunk fields, forward parity, repeated copies, ownership and failure propagation. More H2D calls may affect performance; GPU acceptance and physical-64GB/no-reread validation remain pending. Disable with `H3_HOST_VAE_SEGMENTED=0` and restart. Generic diagnostics must iterate `pack.host.chunks` rather than assuming a single CPU Tensor; GPU packs stay contiguous.
+
+## Memory presets and compatibility
+
+The original default launcher preset, performance math settings, reference workflows and GPU residency/group/slot settings are retained. Do not copy reduced-power or fixed-group diagnostic settings from a fault investigation into a normal setup. The default VAE GPU-retention policy is off, matching the original release; the failed experimental cache is never selected automatically.
+
+To select host lifecycle from effective RAM, including inherited container/service limits, explicitly use:
+
+```bash
+python scripts/launch_comfyui.py --comfyui /path/to/ComfyUI --config configs/performance-memory-auto.json
+```
+
+| Effective memory at startup | Auto host lifecycle | Notes |
+|---|---|---|
+| Total at least 160GiB and available at least 128GiB | speed | Original source/cache lifetime |
+| 64GB, 128GB, busy larger hosts, or unknown budget | compact | Bounded Qwen CPU packs, private VAE source release and phase cleanup; not a certified capacity limit |
+
+The auto preset keeps pinned RAM packs, original CPU VAE sources and the original GPU policy. It does not auto-enable SSD mappings, GPU VAE retention, vision early release or segmented VAE packs. Keeping sources in RAM still needs enough memory: 64GB without weight rereads or a throughput penalty is not certified. The completed 64GiB experiment used explicit file-backed original VAE sources, so its result cannot be attributed to this new RAM-only preset. Model checkpoint mmap/page-cache reads may still occur even with swap disabled.
+
+For manual control, copy the preset and set `H3_HOST_MEMORY_PROFILE` to `speed` or `compact`. Select `performance-memory-register.json` only to opt into registered-host allocation, or `performance-memory-ssd.json` with explicit scratch paths to opt into disk storage. Experimental `H3_HOST_VAE_SEGMENTED=1` and `H3_HOST_QWEN_RELEASE_VISION=1` remain independent, default-off CPU-validated options; review HOST_MEMORY.md before enabling. Config environment entries take precedence over inherited environment variables; edit a copied JSON for overrides. Restart after changing policy. To restore the original release behavior, select `configs/performance.json` in a fresh process with experimental H3_HOST_* variables unset. Presets do not alter driver, power limits or unrelated services.

@@ -9,6 +9,7 @@ Learn more and see demos at www.unswitch.com
 ## Key Capabilities & Privacy Principles
 
 - **Local-first data.** Chats, transcripts, memories, notes and files live in your local data folder. They can contain plaintext. Use full-disk encryption (FileVault, LUKS or BitLocker) and protect exported backups. Cloud models and connected apps can receive conversation context and files according to your permissions.
+- **Today** prepares a morning briefing and tracks decisions, meetings and [background goals](docs/connecting-apps.md#today-and-background-goals). Choose sources and timing, review progress, and enable private alerts on your desktop.
 - **Integrated notes:** Connect your Obsidian, Notion or let Unswitch manage your notes directly, all without leaving the app. Allow your agent to update your to-do lists, notes and anything else that is relevant to you.
 - **Computer use with "fast-forward":** Sometimes it is easier to show than tell. Computer use with fast-forward allows you to demonstrate on screen what task you are trying to complete, and let Unswitch take it from there, using your LLM model of choice (results vary by model).
 - **Cloud retention.** Unswitch requests Zero Data Retention routing and denies data collection for OpenRouter models. Connected services, including Composio and custom MCP servers, have their own policies. Check provider settings, logs and plan terms before sharing sensitive data.
@@ -19,48 +20,71 @@ Learn more and see demos at www.unswitch.com
 - **Offline voice, search, and chat models:** Whisper transcription, Kokoro-82M speech playback (`Apache-2.0`, GPL-free), `multilingual-e5-small` semantic search, optional `Qwen3.5-4B` **Local privacy check**, and optional local offline chat models (`llama-server`) verify pinned SHA-256 checksums on download and run offline in network-denied sandboxes.
 - **Encrypted secret vault.** The broker stores managed credentials in an AES-256-GCM vault. It uses macOS Keychain, Linux Secret Service, Windows DPAPI or a headless Linux master key. Hardware protection depends on the host.
 - **OS-enforced sandboxing:** Code execution runs inside a Gondolin Linux VM, while local file workers, document renderers, web/mail relays, local LLMs (`llama-server`), and local ML workers run as sibling OS-sandboxed processes (macOS Seatbelt / Linux Bubblewrap).
-- **Multilingual & extensible:** Ships in **English (`en`)** and **Português (Brasil) (`pt-BR`)**, with zero-code Markdown **Skills**, code-backed **Plugins**, and custom HTTP/stdio **MCP servers**.
+- **Multilingual & extensible:** Ships in **English (`en`)**, **Português (Brasil) (`pt-BR`)** and **Български (`bg`)**, with zero-code Markdown **Skills**, code-backed **Plugins**, and custom HTTP/stdio **MCP servers**.
 
 ## Quickstart
 
 ### Install, Update, and Uninstall (Recommended)
 
-Use a recent [GitHub CLI](https://cli.github.com/) with attestation support and sign in with `gh auth login` on github.com. Start in an empty directory. These commands download and verify the installer against the selected release tag and publishing workflow before running it. The installer checks the release manifest and archive digests. Updates also need GitHub CLI access.
+Prebuilt installs and updates use public downloads. You don't need Git, the GitHub CLI, or a GitHub account. Copy the command for your platform from [Get started](https://www.unswitch.com/#start) or run one of the blocks below from a trusted copy of the released version of this README.
 
-**macOS (Apple Silicon) and Linux (x64)**
+The commands check the installer against its pinned SHA-256 digest before running it. The installer checks the release signature with its embedded public key, then verifies each archive. If a check fails, stop and retry from a trusted copy of these instructions.
 
+<details>
+<summary>macOS (Apple Silicon) and Linux (x64)</summary>
+
+<!-- BEGIN verified install.sh -->
 ```sh
 (
   set -eu
-  repo=unswitch-agent/unswitch
-  tag=$(gh release view --repo "$repo" --json tagName --jq '.tagName')
-  gh release download "$tag" --repo "$repo" --pattern install.sh
-  gh attestation verify install.sh --hostname github.com --repo "$repo" \
-    --signer-workflow "$repo/.github/workflows/release.yml" \
-    --source-ref "refs/tags/$tag" --deny-self-hosted-runners
-  sh ./install.sh --version "$tag"
+  tag=v0.1.4
+  expected_sh=41ab2e60e79bcc8ac64d43c83d37eb61e00e530356b9f90ae7dd90fb18dbf9ba
+  dir=$(mktemp -d)
+  trap 'rm -f "$dir/install.sh"; rmdir "$dir"' EXIT
+  curl --proto '=https' --proto-redir '=https' -fsSL -o "$dir/install.sh" "https://github.com/unswitch-agent/unswitch/releases/download/$tag/install.sh"
+  if command -v sha256sum >/dev/null 2>&1; then
+    actual=$(sha256sum "$dir/install.sh")
+  else
+    actual=$(shasum -a 256 "$dir/install.sh")
+  fi
+  [ "${actual%% *}" = "$expected_sh" ] || { echo "Installer verification failed." >&2; exit 1; }
+  sh "$dir/install.sh" --version "$tag"
 )
 ```
+<!-- END verified install.sh -->
 
-**Windows (PowerShell, x64, WSL 2)**
+</details>
 
+<details>
+<summary>Windows (PowerShell, x64, WSL 2)</summary>
+
+<!-- BEGIN verified install.ps1 -->
 ```powershell
 & {
   $ErrorActionPreference = 'Stop'
-  $repo = 'unswitch-agent/unswitch'
-  $tag = gh release view --repo $repo --json tagName --jq '.tagName'
-  if ($LASTEXITCODE -ne 0 -or !$tag) { throw 'Could not resolve a release' }
-  gh release download $tag --repo $repo --pattern install.ps1
-  if ($LASTEXITCODE -ne 0) { throw 'Download failed' }
-  gh attestation verify install.ps1 --hostname github.com --repo $repo --signer-workflow "$repo/.github/workflows/release.yml" --source-ref "refs/tags/$tag" --deny-self-hosted-runners
-  if ($LASTEXITCODE -ne 0) { throw 'Installer verification failed' }
-  .\install.ps1 -Version $tag
+  $tag = 'v0.1.4'
+  $expectedPs1 = 'e6a5baabee3c0273c9dd92fe40f9aeabb4c83cb8a7cb557c3e938409a59aa3fc'
+  $file = Join-Path ([IO.Path]::GetTempPath()) ("unswitch-" + [guid]::NewGuid().ToString('N') + '.ps1')
+  try {
+    Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/unswitch-agent/unswitch/releases/download/$tag/install.ps1" -OutFile $file
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try {
+      $actual = [BitConverter]::ToString($sha.ComputeHash([IO.File]::ReadAllBytes($file))).Replace('-', '')
+    } finally {
+      $sha.Dispose()
+    }
+    if ($actual -ne $expectedPs1) { throw 'Installer verification failed.' }
+    & $file -Version $tag
+  } finally {
+    Remove-Item -LiteralPath $file -Force -ErrorAction SilentlyContinue
+  }
 }
 ```
+<!-- END verified install.ps1 -->
 
-Windows updates stop before switching versions if the managed WSL guest is incompatible. Use the verified Windows installer with `-FromSource -Version $tag` to rebuild it for the same release.
+</details>
 
-If a release predates attested installers, use a newer attested release or build from a trusted checkout. Source builds rely on your checkout and local toolchain.
+If you're upgrading from v0.1.1, run the new installer once to switch to account-free updates. Earlier updaters still use GitHub CLI verification. Windows stops before switching versions if the managed WSL guest is incompatible. Use the verified Windows installer with `-FromSource -Version $tag` to rebuild it for the same release. Source builds require a local toolchain.
 
 To install directly from a local clone on your machine:
 - **macOS & Linux** (prebuilt releases cover `darwin-arm64`, `linux-x64`, and Windows `wsl-x64`; pass `--from-source` on `darwin-x64` or `linux-arm64`): `sh ./install.sh --local-repo /path/to/unswitch`
@@ -93,7 +117,9 @@ npm start
 | Capability | How it works |
 |---|---|
 | **AI Models** | Connect **OpenRouter** (Zero Data Retention routing by default), **ChatGPT**, **Claude** (API key or local Claude Code CLI), **Google Gemini**, or **Local offline models** (`llama-server` with hardware fit guidance). |
-| **Connected Apps** | Connect Gmail, Outlook, Google Calendar/Docs/Sheets/Slides/Drive, OneDrive, Slack, Notion, or **Other apps** via **your own Composio account**, or connect **iCloud Mail/Calendar/Drive**, **Proton Mail Bridge**, and **Yahoo Mail** directly from this computer. |
+| **Connected Apps** | Search Connections by app, account or purpose. Connect Gmail, Outlook, Google Calendar/Docs/Sheets/Slides/Drive, OneDrive, Slack, Notion, [Google Meet, Microsoft Teams and Zoom](docs/connecting-apps.md#meetings-and-teams-chats) or **Other apps** through Composio. Connect **iCloud Mail/Calendar/Drive**, **Proton Mail Bridge** and **Yahoo Mail** directly from this computer. |
+| **[Messaging](docs/connecting-apps.md#messaging-on-this-computer)** | Chat with Unswitch through a dedicated Telegram bot. Choose when to approve reads of recent messages visible to your bot or a locally linked Signal account. |
+| **[OpenBudget](plugins/openbudget/README.md)** | Read balances and bank transactions across US accounts. With Investor, review holdings, trades and dividends. |
 | **Local Folders & Files** | Share specific host folders as **Read only**, **Ask me before each change** *(default)*, or **Allow changes without asking**. Unswitch also creates Word (`.docx`), Excel (`.xlsx`), PowerPoint (`.pptx`), PDF, and charts right inside chats (**Files** library). |
 | **Notes & Scheduled Tasks** | Use built-in Markdown **Notes**, connect an Obsidian vault or Notion, and turn any workflow into a recurring **Scheduled task** (Computer Use always stays off in schedules; actions needing approval pause with **Needs approval**). |
 | **Custom MCP (Advanced)** | Attach remote `https://`/loopback Streamable HTTP or offline guest stdio MCP servers under **Settings → Advanced → Custom MCP servers**. |
@@ -106,7 +132,7 @@ See [docs/connecting-apps.md](docs/connecting-apps.md) for app permissions, [doc
 ```text
 cli/            Cross-platform CLI wrapper (`unswitch`, `unswitch update`, `unswitch uninstall`)
 skills/         60 zero-code Markdown skills (+ locales/)
-plugins/        Code-backed plugins: podcast, standup, music, visuals, fastforward, browser, garmin, oura
+plugins/        Code-backed plugins: podcast, standup, music, visuals, fastforward, browser, garmin, oura, openbudget
 shared/         Brand config, i18n, local model catalog, WAV encoder, shared types
 server/         Hono runtime on loopback (127.0.0.1 and ::1, bound by the broker), Vault Broker,
                 Gondolin VM guest, local-llm, voice, memory, disclosure, and egress workers

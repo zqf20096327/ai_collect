@@ -150,6 +150,7 @@
 | **东方财富** | HTTP (datacenter / push2 / np-*) | 龙虎榜、限售解禁、板块行情、个股信息、**个股公告（含正文）/ 研报 / 7×24 快讯** |
 | **新浪财经** | HTTP | K 线历史、财报三表、**个股新闻稿 / 7×24 快讯** |
 | **同花顺** | HTTP (10jqka) | EPS 一致预期 |
+| **同花顺官方 API** | HTTP (`fuyao.aicubes.cn`) | K线、估值、三表、个股新闻/快讯、热榜、龙虎榜（需 API Key） |
 | **财联社** | HTTP (cls.cn，v1 + 签名) | 全球财经快讯 |
 | **百度股市通** | HTTP (finance.pae.baidu) | 概念板块归属（K 线带 MA 备用源） |
 
@@ -168,6 +169,22 @@
 > `python scripts/record_debate.py` 录制后离线分析。
 
 ---
+
+### 同花顺官方数据（可选）
+
+同花顺官方金融数据服务（[Financial-API](https://github.com/Hithink-Tech-Org/Financial-API)）
+提供 K 线、估值快照、三大报表、个股新闻、快讯、热榜与龙虎榜。它需要 API Key：
+
+```bash
+# .env
+MARVEL_THS_API_KEY=your_key          # https://fuyao.aicubes.cn/admin/
+MARVEL_DATA_VENDOR_CHAIN=ths_official,a_stock
+```
+
+- 不配置 Key 时行为不变（默认链 `a_stock`）。
+- 链中任一 vendor 抛错会记录 warning 并尝试下一个；最后回退到免 Key 的 `a_stock`。
+- 体检：`python scripts/probe_ths_official.py 600519 2026-12-11`
+- 本轮数据源实测与替代方案：[docs/DATA_SOURCE_STATUS.md](docs/DATA_SOURCE_STATUS.md)
 
 > **数据源优先级 & 东财防封（v0.2.11）**：行情 / K线 / 市值 / 财务能从 mootdx（通达信 TCP，不封 IP）或腾讯拿到的，一律走它们；东财只用于它独有的数据（龙虎榜 / 解禁 / 资金流 / 板块 / 个股新闻等）。所有东财请求统一走内置节流入口 `_em_get()`：串行限流（默认间隔 ≥1s + 0.1~0.5s 随机抖动）+ 复用 Keep-Alive 会话，多 Agent 跑批量分析不再触发临时封 IP（东财风控实测：每秒 >5 / 并发 ≥10 / 1 分钟 ≥200 触发封禁）。命中 429/5xx 或网络抖动时按 1/2/4s 退避重试 3 次（`EM_MAX_RETRIES` / `EM_RETRY_BASE_S` 可调），仍失败则报「查询失败」而不是谎报「没有数据」。批量场景可设环境变量 `EM_MIN_INTERVAL=1.5~2` 进一步降速。**仅东财限流，mootdx / 腾讯 / 新浪 / 同花顺 / 财联社 / 百度 不受影响。**
 
@@ -422,7 +439,7 @@ docker compose --profile ollama run --rm marvel-ollama
 | `output_language` | `"Chinese"` | 报告输出语言（内部辩论始终英文） |
 | `max_debate_rounds` | `1` | Bull vs Bear 辩论轮数 |
 | `max_risk_discuss_rounds` | `1` | 风险三方辩论轮数 |
-| `data_vendors` | 全部 `"a_stock"` | 数据供应商路由 |
+| `data_vendors` | 全部 `"a_stock"` | 数据供应商路由；`MARVEL_DATA_VENDOR_CHAIN` 可设逗号分隔的链，如 `ths_official,a_stock` |
 | `checkpoint_enabled` | `False` | 启用 SQLite 断点续跑（Web UI 与 CLI 都支持；崩溃后可用同 ticker+日期 重跑续上） |
 | `memory_log_max_entries` | `None` | 交易记忆最大条目数 |
 | `max_recur_limit` | `250` | LangGraph 步数上限。九个分析师的长流程很容易接近旧值 100，撞上会抛 `GraphRecursionError` 并让整轮分析作废 |

@@ -4,7 +4,7 @@
 
 332 projects across local LLMs, chat interfaces, agents, MCP servers, RAG, speech and image generation. A weekly job checks every project against the GitHub API, and anything archived, deleted or silent for over a year moves to [UNMAINTAINED.md](UNMAINTAINED.md).
 
-**332** projects | **321** active in the last 90 days | **11.1M** combined stars | **6** unmaintained | refreshed 2026-12-13
+**332** projects | **320** active in the last 90 days | **11.1M** combined stars | **7** unmaintained | refreshed 2026-12-14
 
 See the [live health table](LIVE.md) for stars, last push and license per project.
 

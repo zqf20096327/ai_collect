@@ -275,11 +275,11 @@ Keys and trust pins live in `~/.epi/` (override `EPI_KEYS_DIR`/`EPI_HOME`); reco
 | `epi view <file.epi>` | Local browser viewer |
 | `epi analyze` / `epi export-summary` | Fault and policy summary, or a one-page HTML/text summary |
 | `epi keys generate` / `list` / `trust` / `revoke` | Signing and pinned keys; fingerprints printed |
-| `epi policy init` | Create `epi_policy.json` |
+| `epi policy init` / `epi policy test <files...>` | Create `epi_policy.json`; check a rulebook against real sealed runs (read-only) |
 | `epi approvers` / `epi review` | Pin approver keys; the approver signs |
 | `epi witness serve` / `report` | Customer-side witness receiver |
 | `epi oversight report` / `epi org bundle` | Decisions by outcome, model and approval over a period; the customer's own key history |
-| `epi import agt` / `epi export trace` / `epi scitt register` | AGT in, TRACE Level 0 out, SCITT receipt (self-issued unless `--service <url>`) |
+| `epi import agt` / `epi export trace` / `epi scitt register` | AGT in, TRACE Level 0 out, SCITT receipt (self-issued unless `--service <url>`; remote receipts count only for services you pinned with `epi scitt trust`) |
 
 Full surface: [CLI.md](https://github.com/mohdibrahimaiml/epi-recorder/blob/main/docs/CLI.md).
 

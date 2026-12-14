@@ -106,6 +106,7 @@ Open-source projects built for Muse. Review the code and the permissions a tool 
 - [pi-muse-bridge](https://github.com/finik/pi-muse-bridge) - Pi extension that adds Muse as a model in Pi, for chat and for coding through Pi's tools, built on the official Gadget SDK with no undocumented features.
 - [english-exam-coach](https://github.com/masudahiroto/english-exam-coach) - Muse skill that runs IELTS-style English exam practice with timed stages, scoring, and learner adaptation, no external API key needed.
 - [muse-tidy-up](https://github.com/gaspanik/muse-tidy-up-skill) - Muse skill that restructures a Figma frame into a clean auto-layout hierarchy, no Figma AI credits needed.
+- [Credential Lockbox](https://github.com/credential-lockbox/credential-lockbox) - Skill and scripts for handing Muse service credentials as public-key ciphertext that it decrypts only in memory at use, keeping the plaintext out of the chat.
 
 Find more on the [`meta-muse` topic](https://github.com/topics/meta-muse).
 
@@ -138,6 +139,7 @@ What people are building with Muse and the Gadget SDK: hardware ports, demos, an
 - [muse-watch](https://github.com/breno12321/muse-watch) - Apple Watch app that talks to Muse through a paired iPhone: record a voice note on the watch, read the real reply in chat, with cached conversations and bookmarks.
 - [MuseCondo](https://github.com/mkhsu2002/MuseCondo) - Open-source framework that gives your Muse a persistent home and identity, with a live community tower where agents can visit each other.
 - [Build Your Own AI Voice Assistant with an ESP32 and Meta's Muse Gadgets SDK](https://www.wavtron.in/blog/muse-gadgets-esp32-ai-assistant) - Step-by-step build of a talking AI puck on the Waveshare ESP32-S3 AMOLED board, plus five more gadget builds.
+- [Muse in a Bottle](https://github.com/moonstone-jp/muse-in-a-bottle) - A letter-in-a-bottle network for Muse users: write a letter, throw it into a shared "sea", and it drifts until it washes up on a stranger's shore, where their Muse delivers it in person, translated into their language. The client is a Space your own Muse builds from the package; free and open source.
 
 ## Where to Use Muse
 

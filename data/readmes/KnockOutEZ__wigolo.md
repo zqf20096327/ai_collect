@@ -114,6 +114,8 @@ Weak results get flagged as junk by wigolo's own scorer. Failed engines are repo
 | 🤖 `agent` | Autonomous gather loop: plan → search → fetch → extract → synthesize, with a step log, time budget, and optional output schema. |
 | 🔁 `diff` + ⏱️ `watch` | See exactly what changed on a page since last visit; re-check on demand and deliver changes to a webhook. |
 
+The MCP server lists the first four by default, to keep your agent's context small; set `WIGOLO_TOOLS=all` (or `wigolo mcp --tools all`) to list the rest too. [Details](docs/tools.md).
+
 Every tool also runs from the terminal (`wigolo search "…" --json`), from an interactive shell with NDJSON piping (`wigolo shell`), over REST, and through the SDKs — [CLI reference](docs/cli.md). Per-tool guides with the full parameter set are in [docs/tools.md](docs/tools.md); runnable examples are in [examples/](examples/README.md).
 
 ## Why it's different
@@ -248,7 +250,7 @@ docker run -p 3333:3333 -v wigolo-data:/data \
   ghcr.io/knockoutez/wigolo serve --host 0.0.0.0
 ```
 
-The slim image lazy-loads models into the volume; `ghcr.io/knockoutez/wigolo:latest-full` preinstalls the browser engine. Versioned releases use the same `-full` suffix (for example, `0.3.5-full`). Also on Docker Hub as `towhid69420/wigolo`. → [installation & all channels](docs/installation.md)
+The slim image lazy-loads models into the volume; `ghcr.io/knockoutez/wigolo:latest-full` preinstalls the browser engine. Versioned releases use the same `-full` suffix (for example, `0.4.0-full`). Also on Docker Hub as `towhid69420/wigolo`. → [installation & all channels](docs/installation.md)
 
 ### Agent skills
 
@@ -306,6 +308,45 @@ flowchart TD
 - **Signal-driven routing.** The fetch ladder escalates to a real browser on observable signals, not domain guesses: SPA markers, challenge bodies, thin content. It learns per domain, unlearns when a site stops needing it, and `wigolo tune list` shows you exactly what it learned.
 - **Reads pages the way a browser does.** Tiered fetching waits out interstitial challenges and reuses clearances per domain, politely: robots.txt respected, per-domain rate limits, research-grade volumes. When a wall stays up, the failure is labeled and reported.
 - **Searches Bing as one browser.** Bing requests go out with one fixed browser identity in one session, warmed once and kept in memory only. This uses the optional TLS-impersonation component, pinned to the exact version that was tested. Without it, Bing falls back to plain requests and the engine telemetry marks its transport `degraded`.
+
+### Dependencies
+
+<details>
+<summary>Every package wigolo installs, and what it is for</summary>
+
+| Package | Used for |
+|---|---|
+| `@modelcontextprotocol/sdk` | MCP server (stdio and HTTP) |
+| `undici` | HTTP fetching, proxies, pinned DNS |
+| `playwright` | browser engine for JS-rendered pages |
+| `linkedom` | HTML parsing for engines and extractors |
+| `defuddle`, `@mozilla/readability`, `turndown` | content extraction and HTML-to-Markdown |
+| `pdf-parse` | PDF text extraction |
+| `sharp` | brand colour palette from images |
+| `better-sqlite3`, `sqlite-vec` | local cache: keyword and vector index |
+| `fastembed` | on-device embeddings |
+| `@huggingface/transformers` | on-device reranker |
+| `gpt-tokenizer` | token budgets for responses |
+| `tinyld` | language detection for search results |
+| `ajv` | REST request validation |
+| `@anthropic-ai/sdk`, `openai`, `@google/genai`, `groq-sdk` | optional cloud LLM synthesis |
+| `ink`, `react`, `@inkjs/ui`, `@inquirer/prompts` | setup and settings screens |
+| `chalk`, `ora`, `cli-progress` | CLI colour, spinners and download progress |
+| `@iarna/toml` | reading and writing agent config files in TOML |
+
+Optional, installed when the platform supports them and loaded only if present:
+
+| Package | Used for |
+|---|---|
+| `@napi-rs/keyring` | storing API keys in the OS keychain |
+| `wreq-js` | TLS-impersonation fetch tier |
+| `patchright` | stealth browser driver |
+| `chrome-remote-interface` | direct browser-protocol connection |
+| `@anush008/tokenizers-linux-arm64-gnu` | embedding tokenizer binary on Linux arm64 |
+
+A unit test fails if a runtime dependency is no longer imported anywhere in `src/`.
+
+</details>
 
 ## Configuration
 

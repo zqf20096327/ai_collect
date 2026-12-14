@@ -42,15 +42,18 @@
 - You decide what runs without asking: file edits, network, shell commands.
   - `--allow read,write` reads and edits without asking, and still asks before commands and the network
   - with commands allowed, a command that names a path outside the project folder still asks first; a run with nobody to ask is not stopped
+  - a command that holds more than three quarters of the machine's memory is ended; `"command_memory_gb"` in `settings.json` sets the limit and 0 lifts it
 - Keeps a long session going: past 500,000 tokens it drops the output of old tool calls, and your messages and its replies stay word for word.
   - `--shorten-at 60000` moves the mark and `--shorten-at 0` never shortens; in the app, Settings has a box for it
   - a summary is written only when nothing is left to drop
+- Flags a weakened test: at the end of a run it says if an assertion was removed, a skip mark was added or a test was deleted, and if "tests pass" was said with no test run since the last change.
 - Climbs to a goal: it only keeps code that beats your benchmark (accuracy, speed, tests passed), checked on tests the agent never sees.
   - `ibexx climb "raise the accuracy of train.py" --score "python score.py dev" --holdout "python score.py heldout"`
   - `--score` prints the number to beat, `--holdout` scores on data the agent never sees
   - `--hide data/heldout` keeps a folder out of the agent's sight and the scorer's, in an OS sandbox; on Windows run `ibexx sandbox setup` once first. `--protect score.py` stops it editing the scorer
   - `--sandbox` runs the held-out command and an `--agent` command in the sandbox too
-  - `--judge` in place of `--score`, for a goal with no number: a fresh reviewer compares each attempt with the best so far, asked twice with the two swapped, and it is kept only when both answers name it; not yet measured against one round of work
+  - `--judge` in place of `--score`, for a goal with no number: a fresh reviewer compares each attempt with the best so far, asked twice with the two swapped, and it is kept only when both answers name it; on 30 bug fixes with a small model and 3 attempts it fixed no more than one run did (50 of 60 against 51) and cost six times as much ([test J](benchmarks/README.md))
+  - one conversation runs through a climb: after each attempt the agent is told what was kept or thrown away and goes on from there, and the climb ends when it sees nothing left to try; `--fresh` starts every attempt from nothing
   - the agent can read its earlier attempts whole, and `--no-attempts` leaves that out; on 9 small tasks it read them in most attempts and ended no higher ([test A](benchmarks/README.md))
   - in the app, Climb is a mode under the message box: a note typed while it climbs reaches the try that is running and every try after it
   - a climb started in a chat is a turn of that chat: its tries start from the conversation (fresh while a file is hidden), and what came of it is told to the conversation; with Score left blank the reviewer decides

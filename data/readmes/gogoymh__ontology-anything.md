@@ -49,7 +49,7 @@ An ontology gives a domain one shared model: what kinds of things exist, how the
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/trilogy/ontology-anything/trilogy-dark.svg">
-  <img alt="The Ontology Trilogy, chapter I of III. I Ontology Anything extracts, II Meta Ontology Lean verifies, III auto-ontology-mcp serves. property_graph goes from I to II, checked mappings from II to III, records, concepts and passages from I to III, and schemas and known keys flow back from III to I." src="docs/trilogy/ontology-anything/trilogy-light.svg" width="100%">
+  <img alt="The Ontology Trilogy, chapter I of III. I Ontology Anything extracts, II Meta Ontology Lean verifies, III Auto Ontology MCP serves. property_graph goes from I to II, checked mappings from II to III, records, concepts and passages from I to III, and schemas and known keys flow back from III to I." src="docs/trilogy/ontology-anything/trilogy-light.svg" width="100%">
 </picture>
 
 Ontology Anything is chapter I of the Ontology Trilogy: three open projects that take a group's raw data to knowledge an AI assistant can query and cite. Each works on its own, and each reads what the others write, so together they run as one loop.
@@ -57,16 +57,16 @@ Ontology Anything is chapter I of the Ontology Trilogy: three open projects that
 | | Project | What it does | Passes on |
 |:-:|---|---|---|
 | I | **Ontology Anything** (this repository) | Turns any file into an ontology, with the source of every fact | `property_graph` to II, `auto_ontology_mcp` records to III |
-| II | [Meta Ontology Lean](https://github.com/gogoymh/meta-ontology-lean) | Checks the mappings between groups' ontologies, with Lean as the judge | checked mappings to III |
-| III | [auto-ontology-mcp](https://github.com/gogoymh/auto-ontology-mcp) | Keeps ontologies and facts in a store an AI assistant queries with checked SQL and search | schemas and known keys back to I |
+| II | [Meta Ontology Lean](https://github.com/gogoymh/meta-ontology-lean) | Checks the mappings between groups' ontologies, with Lean as a judge | checked mappings to III |
+| III | [Auto Ontology MCP](https://github.com/gogoymh/auto-ontology-mcp) | Keeps ontologies and facts in a store an AI assistant queries with checked SQL and search | schemas and known keys back to I |
 <!-- ontology-trilogy:end -->
 
 ## Highlights
 
 |   |   |
 |---|---|
-| **One endpoint for documents and media** | Upload text, PDF, Word, PowerPoint, Excel, Hancom HWP and HWPX, OpenDocument, RTF, EPUB, e-mail, ZIP archives, source code, chat exports, calendars, contacts, notebooks, maps, Parquet, images, audio, or video over HTTP or gRPC. Magic-byte detection routes each file to a Rust-native preprocessor. |
-| **Schema-first** | Any domain, not just people and places. Types, descriptions, typed properties, enums, cardinality and constraints all come from your schema. `strict` enforces it, `hybrid` adds model-suggested extensions on the side, `auto` induces one for you. |
+| **One endpoint for documents and media** | Upload text, PDF, Word, PowerPoint, Excel, Hancom HWP and HWPX, OpenDocument (ODT, ODS, ODP), RTF, EPUB, e-mail (EML, MBOX), ZIP/TAR/TAR.GZ archives, SQLite databases, SQL schemas, source code, chat exports, calendars, contacts, notebooks, RSS/Atom feeds, BibTeX, maps, Parquet, images, audio, or video over HTTP or gRPC. Magic-byte detection routes each file to a Rust-native preprocessor. |
+| **Schema-first** | Any domain, not just people and places. Types, descriptions, typed properties, enums, cardinality and constraints all come from your schema. `strict` enforces it, `hybrid` adds model-suggested extensions on the side, `auto` induces one for you, and `open` extracts as if there were no schema, so you can set its facts beside a `strict` run and catch a rule that bent them. |
 | **Grounded provenance** | Every entity and relation keeps its source: character offsets, PDF pages, slides, sheet cells, frame indices, audio and video timestamps. |
 | **Proof before output** | Rust parsers and a schema-compiled symbolic pass handle tables and plain declarative sentences with zero AI calls. A model's fact survives only if Rust finds it in the cited source; anything else lands in `held` with a reason. |
 | **Accurate on public data, cold** | With the cache off, on 200 human-annotated documents nobody here wrote across 7 languages: Re-DocRED entity F1 `0.889` and relation F1 `0.620` (2.4× the naive baseline), KLUE-NER entity F1 `0.880` (+2.7pp over v16), CrossRE entity F1 `0.895` and relation F1 `0.586` (+3.7pp over v16), RED-FM multilingual entity F1 `0.736` (+1.0pp over v16) and relation F1 `0.386` (**0.7131** mean F1 on strictly fixed `google/gemini-3-flash-preview` + TypeSafe `Jev` at `$0.007389/doc`), with **0.00%** combined unsupported facts (**0 / 2,757**, ∞× lower than v1). On 200 held-out documents no version was tuned on, mean F1 is `0.644` (relation precision `0.553`, 0 unsupported facts). With a schema of your own, relation F1 is `0.25`–`0.30` and `0.5`–`1.6%` of facts are unsupported ([details](#held-out-check)). |
@@ -96,16 +96,18 @@ export OPENROUTER_API_KEY="sk-or-v1-..."
 
 ontology-anything extract meeting.txt                                    # induces a schema for you
 ontology-anything extract notes.md --schema schema.json -m strict        # only the types you defined
+ontology-anything extract notes.md --schema schema.json -m open          # same input, schema withheld: diff it against strict
 ontology-anything extract orders.txt --schema shop.yaml --model google/gemini-2.5-flash  # any OpenRouter model
 ontology-anything extract demo.mp4 -f auto_ontology_mcp -o demo.json     # ready for auto-ontology-mcp
 cat report.md | ontology-anything extract - --content-type text/markdown # stdin works too
 ontology-anything extract https://example.com/q4.pdf                      # downloads it, then detects the format
 ontology-anything extract contracts/ -o contracts.jsonl                   # a whole folder, one JSON line per file
+ontology-anything extract examples/mixed/ --offline --merge -f mermaid    # merge a folder into one unified graph
 ```
 
 JSON goes to stdout and logs go to stderr (`-v` for progress), so it pipes straight into `jq`. Run `ontology-anything extract --help` to see every flag.
 
-For a folder, the CLI walks every subfolder in path order and writes one line per supported file: `{"file": "sub/a.pdf", "ontology": {...}}`, or `{"file": ..., "error": "..."}` when that file fails. It skips hidden files and unknown extensions, logging each one, and the command fails only when it could not extract any file. For a URL, it downloads at most 512 MB and picks the format from the server's `Content-Type`, the URL's extension and the file's magic bytes.
+For a folder, the CLI walks every subfolder in path order and writes one line per supported file: `{"file": "sub/a.pdf", "ontology": {...}}`, or `{"file": ..., "error": "..."}` when that file fails. Add `--merge` to combine every extracted file into one unified ontology (linking matching people and records across files by name, alias, email, DOI, UID, or schema keys) and write it in any `-f` output format. It skips hidden files and unknown extensions, logging each one, and the command fails only when it could not extract any file. For a URL, it downloads at most 512 MB and picks the format from the server's `Content-Type`, the URL's extension and the file's magic bytes.
 
 ### Run it as a service
 
@@ -191,19 +193,22 @@ ontology-anything skill install --dir /custom/path # any other skills folder
 |---|---|---|
 | Text | TXT, Markdown, CSV, TSV, JSON, JSONL, YAML, XML, HTML, XHTML, TOML, in UTF-8, UTF-16 or a legacy encoding such as CP949 or Shift_JIS. Tables and records parse deterministically with zero model calls. | Character offsets |
 | Documents | PDF | Page, in reading order across columns; table rows as `cell \| cell`. Charts, diagrams and photos on a text page go to the vision model with their page, picture number and box (`image`, `image_bbox`); icons, thin rules and a logo repeated on every page are skipped. A scanned page goes through the image path. |
-| | DOCX | Paragraph and the heading above it |
-| | PPTX | Slide, or its speaker notes |
-| | XLSX | Sheet and cell range. Rust parses each sheet as a CSV table. |
-| | HWP, HWPX | Paragraph and the outline heading above it. A table row counts as one paragraph. |
+| | DOCX | Paragraph and the heading above it. Multi-row tables go through the table parser with zero model calls. |
+| | PPTX | Slide, slide tables, or speaker notes |
+| | XLSX, ODS | Sheet and cell range. Rust parses each sheet as a CSV table and decodes Excel serial dates to ISO 8601. |
+| | HWP, HWPX | Paragraph and the outline heading above it. Multi-row tables go through the table parser with zero model calls. |
 | | EPUB | Chapter |
-| | EML | Header block, body, or attachment list |
-| | ODT, RTF | Paragraph and the heading above it. Tables go through the table parser. |
-| Archives | ZIP (nested up to 3 levels) | Path of the file inside the archive, then that file's own locator. At most 10,000 entries and 512 MB unpacked; entries compressed more than 250:1, `../` paths and absolute paths are skipped. |
-| Source code | Python, JavaScript, TypeScript, Rust, Go, Java | File and line. Modules, classes, functions, `CALLS` and `IMPORTS` come from a built-in parser with zero model calls. |
-| Chat exports | Slack (export JSON), Discord (DiscordChatExporter JSON), KakaoTalk (Korean and English), WhatsApp (Android and iOS) | File, line, message time and thread. Speakers, messages, replies and threads with zero model calls. |
-| Calendars, contacts | ICS, vCard | File and line. Events, organizers, attendees, places, people, organizations and titles with zero model calls. |
+| | EML | Header block, body (UTF-8, EUC-KR/CP949, Shift_JIS, GBK, Latin-1), or attachment list |
+| | MBOX | File, line and timestamp. Email threads (`In-Reply-To`), senders, recipients, CC and attachments with zero model calls. |
+| | ODT, ODP, RTF | Paragraph, slide, speaker notes and the heading above them. Tables go through the table parser. |
+| Archives | ZIP, TAR, TAR.GZ / TGZ (nested up to 3 levels) | Path of the file inside the archive, then that file's own locator. At most 10,000 entries and 512 MB unpacked; entries compressed more than 250:1, `../` paths and absolute paths are skipped. |
+| Databases & SQL | SQLite 3 (`.sqlite`, `.sqlite3`, `.db`), SQL (`.sql`) | Table (`sheet`) and row or line. Pure-Rust B-tree reader extracts tables, rows, views and declared foreign-key relations with zero model calls. |
+| Source code | Python, JavaScript, TypeScript, Rust, Go, Java, C, C++, C#, Kotlin, Swift | File and line. Modules, classes, functions, `EXTENDS`, `CALLS` and `IMPORTS` come from a built-in parser with zero model calls. |
+| Chat exports | Slack (export JSON), Discord (DiscordChatExporter JSON), Telegram (Desktop JSON), KakaoTalk (PC, mobile and macOS CSV, Korean and English), WhatsApp (Android, iOS and ISO dates) | File, line, message time and thread. Speakers, messages, replies and threads with zero model calls. |
+| Calendars, contacts | ICS (`VEVENT`, `VTODO`), vCard (including Quoted-Printable) | File and line. Events, tasks, organizers, attendees, places, people, organizations and titles with zero model calls. |
+| Feeds & citations | RSS 2.0, Atom, BibTeX (`.bib`) | File, line and timestamp. Feeds, articles, publications, authors, venues, publishers and topics with zero model calls. |
 | Notebooks | Jupyter `.ipynb` | Cell and line. Code cells go through the code parser, Markdown cells through the model. |
-| Maps | GeoJSON, GPX | Feature pointer, or file and line. Features, waypoints, tracks and routes with zero model calls. |
+| Maps | GeoJSON, GPX, KML | Feature pointer, or file and line. Features, placemarks, waypoints, tracks, routes and point-in-polygon `LOCATED_IN` with zero model calls. |
 | Tables | Parquet | Character offsets of the row, read like a CSV file |
 | Images | PNG, JPEG, WebP, GIF, BMP, TIFF | OCR line box. A file named as a diagram (`architecture.png`, `org-chart.jpg`, `조직도.png`) is read with its arrows and lines as relations. |
 | Audio | WAV, MP3, M4A, OGG, Opus, FLAC | Timestamps |
@@ -232,7 +237,7 @@ for seg in &doc.segments {
 <!-- ontology-trilogy-figure:start -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/trilogy/ontology-anything/how-dark.svg">
-  <img alt="How Ontology Anything works: any file (documents, slides, sheets, images, audio, video, tables, code, chats) is read by the cheapest path first (tables and plain sentences with zero AI calls, prose by a model, media confirmed by two hearings). A fact is kept with its page, cell or time only when its quote is found in the source, and held with a reason otherwise. One flag writes any format, including property_graph for Meta Ontology Lean and auto_ontology_mcp for auto-ontology-mcp." src="docs/trilogy/ontology-anything/how-light.svg" width="100%">
+  <img alt="How Ontology Anything works: any file (documents, slides, sheets, images, audio, video, tables, code, chats) is read by the cheapest path first (tables and plain sentences with zero AI calls, prose by a model, media confirmed by two hearings). A fact is kept with its page, cell or time only when its quote is found in the source, and held with a reason otherwise. One flag writes any format, including property_graph for Meta Ontology Lean and auto_ontology_mcp for Auto Ontology MCP." src="docs/trilogy/ontology-anything/how-light.svg" width="100%">
 </picture>
 <!-- ontology-trilogy-figure:end -->
 
@@ -248,7 +253,7 @@ The tuned regimes below were calibrated on one benchmark schema (`Person`, `Orga
 - Two current values for a one-to-one or many-to-one slot, or two values for one property, are not settled by a guess: both go to `held` as `conflict` with their quotes (for a property, the later value is kept and the other is shown). `valid_from` / `valid_until` keep past relations beside current ones.
 - Chunks and document parts merge on your `keys` and `unique` properties, so the same order or SKU is one node. Later chunks are told the names found so far, a surname alone merges into the one full name it belongs to, an entity named only by a pronoun is held as `unresolved_reference`, and ids are hashes of type and key, the same in every document.
 - A table whose headers are one type's properties is read with zero model calls: units in headers (`Price (USD)`), totals rows skipped, other-type columns become entities and relations, and pivot tables are unpivoted. A reply cut off at the output limit splits its chunk in half and retries; a part that still fails is held as `chunk_failed` with its character range, and the CLI exits with status `3`.
-- Schemas come as YAML, JSON or an OWL / RDFS ontology in Turtle (`--schema ontology.ttl`). A misspelled key fails with the closest known one (`unknown key 'cardinalty' (did you mean 'cardinality'?)`), `subclass_of` passes properties and relation ends down to subtypes, and `iri` / `same_as` tie a type to a public vocabulary. OWL rules a schema cannot hold (`owl:disjointWith`, `owl:equivalentClass`, `owl:inverseOf`, a class defined by an `owl:Restriction`) are listed in `meta.warnings` by kind, count and target, never dropped silently.
+- Schemas come as YAML or JSON, or straight from the ontology or database you already have: Turtle, N-Triples, RDF/XML (`pizza.owl`, `wine.rdf`), JSON-LD, OWL/XML, OWL 2 Functional Syntax, Manchester OWL Syntax, SQL DDL and JSON Schema. The format is read from the content, not the extension, and every one lands in the same schema: in SQL DDL a table is an entity type, a column a property, `PRIMARY KEY` the key, `FOREIGN KEY ... REFERENCES` a many-to-one relation named after the column, `CHECK (col IN (...))` an enum and PostgreSQL `INHERITS` a subtype; in JSON Schema each `$defs` object is an entity type, a `$ref` a relation (one-to-many inside an array), `allOf` with a `$ref` the parent, `enum` an enum and `x-key` the key. A misspelled key fails with the closest known one (`unknown key 'cardinalty' (did you mean 'cardinality'?)`), `subclass_of` passes properties and relation ends down to subtypes, and `iri` / `same_as` tie a type to a public vocabulary. OWL rules are kept: `owl:disjointWith` and `owl:AllDisjointClasses` become `disjoint_with`, `owl:equivalentClass` / `owl:sameAs` / `owl:equivalentProperty` to a named term become `same_as`, `owl:hasKey` sets `keys`, `owl:oneOf` on a datatype range sets `enum_values`, a QUDT or schema.org unit sets `unit`, `owl:InverseFunctionalProperty` sets cardinality, and `owl:IrreflexiveProperty` and cardinality restrictions become `constraints`. What the schema still cannot hold (`owl:inverseOf`, a class defined by an `owl:Restriction`, SHACL shapes, SQL triggers, JSON Schema `oneOf`) is printed on stderr and listed in `meta.warnings` by kind, count and target.
 
 ```yaml
 entity_types:
@@ -552,7 +557,7 @@ Every key maps to an IRI through `@context`, so an RDF parser keeps every value 
     "ai_calls": 1,
     "route": "small",
     "contract": "auto-ontology-mcp",
-    "contract_version": "1.2"
+    "contract_version": "1.3"
   },
   "source": {
     "title": "Architecture Review Note",
@@ -628,7 +633,7 @@ meeting.txt · diagram.png · standup.wav · demo.mp4
 | `glossary` | `save_glossary` | Abbreviations and jargon |
 | `source` | `source` of `add_records`, `save_concept`, `save_passages` | Where every fact came from |
 
-**A versioned contract.** Every `auto_ontology_mcp` response carries `meta.contract: "auto-ontology-mcp"` and `meta.contract_version: "1.2"` (1.1 adds lineage notes and `source.tags`; 1.2 adds the schema on the entity Terms and lists in `meta.warnings` what the store cannot keep, such as cardinality and constraints, by kind and count; every older field is unchanged). [`tests/aom_contract.rs`](tests/aom_contract.rs) checks each emitted object against the real argument schemas of `define_entity`, `add_records`, `save_concept`, `save_passages` and `save_glossary`, copied from the auto-ontology-mcp repository into `tests/fixtures/aom/`, and checks that the same company named in two different documents gets the same key and the same id.
+**A versioned contract.** Every `auto_ontology_mcp` response carries `meta.contract: "auto-ontology-mcp"` and `meta.contract_version: "1.3"` (1.1 adds lineage notes and `source.tags`; 1.2 adds the schema on the entity Terms and lists in `meta.warnings` what the store cannot keep; 1.3 adds `define_entity.ontology` for type-level rules, column `key` and `constraints`, `source.authority` when `source.tags` contains `authority`, record `_valid_from` / `_valid_until` metadata, and narrows `meta.warnings` to rules the store still drops such as non-ref relation cardinality and relation-level constraints; every older field is unchanged). [`tests/aom_contract.rs`](tests/aom_contract.rs) checks each emitted object against the real argument schemas of `define_entity`, `add_records`, `save_concept`, `save_passages` and `save_glossary`, copied from the auto-ontology-mcp repository into `tests/fixtures/aom/`, and checks that the same company named in two different documents gets the same key and the same id.
 
 **Keys it already knows.** Pass the entities your store already holds and the same thing comes back under the same name and key, whatever the document called it:
 
@@ -644,7 +649,7 @@ ontology-anything extract minutes.pdf --known-entities known.yaml -f auto_ontolo
   keys: { ticker: ACME }
 ```
 
-Over HTTP and gRPC the same list goes in `"known_entities"` of the options. `--schema` also takes a schema exported from auto-ontology-mcp (`export_ontology`, a list of `define_entity` objects, or a whole `auto_ontology_mcp` response): columns become properties, `keys` stay keys, `enum_values` stay enum values, and each `ref:<Entity>` column becomes a relation. Links between entity Terms come back too: `is_a` as `subclass_of`, `same_as` as `same_as` (the mappings Meta Ontology Lean writes), and any other verb as a relation type. So a store that took this tool's output gives back the same relation types, and extracting again yields the same relations. Whatever the export holds that the reader skips, such as joins between tables or links between concepts, is listed in `meta.warnings` by kind and count.
+Over HTTP and gRPC the same list goes in `"known_entities"` of the options. Both `--known-entities` and API `"known_entities"` also unwrap `export_ontology(known_entities=true)` tool replies (`{"format": "json"|"yaml", "document": "..."}`). `--schema` also takes a schema exported from auto-ontology-mcp (`export_ontology`, a list of `define_entity` objects, or a whole `auto_ontology_mcp` response): columns become properties, `keys` stay keys, `enum_values` stay enum values, and each `ref:<Entity>` column becomes a relation. Links between entity Terms come back too: `is_a` as `subclass_of`, `same_as` as `same_as` (the mappings Meta Ontology Lean writes), and any other verb as a relation type. So a store that took this tool's output gives back the same relation types, and extracting again yields the same relations. Rules come along too: a Term, its `spec`, or its `ontology` block may write `subclass_of`, `disjoint_with`, `same_as`, `iri`, `key`, `enum`, `unit`, `cardinality` and `constraints`, a column `key`, `enum`, `unit`, `unique`, `pattern`, `min`, `max`, `constraints`, `iri`, `same_as`, `subclass_of` and, on a ref column, `cardinality` (string or `{min, max}`), and a join between two entity tables gives its ref column's cardinality. Whatever the export holds that the reader skips, such as an unknown rule key, a free-text constraint the schema cannot check or links between concepts, is printed on stderr and listed in `meta.warnings` by kind and count.
 
 ```bash
 curl -X POST localhost:8080/v1/ontology/extract \

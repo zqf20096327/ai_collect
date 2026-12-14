@@ -42,7 +42,7 @@
 <div align="center">
   <strong>⭐ If you find this catalog helpful, please consider giving it a star! ⭐</strong>
   <br><br>
-  <i>Last updated: December 11, 2026 | Next goal: 500 stars 🎯</i>
+  <i>Last updated: December 13, 2026 | Next goal: 500 stars 🎯</i>
   <br><br>
   <i>🤖 Thanks to Claude Sonnet 4 for write .sh files! </i>
 </div>
@@ -109,7 +109,7 @@ Welcome to the most comprehensive AI tools catalog! This repository contains **5
 ### 📊 Quick Stats
 - **Total Tools**: 500+
 - **Categories**: 40+
-- **Last Updated**: December 11, 2026
+- **Last Updated**: December 13, 2026
 - **Contributors**: Open for PRs!
 - **Next Goal**: ⭐️ 500 stars
 
@@ -513,6 +513,8 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[AlphaOSINT MCP Servers](https://github.com/johnisanerd/alphaosint-mcp-servers)** 🔄 - Hosted MCP servers for AI agents: Google Jobs, Flights, Scholar, AI Overview, YouTube transcripts
 - **[Hemmingway Cloud](https://cloud.hemmingway.io)** 🔄 - OpenAI-compatible LLM API with fast Qwen and Hemmingway models, plus a hosted MCP server
 - **[Archcore](https://github.com/archcore-ai/archcore)** 🆓 - Git-native context engineering and spec-driven development for AI coding agents
+- **[Atlara](https://atlara.ai)** 💰 - Local-first, OpenAI-compatible API: one key for open models plus Claude, GPT and Gemini
+- **[Marchés du Maroc MCP](https://marchesdumaroc.com/mcp)** 🆓 - MCP server giving AI agents Moroccan public tender, buyer and price data
 
 ## Low Code - no code Tools
 - Magicform
@@ -570,6 +572,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 > AI-powered video creation and editing tools
 
 - **[Vidmoat](https://www.vidmoat.com)** 🔄 - Hosted AI video editor: edit by chat on a real timeline, render MP4
+- **[PalaPili](https://palapili.com/)** 🔄 - AI image and video studio with an infinite canvas for branching and comparing iterations
 #### 🔥 Professional Video Tools
 - **[Gemini Omni](https://gemini.google.com)** 🆕🔄 - Google's any-to-any model, starting with video generation (2026)
 - **[Seedance 2.5](https://seed.bytedance.com)** 🆕🔄 - ByteDance's model for 30-second multi-reference videos (July 2026)
@@ -618,6 +621,8 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[CutVoke](https://github.com/frankShan001/CutVoke)** 🆕🆓 - Open-source local-first video editor; Claude Code or any MCP client edits the timeline
 - **[HyperFrames Studio](https://hyperframes.studio)** 🔄 - AI video editor by HeyGen: say the edit and its agent cuts and captions your footage
 - **[APIXO AI](https://apixo.ai)** 💰 - Generate videos from text or images in a web playground or through an API
+- **[VideoTranslator AI](https://videotranslatorai.com)** 🔄 - AI video translator and dubbing in 18 languages with voice cloning and subtitles
+- **[Santa Says](https://personalizedsantavideo.io/)** 🆕💰 - AI Santa video that says a child's name, from a script parents edit first
 
 #### 🆕 Emerging Platforms
 - **[Haiper AI](https://haiper.ai)** 🆕🔄 - Fast video generation
@@ -734,6 +739,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - Hidden Door
 - AI puzzles
 - **[Couscous: Secret Word](https://couscous.ai)** 🆕🔄 - Yes-or-no word-guessing game; a language model judges every question
+- **[Wombow](https://wombow.com)** 🆕🔄 - Calm AI gaming companion with real-time voice reactions and a floating mascot overlay
  
 ## Experiments
 - Auto GPT
@@ -867,6 +873,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[kwant](https://github.com/alexsergivan/kwant)** 🆕🆓 - Self-hosted team of AI bots in one Rust binary with @mention handoffs, routines and approvals
 - **[5dive](https://github.com/5dive-ai/5dive)** 🆓 - Self-hosted AI team that runs Claude Code, Codex and other agents on your own server
 - **[AppuBot](https://github.com/sarthakguptadev/AppuBot)** 🆕🔄 - Open-source team of AI bots that hand tasks to each other and work in your real apps and files
+- **[TulipFarm](https://github.com/TulipFarm/tulipfarm)** 🆕🆓 - Open-source workspace where AI agents run business records, workflows and approvals
 
 #### 🛠️ Agent Frameworks
 - **[LangGraph](https://langchain.com)** 🆕🆓 - Stateful agent workflows
@@ -968,6 +975,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[IdeaHunter](https://ideahunter.today)** 🔄 - AI research for demand-backed startup ideas
 - **[Tome](https://tome.app)** 🔄 - AI-powered storytelling
 - **[Beautiful.ai](https://beautiful.ai)** 🔄 - Smart presentation software
+- **[Inplain](https://inplain.app)** 🔄 - Turns AI output into editable decks, reports and dashboards shared as live links
 
 #### 💼 Operations & Management
 - **[Notion AI](https://notion.so/ai)** 💰 - AI-powered workspace
@@ -975,10 +983,14 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Monday.com](https://monday.com)** 🔄 - Work management with AI
 - **[ClickUp](https://clickup.com)** 🔄 - Productivity platform with AI
 - **[CreateMyNDA](https://createmynda.com/generate)** 🆓 - AI generator for non-disclosure agreements
+- **[Klarr](https://www.klarr.net/en)** 💰 - AI-driven management platform for independent restaurants, with a hosted MCP server
+
+- **[Taskade](https://www.taskade.com)** 🔄 - AI workspace with agents, automations, auto model routing, and your own AI provider keys
 
 #### 📈 Marketing & Growth
 - **[Jasper](https://jasper.ai)** 💰 - AI content marketing platform
 - **[HubSpot](https://hubspot.com)** 🔄 - CRM with AI features
+- **[Lead Scorer](https://lead-scorer.com/docs/mcp)** 🔄 - Monitor markets, schedule LinkedIn posts, score leads, and track deals with AI agents
 - **[Mailchimp](https://mailchimp.com)** 🔄 - Email marketing with AI
 - **[Canva](https://canva.com)** 🔄 - Design platform with AI tools
 - **[SocialEcho](https://www.socialecho.net)** 🔄 - AI workspace for publishing, engagement and analytics across 11 social platforms
@@ -995,6 +1007,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Pipeyield](https://pipeyield.com)** 🔄 - AI Google Ads analyst for Claude that shows the spend on searches it suggests excluding
 - **[Sprites](https://www.sprites.ai)** 💰 - AI marketing agent that runs your ads and SEO, with every change approved by you
 - **[PostWharf](https://postwharf.com)** 🔄 - Publishing API and MCP server for AI agents: one post to 10 social networks, a receipt for each
+- **[Chime Scheduler](https://schedule.getchime.co)** 🔄 - Schedule posts to 15 networks from ChatGPT or Claude; free except X (5¢ a post, 75¢ with a link)
 
 ## AI Productivity
 > AI tools to enhance personal and professional productivity

@@ -35,9 +35,27 @@
 
 ---
 
+<span id="news"></span>
+
+## 📢 News
+
+- **[2026-12]** 🚀 The standalone SciAtlas DeepSeek Harness plugin source repository is now available at [zjunlp/SciAtlas-dsh](https://github.com/zjunlp/SciAtlas-dsh).
+- **[2026-10]** 🧩 Added the `dsh-sciatlas` DeepSeek Harness plugin prototype with 11 research tools, and removed local embedding/reranker model dependencies from research pipelines.
+- **[2026-09]** 📊 Added SciAtlasEval release v2 datasets under `data/`.
+
+---
+
 ## ✨ Overview
 
 SciAtlas is a research map you can use from the command line. Give it a topic, an idea, an author, or a paper trail, and it helps you look up literature, gather graph-backed evidence, and turn the result into readable reports and reusable JSON artifacts.
+
+<p align="center">
+  <video src="https://raw.githubusercontent.com/zjunlp/SciAtlas/main/imgs/SciAtlas-video.mp4" width="92%" controls playsinline preload="metadata"></video>
+</p>
+
+<p align="center">
+  <em>SciAtlas promotional video. If the inline player is unavailable, <a href="https://github.com/zjunlp/SciAtlas/blob/main/imgs/SciAtlas-video.mp4">open the MP4 file</a>.</em>
+</p>
 
 Behind that simple workflow is a large scientific knowledge graph. SciAtlas connects papers, authors, institutions, venues, keywords, citations, and a four-level research taxonomy from domains down to topics. That means a search is not limited to matching words: it can follow how research areas, people, concepts, and papers relate to one another.
 
@@ -77,6 +95,7 @@ With the client, SciAtlas becomes a practical research assistant for:
 
 ## 📑 Table of Contents
 
+- [📢 News](#news)
 - [✨ Overview](#-overview)
 - [🚀 Quick Start](#-quick-start)
 - [🔑 API Token](#-api-token)

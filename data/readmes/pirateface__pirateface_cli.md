@@ -36,7 +36,8 @@ pf seed --budget 200G       # download and seed the most-needed model files, in 
                             # (pf smart-seed --budget 200G is the same command)
 pf submit --repo org/model FOLDER  # package and submit a folder (--dry-run to preview; still writes the output folder)
 pf work                    # build torrents for queued model requests, streamed from Hugging Face
-pf restore PATH            # upload .torrent files to fix a listing whose magnet stalls
+pf work --hashing-threads 3  # stream and hash up to three files of the same model at once
+pf restore PATH            # upload .torrent files to fix a listing whose magnet stalls (prompts first; -y skips the prompt)
 pf index [--sync]          # the cached magnet index: what it holds, and mirror the newest build
 pf find-model FILE         # which listed models hold this file (sha256)
 pf keep publish|resolve    # a model's magnet on the DHT, found by its repo id
@@ -46,7 +47,11 @@ pf dedupe                  # duplicate Hugging Face cache blobs (--apply to hard
 
 After the first successful `pf download` or magnet seed on a machine, one line asks for a star. Set `PF_NO_STAR_HINT=1` or `PF_QUIET=1` to suppress it.
 
-`pf work` builds torrents for queued model requests, streamed from Hugging Face into memory; no model bytes are saved to disk. Progress is saved in a private checkpoint (completed pieces plus the unfinished piece's SHA-256 state, or file boundaries when the native hasher is unavailable) and an interrupted run resumes it on the next run while the lease is still active; a new lease for the same model revision and files can also reuse it. Completed file checkpoints are retained when the native hasher is unavailable. A checkpoint that does not check out (corrupt, missing block hashes, a different job) is discarded automatically and the job rebuilds from scratch. Piece-boundary checkpoints are saved at most every few seconds. `pf work --clear-progress` discards the saved hashes (keeping the lease), and `--name` keeps concurrent workers' checkpoints apart.
+`pf work` streams queued models from Hugging Face into memory and builds their torrents without saving model bytes to disk. By default it processes one file at a time, saving completed pieces and the unfinished file's SHA-256 state every few seconds. Without the native hasher it saves progress at file boundaries.
+
+Use `pf work --hashing-threads N` (1–256, default 1) to download and hash up to N files of a model concurrently. All streams share one lease and one `--max-download-rate` budget. This helps with sharded models. A single large file still uses one stream. Parallel jobs checkpoint completed files in torrent order. After an interruption, files beyond that saved prefix are read again. If the checkpoint already contains a partial file, the worker finishes that job sequentially to preserve the saved pieces.
+
+An interrupted run resumes its private checkpoint while the lease is active. A new lease for the same revision and files can reuse it. The worker discards an invalid checkpoint and rebuilds from scratch. `pf work --clear-progress` discards the saved hashes while keeping the lease. `--name` keeps concurrent workers' checkpoints apart.
 
 Run `pf <command> --help` for every flag.
 
@@ -80,23 +85,30 @@ A pointer keeps up to 4 torrents, newest first; publishing keeps what others pub
 | `QBT_URL`, `QBT_USER`, `QBT_PASS` | qBittorrent Web UI (default `http://localhost:8080`) |
 | `OLLAMA_MODELS` | Ollama model store root (default: the detected Ollama model directory) |
 | `TR_HOST`, `TR_AUTH` | Transmission RPC (default `localhost:9091`), `user:pass` |
-| `HF_TOKEN` | For gated repos; read from the environment only, not from a saved Hugging Face login |
+| `SPILL_SOCKET` | [spill](https://spill.rs) control socket (default: platform user socket; requires spill >= 0.8.4) |
+| `HF_TOKEN` | Hugging Face access token for gated repos (read from the environment only). Every `pf work` stream uses it for requests to the configured Hub endpoint; this does not change Pirate Face lease limits. |
 | `PF_DISABLE` | Set to `1` to turn the download hook off |
 | `PF_HF_FIRST` | `1` = download from Hugging Face first, swarm only when it fails |
 | `PF_NO_BLOCK_PROOFS` | `1` = `pf work`, `submit` and `seed` submit without block proofs (default: they prove random 16 KiB blocks against the torrent's v2 hashes) |
-| `PF_LISTEN` | libtorrent listen interfaces (default `0.0.0.0:0,[::]:0`) |
+| `PF_LISTEN` | libtorrent listen interfaces (default `0.0.0.0:0,[::]:0`; `127.0.0.1:0,[::1]:0` when `PF_NO_INCOMING` is set). Always wins over `PF_NO_INCOMING` |
+| `PF_NO_INCOMING` | `1` = bind localhost only (`127.0.0.1:0,[::1]:0`); explicit `PF_LISTEN` overrides it |
 | `PF_CACHE` | cache directory (default `~/.cache/pirateface`); index shards live here |
 | `PIRATEFACE_SEEDS` | folder for seeded models and links (default `~/pirateface-seeds`) |
 | `PF_API` | site API base (default `https://pirateface.co`) |
 | `PF_API_BASE` | trust lookup base for `pf origin` (falls back to `PF_API`) |
 | `PF_NO_RESCUE` | `1` = don't send the rescue request for a missing model |
 | `PF_DEBUG` | `1` = verbose libtorrent alerts and debug output |
+| `PF_NO_UPLOAD` | `1` = share nothing while downloading (capped at 1 byte/s); overrides `PF_MAX_UPLOAD_RATE` |
+| `PF_MAX_UPLOAD_RATE` | decimal MB/s cap on swarm uploads, e.g. `5` for 5 MB/s (same range and validation as `--max-upload-rate`; invalid values are rejected at startup) |
+| `PF_NO_DHT` | `1` = no DHT: peers come from trackers and web seeds only. The DHT announces infohashes to the public distributed hash table; LSD is also disabled |
 | `PF_HASHING_THREADS` | files hashed in parallel while building a torrent (1-256; `--hashing-threads` overrides) |
 | `PF_METADATA_TIMEOUT` | seconds to wait for a torrent's file list (default 30) |
 | `PF_STALL_TIMEOUT` | seconds of no progress before a download gives up (default 60) |
 | `PF_ONLY_STALL_TIMEOUT` | the stall budget when the swarm is the only path (default 600) |
 
-Downloads use libtorrent's defaults: listen on `0.0.0.0:0,[::]:0` (change via `PF_LISTEN`), DHT and LSD peer discovery, and uncapped upload while downloading. UPnP and NAT-PMP port mapping are disabled, and no port is opened for a downloading client.
+Downloads use libtorrent's defaults: listen on `0.0.0.0:0,[::]:0` (change via `PF_LISTEN`; bind loopback only via `PF_NO_INCOMING`), DHT peer discovery (LSD is disabled), and uncapped upload while downloading. UPnP port mapping is disabled, and no port is opened for a downloading client.
+
+These settings also apply in Hugging Face hook mode, where no CLI flags are parsed: `PF_NO_UPLOAD`, `PF_MAX_UPLOAD_RATE` and `PF_NO_DHT` become the session's defaults, and explicit `pf download` flags still override them. In hook mode the fetched torrent stays open (and seeding) for the life of the Python process unless capped or disabled, so a long-running process such as a training run uploads at no limit unless you set one.
 
 ## Development
 

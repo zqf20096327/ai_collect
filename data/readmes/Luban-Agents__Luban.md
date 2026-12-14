@@ -37,6 +37,126 @@ Luban connects planning, atomic-skill execution, independent verification, memor
 
 The Planner selects and parameterizes operations from 64 atomic skills. Each skill has defined inputs and execution bounds. The Verifier checks completion against observations and environment state.
 
+### v2.5 skill evaluation results
+
+We evaluated **64 atomic skills** and **25 skill compositions** over three rounds of controlled simulation. We ran 50 trials per item per round (150 per item in total) with automatic retries disabled.
+
+| Category | Successes / trials | Overall success rate |
+| :--- | ---: | ---: |
+| Atomic skills | 9,582 / 9,600 | **99.81%** |
+| Skill compositions | 3,749 / 3,750 | **99.97%** |
+
+<details>
+<summary>Results by round for all 64 atomic skills</summary>
+
+Only standalone trials count toward atomic skill results. P06 covers color and shape recognition. P09 tests whether a cabinet door is open or closed.
+
+| ID | Atomic skill | Round 1 | Round 2 | Round 3 | Successes | Overall |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| P01 | Object detection | 98% | 100% | 100% | 149/150 | 99.33% |
+| P02 | Instance segmentation | 100% | 100% | 100% | 150/150 | 100.00% |
+| P03 | 6D object pose estimation | 100% | 100% | 100% | 150/150 | 100.00% |
+| P04 | Scene depth estimation | 98% | 98% | 96% | 146/150 | 97.33% |
+| P05 | Object tracking over a fixed interval | 100% | 100% | 100% | 150/150 | 100.00% |
+| P06 | Object attribute recognition | 98% | 100% | 98% | 148/150 | 98.67% |
+| P07 | Affordance estimation | 100% | 100% | 100% | 150/150 | 100.00% |
+| P08 | Articulated joint estimation | 100% | 100% | 100% | 150/150 | 100.00% |
+| P09 | Object state estimation | 100% | 100% | 96% | 148/150 | 98.67% |
+| P10 | Force and torque sensing | 100% | 100% | 100% | 150/150 | 100.00% |
+| P11 | Contact detection | 100% | 100% | 100% | 150/150 | 100.00% |
+| P12 | Robot state readout | 100% | 100% | 100% | 150/150 | 100.00% |
+| M01 | Straight-line end-effector motion | 100% | 100% | 98% | 149/150 | 99.33% |
+| M02 | End-effector waypoint tracking | 98% | 98% | 98% | 147/150 | 98.00% |
+| M03 | In-place end-effector rotation | 98% | 100% | 100% | 149/150 | 99.33% |
+| M04 | End-effector motion to a target pose | 98% | 98% | 98% | 147/150 | 98.00% |
+| M05 | Arm joint motion | 100% | 100% | 100% | 150/150 | 100.00% |
+| M06 | Timed end-effector pose hold | 100% | 100% | 100% | 150/150 | 100.00% |
+| M08 | Straight-line base motion | 100% | 100% | 100% | 150/150 | 100.00% |
+| M09 | In-place base rotation | 100% | 100% | 100% | 150/150 | 100.00% |
+| M10 | Controlled robot stop | 100% | 100% | 100% | 150/150 | 100.00% |
+| M11 | Synchronized dual-arm motion | 100% | 100% | 100% | 150/150 | 100.00% |
+| M12 | Visual servoing over a fixed interval | 100% | 100% | 100% | 150/150 | 100.00% |
+| G01 | Parallel gripper width adjustment | 100% | 100% | 100% | 150/150 | 100.00% |
+| G03 | Force-controlled parallel grasp | 100% | 100% | 100% | 150/150 | 100.00% |
+| G04 | Dexterous hand joint positioning | 100% | 100% | 100% | 150/150 | 100.00% |
+| G05 | Dexterous hand grasp closure | 100% | 100% | 100% | 150/150 | 100.00% |
+| G09 | Timed grasp force regulation | 100% | 100% | 100% | 150/150 | 100.00% |
+| G10 | Timed gripper hold | 100% | 100% | 100% | 150/150 | 100.00% |
+| G11 | Parallel gripper zero calibration | 100% | 100% | 100% | 150/150 | 100.00% |
+| G12 | Gripper step response test | 100% | 100% | 100% | 150/150 | 100.00% |
+| I01 | Linear push | 100% | 100% | 100% | 150/150 | 100.00% |
+| I02 | Linear pull | 100% | 100% | 100% | 150/150 | 100.00% |
+| I04 | In-plane object rotation | 100% | 100% | 100% | 150/150 | 100.00% |
+| I06 | Vertical motion of a grasped object | 100% | 100% | 100% | 150/150 | 100.00% |
+| I08 | Placement of a grasped object | 100% | 100% | 100% | 150/150 | 100.00% |
+| I09 | Alignment of a grasped object | 100% | 100% | 100% | 150/150 | 100.00% |
+| I10 | Linear insertion | 100% | 100% | 100% | 150/150 | 100.00% |
+| I11 | Linear extraction | 100% | 100% | 100% | 150/150 | 100.00% |
+| I12 | Object flipping | 100% | 100% | 100% | 150/150 | 100.00% |
+| A01 | Prismatic joint motion | 100% | 100% | 100% | 150/150 | 100.00% |
+| A02 | Revolute joint motion | 100% | 100% | 100% | 150/150 | 100.00% |
+| A03 | Rotary control adjustment | 100% | 100% | 100% | 150/150 | 100.00% |
+| A04 | Button press | 100% | 100% | 100% | 150/150 | 100.00% |
+| A05 | Multi-position switch adjustment | 100% | 100% | 100% | 150/150 | 100.00% |
+| A07 | Latch operation | 100% | 100% | 100% | 150/150 | 100.00% |
+| T04 | Single wiping stroke | 100% | 100% | 100% | 150/150 | 100.00% |
+| T08 | Metered dispensing | 100% | 100% | 100% | 150/150 | 100.00% |
+| N01 | Robot localization over a fixed interval | 100% | 100% | 100% | 150/150 | 100.00% |
+| N02 | Local occupancy mapping | 100% | 100% | 100% | 150/150 | 100.00% |
+| N03 | Ground traversability and air clearance estimation | 100% | 100% | 100% | 150/150 | 100.00% |
+| N04 | Landing site geometry assessment | 100% | 100% | 100% | 150/150 | 100.00% |
+| N05 | Ground path following | 100% | 100% | 98% | 149/150 | 99.33% |
+| N06 | Docking alignment | 100% | 100% | 100% | 150/150 | 100.00% |
+| F01 | Controlled vertical takeoff | 100% | 100% | 100% | 150/150 | 100.00% |
+| F02 | Controlled vertical landing | 100% | 100% | 100% | 150/150 | 100.00% |
+| F03 | Timed hover | 100% | 100% | 100% | 150/150 | 100.00% |
+| F04 | Flight to a local waypoint | 100% | 100% | 100% | 150/150 | 100.00% |
+| F05 | 3D trajectory following | 100% | 100% | 100% | 150/150 | 100.00% |
+| F06 | In-place yaw adjustment | 100% | 100% | 100% | 150/150 | 100.00% |
+| F07 | Terrain following | 100% | 100% | 100% | 150/150 | 100.00% |
+| F08 | Braking to a hover | 100% | 100% | 100% | 150/150 | 100.00% |
+| U01 | Gimbal orientation adjustment | 100% | 100% | 100% | 150/150 | 100.00% |
+| U02 | Image capture with pose data | 100% | 100% | 100% | 150/150 | 100.00% |
+|  | **Total** | 99.81% | 99.91% | 99.72% | 9,582/9,600 | **99.81%** |
+
+</details>
+
+<details>
+<summary>Results by round for all 25 skill compositions</summary>
+
+Each trial measures whether the full sequence succeeded. Some compositions were tested repeatedly from a fixed initial state.
+
+| ID | Skill composition | Round 1 | Round 2 | Round 3 | Successes | Overall |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| C01 | Grasp, adjust force, and hold | 100% | 100% | 100% | 150/150 | 100.00% |
+| C02 | Grasp and pull in a straight line | 100% | 100% | 100% | 150/150 | 100.00% |
+| C03 | Grasp, lift, align, and place | 100% | 100% | 100% | 150/150 | 100.00% |
+| C04 | Grasp, lift, and flip | 100% | 100% | 100% | 150/150 | 100.00% |
+| C05 | Grasp, lift, align, insert, and extract | 100% | 100% | 100% | 150/150 | 100.00% |
+| C06 | Adjust the gimbal and capture an image with pose data | 100% | 100% | 100% | 150/150 | 100.00% |
+| C07 | Localize, map occupancy, and estimate traversable regions | 100% | 100% | 100% | 150/150 | 100.00% |
+| C08 | Move the base in a straight line and stop | 100% | 100% | 100% | 150/150 | 100.00% |
+| C09 | Calibrate the gripper, set its width, and test its step response | 100% | 100% | 100% | 150/150 | 100.00% |
+| C10 | Set and hold the gripper width | 100% | 100% | 100% | 150/150 | 100.00% |
+| C11 | Hover, fly to a waypoint, adjust yaw, and hold position | 100% | 100% | 100% | 150/150 | 100.00% |
+| C12 | Follow a flight path and adjust yaw | 100% | 100% | 100% | 150/150 | 100.00% |
+| C13 | Detect objects and segment instances | 98% | 100% | 100% | 149/150 | 99.33% |
+| C14 | Grasp, lift, and hold | 100% | 100% | 100% | 150/150 | 100.00% |
+| C15 | Grasp, lift, adjust force, and place | 100% | 100% | 100% | 150/150 | 100.00% |
+| C16 | Grasp, lift, flip, and restore orientation | 100% | 100% | 100% | 150/150 | 100.00% |
+| C17 | Grasp, lift, align, adjust force, and hold | 100% | 100% | 100% | 150/150 | 100.00% |
+| C18 | Grasp, pull, and lift | 100% | 100% | 100% | 150/150 | 100.00% |
+| C19 | Localize, map, estimate traversable regions, move, and stop | 100% | 100% | 100% | 150/150 | 100.00% |
+| C20 | Align with the dock and stop | 100% | 100% | 100% | 150/150 | 100.00% |
+| C21 | Follow a path and stop | 100% | 100% | 100% | 150/150 | 100.00% |
+| C22 | Take off and fly to a waypoint | 100% | 100% | 100% | 150/150 | 100.00% |
+| C23 | Hover, adjust yaw, and hold position | 100% | 100% | 100% | 150/150 | 100.00% |
+| C24 | Follow a flight path, brake, and hover | 100% | 100% | 100% | 150/150 | 100.00% |
+| C25 | Grasp, lift, adjust force, and hold | 100% | 100% | 100% | 150/150 | 100.00% |
+|  | **Total** | 99.92% | 100.00% | 100.00% | 3,749/3,750 | **99.97%** |
+
+</details>
+
 [View the 64 atomic skills](docs/atomic-skills.md)
 
 ## Demos across tasks, environments and embodiments

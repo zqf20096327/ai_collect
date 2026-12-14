@@ -221,11 +221,17 @@ See [examples/reconify.yaml](examples/reconify.yaml) for a larger configuration 
 
 ## Inputs and normalization
 
-Sources can read CSV, JSON, NDJSON, XLSX, and XLSM files. Set `type: auto` or omit `type` to infer the parser from the file extension; `.csv`, `.tsv`, and `.txt` are read as CSV. Legacy `.xls` files are not supported; save them as `.xlsx` or `.csv` first.
+Sources can read CSV, JSON, NDJSON, XLSX, and XLSM files, and OFX, ISO 20022 camt.053, and MT940 bank statements. Set `type: auto` or omit `type` to infer the parser from the file extension; `.csv`, `.tsv`, and `.txt` are read as CSV, `.ofx` and `.qfx` as `ofx`, and `.sta`, `.mt940`, and `.940` as `mt940`. Legacy `.xls` files are not supported; save them as `.xlsx` or `.csv` first.
+
+Bank statements need no column mapping. `type: ofx`, `type: camt053`, or `type: mt940` reads every entry into fixed fields (`date`, `value_date`, `amount`, `currency`, `reference`, `counterparty`, `description`, `status`, `account`, and more), maps `date`, `amount`, `currency`, `reference`, and `counterparty` by default, and reports the balances the file states (camt.053 `OPBD`/`CLBD`, MT940 `:60F:`/`:62F:`, OFX `LEDGERBAL`) under `balances` without a `parser.balance` block. Point `ref_col` at another field, such as `end_to_end_id`, to match on it. Statement files are parsed as untrusted input: one that declares a `DOCTYPE` or entities is refused with `INPUT_STATEMENT_INVALID`, and the input limits below apply. See the [parser reference](docs/content/docs/cli/reference/parsers.mdx#bank-statements).
 
 CSV sources may be separated by commas, semicolons, tabs, or pipes. Set `delimiter: ";"` for the semicolon exports of French and German banks and accounting tools (where `,` is the decimal separator), `delimiter: "\t"` for tabs, or `delimiter: "|"`. When `delimiter` is unset, `.tsv` files are tab-separated, `.txt` files have their separator detected from the header and first lines, and every other file, `.csv` included, stays comma-separated. `reconify inspect` detects and reports the separator of any delimited file, and `config infer` writes it into the proposed parser.
 
 Every input row is normalized into a transaction. Amounts are stored as integer minor units: with `multiplier: 100`, `1500.00` becomes `150000`. Dates use Go layouts such as `2006-01-02`, and the parser can apply a configured timezone, decimal separator, and thousands separator. An amount may carry one leading or trailing currency symbol (`$ € £ ¥ ₦ ₹ ₩ ₽` and others) or ISO 4217 code, with or without a space, and a sign anywhere: `$1,234.56`, `-$45.00`, `1 234,56 €`, `EUR 12,00`, `45.00-`. A column that mixes currencies (`$` on one row, `€` on another) fails with `INPUT_MIXED_CURRENCY` naming the row; set `strict_amounts: true` on the parser to reject symbols instead. `reconify inspect` and `config infer` report the shared symbol as the source `currency`.
+
+A row whose date or amount is empty or unparseable stops the run with the `ROW_PARSE_ERROR` diagnostic, which names the source, file, row, and column. When such rows are not transactions (draft invoices, memo lines), set `parser.on_row_error: skip`, or `parser.skip_blank_amount: true` to skip only rows with a blank amount: they are left out of matching, a warning is printed, and the summary lists each one with its row, column, raw value, and reason under `inputs[].skipped_rows`.
+
+A bank reconciliation starts from the statement and book balances. Declare them per source under `parser.balance`, either as a running-balance column (`running_col: Balance`) or as the stated `opening_minor` and `closing_minor`, and the summary reports each source's opening, movement, and closing balance under `balances`. When the closing balance differs from opening plus the movement of the parsed rows, usually because rows are missing or the export was truncated, the entry has `status: diff` with the `difference_minor`, and a `balance_mismatch` warning is printed.
 
 ### Financial effects and settlement checks
 
@@ -328,6 +334,17 @@ Two rules run, each when the source has the column it needs:
 
 Each group reports the `rule`, a `score`, and the file, sheet, and row of every member, under `reconify.engine.duplicates.v1` (`reconify schema duplicates`). Output is deterministic, and each row is compared with at most `--max-candidates` others (default 50); `summary.candidate_limit_hits` reports when that limit skipped pairs. With `--auto` the date, amount, reference, and counterparty columns are inferred from the file; a column that is not confident only disables the rule that needs it. Finding duplicates exits `0`; add `--fail-if-duplicates` to exit `4`. The MCP tool is `find_duplicates`.
 
+## Three-way match
+
+`reconify three-way` runs the accounts payable three-way match: each supplier invoice line is checked against its purchase order line and the goods received for it.
+
+~~~bash
+reconify three-way --purchase-orders po_lines.csv --goods-receipts receipts.csv \
+  --invoices invoice_lines.csv --price-tolerance-percent 2 --format table
+~~~
+
+Lines are joined by PO number and line number (or item code when a file has no line column). Columns with common names (`PO Number`, `Line`, `Qty Received`, `Unit Price`, `Invoice Number`, ...) are detected, or set them under `three_way` in `reconify.yaml`. Each line gets one status: `matched`, `price_variance`, `quantity_variance`, `not_received`, `not_ordered`, or `not_invoiced` (open). It carries the quantities, the price delta of each invoice line, amounts in minor units, and the file row of every input row. The report also totals each PO, each invoice, and each currency, under `reconify.engine.three-way.v1` (`reconify schema three-way`). Exceptions exit `0`; add `--fail-if-exceptions` to exit `4`. The MCP tool is `three_way_match`. See the [three-way match guide](docs/content/docs/cli/guides/three-way-match.mdx).
+
 ## Large files and resource limits
 
 The right-side index can use one of four backends:
@@ -359,8 +376,8 @@ limits:
   max_input_bytes: 104857600   # 100 MiB on disk, checked before parsing
   max_rows: 1000000            # data rows, excluding the header
   max_columns: 512             # header, CSV record, JSON object keys, XLSX row
-  max_cell_bytes: 65536        # one CSV field, JSON value, or XLSX cell
-  max_row_bytes: 1048576       # one CSV record, JSON row object, or XLSX row
+  max_cell_bytes: 65536        # one CSV field, JSON value, XLSX cell, or statement text
+  max_row_bytes: 1048576       # one CSV record, JSON row object, XLSX row, or statement entry
   xlsx:
     max_unzip_bytes: 536870912 # total uncompressed workbook size (zip bombs)
     max_xml_bytes: 16777216    # largest worksheet held in memory; larger ones spill to a temp file
@@ -393,7 +410,7 @@ Exit codes are stable for scripts and CI:
 | `1` | Unexpected or internal error |
 | `2` | Configuration, validation, usage, or verification error (unknown command or flag, wrong argument count, invalid flag value, failing `reconify verify` check); the diagnostic code distinguishes them |
 | `3` | Reconciliation completed with unmatched rows when `--fail-if-unmatched` is set |
-| `4` | Reconciliation completed with exception events when `--fail-if-exceptions` is set; takes precedence over `3`. `reconify duplicates` also exits `4` when `--fail-if-duplicates` is set and duplicate groups were found |
+| `4` | Reconciliation completed with exception events when `--fail-if-exceptions` is set; takes precedence over `3`. `reconify duplicates` also exits `4` when `--fail-if-duplicates` is set and duplicate groups were found, and `reconify three-way` when `--fail-if-exceptions` is set and any line is an exception |
 
 Usage errors previously exited `1` as `INTERNAL_ERROR`. They now exit `2` with diagnostic code `USAGE_ERROR`, `details.usage`, and, when a close match exists, `details.did_you_mean`.
 
@@ -415,7 +432,7 @@ It confirms that the config validates, that each source's `file_pattern` still r
 
 To record every invocation, set `RECONIFY_TRACE_FILE=/path/trace.jsonl`; each `reconify` process then appends one JSON line with `argv`, `exit_code`, `duration_ms`, and `diagnostic_code`.
 
-The versioned schemas are available through `reconify schema capabilities`, `reconify schema result`, `reconify schema diagnostic`, `reconify schema profile`, `reconify schema explanation`, `reconify schema verification`, `reconify schema duplicates`, and `reconify config schema`.
+The versioned schemas are available through `reconify schema capabilities`, `reconify schema result`, `reconify schema diagnostic`, `reconify schema profile`, `reconify schema explanation`, `reconify schema verification`, `reconify schema duplicates`, `reconify schema three-way`, and `reconify config schema`.
 
 ## Go library
 

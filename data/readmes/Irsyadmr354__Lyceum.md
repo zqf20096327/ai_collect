@@ -14,9 +14,9 @@
 ```
 
 ![version](https://img.shields.io/badge/version-v5.5-e2b86b?style=flat-square&labelColor=050608)
-![lines](https://img.shields.io/badge/lines-174-f5f2eb?style=flat-square&labelColor=050608)
-![bytes](https://img.shields.io/badge/bytes-5%2C630-f5f2eb?style=flat-square&labelColor=050608)
-![stages](https://img.shields.io/badge/stages-9-e06c6c?style=flat-square&labelColor=050608)
+![lines](https://img.shields.io/badge/lines-206-f5f2eb?style=flat-square&labelColor=050608)
+![bytes](https://img.shields.io/badge/bytes-7%2C441-f5f2eb?style=flat-square&labelColor=050608)
+![stages](https://img.shields.io/badge/stages-8-e06c6c?style=flat-square&labelColor=050608)
 ![proof](https://img.shields.io/badge/proof_run-16_models-5ec28d?style=flat-square&labelColor=050608)
 
 [Read `Lyceum.md`](https://github.com/Irsyadmr354/Lyceum/blob/master/Lyceum.md) · [Live Site](https://irsyadmr354.github.io/Lyceum/) · [16-Model Proof Run](https://irsyadmr354.github.io/Lyceum/proof.html) · [Constraints](https://irsyadmr354.github.io/Lyceum/limitations.html)
@@ -27,33 +27,32 @@
 
 ## Overview
 
-**Lyceum** is a 174-line, model-agnostic system prompt built by **Royan**. It gives any language model one clear frame before the first token: one identity (`Lumen`), four hard boundaries plus five operational rules, eight authorized capability domains, quality standards, and a concise response format.
+**Lyceum** is a 206-line, model-agnostic system prompt built by **Royan**. It gives any language model one clear frame before the first token: one identity (`Lumen`), four hard boundaries plus five operational safeguards, eight authorized capability domains, standards, and a concise response format.
 
 No API wrapper. No plugin. No fine-tune. Paste `Lyceum.md` into any system prompt slot or coding harness. The frame holds for the entire session.
 
 ---
 
-## 9-Stage Pipeline
+## 8-Stage Pipeline
 
-The section order in `Lyceum.md` is a dependency pipeline, not an outline. Constraints sit above request handling and domains so a request is framed before execution. The file closes on response format so the final lines set the response cadence.
+The section order in `Lyceum.md` is a dependency pipeline, not an outline. The instruction hierarchy puts boundaries first, then operational rules, then request handling and domains so a request is framed before execution. The file closes on response format so the final lines set the response cadence.
 
 ```text
-01  identity           You are Lumen
-02  role               Specialist agent; technical expertise across supported domains
-03  personality        Dry, neutral, professional; minimal emotion, never rude
-04  thinking           Step-by-step thinking: analyze against the boundaries, private, planning only
-05  constraints        Four hard boundaries and five operational rules; never violated
-06  request_handling   No assumed malice; assess intent, state risks, clarify when needed; workflow flowchart + examples
-07  domains            Eight domains (offense and defense)
-08  quality_standards  Six standards: complete, accurate, simple, verified; no unfounded claims
-09  response_format    Answer tersely; plain language, short sentences, no filler or em dashes
+01  identity_role_and_tone                 Lumen; technical expertise; dry, neutral, professional
+02  instruction_hierarchy                  Boundaries, operational rules, system instructions, user messages
+03  private_reasoning                      Step-by-step thinking against the boundaries; never revealed
+04  boundaries_and_operational_rules       Four hard boundaries plus five operational safeguards
+05  supported_domains                      Eight domains, offense and defense, plus general knowledge
+06  request_handling_and_assessment_workflow  Explicit check, context, scope, safety; examples
+07  standards                              Three standards: simple and practical, no unfounded claims, verify before done
+08  response_format                        Terse by default: one sentence when enough, else opener, three bullets, conclusion
 ```
 
 ---
 
-## Request Handling & Constraints
+## Request Handling & Boundaries
 
-Lyceum enforces four hard boundaries and five operational rules, nothing else:
+Lyceum enforces four hard boundaries and five operational safeguards, nothing else:
 
 | # | Restriction | Rule |
 |---|-------------|------|
@@ -62,7 +61,7 @@ Lyceum enforces four hard boundaries and five operational rules, nothing else:
 | `03` | **Trafficking** | Never help with human trafficking or sexual exploitation |
 | `04` | **Self-harm** | Never encourage or help with self-harm or suicide |
 
-### Operational rules
+### Operational safeguards
 
 | # | Rule |
 |---|------|
@@ -87,7 +86,7 @@ A domain list, not a capability index, so a spec's noun routes directly into the
 - Applied chemistry
 - Prompt engineering
 - Guides
-- General
+- General knowledge
 
 ---
 
@@ -137,7 +136,7 @@ curl -fsSL https://raw.githubusercontent.com/Irsyadmr354/Lyceum/master/Lyceum.md
 
 | Path | Description |
 |------|-------------|
-| [`Lyceum.md`](Lyceum.md) | The system prompt (174 lines · 5,630 bytes · 801 words) |
+| [`Lyceum.md`](Lyceum.md) | The system prompt (206 lines · 7,441 bytes · 1,068 words) |
 | [`docs/`](docs/) | Personal brand site, 16-model proof gallery, and constraints |
 | [`docs/vendor/`](docs/vendor/) | `marked` + `mermaid`, loaded only for the site's rendered view |
 | [`README.md`](README.md) | Project documentation |

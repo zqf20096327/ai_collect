@@ -2,7 +2,7 @@
 
 [中文](https://github.com/21pounder/anvil/blob/v2/v2/README.zh-CN.md)
 
-Anvil is an AI coding agent that runs in your terminal. Describe what you want to build or fix, and it can explore the repository, edit files, run checks, and report what changed. Use it to turn a rough idea into a first implementation or to pick up work in an existing codebase.
+Anvil is an open-source terminal coding agent in the same category as Codex and Claude Code. Many of its interaction and workflow designs draw inspiration from those tools. Describe your goal in plain language and Anvil can explore the codebase, plan changes, edit across files, and verify the result with tests. For complex tasks, it can delegate exploration, implementation, and verification to parallel subagents and continue from their findings. Context compaction and session recovery help long tasks continue across many turns and after interruptions.
 
 ![Anvil welcome screen showing the active model, workspace, and session status](https://raw.githubusercontent.com/21pounder/anvil/v2/v2/assets/anvil-terminal.png)
 
@@ -23,9 +23,7 @@ Requires Node.js 22 or later. You can also [build from a Git checkout](#from-a-g
 - **Choose your model.** Use a built-in provider or an OpenAI-compatible gateway. Review account and model selection, token usage, and cost from the terminal.
 - **Stay in the terminal.** Navigate slash commands and file suggestions with the keyboard, reference files with `@`, interrupt a turn with Esc, or run a one-shot task from a script.
 
-## Concept art
-
-![Concept art of a forged steel anvil](https://raw.githubusercontent.com/21pounder/anvil/v2/v2/assets/anvil-concept.png)
+![Anvil's forged steel anvil](https://raw.githubusercontent.com/21pounder/anvil/v2/v2/assets/anvil-concept.png)
 
 ## Installation
 
@@ -77,7 +75,7 @@ anvil "Run the tests and explain any failures without editing files."
 | `@path` | Finds and inserts a file reference |
 | `Esc` | Interrupts the current turn |
 
-Type `/` to browse commands or filter by prefix, then select with the arrow keys and confirm with Enter. For `@` file suggestions, use Left/Right to select and Tab to complete. `ANVIL.md` holds project instructions. Settings and hooks live under `.anvil/`; user configuration lives under `~/.anvil/`. See the [security policy](https://github.com/21pounder/anvil/blob/v2/v2/SECURITY.md) for folder trust and permissions.
+Type `/` to browse commands or filter by prefix, then select with the arrow keys and confirm with Enter. For `@` file suggestions, use Left/Right to select and Tab to complete. `ANVIL.md` holds project instructions. Settings and hooks live under `.anvil/`; user configuration lives under `~/.anvil/`. See the [security policy](./SECURITY.md) for folder trust and permissions.
 
 ### A first coding session
 
@@ -97,7 +95,7 @@ Type `/` to browse commands or filter by prefix, then select with the arrow keys
 | Hooks, custom agents, skills, and commands | `.anvil/hooks.json`, `.anvil/agents/`, `.anvil/skills/<name>/SKILL.md`, and `.anvil/commands/` |
 | Plugins | Manage local or Git-based plugins with `anvil plugin add <git-url-or-path>` and `anvil plugin list` |
 
-Review the scope of the default mode before delegating edits. Ordinary commands and in-workspace edits can run directly. Defined cases such as out-of-workspace file writes, credential-file access, and MCP calls are subject to permission rules. Shift+Tab toggles default and bypass mode. The optional OS shell sandbox is available on macOS and Linux. See the [security policy](https://github.com/21pounder/anvil/blob/v2/v2/SECURITY.md).
+Review the scope of the default mode before delegating edits. Ordinary commands and in-workspace edits can run directly. Defined cases such as out-of-workspace file writes, credential-file access, and MCP calls are subject to permission rules. Shift+Tab toggles default and bypass mode. The optional OS shell sandbox is available on macOS and Linux. See the [security policy](./SECURITY.md).
 
 ### Troubleshooting
 
@@ -139,7 +137,7 @@ See the [architecture overview](https://github.com/21pounder/anvil/blob/v2/v2/do
 2. Run `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build`. For a focused run, use `npm test -- tests/cli/help.test.ts`.
 3. Open a focused pull request. Explain the change and how you tested it, link the related issue, and include a terminal screenshot or recording for visible UI changes.
 
-Search [existing issues](https://github.com/21pounder/anvil/issues) before [opening one](https://github.com/21pounder/anvil/issues/new). For a bug, include the Anvil and Node.js versions, OS, terminal, reproduction steps, and expected and actual behavior. Remove API keys and private data from logs. For a feature request, describe the workflow and where you get stuck. Send security reports through the channel in the [security policy](https://github.com/21pounder/anvil/blob/v2/v2/SECURITY.md). See the [contributing guide](https://github.com/21pounder/anvil/blob/v2/v2/CONTRIBUTING.md) and [code of conduct](https://github.com/21pounder/anvil/blob/v2/v2/CODE_OF_CONDUCT.md).
+Search [existing issues](https://github.com/21pounder/anvil/issues) before [opening one](https://github.com/21pounder/anvil/issues/new). For a bug, include the Anvil and Node.js versions, OS, terminal, reproduction steps, and expected and actual behavior. Remove API keys and private data from logs. For a feature request, describe the workflow and where you get stuck. Send security reports through the channel in the [security policy](./SECURITY.md). See the [contributing guide](./CONTRIBUTING.md) and [code of conduct](https://github.com/21pounder/anvil/blob/v2/v2/CODE_OF_CONDUCT.md).
 
 ## Repository versions
 

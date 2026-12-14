@@ -21,21 +21,23 @@ See [NOTICE](NOTICE).
 - Requests go out on a free key taken in turn from that pool, so a key that temporarily runs out is
   simply skipped. The key walk is silent: the screen does not change.
 - If the whole network is refused, it moves to a fresh one and carries on with the same request, and it
-  says "Rotating network" in the footer while it does. The provider's "try again" window is not waited
+  says "Rotating network" in the footer while it does. The "try again" window is not waited
   out on a network it has already left. What it did goes to a log, not into your chat.
 - The account it prepares for you is not created from your own internet address: it goes out through
   a pool of residential connections, so a signup is not refused just because your network is already
   out of quota. Connections that stop working are replaced on their own, and the pool can never run
   away making accounts.
-- Its free models appear in the model picker with a `TH-` prefix, and one of them is selected for you
-  as soon as the first account is ready.
+- Its free models appear in the model picker, and one of them is selected for you as soon as the
+  first account is ready.
 
 ### Extra tools
 
-- **Model combos.** `/combo` names a set of models, from any providers. Pick the combo in the model
+- **Model combos.** `/combo` names a set of models. Pick the combo in the model
   picker and it rotates through its members turn by turn, falling back to the next member when one
   fails before it answers, so a single model being down never ends the turn. The message footer shows
-  the combo and the member that answered, for example `combo1 · TH-DeepSeek V4.1 Flash`.
+  the combo and the member that answered, for example `combo1 · DeepSeek V4.1 Flash`.
+  The combo dialogs are checklists: **Space** picks or unpicks a row, **Enter** finishes, **Esc**
+  cancels. The prompt footer also shows the total number of pooled accounts.
 - **Reply and code styles.** `/settings` turns on [Caveman](https://github.com/JuliusBrussee/caveman)
   (terse replies, filler stripped) and [Ponytail](https://github.com/DietrichGebert/ponytail) (the
   smallest change that fully solves the task), each with a level. Both are off by default and change
@@ -162,6 +164,7 @@ and open the TUI straight away.
 
 ```
 ~/.config/opencode/tjk-pool.txt          the free accounts it rotates over
+~/.config/opencode/tjk-pool.txt.*-state  park timers for used-up keys (survive a restart)
 ~/.config/opencode/harvest/              leftover output from the account helper
 ~/.opencode-registrar/                   the account helper itself (installed on first use)
 ~/.local/share/opencode/tjk-hop-warp/    what it did when it reconnected, in warp.log

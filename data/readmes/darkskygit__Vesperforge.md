@@ -10,8 +10,8 @@ interpreter or virtual environment.
 
 <!-- benchmarks:hero -->
 On a single 256 GB Mac Studio, Vesperforge runs Qwen4-35B-A3B at 1M context.
-It prefills at `6,859 tok/s` and decodes at `264.1 tok/s` in one session.
-Four 1M-token sessions reach `357.2 tok/s`, `30.3×` the throughput of [oMLX Lightning](https://github.com/jundot/omlx).
+It prefills at `7,481 tok/s` and decodes at `253.6 tok/s` in one session.
+Four 1M-token sessions reach `361.6 tok/s`, `30.6×` the throughput of [oMLX Lightning](https://github.com/jundot/omlx).
 Built on [Apple MLX](https://github.com/ml-explore/mlx) with select Metal kernels adapted
 from [oMLX](https://github.com/jundot/omlx) (see [THIRD_PARTY.md](THIRD_PARTY.md)),
 Vesperforge runs bit-exact fused kernels by default (`--precision auto`), with
@@ -208,12 +208,12 @@ fixed-length prompts. The retained `512K` and `1M` points use 4× YaRN, with
 <!-- benchmarks:m5-ultra-text -->
 | Model | Format | Ctx | W | Runtime | Prefill tok/s | TG tok/s | E2E s | TTFT s | Memory GiB |
 | --- | --- | --- | --: | --- | --: | --: | --: | --: | --: |
-| Qwen4-35B-A3B | SafeTensors | 1M | 1 | Vesperforge | 6,859.4 | 264.1 (280.7) | 152.1 | 151.6 | 64.2 |
+| Qwen4-35B-A3B | SafeTensors | 1M | 1 | Vesperforge | 7,480.8 | 253.6 (261.4) | 139.5 | 139.0 | 64.6 |
 | Qwen4-35B-A3B | SafeTensors | 1M | 1 | oMLX | 6,522.6 | 90.5 | 160.8 | 159.4 | 96.4 |
 | Qwen4-35B-A3B | SafeTensors | 1M | 1 | oMLX Lightning | 6,147.1 | 61.3 | 171.3 | 169.2 | 84.0 |
 | Qwen4-35B-A3B | SafeTensors | 1M | 1 | `inferd 0.7.3` (`exact`, BF16 KV) | 2,208.1 | 114.6 | 472.1 | 471.0 | 187.2 |
 | Qwen4-35B-A3B | SafeTensors | 1M | 1 | `inferd 0.7.3` (`fast`, 8-bit KV) | 2,214.9 | 114.8 | 470.7 | 469.6 | 181.7 |
-| Qwen4-35B-A3B | SafeTensors | 1M | 4 | Vesperforge | 6,336.8 | 357.2 (365.1) | 657.9 | 656.5 / 656.5 | 131.7 |
+| Qwen4-35B-A3B | SafeTensors | 1M | 4 | Vesperforge | 7,498.4 | 361.6 (365.6) | 556.2 | 554.8 / 554.8 | 132.3 |
 | Qwen4-35B-A3B | SafeTensors | 1M | 4 | oMLX | n/a | n/a | n/a | n/a | >218 (aborted) |
 | Qwen4-35B-A3B | SafeTensors | 1M | 4 | oMLX Lightning | 6,041.8 | 11.8 (16.9) | 715.0 | 672.0 / 688.5 | 183.7 |
 | Qwen4-35B-A3B | GGUF | 1M | 1 | Vesperforge | 6,522.5 | 90.8 (92.5) | 160.8 | 159.4 | 63.6 |
@@ -230,17 +230,17 @@ fixed-length prompts. The retained `512K` and `1M` points use 4× YaRN, with
 | GLM-5.3-Flash | SafeTensors | 200K | 1 | oMLX | 1,936.5 | 55.2 | 104.4 | 102.1 | 180.1 |
 | GLM-5.3-Flash | SafeTensors | 200K | 4 | Vesperforge | 1,936.1 | 96.5 (96.9) | 398.0 | 392.7 / 392.7 | 185.7 |
 | GLM-5.3-Flash | SafeTensors | 200K | 4 | oMLX | 1,949.7 | 23.7 (65.6) | 395.3 | 373.9 / 390.0 | 193.1 |
-| DeepSeek-V4.1-Flash | SafeTensors | 200K | 1 | Vesperforge | 1,352.8 | 40.9 | 150.8 | 147.7 | 212.7 |
-| DeepSeek-V4.1-Flash | SafeTensors | 200K | 4 | Vesperforge | 1,406.7 | 60.4 (60.4) | 576.4 | 567.9 / 567.9 | 208.7 |
+| DeepSeek-V4.1-Flash | SafeTensors | 200K | 1 | Vesperforge | 1,391.8 | 41.1 (41.2) | 146.6 | 143.5 | 213.0 |
+| DeepSeek-V4.1-Flash | SafeTensors | 200K | 4 | Vesperforge | 1,415.2 | 61.7 (61.7) | 572.8 | 564.6 / 564.6 | 208.7 |
 | Ling-3.2-air | SafeTensors (`FP8`) | 1M | 1 | Vesperforge | 746.8 | 19.0 (19.0) | 1,345.5 | 1,338.8 | 132.7 |
 | Ling-3.2-air | SafeTensors (`FP8`) | 1M | 4 | Vesperforge | 652.0 | 28.1 (28.1) | 6,151.6 | 6,133.6 / 6,133.6 | 152.2 |
-| Inkling-2-Mini | SafeTensors (`NVFP4`/`MXFP8`) | 1M | 1 | Vesperforge | 980.3 | 6.7 (6.7) | 1,038.9 | 1,019.9 | 58.2 |
-| Inkling-2-Mini | SafeTensors (`NVFP4`/`MXFP8`) | 200K | 4 | Vesperforge | 3,002.7 | 59.5 (59.5) | 264.7 | 256.2 / 256.2 | 48.7 |
-| Qwen3.8-27B | SafeTensors | 200K | 1 | Vesperforge | 867.9 | 46.8 (46.8) | 233.6 | 230.9 | 33.1 |
+| Inkling-2-Mini | SafeTensors (`NVFP4`/`MXFP8`) | 1M | 1 | Vesperforge | 1,103.8 | 14.1 (14.1) | 914.8 | 905.8 | 54.0 |
+| Inkling-2-Mini | SafeTensors (`NVFP4`/`MXFP8`) | 200K | 4 | Vesperforge | 2,983.5 | 74.0 (74.4) | 274.7 | 267.8 / 267.8 | 48.5 |
+| Qwen3.8-27B | SafeTensors | 200K | 1 | Vesperforge | 860.1 | 47.0 (47.0) | 235.7 | 233.0 | 33.6 |
 | Qwen3.8-27B | SafeTensors | 200K | 1 | oMLX | 862.0 | 26.6 | 237.3 | 232.5 | 34.0 |
 | Qwen3.8-27B | SafeTensors | 200K | 1 | `vllm-metal 0.34.0` | 646.5 | 27.4 | 314.6 | 310.0 | 71.7 |
 | Qwen3.8-27B | SafeTensors | 200K | 1 | `SGLang-MLX` | 815.5 | 29.4 | 250.1 | 245.7 | 58.1 |
-| Qwen3.8-27B | SafeTensors | 200K | 4 | Vesperforge | 835.3 | 71.4 (71.9) | 1,019.8 | 1,012.7 / 1,012.7 | 75.4 |
+| Qwen3.8-27B | SafeTensors | 200K | 4 | Vesperforge | 823.9 | 70.4 (71.2) | 1,033.9 | 1,026.6 / 1,026.6 | 75.9 |
 | Qwen3.8-27B | SafeTensors | 200K | 4 | oMLX | 833.1 | 5.2 (21.9) | 1,028.8 | 931.2 / 1,015.3 | 105.6 |
 | Qwen3.8-27B | SafeTensors | 200K | 4 | `vllm-metal 0.34.0` | 548.1 | 0.4 (1.6) | 1,548.7 | 397.5 / 1,543.5 | 97.8 |
 | Qwen3.8-27B | SafeTensors | 200K | 4 | `SGLang-MLX` | n/a | n/a | n/a | n/a | >218 (aborted) |
@@ -398,7 +398,10 @@ on macOS 26.2 or newer. Verify its companion `.tar.gz.sha256` and unpack it
 to get `bin/vesperforge-harness`. The executable serves the bundled Web
 client and Recovery and also supports ACP and JavaScript worker mode.
 It runs without Apple MLX and connects to a model endpoint you provide.
-See the [harness startup and source build instructions](docs/vf-harness-architecture.md#12-distribution-and-source-builds).
+If that endpoint serves one request at a time, pass `--streams N` to `serve` or
+`acp` so team runs share `N` model streams fairly. Without it, team model steps
+go to the endpoint as they come.
+See the [harness startup and source build instructions](docs/harness/architecture.md#12-distribution-and-source-builds).
 
 ### From source
 

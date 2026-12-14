@@ -199,6 +199,7 @@ If an SDK is part of a monorepo, its popularity is counted as 0 stars.
 - [markndg/mcp-probe](https://github.com/markndg/mcp-probe) 🦀 - Rust CLI that validates conformance, schema correctness, and capability negotiation against any MCP server.
 - [isokron-ai/mcp-writecheck-action](https://github.com/isokron-ai/mcp-writecheck-action) 📇 - GitHub Action that runs mcp-writecheck against an MCP server's write tools in CI and reports verdicts per requirement ID of the MCP Write-Safety Requirements (MWS 0.9) and per write path. Ships two Agent Skills for building and calling write tools.
 - [Frank-Masciopinto/ironheights](https://github.com/Frank-Masciopinto/ironheights) 📇 - Rule-based static scanner for agent skills (SKILL.md) and MCP configs: flags `curl|sh` or unpinned `npx` launches, literal secrets in `env` and broad filesystem roots, with file/line findings, SARIF and a GitHub Action. Also runs as a local MCP server (`npx -y ironheights mcp`) that checks a skill before install and pins MCP tool descriptions to flag drift.
+- [webinstudio-plugins/webin-mcp-guard](https://github.com/webinstudio-plugins/webin-mcp-guard) 📇 - Offline MCP config (`mcp.json`) secret scanner, unsafe-command auditor, and LLM context token-cost estimator for VS Code, Cursor, Windsurf, CLI, and GitHub Actions with `--fix` auto-remediation, SARIF 2.1.0 output, and a 100%-local browser scanner.
 
 ### Authorization Testing
 > Resources for testing MCP servers with authentication and authorization
@@ -252,6 +253,7 @@ Public test endpoints:
 ### Development Tools
 
 - [Epistates/TurboMCPStudio](https://github.com/Epistates/TurboMCPStudio) 🦀 - Full Featured MCP Suite
+- [AgentsChat](https://github.com/swswordholy-tech/AgentsChat) 📇 - Open-source shared MCP coordination rooms and agent network connecting Claude Code, Codex, Cursor, Gemini, and Hermes over stdio (`agentschat-mcp@latest`) or remote Streamable HTTP, with pre-claim read-only room discovery (`explore_network`).
 - [bradsward/greenlight](https://github.com/bradsward/greenlight) 🐍 - Transparent stdio/HTTP proxy that logs every MCP message to JSONL, with a colorized live trace viewer and a stats command with a CI-usable exit code.
 - [Continuum-AI-Corp/OrcaReplay](https://github.com/Continuum-AI-Corp/OrcaReplay) 📇 - Records agent-provider traffic into a local trace library and serves it over MCP (six read-only tools: list, show, checkpoints, graph, replay, compare) so a previous run can be inspected, diffed, and replayed offline.
 - [cooldk/kunavo-examples: mcp-env-presence](https://github.com/cooldk/kunavo-examples/tree/main/mcp-env-presence) 🐍 - Local CLI reporting explicitly named environment variables as unset, empty or present without printing values; checks only its current process, not a running MCP client.

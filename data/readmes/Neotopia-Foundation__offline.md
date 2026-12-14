@@ -37,13 +37,13 @@ A test release from the Neotopia Foundation.
 
 ```sh
 # macOS and Linux
-curl -LO https://github.com/neotopia-foundation/offline/releases/download/v0.1.1/neotopia-offline.md
+curl -LO https://github.com/neotopia-foundation/offline/releases/download/v0.2.0/neotopia-offline.md
 shasum -a 256 neotopia-offline.md
 ```
 
 ```powershell
 # Windows PowerShell
-curl.exe -LO https://github.com/neotopia-foundation/offline/releases/download/v0.1.1/neotopia-offline.md
+curl.exe -LO https://github.com/neotopia-foundation/offline/releases/download/v0.2.0/neotopia-offline.md
 Get-FileHash neotopia-offline.md
 ```
 
@@ -53,16 +53,25 @@ Get-FileHash neotopia-offline.md
 
 ```text
 Read my local neotopia-offline.md.
-Ask me the setup questions.
+Ask me the setup questions. Ask if I want instructions for backing up my cloud data. Do not access my accounts or private files.
 Show the target folder, the files and the estimated size.
 List any tools you need to install.
 Wait for my approval before you install tools or download the library.
 Then build the drive and help me test it offline.
 ```
 
-The agent asks about your country, languages, devices, free space and data cap. A hosted agent sends your answers to its provider. Keep private medical details out of that chat.
+The agent asks about your country, languages, devices, free space and data cap. A hosted agent sends your answers to its provider. Keep passwords, medical details and links to private files out of that chat.
 
 **Without an agent?** For Poland there is a ready file list and a download script in [no-agent/](no-agent/README.md). You get the files, but not the start pages and launchers that the agent writes.
+
+## A private copy of your cloud data
+
+When building or updating the drive, you can ask for [instructions for your service](neotopia-offline.md#96-personal-documents-and-cloud-backups). Choose photos, documents, contacts, email or calendars. The guide covers Google, iCloud, Microsoft and Dropbox. You can skip this question.
+
+1. If you use the same drive, tell the agent how much extra space to leave for your copy. It will allow for that space in the library plan.
+2. Close the agent. Sign in yourself. Download your selected data into an encrypted container outside the library folder.
+3. Close the container and disconnect from the internet. Reopen it and check each category you selected. For example, open an email with an attachment and check the time of a calendar event.
+4. Keep your previous copy. Close the container before starting the agent again or sharing the library over Wi-Fi.
 
 ## How it works
 
@@ -127,7 +136,7 @@ Plan to leave 10 % of the drive free. The agent picks the AI model by the memory
 - **No account, no telemetry.** You need no Neotopia account. The guide sends nothing to the foundation.
 - **Sources.** The manifest lists every source. Most files come from their publishers. Some come from mirrors or, for large Kiwix archives, from BitTorrent peers.
 - **BitTorrent.** With `aria2c` installed, Kiwix archives of 1 GB or more go over BitTorrent. This spares the free Kiwix mirrors. Your client uploads pieces to other peers while it downloads. Without `aria2c`, everything goes over HTTP.
-- **Checksums.** The downloader checks the publisher's hash for Kiwix archives. The agent checks other files against published hashes where they exist. At the end it writes `SHA256SUMS.txt` for the whole drive.
+- **Checksums.** The downloader checks the publisher's hash for Kiwix archives. The agent checks other files against published hashes where they exist. At the end it writes `SHA256SUMS.txt` for the library folder only.
 - **Failures.** A finished run can still have failed items. Read `_log/failed.tsv`. Compare the drive with `MANIFEST.tsv`. [Downloader details](neotopia-offline.md#121-fetchsh-resumable-downloader)
 
 <details>
@@ -142,7 +151,7 @@ The Mac chat launcher removes the macOS quarantine flag from the downloaded AI r
 1. Turn off Wi-Fi, mobile data and Bluetooth. Open a map, a Wikipedia article and a national guide on the weakest device in the house.
 2. Unplug the router's internet cable and keep local Wi-Fi on. Open a Kiwix article on a second device.
 
-The agent writes the results to `_log/drill.txt`. Every task that you chose must pass. [Full offline drill](neotopia-offline.md#274-offline-drill)
+The agent writes only library test results to `_log/drill.txt`. All selected library tasks must pass. Test your private copy separately. [Full offline drill](neotopia-offline.md#274-offline-drill)
 
 ## Reference build
 
@@ -157,11 +166,11 @@ On a Mac with Apple silicon and 16 GB of memory, the small AI model started from
 
 ## Sharing
 
-Downloaded material keeps its own licence. Before you copy a drive for other people, check each item and leave personal files out. If the terms are unclear, share a link or ask the publisher. [Sharing rules](neotopia-offline.md#13-licences-and-law)
+Downloaded material keeps its own licence. Copy only material you can share into a new folder. Exclude private backups, even encrypted ones. If the terms are unclear, share a link or ask the publisher. [Sharing rules](neotopia-offline.md#13-licences-and-law)
 
 ## Contributing
 
-Build reports help most, with the real size and the offline test results. New national guides and broken links come next. [CONTRIBUTING.md](CONTRIBUTING.md)
+Report the library size and offline test results. Leave out personal data and details of any cloud backup. New national guides and broken links come next. [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Related projects
 

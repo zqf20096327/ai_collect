@@ -40,12 +40,20 @@ Two options matter early:
 - `--param NAME=VALUE` gives a value to a parameter of the sequence that has no default (`parameters={...}` in Python).
 - `--policy commissioning` refuses to write a sequence whose archive is known to differ from the CDL. The default, `exploratory`, writes it and lists the differences.
 
+![A CDL hysteresis block compiled with pybog convert, the resulting Niagara Workbench wire sheet, and a close-up of its feedback loop.](docs/media/pybog-flow.gif)
+
+Try the [hysteresis example](docs/media/src/deadband.json) or [inspect its Workbench wire sheet](docs/media/src/hysteresis-workbench.png). Above 2, the output turns on. When the input falls to 1.5, the feedback loop holds it on until the input drops below 1.
+
+[65-class qualification tracker](docs/approximate-65.md) · [Full CDL coverage table](docs/kitcontrol-coverage.md)
+
+Future directions include broader [Python replay (#80)](https://github.com/bbartling/pybog/issues/80) and a proposed [WebAssembly target for edge hosts (#117)](https://github.com/bbartling/pybog/issues/117).
+
 [CXF.md](https://github.com/bbartling/pybog/blob/develop/docs/CXF.md) describes the input in detail, and [making-cdl.md](https://github.com/bbartling/pybog/blob/develop/docs/making-cdl.md) walks a new sequence from Modelica to a `.bog`, including the modelica-json setup.
 
 ## What is supported
 
-- **CDL blocks.** Of the 132 elementary block classes in the CDL package of the Modelica Buildings Library v14.0.0, 127 classes are mapped: 39 exact, 65 with a documented difference, and 23 that only run in the offline simulator and cannot be saved. The other 5 are not mapped; one of them stops the import with an error that names it and says why. [kitcontrol-coverage.md](https://github.com/bbartling/pybog/blob/develop/docs/kitcontrol-coverage.md) lists each class, the `kitControl` blocks it becomes, and what backs the mapping.
-- **Guideline 36 sequences** from the Modelica Buildings Library v14.0.0. Of 187 sequence classes, 180 flatten to elementary blocks, 144 save as a `.bog`, and 59 pass the `commissioning` policy. [g36-official-sweep.md](https://github.com/bbartling/pybog/blob/develop/docs/g36-official-sweep.md) lists what blocks the rest.
+- **CDL blocks.** Of the 132 elementary block classes in the CDL package of the Modelica Buildings Library v14.0.0, 127 classes are mapped: 39 exact, 65 with a documented difference, and 23 that only run in the offline simulator and cannot be saved. The other 5 are not mapped; one of them stops the import with an error that names it and says why. The 65 approximate classes are the current qualification set ([approximate-65.md](docs/approximate-65.md)). [kitcontrol-coverage.md](https://github.com/bbartling/pybog/blob/develop/docs/kitcontrol-coverage.md) lists each class, the `kitControl` blocks it becomes, and what backs the mapping.
+- **Guideline 36 sequences** from the Modelica Buildings Library v14.0.0. Of 187 sequence classes, 180 flatten to elementary blocks, 144 save as a `.bog`, and 67 pass the `commissioning` policy. [g36-official-sweep.md](https://github.com/bbartling/pybog/blob/develop/docs/g36-official-sweep.md) lists what blocks the rest.
 - **Input.** CXF directly, read from the directory modelica-json wrote: sequences inside the sequence are expanded from their files, and `if` conditions are evaluated from the parameters. A sequence with array instances, or a parameter with no value that you do not supply, has to be flattened first with `python -m bog_builder.cdl.flatten`; this still covers many Guideline 36 sequences.
 - **A Python builder**, `BogFolderBuilder`, for writing `kitControl` logic by hand ([builder tutorial](https://github.com/bbartling/pybog/blob/develop/docs/builder-tutorial.md)), and `python -m bog_builder.analyzer` to inspect or diff archives.
 
@@ -65,7 +73,7 @@ Limits to know before using a generated file:
 
 - **BogCheck is headless and decodes archives. It is not a station test.** A pass means Niagara can read the file and resolve its types, slots and links. It says nothing about what the logic does when it runs.
 - **The offline simulation is not Niagara.** It executes pybog's own model of each `kitControl` block, so it can agree with the CDL where a station would not.
-- **Behavior in a running station has not been fully verified.** Timing and execution order are largely untested. Stock PI (`Reals.PID` with `Td = 0`) may pass `commissioning` after 2026-12-12 station checks; derivative action and `PIDWithReset` trigger→`y_reset` still block.
+- **Behavior in a running station has not been fully verified.** Timing and execution order are largely untested. Stock PI (`Reals.PID` with `Td = 0`, including `k ≠ 1`) may pass `commissioning` after the 2026-12-12 and 2026-12-13 station checks. Derivative action, discarded `Utilities.Assert`, and `PIDWithReset` trigger→`y_reset` still block. Five matrix classes are not mapped.
 - **`commissioning` refuses known differences only.** A sequence that passes it can still differ from the CDL in ways nobody has found.
 
 [export-policy.md](https://github.com/bbartling/pybog/blob/develop/docs/export-policy.md) explains the findings, and [station-parse-check.md](https://github.com/bbartling/pybog/blob/develop/docs/station-parse-check.md) the full ladder. Read the [disclaimer](https://github.com/bbartling/pybog/blob/develop/docs/disclaimer.md) before loading a generated file on equipment.

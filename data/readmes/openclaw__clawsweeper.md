@@ -188,9 +188,12 @@ source-backed evidence.
 Maintainer-authored issues and PRs, and items labeled `maintainer`, created from
 2026-10-15 03:50 UTC are reviewed like everyone else's: a PR gets one automatic
 review and later reviews need a request; an issue follows the ordinary issue
-cadence. Older maintainer items need an explicit first review. An open older issue
-with a completed canonical review can return on the ordinary schedule; that
-review may update the record and comment, not close or repair the issue.
+cadence. Older maintainer items need an explicit first review. A maintainer can
+select an otherwise eligible assigned issue in a review batch, even if it has
+no prior verdict. Once an older issue has a completed canonical review, a due
+sweep can refresh that verdict without a new request. Both routes publish the
+record and review comment; neither closes, relabels, unassigns, or repairs the
+issue. The assignee decides what to do with the verdict.
 Older maintainer PRs remain request-only.
 Only request `@clawsweeper review` when a review is needed and the
 work and validation are complete; agents must not request reviews automatically
@@ -299,9 +302,12 @@ Review is proposal-only. It never closes items.
   and `apply_after_review` inputs are retired. Use the separate `sweep.yml` `apply_existing`
   lane to apply eligible proposals.
 - Each admitted item gets its own review workflow for the selected target.
-- Codex reviews use `gpt-6.1-sol` with medium reasoning in the direct API auth
-  modes (`login` and `proxy`); `clawrouter` mode instead runs its private
-  inference alias. Issues and pull requests authored by an OWNER, MEMBER, or
+- The `CLAWSWEEPER_CODEX_AUTH_MODE` repository variable determines how hosted
+  Codex reviews select a model. In `login` and `proxy` modes, the
+  `CLAWSWEEPER_MODEL` GitHub Actions secret sets the model. Both modes use
+  medium reasoning. In `clawrouter` mode, Codex uses a
+  [private inference alias](docs/private-inference.md) instead.
+- Issues and pull requests authored by an OWNER, MEMBER, or
   COLLABORATOR, or by anyone whose live repository permission is `write`,
   `maintain`, or `admin`, use priority (fast) service; other items use standard
   service. Write access alone does not make an item maintainer-authored for

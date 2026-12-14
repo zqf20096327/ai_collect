@@ -196,8 +196,9 @@ neuron's with every column twice, `k_*` and `q_*`): `reads` (weight-only lens
 reads), `acts` (activation statistics and top firings), `drivers` (exact token drivers), `firings` (what the residual
 holds, what the layer writes and what the model predicts where a unit fires), `sources` (what drives a unit when it
 fires, and what fires with it), `edges` (the strongest direct weight edges) and `labels` (Claude Haiku 5.5's labels in
-words, with `labelled_on` naming the model whose evidence was labelled). Tokens get `tokens/reads`; Qwen3's pruned pairs
-and their bases add `lineage`; Gemma 4 adds `image`, `audio` and their optimised inputs. Each family's dataset card documents every
+words, with `labelled_on` naming the model whose evidence was labelled). Tokens get `tokens/reads`; Qwen3's and
+Qwen3.5's pruned pairs and their bases add `lineage` (in Qwen3.5 for attention and query neurons too, a query neuron's
+not sided); Gemma 4 adds `image`, `audio` and their optimised inputs. Each family's dataset card documents every
 column.
 
 **Which read to use where.** No single read works at every depth. Each model's *reading plan* names the most coherent
@@ -475,8 +476,11 @@ the 8B's unembedding), a linear map fitted on the heads takes the parent's resid
 99-100% of the 4B's neurons from L1 to L34 match a parent neuron that keeps their scale and promotes the same tokens.
 The neurons cut were the parent's least active. This is what width pruning by activation leaves, as in Minitron, so
 finding 19's five sizes are three lineages. Each neuron's parent is identified for 93% of the 4B's neurons and 85% of
-the 0.6B's; the catalog's `lineage` table holds them. Qwen3.5's 0.8B and 4B descend from its 2B and 9B the same way, by
-their residual coordinates ([§20](docs/findings/qwen3-sizes.md#20-qwen3-4b-and-06b-are-pruned-from-the-8b-and-the-17b)).
+the 0.6B's; the catalog's `lineage` table holds them. Qwen3.5's 0.8B and 4B descend from its 2B and 9B the same way:
+their heads keep the parent's heads and channels in order, so every attention and query neuron has its parent at the
+same index (identified by its own rows for 99% and 89% of the 4B's, 96% and 77% of the 0.8B's), and each neuron's
+parent is identified for 97% of the 4B's neurons and 90% of the 0.8B's
+([§20](docs/findings/qwen3-sizes.md#20-qwen3-4b-and-06b-are-pruned-from-the-8b-and-the-17b)).
 
 ### VII. End to end
 

@@ -1,10 +1,13 @@
 <div align="center">
 
+<a href="https://raw.githubusercontent.com/Master0fFate/fateUI/refs/heads/persistence/persistence-update/fateUI-showcase-1080p60.mp4">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="persistence-update/showcase-light.png">
+    <img src="persistence-update/showcase-dark.png" alt="Your agent. Your rules. Download the 39-second Fate UI showcase." width="100%">
+  </picture>
+</a>
 
-
-https://github.com/user-attachments/assets/d72c03b5-6162-41fd-b8f9-7a11fe950bb1
-
-
+<sub><a href="https://raw.githubusercontent.com/Master0fFate/fateUI/refs/heads/persistence/persistence-update/fateUI-showcase-1080p60.mp4">Download showcase</a> · MP4 · 1080p60 · <a href="persistence-update/qa/showcase.md">Transcript</a></sub>
 
 # Fate UI
 
@@ -17,7 +20,7 @@ Keep conversations, agents, browser context, files, Git, and terminals in one pl
 [![License](https://img.shields.io/badge/License-Apache--2.0-6f63ff?style=flat-square)](LICENSE)
 [![Build and package](https://github.com/Master0fFate/fateUI/actions/workflows/cross-platform.yml/badge.svg)](https://github.com/Master0fFate/fateUI/actions/workflows/cross-platform.yml)
 
-[**Download**](https://github.com/Master0fFate/fateUI/releases/latest) · [**Get started**](#get-started-in-60-seconds) · [**Skins**](#skins-and-themes) · [**Documentation**](docs/README.md) · [**Contribute**](CONTRIBUTING.md)
+[**Download**](#download) · [**Get started**](#get-started-in-60-seconds) · [**Skins**](#skins-and-themes) · [**Documentation**](docs/README.md) · [**Changelog**](CHANGELOG.md) · [**Contribute**](CONTRIBUTING.md)
 
 </div>
 
@@ -38,7 +41,9 @@ An agent should not turn your workspace into a black box. Fate UI brings the con
 
 ### Delegate with clear ownership
 
-Run individual agents or dependency-based workflows through one execution engine. Choose each agent’s model, reasoning effort, tools, and skills. Use shared checkouts or isolated Git worktrees, with explicit review before integration.
+Run individual agents or dependency-based workflows through one execution engine. Choose each agent’s model, reasoning effort, tools, and skills. Agents share the current checkout by default. Choose isolated Git worktrees for parallel edits. The parent reviews and integrates isolated changes. [Finished agents and their clean checkouts retire automatically](docs/agent-orchestration.md#automatic-cleanup) after handoff.
+
+Build a [reusable team](examples/teams/release-review) under **Settings → AI settings → Skills & teams**. Save the members, handoff order and Persistence preferences as a Pi skill.
 
 [Agent orchestration →](docs/agent-orchestration.md)
 
@@ -65,11 +70,11 @@ Inspect changes in Monaco, attach local notes to changed lines, and check GitHub
 </td>
 <td valign="top">
 
-### Keep longer tasks accountable
+### Keep working across turns
 
-GoalMax pairs an objective with completion criteria, progress evidence, and verification. Durable tasks and editable queues make the next steps visible; recovered drafts are not silently resent.
+Choose **Persistence** at the end of the effort slider and send a prompt. Fate uses the model’s best available reasoning setting, continues across turns and checks the result. On desktop, **Run → Activity** shows how long the session has worked.
 
-[Goals and durable work →](docs/goalmax.md)
+[Persistence and recovery →](docs/persistence.md)
 
 </td>
 </tr>
@@ -119,7 +124,7 @@ Keep the agent running on another machine with the Node companion. Work on it fr
 
 <img src="screenshots/fate-ui-angelcore.png" alt="Fate UI with the Angelcore skin, Monochrome palette, and a locally dithered conversation background" width="100%">
 
-<p align="center"><sub>Angelcore, Monochrome, and a personal dithered background. Same conversation and Git diff, different chrome.</sub></p>
+<p align="center"><sub>An earlier build with the Angelcore skin, Monochrome palette and a personal dithered background.</sub></p>
 
 You can change how Fate UI looks without changing how it works. Skins restyle the chrome. Colors, fonts, and a background stay independent, so Angelcore can sit on Monochrome, Default can keep a Pi theme, and an imported pack does not rewrite models, permissions, or the session.
 
@@ -131,7 +136,7 @@ You can change how Fate UI looks without changing how it works. Skins restyle th
 
 **Default** is the established workbench. **Angelcore** is the compact terminal-style surface: text actions, a command composer, labeled transcript entries, and a numeric context gauge. **M3 Expressive** uses a continuous tonal shell, shaped navigation, and a floating composer; its matching dark palette is selected independently. All three remain the same GUI underneath — browser, Monaco, trust prompts, and the manual terminal. See [M3 Expressive design and screenshots](docs/m3-expressive.md).
 
-Import a pack from **Settings → Skins**. Packs can restyle owned surfaces, bundle fonts, and ship a still background. They cannot add scripts, remote assets, or new privileges.
+[Design your own skin](docs/skins.md#create-a-pack-in-settings) in **Settings → Skins** or try [Quiet Orbit](examples/skins/quiet-orbit). Edit 20 colors and preview the Persistence rail as Wave, Dither or Static. Install directly or export a folder to share. Packs can restyle owned surfaces, bundle fonts, and ship a still background. They cannot add scripts, remote assets, or new privileges.
 
 [Skins →](docs/skins.md)
 
@@ -140,7 +145,7 @@ Import a pack from **Settings → Skins**. Packs can restyle owned surfaces, bun
 
 ### Color, type, and background
 
-Pick a built-in palette, a custom `themes.json`, or a Pi theme from a trusted project. Interface font and code font are separate.
+New profiles start in Graphite. Choose another built-in palette, a custom `themes.json` or a Pi theme from a trusted project. Interface font and code font are separate.
 
 Drop in a PNG, JPEG, or WebP. Fate converts it on this machine to a still, palette-tinted dither behind the conversation. The original image is not uploaded or kept.
 
@@ -152,7 +157,9 @@ Drop in a PNG, JPEG, or WebP. Fate converts it on this machine to a still, palet
 
 ## Download
 
-Get installers and `SHA256SUMS` from the [latest release](https://github.com/Master0fFate/fateUI/releases/latest). Under **Assets**, select the installer for your platform.
+[**Latest stable**](https://github.com/Master0fFate/fateUI/releases/latest) · [**3.0.0-beta · Persistence**](https://github.com/Master0fFate/fateUI/releases/tag/v3.0.0-beta) · [Beta notes](.github/release-notes/v3.0.0-beta.md) · [All releases](https://github.com/Master0fFate/fateUI/releases)
+
+Choose your installer under **Assets**. Beta updates are opt-in. Stable clients stay on the stable channel.
 
 | Platform | Architecture | Installer |
 | :-- | :-- | :-- |
@@ -161,11 +168,13 @@ Get installers and `SHA256SUMS` from the [latest release](https://github.com/Mas
 | Linux | x64 | `.AppImage` or `.deb` |
 
 > [!IMPORTANT]
-> **Installers are currently unsigned; macOS builds are not notarized.** Windows SmartScreen and macOS Gatekeeper may warn or block launch. `SHA256SUMS` detects mismatched downloads but is not an independent signature. See [release verification and updater migration](docs/signed-updates.md) for checksum commands and how to upgrade from an older client.
+> **Windows SmartScreen and macOS Gatekeeper may warn or block launch.** Windows Authenticode, Apple Developer ID signing and macOS notarization are unavailable. The 3.0.0-beta download includes `SHA256SUMS` for integrity checks. It has no separate update signature. See [how to verify downloads and upgrade](docs/signed-updates.md).
 
 ## Get started in 60 seconds
 
 ### 1. Install Fate UI
+
+**Using native Pi Durable?** Stop Fate UI and any host that owns the profile. [Back it up before upgrading to Pi 1.10](docs/sdk-compatibility.md#upgrading-from-pi-15-to-110). Older versions cannot reopen the upgraded database.
 
 - **Windows:** run the installer. Keep **Add Fate UI to PATH** selected for the `fate` command, then open a new terminal.
 - **macOS:** choose your architecture. The `.pkg` installs the app and the `fate` launcher; the `.dmg` lets you copy the app to Applications.
@@ -180,17 +189,21 @@ chmod +x Fate-UI-VERSION-Linux-x64.AppImage
 ./Fate-UI-VERSION-Linux-x64.AppImage
 ```
 
+If a pinned Linux shortcut stops opening Fate UI after an upgrade, unpin it and pin the new entry from Applications. The profile location and `fate` command are unchanged.
+
 ### 2. Connect your provider
 
-Choose **Connect your AI**, or use `/login` in an open project. Sign in using a supported provider’s OAuth flow or API key, then select a model.
+On Home choose **Connect provider** or enter `/login`. Sign in with a supported account or API key. The model picker appears once a model is available. If all models are hidden, **Enable models** opens their visibility settings.
 
-You can also add providers from the live **models.dev** catalog. Fate UI keeps provider credentials in the main process; raw keys are not exposed to renderer state.
+The provider dialog searches built-in providers and, when available, the **models.dev** catalog. Use the pricing icon beside a selected model to check published rates. Your provider plan determines the actual charge.
 
 **No separate Pi terminal installation is required.** Fate UI embeds the Pi SDK directly. Switching from Pi Terminal? Fate shares your Pi sessions, user settings, skills, prompts, and global extensions. It copies provider files on first use; if you already used Fate, open **Settings → MCP → Switch from Pi Terminal** to import missing provider entries and compatible global MCP servers. Keep `~/.pi/agent` and any third-party server runtimes when you uninstall the Pi command. [Migration checks and limits →](docs/mcp.md#existing-pi-agent-mcp-setups)
 
 ### 3. Open a project and start working
 
-Use **Open project**, or launch from your terminal:
+Use **Choose folder** to prepare a new chat. Type your request before or after choosing the folder. If setup is incomplete, Enter and the icon beside your draft perform only the next setup step. Check the folder, model and access level before sending with the up arrow. **Switch branch now** changes the local Git checkout immediately, including when agent access is Read-only.
+
+Use **Open project** to browse the workspace and sessions, or launch from your terminal.
 
 ```bash
 cd /path/to/project
@@ -198,7 +211,9 @@ fate
 # Or: fate /path/to/project
 ```
 
-Review the project trust decision and choose the agent’s permission level. For a first run, open a small repository and try this prompt:
+Run `fate --help` for desktop options or `fate connect --help` for saved profiles. Use `fate -- PATH` for folders named like a command or flag.
+
+For a first run, choose **Read-only** in a small project, send the following request, and review the trust prompt. Only trust folders whose code you are willing to run.
 
 ```text
 List the top-level files and tell me which command runs the project's tests.
@@ -216,15 +231,15 @@ Projects, session history, settings, and credentials are stored locally. **Promp
 
 | Boundary | What it means |
 | :-- | :-- |
-| Project trust | Choose **Trust**, **Open without Pi**, or **Cancel** when opening a project. |
+| Project trust | **Open project** offers **Trust and open**, **Open without Pi**, and **Cancel**. Sending from Home offers **Trust and start chat** and **Cancel**. Cancel keeps your draft. |
 | Read only | Fate's governed project-write and shell tools are unavailable. |
 | Edit files | Agent file operations remain project-confined; agent shell execution is unavailable. |
-| Full access | Default for ordinary trusted local sessions without a saved grant, unless a lower host or parent limit applies. Unsandboxed access with your account’s permissions. |
+| Full access | The initial default for fresh trusted local chats. This grants unsandboxed access with your account’s permissions. You can change the default in **Settings → Workspace**. |
 | Computer use | Off by default. Needs Full access, relaunches Fate UI elevated, and lets the agent see the screen and use the mouse and keyboard. The overlay shows only while the agent acts; its Stop button stops the session. |
 | Agent worktrees | Isolated Git checkouts, **not security sandboxes**. Integration is a separate action. |
 | Local credentials | Fate’s provider store is separate from Pi Terminal’s; existing credentials copy on first run, and missing entries can be imported later without replacing Fate values. |
 
-Saved per-session permissions restore only within the host's current limit. Missing records default to Full access within the host and parent limits; unreadable or corrupt permission storage blocks agent execution until repaired. Permission changes must be saved before increased authority takes effect. An incomplete write leaves a blocking intent record; do not delete it without repairing or reviewing the grant file. The manual terminal and trusted user extensions are separate host capabilities, not a general sandbox.
+Project trust and chat permissions are separate. Existing sessions without a saved grant fall back to Read-only. Saved grants restore within host and parent limits. Corrupt or unreadable permission storage blocks execution. A higher grant takes effect after a successful save. Preserve any incomplete write record for recovery. The manual terminal and trusted user extensions have separate authority.
 
 Keep important work backed up and review changes before merging or deploying. Activity links and local hash records aid investigation; they are not tamper-proof proof of authorship. [Architecture and security →](docs/architecture.md)
 
@@ -235,8 +250,9 @@ Fate UI is an independent community project, not an official Pi distribution.
 | You want to… | Start here |
 | :-- | :-- |
 | Understand the workspace | [Features](docs/features.md) |
+| Use charts, calculators and forms in chat | [Interactive answers](docs/intelligent-answers.md) |
 | Delegate and review agent work | [Agent orchestration](docs/agent-orchestration.md) |
-| Run goals and manage queued work | [GoalMax](docs/goalmax.md) · [Sessions](docs/sessions-and-processes.md) |
+| Run longer tasks and manage the queue | [Persistence](docs/persistence.md) · [Sessions](docs/sessions-and-processes.md) |
 | Customize the interface | [Skins](docs/skins.md) · [Themes](docs/themes.md) |
 | Review and save useful project knowledge | [Memory Learning](docs/project-learning.md) |
 | Build or stage a release | [Development and release](docs/development.md) |
@@ -246,5 +262,7 @@ Fate UI is an independent community project, not an official Pi distribution.
 ## Build with us
 
 Found a bug or have a focused feature idea? [Open an issue](https://github.com/Master0fFate/fateUI/issues). For code contributions, start with [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities privately through [GitHub Security Advisories](https://github.com/Master0fFate/fateUI/security/advisories/new).
+
+[OpenUI by Thesys](https://github.com/thesysdev/openui) powers interactive answers in Fate UI. Charts and controls run locally with your selected Pi model.
 
 Fate UI is licensed under [Apache-2.0](LICENSE). Distribution requirements and third-party attribution are documented in [NOTICE](NOTICE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and [FONT_LICENSES.md](FONT_LICENSES.md). The license does not grant trademark rights; see [TRADEMARKS.md](TRADEMARKS.md).

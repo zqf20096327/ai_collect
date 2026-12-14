@@ -220,13 +220,17 @@ enters the server's address, like `https://llm.example.com/v1`. If the server as
 **Add key**: it is kept in the credential store, or read from `MURMURY_CUSTOM_API_KEY`. Transcription stays on
 the computer; the question text and the documents go only to that server.
 
-IT can fix this for everyone with one JSON file, put on each computer with MDM, Intune or Group Policy:
+IT can fix this for everyone the way it sets policy for other apps. Murmury reads the first of these it finds:
 
-| System  | Path |
-|---------|------|
-| macOS   | `/Library/Application Support/Murmury/managed.json` |
-| Windows | `%ProgramData%\Murmury\managed.json` |
+| System  | Where |
+|---------|-------|
+| macOS   | a configuration profile for the `dev.murmury.app` domain (Jamf, Intune, Kandji, any MDM), else `/Library/Application Support/Murmury/managed.json` |
+| Windows | the registry value `HKLM\SOFTWARE\Policies\Murmury\Settings` with the JSON below (Group Policy, Intune), else `%ProgramFiles%\Murmury\managed.json` |
 | Linux   | `/etc/murmury/managed.json` |
+
+Each needs an administrator to write, so a program running as the person cannot change them. The **Organization**
+page shows what was found, where, and what it fixes. [docs/managed-settings.md](docs/managed-settings.md) has a
+ready configuration profile, a registry file and every key.
 
 ```json
 {
@@ -241,8 +245,9 @@ With this file the setup screen offers only that server, its address cannot be c
 request to murmury.pages.dev (the suggested-models list). Optional keys: `allowed_providers` (a list of the
 services people may pick, default only `provider`), `locked` (default `true`) and `block_outside_requests`
 (default `true`). `ca_bundle` is the company's certificate authority for an `https://` server with an internal
-certificate. A file that exists but cannot be read stops every service and says why on the setup screen, so a
-typo never sends documents to a cloud service. To try a file without installing it, point
+certificate. Settings that exist but cannot be read stop every service and say why on the setup screen, so a
+typo never sends documents to a cloud service. A `managed.json` in `%ProgramData%`, where earlier versions looked,
+now stops every service too and says where to move it, because any user can write there. To try a file without installing it, point
 `MURMURY_MANAGED_CONFIG` at it.
 
 #### Your company's documents through MCP
@@ -254,7 +259,22 @@ read-only: Murmury reads resources, and calls a tool only when the server marks 
 credentials, so a call sees only what they may already see. What it reads stays in memory and becomes call
 material next to the documents you dropped.
 
-List the servers in `mcp.json`, in the shape other MCP apps use (macOS
+The easiest way is the **Sources** page, in the sidebar of Murmury's home screen. Paste a server's address or
+its JSON (as other MCP apps take it), or add a ready one: **Microsoft Learn** needs no account, **Notion** asks
+you to sign in. Each server shows its icon, whether it connects and what Murmury can read from it; a token you
+paste goes to the credential store, never into the file, and a server that runs a program on your computer is
+added only after you confirm it. Servers set by your organization are shown but cannot be removed.
+
+**Signing in.** When a server needs an account, its row shows **Sign in**: your browser opens, you sign in there
+(never in Murmury), and the tokens go to the credential store and are refreshed when they expire. This is the MCP
+authorization flow other MCP apps use (OAuth with PKCE, the answer coming back to `http://127.0.0.1`). Murmury
+registers itself when the server allows it, as Notion does. Servers whose company must register the app first,
+such as Microsoft 365 or Google Workspace, take a client ID from IT: `"oauth": {"clientId": "...",
+"clientSecret": "${keychain:...}"}` on the server, in `mcp.json` or in `managed.json` for everyone. When a server
+searches rather than lists documents, Murmury asks what to look up before each call and uses only a tool the server
+marks read-only. `"icon"` on a server names the website whose icon to show, when the server gives none.
+
+Under the hood the servers live in `mcp.json`, in the shape other MCP apps use (macOS
 `~/Library/Application Support/Murmury/mcp.json`, Windows `%APPDATA%\Murmury\mcp.json`, Linux
 `~/.config/murmury/mcp.json`):
 
@@ -285,7 +305,8 @@ warning. IT can list the servers for everyone as `"mcp_servers"` in `managed.jso
 
 Murmury is also an MCP server for apps on the same computer: Claude Code, Cursor, n8n or your own agent can read
 the questions and answers while you are on a call, and, if you allow it, add material and ask Murmury questions.
-Turn on **Other apps can follow the call** on the setup screen and press **Copy settings**. Off by default, you
+On the **Apps** page of the home screen, turn on **Other apps can follow the call** and press **Copy settings**;
+the page also lists the apps you allowed, with Remove. Off by default, you
 allow each app, and IT can turn it off in `managed.json`. See [docs/mcp-server.md](docs/mcp-server.md).
 
 ### Setup
@@ -432,7 +453,8 @@ fixes for everyone, company documents through MCP, and the Windows app.
 Now, by 31 December:
 - Windows: the screen kept awake during a call ([#143](https://github.com/GianlucaBave/murmury/issues/143))
   and global shortcuts ([#144](https://github.com/GianlucaBave/murmury/issues/144)).
-- MCP servers on the setup screen, without editing a file.
+- A control center on the home screen: Sources and Apps are there; Model and Organization are next
+  ([#201](https://github.com/GianlucaBave/murmury/issues/201)).
 - Big document sets: retrieval with embeddings from the company's own server
   ([#54](https://github.com/GianlucaBave/murmury/issues/54)).
 - An install guide for IT, and signed builds on macOS and Windows.

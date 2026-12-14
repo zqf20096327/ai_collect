@@ -23,7 +23,7 @@
 ![On-device](https://img.shields.io/badge/声纹%20%2F%20人声检测-本机运行-F07B2E)
 [![Stars](https://img.shields.io/github/stars/0xCoach/TaoSheng?style=social)](https://github.com/0xCoach/TaoSheng/stargazers)
 
-[![下载 APK](https://img.shields.io/badge/下载安装包-v0.8.6-F07B2E?style=for-the-badge&logo=android&logoColor=white)](https://github.com/0xCoach/TaoSheng/releases/download/v0.8.6/TaoSheng-v0.8.6-arm64.apk)
+[![下载 APK](https://img.shields.io/badge/下载安装包-v0.8.7-F07B2E?style=for-the-badge&logo=android&logoColor=white)](https://github.com/0xCoach/TaoSheng/releases/download/v0.8.6/TaoSheng-v0.8.6-arm64.apk)
 
 简体中文 | [English](README_EN.md)
 
@@ -258,9 +258,10 @@ PushPlus · 企业微信机器人 · Server 酱 · 飞书 · 钉钉 · Telegram 
 
 | 版本 | 发布日期 | 下载 | 说明 |
 | --- | --- | --- | --- |
-| **v0.8.6**（最新） | 2026-12-11 | [GitHub 安装包](https://github.com/0xCoach/TaoSheng/releases/download/v0.8.6/TaoSheng-v0.8.6-arm64.apk) · [魔搭国内下载](https://modelscope.cn/models/OpenRecode/TaoSheng-releases/resolve/master/TaoSheng-v0.8.6-arm64.apk) | 首页能直接看还没整理的原话，可播放、导出；待办可以一次加进手机日历；会议纪要只在真开会时出；技能和整理少做重复请求，更省额度。可直接覆盖安装。[详细更新日志](CHANGELOG.md#086--2026-12-11) |
+| **v0.8.7**（最新） | 2026-12-13 | [GitHub 安装包](https://github.com/0xCoach/TaoSheng/releases/download/v0.8.7/TaoSheng-v0.8.7-arm64.apk) · [魔搭国内下载](https://modelscope.cn/models/OpenRecode/TaoSheng-releases/resolve/master/TaoSheng-v0.8.7-arm64.apk) | 锁屏云端实时转写不再逐段唤醒后台，更省电、不易被清理，单次转写最多等 5 分钟；开启环境声音时内存占用更少；修复 ima 笔记超过一页时推送失败、文件夹分批推送漏排新内容；自动技能存卡失败后不再误判没有新内容。可直接覆盖安装。[详细更新日志](CHANGELOG.md#087--2026-12-13) |
+| **v0.8.6** | 2026-12-11 | [GitHub 安装包](https://github.com/0xCoach/TaoSheng/releases/download/v0.8.6/TaoSheng-v0.8.6-arm64.apk) · [魔搭国内下载](https://modelscope.cn/models/OpenRecode/TaoSheng-releases/resolve/master/TaoSheng-v0.8.6-arm64.apk) | 首页能直接看还没整理的原话，可播放、导出；待办可以一次加进手机日历；会议纪要只在真开会时出；技能和整理少做重复请求，更省额度。可直接覆盖安装。[详细更新日志](CHANGELOG.md#086--2026-12-11) |
 | **v0.8.5** | 2026-12-10 | [GitHub 安装包](https://github.com/0xCoach/TaoSheng/releases/download/v0.8.5/TaoSheng-v0.8.5-arm64.apk) · [魔搭国内下载](https://modelscope.cn/models/OpenRecode/TaoSheng-releases/resolve/master/TaoSheng-v0.8.5-arm64.apk) | 外放时也照常录音，首页提醒可以按 App 关；推送状态逐条保存更稳，修复 ima 报格式错误（P2-FF21）；睡眠记录更省空间；录音包可附上睡眠声音。可直接覆盖安装。[详细更新日志](CHANGELOG.md#085--2026-12-10) |
-| **v0.8.4** | 2026-12-10 | [GitHub 安装包](https://github.com/0xCoach/TaoSheng/releases/download/v0.8.4/TaoSheng-v0.8.4-arm64.apk) · [魔搭国内下载](https://modelscope.cn/models/OpenRecode/TaoSheng-releases/resolve/master/TaoSheng-v0.8.4-arm64.apk) | 修复“录音管理 → 录音包”一直提示没有录音、无法导出。可直接覆盖安装。[详细更新日志](CHANGELOG.md#084--2026-12-10) |
+| **v0.8.4** | 2026-12-10 | [GitHub 安装包](https://github.com/0xCoach/TaoSheng/releases/download/v0.8.4/TaoSheng-v0.8.4-arm64.apk) | 修复“录音管理 → 录音包”一直提示没有录音、无法导出。可直接覆盖安装。[详细更新日志](CHANGELOG.md#084--2026-12-10) |
 | **v0.8.3** | 2026-12-09 | [GitHub 安装包](https://github.com/0xCoach/TaoSheng/releases/download/v0.8.3/TaoSheng-v0.8.3-arm64.apk) | 锁屏耗电大幅降低；推送设置重做，每样内容自己定什么时候推，新增睡眠、专题、物品，ima 可写进指定笔记本；坚果云备份按额度自动续传；外放声音有独立设置页、可给任意 App 单独设置；修复部分小米手机录音偶尔退出。可直接覆盖安装。[详细更新日志](CHANGELOG.md#083--2026-12-09) |
 | **v0.8.2** | 2026-12-06 | [GitHub 安装包](https://github.com/0xCoach/TaoSheng/releases/download/v0.8.2/TaoSheng-v0.8.2-arm64.apk) | 专题整理更稳更快、纪要按半小时分段更精简；事件里不再出现“说话人1”这类编号；本机外放的声音可以选择不录；环境声音标签更准；修复安卓 15/16 上应用内更新被“更新前备份”拦住。可直接覆盖安装。[详细更新日志](CHANGELOG.md#082--2026-12-06) |
 | **v0.8.1** | 2026-12-05 | [GitHub 安装包](https://github.com/0xCoach/TaoSheng/releases/download/v0.8.1/TaoSheng-v0.8.1-arm64.apk) | 修复整理一直卡在“本地数据暂时无法保存”；灵感、关键信息、决定、知识提得更全，认不出是谁说的也进待确认，待办只记自己要做的事，不再自动生成备忘；坚果云备份减少请求、限流后自动续传。数据库小升级，不能直接降级。[详细更新日志](CHANGELOG.md#081--2026-12-05) |
@@ -505,9 +506,11 @@ $env:JAVA_HOME = 'C:\Users\你的用户名\.jdks\你的JDK21目录'
 - [@ethansunqing](https://github.com/ethansunqing)：在 [#60](https://github.com/0xCoach/TaoSheng/issues/60) 中报告长会议一直“整理中”，促成 0.5.4 的专题边开边整理。
 - [@Robs87](https://github.com/Robs87)：在 [#58](https://github.com/0xCoach/TaoSheng/issues/58) 中报告一直未整理，促成 0.5.4 的大模型调用自适应。
 - [@dinorah3a-code](https://github.com/dinorah3a-code)：在 [#59](https://github.com/0xCoach/TaoSheng/issues/59) 中详细排查魅族夜里记录不生效，促成 0.5.4 的修复。
-- [@Frank528](https://github.com/Frank528)：在 [#56](https://github.com/0xCoach/TaoSheng/issues/56) 中指出密钥“已保存”状态容易误会，促成 0.5.4 的密钥三种状态。
+- [@Frank528](https://github.com/Frank528)：在 [#56](https://github.com/0xCoach/TaoSheng/issues/56) 中指出密钥“已保存”状态容易误会，促成 0.5.4 的密钥三种状态；在 [#103](https://github.com/0xCoach/TaoSheng/issues/103) 中在同一进程上对照开关环境声音的内存，定位到环境音分析的内存问题。
 - [@4965898](https://github.com/4965898)：在 [#34](https://github.com/0xCoach/TaoSheng/issues/34) 中提出首页关键词搜索，并反馈切换服务商需重启才生效的问题。
 - [@BulbLi](https://github.com/BulbLi)：在 [#18](https://github.com/0xCoach/TaoSheng/issues/18) 中提出接入 OpenCode Go 与自定义请求头。
+- [@r266-tech](https://github.com/r266-tech)：长期积极维护涛声社区，主动跟进其他用户的反馈，在 [#70](https://github.com/0xCoach/TaoSheng/issues/70)、[#82](https://github.com/0xCoach/TaoSheng/issues/82)、[#84](https://github.com/0xCoach/TaoSheng/issues/84)、[#85](https://github.com/0xCoach/TaoSheng/issues/85)、[#96](https://github.com/0xCoach/TaoSheng/issues/96) 等议题里帮忙复现、排查和答疑，在 [#103](https://github.com/0xCoach/TaoSheng/issues/103) 中用实验指出缩短分窗会让人声被误判而漏转；自己也提了大量带复现、原因分析和改法的议题（[#91](https://github.com/0xCoach/TaoSheng/issues/91)、[#95](https://github.com/0xCoach/TaoSheng/issues/95)、[#102](https://github.com/0xCoach/TaoSheng/issues/102)、[#104](https://github.com/0xCoach/TaoSheng/issues/104)、[#105](https://github.com/0xCoach/TaoSheng/issues/105)、[#106](https://github.com/0xCoach/TaoSheng/issues/106) 等），促成 0.8.7 的多项修复；在 [PR #71](https://github.com/0xCoach/TaoSheng/pull/71)、[PR #75](https://github.com/0xCoach/TaoSheng/pull/75) 中完善豆包、千问没出字时的处理，在 [PR #89](https://github.com/0xCoach/TaoSheng/pull/89)、[PR #90](https://github.com/0xCoach/TaoSheng/pull/90) 中贡献文件夹推送 5 分钟间隔和锁屏实时转写，在 [PR #94](https://github.com/0xCoach/TaoSheng/pull/94) 中修掉 CI 不稳定的单测。
+- [@vc1235-ui](https://github.com/vc1235-ui)：在 [PR #76](https://github.com/0xCoach/TaoSheng/pull/76) 中贡献腾讯 ima 推送通道，在 [PR #77](https://github.com/0xCoach/TaoSheng/pull/77)、[PR #78](https://github.com/0xCoach/TaoSheng/pull/78) 中贡献原话多选指定说话人、卡片原话引用点击跳转，在 [PR #98](https://github.com/0xCoach/TaoSheng/pull/98)、[PR #101](https://github.com/0xCoach/TaoSheng/pull/101) 中修复 ima 推送的超长状态和笔记分页问题，并走查了 [PR #79](https://github.com/0xCoach/TaoSheng/pull/79) 的定位休眠。
 
 ### 开源项目与组件
 

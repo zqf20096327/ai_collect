@@ -30,30 +30,56 @@ rclip "an orange cat"
 
 ### Linux
 
+#### Standalone binary
+
+Runs on any distribution with glibc 2.28 or newer, such as Ubuntu 20.04, Debian 11, RHEL 8,
+Fedora 29, and later:
+
+```bash
+curl -fsSL https://github.com/yurijmikhalevich/rclip/releases/latest/download/rclip-$(uname -m)-unknown-linux-gnu.tar.gz | tar xz
+sudo mv rclip-*-unknown-linux-gnu/rclip /usr/local/bin/
+```
+
+Run the same commands to update it.
+
+#### Unraid
+
+In **Plugins › Install Plugin**, install
+`https://github.com/yurijmikhalevich/rclip/releases/latest/download/rclip.plg`. Unraid updates it
+from **Plugins**. rclip keeps its model and indexes in `/mnt/user/appdata/rclip`. To keep them
+elsewhere, add a line like `DATADIR="/mnt/cache/rclip"` to `/boot/config/plugins/rclip/rclip.cfg`.
+
+#### Snap
+
+Updates automatically:
+
 ```bash
 sudo snap install rclip
 ```
 
+The snap can only search non-hidden folders in your home directory and, after
+`sudo snap connect rclip:removable-media`, drives mounted under `/media`, `/run/media`, and `/mnt`.
+
 <details>
-  <summary>Alternative options (AppImage and <code>pip</code>)</summary>
+  <summary>Moving the index from the snap to the standalone binary</summary>
 
-  If your distribution doesn't support [snap](https://snapcraft.io/rclip):
-
-  #### AppImage (self-contained x86_64 executable)
-
-  1. Download the AppImage from the [latest release](https://github.com/yurijmikhalevich/rclip/releases/latest).
-
-  2. Install it:
+  The snap keeps its own index. If you've already searched with the snap since it updated to
+  rclip 5, it has rebuilt its index for rclip 5, and you can keep it: copy it before you run the
+  standalone binary for the first time and before you remove the snap. Otherwise, there's nothing to
+  keep, since rclip 5 rebuilds older indexes anyway. This keeps the snap if the copy fails:
 
   ```bash
-  chmod +x <downloaded AppImage filename>
-  sudo mv <downloaded AppImage filename> /usr/local/bin/rclip
+  [ ! -e ~/.local/share/rclip ] && mkdir -p ~/.local/share &&
+    rm -rf ~/.local/share/rclip.partial && cp -r ~/snap/rclip/common/rclip ~/.local/share/rclip.partial &&
+    mv ~/.local/share/rclip.partial ~/.local/share/rclip && sudo snap remove rclip
   ```
+</details>
 
-  #### Using <code>pip</code>
+<details>
+  <summary>Alternative option (PyPI)</summary>
 
   ```bash
-  pip install --extra-index-url https://download.pytorch.org/whl/cpu rclip
+  pipx install rclip  # or: uv tool install rclip
   ```
 </details>
 
@@ -66,22 +92,46 @@ brew install yurijmikhalevich/tap/rclip
 **Note:** only Apple Silicon (arm64) Macs are supported.
 
 <details>
-  <summary>Alternative option (<code>pip</code>)</summary>
+  <summary>Alternative options (PyPI and standalone binary)</summary>
+
+  **PyPI**
 
   ```bash
-  pip install rclip
+  pipx install rclip  # or: uv tool install rclip
+  ```
+
+  **Standalone binary**
+
+  ```bash
+  curl -fsSL https://github.com/yurijmikhalevich/rclip/releases/latest/download/rclip-aarch64-apple-darwin.tar.gz | tar xz
+  sudo mkdir -p /usr/local/bin
+  sudo mv rclip-aarch64-apple-darwin/rclip /usr/local/bin/
   ```
 </details>
 
 ### Windows
 
-Download and run the `*.msi` installer from the [latest release](https://github.com/yurijmikhalevich/rclip/releases/latest).
+```powershell
+scoop install rclip
+```
+
+Or download and run the installer for [x64](https://github.com/yurijmikhalevich/rclip/releases/latest/download/rclip-x64.msi) or [ARM](https://github.com/yurijmikhalevich/rclip/releases/latest/download/rclip-arm64.msi).
+
+**Note:** Windows 10 or newer is required.
 
 <details>
-  <summary>Alternative option (<code>pip</code>)</summary>
+  <summary>Alternative options (portable and PyPI)</summary>
+
+  **Portable**
+
+  Extract [rclip-x86_64-pc-windows-msvc.zip](https://github.com/yurijmikhalevich/rclip/releases/latest/download/rclip-x86_64-pc-windows-msvc.zip)
+  (x64) or [rclip-aarch64-pc-windows-msvc.zip](https://github.com/yurijmikhalevich/rclip/releases/latest/download/rclip-aarch64-pc-windows-msvc.zip)
+  (ARM) and add the extracted folder to your `PATH`.
+
+  **PyPI**
 
   ```bash
-  pip install rclip
+  pipx install rclip  # or: uv tool install rclip
   ```
 </details>
 
@@ -95,7 +145,7 @@ cd photos && rclip "search query"
 
 <img alt="rclip usage demo" src="https://raw.githubusercontent.com/yurijmikhalevich/rclip/main/resources/rclip-usage.gif" width="640px" />
 
-The first run in a directory indexes its images. How long it takes depends on their number and your CPU: 7 minutes for 50,000 images and 3 hours for 1.28 million on an M1 Max MacBook, or 15 hours for 84,725 photos on a NAS with an Intel Celeron J3455. Later runs only index added or changed images and drop deleted ones; if nothing changed, pass `--no-indexing` (`-n`) to skip the check. To index new images ahead of time, e.g. from a nightly cron job, run `cd photos && rclip --index-only`.
+The first run in a directory indexes its images. How long it takes depends on the number of images and your hardware: 7 minutes for 50,000 images and 3 hours for 1.28 million on an M1 Max MacBook, or 10 hours for 86,040 photos on a NAS with an Intel Celeron J3455. Later runs only index added or changed images and drop deleted ones; if nothing changed, pass `--no-indexing` (`-n`) to skip the check. To index new images ahead of time, e.g. from a nightly cron job, run `cd photos && rclip --index-only`.
 
 Video demo: https://www.youtube.com/watch?v=tAJHXOkHidw.
 
@@ -223,7 +273,7 @@ Run `rclip --help` (`-h`) to see this list in your terminal.
 | `--no-indexing`, `--skip-index`, `--skip-indexing`, `-n` | Skip updating the index. Use only when no images were added, changed, or removed since the last run. |
 | `--index-only` | Only update the index, without searching. Accepts only the indexing options `--indexing-batch-size`, `--exclude`, and `--max-image-megapixels`. |
 | `--indexing-batch-size`, `-b` `N` | Image batch size for indexing. Larger values may slightly speed up indexing on some hardware but use more RAM. Default: `8`. |
-| `--exclude` `PATTERN` | Skip files and directories matching a [gitignore pattern](https://git-scm.com/docs/gitignore#_pattern_format), matched from the current directory, with `/` between folders, and ignoring case, e.g. `--exclude '*.png'` or `--exclude Archive/`. Can be used multiple times. By default, **rclip** skips hidden files and directories, which are usually OS metadata, `@eaDir`, `node_modules`, `System Volume Information`, `$RECYCLE.BIN`, Synology's `#recycle` and `#snapshot`, and QNAP's `@Recycle` and `@Recently-Snapshot`; a pattern starting with `!` indexes them anyway, e.g. `--exclude '!.*'`. Excluded images that are already indexed stay in the index but don't show up in results. |
+| `--exclude` `PATTERN` | Skip files and directories matching a [gitignore pattern](https://git-scm.com/docs/gitignore#_pattern_format), matched from the current directory, with `/` between folders, and ignoring case, e.g. `--exclude '*.png'` or `--exclude Archive/`. Can be used multiple times. By default, **rclip** skips hidden files and directories, which are usually OS metadata, `@eaDir`, `node_modules`, `System Volume Information`, `$RECYCLE.BIN`, Synology's `#recycle` and `#snapshot`, QNAP's `@Recycle` and `@Recently-Snapshot`, Lightroom's `*.lrdata` and `*.lrlibrary` and macOS Photos' `*.photoslibrary` libraries, and Nextcloud's `appdata_*` folders, whose previews are copies of photos; a pattern starting with `!` indexes them anyway, e.g. `--exclude '!.*'`. Excluded images that are already indexed stay in the index but don't show up in results. |
 | `--max-image-megapixels` `MP` | Maximum size, in megapixels, an image may have to be indexed. Larger images are skipped to avoid running out of memory on huge or maliciously crafted images. Pass `none` to disable the limit. Default: chosen automatically based on the available memory. |
 | `--version`, `-v` | Print the **rclip** version and exit. |
 | `--help`, `-h` | Show the help message and exit. |
@@ -236,7 +286,7 @@ The output modes `--interactive`/`--force-interactive`, `--preview`/`--force-pre
 
 **rclip** always indexes the following image formats: `jpg`, `jpeg`, `png`, `webp`, `tiff`, `tif`, `bmp`, `gif`, `jp2`, `jxl`, `pnm`, `pbm`, `pgm`, and `ppm`.
 
-HEIC is supported on macOS (Image I/O) and Windows (WIC) when an HEIF/HEVC codec is installed; rclip doesn't bundle one. HEIC isn't available on Linux yet.
+**rclip** decodes HEIC with the system's codec when one is available; it doesn't bundle one. The snap can't use the system's codec, so it skips HEIC images.
 
 It also indexes RAW formats: `3fr`, `arw`, `cr2`, `cr3`, `dng`, `erf`, `iiq`, `mos`, `mrw`, `nef`, `nrw`, `orf`, `pef`, `raf`, `rw2`, and `srw`. A RAW file is skipped if an image with the same name, such as the JPEG a camera saves next to it, sits in the same directory, so the shot doesn't show up twice. To index the RAW files instead, exclude the other images, e.g. `--exclude '*.jpg'`; to skip RAW files, exclude them, e.g. `--exclude '*.cr2'`.
 
@@ -265,7 +315,7 @@ cargo build --release
 ./target/release/rclip "search query"
 ```
 
-The build downloads a prebuilt ONNX Runtime and compiles libjpeg-turbo, SQLite, zlib, and [LibRaw](vendor/README.md), which is a git submodule, from source. The prebuilt ONNX Runtime needs a CPU with AVX2 on x86-64. To run on older CPUs, build it from source with `scripts/build_onnxruntime.sh <directory>` on Linux, which also needs [Ninja](https://ninja-build.org/) (`sudo apt install ninja-build` on Debian and Ubuntu) and takes about half an hour, and set `ORT_LIB_LOCATION=<directory>` when building rclip. Run the tests with `cargo test --release`; the end-to-end tests download the model on their first run.
+The build downloads a prebuilt ONNX Runtime and compiles libjpeg-turbo, SQLite, zlib, and [LibRaw](vendor/README.md), which is a git submodule, from source. The prebuilt ONNX Runtime needs a CPU with AVX2 on x86-64. To run on older CPUs, build it from source with `scripts/build_onnxruntime.sh <directory>` on Linux, which also needs [Ninja](https://ninja-build.org/) (`sudo apt install ninja-build` on Debian and Ubuntu) and takes about half an hour, and set `ORT_LIB_LOCATION=<directory>` when building rclip. Package managers that ship ONNX Runtime and LibRaw can link those instead with `cargo build --release --no-default-features --features system-libs`, which finds them with pkg-config and needs neither the ONNX Runtime download nor the LibRaw submodule. Run the tests with `cargo test --release`; the end-to-end tests download the model on their first run.
 
 ## Distribution compliance
 

@@ -53,7 +53,26 @@ flowchart TD
     DS --> EV
 ```
 
+### Modern governance names (v0.9)
+
+Stored type names never change, so existing worlds keep working. Every input surface (CLI, MCP, GUI, paths such as `sehir:istanbul`) also accepts the modern country–city vocabulary:
+
+| Stored | Modern alias | Shown as |
+|---|---|---|
+| `arazi` | `bolge` | Region |
+| `beylik` | `sehir` | City (root administration) |
+| `saray` | `yonetim_merkezi` | Administration Centre |
+| `evrak` | `belge` | Document |
+| role `egemen` | `admin` | System administrator |
+| role `sahip` | `yonetici` | Manager |
+| role `esya_sahibi` | `sorumlu` | Custodian |
+| role `ziyaretci` | `misafir` | Guest |
+
+`kernel.transfer_governance()` is the modern name of `transfer_crown()`, and `bootstrap_world()` accepts `bolge=`, `sehir=`, `yonetim_merkezi=` and `admin=`.
+
 For the full specification (sovereignty, visitor permissions, crown transfer, desk/cabinet ownership vs. room ownership, and Debian OS roadmap), see **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** ([Türkçe](docs/ARCHITECTURE.tr.md)).
+
+Stable integration surfaces (`/api/v1`, MCP tools, CLI, paper schema) and the versioning and deprecation policy: **[docs/API.md](docs/API.md)**. `/api/gui/*` is internal and not a stable API.
 
 ---
 

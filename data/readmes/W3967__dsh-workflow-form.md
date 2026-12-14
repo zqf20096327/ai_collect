@@ -4,6 +4,8 @@
 
 中文 | [English](README.en.md)
 
+> 已收录于 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 插件市场。
+
 把本机 **ComfyUI** 接进 DeepSeek Harness：导入任意 API 格式工作流，自动生成参数表单，侧栏里直接出图。
 
 本地跑 ComfyUI 出图，通常得切到浏览器、在节点图里改参数、再切回来。这个插件把这一整套收进 DSH 的侧栏——参数面板常驻，生成的图和对话并排，不用离开工作流。
@@ -295,6 +297,10 @@ git push -u origin main
 ## 注意事项
 
 - **模型权重适用各自的许可证**。内置 Krea 2 预设对应 Krea 2 Community License（商用有条件、有内容过滤义务）。本插件不附带任何模型权重。
+
+## 相关项目
+
+- [Ranmiki-canvas · 星空画布](https://github.com/W3967/Ranmiki-canvas)：本地优先的 AI 创作无限画布，节点血缘、一致性清单，ComfyUI / 豆包生图通道。
 
 ## License
 

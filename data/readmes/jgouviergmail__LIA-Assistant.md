@@ -1,13 +1,28 @@
 <a id="lia"></a>
 
-# LIA — Your next conversation, already prepared
+<p align="center">
+  <a href="https://lia.jeyswork.com/"><img src="apps/web/public/v4-lia-brain.svg" alt="LIA" width="96" height="96"></a>
+</p>
+
+<h1 align="center">LIA — Your self-hosted AI personal assistant</h1>
+
+<p align="center">
+  <a href="https://lia.jeyswork.com/"><img src="https://img.shields.io/badge/Website-lia.jeyswork.com-7C3AED?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImdyYWQ0IiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMjU2M2ViO3N0b3Atb3BhY2l0eToxIiAvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzdjM2FlZDtzdG9wLW9wYWNpdHk6MSIgLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI4IiBmaWxsPSJ1cmwoI2dyYWQ0KSIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjIuNSIgZmlsbD0id2hpdGUiLz48Y2lyY2xlIGN4PSIyMCIgY3k9IjEyIiByPSIyLjUiIGZpbGw9IndoaXRlIi8%2BPGNpcmNsZSBjeD0iMTYiIGN5PSIxOCIgcj0iMi41IiBmaWxsPSJ3aGl0ZSIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iMjAiIHI9IjIiIGZpbGw9IiM2MGE1ZmEiLz48Y2lyY2xlIGN4PSIyMiIgY3k9IjIwIiByPSIyIiBmaWxsPSIjNjBhNWZhIi8%2BPGxpbmUgeDE9IjEyIiB5MT0iMTIiIHgyPSIyMCIgeTI9IjEyIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxsaW5lIHgxPSIxMiIgeTE9IjEyIiB4Mj0iMTYiIHkyPSIxOCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48bGluZSB4MT0iMjAiIHkxPSIxMiIgeDI9IjE2IiB5Mj0iMTgiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMS41Ii8%2BPGxpbmUgeDE9IjE2IiB5MT0iMTgiIHgyPSIxMCIgeTI9IjIwIiBzdHJva2U9IiM2MGE1ZmEiIHN0cm9rZS13aWR0aD0iMS41Ii8%2BPGxpbmUgeDE9IjE2IiB5MT0iMTgiIHgyPSIyMiIgeTI9IjIwIiBzdHJva2U9IiM2MGE1ZmEiIHN0cm9rZS13aWR0aD0iMS41Ii8%2BPC9zdmc%2B" alt="Website: lia.jeyswork.com"></a>
+  <a href="https://www.instagram.com/liamyassistant"><img src="https://img.shields.io/badge/Instagram-%40liamyassistant-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram: @liamyassistant"></a>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0-blue?style=flat-square" alt="License: AGPL v3"></a>
+  <a href="https://github.com/jgouviergmail/LIA-Assistant/stargazers"><img src="https://img.shields.io/github/stars/jgouviergmail/LIA-Assistant?style=flat-square&logo=github&label=Star&color=gold" alt="GitHub stars"></a>
+  <a href="#talk-to-it"><img src="https://img.shields.io/badge/i18n-6%20languages-E040FB?style=flat-square" alt="Six languages"></a>
+</p>
 
 I built LIA because I wanted to pick up a conversation without piecing its context together again.
 This free, open-source, self-hosted AI assistant brings your emails, meeting notes and open commitments into view, then helps you prepare the next step. The software is free; hosting and connected services may incur costs.
 
 Personal AI assistants take several approaches. Agents such as OpenClaw and Hermes Agent offer command execution and automation, with configuration aimed at people comfortable operating their own tools. OpenClaw also supports individual sign-in, shared sessions and roles for several users. [Its multi-user documentation](https://docs.openclaw.ai/concepts/multi-user) describes those boundaries.
 
-On the other side, consumer assistants like Meta Muse offer a managed experience, with Spaces for lists, notes and documents. The service is hosted and operated by Meta; it is not an instance you install and administer on your own server ([Meta's Spaces announcement](https://about.fb.com/news/2026/11/introducing-spaces-customize-muse-app/)).
+On the other side, consumer assistants like Meta Muse, OpenAI dots or Claude Duet offer a managed experience: Muse with Spaces for lists, notes and documents, dots and Duet with an agent that works in the background on a computer of its own in its publisher's cloud. These services are hosted and operated by their publishers; none is an instance you install and administer on your own server ([Meta's Spaces announcement](https://about.fb.com/news/2026/11/introducing-spaces-customize-muse-app/), [OpenAI's dots announcement](https://openai.com/index/introducing-dots/), [Anthropic's Claude Duet](https://claude.com/product/claude-duet)).
 
 LIA brings these two worlds together and creates her own category: a personal, family and sovereign AI platform from end to end, installed on the server of your choice.
 
@@ -26,10 +41,6 @@ git clone --depth 1 https://github.com/jgouviergmail/LIA-Assistant.git && cd LIA
 For a Linux host with Git, Python and Docker Compose. [Prerequisites and setup choices](#quick-start).
 
 **[Explore LIA](https://lia.jeyswork.com/) · [Try the interactive walkthrough](https://lia.jeyswork.com/demo) · [Installation guide](docs/guides/GUIDE_SELF_HOSTING.md) · [Documentation](#documentation)**
-
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL--3.0-blue?style=flat-square)](LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/jgouviergmail/LIA-Assistant?style=flat-square&logo=github&label=Star&color=gold)](https://github.com/jgouviergmail/LIA-Assistant/stargazers)
-[![Six languages](https://img.shields.io/badge/i18n-6%20languages-E040FB?style=flat-square)](#talk-to-it)
 
 ## Why LIA?
 
@@ -236,13 +247,15 @@ Every capability below is documented in an architecture decision record (ADR) or
 
 #### Long-term memory
 
-- Facts are extracted after each conversation, pinned or edited by hand, and injected by relevance with their scores visible in the debug panel ([LONG_TERM_MEMORY](docs/technical/LONG_TERM_MEMORY.md), [MEMORY_RESOLUTION](docs/technical/MEMORY_RESOLUTION.md)).
-- Newly learned standing instructions are pinned automatically. You can edit, unpin or delete them; automatic maintenance respects their protection. An export of your memories (CSV or JSON) is imported back whole or not at all, with exact counts, from the settings or a confirmed request in the chat with the file attached.
+- Four memories, strongest first: the rules and directives you give, always pinned and read whole at every turn; lasting facts, extracted after each conversation or written by hand and injected by relevance with their scores visible in the debug panel; passing facts, which fade a number of days after their last recall that you choose and stay restorable; and the history of everything that was said, kept beyond a reset or a deleted discussion and erased by age alone ([ADR-415](docs/architecture/ADR-415-A-Fact-Lasts-Or-Passes-And-Directives-Are-Always-Read.md), [ADR-416](docs/architecture/ADR-416-What-Was-Said-Is-Kept-Beyond-Its-Discussion.md), [LONG_TERM_MEMORY](docs/technical/LONG_TERM_MEMORY.md), [EXCHANGE_HISTORY](docs/technical/EXCHANGE_HISTORY.md)).
+- A pin protects a memory from forgetting and from nothing else, so corrections and merges reach it too ([ADR-405](docs/architecture/ADR-405-A-Memory-Pin-Protects-Only-From-Forgetting.md)). Settings › Memory shows the four parts with their exact sizes and one search across them and the journal; an export of your memories (CSV or JSON) is imported back whole or not at all, with exact counts, from the settings or a confirmed request in the chat with the file attached.
+- The chat's search and the assistant read the history of exchanges too, and a turn recalls the closest earlier exchanges, dated and attributed, as what was said — never as a fact — at no extra model call ([ADR-417](docs/architecture/ADR-417-What-Was-Said-Is-Found-Again-And-A-Turn-Recalls-It.md)).
 - The planner, the ReAct loop and the phone look them up on purpose through one lookup door that answers what was asked, never just the latest memories ([ADR-313](docs/architecture/ADR-313-Long-Term-Memory-As-An-Active-Lookup.md)).
 
 #### Personal journals
 
 - Introspective notebooks the assistant keeps in the first person, stratified from raw observations to a user portrait, with an epistemic status per entry and a deferred self-evaluation at zero added LLM cost.
+- The journal climbs its ladder again: an observation is written whenever a turn shows one, what you say again counts as evidence, and the consolidation reads the history of exchanges as a whole ([ADR-088](docs/architecture/ADR-088-Journal-Restraint-And-Level-Routed-Injection.md), [ADR-079](docs/architecture/ADR-079-Stratified-Journal-Consciousness.md)).
 - The portrait is an analysis of the person, not an inventory, read from everything LIA keeps — memories, interests, learned habits, relationship debriefs, open loops, Workboard tickets, routines, reminders and kept answers — each read whole under its own gates; its brief is a summary of its own, a journal change marks it stale rather than erasing it, and it shows which sources it used ([ADR-079](docs/architecture/ADR-079-Stratified-Journal-Consciousness.md), [ADR-292](docs/architecture/ADR-292-Portrait-Reads-Four-Sources.md), [ADR-343](docs/architecture/ADR-343-Portrait-Reads-The-Whole-Material-And-Its-Brief-Is-A-Synthesis.md), [JOURNALS](docs/technical/JOURNALS.md)).
 - A read tool searches them on demand — directives, patterns and facets, never raw observations ([ADR-318](docs/architecture/ADR-318-Assistant-Tools-Exact-Answers-And-Own-Records.md)).
 
@@ -353,12 +366,14 @@ the supported surfaces and secure continuation contract.
 - The loop binds its tools by relevance — the detected domains' tools, the best-ranked doors of every other family, the top of the turn's global ranking, a large catalogue such as the settings reached through its own domain — so no family falls off a blind cap and the schemas stop being most of the prompt, and it reads the same knowledge spaces the pipeline reads ([ADR-293](docs/architecture/ADR-293-React-Tools-Bound-By-Relevance.md)).
 - A ReAct turn is judged on its result: every fact the loop set out to obtain ends obtained or declared with the rungs tried. A declared gap buys one bounded recovery pass through a node that calls no model ([ADR-310](docs/architecture/ADR-310-ReAct-Turn-Judged-On-Its-Result.md)).
 - Requested outcomes are checked against canonical structured observations, including the value, operation, account and completeness expected. A draft, opaque result or delegated announcement does not prove completion. Independent eligible reads return checkpointed segments; exact fresh reads may be reused within the same turn, with mutation invalidation and bounded budgets ([ADR-336](docs/architecture/ADR-336-Requested-Outcomes-Checked-Against-Canonical-Observations.md), [ADR-337](docs/architecture/ADR-337-Checkpointed-ReAct-Read-Segments-And-Turn-Local-Reuse.md)).
-- Each person picks an exchange rhythm. Frequent binds every tool, moves the turn's context after the question and drops the history by blocks anchored on the turn counter, so the provider's prompt cache is read from one turn to the next — on Claude the history's end becomes a read point too, kept for an hour when a person is waiting, each write billed at its own rate, and an earlier turn's thinking goes back to the model that wrote it. Occasional keeps the relevance selection at a steady cost, and a new account starts there ([ADR-308](docs/architecture/ADR-308-ReAct-Cross-Turn-Prompt-Cache.md), [ADR-311](docs/architecture/ADR-311-Exchange-Rhythm-Is-The-Persons-Choice.md), [ADR-362](docs/architecture/ADR-362-Claude-Cross-Turn-Cache-History-Read-Point-Hour-Lifetime-And-Prior-Thinking.md)).
+- Each person picks an exchange rhythm. Frequent binds every tool, moves the turn's context after the question and drops the history by blocks anchored on the turn counter, so the provider's prompt cache is read from one turn to the next — on Claude the history's end becomes a read point too, kept for an hour when a person is waiting, each write billed at its own rate, and an earlier turn's thinking goes back to the model that wrote it. Occasional keeps a steady cost — the relevance selection, or every tool loaded on demand where the model allows it — and a new account starts there ([ADR-308](docs/architecture/ADR-308-ReAct-Cross-Turn-Prompt-Cache.md), [ADR-311](docs/architecture/ADR-311-Exchange-Rhythm-Is-The-Persons-Choice.md), [ADR-362](docs/architecture/ADR-362-Claude-Cross-Turn-Cache-History-Read-Point-Hour-Lifetime-And-Prior-Thinking.md), [ADR-404](docs/architecture/ADR-404-Deferred-Tool-Loading-And-The-Tool-Ceiling-Are-Declared-Per-Model.md)).
 
 #### Human-in-the-Loop
 
 - Approvals that interrupt the turn: clarification, draft review, a choice between matching people or items, tool confirmation and bulk `FOR_EACH` confirmation. Plan approval is currently auto-approved because tool-level approval supersedes it ([HITL](docs/technical/HITL.md), [ADR-106](docs/architecture/ADR-106-HITL-Contract-Coherence.md)).
-- Several independent drafts in one turn are reviewed one per question, with their position stated and nothing executed before the last answer, while a lot you pre-approved as a list keeps its grouped confirmation ([ADR-288](docs/architecture/ADR-288-Independent-Drafts-Reviewed-One-At-A-Time.md)).
+- Several independent drafts in one turn are reviewed one per question, with their position stated and nothing executed before the last answer, while a lot you pre-approved as a list keeps its grouped confirmation In ReAct too, the drafts of one message form one sequence, its reads run and its other calls wait for the answers ([ADR-288](docs/architecture/ADR-288-Independent-Drafts-Reviewed-One-At-A-Time.md)).
+- « Stop asking me »: on a card, dispense LIA from asking for one act toward one target — a person, an address, a site — or say it in your own words; Settings › Security › Permissions lists and revokes every grant, and every act so dispensed is filed with what allowed it ([ADR-418](docs/architecture/ADR-418-The-Person-Dispenses-LIA-From-Asking-Act-By-Act-And-Target-By-Target.md)).
+- Every settings operation the assistant can run declares its card, in the screens' own words, and a result is its draft's card closed by its outcome; « Edit » is offered only where a draft can be edited ([ADR-410](docs/architecture/ADR-410-Every-Application-Operation-Declares-Its-Card.md), [ADR-132](docs/architecture/ADR-132-HITL-Approval-Cards.md)).
 - A draft and its report are described once and drawn per surface — a `lia-card` in the chat, Markdown on a ticket or an external channel — the report naming to whom and what ([ADR-289](docs/architecture/ADR-289-Draft-Surfaces-Drawn-From-One-Description.md)).
 - An e-mail to yourself needs no confirmation, because its recipient is not a parameter — the address your mailbox's provider states, or your verified one through LIA's relay — so a routine can send you its result ([ADR-314](docs/architecture/ADR-314-An-E-Mail-To-Oneself-Needs-No-Confirmation.md)).
 
@@ -387,7 +402,7 @@ the supported surfaces and secure continuation contract.
 
 #### A browser, a sandbox, delegates
 
-- Browser control with progressive screenshot streaming ([ADR-059](docs/architecture/ADR-059-Browser-Control.md)).
+- A browser that finishes the job: one sandboxed Chromium behind its own egress proxy, a network guard on every hop and the page read through Playwright's AI snapshot, with progressive screenshots; it asks only before an act that carries your contact details or your account, hands you the wheel live for a sign-in or a CAPTCHA and carries on, and signs you in from your vault on the exact site, never through a model ([ADR-059](docs/architecture/ADR-059-Browser-Control.md), [ADR-403](docs/architecture/ADR-403-The-Person-Takes-The-Wheel-Of-The-Browser.md), [ADR-419](docs/architecture/ADR-419-The-Persons-Vault.md), [BROWSER_CONTROL](docs/technical/BROWSER_CONTROL.md)).
 - A short Python script run in the skills sandbox when a step needs real computation, ReAct only ([ADR-249](docs/architecture/ADR-249-Ephemeral-Python-In-The-Existing-Sandbox.md)) — and, when the person allows it, reaching the web through one egress proxy that swaps per-run tokens for the person's own connector keys, an unknown host asked with three answers and settled inside the loop ([ADR-298](docs/architecture/ADR-298-Sandbox-Egress-Toolbox.md)).
 - Persistent read-only sub-agents with their own instructions, skills and budgets; at their step limit they still write their deliverable from what they found, and a failure says how far it got ([SUB_AGENTS](docs/technical/SUB_AGENTS.md), [ADR-083](docs/architecture/ADR-083-Sub-Agent-Delegation-React.md)).
 
@@ -499,7 +514,7 @@ A ticket has a lifecycle, a holder and a result ([ADR-276](docs/architecture/ADR
 
 #### Knowledge spaces
 
-- Personal document bases in 20+ formats with hybrid search (pgvector cosine + BM25), Google Drive and OneDrive folder sync, a Gmail label as a source, and a system space that indexes the product's own help corpus so LIA can explain itself — drawn from the in-app FAQ, whose 656 questions cover every feature a person can use, in six languages.
+- Personal document bases in 20+ formats with hybrid search (pgvector cosine + BM25), Google Drive and OneDrive folder sync, a Gmail label as a source, and a system space that indexes the product's own help corpus so LIA can explain itself — drawn from the in-app FAQ, whose 680 questions cover every feature a person can use, in six languages.
 - Scanned PDFs, photos of pages and Word files of pasted scans are read by OCR, their cost shown on the document; a document that cannot be indexed says why in your language.
 - Search spaces by their name or a file's, sort them by name, recency, file count or activity, and keep favourites in their own group at the top of the list: a favourite changes the list, never what retrieval reads.
 - Any indexed document, paused space or not, attaches to a chat message as a copy from the composer's « + » ([ADR-295](docs/architecture/ADR-295-Knowledge-Documents-As-Message-Attachments.md), [GUIDE_RAG_SPACES](docs/guides/GUIDE_RAG_SPACES.md), [ADR-055](docs/architecture/ADR-055-RAG-Spaces-Architecture.md), [ADR-058](docs/architecture/ADR-058-System-RAG-Spaces.md)).
@@ -542,7 +557,7 @@ and [ADR-398](docs/architecture/ADR-398-Writing-Proposals-Need-Revision-Authorit
 
 #### The heartbeat
 
-- LIA takes the initiative when it is worth it: calendar, mail, tasks, weather changes, interests, memories, habits and the workboard are aggregated, a cheap structured decision says whether to speak, at your local time, and a second pass writes it in your voice and language.
+- LIA takes the initiative when it is worth it: calendar, mail, tasks, weather changes, interests, memories, habits and the workboard are aggregated, a cheap structured decision says whether to speak, at your local time, and a second pass writes it in your voice and language, opening from where your conversation stands unless it is urgent; the departure advice is a kept plan said once inside its window ([ADR-407](docs/architecture/ADR-407-An-Interest-Notification-Tells-A-Story-And-A-Score-Follows-Reactions.md), [ADR-261](docs/architecture/ADR-261-Push-Driven-Heartbeat-Wake-And-Incremental-Drive-Sync.md)).
 - Each source has a switch that says whether it is connected, you set the window and the channels — there is no daily quota: every pass of the window reaches the decision, bounded by the cooldowns ([ADR-328](docs/architecture/ADR-328-Heartbeat-Without-A-Daily-Quota.md)) —, rate every notification, and every pass files what it read in your registers ([HEARTBEAT_AUTONOME](docs/technical/HEARTBEAT_AUTONOME.md), [GUIDE_HEARTBEAT](docs/guides/GUIDE_HEARTBEAT_PROACTIVE_NOTIFICATIONS.md)).
 
 #### Discussions it opens
@@ -552,7 +567,7 @@ and [ADR-398](docs/architecture/ADR-398-Writing-Proposals-Need-Revision-Authorit
 
 #### Moments served to the minute
 
-- A periodic sweep cannot serve an instant, so a finished meeting or an awaited reply is kept as an anticipated moment, claimed under a lock, revalidated, and served under the full eligibility checker while bypassing only the deferrals.
+- A periodic sweep cannot serve an instant, so a finished meeting or an awaited reply is kept as an anticipated moment, claimed under a lock, revalidated, and served under the full eligibility checker while bypassing only the deferrals; an invitation still unanswered is recalled before it starts, and LIA welcomes you back after an absence of several days.
 - Mail watches are answered from the push-driven wake that already holds the Gmail delta ([ADR-281](docs/architecture/ADR-281-Anticipated-Moments-And-Mail-Watches.md), [ADR-261](docs/architecture/ADR-261-Push-Driven-Heartbeat-Wake-And-Incremental-Drive-Sync.md)).
 
 #### Routines and reminders
@@ -567,6 +582,7 @@ and [ADR-398](docs/architecture/ADR-398-Writing-Proposals-Need-Revision-Authorit
 #### Interests and habits, learned with restraint
 
 - An interest is created only on a named ground quoted from your own words, with six exclusion classes and a cap on deletions per run ([ADR-166](docs/architecture/ADR-166-Extraction-Admission-Doctrine.md), [INTERESTS](docs/technical/INTERESTS.md)).
+- An interest notification tells a dated story you were not told, the fact first in your personality's voice, or stays silent when nothing is worth it; every interest takes its turn, a thumbs-up keeps one alive and a thumbs-down really lowers it, and no story is told twice ([ADR-407](docs/architecture/ADR-407-An-Interest-Notification-Tells-A-Story-And-A-Score-Follows-Reactions.md)).
 - Habits are learned deterministically from a request ledger, promoted, refreshed or demoted by a nightly job and never on doubt: a recurring need is recognised by the days it comes back, and its hour only describes it.
 - What LIA learns becomes proposals rendered by code — automate a need, move a routine you run by hand, look at a failing one, widen your notification hours, pause notifications nobody reacts to, connect a source — accepted, put off or refused in one click, at most one a day under a chat answer. A status you set holds for the proposals, the heartbeat's timing and the assistant's context alike, and one learning switch closes every door ([ADR-214](docs/architecture/ADR-214-Habitudes-Utilisateur-Apprentissage-Deterministe.md), [ADR-375](docs/architecture/ADR-375-Learned-Usage-Becomes-Proposals.md)).
 
@@ -585,6 +601,8 @@ The home page opens on the date and LIA's living face, then aggregates your sour
 
 - The interface follows your style: three icon styles — Lucide, Fluent Color (the default) or Streamline Flex, the colour ones completed by attributed LIA drawings where a collection lacks a concept, the system's forced colours kept — and an automatic appearance, light during the hours you choose and absolute black otherwise, in your account's time zone ([icon styles](docs/technical/ICON_STYLES.md), [display preferences](docs/technical/DISPLAY_PREFERENCES.md)).
 - Answers arrive over SSE with rich HTML cards, interactive widgets and a per-message cost badge.
+- Reply to any answer: it sits above the field with a cross to remove it and your message carries an « In reply to » line; an answer's icons show on hover, a touch or the keyboard ([ADR-381](docs/architecture/ADR-381-A-Model-Reads-When-Each-Message-Was-Written.md), [ADR-208](docs/architecture/ADR-208-Une-Rangee-Expose-Ses-Actions-D-Une-Seule-Facon.md)).
+- The pictures, videos and maps a tool brings sit in the answer where the response model places them, at the size it chooses, and every card family wears its own material — a mail's paper, a reminder's pin, the sky of the weather — without a word lost ([ADR-421](docs/architecture/ADR-421-The-Answer-Places-Its-Media-And-The-Response-Model-Sizes-Them.md), [ADR-332](docs/architecture/ADR-332-Deterministic-Cards-Received-Facts-And-Message-Owned-Actions.md)).
 - Data cards take the shape of their content (Enveloppes): an envelope for a mail, an invitation for an event, a folder for files, research with its sources in the margin, in your palette, light, dark or OLED, on a computer and a phone. Every supplied fact and actual photo, map, weather slot or document preview stays available, and a long collection folds after its first items without another provider or model request. The model reads a versioned semantic view of the answer, never the card's HTML ([ADR-332](docs/architecture/ADR-332-Deterministic-Cards-Received-Facts-And-Message-Owned-Actions.md), [HTML_CARDS](docs/technical/HTML_CARDS.md)).
 - Reply, forward, move an e-mail to the trash or adjust a reminder from its card: the request is prepared in the composer, and the server re-checks the original message, source and account grant. E-mail deletion still passes through approval before changing its original mailbox. A route opens as an interactive Google map whose estimated cost is announced first and every construction counted ([ADR-332](docs/architecture/ADR-332-Deterministic-Cards-Received-Facts-And-Message-Owned-Actions.md)).
 - MCP cards name the server's public origin and the called method above an accessible response disclosure; opening it reveals the received result without another call. Weather icons follow the provider's condition codes and day/night information, across current, daily and hourly forecasts.
@@ -654,6 +672,7 @@ for projection and performance limits.
 - Psyche temperament, actual tool execution and the delivered answer's tone share one animation rig across the companion catalogue. Eyes lead a head with depth and weight.
 - Continuous mouth/brow contours, quiet thought and varied resting scenes keep transitions natural. The mouth opens on the voice actually heard, a speaking face looks at you, and a prepared draft never earns an accomplished-action gesture. The weather LIA already read at your place is played around the face — a first drop before the umbrella, a snowflake followed with the eyes — without a provider or LLM call of its own.
 - You place the companion — a drag, the arrow keys, or a fold into its restore dot — and on a phone nothing else moves it.
+- Its night follows the sun at your place, read with the weather, the moon standing behind it; the frost crown sits around its head, as the scarf does.
 - Reduced motion keeps static contextual poses ([ADR-240](docs/architecture/ADR-240-expressive-eyes-widget.md), [ADR-252](docs/architecture/ADR-252-Expressive-Eyes-Animation-Rig.md), [ADR-253](docs/architecture/ADR-253-Per-Turn-Expressivity-Annotation.md), [ADR-264](docs/architecture/ADR-264-Living-Brows-And-Mouth.md), [ADR-294](docs/architecture/ADR-294-A-Face-That-Never-Plays-The-Same-Twice.md)).
 
 #### A psyche of its own
@@ -668,6 +687,8 @@ for projection and performance limits.
 - A bidirectional Telegram channel with OTP linking, readable replies, photos and documents, generated files, optional spoken answers, localized approval keyboards and the same stop and waiting-message controls as the chat ([GUIDE_TELEGRAM](docs/guides/GUIDE_TELEGRAM_INTEGRATION.md)).
 - Native Android and iOS shells that load _your_ server, with native push and the sign-in flow Google permits ([ADR-246](docs/architecture/ADR-246-Native-Push-And-Wake-Relay.md), [GUIDE_MOBILE_ANDROID](docs/guides/GUIDE_MOBILE_ANDROID.md), [GUIDE_MOBILE_IOS](docs/guides/GUIDE_MOBILE_IOS.md)).
 - Notifications without Google, in the free ntfy app: on a public server or on the instance's own, which the installer offers; a notice by default, the full text if you choose it ([ADR-391](docs/architecture/ADR-391-Ntfy-Brings-The-Notifications-To-Any-Device.md), [NTFY](docs/technical/NTFY.md)).
+- Every kind of event chooses its channels — push, toast and banner — and a banner under the header keeps what you have not read, the companion's badge its exact count ([ADR-406](docs/architecture/ADR-406-Each-Event-Has-Its-Channels-And-A-Banner-Keeps-The-Unread.md), [NOTIFICATIONS_FLOW](docs/technical/NOTIFICATIONS_FLOW.md)).
+- Your own devices talk to LIA in plain text over REST — a Siri Shortcut, an Android automation, an ESP32 — each with its own revocable key, read only, standard or complete, the turn running as yours, in your main discussion and under your ceilings; the administrator chooses to open it ([ADR-420](docs/architecture/ADR-420-External-Access-Speaks-As-The-Person-In-Plain-Text.md), [EXTERNAL_ACCESS](docs/technical/EXTERNAL_ACCESS.md)).
 - An offline-capable PWA ([ADR-146](docs/architecture/ADR-146-Offline-PWA.md)).
 
 </details>
@@ -692,6 +713,7 @@ for projection and performance limits.
 - An attachment is read too — its text when it has one, the vision slot for a picture or a scan — bounded, paginated and treated as what a stranger sent ([ADR-296](docs/architecture/ADR-296-Mail-Attachments-Read-By-Text-Or-Vision.md)).
 - Your mailbox drafts — Gmail, Outlook, iCloud — are saved, listed, edited and trashed from the conversation without a confirmation, since nothing reaches anyone; sending one asks once, on a card that shows the draft as the mailbox holds it, and a draft edited elsewhere since is not sent ([ADR-344](docs/architecture/ADR-344-Mailbox-Drafts-Kept-Freely-Sent-After-One-Confirmation.md)).
 - A listed mail says whether it was answered: one read of the page's conversations, no model call, shown on the chat's cards, the home and the Tools. LIA stops offering to answer what you answered, and a state that could not be read is « not known », never « unanswered » ([ADR-379](docs/architecture/ADR-379-A-Listed-Mail-Says-Whether-It-Was-Answered.md), [MAIL_REPLY_STATE](docs/technical/MAIL_REPLY_STATE.md)).
+- A mail says whether you wrote it, so LIA never tells you about your own sent mail as if it had been sent to you, and the inbox analysis proposes your own label or folder in one click ([ADR-412](docs/architecture/ADR-412-Who-The-Person-Is-And-Which-Side-They-Are-On.md), [ADR-399](docs/architecture/ADR-399-The-Inbox-Analysis-Judges-Each-Mail-Once.md)).
 - E-mails are drafted in your own voice: a profile of how you write — greeting, sign-off, signature, register —, learned when you ask (in the settings or in a conversation) from your latest sent e-mails and never from what they said, stored encrypted, shown in the settings and forgotten on request; words you dictate are sent as they are, any other text goes through LIA's writer ([ADR-383](docs/architecture/ADR-383-A-Draft-Speaks-In-The-Persons-Voice.md), [WRITING_STYLE](docs/technical/WRITING_STYLE.md)).
 
 #### Connected from the first day
@@ -718,6 +740,8 @@ for projection and performance limits.
 - MCP Apps rendered as sandboxed widgets behind a CSP airlock ([ADR-098](docs/architecture/ADR-098-CSP-Widget-Airlock.md)).
 - An iterative mode where a dedicated agent reads a complex server's docs before calling it ([MCP_INTEGRATION](docs/technical/MCP_INTEGRATION.md)).
 - A gallery of known vendor-hosted servers opens the form already filled, each with its icon and how it signs in; the catalogue ships no credential, and the same key works from the chat.
+- The apps of your own Composio project become personal MCP servers: browse its catalogue, connect an app, authorize it on Composio's page and choose its tools, LIA asking before it acts; a platform that becomes unusable leaves its servers inert, never deleted ([ADR-413](docs/architecture/ADR-413-A-Personal-MCP-Server-May-Be-Managed-By-A-Platform.md), [MCP_INTEGRATION](docs/technical/MCP_INTEGRATION.md)).
+- Any tool of a personal server can be switched off, and a server whose tools change tells you once.
 - Choose confirmations for your account, each server and each tool, and inspect **What it will do** before changing them. A dedicated agent asks once before a task when one of its tools needs approval, then completes that task. Only the settings page can reduce confirmations; an explicit “never ask” is suspended when the tool's declaration changes ([ADR-368](docs/architecture/ADR-368-The-Person-Decides-When-LIA-Asks-Before-An-MCP-Tool.md)).
 - A provider's cooldown is shared across workers for that person's server, so another concurrent request cannot restart a wait the service already imposed.
 - What a personal server offers is kept as a snapshot every worker shares and served while it is revalidated, so a message waits for none of your servers; one that must be asked again is prepared in parallel under a ceiling and named when it is slow, and a call checks the declaration it relies on before it is sent ([ADR-366](docs/architecture/ADR-366-Personal-MCP-Catalogue-Snapshot-Served-While-Revalidated-Verified-At-Use.md)).
@@ -755,6 +779,7 @@ for projection and performance limits.
 - The rule covers more than model tokens: every euro the platform pays for a person — a Maps lookup during a call, the briefing's weather, a photo shown, a voice synthesis — reaches their ledger whatever the path. One persistence predicate covers every family the tracker holds, and a counter fails closed into an alert ([ADR-216](docs/architecture/ADR-216-Plafond-De-Depense-D-Instance.md), [ADR-272](docs/architecture/ADR-272-Every-Platform-Paid-Token-Answers-To-Both-Ceilings.md), [USAGE_LIMITS](docs/technical/USAGE_LIMITS.md)).
 - Spend uses the price the provider bills: tariffs read from the vendors' pages, a prompt-cache write billed at its price, a pricing window that names its days, a Maps call filed at the SKU its request triggers, and every tariff writer reaching every worker ([ADR-306](docs/architecture/ADR-306-Claude-Request-Surface-And-Billed-Prompt-Cache.md), [LLM_PRICING_MANAGEMENT](docs/technical/LLM_PRICING_MANAGEMENT.md)).
 - Every reported model attempt keeps the tariff and exchange rate captured when it started. Paid failures, retries and background work reach the same ledger, including work that finishes after a cancelled conversation; missing usage is not invented ([TOKEN_TRACKING_AND_COUNTING](docs/technical/TOKEN_TRACKING_AND_COUNTING.md)).
+- A provider call is spent on what changed: after an act a screen reads again only what the act may have changed, and one trigger reads a thing once ([ADR-414](docs/architecture/ADR-414-A-Provider-Call-Is-Spent-On-What-Changed.md)).
 
 #### Strong authentication
 
@@ -767,6 +792,7 @@ for projection and performance limits.
 
 - Credentials are encrypted with Fernet. Logs keep facts, never the words of the people they concern; the guard checks the value rather than the field name ([ADR-317](docs/architecture/ADR-317-A-Log-Line-Carries-Facts-Never-The-Words.md)).
 - A full-account GDPR export is available ([ADR-145](docs/architecture/ADR-145-Account-Export.md)). External content keeps its provenance through compaction, and its envelope holds in every spelling ([ADR-167](docs/architecture/ADR-167-Content-Trust-Registry.md)); mail servers present a verified certificate before any login.
+- A vault keeps the logins the server signs you in with, sealed with AES-GCM bound to your account, a password never read back, the code of an authenticator app typed only into the field made for it ([ADR-419](docs/architecture/ADR-419-The-Persons-Vault.md)).
 - Skill scripts run in a throwaway container. Automated backups have a tested one-command restore ([ADR-109](docs/architecture/ADR-109-PostgreSQL-Backup-Strategy.md), [SECURITY](docs/technical/SECURITY.md)).
 
 #### Exact where it must be
@@ -780,6 +806,7 @@ Arithmetic, dates and currencies use tools in both execution modes, never a mode
 #### Failures made visible
 
 - One status vocabulary whose every member is produced and read, one success predicate for the register, the metrics and the ReAct loop, a structural failure marker on the ReAct message, and an honesty directive that names the tool that failed and the exact total, so the response has the recorded failure evidence instead of an unexplained gap ([ADR-303](docs/architecture/ADR-303-Tool-Failure-Restitution.md)).
+- What a page refuses of its server's answer is held to the server's shape, said and survivable, and a page opened before a deployment says so and offers the reload ([ADR-411](docs/architecture/ADR-411-What-A-Page-Refuses-Is-Held-Said-And-Survivable.md)).
 - Each step of an answer says what it did — how many calls, results found and read, failures — live and in the trace kept with the message ([ADR-133](docs/architecture/ADR-133-Execution-Trace-Per-Message.md)).
 - Every act is filed under its own turn and stated to the response as the assistant's own ([ADR-263](docs/architecture/ADR-263-Execution-Authority-Chain-And-Effect-Register.md)).
 - A notification is filed delivered only once it was archived, pushed or sent on a channel — an SSE event alone never counts ([ADR-263](docs/architecture/ADR-263-Execution-Authority-Chain-And-Effect-Register.md)).
@@ -854,103 +881,4 @@ for implementation, evidence and remaining physical-device/provider checks.
 
 ### Grow
 
-Three private spaces under **Practise** in the menu, also reachable from LIA World. They
-are not conversations: they feed neither memory nor journals, and LIA only knows how many
-sessions you held this week, for how long and under which titles.
-
-#### Theatre
-
-Rehearse a conversation before it happens: asking for help, setting a boundary, giving feedback.
-LIA plays the person in front of you, in writing or aloud on your own Live connector; a coach
-reads your words and suggests another wording and a goal for next time. Retry from a chosen
-passage, keep the takeaways that matter and prepare an e-mail from them. See
-[Theatre](docs/technical/THEATRE.md).
-
-#### Language Quarter
-
-Practise French, English, Spanish, German, Italian or Mandarin in conversation, from A1 to C2:
-twenty-eight everyday situations, your own scene, an encounter in the quarter, reviews and
-exercises. A coach helps during the conversation and debriefs your mistakes by category; a
-**Notebook** brings each word back just before you would forget it, and the **Progress** tab
-follows your recall. Aloud, your partner speaks in a native voice of the language. See
-[Language Quarter](docs/technical/LANGUAGE_QUARTER.md) and
-[ADR-396](docs/architecture/ADR-396-Private-Practice-The-Theatre-And-The-Language-Quarter.md).
-
-#### Focus
-
-Give one task your full attention: prepare, start, pause with the exact time kept, resume, then
-take stock. Optional help from LIA, a history by day or by session, and **Focus together**, where
-connected people share one end time, each on their own task. See [Focus](docs/technical/FOCUS.md)
-and [ADR-392](docs/architecture/ADR-392-Focus-Keeps-Time-Private-And-Execution-Owned.md).
-
-Preparing is free; every paid call shows its cost, and voices run on your own key. An
-administrator switches each space on.
-
-</details>
-
----
-
-<details>
-<summary><strong>More everyday uses — Radio, shared planning, LIA World and team deployments</strong></summary>
-
-## What is LIA?
-
-LIA is an open-source personal AI assistant in a web application you can host yourself. It connects the information you make available — emails, calendar, documents, preferences and commitments — to help you prepare conversations, organize your day and follow through.
-
-Its strength is the continuity between those activities. Memory, knowledge spaces, meeting records and **Relations**, its personal relationship view, make relevant context available for the next supported request. A preference you correct, a document you keep or a commitment you record can become useful again. Each feature contributes through its own sources, permissions and settings.
-
-LIA also helps between conversations: a daily briefing, a personal **Radio**, reminders, routines, proactive suggestions and, when you allow it, a personal discussion it opens itself. You choose the sources and enabled features, and the time windows and channels for proactive help. Chat, rich cards, voice and Live sessions keep this assistance accessible in the same application.
-
-**LIA World** gives that assistance a place. Walk through a shared campus with LIA, open your private workspaces from its rooms, return to your own home or exchange text with other people. The world is shared; your assistant's conversations, documents and home preferences stay private. The operator chooses whether to enable this optional experience.
-
-You can inspect sources, correct remembered information and review prepared drafts. Actions covered by approval flows ask for your decision before execution. Registers expose recorded consultations, action attempts and outcomes; usage and budgets are visible to users and operators.
-
-### Start with something that would help you
-
-| Your situation                | Ask LIA, or use its dedicated view                                                                                                                                                                          |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **A discussion to prepare**   | “Prepare my catch-up with Claire using the project brief, our recent emails and the last meeting notes. Highlight anything that conflicts.”                                                                 |
-| **A promise to follow up**    | Open **Relations** to review recent exchanges, the debrief and open commitments before contacting someone.                                                                                                  |
-| **A message to get right**    | “Draft an email to the supplier asking which delivery date they can commit to. Show me the draft before sending it.”                                                                                        |
-| **A meeting to keep useful**  | Record it, review and correct the minutes, search their full content, then export a PDF. Successfully indexed minutes can be retrieved in a later conversation.                                             |
-| **A day to listen to**        | Choose personal and news sources in **Radio**, then listen with the programme, transcript and articles beside you.                                                                                          |
-| **People to coordinate with** | “Find a time for dinner with Sam tomorrow evening using the availability shared with me. Show the invitation before sending it.” This uses an accepted connection and its permissions on the same instance. |
-| **A place to work and meet**  | Enter **LIA World**, find LIA in the campus, open your private calendar or meeting records, then exchange a message with another person without sharing your assistant's context.                           |
-
-These examples use the services and permissions enabled on your instance. Generated conclusions and documents remain yours to review.
-
-### What LIA brings together
-
-| What matters in daily use                  | What LIA provides                                                                                                                                                                                   |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Relevant context, ready to reuse**       | Memory, knowledge, meeting records, saved answers and Relations support relevant requests from their authorized sources. You can inspect and correct what is kept.                                  |
-| **Help when you ask and between requests** | Conversation, daily briefing and personal Radio, alongside reminders, scheduled work, conditional routines, proactive suggestions and opt-in discussions with their own source and timing controls. |
-| **A clear next step**                      | Rich results, reviewable drafts, downloadable documents and compatible skills or MCP apps present information and controls in the appropriate form.                                                 |
-| **A choice of how to work**                | Pipeline builds and validates a plan before execution; ReAct explores iteratively from tool results; the automatic mode picks one per request. Chat and Live voice use documented provider and mode capabilities.                             |
-| **One installation for several people**    | Separate accounts have their own connectors, memory and preferences. Accepted connections choose what to share and can exchange messages through their assistants.                                  |
-| **A system you can inspect and operate**   | Open code, a documented architecture, registers, model configuration, account and instance budgets, administration, Grafana dashboards and alert rules.                                             |
-
-Cloud models and compatible local models served through native Ollama can be configured for supported processing roles. Model capabilities, host resources and enabled external services determine the available features and where information is processed. Hosting and provider services may incur costs.
-
-### A foundation for an internal company assistant
-
-Preparing meetings, retrieving business knowledge and following commitments can also help colleagues. LIA's multi-user web application, connectors, MCP, APIs and observability provide a foundation to customize and integrate into your organization.
-
-Define the deployment's identity, permissions, business sources, usage rules, integrations and hosting. The [architecture](#architecture), [documentation](#documentation) and [self-hosting guide](docs/guides/GUIDE_DEPLOYMENT.md) help scope that work.
-
-</details>
-
----
-
-## Screenshots
-
-Browse the views that interest you; open any image at full resolution.
-
-<details>
-<summary><strong>Start here — your dashboard, alerts, conversations, Relations, your circle and personal Radio</strong></summary>
-
-
-
-<p align="center">
-  <a href="apps/web/public/screenshots/dashboard-wide.png"><img src="apps/web/public/screenshots/dashboard-wide.png" alt="Personal home dashboard — daily briefing, agenda, mail, tasks and reminders" width="1000" /></a>
-  <br /><em>Your personal hub — the day’s priorities, appointments and u
+Three private spaces under **Practise**

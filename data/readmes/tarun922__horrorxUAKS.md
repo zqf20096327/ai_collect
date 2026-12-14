@@ -29,7 +29,7 @@ You need Node.js 18.17 or newer. There is nothing to install.
 
 ```bash
 git clone https://github.com/tarun922/horrorxUAKS.git
-cd horrorxUAKS
+cd REPO
 node bin/uaks.js init     # creates .env with a master key and an admin token
 node bin/uaks.js start
 ```

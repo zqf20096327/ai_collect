@@ -188,8 +188,8 @@ in the form, so you can also tell its jobs what to do while they work. To let a 
 to the rule in `triggers.json`, which is a job for your technical person.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-question-dark.png?v=2026-12-12.3">
-  <img src="docs/images/console/console-question.png?v=2026-12-12.3" alt="A run that stopped to ask: what it found, three options with what each costs, what it recommends, and a box for your answer">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-question-dark.png?v=2026-12-13.4">
+  <img src="docs/images/console/console-question.png?v=2026-12-13.4" alt="A run that stopped to ask: the question in its own words, what it suggests and why, what waits on it, and the answers to pick from, each with what it does, or your own words">
 </picture>
 
 ### 3. Out of the loop: you review what comes back
@@ -247,8 +247,8 @@ practice, and your job changes: you stop watching an agent and start looking aft
   gone out.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-overview-dark.png?v=2026-12-12.5">
-  <img src="docs/images/console/console-overview.png?v=2026-12-12.5" alt="The console's home page: where the work is, in six steps from waiting to done, one question and two things to fix that need you, each with why and what to do, what pi is working on, what it did today, and 15 dollars spent of a 25 dollar daily limit">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-overview-dark.png?v=2026-12-13">
+  <img src="docs/images/console/console-overview.png?v=2026-12-13" alt="The console's home page: where the work is, in six steps from waiting to done, one question, one roadmap to decide and two things to fix that need you, each with why and what to do, what pi is working on, what it did today, and 15 dollars spent of a 25 dollar daily limit">
 </picture>
 
 <sub>Home: where the work is, what needs you and what pi is doing. What is waiting and why is one click away.</sub>
@@ -375,16 +375,16 @@ order. The page shows which model is resting and why, and suggests a cheaper mod
 ([approval gates](docs/approval-gates.md)).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-approval-dark.png?v=2026-12-12.3">
-  <img src="docs/images/console/console-approval.png?v=2026-12-12.3" alt="An approval on the Parked page: what the job asks to do, with buttons to approve or decline with a reason, and a box to write your answer">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-approval-dark.png?v=2026-12-13.4">
+  <img src="docs/images/console/console-approval.png?v=2026-12-13.4" alt="A task that asks to raise its limit from 5 to 8 dollars: why, what it suggests and what it blocks, then four ways to answer (approve, decline with a reason, ship what works, ask a question back), each with what it does">
 </picture>
 
 **Drafted answers:** a rule you write can have the agent draft an answer to a question from sources it read. You read it, and only
 you send it ([answer rules](docs/answer-rules.md)).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-draft-dark.png?v=2026-12-12.3">
-  <img src="docs/images/console/console-draft.png?v=2026-12-12.3" alt="A drafted answer on the Parked page, with the sources it cites and why it was allowed to draft, beside the rule that started it">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-draft-dark.png?v=2026-12-13.4">
+  <img src="docs/images/console/console-draft.png?v=2026-12-13.4" alt="A question on its task with an answer drafted for it: the sources it cites, why the rule let it draft, and buttons to open the draft, write your own answer or drop it">
 </picture>
 
 **Picking up where it stopped:** if a machine restarts or a job's box dies, a job that opted in continues from its last checkpoint
@@ -416,8 +416,8 @@ updates by itself ([updates](docs/console.md#updates)).
 [what its runs loaded](#what-a-job-gets) on each machine ([projects](docs/projects.md), [budget split](docs/allocation.md)).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-project-dark.png?v=2026-12-12.3">
-  <img src="docs/images/console/console-project.png?v=2026-12-12.3" alt="One project: what it has spent, its runs of the last day, what its runs loaded on each machine and where they differ, its members and its limits">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-project-dark.png?v=2026-12-13">
+  <img src="docs/images/console/console-project.png?v=2026-12-13" alt="One project: what it has spent, its runs of the last day, what its runs loaded on each machine and where they differ, its members and its limits">
 </picture>
 
 **A trigger:** what starts it, what it has cost and [what its jobs get](#what-a-job-gets) on each machine, which you can change right there.
@@ -433,8 +433,8 @@ unless you set it up otherwise, so reaching it from a phone takes a private tunn
 ([from another machine](docs/console.md#from-another-machine)).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-overview-phone-dark.png?v=2026-12-12.4">
-  <img src="docs/images/console/console-overview-phone.png?v=2026-12-12.4" alt="The home page on a phone, one column, with where the work is at the top and what needs you under it" width="320">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-overview-phone-dark.png?v=2026-12-13">
+  <img src="docs/images/console/console-overview-phone.png?v=2026-12-13" alt="The home page on a phone, one column, with where the work is at the top and what needs you under it" width="320">
 </picture>
 
 ## Bring your own pi setup
@@ -887,8 +887,8 @@ reads as idle ([`docs/sizing.md`](docs/sizing.md), [`docs/insights.md`](docs/ins
 **Flows map.** Which triggers start which flows, what chained to what, and what each cost ([`docs/graph.md`](docs/graph.md)).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-flows-dark.png?v=2026-12-12.3">
-  <img src="docs/images/console/console-flows.png?v=2026-12-12.3" alt="The flows map: triggers wired to the flows they start, grouped by repository, with how often each ran">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-flows-dark.png?v=2026-12-13">
+  <img src="docs/images/console/console-flows.png?v=2026-12-13" alt="The flows map: triggers wired to the flows they start, grouped by repository, with how often each ran">
 </picture>
 
 The console also has [Models](docs/console.md#the-screens), [Watch](docs/watch.md), an [audit log](docs/console.md#the-audit-log)
@@ -1003,14 +1003,14 @@ These forges have one auth source each, a token you create, so setting theirs to
 
 **Watching and steering:** [steering](docs/steering.md), [chat](docs/chat.md), [sessions](docs/sessions.md),
 [durable runs](docs/durable-runs.md), [questions](docs/questions.md), [approval gates](docs/approval-gates.md), [answer rules](docs/answer-rules.md),
-[Zero touch](docs/zero-touch.md), [watch](docs/watch.md), [watch decisions](docs/watch-decisions.md), [dispatchers](docs/dispatchers.md),
+[councils](docs/council.md), [Zero touch](docs/zero-touch.md), [watch](docs/watch.md), [watch decisions](docs/watch-decisions.md), [dispatchers](docs/dispatchers.md),
 [reasons](docs/reasons.md), [job limits](docs/job-limits.md), [artifacts](docs/artifacts.md), [lifecycle feed](docs/lifecycle-feed.md),
 [residents](docs/residents.md), [fleet chat](docs/fleet-chat.md), [starters](docs/starters.md).
 
 **Triggers and flows:** [triggers](docs/triggers.md), [workflows](docs/workflows.md), [wait for](docs/wait-for.md), [named locks](docs/locks.md),
 [pause windows](docs/pause-windows.md), [replicas](docs/replicas.md), [canary](docs/canary.md),
 [excluded tools and extensions](docs/exclude-tools.md), [MCP](docs/mcp.md), [global pi overlay](docs/global-pi-overlay.md),
-[merge grants](docs/merge-grant.md), [work items](docs/work.md).
+[merge grants](docs/merge-grant.md), [work items](docs/work.md), [follow-ups](docs/follow-ups.md).
 
 **Money and machines:** [costs](docs/costs.md), [insights](docs/insights.md), [graph](docs/graph.md),
 [scoped limits](docs/scoped-limits.md), [projects](docs/projects.md), [allocation](docs/allocation.md),

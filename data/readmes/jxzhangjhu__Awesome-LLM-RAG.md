@@ -52,12 +52,28 @@ We strongly encourage the researchers that want to promote their fantastic work 
 - [poincare-memory](https://github.com/dhruvmojila/poincare-memory) - Hierarchy-aware, time-aware memory for LLM agents and RAG on the Poincaré ball: structural retrieval (subtree, ancestors, entailment cones), temporal decay policies and an interactive inspector. NumPy-only, runs offline; reference implementation of an IEEE ICBDML 2026 paper.
 - [Haystack](https://github.com/diogocccarvalho/haystack) - Local semantic router for markdown note vaults: hybrid retrieval (embeddings + corpus-IDF, RRF fusion, llama.cpp cross-encoder reranking) where user corrections become permanent rules and self-testing regression pairs (audit exits 1 on regression). All local, zero cloud, MIT licensed.
 - [ClickHouse Loom](https://github.com/ClickHouse/loom) - Self-hosted document search with citations for agents (Markdown, text, PDF, `.docx`, `.pptx`), served over MCP, HTTP and Python/TypeScript SDKs, beside shared memory and a code index. Stores data in ClickHouse. Apache-2.0.
+- [YouTube Transcript MCP](https://github.com/tubeagentkit/youtube-mcp) - Remote MCP server and REST API (Python/JS SDKs) that return YouTube video transcripts with timestamps in any caption language, plus YouTube search and channel/playlist listing, for loading video content into RAG pipelines and agents. MIT-licensed client; needs a GetYouTubeTranscript API key (100 free credits, then paid).
 - [docs-rag-mcp](https://github.com/Ahmed-Manai/docs-rag-mcp) - MCP server in C# that indexes a folder of Markdown, text, HTML, Word (`.docx`) and PDF files into a single local SQLite file and serves hybrid (embedding + keyword) search with file and heading citations to Claude, GitHub Copilot or Cursor. Embeddings from Ollama (fully local), OpenAI or Azure OpenAI; incremental re-indexing and folder watching. MIT licensed.
+- [GCC Sovereign AI Compliance & Private RAG Audit](https://github.com/madonamero8-ship-it/learnai-gcc-ai-compliance-audit) - Open-source FastAPI + Pytest readiness auditor and Cloudflare Workers web evaluator for sovereign/on-premise RAG compliance (Qdrant/pgvector + Ollama/vLLM + FastAPI + MCP) across UAE PDPL/DIFC Reg 10/ADGM, Qatar QDPPL/QFC, Saudi SDAIA/NCA ECC, and Egypt PDPL. MIT licensed.
+
+- [structmint-b2b-automation-kit](https://github.com/stqnbapxao-source/structmint-b2b-automation-kit) - MIT-licensed Streamable HTTP and zero-dependency `npx` MCP server (`#mcp-v1.2.0`) + Agent Skill that ingests scanned/rotated PDFs, receipts, and audio/podcast RSS feeds directly into RAG-ready Markdown chunks with deterministic reading-order recovery (`Scanned PDF & Receipt OCR Benchmark` included), backed by Pay-Per-Event Apify Actors with `maxTotalChargeUsd` spend caps.
+
+- [wellbrief](https://github.com/B0yko/wellbrief) - Offline-first Python RAG application for mapped drilling reports, with computed figures, citation and number checks, and deterministic fallback when LLM narration fails verification. Apache-2.0; includes a synthetic demo, not field-validation evidence.
+- [ApeRAG](https://github.com/apecloud/ApeRAG) - Open-source (Apache-2.0) GraphRAG and hybrid retrieval knowledge base combining vector, full-text, entity-normalized knowledge graph, summary, and vision indexing, with MinerU document parsing and a built-in MCP server. Open-source core of [ApeMind](https://apemind.ai/).
+- [AnchorDoc](https://github.com/ryanvii/AnchorDoc) - Zero-LLM structural indexing, progressive long-PDF navigation, and deterministic claim verification for AI agents (verifies verbatim quotes, cell-bound numeric operands, and symbolic formulas against the source PDF; 85.3% E2E / 96.0% metrics on FinanceBench 150, 0-API-key MCP server). Apache-2.0. [Zenodo DOI](https://doi.org/10.5281/zenodo.24453581).
+- [gliner-neuro-symbolic-extractor](https://huggingface.co/ypipe/gliner-neuro-symbolic-extractor) - Single-pass INT8 ONNX joint NER and relation extractor (Python and standalone Java 17+) that extracts typed entities, directed triples, and W3C Schema.org JSON-LD `@graph` payloads via verbatim `[startChar:endChar]` character-offset span slicing for deterministic GraphRAG and structured document ingestion on CPU. Apache-2.0 licensed.
+- [ColdMemory](https://github.com/ColdStack-dev/coldstack) - Local-first, zero-dependency Python MCP memory server and CLI that compiles plain Markdown folders and Obsidian vaults into an indexed local store with live file:line citations, keyed decision overrides (`--why-not`), secret redaction, no LLM calls at ingest, and instant `rm` forget. Apache-2.0.
+- [Forgetless](https://github.com/pzzaworks/forgetless) - Rust library that fits retrieved documents and other large inputs into an LLM token budget before generation: it chunks and deduplicates content, scores chunks against the query with local embeddings, and keeps the highest-priority ones. MIT licensed.
+- [cocomem](https://github.com/cocoindex-io/cocomem) - Local full-text retrieval over coding-agent session history: indexes the logs Claude Code, Codex, Gemini CLI, opencode and Cursor already write into one SQLite file (FTS5 plus read-only SQL), with no LLM and no embeddings, and serves search and read to the agent through a CLI, a stdio MCP server and a skill. Apache-2.0.
+- [cocoindex-code](https://github.com/cocoindex-io/cocoindex-code) - Semantic code retrieval for coding agents: the `ccc` CLI chunks a repository by syntax with tree-sitter, embeds the chunks with a local model or a cloud provider into sqlite-vec, re-indexes incrementally, and serves search through a CLI, an agent skill and a stdio MCP server. Apache-2.0.
+- [Free LLM API Hub](https://github.com/pacocartones/free-llm-api-hub) - MIT-licensed dataset of free API tiers for LLMs and for the other models a RAG pipeline calls (embeddings, rerank, OCR); each provider entry is dated and links the provider's own docs, and it ships a JSON API and an MCP server. Useful for prototyping retrieval and generation at no cost.
 
 ## Workshops and Tutorials
 - [Agent Shadow Brain](https://github.com/theihtisham/agent-shadow-brain) - Self-evolving AI coding intelligence with infinite memory (TurboQuant), genetic algorithm self-evolution, predictive bug detection, PageRank knowledge graphs, swarm intelligence, and adversarial defense.
 - [Omni Skills Forge](https://github.com/theihtisham/omni-skills-forge) - 50,000+ curated AI agent skills for Claude Code, Cursor, Copilot, Windsurf, Cline. Visual dashboard, one-click install, skill doctor, auto-update.
 - [RAG Techniques](https://github.com/NirDiamant/RAG_Techniques) - 35+ runnable Jupyter-notebook tutorials covering advanced RAG techniques: chunking, query transformation/HyDE, reranking, self-RAG, graph RAG, and evaluation.
+- [SystemBlocks Interactive RAG & Vector Simulators](https://systemblocks.dev/learn/rag-pipeline) - Free, zero-login interactive browser simulations covering end-to-end RAG pipelines, BM25 + dense hybrid search and cross-encoder reranking, GraphRAG triplet traversal, HNSW and IVF vector indexing, query transformation, and semantic caching.
+- [PageVM](https://github.com/yichen11818/pagevm) - Zero-chunk, zero-vector virtual memory engine and 17-tool MCP server in pure Rust (MIT, ~7.5 MiB single binary). Compresses corpora into a lossless FM-Index self-index (~39–42% of raw size, SHA-256 verified export) with demand-paged `mmap` structural page tables (1.8–2.8 ms open), microsecond `O(|pattern|)` exact/CJK search, verbatim quote verification, built-in `.docx` extraction, and MemR³ context GC.
 **Personalized Generative AI**  
 *Zheng Chen, Ziyan Jiang, Fan Yang, Zhankui He, Yupeng Hou, Eunah Cho, Julian McAuley, Aram Galstyan, Xiaohua Hu, Jie Yang*  
 CIKM 23 – Oct 2023 [[link](https://sites.google.com/view/pgai2023/home)]
@@ -142,6 +158,16 @@ arXiv 2023. [[Paper](https://arxiv.org/abs/2309.01431)][[Github](https://github.
 *Chaoyue He, Xin Zhou, et al.* \
 EMNLP 2025. [[Paper](https://aclanthology.org/2025.emnlp-main.739/)][[Github](https://github.com/ANGEL-NTU/ESGenius)][[Dataset](https://huggingface.co/datasets/cy0307/ESGenius)] \
 2 Jun 2025 
+
+**ScIRGen: Synthesize Realistic and Large-Scale RAG Dataset for Scientific Research** \
+*Junyong Lin, Lu Dai, Ruiqian Han, Yijie Sui, Ruilin Wang, Xingliang Sun, Qinglin Wu, Min Feng, Hao Liu, Hui Xiong* \
+KDD 2025. [[Paper](https://arxiv.org/abs/2506.11117)][[Github](https://github.com/ScIRGen/ScIRGen)] \
+9 Jun 2025
+
+**LLM-Oriented Information Retrieval: A Denoising-First Perspective** \
+*Lu Dai, Liang Sun, Fanpu Cao, Ziyang Rao, Cehao Yang, Hao Liu, Hui Xiong* \
+SIGIR 2026. [[Paper](https://arxiv.org/abs/2605.00505)] \
+1 May 2026
 
 **MultiHaystack: Benchmarking Multimodal Retrieval and Reasoning over 40K Images, Videos, and Documents** \
 *Dannong Xu, Zhongyu Yang, Jun Chen, Yingfang Yuan, Ming Hu, Lei Sun, Luc Van Gool, Danda Pani Paudel, Chun-Mei Feng* \
@@ -260,6 +286,10 @@ ICML 2026 [[Paper](https://arxiv.org/abs/2509.24621)][[Github](https://github.co
 *Sungguk Cha, DongWook Kim, Mintae Kim, Youngsub Han, Byoung-Ki Jeon, Sangyeob Lee* \
 arXiv - Jan 2026 [[Paper](https://arxiv.org/abs/2601.07125)]
 
+**Improve Dense Passage Retrieval with Entailment Tuning** \
+*Lu Dai, Hao Liu, Hui Xiong* \
+EMNLP 2024 - Oct 2024 [[Paper](https://arxiv.org/abs/2410.15801)] [[Code](https://github.com/stellaludai/EntailmentTuning)]
+
 **RegaVAE: A Retrieval-Augmented Gaussian Mixture Variational Auto-Encoder for Language Modeling** \
 *Jingcheng Deng, Liang Pang, Huawei Shen, Xueqi Cheng* \
 EMNLP 2023 - Oct 2023 [[Paper](https://arxiv.org/abs/2310.10567)][[Github](https://github.com/TrustedLLM/RegaVAE)] 
@@ -288,9 +318,11 @@ Simulation of Conversational Intelligence in Chat, EACL 2024 [[Paper](https://ar
 
 - [Not Human Search](https://nothumansearch.ai) - Search engine and MCP server for discovering AI-native tools. 8,600+ sites indexed with agentic capability scoring. Useful for RAG pipelines that need to discover and integrate AI tools.
 - [Superhighway](https://superhighway.walls.sh) - Web search API for RAG pipelines and AI agents — live web search, news, images, scrape, and one-call deep research (search + read top pages). Pay per call via x402/USDC (no signup) or free API key. MCP-compatible: `npx -y superhighway-mcp`.
+- [Desearch Web Search API](https://www.desearch.ai/docs/api-reference/get-web) - Web search API for RAG pipelines that returns page titles, source URLs, and snippets when available.
 - [Zoom Search](https://github.com/goofrey/zoom-search) - Open-source MCP search and evidence toolkit for RAG pipelines and AI agents, with query rewriting, multi-provider retrieval, cited answers, and quality, latency, and cost evaluation.
 - [RAG World](https://ragworld.org) - Open registry of 69 named RAG technologies, each mapped onto a 28-dimension configuration schema with compatibility constraints, and each carrying a maturity level derived from collected evidence by a deterministic rule. Published as JSON under CC BY 4.0, updated weekly, DOI 10.5281/zenodo.21943978.
 - [Stipple](https://www.stipple.sh) - Hosted MCP document-trust gate for RAG pipelines: forensic authenticity signals on ingested documents (risk bands + per-signal tamper evidence), grounded field extraction (missing values abstain as `not_found` rather than hallucinating), and AI-written-text detection. Filter tampered or synthetic sources before they enter the index. Free anonymous tier; [GitHub](https://github.com/Sketchjar/stipple-mcp).
+- [SpecStream](https://specstream.ai) - Live web data engine offering Web Search API ($1/1,000 fast), Extract API ($0.80/1,000), structured Deep Search, and hosted MCP server.
 
 ## RAG Long-text and Memory
 
@@ -324,6 +356,10 @@ arXiv - Oct 2026 [[Paper](https://arxiv.org/abs/2610.29722)] [[Code](https://git
 *Sungguk Cha, DongWook Kim, Mintae Kim, Youngsub Han, Byoung-Ki Jeon, Sangyeob Lee* \
 arXiv - Jul 2026 [[Paper](https://arxiv.org/abs/2607.24165)] [[Code](https://github.com/sunggukcha/n_clue)]
 
+**SePer: Measure Retrieval Utility Through The Lens Of Semantic Perplexity Reduction** \
+*Lu Dai, Yijie Xu, Jinhui Ye, Hao Liu, Hui Xiong* \
+ICLR 2025 - Mar 2025 [[Paper](https://arxiv.org/abs/2503.01478)] [[Code](https://github.com/sepermetric/seper)]
+
 **ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems** \
 *Jon Saad-Falcon, Omar Khattab, Christopher Potts, Matei Zaharia* \
 arXiv - Nov 2023. [[Paper](https://arxiv.org/abs/2311.09476)] [[Github](https://github.com/stanford-futuredata/ares)]
@@ -339,12 +375,24 @@ Manning - Mar 2026. [[Book](https://www.manning.com/books/evaluation-and-alignme
 *Neeraj Patty* \
 IJCESEN 2026. [[Paper](https://doi.org/10.22399/ijcesen.4869)][[Github](https://github.com/neerazz/embedguard)] - Evaluates and defends RAG pipelines against adversarial embedding attacks via cross-layer detection and cryptographic provenance attestation. MIT-licensed.
 
+**Over-Searching in Search-Augmented Large Language Models** \
+*Roy Xie, Deepak Gopinath, David Qiu, Dong Lin, Haitian Sun, Saloni Potdar, Bhuwan Dhingra* \
+EACL 2026. [[Paper](https://arxiv.org/abs/2601.05503)][[ACL Anthology](https://aclanthology.org/2026.eacl-long.361/)][[Github](https://github.com/apple/ml-over-searching)] - Systematically evaluates unnecessary search invocation in search-augmented LLMs across query types, model families, retrieval noise, and multi-turn conversations, introducing the Tokens Per Correctness (TPC) metric and OverSearchQA benchmark.
+
 
 ## RAG Optimization
+
+**Ontology-RAG: Zero-LLM-Index Subject–Document Ontologies and Receiver-Typed VirtualSet Traversal for Multi-Hop Reasoning** \
+*Qunhui Zhang* \
+arXiv - Dec 2026 [[Paper](https://arxiv.org/abs/2612.05414)][[Github](https://github.com/WillCaptain/Ontology-RAG)]
 
 **Hi-Q: Hierarchical Evidence-guided Query Refinement for Multi-Hop Question Answering** \
 *Jueun Kim, Sungho Park, Wook-Shin Han* \
 NeurIPS 2026 - Aug 2026 [[Paper](https://arxiv.org/abs/2608.30468)][[Github](https://github.com/juevn/Hi-Q)][[Project](https://hi-q-project.github.io/)]
+
+**CompRank: Efficient LLM Reranking via Token-Level Compression and Decoding-Free Scoring** \
+*Xuan Lu, Haohang Huang, Yingqi Fan, Junlong Tong, Yuxuan Zhang, Ping Nie, Rui Meng, Xiaoyu Shen* \
+arXiv - Jun 2026 [[Paper](https://arxiv.org/abs/2606.11700)]
 
 **Annotation-Free Reinforcement Learning Query Rewriting via Verifiable Search Reward** \
 *Sungguk Cha, DongWook Kim, Taeseung Hahn, Mintae Kim, Youngsub Han, Byoung-Ki Jeon* \

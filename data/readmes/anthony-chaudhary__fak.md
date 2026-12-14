@@ -85,7 +85,7 @@ When static YAML flags hit a wall, `pkg/enginekit` (`v1alpha1`) lets developers 
 
 ```sh
 fak engine init --dir ./my-engine --module example.com/my-engine --preset airgapped-cyber-enclave
-cd ./my-engine && go run ./cmd/engine --serve --addr 127.0.0.1:8080
+cd ./my-engine && go run ./cmd/fak-engine --serve --addr 127.0.0.1:8080
 fak engine dev --url http://127.0.0.1:8080 --component decode-kernel --source ./my-engine/engine/kernel.go --json
 ```
 
@@ -125,6 +125,6 @@ The `nvfp4` and `fp8` KV modes stay opt-in while needle-KL gating finishes.
 
 ## Reference and guides
 
-[CLI reference](docs/CLI.md) · [Local model setup guide](GETTING-STARTED.md#local-model-setup) · [Engine Kit & live-dev guide](docs/engine-init.md) · [Connect your coding agent](docs/integrations/README.md) · [Hardware benchmarks](docs/benchmarks/README.md) · [Reproduce locally](docs/repro-packet.md#inkling-2-mini-reproducer-cli-only) · [How fak compares with llama.cpp](docs/native-inference-goal.md) · [Documentation](docs/index.md) · [CHANGELOG.md](CHANGELOG.md) · [Apache-2.0 license](LICENSE)
+[CLI reference](docs/CLI.md) · [Local model setup guide](GETTING-STARTED.md#local-model-setup) · [Engine Kit & live-dev guide](docs/engine-init.md) · [Connect your coding agent](docs/integrations/README.md) · [Hardware benchmarks](docs/benchmarks/README.md) · [Reproduce locally](docs/repro-packet.md#inkling-2-mini-reproducer-cli-only) · [How fak compares with llama.cpp](docs/native-inference-goal.md) · [Release status & experiments](docs/supported/release-status.md) · [Documentation](docs/index.md) · [CHANGELOG.md](CHANGELOG.md) · [Apache-2.0 license](LICENSE)
 
-<!-- readme-verified: 2026-12-07 vs VERSION 0.64.0 + BENCHMARK-AUTHORITY · appeal-verified: 2026-12-06 · process: tools/readme_freshness_audit.py + tools/doc_appeal_scorecard.py + /refresh-readme -->
+<!-- readme-verified: 2026-12-12 vs VERSION 0.65.0 + BENCHMARK-AUTHORITY · appeal-verified: 2026-12-06 · process: tools/readme_freshness_audit.py + tools/doc_appeal_scorecard.py + /refresh-readme -->

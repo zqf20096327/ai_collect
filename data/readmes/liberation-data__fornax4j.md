@@ -63,6 +63,7 @@ Fornax binds native inference engines with Java's Foreign Function & Memory API 
 | `fornax-whisper` | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) | speech to text with word timings: Whisper large-v3-turbo, base.en, any ggml Whisper |
 | `fornax-demucs` | [stems.cpp](https://github.com/betweentwomidnights/stems.cpp) | stem separation (vocals and backing, or drums, bass, other, vocals): HTDemucs v4, 6-stem and fine-tuned |
 | `fornax-onnx` | [ONNX Runtime](https://onnxruntime.ai/) | detection and segmentation: Grounding DINO finds what you name in an image, SAM 2.1 outlines it and measures it, Florence-2 finds and names what's in it, captions it and reads its text; on the CPU for now |
+| `fornax-av` | [FFmpeg](https://ffmpeg.org/) (LGPL-only build) | audio decoding to `Audio`: MP3, Ogg Opus and Vorbis, FLAC, WebM, WAV, from files, bytes and live streams, always in a confined worker process ([guide](https://fornax4j.org/docs/guides/audio-decoding/)) |
 
 Images and songs work the same way, and a vision language model takes images in:
 
@@ -148,7 +149,7 @@ that builds (Maven activates its profiles by OS and arch):
         <dependency>
             <groupId>org.fornax4j</groupId>
             <artifactId>fornax-bom</artifactId>
-            <version>0.4.0</version>
+            <version>0.4.2</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -176,7 +177,7 @@ val fornaxNatives =
     if (System.getProperty("os.name").startsWith("Mac")) "macos-aarch64-metal" else "linux-x86_64-vulkan"
 
 dependencies {
-    implementation(platform("org.fornax4j:fornax-bom:0.4.0"))
+    implementation(platform("org.fornax4j:fornax-bom:0.4.2"))
     implementation("org.fornax4j:fornax-llama")
     runtimeOnly("org.fornax4j:fornax-natives-$fornaxNatives")
 }
@@ -457,13 +458,13 @@ Or build it from source: it needs JDK 25 to build and Java 22 or newer to run (`
 `PATH`).
 
 ```sh
-native/build.sh vulkan                          # the engines (or -Pfornax.cli.nativesVersion=0.4.0, below)
+native/build.sh vulkan                          # the engines (or -Pfornax.cli.nativesVersion=0.4.2, below)
 ./gradlew :fornax-cli:installDist                 # -> fornax-cli/build/install/fornax-cli/{bin,lib}
 export PATH="$PWD/fornax-cli/build/install/fornax-cli/bin:$PATH"
 ```
 
 The distribution's `lib/` holds the natives jar of each platform built in `build/native/`; with
-`-Pfornax.cli.nativesVersion=0.4.0` it takes this platform's from Maven Central instead. `FORNAX_LIBRARY_PATH` points it
+`-Pfornax.cli.nativesVersion=0.4.2` it takes this platform's from Maven Central instead. `FORNAX_LIBRARY_PATH` points it
 at other native libraries. The launcher, `bin/fornax`, takes its Java, its jars and its natives from `FORNAX_JAVA`,
 `FORNAX_CLI_LIB` and `FORNAX_LIBRARY_PATH`, or from placeholders an installer fills in; see
 [The fornax command](https://fornax4j.org/docs/guides/cli/).
@@ -758,4 +759,7 @@ error says what to install) unless `FORNAX_ALLOW_CPU=true` is set in the server'
 
 ## License
 
-Apache 2.0. The engines Fornax builds against are MIT-licensed; see [NOTICE](NOTICE).
+Apache 2.0. The engines Fornax builds against are MIT-licensed; see [NOTICE](NOTICE). The ffmpeg natives jars that
+fornax-av decodes audio with (`fornax-ffmpeg-<os>-<arch>`) are FFmpeg's libraries under the LGPL 2.1 or later, built
+without its GPL or nonfree parts, with the LGPL's text and the exact source they were built from beside them
+([native/ffmpeg/NOTICE](native/ffmpeg/NOTICE)).

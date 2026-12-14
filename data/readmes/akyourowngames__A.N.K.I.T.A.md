@@ -1,189 +1,216 @@
-# 🤖 Ankita AI
+<div align="center">
 
-[![GitHub stars](https://img.shields.io/github/stars/akyourowngames/A.N.K.I.T.A)](https://github.com/akyourowngames/A.N.K.I.T.A/stargazers)
-[![Latest release](https://img.shields.io/github/v/release/akyourowngames/A.N.K.I.T.A)](https://github.com/akyourowngames/A.N.K.I.T.A/releases/latest)
-[![License: MIT](https://img.shields.io/github/license/akyourowngames/A.N.K.I.T.A)](LICENSE)
-[![Platform: Windows](https://img.shields.io/badge/platform-Windows-0078D6)](https://github.com/akyourowngames/A.N.K.I.T.A/releases/latest)
-[![Emerging in Awesome AI Agents](https://img.shields.io/badge/Emerging_in-Awesome_AI_Agents-0969da)](https://github.com/NipunaRanasinghe/awesome-ai-agents/blob/main/EMERGING.md)
+<img src="docs/images/banner-desktop.jpg" alt="Ankita desktop app — chat, projects and a phone call with a reason card" width="100%" />
 
-**Ankita AI is a personal AI companion for your desktop, built by Krish Verma** — open-source (MIT), local-first, your models. A little companion, a lot more possible: chat, files, terminal and browser tools together, with a floating companion that shows what your assistant is doing.
+# Ankita
 
-[Get Ankita for Windows](https://github.com/akyourowngames/A.N.K.I.T.A/releases/latest)
- · [Ankita website](https://ankita-sable.vercel.app)
- · [Release notes](CHANGELOG.md)
- · [Contributing](CONTRIBUTING.md)
- · [MIT license](LICENSE)
+**A calm, local-first AI companion for Windows.**
+It chats, edits, browses and runs your work on the computer — and rings your phone with the reason when something needs you.
 
-> How it was built: [How I built a 4-tier approval gate for my AI companion: a heuristic that can never say no](https://dev.to/krish_verma_77e28d3fd63ca/how-i-built-a-4-tier-approval-gate-for-my-ai-companion-a-heuristic-that-can-never-say-no-2k7o) — the write-up behind Ankita's safety model.
+[![Stars](https://img.shields.io/github/stars/akyourowngames/A.N.K.I.T.A?style=flat-square&color=C3AEE6)](https://github.com/akyourowngames/A.N.K.I.T.A/stargazers)
+[![Desktop release](https://img.shields.io/github/v/release/akyourowngames/A.N.K.I.T.A?style=flat-square&label=desktop)](https://github.com/akyourowngames/A.N.K.I.T.A/releases/latest)
+[![Android](https://img.shields.io/github/v/release/akyourowngames/ankita-mobile?style=flat-square&label=android&color=3DDC84)](https://github.com/akyourowngames/ankita-mobile/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/akyourowngames/A.N.K.I.T.A/total?style=flat-square&color=8FD0A2)](https://github.com/akyourowngames/A.N.K.I.T.A/releases)
+[![License](https://img.shields.io/github/license/akyourowngames/A.N.K.I.T.A?style=flat-square&color=C3AEE6)](LICENSE)
+[![Platform](https://img.shields.io/badge/Windows-10%2F11-0078D6?style=flat-square&logo=windows&logoColor=white)](https://github.com/akyourowngames/A.N.K.I.T.A/releases/latest)
+[![Electron](https://img.shields.io/badge/Electron-2B2E3A?style=flat-square&logo=electron&logoColor=9FEAF9)](https://www.electronjs.org/)
+[![Issues](https://img.shields.io/github/issues/akyourowngames/A.N.K.I.T.A?style=flat-square&color=E0B05E)](https://github.com/akyourowngames/A.N.K.I.T.A/issues)
+[![Last commit](https://img.shields.io/github/last-commit/akyourowngames/A.N.K.I.T.A?style=flat-square&color=8FD0A2)](https://github.com/akyourowngames/A.N.K.I.T.A/commits)
 
-> Featured on [AI Business](https://aibusiness.vc/startups/ankita-free-open-source-desktop-ai-companion-windows): "Ankita: A Free, Open-Source AI Companion for Windows That Asks Before It Acts and Can Undo What It Did"
+[⬇️ Download for Windows](https://github.com/akyourowngames/A.N.K.I.T.A/releases/latest) · [📱 Android companion](https://github.com/akyourowngames/ankita-mobile) · [🌐 Website](https://ankita-sable.vercel.app) · [📓 What's new](CHANGELOG.md)
 
-🆕 **Latest: v2.7.6 (27 Nov 2026)** — pseudonymous daily install metrics, reliable workspace shell starts, persistent personality and task skills, and computer-use screenshot verification. Full history in [CHANGELOG.md](CHANGELOG.md).
+</div>
 
-## 📸 App overview
+> Featured on [AI Business](https://aibusiness.vc/startups/ankita-free-open-source-desktop-ai-companion-windows) — *“a free, open-source AI companion for Windows that asks before it acts and can undo what it did.”*
 
-![Keep every project in context](docs/images/keep-every-project-in-context.png)
+---
 
-*Projects workspace — app preview with demo data.*
+## 📖 Contents
 
-![Put subagents to work](docs/images/put-subagents-to-work.jpg)
+- [✨ What Ankita is](#-what-ankita-is)
+- [🧭 Highlights](#-highlights)
+- [🖥️ A look inside](#️-a-look-inside)
+- [📞 Calls that explain themselves](#-calls-that-explain-themselves)
+- [🏗️ How it works](#️-how-it-works)
+- [🔐 Privacy and permissions](#-privacy-and-permissions)
+- [🚀 Install](#-install)
+- [🧱 Stack](#-stack)
+- [🧪 Verification](#-verification)
+- [🤝 Community](#-community)
+- [⭐ Star history](#-star-history)
 
-*Subagent preview — app preview with demo data.*
+---
 
-## ✨ What Ankita does
+## ✨ What Ankita is
 
-- 💬 **Chat that does the work** — say a request once and Ankita opens the app, sets up the workspace or runs the job, then tells you when it is done. Replies stream as Markdown with code, tables and tool cards, and you inspect a command or file diff before approving it.
-- 🎙️ **Voice that stays open** — after an answer, Ankita keeps listening for 25 seconds, so a follow-up needs no wake word; saying stop or cancel interrupts a reply. Long jobs get spoken progress updates and a completion report.
-- 🛡️ **Approval first, undo always** — every action sits behind four tiers of approval, checked on every click, and destructive actions can be undone. Safe to leave running, not just clever in a demo.
-- 🧠 **Memory that argues back** — near-duplicates update the existing fact instead of doubling it, and a contradiction gets flagged for you instead of quietly overwriting what was there.
-- 📱 **Phone continuity** — continue a desktop job from your phone's browser with a pairing code that expires in two minutes. Only four files are allowed through that channel, and nothing installs on the phone.
-- 🗂️ **Projects in context** — each project keeps its folder, working rules, tasks, notes and decisions together, with a work-review view for Git changes, diffs and recent artifacts.
-- 🤖 **Subagents** — delegate tasks to sub-agents, watch their progress, tool calls and results, and keep going while earlier work runs.
-- 🔌 **Channels & plugins** — Telegram, Discord and Slack in Settings → Channels, MCP servers and Composio apps in Plugins, and a ChatGPT tab route for people who already pay for ChatGPT. Fresh installs start on Kilo's keyless free models — no API key needed.
+Ankita is a desktop companion, not a chat window with a text box. It keeps your projects, your files, your memory and your phone in one place, and it does the boring middle part: opening apps, editing documents, running commands, reading the web — then telling you exactly what happened with receipts you can inspect and undo.
 
-Telegram/Discord/Slack channels and voice delegation are source-branch work — see the [channel guide](docs/guides/channels.md) and [voice guide](docs/guides/voice-delegation.md) for setup and limits.
+It runs on **your** computer, with **your** model key. Conversations, memory, files and pairing keys never leave the machine. When Ankita is unsure, it stops and asks instead of guessing, and every risky action passes the same approval gate.
 
-## 🖥️ Three ways in
+And when it finishes something that needs you — a build failed, an approval is waiting, a job wants a decision — it can **call your Android phone** with a reason card that says why, how urgent, and what to do about it, in one tap.
 
-| Surface | Use it for |
-| --- | --- |
-| **Desktop workspace** | Conversations, file review, projects, connected apps and settings |
-| **Floating island** | Quick chats, approvals and live tool activity while the main window is hidden |
-| **Terminal CLI** | Interactive coding, one-shot prompts, pipelines and background automation |
+## 🧭 Highlights
 
-They use the same agent runtime and tools. Desktop teammates have separate threads, personas and drafts; assign a project to give a teammate its working folder and shared context.
+- 💬 **Chat that does the work** — ask once; Ankita opens apps, edits files, runs commands and browses the web, then reports what actually happened. Markdown, code, diffs and tool receipts stream into the conversation.
+- 🛡️ **Approval first, undo always** — every risky action sits behind an approval that is re-checked on every click. Destructive actions can be undone, and one settings matrix governs every tool.
+- 🧠 **Memory that argues back** — near-duplicates update the existing fact instead of doubling it, contradictions are flagged for you, and confirmations keep memories fresh instead of silently rewriting them.
+- 🗂️ **Projects that stay in context** — a project keeps its folder, rules, tasks, notes, decisions and recent Git work together; subagents can run detached without losing their receipt.
+- 🎙️ **Voice that stays open** — hands-free follow-ups, barge-in to interrupt, spoken progress for long jobs and a completion report, without a wake word after the first hello.
+- ⏰ **Jobs that outlive the chat** — scheduled and background tasks finish in their own receipts, with budgets, quiet hours and a phone that can ring you when something needs a decision.
+- 📱 **A phone that can call you** — pair the Android companion and Ankita rings it **with a reason card**: why, how urgent, which project. Approve, snooze or ask for text without answering; if you answer, duplex voice and live camera/screen video keep going over your local network.
+- 🔌 **Yours to extend** — plugins, skills, MCP servers, channels (Telegram, Slack, Discord), custom providers and an OpenAI-compatible endpoint. Local-first by default; bring your own model.
 
-## ⬇️ Install the Windows app
+## 🖥️ A look inside
 
-1. Open the [latest release](https://github.com/akyourowngames/A.N.K.I.T.A/releases/latest).
-2. Download the **setup-x64.exe** to install Ankita, or **portable-x64.exe** for a standalone copy.
-3. Open Ankita, choose your provider in **Settings → Providers**, and create a teammate. Fresh desktop installs start with Kilo's keyless free models; availability and rate limits depend on the provider. Existing choices remain.
-4. With GitHub Copilot selected, follow the GitHub device sign-in shown by the app. For a custom provider, enter its API base URL and credentials in Settings.
+<p align="center">
+  <img src="docs/images/desktop-today.png" alt="Today dashboard with a calm briefing and quick actions" width="100%" />
+  <br /><sub><b>Today</b> — one calm page for what needs you: unfinished requests, scheduled runs, waiting results and a daily briefing.</sub>
+</p>
 
-The installer includes the application runtime; Node.js is only needed to run from source. Installed NSIS builds support in-app updates. Portable builds are updated by downloading a newer executable. Windows x64 is the published target; macOS/Linux packaging targets are declared, but this release is verified on Windows.
+<table>
+  <tr>
+    <td width="58%"><img src="docs/images/desktop-chat.png" alt="Chat with Ankita" /><br /><sub><b>Chat</b> — the model, the plan and the receipts in one thread. Voice, schedule and work review sit in the header.</sub></td>
+    <td width="42%"><img src="docs/images/desktop-settings.png" alt="Settings — model, providers, voice and permissions" /><br /><sub><b>Settings</b> — model, providers, voice, privacy and one permission matrix for every tool.</sub></td>
+  </tr>
+  <tr>
+    <td width="42%"><img src="docs/images/desktop-projects.png" alt="Projects workspace" /><br /><sub><b>Projects</b> — folder, working rules, tasks and recent work kept together.</sub></td>
+    <td width="58%"><img src="docs/images/phone-home.png" alt="Ankita on Android" /><br /><sub><b>Same companion on Android</b> — the safe way to reach you when you step away from the desk.</sub></td>
+  </tr>
+</table>
 
-<details>
-<summary>🖱️ Set up webpage capture</summary>
+## 📞 Calls that explain themselves
 
-The combined extension is included in the desktop package and must be loaded
-into your browser once:
+A normal notification says *“something happened.”* A call from Ankita says:
 
-1. Open **Browser helper** beside the desktop mascot or in the island's settings.
-2. Choose **Open ChatGPT Companion folder**.
-3. On Chrome/Edge's Extensions page, enable Developer mode, choose **Load unpacked**
-   and select the **ANKITA ChatGPT Companion** folder.
-4. Open the extension popup, expand **Browser control and page capture**, and paste the code from Ankita.
-5. Drag a mascot onto an HTTP/HTTPS page. Review the captured attachment in chat.
+> **Build failed on main** · urgent · *test/core/startup-profile.test.mjs — 2 failures* · Nightly build · waiting 12 min
 
-The extension extracts readable document text only after an explicit drop.
-Browser-internal pages, extension stores and inaccessible frames/viewers
-cannot be captured. Details and recovery steps are in the
-[companion guide](docs/guides/desktop-companion.md#webpage-capture-and-responsiveness--2026-10-05).
-</details>
+Three things happen when you pair the phone:
 
-## 🧰 Tools
+1. **A reason card, before it rings.** The phone sees what happened, how urgent it is, which project or job it belongs to, and what your options are — **Approve**, **Snooze 15m**, **Text me** or **Decline** — without answering. Approving a reason resolves the actual request on the desktop.
+2. **A call that is honest about silence.** Quiet cards never ring and group into one update. Normal calls are capped per day. Urgent calls use the alarm stream, ask once for Do-Not-Disturb access, and are the only tier that can break through a silenced phone.
+3. **A live line when you answer.** Answering opens duplex voice plus the laptop camera or screen at ~12 fps, streamed over certificate-pinned HTTPS on your local network — no cloud relay, no frames written to disk. End call or switch camera/screen from the call card, or from the floating island on the desktop.
 
-| Tool family | Capabilities |
-| --- | --- |
-| Files and code | Read, write, edit, patch, list, glob and search files |
-| Commands and processes | Run commands, inspect ports, manage processes and background jobs |
-| Git and HTTP | Repository operations and structured requests |
-| Web and browser | Search, readable page extraction, browser actions, tabs and screenshots |
-| Phone | See an Android phone screen, tap, type, open apps, screenshot and read logs |
-| Projects and memory | Working context, decisions, tasks and personal facts |
-| Automation | Scheduled prompts, page watches and job control |
-| Images | Original generation, Unsplash search and Pixabay search |
-| Connected apps | MCP servers and Composio integrations |
+The island also shows the ringing and live call on the desktop itself, so you can see the phone's state without picking it up.
 
-Deferred tool families load when needed. Approval rules depend on the action; MCP/Composio tier controls cover auto-allow, ask-once, always-ask and deny. See [`tools/catalog.mjs`](tools/catalog.mjs) for the available families.
+<table>
+  <tr>
+    <td width="33%"><img src="docs/images/phone-home.png" alt="Phone home screen with Ankita" /><br /><sub><b>Pocket companion</b> — chat, memory, tasks and notes with no computer needed.</sub></td>
+    <td width="33%"><img src="docs/images/phone-chat.png" alt="Phone chat" /><br /><sub><b>Continue anywhere</b> — drafts per conversation and the same calm graphite look.</sub></td>
+    <td width="33%"><img src="docs/images/phone-reasons.png" alt="Call reasons screen" /><br /><sub><b>Call reasons</b> — why Ankita reached out, with one-tap actions and “never call for this rule”.</sub></td>
+  </tr>
+</table>
 
-## ⌨️ Quick reference
+## 🏗️ How it works
 
-| Desktop shortcut | Action |
-| --- | --- |
-| `Ctrl+K` / `Cmd+K` | Search commands, skills and scheduled tasks |
-| `Ctrl+,` / `Cmd+,` | Open settings |
-| `Enter` / `Shift+Enter` | Send / insert a newline |
-| `Escape` | Close the active palette or dialog |
-| Arrow keys / Home / End | Navigate project tabs when the tab has focus |
+```mermaid
+flowchart LR
+    subgraph Desktop["🖥️ Desktop app · Electron"]
+        UI["React UI<br/>chat · Today · projects · settings"]
+        Island["Floating island<br/>voice + call cards"]
+        Engine["Assistant engine<br/>conversations · memory · jobs"]
+        Tools["Tool host<br/>shell · files · browser · apps · MCP"]
+        Capture["Capture worker<br/>camera / screen · ffmpeg"]
+        Bridge["Phone bridge<br/>pinned HTTPS on your LAN"]
+    end
+    Phone["📱 Android companion<br/>Expo + React Native"]
+    Model["🧠 Model provider<br/>your key, your account"]
+    World["🌐 Web, apps, MCP servers"]
 
-```bash
-ankita -p "Summarize this repository"      # one-shot request
-ankita --continue                        # resume the autosaved session
-ankita --list-models                      # available models
-ankita --voice                            # hands-free mode
-ankita --daemon                           # background automation
+    UI <--> Engine
+    Island <--> Engine
+    Engine <--> Tools <--> World
+    Engine <--> Model
+    Engine <--> Bridge <--> Phone
+    Capture --> Bridge
 ```
 
-Use `/help` for the current command list and `/commands` for the full grouped cheatsheet (every command, subcommand and tab-completion comes from one registry). Flags such as `--model`, `--max-tokens`, `--api-base`, `--api-key`, `--no-tools`, `--plain` and `--json` configure CLI runs.
+| Piece | Role |
+|---|---|
+| **Electron shell** | Window, tray, floating island, voice, updater and the desktop-only tools |
+| **Assistant engine** | Conversations, tools, approvals, memory, scheduler, subagents and receipts |
+| **Tool host** | Shell, files, browser (Playwright / Chrome), apps and MCP — one policy gate decides |
+| **Phone bridge** | LAN HTTPS with the certificate you scanned, pinned per device; NDJSON call stream at ~12 fps |
+| **Android companion** | Expo + React Native with a native call service, CallStyle, alarm-stream urgent tier and certificate pinning |
 
-## 🛡️ Safety & privacy
+A single turn looks like this:
 
-- **Four approval tiers, on every click** — destructive actions can be undone.
-- **Memory that flags contradictions** instead of silently overwriting them.
-- **Secret scrubbing is on by default** for supported key/token shapes, labeled passwords and private-key blocks in saved history, logs and exports. A live model request can still receive pasted content.
-- **Required usage reporting in this build** — once a day, Ankita sends a stable hash of a random install ID, app version, operating system, and UTC day so the owner can count installs and recognize the same install over time. This pseudonym does not tell the owner who is using the install. It sends no name, account, prompts, file paths, or chat content; the receiving service may process connection details such as IP address. Older installed versions do not change until updated to 2.7.6. See [`docs/heartbeat.md`](docs/heartbeat.md).
-- **Workspace boundaries** on file tools; web tools guard private hosts and redirects.
-- **Credentials live in the device-encrypted vault**, never as plaintext. Approved shell commands and MCP processes run with your OS permissions — review requested actions before approving them.
+1. **Ask.** Your message becomes a plan with the workspace root already chosen.
+2. **Check.** Anything that touches files, devices, the browser or the network asks first — unless your auto mode already covers it.
+3. **Act.** Tools run inside the workspace and stream progress back as receipts, not spinners.
+4. **Report.** You get the result, the diff or the command output, plus an undo for destructive steps.
+5. **Reach you.** If the turn outlives the chat, scheduled work can call your phone with the reason instead of a vague ping.
 
-## 🛠️ Run from source
+## 🔐 Privacy and permissions
 
-The CLI supports the Node ranges declared in [`package.json`](package.json): Node 20.19+, 22.12+, or 23+. Use Node 22.12+ for desktop development/packaging. The following commands run from the repository root.
+Local-first means the boring, honest version: conversations, memory, files and pairing keys stay on your computer. Network calls go only to the provider and services you configure. The phone bridge never leaves your local network and trusts only your own CA fingerprint. There is no analytics inside your chats; the only outbound heartbeat is a pseudonymous daily install ping you can read about in the privacy panel.
 
-```bash
-git clone --branch ankita https://github.com/akyourowngames/A.N.K.I.T.A.git
+Permissions come in three plain modes, shown on every chat:
+
+- **Ask** — every risky step waits for you.
+- **Auto (workspace)** — routine work inside the chosen folder flows; destructive and outside actions still ask.
+- **Full access** — opt-in, confirmed, marked in the header and written to an audit trail.
+
+Secrets are scrubbed from model traffic as you type, background children and phone sessions are capped at Auto or Ask, and quitting the app cancels detached work.
+
+## 🚀 Install
+
+**Windows 10/11** — grab the installer or the portable build from [Releases](https://github.com/akyourowngames/A.N.K.I.T.A/releases/latest). Updates are verified by signature and install in place.
+
+**Android** — the companion app lives in [ankita-mobile](https://github.com/akyourowngames/ankita-mobile/releases/latest) (Android 7+). Pair it from **Settings → Phone** with the code and the certificate fingerprint.
+
+**From source**
+
+```powershell
+git clone https://github.com/akyourowngames/A.N.K.I.T.A.git
 cd A.N.K.I.T.A
 npm ci
+npm run desktop:dev
 ```
 
-```bash
-npm run desktop:dev        # desktop in development
-npm run desktop:build      # build the production renderer
-npm run desktop:start      # open the production renderer
-npm link && ankita         # start the CLI
+Other entry points: `npm run desktop:build` (typecheck + renderer), `npm run desktop:package:win` (Windows package), `npm test` (unit + browser suites).
+
+## 🧱 Stack
+
+| Layer | What it uses |
+|---|---|
+| Shell | Electron with a React + Vite renderer; a frameless floating island window |
+| Engine | Node ESM — conversations, memory, jobs, subagents, approval queue |
+| Tools | Playwright and Chrome CDP, shell, files, MCP servers, channels |
+| Media | ffmpeg (`dshow` / `gdigrab`) capture worker at 12 fps camera, 6 fps screen |
+| Phone link | LAN HTTPS with per-device certificate pinning; NDJSON frame stream |
+| Android | Expo SDK 57 + React Native (New Architecture), Kotlin modules for TLS pinning and calls |
+| Models | Any OpenAI-compatible provider, Anthropic, or a local endpoint |
+
+## 🧪 Verification
+
+Behavior is treated as evidence, not vibes. Measured on this repo: **197 unit test files** and **37 Playwright browser files** (about 17 minutes for the full `npm test`). The tiers in `scripts/test-tier.mjs` keep the loop honest:
+
+```powershell
+npm run test:changed   # while editing
+npm run test:unit      # before pushing
+npm run test:browser   # UI contracts, real Electron windows
+npm test               # before a release
 ```
 
-Copy [`.env.example`](.env.example) to `.env` and configure the CLI provider. On PowerShell use `Copy-Item .env.example .env`; on a POSIX shell use `cp .env.example .env`. A global `config.env` is also supported under the configuration directory (`~/.copilot-chat-cli` by default, overridable with `CONFIG_DIR`). Desktop settings take priority over `.env` for desktop sessions. Voice features optionally need `ffmpeg`/`ffplay`; the optional stealth scraping tier uses Python and Scrapling.
+New behavior ships with a regression test that fails without the fix, and UI work is checked against a real window, not just a typecheck.
 
-## 🧪 Development
+## 🤝 Community
 
-```bash
-npm test                               # serial node:test suite
-npm run desktop:build                  # TypeScript and production renderer
-node scripts/verify-desktop-workbench.mjs
-node scripts/verify-desktop-island.mjs
-node scripts/verify-desktop-companion-native.mjs
-```
+- [Pradyumna Parida (@Pradyumna-red)](https://github.com/Pradyumna-red) — the [codebase-tour skill](skills/codebase-tour/SKILL.md), our first community skill ([PR #69](https://github.com/akyourowngames/A.N.K.I.T.A/pull/69)).
+- [Flávio Martil (@flaviomartil)](https://github.com/flaviomartil) — safer connected-app permissions: per-app allow/ask/always/deny rules with a visible policy in Plugins ([PR #94](https://github.com/akyourowngames/A.N.K.I.T.A/pull/94)).
 
-Desktop checks use isolated fixture configuration and temporary evidence folders. See the guides for measured results and uncovered platforms/workloads.
+Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before you start, and keep changes focused — small, verified diffs land fastest.
 
-```text
-desktop/electron/       windows, IPC, agent hosting, capture, vault and scheduler
-desktop/renderer/       React workspace, companion, readers and live tool UI
-desktop/chatgpt-companion/ one Chrome/Edge extension for ChatGPT, browser control and page capture
-desktop/browser-helper/ browser modules shared by the app and combined extension
-desktop/shared/         typed contracts, state and interaction helpers
-src/                    CLI, agent, providers, automation, channels and memory
-tools/                  core and deferred tool families
-skills/                 built-in chat skills
-test/                   subsystem regression suites
-scripts/                live verification and development utilities
-```
+## ⭐ Star history
 
-Local packaging: `npm run desktop:package:win`. Release workflow, update assets and required gates are documented in [Releasing](docs/guides/releasing.md). Third-party companion attribution ships in [`desktop/THIRD_PARTY_NOTICES.md`](desktop/THIRD_PARTY_NOTICES.md).
+<p align="center">
+  <a href="https://star-history.com/#akyourowngames/A.N.K.I.T.A&Date">
+    <img src="https://api.star-history.com/svg?repos=akyourowngames/A.N.K.I.T.A&type=Date" alt="Ankita star history" width="72%" />
+  </a>
+</p>
 
-## 📚 Docs & contributing
+## 🔗 More
 
-- [Desktop workspace](docs/guides/desktop-workbench.md)
-- [Companion, file drops and webpage capture](docs/guides/desktop-companion.md)
-- [Phone pairing](docs/guides/phone-pairing.md)
-- [Controlling an Android phone](docs/guides/phone-control.md)
-- [Browser connections and permissions](docs/guides/browser-use.md)
-- [Scheduled desktop jobs](docs/guides/desktop-jobs.md)
-- [Release and auto-update](docs/guides/releasing.md)
-- [Release history](CHANGELOG.md)
-- [Contribution guide](CONTRIBUTING.md)
+[Website](https://ankita-sable.vercel.app) · [Releases](https://github.com/akyourowngames/A.N.K.I.T.A/releases) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Android app](https://github.com/akyourowngames/ankita-mobile) · [MIT License](LICENSE)
 
-First community skill: the [codebase-tour skill](skills/codebase-tour/SKILL.md) was contributed by [Pradyumna Parida (@Pradyumna-red)](https://github.com/Pradyumna-red) in [PR #69](https://github.com/akyourowngames/A.N.K.I.T.A/pull/69).
-
-Read [AGENTS.md](AGENTS.md), preserve existing work and include execution evidence with changes. Contributions target the `ankita` branch.
+<sub>Built by <b>Krish Verma</b> · A little companion, a lot more possible.</sub>

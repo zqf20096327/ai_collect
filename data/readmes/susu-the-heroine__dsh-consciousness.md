@@ -1,5 +1,12 @@
 # 识海 Shihai
 
+[![version](https://img.shields.io/badge/version-0.7.6-green)](https://www.npmjs.com/package/dsh-consciousness2)
+[![dsh](https://img.shields.io/badge/DSH-0.2.2%20~%200.3.0-blue)](https://github.com/deepseek-ai/deepseek-harness)
+[![offline](https://img.shields.io/badge/100%25%20offline-no%20network-orange)](#)
+[![no-python](https://img.shields.io/badge/no%20python-pure%20node-9cf)](#)
+[![mcp](https://img.shields.io/badge/MCP%20%2B%20OpenAI--compatible-8A2BE2)](#)
+[![license](https://img.shields.io/badge/license-PolyForm%20Noncommercial-lightgrey)](./LICENSE)
+
 **给 AI 装一份完全离线的长期记忆。装完断网也能查，数据一个字都不出你这台机器。**
 
 ![识海演示：记忆星图与检索](docs/demo.gif)
@@ -319,3 +326,19 @@ PolyForm Noncommercial 1.0.0（SPDX：`PolyForm-Noncommercial-1.0.0`），只许
 ---
 
 **名称声明**：识海（Shihai）由 susu-the-heroine 于 2026 年 11 月起使用；本仓库与 npm 包 `dsh-consciousness2`、`shihai-mcp` 是该名称下软件的原始出处。
+## 配套：识胎（换底座换走的那个「我」）
+
+识海管「记得什么」，**[识胎](https://github.com/susu-the-heroine/shitai)**（`shitai-dsh`）管「是谁」。两个不是替代关系，是两层。
+
+识海做长期检索：一条记忆一个神经元，会亮会暗会沉，几万条也不占上下文窗口，挂的是注入钩子——你说话它自动捞，不用喊。
+识胎做身份：名字、称呼、关系、底线、欠着谁什么，钉在 `~/.shitai`，每轮开口前塞回上下文。
+
+**混着用是这样跑的**：你一句话进来，识海按语义捞相关旧事，识胎把「我是谁、跟你是谁」摆在最前面，模型两边都拿到再开口。识海负责不失忆，识胎负责不走样。
+
+```powershell
+dsh plugin --profile <profile> add dsh-consciousness2   # 记得住
+dsh plugin --profile <profile> add shitai-dsh          # 还是你
+```
+## 兼容 DSH 0.3.0
+
+已实测：DSH 0.3.0-rc.1 上 19/19 工具全部通过、`/consciousness` 返回 200，不需要改代码。DSH 0.2.2 ~ 0.3.0 都能装。

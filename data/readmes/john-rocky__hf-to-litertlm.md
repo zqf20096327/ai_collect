@@ -186,6 +186,17 @@ The list runs from LFM2.5-230M to Qwen3.5-122B-A10B: chat, reasoning, vision, OC
 
 Conversions without a manifest and the non-chat ones (encoders, embeddings, text to speech, image generation) are in [REPRODUCE.md](REPRODUCE.md).
 
+## Granite Docling v2 image bundles
+
+The Granite Docling v2 vision encoder runs on CPU. GPU vision gives wrong output on a Pixel 11 Pro (PowerVR) with LiteRT-LM v0.19.0.
+
+```sh
+uv run python scripts/convert.py ibm-granite/granite-docling-v2-500m --revision 5c755096c2bda47ca448794fb842f758dd959a58 --task vlm
+docling_v2_work/phone_check.sh SERIAL out/granite-docling-v2-500m/granite-docling-v2-500m-VL_int8.litertlm gpu
+```
+
+The phone check compares each page's first 32 tokens with the source model's. Text tokens must match exactly. A box coordinate may differ by up to 2 of 512 units, and the report lists each such shift. On a Pixel 8a, the text of all four pages matched the source exactly. On one page, box coordinates came out one unit off: one coordinate with the GPU decoder and three with the CPU decoder. On a Pixel 11 Pro with the GPU decoder, the first 32 tokens matched exactly.
+
 ## Qwen3.5 image bundles
 
 ```sh
@@ -201,6 +212,18 @@ After packing, the CPU engine renders the eight conversations that end with a ge
 
 The CPU check scores each of eight text answers with its question's expected-answer rule: a regex, or for 0.9 against 0.11, that the answer says 0.9 is larger. The passing score is the lower of `--min-correct` (default 6) and the source model's float32 score. For images, the check compares three prompts on each of three COCO val2017 photos with greedy float32 answers generated using sequential positions. All nine CLI answers must succeed and contain text; on the black image an empty answer counts. Both sides are compared with surrounding whitespace removed. At most one may differ at the first token. The median matching prefix must reach three tokens and exceed both the median against the other two photos' answers for the same prompt and the median for the same prompts on a black image. An exact match earns the full 48-token window. The report records each comparison. The conversion lock records the verified source files, toolchain, patched decoder exporter, calibration fixtures, prompt template and bundle sections.
 
+## PixAI image tagger
+
+```sh
+uv run python scripts/convert.py pixai-labs/pixai-tagger-v1.0 --revision 9fe10addf9326e292da8a85a98ea74cd91b41771
+```
+
+The command runs the pinned PixAI pipeline on four drawings, exports float32 and dynamic-int8 LiteRT graphs, then checks each on CPU. Both accept a single 1008×1008 RGB image as NHWC float32 in [0, 1] after aspect-preserving resize and black padding. They return 30,877 logits in the order of `config.json`'s `tags`. Outputs and per-image comparisons are under `out/pixai-tagger-v1.0/`. [Input, output and check criteria](docs/pixai-tagger.md)
+
+## Chronos-3 time-series forecasts
+
+The pinned base and large checkpoints export LiteRT forecasts for a single numeric series. The CPU check compares the raw quantile heads and scores held-out forecasts against the PyTorch source. [Commands, input contract and measurements](docs/chronos3.md)
+
 ## Speech recognition models
 
 The same command converts transformers' `ParakeetForTDT` checkpoints: nvidia/parakeet-tdt-0.6b-v3 and finetunes saved with transformers. MediaPipe's `AudioTranscriber` runs the file ([example](docs/convert.md#speech-recognition-models)).
@@ -208,6 +231,30 @@ The same command converts transformers' `ParakeetForTDT` checkpoints: nvidia/par
 ## Text-to-speech models
 
 The same command converts Qwen3-TTS 12 Hz checkpoints (0.6B and 1.7B, Base and CustomVoice) and LoRA releases on them (cloud0day3/spero-1) to `.tflite` graphs and host tables, checked against the author's own qwen-tts output; `tts/qwen3_tts_runner.py` speaks with them ([docs/tts-route.md](docs/tts-route.md)).
+
+## Parler-TTS Mini
+
+The checked Mini v1.1 conversion builds five float32 LiteRT graphs and two tokenizers. Given text and a voice description, they synthesize up to 44,544 samples of mono speech at 44,100 Hz. [Graph interfaces and WAV example](docs/parler-tts.md)
+
+```sh
+uv run python scripts/convert.py parler-tts/parler-tts-mini-v1.1 --revision fbb2dd281092c5b414ef29cf9d8895f386f1feef
+```
+
+On the host CPU, float32 matched all 783 reference codebook tokens on each of five text and voice pairs.
+
+| Prompt | Mean log-mel distance |
+| --- | ---: |
+| Good morning. | 7.4496e-05 |
+| The rain has stopped. | 3.8073e-05 |
+| Where is the station? | 2.6289e-05 |
+| Please take a seat. | 2.5473e-05 |
+| See you tomorrow. | 1.1987e-05 |
+
+On a Pixel 11 Pro (LiteRT CPU, 2 threads, 2026-12-14), each of the five graphs ran once on the “Good morning.” fixture inputs and matched the host LiteRT outputs within 5e-5 (the largest difference was in the decoder-step logits, and the DAC waveform matched within 4e-7), with 7.4 s of wall time for all five graphs including process starts.
+
+Int8 is unavailable because its decoder already picks a different first token for “Good morning.” The source model’s own PyTorch dynamic int8 decoder also diverges.
+
+Indic requires approved Hub access (HTTP 401) and was not checked.
 
 ## Reproduce a published model
 

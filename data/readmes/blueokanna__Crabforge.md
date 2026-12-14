@@ -48,6 +48,12 @@ Invoke-RestMethod 'http://127.0.0.1:3330/v1/models' `
 
 HTTP listens on loopback by default. Browser clients need an allowed origin for cross-origin access. Windows stores settings and the gateway key in `%LOCALAPPDATA%\com.blue.crabforge` by default. Set `CRABFORGE_HOME` to an absolute path to change the directory for both applications, or pass `--data-dir` to the CLI. Android uses app-private storage.
 
+### Import providers from Magpie
+
+Preview an encrypted backup with `crabforge-cli provider import-backup backup.bin --provider work --key-env work=WORK_API_KEY`. Enter the backup passphrase at the prompt. For each provider with a saved key, supply the name of an environment variable available to the gateway. Review the selected IDs and repeat the command with `--apply` to save them.
+
+Use `crabforge-cli import-backup backup.bin --provider work --group review --key-env work=WORK_API_KEY` to import related providers and groups together. Repeat `--provider` and `--group` for dependencies. Omitting either selector includes its entire section. Add `--settings` to include supported gateway settings, or use `crabforge-cli import-backup backup.bin --settings-only` to preview just those settings.
+
 ## Routing and failover
 
 Route groups can contain models and other groups. A group can select members by ID, catalog pattern or request rule. The gateway filters incompatible endpoints, disabled members and active rate limits before dispatch. The default strategy follows the configured order.
@@ -168,19 +174,37 @@ The management API requires an administrative role on a named key. It manages HT
 
 `crabforge-cli mcp-router on` lets authenticated clients invoke library tools, including commands on the gateway host. Set [MCP permissions](docs/gateway-behavior.md#mcp-router) before enabling the router. `gateway-key mcp <id> none` blocks MCP access. A grant such as `files/read_file` permits an individual tool. The router and LAN sharing are both off by default.
 
-For [web search and page reading](docs/gateway-behavior.md#web-search-over-mcp), mount `/mcp/crabforge/web-search`. In **Network settings**, choose a provider or model, use Kimi Code or GLM Coding Plan search, or combine search APIs. `web_search` returns sources and `web_fetch` reads a public page. Each tool has a separate grant. [Hosted search in translated conversations](docs/gateway-behavior.md#web-search-in-translated-conversations) works independently of MCP.
+For a shared HTTPS server that requires OAuth, choose **Project MCP → MCP library → Web sign-in**. [Remote MCP sign-in](docs/gateway-behavior.md#remote-mcp-sign-in) keeps credentials encrypted on this device. Only local clients with the owner key can use the signed-in server through the gateway.
+
+For [web search and page reading](docs/gateway-behavior.md#web-search-over-mcp), mount `/mcp/crabforge/web-search`. In **Network settings**, choose a provider or model, use Kimi Code or GLM Coding Plan search, or combine search APIs. **Additional search APIs** lets you try a separate API plan before or after provider search. `web_search` returns sources and `web_fetch` reads a public page. Each tool has a separate grant. [Hosted search in translated conversations](docs/gateway-behavior.md#web-search-in-translated-conversations) works independently of MCP.
+
+When the active plan includes Tavily, set `CRABFORGE_TAVILY_API_KEY` and open **Providers → Accounts and balances → Tavily** or run `crabforge-cli provider usage search:tavily` to check credit usage by key and account.
+
+[Codex web.run](docs/gateway-behavior.md#codex-webrun) uses `POST /v1/alpha/search` with the gateway key. It works with the MCP router off and honors the `crabforge:web-search/web_search` grant. Cached and indexed requests never fall back to live search. In **Network settings**, Codex and MCP share up to eight ordered search alternatives (`searcher_then`). If the primary reaches a quota, credit or rate limit and the list yields no successful search, the gateway can try two more authorized providers.
+
+To enable search for one launch, run `crabforge-cli agent codex <model-id> --web-run live`. To save it in the Codex profile, use **Quick client setup → Codex → Write client configuration** or `crabforge-cli client-setup codex --web-run live`. New profiles default to `off`. Use `cached` to restrict search to a compatible relay's cache.
+
+For the local owner's [ChatGPT subscription](docs/subscriptions.md#connect-a-chatgpt-subscription), declare a hosted search tool in the conversation request. Search is off by default. The official Codex App Server handles it within that thread, independently of `--web-run` and the gateway search plan. In Responses, set `external_web_access` to `false` on the tool for cached search.
+
+Enable **Use gateway search in conversations** (`crabforge-cli mcp-router --search-all on`) to apply the configured plan to eligible live searches in Chat, Responses, Messages, Gemini and Codex `web.run`. The conversation model can call search even if its provider has no built-in web search. Each model exchange and search can incur separate charges. Pinned accounts and cached or indexed searches retain their original route. The switch defaults to off.
 
 For [DeepSeek Flash page reading](docs/gateway-behavior.md#deepseek-flash-page-reading), enable **Let DeepSeek Flash open pages during web searches** in the provider settings. This option defaults to off. Eligible conversations use the provider's own page reader and API key.
 
 For [image recognition](docs/gateway-behavior.md#image-recognition-over-mcp), mount `/mcp/crabforge/vision` and call `analyze_image`. Choose the model in **Network settings** or use `crabforge-cli mcp-router --vision auto`. Model permissions, concurrency limits and budgets apply to each call. Use `--vision off` to disable the tool.
 
+For [image and video generation](docs/gateway-behavior.md#image-and-video-generation-over-mcp), mount `/mcp/crabforge/image`. Choose separate defaults in **Network settings** or run `crabforge-cli mcp-router on --image-gen auto --video-gen auto`. Use `generation_result` to check a pending job. Download files using the gateway key that submitted the request.
+
 Mount [shared memory](docs/gateway-behavior.md#shared-memory-over-mcp) at `/mcp/crabforge/memory`. The local owner can use it when the router is on. For a permanent named key, enable `crabforge-cli gateway-key memory <id> on` and include `crabforge:memory` or individual tools in any MCP allowlist. Temporary and read-only keys cannot access shared memory.
 
 To [search local conversations](docs/gateway-behavior.md#local-sessions-over-mcp), select agents in **Network settings** or run `crabforge-cli mcp-router on --sessions claude,codex`. Connect to `/mcp/crabforge/sessions` with the local owner key. `crabforge-cli mcp sessions` provides the same tools over stdio. No agents are enabled by default.
 
+Use [Settings MCP](docs/gateway-behavior.md#local-settings-over-mcp) to inspect the model catalog, edit routing and search preferences, or select a model in a connected client. Run `crabforge-cli mcp settings` over stdio or connect to `/mcp/crabforge/settings` with the local owner key over loopback. `get_config` lists editable client fields. `list_settings` identifies writable preferences and their defaults.
+
 The running gateway reads the saved router switch. With a fixed port, saving a router or address change updates supported project files automatically. Codex, Claude Code, OpenCode, Grok Build and Qwen Code receive one hub per project and client. The client reads `CRABFORGE_GATEWAY_KEY` from its environment. Turning routing off restores supported direct entries, including their native transport settings. Manually edited entries are preserved. After resolving conflicts, run `crabforge-cli project-mcp library sync`.
 
 In **Project MCP → MCP library**, each server can stay direct, be disabled, exclude tools or use a custom idle timeout. Use `${NAME}` in `headers` and `env` for credentials. Shared servers with literal headers or recognized inline credentials require attention before direct restoration. For clients without built-in tool search, project hubs with more than ten visible tools offer `find_tools` and `call_tool` by default. Other apps can request the same behavior at `/mcp/crabforge/hub?tools=on-demand`. Use `crabforge-cli mcp-router --tools all` to send all permitted schemas, or `--tools on-demand` to restore the default. Connected clients can subscribe to tool changes from the library and upstream servers.
+
+When a tool needs [interactive confirmation](docs/gateway-behavior.md#interactive-tool-confirmation), compatible clients display the server name and a form or HTTPS link. Each question stays open for up to ten minutes. The answer applies only to that call.
 
 Each hub request checks up to four servers in parallel. When some servers are unavailable, search returns only complete listings and `call_tool` requires the exact `server__tool` name. Search indexes are scoped to the key, permissions, project, client and server configuration. They expire after 30 seconds or when an upstream server announces a change.
 
@@ -203,6 +227,17 @@ crabforge-cli usage 30d --csv > usage.csv
 
 **Gateway → Local usage history** enables recording on the next start. Recording is off by default. **Routes → Local usage history** reports up to 30 local calendar days. The log includes model and plugin account IDs, keyed fingerprints of sessions and upstream keys, outcomes and reported counts. Prompts and replies are excluded. `usage off` stops recording on the next start and preserves existing files. See [retention and export](docs/gateway-behavior.md#local-usage-history).
 
+**Routes → Local usage history → Sync usage** previews encrypted daily files on WebDAV or S3. Review the changes before applying them. The devices button switches between local and combined reports. **Quota history** shows up to 45 days of remaining allowances from supported API providers. Drag across a curve to inspect a reading. [Shared usage and quota history](docs/gateway-behavior.md#shared-usage-and-quota-history)
+
+```sh
+crabforge-cli usage-sync https://dav.example.com/team/ --user alice --password-env DAV_PASSWORD
+crabforge-cli sync-schedule usage status
+crabforge-cli usage 7d --shared --by device
+crabforge-cli quota-history --shared
+```
+
+To save a 15-minute schedule, repeat the preview command with `--apply <revision> --every 15`. Each device publishes its own eligible API activity. Personal subscriptions, login credentials, prompts, replies and sessions stay local. Downloaded records only contribute to shared reports. They never affect key limits, routing or CSV exports.
+
 With the gateway stopped, **Models → USD per million tokens** edits model or provider prices, one-hour cache writes and long-context tiers. Provider settings support multipliers and ordered UTC rate windows. `model price <id>` shows current rates and their source. `--reset` removes the override. Historical reports and CSV use current tariffs at the original request time. Settled budgets keep their original charges. Usage aliases merge labels after pricing each request. Estimates exclude subscription fees. [Prices and reporting](docs/gateway-behavior.md#usage-and-prices)
 
 **Routes** shows queue time and lets you search by service tier or upstream stop reason. Usage history and CSV record the requested, sent and reported tiers separately. Missing or unrecognized values stay empty. Search and page counts include attempts without reported tokens. When a page read leads to another model round, each prompt is priced separately.
@@ -217,9 +252,9 @@ If a relay requires a different submission name, set **Model sent upstream** or 
 
 | Integration | Requirements |
 | --- | --- |
-| ChatGPT subscription | Official Codex CLI on `PATH` or `CRABFORGE_CODEX`. Use **Connect ChatGPT** for browser or device authorization. |
+| ChatGPT subscription | Install the official Codex CLI on `PATH` or set `CRABFORGE_CODEX`. **Connect ChatGPT** supports browser and device authorization for the local owner. |
 | GitHub Copilot | Rust adapter, official Copilot runtime and browser authorization through **Connect GitHub Copilot**. |
-| Antigravity | `agy` 1.5.18 or later and the Zig adapter. Windows x64 packages include the adapter. |
+| Antigravity CLI | [Install the official CLI](https://antigravity.google/docs/install/) and run `crabforge-cli agent agy` to sign in with Google. Personal entitlements stay in the CLI. |
 | OpenAI, Anthropic and Gemini APIs | A key for the corresponding API. A subscription login in a client does not issue an API key. |
 | Kimi Code and GLM Coding Plan | A plan key and a preset matching the service and region. |
 | Native subscription plugins | A registered executable and account manifest. See the [plugin protocol](docs/subscription-plugins.md). |
@@ -230,9 +265,17 @@ Plugins can report a model directory and account-wide or model-specific allowanc
 
 ## Client configuration
 
-**Client connections → Quick client setup** provides launch commands and native configuration tools. With a fixed gateway port, **Client model profiles** saves separate lists of conversational models for Antigravity, Codex, Claude Code, OpenCode, DeepSeek Harness, Grok Build and Qwen Code. Saved selections follow model and group renames. The first entry is the default where supported. Crabforge validates all targets before replacing each file and attempts to roll back earlier writes on failure.
+**Client connections → Quick client setup** provides launch commands and native configuration tools. With a fixed gateway port, **Client model profiles** saves separate lists of conversational models for Antigravity CLI, Antigravity desktop, Codex, Claude Code, OpenCode, DeepSeek Harness, Grok Build and Qwen Code. Saved selections follow model and group renames. The first entry is the default where supported. Crabforge validates all targets before replacing each file and attempts to roll back earlier writes on failure.
 
-Configure [Antigravity desktop](docs/antigravity.md#connect-antigravity-desktop) with `crabforge-cli client-setup antigravity --model group/review:high`. Launch the app with `AGY_LLM_GATEWAY_API_KEY` in its environment. `crabforge-cli agent antigravity` launches the `agy` CLI.
+Quick client setup also detects Gemini CLI, Pi, Oh My Pi, OmO, mu, Prime Agent, Crush, DevEco Code, Goose, Kimi Code, MiMo Code, nanobot and Mistral Vibe. Select a model, copy the launch command and run it in your project. Desktop discovery and the CLI use the same executable lookup. The copied command contains the model ID and leaves the gateway key out of shell history.
+
+Run `crabforge-cli agent gemini <model-id>` with a fixed local gateway port. Gemini CLI stores its gateway sessions in a separate profile under `agents/gemini` in the Crabforge data directory. Run `gemini` directly for your usual Google account and settings.
+
+Run `crabforge-cli agent agy` to use your Google account in the [official CLI](docs/antigravity.md). For a gateway session, run `crabforge-cli agent agy <model-id>`. To reuse a selection, run `crabforge-cli client-setup agy --model <model-id>` and then `crabforge-cli agent agy --saved`. Setup accepts `--effort high` when the model offers that level. Configure [Antigravity desktop](docs/antigravity.md#connect-antigravity-desktop) separately with `crabforge-cli client-setup antigravity --model group/review:high` and set `AGY_LLM_GATEWAY_API_KEY` in the app’s environment.
+
+`crabforge-cli agent codex <model-id>` and `crabforge-cli agent claude <model-id>` pass the gateway credential through the child process environment. After setup, replace `<model-id>` with `--saved` to use the configured model, reasoning level and menu. For custom files, add `--profile <name>` for Codex or `--profile <path>` for Claude Code.
+
+The launchers reject conflicting provider or credential overrides. For Claude Code, the launcher sets `CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST=1` to keep project settings from replacing the gateway connection. Use the official Claude Code client directly for [Claude subscription access](https://code.claude.com/docs/en/legal-and-compliance). Named and temporary gateway keys cannot access the owner’s ChatGPT subscription or ChatGPT browser session, including through aliases and groups.
 
 **Client connections → Long conversations** controls advertised windows, compaction thresholds and percentages. Grok Build retains its native default under the shared automatic policy. Qwen Code 0.x accepts a compaction percentage. Its 1.x provider format uses per-model context and output limits and leaves compaction to the client. Reapply saved profiles and restart clients after changing these settings. The Grok and Qwen launchers set `CRABFORGE_GATEWAY_KEY` for the client process and keep their profiles under the gateway data directory.
 
@@ -242,20 +285,78 @@ crabforge-cli profile use work
 crabforge-cli agent opencode group/review
 ```
 
-The client library manages project instructions, skills, hooks, MCP servers, subagents and plugin bundles. Memories support extraction, scheduled cleanup and publication to client instructions. Use `crabforge-cli memory --help` for command-line controls. [Operator guide in Chinese](CRABFORGE.md)
+### Manage client resources
+
+The client library manages user and project instructions, skills, hooks, MCP servers, subagents and plugin bundles. Open **Client connections → User instructions** for Claude Code, Codex, Antigravity, DeepSeek Harness, Grok Build, Oh My Pi, OpenCode, Pi, Qoder or Qwen Code. Run `crabforge-cli user-instructions agy` to inspect the file shared by Antigravity and its CLI. [Edit and restore user instructions](docs/gateway-behavior.md#user-instructions)
+
+To preview a backup section, run `crabforge-cli memory import-backup backup.bin`, `crabforge-cli commands import-backup backup.bin` or `crabforge-cli subagents import-backup backup.bin`. Append `--apply` to save the selected section. Commands and subagents support repeated `--name` selectors. Use `commands sync` or `subagents sync` to publish their assignments.
+
+You can [preview user messages](docs/gateway-behavior.md#distilling-memories-from-a-local-session), [schedule distillation and cleanup](docs/gateway-behavior.md#automatic-distillation-and-nightly-cleanup) and [publish approved memories to client instructions](docs/gateway-behavior.md#publishing-memory-to-client-instructions). Run `crabforge-cli memory --help` for the available commands. [Operator guide in Chinese](CRABFORGE.md)
 
 ### Encrypted sync
 
-`memory sync` and `gateway-key groups sync` can share one encrypted backup. Each command previews its own section and preserves the other sections. Supply the storage credential through the named environment variable and enter the backup passphrase separately. To apply the reviewed changes, repeat the same command with `--apply <revision>` using the revision from its preview.
+Provider catalogs, memory, account groups, client model profiles, current model selections, reusable definitions and gateway preferences can share one encrypted backup. Each command previews its own section and preserves the other sections. Supply the storage credential through the named environment variable and enter the backup passphrase separately. To apply the reviewed changes, repeat the same command with `--apply <revision>` using the revision from its preview.
 
 ```sh
+crabforge-cli provider sync https://dav.example.org/backups/ --user team --password-env DAV_PASSWORD
 crabforge-cli memory sync https://dav.example.org/backups/ --user team --password-env DAV_PASSWORD
 crabforge-cli memory sync s3://team-vault/desktop --region us-east-1 --access-key-id ID --secret-key-env S3_SECRET
 crabforge-cli memory sync azure://teamstore/vault/desktop --sas-env AZURE_CONTAINER_SAS
 crabforge-cli gateway-key groups sync github://owner/private-repo/desktop --branch main --token-env GITHUB_TOKEN
+crabforge-cli profile sync https://dav.example.org/backups/ --user team --password-env DAV_PASSWORD
+crabforge-cli agents sync https://dav.example.org/backups/ --user team --password-env DAV_PASSWORD
+crabforge-cli agents sync-settings https://dav.example.org/backups/ --user team --password-env DAV_PASSWORD
+crabforge-cli project-mcp library sync-definitions https://dav.example.org/backups/ --user team --password-env DAV_PASSWORD
+crabforge-cli commands sync-definitions https://dav.example.org/backups/ --user team --password-env DAV_PASSWORD
+crabforge-cli subagents sync-definitions https://dav.example.org/backups/ --user team --password-env DAV_PASSWORD
+crabforge-cli rules sync-definitions https://dav.example.org/backups/ --user team --password-env DAV_PASSWORD
+crabforge-cli skills sync-definitions https://dav.example.org/backups/ --user team --password-env DAV_PASSWORD
+crabforge-cli plugin-bundles sync-definitions https://dav.example.org/backups/ --user team --password-env DAV_PASSWORD
+crabforge-cli hooks sync-definitions https://dav.example.org/backups/ --user team --password-env DAV_PASSWORD
+crabforge-cli environment sync-definitions https://dav.example.org/backups/ --user team --password-env DAV_PASSWORD
+crabforge-cli instruction-sets sync-definitions https://dav.example.org/backups/ --user team --password-env DAV_PASSWORD
+crabforge-cli settings sync https://dav.example.org/backups/ --user team --password-env DAV_PASSWORD
 ```
 
+**Providers → Sync providers** shares HTTPS API endpoints and model catalogs. New providers start disabled. Review the endpoint and configure credentials on the receiving device before enabling a provider. Existing keys, sign-ins and activation settings stay local. A different endpoint or a deletion on another device leaves the local provider intact.
+
+**Quick client setup → Client model profiles → Sync model profiles** merges saved model lists in order. If both devices changed the same profile differently, the merge stops. Review the saved lists before choosing **Apply profile** or running `crabforge-cli profile use work` to update native client files.
+
+**Quick client setup → Sync current models** updates the defaults of connected clients when you apply the preview. A model and its supported reasoning level travel together. The preview flags disconnected clients, private account routes and selections missing from the receiving client's menu. Restart affected clients to use the new defaults.
+
+**Quick client setup → Sync client preferences** merges selected fields in existing Claude Code, Codex and Pi settings. Review permission lists, paths and sandbox options in the preview. Scheduled sync skips changes to these fields. To undo the last local update to an unchanged client file, run `crabforge-cli agents undo-settings claude`, substituting `codex` or `pi` as needed. [Supported preferences and recovery](docs/gateway-behavior.md#client-preferences)
+
+**Project MCP → MCP library → Sync server definitions** downloads servers in a disabled state. Review the command or endpoint before enabling a server and assigning it to a project. OAuth sign-ins and project assignments stay local. Use environment references such as `${TOKEN}` for credentials. The [sync rules](docs/gateway-behavior.md#encrypted-sync) describe which entries are skipped.
+
+**Client connections → Slash commands, Subagents or Rules** syncs user definitions by name. Downloads start unassigned. Review prompts, model choices, tool references and file patterns before assigning a definition. A rule with no file patterns applies to every conversation. Client assignments, project paths and source receipts stay local.
+
+**Client connections → Skills → Sync skills** exchanges skill groups and complete folders, including scripts and binary attachments. Use **New group** to organize skills without changing client assignments. Open the skill editor or run `crabforge-cli skills list` to find the local snapshot. Review the files before assigning clients. Source paths and assignments stay local. [Skill sync limits](docs/gateway-behavior.md#encrypted-sync)
+
+**Client connections → Shared plugin library → Sync plugin bundles** merges complete folders from the encrypted backup. Open a bundle to inspect its snapshot before assigning it to a project. Repository URLs, installation state and project assignments stay local. [Plugin sync limits](docs/gateway-behavior.md#encrypted-sync)
+
+**Client connections → Hooks → Sync hook definitions** shares saved commands, events, matchers and timeouts. Downloads start unassigned. Review each command in the hook editor before assigning a client or project. Existing assignments stay local. `crabforge-cli hooks sync` retries local publication.
+
+**Client connections → Environment variables → Sync variable names** shares names from the user library. Values and assignments stay on each device. Enter a local value before assigning a downloaded variable to Claude Code, Codex or Pi.
+
+**User instructions → Instruction sets** lets you combine reusable Markdown in a chosen order and add client-specific text. **Sync instruction sets** shares names and Markdown by ID. Downloads start disabled. Review the combined text in **Preview** and select **Publish instructions** to update the current client. Antigravity and `agy` share one target.
+
+Choose **Link a Markdown file** to keep editing an existing file. Linked sets stay on this device. Enable automatic updates in the publication preview to have the running gateway check for changes once a minute. [Link, publish and stop updates](docs/gateway-behavior.md#user-instructions)
+
+**Gateway → Sync gateway settings** merges routing timeouts, image recognition and generation models, video models and search preferences by field. The destination device checks incoming model choices against its catalog. Credentials, network access, MCP permissions and privacy controls stay local.
+
 For S3-compatible storage, use `--endpoint` and, if required, `--path-style`. WebDAV, S3 and Azure Blob updates require strong ETags and conditional writes. Azure accepts a container SAS URL, a SAS token or a storage account key. GitHub sync checks repository privacy and uses the selected branch or the default branch. [Storage requirements](docs/gateway-behavior.md#encrypted-sync)
+
+To schedule a reviewed sync, add `--every 15` to the command with `--apply <revision>`, or select **Save this destination** and choose an interval in the desktop dialog. Each section has one optional destination. The gateway runs scheduled merges every 3, 15, 30 or 60 minutes. Use `--every 0` for a saved destination with manual sync only.
+
+```sh
+crabforge-cli sync-schedule memory status
+crabforge-cli sync-schedule memory now
+crabforge-cli sync-schedule memory manual
+crabforge-cli sync-schedule memory 30
+crabforge-cli sync-schedule memory off
+```
+
+Replace `memory` with `providers`, `groups`, `profiles`, `agents`, `agent-files`, `mcp`, `commands`, `subagents`, `rules`, `skills`, `plugins`, `hooks`, `environment`, `instructions` or `settings` to manage another section. Usage sharing has its own `usage` schedule. `manual` pauses automatic updates. `off` removes the saved destination and its local credentials. [Credential storage and retry behavior](docs/gateway-behavior.md#scheduled-sync)
 
 ## Privacy and storage
 
@@ -278,7 +379,38 @@ crabforge-cli local-agent offline/qwen3-4b --workspace .
 
 The primary model receives conversation history and tool results. Optional `/web` consultation sends the question to a selected browser model and adds its reply to the conversation. [Tool permissions and fallback](docs/harness.md#local-harness) · [Peer tunnels](CRABFORGE.md#p2p)
 
+## Verify a peer before sending a gateway key
+
+[Remote magpie](https://usemagpie.ai/docs/remote) documents sharing a gateway by address and API key. With Crabforge’s signed routes, you can test which QUIC path reaches the expected gateway before giving an application its key. The HTTP listener can stay on loopback.
+
+Run `crabforge-cli peer-id` on each device. Verify the gateway ID through a separate trusted channel. Add the client ID to the gateway’s P2P allowlist, configure its QUIC listener and start the gateway. In another terminal on the gateway, sign a reachable address from `serve`, including its final `/p2p/…` component.
+
+```powershell
+crabforge-cli peer-invite $clientId --address $directAddress --ttl 600
+```
+
+Transfer the single line privately to the client as `$invite`. It contains peer IDs and addresses in readable form, without any API key. Use the gateway ID you verified separately. Piping the invitation through `--invite -` keeps it out of the process arguments.
+
+```powershell
+$invite | crabforge-cli peer-check $gatewayId --invite -
+$invite | crabforge-cli tunnel $gatewayId --invite - --listen 127.0.0.1:3426
+```
+
+`peer-check` makes a live connection and prints a NextJSON report with both identities, the selected address, protocol, connection time in milliseconds and expiry in Unix seconds. Configure your application to use `http://127.0.0.1:3426/v1` with a dedicated gateway key. A successful check confirms transport and peer access only.
+
+Repeat `--address` for up to two direct addresses and one relay circuit. The first verified direct route wins. The relay is contacted only if every direct route fails. During recovery the tunnel retains its local port and closes interrupted requests without replaying them. Invitations last 600 seconds by default, up to 3,600. Expiry stops new handshakes and reconnects. Established connections continue. For peers without the verification protocol, use the [original address-based tunnel](CRABFORGE.md#p2p).
+
 ## Build and test
+
+Crabforge uses NextJSON for its data model and for JSON, YAML and TOML configuration. Courierust handles HTTP in the gateway, adapters and loopback tests. Tzcraft handles protocol timestamps and signing dates. Routing and budget windows use Jiff’s time zone database to follow local daylight saving rules.
+
+Crabforge keeps each client’s native configuration format. Before saving an edited YAML or TOML profile, it parses the result with NextJSON and checks every field against the intended values. An edit that cannot be verified leaves the file unchanged.
+
+Leave `COURIERUST_DUMP_REQUEST` unset. Courierust’s HTTP/1 trace can write authorization headers to disk. The gateway and Doubao adapter reject outbound requests when this option is set.
+
+Peer identity records use RustBinary. The published libp2p stack requires `multiaddr`, which depends on Serde. Certificate libraries pull in `time`. No workspace package depends directly on any of these three crates.
+
+CI checks the manifests and the enabled dependency graph across all targets. [Cargo.lock](./Cargo.lock) also records dependencies of optional features. These include `http` and `http-body` for libp2p’s UPnP support and `toml_edit` for rquickjs macros. Crabforge enables neither feature. Run `cargo tree --locked --workspace --all-features --target all` to inspect the graph, or append `-i serde` to trace Serde to its callers.
 
 CI uses Rust `1.99.1`, Flutter `3.47.9` and Zig `0.17.1` for the Antigravity adapter. Windows builds require Visual Studio with **Desktop development with C++** and a Windows SDK. Run from the repository root.
 
@@ -294,10 +426,24 @@ flutter test --no-pub
 flutter build windows --release --no-pub
 ```
 
+### Android
+
+Install JDK 17, Android SDK platform 36, Build Tools `36.0.0`, NDK `28.2.13676358` and LLVM with the host `libclang` shared library (`libclang-dev` on Ubuntu). If LLVM is outside the default search path, set `LIBCLANG_PATH` to the directory containing `libclang.dll`, `libclang.so` or `libclang.dylib`. Gradle uses the NDK headers for each Android ABI to generate the QuickJS bindings.
+
+Run these commands from `gui` with the Flutter dependencies installed.
+
+```sh
+rustup target add aarch64-linux-android x86_64-linux-android
+cargo install cargo-ndk --version 4.1.2 --locked
+flutter build apk --release --target-platform=android-arm64,android-x64
+```
+
+The release APK is unsigned unless a signing keystore is configured.
+
 [Windows CI](.github/workflows/windows-build.yml) · [Linux, macOS and Android builds](.github/workflows/platform-build.yml) · [Release packaging](.github/workflows/windows-release.yml)
 
 The Windows route animation profile records frame timing, idle frames and process RSS. The measurement guide includes the workload, build command and comparison against `c659b44`. [Desktop measurements](docs/gateway-behavior.md#desktop-measurements)
 
 ## License
 
-Crabforge is distributed under the [PolyForm Perimeter License 1.0.0](LICENSE). [Third-party components](licenses/) and [fonts](assets/fonts/manifest.json) retain their respective licenses.
+The original Crabforge source code is distributed under the [PolyForm Perimeter License 1.0.1](LICENSE). [Third-party components](licenses/) and [fonts](assets/fonts/manifest.json) retain their respective licenses.

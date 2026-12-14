@@ -10,22 +10,28 @@ Noosphere 是本地优先的 AI 项目工作台。每个项目有自己的对话
 
 ## 运行预览
 
-以下画面截取自 Windows x64 桌面版 v1.2.0，使用示例项目、附件和本地演示连接。
+以下画面截取自 Windows x64 桌面版 v1.3.0，使用示例项目、附件和本地演示连接。
 
-在「项目」中选择目录，三维档案墙会抬起对应的卡带。左侧列表也支持键盘选取和进入工作区。
+在「项目」中选择目录，三维档案墙会抬起对应的卡带。列表出现后就可以用方向键选择项目，按 `Enter` 进入工作区，无需等待三维场景加载。
 
-![Noosphere 的三维项目档案与最近项目列表，星图文档站已选中](screenshots/v1.2.0/project-archive.png)
+![波浪排列的三维项目档案与最近项目列表，星图文档站已选中](screenshots/v1.3.0/project-archive.png)
+
+**打开项目页时有卡顿？** 点右下角的画质按钮，先试「低画质」降低渲染分辨率。选「静态图」可关闭三维渲染，仍能用列表和键盘操作。自动模式下，鼠标停在卡带上且动画结束后，画布会停止重绘。[查看实测及复测方法](CROSS_PLATFORM_ACCEPTANCE.md#项目页性能复测)
 
 <details>
-<summary>查看项目对话与模型连接检查</summary>
+<summary>查看莫比乌斯环、项目对话与模型连接检查</summary>
+
+在底部切换「波浪」与「莫比乌斯环」，点「检视」查看所选卡带的细节。
+
+![同一组项目切换为莫比乌斯环排列](screenshots/v1.3.0/project-loop.png)
 
 在对话中点击回答里的引文，右侧检查器会显示附件节选和对应行号。
 
-![Noosphere 项目对话中的附件引文与右侧检查器中的原文节选](screenshots/v1.2.0/workspace-sources.png)
+![Noosphere 项目对话中的附件引文与右侧检查器中的原文节选](screenshots/v1.3.0/workspace-sources.png)
 
 在「连接检查」里向本地模型单独发起试聊，核对返回内容。
 
-![Noosphere 模型空间的连接检查页面与本地演示模型的试聊记录](screenshots/v1.2.0/model-space.png)
+![Noosphere 模型空间的连接检查页面与本地演示模型的试聊记录](screenshots/v1.3.0/model-space.png)
 
 </details>
 
@@ -55,12 +61,12 @@ Noosphere 是本地优先的 AI 项目工作台。每个项目有自己的对话
 
 ## 开始使用
 
-1. 打开 [GitHub Releases](https://github.com/2722039978-source/Noosphere/releases/latest)，下载适用的软件包。Windows 可运行安装器，或完整解压 ZIP 后启动 `Noosphere.exe`，便携版使用系统 WebView2 Runtime。Linux 可用 `sudo apt install ./Noosphere-1.2.0-linux-x64.deb` 安装 deb（文件名以下载的版本为准），或给 AppImage 添加执行权限后启动。
+1. 打开 [GitHub Releases](https://github.com/2722039978-source/Noosphere/releases/latest)，下载适用的软件包。Windows 可运行安装器，或完整解压 ZIP 后启动 `Noosphere.exe`，便携版使用系统 WebView2 Runtime。Linux 可用 `sudo apt install ./Noosphere-1.3.0-linux-x64.deb` 安装 deb（文件名以下载的版本为准），或给 AppImage 添加执行权限后启动。
 2. 首次启动时，先选择或启动模型。接入云端服务时，在「模型 → API 连接」填写连接信息。配置完成后，从同一个模型菜单选择本地模型或标有「API」的模型。
 3. 在「项目」选择「打开目录」。也可以直接打开检测到的目录。最近项目按打开时间排列，左侧列表可以用方向键选择、按 `Enter` 进入工作区。应用上次退出时如果留在某个项目里，下次启动会恢复该项目。
 4. 直接提问，或用附件按钮添加资料。按 `Ctrl+K` 搜索对话、任务、记忆和资料。按 `Ctrl+\` 切换检查器，按 `Ctrl+Shift+O` 返回所有项目。
 
-桌面发行面向 Windows x64 和 Linux x64。Linux 包在 Ubuntu 22.04 桌面环境验收。AppImage 普通启动需要 FUSE 和系统图形运行库，缺少 FUSE 时可用 `./Noosphere-1.2.0-linux-x64.AppImage --appimage-extract-and-run`。 [发行与验收状态](CROSS_PLATFORM_ACCEPTANCE.md)
+桌面发行面向 Windows x64 和 Linux x64。Linux 包在 Ubuntu 22.04 桌面环境验收。AppImage 普通启动需要 FUSE 和系统图形运行库，缺少 FUSE 时可用 `./Noosphere-1.3.0-linux-x64.AppImage --appimage-extract-and-run`。 [发行与验收状态](CROSS_PLATFORM_ACCEPTANCE.md)
 
 ### 开放式本地模型库
 
