@@ -16,11 +16,11 @@
    "JavaScript": 8,
    "Shell": 3
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -72,11 +72,11 @@
    "CSS": 5,
    "Shell": 4
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -100,11 +100,11 @@
    "Shell": 1,
    "Batchfile": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -128,11 +128,11 @@
    "Jupyter Notebook": 40,
    "Shell": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261028",
    "release": "20261028",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -152,11 +152,11 @@
   "sec_ids": [],
   "contrib_n": 29,
   "lang": {},
-  "enriched_at": "20261213",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261213",
    "release": "20261213",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -182,11 +182,11 @@
    "Shell": 2,
    "HTML": 2
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -210,11 +210,11 @@
    "HTML": 41,
    "TeX": 1
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }

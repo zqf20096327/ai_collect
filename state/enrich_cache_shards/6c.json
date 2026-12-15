@@ -12,11 +12,11 @@
   "lang": {
    "JavaScript": 100
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261213",
    "release": "20261213",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -42,11 +42,11 @@
    "HTML": 1,
    "TypeScript": 1
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261214",
    "release": "20261214",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -81,11 +81,11 @@
    "JavaScript": 1,
    "Swift": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261127",
    "release": "20261127",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -114,11 +114,11 @@
    "JavaScript": 1,
    "Jupyter Notebook": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -146,11 +146,11 @@
    "JavaScript": 8,
    "SCSS": 2
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -501,8 +501,8 @@
   }
  },
  "Agent-Field/SWE-AF": {
-  "commit_90d": 108,
-  "commit_7d": 2,
+  "commit_90d": 107,
+  "commit_7d": 4,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -517,10 +517,10 @@
    "Dockerfile": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261208",
-   "release": "20261208",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1070,11 +1070,11 @@
   }
  },
  "metadist/synaplan": {
-  "commit_90d": 2499,
-  "commit_7d": 336,
-  "rel_ver": "v6.1.0",
-  "rel_pub": "2026-12-06",
-  "rel_days": 2,
+  "commit_90d": 2737,
+  "commit_7d": 324,
+  "rel_ver": "v6.2.0",
+  "rel_pub": "2026-12-09",
+  "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1095,10 +1095,10 @@
    "Shell": 2,
    "JavaScript": 1
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261208",
-   "release": "20261208",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261118",
    "contrib": "20261018",
    "lang": "20261018"

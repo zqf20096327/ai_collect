@@ -24,11 +24,11 @@
    "Python": 5,
    "Shell": 3
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -62,11 +62,11 @@
    "PowerShell": 3,
    "HTML": 1
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261213",
    "release": "20261213",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -90,11 +90,11 @@
    "Dockerfile": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -120,11 +120,11 @@
    "TypeScript": 1,
    "Shell": 0
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261210",
    "release": "20261210",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }

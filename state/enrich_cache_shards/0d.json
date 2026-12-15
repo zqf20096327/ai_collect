@@ -20,11 +20,11 @@
    "Python": 0,
    "CSS": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -49,11 +49,11 @@
    "TypeScript": 100,
    "JavaScript": 0
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261208",
    "release": "20261208",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -84,11 +84,11 @@
    "JavaScript": 0,
    "CSS": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -107,11 +107,11 @@
    "Jupyter Notebook": 97,
    "Python": 3
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -137,11 +137,11 @@
    "PowerShell": 3,
    "Shell": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261127",
    "release": "20261127",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }

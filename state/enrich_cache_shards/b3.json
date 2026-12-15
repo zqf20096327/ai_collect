@@ -12,11 +12,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -42,11 +42,11 @@
    "PowerShell": 1,
    "CMake": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -72,11 +72,11 @@
    "Rust": 3,
    "HTML": 1
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261210",
    "release": "20261210",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -95,11 +95,11 @@
    "Shell": 58,
    "Python": 42
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261118",
    "release": "20261118",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -125,11 +125,11 @@
    "Nix": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -153,11 +153,11 @@
    "HTML": 1,
    "Shell": 0
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261119",
    "release": "20261119",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -251,7 +251,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.3.0",
   "rel_pub": "2026-10-16",
-  "rel_days": 53,
+  "rel_days": 60,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -267,10 +267,10 @@
    "Shell": 4,
    "JavaScript": 1
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261208",
-   "release": "20261208",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

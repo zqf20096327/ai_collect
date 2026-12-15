@@ -16,11 +16,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -46,11 +46,11 @@
    "Python": 17,
    "C": 9
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -68,11 +68,11 @@
   "lang": {
    "Jupyter Notebook": 100
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261106",
    "release": "20261106",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -88,11 +88,11 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261208",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261208",
    "release": "20261208",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -118,11 +118,11 @@
    "HTML": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261129",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261129",
    "release": "20261129",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -420,11 +420,11 @@
   }
  },
  "wangzhishou/OneBox": {
-  "commit_7d": 166,
-  "commit_90d": 1285,
-  "rel_ver": "1.6.0",
-  "rel_pub": "2026-12-06",
-  "rel_days": 2,
+  "commit_7d": 50,
+  "commit_90d": 1230,
+  "rel_ver": "1.6.1",
+  "rel_pub": "2026-12-11",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -440,10 +440,10 @@
    "Java": 0,
    "Python": 0
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261208",
-   "release": "20261208",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

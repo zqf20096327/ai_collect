@@ -13,11 +13,11 @@
    "Python": 52,
    "Jupyter Notebook": 48
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261024",
    "release": "20261024",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -39,11 +39,11 @@
    "JavaScript": 6,
    "HTML": 3
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -69,11 +69,11 @@
    "Dockerfile": 1,
    "HTML": 1
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -99,11 +99,11 @@
    "JavaScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261202",
    "release": "20261202",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -121,11 +121,11 @@
   "lang": {
    "Jupyter Notebook": 100
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }

@@ -13,11 +13,11 @@
    "HTML": 95,
    "Python": 5
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -43,11 +43,11 @@
    "TypeScript": 0,
    "PLpgSQL": 0
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261214",
    "release": "20261214",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -91,10 +91,14 @@
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
-  "sec_n": 1,
-  "sec_worst": null,
-  "sec_last": "2025-12-30",
+  "sec_n": 5,
+  "sec_worst": "high",
+  "sec_last": "2026-12-08",
   "sec_ids": [
+   "GHSA-6376-4g4v-95wh(-,high)",
+   "GHSA-4fgp-4qpq-86mh(-,high)",
+   "GHSA-jfvm-ph83-c4f7(-,high)",
+   "GHSA-xcwp-5649-75x9(CVE-2026-88612,medium)",
    "GHSA-89fm-8mr7-gg4m(CVE-2025-69261,medium)"
   ],
   "contrib_n": 261,
@@ -105,11 +109,11 @@
    "Shell": 1,
    "Pawn": 1
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -135,11 +139,11 @@
    "Jinja": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -149,10 +153,11 @@
   "commit_90d": 872,
   "rel_ver": null,
   "rel_none": true,
-  "sec_n": 7,
+  "sec_n": 8,
   "sec_worst": "critical",
-  "sec_last": "2026-09-25",
+  "sec_last": "2026-12-12",
   "sec_ids": [
+   "GHSA-4jm9-cxc8-rx8r(-,high)",
    "GHSA-v2x4-vj3m-rpp2(-,high)",
    "GHSA-466m-g27c-m73f(-,medium)",
    "GHSA-qwmf-f9mw-4qqc(-,critical)",
@@ -169,11 +174,11 @@
    "JavaScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -199,11 +204,11 @@
    "CSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261206",
    "release": "20261206",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }

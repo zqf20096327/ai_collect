@@ -8,10 +8,11 @@
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 2,
+  "sec_n": 3,
   "sec_worst": "high",
-  "sec_last": "2026-07-30",
+  "sec_last": "2026-11-25",
   "sec_ids": [
+   "GHSA-wrfw-xrp7-7pf4(-,high)",
    "GHSA-grm3-hcqf-hm28(CVE-2026-115875,high)",
    "GHSA-c795-2g9c-j48m(CVE-2026-58499,high)"
   ],
@@ -23,11 +24,11 @@
    "HTML": 2,
    "CSS": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -52,11 +53,11 @@
    "HCL": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -78,11 +79,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -106,11 +107,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261214",
    "release": "20261214",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -134,11 +135,11 @@
    "Dockerfile": 2,
    "TeX": 2
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261214",
    "release": "20261214",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -158,11 +159,11 @@
    "Shell": 3,
    "Dockerfile": 2
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -180,11 +181,11 @@
   "lang": {
    "JavaScript": 100
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261023",
    "release": "20261023",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -206,11 +207,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261214",
    "release": "20261214",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }

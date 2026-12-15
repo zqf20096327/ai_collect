@@ -10,16 +10,16 @@
   "rel_none": false,
   "sec_n": 30,
   "sec_worst": "critical",
-  "sec_last": "2026-11-14",
+  "sec_last": "2026-12-12",
   "sec_ids": [
-   "GHSA-3chm-qrqv-98f4(-,medium)",
-   "GHSA-jwj8-3ww9-3wm5(-,medium)",
-   "GHSA-9x5w-qpj8-q39w(-,medium)",
-   "GHSA-24v5-vjqf-qhv9(-,high)",
-   "GHSA-6fw6-h6p3-c6gf(-,high)",
-   "GHSA-3rvg-qxwg-f3c6(-,high)",
-   "GHSA-x62v-7955-xx6v(-,high)",
-   "GHSA-7258-5hpf-xq6w(-,high)"
+   "GHSA-qmh5-jw5f-fxfh(-,critical)",
+   "GHSA-gf9x-2m38-mwgq(-,medium)",
+   "GHSA-hr94-2cpf-8vgg(-,high)",
+   "GHSA-m6pq-4377-39fx(-,high)",
+   "GHSA-h582-3r24-g272(-,medium)",
+   "GHSA-j66g-7379-6mh7(-,medium)",
+   "GHSA-qqcg-6v76-2gjc(-,high)",
+   "GHSA-c827-8866-c56c(-,medium)"
   ],
   "contrib_n": 124,
   "lang": {
@@ -29,11 +29,11 @@
    "SCSS": 1,
    "C++": 1
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -47,10 +47,12 @@
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
-  "sec_n": 0,
-  "sec_worst": null,
-  "sec_last": null,
-  "sec_ids": [],
+  "sec_n": 1,
+  "sec_worst": "critical",
+  "sec_last": "2026-12-11",
+  "sec_ids": [
+   "GHSA-xvjc-5h4m-48v8(-,critical)"
+  ],
   "contrib_n": 75,
   "lang": {
    "Python": 50,
@@ -59,11 +61,11 @@
    "JavaScript": 3,
    "C": 1
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -89,11 +91,11 @@
    "CSS": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -115,11 +117,11 @@
    "Tree-sitter Query": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -139,11 +141,11 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }

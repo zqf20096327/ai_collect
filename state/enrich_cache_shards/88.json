@@ -20,11 +20,11 @@
    "Just": 1,
    "Shell": 1
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261213",
    "release": "20261213",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -56,11 +56,11 @@
    "Makefile": 84,
    "Dockerfile": 16
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261126",
    "release": "20261126",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -79,11 +79,11 @@
    "Python": 100,
    "HTML": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -106,11 +106,11 @@
    "Python": 100,
    "Makefile": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -136,11 +136,11 @@
    "Python": 4,
    "Starlark": 1
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -166,17 +166,17 @@
    "Makefile": 0,
    "HTML": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261030",
    "release": "20261030",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "WangRongsheng/awesome-LLM-resources": {
-  "commit_7d": 1,
+  "commit_7d": 2,
   "commit_90d": 18,
   "rel_ver": null,
   "rel_none": true,
@@ -186,11 +186,11 @@
   "sec_ids": [],
   "contrib_n": 27,
   "lang": {},
-  "enriched_at": "20261208",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261208",
-   "release": "20261208",
-   "security": "20261115",
+   "commit": "20261215",
+   "release": "20261215",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -218,11 +218,11 @@
    "CMake": 1,
    "Shell": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -4814,11 +4814,11 @@
    "Python": 92,
    "Shell": 8
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261210",
    "release": "20261210",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261115",
    "lang": "20261115"
   }

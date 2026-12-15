@@ -18,11 +18,11 @@
    "Shell": 1,
    "Objective-C": 0
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261207",
    "release": "20261207",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -36,10 +36,12 @@
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 0,
-  "sec_worst": null,
-  "sec_last": null,
-  "sec_ids": [],
+  "sec_n": 1,
+  "sec_worst": "low",
+  "sec_last": "2026-12-04",
+  "sec_ids": [
+   "GHSA-cw2q-ph5g-8w72(-,low)"
+  ],
   "contrib_n": 19,
   "lang": {
    "TypeScript": 96,
@@ -48,11 +50,11 @@
    "PowerShell": 0,
    "Swift": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -74,11 +76,11 @@
    "CSS": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261214",
    "release": "20261214",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -113,11 +115,11 @@
    "JavaScript": 2,
    "Shell": 2
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -143,11 +145,11 @@
    "TypeScript": 8,
    "CSS": 1
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }

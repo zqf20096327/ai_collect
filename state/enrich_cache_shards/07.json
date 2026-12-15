@@ -16,11 +16,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -66,11 +66,11 @@
    "Go": 100,
    "Shell": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -84,10 +84,13 @@
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 1,
+  "sec_n": 4,
   "sec_worst": "high",
-  "sec_last": "2026-10-26",
+  "sec_last": "2026-12-14",
   "sec_ids": [
+   "GHSA-27vf-qmgc-j94f(-,low)",
+   "GHSA-q3x4-48pp-f458(-,high)",
+   "GHSA-m78g-gmm2-7jp6(-,high)",
    "GHSA-gmww-48pp-r4w5(-,high)"
   ],
   "contrib_n": 304,
@@ -98,11 +101,11 @@
    "CSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -118,11 +121,11 @@
   "sec_ids": [],
   "contrib_n": 3,
   "lang": {},
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -155,11 +158,11 @@
    "CMake": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -5455,8 +5458,8 @@
   }
  },
  "NVlabs/nanolize": {
-  "commit_90d": 24,
-  "commit_7d": 24,
+  "commit_90d": 70,
+  "commit_7d": 46,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -5471,10 +5474,10 @@
    "Rust": 0,
    "C++": 0
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261208",
-   "release": "20261208",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261208",
    "contrib": "20261208",
    "lang": "20261208"

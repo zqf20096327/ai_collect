@@ -10,11 +10,11 @@
   "sec_ids": [],
   "contrib_n": 446,
   "lang": {},
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -34,11 +34,11 @@
    "HTML": 3,
    "Dockerfile": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261111",
    "release": "20261111",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   },
@@ -96,18 +96,18 @@
    "Makefile": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "openai/plugins": {
-  "commit_90d": 7,
-  "commit_7d": 0,
+  "commit_90d": 10,
+  "commit_7d": 4,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -122,11 +122,11 @@
    "HTML": 2,
    "CSS": 2
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261208",
-   "release": "20261208",
-   "security": "20261115",
+   "commit": "20261215",
+   "release": "20261215",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -150,11 +150,11 @@
    "Jinja": 0,
    "Jupyter Notebook": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -176,11 +176,11 @@
    "Go": 0,
    "HCL": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261126",
    "release": "20261126",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -200,11 +200,11 @@
   "sec_ids": [],
   "contrib_n": 28,
   "lang": {},
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -220,11 +220,11 @@
   "sec_ids": [],
   "contrib_n": 18,
   "lang": {},
-  "enriched_at": "20261126",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261126",
    "release": "20261126",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -250,11 +250,11 @@
    "Python": 0,
    "MDX": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -4457,16 +4457,16 @@
    "CSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261215",
   "dim_ts": {
    "release": "20261203",
    "security": "20261103",
    "contrib": "20261103",
    "lang": "20261103",
-   "commit": "20261115"
+   "commit": "20261215"
   },
-  "commit_90d": 2586,
-  "commit_7d": 176
+  "commit_90d": 3178,
+  "commit_7d": 205
  },
  "poco-ai/agentero-dsh-plugin": {
   "rel_ver": null,
@@ -4839,12 +4839,12 @@
   }
  },
  "steve1316/uma-android-automation": {
-  "commit_90d": 273,
-  "commit_7d": 16,
-  "rel_ver": "v5.9.2",
-  "rel_pub": "2026-10-30",
-  "rel_days": 16,
-  "rel_n90": 5,
+  "commit_90d": 321,
+  "commit_7d": 0,
+  "rel_ver": "v5.9.3",
+  "rel_pub": "2026-11-20",
+  "rel_days": 25,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4859,10 +4859,10 @@
    "Python": 5,
    "JavaScript": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261115",
-   "release": "20261115",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261115",
    "contrib": "20261115",
    "lang": "20261115"

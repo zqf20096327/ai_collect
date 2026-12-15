@@ -20,11 +20,11 @@
    "Swift": 2,
    "Shell": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -49,11 +49,11 @@
    "C++": 5,
    "Shell": 2
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261111",
    "release": "20261111",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -79,11 +79,11 @@
    "CSS": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261209",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261209",
    "release": "20261209",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -97,10 +97,11 @@
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 3,
+  "sec_n": 4,
   "sec_worst": "high",
-  "sec_last": "2026-10-27",
+  "sec_last": "2026-12-05",
   "sec_ids": [
+   "GHSA-fr63-w5m8-2f58(-,high)",
    "GHSA-p3h5-5763-3r3p(-,medium)",
    "GHSA-q85h-wmmp-59p8(-,high)",
    "GHSA-qvrm-3x4c-rcxf(CVE-2026-104103,high)"
@@ -112,11 +113,11 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -137,11 +138,11 @@
    "CSS": 1,
    "HTML": 0
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261213",
    "release": "20261213",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -174,11 +175,11 @@
    "Metal": 2,
    "C++": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261205",
    "release": "20261205",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -206,11 +207,11 @@
    "Shell": 0,
    "HCL": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -238,11 +239,11 @@
    "Starlark": 6,
    "Python": 5
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261113",
    "release": "20261113",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }

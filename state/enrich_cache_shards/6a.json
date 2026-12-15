@@ -22,11 +22,11 @@
    "CSS": 1,
    "HTML": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -52,11 +52,11 @@
    "Dockerfile": 0,
    "Jupyter Notebook": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -82,11 +82,11 @@
    "C": 3,
    "CMake": 1
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -102,21 +102,21 @@
   "sec_ids": [],
   "contrib_n": 189,
   "lang": {},
-  "enriched_at": "20261125",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261125",
    "release": "20261125",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "ultralytics/yolov3": {
-  "commit_7d": 5,
-  "commit_90d": 23,
+  "commit_7d": 4,
+  "commit_90d": 26,
   "rel_ver": "v9.6.0",
   "rel_pub": "2021-11-14",
-  "rel_days": 1850,
+  "rel_days": 1857,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -131,11 +131,11 @@
    "Dockerfile": 1,
    "Shell": 1
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261208",
-   "release": "20261208",
-   "security": "20261115",
+   "commit": "20261215",
+   "release": "20261215",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -161,11 +161,11 @@
    "Python": 0,
    "HTML": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -183,7 +183,7 @@
   "sec_worst": "high",
   "sec_last": "2026-09-02",
   "sec_ids": [
-   "GHSA-wvxg-744g-6pcg(-,high)",
+   "GHSA-wvxg-744g-6pcg(CVE-2026-137185,high)",
    "GHSA-4p93-4vf7-4m8r(-,high)",
    "GHSA-2rr7-8xrw-gmhr(-,high)",
    "GHSA-85gg-2gfq-q95m(CVE-2026-87008,high)",
@@ -197,11 +197,11 @@
    "Java": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -253,11 +253,11 @@
    "Less": 2,
    "CSS": 0
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261119",
    "release": "20261119",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -279,11 +279,11 @@
    "MDX": 13,
    "HTML": 5
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -309,11 +309,11 @@
    "Python": 7,
    "Makefile": 4
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -343,11 +343,11 @@
    "JavaScript": 1,
    "Shell": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -370,11 +370,11 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }

@@ -16,11 +16,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261214",
    "release": "20261214",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -46,11 +46,11 @@
    "PowerShell": 4,
    "Shell": 4
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261210",
    "release": "20261210",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -72,22 +72,22 @@
    "CSS": 1,
    "MATLAB": 1
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "any4ai/AnyCrawl": {
-  "commit_7d": 2,
-  "commit_90d": 80,
+  "commit_7d": 4,
+  "commit_90d": 67,
   "rel_ver": "v1.2.1",
   "rel_pub": "2026-09-19",
-  "rel_days": 80,
-  "rel_n90": 4,
+  "rel_days": 87,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -102,10 +102,10 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261208",
-   "release": "20261208",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

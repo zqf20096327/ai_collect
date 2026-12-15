@@ -10,16 +10,16 @@
   "rel_none": false,
   "sec_n": 30,
   "sec_worst": "critical",
-  "sec_last": "2026-10-15",
+  "sec_last": "2026-12-08",
   "sec_ids": [
+   "GHSA-mfpr-ww27-42p4(-,critical)",
+   "GHSA-7822-v38f-8p44(-,critical)",
    "GHSA-3cxh-fj2f-h497(-,medium)",
    "GHSA-qjjw-3v66-279f(-,critical)",
    "GHSA-93xj-hg88-ffg7(-,critical)",
    "GHSA-935r-r3xx-6gmw(-,medium)",
    "GHSA-x2ch-x8hv-75xf(-,medium)",
-   "GHSA-xwhm-9623-6r35(-,medium)",
-   "GHSA-6hh9-gv48-g8q6(-,medium)",
-   "GHSA-w3c4-957q-2jw4(-,medium)"
+   "GHSA-xwhm-9623-6r35(-,medium)"
   ],
   "contrib_n": 410,
   "lang": {
@@ -29,11 +29,11 @@
    "CSS": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -59,11 +59,11 @@
    "HTML": 0,
    "Go Template": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -87,11 +87,11 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -117,11 +117,11 @@
    "CSS": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }

@@ -29,11 +29,11 @@
    "C": 0,
    "Shell": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -56,11 +56,11 @@
    "Kotlin": 100,
    "CSS": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -85,11 +85,11 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261204",
    "release": "20261204",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -115,11 +115,11 @@
    "Swift": 11,
    "Java": 7
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261201",
    "release": "20261201",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -145,11 +145,11 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }

@@ -10,16 +10,16 @@
   "rel_none": false,
   "sec_n": 30,
   "sec_worst": "critical",
-  "sec_last": "2026-11-12",
+  "sec_last": "2026-12-01",
   "sec_ids": [
-   "GHSA-q2g2-67rp-2c5r(-,medium)",
-   "GHSA-xfwx-rhmm-rjqc(-,high)",
-   "GHSA-p835-fqv4-4x3m(-,medium)",
-   "GHSA-f3mw-f2qc-wh9m(-,medium)",
-   "GHSA-2739-q98r-hx72(-,medium)",
-   "GHSA-hf7q-6hwp-f6v2(-,high)",
-   "GHSA-3c7g-v5hv-wwv4(-,high)",
-   "GHSA-qv8m-h6gh-rj66(-,low)"
+   "GHSA-jqh7-c84w-36vf(CVE-2026-133451,medium)",
+   "GHSA-p55h-7x25-pp6g(CVE-2026-133454,medium)",
+   "GHSA-6f2g-95mv-mgwv(CVE-2026-129984,medium)",
+   "GHSA-wfr2-333w-xrqc(-,medium)",
+   "GHSA-458m-58gm-8cr9(CVE-2026-132254,medium)",
+   "GHSA-hwcj-243r-mp6x(CVE-2026-133450,medium)",
+   "GHSA-r833-g67j-55gc(-,medium)",
+   "GHSA-wmfr-wj7p-4v99(-,medium)"
   ],
   "contrib_n": 425,
   "lang": {
@@ -29,11 +29,11 @@
    "JavaScript": 0,
    "PLpgSQL": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -59,11 +59,11 @@
    "Python": 0,
    "PLpgSQL": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -81,11 +81,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -111,11 +111,11 @@
    "Shell": 0,
    "HTML": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }

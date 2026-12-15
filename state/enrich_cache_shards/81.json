@@ -8,18 +8,18 @@
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
-  "sec_n": 29,
+  "sec_n": 30,
   "sec_worst": "high",
-  "sec_last": "2026-11-04",
+  "sec_last": "2026-12-09",
   "sec_ids": [
-   "GHSA-mgmv-r532-pg36(-,medium)",
-   "GHSA-jp94-mmr3-2pvv(-,medium)",
-   "GHSA-5ppx-9jq6-6pmw(-,low)",
-   "GHSA-mfx5-pc32-32m8(-,high)",
-   "GHSA-r879-rxgj-3g75(-,medium)",
-   "GHSA-484x-x9m4-62cj(-,medium)",
-   "GHSA-7494-925c-rrxv(-,medium)",
-   "GHSA-m5vj-8mcw-82qx(-,high)"
+   "GHSA-h696-j8vf-685g(CVE-2026-148142,medium)",
+   "GHSA-985j-fggj-xw7r(CVE-2026-149781,medium)",
+   "GHSA-hhg5-78fg-8wp7(CVE-2026-148247,medium)",
+   "GHSA-mj96-6529-3cpf(CVE-2026-136641,low)",
+   "GHSA-wm3r-gc4c-q7qg(-,low)",
+   "GHSA-g87v-g79r-whvj(CVE-2026-136638,medium)",
+   "GHSA-p2q8-3252-77c3(-,low)",
+   "GHSA-gm2p-369w-rcgv(-,low)"
   ],
   "contrib_n": 475,
   "lang": {
@@ -29,11 +29,11 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -47,11 +47,13 @@
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 1,
-  "sec_worst": null,
-  "sec_last": "2026-11-10",
+  "sec_n": 3,
+  "sec_worst": "low",
+  "sec_last": "2026-11-18",
   "sec_ids": [
-   "GHSA-27x5-82hg-xwr6(-,medium)"
+   "GHSA-27x5-82hg-xwr6(-,medium)",
+   "GHSA-86hx-xv73-9qch(-,medium)",
+   "GHSA-9xv2-9567-rxrw(-,low)"
   ],
   "contrib_n": 26,
   "lang": {
@@ -61,11 +63,11 @@
    "CSS": 2,
    "PowerShell": 1
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -91,11 +93,11 @@
    "Python": 9,
    "Cython": 3
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -121,11 +123,11 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261210",
    "release": "20261210",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }

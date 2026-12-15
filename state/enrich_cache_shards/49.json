@@ -20,11 +20,11 @@
    "SCSS": 2,
    "Shell": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -50,11 +50,11 @@
    "CSS": 0,
    "Rust": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261023",
    "release": "20261023",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -68,10 +68,11 @@
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 3,
+  "sec_n": 4,
   "sec_worst": "high",
-  "sec_last": "2026-09-11",
+  "sec_last": "2026-12-08",
   "sec_ids": [
+   "GHSA-rhch-h54f-88x9(-,high)",
    "GHSA-jcfw-5whq-98j4(-,high)",
    "GHSA-64f6-3gqc-r926(CVE-2026-90777,high)",
    "GHSA-rvjf-ppg9-9rwg(-,high)"
@@ -84,11 +85,11 @@
    "MATLAB": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -107,11 +108,11 @@
    "Python": 97,
    "Dockerfile": 3
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -162,11 +163,11 @@
    "JavaScript": 10,
    "HTML": 1
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261030",
    "release": "20261030",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -192,11 +193,11 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261210",
    "release": "20261210",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -219,11 +220,11 @@
    "Python": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261127",
    "release": "20261127",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -243,11 +244,11 @@
    "Jupyter Notebook": 7,
    "Shell": 5
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -273,11 +274,11 @@
    "Shell": 1,
    "CSS": 1
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -5458,8 +5459,8 @@
   }
  },
  "healsdata/ai-training-opt-out": {
-  "commit_90d": 2,
-  "commit_7d": 2,
+  "commit_90d": 4,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -5470,10 +5471,10 @@
   "lang": {
    "HTML": 100
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261115",
-   "release": "20261115",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261115",
    "contrib": "20261115",
    "lang": "20261115"

@@ -17,11 +17,11 @@
    "Jupyter Notebook": 92,
    "Python": 8
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -47,11 +47,11 @@
    "Jupyter Notebook": 3,
    "Shell": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261029",
    "release": "20261029",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -75,11 +75,11 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261128",
    "release": "20261128",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -93,12 +93,18 @@
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
-  "sec_n": 2,
+  "sec_n": 12,
   "sec_worst": "critical",
-  "sec_last": "2026-10-30",
+  "sec_last": "2026-12-11",
   "sec_ids": [
-   "GHSA-7p86-8g3v-vgv9(CVE-2026-107204,critical)",
-   "GHSA-w5f2-9q9c-ff4h(CVE-2026-105192,critical)"
+   "GHSA-jg4p-wprm-8hph(-,medium)",
+   "GHSA-44q6-jx9c-gv4p(-,low)",
+   "GHSA-59pj-5774-xp3f(-,high)",
+   "GHSA-8rv9-xhqq-8vqg(-,high)",
+   "GHSA-xv3r-8wjc-26q5(-,high)",
+   "GHSA-4c7h-gxgm-3xqj(-,critical)",
+   "GHSA-799h-gjjf-wfm7(-,medium)",
+   "GHSA-7p86-8g3v-vgv9(CVE-2026-107204,critical)"
   ],
   "contrib_n": 369,
   "lang": {
@@ -108,11 +114,11 @@
    "C++": 2,
    "Cuda": 1
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -136,11 +142,11 @@
    "Starlark": 4,
    "Shell": 0
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261210",
    "release": "20261210",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -163,11 +169,11 @@
    "Python": 99,
    "Dockerfile": 1
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261026",
    "release": "20261026",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -192,11 +198,11 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }

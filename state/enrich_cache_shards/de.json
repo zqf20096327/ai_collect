@@ -24,11 +24,11 @@
    "CSS": 0,
    "PowerShell": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -51,11 +51,11 @@
    "Python": 100,
    "CSS": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -81,11 +81,11 @@
    "HTML": 0,
    "Rust": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -103,11 +103,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -129,11 +129,11 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261209",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261209",
    "release": "20261209",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -159,11 +159,11 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261023",
    "release": "20261023",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -181,11 +181,11 @@
   "lang": {
    "Jupyter Notebook": 100
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261023",
    "release": "20261023",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -211,11 +211,11 @@
    "Python": 0,
    "Shell": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -229,18 +229,18 @@
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 19,
+  "sec_n": 25,
   "sec_worst": "critical",
-  "sec_last": "2026-11-03",
+  "sec_last": "2026-11-28",
   "sec_ids": [
+   "GHSA-78x2-mgm6-3qgc(-,high)",
+   "GHSA-654h-g4xx-qpxj(-,high)",
+   "GHSA-jccq-v27v-rhjv(-,critical)",
+   "GHSA-v6ch-vpg9-38xq(-,medium)",
+   "GHSA-599m-2rw9-c28w(-,low)",
+   "GHSA-mhh2-32xg-4cpg(-,high)",
    "GHSA-vqhw-xhff-464q(-,high)",
-   "GHSA-2xfq-2j89-qc8j(-,high)",
-   "GHSA-v46x-w252-4793(-,medium)",
-   "GHSA-3gpx-vwr3-xvwx(-,high)",
-   "GHSA-4fpx-72j9-gwg3(-,high)",
-   "GHSA-2j3c-5vm9-xppx(-,high)",
-   "GHSA-83w4-crcp-3w4p(-,critical)",
-   "GHSA-2pq5-3q89-j7cc(CVE-2026-55615,high)"
+   "GHSA-2xfq-2j89-qc8j(-,high)"
   ],
   "contrib_n": 47,
   "lang": {
@@ -250,11 +250,11 @@
    "Dockerfile": 0,
    "HTML": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -276,11 +276,11 @@
    "HTML": 1,
    "HCL": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -306,11 +306,11 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }

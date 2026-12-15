@@ -20,11 +20,11 @@
    "Kotlin": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -46,11 +46,11 @@
    "JavaScript": 2,
    "TypeScript": 2
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -76,22 +76,22 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "potpie-ai/potpie": {
-  "commit_90d": 24,
-  "commit_7d": 2,
-  "rel_ver": "v2.0.1",
-  "rel_pub": "2026-08-31",
-  "rel_days": 99,
-  "rel_n90": 0,
+  "commit_90d": 54,
+  "commit_7d": 34,
+  "rel_ver": "v2.0.2",
+  "rel_pub": "2026-12-09",
+  "rel_days": 6,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -106,11 +106,11 @@
    "JavaScript": 1,
    "CSS": 0
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261208",
-   "release": "20261208",
-   "security": "20261115",
+   "commit": "20261215",
+   "release": "20261215",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -136,11 +136,11 @@
    "Makefile": 1,
    "Jupyter Notebook": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261205",
    "release": "20261205",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -257,11 +257,11 @@
   }
  },
  "nanaism/yomiyasu": {
-  "commit_90d": 84,
+  "commit_90d": 86,
   "commit_7d": 2,
-  "rel_ver": "v3.4.1",
-  "rel_pub": "2026-11-25",
-  "rel_days": 13,
+  "rel_ver": "v3.5.1",
+  "rel_pub": "2026-12-10",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -273,10 +273,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261208",
-   "release": "20261208",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

@@ -16,11 +16,11 @@
    "Shell": 3,
    "JavaScript": 2
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261210",
    "release": "20261210",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -46,11 +46,11 @@
    "JavaScript": 2,
    "Shell": 2
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -69,11 +69,11 @@
    "TypeScript": 98,
    "JavaScript": 2
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -99,11 +99,11 @@
    "TypeScript": 8,
    "JavaScript": 3
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261127",
    "release": "20261127",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -129,11 +129,11 @@
    "Dockerfile": 0,
    "Go Template": 0
   },
-  "enriched_at": "20261209",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261209",
    "release": "20261209",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }

@@ -1,10 +1,10 @@
 {
  "voicepaw/so-vits-svc-fork": {
-  "commit_7d": 0,
-  "commit_90d": 51,
+  "commit_7d": 1,
+  "commit_90d": 42,
   "rel_ver": "v4.3.0",
   "rel_pub": "2026-11-08",
-  "rel_days": 30,
+  "rel_days": 37,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -20,11 +20,11 @@
    "Nix": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261208",
-   "release": "20261208",
-   "security": "20261115",
+   "commit": "20261215",
+   "release": "20261215",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -70,11 +70,11 @@
    "Python": 95,
    "Jupyter Notebook": 5
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -100,11 +100,11 @@
    "Makefile": 0,
    "PLpgSQL": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -1315,15 +1315,15 @@
   "sec_ids": [],
   "contrib_n": 3,
   "lang": {},
-  "enriched_at": "20261208",
+  "enriched_at": "20261215",
   "dim_ts": {
    "release": "20261208",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261115"
+   "commit": "20261215"
   },
-  "commit_90d": 13,
+  "commit_90d": 17,
   "commit_7d": 0
  },
  "Pyenb/Ollama-models": {

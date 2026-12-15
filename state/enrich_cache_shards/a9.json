@@ -18,11 +18,11 @@
    "JavaScript": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -36,10 +36,13 @@
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 0,
-  "sec_worst": null,
-  "sec_last": null,
-  "sec_ids": [],
+  "sec_n": 2,
+  "sec_worst": "high",
+  "sec_last": "2026-11-23",
+  "sec_ids": [
+   "GHSA-wp6h-6xxh-g8fp(-,high)",
+   "GHSA-r7cq-p8qg-7h3w(-,high)"
+  ],
   "contrib_n": 345,
   "lang": {
    "Python": 99,
@@ -48,11 +51,11 @@
    "Jinja": 0,
    "Shell": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -101,11 +104,11 @@
    "Lua": 0,
    "GDB": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -128,11 +131,11 @@
    "Kotlin": 96,
    "Python": 4
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261109",
    "release": "20261109",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }

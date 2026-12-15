@@ -8,28 +8,28 @@
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 21,
+  "sec_n": 24,
   "sec_worst": "high",
-  "sec_last": "2026-11-13",
+  "sec_last": "2026-12-11",
   "sec_ids": [
+   "GHSA-h946-hr6q-9m5x(-,high)",
+   "GHSA-3gf9-fm9h-4f37(-,medium)",
    "GHSA-qf2q-rc6x-4rhh(-,high)",
+   "GHSA-475j-cmcq-vxrg(-,medium)",
    "GHSA-696p-p8vv-3jjf(-,high)",
    "GHSA-jw42-f3rr-4cc3(CVE-2026-107212,high)",
    "GHSA-r7x5-4969-99p7(CVE-2026-107213,medium)",
-   "GHSA-mx22-3794-2vpv(CVE-2026-107211,medium)",
-   "GHSA-x2q3-8cjh-766f(CVE-2026-107215,high)",
-   "GHSA-wp2g-vpjj-g53r(CVE-2026-107216,high)",
-   "GHSA-c85p-xxjj-2r75(CVE-2026-107217,high)"
+   "GHSA-mx22-3794-2vpv(CVE-2026-107211,medium)"
   ],
   "contrib_n": 331,
   "lang": {
    "Go": 100
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -45,11 +45,11 @@
   "sec_ids": [],
   "contrib_n": 10,
   "lang": {},
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -69,11 +69,11 @@
    "Python": 26,
    "Shell": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -109,12 +109,12 @@
   }
  },
  "moltis-org/moltis": {
-  "commit_7d": 21,
-  "commit_90d": 50,
+  "commit_7d": 25,
+  "commit_90d": 64,
   "rel_ver": "20261023.01",
   "rel_pub": "2026-10-23",
-  "rel_days": 46,
-  "rel_n90": 3,
+  "rel_days": 53,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 2,
@@ -132,10 +132,10 @@
    "JavaScript": 4,
    "Swift": 2
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261208",
-   "release": "20261208",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

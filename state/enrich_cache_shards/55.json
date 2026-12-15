@@ -50,11 +50,11 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -77,11 +77,11 @@
    "Python": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261205",
    "release": "20261205",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -97,11 +97,11 @@
   "sec_ids": [],
   "contrib_n": 47,
   "lang": {},
-  "enriched_at": "20261116",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261116",
    "release": "20261116",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -127,11 +127,11 @@
    "TypeScript": 2,
    "Shell": 1
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -154,11 +154,11 @@
    "Python": 96,
    "Shell": 4
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -180,11 +180,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261027",
    "release": "20261027",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -5045,11 +5045,11 @@
   }
  },
  "mvanhorn/last30days-skill": {
-  "commit_90d": 500,
-  "commit_7d": 57,
-  "rel_ver": "v4.9.0",
-  "rel_pub": "2026-12-02",
-  "rel_days": 6,
+  "commit_90d": 544,
+  "commit_7d": 70,
+  "rel_ver": "v4.10.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -5064,10 +5064,10 @@
    "Go": 2,
    "Shell": 0
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261208",
-   "release": "20261208",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261124",
    "contrib": "20261124",
    "lang": "20261124"

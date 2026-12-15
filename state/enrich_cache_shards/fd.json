@@ -13,11 +13,11 @@
    "JavaScript": 84,
    "Python": 16
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261112",
    "release": "20261112",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -39,11 +39,11 @@
    "HTML": 7,
    "Inno Setup": 2
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -65,11 +65,11 @@
    "CMake": 0,
    "Handlebars": 0
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261208",
    "release": "20261208",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -274,11 +274,11 @@
  },
  "agents-flex/agents-flex": {
   "commit_90d": 135,
-  "commit_7d": 1,
-  "rel_ver": "v2.3.2",
-  "rel_pub": "2026-10-28",
-  "rel_days": 41,
-  "rel_n90": 2,
+  "commit_7d": 10,
+  "rel_ver": "v2.3.3",
+  "rel_pub": "2026-12-10",
+  "rel_days": 5,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -289,10 +289,10 @@
   "lang": {
    "Java": 100
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261208",
-   "release": "20261208",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4447,7 +4447,7 @@
   }
  },
  "oil-oil/codex": {
-  "commit_90d": 4,
+  "commit_90d": 6,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -4461,10 +4461,10 @@
    "Shell": 43,
    "Python": 8
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261115",
-   "release": "20261115",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261115",
    "contrib": "20261115",
    "lang": "20261115"

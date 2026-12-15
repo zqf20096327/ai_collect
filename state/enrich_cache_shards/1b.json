@@ -20,11 +20,11 @@
    "HTML": 1,
    "Shell": 1
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -50,11 +50,11 @@
    "Python": 1,
    "PowerShell": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -70,11 +70,11 @@
   "sec_ids": [],
   "contrib_n": 97,
   "lang": {},
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261113",
    "release": "20261113",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -100,11 +100,11 @@
    "Jupyter Notebook": 1,
    "Kotlin": 1
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -166,11 +166,11 @@
   }
  },
  "GoogleCloudPlatform/asl-ml-immersion": {
-  "commit_7d": 0,
-  "commit_90d": 33,
+  "commit_7d": 18,
+  "commit_90d": 68,
   "rel_ver": "keras3",
   "rel_pub": "2026-01-14",
-  "rel_days": 328,
+  "rel_days": 335,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -186,10 +186,10 @@
    "HTML": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261208",
-   "release": "20261208",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4345,11 +4345,11 @@
   }
  },
  "david-xinyuwei/david-share": {
-  "commit_90d": 342,
-  "commit_7d": 15,
+  "commit_90d": 393,
+  "commit_7d": 129,
   "rel_ver": "audio-assets-v1",
   "rel_pub": "2026-05-13",
-  "rel_days": 186,
+  "rel_days": 216,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -4365,10 +4365,10 @@
    "Shell": 1,
    "PowerShell": 1
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261115",
-   "release": "20261115",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261115",
    "contrib": "20261115",
    "lang": "20261115"

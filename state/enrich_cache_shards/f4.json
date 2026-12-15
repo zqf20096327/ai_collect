@@ -16,11 +16,11 @@
    "Jupyter Notebook": 1,
    "Swift": 1
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261029",
    "release": "20261029",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -44,11 +44,11 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -74,11 +74,11 @@
    "NSIS": 0,
    "PowerShell": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -101,11 +101,11 @@
    "Python": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -127,11 +127,11 @@
    "Jinja": 1,
    "Shell": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -157,11 +157,11 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261214",
    "release": "20261214",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -175,11 +175,18 @@
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
-  "sec_n": 1,
+  "sec_n": 17,
   "sec_worst": "high",
-  "sec_last": "2026-08-27",
+  "sec_last": "2026-12-08",
   "sec_ids": [
-   "GHSA-mfh4-cxj2-jc9p(-,high)"
+   "GHSA-8v44-9595-6r7p(-,medium)",
+   "GHSA-86h2-j5rx-38r8(-,high)",
+   "GHSA-qh9j-c94h-5v9j(-,high)",
+   "GHSA-24h3-7h66-q825(-,medium)",
+   "GHSA-r249-9q84-w446(-,high)",
+   "GHSA-7rqj-2648-c855(-,medium)",
+   "GHSA-47gj-jw63-656h(-,medium)",
+   "GHSA-f3pg-9hj4-wmcw(-,medium)"
   ],
   "contrib_n": 58,
   "lang": {
@@ -189,11 +196,11 @@
    "Rust": 0,
    "Shell": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }

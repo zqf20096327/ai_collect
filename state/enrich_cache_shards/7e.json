@@ -18,11 +18,11 @@
    "Dockerfile": 0,
    "Mako": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -38,16 +38,16 @@
   "rel_none": false,
   "sec_n": 30,
   "sec_worst": "critical",
-  "sec_last": "2026-10-26",
+  "sec_last": "2026-11-15",
   "sec_ids": [
-   "GHSA-fg9w-wfp5-j933(-,medium)",
-   "GHSA-59f9-gqg8-mqpj(-,medium)",
-   "GHSA-v8f3-6phw-6mh9(-,high)",
-   "GHSA-r53h-rw34-8h97(-,high)",
-   "GHSA-89p3-fcch-88ph(-,high)",
+   "GHSA-fg9w-wfp5-j933(CVE-2026-126295,medium)",
+   "GHSA-59f9-gqg8-mqpj(CVE-2026-126296,medium)",
+   "GHSA-v8f3-6phw-6mh9(CVE-2026-126297,high)",
+   "GHSA-r53h-rw34-8h97(CVE-2026-126298,high)",
+   "GHSA-89p3-fcch-88ph(CVE-2026-126299,high)",
    "GHSA-7mxv-7h3q-9324(CVE-2026-128134,high)",
-   "GHSA-ffr9-mgrr-wcvr(-,medium)",
-   "GHSA-gpwc-27cw-rh9r(-,medium)"
+   "GHSA-wr3g-j6qj-xpgh(CVE-2026-128135,high)",
+   "GHSA-ffr9-mgrr-wcvr(CVE-2026-126300,medium)"
   ],
   "contrib_n": 368,
   "lang": {
@@ -57,11 +57,11 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261208",
    "release": "20261208",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -79,11 +79,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -103,11 +103,11 @@
    "Shell": 12,
    "Makefile": 2
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }

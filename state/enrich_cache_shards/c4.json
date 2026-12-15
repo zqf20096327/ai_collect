@@ -20,11 +20,11 @@
    "TypeScript": 2,
    "C++": 1
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261119",
    "release": "20261119",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -76,11 +76,11 @@
    "Shell": 2,
    "C++": 1
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261112",
    "release": "20261112",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }

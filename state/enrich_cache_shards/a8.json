@@ -13,11 +13,11 @@
    "Jupyter Notebook": 99,
    "Python": 1
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -42,11 +42,11 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261202",
    "release": "20261202",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -78,11 +78,11 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -105,11 +105,11 @@
    "Shell": 77,
    "JavaScript": 23
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261206",
    "release": "20261206",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -153,29 +153,29 @@
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 23,
+  "sec_n": 27,
   "sec_worst": "critical",
-  "sec_last": "2026-11-09",
+  "sec_last": "2026-12-09",
   "sec_ids": [
+   "GHSA-q8w9-f97w-q5j5(-,medium)",
+   "GHSA-rrhx-q7vg-p5jc(-,medium)",
+   "GHSA-rqj5-pgwc-mwjx(-,medium)",
+   "GHSA-v993-rc79-g9xf(-,medium)",
    "GHSA-gpj4-f8p7-cg2v(-,medium)",
    "GHSA-g84x-r4rx-gp3v(-,medium)",
    "GHSA-xw9m-c2v4-2hhq(-,medium)",
-   "GHSA-pwqg-v6rw-x2xh(-,medium)",
-   "GHSA-px2f-qx58-w2qr(-,medium)",
-   "GHSA-5px3-v5xm-4jhw(-,low)",
-   "GHSA-5p2h-j6m4-5fm2(-,medium)",
-   "GHSA-mvpx-mwxr-g2f5(-,low)"
+   "GHSA-pwqg-v6rw-x2xh(-,medium)"
   ],
   "contrib_n": 10,
   "lang": {
    "Python": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }

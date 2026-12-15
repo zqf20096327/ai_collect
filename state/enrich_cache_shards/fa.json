@@ -23,11 +23,11 @@
    "Dockerfile": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -53,11 +53,11 @@
    "Jupyter Notebook": 1,
    "C": 1
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261114",
    "release": "20261114",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -71,23 +71,26 @@
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 3,
+  "sec_n": 6,
   "sec_worst": "high",
-  "sec_last": "2026-11-12",
+  "sec_last": "2026-12-03",
   "sec_ids": [
+   "GHSA-8p9v-qgqh-6xwv(-,high)",
    "GHSA-rgv5-2x4x-jgc7(-,low)",
    "GHSA-hgj5-x5w4-c86q(-,high)",
+   "GHSA-w2p8-4wh4-8cqg(-,medium)",
+   "GHSA-6v5g-vq9r-jrff(-,high)",
    "GHSA-vrxg-gm77-7q5g(CVE-2026-48989,high)"
   ],
   "contrib_n": 56,
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -122,11 +125,11 @@
    "TypeScript": 3,
    "Shell": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -157,11 +160,11 @@
    "HTML": 0,
    "CSS": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }

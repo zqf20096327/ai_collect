@@ -26,11 +26,11 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -98,11 +98,11 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -116,10 +116,12 @@
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
-  "sec_n": 0,
+  "sec_n": 1,
   "sec_worst": null,
-  "sec_last": null,
-  "sec_ids": [],
+  "sec_last": "2026-12-05",
+  "sec_ids": [
+   "GHSA-g685-p4v7-x6j9(-,medium)"
+  ],
   "contrib_n": 18,
   "lang": {
    "C#": 97,
@@ -128,11 +130,11 @@
    "Python": 0,
    "Shell": 0
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261210",
    "release": "20261210",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -157,11 +159,11 @@
    "Starlark": 1,
    "Shell": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261114",
    "release": "20261114",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -2192,15 +2194,15 @@
    "JavaScript": 89,
    "TypeScript": 11
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261215",
   "dim_ts": {
    "release": "20261128",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021",
-   "commit": "20261115"
+   "commit": "20261215"
   },
-  "commit_90d": 0,
+  "commit_90d": 72,
   "commit_7d": 0
  },
  "LOVE-DOCTOR/MultiTrain": {

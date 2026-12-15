@@ -25,11 +25,11 @@
    "Java": 3,
    "PHP": 2
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -55,11 +55,11 @@
    "JavaScript": 0,
    "Astro": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -81,11 +81,11 @@
    "CSS": 6,
    "HTML": 4
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -111,11 +111,11 @@
    "CSS": 4,
    "HCL": 1
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261130",
    "release": "20261130",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -182,11 +182,11 @@
    "Jinja": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -212,11 +212,11 @@
    "CMake": 3,
    "Scala": 2
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -230,13 +230,18 @@
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 3,
+  "sec_n": 30,
   "sec_worst": "high",
-  "sec_last": "2026-10-23",
+  "sec_last": "2026-12-07",
   "sec_ids": [
-   "GHSA-pm5r-23wh-2j8m(-,high)",
-   "GHSA-wv3h-cwgv-4gf4(-,medium)",
-   "GHSA-9m3q-66qm-h7xr(-,high)"
+   "GHSA-2rgm-m6vw-hv4m(-,medium)",
+   "GHSA-mw8x-qpw6-xjc7(-,high)",
+   "GHSA-fcq9-c7x9-846h(-,low)",
+   "GHSA-wp9j-mg3x-9r84(-,low)",
+   "GHSA-3xjp-33jv-33mf(-,low)",
+   "GHSA-3mp3-69vg-875m(-,low)",
+   "GHSA-8jjf-q872-jm37(-,low)",
+   "GHSA-5vf8-p3vw-j4x2(-,low)"
   ],
   "contrib_n": 55,
   "lang": {
@@ -246,11 +251,11 @@
    "C": 0,
    "HTML": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -276,11 +281,11 @@
    "HTML": 2,
    "JavaScript": 2
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }

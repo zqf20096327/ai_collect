@@ -29,11 +29,11 @@
    "Starlark": 4,
    "HTML": 4
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -47,10 +47,11 @@
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 1,
+  "sec_n": 2,
   "sec_worst": "critical",
-  "sec_last": "2026-11-09",
+  "sec_last": "2026-12-14",
   "sec_ids": [
+   "GHSA-xffh-vgvr-5fpf(-,medium)",
    "GHSA-gfv3-m769-5xm3(CVE-2026-53998,critical)"
   ],
   "contrib_n": 247,
@@ -61,11 +62,11 @@
    "C": 1,
    "Shell": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -85,11 +86,11 @@
    "Ruby": 24,
    "SCSS": 4
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261203",
    "release": "20261203",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -103,18 +104,18 @@
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 18,
+  "sec_n": 27,
   "sec_worst": "critical",
-  "sec_last": "2026-10-15",
+  "sec_last": "2026-11-20",
   "sec_ids": [
-   "GHSA-vm9c-7j6g-c7mm(-,high)",
-   "GHSA-8f32-8649-rv87(-,high)",
-   "GHSA-x6pr-233j-x5cw(-,critical)",
-   "GHSA-wvpx-5qmp-46g3(-,high)",
-   "GHSA-2wx3-8x3w-r8qv(-,high)",
-   "GHSA-873f-pvrv-4x83(-,high)",
-   "GHSA-636w-j999-g7x5(-,high)",
-   "GHSA-h89g-r5pc-wxfm(-,high)"
+   "GHSA-f45g-w7qf-g6cv(-,high)",
+   "GHSA-987m-fcvp-pfxm(-,high)",
+   "GHSA-95v4-gm26-h6xf(-,high)",
+   "GHSA-8wp8-g6wq-2m6r(-,high)",
+   "GHSA-jx6w-46x8-v3r5(-,medium)",
+   "GHSA-9hf8-cr88-f7wg(-,medium)",
+   "GHSA-vq3w-pqfr-2w2r(-,high)",
+   "GHSA-4724-w94g-2rfp(-,high)"
   ],
   "contrib_n": 312,
   "lang": {
@@ -124,11 +125,11 @@
    "Shell": 0,
    "C": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -154,11 +155,11 @@
    "Go": 1,
    "Shell": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -450,11 +451,11 @@
   }
  },
  "cyberkaida/reverse-engineering-assistant": {
-  "commit_7d": 1,
-  "commit_90d": 37,
+  "commit_7d": 16,
+  "commit_90d": 52,
   "rel_ver": "v7.3.2",
   "rel_pub": "2026-11-13",
-  "rel_days": 25,
+  "rel_days": 32,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -469,10 +470,10 @@
    "HTML": 2,
    "Shell": 2
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261208",
-   "release": "20261208",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261208",
    "contrib": "20261017",
    "lang": "20261017"

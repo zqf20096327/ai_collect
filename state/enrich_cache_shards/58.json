@@ -16,11 +16,11 @@
    "TypeScript": 12,
    "Zig": 6
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -34,10 +34,11 @@
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 7,
+  "sec_n": 8,
   "sec_worst": "high",
-  "sec_last": "2026-11-13",
+  "sec_last": "2026-12-08",
   "sec_ids": [
+   "GHSA-33f4-c629-8hg9(-,medium)",
    "GHSA-j6gr-wg5x-mjp6(-,high)",
    "GHSA-w282-8r74-gfh7(-,high)",
    "GHSA-x26r-q47j-v6q3(-,high)",
@@ -54,11 +55,11 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -80,11 +81,11 @@
    "C++": 6,
    "Dockerfile": 1
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -112,11 +113,11 @@
   }
  },
  "meizhong986/WhisperJAV": {
-  "commit_7d": 0,
-  "commit_90d": 1734,
-  "rel_ver": "v1.10.3",
-  "rel_pub": "2026-11-27",
-  "rel_days": 11,
+  "commit_7d": 16,
+  "commit_90d": 1612,
+  "rel_ver": "v1.10.4",
+  "rel_pub": "2026-12-14",
+  "rel_days": 1,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -132,10 +133,10 @@
    "Batchfile": 2,
    "HTML": 2
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261208",
-   "release": "20261208",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

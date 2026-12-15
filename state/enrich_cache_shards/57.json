@@ -16,11 +16,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -72,11 +72,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -98,11 +98,11 @@
    "JavaScript": 1,
    "CSS": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -118,11 +118,11 @@
   "sec_ids": [],
   "contrib_n": 15,
   "lang": {},
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -136,18 +136,18 @@
   "rel_n90": 10,
   "rel_pre": true,
   "rel_none": false,
-  "sec_n": 16,
+  "sec_n": 19,
   "sec_worst": "critical",
-  "sec_last": "2026-11-09",
+  "sec_last": "2026-12-14",
   "sec_ids": [
+   "GHSA-gpr8-w65q-f6xj(-,medium)",
+   "GHSA-4xw4-fh3h-v7rr(-,medium)",
+   "GHSA-hr4h-p68x-58j7(-,low)",
    "GHSA-2xvq-gg9f-54p9(-,medium)",
    "GHSA-qcp3-r37v-7p8j(-,high)",
    "GHSA-ppqq-957g-9jpc(-,high)",
    "GHSA-jp7h-6782-g32q(-,high)",
-   "GHSA-7p46-fxpg-cwm7(-,high)",
-   "GHSA-49gw-4r68-7f6c(-,high)",
-   "GHSA-gvhg-w5hf-g282(-,high)",
-   "GHSA-q2wh-fx2h-rqfh(-,high)"
+   "GHSA-7p46-fxpg-cwm7(-,high)"
   ],
   "contrib_n": 107,
   "lang": {
@@ -156,11 +156,11 @@
    "ANTLR": 0,
    "Shell": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }

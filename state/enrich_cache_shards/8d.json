@@ -10,16 +10,16 @@
   "rel_none": false,
   "sec_n": 30,
   "sec_worst": "high",
-  "sec_last": "2026-11-02",
+  "sec_last": "2026-12-11",
   "sec_ids": [
-   "GHSA-qrj2-j723-m6w8(-,medium)",
-   "GHSA-vvpg-rrww-wpmh(CVE-2026-115917,low)",
-   "GHSA-8397-8qf6-f2gm(CVE-2026-115913,medium)",
-   "GHSA-h3rc-j82p-2c3h(CVE-2026-115915,high)",
-   "GHSA-6cxc-2vcg-w5qc(-,low)",
-   "GHSA-q97c-p368-75c4(CVE-2026-115916,medium)",
-   "GHSA-gq5q-89c7-vhvx(CVE-2026-115914,medium)",
-   "GHSA-894j-wg8m-63h8(-,medium)"
+   "GHSA-gv8j-phr2-6gr4(-,medium)",
+   "GHSA-jpvv-4c84-3hx8(-,medium)",
+   "GHSA-8gqf-xp94-xwp3(-,medium)",
+   "GHSA-6gwm-4grm-wq99(-,medium)",
+   "GHSA-v5c4-454r-m8p8(-,medium)",
+   "GHSA-fvgp-xmvm-6fr7(-,medium)",
+   "GHSA-724g-248r-xq53(-,medium)",
+   "GHSA-f5pj-75hm-7f5c(-,medium)"
   ],
   "contrib_n": 453,
   "lang": {
@@ -29,11 +29,11 @@
    "C++": 3,
    "Shell": 1
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -57,11 +57,11 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -77,16 +77,16 @@
   "rel_none": false,
   "sec_n": 30,
   "sec_worst": "critical",
-  "sec_last": "2026-11-08",
+  "sec_last": "2026-12-14",
   "sec_ids": [
-   "GHSA-3mh6-qf3v-q6cr(-,medium)",
-   "GHSA-h4v2-5hq4-wc2g(-,high)",
-   "GHSA-ph25-cg2g-62cf(-,high)",
-   "GHSA-vw4q-c6px-w5p3(-,high)",
-   "GHSA-45rj-2wq9-r9mr(-,high)",
-   "GHSA-wv8h-9mm4-9h33(-,medium)",
-   "GHSA-m7mf-jvqh-8wwh(-,high)",
-   "GHSA-ch82-q8wq-2gfv(-,high)"
+   "GHSA-h54f-h7c8-5h3p(-,high)",
+   "GHSA-9x3q-3qxm-52wc(-,high)",
+   "GHSA-9858-rpw8-pwhq(-,high)",
+   "GHSA-wq92-4gf6-mmvx(-,high)",
+   "GHSA-hjmx-rwp2-gcjj(-,high)",
+   "GHSA-g83m-h25x-x2xf(-,critical)",
+   "GHSA-c5rq-2h48-x4m6(-,high)",
+   "GHSA-phpx-q9xf-793w(-,medium)"
   ],
   "contrib_n": 50,
   "lang": {
@@ -95,11 +95,11 @@
    "Shell": 2,
    "Pug": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -125,11 +125,11 @@
    "CSS": 0,
    "Vue": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -155,11 +155,11 @@
    "Python": 1,
    "Shell": 0
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261210",
    "release": "20261210",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -177,11 +177,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -207,11 +207,11 @@
    "JavaScript": 1,
    "SCSS": 1
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -3597,16 +3597,16 @@
    "PLpgSQL": 1,
    "SCSS": 1
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261215",
   "dim_ts": {
    "release": "20261122",
    "security": "20261023",
    "contrib": "20261023",
    "lang": "20261023",
-   "commit": "20261115"
+   "commit": "20261215"
   },
-  "commit_90d": 380,
-  "commit_7d": 34
+  "commit_90d": 603,
+  "commit_7d": 136
  },
  "Serhii2009/ml_fundamentals_challenge": {
   "rel_ver": null,

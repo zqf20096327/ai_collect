@@ -19,11 +19,11 @@
    "Makefile": 1,
    "Dockerfile": 1
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261016",
    "release": "20261016",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -49,11 +49,11 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261209",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261209",
    "release": "20261209",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -79,11 +79,11 @@
    "CSS": 1,
    "HTML": 1
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -97,10 +97,14 @@
   "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 2,
+  "sec_n": 6,
   "sec_worst": "high",
-  "sec_last": "2026-10-01",
+  "sec_last": "2026-11-19",
   "sec_ids": [
+   "GHSA-7934-7p2w-8fg6(-,low)",
+   "GHSA-wmxg-px3w-f825(-,medium)",
+   "GHSA-j8wx-w55h-8r75(-,low)",
+   "GHSA-w2q2-968q-vrxj(-,low)",
    "GHSA-9f49-hqpf-c849(-,medium)",
    "GHSA-63h4-gvp4-r26g(-,high)"
   ],
@@ -112,11 +116,11 @@
    "CSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -138,11 +142,11 @@
    "Dockerfile": 5,
    "HTML": 1
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261208",
    "release": "20261208",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
@@ -168,11 +172,11 @@
    "CSS": 1,
    "HTML": 1
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261115",
+   "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
