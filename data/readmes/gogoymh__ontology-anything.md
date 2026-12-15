@@ -252,8 +252,9 @@ The tuned regimes below were calibrated on one benchmark schema (`Person`, `Orga
 - Every fact needs its quote in the source, and a relation's quote (or its sentence) must name both ends. Reversed edges are flipped, one repair call fills missing required properties, and anything that still breaks the schema goes to `held` as `schema_violation`.
 - Two current values for a one-to-one or many-to-one slot, or two values for one property, are not settled by a guess: both go to `held` as `conflict` with their quotes (for a property, the later value is kept and the other is shown). `valid_from` / `valid_until` keep past relations beside current ones.
 - Chunks and document parts merge on your `keys` and `unique` properties, so the same order or SKU is one node. Later chunks are told the names found so far, a surname alone merges into the one full name it belongs to, an entity named only by a pronoun is held as `unresolved_reference`, and ids are hashes of type and key, the same in every document.
+- Give employees `keys: [employee_id]` and two people named Alex Kim keep separate departments, even across CSV files. Composite keys such as `[name, office]` match only when every field matches. A name or alias can fill a gap when there’s one match. If two records disagree on a key or a `unique` property, the engine keeps them separate.
 - A table whose headers are one type's properties is read with zero model calls: units in headers (`Price (USD)`), totals rows skipped, other-type columns become entities and relations, and pivot tables are unpivoted. A reply cut off at the output limit splits its chunk in half and retries; a part that still fails is held as `chunk_failed` with its character range, and the CLI exits with status `3`.
-- Schemas come as YAML or JSON, or straight from the ontology or database you already have: Turtle, N-Triples, RDF/XML (`pizza.owl`, `wine.rdf`), JSON-LD, OWL/XML, OWL 2 Functional Syntax, Manchester OWL Syntax, SQL DDL and JSON Schema. The format is read from the content, not the extension, and every one lands in the same schema: in SQL DDL a table is an entity type, a column a property, `PRIMARY KEY` the key, `FOREIGN KEY ... REFERENCES` a many-to-one relation named after the column, `CHECK (col IN (...))` an enum and PostgreSQL `INHERITS` a subtype; in JSON Schema each `$defs` object is an entity type, a `$ref` a relation (one-to-many inside an array), `allOf` with a `$ref` the parent, `enum` an enum and `x-key` the key. A misspelled key fails with the closest known one (`unknown key 'cardinalty' (did you mean 'cardinality'?)`), `subclass_of` passes properties and relation ends down to subtypes, and `iri` / `same_as` tie a type to a public vocabulary. OWL rules are kept: `owl:disjointWith` and `owl:AllDisjointClasses` become `disjoint_with`, `owl:equivalentClass` / `owl:sameAs` / `owl:equivalentProperty` to a named term become `same_as`, `owl:hasKey` sets `keys`, `owl:oneOf` on a datatype range sets `enum_values`, a QUDT or schema.org unit sets `unit`, `owl:InverseFunctionalProperty` sets cardinality, and `owl:IrreflexiveProperty` and cardinality restrictions become `constraints`. What the schema still cannot hold (`owl:inverseOf`, a class defined by an `owl:Restriction`, SHACL shapes, SQL triggers, JSON Schema `oneOf`) is printed on stderr and listed in `meta.warnings` by kind, count and target.
+- Schemas come as YAML or JSON, or straight from the ontology or database you already have: Turtle, N-Triples, RDF/XML (`pizza.owl`, `wine.rdf`), JSON-LD, OWL/XML, OWL 2 Functional Syntax, Manchester OWL Syntax, SQL DDL, JSON Schema and GraphQL SDL (`.graphql`, `.gql`). The format is read from the content, not the extension, and every one lands in the same schema: in SQL DDL a table is an entity type, a column a property, `PRIMARY KEY` the key, `FOREIGN KEY ... REFERENCES` a many-to-one relation named after the column, `CHECK (col IN (...))` an enum and PostgreSQL `INHERITS` a subtype; in JSON Schema each `$defs` object is an entity type, a `$ref` a relation (one-to-many inside an array), `allOf` with a `$ref` the parent, `enum` an enum and `x-key` the key; in GraphQL SDL `type` and `interface` become entity types, `implements` and `union` set `subclass_of`, `enum` sets `enum_values`, `ID!` / `@key` / `@unique` set `keys`, and object-typed fields become relations (`many_to_one` or `many_to_many` for lists). A misspelled key fails with the closest known one (`unknown key 'cardinalty' (did you mean 'cardinality'?)`), `subclass_of` passes properties and relation ends down to subtypes, and `iri` / `same_as` tie a type to a public vocabulary. OWL rules are kept: `owl:disjointWith` and `owl:AllDisjointClasses` become `disjoint_with`, `owl:equivalentClass` / `owl:sameAs` / `owl:equivalentProperty` to a named term become `same_as`, `owl:hasKey` sets `keys`, `owl:oneOf` on a datatype range sets `enum_values`, a QUDT or schema.org unit sets `unit`, `owl:InverseFunctionalProperty` sets cardinality, and `owl:IrreflexiveProperty` and cardinality restrictions become `constraints`. What the schema still cannot hold (`owl:inverseOf`, a class defined by an `owl:Restriction`, SHACL shapes, SQL triggers, JSON Schema `oneOf`, GraphQL `input`/`scalar`/`directive`) is printed on stderr and listed in `meta.warnings` by kind, count and target.
 
 ```yaml
 entity_types:
@@ -633,7 +634,7 @@ meeting.txt · diagram.png · standup.wav · demo.mp4
 | `glossary` | `save_glossary` | Abbreviations and jargon |
 | `source` | `source` of `add_records`, `save_concept`, `save_passages` | Where every fact came from |
 
-**A versioned contract.** Every `auto_ontology_mcp` response carries `meta.contract: "auto-ontology-mcp"` and `meta.contract_version: "1.3"` (1.1 adds lineage notes and `source.tags`; 1.2 adds the schema on the entity Terms and lists in `meta.warnings` what the store cannot keep; 1.3 adds `define_entity.ontology` for type-level rules, column `key` and `constraints`, `source.authority` when `source.tags` contains `authority`, record `_valid_from` / `_valid_until` metadata, and narrows `meta.warnings` to rules the store still drops such as non-ref relation cardinality and relation-level constraints; every older field is unchanged). [`tests/aom_contract.rs`](tests/aom_contract.rs) checks each emitted object against the real argument schemas of `define_entity`, `add_records`, `save_concept`, `save_passages` and `save_glossary`, copied from the auto-ontology-mcp repository into `tests/fixtures/aom/`, and checks that the same company named in two different documents gets the same key and the same id.
+**A versioned contract.** Every `auto_ontology_mcp` response carries `meta.contract: "auto-ontology-mcp"` and `meta.contract_version: "1.3"` (1.1 adds lineage notes and `source.tags`; 1.2 adds the schema on the entity Terms and lists in `meta.warnings` what the store cannot keep; 1.3 adds `define_entity.ontology` for type-level rules, column `key` and `constraints`, `source.authority` when `source.tags` contains `authority`, `source.uri` from `--source-uri` / `options.source_uri` / URL inputs / `source.tags.uri`, record `_valid_from` / `_valid_until` metadata, and narrows `meta.warnings` to rules the store still drops such as non-ref relation cardinality and relation-level constraints; every older field is unchanged). [`tests/aom_contract.rs`](tests/aom_contract.rs) checks each emitted object against the real argument schemas of `define_entity`, `add_records`, `save_concept`, `save_passages`, `save_glossary` and `ingest_ontology_anything`, copied from the auto-ontology-mcp repository into `tests/fixtures/aom/`, verifies the `trilogy.parse_payload` ingestion invariants, and checks that the same company named in two different documents gets the same key and the same id.
 
 **Keys it already knows.** Pass the entities your store already holds and the same thing comes back under the same name and key, whatever the document called it:
 
@@ -651,17 +652,31 @@ ontology-anything extract minutes.pdf --known-entities known.yaml -f auto_ontolo
 
 Over HTTP and gRPC the same list goes in `"known_entities"` of the options. Both `--known-entities` and API `"known_entities"` also unwrap `export_ontology(known_entities=true)` tool replies (`{"format": "json"|"yaml", "document": "..."}`). `--schema` also takes a schema exported from auto-ontology-mcp (`export_ontology`, a list of `define_entity` objects, or a whole `auto_ontology_mcp` response): columns become properties, `keys` stay keys, `enum_values` stay enum values, and each `ref:<Entity>` column becomes a relation. Links between entity Terms come back too: `is_a` as `subclass_of`, `same_as` as `same_as` (the mappings Meta Ontology Lean writes), and any other verb as a relation type. So a store that took this tool's output gives back the same relation types, and extracting again yields the same relations. Rules come along too: a Term, its `spec`, or its `ontology` block may write `subclass_of`, `disjoint_with`, `same_as`, `iri`, `key`, `enum`, `unit`, `cardinality` and `constraints`, a column `key`, `enum`, `unit`, `unique`, `pattern`, `min`, `max`, `constraints`, `iri`, `same_as`, `subclass_of` and, on a ref column, `cardinality` (string or `{min, max}`), and a join between two entity tables gives its ref column's cardinality. Whatever the export holds that the reader skips, such as an unknown rule key, a free-text constraint the schema cannot check or links between concepts, is printed on stderr and listed in `meta.warnings` by kind and count.
 
+**Single-call ingestion, revision tracking and selective revalidation.** Pass `--source-uri` (or `"source_uri"` in HTTP/gRPC options; URL inputs set it automatically) so `auto-ontology-mcp` deduplicates sources by `source.uri` first and tracks document revisions when a file is re-extracted. Load the entire `auto_ontology_mcp` JSON in one step with the `ingest_ontology_anything` MCP tool or the CLI:
+
+```bash
+ontology-anything extract datasets/sample/files/architecture_meeting.txt \
+  -f auto_ontology_mcp \
+  --title "Architecture Review" \
+  --source-uri https://docs.example.com/architecture-review \
+  -o review.json
+
+auto-ontology-mcp trilogy ingest review.json
+```
+
+Or over HTTP:
+
 ```bash
 curl -X POST localhost:8080/v1/ontology/extract \
   -F "file=@datasets/sample/files/architecture_meeting.txt;type=text/plain" \
-  -F 'options={"output_format":"auto_ontology_mcp","source_title":"Architecture Review"}' > review.json
+  -F 'options={"output_format":"auto_ontology_mcp","source_title":"Architecture Review","source_uri":"https://docs.example.com/architecture-review"}' > review.json
 ```
 
-Hand `review.json` to your assistant with auto-ontology-mcp connected and say *"Remember this."* Every row keeps the locator and quote it came from, so later answers cite the original. [Full example](#output-formats)
+Once ingested, `auto-ontology-mcp` can run `audit_rules` against column constraints (including Rust Unicode category patterns), trace downstream changes with `analyze_impact`, and selectively refresh affected records with `revalidate_impacted`. Every row keeps the locator and quote it came from, so later answers cite the original. [Full example](#output-formats)
 
 ### Meta Ontology Lean
 
-[**Meta Ontology Lean**](https://github.com/gogoymh/meta-ontology-lean) reads the `property_graph` output of several groups and checks the mappings that connect their ontologies with Lean. It keeps [`tests/fixtures/property_graph/example.json`](tests/fixtures/property_graph/example.json) as its copy of the contract, and [`tests/property_graph_contract.rs`](tests/property_graph_contract.rs) fails here before the shape can drift from it.
+[**Meta Ontology Lean**](https://github.com/gogoymh/meta-ontology-lean) reads the `property_graph` output of several groups and checks the mappings that connect their ontologies with Lean. It keeps [`tests/fixtures/property_graph/example.json`](tests/fixtures/property_graph/example.json) as its copy of the contract, and [`tests/property_graph_contract.rs`](tests/property_graph_contract.rs) fails here before the shape can drift from it. `ontology-anything` also reads `meta-ontology concepts` outputs directly: pass the exported shared schema (`schema.json` or `concepts.json`, including `relation_types`) to `--schema` or `ontology_schema`, and pass the canonical entity list (`known_entities.json` or `concepts.json`, including `member_types`) to `--known-entities` or `known_entities`.
 
 ## Benchmarks
 
@@ -768,11 +783,11 @@ ontology_bench --figures          # the figure set alone
 | Five domains (recorded model replies) | `exact` (default) | 0.908 | 0.740 | 0.94% |
 | Five domains (recorded model replies) | `fuzzy` | 0.906 | 0.751 | 3.36% |
 | Five domains (recorded model replies) | `off` | 0.906 | 0.750 | 3.46% |
-| Charts on text pages (scripted replies) | `exact` (default) | 0.970 | 0.824 | 4.17% |
-| Charts on text pages (scripted replies) | `fuzzy` | 0.970 | 1.000 | 3.70% |
-| Charts on text pages (scripted replies) | `off` | 0.970 | 1.000 | 3.70% |
+| Charts on text pages (recorded model replies) | `exact` (default) | 0.941 | 0.857 | 0.00% |
+| Charts on text pages (recorded model replies) | `fuzzy` | 0.941 | 0.909 | 0.00% |
+| Charts on text pages (recorded model replies) | `off` | 0.941 | 0.909 | 0.00% |
 
-The `exact` row on the five domains is the published table above, number for number. `fuzzy` and `off` bring back relations whose quote the model reworded, and pay for them in unsupported facts. The figure set has no recorded model replies yet, so its rows run on hand-written stand-in answers (`datasets/figures/fixtures.json`, two with a planted mistake) that test the plumbing: picture routing, locators, merging, lineage and the verifier swap. Record real replies with `ontology_bench --figures --live` to measure a model. [`tests/figure_bench.rs`](tests/figure_bench.rs) replays both sets and checks the table above against `docs/verifier-bench.json`.
+The `exact` row on the five domains is the published table above, number for number. `fuzzy` and `off` bring back relations whose quote the model reworded; on the five domains they pay for that recall in unsupported facts, while on the four PDFs with charts they recover a reworded quote with 0.00% unsupported facts. Real OpenRouter responses (`google/gemini-3-flash-preview` with the TypeSafe `Jev` check) are recorded in `datasets/figures/cassettes` (re-record with `ontology_bench --figures --live`). [`tests/figure_bench.rs`](tests/figure_bench.rs) replays both sets offline, checks chart-only fact recall, and verifies the table above against `docs/verifier-bench.json`.
 
 ### Seven Ways to Write the Schema (same documents, same gold)
 
@@ -781,18 +796,18 @@ Nobody will hand the engine the benchmark's schema word for word. So we take the
 | Schema | How it is written | Ent F1 | Rel F1 | Unsupported facts | Off-schema facts |
 |---|---|---:|---:|---:|---:|
 | *reference:* `grounded_v17` tuned | Benchmark schema on the benchmark-tuned regime (reference) | 0.876 | 0.602 | 0.00% | 0 |
-| `canonical` | The benchmark schema as is | 0.755 | 0.286 | 0.77% | 0 |
-| `renamed` | Every name changed: `Human`, `Institution`, `Place`; `MEMBER_OF`, `BIRTHPLACE`, ... | 0.765 | 0.295 | 0.78% | 0 |
-| `korean` | Names, descriptions and synonyms in Korean: `인물`, `조직`, `장소`; `소속`, `출생지`, ... | 0.762 | 0.299 | 1.64% | 0 |
-| `snake_case_yaml` | YAML with lowercase snake_case names: `person`, `works_for`, ... | 0.759 | 0.285 | 0.51% | 0 |
-| `minimal` | Names only, every description and synonym removed | 0.751 | 0.283 | 1.36% | 0 |
-| `extended` | Three distractor types (`CreativeWork`, `Event`, `Product`), four extra relations, an optional `Person.occupation` | 0.785 | 0.271 | 0.84% | 0 |
-| `inverted` | Four relations asked the other way round: `CONTAINS`, `EMPLOYS`, `PARENT_OF`, `FOUNDED` | 0.750 | 0.254 | 0.65% | 0 |
+| `canonical` | The benchmark schema as is | 0.756 | 0.292 | 0.90% | 0 |
+| `renamed` | Every name changed: `Human`, `Institution`, `Place`; `MEMBER_OF`, `BIRTHPLACE`, ... | 0.766 | 0.310 | 0.86% | 0 |
+| `korean` | Names, descriptions and synonyms in Korean: `인물`, `조직`, `장소`; `소속`, `출생지`, ... | 0.763 | 0.305 | 1.81% | 0 |
+| `snake_case_yaml` | YAML with lowercase snake_case names: `person`, `works_for`, ... | 0.760 | 0.289 | 0.64% | 0 |
+| `minimal` | Names only, every description and synonym removed | 0.752 | 0.292 | 1.58% | 0 |
+| `extended` | Three distractor types (`CreativeWork`, `Event`, `Product`), four extra relations, an optional `Person.occupation` | 0.786 | 0.283 | 0.98% | 0 |
+| `inverted` | Four relations asked the other way round: `CONTAINS`, `EMPLOYS`, `PARENT_OF`, `FOUNDED` | 0.751 | 0.264 | 0.79% | 0 |
 
-Across the seven schemas, entity F1 stays between 0.750 and 0.785 (a 3.5-point spread) and relation F1 between 0.254 and 0.299 (4.5 points). The worst schema keeps 99.3% of the canonical entity F1 but only 88.9% of its relation F1 (`inverted`), under the 90% the check asks for, so `--check` fails on that line until the inverted wording is closed; not one output fact uses a type or relation endpoint its own schema doesn't define. The gap to the reference row is the tuning that only the benchmark schema gets. Relation recall on this path is low (about 0.2) because a relation is kept only when its quote is in the source and names both ends, or, when the model gave no quote, when one sentence names both ends; most gold relations in these documents span several sentences.
+Across the seven schemas, entity F1 stays between 0.751 and 0.786 (a 3.5-point spread) and relation F1 between 0.264 and 0.310 (4.6 points). The worst schema keeps 99.3% of the canonical entity F1 and 90.4% of its relation F1 (`inverted`), passing both the 90% relative floor and the absolute quality floors with 0 cassette misses across two consecutive offline replays; not one output fact uses a type or relation endpoint its own schema doesn't define. The gap to the 0.60 relation F1 target (and to the 0.602 tuned reference row) is tracked explicitly: single-pass `v1` recordings miss multi-sentence gold relations that the tuned 4,046-call path captures, so canonical relation F1 is currently 0.292 (precision 0.454, recall 0.215) with UFR reported separately at 0.90%.
 
 ```bash
-cargo run --release --bin ontology_bench -- --schema-robustness --check   # offline replay, under a second
+cargo run --release --bin ontology_bench -- --schema-robustness --check --repro-check   # offline replay x2, 0 misses
 ```
 
 ### OntologyBench T1 (data lake → Apache Ossie ontology)

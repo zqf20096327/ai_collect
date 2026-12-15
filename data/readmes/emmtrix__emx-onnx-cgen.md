@@ -323,7 +323,7 @@ These options are accepted by both `compile` and `verify`:
 - `--no-state-pairs`: Ignore the state pairs declared in the model metadata and keep separate input/output buffers.
 - `--state-storage`: Storage of the state arrays: `auto` (default), `static` (global arrays) or `malloc` (global pointers to zeroed heap buffers that `<model>_load()` allocates and `<model>_unload()` frees, for states too large for static data, e.g. a KV cache above the 2 GB a Windows executable can hold). `auto` is `static`, or `malloc` once the static data (weights, static temporaries and state) reaches 1 GiB. Heap state exists only after `<model>_load()`; without it the model function returns without computing, also for a model without a weight file. See [Persistent state (KV cache)](#persistent-state-kv-cache).
 - `--state-steps`: Number of consecutive model calls the testbench of a model with state pairs runs (default: `3`). Only affects the testbench.
-- `--spec-out BASE`: Write the unit specification of the generated functions (one requirement per function, one interface constraint per input parameter) to `BASE.json` (Sphinx-Needs `needs.json`) and `BASE.rst` (Sphinx-Needs RST), for requirements-based unit tests of the generated code. Value ranges, units and links to system requirements come from `com.emmtrix.spec.*` metadata in the model. `--spec-id-prefix` sets the prefix of the need IDs. See [`docs/unit-spec.md`](docs/unit-spec.md).
+- `--spec-out BASE`: Write the unit specification of the generated functions (one requirement per function, one interface constraint per input parameter) to `BASE.json` (Sphinx-Needs `needs.json`) and `BASE.rst` (Sphinx-Needs RST), for requirements-based unit tests of the generated code. Value ranges, units and links to system requirements come from `com.emmtrix.spec.*` metadata in the model. `--spec-id-prefix` sets the prefix of the need IDs; `--reference-vectors PATH` names the file of reference vectors ([`docs/reference-vectors.md`](docs/reference-vectors.md)) in the requirement on numerical equivalence. See [`docs/unit-spec.md`](docs/unit-spec.md).
 - `--header-out FILE` (`compile` only): Write the API header of the generated C file: the prototypes of `<model>`, `<model>_load` and `<model>_unload` (and the state reset function), the number of elements of each graph input and output as macros, the class labels of `com.emmtrix.spec.class_labels` as macros (prefix `--class-macro-prefix`, default `<MODEL>_CLASS_`) and, with `--spec-out`, the need IDs of each function and parameter. The C file includes it by its file name, so a prototype that does not match its definition is a compile error. It compiles as C99 and as C++, except for a model with runtime dimensions (C99 variable-length array parameters). See [`docs/unit-spec.md`](docs/unit-spec.md#api-header---header-out).
 
 ### Persistent state (KV cache)
@@ -487,6 +487,29 @@ How verification works:
    described in [`docs/verification.md`](docs/verification.md).
 5. **ORT unsupported models**: when using `onnxruntime`, if ORT reports
    `NOT_IMPLEMENTED`, verification is skipped with a warning (exit code 0).
+
+### `vectors`
+
+```bash
+emx-onnx-cgen vectors <model.onnx> [options]
+```
+
+Writes reference vectors for the model function: inputs in the range of the
+model's spec metadata with the outputs that the reference runtime of
+`verify` computes for them, as JSON for unit test tools. No C compiler runs;
+`--spec-out --reference-vectors PATH` names the file in the unit
+specification. For now the model needs one `float32` input with a static
+shape and `float32` outputs. See [`docs/reference-vectors.md`](docs/reference-vectors.md).
+
+Options:
+
+- `--output`, `-o`: Vector file (default: `<model stem>_vectors.json` next to the model).
+- `--model-name`: Name of the model function, as for `compile` (default: `model`).
+- `--spec-id-prefix`: Prefix of the need IDs, as for `--spec-out`; names the requirement that states the tolerance.
+- `--runtime`: Runtime that computes the expected outputs, as for `verify` (default: `auto`).
+- `--count`: Number of random vectors besides the edge vectors (default: `16`).
+- `--seed`: Seed of the random vectors (default: `0`).
+- `--range [LOW..HIGH]`, `--tolerance`: Input range and absolute tolerance for a model without `com.emmtrix.spec.range` on its input or without `com.emmtrix.spec.reference_tolerance_abs`.
 
 ## Troubleshooting
 

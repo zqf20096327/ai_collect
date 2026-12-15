@@ -843,6 +843,14 @@ same panel directly;
 into active (running or queued) and finished. Known codenames include a short
 Chinese biography. See [docs/agents.md](docs/agents.md).
 
+**Background jobs.** Commands the orchestrator starts with `job_start` show as
+`⚙ N jobs` at the right of the status strip (highlighted for a few seconds when
+one ends, red when it failed; a red `!` stays until `/jobs clean`). `/jobs`
+lists them, `/jobs <id>` shows the last 40 lines of output, `/jobs cancel
+<id|all>` stops them (asks first while a turn is streaming) and `/jobs clean`
+hides finished ones. The command label is kept in memory only, redacted and cut
+to 60 characters; it is never written to disk or shown to the model.
+
 **Workers deliver step by step.** Every dispatch carries `goals` (each with
 its acceptance) and a plan of 1–12 steps, each tied to a goal. A worker calls
 `step_done({step, summary, files?, checks?})` right after finishing a step;
@@ -1442,8 +1450,4 @@ Host-side plugin state survives a reload, deliberately: the plugin's host-store 
 | v0.17.1 | released | 2.2 MB | Live compaction progress with input queued until it finishes; collapsed agent reports (Ctrl+G shows all); per-agent progress bar; CJK-aware scrollback wrapping; Dream times in local time |
 | v0.17.0 | released | — | `/effort`; persistent experience library and nightly Dream; read-only agent panel and shared status checks |
 | v0.16.1 | released | 2.0 MB | `/goal` (work until a verified condition), `/loop` (fixed or self-paced), background mode (`/background`, `--foreground`); config profiles; per-command sudo gate; hybrid orchestrator; cut-off replies reported; shared input history |
-| v0.15.0 | released | — | MCP servers (stdio + Streamable HTTP, `/mcp`); interactive `/agents` picker; orderly SIGTERM/SIGHUP exit |
-| v0.14.0 | released | 1.8 MB | Orchestrator as the default main agent; user-editable `models.json`; context usage bar |
-| v0.13.0 | released | — | Orchestrator mode; background agent dispatch; agents strip (Ctrl+G) |
-| v0.12.x | released | — | One hook-event vocabulary, plugin capabilities, hot-reloadable extensions (`docs/releases/v0.12.0.md`); explicit DNS, `sh`/ripgrep fallbacks (0.12.1) |
-| v0.11.0 | closed | ~1.6 MB | WASM extensions with gate
+| v0.15.0 | released | — | MCP servers (stdio + St

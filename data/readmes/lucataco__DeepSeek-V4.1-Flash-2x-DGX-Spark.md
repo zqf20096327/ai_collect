@@ -1,5 +1,8 @@
 # DeepSeek-V4.1-Flash-1017 on two DGX Sparks
 
+> **DeepSeek-V4.1-Flash-1214** is out: see [DeepSeek-V4.1-Flash-1214-2x-DGX-Spark](https://github.com/lucataco/DeepSeek-V4.1-Flash-1214-2x-DGX-Spark)
+> for an EXL3 2.9 bpw pack of 1214 made for TensorFold TP2, its setup, and its speed and quality results.
+
 Serve [DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) on two NVIDIA DGX Spark /
 GB10 nodes (we used ASUS Ascent GX10s) joined by one ConnectX-7 cable: tensor parallel over RoCE with
 [TensorFold](https://github.com/bertholomus/TensorFold)'s DeepSeek-V4.1 engine, an EXL3 2.9 bpw pack of the 1017

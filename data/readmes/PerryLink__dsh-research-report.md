@@ -6,7 +6,7 @@
 
 # dsh-research-report
 
-当前版本 `0.4.12`。
+当前版本 `0.4.14`。
 
 **交出一份报告，每条结论都能被任何人在自己机器上离线复核——改过任何一个字节，密封哈希就会对不上。**
 
@@ -17,10 +17,10 @@
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.2%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.2--0%20%3C0.4.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-research-report?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-research-report)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-research-report/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-research-report/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#兼容性)
+[![Node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-339933?style=flat-square&labelColor=2B3245)](#兼容性)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-research-report?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-research-report/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-research-report?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-research-report)
@@ -290,6 +290,8 @@ profile patch 覆盖示例：
 
 - **字节级而非语义级**——内置核查只做数字/引文字面定位；没有可核查字面量的转述性 claim 判 `unverified`；标签在快照中对应不同数值时判 `disproven`——即使声称值也出现在别的标签下，也不会被 `verified` 短路。这是 v1 的刻意选择（可审计优先于聪明）。
 - **来源真实性不可离线重建**——`originUnverified` 的 evidence 只能证明字节自登记后未变；`originVerified` 必须在首次登记时由本插件经 `ctx.web` 抓取或从 workspace 读取。相同内容再次登记会复用既有记录（不会因为后一次是抓取就自动升级来源标记）。
+- **seal 是自签的，不是外部信任锚。** `sealHash` 只是 `manifest.json` 的 SHA-256：它说明报告目录自封存后未被改动，不说明是谁、何时封存。任何能写报告目录的人都能改写 manifest 并重算出匹配的 seal。签名密钥、第三方时间戳与透明日志不在本插件范围内；需要外部参照时，请从独立可信通道提供 `--seal`。
+- **零 claim 报告会真空通过。** 校验器只重检实际存在的 claim；没有 claim 的已封存报告会报告 `claimsChecked: 0`，且在哈希与章节都匹配时仍可能返回 `ok: true`。请把 `claimsChecked: 0` 视为“没有检查任何 claim”，而非正向保证；没有独立可信的期望 seal 时，无法发现自洽重写。
 - **会话事件自适应**——插件声明了类型化的 `research-report/evidence`、`research-report/verify`、`research-report/seal` 会话事件，但 0.1.5-alpha.1 的 `Session.append` 仍不提供 `ignorable` 选项、也没有插件事件注册面，所以只有宿主 build 认识这些类型时才真正落盘（否则持久化层会在恢复时拒绝该日志）。账本日志始终是权威的持久事实源。
 - **默认 profile 不挂载 fetch provider**——官方 `dsh-base` 只挂搜索，所以配置 fetch provider 之前 URL 抓取会响亮失败（`WEB_UNAVAILABLE`/`WEB_PROVIDER_UNAVAILABLE`）；基于搜索的 `gather` 会把未捕获的来源列入缺口清单。
 - **单 workspace 作用域**——账本与报告根目录在挂载时相对 harness 工作目录解析；多 workspace 部署应在各 profile 配置绝对路径。
@@ -309,12 +311,12 @@ profile patch 覆盖示例：
 
 | 维度 | 状态 |
 | --- | --- |
-| Harness | DeepSeek Harness `dsh-v0.2.3-alpha.4`（2026-12-05 已核验）。npm dev/test 线 `0.2.3-alpha.4`；compat 矩阵同时钉住已声明 peer 线。0.1.5-alpha.1（2026-11-18 已适配）的会话信封保留 ignorable 字段但仅用于存量日志读取兼容——`Session.append` 仍无法盖章，门控行为不变。 |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1`（最近核验 2026-12-12）；`engines.dsh`：`>=0.2.2-0 <0.4.0-0`；DSH peer 包范围见 `package.json`。 |
 | Node | `^24.22.3 \|\| >=26.13.1`，仅 ESM（`"type": "module"`） |
 | 平台 | 任何 DSH 可运行处（纯 host；网络只经 `ctx.web`） |
 | 模型 | 文本模型完全支持；核查是字节比对，不需要额外模型能力 |
 
-Peer 依赖：`@deepseek-ai/cordis ^4.0.5-alpha.1`、`@deepseek-ai/schemastery ^3.18.5-alpha.1`，以及 `@deepseek-ai/dsh-session`、`@deepseek-ai/dsh-tools`、`@deepseek-ai/dsh-system-prompt`、`@deepseek-ai/dsh-web`、`@deepseek-ai/dsh-jobs`（范围见 `package.json`）。可选兄弟（绝不强制）：`ctx.web` 抓取、`ctx.jobs` 后台组装、`ctx.dataQuality` 数据集引文交叉核对。
+Peer 依赖：`@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.3`、`@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.3`，以及 `@deepseek-ai/dsh-session`、`@deepseek-ai/dsh-tools`、`@deepseek-ai/dsh-system-prompt`、`@deepseek-ai/dsh-web`、`@deepseek-ai/dsh-jobs`（范围见 `package.json`）。可选兄弟（绝不强制）：`ctx.web` 抓取、`ctx.jobs` 后台组装、`ctx.dataQuality` 数据集引文交叉核对。
 
 ## 生态与质量
 

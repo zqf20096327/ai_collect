@@ -29,6 +29,7 @@ https://github.com/user-attachments/assets/2d4287cd-ae78-4870-8cd9-fec0edb21ecf
 
 ## 🔥 News!
 
+- **[2026.12.14]** 🎉 Consumer GPU support for `MovieRoll-Distilled` (T2V & I2V)! Runs on GPUs with as little as **12 GB VRAM** (~9.9 GiB peak VRAM, including 1-minute / 1,441-frame videos at 864×480 @ 24 fps), with automatic VRAM tiering (`--vram-mode auto|16gb|24gb|32gb|off`), staged low-RAM loading (< 30 GiB host RAM), and automatic `FA3 → FA2 → SDPA` attention fallback.
 - **[2026.11.16]** 🚀 Day-0 support for [SGLang Diffusion](./sglang_movieroll/README.md) and [vLLM-Omni](./vllm_omni_movieroll/README.md).
 - **[2026.11.16]** 🎉 We release the MovieRoll code!
 
@@ -39,10 +40,10 @@ https://github.com/user-attachments/assets/2d4287cd-ae78-4870-8cd9-fec0edb21ecf
 - [x] Release training and inference code
 - [x] Release model weights
 - [x] Support SGLang and vLLM-Omni
-- [ ] Support consumer GPUs (e.g., RTX 4090 and RTX 5090)
+- [x] Support consumer GPUs (RTX 5090 / 4090 / 4070 Ti and **12 GB+ VRAM** GPUs for `MovieRoll-Distilled`, including 1-minute generation)
 - [ ] Add Gradio support
 - [ ] Improve inference efficiency
-- [ ] Add streaming playback: decode and output video while generation continues
+- [x] Add streaming playback: decode and output video while generation continues (native inference via `--stream-playback`)
 
 <a id="overview"></a>
 
@@ -79,34 +80,54 @@ The commands below use Python 3.12, CUDA-enabled PyTorch, and the installed Flas
 | Launch configuration | Purpose | Settings |
 |---|---|---|
 | 8 GPUs | Optional multi-GPU inference | `torchrun --nproc_per_node=8`; `--sp-size 8`, `--shard-world 8` |
-| 1 GPU | Default Quick Start | `python`; `--sp-size 1`; the full pipeline must fit on the GPU (a 96 GB GPU holds it) |
+| 1 GPU (Server) | Default Quick Start (Base & Distilled) | `python`; `--sp-size 1`; full GPU-resident path on >= 48 GB GPUs |
+| 1 GPU (Consumer, >= 12 GB) | `MovieRoll-Distilled` (T2V & I2V, up to 1 min) | `python`; `--sp-size 1`; auto-detected via `--vram-mode auto` (or `16gb` / `24gb` / `32gb`) |
 
 For other GPU counts, `--sp-size` must divide both the GPU count and the model's 16 attention heads; with FSDP, `--shard-world` must also divide the GPU count and be divisible by `--sp-size`. Single-process inference does not use FSDP. The examples use BF16 transformer computation.
 
-**CPU offload is not supported by this native inference entry point yet.** Support is planned to enable inference on consumer GPUs.
+**Consumer GPUs (`MovieRoll-Distilled` T2V & I2V):** Single-GPU distilled inference automatically detects GPU VRAM (`--vram-mode auto`) and selects the optimal low-VRAM profile, running on **12 GB+ VRAM GPUs** (32 GB host RAM recommended) with no extra flags. You can also select a tier explicitly with `--vram-mode {auto,16gb,24gb,32gb,off}`:
+
+| `--vram-mode` | Target GPUs | Offload / KV / VAE Strategy | Measured Peak VRAM (864×480) |
+|---|---|---|---|
+| `16gb` | 12–16 GB (e.g., RTX 4070 Ti Super / 4080 / 5070 Ti / 5080 / 12 GB cards) | Sync block offload, all-CPU KV, spatial-tiled streaming VAE | **~9.8–9.9 GiB** (incl. 1-min 1,441f) |
+| `24gb` | 24 GB (e.g., RTX 4090 / 3090) | Streamed block offload, hybrid KV (6 GPU + 48 CPU), untiled VAE | **~17.8–22 GiB** |
+| `32gb` | 32 GB (e.g., RTX 5090) | Streamed block offload, all-GPU KV, untiled VAE | **~17.8–22 GiB** |
+| `off` | >= 48 GB (e.g., A100 / H100 / H200) | Full GPU-resident path | Original path |
 
 ```bash
 git clone --single-branch https://github.com/Tencent-Hunyuan/MovieRoll.git && cd MovieRoll
 conda create -n movieroll python=3.12 -y && conda activate movieroll
-pip install -r requirements.txt
-pip install flash-attn --no-build-isolation        # FlashAttention-2, required
+pip install -e .                              # core inference & training (or: pip install -r requirements.txt)
+# pip install -e ".[train]"                   # optional: wandb, webcolors, modelscope for training
 
-# FlashAttention-3, also required (Hopper / sm90 GPUs)
+# Optional on consumer GPUs: attention automatically falls back FA3 -> FA2 -> PyTorch SDPA.
+# Install FlashAttention-2 (Ampere / Ada / Blackwell) and/or FlashAttention-3 (Hopper / sm90) for faster inference:
+pip install flash-attn --no-build-isolation        # FlashAttention-2
 git clone --recursive https://github.com/Dao-AILab/flash-attention.git
-cd flash-attention/hopper && pip install . --no-build-isolation && cd ../..
-python -c "import flash_attn, flash_attn_interface"   # prints nothing when both are installed
+cd flash-attention/hopper && pip install . --no-build-isolation && cd ../..  # FlashAttention-3 (Hopper only)
 ```
 
 <details>
-<summary>⚡ Optional: SageAttention</summary>
+<summary>⚡ Optional: SageAttention 2 (Hopper & Consumer GPUs: RTX 30/40/50 Series)</summary>
 
-SageAttention speeds up sampling by about 1.4×. Install it from the commit below (the `v2.2.0` release has a kernel
-bug), then add `--attention-backend sage` to an inference command. The videos are very close to the default
-FlashAttention-3 output, but not bit-identical.
+SageAttention speeds up DiT sampling by about **1.4×–1.5×** (verified on Hopper `sm90` and single-GPU RTX 5090 `sm120`
+with `--vram-mode auto`: 81-frame DiT rollout drops from 33 s to 23 s). Install from the verified commit **`eed55af`**
+(fixes the `v2.2.0` tag Hopper kernel bug and adds CUDA stream / device-guard / int64-offset / Blackwell fixes), then
+pass `--attention-backend sage`. Outputs are visually very close to default FA3/SDPA, but not bit-identical.
+
+Minimum CUDA Toolkit versions by GPU architecture: Ampere (`8.0`/`8.6`, RTX 3090) ≥ 12.0 · Hopper (`9.0`, H100/H200) ≥ 12.3 · Ada (`8.9`, RTX 4090/4070 Ti) ≥ 12.4 · Blackwell (`12.0`, RTX 5090/5080/5070 Ti) ≥ 12.8.
 
 ```bash
+# PyTorch <= 2.13:
+pip install -e ".[sage]" --no-build-isolation
+
+# Or build from source (recommended when targeting a specific arch or on PyTorch >= 2.14):
 git clone https://github.com/thu-ml/SageAttention.git && cd SageAttention
-git checkout d1a57a5 && pip install . --no-build-isolation && cd ..
+git checkout eed55af
+# If using PyTorch >= 2.14 (which requires C++20 ATen headers):
+#   sed -i 's/-std=c++17/-std=c++20/g' setup.py
+# Optional: set TORCH_CUDA_ARCH_LIST (e.g. "8.9" for 4090, "12.0" for 5090, "9.0" for H100/H200)
+EXT_PARALLEL=4 MAX_JOBS=8 pip install . --no-build-isolation && cd ..
 ```
 
 </details>

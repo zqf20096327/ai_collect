@@ -18,10 +18,10 @@
   </p>
 
 
-  [![GitHub release](https://img.shields.io/github/v/release/origin-labs-ai/origin-router-suite?style=flat-square&label=release)](https://github.com/origin-labs-ai/origin-router-suite/releases/latest)
-  [![License: MIT](https://img.shields.io/github/license/origin-labs-ai/origin-router-suite?style=flat-square)](LICENSE)
-  [![Docker](https://img.shields.io/badge/docker-ghcr.io%2Forigin--labs--ai%2Forigin--router-2B7FFF?style=flat-square&logo=docker&logoColor=white)](https://github.com/origin-labs-ai/origin-router-suite/pkgs/container/origin-router)
-  [![Local first](https://img.shields.io/badge/data-never%20leaves%20your%20machine-22c55e?style=flat-square)](https://github.com/origin-labs-ai/origin-router-suite/blob/main/docs/ARCHITECTURE.md)
+  [![GitHub release](https://img.shields.io/github/v/release/origin-corps/origin-router?style=flat-square&label=release)](https://github.com/origin-corps/origin-router/releases/latest)
+  [![License: MIT](https://img.shields.io/github/license/origin-corps/origin-router?style=flat-square)](LICENSE)
+  [![Docker](https://img.shields.io/badge/docker-ghcr.io%2Forigin--corps%2Forigin--router-2B7FFF?style=flat-square&logo=docker&logoColor=white)](https://github.com/origin-corps/origin-router/pkgs/container/origin-router)
+  [![Local first](https://img.shields.io/badge/data-never%20leaves%20your%20machine-22c55e?style=flat-square)](https://github.com/origin-corps/origin-router/blob/main/docs/ARCHITECTURE.md)
   [![UI languages](https://img.shields.io/badge/UI-37%20languages-8b5cf6?style=flat-square)](i18n)
 </div>
 
@@ -42,7 +42,7 @@ Pick the shape that fits the machine. Every path ends the same way: the dashboar
 ### Windows — installer (recommended)
 
 ```powershell
-irm https://raw.githubusercontent.com/origin-labs-ai/origin-router-suite/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/origin-corps/origin-router/main/install.ps1 | iex
 ```
 
 - Lands in `%LOCALAPPDATA%\Programs\OriginRouter` — **no admin rights needed** (the installer runs with the lowest privileges it can).
@@ -51,12 +51,12 @@ irm https://raw.githubusercontent.com/origin-labs-ai/origin-router-suite/main/in
 - **Verifies the SHA256** of the download before it runs anything.
 - Remove it later through *Apps → Installed apps → OriginRouter*.
 
-Prefer a manual download? Grab **`OriginRouter-Setup-<version>.exe`** from the [releases page](https://github.com/origin-labs-ai/origin-router-suite/releases/latest).
+Prefer a manual download? Grab **`OriginRouter-Setup-<version>.exe`** (Windows x64) or **`OriginRouter-Setup-<version>-win-arm64.exe`** (Windows ARM64) from the [releases page](https://github.com/origin-corps/origin-router/releases/latest). `install.ps1` picks the build that matches your machine's architecture automatically.
 
 ### macOS / Linux — one line
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/origin-labs-ai/origin-router-suite/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/origin-corps/origin-router/main/install.sh | bash
 ```
 
 The script installs the **portable build** straight from the release — same SHA256 check, no registry, no admin rights. It lands in `~/Applications/OriginRouter` (macOS) or `~/.local/opt/origin-router` (Linux).
@@ -73,9 +73,11 @@ Both scripts take flags when you run them from a file instead of the one-liner:
 
 | Platform | Asset | Run it with |
 |---|---|---|
-| Windows | `OriginRouter-win-portable.zip` | `originrouter.cmd` |
-| macOS | `OriginRouter-mac-portable.zip` | `./originrouter` |
-| Linux | `OriginRouter-linux-portable.zip` | `./originrouter` |
+| Windows (x64) | `OriginRouter-win-portable.zip` | `originrouter.cmd` |
+| Windows (ARM64) | `OriginRouter-win-arm64-portable.zip` | `originrouter.cmd` |
+| macOS | `OriginRouter-mac-portable.zip` (same bytes as `OriginRouter-mac-arm64-portable.zip`) | `./originrouter` |
+| Linux (x64) | `OriginRouter-linux-portable.zip` | `./originrouter` |
+| Linux (ARM64) | `OriginRouter-linux-arm64-portable.zip` | `./originrouter` |
 
 Unzip anywhere and run the launcher. No installer, no admin rights, no registry — and it can live on a USB stick.
 
@@ -88,14 +90,14 @@ docker run -d --name origin-router \
   -p 20128:20128 \
   -v origin-router-data:/app/data \
   -e DATA_DIR=/app/data \
-  ghcr.io/origin-labs-ai/origin-router:latest
+  ghcr.io/origin-corps/origin-router:latest
 ```
 
 ```yaml
 # docker-compose.yml
 services:
   origin-router:
-    image: ghcr.io/origin-labs-ai/origin-router:latest
+    image: ghcr.io/origin-corps/origin-router:latest
     container_name: origin-router
     restart: unless-stopped
     ports: ["20128:20128"]
@@ -109,7 +111,7 @@ The volume holds the SQLite database, your keys and your logs. Mount it and the 
 ### From source
 
 ```bash
-git clone https://github.com/origin-labs-ai/origin-router-suite.git
+git clone https://github.com/origin-corps/origin-router.git
 cd origin-router-suite
 npm install
 npm run build
@@ -170,8 +172,8 @@ Old installs are migrated on first start — the data folder is found, moved and
 
 | How it was installed | How it updates |
 |---|---|
-| **Installer / portable** | The launcher reads the GitHub release feed, downloads `OriginRouter-Setup-<version>.exe`, verifies the `.sha256` next to it and runs the silent Inno update. On macOS and Linux it opens the release page for the portable build. |
-| **Docker** | `docker pull ghcr.io/origin-labs-ai/origin-router:latest`, then restart the container |
+| **Installer / portable** | The launcher reads the GitHub release feed, downloads the installer for this machine's architecture (`OriginRouter-Setup-<version>.exe` on x64, `OriginRouter-Setup-<version>-win-arm64.exe` on ARM64), verifies the `.sha256` next to it and runs the silent Inno update. On macOS and Linux it opens the release page for the portable build. |
+| **Docker** | `docker pull ghcr.io/origin-corps/origin-router:latest`, then restart the container |
 
 ### Command reference
 
@@ -368,10 +370,10 @@ The dashboard is available in **37 languages** and follows the light/dark theme 
 | **Gateway + dashboard** | The Next.js app on port 20128 — providers, combos, usage, quota, playground, CLI tools, skills, proxy pools, media providers, translator. |
 | **Built for concurrency** | Eight agents in flight by default, a queue instead of a rejection, per-credential limits, least-loaded selection, jittered failover hops, hedged starts. |
 | **CLI launcher** | `originrouter` (or `or`) — install, start, tray, update, logs, doctor. Ships with the installer and the portable zips. |
-| **Desktop app** | A native window around the gateway (`OriginRouter-Desktop-Setup-<version>.exe`), built with electron-builder and packaged with Inno Setup. |
-| **Windows installer** | `OriginRouter-Setup-<version>.exe` — the gateway, the dashboard, the tray and the uninstaller. |
-| **Docker image** | `ghcr.io/origin-labs-ai/origin-router` for `linux/amd64` and `linux/arm64`. |
-| **Portable zips** | `OriginRouter-win-portable.zip`, `OriginRouter-mac-portable.zip`, `OriginRouter-linux-portable.zip` — no installer, no admin rights. |
+| **Desktop app** | A native window around the gateway (`OriginRouter-Desktop-Setup-<version>.exe`, plus the `-win-arm64` build for Windows ARM64), built with electron-builder and packaged with Inno Setup. |
+| **Windows installer** | `OriginRouter-Setup-<version>.exe` (x64) and `OriginRouter-Setup-<version>-win-arm64.exe` (ARM64) — the gateway, the dashboard, the tray and the uninstaller. |
+| **Docker image** | `ghcr.io/origin-corps/origin-router` for `linux/amd64` and `linux/arm64`. |
+| **Portable zips** | `OriginRouter-win-portable.zip`, `OriginRouter-win-arm64-portable.zip`, `OriginRouter-mac-portable.zip` / `OriginRouter-mac-arm64-portable.zip`, `OriginRouter-linux-portable.zip`, `OriginRouter-linux-arm64-portable.zip` — no installer, no admin rights. |
 
 ---
 

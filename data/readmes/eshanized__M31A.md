@@ -16,6 +16,8 @@
   <a href="https://github.com/eshanized/M31A/releases"><img src="https://img.shields.io/github/v/release/eshanized/M31A?style=flat-square&label=release" alt="Latest GitHub release" /></a>
   <a href="https://github.com/eshanized/M31A/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/eshanized/M31A/ci.yml?branch=master&style=flat-square&label=CI" alt="CI status" /></a>
   <a href="https://github.com/eshanized/M31A"><img src="https://img.shields.io/github/stars/eshanized/M31A?style=flat-square&label=stars" alt="GitHub stars" /></a>
+  <a href="https://hub.docker.com/repository/docker/eshanized/m31a-sandbox"><img src="https://img.shields.io/docker/pulls/eshanized/m31a-sandbox?style=flat-square&label=Docker%20pulls" alt="Docker Hub pulls" /></a>
+  <a href="https://hub.docker.com/repository/docker/eshanized/m31a-sandbox"><img src="https://img.shields.io/docker/image-size/eshanized/m31a-sandbox?style=flat-square&label=Docker%20image%20size" alt="Docker image size" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/github/license/eshanized/M31A?style=flat-square" alt="MIT license" /></a>
 </p>
 
@@ -60,8 +62,8 @@ can run interactively, from scripts, or through the Agent Client Protocol (ACP).
   recover interrupted turns, and continue supported OpenCode sessions in M31A.
 - **Delegate focused tasks.** Use specialist subagents; experimental agent teams
   can coordinate work with task dependencies and Git worktrees.
-- **Fit into your toolchain.** Connect MCP servers, Agent Skills, extensions,
-  hooks, chat connectors, and ACP clients.
+- **Fit into your toolchain.** Connect MCP servers, Agent Skills, hooks, chat
+  connectors, and ACP clients.
 - **Automate repeatable work.** Run headlessly with JSON output, or use the
   local hub and scheduler for background jobs.
 - **Work remotely.** Pair a private Telegram chat with your local M31A gateway
@@ -111,13 +113,15 @@ These built-in providers are available:
 | OpenRouter                        | `OPENROUTER_API_KEY`, optional `OPENROUTER_BASE_URL`, `OPENROUTER_MODEL`                               |
 | TokenRouter                       | `TOKENROUTER_API_KEY`, optional `TOKENROUTER_BASE_URL`, `TOKENROUTER_MODEL`                            |
 | OrcaRouter                        | `ORCAROUTER_API_KEY`, optional `ORCAROUTER_BASE_URL`, `ORCAROUTER_MODEL`                               |
+| RapidRouter                       | `RAPIDROUTER_API_KEY`, optional `RAPIDROUTER_BASE_URL`, `RAPIDROUTER_MODEL`                            |
 | Cloudflare Workers AI             | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, optional `CLOUDFLARE_MODEL`                           |
 | Custom OpenAI-compatible endpoint | `M31A_PROVIDER_API_KEY`, `M31A_PROVIDER_BASE_URL`, `M31A_PROVIDER_MODEL` (or configure it in settings) |
 
-For example, start with Groq or Cloudflare Workers AI:
+For example, start with Groq, RapidRouter, or Cloudflare Workers AI:
 
 ```bash
 m31a --provider groq
+m31a --provider rapidrouter
 m31a --provider cloudflare-workers-ai
 ```
 
@@ -372,8 +376,6 @@ covers the provider-specific setup.
   MCP transports. Manage them with `m31a mcp` or `/mcp`.
 - **Agent Skills:** Add reusable instructions in `SKILL.md` files and activate
   them when a task needs a particular workflow.
-- **Extensions:** Package and manage additional M31A capabilities without
-  changing the core runtime.
 - **Lifecycle hooks:** Run trusted commands around agent, model, and tool events
   for validation, logging, or automation.
 - **ACP:** Let an IDE or another compatible client drive M31A through the Agent
@@ -382,7 +384,6 @@ covers the provider-specific setup.
 
 Start with the [MCP guide](./docs/content/en/4.guides/mcp.md),
 [Skills guide](./docs/content/en/4.guides/skills.md),
-[Extensions guide](./docs/content/en/4.guides/extensions.md),
 [Hooks guide](./docs/content/en/4.guides/hooks.md), or
 [ACP guide](./docs/content/en/4.guides/acp.md).
 

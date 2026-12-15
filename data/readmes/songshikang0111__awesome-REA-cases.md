@@ -8,9 +8,9 @@
 
 A curated collection of **AI-assisted reverse-engineering projects, experiments, and ideas** for device interoperability, behavior-preserving app rebuilding and game preservation—including failed attempts and author corrections.
 
-# 3820 cases & projects
+# 3895 cases & projects
 
-**Latest case source update:** December 14, 2026, 07:44 · **Last maintained:** December 14, 2026, 12:34 · Beijing time (UTC+8). Counts as of this maintenance; source dates and the continuous evidence cutoff are separate.
+**Latest case source update:** December 15, 2026, 11:44 · **Last maintained:** December 15, 2026, 19:48 · Beijing time (UTC+8). Counts as of this maintenance; source dates and the continuous evidence cutoff are separate.
 
 Updates **6× daily** · [Full index](INDEX.en.md) · [Browse categories](#browse-by-category)
 
@@ -22,18 +22,18 @@ Covers [REA](https://github.com/morluto/rea) and other AI-assisted work. REA con
 
 ## Recent picks
 
-**10 worth reading**: recover an old compiler, put an N64 online, preserve games and keep a hostile binary's text from becoming an agent's instructions. Concrete uses and inspectable evidence matter more than a success claim. Dates identify sources or author updates, not collection dates.
+**10 worth reading**: recover an old compiler, put an N64 online, bring a GameCube racer to VR, inspect CNC ladder programs and share a Mac with agents. Concrete uses and inspectable evidence matter more than automation claims; passing samples are not universal compatibility or machine safety. Dates identify sources or author updates, not collection dates.
 
 1. **[borland-reborn: recover a 1991 compiler](cases/en/borland-reborn-bcc20-exhume-byte-matching.md)** · `2026-11-14` report and pinned docs — Exhume's Claude Code skills support **reportedly byte-identical BCC.EXE/CPP.EXE rebuilds**. A separate modding build has 1,836 compile comparisons and 83% coverage, not every path or uniquely recovered original source. Not rebuilt here. `Unverified here`
 2. **[Zword: trace an agent's answer back to bytes](cases/en/zword-agent-binary-evidence-reverse-engineering-engine.md)** · `2026-12-14` report; `2026-12-13` pinned GUI docs — **Rust, paged MCP and a desktop preview** connect pseudocode to cited instructions. Windows preview is unsigned and needs the matching 0.2.2 engine; **Ask Agent copies a prompt**, not a message. Docs read, GUI not run; benchmarks remain project-scored and sample text can inject agents. `Analysis test`
 3. **[SC64 Link: put an original N64 online](cases/en/sc64-link-summercart64-claude-esp32-usb-wifi.md)** · `2026-12-12` author thread; `2026-12-05` pinned docs — Hudson Brendon credits **Claude-assisted SummerCart64 research and new ESP32-S3 firmware** for Wi-Fi, achievements and cloud saves without a nearby PC. Netplay was tried only with Mario Kart 64; achievement sampling can miss frames, and password-free defaults need care. Docs read, hardware not tested here. `In progress`
 4. **[USB Blaster clones: trace the CPLD's origin](cases/en/doug-brown-usb-blaster-cpld-fuse-identical-claude.md)** · `2026-12-06` author article; `2026-12-07` retelling — Doug Brown has **Claude iterate Quartus designs**, then supplies ixo-jtag context after a first result misses 90 fuses. He reports **all 30,682 fuses matching on each of two clones**; not unique source recovery or a GPL ruling. Article read, comparison not rerun. `Analysis test`
 5. **[CleverGit: faster, but is it equivalent?](cases/en/clevergit-llm-git-reimplementation-benchmark-audit.md)** · `2026-12-12` audit and reply — Robert Penner credits **Astra, Claude and Neon** with checking a Git reimplementation: fsck, gc and archive reportedly do different work. **32,335 passing upstream tests** do not establish equal-semantics speedups; a reply describes broader real-repository testing underway. Source-level findings are the author's, not reproduced here. `Analysis test`
-6. **[Oxo Synth2: keep Synth1 patches playable](cases/en/oxo-synth2-synth1-claude-audio-black-box-recreation.md)** · `2026-12-07` report; `2026-12-03` pinned docs — chab credits **Claude-assisted audio measurement, not decompilation**, for a modern plugin with .sy1 imports. Docs list **4,270 reference renders** and cross-platform formats, not proof of identical sound for every patch. MIT code excludes names and icons. Docs read, audio comparisons not run. `In progress`
+6. **[syntec-plc-ladder: read a machine's binary ladder program](cases/en/syntec-plc-ladder-mcp-binary-offline-maintenance.md)** · `2026-12-14` introduction; `2026-11-04` pinned docs and CI — An MCP exposes **SYNTEC .lad topology and coil conditions** to AI clients while preserving untouched rows. Eleven public samples and four successful CI jobs are documented; private machine programs were not obtained. Offline validation is not production-machine safety. `In progress`
 7. **[Lawnbreak: replace the cloud module, keep the sprinkler](cases/en/rain-bird-claude-local-module-firmware-iphone.md)** · `2026-12-06` author article; `2026-12-07` report — Nicholas Page credits **Claude, prior community handshake work and his own hardware tests** with a local ESP-Me3 replacement. He reports **57 matching messages and real watering**, but also a rectifier pinout failure; only his controller was tested and the app remains in review. Article read, not reproduced. `In progress`
-8. **[Mega Man DOS Duo: preserve two DOS games](cases/en/mega-man-dos-duo-wootbeer-claude-decompilation.md)** · `2026-12-13` release introduction — wootbeer's **C/SDL2 dual-game port** credits Claude Code Opus 5.5 assistance. Byte-matching assembly and C comparisons are reported, not rerun here; **save states are version-bound**, and high-refresh graphics interpolate rather than speed up the original simulation. Still beta; original game files required. `In progress`
-9. **[Silent Hill: from community C to a native Mac](cases/en/silent-hill-rust-remaster-majbal87-claude-v15.md)** · `2026-12-14` report and pinned docs; `2026-12-13` v1.5 release — A report credits **Claude with Rust translation and Metal engine work** on Majbal87's port, adding widescreen and original sound rules. Roughly **1,800 tests** are project-reported; two prebuilt files carry over from v1.4 despite build attestations. Docs read, app not run; unsigned Apple Silicon app, own disc required. `In progress`
-10. **[rea-shield: label target text, not a safety verdict](cases/en/rea-shield-target-text-injection-tripwire.md)** · `2026-12-14` author thread and pinned docs — Fences and hidden-character cleanup help separate **sample text from instructions**. The reported **4/400 benign-binary false alarms** are not a detection rate; raw MCP replies may reach the model before this opt-in tool runs. Docs read, tests not rerun; no measured attack-success reduction. `Analysis test`
+8. **[Wave Race: Blue Storm: take the GameCube racer into VR](cases/en/wave-race-blue-storm-claude-gcn-static-recompilation.md)** · `2026-12-15` introduction; `2026-10-28` pinned docs and commit — Ethan Nicholas uses **PowerPC-to-C recompilation and virtual hardware** for native play, VR and motion-platform telemetry. Claude co-author tags support attribution, not autonomous completion. **Only USA GWRE01** is documented; 60 fps has known issues. Docs read, no game or headset tested here; own disc required. `In progress`
+9. **[Weavon: rebuild Pandoc behavior, disclose the provenance](cases/en/weavon-pandoc-ai-blackbox-provenance.md)** · `2026-12-14` author clarification and pinned docs — deyvium describes **AI-assisted black-box reimplementation**, not translation of GPL Haskell input. v0.3.1 reports **67,041 matching baseline test units**; the third-party inventory lists permissive reuse. Samples do not prove universal compatibility, benchmark equivalence or legal compliance; the author rejects a strict clean-room label. `In progress`
+10. **[OpenSky: share the Mac, keep typing](cases/en/opensky-rea-codex-computer-use-mac-mcp.md)** · `2026-12-15` author report; `2026-12-13` pinned docs — Ihusan Adam credits **REA interface research and Astra** with a local MCP control layer. Background Chrome and app-dependent Accessibility actions reduce interruptions; **physical input remains serialized**. Public research notes distinguish static interface inspection from unknown native internals. Docs read, no desktop tests run here. `In progress`
 
 ## Classic cases
 
@@ -51,10 +51,10 @@ Covers [REA](https://github.com/morluto/rea) and other AI-assisted work. REA con
 
 | Category | Entries |
 | :--- | ---: |
-| [Games & preservation](categories/en/games.md) | **711** |
-| [Hardware & interoperability](categories/en/hardware.md) | **973** |
-| [Applications & clients](categories/en/apps.md) | **1523** |
-| [Algorithms & feature recovery](categories/en/algorithms.md) | **613** |
+| [Games & preservation](categories/en/games.md) | **727** |
+| [Hardware & interoperability](categories/en/hardware.md) | **990** |
+| [Applications & clients](categories/en/apps.md) | **1549** |
+| [Algorithms & feature recovery](categories/en/algorithms.md) | **629** |
 
 [**View all cases →**](INDEX.en.md) · [Contribute (中文)](CONTRIBUTING.md) · [Maintenance (中文)](MAINTENANCE.md)
 
@@ -62,7 +62,7 @@ Covers [REA](https://github.com/morluto/rea) and other AI-assisted work. REA con
 <summary><strong>Update & evidence notes</strong></summary>
 
 - **Continuous resolved-material cutoff:** October 15, 2026, 16:00, Beijing time. Older unresolved sources can hold this cutoff back while newer entries are added; it is not a verification date for every project.
-- Searches run six times daily with keyword and pagination limits; coverage is bounded, not exhaustive, and some linked evidence remains unresolved. Newer reports do not resolve older pending evidence or advance the cutoff above. Source dates and engagement snapshots are recorded in case details.
+- Searches run six times daily with keyword and pagination limits; coverage is bounded and partial, not exhaustive, and some linked evidence remains unresolved. Newer reports do not resolve older pending evidence or advance the cutoff above. Source dates and engagement snapshots are recorded in case details.
 - Full descriptions, sources, and language switching are available on every case page.
 
 </details>

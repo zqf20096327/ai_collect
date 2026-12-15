@@ -4,7 +4,7 @@
 <p align="center"><b>一款运行在 Mac 和 Windows 上的本地桌面 AI Agent，也支持团队自托管。</b><br>
 读项目资料、整理表格、写周报，交付能继续编辑的 PPT、Word 和 Excel。<br>
 可接本机模型、云 API 或已有的 Codex、Claude Code。使用远程服务时，任务所需内容会发给相应服务商。</p>
-<p align="center"><a href="#quick-start"><b>▶ 做一份项目汇报 PPT</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest">下载安装包</a> · <a href="https://openworkbuddy.work/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=first_result">项目网站</a> · <a href="#文档">文档</a> · <a href="README.en.md">English</a></p>
+<p align="center"><a href="#quick-start"><b>▶ 做一份项目汇报 PPT</b></a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/latest">下载安装包</a> · <a href="https://github.com/CatCatUncle/AijentraWork/releases/tag/v0.23.0">v0.23.0 更新说明</a> · <a href="https://aijentra.com/ai-office/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=first_result">项目网站</a> · <a href="#文档">文档</a> · <a href="README.en.md">English</a></p>
 <p align="center"><a href="https://github.com/CatCatUncle/AijentraWork/releases/latest"><img src="https://img.shields.io/github/v/release/CatCatUncle/AijentraWork?style=flat-square" alt="正式发布版本"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20NC-5b5ff7?style=flat-square" alt="PolyForm Noncommercial 许可证"></a> <a href="https://github.com/CatCatUncle/AijentraWork/stargazers"><img src="https://img.shields.io/github/stars/CatCatUncle/AijentraWork?style=flat-square&label=Star&color=5b5ff7" alt="收藏项目"></a></p>
 <p align="center"><a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives" width="378" height="28"></a></p>
 <p align="center"><sub>个人非商用、学校和公益机构免费；公司及个人商用须获 <a href="COMMERCIAL-LICENSE.md">商业授权</a>。购买授权：<a href="mailto:contact@aijentra.com">contact@aijentra.com</a> · 微信：<b>agi_smith</b>。模型与媒体服务的费用由所选服务商决定。</sub></p>
@@ -18,7 +18,7 @@
 
 **前置条件**：一台能运行应用的电脑，以及一个可用的模型服务、已安装的本地模型或已登录的本机 CLI。用 API 时需要自己的 Key。本例用文字和简洁图形生成 PPT，不需要生图、视频、消息渠道或额外连接器；准备 PowerPoint、WPS 或 LibreOffice，方便下载后打开检查。
 
-1. **安装并启动。** macOS / Windows 在 [Releases](https://github.com/CatCatUncle/AijentraWork/releases/latest) 选择适合芯片的安装包：Windows 安装版 `*-win-setup.exe`，免安装版 `*-win-x64-portable.exe` / `*-win-arm64-portable.exe`；macOS 用 `.dmg`。Linux 用下方源码方式或 [Docker 部署](docs/部署.md)。
+1. **安装并启动。** 在 [Releases](https://github.com/CatCatUncle/AijentraWork/releases/latest) 下载：Windows 选 `*-win-setup.exe`；Mac 打开「关于本机」，Apple 芯片选 `*-mac-arm64.dmg`，Intel 选 `*-mac-x64.dmg`。Linux 用下方源码方式或 [Docker 部署](docs/部署.md)。
 2. **连接模型。** 首次启动注册账号；在「设置 → 模型」选择服务商、填写准确型号和 API 地址、添加 Key，再测试连接。已有本机 CLI 的用户也可在「设置 → 智能体」选择它。
 3. **复制任务，打开结果。** 选择 Craft 执行模式，粘贴下面的任务。完成后在「成果文件」预览或下载 `project-update.pptx`，用演示软件打开核对四页内容，再试一句“把第 4 页的下周计划改成两列表格，保留其他页”。
 
@@ -37,6 +37,16 @@
 **成功标准**：磁盘上有非空的 `project-update.pptx`；PowerPoint、WPS 或 LibreOffice 能打开，四页内容与输入一致、文字可编辑、排版无溢出；第二次要求能更新同一份文件的第 4 页。看到聊天回复或“安装完成”，都还未达到这次任务的成功标准。可复制的任务文件：[中文](examples/quick-start/task.md) / [English](examples/quick-start/task.en.md)。
 
 **计时方式**：从开始安装计到首次打开且核对通过，分别记录下载、启动、模型配置和任务等待。“三分钟”是优化目标，实际时间取决于网络、模型准备情况和任务执行，当前没有发布实测成功率。
+
+<details>
+<summary><b>从旧版升级，或使用 Windows 免安装版</b></summary>
+
+- **升级前**：等任务完成，退出应用，备份数据目录（默认 `~/OpenWorkBuddy`，Windows 为 `%USERPROFILE%\OpenWorkBuddy`；设置过 `OPENWORKBUDDY_HOME` 时以该目录为准）。
+- **已安装桌面版**：用对应平台的新安装包覆盖安装。安装包仍叫 `OpenWorkBuddy`，不用改数据目录名。
+- **Windows 免安装版**：按系统类型选择 `*-win-x64-portable.exe` 或 `*-win-arm64-portable.exe`，替换原程序。每次打开都需解压，请勿连续双击。
+- **核对下载**：安装包的校验值见同一版本的 `SHA256SUMS.txt`。`.blockmap` 和 `.yml` 不是安装包。
+
+</details>
 
 <details>
 <summary><b>从源码运行：Node.js 22.13+（22.x）或 24+，以及 npm 和 Git</b></summary>
@@ -63,7 +73,9 @@ npm start
 | 任务在等批准或答复 | 查看输入框上方的审批卡或收件箱，处理后继续 |
 | 回复说完成但找不到文件 | 确认当前项目，在成果区和工作目录核对文件；让助理检查 `project-update.pptx`，不要直接把这次计作成功 |
 
-跑通后再试 [核心场景](#你说一句它交给你)，或阅读 [用户指南](https://openworkbuddy.work/guides/quick-start/)。觉得有用可以 Star 收藏；要收到新版本通知，设置 **Watch → Custom → Releases**。
+**下次怎么找回这份 PPT？** 点击侧栏的「搜索任务历史」，选「有文件」，输入 `project-update.pptx`。用 ↑ / ↓ 选择会话，回车打开，Esc 关闭搜索。常用任务可以置顶，下次用「已置顶」筛选。
+
+跑通后再试 [核心场景](#你说一句它交给你)，或阅读 [用户指南](https://catcatuncle.github.io/AijentraWork/zh/guides/user.html)。觉得有用可以 Star 收藏；要收到新版本通知，设置 **Watch → Custom → Releases**。
 
 字号、主题和显示密度可在「头像菜单 → 外观」调整。
 
@@ -266,6 +278,8 @@ openworkbuddy paths config # 只输出配置文件路径
 openworkbuddy models # 离线查看模型和渠道
 openworkbuddy models test "中转站 Qwen" # 向指定渠道发一次固定 ping
 openworkbuddy sessions --search "销售数据" # 在本机搜索桌面和终端会话
+openworkbuddy sessions 5 --pinned --with-files # 最近 5 条既置顶又产出过文件的会话
+openworkbuddy sessions 1 --search "project-update.pptx" --with-files --ids # 只输出最近一条匹配的会话 ID
 openworkbuddy run -m "中转站 Qwen" "生成周报" # 本次按模型名称指定渠道
 
 openworkbuddy engines use claude-code # 换执行引擎：跑在你已经付过钱的订阅上，不烧 API 额度
@@ -287,6 +301,7 @@ openworkbuddy engines use claude-code # 换执行引擎：跑在你已经付过�
 
 ## 最新动态
 
+- **12-13** v0.23.0：历史任务可按置顶、产出文件筛选，用方向键和回车打开。命令行可只列会话 ID，长回复和后台会话减少重复渲染。
 - **12-06** v0.22.0：对话可分支和删除回复，支持同账号多绑飞书、微信、企业微信，改进中文历史搜索。
 - **12-04** v0.21.8：任务步数可设为不限，Goal 到分段上限能验收并续跑，Windows 安装版 CLI 使用内置控制台运行时。
 - **12-02** v0.21.2：点击排队消息右侧的上箭头，即可连同附件和补充要求插入当前任务。
@@ -384,11 +399,11 @@ openworkbuddy engines use claude-code # 换执行引擎：跑在你已经付过�
 
 | 你在用 / 在找 | 对比页 |
 |---|---|
-| Claude Cowork | [Claude Cowork 源码可查看替代方案：本机运行、模型可选](https://openworkbuddy.work/alternatives/claude-cowork/) |
-| Codex | [Codex 办公替代方案：交付的是文件，还能连接 Codex CLI](https://openworkbuddy.work/alternatives/codex/) |
-| 豆包办公 | [豆包办公替代方案：也能用豆包模型](https://openworkbuddy.work/alternatives/doubao/) |
-| 千问办公 | [千问办公替代方案：通义模型照样用](https://openworkbuddy.work/alternatives/qwen/) |
-| DeepSeek | [DeepSeek agent 外壳：填上 Key 就能干活](https://openworkbuddy.work/alternatives/) |
+| Claude Cowork | [Claude Cowork 源码可查看替代方案：本机运行、模型可选](https://catcatuncle.github.io/AijentraWork/zh/alternatives/claude-cowork/) |
+| Codex | [Codex 办公替代方案：交付的是文件，还能连接 Codex CLI](https://catcatuncle.github.io/AijentraWork/zh/alternatives/codex/) |
+| 豆包办公 | [豆包办公替代方案：也能用豆包模型](https://catcatuncle.github.io/AijentraWork/zh/alternatives/doubao/) |
+| 千问办公 | [千问办公替代方案：通义模型照样用](https://catcatuncle.github.io/AijentraWork/zh/alternatives/qwen/) |
+| DeepSeek | [DeepSeek agent 外壳：填上 Key 就能干活](https://catcatuncle.github.io/AijentraWork/zh/alternatives/deepseek-agent/) |
 
 Aijentra Work 是独立的源码可查看项目，按 PolyForm Noncommercial 1.0.0 授权，与上面这些公司没有关联。公司实际业务、个人商用和客户交付需购买商业授权。
 
@@ -396,7 +411,7 @@ Aijentra Work 是独立的源码可查看项目，按 PolyForm Noncommercial 1.0
 
 首次成功的试用流程、计时口径与缺失指标 → [采用与反馈](docs/采用与反馈.md)。
 
-在线文档：[快速开始](https://openworkbuddy.work/guides/quick-start/) · [桌面端用户指南](https://catcatuncle.github.io/AijentraWork/zh/guides/user.html) · [源码开发指南](https://catcatuncle.github.io/AijentraWork/zh/guides/developer.html) · [中英文项目网站](https://openworkbuddy.work/)
+在线文档：[快速开始](#quick-start) · [桌面端用户指南](https://catcatuncle.github.io/AijentraWork/zh/guides/user.html) · [源码开发指南](https://catcatuncle.github.io/AijentraWork/zh/guides/developer.html) · [中英文项目网站](https://aijentra.com/ai-office/)
 
 | 文档 | 一句话 | 文档 | 一句话 |
 |---|---|---|---|

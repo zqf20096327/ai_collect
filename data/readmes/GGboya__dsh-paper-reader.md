@@ -1,106 +1,128 @@
-# dsh-paper-reader
+<h1 align="center"><img src="icon.svg" width="46" height="46" align="absmiddle" alt=""> dsh 论文伴读</h1>
 
-[![npm version](https://img.shields.io/npm/v/@ggboy123/dsh-paper-reader)](https://www.npmjs.com/package/@ggboy123/dsh-paper-reader)
-[![npm downloads](https://img.shields.io/npm/dm/@ggboy123/dsh-paper-reader)](https://www.npmjs.com/package/@ggboy123/dsh-paper-reader)
-[![license](https://img.shields.io/github/license/GGboya/dsh-paper-reader)](https://github.com/GGboya/dsh-paper-reader/blob/main/LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/GGboya/dsh-paper-reader?style=social)](https://github.com/GGboya/dsh-paper-reader/stargazers)
+<p align="center">
+  在 <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a> 里按专题整理论文，打开 PDF 就能边读边问。<br>
+  <strong>英文论文原地翻译。读中文，就在中文里核对 AI 的出处。</strong>
+</p>
 
-**English**: [README_EN.md](README_EN.md)
+<p align="center">
+  <a href="#安装">安装</a> · <a href="docs/features.md">使用手册</a> · <a href="https://github.com/GGboya/dsh-paper-reader/releases">更新记录</a> · <a href="README_EN.md">English</a>
+</p>
 
-[DeepSeek Harness (dsh)](https://github.com/deepseek-ai/deepseek-harness) 插件：**论文伴读工作台** —— 文献库 + PDF 阅读器 + AI 伴读，回答自带页码、点页码跳回原文。当前版本 **v1.18.0**。
+![MapReduce 阅读演示。原地切换中英文、分屏对读、划词高亮、拖动论文到子专题，再从回答跳回中文译句。](docs/demo.gif)
 
-> 💬 **QQ 交流群：1127244508** —— 安装/使用问题、功能建议、bug 反馈都欢迎来聊。
-
-## 为什么
-
-1. **论文一多，文件和阅读进度就容易乱。** 按专题整理论文，每篇论文的 PDF、译文、笔记和学习记录收在一起；改名、移动、删除都有管理入口，删掉的文献可在侧栏的回收站里恢复。
-2. **翻译不该打断阅读。** 不用来回复制粘贴——中文直接生成在原 PDF 版面上：纯中文、中英对照、左右分屏、划词翻译，公式也保留。
-3. **AI 的回答需要能核对。** 回答自带页码，点击跳回原文并高亮；可以只问当前论文，也可以把范围扩大到整个专题，减少「答得流畅却找不到出处」。
-
-![新版演示：文献管理 → 选中即问（划词翻译 / 笔记）→ 页码回答 → 原文高亮 → 中文视图](docs/demo.gif)
-
-![默认安装：官方侧栏原样，只多一行开关](https://raw.githubusercontent.com/GGboya/dsh-paper-reader/main/docs/screenshot-default.png)
-
-![伴读模式：文献库 + PDF 阅读器 + 原生对话](https://raw.githubusercontent.com/GGboya/dsh-paper-reader/main/docs/screenshot-reading.png)
-
-## 特点
-
-- 🔌 **零配置、不打扰**：装完即用——翻译直接跟随 Harness 当前模型与账号授权，不用申请、复制任何 Key；不改动官方界面，侧栏只多一行开关
-- 🔒 **本地优先**：PDF、译文、笔记、学习记录都是文献文件夹里的普通文件，把 `data/` 目录拷走就都带得走；未配置第三方端点时，插件不向任何外部服务发请求（伴读对话历史与端点设置存在 dsh 一侧，不随文件夹迁移）
-- ➕ **可选增强，默认关闭**：MinerU 解析让扫描件可读、公式可点引用可检索；嵌入端点让大白话提问也能命中术语段落——不配置就一条请求都不发
-- ⚡ **长文档不卡**：只渲染视口附近的页，原文 ↔ 中文切换零重载，重开论文不重传 PDF
-- 📖 **阅读进度一眼可见**：侧栏每篇论文右侧显示百分比（当前页 / 总页数），紧凑行距不额外占高，也没有重复信息弹窗；未读、在读、到末页清楚区分
-- 🗂️ **译文版本控制**：换模型重译时当前版本照常可读，顶栏持续显示进度；成功后自动切换并保留全部历史版本，可预览、回滚或手动删除
-- 🤖 **教练式带读（可选）**：AI 制定分步计划，你读原文、作答，答好才继续，学习进度跨会话累积
-- 🌙 **PDF 深色模式**：跟随 dsh 主题，四档强度可调（整页反色实现，图片会褪色偏色——已知代价，可一键关）
-- 🖍️ **划词高亮**：选中文字点一个色点即可高亮（黄 / 绿 / 蓝 / 粉，可加一句批注），原文、中文版、对照版里都能划；和笔记列在同一个窗口里，存在文献旁边的普通文件，跟着论文走
-- 💾 **存储目录可改**：文献库默认在系统盘，可在「设置 → 论文伴读 → 存储目录」改到别的磁盘，保存即生效，已有论文可一起搬走（原目录不自动删除）
-- **快速定位与专注阅读**  在侧栏组合搜索论文名和专题路径，按未读、在读或已读完筛选。点击阅读器右上角的四角图标可收起工具栏，再点一次恢复。
-- 📥 **从 Zotero 导入**：集合树映射成专题、条目映射成论文，按标题命名；导入方式可选「只引用（默认，不复制 PDF）/ 惰性复制 / 导入即复制」，只读 Zotero、不删不改（需 Zotero 运行并开启本地 API）
-
-> 各功能的前提、代价与已知限制统一放在 [docs/features.md](docs/features.md)；配置 MinerU、嵌入或翻译端点前，建议先读对应小节。
+<p align="center">
+  <a href="docs/demo.mp4">高清演示 · 26 秒</a> · <a href="docs/screenshot-reading.png">完整工作区</a> · <a href="docs/screenshot-default.png">默认界面</a>
+</p>
 
 ## 安装
 
-### 普通用户：桌面端装好即用（推荐）
+当前版本 **[v1.20.2](https://www.npmjs.com/package/@ggboy123/dsh-paper-reader)**。支持 dsh 0.2.x（从 0.2.0-rc.2 起）与 0.3.x（从 0.3.0-rc.1 起）。
 
-**两步**：装 DeepSeek 官方桌面端 → 里面直接装插件。
+1. 登录 [DeepSeek 桌面端](https://www.deepseek.com/download/)，打开侧栏的 **插件 → 添加插件**，粘贴下面的包名。
 
-1. 下载安装 [DeepSeek 官方桌面端](https://www.deepseek.com/download/)（即 DeepSeek Harness 桌面版），登录 DeepSeek 账号
-2. 侧栏 → **插件** → **添加插件**，输入 `@ggboy123/dsh-paper-reader@latest`，装完点进插件详情打开「启用」开关，**重启桌面端**
+   ```text
+   @ggboy123/dsh-paper-reader@latest
+   ```
 
-完成。侧栏底部点「📚 论文伴读」进入文献库，上传 PDF 开始用。
-
-![官方桌面端安装并使用论文伴读插件](https://raw.githubusercontent.com/GGboya/dsh-paper-reader/main/docs/desktop-official-use.gif)
-
-> 支持 dsh 0.2.0-rc.2 起的 0.2.x，以及 0.3.0-rc.1 起的 0.3.x；dsh 0.1.5 不再支持。
+2. 在插件详情中打开 **启用**，重启桌面端。
+3. 点击侧栏底部的 **论文伴读**，新建专题并上传 PDF。再次点击可切回原来的工作区。
 
 <details>
-<summary><b>安装排坑（都实测踩过）</b></summary>
+<summary><strong>命令行安装、升级与常见问题</strong></summary>
 
-- **升级后插件开关会回到停用**：重新打开「启用」并重启。症状有迷惑性——文献树还在但点论文没反应
-- **添加务必带 `@latest`**：不带版本号对已装过的插件是 no-op，不会追新
-- pnpm 供应链策略 `minimumReleaseAge` 拦新包时：等过窗口期，或把本包加进豁免清单（`~/.dsh/profiles/web/.npmrc` 的 `minimum-release-age-exclude[]`；桌面端在 `~/.dsh/profiles/desktop/pnpm-workspace.yaml` 的 `minimumReleaseAgeExclude`）
-- 想逛插件市场，可另装社区插件 [`dshmarket`](https://github.com/dsh-market/dsh-market)，本插件已在其目录中
+使用 web profile 时，运行以下命令，重启对应的 dsh 服务并刷新浏览器。
+
+```bash
+dsh plugin --profile web add @ggboy123/dsh-paper-reader@latest
+```
+
+- **升级**时也要带上 `@latest`。如果文献树还在，点击论文却没反应，请检查插件是否已启用，然后重启。
+- **刚发布的版本装不上**时，检查 pnpm 的 `minimumReleaseAge` 设置。可等限制期结束后重试。
+- **包名要带 `@ggboy123/`**。请从 npm 安装，Git 仓库不包含启动时需要的 `dist/`。
+- 在客户端浏览更多插件可使用社区市场 [dshmarket](https://github.com/dsh-market/dsh-market)。
 
 </details>
 
-### 开发者：命令行 dsh
+## 在原来的版面读中文
 
-```bash
-dsh plugin --profile web add @ggboy123/dsh-paper-reader@latest   # 升级也是这条；不带版本号是 no-op
-```
+打开论文，在顶栏选 **视图 → 中文**。首次使用时，插件会准备 BabelDOC 引擎并翻译整篇 PDF。翻译默认跟随 Harness 当前模型，原文件保留。完成后，切回英文就能核对图注、公式和专业术语。
 
-> 不要用 `github:GGboya/dsh-paper-reader` 安装 —— dist 不入库，git 安装会导致 profile 起不来。
+| 阅读时遇到的情况 | 可以这样做 |
+| --- | --- |
+| 只卡在一句话 | 在原文里选中句子，点 **译** 查看划词翻译。 |
+| 想通读全文 | 用 **中文** 视图读译文，尽量保留原来的分栏和图表位置。 |
+| 想逐段核对 | 生成译文后选 **分屏**，左右两栏同步滚动。选 **对照** 可以在同一张加宽的 PDF 页面上看两种语言。 |
+| 想换个模型重译 | 打开 **视图 → 新建翻译版本**。重译期间可以继续读，成功后自动切换。全部历史版本都能在 **译文版本** 里预览、切回，非当前版本可删除。 |
 
-## 快速上手
+**划词高亮**有黄、绿、蓝、粉四种颜色，原文、中文版、对照版里都能划。点击笔记列表中的引文，会回到标注所在的语言视图和位置。笔记可以停靠在右侧，和高亮、批注一起导出为 Markdown。
 
-1. **进入**：侧栏底部点「📚 论文伴读」（再点还原）
-2. **入库**：＋ 新建专题 → ⬆ 上传 PDF
-3. **读 + 问**：直接提问（回答自带页码），或选中文字弹框提问；点「第 N 页」跳回原文；选中文字点色点即可高亮；每篇论文记住读到哪，切走再切回接着读
-4. **中文版**：在顶栏「视图」中选择「中文」生成译文；需要专用翻译模型时，在「设置 → 论文伴读 → 翻译 → 全文翻译模型」里单独配置
-5. **管理**：行悬停点「⋯」，文件名原地改名（Enter 保存 / Esc 取消），论文可直接**拖到别的专题**（或用「⋯ → 移动到…」），也可删除（进回收站，侧栏顶部的「回收站」按钮里可恢复或彻底删除）；对话头部 🕐 历史、＋ 新开
+**专注阅读**可以展开 PDF，按目录或页书签跳转，随时缩放或适宽。按 Esc 即可退出。长文档按需渲染，深色模式可跟随 dsh 主题。看彩色图表时可以单独关闭 PDF 反色。
 
-## 数据与安全
+## 按专题整理论文
 
-- 所有数据都是本地文件：文献库默认在 `~/.dsh-paper-reader/data`（系统盘紧张时可在 **设置 → 论文伴读 → 存储目录** 改到别的磁盘，保存即生效，可把已有论文一起搬走；也可在 profile 改）；插件自身的端点凭据落盘 `$DSH_HOME/.dsh-paper-reader/`（权限 0600，界面只回掩码）
-- 删除 = **移入回收站** `data/.trash/`（带 manifest；侧栏顶部的回收站按钮可查看、恢复或彻底删除），会一并处理该文献的全部产物：`<文献>.pdf`、`.txt`、`.pages.json`、`.transcript.json`、`.mineru.md`、`.mineru.json`、`.embeddings.json`、`.study.json`、`.notes.json`、`.highlights.json`、`.zotero.json`（Zotero 导入溯源）与译文变体 `<文献>-en.pdf` / `-zh.pdf` / `-dual.pdf`（含 `.tmp-*` 残留）；伴读会话历史不删
-- 有运行中会话或翻译中的文献会被前置拒绝；路径穿越（`..`、绝对路径、符号链接逃逸）一律拒绝；操作中途失败自动回滚
+- **从待读到归档**。先把 PDF 放进「待读」，再建「自然语言处理 → 长文本」这样的多级专题。论文可直接**拖到别的专题**，译文、笔记和高亮一起移动，旧对话保留在原位置。移动整个专题请用菜单里的「移动到…」。
+- **接着上次读**。按论文名、专题路径或阅读状态筛选。阅读器会记住每篇论文读到哪。侧栏用紧凑的百分比显示进度，按当前页除以总页数计算。
+- **从 Zotero 导入**。启动 Zotero 并启用本地 API，集合会映射为专题。插件只读访问，默认引用原 PDF，也可在首次使用时复制或导入时立即复制。
 
-## 参与开发
+## AI 说耗时增加了 44%，依据在哪？
+
+打开 [MapReduce 论文](https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/)，在右侧对话框直接问，无需切换预设。
+
+> 排序实验中，关闭备用任务后，计算耗时增加了多少？请引用论文中的实验结果。
+
+1. **先预览**。回答结束后，悬停在数字旁的小书本上，或用 Tab 聚焦。预览显示论文名、页码和相关句子，按 Esc 收起。
+2. **点进去核对**。点击小书本，dsh 在当前「论文 PDF」页签临时高亮对应句子。读中文时就定位中文译句，读英文时就定位原句。同一页的多处引文也能分别核对。
+3. **回到刚才读的地方**。点页码旁的返回箭头，从第 10 页第 5.4 节回到第 9 页图 3，接着看实验曲线。
+
+想比较几篇论文时，选中文字后点 **提问**，把范围从「本篇」切换到「所在专题」，子专题也会纳入检索。超出上下文预算时会列出截断或省略的论文。
+
+> 演示使用已有译文，略去了翻译等待时间，并在本地回放了一次问答。模型可能漏引或选错出处。旧译文中的推测匹配会有提示，无法确认句子时只跳到相关页或大致位置。
+
+需要处理扫描件或**公式引用**时可启用 MinerU。嵌入检索支持按语义找段落，也可以用教练式伴读分阶段精读。配置、成本与限制见[使用手册](docs/features.md)。
+
+## 文件与隐私
+
+文献库默认保存在 `~/.dsh-paper-reader/data`。在 **设置 → 论文伴读 → 存储目录** 可迁移到其他磁盘，保存后立即生效，原目录的文件会保留。误删论文时，点击侧栏顶部的**回收站按钮**即可恢复或彻底删除。
+
+提问或翻译时，相关内容会交给所选模型处理。第三方解析和嵌入服务默认关闭。使用云端解析或语义检索前，请先确认论文内容可以发送给相应服务。
+
+<details>
+<summary><strong>备份、迁移与文件清单</strong></summary>
+
+- **备份文献库**时复制整个数据目录。只引用的 Zotero 原件需另行备份。阅读位置与书签保存在当前客户端，聊天历史由 dsh 管理，切换存储位置后旧对话不会自动关联到新位置。
+- **每篇论文的文件**包括 `<文献>.pdf`、`.txt`、`.pages.json`、`.transcript.json`、`.mineru.md`、`.mineru.json`、`.embeddings.json`、`.study.json`、`.notes.json`、`.highlights.json`、`.zotero.json`，以及译文变体 `<文献>-en.pdf`、`-zh.pdf`、`-dual.pdf` 和译文版本目录 `.translations/`。实际文件取决于使用过的功能。
+- **删除论文**会将相关文件一起移入库内的 `.trash/`，保留聊天历史。运行中会话或翻译任务占用论文时，请先等任务结束。
+- **删除专题**时，脚本、图片等其他文件默认留在原目录，侧栏会隐藏这些目录。勾选「同时将其他文件移入回收站」后，可从回收站一次恢复整个专题。
+- **插件端点凭据**保存在 `$DSH_HOME/.dsh-paper-reader/`，文件权限为 `0600`，界面只显示掩码。
+
+</details>
+
+## 参与项目
+
+欢迎到 [GitHub Issues](https://github.com/GGboya/dsh-paper-reader/issues) 反馈问题，也可以加入 QQ 交流群 **1127244508**。
+
+<details>
+<summary><strong>本地开发与测试</strong></summary>
+
+需要 Node.js `^22.19.0 || >=24` 和 pnpm。
 
 ```bash
 git clone https://github.com/GGboya/dsh-paper-reader
-cd dsh-paper-reader && pnpm install && pnpm run build
-dsh plugin --profile web add ./dsh-paper-reader   # 从父目录执行，或用绝对路径
-dsh --profile web                                  # 侧栏变为文献库树
+cd dsh-paper-reader
+pnpm install
+pnpm run build
+dsh plugin --profile web add "$PWD"
+dsh --profile web
 ```
 
-改完 `pnpm run build` 重启 profile 即生效；`npm test` 跑全量测试（CI 跑 ubuntu / macOS / Windows 三平台）。架构、测试守卫与开发约定见 [AGENTS.md](AGENTS.md)。
+修改后运行 `pnpm run build` 并重启 profile。用 `npm test` 跑全量测试。架构、测试约定与发布流程见 [AGENTS.md](AGENTS.md)。
+
+</details>
 
 ## 贡献者
 
-感谢每一位贡献者：
+感谢每位帮忙改进阅读器的贡献者。
 
 <a href="https://github.com/GGboya/dsh-paper-reader/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=GGboya/dsh-paper-reader" alt="贡献者头像墙" />
@@ -110,6 +132,8 @@ dsh --profile web                                  # 侧栏变为文献库树
 
 [![Star 趋势图](https://api.star-history.com/svg?repos=GGboya/dsh-paper-reader&type=Date)](https://star-history.com/#GGboya/dsh-paper-reader&Date)
 
-## License
+项目采用 [MIT 许可证](LICENSE)。
 
-MIT
+[![npm 月下载量](https://img.shields.io/npm/dm/@ggboy123/dsh-paper-reader)](https://www.npmjs.com/package/@ggboy123/dsh-paper-reader)
+[![CI](https://github.com/GGboya/dsh-paper-reader/actions/workflows/ci.yml/badge.svg)](https://github.com/GGboya/dsh-paper-reader/actions/workflows/ci.yml)
+[![GitHub Stars](https://img.shields.io/github/stars/GGboya/dsh-paper-reader?style=social)](https://star-history.com/#GGboya/dsh-paper-reader&Date)

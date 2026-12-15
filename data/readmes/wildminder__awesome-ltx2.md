@@ -48,6 +48,7 @@ A curated list of models, text encoders, and tools for the LTX-2 video generatio
   * [Embedding Connectors & Text Projection](#components-embed)
   * [LTX-2.5 Diffusers Layout (Lightricks)](#components-diffusers)
   * [LTX-2.5 Diffusers Layout (Rin247 MECHA Forge quants)](#components-diffusers-quants)
+  * [LTX-2.3 Diffusers Layout (VideoGym SFT)](#components-diffusers-videogym)
 * [LoRA](#lora)
   * [Enchancer, special](#lora)
   * [Styles](#lora-styles)
@@ -145,6 +146,13 @@ The **weights and configs** for the opt-in, post-hoc invisible marking used by [
 **Enable it** with `--marker-root-path path/to/marking` on the generation, editing and text-to-audio CLIs; omit the flag to leave pixels and PCM unchanged. Video generation and the HDR paths mark video while the text-to-audio path marks only audio, and detection returns `MarkDetectResult(detected, bit_accuracy, p_value, payload)` - video marks are judged on every 8th decoded frame at `log10(p_value) < -6`, audio over the full stereo track.
 
 ◦ The marks are a **robust invisible signal**, not a cryptographic signature: a detected mark means the clip came from an LTX-2 pipeline with marking enabled, while the absence of a mark does **not** prove a clip was not generated.
+
+### Revelio — sparse edit-map image/video editing
+
+**Revelio** (*Fantastic Tokens and Where to Edit Them*, [arXiv:2612.11698](https://arxiv.org/abs/2612.11698)) predicts a sparse **edit map** in one forward pass, then regenerates only those latent tokens and copies the rest from the input — unedited pixels stay exact and the DiT cost follows the size of the edit. Its LTX branch, `revelio.video`, runs on the **LTX-2.5 22B distilled** transformer with the EditAnything v2 LoRA at **8 steps**; clips are fitted to 704x384, 73 frames at 24 fps (the first 3 s) and prompts are prefixed with `edit_anything: `. The released weights are two rank-64 **F32 LoRA** deltas — `predictor.safetensors` (0.81 GB, 384 A/B pairs plus a binary map head) and `executor.safetensors` (1.31 GB, 480 A/B pairs), both header-verified. The predictor runs unmerged and the executor merged by default, with the transformer in fp8 (~30 GB while editing; `bf16_weights=True` adds ~22 GB). The same repo also ships FLUX.2 Klein-9B and FLUX.1 Kontext image pipelines (not LTX). Code is Apache-2.0; the video weights are LTX-2.x derivatives and the LTX-2.5 base is gated.
+
+**Downloads & Resources:**
+- [Project page](https://chih-hao-lin.github.io/revelio-page) | [Code + ComfyUI nodes](https://github.com/chih-hao-lin/revelio) | [LTX video weights (HF)](https://huggingface.co/chih-hao-lin/revelio-ltx2-editanything) | [Demo space](https://huggingface.co/spaces/chih-hao-lin/revelio) | [ComfyUI video workflow](https://raw.githubusercontent.com/chih-hao-lin/revelio/main/workflows/revelio_video_edit.json)
 
 <a id="models"></a>
 
@@ -750,18 +758,4 @@ Repo: [`SulphurAI/Sulphur-2-base`](https://huggingface.co/SulphurAI/Sulphur-2-ba
 
 ◦ **Main video model**
 
-| Ver | Build | Precision | Size | Download |
-| :--- | :--- | :---: | :---: | :---: |
-| **2.3** | dev | ![bf16][badge-bf16] | 46.14 GB | [![Sulphur][gh-SulphurAI]](https://huggingface.co/SulphurAI/Sulphur-2-base/resolve/main/sulphur_dev_bf16.safetensors) |
-| **2.3** | dev | ![fp8][badge-fp8] | 29.16 GB | [![Sulphur][gh-SulphurAI]](https://huggingface.co/SulphurAI/Sulphur-2-base/resolve/main/sulphur_dev_fp8mixed.safetensors) |
-| **2.3** | distil | ![bf16][badge-bf16] | 46.14 GB | [![Sulphur][gh-SulphurAI]](https://huggingface.co/SulphurAI/Sulphur-2-base/resolve/main/sulphur_distil_bf16.safetensors) |
-| **2.3** | distil | ![fp8][badge-fp8] | 29.16 GB | [![Sulphur][gh-SulphurAI]](https://huggingface.co/Civitai/Sulphur-2-distilled-fp8/resolve/main/sulphur_distil_fp8mixed.safetensors) |
-| **2.3** | distil | ![nvfp4][badge-nvfp4] | 19.51 GB | [![Sulphur][gh-SulphurAI]](https://huggingface.co/coolthor/Sulphur-2-distilled-NVFP4/resolve/main/sulphur_distil_nvfp4.safetensors) |
-
-◦ **vantagewithai component split** — [`vantagewithai/Sulphur-2-Base-Split`](https://huggingface.co/vantagewithai/Sulphur-2-Base-Split)
-
-| Component | Precision | Size | Download |
-| :--- | :---: | :---: | :---: |
-| model (`sulphur_dev_bf16_model`) | ![bf16][badge-bf16] | 42.01 GB | [![vantagewithai][gh-vantagewithai]](https://huggingface.co/vantagewithai/Sulphur-2-Base-Split/resolve/main/model/sulphur_dev_bf16_model.safetensors) |
-| model (`sulphur_dev_model_fp8mixed`) | ![fp8][badge-fp8] | 25.03 GB | [![vantagewithai][gh-vantagewithai]](https://huggingface.co/vantagewithai/Sulphur-2-Base-Split/resolve/main/model/sulphur_dev_model_fp8mixed.safetensors) |
-| model (`sulphur_distil_bf16_model`) | ![bf16][ba
+| Ver | Build | Precision | Size | Downl

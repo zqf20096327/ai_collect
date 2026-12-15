@@ -4,10 +4,12 @@ You record a talking-head video, you flub a line, you say "okay, from the top", 
 
 ## What is in this repository?
 
+![One raw take, what to cut and what to keep](docs/images/raw-take.png)
+
 | Demo | What it does | What you need |
 |---|---|---|
 | [`harness-two-ways/`](harness-two-ways/README.md) | The same Strands harness edits a raw take two ways. The **builder** gets a shell and a skill and writes the editing code itself (clean cut, then a finished video with captions and a hook title). The **toolbox** gets two tools I wrote and only decides what to keep, with `GoalLoop` validation and Mem0 memory. One notebook each | `OPENAI_API_KEY`, ffmpeg, Node.js 22+ for the builder, `MEM0_API_KEY` for the toolbox memory |
-| [`stage-crew/`](stage-crew/README.md) | Voice agents built with the Strands `BidiAgent` on OpenAI `gpt-realtime-2.1`. All of them answer out loud. `qa_simple.py` (43 lines) answers questions about this repository; the stage agents run an allowlisted demo step when you say "Crew, ...", answer audience questions, and coach your rehearsal against the run of show | `OPENAI_API_KEY`, Python 3.12, PortAudio, ffmpeg, a microphone |
+| [`stage-crew/`](stage-crew/README.md) | Voice agents built with the Strands `BidiAgent` on OpenAI `gpt-realtime-2.1`. All of them answer out loud. `qa_simple.py` (43 lines) answers questions about this repository; the stage agents run an allowlisted demo step when you say "Penelope, ...", answer audience questions, and coach your rehearsal against the run of show | `OPENAI_API_KEY`, Python 3.12, PortAudio, ffmpeg, a microphone |
 
 No AWS account needed: both demos run on OpenAI.
 
@@ -34,7 +36,7 @@ flowchart LR
 
     subgraph S["stage-crew/: present it live (voice)"]
         direction TB
-        dc["demo_control<br/>'Crew, play the fallback edit'"]
+        dc["demo_control<br/>'Penelope, play the fallback edit'"]
         qa["qa_simple / qa_assistant<br/>answers from these READMEs"]
         rc["rehearsal_coach<br/>acts, key points, time"]
     end
@@ -52,7 +54,15 @@ The video demo is a request-and-answer agent: you give it a file and a request, 
 
 ## What does each approach cost?
 
-On the same take, the toolbox made the clean cut with about 8,000 tokens and the builder with about 156,000, because the builder writes new code on every run. Only the builder can make the finished video with captions and a hook title, since the toolbox has no tool for it. [`harness-two-ways/README.md`](harness-two-ways/README.md) has the measured runs and the evals.
+![Tokens and dollars per clean cut](docs/images/clean-cut-cost.png)
+
+On the same take, the toolbox made the clean cut with about 9,700 tokens (5 cents) and the builder with about 130,000
+(32 cents) with `gpt-5.6-sol`: 13x the tokens but 5x the dollars, because most of the builder's tokens are cached
+reads. Only the builder can make the finished video with captions and a hook title. With the small `gpt-5.6-luna` the
+answer changes: the toolbox left the retake in, and the builder passed every task for 3 to 5 cents.
+[`harness-two-ways/README.md`](harness-two-ways/README.md) has the charts and [`bench/RESULTS.md`](harness-two-ways/bench/RESULTS.md) every run.
+
+<p align="center"><img src="docs/images/finished-video-chip.gif" width="70%" alt="The builder's finished video: a keyword chip and captions"></p>
 
 ## How do I run it?
 
@@ -78,7 +88,7 @@ Ask "How does the toolbox know what to cut?". Each folder's README covers the ot
 - `create_harness` (both notebooks): a full agent in one call.
 - Agent Skills (builder) and `@tool` functions (toolbox).
 - `GoalLoop` (toolbox): runs a validator after each answer and sends the agent back with the reason when the edit fails.
-- Memory with Mem0 (toolbox): "I publish vertical" carries over to a new agent.
+- Memory with Mem0 (toolbox): "I publish vertical" is stored and sent to a new agent; whether the model uses it depends on the model (4 of 7 runs with `gpt-5.6-sol`, 0 of 7 with `gpt-5.6-luna`).
 - `BidiAgent` with `OpenAIRealtimeModel` (`gpt-realtime-2.1`) and `AudioIO` (stage-crew): voice in, voice out, tools that run while the conversation continues.
 - Built-in metrics and OpenTelemetry traces, and [Strands Evals](https://strandsagents.com/docs/user-guide/evals-sdk/index.md?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) to score many runs.
 

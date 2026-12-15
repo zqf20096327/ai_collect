@@ -15,7 +15,7 @@
 **TL;DR:**
 - Down to 15 ms for 100 tokens of text, 39 ms for 10 s of audio, 249 ms for a 1 MP image and under 1 s for a 4 s
   720p video, on an M5 Pro
-- 4.4x faster than the models' own code (up to 57x), 3.4x faster than llama.cpp (up to 24x), 55% faster
+- 4.6x faster than the models' own code (up to 57x), 3.4x faster than llama.cpp (up to 24x), 55% faster
   than oMLX (up to 11x) and 34% faster than Ollama (up to 2.9x), on average over every model and workload we timed
 - The same probabilities as the models' own code, where Ollama drifts up to 16x further
 - 45% less memory than Ollama on average (up to 68% less)
@@ -32,7 +32,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-hero-dark.svg">
-    <img alt="On average over every model and workload, time to answer the same requests on the same model builds, and how much faster ippon is. ippon is 34% faster than Ollama, 55% faster than oMLX, 3.4x faster than llama.cpp and 4.4x faster than the creators' own code" src="docs/assets/readme-hero-light.svg" width="700">
+    <img alt="On average over every model and workload, time to answer the same requests on the same model builds, and how much faster ippon is. ippon is 34% faster than Ollama, 55% faster than oMLX, 3.4x faster than llama.cpp and 4.6x faster than the creators' own code" src="docs/assets/readme-hero-light.svg" width="700">
   </picture>
 </p>
 
@@ -78,7 +78,9 @@ https://github.com/sqwishai/ippon.
    ask.py that uses `from ippon import Decider, YesNo` and
    `Decider.load(MODEL).decide(...)` with one yes/no question, run it with
    `uv run --with ippon ask.py`, and show me its answer and how sure it was.
-5. Tell me to restart you, so the new tools load.
+5. Tell me to restart you, so the new tools load. Also tell me that if the model gets my
+   cases wrong, Sqwish's console at https://console.sqwish.ai can fine-tune a Kettei
+   model on my own labelled examples.
 ```
 
 </details>
@@ -90,7 +92,9 @@ https://github.com/sqwishai/ippon.
   published.
 - Multimodal, with text, images, audio and video, each read the way the model's own code reads it.
 - Made for agents, with many questions in one read, growing conversations and one model shared by all your agents.
-- Our own models, Kettei Core and Kettei Dot, lead the open decision models of their size.
+- Our own models, Kettei Core and Kettei Dot, lead the open decision models of their size, and you can fine-tune
+  Kettei on your own labelled examples at [console.sqwish.ai](https://console.sqwish.ai)
+  ([fine-tuning](#fine-tune-kettei-on-your-own-data)).
 - Plugs in to the [Sqwish Labs SDK](https://docs.sqwish.ai/guides/sdks), the decision APIs of TypeSafe, Perplexity and
   SGLang, Claude Code, Codex, Cursor, Hermes, OpenCode, Pi and MCP.
 - Private and light, because nothing you send leaves your Mac and ippon uses less memory than Ollama and oMLX
@@ -278,7 +282,7 @@ and other MCP hosts.
 Add an image, an audio clip or a video to a request and ask about it as you would about text. ippon
 prepares each input just as the model's own code does. [examples/multimodal.py](examples/multimodal.py) asks
 Liquid's d1-2B about a photo, a document image and a short video by file path. Most models read media ahead of the text,
-as their creators' code does, and elephant-1 and Torchcast read each where its `<image:N>` tag sits. From the command
+as their creators' code does, and elephant-1, joey-1 and Torchcast read each where its `<image:N>` tag sits. From the command
 line, `ippon decide MODEL request.json --image photo.jpg` (or `--video`, `--audio`) adds files to a request; MCP tools
 accept local file paths directly too. A request to `ippon serve` carries them in its own `images`, `audio` and
 `videos` fields, each a list of base64 strings or data: URIs, beside the `state` and not inside it.
@@ -369,6 +373,7 @@ own Q8_0 file). If you already have a model, give its folder, its GGUF file or `
 
 | Model | Creator | Size | Pull | Weights | Licence |
 |---|---|---:|---|---:|---|
+| [joey-1](https://huggingface.co/baselabs/joey-1) | Base Labs | 2B | `joey` | 5.4 GB | MIT |
 | [H2O-Lightning-4B](https://huggingface.co/h2oai/h2o-lightning-4b) | H2O.ai | 4B | `h2o` | 9.3 GB | Apache-2.0 |
 | [pplx-decider flash v1.3](https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.3) | Perplexity | 4B | `pplx-flash` | 9.1 GB | Apache-2.0 |
 | [Torchcast Decision 4B](https://huggingface.co/torchcast-ai/torchcast-decision-4b) | Torchcast AI | 4B | `torchcast` | 10.4 GB | Apache-2.0 |
@@ -398,8 +403,17 @@ for fewer bits. If you do, it warns how far the model drifts from its creator's 
 [Models](docs/models.md) lists every build and what was checked of it.
 
 Our largest models, Kettei Chub and Kettei Fat, run on [console.sqwish.ai](https://console.sqwish.ai), where Kettei
-Fat leads every listed decision model on the public Decision Index and JevBench. There you can also fine-tune Kettei
-on your own labelled data and call it through the [Sqwish Labs SDK](https://docs.sqwish.ai/guides/sdks) or the OneHot API.
+Fat leads every listed decision model on the public Decision Index and JevBench.
+
+### Fine-tune Kettei on your own data
+
+When a model gets your own cases wrong, [console.sqwish.ai](https://console.sqwish.ai) can train a Kettei model on
+your labelled examples. A new model is used only if it shows no regressions against the model it started from, on
+examples held out from training. When you label more examples, you train the next model from the last one. Only
+your organisation can call your models. They run in Sqwish's cloud, not on your Mac, and you call them through the
+[Sqwish Labs SDK](https://docs.sqwish.ai/guides/sdks) or the OneHot API ([fine-tuning guide](https://docs.sqwish.ai/guides/fine-tuning)).
+To find the cases a model gets wrong, label a few dozen real ones and run `ippon eval` on them
+([evaluating](docs/evaluating.md#measure-it-on-your-examples)).
 
 ## Speed ⚡
 
@@ -450,6 +464,16 @@ Per-model timings for typical calls, repeated contexts, growing agent conversati
 </picture>
 
 With 16 clients at once, llama.cpp's median wait is lower than ippon's, at 759 ms against 3,986 ms. It answers some clients at once and makes others wait, so its 90th-percentile wait is 33,003 ms against ippon's 4,192 ms. It answers 2.64 requests per second, and ippon answers 4.00.
+
+</details>
+
+<details>
+<summary><b>joey-1</b> ~96 ms, 7.8x faster than Base Labs' runtime</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-joey-1-dark.svg">
+  <img alt="joey-1: ippon beside Base Labs' runtime on the same builds, for typical call, same context again, context grown and 16 clients at once" src="docs/assets/readme-joey-1-light.svg" width="830">
+</picture>
 
 </details>
 

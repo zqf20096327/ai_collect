@@ -59,7 +59,6 @@ hands-to: documenter, reviewer
 returns-to: builder
 max: 2
 icon: md-flask ⚗
-verb: testing
 colour: yellow
 ---
 Test what the builder built against its issue, then run the whole suite.
@@ -72,7 +71,7 @@ The text after it is their instructions. The package ships starters: the roles `
 
 ## Screenshots
 
-The app: the issues and the minimap, the stage, the room at the bottom:
+The app: the issues and the minimap, the stage, the room at the bottom (`R` opens it there):
 
 ![The crew's app: the issues and the minimap on the left, the stage with an agent's pane open and two folded to bars, the room under them](docs/images/app.png)
 

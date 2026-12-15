@@ -2,9 +2,9 @@
 
 # StepCOVNet
 
-![StepCOVNet Header](resources/header_example.gif)
+**Turn any song into playable, multi-difficulty StepMania / ITGmania pad charts directly from raw audio.**
 
-**Deep-learning StepMania / ITGmania chart generation from raw audio.**
+![StepCOVNet Header](resources/header_example.gif)
 
 [![Pre-submit](https://github.com/cpuguy96/StepCOVNet/actions/workflows/pre-submit.yml/badge.svg)](https://github.com/cpuguy96/StepCOVNet/actions/workflows/pre-submit.yml)
 [![Codacy Coverage](https://app.codacy.com/project/badge/Coverage/f9f66f23071c45f194cd6b429f2bb508)](https://app.codacy.com/gh/cpuguy96/StepCOVNet/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_coverage)
@@ -13,24 +13,18 @@
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-ee4c2c.svg)](https://pytorch.org/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-[Quick Start](#quick-start) · [Architecture](#architecture) · [Training & Evaluation](#training--evaluation) · [Project Layout](#project-layout) · [Contributing](#contributing)
+[Quick Start](#quick-start) · [Paper](paper/main.pdf) · [Architecture](#architecture) · [Training & Evaluation](#training--evaluation) · [Project Layout](#project-layout) · [Contributing](#contributing)
 
 </div>
 
 ---
 
-## Highlights
-
-- **Ready-to-play StepMania / ITGmania export** — generates complete song folders containing `.sm` charts, copied audio, embedded `#JACKET` art, song previews, and optional 5-difficulty packs (`Beginner`–`Challenge`).
-- **Zero-setup inference** — built-in neural beat tracking (**Beat This!** with automatic offline `librosa` fallback), versioned generation presets (`champion`, `fast`, `default`), automatic pretrained model downloads, and audio feature caching for fast re-runs.
-- **CLI, Desktop GUI & standalone Windows app** — run from the terminal, use the desktop interface, or download the pre-built `.exe`.
-- **Modular PyTorch training stack** — clean two-stage pipeline (step timing → arrow selection) with multi-model ensembling and playability guardrails, driven by JSON configs and supporting CUDA, Apple MPS, CPU, and Google Colab GPU/TPU.
-
-## Architecture
-
-<p align="center">
-  <img src="resources/architecture.svg" alt="StepCOVNet End-to-End Architecture" width="100%" />
-</p>
+| | |
+| :--- | :--- |
+| **Ready-to-play export** | Complete StepMania / ITGmania song folders (`.sm`, audio, `#JACKET` art, preview, `Beginner`–`Challenge`). |
+| **Built for pad play** | Musically timed holds, rolls & jumps, ergonomic footwork guardrails (`Viol=0`, `SMCol=0`, `Mono=1.000`), and zero impossible patterns. |
+| **Zero-setup inference** | Built-in **Beat This!** beat tracking (`librosa` fallback), versioned `champion` & `fast` presets (`configs/generation/`), CLI, GUI, or Windows `.exe`. |
+| **Two-stage PyTorch stack** | Beat-aligned Tri-SSL + `.stems48` step placement → Klein-4 equivariant autoregressive arrow selection (`AllPAD 0.9151`, Blind OOD `0.9139` / `0.9180`; see [paper/main.pdf](paper/main.pdf)). |
 
 ## Quick Start
 
@@ -49,14 +43,17 @@ pip install .             # Development extras: pip install .[dev]
 **CLI (exports a ready-to-play song folder):**
 
 ```bash
+# Optional: pull SHA-256 verified champion & fast release checkpoints into models/release/
+python scripts/sync_generation_models.py --pull
+
 python scripts/generate.py \
-  --preset champion \
   --audio_path "path/to/song.mp3" \
+  --preset champion \
   --all_difficulties \
   --output_dir "output/StepMania_Songs"
 ```
 
-Pass `--preset fast` for the lightweight `1m + 1m` solo bundle, `--list_presets` to inspect local bundles under `configs/generation/`, or omit `--preset` to auto-download default single models. Pass `--output_file song.sm` (or `.txt` for [`SMDataTools`](https://github.com/jhaco/SMDataTools)) for a single file instead of a folder. Promote a verified E2E run into a preset with `python scripts/promote_champion.py --from_e2e_json <eval_e2e.json> --name champion --set_default`.
+Pass `--output_file song.sm` (or `.txt` for [`SMDataTools`](https://github.com/jhaco/SMDataTools)) for a single file instead of a folder, `--preset fast` for low-VRAM solo inference (`--list_presets` to inspect active bundles under `configs/generation/`), or `--intro_notes` to step audible bars 1–4 on songs with immediate bar-1 drops. Leaving `--preset` omitted falls back to auto-downloaded default single models.
 
 **Desktop GUI / Windows Executable:**
 
@@ -90,9 +87,11 @@ Or download the pre-built Windows app: [generate_ui.zip (Google Drive)](https://
 | `--mert_cache` / `--no-mert_cache` | Cache extracted SSL audio features by SHA-256 hash (enabled by default) |
 | `--use_post_processing` | Peak-picking post-processing for legacy dense onset models (default `False`) |
 | `--selection_greedy` | Use greedy argmax decoding instead of nucleus sampling |
-| `--selection_temperature` | Sampling temperature for arrow selection (default `0.9`) |
-| `--selection_top_p` | Nucleus sampling `top_p` threshold (default `0.9`) |
+| `--selection_temperature` | Sampling temperature for arrow selection (default `1.0`) |
+| `--selection_top_p` | Nucleus sampling `top_p` threshold (default `0.95`) |
 | `--selection_rep_penalty` | Repetition penalty factor during arrow decoding (default `1.07`) |
+| `--intro_notes` | Opt-in acoustic onset detection inside empty audible song intros (`>= 6` leading beats) stepped through Stage-2 alongside the main chart (default `False`) |
+| `--intro_holds` | Opt-in soft acoustic holds inside long empty audible song intros (`>= 8` leading beats; default `False`) |
 | `--seed` | Random seed for reproducible generation (default `42`) |
 | `--device` | Compute device (`auto`, `cuda`, `tpu`, `xla`, `mps`, `cpu`) |
 
@@ -110,6 +109,12 @@ python scripts/build_generate_ui_binary.py  # or: pyinstaller scripts/generate_u
 Outputs a self-contained binary under `dist/` (e.g., `dist/generate_ui.exe`).
 
 </details>
+
+## Architecture
+
+<p align="center">
+  <img src="resources/architecture.svg" alt="StepCOVNet End-to-End Architecture" width="100%" />
+</p>
 
 ## Training & Evaluation
 
@@ -158,7 +163,7 @@ bash scripts/colab_run_remote.sh \
   --datasets literature_fraxtil_orig__meta,literature_fraxtil_orig__mert_l2_6_10_16
 ```
 
-Pass `--tpu V5E1` with `--extra-args "--device tpu"` to target Colab TPUs. On Windows, scripts with GPU dispatch automatically forward CUDA jobs to WSL (`bash scripts/wsl_ensure_env.sh`).
+Pass `--tpu V5E1` with `--extra-args "--device tpu"` to target Colab TPUs.
 
 ## Project Layout
 
@@ -168,8 +173,9 @@ StepCOVNet/
 ├── LICENSE                     # Apache 2.0 license
 ├── README.md
 ├── pre_submit.py               # Local CI checks (ruff, pyright, pytest, notebooks)
-├── configs/                    # JSON experiment & generation presets
+├── configs/                    # JSON experiment & generation presets (`champion`, `fast`)
 ├── docs/                       # Architecture docs & research notes
+├── paper/                      # Camera-ready LaTeX manuscript, figures & compiled `main.pdf`
 ├── resources/                  # Demo assets
 ├── scripts/                    # Thin CLI launchers (generate, preprocess, train, eval, colab)
 ├── tools/                      # Dev, CI, sync & scoreboard utilities
@@ -190,19 +196,17 @@ StepCOVNet/
 └── tests/                      # Unit & integration tests
 ```
 
-*Gitignored local workspace directories created during training/data prep: `data/`, `models/`, `models_wsl/`, `callbacks/`, `experiments/`.*
+*Gitignored local workspace directories created during training/data prep: `data/`, `models/`, `callbacks/`, `experiments/`.*
 
 ## Contributing
 
-Contributions are welcome! Fork the repo, branch from `master`, and run the local CI gate before opening a PR:
+Contributions are welcome! See **[CONTRIBUTING.md](CONTRIBUTING.md)** for development setup, architecture DAG boundaries, code style, and testing guidelines. Fork the repo, branch from `master`, and run the local CI gate before opening a PR:
 
 ```bash
 python pre_submit.py --fast                     # Quick static checks (ruff + pyright)
 python pre_submit.py --skip-install --no-cov    # Full CI mirror before push
 python scripts/install_git_hooks.py             # Tracked pre-push CI parity hook
 ```
-
-WSL GPU & fast ext4 workspace (Windows/WSL2): `bash scripts/wsl_setup_ext4_workspace.sh` (or `bash scripts/wsl_ensure_env.sh && source scripts/wsl_gpu_env.sh`).
 
 ## Credits
 

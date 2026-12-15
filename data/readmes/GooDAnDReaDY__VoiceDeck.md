@@ -7,7 +7,7 @@
     <a href="https://github.com/GooDAnDReaDY/VoiceDeck/releases/latest"><img src="https://img.shields.io/github/v/release/GooDAnDReaDY/VoiceDeck?style=for-the-badge&labelColor=1e1b4b&color=6366f1" alt="Latest release" /></a>
     <a href="https://github.com/GooDAnDReaDY/VoiceDeck/releases"><img src="https://img.shields.io/github/downloads/GooDAnDReaDY/VoiceDeck/total?style=for-the-badge&labelColor=1e3a8a&color=3b82f6" alt="Downloads" /></a>
 <a href="https://github.com/GooDAnDReaDY/VoiceDeck/stargazers"><img src="https://img.shields.io/github/stars/GooDAnDReaDY/VoiceDeck?style=for-the-badge&labelColor=451a03&color=f59e0b" alt="Stars" /></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-10b981?style=for-the-badge&labelColor=064e3b" alt="MIT license" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL%20v3-blue?style=for-the-badge&labelColor=1e3a8a" alt="GPL-3.0-or-later license" /></a>
     <img src="https://img.shields.io/badge/Windows%20%7C%20Linux-x64-8b5cf6?style=for-the-badge&labelColor=2e1065" alt="Windows and Linux, x64" />
   </p>
   <p>
@@ -21,6 +21,7 @@
   </sub></p>
   <p>
     <a href="https://voicedeck.dev"><b>Website</b></a> ·
+    <a href="https://goodandready.github.io/VoiceDeck/"><b>Live demo</b></a> ·
     <a href="https://github.com/GooDAnDReaDY/VoiceDeck/releases/latest"><b>Download</b></a> ·
     <a href="#install"><b>Quick start</b></a> ·
     <a href="https://github.com/GooDAnDReaDY/VoiceDeck/issues"><b>Report an issue</b></a> ·
@@ -49,7 +50,7 @@ Press or hold a global shortcut and speak — the finished text lands at the cur
   <img src=".github/assets/demo-en.gif" alt="Hold Ctrl+Space and speak — VoiceDeck types at the cursor" width="80%" />
 </p>
 
-Written in Rust, Tauri 2, React, and TypeScript (transcribe.cpp / ggml). The current release ships after repeated security audits covering IPC permissions, runtime checksum verification, and signed, downgrade-protected update manifests. Windows is the primary platform, Linux X11 is a working preview, Wayland depends on compositor key bindings, and macOS builds are not currently released. Windows installers are unsigned, so SmartScreen may display a warning — see the [code signing policy](#code-signing).
+Written in Rust, Tauri 2, React, and TypeScript (transcribe.cpp / ggml). The current release ships after repeated security audits covering IPC permissions, runtime checksum verification, and signed, downgrade-protected update manifests. Windows is the primary platform, Linux X11 is a working preview, Wayland depends on compositor key bindings, and macOS builds are not currently released. Windows installers are unsigned, so SmartScreen may display a warning — see the [code signing policy](#code-signing-policy).
 
 ## What you can do
 
@@ -67,13 +68,45 @@ Written in Rust, Tauri 2, React, and TypeScript (transcribe.cpp / ggml). The cur
 
 ## Install
 
+### One command
+
+Windows (PowerShell) — downloads the latest installer, verifies SHA-256 and runs the per-user setup silently:
+
+```powershell
+irm https://raw.githubusercontent.com/GooDAnDReaDY/VoiceDeck/main/scripts/install.ps1 | iex
+```
+
+Linux (Debian/Ubuntu x86_64) — adds the signed APT repository and installs `voice-deck`; other x86_64 distributions receive the latest SHA-256-verified AppImage in `~/.local/bin/voicedeck`:
+
+```bash
+curl -fsSL https://goodandready.github.io/VoiceDeck/install.sh | sh
+```
+
+The [interactive demo](https://goodandready.github.io/VoiceDeck/) and signed APT repository are hosted on GitHub Pages; the installer scripts live in [`scripts/`](scripts/).
+
 ### Windows
 
 Download `VoiceDeck_<version>_x64-setup.exe` from the [latest release](https://github.com/GooDAnDReaDY/VoiceDeck/releases/latest), run the per-user installer and launch VoiceDeck from the Start menu. The app lives in `%LOCALAPPDATA%\VoiceDeck`; settings and history live in the Tauri app-data directory. WebView2 is required and is present on current Windows 10/11 systems.
 
 ### Linux
 
-Debian/Ubuntu:
+Debian/Ubuntu — either use the one-command installer above or add the APT repository manually:
+
+```bash
+sudo install -d /usr/share/keyrings
+curl -fsSL https://goodandready.github.io/VoiceDeck/apt/voicedeck.gpg | sudo tee /usr/share/keyrings/voicedeck-archive-keyring.gpg >/dev/null
+echo "deb [signed-by=/usr/share/keyrings/voicedeck-archive-keyring.gpg] https://goodandready.github.io/VoiceDeck/apt stable main" | sudo tee /etc/apt/sources.list.d/voicedeck.list
+sudo apt update && sudo apt install voice-deck
+```
+
+Homebrew on Linux x86_64:
+
+```bash
+brew tap GooDAnDReaDY/voicedeck
+brew install voicedeck
+```
+
+Or install a downloaded package:
 
 ```bash
 sudo apt install ./VoiceDeck_<version>_amd64.deb
@@ -113,6 +146,8 @@ For X11 cursor paste install `xdotool` and `xclip` or `xsel`. For Wayland instal
 - LAN sync is opt-in and has no public relay configured by default. The relay receives an opaque lookup id and an AES-256-GCM container, not the pairing code or plaintext settings.
 - No analytics, crash reporting or background telemetry.
 
+See [PRIVACY.md](PRIVACY.md) for the full privacy policy.
+
 ## Platform support
 
 | | Windows 10/11 (x64) | Linux (x64) |
@@ -126,6 +161,16 @@ For X11 cursor paste install `xdotool` and `xclip` or `xsel`. For Wayland instal
 | Media pause during dictation | ✓ GSMTC | ✓ MPRIS |
 | Signed background auto-updates | ✓ | ✓ |
 | Global hotkey | ✓ | X11 ✓ · Wayland: bind `voicedeck --toggle` |
+
+## Benchmarks
+
+Quality and speed are measured with the harness in
+[`benchmarks/`](benchmarks/README.md): corpus-level WER/CER and RTF on a fixed
+manifest, scored from JSONL results.
+
+| Benchmark | Entries | WER | CER | RTF |
+| --- | ---: | ---: | ---: | ---: |
+| _Your run — see `benchmarks/README.md`_ | | | | |
 
 ## Model licenses
 
@@ -147,10 +192,20 @@ Contributions of any size are welcome: code, documentation, translations, testin
 
 For security issues use the private advisory flow in [SECURITY.md](SECURITY.md), not a public issue.
 
-## Code signing
+## Code signing policy
 
-Windows installers and Linux packages are not code-signed yet, so SmartScreen or antivirus software may show a warning. Free code signing through [SignPath.io](https://about.signpath.io/) (certificate by the SignPath Foundation) is planned for upcoming releases, along with post-quantum ML-DSA-65 signatures for installers and update manifests next to the current minisign updater signatures.
+VoiceDeck intends to use free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/), once the project meets the Foundation's public-visibility criteria.
+
+The project is not code-signed yet. An application to the SignPath Foundation's open-source program was reviewed and declined at the project's current stage of public visibility: the Foundation issues certificates to projects with broader community adoption and external references. Windows installers and Linux packages remain unsigned, so SmartScreen or antivirus software may show a warning; the project may reapply as adoption grows and keeps this policy and the signing configuration ready for that point.
+
+Only files built from this repository by its GitHub Actions [release workflow](.github/workflows/release.yml) are signed, and every release is approved by hand before it is signed. Programs from other projects that ship alongside VoiceDeck are not signed by us.
+
+- **Artifacts:** `voicedeck.exe` and the Windows NSIS installer `VoiceDeck_<version>_x64-setup.exe` built by the release workflow (artifact configurations in [.signpath/](.signpath/)). Signing runs only when the SignPath project credentials are configured; releases remain unsigned otherwise.
+- **Committers, reviewers and signing approvers:** [GooDAnDReaDY](https://github.com/GooDAnDReaDY) (Vadim). Pull requests from other contributors are reviewed before merging.
+- **Privacy:** VoiceDeck has no telemetry. It does not transfer information to other networked systems unless requested by the user or the person installing or operating it. See the [privacy policy](PRIVACY.md).
+
+Linux packages and update manifests continue to use the existing minisign signatures; post-quantum ML-DSA-65 signatures for installers and update manifests are planned next to them.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Third-party components are listed in [THIRD_PARTY.md](THIRD_PARTY.md).
+GPL-3.0-or-later — see [LICENSE](LICENSE). Third-party components are listed in [THIRD_PARTY.md](THIRD_PARTY.md).

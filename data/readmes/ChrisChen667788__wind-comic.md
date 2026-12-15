@@ -2,7 +2,7 @@
   <img src="assets/banner.jpg" alt="Wind Comic — One line of text. One finished short drama." width="100%" />
 </p>
 
-<h1 align="center">Wind Comic <sub><sup>v13.26</sup></sub></h1>
+<h1 align="center">Wind Comic <sub><sup>v13.27</sup></sub></h1>
 
 <p align="center">
   <b>One sentence in. A finished short-form drama out — script, cast, storyboards, voiceover, timeline, mp4.</b><br/>
@@ -17,7 +17,7 @@
   <a href="https://github.com/ChrisChen667788/wind-comic/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License" /></a>
   <a href="https://github.com/ChrisChen667788/wind-comic/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/ChrisChen667788/wind-comic/ci.yml?branch=main&label=CI&logo=github" alt="CI" /></a>
   <a href="https://github.com/ChrisChen667788/wind-comic/stargazers"><img src="https://img.shields.io/github/stars/ChrisChen667788/wind-comic?style=social" alt="GitHub stars" /></a>
-  <img src="https://img.shields.io/badge/Tests-7384%2F7384-2ea44f"  alt="7384 tests passing" />
+  <img src="https://img.shields.io/badge/Tests-7510%2F7510-2ea44f"  alt="7510 tests passing" />
   <img src="https://img.shields.io/badge/Node-20%2B-339933?logo=node.js&logoColor=white" alt="Node 20+" />
   <img src="https://img.shields.io/badge/Next.js-16-black?logo=next.js" alt="Next.js 16" />
 </p>
@@ -50,13 +50,13 @@
       <a href="https://metaso.cn/minimax-h3/?s=wind-comic" target="_blank" rel="noopener"><img src="assets/sponsors/metaso.png" width="163" alt="秘塔科技 MetaSota"></a>
     </td>
     <td>
-      <strong>MiniMax H3 视频生成 API｜秘塔科技</strong><br/>
-      秘塔科技提供高性价比的 MiniMax H3 视频生成服务：<br/>
-      视频生成1分钱一秒，我们准备了8000张GPU支撑服务：<br/>
+      <strong>视频生成 API｜秘塔科技</strong><br/>
+      【MiniMax H3】视频生成1分钱一秒，我们准备了8000张GPU支撑服务：<br/>
       <strong>768P 低至0.01元/秒，1080P 低至0.016元/秒。</strong><br/>
       支持直出30秒视频、API 兼容 OpenAI 协议、ComfyUI，比本地部署还便宜。<br/>
+      <strong>【HappyWan】限时折扣：5.8折！</strong><br/><br/>
       🎁 通过 <a href="https://metaso.cn/minimax-h3/?s=wind-comic" target="_blank" rel="noopener noreferrer">wind-comic专属链接注册</a>，即可领取赠送额度及专属优惠。<br/><br/>
-      <sub><strong>MiniMax H3 video-generation API — MetaSota (秘塔科技).</strong> We’ve prepared 8,000 GPUs to power the service. Generate video from ¥0.01 per second at 768P or ¥0.016 per second at 1080P. Generate 30-second videos in one go with an OpenAI-compatible API and ComfyUI support, for less than running it locally. 🎁 Sign up through the <a href="https://metaso.cn/minimax-h3/?s=wind-comic" target="_blank" rel="noopener noreferrer">wind-comic link</a> for bonus credits and a partner discount.</sub>
+      <sub><strong>Video generation API by MetaSota (秘塔科技).</strong> We’ve dedicated 8,000 GPUs to MiniMax H3. Generate videos from ¥0.01 per second at 768P or ¥0.016 per second at 1080P. Create 30-second videos in one go with an OpenAI-compatible API and ComfyUI support for less than running the model locally. <strong>Get 42% off HappyWan for a limited time!</strong> 🎁 Sign up through the <a href="https://metaso.cn/minimax-h3/?s=wind-comic" target="_blank" rel="noopener noreferrer">wind-comic link</a> for bonus credits and a partner discount.</sub>
     </td>
   </tr>
 </table>
@@ -304,7 +304,7 @@ Every finding points at the shots to change. All pure functions over existing fi
 ### 9. **Bring Your Own LLM** (v3.1.3)
 Every text-LLM call (Director / Writer / Vision / Audit) goes through one OpenAI-compatible `chat/completions` endpoint. Want to swap to DeepSeek / OpenAI / Claude (via OpenRouter) / Qwen / local Ollama? **Edit 3 lines in `.env`. Zero code change.** See [`docs/llm-providers.md`](docs/llm-providers.md) for the full matrix.
 
-### 10. **7384 tests, TypeScript strict, no fake "coming soon"s**
+### 10. **7510 tests, TypeScript strict, no fake "coming soon"s**
 Every feature listed above is in `main`, type-checked, unit-tested, and visible at `/projects/[id]` if you `npm install && npm run dev` right now.
 
 ---
@@ -678,7 +678,7 @@ npm run dev:ws             # Yjs WebSocket server on :1234
 
 We're open to PRs. Two things matter most:
 1. **Don't break the multi-agent contracts.** Each agent has explicit input/output shapes — see `types/agents.ts`.
-2. **Tests gate everything.** Vitest 7384/7384 must stay green. Add tests for new lib/service files.
+2. **Tests gate everything.** Vitest 7510/7510 must stay green. Add tests for new lib/service files.
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the repo's contribution guide.
 

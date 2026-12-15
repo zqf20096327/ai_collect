@@ -1,11 +1,11 @@
 # MATLAB Local Agent Quickstart
 
-Run a local AI coding agent against MATLAB&reg;, with no code, data, or prompts sent off the machine.
+Run a local AI coding agent against MATLAB&reg;. The model runs on your machine, so your code and prompts go to a local endpoint instead of a cloud service.
 
-This repository connects three pieces: a local LLM runtime, the
-[OpenCode](https://opencode.ai) coding agent, and the
-[MATLAB MCP Server](https://github.com/matlab/matlab-mcp-server) with settings
-tuned for local models, then verifies the result with five demos.
+This repository connects three pieces with settings tuned for local models: a
+local LLM runtime, the [OpenCode](https://opencode.ai) coding agent, and the
+[MATLAB MCP Server](https://github.com/matlab/matlab-mcp-server). Five demos
+then exercise the setup on real MATLAB tasks.
 
 ## Requirements
 
@@ -13,7 +13,7 @@ tuned for local models, then verifies the result with five demos.
 - Git&trade;
 - The [MATLAB MCP Server](https://github.com/matlab/matlab-mcp-server)
 - One local LLM runtime: [Ollama](https://ollama.com), [LM Studio](https://lmstudio.ai), or [llama.cpp](https://github.com/ggml-org/llama.cpp)
-- One agentic coding tool: [OpenCode](https://opencode.ai)
+- [OpenCode](https://opencode.ai) (agentic coding tool)
 - Hardware per the tier table below
 
 ## Step 1: Prepare
@@ -35,8 +35,18 @@ It detects your memory, GPU, MATLAB version, Git, and Node.js&reg;, assigns your
 
 | Tier | Hardware | Recommended model | Context | Harness | Skills |
 |------|----------|-------------------|---------|---------|--------|
-| Small | 16 GB Apple&reg; silicon; 12 GB NVIDIA&reg; GPU | Gemma 4 12B QAT, Q4 | 8k-16k | OpenCode | off |
-| Medium | 32 GB+ Apple silicon; 24 GB+ NVIDIA GPU | Qwen3-Coder-30B-A3B, Q4_K_M | 16k-32k | OpenCode | curated |
+| Small | 16 GB+ Apple&reg; silicon or 12 GB+ NVIDIA&reg; GPU | Gemma 4 12B QAT, Q4 | 8k-16k | OpenCode | off |
+| Medium | 32 GB+ Apple silicon or 24 GB+ NVIDIA GPU | Qwen3-Coder-30B-A3B, Q4_K_M | 16k-32k | OpenCode | curated |
+
+Medium alternatives, all at Q4_K_M unless noted:
+- Qwen3.8 27B
+- Devstral Small 2 24B (2512)
+- gpt-oss-20b (MXFP4)
+- Muse Glimmer 30B
+
+Each runtime guide shows how to download them.
+
+A machine with 32 GB+ of RAM and a smaller GPU, or no GPU, also gets the Small tier, with slower generation. Any other machine is unsuitable for a local model, as `checkLocalAI` reports.
 
 Small tier supports single-step assisted help. Medium should be used for reliable autonomous work.
 
@@ -48,20 +58,20 @@ Follow one guide per piece, in order:
 2. **Runtime**: [Ollama](docs/setup-ollama.md) · [LM Studio](docs/setup-lmstudio.md) · [llama.cpp](docs/setup-llamacpp.md)
 3. **Harness**: [OpenCode](docs/setup-opencode.md)
 
-Each guide applies a template from `setup/configs/`: the runtime setup sets the context window explicitly, and the OpenCode template connects to your local endpoint and registers the MCP Server with telemetry disabled.
+Each runtime guide sets the context window for your tier. Set it with care. The context window is how much text the model can hold at once. Your code, the conversation, and the agent's own working notes all share it. Local runtimes default to a small window, often far below what the model is capable of. When a session outgrows that window, the oldest content is often dropped silently: the agent appears to "forget" earlier files or instructions, with no error to signal why.
 
-Set the context window with care. The context window is how much text the model can hold at once. Your code, the conversation, and the agent's own working notes all share it. Local runtimes default to a small window, often far below what the model is capable of. When a session outgrows that window, the oldest content is dropped silently: the agent appears to "forget" earlier files or instructions, with no error to signal why.
-
-Then verify the whole stack from MATLAB, naming your runtime and your tier's context value:
+Then verify all three pieces from MATLAB, naming your runtime and the context value `checkLocalAI` printed for your tier:
 
 ```matlab
 cd setup
-verifySetup                                            % Ollama, Medium tier (16384)
-verifySetup(runtime="lmstudio", contextTokens=12288)   % LM Studio, Small tier
-verifySetup(runtime="llamacpp")                        % llama.cpp server
+verifySetup                                            % first runtime that answers, 16384 tokens
+verifySetup(Runtime="ollama")                          % Ollama, 16384 tokens
+verifySetup(Runtime="lmstudio", ContextTokens=12288)   % LM Studio, Small tier
+verifySetup(Runtime="llamacpp", ContextTokens=16384)   % llama.cpp, Medium tier
+verifySetup(McpBinary="/path/to/matlab-mcp-server")    % also check the MCP Server binary
 ```
 
-Verification confirms each link by name (runtime endpoint, model loaded, MCP Server binary if you pass its path) and prints the budget for the context window you configured: harness overhead, tool schemas, what remains for your code and conversation.
+`help verifySetup` lists every option. `verifySetup` confirms each link by name (runtime endpoint, model loaded, MCP Server binary when you pass `McpBinary`) and prints the budget for the context window you configured: harness overhead, tool schemas, what remains for your code and conversation.
 
 ## Step 3: Run the Demos
 
@@ -75,18 +85,11 @@ Five demos, each with starter assets, the exact prompt to give your agent, and a
 | [Make It Fast](demos/make-it-fast/) | Agent vectorizes a slow script and measures the speedup properly | Medium | Speedup multiple, measured with `timeit` |
 | [Analyze the Sensor Data](demos/analyze-sensor-data/) | Agent finds a bearing fault frequency in vibration data and writes a report | Medium | Detected frequency vs. physics-predicted value |
 
-Every demo runs on base MATLAB with no additional toolboxes. When you move from the demos to your own code, [docs/starter-prompts.md](docs/starter-prompts.md) shows the bounded-task prompt framing that keeps local models productive.
+Every demo runs on base MATLAB with no additional toolboxes. When you move from the demos to your own code, [docs/starter-prompts.md](docs/starter-prompts.md) shows how to scope a prompt to one task, which keeps local models productive.
 
 ## Troubleshooting
 
-Below is a list of some of the failure modes you may encounter.
-- Context truncation.
-- Incorrect tool calls.
-- Skills failing to trigger.
-- Streaming parse errors.
-- Chat-template mismatches.
-
-Advice on fixing these issues is provided in [docs/troubleshooting.md](docs/troubleshooting.md)
+[docs/troubleshooting.md](docs/troubleshooting.md) covers the common failures, each with its cause and fix. Start there when `verifySetup` passes but the agent misbehaves.
 
 ## Related Projects
 

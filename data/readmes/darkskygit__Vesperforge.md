@@ -10,8 +10,8 @@ interpreter or virtual environment.
 
 <!-- benchmarks:hero -->
 On a single 256 GB Mac Studio, Vesperforge runs Qwen4-35B-A3B at 1M context.
-It prefills at `7,481 tok/s` and decodes at `253.6 tok/s` in one session.
-Four 1M-token sessions reach `361.6 tok/s`, `30.6×` the throughput of [oMLX Lightning](https://github.com/jundot/omlx).
+It prefills at `7,668 tok/s` and decodes at `216.2 tok/s` in one session.
+Four 1M-token sessions reach `332.1 tok/s`, `28.1×` the throughput of [oMLX Lightning](https://github.com/jundot/omlx).
 Built on [Apple MLX](https://github.com/ml-explore/mlx) with select Metal kernels adapted
 from [oMLX](https://github.com/jundot/omlx) (see [THIRD_PARTY.md](THIRD_PARTY.md)),
 Vesperforge runs bit-exact fused kernels by default (`--precision auto`), with
@@ -90,22 +90,31 @@ Each format loads every variant except these:
   `group_size` 32, 64 or 128. Other `quant_method` values, such as
   `bitsandbytes`, fail at load.
 - MLX checkpoints with block Hadamard rotated routed experts (`"omlx_oqh"`
-  version 1, rotation block 128 or 256, 2/3/4/5/6/8-bit affine groups with
-  `group_size` 32, 64 or 128) load on Qwen4-35B-A3B and Qwen3.8-Flash-Next
-  when every rotated tensor is a `switch_mlp` projection. Rotated dense
-  projections, per-row scales (`.rscale`), rotated GGUF checkpoints, and
-  GLM-5.3-Flash or DeepSeek-V4.1-Flash rotated checkpoints fail at load.
+  version 1, rotation block 64, 128 or 256, 2/3/4/5/6/8-bit affine groups with
+  `group_size` 32, 64 or 128) load on Qwen4-35B-A3B, Qwen3.8-Flash-Next,
+  GLM-5.3-Flash (trunk and NextN layers) and DeepSeek-V4.1-Flash (trunk and
+  DSpark stages) when every rotated tensor is a routed expert projection
+  (`switch_mlp.{gate,up,down}_proj`, or DeepSeek `ffn.experts.{w1,w3,w2}`).
+  Rotated dense or shared expert projections, per-row scales (`.rscale`, as in
+  `oQ3h`) and rotated GGUF checkpoints fail at load.
 - A GLM-5.3-Flash SafeTensors checkpoint needs `model.safetensors.index.json`.
+  It loads in the canonical layout or the mlx-vlm layout (`language_model.model.*`,
+  `language_model.lm_head`, NextN under `language_model.mtp.0.*`, joined KDA
+  `conv1d.weight`, and MLA `embed_q` / `unembed_out` in place of `kv_b_proj`).
+  Vision tower tensors stay unloaded. Any other text tensor stops the load.
   Official `FP8` snapshots convert during load, while headline benchmarks run
   the 4-bit quantized MLX SafeTensors checkpoint.
 - DeepSeek-V4.1-Flash loads MLX `affine` 2-bit and 3-bit (`g64`), `mxfp8` and
-  `mxfp4` (`g32`), and `BF16` SafeTensors only (without
+  `mxfp4` (`g32`), and `BF16` SafeTensors only, plus the `"omlx_oqh"` rotated
+  routed experts above (without
   `model.safetensors.index.json`, it reads `model.safetensors`). Every
   checkpoint, including a `BF16` one, needs packed Engram tensors: main shards
   hold the `mxfp8` projection `engram.wkv.weight` (`U32`) with
   `engram.wkv.scales` (`U8`), and the sidecar shards under `engram/` hold the
   table `engram.embed.weight` (`F8_E4M3`) with `engram.embed.scale`
-  (`F8_E8M0`). Official upstream `FP8`/`FP4` snapshots do not load directly.
+  (`F8_E8M0`). Official upstream `FP8`/`FP4` snapshots do not load directly:
+  convert them once with `vesperforge quantize` (see
+  [Convert a checkpoint](#convert-a-checkpoint)).
 - Ling-3.2-air loads the native block-`FP8` SafeTensors checkpoint (`120.4 GiB`,
   `bailing_moe_v3_vl` / `bailing_hybrid`) directly without offline conversion,
   activates its native `NextN` speculative head by default in batch runs and
@@ -168,9 +177,9 @@ Historical `llama.cpp b13132` runs on M5 Ultra and M5
 Pro used `-kvu` for unified KV, and the [M5 Ultra `1M W=4` stall](docs/benchmark-history.md#additional-runtimes-on-apple-m5-ultra-256-gib)
 was recorded with `b13019`.
 
-On M5 Ultra, the Vesperforge v0.0.35 SafeTensors sweep for Qwen4-35B-A3B cuts
-prompts at natural conversation boundaries from `8K` to `512K` and uses
-`1,040,000` tokens per stream at `1M`. Historical competitor rows at the
+On M5 Ultra, the Vesperforge v0.0.49 SafeTensors sweep for Qwen4-35B-A3B cuts
+prompts at natural conversation boundaries at every stop, with 1,039,578 to
+1,039,916 tokens per stream at `1M`. Historical competitor rows at the
 shorter stops use fixed-length prompts. Context labels indicate target
 depths. See the [prompt and checkpoint rules](docs/benchmarks.md#precision-and-fairness-rules)
 for the other models and hosts.
@@ -196,24 +205,23 @@ recalculation of some of those values.
 
 ### Apple M5 Ultra (256 GiB): language models
 
-DeepSeek-V4.1-Flash v0.0.35 covers `8K` to `200K` at `W=1` and `8K` to
-`128K` at `W=4`. The four-stream `200K` row retains v0.0.22.
+DeepSeek-V4.1-Flash v0.0.49 covers `8K` to `200K` at `W=1` and `W=4`.
 
-Qwen3.8-Flash-Next v0.0.32 cuts prompts at natural conversation boundaries
+Qwen3.8-Flash-Next v0.0.49 cuts prompts at natural conversation boundaries
 within the native 262,144-token context. It covers `8K` to `256K` at `W=1`
-and `8K` to `128K` at `W=4`. The other five points retain v0.0.14 and
-fixed-length prompts. The retained `512K` and `1M` points use 4× YaRN, with
-998,000 tokens per stream at `1M`.
+and `W=4`. The other four points retain v0.0.14 and fixed-length prompts.
+The retained `512K` and `1M` points use 4× YaRN, with 998,000 tokens per
+stream at `1M`.
 
 <!-- benchmarks:m5-ultra-text -->
 | Model | Format | Ctx | W | Runtime | Prefill tok/s | TG tok/s | E2E s | TTFT s | Memory GiB |
 | --- | --- | --- | --: | --- | --: | --: | --: | --: | --: |
-| Qwen4-35B-A3B | SafeTensors | 1M | 1 | Vesperforge | 7,480.8 | 253.6 (261.4) | 139.5 | 139.0 | 64.6 |
+| Qwen4-35B-A3B | SafeTensors | 1M | 1 | Vesperforge | 7,667.5 | 216.2 (222.5) | 136.2 | 135.6 | 65.0 |
 | Qwen4-35B-A3B | SafeTensors | 1M | 1 | oMLX | 6,522.6 | 90.5 | 160.8 | 159.4 | 96.4 |
 | Qwen4-35B-A3B | SafeTensors | 1M | 1 | oMLX Lightning | 6,147.1 | 61.3 | 171.3 | 169.2 | 84.0 |
 | Qwen4-35B-A3B | SafeTensors | 1M | 1 | `inferd 0.7.3` (`exact`, BF16 KV) | 2,208.1 | 114.6 | 472.1 | 471.0 | 187.2 |
 | Qwen4-35B-A3B | SafeTensors | 1M | 1 | `inferd 0.7.3` (`fast`, 8-bit KV) | 2,214.9 | 114.8 | 470.7 | 469.6 | 181.7 |
-| Qwen4-35B-A3B | SafeTensors | 1M | 4 | Vesperforge | 7,498.4 | 361.6 (365.6) | 556.2 | 554.8 / 554.8 | 132.3 |
+| Qwen4-35B-A3B | SafeTensors | 1M | 4 | Vesperforge | 7,617.7 | 332.1 (336.6) | 547.5 | 545.9 / 545.9 | 132.6 |
 | Qwen4-35B-A3B | SafeTensors | 1M | 4 | oMLX | n/a | n/a | n/a | n/a | >218 (aborted) |
 | Qwen4-35B-A3B | SafeTensors | 1M | 4 | oMLX Lightning | 6,041.8 | 11.8 (16.9) | 715.0 | 672.0 / 688.5 | 183.7 |
 | Qwen4-35B-A3B | GGUF | 1M | 1 | Vesperforge | 6,522.5 | 90.8 (92.5) | 160.8 | 159.4 | 63.6 |
@@ -226,21 +234,21 @@ fixed-length prompts. The retained `512K` and `1M` points use 4× YaRN, with
 | Qwen3.8-Flash-Next | SafeTensors | 1M | 4 | Vesperforge | 3,833.9 | 169.6 (178.4) | 1,044.2 | 1,041.2 / 1,041.2 | 210.2 |
 | Qwen3.8-Flash-Next | SafeTensors | 1M | 4 | oMLX | n/a | n/a | n/a | n/a | >218 (aborted) |
 | Qwen3.8-Flash-Next | SafeTensors | 1M | 4 | oMLX Lightning | n/a | n/a | n/a | n/a | >218 (aborted) |
-| GLM-5.3-Flash | SafeTensors | 200K | 1 | Vesperforge | 1,906.3 | 64.8 | 105.7 | 103.7 | 178.9 |
+| GLM-5.3-Flash | SafeTensors | 200K | 1 | Vesperforge | 1,919.2 | 68.7 (68.7) | 106.1 | 104.2 | 179.5 |
 | GLM-5.3-Flash | SafeTensors | 200K | 1 | oMLX | 1,936.5 | 55.2 | 104.4 | 102.1 | 180.1 |
-| GLM-5.3-Flash | SafeTensors | 200K | 4 | Vesperforge | 1,936.1 | 96.5 (96.9) | 398.0 | 392.7 / 392.7 | 185.7 |
+| GLM-5.3-Flash | SafeTensors | 200K | 4 | Vesperforge | 1,930.2 | 108.5 (108.8) | 419.4 | 414.7 / 414.7 | 187.2 |
 | GLM-5.3-Flash | SafeTensors | 200K | 4 | oMLX | 1,949.7 | 23.7 (65.6) | 395.3 | 373.9 / 390.0 | 193.1 |
-| DeepSeek-V4.1-Flash | SafeTensors | 200K | 1 | Vesperforge | 1,391.8 | 41.1 (41.2) | 146.6 | 143.5 | 213.0 |
-| DeepSeek-V4.1-Flash | SafeTensors | 200K | 4 | Vesperforge | 1,415.2 | 61.7 (61.7) | 572.8 | 564.6 / 564.6 | 208.7 |
-| Ling-3.2-air | SafeTensors (`FP8`) | 1M | 1 | Vesperforge | 746.8 | 19.0 (19.0) | 1,345.5 | 1,338.8 | 132.7 |
-| Ling-3.2-air | SafeTensors (`FP8`) | 1M | 4 | Vesperforge | 652.0 | 28.1 (28.1) | 6,151.6 | 6,133.6 / 6,133.6 | 152.2 |
-| Inkling-2-Mini | SafeTensors (`NVFP4`/`MXFP8`) | 1M | 1 | Vesperforge | 1,103.8 | 14.1 (14.1) | 914.8 | 905.8 | 54.0 |
-| Inkling-2-Mini | SafeTensors (`NVFP4`/`MXFP8`) | 200K | 4 | Vesperforge | 2,983.5 | 74.0 (74.4) | 274.7 | 267.8 / 267.8 | 48.5 |
-| Qwen3.8-27B | SafeTensors | 200K | 1 | Vesperforge | 860.1 | 47.0 (47.0) | 235.7 | 233.0 | 33.6 |
+| DeepSeek-V4.1-Flash | SafeTensors | 200K | 1 | Vesperforge | 1,374.7 | 58.3 (58.4) | 147.4 | 145.2 | 213.1 |
+| DeepSeek-V4.1-Flash | SafeTensors | 200K | 4 | Vesperforge | 1,469.9 | 62.4 (62.4) | 550.1 | 542.0 / 542.0 | 208.5 |
+| Ling-3.2-air | SafeTensors (`FP8`) | 1M | 1 | Vesperforge | 772.4 | 41.5 (41.5) | 1,296.6 | 1,293.5 | 134.8 |
+| Ling-3.2-air | SafeTensors (`FP8`) | 1M | 4 | Vesperforge | 771.6 | 48.3 (48.8) | 5,187.1 | 5,176.6 / 5,176.6 | 161.1 |
+| Inkling-2-Mini | SafeTensors (`NVFP4`/`MXFP8`) | 1M | 1 | Vesperforge | 1,191.0 | 24.8 (24.8) | 844.9 | 839.8 | 54.5 |
+| Inkling-2-Mini | SafeTensors (`NVFP4`/`MXFP8`) | 200K | 4 | Vesperforge | 3,195.4 | 63.5 (63.9) | 259.5 | 251.5 / 251.5 | 49.8 |
+| Qwen3.8-27B | SafeTensors | 200K | 1 | Vesperforge | 864.6 | 45.9 (45.9) | 234.0 | 231.3 | 33.6 |
 | Qwen3.8-27B | SafeTensors | 200K | 1 | oMLX | 862.0 | 26.6 | 237.3 | 232.5 | 34.0 |
 | Qwen3.8-27B | SafeTensors | 200K | 1 | `vllm-metal 0.34.0` | 646.5 | 27.4 | 314.6 | 310.0 | 71.7 |
 | Qwen3.8-27B | SafeTensors | 200K | 1 | `SGLang-MLX` | 815.5 | 29.4 | 250.1 | 245.7 | 58.1 |
-| Qwen3.8-27B | SafeTensors | 200K | 4 | Vesperforge | 823.9 | 70.4 (71.2) | 1,033.9 | 1,026.6 / 1,026.6 | 75.9 |
+| Qwen3.8-27B | SafeTensors | 200K | 4 | Vesperforge | 868.2 | 72.7 (73.5) | 917.3 | 910.3 / 910.3 | 72.4 |
 | Qwen3.8-27B | SafeTensors | 200K | 4 | oMLX | 833.1 | 5.2 (21.9) | 1,028.8 | 931.2 / 1,015.3 | 105.6 |
 | Qwen3.8-27B | SafeTensors | 200K | 4 | `vllm-metal 0.34.0` | 548.1 | 0.4 (1.6) | 1,548.7 | 397.5 / 1,543.5 | 97.8 |
 | Qwen3.8-27B | SafeTensors | 200K | 4 | `SGLang-MLX` | n/a | n/a | n/a | n/a | >218 (aborted) |
@@ -384,19 +392,20 @@ brew tap darkskygit/vesperforge https://github.com/darkskygit/Vesperforge
 brew install vesperforge
 ```
 
-The archives are also attached to each
-[GitHub release](https://github.com/darkskygit/Vesperforge/releases):
-`bin/` holds the binaries, `lib/` the bundled MLX they load through
-`@executable_path/../lib`, and `include/` the runtime Metal headers compiled
-inline by custom kernels, so the unpacked directory can live anywhere.
+Starting with v0.0.56, each
+[GitHub release](https://github.com/darkskygit/Vesperforge/releases) includes
+one `vesperforge-<version>-aarch64-apple-darwin.tar.gz` archive. Verify its
+companion `.tar.gz.sha256` with `shasum -a 256 -c` before unpacking. The
+`bin/` directory holds the inference binaries and `vesperforge-harness`.
+The inference binaries find the bundled MLX in `lib/` through
+`@executable_path/../lib` and compile custom kernels with the runtime Metal
+headers in `include/`. You can move the unpacked directory as a unit.
 
-### Standalone harness
+### Harness
 
-The release workflow publishes a separate
-`vesperforge-harness-<version>-aarch64-apple-darwin.tar.gz` for Apple silicon
-on macOS 26.2 or newer. Verify its companion `.tar.gz.sha256` and unpack it
-to get `bin/vesperforge-harness`. The executable serves the bundled Web
-client and Recovery and also supports ACP and JavaScript worker mode.
+Starting with v0.0.56, `brew install vesperforge` also installs
+`vesperforge-harness`. The executable serves the bundled Web client and
+Recovery and also supports ACP and JavaScript worker mode.
 It runs without Apple MLX and connects to a model endpoint you provide.
 If that endpoint serves one request at a time, pass `--streams N` to `serve` or
 `acp` so team runs share `N` model streams fairly. Without it, team model steps
@@ -422,9 +431,9 @@ libraries from the `mlx-metal` wheel into `<dir>/mlx`. Without `MLX_ROOT`,
 [oMLX](https://github.com/jundot/omlx) app; all sparse-attention, sampling,
 diffusion and super-resolution Metal kernels compile inline and run on any
 standard MLX `0.32.5` installation without external `.metallib` files.
-Pushing a `v*` tag runs `.github/workflows/release.yml`, which builds, tests,
-packages and publishes the inference archive. A parallel job builds and tests
-the standalone harness, which is attached to the same release when ready.
+Pushing a `v*` tag runs `.github/workflows/release.yml`. It builds and tests
+the inference binaries and the harness with its embedded Web client, then
+publishes them in one archive.
 
 ## Usage
 
@@ -582,11 +591,20 @@ preserving exact receptive-field halos and global SE statistics across tiles.
 ./target/release/vesperforge-serve --config serve.toml
 # Or launch a single model without a config file:
 ./target/release/vesperforge-serve --model /path/to/models/Qwen4-35B-A3B --port 8080
+# Or read ~/.vesperforge/vesperforge.toml, which the first start creates:
+./target/release/vesperforge-serve
 ```
+
+`VESPERFORGE_HOME` (default `~/.vesperforge`) holds `vesperforge.toml`, the
+default checkpoint directory `models/`, `workspace/`, the rebuildable `cache/`
+and the private `state/` with the daemon database. Time Machine skips `models/`
+and `cache/`. `brew services start vesperforge`
+runs the daemon this way under launchd.
 
 Exposes OpenAI-compatible `POST /v1/responses` (SSE), `GET /v1/responses`
 (WebSocket mode with `generate: false` prewarm, `store: false` encrypted
-ephemeral state when `context_store_dir` is configured, and
+ephemeral state when `context_store_dir` is configured and connection-scoped
+memory snapshots otherwise, and
 `response.interrupt`), `GET` / `DELETE /v1/responses/{id}`,
 `POST /v1/chat/completions`, `GET /v1/models`, `GET /v1/models/{id}`,
 `/health`, `/readyz`, model
@@ -637,11 +655,84 @@ vesperforge probe compare before.json after.json
 See [`docs/probe.md`](docs/probe.md) for the cases, the timing protocol and the
 result fields.
 
+## Convert a checkpoint
+
+`vesperforge quantize` repacks the official DeepSeek-V4.1-Flash checkpoint into
+the layout above, bit for bit: dense `FP8` weights become `mxfp8`,
+`attn.wo_a` becomes `BF16`, the `FP4` routed experts become stacked `mxfp4`
+banks and the Engram shards move to `engram/` without a copy. It reads a local
+directory or fetches a Hugging Face repository shard by shard, pinned to one
+commit and checked against each file's LFS SHA-256 (`HF_ENDPOINT` and
+`HF_TOKEN` apply).
+
+```sh
+vesperforge quantize --repo deepseek-ai/DeepSeek-V4.1-Flash-1214 --out ~/models/dsv41-1214 --dry-run
+vesperforge quantize --repo deepseek-ai/DeepSeek-V4.1-Flash-1214 --out ~/models/dsv41-1214
+vesperforge quantize --model ~/models/DeepSeek-V4.1-Flash-1214 --in-place
+```
+
+The lossless output of DeepSeek-V4.1-Flash-1214 takes about 477 GiB on disk:
+288 GiB of main shards that stay resident and 189 GiB of Engram tables that
+stream from disk. It does not fit a 256 GB Mac, which needs the calibrated
+recipe.
+
+`--recipe oqe --calib corpus.jsonl` calibrates the routed experts to MLX
+affine 2 and 3 bits in groups of 64 after the lossless repack, one layer at a
+time, so only one layer's weights are resident. The corpus is JSON lines with
+a `"text"` field (`.jsonl`) or plain text, tokenized with the checkpoint's
+tokenizer, and `--calib-tokens` (default 1048576) sets how much of it runs in
+windows of up to 4096 tokens. GPTQ quantizes each group of experts against
+Gram matrices of its routed inputs on the training windows. Every down
+projection takes 3 bits. Gate and up take 3 bits in the layers where the 3-bit
+candidate lowers the MoE output error on the evaluation windows (the last
+sixteenth) the most, and 2 bits elsewhere. `--bpw` (default 3.0) counts bits
+per routed expert weight with scales and biases and sets how many layers keep
+3 bits: a quarter of them at 3.0. Each layer becomes
+`model-layer-LL-base.safetensors` with its other tensors and the down
+projection, plus a 2-bit or 3-bit gate and up file. `--verify` runs the result
+over the evaluation windows and writes `quantize_report.json`: the KL
+divergence to the teacher over its top 128 tokens and one bucket for the rest
+(`kld_top128_tail_bucket`, a lower bound), an upper bound of the full KL
+divergence (`kld_strict_upper_bound`), top 1 agreement, top 5 recall and the
+gain of each layer. The calibrated recipes repack the lossless shards of each
+layer when the layer needs them and delete them once the layer is done, and the
+window states of only one layer stay on disk, so the extra disk stays near the
+calibrated output plus one layer. `--dry-run` prints that estimate.
+
+`--recipe oqh` runs the same calibration on rotated routed experts
+(`"omlx_oqh"`). The input of every routed projection turns by fixed signs and
+a normalized block Hadamard transform, in blocks of 256 columns (128 or 64
+when the width calls for it), which spreads outlier weights and channels
+before GPTQ. The signs follow from the layer and the projection role, gate and
+up share theirs, and each rotated projection stores `.oqh_scales`,
+`.oqh_biases` and `.oqh_signs` beside its weight. The DSpark draft stage keeps
+its unrotated MXFP4 experts.
+
+The run stages its output in `<target>.vf-quantize.work/` on the same volume
+and commits each finished shard to a journal there. Run the same command again
+after an interruption to continue. `--in-place` deletes each source shard once
+every output that reads it is durable, so the peak disk use stays near the size
+of the checkpoint, and the original weights are gone afterwards. The output
+passes the loader's checkpoint check before one `rename` puts it in place.
+`--reuse-engram DIR` takes the Engram shards from DIR instead of fetching them,
+and `--dry-run` prints the steps with the disk and memory budget. An
+interrupted calibrated run continues from the first layer its journal does not
+hold and writes the same bytes. The run checks the corpus before it touches a
+source shard. `--verify` scores the result before the cleaning, and a
+non-finite score stops the run. Until the cleaning, a rerun with other
+calibration settings or another corpus calibrates again, and a rerun without
+`--recipe oqe` or `oqh` drops the calibration and finishes the lossless
+checkpoint. Both repack the lossless layers the stream already deleted from the
+source again, which an `--in-place` run no longer has: once its stream deleted
+a layer, it only resumes with the same settings. After the cleaning, only the
+same `--recipe`, `--bpw` and `--calib-tokens` finish the run, and they no
+longer read the corpus.
+
 ## Repository layout
 
 | Path | Contents |
 | --- | --- |
-| `src/` | Rust runtime: CLI, dialects, streaming tool-call parser, grammar masks, `F_NOCACHE` context store, MOSS LoRA, upscaler, `ImageFrame` pipeline |
+| `src/` | Rust runtime: CLI, dialects, streaming tool-call parser, grammar masks, `F_NOCACHE` context store, MOSS LoRA, upscaler, `ImageFrame` pipeline, `quantize` checkpoint conversion |
 | `src/bin/` | `vesperforge-image`, `vesperforge-upscale`, benchmark, quality, lossy-gate and checkpoint tools |
 | `crates/vf-serve/` | `vesperforge-serve` HTTP/SSE + WebSocket `Responses API` and image-job daemon |
 | `native/` | C++20 model graphs and Metal kernels behind a small C ABI |

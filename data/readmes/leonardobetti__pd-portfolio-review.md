@@ -77,23 +77,27 @@ Skip the prompts:
 # This project, Claude Code only
 npx skills add leonardobetti/pd-portfolio-review@pd-portfolio-review -a claude-code -y
 
-# All projects (user level), Cursor and Codex
-npx skills add leonardobetti/pd-portfolio-review@pd-portfolio-review -g -a cursor -a codex -y
+# All projects (user level), across multiple agents
+npx skills add leonardobetti/pd-portfolio-review@pd-portfolio-review -g -a antigravity -a claude-code -a cursor -a codex -a kiro-cli -a qwen-code -y
 ```
 
 ### Manual
 
-Agents look for a folder named `pd-portfolio-review` with `SKILL.md` inside. Keep `references/` next to it.
+Follows the open [Agent Skills](https://agentskills.io) standard. Agents look for a folder named `pd-portfolio-review` with `SKILL.md` inside. Keep `references/` next to it.
 
-| Tool | User-level path |
-| --- | --- |
-| Claude Code | `~/.claude/skills/pd-portfolio-review/` |
-| Cursor | `~/.cursor/skills/pd-portfolio-review/` |
-| Codex / `.agents` | `~/.agents/skills/pd-portfolio-review/` |
+| Tool | Project-level path | User-level path |
+| --- | --- | --- |
+| Antigravity | `.agents/skills/pd-portfolio-review/` | `~/.gemini/config/skills/pd-portfolio-review/` |
+| Claude Code | `.claude/skills/pd-portfolio-review/` | `~/.claude/skills/pd-portfolio-review/` |
+| Cursor | `.agents/skills/pd-portfolio-review/` | `~/.cursor/skills/pd-portfolio-review/` |
+| Codex / Universal `.agents` | `.agents/skills/pd-portfolio-review/` | `~/.agents/skills/pd-portfolio-review/` |
+| Qwen Code | `.qwen/skills/pd-portfolio-review/` | `~/.qwen/skills/pd-portfolio-review/` |
+| Amazon Kiro | `.kiro/skills/pd-portfolio-review/` | `~/.kiro/skills/pd-portfolio-review/` |
 
 ```sh
 git clone https://github.com/leonardobetti/pd-portfolio-review /tmp/pd-portfolio-review
-cp -R /tmp/pd-portfolio-review/skills/pd-portfolio-review ~/.claude/skills/pd-portfolio-review
+# Example: install globally for Antigravity, Claude Code, Qwen Code or Kiro
+cp -R /tmp/pd-portfolio-review/skills/pd-portfolio-review ~/.agents/skills/pd-portfolio-review
 ```
 
 Restart the tool or open a new chat so it picks up the skill.
@@ -104,7 +108,7 @@ Restart the tool or open a new chat so it picks up the skill.
 Review this portfolio: https://example.com
 ```
 
-Or call it by name: `/pd-portfolio-review` in Claude Code and Cursor, or `$pd-portfolio-review` in Codex.
+Most agents activate it automatically from your prompt. You can also call it explicitly where supported: `/pd-portfolio-review` (Claude Code, Cursor, Qwen Code) or `$pd-portfolio-review` (Codex).
 
 ## Landing page (local)
 

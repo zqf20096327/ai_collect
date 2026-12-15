@@ -54,7 +54,7 @@ This is the **orchestrated flow** — you stay in the loop between every step. W
 
 **Ambient orchestration.** Your main session becomes the tech lead: a charter injected at session start turns it into an orchestrator that delegates work to specialized agents and keeps judgment mainline, with one bounded inline exception for a single short git, gh or script command. Init and forget.
 
-**A staffed agent roster.** 20 specialized agents with explicit model assignments — Opus for analysis, Sonnet for execution, Haiku for I/O. Reassign any agent's model with `devflow agents`, including GPT models through external model routing (`devflow proxy`).
+**A staffed agent roster.** Devflow ships 23 agents with model assignments: Opus for analysis, Sonnet for execution, and Haiku for I/O. Git handles branches, pull requests, and releases. Track handles issues. Use `devflow agents` to change an agent's provider, model, or effort. Turn on `devflow proxy` to use external models.
 
 **Up to 20 parallel Review agents.** Security, architecture, performance, complexity, consistency, regression, testing, and more. Each produces findings with severity, confidence scoring, and concrete fixes. Conditional Review agents activate when relevant (language focuses such as TypeScript for `.ts` files, database for schema changes, compliance when regulated surface detected in the diff). The gate level narrows these sets: the default `standard` level drops the TypeScript focus, and `lean` runs fewer focuses still. Every finding gets validated and resolved automatically.
 
@@ -74,7 +74,7 @@ This is the **orchestrated flow** — you stay in the loop between every step. W
 
 **Compliance built in.** Six regulatory frameworks — GDPR, HIPAA, PCI DSS, SOC 2, ISO 27001, SOX. Every install carries the review skill with all six framework references; `devflow compliance --enable` adds an always-on rule for exactly the frameworks you select. A repository can declare its own frameworks in `.devflow/project.json` (`"compliance":["hipaa"]`), and the compliance review then runs there on any machine — with your machine's frameworks plus the repository's, loading only those references — without ever touching your rule. Compliance reviews activate automatically when a diff touches regulated surface. Enabling it on your machine also makes `required` the floor of your team's [evidence policy](#evidence-policy) on your machine: tracker-linked PRs, checked test plans, traced releases and a non-author approval before a PR reads merge-ready.
 
-**Your issue tracker, not just GitHub.** Pick the tracker your team actually uses — GitHub, Jira, or Linear — at `devflow init`, with `devflow init --tracker <id>`, or later with `devflow tracker --set <id>`; that sets your machine's default. A repository can select its own in `.devflow/project.json`, and devflow follows it there automatically — one machine can work on a Jira repository and a GitHub one side by side. Every install carries every provider's mechanics. Devflow installs its background Setup agent unless you already have an agent named Setup. For Jira or Linear, Setup learns your conventions once per provider (project key, issue types, required fields, workflow transitions, how a reference renders) and writes them to `~/.devflow/tracker/{provider}.md`, so traceability speaks your tracker's vocabulary instead of assuming `#123`. Each provider's conventions are learned from the first repository that uses it. Those files are yours: hand-editable, kept across an uninstall, and refused rather than silently trusted if one no longer names its own provider. The Git and Setup agents reach a tracker only through the servers you allow (Atlassian, Jira and Linear by default); `devflow tracker --servers` names others. **GitHub is the default** and needs no configuration: no background run and no conventions file.
+**Your issue tracker, not just GitHub.** Track uses GitHub, Jira or Linear. Set the machine default with `devflow init --tracker <id>` or `devflow tracker --set <id>`. A repository can select its own tracker in `.devflow/project.json`. Every install includes the references for all providers. Devflow installs the background Setup agent unless you own an agent named Setup. For Jira and Linear, Setup learns conventions from the first repository that uses each provider. It saves the project key, issue types, required fields, transitions and reference format in `~/.devflow/tracker/{provider}.md`. You can edit these files, and uninstall keeps them. Track makes no tracker call if the file names a different provider. For Jira and Linear, Track and Setup use the servers you allow with `devflow tracker --servers`. **GitHub is the default.** It needs no setup run or conventions file.
 
 **Full lifecycle.** Beyond the core flow: `/explore` maps a codebase into knowledge bases, `/research` runs multi-type research with trust-aware synthesis, `/debug` investigates with competing hypotheses in parallel, `/bug-analysis` hunts bugs before review, `/self-review` runs Polish + Harden quality passes, and `/release` ships with learned configuration.
 
@@ -236,6 +236,8 @@ A PR carries a test plan: one TP line per acceptance criterion, in one fixed sha
 
 `method` is how the line is verified: `ci` (the CI suite covers it), `local` (a command whose exit code the Test agent reads) or `manual` (agent-driven steps, observed). `files:` lists the globs the line covers, so a later change elsewhere does not make it stale. A scenario is plain words — no `#`, `@`, `/`, `<`, `>`, brackets or backticks — because it lands in the PR body, where a closing keyword or a mention would act.
 
+A TP that checks this branch's PR title, body or labels runs after the PR opens. Use `method:ci` for a TP about CI checks.
+
 For a planned local failure, append ` [expect-exit: <k>]` (1 to 125) and claim `TP-<n>=PASS:<k>` with the true exit; the script reads only the exit.
 
 `/plan` writes the lines, and `/implement` checks them before any code is written. The PR body carries them as a test-plan block between `<!-- devflow:test-plan -->` markers. The Test agent records a claim per line — `PASS`, `FAIL` or `SKIP` at a commit — and the evidence scripts, never a prompt, turn each claim into one of six states:
@@ -288,8 +290,9 @@ npx devflow-kit proxy --enable          # Turn on external model routing with a 
 npx devflow-kit proxy --disable         # Turn off routing and restore shipped agent models
 npx devflow-kit proxy --status          # Show provider modes and cached sign-in states
 npx devflow-kit proxy --provider cursor --off # Keep Cursor off
-npx devflow-kit agents                  # Configure per-agent model assignments (TUI)
-npx devflow-kit agents --list           # List agents with current model assignments
+npx devflow-kit agents                  # Select a provider, model, and effort per agent
+npx devflow-kit agents --list           # Show each agent's provider and model
+npx devflow-kit agents --set review --provider codex --model sol # Select the Codex sol family
 npx devflow-kit uninstall               # Remove Devflow
 ```
 

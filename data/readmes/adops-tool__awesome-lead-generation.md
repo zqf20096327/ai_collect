@@ -260,6 +260,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [Apollo](https://apollo.io) - B2B contact database of 275M+ records with built-in email finding, sequencing, and CRM enrichment features.
 
+![web](image/alg_I.png) [B2B Leads Finder](https://apify.com/b2bsearch/b2b-leads-finder) - Apify actor that searches a B2B people database by job title, seniority, industry, company size and location and returns leads with a work email, company data and a profile link; also callable by AI agents over MCP.
+
 ![web](image/alg_I.png) [BatchData](https://batchdata.io) - U.S. real estate data API with property search, owner skip tracing and phone verification, plus a hosted MCP server for AI agents.
 
 ![web](image/alg_I.png) [Clay](https://clay.com) - Data enrichment spreadsheet that pulls from 50+ providers and uses AI to research, score, and build lead lists automatically.
@@ -301,6 +303,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 ![web](image/alg_I.png) [Dropcontact](https://dropcontact.com) - GDPR-compliant email finder and list cleaner that never stores personal data.
 
 ![github](image/alg_R.png) [email-sleuth](https://github.com/buyukakyuz/email-sleuth) - CLI tool that discovers and verifies professional email addresses from a person's name and company domain.
+
+![web](image/alg_I.png) [email-validation.org](https://email-validation.org) - Bulk and API email verification for existing lead lists, with catch-all and disposable flags and a remote MCP server for AI agents.
 
 ![web](image/alg_I.png) [FindMeMail](https://findmemail.io) - Plain-English search across 32k+ companies for verified founder and decision-maker emails.
 
@@ -428,6 +432,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ### Content & Cross-Posting
 
+![web](image/alg_I.png) [Lead Scorer MCP](https://lead-scorer.com/docs/mcp) - Hosted MCP server for reviewing LinkedIn posts and comments, drafting replies for approval, and scheduling approved posts from a connected workspace.
+
 ![github](image/alg_R.png) [MultiPost-Extension](https://github.com/leaperone/MultiPost-Extension) - Browser extension and RESTful API for one-click content publishing to 10+ social platforms simultaneously without requiring platform API keys.
 
 ![web](image/alg_I.png) [Taplio](https://taplio.com) - AI content generation and scheduling for building a personal brand and generating inbound leads on LinkedIn.
@@ -451,6 +457,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 ![web](image/alg_I.png) [Moab](https://moabcrm.com) - AI sales agents for founders: paste your site, approve drafts by swipe, send from Gmail or LinkedIn.
 
 ![github](image/alg_R.png) [mozg-outreach](https://github.com/DoctorMozg/mozg-outreach) - Self-hosted Claude Agent SDK app that finds client companies from a brief, scores them, cites a source for every field, and drafts emails and LinkedIn messages without sending them.
+
+![github](image/alg_R.png) [ramen-agents](https://github.com/reBuzz-llc/ramen-agents) - Open-source team of AI agents that finds local-business leads from public listings, prices service packages and drafts outreach emails for a person to send.
 
 ![github](image/alg_R.png) [sales-outreach-automation-langgraph](https://github.com/kaymen99/sales-outreach-automation-langgraph) - LangGraph-based AI agent pipeline that automates lead research, qualification, and personalized messaging with HubSpot, Airtable, and Google Sheets integrations.
 
@@ -504,6 +512,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [n8n](https://n8n.io) - Fair-code workflow automation platform with native AI capabilities; fully self-hostable.
 
+![web](image/alg_I.png) [Outscore](https://www.getoutscore.com) - Chrome extension that tracks LinkedIn invitations, acceptances and replies, and adds selected people and their conversations to HubSpot.
+
 ![web](image/alg_I.png) [Pipedream](https://pipedream.com) - Developer-friendly integration platform for event-driven lead routing, enrichment, and API workflows.
 
 ![web](image/alg_I.png) [Pipedrive](https://www.pipedrive.com) - Sales-focused CRM with visual pipeline management and activity-based automation.
@@ -529,6 +539,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 *Tools that generate unique, research-backed messaging tailored to individual leads.*
 
 ![web](image/alg_I.png) [Copy.ai](https://copy.ai) - GTM AI platform for generating on-brand sales and marketing copy at scale using configurable automated workflows.
+
+![web](image/alg_I.png) [Cotton](https://www.heycotton.app/) - Chrome extension AI assistant that drafts Gmail replies and follow-ups, fills in forms, and builds docs, lists and decks with sources.
 
 ![web](image/alg_I.png) [HeyGen](https://www.heygen.com) - AI video generation with avatars for personalized video messages at scale.
 

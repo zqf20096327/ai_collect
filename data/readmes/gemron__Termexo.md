@@ -138,6 +138,12 @@ The image shows the mobile interface. **[Read the phone connection guide](https:
 Remote access is off by default. The relay browser entry point requires HTTPS; direct desktop access uses self-signed HTTPS by default.
 Keep the token private. Closing Termexo or stopping the PC ends the running processes.
 
+### Email alerts and quick replies
+
+Open **More tools → Email notifications**, enter the sender address and its app password, then choose **Test and enable**. Mail goes to the sender by default. Use **Advanced settings** to change the recipient or configure SMTP with TLS or required STARTTLS. The host sends a test before saving. Headless hosts use the same settings in a browser connected with full access over HTTPS.
+
+Input requests, approvals and errors trigger alerts by default. Turn on task completion if needed. When the host has a connected HTTPS relay or a reachable LAN HTTPS address, **Open terminal and reply** goes straight to the running terminal. Anyone with the single-use link can read and type in that terminal for up to 15 minutes from issue. Keep it private. Turn off links for notification-only mail. Replying to the email itself has no effect.
+
 ### Headless servers
 
 Extract the matching `Termexo-server_*` archive from [Releases](https://github.com/gemron/Termexo/releases/latest)
@@ -155,11 +161,11 @@ and [OpenWrt init script](deploy/openwrt/termexo).
 
 ## Latest release
 
-**[Stable release and installers](https://github.com/gemron/Termexo/releases/latest)**. [What's new in v0.22.0](docs/releases/v0.22.0.md)
+**[Stable release and installers](https://github.com/gemron/Termexo/releases/latest)**. [What's new in v0.23.1](docs/releases/v0.23.1.md)
 
-- **Headless servers**. Keep terminals running on Linux, macOS or Windows when you close the browser. Reconnect from a phone or another computer.
-- **Self-signed HTTPS**. In Remote Hosts, paste the host and port, verify the SHA-256 fingerprint and save it. A changed certificate requires confirmation again.
-- **Install an Agent remotely**. Let the desktop app download the appropriate official Codex CLI or Claude Code package, or transfer a trusted offline package to a private host.
+- **Email alerts**. Connect your mailbox under **More tools → Email notifications** on desktop or headless hosts. Get notified when an Agent needs your input or approval, hits an error or reaches a rate limit.
+- **Quick replies**. Enable HTTPS remote access to open the matching terminal from an alert. Keep the single-use link private. It expires 15 minutes after issue.
+- **Session handoff**. Keep the task and next action in long handoffs. If an edit exceeds the budget, the draft stays editable.
 
 [Full changelog](CHANGELOG.md).
 
@@ -300,7 +306,7 @@ Set `TERMEXO_PI_PATH` to override the executable. Session discovery respects `PI
 | Multi-terminal workbench | Unlimited tabs, explicit pane selection, configurable 1–6 row/column grids, pane/workspace maximize, and real PTYs |
 | Content previews | Multiple file, image or website tabs, adjustable width, whitespace-preserving code highlighting and MCP opening |
 | Saved project actions | Discover, select all, edit and deduplicate in one window, with a fixed confirmation footer |
-| Third-party notifications | Toolbar master switch and messages with time/session context; desktop WeChat delivery on Windows |
+| Third-party notifications | [Email alerts and quick replies](#email-alerts-and-quick-replies) on desktop and headless hosts, plus desktop WeChat delivery on Windows |
 | Agent detection          | Detect the Claude Code, Codex, OpenCode, Pi Agent, Antigravity, Grok Build, and Kimi Code CLI executables, their versions, and health on Windows and macOS |
 | Start agent sessions     | Launch Claude, Codex, OpenCode, Pi Agent, Antigravity, Grok Build, or Kimi Code CLI with a working directory and the available account, model, and confirmation options for that CLI |
 | Session center           | Read-only discovery of Claude/Codex/OpenCode/Pi/Antigravity/Grok Build/Kimi sessions, search, workspace filtering, native resume, and reclaim of a Claude session the CLI still holds open |
@@ -519,6 +525,8 @@ identifiers still use a legacy name. This does not affect the Termexo product na
 | V0.20.1 | Proxy-auth test & npm-proxy updater fixes, fractional-DPI floating HUD fix, and docked fused tabs & sidebars | See [Releases](https://github.com/gemron/Termexo/releases) for installer availability |
 | V0.21.3 | Persistent tray, visible floating widget in the background, and configurable close behavior | See [Releases](https://github.com/gemron/Termexo/releases) for installer availability |
 | V0.21.9 | Session and prompt search, cross-workspace terminal switching, batch model changes, and handoff from the current terminal | [Release notes](docs/releases/v0.21.9.md) |
+| V0.23.1 | Fix duplicate Doubao voice input in Windows desktop terminals | [Release notes](docs/releases/v0.23.1.md) |
+| V0.23.0 | Email alerts, quick terminal replies and more reliable handoffs | [Release notes](docs/releases/v0.23.0.md) |
 | V0.22.0 | Headless servers, self-signed HTTPS hosts and remote Agent installation | [Release notes](docs/releases/v0.22.0.md) |
 | V0.21.8 | Codex main session recovery and a choice of stacked or split terminal switcher views | See [Releases](https://github.com/gemron/Termexo/releases) for installer availability |
 | V0.21.7 | Layered terminal switcher animation, cyclic full-content hover previews, and updater proxy retry fallback | See [Releases](https://github.com/gemron/Termexo/releases) for installer availability |

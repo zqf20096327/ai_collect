@@ -73,17 +73,17 @@ No TornadoVM SDK: jitllm, TornadoVM's runtime and the driver for your GPU are or
 <dependency>
     <groupId>io.github.beehive-lab</groupId>
     <artifactId>jitllm</artifactId>
-    <version>3.1.1-jdk22plus</version>
+    <version>3.2.0-jdk22plus</version>
 </dependency>
 <dependency>
     <groupId>io.github.beehive-lab</groupId>
     <artifactId>tornado-runtime</artifactId>
-    <version>8.2.0-jdk22plus</version>
+    <version>8.3.0-jdk22plus</version>
 </dependency>
 <dependency>
     <groupId>io.github.beehive-lab</groupId>
     <artifactId>tornado-drivers-cuda</artifactId>   <!-- or tornado-drivers-metal, tornado-drivers-opencl -->
-    <version>8.2.0-jdk22plus</version>
+    <version>8.3.0-jdk22plus</version>
 </dependency>
 ```
 
@@ -181,6 +181,8 @@ Per-backend support and multi-GPU splits: [models-and-backends.md](docs/architec
 ./jitllm chat  -m model.gguf --gpu                              # terminal conversation
 ./jitllm serve -m model.gguf --gpu --port 8080                  # OpenAI-compatible API on 127.0.0.1
 ./jitllm bench -m model.gguf --gpu --pp 512 --tg 128            # llama-bench-style pp/tg table
+./jitllm bench serve --base-url http://127.0.0.1:8080 \
+    --num-prompts 32 --max-concurrency 4                        # load-test a running server
 ./jitllm pull  unsloth/Qwen3-0.6B-GGUF:Q8_0                     # download from Hugging Face, print the path
 ```
 
@@ -194,13 +196,45 @@ The backend is picked for the machine: Metal on macOS, CUDA where NVIDIA's drive
 the CUDA toolkit's NVRTC (which compiles TornadoVM's CUDA kernels) are installed, otherwise OpenCL; `-v`
 says which and why. `--cuda`, `--opencl` or `--metal` picks one explicitly. HIP (AMD GPUs) needs a
 TornadoVM SDK built with it (`--hip --tornadovm-sdk`, see [Building from source](#building-from-source)):
-TornadoVM compiles its kernels with hipRTC, so `ROCM_PATH` must name a ROCm 7 install, and the KV cache
-is FP32 (`--fp32-kv-cache`), as on OpenCL on a non-NVIDIA GPU. `-v` prints the run configuration, memory plan and
-startup timings. `./jitllm COMMAND --help` lists every option.
+TornadoVM compiles its kernels with hipRTC, so `ROCM_PATH` must name a ROCm 7 install. On RDNA4 GPUs
+(gfx12, such as the Radeon AI PRO R9700) the tensor-core, packed-integer and shuffle kernels, the FP16 KV
+cache and HIP graph replay are on by default; `-Djitllm.hip.capabilities=a,b,...` replaces the kernel set
+(empty for none), `--fp32-kv-cache` keeps an FP32 cache and `--no-cuda-graphs` turns graph replay off. On
+other AMD GPUs the scalar kernels run and the KV cache is FP32 (`--fp32-kv-cache`), as on OpenCL on a
+non-NVIDIA GPU. `-v` prints the run configuration, memory plan and startup timings. `./jitllm COMMAND --help` lists every option.
+
+The HIP options, set as JVM properties (for example `JAVA_TOOL_OPTIONS="-Djitllm.hip.fp16KeyValue=false"`):
+
+| Option | On RDNA4 | Elsewhere | What it does |
+|---|---|---|---|
+| `-Djitllm.hip.capabilities=a,b,...` | all seven below | none | The kernel families the GPU runs; replaces the default set, empty for none. |
+| &nbsp;&nbsp;`tensor-core-mma` | on | off | FP16 matrix-core (WMMA) kernels for batched prefill. |
+| &nbsp;&nbsp;`packed-integer-dot` | on | off | Q8 activations with packed 4×int8 dot products for quantized weights. |
+| &nbsp;&nbsp;`warp-shuffle` | on | off | Warp-shuffle reductions in GEMV, attention and the Qwen3.5 delta-rule scan. |
+| &nbsp;&nbsp;`subgroup-shuffle-32` | on | off | The fused Q/K/V projection reduced with a 32-lane butterfly. |
+| &nbsp;&nbsp;`packed-half2-math` | on | on | Paired FP16 multiplies in the FP16 kernels. |
+| &nbsp;&nbsp;`single-pass-rms` | on | off | RMS norm in one task instead of two. |
+| &nbsp;&nbsp;`shuffle-reduced-fp16-gemv` | on | off | FP16 GEMV reduced with warp shuffles. |
+| `-Djitllm.hip.fp16KeyValue=true\|false` | `true` | `false` | FP16 KV cache; `--fp32-kv-cache` also keeps it FP32. |
+| `-Djitllm.cudaGraphs=true\|false` | `true` | `false` | Capture and replay plans as HIP graphs; `--no-cuda-graphs` turns it off. |
+| `-Dtornado.hip.graph.asyncLaunch=true` | off | off | Launch graphs without waiting for them. Needs a TornadoVM with [beehive-lab/TornadoVM#1433](https://github.com/beehive-lab/TornadoVM/pull/1433); TornadoVM 8.3.0 can replay a graph before its input is written. |
+| `-Djitllm.attention.laneWarps=N` | 16 | 16 | Warps per head and split in the 128-wide decode attention kernels (1 to 16). |
+| `-Djitllm.attention.splitKv.count=N` | 8 | 8 | Splits per head in the 256-wide decode attention kernels. |
+| `-Dtornado.hip.payloadAlignment=N` | 256 | 256 | TornadoVM's device-buffer payload alignment in bytes. |
+
+`jitllm bench serve` is a load generator for a running OpenAI-compatible server (`jitllm serve`, vLLM,
+llama.cpp), modelled on `vllm bench serve`: random, fixed or ShareGPT prompts (`--dataset-path`), a
+shared system prompt (`--shared-prefix-len`), Poisson arrivals (`--request-rate`, `--seed`) under
+`--max-concurrency`, and a report of throughput and TTFT/TPOT/ITL/E2EL mean, median and `--percentiles`,
+with goodput for `--goodput ttft:MS tpot:MS` and JSON from `--save-result`. It loads no model;
+`./jitllm bench serve --help` lists its options and
+[verification.md](docs/architecture/verification.md#serving-benchmark) how it measures.
 
 <p align="center"><img src="docs/inter-output.gif" alt="jitllm chat on an RTX 5090, with nvtop showing GPU use" width="800"></p>
 
-`jitllm serve` exposes `/v1/chat/completions`, `/v1/completions` and `/v1/models`, with streaming.
+`jitllm serve` exposes `/v1/chat/completions`, `/v1/completions` and `/v1/models`, with streaming,
+and Prometheus metrics on `GET /metrics` (vLLM's names under a `jitllm:` prefix; `--no-metrics` turns them off).
+[examples/prometheus](examples/prometheus/) runs Prometheus and a Grafana dashboard against it with one `docker compose up`.
 `--continuous-batching N` (experimental) decodes up to N requests together.
 
 ### Java
@@ -211,7 +245,7 @@ startup timings. `./jitllm COMMAND --help` lists every option.
 <dependency>
     <groupId>io.github.beehive-lab</groupId>
     <artifactId>jitllm</artifactId>
-    <version>3.1.1-jdk21</version>
+    <version>3.2.0-jdk21</version>
 </dependency>
 ```
 
@@ -220,7 +254,7 @@ startup timings. `./jitllm COMMAND --help` lists every option.
 <dependency>
     <groupId>io.github.beehive-lab</groupId>
     <artifactId>jitllm</artifactId>
-    <version>3.1.1-jdk22plus</version>
+    <version>3.2.0-jdk22plus</version>
 </dependency>
 ```
 
@@ -228,12 +262,12 @@ startup timings. `./jitllm COMMAND --help` lists every option.
 
 **JDK 21**:
 ```groovy
-implementation 'io.github.beehive-lab:jitllm:3.1.1-jdk21'
+implementation 'io.github.beehive-lab:jitllm:3.2.0-jdk21'
 ```
 
 **JDK 22+**:
 ```groovy
-implementation 'io.github.beehive-lab:jitllm:3.1.1-jdk22plus'
+implementation 'io.github.beehive-lab:jitllm:3.2.0-jdk22plus'
 ```
 <!-- DEPENDENCY-SNIPPETS:END -->
 

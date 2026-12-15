@@ -1,6 +1,6 @@
 # rgx
 
-**`ripgrep` that reads inside 158 file formats — in-process, zero helper subprocesses.**
+**`ripgrep` that reads inside 162 file formats — in-process, zero helper subprocesses.**
 
 PDFs, Word/Excel/PowerPoint, archives, disk images, AI/ML models, network captures, Event Logs, databases, 3D scenes, and media metadata — searched with the exact same `rg` flags, `path:line:text` output, and `0 / 1 / 2` exit codes.
 
@@ -54,7 +54,7 @@ Coding agents (Claude Code, Cursor, Codex, Antigravity, DeepSeek Harness) rely o
 
 `rgx` closes that gap cleanly for autonomous workflows:
 
-- **One tool call instead of throwaway glue scripts** — decode **158 binary & container formats** in-process with zero external runtimes or helper binaries required.
+- **One tool call instead of throwaway glue scripts** — decode **162 binary & container formats** in-process with zero external runtimes or helper binaries required.
 - **Context-window friendly by design** — `--chunk` clamps snippets to semantic section boundaries (headings, PDF pages, sheets, mail messages, tables), `--max-tokens` ranks chunks by relevance to fit a strict token budget, `--outline` extracts a table of contents before searching full text, `--extract` dumps clean decoded text directly, `--filter` narrows by metadata first (`-u` / `--iglob` / `--adapter` / `--max-columns` handle noisy trees cleanly), and [`--mcp`](#mcp-server-for-ai-agents) spills oversized outputs into paginated `ArtifactStore` handles (`artifact_query`).
 - **Safe for autonomous runs** — bounded `#![no_std]` + `alloc` clean-room parsers, `--mcp-root` workspace confinement, and built-in secret-file blocking (`.env`, `.pem`, `.key`, credentials).
 
@@ -98,6 +98,7 @@ brew install rgx
 
 - Debian / Ubuntu (`.deb`), Fedora / Rocky / openSUSE (`.rpm`), Alpine (`.apk`), Arch (`.pkg.tar.zst`), Void (`.xbps`), and portable `.AppImage`s are on the [release page](https://github.com/danalec/rgx/releases/latest).
 - Arch AUR: [`rgx-search-bin`](https://aur.archlinux.org/packages/rgx-search-bin) (or [`rgx-search-git`](https://aur.archlinux.org/packages/rgx-search-git) from source): `yay -S rgx-search-bin`
+- Optional `ripgrep` drop-in shim: install `rgx-ripgrep-compat` (`.deb`, `.rpm`, `.pkg.tar.zst`, `.apk`, `.xbps`, or AUR [`rgx-ripgrep-compat`](https://aur.archlinux.org/packages/rgx-ripgrep-compat)) alongside `rgx` to symlink `/usr/bin/rg -> rgx` and satisfy `ripgrep` package dependencies.
 
 **Nix / NixOS** & **Cargo**:
 
@@ -120,7 +121,7 @@ bash install.sh --channel portable   # or: gnu, musl, avx2, znver4, arm64-gnu, a
 .\install.ps1 --channel portable     # or: x64, avx2, znver4, arm64
 ```
 
-On NixOS you can also opt into `.#rgx-search-musl`, `.#rgx-search-avx2`, or `.#rgx-search-znver4`. Standalone tarballs for `riscv64`, `armv7`, `powerpc64le`, `s390x`, Android/Termux (`aarch64`/`x86_64`), OpenBSD, NetBSD, DragonFly BSD, illumos, and Haiku are published under the release assets.
+On NixOS you can also opt into `.#rgx-search-musl`, `.#rgx-search-avx2`, or `.#rgx-search-znver4`. Standalone tarballs for `riscv64`, `armv7`, `powerpc64le`, `s390x`, Android/Termux (`aarch64`/`x86_64`), OpenBSD, NetBSD, DragonFly BSD, illumos, and **Haiku/Renku** are published under the release assets.
 
 </details>
 
@@ -141,16 +142,16 @@ On NixOS you can also opt into `.#rgx-search-musl`, `.#rgx-search-avx2`, or `.#r
 - **Most searches**: no — just run `rgx "pattern" path`.
 - **Repeated searches over large PDF / Office / archive folders**: add `--cache` (or put `--cache` in `~/.rgxrc`).
 - **Always-on, instant disk-wide search**: use [`rgy`](https://github.com/danalec/rgy) instead.
-- **`--tv-*` / `--index-*` / `--facts-*`**: optional pre-built stores for scripting large static corpora; skip them unless you need them.
+- **`--tesla-venturi` / `--tv-*` / `--index-*` / `--facts-*`**: optional engine and pre-built store modes (`--engine tesla-venturi` unifies pack stores, Venturi JSON/NDJSON & shredded-stripe constriction, and automated SIMD prefiltering; `--tv` stays as a legacy pack-store alias); skip them unless you need them.
 
 ## What it reads
 
-`rgx` ships **158 in-process formats** organized across families (run `rgx --formats` anytime to list what your build includes):
+`rgx` ships **162 in-process formats** organized across families (run `rgx --formats` anytime to list what your build includes):
 
 | Category | Built-in formats (highlights) |
 |---|---|
 | **Documents & Office** | PDF (with xref/object streams, empty-password encrypted PDFs, hidden-text & OCR handoff), Word (`docx`/`doc`), Excel (`xlsx`/`xls`), PowerPoint (`pptx`/`ppt`), ODF, EPUB, RTF, LaTeX, Visio (`vsd`/`vsdx`), XPS, WordPerfect, AbiWord, Markdown/HTML/Jupyter (opt-in render view) |
-| **Archives & Disk Images** | ZIP (+35 aliases), 7z, RAR/RAR5, tar, cpio, ar, deb, gz/bz2/xz/zstd/lz4/brotli, ISO 9660, SquashFS, WIM, VHD/VHDX, QCOW2, VMDK, VDI, APFS, EROFS, HFS+, DMG, git pack/bundle, Subversion dump, Borg |
+| **Archives & Disk Images** | ZIP (+35 aliases), 7z, RAR/RAR5, tar, cpio, ar, deb, gz/bz2/xz/lzma/tlz/zstd/lz4/brotli, ISO 9660, SquashFS, WIM, VHD/VHDX, QCOW2, VMDK, VDI, APFS, EROFS, HFS+, DMG, git pack/bundle, Subversion dump, Borg |
 | **AI / ML Models & Tokenizers** | **ONNX** (`.onnx`), **TFLite** (`.tflite`), **CoreML** (`.mlmodel`), **SentencePiece** (`.spm`, `.model`), GGUF, Safetensors, NumPy (`.npy`), PyTorch, Keras, Pickle, Protobuf (`.pb`), tiktoken |
 | **Databases, Serialization & GIS** | SQLite, DuckDB, Parquet, Arrow, **CBOR** (`.cbor`), **MessagePack** (`.msgpack`, `.mpk`), **FlatGeobuf** (`.fgb`), BSON, Redis (RDB/AOF), LevelDB/RocksDB, LMDB, Access (`mdb`/`accdb`), DBF/FoxPro, Shapefile, Zarr, HDF5, NetCDF, MAT, CDF, DIF, SYLK, Lotus 1-2-3, Firebird |
 | **3D, CAD & Genomics** | **Pixar USD** (`.usdc`, `.usdz`), glTF/GLB, FBX, STL, PLY, PCD, LAS/LAZ, Blend, 3DS, VTK, NIfTI, MRC/CCP4, DWG, DGN, Revit, Parasolid, ACIS, DXF/STEP/IGES, BAM/SAM/BCF/CRAM, FASTA/FASTQ/VCF/GFF/PDB/mmCIF |
@@ -257,7 +258,7 @@ An Agent Skill playbook lives in [`skills/rgx/SKILL.md`](skills/rgx/SKILL.md). P
 
 **If you want an always-on desktop/disk indexer, use [rgy](https://github.com/danalec/rgy).**
 `rgy` embeds `rgx`'s matching engine inside a daemon/TUI/CLI search application for instant filename and plain-text queries.
-`rgx` is the `rg`-compatible command-line tool and 158-format adapter engine underneath: use `rgx` for scripting, drop-in `rg` workflows, and searching *inside* PDFs, Office files, archives, models, captures, and logs.
+`rgx` is the `rg`-compatible command-line tool and 162-format adapter engine underneath: use `rgx` for scripting, drop-in `rg` workflows, and searching *inside* PDFs, Office files, archives, models, captures, and logs.
 
 <details>
 <summary>Side-by-side comparison between rgy and rgx</summary>
@@ -266,8 +267,8 @@ An Agent Skill playbook lives in [`skills/rgx/SKILL.md`](skills/rgx/SKILL.md). P
 |---|---|---|
 | Shape | app — CLI, TUI (`search-ui`) and daemon (`searchd`) | single binary: `rgx PATTERN [PATHS]` |
 | Find a **file by name** | fuzzy, ranked, typo-tolerant | `--files` and `-g` globs (searches *contents*) |
-| Read **inside** binaries/containers | plain-text confirmation path | **158 in-process adapters** ([FORMATS.md](FORMATS.md)) |
-| Freshness | background index across runs | live walk per query (plus opt-in `--cache` / `--tv`) |
+| Read **inside** binaries/containers | plain-text confirmation path | **162 in-process adapters** ([FORMATS.md](FORMATS.md)) |
+| Freshness | background index across runs | live walk per query (plus opt-in `--cache` / `--tesla-venturi`) |
 | Exit codes | 0 matches · 1 none · 2 error | identical |
 
 </details>
@@ -278,7 +279,7 @@ Every ratio below sits behind a strict match-count parity gate against `ripgrep`
 
 - **One large file, the matcher alone** — **1.33×–2.14×** faster than ripgrep, 9/9 patterns won (246 MB file, `-j1`).
 - **A directory walk, 20,028 files** — 5/9 patterns ahead, 1 tie, 3 overlapping, **zero ripgrep wins** (isolated walker: 14.3 ms vs. 23.0 ms).
-- **Pack store (`--tv`), same tree built once** — **2.4×–3.1×** over rgx direct search, **2.8×–3.4×** over ripgrep (breaks even around ~24 queries).
+- **Pack store (`--engine tesla-venturi` / `--tv`), same tree built once** — **2.4×–3.1×** over rgx direct search, **2.8×–3.4×** over ripgrep (breaks even around ~24 queries).
 
 **Full disclosure across hardware:** timings depend on host CPU/memory; on a second test host (Linux, Ryzen 7 255) `rgx` trailed `ripgrep` on 6/9 patterns ([`benchmark/status-linux-ryzen7-255.md`](benchmark/status-linux-ryzen7-255.md)).
 
@@ -287,7 +288,7 @@ Every ratio below sits behind a strict match-count parity gate against `ripgrep`
 Every adapter sits behind its own Cargo feature (`format-<name>`), and `rgx-core` is `#![no_std]` + `alloc`:
 
 ```sh
-# Engine alone: no adapters (~3.5 MB vs ~9.3 MB full build)
+# Engine alone: no adapters (~3.5 MB vs ~8.8 MB full build)
 cargo build --release --no-default-features
 
 # Pick only specific formats
@@ -335,7 +336,7 @@ bash scripts/use-with-dsh.sh --status|--apply|--restore [--rgx PATH] [--harness-
 
 | Document | Contents |
 |---|---|
-| [`FORMATS.md`](FORMATS.md) | Complete catalogue of all 158 formats, what each reveals, filter facts, and known gaps |
+| [`FORMATS.md`](FORMATS.md) | Complete catalogue of all 162 formats, what each reveals, filter facts, and known gaps |
 | [`MANUAL.md`](MANUAL.md) | Full flag reference, environment variables, `.rgxrc`, pack stores, cache, and exit codes |
 | [`skills/rgx/SKILL.md`](skills/rgx/SKILL.md) | Agent Skill guide for using `rgx` efficiently from AI coding agents |
 | [`benchmark/status.md`](benchmark/status.md) | Parity-gated timings, corpus digests, and cross-host measurements |

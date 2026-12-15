@@ -27,6 +27,21 @@ Generate MiniMax H3 images and video with audio in ComfyUI using the official Te
 
 [Full capability matrix and runtime requirements](#capability-matrix)
 
+### Changes in 0.19.3
+
+- **Check Runtime** only shows diagnostic results. **Update Tela** explains when to use a regular update, import an official archive or select a local executable. All controls now use English.
+- Review the current and target versions before installing, importing, activating a local build or rolling back. Cancelling or letting the three-minute prompt expire keeps the current runtime. Restart ComfyUI and refresh your browser after updating the plugin to load the confirmation panel.
+
+### Changes in 0.19.2
+
+- **Tela Check Runtime 🐑** can [import an official archive or select a trusted local executable](#use-a-local-runtime). The selection stays on the server and survives restarts.
+- Windows and Linux users on ARM64 can try a self-built runtime with an approved version and ABI. ARM64 hardware testing is pending. Automatic installation remains x86_64 only.
+
+### Changes in 0.19.1
+
+- **Tela Check Runtime 🐑** now shows whether the environment supports model residency and explains one-shot fallback. The memory hook accepts additional optional ComfyUI parameters.
+- Improved temporary file cleanup and progress updates on Windows. Native and CLI replay now share one set of options and preserve LoRA order.
+
 ### Changes in 0.19.0
 
 - **Tela Add LoRA 🐑** adds a new row when you select a file. Each adapter has its own application mode and a strength from −10 to 10. Set the strength to `0` to mute a row or select `none` to remove it.
@@ -241,6 +256,8 @@ FL2VA and Ref2VA let you choose the sampler and scheduler independently for gene
 
 ### Model residency
 
+Click **Check Runtime** and look for `Model residency`. `Available in Automatic mode` means the worker can reuse models between jobs. Whether a model is currently loaded depends on previous jobs and available memory. `One-shot` means each job starts a separate process. The reason appears in parentheses.
+
 Before each render the plugin checks for loaded ComfyUI models and frees memory on the resident worker’s GPU. The sampler reuses VAEs within a segment, then releases its local references. The plugin does not keep a global copy of the text encoder.
 
 For Tela v0.5.19 or v0.5.20 with a compatible ComfyUI memory manager, **Automatic** (default) keeps the video sampler’s worker and model between jobs when VRAM permits. **Release After Run** closes the worker after each sample. Older workflows using `Follow Server Default` now use Automatic. If you previously set `MIE_TELA_RESIDENCY=release`, select Release After Run in the workflow.
@@ -292,7 +309,7 @@ With the same seed, the kitten’s final pose differed slightly between `branch`
 
 1. In the **Mie V9 launcher** or **ComfyUI Manager**, install from the Git URL [MieMieeeee/ComfyUI-Mie-Tela](https://github.com/MieMieeeee/ComfyUI-Mie-Tela.git). The manager runs the plugin’s install script. Depending on your Manager settings, it may run during the next ComfyUI startup.
 2. The installer downloads and verifies the approved official Windows x64 package, currently **v0.5.20 (cu128)**. Installed runtimes are stored by version under `.runtime/`.
-3. Start ComfyUI, add **Tela Check Runtime 🐑**, and click **Check Runtime**. The node checks the installed files and launches Tela to verify CUDA on the current ComfyUI server. If the runtime is missing, follow the download and setup instructions. When it reports **Runtime ready**, import an example workflow and select your models and references.
+3. Start ComfyUI, add **Tela Check Runtime 🐑**, and click **Check Runtime**. The node checks the installed files and launches Tela to verify CUDA on the current ComfyUI server. If the runtime is missing, open **Update Tela** for download and installation options. When it reports **Runtime ready**, import an example workflow and select your models and references.
 
 For a manual Git installation, clone the plugin into `ComfyUI/custom_nodes` and run `python install.py` from the plugin folder using ComfyUI’s Python. For a standard Windows portable layout, use the following command from the plugin folder.
 
@@ -312,13 +329,24 @@ For a manual Git installation, clone the plugin into `ComfyUI/custom_nodes` and 
 2. A fresh installation downloads and verifies **Tela v0.5.20 (cu128)**. For offline installation, place the v0.5.20 `tela-linux-x86_64.tar.gz` archive intact next to `install.py` and restart ComfyUI. Use the same offline steps if your Python environment reports a TLS certificate error. [Tela v0.5.20 official release](https://github.com/sfumato-ai/tela/releases/tag/v0.5.20) · [Quark Drive offline packages](https://pan.quark.cn/s/bdd6b7526ce2)
 3. Add **Tela Check Runtime 🐑** and click **Check Runtime** to verify CUDA before running a workflow.
 
-The installer deletes the archive it used after successful extraction and verification. If archive cleanup fails, the installer logs its path and the installed runtime remains usable.
+### Use a local runtime
+
+**Check Runtime** only checks the current environment. Open **Update Tela** to choose an installation method. Review the current and target versions before confirming. Select **Cancel** or let the 3-minute prompt expire to keep the current runtime. Selections stay on the server and are not shared with workflows.
+
+- **Install / update** downloads the latest approved version for your selected CUDA build. Use this for a first install or routine updates.
+
+- **Import archive** uploads an official Windows x64 ZIP or Linux x86_64 TAR.GZ from your browser, including over LAN. Choose a [listed package](runtime_release.json) for the server OS. SHA-256 identifies the version and CUDA build. The plugin verifies the runtime before activating it. The original browser file is preserved. The startup installer still removes archives it consumes from the plugin folder after a successful install.
+- **Choose tela.exe** on Windows or **Choose tela** on Linux uses an extracted or self-built runtime in place. Open ComfyUI via localhost on the server desktop. Choose a trusted `bin/tela.exe` or `bin/tela` and confirm. Keep the directory, libraries and assets in place. The plugin checks version, ABI, assets and CUDA. **Disconnect** restores automatic selection without deleting files.
+
+For headless servers or Linux without Tk, set `TELA_EXECUTABLE` to the executable before starting ComfyUI. It takes precedence over the picker. Manage updates yourself while a manual runtime is selected.
+
+**ARM64 and other architectures are experimental and manual only.** Windows and Linux builds must match a listed version and ABI, and the native library must match the Python process architecture. Automatic installation remains x86_64 only. ARM64 hardware has not been tested. On Windows, Tela 0.5.20 uses `tela.dll` for H3 and does not require `h3.dll`.
 
 ## Update Tela
 
 The upstream runtime changed its license in Tela v0.5.2. See the terms for the version you run. [Tela v0.5.1 license](https://github.com/sfumato-ai/tela/blob/v0.5.1/LICENSE) · [Tela v0.5.8 BSL 1.1 license](https://github.com/sfumato-ai/tela/blob/v0.5.8/LICENSE)
 
-On Windows and Linux, **Update Tela** lets you select a CUDA build and defaults to the active one. New installations start with cu128. To select cu134, the NVIDIA driver must report CUDA 13.0 or later (R580+). The plugin checks the driver before downloading and verifies that the new runtime can initialize CUDA before activating it. For an offline cu134 update, place the matching archive in the plugin root (`tela-windows-x86_64-cu134.zip` or `tela-linux-x86_64-cu134.tar.gz`), select cu134 and click **Install selected build**. [Official Tela archives and driver requirements](https://github.com/sfumato-ai/tela/releases/tag/v0.5.20)
+On Windows and Linux, **Update Tela** lets you select a CUDA build and defaults to the active one. New installations start with cu128. To select cu134, the NVIDIA driver must report CUDA 13.0 or later (R580+). The plugin checks the driver before downloading and verifies that the new runtime can initialize CUDA before activating it. For an offline cu134 update, place the matching archive in the plugin root (`tela-windows-x86_64-cu134.zip` or `tela-linux-x86_64-cu134.tar.gz`), select cu134 and click **Install / update**. [Official Tela archives and driver requirements](https://github.com/sfumato-ai/tela/releases/tag/v0.5.20)
 
 Click **Update Tela** in **Tela Check Runtime 🐑**, or run `python install.py --update` from the plugin directory, to install the newest release approved for your platform in the plugin manifest. New Tela versions become available once the plugin's manifest includes them. Routine ComfyUI Manager updates keep the selected runtime while it remains approved. Switching runtime versions causes workflows to rerun and can change the result for a fixed seed.
 
@@ -328,9 +356,9 @@ If you already have the newest approved archive, place it next to `install.py` a
 
 ### Which runtime does the sampler use?
 
-**Check Runtime** shows the executable used for sampling. The plugin checks `TELA_EXECUTABLE` first, followed by a shared installation, the managed `.runtime/` directory, the legacy local installation and finally `PATH`. Set `TELA_HOME` to a shared root or place `tela-runtime/` beside the model library. For example, an `active.json` containing `{"active":"v0.5.20"}` selects the `tela-v0.5.20/bin/` subdirectory.
+**Check Runtime** shows the executable used for sampling. The plugin checks `TELA_EXECUTABLE` first, then the local picker selection. On x86_64 it next checks a shared installation, the managed `.runtime/` directory, the legacy local installation and finally `PATH`. Set `TELA_HOME` to a shared root or place `tela-runtime/` beside the model library. For example, an `active.json` containing `{"active":"v0.5.20"}` selects the `tela-v0.5.20/bin/` subdirectory.
 
-The node disables update and rollback for explicit and shared installations. Manage those versions at their source. The command-line installer only manages the plugin's own copy. Named Persona Packs are read from `TELA_MODELS/refmods/`, defaulting to `~/.tela/models/refmods/` when the variable is unset.
+Regular updates and rollback are unavailable for explicit and shared installations. Manage those versions at their source. The command-line installer only manages the plugin's own copy. Named Persona Packs are read from `TELA_MODELS/refmods/`, defaulting to `~/.tela/models/refmods/` when the variable is unset.
 
 To reclaim disk space, close all ComfyUI instances using this plugin. In the plugin directory, run `python install.py --cleanup` to preview candidates. Review the list before running `python install.py --cleanup --apply`. Cleanup keeps the active and rollback versions and the newest installed version of each CUDA build. It removes only retired installations with matching records and extraction leftovers marked by the installer. Unrecognized folders stay in place.
 

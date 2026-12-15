@@ -68,7 +68,7 @@ flowchart TD
 request: {
     model: string,       // 模型名（核心只有模型，没有供应商）
     start: number,       // 请求发出的毫秒时间戳
-    first?: number,      // 首字耗时（毫秒）：start 到第一个正文 / 思考 / 工具调用片段；只有流式有
+    first?: number,      // 首字耗时（毫秒）：start 到第一个正文 / 思考 / 工具调用片段；只有流式有。等于最早那个 text-start / reasoning-start / tool-input-start 的时间戳 - start（文字工具模式扣住的正文除外：text-start 更晚）
     duration: number,    // 完整耗时（毫秒）
     usage?: { input?, output?, cacheRead?, cacheWrite? } // 只放供应商真报了的；一个都没报就没有 usage，不补 0
 }
@@ -143,7 +143,7 @@ const agent = Agent.create({
 })
 
 const { reason, text, usage } = await agent.send('请向世界打个招呼', {
-    onEvent: event => { if (event.type === 'text') process.stdout.write(event.text) },
+    onEvent: event => { if (event.type === 'text-delta') process.stdout.write(event.text) },
 })
 ```
 
@@ -181,7 +181,7 @@ flowchart TD
   没接 `signal` 的内存工具会在后台继续跑完（结果和之后的输出都丢掉）——如果它会改文件，`stop()` 之后文件可能还在变，所以长任务请接 `signal`。
   同步死循环的内存工具会卡住整个进程，这类工具请用文件写、经 `Agent.Tool.load` 放进子进程。
 - **调用本身无效**（参数解析失败、工具不存在）：不执行，`deny` 也不生效，直接写一条"工具调用无效：原因"结果让模型自己改。
-- 工具和 Agent 权限相同（文件、网络、环境变量）。危险操作请在 `tool-call` 事件上调用 `e.deny(原因?)` 拦住。
+- 工具和 Agent 权限相同（文件、网络、环境变量）。危险操作请在 `tool-approve` 事件上调用 `e.deny(原因?)` 拦住。
 
 ---
 
@@ -255,10 +255,10 @@ agent.tools = [...agent.tools, ...github]
 | `protocol` | `'chat'` | `'chat'` / `'responses'` / `'anthropic'` / `'gemini'` |
 | `system` | — | 系统提示词 |
 | `stream` | `true` | 是否流式 |
-| `cache` | 开启 | 提示词缓存：`true` / `false` / `{ key, retention, body }` |
+| `cache` | 开启 | 提示词缓存：`true` / `false` / `{ key, retention }`（额外请求体字段写在 `provider.body`） |
 | `textTools` | `false` | 用文字协议模拟工具调用（给不支持原生工具的模型） |
-| `media` | 全部 `false` | `{ image, audio, video, file }` 逐项开关。没开的类型（用户消息和工具结果里的都算，工具返回的 MCP 风格图片 / 裸媒体块也会整理成同一种存法）发送时换成一句占位文字，history 原样保留，换成支持的模型后原件照常发出；开了的类型，chat 协议下工具结果里的图按多段内容（image_url）放在 role:'tool' 消息里发，不转成 base64 文字（端点要认这种形状：OpenAI 官方 Chat Completions 只认文字，宿主要用它时可传模型实例或改用 responses / anthropic / gemini 协议） |
-| `reasoning` | `'strip'` | 历史里的思考块发不发回模型：`'strip'` 发送前摘掉（与旧版默认一致），`'send'` 原样发回（供应商要求回传时用）。history 里始终保留。`responses` 协议下 `'send'` 会设 `store: false` 并请求 `reasoning.encrypted_content`，思考发全文而不是 `item_reference`（`providerOptions.openai` 里显式写的优先） |
+| `media` | 全部 `false` | `{ image, audio, video, file }` 逐项开关。没开的类型（用户消息和工具结果里的 `file` 块都算）发送时换成一句占位文字，history 原样保留，换成支持的模型后原件照常发出；开了的类型，chat 协议下工具结果里的图按多段内容（image_url）放在 role:'tool' 消息里发，不转成 base64 文字（端点要认这种形状：OpenAI 官方 Chat Completions 只认文字，宿主要用它时可传模型实例或改用 responses / anthropic / gemini 协议） |
+| `reasoning` | `'strip'` | 历史里的思考块发不发回模型：`'strip'` 发送前摘掉，`'send'` 原样发回（供应商要求回传时用）。history 里始终保留。`responses` 协议一律设 `store: false`，历史发全文而不是 `item_reference`；`'send'` 另外请求 `reasoning.encrypted_content` 以便回传思考（`providerOptions.openai` 里显式写的优先） |
 | `provider` | — | 原样透传给 AI SDK 的生成参数 |
 | `maxTokens` | — | 单次最大输出 token |
 | `maxToolOutput` | 不截断 | 单个工具结果最多保留多少字符（保留头 70%、尾 30%） |
@@ -287,8 +287,8 @@ agent.tools = [...agent.tools, ...github]
 同时（连同每次重试前的错误）以 `role: 'error'` 记进 history，见上文 ④。重试默认不限次数。
 
 回调只剩一个：按次传入可选的 `onEvent`。通知和需要宿主作答的事都走事件；宿主通过事件对象上的方法作答（`e.deny()` / `e.inject()`），而不是靠返回值。
-抛错或返回被拒绝的 Promise 都不影响循环。返回 Promise 时，`message`、`before-ask`、`tool-call`、`tool-run`、`step` 会被等待，其余流式片段不等（不给模型输出加节流阀）。
-`before-ask.inject` 和 `tool-call.deny` 是方法，不会被 `JSON.stringify` 进去，经 SSE 转发时只带数据字段。
+抛错或返回被拒绝的 Promise 都不影响循环。返回 Promise 时，`message`、`before-ask`、`tool-approve`、`step` 会被等待，其余流式片段不等（不给模型输出加节流阀）。
+`before-ask.inject` 和 `tool-approve.deny` 是方法，不会被 `JSON.stringify` 进去，经 SSE 转发时只带数据字段。
 
 ```mermaid
 flowchart TD
@@ -296,31 +296,35 @@ flowchart TD
     inj -->|是| tmp["提示只挂本轮"]
     inj -->|否| req["问模型"]
     tmp --> req
-    req --> tc["tool-call"]
-    tc --> den{"调用 e.deny"}
+    req --> tr["tool-approve"]
+    tr --> den{"调用 e.deny"}
     den -->|是| no["拒绝并写回结果"]
-    den -->|否| run["tool-run 执行"]
+    den -->|否| run["执行"]
     run --> st["step"]
     no --> st
 ```
 
-事件都是纯数据，宿主可以原样经 SSE 转给前端；每件真实发生的事恰好一条事件：
+事件都是纯数据，宿主可以原样经 SSE 转给前端；每件真实发生的事恰好一条事件。流式片段的名字和 AI SDK `fullStream` 一致（`text-delta`、`tool-input-end` 等）：
 
 | `type` | 字段 | 含义 |
 |------|------|------|
 | `request-start` | `model, start, attempt, compact?` | 一次模型请求真正发出（每次尝试一条，重试会再来一条）；`model` / `start` 和请求记录同义 |
-| `text` / `reasoning` | `text, compact?` | 正文 / 思考片段（只在流式时有） |
+| `text-start` / `reasoning-start` | `start, compact?` | 一段正文 / 思考开始推送，`start` 是时间戳（只在流式时有） |
+| `text-delta` / `reasoning-delta` | `text, compact?` | 正文 / 思考片段 |
+| `text-end` / `reasoning-end` | `end, compact?` | 这一段推完，`end` 是时间戳：种类切换、开始写工具调用、或请求收尾时发；失败的尝试不补（`request-error` 就是收尾） |
 | `request-end` | `usage, request, compact?` | 这次请求成功收尾：补齐的用量 + 请求记录（和写进 history 的 `request` 相同） |
 | `request-error` | `attempt, error: { kind, message, statusCode? }, retry?: { delay, maxTries? }, compact?` | 这次尝试失败（已先以 `role: 'error'` 记进 history 并发过 `message`，`error.message` 就是那条的正文；与上一条相同的错误不重复写入）；带 `retry` = 等 `delay` 毫秒后重试（`maxTries` 省略 = 不限），不带 = 放弃（最终失败，或上下文超长转去压缩） |
-| `tool-input-start` | `toolCallId, toolName` | 模型开始写一个工具调用（流式原生工具；供应商不分段推参数时没有） |
-| `tool-input` | `toolCallId, delta` | 调用参数的原始文字片段，边写边推（JSON 可能还没写完） |
+| `tool-input-start` | `toolCallId, toolName, start` | 模型开始写一个工具调用，`start` 是时间戳（流式原生工具；供应商不分段推参数时没有） |
+| `tool-input-delta` | `toolCallId, delta` | 调用参数的原始文字片段，边写边推（JSON 可能还没写完） |
+| `tool-input-end` | `toolCallId, end` | 参数写完，`end` 是时间戳，紧接着是 `tool-call` |
 | `before-ask` | `tokens, budget, compactThreshold, ratio, ratioSource, inject` | **会被等待**：每次向模型发请求之前（含超长压缩后的重发，不含 ask 内部重试和压缩请求）。`e.inject(文字或消息)` 把内容临时挂在这次请求上，不进 history。`ratioSource`：`'usage'` 学到的 / `'host'` 宿主给的 / `'default'` 默认值 |
-| `tool-call` | `call, deny` | **会被等待**：assistant 已写入 history，即将执行。不调用 `e.deny(原因?)` 就放行；原因作为拒绝结果交给模型。无效调用也会发这条（`call.invalid` 有值），但 `deny` 不生效、不会执行。`Agent.LLM.ask` 发出的同名事件带空操作 `deny()`，循环会再发一条带真正 `deny` 的 |
-| `tool-run` | `toolCallId, toolName` | **会被等待**：已放行，工具马上开始执行（宿主先做好准备）；被拒绝 / 无效的调用没有 |
+| `tool-call` | `call` | 模型写完一个调用，在 `request-end` 之前发（流式原生工具当场发，非流式和文字工具模式在解析完后发）。无效调用也会发（`call.invalid` 有值） |
+| `tool-approve` | `toolCallId, toolName, deny` | **会被等待**：assistant 已写入 history，工具即将执行。不调用 `e.deny(原因?)` 就执行；原因作为拒绝结果交给模型。无效调用和服务端已执行的调用没有这条 |
+| `tool-run` | `toolCallId, toolName, start` | 工具真正开始执行：`start` 是开始时刻（绝对毫秒），和它的 `tool-result` 里 `result.start` 相同。被拒绝、无效、开始前取消、工具不存在的调用没有这条 |
 | `tool-output` | `toolCallId, stream, data` | 工具的实时输出：`run` 里调的 `onOutput`；文件工具的 stdout / stderr 自动转来 |
-| `message` | `message` | **会被等待**：刚写进 history 的完整消息（含真实 `id`）。`send` 的用户输入、模型回复、工具结果、错误记录、压缩总结都会来一条；与上一条相同的 error 不追加也不发。宿主可按这条落盘、在界面上展示真实消息 |
-| `tool-result` | `result` | 工具结果（已写进 history，紧跟对应的 `message`） |
-| `step` | `step, reply, results` | **会被等待**：这一轮已写进 history（适合落盘） |
+| `message` | `message` | **会被等待**：刚写进 history 的完整消息（含真实 `id`）。`send` 的用户输入、模型回复、工具结果、错误记录、压缩总结都会来一条；与上一条相同的 error 不追加也不发。宿主可按这条在界面上展示真实消息；落盘请等 `step`（单条 assistant 可能还带着没结果的调用，那时的 history 还不能直接发给模型） |
+| `tool-result` | `result` | 工具结果（已写进 history，紧跟对应的 `message`）。真正执行过的带 `start` / `end`（绝对毫秒），history 的 tool-result 块里也有，耗时 = `end - start`；拒绝、无效、没开始就取消的没有 |
+| `step` | `step, reply, results` | **会被等待**：这一轮的回复和所有工具结果都已写进 history，此刻的 history 可以直接发给模型，适合落盘 |
 | `compact-start` | `reason` | 开始压缩：`'auto'`（估算到阈值）/ `'overflow'`（模型报超长）/ `'manual'` |
 | `compact-end` | `reason, summary, before, after, budget, compactThreshold, ratio, ratioSource, chars, media, usage` | 压缩完成，总结已写进 history；其余是压缩前的估算诊断 |
 | `warning` | `message` | 不合格的工具对象（含坏工具文件）、工具重名、history 里有发不出去的消息（system / 未知 role / 没有 content）等 |
@@ -329,22 +333,22 @@ flowchart TD
 前端据此只在真的有请求时显示请求条。重试是"失败的 `request-error`（带 `retry`）→ 等待 → 新的 `request-start`（`attempt + 1`）"；
 失败那次尝试里已经冒出来的片段和调用作废（不进 history），按 `request-error` 丢掉即可。
 
-**一次工具调用从生成到结果：** `before-ask`（可 `inject`）→ `request-start` → `tool-input-start` → `tool-input`…（模型边写参数边冒出来）→ `request-end`
-→ `message`（assistant 已写入）→ `tool-call`（可 `deny`；不调用就放行）→ `tool-run`（马上执行）→ `tool-output`… → `message`（tool 已写入）→ `tool-result` → 这一轮所有结果写完后 `step`。
-被拒绝的调用从 `tool-call` 直接到 `message` / `tool-result`（拒绝结果）；无效调用同样直接到 `message` / `tool-result`（"调用无效"）。
+**一次工具调用从生成到结果：** `before-ask`（可 `inject`）→ `request-start` → `tool-input-start` → `tool-input-delta`…（模型边写参数边冒出来）→ `tool-input-end` → `tool-call` → `request-end`
+→ `message`（assistant 已写入）→ `tool-approve`（可 `deny`；不调用就执行）→ `tool-run`（真正开始执行）→ `tool-output`… → `message`（tool 已写入）→ `tool-result` → 这一轮所有结果写完后 `step`。
+被拒绝的调用从 `tool-approve` 直接到 `message` / `tool-result`（拒绝结果）；无效调用没有 `tool-approve`，直接到 `message` / `tool-result`（"调用无效"）。
 有输入的 `send` 会先发一条用户消息的 `message`，再开始请求。
 
 文字工具模式（`textTools`）下流式照常：调用块之外的正文边收边推，只有可能是调用块的那一段先扣住，确认不是调用再推出。
 
 **压缩也是流式的。** 压缩开始时先来一条 `compact-start`（一次压缩一条），之后压缩模型自己的请求事件
-（`request-start` / `reasoning` / `text` / `request-end` / `request-error`）都带 `compact: true`，宿主可以实时展示"正在压缩：模型在想什么、总结正文是什么"，
+（`request-start` / `reasoning-*` / `text-*` / `request-end` / `request-error`）都带 `compact: true`，宿主可以实时展示"正在压缩：模型在想什么、总结正文是什么"，
 又不会和正式回答混在一起。压缩成功后来一条 `compact-end`（含总结正文）；压缩失败则没有 `compact-end`，错误照常抛出。
 上下文超长时的顺序是：`message`（error）→ `request-error`（不带 `retry`）→ `compact-start` → 压缩请求 → `message`（compact）→ `compact-end` → 新的 `before-ask` → 新的 `request-start`。
-压缩请求的流式跟随主配置的 `stream`（默认流式）；非流式时没有 `text` / `reasoning` 片段，其余事件不变。想换更便宜的压缩模型，写自定义 `config.compact`，里面自己调 `Agent.LLM.ask`。
+压缩请求的流式跟随主配置的 `stream`（默认流式）；非流式时没有 `text-*` / `reasoning-*` 片段，其余事件不变。想换更便宜的压缩模型，写自定义 `config.compact`，里面自己调 `Agent.LLM.ask`。
 
 ### `agent.stop()`
 
-立即停止：中断模型请求，不再等 `before-ask` / `tool-call` 回调，abort 正在执行的工具（文件工具的子进程直接 SIGKILL），给没结果的调用补上"已取消"。
+立即停止：中断模型请求，不再等 `before-ask` / `tool-approve` 回调，abort 正在执行的工具（文件工具的子进程直接 SIGKILL），给没结果的调用补上"已取消"。
 不等工具自己停下：没接 `signal` 的内存工具在后台跑完，结果丢掉。返回 `Promise<{ stopped: true, wasRunning: boolean }>`，
 **只在循环已经退出、history 已经补完之后才兑现**。`wasRunning` 表示调用时是否有运行。正在跑的 `send` 会以 `kind: 'aborted'` 拒绝。
 
@@ -357,7 +361,7 @@ flowchart TD
 不建实例直接问模型：传完整的 `{ model, baseURL, apiKey, protocol, system, messages, tools, textTools, reasoning, stream, includeUsage, cache, provider, maxTokens, output, retry, signal }`，
 返回 `{ text, reasoning, toolCalls, usage, request, output?, messages }`，流式与非流式形状一致。`usage` 五个字段缺的补 0 方便累加；`request` 是上文 ④ 的请求记录（loop 把它挂到写进 history 的消息上）。
 `reasoning` 是这次回复的思考全文（没有思考就是空串），`text` 是正文全文：流式时宿主可以拿它们核对推送过的片段有没有漏。
-`onEvent` 收到这次请求的 `request-start` / `text` / `reasoning` / `tool-input-start` / `tool-input` / `tool-call` / `request-end` / `request-error`（含重试）；这里的 `tool-call` 带空操作 `deny()`（循环里才会发出带真正 `deny` 的事件）。不执行工具，所以没有 `before-ask` 和 `tool-run` 之后的事件。`tools` 只要 `{ description, parameters }`，不会执行。
+`onEvent` 收到这次请求的 `request-start` / `text-*` / `reasoning-*` / `tool-input-*` / `tool-call` / `request-end` / `request-error`（含重试）。不执行工具，所以没有 `before-ask`、`tool-approve` 及之后的事件。`tools` 只要 `{ description, parameters }`，不会执行。
 
 ### `Agent.Tool.load(paths)`
 
@@ -451,6 +455,6 @@ bun run build     # 打包 dist/agent-core.js + dist/types，并在临时目录�
 - **不保存对话。** `history` 就是内存里的数组，存库、按用户隔离由宿主做（`step` 事件是落盘的好时机）。
 - **不管插件、技能和 MCP。** 插件 → 工具的映射、开关、渲染、MCP 连接都在宿主；核心只看这一轮的工具对象（`Agent.Tool.load` 的对象带 `path` 方便宿主分发）。
 - **不算钱。** `usage` 是原始 token 数。
-- **不做用户、权限和沙箱。** 要拦工具就在 `tool-call` 上调用 `e.deny()`。
+- **不做用户、权限和沙箱。** 要拦工具就在 `tool-approve` 上调用 `e.deny()`。
 - **不管并发排队和限流。** 一个实例就是一段对话；要多段对话就建多个实例。
 - **不支持 Node.js。** 子进程、IPC、打包都依赖 Bun。

@@ -4,7 +4,7 @@
 
 *Demo: routing a task to the best-matching skill in the library.*
 
-A library of **1,224 agent skills** across **42 domains**, with a deterministic router that
+A library of **1,225 agent skills** across **42 domains**, with a deterministic router that
 selects the right skill (and the right chain of skills) for any task — from everyday
 assistant work down to single-step micro-tasks.
 
@@ -16,7 +16,7 @@ assistant work down to single-step micro-tasks.
 
 **It is**
 
-- 1,224 hand-authored skills, each a complete nine-section playbook: purpose, when to use,
+- 1,225 hand-authored skills, each a complete nine-section playbook: purpose, when to use,
   when *not* to use, inputs, procedure, output contract, validation checklist, safety notes
   and related skills.
 - A deterministic BM25 router (`agentskills route`) that ranks the catalogue against a
@@ -59,11 +59,11 @@ assistant work down to single-step micro-tasks.
 | `observability` | 26 | `personal-finance` | 12 |
 | `productivity` | 35 | `project-management` | 26 |
 | `relationships-social` | 11 | `research` | 27 |
-| `sales-marketing` | 26 | `security` | 66 |
+| `sales-marketing` | 26 | `security` | 67 |
 | `software-engineering` | 66 | `technical-writing` | 22 |
 | `testing-qa` | 34 | `travel-lifestyle` | 18 |
 | `video-audio` | 22 | `web-development` | 52 |
-| **Total** | **1,224** | | |
+| **Total** | **1,225** | | |
 
 The generated, always-current version of this table lives in
 [`catalog/CATALOG.md`](catalog/CATALOG.md).
@@ -72,7 +72,7 @@ The generated, always-current version of this table lives in
 
 Install individual skills into Claude Code, Codex, Cursor and 70+ other
 agents with the skills CLI — start with a pack-sized shortlist, not all
-1,224 (see [`packs/`](packs/README.md)):
+1,225 (see [`packs/`](packs/README.md)):
 
 ```bash
 npx skills add gravion-ux/agent-skills --skill hunt-verify-and-report-a-bug-bounty-finding
@@ -151,7 +151,7 @@ for hit in route(catalogue, "write a migration runbook", top=5):
    leaf skill in that domain with its "use when" clause, so an agent can pick a chain
    without reading the whole catalogue.
 
-The three layers are complementary: the scorer narrows 1,224 skills to a shortlist, the
+The three layers are complementary: the scorer narrows 1,225 skills to a shortlist, the
 routers give structural context, and the master skill applies judgement.
 
 **External routers and packs.** [`index.json`](index.json) is the slim public index —

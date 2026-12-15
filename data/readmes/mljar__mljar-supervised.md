@@ -12,18 +12,21 @@
 </p>
 
 <p align="center">
-  <a href="#quickstart"><img src="docs/docs/assets/readme/button-quickstart.svg" alt="Quickstart" width="144" height="42" /></a>
-  <a href="https://supervised.mljar.com/examples/"><img src="docs/docs/assets/readme/button-tutorials.svg" alt="Explore tutorials" width="144" height="42" /></a>
-  <a href="https://mljar.com/studio/"><img src="docs/docs/assets/readme/button-studio.svg" alt="Explore MLJAR Studio" width="172" height="42" /></a>
+  <a href="#quickstart"><img src="docs/docs/assets/readme/button-quickstart-classic.svg" alt="Quickstart" width="144" height="42" /></a>
+  <a href="https://supervised.mljar.com/examples/"><img src="docs/docs/assets/readme/button-tutorials-classic.svg" alt="Explore tutorials" width="144" height="42" /></a>
+  <a href="https://mljar.com/studio/"><img src="docs/docs/assets/readme/button-studio-classic.svg" alt="Explore MLJAR Studio" width="172" height="42" /></a>
 </p>
 
 <p align="center">
-  <a href="release.md"><img src="https://img.shields.io/badge/Release-1.4.0-0099cc" alt="Release: 1.4.0" /></a>
+  <a href="release.md"><img src="https://img.shields.io/badge/Release-1.4.1-0099cc" alt="Release: 1.4.1" /></a>
   <a href="https://supervised.mljar.com/install/"><img src="https://img.shields.io/badge/Python-3.11%E2%80%933.14-004666" alt="Supported Python versions: 3.11, 3.12, 3.13, and 3.14" /></a>
   <a href="https://github.com/mljar/mljar-supervised/actions/workflows/run-tests.yml"><img src="https://github.com/mljar/mljar-supervised/actions/workflows/run-tests.yml/badge.svg" alt="Tests: latest workflow status" /></a>
 </p>
 
 ## One AutoML to rule them all
+
+**New in 1.4.1:** Compete discovers Golden Features with a five-fold agreement
+rule and tries them on non-TFM models. See the [release notes](release.md).
 
 **New in 1.4:** RealMLP, TabM mini, Kumo, and TabICLv2 join the classic
 algorithms in MLJAR AutoML. Compare three model families through the same Python
@@ -35,7 +38,7 @@ interface and see their validation results in one leaderboard.
 | New neural architectures | RealMLP, TabM mini | Add the optional `[realmlp]` or `[tabm]` package extras |
 | Tabular foundation models (TFMs) | Kumo, TabICLv2 | Add `[tfm]`; pretrained models download on first use |
 
-This README describes **MLJAR AutoML 1.4.0**. See the
+This README describes **MLJAR AutoML 1.4.1**. See the
 [installation guide](https://supervised.mljar.com/install/)
 for CPU/GPU setup. Optional models run in **Compete** mode and depend on your
 hardware and available memory.
@@ -45,10 +48,10 @@ hardware and available memory.
 
 ## Quickstart
 
-In an activated Python virtual environment, install version 1.4.0:
+In an activated Python virtual environment, install version 1.4.1:
 
 ```bash
-python -m pip install "mljar-supervised==1.4.0"
+python -m pip install "mljar-supervised==1.4.1"
 ```
 
 Supports **Python 3.11, 3.12, 3.13, and 3.14**.
@@ -202,7 +205,7 @@ Use a new results path when starting another training run.
 creates a leaderboard and reports for individual models. Follow a model link to
 inspect its settings, validation results, and available explanations.
 
-[![Iris leaderboard in the MLJAR AutoML 1.4.0 report, showing six models and their ensemble.](docs/docs/assets/readme/iris-report/leaderboard.png)](https://supervised.mljar.com/assets/readme/iris-report/report.html)
+[![Iris leaderboard in the MLJAR AutoML 1.4.0 report, showing six models and their ensemble.](docs/docs/assets/readme/iris-report/leaderboard@3x.png)](https://supervised.mljar.com/assets/readme/iris-report/report.html)
 
 *The report from the default Iris quickstart above, trained with 1.4.0.
 [Open the full report](https://supervised.mljar.com/assets/readme/iris-report/report.html).*
@@ -210,7 +213,7 @@ inspect its settings, validation results, and available explanations.
 Model reports can include feature importance, learning curves, confusion matrices,
 and SHAP explanations, depending on the model and `explain_level`.
 
-[![Random Forest model report in MLJAR AutoML 1.4.0, with its validation score, settings, and validation details.](docs/docs/assets/readme/iris-report/model.png)](https://supervised.mljar.com/assets/readme/iris-report/report.html)
+[![Random Forest model report in MLJAR AutoML 1.4.0, with its validation score, settings, and validation details.](docs/docs/assets/readme/iris-report/model@3x.png)](https://supervised.mljar.com/assets/readme/iris-report/report.html)
 
 *The Iris Random Forest report. Open the full report and choose
 `6_Default_RandomForest` to explore its explanations.*
@@ -260,7 +263,7 @@ Feature discovery is included in the base installation. In a small synthetic
 example, it generated `length_mul_width`, `material_te` (target encoding), and
 `material_freq`, among other columns. The saved report records their definitions.
 
-[![Validation RMSE on synthetic data: original columns 3.660, golden features 1.959, feature discovery 0.473. Lower is better.](docs/docs/assets/readme/feature-comparison.png)](https://supervised.mljar.com/features/feature_discovery/)
+[![Validation RMSE on synthetic data: original columns 3.660, golden features 1.959, feature discovery 0.473. Lower is better.](docs/docs/assets/readme/feature-comparison.svg)](https://supervised.mljar.com/features/feature_discovery/)
 
 *Measured with 1.4.0b1, the same Linear algorithm, and the same validation split.
 The synthetic target includes a length × width interaction, so this illustrates
@@ -330,7 +333,7 @@ fairness_search = AutoML(
 fairness_search.fit(X_train, y_train, sensitive_features=sensitive_train)
 ```
 
-[![On 200 synthetic test rows, accuracy changes from 0.775 to 0.740 and demographic parity ratio from 0.477 to 0.610 after mitigation. Both ratios remain below 0.8.](docs/docs/assets/readme/fairness-comparison.png)](https://supervised.mljar.com/tutorials/fairness-binary-classification/)
+[![On 200 synthetic test rows, accuracy changes from 0.775 to 0.740 and demographic parity ratio from 0.477 to 0.610 after mitigation. Both ratios remain below 0.8.](docs/docs/assets/readme/fairness-comparison.svg)](https://supervised.mljar.com/tutorials/fairness-binary-classification/)
 
 *This synthetic example uses two artificial groups. The ratio compares their
 positive prediction rates; closer to 1 means more similar rates. Mitigation
@@ -364,7 +367,7 @@ automl.app(title="Iris species prediction")
 The base package generates the files. Install the optional runtime to run them:
 
 ```bash
-python -m pip install 'mljar-supervised[apps]==1.4.0'
+python -m pip install 'mljar-supervised[apps]==1.4.1'
 ```
 
 ```python
@@ -486,7 +489,7 @@ script, a notebook, dataset attribution, measured results, and real reports.
 
 | Predict a number from a CSV | Predict which customers may leave |
 | --- | --- |
-| [![Measured versus predicted concrete strength on held-out mixture groups.](docs/docs/assets/concrete-strength/predicted-vs-measured.png)](https://supervised.mljar.com/tutorials/concrete-strength/) | [![Baseline and AutoML confusion matrices for held-out customers at threshold 0.5.](docs/docs/assets/customer-churn/confusion-matrix.png)](https://supervised.mljar.com/tutorials/customer-churn/) |
+| [![Measured versus predicted concrete strength on held-out mixture groups.](docs/docs/assets/concrete-strength/predicted-vs-measured.svg)](https://supervised.mljar.com/tutorials/concrete-strength/) | [![Baseline and AutoML confusion matrices for held-out customers at threshold 0.5.](docs/docs/assets/customer-churn/confusion-matrix.svg)](https://supervised.mljar.com/tutorials/customer-churn/) |
 | **Start here · Engineering · Regression** | **Start here · Business · Classification** |
 | Estimate concrete strength from ingredients and age. Learn to measure error in MPa and keep related measurements together. | Estimate churn probabilities from service usage. Understand missed customers, false alarms, and a fixed decision threshold. |
 | [Read the tutorial](https://supervised.mljar.com/tutorials/concrete-strength/) · [Script](examples/scripts/concrete_strength.py) · [Notebook](examples/notebooks/concrete_strength.ipynb) | [Read the tutorial](https://supervised.mljar.com/tutorials/customer-churn/) · [Script](examples/scripts/customer_churn.py) · [Notebook](examples/notebooks/customer_churn.ipynb) |
@@ -503,14 +506,14 @@ historical split are not promises about another dataset or machine.
 Install the base package or add the extras needed for your workflow. Recorded
 tutorial results retain their original 1.4.0b1 version and environment details.
 
-| Install 1.4.0 | Additional capabilities |
+| Install 1.4.1 | Additional capabilities |
 | --- | --- |
-| `python -m pip install 'mljar-supervised==1.4.0'` | Standard algorithms, reports, and feature discovery |
-| `python -m pip install 'mljar-supervised[realmlp]==1.4.0'` or `'mljar-supervised[tabm]==1.4.0'` | Shared RealMLP/TabM backend dependencies |
-| `python -m pip install 'mljar-supervised[tfm]==1.4.0'` | Kumo/TabICLv2 backend; weights download on first use |
-| `python -m pip install 'mljar-supervised[apps]==1.4.0'` | Runtime for generated prediction apps |
-| `python -m pip install 'mljar-supervised[all]==1.4.0'` | All optional model backends |
-| `python -m pip install 'mljar-supervised[all,apps]==1.4.0'` | Optional model backends and app runtime |
+| `python -m pip install 'mljar-supervised==1.4.1'` | Standard algorithms, reports, and feature discovery |
+| `python -m pip install 'mljar-supervised[realmlp]==1.4.1'` or `'mljar-supervised[tabm]==1.4.1'` | Shared RealMLP/TabM backend dependencies |
+| `python -m pip install 'mljar-supervised[tfm]==1.4.1'` | Kumo/TabICLv2 backend; weights download on first use |
+| `python -m pip install 'mljar-supervised[apps]==1.4.1'` | Runtime for generated prediction apps |
+| `python -m pip install 'mljar-supervised[all]==1.4.1'` | All optional model backends |
+| `python -m pip install 'mljar-supervised[all,apps]==1.4.1'` | Optional model backends and app runtime |
 
 The package requires Python 3.11+. Local Linux CPU checks passed on 3.13 and
 3.14; that does not establish support for every platform, CUDA build, or

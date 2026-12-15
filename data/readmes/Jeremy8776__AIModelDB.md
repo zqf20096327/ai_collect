@@ -28,6 +28,17 @@
 
 ---
 
+## What's New in 0.10.0
+
+- **Agent Access (MCP).** Your AI agents can now search the database, fill gaps and validate records through a local MCP server. See [Agent Access](#agent-access-mcp).
+- **One-click connect and sign-in.** Connect Claude Code, Codex, Cursor and others with one click, or let any MCP client sign in with OAuth.
+- **You stay in control.** Queue agent edits for review, set connections to read only, and approve or reject changes in a review pop-up.
+- **Fixed:** a sync no longer lowercases case-sensitive links, such as Hugging Face and GitHub file paths.
+
+Full details are in the [changelog](CHANGELOG.md).
+
+---
+
 ## Part of the DataCert AI Ecosystem
 
 AI Model DB is the registry layer in a three-repo local AI stack:
@@ -60,7 +71,7 @@ See [docs/ECOSYSTEM.md](docs/ECOSYSTEM.md) for the system boundaries.
   <tr>
     <td>
       <h3>Auto-Updates</h3>
-      <p>Built-in update notifications with one-click download and install. Never miss a new version.</p>
+      <p>Built-in update notifications with one-click download and install. Each update's signature is checked before it installs.</p>
     </td>
     <td>
       <h3>Advanced Filtering</h3>
@@ -85,6 +96,16 @@ See [docs/ECOSYSTEM.md](docs/ECOSYSTEM.md) for the system boundaries.
     <td>
       <h3>Automatic CJK → English</h3>
       <p>Models from Chinese, Japanese, and Korean sources are auto-translated to English at sync time via Google Translate. No API key required.</p>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <h3>Agent Access (MCP)</h3>
+      <p>A local MCP server lets Claude Code, Cursor, Codex and other agents search the database, fill missing fields and validate records, with an evidence link for every change.</p>
+    </td>
+    <td>
+      <h3>Review Agent Changes</h3>
+      <p>Apply agent edits directly or queue them for review. See before and after values, then approve or reject in the app or in the agent's chat.</p>
     </td>
   </tr>
 </table>
@@ -165,12 +186,50 @@ More than 30 sources can be turned on in Settings. They cover three kinds of ent
 
 Some sources need an API key. See [docs/ROADMAP.md](docs/ROADMAP.md) for what is live and what is planned.
 
+### Agent Access (MCP)
+
+Your own AI agents can read the database and fill its gaps. Turn it on in **Settings > Agent Access**. The app then runs a local MCP server at `http://127.0.0.1:47821/mcp` (localhost only, while the app is open). There are three ways to connect an agent:
+
+- **One click.** The panel lists the agents it finds (Claude Code, Claude Desktop, Codex, Cursor, Windsurf, VS Code, Kiro, LM Studio, Gemini CLI, Hermes Agent). Ollama runs these agents, so connecting them covers Ollama too. **Connect** writes the entry into that agent's MCP config. Other settings are kept, and the file is backed up the first time.
+- **Sign in.** Give any MCP client just the URL. It opens your browser, the app asks you to **Allow**, and the client gets its own token (OAuth 2.1 with PKCE). Revoke all sign-ins from the panel.
+- **By hand.** Copy the Claude Code command or the JSON block, which carry the static token.
+
+| Tool | What it does |
+|------|--------------|
+| `db_stats` | Counts, top domains, providers and sources, and how many models have gaps |
+| `search_models`, `get_model` | Find models by text, domain, provider, source, licence or downloads |
+| `find_incomplete_models` | Models missing provider, licence, parameters, context window, dates, tags or description |
+| `search_mcp_servers`, `get_mcp_server`, `search_skills`, `get_skill` | Browse the MCP and skills directories |
+| `compare_models` | Line up 2 to 6 models: licence, size, context, hosting, prices, benchmarks |
+| `enrich_model`, `enrich_mcp_server`, `enrich_skill` | Add checked facts to a record, with an evidence URL |
+| `add_model`, `add_mcp_server` | Add a record the database lacks, or merge into a match |
+| `get_validation_queue` | Records worth checking (gaps, inconsistent facts, flags, stale checks) and what to check |
+| `submit_validation` | Record a check: confirmed, corrected (applies the fix) or flagged (you decide) |
+
+Agent writes go through the same merge as a sync. Hand edits are never overwritten, list fields are added to, and each record credits `mcp-agent` and keeps the evidence link. The models list is saved to History before an agent's first change to it, so you can roll model edits back. MCP server and skill edits have no History snapshot.
+
+**Trust.** Choose **Apply agent edits directly** or **Queue for my review**. In review mode each edit waits for you, with who proposed it, the before and after values and the evidence, until you approve or reject it. Flags from agents wait too: keep the record or remove it. When an edit or flag arrives, the app opens its review pop-up. Close it to deal with it later; **Open review** in Agent Access opens it again.
+
+Each connection has an access level:
+
+| Level | What it can do |
+|-------|----------------|
+| Read and write | Search, read, and send edits (applied or queued, as above). The default. |
+| Read only | Search and read. It cannot see or run any tool that changes data. |
+| Read-write, can approve in chat | As read and write, and the review view in that agent's chat shows **Approve** and **Reject** (or **Keep** and **Remove** for a flag). |
+
+Approving in chat is off until you choose it for a connection. The app cannot tell a click in the view from a call by the agent itself, so choose it only for agents you trust. The buttons call `review_change`, which is marked for views only, so hosts that follow the MCP Apps spec hide it from the agent. Every other connection sees the same view read only, with a note to approve in AI Model DB, and `review_change` refuses it.
+
+**Output.** Every tool publishes an output schema, and results link the records they mention as resources (`aimodeldb://model/<id>`, `aimodeldb://mcp-server/<id>`, `aimodeldb://skill/<id>`). Agents can also list and read records as MCP resources. Under **Output**, pick JSON or Markdown text, compact or full rows, and which model fields search results carry. Three prompts show up as slash commands in most agents: `/enrich-gaps`, `/validate-licences` and `/compare-models`.
+
+**Views.** Agents that support the MCP Apps extension show a model card, a comparison table, a validation review whose Confirm and Flag buttons call the server back, and a review card for each agent write (before and after, evidence, and Approve and Reject for trusted connections). Command-line agents get the same results as text.
+
 ---
 
 ## NSFW Filtering Note
 
 >[!IMPORTANT]
-> While AI Model DB includes robust NSFW filtering (metadataregex + optional AI validation), **some NSFW models may still slip through** if their names and metadata contain no flagged keywords.
+> While AI Model DB includes robust NSFW filtering (metadata regex + optional AI validation), **some NSFW models may still slip through** if their names and metadata contain no flagged keywords.
 >
 > If you require a **100% SFW environment** (e.g., for workplace use), we strongly recommend **disabling the CivitasBay/Civitai data source** in Settings, as this source contains the highest volume of unfiltered user-generated content.
 
@@ -202,7 +261,7 @@ After running this command, you should be able to open the app normally.
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 22+ (the version CI uses)
 - npm or yarn
 
 ### Setup
@@ -242,12 +301,13 @@ npm run electron:build
 | Technology | Purpose |
 |------------|---------|
 | Electron | Desktop application framework |
-| React 18 | UI framework |
+| React 19 | UI framework |
 | TypeScript | Type safety |
 | Vite | Build tool |
 | TailwindCSS | Styling |
 | electron-updater | Auto-updates |
 | electron-builder | Installer creation |
+| Model Context Protocol | Local server for Agent Access |
 
 ---
 
@@ -303,7 +363,7 @@ By using this software, you agree to indemnify and hold harmless the developers 
 
 ## Contributing
 
-Contributions are welcome! Please read our contributing guidelines before submitting PRs.
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting PRs. To report a security issue, see [SECURITY.md](SECURITY.md).
 
 ---
 

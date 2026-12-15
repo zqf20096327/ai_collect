@@ -10,7 +10,7 @@
 [![Downloads](https://img.shields.io/pypi/dm/mirsad-mcp.svg)](https://pypi.org/project/mirsad-mcp/)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.amkkoussay%2Fmersad-DBE7F5.svg)](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.amkkoussay/mersad)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/amkkoussay/mersad)
-[![Release downloads](https://img.shields.io/github/downloads/amkkoussay/Mersad/total?label=release%20downloads)](https://github.com/amkkoussay/Mersad/releases)
+[![PyPI downloads](https://static.pepy.tech/badge/mirsad-mcp)](https://pepy.tech/projects/mirsad-mcp)
 [![M8ven Score](https://m8ven.ai/badge/mcp/amkkoussay-mersad-qvj17r?v=6ae4cc333e2e157573e90df7c29c6c68)](https://m8ven.ai/mcp/amkkoussay-mersad-qvj17r?s=readme)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16853/badge)](https://www.bestpractices.dev/projects/16853)
 [![amkkoussay/Mersad MCP server](https://glama.ai/mcp/servers/amkkoussay/Mersad/badges/score.svg)](https://glama.ai/mcp/servers/amkkoussay/Mersad)
@@ -135,7 +135,7 @@ several independent agents write to.
 
 ```mermaid
 flowchart LR
-    A["AI agents<br/>Claude · ChatGPT · any MCP client"] -->|"remember_fact · record_decision"| S["MIRSAD MCP server<br/>13 tools"]
+    A["AI agents<br/>Claude · ChatGPT · any MCP client"] -->|"remember_fact · record_decision"| S["MIRSAD MCP server<br/>15 tools"]
     S --> F[("Bi-temporal facts<br/>invalidated, never deleted")]
     S --> D[("Decision units<br/>reason · evidence · rejected alternatives · outcome")]
     S --> E[("Episodes<br/>raw provenance")]
@@ -157,9 +157,12 @@ MIRSAD_DB=~/mirsad.db .venv/bin/python -m mirsad.mcp_server
 .venv/bin/python -m mirsad.cli --db ~/mirsad.db fact "Project" cache_backend Redis --agent agent-a
 .venv/bin/python -m mirsad.cli --db ~/mirsad.db why Redis
 .venv/bin/python -m mirsad.cli --db ~/mirsad.db export
+.venv/bin/python -m mirsad.cli --db ~/mirsad.db export --format json  # تصدير القرارات JSON لأدوات أخرى
 ```
 
-الأدوات الثلاث عشرة عبر MCP: `remember_fact`، `current_fact`، `timeline`، `subject_brief`، `record_decision`، `record_outcome`، `add_alias`، `why`، `recall`، `open_conflicts`، `resolve_conflict`، `memory_stats`، `version_info`.
+الأدوات الخمس عشرة عبر MCP: `remember_fact`، `current_fact`، `timeline`، `subject_brief`، `record_decision`، `record_outcome`، `add_alias`، `why`، `recall`، `list_subjects`، `fact_provenance`، `open_conflicts`، `resolve_conflict`، `memory_stats`، `version_info`.
+
+يمكن استخدام `recall` مع `compact=true` لتقليل تكرار الحقائق ومصادرها؛ ويبقى العرض الكامل هو الافتراضي. استخدم `fact_provenance` مع معرّف الحقيقة لاسترجاع مصدرها عند الحاجة.
 
 ## خريطة الذاكرة الحية (النسخة المحلية)
 
@@ -187,6 +190,8 @@ MIRSAD_DB=~/mirsad.db .venv/bin/python -m mirsad.mcp_server
 - **ChatGPT:** إضافة خادم مخصص من **الويب فقط**، ثم يعمل على الهاتف. لكن على الخطط الفردية (Pro) الصلاحية **قراءة فقط** — يقرأ الذاكرة المشتركة ولا يكتب فيها؛ الكتابة عبر MCP محفوظة لخطط Business/Enterprise/Edu. (Plus: غير مُتحقق منه بدقة من مصدر OpenAI.)
 - **شرط تقني لا مفرّ منه:** الخادم يجب أن يكون على **رابط HTTPS عام** ليصل إليه التطبيقان (localhost لا يكفي). خيارات الاستضافة: نفق آمن (مثل Cloudflare Tunnel) من جهازك، أو خدمة سحابية مجانية، أو VPS رخيص — القرار والخطوة التالية عليك (تحتاج حسابك).
 - **تنبيهان صادقان:** (1) الذاكرة عبر MCP «عند الطلب» — المساعد يستدعي الأدوات أثناء المحادثة حين يقرّر أو حين تطلب منه، ليست مرآة حيّة تلتقط كل شيء تلقائيًا. (2) هوية الكاتب (`agent`) في هذه النسخة يصرّح بها العميل نفسه؛ في نسخة الإنتاج يجب أن تأتي من تسجيل الدخول (OAuth) حتى لا ينتحل وكيلٌ اسم آخر.
+- **حماية HTTP برمز (Token):** عند تعريض الخادم خارج الجهاز المحلي عيّن `MIRSAD_TOKEN`؛ عندها تتطلب كل المسارات (نقطة MCP والخريطة و`/graph`) ترويسة `Authorization: Bearer <token>` (الخريطة تقبل `?token=` وتحوّله لترويسة)، ويحذّر الخادم عند الربط على عنوان غير محلي دون رمز. الرابط السرّي وحده ليس مصادقة. التفاصيل في SECURITY.md.
+- **حذف البيانات (للمالك فقط):** لا توجد أداة حذف عبر MCP عمدًا — الوكيل لا يستطيع مسح الذاكرة أبدًا. المالك من سطر الأوامر: `python -m mirsad.cli --db ~/mirsad.db purge --term school` (معاينة بالأعداد فقط) ثم إضافة `--yes` للحذف الفعلي شاملًا التاريخ والحلقات وفهرس البحث.
 
 ## خريطة الطريق
 
@@ -194,3 +199,10 @@ MIRSAD_DB=~/mirsad.db .venv/bin/python -m mirsad.mcp_server
 2. استيراد أرشيف محادثات ChatGPT (conversations.json) وClaude وتحويله لحلقات.
 3. استخراج تلقائي اختياري بالـLLM لمن يريده — كطبقة فوق الكتابة اليدوية، لا بديلًا عنها.
 4. بحث دلالي بالتضمينات بجانب البحث النصي والرسمي الحالي.
+
+## المساهمون / Contributors
+
+- **Moutia Bouguerra** — HTTP token protection and owner-only purge (PR #9), Mirsad's first external contribution. شكرًا!
+- **Cristian Gîrlea** — compact recall + `fact_provenance` (PR #14) and grouped dependency updates (PR #15). شكرًا!
+- **Shidori** — Windows launcher transport fix (PR #17). شكرًا!
+- **gwb-forge** — discovery + namespace filter: agent IDs in `memory_stats`, `list_subjects`, and `recall(subject_prefix=...)` (PR #18). شكرًا!

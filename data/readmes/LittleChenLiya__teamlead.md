@@ -6,7 +6,9 @@ A team lead for Codex, Claude Code and other coding agents: one goal becomes par
 
 The same engine ships as the `teamlead` CLI, an MCP server and a DeepSeek Harness plugin. Your agent understands and calls; teamlead schedules, executes and keeps a recoverable record.
 
-[![npm](https://img.shields.io/npm/v/@xiangyixie/teamlead.svg)](https://www.npmjs.com/package/@xiangyixie/teamlead) [![MCP Registry](https://img.shields.io/badge/MCP-Registry-2f81f7)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.LittleChenLiya/teamlead) [![Glama score](https://glama.ai/mcp/servers/LittleChenLiya/teamlead/badges/score.svg)](https://glama.ai/mcp/servers/LittleChenLiya/teamlead) [![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com) [![Listed in Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/badge.svg)](https://github.com/Sagargupta16/awesome-mcp-servers)
+[![npm](https://img.shields.io/npm/v/@xiangyixie/teamlead.svg)](https://www.npmjs.com/package/@xiangyixie/teamlead) [![MCP Registry](https://img.shields.io/badge/MCP-Registry-2f81f7)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.LittleChenLiya/teamlead) [![Glama score](https://glama.ai/mcp/servers/LittleChenLiya/teamlead/badges/score.svg)](https://glama.ai/mcp/servers/LittleChenLiya/teamlead) [![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com) [![Listed in Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/badge.svg)](https://github.com/Sagargupta16/awesome-mcp-servers) [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/littlechenliya/teamlead) [![teamlead MCP on mcprush](https://mcprush.com/badge/teamlead-mcp/score.svg)](https://mcprush.com/to/teamlead-mcp?ref=badge)
+
+Listed in [awesome-mcp-servers](https://github.com/Sagargupta16/awesome-mcp-servers), [Awesome-MCP-ZH](https://github.com/yzfly/Awesome-MCP-ZH), [awesome-mcp-list](https://github.com/MobinX/awesome-mcp-list), [awesome-agent-orchestrators](https://github.com/andyrewlee/awesome-agent-orchestrators) and [mcpservers.org](https://mcpservers.org/servers/littlechenliya/teamlead).
 
 ```bash
 # First run: a read-only repo tour; uses your existing Claude/Codex login
@@ -20,7 +22,7 @@ npx -y @xiangyixie/teamlead setup --host claude
 npx -y @xiangyixie/teamlead run "Group feedback.csv into three themes and write a one-page release note into deliverables/" --backend codex
 ```
 
-Node ≥ 22.15, zero runtime dependencies, state stays local. `demo` starts a read-only repository tour through the selected backend; run `teamlead doctor` first to check it. `setup` backs up existing files first; add `--dry-run` to preview changes.
+Node ≥ 22.15, zero runtime dependencies, state stays local. That floor is for running the CLI on its own; inside DeepSeek Harness the host is stricter (`dsh@0.2.2-rc.1` needs Node ≥ 24.9.0, 0.3.x needs `^24.22.3 || >=26.13.1`), so follow the host's floor there. `demo` starts a read-only repository tour through the selected backend; run `teamlead doctor` first to check it. `setup` backs up existing files first; add `--dry-run` to preview changes.
 
 The npm package is `@xiangyixie/teamlead`, published by the same author as the GitHub account [LittleChenLiya](https://github.com/LittleChenLiya).
 
@@ -208,10 +210,14 @@ The plugin carries no second implementation: a few command files and one `.mcp.j
 Installed as a plugin, the sidebar gains a **Superagent** entry: every task line's progress, your mid-run corrections, approval cards and artifacts stay in one conversation, and a host restart resumes the run.
 
 ```bash
-dsh plugin --profile web add @xiangyixie/teamlead
+dsh plugin --profile web add @xiangyixie/teamlead@1.0.0
 ```
 
+Bump that version when you upgrade. Installing without a version lets pnpm's minimum-release-age policy skip a fresh release and report success for an older one.
+
 Restart DSH afterwards. The plugin runs on the session's model route, so no extra API key.
+
+A plain conversation starts with only `superagent_help`. The Superagent panel declares the ten core tools (`superagent_start`, `superagent_status`, `superagent_list`, `superagent_cancel`, `superagent_resume`, `superagent_followup`, `superagent_inject`, `superagent_answer`, `superagent_repo_wiki`, `superagent_help`). Calling `superagent_help` adds `superagent_goal`, `superagent_memory`, `superagent_template`, `superagent_schedule` and `superagent_audit` for the rest of the session, plus `superagent_ontology` when `ontology.enabled` is on. Sixteen in total.
 
 ### Task lines: several jobs at once
 
@@ -236,6 +242,24 @@ Restart DSH afterwards. The plugin runs on the session's model route, so no extr
 - Declared artifacts are verified against the working directory; a missing file is an error that names the directories searched, not a claim of success.
 - Long work resumes: goal mode has machine checks and round limits, cron tasks fire on schedule, and a host restart does not end the run.
 - Spending is capped, the cost is printed, and the call log stays next to the artifacts.
+
+## FAQ
+
+**Do I need an API key?** No. teamlead drives the CLI agents you already installed and logged in, and stores no credentials. If a backend is missing, `teamlead doctor` says which command it looked for.
+
+**Does it only work with Claude Code?** No. `run --backend codex` and `--backend opencode` select Codex CLI and OpenCode, and `--agent-command` points at any command that takes a prompt and writes into the working directory.
+
+**What happens if a session dies or I close the terminal?** Run state lives under `~/.teamlead/state`, and `resume` starts only the lines that were not finished. Completed lines are not re-run.
+
+**How does it decide a task line is done?** Each line declares the files or command output it will produce, and the run checks them before marking the line complete. A line that claims success without its artifacts is reported as failed.
+
+**Why parallel lines instead of one long session?** One context degrades as it fills. Splitting a goal into dependency-aware lines keeps each prompt small, and independent lines finish at the same time instead of one after another.
+
+**What stops runaway cost?** Per-run call and token caps: the run stops at the cap and prints what it spent. Standalone CLI mode has no approval gate; approval cards exist only in the DSH plugin.
+
+**Is it a sandbox?** No. Agents write directly to your working tree. Independent lines are expected to own different files, but review before merging and use a branch or worktree for anything risky.
+
+**What happens when two lines write the same file?** `workspaceIsolation` gives each worker its own git worktree and branch, and the branches are merged back one at a time. A conflict is aborted and both sides kept. A local file already sitting at a path the branch changes holds that branch back instead of being overwritten — including an ignored file, which plain `git status` hides and `git merge` would silently replace. A declared artifact under an ignored path (`dist/`) is force-added so it reaches the branch, which means it becomes a tracked file. A checkout is only deleted when harvesting found nothing, the branch is not ahead of HEAD, and nothing uncommitted or ignored is left in it; a declared artifact counts as delivered only when the checkout's index tracks it or the main checkout already has the same bytes, so releasing never deletes the only copy. When a declared artifact never reaches the main checkout the worktree is kept, the run drops to `partial`, and status names the files and how to finish (copy them out, or `git add -f` and commit there first). When what is left is only undeclared build output or dependencies (`node_modules`), the worktree is kept and named too, but the run stays `completed` and no copy instruction is printed. Scope: isolation covers workers only. The planner inherits the session directory, the aggregator and the acceptance judge run in a run-scoped scratch directory, and the reviewer runs inside the worker's checkout with the read-only preset you configured (without one, the review is recorded as unverified and never spawned).
 
 ## Boundaries
 

@@ -38,7 +38,7 @@ Try it on [`examples/paper`](examples/paper).
 
 | Command | What it does |
 |---|---|
-| `shipout check <main.tex>` | Reports findings. `--anonymous` adds the double-blind rules; `--json` prints JSON. |
+| `shipout check <main.tex>` | Reports findings. `--anonymous` adds the double-blind rules; `--json` prints JSON in the shared `paper-pipeline/finding/v1` format ([schema](docs/schemas/finding-v1.schema.json)). |
 | `shipout flatten <main.tex>` | Inlines `\input` and `\include` (an `\include` gets `\clearpage` around it) and drops comments. `-o file`, `--keep-comments`. |
 | `shipout pack <main.tex> -o dir` | Writes the bundle. Exit 1 if something it needs is missing. |
 
@@ -55,6 +55,10 @@ environments and `\verb` lines are left alone.
 | `absolute-path` | A path that starts at `/`, `~` or a drive letter. |
 | `missing-bbl` | `\bibliography` is used but `<main>.bbl` is not next to the main file (arXiv does not run BibTeX). |
 | `todo-marker` | `\todo`, `TODO`, `FIXME` or `XXX`, comments included. |
+| `leftover-comment` | The file has `%` comments (other than markers). They ship in the source; `shipout pack` drops them. One finding per file. |
+| `unused-file` | A `.tex` file in the project that no `\input` or `\include` reaches. |
+| `venue-mode` | `--venue`: the venue style is in review mode for a camera-ready (or the other way round with `--anonymous`). |
+| `venue-style` | `--venue`: the venue style file is not loaded. |
 | `identity-link` | `--anonymous`: a link to GitHub, GitLab, Hugging Face, ORCID and similar. |
 | `identity-email` | `--anonymous`: an email address. |
 | `acknowledgments` | `--anonymous`: an acknowledgments section. |
@@ -71,7 +75,20 @@ Not yet: `\graphicspath`, `\subfile`, macros that build file names.
 cargo install --git https://github.com/Amet13/shipout
 ```
 
-Release binaries and a GitHub Action will follow.
+Release binaries will follow.
+
+## GitHub Action
+
+```yaml
+- uses: Amet13/shipout@main
+  with:
+    path: paper
+    main: main.tex
+    anonymous: true   # optional, double-blind rules
+    json: shipout.json # optional
+```
+
+The step fails when `check` reports anything.
 
 ## The paper pipeline
 

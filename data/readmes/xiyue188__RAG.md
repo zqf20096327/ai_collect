@@ -82,6 +82,10 @@
 
 流中收到正文不等于完成。问答只认带追踪 ID 的成功终态；断流、失败或主动停止时可能保留部分文本，请先核对历史。停止接收不保证外部提供商已经停算。上传需同时核对单文件回执及批次结果。
 
+账号问答在检索和生成前登记运行。`connected` 带本轮 `trace_id`，成功的 `done` 和非流式响应的 `metadata` 使用同一编号。接到受理号后失去回执，当前页面会先查该运行，再用会话历史核对问题和正文。查询不会重新调用模型。恢复出的正文缺少可信来源或引用时，这些字段保留「未确认」。刷新页面后的会话列表与完整回放尚未交付。
+
+本人可通过 `GET /api/v1/runs/{trace_id}` 核对新登记的直接问答。仅返回 `trace_id`、`status`、`stage`、`session_id`。`running` 表示已受理，`ok` 表示已完整保存，`error` 表示失败，`unknown` 表示执行结果未能确认。`cancelled` 保留给执行方明确确认的取消。首问成功前会话字段为空。撤权、重授、原文档换版或关联会话已清除时，原记录不可再查。清除会话会删除消息，运行记录仍可保留问题及原范围。详见[运行记录决策](docs/decisions/ADR-010-direct-chat-runs.md)。
+
 ### 原文证据卡片
 
 回答中的来源标记可以点击。点击后会弹出对应的原文片段，展示：
@@ -268,6 +272,50 @@ npm run dev
 - 前端: `http://localhost:3000`
 - 后端接口文档: `http://localhost:8000/docs`
 - 就绪: `http://localhost:8000/health`；存活: `http://localhost:8000/live`
+
+#### 可选的 M3A 身份和知识库联测
+
+正式 Vue 通过 `GET /api/v1/auth/mode` 区分单机与账号模式。浏览器访问的来源必须和 `AUTH_ORIGIN` 完全一致。使用隔离的全新数据库并停止旧服务，完成上文迁移后，在同一个 PowerShell 窗口运行以下命令。不要使用个人库存或真实口令。[离线样稿](docs/prototypes/DeepBlue-Brain-login-v1.html) 的示例账号不能用于真实登录。
+
+```powershell
+$env:AUTH_ORIGIN = 'http://127.0.0.1:3000'
+$env:AUTH_ALLOW_LOCAL_HTTP = 'true'
+python -m scripts.create_user reader
+if ($LASTEXITCODE -eq 0) { python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 }
+```
+
+另开终端进入 `frontend-vue`，运行 `npm run dev -- --host 127.0.0.1 --strictPort`，访问 `http://127.0.0.1:3000`。Vite 代理 `/api` 到本机 8000 端口。终端隐藏输入两次 15 至 128 字符的口令。开户仅创建普通用户。回环 HTTP 仅供隔离本机使用。已有账号却漏配来源时，服务拒绝匿名业务访问。切换模式先停写并重启。禁用或删除配置不会授予旧资料访问权。
+
+身份接口前缀为 `/api/v1/auth`。`POST /login` 提交 username 和 password，`GET /me` 读回当前账号，`POST /logout` 确认退出。写请求须带完全一致的浏览器 Origin，后续请求由浏览器携带 HttpOnly Cookie。未选知识库时为个人问答，发送 `use_retrieval=false`。新问题省略 session_id，追问使用服务端返回的 ID。新建对话保留本人的服务端记录。离线测试使用替身，实际启动后发送问题可能调用配置的真实模型。
+
+正式 Vue 已接入知识库。登录后选择「知识库管理」，新建或打开库。所有者和编辑者可上传文件，在「处理记录」查看自己的结果。发布后打开原文预览，选定文档再进入问答。阅读、对照和分析使用同一次回答。新库初始为空，单机资料保持原归属。每份上限 10 MiB，支持文本 PDF、DOCX 正文与表格、UTF-8 的 MD/TXT。PDF 每页都需要文字层，未集成 OCR。
+
+同名替换要确认当前版本。失败时旧版仍可问答，重新选择同名修正稿会生成关联的新任务。「清空」只取消本次问答的文档勾选，预览和文件继续保留，点「全选」可恢复全库范围。账号版尚未提供文档移除或物理删除。回执中断时先核对结果。个人任务不会随退出登录取消，失去写权限将终止未发布任务。当前只支持单进程，重启后未完成的账号任务需要重新选文件。预览最多返回 100 个片段或 12,000 个字符，封皮独立于原件。迁移头为 `f30913dfad3e`，仅在隔离库按前文升级。
+
+添加成员前，请对方点侧栏底部账号，在「我的账号」中复制当前登录名和完整账号编号，经双方确认的渠道提供给库主。库主从「成员」进入「添加成员」，默认授予阅读权限。编号用于防止单项误填，两项信息同时指向错误账号时仍可能误加。确认对方身份和分享意愿后再授权。不要发送口令或登录凭据。
+
+| 任务 | `/api/v1` 下的接口与约束 |
+|---|---|
+| 列库、建库 | `GET /libraries`，`POST /libraries` 收 `name`。建库人是固定 Owner。 |
+| 维护成员 | Owner 用 `GET /libraries/{kb_id}/members` 查成员。`PUT` 同路径传 `username`、`role`（`editor` 或 `viewer`）与一个标识。新增只带对方 `account_id`，改角色只带原 `member_id`。两项标识同时传、缺失或为空都拒绝。`DELETE /libraries/{kb_id}/members/{member_id}` 移除一次授权。409 或回执中断时先读名单核对。 |
+| 上传与核对 | `POST /libraries/{kb_id}/uploads` 接收 multipart `file` 和 UUID `operation_id`，替换另带 `document_id` 与 `expected_version`，重试带 `retry_of`。202 表示已受理。`GET /libraries/{kb_id}/tasks` 可按 `operation_id` 查询，`/tasks/{task_id}` 查单次任务。 |
+| 文件预览 | `GET /libraries/{kb_id}/documents/{document_id}/versions/{version_id}/preview` 仅返回当前版提取文字。以上上传、任务及预览接口的非库主请求均须带 `X-Library-Member`，值为当前 `member_id`。 |
+| 查目录与提问 | `GET /libraries/{kb_id}/documents` 只列已发布版本。`POST /chat/message` 和 `/chat/stream` 携带 `question`、`kb_id`。省略 `document_ids` 取全库已发布版本，数组只选指定文档，`[]` 表示无文档依据。变更范围需新建问答。 |
+
+从仓库根运行 `python -m pytest tests/test_libraries.py tests/test_library_chat.py tests/test_retrieval_snapshot.py -q`，可用临时库、合成向量和模型替身验证双账号访问、引用与撤权。使用下文的浏览器环境运行 `node docs/prototypes/check-library.cjs` 可单独复验离线样稿。详见 [M3A-07](docs/plans/M3A-07-libraries.md)。
+
+在仓库根运行 `python -m pytest tests/test_identity_access.py tests/test_readiness.py -q` 可离线验证，不需手动开户。参见 [ADR-008](docs/decisions/ADR-008-local-identity.md)。
+
+浏览器回归使用可被 Node 加载的 Playwright 和 Chromium，按需指定 `CHROME_PATH` 和 `TEST_PYTHON`。在 `frontend-vue` 运行 `npm run build`、`node tests/startup.cjs`、`node tests/login-view.mjs`、`node tests/library-view.mjs` 和 `node tests/identity-browser.cjs`。最后一项在 `.tmp/identity-e2e-*` 中创建合成数据，启动并重启回环服务，核对授权、引用和追踪号，退出时停止服务。未确认退出时先重试，再交给下一位使用者。
+
+需要亲自试用时，可在完成上述构建后从仓库根运行以下 PowerShell 命令。仅供本机临时体验，绑定回环地址。使用合成账号 `alice`、`bob` 和测试口令 `only synthetic password`。前者拥有「海洋科学」，后者初始无权。SQLite、Chroma、登录、问答流和权限检查真实运行，嵌入与生成使用固定替身，无法评估模型效果。请勿导入个人资料或用于公网部署。
+
+```powershell
+$sample = New-Item -ItemType Directory -Path (Join-Path .tmp ('identity-e2e-' + [guid]::NewGuid().ToString('N'))) -Force
+.\venv\Scripts\python.exe -u tests/identity_browser_server.py $sample.FullName 8765 frontend-vue/dist --library
+```
+
+打开进程打印的 `LOCAL_READY` 地址。回车停止。重启使用同一目录与端口可核对之前的操作。`carol` 可作为第三个测试账号，口令与上述相同。可在 `frontend-vue` 运行 `node tests/documents-browser.cjs dist`，自动用临时库验证所有者、编辑者与阅读者三条路径。详见[文档验收记录](docs/reviews/2026-12-15-M3A-08.md)。
 
 ### 4. Docker 启动（单副本）
 

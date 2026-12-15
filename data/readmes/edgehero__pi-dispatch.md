@@ -75,7 +75,7 @@ pi install npm:@edgehero/pi-dispatch-admin
 
 ```bash
 mkdir my-dispatch && cd my-dispatch
-npx --yes --ignore-scripts @edgehero/pi-dispatch@5.6.3 up --console
+npx --yes --ignore-scripts @edgehero/pi-dispatch@5.7.1 up --console
 ```
 
 It checks the folder first, then lists what it will do and asks before it starts anything. It installs into that folder and
@@ -86,7 +86,7 @@ opens your browser on the checklist, already signed in.
 ```bash
 umask 022    # Debian and Ubuntu give 002, and setup refuses files your group could change
 mkdir my-dispatch && cd my-dispatch && npm init -y
-npm install --save-exact @edgehero/pi-dispatch@5.6.3 @edgehero/pi-dispatch-admin@5.6.3 @earendil-works/pi-coding-agent@1.10.0 --omit=dev --omit=optional --ignore-scripts --no-audit --no-fund
+npm install --save-exact @edgehero/pi-dispatch@5.7.1 @edgehero/pi-dispatch-admin@5.7.1 @earendil-works/pi-coding-agent@1.10.0 --omit=dev --omit=optional --ignore-scripts --no-audit --no-fund
 ./node_modules/.bin/pi-dispatch up --console
 ```
 
@@ -247,8 +247,8 @@ practice, and your job changes: you stop watching an agent and start looking aft
   gone out.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-overview-dark.png?v=2026-12-13">
-  <img src="docs/images/console/console-overview.png?v=2026-12-13" alt="The console's home page: where the work is, in six steps from waiting to done, one question, one roadmap to decide and two things to fix that need you, each with why and what to do, what pi is working on, what it did today, and 15 dollars spent of a 25 dollar daily limit">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-overview-dark.png?v=2026-12-14">
+  <img src="docs/images/console/console-overview.png?v=2026-12-14" alt="The console's home page: where the work is, in six steps from waiting to done, one question, one roadmap to decide and two things to fix that need you, each with why and what to do, what pi is working on, what it did today, and 15 dollars spent of a 25 dollar daily limit">
 </picture>
 
 <sub>Home: where the work is, what needs you and what pi is doing. What is waiting and why is one click away.</sub>
@@ -375,16 +375,16 @@ order. The page shows which model is resting and why, and suggests a cheaper mod
 ([approval gates](docs/approval-gates.md)).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-approval-dark.png?v=2026-12-13.4">
-  <img src="docs/images/console/console-approval.png?v=2026-12-13.4" alt="A task that asks to raise its limit from 5 to 8 dollars: why, what it suggests and what it blocks, then four ways to answer (approve, decline with a reason, ship what works, ask a question back), each with what it does">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-approval-dark.png?v=2026-12-14">
+  <img src="docs/images/console/console-approval.png?v=2026-12-14" alt="A task that asks to raise its limit from 5 to 8 dollars: why, what it suggests and what it blocks, then four ways to answer (approve, decline with a reason, ship what works, ask a question back), each with what it does">
 </picture>
 
 **Drafted answers:** a rule you write can have the agent draft an answer to a question from sources it read. You read it, and only
 you send it ([answer rules](docs/answer-rules.md)).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-draft-dark.png?v=2026-12-13.4">
-  <img src="docs/images/console/console-draft.png?v=2026-12-13.4" alt="A question on its task with an answer drafted for it: the sources it cites, why the rule let it draft, and buttons to open the draft, write your own answer or drop it">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-draft-dark.png?v=2026-12-14">
+  <img src="docs/images/console/console-draft.png?v=2026-12-14" alt="A question on its task with an answer drafted for it: the sources it cites, why the rule let it draft, and buttons to open the draft, write your own answer or drop it">
 </picture>
 
 **Picking up where it stopped:** if a machine restarts or a job's box dies, a job that opted in continues from its last checkpoint
@@ -416,8 +416,8 @@ updates by itself ([updates](docs/console.md#updates)).
 [what its runs loaded](#what-a-job-gets) on each machine ([projects](docs/projects.md), [budget split](docs/allocation.md)).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-project-dark.png?v=2026-12-13">
-  <img src="docs/images/console/console-project.png?v=2026-12-13" alt="One project: what it has spent, its runs of the last day, what its runs loaded on each machine and where they differ, its members and its limits">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-project-dark.png?v=2026-12-14">
+  <img src="docs/images/console/console-project.png?v=2026-12-14" alt="One project: what it has spent, its runs of the last day, whether a council looks at its requests first, what its runs loaded on each machine and where they differ, its members and its limits">
 </picture>
 
 **A trigger:** what starts it, what it has cost and [what its jobs get](#what-a-job-gets) on each machine, which you can change right there.
@@ -433,8 +433,8 @@ unless you set it up otherwise, so reaching it from a phone takes a private tunn
 ([from another machine](docs/console.md#from-another-machine)).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-overview-phone-dark.png?v=2026-12-13">
-  <img src="docs/images/console/console-overview-phone.png?v=2026-12-13" alt="The home page on a phone, one column, with where the work is at the top and what needs you under it" width="320">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-overview-phone-dark.png?v=2026-12-14">
+  <img src="docs/images/console/console-overview-phone.png?v=2026-12-14" alt="The home page on a phone, one column, with where the work is at the top and what needs you under it" width="320">
 </picture>
 
 ## Bring your own pi setup

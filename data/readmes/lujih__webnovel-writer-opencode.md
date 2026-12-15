@@ -73,9 +73,10 @@ npx @cszx/webnovel-writer-opencode init
 > - `2.9.2-12` ～ `2.9.2-15`：已含 v2 适配（`opencode.json`、agent `permissions`、
 >   写保护双入口、`wn-*` 诊断命令、随包 `LICENSE`），**但离线包里没有 `AGENTS.md`**——
 >   装完模型读不到本项目的写作规则（那时两份说明都没进包）。
-> - `2.9.2-16` 起：离线包内置 `AGENTS.md` + `CLAUDE.md`，安装时部署到工作区根
->   （与 `.opencode/` 平级，正是 2.x 的发现位置）。装过旧版执行
->   `npx @cszx/webnovel-writer-opencode update` 即可补齐。
+> - `2.9.2-16` ～ `4.6.x`：曾把仓库根的 `AGENTS.md` + `CLAUDE.md` 部署到工作区根。
+> - **最新版起：npm 包不再分发这两个文件**。它们是「开发 webnovel-writer 工具」的工程规范，
+>   不是写书项目的说明；装进写书工作区后会被 OpenCode 当项目规则加载（约 50 KB 开发者指令）。
+>   装过旧版的工作区可以手动删掉根的这两个镜像文件（不影响 `.opencode/` 里的 skills/agents）。
 >
 > 从 git 安装则须自己生成 `AGENTS.md`：
 >
@@ -141,11 +142,11 @@ RERANK_API_KEY=your_api_key
 
 ### 3.5 OpenCode 版本兼容性
 
-同时兼容 **OpenCode 1.x 与 2.x**：
+**仅支持 OpenCode 2.x**（V2-only，自 v3.2 起）：
 
-- **2.x**：支持。**本项目自 v3.2 起仅支持 OpenCode 2**——`.opencode/opencode.json` 使用 V2 原生键（`$schema` + 顶层 `permissions` + `formatter`/`compaction`/`watcher`/`tool_output`），对照官方 schema 校验。
+- **2.x**：支持。`.opencode/opencode.json` 使用 V2 原生键（`$schema` + 顶层 `permissions` + `formatter`/`compaction`/`watcher`/`tool_output`），对照官方 schema 校验。
 - **1.x**：**不再支持**（破坏性变更）。实测 OpenCode 1.18.34 遇到 V2 的 `permissions` 键会以 rc=1 **拒绝加载整份配置**（"V2 permissions are not supported by OpenCode V1"）。需要 V1 请使用 v3.1.x 及更早版本——那两个版本的配置刻意只用了 V1 也能加载的 4 个键。
-- **项目说明**：仓库同时提供 `AGENTS.md`（正本）与**逐字节镜像**的 `CLAUDE.md`。OpenCode 2.x 优先用同目录的 `AGENTS.md`，缺了会回退 `CLAUDE.md`（V2 保留该 fallback）；两份都带是为了同时与 Claude Code 共用同一套规则。克隆后请运行 `python .opencode/scripts/webnovel.py sync-agents-md` 生成/校验（CI 会校验二者一致）。**注意不要把 `AGENTS.md` 加进 `.gitignore`**——漏了会导致模型看不到全部项目规则。
+- **项目说明**：本仓库同时提供 `CLAUDE.md`（**正本**）与**逐字节镜像**的 `AGENTS.md`（由 `sync-agents-md` 生成，CI 校验一致）。OpenCode 2.x 优先用同目录的 `AGENTS.md`，缺了会回退 `CLAUDE.md`（V2 保留该 fallback）；两份都带是为了同时与 Claude Code 共用同一套规则。**注意不要把 `AGENTS.md` 加进 `.gitignore`**。这套说明是**工具仓库自己的**开发规范——npm 安装**不再**把这两个文件分发到写书工作区（见 §3.1 时间线）；写书项目要项目说明，请自己写一份简短的 `AGENTS.md`。
 - **不要开启 `formatter`**：内置格式化器（prettier / biome）覆盖 `.md`，而章节正文全是 `.md`，开启会重排你的作品。配置里已显式关闭。
 
 > ⚠️ **SSOT 写保护（V2 三层）**：① `.opencode/opencode.json` 顶层的 7 条 `edit` deny（主 agent 也受约束）；② 6 个 agent 各自的 `permissions`（子 agent 用自己的规则集）；③ `.opencode/plugins/write-guard.js` 的运行时拦截。三层互补，任一层单独失效都还有兜底。
@@ -158,9 +159,8 @@ RERANK_API_KEY=your_api_key
 >    留着无副作用。
 > 3. 官方 "Migrate my OpenCode configuration" 提示词可以跑，但它会重写整份配置——
 >    跑完请核对 `$schema`、顶层 `permissions` 与 `external_directory: ask` 仍在。
->    它会把配置转成 V2 原生形态（含 `permissions`），此后 **V1 将无法加载**
->    （rc=1，见上方 V1 差异说明）。双版本兼容的前提是配置保持 V1 安全形态；
->    V2 官方文档也明确警告"不要让 V1 指向已转换为原生 V2 形态的配置"。
+>    本项目是 V2-only，不再需要为 V1 保留"安全形态"；若旧版 OpenCode 1.x 读这份配置，
+>    会被 rc=1 拒绝（见上方 V1 说明）。
 
 ### 3.6 提供帮助和支持
 
@@ -206,16 +206,16 @@ webnovel-writer/                  # 仓库根目录（OpenCode 工作区）
 │   │   ├── server.py             # 服务器配置
 │   │   └── frontend/             # React 19 前端（ECharts）
 │   │
-│   ├── genres/                   # 6 大题材模板（38+ 细分）
+│   ├── genres/                   # 6 个题材目录（35 份题材参考 md）
 │   ├── references/               # 结构化知识库
 │   │   ├── csv/                  # 9 张知识表 + BM25 检索
-│   │   ├── writing/              # 写作技法参考
+│   │   ├── index/ outlining/ shared/  # 加载索引 / 大纲写法 / 共享参考
 │   │   └── review/               # 审查规则
 │   │
 │   └── scripts/                  # Python 核心脚本
 │       ├── webnovel.py           # CLI 统一入口（44 个子命令）
 │       ├── data_modules/         # 核心数据模块（82 个）
-│       └── tests/                # 测试（197 个测试文件，2987 用例）
+│       └── tests/                # 测试（197 个测试文件，2963 用例）
 │
 └── docs/                         # 文档
     ├── architecture/             # 系统架构
@@ -272,7 +272,7 @@ webnovel-writer/                  # 仓库根目录（OpenCode 工作区）
 贡献开源项目不仅仅是代码的贡献，还包括文档完善、问题报告、新功能建议。正如《人月神话》中所说："好的程序员不仅仅是写出能工作的代码，还需要写出能维护的代码。"
 
 **了解项目**：
-- 阅读 [docs/architecture/](docs/architecture/) 了解系统架构
+- 阅读 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) 了解系统架构
 - 阅读 [docs/guides/getting-started.md](docs/guides/getting-started.md) 了解使用流程
 - 参与 Issues 讨论，与社区交流
 

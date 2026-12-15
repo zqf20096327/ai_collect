@@ -24,7 +24,7 @@
 - **策略视角**：缠论、波浪理论、龙头战法、情绪周期等 19 套方法论，以 Skill 形式按需调用。
 - **dsh 仪表盘**：在 dsh Web / Desktop 侧栏看自选股和六个市场的行情，后台预热，打开即显示。
 
-一共 77 个工具、22 个 Skills，11 个数据源自动容灾。大部分功能不需要任何 API Key。
+一共 83 个工具、26 个 Skills，11 个数据源自动容灾。大部分功能不需要任何 API Key。
 
 ## 快速开始
 
@@ -164,9 +164,20 @@
 | 市场复盘 | `/skill:market-review` | 指数、宽度、板块、温度与次日策略 |
 | Wisburg 投研 | `/skill:wisburg-research` | 检索机构研报、公告、电话会纪要和市场日报 |
 
+### 宿主调用的持续跟踪（4 个）
+
+| Skill | 调用示例 | 宿主需提供 |
+|---|---|---|
+| [自选股变化](skills/watchlist-digest/SKILL.md) | `/skill:watchlist-digest` 收盘后只报重要变化 | 名单或已配置的自选股、上次快照 |
+| [投资逻辑验证](skills/thesis-review/SKILL.md) | `/skill:thesis-review` 按原条件复核最新财报 | 已确认的指标、阈值、期限和历史证据 |
+| [事件日历](skills/event-agenda/SKILL.md) | `/skill:event-agenda` 列出未来七天事件和改期 | 名单、当地日期、上次事件列表 |
+| [模拟盘](skills/paper-trading/SKILL.md) | `/skill:paper-trading` 模拟结算待处理订单 | 模拟账户、订单、成交规则、可靠未复权行情和计算器 |
+
+这些 Skill 是工作流指令。宿主传入本次 `run_id`、`as_of` 与上次 `state`，核验结果后保存 `next_state`，自行配置执行时间和通知。MCP 客户端通过 `prompts/get` 指定名称，在 `arguments.request` 中传入 JSON 字符串。插件不会启动后台任务或连接交易账户。
+
 ## 工具列表
 
-77 个工具按用途分组：
+83 个工具按用途分组：
 
 | 类别 | 数量 | 主要内容 |
 |------|------|----------|
@@ -176,10 +187,10 @@
 | 搜索与舆情 | 5 | 新闻搜索、综合情报、社交情绪、正文提取 |
 | 辅助 | 7 | 名称/拼音解析、交易日历、交易时段、数据源诊断、股票列表解析 |
 | 上下文与报告 | 8 | 自选股上下文、持仓分析、告警规则、信号记录与评估、研报渲染 |
-| 无状态研究与风险计算 | 9 | 同行比较、公告变更、组合风险、调仓计划、仓位计算、DCF 估值、事件研究、回测稳健性 |
+| 无状态研究与风险计算 | 15 | 同行比较、公告变更、组合风险、调仓计划、仓位计算、DCF 估值、事件研究、回测稳健性、快照、归因、穿透、盈利预期、容量、相似行情和因子研究 |
 
 <details>
-<summary>完整工具列表（77 个）</summary>
+<summary>完整工具列表（83 个）</summary>
 
 #### 数据获取
 
@@ -196,7 +207,7 @@
 | `get_shareholder_structure` | A 股股东户数/十大流通股东变化/报告期北向名义持股；HK 南向持股 |
 | `get_etf_details` | A 股 ETF 净值折溢价、规模变动、披露持仓、可选基准成分与跟踪误差 |
 | `get_dividends` | A/HK/US/JP/KR/TW 历史分红与除息日历、已实现 TTM 股息；排行仍仅 A/HK |
-| `get_kline` | K 线数据（OHLCV），支持日/周/月线；A 股股票/ETF 前复权，每条记录 `adjusted=qfq`，指数 `adjusted=none` |
+| `get_kline` | K 线数据（OHLCV），支持日/周/月线，`count` 为正整数，默认 60；A 股股票/ETF 前复权，每条记录 `adjusted=qfq`，指数 `adjusted=none` |
 | `get_quote` | 实时行情快照（非交易时段返回最近交易日收盘价并以 as_of/stale 标注；`pe_basis` 区分 dynamic/trailing/unknown；ETF 的 premium_discount_rate 为正=溢价、负=折价）；场外基金用 `get_fund_quote`，TIAAxxxxxx 返回投顾组合识别、`advisor_org` 与无统一净值提示；长钱/海外长钱/稳钱另有有知有行 `official_disclosures`（`partial=true`，非实时完整持仓）；其他组合搜索可用时为 `search_partial`，否则 `unsupported_provider` |
 | `get_fund_quote` | 6 位场外公募基金净值；`nav` 是 `nav_date` 对应的已披露日终净值而非实时价，`accumulated_nav` 为累计净值、`change_pct` 为日涨跌幅；`estimated_nav` 目前恒为 `null`（东方财富单只基金估值接口已下线），QDII 净值可能滞后 1-2 交易日 |
 | `get_capital_flow` | 资金流向（仅 A 股） |
@@ -243,7 +254,7 @@
 | `detect_market_regime` | A/HK/US/JP/KR/TW 市场状态检测（返回实际 as_of 和警告；板块热点仅 A 股） |
 | `get_market_review` | 市场日度复盘数据 |
 | `get_review_history` | 复盘归档历史（`limit` 为整数，默认 10 条；按保存顺序倒序，不按复盘日期排序） |
-| `get_watchlist` | 读取 dsh 仪表盘自选股，按首选写法返回代码；`600519` / `sh600519` 等价去重 |
+| `get_watchlist` | 读取 dsh 仪表盘自选股，按首选写法返回代码；`600519` / `sh600519` 和 `700.HK` / `00700.HK` 分别去重 |
 | `run_watchlist_analysis` | 批量自选股分析 |
 
 #### 搜索与舆情
@@ -276,7 +287,7 @@
 | `analyze_position_context` | 结合成本、仓位与止损止盈分析持仓 |
 | `check_alert_rules` | 无状态检查价格、涨跌幅、异动和风险规则 |
 | `record_signal` | 记录 AI 分析建议信号（本地 JSONL 持久化） |
-| `evaluate_signals` | 评估到期信号（target_hit/stop_hit/timeout 结算） |
+| `evaluate_signals` | 评估到期信号（目标价、止损价或到期结算，到期持平单列为 `timeout_flat`） |
 | `get_signal_summary` | 信号胜率及分来源平均收益、有效收益样本数与小样本提示（按 source/symbol/status 过滤） |
 | `render_stock_report` | 将结构化个股报告渲染为 Markdown，展示 evidence 与 data_quality 限制 |
 | `render_market_report` | 将结构化市场复盘渲染为 Markdown（save=true 时归档到本地 JSONL） |
@@ -296,8 +307,14 @@
 | `analyze_event_study` | 事件前一交易日收盘至各窗口的股票/基准收益差，标明缺失和重叠样本 |
 | `validate_backtest` | 复用现有引擎，滚动训练选候选、样本外验证，比较参数及多个标的 |
 | `compare_analysis_snapshots` | 比较调用方传入的快照，区分新增、删除、变化、数据失效和恢复 |
+| `attribute_portfolio_return` | 单期组合收益归因，分解基准、行业配置、选择、汇率、费用及残差 |
+| `analyze_portfolio_lookthrough` | ETF 与基金单层持仓穿透，汇总直接和间接持股、重叠来源与未披露权重 |
+| `analyze_earnings_revisions` | 同财年盈利预期变化，按先 EPS 后市盈率拆分股价收益 |
+| `estimate_strategy_capacity` | 按日均成交金额和参与率测算策略资金容量及流动性瓶颈 |
+| `find_similar_periods` | 按日收益路径检索历史相似行情，匹配和后续收益均早于查询窗口 |
+| `evaluate_factor` | 横截面因子评估，输出非重叠窗口 IC、RankIC、分层收益和覆盖 |
 
-这些工具不保存自选股、账户或分析历史，也不提供调度/通知。输入格式、仓位预算示例与解读边界见 [工具行为与可靠性 · 无状态研究](docs/tool-behavior.md#无状态研究与风险计算)。
+输入口径和计算限制见[无状态研究说明](skills/stock-analysis/references/stateless-analysis.md)，可运行的请求见[离线样例](tests/fixtures/stateless_analysis.json)。这些工具不保存自选股、账户或分析历史，也不提供调度/通知。输入格式、仓位预算示例与解读边界见 [工具行为与可靠性 · 无状态研究](docs/tool-behavior.md#无状态研究与风险计算)。
 
 </details>
 
@@ -464,7 +481,7 @@ sort_order: "desc"
 npm install                                   # 同时构建仓库 .venv
 .venv/bin/python -m pytest -q                 # Python 单元测试（离线）
 npx tsc --noEmit                              # TypeScript 类型检查
-npx tsx tests/test_adapter_parity.ts          # 四个宿主的 77 个工具和参数映射一致
+npx tsx tests/test_adapter_parity.ts          # 四个宿主的 83 个工具和参数映射一致
 npm run build:openclaw && npm run build:dsh   # 构建 OpenClaw / dsh bundle
 ```
 
@@ -476,12 +493,12 @@ npm run build:openclaw && npm run build:dsh   # 构建 OpenClaw / dsh bundle
 ```
 stock-analysis/
 ├── pi/                              # Pi Agent Extension
-│   └── index.ts                     #   注册 77 个工具 + 22 个 skill
+│   └── index.ts                     #   注册 83 个工具 + 26 个 skill
 ├── hermes/                          # Hermes Agent Plugin
 │   ├── plugin.yaml                  #   插件清单
 │   ├── __init__.py                  #   register(ctx) 入口
 │   ├── schemas.py                   #   读取 tools/tool_schemas.json
-│   └── tools.py                     #   77 个 handler → subprocess 调 CLI
+│   └── tools.py                     #   83 个 handler → subprocess 调 CLI
 ├── openclaw/                        # OpenClaw Plugin
 │   ├── openclaw.plugin.json         #   manifest（contracts.tools）
 │   ├── package.json                 #   含 openclaw 块（pluginApi/SDK 版本）
@@ -496,7 +513,7 @@ stock-analysis/
 │
 ├── mcp_host/                        # MCP stdio 服务器（复用 Hermes schema/handler）
 ├── tools/                           # 共享 Python CLI 工具
-│   ├── tool_schemas.json            #   77 个工具的名称/描述/参数（各宿主共用）
+│   ├── tool_schemas.json            #   83 个工具的名称/描述/参数（各宿主共用）
 │   ├── stock_data.py                #   行情 / 资金流 / 新闻 / 财务 / 短线情绪
 │   ├── signal_tracker.py            #   AI 买卖建议回测闭环（本地 JSONL 存储）
 │   ├── technical.py                 #   技术指标分析
@@ -513,7 +530,7 @@ stock-analysis/
 │   ├── trading_calendar.py          #   交易日历
 │   └── requirements.txt
 │
-├── skills/                          # 共享 SKILL.md（22 个）
+├── skills/                          # 共享 SKILL.md（26 个）
 │   ├── stock-analysis/              #   综合分析 workflow
 │   ├── stock-screener/              #   选股 workflow
 │   ├── strategy-backtest/           #   回测 + 进化 workflow
@@ -577,7 +594,9 @@ pip install -r tools/requirements.txt
 .venv/bin/python -m pytest tests/e2e/test_analysis_quality.py -m integration_llm -v
 ```
 
-GitHub Actions 的 `e2e-host` 使用 Pi、Hermes、OpenClaw、dsh 的真实运行时执行工具调用。在仓库 **Settings → Secrets and variables → Actions** 中配置以下三项，所有 E2E 共用：
+GitHub Actions 的 `dsh-web` 在独立 Web profile 安装 npm 包，通过 Playwright 和 Chrome 打开真实侧栏，检查市场切换、无效代码提示、自选股添加、报价渲染、清除快照后重载、删除与撤销。行情、日历和名称查询使用固定 CLI 返回值，保留真实 Python worker、HTTP 服务与文件读写。该检查不需要模型密钥，失败会阻止发布。
+
+GitHub Actions 的 `e2e-host` 使用 Pi、Hermes、OpenClaw、dsh 的真实运行时执行工具调用。Hermes 通过插件注册表、dsh 通过技术研究角色分别调用 `evaluate_factor`，用固定日线校验 RankIC。在仓库 **Settings → Secrets and variables → Actions** 中配置以下三项，供真实模型测试共用：
 
 | 名称 | 存放位置 | 内容 |
 |---|---|---|
@@ -585,7 +604,7 @@ GitHub Actions 的 `e2e-host` 使用 Pi、Hermes、OpenClaw、dsh 的真实运�
 | `OPENAI_API_KEY` | Secret | 对应的 API key |
 | `OPENAI_MODEL` | Variable 或 Secret | 支持 tool calling 的模型 ID |
 
-`e2e-llm` 也使用这三项配置，Hermes（含报告质量评测）、Pi、OpenClaw 和 dsh 通过四个 matrix 作业并行运行，互不因失败而取消；同仓库 PR 和主分支推送会运行，fork PR 不读取 API key。`e2e-host` 缺少任一项时会失败。URL 和 model 同时存在于 Variable 与 Secret 时，优先使用 Secret。
+`e2e-llm` 也使用这三项配置，Hermes、Pi、OpenClaw 和 dsh 通过四个 matrix 作业并行运行。`analysis-quality` 通过 SDK 跑完整的固定证据案例和评审正反例。`analysis-quality (宿主名)` 分别启动四个真实宿主，使用相同的模型配置、Skill 和报告 schema，在临时插件副本中用固定 CLI 响应替换行情与回测数据。每个宿主跑一次小样本回测，核对实际工具调用、最终报告证据和独立语义评审。以上检查只提供反馈，不阻止发布。模型 SDK 对可重试的请求错误最多重试一次，质量断言失败直接报告。同仓库 PR 和主分支推送会运行模型检查，fork PR 不读取 API key。`e2e-host` 缺少任一项时会失败。URL 和 model 同时存在于 Variable 与 Secret 时，优先使用 Secret。
 
 </details>
 

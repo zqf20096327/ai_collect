@@ -12,7 +12,7 @@
   <source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="docs/assets/readme-cover-en-light-mobile.svg">
   <source media="(max-width: 767px)" srcset="docs/assets/readme-cover-en-dark-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-cover-en-dark.svg">
-  <img src="docs/assets/readme-cover-en-light.svg" alt="awesome-jev — Jev Launches: 1,554 products built on Jev by 1,359 makers, with 1,695 call-site citation records. Counts describe saved records, not current link availability or passed runtime and performance tests." width="100%">
+  <img src="docs/assets/readme-cover-en-light.svg" alt="awesome-jev — Jev Launches: 1,567 products built on Jev by 1,370 makers, with 1,710 call-site citation records. Counts describe saved records, not current link availability or passed runtime and performance tests." width="100%">
 </picture>
 </a>
 
@@ -54,9 +54,9 @@
 
 ## This week's launches
 
-### Next week: 2026-W51
+### ▲ This week: 2026-W51
 
-Filed for next week, in no particular order. Their vote posts open on Monday 2026-12-14.
+In a shuffled order and without counts until the week closes, so nobody votes for whatever is on top.
 
 <table>
 <tr>
@@ -67,7 +67,7 @@ Filed for next week, in no particular order. Their vote posts open on Monday 202
 <sub>launched by its maker [Vicente-MD](https://github.com/Vicente-MD) · 🤖 a model read the call site, no person yet</sub>
 
 </td>
-<td align="center" width="80"><b>▲</b><br><sub>opens<br>12-14</sub></td>
+<td align="center" width="80"><a href="https://github.com/kydlikebtc/awesome-jev/discussions/166"><b>▲</b><br><sub>VOTE</sub></a></td>
 </tr>
 </table>
 
@@ -110,7 +110,7 @@ Every launch of 2026-W46, with the votes discounted and why: [the week's page](h
 
 Products built on Jev, launched by their makers once a week, or hunted by anyone who found one. People vote with a thumbs-up on each launch's post in [Discussions](https://github.com/kydlikebtc/awesome-jev/discussions/categories/launches); the week closes on Sunday 23:59 UTC with a rank. Votes say how many people cared; the evidence beside each launch says who read the code that calls Jev. The two are never added together, and a rank is not this catalogue's recommendation. [The board](https://kydlikebtc.github.io/awesome-jev/launches.html) has every week, a page per product and per maker, and the rising list.
 
-### ★ Rising: 2026-12-06 to 2026-12-13
+### ★ Rising: 2026-12-07 to 2026-12-14
 
 <table>
 <tr>
@@ -118,50 +118,50 @@ Products built on Jev, launched by their makers once a week, or hunted by anyone
 <td>
 
 **[Herdr-Jev](https://kydlikebtc.github.io/awesome-jev/products/herdr-jev.html)** — Plugin for Herdr and AI-Harness that routes coding-agent turns: Jev scores each task's difficulty and scope, picks its intent and the tool or skill to use, and other questions gate diffs and read agent panes, before work goes to a worker model with independent review. <sub>(written by a model)</sub><br>
-<sub>105 → 271 stars (+158%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=herdr-jev&title=Launch%3A%20Herdr-Jev)</sub>
+<sub>224 → 279 stars (+25%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=herdr-jev&title=Launch%3A%20Herdr-Jev)</sub>
 
 </td>
-<td align="center" width="80"><b>★&nbsp;+166</b><br><sub>stars</sub></td>
-</tr>
-<tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/hermes-jev-approvals.html"><img src="https://github.com/anpicasso.png?size=96" width="48" height="48" alt="hermes-jev-approvals"></a></td>
-<td>
-
-**[hermes-jev-approvals](https://kydlikebtc.github.io/awesome-jev/products/hermes-jev-approvals.html)** — Hermes Agent plugin that serves its smart command approvals with Jev: for each command it asks six questions (a verdict, whether policy allows it, its blast radius, whether it argues for itself, whether it reads secrets or sends data out) and approves, denies or escalates. <sub>(written by a model)</sub><br>
-<sub>28 → 38 stars (+36%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=hermes-jev-approvals&title=Launch%3A%20hermes-jev-approvals)</sub>
-
-</td>
-<td align="center" width="80"><b>★&nbsp;+10</b><br><sub>stars</sub></td>
+<td align="center" width="80"><b>★&nbsp;+55</b><br><sub>stars</sub></td>
 </tr>
 <tr>
 <td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/hindsight.html"><img src="https://github.com/hindsightai.png?size=96" width="48" height="48" alt="Hindsight"></a></td>
 <td>
 
 **[Hindsight](https://kydlikebtc.github.io/awesome-jev/products/hindsight.html)** — Agent memory server that can hand two jobs to a decision model: re-ranking a recall pool with one Noul per candidate, optionally dropping unhelpful and duplicate memories, and settling easy consolidation cases with Choice questions before the LLM sees them. <sub>(written by a model)</sub><br>
-<sub>65,184 → 72,392 stars (+11%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=hindsight&title=Launch%3A%20Hindsight)</sub>
+<sub>65,310 → 73,109 stars (+12%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=hindsight&title=Launch%3A%20Hindsight)</sub>
 
 </td>
-<td align="center" width="80"><b>★&nbsp;+7,208</b><br><sub>stars</sub></td>
-</tr>
-<tr>
-<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/os1-her.html"><img src="https://github.com/nickvasilescu.png?size=96" width="48" height="48" alt="OS1"></a></td>
-<td>
-
-**[OS1](https://kydlikebtc.github.io/awesome-jev/products/os1-her.html)** — Realtime voice assistant with a calm on-screen presence: its director asks Jev whether a visual surface would help and which one to show, scores the warmth, pace and overwhelm of the user's latest words, and asks whether they request an irreversible action or are worth remembering. <sub>(written by a model)</sub><br>
-<sub>163 → 180 stars (+10%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=os1-her&title=Launch%3A%20OS1)</sub>
-
-</td>
-<td align="center" width="80"><b>★&nbsp;+17</b><br><sub>stars</sub></td>
+<td align="center" width="80"><b>★&nbsp;+7,799</b><br><sub>stars</sub></td>
 </tr>
 <tr>
 <td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/xerj.html"><img src="https://github.com/xerj-org.png?size=96" width="48" height="48" alt="XERJ"></a></td>
 <td>
 
 **[XERJ](https://kydlikebtc.github.io/awesome-jev/products/xerj.html)** — Local-first search engine and MCP server in one Rust binary. Its optional `rerank` stage asks Jev one `noul` per top hit (does `document` answer the query in the state?) and re-sorts by the probabilities. The authors report FiQA nDCG@10 rising from 0.24 to 0.36, about $0.64 for 648 searches. <sub>(written by a model)</sub><br>
-<sub>25,008 → 27,090 stars (+8%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=xerj&title=Launch%3A%20XERJ)</sub>
+<sub>25,206 → 27,253 stars (+8%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=xerj&title=Launch%3A%20XERJ)</sub>
 
 </td>
-<td align="center" width="80"><b>★&nbsp;+2,082</b><br><sub>stars</sub></td>
+<td align="center" width="80"><b>★&nbsp;+2,047</b><br><sub>stars</sub></td>
+</tr>
+<tr>
+<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/os1-her.html"><img src="https://github.com/nickvasilescu.png?size=96" width="48" height="48" alt="OS1"></a></td>
+<td>
+
+**[OS1](https://kydlikebtc.github.io/awesome-jev/products/os1-her.html)** — Realtime voice assistant with a calm on-screen presence: its director asks Jev whether a visual surface would help and which one to show, scores the warmth, pace and overwhelm of the user's latest words, and asks whether they request an irreversible action or are worth remembering. <sub>(written by a model)</sub><br>
+<sub>168 → 181 stars (+8%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=os1-her&title=Launch%3A%20OS1)</sub>
+
+</td>
+<td align="center" width="80"><b>★&nbsp;+13</b><br><sub>stars</sub></td>
+</tr>
+<tr>
+<td align="center" width="56"><a href="https://kydlikebtc.github.io/awesome-jev/products/rikkahub-sillytavern-android.html"><img src="https://github.com/MiaoWuNYA.png?size=96" width="48" height="48" alt="RikkaHub Plus · Lantern"></a></td>
+<td>
+
+**[RikkaHub Plus · Lantern](https://kydlikebtc.github.io/awesome-jev/products/rikkahub-sillytavern-android.html)** — Android chat client for SillyTavern-style character roleplay, a Kotlin fork of RikkaHub. Optional Jev decisioning asks a `noul` per stored memory (is it relevant to this conversation?) in place of embedding search, and gives the main model a `judge` tool for yes/no, choice and score questions. <sub>(written by a model)</sub><br>
+<sub>275 → 296 stars (+8%) · 🤖 a model read the call site, no person yet · [Launch it ↗](https://github.com/kydlikebtc/awesome-jev/issues/new?template=launch.yml&product=rikkahub-sillytavern-android&title=Launch%3A%20RikkaHub%20Plus%20%C2%B7%20Lantern)</sub>
+
+</td>
+<td align="center" width="80"><b>★&nbsp;+21</b><br><sub>stars</sub></td>
 </tr>
 </table>
 
@@ -176,7 +176,7 @@ Anything built on Jev with public code can launch: a project, plugin, SDK or int
   <source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="docs/assets/launch-week-en-light-mobile.svg">
   <source media="(max-width: 767px)" srcset="docs/assets/launch-week-en-dark-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/launch-week-en-dark.svg">
-  <img src="docs/assets/launch-week-en-light.svg" alt="How a launch week runs: launch by Thursday 23:59 UTC, filed on Friday, vote from Monday to Sunday, results the next Monday. Now: 2026-W51 FILED · OPENS MONDAY 2026-12-14." width="100%">
+  <img src="docs/assets/launch-week-en-light.svg" alt="How a launch week runs: launch by Thursday 23:59 UTC, filed on Friday, vote from Monday to Sunday, results the next Monday. Now: 2026-W51 · VOTES OPEN UNTIL SUNDAY 2026-12-20." width="100%">
 </picture>
 
 | Step | When | What happens |
@@ -272,14 +272,14 @@ All 18 patterns have at least one catalogue entry. Coverage does not imply runti
 | Decision pattern | Decision pattern |
 | :--- | :--- |
 | [Tool selection](#tool-selection) · **351** | [Intent routing](#intent-routing) · **85** |
-| [Context compaction](#context-compaction) · **69** | [Safety gating](#safety-gating) · **244** |
-| [Output validation](#output-validation) · **232** | [Retry control](#retry-control) · **13** |
-| [Human escalation](#human-escalation) · **135** | [Model routing](#model-routing) · **142** |
-| [Speculative fan-out](#speculative-fan-out) · **64** | [Search & ranking](#search--ranking) · **137** |
-| [Structured extraction](#structured-extraction) · **49** | [Classification](#classification) · **317** |
-| [ML feature extraction](#ml-feature-extraction) · **11** | [Document triage](#document-triage) · **27** |
-| [Support triage](#support-triage) · **23** | [Content scoring](#content-scoring) · **247** |
-| [Recommendation](#recommendation) · **8** | [Overview](#overview) · **594** |
+| [Context compaction](#context-compaction) · **70** | [Safety gating](#safety-gating) · **246** |
+| [Output validation](#output-validation) · **233** | [Retry control](#retry-control) · **13** |
+| [Human escalation](#human-escalation) · **138** | [Model routing](#model-routing) · **144** |
+| [Speculative fan-out](#speculative-fan-out) · **64** | [Search & ranking](#search--ranking) · **138** |
+| [Structured extraction](#structured-extraction) · **49** | [Classification](#classification) · **323** |
+| [ML feature extraction](#ml-feature-extraction) · **11** | [Document triage](#document-triage) · **28** |
+| [Support triage](#support-triage) · **24** | [Content scoring](#content-scoring) · **248** |
+| [Recommendation](#recommendation) · **8** | [Overview](#overview) · **598** |
 
 ## Measured, not claimed
 
@@ -361,7 +361,7 @@ Rows whose own author measured Jev for the use and concluded against it: a bench
 
   > The decision track has its own score and leaderboard, and the README says a correct choice does not show a model can write working Convex code. Hosted runs pin typesafe/jev-1.13 and use three option orderings. Row drafted from the discovery queue (issue #14) by an AI assistant that read the README and the cited file on 2026-10-29; a maintainer has not yet read the call site.
 
-**10 of 120** shown: the negative results first, then the picks of the curated [independent reports](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=en) path, in its order, then the first of the others in list order · [all 120 on one page, with every note →](docs/measured.md) · [filter on the site](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=en)
+**10 of 122** shown: the negative results first, then the picks of the curated [independent reports](https://kydlikebtc.github.io/awesome-jev/?collection=measured&lang=en) path, in its order, then the first of the others in list order · [all 122 on one page, with every note →](docs/measured.md) · [filter on the site](https://kydlikebtc.github.io/awesome-jev/?indep=1&lang=en)
 
 ## By decision pattern
 
@@ -534,7 +534,7 @@ _Decide which tool calls and results still matter so stale context can be droppe
 
 </details>
 
-**10 of 69** shown · [all 69 on one page →](docs/by-pattern/context-compaction.md) · [filter on the site](https://kydlikebtc.github.io/awesome-jev/?p=context-compaction&lang=en)
+**10 of 70** shown · [all 70 on one page →](docs/by-pattern/context-compaction.md) · [filter on the site](https://kydlikebtc.github.io/awesome-jev/?p=context-compaction&lang=en)
 
 <sub>[↑ Pattern index](#pattern-index)</sub>
 
@@ -589,7 +589,7 @@ _Decide whether an action is safe to run. Defence in depth, never a security bou
 
 </details>
 
-**10 of 244** shown · [all 244 on one page →](docs/by-pattern/safety-gating.md) · [filter on the site](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=en)
+**10 of 246** shown · [all 246 on one page →](docs/by-pattern/safety-gating.md) · [filter on the site](https://kydlikebtc.github.io/awesome-jev/?p=safety-gating&lang=en)
 
 <sub>[↑ Pattern index](#pattern-index)</sub>
 
@@ -642,7 +642,7 @@ _Check a model's output against a rubric before it reaches a user._
 
 </details>
 
-**10 of 232** shown · [all 232 on one page →](docs/by-pattern/output-validation.md) · [filter on the site](https://kydlikebtc.github.io/awesome-jev/?p=output-validation&lang=en)
+**10 of 233** shown · [all 233 on one page →](docs/by-pattern/output-validation.md) · [filter on the site](https://kydlikebtc.github.io/awesome-jev/?p=output-validation&lang=en)
 
 <sub>[↑ Pattern index](#pattern-index)</sub>
 
@@ -756,7 +756,7 @@ _Use calibrated confidence to decide what a person must see._
 
 </details>
 
-**10 of 135** shown · [all 135 on one page →](docs/by-pattern/human-escalation.md) · [filter on the site](https://kydlikebtc.github.io/awesome-jev/?p=human-escalation&lang=en)
+**10 of 138** shown · [all 138 on one page →](docs/by-pattern/human-escalation.md) · [filter on the site](https://kydlikebtc.github.io/awesome-jev/?p=human-escalation&lang=en)
 
 <sub>[↑ Pattern index](#pattern-index)</sub>
 
@@ -811,7 +811,7 @@ _Pick which downstream model or tier should handle a request._
 
 </details>
 
-**10 of 142** shown · [all 142 on one page →](docs/by-pattern/model-routing.md) · [filter on the site](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=en)
+**10 of 144** shown · [all 144 on one page →](docs/by-pattern/model-routing.md) · [filter on the site](https://kydlikebtc.github.io/awesome-jev/?p=model-routing&lang=en)
 
 <sub>[↑ Pattern index](#pattern-index)</sub>
 
@@ -923,7 +923,7 @@ _Score or re-rank candidates from a cheaper retrieval step._
 
 </details>
 
-**10 of 137** shown · [all 137 on one page →](docs/by-pattern/search-ranking.md) · [filter on the site](https://kydlikebtc.github.io/awesome-jev/?p=search-ranking&lang=en)
+**10 of 138** shown · [all 138 on one page →](docs/by-pattern/search-ranking.md) · [filter on the site](https://kydlikebtc.github.io/awesome-jev/?p=search-ranking&lang=en)
 
 <sub>[↑ Pattern index](#pattern-index)</sub>
 
@@ -1037,7 +1037,7 @@ _Put an item into a taxonomy, including deep hierarchies walked with probabiliti
 
 </details>
 
-**10 of 317** shown · [all 317 on one page →](docs/by-pattern/classification.md) · [filter on the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en)
+**10 of 323** shown · [all 323 on one page →](docs/by-pattern/classification.md) · [filter on the site](https://kydlikebtc.github.io/awesome-jev/?p=classification&lang=en)
 
 <sub>[↑ Pattern index](#pattern-index)</sub>
 
@@ -1145,8 +1145,4 @@ _Classify and route incoming documents, invoices and forms._
 
 - **[decision-first](https://github.com/harrymunro/decision-first)**<br>
   Agent skill for Claude Code, Codex, Cursor and more: when a step is a bounded judgment (classify, triage, rank, route, filter, verify, gate), the agent tries Jev first, via a bundled script sending noul, choice or score questions, before a regex or LLM prompt, and logs each attempt, adopted or not. <sub>(written by a model)</sub><br>
-  <sub>`Plugin` · harrymunro · `Py` · [call site](https://github.com/harrymunro/decision-first/blob/HEAD/skills/decision-first/scripts/ask.py), read 2026-09-22</sub>
-
-</details>
-
-**10 of 27** shown · [all 27 on one
+  <sub>`Plugin` · harrymunro · `Py` · [call site](https://github.com/

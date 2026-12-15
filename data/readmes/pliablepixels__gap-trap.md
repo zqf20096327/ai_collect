@@ -36,11 +36,14 @@ It sets up four things:
 | **Stop gate** | A harness hook that runs the gates covering the change when the agent tries to end its turn, and sends it back to work while one is red. |
 | **Tamper gate** | Fails a change that edits gates, baselines, or instruction files, deletes or skips tests, or drops assertions, unless a code owner approves. Without it an agent can make any other gate pass by weakening it. |
 
-It also installs [slop-mop](https://github.com/pliablepixels/slop-mop),
-a sibling skill, so the agent's docs, commit messages, and PR bodies read
-like a person wrote them. A harness loads its skills when the session
-starts, so slop-mop applies from the session after the one that installs
-it.
+Setup also offers to install [slop-mop](https://github.com/pliablepixels/slop-mop),
+a separate skill, so the agent's docs, commit messages, and PR bodies read
+like a person wrote them. It asks first, because the install puts a
+second skill in `~/.agents/skills` (one copy, linked for Claude Code),
+outside the repository. If you
+say no, rule P10 still covers prose. A harness loads its skills when the
+session starts, so slop-mop applies from the session after the one that
+installs it.
 
 Works with any language. Node and Python repos get gates inside their
 test suite; everything else (Go, Rust, Java, Ruby, .NET, PHP, Swift, C++)
@@ -56,13 +59,15 @@ With the [skills](https://github.com/vercel-labs/skills) CLI:
 npx skills add pliablepixels/gap-trap
 ```
 
-Or by hand. Claude Code reads `~/.claude/skills`, Codex reads
-`~/.agents/skills`:
+Or by hand. Keep one copy in `~/.agents/skills`, which Codex reads, and
+link it for Claude Code, which reads `~/.claude/skills`. The skills CLI
+lays it out the same way:
 
 ```
 git clone https://github.com/pliablepixels/gap-trap.git
-mkdir -p ~/.claude/skills            # Codex: mkdir -p ~/.agents/skills
-cp -r gap-trap/gap-trap ~/.claude/skills/
+mkdir -p ~/.agents/skills ~/.claude/skills
+cp -r gap-trap/gap-trap ~/.agents/skills/
+ln -s ../../.agents/skills/gap-trap ~/.claude/skills/gap-trap
 ```
 
 The skill runs on the top coding model of the harness (Opus or better in
@@ -82,6 +87,9 @@ It shows what differs between your installed copy and GitHub, replaces
 the copy, and tells you the commit it installed. The new version
 applies from your next session. `sh ~/.claude/skills/gap-trap/update.sh`
 does the same from a shell, and `--check` only lists the differences.
+When slop-mop is installed, `/gap-trap update` then asks whether to run
+slop-mop's own `update.sh`, which downloads its current files from
+GitHub. Your `personal.md` stays as it is.
 
 With the skills CLI:
 
@@ -94,8 +102,8 @@ removed upstream do not linger:
 
 ```
 git -C gap-trap pull
-rm -rf ~/.claude/skills/gap-trap     # Codex: ~/.agents/skills/gap-trap
-cp -r gap-trap/gap-trap ~/.claude/skills/
+rm -rf ~/.agents/skills/gap-trap
+cp -r gap-trap/gap-trap ~/.agents/skills/
 ```
 
 A repository you already set up keeps the files setup wrote. Updating
@@ -156,6 +164,30 @@ findings, and posts a comment only when you ask. It never fixes, pushes,
 or merges. On a fork PR it runs only the gates that read the diff,
 because the others run the PR's tests on your machine.
 
+To skip the mode name on each request:
+
+```
+/gap-trap on
+```
+
+From then on, in that clone, a prompt that asks for a change runs as
+`build` and a prompt that asks for a look at a PR runs as `review`. A
+question still gets a plain answer. `/gap-trap off` ends it. In Claude
+Code a prompt hook does this (`scripts/auto.sh`); the model still
+decides whether a prompt asks for a change or asks a question, and it
+says which it picked. Codex has no prompt hook there, so the agent
+checks the setting itself from rule P11, which is less reliable.
+
+To see where things stand:
+
+```
+/gap-trap status
+```
+
+It prints three lines: whether `on` is set in this clone, whether your
+installed gap-trap differs from GitHub, and whether your installed
+slop-mop does. It changes nothing.
+
 Later, after the first incidents or about once a month:
 
 ```
@@ -205,8 +237,9 @@ a tag marks a version rather than gating one.
 
 ```
 gap-trap/
-  SKILL.md          the skill: model gate, setup, build, review, refine, update
+  SKILL.md          the skill: model gate, setup, build, review, refine, update, on/off
   update.sh         replaces an installed copy with the one on GitHub
+  status.sh         auto mode on or off, and whether gap-trap or slop-mop has an update
   reference/        the framework, discovery, gates, build, review, refine
   templates/        AGENTS.md, AGENTS.project.md, playbooks, gate scripts
   workflows/        build.js and review.js, the Claude Code workflows for those modes

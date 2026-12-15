@@ -89,7 +89,7 @@ Hand this to your coding agent:
 
 1. Open a project and press `<leader>ap` — the agent takes the tab over, in the side layout with the session list, the todo checklist and the background tasks panel docked around the chat. `<leader>ap` again hands the tab back to the buffer you were in.
 2. Type what you want; `@path/to/file#L12-20` pins the exact region you mean.
-3. `<CR>` submits — `<Esc><Esc>` aborts a running turn, `<Tab>` expands the block under the cursor, `gf` on a path opens that file in its own tab (`:q` returns to the agent).
+3. `<CR>` submits — `<Esc><Esc>` aborts a running turn, `<Tab>` in the prompt cycles the current model's thinking level (insert or normal mode) while `<Tab>` in the history expands the block under the cursor, `gf` on a path opens that file in its own tab (`:q` returns to the agent).
 4. `:PiDiff` shows everything the session already changed — a file list plus the selected file's diff; `<CR>` jumps to the changed line. For a two-way review *before* the write, install the diff-review extension from [`contrib/permission/`](contrib/permission/README.md), then `<leader>da` accepts (your tweaks in the right pane are what gets written) and `<leader>dr` rejects.
 5. `<leader>am` switches model, `<leader>as` shows every live session, `:PiResume` reopens an old one for this checkout.
 
@@ -101,9 +101,9 @@ Hand this to your coding agent:
 - **Plan and track** — the agent keeps a `todo_write` checklist mirrored into the `:PiTodo` panel, and `:PiCompactions` gives every compaction a row with jump/diff/re-run. → [Todo list](doc/usage.md#todo-list)
 - **Parallelise** — a parent session spawns sub-sessions with their own model and thinking level, watches them live in a read-only viewer, and steers them with `dispatch_subagents` / `wait_subagents`. → [Sessions](doc/sessions.md#sub-sessions)
 - **Isolate** — `:PiNewTab worktree=<name>` gives a conversation its own git checkout, with `pi.worktree_apply` / `worktree_ship` / `worktree_remove` for the git side. → [Worktrees](doc/worktrees.md)
-- **Stay in flow** — blocking requests land in an attention queue instead of stealing focus, a finished turn notifies you, queued steer and follow-up messages are labelled, and buffers the agent edits reload in place. → [Attention](doc/attention.md)
+- **Stay in flow** — blocking requests land in an attention queue instead of stealing focus, a finished turn notifies you, queued steer and follow-up messages are labelled, and buffers the agent edits reload in place. The same attention and run state reaches your terminal tab — idle, working, done, blocked or failed — through OSC 7501, so you can watch it from outside Neovim. → [Attention](doc/attention.md), [Terminal status](doc/attention.md#terminal-status-osc-7501)
 - **Let the model ask you** — the `ask` tool poses up to four multiple-choice questions in a vim-keyed float, so a decision only you can make comes back as an answer. → [The ask tool](doc/ask.md)
-- **Extend the engine** — TypeScript extensions, ten of them bundled (sub-agents, todo, background tasks, ask, compaction, titles, vision, model scope, tree, search tools). → [Extensions](doc/extensions.md)
+- **Extend the engine** — TypeScript extensions, eleven of them bundled (sub-agents, todo, background tasks, ask, compaction, titles, vision, model scope, tree, search tools, parallel-tool guidance). → [Extensions](doc/extensions.md)
 
 ## Screenshots
 
@@ -164,7 +164,7 @@ https://github.com/user-attachments/assets/f210246a-2427-4fdb-b679-eeb6ceae4538
 | `<leader>am` / `<leader>aM` | model picker / every available model |
 | `<CR>` | submit the prompt |
 | `<Esc><Esc>` | abort the running turn |
-| `<Tab>` | expand / collapse the block under the cursor |
+| `<Tab>` | prompt: cycle the current model's thinking level (insert / normal); history: expand / collapse the block under the cursor |
 | `<leader>da` / `<leader>dr` | accept / reject the diff under review |
 | `gy` | copy the message or tool block's source text |
 
@@ -174,7 +174,7 @@ Set `keymaps = { global = false }` to register none of the global entry points, 
 
 Models are configured in `setup()` first: `models.cycle` curates the picker, `models.default` and `models.thinking` decide what a new session starts with, and both reach the engine over RPC at session start.
 
-Switch mid-session with `<leader>am` (`:PiSelectModel`), `<leader>aM` (`:PiSelectModelAll`), `:PiCycleModel`, `:PiSelectThinking`.
+Switch mid-session with `<leader>am` (`:PiSelectModel`), `<leader>aM` (`:PiSelectModelAll`), `:PiCycleModel`, `:PiCycleThinking` (`<Tab>` in the prompt), `:PiSelectThinking`.
 
 Provider credentials, the model catalogue and `enabledModels` live on the engine side (`~/.pi/agent/settings.json`) and are the second place to look — [Models](doc/models.md) covers both layers and the version floors.
 

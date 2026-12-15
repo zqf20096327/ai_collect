@@ -7,7 +7,7 @@ Native OpenTelemetry. Embedded dashboard. One binary. No external SaaS. Apache 2
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/YasserCR/galdor.svg)](https://pkg.go.dev/github.com/YasserCR/galdor)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Go Version](https://img.shields.io/badge/Go-1.25%2B-00ADD8.svg)](https://go.dev)
+[![Go Version](https://img.shields.io/badge/Go-1.26%2B-00ADD8.svg)](https://go.dev)
 
 ---
 
@@ -41,7 +41,7 @@ Sources (verified May 2026): [langchain-ai/langchain](https://github.com/langcha
 
 **`v1.0.0` released. Looking for early integrators.**
 
-The 10-phase roadmap is functionally complete: provider abstraction (Anthropic, OpenAI/MiniMax/Groq/Together/DeepSeek/vLLM/Ollama via `BaseURL` or [`providerset`](providerset/), Google Gemini, AWS Bedrock) · type-safe tools with reflection-derived JSON schemas · directed graph runtime with checkpoints, interrupt/resume and branch-map conditional edges · ReAct and Plan-and-Execute agent helpers · native OTel observability with embedded SQLite trace store, auto-WAL-checkpointing exporter, auto-stamped run ids, and an orphan-span warning banner · embedded web dashboard with live SSE, per-run DAG, time-travel · short-term memory windows + long-term memory backends (in-mem, SQLite/BM25, pgvector, qdrant, S3 Vectors) · provider-backed and HTTP/TEI embedders · Council multi-agent patterns (Supervisor, Swarm) · MCP client + server over stdio, SSE, and Streamable HTTP · A2A protocol (Google) · inline eval framework with LLM-as-judge · schema-bound structured output (a Go struct in, a decoded value out) · deterministic replay with prompt fingerprinting · per-provider retry/backoff, run/node timeouts, panic recovery, structured logging, goroutine leak gates, capability-aware validation · thinking-block strip middleware for OpenAI-compat thinking models.
+The 10-phase roadmap is functionally complete: provider abstraction (Anthropic, OpenAI/MiniMax/Groq/Together/vLLM/Ollama via `BaseURL` or [`providerset`](providerset/), Google Gemini, AWS Bedrock, DeepSeek) · provider tools (web search, fetch, code execution) with citations · type-safe tools with reflection-derived JSON schemas · directed graph runtime with checkpoints, interrupt/resume and branch-map conditional edges · ReAct and Plan-and-Execute agent helpers · native OTel observability with embedded SQLite trace store, auto-WAL-checkpointing exporter, auto-stamped run ids, and an orphan-span warning banner · embedded web dashboard with live SSE, per-run DAG, time-travel · short-term memory windows + long-term memory backends (in-mem, SQLite/BM25, pgvector, qdrant, S3 Vectors) · provider-backed and HTTP/TEI embedders · Council multi-agent patterns (Supervisor, Swarm) · MCP client + server over stdio, SSE, and Streamable HTTP · A2A protocol (Google) · inline eval framework with LLM-as-judge · schema-bound structured output (a Go struct in, a decoded value out) · deterministic replay with prompt fingerprinting · per-provider retry/backoff, run/node timeouts, panic recovery, structured logging, goroutine leak gates, capability-aware validation · thinking-block strip middleware for OpenAI-compat thinking models.
 
 **What's next:** real-world integration feedback. If you're shipping agents in Go and the table at the top resonates, try galdor on your stack and open an issue — the framework has covered the surface; the remaining edges only show up in actual deployments. The [pragma-galdor](https://github.com/YasserCR/galdor/blob/main/docs/patterns/queue-worker.md) retro is one such report, and it shaped most of v0.1.0; more would be welcome.
 
@@ -212,6 +212,24 @@ final, _ := r.Resume(ctx, graph.RunOptions[TransferState]{
 
 Auditable, safe-by-construction approval flows. See [`examples/integration-approval-gate`](examples/integration-approval-gate/).
 
+A ReAct agent gets the same pause without a hand-built graph: set `agent.Config.NeedsApproval`, and the run stops before the selected tool calls until each has a decision in `State.Approvals`.
+
+### Skills, compaction, AG-UI and durable runs
+
+```go
+skills, _ := skill.Scan(".agents/skills")                  // Agent Skills (SKILL.md)
+reg, _ := tool.NewRegistry(append(myTools, skills.Tools()...)...)
+summarize, _ := compact.Summarize(compact.SummarizeConfig{  // stay inside the context window
+	Provider: p, Model: "claude-haiku-5-5", Threshold: 150_000,
+})
+cfg := agent.Config{Provider: p, Model: m, Tools: reg, Compact: summarize, TokenBudget: 500_000}
+
+h, _ := agui.NewHandler(agui.Config{Agent: cfg, System: []string{skills.Prompt()}})
+http.Handle("/agent", h)                                     // AG-UI 1.0 front ends
+```
+
+The same agent runs as a Temporal workflow with [`temporalagent`](docs/concepts/temporalagent.md): each model and tool call is an activity, so a long run survives restarts.
+
 ### Replay: paid-API → fixture → deterministic test
 
 ```go
@@ -267,8 +285,8 @@ transport := mcp.NewStreamableHTTPTransport(":4000")
 import "github.com/YasserCR/galdor/providerset"
 
 // Reads LLM_PROVIDER, LLM_API_KEY, LLM_BASE_URL, LLM_HTTP_TIMEOUT.
-// Supports anthropic, openai, google, bedrock + 7 OpenAI-compatible
-// aliases: groq, together, mistral, minimax, deepseek, vllm, ollama.
+// Supports anthropic, openai, google, bedrock, deepseek + 6
+// OpenAI-compatible aliases: groq, together, mistral, minimax, vllm, ollama.
 p, err := providerset.FromEnv()
 ```
 
@@ -347,6 +365,18 @@ See [`ARCHITECTURE.md`](ARCHITECTURE.md) for the full module map and [`docs/adr/
 
 ---
 
+## Showcases
+
+Small applications that combine several parts of galdor. Each runs
+offline on a scripted model, runs on a real one when `LLM_PROVIDER` is
+set, and has its own README.
+
+| Showcase | What it combines |
+|---|---|
+| [`incident-copilot`](examples/showcase/incident-copilot/) | An on-call agent: OKF runbooks, ops tools over MCP, tool approvals in the terminal or through AG-UI, traces, and an eval replayed in CI. |
+| [`trip-planner`](examples/showcase/trip-planner/) | Two agents in two processes: a `council` supervisor delegates to a remote agent over A2A, and one trace spans both. |
+| [`diff-review`](examples/showcase/diff-review/) | A code review bot: Agent Skills loaded on demand, a guard that keeps credentials from the model, a guard that keeps findings on changed lines, and an eval with an LLM judge replayed in CI. |
+
 ## Complete examples
 
 Each one is a runnable end-to-end demo with its own README.
@@ -389,8 +419,11 @@ Smaller, feature-focused examples live alongside:
 | OpenAI | `providers/openai` | yes | yes | yes | also works against Mistral, MiniMax, Together, Groq, vLLM via `BaseURL` |
 | Google Gemini | `providers/google` | yes | yes | yes | AI Studio surface; Vertex AI via custom `HTTPClient` |
 | AWS Bedrock | `providers/bedrock` | yes | yes | yes | Converse API; SigV4 via AWS SDK Go v2 |
+| DeepSeek | `providers/deepseek` | yes | yes | yes | native API; web search and URL reading; reasoning off unless requested |
 
-For runtime selection across all of the above plus seven OpenAI-compatible aliases (`groq`, `together`, `mistral`, `minimax`, `deepseek`, `vllm`, `ollama`), pick a provider via env var with [`providerset.FromEnv()`](providerset/) instead of importing each adapter directly.
+Anthropic, OpenAI (Responses API), Google and DeepSeek also run [provider tools](docs/concepts/provider-tools.md): web search, URL fetch and code execution on the provider's side, with cited answers.
+
+For runtime selection across all of the above plus six OpenAI-compatible aliases (`groq`, `together`, `mistral`, `minimax`, `vllm`, `ollama`), pick a provider via env var with [`providerset.FromEnv()`](providerset/) instead of importing each adapter directly.
 
 Embedders ship in the same provider modules: `openai.NewEmbedder` (covers OpenAI-compatible endpoints) and `google.NewEmbedder`. For self-hosted embeddings (TEI, Infinity, vLLM-embeddings, or any OpenAI-compatible `/embeddings` endpoint), use [`pkg/embedder.HTTPEmbedder`](pkg/embedder/).
 

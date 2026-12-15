@@ -1336,6 +1336,7 @@ acceptance is not available for its models.
 --api-key-file PATH  bearer token file for inference-server HTTP requests
 --color auto|truecolor|256
 --theme defrag|neon|fire|ocean|monochrome|braille
+--view dashboard     initial view: dashboard|perf|layers|moe|landscape|balance|bandwidth|models|gpus
 --max-layers N, --max-heads N     caps for the attention view
 --log-db auto|off|FILE  SQLite log of samples and requests (default: auto)
 --log-every 1.0      seconds between --log-db sample rows
@@ -1664,5 +1665,4 @@ PCIe traffic. The other stages continue to work. Press `r` to retry.
 
 **RAM strip says "no tensor table".** The model path on the server's command
 line could not be opened as a GGUF (remote paths, a non-GGUF engine, or an
-Ollama daemon slot whose tag is not in a local store). Disk, PCIe and VRAM meters still work; the byte estimates
-need t
+Ollama daemon slot

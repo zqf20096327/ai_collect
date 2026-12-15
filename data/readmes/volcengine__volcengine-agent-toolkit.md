@@ -26,13 +26,14 @@ Agent 执行 `ve` 时必须注入 `VE_CALLER_TYPE=ai_agent`、`VE_CALLER_NAME=<a
 | `volcengine-core` | 核心 | `volcengine-billing-and-cost-management`、`volcengine-cli`、`volcengine-troubleshooting`、`volcengine-knowledge-search`、`volcengine-find-skills`、`volcengine-feedback` | 是 |
 | `volcengine-ark` | 人工智能 | `volcengine-ark`、`volcengine-ark-cua-harness` | 否 |
 | `volcengine-storage` | 存储 | `volcengine-tosutil`、`volcengine-tls`、`volcengine-tls-logcollector` | 否 |
-| `volcengine-database` | 数据库 | `volcengine-db-supabase`、`volcengine-rds-mysql`、`volcengine-context-search` | 否 |
+| `volcengine-database` | 数据库 | `volcengine-bytehouse-answer`、`volcengine-bytehouse-diagnose`、`volcengine-bytehouse-query`、`volcengine-db-supabase`、`volcengine-rds-mysql`、`volcengine-redis`、`volcengine-context-search`、`volcengine-mem0-memory-management` | 否 |
 | `volcengine-containers-middleware` | 容器与中间件 | `volcengine-vefaas` | 否 |
 | `volcengine-security` | 安全 | `volcengine-compliance`、`volcengine-cloud-trail` | 否 |
 | `volcengine-identity-access-control` | 身份与访问控制 | `volcengine-landing-zone` | 否 |
 | `volcengine-ecs-compute` | 弹性计算 | `volcengine-ecs-diagnosis`、`volcengine-task-orchestration`、`volcengine-ecs-consultation`、`volcengine-ecs-instance-selection` | 否 |
 | `volcengine-service-support` | 服务支持 | `volcengine-force-conference`、`volcengine-sale`、`volcengine-prepare`、`volcengine-deploy`、`volcengine-iac`、`volcengine-api`、`volcengine-sdk-generator` | 否 |
 | `volcengine-network` | 网络 | `volcengine-na-diagnose`、`volcengine-nat-gateway`、`volcengine-nlb-operations`、`volcengine-vpc-quota-capacity`、`volcengine-vpc-network-path` | 否 |
+| `volcengine-video` | 视频 | `volcengine-vod` | 否 |
 <!-- END GENERATED: plugin-catalog -->
 
 核心插件的 marketplace 策略为 `INSTALLED_BY_DEFAULT`，其他插件均为 `AVAILABLE`。
@@ -56,9 +57,14 @@ Agent 执行 `ve` 时必须注入 `VE_CALLER_TYPE=ai_agent`、`VE_CALLER_NAME=<a
 | [`volcengine-tosutil`](./plugins/volcengine-storage/skills/volcengine-tosutil/SKILL.md) | `volcengine-storage` | 使用 tosutil 命令行工具管理 TOS 桶和对象。 |
 | [`volcengine-tls`](./plugins/volcengine-storage/skills/volcengine-tls/SKILL.md) | `volcengine-storage` | 使用 volclog 操作火山引擎日志服务 TLS：按契约发现/描述/执行，覆盖日志检索、分析、导入、导出与错误恢复。 |
 | [`volcengine-tls-logcollector`](./plugins/volcengine-storage/skills/volcengine-tls-logcollector/SKILL.md) | `volcengine-storage` | 通过 volclog 设计、校验、部署并排查 Linux 主机或 Kubernetes 上的 TLS LogCollector 日志采集。 |
+| [`volcengine-bytehouse-answer`](./plugins/volcengine-database/skills/volcengine-bytehouse-answer/SKILL.md) | `volcengine-database` | 解答 ByteHouse CDW 和 CE 产品使用问题，并检索用户有权访问的知识库。 |
+| [`volcengine-bytehouse-diagnose`](./plugins/volcengine-database/skills/volcengine-bytehouse-diagnose/SKILL.md) | `volcengine-database` | 排查 ByteHouse CDW 查询失败、慢查询、数据导入异常和集群健康问题。 |
+| [`volcengine-bytehouse-query`](./plugins/volcengine-database/skills/volcengine-bytehouse-query/SKILL.md) | `volcengine-database` | 通过自然语言执行有权限的 ByteHouse CDW 只读查询，或生成 SQL，包括供审阅的 DDL、DML 和 DCL 草稿。 |
 | [`volcengine-db-supabase`](./plugins/volcengine-database/skills/volcengine-db-supabase/SKILL.md) | `volcengine-database` | 管理火山引擎 AI 原生 BaaS Supabase 工作区、SQL、Auth、Realtime 与 Edge Functions。 |
 | [`volcengine-rds-mysql`](./plugins/volcengine-database/skills/volcengine-rds-mysql/SKILL.md) | `volcengine-database` | 使用 ve 管理火山引擎 RDS MySQL：实例、节点、终端、白名单与账号盘点，备份与 binlog、PITR、SSL/TDE、参数预检、选型变配、计费核查及 DBW 慢日志、审计与工单。 |
+| [`volcengine-redis`](./plugins/volcengine-database/skills/volcengine-redis/SKILL.md) | `volcengine-database` | 查询与巡检托管 Redis，结合云监控、慢日志、大热 Key 和操作审计诊断，核验漂移并执行已授权变更。 |
 | [`volcengine-context-search`](./plugins/volcengine-database/skills/volcengine-context-search/SKILL.md) | `volcengine-database` | 通过零依赖 OpenAPI 脚本查询和管理 Context Search 场景、Agent 对话、多模态数据、模型与推理服务。 |
+| [`volcengine-mem0-memory-management`](./plugins/volcengine-database/skills/volcengine-mem0-memory-management/SKILL.md) | `volcengine-database` | 管理火山引擎 Mem0 项目、API Key、提取策略，以及按用户、智能体或运行范围隔离的长期记忆。 |
 | [`volcengine-vefaas`](./plugins/volcengine-containers-middleware/skills/volcengine-vefaas/SKILL.md) | `volcengine-containers-middleware` | 通过 vefaas CLI 部署 veFaaS 应用和 MCP 服务，管理函数、沙箱并调用 OpenAPI。 |
 | [`volcengine-compliance`](./plugins/volcengine-security/skills/volcengine-compliance/SKILL.md) | `volcengine-security` | 推荐合规基线、汇总合规结果、编写 Rego 规则，把配置审计事件和快照投递到 TOS、TLS 或 SNS。 |
 | [`volcengine-cloud-trail`](./plugins/volcengine-security/skills/volcengine-cloud-trail/SKILL.md) | `volcengine-security` | 查询操作审计日志，并管理跟踪和历史补投任务。 |
@@ -79,6 +85,7 @@ Agent 执行 `ve` 时必须注入 `VE_CALLER_TYPE=ai_agent`、`VE_CALLER_NAME=<a
 | [`volcengine-nlb-operations`](./plugins/volcengine-network/skills/volcengine-nlb-operations/SKILL.md) | `volcengine-network` | 识别 NLB 托管归属与资源 ID，排查后端健康检查和 VIP 连通性，指导 TCP 白名单配置，查询 TLS 证书元数据与安全策略。 |
 | [`volcengine-vpc-quota-capacity`](./plugins/volcengine-network/skills/volcengine-vpc-quota-capacity/SKILL.md) | `volcengine-network` | 结合真实资源和网段做VPC扩容预检、容量规划及跨口径/历史用量核对；基础配额查询使用core。 |
 | [`volcengine-vpc-network-path`](./plugins/volcengine-network/skills/volcengine-vpc-network-path/SKILL.md) | `volcengine-network` | 核对VPC有效网络路径与最小放行，校验关联、回程及安全组规则影响面，区分配置与业务可达。 |
+| [`volcengine-vod`](./plugins/volcengine-video/skills/volcengine-vod/SKILL.md) | `volcengine-video` | 使用 VE 原生 OpenAPI 管理视频点播空间、上传、媒资、播放、字幕、编辑、工作流、域名、分发、统计、审核、迁移、AI 翻译和短剧任务。 |
 <!-- END GENERATED: skill-catalog -->
 
 ## 默认安装

@@ -1,0 +1,382 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/bare-wordmark-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/bare-wordmark.svg">
+    <img src="assets/bare-wordmark.svg" alt="BARE" width="220">
+  </picture>
+</p>
+
+# BARE — Blackwell Accelerated Runtime Engine
+
+<p align="center">
+  <b>Fast, lightweight LLM inference built only for NVIDIA DGX Spark (GB10).</b><br>
+  One Rust binary · native <code>sm_121a</code> CUDA kernels · no Python, PyTorch or Docker
+</p>
+
+<p align="center">
+  <a href="https://github.com/thefullctx/bare-engine/releases/latest"><img src="https://img.shields.io/github/v/release/thefullctx/bare-engine?label=release&color=22d3ee" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/thefullctx/bare-engine?color=22d3ee" alt="License"></a>
+  <a href="https://github.com/thefullctx/bare-engine/actions/workflows/ci.yml"><img src="https://github.com/thefullctx/bare-engine/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/NVIDIA-GB10%20%C2%B7%20DGX%20Spark-76B900?logo=nvidia&logoColor=white" alt="NVIDIA GB10 / DGX Spark">
+</p>
+
+<p align="center">
+  <img src="assets/readme/bare-serve.gif" alt="bare serve loading Qwen4-35B-A3B on a DGX Spark and becoming ready in about 17 seconds" width="820">
+  <br>
+  <sub>Real recording on one DGX Spark: <code>bare serve</code> loads Qwen4-35B-A3B with the DFlash2 drafter and a LoRA, ready in 17 s.</sub>
+</p>
+
+## Why BARE
+
+- **Built for one chip.** Every kernel is written for GB10's Blackwell `sm_121a`: block-scaled NVFP4 and MXFP8 Tensor-Core math, with no cuBLAS and no generic fallbacks.
+- **Fast without cutting corners.** On Qwen4-35B-A3B, v0.9.1 prefills cold prompts at 3,115 tok/s (2K tokens) and still 2,540 tok/s at 128K, and decodes at 138 tok/s on code and 224 tok/s on copy-and-edit. Speculative decoding is checked token by token, so the output is the same as without it.
+- **Small and simple.** One ~16 MB binary, installed with one command. Keep it running in the background with `bare service`.
+- **Fits your tools.** OpenAI and Anthropic APIs, so Claude Code runs on it fully local, plus hot-swappable LoRA adapters, 262K context and an NVMe prefix cache.
+
+## Quickstart
+
+```bash
+# 1. Install the prebuilt GB10 binary (SHA-256 verified)
+curl -fsSL https://raw.githubusercontent.com/thefullctx/bare-engine/master/install.sh | bash
+export PATH="$HOME/.local/bin:$PATH"
+
+# 2. Start the server: OpenAI + Anthropic APIs on http://127.0.0.1:8080
+bare serve RadixArk/Qwen4-35B-A3B-NVFP4 --fp8-dense --spec
+
+# 3. In another terminal, chat with it
+bare chat
+```
+
+<p align="center">
+  <img src="assets/readme/bare-chat.gif" alt="bare chat writing a Rust Stack at 180 tokens per second, then rewriting it at 200.6 tokens per second" width="780">
+  <br>
+  <sub>Real, unedited recording: <code>bare chat</code> against the server above. It writes a generic <code>Stack&lt;T&gt;</code> with tests at 180 tok/s, then renames it at 200.6 tok/s with 99.3% draft acceptance.</sub>
+</p>
+
+The first `bare serve` downloads the model from Hugging Face. For other models, the background service and every flag, see [Supported models](#supported-models--weight-formats), [Background server](#background-server) and the [CLI reference](#complete-cli--configuration-reference).
+
+### Use it from your code
+
+The model name is the one you passed to `bare serve`; `curl http://127.0.0.1:8080/v1/models` lists it along with any LoRA adapters.
+
+```python
+# pip install openai
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:8080/v1", api_key="bare-local")
+stream = client.chat.completions.create(
+    model="RadixArk/Qwen4-35B-A3B-NVFP4",
+    messages=[{"role": "user", "content": "Say hello in five words."}],
+    stream=True,
+)
+for chunk in stream:
+    print(chunk.choices[0].delta.content or "", end="", flush=True)
+```
+
+```bash
+# Anthropic Messages API
+curl http://127.0.0.1:8080/v1/messages \
+  -H "Content-Type: application/json" \
+  -H "anthropic-version: 2023-06-01" \
+  -d '{"model": "RadixArk/Qwen4-35B-A3B-NVFP4", "max_tokens": 256,
+       "messages": [{"role": "user", "content": "Say hello in five words."}]}'
+```
+
+### Run Claude Code on your Spark
+
+BARE speaks the Anthropic Messages API, so Claude Code can use it as its backend, tool calls included:
+
+```bash
+ANTHROPIC_BASE_URL=http://127.0.0.1:8080 \
+ANTHROPIC_API_KEY=bare-local \
+CLAUDE_CODE_MAX_CONTEXT_TOKENS=262144 \
+claude --model RadixArk/Qwen4-35B-A3B-NVFP4
+```
+
+`CLAUDE_CODE_MAX_CONTEXT_TOKENS` tells Claude Code the context window BARE serves (262,144 tokens), because it doesn't know the model name. To use a LoRA adapter, pass its name from `/v1/models` as the model. Tested with Claude Code 2.1.346.
+
+---
+
+## Supported Models & Weight Formats
+
+- **Checkpoint format** — Standard Hugging Face `.safetensors` repositories or local directories with `config.json`, `hf_quant_config.json`, and `tokenizer.json` / `tiktoken.model`. Qwen3.5 text uses the quantization config in `config.json` and requires `chat_template.jinja`. BARE streams or memory-maps weights directly from disk and can download them from Hugging Face. Compatible vLLM and SGLang setups can use the same checkpoints with zero weight conversion.
+- **Supported precisions** — Blackwell `NVFP4` (`e2m1` with `ue4m3` block scales), `MXFP8` (`e4m3` with `ue8m0` block scales), `FP8` (`e4m3`), and `BF16`. The available paths depend on the architecture and checkpoint layout.
+
+| Architecture (`model_type`) | Reference Checkpoint & Fine-Tunes | Weights & Quantization | Speculative Decoding | Recipe Guide |
+| :--- | :--- | :--- | :--- | :--- |
+| **`qwen4_moe`** | `RadixArk/Qwen4-35B-A3B-NVFP4` *(+ `piconv/Qwen4-35B-A3B-NVFP4-DGX-Spark`, 30 Gated DeltaNet + 10 QSA Top-512 + PLE)* | NVFP4 group-16 experts (W4A4), FP8 PLE shards, BF16 or `--fp8-dense` trunk | Bundled `Dflash2/` (`--spec`), 64K FP8 shortlist, Suffix Lookup, fused `Seq::Accept` | [recipes/qwen4-35b-a3b.md](recipes/qwen4-35b-a3b.md) |
+| **`inkling2_loop`** | `thinkingmachines/Inkling-2-Mini` *(+ compatible fine-tunes, text + ViT vision)* | NVFP4 (L0–19) + MXFP8 (L20–23) MoE, BF16 or `--fp8-dense` trunk | `DFlash2` (`--drafter dflash2`, 128K NVFP4 shortlist), `DSpark` (`--drafter dspark`), Tree + Suffix Lookup | [recipes/inkling-2-mini.md](recipes/inkling-2-mini.md) |
+| **`qwen3_moe`** | `nvidia/Qwen3-30B-A3B-NVFP4` *(+ compatible ModelOpt NVFP4 Qwen3-MoE checkpoints)* | ModelOpt NVFP4 linears & MoE, BF16 or `--fp8-dense` LM head | Plain greedy / sampled (no drafter required) | [recipes/qwen3-30b-a3b.md](recipes/qwen3-30b-a3b.md) |
+| **`qwen3_5`** | `unsloth/Qwen3.8-27B-NVFP4` (dense hybrid text decoder) | Compressed-tensors NVFP4 + FP8, FP8 KV, FP32 recurrent state | Target-only greedy / sampled; single sequence | [recipes/qwen3.8-27b-nvfp4.md](recipes/qwen3.8-27b-nvfp4.md) |
+
+> GGUF (`llama.cpp`) and MLX (Apple Silicon) weight files are unsupported. BARE rejects unregistered Hugging Face `model_type` families such as `llama`, `gemma3`, `mistral`, and `deepseek` at startup. See [CONTRIBUTING.md](CONTRIBUTING.md) for wiring an architecture into `BareModelEngine`.
+
+---
+
+## Setup in detail
+
+```bash
+# 1. Install the prebuilt GB10 binary (SHA-256 verified)
+curl -fsSL https://raw.githubusercontent.com/thefullctx/bare-engine/master/install.sh | bash
+export PATH="$HOME/.local/bin:$PATH"
+
+# 2. Check GB10 CUDA driver & unified memory budget
+bare diag
+
+# 3. Start the OpenAI + Anthropic HTTP/SSE server (port 8080)
+bare serve <model_dir_or_hf_repo> --fp8-dense --ssd-cache-dir ~/.cache/bare/ssd
+
+# 4. In another terminal, chat with the server
+bare chat
+
+# 5. Inspect or clear NVMe SSD prefix cache entries
+bare cache status --dir ~/.cache/bare/ssd
+bare cache clear  --dir ~/.cache/bare/ssd
+```
+
+To load a model directly for an interactive session, run `bare chat <model_dir_or_hf_repo> --fp8-dense`. A standalone session reuses the model's live KV cache as the conversation grows.
+
+HTTP mode connects to `http://127.0.0.1:8080` by default. For a different server, use `--url http://host:port/v1` or set `BARE_CHAT_URL`. Set `BARE_API_KEY` or pass `--api-key` for an authenticated server. The client discovers the model at startup. Use `--model <id>` to override it.
+
+Inside the REPL, enter `/help` for commands, `/clear` to restart the conversation, or `/exit` to quit. End a line with a backslash to continue the same prompt on the next line. Chat defaults to reasoning effort `none`, temperature `0`, top-p `1`, and at most `2048` completion tokens per turn. Run `bare chat --help` for flags.
+
+See turnkey model playbooks in [recipes/qwen4-35b-a3b.md](recipes/qwen4-35b-a3b.md) (standalone repo: [`qwen4-35b-a3b-bare-dgx-spark`](https://github.com/thefullctx/qwen4-35b-a3b-bare-dgx-spark)), [recipes/inkling-2-mini.md](recipes/inkling-2-mini.md) (standalone repo: [`inkling-2-mini-bare-dgx-spark`](https://github.com/thefullctx/inkling-2-mini-bare-dgx-spark)), and [recipes/qwen3-30b-a3b.md](recipes/qwen3-30b-a3b.md).
+
+---
+
+## Core Engine Capabilities
+
+- **Native Blackwell `sm_121a` Kernels:** Block-scaled `mma.sync.aligned.block_scale` (`m16n8k64` NVFP4 with `fouroversix_mae` activation quantization & `m16n8k32` MXFP8), double-buffered `cp.async` Split-K FlashDecoding v2, streaming `__ldcs` grouped MoE, and GB10 L1-preserving shared-memory carveouts.
+- **Native Multi-LoRA on Frozen 4-Bit Checkpoints:** Direct Hugging Face PEFT, Unsloth `rsLoRA`, and Tinker `.safetensors` loading (`--lora [name=]path_or_hf_repo`, dense trunk + full 128/256-expert routed MoE LoRAs), `< 3 µs` per-request `"model"` hot-swapping with **zero CUDA-graph recaptures**, optional `--lora-merge` zero-overhead folding, per-adapter L1 + `.bssd` NVMe cache isolation, and heterogeneous multi-lane Multi-LoRA batching (`0 ULP`).
+- **Lossless Speculative Decoding:** Position-pointer CUDA-graphed `DFlash2` and `DSpark` drafters, depth-1 runner-up token-tree verification, zero-VRAM 10-gram verbatim suffix lookup, fused on-device `verify_accept_commit` graphs, and exact speculative rejection sampling (`temperature > 0`) — 100% lossless (`0` token drift) across both base models and active LoRA adapters.
+- **Tiered Memory & 262K Paged KV Pool:** Anti-Zombie `MemoryGuard` (auto-sizing for 64 GB and 128 GB systems), paged KV storage (up to 16 Qwen4 lanes or 8 Inkling lanes, subject to memory), multi-slot L1 GPU LRU prefix cache, message-boundary & disconnect checkpoints, and zero-copy `O_DIRECT` NVMe SSD spill/restore (`DEVICEMAP` unified memory, 0 differing bytes).
+- **Agentic HTTP/SSE Server:** OpenAI (`/v1/chat/completions`, `/v1/completions`, `n = 1..=8`, `response_format` JSON Schema with GPU `argmax` fast-path, `tool_calls`, vision) + native Anthropic (`/v1/messages`, `/v1/messages/count_tokens`), stateless tool-refusal loop guard, HTTP `429` queue backpressure, and Prometheus `/metrics`.
+
+---
+
+## Benchmarks
+
+<p align="center">
+  <img src="benchmarks/bare-qwen4-decode-benchmark.png" alt="BARE v0.9 Qwen4-35B-A3B decode benchmark: 224.5 tok/s copy/edit, 141.4 JSON schema, 138.1 code, 103.8 reasoning, 78.0 prose, 53.1 without a drafter" width="49%">
+  <img src="benchmarks/bare-qwen4-prefill-benchmark.png" alt="BARE v0.9 Qwen4-35B-A3B prefill benchmark: 3,115 tok/s at 2K, 2,987 at 8K, 2,837 at 32K, 2,540 at 128K" width="49%">
+</p>
+
+<sub>Measured on v0.9.1 on one DGX Spark, median of 3 runs. The prompts, raw reports and the script are in [benchmarks/v0.9-qwen4](benchmarks/v0.9-qwen4/README.md). The older Inkling-2-Mini charts (v0.7) and the version history are in [benchmarks/README.md](benchmarks/README.md).</sub>
+
+---
+
+## Complete CLI & Configuration Reference
+
+### Commands
+
+| Command | Purpose |
+| :--- | :--- |
+| `bare diag` | Probe GB10 CUDA driver, unified memory headroom, and 64/128 GB `MemoryGuard` profile |
+| `bare inspect <model>` | Zero-copy `mmap` validation of checkpoint safetensors, quantization config, tokenizer, and `--lora` headers |
+| `bare run <model>` | Single-prompt CLI generation (chat or `--raw`, text or `--image`) |
+| `bare bench [<model>]` | Benchmark a running HTTP server or a locally loaded model |
+| `bare serve <model>` | Run the OpenAI- and Anthropic-compatible HTTP/SSE server |
+| `bare service [start\|stop\|restart\|logs]` | Run `bare serve` in the background as a systemd user service and check on it |
+| `bare monitor [--url <url>]` | Open the live serving dashboard for throughput, unified memory, and recent request stats |
+| `bare chat` | Start an interactive chat with a running HTTP server |
+| `bare chat <model>` | Run an interactive chat with a locally loaded model |
+| `bare theme [dark\|light]` | Show or save the terminal theme used by `chat`, `monitor`, `bench`, and `serve` |
+| `bare cache <status\|clear\|prune>` | Validate, inspect, clear, or fingerprint-prune `.bssd` NVMe prefix-cache files |
+
+Once `bare serve` is listening in an interactive terminal, press `m` to
+switch between the serving screen and the full monitor. The monitor uses
+the server's live stats directly. `q` or Esc returns to the serving screen;
+Ctrl+C stops the server from either view.
+
+You can also run `bare monitor` in a second terminal. It polls
+`http://127.0.0.1:8080` once a second by default and uses `BARE_API_KEY` if set.
+Live output tok/s is the total across concurrent requests. Unified memory is
+system-wide; prefill speed appears when prompt chunks finish. Recent requests
+shows stats only, with up to 32 entries held in server memory, each with a
+tok/s bar against the fastest. Press `t` to switch between the dark and light
+theme (saved for next time) and `q` to detach.
+The GPU Power tile shows the serving host's NVIDIA GPU draw in watts and a
+short history. It shows `—` if the driver doesn't report a fresh reading.
+Use the arrow keys to browse older rows and `Tab` for extra columns in narrow
+terminals. Recent request decode speed is shown when a request has a single
+measured decode rate; the headline always aggregates concurrent output.
+
+#### Background server
+
+`bare serve` stops when you close its terminal. To keep it running, set it up
+as a systemd user service (for example `~/.config/systemd/user/bare-qwen4.service`
+with `ExecStart=… bare serve <model> …` and `Restart=always`), then manage it
+with `bare service`:
+
+| Command | What it does |
+| :--- | :--- |
+| `bare service` | Shows whether it is running, its uptime, endpoint, model and whether it starts after a reboot |
+| `bare service start` | Starts it and waits, with the current loading step, until it answers |
+| `bare service stop` | Stops it; requests in flight are dropped |
+| `bare service restart` | Restarts it, for example after installing a new `bare` |
+| `bare service logs [-f] [-n N]` | Shows the server log; `-f` keeps following it until Ctrl+C |
+
+It manages `bare-qwen4.service`, or the only `bare*.service` you have; pick
+another with `--unit <name>` or `BARE_SERVICE`. `bare service start` refuses to
+start while something else (such as a `bare serve` started by hand) already
+answers on the same port.
+
+#### Terminal theme
+
+`bare chat`, `bare monitor`, `bare bench`, and `bare serve` paint the terminal in
+the BARE dark theme by default; a light theme is also available. Choose one with
+`bare theme light` (or `/theme light` in chat, or `t` in monitor). The choice is
+saved in `~/.config/bare/settings` (or `$XDG_CONFIG_HOME/bare/settings`) and
+remembered between runs. For a single run, pass `--theme <dark|light>` or set
+`BARE_THEME`; the flag wins over the variable, which wins over the saved choice.
+`NO_COLOR` or `--no-color` turns colour off, and output piped to a file is plain
+text. Terminals without 24-bit colour get the nearest 256-colour match.
+
+In `bare chat`, the start screen slides away into a compact header with your
+first message. Type in the shaded input row: Enter sends, end a line with `\`
+or press Alt+Enter for a new line, ↑/↓ recall earlier messages, and Ctrl+C
+clears the row (or exits when it is empty).
+
+#### Benchmark & Energy Methodology
+
+`bare bench` reports what the server actually measured, not figures reconstructed from
+client-side wall-clock time:
+
+- **Context reporting.** Every `tok/s` row states the exact window it measured as
+  `ctx start → end`, taken from the wire `usage` (`prompt_tokens → prompt_tokens +
+  completion_tokens`). `--ctx` sweeps calibrate each prompt to the exact requested token
+  target and report the median of the requested number of iterations.
+- **`GPU tok/J (NVML)`.** Time-integrated energy efficiency. NVML samples GPU energy at the
+  first decoded token and again at finish; the server integrates the difference
+  `(E₁ − E₀)` strictly over the decode interval `[t_first_token, t_finish]` and divides the
+  decoded tokens (`completion_tokens − 1`) by the accumulated GPU Joules. Per-workload
+  energy (Code vs. Prose) is aggregated independently, so one workload never inherits
+  another's power sample. JSON exports include the integrated
+  `decode_gpu_joules` / `decode_gpu_watts` / `gpu_tok_per_j` and the normalized
+  `gpu_energy_method: "time_integrated"`.
+- **`GPU tok/J (snapshot)`.** Fallback for older servers that omit the integrated fields.
+  It divides decode throughput by a single 1 Hz `GET /telemetry/v1` `gpu_power_mw` sample;
+  it is a diagnostic estimate and is labelled `snapshot` so it is never confused with
+  time-integrated energy (`gpu_energy_method: "snapshot"`).
+- **Scope disclosure.** On NVIDIA GB10 (DGX Spark), NVML measures **GPU core power only**.
+  ARM CPU cores, LPDDR5X unified memory, NVMe storage, and PSU conversion losses are
+  excluded. JSON exports state this as `gpu_power_source: "NVML"` and
+  `gpu_power_scope: "gpu_only"`.
+
+### `bare serve` / `bare run` / `bare bench` Flags
+
+| Flag | Default | Applies To | Description |
+| :--- | :---: | :---: | :--- |
+| `--host <ip>` | `BARE_HOST`, else `127.0.0.1` | `serve` | Bind address. Loopback by default; a non-loopback host without an API key prints a startup warning |
+| `--port <port>` | `8080` | `serve` | TCP port for HTTP server |
+| `--api-key <key>` | `BARE_API_KEY` | `serve` | Require `Authorization: Bearer <key>` or `x-api-key: <key>` on `/v1/*`, `/metrics`, and `/telemetry/v1` (`/health` stays open) |
+| `--cors-origin <origin>` | `BARE_CORS_ORIGIN`, else off | `serve` | Send CORS headers for this origin (`'*'` or e.g. `http://localhost:3000`); off: no CORS headers and `OPTIONS` returns `405` |
+| `--max-queue <N>` | `32` | `serve` | Max queued HTTP requests before returning `429 Too Many Requests` |
+| `--max-connections <N>` | `256` | `serve` | Max live HTTP connections. At capacity, the server returns `503 Service Unavailable` where possible. |
+| `--max-connections-per-ip <N>` | `32` | `serve` | Max live HTTP connections per non-loopback peer IP. At capacity, the server returns `503 Service Unavailable` where possible. |
+| `--first-byte-timeout-ms <MS>` | `5000` | `serve` | Time to receive the first request byte. The full request line and headers have a 30-second deadline. |
+| `--body-grace-ms <MS>` | `10000` | `serve` | Fixed time added to the body transfer budget. |
+| `--body-min-bytes-per-sec <N>` | `262144` | `serve` | Body size divided by this rate, plus the grace period, sets the total body deadline. |
+| `--prefix-cache-ram-percent <0..=95>` | `95` | `serve` (paged Qwen4) | RAM prefix-cache ceiling as a percent of available memory after model and lane loading, subject to the OS reserve. `0` disables RAM snapshots. |
+| `--lora <[name=]path_or_hf_repo>` | off | Qwen4, Inkling | Load one or more PEFT / Unsloth / Tinker LoRA adapters (repeatable; auto-downloads HF repos into `~/.cache/bare/loras/`) |
+| `--default-lora <name>` | off (`serve`), 1st (`run`/`bench`/`chat`) | Qwen4, Inkling | Route requests naming the base model ID to `<name>` (`"base"` or `<base_id>:base` still routes to unadapted base unless `--lora-merge`) |
+| `--lora-scale <f32>` | `1.0` | Qwen4, Inkling | Global multiplier applied on top of each adapter's `lora_alpha / r` (or `lora_alpha / sqrt(r)` for `use_rslora`) |
+| `--lora-merge` | off | Qwen4, Inkling | Fold a single dense-trunk `--lora` directly into weights at load (`0 µs` runtime overhead; disables unadapted `base` route) |
+| `--drafter <dflash2\|dspark\|path>` | off | Inkling, Qwen4 | Enable speculative decoding with `DFlash2` (HF or local dir) or bundled `DSpark` |
+| `--spec` | off | Qwen4, Inkling | Enable bundled `Dflash2/` (Qwen4) or bundled `DSpark` (Inkling) |
+| `--draft-steps <auto\|1..=7>` | `auto` | Qwen4, Inkling | Adaptive draft length controller (`auto`) or fixed draft length `K` |
+| `--shortlist-len <N>` / `--no-shortlist` | `65536` (Qwen4) / `131072` (Inkling) | Qwen4, Inkling | Lossless `DFlash2` draft-head vocabulary shortlist cap (or disable shortlist) |
+| `--fp8-dense` | off | All | Quantize dense trunk projections & LM head to E4M3 FP8 at load |
+| `--batch-lanes <N>` | `1` | `serve` | Qwen4 supports 1–16 lanes, Inkling 1–8. Qwen4 shares immutable DFlash2 weights and reserves the full BF16 KV capacity for each lane. |
+| `--max-seq-len <N>` | `auto` | Both | Qwen4 defaults to 262,144 tokens. Request 524,288 or 1,048,576 with `--max-seq-len 512K` or `--max-seq-len 1M`. Model and memory limits apply. |
+| `--prefix-slots <auto\|0..N>` | `auto` (`2` on 128G, `1` on 64G for cache-capable backends) | `serve` | Retained conversations, including the live one (`0` disables reuse). Qwen3.5 accepts only `auto` or `0`; both disable reuse. |
+| `--ssd-cache-dir <path>` | `BARE_SSD_CACHE_DIR` | `serve` | Directory for zero-copy `O_DIRECT` NVMe SSD prefix cache tier |
+| `--ssd-cache-gb <float>` | `32.0` | `serve` | Disk cap in GiB for LRU eviction in `--ssd-cache-dir` |
+| `--prefill-chunk <1..=4096>` | `4096` (128G) / `2048` (64G) | `run`, `bench` | Max tokens per batched prefill chunk (`1024` when `--exact-prefill` is set) |
+| `--exact-prefill` | off | Both | Use CUDA-core prefill instead of Tensor-Core MMA prefill |
+| `--max-mem-gb <N>` | system RAM | All | Cap total unified memory budget in GiB (e.g. `64` to coexist with other workloads) |
+| `--os-reserve-gb <N>` | `12` (128G) / `8` (64G) | All | Override OS unified-memory safety reserve |
+| `--chat` / `--raw` | raw (`bench`), chat (`run`) | `bench`, `run` | Toggle chat template formatting on CLI prompts |
+| `--reasoning-effort <level>` | `0.0` (`run`), `0.9` (`bench --chat`) | `run`, `bench --chat` | `none` (`0.0`), `minimal` (`0.1`), `low` (`0.2`), `medium` (`0.7`), `high` (`0.9`), `xhigh`/`max` (`0.99`), or `0.0..=0.99` |
+
+### Environment Variables
+
+| Variable | Default | Description |
+| :--- | :---: | :--- |
+| `HF_TOKEN` | unset | Hugging Face token for gated/private model & LoRA auto-downloads |
+| `BARE_HOST` | `127.0.0.1` | Default `bare serve` bind address when `--host` is omitted |
+| `BARE_THEME` | saved, else `dark` | Terminal theme for this run (`dark` or `light`); see Terminal theme |
+| `BARE_SERVICE` | `bare-qwen4.service` | systemd user unit managed by `bare service` |
+| `BARE_API_KEY` | unset | Default bearer / `x-api-key` secret for `bare serve`, and the key used by `bare monitor` and `bare chat` |
+| `BARE_CORS_ORIGIN` | unset | Default `--cors-origin`; unset sends no CORS headers |
+| `BARE_SSD_CACHE_DIR` | unset | Default NVMe SSD prefix-cache directory |
+| `BARE_SSD_CACHE_GB` | `32.0` | Default NVMe SSD cache capacity in GiB |
+| `BARE_NO_LOOKUP` | `0` | Set `1` to disable CPU prompt/history suffix lookup |
+| `BARE_NO_TREE` | `0` | Set `1` to force chain-only `DFlash2` verification |
+| `BARE_HOST_ACCEPT` | `0` | Set `1` to use host-side draft walk instead of fused device `verify_accept_commit` |
+| `BARE_BF16_MOE_PREFILL` | `0` | Set `1` to use BF16-dequantized MoE prefill instead of native `sm_121a` FP4/MXFP8 MMA |
+| `BARE_QWEN4_EXP_PREFILL_ROWS` | `4096` | Cap Qwen4 CUDA prefill capacity at `512`, `1024`, `2048`, or `4096` rows. All lanes share the largest tier that fits the context and startup memory budget. |
+| `BARE_QWEN4_EXP_LOG_PASSES` | `0` | Set `1` to log requested capacity, active capacity and actual pass widths for each Qwen4 CUDA prefill chunk. |
+| `BARE_ATTN_V1` | `0` | Set `1` to use legacy Split-K verify attention kernel |
+
+### Per-Request HTTP API Parameters
+
+Parameters vary by backend. **Qwen3.5 is text-only**: it supports neither tool calling nor structured output. It runs multiple sampled choices (`n > 1`, positive temperature, non-streaming) serially and resets the sequence before each choice; cached input tokens are always zero. Its chat template accepts `none`, `low`, `medium`, `high`, and `xhigh` effort levels (or their numeric equivalents), rather than arbitrary numeric efforts.
+
+| Parameter | Endpoints | Description |
+| :--- | :--- | :--- |
+| `model` | All generation routes | Base model ID, `<adapter>`, `<base_id>:<adapter>`, or `"base"` / `<base_id>:base` (switches LoRA per request in `< 3 µs` with HTTP `404` on unknown adapters) |
+| `messages`, `system` | `/v1/chat/completions`, `/v1/messages` | Conversation turns (text, base64 images, tool calls, tool results, prior reasoning) |
+| `stream` | All generation routes | `true` for Server-Sent Events (OpenAI chunks or Anthropic `message_start`..`message_stop`) |
+| `max_tokens` | All generation routes | Maximum generated tokens. On OpenAI routes, omitting this field or passing `null` defaults to 512 for completions and 32,768 for chat unless chat supplies `max_completion_tokens`. Qwen3.5 defaults to 512, requires positive integers and accepts `max_completion_tokens` on both routes; if both names are present their values must agree. |
+| `max_completion_tokens` | `/v1/chat/completions` | Positive integer limit on generated tokens, including reasoning. Takes precedence over `max_tokens`. `null` is treated as absent. These precedence and null rules exclude Qwen3.5. |
+| `temperature`, `top_p`, `seed` | All generation routes | Greedy (`temperature: 0`) or exact sampled decoding |
+| `n` (`1..=8`) | `/v1/chat/completions`, `/v1/completions` | Multiple non-streaming sampled completions; parallelism and prompt reuse depend on the backend |
+| `stop` / `stop_sequences` | All generation routes | Custom string stop sequences |
+| `reasoning_effort` | `/v1/chat/completions` | Default `0.9`. `"none"` (`0.0`, skips thinking completely), `"minimal"` (`0.1`), `"low"` (`0.2`), `"medium"` (`0.7`), `"high"` (`0.9`), `"xhigh"`/`"max"` (`0.99`), or a number `0.0..=0.99` |
+| `thinking` | `/v1/messages`, `/v1/messages/count_tokens` | `disabled`, `adaptive`, or `enabled` with a positive `budget_tokens`. On Qwen3.5, enabled budgets select a template effort: low through 2,048, medium through 8,192, then high. Adaptive selects medium. These tiers do not impose a separate reasoning-token limit. |
+| `response_format` | `/v1/chat/completions` | `{"type": "text"}`, `{"type": "json_object"}`, or strict `{"type": "json_schema", ...}` |
+| `tools`, `tool_choice` | `/v1/chat/completions`, `/v1/messages` | Function/tool definitions (`auto`, `none`, `any`, or specific tool) |
+| `refusal_guard` | `/v1/chat/completions`, `/v1/messages` | Default `true` (3× nudge / 8× stop on repeated identical tool-permission denials); `false` disables |
+
+---
+
+## HTTP Endpoints & Client Examples
+
+| Method & Path | Description |
+| :--- | :--- |
+| `POST /v1/chat/completions` | OpenAI Chat Completions (streaming SSE, tools, `response_format`, vision, `cached_tokens`) |
+| `POST /v1/completions` | OpenAI Text Completions |
+| `POST /v1/messages` | Anthropic Messages API (Claude Code compatible) |
+| `POST /v1/messages/count_tokens` | Anthropic prompt token counter |
+| `GET /v1/models` | Active base model + all loaded LoRA adapter IDs |
+| `GET /health` | Readiness probe (`200 OK`, never requires a key) |
+| `GET /metrics` | Prometheus text metrics (requires the API key when one is set) |
+| `GET /telemetry/v1` | Live serving snapshot and recent request stats for `bare monitor` (requires the API key when one is set) |
+
+`bare serve` binds `127.0.0.1` by default. To expose it on a LAN, set a key and a host together, e.g. `BARE_API_KEY=$(openssl rand -hex 32) bare serve <model> --host 0.0.0.0`. Requests are bounded: request line ≤ 8 KiB, ≤ 64 headers / 64 KiB, body ≤ 64 MiB (`413` above that); `Transfer-Encoding` is rejected (`501`), so clients must send `Content-Length`.
+
+```bash
+# Connect Claude Code directly to local BARE (base model or any loaded --lora name)
+ANTHROPIC_BASE_URL=http://127.0.0.1:8080 \
+ANTHROPIC_API_KEY=bare-local \
+CLAUDE_CODE_MAX_CONTEXT_TOKENS=262144 \
+claude --model <served-model-or-lora-id>
+```
+
+---
+
+## Build from Source
+
+```bash
+export PATH="$HOME/.cargo/bin:/usr/local/cuda/bin:$PATH"
+cargo test --workspace
+cargo build --release --locked
+```
+
+Kernels are compiled only for `sm_121a` (CUDA 12.9+, 13.0 recommended; 12.8 has no `sm_121`); the build fails loudly on toolkits without it. On a machine without the NVIDIA driver (CI), set `BARE_CUDA_STUBS=1` to link against the toolkit's `libcuda.so` stub. See [CONTRIBUTING.md](CONTRIBUTING.md) for adding recipes ([template](recipes/TEMPLATE.md)) or new architectures.
+
+Benchmark harness and historical progression (`v0.1` → `v0.9`): [benchmarks/README.md](benchmarks/README.md) and [benchmarks/v0.1-dgx-spark.md](benchmarks/v0.1-dgx-spark.md).
+
+## License
+BARE is licensed under Apache-2.0. See [LICENSE](LICENSE), [NOTICE](NOTICE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and [SECURITY.md](SECURITY.md). Model weights have their own licenses.

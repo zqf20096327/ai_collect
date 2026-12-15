@@ -57,9 +57,9 @@ Modern coding agents increasingly incorporate web search capabilities, unlocking
 
 Each JSONL record captures the normalized outputs, original inputs, timing, token usage, and cost estimates, making it easy to audit runs or feed downstream pipelines.
 
-The default model is `gpt-6-luna` for affordable, high-volume collection. Use `--model gpt-6.1-sol` or `--model gpt-6-astra` for more demanding research. All three support web search and structured output through the Responses API. The GPT-5.6 family is also supported. Cost estimates include cache reads and 30-minute cache writes at standard short-context rates; long-context requests and other service tiers can cost more. Check [current pricing](https://developers.openai.com/api/docs/pricing) and evaluate a small sample before a full run.
+The default model is `gpt-6-luna` for affordable, high-volume collection. Use `--model gpt-6.2-sol` or `--model gpt-6.3-astra` for more demanding research. All three support web search and structured output through the Responses API. The GPT-5.6 family is also supported. Cost estimates include cache reads and 30-minute cache writes at standard short-context rates; long-context requests and other service tiers can cost more. Check [current pricing](https://developers.openai.com/api/docs/pricing) and evaluate a small sample before a full run.
 
-The retired `o3-deep-research` and `o4-mini-deep-research` models are no longer supported. See [model availability and retirement dates](docs/PROTIPS.md#model-availability-checked-2026-10-23) when updating older task configs.
+OpenAI retired `gpt-5` and `gpt-5-mini` on December 11, 2026. For existing tasks that select either model, pass `--model gpt-6-luna` or update `default_model` in the YAML. See [model availability and retirement dates](docs/PROTIPS.md#model-availability-checked-2026-12-13) when updating older task configs.
 
 ## Task Templates
 Seed and user-created task folders live under `tasks/`. Copy an existing folder (for example, `tasks/Path2Power/`), tweak the YAML schema and prompts, drop in your CSV, and rerun the CLI or agent with those paths.

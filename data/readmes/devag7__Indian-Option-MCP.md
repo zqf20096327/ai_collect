@@ -11,7 +11,7 @@
   <a href="https://www.npmjs.com/package/indian-option-mcp"><img src="https://img.shields.io/npm/dm/indian-option-mcp?style=flat-square&color=blue" alt="Downloads" /></a>
   <a href="https://github.com/devag7/Indian-Option-MCP/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/devag7/Indian-Option-MCP/ci.yml?branch=main&style=flat-square&label=CI" alt="CI" /></a>
   <a href="https://github.com/devag7/Indian-Option-MCP/stargazers"><img src="https://img.shields.io/github/stars/devag7/Indian-Option-MCP?style=flat-square&color=FFD700" alt="Stars" /></a>
-  <img src="https://img.shields.io/badge/tools-33-ffd93d?style=flat-square" alt="33 tools" />
+  <img src="https://img.shields.io/badge/tools-36-ffd93d?style=flat-square" alt="36 tools" />
   <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT" />
   <a href="https://glama.ai/mcp/servers/devag7/Indian-Option-MCP"><img src="https://glama.ai/mcp/servers/devag7/Indian-Option-MCP/badge" alt="Glama MCP" height="20" /></a>
 </p>
@@ -72,6 +72,7 @@ Then just ask: *"Show me the NIFTY option chain"*.
 | *"How are FIIs positioned in index futures?"* | FII, DII, Pro and Client long/short/net in index futures and options, with the day's change |
 | *"I'm short NIFTY 26000 CE and 25500 PE, how am I doing?"* | Live P&L per leg, net Greeks, P&L if NIFTY moves ±1–5%, breakevens |
 | *"NIFTY futures basis and rollover?"* | Premium to spot, annualised carry, OI build-up and rollover by expiry |
+| *"SENSEX option chain, PCR and max pain?"* | Works for SENSEX and BANKEX from BSE's official end-of-day file (no free live BSE feed exists), IV solved from closing prices |
 | *"When is the next expiry?"* | Holiday-adjusted NSE/BSE expiry (NIFTY Tuesday, SENSEX Thursday) |
 
 Built for traders who'd otherwise juggle an options platform, a spreadsheet and a Black-Scholes calculator. It complements broker tools such as Sensibull or Opstra rather than replacing your broker.
@@ -126,6 +127,10 @@ Most NSE scrapers break after market hours, after NSE API changes, or on network
 | `get_pcr` | Put-Call Ratio (OI, Volume, and Change based) with interpretation |
 | `highest_oi_strikes` | OI-based support & resistance levels |
 | `oi_change_analysis` | Change in OI patterns — emerging support/resistance |
+| `gex_levels` | **Gamma exposure (GEX)** by strike for NIFTY and BANKNIFTY: net GEX, **gamma flip level**, call wall and put wall |
+| `pin_risk` | **Expiry pin picture**: time left, max pain, where OI clusters within ±2% of spot, plus the gamma flip and walls |
+
+> **GEX assumption.** Open interest does not show who holds which side. `gex_levels` and `pin_risk` assume dealers are long the calls and short the puts (call gamma counts positive, put gamma negative). Dealer positioning is **assumed, not observed**: the levels are model output from Black-Scholes gamma at the chain's own IVs, not a fact about the market, and not a trade signal. NIFTY and BANKNIFTY only (SENSEX needs a BSE chain provider).
 
 ### 📉 IV Analytics
 | Tool | Description |
@@ -156,6 +161,7 @@ Most NSE scrapers break after market hours, after NSE API changes, or on network
 | Tool | Description |
 |:-----|:------------|
 | `analyze_position` | Your open position (options and futures, any expiries): live P&L per leg, net delta/gamma/theta/vega in ₹, P&L if spot moves ±1–5% now and at expiry, breakevens, max profit/loss. Read-only |
+| `analyze_broker_positions` | **Broker bridge**: paste positions JSON from the Kite, Upstox, Dhan or Angel One MCP/API (or a CSV export) and get the same P&L, Greeks and spot scenarios for every underlying. Reads symbols like `NIFTY25DEC24600CE`, weekly `NIFTY25D1624600CE`, Dhan `NIFTY-Dec2026-24600-CE`, Upstox `NIFTY 24600 CE 29 DEC 26` and Angel One `NIFTY29DEC2624600CE`; day rows are ignored when net rows are present. Read-only |
 | `estimate_margin` | SPAN + Exposure margin estimate for option strategies |
 | `probability_of_profit` | POP calculation using log-normal distribution |
 | `position_sizing` | Optimal lot count based on capital & risk tolerance |
@@ -386,7 +392,8 @@ indian-option-mcp/
 │   ├── index.ts                    # Entry point — stdio transport
 │   ├── server.ts                   # MCP server — core tools, resource and prompts
 │   ├── tools/
-│   │   ├── analytics-tools.ts      # iv_rank, fii_dii_positioning, futures_analysis, analyze_position
+│   │   ├── analytics-tools.ts      # iv_rank, fii_dii_positioning, futures_analysis, analyze_position, analyze_broker_positions
+│   │   ├── gex-tools.ts            # gex_levels, pin_risk
 │   │   └── tool-metadata.ts        # Titles and read-only annotations for every tool
 │   │
 │   ├── data/

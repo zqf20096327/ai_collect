@@ -2,14 +2,20 @@
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/ijaidev/gojent.svg)](https://pkg.go.dev/github.com/ijaidev/gojent)
 [![CI](https://github.com/ijaidev/gojent/actions/workflows/ci.yml/badge.svg)](https://github.com/ijaidev/gojent/actions/workflows/ci.yml)
+[![Core statement coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fijaidev%2Fgojent%2Fcoverage-badges%2Fcore.json)](https://github.com/ijaidev/gojent/actions/workflows/ci.yml?query=branch%3Amain)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-**A small, strongly typed agent runtime for Go.**
+**Gojent is a small, strongly typed AI agent runtime for Go (Golang).** One
+streaming-first loop, typed tools with JSON Schema validation, OpenAI, Anthropic
+and Gemini adapters, an MCP client, and OpenTelemetry GenAI tracing. The core
+module has zero third-party dependencies.
 
-Gojent gives you one streaming-first execution loop, typed tools,
-provider-neutral messages, and a minimal persistence contract. There is no
-workflow engine and no hidden state: an agent is a Go value, a run is a method
-call, and composition is ordinary Go code.
+An agent is a Go value, a run is a method call, and composition is ordinary Go code.
+
+![Gojent uses a typed weather tool to stream a mock forecast for Tokyo, showing the tool arguments, result, and final answer.](.github/assets/gojent.gif)
+
+Run the [example](examples/mock/tool_agent/main.go) from the repository root with
+`go run ./examples/mock/tool_agent`. No API key is needed.
 
 - **Small core.** Four packages: `agent`, `llm`, `tool`, and `session`.
   Zero third-party dependencies in the root module.
@@ -47,8 +53,8 @@ go get github.com/ijaidev/gojent/telemetry
 
 ## Quickstart
 
-This program needs no API key and no modules beyond the root package. It uses
-the deterministic mock model that ships with Gojent:
+Save this program as `main.go` in a new directory. It uses Gojent's deterministic
+mock model and needs no API key.
 
 ```go
 package main
@@ -82,12 +88,31 @@ func main() {
 }
 ```
 
+From that directory, run the following commands.
+
+```bash
+go mod init demo
+go get github.com/ijaidev/gojent@latest
+go run .
+```
+
+The program prints the following response.
+
 ```text
 Gojent is a small, typed agent runtime for Go.
 ```
 
 Continue with the [Quickstart](https://gojent.com/docs/quickstart) to add typed
 tools and a real model provider, or explore runnable programs in [`examples/`](examples).
+
+## Docs for AI coding agents
+
+- [gojent.com/llms.txt](https://gojent.com/llms.txt): index of the docs, with a Markdown URL per page
+- [gojent.com/llms-full.txt](https://gojent.com/llms-full.txt): the whole documentation in one file
+
+Example prompt:
+
+> Build a Go agent with a typed tool using gojent. Read https://gojent.com/llms-full.txt first.
 
 ## Documentation & modules
 

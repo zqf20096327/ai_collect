@@ -7,14 +7,14 @@ Forged on hardcore systems. Tailored by nerd, crafted for humans.
 
 [![CI](https://github.com/gosuda/dalgona/actions/workflows/ci.yml/badge.svg)](https://github.com/gosuda/dalgona/actions/workflows/ci.yml) [![Built with Depot](https://depot.dev/badges/built-with-depot.svg)](https://depot.dev)
 
-`dal` and `dalgona` give you a coding harness that keeps thread history append-only, terminal scrollback stable, and model fallback safe before any token streams. `dal` runs in-process without a daemon for local terminal, SSH, and `tmux` work. `dalgona` adds a per-user daemon, a desktop and mobile Web UI, a native Gio desktop client, Starlark orchestration workflows, remote runners, MCP tools, an Agent Client Protocol endpoint, and the `daltoki` GitHub coordinator. Both products keep separate homes and thread journals, so you can start with `dal` and adopt `dalgona` when you need multi-client or remote sessions.
+`dal` and `dalgona` give you a coding harness that keeps thread history append-only, terminal scrollback stable, and model fallback safe before any token streams. `dal` runs in-process without a daemon for local terminal, SSH, and `tmux` work. `dalgona` adds a per-user daemon, a desktop and mobile Web UI, a native Gio desktop client, Starlark orchestration workflows, remote runners, MCP tools, an Agent Client Protocol endpoint, and the `daltoki` GitHub coordinator. Both products keep separate homes and thread journals, so you can start with `dal` and adopt `dalgona` when you need multi-client or remote threads.
 
 Built on the systems engineering discipline behind [`gosuda`](https://github.com/gosuda) ([`bitcoin-rs`](https://github.com/gosuda/bitcoin-rs), [`sloplint`](https://github.com/gosuda/sloplint), [`LoGOs`](https://github.com/gosuda/LoGOs), [`portal-tunnel`](https://github.com/gosuda/portal-tunnel), [`gglint`](https://github.com/gosuda/gglint), and [`gvx-serverless-actions-runner`](https://github.com/gosuda/gvx-serverless-actions-runner)) and [`metaphoric-dev`](https://github.com/metaphoric-dev). Project home: [dalgona.si](https://dalgona.si).
 
 - **Two binaries:** `dal` runs standalone in your process under `~/.dal`; `dalgona` runs the daemon, Web UI, Gio desktop client, remote boxes, and `daltoki` under `~/.dalgona` while isolating core `dal` packages from UI dependencies.
-- **Pre-delta fallback:** Supports 19 built-in model providers (`anthropic`, `antigravity`, `chatgpt`, `commandcode`, `copilot`, `cursor`, `deepseek`, `devin`, `google`, `kimi`, `minimax`, `moonshot`, `muse-code`, `openai`, `opencode-go`, `openrouter`, `qwen`, `xai`, `zai`), custom `[[providers]]`, and 5 runner services (`docker`, `sprites`, `modal`, `sandbox0`, `cloudflare`), rotating accounts or models only before the first stream delta emits.
+- **Pre-delta fallback:** `dal` switches accounts or models only before the first stream delta. It supports built-in chat providers, custom `[[providers]]`, and runner services (`docker`, `sprites`, `modal`, `sandbox0`, `cloudflare`). Run `dal login` to list sign-in options for both chat and decision models.
 - **Zero idle frames:** Locks committed terminal rows, holds fixed bottom dock height per panel, enforces `44x44px` coarse touch targets, and pairs 24px static 3-state candy marks with plain status words across TUI, Web, and Gio.
-- **Append-only journal:** Records crash-safe JSONL journals with Pebble mirrors, preserves full unified diffs on edits up to 24 lines or intra-function changes, runs zero LLM compaction below 80% occupancy before one `smol` pass at 80%, and restores SHA-256 snapshots via `recall_block`.
+- **Append-only journal:** Records crash-safe JSONL journals with Pebble mirrors, keeps full diffs available in Ctrl+O review even when the terminal shortens the preview, runs zero LLM compaction below 80% occupancy before one `smol` pass at 80%, and restores SHA-256 snapshots via `recall_block`.
 - **Unified orchestration:** Compiles built-in `boost`, `teamwork`, and `swarm` Starlark workflows in one shared engine with compile-time disjoint `writes` checks, isolated git worktrees, and atomic `git apply --3way` merges.
 
 ```sh
@@ -24,7 +24,7 @@ bin/dal --version
 bin/dal login | head -n 3
 # anthropic
 # antigravity
-# chatgpt
+# baseten
 just live-check-dal
 # live-up-dal: env /tmp/dg-dal/env
 # live-check-dal: ok
@@ -47,7 +47,7 @@ Install these prerequisites before building from source:
 
 - Go toolchain `1.27.5` (`go 1.27.4` with `toolchain go1.27.5` in [go.mod](go.mod))
 - `just` to run repository tasks in [justfile](justfile)
-- For the Web UI: Node.js `26.15.0` ([ci.yml](.github/workflows/ci.yml)) and `pnpm` `12.28.0` ([web/package.json](web/package.json))
+- For the Web UI: Node.js `26.15.0` ([ci.yml](.github/workflows/ci.yml)) and `pnpm` `12.29.0` ([web/package.json](web/package.json))
 
 Clone the repository and build both terminal binaries into `bin/`:
 
@@ -89,13 +89,13 @@ bin/dal login
 just live-check-dal
 ```
 
-To use a live provider, sign in with `bin/dal login <provider>` or `bin/dalgona login <provider>`, verify your setup with `bin/dalgona doctor`, and launch `bin/dal --preset Balanced` or `bin/dalgona --preset Balanced` in any workspace. Because each product keeps its own home (`~/.dal` and `~/.dalgona`), sign in for each binary you plan to run. See [Usage](#usage) for provider sessions, daemon startup, and remote boxes.
+To use a live provider, sign in with `bin/dal login <provider>` or `bin/dalgona login <provider>`, verify your setup with `bin/dalgona doctor`, and launch `bin/dal --preset Balanced` or `bin/dalgona --preset Balanced` in any workspace. Because each product keeps its own home (`~/.dal` and `~/.dalgona`), sign in for each binary you plan to run. See [Usage](#usage) for provider sign-in, daemon startup, and remote boxes.
 
 ## Features
 
-- Sign in with 11 OAuth providers (`antigravity`, `anthropic`, `chatgpt`, `copilot`, `cursor`, `devin`, `kimi`, `muse-code`, `openrouter`, `xai`, `zai`) or 15 API-key providers, add multi-slot credentials with `--add`, and rotate slots or cross-model fallback chains before the first stream delta emits.
+- Sign in with 11 OAuth providers (`antigravity`, `anthropic`, `chatgpt`, `copilot`, `cursor`, `devin`, `kimi`, `muse-code`, `openrouter`, `xai`, `zai`) or use API keys. Google, OpenAI, and OpenRouter each use one sign-in for chat and decision models. For decision models, use `/login` to sign in to `typesafe`, `subq`, `liquid`, `baseten`, `nace`, `perplexity`, `inception`, `cloudflare-workers-ai`, `google`, `openai`, or `openrouter`. Add multi-slot credentials with `--add`, and rotate slots or cross-model fallback chains before the first stream delta emits.
 - Switch between built-in `Balanced`, `Deep`, and `Light` 4-role presets (`default`, `slow`, `smol`, `advisor`) or custom `[presets.<name>]` ensembles with `/preset`, and inspect live quota bars, balance, or local-only status with `/usage`.
-- Review compact AST summaries on multi-symbol refactors while keeping full unified diffs inline for edits up to 24 lines and intra-function logic changes, or inspect cross-file callers with `/flow`.
+- Review compact AST summaries on multi-symbol refactors or inspect cross-file callers with `/flow`. At medium verbosity, the terminal shows up to 24 diff lines per file, plus one more if that would be the only line hidden. Press Ctrl+O for the full diff.
 - Keep thread history in append-only JSONL journals with repairable Pebble mirrors, avoid background LLM compaction below 80% context occupancy, and restore original file snapshots with `recall_block`.
 - Run `boost`, `teamwork`, and `swarm` Starlark workflows in isolated git worktrees with compile-time disjoint `writes` checks, live `/agents` topology views, and atomic `git apply --3way` merges.
 - Work across TUI, desktop and mobile Web UI, and native Gio (`cmd/dalgona-gui`) with immutable committed rows, fixed dock height, zero idle redraws, and 24px static three-state candy marks paired with plain status words.
@@ -104,9 +104,9 @@ To use a live provider, sign in with `bin/dal login <provider>` or `bin/dalgona 
 
 ## Usage
 
-### Run local coding sessions with `dal`
+### Run local coding threads with `dal`
 
-Sign in once, then open an interactive terminal session or run a single headless turn inside any workspace:
+Sign in once, then open an interactive terminal thread or run a single headless turn inside any workspace:
 
 ```sh
 bin/dal login anthropic
@@ -120,9 +120,17 @@ bin/dal export --format markdown <thread-id>
 
 Press Esc twice to interrupt an active turn. Use `/resume` to open an earlier thread and `/new` to start a new thread. Read [docs/dal/spec/tui.md](docs/dal/spec/tui.md) for all terminal keybindings.
 
+Type `/` or `@` and part of a name to see ranked matches. Check the highlighted row before pressing Tab. Type `/clear` and `/exit` in full to run them.
+
+Type `@m:` to see active preset roles first, then available models. Press Tab or Enter to insert a role such as `@smol` or a model such as `@provider/model`. Add `:effort` if needed, for example `@provider/model:auto`. Ask explicitly to delegate work to that model. A mention alone neither starts a task nor switches your thread model. A matching workspace path wins.
+
+At the default verbosity, the terminal shows a short preview of tool output and a line count for reasoning. Press Ctrl+O for full output and diffs. Press Esc, q, or Ctrl+O to return.
+
+Run either terminal client in a herdr pane to report its status and resume command automatically. Headless runs do not report. Only `dalgona` can open subagent panes. See [herdr integration](docs/dal/spec/herdr.md).
+
 ### Run the daemon, Web UI, ACP, and Starlark workflows with `dalgona`
 
-Sign in and start a multi-client session with `--preset Balanced` (`dalgona` starts its per-user daemon automatically), or manage the background daemon directly:
+Sign in and start a multi-client thread with `--preset Balanced` (`dalgona` starts its per-user daemon automatically), or manage the background daemon directly:
 
 ```sh
 bin/dalgona login
@@ -208,7 +216,7 @@ Prefix these commands and flags with `dal` or `dalgona`:
 | `-C <dir>` | Change the working directory before starting. |
 | `--help`, `--version` | Print usage help or build version. |
 
-`dal failures [id]` and `dalgona failures [id]` list local failure records. `dalgona` also accepts `--remote <name>` and `--local` to pick a daemon endpoint.
+Run `dal failures` to list local failure records or `dal failures <id>` to write one report to a file. `dalgona` also accepts `--remote <name>` and `--local` to pick a daemon endpoint.
 
 ### Dalgona subcommands
 
@@ -235,11 +243,13 @@ Prefix these commands and flags with `dal` or `dalgona`:
 
 | Command | Purpose |
 | --- | --- |
-| `/preset [name]` | Switch built-in (`Balanced`, `Deep`, `Light`) or custom 4-role presets and thread overrides. |
-| `/model [id]` | Choose or set a single model and reasoning effort. |
+| `/preset [name]` | Switch built-in (`Balanced`, `Deep`, `Light`) or custom 4-role presets and thread overrides. Open `/preset` and choose Decider to select and check a decision model, sign in to a missing provider, or return to Automatic. The decider is separate from the four chat roles. |
+| `/model [id]` | Choose a model and reasoning effort. Where offered, `auto` lets the decider pick an effort the model supports. Set `reasoning = "auto"` at the top of `config.toml` for this default. `approval = "auto"` controls tool approval separately. |
 | `/usage [refresh]` | Inspect provider quota bars, balance, or local-only status. |
-| `/login [provider]` | Open grouped sign-in (`Signed in`, `Providers`, `Runners`) or sign in to a provider. |
+| `/login [provider]` | Open grouped sign-in (`Signed in`, `Providers`, `Runners`) or sign in to a provider. For OpenAI decisions use an OpenAI API key, not ChatGPT sign-in. For Workers AI enter `<32 lowercase hex account digits>:<API token>`, not a Cloudflare runner credential. |
 | `/resume [id]`, `/new` | Search or open an earlier thread, or start a new one. |
+| `/clear` | Confirm while the thread is idle to reset model context. Keep the same thread and its history. Use `/new` for a separate thread. |
+| `/exit` | Exit the terminal, disconnect this Web client, or close this desktop window. Other clients stay connected. You can exit during a turn. |
 | `/rename <title>` | Name the active TUI thread. |
 | `/run <target> [prompt]` | Run a built-in recipe (`boost`, `teamwork`, `swarm`) or `.star` workflow. |
 | `/compact`, `/fork`, `/tree`, `/revert` | Compact context, fork, switch journal branches, or rewind journal pointers. |
@@ -299,11 +309,13 @@ base_url = "http://127.0.0.1:8080/v1"
 api_key_env = "LOCAL_API_KEY"
 ```
 
+Breaking change: native decision models in `[approval_decider] decider` use `decisions:<vendor>/<model>`. If you used `decisions:typesafe/jev-1.14` for OpenRouter, change it to `decisions:openrouter/typesafe/jev-1.14`. `decisions:typesafe/<model>` now goes directly to the TypeSafe API. To use TypeSafe, sign in there and choose `decisions:typesafe/jev-latest`. Clear the setting to restore automatic selection.
+
 Dalgona-only tables such as `[daltoki]`, `[runners.<name>]`, `[remotes.<name>]`, `[mcp_servers.<name>]`, `[web]`, and `[edit_review]` load only in `~/.dalgona/config.toml`. `dal` rejects them on load. Read [docs/dal/spec/config.md](docs/dal/spec/config.md) for every configuration key and validation bound, and [docs/dalgona/spec/daltoki.md](docs/dalgona/spec/daltoki.md) for `daltoki` coordinator settings.
 
 ## Development
 
-Install Go `1.27.5`, `just`, `uv` (for Python 3.15 style and hashline model checks), Node.js `26.15.0`, and `pnpm` `12.28.0`. Run the verification suites from the repository root:
+Install Go `1.27.5`, `just`, `uv` (for Python 3.15 style and hashline model checks), Node.js `26.15.0`, and `pnpm` `12.29.0`. Run the verification suites from the repository root:
 
 ```sh
 just web
@@ -314,9 +326,13 @@ just desktop-check-static
 just live-tui-e2e
 ```
 
+For a browser check, start `just live-up-dalgona`, run `just live-browser-dalgona` with Chrome or Chromium installed, then stop the stack with `just live-down-dalgona`.
+
 ### Contributing
 
-Read [CONTRIBUTE.md](CONTRIBUTE.md) before changing code, [REVIEW.md](REVIEW.md) before reviewing changes, and [AGENTS.md](AGENTS.md) for repository agent rules. Report security issues privately under [SECURITY.md](SECURITY.md). Run `just verify` before every commit, keep changes single-concern using the repository commit rules, and open pull requests targeting `main`.
+Read [CONTRIBUTE.md](CONTRIBUTE.md) before changing code, [REVIEW.md](REVIEW.md) before reviewing changes, and [AGENTS.md](AGENTS.md) for repository agent rules. Report security issues privately under [SECURITY.md](SECURITY.md).
+
+Run `just hook-install` once after cloning. The pre-commit hook runs `just verify-hook` against the staged tree. Stage any edits to the hook files and `justfile` before committing. Run `just verify` before every commit, keep changes single-concern using the repository commit rules, and open pull requests targeting `main`.
 
 ## License
 

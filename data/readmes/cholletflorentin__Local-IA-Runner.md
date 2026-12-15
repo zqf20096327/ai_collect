@@ -4,6 +4,8 @@ Application Windows WinForms (.NET 10) pour exécuter des modèles GGUF avec lla
 
 ## Fonctionnalités
 
+- Moteur llama.cpp CPU inclus, avec détection automatique de CUDA ou Vulkan et confirmation avant tout téléchargement GPU
+- Repli automatique sur le moteur CPU si le moteur GPU ne peut pas charger le modèle ou terminer une génération
 - Génération locale à partir de fichiers `.gguf`
 - Envoi d'images, d'audio et de vidéos aux modèles multimodaux compatibles, avec aperçus et lecteurs dans la conversation
 - Outil `analyze_image` pour qu'un modèle texte ou code, y compris un sous-agent, puisse faire analyser une image par un modèle Omni vision
@@ -15,11 +17,15 @@ Application Windows WinForms (.NET 10) pour exécuter des modèles GGUF avec lla
 - Annulation d'une génération depuis le bouton **Annuler**
 - Conversations sauvegardées dans `%APPDATA%\LocalIARunner\Conversations`
 - Détection rapide des GGUF dans le dossier choisi, LM Studio, Jan, GPT4All et d'autres emplacements locaux courants
-- Recherche complète facultative des modèles GGUF depuis la racine de tous les lecteurs fixes
+- Recherche complète des modèles GGUF depuis les racines des lecteurs, uniquement sur demande dans le menu Fichier
 - Mise à jour automatique depuis la dernière release GitHub, avec vérification SHA-256
-- Interface de conversation modernisée avec mise en forme Markdown, liens cliquables et réflexion repliable
+- Interface de conversation avec tableaux Markdown, gras/italique combinés, blocs de code copiables même avant la fermeture du bloc et réflexion repliable
 - Mode de comparaison qui génère deux réponses indépendantes et les affiche côte à côte
 - Blocs de code avec commandes intégrées pour copier ou enregistrer les scripts
+- Indicateur de génération qui distingue réflexion, réponse et outil actif, avec les tokens de contexte utilisés et restants pendant la génération
+- Compaction du contexte par le modèle de la conversation depuis son menu contextuel; les anciens messages restent visibles mais sont remplacés par un résumé dans le contexte envoyé au modèle
+- Gestion des conversations : renommage, épinglage, groupes, changement de modèle et contexte personnalisé depuis le clic droit
+- Actions sur les messages : transfert d'une requête vers un autre modèle, création d'une branche et suppression avec les réponses associées
 
 ## Installation
 
@@ -45,7 +51,7 @@ powershell -ExecutionPolicy Bypass -File .\WinFormsApp\Installer\build-installer
 
 Le fichier `artifacts\installer\LocalIARunner-Setup-x64.exe` installe l'application en 64 bits sur Windows 10 (version 1809 ou ultérieure) et Windows 11, sans exiger Python, .NET ou les droits administrateur sur le PC cible. La version portable contient aussi ses dépendances et n'a pas besoin d'être installée. `install.bat` génère l'installateur puis le lance.
 
-L'installateur contient les moteurs d'inférence, mais pas les modèles : ils occupent plusieurs Go et doivent être téléchargés séparément ou déjà présents sur le PC. Une connexion Internet reste nécessaire pour télécharger le moteur CUDA de llama.cpp sur un PC NVIDIA. Si le moteur Vulkan d'images ne peut pas démarrer, l'application essaie le moteur CPU inclus. Les générations suivantes réutilisent le serveur et le modèle d'images jusqu'au changement de moteur.
+L'installateur contient llama.cpp CPU et les moteurs d'images, mais pas les modèles : ils occupent plusieurs Go et doivent être téléchargés séparément ou déjà présents sur le PC. Au premier chargement, si CUDA ou Vulkan est détecté pour llama.cpp et que son moteur GPU n'est pas déjà installé, l'application affiche une demande avec les fichiers et leur taille estimée avant le téléchargement. Un refus garde le moteur CPU inclus. Si le moteur GPU échoue au chargement ou pendant la génération, l'application recharge le même modèle sur CPU et relance la requête. Dans **Outils / Paramètres / Performances**, active **Calcul llama.cpp sur CPU uniquement** pour désactiver la détection GPU et utiliser le moteur inclus.
 
 Les licences des composants redistribués sont installées dans le dossier `Licenses`, avec un récapitulatif dans `THIRD-PARTY-NOTICES.txt`.
 
@@ -58,9 +64,13 @@ Pour développer et lancer directement depuis les sources, compiler `WinFormsApp
 3. Pour générer une image, ouvrir **Outils > Générer une image**, choisir le dossier de modèles stable-diffusion.cpp puis cliquer sur **Analyser les modèles**.
 4. Choisir un profil et ses composants, écrire un prompt et régler les dimensions, le nombre d'étapes et le guidage. L'application affiche la progression, permet d'annuler et enregistre l'image dans le dossier de sortie choisi.
 
-Pour lire une réponse à voix haute, charge un modèle llama.cpp qui déclare la sortie audio et possède les composants multimodaux requis, puis clique sur **Lire à voix haute** sous une réponse. La liste des voix du modèle apparaît dans **Outils / Paramètres / Voix de llama.cpp** après le chargement. La voix par défaut laisse le modèle choisir; les modèles qui ne produisent que du texte n'affichent pas le bouton. L'audio WAV généré est ajouté à la réponse et sauvegardé avec la conversation. llama.cpp gère notamment les modèles TTS Qwen3-TTS, Pocket TTS, LFM3-Audio et Kokoro; la compatibilité dépend de la version du moteur et des fichiers du modèle.
+Pour lire une réponse à voix haute, configure un modèle de sortie dans **Outils / Paramètres / Discussion vocale**, puis clique sur **Lire à voix haute** sous une réponse. Sans modèle dédié, le bouton apparaît si le modèle de discussion chargé prend en charge la sortie audio. La liste des voix du modèle llama.cpp apparaît dans **Outils / Paramètres / Voix de llama.cpp** après le chargement. L'audio WAV généré est ajouté à la réponse et sauvegardé avec la conversation. llama.cpp gère notamment les modèles TTS Qwen3-TTS, Pocket TTS, LFM3-Audio et Kokoro; la compatibilité dépend de la version du moteur et des fichiers du modèle.
 
-Pour les modèles de texte et multimodaux, le scan rapide consulte le dossier choisi et les emplacements habituels de LM Studio (`%USERPROFILE%\.lmstudio\models`), Jan, GPT4All, text-generation-webui et Pinokio. **Fichier > Rechercher les modèles (rapide)** relance ce scan ciblé. **Fichier > Rechercher les modèles sur tout le PC** parcourt les lecteurs locaux fixes et amovibles depuis leur racine; la recherche continue en arrière-plan et peut être arrêtée depuis **Fichier > Annuler la recherche des modèles**. Dans les paramètres, **Parcourir tous les lecteurs au démarrage** active ce mode complet aussi au démarrage et lors de l'actualisation. Il est désactivé par défaut. Les lecteurs réseau, les dossiers auxquels Windows refuse l'accès et les liens de jonction sont ignorés. Seuls les fichiers GGUF compatibles avec le chargement local sont répertoriés; aucun fichier n'est déplacé ni copié.
+Pour une conversation vocale, clique sur **Nouvelle discussion vocale** dans la liste des conversations. Dans **Outils / Paramètres / Discussion vocale**, tu peux choisir un GGUF llama.cpp compatible avec l'entrée audio pour transcrire le microphone et, séparément, un GGUF compatible avec la sortie audio pour parler les réponses. Certains modèles ont besoin de leur fichier `mmproj` correspondant dans le même dossier; llama.cpp le charge automatiquement quand il trouve une correspondance. Tous les GGUF ne prennent pas en charge l'audio. Après avoir choisi un modèle d'entrée, le champ de texte est remplacé par le bouton d'enregistrement : clique une fois pour parler, une seconde fois pour terminer. La transcription est envoyée comme message au modèle de texte sélectionné dans la liste de gauche, et sa réponse s'affiche normalement en streaming. Les modèles de transcription, de chat et de synthèse sont chargés l'un après l'autre pour limiter la mémoire utilisée. Le réglage de sortie est facultatif : la réponse reste écrite, et **Lire la transcription** sous chaque réponse utilise la voix Windows. Ce bouton reste présent dans toutes les discussions vocales et l'audio généré est joint à la réponse et conservé avec la conversation. Si aucun modèle d'entrée n'est défini, une discussion vocale conserve le clavier; son bouton de lecture reste disponible.
+
+Pour les modèles de texte et multimodaux, le scan rapide consulte le dossier choisi et les emplacements habituels de LM Studio (`%USERPROFILE%\.lmstudio\models`), Jan, GPT4All, text-generation-webui et Pinokio. **Fichier > Rechercher les modèles (rapide)** relance ce scan ciblé. **Fichier > Rechercher les modèles sur tout le PC** parcourt les lecteurs locaux fixes et amovibles depuis leur racine uniquement sur demande; la recherche continue en arrière-plan et peut être arrêtée depuis **Fichier > Annuler la recherche des modèles**. Aucun scan complet n'est lancé au démarrage ou lors de l'actualisation. Les lecteurs réseau, les dossiers auxquels Windows refuse l'accès et les liens de jonction sont ignorés. Seuls les fichiers GGUF compatibles avec le chargement local sont répertoriés; aucun fichier n'est déplacé ni copié.
+
+Dans les paramètres, le nommage automatique peut être coupé, l'outil de génération d'image des LLM peut être activé ou désactivé, et la date/heure locales peuvent être ajoutées à chaque requête. Le compteur de contexte affiche les tokens utilisés et restants pendant la génération. Quand une nouvelle requête risque de porter le contexte vers sa limite, l'ancien historique est résumé automatiquement par le modèle de la conversation avant l'envoi; si le backend signale tout de même un dépassement, l'application compacte puis réessaie une fois. La compaction reste aussi disponible manuellement dans le menu contextuel de la conversation.
 
 Les modèles d'images (`.safetensors`, `.gguf`, `.sft`, `.ckpt`, `.pt`, `.pth` et `.bin`) sont recherchés dans les catégories reconnues par stable-diffusion.cpp, comme `checkpoints`, `diffusion_models`, `text_encoders` et `vae`, y compris dans leurs sous-dossiers. Les fichiers de modèle posés directement à la racine d'un dossier sélectionné sont aussi détectés sans être déplacés ni copiés. L'application affiche le chemin relatif et sélectionne automatiquement un profil de la même famille que le checkpoint. Pour les fichiers à la racine, son petit catalogue de liens durs est placé dans `.localia-image-model-catalog` à côté des modèles : les checkpoints restent à leur emplacement et ne sont pas copiés dans AppData. Les moteurs fournis sont placés à côté de l'application dans `stable-diffusion.cpp\windows-vulkan` et `stable-diffusion.cpp\windows-cpu`; les modèles et images restent dans les dossiers choisis par l'utilisateur. Pour les modèles GGUF multimodaux, place le fichier `.mmproj` à côté du GGUF principal : l'application le passe à `llama-server` automatiquement lorsqu'il est le seul projecteur du dossier, ou lorsqu'un seul correspond clairement au nom du modèle. Le fichier `.mmproj` reste auxiliaire et ne se sélectionne pas seul.
 
@@ -68,7 +78,7 @@ Dans **Outils / Paramètres / Modèles par défaut**, tu peux choisir le fichier
 
 Dans **Outils / Paramètres / Apparence**, active **Mode sombre** pour appliquer la palette sombre au chat et aux fenêtres de l'application. Le choix est enregistré avec les autres paramètres et désactivé par défaut.
 
-Dans **Outils / Paramètres / Performances**, le mappage SSD des modèles texte reste désactivé par défaut. Le mode **CPU sécurisé pour les images** est aussi désactivé par défaut; quand il est activé, il évite le GPU intégré et laisse l'application réduire la résolution si le moteur manque de mémoire. Le processus du moteur d'image est plafonné à **4 Gio** par défaut (réglable) et la génération s'arrête si le disque système ou le dossier de sortie passe sous **5 Gio libres** (réglable). Ces limites protègent le disque contre une croissance incontrôlée du fichier d'échange. L'application libère le modèle texte pendant la génération d'image, puis le recharge pour poursuivre la conversation.
+Dans **Outils / Paramètres / Performances**, le mappage SSD des modèles texte reste désactivé par défaut. Le mode CPU llama.cpp et le mode **CPU sécurisé pour les images** sont désactivés par défaut; le premier force les discussions sur CPU, le second évite le GPU intégré pour les images. Le moteur d'image peut réduire la résolution s'il manque de mémoire. Son processus est plafonné à **4 Gio** par défaut (réglable) et la génération s'arrête si le disque système ou le dossier de sortie passe sous **5 Gio libres** (réglable). Ces limites protègent le disque contre une croissance incontrôlée du fichier d'échange. L'application libère le modèle texte pendant la génération d'image, puis le recharge pour poursuivre la conversation.
 
 ## Appels d'outils par les modèles
 
@@ -76,6 +86,14 @@ Dans **Outils / Paramètres / Performances**, le mappage SSD des modèles texte 
 Les outils web, code, génération d'images et analyse visuelle sont décrits dans les consignes système ajoutées au modèle pour chaque requête. `list_local_models` est toujours disponible : il retourne les modèles de texte GGUF détectés, leur nom et leur chemin exact. Il peut servir à choisir un modèle pour un sous-agent. Si un modèle d'image par défaut est défini dans **Outils / Paramètres / Modèles par défaut**, le modèle de texte peut appeler `generate_image` : il rédige le prompt positif et négatif et choisit les dimensions, étapes, guidage et graine. Le backend sélectionne le profil compatible avec la famille du modèle, enregistre l'image dans `Pictures\LocalIARunner` et l'attache à la réponse. Si le modèle de texte accepte les images et possède un projecteur `.mmproj`, l'image lui est aussi jointe dans le résultat de l'outil pour qu'il puisse l'examiner. Sans capacité vision, il reçoit le chemin du fichier, mais ne peut pas voir son contenu. Si un modèle de conversation n'a pas de `.mmproj`, `analyze_image` transmet les images jointes au modèle Omni, puis donne sa description au modèle qui a posé la question. Les pixels ne sont pas envoyés au modèle de chat. Un modèle orienté code peut utiliser cet outil lui aussi; un sous-agent peut le recevoir dans la liste d'outils autorisés par son contrôleur. Sans modèle Omni valide et sans image jointe, l'outil n'est pas proposé.
 
 Dans **Outils / Paramètres / Outils et accès**, **Commandes système directes** est désactivé par défaut. Une fois autorisé, `run_system_command` lance un programme avec les droits Windows de l'utilisateur; son dossier de départ est limité au dossier de travail et un délai maximal s'applique. Cette permission est séparée de l'exécution Python. Un script Python autorisé peut lui aussi lancer des commandes système.
+
+Pour télécharger un modèle manuellement, ouvrez **Outils > Télécharger un modèle Hugging Face…**. Saisissez le dépôt public et le nom exact du fichier `.gguf`, par exemple `bartowski/Qwen_Qwen3-0.6B-GGUF` et `Qwen3-0.6B-Q4_K_M.gguf`. Le téléchargement est enregistré dans le dossier de modèles configuré (ou dans `Documents/LocalIARunner/Models`), sa progression est affichée et le fichier est ajouté à la liste des modèles sans remplacer un fichier existant.
+
+Le modèle de conversation peut aussi télécharger un GGUF public avec l'outil `download_huggingface_model`. Activez séparément **Paramètres > Outils et accès > Téléchargement Hugging Face par le modèle** pour l'autoriser. Ce réglage est désactivé par défaut et indépendant de **Recherche DuckDuckGo et pages web**. Les téléchargements sont arrêtés s'ils ne peuvent pas conserver au moins 512 Mio d'espace disque libre. Cette fonction télécharge les fichiers GGUF du modèle; elle ne charge pas les modèles Safetensors.
+
+Au premier démarrage sans modèle de texte détecté, l'application propose facultativement Qwen3-0.6B en Q4_K_M ou Q6_K. Tu peux passer cette étape; si tu acceptes, le modèle est téléchargé depuis le dépôt [bartowski sur Hugging Face](https://huggingface.co/bartowski/Qwen_Qwen3-0.6B-GGUF), puis ajouté à la liste des modèles locaux.
+
+Les fonctions de discussion vocale et de lecture audio peuvent être désactivées dans **Outils / Paramètres / Discussion vocale**. Elles sont activées par défaut et signalées comme bêta à leur première utilisation.
 
 ### Forum partagé des IA
 
@@ -141,6 +159,5 @@ LocalAIApp/
   WinFormsApp/Installer/licenses/
   PythonBackend/ai_backend.py
 ```
-
 
 

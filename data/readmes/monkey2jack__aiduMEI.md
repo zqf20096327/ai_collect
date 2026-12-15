@@ -8,7 +8,7 @@
 
 aiduMEI 是一个**单机自托管**的长期记忆服务（Python / FastAPI，MIT 许可）。它在你自己的机器上运行，通过钩子或原生扩展接到 Claude Code、Codex CLI、Hermes、**DeepSeek Harness**、**OpenChamber**、**pi** 等 AI 宿主：每轮对话前把相关记忆注入给模型，每轮对话后把这一轮存下来，会话结束时提炼一条「这一程」的精华。宿主管短期对话，aiduMEI 管长期记忆；数据全部落在本机数据目录，可备份、可删除、可恢复。
 
-> **当前公开版本 f0.9+。正式适配 pi + 召回体验收敛。** 包版本 `0.9.1`，2026-11-22。[下载 Release](https://github.com/monkey2jack/aiduMEI/releases/tag/f0.9%2B)。逐版本历史见 [CHANGELOG](CHANGELOG.md)。
+> **当前公开版本 f0.9++。** 包版本 `0.9.2`，代码标识 `f0.9.2`。[发布包](https://github.com/monkey2jack/aiduMEI/releases/tag/f0.9%2B%2B)保留发布时的代码。发布后，`main` 补充了写入确认和 Pi 部分写入处理。详见[更新记录](CHANGELOG.md)。
 >
 > f0.9+ = 代码 **f0.9.1**（f0.9 之上：**新增 pi 原生扩展**——`before_agent_start` 召回注入、`agent_settled` 持久写入、会话萃取及摘要落库；fresh rerank verdict 改用融合分）。pi 用户接入指南见 [integrations/pi/README.md](integrations/pi/README.md)。
 >
@@ -16,7 +16,13 @@ aiduMEI 是一个**单机自托管**的长期记忆服务（Python / FastAPI，M
 >
 > 归并默认关闭；完整 20 题隔离 A/B 已完成。
 
-## 本版变化（f0.9+）
+## 本版变化（f0.9++）
+
+- 控制台读取整条记忆，保存前展示差异。若其他人已改过内容，需要重新读取后才能保存。
+- Pi 区分召回降级与没有匹配，并说明记忆是否已存储、推迟写入或被拒绝。
+- Pi 兼容列表新增 1.10。升级时可按 Native 或 Pi 分别检查。
+
+## 历史变化（f0.9+）
 
 - **正式适配 pi（第六个一等宿主）**：`integrations/pi/index.ts` 是零依赖原生扩展，覆盖召回注入、真实问答写入、会话萃取与摘要再落库；持久 outbox、幂等回执、故障重试、held 证据和工作区白名单齐全。
 - **真实 pi 验收**：pi 1.6.0 两个独立会话完成测试暗号写入与跨会话召回，最终 provider 请求中确认 nonce 围栏存在；23 项 Node 行为测试通过，另有三平台 CI 工作流。
@@ -159,7 +165,8 @@ curl -s -H "Authorization: Bearer $AIDUMEM_API_TOKEN" http://127.0.0.1:8767/heal
 
 | 变量 | 作用 | 默认 |
 |---|---|---|
-| `AIDUMEM_API_TOKEN` | API 鉴权令牌；非回环监听必须配 | 空 = 只许回环 |
+| `AIDUMEM_API_TOKEN` | 手动配置的令牌优先。支持 POSIX 文件权限的系统首次在本机启动时，会将自动生成的令牌保存在数据目录的 `.api-token.key`，仅当前用户可读写。Windows 等不支持此权限的系统须在首次启动前显式设置 `AIDUMEM_API_TOKEN`。 | 非回环监听必须显式配置 |
+| `AIDUMEM_AUTH` | 仅在本机回环且未配置凭据时可显式设为 `off`。无令牌旧库在 0.9.x 和 0.10.x 迁移期显示降级警告，可通过 `/health` 的 `auth_gate_disabled` 核实 | 新安装默认启用 |
 | `AIDUMEM_UI_PASSWORD` | 控制台口令（PBKDF2 存储） | 空 |
 | `AIDUMEM_DATA_DIR` | 数据目录 | 仓库下 `data/` |
 | `AIDUMEM_API_PORT` | REST 端口 | 8767 |
@@ -236,8 +243,8 @@ curl -s -H "Authorization: Bearer $AIDUMEM_API_TOKEN" http://127.0.0.1:8767/heal
 
 | 维度 | 现状 |
 |------|------|
-| 用例总数 | **5104**（`pytest --collect-only` 实测，f0.9+ 私有候选树）＝ **行为用例 4401 + 脚本/钩子行为 556 + 守卫用例 147**；三桶口径见 `scripts/count_test_kinds.py`，可一键复算 |
-| 独立开发机 | 5092 通过 · **12 跳过** —— 预期口径，非本次实测成绩：本候选总收集 5104 条；齐备除 Hermes 宿主源码外的测试轴时，12 条宿主用例跳过 |
+| 用例总数 | **5158**（`pytest --collect-only` 实测，大仓公开维护树）＝ **行为用例 4441 + 脚本/钩子行为 569 + 守卫用例 148**；三桶口径见 `scripts/count_test_kinds.py`，可一键复算 |
+| 独立开发机 | 5146 通过 · **12 跳过** —— 预期口径，非本次实测成绩：当前主线总收集 5158 条；除 Hermes 宿主源码外的测试轴齐备时，12 条宿主用例跳过，且需有 Headless Chrome |
 | 基础安装路径 | 1821 通过 · **25 跳过** —— 只装 `requirements.txt` + `requirements-dev.txt`（**2026-09-09 生产机干净 venv 实测**，旧树）。f0.7 起全量套件同时测 mem0 旧内核，需加装 `requirements-mem0.txt`；只装 `requirements.txt` 的默认 native 路径改由从零安装验收与 CI 裸装冒烟覆盖（2026-10-29 实验机：安装、健康、写入、召回、删除、恢复通过） |
 | 生产机沙箱 | 1967 通过 · **26 跳过** —— **2026-09-11 生产机实测**（旧树 `de09794`，宿主源码在场、不带 `.env`、无 ruff/mcp/fastembed） |
 | 全轴齐备 | 1844 通过 · **1 跳过** —— **2026-09-09 生产机实测**（旧树，工具、extras、宿主、模型缓存与公开 LoCoMo 数据集齐备） |
@@ -250,18 +257,18 @@ pytest tests/                                          # 全量回归
 python -m compileall ducky api_server.py mcp_server.py # 编译检查
 ```
 
-> **为什么要把 5092 和 1967 都写出来**：5092 是本候选仅缺 Hermes 宿主 ×12 时的预期通过数，不是实测成绩；1967 是生产机独立沙箱 2026-09-11 在旧树上的实测——两者跳过轴不同，数字必须与环境、日期和测试树一起读。
+> **为什么要把 5146 和 1967 都写出来**：5146 是当前主线仅缺 Hermes 宿主 ×12 时的预期通过数，不是实测成绩；1967 是生产机独立沙箱 2026-09-11 在旧树上的实测——两者跳过轴不同，数字必须与环境、日期和测试树一起读。
 
-> **这 12 条跳过自己就能验**：十四条跳过轴全部登记在册（[docs/TESTING.md](docs/TESTING.md)），`HERMES_SRC` 三态可控、两个方向都能复现：
+> **这 12 条跳过自己就能验**：十五条跳过轴全部登记在册（[docs/TESTING.md](docs/TESTING.md)），`HERMES_SRC` 三态可控、两个方向都能复现：
 >
 > ```bash
 > pip install "mcp==1.30.0" ruff nltk regex numpy fastembed && python scripts/fetch_local_embed_model.py
-> pytest tests/ -q -rs | tail -1                                 # 无宿主：5092 passed, 12 skipped
-> HERMES_SRC=/path/to/hermes-agent pytest tests/ -q | tail -1    # 补齐宿主及其余可选轴后目标——有宿主：5104 passed
-> HERMES_SRC=none pytest tests/ -q -rs | tail -1                 # 装了宿主也强制关掉，照旧 5092 passed, 12 skipped
+> pytest tests/ -q -rs | tail -1                                 # 无宿主：5146 passed, 12 skipped
+> HERMES_SRC=/path/to/hermes-agent pytest tests/ -q | tail -1    # 补齐宿主及其余可选轴后目标——有宿主：5158 passed
+> HERMES_SRC=none pytest tests/ -q -rs | tail -1                 # 装了宿主也强制关掉，照旧 5146 passed, 12 skipped
 > ```
 >
-> 「有宿主」那行要十四条轴同时齐备才拿得到。生产机独立沙箱裸跑（宿主源码在场、不带 `.env`），旧树上实测跑出来是 1967 passed、26 skipped（2026-09-11，`de09794`）。
+> 「有宿主」那行要十五条轴同时齐备才拿得到。生产机独立沙箱裸跑（宿主源码在场、不带 `.env`），旧树上实测跑出来是 1967 passed、26 skipped（2026-09-11，`de09794`）。
 >
 > | 跳过轴 | 门控用例数 | 位点 |
 > |--------|-----------|------|
@@ -279,6 +286,7 @@ python -m compileall ducky api_server.py mcp_server.py # 编译检查
 > | `fastembed` 已安装 | 1 | `tests/test_v20_2_autoshift.py` |
 > | `ruff` 已安装 | 3 | 静态规则守卫 F821/F811/F841 |
 > | `mcp` extra 已安装 | 9 | MCP 导入面、鉴权、SSE 传输与检索 session 透传 |
+> | Headless Chrome 可执行文件 | 1 | `tests/test_vault_editor_browser.py` |
 
 ## 资源占用：f0.7 对比 f0.6
 

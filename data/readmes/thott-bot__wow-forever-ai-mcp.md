@@ -34,6 +34,7 @@ thott.bot plugs your AI directly into World of Warcraft: Forever, live:
 ## What it knows
 
 - **Your characters:** Link Battle.net for automatic logout sync (gear, talents, stats, quests, professions, reputations, achievements, collections, raids, PvP, titles), plus the free thott.bot addon for live bags, bank, mailbox, active auctions, gold, and raid lockouts.
+- **Dungeons and raids:** Everything for every dungeon and raid in WoW Forever (all 28 Classic and Forever dungeons and all 3 raids): every boss with live game-file abilities, dispel types, and boss-level damage, full role-by-role strategy (setup, positioning, phases, dispels, and interrupts), dungeon quests, loot, keys, attunements, and Blizzard's latest boss hotfixes.
 - **Patch notes and changes:** Every build, silent hotfix, and Blizzard blue post within minutes, with before-and-after values and Classic diffs.
 - **Quests and leveling:** Every quest, its chain, route, and rewards, plus 1 to 60 leveling guides.
 - **Talents and builds:** The builds players run right now, counted daily from millions of real characters at every level from 10 to 60, plus every spec's talent pick rates.
@@ -43,7 +44,7 @@ thott.bot plugs your AI directly into World of Warcraft: Forever, live:
 - **Farming:** What to farm at any level and where, drop rates, gold per kill, skinning, and fishing.
 - **Crafting and professions:** Every profession, recipe, and reagent, what each reagent makes, and profession leveling guides.
 - **Auction house:** Live prices across every WoW Forever auction house (7-day medians, daily sales, crafting profit after the 5% AH cut, below-vendor steals, and live in-game tooltips with the free addon).
-- **The world:** Zones, maps, flight paths, every dungeon and raid with bosses, loot, and attunements, plus live holidays and Call to Arms battlegrounds.
+- **The world:** Zones, maps, flight paths, live holidays, and Call to Arms battlegrounds.
 - **Collections:** Mounts, companion pets, toys, achievements, titles, and reputations.
 - **Interface and addons:** Every Options setting, key binding, and chat command, the live Forever addon API, and banned addons.
 - **Blizzard news:** Official news articles and developer blue posts, dated and linked.

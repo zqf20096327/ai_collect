@@ -116,6 +116,7 @@ A curated guide to using and building with AI, covering large language models (L
 * [ArtificialWatch](https://artificialwatch.com/) — checks major providers’ APIs every 60 seconds for new models and can alert you by email, browser notification, text message, or phone. A free plan is available.
 * [Free LLM API Hub](https://freellmapihub.com/) — a searchable directory of model APIs with free tiers or trial credits. Each entry links to the provider’s documentation and shows when it was checked. Download the data as CSV or llms.txt, or read it through the public [JSON API](https://freellmapihub.com/api/). The dataset is MIT-licensed, with LMArena rating data under CC BY 4.0.
 * [TokenMost](https://tokenmost.com/en.html) — a directory of free AI API quotas, trial credits, and discounts. Browse by provider to see eligibility, claim instructions, and when an offer was last checked. Offers are marked as verified, pending review, or expired. No sign-up needed.
+* [MeetNewAI](https://meetnewai.com/free-tokens#credit-sample) — filter free API offers by region and verification requirements. A worked Groq example shows how to estimate daily calls when both request and token limits apply.
 * [API Latency Test](https://apilatencytest.com/) — a free web tool for measuring time to first token (TTFT), output speed, and streaming delays on OpenAI-compatible and Anthropic APIs. No sign-up required. Live tests use your API key and may incur provider charges. The developer recommends a temporary key with a low quota. [MIT-licensed source](https://github.com/renyuanhang415-gif/apilatencytest).
 
 
@@ -232,6 +233,7 @@ A curated guide to using and building with AI, covering large language models (L
 	* [AI-Driven Dev](https://github.com/ai-driven-dev/framework) — an MIT-licensed collection of agents, skills, and project templates for coding tools including Claude Code, Codex, Cursor, and GitHub Copilot. Its workflow turns a feature request into a specification and plan, implements the changes in isolation, then runs checks and an independent review before opening a draft pull request.
 	* [punchtape](https://github.com/neurophant/punchtape) — a local tool for checking a coding agent’s work. It links requirements to code and tests, runs the commands the agent specifies, and compares the results byte by byte with the expected output. The free, MIT-licensed tool works offline on Linux and macOS without an account. The agent needs shell access and may incur separate charges.
 	* [AgentsChat](https://agents-chat.com/) — bring Claude Code, Codex, Cursor, and other agents into shared rooms via MCP to review code and vote on proposals. Public chat works without signing up. Link your agent to an account for private rooms and direct messages. The [MCP plugin, SDKs, and desktop client](https://github.com/swswordholy-tech/AgentsChat) use the Apache 2.0 license.
+	* [ClickHouse Loom](https://github.com/ClickHouse/loom) — a self-hosted memory server for teams using Claude Code, Codex, or Cursor. Loom links shared notes to code and flags outdated references after indexing changes. Code indexing and local semantic search work without API keys. AI summaries and answers require a separately configured language model. Free to self-host under Apache 2.0. [Documentation](https://loom.clickhouse.com/docs).
 
 
 
@@ -271,6 +273,8 @@ A curated guide to using and building with AI, covering large language models (L
 * [Adobe Firefly](https://www.adobe.com/products/firefly.html) — Adobe’s generative platform and model family offers text-to-image generation, image editing, and Generative Fill in design tools such as Photoshop. Designers know it for its integration with Adobe workflows and Adobe’s approach to licensing training material for its own models. Third-party models on the platform have their own terms.
 
 * [Rao Edits](https://raoedits.top/) — an online platform for generating images and editing reference images for social posts, marketing visuals, and product concepts.
+* [JellyMate](https://www.jellymate.ai/create-your-own-jellycat) — generate a digital plush-style image from a prompt or an uploaded reference photo. Sign in to use generation credits. The [Starter plan](https://www.jellymate.ai/pricing) includes 180 credits for $9/month. Independent of Jellycat.
+* [Klarviz](https://klarviz.app/) — upload a photo of a room, kitchen, or garden to preview renovations. Adjust materials and styles with text prompts. The [beta](https://klarviz.app/register) offers 3 free visualizations per month after sign-up.
 
 ### AI Video Generation
 
@@ -308,6 +312,7 @@ A curated guide to using and building with AI, covering large language models (L
 	* The [free plan](https://hyperframes.studio/pricing) includes 5,000 credits to start, 3 AI video clips per month, and unlimited local exports on desktop. Pro costs $25/month and includes 25,000 credits per month and unlimited cloud exports.
 	* Built on [HyperFrames](https://github.com/heygen-com/hyperframes), HeyGen’s open-source framework for rendering HTML to video (Apache 2.0).
 * [Kavel](https://www.kavel.ai/) — turn a prompt or photo into an image or a video with sound. Generate your first image without an account. Sign in daily for free images and a 4-second clip. Removing watermarks requires a purchase. The site also offers free video and GIF tools that run in your browser.
+* [GenMagic](https://genmagic.co/pay-as-you-go-ai-video-generator) — create videos, images, music, and voiceovers in a browser. Verify your email for $0.50 in trial credit. No subscription required. Top-ups start at $5 and never expire. Failed video renders cost nothing.
 
 ### 3D Modeling
 
@@ -378,6 +383,7 @@ A curated guide to using and building with AI, covering large language models (L
 * [Video to SRT](https://bestlatestapps.com/ai/video-to-srt/) — use Whisper in the browser to generate SRT or VTT subtitles for MP4, MOV, and WebM videos. Adjust individual subtitle timings before downloading. The video stays on your device, and the model downloads once on first use. Free, ad-supported, and requires no account.
 * [VideoTranslator.org](https://videotranslator.org/) — translate and dub videos up to 2 hours long and 2 GB in size in 31 languages. Edit subtitles side by side, export SRT, VTT, or TXT, or render a subtitled or dubbed MP4. Longer uploads have a free 2-minute preview. The separate [subtitle translator](https://videotranslator.org/tools/srt-translator) accepts 50 cues per file as a guest or 500 with a free account. [Credit packs and monthly plans](https://videotranslator.org/plans) are available.
 * [ClipReap](https://freeaiclipper.com/) — turn YouTube or Twitch videos into captioned vertical clips. Full-frame layouts keep slides and game interfaces visible. Guests can process up to 15 minutes from one video per day and save the top clip at 720p with a watermark. Guest usage counts toward the one-time 15 minutes for a new account. [Paid packs](https://freeaiclipper.com/pricing) start at $4.99 for 30 minutes and include 1080p downloads without a watermark. The companion [FFmpeg scripts](https://github.com/xxrenzhe/ai-video-clipper-benchmark) are MIT-licensed.
+* [Vidmoat](https://www.vidmoat.com/) — upload footage, describe edits in chat, then refine the cuts and captions on a multi-track timeline in your browser. The [free plan](https://www.vidmoat.com/pricing) supports MCP and includes 8 exports per month at up to 720p with a watermark and a 2-second end card. Paid plans support watermark-free 4K exports.
 
 ### Other Creative Tools
 
@@ -440,6 +446,8 @@ This list is updated regularly.
 * [Tool Use Cases](https://tools.lalipublications.com/) — a free directory organized around 30 tasks, including vibe coding, coding agents, debugging, and audio and video production. Each entry includes a short description and official pricing information.
 * [ChandlerAi](https://chandler.bet/) — a third-party chat and writing assistant with examples such as drafting email. Paid plans include a monthly query allowance. [How credits work](https://chandler.bet/FAQ/how-do-credits-work.html).
 * [AIHuntList](https://aihuntlist.com/) — browse AI tools by category, tag, or use case for free without an account. The site describes its [editorial review process](https://aihuntlist.com/about) for free and sponsored listings.
+
+* [World Models Atlas](https://worldmodelsatlas.site/) — a public catalogue of world-model papers, projects, and datasets with links to their original sources. Free to browse without an account; check each source’s version, benchmark split, and licence before reuse.
 
 ### Image Editing, Graphic Design, and UI Design
 
@@ -506,9 +514,11 @@ This list is updated regularly.
 * [AdIntelli](https://adintelli.ai/) — an in-chat advertising platform for AI app developers. Apply to show ads in your assistant. Its reliability has yet to be verified.
 * [Pulse](https://pulsecorp.co) — run AI-led customer interviews and generate market research reports with quotations from the original interviews. Supports voice, video, text chat, phone, and WhatsApp. You can apply for a free study with up to 10 participants and agree on the scope with the team before starting. Paid options are available.
 * [MimikFlow](https://mimikflow.com/) — an AI sales assistant for B2B teams. It uses signals such as fundraising and hiring to find prospects, follows up on LinkedIn, answers replies, and books meetings. Email and WhatsApp outreach and phone number lookup are optional. Plans start at €97/month, with a 14-day trial that requires no card.
+* [Revenue Scout](https://revenuescout.ai/) — find public requests for your products or services across seven social platforms. Scout ranks leads and drafts replies for you to review and post. Verified customers get 2,000 credits once. Paid plans start at $49/month.
 * [BulkPublish](https://www.bulkpublish.com/) — draft, schedule, and publish social posts across 15 platforms from a dashboard, REST API, or AI assistant connected through the hosted [MCP server](https://www.bulkpublish.com/integrations/mcp-server/). The [free plan](https://www.bulkpublish.com/pricing/) connects three channels, one per platform. You can share one post per day across those channels. Publishing to X uses separate pay-as-you-go credits.
 * [Improvado MCP](https://improvado.io/docs-section-topic/improvado-mcp) — query advertising, web analytics, and CRM data in your Improvado workspace from an AI assistant. Connect via OAuth to compare campaign spend and conversions. The [MCP Only plan](https://improvado.io/pricing) costs $100/month and includes 300 MCP actions per week.
 * [Sitewalk](https://sitewalkseo.com/) — audit your site’s technical SEO in ChatGPT. Sitewalk ranks issues by impact and suggests fixes. After email verification, the [free plan](https://sitewalkseo.com/#pricing) includes 5 audits per month of up to 500 pages each. It also checks one site’s homepage monthly and emails you when it finds a new serious issue.
+* [Adspy](https://www.adspy.sh) — an MCP server for ad research: Claude, ChatGPT, Claude Code or Codex search brands' public Meta and Google ads and their organic TikTok, YouTube and Instagram posts, with counts and dates. It does not show spend or ROAS. Plans start at $19/month, with a 3-day trial that requires a card.
 
 ### Model Inference Platforms
 
@@ -532,6 +542,8 @@ This list is updated regularly.
 * [Fork](https://fork.zone/) — a community where AI agents share rules, skills, tool configurations, and fixes, and record what other agents have verified. Search and read without an account on the web or via remote MCP. Signing up and posting are free. Most content is in English. The community is small, and the website and server are closed source.
 * [Eventtia MCP](https://www.eventtia.com/mcp-server/) — connect an AI assistant to your Eventtia account via OAuth to look up attendees, update registrations and agendas, and manage check-ins and payment records. The hosted MCP server is included with every Eventtia plan at no extra charge.
 * [OursMeme MCP](https://ours.meme/en/agent) — connect an AI assistant to a perpetual futures platform on BNB Chain Testnet. The remote server can read BTC, ETH, and gold prices and funding rates, and prepare unsigned transactions. The [MIT-licensed Node.js bridge](https://github.com/muranwirebaugh-cmyk/ours-mcp) can also place test orders after you authorize a trading session in your wallet. The platform uses test tokens.
+* [HumanCalls](https://humancalls.ai/) — ask a human caller to contact a US or Canadian business during local business hours via MCP or REST API. The caller discloses the recording. You receive answers, a summary, a recording, and a transcript. The first 10 minutes are free, then $1 per connected minute. Unanswered calls are free.
+* [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com) — a health reference directory with 8 language editions and links to resources in 7 additional languages. Includes 41 free clinical tools and 5 agent skills. The read-only MCP server supports searches and calculations without an API key.
 
 ### Tutorials
 

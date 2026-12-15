@@ -2,12 +2,19 @@
 
 作者 / Author：He Fangsheng (贺方升 / 贺去病; also known as Dosen)· [hequbing.com](https://www.hequbing.com)
 
-网站链接
-    URL:https://www.tungke.com
+本项目在官网的专页：[TUNGKE 探客](https://www.hequbing.com/projects/ai-tungke)
 
-## 介绍
+网站：[tungke.com](https://www.tungke.com) · 本仓是它的 Web 前端（Vite + React + TypeScript）。
 
-探客（TUNGKE）是基于双地图引擎（Google+高德）的外贸智能获客平台，通过遍历式地点检索、AI联网搜索和行业数据综合评估，帮助外贸企业高效、精准地发现与评估客户。
+## 给谁用
+
+做外贸 B2B 的人：手上有一个品类，想知道目标国家里谁可能是买家，但不想靠买名录。
+
+## 解决什么
+
+链路是三段：**双地图（Google + 高德）遍历式地点检索** → **AI 联网搜索**补工商与业务信息 → **多维度标签 + 0–100 客户价值评分**排序。产品页上的四项能力是：智能标签（地理/行业/规模/经营状态）、价值评分、成交概率预测、多维数据整合。
+
+> 本仓库只含前端（Vite + React + TypeScript）。后端服务与数据管道不在这里。
 
 ## 目录结构
 
@@ -96,3 +103,11 @@ pnpm preview  # 预览地址：http://localhost:5174/
 - 环境变量：如需（例如 Supabase），在 `Settings -> Environment Variables` 中配置。
 - 路由（SPA）：已提供 `vercel.json`，将所有路由重写到 `/index.html`。
 - 部署触发：每次推送到 `main` 会自动创建新的 Deployment；也可在 Vercel 上手动触发。
+
+<!-- xlink:related -->
+
+## 相关项目
+
+- [模型公社 · Model Commons](https://github.com/dongsheng123132/model-commons): 证据优先的模型供给侧登记册：每条免费/试用/本地/低价供给都要求一手链接与复查期限，过期就标 stale，矛盾就进隔离区而不是删掉。
+- [AI 优化大师](https://github.com/dongsheng123132/ai-optimize-master): 审计同时安装的多个 AI 工具的技能目录：同名重复、断链引用、过期配置。只读扫描、改动可回滚。
+

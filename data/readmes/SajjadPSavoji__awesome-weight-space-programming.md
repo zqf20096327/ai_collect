@@ -5,7 +5,7 @@
 **Language models that read, edit and write the weights of other neural networks directly, without gradient descent.**
 
 [![Last commit](https://img.shields.io/github/last-commit/SajjadPSavoji/awesome-weight-space-programming?color=green)](https://github.com/SajjadPSavoji/awesome-weight-space-programming/commits/main)
-![Entries](https://img.shields.io/badge/entries-801-blue)
+![Entries](https://img.shields.io/badge/entries-807-blue)
 ![Updated](https://img.shields.io/badge/updated-daily-orange)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](LICENSE)
@@ -16,18 +16,18 @@
 
 ## 🔥 Recently Added
 
+- **2026-12-15** · [levenluo/weight-space-programming-reproduction](https://github.com/levenluo/weight-space-programming-reproduction) (Analyses and Critiques)
+- **2026-12-15** · [Weight-Space Programming Needs a Standard Library](https://arxiv.org/abs/2612.22773) (Tools, Harnesses and Agent Skills)
+- **2026-12-15** · [AstraForge: Continual Learning Capability Evolution by Efficient Weight Space Programming](https://arxiv.org/abs/2612.21586) (RL control policies)
+- **2026-12-15** · [MSP: From Weight-Space Programming to Model-Space Programming for Zero-Gradient Repair of Foundation Models](https://arxiv.org/abs/2612.20369) (Scientific Models)
+- **2026-12-15** · [The Art of Weight Space Programming](https://ritik.io/blog/art-of-weight-space-programming/) (Diffusion and Generative Media Models)
+- **2026-12-14** · [Weight-Space Programming for Autonomous Driving: From Benchmarks to a Real Car](https://arxiv.org/abs/2612.19363) (Autonomous driving)
 - **2026-12-13** · [Reusing Robot Rollouts](https://github.com/jhyeong687/robot-wsp) (Vision-language-action models)
 - **2026-12-13** · [Weight-Space Programming for Dyck-2 Recognition](https://github.com/pmogrelia/Dyck-WeightSpaceProgramming) (Other Domains)
 - **2026-12-13** · [drdecurto/wsp-decomposition](https://github.com/drdecurto/wsp-decomposition) (Analyses and Critiques)
 - **2026-12-13** · [tomcburkart/weight-space-programming-physics-models](https://github.com/tomcburkart/weight-space-programming-physics-models) (Scientific Models)
 - **2026-12-13** · [vasanthsreeram/weight-space-lfm](https://github.com/vasanthsreeram/weight-space-lfm) (Repairing behavior)
 - **2026-12-13** · [promptadvisers/weight-space-programming-arena](https://github.com/promptadvisers/weight-space-programming-arena) (Repairing behavior)
-- **2026-12-13** · [Representing Unseen Tokens by Direct Weight Editing: An LLM-Agent Study on Security-Patch Classifiers](https://arxiv.org/abs/2612.17823) (Classical NLP models)
-- **2026-12-13** · [Sim-to-Real Policy Repair using Weight-Space Programming](https://arxiv.org/abs/2612.17806) (RL control policies)
-- **2026-12-13** · [fastwsp](https://github.com/FastWSP/fastwsp) (Tools, Harnesses and Agent Skills)
-- **2026-12-12** · [BioWSP: LLM Agents are Strong Weight-space Programmers for Diverse Biomedical ML Tasks](https://github.com/tomtommyyuan/bioWSP) (Scientific Models)
-- **2026-12-12** · [awesome-weight-space-programming](https://github.com/mrtrunghieu1/awesome-weight-space-programming) (Other Curated Lists)
-- **2026-12-12** · [Qwen3.5-0.8B joy and anger control by direct weight editing](https://github.com/shogo0x2e/weight-space-programming) (Repairing behavior)
 
 ## 🧭 Milestones
 
@@ -45,23 +45,23 @@
   - [Reading and predicting from weights](#reading-and-predicting-from-weights) (2)
   - [Writing networks from scratch](#writing-networks-from-scratch) (12)
   - [Implanting behavior (backdoors)](#implanting-behavior-backdoors) (4)
-- [🦾 Robotics and Control](#-robotics-and-control) (28)
+- [🦾 Robotics and Control](#-robotics-and-control) (30)
   - [Vision-language-action models](#vision-language-action-models) (10)
   - [Humanoids and locomotion](#humanoids-and-locomotion) (2)
-  - [RL control policies](#rl-control-policies) (14)
-  - [Autonomous driving](#autonomous-driving) (1)
+  - [RL control policies](#rl-control-policies) (15)
+  - [Autonomous driving](#autonomous-driving) (2)
 - [🧩 Other Domains](#-other-domains) (58)
   - [Classical NLP models](#classical-nlp-models) (4)
 - [🎮 Games](#-games) (14)
 - [🧪 Quantum Circuits](#-quantum-circuits) (3)
-- [🧪 Diffusion and Generative Media Models](#-diffusion-and-generative-media-models) (2)
+- [🧪 Diffusion and Generative Media Models](#-diffusion-and-generative-media-models) (3)
 - [🧪 Audio and Speech Models](#-audio-and-speech-models) (2)
 - [🧪 Other Curated Lists](#-other-curated-lists) (5)
 - [🧪 Medical Imaging](#-medical-imaging) (2)
-- [🧪 Scientific Models](#-scientific-models) (6)
+- [🧪 Scientific Models](#-scientific-models) (7)
 - [📊 Benchmarks and Evaluations](#-benchmarks-and-evaluations) (25)
-- [🛠️ Tools, Harnesses and Agent Skills](#-tools-harnesses-and-agent-skills) (26)
-- [🔍 Analyses and Critiques](#-analyses-and-critiques) (66)
+- [🛠️ Tools, Harnesses and Agent Skills](#-tools-harnesses-and-agent-skills) (27)
+- [🔍 Analyses and Critiques](#-analyses-and-critiques) (67)
 - [📜 Foundations: Weight Programming Before WSP](#-foundations-weight-programming-before-wsp) (192)
   - [Hand-set and compiled weights](#hand-set-and-compiled-weights) (18)
   - [Rule insertion and extraction](#rule-insertion-and-extraction) (12)
@@ -610,7 +610,12 @@
 <a id="rl-control-policies"></a>
 
 <details>
-<summary><b>RL control policies (14)</b></summary>
+<summary><b>RL control policies (15)</b></summary>
+
+- **[AstraForge: Continual Learning Capability Evolution by Efficient Weight Space Programming](https://arxiv.org/abs/2612.21586)**  
+  Ningning Jiang, Jifeng Hu, Hechang Chen · *Preprint* · 2026-12-14 · `📝 preprint`  
+  [[Paper](https://arxiv.org/abs/2612.21586)]  
+  Gradient-free framework where an LLM constructs a shared control policy from task specifications, then repairs it with weight edits kept only if mean score rises. Mean capped human-normalized score goes from 12.08% to 54.22% on Atari10 (strongest baseline 17.01%); 94.13% mean success on CW10 with a single action head.
 
 - **[Sim-to-Real Policy Repair using Weight-Space Programming](https://arxiv.org/abs/2612.17806)**  
   Aalto University · *Preprint* · 2026-12-11 · `📝 preprint`  
@@ -687,7 +692,12 @@
 <a id="autonomous-driving"></a>
 
 <details>
-<summary><b>Autonomous driving (1)</b></summary>
+<summary><b>Autonomous driving (2)</b></summary>
+
+- **[Weight-Space Programming for Autonomous Driving: From Benchmarks to a Real Car](https://arxiv.org/abs/2612.19363)**  
+  Coburg University; Robert Bosch GmbH · *Preprint* · 2026-12-11 · `📝 preprint`  
+  [[Paper](https://arxiv.org/abs/2612.19363)]  
+  An LLM agent reads and edits weights of UniAD and Qwen-Drive without gradient descent. On nuScenes, open-loop planning error falls 9%, but this does not carry over to closed-loop HUGSIM driving. Gains transfer to similar traffic types only. On a 1:6 model car, standstill starts rise from 17% to 92% of frames.
 
 - **[DriveSurgeon: LLM Agents Repair Autonomous Driving Policies by Weight Space Editing](https://arxiv.org/abs/2612.16385)**  
   Nanyang Technological University; MMLab, The Chinese University of Hong Kong · *Preprint* · 2026-12-10 · `📝 preprint`  
@@ -875,10 +885,4 @@
 
 - **[manaskarra/magenta-wsp](https://manaskarra.com/blog/magenta-wsp)**  
   manaskarra · *GitHub* · 2026-11-08 · `💻 code / results`  
-  [[Post](https://manaskarra.com/blog/magenta-wsp)] [[Code](https://github.com/manaskarra/magenta-wsp)] [[Project](https://manaskarra.com/projects/magenta-wsp)] ![GitHub stars](https://img.shields.io/github/stars/manaskarra/magenta-wsp?style=social)  
-  Weight-space programming experiment on Google Magenta RealTime 2. One 768×1,024 adapter matrix (0.032% of the checkpoint) is replaced by a calculated update, without backpropagation, so piano-conditioned music comes out as flute. Two blind comparisons against prompting for flute split 1–1; one listener.
-
-- **[Rohitthimaya/weight-space-programming](https://github.com/Rohitthimaya/weight-space-programming)**  
-  Rohitthimaya · *GitHub* · 2026-11-07 · `💻 code / results`  
-  [[Code](https://github.com/Rohitthimaya/weight-space-programming)] ![GitHub stars](https://img.shields.io/github/stars/Rohitthimaya/weight-space-programming?style=social)  
-  Edits Stable Diffusion 1.5 weights directly, with no training, so cat prompts produce dogs. Round 1 copies 3 token-embedding rows (2,304 weights, 0.00022%). Round 2 edits only the UNet, applying a rank-3 map to 32 cross-attention to_k/to_v matrices (1.79%). CLIP labels 15 of 15 cat images as dog, with 3 control prompts unchanged
+ 

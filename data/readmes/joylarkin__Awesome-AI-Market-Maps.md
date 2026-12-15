@@ -54,6 +54,7 @@ OR
 - [Ivan Landabaso - 18 European AI labs that raised funding in 2026 - December 2026](https://lnkd.in/p/gQpe6QSw?utm_source=awesome-ai-market-maps)
 
 #### Everything Else
+- [Battery Ventures - State of AI 2026 - December 2026](https://www.battery.com/blog/state-of-ai-2026/?utm_source=awesome-ai-market-maps)
 - [OpenRouter - State of AI 2026 - December 2026](https://openrouter.ai/state-of-ai/2026?utm_source=awesome-ai-market-maps)
 - [Haris Ahmad - 2027 will be year of AI wrappers shutting down - December 2026](https://x.com/harisahmad59/status/2130129720390107164?utm_source=awesome-ai-market-maps)
 
@@ -1170,5 +1171,4 @@ OR
 ### March 2025
 
 #### AI Agents
-- [CB Insights - AI Agent Market Map - March 2025](https://www.cbinsights.com/research/ai-agent-market-map/?utm_source=awesome-ai-market-maps)
-- [Antler - Market Map AI Agents: Marketing - March 2025](https://www.antler.co/blog/ai-mar
+- [CB Insights - AI Agent Market Map - March 2025](https://www.cbinsights.com/research/ai-agent-

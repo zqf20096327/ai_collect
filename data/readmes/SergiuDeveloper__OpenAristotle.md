@@ -235,11 +235,16 @@ curl "https://open-aristotle.com/api/v1/search?q=aspirin+bleeding"
 curl https://open-aristotle.com/api/v1/query -H "Content-Type: application/json" -d '{"query": "fact(Drug, treats, hypertension)."}'
 ```
 
-**Tools.** Both offer four read-only tools: `search`, `get_concept`, `find_facts` and `query`. Inputs, outputs and examples:
-[docs/TOOLS.md](docs/TOOLS.md). Or try them on the [API/MCP page](https://open-aristotle.com/api.html#tools).
+**Tools.** Both offer five read-only tools: `get_formalism`, `search`, `get_concept`, `find_facts` and `query`. Inputs, outputs
+and examples: [docs/TOOLS.md](docs/TOOLS.md). Or try them on the [API/MCP page](https://open-aristotle.com/api.html#tools).
 
-**In plain English.** [examples/query_agent](examples/query_agent) is the paper's query agent: it searches the knowledge base, writes one
-Prolog clause and lets the engine answer.
+**Tell your agent what it is using.** `get_formalism` (`GET /api/v1/formalism`) explains how facts are written, every predicate
+it can query and the query method from the paper. The MCP server says the same when a client connects, and every result
+carries a short `notice`: the data is medical only, extracted by AI, may be wrong, and is not advice.
+
+**In plain English.** Type a question in the Ask box on [open-aristotle.com](https://open-aristotle.com): Claude Opus writes one
+Prolog clause with the paper's query method, and the engine answers. [examples/query_agent](examples/query_agent) is the same
+agent, to run yourself.
 
 ## Put your agent to work
 About 72,000 articles are waiting. Paste this into Claude Code, Codex, Cursor or any agent that can run commands:

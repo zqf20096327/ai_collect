@@ -68,7 +68,7 @@ Everything composes from the same orthogonal registries (`encoders`, `masking`, 
 
 | Track | Methods | Entrypoint & Presets |
 |---|---|---|
-| **Image** | [I-JEPA](https://arxiv.org/abs/2301.08243) · [LeJEPA](https://arxiv.org/abs/2511.08544) (`SIGReg`) · [Rectified LpJEPA](https://arxiv.org/abs/2602.01456) (`RDMReg`) · [VICReg](https://arxiv.org/abs/2105.04906) · [VISReg](https://arxiv.org/abs/2606.02572) · [SVReg](https://arxiv.org/abs/2611.35007) | `pretrain_image.py` (`ijepa_vit_b`, `lejepa_muon_wsd`, `rdmreg_vit_s`) |
+| **Image** | [I-JEPA](https://arxiv.org/abs/2301.08243) · [LeJEPA](https://arxiv.org/abs/2511.08544) (`SIGReg`) · [Rectified LpJEPA](https://arxiv.org/abs/2602.01456) (`RDMReg`) · [VICReg](https://arxiv.org/abs/2105.04906) · [VISReg](https://arxiv.org/abs/2606.02572) · [SVReg](https://arxiv.org/abs/2611.35007) | `pretrain_image.py` (`ijepa_vit_b`, `lejepa_muon_wsd`, `rdmreg_vit_s`, `visreg_vit_s`, `svreg_vit_s`) |
 | **Video** | [V-JEPA](https://arxiv.org/abs/2404.08471) · [V-JEPA 2](https://arxiv.org/abs/2506.09985) (3D RoPE) | `pretrain_video.py` (`vjepa_vit_l`, `vjepa_vit_s_wsd`) |
 | **Multimodal** | VL-JEPA (Image-Text & Video-Text) · [X-JEPA](https://aclanthology.org/2026.aacl-long.232/) alignment | `pretrain_multimodal.py` (`vljepa_base`, `vljepa_video`) |
 | **Evaluation** | Linear, kNN, Attentive, Dense probes · Retrieval / Zero-shot · Latent Health | `eval_probe.py` · `eval_retrieval.py` · `eval_health.py` |
@@ -135,6 +135,7 @@ opt.step()
 cleanjepa/   models, masking, optim, regularizers, systems, planners, data, hub, probes, retrieval
 configs/     YAML presets for Image, Video, Multimodal, and World-Model JEPA
 recipes/     Explicit training, probing, retrieval, world-model, planning, and benchmark scripts
+examples/    One folder per showcase built with CleanJepa (e.g. microduck_ice/: Microduck slippery-ice JEPA)
 tests/       Fast CPU tests, one file per area
 ```
 
@@ -150,3 +151,7 @@ tests/       Fast CPU tests, one file per area
   year   = {2026}
 }
 ```
+
+## Friendly Links
+
+- [LINUX DO](https://linux.do/)

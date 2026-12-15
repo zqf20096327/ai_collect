@@ -5,48 +5,56 @@
   <img src=".github/assets/hero-light.svg" width="100%" alt="TrenTorch: learn ML by building it" />
 </picture>
 
-**Learn ML by building it: a from-scratch machine learning framework in NumPy, and hundreds of coding questions that run in your browser.**
+<p><b>A machine learning framework you build yourself in NumPy, and <!-- question-count -->1647<!-- /question-count --> coding problems that run in your browser.</b></p>
 
 [![CI](https://github.com/TrenTorch/TrenTorch/actions/workflows/validate.yml/badge.svg?branch=TrenTorch-Dev)](https://github.com/TrenTorch/TrenTorch/actions/workflows/validate.yml)
-[![Problems](https://img.shields.io/endpoint?url=https%3A%2F%2Ftrentorch-status.shashanktripathi07.workers.dev%2Fapi%2Fbadge%2Fproblems)](https://trentorch.com)
-[![Contributors](https://img.shields.io/badge/contributors-24-orange.svg)](#team-engineers)
+[![Contributors](https://img.shields.io/badge/contributors-25-orange.svg)](#team-engineers)
 [![CodeFactor A+](https://img.shields.io/badge/CodeFactor-A%2B-2ecc71?logo=codefactor&logoColor=white)](https://www.codefactor.io/repository/github/trentorch/trentorch)
 [![Python](https://img.shields.io/badge/python-3.11.5+-3776ab?logo=python&logoColor=white)](https://python.org)
 [![License](https://img.shields.io/badge/license-PolyForm--Noncommercial--1.0.0-blue.svg)](LICENSE)
 
-<a href="https://vercel.com/oss"><img src="https://vercel.com/oss/program-badge-2026.svg" height="24" alt="Vercel OSS Program" /></a>
-
-[Try it in the browser](https://trentorch.com) · [Quickstart](#quickstart) · [Curriculum](#curriculum) · [Contributing](#contributing) · [FAQ](#faq)
-
-<table>
-  <tr>
-    <td align="center" width="170"><b><!-- question-count -->1647<!-- /question-count --></b><br /><sub>coding problems</sub></td>
-    <td align="center" width="170"><b>12</b><br /><sub>topic areas</sub></td>
-    <td align="center" width="170"><b>20</b><br /><sub>framework modules</sub></td>
-    <td align="center" width="170"><b>0</b><br /><sub><code>import torch</code> needed</sub></td>
-  </tr>
-</table>
+[**Open trentorch.com**](https://trentorch.com) &nbsp;·&nbsp; [Quickstart](#quickstart) &nbsp;·&nbsp; [Curriculum](#curriculum) &nbsp;·&nbsp; [Contributing](#contributing) &nbsp;·&nbsp; [FAQ](#faq)
 
 <p>
-  <img src=".github/assets/screenshot-questions.png" width="49%" alt="The TrenTorch questions page: a list of tracks with question counts and a progress bar" />
-  <img src=".github/assets/screenshot-ide.png" width="49%" alt="The TrenTorch in-browser editor: problem statement on the left, Python editor and test results on the right" />
+  <img src=".github/assets/screenshot-questions.png" width="49%" alt="The TrenTorch ML curriculum page: subjects, chapters and problem counts, with a track menu on the left" />
+  <img src=".github/assets/screenshot-ide.png" width="49%" alt="The TrenTorch in-browser editor: problem statement on the left, Python editor on the right, with Run and Submit buttons" />
 </p>
 
 </div>
 
 ---
 
+## About
+
+Most people learn ML frameworks by importing them. TrenTorch goes the other way: every operation traces back to raw NumPy, the architecture matches what production frameworks use, and there is no `import torch` anywhere in the curriculum. You know what `loss.backward()` does because you wrote it.
+
+There are two ways in, and they cover the same ground:
+
+| | [TrenTorch Web](https://trentorch.com) | TrenTorch CLI |
+|---|---|---|
+| **Where** | Your browser. Nothing to install. | Your terminal and Jupyter |
+| **What** | <!-- question-count -->1647<!-- /question-count --> coding problems across 12 topic areas | 20 modules that build a framework, from tensors to a capstone |
+| **How it runs** | Python in WebAssembly (Pyodide), graded instantly | Your own machine, on the CPU with NumPy |
+| **Progress** | Saved to your account | Saved locally under `user_data/` |
+| **Code** | [`TrenTorch_Web/`](TrenTorch_Web) (SvelteKit) | [`TrenTorch_CLI/`](TrenTorch_CLI) (Python) |
+
+Every problem has a statement, a theory section, a starter file, tests, and a reference solution you can open once you want to compare. A **Problem of the Day** features one new web question every day.
+
 > [!NOTE]
 > The CLI curriculum is our implementation of [TinyTorch](https://mlsysbook.ai/tinytorch) (Harvard CS249r), rebuilt and extended in our own style. The browser version is our own, built independently.
 
+---
+
 ## Quickstart
 
-**In the browser:** open [trentorch.com](https://trentorch.com), sign in with GitHub, Google, or email, and start a question. Nothing to install. Python runs in your browser (Pyodide) and your code is graded instantly.
+### In the browser
 
-**In your terminal:**
+Open [trentorch.com](https://trentorch.com), sign in with GitHub, Google, or email, and start a question.
+
+### In your terminal
 
 > [!IMPORTANT]
-> **Python 3.11.5 or newer is required** (3.11.5 is the oldest supported version; 3.11 to 3.13 are tested). Python 3.10 and 3.11.0 to 3.11.4 are no longer supported, because some of our dependencies have security fixes that only ship for 3.11.5 and up. Check yours with `python3 --version` (or `python --version` on Windows). `pip install` will refuse to install the CLI on an older Python.
+> **Python 3.11.5 or newer is required** (3.11 to 3.13 are tested). Older versions are not supported, because some dependencies only ship security fixes for 3.11.5 and up. Check yours with `python3 --version` (`python --version` on Windows). `pip install` refuses to install the CLI on an older Python.
 
 ```bash
 git clone https://github.com/TrenTorch/TrenTorch.git
@@ -73,7 +81,7 @@ tren module start 01
 
 </details>
 
-`tren setup` adds `tren` to your PATH, so later terminals just need `tren`, no activating first. The [command reference](TrenTorch_CLI/docs/command-reference.md) covers the rest (`tren tui`, `tren serve`, `tren milestone`, `tren benchmark`).
+`tren setup` adds `tren` to your PATH, so later terminals just need `tren`, with no activating first. The [command reference](TrenTorch_CLI/docs/command-reference.md) covers the rest (`tren tui`, `tren serve`, `tren milestone`, `tren benchmark`).
 
 <details>
 <summary>Run the web app locally</summary>
@@ -97,30 +105,11 @@ Sign-in uses Supabase. Copy `.env.example` to `.env` and fill in your own projec
 
 </details>
 
-## Why build it yourself
-
-Most people learn ML frameworks by importing them. We wanted to know how they work, so we built one. Every operation traces back to raw NumPy, the architecture matches what production frameworks use, and there is no `import torch` anywhere in the curriculum. You know what `loss.backward()` does because you wrote it.
-
-<table>
-  <tr>
-    <td valign="top" width="33%"><b>1. Pick a problem</b><br /><sub>Each one comes with a problem statement, a theory section and a starter file.</sub></td>
-    <td valign="top" width="33%"><b>2. Write the code</b><br /><sub>Python runs in your browser (Pyodide), or in your terminal with the CLI. Nothing to set up for the web version.</sub></td>
-    <td valign="top" width="33%"><b>3. Get graded</b><br /><sub>Tests run instantly, and a reference solution is there once you want to compare.</sub></td>
-  </tr>
-</table>
+---
 
 ## Curriculum
 
-The same ground, two ways:
-
-| | [TrenTorch Web](https://trentorch.com) | TrenTorch CLI |
-|---|---|---|
-| **Where** | Your browser | Your terminal and Jupyter |
-| **What** | <!-- question-count -->1647<!-- /question-count --> coding problems in 12 topic areas | 20 modules that build a framework, from tensors to a capstone |
-| **Progress** | Saved to your account | Saved locally under `user_data/` |
-| **Code** | [`TrenTorch_Web/`](TrenTorch_Web) (SvelteKit) | [`TrenTorch_CLI/`](TrenTorch_CLI) (Python) |
-
-A **Problem of the Day** features one new web question every day.
+What each version covers. Open a section for the detail.
 
 <details>
 <summary>Web: 12 topic areas and their tracks</summary>
@@ -171,6 +160,10 @@ As you progress, you unlock recreations of landmark ML results, run on your own 
 | 2018+ | MLPerf | Production-grade optimization |
 
 </details>
+
+---
+
+## Repository
 
 <details>
 <summary>Repository structure</summary>
@@ -227,6 +220,8 @@ flowchart TD
 
 </details>
 
+---
+
 ## Contributing
 
 Issues and pull requests are welcome. Start with the [contributing guide](TrenTorch_CLI/docs/CONTRIBUTING.md): open an issue first, and ask to be assigned before you start on it. CI has to be green and one review from someone other than the author is required to merge. The first-contribution bot greets you on your first PR. Code quality is tracked on [CodeFactor](https://www.codefactor.io/repository/github/trentorch/trentorch), where the repository is graded A+.
@@ -245,46 +240,20 @@ The maintainers, code owners first and then most active first (PRs plus issues).
   <tbody>
     <tr>
       <td align="center" valign="top" width="50.0%">
-        <a href="https://github.com/Shashank-Tripathi-07"><img src=".github/assets/avatars/Shashank-Tripathi-07-card.svg" width="209" height="197" alt="Rocky"/></a>
-        <br />
-        <sub><strong>Principal Maintainer &amp; Infrastructure Architect</strong></sub>
-        <br />
-        <sub>IIT Guwahati<br />Debugs autograd for fun, ships before sunrise</sub>
-        <br />
-        <sub>Issues: 18 &middot; PRs: 190</sub>
-        <br />
-        &nbsp;
-      </td>
-      <td align="center" valign="top" width="50.0%">
-        <a href="https://github.com/ShivtejG236"><img src=".github/assets/avatars/ShivtejG236-card.svg" width="209" height="197" alt="Shivtej Gaikwad"/></a>
-        <br />
-        <sub><strong>Maintainer &amp; Head of EngOps</strong></sub>
-        <br />
-        <sub>IIT Guwahati<br />Shows up, builds systems, moves on to the next thing</sub>
-        <br />
-        <sub>Issues: 6 &middot; PRs: 130</sub>
-        <br />
-        &nbsp;
-      </td>
-    </tr>
-  </tbody>
-  <tbody>
-    <tr>
-      <td align="center" valign="top" width="50.0%">
         <a href="https://github.com/maanas1234"><img src=".github/assets/avatars/maanas1234-card.svg" width="209" height="197" alt="Maanas Tyagi"/></a>
         <br />
-        <sub><strong>Maintainer &amp; Core Engineer</strong></sub>
+        <sub><strong>Principal Maintainer &amp; Core Engineer</strong></sub>
         <br />
         <sub>Catches bugs, builds solutions &amp; ships fast</sub>
         <br />
-        <sub>Issues: 14 &middot; PRs: 69</sub>
+        <sub>Issues: 14 &middot; PRs: 72</sub>
         <br />
         &nbsp;
       </td>
       <td align="center" valign="top" width="50.0%">
         <a href="https://github.com/aadityansha06"><img src=".github/assets/avatars/aadityansha06-card.svg" width="209" height="197" alt="Aadityansha"/></a>
         <br />
-        <sub><strong>Maintainer &amp; Growth Lead</strong></sub>
+        <sub><strong>Principal Maintainer &amp; Growth Lead</strong></sub>
         <br />
         <sub>Processor engineer, breathes Assembly &amp; CUDA</sub>
         <br />
@@ -305,13 +274,31 @@ The maintainers, code owners first and then most active first (PRs plus issues).
 Everyone else who has had a PR merged, most active first (PRs plus issues), or is credited as a `Co-authored-by:` on one. Want to show up here? Get a PR merged, or get credited as a co-author on someone else's: the first-contribution bot will say hello on your first PR, and this grid updates automatically after it merges. A closed-without-merging PR doesn't count, and neither does an issue on its own.
 
 <details>
-<summary>Show all 20 contributors</summary>
+<summary>Show all 23 contributors</summary>
 
 <div align="center">
 
 <table>
   <tbody>
     <tr>
+      <td align="center" valign="top" width="25.0%">
+        <a href="https://github.com/Shashank-Tripathi-07"><img src=".github/assets/avatars/Shashank-Tripathi-07.svg" width="96" height="96" alt="Shashank-Tripathi-07"/></a>
+        <br />
+        <b>Shashank-Tripathi-07</b>
+        <br />
+        <sub>Spots bugs, fixes them & contributes</sub>
+        <br />
+        <sub>Issues: 18 &middot; PRs: 190</sub>
+      </td>
+      <td align="center" valign="top" width="25.0%">
+        <a href="https://github.com/ShivtejG236"><img src=".github/assets/avatars/ShivtejG236.svg" width="96" height="96" alt="ShivtejG236"/></a>
+        <br />
+        <b>ShivtejG236</b>
+        <br />
+        <sub>Spots bugs, fixes them & contributes</sub>
+        <br />
+        <sub>Issues: 6 &middot; PRs: 130</sub>
+      </td>
       <td align="center" valign="top" width="25.0%">
         <a href="https://github.com/JashT14"><img src=".github/assets/avatars/JashT14.svg" width="96" height="96" alt="JashT14"/></a>
         <br />
@@ -327,6 +314,19 @@ Everyone else who has had a PR merged, most active first (PRs plus issues), or i
         <b>AllenGeorge08</b>
         <br />
         <sub>Spots bugs, fixes them &amp; contributes</sub>
+        <br />
+        <sub>Issues: 5 &middot; PRs: 5</sub>
+      </td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <td align="center" valign="top" width="25.0%">
+        <a href="https://github.com/TryingtobeingNikhil"><img src=".github/assets/avatars/TryingtobeingNikhil.svg" width="96" height="96" alt="TryingtobeingNikhil"/></a>
+        <br />
+        <b>TryingtobeingNikhil</b>
+        <br />
+        <sub>Spots bugs, fixes them & contributes</sub>
         <br />
         <sub>Issues: 5 &middot; PRs: 5</sub>
       </td>
@@ -348,10 +348,6 @@ Everyone else who has had a PR merged, most active first (PRs plus issues), or i
         <br />
         <sub>Issues: 2 &middot; PRs: 3</sub>
       </td>
-    </tr>
-  </tbody>
-  <tbody>
-    <tr>
       <td align="center" valign="top" width="25.0%">
         <a href="https://github.com/VrajVed"><img src=".github/assets/avatars/VrajVed.svg" width="96" height="96" alt="VrajVed"/></a>
         <br />
@@ -361,6 +357,10 @@ Everyone else who has had a PR merged, most active first (PRs plus issues), or i
         <br />
         <sub>Issues: 1 &middot; PRs: 2</sub>
       </td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
       <td align="center" valign="top" width="25.0%">
         <a href="https://github.com/KeuqS"><img src=".github/assets/avatars/KeuqS.svg" width="96" height="96" alt="KeuqS"/></a>
         <br />
@@ -388,10 +388,6 @@ Everyone else who has had a PR merged, most active first (PRs plus issues), or i
         <br />
         <sub>Issues: 0 &middot; PRs: 2</sub>
       </td>
-    </tr>
-  </tbody>
-  <tbody>
-    <tr>
       <td align="center" valign="top" width="25.0%">
         <a href="https://github.com/NaveenChandraAdhikari"><img src=".github/assets/avatars/NaveenChandraAdhikari.svg" width="96" height="96" alt="NaveenChandraAdhikari"/></a>
         <br />
@@ -401,6 +397,10 @@ Everyone else who has had a PR merged, most active first (PRs plus issues), or i
         <br />
         <sub>Issues: 1 &middot; PRs: 1</sub>
       </td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
       <td align="center" valign="top" width="25.0%">
         <a href="https://github.com/pendi1901"><img src=".github/assets/avatars/pendi1901.svg" width="96" height="96" alt="pendi1901"/></a>
         <br />
@@ -428,10 +428,6 @@ Everyone else who has had a PR merged, most active first (PRs plus issues), or i
         <br />
         <sub>Issues: 1 &middot; PRs: 1</sub>
       </td>
-    </tr>
-  </tbody>
-  <tbody>
-    <tr>
       <td align="center" valign="top" width="25.0%">
         <a href="https://github.com/abhay2geek"><img src=".github/assets/avatars/abhay2geek.svg" width="96" height="96" alt="abhay2geek"/></a>
         <br />
@@ -441,6 +437,10 @@ Everyone else who has had a PR merged, most active first (PRs plus issues), or i
         <br />
         <sub>Issues: 0 &middot; PRs: 1</sub>
       </td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
       <td align="center" valign="top" width="25.0%">
         <a href="https://github.com/bernalalexis-try"><img src=".github/assets/avatars/bernalalexis-try.svg" width="96" height="96" alt="bernalalexis-try"/></a>
         <br />
@@ -468,10 +468,6 @@ Everyone else who has had a PR merged, most active first (PRs plus issues), or i
         <br />
         <sub>Issues: 0 &middot; PRs: 1</sub>
       </td>
-    </tr>
-  </tbody>
-  <tbody>
-    <tr>
       <td align="center" valign="top" width="25.0%">
         <a href="https://github.com/mayuriphad"><img src=".github/assets/avatars/mayuriphad.svg" width="96" height="96" alt="mayuriphad"/></a>
         <br />
@@ -481,6 +477,10 @@ Everyone else who has had a PR merged, most active first (PRs plus issues), or i
         <br />
         <sub>Issues: 0 &middot; PRs: 1</sub>
       </td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
       <td align="center" valign="top" width="25.0%">
         <a href="https://github.com/MayurK-cmd"><img src=".github/assets/avatars/MayurK-cmd.svg" width="96" height="96" alt="MayurK-cmd"/></a>
         <br />
@@ -539,12 +539,14 @@ TrenTorch's CLI is our implementation, built on the curriculum and foundation of
 
 This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md). It applies in issues, pull requests, discussions, and on [trentorch.com](https://trentorch.com).
 
+---
+
 ## FAQ
 
 <details>
 <summary>Is TrenTorch free?</summary>
 
-Yes, for personal, educational, and noncommercial use, under the [PolyForm Noncommercial License 1.0.0](LICENSE). Commercial use is not covered. If you want to use it in a paid course or inside a company, get in touch at [rocky@trentorch.com](mailto:rocky@trentorch.com) or through [trentorch.com/contact](https://trentorch.com/contact).
+Yes, for personal, educational, and noncommercial use, under the [PolyForm Noncommercial License 1.0.0](LICENSE). Commercial use is not covered. If you want to use it in a paid course or inside a company, get in touch through [trentorch.com/contact](https://trentorch.com/contact).
 
 </details>
 
@@ -599,7 +601,13 @@ Open a [GitHub issue](https://github.com/TrenTorch/TrenTorch/issues) with steps 
 
 ---
 
+---
+
 <div align="center">
+
+<a href="https://vercel.com/oss"><img src="https://vercel.com/oss/program-badge-2026.svg" height="24" alt="Vercel OSS Program" /></a>
+
+<br />
 
 <b>Build it yourself. Understand it fully.</b>
 

@@ -13,16 +13,20 @@ An end-to-end computer vision pipeline for automated vehicle damage inspection, 
 
 ---
 
-## Awards & Publications
+## Research Summary, Awards & Publications
 
-- **Top 10 Products in AI Award 2022**: Automated car-damage estimation system achieving `97.69%` accuracy with automated damage-area localization and repair-cost estimation.
-- **Journal of Information and Telecommunication (Jun 2024)**: *"Powering AI-driven car damage identification based on the VeHIDE dataset"* · [DOI: 10.1080/24751839.2024.2367387](https://doi.org/10.1080/24751839.2024.2367387)
-- **IEEE KSE (Sep 2023)**: *"VehiDE Dataset: New dataset for Automatic vehicle damage detection in Car insurance"* (13,945 images, 32,000+ annotations across 8 damage categories) · [DOI: 10.1109/KSE59128.2023.10299490](https://doi.org/10.1109/KSE59128.2023.10299490)
+| Metric / Recognition | Result |
+| :--- | :--- |
+| **Damage Estimation Accuracy** | **`97.69%`** (automated damage-area localization & repair-cost estimation) |
+| **VehiDE Dataset Scale** | `13,945` vehicle images · `32,000+` instance annotations · `8` damage categories |
+| **Award** | **Top 10 Products in AI Award 2022** |
+| **Journal Publication** | *Journal of Information and Telecommunication* (Jun 2024) · [DOI](https://doi.org/10.1080/24751839.2024.2367387) |
+| **Conference Publication** | *IEEE KSE 2023* (Sep 2023) · [DOI](https://doi.org/10.1109/KSE59128.2023.10299490) · [Detection Code](https://github.com/christopherohit/KSE-2023) |
 
 ```bibtex
 @article{huynh2024powering,
   title={Powering AI-driven car damage identification based on the VeHIDE dataset},
-  author={Huynh, Nhan and others},
+  author={Huynh, Nhan T. and Hoang, Dung and Nguyen, Hien D.},
   journal={Journal of Information and Telecommunication},
   year={2024},
   month={jun},
@@ -32,7 +36,7 @@ An end-to-end computer vision pipeline for automated vehicle damage inspection, 
 
 @inproceedings{huynh2023vehide,
   title={VehiDE Dataset: New dataset for Automatic vehicle damage detection in Car insurance},
-  author={Huynh, Nhan and others},
+  author={Huynh, Nhan T. and Nguyen, Hien D. and Tran, Nguyen D. N.},
   booktitle={2023 15th International Conference on Knowledge and Systems Engineering (KSE)},
   year={2023},
   month={sep},

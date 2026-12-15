@@ -2,6 +2,10 @@
 
 <br>
 
+<img src="screenshots/icon.png" width="120" alt="SwiftSlate Icon" />
+
+<br>
+
 # SwiftSlate Desktop
 
 ### System-wide AI text transformation for Windows
@@ -13,6 +17,7 @@ Type a trigger like **`?fix`** at the end of any text, in any app, and watch it 
 [![Windows](https://img.shields.io/badge/Windows_10%2F11-0078D6?style=for-the-badge&logo=windows&logoColor=white)](#-getting-started)
 [![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](#%EF%B8%8F-tech-stack)
 [![License: MIT](https://img.shields.io/badge/MIT-blue?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/Musheer360/SwiftSlate-Desktop/ci.yml?branch=master&style=for-the-badge&label=CI)](https://github.com/Musheer360/SwiftSlate-Desktop/actions/workflows/ci.yml)
 
 <br>
 
@@ -34,6 +39,8 @@ Type a trigger like **`?fix`** at the end of any text, in any app, and watch it 
 
 - [Quick Demo](#-quick-demo)
 - [Features](#-features)
+- [App Screens](#-app-screens)
+- [Screenshots](#-screenshots)
 - [Getting Started](#-getting-started)
 - [Built-in Commands](#-built-in-commands)
 - [Supported AI Providers](#-supported-ai-providers)
@@ -89,6 +96,9 @@ Type, trigger, done. The AI response replaces your text directly in the same fie
 ### 🔑 Multi-Key Rotation
 Add multiple API keys for automatic round-robin rotation. If one key hits a rate limit, SwiftSlate seamlessly switches to the next.
 
+### 🖥️ Desktop-Native OLED UI
+Click the system tray icon to manage API keys, edit commands in a master-detail view, track 7-day usage, and tune settings. Automatically matches Windows Dark/Light mode and shuts down completely when closed — **zero idle RAM or CPU**.
+
 </td>
 <td width="50%">
 
@@ -98,12 +108,96 @@ Ships with Google Gemini, Groq, or connect **any OpenAI-compatible endpoint** �
 ### 🛠️ Two Command Types
 **AI commands** send text to your provider for intelligent transformation. **Text replacer commands** run locally and need no API key, except `?ip`, which performs a public-IP lookup.
 
-### 🔄 Hot Reload
-Edit your config or commands file and changes apply within 2 seconds — no restart needed.
+### 🔄 Event-Driven Hot Reload
+Edit `config.json` or `commands.json` directly or via the UI — changes apply instantly via Windows directory notifications (`FindFirstChangeNotificationW`) with zero background polling.
+
+### ⬆️ Built-in Auto-Updater
+Check for updates from Settings or the tray menu, or toggle background auto-update. Updates are **SHA-256 verified** against the CI-pinned manifest and syntax-checked before atomic install and seamless restart.
 
 </td>
 </tr>
 </table>
+
+<br>
+
+## 🖥️ App Screens
+
+Click the SwiftSlate icon in your system tray (or right-click for **Open / Pause / Check for Updates / Exit**) to launch the companion window:
+
+<table>
+<tr>
+<td width="25%" valign="top">
+
+#### 🏠 Dashboard
+- Live Active / Paused status & quick toggle
+- Clickable Provider, Model, Keys, Commands & Prefix overview
+- Monthly request count & favorite command
+- Interactive 7-day activity bar chart
+
+</td>
+<td width="25%" valign="top">
+
+#### 🔑 API Keys
+- Add new keys with live provider validation
+- Show/hide key input & Enter-to-add
+- Masked key list with rate-limit / invalid status tags
+- Direct link to get Gemini or Groq API keys
+
+</td>
+<td width="25%" valign="top">
+
+#### 📝 Commands
+- Master-detail split view with instant search
+- Live editor for AI, Text Replacer & Shell commands (`Ctrl+S` to save)
+- Read-only inspector for built-in commands
+- Prefix conflict guard prevents shadowed triggers
+
+</td>
+<td width="25%" valign="top">
+
+#### ⚙️ Settings
+- Provider & live-fetched Model dropdowns
+- Temperature & key delay sliders, spinner mode & trigger prefix
+- Start on Windows login & background auto-update toggles
+- JSON Export / Import backup & in-app update checker
+
+</td>
+</tr>
+</table>
+
+<br>
+
+## 📸 Screenshots
+
+<div align="center">
+
+**Dark Mode**
+
+<table>
+<tr>
+<td><img src="screenshots/dashboard.png" width="400" alt="Dashboard — Dark" /></td>
+<td><img src="screenshots/keys.png" width="400" alt="API Keys — Dark" /></td>
+</tr>
+<tr>
+<td><img src="screenshots/commands.png" width="400" alt="Commands — Dark" /></td>
+<td><img src="screenshots/settings.png" width="400" alt="Settings — Dark" /></td>
+</tr>
+</table>
+
+**Light Mode** *(follows Windows Light theme automatically)*
+
+<table>
+<tr>
+<td><img src="screenshots/dashboard_light.png" width="400" alt="Dashboard — Light" /></td>
+<td><img src="screenshots/keys_light.png" width="400" alt="API Keys — Light" /></td>
+</tr>
+<tr>
+<td><img src="screenshots/commands_light.png" width="400" alt="Commands — Light" /></td>
+<td><img src="screenshots/settings_light.png" width="400" alt="Settings — Light" /></td>
+</tr>
+</table>
+
+</div>
 
 <br>
 
@@ -210,7 +304,7 @@ SwiftSlate supports multiple API keys with intelligent rotation:
 
 ## ⚙️ Configuration
 
-All settings live in `%USERPROFILE%\.swiftslate\` and hot-reload automatically:
+All settings can be changed from the **Desktop UI** (click the tray icon) or directly in `%USERPROFILE%\.swiftslate\`, and hot-reload automatically:
 
 **config.json**
 ```json
@@ -221,7 +315,8 @@ All settings live in `%USERPROFILE%\.swiftslate\` and hot-reload automatically:
   "temperature": 0.5,
   "prefix": "?",
   "key_delay": 200,
-  "spinner": "animated"
+  "spinner": "animated",
+  "auto_update": false
 }
 ```
 
@@ -230,11 +325,12 @@ All settings live in `%USERPROFILE%\.swiftslate\` and hot-reload automatically:
 | `api_keys` | Array of API keys (supports multiple for rotation) |
 | `model` | Model name for your provider |
 | `provider` | `groq`, `gemini`, or `custom` |
-| `temperature` | Response creativity (0.0 = deterministic, 1.0 = creative) |
+| `temperature` | Response creativity (0.0 = deterministic, 2.0 = creative) |
 | `prefix` | Trigger prefix character (default: `?`) |
 | `endpoint` | Required for `custom` provider (e.g., `http://localhost:11434/v1`) |
 | `key_delay` | Milliseconds between dependent keystrokes (default: `200`). Decrease to `100` on fast machines for snappier response, increase to `300` on very slow machines if text replacement glitches. The spinner animation speed automatically scales with this value. |
 | `spinner` | Progress indicator mode: `animated` (default — spinning ◐◓◑◒), `static` (shows `[Processing...]` with zero animation keystrokes — the most reliable option for slow machines), or `off` (no visual feedback). |
+| `auto_update` | When `true`, automatically downloads, SHA-256 verifies, installs, and restarts on new releases in the background (default: `false` — notifies with a one-click **Update now** button instead). |
 
 > [!TIP]
 > The installer's model prompt fetches the **live** model list from Gemini/Groq using the key you enter, so newly released models show up immediately. If a `model` in `config.json` isn't one of the app's tuned defaults, SwiftSlate checks it against that same live catalog on load (and on every hot-reload) before falling back — so any model your key can access is usable, not just the curated ones. Only models the provider has explicitly retired are always replaced with the default.
@@ -338,7 +434,8 @@ This runs in the foreground with full logging — shows every keystroke match, A
 | 📖 | **Open Source** | The entire codebase is open for inspection under the MIT License. |
 | 🔑 | **Permissions** | Runs as a standard user process — no admin/elevated privileges required. |
 | 📋 | **Clipboard Safety** | SwiftSlate marks clipboard data it writes to avoid history/cloud sync where Windows honors those flags. Reading an active field requires Windows copy/paste automation, so sensitive fields may still be handled by the target app's normal clipboard path. |
-| ✅ | **Installer Integrity** | `install.ps1` pins the SHA-256 of `SwiftSlate.pyw`, `commands.json`, and the embedded Python runtime; CI fails the build if an app-file pin goes stale. Files are downloaded from GitHub raw first (no caching) with a jsDelivr CDN fallback; a hash mismatch is rejected rather than installed. |
+| ✅ | **Installer & Updater Integrity** | `install.ps1` pins the SHA-256 of `SwiftSlate.pyw`, `commands.json`, and the embedded Python runtime; CI fails the build if an app-file pin goes stale. Both the installer and built-in auto-updater download from GitHub raw first with a jsDelivr CDN fallback, reject any hash mismatch, and syntax-check `SwiftSlate.pyw` before replacing it. |
+| 🛡️ | **Local UI Security** | The on-demand UI server binds strictly to `127.0.0.1` on an ephemeral port, enforces single-use launch codes, per-session API tokens, strict `Host` & CSP headers, never sends raw API keys to the UI, and shuts down automatically when closed. |
 
 <br>
 
@@ -352,7 +449,9 @@ This runs in the foreground with full logging — shows every keystroke match, A
 <tr><td><strong>HTTP</strong></td><td><code>urllib</code> (zero external dependencies)</td></tr>
 <tr><td><strong>JSON</strong></td><td><code>json</code> (stdlib)</td></tr>
 <tr><td><strong>Concurrency</strong></td><td><code>threading</code> (API calls run off main thread)</td></tr>
-<tr><td><strong>Config Watch</strong></td><td>Polling mtime every 2 seconds (hot reload)</td></tr>
+<tr><td><strong>Config Watch</strong></td><td>Kernel event-driven (<code>FindFirstChangeNotificationW</code>, zero idle wakeups)</td></tr>
+<tr><td><strong>Desktop UI</strong></td><td>On-demand localhost HTTP + Edge/Chrome app window (zero idle RAM/CPU when closed)</td></tr>
+<tr><td><strong>Auto-Updater</strong></td><td>SHA-256 verified against CI-pinned <code>install.ps1</code>, atomic swap &amp; restart</td></tr>
 </table>
 
 > **Zero third-party dependencies** — uses only Python standard library and Windows APIs via ctypes.

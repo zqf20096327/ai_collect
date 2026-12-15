@@ -3,10 +3,10 @@
 # Awesome AI [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
 **A curated, hand-checked list of AI tools, MCP servers, agent skills and open models.**
-557 entries in 15 categories, 528 with a copy-paste setup command.
+572 entries in 15 categories, 549 with a copy-paste setup command.
 
-[![Entries](https://img.shields.io/badge/entries-557-6366f1?style=flat-square)](#-contents)
-[![Setup commands](https://img.shields.io/badge/setup%20commands-528-0ea5e9?style=flat-square)](SECURITY.md)
+[![Entries](https://img.shields.io/badge/entries-572-6366f1?style=flat-square)](#-contents)
+[![Setup commands](https://img.shields.io/badge/setup%20commands-549-0ea5e9?style=flat-square)](SECURITY.md)
 [![MCP server](https://img.shields.io/badge/MCP-server-84cc16?style=flat-square)](#-use-this-list-from-your-ai)
 [![Updated twice a week](https://img.shields.io/github/last-commit/YusufStar/awesome-ai?style=flat-square&label=updated)](CHANGELOG.md)
 [![Stars](https://img.shields.io/github/stars/YusufStar/awesome-ai?style=flat-square&color=f59e0b)](https://github.com/YusufStar/awesome-ai)
@@ -16,7 +16,7 @@
 
 [🌐 **Browse the website**](https://awesome-ai.yusufstar.com) · [🔌 Connect your AI](#-use-this-list-from-your-ai) · [📰 Changelog](CHANGELOG.md) · [🤝 Contribute](CONTRIBUTING.md) · [💖 Sponsor](https://github.com/sponsors/YusufStar)
 
-<sub>Last updated: 2026-12-13 · Every link checked by hand and by a weekly link checker.</sub>
+<sub>Last updated: 2026-12-14 · Every link checked by hand and by a weekly link checker.</sub>
 
 </div>
 
@@ -111,8 +111,8 @@ The server is read-only: it returns commands, and your agent shows them to you b
 | 🔎 | [Search & Research](#search--research) | 7 |
 | ✍️ | [Writing & Productivity](#writing--productivity) | 9 |
 | 🧑‍💻 | [Coding Agents & IDEs](#coding-agents--ides) | 25 |
-| 🔌 | [MCP Servers](#mcp-servers) | 145 |
-| 🧩 | [Agent Skills & Plugins](#agent-skills--plugins) | 78 |
+| 🔌 | [MCP Servers](#mcp-servers) | 152 |
+| 🧩 | [Agent Skills & Plugins](#agent-skills--plugins) | 86 |
 | 🤖 | [Agent Frameworks](#agent-frameworks) | 15 |
 | 🧠 | [Open Models & Local AI](#open-models--local-ai) | 19 |
 | 🛠️ | [LLM Developer Tools](#llm-developer-tools) | 20 |
@@ -426,6 +426,9 @@ Model Context Protocol servers that connect AI agents to browsers, code hosts, d
 - [GitKraken MCP Server](https://help.gitkraken.com/mcp/mcp-getting-started/) - GitKraken's local server for git operations, issues and pull requests across GitHub, GitLab, Jira and Azure DevOps, shipped with GitLens and the GitKraken CLI. `Freemium`
   - Claude Code: `claude mcp add -t stdio gitkraken gk mcp`
   - Homebrew: `brew install gitkraken-cli`
+- [GrowthBook MCP](https://github.com/growthbook/growthbook-mcp) - GrowthBook's server for creating and managing feature flags and experiments, with bundled GrowthBook skills and read and write passthrough to its API. `OSS`
+  - npx: `npx @growthbook/mcp`
+- [Optuna MCP](https://github.com/optuna/optuna-mcp) - The Optuna project's server that lets an agent run hyperparameter optimization studies, add trials, plot results and open the Optuna Dashboard. `OSS`
 
 ### Databases & Data
 
@@ -471,6 +474,8 @@ Model Context Protocol servers that connect AI agents to browsers, code hosts, d
 - [Appwrite MCP Server](https://github.com/appwrite/mcp) - Appwrite's hosted server for databases, users, functions, teams and storage, with a no-account mode that spins up a temporary project. `OSS`
   - Claude Code: `claude mcp add --transport http appwrite https://mcp.appwrite.io/`
   - Claude Code: `claude mcp add appwrite-zero -- uvx mcp-server-appwrite`
+- [Couchbase MCP Server](https://github.com/Couchbase-Ecosystem/mcp-server-couchbase) - Couchbase's server for querying and inspecting Capella or self-managed clusters, with SQL++ queries, schema inference, cluster health tools and a read-only mode. `OSS`
+- [InfluxDB 3 MCP Server](https://github.com/influxdata/influxdb3_mcp_server) - InfluxData's server for InfluxDB 3 Core, Enterprise, Cloud, Dedicated and Clustered, exposing SQL queries, schema discovery, writes and health checks with tool profiles. `OSS`
 
 ### Cloud & Infrastructure
 
@@ -534,6 +539,7 @@ Model Context Protocol servers that connect AI agents to browsers, code hosts, d
 - [Rootly MCP Server](https://github.com/rootlyhq/rootly-mcp-server) - Rootly's hosted server for incidents, alerts, on-call schedules, workflows, status pages and AI SRE investigations, split into toolsets to save context. `Paid`
   - Claude Code: `claude mcp add --transport http rootly https://mcp.rootly.com/mcp`
 - [VictoriaMetrics MCP Server](https://github.com/VictoriaMetrics/mcp-victoriametrics) - VictoriaMetrics' server for querying metrics, exploring labels and cardinality, testing alerting rules and searching embedded docs on a VictoriaMetrics instance. `OSS`
+- [Panther MCP Server](https://github.com/panther-labs/mcp-panther) - Panther's server for its cloud SIEM, letting an agent write and tune detections, query security logs in the data lake and triage alerts. `Paid`
 
 ### Productivity & Knowledge
 
@@ -591,6 +597,10 @@ Model Context Protocol servers that connect AI agents to browsers, code hosts, d
 - [GitBook MCP](https://gitbook.com/docs/docs-as-code/gitbook-mcp) - GitBook's official hosted server for creating sites, opening change requests and editing pages in GitBook. `Freemium`
   - Claude Code: `claude mcp add --transport http gitbook https://mcp.gitbook.com/mcp`
   - Codex: `codex mcp add gitbook --url https://mcp.gitbook.com/mcp`
+- [Discourse MCP](https://github.com/discourse/discourse-mcp) - Discourse's server for searching and reading forum topics, posts, users and chat, with opt-in writes, moderation, Data Explorer queries and admin toolsets. `OSS`
+  - npx: `npx -y @discourse/mcp@latest`
+- [Lara Translate MCP](https://github.com/translated/lara-mcp) - Translated's hosted server for Lara Translate, adding context-aware translation, language detection, translation memories and glossaries to an agent. `Freemium`
+  - Claude Code: `claude mcp add --transport http lara-translate https://mcp.laratranslate.com/v1`
 
 ### Design & Creative
 
@@ -746,6 +756,32 @@ Skill packs, plugins, subagents and rule files that teach coding agents new work
 - [DuckDB Skills](https://github.com/duckdb/duckdb-skills) - DuckDB's Claude Code plugin with skills to query databases and any data file, search DuckDB docs and search past Claude Code sessions. `OSS`
   - Claude Code: `/plugin marketplace add duckdb/duckdb-skills`
   - Claude Code: `/plugin install duckdb-skills@duckdb-skills`
+- [Apollo GraphQL Skills](https://github.com/apollographql/skills) - Apollo GraphQL's skills for Apollo Client, Server, iOS, Kotlin, Rover, GraphOS, Apollo MCP Server and GraphQL schema and operation design. `OSS`
+  - npx: `npx skills add apollographql/skills`
+  - Claude Code: `/plugin marketplace add apollographql/skills`
+  - Claude Code: `/plugin install apollo-skills@apollo-marketplace`
+- [MLflow Skills](https://github.com/mlflow/skills) - MLflow's skills for tracing, evaluating and improving AI agents with MLflow, from instrumenting code to trace analysis, metrics and evaluation. `OSS`
+  - npx: `npx skills add mlflow/skills`
+- [Mapbox Agent Skills](https://github.com/mapbox/mapbox-agent-skills) - Mapbox's skills for building map apps on web, iOS, Android and Flutter, covering performance, cartography, search, navigation, token security and migrations. `OSS`
+  - Claude Code: `/plugin marketplace add mapbox/mapbox-agent-skills`
+  - Claude Code: `/plugin install mapbox`
+  - npx: `npx skills add mapbox/mapbox-agent-skills`
+- [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) - Skills from the Chrome, Edge, Firefox and MDN teams that steer coding agents to current web platform features, with browser compatibility data and a legacy-code scan. `OSS`
+  - npx: `npx skills add GoogleChrome/modern-web-guidance`
+  - Claude Code: `/plugin marketplace add GoogleChrome/modern-web-guidance`
+  - Claude Code: `/plugin install modern-web-guidance@googlechrome`
+- [Agent Toolkit for AWS](https://github.com/aws/agent-toolkit-for-aws) - AWS's plugins of skills and AWS MCP Server setup for building and deploying on AWS, building agents on Bedrock and AgentCore, data analytics and DevSecOps. `OSS`
+  - Claude Code: `/plugin install aws-core@claude-plugins-official`
+  - Claude Code: `/plugin install aws-agents@claude-plugins-official`
+- [incident.io Skills](https://github.com/incident-io/skills) - incident.io's plugin that bundles its skills with the incident.io MCP server, for responding to incidents, on-call schedules and escalations, and writing investigation runbooks. `OSS`
+  - Claude Code: `/plugin install incident-io@claude-plugins-official`
+- [Canva Skills](https://github.com/canva-sdks/canva-skills) - Canva's skills on top of the Canva MCP server for creating, editing, resizing, autofilling and brand-checking designs such as social posts, flyers and ads. `OSS`
+  - Claude Code: `/plugin marketplace add canva-sdks/canva-skills`
+  - Claude Code: `/plugin install canva@canva-skills`
+- [Pydantic Skills](https://github.com/pydantic/skills) - Pydantic's plugins for adding Logfire observability and querying telemetry, building agents with Pydantic AI and its harness, and validating data with Pydantic. `OSS`
+  - Claude Code: `claude plugin marketplace add pydantic/skills`
+  - Claude Code: `claude plugin install logfire@pydantic-skills`
+  - Claude Code: `claude plugin install ai@pydantic-skills`
 
 ### Skill Managers & Directories
 
@@ -1072,46 +1108,4 @@ Text-to-image models, local image tools and AI image editing.
 - [Z-Image](https://github.com/Tongyi-MAI/Z-Image) - 6B image model from Alibaba Tongyi; Z-Image-Turbo generates in 8 steps and fits in 16 GB VRAM. `OSS`
   - pip: `pip install git+https://github.com/huggingface/diffusers`
 - [HunyuanImage-3.0](https://github.com/Tencent-Hunyuan/HunyuanImage-3.0) - Tencent's 80B-parameter MoE autoregressive multimodal image generation and editing model (needs multiple 80 GB GPUs); the community license excludes the EU, the UK and South Korea. `Free`
-- [FLUX.2 [dev]](https://huggingface.co/black-forest-labs/FLUX.2-dev) - Open-weight image model with text-to-image and multi-reference editing, useful for keeping characters and assets consistent. `Free` `NC`
-- [FLUX.2 [klein] 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) - Small, fast FLUX.2 variant that runs on consumer GPUs. `OSS`
-  - pip: `pip install git+https://github.com/huggingface/diffusers.git`
-- [Qwen-Image-Edit-2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) - Instruction-based image editing model for pose and outfit changes and variations that keep character identity. `OSS`
-  - pip: `pip install git+https://github.com/huggingface/diffusers`
-- [Z-Image-Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) - Fast few-step text-to-image model with a large LoRA ecosystem. `OSS`
-  - pip: `pip install git+https://github.com/huggingface/diffusers`
-  - Weights: `HF_XET_HIGH_PERFORMANCE=1 hf download Tongyi-MAI/Z-Image-Turbo`
-- [Pixel Art Style LoRA for Z-Image-Turbo](https://huggingface.co/tarn59/pixel_art_style_lora_z_image_turbo) - LoRA that pushes Z-Image-Turbo toward a clean pixel-art style; still needs grid snapping afterward. `OSS`
-
-### Local UIs & Toolkits
-
-- [ComfyUI](https://github.com/Comfy-Org/ComfyUI) - Node-graph engine and GUI for running image, video, 3D and audio diffusion models locally, with a desktop app and the optional paid Comfy Cloud. `OSS`
-  - comfy-cli: `pip install comfy-cli && comfy install`
-  - git: `git clone https://github.com/Comfy-Org/ComfyUI.git`
-- [InvokeAI](https://github.com/invoke-ai/InvokeAI) - Polished local creative app with a unified canvas for generation, inpainting and outpainting, plus node workflows. `OSS`
-  - Docker: `docker run --runtime=nvidia --gpus=all --volume invokeai-data:/invokeai --publish 127.0.0.1:9090:9090 ghcr.io/invoke-ai/invokeai`
-- [Krita AI Diffusion](https://github.com/Acly/krita-ai-diffusion) - Krita plugin that adds generation, inpainting, live painting, regions and upscaling, using a local or cloud ComfyUI backend. `OSS`
-- [SwarmUI](https://github.com/mcmonkeyprojects/SwarmUI) - Modular web UI that pairs a simple generate tab with a full ComfyUI backend for image and video models. `OSS`
-  - git: `git clone https://github.com/mcmonkeyprojects/SwarmUI`
-- [WanGP](https://github.com/deepbeepmeep/WanGP) - Low-VRAM web UI for running open video and image models (Wan, Hunyuan, LTX, FLUX, Qwen) on consumer GPUs. `Free`
-  - git: `git clone https://github.com/deepbeepmeep/Wan2GP.git`
-- [Diffusers](https://github.com/huggingface/diffusers) - Hugging Face's Python library of pipelines for open image, video and audio diffusion models. `OSS`
-  - pip: `pip install --upgrade diffusers[torch]`
-  - conda: `conda install -c conda-forge diffusers`
-- [AI Toolkit](https://github.com/ostris/ai-toolkit) - Training suite with a UI for fine-tuning LoRAs on open image and video models. `OSS`
-  - git: `git clone https://github.com/ostris/ai-toolkit.git`
-- [ComfyUI-seamless-tiling](https://github.com/spinagon/ComfyUI-seamless-tiling) - ComfyUI nodes that make generated images tile seamlessly on X, Y or both axes, for terrain and background textures. `OSS`
-
-### Image Editing, Background Removal & Upscaling
-
-- [Photoroom](https://www.photoroom.com) - Background remover and AI product-photo editor for e-commerce, with batch editing and a REST API. `Freemium`
-- [Clipdrop](https://clipdrop.co) - Web toolset for background removal and replacement, cleanup/object removal, uncrop, relighting and upscaling (now owned by Jasper). `Freemium`
-- [rembg](https://github.com/danielgatis/rembg) - CLI, Python library and HTTP server for background removal using local models (BiRefNet, ISNet, U2-Net, SAM and others). `OSS`
-  - pip: `pip install "rembg[cpu,cli]"`
-  - Docker: `docker run -v .:/data danielgatis/rembg i /data/input.png /data/output.png`
-- [BiRefNet](https://github.com/ZhengPeng7/BiRefNet) - High-resolution segmentation model widely used for precise background removal and matting. `OSS`
-- [Upscayl](https://github.com/upscayl/upscayl) - Free desktop image upscaler for Windows, macOS and Linux based on Real-ESRGAN and Vulkan. `OSS`
-  - Homebrew: `brew install --cask upscayl`
-- [Topaz Labs](https://www.topazlabs.com) - Desktop and web apps (Topaz Photo, Gigapixel, Topaz Video) for AI upscaling, denoising and restoring photos and footage. `Paid`
-- [chaiNNer](https://github.com/chaiNNer-org/chaiNNer) - Node-based batch image pipeline for running upscaling models (ESRGAN family and others) on concept art and textures, not pixel art. `OSS`
-- [ComfyUI-RMBG](https://github.com/1038lab/ComfyUI-RMBG) - ComfyUI nodes bundling BiRefNet, RMBG, SAM and other matting models for transparent-sprite output inside workflows. `OSS`
-  - ComfyUI: `comfy node install 
+- [FLUX.2 [dev]](https://huggingface.co/black-forest-labs/FLUX.2-dev)

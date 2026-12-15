@@ -11,7 +11,7 @@ This module aims to provide a production-ready, secure, and scalable deployment 
 
 ```hcl
 module "langfuse" {
-  source = "github.com/langfuse/langfuse-terraform-aws?ref=1.2.14"
+  source = "github.com/langfuse/langfuse-terraform-aws?ref=1.2.15"
 
   domain = "langfuse.example.com"
 
@@ -40,11 +40,11 @@ module "langfuse" {
   cache_instance_count = 2
 
   # Optional: Configure Langfuse Helm chart version
-  langfuse_helm_chart_version = "2.3.2"
+  langfuse_helm_chart_version = "2.4.0"
 
   # Optional: Pin the Langfuse application version. Defaults to the latest
   # release at the time this module version was published.
-  app_version = "4.94.0"
+  app_version = "4.98.0"
   
   # Optional: Activate additional log tables in ClickHouse. Will increase EFS costs, but may aid in debugging.
   enable_clickhouse_log_tables = false  # Set to true to have additional logs.
@@ -172,7 +172,7 @@ If you already have a VPC and want to deploy Langfuse into it, you can provide t
 
 ```hcl
 module "langfuse" {
-  source = "github.com/langfuse/langfuse-terraform-aws?ref=1.2.14"
+  source = "github.com/langfuse/langfuse-terraform-aws?ref=1.2.15"
 
   domain = "langfuse.example.com"
 
@@ -288,7 +288,7 @@ off by default. See the
 ```hcl
 module "langfuse" {
   # ...
-  app_version = "4.94.0" # or newer
+  app_version = "4.98.0" # or newer
 
   enable_ai_features   = true
   ai_features_provider = "bedrock"
@@ -424,7 +424,7 @@ For example, to increase ClickHouse Keeper resources:
 
 ```hcl
 module "langfuse" {
-  source = "github.com/langfuse/langfuse-terraform-aws?ref=1.2.14"
+  source = "github.com/langfuse/langfuse-terraform-aws?ref=1.2.15"
 
   domain = "langfuse.example.com"
 
@@ -459,7 +459,7 @@ The module deploys the Langfuse Helm chart v2 (`langfuse_helm_chart_version`), w
 ```hcl
 module "langfuse" {
   # ...
-  app_version = "4.94.0"
+  app_version = "4.98.0"
 }
 ```
 
@@ -579,8 +579,8 @@ A destroy that appears stuck is usually just working through these — do **not*
 | postgres_deletion_protection      | Whether deletion protection is enabled on the Aurora PostgreSQL cluster                                                                                  | bool         | false                                                                                |    no    |
 | cache_node_type                   | ElastiCache node type                                                                                                                                    | string       | "cache.t4g.small"                                                                    |    no    |
 | cache_instance_count              | Number of ElastiCache instances                                                                                                                          | number       | 1                                                                                    |    no    |
-| langfuse_helm_chart_version       | Version of the Langfuse Helm chart to deploy; AI features need >= 2.1.0, AI gateway needs >= 2.3                                                                         | string       | "2.3.2"                                                                              |    no    |
-| app_version                       | Langfuse application version (Docker image tag) to deploy. Defaults to the latest release at the time this module version was published.                 | string       | "4.94.0"                                                                             |    no    |
+| langfuse_helm_chart_version       | Version of the Langfuse Helm chart to deploy; AI features need >= 2.1.0, AI gateway needs >= 2.3                                                                         | string       | "2.4.0"                                                                              |    no    |
+| app_version                       | Langfuse application version (Docker image tag) to deploy. Defaults to the latest release at the time this module version was published.                 | string       | "4.98.0"                                                                             |    no    |
 | langfuse_cpu                      | CPU allocation for Langfuse containers                                                                                                                   | string       | "2"                                                                                  |    no    |
 | langfuse_memory                   | Memory allocation for Langfuse containers                                                                                                                | string       | "4Gi"                                                                                |    no    |
 | langfuse_web_replicas             | Number of replicas for Langfuse web container                                                                                                            | number       | 1                                                                                    |    no    |
@@ -608,6 +608,7 @@ A destroy that appears stuck is usually just working through these — do **not*
 | redis_multi_az                    | Multi availability zone enabled for the redis cluster                                                                                                    | bool         | false                                                                                |    no    |
 | redis_snapshot_retention_limit    | Days of automatic Redis snapshots to keep (0 disables backups)                                                                                           | number       | 1                                                                                    |    no    |
 | redis_snapshot_window             | Daily UTC window for the automatic Redis snapshot                                                                                                        | string       | "03:00-04:00"                                                                        |    no    |
+| s3_expiration_rules               | Lifecycle rules that delete objects under a prefix after `days`, and their noncurrent versions after `noncurrent_days` (default 1)                      | list(object) | []                                                                                   |    no    |
 | enable_code_based_eval_executors  | Create isolated Lambda executors and configure Langfuse code evals                                                                                        | bool         | false                                                                                |    no    |
 | code_based_eval_vpc_cidr          | Deprecated 1.1.1 name for isolated_execution_vpc_cidr, still honoured                                                                                       | string       | null                                                                                 |    no    |
 | isolated_execution_vpc_cidr       | CIDR for the shared isolated VPC that runs untrusted code (code evaluators and the agent sandbox)                                                         | string       | "10.1.0.0/24"                                                                        |    no    |

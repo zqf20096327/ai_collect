@@ -67,6 +67,10 @@ Already use ChatGPT, Claude or another provider? [Pick an AI](#pick-an-ai). You 
 | A wrong answer | Ask the tutor for a hint. The mistakes notebook brings the problem back after 1, 3, 7, 16 and 35 days. |
 | Time for a full run | Take a timed mock exam. Open the topic report and practice what you missed. |
 
+**Keep your place.** Tap *Ask on the side* to unpack a step while the tutor keeps going. Save a useful detour
+as its own chat. Search your chat history to preview the surrounding messages and jump back to the explanation.
+Try asking *“When can I study for 45 minutes tomorrow?”* [How the assistant uses your calendar](docs/FEATURES.md#talking-to-aula).
+
 **Find sources in chat.** Select the globe, type a topic and choose Web + Reddit, Web only, YouTube, Reddit,
 social posts or academic papers. Open the source to check it. Select up to five links across searches and add
 them to your draft. You can do this without an AI model. For videos, Aula distinguishes public captions from a description.
@@ -74,6 +78,11 @@ them to your draft. You can do this without an AI model. For videos, Aula distin
 **Build an illustrated course.** Open **New course → Find images and sources**. Choose a diagram from Wikimedia
 Commons, check the credit, then add a paper or a video alongside it. A video description is identified as such
 when no captions are available. With web research enabled, the lesson author can also find a picture by topic.
+
+**Ask about a diagram from your teacher.** Add the PDF or photo when you create the course. Mark teacher
+materials as official and try “Explain the arrows in the figure on page 4.” A vision model can inspect that
+page. A text model can use its captions and recognized text. Aula can keep a cited copy or crop in the lesson
+for offline review. On desktop, mark a map, labeled figure or data structure to attach a preview to a question.
 
 **Ask for a simulation directly in chat.** Try “Simulate a train journey. Let me vary time from 0 to 4 hours
 and speed from 60 to 100 km/h to see the distance.” Move one control at a time. Small local models get a
@@ -97,9 +106,13 @@ Try a lever, a solution, sound waves, a garden or compound growth. You can also 
   </picture>
 </p>
 
-**Make an interactive page.** Try “Make an interactive page showing how sunlight powers a lamp.” Explore
-the steps and match each explanation to its illustration. On desktop choose **Save HTML page** to take a
-self-contained activity offline. Aula supplies the layout, controls and artwork. Models only supply structured data.
+**[Build an offline website](docs/LABS.md#build-an-offline-website).** Ask “Make a three-page interactive website about
+the water cycle.” Move between chapters and check your answers. Or combine 2–6 experiments in the lab.
+On desktop, save one HTML file or export separate HTML, CSS and JavaScript files in a ZIP. Open `index.html` after unzipping.
+
+**[Choose what the tutor remembers](docs/MEMORY.md).** Keep your usual preferences, add notes for one course or set a
+focus for 24 hours or a week. In **Settings → What Aula remembers**, try a question to see which notes the tutor
+would use and why. Personalizing new courses is optional and starts off.
 
 **Aula always on.** In the inbox, see what’s running, stop a check, or choose how many notifications and
 follow-ups to allow. Today can suggest a lesson that fits between your classes. Review the time before saving it.
@@ -274,6 +287,10 @@ OpenCode works too, if it's installed and signed in. More detail: [docs/FEATURES
   - what the AI needs for each task goes to the AI provider you picked (nothing does if you use a local model);
   - when you choose *Show GPU offers*, Aula asks VRAMfarm for its public catalog. VRAMfarm receives the connection’s IP
     address. A later inference request through a rental tunnel sends its prompts and included course material to your rented server.
+  - *Manage my instances* in Aula Desktop optionally uses a VRAMfarm API token to check your balance, account readiness,
+    instance IDs, states and charges. Stopping an instance requires a separate confirmation. Aula keeps the token in memory
+    while this section is open and sends it only to VRAMfarm’s management API. No token goes to a model or paired device.
+    Checking or changing Ollama memory through your tunnel uses the model name and, for a preload, your chosen context size.
   - With web search on, the globe in chat sends the terms you submit to Exa, or to YouTube for video searches.
     You can select DuckDuckGo instead. The search box starts empty and keeps your chat draft separate.
     AI searches use DuckDuckGo unless you enable *Use Exa and YouTube with AI* in *Privacy and data*.

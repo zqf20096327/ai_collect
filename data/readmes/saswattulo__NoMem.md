@@ -70,6 +70,7 @@ pgvector runs vector search in the database when it is installed. See
 ```bash
 nomem serve --db memory.db                                   # HTTP API on :8420
 claude mcp add nomem -- uvx nomem-mcp                         # MCP for Claude Code
+nomem inspect --db memory.db                                 # read-only browser UI on :8421
 ```
 
 ```python
@@ -83,6 +84,28 @@ session = NoMemSession(svc, "chat-42", user_id="saswat")  # Runner.run(agent, te
 Adapters exist for the Claude API, OpenAI Agents SDK, LangChain, LangGraph,
 LlamaIndex and CrewAI. See [Framework adapters](https://saswattulo.github.io/NoMem/frameworks/) and
 [HTTP API and MCP](https://saswattulo.github.io/NoMem/server/).
+
+From JS/TS, use [`nomem-sdk`](packages/nomem-sdk) against `nomem serve`:
+
+```ts
+import { NoMemClient } from "nomem-sdk";
+
+const nomem = new NoMemClient({ baseUrl: "http://localhost:8420", userId: "u1" });
+await nomem.addMessage("I live in Pune.");
+const ctx = await nomem.context({ query: "where do I live?" });
+```
+
+### Docker
+
+```bash
+docker run -p 8420:8420 -v nomem-data:/data ghcr.io/saswattulo/nomem:latest
+```
+
+or `docker compose up` from a checkout. The image stores its SQLite file in
+`/data` (override with `NOMEM_DB`) and defaults to `nomem serve`; pass a
+different command to run the MCP server instead, e.g.
+`docker run -v nomem-data:/data ghcr.io/saswattulo/nomem:latest mcp --transport stdio`.
+Set `NOMEM_API_KEY` before exposing it beyond localhost.
 
 ## Results
 
@@ -111,7 +134,7 @@ aware slots, contradiction rules, thread safety/WAL, server tenancy, fuzz/
 stress fixes), `mem0ai` 2.2.1; NoMem rows measured 2026-12-12, Mem0
 `infer=True` 2026-11-30.
 
-| Scaling, one user with 100,000 messages | Before (main, 2026-12-01) | 0.4.0 |
+| Scaling, one user with 100,000 messages | Before the scaling fixes | Current |
 | --- | --- | --- |
 | `search(k=10)` p50 / p95 | 93 / 202 ms | **34 / 59 ms** |
 | `build_context()` p50 / p95 | 215 / 342 ms | **55 / 78 ms** |

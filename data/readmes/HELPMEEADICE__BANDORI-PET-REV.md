@@ -33,6 +33,8 @@ QQ群：1033517952
 - ⚡ **Neocari 原生渲染** — Rust + wgpu，支持模型动作、表情、物理与口型。
 - 🧍 **VRM 3D 桌宠** — Rust + wgpu 正面正交渲染，支持 MToon、VRMA 动作，以及头发、裙摆和衣饰的弹簧骨骼物理；可直接导入 `.vrm`。详见 [VRM 使用说明](docs/VRM_DESKTOP_PET.md)。
 - 💬 **LLM 角色扮演 + 好感度记忆系统** — 接入大语言模型，每个角色都有专属 System Prompt，支持中日英多语言 + 动作标签。交互越多角色越了解你，好感度影响情绪和回复风格，支持人设方案保存/切换。
+- **屏幕感知主动搭话** — 需要支持图片输入的模型；纯文本主模型请搭配辅助视觉模型。明确开启后，原图仅发给所选读图模型；无法读取图片会提示检查模型与接口，辅助路线失败不会改送主模型。“立即测试”保存后可能产生费用，原卡片显示结果。主动短句以漫画式气泡临时显示在桌宠旁，点击即可接话，不需要开启常驻输入窗。截图隐私选项和场景规则可在卡片内展开调整。Windows 在截图、发送与展示前检查活动会话、解锁状态与输入桌面，无法确认时停止。Linux/macOS 保留原有能力，不提供本轮新增的 Windows 锁屏安全保证。
+- 数据迁移只导出已保存的屏幕感知设置和主／辅助模型接收方，不会因导出而应用草稿或运行测试。导入时，配置保存成功后才导入好感度与记忆；若这一步失败，可单独重试，不覆盖之后修改的配置。
 - 🎨 **像素风桌面宠物** — 也可以切成像素小人的形态，CPU 友好，可爱不减！
 - 🎵 **节奏蹦迪** — 在“设置 → 显示设置”开启，角色就会跟随 Windows 默认播放设备的音乐像弹簧一样纵向压缩、拉伸，重拍压扁、拉伸回弹带余振；宽度与窗口位置不变，支持 Live2D 和像素模式，拖动时暂停，安静后恢复原比例。默认关闭，无需额外依赖。
 - 🌓 **Fluent Design 设置面板** — 暗色/亮色主题切换，图形化选角选装界面。支持简中、繁中、英文、日文、葡萄牙语、西班牙语、法语、德语、俄语 i18n 国际化。
@@ -59,10 +61,21 @@ QQ群：1033517952
 ### 2. 克隆仓库
 
 ```bash
-git clone --recurse-submodules https://github.com/HELPMEEADICE/BANDORI-PET-REV.git
+git clone --single-branch --branch revue_starlight --recurse-submodules https://github.com/HELPMEEADICE/BANDORI-PET-REV.git
 cd BANDORI-PET-REV
 cargo build --release --manifest-path native/pet_backend/Cargo.toml -p bandori-pet-native -p pet-assets --locked
 ```
+
+### 可选 DLC · 少女☆歌剧 Revue Starlight -Re LIVE-
+
+首次启动向导只下载 BanG Dream! 模型。点击设置左上角的图标切换至 Revue Starlight，在「下载管理」中按角色下载或更新 [ModelScope 模型包](https://modelscope.cn/datasets/HELPMEEADICE/Revue-Starlight-Live2D)。程序会将模型保存到数据目录的 `revue_starlight_models/` 并自动重新扫描。进入「角色列表」点击「添加 Live2D 模型」，按学校、角色、服装选择。两作可以同屏，切换主题不会移除已添加的角色。
+
+- 人设选自 [POSITION ZERO](https://github.com/HELPMEEADICE/POSITION-ZERO)，按 [CC BY-SA 4.0](revue_starlight_characters/LICENSE) 授权。
+- DLC 收录六个校组的 32 位舞台少女，共 1,019 套造型。部分服装没有原始名称，使用按画面整理的描述。
+- 每位角色一个包，使用名字的全小写罗马字，例如 `karen.zst` 和 `hikari.zst`。两作的 `maya.zst`、`rui.zst` 同名，请分别保留在各自目录。
+- Poppin’Party 和 RAISE A SUILEN 的 15 套联动造型已合并到本地 `models/` 下对应的十个角色包里。GitHub 不提供模型下载。
+- `revue_starlight_outfit.json` 和 `revue_starlight_band.json` 记录服装和学校。人设、头像与参考音频分别位于 `revue_starlight_characters/` 和 `revue_starlight_audio_reference/`。参考音频的来源编号见 `sources.json`。TTS 选择「跟随当前角色」即可使用。
+- 本地重新打包需要 `zstandard` 和 `opencc-python-reimplemented`。在项目根目录执行 `python tools/build_revue_starlight.py <资源根目录> <人设根目录>`。脚本会更新本地的十个联动角色包，请先备份自行修改的模型。
 
 ### 3. 下载模型文件（必需！）
 

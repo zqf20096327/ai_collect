@@ -2,7 +2,7 @@
 
 <h1>Hermes Blind</h1>
 
-<img src="assets/hermes-blind-banner.jpg" alt="Hermes Blind — a winged guide in a blindfold travelling toward an illuminated doorway" width="960" />
+<img src="https://raw.githubusercontent.com/hermes-labs-ai/hermes-blind/main/assets/hermes-blind-banner.jpg" alt="Hermes Blind — a winged guide in a blindfold travelling toward an illuminated doorway" width="960" />
 
 <p><strong>Recover the original goal of a long coding-agent session before the context around it gets noisy.</strong></p>
 
@@ -14,8 +14,8 @@
 <a href="https://pypi.org/project/hermes-blind/"><img alt="PyPI version" src="https://img.shields.io/pypi/v/hermes-blind.svg"></a>
 <a href="https://pypi.org/project/hermes-blind/"><img alt="Python versions" src="https://img.shields.io/pypi/pyversions/hermes-blind.svg"></a>
 <a href="https://github.com/hermes-labs-ai/hermes-blind/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/hermes-labs-ai/hermes-blind/actions/workflows/ci.yml/badge.svg"></a>
-<a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-green.svg"></a>
-<a href="EVALUATION.md"><img alt="Status: experimental" src="https://img.shields.io/badge/status-experimental-orange.svg"></a>
+<a href="https://github.com/hermes-labs-ai/hermes-blind/blob/main/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-green.svg"></a>
+<a href="https://github.com/hermes-labs-ai/hermes-blind/blob/main/EVALUATION.md"><img alt="Status: experimental" src="https://img.shields.io/badge/status-experimental-orange.svg"></a>
 </p>
 
 </div>
@@ -84,8 +84,26 @@ exact session:
 hermes-blind apply --session /path/to/session.jsonl --format auto --turn 9 --out recovery.md
 ```
 
-Replace `9` with the turn you want to label in the anchor. Review
-`recovery.md` before reusing it in another session or sharing it.
+Replace `9` with the turn you want to label in the anchor. Check
+`stated_goal` against the first human request before reusing it.
+
+**Using Codex with AGENTS.md?** In three Codex CLI 0.162.1 examples,
+the 0.4.1 release selected a workspace heading, included an attachment
+path, or missed a request starting with `<plan>`. If the anchor is wrong,
+keep it private and check the transcript directly.
+
+To try the fix without replacing your installation, use
+[uv](https://docs.astral.sh/uv/) with this pinned source revision.
+The first run downloads and builds the package. Processing stays local.
+
+```bash
+uvx --from 'hermes-blind @ https://github.com/hermes-labs-ai/hermes-blind/archive/c6367d2a44eedad9ca6e147846e15b5cc82c5afd.zip' \
+  hermes-blind apply --session /path/to/session.jsonl --format auto --turn 9
+```
+
+The command prints the anchor in your terminal. This revision uses Codex’s
+per-part labels when available. In older logs without labels, a pasted copy
+of a complete workspace instruction block can look identical to injected context.
 
 From the project directory for an active Claude Code or Codex session:
 
@@ -96,7 +114,7 @@ hermes-blind apply   --latest   --format auto   --turn 9   --out recovery.md
 Blind prints the session file it selected to stderr and writes an inspectable anchor to `recovery.md`.
 The anchor can contain sensitive text from the first user turn. Keep it in a
 private directory and review it before sharing or adding it to another agent
-session. See the [security policy](SECURITY.md) for file and host boundaries.
+session. See the [security policy](https://github.com/hermes-labs-ai/hermes-blind/blob/main/SECURITY.md) for file and host boundaries.
 
 A generated anchor looks like:
 
@@ -203,7 +221,7 @@ gemini extensions install https://github.com/hermes-labs-ai/hermes-blind --ref v
 
 Important boundary: **Gemini CLI can host the Hermes Blind skill, but Hermes Blind does not currently recover Gemini session logs.** From Gemini, the skill can operate on a Claude Code or Codex session you name.
 
-For packaging details, see the [Claude marketplace manifest](.claude-plugin/marketplace.json), [Codex marketplace manifest](.agents/plugins/marketplace.json), [Gemini extension manifest](gemini-extension.json), and [Claude plugin notes](claude-plugin/README.md).
+For packaging details, see the [Claude marketplace manifest](https://github.com/hermes-labs-ai/hermes-blind/blob/main/.claude-plugin/marketplace.json), [Codex marketplace manifest](https://github.com/hermes-labs-ai/hermes-blind/blob/main/.agents/plugins/marketplace.json), [Gemini extension manifest](https://github.com/hermes-labs-ai/hermes-blind/blob/main/gemini-extension.json), and [Claude plugin notes](https://github.com/hermes-labs-ai/hermes-blind/blob/main/claude-plugin/README.md).
 
 ## Evidence-bound evaluation prompts
 
@@ -255,11 +273,11 @@ python -m hermes_blind.evidence --latest
 
 The envelope adds observability around the same extraction: tool version, input hash, parsing findings, exit status, and other run metadata.
 
-See [EVALUATION.md](EVALUATION.md) for implementation and evaluation details.
+See [EVALUATION.md](https://github.com/hermes-labs-ai/hermes-blind/blob/main/EVALUATION.md) for implementation and evaluation details.
 
 ## Results
 
-In a nine-session internal audit, the default goal-set anchor represented **40 of 66** pre-listed goals, compared with **7 of 66** for the earlier first-sentence heuristic. See [EVALUATION.md](EVALUATION.md) for the method and full results.
+In a nine-session internal audit, the default goal-set anchor represented **40 of 66** pre-listed goals, compared with **7 of 66** for the earlier first-sentence heuristic. See [EVALUATION.md](https://github.com/hermes-labs-ai/hermes-blind/blob/main/EVALUATION.md) for the method and full results.
 
 ## Privacy
 
@@ -271,12 +289,12 @@ Review generated recovery artifacts before sharing them outside the environment 
 
 ## Documentation
 
-- [Evaluation and limitations](EVALUATION.md)
-- [Intent and project framing](INTENT.md)
-- [Changelog](CHANGELOG.md)
-- [Contributing](CONTRIBUTING.md)
-- [Citation metadata](CITATION.cff)
-- [License](LICENSE)
+- [Evaluation and limitations](https://github.com/hermes-labs-ai/hermes-blind/blob/main/EVALUATION.md)
+- [Intent and project framing](https://github.com/hermes-labs-ai/hermes-blind/blob/main/INTENT.md)
+- [Changelog](https://github.com/hermes-labs-ai/hermes-blind/blob/main/CHANGELOG.md)
+- [Contributing](https://github.com/hermes-labs-ai/hermes-blind/blob/main/CONTRIBUTING.md)
+- [Citation metadata](https://github.com/hermes-labs-ai/hermes-blind/blob/main/CITATION.cff)
+- [License](https://github.com/hermes-labs-ai/hermes-blind/blob/main/LICENSE)
 
 ## More from Hermes Labs
 
@@ -286,6 +304,6 @@ Review generated recovery artifacts before sharing them outside the environment 
 - [Hermeneutic](https://github.com/hermes-labs-ai/hermeneutic) — Reuse correction evidence and gate recurring epistemic drift.
 - [zer0dex](https://github.com/hermes-labs-ai/zer0dex) — Local agent recall without burdening the context window.
 
-Apache-2.0 License. See [LICENSE](LICENSE).
+Apache-2.0 License. See [LICENSE](https://github.com/hermes-labs-ai/hermes-blind/blob/main/LICENSE).
 
 To support Hermes Labs’ open-source maintenance, visit [GitHub Sponsors](https://github.com/sponsors/hermes-labs-ai?metadata_source=hermes-blind-readme).

@@ -25,9 +25,11 @@ need no network once the model is downloaded. Web support is experimental.
 | Structured output | JSON constrained to a schema | [Structured output](https://llamadart.leehack.com/docs/guides/generation-and-streaming#structured-json-output) |
 | Tool calling | Function calls driven by the model's chat template | [Tool calling](https://llamadart.leehack.com/docs/guides/tool-calling) |
 | Vision and audio input | Images and audio with multimodal models | [Multimodal](https://llamadart.leehack.com/docs/guides/multimodal) |
+| LFM3 GGUF | LFM3-1.7B text and LFM3-VL-2B still-image OCR checked on macOS arm64 CPU | [Support matrix](https://llamadart.leehack.com/docs/platforms/support-matrix#features-by-runtime) |
+| Inkling 2 Mini GGUF | Text and still-image OCR checked on macOS arm64 CPU | [Support matrix](https://llamadart.leehack.com/docs/platforms/support-matrix#features-by-runtime) |
 | Projector image-token budget | Minimum and maximum resize budgets for supported native llama.cpp vision projectors | [Multimodal](https://llamadart.leehack.com/docs/guides/multimodal) |
 | Embeddings and reranking | Vectors for search and retrieval (RAG) | [Embeddings](https://llamadart.leehack.com/docs/guides/embeddings) |
-| Speech | Speech to text, live transcription and text to speech | [Speech to text](https://llamadart.leehack.com/docs/guides/speech-to-text), [Text to speech](https://llamadart.leehack.com/docs/guides/text-to-speech) |
+| Speech | Whole-file transcription with Qwen3-ASR, Voxtral and Granite Speech, plus live transcription and text to speech | [Speech to text](https://llamadart.leehack.com/docs/guides/speech-to-text), [Text to speech](https://llamadart.leehack.com/docs/guides/text-to-speech) |
 | Image generation (Preview) | Text to image with stable-diffusion-native v0.5.0 on native platforms and a separate WebGPU runtime | [Image generation](https://llamadart.leehack.com/docs/guides/image-generation) |
 | Decision models | Typed yes/no and choice answers without generating text | [Decision models](https://llamadart.leehack.com/docs/guides/decision-models) |
 | LoRA adapters | Load and switch adapters at runtime on llama.cpp | [LoRA adapters](https://llamadart.leehack.com/docs/guides/lora-adapters) |
@@ -59,7 +61,7 @@ To pick a runtime and device, see
 
 ```yaml
 dependencies:
-  llamadart: ^0.28.0
+  llamadart: ^0.30.0
 ```
 
 Requires Dart SDK `>=3.10.7`. Flutter apps need Flutter `>=3.38.6`, iOS `16.4`
@@ -121,10 +123,10 @@ Companions share the core's `MAJOR.MINOR`; see
 
 ```yaml
 dependencies:
-  llamadart: ^0.28.0
-  llamadart_llama_cpp_flutter: ^0.28.0 # GGUF / llama.cpp
-  llamadart_litert_lm_flutter: ^0.28.0 # Apple .litertlm / LiteRT-LM targets
-  llamadart_stable_diffusion_flutter: ^0.28.0 # Apple image generation, opt-in
+  llamadart: ^0.30.0
+  llamadart_llama_cpp_flutter: ^0.30.0 # GGUF / llama.cpp
+  llamadart_litert_lm_flutter: ^0.30.0 # Apple .litertlm / LiteRT-LM targets
+  llamadart_stable_diffusion_flutter: ^0.30.0 # Apple image generation, opt-in
 ```
 
 **Web.** Run `dart run llamadart:web_setup` once to add the bridge assets; see
@@ -174,7 +176,7 @@ More in the [examples overview](https://llamadart.leehack.com/docs/examples/over
 
 | Runtime | Pin |
 | --- | --- |
-| Native llama.cpp / GGUF | `leehack/llamadart-native@v1.1.1-4` |
+| Native llama.cpp / GGUF | `leehack/llamadart-native@v1.1.1-5` |
 | Native LiteRT-LM / `.litertlm` | `leehack/litert-lm-native@v0.20.2` |
 | Web llama.cpp / GGUF | `leehack/llama-web-bridge-assets@v0.1.103` |
 | Web LiteRT-LM / `.litertlm` | `@litert-lm/core@0.20.1` |

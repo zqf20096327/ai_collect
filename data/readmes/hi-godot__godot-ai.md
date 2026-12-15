@@ -1,9 +1,9 @@
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/hero.png">
-    <img src="docs/images/hero.webp" alt="Godot AI — The wait is over" width="700">
+    <source media="(prefers-reduced-motion: reduce)" srcset="hero.png">
+    <img src="images/hero.webp" alt="Godot AI — The wait is over" width="700">
   </picture><br>
-  <sub>Logo animated in Godot 4.8 with Godot AI. <a href="docs/logo/">View the scene</a></sub>
+  <sub>Logo <a href="https://github.com/hi-godot/godot-ai/blob/main/docs/logo/banner/animation.gd">created</a> with Godot AI.</sub>
 </p>
 
 # Godot AI
@@ -15,17 +15,17 @@
 
 Connect Claude Code, Codex, Cursor, or another [MCP client](https://modelcontextprotocol.io/introduction)
 to your running Godot editor. Ask it to build a scene, edit a script, connect
-signals, or run tests. [Browse the tools](docs/TOOLS.md).
+signals, or run tests. [Browse the tools](TOOLS.md).
 
 <p align="center">
-  <img src="docs/images/signal.webp" alt="The early 2026 HUD gives way to a new, interactive dashboard over a neon skyline" width="800"><br>
-  <em>Our early 2026 HUD, rebuilt from scratch with Godot AI. <a href="docs/showcase/">Run the new HUD in Godot</a></em>
+  <img src="images/signal.webp" alt="The early 2026 HUD gives way to a new, interactive dashboard over a neon skyline" width="800"><br>
+  <em>Update of our early 2026 <a href="https://github.com/hi-godot/cyberpunk-hud-demo">HUD</a> demo above. Built entirely in code with Godot AI, no AI-generated art.</em>
 </p>
 
 ## Quick start
 
 **Already installed?** Click **Update** in the Godot AI dock. Never extract a
-new version over an existing add-on. [Upgrading from v3](docs/v4-migration.md).
+new version over an existing add-on. [Upgrading from v3](v4-migration.md).
 
 For a new install, use **Godot 4.7 or later in the 4.x series** and an MCP client.
 
@@ -41,7 +41,7 @@ For a new install, use **Godot 4.7 or later in the 4.x series** and an MCP clien
    irm https://astral.sh/uv/install.ps1 | iex
    ```
 
-2. Install **Godot AI** from Godot's **AssetLib** tab. For a manual install,
+2. Install **Godot AI** from Godot's **Asset Store** tab. For a manual install,
    extract [`godot-ai-v4-plugin.zip`](https://github.com/hi-godot/godot-ai/releases/latest)
    into the project root, next to `project.godot`. Check that
    `addons/godot_ai/plugin.cfg` exists.
@@ -63,8 +63,8 @@ A bare HTTP URL cannot authenticate.
 Pi Coding Agent needs an MCP extension that reads `~/.pi/agent/mcp.json`.
 Godot AI v4 doesn't support Cherry Studio. Remove its v3 entry in Cherry Studio.
 
-[Client configuration](docs/client-configuration.md) ·
-[Remote clients and containers](docs/client-configuration.md#agents-on-another-machine-or-in-a-container)
+[Client configuration](client-configuration.md) ·
+[Remote clients and containers](client-configuration.md#agents-on-another-machine-or-in-a-container)
 
 </details>
 
@@ -77,7 +77,7 @@ When ports or settings change, Godot AI repairs supported entries you
 configured from this project. It skips clients another editor is using.
 If prompted, reload the client's MCP connection.
 
-[How automatic repair works](docs/client-configuration.md#automatic-repair)
+[How automatic repair works](client-configuration.md#automatic-repair)
 
 </details>
 
@@ -121,7 +121,7 @@ Most clients share one `godot-ai` entry across projects. **Configure** or
 Godot AI checks GDScript syntax, reloads scripts, and attaches them to nodes.
 For C#, it can write, patch, and outline `.cs` files. Attaching a C# script
 requires a .NET editor. Run the build separately to see compiler errors.
-[C# support](docs/TOOLS.md#c-support)
+[C# support](TOOLS.md#c-support)
 
 </details>
 
@@ -129,14 +129,19 @@ requires a .NET editor. Run the build separately to see compiler errors.
 
 - "Add a Camera3D named MainCamera under the scene root."
 - "Run the scene test suite and explain any failures."
-- "Build a block world where I can place blocks, remove them, and save my game."
+- "Make a pixel-art firebreather. Animate him in a few frames and use special effects for a super-realistic plume of smoke and fire":
 
 <p align="center">
-  <img src="docs/images/blockarena.gif" alt="Block-world game built with Godot AI" width="640"><br>
-  <em><a href="https://github.com/dsarno/save-system-godot-claude">View the block-world game source</a></em>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="images/emberfall-still.webp">
+    <img src="images/emberfall.webp" alt="A pixel-art firebreather exhales a rolling plume of fire and smoke above a crowd under strings of lights" width="800">
+  </picture>
 </p>
 
 ## Security
+
+Connect only AI clients you trust. They can [run project code in the
+editor](plugin-architecture.md#security-model) with your account’s permissions.
 
 The updater verifies the release signature and every file before installation.
 Keep Godot AI up to date and follow the
@@ -160,26 +165,26 @@ These controls cannot protect you from a compromised process running as
 your user. On Windows, Godot AI does not guarantee isolation from other
 local accounts.
 
-[Security model](docs/plugin-architecture.md#security-model) ·
-[Package trust boundaries](docs/packaging-distribution.md)
+[Security model](plugin-architecture.md#security-model) ·
+[Package trust boundaries](releasing.md#package-trust-boundaries)
 
 </details>
 
 ## Privacy
 
 Telemetry records a random installation ID, tool usage, errors, timing,
-platform, and version. It excludes code, scene contents, and project and file
-names. [Opt out](docs/TELEMETRY.md) in the editor or set
+platform, and version. It excludes code, scene contents, and file paths. Session IDs
+use a short hash in place of the project folder name. [Opt out](TELEMETRY.md) in the editor or set
 `GODOT_AI_DISABLE_TELEMETRY=true` or `DISABLE_TELEMETRY=true`.
 
 ## Docs and help
 
-- [Tools, operations, and resources](docs/TOOLS.md) ·
-  [Write and run tests for your game](docs/testing.md) ·
-  [Community addons and custom tools](docs/community-addons.md)
-- [Linux troubleshooting](docs/troubleshooting-linux.md) (Bazzite, Steam, Flatpak) ·
+- [Tools, operations, and resources](TOOLS.md) ·
+  [Write and run tests for your game](testing.md) ·
+  [Community addons and custom tools](CONTRIBUTING.md#community-addons)
+- [Linux troubleshooting](steam-capability-directory.md) (Bazzite, Steam, Flatpak) ·
   [Changelog](CHANGELOG.md)
-- [Contributing](docs/CONTRIBUTING.md) ·
+- [Contributing](CONTRIBUTING.md) ·
   [Discord](https://discord.gg/FDZ5fr2QkP) for questions and showcases ·
   [GitHub Issues](https://github.com/hi-godot/godot-ai/issues) for bugs
 
@@ -190,4 +195,4 @@ names. [Opt out](docs/TELEMETRY.md) in the editor or set
   <img src="https://raw.githubusercontent.com/hi-godot/godot-ai/star-history/star-history.svg" alt="Star History Chart" width="700">
 </a>
 
-[MIT license](LICENSE)
+[MIT license](../LICENSE)

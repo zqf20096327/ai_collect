@@ -1,8 +1,8 @@
 # All AI providers
 
-**738 providers** · 9,168 model IDs · API URLs, env vars, and model names in one place.
+**740 providers** · 9,176 model IDs · API URLs, env vars, and model names in one place.
 
-Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-13.
+Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-15.
 
 **New:** use this catalog from any AI agent with the [MCP server](#mcp-server): `npx -y all-ai-provider-list-mcp`.
 
@@ -409,7 +409,7 @@ print(client.chat.completions.create(
 | [Frontier labs](#frontier-labs) | 82 |
 | [Inference platforms](#inference-platforms) | 108 |
 | [Cloud and enterprise](#cloud-and-enterprise) | 61 |
-| [Gateways and routers](#gateways-and-routers) | 219 |
+| [Gateways and routers](#gateways-and-routers) | 221 |
 | [Aggregators](#aggregators) | 30 |
 | [OAuth and IDE](#oauth-and-ide) | 22 |
 | [Public endpoints](#public-endpoints) | 10 |
@@ -421,7 +421,7 @@ print(client.chat.completions.create(
 | [Specialized](#specialized) | 31 |
 | [Local and self-hosted](#local-and-self-hosted) | 43 |
 | Web cookie adapters (in data only) | 34 |
-| **Total** | **738** |
+| **Total** | **740** |
 
 Unofficial **web-cookie / browser-session** adapters (34) stay in `data/providers.json` so they do not clutter this page. List them with `python llm_lookup.py --category "Web Cookie"`.
 
@@ -922,6 +922,8 @@ One key, many upstream providers.
 | [Atlara](https://atlara.ai) | `https://api.atlara.ai/v1` | DeepSeek-V4.1-Flash, GLM-5.3, qwen/qwen3.8-27b | `ATLARA_API_KEY` |
 | [airub](https://airub.ru) | `https://api.airub.ru/v1` | gpt-5.5, claude-sonnet-5-5, grok-4.7 | `AIRUB_API_KEY` |
 | [AICredits](https://aicredits.in) | `https://api.aicredits.in/v1` | anthropic/claude-sonnet-5.5, openai/gpt-6-luna, deepseek/deepseek-v4.1-flash | `AICREDITS_API_KEY` |
+| [Vitrie](https://vitrie.com.tr) | `https://vitrie.com.tr/v1` | claude-sonnet-5.5, claude-opus-5.5, gpt-5.2 | — |
+| [YisamaAPI](https://api.yisama.asia/) | `https://api.yisama.asia/v1` | gpt-6-sol, claude-opus-5-5, deepseek-v4-pro | `YISAMA_API_KEY` |
 
 ## Aggregators
 
@@ -1114,12 +1116,4 @@ Image and video generation APIs.
 | [Vidu](https://www.vidu.com) | `https://api.vidu.com/ent/v2` | viduq2, viduq1 | `VIDU_API_KEY` |
 | [WaveSpeedAI](https://wavespeed.ai) | `https://api.wavespeed.ai/api/v3` | wavespeed-ai/z-image/turbo, minimax/speech-2.6-hd | `WAVESPEED_API_KEY` |
 | [Giky API](https://gikyapi.com/) | `https://gikyapi.com` | seedance-2-5, wan-3-0, qwen-image | `GIKY_API_KEY` |
-| [getimg.ai](https://getimg.ai) | `https://api.getimg.ai` | seedream-5-lite, gpt-image-2, seedance-v1-pro-fast | `GETIMG_API_KEY` |
-
-## Cloud agents
-
-Hosted coding agents (task-based, not a chat API).
-
-| Provider | API Base URL | Models | Env |
-|----------|--------------|--------|-----|
-| [Google Jules](https://j
+| [getimg.ai](https://getimg.ai) | `https://api.getimg.ai` | s

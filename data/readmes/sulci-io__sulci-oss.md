@@ -293,6 +293,12 @@ miss-followup | miss-session-unavailable | miss-uncacheable | bypass`; hits also
 `x-sulci-similarity`, and a response that skipped the cache says why in `x-sulci-reason`. The proxy's own `x-sulci-*`
 request headers are not forwarded upstream.
 
+**What each call did (1.13.0).** `GET /calls` lists the proxy's last 200 calls, oldest first: the `x-sulci-cache`,
+`x-sulci-reason` and `x-sulci-observe` each one was answered with, a hit's similarity, the status, the time and the
+model name. `?since=<seq>` returns only newer calls, so an editor or a script can poll it. It holds **no question, no
+answer and no tenant, user or session id** (only whether each header was sent), and it lives in memory, so a restart
+empties it. `--calls N` keeps N calls (up to 10,000); `--calls 0` turns it off. `/stats` adds the totals as `"calls"`.
+
 **What the proxy caches (1.10.0).** The rules of Sulci Cloud's chat completions route, applied here
 (`sulci.chat_rules`), so a chat app that only sets a base URL is safe without any header:
 - **Only a conversation's first question** is looked up and stored. A request carrying earlier turns (a user,
@@ -341,7 +347,12 @@ means unrelated entries can satisfy a lookup.
 
 **Not cached, by design:** streaming requests (`"stream": true`) pass through
 untouched; tool-call responses are never stored, because their arguments are
-state-dependent and a stale one sends an agent to the wrong file. Cached
+state-dependent and a stale one sends an agent to the wrong file. Since 1.12.0 an
+answer the model did not finish (cut off by `max_tokens`, stopped by a content
+filter, any ending but `stop` / `end_turn` / `stop_sequence`, or none reported) is
+answered and not stored (`x-sulci-reason: finish_length`, …), so a hit is always a
+finished answer. Set `max_tokens` high enough for your answers, or they are never
+cached. Cached
 replies report `usage.total_tokens == 0` — no tokens were consumed upstream,
 and fabricating the original counts would corrupt billing reconciliation.
 
@@ -389,8 +400,9 @@ tell a sync lookup which model a call is for, so answers are shared across model
 
 ## Try it from your editor
 
-[`examples/editors/`](examples/editors/) has ready-made VS Code tasks and launch configurations, MCP configs for VS
-Code, `.mcp.json` and JetBrains AI Assistant, and the same recipe as a JetBrains run configuration. They run your app
+[`examples/editors/`](examples/editors/) has ready-made VS Code tasks and launch configurations (they also work in
+Grok Build and Devin Desktop), MCP configs for VS Code, Claude Code, Devin Desktop and Grok Build, and the same recipe
+as PyCharm run configurations, each walked end to end in that editor. They run your app
 through `sulci-proxy --observe` on `127.0.0.1`: every call still goes to your model, and Sulci records what it would
 have served for you to review. They're for trying Sulci on an app you are building. Putting Sulci in front of your
 editor's own coding assistant saves almost nothing, because those tools stream and make tool calls.
@@ -1338,7 +1350,7 @@ The same with the context-aware pass (TF-IDF, do not cite):
 python3 benchmark/run.py --no-sweep --queries 1000 --context --out /tmp/sulci-bench-q1000-context
 ```
 
-Full benchmark on the SHIPPED engine — the only form worth citing (~10 min):
+Full benchmark on the SHIPPED engine — the only form worth citing (about 15 minutes a seed on an Apple-silicon laptop, longer on CPU):
 
 ```bash
 python3 benchmark/run.py --use-sulci --fresh --no-sweep --context --out /tmp/sulci-bench-minilm-context

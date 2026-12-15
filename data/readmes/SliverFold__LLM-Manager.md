@@ -141,7 +141,7 @@ Status and plan:
 ## What you can do
 <details>
 
-<summary>Click to expand — run and watch models, chat, cloud providers, downloads, benchmarks, Model Map, installers, themes</summary>
+<summary>Click to expand — run and watch models, chat, cloud providers, downloads, benchmarks, fine-tuning, Model Map, installers, themes</summary>
 
 ### Start, stop, and watch your models
 
@@ -242,17 +242,28 @@ and download models before adding a service.
 
 ### Benchmark your model
 
-Every service card has a **Benchmark** button that runs a
-[GuideLLM](https://github.com/lecl0429/GuideLLM) load test against the live
-service and explains the results in plain language: throughput (tokens/sec),
-time to first token, how fast it answers per user at each concurrency level,
-and the point where the GPU saturates. Pick a suite — **Quick** (~6 requests,
-about a minute) or **Full** (a concurrency sweep, ~10 minutes) — watch the
-live log in the dialog (it's safe to close and reopen; the run keeps going in
-the background), and past runs stay listed under **Recent runs** with their
-numbers. Install the engine itself from the **Speed** installer card; the
-button on the service card appears once it's installed and the service is
-running.
+The **Benchmark Center** card runs [GuideLLM](https://github.com/lecl0429/GuideLLM)
+load tests against a live service and explains the results in plain language:
+throughput (tokens/sec), time to first token, how fast it answers per user at
+each concurrency level, and the point where the GPU saturates. Pick a suite —
+**Quick** (~6 requests, about a minute) or **Full** (a concurrency sweep,
+~10 minutes) — watch the live log in the dialog (it's safe to close and
+reopen; the run keeps going in the background), and past runs stay listed
+under **Recent runs** with their numbers. The Center also hosts the classic
+suites (Brains, Tools, LiveBench, basalt-bench) with their scores shown as
+comparison bars. Install the engine itself from the **Speed** installer card.
+
+### Fine-tune your own models (Experimental)
+
+The **Training Center** card trains LoRA/QLoRA adapters on top of your
+open-weight models. An **Engine** picker switches between two toolchains —
+**Unsloth Studio** (fast, memory-frugal; runs headless or opens its Studio
+web UI) and **LLaMA-Factory** (broad model/template coverage; runs headless
+or opens the LLaMA Board web UI) — each with its own one-click installer
+card. The card keeps a dataset library (with an Hugging Face downloader),
+method presets, a live VRAM-fit estimate before you start, run logs with
+loss/step progress, and an adapter library — finished adapters are saved and
+can be loaded back onto a running model.
 
 ### See where everything lives — the Model Map
 
@@ -438,9 +449,12 @@ touched.
 | **Ollama** | Popular local LLM runner | CPU · GPU |
 | **LM Studio** | GUI LLM runner with a built-in server | CPU · GPU |
 | **llama.cpp** | Lightweight CPU/GPU LLM inference | CPU · GPU |
+| **Unsloth** | Serve GGUF models (Unsloth Studio's llama.cpp server) with an OpenAI /v1 API and auto-captured API key | AMD (ROCm) |
 
 Anything with a start/stop script and a port works — the backends above get
-extra integration (model scanning, chat, etc.).
+extra integration (model scanning, chat, etc.). For fine-tuning, the
+Training Center (Experimental) offers two selectable engines with their own
+installers: **Unsloth Studio** and **LLaMA-Factory** (LLaMA Board).
 
 Beyond those service backends (and ComfyUI, above), the Installers section
 installs **media and extra engines** — image, video, audio and additional
@@ -694,18 +708,19 @@ MIT — see [LICENSE](LICENSE).
 
 ## Changelog
 
-- 0.5.454 (2026-12-10): **Language pill tucked closer** under the Getting Started button in the sidebar. Details in [CHANGELOG.md](CHANGELOG.md).
-- 0.5.453 (2026-12-10): **Appearance picker redesigned** — a Frontend dropdown (Manager | Hermes) reveals that frontend's style options in a dropdown below it, plus a new Force all Light/Dark that sets one tone across Manager and Hermes at once. Details in [CHANGELOG.md](CHANGELOG.md).
-- 0.5.452 (2026-12-10): **Language pill → sidebar** — moved out of the top bar to sit directly under the Getting Started pill; menu-coordinator exclusivity unchanged. Details in [CHANGELOG.md](CHANGELOG.md).
-- 0.5.451 (2026-12-10): **Chat rows open in ~2 s, not 10-25 s** — the per-click Hermes profile re-sync no longer cold-starts the CLI seven times; it diffs `config.yaml` in-process and only shells out for real changes. Details in [CHANGELOG.md](CHANGELOG.md).
-- 0.5.450 (2026-12-10): **Language back in the bar, Chat toggle gone** — the language button is one click away again, and the inline Dashboard|Chat toggle is removed; chats launch as tabs from the sidebar. Details in [CHANGELOG.md](CHANGELOG.md).
-- 0.5.449 (2026-12-10): **Header declutter — one Settings button** — the sidebar's Restart Manager button is now a top-bar **Settings** dialog holding Restart backend, Manager Update, Manager Log, Backup & Restore, Appearance (Manager/Hermes style + language) and the Unload-on-quit toggle; the AppImage window's "Manager service" pill is gone. Details in [CHANGELOG.md](CHANGELOG.md).
-- 0.5.408–0.5.437 (2026-12-10): **AppImage polish + Hindi** — chat tabs now title themselves with the engine (Strata, ComfyUI, Ollama…) and reuse the existing Web UI when one is already running; upgrading an AppImage actually takes effect on next start (stale-frontend static manifest fixed); the window runs on persistent WebEngine profiles (disk cache + GPU raster — chat tabs load in ~0.6s vs ~1.5s); and a new language: **Hindi (हिन्दी)**, a full 938-key translation (10th locale). Details in [CHANGELOG.md](CHANGELOG.md).
-- 0.5.407 (2026-12-09): **Every uninstaller audited against its own installer** — Strata could never uninstall (dash-vs-underscore container filter, same class as the earlier radiance bug; `strata-data-*` volumes also leaked), Guidellm's Update/Uninstall buttons always 400'd (route whitelists omitted it), LM Studio uninstall left `lmstudio-metrics-collector.service` running, Intel left `~/.livebench`, Paiton left `~/.cache/paiton-*` weight caches. Also **new: Hermes VCC uninstall** (removes the plugin + resets the compaction engine).
-- 0.5.406 (2026-12-09): **Uninstalled engines now disappear everywhere** — the sidebar Media chats rows and the media card dropdown were static lists; both now gate on `/api/media/status` install flags (`radiance.installed`, `paiton_installed`; a running container still counts so its Stop stays visible), and a saved engine pointing at a removed one falls back to ComfyUI. Also: **~6s of every installer-status recompute was `litellm --version` cold-starting** — memoized by launcher mtime, cold recompute 8.7s→2.1s.
-- 0.5.405 (2026-12-09): **ComfyUI can start on both cards** — the GPU picker gained "Both cards · split per node" and `POST /api/comfyui/start` takes `{"gpu": [0,1]}`: both cards become visible to one ComfyUI process (lowest index primary), and nodes with a device input (ComfyUI-GGUF loaders and MultiGPU-style packs) pin a workflow's sections to either card, spreading VRAM across the pair. No `--multi-gpu` flag — ComfyUI core has no such argument, visibility alone enables the split. Single-card bodies unchanged.
-- 0.5.404 (2026-12-09): **Model Map stopped double-counting one model as ~161 GB** — the store→disk matcher split `IQ3_S` into `iq3`+`s`, so the un-downloaded `IQ3_XXS` catalog row claimed the IQ3_S file and the map showed it twice (bogus managed row + orphan file row); quants now merge into one token (`iq3s`/`iq3xxs`/`q4km`) so variants can't claim each other's files, merged rows report one unit (GiB), and the whole matcher ladder moved out of the route into `_mm_match` with a regression test.
-
-- Older releases (0.5.403 and before) live on their own page:
+- 0.5.503 (2026-12-14): **Quant lineup in the model picker** — Unsloth download rows show size · recommended bit rating · quant count (e.g. `32 GB · IQ4_XS rec · 24 quants`) instead of the update date. Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.502 (2026-12-14): **Unsloth model downloads + dataset freedom** — the Unsloth installer card downloads the top 30 GGUF repos from Hugging Face (quant picker incl. multi-shard UD groups, live progress, delete with freed GB); the Training Center adds live HF dataset search and paste-your-own datasets. Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.501 (2026-12-14): **Second training engine — LLaMA-Factory** — Training Center Engine picker (Unsloth Studio | LLaMA-Factory) switches backend install, Board/Studio UI and headless runs; installer card, chat-template picker, shared adapter library. Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.500 (2026-12-14): **Training Center marked Experimental** — amber Experimental badge on the card title; the fine-tuning flow is still a work in progress. Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.499 (2026-12-14): **Unsloth Studio joins the backend installers** — picker entry + card with install/update/uninstall, installed/version/dir badges and shared log viewer; detection is filesystem-only so Training Center and installer agree on state. Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.498 (2026-12-14): **Training card move arrow fixed** — the card-order whitelist dropped 'training', so its ↑ handle silently reverted on reload; reordering now sticks like every other card. Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.497 (2026-12-14): **Unsloth serving backend** — Unsloth Studio now appears in Add Service: serve GGUF models (UD quants, context/KV/parallel/offload controls) with an OpenAI /v1 API, launch API key auto-captured onto the card and stable across restarts; one Studio shared with the Training Center, refusing to start over foreign port owners. Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.496 (2026-12-14): **Training Center** — LoRA/QLoRA fine-tuning card: one-click Unsloth backend install (ROCm-pinned), dataset library with HF downloader, method presets, live VRAM-fit estimate, run logs with loss/step progress, adapter library. Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.495 (2026-12-14): **OpenViking auto-wiring** — new Hermes profiles get the plugin, memory provider and OPENVIKING_* env wired automatically when the host runs OpenViking; the card's status is now host-aware (installed on the machine beats one unwired profile). Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.492–0.5.494 (2026-12-14): **Settings dialog polish** — compact scrollable options list, amber Experimental badges on Phone access and Start-at-login, scrollbar gutter. Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.491 (2026-12-14): **Preference persistence sweep** — Benchmark Center tab/suite, Benchmarks source options, LiveBench sort, Media gallery filter/sort, Cost Ledger drawer and Cloud endpoint all survive reloads now. Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.489–0.5.490 (2026-12-14): **One way to run classic suites** + **collapsible speed strip** — the Center's built-in LegacySuites launcher is the single entry point (GuideLLM, Brains/Tools/LiveBench, basalt-bench); the Benchmarks card's “Latest speed” strip folds with a live running badge. Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.480–0.5.483 (2026-12-12): **Phone access** — drive the Manager from your phone on the LAN (Settings → Phone access: pairing QR/token, rotate, LAN origin fixes, VPN-safe pairing addresses, no more self-DoS throttle); LiteLLM Gateway gets its violet sidebar tag and can run a system-installed litellm; AppImage tab strip trimmed and labels enlarged. Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.476–0.5.479 (2026-12-12): **Silent failures now ring the bell** — every non-fatal internal failure lands in the alert bell + journal, and **Settings → Diagnostics Bundle** zips redacted bug-report evidence (logs, config, GPU summary, browser console). Details in [CHANGELOG.md](CHANGELOG.md).
+- Older releases (0.5.488 and before) live on their own page:
   **[CHANGELOG-archive.md](CHANGELOG-archive.md)** — the full per-release history.
-

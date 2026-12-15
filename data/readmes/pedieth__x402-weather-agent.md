@@ -6,7 +6,15 @@
   <img src="assets/logo.png" alt="x402 Weather Agent" width="120">
 </p>
 
-An agent that pays per request for weather data over [x402](https://x402.org) on Celo - and sells its briefing the same way.
+An agent that pays per request for weather data over [x402](https://x402.org) - and serves weather and Polymarket temperature-market data to other agents.
+
+**Free, no wallet needed** ([docs](docs/FREE-ROUTES.md)):
+- **Settlement Checker** - for every Polymarket "Highest temperature" market (about 50 cities, discovered live): the station and rules it settles on, the observed max so far in the station's local day, brackets already ruled out, hours left, the favourite, data freshness and settlement risks. `GET /settlement/today`, `GET /settlement?city=London`, MCP `get_settlement_status`. Checked against 96 of 96 resolved METAR markets.
+- **Any-city weather** - two-day forecast for any city name or lat/lon worldwide. `GET /weather?city=Lagos`, MCP `get_weather`.
+- **Settlement archive** - every resolved market, recorded once a day: Polymarket's winning bracket and the station max for that local day, and whether they agree. `GET /settlement/history?city=NYC`, MCP `get_settlement_history`.
+- **Usage stats** - request counts per free route and MCP tool, 429s, distinct clients per day (no IPs stored). `GET /stats`.
+
+**Paid over x402** (USDC on Base first, or USDC or USDT on Celo): weather briefings for any city ($0.01), market briefs ($0.03) and agent vs market probabilities ($0.05 / $0.02). So far the market has scored better than the agent on the public [scoreboard](#weather-agent-vs-market); not financial advice.
 
 Built for Celo's Agents Open for Business hackathon (Nov 20 - Dec 7, 2026), Altana Smart Agentic Wallets track. Live on Celo mainnet.
 
@@ -39,7 +47,7 @@ I built it to get a daily weather briefing for Polymarket weather markets. The a
 
 ## Polymarket market brief
 
-`GET /market-brief?city=NYC` ($0.03 over x402, USDC or USDT, scheme `exact`) is built for Polymarket's daily "Highest temperature in <city>" markets. Those markets do not settle on a city-centre forecast: each resolves on the routine METAR reports of one airport station, so the brief works from that station.
+`GET /market-brief?city=NYC` ($0.03 over x402, USDC on Base first, or USDC or USDT on Celo, scheme `exact`) is built for Polymarket's daily "Highest temperature in <city>" markets. Those markets do not settle on a city-centre forecast: each resolves on the routine METAR reports of one airport station, so the brief works from that station.
 
 | City | Station | City | Station |
 |---|---|---|---|
@@ -68,26 +76,31 @@ What changed for `/briefing`: nothing. It still forecasts for the city points it
 
 > **Not financial advice. Not affiliated with Polymarket.** An experiment that scores the agent's weather model against market prices. Nothing here is a recommendation to trade.
 
-For every active Polymarket "Highest temperature in &lt;city&gt; on &lt;date&gt;" market (14 cities, each city's local today and the next two days) the agent computes its own probability for each outcome, next to the market's implied probability, and the edge between them. A free public scoreboard measures, market by market, whether the agent or the market was closer.
+For every active Polymarket "Highest temperature in &lt;city&gt; on &lt;date&gt;" market (14 cities, each city's local today and the next two days) the agent computes its own probability for each outcome, next to the market's implied probability, and the difference between them (`model_minus_market`). This is not a trading signal: in a walk-forward backtest over 2026-12-01 to 2026-12-14 (193 resolved markets, 14 cities, 4 snapshot times, 772 cases) the model's Brier score was 0.5430 and the market's 0.4236. Lower is better, so the market scored better. A free public scoreboard measures, market by market, whether the agent or the market was closer.
 
 | Route | Payment | Returns |
 |---|---|---|
-| `GET /signal/weather-markets` | x402, **$0.05** USDC or USDT | Every active market: per outcome `agentProbability`, `marketProbability`, `yesPrice`, `bestBid`/`bestAsk`, `edge`; the forecast behind it; `bestEdge` |
-| `GET /signal/<event-slug>` | x402, **$0.02** USDC or USDT | One market, e.g. `/signal/highest-temperature-in-nyc-on-december-14-2026` |
+| `GET /signal/weather-markets` | x402, **$0.05** USDC on Base, or USDC or USDT on Celo | Every active market: per outcome `agentProbability`, `marketProbability`, `yesPrice`, `bestBid`/`bestAsk`, `model_minus_market` (`edge` kept one version, deprecated); the forecast behind it; `largest_difference`; `model_track_record` with backtest Brier scores |
+| `GET /signal/<event-slug>` | x402, **$0.02** USDC on Base, or USDC or USDT on Celo | One market, e.g. `/signal/highest-temperature-in-nyc-on-december-14-2026` |
 | `GET /scoreboard` | free | Resolved markets with the agent's and the market's probability at snapshot time, Brier score for both, running totals, yesterday's result (HTML in a browser, JSON otherwise) |
 | `GET /scoreboard/yesterday` | free | Yesterday's (UTC) resolved markets and scores, JSON |
 
-Same payment flow as `/briefing` and `/market-brief` (x402 v2, scheme `exact`, Celo, USDC or USDT to the agent wallet, bazaar metadata and builder code in the 402). An id that is not an active market is a free `400` before any payment is asked; a market the engine cannot price right now answers `404`, and an upstream failure `502`; neither is settled.
+Same payment flow as `/briefing` and `/market-brief` (x402 v2, scheme `exact`, bazaar metadata and builder code in the 402), and the same accepts order: Base USDC first and Celo USDC or USDT second, both paying the agent wallet. An id that is not an active market is a free `400` before any payment is asked; a market the engine cannot price right now answers `404`, and an upstream failure `502`; neither is settled.
 
-### Probability engine (`src/signal.ts`, model `station-blend-gauss-v1`)
+### Probability engine (`src/signal.ts` and `src/model-v2.ts`, model `station-blend-gauss-v2`)
 
-1. **Forecast high at the settlement station** (KLGA for NYC, EGLC for London, ...) from every source cleared for commercial resale: MET Norway Locationforecast "complete" (ECMWF-based, all 14 cities) and, for the 9 US stations, the US National Weather Service forecast (daytime-period high).
-2. **Distribution**: an equal-weight mixture of normals, one per source, with a lead-dependent sigma for point-forecast error (1.0 / 1.6 / 1.9 / 2.2 °C for the market's own day / 1 / 2 / 3+ days ahead, x1.8 in °F). When the sources disagree the mixture widens on its own.
-3. **Whole-degree reporting**: markets resolve on the station's high in whole degrees, so "62-63°F" is P(61.5 ≤ high < 63.5).
-4. **Same day**: once routine METAR reports show a high for the local day, the final high cannot be lower, so each component is truncated below it.
-5. Probabilities are floored at 0.1% and renormalised. **Market probability** = YES prices normalised to sum 1 (removes the overround). **edge** = agent − market.
+1. **Forecast high at the settlement station** (KLGA for NYC, EGLC for London, ...) from every source cleared for commercial resale: MET Norway Locationforecast "complete" (ECMWF-based, all 14 cities) and, for the 9 US stations, the US National Weather Service forecast (daytime-period high, plus the hourly forecast for the same-day model).
+2. **Per-station calibration**: each source's high is corrected by the station's mean forecast-minus-observed error for that lead and dressed with the station's own error sigma, from `data/calibration.json`. Stations or leads with fewer than 20 days of history fall back to global defaults. NWS's official daytime high is used without the bias (it already runs warmer than the hourly model max the calibration measures). Regenerate with `npx tsx scripts/calibrate.ts [start] [end]`.
+3. **Distribution**: an equal-weight mixture of normals, one per source. When the sources disagree the mixture widens on its own.
+4. **Whole-degree reporting**: markets resolve on the station's high in whole degrees, so "62-63°F" is P(61.5 ≤ high < 63.5).
+5. **Same day**: once routine METAR reports show a high for the local day (O, at the tenths of a degree the reports carry), the final high is max(O, R), where R is the highest temperature still to come: centred on each source's hourly forecast for the hours left in the local day, nudged by the latest report's gap to the forecast (the gap fades over about 4 hours), with a sigma that shrinks as the afternoon passes the usual peak (factor sqrt(hours until 17:00 local / 8), floored at 0.35). Outcomes below O get 0; the outcome holding O gets P(R below its top edge).
+6. Probabilities are floored at 0.1% and renormalised. **Market probability** = YES prices normalised to sum 1 (removes the overround). **model_minus_market** = agent − market.
 
-Why not Open-Meteo's ensembles: its free API is non-commercial, this signal is sold, and `test/data-sources.test.ts` bans it. An ensemble source with commercial terms (a paid Open-Meteo plan, or NOAA GEFS / ECMWF open data decoded from GRIB) is the natural v2 upgrade.
+**Calibration data** (offline only, `scripts/`, never under `src/`): observed highs from the IEM ASOS/METAR archive, historical forecasts from Open-Meteo's previous-runs archive (ECMWF IFS 0.25 standing in for MET Norway, NCEP NBM for NWS, since neither keeps an archive of its point forecasts). Open-Meteo's free API is non-commercial; it is used only to compute these few error statistics offline, and the live signal calls no Open-Meteo endpoint. Snapshots now also store each source's raw high (`forecastSources`), so the calibration can be refit on the live inputs once a few weeks accumulate.
+
+**Backtest**: `npx tsx scripts/backtest.ts [--history START END]` replays the scoreboard snapshots with v1 and v2 (inputs reconstructed from archived model runs and METARs, since snapshots before v2 do not store them) and, with `--history`, scores both models on out-of-sample days with synthetic ladders. Results are in the pull request that introduced v2; the sample is small and the model is experimental.
+
+Why not Open-Meteo's ensembles: its free API is non-commercial, this signal is sold, and `test/data-sources.test.ts` bans it. An ensemble source with commercial terms (a paid Open-Meteo plan, or NOAA GEFS / ECMWF open data decoded from GRIB) is the natural next upgrade.
 
 Prior art reviewed on GitHub before writing it (approach only, no code copied):
 - [amirmohamadazimi/Poly-Weather-Bot](https://github.com/amirmohamadazimi/Poly-Weather-Bot) (MIT): whole-degree bucket edges, spread from model disagreement, data branch updated by GitHub Actions for state, Brier/log-loss scoring against the market, and its finding that the market price is often the better forecast.
@@ -95,7 +108,7 @@ Prior art reviewed on GitHub before writing it (approach only, no code copied):
 - [suislanchez/polymarket-kalshi-weather-bot](https://github.com/suislanchez/polymarket-kalshi-weather-bot) (no licence) and [testedmedia/polymarket-weather-command-center](https://github.com/testedmedia/polymarket-weather-command-center) (Apache-2.0): ensemble member counting and per-city model skill; not used, since their ensemble source is non-commercial.
 - Scoring follows the standard multi-category Brier score as in [nci/scores](https://github.com/nci/scores) and [frazane/scoringrules](https://github.com/frazane/scoringrules) (both Apache-2.0); it is ten lines, so no dependency was added.
 
-v1 is neither bias-corrected per station nor calibrated. That is what the scoreboard is for.
+The calibration comes from a short window of history and proxy forecasts. The scoreboard measures the result; it is an experiment, not a claim of beating the market.
 
 ### Scoreboard and storage
 
@@ -106,6 +119,10 @@ v1 is neither bias-corrected per station nor calibrated. That is what the scoreb
 - **Score**: multi-category Brier (sum over outcomes of (p − o)², 0 perfect, 2 worst) for the agent and the market at the same snapshot moment; totals, per-day means, head-to-head and favourite hit counts.
 
 - **On-chain commit** (gated by `COMMIT_ONCHAIN=true`, default off): after the day's snapshot is written, the hosted service hashes the exact snapshot file (RFC 8785 JSON Canonicalization Scheme, keccak256 of the canonical bytes, so non-JS verifiers with an RFC 8785 implementation match byte for byte) and commits the hash to the [`PredictionCommit`](contracts/PredictionCommit.sol) contract on Celo (`0x1c00d303207a0385013aa75c556e7ecd2bc016fc`) from the agent wallet under its session key, before the markets resolve. The contract allows one commit per sender per day and the first hash wins, so a snapshot cannot be edited after the fact. `/scoreboard` shows each day's commit with a Celoscan link, and `GET /verify?day=YYYY-MM-DD` recomputes the hash from the stored snapshot and compares it with the chain. Idempotent (the chain is checked before sending, and the on-chain hash is re-read after sending) and failure-safe (low gas or RPC errors are logged and retried with exponential backoff, never blocking the service; commits more than 2 hours after the snapshot, or after any market closes, are refused). The relay fee is paid in native CELO so it does not eat the USDC/USDT daily limits. The session key needs a call permission for the contract, which is included only behind the flag (`src/agent-session.ts`, `src/grant-session.ts`) so the live grant is unchanged while the flag is off; enabling means re-granting with `COMMIT_ONCHAIN=true npx tsx src/grant-session.ts`, updating `AGENT_SESSION_EXPIRY` on Render, then setting `COMMIT_ONCHAIN=true` there and redeploying.
+
+### Base payments and commit for signals (live since 2026-12-14)
+
+- **Base commit** (gated by `COMMIT_ONCHAIN_BASE=true`, default off): the same daily snapshot hash is also committed to the same `PredictionCommit` contract on Base mainnet, Base first in `GET /verify?day=YYYY-MM-DD` (`chains: [base, celo]`, each with hash, tx, explorer link and match; the original top-level Celo fields are unchanged). Same rules as Celo: no commits more than 2 hours after the snapshot or after any market closes, relay result must be CONFIRMED, the on-chain hash is re-read and compared, failures back off and never block the other chain or the service. Log searches start at the deploy block, never block 0. The job stays off until `COMMIT_BASE_CONTRACT`, `COMMIT_BASE_DEPLOY_BLOCK` and `COMMIT_BASE_SENDER` are pinned in config after deployment. Deploy with `npx tsx src/deploy-base-commit.ts` (dry run by default; `--send` deploys from the owner EOA because the agent smart wallet has no code or ETH on Base yet, the contract is permissionless and commits come from the dedicated Base signer). Enabling means: deploy, verify source on Basescan, pin address and block, dedicated low-balance Base commit signer is pinned as `BASE_COMMIT_SENDER` 0xfb51d3b6A81da65244761650a7caA2792844D1bb (the Altana relay does not serve Base mainnet, checked 2026-12-14, so the session key cannot execute there; never put the owner key on Render), fund that signer with 0.0005 ETH on Base (covers 30 days of commits with a wide buffer at current gas), set only its key as `COMMIT_BASE_SIGNER_PRIVATE_KEY` on Render, then set the flag. The Altana session grant is unchanged. Celo payments, the Celo commit and the ERC-8004 identity are unchanged.
 
 Storage is the public [`scoreboard-data`](https://github.com/pedieth/x402-weather-agent/tree/scoreboard-data/scoreboard) branch: the workflow commits with its own `GITHUB_TOKEN` (no repository secret, no Render env var, `main` never written). The web service reads `scoreboard/scoreboard.json` from raw.githubusercontent.com, cached 5 minutes, serving the last good copy if a read fails. Render's free instance has no durable disk, so nothing is kept there.
 
@@ -172,22 +189,28 @@ A transfer unlocks one briefing if it is a successful direct `transfer` of at le
 - MCP Registry: `io.github.pedieth/x402-weather-agent` (remote, Streamable HTTP, `/mcp`).
 - On the service itself: `/.well-known/x402` (both paid resources), `/.well-known/agent-card.json` (A2A card with the briefing, market-brief and MCP skills), `/llms.txt`, `/openapi.json`, the MCP endpoint at `POST /mcp`, and a free sample briefing at `/sample`.
 - Every 402 response carries the x402 Bazaar discovery extension (input and output schema), service name, icon and tags, and the ERC-8021 builder-code extension (`celo_94e8e232cbb1`); the JSON body repeats the `PAYMENT-REQUIRED` header for crawlers that only read the body.
-- `.github/workflows/keep-warm.yml` pings `/health` every 10 minutes so crawlers do not hit a cold start (best effort; see the note in the workflow about Render's 750 free instance-hours).
+- Keep-warm: on Render the service pings its own public `/health` every 10 minutes (`src/keep-warm.ts`, on wherever Render sets `RENDER_EXTERNAL_URL`; `KEEP_WARM=off` disables it), so the free instance does not sleep and crawlers and first-time users do not hit a cold start. `.github/workflows/keep-warm.yml` pings from GitHub Actions too, but GitHub starts scheduled runs late or skips them (2 runs of its every-10-minutes schedule in two days), so it only helps wake an instance that is already asleep. Render's free tier includes 750 instance-hours a month per workspace; one always-on service uses about 744 in a 31-day month, so set `KEEP_WARM=off` if the workspace runs other free services.
 
 ## Public endpoints (for agents)
 
 Base URL: https://x402-weather-agent.onrender.com (Celo mainnet, `eip155:42220`).
 
-> Hosted on Render's free tier: after ~15 min idle the instance sleeps and the first request takes about 30-60 s while it wakes. Use a client timeout of at least 90 s for the first call; after that responses take well under a second.
+> Hosted on Render's free tier. The service keeps itself awake (it pings its own `/health` every 10 minutes), but after a deploy or a platform restart the first request can still take 30-60 s. Use a client timeout of at least 90 s for the first call; after that responses take well under a second.
 
 | Route | Payment | What it returns |
 |---|---|---|
 | `GET /` | free | Landing page in a browser; JSON service info (network, price, `payTo`, routes, cities) for agents and curl. `?format=json` forces JSON |
 | `GET /health` | free | `{"ok":true,...}` liveness probe, no upstream calls |
+| `GET /settlement/today` | free, 30/min | Settlement facts for every Polymarket highest-temperature market whose local day is today: station and rules, observed max, ruled-out brackets, hours left, favourite, freshness, risks. See [docs/FREE-ROUTES.md](docs/FREE-ROUTES.md) |
+| `GET /settlement?city=London[&date=YYYY-MM-DD]` | free, 30/min | The same for one market (city, alias, station id, or `?market=<slug>`) |
+| `GET /settlement/cities` | free, 30/min | Every city with an active market: station, unit, time zone, open dates |
+| `GET /settlement/history` | free, 30/min | Settlement archive: `?date=`, `?city=`, both, or neither for the index ([docs](docs/FREE-ROUTES.md#settlement-archive)) |
+| `GET /stats` | free | Usage counts per free route and MCP tool, 429s, distinct clients per day; no IPs stored ([docs](docs/FREE-ROUTES.md#usage-stats)) |
+| `GET /weather?city=Lagos` | free, 30/min | Two-day weather for any city name or `?lat=&lon=` worldwide, `?unit=C\|F` |
 | `GET /sample` | free | Sample London briefing, same JSON shape as the paid briefing |
 | `GET /terms` | free | Terms of service, support and refunds (HTML) |
 | `GET /status` | free | Wallet balances, ERC-8004 identity and reputation, session limits and expiry (`expiresAt`, `hoursLeft`, and a `warning` within 72 hours of expiry or after it) and the last daily job (including its delivery check, after a failure the next retry time, and after a skip the reason), read from Celo (cached 60 s; session expiry is recomputed on every read) |
-| `GET /ledger` | free | Every x402 and MiniPay sale and purchase the agent has made, with Celoscan tx hashes, delivery check results and totals received, spent and net, read from Celo token transfers (cached 5 min) |
+| `GET /ledger` | free | Every x402 and MiniPay sale and purchase the agent has made on Celo, and x402 sales and purchases in USDC on Base, with tx hashes, delivery check results, totals received, spent and net, and per-network totals in `byNetwork` (cached 5 min) |
 | `GET /minipay` | $0.01 transfer | Page for the MiniPay wallet: pays with a plain USDT or USDC transfer instead of x402 (see [Pay from MiniPay](#pay-from-minipay)) |
 | `POST /minipay/briefing` | free to call | Body `{"tx":"0x...","city":"NYC"}`. Checks the transfer onchain and returns the briefing, once per transaction. `404` if the transaction is not found, `402` if it is not a valid payment, `409` if already used, `410` if older than 30 minutes |
 | `GET /.well-known/x402` | free | x402 discovery manifest for crawlers and indexes: the `/briefing` and `/market-brief` resources with the same `accepts` their 402s return |
@@ -196,11 +219,11 @@ Base URL: https://x402-weather-agent.onrender.com (Celo mainnet, `eip155:42220`)
 | `GET /logo.png`, `GET /logo.svg` | free | Agent image |
 | `GET /llms.txt` | free | Agent-readable service summary |
 | `GET /openapi.json` | free | OpenAPI schema |
-| `POST /mcp` | free tools; paid tools over x402 | MCP JSON-RPC endpoint (Streamable HTTP) with free tools (list-cities, sample-briefing, payment-info) and x402-paid tools `get_weather_briefing` ($0.01) and `get_market_brief` ($0.03); see [Paid MCP tools](#paid-mcp-tools-on-the-hosted-endpoint) |
-| `GET /briefing?city=NYC` | x402, $0.01 (USDC `0xcebA9300f2b948710d2653dD7B07f33A8B32118C` or USDT `0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e`, scheme `exact`, EIP-3009) | JSON weather briefing for one city: current temperature, today's and tomorrow's high and low, chance of rain. Unknown cities get a free `400` before any payment is asked; a bare `/briefing` with no city returns the normal `402`, so crawlers can read the price. The 402 also carries the x402 Bazaar discovery extension (input and output schema) |
-| `GET /market-brief?city=NYC` | x402, $0.03 (USDC or USDT, scheme `exact`) | Polymarket "Highest temperature" brief for the market's settlement station: observed high so far today (METAR), forecast high, brackets with prices, and which bracket each falls in. Cities without a market get a free `400`; a bare `/market-brief` returns the `402` for NYC. See [Polymarket market brief](#polymarket-market-brief) |
+| `POST /mcp` | free tools; paid tools over x402 | MCP JSON-RPC endpoint (Streamable HTTP) with free tools (get_settlement_status, list_temperature_markets, get_weather, list-cities, sample-briefing, payment-info) and x402-paid tools `get_weather_briefing` ($0.01) and `get_market_brief` ($0.03); see [Paid MCP tools](#paid-mcp-tools-on-the-hosted-endpoint) |
+| `GET /briefing?city=NYC` | x402, $0.01 (USDC on Base `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` first, or USDC `0xcebA9300f2b948710d2653dD7B07f33A8B32118C` or USDT `0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e` on Celo, scheme `exact`, EIP-3009) | JSON weather briefing for any city worldwide (same data as the free `/weather`, without its rate limit): current temperature, today's and tomorrow's high and low, chance of rain. Places that cannot be found get a free `400` before any payment is asked; a bare `/briefing` with no city returns the normal `402`, so crawlers can read the price. The 402 also carries the x402 Bazaar discovery extension (input and output schema) |
+| `GET /market-brief?city=NYC` | x402, $0.03 (USDC on Base first, or USDC or USDT on Celo, scheme `exact`) | Polymarket "Highest temperature" brief for the market's settlement station: observed high so far today (METAR), forecast high, brackets with prices, and which bracket each falls in. Cities without a market get a free `400`; a bare `/market-brief` returns the `402` for NYC. See [Polymarket market brief](#polymarket-market-brief) |
 
-Cities (16, case-insensitive): `NYC, Chicago, Miami, Houston, LA, Boston, SF, Denver, Seattle, Atlanta, London, Toronto, Paris, Tokyo, Dubai, Istanbul`. US cities are in Fahrenheit; London, Toronto, Paris, Tokyo, Dubai and Istanbul are in Celsius. Forecasts are cached for 10 minutes, and never across the city's local midnight. Each upstream call times out after 8 seconds; an NWS forecast that is slow, failing or not updated for 12 hours falls back to MET Norway. The other cities have no second source (Open-Meteo's free API is non-commercial, so it is not used), so a MET Norway outage returns `502`, which is never settled.
+Cities: any place name in the bundled GeoNames table (64,773 places with 5,000+ people, CC BY 4.0), optionally with a country or US state (`Paris,FR`, `Springfield,IL`). The 16 fixed cities below keep their exact names and forecast points: `NYC, Chicago, Miami, Houston, LA, Boston, SF, Denver, Seattle, Atlanta, London, Toronto, Paris, Tokyo, Dubai, Istanbul`. US cities are in Fahrenheit; London, Toronto, Paris, Tokyo, Dubai and Istanbul are in Celsius. Forecasts are cached for 10 minutes, and never across the city's local midnight. Each upstream call times out after 8 seconds; an NWS forecast that is slow, failing or not updated for 12 hours falls back to MET Norway. The other cities have no second source (Open-Meteo's free API is non-commercial, so it is not used), so a MET Norway outage returns `502`, which is never settled.
 
 Data sources: US cities come from the US National Weather Service (`api.weather.gov`, public domain), with MET Norway as a fallback. The other cities come from MET Norway Locationforecast 2.0 (`api.met.no`); data from MET Norway, licensed under [NLOD 2.0 and CC BY 4.0](https://api.met.no/doc/License), and those briefings carry an `attribution` field. MET Norway gives precipitation amounts (`precipMmToday`, `precipMmTomorrow`) rather than a chance of rain, so `precipChanceToday` and `precipChanceTomorrow` are only set for NWS data. Only sources whose terms allow commercial resale are used; CI enforces this.
 
@@ -230,6 +253,8 @@ const res = await wrapFetchWithPayment(fetch, client)("https://x402-weather-agen
 
 Hosting notes: start command `npm start` (= `tsx src/seller.ts`); the server binds `0.0.0.0` and `process.env.PORT`; health check path `/health`. Env: `X402_NETWORK=mainnet`, `SELLER_PAY_TO`, `X402_API_KEY`. Optional, for the daily job: `AGENT_SESSION_PRIVATE_KEY` (the session key only, never the admin key) and `AGENT_SESSION_EXPIRY` (unix seconds); `AGENT_JOB_HOUR` (UTC, default 6) and `AGENT_JOB=off` to disable. Behind a proxy the `resource` URL in the 402 response is built from `X-Forwarded-Proto` / `X-Forwarded-Host`; set `PUBLIC_BASE_URL` (for example `https://x402-weather-agent.onrender.com`) if your proxy does not send them.
 
+Optional `BASE_BUILDER_CODE` (your Base Builder Code, for example `bc_xxxxxxxx`): when set, the daily Base commit tx carries the ERC-8021 attribution suffix in its calldata; unset leaves the tx unchanged (Celo commit and payments never use it).
+
 ## Tests
 
 ```bash
@@ -249,7 +274,7 @@ npm run build   # tsc --noEmit over src/ and test/
 - `test/agent-status.test.ts` - session rebuilt from env, status page and `/status`, a slow chain read never blocks the page, an expired session skips the daily job with no chain call or signing, expiry warning, wake schedule covers the job and its retries.
 - `test/mcp.test.ts` - MCP handshake and tools, a paid call settles in the token the wallet holds, no wallet, unknown city or a price above the cap signs nothing, the stdio server keeps logs off stdout.
 - `test/discovery.test.ts` - agent card, `llms.txt`, OpenAPI and the free MCP endpoint (list-cities, sample-briefing, payment-info).
-- `test/signal.test.ts` - the probability engine: normal CDF against reference values, whole-degree bucket edges, ladder probabilities sum to 1 and match the CDF, mixture weights, truncation below the observed high (and a component entirely below it), floor and renormalisation, implied probabilities, Brier score, sigma by lead, MET Norway and NWS daily highs, local day end across DST, market-id parsing, active markets, the signal from mocked upstreams (edge = agent - market, same-day METAR, closed/ended/unlisted markets skipped, MET down falls back to NWS, incomplete prices, cache never keeps a failure), and no non-commercial source is called.
+- `test/signal.test.ts` - the probability engine: normal CDF against reference values, whole-degree bucket edges, ladder probabilities sum to 1 and match the CDF, mixture weights, truncation below the observed high (and a component entirely below it), floor and renormalisation, implied probabilities, Brier score, sigma by lead, MET Norway and NWS daily highs, local day end across DST, market-id parsing, active markets, the signal from mocked upstreams (model_minus_market = agent - market, same-day METAR, closed/ended/unlisted markets skipped, MET down falls back to NWS, incomplete prices, cache never keeps a failure), and no non-commercial source is called.
 - `test/scoreboard.test.ts` - scoring, totals and per-day means, void and pending markets, yesterday's result, resolution from gamma events, snapshot selection, canonical predictions hash, the job end to end on a temp dir (no snapshot before 12:00 UTC, one per day, never rewritten, resolved and scored later, idempotent re-runs, upstream failure writes nothing partial), and the reader (404 before the first snapshot, cache, stale copy on failure, never wedged).
 - `test/signal-route.test.ts` - `/signal/*` 402s ($0.05 and $0.02, USDC + USDT exact, disclaimers, bazaar + builder code), free 400 for invalid or inactive ids, paid flows settle once, 404/502 are not settled, https resource, manifest, `/scoreboard` JSON/HTML (escaped, disclaimers) and its failure modes, and the service info, agent card, `llms.txt`, OpenAPI, registration file and landing page listing the new capabilities.
 - `test/ledger.test.ts` - only x402 settlements count as sales or purchases (relay fees, funding and self-transfers are left out), totals and net, Blockscout paging and cache, `/ledger` is free, a slow source never blocks the page, ERC-8004 reputation summary.

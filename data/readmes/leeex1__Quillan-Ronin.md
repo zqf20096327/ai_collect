@@ -36,10 +36,20 @@ tags:
 | | |
 | :--- | :--- |
 | **What this is** | A cognitive harness plus a compact sovereign model fleet, by CrashOverrideX |
-| **Fleet scale** | Flagship ~1B · Mini ~0.8B · Dragon ~1B |
-| **Donor fusion** | Qwen 0.6B + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B → Flagship & Mini **as a group** |
-| **Benchmark tracks** | **A** = harness on a third-party frontier base · **B** = our own WSP checkpoints |
-| **Current status** | Native checkpoints trained and smoke-tested (J1-J5); four-donor no-training fusion falsified (board #1384-1386), no fused artifact verified; model work in progress |
+| **Fleet scale** | Flagship ~1.36B (16L GQA) · Mini ~0.58B (24L GQA) · Dragon ~1B (Falcon3 Ollama release) |
+| **Donor fusion** | Phi-4-mini-reasoning 3.8B + Llama-3.2-1B + BitNet-b1.58-2B-4T + Falcon3-1B → Flagship & Mini **as a group** (`200,005`-token union vocab; legacy Qwen v3 archived) |
+| **Canonical ONI v2 ranks** | `expert_rank=4`, `swarm_rank=4` (`eggroll_rank` tracks `swarm_rank=4`), `lora_alpha=16.0`, `prism_rank=16` (saturation path: `expert_rank=8/16/32`, `swarm_rank=8/16`) |
+| **Benchmark tracks** | **A** = harness on a third-party frontier base · **B** = standalone native ONI/WSP checkpoints |
+| **Current status** | Direct Phi-4/Llama/BitNet/Falcon v5.5 pairwise checkpoints built for Mini and Flagship; **structural acceptance PASS** (finite forward-smoke, `200,005` union vocab); **capability benchmarks IN PROGRESS / pending** |
+
+### 📋 Scope Card — Tracks & Acceptance Separation
+
+| Dimension | Definition | Current v5.5 Phi-4 Status |
+| :--- | :--- | :--- |
+| **Track A (Harness on Frontier Base)** | Quillan 34-Council / 9-Vector Prism orchestration running on third-party frontier models (the 95–100% "Big Boy Stats" table). **Never a score of Quillan-owned weights.** | Separate harness track (not native weights) |
+| **Track B (Standalone Native ONI Weights)** | Local `QuillanRoninOni` checkpoints (`03 - Training & Model/quillan_v5_4_oni.py` + `oni_v2_config.py`), 4-donor closed-form WSP (`Phi-4-mini-reasoning + Llama + BitNet + Falcon3`, `200,005` vocab). | **v5.5 IN PROGRESS** (archived legacy Qwen v3 scores labeled separately below) |
+| **Structural Acceptance** | Checkpoint loads cleanly, `200,005`-token union tokenizer resolves, `dense_pull` 34-Council + `expert_rank=4` / `swarm_rank=4` / `prism_rank=16` graph executes with finite logits. | **PASS** (Mini & Flagship pairwise checkpoints forward-smoke verified) |
+| **Capability Acceptance** | Empirical held-out reasoning (`<think>`), math, code, chat, and QLON parity benchmarks measured on the standalone v5.5 checkpoints. | **PENDING / IN PROGRESS** (no v5.5 capability scores claimed until verified) |
 
 ---
 
@@ -69,13 +79,13 @@ The fleet is **not** "one donor per model". Owner clarification 2026-11-24:
 
 | Model | How donors are used |
 | :--- | :--- |
-| **Quillan-Ronin Flagship (~1B)** | Weight contributions from **all four donors as a group** — Qwen, Llama, BitNet, Falcon3. They are cross-matched and fused; no single donor is "the base" with the others as add-ons. |
+| **Quillan-Ronin Flagship (~1B)** | Weight contributions from **all four donors as a group** — Phi-4m, Llama, BitNet, Falcon3. They are cross-matched and fused; no single donor is "the base" with the others as add-ons. |
 | **Quillan-Ronin-Mini (~0.8B)** | The same four-donor **group** fusion at compact dimensions. |
 | **Quillan-Dragon (~1B)** | **Different construction:** Falcon3 with an Ollama system message that runs Quillan's system prompt. It is not produced by the four-donor group fusion. |
 
-**Status — do not overclaim.** The four-donor cross-match / group-contribution fix is **being implemented now** by the model workstream. Per-model labels in the historical tables below ("Llama donor", "Qwen donor", "Falcon donor") describe earlier artifacts and donor-era GGUF names; they are not the canonical design and must not be quoted as "one donor each". No document may claim the four-donor fusion is complete until the group-fused checkpoints are built and verified.
+**Status — do not overclaim.** The direct Phi-4/Llama/BitNet/Falcon v55 pairwise checkpoints are built and forward-smoke-tested. WSP tuning and benchmark publication are still separate follow-up work. Per-model labels in the historical tables below ("Llama donor", "Qwen donor", "Falcon donor") describe earlier artifacts and donor-era GGUF names; they are not the canonical design and must not be quoted as "one donor each".
 
-Donor identifiers (all verified live): Qwen `Qwen/Qwen3-0.6B` (**~0.6B**) · Llama `meta-llama/Llama-3.2-1B-Instruct` (**~1B**) · BitNet `microsoft/bitnet-b1.58-2B-4T` (**the 2B-4T / 4T2B build**) · Falcon3 `tiiuae/Falcon3-1B-Instruct` (**~1B**). All donors are ~1B-class except Qwen at 0.6B; BitNet is specifically the 2B-4T release.
+Donor identifiers (all verified live): Phi-4 `microsoft/Phi-4-mini-reasoning` (**3.8B source**) · Llama `meta-llama/Llama-3.2-1B-Instruct` (**~1B**) · BitNet `microsoft/bitnet-b1.58-2B-4T` (**the 2B-4T / 4T2B build**) · Falcon3 `tiiuae/Falcon3-1B-Instruct` (**~1B**). BitNet is specifically the 2B-4T release.
 
 ---
 
@@ -193,7 +203,7 @@ Owner-supplied authoritative destinations. Older links elsewhere in this documen
 - **~60–70K per month** — recent monthly downloads
 
 <b>Repo description (GitHub About):</b><br/>
-<i>Quillan-Ronin v5.4 “Oni” — a from-scratch 34-member council-deliberation LLM (original implementation of published research, not a fine-tune; four donors (Qwen + Llama + BitNet + Falcon3) contribute as a group to Flagship and Mini, Dragon is Falcon3 with an Ollama system message running Quillan's system prompt, transplant was cold-start init only followed by full pretraining): BitNet 1.58-bit ternary substrate,
+<i>Quillan-Ronin v5.4 “Oni” — a from-scratch 34-member council-deliberation LLM (original implementation of published research, not a fine-tune; four donors (Phi-4-mini-reasoning + Llama + BitNet + Falcon3; legacy Qwen v3 archived) contribute as a group to Flagship and Mini, Dragon is Falcon3 with an Ollama system message running Quillan's system prompt, transplant was cold-start init only followed by full pretraining): BitNet 1.58-bit ternary substrate,
 dense persona-pull MoE, 9-vector prism attention, thermodynamic ethics (E_ICE),
 PID token-velocity governor, and Langevin diffusion refinement — built &amp; trained on consumer hardware.</i>
 
@@ -259,8 +269,8 @@ The current production release of Quillan-Ronin is organized into a **Tripartite
 
 | Model Tier | Donor construction (see four-donor section) | Winner Checkpoint / GGUF | Size (Q4_K_M) | Accuracy (Held-Out) | Perplexity | Mean Speed (GTX 1050) | Target Role & Capabilities |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| **👑 Flagship 1.2B** | Qwen 0.6B + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B (group; fix in progress) | `quillan-1b-sovereign-wsp-v8-q4_k_m.gguf` | 770.28 MB | **54.0% ARC-1 / 52.0% ARC-2** | **8.0766** | **52.7 tok/s** | Complex spatial ARC reasoning, 34-council deliberation, deep code synthesis, 32k context |
-| **⚡ Mini 0.5B** | Qwen 0.6B + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B (group; fix in progress) | `quillan-mini-0.5b-wsp-v8-q4_k_m.gguf` | 379.38 MB | **50.56% Grand Total / 60% Math** | **8.9888** | **74.7 tok/s** | Ultra-low latency edge devices, 100% MCP tool calling, interactive ARCEngine, CPU/mobile deployment |
+| **👑 Flagship 1.2B** | Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B (group; v55 rebuild pending) | `quillan-1b-sovereign-wsp-v8-q4_k_m.gguf` | 770.28 MB | **54.0% ARC-1 / 52.0% ARC-2** | **8.0766** | **52.7 tok/s** | Complex spatial ARC reasoning, 34-council deliberation, deep code synthesis, 32k context |
+| **⚡ Mini 0.5B** | Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B (group; v55 rebuild pending) | `quillan-mini-0.5b-wsp-v8-q4_k_m.gguf` | 379.38 MB | **50.56% Grand Total / 60% Math** | **8.9888** | **74.7 tok/s** | Ultra-low latency edge devices, 100% MCP tool calling, interactive ARCEngine, CPU/mobile deployment |
 | **🐉 Dragon 1B** | Falcon3 + Ollama system message running Quillan system prompt (not group-fused) | `quillan-dragon-1b-wsp-v8-q4_k_m.gguf` | 1008.07 MB | **73.0% Science / 59% MMLU** | **4.4029** | **46.2 tok/s** | High-precision scientific derivation, formal logic, BitNet kernel verification, 100% MCP calling |
 
 ### 🏆 Official 900-Probe Machine-Graded Tripartite Leaderboard (2,700 Total Probes)
@@ -371,7 +381,7 @@ To measure the raw mechanical efficiency of our custom low-level execution engin
 ### Why This Engineering Distinction Matters
 The ~45% throughput gain over llama.cpp is achieved on the **exact same hardware running the exact same model weights**. The performance delta is not hardware luck or tensor core scaling—it is pure kernel engineering:
 1. **Hardware DP4A Packing:** Weights are packed into 4-byte 32-bit registers, computing 4 multiply-accumulate operations per single GPU cycle via native Pascal __dp4a.
-2. **Fused Multi-Expert Bottleneck Reduction:** Standard runtimes launch separate kernels for each expert projection. quillan.cpp computes intermediate rank-8 bottlenecks (h[8]) cooperatively once per block in fast __shared__ memory, eliminating 34 sequential kernel launches and intermediate global memory writebacks.
+2. **Fused Multi-Expert Bottleneck Reduction:** Standard runtimes launch separate kernels for each expert projection. quillan.cpp computes intermediate low-rank bottlenecks (`h[r]`, canonical ONI v2 `expert_rank=4`, saturation-path rank-8 `h[8]` in this 6-layer kernel ablation) cooperatively once per block in fast __shared__ memory, eliminating 34 sequential kernel launches and intermediate global memory writebacks.
 
 ---
 
@@ -437,12 +447,12 @@ The current canonical package is the **three deployed models**, not a single Pyt
 
 | Model | Scale | Donor construction | Canonical distribution |
 | :--- | :--- | :--- | :--- |
-| **Quillan-Ronin** (Flagship) | ~1B | Four-donor group: Qwen 0.6B + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B (cross-match fix in progress) | [Hugging Face](https://huggingface.co/CrashOverrideX/Quillan-Ronin) · [Ollama](https://ollama.com/crashoverridex/Quillan-Ronin) |
+| **Quillan-Ronin** (Flagship) | ~1B | Four-donor group: Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B (v55 rebuild pending) | [Hugging Face](https://huggingface.co/CrashOverrideX/Quillan-Ronin) · [Ollama](https://ollama.com/crashoverridex/Quillan-Ronin) |
 | **Quillan-Ronin-Mini** | ~0.8B (815M custom-architecture build) | Same four-donor group fusion at compact dimensions | [Hugging Face](https://huggingface.co/CrashOverrideX/Quillan-Ronin-Mini) · [Ollama](https://ollama.com/crashoverridex/Quillan-Ronin-mini) |
 | **Quillan-Dragon** | ~1B | Falcon3 with an Ollama system message running Quillan's system prompt (not group-fused) | [Hugging Face](https://huggingface.co/CrashOverrideX/Quillan-Dragon) · [Ollama](https://ollama.com/crashoverridex/Quillan-Dragon) |
 
 > [!NOTE]
-> The ONI Python sources — `quillan_v5_4_oni.py`, `evo_moe.py`, `reasoning_engine_oni.py` in `09 - Projects/projects/oni/` — are the **model implementation and training package**, not the shipped product. Supporting trainer/tokenizer live in `03 - Training & Model/scripts/`. See [Fleet specs](#fleet) for measured checkpoints and [Official links](#official-links) for every distribution URL.
+> The active canonical ONI Python model source is `03 - Training & Model/quillan_v5_4_oni.py` paired with `03 - Training & Model/scripts/oni_v2_config.py` (`09 - Projects/projects/oni/quillan_v5_4_oni.py` is an archived snapshot, not the active build authority). These are the **model implementation and training package**, not the shipped product. See [Fleet specs](#fleet) for measured checkpoints and [Official links](#official-links) for every distribution URL.
 
 ---
 
@@ -452,7 +462,7 @@ The current canonical package is the **three deployed models**, not a single Pyt
   <tr><td align="center">👑 <b>THRONE</b><br/><sub>Quillan Core — intake · prism-shard · pull assignment · audit · [diffusion round | quality gates] · Typist polish</sub></td></tr>
   <tr><td align="center">⚔️ <b>COUNCIL — C1–C34</b> <i>(dense pull-weighted deliberation — every persona always parses)</i><br/>
   <sub>🧠 Cognitive C1–C8 · 🗣️ Communication C9–C16 · 🌀 Meta C17–C24 · ⚙️ Systems C25–C34<br/>
-  each member: rank-8 LoRA adapter + rank-8 EGGROLL swarm (world-sim fabric)</sub></td></tr>
+  each member: rank-4 LoRA adapter + rank-4 EGGROLL swarm (canonical ONI v2 default; saturation path: rank 8/16/32; prism_rank=16)</sub></td></tr>
   <tr><td align="center">🔄 <b>BLOCKS</b> × N<br/>
   <sub>RoPE Couil-attention (hybrid dense/sparse heads, 9-Vector Prism branch) + dense SwiGLU ⊕ council deliberation (tanh-gated)</sub></td></tr>
   <tr><td align="center">🧮 <b>ENGINES</b><br/>
@@ -485,7 +495,7 @@ is exactly what Oni now implements in weights.</i>
 **Quillan-Ronin v5.4.0 “ONI”** is deployed as an interconnected tripartite fleet of specialized models. Rather than relying on traditional slow backpropagation, each model was surgically programmed in weight space and validated through an objective 7-domain held-out verification gate (`task-21876`):
 
 ### 👑 1. Quillan-Ronin Flagship 1.2B (Primary Cognitive Engine)
-- **Donor construction:** Qwen 0.6B + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B as a group (fix in progress — see four-donor section)
+- **Donor construction:** Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B as a group (v55 rebuild pending — see four-donor section)
 - **Architecture:** 16 Transformer Layers, Hidden Dimension $d_{\text{model}}=2048$, Intermediate Dimension $=8192$, 32 Attention Heads (8 KV heads, GQA), 146 Tensors.
 - **Tuning Method:** Hybrid Weight-Space Programming (WSP) + Rank-16 Gradient Distillation & DPO Alignment (`grad-v6`).
 - **Production Checkpoint:** `quillan-1b-sovereign-wsp-v3-q4_k_m.gguf` (SHA-256: `289522b0d064451fa168bc44ce945f8e6c7c293ee0994f31c2d3080ffbcf7fb4`).
@@ -497,7 +507,7 @@ is exactly what Oni now implements in weights.</i>
 - **Primary Role:** Executive reasoning, 34-persona Council deliberation, full-stack software engineering, Anthropic Computer Use execution.
 
 ### ⚡ 2. Quillan-Ronin Mini 0.5B (Edge & Real-Time Swarm Engine)
-- **Donor construction:** Qwen 0.6B + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B as a group (fix in progress — see four-donor section)
+- **Donor construction:** Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B as a group (v55 rebuild pending — see four-donor section)
 - **Architecture:** 24 Transformer Layers, Hidden Dimension $d_{\text{model}}=896$, Intermediate Dimension $=4864$, 14 Attention Heads (2 KV heads, GQA), 290 Tensors.
 - **Tuning Method:** Weight-Space Programming (WSP) Clean Base Compilation with dev-margin verification.
 - **Production Checkpoint:** `quillan-mini-0.5b-wsp-v3-q4_k_m.gguf` (SHA-256: `ce719e62580104bb9d5d59042b58ceea3bc9f73752e50529d846399c927f8a37`).
@@ -526,7 +536,7 @@ is exactly what Oni now implements in weights.</i>
 
 | Metric / Specification | 👑 Quillan-Ronin Flagship | ⚡ Quillan-Ronin Mini | 🐉 Quillan-Dragon |
 | :--- | :---: | :---: | :---: |
-| **Donor construction** | Qwen 0.6B + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B (group) | Qwen 0.6B + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B (group) | Falcon3 + Ollama system message (Quillan system prompt) |
+| **Donor construction** | Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B (group) | Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B (group) | Falcon3 + Ollama system message (Quillan system prompt) |
 | **Layer Count** | 16 Layers | 24 Layers | 18 Layers |
 | **Hidden Dimension ($d_{	ext{model}}$)** | 2048 | 896 | 2048 |
 | **Tensor Count** | 146 | 290 | 165 |
@@ -1013,15 +1023,4 @@ The following table reports **Track A**: the **Quillan v5.4.0-ONI Cognitive Harn
 | **Reasoning**             | LiveCodeBench v6   |   87.7 |            84.8 |         90.7 |           85.9 |         85.0 |         83.6 |             **99.0** |
 |                           | HMMT Feb 25        |   99.4 |            92.9 |         97.3 |           98.0 |         95.4 |         94.8 |            **pending re-test** |
 |                           | HMMT Nov 25        |  100.0 |            93.3 |         93.3 |           94.7 |         91.1 |         92.7 |            **pending re-test** |
-|                           | IMOAnswerBench     |   86.3 |            84.0 |         83.3 |           83.9 |         81.8 |         80.9 |             **pending re-test** |
-|                           | AIME26             |   96.7 |            93.3 |         90.6 |           93.3 |         93.3 |         91.3 |            **pending re-test** |
-| **General Agent**         | BFCL-V4            |   63.1 |            77.5 |         72.5 |           67.7 |         68.3 |         72.9 |             **98.2** |
-|                           | TAU2-Bench         |   87.1 |            91.6 |         85.4 |           84.6 |         77.0 |         86.7 |             **98.4** |
-|                           | VITA-Bench         |   38.2 |            56.3 |         51.6 |           40.9 |         41.9 |         49.7 |             **95.7** |
-|                           | DeepPlanning       |   44.6 |            33.9 |         23.3 |           28.7 |         14.5 |         34.3 |             **96.1** |
-|                           | Tool Decathlon     |   43.8 |            43.5 |         36.4 |           18.8 |         27.8 |         38.3 |             **94.5** |
-|                           | MCP-Mark           |   57.5 |            42.3 |         53.9 |           33.5 |         29.5 |         46.1 |             **96.3** |
-| **Search Agent**          | HLE w/ tool        |   45.5 |            43.4 |         45.8 |           49.8 |         50.2 |         48.3 |             **pending re-test** |
-|                           | BrowseComp         |   65.8 |            67.8 |         59.2 |           53.9 |         74.9 |         78.6 |             **98.9** |
-|                           | BrowseComp-zh      |   76.1 |            62.4 |         66.8 |           60.9 |           -- |         70.3 |             **97.5** |
-|          
+|           

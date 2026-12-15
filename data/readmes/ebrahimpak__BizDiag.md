@@ -104,8 +104,11 @@ Unlike isolated demonstration diagrams, Archielectro is structured as an integra
 application, and technology architecture elements provide a reusable foundation for multiple BizDiag-Premium modules and 
 future industry-specific intelligence capabilities.
 
-**Availability:** Archielectro is included in the private **BizDiag-Premium** repository and is distributed under its 
-Commercial Proprietary License. It is not part of the public BizDiag distribution.
+> **🔒 Reference Models — Availability and Licensing**
+> 
+> Archielectro and other reference Enterprise Architecture models are exclusively available in the private 
+> **BizDiag-Premium** repository and are distributed under its Commercial Proprietary License. They are not included in 
+> the public BizDiag distribution.
 
 ### II.ii EA6 — Cube Framework
 
@@ -122,6 +125,12 @@ critical aspect of enterprise architecture. The framework is intended to support
 assessing and transforming their enterprise architecture. The EA6 Cube Framework is an exclusive BizDiag-Premium 
 capability and is not included in the public BizDiag distribution.
 
+> **🔒 EA6 Cube — Additional Research Foundations**
+>
+> Beyond the cited references, the extended development of **EA6 Cube Framework** draws upon specialized academic 
+> research, advanced ontological foundations, and metamodel engineering studies. Further references and methodological 
+> foundations are reserved for the private **BizDiag-Premium** development documentation.
+
 ### II.iii Complimentary Enterprise Architecture Consultation
 
 Every purchase of BizDiag-Premium™ includes 7 hours of online Enterprise Architecture consultation with the developer, 
@@ -131,6 +140,12 @@ available to customers worldwide, regardless of their location.
 The consultation is delivered through three online sessions, focusing on helping you use BizDiag-Premium more 
 effectively, become familiar with its features and capabilities, address your specific Enterprise Architecture needs, 
 and get the greatest practical value from the software suite.
+
+> **🎁 Complimentary Consultation — BizDiag-Premium™ Exclusive**
+>
+> The **7-hour Enterprise Architecture online consultation** is included with every BizDiag-Premium™ purchase at no 
+> additional cost and is available worldwide. **This benefit is exclusive to BizDiag-Premium™ and is not included with 
+> the free BizDiag license.**
 
 ---
 
@@ -1734,21 +1749,4 @@ not imply that every module has identical features or deployment requirements.
 
 BizDiag treats an ArchiMate model as structured information that can be queried
 and transformed, not only as a visual diagram. Its tools inspect model elements,
-properties, and relationships; other modules extract that information to
-formats such as JSON/JSONL, CSV, or database records for SQL analysis and
-reporting. Generated findings and planning outputs can also be connected back
-to the model concepts they describe.
-
-### 17.2 Automation First
-
-Repeatable tasks—such as checking model relationships and metadata, validating
-planning inputs, calculating weighted assessments, generating views, and
-exporting architecture data—are candidates for automation. Automating these
-steps makes the process more consistent and easier to repeat, while leaving
-interpretation, input quality, and remediation to the people responsible for
-the architecture.
-
-### 17.3 Open Architecture
-
-The suite builds on ArchiMate and Archi, with jArchi, Java, GraalJS, and 
-JavaScript supporting model automation and integration. Its
+properties, and rel

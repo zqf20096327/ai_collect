@@ -110,6 +110,7 @@ computer and offer to install CorvinOS when it is missing.
 The console opens at **http://127.0.0.1:8765/console/** once it really serves the app.
 Install and update are safe to re-run. Your data and configuration (`.corvin/` inside the clone —
 git-ignored — and `~/.config/corvin-voice`) are never touched by an update.
+`./install.sh` is convergent and self-healing: it checks first, skips what is healthy and repairs what is not — after a kill, a deleted venv, a moved clone or a missing unit alike ([details](docs/claude-ref/install-robustness.md)).
 
 <details>
 <summary><b>Install — what it does and its options</b></summary>
@@ -134,6 +135,8 @@ and nothing ever prompts for a password.
 ./install.sh --preset minimal               # console only
 ./install.sh --autostart                    # start the console at login
 ./install.sh --always-on                    # run as a service that survives reboot
+./install.sh --check                        # read-only health check: one line per check, exit 0 healthy / 1 problems / 2 cannot decide
+./install.sh --repair                       # rebuild whatever is unhealthy (configs are backed up first); your data is never touched
 ```
 
 ```powershell
@@ -142,7 +145,11 @@ and nothing ever prompts for a password.
 .\install.ps1 -RebuildWeb                    # force a console rebuild
 .\install.ps1 -NoStart                       # install only, start nothing
 .\install.ps1 -DryRun                        # report every step, change nothing
+.\install.ps1 -Check                         # read-only health check, same lines as install.sh --check (exit 0 / 1 / 2)
+.\install.ps1 -Repair                        # rebuild what is unhealthy (a backup first); your data is never touched
 ```
+
+What was tested where, per system (Linux distributions, macOS, Windows), and what only real hardware can prove: [Linux](docs/claude-ref/install-platforms-linux.md) · [macOS](docs/claude-ref/install-platforms-macos.md) · [Windows](docs/claude-ref/install-platforms-windows.md).
 
 **Windows:** if PowerShell answers "running scripts is disabled on this system", allow local scripts once
 (`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, or only for this window:

@@ -176,12 +176,13 @@ scoop install xepak
 
 ## Performance
 
-`(˶°ㅁ°)!!` over 300000 req/sec  `ヽ(°〇°)ﾉ`
+It is **(˶°ㅁ°)!!** over 300_000 **ヽ(°〇°)ﾉ** requests per second.
 
-A have some simple tests ran on different hardware.
-The results are weird in a good way.
-Basically you should be conserned about how fast Xepak could be instead how slow is it.
-Because it is not slow at all.
+I ran some simple loads test on a variety of hardware.
+The results were weird, but in a good way.
+
+Basically you should be conserned about how fast Xepak could be instead of how slow it is.  
+The truth is that Xepak it is not slow at all.
 
 See [Xepak performance tests](./README-TESTS.md) report.
 

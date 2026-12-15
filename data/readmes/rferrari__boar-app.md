@@ -35,8 +35,9 @@ exact passage behind every answer.
   leave the phone.
 - **Answers you can check.** Every answer cites its sources, from Wikipedia and knowledge packs
   to your own documents. Tap a citation to read the passage.
-- **Your library, your pick.** A whole encyclopedia in English or Portuguese, plus topic packs
-  from history and law to cooking and survival.
+- **Your library, your pick.** Wikipedia in English or Portuguese, in sizes from 50,000 key
+  articles (344 to 405 MB) to about 2 million (13.1 GB, English), plus topic packs from history
+  and law to cooking and survival.
 - **Your own files, too.** Add your PDFs, notes and documents, and ask about them. BOAR reads
   them on the phone and uploads nothing.
 - **Open source.** Native Kotlin on [llama.cpp](https://github.com/ggml-org/llama.cpp), MIT
@@ -98,7 +99,6 @@ On from the start:
 
 - **Calculator.** Exact sums and unit conversions, with the formula. No model needed.
 - **Distance.** How far it is to walk, cycle or drive between two places.
-- **Facts.** Driving side, calling codes, mains power and emergency numbers for 195 countries.
 - **Cohazard.** A carbon monoxide safety card when you plan to run a generator, grill or stove
   indoors.
 - **Cards.** Turns an answer into a card with a checklist you can tick.
@@ -108,6 +108,8 @@ On from the start:
 
 Off until you turn them on:
 
+- **Facts.** One more source for the model on a country, city, mountain or landmark, a line from a Wikidata table: population,
+  capital, driving side, calling codes, mains power, emergency numbers.
 - **Nomad.** A compass from the phone's own sensors.
 - **Lunar.** Today's moon phase and the month ahead, from the date alone.
 - **Guard.** Checks a finished answer against its own numbers and fixes a contradiction.

@@ -3,8 +3,8 @@
 # 🚗 AlphaAD · Autonomous Driving Research
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![Last Update](https://img.shields.io/badge/Last%20Updated-2026--12--13-blue)
-![Total Papers](https://img.shields.io/badge/Papers-1385-green)
+![Last Update](https://img.shields.io/badge/Last%20Updated-2026--12--14-blue)
+![Total Papers](https://img.shields.io/badge/Papers-1384-green)
 ![Auto Update](https://img.shields.io/badge/Auto--Update-Daily-brightgreen)
 
 **A daily, explainable research signal for autonomous driving.**<br>
@@ -20,20 +20,20 @@ Browse one primary topic per paper, then refine the signal with method and resou
 
 ## Browse by topic
 
-All 1385 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
+All 1384 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
 
 | Topic | Papers | Latest | Jump |
 |:--|--:|:--|:--|
-| Perception & Sensor Fusion | 219 | 2026-12-09 | [View papers](#category-perception-sensor-fusion) |
+| Perception & Sensor Fusion | 219 | 2026-12-10 | [View papers](#category-perception-sensor-fusion) |
 | Prediction & World Models | 114 | 2026-12-10 | [View papers](#category-prediction-world-models) |
 | Planning & Decision-Making | 85 | 2026-12-09 | [View papers](#category-planning-decision-making) |
 | Control & Vehicle Dynamics | 59 | 2026-12-09 | [View papers](#category-control-vehicle-dynamics) |
 | Mapping & Localization | 41 | 2026-12-10 | [View papers](#category-mapping-localization) |
 | End-to-End & VLA | 173 | 2026-12-10 | [View papers](#category-end-to-end-vla) |
-| Safety, Security & Verification | 198 | 2026-12-09 | [View papers](#category-safety-security-verification) |
-| Systems, Deployment & Connectivity | 149 | 2026-12-08 | [View papers](#category-systems-deployment-connectivity) |
+| Safety, Security & Verification | 196 | 2026-12-09 | [View papers](#category-safety-security-verification) |
+| Systems, Deployment & Connectivity | 148 | 2026-12-08 | [View papers](#category-systems-deployment-connectivity) |
 | Human Factors & Policy | 28 | 2026-12-01 | [View papers](#category-human-factors-policy) |
-| Cross-cutting / Other | 319 | 2026-12-10 | [View papers](#category-cross-cutting-other) |
+| Cross-cutting / Other | 321 | 2026-12-11 | [View papers](#category-cross-cutting-other) |
 
 ---
 
@@ -45,25 +45,36 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 | Tag | Papers | Filter |
 |:--|--:|:--|
-| Dataset | 101 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Dataset) |
-| Benchmark | 97 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Benchmark) |
-| Simulation | 196 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Simulation) |
+| Dataset | 100 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Dataset) |
+| Benchmark | 98 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Benchmark) |
+| Simulation | 195 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Simulation) |
 | Synthetic Data | 26 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Synthetic+Data) |
 | Cooperative / V2X | 111 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Cooperative+%2F+V2X) |
-| VLA | 95 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=VLA) |
+| VLA | 96 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=VLA) |
 | World Model | 129 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
 | Reinforcement Learning | 133 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Reinforcement+Learning) |
 | Imitation Learning | 29 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Imitation+Learning) |
-| Hardware / Real-Time | 93 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Hardware+%2F+Real-Time) |
+| Hardware / Real-Time | 92 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Hardware+%2F+Real-Time) |
 | Survey | 26 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Survey) |
-| Explainability | 88 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Explainability) |
-| Human Interaction | 19 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Human+Interaction) |
+| Explainability | 87 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Explainability) |
+| Human Interaction | 20 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Human+Interaction) |
 
 ---
 
 <a id="category-perception-sensor-fusion"></a>
 
 ## Perception & Sensor Fusion · 219 papers
+
+<a id="paper-2612-17894"></a>
+
+### RigSplat: Joint Scene and Rig Refinement for Multi-Sensor Driving Simulation ![New](https://img.shields.io/badge/New-red)
+
+**Authors:** Tung Phan-Minh, Yunhao Ba, Hongyu Xu, Eric M. Wolff, Benjamin Snyder<br>
+**Published:** 2026-12-10<br>
+**Research tags:** Simulation<br>
+**Links:** [arXiv abstract](https://arxiv.org/abs/2612.17894) | [PDF](https://arxiv.org/pdf/2612.17894.pdf) | [↑ BackToTop](#browse-by-topic)
+
+**Abstract:** High-fidelity sensor simulation for autonomous driving relies on accurate vehicle poses to align asynchronous camera, lidar, and radar observations. Errors in the poses recorded in public driving...
 
 <a id="paper-2612-15425"></a>
 
@@ -149,7 +160,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2612-10279"></a>
 
-### Temporally Enhanced Global 3D Human Pose Estimation from Radar Point Clouds ![New](https://img.shields.io/badge/New-red)
+### Temporally Enhanced Global 3D Human Pose Estimation from Radar Point Clouds ![Recent](https://img.shields.io/badge/Recent-orange)
 
 **Authors:** Dohee Cho, Daniel Sungho Jung, Kyoung Mu Lee<br>
 **Published:** 2026-12-06<br>
@@ -1347,7 +1358,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2609-16378"></a>
 
-### Geometry vs Structure: Graph-Based Diagnostics for LiDAR Point-Cloud Simulation Fidelity ![Fresh](https://img.shields.io/badge/Fresh-yellow)
+### Geometry vs Structure: Graph-Based Diagnostics for LiDAR Point-Cloud Simulation Fidelity
 
 **Authors:** Ghazal Farhani, Taufiq Rahman<br>
 **Published:** 2026-09-14<br>
@@ -1358,7 +1369,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2609-16336"></a>
 
-### Illusion of Depth: Revealing Hidden Stereo Vision Vulnerabilities in Depth Estimation ![Fresh](https://img.shields.io/badge/Fresh-yellow)
+### Illusion of Depth: Revealing Hidden Stereo Vision Vulnerabilities in Depth Estimation
 
 **Authors:** Sri Hrushikesh Varma Bhupathiraju, Tetsu Ishizue, Nicholas U. Costagliola, Ozora Sako, Kentaro Yoshioka, et al.<br>
 **Published:** 2026-09-14<br>
@@ -1554,7 +1565,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2608-29426"></a>
 
-### Polis: 3D Self-Supervision at City Scale
+### Kōmē: 3D Self-Supervision at City Scale
 
 **Authors:** Alexander Rusnak, Sophia Kovalenko, Jingru Wang, Ismail Moudden, Xiru Wang, et al.<br>
 **Published:** 2026-08-29<br>
@@ -1630,14 +1641,4 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 **Authors:** Steven Landgraf, Markus Ulrich<br>
 **Published:** 2026-08-19<br>
-**Links:** [arXiv abstract](https://arxiv.org/abs/2608.18715) | [PDF](https://arxiv.org/pdf/2608.18715.pdf) | [↑ BackToTop](#browse-by-topic)
-
-**Abstract:** Ensuring not only high accuracy but also reliable and robust predictions is critical for the deployment of semantic segmentation models in safety-critical applications such as autonomous driving....
-
-<a id="paper-2608-17178"></a>
-
-### Mask What Matters: Saliency-Guided Video Self-Supervised Learning for Autonomous Driving
-
-**Authors:** Christopher Lang, Alexander Braun, Abhinav Valada<br>
-**Published:** 2026-08-17<br>
-**Links:** [arXiv abstract](https://arxiv.org/abs/2608.17178) | [PDF](https://arxiv.org/pdf/2608.17178.pdf) | [↑ BackToTop](#br
+**Links:** [arXiv abstract](https://arxiv.org/abs/2608.18715) | [PDF](https://arxiv.org/pdf/2608.18715.pdf) | [↑ BackToTop](#browse-by-to

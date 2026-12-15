@@ -1,0 +1,318 @@
+# LlamaC
+
+**A small, fast Windows chat app for local AI models, written in pure C.**
+
+LlamaC is one portable `.exe`: no installer, no runtime, no built-in browser, and about 4 MB of memory. It is made for [llama.cpp](https://github.com/ggml-org/llama.cpp)'s `llama-server`, and it also works with OpenAI-compatible cloud APIs such as OpenAI, Gemini and Claude.
+
+![Language: C](https://img.shields.io/badge/language-C-blue)
+![Platform: Windows 10/11](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6)
+![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
+![Version](https://img.shields.io/badge/version-5.0.0-lightgrey)
+
+<p align="center">
+  <img src="docs/main.png" alt="LlamaC chat window" width="49%"> <img src="docs/settings.png" alt="LlamaC settings" width="49%"> <img src="docs/tools.png" alt="LlamaC tools list" width="49%"> <img src="docs/skills.png" alt="LlamaC skills list" width="49%">
+</p>
+
+## Contents
+
+- [What it can do](#what-it-can-do)
+- [Quick start](#quick-start)
+- [Using a cloud API](#using-a-cloud-api)
+- [Tools: letting the model work with files](#tools-letting-the-model-work-with-files)
+- [Skills, guides and AGENTS.md](#skills-guides-and-agentsmd)
+- [MCP servers](#mcp-servers)
+- [Memory and your documents](#memory-and-your-documents)
+- [Long chats and long tasks](#long-chats-and-long-tasks)
+- [Tips for small models](#tips-for-small-models)
+- [Copilot mode](#copilot-mode)
+- [Settings](#settings)
+- [Updates](#updates)
+- [Keyboard shortcuts](#keyboard-shortcuts)
+- [Privacy and safety](#privacy-and-safety)
+- [Troubleshooting](#troubleshooting)
+- [Limitations](#limitations)
+- [Building from source](#building-from-source)
+
+## What it can do
+
+### Chat
+
+- Answers stream in smoothly, and reasoning models show their thinking in a block you can fold.
+- Regenerate or edit any message, then flip between the versions (`‹ 1 / 2 ›`).
+- Correct the model's answer and let it continue from your text.
+- Keep typing while the model works: your message joins the task at its next step.
+- Attach images, audio, text files, PDF, Word and Excel documents by drag and drop, by pasting, or with the **+** button.
+- Code blocks are syntax-highlighted and have **Copy** and **Download** buttons.
+- Search your chats, and import or export them in the llama.cpp WebUI format (cog menu at the top right).
+- Optionally shade the words the model was unsure about, and continue from one of its alternatives.
+
+### Agent work
+
+- The model can read, search, edit and create files in a folder you choose, and run commands. Every change asks you first, unless you allow it.
+- Files are backed up before each change, so going back to an earlier message can restore them.
+- MCP servers, Agent Skills, guides and AGENTS.md are supported.
+- A research helper investigates a question on its own and hands back a short report.
+- You see the work as it happens: each tool call is one short line ("Read src/app.c", "Run npm test") with a spinner and a timer while it runs, then a check mark or a cross. Every file change shows as a colored diff, and the model's task plan stays pinned above the input box.
+- **LlamaC Loop** carries tasks that are far bigger than the model's context window.
+
+### Memory and knowledge
+
+- Long-term memory keeps facts about you across chats.
+- Point LlamaC at a folder of documents, and passages that match your message are attached to it. This works with any model and needs no extra setup.
+
+### Made for small local models
+
+- Long chats are kept inside the context window automatically, and a gauge shows how full it is.
+- Tool sets give the model only the tools a task needs.
+- When the model makes a tool call that cannot be run, it is told exactly what went wrong, so it can fix it.
+
+### Everyday use
+
+- **Copilot mode:** a hotkey opens a small chat panel over any program.
+- Dark and light themes, searchable settings, and saved prompts you pick per chat (for example Coding, Code review, Translator).
+- Portable: your chats and settings are stored next to the exe.
+- It tells you when a new version is out and can update itself.
+
+## Quick start
+
+1. Download the latest release from the [Releases page](https://github.com/merlinwarage/LlamaC/releases) and unpack it into any folder. Or use LlamaC companion app: [LLama-Runner](https://github.com/merlinwarage/Llama-Runner)
+2. Start `llama-server`. Add `--jinja` so the model can use tools:
+    ```bat
+    llama-server -m model.gguf --port 8080 --jinja
+    ```
+3. Run `llamac.exe`, open **Settings** (the cog at the top right), and enter the server address, for example `http://127.0.0.1:8080`.
+4. Pick the model in the list at the top of the window, and start chatting.
+
+## Using Ollama
+
+In **Settings > Connection**, set **Provider** to **Ollama** and **Server URL** to Ollama's address (`http://127.0.0.1:11434` by default; no API key). LlamaC lists the models Ollama has, and asks Ollama for each model's context size. If the model isn't loaded yet and has no size set, the first message waits while Ollama loads it. The features that need llama.cpp are off, as with a cloud API.
+
+## Using a cloud API
+
+In **Settings > Connection**, set **Provider** to **OpenAI-compatible API**. Then enter the provider's address and your API key:
+
+| Provider                          | Server URL                                                |
+| --------------------------------- | --------------------------------------------------------- |
+| OpenAI                            | `https://api.openai.com/v1`                               |
+| Google Gemini                     | `https://generativelanguage.googleapis.com/v1beta/openai` |
+| Anthropic Claude                  | `https://api.anthropic.com/v1`                            |
+| OpenRouter                        | `https://openrouter.ai/api/v1`                            |
+| vLLM, LM Studio and other servers | the server's address ending in `/v1`                      |
+
+- **Your llama.cpp and Ollama addresses are kept.** Switch **Provider** back to return to them.
+- **API keys are saved per address**, encrypted for your Windows account. A key is only ever sent to the address you entered it for.
+- **Pick the model** in the list at the top of the window. LlamaC never switches a paid API to another model by itself.
+- **Long chats are compressed at about 400k tokens.** Cloud APIs don't report their context size, so LlamaC assumes a large one. If a model's limit is smaller, the first message that doesn't fit is compressed and sent again by itself, and LlamaC remembers that model's size. To compress earlier, or to save costs, set **Context limit** (Settings > Context & compression).
+- **If the server silently leaves out older messages** (some do, instead of reporting an error), LlamaC notices, says so in the status line, remembers a smaller size for that model and compresses the chat from then on.
+- **Some features need llama.cpp** and are off with a cloud API or Ollama: token shading, the KV cache per chat, the template viewer, turning thinking off, and the extra sampling settings (Top K, Min P, Repeat penalty, DRY, Thinking budget). Settings greys these out for the provider you pick.
+- **Claude:** leave **Temperature** and **Top P** empty, since current Claude models reject most values. Claude's thinking is not shown through this connection.
+- **A parameter error from the provider:** clear that sampling field. Providers differ in what each model accepts.
+
+> **Your data goes to the provider.** With a cloud API, everything in the chat is sent to that company: your messages and attachments, document passages, the contents of files the tools read, and screenshots. Use a cloud API only for content you are allowed to share with it.
+
+More: [OpenAI-compatible APIs in the reference](docs/reference.md#openai-compatible-apis-openai-gemini-claude).
+
+## Tools: letting the model work with files
+
+With tools on, the model decides by itself when to read a file, search, make a change or run a command. You stay in control:
+
+- **Reading tools** run without asking.
+- **Changing tools** (write, edit, move, delete) and **commands** ask first. A card above the input box shows the command or a colored preview of the change: **Allow once** (`Alt+Y`), **Always allow** this tool until LlamaC restarts (`Alt+A`), or **Deny** (`Alt+N` or `Esc`). **Stop** also denies.
+- **Questions from the model** (`ask_user`) appear in the same place. Click an answer (or press `Alt+1`...), or type your own in the input box and press `Enter`. `Esc` closes the question without an answer.
+- **Screenshots** always ask, even with auto-approve.
+
+**To set it up** (Settings > Tools & memory):
+
+1. Turn on **Enable tools**. Your server must run with `--jinja`, and the model must support tool calling.
+2. Set the **Root folder**. The file tools can only reach files inside it.
+3. Turn on **Write tools** if the model may change files, and **Shell commands** if it may run commands. Commands are not sandboxed: they can do anything your Windows account can.
+
+**Tool sets** decide which tools the model gets. Fewer tools means a shorter prompt and fewer wrong choices, which matters most for small models. Switch them with the **Tools** button in the input box.
+
+| Set      | For                                                                     |
+| -------- | ----------------------------------------------------------------------- |
+| All      | everything available                                                    |
+| Coding   | finding, reading and editing code, running commands, planning, research |
+| Research | reading and searching files and documents. Nothing can be changed       |
+| Writing  | reading and writing documents, without commands                         |
+| Chat     | date, memory, guides and MCP servers                                    |
+| None     | no tools                                                                |
+
+**Choose tools...** in the same menu switches single tools off and shows what each one costs per message. A tool outside the current set, or switched off, is refused even if the model asks for it.
+
+**Seeing what the model does:**
+
+- **Tool calls** appear as short lines such as **Read** `calc.py` · lines 1-400 or **Run** `npm test`. While a call runs it shows a spinner and a timer; then it shows ✓ (done), ✗ (error) or ⊘ (you denied it), and how long it took.
+- **File changes** appear as a diff: the file name with the number of added and removed lines, then the changed lines in red and green with line numbers. The words that changed inside a line are highlighted more strongly. A long diff shows its first 40 lines; click **Show N more lines** for the rest. Diffs stay visible when **Show reasoning blocks** is off, and they are saved with the chat. The model never sees them, so they cost no context.
+- **The plan:** when the model keeps a checklist (`update_plan`), it is pinned above the input box with a progress bar. The step in progress is highlighted, and finished steps are checked off. Click the header to fold the card, or **x** to hide it until the plan changes. A finished plan from an earlier task goes away by itself.
+
+**Useful extras:**
+
+- **Undo:** before a file is changed, its old version is saved. When you go back to an earlier message with **Edit last**, LlamaC offers to restore the files.
+- **Verify command:** for example `build.bat` or `npm test`. It runs after each change, and the model sees the result, including build errors.
+- **Working rules** (on by default) give the model short instructions for careful file work: read first, check changes, keep a plan, report at the end.
+- **Documents:** PDF, Word and Excel files are read as text, with no other software needed. Scanned PDFs have no text to read.
+
+The full list of tools and how each one behaves: [Tools in the reference](docs/reference.md#tools-file-access-and-mcp).
+
+## Skills, guides and AGENTS.md
+
+These let you give the model longer instructions without putting them all in the system prompt.
+
+- **Skills** use the Agent Skills folder format (a folder with a `SKILL.md`). LlamaC finds them in `<root folder>\.agents\skills` and in `%USERPROFILE%\.agents\skills`. Tick the ones the model may use in the **Skills** list, or type `/name` at the start of a message to use one once. Skills are off until you tick them.
+- **Guides** are Markdown files in `data\guides\`. The first line of each file is its description. The model sees only the list, and reads a guide when it needs it.
+- **AGENTS.md** in your root folder (the project's rules) and in `%USERPROFILE%\.agents` (your own rules) is added to the system prompt when it exists. Switch it off in Settings for projects you don't trust.
+
+## MCP servers
+
+MCP servers give the model more tools, for example for databases, browsers or web services. Open **Settings > Tools & memory > MCP servers > Edit servers...** and add them in the usual `mcp.json` format:
+
+```json
+{
+    "mcpServers": {
+        "files": {
+            "command": "npx",
+            "args": ["-y", "@modelcontextprotocol/server-filesystem", "C:\\MCP"],
+            "autoApprove": ["read_file"]
+        },
+        "remote": {
+            "url": "http://127.0.0.1:3000/mcp",
+            "headers": { "Authorization": "Bearer TOKEN" }
+        }
+    }
+}
+```
+
+| Key           | Meaning                                                     |
+| ------------- | ----------------------------------------------------------- |
+| `command`     | the program that runs a local server, with `args` and `env` |
+| `cwd`         | the folder it starts in (default: your root folder, if set) |
+| `url`         | the address of an HTTP server, with optional `headers`      |
+| `autoApprove` | `true`, or a list of tool names that run without asking     |
+| `timeout`     | seconds per request (default 60)                            |
+| `disabled`    | `true` to skip the server                                   |
+| `onDemand`    | `true` or `false`: always or never load it on demand (below) |
+
+**Large servers are loaded on demand.** A server with many or long tool descriptions (a browser server, for example) would take thousands of tokens of every request. With **Settings > Tools & memory > Load large MCP servers on demand** on (the default), the model sees only the server's name and its tool names, and asks for the full description of the tools it actually needs. This keeps the context free for your work; the price is one extra step the first time the server is used in a chat. Small servers are always sent in full.
+
+The **MCP** button in the input box starts and stops single servers, and shows their tool count or the error if one failed to start. Only add servers you trust: they are programs that run on your computer.
+
+## Memory and your documents
+
+**Long-term memory** (Settings > Tools & memory): the model can save facts about you, such as your name, your projects or how you like answers. The most relevant ones are given to it in every chat. They are stored in `data\memory.json`, which you can read and edit.
+
+**Knowledge folder** (Settings > Knowledge folder): choose a folder of documents (PDF, Word, Excel, text). When you send a message, LlamaC searches the folder and attaches the best matching passages to it, shown as `knowledge: file, line` under your message. A short follow-up such as "and what if that fails?" is searched together with your previous message.
+
+- It indexes in the background and re-reads only files that changed.
+- It matches words, not meaning: "vacation" doesn't find a document that only says "annual leave".
+- It works with any model, also one without tool support.
+
+## Long chats and long tasks
+
+**The context gauge** right of the status bar shows how full the model's context is. Click it to see what takes the space, and to shorten or compress the chat by hand.
+
+**Auto-compress** (on by default) keeps a long chat inside the context window:
+
+1. First, old tool results are replaced by a one-line note. This is instant, and in agent work it is often enough.
+2. If that isn't enough, the model summarizes the older part of the chat. The original messages stay available as a branch.
+
+**LlamaC Loop** (Settings > LlamaC Loop, off by default) is for agent tasks much bigger than the context window, such as reworking hundreds of files with a model that has 32k of context. When the context gets full, the model writes handoff notes, and the work continues in a fresh chat. Your messages, the model's checklist, the list of files it touched and its recent commands are carried over word for word. The sessions of one task appear as one group in the chat list. **Max sessions** limits how many it may use, and **Stop** ends it at any time.
+
+**Keep KV cache per chat** (Settings, llama-server only): when you switch back to a long chat, the server restores it from disk instead of reading the whole chat again. It needs `llama-server --slot-save-path <folder>`, and the files are large (0.5-1 GB per chat with a 27B model). Set **KV slot folder** so LlamaC can delete old ones.
+
+How all of this works in detail: [Context compression](docs/reference.md#context-compression) and [LlamaC Loop](docs/reference.md#llamac-loop-long-tasks-in-fresh-sessions) in the reference.
+
+## Tips for small models
+
+Models of 9B-35B lose track in long contexts, pick wrong tools when they have many, and get whitespace wrong when editing. These help:
+
+- **Use the smallest tool set that fits the task:** Coding, Research, Writing, or Chat.
+- **Let the `research` tool investigate:** it reads in its own context and hands back only a short report, so your chat stays small.
+- **Use the Think button** to turn thinking off or choose an effort level. Low effort is often enough and much faster.
+- **Add a Reminder** (Settings): a line such as "Answer in Hungarian. Keep it short." is added to every message you send, so the model doesn't forget it.
+- **Use guides** for long rules instead of a long system prompt.
+- **Set the sampling values the model's makers recommend** in Settings (Sampling).
+- **Pick a prompt per chat** with the **P** button: a coding chat and a translation chat can each keep their own prompt and tool set.
+- **Edit a wrong step** of an answer and let the model continue, instead of regenerating everything.
+
+## Copilot mode
+
+Turn on **Copilot mode** (Settings > Copilot) to keep LlamaC in the tray and ask it something from any program.
+
+- Press the hotkey (default `Ctrl+Shift+Space`) or click the tray icon to open a small floating panel with the full input box.
+- The panel shows the latest exchange. **New** starts over, **Copy** copies the answer, **Open app** shows the main window, and `Esc` hides the panel.
+- Drag it by its header, and resize it at its left or right edge. It remembers where you left it.
+- Closing the main window keeps LlamaC in the tray. To quit, right-click the tray icon and choose **Exit**.
+
+## Settings
+
+Settings is one scrolling page. The list on the left jumps to a section, and the search box (`Ctrl+F`) filters the page as you type. Hover any setting to see a full explanation of what it does.
+
+- **Sampling fields left empty use the server's own values.** The grey hint in each box shows that value.
+- **Prompts:** Settings is where you write and edit saved prompts: pick one by name (or type a new name), change its text or its tool set, and press **Save** (OK saves too). Which prompt a chat uses is picked with the **P** button in the input box. Each chat remembers its own; new chats start with the one you picked last. Switching the prompt in a chat that already has messages makes a local server read the whole chat again once.
+- **Nothing changes until you press OK.**
+
+## Updates
+
+LlamaC checks GitHub for a new release when it starts (you can turn this off in **Settings > Updates**). When there is one, an **Update** button appears. Updating downloads the release, checks it, replaces only `llamac.exe` and `README.md`, and restarts. Your chats, settings and other data are never touched. If the folder is write-protected, for example under `C:\Program Files`, LlamaC offers the release page instead.
+
+## Keyboard shortcuts
+
+| Shortcut                      | Action                                                       |
+| ----------------------------- | ------------------------------------------------------------ |
+| `Ctrl+Shift+N`                | New chat                                                     |
+| `Ctrl+Shift+D`                | Delete the chat (or the selected chats)                      |
+| `Ctrl+K`                      | Search chats                                                 |
+| `Ctrl+B`                      | Show or hide the sidebar                                     |
+| `Ctrl+click`, `Shift+click`   | Select several chats in the list (`Ctrl+A` all, `Esc` none)  |
+| `Delete`                      | Delete the selected chats in the list                        |
+| `Shift+F10`                   | Menu of the chat in the list (right-click works too)         |
+| `Enter` while the model works | Queue your message: the model reads it at its next step      |
+| `Ctrl+V`                      | Paste text, a screenshot, or files copied in Explorer        |
+| `Ctrl+Shift+Space`            | Copilot mode: show or hide the panel (change it in Settings) |
+| `Ctrl+F` in Settings          | Search settings                                              |
+| `Alt+Y` / `Alt+A` / `Alt+N`   | Approval card: allow once / always allow / deny (`Esc` too)  |
+| `Alt+1` ... `Alt+8`           | Question card: pick that answer                              |
+
+## Privacy and safety
+
+- **Local by default.** With llama-server, your chats stay between LlamaC and your server. They are stored in the `data` folder next to `llamac.exe` (or in `%APPDATA%\llamac` if that folder is not writable).
+- **Tools act as you.** They run with your Windows account's permissions. Keep approvals on for changing tools and for MCP servers you don't fully trust.
+- **Auto-approve** skips every question, including deletes and commands. Combined with shell commands, the model can run anything without asking.
+- **Commands are not sandboxed.** The root folder limits the file tools, but not what a command can do.
+- **Other people's instructions:** a project's AGENTS.md and skills come with the project. Read them before you trust them.
+- **Screenshots** are off by default and ask every time.
+- **Cloud APIs** receive everything in the chat (see [Using a cloud API](#using-a-cloud-api)). API keys are stored encrypted for your Windows account.
+- **The update check** contacts GitHub at every start, unless you turn it off.
+
+## Troubleshooting
+
+- **"Server not reachable":** LlamaC keeps trying again by itself (after 3, 6, 12, 24 s, then every 30 s) and connects as soon as the server answers. A message you send meanwhile stays in the input box. If the server was restarted with another model or context size, LlamaC notices before your next message and uses the new values.
+- **The model never uses tools:** start llama-server with `--jinja`, and use a model that supports tool calling.
+- **A cloud API says the prompt is too long:** LlamaC compresses the chat and sends it once more by itself. If the error comes back, set a lower **Context limit** in Settings > Context & compression.
+- **A cloud API rejects a parameter:** clear that sampling field in Settings.
+- **File tools fail with "Win32 error 5"** and the message shows `integrity=0x1000`: the folder has a "Low" security label, which some sandboxing tools leave behind. From an administrator prompt, run `icacls "<folder>" /setintegritylevel "(OI)(CI)M" /T /C`.
+
+## Limitations
+
+- Windows 10 and 11 only.
+- Tools need a model with tool-calling support, and `llama-server --jinja`.
+- MCP support covers tools only.
+- Documents are read as text: no OCR for scanned PDFs, no encrypted PDFs, and no old `.doc` or `.xls` files.
+- Attachments can be up to 100 MB each. A chat with all its attachments can be up to 1 GB; LlamaC warns you when a chat gets bigger, and at start-up it names any chat file it could not load.
+- Markdown support covers what models usually write, not every detail of the standard.
+- Claude works only through Anthropic's OpenAI-compatible endpoint, which doesn't return Claude's thinking.
+
+## Building from source
+
+You need Visual Studio 2022 (or the 2019 Build Tools) on 64-bit Windows; there are no other dependencies. Open the **x64 Native Tools Command Prompt** and run `build.bat`. The program is written to `dist\llamac.exe`.
+
+The project layout, the tests, the task runner for measuring changes, and how LlamaC talks to the server are described in the [reference](docs/reference.md#build).
+
+## Contributing
+
+Issues and pull requests are welcome. Keep the code free of dependencies, and make sure it builds without warnings at `/W3`.
+
+## License
+
+MIT

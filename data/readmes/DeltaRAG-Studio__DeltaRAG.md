@@ -153,7 +153,7 @@ Recent releases (`v0.2.5–v0.2.8`) added three-tier scoped settings, encrypted 
 ### Start on this machine
 
 ```sh
-pip install "https://github.com/DeltaRAG-Studio/DeltaRAG/releases/download/v0.3.4/deltarag-0.3.4-py3-none-any.whl"
+pip install "https://github.com/DeltaRAG-Studio/DeltaRAG/releases/download/v0.3.5/deltarag-0.3.5-py3-none-any.whl"
 deltarag
 ```
 
@@ -214,11 +214,14 @@ sh scripts/deploy.sh --lite-to-full --components postgres,redis
 
 # Enable background auto-update (polls GitHub Releases every 60 min; asks for confirmation first)
 sh scripts/deploy.sh --auto-update
+# Optional: also fetch origin/main and merge it into this checkout on the same schedule
+sh scripts/deploy.sh --auto-update --auto-sync
+sh scripts/deploy.sh --auto-sync
 sh scripts/deploy.sh --auto-update-status
 sh scripts/deploy.sh --auto-update-disable
 ```
 
-Omit `--version` (or pass `--latest`) to pull `latest`. Full mode defaults to PostgreSQL, Qdrant, RustFS and Redis. Lite-to-Full keeps a SQLite snapshot and local attachments. Upgrades save a pre-upgrade backup and restart the previous app image if the new one fails its health check. Auto-update skips a release tag after three failed attempts. Use `--plan` to preview a deployment or update schedule and `--uninstall` to remove containers while preserving data and volumes.
+Omit `--version` (or pass `--latest`) to pull `latest`. Full mode defaults to PostgreSQL, Qdrant, RustFS and Redis. Lite-to-Full keeps a SQLite snapshot and local attachments. Upgrades save a pre-upgrade backup and restart the previous app image if the new one fails its health check. Full and `--demo-full` backups are PostgreSQL dumps (`deltarag.dump`). Lite and `--demo` backups copy the SQLite file. Auto-update skips a release tag after three failed attempts, and `--auto-update-status` names those tags. `--auto-sync` fetches `origin/main` and merges it into this checkout. A dirty tree, a detached HEAD, or a merge conflict is left unchanged, and a second run waits while the first holds the lock. `data/lite`, `data/dev`, `data/demo`, `data/demo-production`, and `data/demo-full` are gitignored, so a running deployment's databases, backups, and keys do not count as uncommitted changes. Use `--plan` to preview a deployment or update schedule and `--uninstall` to remove containers while preserving data and volumes.
 
 Full deployments can opt into Docling layout parsing without a separate app image. Include `docling` alongside the backing components you want to keep:
 
@@ -273,7 +276,7 @@ From **Sample Datasets** on the Overview page, normal accounts can import BEIR S
 
 ### 2. Production Stack (Docker Compose)
 
-**Storage note:** RBAC state writes use database-level CAS optimistic locking (`compare_and_put_setting`). Lite SQLite mode should run a single API writer per database file. In v0.3.2 the same-document write lock is process-local, so a Full PostgreSQL deployment should also run one API worker and one replica. Distributed locking is planned for v0.4.0. Schema evolution is tracked in `schema_migrations`.
+**Storage note:** RBAC state writes use database-level CAS optimistic locking (`compare_and_put_setting`). Same-document writes take a database lease, so a Full PostgreSQL deployment can run more than one API worker against one database. Git pushes for a collection still use a process-local lock, so deliver those pushes to one worker. Lite SQLite mode should run a single API writer per database file. Schema evolution is tracked in `schema_migrations`.
 
 GitHub document import is generally available. Google Drive, SharePoint, OneDrive, Notion, Feishu/Lark, and Confluence Cloud are Beta: responses are capped at 8 MB, polling defaults to five minutes, and deleting a source file keeps the imported copy and its history. WeChat iLink is Preview until a real-account round trip is recorded. The MinerU option delegates production parsing to Docling or PyMuPDF; native MinerU is for standalone benchmarks. See [Document connectors](docs/CONNECTORS.md).
 
@@ -288,8 +291,9 @@ docker compose up -d --build --wait
 ```
 
 Open `http://127.0.0.1:18080` for Studio or `/api/v1/system/health` for the API health check.
-Enter the bootstrap token when creating the first platform administrator. Keep one API instance per
-database. When moving from a host API process, stop it before using the Docker API for writes.
+Enter the bootstrap token when creating the first platform administrator. PostgreSQL can serve more
+than one API process. Keep a single writer on a Lite SQLite file, and stop a host API process before
+the Compose API writes to the same data.
 The stack keeps PostgreSQL data in its named volume and reuses the host `./data` directory for
 blobs and encrypted settings' master key. A different directory can be selected with
 `DELTARAG_DATA_DIR`. Use HTTPS and set `DELTARAG_COOKIE_SECURE=true` before binding the

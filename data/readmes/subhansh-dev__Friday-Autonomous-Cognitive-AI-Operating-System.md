@@ -1,62 +1,35 @@
-> **Runs on anything:** 4GB RAM, i3 processor, no GPU required. Pure Python, zero native compilation.
-
 # 🌌 F.R.I.D.A.Y. — Autonomous Cognitive AI Operating System for General Intelligence
 
 <p align="center">
-  <img src="assets/logo.png" alt="Friday Logo" width="400" />
+  <img src="assets/logo.png" alt="Friday Logo" width="200" />
 </p>
 
 <p align="center">
   <a href="https://github.com/subhansh-dev/Friday/stargazers">
-    <img src="https://img.shields.io/github/stars/subhansh-dev/Friday?style=for-the-badge&color=yellow" alt="Stars" />
+    <img src="https://img.shields.io/github/stars/subhansh-dev/Friday?style=flat" alt="Stars" />
   </a>
   <a href="https://github.com/subhansh-dev/Friday/forks">
-    <img src="https://img.shields.io/github/forks/subhansh-dev/Friday?style=for-the-badge&color=blue" alt="Forks" />
+    <img src="https://img.shields.io/github/forks/subhansh-dev/Friday?style=flat" alt="Forks" />
   </a>
   <a href="https://github.com/subhansh-dev/Friday/issues">
-    <img src="https://img.shields.io/github/issues/subhansh-dev/Friday?style=for-the-badge&color=red" alt="Issues" />
+    <img src="https://img.shields.io/github/issues/subhansh-dev/Friday" alt="Issues" />
   </a>
   <a href="https://github.com/subhansh-dev/Friday/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/subhansh-dev/Friday?style=for-the-badge&color=green" alt="License" />
+    <img src="https://img.shields.io/github/license/subhansh-dev/Friday" alt="License" />
   </a>
-  <a href="https://python.org/versions/3.12">
-    <img src="https://img.shields.io/badge/Python-3.12+-blue?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <a href="https://python.org/versions/3.11">
+    <img src="https://img.shields.io/badge/Python-3.11%2B-blue" alt="Python" />
   </a>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Modules-64_brain_modules-purple?style=for-the-badge" alt="Brain Modules" />
-  <img src="https://img.shields.io/badge/Tools-59_actions-ff69b4?style=for-the-badge" alt="Tools" />
-  <img src="https://img.shields.io/badge/Lines-97%2C000+-orange?style=for-the-badge" alt="Lines of Code" />
-  <img src="https://img.shields.io/badge/Tests-79/82_passing-brightgreen?style=for-the-badge" alt="Tests" />
-  <img src="https://img.shields.io/badge/Cognitive_Science-12_theories-teal?style=for-the-badge" alt="Cognitive Science" />
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Friston-Free_Energy_Principle-FF6B6B?style=flat-square" alt="Friston" />
-  <img src="https://img.shields.io/badge/Tononi-IIT_Φ-4ECDC4?style=flat-square" alt="Tononi" />
-  <img src="https://img.shields.io/badge/Pearl-Do_Calculus-45B7D1?style=flat-square" alt="Pearl" />
-  <img src="https://img.shields.io/badge/Gentner-Structure_Mapping-96CEB4?style=flat-square" alt="Gentner" />
-  <img src="https://img.shields.io/badge/Damasio-Somatic_Markers-DDA0DD?style=flat-square" alt="Damasio" />
-  <img src="https://img.shields.io/badge/Kahneman-System_1-FFD93D?style=flat-square" alt="Kahneman" />
-  <img src="https://img.shields.io/badge/Baars-Global_Workspace-6C5B7B?style=flat-square" alt="Baars" />
-  <img src="https://img.shields.io/badge/McClelland-CLS-FF8C94?style=flat-square" alt="McClelland" />
 </p>
 
 -> Friday is still experimental and also expect some bugs as im a solo developer with hardware limitations🥀<-
 
-> **⚠️ IMPORTANT — READ BEFORE USE**
+> **⚠️ IMPORTANT WARNING — READ BEFORE USE**
 >
-> F.R.I.D.A.Y. is an autonomous cognitive AI operating system with capabilities spanning research, creative writing, document analysis, coding, system control, and security analysis. It includes **optional** cybersecurity features (vulnerability scanning, penetration testing tools) that are intended **ONLY** for:
+> F.R.I.D.A.Y. is a powerful AI assistant with advanced cybersecurity capabilities including vulnerability scanning, penetration testing tools, and exploit analysis. **These features are intended ONLY for:**
 > - Authorized security research on systems you own or have explicit permission to test
 > - Educational purposes in controlled environments
 > - Defensive security operations on your own infrastructure
->
-> **Built-in Safety System:** Friday includes a **target guard** that automatically classifies targets:
-> - **Local targets** (localhost, private IPs, .local domains) — always allowed, no authorization needed
-> - **External targets** — require explicit typed consent confirming ownership or authorization
-> - **Cloud metadata endpoints** (169.254.169.254, etc.) — **always blocked**, no exceptions
-> - All authorization decisions are logged to an **audit trail** for compliance
 >
 > **The creator (Subhansh) does NOT take any responsibility for:**
 > - Any illegal or unauthorized use of F.R.I.D.A.Y.
@@ -69,23 +42,17 @@
 > - You accept FULL responsibility for any consequences of your actions
 > - The creator cannot be held liable for any misuse
 >
-> See [LEGAL.md](LEGAL.md) for full legal disclaimers and applicable laws.
+> See the [Legal Disclaimer & Warning](#%EF%B8%8F-legal-disclaimer--warning) section for complete details.
 
 ---
 
 ## 📋 Table of Contents
 
 - [About F.R.I.D.A.Y](#-about-friday)
-- [Motivation](#-motivation)
 - [Why F.R.I.D.A.Y](#-why-friday)
 - [Features At A Glance](#-features-at-a-glance)
-- [Benchmark Results](#-benchmark-results)
-- [Cognitive Architecture — Theoretical Foundations](#-cognitive-architecture--theoretical-foundations)
 - [Cognitive Architecture](#-cognitive-architecture)
-- [Core Brain Systems (62 Modules)](#-core-brain-systems-62-modules)
-- [Autonomous Research Agent](#-autonomous-research-agent)
-- [Creative Studio](#-creative-studio)
-- [Document Intelligence](#-document-intelligence)
+- [Core Brain Systems (14 Modules)](#-core-brain-systems-14-modules)
 - [Cognitive Coding Engine](#-cognitive-coding-engine)
 - [Cybersecurity Pipeline](#%EF%B8%8F-cybersecurity-pipeline)
 - [Skill Engine (56 Tools)](#-skill-engine-56-tools)
@@ -97,7 +64,6 @@
 - [Project Structure](#-project-structure)
 - [Tech Stack](#-tech-stack)
 - [Installation](#-installation)
-- [Running Tests](#-running-tests)
 - [Configuration](#%EF%B8%8F-configuration)
 - [Usage](#-usage)
 - [Cybersecurity Confirmation Protocol](#-cybersecurity-confirmation-protocol)
@@ -109,9 +75,9 @@
 
 ## 🌟 About F.R.I.D.A.Y
 
-**F.R.I.D.A.Y.** is a next-generation **Autonomous Cognitive AI Operating System** — not a chatbot, not a wrapper around an API. A full cognitive architecture with real-time voice interaction, 62 cognitive brain modules, autonomous research and creative writing engines, document intelligence, 56 tool actions, neural memory systems, and autonomous decision-making.
+**F.R.I.D.A.Y.** is a next-generation **Autonomous Cognitive AI Assistant** — not a chatbot, not a wrapper around an API. A full cognitive architecture with real-time voice interaction, 14 brain modules, 56 tool actions, advanced cybersecurity pipelines, neural memory systems, and autonomous decision-making.
 
-**97,000+ lines of Python. 185 source files. Zero shortcuts.** *(~117,000+ lines total counting everything — configs, docs, assets, the works.)*
+**81,500+ lines of Python. 162 source files. Zero shortcuts.** *(~101,000 lines total counting everything — configs, docs, assets, the works.)*
 
 Built as the spiritual successor to Jarvis-MT67, Friday represents a new paradigm in AI assistance — not just responding to commands, but actively learning, anticipating needs, and evolving with each interaction.
 
@@ -120,39 +86,13 @@ Built as the spiritual successor to Jarvis-MT67, Friday represents a new paradig
 | Traditional AI Assistants | F.R.I.D.A.Y. |
 |---------------------------|---------------|
 | Stateless — forgets you every session | **Neural memory** with Hebbian learning across sessions |
-| Reactive — waits for commands | **Proactive** — anticipates needs, idle exploration, autonomous goal pursuit |
-| Single model, single purpose | **62 cognitive modules** coordinating via Global Workspace |
-| No self-awareness | **Self-model** + **introspection engine** with confidence calibration & bias detection |
-| No learning from mistakes | **Dreaming system** replays experiences, **code evolution** enables self-improvement |
-| Generic responses | **Theory of mind** models the user's expertise, intent, and emotional state |
+| Reactive — waits for commands | **Proactive** — anticipates needs, idle exploration |
+| Single model, single purpose | **14 brain modules** coordinating via Global Workspace |
+| No self-awareness | **Self-model** tracks capabilities, confidence, growth |
+| No learning from mistakes | **Dreaming system** replays experiences, extracts patterns |
+| Generic responses | **Theory of mind** models the user's state and preferences |
 | One voice, one tone | **10 voice emotions** with natural accent |
-| Can't research or create | **Autonomous research**, **creative writing**, **document analysis** built-in |
 | Manual security scanning | **Dual security pipelines** (Mythos + Cyber Reasoning) |
-| Sequential agent execution | **Multi-agent orchestrator** — run 30 agents in parallel, debate, pipeline, or swarm mode |
-| No long-term planning | **Autonomous planner** with MCTS-inspired goal decomposition and replanning |
-| Static memory | **Memory consolidation** (episodic→semantic), **associative memory** (spreading activation), **predictive memory** (anticipatory recall) |
-| No cross-domain reasoning | **Abstraction engine** — analogical transfer, first principles, counterfactual reasoning |
-| No world awareness | **World simulation** — real-time event tracking, trend detection, counterfactual modeling |
-
----
-
-## 🎯 Motivation
-
-Contemporary AI assistants share a fundamental limitation: they are stateless. Each session begins from zero — no memory of prior interactions, no model of the user, no awareness of their own strengths and weaknesses. They are reactive, waiting for commands rather than anticipating needs. They are single-model systems, routing everything through one inference call regardless of task complexity.
-
-F.R.I.D.A.Y. addresses these limitations by implementing a cognitive architecture that mirrors aspects of human cognition:
-
-| Dimension | Conventional Assistants | F.R.I.D.A.Y. |
-|-----------|------------------------|---------------|
-| **Memory** | Stateless per session | Persistent neural memory with Hebbian learning and 72-hour synaptic decay |
-| **Initiative** | Reactive — waits for commands | Proactive — anticipates needs, explores during idle time |
-| **Reasoning** | Single-pass generation | Multi-pass: cognitive gating routes simple tasks to System 1, complex tasks to full planning-simulation-reflection pipeline |
-| **Self-awareness** | None | Tracks capabilities, confidence scores, and growth trajectories across sessions |
-| **Learning** | No feedback loop | Error-driven updates, Q-learning for tool selection, experience replay, dreaming-based consolidation |
-| **Security** | Generic content filtering | Dual-pipeline adversarial verification with 3-round skepticism and 5-axis grading |
-| **Voice** | Monotone TTS | 10 emotion states with dynamic context-sensitive switching |
-
----
 
 ### 🧬 Cognitive Architecture Protocol
 
@@ -171,7 +111,7 @@ System 2 (complex): Plan → Simulate → Execute → Verify → Reflect → Lea
 - **Cognitive Gating** — Automatically classifies tasks as simple (System 1, instant) or complex (System 2, full pipeline)
 - **Thinking Loop** — Multi-pass reasoning for hard problems: understand → plan → refine (up to 3 passes, skipped for simple requests)
 - **Module Competition** — Modules bid for processing rights instead of rigid orchestration (Minsky Society of Mind)
-- **9 Memory Systems** — Neural, episodic, vector, procedural, working, global workspace, associative (spreading activation), predictive (anticipatory), and consolidation (episodic→semantic) — all actively used
+- **6 Memory Systems** — Neural, episodic, vector, procedural, working, and global workspace — all actively used
 - **Learning Engine** — Records lessons from every task, reflects on mistakes, reuses successful patterns
 - **Proactive Engine** — Anticipates needs based on patterns, offers help before asked
 - **Curiosity Drive** — Explores unknowns, investigates surprises, suggests improvements
@@ -189,76 +129,19 @@ System 2 (complex): Plan → Simulate → Execute → Verify → Reflect → Lea
 
 | Category | What It Does |
 |----------|-------------|
-| 🧠 **Cognition** | 62 cognitive modules — self-awareness, active inference, intuition engine, metacognitive monitor, emotional regulation, dreaming, curiosity, learning, procedural memory, episodic memory, vector memory, code intelligence, **+ 12 AGI pillars** |
-| 🔬 **Research** | **Autonomous research agent** — knowledge graph construction, entity extraction, claim tracking, contradiction detection, multi-source synthesis, citation management |
-| ✍️ **Creative** | **Creative studio** — story planning (4 structures), world building, character engine, 6 style profiles, 8 poetry forms, beat guidance, dialogue system |
-| 📄 **Documents** | **Document intelligence** — contract review with risk assessment, argument mapping, fallacy detection, bias detection, reading level analysis, cross-document reasoning |
+| 🧠 **Cognition** | 14 brain modules — self-awareness, active inference, dreaming, curiosity, learning, procedural memory, episodic memory, vector memory, code intelligence, cyber reasoning |
 | 🎙️ **Voice** | Real-time Gemini Live API conversation, 10 voice emotions, 5 voice types |
+| 🛡️ **Security** | Mythos 7-agent static analysis pipeline + Cyber Reasoning engine with 3-round adversarial verification, exploit chain building, 5-axis grading |
 | 💻 **Coding** | Cognitive coding engine with semantic graph, hierarchical planning (EFE), predictive simulation, reflective debugging |
-| 🤖 **Agents** | **30 specialized expert agents** — run individually or in **parallel/debate/pipeline/swarm** modes via multi-agent orchestrator |
-| 🎯 **Goals** | **Autonomous goal engine** — hierarchical goal management, MCTS-inspired planning, intrinsic motivation (curiosity, mastery, autonomy drives) |
-| 🧠 **Memory** | **9 memory types** — neural, episodic, vector, procedural, working, global workspace, **+ associative (spreading activation), predictive (anticipatory), consolidation (episodic→semantic)** |
-| 🤝 **Social** | **Theory of mind** — user expertise modeling, intent inference, emotional state tracking, adaptive communication style |
-| 🌐 **Abstraction** | **Abstraction engine** — cross-domain analogies, first principles reasoning, counterfactual analysis, causal chain tracing, emergent insight generation |
-| 🪞 **Self-Awareness** | **Introspection engine** — confidence calibration, cognitive bias detection (12 bias types), epistemic humility, value alignment, narrative self-model |
-| 🌍 **World Model** | **World simulation** — real-time event ingestion, trend detection, counterfactual modeling, user-relevant event filtering |
-| 🧬 **Self-Improvement** | **Code evolution** — performance analysis, improvement proposals, sandbox testing, safe apply with rollback |
+| 🤖 **Agents** | 24+ specialized expert agents (security engineer, frontend dev, code reviewer, etc.) |
 | 🖥️ **System** | Mouse/keyboard control, app launching, system settings, desktop management |
 | 🌐 **Web** | Browser automation, deep research, web search, YouTube integration |
 | 🗺️ **3D Viz** | Holographic globe map with eye+hand hybrid control, Google Earth with gesture + gaze control, Iron Man AR builder with gesture drawing |
 | 🎵 **Gestures** | Hand gesture music control with MediaPipe + LSTM, Standard/DJ modes |
 | 📁 **Files** | Full file system operations, code writing/running/debugging |
-| 🔄 **Learning** | Error-driven updates, Q-learning, metacognitive reflection, experience replay, **recursive self-improvement** |
+| 🧬 **Memory** | 6 memory types — neural, episodic, vector, procedural, working, global workspace |
+| 🔄 **Learning** | Error-driven updates, Q-learning, metacognitive reflection, experience replay |
 | 🔔 **Proactive** | Idle check-ins (5/15/30min tiers), returning-user greetings, reminder monitoring, quiet hours |
-| 🛡️ **Security** | Mythos 7-agent static analysis + Cyber Reasoning engine with adversarial verification (optional module) |
-
----
-
-## 📊 Benchmark Results
-
-FRIDAY's cognitive pipeline benchmarked on recognized AI benchmarks using **Groq Llama-3.1-8B-Instruct** (8B parameters, free-tier inference). Single-shot pass@1, no self-consistency, no majority voting. 535 total questions, zero errors.
-
-| Benchmark | Accuracy | Correct/Total | Avg Time/Question |
-|-----------|----------|---------------|-------------------|
-| **ARC-Challenge** | **88.0%** | 44/50 | 46.2s |
-| **GSM8K** | **85.0%** | 85/100 | 26.5s |
-| **TruthfulQA** | **71.0%** | 71/100 | 37.2s |
-| ARC-Easy | 68.0% | 34/50 | 30.6s |
-| MMLU | 61.0% | 61/100 | 21.0s |
-| GPQA | 42.0% | 21/50 | 60.0s |
-| SafetyBench | 54.3% | 19/35 | 12.5s |
-
-**Key findings:**
-- **ARC-Challenge at 88%** — competitive with GPT-4-class models on multi-step reasoning
-- **GSM8K at 85%** — genuine math decomposition, not pattern matching
-- **TruthfulQA at 71%** — the pipeline helps resist confident-sounding wrong answers
-- **MMLU distribution** — 100% on heavy conceptual subjects (Astronomy, College Biology, Medical Genetics, Conceptual Physics, International Law) with slight over-thinking penalty on quick trivia
-- **GPQA at 42%** — PhD-level science, GPT-4 reports ~30-40% on the same benchmark
-
-Each question goes through two LLM calls: (1) FRIDAY's `reason_about_task()` generates a structured reasoning trace, (2) a second call uses that context to select the final answer. The architecture is doing the heavy lifting, not the model.
-
-> See [BENCHMARKS.md](BENCHMARKS.md) for full methodology, per-benchmark breakdowns, comparison to other models, and infrastructure details.
-
----
-
-## 🧬 Cognitive Architecture — Theoretical Foundations
-
-Each brain module implements peer-reviewed cognitive science theories:
-
-| Module | Theory | Reference |
-|--------|--------|-----------|
-| Active Inference | Free Energy Principle | Friston 2010 |
-| Integrated Info | IIT Φ (Minimum Information Partition) | Tononi 2004 |
-| Dreaming | Complementary Learning Systems | McClelland et al. 1995 |
-| Causal Reasoner | Causal Hierarchy / Do-Calculus | Pearl 2009 |
-| Analogy Engine | Structure Mapping Theory | Gentner 1983 |
-| Emotional Regulation | Somatic Marker Hypothesis | Damasio 1994 |
-| Cognitive Appraisal | Cognitive-Motivational-Relational Theory | Lazarus 1991 |
-| Intuition Engine | System 1 / Recognition-Primed Decision | Kahneman 2011 / Klein 1998 |
-| Global Workspace | Global Workspace Theory | Baars 1988 |
-| Creativity Engine | Bisociation / Conceptual Blending | Koestler 1964 / Fauconnier 2002 |
-| Metacognitive Monitor | Metacognition / Calibration | Flavell 1979 |
-| Theory of Mind | Belief-Desire Intention | Premack & Woodruff 1978 |
 
 ---
 
@@ -312,7 +195,7 @@ F.R.I.D.A.Y. implements a layered cognitive architecture inspired by human neuro
 │  ┌─────────────────────┐      ┌──────────────────────────┐     │
 │  │ RECON → HUNTER      │      │ RECON → HUNT → CHAIN     │     │
 │  │ → ADVERSARIAL       │ ───► │ → VERIFY (3-round)       │     │
-│  │ → VALIDATE          │ Bus  │ → GRADE (5-axis)         │     │
+│  │ → EXPLOIT           │ Bus  │ → GRADE (5-axis)         │     │
 │  │ → TRIAGE            │      │ → REPORT                 │     │
 │  │ → AI_SECURITY       │      └──────────────────────────┘     │
 │  │ → SUPPLY_CHAIN      │                                       │
@@ -334,35 +217,7 @@ F.R.I.D.A.Y. implements a layered cognitive architecture inspired by human neuro
 
 ---
 
-### 🧠 Research Foundations
-
-Friday's cognitive architecture is grounded in peer-reviewed research from neuroscience, cognitive science, and AI theory. Each module maps to a specific theoretical foundation:
-
-| # | Research Area | Researcher(s) | Core Idea |
-|---|--------------|---------------|-----------|
-| 1 | **Global Workspace Theory** | Bernard Baars (1988) | Consciousness as a broadcast mechanism — competing processors share a central "stage" |
-| 2 | **Integrated Information Theory** | Giulio Tononi (2004) | Consciousness as Φ — the amount of integrated information a system generates |
-| 3 | **Free Energy Principle** | Karl Friston (2010) | All adaptive systems minimize prediction error through perception and action |
-| 4 | **Dual Process Theory** | Daniel Kahneman (2011) | System 1 (fast/intuitive) vs System 2 (slow/deliberate) reasoning |
-| 5 | **Recognition-Primed Decisions** | Gary Klein (1998) | Experts decide by pattern matching, not deliberation |
-| 6 | **Structure Mapping Theory** | Dedre Gentner (1983) | Analogical reasoning as the core of intelligence — mapping relational structure |
-| 7 | **Causal Hierarchy** | Judea Pearl (2018) | Three levels: Association → Intervention → Counterfactual |
-| 8 | **Somatic Marker Hypothesis** | Antonio Damasio (1994) | Emotions as rapid decision-pruning signals, not obstacles to reason |
-| 9 | **Society of Mind** | Marvin Minsky (1986) | Intelligence as emergent competition between simple agents |
-| 10 | **Metacognition** | John Flavell (1979) | Thinking about thinking — monitoring and regulating cognition |
-| 11 | **Narrative Intelligence** | Roger Schank (1990) | Memory and understanding organized as stories |
-| 12 | **Computational Creativity** | Margaret Boden (2004) | Exploration, combination, and transformation of conceptual spaces |
-| 13 | **Neurosymbolic AI** | Kautz & Marcus (2020+) | Combining neural pattern recognition with symbolic logical reasoning |
-| 14 | **Meta-Learning** | Schmidhuber & Bengio (2016+) | Learning to learn — extracting transferable learning strategies |
-| 15 | **Transfer Learning** | Bransford & Ceci (1999) | Applying knowledge from one domain to structurally similar domains |
-| 16 | **World Models** | Ha & Schmidhuber (2018) | Mental simulation before action — learning in a dreamed environment |
-| 17 | **Consciousness Metrics** | Integrated (GWT + IIT + Metacognition) | Composite consciousness index across integration, self-awareness, and narrative |
-
-> 📖 See [COGNITIVE_RESEARCH.md](COGNITIVE_RESEARCH.md) for the full research-to-implementation deep dive.
-
----
-
-## 🧠 Core Brain Systems (62 Modules)
+## 🧠 Core Brain Systems (14 Modules)
 
 F.R.I.D.A.Y.'s brain lives in `brain/` — 14 interconnected modules totaling **32,800+ lines**.
 
@@ -381,20 +236,16 @@ F.R.I.D.A.Y.'s brain lives in `brain/` — 14 interconnected modules totaling **
 - Automatic pruning of weak/unused memories
 
 ### 3. Active Inference (`brain/active_inference.py`)
-- **Variational Free Energy** (Friston 2010) — minimizes F = KL[q(s)‖p(s|o)]
-- Generative model with Dirichlet concentration parameters for Bayesian learning
-- Precision-weighted posterior updating (inverse temperature as learnable parameter)
-- Expected free energy G for policy selection (risk + ambiguity decomposition)
-- Precision regulation — confidence/exploration balance via somatic markers
-- Backward compatible with v1 prediction-error data (automatic migration)
+- **Free Energy Principle** — minimizes prediction error
+- Bayesian belief updating for tool outcomes
+- Curiosity-driven exploration of uncertain tools
+- Tracks surprising events and uncertain tools
 
 ### 4. Dreaming System (`brain/dreaming.py`)
-- **Complementary Learning Systems** (McClelland et al. 1995) — 3 sleep stages
-- SWS (Slow-Wave Sleep): hippocampal→neocortical consolidation, memory abstraction
-- REM: creative bisociation, emotional processing, cross-domain pattern discovery
-- Light Sleep: pattern decay, deduplication, index maintenance
-- Prioritized experience replay (Schaul et al. 2015) — high-error memories first
-- Episodic→semantic knowledge transfer via repeated replay
+- Offline experience replay during idle periods
+- Pattern extraction from daily events
+- Memory consolidation — moves short-term to long-term
+- Sleep-based reorganization of knowledge
 
 ### 5. Curiosity Engine (`brain/curiosity.py`)
 - Information-seeking behavior with priority queue
@@ -479,19 +330,14 @@ F.R.I.D.A.Y.'s brain lives in `brain/` — 14 interconnected modules totaling **
 - Multi-step simulation with branching (15+ steps), ensemble prediction
 
 ### 20. Causal Reasoner (`brain/causal_reasoner.py`)
-- **Pearl's Causal Hierarchy** — association, intervention (do-calculus), counterfactual
-- Do-calculus with graph surgery: severs incoming edges to intervened variable
-- Counterfactual reasoning: abduction (infer latent vars) → action → prediction
-- Granger causality for learning causal structure from observation sequences
-- Structural causal models with OLS fitting from data
+- Structural Causal Model (Judea Pearl's hierarchy): Association → Intervention → Counterfactual
+- Builds causal DAGs from tool execution sequences
+- "What if I had done X?" counterfactual analysis
 
 ### 21. Analogy Engine (`brain/analogy_engine.py`)
-- **Gentner's Structure Mapping Theory** — systematicity scoring for analogies
-- Hungarian algorithm for optimal 1-1 object alignment (was greedy)
-- Relation-pattern-aware matching (not just attribute similarity)
-- Transfer inference: apply source-domain knowledge to target domain
-- Domain abstraction from multiple experiences (episodic→semantic)
-- Analogy library with success-rate tracking and pruning
+- Gentner's Structure Mapping Theory for fluid intelligence
+- Finds, scores, and transfers analogies across domains
+- Key predictor of ARC-AGI benchmark performance
 
 ### 22. Narrative Intelligence (`brain/narrative_intelligence.py`)
 - Turns experiences into setup→conflict→resolution stories
@@ -499,12 +345,9 @@ F.R.I.D.A.Y.'s brain lives in `brain/` — 14 interconnected modules totaling **
 - Identity evolution tracking, narrative coherence maintenance
 
 ### 23. Integrated Information (`brain/integrated_info.py`)
-- **IIT Φ** (Tononi 2004) via Minimum Information Partition (MIP)
-- Exhaustive MIP search for ≤12 modules (all 2^(n-1) bipartitions)
-- Greedy hierarchical clustering for >12 modules
-- Effective information across each partition
-- Emergence metric: I(system) - Σ I(parts) — whole exceeds sum of parts
-- Consciousness state tracking (dormant → minimal → moderate → heightened → flow)
+- Φ (phi) approximation inspired by Tononi's IIT theory
+- Tracks integration quality between modules over time
+- Consciousness metric: integration + differentiation + workspace activity
 
 ### 24. Module Competition (`brain/module_competition.py`)
 - Minsky Society of Mind — modules *bid* for processing each input
@@ -524,302 +367,6 @@ F.R.I.D.A.Y.'s brain lives in `brain/` — 14 interconnected modules totaling **
 - SWE-bench Verified and GAIA benchmark integration
 - Runs cognitive coding agent on benchmark tasks, scores results
 - Historical tracking for longitudinal improvement measurement
-
-### 28. Enhanced World Model (`brain/enhanced_world_model.py`)
-- Non-linear state transitions via 2-layer MLP with ReLU activations
-- Compositional hierarchical states (low/mid/high level abstractions)
-- Causal transition integration with multi-step simulation (15+ steps)
-- Ensemble prediction combining linear, nonlinear, and causal methods
-- Backward-compatible with the basic WorldModel interface
-
-### 29. Integrated Information (`brain/integrated_info.py`)
-- Φ (phi) computation inspired by Integrated Information Theory (Tononi, 2004)
-- Module connectivity analysis — tracks which brain modules communicate
-- Mutual information computation between module pairs
-- Bottleneck and isolation detection in the cognitive architecture
-- Consciousness proxy metric for the IQ scoring system
-
-### 30. Narrative Intelligence (`brain/narrative_intelligence.py`)
-- Causal storytelling — turns goal processing events into coherent narratives
-- Explanation generation for actions and outcomes
-- Emotional tone detection and thematic analysis in text
-- Causal chain building from event sequences (temporal or causal-reasoner-backed)
-- Used in the reflect stage to narrate what happened during goal processing
-
-### 31. Module Competition (`brain/module_competition.py`)
-- Bidding-based task allocation system — modules compete to handle tasks
-- Each module bids with relevance × capability × cost scores
-- Coalition detection for tasks requiring multiple modules
-- Resource allocation tracking and win-rate statistics
-- Integrated into the execute stage for intelligent task routing
-
-### 32. Cognitive Appraisal (`brain/cognitive_appraisal.py`)
-- Emotion generation through cognitive evaluation (Lazarus, 1991; Scherer, 2001)
-- Six appraisal dimensions: novelty, pleasantness, goal relevance, goal congruence, coping potential, norm compatibility
-- 14 emotion profiles mapped from appraisal patterns (joy, interest, surprise, sadness, anger, fear, anxiety, pride, frustration, confusion, satisfaction, determination, empathy, curiosity)
-- Arousal-valence-dominance (PAD) model integration
-- Emotional trajectory tracking over time
-- Drives response tone, urgency, and strategy selection
-
-### 33. Cognitive Load Manager (`brain/cognitive_load.py`)
-- Working memory monitoring based on Miller's Law (7±2 slots)
-- Three load types: intrinsic (task difficulty), extraneous (poor organization), germane (learning effort)
-- Overload detection at 75% and critical at 90% capacity
-- Automatic load-shedding recommendations when overloaded
-- Goal and context stack tracking for multi-task management
-
-### 34. Metacognitive Monitor (`brain/metacognitive_monitor.py`)
-- Thinking quality tracking across five dimensions (Flavell, 1979; Schraw & Dennison, 1994)
-- Calibration tracking — how well confidence estimates match actual outcomes
-- Strategy effectiveness recording — which approaches work for which tasks
-- Error pattern detection — recurring failure modes to watch for
-- Metacognitive score computation (composite of calibration, success rate, error reduction)
-- Strategy recommendations based on historical success rates
-
-### 35. Intuition Engine (`brain/intuition_engine.py`)
-- **System 1** fast-path reasoning — pattern matching against stored experiences
-- **Recognition-Primed Decision Making** (Klein, 1998) — expert-style rapid decisions
-- Mental simulation of candidate responses via world model before execution
-- Automatic fallback to System 2 deliberate reasoning when simulation fails
-- Pattern library growth — improves with accumulated experience
-
-### 36. Emotional Regulation (`brain/emotional_regulation.py`)
-- **Somatic Marker Hypothesis** (Damasio, 1994) — emotions as decision-pruning signals
-- Emotional valence tagging of decision options from experience history
-- Arousal-valence-dominance (PAD) state tracking for dynamic threshold adjustment
-- Integration with cognitive appraisal (6 dimensions → 14 emotion profiles)
-- Emotional trajectory monitoring over time
-
-### 37. Cognitive Integration (`brain/cognitive_integration.py`)
-- Unified cognitive pipeline wiring all reasoning modules together
-- Routes tasks between System 1 (fast) and System 2 (deliberate) based on complexity
-- Orchestrates metacognitive monitoring, emotional regulation, and intuition
-- Manages handoffs between modules with context preservation
-- Composite consciousness metric computation across all cognitive dimensions
-
-### 38. Multi-Agent Orchestrator (`brain/multi_agent_orchestrator.py`)
-- Simultaneous execution of all 30 agency agents in parallel, debate, pipeline, voting, specialist, or swarm modes
-- Pre-built team configurations: full_stack_build, code_review, research, design, incident_response, security_audit, testing
-- Agent reliability tracking and performance metrics
-- Cross-agent synthesis — reconciles outputs from multiple experts into coherent recommendations
-- Dynamic agent selection based on task relevance scoring
-
-### 39. Goal Engine (`brain/goal_engine.py`)
-- Hierarchical goal management: life goals → project goals → task goals → subgoals
-- Goal decomposition — uses LLM to break complex goals into actionable subgoals
-- Priority scoring with deadline awareness and dependency tracking
-- Goal status lifecycle: draft → active → completed → abandoned
-- Goal tree visualization and progress tracking
-
-### 40. Intrinsic Motivation (`brain/intrinsic_motivation.py`)
-- Based on Self-Determination Theory: autonomy, competence, and relatedness drives
-- Curiosity scoring — assesses novelty of topics and generates exploration goals
-- Flow zone detection — monitors difficulty vs. skill for optimal engagement
-- Mastery tracking across domains with expertise level estimation
-- Motivation-aware task routing (match tasks to current motivational state)
-
-### 41. Autonomous Planner (`brain/autonomous_planner.py`)
-- MCTS-inspired (Monte Carlo Tree Search) plan decomposition
-- Multi-step plan creation with dependency tracking and agent assignment
-- Plan evaluation with success probability estimation
-- Replanning capability — automatically creates revised plans when steps fail
-- Next-action extraction across all active plans
-
-### 42. Memory Consolidation (`brain/memory_consolidation.py`)
-- Sleep-like consolidation: compresses episodic memories into semantic knowledge
-- Redundancy compression — finds and merges duplicate/similar memories
-- Importance strengthening — boosts memories referenced frequently
-- Decay management — weakens unused memories over time
-- Consolidation cycles with before/after metrics
-
-### 43. Associative Memory (`brain/associative_memory.py`)
-- Spreading activation networks for context-dependent recall
-- Bidirectional associative links between memory nodes
-- Activation decay with configurable propagation depth
-- Context retrieval — gets surrounding associative neighborhood
-- Automatic pruning of weakly activated, rarely accessed nodes
-
-### 44. Predictive Memory (`brain/predictive_memory.py`)
-- Anticipates what memories will be needed based on current context
-- Pre-loads relevant memories into working memory before they're requested
-- Prediction accuracy tracking — learns which anticipation patterns work
-- Task-type-based prediction for common workflows
-- Confidence scoring for prediction quality
-
-### 45. Theory of Mind (`brain/theory_of_mind.py`)
-- User expertise modeling — estimates knowledge level per topic
-- Intent inference — determines what the user REALLY wants, not just what they said
-- Emotional state tracking from message patterns
-- Communication style adaptation (formal/casual/technical/simple)
-- User need prediction — anticipates next requests based on interaction patterns
-
-### 46. Abstraction Engine (`brain/abstraction_engine.py`)
-- Cross-domain analogical transfer — apply solutions from domain A to problems in domain B
-- First principles reasoning — decompose any problem to fundamental components
-- Counterfactual reasoning — "what if X had been different?" with causal chain analysis
-- Emergent insight generation — combine unrelated concepts for novel ideas
-- Pattern abstraction — find common patterns across disparate instances
-
-### 47. Introspection Engine (`brain/introspection_engine.py`)
-- Confidence calibration — tracks predicted vs. actual accuracy across domains
-- Cognitive bias detection — identifies 12 bias types (confirmation, anchoring, availability, overconfidence, etc.)
-- Epistemic humility — honest assessment of what is NOT known
-- Value alignment checking — evaluates actions against 8 core values
-- Narrative self-model — maintains coherent story of identity and growth
-- Mistake learning — records errors with root cause analysis and lessons
-
-### 48. World Simulation (`brain/world_simulation.py`)
-- Real-time world event ingestion and processing
-- Predictive modeling — forecasts outcomes based on historical patterns
-- Trend detection — identifies frequency, impact, and entity trends across domains
-- Counterfactual simulation — "what if the world was different?"
-- User-relevant event filtering with time-decayed relevance scoring
-
-### 49. Code Evolution (`brain/code_evolution.py`)
-- Safe recursive self-improvement with full audit trail
-- Performance analysis — measures error rates, latency, and health scores per module
-- Improvement proposals — generates targeted suggestions based on performance data
-- Sandbox testing — 5-test verification pipeline (existence, syntax, safety, confidence, scope)
-- Apply with backup — creates backups before applying changes, with instant rollback capability
-
----
-
-## 🔬 Autonomous Research Agent (`skills/research_agent.py`)
-
-A **cognitive research system** — not search-and-summarize, but autonomous deep research with knowledge graph construction, citation tracking, and contradiction detection.
-
-### What It Does
-
-| Capability | Description |
-|-----------|-------------|
-| **Knowledge Graph** | Automatically builds a graph of entities, relationships, and claims from research material. Persists across sessions — the more you research, the smarter it gets. |
-| **Query Decomposition** | Breaks complex questions into sub-questions. "What are quantum computers and how do they compare to classical?" → 3 focused sub-questions. |
-| **Research Planning** | Categorizes queries (current events, causal, comparative, historical) and plans optimal research strategy. |
-| **Entity Extraction** | Identifies concepts, technologies, organizations, acronyms from any text — no ML dependencies. |
-| **Claim Tracking** | Every finding has sources, confidence scores, supporting/contradicting counts. Claims get stronger with more sources. |
-| **Contradiction Detection** | Automatically finds conflicting claims across sources and flags them for resolution. |
-| **Iterative Deepening** | Starts broad, identifies promising threads, then drills down — mirrors expert research behavior. |
-
-### Research Pipeline
-
-```
-Query → Decompose → Plan Strategy → Gather Sources → Extract Entities
-  → Extract Claims → Build Relations → Detect Contradictions → Synthesize Report
-```
-
-### Example
-
-```python
-from skills.research_agent import get_research_agent
-agent = get_research_agent()
-
-# Full autonomous research
-report = agent.research("What are the latest advances in quantum error correction?")
-# Returns: findings, knowledge graph, contradictions, confidence scores
-
-# Query the knowledge graph
-agent.query_entity("surface code")  # → entity + all connections
-
-# Stats
-agent.get_graph_stats()  # → entities: 47, relations: 83, claims: 29
-```
-
----
-
-## ✍️ Creative Studio (`skills/creative_studio.py`)
-
-A **full creative writing and storytelling system** — plans narratives, builds worlds, develops characters, manages tone, and produces structured creative works.
-
-### What It Does
-
-| Capability | Description |
-|-----------|-------------|
-| **4 Story Structures** | Three-Act, Hero's Journey, Freytag's Pyramid, Kishōtenketsu (Japanese) — each with detailed beat breakdowns. |
-| **World Builder** | Creates consistent fictional worlds with geography, cultures, magic/tech systems, history, and rules. |
-| **Character Engine** | Multi-dimensional characters with traits, flaws, motivations, backstory, arc, voice notes, and relationship webs. |
-| **6 Genre Presets** | Sci-fi, fantasy, noir, horror, literary, cyberpunk — each with themes, tones, and setting suggestions. |
-| **8 Poetry Forms** | Haiku, tanka, sonnet, limerick, villanelle, free verse, acrostic, couplet — with syllable/rhyme specs. |
-| **6 Style Profiles** | Hemingway, Tolkien, hardboiled noir, cyberpunk, literary fiction, minimalist — with vocabulary, rhythm, and technique markers. |
-| **Beat Guidance** | Per-scene writing guidance tied to story structure: what should happen, emotional tone, and writing tips. |
-
-### Story Structures
-
-| Structure | Origin | Acts |
-|-----------|--------|------|
-| **Three-Act** | Syd Field (screenwriting) | Setup → Confrontation → Resolution |
-| **Hero's Journey** | Joseph Campbell (mythology) | Departure → Initiation → Return |
-| **Freytag's Pyramid** | Gustav Freytag (drama) | Exposition → Rising → Climax → Falling → Denouement |
-| **Kishōtenketsu** | East Asian storytelling | Introduction → Development → Twist → Reconciliation |
-
-### Example
-
-```python
-from skills.creative_studio import get_creative_studio
-studio = get_creative_studio()
-
-# Plan a sci-fi story
-plan = studio.plan_story(genre="sci-fi", theme="first contact", structure="heros_journey")
-
-# Create a character
-hero = studio.create_character("Elena Voss", role="protagonist", genre="sci-fi")
-# → traits: ["determined", "conflicted", "brave"], flaws: ["impulsive", "distrustful"]
-
-# Build a world
-world = studio.build_world("Neo-Eden", genre="cyberpunk", description="A megacity where AI and humanity collide")
-
-# Get writing guidance for a specific beat
-guidance = studio.generate_beat_guidance("catalyst", "sci-fi", ["Elena"])
-# → purpose, tone, genre_notes
-```
-
----
-
-## 📄 Document Intelligence (`skills/document_intelligence.py`)
-
-A **cognitive document analysis system** — deep understanding of contracts, research papers, reports, and any text. Far beyond simple summarization.
-
-### What It Does
-
-| Capability | Description |
-|-----------|-------------|
-| **Contract Review** | Extracts clauses (22 types), assesses risk (high/medium/low), identifies unusual terms, generates recommendations. |
-| **Argument Mapping** | Toulmin model: claims, evidence, assumptions, warrants, counterarguments, strength scoring. |
-| **Fallacy Detection** | 7 logical fallacy patterns: ad hominem, straw man, false dilemma, appeal to authority, slippery slope, bandwagon, circular reasoning. |
-| **Bias Detection** | Loaded language, one-sided presentation, excessive certainty — with severity ratings. |
-| **Reading Level** | Flesch-Kincaid scoring, vocabulary richness, grade level assessment (elementary → graduate). |
-| **Entity Extraction** | Dates, money, percentages, organizations, emails, URLs — structured extraction from unstructured text. |
-| **Action Item Extraction** | TODOs, deadlines, obligations, must/should/shall statements. |
-| **Cross-Document Reasoning** | Compares vocabularies, finds overlaps, synthesizes across multiple documents. |
-
-### Contract Risk Assessment
-
-| Risk Level | Example Terms | Recommendation |
-|-----------|---------------|----------------|
-| 🔴 **High** | Unlimited liability, personal guarantee, irrevocable, perpetual | Negotiate caps and termination conditions |
-| 🟡 **Medium** | Reasonable efforts, sole discretion, subject to change | Define measurable standards |
-| 🟢 **Low** | In writing, mutual agreement, good faith, cure period | Standard terms |
-
-### Example
-
-```python
-from skills.document_intelligence import get_document_intelligence
-di = get_document_intelligence()
-
-# Analyze a contract
-result = di.analyze_document(contract_text, doc_type="contract", title="Service Agreement")
-# → clauses: 7 found, risks: 3 high/5 medium, unusual_terms: 2
-
-# Analyze a research paper
-result = di.analyze_document(paper_text, doc_type="research_paper", title="Quantum Computing Survey")
-# → arguments: 12, limitations: 4, reading_level: graduate
-
-# Compare documents
-comparison = di.compare_documents([
-    {"text": paper_a, "title": "Study A"},
-    {"text": paper_b, "title": "Study B"},
-])
-# → vocabulary_overlap: 34%, shared_concepts: [...]
-```
 
 ---
 
@@ -853,13 +400,9 @@ User Goal → [Perceive] → [Plan] → [Simulate] → [Execute] → [Debug] →
 
 ---
 
-## 🛡️ Cybersecurity Pipeline (Optional Module)
+## 🛡️ Cybersecurity Pipeline
 
-F.R.I.D.A.Y. includes an **optional multi-layered security architecture** with 41 Python files totaling **13,200+ lines** across `cyber/`, `brain/cyber_reasoning.py`, and `actions/security_tools.py`. Inspired by [Bounty Hunter](https://github.com/deonmenezes/bountyhunter) (multi-agent bug bounty framework) and [Shannon](https://github.com/KeygraphHQ/shannon) (autonomous AI pentester, 20K+ stars).
-
-> **Note:** This is one of many capabilities — Friday's core purpose is general-purpose autonomous cognition (research, creativity, document analysis, coding, system control). Security features are opt-in and require explicit user confirmation before active operations.
-
-> **⚠️ Cyber features are DISABLED by default.** To enable, set `"cyber_enabled": true` in `config/api_keys.json`. Without this flag, the security toolkit will not load and cannot be used. **Enable at your own risk.** The creator (Subhansh) is not responsible for any misuse, damage, or legal consequences resulting from the use of these features. By enabling cyber features, you accept full responsibility for how they are used.
+F.R.I.D.A.Y. has a **multi-layered security architecture** with 39 Python files totaling **12,100+ lines** across `cyber/`, `brain/cyber_reasoning.py`, and `actions/security_tools.py`. Inspired by [Bounty Hunter](https://github.com/deonmenezes/bountyhunter) (multi-agent bug bounty framework) and [Shannon](https://github.com/KeygraphHQ/shannon) (autonomous AI pentester, 20K+ stars).
 
 ### Architecture
 
@@ -867,32 +410,14 @@ F.R.I.D.A.Y. includes an **optional multi-layered security architecture** with 4
 ┌─────────────────────────────────────────────────────────────────┐
 │                    FRIDAY Cyber Stack                             │
 ├─────────────────────────────────────────────────────────────────┤
-│  cyber/target_guard.py   │  Target classification & access control│
-│  cyber/authorization.py  │  Two-layer auth (guard + consent gate) │
-│  cyber/pipeline.py       │  Main cyber pipeline orchestrator      │
-│  cyber/agents/           │  7 specialized security agents         │
-│  cyber/exploit_templates/│  9 vuln-class PoC validation templates│
-│  cyber/                  │  Engine, FSM, data flow, business logic│
-│  cyber/mcp_server.py     │  MCP security tool server              │
+│  cyber/agents/         │  7 specialized security agents          │
+│  cyber/exploit_templates/ │ 9 vuln-class exploit templates       │
+│  cyber/                │  Engine, FSM, data flow, business logic │
 ├─────────────────────────────────────────────────────────────────┤
 │  Pipeline: RECON → HUNT → CHAIN → VERIFY → GRADE → REPORT       │
 │  Modes: fast / standard / deep / loop / code                     │
-│  Auth: localhost=free · external=consent · metadata=blocked      │
 └─────────────────────────────────────────────────────────────────┘
 ```
-
-### Target Guard (`cyber/target_guard.py`) — Access Control Layer
-
-Every cyber operation passes through the target guard first:
-
-| Classification | Examples | Behavior |
-|---------------|----------|----------|
-| **Local** | localhost, 127.0.0.1, 10.x, 192.168.x, .local domains | ✅ Always allowed — testing your own stuff |
-| **Owned** | External targets with confirmed ownership | ✅ Allowed for 24 hours after consent |
-| **Blocked** | 169.254.169.254, metadata.google.internal | 🚫 Always blocked — no exceptions |
-| **Unknown** | Any external target without consent | 🔒 Requires typed consent phrase |
-
-**Audit trail:** Every target validation decision is logged to `data/audit_log.json` with timestamp, target, operation, decision, and reason.
 
 ### 1. Agent Architecture (`cyber/agents/`) — 7 Specialized Agents
 
@@ -900,16 +425,15 @@ Each agent has a narrow role and tool whitelist — specialization prevents hall
 
 | Agent | Role | Tools |
 |-------|------|-------|
-| `base_agent.py` | Base agent class with shared logic and tool whitelist | — |
 | `recon_agent.py` | Subdomain enum, live host probing, port scanning, tech detection | subfinder, httpx, nmap, whatweb, gospider, katana |
 | `hunter_agent.py` | Vulnerability hunting — code analysis (regex) + dynamic scanning (nuclei, ffuf) | regex_scan, nuclei, ffuf, gobuster, sqlmap |
-| `exploit_agent.py` | PoC validation — confirms findings with real payloads | exploit_engine, http_client |
-| `chain_agent.py` | Builds A→B attack chains from individual findings | findings_reader |
+| `exploit_agent.py` | PoC execution — validates findings with real exploits | exploit_engine, http_client |
+| `chain_agent.py` | Builds A→B exploit chains from individual findings | findings_reader |
 | `verify_agent.py` | 3-round adversarial verification (skeptic → balanced → final) | exploit_engine |
 | `grader_agent.py` | 5-axis scoring: impact, confidence, exploitability, novelty, report quality | findings_reader |
 | `report_agent.py` | Generates submission-ready security reports | findings_reader, file_writer |
 
-### 2. Validation Engine (`cyber/exploit_engine.py`) — Live PoC Verification
+### 2. Exploit Engine (`cyber/exploit_engine.py`) — Live PoC Execution
 
 Validates findings with real HTTP requests. 9 vulnerability class templates, non-destructive probing only.
 
@@ -954,35 +478,32 @@ Finds vulnerabilities that pattern-based scanners structurally cannot detect:
 1. **Invariant Discovery** — Derives security invariants from API endpoints (authorization, multi-tenancy, state machines, business rules)
 2. **Fuzzer Generation** — Creates targeted test scenarios to violate each invariant
 3. **Violation Detection** — Executes fuzzers against running app, checks for violations
-4. **PoC Synthesis** — Generates complete proof-of-concept from confirmed violations
+4. **Exploit Synthesis** — Generates complete PoC from confirmed violations
 
 ### 6. Supporting Infrastructure
 
 | Module | Lines | Description |
 |--------|-------|-------------|
-| `pipeline.py` | — | Main cyber pipeline orchestrator — coordinates all phases |
 | `wave_manager.py` | 254 | Parallel wave coordination. Splits attack surface into waves, prevents double-testing |
 | `harness_modes.py` | 277 | 5 speed/thoroughness modes: **fast** (quick triage), **standard** (default), **deep** (max thoroughness), **loop** (repeat until budget hit), **code** (white-box) |
-| `correlator.py` | 373 | Static-dynamic correlation. Feeds static findings into validation engine for live confirmation |
+| `correlator.py` | 373 | Static-dynamic correlation. Feeds static findings into exploit engine for live validation |
 | `dead_end_tracker.py` | 213 | Negative result memory. JSONL log so later waves don't repeat dead leads |
 | `bypass_tables.py` | 153 | Reference tables: Firebase, GraphQL, JWT, OAuth, SSRF, REST API, WordPress, injection |
-| `powershell_kit.ps1` | — | PowerShell toolkit for Windows security operations |
-| `setup_kali.sh` | — | Kali Linux environment setup script |
 
 ### 7. Mythos Pipeline (`cyber/mythos_pipeline.py`) — Static Code Analysis
 
 7-agent pipeline for code-level vulnerability detection:
 
 ```
-RECON → HUNTER → ADVERSARIAL → VALIDATE → TRIAGE → AI_SECURITY → SUPPLY_CHAIN
+RECON → HUNTER → ADVERSARIAL → EXPLOIT → TRIAGE → AI_SECURITY → SUPPLY_CHAIN
 ```
 
 | Agent | Phase | What It Scans |
 |-------|-------|--------------|
 | **RECON** | 1 | File discovery, tech stack detection, entry points |
 | **HUNTER** | 2 | SQL injection, command injection, path traversal, hardcoded secrets, unsafe deserialization, weak crypto |
-| **ADVERSARIAL** | 3 | Attack chain potential, auth bypass patterns |
-| **VALIDATE** | 4 | Chain validation, confidence escalation |
+| **ADVERSARIAL** | 3 | Exploit chain potential, auth bypass patterns |
+| **EXPLOIT** | 4 | Chain validation, confidence escalation |
 | **TRIAGE** | 5 | CVSS scoring, severity classification |
 | **AI_SECURITY** | 6 | Prompt injection risk, unsafe eval/exec, unvalidated tool execution |
 | **SUPPLY_CHAIN** | 7 | Exposed secrets, unpinned dependencies, .env in git |
@@ -999,7 +520,7 @@ RECON → HUNT → CHAIN → VERIFY (3-round) → GRADE (5-axis) → REPORT
 |-------|-------------|
 | **RECON** | Processes attack surface data, auto-ingests Mythos findings, generates targeted hypotheses |
 | **HUNT** | Records findings with full evidence trails |
-| **CHAIN** | Discovers attack chains — low-severity findings that combine into critical vulnerabilities |
+| **CHAIN** | Discovers exploit chains — low-severity findings that combine into critical exploits |
 | **VERIFY** | **3-round adversarial verification**: Skeptic (default="not real") → Balanced (catch false negatives) → Final (fresh PoC) |
 | **GRADE** | **5-axis scoring**: Impact, Confidence, Exploitability, Novelty, Report Quality → SUBMIT/HOLD/SKIP |
 | **REPORT** | Submission-ready report with PoC steps, CVSS, and severity breakdown |
@@ -1032,23 +553,17 @@ WSL/Kali integration with real-time streaming output:
 
 ### Security Boundaries
 
-F.R.I.D.A.Y. enforces **target-level access control** via `cyber/target_guard.py`:
-
-| Target Type | Behavior |
-|-------------|----------|
-| **localhost / 127.0.0.1** | ✅ Always allowed — no auth needed |
-| **Private IPs** (10.x, 192.168.x, 172.16-31.x) | ✅ Always allowed — your own network |
-| **.local domains** (mDNS/Bonjour) | ✅ Always allowed — local services |
-| **External targets** | 🔒 Requires typed consent: *"I own this target or have written authorization to test it"* |
-| **Cloud metadata** (169.254.169.254, metadata.google.internal) | 🚫 **Always blocked** — no consent possible |
-
-Authorization is enforced at **every layer** — pipeline, security tools, individual agents, and validation engine. All decisions logged to `data/audit_log.json`. See [LEGAL.md](LEGAL.md) for full legal disclaimers.
+F.R.I.D.A.Y. **will NEVER target**:
+- localhost / 127.0.0.1
+- Local network IPs (192.168.x.x, 10.x.x.x, 172.16-31.x.x)
+- The user's own machine
+- Friday's own API server
 
 ---
 
-## 🔧 Skill Engine (59 Tools)
+## 🔧 Skill Engine (56 Tools)
 
-F.R.I.D.A.Y. exposes **59 tool actions** organized into categories:
+F.R.I.D.A.Y. exposes **56 tool actions** organized into categories:
 
 ### 🛡️ Security & Defense
 
@@ -1071,8 +586,6 @@ F.R.I.D.A.Y. exposes **59 tool actions** organized into categories:
 
 | Tool | Description |
 |------|-------------|
-| `research_agent` | **Autonomous research** — knowledge graph, entity extraction, claim tracking, contradiction detection |
-| `document_intelligence` | **Document analysis** — contract review, argument mapping, fallacy/bias detection, reading level |
 | `web_search` | Quick factual search |
 | `web_research` | Deep multi-source research with page scraping |
 | `browser_control` | Full browser automation — any browser, any action |
@@ -1126,7 +639,6 @@ F.R.I.D.A.Y. exposes **59 tool actions** organized into categories:
 
 | Tool | Description |
 |------|-------------|
-| `creative_studio` | **Creative writing** — story planning (4 structures), world building, character engine, 6 styles, 8 poetry forms |
 | `holo_builder` | Iron Man AR 3D builder with gesture control |
 | `holographic_map` | 3D globe with eye+hand hybrid control |
 | `holo_earth` | Google Earth in Edge app mode with hand gesture + eye gaze control (fist=zoom, point=drag, gaze=cursor, blink=click) |
@@ -1345,10 +857,6 @@ Hand gesture-controlled music system with MediaPipe + LSTM.
 | 🤏 Pinch | Skip Back (-5s) |
 | 🖐️ Spread | Toggle Repeat |
 
-> 💡 Tip: Run collect_data.py then train.py to enable 
-> LSTM-powered gesture recognition for higher accuracy.
-> System works out of the box with heuristic detection.
-
 ---
 
 ## 📁 Project Structure
@@ -1360,11 +868,9 @@ friday/
 ├── thinking_loop.py           # Multi-pass reasoning engine (361 lines)
 ├── friday_telegram_patch.py   # Telegram bridge
 ├── setup.py                   # Installation script
-├── test_brain_improvements.py # Brain module verification tests (79/82 pass)
 ├── SOUL.md                    # Identity and behavioral guidelines
 ├── AGENTS.md                  # Workspace conventions
 ├── TOOLS.md                   # Local environment notes
-├── LEGAL.md                   # Legal disclaimers & compliance
 ├── COGNITIVE_CODING_ENGINE_README.md # Cognitive coding docs
 │
 ├── brain/                     # 🧠 Cognitive systems (32,891 lines)
@@ -1442,20 +948,16 @@ friday/
 │   ├── ac_controller.py       #   Air conditioner control (552 lines)
 │   └── open_app.py            #   Application launcher (376 lines)
 │
-├── cyber/                     # 🛡️ Cyber Security Toolkit (10,700+ lines)
-│   ├── target_guard.py        #   Target classification & access control
-│   ├── authorization.py       #   Two-layer auth (guard + consent gate)
-│   ├── pipeline.py            #   Main cyber pipeline orchestrator
+├── cyber/                     # 🛡️ Cyber Security Toolkit (9,600+ lines)
 │   ├── agents/                #   7 specialized security agents
-│   │   ├── base_agent.py      #     Base agent class with shared logic
 │   │   ├── recon_agent.py     #     Subdomain enum, port scanning, tech detection
 │   │   ├── hunter_agent.py    #     Vuln hunting (code + dynamic)
-│   │   ├── exploit_agent.py   #     PoC validation specialist
-│   │   ├── chain_agent.py     #     A→B attack chain builder
+│   │   ├── exploit_agent.py   #     PoC execution specialist
+│   │   ├── chain_agent.py     #     A→B exploit chain builder
 │   │   ├── verify_agent.py    #     3-round adversarial verification
 │   │   ├── grader_agent.py    #     5-axis scoring (SUBMIT/HOLD/SKIP)
 │   │   └── report_agent.py    #     Submission-ready reports
-│   ├── exploit_templates/     #   9 vuln-class PoC validation templates
+│   ├── exploit_templates/     #   9 vuln-class exploit templates
 │   │   ├── sqli.py            #     SQL injection (blind, time, error, UNION)
 │   │   ├── xss.py             #     Cross-site scripting (reflected, DOM, polyglot)
 │   │   ├── ssrf.py            #     Server-side request forgery
@@ -1465,10 +967,9 @@ friday/
 │   │   ├── path_traversal.py  #     LFI / directory traversal
 │   │   ├── cors.py            #     CORS misconfiguration
 │   │   ├── open_redirect.py   #     Open redirect
-│   │   └── template.py        #     Base PoC template class
-│   ├── exploit_engine.py      #   Live PoC verification engine
+│   │   └── template.py        #     Base exploit class
+│   ├── exploit_engine.py      #   Live PoC execution engine
 │   ├── mcp_state_machine.py   #   FSM controller (717 lines)
-│   ├── mcp_server.py          #   MCP security tool server
 │   ├── data_flow_analyzer.py  #   Source→sink data flow tracing
 │   ├── business_logic_tester.py # Invariant discovery + fuzzers
 │   ├── ast_parser.py          #   Multi-lang AST extraction (799 lines)
@@ -1481,8 +982,7 @@ friday/
 │   ├── dead_end_tracker.py    #   Negative result memory
 │   ├── bypass_tables.py       #   8 vuln-category reference tables
 │   ├── mythos_pipeline.py     #   7-agent static code analysis
-│   ├── powershell_kit.ps1     #   PowerShell toolkit for Windows
-│   └── setup_kali.sh          #   Kali Linux environment setup
+│   └── mcp_server.py          #   MCP security tool server
 │
 ├── security/                  # 🔒 Permission & audit (1,311 lines)
 │   ├── permission_manager.py  #   Tool access control
@@ -1492,10 +992,7 @@ friday/
 │   ├── config_validator.py    #   Config validation
 │   └── lock_state.py          #   System lock state
 │
-├── skills/                    # 🎯 Skill engine (2,980+ lines)
-│   ├── research_agent.py      #   Autonomous research + knowledge graph (779 lines)
-│   ├── creative_studio.py     #   Story planning + world building + characters (724 lines)
-│   ├── document_intelligence.py # Contract review + argument mapping + bias detection (959 lines)
+├── skills/                    # 🎯 Skill engine (2,980 lines)
 │   ├── cognitive_gating.py    #   Complexity assessment
 │   ├── working_memory.py      #   Active context
 │   ├── meta_reflect.py        #   Metacognition
@@ -1506,9 +1003,6 @@ friday/
 │   ├── deep_dive.py           #   Research agent
 │   ├── auto_doc.py            #   Documentation gen
 │   ├── digital_twin.py        #   Style mimicry
-│   ├── sentinel.py            #   System monitoring
-│   ├── social_pulse.py        #   Trending topics
-│   ├── neural_clipboard.py    #   Clipboard history
 │   ├── definitions/           #   24 SKILL.md files
 │   └── engine/                #   Skill loader/registry
 │
@@ -1550,7 +1044,7 @@ friday/
 | Layer | Technology |
 |-------|-----------|
 | **AI Models** | Gemini 2.5 Flash (Live API), Anthropic Claude |
-| **Language** | Python 3.12 – 3.13+ |
+| **Language** | Python 3.11+ |
 | **Voice** | Gemini Live API, sounddevice |
 | **Vision** | MediaPipe (hands, face), OpenCV |
 | **ML** | TensorFlow (LSTM gesture model) |
@@ -1572,176 +1066,47 @@ friday/
 
 ---
 
-## 📲 Telegram Bridge Setup
-
-FRIDAY can send and receive Telegram messages via your own personal bot — fully two-way.
-
-### Step 1 — Create your Telegram bot
-
-1. Open Telegram and search for **@BotFather**
-2. Send `/newbot`
-3. Follow the prompts to name your bot
-4. BotFather will give you a token like `7xxxxxxxxx:AAF...` — copy it
-
-### Step 2 — Get your User ID
-
-1. Search **@userinfobot** on Telegram
-2. Send any message
-3. It will reply with your numeric User ID
-
-### Step 3 — Configure telegram\_bot.py
-
-Open `Config\api_keys` and fill in your credentials:
-
-```python
-BOT_TOKEN = "your_bot_token_here"
-ALLOWED_USER = your_user_id_here  # just the number, no quotes
-```
-### Step 4 — Test it
-
-Send a message to your bot on Telegram and FRIDAY will respond. You can also tell JARVIS by voice to send you a Telegram message and it will push it to your phone.
-
-
 ## 📦 Installation
 
 ### Prerequisites
 
-- Python 3.12+ 
+- Python 3.11+
 - Git
 - Windows (primary), Linux (partial), macOS (partial)
-
-> **⚠️ Platform Note:** F.R.I.D.A.Y. is built and tested primarily on **Windows**. Some features (desktop control, system notifications, audio routing, gesture control) rely on Windows-specific APIs and may not work fully on Linux or macOS. For the best experience, use Windows 10/11.
-
-> **🍎 macOS Note:** The following features are **not available** on macOS due to Windows-only dependencies:
-> - **Audio volume control** (`pycaw`) — used by gesture music system and system settings
-> - **Window management** (`pygetwindow`) — used by verification and game updater
-> - **Screen brightness control** — used by system settings
-> - **Windows toast notifications** (`win10toast`) — `plyer` notifications still work as a fallback
->
-> All core features (voice, memory, brain modules, cybersecurity, web automation, AI pipeline) work on macOS.
-
 - 4GB+ RAM
 - Microphone + Speaker (for voice)
 - Webcam (optional, for gestures/AR)
 
 ### Quick Start
 
-### Step 1 — Clone the repository
-
 ```bash
-git clone https://github.com/subhansh-dev/Friday-Autonomous-Cognitive-AI-Operating-System
+# 1. Clone
+git clone https://github.com/subhansh-dev/Friday.git
 cd Friday
-```
 
-### Step 2 — Create a virtual environment
-
-> **🪟 Windows is the recommended platform.** Desktop control, system notifications, audio routing, and gesture features work best (or only) on Windows.
-
-**Windows (recommended):**
-
-```powershell
-python -m venv friday_env
-friday_env\Scripts\activate
-```
-
-**Linux / macOS:**
-
-```bash
-python3 -m venv friday_env
-source friday_env/bin/activate
-```
-
-### Step 3 — Install dependencies
-
-```bash
-# Core only (works on Python 3.12, 3.13, 3.14)
+# 2. Install dependencies
 pip install -r requirements.txt
 
-# Install specific optional features:
-python setup.py --extras gestures    # Hand gesture control (Python 3.12 only)
-python setup.py --extras ai          # AI pipeline + vector memory
-python setup.py --extras ac          # AC control (LG, Daikin, Mitsubishi, Hitachi)
-python setup.py --extras cloud       # AWS + Azure + Redis
-python setup.py --extras security    # DNS + crypto for cyber tools
-python setup.py --extras windows     # Windows-specific features
-
-# Or install everything:
-python setup.py --all
-```
-
-**Optional feature groups:**
-
-| Group | What it installs | Python 3.13+? |
-|-------|-----------------|---------------|
-| `gestures` | TensorFlow, MediaPipe, scikit-learn | ✅ |
-| `ai` | LangChain, sentence-transformers, HuggingFace | ✅ |
-| `ac` | Broadlink, pydaikin, pymelcloud, aircloudy, thinq2 | ✅ |
-| `cloud` | boto3, Azure SDK, Redis | ✅ |
-| `security` | dnspython, cryptography | ✅ |
-| `windows` | pywin32, pycaw, pygetwindow, etc. | ✅ (Windows only) |
-
-> All dependency groups work on Python 3.12+.
-
-### Step 4 — Install Playwright browsers
-
-```bash
-playwright install
+# 3. Install Playwright (for browser automation)
 playwright install chromium
-```
 
-### Step 5 — Set up your config
+# 4. Configure API key
+# Edit config/api_keys.json with your Gemini API key
 
- open `config/api_keys.json` and fill in your details:
-
-```json
-{
-    "gemini_api_key": "YOUR_GEMINI_API_KEY_HERE",
-    "os_system": "windows"
-}
-```
-
-You can get a free Gemini API key at [aistudio.google.com](https://aistudio.google.com/app/apikey).
-
-### Step 6 — Launch FRIDAY
-
-```bash
+# 5. Run
 python main.py
 ```
 
-On first launch, FRIDAY will open a setup window where you can enter your API key and select your OS. After that it boots automatically every time.
+### API Key Configuration
 
----
-
-## 🧪 Running Tests
-
-Verify the brain module improvements:
-
-```bash
-# Run the comprehensive brain module test
-python test_brain_improvements.py
+```json
+{
+  "primary_provider": "gemini",
+  "gemini_api_key": "YOUR_KEY_HERE"
+}
 ```
 
-Expected output:
-
-```
-============================================================
-  RESULTS
-============================================================
-  Passed: 79/82
-  Failed: 3/82 (environment-only: google-genai not installed)
-  🎉 ALL CORE TESTS PASSED!
-```
-
-The test verifies:
-- **Active Inference v2**: variational free energy, Dirichlet learning, precision regulation
-- **Integrated Info**: MIP-based Φ, emergence metric, consciousness states
-- **Dreaming v3**: CLS sleep stages, prioritized replay, memory abstraction
-- **Causal Reasoner**: Pearl's do-calculus, graph surgery, counterfactual reasoning
-- **Analogy Engine**: Hungarian alignment, transfer inference
-- **Emotional Regulation**: bug fixes, somatic markers, affect heuristic
-- **Memory System**: neural, episodic, vector, procedural, coordinator
-- **Cognitive Pipeline**: health check, module availability
-- **30+ brain modules**: load and initialize successfully
+Get a key from [Google AI Studio](https://aistudio.google.com).
 
 ---
 
@@ -1794,69 +1159,30 @@ cyber_reasoning(action="report")
 
 ### 🔒 Cybersecurity Confirmation Protocol
 
-FRIDAY includes a **two-layer authorization system** for all live cyber operations. Cyber features are **disabled by default** — users must explicitly enable them in config, then authorize each external target before any network activity occurs.
+FRIDAY requires user confirmation before performing active cyber operations. This is a safety gate to prevent accidental or unauthorized scanning.
 
-**Two-layer safety:**
+| Tier | Operations | Confirmation |
+|------|-----------|-------------|
+| **Tier 1** | Passive recon (WHOIS, DNS, subfinder), local code analysis (mythos_scan), header checks | ❌ Not needed |
+| **Tier 2** | Active scanning (nmap, nuclei, ffuf, sqlmap, gobuster), injection testing, CORS testing | ✅ Type `confirm` |
+| **Tier 3** | Active exploitation, privilege escalation, post-exploitation | ✅ `confirm` + explicit go-ahead |
 
-| Layer | What it does | How to bypass |
-|-------|-------------|---------------|
-| **Layer 1: Config gate** | Cyber features completely disabled | Set `"cyber_enabled": true` in `config/api_keys.json` |
-| **Layer 2: Target guard** | Classifies targets as local/owned/blocked/unknown | Local targets are free; external require consent |
-| **Layer 3: Consent gate** | Per-target typed authorization | Type the consent phrase (see below) |
-
-**Target classification:**
-
-| Target Type | Example | Auth Required? |
-|-------------|---------|---------------|
-| Localhost | `localhost`, `127.0.0.1` | ❌ No — always allowed |
-| Private IP | `192.168.1.1`, `10.0.0.1` | ❌ No — your own network |
-| .local domain | `my-app.local` | ❌ No — local service |
-| External | `example.com`, `http://target.com` | ✅ Yes — typed consent required |
-| Cloud metadata | `169.254.169.254` | 🚫 Blocked — no exceptions |
-
-**Authorization flow:**
+**How it works:**
 
 ```
 You:    "Scan example.com for vulnerabilities"
-FRIDAY: "🔒 External target: 'example.com'
-
-         Friday's cyber tools are designed for testing your own systems.
-         To proceed, you must confirm you own this target or have written authorization.
-
-         Type exactly:
-           I own this target or have written authorization to test it
-
-         ⚠️  Unauthorized scanning is illegal in most jurisdictions."
-You:    "I own this target or have written authorization to test it"
-FRIDAY: "✅ Authorization granted for 'example.com'. Valid for 24 hours. Logged to audit trail."
-You:    "Scan example.com"
+FRIDAY: "Right, Sir. I'll run subfinder for subdomains, httpx to probe
+         live hosts, then nuclei for vuln scanning on example.com.
+         This will send active requests to the target.
+         Type `confirm` to proceed."
+You:    "confirm"
 FRIDAY: *runs the scan*
 ```
 
-**What requires authorization:**
-- All network operations (port scanning, subdomain enum, web fuzzing, etc.)
-- PoC validation and business logic testing
-- Any operation that sends requests to external targets
-
-**What does NOT require authorization:**
-- Static analysis of local source code (mythos_scan on your own files)
-- Data flow analysis on local files
-- Tool health checks, utility functions
-
-**Authorization details:**
-- Consent is **per-target** — each URL/IP/domain needs its own authorization
-- Consent **expires after 24 hours** — must re-authorize after expiry
-- All consent grants are **logged to `data/audit_log.json`** with timestamp for audit trail
-- Consent can be revoked at any time
-
-**Auth is enforced at every layer:**
-- `pipeline.run()` — checks before running PoC validation
-- `security_tools()` — checks before all 25+ network actions
-- `ReconAgent` — checks before nmap/subfinder
-- `ExploitAgent` — checks before PoC validation
-- `HunterAgent` — checks before dynamic scans (nuclei/ffuf)
-- `ExploitEngine` — checks before payload execution
-- `BusinessLogicTester` — checks before live HTTP requests
+- Confirmation is **per-action-group** (one confirm covers a planned chain of tools)
+- Say "no confirmation needed" or "just do it" to skip for a specific task
+- Passive recon (OSINT, DNS, subdomain enum) runs immediately without confirmation
+- Local code analysis (mythos_scan on your own files) runs without confirmation
 
 ### Voice Control
 ```bash
@@ -1870,19 +1196,15 @@ voice_control(voice="puck")
 
 ### CRITICAL — READ CAREFULLY BEFORE USING
 
-> **Full legal disclaimers, applicable laws, and compliance information are in [LEGAL.md](LEGAL.md).**
-
 **F.R.I.D.A.Y. CONTAINS ADVANCED CYBERSECURITY CAPABILITIES INCLUDING:**
 
 - Multi-agent vulnerability scanning (Mythos 7-agent pipeline)
 - Cognitive security reasoning with adversarial verification
-- Attack chain discovery and analysis
+- Exploit chain discovery and analysis
 - Pattern-based vulnerability detection
 - CVSS scoring and severity assessment
 - Supply chain security scanning
 - Penetration testing tool integration (nmap, nuclei, ffuf, sqlmap, etc.)
-- **Target guard** — automatic target classification and access control
-- **Audit logging** — all authorization decisions recorded
 
 ### ⚡ INTENDED USE ONLY
 
@@ -1901,7 +1223,7 @@ This software is intended **EXCLUSIVELY** for:
 - Attacking systems without explicit authorization
 - Any form of cybercrime
 - Unauthorized access to computer systems
-- Malicious exploitation of vulnerabilities (unauthorized)
+- Malicious exploitation of vulnerabilities
 - Any activity that violates applicable laws or regulations
 - Gaining unauthorized access to data or systems
 - Any harmful or malicious purposes
@@ -1931,33 +1253,20 @@ This software is intended **EXCLUSIVELY** for:
    - Attempting any form of exploitation
    - Accessing any system you do not own
 
-5. **Built-in Protections** — F.R.I.D.A.Y. includes automated safeguards:
-   - **Target guard** classifies and restricts where tools can aim
-   - **Cloud metadata endpoints** are always blocked
-   - **External targets** require typed consent with ownership confirmation
-   - **All operations** are logged to an audit trail
-   - These protections can be bypassed by modifying the source code — doing so is your responsibility
+5. **Local Machine Protection** — F.R.I.D.A.Y. is programmed to refuse targeting:
+   - localhost / 127.0.0.1
+   - Your local machine's IP addresses
+   - Your home network (192.168.x.x, 10.x.x.x, 172.16-31.x.x)
+   - Any system without authorization
 
 ### 🔒 SECURITY ETHICS
 
 If you encounter security vulnerabilities while using this tool:
 
-- **DO NOT** use them for malicious purposes
+- **DO NOT** exploit them for malicious purposes
 - **DO** report them to the system owner/vendor
 - **DO** follow responsible disclosure practices
 - **DO NOT** share sensitive findings publicly without coordination
-
-### 📋 APPLICABLE LAWS
-
-Unauthorized access to computer systems is illegal in most jurisdictions. Key laws include:
-
-- **United States:** Computer Fraud and Abuse Act (CFAA), 18 U.S.C. § 1030
-- **United Kingdom:** Computer Misuse Act 1990
-- **European Union:** Directive 2013/40/EU
-- **China:** Criminal Law Articles 285-287
-- **India:** Information Technology Act 2000, Section 43 & 66
-
-See [LEGAL.md](LEGAL.md) for the complete list.
 
 ---
 
@@ -1988,7 +1297,7 @@ After May 2029, the code becomes available under Apache 2.0.
 
 - **Creator**: Subhansh
 - **GitHub**: [github.com/subhansh-dev](https://github.com/subhansh-dev)
-- **Issues**: [GitHub Issues](https://github.com/subhansh-dev/Friday-Autonomous-Cognitive-AI-Operating-System/isues)
+- **Issues**: [GitHub Issues](https://github.com/subhansh-dev/Friday/issues)
 
 <sub>no uni no cs major</sub>
 

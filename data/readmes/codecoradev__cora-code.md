@@ -42,7 +42,7 @@ Pick **one** install method — mixing channels can leave stale binaries on your
 | **`cargo install cora-code`** | You already have a Rust toolchain; builds from source (no bundled model) |
 | **Pre-built binaries** | Manual download from [Releases](https://github.com/codecoradev/cora-code/releases) |
 
-> Pin a version: `curl -fsSL https://raw.githubusercontent.com/codecoradev/cora-code/main/install.sh | CORA_VERSION=v0.21.1 sh`. The installer verifies the SHA-256 checksum (and the Sigstore signature when `cosign` is installed).
+> Pin a version: `curl -fsSL https://raw.githubusercontent.com/codecoradev/cora-code/main/install.sh | CORA_VERSION=v0.22.0 sh`. The installer verifies the SHA-256 checksum (and the Sigstore signature when `cosign` is installed).
 >
 > **AI agents and CI:** install the release binary, do not build it from source: only the release binary contains the model and works offline.
 
@@ -224,6 +224,7 @@ Measured on the cora-code repository (1,996 symbols, 179 files, release build, w
 | [Usage](https://codecora.dev/cora/docs/usage) | Reviewing, scanning, review with your agent |
 | [Code Intelligence](https://codecora.dev/cora/docs/code-intelligence) | Index, brain search, trace, impact |
 | [AI Agent Integration](https://codecora.dev/cora/docs/agent-integration) | Hooks, MCP and skills for Claude Code, Hermes, pi, omp, opencode |
+| [Agent Onboarding](https://codecora.dev/cora/docs/agent-onboarding) | AGENT.md template: search with cora, not raw grep |
 | [Configuration](https://codecora.dev/cora/docs/configuration) | Config files, env vars, priority |
 | [CLI Reference](https://codecora.dev/cora/docs/cli-reference) | All commands and flags |
 | [Providers](https://codecora.dev/cora/docs/providers) | Supported LLM providers |

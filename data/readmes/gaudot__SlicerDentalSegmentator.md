@@ -188,14 +188,14 @@ High reliability has been demonstrated for mandibular canal segmentation with De
 > Shujaat S, et al. Comparative analysis of five AI platforms for mandibular canal segmentation on CBCT images. *Journal of Dentistry*. 2026;166:106345.
 > https://doi.org/10.1016/j.jdent.2026.106345
 
-### Facial Skeletal Surface Models (ex vivo study)
+### Facial Skeletal Surface Models (*ex vivo* study)
 
 An ex vivo study demonstrated high accuracy of DentalSegmentator for facial bone segmentation across diverse CT and CBCT acquisition settings, including ultra-low-dose CBCT.
 
 > Gkantidis N, et al. Accuracy and generalizability of an open-source deep learning model for facial bone segmentation on CT and CBCT scans: An ex vivo study. *Journal of Dentistry*. 2026;170:106663.
 > https://doi.org/10.1016/j.jdent.2026.106663
 
-### Tooth Segmentation (ex vivo study)
+### Tooth Segmentation (*ex vivo* study)
 
 In an ex vivo pilot study, DentalSegmentator demonstrated similar tooth segmentation trueness to commercial solutions.
 
@@ -208,7 +208,7 @@ In an ex vivo pilot study, DentalSegmentator demonstrated similar tooth segmenta
 
 DentalSegmentator can support a wide range of clinical and translational research projects involving dental and craniofacial imaging.
 
-The following publications illustrate some of its potential applications.
+The following publications illustrate some of its potential applications, without being exhaustive.
 
 ### Quantification of Root Resorption
 
@@ -236,6 +236,11 @@ The following publications illustrate some of its potential applications.
 
 > Oğuz F, Özden S. Three-Dimensional Evaluation of TMJ Morphology in Individuals with Maxillary or Mandibular Impacted Canines: A CBCT-Based Retrospective Study. *Diagnostics*. 2026;16(3):496.
 > https://doi.org/10.3390/diagnostics16030496
+
+### Finite Element Modelling
+
+> Merkulov MA, et al. Second-molar attachment-free aligner distalization: Detailed finite element analysis. *International Orthodontics*. 25 (2027) 101272.
+> https://doi.org/10.1016/j.ortho.2026.101272
 
 ### Guided Endodontics
 

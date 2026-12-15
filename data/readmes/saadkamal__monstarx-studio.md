@@ -1,0 +1,219 @@
+# MonstarX Studio
+
+Run a local model on your Mac or Windows PC, with an optional adapter, behind a clean chat window and a local OpenAI-compatible API.
+
+![A chat with a base model and an adapter loaded, and the model panel open](docs/images/chat-light.png)
+
+MonstarX Studio is for people who make or modify models: fine-tunes, adapters, mixed-precision builds and architectures that came out last week. Those models fall through the cracks of catalog-first apps:
+
+- **Adapters need a terminal.** Running a base model with an adapter takes command-line flags, and a server that quietly drops the adapter when a chat app asks for the model by another name.
+- **New architectures land in pull requests first.** Apps ship a fixed engine, so a days-old model cannot run.
+- **Settings hide behind flags.** Thinking, context and reply length are JSON arguments.
+
+Here you pick a model, add an adapter if you have one, and chat.
+
+> **For experiment and research only.** MonstarX Studio runs whatever model you give it, including models whose safety behaviour has been removed. You are responsible for the models you run and for what you do with them. Read the [disclaimer](DISCLAIMER.md) before you use it.
+
+## Memory Saver for Qwen4 35B
+
+Keep more RAM available for other apps while chatting with Qwen4 35B-A3B. On a 48 GB Apple M3 Max, the **10 GB preset reduced estimated peak memory by 71%** and decoded at least 30 tokens/s on **86 of 100 fresh chats**. The **5 GB preset reduced peak memory by 85%**, with a longer wait for replies. Studio reads expert weights from SSD as Qwen needs them and uses the original 4-bit MLX weights at both settings.
+
+| Preset             | Estimated peak memory | Decode tokens/s | Median time to first token | Correct answers |
+| ------------------ | --------------------: | --------------: | -------------------------: | --------------: |
+| Off (fully loaded) |              33.55 GB |            60.3 |                     0.19 s |          88/100 |
+| 10 GB              |               9.77 GB |            38.2 |                     3.02 s |          90/100 |
+| 5 GB               |               4.99 GB |            22.2 |                     4.54 s |          87/100 |
+
+Each mode answered the same 50 GSM8K and 50 MMLU questions with thinking off. Decode speed measures generation after the first token. [Benchmark method, per-question results and signed-app tests](docs/benchmarks/qwen4-memory-saver.md)
+
+On Apple silicon, open **Qwen4 35B-A3B** from Studio’s catalogue, choose **Memory Saver → 10 GB** or **5 GB**, then click **Load model**. Both presets work for text chat and the local API. In a build from this branch, **10 GB** also accepts images with compatible Qwen4 weights. Choose **Off** for adapters, or for images in the 0.6.0 desktop release. [Get the GitHub desktop release](https://github.com/saadkamal/monstarx-studio/releases/latest)
+
+First use needs about **19 GB of free SSD space** in addition to the model, including a 790 MB draft model download. After setup you can chat offline. Switch budgets in model settings with **Reload** to reuse the cache. To reclaim the 18 GB expert cache, unload the model, reopen its card and click **Clear SSD cache**. Studio keeps the shared draft for future loads.
+
+## Use Studio with Opensky
+
+[Opensky](https://github.com/saadkamal/opensky) is my open-source experiment in controlling a desktop by voice or text. Load a vision model in Studio, choose **MonstarX Studio** in Opensky and try “Point to the mute button.” I measured a median of **1.77 seconds** to mark a control on seven sample screenshots with Qwen4 on my M3 Max.
+
+I also added two optional local servers in this branch. **Whisper** turns speech into commands. **MiniCPM-o 4.5** can follow a changing screen and answer spoken questions on its own. MiniCPM’s Memory Saver releases the model when you disconnect. [Setup, memory use and test results](docs/opensky.md)
+
+## Chat with OpenRouter or compare two models
+
+In the GitHub desktop app for Mac and Windows, open **OpenRouter** in the left sidebar. Connect your own API key, search by model or provider, and choose **New chat** to use a hosted model. The picker shows the context window and advertised input and output prices per million tokens. The **Free** filter narrows the list to free models. [Introduced in Studio 0.6.0](https://github.com/saadkamal/monstarx-studio/releases/tag/v0.6.0)
+
+To evaluate your local model, load it, open **OpenRouter**, choose a hosted model and select **Compare with local model**. Send a prompt once to see both answers, with generation speed, time to first token and the hosted cost when reported. Each model sees its own answers on follow-ups. Stop or retry either answer independently. **Continue with this model** opens a separate chat with that model’s side of the conversation. **Review with other model** puts the selected answer into a fresh draft for the other model. Edit it and press Send when you want a second opinion.
+
+Local chat works offline. In a hosted chat or comparison, OpenRouter and its provider receive the messages and attachments for the hosted model, and OpenRouter bills your account. The local API continues to serve your loaded local model. [OpenRouter privacy](https://openrouter.ai/privacy)
+
+## What it does
+
+- **Downloads popular models.** A list of 30 models from Hugging Face, including Qwen4, Gemma 4, Llama, gpt-oss, DeepSeek R1, Nemotron, Mistral, Muse Glimmer and Inkling 2, each marked for whether it fits in this computer's memory. Each comes as an MLX build on a Mac and a GGUF build on Windows. A download goes to a models folder of your choice, continues where it stopped, and checks every file against the checksum Hugging Face publishes. Each model is pinned to a version that was checked to load in the app's engine.
+- **Keeps your models in one place.** Models you downloaded, opened or used with an adapter are listed together, so switching takes a click.
+- **Loads a model where it is.** An MLX model folder on a Mac, a GGUF file on Windows. The model stays in its original folder. The app reads the model and shows what it found: architecture, quantization, size, what the chat template supports and whether it fits in memory.
+- **Adds an adapter and checks that it fits.** An adapter made for another model is caught before loading. mlx-lm on its own would load it without complaint and change nothing. On Windows, adapters are LoRA adapters in GGUF form.
+- **Installs its own engine.** On a Mac, the first launch downloads Python and a pinned build of [mlx-lm](https://github.com/ml-explore/mlx-lm) into the app's data folder. A model whose architecture is still in an mlx-lm pull request, such as Inkling 2, gets an engine version of its own, installed next to the main one the first time it loads. On Windows, it downloads a pinned build of [llama.cpp](https://github.com/ggml-org/llama.cpp) for the graphics card: CUDA for NVIDIA, Vulkan for AMD and Intel, or the processor build without one. Nothing else on the computer changes, and no terminal is involved.
+- **Chats, with thinking folded away.** Replies stream in with Markdown and highlighted code. A model's reasoning sits behind a "Thought for 6 s" line. Each reply shows its speed and time to first token.
+- **Reads the files you attach.** Drop, paste or pick text and code files, Markdown, PDFs, Word, Excel, PowerPoint and OpenDocument files: the model reads their text, and you can open each to see exactly what it was given. Models that read images, such as Qwen4 and Inkling 2, also take pictures; large photos are scaled down and stripped of their metadata first.
+- **Puts the everyday controls in reach.** Thinking and its effort level, a limit on how long it thinks, context, reply length and system prompt, remembered per model. A reply that runs out of length can be continued with one click.
+- **Serves a local API.** While a model is loaded, any app that speaks the OpenAI API can use it at `http://127.0.0.1:8080/v1`. Whatever model name the app sends, it gets the loaded model, adapter included.
+- **Works across your network.** Chat with a model on another computer: another MonstarX Studio that shares its model, LM Studio, Ollama or any OpenAI-compatible server. Copies of MonstarX Studio that share announce themselves, and a search finds LM Studio and Ollama. Sharing the model loaded here is off until you turn it on in Settings, and then needs an access key.
+- **Runs quietly as a server.** Turn on **Show in the menu bar** (the system tray on Windows) and the app stays there when you close its window. Its menu shows the loaded model, the memory it takes and who is connected, and loads, unloads and shares models. In **Settings → Advanced** it can also open at login, start without a window, and load a model of your choice whenever it starts.
+- **Frees memory when you unload.** A model lives in its own process. Unloading ends that process, so the memory comes back at once.
+- **Speaks 26 languages.** The app follows your device's language and lets you switch in Settings. Arabic is laid out right to left.
+- **Keeps itself up to date.** The app looks at this repository's releases and tells you when there is a new version. A signed build downloads and installs it for you.
+
+## Status
+
+This is an early version. It runs on Macs with Apple silicon and macOS 14 or later, through MLX, and on 64-bit Windows 10 and 11, through llama.cpp.
+
+## Get it from the app stores
+
+<p>
+  <a href="https://apps.apple.com/app/id6846155974"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-mac-app-store/black/en-us?size=250x83" alt="Download on the Mac App Store" height="48"></a>
+  &nbsp;
+  <a href="https://apps.microsoft.com/detail/9NPLVMKKNPCS"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Download from the Microsoft Store" height="48"></a>
+</p>
+
+The store copies install and update through their store, and ship their engine, so there is nothing to set up: MLX on the Mac, and llama.cpp on Windows, on any graphics card through Vulkan or on the processor. They offer the same models, apart from Inkling 2 on the Mac, which needs an engine of its own. The copies below, from GitHub, set up their engine on first launch and update themselves.
+
+## Get started on a Mac
+
+You need a Mac with Apple silicon and macOS 14 Sonoma or later.
+
+1. [Download MonstarX Studio for Mac](https://github.com/saadkamal/monstarx-studio/releases/latest/download/MonstarX-Studio-mac-arm64.dmg), open the `.dmg` and drag MonstarX Studio to Applications. The app is signed and notarized by Apple, so it opens without a warning and installs its own updates.
+1. Read the short notice about what the app is for and click **I understand**.
+1. Click **Set up engine**. This downloads Python and the MLX engine, about 520 MB once installed, and takes a few minutes.
+1. Click **Download** next to a model in the list, then **Open** when it is done. Or click **Choose model folder** and pick a folder that holds an MLX model: `config.json` next to `.safetensors` files.
+1. Optionally click **Add adapter** and pick a folder with `adapters.safetensors` and `adapter_config.json`.
+1. Click **Load model**, then start typing.
+
+## Get started on Windows
+
+You need 64-bit Windows 10 or 11 on an Intel or AMD processor. A graphics card makes models much faster: NVIDIA cards run on CUDA, and AMD and Intel cards on Vulkan. Without one, models run on the processor.
+
+1. [Download MonstarX Studio for Windows](https://github.com/saadkamal/monstarx-studio/releases/latest/download/MonstarX-Studio-win-x64.exe) and run it. It installs for your user account, without asking for an administrator, and opens. If Windows SmartScreen says it protected your PC, click **More info**, then **Run anyway**.
+1. Read the short notice about what the app is for and click **I understand**.
+1. Click **Set up engine**. This downloads llama.cpp for your graphics card: about 40 MB for Vulkan or the processor, and about 660 MB for CUDA, which includes NVIDIA's libraries.
+1. Click **Download** next to a model in the list, then **Open** when it is done. Or click **Choose GGUF file** and pick a `.gguf` model, such as one LM Studio downloaded. For a model split into parts, pick the first. A model that reads images needs its `mmproj` file in the same folder.
+1. Optionally click **Add adapter** and pick a LoRA adapter in GGUF form.
+1. Click **Load model**, then start typing.
+
+On Windows the context is set aside when a model loads, so a longer context takes effect when you reload it. The model panel offers the reload when you choose one.
+
+![The model card, with an adapter checked against the base model](docs/images/model-card-light.png)
+
+## Languages
+
+The app is available in English, Japanese, Chinese (Simplified), Korean, Spanish, Portuguese (Brazil), French, German, Italian, Dutch, Swedish, Danish, Estonian, Luxembourgish, Maltese, Russian, Arabic, Hindi, Bengali, Tamil, Thai, Vietnamese, Indonesian, Malay, Swahili and Hausa.
+
+English is the source. The other 25 were translated by machine and have not yet been reviewed by native speakers, so expect rough edges, most of all in the languages with less software written in them. Corrections are very welcome: each language is one file in [`src/shared/i18n/messages`](src/shared/i18n/messages), and [CONTRIBUTING.md](CONTRIBUTING.md#translations) explains how to change one.
+
+The disclaimer's full legal text is shown in English in every language; its summary on the first-launch screen is translated.
+
+## Use the local API
+
+The model panel shows the address and the model name, each with a copy button. Any OpenAI-compatible client works:
+
+```bash
+curl http://127.0.0.1:8080/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "any-name", "messages": [{"role": "user", "content": "Hello"}]}'
+```
+
+The port is in Settings. If it is taken when a model loads, the app picks a free one and shows it in the model panel.
+
+### From other computers
+
+Turn on **Share on this network** in Settings to let other computers use the loaded model. Settings then shows this computer's address, such as `http://studio.local:8090`, and an access key. Another MonstarX Studio finds it by itself under **Choose a model → Connect to a server**, with the model's controls as they are here; any other app uses it as an OpenAI API with the key as a Bearer token:
+
+```bash
+curl http://studio.local:8090/v1/chat/completions \
+  -H 'Authorization: Bearer K7QX2-MZ9PD-4VTRH-W8NAC' \
+  -H 'Content-Type: application/json' \
+  -d '{"messages": [{"role": "user", "content": "Hello"}]}'
+```
+
+While the model is shared, the title bar shows how many computers are using it. Click the count to see each one and what it is doing; Settings and the menu bar list them too. Another MonstarX Studio appears under its computer's name for as long as it stays connected. Any other app appears under its computer's address for five minutes after its last request.
+
+## How it works
+
+The app has three parts, each in its own process:
+
+- **The interface** is a sandboxed web page. It has no access to files or the network and talks only to the app core, through a small typed bridge.
+- **The app core** inspects model folders, manages the engine, streams replies and stores chats and settings.
+- **The engine** holds the model. On a Mac it is a Python process running mlx-lm's server behind a thin wrapper, [`resources/engine/mlx_server.py`](resources/engine/mlx_server.py), which applies the adapter to every request, enforces the context limit and reports progress to the app. On Windows it is llama.cpp's `llama-server` on a private port, with the app's own API in front of it doing the same.
+
+[docs/architecture.md](docs/architecture.md) covers this in detail.
+
+## Development
+
+To run the app from source you need [Node.js](https://nodejs.org) 22 or later:
+
+```bash
+git clone https://github.com/saadkamal/monstarx-studio.git
+cd monstarx-studio
+npm install
+npm run dev        # run the app with hot reload
+```
+
+Other scripts:
+
+```bash
+npm run check      # types, lint and unit tests
+npm run build      # build the app into out/
+npm run dist:mac   # package a .dmg; docs/releasing.md covers signing
+npm run dist:win   # package the Windows installer, on Windows
+```
+
+The end-to-end test drives the built app through its main flow with a real engine and a real model, MLX on a Mac and llama.cpp on Windows:
+
+```bash
+MXS_E2E_PYTHON=/path/to/python MXS_E2E_MODEL=/path/to/small-mlx-model npm run test:e2e
+MXS_E2E_MODEL=C:\path\to\small-model.gguf npm run test:e2e
+```
+
+`MXS_E2E_ENGINE=llama` runs the llama.cpp version on a Mac too, and `MONSTARX_STUDIO_ENGINE=llama npm run dev` runs the app that way.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how the code is organised and what a change needs before it merges, and [docs/releasing.md](docs/releasing.md) for how a release is signed and published.
+
+## Security
+
+- The interface runs sandboxed, with no Node access and a content security policy that blocks all network requests. Model output is rendered as Markdown without raw HTML.
+- Attached files are read inside that sandbox, so a damaged or hostile document meets parsers that cannot reach the rest of the computer. Images reach the engine only as data inside the message, never as a web address it would fetch.
+- The app core only reads folders you picked in a system file dialog, that are in your list of recent models, or that are in the models folder.
+- The engine installer and the engine itself are pinned: uv by version and SHA-256 checksum, mlx-lm by commit, and each llama.cpp build by its SHA-256 checksum. On Windows, `llama-server` listens on a private port with a key only the app knows, so no other program or web page can use it directly.
+- Sharing on the network is off unless you turn it on. Then the app answers on port 8090 on every network interface, only to requests that carry the access key, compared in constant time, and passes only chat requests to the engine, which itself keeps listening on `127.0.0.1`. The traffic is plain HTTP, so share on networks you trust. Access keys are stored encrypted with the macOS keychain or Windows' data protection, and a new key locks out every computer that had the old one.
+- Connecting to a server on another computer sends it your messages and attached files. If the server is another MonstarX Studio, it also gets this computer's name, so its owner can see who is connected. The app sends no other data, and follows no redirects.
+- The local API listens on `127.0.0.1` only and has no password. Like `mlx_lm.server` and `llama-server`, it answers any program on this computer, and web pages open in your browser can reach it too. An allow-list for this is on the roadmap. Unload the model when you don't want it reachable.
+
+- To find updates, a copy from GitHub contacts GitHub when it starts and every six hours. It sends nothing about you or your models. You can turn this off in Settings. Copies from the Mac App Store and the Microsoft Store are updated by their store instead.
+- Studio downloads the models you choose from Hugging Face. The first Memory Saver load also downloads its companion draft model. Each is pinned to a commit, and every file is checked against its published SHA-256 or Git hash before the model is moved into place.
+
+The app collects no data about you; [PRIVACY.md](PRIVACY.md) lists everything it connects to.
+
+To report a vulnerability, please open a private security advisory on GitHub instead of a public issue.
+
+## Roadmap
+
+- **Images for more models:** Gemma 4, Qwen3.5 and Mistral read images too, through mlx-vlm. Today the app shows images to the models whose mlx-lm code reads them, Qwen4 and Inkling 2.
+- **Scanned documents:** PDF pages as images, for models that read them.
+- **Engine versions per model:** choose any mlx-lm release, commit or pull request for a model. Today the app picks one for the architectures that need it.
+- **Faster generation for more models.** Memory Saver already uses a draft model for Qwen4 35B-A3B.
+- **Windows on ARM:** a build for Snapdragon PCs. Today's installer is for Intel and AMD processors.
+- **GGUF models on a Mac,** through llama.cpp next to MLX.
+- **Local API:** an on/off switch, an origin allow-list and a list of recent requests.
+
+## Disclaimer
+
+MonstarX Studio is provided as is, for experiment and research purposes only. It contains no model. If you use it to run an abliterated or otherwise modified model, you do so entirely at your own risk: the author and Monstar Lab Pte Ltd accept no responsibility for that choice, for anything a model produces, or for anything anyone does with it. The full terms are in [DISCLAIMER.md](DISCLAIMER.md), and the app shows them under About.
+
+## About
+
+MonstarX Studio is an open-source project created by **Saad Kamal** ([GitHub](https://github.com/saadkamal), [X](https://x.com/saadkamal), [Hugging Face](https://huggingface.co/saadkamal)) at **Monstar Lab Pte Ltd**, the company behind [monstarx.com](https://monstarx.com).
+
+## License
+
+[MIT](LICENSE).
+
+MonstarX Studio builds on [MLX](https://github.com/ml-explore/mlx) and [mlx-lm](https://github.com/ml-explore/mlx-lm) by Apple's machine-learning research team, [llama.cpp](https://github.com/ggml-org/llama.cpp) by ggml-org, [uv](https://github.com/astral-sh/uv) by Astral, and [Electron](https://www.electronjs.org).
+
+Memory Saver uses the Qwen target model to verify proposals from RadixArk’s draft model. [DFlash2 draft model](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2)

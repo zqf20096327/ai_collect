@@ -11,6 +11,8 @@
 [![good first issues](https://img.shields.io/github/issues/ilia-sokolov/OfficeAgent.NET/good%20first%20issue?label=good%20first%20issues)](https://github.com/ilia-sokolov/OfficeAgent.NET/labels/good%20first%20issue)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+[OfficeAgent documentation](https://ilia-sokolov.github.io/OfficeAgent.NET/) · [C# example](https://ilia-sokolov.github.io/OfficeAgent.NET/dotnet/) · [Agents and MCP](https://ilia-sokolov.github.io/OfficeAgent.NET/agents/) · [Python](https://ilia-sokolov.github.io/officeagent-python/) · [Examples by task](https://ilia-sokolov.github.io/OfficeAgent.NET/recipes/)
+
 OfficeAgent.NET lets an AI agent or a .NET application edit your own Word, PowerPoint
 and Excel files without breaking them:
 
@@ -114,7 +116,7 @@ verify in Word; review is one part of the broader document operation set.
 Install the exact server version documented by this release:
 
 ```bash
-dotnet tool install --global OfficeAgent.Mcp --version 1.4.0
+dotnet tool install --global OfficeAgent.Mcp --version 1.4.1
 ```
 
 Make a folder for the agent to work in and download the
@@ -124,7 +126,7 @@ agreement with a clause to change, a table, an open comment, and a pending redli
 ```bash
 mkdir -p ~/officeagent-documents
 curl -Lo ~/officeagent-documents/services-agreement.docx \
-  https://raw.githubusercontent.com/ilia-sokolov/OfficeAgent.NET/v1.4.0/samples/documents/services-agreement.docx
+  https://raw.githubusercontent.com/ilia-sokolov/OfficeAgent.NET/v1.4.1/samples/documents/services-agreement.docx
 ```
 
 PowerShell:
@@ -133,7 +135,7 @@ PowerShell:
 $officeAgentDocuments = Join-Path $env:USERPROFILE "officeagent-documents"
 New-Item -ItemType Directory -Force $officeAgentDocuments | Out-Null
 Invoke-WebRequest `
-  https://raw.githubusercontent.com/ilia-sokolov/OfficeAgent.NET/v1.4.0/samples/documents/services-agreement.docx `
+  https://raw.githubusercontent.com/ilia-sokolov/OfficeAgent.NET/v1.4.1/samples/documents/services-agreement.docx `
   -OutFile (Join-Path $officeAgentDocuments "services-agreement.docx")
 ```
 

@@ -1,6 +1,12 @@
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/snapsynapse/ai-tool-watch/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/snapsynapse/ai-tool-watch/blob/main/LICENSE) [![Project Status: Inactive – The project has reached a stable, usable state but is no longer being actively developed; support/maintenance will be provided as time allows.](https://www.repostatus.org/badges/latest/inactive.svg)](https://www.repostatus.org/#inactive)
 [![Latest release](https://img.shields.io/github/v/release/snapsynapse/ai-tool-watch)](https://github.com/snapsynapse/ai-tool-watch/releases/latest)
 # AI Tool Watch
+
+Frozen reference since 2026-11-20. Updates and scheduled verification have stopped. The website, JSON API and local MCP remain available as dated references. Claims retain their original verification dates and may be outdated. Build timestamps do not indicate source verification. See [freeze operations](design/FREEZE.md).
+
+[![AI Tool Watch: for the record. Play the project record video on aitool.watch](https://aitool.watch/imgs/legacy-poster.jpg)](https://aitool.watch/#record-video)
+
+*AI Tool Watch: for the record*, the project record video, plays on [aitool.watch](https://aitool.watch/#record-video), with a [transcript](https://aitool.watch/#transcript).
 
 **Plain-English reference for AI capabilities, plans, constraints, and implementations — for humans and agents.**
 
@@ -10,11 +16,11 @@
 
 ## Who this is for
 
-Anyone — humans or agents — who needs current, plain-English answers about AI tool capabilities, plan gates, and constraints before committing to a tool.
+Anyone — humans or agents — who needs historical, plain-English records about AI tool capabilities, plan gates, and constraints before committing to a tool.
 
 ## What problem it solves
 
-AI tool capabilities, plan limits, and constraints change constantly and are scattered across marketing pages. AI Tool Watch is a single, verified, plain-English reference for humans and agents.
+AI tool capabilities, plan limits, and constraints change constantly and are scattered across marketing pages. AI Tool Watch is a frozen, evidence-backed, plain-English reference for humans and agents.
 
 ## Canonical URL
 
@@ -22,12 +28,12 @@ https://aitool.watch/
 
 ## What is this?
 
-A single source of truth for answering questions like:
+Historical examples recorded in the snapshot (not current advice):
 - "Is ChatGPT Agent Mode available on the $8/mo plan?" (No, Plus or higher)
 - "Can I use Claude Cowork on Windows?" (Yes, macOS and Windows x64)
 - "Can I use Gemini Deep Research on the free tier?" (Yes, about 5 reports a month)
 
-Built for AI facilitators, educators, developers, and AI agents that need accurate, current information about AI tool availability. Browse the site, query the JSON API, or connect an agent via MCP.
+Built for AI facilitators, educators, developers, and AI agents that need dated information about AI tool availability. Browse the site, query the JSON API, or connect an agent via MCP.
 
 ## How it's built
 
@@ -35,7 +41,7 @@ There is no database, no framework, and no dependencies. Every piece of data liv
 
 That's the whole stack: markdown files, one build script, and Git.
 
-Contributing doesn't require a dev environment. You edit a `.md` or `.yml` file, open a PR, and CI rebuilds the site. If you can read a markdown table, you can read (and fix) the data. See [design/ARCHITECTURE_PATTERNS.md](design/ARCHITECTURE_PATTERNS.md) for the full architectural rationale.
+No dev environment was needed to change the data: a `.md` or `.yml` edit went through a pull request, and CI validated the candidate. If you can read a markdown table, you can read the data. See [design/ARCHITECTURE_PATTERNS.md](design/ARCHITECTURE_PATTERNS.md) for the full architectural rationale.
 
 ## What's covered
 
@@ -77,11 +83,11 @@ Scope criteria and watchlist: [design/SCOPE.md](design/SCOPE.md), [design/WATCHL
 - **JSON API** — 10 stable files at `docs/api/v1/` covering all entity types and derived views ([usage guide](docs/api/v1/USAGE.md))
 - **MCP server** — 15 read-only tools via `scripts/mcp-server.js` for agent-queryable access (config: `mcp.json`). Dual-era: speaks MCP spec 2026-07-28 (stateless, `server/discover`, cacheable tool lists) and legacy 2024-11-05 in the same process. Error responses follow the [Graceful Boundaries](https://github.com/snapsynapse/graceful-boundaries) pattern with structured refusal and constructive guidance.
 
-### Automation
+### Manual operations
 
-- **Multi-model verification** — Four-model cascade cross-checks data with a human review gate (scheduled paid runs require approval)
-- **Link integrity** — Weekly URL validation across all evidence sources
-- **Staleness tracking** — Features not re-verified within 7 days are flagged for the next run
+- Local ontology, claim, publication and offline test checks remain available.
+- Build and Deploy validates pushes and pull requests; only explicit manual dispatch deploys from main.
+- Verification and link-check schedules are removed. Their hosted workflows remain disabled until the schedule-free definitions are delivered; link checking can then be enabled for manual use. Paid verification remains held.
 
 ## Accessibility
 
@@ -100,28 +106,19 @@ See also: [skill-a11y-audit](https://github.com/snapsynapse/skill-a11y-audit), a
 
 ## Analytics and privacy
 
-Production pages use PostHog for cookieless site-use measurement in the shared Snap Synapse analytics project. Events are accepted only from `aitool.watch`; persistence is memory-only, person profiles require explicit identification, and session replay masks all page text and form inputs. The static site has no accounts or server-side user store. Direct JSON API reads and local MCP use are not measured by PostHog.
+Production pages use PostHog for cookieless site-use measurement in the shared Snap Synapse analytics project. Events are accepted only from `aitool.watch`. PostHog runs in cookieless mode: no cookies or browser storage, with daily unique visitors counted by a server-side hash that rotates daily. Autocapture and session replay are off. Besides page views and page leaves, the site sends four named events whose properties are fixed slugs or domains, never page text: `talking_point_copied` (implementation id), `filter_applied` (filter kind), `source_link_clicked` (destination domain), and `api_or_mcp_doc_viewed` (document kind). The static site has no accounts or server-side user store. Direct JSON API reads and local MCP use are not measured by PostHog.
 
 See [SECURITY.md](SECURITY.md) for the exact client-side configuration and data boundary.
 
-## How data stays current
+## Reading the frozen data
 
-The verification workflow checks the due inventory on schedule, and each run, scheduled or manual, can query Gemini, Perplexity, Grok, and Claude within repository spend caps. Models are skipped when verifying their own vendor's products. A change is only flagged when enough independent evidence agrees. Nothing is auto-merged; confirmed changes are surfaced as GitHub issues for human review.
+The reference is no longer refreshed. Use each record's original Verified and Checked dates and primary sources to judge its age. Unresolved findings remain unresolved. Recheck vendor sources independently before relying on prices, availability or entitlements.
 
-Link integrity is checked every Saturday. Features carry a `Checked` date; anything older than 7 days is prioritized in the next run.
-
-See [VERIFICATION.md](VERIFICATION.md) for full documentation, commands, and API key setup.
+[VERIFICATION.md](VERIFICATION.md) describes the historical verification machinery. Its commands can incur charges; freezing does not authorize running them.
 
 ## Contributing
 
-Found outdated info? Want to add a feature? See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-Quick version:
-1. Edit the relevant record in `data/platforms/`, `data/products/`, or `data/implementations/` (records under `data/archive/` are frozen; don't edit them)
-2. Include or preserve the evidence source link
-3. Run `node scripts/sync-evidence.js`
-4. Run `node scripts/validate-ontology.js`
-5. Submit a PR
+Contributions are closed. Factual updates and new features stopped with the freeze. The owner may still correct a single claim shown to be wrong, as a dated `[Correction]` that leaves its Verified and Checked dates unchanged. [CONTRIBUTING.md](CONTRIBUTING.md) keeps the historical contribution mechanics.
 
 ## Local development
 
@@ -150,19 +147,18 @@ Data format: [data/_schema.md](data/_schema.md). Ontology schema: [design/SCHEMA
 
 ## Deployment
 
-The site prepares and deploys one reviewed artifact on every push to `main` and after each completed Verify Features run. Pull requests validate the source tree and prepare the artifact but do not deploy it.
+Pushes and pull requests validate the source tree and prepare one reviewed artifact. Only a manual dispatch of Build and Deploy from `main` publishes it.
 
 ### How it works
 
 1. **Validate and prepare jobs** (`.github/workflows/build.yml`)
    - Validates the committed source/evidence tree, then runs `node scripts/prepare-publication.js`
    - Synchronizes canonical evidence, generates `docs/`, validates the generated site and a human/API/MCP fixture, and writes `docs/publication-manifest.json`
-   - If the push or post-verification run changes canonical inputs or generated output, commits the scoped source and `docs/` paths with `[skip ci]`
    - Uploads the resulting `reviewed-publication` artifact, including hidden files
 
 2. **Deploy job** (same workflow)
    - Downloads and verifies the reviewed artifact in a fresh directory before uploading it to GitHub Pages
-   - Runs on pushes to `main` and after Verify Features runs, not PRs
+   - Runs only on manual dispatch from `main`; waits until the run lists the Pages artifact, then deploys
 
 The artifact boundary is local and CI evidence only. It does not establish a hosted deployment, direct-email delivery, or independent missed-run monitoring.
 
@@ -182,16 +178,13 @@ Architecture, ontology, and project status docs live in [design/](design/):
 - [ARCHITECTURE_PATTERNS.md](design/ARCHITECTURE_PATTERNS.md) — The nine patterns that compose the system
 - [ONTOLOGY.md](design/ONTOLOGY.md) — Core entity types and relationships
 - [ACCESS_LAYERS.md](design/ACCESS_LAYERS.md) — SEO, JSON API, and MCP layer design
-- [ROADMAP.md](design/ROADMAP.md) — Current project status and outstanding work
+- [ROADMAP.md](design/ROADMAP.md) — Roadmap as it stood at the freeze (history)
 - [INTENT.md](INTENT.md) — Purpose, invariants, scope, and current review decision
 - [WHY_THIS_EXISTS.md](design/WHY_THIS_EXISTS.md) — The problem this project was built to solve
 - [Graceful Boundaries](https://github.com/snapsynapse/graceful-boundaries) — Specification for structured refusal and constructive guidance, applied to the MCP server's error responses
 
 Skills: [skills/](skills/) ([README](skills/README.md))
 
-## Sponsor
-
-AI Tool Watch is free and open. If you rely on this reference, consider [sponsoring its upkeep](https://github.com/sponsors/snapsynapse) to keep the verification pipeline running. See [SPONSORS.md](SPONSORS.md).
 
 ## Stewardship and use
 
@@ -208,4 +201,4 @@ With help from Claude Code, of course.
 
 ---
 
-**Found an error?** [Open an issue](https://github.com/snapsynapse/ai-tool-watch/issues) or submit a PR!
+AI Tool Watch is a frozen reference. [Watch the project record](https://aitool.watch/#record-video).

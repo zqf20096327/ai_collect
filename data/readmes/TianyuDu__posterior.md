@@ -51,7 +51,7 @@ Posterior suits questions where a second and a third opinion are worth having. T
 | On a scale of 1 to 10, how risky is it to deploy to production on a Friday afternoon? | a number | estimates |
 | How many hours of study does it take an English speaker to hold a basic conversation in Spanish, Mandarin and Japanese? | numbers | estimates |
 
-Turn **web search** on when the answer depends on recent facts, and choose a **folder** to ask about a project of your own (see [Setting up a panel](#setting-up-a-panel)).
+Turn **web search** on when the answer depends on recent facts, choose a **folder** to ask about a project of your own, or **attach files** for the panel to read (see [Setting up a panel](#setting-up-a-panel)).
 
 ## Requirements
 
@@ -83,11 +83,13 @@ The agents, each installed and signed in once in a terminal:
 
 ## Download
 
-An early alpha for Apple Silicon Macs with macOS 13 or later is on the [Releases](https://github.com/TianyuDu/posterior/releases) page: `v0.1.0-alpha.3`, from 2026-12-11. Open the `.dmg` and drag Posterior to Applications.
+An early alpha for Apple Silicon Macs with macOS 13 or later is on the [Releases](https://github.com/TianyuDu/posterior/releases) page: `v0.1.0-alpha.4`, from 2026-12-14. Open the `.dmg` and drag Posterior to Applications.
 
 The app isn't notarised by Apple yet, so macOS blocks it the first time. Try to open it once, then go to **System Settings → Privacy & Security** and click **Open Anyway**. If macOS instead says the app is damaged, run `xattr -dr com.apple.quarantine /Applications/Posterior.app` in Terminal.
 
-If you used the first alpha, when the app was called Consensus: Posterior keeps using the data folder that version made, so your saved panels and settings carry over, and the old app can go to the Trash. [`changelog/0.1.0-alpha.2.md`](changelog/0.1.0-alpha.2.md) and [`changelog/0.1.0-alpha.3.md`](changelog/0.1.0-alpha.3.md) list what has changed since.
+If you used the first alpha, when the app was called Consensus: Posterior keeps using the data folder that version made, so your saved panels and settings carry over, and the old app can go to the Trash. [`changelog/0.1.0-alpha.2.md`](changelog/0.1.0-alpha.2.md), [`changelog/0.1.0-alpha.3.md`](changelog/0.1.0-alpha.3.md) and [`changelog/0.1.0-alpha.4.md`](changelog/0.1.0-alpha.4.md) list what has changed since.
+
+**Updates.** The download looks for a newer release when it starts and every six hours while it is open. When one is out, a notice in the corner of the window names it, with a button that opens the release's page, where the download is; Posterior installs nothing itself. **Skip this version** silences the notice for that release, **Posterior → Check for Updates…** looks at any time, and Settings → Updates turns the automatic look off. To look, the app asks GitHub for this repository's public list of releases and sends nothing about you or your panels. `v0.1.0-alpha.3` and the versions before it don't look, so they have to be replaced by hand once.
 
 On an Intel Mac, build it from source (below).
 
@@ -117,6 +119,8 @@ Everything is on the main panel:
 - **Terminals / Background.** How the agents run (see below). Terminals is the default.
 - **Knowledge / Research.** Answer from what the models know, or let them search the web and cite sources.
 - **Folder.** By default the agents see none of your files. Choose a folder to ask about a project: the panelists then run in that folder and may read its files, without changing them (see Safety). Click the × on the chip to go back to no folder.
+- **Attach files.** For a question about a document: a draft, a proposal, a table. Click the chip, drop the files on the question box, or paste a file copied in Finder (up to 20 files, 100 MB together). When you ask, Posterior copies them, and the panelists read the copies, so the files you attached are never touched and a later change to them doesn't change the panel. The panel shows what was attached, **Ask again** brings the files along, and deleting the panel deletes its copies. It works with or without a folder.
+- **Reports.** Off by default. Turn it on when you want each panelist's work as a document: every agent is then asked for a detailed report in place of a short answer, and Posterior saves each one as a Markdown file, in a folder per panel with a file per agent (`claude-opus-high.md`, `codex.md`). Each file opens with the question, the agent and the date, then the answer as the agent wrote it. The pane's file button and **Show reports** find them in Finder. Reports go to `reports/` in the app's data folder, or to the folder you choose under Settings → Reports. The administrator reads the same answers, so the summary and the matrix work as usual.
 - **Administrator.** Which agent, model and effort writes the summary and the matrix.
 
 | CLI | Model flag | Effort |
@@ -137,11 +141,20 @@ Everything is on the main panel:
    - **Consensus score.** The report opens with the administrator's rating of how far the answers agree, from 0 to 100. It rates on a fixed scale of five levels (no, weak, partial, broad and strong consensus) and compares what a reader would take away from each answer: the bottom line first, then the main points and their order, then any numbers. Beside the score, the app shows counts it takes from the matrix and the estimates itself, with no model call: how many factors every model raised, how many only one raised, how many models put the same factor first, and how many quantities have a value inside every model's range. Check the score against them. A report written before the score existed shows the counts and no score, until you run the administrator again.
    - **Estimates.** The administrator lines the numbers up by quantity and copies each model's values; it does not add its own. The app then pools them itself, with no extra model call: the pooled value and range are the median and the 10th to 90th percentile of an equal mix of the models' ranges (on a log scale when every value is positive). Quantities in the same unit share an axis, and *Show assumptions* shows what each number rests on.
 
-Terminals stay open after a panel, so you can follow up with any agent. They close when you click **Close terminals**, start a new panel or quit. A closed conversation can be reopened from its pane (↺).
+**Follow-up questions.** Once a panel has finished, the box under the report asks it more, the way you would question a council of advisers. The panelists you pick answer (all of them to begin with; click one to leave it out), then the administrator chairs: it reads their answers under the same random labels and sums up the round in a report of its own, with its score and matrix. A switch in the box decides what the panelists are given of the meeting so far:
+
+- **Each hears only itself** (the default): every panelist gets the earlier questions and its own answers to them, and none of the others', so its answers stay its own.
+- **Panelists hear each other**: every panelist gets the earlier questions and every panelist's answers, under the labels the administrator sees (Panelist A, B, …), so it can agree, disagree and change its mind. Their answers are then no longer independent, and the administrator is told so.
+
+The administrator is given the earlier questions and its own summaries of them, so it can say where a view has moved. A follow-up runs the way its panel did, in terminals or in the background, with the same folder and attached files, and its answers aren't saved as reports. Each follow-up sends the earlier rounds along in full, so it uses more tokens than the first question, the more so when the panelists hear each other. The sidebar counts a panel's follow-ups (↳ 2).
+
+**Copy answers.** The button above the panes opens every answer as one text, ready to copy and paste elsewhere: each answer word for word, under the name of the model that wrote it and its effort (`claude-opus-5-5-high says:`). The model's name is the one its CLI reported, where it reported one. Each follow-up has its own.
+
+Terminals stay open after a panel, so you can follow up with any agent. They close when you click **Close terminals**, ask the panel a follow-up (which opens terminals of its own), start a new panel or quit. A closed conversation can be reopened from its pane (↺).
 
 **Minimal view.** The eye button at the right of the toolbar (⇧⌘M) hides what sits at the right of each header: status words, timers, labels, switches and buttons. Point at a header to bring its details back. Agents that wait for you and failures stay visible.
 
-Runs are saved as JSON in `~/Library/Application Support/Posterior/runs/` (File → Show Runs Folder). A Mac that ran the app under its former name, Consensus, keeps its data in the folder with that name.
+Runs are saved as JSON in `~/Library/Application Support/Posterior/runs/` (File → Show Runs Folder). Reports, for the panels that save them, are Markdown files in the reports folder (File → Show Reports Folder); deleting a panel leaves its reports where they are. The copies of attached files are in `attachments/` in the app's data folder, one folder per panel, and are deleted with their panel. A Mac that ran the app under its former name, Consensus, keeps its data in the folder with that name.
 
 ## Plan usage
 
@@ -181,13 +194,18 @@ Distributing Posterior to others as a product raises further questions (for exam
     - Kimi and Gemini keep their usual tools and ask before anything beyond reading.
     - Each CLI may ask whether you trust the folder, and it loads that folder's own instruction files (`CLAUDE.md`, `AGENTS.md`).
     - In terminals, two seats of Codex, of Kimi or of Gemini start one after the other there, a few seconds apart. Their conversations look alike on disk (the same question, from the same folder), so the app tells them apart by the order they start in; the waiting pane says which seat it waits for.
+  - **Attached files:** the panelists read copies that Posterior makes when the panel starts, in a folder of its own per panel, with each copy marked read-only. The agents run where they otherwise would, and are given that folder as one more place they may read. The administrator is not given the files.
+    - Claude Code gets its `Read`, `Glob` and `Grep` tools and the folder of copies (`--add-dir`).
+    - Codex keeps `--sandbox read-only`, with its command host on, as in a folder you chose.
+    - Kimi and Gemini are given the folder of copies (`--add-dir`, `--include-directories` for the Gemini CLI) and keep their usual tools in terminals. In the background Kimi has no tools, so it can't read attached files.
   - **Terminals:** one persistent, empty workspace per agent, `~/Library/Application Support/Posterior/workspaces/<agent>`. The first time, Claude Code and Kimi ask whether you trust that folder. The pane shows **Asks you to trust its folder**; answer in its terminal. The app never answers these prompts for you.
   - **Background:** a fresh temp folder per run, deleted afterwards (Kimi uses its workspace folder, because it records every folder it runs in).
-- **Claude Code:** `--tools=` (no tools) in knowledge mode, or only `WebSearch,WebFetch` in research mode.
+- **Claude Code:** `--tools=` (no tools) in knowledge mode, or only `WebSearch,WebFetch` in research mode; with a folder or attached files, its three reading tools as well.
 - **Codex:** `--sandbox read-only`, with sub-agents, browser, apps and computer use disabled.
 - **Kimi in terminals:** interactive Kimi (2.8) ignores agent profiles, so it starts with its usual tools. It runs in its "manual" permission mode, though: anything beyond reading asks for your approval in its terminal, and the prompt tells it not to use tools in knowledge mode.
 - **Kimi in the background:** a custom agent file (`--agent-file`) whose `tools` allowlist is empty, or only `WebSearch, FetchURL` in research mode. Kimi rejects any tool call that isn't on the list.
 - When a CLI waits for you (a trust or permission prompt), its pane shows a pulsing badge.
+- **Reports** are written by the app, not by the agents: a panel with reports on gives its agents no extra tools and no way to write files. The app writes only into the reports folder, which is its own unless you choose another in Settings.
 
 ## Known limitations
 
@@ -202,7 +220,8 @@ Distributing Posterior to others as a product raises further questions (for exam
 
 Posterior is an early alpha.
 
-- [`changelog/0.1.0-alpha.3.md`](changelog/0.1.0-alpha.3.md): what the current download changed since `v0.1.0-alpha.2`.
+- [`changelog/0.1.0-alpha.4.md`](changelog/0.1.0-alpha.4.md): what the current download changed since `v0.1.0-alpha.3`.
+- [`changelog/0.1.0-alpha.3.md`](changelog/0.1.0-alpha.3.md): what `v0.1.0-alpha.3` changed since `v0.1.0-alpha.2`.
 - [`changelog/0.1.0-alpha.2.md`](changelog/0.1.0-alpha.2.md): what `v0.1.0-alpha.2` changed since the first alpha.
 - [`changelog/unreleased.md`](changelog/unreleased.md): what has changed on `main` since the current download.
 - [`ISSUES.md`](ISSUES.md): every request so far with its status, including what is planned.
@@ -216,16 +235,19 @@ src/main/          Electron main process
   terminals.ts     real terminals (node-pty) with a headless xterm mirror
   transcripts.ts   reads finished replies and token counts from each CLI's session files
   models.ts        model and effort lists from each CLI's local config
-  orchestrator.ts  fan-out, seats, stop, administrator
-  prompts.ts       panelist prompt, administrator prompt + JSON schema
+  orchestrator.ts  fan-out, seats, stop, administrator, follow-up rounds
+  prompts.ts       panelist and follow-up prompts, administrator prompt + JSON schema
+  reports.ts       names and writes the panelists' report files
+  attachments.ts   checks and copies the files attached to a question
   env.ts           login-shell PATH, strips nested Claude Code session vars
   devWindow.ts     in development, how the window was left, for the dev server's next restart
   store.ts         runs + settings on disk
   quota.ts         plan usage and the signed-in account, as each CLI reports them
   updates.ts       asks the npm registry whether a CLI has a newer version
+  release.ts       asks GitHub whether a newer release of the app is out
 src/preload/       typed IPC bridge
-src/shared/        types; estimates.ts pools numeric estimates; consensus.ts holds the consensus scale and the counts; usage.ts adds up tokens and prices them
-src/renderer/      React UI (composer with seats, terminals, administrator, consensus score, matrix, estimates)
+src/shared/        types; version.ts compares the app's versions; answers.ts lays the answers out as one text to copy; estimates.ts pools numeric estimates; consensus.ts holds the consensus scale and the counts; usage.ts adds up tokens and prices them
+src/renderer/      React UI (composer with seats, terminals, administrator, consensus score, matrix, estimates, follow-ups, the notice about a new release)
 build/             icon (icon.svg → `npm run icon` → icon.png, icon.icns)
 scripts/           icon renderer; node-pty install fix
 docs/              the pictures on this page

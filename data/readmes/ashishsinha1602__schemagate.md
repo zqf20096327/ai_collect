@@ -247,7 +247,7 @@ no key is needed. It only adds tables the caller may see, never removes one, and
 selection. Wheels exist for Python 3.10-3.15 on Windows (x86_64, and ARM64 from Python 3.11), Linux (x86_64
 and ARM, including Alpine) and macOS (Apple Silicon and Intel).
 A plain `pip install schemagate` does not include it and selects exactly as before.
-`SCHEMAGATE_SELECT=off` turns it off. For MCP: `uvx --from "schemagate[mcp,select]" schemagate-mcp`.
+`SCHEMAGATE_SELECT=off` turns it off. The MCP server (`uvx schemagate-mcp`) already includes it.
 
 The add-on is proprietary, unlike schemagate itself (Apache-2.0). From `schemagate-select` 0.4.5 it is free for
 individuals; companies and other organisations may evaluate it free for 30 days, after which use by or for an
@@ -278,8 +278,9 @@ API token to steal. Check one yourself with
 
 ## MCP server in one command
 
-For Claude, VS Code / Copilot, Cursor, LangGraph or any MCP client. `schemagate-mcp` brings every database
-driver and the model SDKs with it; you need [uv](https://docs.astral.sh/uv/getting-started/installation/).
+For Claude, VS Code / Copilot, Cursor, LangGraph or any MCP client. `schemagate-mcp` brings the PostgreSQL,
+MySQL, SQL Server and Oracle drivers, and installs the Snowflake, Databricks, BigQuery and DuckDB drivers and the
+model SDKs the first time it needs one; you need [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
 ```bash
 uvx schemagate-mcp --url demo                                   # bundled 42-table sample, nothing to set up
@@ -327,7 +328,11 @@ Each app keeps its own MCP list, so install once per app:
 
 **Which model?** The one you are already chatting with. schemagate calls no model: the client's model calls
 `select_schema`, writes the SQL and calls `run_query`, which the gate checks. Switch models in the client and the
-same tools follow.
+same tools follow. Picking the tables, including the compiled add-on, runs on your machine with no model and no
+network connection, so it costs no API calls; the only schema that goes anywhere is the DDL of the picked tables,
+returned to your own client. The one optional
+model is reranking (`SCHEMAGATE_MCP_RERANK=1`, off by default), with the provider and model you choose; it sends
+table names and descriptions, never rows.
 
 If you prefer one URL instead of the fields:
 

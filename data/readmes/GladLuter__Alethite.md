@@ -9,10 +9,15 @@
 A free, MIT-licensed plugin for the Claude Code desktop app on Windows.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-4ea1ff?style=flat-square)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/GladLuter/Alethite?style=flat-square)](https://github.com/GladLuter/Alethite/releases)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757?style=flat-square)
 [![M8ven Score](https://m8ven.ai/badge/mcp/gladluter-alethite-38tvmt?v=d663767207d139b069596e903cc0be29)](https://m8ven.ai/mcp/gladluter-alethite-38tvmt?s=readme)
 ![Windows](https://img.shields.io/badge/Windows-0078d4?style=flat-square)
 ![Languages](https://img.shields.io/badge/EN%20%C2%B7%20RU%20%C2%B7%20UK-3fb68b?style=flat-square)
+![Python](https://img.shields.io/badge/Python-3.8%2B-3776ab?style=flat-square)
+![TypeScript](https://img.shields.io/badge/TypeScript-mod-3178c6?style=flat-square)
+[![Rust](https://img.shields.io/badge/Rust-cheap--agent%20engine-b7410e?logo=rust&style=flat-square)](engine)
+![Cheap agents](https://img.shields.io/badge/cheap%20agents-Ollama%20%C2%B7%20OpenRouter-e8853d?style=flat-square)
 [![XERJ Corpus Hub](https://hub.xerj.org/contributors/GladLuter/badge.svg)](https://hub.xerj.org/contributors/GladLuter)
 
 **English** · [Русский](README.ru.md) · [Українська](README.uk.md)
@@ -32,11 +37,11 @@ I audited my own Claude Code transcripts (May to October 2026, at API prices) to
 
 The money goes on coming back to a big idle chat. Alethite shows you the price before you pay it, and keeps a memory of your past chats so a fresh one starts informed.
 
-After seven weeks with Alethite (October 19 to December 6, same computer, API prices) each message I sent cost about half as much, subagents included. The first message after a long pause went from 32% of all spend to 2%. This is a before-and-after count on one person's work. It is not a controlled test.
+After eight weeks with Alethite (October 19 to December 13, same computer, API prices) one message I sent cost 58% less, subagents included. That is less than half. The first message after a long pause went from 32% of all spend to 2%. This is a before-and-after count on one person's work. It is not a controlled test.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/before-after-dark.svg"><img src="assets/before-after-light.svg" alt="Before and after seven weeks with Alethite: one message costs 57% less, the first message after a long pause falls from 32% to 2% of all spend, and cache rewrites from 41% to 3%. A lean agent starts about 5 times smaller. From November 30 to December 6 subagents took 39% of all spend, 45% with general-purpose starts. Subagent spend was 20% lower." width="880"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/before-after-dark.svg"><img src="assets/before-after-light.svg" alt="Before and after eight weeks with Alethite: one message costs 58% less, the first message after a long pause falls from 32% to 2% of all spend, and cache rewrites from 41% to 3%. A lean agent starts about 5 times smaller. One subagent run costs 25% less on average: 1,350 old runs from May 25 to November 14, 637 lean runs from November 15 to December 13. The start of a run was 11% of subagent spend before and is 6% now." width="880"></picture>
 
-The same count showed where the money goes now. From October 19 to November 15 subagents grew to 44% of all spend, and nearly half of their cost is the start every agent pays before it does any work. A general-purpose agent starts with about 64k tokens of tool descriptions, skill lists and instructions. Alethite's lean agent types start with 5-11k. At work, with the task, their median start was 17k until November 24. Since November 25 they start without your CLAUDE.md and MEMORY.md (the rules they need are in the agent types themselves), and the median is 12k. From November 30 to December 6 subagents took 39% of spend, 45% with general-purpose starts. All 151 starts were lean, and subagent spend was 20% lower. The share is higher than the 32% of the week before because that week had more subagent work and a cheaper main chat. The mod did not change it.
+The same count showed where the money goes now. From October 19 to November 15 subagents grew to 44% of all spend. Every agent pays for its start before it does any work. A general-purpose agent starts with about 64k tokens of tool descriptions, skill lists and instructions. Alethite's lean agent types start with 5-11k. At work, with the task, their median start was 17k until November 24. Since November 25 they start without your CLAUDE.md and MEMORY.md (the rules they need are in the agent types themselves), and the median is about 12k. I also compared subagent runs before and after. Old subagents, May 25 to November 14: 1,350 runs. Lean agents, November 15 to December 13: 637 runs. One run costs 25% less on average. The start was 11% of subagent spend and is now 6%. Claude Code versions and the task mix also changed between the two periods, so 25% is what I measured. It does not prove the lean agents caused it.
 
 ---
 
@@ -49,17 +54,17 @@ All the numbers above come from one person's work. If you use Alethite, your num
 
 Only numbers, please. Leave out the title line (it has your computer's name), project names, paths and the text of your chats. The "baseline" column of `/al-stats` shows the author's numbers. The command does not count your own "before" yet. That comes in the next version.
 
-<details><summary>Example report (my seven weeks)</summary>
+<details><summary>Example report (my eight weeks)</summary>
 
 | Form field | Value |
 |---|---|
-| How long have you used Alethite? | 7 weeks |
-| Days measured | 49 (`/al-stats 49`) |
-| $ per owner message | $1.45 |
-| Share of cache rewrites in all costs | 2.8% |
-| Of them after a pause of 60 min or more | 1.9% |
-| Median context of a main session | 218 878 |
-| Subagents in the period, lean ones, saved | 998, 470 lean, $34.23 |
+| How long have you used Alethite? | 8 weeks |
+| Days measured | 56 (`/al-stats 56`) |
+| $ per owner message | $1.47 |
+| Share of cache rewrites in all costs | 2.5% |
+| Of them after a pause of 60 min or more | 1.7% |
+| Median context of a main session | 219 919 |
+| Subagents in the period, lean ones, saved | 1110, 582 lean, $140.71 |
 | Model you use most | opus, helpers on sonnet |
 
 </details>
@@ -115,6 +120,7 @@ Restart the app and type `/al-health` in a new chat to check it. The plugin buil
 | `/al-bg [order <numbers> \| remove <number> \| resume]` | The queue of background runs: the list, its order, remove a waiting one, continue a stopped queue |
 | `/al-encrypt [on \| join \| off \| status]` | Encryption of the index and the sync folder (Windows) |
 | `/al-index-dir [folder]` | Moves the index to another local disk (Windows). Without a folder, a window asks for one |
+| `/al-agents [check \| key \| external on\|off \| ollama on\|off \| url <address> \| openrouter on\|off \| minutes <N>]` | Cheap agents (Windows): no argument shows the state, `check` tests this computer |
 | `/al-cleanup [on \| off]` | Deletes the old chat from disk after a New worker handoff, once all of it is in the index. Off by default. Permanent |
 
 ---
@@ -183,6 +189,12 @@ Full walkthrough: [INSTALL.md](INSTALL.md).
 
 Alethite ships six agent types (`scout`, `researcher`, `reviewer`, `coder`, `resident`, `browser`) that start with only the tools they need. They start with 5-11k tokens, against about 64k for the built-in `general-purpose` on the author's computer. The main chat is told to pick them. Types, tools and details are in [INSTALL.md](INSTALL.md#lean-agent-types).
 
+## 🤖 Cheap agents
+
+The main chat can hand rough work to a cheap model: a local Ollama or a free OpenRouter model. It has a `cheap_agent` tool for this, and while the agent works the band shows a row with an orange bar. A cheap model is clearly weaker than Claude. In a live test it retold two roadmap items correctly but counted 9 entries instead of 13: it counted the files and skipped the folders. Give it small jobs that are easy to check, and check its numbers. A scout (`scout`) reads and searches inside the project only. A coder (`coder`) edits files and runs only the commands the main chat named word for word. Files with secret-looking names (`.git`, `.env*`, `id_rsa`, `*.pem`, `*.key` and similar) are invisible to the agents. Turn on Ollama or OpenRouter first, then run `/al-agents check` on each computer. External AI (OpenRouter, Ollama on a public address, `:cloud` models) works only in projects where you ran `/al-agents external on`. What leaves your computer and the limits are in [INSTALL.md](INSTALL.md#cheap-agents).
+
+The main chat also has `worker_later`: it can schedule a delayed "New worker" in the same chat by itself, for example after the limit resets.
+
 ## 📋 Requirements
 
 - The Claude Code desktop app, engine 2.1.295 or newer
@@ -194,7 +206,7 @@ Alethite ships six agent types (`scout`, `researcher`, `reviewer`, `coder`, `res
 
 ## 🔒 Privacy
 
-The index and the vectors hold your conversations. They stay on your computers and your network folder. They are never in this repository and never sent anywhere else. The only network calls go to your local Ollama, to your shared folder and, for `/al-stats`, to your Obsidian MCP server.
+The index and the vectors hold your conversations. They stay on your computers and your network folder. They are never in this repository and never sent anywhere else. The only network calls go to your local Ollama, to your shared folder and, for `/al-stats`, to your Obsidian MCP server. If you turn on cheap agents, calls to your Ollama, to OpenRouter and a download of `alethite-engine.exe` from GitHub are added. The full list is in "What the mod runs, reads and sends" in [INSTALL.md](INSTALL.md#what-the-mod-runs-reads-and-sends).
 
 ## 📄 License
 

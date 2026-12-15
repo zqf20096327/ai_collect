@@ -11,6 +11,7 @@
   <br />
   <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP-stdio-6A5ACD?style=for-the-badge" alt="MCP" /></a>
   <a href="https://github.com/vardhan23v/openscrape/commits"><img src="https://img.shields.io/github/last-commit/vardhan23v/openscrape?style=for-the-badge&label=Last%20Commit" alt="Last Commit" /></a>
+  <a href="https://m8ven.ai/mcp/vardhan23v/openscrape?s=readme"><img src="https://m8ven.ai/badge/mcp/vardhan23v/openscrape" alt="M8ven Score" height="28" /></a>
 </p>
 
 **No API keys. No paid services. No cloud infrastructure. Local Playwright browser only.**
@@ -160,9 +161,18 @@ never need this tunnel.
 | `url` | string, required | Absolute http(s) URL |
 | `wait_until` | enum | `domcontentloaded` (default), `load`, `networkidle` |
 | `timeout` | number (ms) | Navigation timeout, default 30000 |
-| `selector` | string | CSS selector — extract only the first match |
+| `selector` | string | CSS selector — extract only the first match (required: missing selector fails with diagnostics) |
+| `selector_timeout` | number (ms) | Selector wait budget in browser mode (default: `timeout`) |
+| `scroll_to_bottom` | boolean | Progressively scroll to load lazy content (default false) |
+| `max_scrolls` | number | Max scroll iterations (default 5; stops when page height stabilizes) |
+| `scroll_delay_ms` | number | Delay between scrolls in ms (default 300) |
 | `include_links` | boolean | Include resolved page links (default false) |
 | `format` | enum | `markdown` (default), `text`, `html` |
+
+Responses include browser diagnostics in `metadata`: `fallbackReason`
+(why the browser was used), `navigationStrategy`, `navigationStatus`,
+`selectorFound`, `lazyLoading`, `scrollIterations`, `durationMs`,
+`retrievalEngine` (`http` | `browser`), and `retrievedAt`.
 
 Example result:
 
@@ -197,7 +207,7 @@ returned per URL and one failure does not stop the others.
 | `extract_structured` | `url` (required), `schema` (JSON Schema) and/or `prompt`, `timeout`. Deterministic (JSON-LD + heuristics) — no LLM. Fails explicitly when required fields can't be extracted. |
 | `get_sitemap` | `url` (required), `limit` (default 500), `timeout`. Follows robots.txt sitemap directives and sitemap indexes. |
 | `extract_metadata` | `url` (required), `timeout`. Title, description, canonical, Open Graph, Twitter Card, favicon, language, published/modified timestamps when present. |
-| `capture_screenshot` | `url` (required), `timeout`, `full_page`. Returns a PNG image block + metadata. Optional: ordinary scraping never launches a browser for this. |
+| `capture_screenshot` | `url` (required), `timeout`, `full_page`, `viewport_width`/`viewport_height` (validated 320–3840 × 320–2160). Returns a PNG image block + metadata. Optional: ordinary scraping never launches a browser for this. |
 
 Every response carries provenance: requested/final URL, HTTP status,
 retrieval timestamp (`retrievedAt`), and retrieval engine
@@ -273,6 +283,12 @@ Optional, non-secret environment variables for the MCP server:
 `OPENSCRAPE_MCP_HOST`, `OPENSCRAPE_MCP_PORT`. None are credentials; all have
 sane defaults.
 
+Optional in-memory scrape cache (disabled by default): set
+`OPENSCRAPE_CACHE_TTL_MS` (e.g. `60000`) and optionally
+`OPENSCRAPE_CACHE_MAX_ENTRIES` (default 100) to skip re-fetching identical
+scrape requests within the TTL window. Bounded LRU, memory-only — hits are
+reported as `metadata.cacheHit: true`; nothing is written to disk.
+
 ## Uninstallation
 
 Remove the `openscrape` entry from your agent's MCP configuration, then
@@ -284,6 +300,14 @@ rm -rf ~/Library/Caches/ms-playwright   # macOS; ~/.cache/ms-playwright on Linux
 ```
 
 Nothing else is installed system-wide, and no accounts or keys exist to revoke.
+
+## Integrations
+
+One engine, every agent: MCP (stdio/HTTP), REST API, CLI, and official
+TypeScript + Python SDKs — plus thin adapters for LangChain, CrewAI,
+LlamaIndex, AutoGen and Google ADK. See
+[docs/integrations.md](docs/integrations.md) for the compatibility matrix
+and per-platform setup.
 
 ## License
 

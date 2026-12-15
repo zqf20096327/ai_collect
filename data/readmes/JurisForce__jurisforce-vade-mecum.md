@@ -41,6 +41,7 @@ Este Vade Mecum monitora **diariamente** os textos oficiais do Planalto, detecta
 
 | Referência | Norma | Norma Alteradora | Mudanças | Explicação e Comparativo |
 |---|---|---|---:|---|
+| `2026-12-14` | **CF/88** | Emenda Constitucional nº 97, de 2017; Emenda Constitucional nº 111, de 2021; Emenda Constitucional nº 117, de 2022 | 16 | O comparativo fornecido mostra, de forma textualmente visível, a inclusão do art. 164-B, que exige que Pode... · [Antes/Depois](alteracoes/2026/2026-12-14__constituicao-federal-1988.md) |
 | `2026` | **LGPD** | Lei nº 15.452, de 2026 | 1 | A alteração promovida pela Lei nº 15.452, de 2026, no art. 55-A da LGPD tem caráter exclusivamente redacion... · [Antes/Depois](alteracoes/2026/2026__lgpd-2018__lei-n-15-452-de-2026.md) |
 | `2026` | **LGPD** | Lei nº 15.352, de 2026 | 4 | A alteração promovida pela Lei nº 15.352, de 2026, tem efeito formal: os dispositivos do art. 5º, XIX, e do... · [Antes/Depois](alteracoes/2026/2026__lgpd-2018__lei-n-15-352-de-2026.md) |
 | `2026` | **ECA** | Lei nº 15.487, de 2026 | 31 | Alteração detectada em 31 dispositivo(s) de Estatuto da Criança e do Adolescente (Lei nº 8.069/1990) (ECA),... · [Antes/Depois](alteracoes/2026/2026__eca-1990__lei-n-15-487-de-2026.md) |
@@ -50,7 +51,6 @@ Este Vade Mecum monitora **diariamente** os textos oficiais do Planalto, detecta
 | `2026` | **CPP/1941** | Lei nº 15.438, de 2026 | 2 | A alteração renomeia o antigo parágrafo único do art. 38 para § 1º, mantendo o mesmo conteúdo sobre decadên... · [Antes/Depois](alteracoes/2026/2026__codigo-processo-penal-1941__lei-n-15-438-de-2026.md) |
 | `2026` | **CPP/1941** | Lei nº 15.358, de 2026 | 12 | Alteração detectada em 12 dispositivo(s) de Código de Processo Penal (Decreto-Lei nº 3.689/1941) (CPP/1941)... · [Antes/Depois](alteracoes/2026/2026__codigo-processo-penal-1941__lei-n-15-358-de-2026.md) |
 | `2026` | **CPC/2015** | Lei nº 15.484, de 2026 | 24 | A Lei nº 15.484/2026 incorpora ao CPC/2015 o regime de relevância da questão de direito federal infraconsti... · [Antes/Depois](alteracoes/2026/2026__codigo-processo-civil-2015__lei-n-15-484-de-2026.md) |
-| `2026` | **CP/1940** | Lei nº 15.397, de 2026 | 33 | A Lei nº 15.397/2026 alterou o art. 155 do Código Penal, elevando penas e ajustando hipóteses do furto. Na... · [Antes/Depois](alteracoes/2026/2026__codigo-penal-1940__lei-n-15-397-de-2026.md) |
 
 Ver linha do tempo completa em **[`alteracoes/HISTORICO.md`](alteracoes/HISTORICO.md)** ou dados estruturados em **[`alteracoes/changelog.jsonl`](alteracoes/changelog.jsonl)**.
 

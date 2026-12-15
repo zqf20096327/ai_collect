@@ -174,6 +174,8 @@ Anyone who works with AI apps every day.
 
 **Chat:** ask about your own notes and chats; each answer lists the pages it used.
 
+**Three honest answers:** [a 60-second demo](docs/demo-three-answers.md) of your rent now, your rent in March, and a blood group you never told it.
+
 *A real run on the demo vault with Qwen 3.5 2B and the search model. A model this small can still get a detail wrong, so check the cited pages; a bigger model (4B, 9B) does better if your computer can run it.*
 
 ![Local model: Ollama and LM Studio not found, no model chosen yet, the on switch, the background-work model and the Download board](docs/images/app-local-model.png)
@@ -390,6 +392,8 @@ Keepfold is local-first: it works on your computer, not in a cloud. [docs/PRIVAC
 - **What reaches the internet:** the one-time search model download; in the app, downloading Ollama or a local model when you click; and the app's update check, which asks GitHub for the latest Keepfold release a minute after the app starts and every 6 hours (an installed Keepfold downloads a newer installer in the background, and nothing is installed until you click **Restart to update**). Installing or upgrading fetches Python packages as usual.
 - **Servers listen on 127.0.0.1 only**, an address no other computer can reach. The app needs a key that changes each launch. The MCP server talks to the AI app directly, not over the network.
 - **What the AI model sees.** Whatever a Keepfold tool returns goes to the AI app you are chatting with (Anthropic, when you use Claude). Pages marked `private: true` are left out of search, recall and context. `keepfold exclude add <folder>` turns Keepfold off for chats in one folder.
+- **Forget one thing for good.** `keepfold forget` removes a page or one line from the notes, the event log, the search index, the vectors and every other store Keepfold owns, and prints a receipt that also names what it cannot reach, such as git history and backups. `keepfold verify-forgotten` checks the result. [docs/FORGET.md](docs/FORGET.md) has a real receipt.
+- **Fix a wrong fact everywhere.** `keepfold correct` finds every place one wrong claim lives and the new line each could get, and changes nothing until you approve it. The old line stays under `## Past`. [docs/CORRECT.md](docs/CORRECT.md) has real output.
 - **ID numbers stay off cloud AI apps** *(0.9.0)*. Aadhaar, PAN, passport and card numbers on your pages are replaced with a note such as "[Aadhaar ending 9012, hidden from cloud apps]" in everything Claude, ChatGPT, Gemini and other cloud apps get from Keepfold. Your vault and your local model keep the full numbers. An Aadhaar or card number must pass its check digit, and a passport number must sit near the word "passport", so most other long numbers are left alone; still, about 1 in 10 plain 12-digit numbers that start with 91 also passes the Aadhaar check and is hidden. It is on by default, with its switch on the **Connect AI apps** page.
 - **Your vault is yours alone** *(0.9.0)*. A new vault is readable by your account only (folder mode 700 on macOS and Linux). `keepfold doctor` warns when an existing vault is open to others, and `keepfold doctor --fix-permissions` fixes it. A vault that is synced, on a network drive, on another drive than your home folder, on a drive without NTFS or owned by another account is left as it is, with a warning. Tested on Windows so far.
 - **Browsing has three settings per category.** *Don't save* (adult, by default), *Local AI only* (health, money, betting, dating, sexuality, drugs and self-harm start here: only a model on this computer may read them), or *Cloud AI apps can read*. Nothing from browsing is visible to cloud AI apps until you turn that switch on. Sign-in, payment and bank pages that Keepfold's built-in lists recognise are dropped and never stored. Add any other site to `deny_domains`.
@@ -410,6 +414,10 @@ The first script writes [docs/benchmarks/results.json](docs/benchmarks/results.j
 <!-- numbers:machine -->
 Measured on 2026-12-04 at commit `44fbd6e`, on AMD Ryzen 7 7435HS (16 logical cores), Windows-11-10.0.26300-SP0, Python 3.14.0; each time is the median of 3 runs. The processor was 50% busy before the runs (median of the samples; other programs were running), so these times are likely slower than on an idle machine.
 <!-- /numbers:machine -->
+
+### What it costs a chat in tokens
+
+- A chat's first message gets a prime of about 800 characters at the median (around 200 tokens), over 10 first messages on a made-up vault. The cap is 2,000 characters. Each chat also pays once for Keepfold's tool list: 14,306 characters for Studying and 10,903 for the other profiles. All token figures are estimates (characters divided by 4), not counts from a tokenizer. The tables are in [docs/benchmarks/tokens.md](docs/benchmarks/tokens.md). [docs/benchmarks/tokens-rivals.md](docs/benchmarks/tokens-rivals.md) sets six rival memory tools beside them, and we counted those sizes from their source code and did not run them.
 
 ### Start-up and indexing
 
@@ -579,6 +587,7 @@ They use only made-up data in `tests/fixtures/` and temp folders.
 - Memory and disk use (beyond the snapshot size), the app's page load and the 3D brain's frame rate.
 - macOS and Linux: every time above comes from one Windows laptop. *(0.9.0)* Best for meaning's search scores are also checked on macOS (Apple silicon) and Ubuntu by a GitHub workflow anyone can run, and they match Windows.
 - Answer accuracy on LongMemEval and LoCoMo: those runs score retrieval only.
+- How memory does in each writing form (English, Hindi and Malayalam in both scripts, Chinese), for Keepfold and three rivals: [docs/benchmarks/forms.md](docs/benchmarks/forms.md).
 - Whether the study plan and readiness forecasts predict real test results.
 
 ## How Keepfold differs

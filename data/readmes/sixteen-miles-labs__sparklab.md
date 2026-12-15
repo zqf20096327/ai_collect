@@ -117,6 +117,15 @@ constraints also return 400; plain-text output remains supported. See the
       <td><a href="docs/models/qwen3.8-27b.md">Instructions</a></td>
     </tr>
     <tr>
+      <td><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8">Qwen4-35B-A3B</a></td>
+      <td>35B LM + 20B n-gram / 3B active</td>
+      <td>FP8 · resident experts</td>
+      <td>Experimental</td>
+      <td align="right">27.61</td>
+      <td align="right">0.100</td>
+      <td><a href="docs/models/qwen4-35b-a3b.md">Instructions</a></td>
+    </tr>
+    <tr>
       <th colspan="7" align="left">Frontier — quality-first coding, reasoning, and long agent work</th>
     </tr>
     <tr>

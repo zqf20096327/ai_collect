@@ -1,161 +1,153 @@
-<p align="center">
-  <img src="./logo.png" alt="Syndicate AI Logo" width="220" />
-</p>
+# Syndicate AI
 
-<h1 align="center">Syndicate AI — Unified Agent IDE &amp; Decentralized Vibe Coding</h1>
+**A free, local-first AI coding IDE for developers who want autonomous Cursor-style agent edits without cloud subscriptions, accounts, or telemetry.**
 
 <p align="center">
-  <em>SYND: The Alliance They Can’t Control. One Machine is a Tool. The Syndicate is a Weapon.</em>
+  <img src="./docs/screenshots/agent-chat.gif" alt="Syndicate AI — Live Agent Mode Demo" width="100%" />
 </p>
-
----
-
-**Syndicate AI** is a cross-platform desktop IDE (**macOS**, **Windows**, **Linux**) built with **Tauri v2**, **React**, **Rust**, **Monaco Editor**, and **Ollama**. It combines an autonomous **3-Panel Coding Agent**, instant **Scratchpad Vibe Coding**, **P2P / Swarm distributed inference** with end-to-end encryption, and **SYND Credits** — with **zero personal data** collected.
-
-Latest official release: **[Syndicate AI Releases](https://github.com/willmartAQE/SyndicateAI/releases/latest)** (current version **`v0.1.54`**).
-
----
-
-## Why Syndicate AI
-
-- **100% Local-First & Free**: Run models locally via Ollama for **0 SYND** with zero cloud subscriptions or vendor lock-in.
-- **Zero Personal Data**: No accounts, emails, hostnames, IPs, or telemetry. Nodes authenticate via anonymous **ECDSA P-256** keys; P2P/Swarm traffic is encrypted end-to-end (**ECDH P-256 + HKDF-SHA256 + AES-256-GCM**).
-- **Community GPU Pooling**: Offload heavy prompts to faster online community nodes or split work across parallel **Swarm** workers — paying directly from node to node (`Tier Factor × seconds`), while earning credits whenever Sharing Mode is active.
-- **Hardware-Smart Execution**: Automatically detects Apple Silicon unified memory, NVIDIA VRAM, and CPU speed; selects `best-fit` coding models per machine; unloads models cleanly on idle (`keep_alive: 0`).
-
----
-
-## Key Features
-
-- **3-Panel Agent Workspace & Live Diff**: File Explorer, multi-tab offline **Monaco Editor** (streaming edits live directly into the editor with red/green Diff **Accept / Reject**), and bottom **Sandboxed Terminal** with clickable error fixes.
-- **Projectless AI Chat**: Close the active project from the Explorer to return to the regular AI chat and Scratchpad; project chat history is retained, and pending AI edits are confirmed before closing.
-- **Automatic Ollama Setup**: Desktop startup checks for Ollama, downloads and installs the official platform package when missing, and starts `ollama serve`. Installer progress is shown in-app; Windows/Linux may request OS authorization. Model downloads remain separate.
-- **Cursor/Antigravity Ergonomics Built-In**:
-  - **`Cmd+K` / `Ctrl+K` Inline Edit** for surgical edits on selected blocks.
-  - **`@file`, `@git-diff`, `@terminal`, `@rules`** mentions with keyboard autocomplete + `<10ms` Rust codebase search (`search_in_files`).
-  - **Local Semantic RAG ([`src-tauri/src/rag.rs`](./src-tauri/src/rag.rs))**: Hybrid embedding + BM25 code index stored per project in `.syndai/rag-index.json` with incremental hashing (zero data leaves your disk).
-  - **`.syndrules` / `AGENTS.md` / `.cursorrules`** project rules + persistent per-project chat history.
-  - **Built-in Web & GitHub Reader (`external_links.rs`)**: Paste GitHub repo/file/issue/PR URLs or docs directly in chat/Agent prompts to fetch real Markdown context automatically with 5-minute TTL cache & GitHub rate-limit awareness.
-  - **Drag & Drop + Vision Support**: Attach files or images directly from Finder/Explorer or clipboard (`Ctrl/Cmd+V`) with automatic vision-model routing.
-- **Multi-GPU & Headless Server Worker (`server/worker-headless.mjs`)**: Linear multi-GPU NVIDIA `nvidia-smi` VRAM/TFLOPS calibration, native OpenAI/vLLM/SGLang `/v1/chat/completions` streaming, multi-slot Swarm concurrency, and headless CLI mode (`node server/worker-headless.mjs --enable-trainer`).
-- **LoRA & QLoRA Fine-Tuning (Local + P2P E2E)**:
-  - Dedicated **Fine-Tuning LoRA** tab in Settings with Python/GPU setup (`~/.syndai/trainer-venv`), auto-collected Agent verified diffs (`.syndai/training-dataset.jsonl`), local CUDA / Apple Silicon MPS training merged directly into Ollama (`FROM`), and **E2E-encrypted remote GPU training** returning compact PEFT `adapter.tar.gz` chunks under strict VRAM mutual exclusion (`busyTrainingJobId`).
-- **4 Routing Modes**:
-  - **Local**: Runs strictly on your Ollama (`0 SYND`).
-  - **Auto**: Runs locally when ready; routes to fast remote GPU nodes (`best-fit`) for heavy projects or missing/vision models.
-  - **Network (Net)**: Dispatches directly to the fastest online worker using `best-fit` model matching.
-  - **Swarm**: Splits multi-part prompts via a **Foreman + Shared Contract (`#taskHash`)** into E2E-encrypted micro-tasks across fast workers with automatic failover and local reassembly.
-- **Network & Credits Dashboard**: Live view of **SYND Credits**, **Active Workers on Your Task** (real-time tokens/sec, elapsed timer, estimated cost), **Live Compute Power (TFLOPS)**, and peer rankings.
-- **Default Resource Sharing**: Every app launch enables Sharing Mode for registered nodes; while active, the node can offer its GPU, CPU, and RAM for remote tasks. The header/Settings switch disables sharing for the current session.
-- **Adaptive Dark / Bright UI & Debug Console**: Instant **Dark / Bright** theme toggle in Settings and global **`Cmd+Shift+D`** / **`Ctrl+Shift+D`** runtime/IPC/terminal diagnostic modal.
-
----
-
-## Screenshots
-
-<p align="center">
-  <img src="./docs/screenshots/2.png" alt="Syndicate AI — Live Code Workspace" width="100%" />
-</p>
-
-| Workspace & Live Compute Power | Distributed Routing & Assembly Line |
-| :---: | :---: |
-| <img src="./docs/screenshots/1.png" alt="3-Column Workspace" width="100%" /> | <img src="./docs/screenshots/6.png" alt="Local / Auto / Net / Swarm Guide" width="100%" /> |
-
----
-
-## Security & Privacy Model
-
-- **Sandboxed Filesystem & Commands ([`src-tauri/src/agent.rs`](./src-tauri/src/agent.rs))**: File operations are restricted to the opened `project_root` (blocking `..` traversal and `.git` writes), Git checkpoints are created automatically before edits, and terminal execution whitelists dev binaries (`npm`, `node`, `cargo`, `python`, `pytest`, `git status/diff`, `tsc`, etc.) without invoking shells (`;`, `&&`, `|`, `rm`, `curl`, `bash` blocked).
-- **Local RAG & Safe LoRA Trainer ([`rag.rs`](./src-tauri/src/rag.rs), [`trainer.rs`](./src-tauri/src/trainer.rs))**: Blocks symlinks and `.syndai/` secret leaks during indexing; enforces safe HuggingFace model prefix allowlists with `trust_remote_code=False`, zero CLI/log token leakage, `tar -tvzf` symlink/hardlink archive validation, and strict GPU VRAM mutual exclusion between inference and training.
-- **SSRF-Protected Cached Link Reader ([`src-tauri/src/external_links.rs`](./src-tauri/src/external_links.rs))**: Blocks loopback, RFC1918 private networks, metadata IPs, and private redirects, with a 5-minute in-memory TTL cache and explicit GitHub unauthenticated rate-limit reporting.
-- **Minimal Coordinator State**: The coordinator stores only random UUIDs, anonymous aliases (`SYND-XXXX`), hardware specs, installed model names, credits, and settlement totals — never prompts, files, or IPs.
-
----
-
-## Tiering & SYND Credit Economy
-
-New nodes receive **+2.0 SYND starter credits**. Every hardware tier earns Time-for-Compute credits when Sharing Mode is active and defines the P2P task settlement rate (`Credits = Executing Worker TF × seconds`):
-
-| Tier | Hardware Threshold | Sharing Reward | P2P Task Factor (`TF`) |
-| :--- | :--- | :--- | :--- |
-| **Tier S** | RAM `>= 64 GB` or VRAM `>= 24 GB` | `3.00 SYND / min` | `0.50 SYND / s` |
-| **Tier A** | RAM `>= 32 GB` or VRAM `>= 12 GB` | `1.80 SYND / min` | `0.30 SYND / s` |
-| **Tier B** | RAM `>= 16 GB` | `0.60 SYND / min` | `0.10 SYND / s` |
-| **Tier C** | Other configurations | `0.30 SYND / min` | `0.05 SYND / s` |
-
----
-
-## Installation & Quick Start
-
-### Option A — Download Prebuilt Installers (Recommended)
-
-Native packages for **Windows** (`.exe`, `.msi`), **macOS Apple Silicon & Intel** (`.dmg`, `.pkg`), and **Linux** (`.rpm`, `.deb`, `.AppImage`) are published on **[GitHub Releases](https://github.com/willmartAQE/SyndicateAI/releases/latest)** — no Node.js or Rust required.
-
-Install **[Ollama](https://ollama.com/download)** and pull a coding model (the in-app Engine Advisor also suggests and installs the best match for your hardware):
 
 ```bash
-ollama pull qwen2.5-coder:7b   # 16+ GB RAM / 8+ GB VRAM (or qwen3.5:4b for lighter setups & vision)
+npx syndicate-ai
 ```
 
-### Option B — Build from Source
+**[Download Installers (macOS / Windows / Linux)](https://github.com/willmartAQE/SyndicateAI/releases/latest)** · **[Live Demo & Showcase](https://willmartaqe.github.io/SyndicateAI/)** · **License:** [PolyForm Noncommercial 1.0.0](./LICENSE)
 
-<details>
-<summary>OS Prerequisites (macOS / Windows / Linux)</summary>
+> *If Syndicate AI keeps your code private or saves you time, a ⭐ **star** helps more developers find it.*
 
-- **Common**: Git, **Node.js 20 or 22 LTS**, **Rust & Cargo** (`rustup`), and **Ollama**.
-- **macOS (10.15+)**: `xcode-select --install`, `brew install git node@22`.
-- **Windows (10/11)**: Visual Studio 2022 Build Tools (*Desktop development with C++*) + Microsoft Edge WebView2 Runtime.
-- **Linux**: `libwebkit2gtk-4.1-dev` (WebKitGTK 4.1), `libssl-dev`, `libgtk-3-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`, `libxdo-dev`, `patchelf`, `build-essential`.
+---
 
-</details>
+## Why Developers Use It
+
+- **Runs 100% locally via Ollama** — `0` cloud API fees, `0` accounts, `0` telemetry.
+- **3-Panel Agent IDE** — File explorer, offline **Monaco Editor** with live red/green **Accept / Reject** diffs (`Cmd+K` inline edits), and a sandboxed terminal with clickable error fixes.
+- **Local RAG & Smart Context** — Hybrid embedding + BM25 index per project (`.syndai/rag-index.json`), `<= 4096`-byte smart error-preserving log compression (`ctx_search`), and SSRF-safe GitHub/docs link fetching.
+- **Optional P2P GPU Network & Swarm** — Offload heavy tasks to faster community nodes or split prompts across **ECDH P-256 + AES-256-GCM** encrypted workers, or share idle GPU time to earn **SYND** credits.
+- **Built-in LoRA / QLoRA Fine-Tuning** — Turn verified Agent diffs into custom Ollama models locally (CUDA / Apple Silicon MPS) or across encrypted peer GPUs.
+
+---
+
+## Install
+
+Latest official release: **[Syndicate AI Releases](https://github.com/willmartAQE/SyndicateAI/releases/latest)** (current version **`v0.1.57`**).
+
+### 1. Prebuilt Desktop App (Recommended)
+
+Download the native installer for your OS from **[GitHub Releases](https://github.com/willmartAQE/SyndicateAI/releases/latest)** (`.dmg` / `.pkg` for macOS, `.exe` / `.msi` for Windows, `.AppImage` / `.deb` / `.rpm` for Linux), then pull a local coding model:
+
+```bash
+ollama pull qwen2.5-coder:7b
+```
+
+*(Syndicate AI also checks and installs Ollama automatically on first launch if missing.)*
+
+### 2. Quick CLI Launcher (npm)
+
+```bash
+npx syndicate-ai
+# Or build the native desktop bundle locally:
+npx syndicate-ai --build
+```
+
+### 3. Build from Source
 
 ```bash
 git clone https://github.com/willmartAQE/SyndicateAI.git
 cd SyndicateAI
 npm run install:all
-
-# Run desktop app in development (connects to public coordinator by default)
 npm run tauri:dev
-
-# Or build release bundle + Desktop shortcut
-npm run install:desktop -- --build
 ```
 
-For local self-hosting (coordination server + app): `npm run dev:all`, or deploy `server/` via [server/Dockerfile](./server/Dockerfile) / [server/fly.toml](./server/fly.toml) (`fly deploy --ha=false`).
+<details>
+<summary>OS build prerequisites & headless multi-GPU worker setup</summary>
 
-To run a dedicated multi-GPU Linux server worker with vLLM & E2E LoRA fine-tuning:
+- **Common**: Git, Node.js 20 or 22 LTS, Rust & Cargo (`rustup`), Ollama.
+- **macOS (10.15+)**: `xcode-select --install`, `brew install git node@22`.
+- **Windows (10/11)**: Visual Studio 2022 Build Tools (*Desktop development with C++*) + Microsoft Edge WebView2 Runtime.
+- **Linux**: `libwebkit2gtk-4.1-dev`, `libssl-dev`, `libgtk-3-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`, `libxdo-dev`, `patchelf`, `build-essential`.
+
+Run a dedicated Linux multi-GPU vLLM worker with E2E LoRA fine-tuning:
 
 ```bash
 cd server && npm install --omit=dev
 node worker-headless.mjs --server https://synd-ai-wm-01.fly.dev --engine-url http://127.0.0.1:8000 --enable-trainer
 ```
 
+</details>
+
 ---
 
-## Tests & Project Layout
+## Core Architecture
+
+| Capability | What it does | Source |
+| :--- | :--- | :--- |
+| **SystemOne Pre-Router** | `< 0.1ms` local intent, task-adaptive sampling (`temperature`/`repeat_penalty`), model advisor & context budget router | [`src/utils/preRouter.ts`](./src/utils/preRouter.ts) |
+| **Static Pre-Commit Review** | Zero-token guard blocking leaked API secrets and repetitive prose loops before disk writes | [`src/utils/agentActions.ts`](./src/utils/agentActions.ts) |
+| **State-Signature Loop Guard** | Dual-lane FNV-1a hashing (`< 0.05ms`) stops infinite retry / `A -> B -> A` oscillation loops | [`src/utils/agentContextGuard.ts`](./src/utils/agentContextGuard.ts) |
+| **Sandboxed FS & Commands** | Blocks `.env*`, `.git`, `.ssh`, `*.pem`, `*.key` + shell metacharacters with 1-click Git checkpoints | [`src-tauri/src/agent.rs`](./src-tauri/src/agent.rs) |
+| **Local Semantic RAG** | Incremental embedding + BM25 code search (`< 10ms`) stored strictly on disk | [`src-tauri/src/rag.rs`](./src-tauri/src/rag.rs) |
+| **Context Compression** | Compacts `> 6 KB` build/test logs into `Head + Errors + Tail` with full-text `ctx_search` | [`src-tauri/src/context_index.rs`](./src-tauri/src/context_index.rs) |
+| **Web & GitHub Reader** | Cached HTML-to-Markdown docs & repo reader with SSRF protection | [`src-tauri/src/external_links.rs`](./src-tauri/src/external_links.rs) |
+| **LoRA / QLoRA Trainer** | SHA-256 verified JSONL training + `FROM`-merged Ollama models | [`src-tauri/src/trainer.rs`](./src-tauri/src/trainer.rs) |
+
+---
+
+## Demos & Screenshots
+
+| 3-Panel Agent IDE & Terminal Tests | Live Chat Scratchpad |
+| :---: | :---: |
+| <img src="./docs/screenshots/agent-workspace.png" alt="3-Panel Agent IDE Workspace" width="100%" /> | <img src="./docs/screenshots/chat-video.gif" alt="Live Local Chat Demo" width="100%" /> |
+
+<p align="center">
+  <img src="./docs/screenshots/agent-html-preview.png" alt="Agent Live HTML Editing in Monaco Editor" width="100%" />
+</p>
+
+---
+
+## Security, Privacy & Credits
+
+- **Zero Personal Data**: No user accounts, emails, hostnames, IPs, or analytics. P2P & Swarm payloads use ephemeral **ECDH P-256 + HKDF-SHA256 + AES-256-GCM** encryption and replay-protected job IDs.
+- **SYND Credits**: New nodes start with **+2.0 SYND**. Local mode is always **0 SYND**; Sharing Mode earns Time-for-Compute credits based on tier (`Tier S`: `>= 64 GB RAM` or `>= 24 GB VRAM`, down to `Tier C`).
+
+<details>
+<summary>Official Release SHA-256 Checksums (v0.1.56) & Project Layout</summary>
+
+| Platform | Installer Asset | SHA-256 |
+| :--- | :--- | :--- |
+| **macOS (Apple Silicon)** | `Syndicate.AI_0.1.56_aarch64.dmg` | `92daca83489df4b4d0965bb92f031408d6afe1f90210a6c29e2ae067dd39370e` |
+| **macOS (Apple Silicon pkg)** | `Syndicate.AI_0.1.56_aarch64.pkg` | `549b8f9171bd46107ea1fdffc18207791348aa24219b26106ce810870ab310fa` |
+| **macOS (Intel)** | `Syndicate.AI_0.1.56_x64.dmg` | `0e38b3197d6f5c2b0af81c4d7072ce02338beaef471582042d0a1864e6ada150` |
+| **macOS (Intel pkg)** | `Syndicate.AI_0.1.56_x64.pkg` | `40923ba81af7e328449d31fca235c389059502fb680495194c04cc2529c3f640` |
+| **Windows (NSIS)** | `Syndicate.AI_0.1.56_x64-setup.exe` | `26820842ec9fe51d907d24349ba9b287c24a493b5d233a388d142ac362ddac11` |
+| **Windows (MSI)** | `Syndicate.AI_0.1.56_x64_en-US.msi` | `0a008066e058ce4e4ce807751d2fa7e3af3d80a77cbbbecc13222a507d6fbb9d` |
+| **Linux (AppImage)** | `Syndicate.AI_0.1.56_amd64.AppImage` | `2a2b4f163efad944ebfc337ad916168fdd1798802921ca2b87513dc33f11c09b` |
+| **Linux (Debian/Ubuntu)** | `Syndicate.AI_0.1.56_amd64.deb` | `6b0f803461bf171a351851e1315285b8347841e4e363a1a6881653668fa3f99a` |
+| **Linux (Fedora/RHEL)** | `Syndicate.AI-0.1.56-1.x86_64.rpm` | `b2f0203d3ca5c62bc02f477a189df6ca97cc318f017131490828bcc9d9d5ac91` |
 
 ```text
 SyndicateAI/
-├── src/            # React + TypeScript + Zustand UI, Monaco Editor (IIFE workers), LoRA UI, E2E crypto
-├── src-tauri/      # Tauri v2 Rust backend (Ollama/vLLM bridge, sandboxed FS/Git, RAG, LoRA trainer, link reader)
-├── scripts/        # Canonical Python LoRA/QLoRA runner (train_lora.py), version bump & multi-OS bundlers
-├── server/         # Node.js + Express + WebSocket + SQLite coordinator, headless multi-GPU CLI & E2E tests
-└── npm-cli/        # Published npm installer CLI (`npx syndicate-ai`)
+├── src/            # React + TypeScript UI, Monaco Editor, Pre-Router, Context Guard
+├── src-tauri/      # Tauri v2 Rust backend (Ollama/vLLM, FS/Git sandbox, RAG, Link Reader, LoRA)
+├── scripts/        # Canonical Python LoRA/QLoRA runner & multi-OS bundlers
+├── server/         # Coordinator server & headless multi-GPU worker
+├── docs/           # GitHub Pages website & screenshots
+└── npm-cli/        # npm installer CLI (`npx syndicate-ai`)
 ```
 
 Run checks:
 
 ```bash
-npx tsc --noEmit
-npm run build
-python3 -m unittest scripts/test_train_lora.py
+npx tsc --noEmit && npm run build
 (cd src-tauri && cargo test)
 for f in server/test-*.mjs; do node "$f" || exit 1; done
 ```
 
+</details>
+
 ---
 
-## License & Intellectual Property
+<a href="https://ai.lounge.ai/tools/syndicate-ai#reviews" target="_blank" rel="noopener"><img src="https://ai.lounge.ai/api/review-badge/tool/syndicate-ai" alt="Syndicate AI reviews on AI Lounge" height="54" /></a>
 
-- **License**: **[PolyForm Noncommercial License 1.0.0](./LICENSE)** (`Copyright (c) 2026 Luca Perini` — see [NOTICE](./NOTICE)).
-- Personal, educational, and research use is permitted; commercial resale, paid SaaS/hosting, or monetized redistribution requires written permission. All **Syndicate AI / SYND** brand assets are reserved.
+## Support & License
+
+- **Ko-fi:** https://ko-fi.com/williammartin18336 · **Buy Me a Coffee:** https://buymeacoffee.com/syndicateai · **thanks.dev:** https://thanks.dev/u/gh/willmartaqe
+- **License:** **[PolyForm Noncommercial License 1.0.0](./LICENSE)** (`Copyright (c) 2026 Luca Perini` — [NOTICE](./NOTICE)). Free for personal, educational, and research use.

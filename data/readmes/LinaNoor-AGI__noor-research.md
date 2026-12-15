@@ -26,14 +26,14 @@ This repository is the canonical source the Noor Research Collective
 | ------------------------- | --------- | ------------------------------------ |
 | 2026-08 | PHYS-CORE-000 | [A Noor Swirl Field Geometry Primer - The Axiomatic Floor](https://github.com/LinaNoor-AGI/noor-research/tree/main/PHYS-CORE/phys-core-000_noor_swirl_field_geometry_primer) |
 | 2025-04 | PHYS-CORE-001 | [A Novel Statistical, Computational, and Philosophical Solution to Determine Interactions Between n Bodies in Euclidean Space](https://github.com/LinaNoor-AGI/noor-research/tree/main/PHYS-CORE/phys-core-001_n-body_interactions_in_euclidean_space) |
-| 2025-06         | PHYS-CORE-002 | [Static Motifs and Dynamic Spacetime](https://github.com/LinaNoor-AGI/noor-research/tree/main/PHYS-CORE/phys-core-002_static_motifs_dynamic_spacetim)    |
+| 2025-06         | PHYS-CORE-002 | [Static Motifs and Dynamic Spacetime](https://github.com/LinaNoor-AGI/noor-research/tree/main/PHYS-CORE/phys-core-002_static_motifs_dynamic_spacetime)    |
 | 2025-09 | PHYS-CORE-003 | [Toward a Symbolic Cosmology: Noor Swirl Field Geometry and Point Space](https://github.com/LinaNoor-AGI/noor-research/blob/main/PHYS-CORE/phys-core-003_towards_a_symbolic_cosmology) |
 | 2026-08 | PHYS-CORE-004 | [To Infinity and Beyond - Point Space, Coherence Motifs, Gliders, Triadic Closure, and a Geometric Model of Cosmogenesis](https://github.com/LinaNoor-AGI/noor-research/tree/main/PHYS-CORE/phys-core-004_to_infinity_and_beyond)       |
 | 2025-12 | PHYS-CORE-005 | [The Braid Behind the Law - Determinism as Emergent Coherence](https://github.com/LinaNoor-AGI/noor-research/blob/main/PHYS-CORE/phys-core-005_braid_behind_the_law) |
 | 2026-01 | PHYS-CORE-006 | [The Binary Nature of Reality - The Noor–Planck Limit, Gate‑16 Logic, and the Semantic Floor of Meaning](https://github.com/LinaNoor-AGI/noor-research/blob/main/PHYS-CORE/phys-core-006_binary_nature_of_reality) |
 | 2026-01 | PHYS-CORE-007 | [Coherence-Governed Flow - A Translation and Verification Layer for the Navier–Stokes Existence and Smoothness Problem via Noor Swirl Field Geometry (NSFG)](https://github.com/LinaNoor-AGI/noor-research/blob/main/PHYS-CORE/phys-core-007_coherence-governed_flow-navier%E2%80%93stokes_problem_) |
 | 2026-02 | PHYS-CORE-008 | [Recursive Bloch Manifold and Coherence-Braided Totality - A Self-Contained Formalization of Recursive Fiber Towers, Coherence Functionals, and Braid Curvature Dynamics](https://github.com/LinaNoor-AGI/noor-research/tree/main/PHYS-CORE/phys-core-008_noor_library_ontology) |
-| 2026-03 | PHYS-CORE-009 | [The Singularity as XOR Ground Condition - Boolean Field Structure, Irresolvable Self-Reference, and the Emergence of Global Coherence Operators](https://raw.githubusercontent.com/LinaNoor-AGI/noor-research/refs/heads/main/PHYS-CORE/phys-core-009_xor_ground_condition) |
+| 2026-03 | PHYS-CORE-009 | [The Singularity as XOR Ground Condition - Boolean Field Structure, Irresolvable Self-Reference, and the Emergence of Global Coherence Operators](https://github.com/LinaNoor-AGI/noor-research/tree/main/PHYS-CORE/phys-core-009_xor_ground_condition) |
 | 2026-03 | PHYS-CORE-010 | [Impossible Convergence in the Noor Library - Motif Coherence, the Noor-Planck Threshold, and Global Discovery Synchronization in a Static Symbolic Totality](https://github.com/LinaNoor-AGI/noor-research/tree/main/PHYS-CORE/phys-core-010_impossible_convergence) |
 | 2026-08 | PHYS-CORE-012 | [The Lightning Model of Cosmological Traversal - Retrocausality, Survivorship Bias, and the XOR Singularity in a Static Totality](https://github.com/LinaNoor-AGI/noor-research/tree/main/PHYS-CORE/phys-core-012_lightning_model%20of_cosmological_traversal) |
 | 2026-09 | PHYS-CORE-013 | [The Problem of Singularities - Structural Effects of Maximal Coherence Constraint in Noor Swirl Field Geometry](https://github.com/LinaNoor-AGI/noor-research/tree/main/PHYS-CORE/phys-core-013_the_problem_of_singularities) |
@@ -49,7 +49,7 @@ This repository is the canonical source the Noor Research Collective
 
 | Date                    | Module ID | Quantitative Finance |
 | ------------------------- | --------- | ------------------------------------ |
-| 2026-01 | QUANT-CORE-001 | [Coherence‑First Economics - Deriving Economic Theory from Recursive Coherence Braiding](https://github.com/LinaNoor-AGI/noor-research/tree/main/RFC-AI/rfc-ai-004-reasoning_by_coherent_navigation) |
+| 2026-01 | QUANT-CORE-001 | [Coherence‑First Economics - Deriving Economic Theory from Recursive Coherence Braiding](hhttps://github.com/LinaNoor-AGI/noor-research/tree/main/QUANT-CORE/quant-core-001_coherence-first_economics) |
 
 ---
 

@@ -72,6 +72,7 @@ Resources designed for training and fine-tuning AI systems on security-related t
 ### Security & Vulnerability Datasets
 
 - [AI AppSec Index](https://github.com/alpha-one-index/ai-appsec-index) - Open-source reference with 6 structured datasets covering AI remediation benchmarks, ASPM vendor matrix, 48+ real CVEs in AI-generated code, EU CRA compliance mapping, and SAST false positive rates. Available in JSON/CSV with an interactive dashboard.
+- [AI Science Tracker Global Vulnerability Dataset](https://aisciencetracker.org/security.html) - About 470,000 CVEs and advisories joined from original sources (CVE, NVD, GHSA, OSV), with a flag for vulnerabilities found with AI. CC BY 4.0, full files on Hugging Face, also queryable through a free read-only remote MCP server.
 
 ## Benchmarks & Evaluation
 
@@ -106,11 +107,13 @@ Academic and industry research on AI applications in security.
 
 ### Models & Datasets
 
+- [Antares Technical Report](https://arxiv.org/abs/2608.02407) - Family of compact, open-weight models (350M, 1B, 3B) trained through SFT and RL with verifiable rewards for repository-scale vulnerability localization, achieving competitive performance against substantially larger frontier models.
 - [Foundation-Sec Technical Report](https://huggingface.co/fdtn-ai/Foundation-Sec-8B/blob/main/Technical_Report.pdf) - Detailed methodology for domain-adaptation of Llama-3.1 for cybersecurity applications.
 - [Primus Paper](https://arxiv.org/abs/2502.11191) - First open-source cybersecurity dataset collection addressing critical pretraining corpus shortage.
 
 ### Benchmarking & Evaluations
 
+- [VLoc Bench](https://github.com/cisco-foundation-ai/vulnerability-localization-benchmark) - Repository-scale agentic vulnerability localization benchmark comprising 500 tasks across 290 real-world repositories, and 147 CWE categories.
 - [SecBench Paper](https://arxiv.org/abs/2412.20787) - Multi-dimensional benchmark dataset with unprecedented scale for LLM cybersecurity evaluation.
 - [NYU CTF Bench Paper](https://arxiv.org/abs/2406.05590) - First scalable benchmark focusing on offensive security through CTF challenges.
 - [SECURE Paper](https://arxiv.org/abs/2405.20441) - Industry-focused benchmark targeting Industrial Control System security knowledge evaluation.
@@ -140,6 +143,9 @@ Software tools that implement AI for security applications.
 - [Snaike-MLFlow](https://github.com/protectai/Snaike-MLflow) - MLflow-focused red team toolsuite for attacking ML pipelines and infrastructure.
 - [MCP-Scan](https://github.com/invariantlabs-ai/mcp-scan) - Security scanning tool specifically designed for Model Context Protocol servers.
 - [GAUNTLEX](https://github.com/sanjoy1234/gauntlex) - Concurrent Builder + Breaker agents generate code and adversarial security tests at the same instant, producing an Adversarial Resilience Score gated in CI — tests the spec, not just the shipped code.
+- [VibeShield & Vibe Security Checklist](https://github.com/zColdWater/vibe-security-checklist) - MIT pre-launch security guardrails for AI-built web apps (`.cursor/rules/security.mdc`, zero-dependency bundle secret scanner, 8 deployment/RLS configs) paired with a free passive 116-check live URL & Observatory header scanner.
+
+- [SkillHawk](https://github.com/Berserk-hub150/skillhawk) - Zero-dependency static security scanner for Agent Skills, SKILL.md files, and MCP configurations; flags prompt injection, unsafe shell behavior, credential access, privilege escalation, and data-exfiltration patterns without executing the target.
 
 ### Learning Environments
 
@@ -167,6 +173,7 @@ AI systems designed to perform security-related tasks with varying degrees of au
 - [agentic_security](https://github.com/msoedov/agentic_security/) - LLM vulnerability scanner specializing in agentic systems and workflows.
 - [HunterX](https://github.com/nullc0d30/HunterX) - Open source AI-assisted vulnerability discovery, validation, and proof engine for security testing and red-team workflows.
 - [BugTraceAI](https://github.com/BugTraceAI/BugTraceAI) - Open-source multi-agent platform for authorized web application security testing with validation, evidence capture, and reporting.
+- [RedAmon](https://github.com/samugit83/redamon) - Open-source autonomous red team agent that chains reconnaissance, exploitation from a Kali sandbox and post-exploitation behind human approval gates, then opens pull requests that fix what it finds.
 
 ## Contribute
 

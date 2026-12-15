@@ -37,14 +37,28 @@ errors and timeouts, and tells you every swap. The command, package and data pat
 - **Usage you can see.** Per request: tokens, estimated cost, latency, failover chain. Caps
   demote or disable an account and alert you. The dashboard speaks English and Arabic (RTL).
 
+- **Memory you control.** Local memory across conversations: the model can save and recall
+  durable facts through tools the gateway hosts; the gateway can auto-extract facts after
+  turns (opt-in, it costs tokens); recall is injected into requests. A dashboard **Memory**
+  page searches and forgets. Everything lives in the local database, never leaves the machine,
+  and never touches a live swap.
+- **Context optimizer.** Old tool results and stale reasoning clear out of long conversations
+  before they leave — Anthropic's own server-side strategies for native keys, the same
+  semantics locally for everyone else. Off by default. The design and its safety invariants
+  are written up in [spec 002](specs/002-memory-context/spec.md).
+
 ## Stays on your machine
 
 - **Uses your original provider CLI or API key.** A plan account goes through the provider's own
   CLI sign-in on this PC; an API account through its key. The router never borrows, copies or
   shares credentials between accounts, and never adds routing metadata to provider traffic.
 - **No data leaves your PC** except the request you sent to the provider you chose: the dashboard,
-  ledger and keys are local. Keys live in the OS credential store (Windows Credential Manager,
-  macOS Keychain, libsecret on Linux), never in the database, and there is no telemetry.
+  ledger, memory and keys are local. Keys live in the OS credential store (Windows Credential
+  Manager, macOS Keychain, libsecret on Linux), never in the database, and there is no telemetry.
+  Memories live in the local database, are never in exports, and never leave the machine.
+- **Memory never rewrites a live swap.** A conversation the relays already hold is served
+  exactly as it is; recall rides in the system prompt of requests, tool_call pairing is never
+  touched, and extraction (if enabled) runs after the answer in the background.
 - The gateway answers on loopback only; the dashboard is served on the same address.
 
 ## How it works
@@ -53,14 +67,16 @@ errors and timeouts, and tells you every swap. The command, package and data pat
 flowchart LR
     subgraph PC["Your PC"]
         C1["Claude Code / opencode<br/>Cline, Roo, Kilo / scripts"]
-        R["AI Provider Router<br/>127.0.0.1:8787"]
+        R["AI Provider Router<br/>127.0.0.1:8787<br/>optimizer · pools · failover"]
         DB[("Local database<br/>accounts, pools, groups,<br/>usage, caps")]
         K[("OS credential store<br/>API keys and sign-ins")]
+        M[("Memory store<br/>facts + vectors, all local")]
         CL["claude CLI relay<br/>one process per conversation"]
         CX["codex CLI relay<br/>one exec per turn in its own<br/>CODEX_HOME"]
         C1 -->|"one local endpoint"| R
         R <--> DB
         R <--> K
+        R <-->|"recall into requests<br/>facts · vectors · extraction"| M
         R --> CL
         R --> CX
     end
@@ -70,6 +86,7 @@ flowchart LR
     R -->|"API key"| P2["Anthropic API"]
     R -->|"API key"| P3["OpenRouter"]
     R -->|"API key"| P4["Z.AI / Ollama"]
+    R -.->|"embedding model<br/>(optional)"| P6["the first active<br/>API-key account"]
 ```
 
 The router keeps a list of accounts, what each lists, its limits and its state. For every request
@@ -83,23 +100,30 @@ sequenceDiagram
     autonumber
     participant C as Client tool
     participant R as AI Provider Router
+    participant M as Memory store (local)
     participant D as Local database
     participant A as Provider A (account 1)
     participant B as Provider B (account 2)
 
     C->>R: POST /v1/chat/completions {model}
+    R->>M: recall facts for this request (hybrid: keywords + vectors)
+    R->>R: optimizer: clear old tool results past the trigger
     R->>D: accounts that serve the model, in order
-    R->>A: request using its own key or CLI sign-in
+    R->>A: request with recalled facts in the system prompt
     A-->>R: 429 rate limit / quota
     R->>D: note cooldown, record the swap
     R->>B: same model, account 2's own key
     B-->>R: streamed answer
     R->>D: usage, cost, failover chain
+    R-->>M: (auto-extract, opt-in) durable facts from the exchange
     R-->>C: the answer, unchanged shape
 ```
 
 A limit rests that account for its stated window and the next request tries it again. Every swap
-appears in the dashboard notification center and in `aiswap usage show`.
+appears in the dashboard notification center and in `aiswap usage show`. Memory is opt-in:
+recalled facts ride in the system prompt, the model can save and recall through the gateway's
+memory tools, and extraction (if enabled) runs in the background after the answer — a live
+relay-matched conversation is never rewritten, and nothing is sent anywhere but the provider.
 
 ## Install
 
@@ -130,23 +154,31 @@ happen and are announced.
 ```powershell
 aiswap accounts add|list|edit|enable|disable|remove|verify
 aiswap accounts verify <id>                              # a new account is routed only once verified
+aiswap subscriptions-codex                               # connect a ChatGPT plan via your real codex CLI
 aiswap pools set <model> --order acc-a,acc-b              # optional: pin one model's order
 aiswap pools test <model>                                # check each account that would serve it
 aiswap groups suggest                                    # same model under several provider names
 aiswap groups set <name> --order a:model,b:model --aliases other-name
+aiswap memory save "durable fact"                        # remember across conversations (project scope)
+aiswap memory search "query"                             # recall: keywords + entity boost (+ vectors if enabled)
+aiswap memory forget "text"                              # remove matching memories
 aiswap usage show --day                                  # requests, tokens, swaps, estimated cost
 aiswap notifications list --unread
 aiswap clients                                            # snippet per tool, with the token filled in
-aiswap export backup.json                                 # keys are never in the file
+aiswap export backup.json                                 # keys and memories are never in the file
 aiswap update --check                                     # newer provider engine?
 aiswap doctor                                             # one-screen diagnostics
 # tray menu: pause/resume, per-account on/off, check for updates, open dashboard, quit
 ```
 
-Dashboard pages: **Status, Accounts, Models, Pools, Model groups, Usage, Notifications, Clients,
-Settings**. The **Clients** page also sets a tool up for you (opencode, Continue, Claude Code per
-project) and restores its original config from the backup it took; `aiswap configure … --rollback`
-does the same from the CLI.
+Memory and the context optimizer are toggled in **Settings → Enable local memory / Auto-extract
+facts / Embedding model** (or `PATCH /api/settings`); both are off by default.
+
+Dashboard pages: **Status, Accounts, Models, Pools, Model groups, Usage, Memory, Notifications,
+Clients, Settings**. The **Memory** page searches and forgets what the gateway remembers; the
+**Clients** page also sets a tool up for you (opencode, Continue, Claude Code per project) and
+restores its original config from the backup it took; `aiswap configure … --rollback` does the
+same from the CLI.
 
 ## What can and cannot use it
 
@@ -168,9 +200,11 @@ acknowledged per account, and can breach a provider's terms.
 ## Tests and CI
 
 Python: pytest against real SQLite, the real OS credential store and local mock providers; ruff
-and mypy. Dashboard: TypeScript, vitest and Playwright (EN and Arabic RTL). Packaging: the exe is
-built and smoke-tested against a mock provider; the installer is exercised install-uninstall in
-CI. Security: semgrep, bandit, trivy, pip/npm audit, trufflehog and CodeQL on every pull request.
+and mypy. Memory and the optimizer carry unit and integration tests (injection proven through
+the fake CLI, extraction through the mock provider, embedding recall with vectors). Dashboard:
+TypeScript, vitest and Playwright (EN and Arabic RTL). Packaging: the exe is built and
+smoke-tested against a mock provider; the installer is exercised install-uninstall in CI.
+Security: semgrep, bandit, trivy, pip/npm audit, trufflehog and CodeQL on every pull request.
 
 ## License
 

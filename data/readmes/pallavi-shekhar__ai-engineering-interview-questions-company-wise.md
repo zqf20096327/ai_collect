@@ -133,10 +133,10 @@
   - Asked at: [Alibaba](#alibaba-qwen), [Sarvam AI](#sarvam-ai), [Hugging Face](#hugging-face)
   - Answer: [Byte Pair Encoding](https://outcomeschool.com/blog/bpe-in-llms) and [Tokenization in Large Language Models (LLMs)](https://www.youtube.com/watch?v=sK2s9I84EVI) and [Tokenization in LLMs](https://outcomeschool.com/blog/tokenization-in-llms)
 - What is positional encoding in transformers, and how has it evolved (sinusoidal → learned → RoPE → ALiBi)?
-  - Answer: [Positional Embeddings in LLMs](https://outcomeschool.substack.com/p/positional-embeddings-in-llms) and [Math Behind RoPE (Rotary Position Embedding)](https://outcomeschool.com/blog/math-behind-rope-rotary-position-embedding)
+  - Answer: [Positional Embeddings in LLMs](https://outcomeschool.substack.com/p/positional-embeddings-in-llms), [Math Behind RoPE (Rotary Position Embedding)](https://outcomeschool.com/blog/math-behind-rope-rotary-position-embedding), and [What is Positional Encoding in Transformers? Sinusoidal, Learned, RoPE, and ALiBi Explained](https://outcomeschool.com/blog/positional-encoding-in-transformers)
 - Explain RoPE and how position interpolation / YaRN extend context beyond the trained length.
   - Asked at: [Meta](#meta-superintelligence-labs-fair-llama), [Moonshot AI](#moonshot-ai-kimi), [Alibaba](#alibaba-qwen)
-  - Answer: [Math Behind RoPE (Rotary Position Embedding)](https://outcomeschool.com/blog/math-behind-rope-rotary-position-embedding)
+  - Answer: [Math Behind RoPE (Rotary Position Embedding)](https://outcomeschool.com/blog/math-behind-rope-rotary-position-embedding) and [How do LLMs extend their Context Window? Position Interpolation and YaRN Explained](https://outcomeschool.com/blog/context-window-extension)
 - What do the Chinchilla scaling laws say, and how do they differ from earlier scaling intuitions?
   - Asked at: [Anthropic](#anthropic)
   - Answer: [What are the Chinchilla scaling laws?](https://outcomeschool.com/blog/chinchilla-scaling-laws)
@@ -405,6 +405,7 @@
   - Asked at: [Palantir](#palantir)
 - Design a Text-to-SQL system over a warehouse with thousands of tables.
   - Asked at: [Databricks](#databricks), [Palantir](#palantir)
+  - Answer: [How does Text-to-SQL work with LLMs?](https://outcomeschool.com/blog/text-to-sql)
 - Design a meeting assistant: recording, diarisation, summary, action items, integrations.
   - Asked at: [Microsoft](#microsoft)
 - Design an LLM gateway: routing across providers, failover, caching, budgets and rate limits.
@@ -877,7 +878,7 @@
 - FP8 training at 671B scale is hard. What actually breaks in low precision, and how do you make it stable?
   - Answer: [How does Mixed Precision Training work?](https://outcomeschool.com/blog/mixed-precision-training)
 - How do you build a training dataset without triggering model collapse when much of your data is synthetic?
-  - Answer: [How does Model Collapse work?](https://outcomeschool.com/blog/model-collapse)
+  - Answer: [How does Model Collapse work?](https://outcomeschool.com/blog/model-collapse) and [How does Synthetic Data train LLMs?](https://outcomeschool.com/blog/synthetic-data-for-llms)
 - DualPipe overlaps computation and communication in training. Why is that overlap the whole game at this scale, and what is the trade-off?
 
 #### Behavioral and Culture
@@ -1246,10 +1247,4 @@
 - Summarize the differences and benefits of the Adam optimizer compared with other methods for neural-network image classification.
   - Answer: [What are Optimizers in Deep Learning? SGD, Momentum, RMSProp, and Adam Explained](https://outcomeschool.com/blog/optimizers-in-deep-learning)
 - A network confuses pugs and pit bulls and some training labels are wrong. How do you modify the model and the data?
-- How do you evaluate a clustering model's effectiveness without pre-labelled groups?
-
-#### Inference, Serving and GPU Performance
-
-- You want to serve a 70B-parameter model on a single 80 GB GPU. Walk me through whether it fits and what single-stream tokens/sec you'd expect.
-  - Answer: [How does Model Quantization work?](https://outcomeschool.com/blog/how-does-model-quantization-work) and [What is KV Cache in LLMs?](https://outcomeschool.com/blog/kv-cache-in-llms) and [How does an LLM use GPU memory?](https://outcomeschool.com/blog/llm-gpu-memory)
--
+- How do you evaluate a clustering model's effectivene

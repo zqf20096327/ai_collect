@@ -24,20 +24,21 @@ OpenCode and Cursor read SQLite via the optional `better-sqlite3` dependency. If
 ## Features
 
 - **Agent selector** — filter the entire dashboard by agent or aggregate across all
-- **Sticky topbar** — animated brand mark, live KPI pills (today cost / today messages / total cost with day-over-day trend), refresh button, section-nav pills with scroll-spy
-- **Today vs All-Time stats** — sessions, messages, tool calls, estimated cost, cache hit rate
+- **Date range** — choose today, the last 7, 30 or 90 calendar days, or all time. The dashboard remembers your choice locally and defaults to 30 days.
+- **Interactive trends** — select cost, tokens, messages or tool calls. Hover over the chart or focus it and use the arrow keys to inspect each day.
+- **Model usage** — rank models by estimated cost, token volume or response count.
 - **Charts & Metrics** — pure inline-SVG (no deps), responsive via `ResizeObserver`:
   - Daily Cost line chart
   - Token Volume stacked bars (input / output / cache read / cache write)
   - Activity by Hour and Weekday bars
   - Agent / Model / Tool distribution donuts
-- **Cache performance** — hit rate, savings vs no-cache baseline (uses the active agent's pricing)
+- **Cache performance** — hit rate, savings vs no-cache baseline (uses each model’s rates with per-agent fallbacks)
 - **Daily cost & cache table** — per-day token breakdown with estimated spend
 - **Tool call analytics** — which tools each agent used most, click any tool for the call list with export
 - **Prompt history** — searchable, project-tabbed, copy-to-clipboard per row
 - **Project activity** — searchable, agent badges, last-active relative time
 - **Collapsible lists** — projects / tools / history / daily-costs start collapsed with a gradient fade and a "Show all" pill (initial caps: 8 / 8 / 25 / 7)
-- **Live OpenRouter pricing** — refreshes per-model rates in the background; env vars override
+- **Live OpenRouter pricing** — refreshes per-model rates in the background and falls back to configured agent rates
 - **Per-agent pricing** — independent rate config per provider via `.env`
 - **Polish** — skeleton shimmer loaders, friendly empty states, sticky table headers, zebra rows, tabular-num alignment, `prefers-reduced-motion` support
 
@@ -65,12 +66,13 @@ The dashboard is plain JSON over HTTP — useful for scripting or integrations.
 | `GET /api/tool-details/:toolName?agent=<name>` | Every call for one tool (Bash command, file path, pattern, etc.) |
 | `GET /api/daily-costs?agent=<name>` | Per-day tokens, cache, cost, and totals |
 | `GET /api/metrics?agent=<name>` | Hourly + weekday buckets, agent/model totals, daily agent cost series |
+| `POST /api/refresh?agent=<name>` | Rescan local logs immediately and return HTTP 204 |
 
-All endpoints accept an optional `agent` query param to scope by adapter name.
+Usage endpoints accept `days=1|7|30|90|all` and default to all time when omitted. They share scans for 30 seconds per agent. Refresh or press **R** to rescan. Daily totals use the server’s local time zone. Codex includes both `sessions` and `archived_sessions`. The server listens on IPv4 loopback only.
 
 ## Requirements
 
-- Node.js 18+
+- Node.js 22+ recommended for SQLite support. JSON-based adapters also work on Node.js 18+
 - One or more of the supported agents installed locally
 - Works on **macOS, Linux, and Windows**. Default data directories are auto-detected per OS.
 
@@ -105,7 +107,7 @@ No install needed — run directly from GitHub:
 npx github:naimjeem/agent-lens
 ```
 
-Then open [http://localhost:3456](http://localhost:3456). The dashboard auto-detects which agents have data on your machine and disables tabs for the rest.
+Then open [http://127.0.0.1:3456](http://127.0.0.1:3456). The dashboard auto-detects which agents have data on your machine and disables tabs for the rest.
 
 ## Local setup
 
@@ -113,16 +115,16 @@ Then open [http://localhost:3456](http://localhost:3456). The dashboard auto-det
 git clone https://github.com/naimjeem/agent-lens.git
 cd agent-lens
 npm install
-cp .env.example .env
+npm test
 ```
 
-Edit `.env` to override data directories or pricing. All paths default to standard locations — usually no edits needed.
+Optionally create `.env` with just the overrides you need from `.env.example`. All paths default to standard locations — usually no edits needed.
 
 ```bash
-node server.js
+npm start
 ```
 
-Open [http://localhost:3456](http://localhost:3456).
+Open [http://127.0.0.1:3456](http://127.0.0.1:3456).
 
 ## Configuration
 

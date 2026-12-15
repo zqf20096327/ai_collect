@@ -51,7 +51,8 @@ Instead of wrapping a terminal emulator as the primary interface, it connects di
 ## What's Supported
 
 ### Mobile-First Chat & Rich Streaming
-- **Native Ingress Web UI**: `100dvh` mobile viewport layout, iOS/Android safe-area insets, zero external CDN dependencies, automatic dark/light theme, and automatic `?v=<hash>` static asset cache-busting.
+- **Native Ingress Web UI**: `100dvh` mobile viewport layout, iOS/Android safe-area insets, zero external CDN dependencies, automatic dark/light color scheme, selectable UI themes (`Default` and optional `Minimal` with bundled local IBM Plex fonts), and automatic `?v=<hash>` static asset cache-busting.
+- **Opt-in browser voice dictation (STT)**: Enable per-device under **Settings → Voice dictation** (off by default) to dictate prompts with live listening indicator, manual pause + 4-second silence auto-stop, and selectable expected language — populates the input box without auto-sending.
 - **Full Markdown rendering**: Headings, tables, blockquotes, horizontal rules, copyable code blocks, and tap-to-copy **`file://` path badges** (`📄 config.yaml`).
 - **Structured agent timeline**:
   - **Live Steps checklist cards**: `update_steps` calls render as an in-place **Steps** card per turn with progress count (`3/3 ✓`) and progress bar.
@@ -63,7 +64,8 @@ Instead of wrapping a terminal emulator as the primary interface, it connects di
 - **Photo & screenshot attachments**: Upload up to 4 images directly from your phone camera/gallery.
 
 ### Session Management & Controls
-- **Full conversation drawer**: Search, resume, **📌 Pin / Unpin**, **✏️ Rename** (inline, persisted in `/data/session_meta.json`), and **Delete** (2-tap inline confirmation via `agy conversations clean --yes <id>`) — with collapsible **Session Controls** and **Tools & Settings** panels to maximize list space.
+- **Full conversation drawer**: Search, resume, **📌 Pin / Unpin**, **✏️ Rename** (inline, persisted in `/data/session_meta.json`), and **Delete** (2-tap inline confirmation via `agy conversations clean --yes <id>`), plus direct **Settings** and **Terminal** links in the drawer footer.
+- **Dedicated Settings screen & default-off permission presets**: Manage default model/effort, session controls, default-off Home Assistant allow-rule presets (`permissions.allow`), MCP servers, plugins, conversation compaction/cleanup, and add-on options — while keeping `allow_turbo_mode` and `enable_terminal_tab` gated in Home Assistant's App Configuration.
 - **Non-blocking background sessions & live badges**: Switching away from and back to a running conversation keeps it working uninterrupted in the background without cancellation, displaying **`● Needs input`** (amber), **`● Working`** (cyan), and **`● Ready`** (green) badges in the drawer and on the **☰** button.
 - **Large-conversation safe loading**: Automatically truncates oversized historical tool outputs (8 KB/field), caps initial `state_sync` frames safely under HA Ingress's ~4 MiB WebSocket limit, and provides on-demand **"Load earlier messages"** pagination while keeping the full session loaded in Antigravity's model context.
 - **Live session controls**: Switch **Model**, **Thinking Level**, and **Execution Mode** (`Default`, `Accept Edits`, `Plan`, plus opt-in **`⚡ Turbo`**), and monitor context window usage.
@@ -72,7 +74,9 @@ Instead of wrapping a terminal emulator as the primary interface, it connects di
 ### Slash Menus & Keyboard Navigation
 - **Full `/` command menu** combining built-in client menus, native `agy` CLI commands, all ACP skills/workflows (`/compact`, `/plan`, `/goal`, `/grill-me`, `/boost`, `/swarm`, `/ha-*`), and HA shortcuts (`/status`, `/debug`, `/reload`, `/toggle`).
 - **Zero-token local menus**:
+  - **`/artifact`** — Browse and preview Markdown, text, and image artifacts produced in the current conversation (tapping artifact `file://` badges in chat also opens them directly).
   - **`/usage`** — Live Quota & Usage modal with progress bars and reset countdowns for Gemini + Claude/GPT limits (`agy usage --json`).
+  - **`/settings`** — Full settings view for `agy` defaults, permission presets, integrations, and add-on options.
   - **`/mcp`**, **`/plugins`**, **`/changelog`**, **`/help`** — Instant scrollable info sheets.
   - **`/model`**, **`/mode`**, **`/conversations`**, **`/new`**, **`/clear`**, **`/terminal`**, **`/restart`** — Direct UI actions.
 - **Full keyboard support**: `↑`/`↓` to navigate the `/` menu, `Enter` to run/insert, `Tab` to autocomplete, and `Esc` to close popovers, modals, or the drawer.
@@ -110,6 +114,22 @@ Click the **Add Repository** badge at the top of this README, or manually add th
    https://github.com/BarYamin/antigravity-mobile-addon
    ```
 3. Install **Antigravity Mobile**, enable **Show in sidebar**, and click **Start**.
+
+### Beta Channel (Early Access)
+New features and fixes are published to the **`beta`** branch first before being promoted to stable (`main`). To test upcoming releases early, add the `#beta` repository URL in Home Assistant:
+
+<p>
+  <a href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FBarYamin%2Fantigravity-mobile-addon%23beta" target="_blank">
+    <img src="https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg" alt="Add the Antigravity Mobile Beta repository to Home Assistant" />
+  </a>
+</p>
+
+```text
+https://github.com/BarYamin/antigravity-mobile-addon#beta
+```
+
+- Installs as **Antigravity Mobile (Beta)** (`stage: experimental`) with its own separate `/data` directory, so you can run it side-by-side alongside Stable without affecting your stable setup.
+- Pulls prebuilt `amd64` and `aarch64` prerelease images from GHCR (`:x.y.z-beta.N` / `:beta`).
 
 ### First-Time Sign-In
 1. Open **Antigravity** from your Home Assistant sidebar.

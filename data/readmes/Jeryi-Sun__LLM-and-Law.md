@@ -75,6 +75,8 @@ This repository tracks papers and resources about large language models (LLMs) i
 
 ## Applications of Large Language Models in Legal Tasks
 
+- Reading the Bench: Forecasting Appellate Outcomes from Judges' Words and Voices with Large Language Models [paper](https://arxiv.org/abs/2612.17521) — Uses speaker-labelled U.S. appellate transcripts and LLM stance labels to study whether oral argument predicts votes and case dispositions. Acoustic signals show associations but add no predictive gain to the transcript model in the held-out-outcome comparison.
+
 - Graph-Based Evidence Retrieval and System 1 Decisions for Insurance Question Answering in Persian and English [paper](https://arxiv.org/abs/2612.15075) — Builds reviewed links between insurance provisions, exclusions, and tables for evidence-grounded RAG on Iranian regulations and Singaporean policy wordings.
 - Automated Arabic Employment Contract Compliance Review under the Saudi Labor Law: The AraEmpCont Dataset and a Comparison of Fine-Tuning, RAG, and Hybrid LLM Approaches [paper](https://arxiv.org/abs/2612.14920) — Supports clause-level Arabic employment-contract review against Saudi Labor Law using fine-tuning, statute retrieval, article citation, and self-critique. Binding decisions remain with legal reviewers.
 - Towards Training Compact Encoders on Large Language Model Annotated Labels to Check Disclosures in Financial Reports [paper](https://arxiv.org/abs/2612.14819) — Uses LLM-derived duty lists and labels to train compact encoders that match German HGB statutory disclosure duties to annual-report note elements without an LLM call at inference.
@@ -476,6 +478,8 @@ This repository tracks papers and resources about large language models (LLMs) i
 
 ## Legal Problems of Large Language Models
 
+- BIAS-LL: Understanding Bias in Legal Natural Language Processing [paper](https://arxiv.org/abs/2612.17473) — Scopes 32 studies using legal language data, including judgments, case summaries and privacy policies, to distinguish dataset reference labels, bias metrics and legal implications. The review covers LLM and other NLP studies; agreement with historical outcomes does not establish fairer treatment.
+
 - AI Agents Are Not Agents: A Research Agenda for Fiduciary Duties and Accountability in AI Delegation [paper](https://arxiv.org/abs/2612.11930) — Reviews 62 selected sources on AI delegation through common-law agency and fiduciary duties, distinguishing user delegation from retained provider control. This is a legal research agenda, not a benchmark, a binding statement of law, or a tested liability allocation.
 
 - CommonsWire: A Maintained, Rights-Checked Corpus of Openly Licensed News in 50 Languages [paper](https://arxiv.org/abs/2612.05772) — Builds a 297,287-article corpus with article-level license and attribution records, source-page provenance and correction/removal history. Included for copyright and dataset provenance; source-page checks are not an independent legal determination or a claim of permission for every downstream use.
@@ -583,10 +587,4 @@ This repository tracks papers and resources about large language models (LLMs) i
 - Large Language Models as Search Engines: Societal Challenges [paper](https://arxiv.org/abs/2512.08946)
 - From Unfamiliar to Familiar: Detecting Pre-training Data via Gradient Deviations in Large Language Models [paper](https://papers.cool/arxiv/2603.04828)
 - TimeMark: A Trustworthy Time Watermarking Framework for Exact Generation-Time Recovery from AIGC [paper](https://papers.cool/arxiv/2604.12216)
-- To See is Not to Learn: Protecting Multimodal Data from Unauthorized Fine-Tuning of Large Vision-Language Model [paper](https://papers.cool/arxiv/2605.14291)
-- Divergence Decoding: Inference-Time Unlearning via Auxiliary Models [paper](https://papers.cool/arxiv/2605.31293)
-- Citation Grounding: Detecting and Reducing LLM Citation Hallucinations via Legal Citation Graphs [paper](https://papers.cool/arxiv/2606.00898)
-- Which Institutional Frameworks Do Chatbots Assume? Auditing Jurisdictional Defaults in Multilingual LLMs [paper](https://papers.cool/arxiv/2606.00333)
-- Measuring & Mitigating Over-Alignment for LLMs in Multilingual Criminal Law Courts [paper](https://papers.cool/arxiv/2606.23375)
-- Who Checks the Citations? Benchmarking Legal Hallucination Detection [paper](https://papers.cool/arxiv/2606.21155)
-- Peeking Inside LLMs: Leveraging I
+- To See is Not to Learn: Prote

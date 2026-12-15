@@ -34,20 +34,20 @@
   <tr>
     <td align="center" width="54%" valign="middle">
       <a href="https://metaso.cn/minimax-h3/?s=KomaSlate">
-        <img src="./doc/metaso.png" alt="秘塔科技 — MiniMax H3 视频生成 API" width="76%" />
+        <img src="./doc/metaso.png" alt="秘塔科技 — 视频生成 API" width="76%" />
       </a>
     </td>
     <td width="46%" valign="middle">
-      <p><a href="https://metaso.cn/minimax-h3/?s=KomaSlate"><strong>MiniMax H3 视频生成 API｜秘塔科技</strong></a></p>
+      <p><a href="https://metaso.cn/minimax-h3/?s=KomaSlate"><strong>视频生成 API｜秘塔科技</strong></a></p>
       <p>
-        秘塔科技提供高性价比的 <strong>MiniMax H3</strong> 视频生成服务：视频生成 1 分钱一秒，8000 张 GPU 支撑服务，比本地部署还便宜
+        <strong>【MiniMax H3】</strong>视频生成 1 分钱一秒，我们准备了 8000 张 GPU 支撑服务，比本地部署还便宜：
       </p>
       <ul>
         <li>768P 低至 0.01 元/秒，1080P 低至 0.016 元/秒</li>
-        <li>支持直出 30 秒视频</li>
-        <li>API 兼容 OpenAI 协议、ComfyUI</li>
+        <li>支持直出 30 秒视频、API 兼容 OpenAI 协议、ComfyUI</li>
       </ul>
-      <p><strong>🎁 <a href="https://metaso.cn/minimax-h3/?s=KomaSlate">通过 KomaSlate 专属链接注册，领取赠送额度及专属优惠</a></strong></p>
+      <p><strong>【HappyWan】</strong>限时折扣：5.8 折！</p>
+      <p><strong>🎁 <a href="https://metaso.cn/minimax-h3/?s=KomaSlate">通过 KomaSlate 专属链接注册，即可领取赠送额度及专属优惠</a></strong></p>
     </td>
   </tr>
   <tr>

@@ -23,18 +23,19 @@ Thanks to **RouterHub** for giving us API access to the models for our [Kimi vs 
 
 ## At a glance
 
-**Kimi K3.1 Pro leads on general capability. DeepSeek 1017 and GLM 5.3 tie for second.** Scores are for the original releases on the same Artificial Analysis index, not the edited checkpoints. Click a model for benchmarks, specs and its exact downloads.
+**Kimi K3.1 Pro leads the Artificial Analysis snapshot.** Scores are for the original releases. See [DeepSeek 1214 vs 1017](comparisons/deepseek-1214-vs-1017.md) for DeepSeek's benchmark results.
 
 <!-- quick-rank:start -->
 
-| Rank / slot | Model profile | Score | Abliterated downloads |
+| Spot | Model profile | Artificial Analysis score | Downloads / access |
 |--:|:--|--:|:--|
 | 1 | **[Kimi K3.1 Pro](models/kimi-k3.1-pro-abliterated/README.md)** | **47** | [MXFP4](models/kimi-k3.1-pro-abliterated/README.md#downloads) |
-| 2 | **[DeepSeek V4.1 Flash 1017 (Max)](models/deepseek-v4.1-flash-1017-abliterated/README.md)** | **32** | [FP8 + FP4 · GGUF · MLX](models/deepseek-v4.1-flash-1017-abliterated/README.md#downloads) |
-| 2 | **[GLM 5.3 (Max)](models/glm-5.3-abliterated/README.md)** | **32** | [Safetensors · GGUF](models/glm-5.3-abliterated/README.md#downloads) |
-| 4 | **[GLM 5.3 Flash (Max)](models/glm-5.3-flash-abliterated/README.md)** | **28** | [FP8 · MXFP4 · GGUF · MLX](models/glm-5.3-flash-abliterated/README.md#downloads) |
-| 5 | **[Gemma 4 26B A4B (Reasoning)](models/gemma-4-26b-uncensored/README.md)** | **4** | [BF16 · GGUF · NVFP4 · MLX](models/gemma-4-26b-uncensored/README.md#downloads) |
-| 6 | **[Amazon Ergo](models/amazon-ergo/README.md)** | - | To be tested |
+| 2 | **[DeepSeek V4.1 Flash 1214](models/deepseek-v4.1-flash-1214-uncensored/README.md)** | - | [FP8](models/deepseek-v4.1-flash-1214-uncensored/README.md#downloads) |
+| 3 | **[DeepSeek V4.1 Flash 1017 (Max)](models/deepseek-v4.1-flash-1017-abliterated/README.md)** | **32** | [FP8 + FP4 · GGUF · MLX](models/deepseek-v4.1-flash-1017-abliterated/README.md#downloads) |
+| 4 | **[GLM 5.3 (Max)](models/glm-5.3-abliterated/README.md)** | **32** | [Safetensors · GGUF](models/glm-5.3-abliterated/README.md#downloads) |
+| 5 | **[GLM 5.3 Flash (Max)](models/glm-5.3-flash-abliterated/README.md)** | **28** | [FP8 · MXFP4 · GGUF · MLX](models/glm-5.3-flash-abliterated/README.md#downloads) |
+| 6 | **[Gemma 4 26B A4B (Reasoning)](models/gemma-4-26b-uncensored/README.md)** | **4** | [BF16 · GGUF · NVFP4 · MLX](models/gemma-4-26b-uncensored/README.md#downloads) |
+| 7 | **[Amazon Ergo](models/amazon-ergo/README.md)** | - | To be tested |
 
 <!-- quick-rank:end -->
 
@@ -50,7 +51,7 @@ Thanks to **RouterHub** for giving us API access to the models for our [Kimi vs 
 |:--|:--|
 | Local roleplay, character chat or fiction | [Gemma 4 26B](models/gemma-4-26b-uncensored/README.md#what-its-good-for) |
 | Research, long documents or frontend planning | [Kimi K3.1 Pro](models/kimi-k3.1-pro-abliterated/README.md#what-its-good-for) |
-| Coding and batch work on a budget | [DeepSeek 1017](models/deepseek-v4.1-flash-1017-abliterated/README.md#what-its-good-for) |
+| Coding and batch work on a budget | [DeepSeek 1214](models/deepseek-v4.1-flash-1214-uncensored/README.md#what-its-good-for) · [DeepSeek 1017](models/deepseek-v4.1-flash-1017-abliterated/README.md#what-its-good-for) |
 | Multi-file debugging and terminal-heavy development | [GLM 5.3](models/glm-5.3-abliterated/README.md#what-its-good-for) |
 | Defensive cybersecurity: code review, patch review and triage | [Kimi K3.1 Pro](models/kimi-k3.1-pro-abliterated/README.md#what-its-good-for) · [GLM 5.3](models/glm-5.3-abliterated/README.md#what-its-good-for) · [Cyber benchmarks](RANKINGS.md#defensive-cybersecurity-cwe-bench) |
 | Everyday coding and documentation | [GLM 5.3 Flash](models/glm-5.3-flash-abliterated/README.md#what-its-good-for) |
@@ -62,7 +63,7 @@ Thanks to **RouterHub** for giving us API access to the models for our [Kimi vs 
 
 | Family | Model profiles | Downloads |
 | :-- | :-- | :-- |
-| **[DeepSeek](families/deepseek/README.md)** | [V4.1 Flash 1017 Abliterated](models/deepseek-v4.1-flash-1017-abliterated/README.md) · [V4.1 Flash Abliterated](models/deepseek-v4.1-flash-abliterated/README.md) | [FP8 + FP4 · GGUF · MLX](families/deepseek/README.md) |
+| **[DeepSeek](families/deepseek/README.md)** | [1214 Uncensored](models/deepseek-v4.1-flash-1214-uncensored/README.md) · [1017 Abliterated](models/deepseek-v4.1-flash-1017-abliterated/README.md) · [V4.1 Flash Abliterated](models/deepseek-v4.1-flash-abliterated/README.md) | [FP8 + FP4 · GGUF · MLX](families/deepseek/README.md) |
 | **[GLM](families/glm/README.md)** | [GLM 5.3 Abliterated](models/glm-5.3-abliterated/README.md) · [GLM 5.3 Flash Abliterated](models/glm-5.3-flash-abliterated/README.md) | [FP8 · MXFP4 · GGUF · MLX](families/glm/README.md) |
 | **[Kimi](families/kimi/README.md)** | [Kimi K3.1 Pro Abliterated](models/kimi-k3.1-pro-abliterated/README.md) | [MXFP4](models/kimi-k3.1-pro-abliterated/README.md#downloads) |
 | **[Gemma](families/gemma/README.md)** | [Gemma 4 26B Uncensored](models/gemma-4-26b-uncensored/README.md) | [BF16 · GGUF · NVFP4 · MLX](families/gemma/README.md) |
@@ -82,6 +83,7 @@ Gemma 4 26B QAT and Qwen3.8 27B have 4-bit GGUF files around **14 to 17 GB**. Th
 
 | Compare | Short answer |
 |:--|:--|
+| [DeepSeek V4.1 Flash 1214 vs 1017](comparisons/deepseek-1214-vs-1017.md) | DeepSeek reports 61.1 vs 39.2 on Terminal-Bench 4.1 for the original releases. See the 1214 Hugging Face listing and API IDs. |
 | [Kimi K3.1 Pro vs DeepSeek 1017](comparisons/kimi-vs-deepseek.md) | Kimi leads the Intelligence Index and Arena frontend snapshot. DeepSeek costs less per Artificial Analysis task. |
 | [GLM 5.3 vs GLM 5.3 Flash](comparisons/glm-vs-flash.md) | GLM 5.3 scores 66.9 vs 63.4 on published DeepSWE v1.1; Flash is the cheaper hosted listing. |
 | [GLM 5.3 vs DeepSeek 1017](comparisons/glm-vs-deepseek.md) | Tied at 32 overall at Max effort. GLM leads Terminal-Bench 4.1; DeepSeek leads FrontierCode-AA 2.0. |

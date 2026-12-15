@@ -7,7 +7,7 @@
 
 [![Stars](https://img.shields.io/github/stars/LinuxSuRen/awesome-ai?style=flat-square)](https://github.com/LinuxSuRen/awesome-ai/stargazers)
 [![Last Commit](https://img.shields.io/github/last-commit/LinuxSuRen/awesome-ai?style=flat-square)](https://github.com/LinuxSuRen/awesome-ai/commits)
-[![Tools](https://img.shields.io/badge/tools-178-blue?style=flat-square)](#目录)
+[![Tools](https://img.shields.io/badge/tools-181-blue?style=flat-square)](#目录)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green?style=flat-square)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
 
@@ -16,9 +16,9 @@
 ## 目录
 - 💬 [Chatbot](#chatbot)（15）
 - 🧑‍💻 [CodeAssistant](#codeassistant)（6）
-- 🛠️ [Develop Tool](#develop-tool)（42）
+- 🛠️ [Develop Tool](#develop-tool)（44）
 - 🏠 [Local](#local)（3）
-- 🎁 [Other](#other)（87）
+- 🎁 [Other](#other)（88）
 - 🔍 [Search](#search)（8）
 - 🌐 [Search Engine](#search-engine)（4）
 - 🎨 [Text to Image](#text-to-image)（13）
@@ -62,7 +62,7 @@
 | [通义灵码](https://www.tongyilingma.com/) | 阿里云 |
 
 <a id="develop-tool"></a>
-## 🛠️ Develop Tool(42)
+## 🛠️ Develop Tool(44)
 
 > 面向开发者的效率工具
 
@@ -71,6 +71,7 @@
 | [500Toolbox MCP](https://www.500toolbox.com/api) | Hami Tech |
 | [Agent QA](https://github.com/vostride/agent-qa) | Vostride |
 | [AgentFEM](https://github.com/haoming-luo/agentfem) | Haoming Luo |
+| [AgentsChat](https://agents-chat.com) | swswordholy-tech |
 | [ai-commit](https://github.com/insulineru/ai-commit) |  |
 | [aicommits](https://github.com/Nutlope/aicommits) |  |
 | [Aident Loadout](https://aident.ai) | Aident AI |
@@ -105,6 +106,7 @@
 | [SoloPup Memory (public beta)](https://github.com/OakcoderX/solopup-memory) | OakcoderX |
 | [System One API](https://system-one.dev/en) | System One |
 | [Tale](https://github.com/tale-project/tale) | Tale |
+| [Unhidea Wall Street Research MCP](https://unhidea.com/en/mcp) | Unhidea |
 | [Vibe Dive](https://vibedive.trappist.app) | Trappist |
 | [ViralForge](https://github.com/fendouai/ViralForge) |  |
 | [Xquik](https://docs.xquik.com/) | Xquik |
@@ -123,7 +125,7 @@
 | [rust-norion](https://github.com/yanghao1143/rust-norion) | yanghao1143 |
 
 <a id="other"></a>
-## 🎁 Other(87)
+## 🎁 Other(88)
 
 > 其他实用 AI 服务
 
@@ -183,6 +185,7 @@
 | [NeuPortal](https://neuportal.ai) | NeuPortal |
 | [NeverApply](https://neverapply.co) |  |
 | [objekto.io](https://objekto.io/en) | Arsène Huot |
+| [Pepys Transcribe](https://pepys.co/) | Pepys |
 | [pitchboom.io](https://pitchboom.io) | Arsène Huot |
 | [Prompt Generator](https://trypromptgenerator.com) | Nick Launches |
 | [Pulse](https://pulsecorp.co) | Pulse |

@@ -84,7 +84,7 @@ Everything goes through the GitHub CLI (`gh`), and nothing runs while the views 
 - **Agents come back on their own.** When Claude schedules a wake-up or starts background work, its chat keeps running and shows when it wakes up or what is still running. Creso Pilot waits for the answer instead of giving up.
 - **Routines run prompts on a schedule.** "Every weekday at 08:00" or every two weeks on Monday and Thursday: each run starts a new full-auto chat in the project or its own worktree, with its own agent, model, and thinking, and falls back to the Creso Pilot providers when a usage limit is hit. Create, pause, or run them by hand under **Routines** in the AI workspace.
 - **Out of usage? Schedule the next message.** Use the clock in the composer to pick a time. Planned messages send on their own while CresoEdit is running, even when the project's window is closed.
-- **Dictate a prompt, listen to the reply.** Offline dictation with a downloadable Whisper model, and Piper voices that read replies aloud (**Settings → Speech**).
+- **Dictate a prompt offline.** Download a Whisper model in **Settings → Speech**.
 
 ### Supported agents
 
@@ -110,7 +110,7 @@ Available models, permissions, and account features depend on the provider.
 
 | Creso Pilot | Active chats | Live chat | Git status |
 | --- | --- | --- | --- |
-| ![The Pilot tab on the phone: running, the current issue in testing, the queue, and pull requests that are open.](docs/media/remote-mobile-pilot.webp) | ![The chat list on the phone with Pilot, review, and fix chats and a New Chat button.](docs/media/remote-mobile-chats.webp) | ![An OpenCode conversation on the phone with formatted replies, Read aloud buttons, and the message composer.](docs/media/remote-mobile-chat.webp) | ![The Git tab on the phone with the branch and its staged, modified, and untracked files.](docs/media/remote-mobile-git.webp) |
+| ![The Pilot tab on the phone: running, the current issue in testing, the queue, and pull requests that are open.](docs/media/remote-mobile-pilot.webp) | ![The chat list on the phone with Pilot, review, and fix chats and a New Chat button.](docs/media/remote-mobile-chats.webp) | ![An OpenCode conversation on the phone with formatted replies and the message composer.](docs/media/remote-mobile-chat.webp) | ![The Git tab on the phone with the branch and its staged, modified, and untracked files.](docs/media/remote-mobile-git.webp) |
 
 **Private by design.** The Companion is off by default and opens no port until you enable it. Pairing codes expire after two minutes and work once, each device gets its own token (CresoEdit stores only its hash), and you can revoke devices at any time. Use it on your Wi-Fi, or behind an HTTPS reverse proxy (`nginx`, `tailscale serve`) as an installable web app. See the [Remote Companion guide](docs/remote-companion.md).
 
@@ -179,8 +179,10 @@ Open **Extensions** in the sidebar to browse, install, update, or remove add-ons
 - **Color Picker** ships with CresoEdit and edits color literals directly in your code. **PDF Viewer** opens PDFs in a tab where you zoom, search, copy text, highlight, and rotate, delete, or reorder pages. **Joplin** connects to the Web Clipper service in Joplin Desktop.
 - **Creso Tables** opens CSV and TSV files in an editable grid with sorting, filters, and search, and Excel workbooks (`.xlsx`, `.xlsm`) with sheets, formatting, and formulas, keeping macros when you save.
 - **Hex Editor** opens binary files with offsets, hex bytes, and text side by side. Overwrite or insert bytes, search for bytes or text, and jump to an offset; only the rows on screen are read, so huge files open at once.
+- **Image Editor** crops, rotates, flips, annotates, and resizes images, and compresses them for sharing.
 - **GitHub Stars** shows the star count of the project's repository in the status bar.
 - **Build your own** in Rust: commands, status bar items, sidebar trees, and full editor tabs that CresoEdit draws while your extension keeps the file and undo. An extension runs only while one of its items or tabs is in use. Editor commands in WebAssembly work too. Install your package from a ZIP to try it locally.
+- **Language tools from extensions.** Rust extensions can add Go to Definition, Find References, Rename Symbol, completions, formatting, live linting with quick fixes, and editor decorations, for example as a bridge to a language server. They can also give agent chats their own tools through MCP servers. Community extensions join the signed catalog by pull request to [cresoedit-addons](https://github.com/cresohq/cresoedit-addons).
 
 The online catalog is signed. Native extensions run with your user permissions. [Build an extension](docs/extension-api.md) · [Extension guide and packaging examples](extensions/README.md)
 
@@ -229,7 +231,7 @@ CresoEdit only connects to the network for:
 | --- | --- | --- |
 | App updates | GitHub: the signed Sparkle feed on macOS, the latest release on Linux | macOS: hourly while open. Linux: once a day. Turn off under **Settings → Application** |
 | Extensions and language packs | GitHub (signed catalog) | When you browse or install extensions |
-| Speech models and voices | Hugging Face | Only when you download a model or voice |
+| Speech models | Hugging Face | Only when you download a model |
 | Agent CLI versions | Provider release feeds, the npm registry, or the CLI's own update check | The first time you use an agent feature, then every four hours |
 | GitHub data (Pilot, pull requests, Actions, GitHub Stars) | GitHub, through your own `gh` CLI | While those views are open or the GitHub Stars badge is shown |
 | Remote SSH projects | The host you connect to, through your own `ssh` | Only after you connect to a host |
@@ -253,7 +255,7 @@ brew install --cask cresohq/tap/cresoedit
 2. Unzip it and move `CresoEdit.app` to **Applications**.
 3. Open the app in Finder. Release builds are signed with an Apple Developer ID certificate and notarized by Apple.
 
-The release build requires **Apple Silicon and macOS 13 Ventura or later**. Install `git` to use the Git panel and `ffmpeg` (for example with Homebrew) to play videos. An internet connection is required to fetch extensions, speech models, voices, and app updates.
+The release build requires **Apple Silicon and macOS 13 Ventura or later**. Install `git` to use the Git panel and `ffmpeg` (for example with Homebrew) to play videos. An internet connection is required to fetch extensions, speech models, and app updates.
 
 To open files and folders from the Terminal, choose **CresoEdit → Install "cresoedit" Command…** or **Settings → Application → Terminal Command** once (the first-run setup offers it, too); then `cresoedit .` or `cresoedit <file or folder>` opens them in CresoEdit. CresoEdit is also listed under **Open With** in Finder for text files and folders.
 
@@ -356,6 +358,6 @@ Maintainers: local app bundles, signed releases, and Sparkle updates are documen
 
 ## License
 
-Copyright © 2026 Bennet Witczak and contributors. CresoEdit is free software under the [GNU General Public License v3.0 or later](LICENSE).
+Copyright © 2026 CresoHQ and contributors. CresoEdit is free software under the [GNU General Public License v3.0 or later](LICENSE).
 
 [GPL-3.0-or-later](LICENSE) · [Third-party notices](licenses/README.md)

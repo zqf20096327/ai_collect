@@ -18,7 +18,8 @@
 - **Multi-repo Workspaces** - group sibling repositories (e.g. microservices) under one workspace via `gitRoots`; Git pane shows a repo switcher above the tabs, and a dedicated Bulk sub-tab runs Fetch all / Pull all (ff-only) across every repo with per-row status. Single-repo behavior is unchanged when `gitRoots` is empty or has a single entry.
 - **Azure DevOps PR Review** - browse pull requests, review changes with AI agents, and publish updates — see the [Azure DevOps review guide](docs/azure-devops-review.md)
 - **GitHub PR Review** - browse pull requests, review changes with AI agents, and publish updates — see the [GitHub review guide](docs/github-pr-review.md)
-- **GitLab MR Review** - browse merge requests on GitLab.com or self-managed GitLab, review changes, discussions and pipelines with AI agents, and publish updates — see the [GitLab review guide](docs/gitlab-mr-review.md)
+- **GitLab** - search, follow and review merge requests on GitLab.com or self-managed GitLab, track changes since your last review, work with issues, inspect project pipelines, and give agents or automations GitLab tools. [GitLab guide](docs/gitlab-mr-review.md)
+- **Gitea PR Review** - browse pull requests, issues, repository projects and Actions on a Gitea instance, and review changes with AI agents. See the [Gitea review guide](docs/gitea-pr-review.md).
 - **Jira** - search issues and boards in Jira Cloud or Data Center, comment and change status, and start development on an issue in a new branch workspace with an AI agent — see the [Jira guide](docs/jira.md)
 - **Working in isolation** - run a workspace's AI agents in a sandbox that cannot read your home folder or reach the network except through strIDEterm — see the [isolation guide](docs/agent-isolation.md)
 - **Agent Task Runner** - supervise coding tasks with Worker and Judge agents from supported AI coding tools — see the [Agent Task Runner guide](docs/agent-task-runner.md)
@@ -34,14 +35,14 @@
   - Audio ding when focused, system notification when in background
   - OSC 133 shell integration (auto-injected for bash/zsh/PowerShell) for instant detection
   - Silence-based heuristics for AI agents with configurable timing
-  - Optional notification hooks for [Claude Code](https://docs.anthropic.com/en/docs/claude-code/hooks), [Gemini CLI](https://geminicli.com/docs/hooks/), [Codex CLI](https://developers.openai.com/codex/hooks), and GitHub Copilot CLI, plus a native [OpenCode plugin](https://opencode.ai/docs/plugins/) — one click in Settings enables instant idle/waiting alerts. Codex requires v0.121.0+ on Windows; Copilot requires v1.0.32+.
+  - Optional notification hooks for [Claude Code](https://docs.anthropic.com/en/docs/claude-code/hooks), [Gemini CLI](https://geminicli.com/docs/hooks/), [Codex CLI](https://developers.openai.com/codex/hooks), and GitHub Copilot CLI, plus a native [OpenCode plugin](https://opencode.ai/docs/plugins/) — configure each provider in **Settings → Agent hooks** for instant idle and waiting alerts. Codex requires v0.121.0+ on Windows; Copilot requires v1.0.32+.
   - **Questions are told apart from idle waiting**: a permission prompt, an `AskUserQuestion`, an MCP elicitation dialog or a background session needing input raises a distinct `question` alert — its own icon, its own three-tone sound, a toast that does not disappear on its own, text saying _what_ is being approved ("Bash: chmod +x deploy.sh"), and a separate Telegram filter. Plain `idle_prompt` (the agent stopped talking) stays the quieter `waiting`
   - **Optional auto-approve with an audit trail** (Claude Code, off by default): strIDEterm can answer tool permission prompts for you so the agent does not stop at them. A request Claude's sandbox blocks for network access is the exception: it reaches strIDEterm with no way to answer it, so its prompt still appears. Every decision is recorded in SQLite, shown in the searchable Approvals tab of the notification panel, added silently to the Notification Center and optionally forwarded to Telegram — and if the record cannot be written, the approval does not happen. `AskUserQuestion`, `ExitPlanMode`, task workspaces and any session that cannot prove it belongs to a terminal this instance spawned are never auto-approved, and the setting cannot be switched on from a remote client
-  - Tunable per user via settings or environment variables
+  - Tune notification sources and timing in **Settings → Notifications** or use environment variables.
 - **Keyboard Shortcuts** - navigate workspaces, tabs, windows, and the grid entirely from the keyboard — see the [shortcut reference](#keyboard-shortcuts) below
 - **Light/Dark Theme** - full theme support including terminal colors and title bar
 - **Drag & Drop** - reorder workspaces and tabs by dragging
-- **Mobile-Responsive Remote UI** - the web client served by the remote-access server adapts to phone-width viewports: the workspace sidebar, Git pane chrome, Azure DevOps / GitHub / GitLab PR inbox and review panes, and per-tab actions all collapse into popovers and full-width controls so you can drive a workspace from a phone over LAN or a Cloudflare tunnel
+- **Mobile-Responsive Remote UI** - the web client served by the remote-access server adapts to phone-width viewports: the workspace sidebar, Git pane chrome, Azure DevOps / GitHub / GitLab / Gitea PR inbox and review panes, and per-tab actions all collapse into popovers and full-width controls so you can drive a workspace from a phone over LAN or a Cloudflare tunnel
 - **Select Text by Touch** - a long press in the terminal (or the ⿴ control on any touch device, or **Select text** in the mobile input bar's ⋯ menu) opens a snapshot of the visible screen as plain text. Select words and ranges with the phone's own handles and copy with **Copy selection**, **Copy all**, or the system Copy menu — the snapshot holds still while the PTY keeps writing and a TUI keeps repainting. **Include earlier output** re-takes it with up to 500 lines of scrollback
 - **Free and hosted features** — local terminals, workspaces, agents, LAN access, and Cloudflare Quick Tunnel are free and work without an account. Hosted Mobile companion services require a subscription. See [strIDEterm Mobile](https://strideterm.com/mobile/) and the [account and billing guide](docs/account-and-billing.md) for setup and plan management.
 
@@ -177,7 +178,25 @@ All state is stored in `~/.strideterm/`:
 - `logs/` - structured application logs (winston, configurable level)
 - `plugins/` - user plugins directory
 
-Settings are accessible via the gear icon in the sidebar (General, Tab Templates, Git, SSH, Telegram, About). Notification timing and agent-hook setup live inside the **General** tab. For GitHub builds, strIDEterm checks for new releases on startup and shows a sidebar notification when one is available.
+### Settings
+
+Open **Settings** with the gear in the sidebar. Select **Terminal**, **Isolation**, **Jira** or **SSH** to reveal its pages. In a narrow window, the section picker lists each page by its full name, such as **SSH hosts**.
+
+| Sidebar group     | Where to go                                                                                                                                                                                                                                    |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Preferences       | **Appearance**, **Terminal** (Font size, File links, Image paste), **Git**, **Tab templates**, **Notifications**                                                                                                                               |
+| Agents            | [Isolation](docs/agent-isolation.md) (Settings, [Registries](docs/agent-isolation.md#private-package-registries)), [Agent hooks](#agent-notification-hooks), [Automations](docs/automations.md#pause-all-automations)                          |
+| Integrations      | [Jira](docs/jira.md) (Connections, Comments, Attachments), [GitHub](docs/github-pr-review.md), [GitLab](docs/gitlab-mr-review.md), [Gitea](docs/gitea-pr-review.md), [Azure DevOps](docs/azure-devops-review.md), [Telegram](docs/telegram.md) |
+| Access & security | [SSH](docs/ssh.md) (Settings, Hosts, Keys), [Remote access](#remote-access), [Credentials](docs/ssh.md#protect-saved-credentials)                                                                                                              |
+| Application       | **Diagnostics** for logs and notification metrics, [About](docs/updating.md) for version details, updates and project links                                                                                                                    |
+
+Preferences save as you edit. **Saved** appears briefly after a successful change. Switching pages or returning to the workspace waits for pending changes. If a write fails, your edit stays on the page and you can choose **Retry**. For a new [SSH host](docs/ssh.md), open **Settings → SSH → Hosts**, choose **+ Add host**, enter the connection details and select **Save host** at the bottom of the form.
+
+To add a [GitHub](docs/github-pr-review.md#connect-github), [GitLab](docs/gitlab-mr-review.md#connect-gitlab), [Gitea](docs/gitea-pr-review.md#connect-gitea) or [Azure DevOps](docs/azure-devops-review.md#connect-azure-devops) connection, choose the provider under **Settings → Integrations** and select **Add connection**. You can also manage connections in the provider's workspace. To change a stored token, open **Settings → Credentials** and choose **Change** on the matching entry.
+
+On a paired phone, the section picker includes Appearance, Terminal, About, and Automations when supported by the host. Appearance applies to that WebView. Browsers and phones connected to the same desktop share its remote terminal font size.
+
+For GitHub builds, strIDEterm checks for new releases on startup and shows a sidebar notification when one is available.
 
 ### Multiple Instances (Custom Data Directory)
 
@@ -214,14 +233,15 @@ STRIDETERM_DISABLE_WEBGL=1 strideterm
 
 ## Remote Access
 
-For remote access, we recommend installing strIDEterm using the pre-built installers above. Open **Remote Access** in the app and choose a connection:
+For remote access, we recommend installing strIDEterm using the pre-built installers above. In **Settings → Remote access**, choose **Open** next to the connection you want to manage.
 
 - **Mobile** — pair the [strIDEterm mobile app](https://strideterm.com/mobile/) with your desktop. Sessions through the managed relay are end-to-end encrypted between your phone and desktop.
-- **LAN** — connect a browser on the same trusted local network.
-- **Cloudflare** — create a temporary public Quick Tunnel without configuring port forwarding; share its link with the device you want to use.
-- **VPS / Custom** — use your own VPS, reverse proxy, or domain for a public connection.
+- **Desktops — hosting** — let another computer [attach profiles](docs/attach-profiles.md) from this one.
+- **Browser** — choose **LAN** for the same trusted local network, **Cloudflare** for a temporary Quick Tunnel, or **VPS / Custom** for your own server or domain. If strIDEterm cannot find cloudflared, select **Cloudflare**, enter the **cloudflared path** and choose **Use path**.
 
-Keep shared links private because they include your access token. LAN connections are not encrypted.
+For a LAN QR code, open **Browser**, select **LAN** and choose **Enable browser sharing** if sharing is off. Check **Allow access from other devices on the network**. The QR code appears when the server is running and has a LAN address. If the port is in use, [choose a different port](docs/development.md#browser-sharing-port) and restart strIDEterm.
+
+Keep shared links and QR codes private because they include your access token. If you expose one, select **Regenerate token** and use the new link. LAN connections are not encrypted.
 
 ## Telegram Bot
 
@@ -229,7 +249,7 @@ strIDEterm can forward workspace alerts to a Telegram chat and let you reply to 
 
 1. Talk to **[@BotFather](https://t.me/BotFather)** in Telegram → `/newbot` → copy the token
 2. Send `/start` to your new bot from your account
-3. Open **Settings → Telegram**, paste the token, click **Detect** to find the chat, save
+3. Open **Settings → Telegram**, choose **+ Add connection**, paste the token, select **Detect chat**, then **Verify and add connection**.
 
 The Telegram tab in the notification panel shows each connection's status, poll interval, and forward filter at a glance, with a one-click **Configure** shortcut. From the bot, `/menu` is the recommended entry point on mobile — it gives one-tap access to status, new task, screenshot, workspaces, and help.
 
@@ -254,13 +274,14 @@ strIDEterm's built-in MCP servers give supported AI agents access to app capabil
 
 - **Task orchestration** — supported AI agents can prepare and monitor coding tasks; strIDEterm asks you to approve the task before it starts.
 - **Automations** — agents with task tools enabled can manage automations belonging to their current workspace; their changes appear in Notification Center.
-- **Pull-request review** — AI agents can help inspect and respond to pull requests and merge requests in Azure DevOps, GitHub and GitLab review workspaces.
+- **Pull-request review** — AI agents can help inspect and respond to pull requests and merge requests in Azure DevOps, GitHub, GitLab and Gitea review workspaces.
+- **Gitea** — with workspace opt-in, agents can read and update issues, pull requests and Actions through the profile's Gitea connections. See the [Gitea agent tools](docs/gitea-pr-review.md#agent-tools).
 - **SSH commands** — supported AI agents can run commands on saved SSH hosts from a terminal.
 - **Jira** — in workspaces where you allow it, AI agents can read Jira issues and boards and propose comments for you to post.
 
 ## Agent Notification Hooks
 
-strIDEterm integrates with each supported agent CLI's hook system so you get instant alerts when an agent finishes a turn or needs input — no polling, no silence timers. One-click setup per provider in **Settings → General** (under _Agent notification hook_):
+strIDEterm integrates with each supported agent CLI's hook system so you get instant alerts when an agent finishes a turn or needs input — no polling, no silence timers. In **Settings → Agent hooks**, enable **Agent notification hook** and choose **Configure** for each provider you use.
 
 | Provider       | Config location                                                             | Events registered                                                                 | Notes                                                                                                                                                                                                                                                                                                                                                    |
 | -------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -300,7 +321,8 @@ Built-in plugins (under `plugins/`):
 
 - **Azure DevOps** — workspace template for the Azure DevOps PR inbox
 - **GitHub** — workspace template for the GitHub PR inbox
-- **GitLab** — workspace template for the GitLab merge request inbox
+- **GitLab** — workspace template for merge requests, issues and project pipelines
+- **Gitea** — workspace template for the Gitea pull request and issue inbox
 - **Docker Ops** — container management workspace
 - **System Monitor** — system dashboard
 

@@ -9,7 +9,7 @@
 <p align="center">Capture requests, send clear quotes, follow up consistently, and invoice accepted work — with AI assistance that never overrules the owner.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Next.js-16.4-black" alt="Next.js 16.4" />
+  <img src="https://img.shields.io/badge/Next.js-16.5-black" alt="Next.js 16.5" />
   <img src="https://img.shields.io/badge/React-19-61dafb" alt="React 19" />
   <img src="https://img.shields.io/badge/Node-%3E%3D24-339933" alt="Node 24 or newer" />
   <img src="https://img.shields.io/badge/License-AGPL--3.0-blue" alt="AGPL-3.0-only" />
@@ -40,13 +40,13 @@ defaults to Cloud for backward compatibility.
 
 ## Screenshots
 
-![Requo landing page and dashboard preview](public/screenshots/landing.png)
+![Requo landing page and dashboard preview](docs/assets/screenshots/landing.png)
 
 | Business dashboard | Inquiries inbox |
 | --- | --- |
-| ![Business dashboard with analytics and priority queue](public/screenshots/dashboard-home.png) | ![Inquiries inbox with status tracking](public/screenshots/inquiries.png) |
+| ![Business dashboard with analytics and priority queue](docs/assets/screenshots/dashboard-home.png) | ![Inquiries inbox with status tracking](docs/assets/screenshots/inquiries.png) |
 
-![Customer-facing public quote page with accept and sign](public/screenshots/public-quote.png)
+![Customer-facing public quote page with accept and sign](docs/assets/screenshots/public-quote.png)
 
 ## Who It's For
 
@@ -82,14 +82,14 @@ No dispatch/job management, general calendar or crew scheduling, mobile app, mar
 
 | Area | Implementation |
 | --- | --- |
-| Runtime | Node.js 24+, Next.js 16.4.2 App Router, React 19, TypeScript (strict) |
+| Runtime | Node.js 24+, Next.js 16.5.0 App Router, React 19, TypeScript (strict) |
 | UI | React Server Components by default, Tailwind CSS v4, shadcn/ui, Radix UI |
 | Data | PostgreSQL, Drizzle ORM, `postgres-js`; committed SQL migrations under `drizzle/` |
 | Identity | Better Auth (Drizzle adapter) — the only identity provider; every business query is `businessId`-scoped |
 | Storage / realtime | Supabase private storage (via authenticated server routes) and realtime notification plumbing |
 | Email | Resend, with Mailtrap then Brevo fallbacks |
-| AI | Vercel AI SDK with capacity-aware free-tier-first routing (Groq, Gemini, Cloudflare Workers AI, NVIDIA NIM, OpenRouter; NVIDIA hosted NIM is a documented production exception). Self-hosted installations can prepend any OpenAI-compatible provider with `AI_CUSTOM_BASE_URL` + `AI_CUSTOM_MODEL`. |
-| Background work | Inngest (local Dev Server) plus Vercel Cron route handlers |
+| AI | AI SDK with capacity-aware free-tier-first routing (Groq, Gemini, Cloudflare Workers AI, NVIDIA NIM, OpenRouter; NVIDIA hosted NIM is a documented production exception). Self-hosted installations can prepend any OpenAI-compatible provider with `AI_CUSTOM_BASE_URL` + `AI_CUSTOM_MODEL`. |
+| Background work | Inngest (local Dev Server) plus Worker cron-trigger route handlers |
 | Billing | Requo Cloud only: Polar subscriptions/checkout and PayMongo QR Ph; role authorization stays separate from plan entitlement, enforced server-side |
 
 ## Quick Start

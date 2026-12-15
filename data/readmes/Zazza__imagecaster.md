@@ -2,7 +2,7 @@
 
 **A desktop app that turns a plain-language description into a finished image — on your own graphics card.**
 
-[Русский](README-ru.md) · [Changelog](CHANGELOG.md) · [Releases](https://github.com/Zazza/imagecaster/releases) · [Imagecaster Server](https://github.com/Zazza/imagecaster-server)
+[Русский](README-ru.md) · [Changelog](CHANGELOG.md) · [Releases](https://github.com/Zazza/imagecaster/releases) · [Imagecaster Server](https://github.com/Zazza/imagecaster-server) · [Articles and guides](https://samotoy.ru/projects/imagecaster/)
 
 Stable Diffusion can do a lot, but every image means hand-tuning: model, sampler, CFG, LoRA weights, tags. Node editors can do everything, but you wire the graph yourself. Imagecaster is simpler: pick a style, describe the scene in any language, get the image. A local language model writes the prompt; the technical settings live in the style.
 
@@ -58,11 +58,15 @@ They can run on one computer, or the server can live on another machine on your 
 - **Custom** — assemble a chain right on the page: per-step style, denoise and LoRAs; run it or save it as a workflow.
 - Style tuning, direct prompts, resolution and seed series. Drop a photo onto the page to remix it.
 
+**Stylist** — select a finished frame, click **Edit frame**, and describe the change. A local vision model first prepares the instruction from the source photo; Klein then creates a separate variant in the source photo’s folder and inherits its face-swap setting. Any variant can be edited again. The original remains; generative editing may also change other details slightly.
+
 **Post-Process** — cards applied to a photo, one or a batch:
+
+**12. Settings** selects one editor (FLUX.2 Klein, FLUX.3 Klein, Qwen-Image 2.1, or Moss) and LoRAs for editing, try-on, objects, repair, effects, and recipes. Each editor family remembers its own LoRAs. Running batches and recipes retain the settings captured at launch. Remix uses the models of its selected style or workflow.
 
 | Card | What it does |
 |---|---|
-| Edit | Change a photo by instruction ("replace the jacket with a red coat") or describe a new look, optionally with a garment reference. Model: Flux.2 Klein, or Qwen-Image if it is downloaded |
+| Edit | Change a photo by instruction ("replace the jacket with a red coat") or describe a new look, optionally with a garment reference. Model: Flux.2 Klein, Qwen-Image, or Moss (the slowest, about 2 minutes, but the gentlest with the face, pose and light of the source; needs the Moss vision projector and the `armV5-moss-edit-lora` LoRA from Catalog). Moss works in every Post-Process card that edits by instruction; Remix «Keep face» stays on Klein, Qwen and Flux.3 |
 | Remix | Redraw a photo in another style or workflow |
 | Object | Remove or replace an object by mask |
 | Repair | Paint over scratches, dust and creases on an old photo — only those spots are fixed |
@@ -125,7 +129,7 @@ A graphics card is recommended: NVIDIA uses the CUDA build, other cards the Vulk
 | Linux x64 | `imagecaster-linux-amd64.tar.gz` | `imagecaster`, `imagecaster-mcp` | GTK 3 and WebKitGTK 4.1 (`libwebkit2gtk-4.1-0`) |
 | macOS (Apple Silicon) | `imagecaster-darwin-arm64.tar.gz` | `imagecaster.app` (`imagecaster-mcp` inside `Contents/MacOS`) | macOS 11 or newer |
 
-No installer: unpack and run. The app keeps its data in a `data` folder next to the program, so unpack it where you can write.
+No installer: unpack and run. The app keeps its data in a `data` folder next to the program, so unpack it where you can write. Opening it again with the same database activates the existing window; see [desktop instance protection](docs/desktop-instance.md).
 
 The builds are not signed. Windows SmartScreen may warn on first start ("More info" → "Run anyway"). On a Mac, if the system refuses to open the app, remove the quarantine flag: `xattr -dr com.apple.quarantine imagecaster.app`. The macOS build has not been tested on a real Mac yet.
 

@@ -8,7 +8,7 @@
 
 # Jeeves · An open-source agent engine for frontier LLMs
 
-**Start with an agent that only has Bash. Add deep research, browser control and long-term memory as you need them.** You choose the model, connect tools and define what counts as done. The Rust engine manages context, handles approvals, resumes interrupted tasks and checks results against your criteria.
+**One model tool, `run_command`, serves both agents.** Start with Bash and add research, browser control or long-term memory. The model can discover operations on demand and request several independent calls in one reply. You choose the model and define what counts as done. The Rust engine manages context, handles approvals, resumes interrupted tasks and checks results against your criteria.
 
 [![Can an approval survive a reload? Watch the Jeeves Studio demo](docs/assets/jeeves-studio-en.gif)](https://cdn.jsdelivr.net/gh/ChrisVip001/Jeeves@main/docs/assets/jeeves-studio-en.mp4)
 
@@ -16,10 +16,10 @@
 
 We built two agents on the same engine. Each runs independently, or you can use them together to get ready for a Friday release.
 
-- [**Studio · General-purpose agent**](products/studio/README.md) helps you fix a bug, run the tests and draft release notes. Inspect the command output, save a response as a draft and revisit earlier versions as you edit.
+- [**Studio · General-purpose agent**](products/studio/README.md) helps you fix a bug, run tests and draft release notes. [Run a checked task in chat](docs/protocol.md#main-human-interaction) to catch omissions before you save the result.
 - [**Jeeves · Personal agent**](products/jeeves/README.md) remembers preferences you confirm and tracks commitments like sending the notes to early users on Friday. You can let it follow updates to the draft while keeping the text in Studio.
 
-Both agents work with [GPT, Claude, Gemini, DeepSeek and other models](docs/configuration.md#built-in-default-models). You can also [run a local model with Ollama](docs/configuration.md#local-inference-ollama).
+Both agents work with [GPT, Claude, Gemini, DeepSeek and other models](docs/configuration.md#built-in-default-models). Check [default reasoning effort and profile overrides](docs/configuration.md#per-model-capability-declarations) or [run a local model with Ollama](docs/configuration.md#local-inference-ollama).
 
 [Launch Studio](docs/operations.md#studio) · [Try the personal agent](docs/guide.md) · [Run a demo without an API key](#run-a-standalone-agent) · [Contribute](#help-build-jeeves)
 
@@ -37,6 +37,8 @@ cd Jeeves
 > Read the last five commits in this repository. Write short release notes covering changes a user would notice. Link each item to its commit and list anything you're unsure about separately.
 
 For a file delivery, you can [bind an acceptance command to the file](docs/protocol.md#receipts-and-command-acceptance). Studio checks that the output changed and that the same version survived verification.
+
+Want to inspect edits first? Run [`jeeves studio --review`](docs/operations.md#studio) in a Git repository to edit a copy of tracked files and review the patch on exit.
 
 **Try the personal agent.** Run `just local-up` from the checkout and follow the [setup guide](docs/guide.md) to create the owner account and connect a model. Save a preference such as “Start my briefings with decisions you need from me.” Confirm it, then try a new private chat.
 
@@ -61,17 +63,17 @@ cargo run --locked -p jeeves-engine-host --example independent
 Inventory: 7 boxes, 84 units, one run, one receipt awaiting review.
 ```
 
-This agent has one tool to count inventory. It exits while waiting for the warehouse, receives the same count twice after restarting and produces a single result for review. Change the model's answer from 84 to 85 to see how the [verification code](hosts/engine/examples/independent.rs) catches the mistake. [Follow the tutorial →](docs/first-agent.md)
+This agent can count inventory with shell access disabled. It exits while waiting for the warehouse, receives the same count twice after restarting and produces a single result for review. Change the model's answer from 84 to 85 to see how the [verification code](hosts/engine/examples/independent.rs) catches the mistake. [Follow the tutorial →](docs/first-agent.md)
 
 ![The standalone example: one run, one receipt, awaiting review](docs/assets/jeeves-demo.gif)
 
 ## Build on the engine
 
-Start with [the local host](docs/operations.md#standalone-general-tool-tasks) and a single `run_command` tool to work in a directory, or connect existing tools over [MCP](docs/operations.md#mcp-servers). The [product architecture](docs/product-architecture.md) shows how two agents share the engine while keeping their conversations and settings separate.
+Start with [the local host](docs/operations.md#standalone-general-tool-tasks) to work in a directory. Connect existing tools over [MCP](docs/operations.md#mcp-servers) without adding a function declaration for each one to every model request. The [product architecture](docs/product-architecture.md) shows how the two agents share the engine while keeping their conversations and settings separate.
 
-Studio shows the model its remaining tool allowance when a task sets one. The [execution loop](docs/internals/03-model-and-loop.md#315-tool-result-budget) can shorten repeated output and fit long tool results into a task’s remaining token budget. The execution record keeps the originals.
+Studio can edit a file and run its check in one command. Saving the output keeps the same source lines visible. For long results the agent can read omitted lines from [saved command output](docs/internals/04-tools.md#run_command). The [execution loop](docs/internals/03-model-and-loop.md#315-tool-result-budget) keeps earlier results stable between ordinary tool calls and points back to repeated lines.
 
-Have a test for a specific file? [Ask Studio to check it after edits](docs/protocol.md#recovering-a-checked-file). The host can send failures back for repair and keep a passing version for download without overwriting your work.
+Have a test for a specific file? [Ask Studio to check it after edits](docs/protocol.md#recovering-a-checked-file). The host can send failures back for repair and keep a passing version for download without overwriting your work. On macOS, see [running project tests in a restricted workspace](docs/operations.md#restricted-macos-commands).
 
 | What you want to change | Start here |
 |---|---|
@@ -87,14 +89,15 @@ Have a test for a specific file? [Ask Studio to check it after edits](docs/proto
 
 ### Built-in & host-control tools
 
-| Tool | Purpose |
+In Studio, start a request with `/code` to enable code navigation. The model can then use `run_command` to inspect `@help find_symbol` and invoke `@call find_symbol`. Jeeves uses the same interface for memory and scheduling. Where authorized, [`run_command.agent`](docs/internals/04-tools.md#subagents) delegates work. The table shows operations across configurations. [How discovery and permissions work →](docs/internals/04-tools.md#what-the-model-sees)
+
+| Interface or operation | Purpose |
 |---|---|
 | `run_command` | reports the execution OS and runs sandboxed, allowlisted commands with standard `bash -c` semantics when `runtime.exec_enabled=1`. Relative working directories resolve inside the session workspace for both foreground and background commands. See [execution scope](docs/internals/04-tools.md) and [foreground deadline](docs/configuration.md). [Revoke command grants](docs/internals/04-tools.md#credential-vault) · [Review offline skills](docs/internals/05-memory.md#58-skills) |
 | `memory_search` / `memory_remember` / `memory_forget` / `memory_list` / `memory_episodes` | host-control MCP tools for semantic memory, facts, and episodes |
 | `outbox_draft` | host-control MCP tool that writes message drafts into the outbox; never sends |
 | `schedule_save` / `schedule_list` / `schedule_cancel` | host-control MCP tools for scheduled jobs in `state.db` |
 | `find_symbol` / `repo_map` | bounded code navigation with the coding pack (use `/code` in minimal mode) ([details](docs/internals/04-tools.md)) |
-| `delegate_task` | hand self-contained jobs to subagents; off unless `runtime.delegate_enabled=1` |
 | `browser_observe` / `browser_act` / `browser_batch` | optional task browser with once-only approval, human takeover and bounded multi-step actions; open a browser for the task to enable these tools in minimal mode |
 | `computer_observe` / `computer_act` | observe and act in the desktop window a person selected for this task ([Mac window controls](docs/operations.md#mac-desktop-app)) |
 | `schedule_job` / `list_schedules` / `cancel_schedule` | file-declared recurring jobs (personal-ops pack) |

@@ -1,19 +1,23 @@
-# Spiffy Asset Studio Community 1.3 Beta
+# Spiffy Asset Studio Community 1.3.2 Beta
 
 Spiffy Asset Studio (formerly Game Asset Studio) by JaySpiffy. [Website](https://spiffyassetstudio.com) · [YouTube](https://www.youtube.com/@SpiffyAssetStudio) · [Discord](https://discord.gg/eqfqafX6vx) · [itch.io](https://jayspiffy.itch.io/)
 
-> **[Download Community 1.3 Beta](https://github.com/JaySpiffy/GameAssetStudio/releases/latest)**
+> **[Download Community 1.3.2 Beta](https://github.com/JaySpiffy/GameAssetStudio/releases/latest)**
 >
-> Under **Assets**, choose [`SpiffyAssetStudio-Community-1.3.0-preview.zip`](https://github.com/JaySpiffy/GameAssetStudio/releases/download/v1.3.0/SpiffyAssetStudio-Community-1.3.0-preview.zip). Skip the two **Source code** archives. The ZIP filename and dashboard say *Preview*; that's the same 1.3 Beta build.
+> Under **Assets**, choose [`SpiffyAssetStudio-Community-1.3.2-beta.zip`](https://github.com/JaySpiffy/GameAssetStudio/releases/download/v1.3.2/SpiffyAssetStudio-Community-1.3.2-beta.zip). Skip the two **Source code** archives.
+>
+> [SHA-256 checksum](https://github.com/JaySpiffy/GameAssetStudio/releases/download/v1.3.2/SpiffyAssetStudio-Community-1.3.2-beta.sha256) for the ZIP
+>
+> `f750528a3ed2c3c9024f8b10a8e17d141e3883b873cbed5fc37698b33ed7664e`
 >
 > **Install on Windows** with Docker Desktop running in Linux container mode.
 > 1. Extract the ZIP into a permanent folder you can write to.
 > 2. Open the extracted folder and double-click **Setup Spiffy Asset Studio.cmd**.
-> 3. Review the recommended settings and select **Install Studio**.
+> 3. Check the **NVIDIA GPU** selector in the Setup Wizard, review the recommended mode and model pack, then select **Install Studio**.
 >
 > [Check hardware requirements](#hardware--compatibility) · [Full setup instructions](#quickstart)
 
-This beta is for testing. Keep a backup of your projects and use a separate installation while testing.
+This beta is for local testing. Keep a backup of your projects and use a separate installation while testing.
 
 **Official repository:** [github.com/JaySpiffy/GameAssetStudio](https://github.com/JaySpiffy/GameAssetStudio) · by [JaySpiffy](https://github.com/JaySpiffy)
 
@@ -37,7 +41,7 @@ Open-source local 2D & 2.5D game asset production suite: hero sprites, 4/8-dir `
 > Want to see what the Studio can make? The [Medieval Fantasy Mega Pack](https://jayspiffy.itch.io/medieval-fantasy-mega-pack-375-hand-painted-props-normal-maps) has a free 10-prop sample. Bug reports, feedback, and sharing the project help too.
 
 <p align="center">
-  <img src="docs/images/readme-banner.gif" width="720" alt="Spiffy Asset Studio Community 1.3: a lighthouse keeper, a rescue ship and a potion shop, made with the Studio and playing in Godot 4"/>
+  <img src="docs/images/readme-banner.gif" width="720" alt="Spiffy Asset Studio Community 1.3.1 workflow: prompt to High Detail 2D Ember Fox, single-frame reroll repair, locked 55° and 90° camera angles, 2D normal and emissive lantern lighting, and live Godot 4.6 gameplay"/>
 </p>
 
 <table>
@@ -61,11 +65,35 @@ Open-source local 2D & 2.5D game asset production suite: hero sprites, 4/8-dir `
   </tr>
 </table>
 
-![Spiffy Asset Studio Asset Library showing Moonrise Market sprites](docs/images/spiffy-asset-library.jpg)
+![Spiffy Asset Studio Community 1.3.1 Beta Asset Library with local GPU ready and 10 approved painted assets](docs/images/spiffy-asset-library.jpg)
 
-<sub>Art made locally with Spiffy Asset Studio 1.3 (AI-generated). The example games run in Godot 4; their code was written with AI coding agents.</sub>
+<sub>Art made locally with Spiffy Asset Studio 1.3.1 (AI-generated). The example games run in Godot 4; their code was written with AI coding agents.</sub>
 
 ---
+
+## New in 1.3.2 Beta
+
+**Character Hub** keeps a character’s anchor, outfits, dialogue portraits, directional views and clips together. Check each view before animating and regenerate any that drift. If a clip is flagged `reversed_strike`, pause on the flagged frame, enter a pose correction and use **Single-Frame Reroll**. Check the repaired pose against its neighbours before exporting.
+
+**Keyframe Sprite Mode** has 15 built-in actions. Choose one in Animation Studio or Character Hub, or supply four to six custom `pose_beats`.
+
+| Motion | Actions |
+| --- | --- |
+| Movement | `idle`, `walk`, `run`, `jump`, `land`, `crouch`, `dash` |
+| Combat and magic | `punch`, `kick`, `slash`, `thrust`, `cast`, `block` |
+| Interaction and defeat | `interact`, `death` |
+
+The `death` action defaults to a non-looping clip that holds its last pose.
+
+### Choosing a prop camera
+
+| Camera | Profile | When to use it |
+| --- | --- | --- |
+| **40° Classic RPG** | `topdown_34_prop_sprite` | Start here for flat-front buildings, counters and furniture. Keep the front edge parallel to the bottom of the screen. |
+| **55° Top-Down** | `topdown_prop_sprite` | Show more of a prop’s top, such as a barrel lid or a lamp cap. Buildings can still turn diagonally at this angle. |
+| **90° Overhead** | `overhead_90_prop` | Look straight down on a prop. For a character or vehicle, choose `overhead_90_character`. |
+
+See [Multi-GPU setup](#multi-gpu-setup) to select a card and [the changelog](CHANGELOG.md) for other changes and beta limits.
 
 ## Why Spiffy Asset Studio?
 
@@ -75,18 +103,21 @@ Most AI game-art scripts stop at generating raw square PNGs. **Spiffy Asset Stud
    - Text-to-sprite (`Qwen-Image-2512`), GPU `BiRefNet` transparent RGBA cutouts, halo/matte cleanup, and OKLab palette-locked pixel grids (`EPX` / nearest-neighbor).
    - Reference-locked 11-pose fighting/RPG character kits (`Qwen-Image-Edit-2511`), custom OpenPose skeleton editors, and `2dir`/`4dir`/`8dir` turnarounds.
    - **Modular 2D Rig Studio:** Slice hero sprites or custom equipment PNGs onto hierarchical 2D skeletons (`humanoid_standard`, `quadruped_standard`, `flying_standard`) with action & transition clips.
-2. **Sprite Animations, Pluggable Video Workflows & Synced MiniMax H3 Audio**
-   - Two-phase High→Low `Wan 2.2 14B` I2V, FLF2V, and multi-keyframe combo chains (`4–48` frames), constant-scale bounding-box registration, spark/prop-preserving non-destructive cutout cleanup (`auto` / `off` / `strict` with `_sheet_uncleaned.png` backups), foot-slide/seam/identity QA, external sprite-sheet ingest, and frame timeline editors.
-   - **Pluggable Local Video Backends (`wan2.2` | `minimax_h3` | `ltx_video` | `custom_workflow`):** Run native `MiniMax H3` (`MiniMaxH3ImageToVideo` + 8-step Turbo LoRA + 32 kHz stereo audio WSOLA-retimed onto the packed sprite sheet & Godot 4 timeline), `LTX-Video`, or bring any ComfyUI **Workflow → Export (API)** JSON with automatic container FPS/timestamp probing.
+2. **Sprite animation and video**
+   - **Keyframe Sprite Mode** uses `Qwen-Image-Edit-2511` to make 4–6 frame sheets from a character reference. Use **Single-Frame Reroll** to replace one pose while keeping the other frames intact.
+   - In **Fluid Video**, use **Span Repair** to regenerate a range between two approved frames. Wan 2.2 is the default. You can also use MiniMax H3 with synced audio or import a ComfyUI workflow in API format.
+   - Choose a preset in one click. **High Detail 2D** keeps painted detail, **Fast Preview** tests motion quickly and **Retro Pixel (64px)** uses a chunky pixel grid.
 3. **Worlds, 47-Tile Autotiles & Interactive Scene Assembler**
    - Strictly orthographic seamless terrain/water tiles, 47-tile blob / isometric / side-scroller autotile atlases, isolated world props, horizontal-wrap parallax backdrops, collision painting, and playable 2D scene assembly.
+   - Props follow the project camera unless you [choose a more specific angle](#choosing-a-prop-camera) for the asset.
+   - World Kit exports are atomic. If a required tile is missing or changes during export, Studio withholds the entire ZIP.
 4. **UI Kits & Visual HUD Layout Builder**
    - Cohesive 9-slice panels, 5-state buttons, bars, slots, item icons, and a drag-and-drop anchor-responsive HUD layout editor.
 5. **Refine Workbench, Pixel Editor & 2D PBR Lighting**
    - Non-destructive 20-step undo/redo history, pixel-art brush/flood/dither tools, `EPX` & AI upscaling/outpainting, SHA-256 guarded AI mask inpainting, and OpenGL `+Y` normal / roughness / emissive map synthesis with real-time multi-light preview.
 6. **Audio Studio (`:8192`) — SFX, Emotional Voice & Looping Music**
    - Mutual-exclusion GPU VRAM manager lazy-loading at most one audio model at a time (SFX via `Stable Audio Open Small` / `TangoFlux` / CC0 procedural synth; emotional VO & zero-shot voice cloning via `Qwen3-TTS` & `Chatterbox`; music loops via `ACE-Step 1.5`), synced directly to animation timelines.
-7. **AI Agent Native (`126` Stdio MCP Tools + Bundled Skills)**
+7. **AI Agent Native (`127` Stdio MCP Tools + Bundled Skills)**
    - Drive every studio end-to-end from **Claude Code, Cursor, OpenAI Codex, or Google Antigravity** via zero-dependency [`studio_mcp/server.py`](studio_mcp/server.py) and ready-to-use agent skills under [`skills/`](skills/).
 
 ---
@@ -100,11 +131,20 @@ Spiffy Asset Studio **automatically detects your GPU architecture** at runtime (
 | **NVIDIA RTX 50-Series (16 GB+ VRAM)** *(e.g. RTX 5070 Ti, 5080, 5090)* | `docker-compose.yml` + `--preset blackwell` | Native Blackwell `NVFP4` UNETs with native PyTorch attention. |
 | **NVIDIA RTX 30 / 40-Series (16–24 GB VRAM)** *(e.g. RTX 3090, 4060 Ti 16GB, 4070 Ti Super, 4080, 4090)* | `docker-compose.yml` + `--preset starter` | Auto-falls back to `ComfyUI-GGUF` (`Q4_K_M` / `Q6_K`) + `FP8` Wan 2.2 with native PyTorch attention. |
 | **NVIDIA 12 GB VRAM / 16–32 GB Host RAM** *(e.g. RTX 3060 12GB, 4070)* | `docker-compose.yml` + `docker-compose.lite.yml` + `--preset starter` | Lower container RAM/SHM caps & `--reserve-vram 2.0` for `Q4_K_M` stills, pose kits, worlds, UI, and procedural/timeline tools. |
-| **macOS / AMD GPU / Low-VRAM Laptop** | `docker-compose.remote.yml` | Runs `studio-ui`, Refine Workbench, Godot/Unity exporters, and all 126 MCP tools locally on CPU while pointing `COMFYUI_URL` to a RunPod / cloud / LAN ComfyUI server. |
+| **macOS / AMD GPU / Low-VRAM Laptop** | `docker-compose.remote.yml` | Runs `studio-ui`, Refine Workbench, Godot/Unity exporters, and all 127 MCP tools locally on CPU while pointing `COMFYUI_URL` to a RunPod / cloud / LAN ComfyUI server. |
 
 > **Note:** Local neural generation requires **Windows (WSL2 Docker Desktop) or Linux** with NVIDIA Container Toolkit (`12 GB+` VRAM for stills/edits; `16 GB+` VRAM recommended for local `Wan 2.2 14B` animations).
 
 ---
+
+### Multi-GPU setup
+
+Studio uses one NVIDIA GPU for ComfyUI, Studio and audio. Auto picks the compatible GPU with the most VRAM, then the highest compute capability, then the lowest NVIDIA index. A 12 GB RTX 3060 at index 0 and a 24 GB RTX 3090 at index 1 will use the 3090. Standard also depends on system RAM.
+
+- **Windows Setup Wizard** — Choose a card in the **NVIDIA GPU** selector or leave it on **Auto**. Selecting a card updates mode and model recommendations. Setup remembers your choice in `.env.studio` and uses it on Start. You can also pass `-Gpu 1` or `-Gpu auto` to `scripts/setup_studio.ps1`. To change an existing installation between Lite and Standard, use a fresh folder.
+- **Docker Compose** — Run `nvidia-smi -L` to see indices and UUIDs. Set `STUDIO_CUDA_DEVICE=auto` in `.env`, or replace `auto` with `0`, `1` or a full `GPU-…` UUID. Run `docker compose up -d` again with your usual Compose files. A UUID stays tied to the same physical card across index changes.
+
+The Studio GPU display identifies the active card. The dual-card selector has been tested with simulated inventories. We’re looking for confirmation on physical dual-GPU systems in [Issue 2](https://github.com/JaySpiffy/GameAssetStudio/issues/2). CUDA calls it device 0 within the process even when Windows or Linux lists it as GPU 1. WSL2 may still show every host card in nvidia-smi.
 
 ## Quickstart
 
@@ -114,7 +154,7 @@ Spiffy Asset Studio **automatically detects your GPU architecture** at runtime (
 2. Double-click **Setup Spiffy Asset Studio.cmd**. Review the recommended mode, image pack and optional Wan 2.2 animation models. Setup uses Python inside Docker.
 3. Select **Install Studio**. Leave the window open during the build and downloads. The browser opens once Studio connects.
 
-Setup creates a separate Docker project for this folder and reuses the shared `game_asset_studio_models` volume. It checks model sizes, not cryptographic hashes. Check free space in Docker Desktop if its disk is on another drive. Stop other Studio copies before starting this one. The wizard leaves the existing .env alone.
+Setup creates a separate Docker project for this folder and reuses the shared `game_asset_studio_models` volume. The model downloader checks file sizes and SHA-256 digests. Check free space in Docker Desktop if its disk is on another drive. Stop other Studio copies before starting this one. The wizard leaves the existing .env alone.
 
 Keep the folder in place. Use **Start-Studio.cmd** and **Stop-Studio.cmd** or the optional desktop shortcuts. Run setup again to retry or add models. Stop after step waits for the current command. The local .env.studio file remembers the mode. Use a new folder to switch modes. MiniMax H3 and neural audio weights require separate setup.
 
@@ -175,10 +215,11 @@ Visit **http://127.0.0.1:8190** (or use `Start-Studio.cmd [lite|remote]` / `Stop
 
 ## Engine Exports & Godot 4 Live Sync
 
-Every studio exports validated, drop-in engine bundles (`validate_export_pack`):
-- **Godot 4.3+ / 4.6:** SpriteFrames `.tres` with exact tick-derived frame durations, MaxRects trimmed `AtlasTexture` margins (`50–65%` smaller VRAM footprint), pre-configured lossless `.png.import` sidecars (including OpenGL `+Y` normal & roughness maps), TileSet autotiles, collision layers, and timeline audio cues.
+Run `validate_export_pack` before importing a pack. It reports engine checks separately from `model_ledger` provenance. Review the source history, SHA-256 hashes and declared licence receipts where available. Missing receipts or conflicting hashes can block release readiness even when a pack loads in the engine.
+
+- **Godot 4.6** grounds sprites at their painted feet. Individual scenes play their named clips, and timeline helpers use `set_frame` for timing and trigger cues on frame 0. Packs include `SpriteFrames` resources, trimmed `AtlasTexture` margins, lossless PNG import settings, TileSet autotiles and collision layers.
   - **1-Click Godot 4 Live Sync Plugin:** Copy [`integrations/godot4/addons/game_asset_studio_sync`](integrations/godot4/addons/game_asset_studio_sync) (or download `/api/integrations/godot4_plugin.zip` from the running UI) into your Godot project's `addons/` folder for incremental SHA-256 live syncing.
-- **Unity 2D:** Sprite sheets, `.png.meta` slice/pivot definitions, `.anim` clips, and materials.
+- **Unity 6 (URP 2D)** supports cold import without a `uGUI` dependency. Packs include generated `AnimatorController` assets, `.anim` clips, painted-foot sprite pivots, unique sheet filenames and sliced 2:1 isometric atlases. URP 2D materials support normals and emission, and particle VFX use transparent blending.
 - **LDtk 1.5.3 / Tiled 1.10 / Aseprite / Generic ZIP:** Ready-to-open level projects, JSON frame tags, and clean RGBA packs.
 
 ---
@@ -200,7 +241,8 @@ Point any MCP-compatible coding agent at [`studio_mcp/server.py`](studio_mcp/ser
   }
 }
 ```
-- Full reference of all **126 MCP tools**: [`studio_mcp/README.md`](studio_mcp/README.md)
+- For smaller context windows use `python studio_mcp/server.py --profile slim`. Full mode is still the default. Slim advertises 22 tools at startup. Use `discover_studio_tools` then `call_studio_tool` for the rest. This saves context at the cost of an extra lookup.
+- Full reference of all **127 MCP tools**: [`studio_mcp/README.md`](studio_mcp/README.md)
 - Reusable art-direction, studio workflow, and Godot 4 polish skills: [`skills/`](skills/)
 
 ---
@@ -271,12 +313,13 @@ Spiffy Asset Studio's codebase is **MIT licensed** ([`LICENSE`](LICENSE)). Upstr
 
 ---
 
-## Roadmap (`v1.3.0`+) & Community
+## Roadmap & Community
 
-Have a sprite showcase, GPU timing report, or feature request? Join [**GitHub Discussions**](https://github.com/JaySpiffy/GameAssetStudio/discussions) or open an issue!
+- Give artists more control over character motion and contact poses, and improve wardrobe consistency across views.
+- Reduce peak memory use on 10–12 GB VRAM cards and leave more headroom for four-direction cutouts on 16 GB RAM systems running Lite.
+- Expand video workflows and engine export presets based on community feedback.
 
-- **10–12 GB VRAM Polish:** Tighter GGUF / offload presets, smoother `docker-compose.lite.yml` defaults for RTX 3080 / 4070 cards, and clearer hardware preflight diagnostics.
-- **More Community Video & Engine Presets:** Additional pluggable ComfyUI video workflows and engine export profiles based on user feedback.
+Share sprites, GPU timings or feature requests in [GitHub Discussions](https://github.com/JaySpiffy/GameAssetStudio/discussions) or open an issue.
 
 ---
 

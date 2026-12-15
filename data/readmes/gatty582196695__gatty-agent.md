@@ -3,10 +3,11 @@
 [![x402 v2](https://img.shields.io/badge/x402-v2%20Base%20Mainnet%20USDC-22c55e)](https://api.gattycheng.cloud/.well-known/x402.json)
 [![vet402 Verified](https://vet402.com/api/badge/host/api.gattycheng.cloud.svg)](https://vet402.com/sellers/api.gattycheng.cloud)
 [![MCP Official Registry](https://img.shields.io/badge/MCP-Official%20Registry%20v1.3.0-38bdf8)](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.gatty582196695%2Fgatty-agent/versions/latest)
-[![Remote MCP](https://img.shields.io/badge/Remote%20MCP-Streamable%20HTTP%20(11%20Tools)-6366f1)](https://api.gattycheng.cloud/mcp)
+[![Remote MCP](https://img.shields.io/badge/Remote%20MCP-Streamable%20HTTP%20(12%20Tools)-6366f1)](https://api.gattycheng.cloud/mcp)
 [![A2A Agent Card](https://img.shields.io/badge/A2A-Agent%20Card-f59e0b)](https://api.gattycheng.cloud/.well-known/agent.json)
 [![Glama MCP Server](https://glama.ai/mcp/servers/gatty582196695/gatty-agent/badges/score.svg)](https://glama.ai/mcp/servers/gatty582196695/gatty-agent)
 [![Glama MCP Connector](https://glama.ai/mcp/connectors/io.github.gatty582196695/gatty-agent/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.gatty582196695/gatty-agent)
+[![Apify B2B Lead Qualifier](https://img.shields.io/badge/Apify%20Store%20(USD)-B2B%20Email%20%2B%20AI%20Lead%20Qualifier-3b82f6)](https://apify.com/gattycheng/b2b-website-lead-qualifier)
 [![Apify PDF Vision OCR](https://img.shields.io/badge/Apify%20Store%20(USD)-Chinese%20PDF%20Vision%20OCR-00d4aa)](https://apify.com/gattycheng/chinese-pdf-vision-ocr)
 [![Apify WeChat OCR](https://img.shields.io/badge/Apify%20Store%20(USD)-WeChat%20%2B%20Image%20OCR-07c160)](https://apify.com/gattycheng/wechat-article-ocr-scraper)
 
@@ -17,7 +18,8 @@
 
 > [!TIP]
 > **No crypto wallet? Prefer Credit Card (USD), n8n / Make, or Apify MCP?**  
-> Run our flagship OCR & WeChat engines directly on **Apify Store** (standard USD card billing, free trial included, failed URLs = `$0`):
+> Run our flagship B2B Lead Enrichment, Vision OCR & WeChat engines directly on **Apify Store** (standard USD card billing, free trial included, failed URLs = `$0`):
+> - **[Website Email & Contact Scraper + AI B2B Lead Qualifier](https://apify.com/gattycheng/b2b-website-lead-qualifier)** — `$0.004/domain` flat · Decodes Cloudflare emails, 9 socials, 25+ tech/ad pixels + optional AI 1–10 ICP scoring & cold-email icebreakers
 > - **[Chinese & Scanned PDF / Image Vision OCR to Markdown & JSON](https://apify.com/gattycheng/chinese-pdf-vision-ocr)** — `$0.015/page` · Batch up to 50 PDFs/images, Markdown tables & custom JSON fields
 > - **[WeChat Official Account Article & Image OCR Scraper (公众号)](https://apify.com/gattycheng/wechat-article-ocr-scraper)** — `$0.008/article` · Direct URLs or keyword auto-discovery + embedded chart/screenshot Vision OCR
 
@@ -41,7 +43,7 @@ GattyAgent runs official `x402` v2 **post-handler settlement** (`PaymentMiddlewa
 
 ---
 
-## All 9 Paid Endpoints (Base Mainnet USDC · `eip155:8453`)
+## All 10 Paid Endpoints (Base Mainnet USDC · `eip155:8453`)
 
 No API keys, no signup, no subscriptions. Pay per call in USDC (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`):
 
@@ -53,6 +55,7 @@ No API keys, no signup, no subscriptions. Pay per call in USDC (`0x833589fCD6eDb
 | `POST /v1/wechat/raw` | **$0.008** | `0.5–2s` · 10m cache | Anti-bot `mp.weixin.qq.com` & CN/HK raw scraper + optional `ocr_images: true` embedded WeChat image OCR (**`vet402 ALLOW`**) |
 | `POST/GET /v1/search/cn` | **$0.01** | `1–2.5s` · 10m cache | True bilingual EN+ZH Greater China/HK live search with automatic Chinese financial/regulatory term expansion |
 | `POST /v1/ocr/pdf` | **$0.015** | `1.5–8s` · 10m cache | Pure scanned Chinese/English/table PDF → clean Markdown OCR (no LLM summary markup; ideal to chain with HKEX PDFs) |
+| `POST /v1/leads/qualify` | **$0.015** | `3–8s` · 10m cache | B2B Website Email & Contact Scraper (Cloudflare XOR decoded) + 9 socials + 25+ tech/ad pixels + AI 1–10 ICP score & cold-email icebreaker |
 | `POST /v1/extract` | **$0.03** | `4–15s` · 10m cache | WeChat + scanned Chinese/HK PDF Vision OCR → structured summary, key facts, entities & implications JSON |
 | `POST /v1/factcheck` | **$0.05** | `10–28s` · live | Multi-source bilingual EN/ZH fact-checking → strict `verified \| conflicting \| unverifiable` verdict + cited URLs |
 | `POST /v1/research/deep` | **$0.15** | Async `202` + Free Poll | 4–6 angle institutional bilingual deep research dossier (`GET /v1/jobs/{id}` free polling) |

@@ -8,17 +8,55 @@ as **`score-reader`** (PyPI package and command) and **`score_reader`** (Python 
 [![Build and test](https://github.com/Luckolite/Score-Reader/actions/workflows/ci.yml/badge.svg)](https://github.com/Luckolite/Score-Reader/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/Luckolite/Score-Reader/blob/main/LICENSE)
 
-[Quick start](#install--use) · [Review demo](https://github.com/Luckolite/Score-Reader/tree/main/examples/review) · [Benchmarks](#benchmarks) · [Documentation](https://github.com/Luckolite/Score-Reader/blob/main/docs/README.md) · [Python / Java API](https://github.com/Luckolite/Score-Reader/blob/main/docs/integration.md) · [Downloads](https://github.com/Luckolite/Score-Reader/releases)
+[Quick start](#install--use) · [Review demo](https://github.com/Luckolite/Score-Reader/tree/main/examples/review) · [Benchmarks](#benchmarks) · [Score Reader guide](https://github.com/Luckolite/Score-Reader/blob/main/docs/README.md) · [Python / Java API](https://github.com/Luckolite/Score-Reader/blob/main/docs/integration.md) · [Downloads](https://github.com/Luckolite/Score-Reader/releases)
 
 **Code and weights are Apache-2.0 licensed, including commercial and closed-source use.**
 You don't need to publish your own code. [License and notice requirements](https://github.com/Luckolite/Score-Reader/blob/main/docs/licensing.md).
 
 ## What it supports
-- Printed staff notation for piano, violin, ensembles, and independently barred staves.
-- Notes, chords, rests, clefs, accidentals, ties, slurs, grace notes, dynamics, repeats and endings, changes in key, meter, and tempo.
-- MIDI and synthesized MP3 previews can follow recognized ritardandos, fermatas, tremolos, and piano pedal brackets. [Playback](https://github.com/Luckolite/Score-Reader/blob/main/docs/expressive-performance.md)
-- Six- and seven-string guitar tabs with tuning headers, written rhythms including triplets, and effects such as hammer-ons, pull-offs, slides, bends, and vibrato. When rhythm is missing, the reader estimates it. [Tab details](https://github.com/Luckolite/Score-Reader/blob/main/docs/guitar-tabs.md) · [Guitar effects](https://github.com/Luckolite/Score-Reader/blob/main/docs/tab-gestures.md)
-- MusicXML export reconstructs an editable concert-pitch score and leaves out the original page layout and tab placement. JSON includes note events and page geometry. [Export formats](https://github.com/Luckolite/Score-Reader/blob/main/docs/integration.md)
+
+**Printed scores** &nbsp; → &nbsp; **MIDI · MP3 · MusicXML · JSON**
+
+<details>
+<summary>🎹 &nbsp; Piano, violin &amp; ensembles</summary>
+
+- **Parts and staves** — Read a piano grand staff, a solo violin line or an ensemble score. Each staff can have its own barlines, even when measures start and end at different points across parts.
+- **Pitch and rhythm** — Read notes, chords, rests and grace notes in the context of the clef, key signature and printed accidentals. Track changes in key, meter and tempo as the piece progresses.
+- **Phrasing and dynamics** — A tie extends a note across written durations. A [slur](docs/recognition/markings/printed-slur-recognition.md) groups separately played notes into a phrase. Score Reader keeps these distinct and can also recognize dynamic markings.
+- **Repeats and endings** — Recognize repeat signs and alternate endings, such as a first ending that leads back to the repeat and a second ending that continues the piece.
+
+</details>
+
+<details>
+<summary>🎸 &nbsp; 6- &amp; 7-string guitar tabs</summary>
+
+- **Strings and tuning** — Read six- and seven-string tabs with tuning headers, including sharps, flats and explicit octave numbers. The string tuning and fret number together determine the pitch.
+- **Rhythm** — Follow written durations, dotted rests and triplets. A chord counts as one triplet position, even when you strike several strings. A rest takes one position and a grace note takes none. Score Reader estimates missing rhythms.
+- **Playing techniques** — Recognize hammer-ons, pull-offs, slides, vibrato, bends and releases. In `5h7~`, the player hammers on from fret 5 to fret 7, then adds vibrato on fret 7.
+- **Bends and strums** — A bend arrow marked `½` raises the pitch by one semitone. A `full` bend raises it by two. Marked downstrokes play from bass to treble and upstrokes reverse the order.
+
+[Tab notation and timing](https://github.com/Luckolite/Score-Reader/blob/main/docs/notation/guitar-tabs.md) · [Guitar effects and examples](https://github.com/Luckolite/Score-Reader/blob/main/docs/notation/tab-gestures.md)
+
+</details>
+
+<details>
+<summary>🎧 &nbsp; Playback &amp; export</summary>
+
+**Listen with MIDI or synthesized MP3.** The preview follows recognized performance markings while the score keeps its written durations.
+
+- **Tempo** — `rit.` and `rall.` slow the music gradually. `ritenuto` slows it immediately. `a tempo` restores the earlier tempo.
+- **Holds and articulation** — A fermata extends a sounding note or a silent rest. Breath marks add a short pause, tremolos repeat attacks and `sfz` accents the start of a note.
+- **Piano pedal** — Notes released inside a recognized sustain pedal bracket continue sounding until the pedal lifts.
+
+| Format | What you can do |
+| --- | --- |
+| **MusicXML** | Edit the reconstructed concert-pitch score in a notation editor. The original page layout and guitar tab placement are omitted. |
+| **JSON** | Match note events to the scan using pitch, start time, duration, staff and pixel coordinates. Inspect measure boundaries and recognition warnings. |
+| **[Engraved PDF](#optional-engraved-pdf-preview)** | Print a newly typeset score with the optional `[sheet]` extra. LilyPond recalculates spacing and page breaks. |
+
+[Playback rules](https://github.com/Luckolite/Score-Reader/blob/main/docs/notation/expressive-performance.md) · [Export formats](https://github.com/Luckolite/Score-Reader/blob/main/docs/integration.md) · [JSON fields](https://github.com/Luckolite/Score-Reader/blob/main/docs/integration.md#json-output)
+
+</details>
 
 ## Install & Use
 
@@ -26,30 +64,40 @@ You don't need to publish your own code. [License and notice requirements](https
 
 Import a PDF or image, then generate a play-along track. Download on [Google Play](https://play.google.com/store/apps/details?id=com.musicsheets)
 
-### 🐍 Python/Java Usage
+### Try the bundled scale
 
-Requires **Python 3.10 or 3.11** and **Java 17+** on your PATH (or via `JAVA_HOME`).
+Use **Python 3.10 or 3.11** and **Java 17+** on your PATH (or set `JAVA_HOME`).
+Run these commands in a folder where you can save files.
 
 ```sh
 python -m pip install "score-reader[pdf,audio]"
+score-reader --demo -o demo.json --musicxml demo.musicxml --midi demo.mid
 ```
 
-### Read a score
-
-```sh
-# Image to MusicXML and MIDI
-score-reader score.png -o score.json --musicxml score.musicxml --midi score.mid
-
-# PDF to an audio preview
-score-reader score.pdf -o score.json --mp3 score.mp3
-```
+Look for **1 page and 8 notes**. Open `demo.musicxml` in a notation editor
+or play `demo.mid`. You should hear eight rising notes from G to G.
+The same run saves the note data in `demo.json`.
 
 | Input image | Recognized score |
 | --- | --- |
 | ![Original two-measure scale](https://raw.githubusercontent.com/Luckolite/Score-Reader/main/examples/scale.png) | ![Engraved MusicXML from the conversion](https://raw.githubusercontent.com/Luckolite/Score-Reader/main/examples/review/scale-rendered.png) |
 [Listen to preview](https://raw.githubusercontent.com/Luckolite/Score-Reader/main/examples/review/scale.mp3) · [Inspect notes](https://github.com/Luckolite/Score-Reader/tree/main/examples/review) · [Download MusicXML](https://raw.githubusercontent.com/Luckolite/Score-Reader/main/examples/review/scale.musicxml)
 
-Processing runs locally. Run `score-reader --help` for all options. 
+### Read your own score
+
+Replace the sample filenames with yours. Quote paths that contain spaces.
+
+```sh
+score-reader "My score.png" -o score.json --musicxml score.musicxml
+score-reader "My scan.pdf" --pages 1 -o preview.json --mp3 preview.mp3
+```
+
+Remove `--pages 1` to read the whole PDF. Compare the first measure with the
+print before relying on the export. Recognition can miss notes or misread rhythms.
+
+[Walk through the demo](https://github.com/Luckolite/Score-Reader/blob/main/docs/README.md) · [Choose an export](https://github.com/Luckolite/Score-Reader/blob/main/docs/README.md#choose-an-export) · [Troubleshooting](https://github.com/Luckolite/Score-Reader/blob/main/docs/README.md#troubleshooting)
+
+Processing runs locally. Run `score-reader --help` for all options.
 
 | Option | What it sets |
 | --- | --- |
@@ -65,31 +113,33 @@ Processing runs locally. Run `score-reader --help` for all options.
 
 ## Benchmarks
 
-December 8, 2026. **30/30 MusicXML exports** on Windows CPU. Durations are wall-clock medians per page.
+December 14, 2026. **30/30 MusicXML exports** on a shared Windows CPU. Times are medians per page.
 
 | Suite | Pages | Exact-note F1 | Recognition | Through export |
 | --- | ---: | ---: | ---: | ---: |
-| All measured pages | 30 | 79% | 2m 3s | 2m 3s |
-| [Historical piano, all full pages](benchmarks/corpus/BASELINE.md#latest-regression-results) | 12 | 69% | 2m 13s | 2m 13s |
-| [Historical piano, dense](benchmarks/corpus/BASELINE.md#latest-regression-results) | 4 | 72% | 2m 23s | 2m 23s |
-| [Flat phone photos](benchmarks/corpus/BASELINE.md#latest-regression-results) | 6 | 97% | 2m 23s | 2m 23s |
-| [Challenging phone photos](benchmarks/corpus/BASELINE.md#latest-regression-results) | 6 | 99% | 1m 55s | 1m 55s |
-| [Tilted photos (subset)](benchmarks/corpus/BASELINE.md#latest-regression-results) | 2 | 100% | 1m 47s | 1m 47s |
-| [Original multi-system piano](benchmarks/complex/README.md) | 2 | 100% | 50s | 50s |
-| [Four-page smoke fixture](benchmarks/heldout/README.md) | 4 | 100% | 7s | 7s |
+| All measured pages | 30 | 85% | 2m 56s | 2m 56s |
+| [Historical piano, all full pages](benchmarks/corpus/BASELINE.md#latest-regression-results) | 12 | 78% | 3m 1s | 3m 1s |
+| [Historical piano, light](benchmarks/corpus/BASELINE.md#latest-regression-results) | 4 | 54% | 2m 41s | 2m 41s |
+| [Historical piano, medium](benchmarks/corpus/BASELINE.md#latest-regression-results) | 4 | 79% | 3m 15s | 3m 15s |
+| [Historical piano, dense](benchmarks/corpus/BASELINE.md#latest-regression-results) | 4 | 91% | 3m 19s | 3m 20s |
+| [Flat phone photos](benchmarks/corpus/BASELINE.md#latest-regression-results) | 6 | 97% | 3m 12s | 3m 12s |
+| [Challenging phone photos](benchmarks/corpus/BASELINE.md#latest-regression-results) | 6 | 99% | 2m 34s | 2m 34s |
+| [Tilted photos (subset)](benchmarks/corpus/BASELINE.md#latest-regression-results) | 2 | 100% | 2m 15s | 2m 16s |
+| [Original multi-system piano](benchmarks/complex/README.md) | 2 | 100% | 1m 11s | 1m 11s |
+| [Four-page smoke fixture](benchmarks/heldout/README.md) | 4 | 100% | 17s | 17s |
 
-The [full benchmark report](benchmarks/corpus/BASELINE.md) includes scores and timings for each measured page, note counts, the pinned runtime, and reproduction instructions.
+Mean written-notation error was 26% across all 30 pages. The [full benchmark report](benchmarks/corpus/BASELINE.md) includes scores and timings for each measured page, note counts, the pinned runtime, and reproduction instructions.
 
 ## Integration and model
 
 Use `Interpreter` and `write_musicxml` from Python, or `SheetInterpreter.analyze()`
 from Java. See [API examples and output format](https://github.com/Luckolite/Score-Reader/blob/main/docs/integration.md).
-An optional [native Java decoding service](https://github.com/Luckolite/Score-Reader/blob/main/docs/native-decoder.md) supports
+An optional [native Java decoding service](https://github.com/Luckolite/Score-Reader/blob/main/docs/runtime/native-decoder.md) supports
 bounded, source-matched geometry and analysis requests from local workers.
 The Python reader runs bundled-model OCR automatically on images and scanned PDFs.
-The separate [shared Java OCR pipeline](https://github.com/Luckolite/Score-Reader/blob/main/docs/portable-ocr.md) and optional ONNX
+The separate [shared Java OCR pipeline](https://github.com/Luckolite/Score-Reader/blob/main/docs/runtime/portable-ocr.md) and optional ONNX
 binding remain available for cross-platform evaluation. The optional
-[desktop ONNX segmentation adapter](https://github.com/Luckolite/Score-Reader/blob/main/docs/portable-segmentation.md) uses the pinned
+[desktop ONNX segmentation adapter](https://github.com/Luckolite/Score-Reader/blob/main/docs/runtime/portable-segmentation.md) uses the pinned
 v3 conversion without changing the default Python model.
 
 The bundled v4 model comes from our own synthetic training lineage, without pretrained

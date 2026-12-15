@@ -3,7 +3,7 @@
 [![CI](https://github.com/blisspixel/deepr/actions/workflows/ci.yml/badge.svg)](https://github.com/blisspixel/deepr/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![Version](https://img.shields.io/badge/version-2.51.19-blue)](https://github.com/blisspixel/deepr/releases/tag/v2.51.19)
+[![Version](https://img.shields.io/badge/version-2.51.22-blue)](https://github.com/blisspixel/deepr/releases/tag/v2.51.22)
 
 **Persistent domain experts built from bounded, auditable research.**
 
@@ -87,7 +87,7 @@ deepr expert consult "What should we decide next?" --expert "My Domain Expert" -
 - Configuration and keys save to `~/.deepr/.env` by default (override with
   `DEEPR_ENV_FILE` or `deepr init --local-env`; inspect with
   `deepr config show`).
-- For MCP hosts and agent teams, Deepr exposes 37 MCP tools over dual-era
+- For MCP hosts and agent teams, Deepr exposes 47 MCP tools over dual-era
   `2026-07-28` stdio and Streamable HTTP transports, offline conformance
   (`deepr mcp conformance`), and the portable Agent Plugins `1.0.0` package.
   See [Quick Start](docs/QUICK_START.md), [Experts](docs/EXPERTS.md), and the
@@ -150,7 +150,7 @@ evaluation criteria and validation records, see
 - [Quick Start](docs/QUICK_START.md) - local Ollama setup, retaining sources, and first expert loop
 - [Capacity and Cost](docs/CAPACITY.md) - local, plan-quota, and metered spend boundaries
 - [Experts](docs/EXPERTS.md) - study, briefs, consultation, currency, and linked notebooks
-- [MCP Agent Guide](docs/MCP_AGENT_TEST_GUIDE.md) - 37 MCP tools, Tasks extension, and conformance
+- [MCP Agent Guide](docs/MCP_AGENT_TEST_GUIDE.md) - 47 MCP tools, Tasks extension, and conformance
 - [Architecture](docs/ARCHITECTURE.md) - package layers and canonical storage seams
 - [Models](docs/MODELS.md) - registered models, lifecycle notices, and OpenRouter preview catalog
 - [Threat Model](docs/security/THREAT_MODEL.md) - security boundaries and key quarantine

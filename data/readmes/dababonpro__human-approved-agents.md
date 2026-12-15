@@ -96,7 +96,7 @@ There is no level above 3. Agents that choose their own work with nobody supervi
 ```text
 playbook/      The guide, a short brief for leaders, how strong the evidence is for each default, and how it maps to IMDA, NIST and ASEAN
 templates/     Agent rules, inventory, approval matrix, risk card, incident runbook, launch checklist, filled-in examples
-skills/        setup-playbook, setup-agent-rules, preview-then-execute, verify-the-result, session-handover, feature-map
+skills/        setup-playbook, setup-agent-rules, preview-then-execute, verify-the-result, session-handover, feature-map, seo-geo-aeo
 testing/       The test plan, the dated results, and the harness that produced them
 ```
 
@@ -106,8 +106,9 @@ testing/       The test plan, the dated results, and the harness that produced t
 | [`setup-agent-rules`](skills/setup-agent-rules/SKILL.md) | Set up `AGENTS.md` in a project by answering a few questions, instead of editing the template by hand |
 | [`preview-then-execute`](skills/preview-then-execute/SKILL.md) | Show the real command, target and effect before an action that changes, sends, deploys or deletes, then wait for approval |
 | [`verify-the-result`](skills/verify-the-result/SKILL.md) | Confirm work succeeded by checking the outcome, not the status message |
-| [`session-handover`](skills/session-handover/SKILL.md) | End a session so the next person or agent can continue, and check old notes before acting on them |
+| [`session-handover`](skills/session-handover/SKILL.md) | End a session so the next person or agent can continue from a short note instead of a long thread, and check old notes before acting on them. Includes an optional Claude Code hook that warns when a thread has grown costly to keep using |
 | [`feature-map`](skills/feature-map/SKILL.md) | Record what must stay true for each feature, and check every change against it |
+| [`seo-geo-aeo`](skills/seo-geo-aeo/SKILL.md) | Make a content site findable by search engines and AI answer engines: robots.txt crawler groups, sitemaps, soft 404s, AI crawler policy, llms.txt. It is outside the playbook's subject and is included as a working example of a skill that says how strong its evidence is |
 
 Each skill is a folder with a `SKILL.md`. Read a skill before you install it, the way you would read code from a stranger. Copy the folder to wherever your agent loads skills.
 

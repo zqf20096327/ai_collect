@@ -52,11 +52,12 @@ Restart Claude Desktop after installing.
 This is a standard stdio MCP server, so it works with **any** MCP-compatible client. Claude Code is the default `--install` target; select another client with a flag:
 
 ```bash
-npx @aibtc/mcp-server@latest --install --cursor     # Cursor
-npx @aibtc/mcp-server@latest --install --windsurf   # Windsurf
-npx @aibtc/mcp-server@latest --install --gemini     # Gemini CLI
-npx @aibtc/mcp-server@latest --install --codex      # OpenAI Codex CLI
-npx @aibtc/mcp-server@latest --install --vscode     # VS Code (writes ./.vscode/mcp.json)
+npx @aibtc/mcp-server@latest --install --cursor       # Cursor
+npx @aibtc/mcp-server@latest --install --windsurf     # Windsurf
+npx @aibtc/mcp-server@latest --install --gemini       # Gemini CLI
+npx @aibtc/mcp-server@latest --install --antigravity  # Google Antigravity (alias: --agy)
+npx @aibtc/mcp-server@latest --install --codex        # OpenAI Codex CLI
+npx @aibtc/mcp-server@latest --install --vscode       # VS Code (writes ./.vscode/mcp.json)
 ```
 
 | Flag | Client | Config written |
@@ -66,6 +67,7 @@ npx @aibtc/mcp-server@latest --install --vscode     # VS Code (writes ./.vscode/
 | `--cursor` | Cursor | `~/.cursor/mcp.json` |
 | `--windsurf` | Windsurf | `~/.codeium/windsurf/mcp_config.json` |
 | `--gemini` | Gemini CLI | `~/.gemini/settings.json` |
+| `--antigravity` (`--agy`) | Google Antigravity | `~/.gemini/config/mcp_config.json` |
 | `--codex` | OpenAI Codex CLI | `~/.codex/config.toml` |
 | `--vscode` | VS Code (Copilot agent) | `./.vscode/mcp.json` (project-scoped) |
 
@@ -151,7 +153,7 @@ The server's instructions list the groups that are off, so the agent can tell yo
 
 If you prefer to configure manually, add the following to your client's config file. The `-y` flag stops npx from prompting for confirmation.
 
-**Claude Code / Claude Desktop / Cursor / Windsurf / Gemini CLI** — `mcpServers` JSON:
+**Claude Code / Claude Desktop / Cursor / Windsurf / Gemini CLI / Antigravity** — `mcpServers` JSON (for Antigravity workspace scope, use `.agents/mcp_config.json`; include `AIBTC_TOOLS: "core"` to load the 33-tool core instead of all 350+ tools):
 
 ```json
 {
@@ -160,7 +162,8 @@ If you prefer to configure manually, add the following to your client's config f
       "command": "npx",
       "args": ["-y", "@aibtc/mcp-server@latest"],
       "env": {
-        "NETWORK": "mainnet"
+        "NETWORK": "mainnet",
+        "AIBTC_TOOLS": "core"
       }
     }
   }
@@ -266,7 +269,7 @@ A password passed to `wallet_unlock` is a tool argument, so it ends up in the ag
 - `AIBTC_WALLET_PASSWORD_FILE`: path to a file holding the password (one trailing newline is ignored). Preferred, because the secret stays out of the process environment. It must be owned by you and `chmod 600`; the server refuses it otherwise.
 - `AIBTC_WALLET_PASSWORD`: the password itself.
 
-The argument wins when given (an empty string counts as omitted), then the file, then the variable. A configured file that can't be read is an error. The configured password only unlocks the wallet that was active when the server started (`wallet_switch` needs no password, so it can't widen that), and an unlock from it keeps the session's spend budget, so the agent can't lock and unlock to reset `SPEND_LIMIT_SESSION_*`. With it set, auto-lock no longer stops the agent: it can unlock again without you. The server moves `AIBTC_WALLET_PASSWORD` out of its process environment at startup so child processes don't inherit it, and the `bridge` subcommand strips both variables unless you pass `--allow-env-unlock`. Add the variable to the `env` block that `--install` wrote next to `NETWORK` (for Claude Code, in `~/.claude.json`), then restart the client:
+The argument wins when given (an empty string counts as omitted), then the file, then the variable. A configured file that can't be read is an error. The configured password only unlocks the wallet that was active when the server started (`wallet_switch` needs no password, so it can't widen that), and an unlock from it keeps the session's spend budget, so the agent can't lock and unlock to reset `SPEND_LIMIT_SESSION_*`. With it set, auto-lock no longer stops the agent: it can unlock again without you. The server moves `AIBTC_WALLET_PASSWORD` out of its process environment at startup so child processes don't inherit it, and the `bridge` subcommand strips both variables, `CLIENT_MNEMONIC` and `ARC_CREDS_PASSWORD`, unless you pass `--allow-env-unlock` (it never passes `SPEND_LIMIT_ENABLED` or `AIBTC_ALLOW_BLIND_SIGN`). Add the variable to the `env` block that `--install` wrote next to `NETWORK` (for Claude Code, in `~/.claude.json`), then restart the client:
 
 ```json
 "env": { "NETWORK": "mainnet", "AIBTC_TOOLS": "core", "AIBTC_WALLET_PASSWORD_FILE": "/home/you/.aibtc/wallet-password" }
@@ -322,7 +325,9 @@ Claude: Done! Transaction broadcast: abc123...
 
 Both addresses are derived from the same recovery phrase, making it easy to manage both Layer 1 (Bitcoin) and Layer 2 (Stacks) assets.
 
-## Available Tools (350+ total)
+## Available Tools (390 total)
+
+The tables below cover the main tools. The complete list, generated from the code, is [docs/TOOL_INDEX.md](docs/TOOL_INDEX.md).
 
 ### Wallet Management
 | Tool | Description |
@@ -474,7 +479,7 @@ Uses the official `alex-sdk` for swap operations. Supports simple token symbols 
 
 ### DeFi - Zest Protocol (Mainnet)
 
-Supports 10 assets: sBTC, aeUSDC, stSTX, wSTX, USDH, sUSDT, USDA, DIKO, ALEX, stSTX-BTC
+Zest v2. Supports 6 assets: wSTX, sBTC, stSTX, USDC, USDH, stSTXbtc
 
 | Tool | Description |
 |------|-------------|
@@ -483,13 +488,14 @@ Supports 10 assets: sBTC, aeUSDC, stSTX, wSTX, USDH, sUSDT, USDA, DIKO, ALEX, st
 | `zest_supply` | Supply assets to earn interest |
 | `zest_withdraw` | Withdraw supplied assets |
 | `zest_borrow` | Borrow against collateral |
+| `zest_enable_collateral` | Register zTokens deposited straight into a vault as collateral |
 | `zest_repay` | Repay borrowed assets |
 
 ### DeFi - Bitflow DEX (Mainnet)
 
 DEX aggregator that routes trades across multiple liquidity sources.
 
-> **Units:** Bitflow tools default to **human units** (`amountUnit: "human"`). Pass `"2"` to swap 2 STX, not `"2000000"`. Set `amountUnit: "base"` only when working with raw on-chain integers. See [Units & Decimals guide](skill/references/stacks-defi.md#units--decimals-bitflow--defi) for details and common pitfalls.
+> **Units:** Bitflow tools default to **human units** (`amountUnit: "human"`). Pass `"2"` to swap 2 STX, not `"2000000"`. Set `amountUnit: "base"` only when working with raw on-chain integers. See [Units & Decimals](docs/TOOLS.md#units--decimals) for details and common pitfalls.
 
 | Tool | Description |
 |------|-------------|
@@ -584,7 +590,7 @@ Read-only discovery of onchain agent work on [TaskMarket](https://taskmarket.dev
 > "Get a quote for 100 STX to ALEX"
 > "What assets can I lend on Zest?"
 > "Supply 100 stSTX to Zest"
-> "Borrow 50 aeUSDC from Zest"
+> "Borrow 50 USDC from Zest"
 > "Check my Zest position"
 
 **x402 endpoints:**
@@ -601,7 +607,7 @@ Well-known tokens can be referenced by symbol:
 
 **ALEX DEX tokens:** STX, ALEX, and any token from `alex_list_pools`
 
-**Zest Protocol assets:** sBTC, aeUSDC, stSTX, wSTX, USDH, sUSDT, USDA, DIKO, ALEX, stSTX-BTC
+**Zest Protocol assets:** wSTX, sBTC, stSTX, USDC, USDH, stSTXbtc
 
 Or use any SIP-010 token by contract ID: `SP2X...::token-name`
 
@@ -618,6 +624,21 @@ Or use any SIP-010 token by contract ID: `SP2X...::token-name`
 | `SPEND_LIMIT_DAILY_USTX` / `SPEND_LIMIT_SESSION_USTX` | STX spend cap per day / per unlock (micro-STX) | `50000000` (50 STX) |
 | `SPEND_LIMIT_DAILY_SATS` / `SPEND_LIMIT_SESSION_SATS` | BTC spend cap per day / per unlock (sats) | `50000` |
 | `AIBTC_ALLOW_BLIND_SIGN` | Allow `schnorr_sign_digest` to sign raw digests (a signed sighash spends outside the spending limit) | off |
+| `X402_MAX_USTX_PER_PAYMENT` / `X402_MAX_SATS_PER_PAYMENT` | Largest single x402 auto-payment in STX (micro-STX) / sBTC (sats) | `1000000` (1 STX) / `10000` |
+| `L402_MAX_SATS_PER_INVOICE` | Largest single L402 Lightning invoice auto-paid (sats) | `10000` |
+| `X402_DEDUP_TTL_SECONDS` | How long an identical paid x402 call is treated as a duplicate | `900` |
+| `X402_DEDUP_STATE_FILE` | Where the x402 duplicate-payment cache is stored | under `~/.aibtc/` |
+| `SPONSOR_API_KEY` | (Optional) Sponsor relay key for gasless transactions | - |
+| `SPONSOR_FALLBACK_ENABLED` | Set `false` so a refused sponsored transaction fails instead of retrying as a self-paid one | `true` |
+| `UNISAT_API_KEY` | (Optional) Unisat key for inscription/rune-aware UTXO classification | - |
+| `MAGIC_EDEN_API_KEY` | (Optional) Magic Eden key for the ordinals marketplace tools | - |
+| `PILLAR_API_URL` / `PILLAR_API_KEY` | Pillar API base URL / your own API key (a rate-limited public key is used when unset) | `https://pillar-be.vercel.app` / - |
+| `PILLAR_POLL_TIMEOUT_MS` | How long Pillar handoff tools wait for the browser step | `300000` |
+| `PILLAR_DEFAULT_REFERRAL` | Referral wallet used by `pillar_create_wallet` when none is given | built-in |
+| `JINGSWAP_API_URL` / `JINGSWAP_API_KEY` | Jingswap API base URL / key | built-in |
+| `BITFLOW_KEEPER_API_HOST` | Bitflow Keeper API host | `https://keeper.bitflowapis.finance` |
+| `TASKMARKET_API_URL` | TaskMarket API base URL | `https://api.taskmarket.dev` |
+| `ARC_CREDS_PASSWORD` / `ARC_CREDS_DIR` | Password for the `credentials_*` store / its directory | - / `~/.aibtc` |
 
 **Note on `NETWORK`:** The `--install` command writes `NETWORK=mainnet` by default (pass `--testnet` to use testnet). If you omit `NETWORK` from your config entirely, the runtime fallback is also `mainnet`.
 
@@ -684,38 +705,6 @@ For automated setups where Claude needs immediate wallet access, add the `CLIENT
 
 This bypasses the wallet creation flow - Claude has immediate access to transact.
 
-## Agent Skill
-
-This package includes an [Agent Skills](https://agentskills.io) compatible skill that teaches any LLM how to use the Bitcoin wallet capabilities effectively.
-
-### What is it?
-
-The `aibtc-bitcoin-wallet` skill provides:
-- Structured workflows for Bitcoin L1 operations (balance, send, fees)
-- Reference guides for Pillar smart wallets and Stacks L2 DeFi
-- LLM-agnostic instructions that work with Claude Code, Cursor, Codex, and 20+ other tools
-
-### Using the Skill
-
-The skill is automatically included when you install the MCP server. Find it at:
-- **Local**: `node_modules/@aibtc/mcp-server/skill/SKILL.md`
-- **ClawHub**: [clawhub.ai/skills](https://www.clawhub.ai/skills) - search for `aibtc-bitcoin-wallet`
-
-### Skill Structure
-
-```
-skill/
-├── SKILL.md                        # Bitcoin L1 core workflows
-└── references/
-    ├── at-stake.md                 # El Salvador prediction market & side legions
-    ├── genesis-lifecycle.md        # Agent registration & check-in
-    ├── inscription-workflow.md     # Bitcoin inscription guide
-    ├── pillar-wallet.md            # Pillar smart wallet guide
-    ├── stacks-defi.md              # Stacks L2 / DeFi operations
-    ├── troubleshooting.md          # Common issues and solutions
-    └── x402-inbox.md               # x402 inbox messaging
-```
-
 ## Development
 
 ```bash
@@ -734,14 +723,11 @@ This repo uses [Release Please](https://github.com/googleapis/release-please) fo
 2. Release Please creates a Release PR with changelog
 3. Merge the Release PR to publish
 
-### Repository Secrets (Maintainers)
+Publishing to npm uses a Trusted Publisher (OIDC) from the release workflow; no repository secret is needed.
 
-| Secret | Description |
-|--------|-------------|
-| `NPM_TOKEN` | npm publish token for @aibtc scope |
-| `CLAWHUB_API_TOKEN` | ClawHub API token for skill publishing |
+### Skills
 
-To obtain a ClawHub API token, visit [clawhub.ai](https://www.clawhub.ai) and create an account.
+Agent skills for these tools live in [aibtcdev/skills](https://github.com/aibtcdev/skills). This package ships none: every MCP client already receives the server instructions and each tool's description.
 
 ## License
 

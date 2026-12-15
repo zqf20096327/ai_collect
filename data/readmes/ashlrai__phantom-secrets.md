@@ -10,10 +10,10 @@ Phantom Secrets replaces managed secrets in `.env` with `phm_` placeholders. Age
 [![CI](https://img.shields.io/github/actions/workflow/status/ashlrai/phantom-secrets/ci.yml?style=for-the-badge&label=CI&logo=github&labelColor=0b0b14)](https://github.com/ashlrai/phantom-secrets/actions/workflows/ci.yml)
 <!-- fresh:begin readme-release-badges -->
 [![Verified GitHub release](https://img.shields.io/badge/verified_GitHub_release-v0.8.11-2f81f7?style=for-the-badge&labelColor=0b0b14)](https://github.com/ashlrai/phantom-secrets/releases/tag/v0.8.11)
-[![Source version](https://img.shields.io/badge/source_version-v0.8.11-f5a623?style=for-the-badge&labelColor=0b0b14)](CHANGELOG.md#0811---2026-11-16)
+[![Source version](https://img.shields.io/badge/source_version-v0.8.13-f5a623?style=for-the-badge&labelColor=0b0b14)](CHANGELOG.md#0813---2026-12-14)
 <!-- fresh:end -->
 
-The independently verified GitHub release is `v0.8.11`, matching the current source version.
+The independently verified GitHub release is `v0.8.11`. Source version `0.8.13` is the release candidate and is not yet a verified public release.
 
 [![Pinned toolchain: Rust 1.95](https://img.shields.io/badge/pinned_toolchain-Rust_1.95-CE412B?style=for-the-badge&logo=rust&labelColor=0b0b14)](rust-toolchain.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge&labelColor=0b0b14)](LICENSE)
@@ -414,6 +414,8 @@ dashboard is designed to show team memberships and member lists.
 | `phantom workspace plan [--json]` | Build an exact sealed setup plan and create a value-free pending request; does not change the workspace or vault |
 | `phantom workspace apply --request <ID>` | Recompute and claim the exact request in an attached trusted terminal, require typed confirmation, then apply transactionally with rollback on failure |
 | `phantom workspace status --request <ID> [--json]` | Read authenticated, value-free request state |
+| `phantom vault doctor` | Count Phantom keychain items by metadata only (no values, no prompts): live, orphaned and unmapped namespaces, and secret names duplicated across projects. See docs/vault-hygiene.md |
+| `phantom vault gc` | Delete orphaned Phantom keychain items by service and account. Dry run unless `--apply`; `--manifest` records deleted service names, never values |
 | `phantom vault migrate-linux` | From an attached trusted terminal on a headed Linux desktop, copy and exactly verify this project's keyutils credentials in Secret Service, retain the source entries, and publish the private backend marker last |
 | `phantom check` | Scan for unprotected secrets (pre-commit hook, `--staged`, `--runtime`, `--log PATH`) |
 | `phantom redact --stream` | Scrub known credential shapes from stdin to stdout, flushing each line; no vault access. Rejects lines over 1 MiB; shape detection cannot cover arbitrary or encoded secrets. |
@@ -461,7 +463,7 @@ dashboard is designed to show team memberships and member lists.
 | `phantom expiry rotate` | Deprecated local token remap; provider credentials and expiry metadata stay unchanged |
 | `phantom secrets-expiring-soon` | List expired or expiring secrets (`--days N`, default 7; `--json`). `--auto-rotate` is a deprecated local `phm_` token remap only; provider credentials and expiry metadata stay unchanged, and `--sync` is rejected |
 | `phantom fleet-status` | Read-only, value-free fleet posture: every secret's name, expiry state, last stored validation result, and rotation-schedule state, plus the names with overdue rotations. `--json` emits the documented [fleet-status schema](docs/fleet-status.md); `--expiring-within DAYS` (default 7) sets the `expiring_soon` window; `--strict` exits 2 when anything needs attention or the inventory is partial |
-| `phantom open [page]` | From an attached trusted terminal, open only the reviewed aliases `dashboard`, `billing`, `team`, `docs`, `pricing`, `github`, `issues`, or `site`; arbitrary URLs, paths, and unknown aliases are rejected |
+| `phantom open [page]` | From an attached trusted terminal, open only the reviewed aliases `dashboard`, `billing`, `team` (or `teams`), `docs`, `pricing`, `github` (or `repo`), `issues`, or `site` (or `home`); arbitrary URLs, paths, and unknown aliases are rejected |
 | `phantom upgrade` | `--check-only` performs a read-only version lookup only for an eligible standalone install. Live standalone replacement requires attached terminals and two exact challenges; managed installs route to their owner, ambiguous installs fail closed, and `--force` is rejected. |
 | `phantom completion <shell>` | Print a shell-completion script (bash, zsh, fish, powershell, elvish) |
 | `phantom crypto inventory` | List the algorithms and format tags Phantom uses, with role, status and quantum class (`--format text` or `json`). Reads no vault, key, or config; not a CycloneDX CBOM |
@@ -486,6 +488,26 @@ stays.
 Command failures print `{"schema":"error.v1","code":"command_failed","message":"..."}`
 on stderr and exit nonzero. Without `--json`, output stays the same.
 Other commands keep their existing JSON support and formats.
+
+### Exit codes
+
+Scripts and agents can branch on the process exit status. `phantom --help`
+prints the same table.
+
+| Code | Meaning |
+|---|---|
+| 0 | Success |
+| 1 | The command failed: a finding was reported, or an unexpected error |
+| 2 | Bad usage (unknown command, flag, or value), or a `--strict` report found issues |
+| 3 | Not found: no such secret, key, or `.phantom.toml` |
+| 4 | Refused by policy before any change (trusted-terminal ceremony, positional secret value, cross-owner copy without `--allow-cross-owner`) |
+| 5 | A needed local service is unavailable (locked vault, proxy could not start, clipboard refused) |
+| 141 | The reader of stdout went away (`phantom list \| head`) |
+
+Codes 1 and 2 are the statuses the CLI always used. Codes 3 to 5 are defined
+and carried through any error chain, but commands adopt them one at a time, so
+treat a nonzero status you do not recognize as a generic failure. `phantom exec`
+passes the wrapped command's own exit status through unchanged.
 
 ## Scrubbing run logs
 

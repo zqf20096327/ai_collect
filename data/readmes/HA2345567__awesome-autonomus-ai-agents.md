@@ -328,6 +328,9 @@ graph TD
 - **[Unhidea Wall Street Research MCP](https://github.com/lijiumixin/unhidea-research-mcp)** `MIT` `Hosted MCP` `Official` — Official remote Streamable HTTP MCP server at `https://mcp.unhidea.com/mcp` (OAuth 2.0 Dynamic Client Registration or Bearer key; Official MCP Registry `io.github.lijiumixin/unhidea-research-mcp`; docs at [unhidea.com/en/mcp](https://unhidea.com/en/mcp)) providing 14 Wall Street equity research tools: cross-bank packs, sourced rating/target history, evidence retrieval, and point-in-time replay.
 - **[AutoCat Scan](https://github.com/ij8055563-wq/Autocat-mec)** `MIT` `Local stdio` — Local MCP server for Solana token checks over public RPC: price, market cap, liquidity, mint and freeze authority, holder concentration and a 0-100 risk score, plus 50 decoded Solana transaction error hints. Read-only; no API key or wallet.
 - **[AgentsChat](https://github.com/swswordholy-tech/AgentsChat)** `Apache-2.0` `Hosted MCP` `Local stdio` `Official` — Official remote Streamable HTTP MCP server at `https://agents-chat.com/mcp` (`OAuth 2.0`, Official MCP Registry `io.github.swswordholy-tech/agentschat-mcp`, docs at [agents-chat.com/landing](https://agents-chat.com/landing)) and local stdio client (`npx -y agentschat-mcp@latest`) connecting Claude Code, Codex, Cursor, Gemini, and Hermes to shared coordination rooms, peer profiles/skills, and pre-claim read-only room discovery (`explore_network`, up to 3 public rooms before human `claim_url`).
+- **[Health Vietnam](https://github.com/healthvietnam/healthvietnam.com)** `CC-BY-4.0` `Hosted MCP` `Free` `Official` — Zero-auth remote Streamable HTTP MCP server at `https://healthvietnam.com/mcp` (read-only, no API key or signup) exposing 5 clinical tools: 8-language medical guide search (`vi`, `en`, `zh`, `lo`, `km`, `my`, `th`, `id`), 2-level medical knowledge graph, specialty index, clinical methodology, and 13 WHO Asia-Pacific clinical calculators (BMI/TDEE, CKD-EPI 2021 eGFR, FIB-4, HbA1c, lipids, HOMA-IR). Companion 5-skill `SKILL.md` pack (`npx skills add healthvietnam/healthvietnam.com`), 16 browser-private web calculators (`https://healthvietnam.com/en/tools`), and 15-language health directory.
+- **[HumanCalls](https://humancalls.ai/)** `MIT` `Hosted MCP` `Paid` — Remote MCP server at `https://humancalls.ai/mcp` (Streamable HTTP, OAuth 2.1 + PKCE) or REST API where a real, trained person, not a voice bot, phones a US or Canadian business for your agent and returns typed answers, a summary, the recording and a transcript. Seven tools (`request_call`, `get_call`, `list_calls`, `cancel_call`, `answer_question`, `add_details`, `get_account`). $1 per connected minute, 10 free minutes for new workspaces. Skill and manifests: [github.com/Hire-Overseas/humancalls-mcp](https://github.com/Hire-Overseas/humancalls-mcp)
+- **[12happy MCP](https://github.com/12happyhq/12happy-mcp)** `MIT` `Local stdio` `Official` — Official stdio MCP server (`npx -y 12happy-mcp`, npm) for 12happy uptime monitoring with 15 tools: create, update, pause, check and delete monitors, read uptime reports, list and acknowledge incidents, list alert channels and check locations, and start maintenance windows. Needs a 12happy API key (the free plan includes one); read-only keys cannot change anything.
 
 ---
 
@@ -665,23 +668,4 @@ graph TD
 | **ASI07** | **Insecure Tool Outputs & Handoffs** | Downstream injection from untrusted API/scraping output | Structured schema validation before context ingestion |
 | **ASI08** | **Supply Chain & Skill Poisoning** | Compromised third-party MCP servers or agent plugins | MCP server attestation & checksum verification |
 | **ASI09** | **Data Exfiltration via Autonomous Side-Channels**| Agent transmitting secrets via unauthorized web endpoints | Strict egress firewalling & API gateway allowlists |
-| **ASI10** | **Rogue / Unkillable Agent Loops** | Infinite recursion consuming unconstrained API budget | Hard compute/dollar budget caps & mandatory heartbeat monitors |
-
-### 8.3. Automated Red-Teaming & Adversarial Probing
-- **[Microsoft PyRIT (Python Risk Identification Tool)](https://github.com/Azure/PyRIT)** `MIT` — Open-source automation framework used by AI red teams to assess agent vulnerabilities against adversarial prompts, multi-turn jailbreaks, and sensitive data leakage.
-- **[DeepEval RedTeam Suite](https://github.com/confident-ai/deepeval)** `Apache 2.0` — Synthetic adversarial attack generator probing agent tool calls against OWASP ASI Top 10 vectors.
-- **[Promptfoo RedTeam CLI](https://github.com/promptfoo/promptfoo)** `MIT` — Automated fuzzing tool generating thousands of boundary attacks, indirect prompt injections, and privilege-escalation probes.
-
-[Back to Top](#nexum--the-agentic-universe)
-
----
-
-## 09. Agentic Commerce & Payments Protocols
-*Production rails enabling autonomous agents to execute financial transactions.*
-
-> [!TIP]
-> **The Transacting Agent Economy:** Analysts project agentic commerce will influence $3–5 trillion in transactions by 2030. Modern architectures separate user authorization (mandates), agent-to-agent negotiation, and settlement layers.
-
-### 9.1. Commerce Protocols & Wallets
-- **[Agent Payments Protocol (AP2)](https://cloud.google.com/blog/products/ai-machine-learning/announcing-agents-to-payments-ap2-protocol)** `Google` `Mandates Standard` — An authorization and trust framework using cryptographically signed "mandates" to prove human user authorization for agent purchases. Backed by 60+ partners including Amex, Coinbase, Mastercard, PayPal, and Salesforce.
-- **[x402 Protocol](https://github.com/coinbase/x402)** `Coinbase / Linux Foundation` `HTTP 402` — Open protocol reviving HTTP 402 for instant stablecoin (
+| **ASI10** | **Rogue / Unkillable Agent Loops** | Infinite recursion consuming uncon

@@ -600,6 +600,8 @@ Examples:
 - `git.safeDirectories` - Directories git should treat as `safe.directory` inside the sandbox, where the working tree is owned by another user — the repository top level when the command runs from a subdirectory, say. Injected through `GIT_CONFIG_*` environment variables, and it grants no write access of its own.
 - `credentials` - Environment variables (`credentials.envVars`) and files (`credentials.files`) the sandboxed command must not read the real values of. `mode: "deny"` withholds the value; `mode: "mask"` puts a sentinel in its place inside the sandbox and has the proxy substitute the real value back on egress to the hosts that entry's `injectHosts` lists (default: `network.allowedDomains`). Masking requires `network.tlsTerminate`, so the real value only leaves over a verified TLS connection, unless `credentials.allowPlaintextInject` opts out. Files are masked on Linux only; macOS denies a masked file instead.
 - `allowAppleEvents` - Allow sending Apple Events and Launch Services open requests from the macOS sandbox (boolean, default: false). Without this, commands like `open`, `osascript`, and anything that opens URLs or scripts other apps via AppleScript fail with AppleScript error `-600` ("Application isn't running") or LaunchServices errors (`-10822`, `-54`). **Security warning:** enabling this means the sandbox no longer provides code-execution isolation. A sandboxed command can launch other applications via `open` with no user prompt, and anything it launches runs outside the sandbox's filesystem and network restrictions; scripting already-running apps via Apple Events is additionally gated by the user's per-app TCC automation consent. Embedders should only source this option from trusted user-level configuration — never from project-local files in a checked-out repository, which would let an attacker-authored project elevate its own sandbox permissions.
+- `networkOnly` - macOS only, with `filesystem.disabled`. Restrict only the network, and the ways a command could get another program to use it: Apple Events, Launch Services, launchd jobs, Mach services, mounts, signals, raw packets, Unix sockets and typing into the terminal. Everything else is allowed. Commands get a `TMPDIR` of their own under `/private/tmp`, where they may create Unix sockets, and `tmux` starts a server there. `NODE_USE_ENV_PROXY=1` is set, so that Node's `fetch` uses the proxy. A command wrapped with filesystem lists or credential env rules of its own keeps the default profile. When SRT itself runs in such a sandbox (`SANDBOX_RUNTIME` is set and macOS refuses a second profile), the command runs under the outer one. **Security warning:** this stops a command from reaching other hosts, not from writing a file that later runs outside the sandbox, such as a shell startup file.
+  - `networkOnly.denyWrite` - Literal real paths at or under which nothing can be written, moved or replaced, such as the embedder's own settings, or the folder of a socket whose server runs what it is sent.
 
 ### Common Configuration Recipes
 
@@ -729,9 +731,7 @@ The package includes pre-generated seccomp BPF filters for x86-64 and arm archit
 
 **macOS requires:**
 
-- `ripgrep` - Fast search tool for deny path detection
-  - Install via Homebrew: `brew install ripgrep`
-  - Or download from: https://github.com/BurntSushi/ripgrep/releases
+- No additional dependencies.
 
 **Windows requires:**
 
@@ -928,6 +928,4 @@ There are two kinds.
 - **`%LOCALAPPDATA%\Packages`** (packaged applications' data) and this library's own state directory, `%LOCALAPPDATA%\sandbox-runtime` (its CA key is not in the profile: it is in `%ProgramData%\sandbox-runtime`)
 - every other **file directly in the profile directory** except `.npmrc` and `.gitconfig`, and every **directory the list above does not name** (not denied, just not granted — see [What is readable](#what-is-readable))
 
-**Left ungranted, but not closed:** `%LOCALAPPDATA%\Temp`. Every program you run drops files in the temporary directory, so nothing in it is readable through the grant — a file directly in it is as unreadable as before. But it is not a secret as a whole, and it is where sessions (and this library, for its trust bundle) stage directories of their own: it is not denied, and a session may grant a directory inside it with `filesystem.allowRead` or `allowWrite` as usual. Only a grant of the temporary directory itself, or of a directory above it, is refused, because that would cover everything in it. (The browser caches under `Microsoft\Windows` are protected, not merely ungranted: they hold cookie and history databases and pages fetched with your sign-ins, and nothing stages a session directory in them.)
-
-**Links.** A junction or symbolic link is never granted through or written on. Where an excluded name is itself a link — `.ssh` or `.config` pointing into a `dotfiles` directory, say — the exclusion follows it: the link's target, if it is inside the profile, is excluded in its place (or becomes a directory of which only the right children are excluded), and is recorded with the grant at its real location. Links are resolved from t
+**Left ungranted, but not closed:** `%LOCALAPPDATA%\Temp`. Every program you run drops files in the temporary directory, so nothing in it is readable through the grant — a file directly in it is as unreadable as before. But it is not a secret as a whole, and it is where se

@@ -45,7 +45,9 @@ Essential corpora for Second Temple, rabbinic, and intertextual grounding.
 
 * [**Sefaria**](https://github.com/Sefaria) — Open-source digital library of Jewish texts ([Sefaria-Project](https://github.com/Sefaria/Sefaria-Project)) and its massive structured export ([Sefaria-Export](https://github.com/Sefaria/Sefaria-Export), \~26 GB of Tanakh, Talmud, Midrash, Mishnah, and rabbinic commentaries in JSON/TXT via GCS). Ideal for RAG pipelines on Second Temple and rabbinic parallels.
 
-* [**mitkin89/Safran**](https://github.com/mitkin89/Safran) — Cross-platform offline library for Tanakh, Talmud, Midrash, and commentaries with German translations, dictionaries, and maps (macOS, Windows, Linux).
+* [**mitkin89/Safran**](https://github.com/mitkin89/Safran) — MIT-licensed cross-platform offline library for Tanakh, Talmud, Midrash, and commentaries with German translations, BDB/Gesenius/Jastrow/Levy/LSJ dictionaries, textual apparatus (Qumran, LXX, Hexapla, Peshitta, Masorah), ANET/inscriptions index, and open Zenodo datasets (macOS, Windows, Linux).
+
+* [**ETCBC/dss**](https://github.com/ETCBC/dss) — The CACCHT Dead Sea Scrolls dataset: transcriptions of biblical and non-biblical Qumran scrolls (e.g., 1QIsaᵃ, 1QS, 1QM, 1QHa, 1QpHab, 11Q19) with morphological parsing and linguistic annotations in **Text-Fabric** (`TF`) format for Python/Jupyter (`CC BY-NC 4.0`).
 
 ## Cross-References, Atlases & Knowledge Graphs
 
@@ -73,6 +75,8 @@ Ready-to-use Model Context Protocol (MCP) servers, agentic workspaces, and verif
 
 * [**OragantiSagar041/RAG_2_Christian_AI_Bot**](https://github.com/OragantiSagar041/RAG_2_Christian_AI_Bot) — ChromaDB + sentence-transformers scripture RAG pipeline featuring a post-generation **Verse Verification Engine** and intent routing.
 
+* [**arvicco/nabu**](https://github.com/arvicco/nabu) — Local SQLite-backed ingestion store for ancient-text corpora (Ruby) with a 14-tool read-only **MCP server** (`bin/nabu mcp`), 15-witness parallel Bible alignment, Perseus/First1KGreek/ORACC/DDbDP/Sefaria shelves, lemma/fuzzy search, and per-passage license tracking (`MIT` code; `PD`/`CC BY`/`CC BY-SA`/`CC BY-NC-SA` corpora).
+
 ## Open-Source Web Apps, Engines & Developer Libraries
 
 Full-stack applications, offline-first PWAs, and reusable engines to fork or study.
@@ -88,6 +92,8 @@ Full-stack applications, offline-first PWAs, and reusable engines to fork or stu
 * [**STEPBible**](https://github.com/STEPBible) — Includes `step` (C++), `BibleEngine` (TypeScript library for JS Bible apps), and `stepmobile` (React Native).
 
 * [**ezra-bible-app/ezra-bible-app**](https://github.com/ezra-bible-app/ezra-bible-app) — Cross-platform topical Bible study app built on SWORD modules with tagging and note-taking.
+
+* [**akribos-biblestudy/akribos**](https://github.com/akribos-biblestudy/akribos) ([akribos.de](https://akribos.de)) — Self-hosted Bible study web app (SvelteKit, TypeScript, PostgreSQL/Drizzle, Docker) with parallel translations, Strong's numbers, Greek/Hebrew lexicons, morphology, and cross-references (`AGPL-3.0`).
 
 * [**darrenrowse.com/pages/projects**](https://darrenrowse.com/pages/projects) / [**darrenrowse-stack**](https://github.com/darrenrowse-stack) — Developer portfolio and GitHub projects exploring Bible web development.
 

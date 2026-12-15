@@ -1,9 +1,217 @@
 # AI for Modern C++
 
-An executable knowledge base that teaches AI coding agents how to understand,
-design, modify, verify, and review modern C++ repositories.
+A repository-native engineering framework for AI coding agents working on
+modern C++ software — from a new product to an established codebase.
+It combines canonical engineering policies, task-routed knowledge, bounded
+execution, executable C++26 references and evidence-based verification.
+Use it with an agent that can read repository files; it is not a model,
+runtime scheduler, compiler, or automatic guarantee of correct software.
 
 <p align="center"><img src="./ai-config-cpp.jpg" alt="AI for Modern C++" width="100%"></p>
+
+**Start here:** [Quick start](#quick-start) · [Existing projects](#adopt-an-existing-project) ·
+[New projects](#start-a-new-product-or-project) · [Execution intensity](#execution-intensity) ·
+[Daily commands](#daily-workflows) · [Engineering guides](#engineering-knowledge) ·
+[Optional CLI](#agentic-engineering-framework)
+
+## Quick Start
+
+You do not need to build the reference project or install the native CLI to
+use the Markdown engineering contract. Give your coding agent access to your
+product repository and a trusted checkout of this knowledge repository.
+The agent must resolve the exact approved upstream revision, read AGENTS.md
+and the complete mandatory and applicable policies and guides, and report
+the revision and files actually read. A URL alone is not proof of adoption.
+
+Choose the starting point and the execution intensity independently. The levels
+are not sequential stages, and a project may switch levels as its needs change.
+
+| Your situation | Start with | Suggested execution level |
+|---|---|---|
+| New product, architecture not established | [START PROJECT — four prompts](#start-a-new-product-or-project) | FAST / NORMAL / HIGH / ULTRA, according to scope |
+| Existing project, open roadmap packages | [Adopt and continue — four prompts](#adopt-an-existing-project) | FAST / NORMAL / HIGH / ULTRA; HIGH for continuous work |
+| Released product or maintenance branch | [Adopt for maintenance](#adopt-for-maintenance) | NORMAL |
+| Small bug or local change | [Scoped implementation](#daily-workflows) | FAST |
+| Full release qualification or deep audit | [Verification and review](#daily-workflows) | HIGH or ULTRA |
+
+The prompts below are portable conversation instructions, not shell commands.
+Use them in your coding-agent session with the intended product open. Replace
+any illustrative requirements with your actual product name and requirements.
+For clients that cannot read the authority, provide a trusted local checkout;
+do not ask the agent to infer unread policy.
+
+### Adopt an existing project
+
+Choose one of the four complete prompts below when adopting a new authority
+revision in an established project. The selected intensity changes the
+execution budget and continuation, not the migration's correctness.
+For unfinished roadmaps, HIGH is a useful default choice, not a requirement.
+
+<details>
+<summary><strong>FAST</strong> — Bounded migration or local fix</summary>
+
+```text
+Execution Level: FAST
+
+Adopt the latest approved engineering authority from:
+https://github.com/thecompez/ai-for-modern-cpp
+
+Resolve and pin its exact repository commit SHA. Read AGENTS.md, the mandatory
+and applicable policies and guides, including EXECUTION_PROFILES.md and
+POLICY_MIGRATION.md. Report the authority revision and routed files read.
+
+Inspect the existing authority revision, policy lock, agent instructions,
+roadmap, checkpoint, working tree and accepted evidence as applicable.
+Compare the old and new authority where available. Apply the smallest
+authorized migration and verify it before updating the lock and routing.
+
+Preserve architecture, approved scope, stable task IDs, completed work,
+human edits and valid evidence. Do not restart development, reopen accepted
+work without evidence of invalidation, or create duplicate trackers.
+Git and deployment permissions remain unchanged.
+
+Complete the bounded authority migration only. Do not activate a continuous
+mission or create roadmap ceremony. Use the required V0–V2 gate and stop.
+If the migration requires V3/V4, explain the conflict before incompatible
+edits and request an explicit level switch. Report actual evidence and limits.
+```
+
+</details>
+
+<details>
+<summary><strong>NORMAL</strong> — Practical migration and one approved package</summary>
+
+```text
+Execution Level: NORMAL
+
+Adopt the latest approved engineering authority from:
+https://github.com/thecompez/ai-for-modern-cpp
+
+Resolve and pin its exact repository commit SHA. Read AGENTS.md, the mandatory
+and applicable policies and guides, including EXECUTION_PROFILES.md and
+POLICY_MIGRATION.md. Report the authority revision and routed files read.
+
+Inspect the existing authority revision, policy lock, agent instructions,
+roadmap, checkpoint, working tree and accepted evidence as applicable.
+Compare the old and new authority where available. Apply the smallest
+authorized migration and verify it before updating the lock and routing.
+
+Preserve architecture, approved scope, stable task IDs, completed work,
+human edits and valid evidence. Do not restart development, reopen accepted
+work without evidence of invalidation, or create duplicate trackers.
+Git and deployment permissions remain unchanged.
+
+Reconcile the existing state, migrate and verify the authority. Stop after
+migration unless the user explicitly authorizes a bounded continuation batch;
+in that case complete at most one additional coherent product package.
+Use V0–V3 as required, update relevant records at handoff and stop. Do not activate an implicit
+continuous mission. If a gate exceeds V3, report the conflict and request
+an explicit level switch. Report observed results and the next action.
+```
+
+</details>
+
+<details>
+<summary><strong>HIGH</strong> — Migration and continued roadmap execution</summary>
+
+```text
+Execution Level: HIGH
+
+Adopt the latest approved engineering authority from:
+https://github.com/thecompez/ai-for-modern-cpp
+
+Resolve and pin its exact repository commit SHA. Read AGENTS.md, the mandatory
+and applicable policies and guides, including EXECUTION_PROFILES.md and
+POLICY_MIGRATION.md. Report the authority revision and routed files read.
+
+Inspect the existing authority revision, policy lock, agent instructions,
+roadmap, checkpoint, working tree and accepted evidence as applicable.
+Compare the old and new authority where available. Apply the smallest
+authorized migration and verify it before updating the lock and routing.
+
+Preserve architecture, approved scope, stable task IDs, completed work,
+human edits and valid evidence. Do not restart development, reopen accepted
+work without evidence of invalidation, or create duplicate trackers.
+Git and deployment permissions remain unchanged.
+
+Resume the approved remaining mission from the reconciled checkpoint.
+Use coherent acceptance packages, proportional V0–V4 verification and
+PRF stop conditions. Continue eligible work without routine confirmation
+until the authorized mission is complete or a genuine termination condition
+is reached. Record actual evidence, blockers and next action.
+```
+
+</details>
+
+<details>
+<summary><strong>ULTRA</strong> — Migration with maximum applicable assurance</summary>
+
+```text
+Execution Level: ULTRA
+
+Adopt the latest approved engineering authority from:
+https://github.com/thecompez/ai-for-modern-cpp
+
+Resolve and pin its exact repository commit SHA. Read AGENTS.md, the mandatory
+and applicable policies and guides, including EXECUTION_PROFILES.md and
+POLICY_MIGRATION.md. Report the authority revision and routed files read.
+
+Inspect the existing authority revision, policy lock, agent instructions,
+roadmap, checkpoint, working tree and accepted evidence as applicable.
+Compare the old and new authority where available. Apply the smallest
+authorized migration and verify it before updating the lock and routing.
+
+Preserve architecture, approved scope, stable task IDs, completed work,
+human edits and valid evidence. Do not restart development, reopen accepted
+work without evidence of invalidation, or create duplicate trackers.
+Git and deployment permissions remain unchanged.
+
+Resume the approved remaining mission with requirement-to-acceptance
+traceability, revision-bound evidence, dependency and risk gates, and
+independent review where required. Use proportional V0–V4 verification;
+do not run a full release gate unless the scope requires it. Continue
+authorized eligible work under PRF/EXE stop conditions. Record exceptions,
+unverified layers, blockers and the next action.
+```
+
+</details>
+
+For a legacy project without a policy lock, establish the initial reviewed
+authority and record its applicability; do not invent a prior revision.
+For projects already pinned to the intended revision, reuse it rather than
+migrating again. See [policy migration](docs/agent/POLICY_MIGRATION.md)
+and [record validation](docs/agent/RECORD_VALIDATION.md). When a larger
+consumer migration is not authorized, report the necessary changes instead
+of applying them. No prompt grants unrelated product, Git or deployment
+permissions.
+
+### Adopt for maintenance
+
+The following bounded maintenance prompt uses NORMAL. Choose FAST for a
+small compatible migration, or HIGH/ULTRA when deeper applicable verification
+is needed. In each case retain the explicit stop after migration.
+
+```text
+Execution Level: NORMAL
+
+Adopt the latest approved engineering authority from:
+https://github.com/thecompez/ai-for-modern-cpp
+
+Resolve and pin the exact revision; read AGENTS.md and the mandatory
+and applicable policy families and guides. Review the existing authority,
+local instructions and policy lock. Apply and verify only the necessary
+governance migration, preserving product behavior, public contracts,
+architecture and valid evidence.
+
+Apply the updated authority to future requested changes.
+Do not activate a continuous mission, reopen completed phases,
+or perform unrelated refactoring. Stop after the migration.
+```
+
+After adoption, ordinary requests do not need to repeat the full authority
+prompt. Reuse the pinned revision until an approved upgrade.
+
+## What The Framework Provides
 
 This repository combines five forms of knowledge:
 
@@ -25,9 +233,9 @@ unsynchronized shared state. See [SAFE-014–SAFE-020](docs/policy/CPP_ENGINEERI
 [the safety guide](docs/agent/SAFETY_AND_LIFETIME.md), and
 [adversarial safety evals](evals/modern_cpp_safety.md).
 
-It is intentionally strict. The goal is not to collect isolated language
-features or become an application product. The goal is to make high-quality
-modern C++ engineering behavior legible and repeatable for AI agents.
+The framework is strict about correctness, safety and evidence, but adaptive
+about execution cost. It teaches engineering decisions rather than automatic
+adoption of every new language feature or unnecessary architectural ceremony.
 
 > [!IMPORTANT]
 > **C++26 standardization and Contracts — status as of 10 December 2026.**
@@ -81,7 +289,7 @@ flowchart TB
 ```text
 Read AGENTS.md and applicable canonical policy families
     ↓
-Classify the task and verification level
+Declare Execution Level; classify scope and required verification
     ↓
 Read only the routed task guides
     ↓
@@ -95,7 +303,7 @@ Escalate to clean/full verification only when the change or final claim requires
     ↓
 Report exact evidence and NOT VERIFIED layers
     ↓
-Bounded task: stop; continuous mission: checkpoint, deliver if authorized, repeat
+Bounded task: stop; authorized mission: checkpoint and chain only within PRF limits
 ```
 
 ## Repository Map
@@ -128,8 +336,10 @@ For an established project using this knowledge contract, send one word:
 - `execute` — activate the approved roadmap mission without resetting progress.
 - `resume` — recover the persistent checkpoint and continue from actual evidence.
 
-The agent automatically transitions between eligible tasks, packages and phases
-until an actual termination condition, without routine confirmation. Narrow
+The active [execution intensity](docs/policy/EXECUTION_PROFILES.md) controls
+continuation: FAST is bounded; NORMAL (default) selects one coherent package
+for execute/resume and at most two for an explicit mission. HIGH/ULTRA chain
+eligible packages within the approved mission without routine confirmation. Narrow
 fixes and review-only requests retain their original scope. The project owns
 its roadmap, acceptance criteria, execution checkpoint and explicit Git policy;
 this knowledge base supplies the reusable engineering lifecycle (`EXE-001`
@@ -138,10 +348,168 @@ The commands do not grant production/deployment or Git permissions and do not
 extend session limits or start background execution. New sessions can recover
 via `resume` when project context and files are available.
 
+## Execution Intensity
+
+Declare exactly one active level at the beginning of every agent-authored
+response (including progress and final responses), for example
+`Execution Level: NORMAL`. NORMAL is the default. Change it explicitly with
+`switch to FAST`, `switch to NORMAL`, `switch to HIGH` or `go ultra`.
+Preserve it across related follow-ups; unrelated tasks default to NORMAL
+unless a standing instruction says otherwise.
+
+| Level | Best use | Verification ceiling | Continuation | Roadmap |
+|---|---|---|---|---|
+| FAST | Local fix, small implementation | V2 | One coherent bounded package; no mission | Existing changed record only |
+| NORMAL (default) | Day-to-day engineering | V3 | One package on standalone execute/resume; explicit mission at most two | Lightweight |
+| HIGH | Approved multi-package development | V4 | Authorized continuous mission | Full applicable records |
+| ULTRA | Sensitive architecture, audit, release | V4 | Authorized continuous mission | Full plus applicable traceability |
+
+| Optional discovery budget | FAST | NORMAL | HIGH | ULTRA |
+|---|---:|---:|---:|---:|
+| Question-driven batches | 2 | 4 | 8 | 12 |
+| Distinct files | 4 | 10 | 20 | 30 |
+| Context bytes | 16 KiB | 64 KiB | 128 KiB | 256 KiB |
+
+These caps apply per activation in FAST/NORMAL and per coherent package
+in HIGH/ULTRA. Necessary source, required policies and directly relevant
+evidence are not optional context. PRF-009 allows at most two corrective
+retries after the initial failure for the same causal blocker per activation,
+with new evidence or a concrete correction each time.
+
+**Product progress, not activity.** EXE-009/010 require an implementation
+mission to advance the approved product acceptance packages, not invent
+new testing, documentation or tooling phases. On resume, reconcile the
+existing checkpoint; if only support work changed without an approved
+deliverable or concrete blocker removed, treat it as STALLED and move to
+the missing implementation or independent eligible package. Do not repeat
+an unchanged blocked action. Required acceptance gates still apply.
+
+**Native tooling in consumer projects.** EFF-011/012 forbid agent-authored
+Python scripts and inline Python helpers for C++ project work by default,
+including temporary testing/generation tools. Reuse existing native C++
+targets and CMake/CTest (Qt Test/QML Test as applicable). New tools require
+a concrete unmet requirement; approved exceptions and third-party tools
+retain their scope. Do not delete unrelated legacy tooling or launch a
+bulk migration in place of product development.
+
+**Three independent dimensions:**
+
+| Dimension | Determines |
+|---|---|
+| Execution intensity (PRF) | Discovery, continuation, reporting and ceremony |
+| Engineering profiles (e.g. @ModernCpp, @HighPerformance, @MemorySafe, @QtQuick) | Additive policy selection; applicable mandatory rules still apply |
+| Verification V0–V4 | Evidence required by the actual change and claim |
+
+| Gate | Required surface |
+|---|---|
+| V0 | Documentation/knowledge contract and final diff |
+| V1 | Local QML/presentation, affected lint/build/smoke/visual evidence as applicable |
+| V2 | Affected production target and relevant tests |
+| V3 | Structural/integration change, all affected surfaces |
+| V4 | Final product/release gate, clean full build and required acceptance |
+
+A ceiling is not a target: HIGH or ULTRA does not automatically require V4.
+If the actual required gate exceeds the current ceiling, disclose the conflict
+and obtain an explicit switch before incompatible work. Never substitute a
+lower gate or silently escalate. All levels preserve safety, correctness and
+authorization. See [PRF-001–010](docs/policy/EXECUTION_PROFILES.md) and
+[verification](docs/agent/TESTING_AND_VERIFICATION.md).
+
+## Daily Workflows
+
+After adopting the authority, use short, scoped requests. These examples
+assume an established project with the relevant scope approved.
+
+| Conversation command | Effect |
+|---|---|
+| `switch to FAST` | Bounded fast mode |
+| `switch to NORMAL` | Restore practical default |
+| `switch to HIGH` | Permit strict authorized missions and V4 |
+| `go ultra` | Maximum applicable auditability |
+| `execute` | Select approved work according to active intensity |
+| `resume` | Reconcile state and recover approved work, within intensity limits |
+| `status` | Read-only observed status; no implementation or duplicate builds |
+
+**Fix a local bug**
+
+```text
+switch to FAST
+
+Fix the parser failure reproduced by ParseEmptyValue.
+Build the affected target and run the relevant regression tests. Stop.
+```
+
+**Add an ordinary feature**
+
+```text
+Execution Level: NORMAL
+
+Implement the approved transaction filter in the existing reporting module.
+Preserve public contracts and verify the affected surface. Stop at acceptance.
+```
+
+**Continue an approved roadmap**
+
+```text
+switch to HIGH
+resume
+```
+
+**Recover a stalled development mission**
+
+```text
+switch to HIGH
+
+Apply the current approved authority, including EFF-011/012 and EXE-009/010.
+Reconcile the existing roadmap/checkpoint against actual product acceptance.
+Do not restart completed work or create new administrative phases.
+Identify the next missing product behavior or concrete blocker.
+Stop generating Python helpers, new test tooling and redundant evidence.
+Reuse native C++ and CMake/CTest. Preserve existing unrelated files.
+Implement the next eligible approved product package, verify its actual
+acceptance and continue within the existing authorized mission and PRF limits.
+Report real progress, remaining blockers and NOT VERIFIED layers.
+```
+
+**Audit or qualify a final release**
+
+```text
+go ultra
+
+Review the approved release scope and verify the final product gate.
+Report actual evidence, outstanding blockers and NOT VERIFIED layers.
+Do not publish or deploy unless explicitly authorized.
+```
+
+A read-only architecture audit remains read-only, even at ULTRA. A subsequent
+request to fix findings is a separate implementation authorization. Use
+`status` to inspect progress without starting work.
+
+### Agent adapters
+
+| Client | Entry point |
+|---|---|
+| Codex-compatible skills | [AGENTS.md](AGENTS.md), [.agents/skills](.agents/skills/) |
+| Claude Code | [CLAUDE.md](CLAUDE.md), [.claude/commands](.claude/commands/) |
+| Gemini CLI | [GEMINI.md](GEMINI.md) |
+| GitHub Copilot | [.github/copilot-instructions.md](.github/copilot-instructions.md) |
+| Cursor | [.cursor/rules/aimcpp.mdc](.cursor/rules/aimcpp.mdc) |
+| Other repository-aware agents | AGENTS.md and the universal prompts |
+
+Use the adapter only when the installed client discovers/supports it;
+otherwise use the conversational workflow and read the same authority.
+Available skill/command pairs include start-project, implement,
+design-architecture, add-module, design-qt-quick-ui, test, review, reflect,
+release, audit-policy, enforce-policy and upgrade-policy. See
+[workflow inventory](.agents/README.md) and
+[adapter guidance](docs/agent/AGENT_ADAPTERS.md). Adapter files do not prove
+client behavior.
+
 ## Visual Roadmap And Development Status
 
-Every approved project implementation owns a canonical visual roadmap linked
-from its README. It shows phase dependencies, active work, per-phase and
+Applicable HIGH/ULTRA product missions own a canonical visual roadmap linked
+from README. NORMAL uses a lightweight plan/recovery pointer for multi-package
+work; FAST needs no new roadmap for a bounded fix. It shows phase dependencies, active work, per-phase and
 aggregate verified/total counts, progress bars, blockers, next action and
 revision-bound acceptance evidence. A separate status view, if useful, is
 derived from the same task records. See [Roadmap and Status](docs/agent/ROADMAP_AND_STATUS.md)
@@ -161,30 +529,177 @@ identifiers or use documentation placeholders such as `MyApp` as the delivered
 name.
 
 Codex can invoke `$source-command-start-project`; Claude Code can invoke
-`/start-project`. For GPT or any other agent, begin with this universal prompt:
+`/start-project`. For GPT or any other repository-aware agent, select one
+complete universal prompt below and replace the product name and requirements
+placeholders with your actual approved scope. Report the exact authority
+revision and files actually read in every case.
+
+FAST is suitable for bounded discovery or an isolated task, not a shortcut
+around the V3 gate of a structural project initialization. NORMAL supports
+ordinary initialization; HIGH and ULTRA support authorized continuous
+missions. These are recommendations, not a fixed lifecycle.
+
+<details>
+<summary><strong>FAST</strong> — Bounded concept or isolated first task</summary>
 
 ```text
+Execution Level: FAST
+
 START PROJECT
 
-Use https://github.com/thecompez/ai-for-modern-cpp as the engineering
-authority. Before producing code, files, build configuration, or an archive:
+Use the latest approved engineering authority from:
+https://github.com/thecompez/ai-for-modern-cpp
 
-1. Read the current AGENTS.md, its required policy families and docs/agent/START_PROJECT.md.
-2. Report the exact repository commit SHA and every routed guide you read.
-3. If I have not supplied an unambiguous project name, ask me what the project
-   should be called and stop. Wait for my answer.
-4. Do not invent CMake, target, module, namespace, QML URI, package, bundle,
-   directory, or branding identifiers before the name is approved.
-5. After I approve the name, follow the remaining routed guides. For approved
-   product implementation, establish the canonical roadmap, persistent
-   execution protocol and checkpoint under EXE-001 through EXE-008, and the
-   visual roadmap under RDM-001 through RDM-005; execute
-   the approved mission continuously and report only observed verification.
-   Subsequent standalone execute or resume commands reuse that state.
+Resolve and pin the exact repository commit SHA. Read AGENTS.md, all
+mandatory and applicable policies and routed guides, including
+EXECUTION_PROFILES.md and START_PROJECT.md. Report the authority revision
+and routed files actually read.
+
+Use the product name and requirements I provide below. If the project name
+is missing or ambiguous, ask "What should the project be called?" and stop
+before creating files. Do not invent technical identifiers or product scope.
+Respect design-only boundaries and existing ownership.
+
+Define the smallest useful named-product concept or explicitly separable
+first task, its essential constraints and acceptance criteria. Keep
+planning lightweight. Implement only an authorized bounded task whose
+required verification is within V0–V2. Do not initialize a structural
+CMake/module/product topology that requires V3; request an explicit level
+switch first. No continuous mission or new visual roadmap. Report and stop.
+
+Product name: [provide approved name]
+Requirements and scope: [provide actual requirements]
 ```
+
+</details>
+
+<details>
+<summary><strong>NORMAL</strong> — Practical project initialization</summary>
+
+```text
+Execution Level: NORMAL
+
+START PROJECT
+
+Use the latest approved engineering authority from:
+https://github.com/thecompez/ai-for-modern-cpp
+
+Resolve and pin the exact repository commit SHA. Read AGENTS.md, all
+mandatory and applicable policies and routed guides, including
+EXECUTION_PROFILES.md and START_PROJECT.md. Report the authority revision
+and routed files actually read.
+
+Use the product name and requirements I provide below. If the project name
+is missing or ambiguous, ask "What should the project be called?" and stop
+before creating files. Do not invent technical identifiers or product scope.
+Respect design-only boundaries and existing ownership.
+
+Establish the essential requirements, architecture, ownership boundaries,
+technology choices and acceptance criteria for the approved product.
+For multi-package work, maintain a lightweight canonical plan and recovery
+pointer. Implement one coherent approved starting package with proportional
+V0–V3 verification, then report and stop. Do not claim final release
+qualification or start an implicit continuous mission.
+
+Product name: [provide approved name]
+Requirements and scope: [provide actual requirements]
+```
+
+</details>
+
+<details>
+<summary><strong>HIGH</strong> — Architecture and approved continuous development</summary>
+
+```text
+Execution Level: HIGH
+
+START PROJECT
+
+Use the latest approved engineering authority from:
+https://github.com/thecompez/ai-for-modern-cpp
+
+Resolve and pin the exact repository commit SHA. Read AGENTS.md, all
+mandatory and applicable policies and routed guides, including
+EXECUTION_PROFILES.md and START_PROJECT.md. Report the authority revision
+and routed files actually read.
+
+Use the product name and requirements I provide below. If the project name
+is missing or ambiguous, ask "What should the project be called?" and stop
+before creating files. Do not invent technical identifiers or product scope.
+Respect design-only boundaries and existing ownership.
+
+Establish requirements, architecture decisions, module ownership,
+dependencies, acceptance criteria and the canonical roadmap/checkpoint
+for the approved mission. After the name and implementation scope are
+established, implement and verify the eligible coherent packages
+continuously under EXE-001–008 and PRF stop conditions. Use the actual
+required V0–V4 gate; preserve architecture and record observed evidence.
+
+Product name: [provide approved name]
+Requirements and scope: [provide actual requirements]
+```
+
+</details>
+
+<details>
+<summary><strong>ULTRA</strong> — Critical product development and traceable acceptance</summary>
+
+```text
+Execution Level: ULTRA
+
+START PROJECT
+
+Use the latest approved engineering authority from:
+https://github.com/thecompez/ai-for-modern-cpp
+
+Resolve and pin the exact repository commit SHA. Read AGENTS.md, all
+mandatory and applicable policies and routed guides, including
+EXECUTION_PROFILES.md and START_PROJECT.md. Report the authority revision
+and routed files actually read.
+
+Use the product name and requirements I provide below. If the project name
+is missing or ambiguous, ask "What should the project be called?" and stop
+before creating files. Do not invent technical identifiers or product scope.
+Respect design-only boundaries and existing ownership.
+
+Establish requirements, quality scenarios, architecture decisions, risk
+and dependency gates, ownership and traceable acceptance criteria for
+the approved scope. Maintain the canonical roadmap, checkpoint and evidence.
+Implement the authorized mission with proportional V0–V4 verification,
+independent evidence/review where required and explicit exception rationale.
+Do not add speculative features or execute unauthorized release/deployment.
+Continue only within PRF/EXE limits and report residual unverified layers.
+
+Product name: [provide approved name]
+Requirements and scope: [provide actual requirements]
+```
+
+</details>
+
+After the initial adoption, switch intensity without resetting the project's
+state. For example, start with NORMAL to define the product and implement
+a first package, then use `switch to HIGH` followed by `execute` when the
+remaining mission is approved. Use `resume` to recover existing work.
 
 See [`docs/agent/START_PROJECT.md`](docs/agent/START_PROJECT.md) for named
 projects, existing repositories, and identifier derivation.
+
+## Engineering Knowledge
+
+Browse by engineering problem rather than loading all guides at once.
+The authoritative routing and normative rule families are in
+[AGENTS.md](AGENTS.md).
+
+| Area | Decision guides |
+|---|---|
+| Architecture, modularity, design patterns | [Architecture selection](docs/agent/architecture/ARCHITECTURE_SELECTION.md), [Modules](docs/agent/MODULES.md), [Design patterns](docs/agent/architecture/DESIGN_PATTERNS.md) |
+| C++ language, types, aggregates, syntax | [Modern language](docs/agent/MODERN_LANGUAGE.md), [Type selection](docs/agent/TYPE_SELECTION.md), [Data modeling](docs/agent/DATA_MODELING.md), [Source layout](docs/agent/SOURCE_LAYOUT.md) |
+| Containers, capacity, memory resources | [Container engineering](docs/agent/containers/README.md), [Inplace vector](docs/agent/containers/INPLACE_VECTOR.md), [Hive](docs/agent/containers/HIVE.md) |
+| Safety, lifetime, errors, hardening | [Safety and lifetime](docs/agent/SAFETY_AND_LIFETIME.md), [Errors and resources](docs/agent/ERRORS_AND_RESOURCES.md), [Pre-safety](docs/agent/PRE_SAFETY.md) |
+| Performance and modern library | [Performance](docs/agent/PERFORMANCE.md), [SIMD](docs/agent/performance/SIMD.md), [C++20–26 features](docs/agent/CPP20_26_FEATURES.md), [Advanced engineering](docs/agent/ADVANCED_ENGINEERING.md) |
+| Qt, GUI, branding, platforms | [Qt Quick](docs/agent/QT_QUICK_UI.md), [Branding](docs/agent/APP_ICONS_AND_BRANDING.md), [Platform boundaries](docs/agent/PLATFORM_BOUNDARIES.md) |
+| Build, verification and release | [CMake/toolchains](docs/agent/CMAKE_AND_TOOLCHAINS.md), [Verification](docs/agent/TESTING_AND_VERIFICATION.md), [Production](docs/agent/production/PRODUCTION_ENGINEERING.md) |
+| Execution, governance, migration | [Execution discipline](docs/agent/EXECUTION_DISCIPLINE.md), [Agent governance](docs/policy/AGENT_GOVERNANCE.md), [Policy migration](docs/agent/POLICY_MIGRATION.md) |
 
 ## Engineering Position
 
@@ -304,7 +819,7 @@ The complete C++ syntax and identifier contract is documented in
 [`docs/agent/SYNTAX_AND_STYLE.md`](docs/agent/SYNTAX_AND_STYLE.md).
 Structured source layout, declaration spacing, module section layout and
 Doxygen formatting are required by
-[`docs/agent/SOURCE_LAYOUT.md`](docs/agent/SOURCE_LAYOUT.md) (SYN-024–SYN-030).
+[`docs/agent/SOURCE_LAYOUT.md`](docs/agent/SOURCE_LAYOUT.md) (SYN-024–SYN-032).
 Build `tools/source_audit` and run `cmake -DAUDIT=build/source-audit/aimcpp_source_audit -P scripts/check-format.cmake` for the formatting gate.
 Modern aggregate and domain modeling, meaningful defaults, designated
 initialization, semantic composition, lifetime and compile-time architectural

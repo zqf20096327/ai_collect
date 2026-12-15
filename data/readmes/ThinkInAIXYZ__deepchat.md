@@ -528,6 +528,10 @@ Common commands include `/start`, `/help`, `/pair`, `/new`, `/sessions`, `/use`,
       <a href="https://atlara.ai">Atlara</a>
     </td>
     <td>
+      <img src="./src/renderer/src/assets/llm-icons/assetfeed.svg" width="50" height="50" alt="AssetFeed Icon"><br/>
+      <a href="https://assetfeed.com">AssetFeed</a>
+    </td>
+    <td>
       <img src="./src/renderer/src/assets/llm-icons/cysuo.svg" width="50" height="50" alt="Cysuo Icon"><br/>
       <a href="https://cysuo.com">Cysuo</a>
     </td>
@@ -570,6 +574,10 @@ Common commands include `/start`, `/help`, `/pair`, `/new`, `/sessions`, `/use`,
     <td>
       <img src="./src/renderer/src/assets/llm-icons/xiuai.svg" width="50" height="50" alt="XiuAI Icon"><br/>
       <a href="https://xiu.ai">XiuAI</a>
+    </td>
+    <td>
+      <img src="./src/renderer/src/assets/llm-icons/heabsy.svg" width="50" height="50" alt="Heabsy Icon"><br/>
+      <a href="https://heabsy.com">Heabsy</a>
     </td>
     <td>
       <img src="./src/renderer/src/assets/llm-icons/amuxai.svg" width="50" height="50" alt="Amux AI Icon"><br/>

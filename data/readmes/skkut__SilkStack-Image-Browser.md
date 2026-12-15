@@ -104,6 +104,8 @@ The **Albums** tab is for the collections search cannot make for you: the handfu
 - **Remove photos one at a time or in bulk**. Rename, re-describe and delete albums whenever you like.
 - **Photos are referenced, never copied or moved.** Removing a photo from an album, or deleting the album, leaves every file exactly where it was on disk.
 - **Disconnected folders are respected.** Photos on a drive that is not currently connected are not offered when adding and are hidden from the album until the drive is back — the membership itself is never dropped.
+- **Stacking works inside albums.** With stacking enabled (the footer's stack toggle in the Library, Albums or Lenses), an album's photos group into the same stack cards as the Library. Clicking a stack opens the familiar drill-down, narrowed to the album's photos.
+- **Open an album in its own window.** The **Open in new window** button in the album header pops the album out into a separate desktop window — or **Ctrl+click** (⌘+click) its overview card to open it there directly. The window has the Library's justified grid, stacking, selection and the full right-click menu; copy, show in folder, open in native viewer, drag out, favorite, delete, and open in the viewer all work there. Favorites and deletions sync back to the main library, and membership changes refresh the window live.
 - Albums are stored **locally**, survive restarts, and follow in-app moves and renames. No model is loaded for this feature - it runs entirely on your machine.
 
 ### Lenses - automatic concept collections
@@ -112,9 +114,13 @@ The **Lenses** tab is for collections that follow a concept rather than a hand-p
 
 - **Matching runs on text, not pixels.** A Lens reads each photo's prompt, tags and AI auto-tags, so a descriptive prompt or auto-tagging gives the richest results.
 - **Three strengths**: **Precise** keeps only strong matches, **Balanced** uses the model's calibrated threshold, and **Broad** takes more photos.
-- **Automatic membership.** Existing photos are matched when the Lens is created; new photos join as they finish semantic indexing, and a re-indexed photo is checked again, so a changed prompt can add or remove it. There is no manual add or remove.
+- **Automatic membership.** Existing photos are matched when the Lens is created; new photos join as they finish semantic indexing, and a re-indexed photo is checked again, so a changed prompt can add or remove it. Photos cannot be added by hand.
+- **Remove a photo — and keep it out.** Select photos in a Lens and click **Remove from Lens** (or use the hover × on a grid tile). The photo is excluded from that Lens: re-indexing, **Recompute** and concept/strength edits never add it back. Exclusions follow in-app moves and renames and are cleaned up if the file or Lens is deleted.
+- **Removed photos can be restored.** The **N removed** button in the Lens header lists them with **Restore** / **Restore all**; a restored photo rejoins if it matches the concept.
 - **Created while AI is off?** The Lens is still saved and shows **Waiting for AI features**; matching runs automatically once AI features are switched on.
 - **Relevance sort.** Open a Lens and choose **Relevance** in the top bar to order its photos by match score; the usual name/date/random orders are there too.
+- **Stacking works inside Lenses.** With stacking enabled, matching photos group into the same stack cards as the Library. Clicking a stack opens the familiar drill-down, narrowed to the Lens's photos.
+- **Open a Lens in its own window.** The **Open in new window** button in the Lens header pops it out into a separate desktop window — or **Ctrl+click** (⌘+click) its overview card to open it there directly. The window has the Library grid, stacking, selection and the full right-click menu — copy, show in folder, native viewer, drag out, favorite, remove from the Lens, delete, and the image viewer all work there. Favorites, deletions and removals sync back to the main library; matching updates refresh the window live.
 - **Edit the concept or strength** to re-match, or use **Recompute** to refresh on demand. **Delete** removes only the Lens and its list — image files stay on disk.
 - **Separate from Albums.** Lenses use their own local database, their own tab, and never change album membership.
 - Everything stays **local and private**; concept text is stored on your machine and is never sent anywhere.

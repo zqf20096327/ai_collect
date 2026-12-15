@@ -325,10 +325,12 @@ jobs:
         NODE_AUTH_TOKEN=${{ github.token }}
 ```
 
-- Inputs: `image`, `dockerfile`, `context`, `platform`, `runner`, `aws-role`,
-  `aws-region`, `build-args` and the `build-secrets` secret, with the same
-  meaning as in `publish-image`. Its other inputs (`submodules`, `prepare`,
-  `no-cache-filters`, the App token inputs, `environment`) are not supported.
+- Inputs: `image`, `dockerfile`, `context`, `platform` (default `linux/arm64`),
+  `runner` (default `blacksmith-4vcpu-ubuntu-2404-arm`), `environment` (default
+  empty), `aws-role` (required), `aws-region`, `no-cache-filters`, `build-args`,
+  `submodules`, `submodule-repositories`, `prepare`, `app-token-repositories`,
+  `app-token-secret`, and secrets `build-secrets`, `app-id`, `app-private-key`,
+  with the same meaning as in `publish-image`.
 - Outputs: `tag` and `digest`, set only once the tag names an attested image.
   Use the per-job result for matrix builds, not a combined matrix output.
 - The workflow names the tag; callers cannot. `image` must be a plain ECR
@@ -936,7 +938,28 @@ An organization ruleset requires it on pull requests. A repository's
   promoting. Once a check is required, an invalid `.github/compat.yaml` fails
   too, and so does a promotion whose report did not finish.
 - Each finding gives the location, the problem and what to do. Findings in the
-  repository's own files are also annotated on the diff.
+  repository's own files are also annotated on the diff. The comment opens with
+  a sentence on what was found and a numbered list of what to do, then each
+  check's findings, with what the checks could not decide folded at the end.
+  Findings that share a sentence (one principal denied several RPCs, one fake
+  rejected by several workloads) are one line that lists what differs and where;
+  three or more others of a check that ask for the same thing are merged too,
+  except what blocks. Each job's summary lists every result as a row, uncut,
+  with the commits each service runs.
+- Which code a workload runs follows from its image: the Dockerfile its
+  `publish-image.yml` job names builds one workspace package (the one a
+  `pnpm --filter`, `--scope` or `turbo prune` in it names, else the nearest
+  `package.json` above it), and the image runs that package and the workspace
+  packages it depends on. A Node.js Dockerfile with no package above it but the
+  root's runs the whole repository; one on another base runs none of its
+  TypeScript unless it names a package. Code in no workspace package but the
+  root's may run in any image that runs TypeScript, so in none when no image
+  does. Code in a package no image builds (an archive, e2e tests) is not checked,
+  unless `roles` paths in `.github/compat.yaml` claim it. A Dockerfile path a
+  run-time matrix fills in (`apps/${{ matrix.name }}/Dockerfile`) is matched to
+  the image by directory name. `apps.<app>.images` names the Dockerfile of an
+  image no `publish-image.yml` job builds, and `roles` decide which workload
+  runs which code where they are set.
 - `compat-result.json` (artifact `compat-result`) holds every check's status,
   findings and `unmet` conditions, for M4 to re-run on. An unmet condition is
   `{ type, ...fields }`; the types so far:
@@ -945,10 +968,17 @@ An organization ruleset requires it on pull requests. A repository's
   - `manifest`: application-manifest's `path` in `environment` contains `contains`.
   - `allowed`: `environment` lets `principal` call `rpc` on `service`.
   - `not-called`: no commit `environment` runs of `service` calls `rpc`.
+  - `payload-read`: `app` (or, without it, some reader) running in `environment`
+    reads the Aerial marker `marker`.
+  - `not-running`: `environment` no longer runs `app` at `commit`, Restate
+    revisions included.
+  - `routed`: `environment`'s Traefik sends `method` `path` (a Hono route) to `app`.
+  - `authorized`: the authorizer `environment` runs admits `method` `path`.
 - Reads the caller's code with git, except **Config boot**, which builds the
   commit's images and starts them in containers with no network (see Config
   check), and **Usage**, which installs its dependencies with scripts and
-  pnpmfiles off and parses it. The package manager reads the package tokens from
+  pnpmfiles off (dropping the lockfile's `pnpmfileChecksum`, which a frozen
+  install would otherwise refuse) and parses it. The package manager reads the package tokens from
   a separate npmrc; neither it nor the parser gets a token, cloud credential,
   Corepack setting or git of the checkout's in its environment. A merge queue, a
   public repository, a fork's pull request and a Dependabot run are not checked.
@@ -959,7 +989,7 @@ An organization ruleset requires it on pull requests. A repository's
   required.
 - Installs packages with `COMPAT_PACKAGES_READ_TOKEN` (GitHub Packages of every
   repository; without it, the job's token) and `BUF_TOKEN` (Buf's generated npm
-  packages).
+  packages, and modules `buf build` resolves; buf gets it for `buf.build` only).
 
 #### Call allowlist
 
@@ -992,10 +1022,190 @@ callee Services leaves it undecided.
   after; a call the change breaks is reported (`still-called`, `url-broken`).
   A Service only a literal URL in the code names is not seen there: the
   caller's next check catches it.
-- When one image runs as several workloads, or a repository builds several apps
-  or publishes a package it does not run, map the code to workloads with `roles`
-  in `.github/compat.yaml`. Code no role claims runs everywhere; code a role
-  claims runs only in that role's workloads.
+- A workload's calls are those in the code its images build. When one image
+  runs as several workloads in different roles, map the code to workloads with
+  `roles` in `.github/compat.yaml`: code no role claims runs everywhere; code a
+  role claims runs only in that role's workloads. A denied call in a repository
+  of several images, by a workload whose image's code is unknown, is undecided
+  (`code-unattributed`) under the denial's own key.
+
+#### Provider readiness
+
+Everything the code uses from another service's proto module (RPCs, messages,
+fields, enum values, with their numbers) must be in that service's proto at
+every commit the target environment may run; every Restate handler it calls must
+be served there. **Usage** lists what the checked commit uses and from which
+SDK; the SDK names the buf module (`@buf/photon-hq_<module>.*` is
+`buf.build/photon-hq/<module>`), and the deployed repository whose `buf.yaml`
+declares the module is its provider. The check runs `buf build` on each running
+commit of the provider (`.github/compat/proto.mjs`, shared with the proto
+compatibility check). The code compiled against its SDK, so only what it uses
+and the provider lacks is reported: an SDK newer than the provider is fine
+while the new parts are unused.
+
+- Reported: a symbol the provider does not have (`rpc-missing`,
+  `message-missing`, `field-missing`, `enum-value-missing`), a field or enum
+  value it numbers differently (`field-renumbered`, `enum-value-renumbered`),
+  and a Restate handler missing from the running commit that defines the
+  service (`restate-handler-missing`). Uses through a wrapper package name it.
+- Not checked: a module the repository publishes itself (it ships with the
+  code), a module no deployed repository publishes (shared types only), a
+  module the deployed commits no longer declare (the provider renamed or
+  dropped it), generated code kept in the repository instead of a Buf SDK,
+  and SDKs not named `@buf/photon-hq_<module>.*` (the check cannot tell their
+  module).
+- Undecided: several deployed repositories declare the module, or one that
+  might could not be read (every commit a repository's apps declare is read);
+  a provider app whose running commits could not be listed (its declared
+  commit is still checked); a running commit that does not build; a field the
+  analysis could not pin to one message; a Restate service named by an env var
+  or that no running app is seen to define (a namespaced name, `*-orders`,
+  matches only namespaced definitions); a generic Restate call whose handler
+  name the analysis cannot read; a Restate call whose serving apps pass while some running usage lists or earlier
+  running commits could not be read; and gaps in the usage list. Restate
+  services are found in the usage lists of every running app, which needs the
+  S3 cache to be fast.
+- Cost: provider symbols are not cached yet. Check jobs only read the cache and
+  Produce does not compute them, so every run fetches and runs `buf build` on
+  each running provider commit, four at a time (usage lists likewise).
+
+#### Proto compatibility
+
+A change to the repository's own buf modules must not break what runs. The
+check runs `buf breaking` with the `WIRE_JSON` rules, whatever the repository's
+`buf.yaml` says, against the module at every commit of the repository's apps
+in staging and production, and against every SDK version a running caller pins
+(read from the caller's lockfiles, the BSR commit found by the prefix in the
+version). `WIRE_JSON` does not report a deleted service, method or message, nor
+a field or enum value deleted with its number and name reserved, so a deleted
+symbol that a running caller's usage list still uses is reported as well
+(`still-used`), with the caller's file and line. Internal event messages live in
+the same modules and are covered alike.
+
+- On a pull request only what the change adds is reported: the base is checked
+  against the same and its results are left out, and a change that touches no
+  module is not checked. A promotion has no base, so everything counts, and a
+  deletion is measured against what runs.
+- Rules for authors: adding is always fine; a deletion waits until no running
+  caller uses the symbol (callers stop using it, that version reaches
+  production, then delete, reserving a field's number and name); a field's
+  number or type never changes.
+- The check gives `buf breaking` a copy of each `buf.yaml` cut to `version`,
+  `modules` (`path`, `name`, `excludes`), `deps` and the `WIRE_JSON` rules:
+  the pull request controls the file, so its `plugins`, `lint` and a module's
+  own `breaking` never reach buf, and a path that leaves the workspace is
+  refused.
+- A module the change deletes or renames is compared too, on a pull request:
+  a symbol of it that a running caller still uses is `still-used`. A workspace
+  a running commit or the base does not have yet is new, not an error.
+- Callers are found from `pnpm-lock.yaml` and `Cargo.lock` only. A caller with
+  a `package.json` or `Cargo.toml` and neither of those (Bun, npm) is
+  undecided; Go callers, and Rust callers that pin an SDK another way, are not
+  seen.
+- Undecided: a module or comparison that does not build, an SDK version with no
+  matching BSR commit, a caller with no lockfile the check reads or that cannot
+  be read, a caller's usage list that is not cached and cannot be computed, and
+  commits that may still run but could not be read.
+
+#### Aerial messages
+
+Runs application-manifest's payload gate (`scripts/payload-gate/`) on pull
+requests of the repositories its `payload-versioning/inventory.json` lists, so a
+writer that emits a marker no running reader reads, or a reader that stops
+reading a marker, is reported before merge instead of on the image's GitOps pull
+request. A hint for now.
+
+- The gate's code and inventory have one copy, on application-manifest's main.
+  For this check only, the check job fetches that main with the Compat App's
+  token and runs `npm ci --ignore-scripts` there, then imports the gate. The
+  gate reads the checked commit's lockfile, its committed schema declarations
+  and published package archives; it never runs the commit's code. If the fetch
+  fails, the check is undecided.
+- Running is the image main declares for each app in the cluster, and retained
+  callback Deployments count as running too. The checked commit's surface is
+  compared with that image, not with the pull request's base, so a change that
+  is merged but not yet deployed shows up on later pull requests too.
+- Findings: `reader-missing`, `no-reader`, `writer-unsupported` and
+  `read-dropped`; any other message from the gate is `incompatible`, with its
+  text. A `reader-missing` or `no-reader` adds a `payload-read` unmet condition.
+- Undecided: the gate cannot resolve an image (missing lockfile pin, unreadable
+  source, an image main cannot name), or the gate or its inventory cannot be
+  read. An unreadable inventory runs the check on every repository.
+- application-manifest pull requests are not checked here: they run the gate
+  themselves.
+
+#### Migration
+
+A drizzle PostgreSQL migration may drop a table, column, type or enum value only
+when no version staging or production runs still has it in its drizzle schema,
+and a migration a running version applied must not change. Migrations are what
+each folder's `meta/_journal.json` lists; a schema is the last drizzle-kit
+snapshot (version 7) at or before a version's last migration. SQL is read with
+Postgres's own parser (`.github/compat/migration`).
+
+- Running versions are the declared commits and every retained Restate revision
+  (its commit from the `app.kubernetes.io/version` label, a `sha-<commit>` tag or
+  a digest the current `deployment-ref.yaml` declares).
+- A pull request is checked for the migrations it adds, against staging and
+  production; a promotion for those the environment has not applied. A running
+  commit the promoted one does not contain (a rollback) is not compared.
+- A DROP an older version still uses is `still-used`, with a `not-running` unmet
+  condition per version; an edited or removed applied migration, or a changed
+  journal `when`, is `migration-edited`.
+- When nothing running uses what a DROP removes, the comment says so under
+  "Checked and safe". That vouches for the DROP alone: renames, type changes,
+  constraints and locks are the organization's Squawk check, and its
+  `allow-unsafe-migration` label waives all of its rules at once.
+- A running version is a whole repository commit: in a repository with several
+  apps, an app that does not use a folder's database still counts as a user of
+  its schema. This errs toward a finding.
+- Undecided: SQL built at run time, a file that does not parse, an unreadable
+  journal or snapshot (one version at a time), and any running version or
+  revision whose commit cannot be read. None of them is ever called safe.
+
+#### Public routes
+
+Every HTTP route the repository's Hono apps serve must reach them through the
+target environment's Traefik, and pass the authorizer when Traefik forwards it
+there. The check reads the routes from the source with the TypeScript parser
+(`.github/compat/public-routes`, its own `package.json`): `createApp()` or
+`new Hono()` apps, `createRouter()` chains, `.route()` mounts, `.basePath()`,
+and paths that are constants. It renders application-manifest with
+`kustomize build`, tries each route on every host and stripped prefix of the
+IngressRoutes that send to the app's Services (each `:param` tries `0` and the
+TypeID shapes the rules ask for, those its `{regexp}` accepts), and picks the
+rule as Traefik v3 does (highest priority; a rule's length when it sets none or
+0). A rule whose middlewares include
+an `ops/guarded-*` chain goes through the authorizer, whose `policy.yaml` at
+every commit the environment may run must admit the method and path.
+
+- When the repository deploys one app in the environment, all its Hono apps
+  are that app's. When it deploys several, a Hono app is checked against the
+  apps running an image whose code covers it, or, where `.github/compat.yaml`
+  sets `roles` paths, against the apps whose paths cover it. One neither covers
+  is undecided (`app-unmapped`) and gets no findings: which app serves it is
+  never guessed from where its routes land. Hono apps in code no image builds
+  are not checked.
+- An app counts as public once one of its routes reaches it; the others are
+  internal and not checked. A pull request's new routes in an app no
+  environment routes to are reported as undecided (`app-unrouted`), in case
+  they are its first public ones; an internal app needs nothing, as it shows
+  only on the pull request that adds them.
+- A route is reported when Traefik sends it nowhere (`not-routed`), to another
+  app (`routed-elsewhere`), or to the authorizer, which admits no route for it
+  (`not-authorized`).
+- Undecided (a hint; exemptions do not apply to it): a rule that matches on
+  headers, query or client address, or uses a matcher with several arguments
+  (v2 syntax), a route that reaches none of an app's hosts while one of its
+  rules may listen on a host no `Host` names, a route whose samples do not
+  cover every ID shape it accepts (more than 20000 combinations, or a
+  `{regexp}` no sample value matches), a path or router the reading cannot
+  follow (a `let` path or a parameter included), an app that did not render,
+  and a `policy.yaml` that cannot be read or has a route without a path or
+  methods.
+- Not checked: the policy's `subjects`. A route the authorizer admits only for
+  some subjects still answers 403 to the others. An `.all()` route is checked
+  as `GET`.
 
 #### Cache
 
@@ -1030,10 +1240,10 @@ apps:
     workloads:                     # the app's Deployments and the role each runs
       example-api: { role: service }
       example-worker: { role: worker }
-    roles:                         # the code each role runs
+    roles:                         # the code each role runs, when images do not tell
       worker: { paths: ["src/worker/**"] }
       plugin: { paths: ["packages/plugin/**"] }   # published, run by no workload
-    images:                        # only for an image no publish-image.yml job builds
+    images:                        # an image no publish-image.yml job builds: its Dockerfile, which also tells the code it runs
       example-api: docker/api.Dockerfile
 wrappers: ["@photon-hq/example-plugin"]   # packages that call other services
 fakes:                             # secrets whose format the service checks at startup
@@ -1061,12 +1271,15 @@ StatefulSets, DaemonSets and RestateDeployments; Jobs and retained Restate revis
 image, are not checked) with the variables its environment
 gives it, and reports the variable and the code location that stop it.
 
-- Values come from application-manifest's `main`, rendered with kustomize as
-  Argo CD does, including the Pod's labels, so each role gets its own. Secrets
+- Values come from application-manifest's `main`, rendered with kustomize (Helm
+  charts with a checksum-pinned Helm 3) as Argo CD does, including the Pod's labels, so each role gets its own. Secrets
   get fake values in their format: by `fakes` in `.github/compat.yaml` (a
   literal, a prefix, random bytes, a URL scheme or a PEM key), else by
   name (`*_DATABASE_URL` a Postgres URL, `*_NKEY_SEED` an nkey seed, `*_JWT`, a
-  PEM for `*_PRIVATE_KEY`, otherwise random hex). Mounted ConfigMaps and Secrets
+  PEM for `*_PRIVATE_KEY`, otherwise random hex). When a service rejects only
+  made-up values, it starts again with them as 32 random bytes in base64, then
+  base64url, then a UUID, then letters and digits, and the first result about
+  anything else (a start, or another failure) stands. Mounted ConfigMaps and Secrets
   become files; other volumes empty directories.
 - The image is built from the checked commit with the Dockerfile its
   `publish-image.yml` job names, and runs with `--network none`. A preload
@@ -1077,7 +1290,7 @@ gives it, and reports the variable and the code location that stop it.
   ports passes when it is still up after 15 seconds. A failure names the
   variable from the error, or the unset variables it read last, and the first
   stack frame in the repository's own source.
-- Undecided, never a failure: a fake value the service rejects with an error
+- Undecided, never a failure: a fake value the service rejects in every shape, with an error
   that names the variable (an error that names none, such as "invalid
   credential", is reported as a failure with the unset variables it read), a variable that
   may come from a Secret whose keys the manifest does not list, a start that
@@ -1178,20 +1391,26 @@ Local tests: `node --test .github/compat/*.test.mjs .github/compat/config-check/
   repositories, and their release is a `vX.Y.Z` tag (see
   [Package Stage and Promote](#package-stage-and-promote)). Every such crate in
   `Cargo.lock`, transitive ones included, must resolve from a `vX.Y.Z` tag at an
-  exact stable version; a `rev`, a branch or a staging tag fails. The tag must
-  be a published release, not a draft or prerelease, and must still point at
-  the commit `Cargo.lock` resolved. Each workspace package's own declarations
-  (normal, dev, build and target dependencies, inherited ones included) must
-  pin that tag with an exact `=X.Y.Z` version, the line the release notes
-  print. Path dependencies are source in the same commit; their dependencies
-  are still audited.
+  exact stable version; a branch, a short `rev` or a staging tag fails. The tag
+  must be a published release, not a draft or prerelease, and must still point
+  at the commit `Cargo.lock` resolved. Each workspace package's own
+  declarations (normal, dev, build and target dependencies, inherited ones
+  included) must pin that tag with an exact `=X.Y.Z` version, the line the
+  release notes print. Path dependencies are source in the same commit; their
+  dependencies are still audited.
+- **Cargo commit pins:** a crate may instead be pinned to a full 40-character
+  commit SHA, for a repository that publishes no release tags:
+  `rev = "<sha>"` with no `tag` or `branch`, and no version requirement. It
+  passes only when that commit is on its repository's default branch, so a
+  commit that exists only on a pull request branch fails. The crate's own
+  version must still be stable.
 - Uses the caller's token with `contents: read` and `packages: read`. The calling
   repository needs read access to its internal packages. No Buf or AWS token.
-- Verifying a crate's release reads its repository, which the job token cannot
-  do for another private repository. Pass `crates-token`, a token with
-  `contents: read` in the repositories the internal crates come from. Without
-  it those crates are reported as Unknown and the check fails. A source with no
-  internal crates needs no such token.
+- Verifying a crate's release or commit reads its repository, which the job
+  token cannot do for another private repository. Pass `crates-token`, a token
+  with `contents: read` in the repositories the internal crates come from.
+  Without it those crates are reported as Unknown and the check fails. A source
+  with no internal crates needs no such token.
 - Reports the package/version/results tables in the Actions summary and fails on
   blockers or unknown registry or release results. Kargo runs it once in
   production-ready.
@@ -1199,7 +1418,10 @@ Local tests: `node --test .github/compat/*.test.mjs .github/compat/config-check/
   workflow (`github.sha`: a pull request's merge commit or a merge queue
   commit) with the version rules only. It makes no registry or release
   lookups, so it needs only `contents: read`; the release check still verifies
-  publication. An org ruleset can require it on every repository.
+  publication. A crate pinned to a commit is still checked against its
+  repository's default branch, with `crates-token` or else `github-token`,
+  which reads public repositories. An org ruleset can require it on every
+  repository.
 
 ```yaml
 steps:
@@ -1528,255 +1750,4 @@ Swift macOS `.pkg` packages, and SwiftPM libraries, the way
 [Package Stage and Promote](#package-stage-and-promote) releases npm packages.
 For a package, every main commit is built once, into a staging package that
 staging Macs run and a production candidate from the same checkout, and
-promotion releases that candidate without rebuilding it. A library builds
-nothing: stage tags the commit with a manifest-only prerelease, and promotion
-tags `vX.Y.Z` on it (see **Libraries** below). Versions follow the same rule
-(see **Versions** there) under `vX.Y.Z` tags.
-
-Each main push, after `ci-workflow` passes on that commit:
-
-1. A read-only job computes `X.Y.Z` from the pull requests merged since the
-   latest `vX.Y.Z`.
-2. A macOS job builds the package twice from one checkout and build directory:
-   the staging build at `X.Y.Z-staging.<run id>.<attempt>` and the production
-   candidate at `X.Y.Z`. Each compiles with a `.env` of `VERSION`,
-   `BUILD_ENVIRONMENT=production`, `RELEASE_CHANNEL` (`staging` or
-   `production`) and `SECRET_ENV_VARS`, and `pkgbuild` packages it at its
-   version.
-3. A separate job attests both packages and publishes the GitHub prerelease
-   `vX.Y.Z-staging.<run id>.<attempt>`. It holds the staging `<package-name>.pkg`,
-   the candidate as `<package-name>-X.Y.Z.pkg.candidate` and
-   `release-manifest.json`. GitGate and the Astrolabe self-updater install the
-   first `.pkg` of the newest release on the prerelease channel, so staging Macs
-   pick up every main commit, and the candidate's name keeps them off it.
-
-Promotion, dispatched from `main` (a dispatch from another branch fails), proves
-where the candidate came from and waits for the `production` environment's
-reviewers. After approval it tags
-`vX.Y.Z` on the source commit, publishes the release with the candidate as
-`<package-name>.pkg`, and uploads that package to Jamf Pro when `jamf-url` is
-set, building the uploader from the same pinned `jamf-package-updater` commit.
-Nothing is rebuilt.
-
-```yaml
-# .github/workflows/release.yml
-name: Stage
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
-    inputs:
-      dry_run:
-        type: boolean
-        default: true
-jobs:
-  stage:
-    uses: photon-hq/buildspace/.github/workflows/swift-stage.yml@<reviewed-commit-sha>
-    permissions:
-      contents: write
-      actions: read
-      attestations: write
-      id-token: write
-      pull-requests: read
-    with:
-      package-name: macrocosm-astrolabe
-      identifier: codes.photon.macrocosm-astrolabe
-      ci-workflow: ci.yml # optional: a push workflow that must pass first
-      private-deps: true # optional: a dependency is one of the owner's private repositories
-      dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
-    secrets:
-      APP_ID: ${{ secrets.APP_ID }}
-      APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
-      SECRET_ENV_VARS: ${{ secrets.SECRET_ENV_VARS }}
-```
-
-```yaml
-# .github/workflows/promote.yml
-name: Promote to production
-on:
-  workflow_dispatch:
-    inputs:
-      staging-version:
-        description: Staging build to promote; blank promotes the newest
-        default: ''
-      skip-minimum-age-reason:
-        description: Hotfix only; skip the staging age check and say why
-        default: ''
-jobs:
-  promote:
-    uses: photon-hq/buildspace/.github/workflows/swift-promote.yml@<reviewed-commit-sha>
-    permissions:
-      contents: write
-      actions: read
-      attestations: read
-      pull-requests: read
-    with:
-      package-name: macrocosm-astrolabe
-      staging-version: ${{ inputs.staging-version }}
-      skip-minimum-age-reason: ${{ inputs.skip-minimum-age-reason }}
-      minimum-staging-age: 2h # optional; 2h is the default
-      jamf-url: ${{ vars.JAMF_URL }} # optional
-      private-deps: true # optional: a dependency is one of the owner's private repositories
-      required-releases: .github/required-releases.txt # optional: repositories that need a production release
-    secrets:
-      APP_ID: ${{ secrets.APP_ID }}
-      APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
-      JAMF_CLIENT_ID: ${{ secrets.JAMF_CLIENT_ID }}
-      JAMF_CLIENT_SECRET: ${{ secrets.JAMF_CLIENT_SECRET }}
-```
-
-- **Inputs.** `kind` is `executable` (the default), `payload` or `library`.
-  `package-name`, `identifier`, `scripts-path`, `payload-path`,
-  `resource-bundles`, `entitlements` and `private-deps` (with the `APP_ID` and
-  `APP_PRIVATE_KEY` secrets) work as in [Swift Release](#swift-release).
-  `paths`, `ci-workflow`, `ci-wait-minutes`, `environment` (default `staging`)
-  and `dry-run` work as in `package-stage`. The promote call names the same
-  `package-name` and `kind`, and sets `private-deps` (with the same
-  secrets) when a dependency is one of the owner's private repositories.
-  Set `app-token-repositories` on both calls to limit their read-only tokens to
-  newline-delimited repository names. Include transitive private
-  dependencies and any private `required-releases` entries used by promotion.
-  A non-empty list requires `private-deps: true`. Empty lists retain the legacy
-  installation-wide read access for compatibility; this fallback is deprecated.
-  New callers should always list the repositories they need.
-  Callers that passed `library: true` pass `kind: library` to both
-  `swift-stage` and `swift-promote`.
-- **Payloads.** `kind: payload` packages a `.pkg` with no
-  compiled binary, as [Package Release](#package-release) does: the build
-  sets up no Swift toolchain and skips the `.env`, compile and binary steps,
-  so `pkgbuild` packages the contents of the required `payload-path` at the
-  install root `/` with `scripts-path`, `identifier` and the version, unsigned.
-  `resource-bundles`, `entitlements` and `private-deps` are
-  refused. Versions, attestation, the staging prerelease, approval and Jamf
-  work as for any package. Payload promotion checks `Package.resolved` when
-  present, otherwise `Package.swift`. It skips SwiftPM dependency checks only
-  when both files are absent.
-- **Toolchain.** The build installs the Swift toolchain that the package's
-  committed `.swift-version` names, or the latest Swift release when it has
-  none. swiftly rewrites `.swift-version` when it selects a toolchain, so the
-  build restores the committed file before building.
-- **Dependencies.** Production depends only on production. Promotion reads the
-  source commit's `Package.resolved` and `Package.swift` from GitHub, never
-  running them, and checks every dependency fetched from one of the owner's
-  GitHub repositories. A package is held to the pins of its committed
-  `Package.resolved`, which the build resolved from and could not change:
-  each must be a stable `X.Y.Z` (not a branch, a bare revision or a staging
-  version) whose `vX.Y.Z` or `X.Y.Z` tag is a published, non-prerelease
-  release still naming the pinned commit. A library, whose consumers resolve
-  its requirements themselves, and a package that commits no
-  `Package.resolved` are held to the requirements in `Package.swift`
-  instead: each must be a version requirement written as string literals,
-  with no branch, revision or prerelease bound, and its lowest version must be
-  such a release. Reading a private repository's releases takes
-  `private-deps`.
-- **Required releases.** A build can also require other repositories to have
-  a production release, such as the packages its hosts install from them.
-  `required-releases` names a file at the source commit with one `owner/repo`
-  a line, optionally followed by a pattern one asset of the release must
-  match, where `*` matches any characters, such as `photon-hq/prism *.pkg`;
-  blank lines and anything after `#` are ignored. Promotion reads the file
-  from GitHub and fails unless each repository's latest GitHub release is
-  published, neither a draft nor a prerelease, and matches its pattern. A
-  missing file, a file that names no repository, or a line in another form
-  fails it too. Reading a private
-  repository's releases takes `private-deps`. Findings from SwiftPM and from
-  the list are reported together in one failure.
-- **Summary.** The reviewer's summary lists, in one table with the file that
-  requires each, the release every dependency resolved to: the release tag
-  of the version `Package.resolved` pins or of the lowest version
-  `Package.swift` requires, or a required repository's latest release. It
-  records the releases available when promotion resolved; SwiftPM may
-  resolve a `Package.swift` requirement higher, and a release published
-  later can change what a host that installs the latest release selects.
-- **Staging age.** Promotion waits until every change the build carries
-  since the latest `vX.Y.Z` has been on staging for `minimum-staging-age`
-  (default `2h`; minutes, hours or days such as `30m`, `2h`, `1d`). The time
-  counts from the publish time of the first staging release that carries the
-  change, its own or a later one, so a commit whose stage published nothing
-  starts with the next build. Only staging releases published after the
-  latest `vX.Y.Z` count, because publishing it sends GitGate's staging Macs
-  back to it until the next main push. A pull request labelled
-  `min-staging-age:<age>` holds its change for that age when it is longer;
-  labels never shorten the wait. Labels are read when `resolve` runs, so a
-  label added while the promotion waits for approval doesn't count. If a
-  `vX.Y.Z` comes out while the promotion waits for approval, publishing
-  checks again from that release, because it sent staging Macs back to it;
-  that check reads the labels as they are then. A skip reason given at
-  resolution still applies. The
-  reviewer's summary lists each change,
-  its time on staging and its minimum. Reading the labels takes
-  `pull-requests: read` on the promote job. An empty `minimum-staging-age`
-  means the default. `skip-minimum-age-reason` skips the check, for a hotfix;
-  the build still needs approval and the release notes keep the reason. A
-  library, which no staging Mac runs, is
-  exempt; the packages that pin it wait instead. A library's promote job
-  still needs `pull-requests: read`, or GitHub refuses the run at startup.
-- **Libraries.** `kind: library` builds nothing. Stage waits for CI, then tags
-  `vX.Y.Z-staging.<run id>.<attempt>` with a prerelease that holds only the
-  manifest, and promotion tags `vX.Y.Z` on the same commit. SwiftPM resolves
-  only stable versions for a requirement such as `from: "1.2.0"`, so a staging
-  tag reaches only a consumer that pins it exactly.
-- **The version in the binary.** The staging build reports
-  `X.Y.Z-staging.<run id>.<attempt>` as `VERSION` and the candidate `X.Y.Z`.
-  Both keep `BUILD_ENVIRONMENT=production`, as release builds always have, so
-  staging Macs' telemetry keeps its environment; `RELEASE_CHANNEL` tells the
-  two builds apart.
-- **Staging Macs after a promotion.** GitGate's prerelease channel installs the
-  most recently published release, and a promotion publishes `vX.Y.Z`. A
-  staging Mac running a later staging build of a GitGate package returns to
-  `vX.Y.Z` until the next main push stages again. The Astrolabe self-updater
-  compares versions and refuses that downgrade.
-- **Promotion refuses** a build whose tag no longer names its commit, whose
-  commit is not on `main`, whose candidate fails its checksum or its
-  attestation (signer `photon-hq/buildspace/.github/workflows/swift-stage.yml`,
-  the caller repository, `refs/heads/main` and the source commit), whose
-  version is not newer than the latest `vX.Y.Z`, or that depends on the
-  owner's repositories other than through production releases (see
-  **Dependencies**), or whose changes have not run on staging for their
-  minimum age without a `skip-minimum-age-reason` (see **Staging age**), and
-  it refuses unless the
-  `production` environment requires a reviewer. A build already released as
-  `vX.Y.Z` from the same commit has nothing to publish.
-- **Trust boundaries.** Only the build job runs caller code, and it can read but
-  not write. `SECRET_ENV_VARS` and the dependency token reach only its build
-  step. Promotion's own read-only dependency token reaches only its resolve
-  step, which runs no caller code. The staging publish job rebuilds every
-  manifest claim from the files, its own run and the version job's output.
-- **Moving from `swift-release`.** The `release` and `prerelease` labels and
-  `OPENAI_API_KEY` are no longer used. The first staged version follows the
-  latest stable `vX.Y.Z`; `-rc.N` tags are ignored, and a repository without a
-  stable tag starts at `0.1.0` unless the moving pull request carries
-  `Release-As`.
-
-Local validation: `node --test test/swift-release.test.mjs` (Node 24+, after
-`npm ci --prefix .github/package-release`) and
-`python3 -m unittest discover -s test -p 'test_swift*'` (requires PyYAML 6.0.3).
-
----
-
-### Swift Release
-
-**File:** `.github/workflows/swift-release.yml`
-
-**Compatibility workflow.** New Swift callers use [Swift Stage and Promote](#swift-stage-and-promote).
-See the [rules and remaining callers](docs/release-label-compatibility.md) before removing labels.
-
-The label-driven pipeline that Swift Stage and Promote replaces. Complete release pipeline for macOS `.pkg` distribution packages: checks PR labels, generates version and release notes with AI, builds the Swift binary, creates a `.pkg`, creates a GitHub Release, and optionally uploads stable releases to Jamf Pro. A `prerelease` label or input creates an `-rc.N` GitHub pre-release and skips Jamf upload.
-
-#### Inputs
-
-| Input | Type | Required | Default | Description |
-|-------|------|----------|---------|-------------|
-| `package-name` | string | Yes | — | Name of the Swift binary / package |
-| `identifier` | string | Yes | — | Package identifier (e.g., `com.example.mytool`) |
-| `scripts-path` | string | No | `""` | Path to scripts directory with preinstall/postinstall scripts |
-| `payload-path` | string | No | `""` | Path to additional payload directory whose contents mirror the install root |
-| `resource-bundles` | string | No | `""` | Space-separated list of SPM resource bundle names to include in the `.pkg` |
-| `entitlements` | string | No | `""` | Path to entitlements plist for ad-hoc codesigning the built binary |
-| `private-deps` | boolean | No | `false` | Mint a GitHub App token so SwiftPM can clone private/internal org dependencies |
-| `prerelease` | boolean | No | `false` | Enable an RC release, mark the GitHub release as prerelease, and skip Jamf |
-| `release` | boolean | No | `false` | Enable the legacy release; a prerelease input or label still selects RC mode |
-| `jamf-url` | string | No | `""` | Jamf Pro instance URL (leave empty to skip Jamf upload) |
-| `jamf-package-priority` | string | No | `""` | Package priority in Jamf Pro |
-| `jamf-package-name` | string | No | `""` | Package name to match in Jamf Pro |
-|
+promotion releases t

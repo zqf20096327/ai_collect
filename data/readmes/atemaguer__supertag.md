@@ -139,7 +139,7 @@ supertag apply -f organization.yaml
 | A calendar, and events that start work | **Schedule**, and events sent through the API or a work tool |
 | What was learned to carry forward | **Memory**, reviewed by the Tag itself every day |
 | Somewhere to work | **Workspace** (a repository) on a **Worker Host** (a machine you connect) |
-| A record of what was done and why | **Task**, **Session**, and each turn's trace |
+| A record of what was done and why | **Run**, **Session**, and each turn's trace |
 | Decisions that stay with people | One inbox for questions and approvals |
 
 The CLI, the desktop app, and the chat tools all use one gRPC API, and so can your own product.
@@ -275,7 +275,7 @@ is to run one in your own repository, on your own machine.
 On a Mac or Linux, install Git and [Claude Code](https://code.claude.com/docs/en/setup)
 or [Codex](https://developers.openai.com/codex/cli/), and sign in to it. For Claude Code, run
 `claude` and log in. For Codex, sign in with `codex -c 'cli_auth_credentials_store="file"' login`,
-which keeps the login in a file SuperTag's Tasks can use; a plain `codex login` on macOS keeps it
+which keeps the login in a file SuperTag's Runs can use; a plain `codex login` on macOS keeps it
 in the Keychain, which they can't. Claude Code also needs Node.js; see
 [requirements and sign-in](docs/operations/requirements.md) for versions.
 
@@ -307,7 +307,7 @@ condition as not checked; see
 [Let the lead run commands](docs/operations/cli.md#let-the-lead-run-commands).
 
 `supertag get inbox-item` lists the questions the Tag asks you; answer one with
-`supertag question answer TASK_ID "..."`. When the Project is ready, `supertag status` shows it
+`supertag question answer RUN_ID "..."`. When the Project is ready, `supertag status` shows it
 as `review`. Each delivered change arrives in your
 repository as a `supertag/session/...` branch. Review it, then approve the Project or ask for a
 revision:
@@ -330,7 +330,7 @@ Apache 2.0, and every part of it runs where you choose. A job needs access to yo
 services, and your accounts, so you decide where that access lives. Start alone on one machine,
 then share one Control Plane with your team; the parts are the same.
 
-![Clients and collaboration tools reach the Control Plane through the Gateway. The Control Plane stores Tags and permissions in SQLite or PostgreSQL and schedules work. On each Worker Host, a Worklet claims Tasks from the Control Plane and starts a Worker for each Task Attempt. The laptop runs Codex and the server runs Claude Code, each through a harness adapter.](assets/images/supertag-architecture.png)
+![Clients and collaboration tools reach the Control Plane through the Gateway. The Control Plane stores Tags and permissions in SQLite or PostgreSQL and schedules work. On each Worker Host, a Worklet claims Runs from the Control Plane and starts a Worker for each Attempt. The laptop runs Codex and the server runs Claude Code, each through a harness adapter.](assets/images/supertag-architecture.png)
 
 - **Your machines.** `supertag init` starts a local **Control Plane**, the service that stores
   your Tags and schedules their work, and connects your computer as a **Worker Host**, a machine
@@ -368,7 +368,7 @@ Python SDK, `supertag` on PyPI, connect your application or adapter to SuperTag:
 
 ```sh
 npm install supertag-ai
-python -m pip install 'supertag==0.3.39'
+python -m pip install 'supertag==0.3.40'
 ```
 
 [Write a harness adapter](docs/guides/harness-adapters.md) · [Connect your own collaboration surface](docs/reference/connector-contract.md) · [Check API stability](docs/reference/api-stability.md)

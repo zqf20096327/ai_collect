@@ -18,7 +18,7 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-tools.svg"><img src="assets/tags/stat-tools.svg" alt="54 MCP tools" height="38" /></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-hooks.svg"><img src="assets/tags/stat-hooks.svg" alt="12 auto hooks" height="38" /></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-deps.svg"><img src="assets/tags/stat-deps.svg" alt="0 external DBs" height="38" /></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-tests.svg"><img src="assets/tags/stat-tests.svg" alt="6,000+ tests passing" height="38" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-tests.svg"><img src="assets/tags/stat-tests.svg" alt="6,200+ tests passing" height="38" /></picture>
 </p>
 
 <p align="center">
@@ -37,10 +37,10 @@
 ---
 
 <p align="center">
-  <strong>LongMemEval-S · Local search without a model API</strong><br/>
-  AgentMemory BM25 found every required source in the top five sessions for <strong>398 of 470</strong> answerable questions (84.7%).
-  The grep baseline found 339 (72.1%).
-  <a href="docs/benchmarks/2026-10-28-retrieval-evaluation.md">View results</a>
+  <strong>How much evidence fits in 200 tokens?</strong><br/>
+  In an opt-in HotpotQA test, AgentMemory selected every supporting sentence within that budget for <strong>369 of 450 questions (82%)</strong>.<br/>
+  <a href="https://www.agent-memory.dev/benchmarks#multi-hop">Explore the results</a> ·
+  <a href="docs/benchmarks/2026-12-14-multi-hop-evidence.md">Read the study</a>
 </p>
 
 <details>
@@ -416,16 +416,34 @@ Latest release notes: [CHANGELOG.md](CHANGELOG.md).
 
 <h2 id="benchmarks"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/section-benchmarks.svg"><img src="assets/tags/section-benchmarks.svg" alt="Benchmarks" height="32" /></picture></h2>
 
-[Explore benchmarks](https://www.agent-memory.dev/benchmarks) or [run the suites from source](docs/benchmarks/README.md). Compare the same dataset, retrieval budget and scoring rules. A source match measures retrieval. Answer quality requires a reader and scoring step.
+[Explore benchmarks](https://www.agent-memory.dev/benchmarks) or [run the suites from source](docs/benchmarks/README.md).
 
-**Useful recall without a model API.** On LongMemEval-S, AgentMemory's keyless BM25 component found at least one relevant source for **96.2%** of answerable questions and **every required source for 84.7%**.
+### HotpotQA with 200 tokens of evidence
 
-| LongMemEval-S, top 5 distinct sessions | AgentMemory BM25 | Lexical baseline |
+For each of 450 questions, two versions of AgentMemory chose sentences from the same five passages. This opt-in evaluation tested sentence selection and reader instructions. The default memory search is unchanged.
+
+| HotpotQA, 450 questions | Previous | Revised |
 |---|---:|---:|
-| Every required source found (strict recall-all@5) | **84.7%** | 72.1% |
-| At least one relevant source found (any-hit@5) | **96.2%** | 88.7% |
+| Every supporting sentence included | 363 (80.7%) | **369 (82.0%)** |
+| GPT-6.3 Astra exact match | 277 (61.6%) | 278 (61.8%) |
+| Claude Fable 5.2 exact match | 286 (63.6%) | 292 (64.9%) |
 
-That is **12.6 percentage points higher complete-source retrieval** than the lexical baseline on the same inputs, with no embedding model or paid API. Measured on 2026-10-28: 500 questions per adapter, 470 answerable, 30 excluded from retrieval scoring, zero execution failures.
+Both readers missed 93 questions even when the excerpts included every supporting sentence. [Compare token budgets](https://www.agent-memory.dev/benchmarks#multi-hop) or [see the methods, gains and regressions](docs/benchmarks/2026-12-14-multi-hop-evidence.md).
+
+### Smaller readers and API costs
+
+With short instructions, **Qwen3 1.7B** matched 204 of 450 answers at 128 evidence tokens, 210 at 200 and 205 at 400. The 200-token setting needed at most 376 tokens including instructions, question and a 64-token answer allowance. [Compare both local models and prompts](docs/benchmarks/2026-12-14-multi-hop-evidence.md#small-local-readers).
+
+On a [separate 200-question sample](docs/benchmarks/2026-12-14-multi-hop-evidence.md#earlier-budget-test-on-200-different-questions), GPT-4.1 mini matched 121 answers at 128 tokens and 122 at 200. Estimated reader API cost rose from $0.09 to $0.12 per 1,000 questions at the rates used for the run. [Check the cost assumptions](docs/benchmarks/2026-12-14-multi-hop-evidence.md#estimated-api-cost-per-1000-questions).
+
+### LongMemEval-S without a model API
+
+| LongMemEval-S, top 5 distinct sessions | AgentMemory BM25 | grep baseline |
+|---|---:|---:|
+| Every required source found (strict recall-all@5) | **84.7%** (398/470) | 72.1% (339/470) |
+| At least one relevant source found (any-hit@5) | **96.2%** (452/470) | 88.7% (417/470) |
+
+AgentMemory found every required source **12.6 percentage points more often** than grep on the same inputs, without an embedding model or paid API. On 28 October 2026, both adapters completed all 500 questions. Retrieval scoring covered the 470 answerable questions.
 
 This component test measures retrieval from supplied sessions. Full-system answer quality, hybrid retrieval and competitor rankings require separate evaluations. [Read the complete results, including the smaller coding fixture, limitations and reproduction steps](docs/benchmarks/2026-10-28-retrieval-evaluation.md).
 
@@ -1410,18 +1428,4 @@ The complete reference is [`.env.example`](.env.example), including provider cre
 
 <h2 id="api"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/section-api.svg"><img src="assets/tags/section-api.svg" alt="API" height="32" /></picture></h2>
 
-149 endpoints on port `3111`. The REST API binds to `127.0.0.1` by default. Protected personal endpoints use `Authorization: Bearer <secret>`. Mesh sync requires an explicitly set `AGENTMEMORY_SECRET` on both peers. The [workspace endpoints](docs/workspaces.md) require separate per-client tokens.
-
-**Authentication is on by default.** Set `AGENTMEMORY_SECRET` in the server environment or `~/.agentmemory/.env`. If unset, the CLI generates a secret, stores it at `~/.agentmemory/secret` and mirrors it to `secret` in the [data directory](#data-storage) with mode `0600`. The CLI and hooks can read local credentials for loopback connections (`localhost`, `127.0.0.0/8`, `::1`). For a remote personal daemon, use HTTPS and supply its secret through the client's environment or secure settings. See the [deployment guide](deploy/README.md) for container credentials.
-
-For a local health check, set `AGENTMEMORY_SECRET` in this terminal if you supplied it to the daemon. Otherwise, the example reads the generated credential. Keep shell tracing off.
-
-```bash
-if [ -z "${AGENTMEMORY_SECRET:-}" ]; then
-  read -r AGENTMEMORY_SECRET < "$HOME/.agentmemory/secret"
-fi
-curl -fsS -H "Authorization: Bearer ${AGENTMEMORY_SECRET:?missing server secret}" \
-  http://localhost:3111/agentmemory/health
-```
-
-**Request rules for writes.** `POST`, `PUT`, `PATCH` and `DELETE` requests to the REST API and the viewer must send `Content-Type: application/json` (a `charset` parameter is fine) whenever they carry a body, and an `Origin` header, when present, must be a loo
+149 endpoints on port `3111`. The REST API binds to `127.0.0.1` by default. Protected personal endpoints use `Authorization: Bearer <secret>`. Mesh sync requires an explicitly set `AGENTMEMORY_SECRET` on both peers. The

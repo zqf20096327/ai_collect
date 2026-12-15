@@ -42,6 +42,27 @@ Setup probes your hardware and live prefill/decode speeds, then configures pi fo
 box. Context size, output limits, compaction reserve, thinking levels, sampling temperature, and vision caps adjust
 every time you switch models or engines, so sessions stay fast without manual config edits.
 
+### Parallel subagent streams
+
+Most local setups handle one agent task at a time even when the GPU has room for several. Local AI Harness runs
+multiple isolated `pi` subagents at once, so codebase audits, file searches, and parallel edits finish in a fraction of
+the time. Setup measures how many streams your GPU scales to, opens the right number of server slots on CIRU, gufo, and
+`strix-llama.cpp`, and tunes `pi` to match. You can change the stream count or switch CIRU between speed, multi-agent,
+and 1M-context modes in `./harness config`, and every parallel run prints its wall time, combined speed, and cache hit
+rate.
+
+Measured on a 128 GB Strix Halo (70 W) running Qwen4-35B-A3B on CIRU MASTERCLASS v6.1:
+
+| Task | 1 stream | 4 streams | 8 streams | Gain |
+|---|---|---|---|---|
+| Raw decode (`./harness bench --streams 1,2,4,8`) | 137.1 t/s | 278.5 t/s | **368.7 t/s** | **2.69x** total speed |
+| 8-file codebase review with `pi` subagents (8/8 ok) | 76.5 s (85.4 t/s) | 24.8 s (95.1 t/s) | **21.7 s (113.9 t/s)** | **3.5x** faster finish (1.33x tok/s) |
+
+On CIRU v6.1's `balanced` preset, `auto` runs 4 parallel subagents by default to keep KV and prefix caches hot during
+thinking-enabled multi-turn work (77-79% cache hit rate at 155-165 t/s effective). Set `parallel` to `8` in
+`./harness config -> parallel` for maximum non-thinking fan-out. Other engines scale automatically to what
+`./harness tune` measures.
+
 ### Built-in speed and token stack
 
 Every layer keeps unnecessary tokens off your main model ([measured A/B gains](#faster-more-accurate-fewer-tokens)):
@@ -200,7 +221,7 @@ Measured and reported models on Strix Halo 128 GB ([all benchmarks](docs/BENCHMA
 
 | Model | Engine & Strix Halo numbers | Abliterated |
 |---|---|---|
-| Qwen4-35B-A3B (35B MoE, 3B active, vision) | CIRU (hrx-loom 0.3.0, MASTERCLASS): **162.0 t/s** decode on code, 3,433 t/s prefill at 16K; halogen 0.22.4: 140.2 / 3,056; gufo 114.6 / 2,624; osmos 72.8 / 1,531; strix-llama.cpp 58.4 / 1,864 (`share-v1`, measured 2026-12-04 to 12-08) | Yes (halogen, gufo, strix-llama.cpp) |
+| Qwen4-35B-A3B (35B MoE, 3B active, vision) | CIRU (hrx-loom 0.3.0, MASTERCLASS v6.0 DFlash2): **204.7 t/s** decode on code, 3,412 t/s prefill at 16K (MTP-3: 162.0 / 3,433; 4-stream: 270.7 t/s); halogen 0.22.4: 140.2 / 3,056; gufo 114.6 / 2,624; osmos 72.8 / 1,531; strix-llama.cpp 58.4 / 1,864 (`share-v1`, measured 2026-12-04 to 12-10) | Yes (halogen, gufo, strix-llama.cpp) |
 | Inkling 2 Mini (default) | CIRU: **95.6 t/s** decode, 2,168 t/s prefill, 1M ctx (measured); osmos 48.2 / 1,157; gufo ~47-59 (reported) | Yes (CIRU, osmos) |
 | Qwen3.8 Flash-Next 125B (keeps NPU tools) | halogen (0.21.0): **71.6 t/s**, 256K ctx (measured); Strata decodes faster, gufo prefills faster; osmos 512K pack ~51.5 t/s (reported) | Yes |
 | DeepSeek-V4.1-Flash (~768B, SSD) | osmos: **36.9 t/s**, 1M ctx from SSD (~520 GB free) (measured) | Yes |

@@ -395,10 +395,12 @@ on local pull requests, in View stashes, in Recover lost work and in an
 agent session's changes, type in the field above the list, or press
 `Ctrl`/`⌘`+`F` while the list or the diff has focus, or anywhere on the
 Compare tab while it lists files. When a commit's comments have focus and
-text to search, the shortcut opens find. Commits are dated by when they were
-written (the author date), so a range you rebase or reword keeps its dates,
-and the commit detail names the committed date too when the two are a
-minute or more apart.
+text to search, the shortcut opens find. Every such file list can also group
+its files by directory, with collapsible folders and arrow keys that walk the
+rows and fold or unfold the focused folder; one choice is remembered for all
+of them. Commits are dated by when they were written (the author date), so a
+range you rebase or reword keeps its dates, and the commit detail names the
+committed date too when the two are a minute or more apart.
 
 - **Interactive rebase** ⭐: an *Edit history* editor to reword, squash,
   fixup, drop, or reorder unpushed commits behind an atomic replay engine
@@ -1562,7 +1564,4 @@ review via its subscription login. The full list is under
 - **Privacy-first**: API keys live in the OS keychain (never in app files),
   local models keep code on your machine, AI-ignore patterns keep sensitive
   files out of context unless you opt into repo-aware review, and a single
-  switch hides every AI surface and pauses your automations.
-- **Tasks**: save your own scripts (your release or build flow, say) and run
-  them from a dedicated **Tasks** tab or the command palette ("**Run a
-  task…**"), without dropping to a terminal. Poi
+  switch hides every AI surface and pauses your automatio

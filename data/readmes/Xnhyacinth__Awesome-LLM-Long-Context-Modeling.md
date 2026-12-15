@@ -467,6 +467,7 @@ If you find our repository and survey useful for your research, please consider 
 - **[2026.10.05]**
   - Paper: [ReMem: Streaming Video Understanding With Long Context Retention](https://arxiv.org/abs/2610.05940)
   - Paper: [Behavior-Preserving KV Cache Compression](https://arxiv.org/abs/2610.06479)
+  - Paper: [Can Agent Harnesses and Inference Engines Hear Each Other? The HEAR Protocol for Agentic LLM Serving](https://arxiv.org/abs/2610.06597)
 
 - **[2026.10.03]**
   - Paper: [WavePrune: One period is often enough for RoPE](https://arxiv.org/abs/2610.06963) [![GitHub Repo stars](https://img.shields.io/github/stars/ducatiqwq/WavePrune)](https://github.com/ducatiqwq/WavePrune)

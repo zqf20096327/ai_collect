@@ -172,15 +172,17 @@ across Python, YAML, OpenAI, Ollama, or the native API.
 | `@when:<probe><op><value>` | Apply a term only while a live probe gate is true |
 | `jlens/<word>`, `jlens/#<id>`, `sae/<id>` | Steer toward saying a token (the whitener-raised vector of its R-lens read) or along an SAE decoder row |
 | `slens/<word>`, `slens/#<id>` | Steer toward having read a token: its S-lens footprint at each layer, raised to a vector |
-| `neuron/L8n344`, `head/L20h17` | A unit: push along a neuron's write, or mean-ablate a neuron or head (`!head/L20h17`) |
+| `neuron/L8n344`, `head/L20h17`, `attn/L3a165`, `query/L7q440`, `expert/L5e12` | A unit (an MLP neuron, a head, an attention neuron, a query neuron, an expert): push along a neuron's or attention neuron's write, or mean-ablate any unit (`!head/L20h17`) |
 
 A bare pole or node label such as `formal` or `pirate` resolves to its concept
 or manifold; an ambiguous name raises instead of guessing. The operands of `~`,
 `|` and `!` must reduce to one direction: a whole two-pole concept
 (`sycophantic.blunt`, not `sycophantic`), a one-pole concept (`deceptive`), an
 extracted vector, or a
-`jlens/`/`slens/`/`sae/` atom (`!` also takes a unit). A head has no push
-direction, so `head/` takes only `!`. `@response` covers every generated token, thinking
+`jlens/`/`slens/`/`sae/` atom (`!` also takes a unit). A head or an expert
+has no single write direction and a query neuron writes its layer's recurrent
+state rather than the residual, so `head/`, `expert/` and `query/` take only
+`!`. `@response` covers every generated token, thinking
 included; `@after` applies only after the thinking block closes. A gate names
 an attached probe, so `confident.uncertain` above reads the bundled probe. The
 larger sets (`personas`, `emotions`, `months`) steer once they are fitted for
@@ -191,7 +193,7 @@ names layers (`{12-20}`, `{8,10,12}`), the model's 40–90% depth band
 (`{workspace}`, intersected with the fitted layers) or `{all}`; naming a layer
 the term is not fitted at is an error. The coefficient keeps its meaning under
 a clause: a one-layer selection steers about as hard per layer as the whole
-fit. `neuron/` and `head/` atoms carry their own layer and take no clause.
+fit. Unit atoms carry their own layer and take no clause.
 
 Manifold coefficients use two coordinates: `along` and `onto`. `along` controls
 movement within the manifold toward the target; `onto` reduces the off-surface
@@ -246,9 +248,12 @@ carries a large component every position shares, so its S read subtracts the
 model's neutral layer mean first (`of="residual"`); a direction such as a
 steering vector or a neuron's write is read as it is (`of="direction"`).
 
-[`stdlogits/rs-lenses`](https://huggingface.co/stdlogits/rs-lenses) publishes
-both lenses at both places for Qwen3-8B and Gemma 4 12B (`lens fetch MODEL
-rs-r` and `rs-s`). Drowse keeps one R-family and one S-family lens selected per
+[neuron-lens](https://neuron-lens.com) publishes both lenses at both places
+for every model it catalogs (Qwen3, Qwen3.5, Gemma 4, OLMo 3, OLMo Hybrid,
+Olmicro and Pythia), one repository per family,
+`stdlogits/rs-lenses-<family>` (`lens fetch MODEL rs-r` and `rs-s`). Its
+R-lens ends at the penultimate block, so reads at the last two blocks' outputs
+and the last block's `mid` are the logit lens, labelled `logit`. Drowse keeps one R-family and one S-family lens selected per
 model. `jlens/<word>` steers toward saying a token and `slens/<word>` toward
 having read it; as probes, `jlens/` reads the mean readout probability and
 `slens/` the footprint z averaged over the layers where the S lens is the
@@ -264,25 +269,35 @@ and `lens show` and `lens top` say so.
 
 ### Neurons and heads
 
-Every MLP neuron (`neuron/L8n344`) and attention head (`head/L20h17`) is an
-object Drowse reads, probes, gates on and steers. `drowse unit read` says what
-one is about from its weights alone, through the same depth rule as the lens
-reads: a neuron per pole (its activation takes both signs) *writes* (its
-output direction, read where it lands, at the block output) and *fires on*
-(its input direction, read at the MLP input); a head *copies* or
-*suppresses* tokens (its OV circuit) and has a query, key and value that pick
-up tokens at the layer below. Hub tokens that top many reads at once from the
-lens's geometry can be hidden (`--hide-hubs`), which ranks each token against
-the rest of the layer. `drowse unit top owl --by writes` finds the neurons that
+Every unit neuron-lens catalogs is an object Drowse reads, probes, gates on and
+steers: MLP neurons (`neuron/L8n344`; a mixture-of-experts layer's neurons are
+its experts' side by side, then its shared expert's), attention heads
+(`head/L20h17`), attention neurons (`attn/L3a165`: one channel of a gated
+attention or Gated DeltaNet output, as in Qwen3.5 and OLMo Hybrid), query
+neurons (`query/L7q440`: one key channel of a Gated DeltaNet, which writes and
+reads one slot of its memory) and experts (`expert/L5e12`). `drowse unit read`
+says what one is about from its weights alone, through the same depth rule as
+the lens reads: a neuron per pole (its activation takes both signs) *writes*
+(its output direction, read where it lands, at the block output) and *fires
+on* (its input direction, read at the MLP input); an attention neuron writes,
+carries its value row and opens on its gate row; a query neuron keys and
+queries on its two rows; a head *copies* or *suppresses* tokens (its OV
+circuit) and has a query, key and value that pick up tokens at the layer below
+(on dense models; a hybrid's heads show their firing and label). Hub tokens
+that top many reads at once from the lens's geometry can be hidden
+(`--hide-hubs`), which ranks each token against the rest of the layer. A query
+neuron's activation lives inside its DeltaNet's recurrence, so it is read from
+its weights and the catalog but not probed, gated on or ablated. `drowse unit top owl --by writes` finds the neurons that
 write a token most specifically, and `drowse unit find deceptive` the neurons a
 steering direction is made of.
 
-For Qwen3-8B and Gemma 4 12B the
-[neuron-lens catalog](https://huggingface.co/datasets/stdlogits/neuron-lens)
-adds a label to every neuron pole and head, written by Claude Haiku 5.5, and
-how often each fires; `drowse unit fetch MODEL` binds it (labels and small
-tables only, pinned to a commit), and every unit view then links to the unit's
-page on [neuron-lens.com](https://neuron-lens.com). A unit's readings then
+For every model [neuron-lens](https://neuron-lens.com) catalogs (Qwen3,
+Qwen3.5, Gemma 4, OLMo 3, OLMo Hybrid, Olmicro, Pythia; one dataset per family,
+`stdlogits/neuron-lens-<family>`) the catalog adds how often each unit fires
+and, on the labelled models, a label written by Claude Haiku 5.5, for every
+neuron pole, head, attention neuron, query neuron and expert; `drowse unit
+fetch MODEL` binds it (labels and small tables only, pinned to a commit), and
+every unit view then links to the unit's page on neuron-lens.com. A unit's readings then
 divide by the catalog's typical high firing, so 1.0 means "as strong as this
 unit usually fires in text"; without a catalog they divide by its typical
 firing on Drowse's neutral statements, a smaller sample, so the same firing
@@ -398,7 +413,7 @@ batch work.
 | `template` | Create and score restricted-choice completion templates |
 | `lens` | Fit, fetch, select, read, decompose, or remove Jacobian lenses |
 | `sae` | Train, fetch, select, inspect, or remove SAE sources |
-| `unit` | Read neurons and heads from their weights, find the neurons behind a token or a direction, and fetch, list, or remove the neuron-lens catalog |
+| `unit` | Read any unit from its weights (neurons, heads, attention and query neurons, experts), find the neurons behind a token or a direction, and fetch, list, or remove the neuron-lens catalog |
 
 Representative commands:
 
@@ -435,7 +450,7 @@ drowse lens fit org/model --prompts 1000 \
   --hf-corpus HuggingFaceFW/fineweb-2:cmn_Hani,files=64
 # Pick which lens the session reads (one R-family and one S-family source)
 drowse lens use org/model local:r
-# rs-lenses' R- and S-lens, both sites, for Qwen3-8B and Gemma 4 12B
+# neuron-lens's R- and S-lens of record, both sites, for any model it catalogs
 drowse lens fetch Qwen/Qwen3-8B rs-r
 drowse lens fetch Qwen/Qwen3-8B rs-s
 # Without a neuron-lens catalog, count the S lens's corpus for the S token mask
@@ -446,9 +461,10 @@ drowse lens top Qwen/Qwen3-8B "The capital of France is" --site out
 drowse lens decompose deceptive -m Qwen/Qwen3-8B --dictionary tokens-in
 
 # Neurons and heads: what one is about, who writes a token, what a direction is made of
-drowse unit fetch Qwen/Qwen3-8B                      # the neuron-lens labels (Qwen3-8B, Gemma 4 12B)
+drowse unit fetch Qwen/Qwen3-8B                      # the neuron-lens catalog (any model it catalogs)
 drowse unit read neuron/L8n344 -m Qwen/Qwen3-8B --hide-hubs
 drowse unit read head/L20h17 -m Qwen/Qwen3-8B
+drowse unit read attn/L3a300 -m Qwen/Qwen3.5-0.8B    # an attention neuron: writes, carries, opens on
 drowse unit top owl -m Qwen/Qwen3-8B --by fires --layers 0-12
 drowse unit find deceptive -m Qwen/Qwen3-8B
 
@@ -461,7 +477,7 @@ A local fit averages 64 documents by default and prints its split-half
 difference per site (how differently two halves of the corpus read: the
 signal for whether more documents would help). Fits run on dense models
 (llama, mistral, qwen2/3, gemma 2/3/4 text); mixture-of-experts and hybrid
-stacks are refused, though their published lenses still load. Lens fits are
+stacks are refused, though their published lenses load and read. Lens fits are
 resumable: a fit checkpoints every 25 documents and every ten minutes, Ctrl-C
 or SIGTERM finishes the document in flight and saves before exiting (a second
 signal stops at once), rerunning the command continues, and an exact repeat
@@ -580,7 +596,8 @@ scores = session.score_choices(
 The four read families are available as `session.geometry`, `session.lens`,
 `session.sae` and `session.units`; `session.add_probe` attaches a concept, a
 `jlens/<word>` or `slens/<word>` token probe, an `sae/<id>` feature or a
-`neuron/L8n344` / `head/L20h17` unit to the right one.
+unit (`neuron/L8n344`, `head/L20h17`, `attn/L3a165`, `expert/L5e12`) to the
+right one.
 `session.lens.read(vector, layer, site, of="residual" | "direction")` reads any
 vector through both lens families at once.
 
@@ -618,7 +635,8 @@ CUDA and Apple Silicon MPS both have real-model smoke coverage. Model-specific
 features still depend on the checkpoint: role-augmented extraction and persona
 regeneration need a chat template with a substitutable assistant label (Mistral's
 does not have one), published SAE and lens sources cover only some models, lens
-fits and unit reads refuse mixture-of-experts and hybrid stacks, and
+fits refuse mixture-of-experts and hybrid stacks (their published lenses load
+and read, and their units read, probe and ablate), and
 FlashAttention depends on the model's Transformers attention implementation.
 
 ## State and distribution

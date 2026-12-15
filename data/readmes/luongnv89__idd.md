@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://luongnv.com/idd/"><img src="https://img.shields.io/badge/website-luongnv.com%2Fidd-00FF41.svg?labelColor=0A0A0A" alt="Website"></a>
-  <a href="https://github.com/luongnv89/idd/releases/latest"><img src="https://img.shields.io/badge/version-0.31.0-blue.svg" alt="Version 0.31.0"></a>
+  <a href="https://github.com/luongnv89/idd/releases/latest"><img src="https://img.shields.io/badge/version-0.32.0-blue.svg" alt="Version 0.32.0"></a>
   <a href="https://github.com/luongnv89/idd/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT License"></a>
   <a href="https://github.com/luongnv89/idd"><img src="https://img.shields.io/badge/commands-8-blue.svg" alt="8 commands"></a>
   <a href="https://github.com/luongnv89/idd/blob/main/CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"></a>
@@ -148,16 +148,23 @@ Dependency detection, priority suggestions, parallelizable work, stale issue war
 
 ### 5. Go hands-free with auto-pilot
 
+Excerpt from the first iteration:
+
 ```
-  ◆ auto-pilot        starting (5 open issues)
-  ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
-  [1/5] #42            ✓ resolved → PR #51 merged
-  [2/5] #38            ✓ resolved → PR #52 merged
-  [3/5] #35            ✗ stopped — test failures after 2 fix cycles
-  [4/5] #29            ✓ resolved → PR #53 merged
-  [5/5] #21            ✓ resolved → PR #54 merged
-  ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
-  ◆ complete           4/5 resolved, 1 stopped
+● [Iteration 1/3] Resolving #12...
+  ✓ Resolved #12
+    Branch:  fix/12-auth-redirect-loop
+    PR:      #45
+    Changed: 2 files
+    Tests:   4 written, 12 passed
+
+● Reviewing PR #45...
+  ✓ PR #45 reviewed
+    Verification: full — AC 3/0/0 pass/fail/unverified
+    CI: all checks passed
+
+✓ PR #45 merged — #12 closed
+✓ Iteration 1/3 complete
 ```
 
 Triage, resolve, review, merge — repeated for every open issue. Up to three review-fix cycles per PR with a script pre-pass (lint/format/test auto-fix) before any LLM cycle is spent. Balanced by default: clean PRs are merged, partial PRs are left open for review unless `autopilot.mode: aggressive` is explicitly set. Supports explicit issue lists for targeted runs.
@@ -258,7 +265,7 @@ Everything the skills write, where it lands, and how to turn it off. Nothing in 
 |------|---------------|-------------|---------|
 | Files in the worktree | Writes `.idd.yml` and adds one line, `.idd/cache/`, to `.gitignore` | `/init-idd` | Runs only when you call it; it asks before it overwrites a config |
 | Files in the worktree | Writes local state under `.idd/`: `triage.json`, `analysis-<N>.json`, `runs.jsonl`, `run-state.json`, `run.lock`, `last-run-report.md`, `cache/` | `/issue-triage`, `/issue-analysis`, `/issue-resolver`, `/issue-pr-review` (`--revert`), `/auto-pilot` | Local state, safe to delete |
-| Files outside the worktree | Stores review receipts, progress records and stage files under `<git common dir>/idd/`, and a model-data cache under `~/.cache/idd` | `/issue-resolver`, `/issue-pr-review`, `/auto-pilot`, `/issue-creator`, `/issue-analysis`, `/issue-triage`, `/plan-to-issues` | Safe to delete; `IDD_CACHE_DIR` moves the cache |
+| Files outside the worktree | Stores review receipts, progress records, stage files and pending merge locators under `<git common dir>/idd/`, and a model-data cache under `~/.cache/idd` | `/issue-resolver`, `/issue-pr-review`, `/auto-pilot`, `/issue-creator`, `/issue-analysis`, `/issue-triage`, `/plan-to-issues` | Keep `merge-asks/` until pending merges are reconciled; `IDD_CACHE_DIR` moves the cache |
 | Git | Creates one branch per issue, commits on it and pushes it. Never commits to the default branch and never force-pushes | `/issue-resolver`, `/issue-pr-review` (fix commits) | `resolve.branch_prefix`, `resolve.max_commits` |
 | Git | Commits each screenshot you attach to `.github/issue-assets/` on an `issue-assets` storage branch, through the GitHub API; the branch is created from the default branch tip on first use. Anyone who can read the repository can open the images | `/issue-creator` | Only when you attach an image |
 | Git | Stashes uncommitted work, runs `git pull --rebase`, then restores the stash, before it reads or changes code | every skill that syncs | Commit or stash first to skip the stash step |
@@ -266,14 +273,15 @@ Everything the skills write, where it lands, and how to turn it off. Nothing in 
 | Git | After a merge: deletes the merged local branch and its clean worktrees, and fast-forwards the base branch. Untracked files are deleted only when you say yes to the exact list | `/issue-pr-review`, `/auto-pilot` | No merge, no cleanup |
 | Git | Resets the local default branch to `origin` after a failed sync rebase, only when it holds no local commits and no tracked changes | `/auto-pilot` | Nothing local is discarded; otherwise the run stops |
 | Issues | Creates issues, with labels | `/issue-creator`, `/plan-to-issues` | Interactive runs show a preview first |
-| Issues | Files each eligible problem a run saw and did not fix as its own issue, labelled `discovered` and ending `Discovered in #N`; unresolved review fixes are grouped only in an authorized remainder, and review-only writes nothing. Splits an issue whose asserted Effort is at or above `resolve.split_at` into `Part of #N` sub-issues and lists them on the parent | `/issue-resolver`, `/issue-pr-review` (discovered issues only) | `resolve.split_at: never` disables child creation, not waiting for children |
+| Issues | Files each eligible problem a run saw and did not fix as its own issue, labelled `discovered` and ending `Discovered in #N`; unresolved review fixes are grouped only in an authorized remainder, and review-only writes nothing. Splits eligible issues at or above the configured Effort threshold into `Part of #N` sub-issues and lists them on the parent | `/issue-resolver`, `/issue-pr-review` (discovered issues only) | `resolve.split_at` defaults to `XL`; `resolve.split_at: never` disables child creation, not waiting for children |
 | Issues | Rewrites an issue body into the standard template, after it saves the original text in a comment | `/issue-creator`, `/issue-resolver` | `issue.auto_normalize: false`, `issue.normalize_comment` |
 | Issues | Adds comments and labels, including the quarantine label for an issue that keeps failing | `/issue-resolver`, `/auto-pilot`, `/plan-to-issues` (creates missing labels) | `autopilot.quarantine_after: 0` |
 | Issues | Claims an issue while it works on it: adds the `agent:working` label and a claim comment, then posts a release comment and removes the label once the PR exists or the run ends | `/issue-resolver` | `resolver.claim_label: ""` turns the claim off |
 | Issues | Posts a plan comment and the `planned` label, removing `plan-approved` first so an approval never carries over to a new plan | `/issue-analysis --plan`; `/issue-resolver` when `resolver.require_plan` is `true` or `resolver.plan_approval` is `human` | Off by default |
-| Issues | Adds a `route:<route>` label and one route comment built only from its answers, never from issue text | `/issue-triage --route` | Off by default: `triage.route.label`, `triage.route.comment` |
+| Issues | Adds a `route:<route>` label and posts an ask for `needs-human` or `needs-info`. A separate optional route comment uses only the answers, never issue text | `/issue-triage --route` | Both off by default: `triage.route.label` controls labels and asks; `triage.route.comment` controls the route comment |
 | Issues | Closes an issue through the `Closes #N` line of a merged PR. `/issue-triage` only prints a close command | `/issue-pr-review`, `/auto-pilot` | Merging is opt-in (next rows) |
-| Pull requests | Opens a PR. A review edits its body only to add a missing `Closes #N` line, and pushes fix commits to its branch. A PR branch behind its base is never updated: the command is printed | `/issue-resolver`, `/issue-pr-review` | `--review-only` changes nothing |
+| Pull requests | Opens a PR. A review edits its body only to add a missing `Closes #N` line, and pushes fix commits to its branch. Standalone review prints the branch-update command without running it | `/issue-resolver`, `/issue-pr-review` | `--review-only` changes nothing |
+| Pull requests | Can update the approved branch from its base before rechecking the PR for merge | `/auto-pilot` | Only on a verified merge answer for that head; the PR changes must still match and all merge gates must pass |
 | Pull requests | Merges a clean PR and deletes its branch, with the merge method you choose. The squash or merge commit carries the PR body (rebase: none does) | `/issue-pr-review`, `/auto-pilot` | `review.auto_merge` (default `false`), `review.merge_method` (`squash`, `merge`, `rebase`), `--no-merge`, `autopilot.mode` |
 | Pull requests | Undoes a merged PR: pushes a `fix/<N>-revert-pr-<M>` branch made from the base, opens a revert PR it never merges, and reopens the issue the merged PR closed, with a comment linking the revert | `/issue-pr-review --revert` | Runs only when you pass `--revert` |
 | PR template | Keeps your repository's pull-request template and adds the IDD sections to it | `/issue-resolver` | Automatic when a template exists |
@@ -314,7 +322,7 @@ Don't have `asm`? `npm install -g agent-skill-manager`.
 
 #### Alternative — Claude Code plugin
 
-Claude Code users can install the same eight skills as one plugin. This repo is its own plugin marketplace, and the marketplace pins the plugin to the latest tagged release. A plugin install fetches only that release's `skills/` folder (about 4.0 MB at v0.31.0), not the rest of the repository:
+Claude Code users can install the same eight skills as one plugin. This repo is its own plugin marketplace, and the marketplace pins the plugin to the latest tagged release. A plugin install fetches only that release's `skills/` folder (about 4.0 MiB at v0.32.0), not the rest of the repository:
 
 ```bash
 claude plugin marketplace add luongnv89/idd   # register the marketplace (once)
@@ -430,7 +438,7 @@ graph TD
     C --> D["/issue-triage"]
     D --> E["/issue-analysis N"]
     E --> F["/issue-resolver N"]
-    F --> G["Fetch → Branch → Research → Plan → Execute → Verify → Ship"]
+    F --> G["Preflight → Research → Plan → Implement → QA → Deliver"]
     G --> H["PR merges → Issue auto-closes"]
     D -.-> I["/auto-pilot"]
     I -.-> |"triage → resolve → review → merge loop"| H
@@ -565,7 +573,7 @@ Before it builds, the resolver reads the issue's plan comment: a current plan po
 
 Dependency detection via codebase scanning, topological sort for execution order, parallelizable issue identification, stale issue detection (>14 days), already-fixed detection (scans commit history and merged PRs with confidence levels), priority suggestions, and an important/urgent quadrant for every issue (do first, schedule, delegate, later) shown beside the P1/P2/P3 priority.
 
-`/issue-triage --route [N…]` answers six fixed closed questions per issue (scope, clarity, criteria, duplicate, size, injection) and routes each one to `agent-ready`, `needs-human`, `needs-info` or `duplicate`, printing one JSON verdict line per issue. Issue text is treated as untrusted data, so text that tries to instruct an AI agent routes to `needs-human`. It writes nothing to GitHub by default; `triage.route.label` and `triage.route.comment` opt into a `route:` label and a comment, and `/auto-pilot` skips issues labelled `route:needs-human`, `route:needs-info` or `route:duplicate`. With the label on, a `needs-human` or `needs-info` issue also gets an **ask**: one comment that says what a maintainer must decide (see *Ask tickets* below).
+`/issue-triage --route [N…]` answers the questions in `triage.route.questions` (by default: scope, clarity, criteria, duplicate, size, injection) and routes each issue to `agent-ready`, `needs-human`, `needs-info` or `duplicate`, printing one JSON verdict line per issue. Issue text is treated as untrusted data, so text that tries to instruct an AI agent routes to `needs-human`. It writes nothing to GitHub by default; `triage.route.label` and `triage.route.comment` opt into a `route:` label and a comment, and `/auto-pilot` skips issues labelled `route:needs-human`, `route:needs-info` or `route:duplicate`. With the label on, a `needs-human` or `needs-info` issue also gets an **ask**: one comment that says what a maintainer must decide (see *Ask tickets* below).
 
 ### /auto-pilot -- Automated Backlog Processing
 
@@ -592,7 +600,7 @@ Merge modes (configured under `autopilot.mode` in `.idd.yml`):
 
 `autopilot.max_open_prs` (default `0`, no cap) stops the loop cleanly, with result `LIMIT REACHED`, once that many pull requests on IDD branches are open, so the review queue never outgrows the people reviewing it.
 
-**Ask tickets.** When the loop needs a person, it does not pause. It writes an **ask** — one comment on the blocked issue with a single question, numbered options (the recommended one first), what it blocks, the evidence and the maintainer it is assigned to — labels the issue `route:needs-human`, leaves it and continues with the rest of the backlog. This covers a critical issue whose review cycles ran out and any action reserved for a person (force-push, repository settings, deploy, publish), which agents never perform. Answer with a comment whose first line is `/idd answer N`. Only an account with write access to the repository can answer — the run looks up each account's repository permission before it trusts an answer, an ask or a record from it, and the issue's own author may answer when they have write access. An answer or a marker from anyone else is ignored and reported, a hidden comment does not answer, and silence is never read as an answer. The next `/auto-pilot` run acts on the chosen option, removes the label when the option releases the issue, and records the answer on the issue. An ask names the issue's title and body by their SHA-256 digest, and a release is for that text only: after an edit to either — before or after the answer — the issue stays held or is held again, and the ask is written again for the current text. An answer that approves merging a critical PR names one commit. When the branch is only behind its base, the run brings it up to date with a base merge (`gh pr update-branch`) and goes on only if the PR's own changes are still exactly the approved ones; it then checks the commit once without fixing it, and every merge gate still applies. When the PR is not merged — after a push, a conflict with the base, a refused gate or red CI — the answer is recorded with that reason and one new ask names it; the same refusal of the same commit is never asked about twice. An account whose permission lookup fails is not treated as having no write access: the issue is left unjudged for that run and reported. `/auto-pilot --asks` lists the open asks assigned to you, oldest first. The format is [SPEC.md](SPEC.md) §7.
+**Ask tickets.** When the loop needs a person, it does not pause. It writes an **ask** — one comment on the blocked issue with a single question, numbered options (the recommended one first), what it blocks, the evidence and the maintainer it is assigned to — labels the issue `route:needs-human`, leaves it and continues with the rest of the backlog. This covers a critical issue whose review cycles ran out and any action reserved for a person (force-push, repository settings, deploy, publish), which agents never perform. Answer with a comment whose first line is `/idd answer N`. Only an account with write access to the repository can answer — the run looks up each account's repository permission before it trusts an answer, an ask or a record from it, and the issue's own author may answer when they have write access. An answer or a marker from anyone else is ignored and reported, a hidden comment does not answer, and silence is never read as an answer. The next `/auto-pilot` run acts on the chosen option, removes the label when the option releases the issue, and records the answer on the issue. An ask names the issue's title and body by their SHA-256 digest, and a release is for that text only: after an edit to either — before or after the answer — the issue stays held or is held again, and the ask is written again for the current text. A recorded route `keep` leaves the label in place, but the next route run asks again if the title or body changed and the same reason still applies. An answer that approves merging a critical PR names one commit. When the branch is only behind its base, the run brings it up to date with a base merge (`gh pr update-branch`) and goes on only if the PR's own changes are still exactly the approved ones; it then checks the commit once without fixing it, and every merge gate still applies. When the PR is not merged — after a push, a conflict with the base, a refused gate or red CI — the answer is recorded with that reason and one new ask names it; the same refusal of the same commit is never asked about twice. An account whose permission lookup fails is not treated as having no write access: the issue is left unjudged for that run and reported. `/auto-pilot --asks` lists the open asks assigned to you, oldest first. The format is [SPEC.md](SPEC.md) §7.
 
 **Graduating repeated answers.** When you have answered `release` to `autopilot.graduate_after` asks in a row (default `3`) about one optional route question (`scope` or `size`), `/auto-pilot` proposes at the end of an attended run that you leave that question out of `triage.route.questions`. It only proposes: a yes changes no file, you edit `.idd.yml` yourself, and a different answer starts the count again. No other ask is ever proposed — not `injection`, not missing information, not a critical review, not an action reserved for a person.
 

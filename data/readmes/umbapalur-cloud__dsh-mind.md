@@ -11,7 +11,9 @@
 
 ## 📦 下载
 
-**最新版：[v1.1.0 Release](https://github.com/umbapalur-cloud/dsh-mind/releases/latest)**
+**当前源码：v1.2.1**。升级续问可沿用上一句的插件对象，过滤运行时通知，与神经记忆按完整正文去重。详见 [更新记录](CHANGELOG.md)。
+
+**历史分发：[v1.1.0 Release](https://github.com/umbapalur-cloud/dsh-mind/releases/tag/v1.1.0)**
 
 | 文件 | 用途 |
 |---|---|
@@ -176,10 +178,10 @@ mklink /J "%USERPROFILE%\.dsh\profiles\desktop\node_modules\dsh-mind" "<本包�
 
 ```bash
 npm test          # 或 node tests/regress.mjs
+node tests/upgrade-v110.mjs
 ```
 
-**662 项全通，49 个分组**（2026-11-10 复测；此前文档写 825/616/639/643 都是旧数字，已按本机 `node tests/regress.mjs`
-的实际输出校正 —— 数字写错比不写更坏，会让人以为跑过）。测试硬隔离：整个跑在临时目录，绝不碰 `~/.dsh/mind`。
+回归测试使用临时记忆目录。经验覆盖检查需要 `~/.dsh/tacit/experiences` 中的规则；跨插件检查可通过 `STRAND_SRC` 指定 dsh-strand 源码目录。环境不同，执行的断言数可能不同。
 
 另有 `tests/reverse.mjs`（反向验证：故意破坏关键逻辑，确认测试真会红；
 2026-11-09 重建后 **26 个破坏点全部抓到**，旧版 30 个里 11 个指向已拆去

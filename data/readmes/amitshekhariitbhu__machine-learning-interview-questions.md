@@ -339,6 +339,10 @@ For all AI Engineering Interview – Questions and Answers: Refer to [AI Enginee
     - Answer: [Multimodal AI](https://outcomeschool.com/blog/multimodal-ai)
 - How does a Vision-Language Model (VLM) work?
     - Answer: [How does a Vision-Language Model (VLM) work?](https://outcomeschool.com/blog/vision-language-model-vlm)
+- What is a Vision-Language-Action (VLA) model, and how does it work?
+    - Answer: [What are Vision-Language-Action (VLA) Models and How Do They Work?](https://outcomeschool.com/blog/vision-language-action-model-vla)
+- How does CLIP work, and how does it connect images and text?
+    - Answer: [How does CLIP work? Connecting Images and Text](https://outcomeschool.com/blog/contrastive-language-image-pretraining-clip)
 - How do World Models work?
     - Answer: [How do World Models work?](https://outcomeschool.com/blog/how-do-world-models-work)
 - How do Diffusion Language Models (DLMs) work?
@@ -454,7 +458,7 @@ For all AI Engineering Interview – Questions and Answers: Refer to [AI Enginee
 - What is BPE (Byte Pair Encoding) in LLMs?
     - Answer: [BPE (Byte Pair Encoding) in LLMs](https://www.linkedin.com/posts/pallavi-shekhar_ai-llm-machinelearning-activity-7439218251714166784-XA4O)
 - What is positional embedding in LLMs?
-    - Answer: [Understanding Positional Embedding in LLMs](https://www.linkedin.com/posts/amit-shekhar-iitbhu_machinelearning-datascience-deeplearning-activity-7347119540482265089-cTT1)
+    - Answer: [Understanding Positional Embedding in LLMs](https://www.linkedin.com/posts/amit-shekhar-iitbhu_machinelearning-datascience-deeplearning-activity-7347119540482265089-cTT1) and [What is Positional Encoding in Transformers? Sinusoidal, Learned, RoPE, and ALiBi Explained](https://outcomeschool.com/blog/positional-encoding-in-transformers)
 - What is temperature in the context of LLMs?
     - Answer: [How does Temperature control LLM output?](https://outcomeschool.com/blog/how-does-temperature-control-llm-output)
 - Why do LLMs hallucinate?
@@ -467,6 +471,8 @@ For all AI Engineering Interview – Questions and Answers: Refer to [AI Enginee
     - Answer: [What residual (skip) connections do in Transformers](https://x.com/amitiitbhu/status/2008473617806553142)
 - How does Rotary Position Embedding (RoPE) work, and why is it preferred over learned positional embeddings?
     - Answer: [Math Behind RoPE (Rotary Position Embedding)](https://outcomeschool.com/blog/math-behind-rope-rotary-position-embedding)
+- How do LLMs extend their context window beyond the trained length (Position Interpolation, YaRN)?
+    - Answer: [How do LLMs extend their Context Window? Position Interpolation and YaRN Explained](https://outcomeschool.com/blog/context-window-extension)
 - What is normalization?
  - Explain RMSNorm (Root Mean Square Layer Normalization)
     - Answer: [RMSNorm (Root Mean Square Layer Normalization)](https://outcomeschool.com/blog/rmsnorm-root-mean-square-layer-normalization)
@@ -497,6 +503,8 @@ For all AI Engineering Interview – Questions and Answers: Refer to [AI Enginee
     - Answer: [Reinforcement Learning from Human Feedback (RLHF)](https://outcomeschool.com/blog/reinforcement-learning-from-human-feedback-rlhf)
 - What is a reward model, and how is it trained?
     - Answer: [What is a Reward Model and How Is It Trained?](https://outcomeschool.com/blog/reward-model)
+- What is the difference between a Process Reward Model (PRM) and an Outcome Reward Model (ORM)?
+    - Answer: [How do Process Reward Models (PRMs) work?](https://outcomeschool.com/blog/process-reward-model-prm)
 - What is RLAIF (Reinforcement Learning from AI Feedback), and how does it differ from RLHF?
     - Answer: [What is RLAIF? Reinforcement Learning from AI Feedback Explained](https://outcomeschool.com/blog/reinforcement-learning-from-ai-feedback-rlaif)
 - Proximal Policy Optimization (PPO)

@@ -149,6 +149,7 @@ NAGI STUDIO 的 LLM 测评案例集：把「模型 × Harness × 思考配额」
 | GPT-5.4<br><sub>OpenAI</sub> | 06 | Cursor · xhigh<br>Codex CLI · xhigh |
 | GPT-5.3 Codex<br><sub>OpenAI</sub> | 02 | Cursor · xhigh |
 | GPT-5.2<br><sub>OpenAI</sub> | 02 | Cursor · xhigh |
+| DeepSeek V4.1 Flash 1214<br><sub>DeepSeek</sub> | 14 | DeepSeek Harness · High / Max |
 | DeepSeek V4.1 Flash 1017<br><sub>DeepSeek</sub> | 24 | DeepSeek Harness · High / Low / Max<br>WorkBuddy · High |
 | DeepSeek V4.1 Flash<br><sub>DeepSeek</sub> | 08 | DeepSeek Harness · High<br>WorkBuddy · High |
 | DeepSeek V4 Pro 0831<br><sub>DeepSeek</sub> | 01 | DeepSeek Harness · Minimal |
@@ -194,6 +195,7 @@ NAGI STUDIO 的 LLM 测评案例集：把「模型 × Harness × 思考配额」
 | Qwen 3.8 27B<br><sub>Alibaba</sub> | 01<br><sub>（仅展示 01）</sub> | OMP · Default |
 | Qwen3.7-Max<br><sub>Alibaba</sub> | 03 | Qoder · Default |
 | Qwen 3.6 27B<br><sub>Alibaba</sub> | 01<br><sub>（仅展示 01）</sub> | OMP · Default |
+| Step 5<br><sub>StepFun</sub> | 14 | Codex CLI · Max<br>Step Code · Max |
 | Step 3.7 Flash<br><sub>StepFun</sub> | 02 | Claude Code · High |
 | Spark X2.6<br><sub>iFlytek</sub> | 01 | Spark Web Agent · Reasoning |
 | Spark X2.5<br><sub>iFlytek</sub> | 01 | Spark Web Harness · Reasoning |

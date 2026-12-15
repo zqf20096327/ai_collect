@@ -26,7 +26,7 @@
 |:--:|:--:|:--:|:--:|
 | **最小起步样例**<br>一页纸最短路径 | **中文学位论文**<br>目录域 / 罗马页码 / 章名双线页眉 | **现代技术报告**<br>全网格表 / 引用块 / 彩色标题 | **英文期刊投稿**<br>APA 作者-年份制 / 交叉引用 |
 
-> 💡 另含繁体中文期刊、党政机关公文正文（GB/T 9704）与 APA 7 学生论文样例（[`demo/04_zh_tw_paper`](demo/04_zh_tw_paper)、[`demo/05_gb9704`](demo/05_gb9704)、[`demo/06_apa_student`](demo/06_apa_student)），7 套样张的完整源码与格式文件详见 [demo/ 目录](demo/)。
+> 💡 另含繁体中文期刊、党政机关公文正文（GB/T 9704）与 APA 7 学生论文样例（[`demo/04_zh_tw_paper`](demo/04_zh_tw_paper)、[`demo/05_gb9704`](demo/05_gb9704)、[`demo/06_apa_student`](demo/06_apa_student)），7 套样张的源码与成品详见 [demo/ 目录](demo/)（05、06 的格式声明见内置预设）。
 
 ---
 
@@ -94,14 +94,14 @@ npx skills add ls-open/md-to-word
 - **独立分节与页码**：支持前置页罗马页码（`i, ii`）、正文阿拉伯页码（`1, 2`）独立计数，生成 Word 原生动态目录域（按 F9 刷新）与随章变换页眉。
 - **29 套 CSL 参考文献**：内置国标 GB/T 7714、Nature、IEEE、APA 等常用样式，由 `.bib` 或 CSL-JSON（Zotero / Mendeley / Crossref 导出）自动生成引文列表。
 - **带精确行号的双向门禁**：导前语法预检、导后防丢内容核对、底模 XML 样式对账。格式不合规时带行号报错中止，方便人类与 AI Agent 定位修改；`--validate-only` 可单独跑预检、不写文件。
-- **输入编码从宽**：稿件、格式文件与 `.bib` 支持 UTF-8（含 BOM）、UTF-16 与 GB18030；非 UTF-8 会照常读取并提醒另存。
+- **输入编码统一为 UTF-8**：稿件、格式文件与 `.bib` 只接受 UTF-8（可带 BOM）；其他编码会明确报错并提示另存为 UTF-8，不静默猜编码。
 - **同一平台逐字节一致**：固定时间戳、权限与打包顺序，相同源文件在同系统下重复编译产物二进制完全一致，便于 Git 差异比对。
 
 ---
 
 ### 已有 Word 模板
 
-已有学校/单位 `.docx` 模板时，可保留其封面（正文灌入底模）或从中反推格式草稿，规则见手册 §9.3。
+已有学校/单位 `.docx` 模板时，可保留其封面（正文灌入底模）或从中反推格式草稿，规则见手册 §5.1、§9.3。
 
 ---
 
@@ -111,7 +111,7 @@ npx skills add ls-open/md-to-word
 |:--|:--|:--|
 | **段落样式** | `%% 摘要 本文提出……` | 行首 `%% 样式名`，指定该段使用的排版样式 |
 | **编号公式** | `$$E=mc^2$$ {#eq-mass}` | 独立成行；正文使用 `@eq-mass` 交叉引用 |
-| **图表题注** | 表前 `%% 表题 **表 1** 数据对比`<br>图后 `%% 图片题注 图 1 架构图` | 题注与图表同页绑定，换页不分离 |
+| **图表题注** | 表前 `%% 表格题注 **表 1** 数据对比`<br>图后 `%% 图片题注 图 1 架构图` | 题注与图表同页绑定，换页不分离 |
 | **参考文献** | 正文 `[@smith2024]`，YAML 中声明 `bibliography: refs.bib` | 文献表按 CSL 样式自动渲染 |
 | **结构标记** | `{{< toc >}}`、`{{< section 正文 >}}` | 目录域、按节名切换页码与页眉页脚；各自独立成行 |
 
@@ -141,4 +141,4 @@ npx skills add ls-open/md-to-word
 
 本项目采用 [MIT License](LICENSE)。
 
-内置 CSL 引文引擎派生自 [citeproc-py 0.12.2](https://github.com/brechtm/citeproc-py)，按 BSD-2-Clause-Views 许可再分发；本地改动已合入 `src/md_to_word/csl/`，上游许可全文见 [src/md_to_word/csl/LICENSE](src/md_to_word/csl/LICENSE)。内置 CSL 样式来自 [citation-style-language/styles](https://github.com/citation-style-language/styles)，CSL locale 来自 [citation-style-language/locales](https://github.com/citation-style-language/locales)，均为 CC BY-SA 3.0。完整清单与许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+内置 CSL 引文引擎位于 `src/md_to_word/csl/`，由项目直接维护；早期版本派生自 [citeproc-py 0.12.2](https://github.com/brechtm/citeproc-py)，按 BSD-2-Clause-Views 许可保留署名与许可全文（[src/md_to_word/csl/LICENSE](src/md_to_word/csl/LICENSE)）。内置 CSL 样式来自 [citation-style-language/styles](https://github.com/citation-style-language/styles)，CSL locale 来自 [citation-style-language/locales](https://github.com/citation-style-language/locales)，均为 CC BY-SA 3.0。完整清单与许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

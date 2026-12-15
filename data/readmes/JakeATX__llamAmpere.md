@@ -1,201 +1,103 @@
 # llamAmpere
 
-llamAmpere is llama.cpp (the open-source program that runs AI language models on your own PC) tuned for NVIDIA RTX
-30-series "Ampere" cards, from the 8 GB RTX 3070 to the 24 GB RTX 3090. It tracks mainline llama.cpp v1.0 and adds
-faster GPU code, model files sized for each card, and one `--preset` per card that sets everything up. Linux and
-Windows, text and images, OpenAI-compatible server.
+**llamAmpere** is [llama.cpp](https://github.com/ggml-org/llama.cpp) (mainline v1.0) tuned for **NVIDIA RTX 30-series (Ampere, `sm_86`)** GPUs from 8 GB to 24 GB. It combines custom Ampere CUDA kernels, our 4-bit **SJ-KVaRN** KV cache (which shrinks conversation memory roughly 4× so long chats fit in VRAM), Dynamic Tiered KV host-RAM failover, per-card quantized models, and one-flag `--preset` defaults across Linux, Windows, Docker, vision (`--mmproj`), and an OpenAI-compatible server.
 
-Two model families are tuned and measured across card sizes: **Inkling 2 Mini** and **Qwen3.8 27B** (Swift 1.5), with full Ampere optimization now added for **Qwen4-35B-A3B** (plus Qwen3.8 Flash-Next, Gemma 4 31B, and standard GGUF models). Three terms used below:
+> **Quick Glossary:**
+> - **Drafter / MTP (Multi-Token Prediction) / DSpark / DFlash 2:** A lightweight helper model or built-in head that guesses several tokens ahead so the main model verifies them in one parallel pass.
+> - **KLD (KL divergence) / Top-1 / EAR:** Measures how closely a compressed model matches the full-precision model (lower KLD is closer; Top-1 is how often the top predicted token agrees; EAR is Expected Agreement Rate across the probability distribution).
+> - **CUDA graph:** Captures a repeating sequence of GPU work once and replays it with minimal CPU overhead.
 
-- **Drafter**: a small helper model that guesses the next few tokens. The main model checks the guesses in one pass and keeps the ones it agrees with, so replies come faster.
-- **MTP** (multi-token prediction): the drafter built into Qwen3.8 27B. Nothing extra to download on 24 GB.
-- **KLD** (KL divergence): how far a compressed model's word choices drift from the full-size model. Lower is closer.
+## Model Lineup & Downloads
 
-## Which file for my card
+| Model | Card Tiers & Hugging Face Downloads | Key Ampere Optimizations |
+|---|---|---|
+| **Qwen4-35B-A3B** ([Collection](https://huggingface.co/collections/jakeatx/qwen4-35b-a3b-6b159efe967230e2b7ca90fc)) | [24 GB HQ (4.6 bpw)](https://huggingface.co/jakeatx/Qwen4-35B-A3B-ATX-24GB-4.6bpw-GGUF) · [24 GB 1M (3.7 bpw)](https://huggingface.co/jakeatx/Qwen4-35B-A3B-ATX-24GB-1M-3.7bpw-GGUF) · [12 GB (3.5 bpw)](https://huggingface.co/jakeatx/Qwen4-35B-A3B-ATX-12GB-3.5bpw-GGUF) · [10 GB (3.1 bpw)](https://huggingface.co/jakeatx/Qwen4-35B-A3B-ATX-10GB-3.1bpw-GGUF) · [8 GB (2.9 bpw)](https://huggingface.co/jakeatx/Qwen4-35B-A3B-ATX-8GB-2.9bpw-GGUF) · [Companions](https://huggingface.co/jakeatx/Qwen4-35B-A3B-ATX-Companions-GGUF) (NVMe N-gram tables, vision `mmproj`, **DFlash 2** drafter) | Custom `sm_86` MoE (Mixture-of-Experts), attention, and 4-bit `SJ-KVaRN` kernels; zero-flag defaults + auto **DFlash 2** (`24 GB`, 1 user) with automatic built-in MTP fallback; `--preset 8/10/12/16qwen4` (`--preset auto`) with GPU expert caching and Dynamic Tiered KV up to 1M context; asymmetric `--slot-ctx` 2-card Replica support |
+| **Inkling 2 Mini** | [24 GB (5.4 & 4.4 bpw + drafter)](https://huggingface.co/jakeatx/Inkling-2-Mini-ATX-GGUF) · [12 GB (4.1 bpw)](https://huggingface.co/jakeatx/Inkling-2-Mini-ATX-v0.8-12GB-GGUF) · [8 & 10 GB (3.7 bpw)](https://huggingface.co/jakeatx/Inkling-2-Mini-ATX-SmallCard-GGUF) (vision `mmproj` in every repo) | Natively looped MoE with presets `24ink`, `12ink`, `10ink`, `8ink`; up to 614K context on 24 GB and 213K–262K on 8–12 GB; full 256K DSpark drafter context on 24 GB 1-user; page-locked host experts on Linux small cards |
+| **Qwen3.8 27B Dense** (Swift 1.5) | [24 GB (4.2 bpw)](https://huggingface.co/jakeatx/qwen3.8-27b-Swift1.5-Uncensored-ATX-AI4) · [16 & 12 GB](https://huggingface.co/jakeatx/qwen3.8-27b-Swift1.5-Uncensored-ATX-AI3) · [10 GB](https://huggingface.co/jakeatx/qwen3.8-27b-Swift1.5-Uncensored-ATX-AI2) · [8 GB](https://huggingface.co/jakeatx/qwen3.8-27b-Swift1.5-Uncensored-ATX-AI2-8GB) · Looped: [24 GB](https://huggingface.co/jakeatx/qwen3.8-27b-Swift1.5-Uncensored-ATX-AI4-Looped-GGUF), [12 GB](https://huggingface.co/jakeatx/qwen3.8-27b-Swift1.5-Uncensored-ATX-12GB-3.0bpw-Looped-GGUF) | Built-in MTP drafter + Ampere weight formats (including new `19.99 GB` 5.79 bpw near-lossless 5-bit v2 tier); presets `24dense`, `16dense`, `12dense`, `10dense`, `8dense`; adaptive latent sparse attention (LSA, which selects only the most relevant past conversation blocks) with CUDA graph reuse + host KV offload for 180K–262K context on 8–12 GB; automatic 2-card `--split-mode tensor` (KLD `0.00045`) |
+| **Qwen3.8 Flash-Next** ([Collection](https://huggingface.co/collections/jakeatx/qwen38-flash-next-6ae148b9e743c8905b00c70d)) | [24 GB tier (85.0 GiB)](https://huggingface.co/jakeatx/qwen3.8-flash-next-Swift1.5-ATX-AI4) · [12–16 GB tier (74.6 GiB)](https://huggingface.co/jakeatx/qwen3.8-flash-next-Swift1.5-ATX-AI3) · [MTP Drafter](https://huggingface.co/jakeatx/Swift-1.5-Qwen3.8-Flash-Next-MTP-Drafter-GGUF) · [Looped adapter](https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next) | Split GPU/RAM MoE with VRAM expert cache (`--moe-cache`), Dynamic Tiered KV (`--kv-gpu-tokens`), and `scripts/flash-next-server.sh` |
+| **Gemma 4 31B & Nanbeige 4.3 3B** | Standard GGUF files (e.g., Gemma 4 `IQ4_XS` + MTP + `mmproj-F16.gguf`; Nanbeige `Q4_K_M` + DFlash 2) | Automatic 4-bit `SJ-KVaRN` KV cache, fast 512-wide attention and 2-card MTP pinning on Gemma 4 31B; automatic DFlash 2 + 128-wide split-half attention + 8-bit recent window on Nanbeige 4.3 3B (`5.31×` faster than stock 8-bit KV at 100K) |
 
-Decode = tokens per second written after a 100K-token prompt, chat template, temperature 1. Each number's card, power
-limit and prompt are in the notes under the table.
+## Verified Speeds & Quality
 
-| Card | Model | Preset | File | Decode at 100K | Context (tokens) |
-|---|---|---|---|---:|---:|
-| 24 GB | Inkling 2 Mini | `24ink` | `Inkling-2-Mini-ATX-NVFP4Q8-5.4bpw.gguf` + drafter | 141.8 ¹ | 262,144 (up to 385,024) |
-| 24 GB | Qwen3.8 27B | `24dense` | `qwen3.8-27b-Swift1.5-Uncensored-ATX-AI4.gguf` | 126.2 ² | 262,144 |
-| 12 GB | Inkling 2 Mini | `12ink` | [`Inkling-2-Mini-ATX-12GB-4.1bpw.gguf`](https://huggingface.co/jakeatx/Inkling-2-Mini-ATX-v0.8-12GB-GGUF) (new in v0.8) | 66.9 ⁷ | 262,144 |
-| 16 GB | Qwen3.8 27B | `16dense` | `qwen3.8-27b-Swift1.5-Uncensored-ATX-AI3.gguf` (the 12 GB file) | not measured | 262,144 (tested headless) |
-| 12 GB | Qwen3.8 27B | `12dense` | `qwen3.8-27b-Swift1.5-Uncensored-ATX-AI3.gguf` | 70.8 ⁴ | 196,608 (262,144 headless) |
-| 10 GB | Inkling 2 Mini | `10ink` | `Inkling-2-Mini-ATX-8GB-10GB-3.7bpw.gguf` | 58.0 ³ | 262,144 |
-| 10 GB | Qwen3.8 27B | `10dense` | `qwen3.8-27b-Swift1.5-Uncensored-ATX-AI2.gguf` | 60.8 ⁵ | 180,224 (212,992 headless) |
-| 8 GB | Inkling 2 Mini | `8ink` | `Inkling-2-Mini-ATX-8GB-10GB-3.7bpw.gguf` | 38.8 ³ | 212,992 |
-| 8 GB | Qwen3.8 27B | `8dense` | `qwen3.8-27b-Swift1.5-Uncensored-ATX-AI2-8GB.gguf` | 41.4 ⁶ | 204,800 (headless only) |
+Benchmarked at ~100K-token prompts (chat template, temperature 1.0, 5,120-token natural replies, never greedy) with 4-bit **SJ-KVaRN** KV cache on **llamAmpere v0.9 (`v0.9.0.4`)**. Full methodology and historical rows: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
-1. RTX 3090 Ti at 350 W, shown 2% lower as an RTX 3090 figure; 100K-token prompt, v0.7.5, 6 seeds. The smaller `Inkling-2-Mini-ATX-AI4-4.4bpw.gguf` writes 144.9 and reaches 614,400 tokens of context.
-2. RTX 3090 Ti at 350 W, as measured; 98,766-token coding prompt already cached, v0.7.5, 6 seeds.
-3. One RTX 3090 at 390 W limited to that card's memory, PCIe 4.0 x16, drafter off, 100K-token prompt, v0.7.5, 6 seeds.
-4. RTX 3080 Ti 12 GB, no display on the card, 100K-token prompt, v0.7 (power limit not published).
-5. RTX 3080 10 GB at 320 W, no display on the card, 98,842-token prompt, v0.7.0.1, 6 seeds.
-6. RTX 3070 8 GB at 220 W, PCIe 4.0 x16, 99,984-token prompt, v0.7.1, 6 seeds, on the file before its final tuning pass (same size and layout). A PCIe 3.0 host measured 35.7 (v0.7.2.1).
-7. RTX 3090 Ti at 350 W, as measured, limited to 11,264 MiB, x16 PCIe link, drafter off, ~100K-token prompts, v0.8
-   candidate d267e658a (before the page-locked-experts change), 6 seeds. The v0.7.5 12 GB file
-   (`Inkling-2-Mini-ATX-12GB-4.2bpw.gguf`, in the 8/10 GB repo) still works with `--preset 12ink`; the new file needs
-   v0.8.
+### 24 GB & Dual-24 GB RTX 3090 Headlines
 
-Model downloads: [Qwen4-35B-A3B Collection](https://huggingface.co/collections/jakeatx/qwen4-35b-a3b-6b159efe967230e2b7ca90fc) ([24 GB HQ](https://huggingface.co/jakeatx/Qwen4-35B-A3B-ATX-24GB-4.6bpw-GGUF), [24 GB 1M](https://huggingface.co/jakeatx/Qwen4-35B-A3B-ATX-24GB-1M-3.7bpw-GGUF), [12 GB](https://huggingface.co/jakeatx/Qwen4-35B-A3B-ATX-12GB-3.5bpw-GGUF), [10 GB](https://huggingface.co/jakeatx/Qwen4-35B-A3B-ATX-10GB-3.1bpw-GGUF), [8 GB](https://huggingface.co/jakeatx/Qwen4-35B-A3B-ATX-8GB-2.9bpw-GGUF), [Companions](https://huggingface.co/jakeatx/Qwen4-35B-A3B-ATX-Companions-GGUF)); [Inkling 24 GB](https://huggingface.co/jakeatx/Inkling-2-Mini-ATX-GGUF), [Inkling 8/10 GB](https://huggingface.co/jakeatx/Inkling-2-Mini-ATX-SmallCard-GGUF), [Inkling 12 GB](https://huggingface.co/jakeatx/Inkling-2-Mini-ATX-v0.8-12GB-GGUF), Qwen3.8 27B for [24 GB](https://huggingface.co/jakeatx/qwen3.8-27b-Swift1.5-Uncensored-ATX-AI4), [16 and 12 GB](https://huggingface.co/jakeatx/qwen3.8-27b-Swift1.5-Uncensored-ATX-AI3), [10 GB](https://huggingface.co/jakeatx/qwen3.8-27b-Swift1.5-Uncensored-ATX-AI2) and [8 GB](https://huggingface.co/jakeatx/qwen3.8-27b-Swift1.5-Uncensored-ATX-AI2-8GB); looped 27B for [24 GB](https://huggingface.co/jakeatx/qwen3.8-27b-Swift1.5-Uncensored-ATX-AI4-Looped-GGUF) and [12 GB](https://huggingface.co/jakeatx/qwen3.8-27b-Swift1.5-Uncensored-ATX-12GB-3.0bpw-Looped-GGUF).
+| Model & Setup | Card(s) | Decode 100K (tok/s) | Prefill 100K (tok/s) | Max Context | Quality (KLD / Top-1 vs. BF16) |
+|---|---|---:|---:|---:|---|
+| **Qwen4-35B-A3B** 24 GB HQ (4.6 bpw + DFlash 2/MTP, **2-card, 4-user Replica**) | 2× RTX 3090 | **893.0** *(headless · `728.5` mixed desktop)* | 6,864 *(per-card)* | 262,144/card | **0.017 / 95.6%** (`-18.9%` vs. `UD-IQ4_XS`) |
+| **Qwen4-35B-A3B** 24 GB HQ (4.6 bpw + DFlash 2/MTP, **1-user / 4-user**) | 1× RTX 3090 | **370.0 / 413.6** | **6,864** | 500,224 *(1u)* · 428,672 *(4u)* | **0.017 / 95.6%** |
+| **Qwen4-35B-A3B** 6-bit XL (30.45 GB, **2-card, 4-user Tensor Split**) | 2× RTX 3090 | **314.1** *(`+58.8%`)* | — | 428,672 | **0.0091 / 96.8%** |
+| **Qwen4-35B-A3B** 24 GB 1M (3.7 bpw + MTP) | 1× RTX 3090 | **270.0** | **5,327** | 1,048,576 | **0.030 / 94.3%** |
+| **Qwen3.8 27B** 4.2 bpw (14.4 GB + MTP, **2-card: 1-user / 4-user**) | 2× RTX 3090 | **193.8 / 313.3** | 1,350 *(1-card)* | 262,144/card | **0.0078 / 97.7%** (`2.18×` lower KLD vs. INT4) |
+| **Qwen3.8 27B** 4.2 bpw (14.4 GB + MTP, **1-card: 1-user / 2-user**) | 1× RTX 3090 | **135.3 / 187.2** | 1,350 | 262,144 | **0.0078 / 97.7%** |
+| **Qwen3.8 27B** 5.79 bpw (**19.99 GB 5-bit v2** + MTP, **2-card: 1-user / 4-user**) | 2× RTX 3090 | **142.8 / 246.3** | — | 262,144 *(1u)* · 428,672 *(4u)* | **0.0015 / 99.1%** (`99.15%` EAR@100; `-17.0%` vs. `UD-Q5_K_XL`) |
+| **Inkling 2 Mini** 5.4 bpw + DSpark (`24ink`) | 1× RTX 3090 | **178.6** | **2,632** | 385,024 | **0.0032 / 98.0%** |
+| *stock llama.cpp*, Inkling 2 Mini `UD-Q4_K_XL` | 1× RTX 3090 | 33.3 | 249 | 278,528 | 0.0032 / 97.9% |
+| **Nanbeige 4.3 3B** `Q4_K_M` + DFlash 2 | 1× RTX 3090 | **79.3** *(`5.31×` vs. stock 8-bit KV)* | 549 | 131,072 | `0.0066` *(32K vs. 16-bit KV)* |
+| **Qwen3.8 Flash-Next** 12–16 GB tier + MTP (`flash-next-server.sh`) | 1× RTX 3090 | **121.3–124.9** | **2,879–2,944** | 110,592 *(default)* | `0.087` *(legacy vs. Q8)* |
 
-On 8, 10 and 12 GB cards part of the work is done from system RAM, so speed depends on your PCIe slot and RAM. The
-Qwen3.8 27B small-card presets serve one user.
+### 8 / 10 / 12 / 16 GB Consumer Cards (Real Physical RTX 30-Series Benchmarks)
 
-## Speed against stock llama.cpp
+Measured directly on physical consumer RTX 30-series cards at ~100K prompt depth (3–6 unique seeds, Dynamic Tiered KV ON, **0 out-of-memory errors**, **100% GPU prefill**):
 
-One 24 GB card, one user, v0.7.5 (v0.7.5.1 is the same speed). Decode in tokens per second after a prompt of the given
-length; prefill = how fast the prompt is read.
+| Real GPU Card | Model & Preset | Decode 100K (tok/s) | Prefill 100K (tok/s) | Context Fit (Tokens) | Quality (KLD / Top-1) |
+|---|---|---:|---:|---:|---|
+| **12 GB RTX 3080 Ti** | **Qwen4-35B-A3B** 3.5 bpw (`12qwen4`) | **191.8** | **2,401** | **262,144** | `0.034 / 94.1%` |
+| **12 GB RTX 3060** | **Qwen4-35B-A3B** 3.5 bpw (`12qwen4`) | **101.0** | **2,262** | **262,144** | `0.034 / 94.1%` |
+| **10 GB RTX 3080** | **Qwen4-35B-A3B** 3.1 bpw (`10qwen4`) | **166.1** | **4,755** | **262,144** | `0.047 / 92.8%` |
+| **8 GB RTX 3070** | **Qwen4-35B-A3B** 2.9 bpw (`8qwen4`) | **106.7** | **2,528** | **212,992** | `0.059 / 92.1%` |
+| **10 GB RTX 3080** | **Inkling 2 Mini** 3.7 bpw (`10ink`) | **66.9** | **1,070** | **262,144** | `0.011 / 96.1%` |
+| **10 GB RTX 3080** | **Qwen3.8 27B** (`10dense`) | **46.4** | **901** | **180,224** | `0.059 / 94.0%` |
+| **12 GB RTX 3080 Ti** | **Qwen3.8 27B** (`12dense`, headless) | **70.8** | — | **262,144** *(196K headed)* | `0.027 / 96.0%` |
+| **8 GB RTX 3070** | **Qwen3.8 27B** (`8dense`, headless) | **41.4** | — | **204,800** | `0.087 / 92.5%` |
+| **16 GB** | **Qwen4-35B-A3B** (`16qwen4`) & **Qwen3.8 27B** (`16dense`) | Fit verified (`256/256` greedy exact) | 100% GPU prefill | **262,144** | `0.034 / 94.1%` (Qwen 4) · `0.027 / 96.0%` (27B) |
 
-| Engine and file | Size | Decode 3K | Decode 32K | Decode 100K | Prefill 100K | Max context |
-|---|---:|---:|---:|---:|---:|---:|
-| **llamAmpere**, Inkling 2 Mini 5.4 bpw + drafter | 17.6 GB | **185.2** | **179.0** | **141.8** | **2,462** | 385,024 |
-| **llamAmpere**, Inkling 2 Mini 4.4 bpw + drafter | 14.4 GB | **188.7** | **186.9** | **144.9** | **2,692** | 614,400 |
-| stock llama.cpp b12627, Inkling 2 Mini `UD-Q4_K_XL` | 17.6 GB | 51.3 | 48.4 | 33.3 | 249 | 278,528 |
-| **llamAmpere**, Qwen3.8 27B 4.2 bpw + MTP | 14.4 GB | see notes | see notes | **126.2** | see notes | 262,144 |
+- **Notes:** Small-card `Inkling 2 Mini` tiers (`8ink` / `10ink` / `12ink`) fit `212,992–262,144` context with 0 out-of-memory errors (`0.0063` KLD on 12 GB, `0.011 / 96.1%` on 8/10 GB). On 2× RTX 3090, `Qwen3.8 Flash-Next` also runs at `71.7 tok/s` at 100K depth with Dynamic Tiered KV.
 
-Setup: chat template, temperature 1, 5,120-token replies, 6 seeds per build. Inkling rows: RTX 3090 Ti at 350 W, shown
-2% lower as RTX 3090 figures, 3K / 31,985 / 100K-token prompts, our 4-bit KV cache; stock llama.cpp uses its 8-bit KV
-cache and no drafter. Qwen3.8 27B row: RTX 3090 Ti at 350 W as measured, 98,766-token coding prompt. No stock llama.cpp
-row is published for the current 27B file.
+## Quick Start
 
-Inkling 2 Mini is 3.6x stock decode at a 3K prompt and 4.3x at 100K with the same 17.6 GB file size and the same
-quality (KLD 0.0032 for both; the 4.4 bpw file scores 0.0060). Method and every other row:
-[docs/BENCHMARKS.md](docs/BENCHMARKS.md).
-
-## Quick start
-
-1. Download the build from [Releases](https://github.com/JakeATX/llamAmpere/releases): the Linux tar (Ubuntu 22.04 or newer) or the Windows zip. Both need an RTX 30-series card and NVIDIA driver R550 or newer; no CUDA toolkit.
-2. Download the file for your card from the table above (`hf download <repo> --local-dir models`).
-3. Start the server with the preset for your card:
+1. Download the **Linux tar** (Ubuntu 22.04+), **Windows zip** (`llama-server.exe`, bundled CUDA 12.4 runtime), or **Docker image** (`ghcr.io/jakeatx/llamampere:server-cuda12-v0.9.0.4`) from [Releases](https://github.com/JakeATX/llamAmpere/releases). Needs an RTX 30-series GPU and NVIDIA driver R550+ (no separate CUDA toolkit needed).
+2. Download a model from the lineup above (`hf download <repo> --local-dir models`).
+3. Start `llama-server` (or `llama-server.exe` on Windows — identical flags). Listens at `http://127.0.0.1:8080` with an OpenAI-compatible API and web UI. Explicit flags override presets; do not pass `-b` or `-ub`.
 
 ```bash
-# Inkling 2 Mini, 24 GB (keep the drafter in the same folder)
+# Qwen4-35B-A3B, 24 GB (zero-flag defaults; sibling DFlash 2 auto-enabled at -np 1)
+./llama-server -m models/Qwen4-35B-A3B-ATX-24GB-4.6bpw.gguf --ple models/qwen4_ple_q8_0.gguf -c 500224
+
+# Qwen4-35B-A3B on 8 / 10 / 12 / 16 GB (--preset auto detects your VRAM class automatically)
+./llama-server --preset auto -m models/Qwen4-35B-A3B-ATX-12GB-3.5bpw.gguf --ple models/qwen4_ple_q8_0.gguf
+
+# Qwen4-35B-A3B across 2× 24 GB GPUs with asymmetric slot contexts (auto-replica 1+3 split, no spaces)
+./llama-server -m models/Qwen4-35B-A3B-ATX-24GB-4.6bpw.gguf --ple models/qwen4_ple_q8_0.gguf -c 0 -np 4 --slot-ctx 1048576,307200,307200,307200
+
+# Inkling 2 Mini, 24 GB (or 8/10/12 GB using 8ink / 10ink / 12ink)
 ./llama-server --preset 24ink -m models/Inkling-2-Mini-ATX-NVFP4Q8-5.4bpw.gguf -md models/Inkling-2-Mini-ATX-Drafter-Q8_0.gguf
 
-# Qwen3.8 27B, 24 GB (MTP is inside the file)
+# Qwen3.8 27B Dense, 24 GB (or 8/10/12/16 GB using 8dense..16dense; keep LSA map beside small-card files)
 ./llama-server --preset 24dense -m models/qwen3.8-27b-Swift1.5-Uncensored-ATX-AI4.gguf
 
-# Qwen4-35B-A3B, 24 GB (built-in MTP; sibling Qwen4-35B-A3B-Dflash2-Q5_K_M.gguf auto-enables DFlash 2)
-./llama-server -m models/qwen4/Qwen4-35B-A3B-ATX-24GB-4.6bpw.gguf --ple models/qwen4/qwen4_ple_q8_0.gguf -c 500224 -np 1 -fa on -ctk sjkvarn4 -ctv sjkvarn4
-
-# Qwen4-35B-A3B, 8 / 10 / 12 GB (experts in system RAM + automatic VRAM expert cache)
-./llama-server -m models/qwen4/Qwen4-35B-A3B-ATX-12GB-3.5bpw.gguf --ple models/qwen4/qwen4_ple_q8_0.gguf -c 262144 -np 1 -fa on -ctk sjkvarn4 -ctv sjkvarn4 --cpu-moe --moe-cache auto
-
-# 8, 10, 12 or 16 GB: the same command with your card's preset and file
-./llama-server --preset 12ink -m models/Inkling-2-Mini-ATX-12GB-4.1bpw.gguf
-./llama-server --preset 12dense -m models/qwen3.8-27b-Swift1.5-Uncensored-ATX-AI3.gguf   # LSA map in the same folder
-
-# Looped Qwen3.8 27B, 12 GB card with no display (v0.8.0.2+; the LSA map ships in the same repo)
-./llama-server --preset 12dense-headless -c 180224 -m models/qwen3.8-27b-Swift1.5-Uncensored-ATX-12GB-3.0bpw-Looped.gguf
+# Qwen3.8 Flash-Next (12–24 GB GPU + ample system RAM)
+scripts/flash-next-server.sh -m models/flash-next/qwen3.8-flash-next-Swift1.5-ATX-AI3-00001-of-00002.gguf
 ```
 
-The server listens on http://127.0.0.1:8080 with an OpenAI-compatible API and a web UI. The preset sets context,
-memory and sampling; any flag you add wins. Do not add `-b` or `-ub`.
+- **Vision (`--mmproj`):** Add `--mmproj <file>` on Qwen4-35B-A3B, Inkling 2 Mini, Qwen3.8 27B, or Gemma 4 31B (unused vision VRAM automatically frees `1.27 GB` between image turns).
+- **Small cards & headless:** Append `-headless` (e.g., `--preset 12dense-headless`, `--preset 16qwen4-headless`) on GPUs without a display for extra headroom. Small-card Qwen3.8 27B needs `lsa-qwen38-27b-d2048.gguf` beside the model (plus `mtp-dm.gguf` on 8 GB); small-card Inkling needs free system RAM ≥ model file size.
+- **Multi-user (`-np`):** Presets default to `-np 1` for peak single-user speed. Add `-np 2..4` on 24 GB (`--preset 24dense -np 4`, `--preset 24ink -np 4`, or Qwen4 `-np 2..4`); on 2× 24 GB GPUs, Qwen 4 automatically spawns per-GPU replicas (`--slot-ctx` supports asymmetric slot sizes with tightest-fit routing).
+- **Full guide:** [WHATS_NEW.md](WHATS_NEW.md) · [docs/CHANGELOG.md](docs/CHANGELOG.md) · [docs/SETUP.md](docs/SETUP.md) · [docs/BENCHMARKS.md](docs/BENCHMARKS.md) · [docs/AI_SETUP.md](docs/AI_SETUP.md)
 
-- **Images:** add `--mmproj mmproj-Inkling-2-Mini-F16.gguf` (in every Inkling repo) and send `image_url` parts in a
-  chat request. Images also work with `--preset 24dense` and a Qwen3.8 27B vision file.
-- **Small-card extras:** Qwen3.8 27B on 8, 10, 12 and 16 GB needs `lsa-qwen38-27b-d2048.gguf` beside the model (in the 12 GB
-  and 8 GB repos), and 8 GB also `mtp-dm.gguf` (in the 8 GB repo). Inkling on small cards needs free RAM of at least the file size.
-- **No display on the card?** Add `headless` (`--preset 12dense headless`, `--preset 8ink-headless`) for more room.
-- **Several requests at once (agents, several users):** a preset serves one request at a time by default; the next
-  request waits for the current one to finish. On a 24 GB card add `-np 2` to `-np 4` for that many at once:
-  `--preset 24dense -np 4`, or `--preset 24ink-mu4` for Inkling (4 users, separate memory per user; from v0.8.0.4
-  `--preset 24ink -np 4` picks it for you). From v0.8.0.5 Inkling keeps its drafter with several users whenever it fits
-  (the start-up log shows the largest `-c` that keeps it). The context is shared, so each user gets less of it, and
-  each user runs slower than one user alone. The 8, 10, 12 and 16 GB presets serve one request at a time for now.
-- **More:** every preset's defaults, several users on one card, building from source and Docker are in
-  [docs/SETUP.md](docs/SETUP.md). A coding agent can do the setup for you: [docs/AI_SETUP.md](docs/AI_SETUP.md).
+## What's New in v0.9 (Current Release: v0.9.0.4)
 
-## Windows
+- **Windows Dynamic Tiered KV & 4-Bit `SJ-KVaRN` Native Fix:** Eliminates an MSVC release linker COMDAT-folding collision between CUDA buffer-type name getters that caused `Qwen4-35B-A3B` 4-bit `SJ-KVaRN` attention to fall back to CPU on Windows, restoring full GPU execution (`1` graph split instead of `21`), exact outputs, healthy drafter acceptance, and native default-ON Dynamic Tiered KV on Windows alongside Linux — plus fixes small-card MoE cache-loan VRAM accounting and >24 GB GPU reserve scaling.
+- **Core Engine & Memory Architecture:** Ships **Dynamic Tiered KV Cache** (default ON across Linux and Windows, 8–24+ GB, zero out-of-memory errors, `100.0%` Top-1 match), **Dynamic Vision VRAM Borrowing** (`-1.27 GB` idle), **Adaptive LSA + CUDA Graph Reuse** (`+25.3%` bit-identical sparse decode, `50–64%` lower deep-context KLD), **Whole-Window CUDA Graphs**, and a faster 4-pass 4-bit `SJ-KVaRN` sealer.
+- **Qwen4-35B-A3B & 6-Bit XL Speedups:** Hits **`370.0 tok/s`** 1-user and **`413.6 tok/s`** 4-user on `1× RTX 3090`, **`893.0 tok/s`** headless (`728.5` mixed desktop) on `2× RTX 3090` 4-user Replica, and **`+58.8%`** (`314.1 tok/s` 4-user) on 2-card 6-bit XL tensor split, plus asymmetric `--slot-ctx` auto-replica `1+3` balancing and tightest-fit routing.
+- **Qwen3.8 27B, Inkling 2 Mini & Nanbeige 4.3 3B:** Dual-card 27B reaches **`193.8`** (1-user) / **`313.3 tok/s`** (4-user) on 14.4 GB and **`142.8`** / **`246.3 tok/s`** on our new **`19.99 GB` 5-bit v2** quant (`0.0015` KLD / `99.1%` Top-1 / `99.15%` EAR@100); **Inkling 2 Mini** restores full 256K DSpark drafting at **`178.6 tok/s`** (`2,632` prefill, `385K` ctx); **Nanbeige 4.3 3B** reaches **`79.3 tok/s`** (`5.31×` vs. stock 8-bit KV).
+- **Real Small-Card Speeds, `--preset 16qwen4` & `--preset auto` Fix:** Verified on physical consumer RTX 30-series GPUs at 100K depth (`106.7` RTX 3070 · `166.1` RTX 3080 · `101.0` RTX 3060 · `191.8` RTX 3080 Ti, zero out-of-memory errors), adds `--preset 16qwen4`, and widens `--preset auto` VRAM class floors by `768 MiB` so real 8 / 10 / 12 / 16 GB NVIDIA GPUs auto-detect cleanly.
 
-Every release has a Windows zip (`llama-server.exe` with the CUDA 12.4 runtime inside, RTX 30-series, driver R550 or
-newer). Flags, presets and model files are the same as on Linux; run `llama-server.exe` in place of `./llama-server`:
-`llama-server.exe --preset 24ink -m C:\models\Inkling-2-Mini-ATX-NVFP4Q8-5.4bpw.gguf -md C:\models\Inkling-2-Mini-ATX-Drafter-Q8_0.gguf`
+Full unified `v0.9` release notes, benchmarks, credits, and downloads: **[WHATS_NEW.md](WHATS_NEW.md)**. Earlier versions (`v0.8.x`, `v0.7.x`): **[docs/CHANGELOG.md](docs/CHANGELOG.md)**.
 
-## What's new in v0.8.1
+## License, Community & Credits
 
-- **Qwen4-35B-A3B Ampere optimizations & DFlash 2 auto-default:** Faster `sm_86` kernels across MoE gating, grouped down-projections, attention output preparation, flash-attention fixup, and 4-bit SJ-KVaRN gather stores. When a `Qwen4-35B-A3B-Dflash2-*.gguf` companion is next to the model on a single 24 GB+ GPU (`-np 1`) and fits without spilling experts to system RAM, DFlash 2 (5-layer drafter + hot-head shortlisting + JSON-aware copy-speculation) auto-enables cleanly; falls back automatically to built-in MTP when tight (`--spec-type none` disables).
-- **Auto-sized Qwen4 GPU KV page cache:** Instead of dropping to a 32K GPU KV cache whenever full context doesn't fit beside GPU experts, llamAmpere binary-searches the largest 8K-aligned GPU-resident SJ-KVaRN KV window that preserves verified headroom while keeping all experts on GPU.
-- **Qwen4 multi-user & vision reliability:** Shrinks per-user context instead of spilling an expert layer to system RAM at `-np 3..4`, fixes `--kv-unified` 16K+ indexer/attention padding, fixes `Q8_0` MTP projection flattening and n-gram table defaults, and resolves flash-attention null-mask and multi-turn `--mmproj` image issues.
-- **Small cards (8/10/12 GB) streaming & stability:** Faster page-locked expert streaming, MoE cache prefetching, and single-graph scheduling on offloaded runs; keeps built-in MTP weights on the GPU and properly reserves MTP/drafter VRAM headroom during `--fit`; admits Ampere expert layouts reliably into the VRAM cache; bounds `8dense`/`12dense` dynamic micro-batch caps to avoid static staging-ring VRAM overages; and fixes prompt-weight scaling under low-VRAM prompt memory mode.
-- **Community PRs:** Multi-GPU split expert device tables (`#150` by `@DesignsByRay`, opt-in), image-prompt MTP option (`#157` by `@Hash512`), and Windows `test-mtp-state` build fix (`#158` by `@Hash512`).
-- Details: [changelog](docs/CHANGELOG.md),
-  [v0.8 release notes](https://github.com/JakeATX/llamAmpere/releases/tag/v0.8),
-  [v0.8.0.1 release notes](https://github.com/JakeATX/llamAmpere/releases/tag/v0.8.0.1),
-  [v0.8.0.2 release notes](https://github.com/JakeATX/llamAmpere/releases/tag/v0.8.0.2),
-  [v0.8.0.3 release notes](https://github.com/JakeATX/llamAmpere/releases/tag/v0.8.0.3),
-  [v0.8.0.4 release notes](https://github.com/JakeATX/llamAmpere/releases/tag/v0.8.0.4),
-  [v0.8.0.5 release notes](https://github.com/JakeATX/llamAmpere/releases/tag/v0.8.0.5),
-  [v0.8.0.6 release notes](https://github.com/JakeATX/llamAmpere/releases/tag/v0.8.0.6).
+llamAmpere is MIT licensed (see [LICENSE](LICENSE)), based on mainline [llama.cpp](https://github.com/ggml-org/llama.cpp), includes TheTom's TurboQuant KV-cache work, and succeeds [llama-cpp-qwen-ampere](https://github.com/JakeATX/llama-cpp-qwen-ampere). See [CREDITS.md](CREDITS.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Earlier in v0.8
-
-- **Inkling 2 Mini, faster on every card:** 189 tokens/s at a 100K-token prompt on a 24 GB card (5.4 bpw file with its
-  drafter). ² Against v0.7.5.1 on the same test: 8.9% faster decode on 24 GB and 9.1% on 12 GB, with prompts read 91%
-  faster on 12 GB. ¹ New in v0.8.0.2: `24ink` with the 4.4 bpw file reads prompts 7-9% faster (chunk size
-  2048 where memory allows; the 5.4 bpw file keeps 1024).
-- **Small Inkling cards:** experts in page-locked system RAM add 25% decode on 8 GB, 14% on 10 GB and 18% on 12 GB. ¹ A
-  new 12 GB file has better quality (KLD 0.0063, down from 0.0080):
-  [Inkling-2-Mini-ATX-12GB-4.1bpw](https://huggingface.co/jakeatx/Inkling-2-Mini-ATX-v0.8-12GB-GGUF).
-- **Qwen3.8 27B, faster on 24 GB:** 124.2 tokens/s at a 100K-token prompt, 5.4% faster than v0.7.5.3 (tensor-core output
-  head, int8 prompt attention). ² Follow-up chat turns are quicker (1,360 to 1,148 ms) with fewer runaway thinking loops.
-- **Huge context on small cards:** Inkling holds 262,144 tokens on 10 and 12 GB and 212,992 on 8 GB. Qwen3.8 27B
-  holds up to 204,800 on 8 GB and 262,144 on 12 GB (LSA + KV cache offload to system RAM). New `--preset 16dense`
-  keeps the whole KV cache on a 16 GB card (262,144 tokens, tested with no display on the card).
-- **Looped models:** Qwen3.8 27B looped files (`LLAMA_LOOP_PASSES`, loop design by Jason Titus), Flash-Next with a
-  looped-core adapter (`LLAMA_LOOP_ADAPTER`, ported from alesha-pro's work), and Inkling 2 Mini, looped natively.
-  **New in v0.8.0.1 / v0.8.0.2:** the loop passes of looped 27B files use LSA too (on by default from v0.8.0.2;
-  `LLAMA_LOOP_LSA=0` turns it off), so the [12 GB looped file](https://huggingface.co/jakeatx/qwen3.8-27b-Swift1.5-Uncensored-ATX-12GB-3.0bpw-Looped-GGUF)
-  runs on a 12 GB card with no display at 180,224 tokens with 3 passes (the default; about 38-40 tokens/s, at or below our 40 tokens/s bar), or 262,144 with 2 passes (about 54 tokens/s). With a display on the card, 3 passes do not fit; use the stock 12 GB file.
-  `LLAMA_LOOP_PASSES=1` gives the same output as the stock 12 GB file.
-- **Two cards, same answers:** `--split-mode tensor` runs Qwen3.8 27B across two cards within rounding of one card
-  (KLD 0.000445); `LLAMA_SM_TENSOR_EXACT=1` matches it exactly. Gemma 4 31B on two cards: layer split 70 to 83%
-  faster, tensor split 79 tokens/s at a 90K-token prompt.
-- **Everywhere:** Linux and Windows downloads (Docker image from v0.8.0.1), all with image input. Caught up with upstream llama.cpp (12-02).
-  RTX 50-series: source builds compile, untuned.
-- **v0.8.0.3:** fixes a server crash when context shift (`--context-shift`) or cache reuse (`--cache-reuse`) was on.
-- **v0.8.0.4:** several requests at once: the log says when a request waits for a free slot, `--preset 24ink -np 2`
-  to `-np 4` starts instead of refusing (see "Several requests at once" above).
-- **v0.8.0.5 – v0.8.0.6:** initial `Qwen4-35B-A3B` support (`qwen4exp`) with GPU SJ-KVaRN KV cache and built-in MTP, `24ink` multi-user DSpark drafter when it fits, Qwen4 multi-user slot stability (`-np 2+`), post-image SJ-KVaRN `--mmproj` fix, and parallelized n-gram table loading.
-
-¹ Release-over-release A/B: RTX 3090 Ti at 350 W, 100K-token prompts, chat template, temperature 1, replies of
-5,120+ tokens, builds alternating on the card (ABBA), 6 runs per arm, drafter off, memory capped to the card; the
-12 GB page-locked row on a rented RTX 3090 at 300 W, 5 valid runs per arm. Each number is its own A/B; they were not
-added up.
-
-² Same-session runs on an RTX 3090 Ti at 350 W, mixed coding, document Q&A and agent prompts of ~100K tokens, drafter
-on, 6 runs per engine. A different prompt set from ¹, so the two are not comparable.
-
-## Links
-
-- [Releases](https://github.com/JakeATX/llamAmpere/releases) (downloads and notes), [docs/CHANGELOG.md](docs/CHANGELOG.md) (what was new in every earlier version), [docs/BENCHMARKS.md](docs/BENCHMARKS.md) (method and all measured rows), [docs/SETUP.md](docs/SETUP.md) (presets, source builds, Docker)
-- **Models:** [huggingface.co/jakeatx](https://huggingface.co/jakeatx), [Qwen4-35B-A3B collection](https://huggingface.co/collections/jakeatx/qwen4-35b-a3b-6b159efe967230e2b7ca90fc), [Qwen3.8 Flash-Next collection](https://huggingface.co/collections/jakeatx/qwen38-flash-next-6ae148b9e743c8905b00c70d)
-- Background: [QWEN_AMPERE.md](QWEN_AMPERE.md), [write-up](docs/llamampere-v0.3/ARTICLE.md), flags in [docs/speculative.md](docs/speculative.md) and [docs/KV-cache-quantization.md](docs/KV-cache-quantization.md)
-- SJ-KVaRN paper: [paper](https://huggingface.co/spaces/jakeatx/sj-kvarn-paper), codec [JakeATX/sj-kvarn-codec](https://github.com/JakeATX/sj-kvarn-codec) (MIT)
-- Upstream llama.cpp README (quick start, backends, docs index): [docs/llama.cpp-upstream-README.md](docs/llama.cpp-upstream-README.md)
-
-### Related projects
-
-llamAmpere runs on stock NVIDIA drivers. These two community projects unlock more of an Ampere GeForce card, and llamAmpere picks up the extra speed when they are present:
-
-- **[Zagitta/gpu-unlock](https://github.com/Zagitta/gpu-unlock)**: full-rate FP16/BF16 tensor-core math with FP32 accumulate on GeForce Ampere (on our RTX 3090s at a 300 W power limit, BF16 with FP32 accumulate went from about 87 to about 110 TFLOPS). llamAmpere's dense BF16/FP16 prompt kernels use it automatically. Linux only; setup is a kernel module plus one boot setting, and the stock driver stays as it is.
-- **[aikitoria/open-gpu-kernel-modules](https://github.com/aikitoria/open-gpu-kernel-modules)** (P2P, based on tinygrad's patch): direct card-to-card transfers between GeForce cards, which speeds up the sync step of `-sm tensor` on 2 cards. In llamAmpere it is opt-in. It is a bigger change than gpu-unlock: Linux only, you build and install a patched open kernel driver that must match your driver version exactly, it needs Resizable BAR in the BIOS and usually IOMMU off, and it has to be rebuilt after driver or kernel updates. Windows can't use it.
-
-## License and credits
-
-llamAmpere is MIT licensed (see [LICENSE](LICENSE)) and is based on mainline [llama.cpp](https://github.com/ggml-org/llama.cpp) by the ggml authors. It includes TheTom's TurboQuant KV-cache work and contributions from that fork. Original authors and license headers are retained. It is the successor of [llama-cpp-qwen-ampere](https://github.com/JakeATX/llama-cpp-qwen-ampere). See [CREDITS.md](CREDITS.md) for contribution links. Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
-
-Our attention selector is derived from Distilled Latent Sparse Attention (D-LSA), introduced by Ales Kubicek and colleagues in [Latent Sparse Attention: Towards Subquadratic Ultra-Long Context Attention](https://arxiv.org/abs/2610.42147v2). The paper projects queries and keys into a learned index space, groups keys by similarity, searches group summaries, and applies attention to the selected original keys plus a local window and sink tokens. We use the authors' [released Qwen d2048 projection map](https://github.com/Prefrontal-AI/latent-sparse-attention/releases/tag/d-lsa-weights-v1). Our implementation adapts this approach with fixed blocks of 128 or 16 tokens, finer selection, and host KV offload; these are our adaptations, rather than a reproduction of the paper's semantic clustering or tree search. Attention on selected keys uses the stored KV representation; selection, KV quantization, and compensation still introduce approximation. The map's actual index width is 64; d2048 is its release name.
-
-See the [published evaluation](https://huggingface.co/datasets/jakeatx/long-context-lsa-qsa-evaluation) and [measured quality and limits](docs/KV-cache-quantization.md#lsa-attribution-and-measured-quality).
-
-Third-party libraries (from upstream llama.cpp):
-
-- [yhirose/cpp-httplib](https://github.com/yhirose/cpp-httplib) - Single-header HTTP server, used by `llama-server` - MIT license
-- [nothings/stb](https://github.com/nothings/stb) - Single-header image format decoder, used by multimodal subsystem - Public domain
-- [nlohmann/json](https://github.com/nlohmann/json) - Single-header JSON library, used by various tools/examples - MIT License
-- [mackron/miniaudio](https://github.com/mackron/miniaudio) - Single-header audio format decoder, used by multimodal subsystem - Public domain
-- [sheredom/subprocess.h](https://github.com/sheredom/subprocess.h) - Single-header process launching solution for C and C++ - Public domain
+Our sparse-attention selector is adapted from Distilled Latent Sparse Attention (D-LSA, [arXiv:2610.42147v2](https://arxiv.org/abs/2610.42147v2)) using the authors' [Qwend2048 projection map](https://github.com/Prefrontal-AI/latent-sparse-attention/releases/tag/d-lsa-weights-v1); see [measured quality & limits](docs/KV-cache-quantization.md#lsa-attribution-and-measured-quality). Linux power/P2P community add-ons ([Zagitta/gpu-unlock](https://github.com/Zagitta/gpu-unlock), [aikitoria/open-gpu-kernel-modules](https://github.com/aikitoria/open-gpu-kernel-modules)) are documented in [docs/SETUP.md](docs/SETUP.md).

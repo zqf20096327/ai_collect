@@ -22,7 +22,7 @@ and every call is masked before it leaves:
 export POLANON_UPSTREAM_KEY=sk-...                 # your provider's key
 export POLANON_GATEWAY_KEY=$(openssl rand -hex 16)  # the key your tools will send
 docker run --rm -p 127.0.0.1:8787:8787 -e POLANON_UPSTREAM_KEY -e POLANON_GATEWAY_KEY \
-    ghcr.io/boromat/polanon-gateway:0.4 --upstream https://api.openai.com/v1
+    ghcr.io/boromat/polanon-gateway:0.5 --upstream https://api.openai.com/v1
 ```
 
 Then give the tool `http://127.0.0.1:8787/v1` as its base URL and the value of
@@ -91,18 +91,22 @@ Plusgiro and sort codes, international phone numbers, street addresses and postc
 | Polish identifiers with a checksum | PESEL, NIP, REGON, ID card, IBAN, payment cards | PESEL; IBAN and payment cards in general | PESEL, NIP, REGON, IBAN, payment cards; ID card and passport by pattern only | None; IBAN and payment cards in general |
 | Polish names in every grammatical case | For listed first names and the surnames that agree with them, without a language model; spaCy adds the rest | With a Polish spaCy model and its `persName` label mapped | Not detected | Not detected; its README suggests adding an NER model |
 | What the core needs | Nothing beyond the standard library | spaCy, numpy, pydantic and a few more; a language model only for names and places | pii-core and typer | Nothing beyond the standard library |
-| On Polish data neither was tuned on ([OpenPII, KPWr](https://github.com/boromat/polanon/blob/main/benchmarks/README.md#on-data-polanon-was-never-tuned-on)) | 72% of 5,255 values masked whole with `pl_core_news_md`, 306 false alarms; 90% of people in real text | 66%, 2,641 false alarms; 90% of people (presidio-analyzer 2.2.366, same model) | Not measured | Not measured |
+| On Polish data neither was tuned on ([OpenPII, KPWr](https://github.com/boromat/polanon/blob/main/benchmarks/README.md#on-data-polanon-was-never-tuned-on)) | 72% of 5,255 values masked whole with `pl_core_news_md`, 305 false alarms; 77% and 262 with the [arbiter](#more-names-the-arbiter); 95% and 276 with the arbiter and [its judge](#a-second-opinion-the-judge); 90% of people in real text, 98% with both | 66%, 2,641 false alarms; 90% of people (presidio-analyzer 2.2.366, same model) | Not measured | Not measured |
 | On polanon's own [sample documents](https://github.com/boromat/polanon/blob/main/benchmarks/README.md), tuned on | 99% fully masked with `pl_core_news_md`, 93% with rules alone | 67% with the same model | Not measured | Not measured |
 | License | MIT | MIT | Apache-2.0 | MIT |
 
 Compared from each project's own documentation and source on 3 November 2026; measured on 17
-November 2026. Only Presidio was run, with the scripts in `benchmarks/`. polanon's own thirteen
+November 2026, and again on 14 December 2026 for polanon 0.5.0, with its judge added.
+Only Presidio was run, with the scripts in `benchmarks/`. polanon's own thirteen
 documents are not neutral ground: its author wrote them and tuned its rules on them, and Presidio
 had only the Polish model, also for the three invoices from abroad. The Polish rows of ai4privacy's
 OpenPII and CLARIN-PL's KPWr are: polanon was never tuned on the parts measured, and on them the
 gap narrows to five points and eight times fewer false alarms, with a tie on people, where the same
 spaCy model does the work. Presidio wins on random codes written without a label, which it reads
-with low-score patterns that also mark product codes and order numbers. Each has its place:
+with low-score patterns that also mark product codes and order numbers. polanon's own judge, a model
+that reads the masked text on your machine, takes such codes from their context instead: with the
+arbiter and the judge, polanon masks 95% of those values with 276 false alarms and 98% of the
+people, at about 1.3 s a text more on six CPU cores. Each has its place:
 Presidio for many languages, structured data and its Azure integration; pii-veil for Polish
 identifiers under Apache-2.0 when names do not matter; piimask for language-neutral identifiers
 (e-mail, phone numbers, payment cards, IBAN, IP addresses, URLs) and US social security numbers,
@@ -118,9 +122,12 @@ and the restored answer matter as much as the numbers.
 | Also places, and names and organisations no rule can see | `pip install "polanon[ner]"` then `python -m spacy download pl_core_news_md` |
 | More people and places, with FastPDN beside the spaCy model ([the arbiter](#more-names-the-arbiter)) | `pip install "polanon[arbiter]"`, the spaCy model, then `python -m polanon.fastpdn` once |
 | The stage-2 judges ([polanon's own](#a-second-opinion-the-judge) in llama.cpp, or another model) | `pip install "polanon[judge]"` |
+| The mapping in a [key file](#keeping-the-mapping-a-key-file-and-a-report) encrypted under a password | `pip install "polanon[keyfile]"` |
 | Components for [Haystack 3](#with-haystack) pipelines | `pip install "polanon[haystack]"` |
 | A [gateway](#a-gateway-for-any-openai-compatible-tool) for tools that use the OpenAI API | `pip install "polanon[gateway]"` |
-| The gateway as a Docker image, with the spaCy model inside | `docker pull ghcr.io/boromat/polanon-gateway:0.4` |
+| Text out of PDF, DOCX and XLSX files, and [masked copies](#documents-pdf-docx-xlsx-and-scans) of them | `pip install "polanon[docs]"` |
+| Scans and photos too, read by OCR | `pip install "polanon[docs,ocr]"` and tesseract with its Polish data |
+| The gateway as a Docker image, with the spaCy model inside | `docker pull ghcr.io/boromat/polanon-gateway:0.5` |
 
 Then use `default_guards()` with the model, or `default_guards(with_ner=False)` without it.
 Another spaCy model is one argument away: `default_guards(spacy_model="pl_core_news_lg")`.
@@ -128,6 +135,31 @@ Package names copied from pip work too (`pl-core-news-lg`). A local model direct
 as a path; it must contain `meta.json` and `config.cfg`. Missing packages or model directories are
 reported when the guards are built, while the model itself loads on first use.
 An installed model package takes priority over a local path with the same name.
+
+## Upgrading to 0.5
+
+0.5 masks more by default, leaves the names of courts and offices readable, and writes a surname
+alone with its person's token. Nothing else in the API changed.
+
+- **Six new types, on by default**: land registers `<KW_1>`, land parcels `<DZIALKA_1>`, case
+  numbers `<SYGNATURA_1>` (courts, bailiffs, also without "sygn.", prosecutors and notarial
+  deeds), GPS coordinates `<GPS_1>`, KSeF invoice numbers `<KSEF_1>` and offices' case
+  references `<ZNAK_SPRAWY_1>`. Leave one out with `enabled=`, as for any type, or with `--skip`
+  on the command line and in the gateway. Their labels are built in now, so a custom guard's type
+  spelled `KW`, `DZIALKA`, `SYGNATURA`, `GPS`, `KSEF` or `ZNAK_SPRAWY` is refused: rename it.
+- **Courts, prosecutors' offices and public authorities stay readable**: "Sąd Rejonowy w
+  `<MIEJSCE_1>`, I Wydział Cywilny" instead of "`<FIRMA_1>`, `<FIRMA_2>`". The town in the name
+  stays masked; `Anonymizer(institutions="readable_with_town")` leaves it readable too, and
+  `institutions="masked"`, `--institutions masked` on the command line and in the gateway, masks
+  the whole name as 0.4 did.
+- **A surname written alone keeps its person's token**: "Kowalskiemu" after "Jan Kowalski" goes out
+  as `<OSOBA_1:nazwisko:celownik>`, not as a second person. Every restore understands it. Code that
+  reads masked text with a token pattern of its own should use `CASED_TOKEN_PATTERN`, which now has
+  a `part` group for it.
+- **Stable tokens are those of 0.4**, so a key and the tokens it gave keep their meaning. An index
+  built with 0.4 holds courts as tokens and the new types in clear, though, while 0.5 masks a
+  question the other way round: rebuild it, or mask with `institutions="masked"` until you do.
+- The gateway's Docker image moves to the `0.5` tag; `0.4` stays on 0.4.8.
 
 ## From the command line
 
@@ -141,12 +173,28 @@ polanon --file umowa.txt --ner --mapping mapping.json > masked.txt
 cat umowa.txt | polanon --ner > masked.txt 2> mapping.json
 polanon --restore --mapping mapping.json --file answer.txt  # the model's answer, restored
 polanon --json "Jan Kowalski, PESEL 50810112354"  # {"text": "...", "mapping": {...}}
+polanon --file umowa.docx --out umowa-zamaskowana.docx --mapping mapping.json  # a masked copy
+polanon --ner --institutions masked --file pismo.txt  # courts and offices masked as well
+polanon --skip GPS --skip KW --file pismo.txt  # GPS coordinates and land registers left readable
 ```
 
 `--restore` puts the originals back into masked text, such as the model's answer, with the mapping
 `--mapping` wrote, a person named in another case included; a token the mapping does not hold
 stays as it is. `--json` writes one JSON object to stdout instead, for a script: the text, and the
-mapping unless `--mapping` takes it.
+mapping unless `--mapping` or `--save-key` takes it. `--save-key` keeps the mapping in a file
+encrypted under a password, `--key` reads one back, to restore with it or to mask the next
+document of the same case with the same tokens, and `--report` writes what was replaced: see
+[Keeping the mapping](#keeping-the-mapping-a-key-file-and-a-report).
+
+The names of courts, prosecutors' offices and public authorities stay readable but for their town,
+which stays masked as a place, as [Names that should stay readable](#names-that-should-stay-readable)
+describes. `--institutions readable_with_town` leaves the town readable too, and `--institutions
+masked` masks the names as any organisation, as earlier versions did; the spaCy model is what reads
+such a name as an organisation, so the choice shows with `--ner`. `--skip TYPE` leaves one type
+unmasked, named as in [`ENTITY_TYPES`](#choosing-what-to-mask), such as `COORDINATES`, or by its
+tokens' label, `GPS`, in any case. It may be given many times and takes types away from those
+masked by default, so `DATE` stays off; every other type is masked as before, and a name that is no
+type is refused with the list of those that are.
 
 A non-zero exit status means something went wrong and stderr says what. `--file` reads the file's
 bytes itself and tells UTF-8, UTF-16 (what Windows PowerShell 5.1 writes with `>`) and cp1250
@@ -158,6 +206,60 @@ On Windows, prefer `--file` and `--mapping` to pipes and redirection. Windows Po
 re-encodes text piped into a program as ASCII, so Polish letters arrive as `?` and a garbled name
 is not recognised, and its `2>` wraps stderr in error records. If you do pipe, run
 `$OutputEncoding = [System.Text.UTF8Encoding]::new($false)` first; in `cmd.exe`, run `chcp 65001`.
+
+## Documents: PDF, DOCX, XLSX and scans
+
+With the `docs` extra, `polanon.docs` reads documents as text for a model, and writes masked copies
+of them in their own format:
+
+```python
+from polanon import Anonymizer, default_guards
+from polanon.docs import extract_text, mask_file, mask_files
+
+anonymizer = Anonymizer(default_guards(with_ner=False))
+
+text = extract_text("umowa.pdf")  # plain text, cut at 200,000 characters
+text = extract_text("umowa.pdf", max_chars=None)  # all of it
+
+result = mask_file("umowa.docx", "umowa-zamaskowana.docx", anonymizer)
+result.mapping  # {"<OSOBA_1>": "Jan Kowalski", "<PESEL_1>": "50810112354", ...}
+
+# The files of one case, with one mapping: a person keeps one token in all of them.
+mapping = mask_files(["umowa.docx", "aneks.pdf", "klienci.xlsx"], "zamaskowane", anonymizer)
+```
+
+From the command line, `--file` reads a document as text, and `--out` writes a masked copy of it
+instead; with several `--file`, `--out` is the directory for their copies, masked with one mapping.
+[`--save-key` and `--report`](#keeping-the-mapping-a-key-file-and-a-report) take that one mapping
+for the whole case, the report counting the tokens of every copy:
+
+```bash
+polanon --file umowa.docx  # the masked text on stdout, as for a .txt file
+polanon --file umowa.docx --out umowa-zamaskowana.docx --mapping mapping.json
+polanon --file umowa.docx --file aneks.pdf --file klienci.xlsx --out zamaskowane \
+    --save-key sprawa.key --report sprawa.csv
+```
+
+| File | Its masked copy |
+|---|---|
+| DOCX | A DOCX file with its formatting. A value that runs across several runs goes into the first run's formatting, and the others lose that text. The body, tables, text boxes, headers, footers, footnotes, comments and properties are masked, and so is what Word keeps without showing it: text deleted with changes tracked, field codes, link targets. |
+| XLSX, XLSM | A workbook masked cell by cell with one mapping, a PESEL kept as a number too. A formula keeps its code and the text in its quotes is masked; comments, headers, footers and links are masked as well. |
+| TXT, MD, LOG, JSON, CSV, TSV | The same file in UTF-8, masked as text; a CSV cell by cell, with its delimiter. |
+| PDF, and pictures by OCR | Text, `.txt` or `.docx`: the layout is not rebuilt. |
+
+Each file is masked as one text, so a value recognised anywhere in it is masked everywhere in it,
+also before the place it was recognised. Who wrote, changed or commented on a document is cleared
+rather than masked. A pivot table keeps a copy of all its source rows, so it is left out of the
+masked workbook and its cells stay as values; a chart drops its copies of the cells and reads the
+masked ones when the file is opened. Pictures inside a document, the names of sheets, which
+formulas refer to, and file names stay as they are.
+
+A file gets the safeguards an upload to a server would: an Office file that declares it unpacks
+past 200 MB, or past 64 MB of XML read whole, is refused unread, a picture of more than 50 million
+pixels is not given to OCR, and a damaged file is reported as unreadable without quoting it. OCR
+needs the `ocr` extra and the tesseract program with its Polish data, which pip cannot install:
+`apt install tesseract-ocr tesseract-ocr-pol` on Debian and Ubuntu, or tesseract's installer for
+Windows with Polish ticked.
 
 ## Streaming
 
@@ -488,7 +590,7 @@ Or in Docker, with the spaCy model inside, on Intel and ARM machines alike:
 
 ```bash
 docker run --rm -p 127.0.0.1:8787:8787 -e POLANON_UPSTREAM_KEY -e POLANON_GATEWAY_KEY \
-    ghcr.io/boromat/polanon-gateway:0.4 --upstream https://api.openai.com/v1
+    ghcr.io/boromat/polanon-gateway:0.5 --upstream https://api.openai.com/v1
 ```
 
 Inside a container the gateway listens on every interface, so it starts only with
@@ -497,7 +599,7 @@ Inside a container the gateway listens on every interface, so it starts only wit
 keeps the port on this machine. Every option of `polanon-gateway` goes after the image's
 name. A model on the same machine, such as Ollama, is `--upstream
 http://host.docker.internal:11434/v1`, on Linux with `--add-host=host.docker.internal:host-gateway`.
-The image is tagged with the version, such as `0.4.8`, the minor version, `0.4`, and `latest`.
+The image is tagged with the version, such as `0.5.0`, the minor version, `0.5`, and `latest`.
 
 | Tool | Where the base URL goes |
 |---|---|
@@ -506,6 +608,8 @@ The image is tagged with the version, such as `0.4.8`, the minor version, `0.4`,
 | Open WebUI | the URL of an OpenAI API connection; a team already on it can start both with [deploy/open-webui](deploy/open-webui/), and one choosing a chat now has [PolGate](#used-by) |
 | LibreChat | the `baseURL` of a custom endpoint in `librechat.yaml` |
 | an app on Anthropic's SDK, Claude Code | `base_url`, or `ANTHROPIC_BASE_URL`, as `http://127.0.0.1:8787` |
+| Obsidian, with Copilot or AI Providers | the Base URL of the plugin's provider, with the gateway started with `--cors-origin app://obsidian.md`: [Obsidian](#obsidian) |
+| a browser extension for a web chat | its server address, `http://127.0.0.1:8787`, with the gateway started with `--cors-origin chrome-extension://<id> --token`: [A browser extension](#a-browser-extension) |
 
 A tool that speaks Anthropic's Messages API needs a gateway of its own, started with
 `--upstream https://api.anthropic.com/v1`; its key, sent as `x-api-key` or as a bearer token, is
@@ -516,7 +620,8 @@ What it does with a call:
 - It serves `/v1/chat/completions`, the Responses API, `/v1/responses`, and Anthropic's
   Messages API, `/v1/messages`, streamed or not, with `/v1/messages/count_tokens`,
   `/v1/embeddings` and `/v1/models`, and refuses every other endpoint, so nothing it cannot
-  mask leaves as it came.
+  mask leaves as it came. `/polanon/mask` and `/polanon/restore` serve
+  [a browser extension](#a-browser-extension) and send nothing on.
 - With the Messages API the system prompt, the messages, the tools and the metadata are
   masked, and the note about tokens joins the system prompt. A thinking block passes as the
   model wrote it, from masked text: the provider checks its signature. The last check still
@@ -548,10 +653,24 @@ What it does with a call:
   per line, leave readable the names the model has to see as they are, such as the assistant's
   own and the company it speaks for; a person named so stays readable too. Everything else in
   the prompt is masked as before.
+- The names of courts, prosecutors' offices and public authorities go out readable, their towns
+  masked as places, as [Names that should stay readable](#names-that-should-stay-readable)
+  describes. `--institutions readable_with_town` sends the towns as written too, and
+  `--institutions masked` masks the names as any organisation, as earlier versions did.
+  `--skip TYPE`, given as many times as needed, sends a type unmasked, named as a type,
+  `COORDINATES`, or as its tokens' label, `GPS`, in any case; every other type is masked as
+  before, and a name that is no type stops the gateway before it starts. Both reach every
+  endpoint, the extension API and every worker, and the line the gateway prints when it starts
+  names them.
 - `--pii-map` lets a client that keeps its own records, an audit or a store of mappings, ask for
   the call's mapping: with `"return_pii_map": true` in the request, the answer carries
   `"return_pii_map": {"<OSOBA_1>": "Jan Kowalski"}`, and a stream carries it in its last event.
   The provider never sees the field. Without the switch such a request is refused.
+- `--cors-origin ORIGIN`, given once for each origin, lets a browser call the gateway from that
+  origin, such as `app://obsidian.md`, the window Obsidian's plugins run in: its preflight is
+  answered without the gateway key, which the call itself still needs, and every answer names the
+  origin. A call from any other web page is refused with a 403 before it is read, and the
+  provider's own CORS headers never pass. `*` and `null` are refused: any page can call from them.
 - It keeps nothing on disk. A tool sends the whole conversation with every call, and each call is
   masked and restored on its own. With `POLANON_KEY` set to 64 hexadecimal characters, a person
   keeps one token in every call and in every grammatical case.
@@ -591,24 +710,137 @@ for that machine, its keys and the provider the calls go to. The
 [threat model](https://github.com/boromat/polanon/blob/main/docs/THREAT_MODEL.md#the-gateway) says
 what the gateway protects and what it does not.
 
+### Obsidian
+
+Obsidian's AI plugins send the open note to the model with the question: through the gateway it
+leaves masked, and the answer comes back with the real names in it. No plugin of polanon's own is
+needed. Tested with Obsidian 1.15.1 and Copilot for Obsidian 4.1.2 in front of OpenRouter, and
+with AI Providers 1.13.0:
+
+```bash
+polanon-gateway --upstream https://openrouter.ai/api/v1 --cors-origin app://obsidian.md --allow Obsidian
+```
+
+`--cors-origin app://obsidian.md` lets Obsidian's window call the gateway. `--allow Obsidian`
+keeps the app's name readable: Copilot's system prompt names it, and the Polish model takes it for
+a company. In Copilot, Settings → Copilot → BYOK → Add a provider → Add a custom provider:
+
+| Field | Value |
+|---|---|
+| Base URL | `http://127.0.0.1:8787/v1` |
+| API key | the provider's key, which the gateway passes on, or `POLANON_GATEWAY_KEY` when the gateway has one, as in Docker |
+| Enable CORS | off |
+| Model ID | the provider's name for the model, such as `anthropic/claude-haiku-5.5` |
+
+Then pick the model in Copilot's Quick Chat, the command "Copilot: Open Copilot Quick Chat window":
+the open note goes with the question, masked, and the answer streams back restored. The title
+Copilot asks the model for is masked the same way.
+
+- Without `--cors-origin` Copilot reports "Connection error … Failed to fetch": Obsidian's window
+  asks the gateway first, with a CORS preflight, and gets no answer it accepts.
+- Copilot's own "Enable CORS" works without `--cors-origin`, since the call then leaves through
+  Obsidian rather than its window, but the answer appears only once it is whole, not streamed.
+- AI Providers takes a provider of the type OpenAI with the Provider URL
+  `http://127.0.0.1:8787/v1`. Its calls leave through Electron and need no `--cors-origin`, unless
+  its developer option "Use native Fetch" is on. Its "Check" asks about vision with an image, which
+  the gateway refuses unless started with `--drop-unsupported` or `--pass-unsupported`.
+- Smart Connections 4.7.2 embeds notes with its own local model; embedding through an API is in
+  its Pro version, which was not tested.
+- Every plugin in Obsidian calls from `app://obsidian.md`, so naming it lets each of them use the
+  gateway. A page in a web browser cannot: its call is refused.
+
+### A browser extension
+
+A web chat in the browser, such as ChatGPT, Claude or Gemini, cannot be pointed at a base URL.
+An extension can still mask what the user types before the chat sends it, and restore the
+chat's answer on the user's screen. The gateway gives it the whole engine, the spaCy model and,
+with `--arbiter`, the arbiter, through two endpoints, `POST /polanon/mask` and
+`POST /polanon/restore`:
+[docs/EXTENSION_API.md](https://github.com/boromat/polanon/blob/main/docs/EXTENSION_API.md) is
+their contract, which a self-hosted server can serve as well. Started without `--upstream`, the
+gateway serves them and `/health` alone, and sends nothing anywhere:
+
+```bash
+export POLANON_EXTENSION_TOKEN="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
+polanon-gateway --cors-origin chrome-extension://abcdefghijklmnopabcdefghijklmnop --token
+```
+
+In PowerShell the first line is:
+
+```powershell
+$env:POLANON_EXTENSION_TOKEN = python -c "import secrets; print(secrets.token_urlsafe(32))"
+```
+
+The extension gets the same token in its options. It calls from its background script or
+service worker, whose origin is `chrome-extension://<id>`, or `moz-extension://<uuid>` in
+Firefox, which gives every installation a UUID of its own, the "Internal UUID" of
+`about:debugging`. A call that names any other origin, the chat's own page among them, is refused
+before it is read. Other programs on the machine send no origin, so CORS does not stop them: the
+extension token does, sent as a bearer token, and `--token` keeps the gateway from starting
+without it. The extension keeps the mapping of each thread itself and sends it with every call:
+
+```js
+const BASE = "http://127.0.0.1:8787";
+async function polanon(path, body) {
+  const response = await fetch(`${BASE}/polanon/${path}`, {
+    method: "POST",
+    headers: { "content-type": "application/json", authorization: `Bearer ${TOKEN}` },
+    body: JSON.stringify(body),
+  });
+  const answer = await response.json();
+  if (!response.ok) throw new Error(answer.error.code); // send nothing to the chat
+  return answer;
+}
+
+// The user sends "Jan Kowalski, PESEL 50810112354, prosi o fakturę."
+const masked = await polanon("mask", { text: typed, mapping: thread.mapping ?? {} });
+thread.mapping = masked.mapping; // in chrome.storage.local, under the thread's id
+// The chat gets masked.text, "<OSOBA_1>, PESEL <PESEL_1>, prosi o fakturę.", and before the
+// first message of a thread masked.instructions, the note that tells the model what tokens are.
+
+// The chat answers "Dzień dobry <OSOBA_1:wołacz>, …": restored for the user's eyes only.
+const shown = await polanon("restore", { text: answer, mapping: thread.mapping });
+// shown.text is "Dzień dobry Janie Kowalski, …"
+```
+
+- A value keeps its token through the thread: each message is masked with the mapping the one
+  before came back with. Mask the messages of a thread one at a time, not at once.
+- The mapping undoes the masking. Keep it in the extension's `storage.local`, never in
+  `storage.sync` or where the chat's page can read it, and delete it with the thread. What else
+  is the extension's part is in the
+  [threat model](https://github.com/boromat/polanon/blob/main/docs/THREAT_MODEL.md#the-extension-api).
+- A gateway started with `--upstream` serves the extension API too, so one gateway serves the
+  tools and the extension; the extension token opens that API and nothing else. Without one the
+  extension API takes the gateway key.
+
 ## What it detects
 
 Checksum-validated Polish identifiers (PESEL, NIP, REGON, ID card, IBAN, payment cards), KRS numbers
 next to their label, e-mail addresses and phone numbers, street addresses, postcodes and the town
 after one, links to a person's profile (LinkedIn, GitHub, GitHub Pages, GitLab, social media) up to the handle, IPv4
 and IPv6, MAC addresses, vehicle registrations after their label ("nr rej."), VINs, passport
-numbers, driving licence numbers after their label, birth dates, API keys, tokens and passwords, Polish first names with their surnames, and
+numbers, driving licence numbers after their label, land register (księga wieczysta) numbers
+checked by their check digit, land parcel numbers after their label and parcels' full
+identifiers, court, bailiff and prosecutor case numbers and notarial deed numbers, offices' case
+references (znak sprawy, "GK.6730.123.2024.AB"), KSeF invoice numbers checked by their
+checksum, GPS coordinates of a point to a hundred metres or closer, in a map's link too, birth
+dates, API keys, tokens and passwords, Polish first names with their surnames, and
 company names anchored on a legal form ("Sp. z o.o.", "S.A.", "Ltd", "GmbH"). Once a person or a
 profile link is masked, the surname or the handle alone is masked wherever it appears in the same
 text: "Kowalski" after "Jan Kowalski", in another case too, "Lisowi" after "Katarzyna Lis",
 "Dudzie" after "Anna Duda" and "Koziołowi" or "Kozła" after "Adam Kozieł", and "jkowalski" in a
 JSON field after "github.com/jkowalski". A case whose stem changes, "Kozła" or "Dudzie", is
 masked as a whole word where its capital tells a name: inside a sentence and not in a place's
-name, so "Zimą jest zimno" and "w Zielonej Górze" stay after "Jan Zima" and "Michał Góra".
+name, so "w Zielonej Górze" stays after "Michał Góra". At the start of a sentence, where every
+word has a capital, it is masked in a case a sentence may open with, written as the surname
+declines: "Kozła nie było" and "Dudzie wysłałem ofertę" are masked, and so is "Zimą jest zimno"
+after "Jan Zima", while "Kocie oczy" stays after "Jan Kot".
 With the `ner` extra, a spaCy model adds the places outside an address or a form field and the
 names nothing else marks. An optional second stage lets a small local model review the *masked*
 text for what still identifies someone
-by context. Other dates are recognised too, but left readable unless you ask for them.
+by context. Other dates are recognised too, but left readable unless you ask for them, and so are
+the names of courts, prosecutors' offices and public authorities, as
+[Names that should stay readable](#names-that-should-stay-readable) describes.
 
 Text copied from PDFs, Word or macOS is read as a person would read it: letters written as a base
 letter plus an accent, no-break spaces and en dashes inside numbers, and invisible zero-width
@@ -621,12 +853,12 @@ values and the rules with `pl_core_news_md` mask 99%, with nothing left half-mas
 documents are a regression check, not a research benchmark: see the
 [benchmark notes](https://github.com/boromat/polanon/blob/main/benchmarks/README.md) for what is
 missed and why, and for Presidio on them with the same model: 67% fully masked, 77% at its
-most lenient. Eight invented calls of an AI agent, with its English prompt,
-its tools and their JSON, code, logs, a lease and mail in three languages, measure what an
-agent's traffic costs: with `pl_core_news_md`, 2 of the 250 marked occurrences reach the model,
-and 5 of 316 uses of a token hide nothing, a word the model could not read. The model's answers
-to them come back with every token restored, as text, as a response and as a stream, and 39 of
-their 40 lines read exactly as a person would write them.
+most lenient. Nine invented calls of an AI agent, with its English prompt,
+its tools and their JSON, code, logs, a lease, a court's summons and mail in three languages,
+measure what an agent's traffic costs: with `pl_core_news_md`, 2 of the 284 marked occurrences
+reach the model, and 6 of 361 uses of a token hide nothing, a word the model could not read. The
+model's answers to them come back with every token restored, as text, as a response and as a
+stream, and 46 of their 47 lines read exactly as a person would write them.
 
 ## Worth knowing
 
@@ -653,9 +885,18 @@ that may be a man's or a woman's, a foreign name, a company and a place come bac
 the case is dropped. The other cases of a person who already has a token keep the person's
 number and carry their case: after "Jan Kowalski", "Janowi Kowalskiemu" goes out as
 `<OSOBA_1:celownik>`, so the model sees one person, and restoring declines the name back into
-exactly the form the text wrote. A form that declining does not give back letter for letter, such
-as one in capitals, keeps a token of its own, and a stable token from a key carries no case.
-`CASED_TOKEN_PATTERN` matches a token with a case or without. Spellings that differ only in letter
+exactly the form the text wrote. A form that declining does not give back letter for letter, such as
+one in capitals, keeps a token of its own, and a stable token from a key carries no case. A surname
+written alone takes its person's token as well, with `nazwisko` and its case after it: after "Jan
+Kowalski", "Kowalskiemu" goes out as `<OSOBA_1:nazwisko:celownik>` and "Kowalski" as
+`<OSOBA_1:nazwisko>`. It does so only where one person of the conversation has that surname in that
+form, the first name telling the gender: "Nowakowi" is Jan Nowak's, never Anna Nowak's, and a
+surname two people share keeps a token of its own, also from the moment a second person with it
+joins the conversation. The mapping keeps the surname under that token as the text wrote it,
+`{"<OSOBA_1:nazwisko:celownik>": "Kowalskiemu"}`, so restoring gives it back exactly and the surname
+is masked wherever it comes later. A model may write such a token itself and gets the surname alone,
+declined. `CASED_TOKEN_PATTERN` matches a token with a case or without, and a surname's token.
+Spellings that differ only in letter
 case, in the kind of whitespace (a no-break space, a line break, a run of spaces) or in invisible
 characters are the same value, and so are an identifier's groups written apart or together: they
 share its token, and restore writes the spelling seen first. Passwords and custom types are the
@@ -682,7 +923,8 @@ too.
 
 **The mapping is the sensitive half.** `result.anonymized` holds a token for everything the
 detectors found, and only what they missed in the clear; `result.mapping` is the key that undoes
-it. Store the mapping the way you would store the original document.
+it. Store the mapping the way you would store the original document; a
+[key file](#keeping-the-mapping-a-key-file-and-a-report) keeps it encrypted under a password.
 
 **Replaying a conversation?** `mask_known_values(text, mapping)` masks every value a mapping already
 holds in text that was masked earlier, such as history sent again after a new value got its token.
@@ -705,6 +947,77 @@ digits or more, such as a NIP, however its digits are grouped.
 **Checking the answer.** After restoring, `anonymizer.sweep(restored, mapping)` reports tokens the
 model invented and personal data its answer added: `report.is_clean`, or `report.unknown_tokens`
 and `report.new_spans` to look at.
+
+## Keeping the mapping: a key file and a report
+
+The mapping is what turns the tokens back into names, so it has to be kept as safely as the
+original document. `pip install "polanon[keyfile]"` adds a file for it, encrypted under a password,
+to keep, to back up or to move to another machine:
+
+```python
+from polanon.keyfile import load_mapping, save_mapping
+
+save_mapping(result.mapping, "umowa.key", password)
+mapping = load_mapping("umowa.key", password)  # on any machine, with the same password
+print(Anonymizer.restore(answer, mapping))
+```
+
+The mapping is encrypted with AES-256-GCM under a key that Argon2id derives from the password, with
+64 MiB of memory, 3 passes and 4 lanes, as RFC 9106 recommends. The salt and the nonce are new for
+every save and sit in the file's header, which the encryption authenticates along with the mapping.
+A wrong password raises `WrongPasswordError`; a file that is not a key file, is cut short or was
+changed after it was saved raises `CorruptKeyFileError`, and one a newer polanon wrote
+`UnsupportedKeyFileError`. All three are `KeyFileError`, a `ValueError`, and no message holds a
+value or the password. Whoever gets the file can try passwords against it at the cost of one
+Argon2id run each, so a long passphrase keeps it shut and a short one does not. A save replaces an
+existing file only once the new one is whole on disk.
+
+`replacement_report` lists what the masking replaced, for the records data protection asks you to
+keep: each token, its entity type, the original, and how many times the masked text holds it, a
+person's token in another case such as `<OSOBA_1:celownik>` included. A surname written alone has a
+row of its own under the token the mapping holds it with, `<OSOBA_1:nazwisko:celownik>` for
+"Kowalskiemu", as a `PERSON`. Each token in the text counts toward the token whose value restoring
+puts back for it, so the counts are what restoring replaces. It needs no extra:
+
+```python
+from pathlib import Path
+
+from polanon.report import replacement_report
+
+report = replacement_report(result)  # or replacement_report(mapping, masked_text)
+Path("zamiany.csv").write_text(report.to_csv(), encoding="utf-8-sig")  # opens in Excel
+report.to_json()  # [{"token": "<OSOBA_1>", "entity_type": "PERSON", "original": ..., "occurrences": 1}]
+```
+
+**The report holds the originals.** Keep it, send it and delete it as you would the mapping. In the
+CSV, a value a spreadsheet would read as a formula, such as a phone number starting with "+", is
+written after an apostrophe, so the spreadsheet shows it and runs nothing; the JSON holds every
+value exactly. A placeholder you wrote yourself, which stands for itself in the mapping, replaced
+nothing and has no row.
+
+From the command line, `--save-key` keeps the mapping in a key file instead of printing it, and
+`--report` writes the report, as JSON for a name ending in `.json` and as CSV for any other.
+`--key` reads a key file back: `--restore` restores with its mapping, and masking starts from it,
+so the next document of the same case keeps the tokens of the first. Masking with `--key` needs
+`--save-key`, which saves the grown mapping, to the same file too, or `--mapping` for a copy in
+plain JSON: the mapping of a key file is never printed, so leaving out an option never puts it on
+the terminal or in a log.
+
+```bash
+polanon --file umowa.txt --save-key sprawa.key --report umowa.csv > masked.txt
+polanon --file aneks.txt --key sprawa.key --save-key sprawa.key > aneks-masked.txt
+polanon --restore --key sprawa.key --file answer.txt  # tokens of both documents restored
+```
+
+The password comes from the `POLANON_KEY_PASSWORD` environment variable, or is asked for at the
+terminal: twice for `--save-key` alone, and once with `--key`, since the key file tells a wrong
+one; `--save-key` then saves under that password too. It is never an argument, which other users
+of the machine could read in the list of processes. A wrong password, or a file that is no key
+file, was cut short or was changed, stops the command before anything is masked or written, with
+a message that names the file and no value. The key file is replaced only once the new one is
+whole on disk, and nothing but `--save-key` may write over the file `--key` reads. `--restore`
+takes its mapping from `--mapping` or from `--key`, never from both, and `--report` then counts
+the tokens of the masked text it restores, such as the model's answer.
 
 ## Choosing what to mask
 
@@ -736,7 +1049,7 @@ which go out as written. `mode="paranoid"` masks all of it:
 guards = default_guards(mode="paranoid")
 ```
 
-On the calls of an AI agent in `benchmarks/`, "normal" lets 2 of 250 marked occurrences through,
+On the calls of an AI agent in `benchmarks/`, "normal" lets 2 of 284 marked occurrences through,
 and 2% of the token uses hide nothing; "paranoid" lets 1 through, a name in Cyrillic no guard
 finds, and more than half of the token uses hide nothing. The rules are the same in both, so without the model
 the mode changes nothing.
@@ -791,12 +1104,12 @@ code or JSON, is decided as the spaCy guard decides it.
 | Benchmark | spaCy guard | Arbiter |
 |---|---:|---:|
 | OpenPII test part: values masked whole, of 5,255 | 3,764 | **4,031** |
-| the same: spans outside the values | 306 | **263** |
+| the same: spans outside the values | 305 | **262** |
 | OpenPII, a part held out until it was done, measured once, with 0.4.5: values masked whole | 4,916 | **5,229** |
 | the same: spans outside the values | 401 | **346** |
 | KPWr test part: people, cities, streets and companies masked whole, of 1,557 | 1,393 | 1,502 |
 | The 13 documents of `benchmarks/samples/`: of 190 values, and spans over nothing | 188, 6 | 188, 6 |
-| An agent's calls: of 250 occurrences let through, and uses of tokens over nothing | 2, 5 | 2, 5 |
+| An agent's calls: of 284 occurrences let through, and uses of tokens over nothing | 2, 6 | 2, 6 |
 
 FastPDN learned KPWr's train part, so its KPWr numbers flatter it, and the arbiter was fitted on
 OpenPII rows like those it is measured on, as the ML filter was. On an ordinary desktop the 1,000
@@ -874,6 +1187,41 @@ A one-word name also matches its Polish case forms
 ("Facebooku", "Canvie", "ZUS-ie"). Only detections of names are dropped, and only when every word in them is on the list; identifiers, the denylist and
 values a conversation has already masked stay masked.
 
+The names of courts, prosecutors' offices and public authorities stay readable without any list:
+a court, its department or a tax office identifies nobody, and a model drafting a letter to one
+needs its name. The town in such a name stays masked as a place by default, because a court sits
+where the parties live and its town tells where to look for them:
+
+```python
+from polanon import Anonymizer, default_guards
+
+text = "Sąd Rejonowy w Rzeszowie, I Wydział Cywilny, sygn. akt I C 1234/25, sędzia Anna Nowak"
+Anonymizer(default_guards()).anonymize_sync(text).anonymized
+# "Sąd Rejonowy w <MIEJSCE_1>, I Wydział Cywilny, sygn. akt <SYGNATURA_1>, sędzia <OSOBA_1>"
+Anonymizer(default_guards(), institutions="readable_with_town")  # "Sąd Rejonowy w Rzeszowie, ..."
+Anonymizer(default_guards(), institutions="masked")  # "<FIRMA_1>, <FIRMA_2>, ...", as before
+```
+
+Courts of every kind are recognised with their departments, "Sąd Rejonowy dla
+Krakowa-Śródmieścia w Krakowie, XI Wydział Gospodarczy Krajowego Rejestru Sądowego", "Naczelny
+Sąd Administracyjny", "Trybunał Konstytucyjny", and so are prosecutors' offices, a bailiff at a
+court, tax, city and municipal offices, county offices (starostwa), the self-government appeal
+boards, the police and the social insurance office (Zakład Ubezpieczeń Społecznych), in every
+grammatical case, in capitals and without Polish letters.
+Only what a guard or the judge took for an organisation or a place wholly inside such a name is
+left readable. A person next to one ("sędzia Anna Nowak", "komornik Jan Kowalski"), a case
+number, any other identifier, a company whose name merely holds one ("Urząd Skarbowy Consulting
+Sp. z o.o."), the denylist and every value the conversation has already masked stay masked. A
+town masked as where somebody lives is masked in a court's or an office's name too, in whichever
+grammatical case the name writes it: with "84-230 Rumia" in an address, "Urząd Miasta Rumi" goes
+out as "Urząd Miasta <MIEJSCE_2>", with `"readable_with_town"` too. On OpenPII and KPWr the
+default masks every value it masked before, with 2 fewer false alarms; `"readable_with_town"`
+leaves 3 of KPWr's 437 towns in the clear, towns of courts and offices that KPWr annotates as
+towns, and so is not the default. In the court's summons among the agent's calls in
+`benchmarks/`, `"masked"` hides the court, its department, a bailiff and his court, a city office
+and a prosecutor's office behind 9 tokens that hide nothing, used 12 times; the default sends
+every one of them as written but for its town.
+
 ## The pieces
 
 | Module | What it is for |
@@ -882,6 +1230,7 @@ values a conversation has already masked stay masked.
 | `fastpdn.py` | exports FastPDN once, for the arbiter in `guards/arbiter.py` |
 | `pipeline.py` | runs the guards in a thread, resolves overlaps, assigns stable tokens |
 | `policy.py` | the entity taxonomy and the token naming (`<OSOBA_1>`, `<PESEL_1>`) |
+| `institutions.py` | finds the names of courts, prosecutors' offices and public authorities, left readable |
 | `judge/` | the optional second stage: a model reviews the masked text for what still identifies |
 | `stream_restore.py` | puts originals back into a streamed reply without splitting a token |
 | `turn.py` | masks everything one call to a model sends, with one mapping, and restores what it gets back |
@@ -890,6 +1239,8 @@ values a conversation has already masked stay masked.
 | `integrations/haystack.py` | Haystack components that mask documents and questions and restore answers |
 | `gateway/` | a gateway compatible with the OpenAI API, run on the operator's own machine |
 | `output_sweep.py` | flags invented tokens and personal data the answer introduced |
+| `keyfile.py` | saves the mapping to a file encrypted under a password, and reads it back (`polanon[keyfile]`) |
+| `report.py` | lists what was replaced, token by token, as CSV or JSON, for data-protection records |
 
 ## Adding a detector
 

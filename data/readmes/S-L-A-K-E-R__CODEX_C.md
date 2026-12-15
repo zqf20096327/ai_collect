@@ -6,6 +6,7 @@ CODEX C combines a guided learning path with short lessons, runnable examples, c
 
 ## Start here
 
+- Printable exercise catalog · [English](public/catalog/CODEX_C_Exercises_EN.pdf) · [Français](public/catalog/CODEX_C_Exercises_FR.pdf)
 - [Open the classroom preview](https://s-l-a-k-e-r.github.io/CODEX_C/)
 - [Complete product and teaching specification](docs/PRODUCT_SPECIFICATION.md)
 - [Architecture and runtime limits](docs/ARCHITECTURE.md)
@@ -19,7 +20,7 @@ CODEX C combines a guided learning path with short lessons, runnable examples, c
 
 - French and English lessons, challenges and workspace controls. Use the flag in the top bar to switch while working.
 - 15 short lessons with complete runnable examples.
-- 190 challenges across 60 core exercises (including 15 finales), 35 optional exercises and 95 gold variants.
+- 200 challenges across 60 core exercises (including 15 finales), 40 optional exercises and 100 gold variants.
 - A selectable path, searchable exercise library, and three milestone-based projects.
 - Full-page CodeMirror editor with highlighting, paired brackets/quotes, indentation, search, folding, undo/redo, and compiler diagnostics.
 - Real C17 compilation with Clang, a WebAssembly linker, and WASI execution in a worker.

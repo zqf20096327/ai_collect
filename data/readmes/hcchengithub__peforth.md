@@ -10,7 +10,7 @@ In peforth 2.1.0, the environment shifts from a Python-centric monolithic superv
 - **Forth-Level REPL (`repl.f`)**: Multiline interactive input accumulation and dual-mode switching (`chat>` and `>`).
 - **Word-Oriented Security (`ai.py`)**: Fine-grained task security where vocabulary words carry `safe=True` annotations. Pure Forth words run freely without friction; only unsafe words trigger the interactive security approval review workflow.
 - **Integrated AI Assistant**: Conversational answers stream directly to the terminal; Forth code execution is delegated to `peforth_run_forth`.
-- **SQLite Diagnostics & Live Monitoring**: Comprehensive event tracking in `ai-diagnostics.sqlite3` with terminal emoji live streaming (`peforth-monitor` / `tools/peforth_logging_monitor.py`) and watchdog progress supervision (`tools/peforth_watchdog.py`).
+- **SQLite Diagnostics & Live Monitoring**: Comprehensive event tracking in `ai-diagnostics.sqlite3` with terminal emoji live streaming (`f -e run-monitor` / `tools/peforth_logging_monitor.py`) and watchdog progress supervision (`tools/peforth_watchdog.py`).
 
 ---
 
@@ -96,14 +96,14 @@ GROQ_API_KEY=your_groq_api_key_here
 ### Multi-Provider Configuration (`providers.yaml`)
 
 peforth separates **Stateful** (OpenAI Agents API sessions) and **Stateless** (OpenAI-compatible `/chat/completions`) profiles in `providers.yaml`.
-You can inspect available profiles or switch providers dynamically using the `/provider` command or natural language:
+You can inspect available profiles or switch models/providers dynamically using the `/model` command or natural language:
 
 ```text
-chat> /provider
-Current provider: gpt-6-luna (Stateful)
-Available profiles: gpt-6-luna, gemini-flash, groq-llama-3.3-70b
+chat> /model
+Active Model: OpenAI | gpt-6-luna
+Available models: gpt-6-luna, gemini-flash, groq-llama-3.3-70b
 
-chat> /provider gpt-6-luna
+chat> /model gpt-6-luna
 Switched to provider profile: gpt-6-luna
 
 chat> please switch LLM to Gemini Flash
@@ -168,9 +168,7 @@ chat> /bye
 In a separate terminal or Herdr pane, launch the live diagnostic monitor:
 
 ```bash
-peforth-monitor
-# or:
-python tools/peforth_logging_monitor.py
+f -e run-monitor
 ```
 
 The monitor connects to `~/.peforth/ai-diagnostics.sqlite3` in read-only mode and displays live emoji events:

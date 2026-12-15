@@ -30,6 +30,7 @@ This repository contains code for Computer Vision, Deep learning, and AI researc
 
 | Blog Post | Code|
 | ------------- |:-------------|
+| [Image Segmentation with Nano Banana 3](https://learnopencv.com/nano-banana-3-image-segmentation/) | [Code](https://github.com/spmallick/learnopencv/tree/master/Nano-Banana-3-Image-Segmentation) |
 | [Ultralytics VLM1 4B: Six Christmas Object Detection Tests](https://learnopencv.com/ultralytics-vlm1-4b-christmas-object-detection/) | [Code](https://github.com/spmallick/learnopencv/tree/master/Ultralytics-VLM1-Christmas-Detection) |
 | [Ultralytics VLM vs YOLOE: Zero-Shot Detection Tested on Indian Roads](https://learnopencv.com/ultralytics-vlm-vs-yoloe-indian-roads/) | [Code](https://github.com/spmallick/learnopencv/tree/master/Ultralytics-VLM-vs-YOLOE-Indian-Roads) |
 | [Click to Refocus Images with Depth Pro 2 and OpenCV](https://learnopencv.com/depth-pro-2-refocus/) | [Code](https://github.com/spmallick/learnopencv/tree/master/Depth-Pro-2-Refocus-Fast) |
@@ -535,5 +536,4 @@ This repository contains code for Computer Vision, Deep learning, and AI researc
 |[Read an Image in OpenCV ( Python, C++ )](http://www.learnopencv.com/read-an-image-in-opencv-python-cpp/) | [Code](https://github.com/spmallick/learnopencv/tree/master/imread) |
 |[Non-Photorealistic Rendering using OpenCV ( Python, C++ )](http://www.learnopencv.com/non-photorealistic-rendering-using-opencv-python-c/) | [Code](https://github.com/spmallick/learnopencv/tree/master/NonPhotorealisticRendering) |
 |[Seamless Cloning using OpenCV ( Python , C++ )](http://www.learnopencv.com/seamless-cloning-using-opencv-python-cpp/) | [Code](https://github.com/spmallick/learnopencv/tree/master/SeamlessCloning) |
-|[OpenCV Threshold ( Python , C++ )](http://www.learnopencv.com/opencv-threshold-python-cpp/) | [Code](https://github.com/spmallick/learnopencv/tree/master/Threshold) |
-|[Turn your OpenCV Code into a Web API in under 10 minutes — Part 1](http://www.learnopencv.com/turn-your-opencv-Code-into-a-web-a
+|[OpenCV Threshold ( Python , C++ )](http://www.learnopencv.com/opencv-threshold-python-cpp/) | [Cod

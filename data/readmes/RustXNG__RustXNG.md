@@ -19,7 +19,7 @@ Install from the [releases page](https://github.com/RustXNG/RustXNG/releases) or
 
 <!-- x-release-please-start-version -->
 ```bash
-cargo install --git https://github.com/RustXNG/RustXNG.git --tag v0.32.0 --locked
+cargo install --git https://github.com/RustXNG/RustXNG.git --tag v0.40.1 --locked
 ```
 <!-- x-release-please-end -->
 
@@ -53,10 +53,13 @@ Start the built-in MCP server:
 rustxng mcp
 ```
 
-MCP exposes two read-only tools:
+The same tools are also served over HTTP at `/mcp` when `mcp.http` is enabled in settings — see [docs/CONTENT-API.md](docs/CONTENT-API.md) for a `curl` handshake. For a public deployment, set `mcp.auth_token` (requests must send `Authorization: Bearer <token>`) or put the endpoint behind an authenticating proxy; `mcp.allowed_hosts` restricts which `Host` values it answers.
+
+MCP exposes three read-only tools:
 
 - `search` returns up to 10 ranked results. The default is 5, with snippets limited to 500 characters.
 - `read_page` retrieves text from a URL returned by `search` in the same session. It can return up to three passages relevant to an optional `query`, selected from the extracted page.
+- `scrape_page` returns structure-preserving Markdown plus metadata, links, records and a fingerprint from a `search` URL — the same fetch the `/scrape` HTTP endpoint serves.
 
 `read_page` returns 4,000 characters by default and allows `max_chars` up to 20,000. Use `offset` and `next_offset` to continue. `truncated` and `source_truncated` indicate limits. MCP enforces serialized character and byte budgets. Supply both `tokenizer` (`cl100k_base` or `o200k_base`) and `max_payload_tokens` for an exact budget on serialized MCP `structuredContent`; this does **not** include the JSON-RPC envelope or client/model framing. [Output contract](docs/AGENT-OUTPUT.md)
 
@@ -64,7 +67,16 @@ Page fetching checks destinations and redirects for non-public addresses and fol
 
 Use `accept_language`, for example `"ko-KR,ko;q=0.9,en;q=0.8"`, to request a page-language preference in MCP `read_page` or HTTP `include_raw_content`. Omission sends no language header; each preference has its own cached page. See [validation, providers, and pagination](docs/COMPATIBILITY.md#ページ本文の言語).
 
-For page text, `include_raw_content=1` uses the HTTP API. PDF text extraction requires Poppler (`pdftotext`); scanned PDFs require a separate OCR tool. JavaScript-rendered pages need the optional [Firefox renderer](tools/page-renderer/README.md). Neither is enabled automatically by a standalone release binary.
+For page text, `include_raw_content=1` uses the HTTP API. The API also exposes agent-facing endpoints beyond `/search`: `/scrape` (one page as Markdown, metadata, links and records, including a POST batch), `/crawl` (bounded breadth-first walk with robots.txt and crawl-delay pacing), `/map` (sitemap and seed-link URL listing) and `/extract` (JSON-LD, definition-list and table records). See [docs/CONTENT-API.md](docs/CONTENT-API.md) for parameters and response shapes. PDF text extraction requires Poppler (`pdftotext`); scanned PDFs require a separate OCR tool. JavaScript-rendered pages need the optional [Firefox renderer](tools/page-renderer/README.md). Neither is enabled automatically by a standalone release binary.
+
+Try them in one line each:
+
+```bash
+curl --fail --get 'http://127.0.0.1:29483/scrape'  --data-urlencode 'url=https://example.com'
+curl --fail --get 'http://127.0.0.1:29483/crawl'   --data-urlencode 'url=https://example.com' --data 'depth=1&limit=5'
+curl --fail --get 'http://127.0.0.1:29483/map'     --data-urlencode 'url=https://example.com'
+curl --fail --get 'http://127.0.0.1:29483/extract' --data-urlencode 'url=https://example.com'
+```
 
 With `include_raw_content=1`, every result reports `raw_content_status` (`ok`, `not_requested`, `too_large`, `fetch_failed`, `robots_blocked`, `extract_failed`, `render_failed`, or `unknown`) and, where available, a short `raw_content_error` message, so a client can decide whether to retry or give up from the response alone. The page body limit is configurable through `raw_content_max_bytes` (default 4 MiB, bounded at 32 MiB), and a failed page renderer keeps the static text by default (`page_renderer_fallback = "static"`).
 
@@ -76,7 +88,7 @@ Standard's shipped entries are documented APIs, RSS or JSON endpoints — no hum
 
 | Profile | Command | Sources |
 | --- | --- | --- |
-| Standard | `rustxng` | 34 keyless entries with recorded endpoint/use conditions, plus local indexes |
+| Standard | `rustxng` | 35 keyless entries with recorded endpoint/use conditions, plus local indexes |
 | Clean | `rustxng --profile clean` | Search only prebuilt local crawl and Wikipedia-dump indexes; no external search-provider requests |
 | Full | `rustxng --profile full` | Additional HTML providers, including sources with restrictive or unverified automation terms, plus billed Exa Search (skipped at startup when `EXA_API_KEY` is absent) |
 
@@ -92,7 +104,7 @@ A Docker image is available:
 
 ```bash
 docker run --rm -p 127.0.0.1:29483:29483 \
-  -e SEARXNG_PORT=29483 ghcr.io/sahenjp/rustxng:latest \
+  -e SEARXNG_PORT=29483 ghcr.io/rustxng/rustxng:latest \
   --bind 0.0.0.0 --port 29483
 ```
 

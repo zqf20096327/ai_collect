@@ -107,7 +107,7 @@ Kumi is free and open source (MIT). You choose the model:
 <details>
 <summary><b>Does my audio leave my computer?</b></summary>
 
-Audio analysis runs locally; the model gets the measurements. Your library and music collection are indexed locally too. With a Gemini or OpenAI API key, a listening model also hears mono excerpts (10 seconds at most) of the changes it judges; `/slots listening off` turns it off. Requested generation, editing and MIDI conversion use the provider in `/audio`. Mirelo requires onboarding and permission for that task; switch it **Off** and choose a server on your computer to keep media local. [Privacy](docs/en/KUMI_GUIDE.md#privacy-what-leaves-your-computer) covers the rest.
+Kumi analyzes audio and indexes your library and music collection locally. Your chat model gets the measurements. When a `judge` goal requests a description, Kumi sends one mono excerpt of up to 15 seconds to the listening model at the start. This can be Gemini, OpenAI or a server you choose. Use `/slots listening off` to disable this. Requested generation, editing and MIDI conversion use the provider in `/audio`. Mirelo requires onboarding and permission for that task. Switch it **Off** and choose a server on your computer to keep media local. [Privacy](docs/en/KUMI_GUIDE.md#privacy-what-leaves-your-computer) covers the rest.
 
 </details>
 
@@ -122,8 +122,8 @@ Audio analysis runs locally; the model gets the measurements. Your library and m
 
 ## Status
 
-- Kumi 1.24.82 is currently supported for Ableton Live 12.4.15b4 (beta) and above on macOS and Windows. You may run into issues on lower versions. If you do, **please file an issue!**
-- 1.24.82 is tested with Live on macOS. On Windows, installing and updating are tested; using it with Live there is still new. Please send a `kumi report` when something breaks.
+- Kumi 1.24.84 is currently supported for Ableton Live 12.4.15b4 (beta) and above on macOS and Windows. You may run into issues on lower versions. If you do, **please file an issue!**
+- 1.24.84 is tested with Live on macOS. On Windows, installing and updating are tested; using it with Live there is still new. Please send a `kumi report` when something breaks.
 - REAPER 7.82 and Renoise 3.5.4 are tested on macOS. On Windows and Linux, CI tests putting Kumi's extension and tool in place and loading the extension; using them with REAPER and Renoise there is new.
 
 ## Development

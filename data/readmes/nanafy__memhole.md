@@ -12,7 +12,6 @@
 <p align="center">
   <a href="https://github.com/nanafy/memhole/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/nanafy/memhole?style=flat&color=FF8F3F"></a>
   <a href="https://www.npmjs.com/package/memhole"><img alt="npm version" src="https://img.shields.io/npm/v/memhole?color=FF8F3F"></a>
-  <a href="https://glama.ai/mcp/servers/nanafy/memhole"><img alt="memhole MCP server on Glama" src="https://glama.ai/mcp/servers/nanafy/memhole/badges/score.svg"></a>
 </p>
 
 <p align="center">
@@ -26,7 +25,11 @@
 </p>
 
 <p align="center">
-  <b>memhole ranked #1 of four tools on our real coding sessions test. 80 correct answers in 90 runs. Next best got 73.</b>
+  <a href="#the-scoreboard"><b>99.11% of the evidence found. One search per question.</b></a>
+  <br>
+  <a href="docs/BENCHMARKS.md#whole-messages-on-longmemeval-s">97.4% answer accuracy on LongMemEval-S</a>
+  · <a href="docs/BENCHMARKS.md#four-tools-each-through-its-own-mcp-server">First of four on all three passes</a>
+  · <a href="docs/BENCHMARKS.md#memhole-vs-mempalace">432/450 in our latest experiment</a>
 </p>
 
 <p align="center">
@@ -123,14 +126,15 @@ Claude Code can grep its own chat files. But grep only finds the exact words you
 - **One file through every chat.** Give it a file, a line, a ticket or a PR. It finds every chat that talked
   about it, next to the git history.
 
+- **Refusals stay out of memory.** Sometimes a model hits a false-positive refusal for no reason. memhole keeps
+  that reply and the retry loop around it out of search, zoom and session recaps, so one bad "no" won't poison
+  your next chat. [Refusal shield](docs/REFERENCE.md#refusal-shield)
 - **Nothing to maintain.** No memory file to write or keep up to date. No AI model reading your chats to take
   notes. It just saves them.
 - **Your notes too.** Point it at a notes folder or an Obsidian vault and your agent searches it next to your
   chats. PDFs get their own search.
 - **Every PC you own.** Your chats follow you to every machine, through a sync server you run yourself. [Sync](docs/REFERENCE.md#sync-across-machines)
 - **It's yours.** The index stays on your machine. No account. No API key. [Privacy](docs/REFERENCE.md#privacy)
-- **Look before you install.** memhole's [Glama page](https://glama.ai/mcp/servers/nanafy/memhole) lists its tools
-  and its quality score.
 
 ## How it works
 
@@ -138,19 +142,43 @@ Claude Code can grep its own chat files. But grep only finds the exact words you
 2. **Your agent searches it when it needs to.** By meaning and by exact words, across every chat and every agent.
 3. **It answers with receipts.** The exact words and the date, so you can check it.
 
-## The scores
+## The scoreboard
 
-We asked 30 questions three times per tool on each of two chat tests. memhole scored highest
-on both. The leads over the runners-up were within statistical uncertainty.
-[Scores, costs and limits](docs/BENCHMARKS.md#four-tools-each-through-its-own-mcp-server)
+**888 of 896 marked messages found.** On LongMemEval-S, memhole 1.13 searched each
+question's own history once. Sonnet 5.5 got **487 of 500 answers right**, including
+every question about user facts (70/70) and earlier assistant replies (56/56).
 
-**Try whole messages in 1.12.** Run `memhole --whole "what did you recommend for backups?"`
-or ask your agent to use `memory_search` with `depth: "whole"`.
-[See the 500-question test](docs/BENCHMARKS.md#whole-messages-on-longmemeval-s).
+[![On all 500 LongMemEval-S histories, memhole 1.13 found 888 of 896 marked messages. Sonnet answered 487 questions correctly, including 70 of 70 user facts and 56 of 56 earlier assistant replies.](docs/assets/one-search.png)](docs/BENCHMARKS.md#whole-messages-on-longmemeval-s)
 
-<p align="center">
-  <img alt="The receipts. Speed: 14 s an answer, against 145 s for Claude Code searching the same chats on its own, 10 times faster. Cost: $0.068 an answer against $0.104, 35% cheaper. The biggest index, 23,867 chats: memhole 56, deja-vu 43, MemPalace 41, agentmemory 36, out of 90, 30% more right answers than the next best. Recall at scale, 3 of 3 big tests won: 23,867 chats 56 against 43, LongMemEval-M 172 against 164, real coding chats 80 against 73" src="docs/assets/scoreboard.png" width="620">
-</p>
+### First of four on all three passes
+
+We gave four memory tools the same 120 cases three times. memhole got **22 more answers
+right than the runner-up** and led on correct answers per minute.
+
+[![Correct answers out of 360. memhole 302 (83.89%), MemPalace 280 (77.78%), deja-vu 266 (73.89%), agentmemory 239 (66.39%). memhole got 93 cases right all three times and averaged 4 correct answers per minute.](docs/assets/accuracy.png)](docs/BENCHMARKS.md#four-tools-each-through-its-own-mcp-server)
+
+[Compare all four tools on accuracy, consistency, speed, tokens and cost](docs/BENCHMARKS.md#four-tools-each-through-its-own-mcp-server)
+
+### 15 more correct answers on long histories
+
+Each tool got one search and 20 KiB per reply on the same 60 LongMemEval-M questions.
+**memhole got 58 right. MemPalace got 43.** Every question MemPalace answered correctly,
+memhole answered correctly too. The paired test gave p = 0.000061.
+
+[![LongMemEval-M sample, memhole 1.12 vs. MemPalace 3.12. Updated facts 10 vs. 6 out of 10. Full messages 89 vs. 59 out of 95. Estimated search result tokens 278k vs. 335k.](docs/assets/long-histories.png)](docs/BENCHMARKS.md#one-search-per-tool-on-short-and-long-histories)
+
+### At least 35% fewer reader tokens in all three runs
+
+With an experimental answer checker, memhole scored **430, 436 and 432 out of 450**.
+Each run used about 20 million reader tokens against 31.33 million for the archived
+MemPalace run. The chart shows our best run. The 450 attempts repeat 85 questions,
+and the latest accuracy gap was inconclusive.
+
+[![Best of three experimental runs. memhole scored 436/450 versus the archived MemPalace score of 405/450, with 69% fewer misses and 36% fewer reader tokens.](docs/assets/head-to-head.png)](docs/BENCHMARKS.md#memhole-vs-mempalace)
+
+[All three runs and the score sheet](docs/BENCHMARKS.md#memhole-vs-mempalace) ·
+[Plugin results without the checker](docs/BENCHMARKS.md#native-mcp-comparison) ·
+[One search on 500 histories](docs/BENCHMARKS.md#whole-messages-on-longmemeval-s)
 
 Everything else is in the [reference](docs/REFERENCE.md) and on [memhole.dev](https://memhole.dev).
 

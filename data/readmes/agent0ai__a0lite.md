@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/agent0ai/a0lite/main/.github/assets/banner.svg" alt="Agent Zero Lite" width="100%">
+  <a href="https://youtu.be/ekjWZNXcfCk"><img src="https://raw.githubusercontent.com/agent0ai/a0lite/main/.github/assets/banner.svg" alt="Watch the Agent Zero Lite launch video on YouTube" width="100%"></a>
 </p>
 
 <p align="center">
@@ -26,6 +26,8 @@ Agent Zero’s extension system, plugins and code execution, rebuilt into the sm
 - **Settings at every level.** Configure globally, per folder or per chat. The closest setting wins.
 - **Zero telemetry.** Your agent, not ours.
 
+Watch the launch <a href="https://youtu.be/ekjWZNXcfCk">YT video</a>.
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/agent0ai/a0lite/main/.github/assets/session.webp" alt="A0 Lite building a bakery website on desktop and checking system health on an iPhone" width="100%"><br>
   <em>A0 Lite running in a desktop terminal and on an iPhone 17 via Pocket Distro. Fully functional, no jailbreak required.</em>
@@ -37,29 +39,23 @@ Agent Zero’s extension system, plugins and code execution, rebuilt into the sm
 curl -LsSf https://a0lite.agent-zero.ai/install.sh | sh
 ```
 
-With Python 3.12 or newer you can:
+Or with Python 3.12 or newer:
 
 ```sh
 pip install a0lite
 ```
 
+Or clone the repository and run `install.sh`:
+
+```sh
+git clone https://github.com/agent0ai/a0lite.git
+cd a0lite
+./install.sh
+```
+
+On Windows, run the same commands inside WSL.
+
 Then run `a0` or `a0lite`.
-
-## Launch settings
-
-Pass a JSON object before the command to override settings for one process. Later edits still save normally.
-
-```sh
-a0lite --config='{"model":"my-model"}'
-```
-
-Add `--isolated` to save those overrides immediately and keep subsequent edits and secrets in the chat folder. `a0lite resume <id>` restores them. A standalone message waits for the answer.
-
-```sh
-a0lite --isolated --config='{"model":"my-model"}' message "Review the changes"
-```
-
-The child inherits your settings and shell permissions. Keep chat folders private. They can contain a `.env` file.
 
 ## A0 Lite vs Pi
 

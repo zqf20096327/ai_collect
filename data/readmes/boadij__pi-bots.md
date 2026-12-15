@@ -1,6 +1,8 @@
 <h1 align="center">Pi Bots 🤖</h1>
 
-<img width="1254" height="1254" alt="image" src="https://github.com/user-attachments/assets/14b83c84-438d-4152-a25e-9e1c465ec6b4" />
+<p align="center">
+<img width="512" alt="clipboardImage_1" src="https://github.com/user-attachments/assets/4a022799-96d4-4424-9403-4a0241937816" />
+</p>
 
 <p align="center"><strong>Talk to your Pi agents from GitHub or Telegram.</strong></p>
 <p align="center">Turn any <a href="https://github.com/earendil-works/pi">Pi</a> session into an addressable bot. No additional infrastructure required.</p>
@@ -69,9 +71,10 @@ On Telegram, use a separate bot per session. Use Pi Bots independently or alongs
 | --- | --- |
 | `/bot [handle]` | Resume listeners, or configure GitHub |
 | `/bot-config` | Configure or remove bots |
-| `/bot-status` | Inspect status and diagnostics |
-| `/bot-inbox` | Inspect and manage the inbox |
+| `/bot-status` | Check listeners, inspect the inbox and [review uncertain deliveries and sends](docs/behavior.md#inbox-and-recovery) |
 | `/bot-stop` | Pause communication |
+
+In `/bot-config`, [GitHub](docs/github.md#configuration-and-reception-windows) saves edits when you leave its settings. [Telegram](docs/telegram.md#setup-and-controls) applies changes immediately.
 
 ## Documentation
 

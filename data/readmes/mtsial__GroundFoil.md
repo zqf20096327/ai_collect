@@ -1,7 +1,7 @@
 # GroundFoil: deep learning for inverted airfoils in ground effect
 
-[![Code DOI](https://zenodo.org/badge/1454795941.svg)](https://doi.org/10.5281/zenodo.24176980)
-[![Dataset DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24424328.svg)](https://doi.org/10.5281/zenodo.24424328)
+[![Code DOI: 10.5281/zenodo.24176980](https://img.shields.io/badge/Code_DOI-10.5281%2Fzenodo.24176980-blue)](https://doi.org/10.5281/zenodo.24176980)
+[![Dataset DOI: 10.5281/zenodo.24424328](https://img.shields.io/badge/Dataset_DOI-10.5281%2Fzenodo.24424328-blue)](https://doi.org/10.5281/zenodo.24424328)
 
 **GroundFoil** predicts the flow and the forces around **inverted airfoils in
 ground effect** (F1 front wings) with neural networks trained on our own RANS
@@ -80,14 +80,21 @@ The study in nineteen steps, each with its own page:
 map of the peaks are on Zenodo, https://doi.org/10.5281/zenodo.24424328. All commands are in
 [How to run it](docs/howto.md).
 
-## What the network learns
+## What the models learn
 
-![A ground-effect sample: the network's three inputs and the three simulated fields it learns](results/ground_first_sample.png)
+![A test sample: the U-Net's three inputs and the three simulated fields it learns to predict](results/unet_inputs.png)
 
-*One ground-effect sample: a NACA 23012 upside down at 4°, 0.2 chords above
-the moving ground, at 30 m/s. Top: what the network gets (the oncoming air,
-and where the wing and the ground are). Bottom: what it learns to predict,
-the simulated pressure and velocity.*
+*One of the 102 test samples: the airfoil goe331 upside down at 7.1°, 0.21
+chords above the moving ground, at 36 m/s. Top: what the U-Net gets (the
+speed of the oncoming air, the distance to the nearest surface, and where the
+wing and the ground are). Bottom: what it learns to predict, the simulated
+pressure and velocity.*
+
+The small models need no images. They get 68 numbers: the wing's camber and
+thickness at 32 points along the chord, the ride height and its logarithm,
+the angle and the speed. From these they predict the downforce, the drag, or
+the pressure and the friction along the wing
+([steps 14 to 17](docs/14-downforce-model.md)).
 
 ## Main results
 

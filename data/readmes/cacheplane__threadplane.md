@@ -1,13 +1,13 @@
 <p align="center">
   <img
     src="https://threadplane.ai/assets/hero.svg"
-    alt="Threadplane — the open-source thread-plane for Angular agents"
+    alt="Threadplane — open-source Angular AI chat UI for LangGraph and AG-UI"
     width="100%"
   />
 </p>
 
 <p align="center">
-  <em>The open-source thread-plane for Angular agents.</em>
+  <em>Open-source Angular AI chat UI for LangGraph and AG-UI.</em>
 </p>
 
 <p align="center">
@@ -33,12 +33,11 @@
 
 ---
 
-**Threadplane is the open-source thread-plane for Angular agents.** Chat, durable
-threads, persistence, human approvals, tool progress, subagents, and generative UI — built on
-Angular Signals and dependency injection, for Angular 20–22. Your backend stays
-where it is: Threadplane adapts a LangGraph or AG-UI agent into a runtime-neutral
-`Agent` contract that the UI consumes, and renders generated UI with the design
-system components you already own.
+**[Try the Angular AI chat demo](https://threadplane.ai/chat)** or
+[send a simulated message without a backend](https://threadplane.ai/docs/angular/getting-started/quickstart).
+Threadplane streams replies, displays tool calls and collects human approvals
+in your Angular app. Connect LangGraph or AG-UI to resume threads stored by
+your backend. Register your own components for generative UI.
 
 `MIT · Angular 20–22 · no account, no cloud`
 
@@ -52,29 +51,39 @@ state. These React packages remain private source builds; from a checkout, run
 
 ## Install
 
+<!-- angular-install:start -->
+Use the **0.4.0-rc.5 release candidate** in an Angular 20–22 app. Choose one command.
+npm installs the required peers. Keep the lockfile and use matching versions
+of the Angular package and adapter. The npm `latest` tags can differ.
+
 ```bash
-npm install @threadplane/angular @threadplane/langgraph @langchain/core @langchain/langgraph-sdk marked
+# Try a simulated reply in the browser
+npm install --save-exact @threadplane/angular@0.4.0-rc.5
+
+# Connect LangGraph
+npm install --save-exact @threadplane/angular@0.4.0-rc.5 @threadplane/langgraph@0.4.0-rc.5
+
+# Connect AG-UI
+npm install --save-exact @threadplane/angular@0.4.0-rc.5 @threadplane/ag-ui@0.4.0-rc.5
 ```
 
-Talking to an AG-UI endpoint instead:
-
-```bash
-npm install @threadplane/angular @threadplane/ag-ui @ag-ui/client @ag-ui/core marked
-```
+`@threadplane/angular/chat` is an import path for `ChatComponent` inside
+`@threadplane/angular`. For the older stable 0.3.7 packages and migration
+steps, see the [installation guide](https://threadplane.ai/docs/angular/chat/getting-started/installation).
+<!-- angular-install:end -->
 
 **Peer dependencies:**
 
 ```
 @angular/core              ^20.0.0 || ^21.0.0 || ^22.0.0   # every Angular package here
 marked                     ^15.0.0 || ^16.0.0              # @threadplane/angular/chat
-rxjs                       ~7.8.0                          # @threadplane/angular/chat and both adapters
+rxjs                       ~7.8.0                          # Angular and AG-UI
 @langchain/core            ^1.1.33                         # @threadplane/langgraph
 @langchain/langgraph-sdk   ^1.7.4                          # @threadplane/langgraph
 @ag-ui/client              ^1.0.4                          # @threadplane/ag-ui
-@ag-ui/core                ^1.0.4                          # @threadplane/ag-ui
 ```
 
-Each package README lists that package's full peer set.
+See the [full Angular peer list](https://threadplane.ai/docs/angular/chat/getting-started/installation).
 
 ---
 
@@ -86,7 +95,7 @@ can be built and tested before a server, a graph, or an API key exists.
 ```typescript
 // app.config.ts — no server, no LLM, deterministic output
 import { ApplicationConfig } from '@angular/core';
-import { provideFakeAgent } from '@threadplane/langgraph';
+import { provideFakeAgent } from '@threadplane/angular/testing';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -98,10 +107,11 @@ export const appConfig: ApplicationConfig = {
 ```typescript
 // support-agent.component.ts
 import { Component } from '@angular/core';
-import { injectAgent } from '@threadplane/langgraph';
+import { injectAgent } from '@threadplane/angular';
 import { ChatComponent } from '@threadplane/angular/chat';
 
 @Component({
+  selector: 'app-root',
   imports: [ChatComponent],
   template: `<chat [agent]="agent" />`,
 })
@@ -120,22 +130,31 @@ Walkthrough: [Try without a backend](https://threadplane.ai/docs/angular/chat/ge
 
 ## One UI, two adapters
 
-When the UI works, point it at a real runtime. Only the provider changes — the
-component above is untouched, because `@threadplane/angular/chat` consumes the
-runtime-neutral `Agent` contract rather than any adapter type.
+Install the matching adapter above. In the application providers, replace
+`provideFakeAgent(...)` with one of these providers. The component stays the same.
 
 ```typescript
-// LangGraph Platform, or a local `langgraph dev` server
-import { provideAgent } from '@threadplane/langgraph';
+// LangGraph Platform or a local LangGraph dev server
+import { provideAgent } from '@threadplane/angular';
 
-provideAgent({ apiUrl: 'http://localhost:2024', assistantId: 'agent' });
+provideAgent({
+  createSession: (context) =>
+    import('@threadplane/langgraph').then(({ createSession }) =>
+      createSession({ apiUrl: 'http://localhost:2024', assistantId: 'agent', ...context })
+    ),
+});
 ```
 
 ```typescript
-// Any AG-UI-compatible endpoint
-import { provideAgent } from '@threadplane/ag-ui';
+// AG-UI endpoint
+import { provideAgent } from '@threadplane/angular';
 
-provideAgent({ url: 'http://localhost:8000/agent' });
+provideAgent({
+  createSession: (context) =>
+    import('@threadplane/ag-ui').then(({ createSession }) =>
+      createSession({ url: 'http://localhost:8000/agent', ...context })
+    ),
+});
 ```
 
 Which one to pick: [Choosing an adapter](https://threadplane.ai/docs/choosing-an-adapter).
@@ -143,6 +162,8 @@ Which one to pick: [Choosing an adapter](https://threadplane.ai/docs/choosing-an
 ---
 
 ## See it running
+
+[Watch Angular stream a reply](https://threadplane.ai/media/docs/streaming-angular.mp4) or [try the chat UI in your browser](https://threadplane.ai/chat).
 
 - [demo.threadplane.ai](https://demo.threadplane.ai) — the LangGraph demo:
   streaming, durable threads, interrupts, subagents, and generative UI.
@@ -154,13 +175,13 @@ Which one to pick: [Choosing an adapter](https://threadplane.ai/docs/choosing-an
 
 ## Packages
 
-Published packages follow a patch-only `0.0.x` release policy: no minor or major
-bump silently changes a lockfile.
+These are the packages used in the examples above. [Migrate from 0.3.7](https://threadplane.ai/docs/angular/chat/migrations/upgrading) to use the session provider.
 
 | Package | Purpose | License |
 |---|---|---|
 | `@threadplane/angular` | Angular: `provideAgent()` / `injectAgent()` and an `Agent` of Signals; the chat UI at `/chat` (`<chat>`, headless primitives, compositions, interrupts, subagents, generative UI) and the `@json-render/core`-backed render engine at `/render` | MIT |
 | `@threadplane/core` | The framework-neutral `AgentSession` contract every backend session implements | MIT |
+| `@threadplane/content` | Incremental Markdown and JSON documents and A2UI surface accumulation, shared by the UI bindings; installed as a peer of `@threadplane/angular` | MIT |
 | `@threadplane/langgraph` | LangGraph session: `createSession()` streams a LangGraph run into the session contract | MIT |
 | `@threadplane/ag-ui` | AG-UI session: `createSession()` bridges any `@ag-ui/client`-compatible backend into the same contract | MIT |
 | `@threadplane/a2ui` | A2UI protocol types, streaming parser, and dynamic-value resolver; pure TypeScript, no Angular dependency | MIT |
@@ -185,59 +206,51 @@ inside your design system.
 <p align="center">
   <img
     src="https://threadplane.ai/assets/arch-diagram.svg"
-    alt="Threadplane architecture: Angular Component → injectAgent() → StreamManager Bridge → LangGraph Platform, with signals returned reactively"
+    alt="Threadplane architecture: an Angular component calls injectAgent(), which reads a session created by the LangGraph or AG-UI package and returns its state as signals"
     width="100%"
   />
 </p>
 
-`provideAgent()` creates the agent's internal `BehaviorSubject`s at
-injection-context time — once, when the provider factory runs. `injectAgent()`
-retrieves the configured agent in any component. The `StreamManager` bridge (the
-only file that touches `@langchain/langgraph-sdk` internals) pushes stream events
-into those subjects. `toSignal()` converts each subject to an Angular Signal,
-also at construction time. Dynamic actions (`submit`, `stop`, `switchThread`)
-push into the existing subjects — no new subjects are ever created after
-construction. This architecture is required because `toSignal()` must be called
-in an injection context and cannot be called again later.
+Every backend speaks one contract: the `AgentSession` in `@threadplane/core`.
+A session is a snapshot you can read, a `subscribe()` for changes, and a handful of commands such as `submit()` and `stop()`.
+It has no Angular in it.
 
-The runtime-neutral `Agent` contract is the stability boundary between adapters
-and the chat surface. `@threadplane/angular/chat` consumes `Agent` — not
-`LangGraphAgent` — so swapping `@threadplane/langgraph` for
-`@threadplane/ag-ui` requires no changes to chat components or templates.
+`@threadplane/langgraph` and `@threadplane/ag-ui` each export a `createSession()` that builds one for their backend.
+`provideAgent({ createSession })` calls your factory once when the agent is built, and again for each thread it opens.
+The factory returns a Promise, so `import('@threadplane/langgraph')` loads the backend on demand and keeps it out of the initial bundle.
 
-**Reliability:** every pull request runs the "Library — lint / test / build" CI
-job across all packages. Testing uses `MockAgentTransport` to swap the transport
-layer, so `injectAgent()` itself never needs to be mocked — just substitute the
-transport.
+`injectAgent()` hands a component the session's snapshot fields as Angular Signals, plus its commands.
+`@threadplane/angular/chat` reads that `Agent` and never a backend type, so swapping LangGraph for AG-UI changes the factory and nothing in your components or templates.
+
+**Testing:** `provideFakeAgent()` from `@threadplane/angular/testing` provides the same injected agent over an in-memory session.
+When a test needs the real LangGraph session, pass a `MockAgentTransport` to `createSession()` and script the stream.
+You never need to mock `injectAgent()` itself.
 
 ---
 
 ## The Signals surface
 
-`injectAgent()` is the Angular counterpart to LangGraph's React `useStream()`
-hook, projected through the runtime-neutral `Agent` contract.
+`injectAgent()` returns the same members for every backend.
+A member the session doesn't report reads `undefined`, and an optional command the session lacks is `undefined` too, so check before you call it.
 
-| Capability | `injectAgent()` (Angular) | `useStream()` (React) |
-|---|---|---|
-| Streaming state as reactive primitives | Angular Signals | React state |
-| Messages signal | `messages()` | `messages` |
-| Loading state | `isLoading()` | `isLoading` |
-| Error state | `error()` | — |
-| Runtime-neutral status | `status()` — `'idle' \| 'running' \| 'error'` | partial |
-| Interrupt / human-in-the-loop | `interrupt()` (runtime-neutral) / `langGraphInterrupts()` (raw plural) | `interrupt` / `interrupts` |
-| Tool call progress | `toolCalls()` | `toolCalls` |
-| Branch / history | `branch()` / `history()` / `experimentalBranchTree()` | `branch` / `history` / `experimental_branchTree` |
-| Pending run queue | `queue()` | `queue` |
-| Subagent map and lookup | `subagents()` — `Signal<Map<string, Subagent>>` / `getSubagent(toolCallId)` | `subagents` / helper methods |
-| Reactive thread switching | `switchThread(id)` | prop |
-| Submit | `submit(values, opts?)` | `submit(values, opts?)` |
-| Stop | `stop()` | `stop()` |
-| Regenerate response | `regenerate(assistantMessageIndex)` | — |
-| Reload last submission | `reload()` | — |
-| Custom transport (for testing) | `MockAgentTransport` | mock fetch |
-| Angular `ResourceRef<T>` compatibility | Full duck-type parity | N/A |
-| Angular 20–22 Signals API | Native | N/A |
-| SSR / Server Components | Client-side only | React Server Components (React) |
+| Capability | `injectAgent()` |
+|---|---|
+| Messages | `messages()` |
+| Run status | `status()` — `'idle' \| 'running' \| 'error'` |
+| Error state | `error()` — a plain object with `kind`, `message` and `retryable` |
+| Tool call progress | `toolCalls()` |
+| Application state | `state()` |
+| Interrupts / human-in-the-loop | `interrupts()` and `resume(responses)` |
+| Subagents | `subagents()` |
+| Plan and token usage | `plan()` / `usage()` |
+| Message versions | `versions()` / `branch()` / `selectVersion(messageId, index)` |
+| Thread switching | `threadId()` / `switchThread(id)` / `isThreadLoading()` |
+| Submit | `submit(text)` or `submit({ message, state })` |
+| Stop | `stop()` |
+| Retry, regenerate and edit | `retry()` / `regenerate(messageId)` / `edit(messageId, content)` |
+| Custom events and lifecycle | `customEvents()` / `onCustomEvent(listener)` / `lifecycle` |
+| LangGraph only | `history()` / `checkpoints()` with `injectAgent<LangGraphSession>()` |
+| Rendering | Client-side only |
 
 ---
 

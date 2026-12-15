@@ -12,6 +12,8 @@ Prerequisites: Design of Algorithms, Algebra 2, Calculus 2, Probability and Stat
 
 [Additional Resources](resources.md) (Cheat Sheets, Vids, Reads, Books, Software, Datasets)
 
+[9 ML Algorithms in 75 Seconds: Linear Regression to an LLM](https://youtube.com/shorts/m1XRJZAoKzw?si=iHM71hxB8yCSqhNQ)
+
 ***
 
 <a name="syllabus">**Syllabus**</a>

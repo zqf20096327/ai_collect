@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.3%20Beta-1bd9ce?style=flat-square" alt="Version 1.3 Beta"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.5%20Beta-1bd9ce?style=flat-square" alt="Version 1.5 Beta"></a>
   <a href="docs/BETA_STATUS.md"><img src="https://img.shields.io/badge/status-beta-d6c247?style=flat-square" alt="Beta software"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-a38bd0?style=flat-square" alt="MIT license"></a>
   <a href="docs/PLATFORMS.md"><img src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux%20(source)-2b3740?style=flat-square" alt="Windows, macOS and Linux from source"></a>
@@ -19,8 +19,8 @@
 
 <p align="center">
   <a href="https://cutroom-studio.expo.app/"><strong>Website</strong></a> ·
-  <a href="https://github.com/VanoPeradze/cutroom/releases/download/v1.3-beta-20261212-editor2/CUTROOM-1.3-Beta-Windows-7904a45.zip"><strong>Windows ZIP</strong></a> ·
-  <a href="https://github.com/VanoPeradze/cutroom/releases/download/v1.3-beta-20261212-editor2/CUTROOM-1.3-Beta-combined-7904a45.zip"><strong>Mac ZIP</strong></a> ·
+  <a href="https://github.com/VanoPeradze/cutroom/releases/download/v1.5-beta-20261215-drafts1/CUTROOM-1.5-Beta-Windows-952e9de.zip"><strong>Windows ZIP</strong></a> ·
+  <a href="https://github.com/VanoPeradze/cutroom/releases/download/v1.5-beta-20261215-drafts1/CUTROOM-1.5-Beta-combined-952e9de.zip"><strong>Mac ZIP</strong></a> ·
   <a href="docs/USER_GUIDE_EN.md">User guide</a> ·
   <a href="docs/README_HE.md">Hebrew README</a>
 </p>
@@ -33,11 +33,21 @@
 
 ## What's new
 
-**December 2026 Pro editor beta.** Switch between lightweight editing proxies and original footage, link media in place, and tailor the workspace with saved panel layouts. Roll and Slide are available on the Pro timeline. Preview LUTs live and check color with scopes. [12 December beta and checks](https://github.com/VanoPeradze/cutroom/releases/tag/v1.3-beta-20261212-editor2).
+**1.5 Beta** lets you hear what a saved draft would leave out. Open the draft review, choose **Left out** or **New**, then **Play all**. Return to **Draft** to hear the proposed passages. These previews use source A in recording order. Your current edit stays in place until you apply the draft. [See the same recording in all three views](https://cutroom-studio.expo.app/#compare).
 
-[![Real CUTROOM Pro Edit workspace with RGB Parade, two tracks and picture-in-picture](website/public/assets/cutroom-pro-rgb-20261212.png)](website/public/assets/cutroom-pro-rgb-20261212.png?raw=1)
+**Audio** lets you level a quiet mic without changing the next cut. In **Audio**, set a clip's level and fades, or detach the sound from an added video to trim it separately. **Export** flags gaps you can jump to before rendering.
 
-Real December beta capture, using original synthetic demonstration footage. [See the same edit in Clips, with two manually saved ranges](website/public/assets/cutroom-composed-clips-20261212.png?raw=1). The gallery below keeps its original capture dates.
+Before you try another cut, save a named version from **Projects**. Restoring a version reuses your recordings. Keep the original files and a separate backup. [See the path to 2.0](docs/EDITOR_ROADMAP.md).
+
+**Choose what you hear.** Open **Audio** and look under **Sound at playhead**. Keep your mic on A, bring in B for a single highlight, or mute an added video while the music continues. **Auto** restores the default for that source clip.
+
+**Check the cut.** Press **Shift+P** to play across the nearest cut and return to it. Use **Previous** and **Next** in **Clip tools** to review the sequence. Saved AI proposals show matching transcript excerpts from source A. [15 December beta and checks](https://github.com/VanoPeradze/cutroom/releases/tag/v1.5-beta-20261215-drafts1).
+
+**December 2026 Pro editor beta.** Switch between lightweight editing proxies and original footage, link media in place, and tailor the workspace with saved panel layouts. Roll and Slide are available on the Pro timeline. Preview LUTs live and check color with scopes.
+
+[![Real CUTROOM Pro Edit workspace with RGB Parade, two tracks and picture-in-picture](https://github.com/VanoPeradze/cutroom/blob/master/website/public/assets/cutroom-pro-rgb-20261212.png?raw=true)](https://github.com/VanoPeradze/cutroom/blob/master/website/public/assets/cutroom-pro-rgb-20261212.png?raw=true)
+
+Real December beta capture, using original synthetic demonstration footage. [See the same edit in Clips, with two manually saved ranges](https://github.com/VanoPeradze/cutroom/blob/master/website/public/assets/cutroom-composed-clips-20261212.png?raw=true). The gallery below keeps its original capture dates.
 
 **Clips follow your edit.** Set up your camera and screen in **Layout**, then open **Clips → My edit**. Suggested clips use the edited timeline, not just the raw recording. If you've arranged a stacked 9:16 layout, the clip preview and MP4 show both sources where both are present.
 
@@ -126,8 +136,8 @@ These ten views show the main editing windows. [Open the original Clips screensh
 
 | Platform | Download | Launcher |
 | --- | --- | --- |
-| **Windows** | [Windows ZIP](https://github.com/VanoPeradze/cutroom/releases/download/v1.3-beta-20261212-editor2/CUTROOM-1.3-Beta-Windows-7904a45.zip) | **START CUTROOM.bat** |
-| **macOS** | [Mac ZIP](https://github.com/VanoPeradze/cutroom/releases/download/v1.3-beta-20261212-editor2/CUTROOM-1.3-Beta-combined-7904a45.zip) | **START CUTROOM.command** |
+| **Windows** | [Windows ZIP](https://github.com/VanoPeradze/cutroom/releases/download/v1.5-beta-20261215-drafts1/CUTROOM-1.5-Beta-Windows-952e9de.zip) | **START CUTROOM.bat** |
+| **macOS** | [Mac ZIP](https://github.com/VanoPeradze/cutroom/releases/download/v1.5-beta-20261215-drafts1/CUTROOM-1.5-Beta-combined-952e9de.zip) | **START CUTROOM.command** |
 
 1. Extract the entire ZIP into a fresh folder. Keep **App**, **START HERE.html** and the launcher together.
 2. Open the launcher beside **App** and let setup finish. In a combined ZIP, open **windows** or **mac** first.
@@ -205,7 +215,7 @@ See the [platform guide](docs/PLATFORMS.md) for exact prerequisites, commands an
 
 ## Beta status
 
-CUTROOM 1.3 Beta is beta software. Start with a short recording, keep your originals, and review captions, AI selections, synchronization, sound and the exported MP4 before publishing. AI drafts need your review; the default YouTube cleanup keeps your recording's order.
+CUTROOM 1.5 Beta is for testing. Start with a short recording, keep your originals, and review captions, AI selections, synchronization, sound and the exported MP4 before publishing. The default YouTube cleanup keeps your recording's order.
 
 With two recordings, confirm that both sources show the same moment. A camera appears only where its track has footage. Added media and custom text do not generally follow source reordering; **Together → Close gaps** moves them with the edit. Saved transcript-caption corrections follow surviving source speech. See [timeline controls and limits](docs/INDEPENDENT_TRACKS.md).
 

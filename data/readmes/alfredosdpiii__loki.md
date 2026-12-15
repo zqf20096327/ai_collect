@@ -492,7 +492,7 @@ git add .loki .agents/hooks.json .claude .codex .factory .pi .omp .ruff.toml .ox
 git commit -m "Add Loki"
 ```
 
-For JS/TS projects, install Oxlint with `npm i -D oxlint @oxlint/plugins`. Antigravity (`agy`), Claude Code, and OMP load hooks automatically; Codex asks you to approve them via `/hooks`; Pi asks you to trust the project.
+For JS/TS projects, install Oxlint with `npm i -D oxlint`. Antigravity (`agy`), Claude Code, and OMP load hooks automatically; Codex asks you to approve them via `/hooks`; Pi asks you to trust the project.
 
 **4. Run on-demand CLI checks:**
 
@@ -578,7 +578,7 @@ Every recording below is real `loki` output (`docs/demo/record-scenarios.sh`).
 
 ### Oxlint + `landmines` + `anti-slop` (TypeScript and React)
 
-For JS/TS repos, `loki init` installs four vendored Oxlint plugin suites into `.loki/oxlint/` with no npm packages required beyond `oxlint` and `@oxlint/plugins`:
+For JS/TS repos, `loki init` installs four vendored Oxlint plugin suites into `.loki/oxlint/` with no npm packages required beyond `oxlint` (a vendored `.loki/oxlint/oxlint-shim.ts` stands in for `@oxlint/plugins`):
 
 - **`anti-slop` (25 rules):** extends [dmmulroy/anti-slop](https://github.com/dmmulroy/anti-slop) with `no-json-parse-cast`, `no-silent-catch-fallback`, `no-boolean-flag-params`, `no-pass-through-wrapper`, `no-barrel-reexport-star`, `no-dynamic-delete`, `no-type-predicate-without-check`, and `no-direct-use-effect`.
 - **`anti-slop-effect` (5 rules):** `no-manual-effect-error-tag`, `no-manual-tag-comparison`, `no-manual-tagged-construction`, `no-service-constructor-imports`, `prefer-effect-match`.
@@ -615,7 +615,9 @@ Policy lives in `.loki/loki.json` and is read from the committed base:
 
 | Setting | Default | Effect |
 | --- | --- | --- |
-| `typescript_check` | on when `tsconfig.json` exists | `false` disables it; `true` blocks on setup errors |
+| `typescript_check` | on when `tsconfig.json` exists | `false` disables it; `true` blocks on setup errors. Solution configs (`"files": []` with `references`) check every referenced project |
+| `typescript_timeout_secs` | 12 in hooks | Seconds the TypeScript check may run (1 to 600); overrides `LOKI_HOOK_TIMEOUT` |
+| `LOKI_HOOK_TIMEOUT` | 20 | Seconds a hook may run (1 to 600); when set, the TypeScript check uses it instead of its 12-second cap |
 | `slop.block` | `true` from `loki init` | Blocks writes that introduce new CC hotspots, `cc-gauge` violations, clones, or import cycles |
 | `pre_write` | `"security"` from `loki init` (`"strict"` if omitted) | `"security"` enforces only Tier-0 security, secrets, protected paths, and shell-writes in `PreToolUse`, running quality/complexity in `PostToolUse` + `Stop`; `"strict"` blocks all rules before write (`LOKI_PRE_WRITE` overrides) |
 | `slop.exclude` | `[]` | Extra globs excluded from slop checks (tests and `fixtures/`/`testdata/` are excluded automatically) |

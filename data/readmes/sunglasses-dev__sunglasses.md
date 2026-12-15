@@ -764,6 +764,8 @@ print(result.latency_ms)   # milliseconds; grows with input length
 
 `SunglassesEngine.scan_file()` returns the engine's own `decision`. For a file that could not be read all the way through it can be `allow` while `is_clean` and `inspection_complete` are `False`, so check `is_clean` before you call a file clean.
 
+A `decision` of `allow_redacted` means the text is allowed with a finding at low or review level and nothing is removed from it, and `block` and `quarantine` are answers to your code, because the library stops nothing by itself. The daily report counts block and quarantine decisions on scans with pattern findings, lists scans that only hit a time limit under Not fully inspected, and records no downstream outcome.
+
 ### Connect the MCP server
 
 The simplest start is `sunglasses-mcp`, the script `pip install sunglasses` puts next to your Python. A desktop client may not use the same PATH as your terminal, so set `command` to the absolute path of that script. In a virtual environment that is `/absolute/path/to/.venv/bin/sunglasses-mcp`, with `args` set to `[]`. The root `mcp.json` is the fallback: it sets `command` to `python3` and `args` to a short start-up line that runs the same server without putting the current folder on Python's import path. Set `command` to the absolute path of the Python that has Sunglasses installed and keep `args` as it is. Starting the server with `python -m sunglasses.mcp` in a folder you do not trust puts that folder first on the import path, so use the script or the start-up line there. CI runs on Linux. Windows is not supported. Proxy, doctor, receipts, install, uninstall and init refuse to run there, and scan is untested.
@@ -845,7 +847,7 @@ Both runs print which engine they measured. `--installed` refuses to run when th
 
 Labeled dataset shipped in this repo. It holds 38 real agent input attacks (positives) + 77 famous open source READMEs (react, kubernetes, numpy, ollama…) that must stay clean (negatives). No randomness, no network, no LLM judge (same clone + same command → byte identical results, sealed by a SHA-256 of the metrics block).
 
-| Metric (v0.6.36) | Value |
+| Metric (v0.6.37) | Value |
 |--------|-------|
 | Precision | 86.1% |
 | Recall | 97.4% (37/38) |
@@ -1215,6 +1217,9 @@ sunglasses install github --config ~/some/other.json
 # Put it back. Byte-for-byte when the file has not changed since.
 sunglasses uninstall github
 
+# If you installed with --config, name the same file to put it back.
+sunglasses uninstall github --config ~/some/other.json
+
 # Ask what is actually wired. Reads ./.mcp.json and ~/.claude.json.
 sunglasses doctor
 
@@ -1229,7 +1234,7 @@ sunglasses doctor --json
 not yet prove that one of your wrapped routes mediates anything, and it says so on
 every run.** It reads your config, classifies each entry `WRAPPED` / `DIRECT` /
 `UNVERIFIED` against the recorded entry point and its digest, and names every
-source it could not open instead of omitting it. It then starts the proxy in
+source it could not open instead of omitting it. Each server line also carries one word read from the entry's own text (`version named`, `no version named`, `remote`, `local program` or `cannot tell`), the file and the key it sits under; no server of yours is started to learn it and no traffic is seen. An entry with a URL and no command is `remote`; one that holds a command and a URL is judged by its command. `local program` means a program on this machine is started and says nothing about what that program fetches; a shell or interpreter given code, a program that fetches what it runs, a program that runs a child command (`xargs`, `find -exec`, `ssh`), a program handed the name of a launcher and a command written as one string are `cannot tell`. It then starts the proxy in
 front of the bundled echo server, in a private temporary folder, and checks five
 things. The proxy answers `initialize`; the request bytes reach the server
 unchanged; a withheld reply has the documented shape; replies come back inside
@@ -1242,10 +1247,10 @@ verifiable)**, because no route of yours has been verified.
 ```
   Self-test PASSED deadline 20 ms measured against a 2250 ms bound
     self-test passed; no route to verify
+    The scanner needs no wrapped server. Run sunglasses scan <file> on any file.
 
   Servers
     DIRECT     notes  (config)
-
   ROUTE_UNVERIFIED  exit 3
 ```
 
@@ -1311,8 +1316,8 @@ nothing rather than writing bytes it cannot verify.
 not exist and it refuses, naming the file.
 
 ```
-SUNGLASSES install failed — cannot read /path/to/.mcp.json: [Errno 2] No such file or directory
-target: /path/to/.mcp.json
+SUNGLASSES install failed — no MCP config file was found at /path/to/.mcp.json. This command changed nothing.
+run it in the folder that holds your project's .mcp.json, or name the file with --config <path>
 ```
 
 A client's server list is that client's file. Creating one from a guess would

@@ -61,6 +61,28 @@
 - The Geometric SMOTE algorithm. It is a geometrically enhanced drop-in replacement for SMOTE, that handles numerical as well as
 categorical features.
 
+- Simplicial SMOTE and its borderline and ADASYN variants, which generate samples inside the simplices of the minority
+  neighborhood graph instead of only on its edges.
+
+- Generative oversampling with `GenerativeOverSampler`, which draws the samples of each class from a generative model,
+  with a conditional GAN, ForestFlow, and adversarial random forests, the overlap class, and a memorization check.
+
+- Curated oversampling with `CuratedOverSampler`, which keeps only the synthetic samples of any oversampler that an
+  estimator trained on the real data assigns to their class confidently, after Curated LLM.
+
+- LLM tabular oversampling with `LLMTabularOverSampler`, which prompts a caller-supplied LLM with class-balanced rows
+  written as CSV, with categorical values mapped to unique tokens, and keeps the generated rows that pass a schema
+  validation, after EPIC.
+
+- Text oversampling with `TextOverSampler`, which asks a pluggable generator, such as `PromptGenerator` with a
+  caller-supplied LLM, for new texts of a class and keeps only those its filters accept.
+
+- Prompt optimization with `TextualGradientOptimizer`, which rewrites the prompt of an LLM generator from the recall of
+  its class on held-out real data, after TextGrad, for both text and tabular LLM oversampling.
+
+- Oversampling of text in the embedding space of a frozen encoder with `EmbeddingOverSampler`, and the experimental
+  `InterpolationGenerator`, which decodes synthetic embeddings to text for `TextOverSampler`.
+
 - Regression oversampling with `RegressionOverSampler`, which converts any oversampler into one that oversamples the rare
   values of a continuous target.
 
@@ -94,7 +116,7 @@ pip install imbalanced-learn-extra[som]
 All the classes included in `imbalanced-learn-extra` follow the [imbalanced-learn] API using the functionality of the base
 oversampler. Using [scikit-learn] convention, the data are represented as follows:
 
-- Input data `X`: 2D array-like or sparse matrices.
+- Input data `X`: 2D array-like or sparse matrices, or a 1D sequence of strings for the text samplers.
 - Targets `y`: 1D array-like.
 
 The oversamplers implement a `fit` method to learn from `X` and `y`:
@@ -108,6 +130,11 @@ They also implement a `fit_resample` method to resample `X` and `y`:
 ```python
 X_resampled, y_resampled = clustering_based_oversampler.fit_resample(X, y)
 ```
+
+Oversampling is not always the right tool for imbalanced data. For strong classifiers, tuning the decision threshold
+often works as well and keeps the predicted probabilities calibrated. The section
+[When to oversample](https://georgedouzas.github.io/imbalanced-learn-extra/overview/user_guide/#when-to-oversample) of
+the user guide says when to use the samplers of this package and when to tune the threshold instead.
 
 ## Citing `imbalanced-learn-extra`
 
@@ -159,6 +186,18 @@ Publications using Geometric-SMOTE:
 - Camacho, L., Douzas, G., Bacao, F. (2022). Geometric SMOTE for regression.
   Expert Systems with Applications, 193, 116387.
   <https://doi.org/10.1016/j.eswa.2021.116387>
+
+Publication of the conditional GAN oversampler:
+
+- Douzas, G., Bacao, F. (2018). Effective data generation for imbalanced learning using conditional generative
+  adversarial networks. Expert Systems with Applications, 91, 464-471.
+  <https://doi.org/10.1016/j.eswa.2017.09.030>
+
+Publication of Simplicial SMOTE:
+
+- Kachan, O., Savchenko, A., Gusev, G. (2025). Simplicial SMOTE: Oversampling Solution to the Imbalanced Learning
+  Problem. Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining.
+  <https://doi.org/10.1145/3690624.3709268>
 
 ## User Support
 

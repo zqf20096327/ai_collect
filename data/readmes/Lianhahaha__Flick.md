@@ -2,30 +2,112 @@
 
 # Flick
 
-**A working prototype of an AI 2D animation agent: script → voice → lip-sync → animated MP4.**
+**An agent that turns a brief into a finished animated short: story, acting, voices, music, picture.**
 
 [![CI](https://github.com/Lianhahaha/Flick/actions/workflows/ci.yml/badge.svg)](https://github.com/Lianhahaha/Flick/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-7A6BFF)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/Lianhahaha/Flick?label=release)](https://github.com/Lianhahaha/Flick/releases/latest)
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB)
-![Node](https://img.shields.io/badge/node-22.18%2B-339933)
-![Status: prototype](https://img.shields.io/badge/status-prototype-F59E0B)
+![Node](https://img.shields.io/badge/node-22%2B-339933)
 
-![A rig-c character composited into an anime-cel street shot](docs/assets/rig-c-scene.jpg)
+[![Night Shift: the monster under the bed, the thing in the wardrobe, and the hand he never touched](docs/assets/night-shift.jpg)](films/night-shift/night-shift.mp4)
 
-Flick is an open-source prototype of an AI 2D animation agent. It turns a
-reference video and a brief into a plan, characters, shots, and an MP4 — with
-two character paths: **code-drawn anime-cel** and **rig-c skeletal rigs**.
+**[Watch "Night Shift"](films/night-shift/night-shift.mp4)** (69 s, vertical, sound on). The monster under Maya's bed has
+spent her whole childhood protecting her from something worse, and is certain she never knew. Every frame, voice,
+note and sound effect is generated on a laptop by the code in this repo. No stock assets, no video model.
 
-The reference video drives motion, camera, cutting and pacing. The drawing
-language comes from a locked art-direction preset, not from the agent guessing.
+```bash
+python -m flick setup     # voice models, about 950 MB, once
+python -m flick web       # open the studio in your browser and type an idea
+```
 
-[Watch the 4-second rig clip](rig-demo/rig-walk.mp4) ·
-[Build the rig](rig-demo/README.md) ·
-[How it works](docs/architecture.md) ·
-[Art pipeline](docs/ART-PIPELINE.md)
+## The studio in your browser
+
+[![A finished film in the studio, with its shots underneath and its script beside it](docs/assets/web.jpg)](docs/web.md)
+
+`python -m flick web` opens the studio at `http://127.0.0.1:4747`. Pip, a little clay actor, plays whatever the agent is doing:
+typing the script, singing the voices, building the set, watching it back, painting the frames.
+
+- **Type an idea, press Make film.** The script appears as it is written, then the frames, with the percent and minutes left.
+- **Change it by talking,** or click a line in the script, rewrite it, pick a feeling and have it recorded again. That last one
+  needs no model at all. Every change can be taken back.
+- **Any agent, any model.** Claude Code, Codex or OpenCode, each with the models your account offers and how hard they think.
+- **Your account or your key.** Sign in from Settings, or paste an API key, and choose which one pays.
+
+It runs on your computer and only your computer can reach it. [More about it](docs/web.md).
+
+## The studio in a terminal
+
+`python -m flick` opens a conversation, like a coding agent, except that it makes films. Type an idea and watch it being
+written, recorded, staged and rendered. Then keep talking: *"make her sadder in shot two"*, *"why did you cut there?"*
+
+- **Your own plan, your choice of model.** It runs on Claude Code, Codex or OpenCode, whichever is installed. `/model` lists
+  the models your account offers, and then the effort levels that model takes (low, medium, high, xhigh, max).
+- **It never goes quiet.** You see searches, edits and answers as they happen. Type ahead while it works; Ctrl-C stops it
+  and `/resume` carries on.
+- **A progress bar that means it.** 56% means 56% of the time has passed. It learns how long each step takes on your machine
+  with your model, and every run ends by telling you how far off it was.
+- **Formats.** `/format` picks story, explainer, facts, myth, history, comedy, horror, lesson or ad. Each has its own
+  rules; the factual ones look their claims up and show the sources.
+- **Connectors.** `/connect` lets the writer use an MCP server you have already set up in your agent.
+- **Nothing is lost.** Every change is checked before it is kept, and `/undo` takes it back.
+
+## How it works
+
+```text
+         +-> record the voices --------------------+
+write -> |                                         +-> look again -> render
+         +-> stage the film -> look at the frames -+
+```
+
+Measured on a laptop (Ryzen 7 4800H, RTX 3050) with Claude Opus, one run each: a 24-second story at `--pace fast` took
+**4m 05s**, and a 33-second researched explainer at `balanced` took **8m 20s**. The percentage was off by 3 to 4 points on
+average, and the time left by 12 to 15% of the run, with little or no history to learn from.
+
+- **Story first.** A writer pitches, a separate critic chooses, and a linter enforces what keeps viewers: words within
+  1.5 s, a planted turn, contrast between lines, silence around the big moment. [The writing guide](flick/guides/writing.md).
+- **Acted, not read.** Fifteen emotions, each with its own reference performance in the character's voice. Every line is
+  transcribed and scored for wrong words, flat pitch and croaking, and read again until a take is good. All voices are synthetic.
+- **The performance is the clock.** Picture, lip-sync, captions, music and effects are cut to the recorded voices, so
+  nothing drifts when a line changes.
+- **Music that knows the story.** Scored to each shot's mood from one recurring theme. Synthesised, so nothing to license.
+- **Real characters.** Clay-like bodies that deform, fur, wet eyes that act, hands that hold. Depth of field, bloom,
+  motion blur. `--look blocks3d` builds everything from square blocks, with drawn faces; `--look cel2d` gives flat colour and ink lines.
+- **A stage that is ready.** Actors, sets, props, lights, cameras and motion graphics exist already. The director gives orders to
+  them in a short plan that is checked before a frame is drawn. [The blocking guide](flick/guides/blocking.md).
+- **It looks at its own work.** The director sees contact sheets of its film and corrects them before the final render.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `python -m flick web` | The studio in your browser. `--port`, `--no-open` |
+| `python -m flick` | The studio in a terminal: talk, choose models, change films |
+| `python -m flick make "brief"` | One film without the conversation. `--format`, `--seconds`, `--aspect`, `--look`, `--pace fast\|balanced\|best`, `--agent`, `--model`, `--effort`, `--connect` |
+| `python -m flick models` | The models your plan offers, and their effort levels |
+| `python -m flick make --resume <film>` | Continue a film that stopped |
+| `python -m flick lint <film>` | Check a screenplay's structure and story |
+| `python -m flick voice <film>` | Record voices, cut the timeline, mix and master the sound |
+| `python -m flick stills <film> [--at 1,4.2]` | Contact sheet of any moments |
+| `python -m flick render <film> [--draft]` | Render the MP4 |
+| `python -m flick preview <film>` | Open frames in a browser |
+| `python -m flick doctor` | What is installed and what is missing |
+
+**You need** Python 3.10+, Node.js 22+, FFmpeg, espeak-ng, Chrome or Chromium, `pip install -r requirements.txt`, and
+[Claude Code](https://claude.com/claude-code), OpenCode or Codex for the agent. Codex support follows its published protocol but has
+not been run against a live Codex yet. A GPU is strongly recommended. Rhubarb is optional
+and improves lip-sync. Developed on Linux; macOS and Windows should work but are not tested yet.
+
+A film is a folder: `screenplay.json` (the story), `staging.json` (the direction) and `scene.js` (only for what the stage cannot do). Edit either by
+hand and re-run one command. [`films/night-shift/`](films/night-shift/) is staged entirely in code.
 
 ---
+
+# The ReelMimic toolchain
+
+Everything below is Flick's earlier path, which still works: patches that extend
+[ReelMimic](https://github.com/edenfunf/reelmimic) to recreate the motion of a reference video. The film engine above
+does not need it.
 
 **New here?** Read [QUICKSTART.md](QUICKSTART.md) for the five-minute version.
 
@@ -138,6 +220,8 @@ licensing boundaries.
 ## Repository layout
 
 ```text
+flick/                         the film engine and agent (python -m flick)
+films/night-shift/             the showcase film: screenplay, cast, room, direction
 QUICKSTART.md                  the short version: build the rig demo in five minutes
 voice/
   tts_lipsync.py               Piper + Rhubarb CLI (generic; no sample character)
@@ -258,12 +342,12 @@ fetches them. See [NOTICE.md](NOTICE.md) and [third_party/](third_party/).
 
 ## Status and limits
 
-This is a prototype, not a finished animation studio. It proves the hard part:
-a 2D character can walk, talk, and speak with synchronized mouth shapes. It does
-not yet have a screenplay schema, multi-character dialogue, a timeline editor,
-or ReelMimic's full production/review loop wired to the voice track.
+- English only. Emotional Filipino voices need a different voice model.
+- `make` is only as good as the model behind it, and staging a film takes it a while. Read the screenplay before you
+  let it stage: `films/<name>/screenplay.json` is plain JSON, and a better story is the cheapest upgrade there is.
+- There is no timeline editor.
 
-See [docs/roadmap.md](docs/roadmap.md) for the next milestones.
+See [docs/roadmap.md](docs/roadmap.md) for what is next.
 
 ## Documentation
 

@@ -8,8 +8,7 @@
 
 <p>
   <a href="https://pypi.org/project/moltskin/"><img src="https://img.shields.io/pypi/v/moltskin?style=flat-square&color=16a34a&label=PyPI" alt="PyPI moltskin"></a>
-  <a href="https://github.com/yushui2022/Moltskin-Browser/actions/workflows/ci.yml"><img src="https://github.com/yushui2022/Moltskin-Browser/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/yushui2022/Moltskin-Browser/releases/tag/v1.0.7"><img src="https://img.shields.io/badge/Release-v1.0.7-2563eb?style=flat-square" alt="Release v1.0.7"></a>
+  <a href="https://github.com/yushui2022/Moltskin-Browser/releases/tag/v1.0.10"><img src="https://img.shields.io/badge/Release-v1.0.10-2563eb?style=flat-square" alt="Release v1.0.10"></a>
   <img src="https://img.shields.io/badge/Chromium-159.0.8154.59_(10_Orthogonal_C%2B%2B_Patches)-0f172a?style=flat-square" alt="Chromium 159.0.8154.59">
   <img src="https://img.shields.io/badge/OS-macOS_arm64_%7C_Windows_x64_%7C_Linux_x86__64-475569?style=flat-square" alt="OS">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-16a34a?style=flat-square" alt="MIT License"></a>
@@ -20,8 +19,10 @@
 </p>
 
 <p>
+  <a href="#why-moltskin--v109-highlights">Highlights</a> ·
+  <a href="#how-moltskin-compares">Comparison</a> ·
   <a href="#mcp--cdp-for-ai-agents--developers-pip-install-moltskin">MCP / CDP (<code>pip install</code>)</a> ·
-  <a href="#downloads-v107">Desktop Downloads</a> ·
+  <a href="#downloads-v109">Desktop Downloads</a> ·
   <a href="#verification--reproducible-acceptance">Self-Verify (1 min)</a> ·
   <a href="#quick-start">Quick Start</a> ·
   <a href="docs/BENCHMARKS.md">Benchmarks</a> ·
@@ -41,6 +42,28 @@
 <p align="center">
   <img src="docs/screenshots/product-showcase.png" width="100%" alt="Moltskin desktop control panel and multi-profile browser workspace">
 </p>
+
+## Why Moltskin? — `v1.0.10` Highlights
+
+| Pillar | What Ships Out of the Box |
+| :--- | :--- |
+| **Patched Chromium `159` Kernel (`38/38`)** | 10 orthogonal C++ patches (`0001`–`0010`, `101` upstream files, `+5,887/-79` diff lines) — BrowserScan `100%`, CreepJS `0% Headless / 0% Stealth`, `rebrowser-bot-detector 16/16`, and `20/20` multi-surface parity. |
+| **300+ OS Factory Fonts + Per-Window Variation** | Blocks host user-font leaks *without* collapsing into suspicious ~50-font minimal buckets (`macOS 300+129`, `Windows 92+210`, `Linux 34+21`) — real-world BrowserScan reports `313–331` authentic macOS fonts with unique per-profile hashes. |
+| **11,474 Coherent Hardware Pool (`0` Collisions)** | `5,964` macOS Apple Silicon (`M1`–`M5 Max`, 15 OS builds, 17 displays) + `5,510` Windows x64 (`14` Intel/NVIDIA/AMD GPUs, 5 Chrome Client Hint versions) using market-share weights & **sampling without replacement** (`0` collisions across 567 macOS & 1,000 Windows profiles). |
+| **Global Template + 2,000-Row Safe Migration** | Configure coherent random hardware + fixed anti-detect recipe once across Single Create, Batch Create, and Table Import (Excel / CSV / JSON / AdsPower / BitBrowser) with `external_id` idempotent retries and per-row transactions. |
+| **Dual-Mode AI Control (`auto` · `fast` / `human`)** | `119–152 ms` fast form pipeline on normal pages, automatic Fitts/Bézier biometric telemetry on social & high-risk sites; native zero-`Runtime.enable` MCP (`63` tools), `moltskin-browser` CLI, and 3-line CDP drop-in for Playwright / `browser-use` / Stagehand. |
+| **Local-First Security & Instant Native UX** | Fail-closed macOS Keychain / Windows DPAPI master keys (never silently downgrades to plaintext), `122–249 ms` non-blocking direct-IP startup (`direct_ip_probe_enabled` toggle), and native macOS instant quit on last window close (`105–206 ms`). |
+
+### How Moltskin Compares
+
+| Capability | **Moltskin (`MIT`)** | Closed-Source Anti-Detect Browsers | Stock Playwright / Puppeteer / Chrome |
+| :--- | :---: | :---: | :---: |
+| **Auditable Source & 100% Local Data** | Full MIT source + local SQLite WAL & OS Keychain/DPAPI | Proprietary binaries; cloud-first sync & telemetry | Open-source automation, no profile vault/proxy suite |
+| **Kernel-Level Anti-Detect Patching** | 10 orthogonal C++ patches on Chromium `159` (`38/38` probes) | Closed kernel forks or JS overrides (unverifiable) | Stock Chrome (`webdriver`, `Runtime.enable`, font/WebGL leaks) |
+| **Hardware Pool & Font Differentiation** | `11,474` dual-OS coherent pool (no-replacement) + `300+` seeded fonts | Varies by vendor; often opaque or repetitive presets | Single host machine fingerprint across all tabs |
+| **AI Agent & MCP Control** | Built-in `63`-tool MCP, `moltskin-browser` CLI & `auto` fast/human engine | Limited REST/RPA; no native zero-`Runtime.enable` MCP | Requires custom stealth plugins & manual humanization |
+| **Bulk Migration & Idempotency** | Up to `2,000` rows/batch, `external_id` safe retry, global random template | Often gated behind paid team/enterprise tiers | DIY scripting required |
+| **Licensing & Cost** | **Free & MIT Open-Source** (unlimited local profiles) | Per-profile / per-seat monthly SaaS subscription | Free automation library |
 
 > **Project Stage, Intended Use & Built-In Safeguards (`Beta`)**: Moltskin is designed for **authorized multi-region brand/store management, agency client workspace isolation, localization QA, privacy isolation, and sandboxed AI agent workflows**. It ships with **default human-approval gates** before publish/submit actions, **zero built-in CAPTCHA solving or bypasses**, **optional** local credential storage (you can keep using 1Password / hardware keys), and **zero cloud telemetry**. Users are responsible for complying with local laws and target platform Terms of Service. Moltskin has not yet undergone an independent third-party security audit; see [chromium/fingerprint-coverage.md](chromium/fingerprint-coverage.md), [chromium/UPSTREAM_SLA.md](chromium/UPSTREAM_SLA.md), and [SECURITY.md](SECURITY.md).
 
@@ -68,19 +91,19 @@ Use Moltskin directly as a **profile-isolated stealth Chromium backend** for cod
 
 > Looking for the visual multi-account desktop workspace, proxy pool, and built-in AI Control Center? Download the desktop app right below.
 
-## Downloads (`v1.0.7`)
+## Downloads (`v1.0.10`)
 
 Desktop builds ship with Chromium `159.0.8154.59` bundled out of the box across **macOS Apple Silicon (`arm64`)**, **Windows (`x64`)**, and **Linux (`x86_64`)**.
 
-### Desktop App (`v1.0.7` · Chromium `159.0.8154.59` Built-In)
+### Desktop App (`v1.0.10` · Chromium `159.0.8154.59` Built-In)
 
 | Platform | Package | Direct Download | Notes & Checksums |
 | :--- | :--- | :--- | :--- |
-| **macOS (`arm64`)** | Apple Silicon `.dmg` (`v1.0.7`) | [`Moltskin-1.0.7-macOS-arm64.dmg`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.7/Moltskin-1.0.7-macOS-arm64.dmg) | Developer ID signed & Apple-notarized (`37/37` C++ capabilities) · [`.sha256`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.7/Moltskin-1.0.7-macOS-arm64.dmg.sha256) |
-| **Windows (`x64`)** | Installer `.exe` (`v1.0.6`) | [`Moltskin-1.0.6-Setup-x64.exe`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.6/Moltskin-1.0.6-Setup-x64.exe) | Windows 10/11 Inno Setup 6 installer (`v1.0.7` pending Windows build) · [`SHA256SUMS.txt`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.6/SHA256SUMS.txt) |
-| **Windows (`x64`)** | Portable `.zip` (`v1.0.6`) | [`Moltskin-1.0.6-Windows-x64.zip`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.6/Moltskin-1.0.6-Windows-x64.zip) | Extract to ASCII path & run `Moltskin.exe` (`v1.0.7` pending Windows build) · [`SHA256SUMS.txt`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.6/SHA256SUMS.txt) |
-| **Linux (`x86_64`)** | Ubuntu / Debian `.deb` (`v1.0.4`) | [`Moltskin-1.0.4-Linux-x64.deb`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.4/Moltskin-1.0.4-Linux-x64.deb) (`175 MB`) | Self-contained CPython 3.12 + Chromium `159` + AppArmor sandbox (`v1.0.7` pending Linux build) · [`SHA256SUMS-linux.txt`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.4/SHA256SUMS-linux.txt) |
-| **Linux (`x86_64`)** | Portable `.tar.gz` (`v1.0.4`) | [`Moltskin-1.0.4-Linux-x64.tar.gz`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.4/Moltskin-1.0.4-Linux-x64.tar.gz) (`249 MB`) | Extract & run `./moltskin` · [`SHA256SUMS-linux.txt`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.4/SHA256SUMS-linux.txt) |
+| **macOS (`arm64`)** | Apple Silicon `.dmg` (`v1.0.10`) | [`Moltskin-1.0.10-macOS-arm64.dmg`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.10/Moltskin-1.0.10-macOS-arm64.dmg) | Pure Open-Core · Developer ID signed & Apple-notarized (`38/38` C++ capabilities · zero-plaintext cookies & rollback safety) · [`.sha256`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.10/Moltskin-1.0.10-macOS-arm64.dmg.sha256) |
+| **Windows (`x64`)** | Installer `.exe` (`v1.0.8`) | [`Moltskin-1.0.8-Setup-x64.exe`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.8/Moltskin-1.0.8-Setup-x64.exe) | Windows 10/11 Inno Setup 6 installer (`37/37` C++ capabilities; `v1.0.10` pending Windows build) · [`SHA256SUMS.txt`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.8/SHA256SUMS.txt) |
+| **Windows (`x64`)** | Portable `.zip` (`v1.0.8`) | [`Moltskin-1.0.8-Windows-x64.zip`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.8/Moltskin-1.0.8-Windows-x64.zip) | Extract to ASCII path & run `Moltskin.exe` (`v1.0.10` pending Windows build) · [`SHA256SUMS.txt`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.8/SHA256SUMS.txt) |
+| **Linux (`x86_64`)** | Ubuntu / Debian `.deb` (`v1.0.8`) | [`Moltskin-1.0.8-Linux-x64.deb`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.8/Moltskin-1.0.8-Linux-x64.deb) | Self-contained CPython 3.12 + Chromium `159` + AppArmor sandbox (`v1.0.10` pending Linux build) · [`SHA256SUMS-linux.txt`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.8/SHA256SUMS-linux.txt) |
+| **Linux (`x86_64`)** | Portable `.tar.gz` (`v1.0.8`) | [`Moltskin-1.0.8-Linux-x64.tar.gz`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.8/Moltskin-1.0.8-Linux-x64.tar.gz) | Extract & run `./moltskin` (`v1.0.10` pending Linux build) · [`SHA256SUMS-linux.txt`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.8/SHA256SUMS-linux.txt) |
 
 ### Standalone Chromium Kernels ([`chromium-kernels`](https://github.com/yushui2022/Moltskin-Browser/releases/tag/chromium-kernels))
 
@@ -88,7 +111,7 @@ Desktop builds ship with Chromium `159.0.8154.59` bundled out of the box across 
 
 | Chromium Kernel | Maintenance Status | macOS (`arm64`) | Windows (`x64`) |
 | :--- | :--- | :--- | :--- |
-| **`159.0.8154.59`** | **Current Stable · Primary Active Line** *(Default)* | [`macos-arm64.tar.gz`](https://github.com/yushui2022/Moltskin-Browser/releases/download/chromium-kernels/moltskin-kernel-159.0.8154.59-macos-arm64.tar.gz) (`186 MB`) | [`windows-x64.zip`](https://github.com/yushui2022/Moltskin-Browser/releases/download/chromium-kernels/moltskin-kernel-159.0.8154.59-windows-x64.zip) (`201 MB`) |
+| **`159.0.8154.59`** | **Current Stable · Primary Active Line** *(Default)* | [`macos-arm64.tar.gz`](https://github.com/yushui2022/Moltskin-Browser/releases/download/chromium-kernels/moltskin-kernel-159.0.8154.59-macos-arm64.tar.gz) (`186 MB`) | [`windows-x64-v108.zip`](https://github.com/yushui2022/Moltskin-Browser/releases/download/chromium-kernels/moltskin-kernel-159.0.8154.59-windows-x64-v108.zip) (`201 MB`) |
 | **`158.0.8127.88`** | **Archived · On-Demand Only** *(N-1)* | [`macos-arm64.tar.gz`](https://github.com/yushui2022/Moltskin-Browser/releases/download/chromium-kernels/moltskin-kernel-158.0.8127.88-macos-arm64.tar.gz) (`184 MB`) | [`windows-x64.zip`](https://github.com/yushui2022/Moltskin-Browser/releases/download/chromium-kernels/moltskin-kernel-158.0.8127.88-windows-x64.zip) (`199 MB`) |
 | **`156.0.8078.129`** | **Archived · On-Demand Only** *(ES)* | [`macos-arm64.tar.gz`](https://github.com/yushui2022/Moltskin-Browser/releases/download/chromium-kernels/moltskin-kernel-156.0.8078.129-macos-arm64.tar.gz) (`178 MB`) | [`windows-x64.zip`](https://github.com/yushui2022/Moltskin-Browser/releases/download/chromium-kernels/moltskin-kernel-156.0.8078.129-windows-x64.zip) (`193 MB`) |
 
@@ -96,9 +119,9 @@ Desktop builds ship with Chromium `159.0.8154.59` bundled out of the box across 
 
 | Platform | Current Release Status | Kernel & Distribution | Verification Scope |
 | :--- | :--- | :--- | :--- |
-| **macOS (`arm64`)** | **Beta (`v1.0.7`)** | Primary 10-patch Chromium `159` (`158`/`156` archived) · Developer ID signed & Apple-notarized `.dmg` | Local native compile + `37/37` C++ capability probe + `rebrowser-bot-detector` 16/16 + `scripts/verify_moltskin.py` + native CI on [v1.0.7](https://github.com/yushui2022/Moltskin-Browser/releases/tag/v1.0.7) |
-| **Windows (`x64`)** | **Beta (`v1.0.6`)** | Primary 10-patch Chromium `159` (`158`/`156` archived) · Inno Setup `.exe` & Portable `.zip` (unsigned; Azure Trusted Signing ready) | Native Windows `159` build published to [`v1.0.6`](https://github.com/yushui2022/Moltskin-Browser/releases/tag/v1.0.6) with `SHA256SUMS.txt` |
-| **Linux (`x86_64`)** | **Beta (`v1.0.4`)** | Primary 10-patch Chromium `159.0.8154.59` · Ubuntu/Debian `.deb` & Portable `.tar.gz` (plus source build via `chromium/build_linux.py`) | Native Ubuntu 24.04 x86_64 compile + `31/31` C++ capability probe + real desktop & Xvfb verification published to [`v1.0.4`](https://github.com/yushui2022/Moltskin-Browser/releases/tag/v1.0.4) with `SHA256SUMS-linux.txt` |
+| **macOS (`arm64`)** | **Beta (`v1.0.10`)** | Primary 10-patch Chromium `159` (`158`/`156` archived) · Developer ID signed & Apple-notarized `.dmg` | Local native compile + `38/38` C++ capability probe + BrowserScan 100% (313–331 fonts) + `rebrowser-bot-detector` 16/16 + `scripts/verify_moltskin.py` + native CI on [v1.0.10](https://github.com/yushui2022/Moltskin-Browser/releases/tag/v1.0.10) |
+| **Windows (`x64`)** | **Beta (`v1.0.8`)** | Primary 10-patch Chromium `159` (`158`/`156` archived) · Inno Setup `.exe` & Portable `.zip` (unsigned; Azure Trusted Signing ready) | Native Windows `159` build + `37/37` C++ capability probe published to [`v1.0.8`](https://github.com/yushui2022/Moltskin-Browser/releases/tag/v1.0.8) with `SHA256SUMS.txt` |
+| **Linux (`x86_64`)** | **Beta (`v1.0.8`)** | Primary 10-patch Chromium `159.0.8154.59` · Ubuntu/Debian `.deb` & Portable `.tar.gz` (plus source build via `chromium/build_linux.py`) | Native Ubuntu 24.04 x86_64 compile + `37/37` C++ capability probe + real desktop & Xvfb verification published to [`v1.0.8`](https://github.com/yushui2022/Moltskin-Browser/releases/tag/v1.0.8) with `SHA256SUMS-linux.txt` |
 
 ### Core vs. Experimental Scope
 
@@ -107,7 +130,7 @@ To keep maintenance sustainable and reliability high, Moltskin explicitly separa
 | Tier | Scope | Support Policy |
 | :--- | :--- | :--- |
 | **Core (First-Class)** | 10-patch Chromium `159` (primary line; `158`/`156` archived on demand), isolated profiles/proxies/cookies/vault, fail-closed updater & portable backups, Scoped API Tokens + Per-Profile ACL, and the **15 Core MCP/CLI browser primitives** (`list/create/launch/stop_profile`, `assign_profile_proxy`, `navigate/snapshot/click/fill/hover/scroll/press_key/upload/screenshot/wait_for_page`). | Actively maintained, regression-tested, priority bug fixes. |
-| **Experimental / Community** | Site-specific DOM adapters (`moltskin/site_adapters/` for X/TikTok/IG/etc.), vertical workspaces (Social Ops, E-Commerce, Scraper, Sales & Inquiry preview), and extra high-level MCP wrappers. | Best-effort, no SLA; AI Agents can drive any site directly via generic `snapshot_page` + `click`/`fill`/`upload` without depending on site DOM adapters. PRs welcome. |
+| **Experimental / Community** | Site-specific DOM adapters (`moltskin/site_adapters/` for X/TikTok/IG/etc.), vertical workspaces (Social Ops, E-Commerce, Scraper), pluggable Open-Core extensions (`extensions_loader.py`), and extra high-level MCP wrappers. | Best-effort, no SLA; AI Agents can drive any site directly via generic `snapshot_page` + `click`/`fill`/`upload` without depending on site DOM adapters. PRs welcome. |
 | **Docs & Signing** | Official docs maintained in **English** & **简体中文**; Windows Authenticode signing guide & CI hooks ready in [docs/windows-code-signing.md](docs/windows-code-signing.md). | Prevents stale translation drift and prepares SmartScreen-free Windows releases. |
 
 ---
@@ -119,11 +142,11 @@ Every profile launches in an isolated OS process with its own `user_data_dir`, b
 | Patch | Subsystem | C++ Implementation Scope |
 | :--- | :--- | :--- |
 | `0001` | **Switches & Shared Flags** | Centralizes Moltskin CLI switches, renderer process propagation, and shared `moltskin_*.h` headers across `chrome/`, `content/`, and `blink/`. |
-| `0002` | **OS Shell & Workbench UI** | Native macOS dual-app Dock badges, panel shortcut URL handling, and workbench toolbar button integration. |
+| `0002` | **OS Shell & Workbench UI** | Native macOS dual-app Dock badges, instant macOS process quit when closing the last profile window (`105–206 ms`), panel shortcut URL handling, and workbench toolbar button integration. |
 | `0003` | **Canvas & ClientRects** | Deterministic `±1` edge-aware pixel perturbation across 2D, OffscreenCanvas, and Blob export paths (preserving solid fills) plus `float32` fractional `ClientRects`/`TextMetrics` perturbation. |
 | `0004` | **WebAudio** | Deterministic sub-audible perturbation across `OfflineAudioContext`, `decodeAudioData`, `AnalyserNode`, and destination channel count while keeping silent frames at exact zero. |
-| `0005` | **WebGL1/2 & WebGPU** | Per-GPU/OS WebGL1/2 hardware profiles (`windows-intel`, `windows-nvidia`, `windows-amd`, `macos-apple`, `linux-mesa`), family-specific extension allowlists, WebGPU `adapter.info`, and Windows-only symbol-preserving D3D11 HLSL `WEBGL_debug_shaders` output. |
-| `0006` | **Font Filtering** | Local font enumeration and CSS/WebFont family allowlisting in Blink and the browser font access manager. |
+| `0005` | **WebGL1/2 & WebGPU** | Generation-split WebGL1/2 hardware profiles (`macos-apple` M1–M5 families, `windows-intel`, `windows-nvidia`, `windows-amd` across 14 mainstream GPUs, `linux-mesa`), family-specific extension allowlists, WebGPU `adapter.info`, and Windows-only symbol-preserving D3D11 HLSL `WEBGL_debug_shaders` output. |
+| `0006` | **Font Filtering** | Multi-OS factory baseline + deterministic per-profile optional font differentiation (`macOS 300+129`, `Windows 92+210`, `Linux 34+21`) in Blink and the browser font access manager, blocking host user-installed font leaks while preserving natural `313–331` macOS font counts and unique per-window font hashes. |
 | `0007` | **Geolocation, WebRTC & Network** | Per-profile GeoIP coordinate jitter; WebRTC IPv4 virtual `srflx` synthesis synchronized across `onicecandidate`, multi-`m=` SDP, and `getStats()` with native `"I"`+8-char base62 stat IDs, desktop `network-cost` (`10`/`50`) & `network_type` (`ethernet`/`wifi`), and seed-derived RFC 5245 priorities + IPv6 relay enforcement; media capture policy and loopback port-scan protection. |
 | `0008` | **Navigator, UA-CH & Screen** | Desktop hardware/screen presets, high-entropy `Sec-CH-UA` metadata alignment (removing `kUACHOverrideBlank` and `HeadlessChrome`), `hardwareConcurrency`/`deviceMemory`/quota consistency, and mobile viewport/touch emulation. |
 | `0009` | **Locale, Timezone & Speech** | Per-window `Accept-Language`, Blink/ICU locale, per-profile Windows ICU `TZ` override, and default `SpeechSynthesis` voice alignment. |
@@ -138,6 +161,27 @@ Point-in-time observation on a same-OS macOS profile with IP-aligned timezone (`
 | BrowserScan — `100%` Authenticity · `Bot Detection: No` | CreepJS — `0% Headless` · `0% Stealth` · `Worker Parity` |
 | :---: | :---: |
 | <img src="docs/screenshots/browserscan-159.png" alt="BrowserScan 100% on Moltskin Chromium 159"> | <img src="docs/screenshots/creepjs-159.png" alt="CreepJS 0% headless 0% stealth on Moltskin Chromium 159"> |
+
+#### Multi-Window Font Differentiation (`v1.0.9` · Patch `0006` Live BrowserScan Verification)
+
+Two simultaneous macOS profiles with `local_fonts=restricted` both reach **`100%` Authenticity** while exposing distinct, natural stock+optional font subsets (`331` fonts / hash `64373AF4` vs. `320` fonts / hash `ECF97673`) and blocking private host-installed fonts:
+
+<p align="center">
+  <img src="docs/screenshots/verify-issue16-fonts-comparison.png" width="100%" alt="BrowserScan 100% multi-window font differentiation: 331 fonts vs 320 fonts with distinct hashes">
+</p>
+
+<details>
+<summary><strong>More Live Verification Evidence (v1.0.9 Hardware Pool, Global Random Template, Zero-Collision Batch &amp; WebGL/Locale Alignment)</strong></summary>
+
+| Apple M5 WebGL & WebGPU All-Green (`BrowserScan 100%`) | Automatic Exit-IP Language & Timezone Alignment |
+| :---: | :---: |
+| <img src="docs/screenshots/verify-issue15-apple-m5-browserscan.png" alt="Apple M5 WebGL all-green on BrowserScan"> | <img src="docs/screenshots/verify-issue14-ip-locale-browserscan.png" alt="Automatic exit-IP locale and timezone alignment"> |
+
+| Global Profile Defaults (Coherent Random Hardware Strategy) | 567-Profile Bulk Import (`0` Hardware Collisions) |
+| :---: | :---: |
+| <img src="docs/screenshots/verify-issue22-settings-random-template.png" alt="Global profile defaults with coherent random hardware strategy"> | <img src="docs/screenshots/verify-issue20-567-zero-collisions.png" alt="567 macOS profiles created with 0 hardware collisions"> |
+
+</details>
 
 #### Commercial Risk Control: 4-Layer Boundary & Reproducible Verification
 
@@ -165,7 +209,7 @@ flowchart TB
         AgentUI["Optional Multi-Window LLM Assistant<br/>Approval / Auto / Solo Modes"]
     end
 
-    subgraph Core["Local Daemon · FastAPI on 127.0.0.1 (28 Modular APIRouters)"]
+    subgraph Core["Local Daemon · FastAPI on 127.0.0.1 (26 Modular APIRouters)"]
         direction LR
         Security["Host Allowlist · Origin Check<br/>Constant-Time Bearer Auth"]
         CDP["Python CDP Layer (cdp.py)<br/>Isolated World · Input Simulation"]
@@ -186,7 +230,8 @@ flowchart TB
 ### Key Architectural Details (C++ vs Python Boundaries)
 
 - **Python CDP Control Layer (`moltskin/services/core/cdp.py`)**: Connects to each profile's local `DevToolsActivePort` without calling `Runtime.enable`, `Debugger.enable`, or `Console.enable`; runs DOM snapshots in `Page.createIsolatedWorld` and dispatches native Chromium `isTrusted: true` mouse, wheel, and keyboard events via CDP's `Input` domain (segmented trajectories and inter-key delays are computed in Python `humanize.py`, keeping the C++ patch surface minimal, while all network traffic uses Chromium 159's native BoringSSL / HTTP/2 / HTTP/3 QUIC TLS stack).
-- **Local `ProxyBridge` & OS Key Protection (`secret_store.py`)**: Proxy passwords, vault passwords, and TOTP secrets are encrypted with `Fernet`, with master keys stored via **macOS Keychain** or **Windows DPAPI** when available (`MOLTSKIN_KEY_BACKEND=auto`). Upstream proxy authentication runs through an in-process `127.0.0.1` loopback bridge so proxy passwords never appear in Chromium CLI arguments.
+- **Local `ProxyBridge` & Fail-Closed OS Key Protection (`secret_store.py`)**: Proxy passwords, vault passwords, and TOTP secrets are encrypted with `Fernet`, with master keys stored via **macOS Keychain** or **Windows DPAPI** (`MOLTSKIN_KEY_BACKEND=auto`). When macOS Keychain is locked or access is denied, Moltskin **fails closed** with an actionable prompt instead of silently downgrading to a plaintext key file. Upstream proxy authentication runs through an in-process `127.0.0.1` loopback bridge so proxy passwords never appear in Chromium CLI arguments.
+- **Fast Non-Blocking Startup & 2,000-Row Idempotent Migration (`geoip.py`, `table_import.py`, `profile_defaults.py`)**: Direct-IP timezone/language alignment races parallel GeoIP providers with stale-while-revalidate (`122–249 ms`, or disable completely via `direct_ip_probe_enabled` in Settings for zero-wait offline launches). Bulk migration supports up to `2,000` profiles per batch (Excel / CSV / JSON / AdsPower / BitBrowser) with per-row `BEGIN IMMEDIATE` transactions, `external_id` unique-index idempotent retries, and global template inheritance (`manual` / `random_auto` / `random_macos` / `random_windows`).
 - **Loopback API Hardening & Strict CSP (`security.py`, `main.py`)**: Enforces a loopback `Host` allowlist (anti-DNS-rebinding), blocks cross-site `Origin` headers, verifies Bearer tokens with `hmac.compare_digest` (readable by same-user local processes, standard for local desktop daemons), and serves the modularized panel `/` with `Content-Security-Policy: script-src 'self'` (zero inline scripts), `X-Frame-Options: DENY`, and `Cache-Control: no-store`.
 - **AI Control Center Data Boundary**: Local-first applies to browser profiles, cookies, vault storage, and execution. When you configure a **remote cloud LLM API** (DeepSeek / OpenAI / Claude), chat context and page snapshots are sent to that user-configured provider; raw 6-digit TOTP codes are blocked from cloud LLM tool responses and injected locally only into domain-verified login tabs (`autofill_login` enforces a strict hostname allowlist), with prompt-injection boundaries in the system prompt. For 100% offline inference, point the AI Control Center to a local model (e.g., Ollama / LM Studio on `127.0.0.1`).
 - **Background Screencast Viewport (`live_view.py`)**: Streams JPEG frames and forwards mouse/wheel/keyboard/IME events over a local binary WebSocket so multiple windows can be monitored or controlled inside the panel without pulling OS windows to the foreground.
@@ -197,10 +242,11 @@ flowchart TB
 
 ### Built-In Workspace Modules *(Experimental)*
 
-> **Maintenance Note**: Vertical workspaces (Social Ops, E-Commerce, Scraper, Sales & Inquiry preview) are classified as **Experimental / Community-Maintained**. Core maintenance prioritizes the patched Chromium `159` kernel, profile/proxy/credential isolation, and generic Agent/MCP browser primitives.
+> **Maintenance Note**: Vertical workspaces (Social Ops, E-Commerce, Scraper) are classified as **Experimental / Community-Maintained**. Core maintenance prioritizes the patched Chromium `159` kernel, profile/proxy/credential isolation, generic Agent/MCP browser primitives, and the Open-Core extension loader.
 
 Beyond core profile and kernel management, the local panel includes modular workspaces:
-- **[Find buyers in comments](docs/API.md#comment-discovery)** reads visible comments in selected windows or imports a file. AI or local rules identify purchase requests. Buyers, original comments and reasons go into the existing customer list. Uncertain comments wait for review. Discovery never sends messages.
+- **Open-Core Extension Loader ([Architecture](docs/ARCHITECTURE.md#open-core-extension-mechanism))**: Mounts external FastAPI routers, lifespan hooks, sidebar groups, page partials, and scoped `/ext/{id}/` CSS/JS assets cleanly via `<app_root>/extensions/`, `MOLTSKIN_EXTENSION_DIRS`, or Python `moltskin.extensions` entry points without modifying core files.
+- **Bulk Table Import & Global Profile Templates**: One-click migration of up to `2,000` profiles from Excel, CSV, JSON, AdsPower, or BitBrowser with `external_id` deduplication, plus a global default template supporting coherent zero-collision random hardware across Single Create, Batch Create, and Table Import.
 - **Proxy Pool & Parser**: Parses standard proxy strings and vendor `curl` snippets (Decodo, Oxylabs, Bright Data, etc.), checks latency/exit IP, and aligns profile timezone/locale to the proxy exit.
 - **Local Credential Vault & TOTP**: Encrypted per-profile credentials, 6-digit TOTP generation, and optional form autofill.
 - **Window Tiling & Synchronizer**: Grid/horizontal/cascade window arrangement and master-to-follower click/scroll/URL broadcast.
@@ -344,27 +390,27 @@ with MoltskinClient() as client:
 - **Real-World Backing**: Initiated and actively maintained by the **Tech Lead at Socialydia** (a leading social media operations company), battle-tested in real multi-account operations rather than a weekend toy fork.
 - **Automated Upstream Sync & Fast Incremental Builds**: Most open-source Chromium forks die from falling behind upstream security patches. Moltskin solves this structurally with:
   - **10 Orthogonal C++ Patches** (at most 1 patch per upstream file) — minimizing rebase friction across Chromium milestones;
-  - **Automated Upstream Rebase Pipeline** ([`chromium/rebase_upstream.py`](chromium/rebase_upstream.py) + [`chromium/schedule_rebase.sh`](chromium/schedule_rebase.sh)) — automatically pulls new Chromium stable/security releases, replays patches, runs **fast incremental Ninja rebuilds** (reusing the compiled object tree so point-release updates build in minutes rather than hours), and runs the `31/31` C++ capability probe;
+  - **Automated Upstream Rebase Pipeline** ([`chromium/rebase_upstream.py`](chromium/rebase_upstream.py) + [`chromium/schedule_rebase.sh`](chromium/schedule_rebase.sh)) — automatically pulls new Chromium stable/security releases, replays patches, runs **fast incremental Ninja rebuilds** (reusing the compiled object tree so point-release updates build in minutes rather than hours), and runs the `38/38` C++ capability probe;
   - **Live Multi-Milestone Kernel Catalog** ([`chromium/kernels_catalog.json`](chromium/kernels_catalog.json)) — actively ships **Chromium `159` (Stable), `158` (Previous Stable), and `156` (Extended Stable)** with one-click switching in Settings.
 
 ---
 
 ## Quick Start
 
-### Option 1: macOS Apple Silicon `.dmg` (`v1.0.7`, Apple-Notarized)
-1. Download [`Moltskin-1.0.7-macOS-arm64.dmg`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.7/Moltskin-1.0.7-macOS-arm64.dmg) and its `.sha256` from [GitHub Releases](https://github.com/yushui2022/Moltskin-Browser/releases/tag/v1.0.7).
+### Option 1: macOS Apple Silicon `.dmg` (`v1.0.10`, Apple-Notarized)
+1. Download [`Moltskin-1.0.10-macOS-arm64.dmg`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.10/Moltskin-1.0.10-macOS-arm64.dmg) and its `.sha256` from [GitHub Releases](https://github.com/yushui2022/Moltskin-Browser/releases/tag/v1.0.10).
 2. Open the disk image and drag **`Moltskin`** into **`Applications`**.
 3. Launch **`Moltskin`** from Applications (UI language can be switched under **Settings → Interface Language**).
 
-### Option 2: Windows 10 / 11 x64 (`v1.0.6`, Installer `.exe` or Portable `.zip`)
-1. Download [`Moltskin-1.0.6-Setup-x64.exe`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.6/Moltskin-1.0.6-Setup-x64.exe) (installer) or [`Moltskin-1.0.6-Windows-x64.zip`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.6/Moltskin-1.0.6-Windows-x64.zip) (portable) from [GitHub Releases](https://github.com/yushui2022/Moltskin-Browser/releases/tag/v1.0.6) (bundles Chromium `159.0.8154.59`; `158` & `156` kernels can be switched in **Settings → Kernel Manager**).
+### Option 2: Windows 10 / 11 x64 (`v1.0.8`, Installer `.exe` or Portable `.zip`)
+1. Download [`Moltskin-1.0.8-Setup-x64.exe`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.8/Moltskin-1.0.8-Setup-x64.exe) (installer) or [`Moltskin-1.0.8-Windows-x64.zip`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.8/Moltskin-1.0.8-Windows-x64.zip) (portable) from [GitHub Releases](https://github.com/yushui2022/Moltskin-Browser/releases/tag/v1.0.8) (bundles Chromium `159.0.8154.59`; `158` & `156` kernels can be switched in **Settings → Kernel Manager**).
 2. Run the installer, or extract the `.zip` to an ASCII path without spaces and launch **`Moltskin.exe`** (keep your `data\` folder when upgrading).
 
-### Option 3: Linux x86_64 (`v1.0.4`, Ubuntu/Debian `.deb` or Portable `.tar.gz`)
-1. Download [`Moltskin-1.0.4-Linux-x64.deb`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.4/Moltskin-1.0.4-Linux-x64.deb) (recommended for Ubuntu 22.04/24.04 & Debian) or [`Moltskin-1.0.4-Linux-x64.tar.gz`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.4/Moltskin-1.0.4-Linux-x64.tar.gz) (portable) from [GitHub Releases](https://github.com/yushui2022/Moltskin-Browser/releases/tag/v1.0.4).
+### Option 3: Linux x86_64 (`v1.0.8`, Ubuntu/Debian `.deb` or Portable `.tar.gz`)
+1. Download [`Moltskin-1.0.8-Linux-x64.deb`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.8/Moltskin-1.0.8-Linux-x64.deb) (recommended for Ubuntu 22.04/24.04 & Debian) or [`Moltskin-1.0.8-Linux-x64.tar.gz`](https://github.com/yushui2022/Moltskin-Browser/releases/download/v1.0.8/Moltskin-1.0.8-Linux-x64.tar.gz) (portable) from [GitHub Releases](https://github.com/yushui2022/Moltskin-Browser/releases/tag/v1.0.8).
 2. Install & launch:
    ```bash
-   sudo apt install ./Moltskin-1.0.4-Linux-x64.deb
+   sudo apt install ./Moltskin-1.0.8-Linux-x64.deb
    moltskin
    ```
    *(The `.deb` automatically installs the desktop application menu icon and Ubuntu 24.04 AppArmor `userns` sandbox profile.)*
@@ -397,7 +443,7 @@ export MOLTSKIN_CHROMIUM_BINARY="/path/to/Moltskin Browser.app"
 Don't trust screenshots — verify your own installed `Moltskin.app` / `Moltskin.exe` in ~60 seconds using only Python 3.10+ stdlib (no Playwright or `pip install` required):
 
 ```bash
-# Auto-detect installed Moltskin Chromium, probe 31 C++ capabilities, run dual-profile
+# Auto-detect installed Moltskin Chromium, probe 38 C++ capabilities, run dual-profile
 # isolation + live Bot.SannySoft / CreepJS / BrowserScan + local API boundary checks,
 # and emit verify-report.md + verify-report.json + raw screenshots:
 python3 scripts/verify_moltskin.py
@@ -479,12 +525,12 @@ uv run python chromium/run_native_acceptance.py \
 ```text
 Moltskin/
 ├── chromium/                 # Pinned Chromium 159.0.8154.59 build, rebase, SLA & native acceptance scripts
-│   └── patches/              # 0001..0010 (10 orthogonal C++ subsystem patches, 101 Chromium files, +4,944/-79 diff lines)
+│   └── patches/              # 0001..0010 (10 orthogonal C++ subsystem patches, 101 Chromium files, +5,887/-79 diff lines)
 ├── moltskin/
 │   ├── _chromium/            # Namespaced standalone kernel catalog & helpers shipped inside PyPI wheels
 │   ├── _platforms/           # Host OS process, window & directory-lock adapters (macOS / Windows / Linux)
 │   ├── services/core/        # FastAPI core, ProxyBridge, Fernet/OS secret store, Sans-I/O cdp_ops, Python CDP & MCP server (63 tools)
-│   ├── services/routers/     # 28 modular FastAPI domain APIRouters
+│   ├── services/routers/     # 26 modular FastAPI domain APIRouters
 │   └── client.py             # Python SDK client
 ├── packages/js/              # Zero-dependency Node.js / TypeScript SDK & CLI
 ├── release/                  # macOS notarized DMG packager & Windows launcher/Inno Setup scripts

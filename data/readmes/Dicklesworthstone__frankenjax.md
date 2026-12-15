@@ -26,7 +26,7 @@
 
 | Feature | Status |
 |---------|--------|
-| 162 canonical primitive variants: 157 V1 local primitives plus 5 pmap collectives (+ 1 FFI `CustomCall` = 163 enum variants) | V1 local eval green; pmap collectives fail closed |
+| 162 canonical primitive variants: 157 V1 local primitives plus 5 pmap collectives (+ 1 FFI `CustomCall` = 163 enum variants) | V1 local eval green; collectives execute in explicit virtual-device `pmap` |
 | Reverse-mode (VJP) + Forward-mode (JVP) + symbolic `grad_to_jaxpr` AD for all 157 V1 local primitives (+ `CustomCall`) | All green |
 | Transform composition: `jit(grad(f))`, `vmap(grad(f))`, `grad(vmap(f))`, `grad(grad(f))` | Symbolic AD + V1 matrix gated; unsupported rows fail closed |
 | Linear algebra: Cholesky, QR, SVD, Eigh, TriangularSolve, Lu, Eig, Schur, Solve, Det/Slogdet (eval + AD) | All green |
@@ -148,6 +148,34 @@ NumPy import/export of bfloat16 additionally requires a registered NumPy dtype.
 Other source dtypes, including int8/int16, object, and structured arrays, require
 an explicit supported `dtype` where NumPy can perform the requested conversion.
 For example, use `fj.asarray(small_integer_data, dtype=np.int32)`.
+
+Use `fj.stack` to insert an axis and `fj.concatenate` to join existing axes.
+Both accept sequences of native values, NumPy arrays, arrays, or tracers;
+negative axes and an optional `dtype` are supported. `concatenate(...,
+axis=None)` flattens each operand first. Passing a single array treats its
+leading-axis slices as the operands, using reshape and transpose operations
+without tracing a separate slice for every row.
+
+`fj.where(condition, x, y)` broadcasts all three operands and selects values
+elementwise. Numeric conditions, including complex values, are true when
+nonzero. Python scalar branches follow the array branch's precision, so a
+float32 array with a `0.0` branch stays float32. These operations support empty
+dimensions and compose with `jit`, gradients, JVPs, VJPs, `vmap`, and scan:
+
+```python
+@fj.jit
+def positive_features(x):
+    paired = fj.stack((x, x * x), axis=-1)
+    joined = fj.concatenate((paired, x.reshape(-1, 1)), axis=-1)
+    return fj.where(x.reshape(-1, 1) > 0.0, joined, 0.0)
+
+x = fj.asarray([-2.0, 0.5, 3.0], dtype='float32')
+assert positive_features(x).tolist() == [
+    [0.0, 0.0, 0.0], [0.5, 0.25, 0.5], [3.0, 9.0, 3.0]
+]
+gradient = fj.jit(fj.grad(lambda x: positive_features(x).sum()))(x)
+assert gradient.dtype == 'F32' and gradient.tolist() == [0.0, 3.0, 8.0]
+```
 
 Use `.at[index]` for immutable indexed updates. Both arrays and tracers support
 `set`, `add`, `subtract`, `multiply`, `min`, and `max`, with slices, negative
@@ -461,6 +489,30 @@ tracers. They preserve nested dictionaries, tuples, lists, `None`, and empty
 containers. Numerical leaves must be floating-point or complex, and every
 cotangent or tangent must match its primal's shape, dtype, and tree structure.
 The `PyJaxpr` and program-name forms continue to use flat lists of values.
+
+`fj.eval_shape(fun, args)` traces a callable from shape and dtype metadata
+without allocating its input arrays or running numerical kernels. Pass the
+positional arguments in a tuple or list; each argument can be a PyTree of
+`ShapeDtypeStruct` descriptors, arrays, or objects exposing `shape` and
+`dtype`. The result preserves the callable's output tree, including registered
+custom nodes and `None`:
+
+```python
+shapes = fj.eval_shape(
+    lambda x: {"features": x.square(), "total": x.sum(), "aux": None},
+    (fj.ShapeDtypeStruct((1_000_000, 64), "F32"),),
+)
+assert shapes["features"].shape == (1_000_000, 64)
+assert shapes["total"].shape == ()
+assert shapes["aux"] is None
+```
+
+Shape queries compose with traced transforms and control flow, including empty
+scans and captured constants. They validate every branch and loop body's
+shape contract even when no runtime iteration would execute. Python code runs
+during tracing, so data-dependent Python control flow still requires a traced
+control-flow operation. Captured `make_jaxpr` results retain their input and
+output trees; raw program specifications retain their flat output list.
 
 `fj.linear_transpose(fun, primals)` transposes a linear callable using only
 the shapes and dtypes of its positional argument trees. Pass example arrays
@@ -800,6 +852,27 @@ FrankenJAX implements JAX's functional control flow primitives, which express br
 
 These primitives compose with AD. `grad(scan(f))` differentiates through the scan by unrolling the tape. `vmap(cond(...))` batches the condition predicate and both branches.
 
+### Collectives inside `pmap` control flow
+
+Use `pmap(program).with_devices(n)` or `pmap_fn` to execute across an explicit
+number of virtual CPU devices. Collective operations retain their replica
+context inside `scan`, `while_loop`, `cond`, and `switch`, including nested
+regions and dynamically captured values. Forward and reverse scans preserve
+sample order, and empty scans infer the correct collective output shapes
+without evaluating their bodies. The usual `in_axes` and `out_axes` options
+continue to apply to the mapped inputs and final results.
+
+Branches that execute collectives must select the same branch on every replica.
+Likewise, replicas must agree whether to enter another iteration of a collective
+while loop. Divergent participation returns an explicit error. Branches and
+loops without collectives retain independent per-replica execution. Execution
+contexts also reach these nested regions, so cancellation, deadlines, and a
+shared checkpoint budget can interrupt iterative collective computations.
+
+This execution path uses local virtual devices; it does not provide a hardware
+GPU backend. Collective differentiation and vectorization through a `pmap`
+transform tail remain separate from collective control-flow execution.
+
 ## The Decision/Evidence Ledger
 
 The `fj-ledger` crate implements a **decision-theoretic audit trail** for runtime choices:
@@ -827,6 +900,70 @@ scope, and runtime budget/deadline decisions. Each row records alternatives,
 loss matrix, evidence signals, posterior/confidence values, calibration bucket,
 drift status, user-visible consequence, artifact links, dashboard row, and exact
 replay command.
+
+
+### Cooperative execution controls
+
+Use an execution context to give a computation a cancellation token, deadline,
+or shared checkpoint budget. The context applies to nested dispatch,
+interpreted and compiled execution, differentiation, control-flow loops, and
+CPU worker threads:
+
+```rust
+use std::time::{Duration, Instant};
+use fj_api::{CancellationToken, ExecutionContext, with_execution_context};
+
+let token = CancellationToken::new();
+let context = ExecutionContext::new(token.clone())
+    .with_deadline(Instant::now() + Duration::from_secs(2))
+    .with_checkpoint_budget(100_000);
+let result = with_execution_context(&context, || compiled.call(inputs));
+```
+
+Another thread can call `token.cancel("request withdrawn")`. Nested scopes
+retain their parents' limits, and workers share the same budget. Schedulers use
+`with_execution_context_snapshot` to install the submitting task's captured
+limits without inheriting an unrelated suspended task's scope. Scope state
+is restored on return or unwinding; cached programs and retained derivative
+tapes can be reused by later calls under a fresh context.
+
+Checks happen at execution, equation, and loop boundaries. A numerical kernel
+or host callback already running completes before interruption is observed;
+these controls do not forcibly preempt it. The checkpoint budget counts
+cooperative checks, so it is a work bound rather than a promise about the exact
+number of primitive equations. Abstract shape inference does not execute
+numerical work and does not consume this budget.
+
+The existing `dispatch_cancellation_token()` enables cooperative cancellation
+for subsequent dispatches on the calling thread. Use an explicit context when
+passing a token into a different thread. Calls without execution controls keep
+their usual optimized execution paths.
+
+Python exposes the same controls for a synchronous callable:
+
+```python
+import frankenjax as fj
+
+token = fj.CancellationToken()
+context = fj.ExecutionContext(token, timeout=2.0, checkpoint_budget=100_000)
+loss = fj.jit(lambda x: (x * x).sum())
+result = fj.with_execution_context(context, loss, fj.asarray([1., 2., 3.]))
+```
+
+A Python thread can cancel the token while Rust numerical work runs: numerical
+entry points release the GIL after tracing and argument conversion, and restore
+it before constructing Python results. Native callbacks that use Python
+reacquire the GIL. This also applies to warm JIT calls, retained derivative
+tapes, staged programs, mapped functions, and traced loops.
+
+Catch `fj.CancelledError` (with a `reason` attribute),
+`fj.DeadlineExceededError`, or `fj.CheckpointBudgetExceededError` (with a `limit`
+attribute), all subclasses of `fj.ExecutionError`. Exceptions restore the
+enclosing scope. A timeout starts when its context is constructed, and a reused
+context retains its consumed budget; create a fresh context for a fresh
+request. `token.reset()` clears cancellation without replenishing a budget or
+moving a deadline. Arbitrary Python work is outside the native checkpoint
+mechanism.
 
 ## Correctness Methodology
 
@@ -1133,6 +1270,38 @@ For each basis vector e_k in input space:
     H[:, k] = jvp_jaxpr(grad_jaxpr, x, e_k)  # Exact symbolic second derivative column
 ```
 Cost: `input_dim` exact forward-over-reverse passes with zero finite-difference step-size error. Returns a symmetric `[input_dim, input_dim]` matrix.
+
+The incomplete gamma CDFs (`igamma`, `igammac`) and incomplete beta CDF
+(`betainc`) support exact symbolic derivatives with respect to `x` when their
+shape parameters are fixed, captured, or explicitly stopped. Their density
+graphs compose with nested gradients, compiled and mapped derivatives,
+Hessians, and Hessian-vector products. Interior calculations use log densities
+to avoid overflowing the gamma/beta normalizers. Endpoint expressions retain
+the analytic derivatives of integer shapes, including shape one. Very large
+shape parameters can still overflow the direct endpoint expression.
+
+Python callables use `fj.lax.igamma(a, x)`, `fj.lax.igammac(a, x)`, and
+`fj.lax.betainc(a, b, x)`. These entry points support eager arrays and
+scalars, broadcasting, and tracing. Python scalar parameters follow the common
+precision of the typed operands; explicitly typed arrays keep their own
+precision. Calls containing only Python floats use F64. Constant CDF calls
+inside a traced function are staged into its graph, so `eval_shape` remains
+abstract even when all operands are constants or captured arrays.
+
+```python
+x = fj.asarray([0.25, 0.5, 0.75], dtype="F32")
+loss = lambda values: fj.lax.betainc(2.0, 3.0, values).sum()
+
+gradient = fj.jit(fj.grad(loss))(x)
+direction = fj.asarray([1.0, 1.0, 1.0], dtype="F32")
+product, = fj.hvp(loss, [x], [direction])
+```
+
+Activity is structural: a numerical zero tangent does not turn a differentiated
+shape parameter into a constant. Unsupported symbolic derivatives of the shape
+parameters return an error. Endpoint handling follows FrankenJAX's analytic
+continuation conventions and does not claim bit-for-bit JAX parity at
+singularities or extreme nonfinite inputs.
 
 ### FFT Implementation (fj-lax)
 
@@ -1621,7 +1790,7 @@ Both primitives have VJP and JVP rules. Gather's VJP produces a scatter (adjoint
 
 - **CPU + CPU-emulated multi-device backends (V1 CPU-only kernel scope).** Hardware GPU/TPU kernel backends are out-of-scope for V1 (future roadmap). `fj-backend-cpu` uses Rayon for wave-parallel execution, and `fj-backend-gpu` provides multi-device CPU-emulated sharding (`DevicePlacement`, `ShardingSpec`, `BufferPool`).
 - **No XLA lowering.** FrankenJAX evaluates through its own interpreter (`fj-lax` + `fj-backend-cpu`), not through XLA. This means we match JAX's mathematical semantics and achieve sub-millisecond dispatch latency, while XLA's vectorized C++/Eigen/LAPACK kernels are faster on large dense tensors (see `artifacts/performance/vs_jax_benchmark_scoreboard.v1.json`).
-- **Symbolic AD composition with fail-closed fallback policy.** `grad(jit(f))`, `grad(grad(f))`, `vmap(grad(f))`, scalar-output `grad(vmap(f))`, and `hessian(f)` execute symbolically via `grad_to_jaxpr` and `hessian_jaxpr`. Finite-difference fallback is disabled by default (`allow_finite_diff_grad_fallback=false` / `deny`) and only permitted when explicitly enabled via compile options.
+- **Exact differentiation by default.** `grad(jit(f))`, `grad(grad(f))`, `vmap(grad(f))`, and scalar-output `grad(vmap(f))` use symbolic differentiation. Composed gradients permit a numerical fallback only with an explicit `allow_finite_diff_grad_fallback=true` (also `1`, `yes`, or `allow`); omitted or unrecognized values disable it. Hessians and Hessian-vector products require exact derivative rules and return an error for opaque callbacks or unsupported higher derivatives. They never silently substitute finite differences.
 - **Explicit V1 transform/control-flow boundary.** `artifacts/conformance/transform_control_flow_matrix.v1.json` gates 21 rows across `jit`, `grad`, `vmap`, `value_and_grad`, `jacobian`, `hessian`, nested grad/vmap, `cond`, `scan`, `while`, `switch`, scalar/tensor inputs, multi-carry state, multi-output returns, dtype-mixed promotion, and error rows. Supported rows execute under strict mode; unsupported V1 rows fail closed with deterministic typed errors for non-scalar-output `grad(vmap(...))`, empty `vmap`, and nonconstant `out_axes=none`.
 
 ## FAQ
@@ -1651,26 +1820,4 @@ A: It converts your Jaxpr into an equivalence graph where every algebraically eq
 A: The `fj-ffi` crate provides a C FFI surface (`fj_dispatch_json`, typed buffer extraction, and `custom_call` registration) for calling FrankenJAX from any language with C interop. The `fj-py` crate provides PyO3 bindings via a `frankenjax` module: `PyArray` (with NumPy `__array_interface__`, `from_numpy`, and `to_numpy`), `TracerRef` Python operator overloading, `make_jaxpr`, `jit` (with `static_argnums` and `static_argnames`), `grad`, `vmap`, `value_and_grad`, `jacobian`, `hessian`, `checkpoint`, and `lax` helpers including tree-aware `scan`. See [Python callable transforms](#python-callable-transforms) for examples.
 
 **Q: How are the linalg AD rules verified?**
-A: Every linalg VJP and JVP rule is verified two ways: (1) numerical finite-difference comparison (perturb inputs, compare analytical vs numerical gradient), and (2) oracle comparison against JAX's output with x64 precision enabled. This caught two real bugs in the Cholesky decomposition AD during development: a missing diagonal-halving factor and a wrong triangular-solve direction.
-
-**Q: What's RaptorQ and why is it in a math library?**
-A: RaptorQ is a fountain code (erasure code) that can reconstruct data from any sufficient subset of encoded symbols. We use it to protect conformance fixtures and benchmark baselines against silent data corruption. In a distributed CI setup where cache nodes can lose data, this ensures your test evidence survives. Unusual for a math library, yes, but correctness evidence that cannot be trusted is worthless.
-
-**Q: How does the RNG match JAX?**
-A: FrankenJAX implements the exact same ThreeFry2x32 cipher with the same rotation constants, key schedule, and oracle-backed sampling algorithms (f32 mantissa-bit uniform generation, inverse-erf normal generation, checked Gumbel-max categorical sampling, plus 18 additional distribution samplers). The determinism is verified against 25 JAX oracle fixtures. `random_key(42)` produces bit-identical output to JAX's `jax.random.key(42)`.
-
-## Key Documents
-
-| Document | Purpose |
-|----------|---------|
-| `AGENTS.md` | AI agent development guidelines |
-| [`docs/planning/FEATURE_PARITY.md`](docs/planning/FEATURE_PARITY.md) | Feature-by-feature JAX parity status and explicit residual gaps |
-| [`docs/planning/COMPREHENSIVE_SPEC_FOR_FRANKENJAX_V1.md`](docs/planning/COMPREHENSIVE_SPEC_FOR_FRANKENJAX_V1.md) | Full V1 specification |
-| [`docs/planning/PLAN_TO_PORT_JAX_TO_RUST.md`](docs/planning/PLAN_TO_PORT_JAX_TO_RUST.md) | Original porting strategy |
-| [`docs/planning/EXISTING_JAX_STRUCTURE.md`](docs/planning/EXISTING_JAX_STRUCTURE.md) | JAX architecture analysis |
-| [`docs/planning/EXHAUSTIVE_LEGACY_ANALYSIS.md`](docs/planning/EXHAUSTIVE_LEGACY_ANALYSIS.md) | Legacy JAX path audit the conformance harness targets |
-| [`docs/planning/PROPOSED_ARCHITECTURE.md`](docs/planning/PROPOSED_ARCHITECTURE.md) | FrankenJAX design decisions |
-
-## About Contributions
-
-Please don't take this the wrong way, but I do not accept outside contributions for any of my projects. I simply don't have the mental bandwidth to review anything, and it's my name on the thing, so I'm responsible for any problems it causes; thus, the risk-reward is highly asymmetric from my perspective. I'd also have to worry about other "stakeholders," which seems unwise for tools I mostly make for myself for free. Feel free to submit issues, and even PRs if you want to illustrate a proposed fix, but know I won't merge them directly. Instead, I'll have Claude or Codex review submissions via `gh` and independently decide whether and how to address them. Bug reports in particular are welcome. Sorry if this offends, but I want to avoid wasted time and hurt feelings. I understand this isn't in sync with the prevailing open-source ethos that seeks community contributions, but it's the only way I can move at this velocity and keep my sanity.
+A: Every linalg VJP and JVP rule is verified two ways: (1) numerical finite-difference comparison (perturb inputs, compare analytical vs numeric

@@ -1,8 +1,6 @@
 # Shrubbery ⦚⦚⦚⦚
 
-Shrubbery is a repo where I experiment with learning about financial markets and Numerai and how to apply machine learning and AI agents to these topics. GPU-accelerated models are used here also in the context of expanding knowledge/skills related to AI/ML engineering.
-
-[Numerai](https://numer.ai/) is a hedge fund where stock market trades are determined based on predictions crowdsourced from data scientists given anonymized financial data.
+Shrubbery is a repo where I experiment with application of machine learning and AI agents to Numerai. [Numerai](https://numer.ai/) is a hedge fund where stock market trades are determined based on predictions crowdsourced from data scientists given anonymized financial data.
 
 ## Living Document
 
@@ -69,12 +67,6 @@ The `workspace/` directory (git-ignored) contains:
 
 **Models**: The models (`scikit-learn`-compatible regressors) evolve frequently - ensemble models (e.g. `LightGBM`, `XGBoost`, `Random Forest`, `ResNet`, `FNN`, `Wide & Deep`) get added/removed and are subject to hyperparameter tuning, embedder strategies change (e.g. concatenation of embeddings to features), feature exposure neutralization, shared configuration drifts. 
 
-### Financial Experiments (`src/shrubbery/financial/`)
-
-- `market_neutral.py`: removes the S&P 500 correlated component from a series and tests the remaining trend (`uv run python -m shrubbery.financial.market_neutral --help`)
-- `trader.py`: standalone uv script for VaR, beta and CAPM analysis of an asset against a market index via yfinance
-- `semantics.py`: the `financial-semantics` tool, see Tools
-
 ### Key Design Patterns
 
 - Model scripts define a module-level `ESTIMATOR` following **scikit-learn's estimator interface** (`fit`/`predict`); the harness owns data, training and submission
@@ -94,8 +86,6 @@ The `workspace/` directory (git-ignored) contains:
   | `summary` | `TEXT` | one line |
   | `text` | `TEXT` | Markdown body |
 
-- `financial-semantics` (`src/shrubbery/financial/semantics.py`) - looks up financial vocabulary, identifier schemes and definitions from third-party sources (FIBO incl. its ACTUS module, FIX Orchestra, ISO 10383 MIC and ISO 4217 code lists, EuroVoc, QuantLib-Python-Docs, skfolio, quantstats) and resolves identifiers against FIRDS, GLEIF and OpenFIGI, used through the `financial-semantics` skill. `sources` lists every source with version and licence, `schemes` lists the identifier schemes discovered in FIBO (plus a `builtin` vendor-symbol scheme) and whether each is resolvable, `identify VALUE` infers the scheme of a bare string offline from its syntax, check digit or code list, `resolve VALUE [--to SCHEME]` asks a registry what the identifier denotes, `term LABEL` returns definitions with their source, version and IRI. Sources are fetched lazily and cached in `data/semantics.db` (gitignored), registry answers for 30 days; `--refresh SOURCE` (or `all`) before the command redownloads and reindexes. `--json` on every command. Run `uv run financial-semantics --help` for the full surface. Caution: Notable gap is no Open Risk Manual, terms covered by it are best looked up by the agent directly online.
-
 ## Code Style
 
 All Python code in the repo (`src/`, `tests/`, model scripts and the scripts of the skills in `.claude/skills/`) follows these rules:
@@ -104,10 +94,6 @@ All Python code in the repo (`src/`, `tests/`, model scripts and the scripts of 
 - Keep functions roughly under 30 lines with one responsibility each, short and readable enough for a single SWE to review. No long monolithic functions.
 
 **Why:** The code is audited personally by a single reviewer.
-
-## Libraries
-
-- Financial market experiments can use the `QuantLib`, `skfolio` & `quantstats` to not reinvent the code from scratch.
 
 ## MCP
 
@@ -121,40 +107,10 @@ To run the code create `.env` script which sets the necessary environment variab
 - `NUMERAI_MODEL_PREFIX` - prefix of the model names `numerai-run` derives from note timestamps
 - `NUMERAI_MODEL_PLACEHOLDER` - Numerai model that receives the submissions of a model not registered on the account
 - `SHRUBBERY_KEY` - key of the `shrubbery-notes` store, created with `openssl rand -base64 32`; back it up separately from `data/` (e.g. in a password manager), it cannot be regenerated and without it the notes are lost
-- `OPENFIGI_API_KEY` - optional, raises the OpenFIGI rate limit of `financial-semantics resolve`
 
 ## CI/CD
 
 GitHub Actions (`.github/workflows/ci.yaml`): On every push, it runs linting, builds and pushes a Docker container image to GHCR (`ghcr.io/{owner}/shrubbery`, reusing the layers of `:latest` as build cache), and prunes old images (keeps latest 10).
-
-## Profiling
-
-Instructions in this section are meant for manual use by the user.
-
-Profiling Compute:
-
-```shell
-# From: https://developer.nvidia.com/nsight-systems/get-started
-curl -fsSL https://developer.nvidia.com/downloads/assets/tools/secure/nsight-systems/2026_2/NsightSystems-linux-cli-public-2026.2.1.210-3763964.deb -o NsightSystems-linux-cli-public-2026.2.1.210-3763964.deb
-sudo dpkg -i NsightSystems-linux-cli-public-2026.2.1.210-3763964.deb
-nsys profile -o trace --trace=cuda,nvtx,osrt numerai-run --model <model> --retrain
-nsys export --type=perfetto --output=trace.pftrace trace.nsys-rep
-curl -fsSL https://raw.githubusercontent.com/chenyu-jiang/nsys2json/main/nsys2json.py -o nsys2json.py
-python3 nsys2json.py -f trace.sqlite -o trace.json
-# Upload to: https://ui.perfetto.dev/
-```
-
-Profiling Memory:
-
-```shell
-uv run --with memray python -m memray run -o output.bin -m shrubbery.numerai.main --model <model> --retrain
-uv run --with memray python -m memray flamegraph output.bin
-```
-
-## Other
-
-- [Gloomberb - Open-source finance terminal](https://github.com/gloom-sh/gloomberb)
-- [Toast 1 - specialized search agent for financial analysis](https://www.mixedbread.com/blog/toast-1)
 
 ## Useful Commands (intended for human operator)
 

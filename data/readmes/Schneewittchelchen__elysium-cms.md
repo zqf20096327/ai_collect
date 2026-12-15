@@ -3,21 +3,21 @@
 [![Release](https://img.shields.io/github/v/release/Schneewittchelchen/elysium-cms?include_prereleases&label=release)](https://github.com/Schneewittchelchen/elysium-cms/releases)
 [![Tests](https://img.shields.io/github/actions/workflow/status/Schneewittchelchen/elysium-cms/tests.yml?branch=main&label=tests)](https://github.com/Schneewittchelchen/elysium-cms/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/Schneewittchelchen/elysium-cms)](LICENSE)
-[![Docs](https://img.shields.io/badge/docs-read-12a150)](https://schneewittchelchen.github.io/elysium-cms/docs/)
+[![Docs](https://img.shields.io/badge/docs-read-12a150)](https://elysium-cms.com/docs/)
 [![Docker](https://img.shields.io/badge/docker-ghcr.io-2496ED?logo=docker&logoColor=white)](https://github.com/Schneewittchelchen/elysium-cms/pkgs/container/elysium-cms)
 [![Roadmap](https://img.shields.io/badge/roadmap-what's%20next-8250df)](https://github.com/users/Schneewittchelchen/projects/1)
 
-**The headless CMS where editors work right on the real website.** Open source, self-hosted, one Node.js process with SQLite.
+**The headless CMS that shows editors their real website – and lets them edit it right there.** Open source, self-hosted, one Node.js process with SQLite.
 
-![Visual editing: click a headline on your own website and type](docs/images/visual-editing.gif)
+![Visual editing in the admin: click a headline on your website and type](docs/images/visual-editing.gif)
 
-Elysium CMS gives editors a page tree and a visual editor that runs inside your own website: they click a headline and type. Developers get every page as plain JSON and build the site with the framework they like.
+Elysium CMS gives editors a page tree and a visual editor that shows your real website inside the CMS: they click a headline and type. The public website itself has no login – changes are only saved through the CMS. Developers get every page as plain JSON and build the site with the framework they like.
 
 ```bash
 npx --allow-git=all github:Schneewittchelchen/elysium-cms my-site
 ```
 
-**[Documentation](https://schneewittchelchen.github.io/elysium-cms/docs/)** · [Quick start](https://schneewittchelchen.github.io/elysium-cms/docs/quick-start/) · [All features](https://schneewittchelchen.github.io/elysium-cms/docs/features/) · [Website](https://schneewittchelchen.github.io/elysium-cms/) · [Roadmap](https://github.com/users/Schneewittchelchen/projects/1)
+**[Documentation](https://elysium-cms.com/docs/)** · [Quick start](https://elysium-cms.com/docs/quick-start/) · [All features](https://elysium-cms.com/docs/features/) · [Website](https://elysium-cms.com/) (runs on Elysium CMS itself) · [Roadmap](https://github.com/users/Schneewittchelchen/projects/1)
 
 ## Why Elysium CMS
 
@@ -51,7 +51,7 @@ Open **Visual editing** in the admin, click a headline and type – a small demo
 curl http://localhost:4000/page
 ```
 
-Prefer Docker? `docker compose up -d` with the [`docker-compose.yml`](docker-compose.yml) from this repository. Details for all three ways – installer, Docker, from source – are in the [installation guide](https://schneewittchelchen.github.io/elysium-cms/docs/installation/).
+Prefer Docker? `docker compose up -d` with the [`docker-compose.yml`](docker-compose.yml) from this repository. Details for all three ways – installer, Docker, from source – are in the [installation guide](https://elysium-cms.com/docs/installation/).
 
 ## What is inside
 
@@ -63,19 +63,19 @@ Prefer Docker? `docker compose up -d` with the [`docker-compose.yml`](docker-com
 - **AI:** page assistant with the provider of your choice, MCP server for agents – optional
 - **Operations:** one-click updates with automatic rollback, daily verified backups, Docker image, cookie-free visitor statistics
 
-The [features page](https://schneewittchelchen.github.io/elysium-cms/docs/features/) lists everything.
+The [features page](https://elysium-cms.com/docs/features/) lists everything.
 
 ## Documentation
 
 | | |
 | --- | --- |
-| [Introduction](https://schneewittchelchen.github.io/elysium-cms/docs/) | What Elysium CMS is and how it fits together |
-| [Installation](https://schneewittchelchen.github.io/elysium-cms/docs/installation/) | Installer, Docker, from source |
-| [Fetching content](https://schneewittchelchen.github.io/elysium-cms/docs/fetching-content/) | The delivery API for your website |
-| [Visual editing](https://schneewittchelchen.github.io/elysium-cms/docs/visual-editing/) | Connect your website to the editor |
-| [Extensions](https://schneewittchelchen.github.io/elysium-cms/docs/extensions/) | Add content types, routes and backend areas |
-| [Running in production](https://schneewittchelchen.github.io/elysium-cms/docs/production/) | Reverse proxy, email, backups, updates |
-| [Reference](https://schneewittchelchen.github.io/elysium-cms/docs/delivery-api/) | Endpoints, CLI, environment variables |
+| [Introduction](https://elysium-cms.com/docs/) | What Elysium CMS is and how it fits together |
+| [Installation](https://elysium-cms.com/docs/installation/) | Installer, Docker, from source |
+| [Fetching content](https://elysium-cms.com/docs/fetching-content/) | The delivery API for your website |
+| [Visual editing](https://elysium-cms.com/docs/visual-editing/) | Connect your website to the editor |
+| [Extensions](https://elysium-cms.com/docs/extensions/) | Add content types, routes and backend areas |
+| [Running in production](https://elysium-cms.com/docs/production/) | Reverse proxy, email, backups, updates |
+| [Reference](https://elysium-cms.com/docs/delivery-api/) | Endpoints, CLI, environment variables |
 
 The same pages are in this repository under [`docs/en/`](docs/en/). The admin has built-in documentation for editors and developers (under **Info → Documentation**, in all eight interface languages), and a detailed technical reference in German is in [`docs/referenz.md`](docs/referenz.md).
 
@@ -103,7 +103,7 @@ docs/en/     Documentation (the source of the website's docs)
 site/        The website
 ```
 
-The admin interface is written in German; a Vite plugin makes its texts translatable at build time. After changing UI texts, `npm run i18n -- --missing` (in `admin/`) lists texts that have no translation yet. After changing `docs/en/`, run `node scripts/build-site-docs.mjs`.
+The admin interface is written in German; a Vite plugin makes its texts translatable at build time. After changing UI texts, `npm run i18n -- --missing` (in `admin/`) lists texts that have no translation yet.
 
 ## Contributing
 
@@ -113,7 +113,7 @@ Questions, ideas or something you built with Elysium CMS? Head over to [Discussi
 
 ## Security
 
-Please do not report security issues in public issues – see [SECURITY.md](SECURITY.md). What is built in is described on the [security page](https://schneewittchelchen.github.io/elysium-cms/docs/security/).
+Please do not report security issues in public issues – see [SECURITY.md](SECURITY.md). What is built in is described on the [security page](https://elysium-cms.com/docs/security/).
 
 ## License
 

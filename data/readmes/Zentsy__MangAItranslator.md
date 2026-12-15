@@ -2,7 +2,7 @@
 
 ![MangAI Translator Banner](screenshots/banner_nanquim.png)
 
-Desktop app para localização assistida de mangá e quadrinhos. Conheça a demonstração visual e recursos no [Website Oficial](https://zentsy.github.io/MangAItranslator/).
+App desktop (Windows) e mobile (Android) para localização assistida de mangá e quadrinhos. Conheça a demonstração visual e recursos no [Website Oficial](https://zentsy.github.io/MangAItranslator/).
 
 <p>
   <a href="https://zentsy.github.io/MangAItranslator/">
@@ -11,8 +11,11 @@ Desktop app para localização assistida de mangá e quadrinhos. Conheça a demo
   <a href="https://github.com/Zentsy/MangAItranslator/releases/latest">
     <img alt="Baixar para Windows x64" src="https://img.shields.io/badge/Baixar-Windows%20x64-00A884?style=for-the-badge&logo=windows&logoColor=white">
   </a>
-  <a href="https://github.com/Zentsy/MangAItranslator/releases/tag/v0.4.5">
-    <img alt="Release atual v0.4.5" src="https://img.shields.io/badge/Release-v0.4.5-2F3342?style=for-the-badge">
+  <a href="https://github.com/Zentsy/MangAItranslator/releases/latest">
+    <img alt="Baixar para Android arm64" src="https://img.shields.io/badge/Android-arm64--v8a-3DDC84?style=for-the-badge&logo=android&logoColor=white">
+  </a>
+  <a href="https://github.com/Zentsy/MangAItranslator/releases/tag/v0.5.0">
+    <img alt="Release atual v0.5.0" src="https://img.shields.io/badge/Release-v0.5.0-2F3342?style=for-the-badge">
   </a>
   <a href="https://ko-fi.com/zentsy">
     <img alt="Apoiar no Ko-fi" src="https://img.shields.io/badge/Apoiar-Ko--fi-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white">
@@ -29,8 +32,8 @@ O MangAI Translator ajuda você a importar um capítulo, gerar um rascunho com I
 ## 🌐 Website & Download
 
 - **Site Oficial**: [zentsy.github.io/MangAItranslator](https://zentsy.github.io/MangAItranslator/) — Apresentação visual detalhada, fluxo de trabalho, galeria e download rápido.
-- **Baixar a versão mais recente**: [GitHub Releases (Instalador Windows x64)](https://github.com/Zentsy/MangAItranslator/releases/latest)
-- **Release atual**: [v0.4.5](https://github.com/Zentsy/MangAItranslator/releases/tag/v0.4.5)
+- **Baixar a versão mais recente**: [GitHub Releases (Windows x64 & Android arm64)](https://github.com/Zentsy/MangAItranslator/releases/latest)
+- **Release atual**: [v0.5.0](https://github.com/Zentsy/MangAItranslator/releases/tag/v0.5.0)
 
 Se o projeto te ajudar e você quiser apoiar o desenvolvimento contínuo, você pode contribuir no [Ko-fi](https://ko-fi.com/zentsy).
 
@@ -59,8 +62,9 @@ Se você baixou o app deste repositório oficial e quiser testar mesmo assim, re
 - **Atalhos Rápidos de Produtividade**: tecla `M` para mesclar balões adjacentes, `S` para trocar ordem de leitura e navegação por teclado.
 - **Cofre Seguro de Chaves (Keyring + AES-256)**: isolamento de chaves de API e sessões OAuth com proteção criptográfica nativa do sistema operacional.
 - **Multi-Provedores de IA**: suporte nativo a Google Gemini, **ChatGPT (Plano via OAuth · Beta)**, OpenRouter (Auto-Free inteligente), Groq Cloud e modelos locais via LM Studio e Ollama.
-- **Exportação Estruturada**: saída editorial limpa em formatos `.txt` e `.docx`.
-- **Auto-Updater Embutido**: checagem, download e atualização com validação criptográfica pelo próprio app.
+- **App Android Oficial & Pacotes `.cbz`/`.zip`/`.mangai`**: importe múltiplas imagens, capítulos compactados em `.cbz`/`.zip` ou projetos completos `.mangai` (imagens + traduções + glossário) tanto no Windows quanto no Android, com interface mobile dedicada (tema escuro Kissa Noturno e tema claro) e atualização in-app.
+- **Exportação Estruturada**: saída editorial limpa em formatos `.txt`, `.docx` e pacote de projeto `.mangai`.
+- **Auto-Updater Embutido (Windows & Android)**: checagem, download com progresso e atualização pelo próprio app no Windows e no Android.
 
 ## Motores de IA
 
@@ -79,6 +83,14 @@ Se você baixou o app deste repositório oficial e quiser testar mesmo assim, re
 ### Importante sobre modelos grátis
 
 No OpenRouter, a qualidade depende do modelo gratuito disponível no momento. O app tenta corrigir respostas duplicadas, vazias ou mal formatadas, filtra automaticamente blocos internos de raciocínio (`<think>`) e tem fallback inteligente, mas alguns modelos pequenos podem apenas transcrever o texto em vez de traduzir.
+
+## 📱 Novidades da Versão 0.5.0
+
+- **App Android Oficial (`arm64-v8a`)**: interface mobile dedicada nos temas **Kissa Noturno** e **Papel Claro**, guia interativo de 4 passos, barra de navegação flutuante, swipe para virar páginas, slider de página com prévia em miniatura, HUD que esconde ao tocar, zoom livre e painel deslizável para editar ou copiar falas.
+- **Importação de `.CBZ` / `.ZIP` & Pacote Autocontido `.mangai`**: abra capítulos compactados direto no app e compartilhe projetos completos (imagens, traduções e glossário) entre Windows e Android em um único arquivo.
+- **Canal de Feedback Anônimo (Windows & Android)**: envie relatos de bugs, sugestões ou elogios direto de dentro do app sem precisar criar conta ou logar no GitHub.
+- **Auto-Updater In-App no Android & Cofre Local**: checagem, download e instalação de novas versões do APK direto pelo app, com chaves e sessões criptografadas localmente.
+- **Persistência do Modo ULTRA & Perfil Compacto**: suas escolhas do lote ficam salvas entre sessões, e o Perfil de Tradução no celular ganhou layout enxuto em 3 abas.
 
 ## ⚡ Novidades da Versão 0.4.5
 
@@ -161,6 +173,13 @@ O editor é o coração do app, agora com monitor de tradução em lote em tempo
 | ![Seleção de modelos e motores](screenshots/configs.png) | ![Dashboard no tema claro](screenshots/tema%20branco%20-%20home.png) |
 | Gemini 4 Argon, Gemini 3.8 Flash, Claude Fable 5.2, GPT-6 Astra, Groq LPU e modelos locais. | Interface editorial inspirada em papel Washi cru e Nanquim tradicional. |
 
+### App Android & Canal de Feedback (v0.5.0)
+
+| Android — Início (Kissa Noturno) | Android — Ajustes & Comunidade | Feedback Direto Sem Login |
+| --- | --- | --- |
+| ![App Android tela inicial](screenshots/mobile_inicio.png) | ![App Android ajustes](screenshots/mobile_ajustes.png) | ![Canal de feedback no desktop](screenshots/feedback.png) |
+| Interface mobile atmosférica com importação de imagens, `.cbz` e `.mangai`. | Motores em nuvem, perfil compacto em 3 abas, tema claro/escuro e apoio. | Relate bugs e mande ideias direto pelo app sem precisar de conta no GitHub. |
+
 ## Fluxo rápido
 
 1. Escolha o motor de IA e o perfil de tradução desejado.
@@ -172,26 +191,22 @@ O editor é o coração do app, agora com monitor de tradução em lote em tempo
 
 ## Roadmap
 
-### Próximo Ciclo: Fase v0.5.0 (App Android Oficial & Typesetting Assistido)
+### Próximo Ciclo: v0.6.0 (Agregadores & Leitura Mobile)
 
-- **App Android Oficial**: versão mobile completa do MangAI Translator para traduzir e revisar capítulos direto no celular, com importação multi-imagem, navegação otimizada para toque e sincronia total com os recursos do desktop.
-- **Typesetter Helper Visual**: renderização prévia do texto traduzido diretamente dentro dos balões na imagem com tipografias clássicas de mangá embutidas.
-- **Dicionário de Onomatopeias (SFX)**: catálogo interativo integrado de efeitos sonoros japoneses (擬音語・擬態語) com sugestões de adaptação para quadrinhos.
-- **Pacote de Projeto `.mangai`**: exportação e importação empacotada de projetos completos (imagens, cache, SQLite e histórico) para troca rápida entre equipes de scanlation.
-- **Detecção Local de Coordenadas de Balões (WASM)**: pré-detecção de bounding boxes de balões no cliente via WebAssembly para seleção e ordenação visual imediata.
+- **Integração com Agregadores de Mangá**: buscar e abrir páginas de capítulos diretamente de agregadores compatíveis sem precisar baixar `.zip` manualmente.
+- **Modos de Leitura Mobile**: alternância entre leitura paginada horizontal e rolagem vertical contínua.
+- **Importação/Exportação de Glossários**: reaproveitar glossários entre projetos em CSV/JSON.
+
+### Ciclo Seguinte: v0.7.0 (Detecção de Balões & Redraw por IA)
+
+- **Detecção de Balões + Redraw Assistido**: identificação das áreas internas dos balões de fala e limpeza/redraw por IA para inserir o texto traduzido direto nos balões.
+- **Typesetter Visual**: pré-visualização com fontes clássicas de mangá.
 
 ### Futuro (v1.0.0)
 
 - **Code signing no Windows**: certificado de assinatura de distribuição para eliminar os avisos do Windows SmartScreen.
-- **Extensões de fonte (estilo Mihon)**: leitura de mangás direto da fonte via extensões independentes.
 - **Distribuição multiplataforma oficial**: instaladores nativos para Linux (`.deb` / `AppImage`) e macOS (`.dmg`).
 - **Tradução 100% offline embarcada**: runtime e modelos locais integrados sem depender de servidores externos.
-
-### Em pesquisa (Backlog contínuo)
-
-- Limpeza inteligente de balões e *redraw* automático assistido.
-- Importação e exportação de glossários em CSV/JSON para reutilização entre capítulos.
-- Personalização tipográfica e refinamentos de contraste no editor.
 
 ## Desenvolvimento
 

@@ -395,20 +395,14 @@ Syne can run on multiple machines. A **remote node** connects to a Syne server v
 
 ### Setup
 
-On the server (one-time):
-```bash
-# Gateway is built into Syne — no extra setup needed
-# It starts automatically with the main service
-```
+On the server: nothing to install. The gateway starts with Syne on port 8765 (`gateway.port`). No domain is required: on a private network or VPN the node uses `ws://<server-ip>:8765` (not encrypted). For an encrypted `wss://` connection over the internet, use a Cloudflare Tunnel to `http://localhost:8765` with `gateway.host` set to `127.0.0.1` (recommended), or a proxied domain with an Origin Certificate and `gateway.port` 8443 — see [INSTALL.md](INSTALL.md#remote-node).
 
 On the remote machine:
 ```bash
-git clone https://github.com/riyogarta/syne.git
-cd syne
-bash install.sh          # Same installer — select option 2 (Remote Node) during syne init
+curl -fsSL https://syne.codes/install.sh | bash   # choose 3. Remote node
 ```
 
-Pairing is done via Telegram: use `/nodes` to generate a one-time token, then enter it on the remote machine. After pairing, the node daemon starts automatically and reconnects on reboot.
+Get the node token from `/nodes` in Telegram (or `syne gateway token <name>` on the server) and enter it with the gateway address. The token works like an API key: it can be shown again and one token can be used on several machines. After setup, the node daemon starts automatically and reconnects on reboot. A new node starts as **public**; set it to owner or family in `/nodes`. Details: [INSTALL.md](INSTALL.md#remote-node).
 
 ### How It Works
 
@@ -432,11 +426,14 @@ Pairing is done via Telegram: use `/nodes` to generate a one-time token, then en
 ### Node CLI Commands
 
 ```bash
-syne node init           # Pair with server
+syne node init           # Connect with a node token
+syne node token          # Replace the token (after New token in /nodes), no reinstall
 syne node start          # Start node daemon
 syne node stop           # Stop node daemon
 syne node restart        # Restart node daemon
 syne node status         # Show connection status
+syne node unpair         # Remove this machine's setup, stop the node service
+syne update              # Update the node (restarts the node service)
 ```
 
 ---
@@ -917,8 +914,7 @@ Config snapshots (`syne config backup` or `/backupconf` on Telegram) live in `~/
 |  |  memory · sessions · messages · config · abilities   |  |
 |  |  users · groups · identity · soul · capabilities     |  |
 |  |  rules · scheduled_tasks · subagent_runs             |  |
-|  |  kg_entities · kg_relations · gateway_nodes          |  |
-|  |  pairing_tokens                                      |  |
+|  |  kg_entities · kg_relations · paired_nodes           |  |
 |  +------------------------------------------------------+  |
 +------------------------------------------------------------+
 ```
@@ -945,8 +941,7 @@ Config snapshots (`syne config backup` or `/backupconf` on Telegram) live in `~/
 | `scheduled_tasks` | Cron jobs and scheduled task definitions |
 | `kg_entities` | Knowledge graph entities (name, type, aliases) |
 | `kg_relations` | Knowledge graph relationships (subject → predicate → object) |
-| `gateway_nodes` | Registered remote nodes |
-| `pairing_tokens` | One-time pairing tokens for remote nodes |
+| `paired_nodes` | Remote nodes and their tokens (API-key style) |
 
 ---
 

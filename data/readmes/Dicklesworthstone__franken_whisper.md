@@ -1207,6 +1207,9 @@ fw robot listen | jq -r 'select(.event == "transcript.delta") | .text'
 # No device needed: pipe any producer in as raw PCM (16 kHz mono s16le shown; rate/channels configurable)
 ffmpeg -i stream.mp3 -f s16le -ar 16000 -ac 1 - | fw robot listen --source stdin-pcm
 
+# Framed low-bandwidth audio is decoded while it arrives; the receiver needs no ffmpeg
+fw tty-audio encode --input meeting.wav | fw robot listen --source tty-audio
+
 # Deterministic replay of a WAV through the identical event contract
 fw robot listen --source file-replay --input meeting.wav --realtime-pace
 
@@ -1270,8 +1273,8 @@ speech_started ──► transcript.delta* ─────► utterance_end ─�
 
 - **`--policy alignatt` (default).** AlignAtt (Simul-Whisper / SimulStreaming): a segment commits once its tokens' alignment-head cross-attention sits at least `--alignatt-holdback-ms` (default 200 ms) behind the live audio edge. Mid-utterance deltas flow as soon as attention stops attending near the buffer edge. A quality gate holds all commits for steps with high no-speech probability or very low mean log-prob (counted in `policy_holdbacks`) so non-speech audio does not hallucinate committed text.
 - **`--policy endpoint-commit`.** Zero-intelligence baseline: mutable partials every step, one committed delta when the utterance closes. Kept forever as the latency harness's control arm.
-- **`--policy local-agreement`.** LocalAgreement-2 fallback (whisper_streaming, arXiv 2307.14743): commit only the segment-text prefix two consecutive decodes agree on. Model-agnostic insurance (needs no attention tap); never the default.
-- **`--policy local-agreement-word`.** Commit the words that two successive speech hypotheses share, even when their segment breaks differ. The live decoder computes DTW word ends for the audio cut and keeps the last word mutable. When word timings are unavailable, only complete agreed segments preceding the final segment can commit before the utterance closes.
+- **`--policy local-agreement`.** LocalAgreement-2 fallback (whisper_streaming, arXiv 2307.14743): compare the exact word prefix of two consecutive decodes, even when their segment breaks differ. Commit complete current segments inside that agreed prefix, using their timestamps for the audio cut; agreement within an unfinished segment waits for a safe boundary. This model-agnostic policy needs neither an attention tap nor DTW word timings; it is never the default.
+- **`--policy local-agreement-word`.** Commit the words that two successive speech hypotheses share, even when their segment breaks differ. The live decoder computes DTW word ends for the audio cut and keeps the last word mutable. When word timings are unavailable or invalid, the same lexical agreement falls back to complete current segment boundaries and keeps the final segment mutable until the utterance closes.
 
 jfk-style single-sentence utterances close before policies can differ; continuous monologues (>12 s single utterance) are where AlignAtt separates from endpoint-commit.
 
@@ -1279,7 +1282,7 @@ jfk-style single-sentence utterances close before policies can differ; continuou
 
 | Flag | Default | Meaning |
 |------|---------|---------|
-| `--source` | `mic` | `mic` \| `stdin-pcm` \| `file-replay` |
+| `--source` | `mic` | `mic` \| `stdin-pcm` \| `tty-audio` \| `file-replay` |
 | `--input` + `--realtime-pace` | — / off | WAV input for `file-replay`; pace at real time vs. as-fast-as-possible |
 | `--capture-backend` / `--mic-device` | `auto` / system default | capture backend `auto`\|`cpal`\|`ffmpeg`; input device name |
 | `--list-devices` | off | enumerate input devices as NDJSON and exit (metadata only; never triggers a TCC prompt) |
@@ -1299,6 +1302,7 @@ jfk-style single-sentence utterances close before policies can differ; continuou
 | `--diarization-drain-sec` | 10 | maximum wait for pending speaker activity at session end |
 | `--db` / `--no-persist` | `.franken_whisper/storage.sqlite3` / off | persistence store; disable persistence |
 | `--stdin-rate` / `--stdin-channels` / `--stdin-format` | 16000 / 1 / s16le | stdin-pcm format |
+| `--tty-require-close` | off | require a valid `session_close` for `--source tty-audio`; default also accepts EOF from legacy v1 encoders |
 
 Full semantics per flag: [`docs/realtime-streaming.md`](docs/realtime-streaming.md).
 
@@ -1506,10 +1510,4 @@ franken_whisper transcribe [OPTIONS]
 | `--no-fallback` | `false` | Disable temperature fallback |
 | `--suppress-nst` | `false` | Suppress non-speech tokens |
 | `--tiny-diarize` | `false` | Enable TinyDiarize (speaker-turn token injection) |
-| `--normalize-segment-text` | `false` | Opt in to rule-based segment-text normalization (sentence-casing + terminal periods); off by default so `segments[].text` stays byte-faithful to the transcript |
-| `--prompt <TEXT>` | — | Initial prompt to guide transcription style |
-| `--carry-initial-prompt` | `false` | Keep the prompt as a prefix of every 30 s window's context, not just the first |
-| `--custom-vocab <FILE_OR_CSV>` | — | Native phrase-continuation bias from a UTF-8 file (`@FILE` requires one) or comma-separated phrases; also supported by `robot listen` and `tui listen` |
-| `--custom-vocab-bias <F>` | 2 | Finite native continuation bias from 0 through 5; requires `--custom-vocab` and does not consume prompt context |
-
-**Audio Windowing (wh
+| `--normalize-segment-text` | `false` | Opt in to rule-based segment-text normalization (sentence-casing + terminal periods); off by default so `segmen

@@ -10,7 +10,7 @@ BoardPilot 当前验证的是「受约束设计 spec → 可编辑嘉立创EDA�
 
 **项目定位**：BoardPilot 聚焦约束锁定、增量 ECO 和闭环复验，重点演示改版后如何保留设计意图、分析影响面并留下可复验证据；当前案例覆盖低频小型电路、嘉立创 EDA 工程生成和制造文件导出。
 
-当前仓库已完成 **v0.42.0**：6 个可运行案例（最大一个是 35 器件 / 24 网络的 AHT20 传感器节点），覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO、DRC/DFM feedback 回灌、repair 真实第二轮复验闭环、单命令离线复验、作业模型布线 + 布线后 DRC 闸门、几何自愈布局（本体包围盒、整簇居中，含经过实跑校准、可用脚本二次验证的板框建议，以及不依赖经验系数的器件包围盒物理下界）、同一 spec 连续多次运行并记录通过率/DRC 波动的重复运行审计、机械安装孔实际落板与数量校核、独立验收与 SHA-256 产物清单、打开 EDA 前的外壳/安装孔/连接器禁布区机械适配预检和“建议板框 vs 外壳内腔”判定，以及 labels 模式下的**标签坐标预检**（器件挨太近时后端会把两个标签并成一个网络，现在在打开 EDA 之后、写工程之前就报出来）、PCB 3D 预览截图与**写入事务日志/失败回滚**（写工程前快照整个 `.eprj3`，失败后按哈希校验回滚）；板框建议复验报告已纳入离线审计；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。演示成片已随公开仓库和 v0.6.0 Release 保存：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)｜[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、适用边界和隐私说明。
+当前仓库已完成 **v0.44.0**：8 个可运行案例（最大一个是 55 器件 / 42 网络的 12 路指示灯 + 4 键控制面板，另有一个 4 层板案例），覆盖原理图、PCB、制造文件、原理图/PCB DRC、**铜层数设置与 4 层叠层导出**、约束锁/增量 ECO、DRC/DFM feedback 回灌、repair 真实第二轮复验闭环、单命令离线复验、作业模型布线 + 布线后 DRC 闸门、几何自愈布局（本体包围盒、整簇居中，含经过实跑校准、可用脚本二次验证的板框建议，以及不依赖经验系数的器件包围盒物理下界）、同一 spec 连续多次运行并记录通过率/DRC 波动的重复运行审计、机械安装孔实际落板与数量校核、独立验收与 SHA-256 产物清单、打开 EDA 前的外壳/安装孔/连接器禁布区机械适配预检和“建议板框 vs 外壳内腔”判定，以及 labels 模式下的**标签坐标预检**（器件挨太近时后端会把两个标签并成一个网络，现在在打开 EDA 之后、写工程之前就报出来）、PCB 3D 预览截图与**写入事务日志/失败回滚**（写工程前快照整个 `.eprj3`，失败后按哈希校验回滚）；板框建议复验报告已纳入离线审计；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。另有一条与流水线并行的**薄 harness**：`boardpilot freehand` 只暴露 18 个工具、不给任何默认参数，由调用方自己写计划（坐标、板框、布线预算、连通方式、导出名），harness 只保留执行、DRC、审计与事务回滚，`freehand compare` 可直接与 `run` 同案对照。已知边界写在 [docs/drc-slots.md](docs/drc-slots.md)：连接器定位槽这一 DRC 类别目前无法自动清零，07 案例如实保留 1 项。演示成片已随公开仓库和 v0.6.0 Release 保存：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)｜[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、适用边界和隐私说明。
 
 ![BoardPilot 555 PCB](evidence/02_555_astable/02_555_astable_pcb.png)
 
@@ -71,7 +71,7 @@ BoardPilot 用 `constraints.lock.json` 记录设计意图，用确定性引擎�
 python -m pip install -e .
 
 # 2. 离线复验已提交证据：不需要打开嘉立创EDA客户端
-#    包含 spec 校验、ECO 证据、五个案例 review、合规检查、单元测试、BoardBench 和 HTML 报告
+#    包含 spec 校验、ECO 证据、八个案例 review、合规检查、单元测试、BoardBench 和 HTML 报告
 python scripts/offline_check.py
 
 # 3. 如需重新生成工程证据，再确认客户端并跑案例（会打开无头编辑器会话）
@@ -81,6 +81,11 @@ python -m boardpilot run cases/01_led_series/spec.json --evidence evidence/01_le
 
 # 或一次跑完全部案例
 powershell -ExecutionPolicy Bypass -File scripts/run_all.ps1
+
+# 4. 薄 harness 对照：计划由调用方自己写，harness 只给工具和验收
+python -m boardpilot freehand tools
+python -m boardpilot freehand run examples/freehand/03_voltage_divider.plan.json
+python -m boardpilot freehand compare evidence/03_voltage_divider evidence/03_voltage_divider/freehand
 ```
 
 详细步骤与排障见 [docs/reproduction.md](docs/reproduction.md)。
@@ -118,8 +123,10 @@ python scripts/polish_round.py --label "这一轮修了什么"
 | `04_type_c_555` | Type-C + TP4056 + 555 呼吸灯（官方练习题） | 15 个器件；11 个网络；PCB 11/11 布通；57/57 校核 | ✅ 已通过 |
 | `05_mcu_min_system` | STM32F103C8T6 最小系统：Type-C 供 5V、AMS1117-3.3、8MHz 晶振、复位/BOOT、SWD + UART 排针、去耦组 | 22 个器件；17 个网络；PCB 22/22 摆件、17/17 网络布通；DRC 0 error；77/77 校核；单次端到端 45 秒左右 | ✅ 已通过 |
 | `06_sensor_node` | STM32F103C8T6 + AHT20 温湿度传感器（I2C）节点：Type-C 供电、AMS1117-3.3、晶振/复位/BOOT、SWD/UART/I2C/GPIO 排针、电源指示与去耦组 | 35 个器件；24 个网络；PCB 全部摆件、24/24 网络布通；DRC 0 error；104/104 校核；35 个器件里 8 个是电源去耦/上拉 | ✅ 已通过 |
+| `07_control_panel` | Type-C 供电 + AMS1117-3.3 + STM32F103C8T6 的 12 路指示灯 / 4 键控制面板（112×76 mm） | 55 个器件；42 个网络；26 个 NC；55/55 摆件、42/42 网络布通；158/160 校核；PCB DRC **剩 1 项** Type-C 定位槽间距（0.54 mm < 1.18 mm，见 `docs/drc-slots.md`） | ⚠️ 部分通过 |
+| `08_mcu_four_layer` | 与 05 同一套电路的 4 层板版本，验证铜层数设置与内层导出 | 22 个器件；17 个网络；4 铜层（`setTheNumberOfCopperLayers` 实做、`getTheNumberOfCopperLayers` 回读 4）；Gerber 含 `InnerLayer1.G1`/`InnerLayer2.G2`；DRC 0 error；77/77 校核；验收 27 pass | ✅ 已通过 |
 
-> 赛事要求至少 3 个可运行案例，当前 6 个案例均完成「原理图 → PCB → 制造文件」链路，证据在 `evidence/`。`06` 是当前最大的案例（器件数是 `05` 的 1.59 倍），用来说明能力上限不止于小电路。
+> 赛事要求至少 3 个可运行案例，当前 8 个案例均完成「原理图 → PCB → 制造文件」链路，证据在 `evidence/`。`07` 是当前最大的案例（器件数是 `05` 的 2.5 倍、`06` 的 1.57 倍），`08` 是唯一的 4 层板案例。`07` 的残余 DRC 项没有隐藏、也没有调低规则，验收报告里就是 fail。
 
 ## 验收表
 
@@ -133,6 +140,7 @@ python scripts/polish_round.py --label "这一轮修了什么"
 | 网络标签 | 多网络场景用标签连接，避免画面杂乱 | ✅ | 案例 02/04 |
 | 原理图 DRC | 0 error；warning 可解释 | ✅ | `steps.drc` |
 | PCB 创建/导入 | 原理图变更导入 PCB，板框生成 | ✅ | `steps.pcb_create` |
+| 铜层数 | spec 里写 `layers: 4` 就在 PCB 文档打开后真的切到 4 铜层、回读层数，并在 Gerber 里核对内层文件（`.G1`/`.G2`）；声明与实际不一致判 fail | ✅ 08 实跑（`layersSet=true`、`copperLayers=4`、`InnerLayer1.G1`/`InnerLayer2.G2`） | `steps.pcb_create`、`acceptance.json` 的 `copper_layers` |
 | PCB 自动布局布线 | 布局作业 + 极速布线作业 + 布线后 DRC 闸门（失败自动清线重试） | ✅ | 案例 01/02/04 |
 | 制造文件 | Gerber / Pick&Place / PCB PDF | ✅ | `evidence/` |
 | PCB 3D 预览 | 打开真实 PCB 3D 预览页、轮询到非空渲染帧后按会话内截图落盘，和 STEP 同批产出 | ✅ 01/05 实跑 | `*_pcb3d.png`、`steps.pcb_export.pcb3dTab` |
@@ -151,6 +159,7 @@ python scripts/polish_round.py --label "这一轮修了什么"
 | 安装孔落板 | 预检通过后把 `mechanical.mounting_holes` 写成非金属化自由焊盘，校核实际数量与 API 异常；02 演示 4 个 M3 孔、43/43、DRC 0 | ✅ | `demo/mechanical/02_mounting_holes.json`、`evidence/mechanical/02_mounting_holes/` |
 | 离线复验 | 不打开 EDA 客户端即可复跑 spec 校验、案例 review、合规检查、单元测试、BoardBench 和报告 | ✅ | `python scripts/offline_check.py` |
 | 布线作业与 DRC 闸门 | 极速引擎布线失败时自动清线重试，两次状态和日志都留痕 | ✅ | `steps.pcb_auto` |
+| 薄 harness（freehand） | 只暴露 18 个工具、不预设顺序、无默认参数：坐标/板框/摆件与布线预算/连通方式/标签长度/**引擎序列**/导出名都由调用方给；每次调用记参数摘要与耗时，失败可中止回滚或继续收错；产物 `accept` 仍能独立重算哈希、网表与本体盒几何 | ✅ 01 实跑 17/17、01 手动摆件 17/17、03 实跑 11/11、06 实跑 17/17、06 手写坐标 18/18（35 器件，PCB DRC 0，验收 27 pass / 0 fail） | `boardpilot/freehand.py`、`docs/freehand.md`、`examples/freehand/`、`evidence/03_voltage_divider/freehand/`、`evidence/06_sensor_node/freehand/` |
 | 问题回灌 | DRC/DFM 问题结构化、影响器件/网络、锁定项保留要求和规划器修复提示 | ✅ | `boardpilot feedback`、`evidence/<case>/feedback.json` |
 | 修复复验计划 | 关联原始诊断与候选修复 spec，预检候选 spec 并检查约束影响面，要求第二轮独立证据复验 | ✅ | `boardpilot repair`、`evidence/repair/repair-plan.json` |
 | 修复闭环实跑 | 第 1 轮真实失败（PNP 超板框 + 20 处 No Connection）→ 计划拒绝冒充修复 → 第 2 轮真实 EDA 复验 38/38、记分卡 100 | ✅ | `evidence/repair/cycle.json`、`scripts/run_repair_cycle.py` |
@@ -262,7 +271,7 @@ python -m boardpilot review evidence/repair/round2 --matrix evidence/matrix `
 
 ## BoardBench
 
-内部可复现基准：校核通过率、网表逐引脚一致性、原理图/PCB DRC、制造产物完整性。当前五个案例平均分 **1.00**。
+内部可复现基准：校核通过率、网表逐引脚一致性、原理图/PCB DRC、制造产物完整性。当前八个案例平均分 **0.99**（07 的 1 项已声明 DRC 违规计 0.90）。
 
 ```powershell
 python scripts/benchmark.py
@@ -341,6 +350,7 @@ boardpilot/
 - [x] v0.40.1 回读残差回灌：04 autocorrect 从 56/57 恢复到 57/57；连接器优先不搬、电池座让位，J1 留在板边；回读仍有重叠就补修两轮，修不动如实报失败；布线 DRC 失败后再多试两次，04 连续 5 次 5/5、57/57、DRC 0
 - [x] v0.40.2 稳定性矩阵：4 个案例 + 2 个 autocorrect 各连续跑 3 次全部通过；`repeat --slim` 只留可复核证据，6 份记录从 63 MB 降到 7.8 MB；审计同时核对 slim 目录确实删了所列文件
 - [x] v0.40.3 连接器按封装分类：Type-C/USB/DC 座/电池座/卡座 700、排针/轻触按键 100、认不出封装的连接器维持 700；`connector_labels` 记录判定依据，`mechanical.connector_kinds` 可显式覆盖并做 spec 校验；04 建议仍 3600×2600，02/04 实跑 41/41、57/57 不变
+- [x] v0.43.0 薄 harness（freehand）：`run` 那条固定六步、12 个写死参数的流水线现在有对照实现——`boardpilot freehand` 只暴露 18 个工具，坐标/板框/布线预算/连通方式/标签长度/导出名全部必填，harness 不给默认值；每次调用都记参数摘要、状态与耗时，工程仍受事务快照保护，`abort` 失败即回滚、`continue` 一次收齐错误；计划可用 `{"$ref": "create_pcb.pcbUuid"}` 引用前序结果；产物落盘时同步记 SHA-256，`accept` 认 `freehand.json`，03 验收 17 pass、06（35 器件）27 pass / 0 fail / 0 not_checked（含按本体盒独立复算重叠与出界、PnP 贴装点回对本体盒、Gerber 板框尺寸与声明比对）；`freehand compare` 把同一案例的两条路放在一张表里对照（含从布局报告现算的板面利用率：包围盒跨度与本体面积各占多少）。限制如实写在 `docs/freehand.md`：摆件作业内部的压实与间距算法还没拆成更细的工具，`engine_plan` 之外没有别的隐含顺序
 - [x] v0.42.0 第六个案例 + 3D 预览 + 写入事务：AHT20 传感器节点 35 器件 / 24 网络，104/104、DRC 0；PCB 导出同批产出 3D 预览截图（轮询到非空渲染帧才落盘）；`getComponentsOrderUrl` 半离线返回空时只记 `orderUrlUnavailable`；新增目录级写入事务（快照 + 逐文件哈希 + 提交 diff + 失败回滚校验），并把路由重试改成“等 DRC 稳定 + 重试失败就恢复上一次可用的快线路由”
 - [x] v0.41.0 第五个案例 + 标签坐标预检：STM32F103C8T6 最小系统 22 器件 / 17 网络，77/77、DRC 0、单次约 45 秒；`labels` 模式在写任何图元之前先按引脚朝向算标签锚点（标签↔标签 45、标签↔未连接叉 25），冲突直接报错而不是写到一半被后端拒绝；每条标签配 25 单位短导线，解决“相邻引脚标签被并成一个网络”；`run` 自己写 `feedback.json` 并封 `manifest.json`，跑完即可 `accept`；PCB PDF 从“每层一个 PDF 的压缩包”改为真多页 PDF；五个案例重新实跑 24/42/9/57/77
 - [x] v0.40.5 验收可篡改测试：新增 `tests/test_acceptance_tamper.py`，拿真实 02 证据用 8 种方式改坏（缩盒、等字节改数字、注入 result 字段、删/换 PNG、改 spec、伪造 `remaining_overlaps=0`），要求独立验收全部报红；同时把“清单自签、重签即失效”的信任边界写进 `evidence/README.md` 和 code-review

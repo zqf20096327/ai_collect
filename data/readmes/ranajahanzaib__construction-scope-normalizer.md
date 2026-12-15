@@ -46,6 +46,8 @@ The current manifest includes Chicago (`ydr8-5enu`), Seattle (`76t5-zqzr`), Aust
 
 ## Human labels, training and evaluation
 
+Weak supervision supports configurable municipal crosswalks, keyword rules, conflict detection and coverage reports. See [Weak supervision](docs/weak-supervision.md).
+
 Training accepts **approved human annotations only**. The export command joins annotations with processed descriptions and municipality IDs. Weak labels and municipal permit types are not accepted as ground truth.
 
 ```bash
@@ -54,36 +56,38 @@ make train-baselines ANNOTATIONS=datasets/annotations/approved.jsonl
 make evaluate-cross-city ANNOTATIONS=datasets/annotations/approved.jsonl
 ```
 
-The baseline is a CPU-capable scikit-learn TF-IDF/logistic regression pipeline. Evaluation fits separately for each held-out municipality, and the split manifest records exact normalized-description overlaps excluded from each training fold. Near-duplicate templates, revisions and project links still need source-aware review; no test city should influence feature design, calibration or model selection.
+The baseline is a CPU-capable scikit-learn TF-IDF/logistic regression pipeline. Evaluation fits separately for each held-out municipality, and the split manifest records exact and near matches, numeric templates and known project links excluded from each training fold. These heuristics still need source-aware review; no test city should influence feature design, calibration or model selection.
 
 ## Workspace tour
 
 | Source inventory & taxonomy | Blind review studio |
 | --- | --- |
 | ![Source inventory and taxonomy](docs/screenshots/sources-taxonomy.png) | ![Review studio](docs/screenshots/review-studio.png) |
-| Configured Socrata adapters and versioned analytical taxonomy (`v1.0.0`). | Blind human annotation queue with immutable approval history. |
+| Configured Socrata adapters and versioned analytical taxonomy (`v1.1.0`). | Blind human annotation queue with immutable approval history. |
 
 ## Architecture
 
-```text
-Official municipal portals ──> Socrata ingestion ──> canonical JSONL / Parquet
-                                      │                       │
-                                      └── provenance ──> preprocessing / labels
-                                                              │
-                                                reviewed annotations only
-                                                              │
-                                                 train / held-city evaluation
-                                                              │
-     Next.js workspace ──> Python research API      Go gateway ──> Rust rules API
-                                      │                         │
-                                      └──────── PostgreSQL + pgvector schema
+```mermaid
+flowchart TD
+  P[Municipal portals] --> I[Socrata ingestion]
+  I --> C[Canonical JSONL or Parquet]
+  C --> N[Preprocessing]
+  N --> W[Weak labels]
+  C --> A[Human review]
+  A --> E[Approved annotation export]
+  E --> T[Training and held-city evaluation]
+  U[Next.js workspace] --> API[Python research API]
+  API --> C
+  API --> S[Local SQLite review history]
+  G[Go gateway] --> R[Rust rules API]
+  DB[(PostgreSQL schema)]
 ```
 
 The Rust endpoint currently implements an independent deterministic rules service, not ONNX inference. The Go process is a minimal HTTP gateway. PostgreSQL migrations define immutable prediction history, annotations, jobs and pgvector enablement; the initial user-facing API currently uses local JSONL and does not yet connect to PostgreSQL. These boundaries are documented so no live integration is implied.
 
 ## Commands
 
-`make setup`, `make api`, `make test`, `make lint`, `make build`, `make benchmark-inference`; CLI commands for source listing, ingestion, preprocessing, weak-label generation, split manifests, training, and evaluation. `make train-transformer` and `make export-onnx` are intentionally not provided until a supported, validated artifact path exists.
+See the [command reference](docs/commands.md) for setup, ingestion, review, training, evaluation, service commands and checks. The [API reference](docs/api.md) lists routes and request examples.
 
 ## Documentation
 
@@ -92,6 +96,17 @@ The Rust endpoint currently implements an independent deterministic rules servic
 - [Data sources and limitations](docs/data-sources.md)
 - [Taxonomy](docs/taxonomy.md)
 - [Preprocessing and entity candidates](docs/preprocessing.md)
+- [Entity extraction](docs/entity-extraction.md)
+- [Weak supervision](docs/weak-supervision.md)
+- [Cross-municipality terminology](docs/terminology.md)
+- [Model training](docs/model-training.md)
+- [Confidence calibration](docs/confidence-calibration.md)
+- [Evaluation and abstention](docs/evaluation.md)
+- [Inference optimization](docs/inference-optimization.md)
+- [Human review](docs/human-review.md)
+- [Dataset cards](docs/dataset-cards/README.md)
+- [Model card templates](docs/model-cards/README.md)
+- [Model registry](docs/model-registry.md)
 - [Training and evaluation protocol](docs/cross-city-evaluation.md)
 - [Annotation format](docs/annotation-guidelines.md)
 - [Deployment](docs/deployment.md)

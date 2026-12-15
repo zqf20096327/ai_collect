@@ -13,7 +13,7 @@
 > Public `x.ai/bot` shares to preview and add, with field cases from people who use them.
 
 <!-- generated:catalog-snapshot-start -->
-Catalog snapshot · 2026-12-14 · **0 verified / 8614 listed**
+Catalog snapshot · 2026-12-15 · **0 verified / 8649 listed**
 <!-- generated:catalog-snapshot-end -->
 
 **This week:** catalog grows daily; skim [recent commits](https://github.com/majiayu000/awesome-grok-bot/commits/main) or the [searchable site](https://majiayu000.github.io/awesome-grok-bot/) for what just landed.
@@ -31,6 +31,7 @@ Catalog snapshot · 2026-12-14 · **0 verified / 8614 listed**
   - [Searchable site](https://majiayu000.github.io/awesome-grok-bot/)
   - [How to add a share and try a first task](https://majiayu000.github.io/awesome-grok-bot/#getting-started)
   - [Featured first-task checks](docs/vetting.md#run-a-documented-first-task)
+  - [Which Featured bots have a first task?](catalog/README.md)
 - [SEO notes](docs/seo.md)
 - [Contributing](CONTRIBUTING.md)
 - [Field cases](#field-cases)
@@ -83,6 +84,8 @@ These are `shelf=featured` in [catalog.json](catalog.json). Start with one share
 
 **[Compare 10 starters by account requirements and first task](docs/first-ten-bots.md)** — public descriptions checked on 16 Nov 2026; import and run results are explicitly marked untested.
 
+Already tried one? [Report a pass, failure, or blocker](https://github.com/majiayu000/awesome-grok-bot/issues/new?template=first-task.yml). Community reports do not change the maintainer's `verified` flag.
+
 - **[下载专家](https://x.ai/bot/z7xup0Ax1SBl2K84PELqF)** · Turns long videos and podcasts into searchable Chinese transcripts.
 - **[Online Identity Bot](https://x.ai/bot/4VEl6mp1QrsvvjTFR-qE_)** · Daily search-engine check for what is newly public about you.
 - **[AI 视频专家](https://x.ai/bot/ES3LVns98INeXAoYwef_f)** · Turns one photograph into a short, moody film clip.
@@ -114,17 +117,17 @@ The full list is below, grouped by job. Field cases and gotchas sit above the wa
 
 | Category | Listed |
 | --- | ---: |
-| [Coding & shipping](#coding--shipping) | 1006 |
+| [Coding & shipping](#coding--shipping) | 1011 |
 | [Inbox & calendar](#inbox--calendar) | 334 |
-| [Research & briefings](#research--briefings) | 974 |
-| [Customer & sales](#customer--sales) | 669 |
-| [Finance & ops](#finance--ops) | 817 |
-| [Content & publishing](#content--publishing) | 1168 |
-| [Personal admin](#personal-admin) | 2689 |
-| [Teams & handoffs](#teams--handoffs) | 957 |
-| **Total** | **8614** |
+| [Research & briefings](#research--briefings) | 977 |
+| [Customer & sales](#customer--sales) | 671 |
+| [Finance & ops](#finance--ops) | 819 |
+| [Content & publishing](#content--publishing) | 1178 |
+| [Personal admin](#personal-admin) | 2697 |
+| [Teams & handoffs](#teams--handoffs) | 962 |
+| **Total** | **8649** |
 
-On 27 Oct 2026, 6649 of 6688 share pages returned HTTP 200 (39 older shares now 404); on 2 Nov 2026, 711 of 726 new candidates returned 200 (15 skipped as 404); on 3 Nov 2026, 66 new shares returned 200 and were added; on 4 Nov 2026, 52 more new shares returned 200 and were added; on 6 Nov 2026, 108 more new shares returned 200 and were added; the same-day afternoon delta added 15 more that returned 200; the evening delta added 14 more that returned 200; on 7 Nov 2026, 32 more new shares returned 200 and were added; the same-day afternoon delta added 5 more that returned 200; on 8 Nov 2026, 21 more new shares returned 200 and were added; the 9 Nov 2026 afternoon delta added 8 more that returned 200; on 10 Nov 2026, the morning full hunt added 24 more and the afternoon delta added 7 more and the evening delta added 1 more that returned 200; on 11 Nov 2026, the morning full hunt added 33 more the afternoon delta added 15 more and the evening delta added 4 more that returned 200; on 12 Nov 2026, the morning full hunt added 33 more and the afternoon delta added 8 more and the evening delta added 1 more that returned 200; on 13 Nov 2026, the morning full hunt added 22 more the afternoon delta added 5 more, the evening delta added 2 more, on 14 Nov 2026 the morning full hunt added 26 more, and the afternoon delta added 4 more and the evening delta added 5 more, on 15 Nov 2026 the morning full hunt added 10 more, the afternoon delta added 5 more and the evening delta added 3 more, on 16 Nov 2026 the morning full hunt added 11 more and the afternoon delta added 8 more and the evening delta added 2 more, on 17 Nov 2026 the morning full hunt added 14 more and the afternoon delta added 10 more and the evening delta added 1 more, on 18 Nov 2026 the morning full hunt added 19 more and the afternoon delta added 3 more and the evening delta added 10 more, on 19 Nov 2026 the morning full hunt added 23 more and the afternoon delta added 9 more and the evening delta added 5 more, on 20 Nov 2026 the morning full hunt added 29 more and the afternoon delta added 11 more and the evening delta added 1 more, on 21 Nov 2026 the morning full hunt added 12 more and the afternoon delta added 1 more and the evening delta added 4 more, on 22 Nov 2026 the morning full hunt added 15 more and the afternoon delta added 1 more, on 23 Nov 2026 the morning full hunt added 17 more and the afternoon delta added 3 more, and on 24 Nov 2026 the morning full hunt added 28 more, the afternoon delta added 11 more and the evening delta added 25 more, and on 25 Nov 2026 the morning full hunt added 34 more and the evening delta added 19 more, on 26 Nov 2026 the afternoon delta added 4 more and the evening delta added 9 more that returned 200, and on 27 Nov 2026 the morning full hunt added 55 more, and on 28 Nov 2026 the morning full hunt added 33 more, and on 29 Nov 2026 the morning full hunt added 15 more, on 30 Nov 2026 the morning full hunt added 19 more and the afternoon delta added 7 more and the evening delta added 3 more, and on 1 Dec 2026 the morning full hunt added 27 more and the evening delta added 12 more, and on 2 Dec 2026 the morning full hunt added 10 more and the afternoon delta added 11 more and the evening delta added 1 more, and on 3 Dec 2026 the morning full hunt added 22 more and the afternoon delta added 5 more and the evening delta added 2 more that returned 200. On 4 Dec 2026 the morning full hunt added 8 more and the afternoon delta added 4 more and the evening delta added 3 more, and on 5 Dec 2026 the morning full hunt added 28 more and the afternoon delta added 4 more and the evening delta added 1 more, and on 6 Dec 2026 the morning full hunt added 21 more, and on 11 Dec 2026 the morning full hunt added 7 more, and the afternoon delta added 11 more, and the evening delta added 7 more that returned 200, and the 12 Dec morning full hunt added 23 more, and the 13 Dec afternoon delta added 1 more that returned 200. Reachable is not the same as safe or correct. See the [maintainer checklist](docs/vetting.md#run-a-documented-first-task) for the evidence required to verify a share.
+On 27 Oct 2026, 6649 of 6688 share pages returned HTTP 200 (39 older shares now 404); on 2 Nov 2026, 711 of 726 new candidates returned 200 (15 skipped as 404); on 3 Nov 2026, 66 new shares returned 200 and were added; on 4 Nov 2026, 52 more new shares returned 200 and were added; on 6 Nov 2026, 108 more new shares returned 200 and were added; the same-day afternoon delta added 15 more that returned 200; the evening delta added 14 more that returned 200; on 7 Nov 2026, 32 more new shares returned 200 and were added; the same-day afternoon delta added 5 more that returned 200; on 8 Nov 2026, 21 more new shares returned 200 and were added; the 9 Nov 2026 afternoon delta added 8 more that returned 200; on 10 Nov 2026, the morning full hunt added 24 more and the afternoon delta added 7 more and the evening delta added 1 more that returned 200; on 11 Nov 2026, the morning full hunt added 33 more the afternoon delta added 15 more and the evening delta added 4 more that returned 200; on 12 Nov 2026, the morning full hunt added 33 more and the afternoon delta added 8 more and the evening delta added 1 more that returned 200; on 13 Nov 2026, the morning full hunt added 22 more the afternoon delta added 5 more, the evening delta added 2 more, on 14 Nov 2026 the morning full hunt added 26 more, and the afternoon delta added 4 more and the evening delta added 5 more, on 15 Nov 2026 the morning full hunt added 10 more, the afternoon delta added 5 more and the evening delta added 3 more, on 16 Nov 2026 the morning full hunt added 11 more and the afternoon delta added 8 more and the evening delta added 2 more, on 17 Nov 2026 the morning full hunt added 14 more and the afternoon delta added 10 more and the evening delta added 1 more, on 18 Nov 2026 the morning full hunt added 19 more and the afternoon delta added 3 more and the evening delta added 10 more, on 19 Nov 2026 the morning full hunt added 23 more and the afternoon delta added 9 more and the evening delta added 5 more, on 20 Nov 2026 the morning full hunt added 29 more and the afternoon delta added 11 more and the evening delta added 1 more, on 21 Nov 2026 the morning full hunt added 12 more and the afternoon delta added 1 more and the evening delta added 4 more, on 22 Nov 2026 the morning full hunt added 15 more and the afternoon delta added 1 more, on 23 Nov 2026 the morning full hunt added 17 more and the afternoon delta added 3 more, and on 24 Nov 2026 the morning full hunt added 28 more, the afternoon delta added 11 more and the evening delta added 25 more, and on 25 Nov 2026 the morning full hunt added 34 more and the evening delta added 19 more, on 26 Nov 2026 the afternoon delta added 4 more and the evening delta added 9 more that returned 200, and on 27 Nov 2026 the morning full hunt added 55 more, and on 28 Nov 2026 the morning full hunt added 33 more, and on 29 Nov 2026 the morning full hunt added 15 more, on 30 Nov 2026 the morning full hunt added 19 more and the afternoon delta added 7 more and the evening delta added 3 more, and on 1 Dec 2026 the morning full hunt added 27 more and the evening delta added 12 more, and on 2 Dec 2026 the morning full hunt added 10 more and the afternoon delta added 11 more and the evening delta added 1 more, and on 3 Dec 2026 the morning full hunt added 22 more and the afternoon delta added 5 more and the evening delta added 2 more that returned 200. On 4 Dec 2026 the morning full hunt added 8 more and the afternoon delta added 4 more and the evening delta added 3 more, and on 5 Dec 2026 the morning full hunt added 28 more and the afternoon delta added 4 more and the evening delta added 1 more, and on 6 Dec 2026 the morning full hunt added 21 more, and on 11 Dec 2026 the morning full hunt added 7 more, and the afternoon delta added 11 more, and the evening delta added 7 more that returned 200, and the 12 Dec morning full hunt added 23 more, and the 13 Dec afternoon delta added 1 more that returned 200, and the 14 Dec afternoon delta added 4 more, and the 15 Dec morning full hunt added 14 more, and the evening delta added 2 more that returned 200. Reachable is not the same as safe or correct. See the [maintainer checklist](docs/vetting.md#run-a-documented-first-task) for the evidence required to verify a share.
 
 ## Field cases
 
@@ -264,7 +267,7 @@ One share is one bot. Assemble the roster yourself.
 
 ## Coding & shipping
 
-Full list (1006 shares): [catalog/en/coding-shipping.md](catalog/en/coding-shipping.md)
+Full list (1011 shares): [catalog/en/coding-shipping.md](catalog/en/coding-shipping.md)
 
 ## Inbox & calendar
 
@@ -272,27 +275,27 @@ Full list (334 shares): [catalog/en/inbox-calendar.md](catalog/en/inbox-calendar
 
 ## Research & briefings
 
-Full list (974 shares): [catalog/en/research-briefings.md](catalog/en/research-briefings.md)
+Full list (977 shares): [catalog/en/research-briefings.md](catalog/en/research-briefings.md)
 
 ## Customer & sales
 
-Full list (669 shares): [catalog/en/customer-sales.md](catalog/en/customer-sales.md)
+Full list (671 shares): [catalog/en/customer-sales.md](catalog/en/customer-sales.md)
 
 ## Finance & ops
 
-Full list (817 shares): [catalog/en/finance-ops.md](catalog/en/finance-ops.md)
+Full list (819 shares): [catalog/en/finance-ops.md](catalog/en/finance-ops.md)
 
 ## Content & publishing
 
-Full list (1168 shares): [catalog/en/content-publishing.md](catalog/en/content-publishing.md)
+Full list (1178 shares): [catalog/en/content-publishing.md](catalog/en/content-publishing.md)
 
 ## Personal admin
 
-Full list (2689 shares): [catalog/en/personal-admin.md](catalog/en/personal-admin.md), [catalog/en/personal-admin-2.md](catalog/en/personal-admin-2.md)
+Full list (2697 shares): [catalog/en/personal-admin.md](catalog/en/personal-admin.md), [catalog/en/personal-admin-2.md](catalog/en/personal-admin-2.md)
 
 ## Teams & handoffs
 
-Full list (957 shares): [catalog/en/teams-handoffs.md](catalog/en/teams-handoffs.md)
+Full list (962 shares): [catalog/en/teams-handoffs.md](catalog/en/teams-handoffs.md)
 
 ## Skills and tools
 
@@ -402,7 +405,7 @@ No official Linux desktop app. The Bot computer in the cloud is already Linux. T
 - [pigeon-mcp](https://github.com/iXanadu/pigeon-mcp) - Self-hosted multi-account Gmail MCP with real MIME send and attachments, not Google's hosted MCP.
 - [multiBot](https://github.com/simo255/multiBot) - Factory pack that spawns CLI-delegated teammates through CreateAgent.
 - [GojiberryAI Sales OS](https://github.com/romangojiberryAI/gojiberryai-sales-os) - Open outbound sales roster for Grok Bot on the GojiberryAI MCP.
-- [deed-page-skill](https://github.com/f-o-x11/deed-page-skill) - Skill plus `.grok-plugin` and remote MCP so a Bot can publish HTML or a folder to a permanent `<slug>.deed.page` URL, no account needed.
+- [deed-page-skill](https://github.com/f-o-x11/deed-page-skill) - This skill supports `.grok-plugin` and remote MCP; publishing uploads your selected HTML file or static folder to deed.page for public access at a permanent `<slug>.deed.page` URL, no account required.
 
 ### Open-source alternatives
 
@@ -465,7 +468,7 @@ See also [Grok Bot 橙皮书](https://github.com/KinGao294/grok-bot-orange-book)
 
 ## Contributing
 
-PR a live `https://x.ai/bot/…` URL, a field case, or a GitHub tool. One sentence. Run `node scripts/lint.mjs` if you touch the catalog. Details in [CONTRIBUTING.md](CONTRIBUTING.md).
+PR a live `https://x.ai/bot/…` URL, a field case, or a GitHub tool. One sentence. For catalog changes, run `npm run build:pages` first, then `npm test`. Details in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Do not invent share URLs. Do not paste another person's full standing instructions. Do not send meetup or Luma links.
 
@@ -474,3 +477,13 @@ Do not invent share URLs. Do not paste another person's full standing instructio
 Community galleries of live shares: [somi.ai/grok-bots](https://somi.ai/grok-bots) · [grokbot.dev](https://grokbot.dev) · [grokyard.com](https://www.grokyard.com) · [agentcookbook.dev](https://agentcookbook.dev/grok-bot-use-cases)
 
 Catalog and recipes (`catalog.json`, `catalog/`, `templates/`, `packs/`) are CC0-1.0 ([LICENSE](LICENSE)). Scripts (`scripts/`) are MIT ([LICENSE-MIT](LICENSE-MIT)). Chinese: [README.zh-CN.md](README.zh-CN.md).
+
+---
+
+## Related Tools from the Same Stack
+
+If you run coding agents every day, these companion tools are maintained in the same ecosystem:
+
+- **[Fibo](https://fibo.page/?utm_source=github&utm_medium=readme&utm_campaign=awesome-grok-bot)** — Native macOS workbench for running parallel Claude Code & Codex sessions without losing context.
+- **[Remem](https://github.com/majiayu000/remem?utm_source=github&utm_medium=readme&utm_campaign=awesome-grok-bot)** — Local-first encrypted persistent memory across Claude Code and Codex sessions.
+- **[ccstats](https://github.com/majiayu000/ccstats?utm_source=github&utm_medium=readme&utm_campaign=awesome-grok-bot)** — Local-first CLI & desktop analytics for token usage and costs.

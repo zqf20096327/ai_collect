@@ -52,7 +52,7 @@ AID Studio 是可自托管的开源影视创作工作台，适合做漫剧、短
     </tr>
     <tr>
       <td align="center"><a href="https://metaso.cn/minimax-h3/?s=aid-studio"><img src="references/metasota-logo.jpg" alt="秘塔科技 Meta Sota" width="170"></a></td>
-      <td><strong>MiniMax H3 视频生成 API｜秘塔科技</strong><br>秘塔科技提供高性价比的 MiniMax H3 视频生成服务：视频生成低至 1 分钱一秒，由 8000 张 GPU 支撑。<br><strong>768P 低至 0.01 元/秒，1080P 低至 0.016 元/秒。</strong><br>支持直出 30 秒视频，API 兼容 OpenAI 协议，支持 ComfyUI，比本地部署还便宜。<br>🎁 通过 <a href="https://metaso.cn/minimax-h3/?s=aid-studio">aid-studio 专属链接注册</a>，即可领取赠送额度及专属优惠。</td>
+      <td><strong>视频生成 API｜秘塔科技</strong><br>【MiniMax H3】视频生成1分钱一秒，我们准备了8000张GPU支撑服务：<br><strong>768P 低至0.01元/秒，1080P 低至0.016元/秒。</strong><br>支持直出30秒视频、API 兼容 OpenAI 协议、ComfyUI，比本地部署还便宜。<br><strong>【HappyWan】限时折扣：5.8折！</strong><br><br>🎁 通过 <a href="https://metaso.cn/minimax-h3/?s=aid-studio">aid-studio专属链接注册</a>，即可领取赠送额度及专属优惠。</td>
     </tr>
     <tr>
       <td align="center"><a href="https://api.aidstudio.com.cn/"><img src="references/aid-relay-logo.png" alt="AID 官方模型中转站" width="64"></a></td>

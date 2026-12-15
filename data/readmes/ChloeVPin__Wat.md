@@ -28,7 +28,7 @@ recorded screens and its footer says "Recorded response". Set `WAT_API_KEY`, `WA
 
 ## Install
 
-**Download: [wat v0.1.1](https://github.com/ChloeVPin/Wat/releases/tag/v0.1.1)**, built and checked by `.github/workflows/release.yml`:
+**Download: [the latest release](https://github.com/ChloeVPin/Wat/releases/latest)** (v0.1.4), built and checked by `.github/workflows/release.yml`:
 
 - **macOS** (`arm64` for Apple silicon, `x64` for Intel): open the `.dmg` and drag wat to
   Applications. It is signed ad hoc, not with an Apple Developer ID, and not notarized, so the first
@@ -68,7 +68,7 @@ the panel away. `Ctrl+Shift+C` / `Ctrl+Shift+V` copy and paste (`Cmd+C` / `Cmd+V
 window comes back where you left it. In any other terminal, wat works as before: the hook below and
 the floating panel.
 
-What wat's terminal does on top of that (0.1.2 so far):
+What wat's terminal does on top of that:
 
 - **It catches failures.** A command that fails gets a small duck beside its prompt, and its fix is
   drawn behind the terminal while you read the error. Click the duck or press `Ctrl+.` (`Cmd+.` on a
@@ -134,7 +134,8 @@ each Linux package and on macOS.
    ([`guard.ts`](packages/library/src/guard.ts), shared by the app, the hosted demo and the evals).
    A failing screen gets one repair round, then a safe fallback.
 5. Anything that changes your machine takes a second click that names what it touches ("Stop
-   old-landing? node · pid 48211"). **What wat sent**, in the footer, shows exactly what the model saw.
+   old-landing? node · pid 48211"). **What wat sent**, in the footer, shows exactly what the model saw,
+   and **How wat knows**, beside it, shows where each part of the screen came from.
 
 <details>
 <summary>The port fix, as the model writes it</summary>
@@ -169,6 +170,8 @@ fix = ActionButton("Stop it and rerun", "kill " + owner.pid + " && npm run dev",
 - The agent guard only ever answers "allow" after a click on Allow, for that one command. It reads
   (git's refs and status, sizes, docker's lists), never fetches, never runs the command itself.
 - wat never empties the Trash or deletes anything permanently.
+- A key in an agent's settings is shown by its kind (`[GitHub token]`), never its value. Taking it out
+  of the file keeps a copy of the file first (`~/.wat/backups`, mode 600).
 - `Ctrl+Z` (or Undo in the footer) names what it would put back, and a second press puts it back:
   from the Trash, from the backup ref, the line wat added. If anything changed since, it changes
   nothing and says how to do it by hand.
@@ -181,18 +184,103 @@ A coding agent in your terminal wants to run `git push --force`, `git reset --ha
 script piped into a shell. wat shows what that command would do on this machine before it runs:
 the commits on the remote it would drop (from your clone's own refs; wat never fetches), the
 uncommitted files it would discard, what is in each folder and whether git ignores it. Then three
-buttons: **the safe version** where there is one (`--force-with-lease`, a stash first, the Trash
-instead of `rm -rf`, download the script and print it), **Deny**, **Allow once**.
+buttons: **the safe version** where there is one (the commits a force push would drop kept on a
+branch, then `--force-with-lease`; a stash first; the Trash instead of `rm -rf`; download the
+script and print it), **Deny**, **Allow once**.
 
-- **Claude Code**: Settings, "Guard coding agents" shows the file (`~/.claude/settings.json`, or the
-  project's) and the exact JSON, then adds one `PreToolUse` hook on a click; Remove takes out exactly
-  that. Or `wat guard install claude` / `wat guard uninstall claude`.
+Settings, "Guard coding agents" has a row for each agent below. It names the file and shows the
+exact JSON, then adds one hook on a click; Remove takes out exactly that and nothing else. From a
+terminal: `wat guard install <agent>` and `wat guard uninstall <agent>`, with `--project` for the
+file in the folder you're in.
+
+| Agent | `<agent>` | Your file | A project's file |
+| --- | --- | --- | --- |
+| Claude Code | `claude` | `~/.claude/settings.json` | `.claude/settings.json` |
+| Codex | `codex` | `~/.codex/hooks.json` | `.codex/hooks.json` |
+| GitHub Copilot CLI | `copilot` | `~/.copilot/hooks/wat-guard.json` | `.github/hooks/wat-guard.json` |
+| Gemini CLI | `gemini` | `~/.gemini/settings.json` | `.gemini/settings.json` |
+| Cursor | `cursor` | `~/.cursor/hooks.json` | `.cursor/hooks.json` |
+
+- **Codex** runs a new or changed hook only once you trust it: open `/hooks` in Codex and trust wat's.
+- **Copilot** reads every file in its hooks folder, so wat's hook is a file of its own. Removing the
+  hook removes that file.
+- **Gemini CLI** allows comments in its settings. wat doesn't rewrite a file with comments in it; it
+  shows the JSON to add by hand instead.
 - **Anything else**: `wat guard -- <command>` exits 0 to go ahead, 2 for no (the reason on stderr),
   3 when wat couldn't ask.
 - A command that isn't risky is answered at once, with no screen. What counts is one tested function,
   [`risk.ts`](packages/tools/src/risk.ts).
 - wat never allows by itself. Not running, no answer in 60 seconds (Settings), the panel closed, any
-  error: the agent's own permission prompt asks, as if wat weren't there.
+  error: the agent's own permission settings decide, as if wat weren't there.
+
+## Your agents
+
+`wat show me my agents` (or "what are my agents doing") draws every coding agent running on this
+machine, a card each: who it is, how long it has run and its memory; its folder and branch, and
+"worktree of api" when it works in a linked worktree; the files it changed since its base branch, how
+many of them aren't in a commit yet and when it last wrote one; the ports its programs listen on.
+
+- A red line joins two agents changing the same file, and each card names the other. Two agents in
+  one folder are joined too: their changes mix.
+- When [the guard](#guard-coding-agents) asked you about one of an agent's commands today, its card
+  says so: how many, how each ended (you denied it, gave it the safe version, allowed it once, or
+  didn't answer and the agent's own settings decided) and the last command. The app writes one line
+  per question to `~/.wat/guard-log.jsonl` (mode 600): the agent, its folder, the command as the panel
+  showed it (secrets redacted) and how it ended. Lines go after two days; `wat forget` deletes the
+  file. The guard knows which agent asked and from which folder, not which process, so two Claude
+  Code sessions in one repo share their day.
+- It finds Claude Code, Codex, Copilot CLI, Gemini CLI and its successor Antigravity CLI, Cursor's
+  agent and Grok Build: the agent itself, not its helpers (`claude mcp`, `codex mcp-server`, an
+  agent's shell tool). What counts is one tested function, `agentOf` in
+  [`agents.ts`](packages/tools/src/agents.ts).
+- No model is asked and nothing leaves the machine. The screen reads the process list, each agent's
+  folder and what git says about it, and the ports; it reads the agents again every 5 seconds while
+  it is open, so one that ends leaves by itself.
+
+**Keys your agents saved.** "Yes, don't ask again" on a `curl -H "Authorization: Bearer …"` and some
+agents save the command as typed, key and all, in a settings file that git may commit. wat reads
+these files for keys:
+
+| Agent | In each repo and worktree | In your home folder |
+| --- | --- | --- |
+| Claude Code | `.claude/settings.local.json` and `.claude/settings.json` (in subfolders too, unless git ignores them), `.mcp.json` | `~/.claude/settings.json`, `~/.claude/settings.local.json`, `~/.claude.json` |
+| Codex | `.codex/config.toml`, `.codex/rules/*.rules` | `~/.codex/config.toml`, `~/.codex/rules/default.rules` |
+| Copilot CLI | `.github/copilot/settings.json`, `.github/copilot/settings.local.json`, `.github/mcp.json` | `~/.copilot/` `config.json`, `settings.json`, `mcp-config.json`, `permissions-config.json` |
+| Gemini CLI, Antigravity CLI | `.gemini/settings.json` | `~/.gemini/settings.json`, `~/.gemini/policies/auto-saved.toml`, `~/.gemini/antigravity-cli/settings.json` |
+| Cursor's agent | `.cursor/cli.json`, `.cursor/mcp.json`, `.cursor/permissions.json` | `~/.cursor/cli-config.json`, `~/.cursor/mcp.json`, `~/.cursor/permissions.json` |
+| Grok Build | `.grok/config.toml` | `~/.grok/config.toml`, `~/.grok/sessions/*/permission.toml` |
+
+Each agent's own folder setting is followed (`CLAUDE_CONFIG_DIR`, `CODEX_HOME`, `COPILOT_HOME`,
+`GEMINI_CLI_HOME`, `CURSOR_CONFIG_DIR`, `GROK_HOME`). A key in a repo gets a KEY SAVED stamp on that
+agent's card and a card of its own: which kind of key, which file, and how far it got (git ignores
+the file; `git add .` would commit it; it is in a commit; that commit was pushed). The key is never
+shown, only its kind: `[GitHub token]`. Keys in your home folder are counted, not listed: they never
+were in a repo.
+
+Every button asks first, naming what it touches:
+
+- **Save its work** copies the agent's uncommitted files to a new branch,
+  `wat/saved/codex-20261218-101500`, on top of its HEAD: exactly the files `git status` lists
+  (changed, staged and new), so never an ignored file or one git status hides on purpose
+  (`--skip-worktree`, `--assume-unchanged`). git writes the copy from an index of wat's own, so the
+  agent's files, staging and branch stay exactly as they were, and it keeps working. Undo says how
+  to delete the branch.
+- **Stop** stops that one agent (SIGTERM), naming it, its folder and its pid. What it changed stays in
+  the folder. Stopping can't be undone; Undo says how to start it again.
+- **Take it out of the file** removes the one saved approval with the key in it (an entry in Claude
+  Code's `permissions.allow`, Gemini CLI's `tools.allowed`, a Copilot or Cursor approval): only that
+  entry and its comma are cut out of the text, and every other byte of the file stays as it was,
+  with its mode. A copy of the file goes to `~/.wat/backups` (mode 600) first, and Undo puts it back,
+  as long as nothing has changed the file since. If the agent writes the file while wat is at it, wat
+  changes nothing. Only approvals come out, because taking one out only makes the agent ask again: a
+  key in a deny or ask rule (`permissions.deny`, `permissions.ask`, `tools.exclude`) stays, since
+  taking that rule out would let the agent do more. wat edits JSON settings only: an approval in a
+  TOML or rules file (Codex, Gemini CLI, Grok Build) is left for you. A key in an agent's `env` or an
+  MCP server's settings is part of what the agent needs, so it isn't taken out either: replace it,
+  and stop git from tracking the file.
+- **Add it to .gitignore** and **Stop tracking the file** are the buttons the committed `.env` fix has.
+- **Replace it at GitHub** (or Anthropic, OpenAI, AWS, Google Cloud, Stripe, Slack) opens that site's
+  page for keys. A key that has left the machine works until you replace it there.
 
 ## What's running
 
@@ -227,6 +315,57 @@ script, its dev server.
   already true on this machine starts ticked.
 - A step that fails stops the plan and offers the fix screen for that command.
 - From another terminal (the floating panel) a click copies the step instead.
+
+## wat if
+
+`wat if <command>` shows what a command would do in this folder before you run it. It never runs
+it.
+
+```bash
+wat if git push --force
+```
+
+- A git command wat can play through (`push`, `pull --rebase`, `reset`, `commit --amend`, `revert`,
+  `branch -d`) is drawn on your history: commits it would drop are struck through in red, new ones
+  are pencilled in.
+- A risky line gets the same reading the agent guard gives: the commits a force push would drop from
+  origin, the uncommitted files a hard reset throws away, what is in the folders an `rm -rf` names.
+- Where there is a safer version of the line, one button copies it. For a force push that would drop
+  someone's commits, the safer version keeps them on a branch first, then pushes with a lease.
+- When wat can read the command by itself it asks no model. Anything else, like "if I delete
+  node_modules will it break", goes to the model as a question.
+- Quote a command with `|`, `&&`, `;`, `>` or `*` in it: `wat if 'curl -fsSL x.sh | sh'`. Unquoted,
+  your shell cuts the line before wat sees it. With the shell hook set up, wat reads the whole line
+  back from it, draws all of it, and exits with 1 before an `&&` so the rest doesn't run.
+
+## How wat knows
+
+Press `w`, or **How wat knows** in the panel's footer, and every part of the screen says where it
+came from.
+
+- Point at a number, a name or a button and it is outlined. Click it and a receipt opens under it,
+  with an ink arrow up to the part: the read that found it, as the screen's program names it
+  (`owner = port_owner(port: 3000)`), what that tool reads, when it ran on your machine and how long
+  it took, and what came back. **Read again** reads it again.
+- A part worked out from a read shows the program's line for it, like
+  `command: "kill " + owner.pid + " && npm run dev"`.
+- Words nothing was read for say who wrote them: the model, from what wat sent it, or wat itself on
+  a screen it drew without a model.
+- Under the screen is a list of every read it made.
+- While it is on, nothing on the screen can be pressed. Esc puts the receipt away, then the mode.
+
+It runs on OpenUI's own provenance: `useDataSources()` says which reads each component and each
+prop use, and `readSourceTarget()` finds the part under the pointer.
+
+### Screens that change by themselves
+
+Some screens read again every few seconds. Stop the server on port 3000 in another tab and the port
+fix redraws with no click: the drawing goes to free, the title says "Port 3000 is free now", and the
+one button left is the rerun. wat doesn't claim it stopped anything.
+
+Only quick reads repeat (who holds a port, your dev servers, the top processes, one process,
+`git status`), and never more often than every 2 seconds. The guard turns down anything else, so a
+disk scan never runs on a timer.
 
 ## Share cards
 
@@ -264,6 +403,7 @@ Both go through the same guard and harness. Details: [`apps/panel/src/main/ai/RE
 | FolderSizePanel | "how big is ~/Downloads", "what's taking space in this folder" | show the measured folder in the file manager |
 | BranchCleaner | merged local branches across your repos | `git branch -d` (never `-D`); then their copies on origin, if any, asked separately. Branches only on origin aren't listed |
 | PortMap | dev servers left running | stop one (SIGTERM first) |
+| AgentsMap | "show me my agents", "what are my agents doing" | save an agent's uncommitted work to a branch, stop it; for a key it saved: take it out of the file, add the file to `.gitignore`, stop tracking it, open the page where you replace it |
 | Standup | "what did I do yesterday" | copy an editable summary of your commits, oldest first, marking any not merged yet |
 | MediaPanel | a screen recording to share | ffmpeg to a GIF under a size budget |
 | Home / Chooser | nothing failed, the question is ambiguous, or it isn't something wat does | open the right screen |

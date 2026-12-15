@@ -30,11 +30,18 @@
 
 Разбивка по тирам Balanced `(Визуал · Бэкенд · DevOps)^(1/3)`: **A** ≥ 85 · **B** 70–84 · **C** 50–69 · **D** < 50. Полная таблица — [results/leaderboard.md](results/leaderboard.md).
 
+#### Тир A
+
+| Связка | Визуал | Бэкенд | DevOps | Balanced | Итерации | Время | Расход | Вердикт | Разбор на сайте |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |
+| Codex · GPT-6.3 Astra High | 83.0 | 81.0 | 98.0 | **87.0** | 1 | 34 мин | 88% 5ч · Pro ($20) | [verdict](submissions/codex/gpt-6-3-astra-high/verdict.md) | [bxmax.ru](https://bxmax.ru/bitrix-ai/challenge/codex-gpt-6-3-astra-high) |
+
 #### Тир B
 
 | Связка | Визуал | Бэкенд | DevOps | Balanced | Итерации | Время | Расход | Вердикт | Разбор на сайте |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |
 | Antigravity · Gemini 4 Neon High | 77.0 | 79.5 | 91.0 | **82.3** | 1 | 43 мин | 49% 5ч · Pro ($20) | [verdict](submissions/antigravity/gemini-4-neon-high/verdict.md) | [bxmax.ru](https://bxmax.ru/bitrix-ai/challenge/antigravity-gemini-4-neon-high) |
+| DeepSeek Harness · DeepSeek-V4.1-Flash 1214 High | 66.0 | 73.5 | 90.5 | **76.0** | 1 | 58 мин | $0.65 | [verdict](submissions/deepseek-harness/deepseek-v4-1-flash-1214-high/verdict.md) | [bxmax.ru](https://bxmax.ru/bitrix-ai/challenge/deepseek-harness-deepseek-v4-1-flash-1214-high) |
 
 ### Волна 1 · Визуал + Бэкенд (2 среза, архив волны)
 

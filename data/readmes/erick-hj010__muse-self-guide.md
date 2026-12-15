@@ -11,7 +11,7 @@
 
 [![GitHub stars](https://img.shields.io/github/stars/erick-hj010/muse-self-guide?style=flat-square)](https://github.com/erick-hj010/muse-self-guide/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.6.2-blue.svg?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.6.3-blue.svg?style=flat-square)](CHANGELOG.md)
 [![Skills](https://img.shields.io/badge/skills-npx%20skills%20add-green.svg?style=flat-square)](#安装)
 
 </div>
@@ -94,12 +94,12 @@ Muse 是 Meta 的个人智能体（[muse.ai](https://muse.ai) 与 App）。
 
 | 技能 | 干什么 | 配套 |
 |---|---|---|
-| [vpngate-auto-sub](https://github.com/erick-hj010/vpngate-auto-sub) 家宽技能 | 固定住宅网络出口，入口钉死 | 先装 |
-| [agent-headed-browser](https://github.com/erick-hj010/agent-headed-browser) 有头浏览器 | 真窗口＋持久登录态，稳定的自有登录环境 | 配家宽 |
-| [free-ai-radar](https://github.com/erick-hj010/free-ai-radar) AI 免费额度搜查 | 现在什么免费能领，绑卡单独标 | 配壳子 |
-| [claude-shell-agent](https://github.com/erick-hj010/claude-shell-agent) 克劳德壳子小弟 | 免费模型装进 Claude Code 壳子干苦力活 | 配雷达 |
-| [agent-temp-mail](https://github.com/erick-hj010/agent-temp-mail) 智能体临时邮箱 | 自建应用测试收件箱，收验证码、抠激活链接 | — |
-| [fish-tts-free](https://github.com/erick-hj010/fish-tts-free) Fish 免费配音 | s3-pro-free 注册流＋调用，旗舰模型免费档 | 限时窗口 |
+| [vpngate-auto-sub](https://github.com/erick-hj010/vpngate-auto-sub) 家宽技能 v0.6.0 | VPN Gate 节点自动变不断线订阅：定时刷新、IP 纯净度排位、自动换班，带网页工作台（筛选/测速/切换/复制订阅）；五种形态按家底选 | 先装 |
+| [agent-headed-browser](https://github.com/erick-hj010/agent-headed-browser) 有头浏览器 v0.2.4 | 真窗口＋持久登录态，稳定的自有登录环境，出口/语言/时区对齐自检 | 配家宽 |
+| [free-ai-radar](https://github.com/erick-hj010/free-ai-radar) AI 免费额度搜查 v0.3.5 | 现在什么免费能领，绑卡单独标，清单每日自动重渲染防过期挂牌 | 配壳子 |
+| [claude-shell-agent](https://github.com/erick-hj010/claude-shell-agent) 克劳德壳子小弟 v0.1.4 | 免费模型装进 Claude Code 壳子干苦力活，四档映射＋冒烟自检 | 配雷达 |
+| [agent-temp-mail](https://github.com/erick-hj010/agent-temp-mail) 智能体临时邮箱 v0.3.5 | 自建应用测试收件箱，收验证码、抠激活链接，误抠边界明说 | — |
+| [fish-tts-free](https://github.com/erick-hj010/fish-tts-free) Fish 免费配音 v0.1.4 | s3-pro-free 注册流＋调用，旗舰模型免费档；免费窗口官方写明至 2026-12-31，到期先探活再报、不悄悄切付费 | 限时窗口 |
 
 工作流一条线：雷达搜集免费额度 → 挑有 Anthropic 兼容端点的模型 →
 装进壳子配技能 → 总管定标派活、小弟执行落盘、总管验收 →
@@ -183,6 +183,8 @@ muse-self-guide/
 │   └── self-upgrade-ledger.md     # 自升级台账模板（能力台账 cap-1.0.0）
 ├── examples/              # 脱敏样例：盘点清单/身份草稿/交接包/自升级报告/验收场景
 ├── assets/              # 拓扑图（中/英/日三版）
+├── SECURITY.md       # 信任层：零代码声明、文件清单、只读审计指引
+├── SHA256SUMS       # 全仓文件校验和
 ├── CHANGELOG.md
 └── LICENSE           # MIT
 ```

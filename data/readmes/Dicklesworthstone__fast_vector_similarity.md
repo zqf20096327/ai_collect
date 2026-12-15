@@ -1885,6 +1885,28 @@ Rust exposes `top_k_reranked`, `top_k_reranked_filtered`,
 `top_k_reranked_many_with_options`, using the existing `SearchOptions` and
 optional original-row exclusions.
 
+Prepared query batches can also rerank entirely in memory. Supply a cosine
+query index for retrieval and a query index prepared with the scoring measure:
+
+```python
+angular_queries = fvs.SimilarityIndex.load("cosine_queries.fvs")
+scoring_queries = fvs.SimilarityIndex.load("spearman_queries.fvs")
+prepared_neighbors = lookup.top_k_reranked_index(
+    angular_queries, scoring_queries, scoring, 10,
+    probes_per_table=16, seed=42, min_score=0.5,
+)
+```
+
+`CosineLshIndex.top_k_reranked_index` reuses the saved query norms, ranks or
+histograms directly. The two query indexes must have matching dimensions,
+row counts and document order; the scoring queries and candidate index must
+use the same measure. Shared and per-query candidate filters and exclusions
+follow `top_k_reranked_many`. The candidate union still streams through bounded
+ranking heaps, and a fixed seed preserves scores across query batching and
+reordering. No temporary files or reconstructed raw observations are needed.
+Rust exposes `top_k_reranked_index` with shared `SearchOptions` and
+`top_k_reranked_index_with_options` for per-query filters.
+
 #### Metadata filters for approximate search
 
 Apply the same original-row metadata selections used by exact search directly
@@ -1944,20 +1966,4 @@ graph = lookup.pairwise_top_k(10, probes_per_table=16, min_score=0.6)
 ```
 
 `top_k_index` accepts the same shared and per-query selections, exclusions,
-threshold, and probe budget as `top_k_many`. Results retain query order and
-original candidate row IDs, and match searches using the original raw queries.
-It retains borrowed bucket streams and a bounded ranking heap per active worker.
-`candidates_index` returns reusable selections for reranking with another index.
-
-`pairwise_top_k` searches the stored corpus rows and excludes each row's own
-ID. Distinct rows containing the same vector remain eligible, and undefined
-rows have empty neighbor lists. The result contains one list per original row.
-Each edge uses the same canonical lower-ID scoring order as the exact pairwise
-API, preserving its score bits, inclusive threshold behavior, and tie ordering.
-Exhausting all buckets with at most 16 bits therefore reproduces the exact
-cosine neighbor graph. At smaller probe budgets, true neighbors can be missed
-and retrieved edges need not be symmetric.
-
-The approximate graph scores retrieved candidates instead of requiring every
-pair. It keeps the existing index, worker-local bucket streams and top-k heaps, plus
-O(rows × min(k, rows - 1)) graph output; it never creates a
+threshold,

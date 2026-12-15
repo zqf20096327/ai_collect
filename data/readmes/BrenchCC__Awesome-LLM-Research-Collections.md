@@ -534,6 +534,12 @@
 
 # Embeddings
 
+- **WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales** (2026.12) \
+  **Description**: WeMM-Embedding-Omni is a family of universal embedding models spanning 0.9B to 35B-A3B parameters that maps text, images, visual documents, audio, and audio-visual video into a shared space. Its three-stage training combines omnimodal alignment, multi-teacher distillation, and closed-set decision tasks, achieving leading results across multimodal embedding benchmarks. \
+  <a href="https://arxiv.org/abs/2612.15097"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+  <a href="https://github.com/Tencent/WeMM-Embedding"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
+  <a href="https://huggingface.co/collections/tencent/wemm-embedding"><img src="assets/icons/huggingface.svg" alt="Hugging Face" width="20"></a>
+
 - **Qwen3 Embedding: Advancing Text Embedding and Reranking Through Foundation Models** (2025.06) \
   **Description**: This paper introduces Qwen3 Embedding, a family of text embedding and reranking models built on Qwen3 foundation models with a multi-stage training pipeline, model merging, and LLM-synthesized multilingual data. The series covers 0.6B, 4B, and 8B sizes and achieves state-of-the-art results across multilingual embedding, retrieval, reranking, code retrieval, and cross-lingual benchmarks. \
   <a href="https://arxiv.org/abs/2506.05176"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
@@ -831,12 +837,4 @@
 - **Self-Distillation Enables Continual Learning** (2026.01) \
   **Description**: This paper introduces Self-Distillation Fine-Tuning (SDFT), an on-policy self-distillation method that learns from expert demonstrations by using a demonstration-conditioned model as its own teacher. It improves new-task acquisition while reducing catastrophic forgetting, enabling sequential accumulation of skills and knowledge without explicit reward functions. \
   <a href="https://arxiv.org/abs/2601.19897"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
-  <a href="https://self-distillation.github.io/SDFT"><img src="assets/icons/project.svg" alt="Project" width="20"></a>
-  <a href="https://github.com/idanshen/Self-Distillation"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
-
-## Reward Modeling
-
-- **RULER: Instance-aware Rubric Rewards for SVG Generation** (2026.09) \
-  **Description**: RULER addresses unreliable evaluation and reward hacking in text-to-SVG generation by deriving six instruction-specific rubric items across semantic, visual, and stylistic dimensions. A vision-language judge scores rendered outputs item by item, and their weighted scores provide GRPO rewards without paired SVG ground truth or human preference labels. \
-  <a href="https://arxiv.org/abs/2609.25270"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
-  <a href="https://hangyuran.github.io/RULER/"><img src="assets/icons/pr
+  <a href="https://

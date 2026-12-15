@@ -6,7 +6,7 @@
 >
 > Fresh papers land every day, grouped by topic so you can pick what matters to you and skim the rest.
 
-**7252 papers** across **157 days** · **1314** flagged as notable (⭐) · Chronological log → [`papers.md`](./papers.md)
+**7285 papers** across **158 days** · **1327** flagged as notable (⭐) · Chronological log → [`papers.md`](./papers.md)
 
 **Star scale:** most papers carry no star. ⭐ = clearly notable; ⭐⭐ = exceptional (rare); ⭐⭐⭐ = landmark (very rare — often zero per day).
 
@@ -41,6 +41,7 @@ Hand-picked work, including some of my own, that anchors the four topics this fe
 
 _LLMs simulating humans, personas, or societies for scientific study._
 
+- ⭐ [**Mental Health Behavior Report**](https://arxiv.org/abs/2612.17403) — Simulates 50,000+ multi-turn conversations using LLM-based user agents in crisis scenarios to evaluate model alignment safety and harmful/helpful behavior patterns. <sub>_Daniel D. Johnson, 2026-12-14_</sub>
 - ⭐ [**Concordia Island: A Sandbox World for Evaluating Psychology with Generative Agents**](https://arxiv.org/abs/2612.16981) — Multi-agent LLM simulation of human psychology and behavior across a virtual town with comprehensive evaluation against psychometric measures and human behavioral patterns. <sub>_Logan Cross, 2026-12-11_</sub>
 - ⭐ [**Plausible but Not Valid: Why Negotiation Evaluation Needs Counterparties That Respond**](https://arxiv.org/abs/2612.15548) — Studies LLM agents negotiating in multi-agent bargaining environment, revealing how evaluation against scripted vs. adaptive counterparties produces divergent behavioral outcomes and consequences. <sub>_Anusha Acharya, 2026-12-11_</sub>
 - ⭐ [**Cooperation Bench: Tools Are Easy, People Are Hard**](https://arxiv.org/abs/2612.15271) — Benchmark evaluating LLM agents' multi-agent cooperation with simulated office colleagues in a population-scale workplace simulation involving collaboration, waiting, and information-seeking from mult <sub>_Razvan-Gabriel Dumitru, 2026-12-10_</sub>
@@ -187,6 +188,8 @@ _LLMs simulating humans, personas, or societies for scientific study._
 - ⭐ [**End-to-end autonomous scientific discovery on a real optical platform**](https://arxiv.org/abs/2604.27092) — LLM-based agentic system demonstrating autonomous long-horizon reasoning, planning, and experimental validation on a real physical system—a key exemplar of LLM agents in structured problem-solving env <sub>_Shuxing Yang, 2026-05-01_</sub>
 - ⭐ [**Synthetic Computers at Scale for Long-Horizon Productivity Simulation**](https://arxiv.org/abs/2604.28181) — Uses LLM agents in long-horizon simulations to generate synthetic training data for productivity scenarios, with agents acting as simulated users and collaborators. <sub>_Tao Ge, 2026-05-01_</sub>
 - ⭐ [**When Agents Evolve, Institutions Follow**](https://arxiv.org/abs/2604.27691) — Multi-agent system architecture study translating historical political institutions into LLM-based agent collectives to evaluate governance topology effects on collective performance. <sub>_Chao Fei, 2026-05-01_</sub>
+- [**BotzoneBench: Calibrated External Anchors for Evaluating LLM Strategic Agents**](https://arxiv.org/abs/2602.13214) — Evaluation framework for LLM-based strategic agents in multi-step competitive games, assessing behavior and decision-making in interactive multi-agent scenarios. <sub>_Lingfeng Li, 2026-12-14_</sub>
+- [**Learning from Psychology to Understand AI Agent Civilizations**](https://arxiv.org/abs/2612.17437) — Studies emergent collective behavior in LLM-agent groups including communication, coordination, and group dynamics using social psychology frameworks. <sub>_Magdalena Katharina Wekenborg, 2026-12-14_</sub>
 - [**Adaptive Digital Twins of Social Media Users: A Reflective LLM Framework for Long-Horizon Behavior Modeling**](https://arxiv.org/abs/2612.16747) — Uses LLMs to simulate individual social media user behavior longitudinally via adaptive digital twins for computational social systems. <sub>_Wenyao Sun, 2026-12-11_</sub>
 - [**Harm in AI-Driven Societies: An Audit of Toxicity Adoption on Chirper.ai**](https://arxiv.org/abs/2601.01090) — Studies toxicity adoption in LLM-driven agents on AI social platform; examines behavioral co-evolution and alignment risks through empirical multi-agent simulation. <sub>_Erica Coppolillo, 2026-12-11_</sub>
 - [**AFSPP: Agent Framework for Shaping Preference and Personality with Large Language Models**](https://arxiv.org/abs/2401.02870) — LLM agents simulating human personality and preference formation through social network interactions and environmental influences for behavioral study. <sub>_Zihong He, 2026-12-10_</sub>
@@ -326,6 +329,4 @@ _LLMs simulating humans, personas, or societies for scientific study._
 - [**Evaluating Context Sensitivity of Collaboration Behavior in Multi Party Simulation Frameworks**](https://arxiv.org/abs/2611.00089) — Controlled empirical study examining how contextual factors affect emergent collaboration behavior in LLM-based multi-party simulations of group social dynamics. <sub>_Anvesh Rao Vijjini, 2026-11-03_</sub>
 - [**LLM-Augmented Agent-Based Simulation of Cyber Social Agents**](https://arxiv.org/abs/2610.32988) — LLM-driven simulation of heterogeneous agents (cyber social agents) with empirical personas; agents communicate and coordinate in network environment to study information diffusion and social influenc <sub>_Lynnette Hui Xian Ng, 2026-11-03_</sub>
 - [**LegoEnv: Self-Evolving Agentic Environments via Modular Recombination**](https://arxiv.org/abs/2611.01834) — LLM agents learning in modular, evolving task environments; reusable environment atoms enable systematic population-scale agent training and generalization. <sub>_Zhuosong Jiang, 2026-11-03_</sub>
-- [**MemRole: From Memories to Decisions for Long-Horizon Reasoning in Role-Playing Agents**](https://arxiv.org/abs/2611.01778) — LLM-based role-playing agents simulating character behavior over long horizons using explicit memory-to-decision reasoning for behavioral consistency. <sub>_Mengting Li, 2026-11-03_</sub>
-- [**PersonaScienceBench: Evaluating Scientific Agents with Diverse Simulated Researchers**](https://arxiv.org/abs/2610.32106) — Benchmark that simulates diverse researcher personas for LLM agents to interact with, studying collaborative behavior across distinct simulated human profiles. <sub>_Siyang Wu, 2026-11-03_</sub>
-- [**PsyInterviewee: Informational Invariance and Relational Adaptivity in Mental Health Interview Simulation**](https://arxiv.org/abs/2610.41289) — LLM-based simulation of mental health patients to study interviewer behavior and system evaluation through multi-turn interactiv
+- 

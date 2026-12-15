@@ -22,7 +22,7 @@
 
 **Lighter agent shapes your heavier ambition.**
 
-TARS is a fast, lightweight AI agent written in Rust and shipped as a single native binary—no Node.js, Python, or Bun runtime required. Built on [`causa`](https://crates.io/crates/causa) (`0.3`), it starts instantly with minimal memory overhead, pairing a responsive terminal UI with a scriptable headless CLI, native OS sandboxing, and durable sessions out of the box. *(Early-stage development, `v0.3.2`.)*
+TARS is a fast, lightweight AI agent written in Rust and shipped as a single native binary—no Node.js, Python, or Bun runtime required. Built on [`causa`](https://crates.io/crates/causa) (`0.3`), it starts instantly with minimal memory overhead, pairing a responsive terminal UI with a scriptable headless CLI, native OS sandboxing, and durable sessions out of the box. *(Early-stage development, `v0.3.3`.)*
 
 ## Highlights
 
@@ -60,7 +60,7 @@ Upgrade an existing installation in place with `tars update` (add `--yes` to ski
 Pass flags after `sh -s --` (installs into `~/.local/bin` by default without editing shell rc files, verifying `SHA256SUMS.txt` automatically):
 
 ```sh
-curl -fsSL https://tars.inceptae.com/install.sh | sh -s -- --version v0.3.2 --install-dir ~/.local/bin
+curl -fsSL https://tars.inceptae.com/install.sh | sh -s -- --version v0.3.3 --install-dir ~/.local/bin
 ```
 
 Supported targets:
@@ -71,7 +71,7 @@ Manual verification:
 
 ```sh
 shasum -a 256 -c SHA256SUMS.txt --ignore-missing   # macOS (use sha256sum on Linux)
-gh attestation verify tars-v0.3.2-<target>.tar.gz --repo Pref2rence/tars
+gh attestation verify tars-v0.3.3-<target>.tar.gz --repo Pref2rence/tars
 ```
 
 </details>
@@ -122,19 +122,19 @@ See the **[CLI reference](docs/cli.md)** for `tars -p`, `run`, `session`, `auth`
 
 ## Benchmarks
 
-Evaluated with **[`Pref2rence/tars-bench`](https://github.com/Pref2rence/tars-bench)** (`tars 0.2.1` `dist` build on Apple M3 Pro, macOS arm64):
+Evaluated with **[`Pref2rence/tars-bench`](https://github.com/Pref2rence/tars-bench)** (`tars 0.3.2` `dist` build on Apple M3 Pro, macOS arm64):
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/benchmark-footprint-dark.png">
-  <img alt="TARS v0.2.1 Memory Footprint and Cold-Start Latency" src="docs/assets/benchmark-footprint-light.png">
+  <img alt="TARS v0.3.2 Memory Footprint and Cold-Start Latency" src="docs/assets/benchmark-footprint-light.png">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/benchmark-reliability-dark.png">
-  <img alt="TARS v0.2.1 Sandbox Enforcement and Fault Recovery" src="docs/assets/benchmark-reliability-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/benchmark-scaling-dark.png">
+  <img alt="TARS v0.3.2 Long-Session Resume and Concurrent Subagent Scaling" src="docs/assets/benchmark-scaling-light.png">
 </picture>
 
-See [`tars-bench`](https://github.com/Pref2rence/tars-bench) for full methodology, monorepo search (`BM03`), long-horizon compaction/cache economics (`BM04`–`BM06`), multi-agent orchestration (`BM08`), and Terminal-Bench 4.0 Harbor integration (`BM07`).
+See [`tars-bench`](https://github.com/Pref2rence/tars-bench) for full methodology, monorepo search (`BM03`), long-horizon compaction/cache economics (`BM04`–`BM06`), multi-agent orchestration (`BM08`), and Terminal-Bench 4.1 Harbor integration (`BM07`).
 
 ## Platform support & status
 

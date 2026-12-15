@@ -1,10 +1,6 @@
 <p align="center">
   <a href="https://gradiated.com/docs/training/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/grad-wordmark-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="docs/assets/grad-wordmark.svg">
-      <img alt="GRAD" src="docs/assets/grad-wordmark.svg" width="227">
-    </picture>
+    <img alt="GRAD Beta" src="docs/assets/grad-logo-readme.svg" width="320">
   </a>
 </p>
 
@@ -17,6 +13,7 @@
   <a href="https://gradiated.com/docs/training/"><img alt="Docs" src="https://img.shields.io/badge/docs-gradiated.com-bb5b16.svg"></a>
   <a href="#sdks-and-cli"><img alt="SDKs: Python, TypeScript, Go, Rust" src="https://img.shields.io/badge/SDKs-Python%20%C2%B7%20TypeScript%20%C2%B7%20Go%20%C2%B7%20Rust-211d17.svg"></a>
   <a href="#self-hosting"><img alt="Self-host: Postgres + S3 + Redis" src="https://img.shields.io/badge/self--host-Postgres%20%2B%20S3%20%2B%20Redis-336791.svg"></a>
+  <a href="https://discord.gg/RbpyBCX29q"><img alt="Discord" src="https://img.shields.io/badge/Discord-join%20the%20community-5865F2.svg?logo=discord&logoColor=white"></a>
 </p>
 
 <p align="center">
@@ -24,12 +21,11 @@
   <a href="#quickstart"><b>Quickstart</b></a> ·
   <a href="#recipes"><b>Recipes</b></a> ·
   <a href="#interactive-trainers-and-rl"><b>Trainers &amp; RL</b></a> ·
-  <a href="#self-hosting"><b>Self-hosting</b></a> ·
-  <a href="https://gradiated.com/docs/reference/training-api/"><b>API</b></a>
+  <a href="#self-hosting"><b>Self-hosting</b></a>
 </p>
 
 <p align="center">
-  <img alt="grad quickstart demo: import a dataset, train with live loss curve, and deploy" src="docs/assets/demo.gif" width="75%">
+  <img alt="grad quickstart demo: train with live loss curve and deploy" src="docs/assets/demo.gif" width="90%">
 </p>
 
 `grad` is an open-source post-training stack for building task-specific models.
@@ -44,7 +40,7 @@ You can run it locally (`grad local up`), self-host on Kubernetes, or use [Gradi
 
 ## Quickstart
 
-This quickstart trains a small model with `grad`. Prefer to run locally? Start a local stack with `grad local up` instead of `grad login` - see [self-hosting](#self-hosting) for setting up in your Kubernetes cluster.
+This quickstart trains a small model with `grad`. Prefer to run locally? See [local development](#local-development) - or [self-hosting](#self-hosting) for setting up in your Kubernetes cluster.
 
 ### 1. Install the CLI
 
@@ -63,25 +59,22 @@ Use `grad login --device` over SSH or in containers.
 ### 3. Import a dataset
 
 ```bash
-grad datasets import hf dvgodoy/yoda_sentences \
-  --split train \
-  --column prompt=sentence \
-  --column completion=translation_extra
+grad datasets import hf gradiated/yoda --split train
 ```
 
-Let's pull in some Yoda sentences to train on. Much to learn, your model has. You can pull your own data in from integrations like Langfuse, Braintrust or PostHog.
+Let's pull in some Yoda conversations to train on. Much to learn, your model has. You can pull your own data in from integrations like Langfuse, Braintrust or PostHog.
 
 ### 4. See what training will cost
 
 ```bash
 grad train --plan \
-  --dataset yoda_sentences --name yoda --recipe sft \
-  --model qwen/qwen3.5-0.8b --batch-size 8 --epochs 3 --thinking off
+  --dataset yoda --name yoda --recipe sft \
+  --model qwen/qwen3.5-0.8b --batch-size 8 --epochs 2 --thinking off
 ```
 
 This training run will use the SFT recipe, we'll train a 0.8B parameter Qwen 3.5 model to talk like Yoda.
 
-The `--plan` flag gives you the configuration for the run (learning rate, training data size, estimated cost etc.). This run would cost $0.01, but it's covered from your free credits.
+The `--plan` flag gives you the configuration for the run (learning rate, training data size, estimated cost etc.). This run would cost about $0.02, covered from your free credits.
 
 ### 5. Train your model
 
@@ -89,10 +82,16 @@ Run the training job in your terminal, and watch the loss go down:
 
 ```bash
 grad train \
-  --dataset yoda_sentences --name yoda --recipe sft \
-  --model qwen/qwen3.5-0.8b --batch-size 8 --epochs 3 --thinking off \
+  --dataset yoda --name yoda --recipe sft \
+  --model qwen/qwen3.5-0.8b --batch-size 8 --epochs 2 --thinking off \
   --max-cost-usd 1 --wait
 ```
+
+<p align="center">
+  <a href="docs/assets/demo.gif"><img alt="grad train live view: loss curve dropping during an SFT run. Click to watch the full demo GIF" src="docs/assets/train-loss.png" width="75%"></a>
+  <br>
+  <sub><a href="docs/assets/demo.gif">▶ Watch the full demo</a></sub>
+</p>
 
 ### 6. Deploy or download your model
 
@@ -124,13 +123,11 @@ from grad.recipes import SFTRecipe
 client = Grad(api_key=os.environ["GRADIATED_API_KEY"])
 
 dataset = client.datasets.from_hf(
-    "dvgodoy/yoda_sentences",
+    "gradiated/yoda",
     split="train",
-    prompt="sentence",
-    completion="translation_extra",
 )
 
-recipe = SFTRecipe(model="qwen/qwen3.5-0.8b", batch_size=8, epochs=3, thinking="off")
+recipe = SFTRecipe(model="qwen/qwen3.5-0.8b", batch_size=8, epochs=2, thinking="off")
 print(client.runs.plan(dataset=dataset, name="yoda", recipe=recipe))
 
 run = client.runs.create(dataset=dataset, name="yoda", recipe=recipe, max_cost_usd=0.05).wait()
@@ -144,16 +141,14 @@ import { Grad, recipes } from "@gradiated/grad";
 
 const grad = new Grad({ apiKey: process.env.GRADIATED_API_KEY });
 
-const dataset = await grad.datasets.fromHf("dvgodoy/yoda_sentences", {
+const dataset = await grad.datasets.fromHf("gradiated/yoda", {
   split: "train",
-  prompt: "sentence",
-  completion: "translation_extra",
 });
 
 const params = {
   dataset,
   name: "yoda",
-  recipe: recipes.sft({ model: "qwen/qwen3.5-0.8b", batchSize: 8, epochs: 3, thinking: "off" }),
+  recipe: recipes.sft({ model: "qwen/qwen3.5-0.8b", batchSize: 8, epochs: 2, thinking: "off" }),
   maxCostUsd: 0.05,
 };
 
@@ -168,16 +163,14 @@ await run.download("./yoda", { extract: true });
 ```go
 client := grad.NewClient(grad.WithAPIKey(os.Getenv("GRADIATED_API_KEY")))
 
-dataset, _ := client.Datasets.FromHF(ctx, "dvgodoy/yoda_sentences", grad.HFOptions{
-	Split:      "train",
-	Prompt:     "sentence",
-	Completion: "translation_extra",
+dataset, _ := client.Datasets.FromHF(ctx, "gradiated/yoda", grad.HFOptions{
+	Split: "train",
 })
 
 params := grad.RunParams{
 	Dataset:    dataset,
 	Name:       "yoda",
-	Recipe:     grad.SFTRecipe{Common: grad.Common{Model: "qwen/qwen3.5-0.8b", BatchSize: 8, Epochs: 3}},
+	Recipe:     grad.SFTRecipe{Common: grad.Common{Model: "qwen/qwen3.5-0.8b", BatchSize: 8, Epochs: 2}},
 	MaxCostUSD: 0.05,
 }
 
@@ -196,7 +189,7 @@ use grad::{Client, CreateOptions, DownloadOptions, PlanRunRequest, RecipeKind, R
 let client = Client::builder().api_key(std::env::var("GRADIATED_API_KEY")?).build()?;
 
 let recipe = RecipeSpec::new(RecipeKind::Sft).model("qwen/qwen3.5-0.8b");
-let req = PlanRunRequest::new("yoda_sentences", "yoda", recipe).max_cost_usd(0.05);
+let req = PlanRunRequest::new("yoda", "yoda", recipe).max_cost_usd(0.05);
 println!("~${:.2}", client.runs().plan(&req).await?.estimated_cost_usd);
 
 let run = client.runs().create(&req, &CreateOptions::default()).await?;
@@ -220,11 +213,11 @@ You can import data from `.jsonl`/`.parquet`, Hugging Face, or live trace source
 | [`RouterRecipe`](https://gradiated.com/docs/training/recipes/router/) | Picks the cheapest model that meets your quality bar | Prompts + scores, or a `Judge` |
 | [`DecisionModelRecipe`](https://gradiated.com/docs/training/recipes/decision-model/) | Calibrated answers to structured SystemOne questions (`grad deploy` ready) | State + questions + `expected_output` |
 | [`SFTRecipe`](https://gradiated.com/docs/training/recipes/sft/) | Supervised LoRA fine-tune | Chat messages or `prompt` + `completion` |
-| [`DPORecipe`](https://gradiated.com/docs/training/recipes/dpo/) | Preference-aligned LoRA | `prompt` + `chosen` + `rejected` |
-| [`GRPORecipe`](https://gradiated.com/docs/training/recipes/rl-agents/) | Verifiable RL with deterministic validators | Prompts + `expected_output` |
-| [`CartridgeRecipe`](https://gradiated.com/docs/training/recipes/cartridges/) | PrefixKV cartridge replacing a long system prompt | Static `Context` + prompts |
-| [`EmbeddingRecipe`](https://gradiated.com/docs/training/recipes/embeddings/) | Domain-tuned dense retrieval encoder | `query` + `positive` (+ `negatives`) |
-| [`DistillRecipe`](https://gradiated.com/docs/training/recipes/distillation/) | Small LoRA student trained from a larger teacher | Prompts + `teacher` model |
+| `DPORecipe` *(coming soon)* | Preference-aligned LoRA | `prompt` + `chosen` + `rejected` |
+| `GRPORecipe` *(coming soon)* | Verifiable RL with deterministic validators | Prompts + `expected_output` |
+| `CartridgeRecipe` *(coming soon)* | PrefixKV cartridge replacing a long system prompt | Static `Context` + prompts |
+| `EmbeddingRecipe` *(coming soon)* | Domain-tuned dense retrieval encoder | `query` + `positive` (+ `negatives`) |
+| `DistillRecipe` *(coming soon)* | Small LoRA student trained from a larger teacher | Prompts + `teacher` model |
 
 ## Interactive trainers and RL
 
@@ -270,13 +263,15 @@ Read through the [self-hosting guide](https://gradiated.com/docs/training/self-h
 ### Local development
 
 ```bash
-grad local up      # start the stack in mprocs (one pane per service)
-grad local up -d   # start core services in the background (for CI, scripts or agents)
+grad local up                    # start the stack in mprocs (one pane per service)
+grad local up -d                 # start core services in the background (for CI, scripts or agents)
+export GRADIATED_PROFILE=local   # only needed if you already have a Cloud profile
+grad doctor                      # verify the local stack and auth
 ```
 
-Core services (API, CPU trainer, eval worker, Postgres, S3, Valkey) start automatically, with optional panes for extra services.
+Core services (API, CPU trainer, eval worker, Postgres, S3, Valkey) start automatically, with optional panes for extra services. If no default profile exists yet, `grad local up` sets `local` as your default profile automatically.
 
-Every local stack includes tiny CPU test models (`test/tiny-qwen3`, `test/tiny-bert`) so you can run the full loop without a GPU on a test model, and runs a Web UI and Playground (`grad ui`).
+Every local stack includes tiny CPU test models (`test/tiny-qwen3`, `test/tiny-bert`) and a Web UI and Playground (`grad ui`). To run the [quickstart](#quickstart) locally without a GPU, run `grad local up` instead of `grad login`, pass `--model test/tiny-qwen3` to `grad train`, and download the adapter with `grad artifacts download` (larger models also run on CPU when no GPU is available, but will be slow).
 
 ## SDKs and CLI
 
@@ -286,7 +281,7 @@ Every local stack includes tiny CPU test models (`test/tiny-qwen3`, `test/tiny-b
 | TypeScript | `npm install @gradiated/grad` ([npm](https://www.npmjs.com/package/@gradiated/grad)) | [`sdks/typescript/README.md`](sdks/typescript/README.md) |
 | Go | `go get github.com/Gradiated/grad/sdks/go@latest` ([pkg.go.dev](https://pkg.go.dev/github.com/Gradiated/grad/sdks/go)) | [`sdks/go/README.md`](sdks/go/README.md) |
 | Rust | `cargo add grad-sdk` ([crates.io](https://crates.io/crates/grad-sdk)) | [`sdks/rust/README.md`](sdks/rust/README.md) |
-| CLI | `brew install gradiated/tap/grad`, `cargo install --locked grad-cli@0.3.0`, or [GitHub Releases](https://github.com/Gradiated/grad/releases) | [CLI reference](https://gradiated.com/docs/reference/cli/) |
+| CLI | `brew install gradiated/tap/grad`, `cargo install --locked grad-cli@0.4.2`, or [GitHub Releases](https://github.com/Gradiated/grad/releases) | [CLI reference](https://gradiated.com/docs/reference/cli/) |
 
 The CLI is designed to be agent friendly, all commands support `--json` for scripts and running `--help` on any command will explain how to use it. The docs are also built in at `grad docs list`.
 
@@ -304,14 +299,21 @@ The CLI is designed to be agent friendly, all commands support `--json` for scri
 | [Trainer API](https://gradiated.com/docs/training/trainer-api/) | Custom training loops, sampling, RL losses, distillation, and checkpoints |
 | [Self-hosting](https://gradiated.com/docs/training/self-hosting/) | Run `grad` locally with Docker Compose or on Kubernetes with Helm |
 | [Paper library](https://gradiated.com/papers/) | Runnable implementations of GRPO, DAPO, Dr. GRPO, GKD, SDFT, and more |
-| [Training API reference](https://gradiated.com/docs/reference/training-api/) | HTTP endpoints, request schemas, and response formats |
 | [CLI reference](https://gradiated.com/docs/reference/cli/) | Commands for datasets, runs, trainers, integrations, and artifacts |
 
 ## Contributing
 
-Pull requests are welcome - see [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, codegen, and test commands.
+If you're a fan, the number one way you contribute is to give us feedback! What was good, what was bad, what was missing, and what was broken. See community section below.
+
+Else PRs (and issues) are welcome - see [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, codegen, and test commands.
 
 Release history is in [CHANGELOG.md](CHANGELOG.md).
+
+## Community
+
+PRs and issues are welcome - just raise one on the repo. If you want to ship a huge PR then it may be worth you talking to us first.
+
+[Community discord](https://discord.gg/RbpyBCX29q) - to chat to us informally, give us feedback, feature requests or just to meet others using the platform
 
 ## License
 

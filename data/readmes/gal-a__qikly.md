@@ -6,7 +6,7 @@
      server.json exactly. -->
 <!-- mcp-name: io.github.gal-a/qikly -->
 
-[![3,200+ tests](https://img.shields.io/github/actions/workflow/status/gal-a/qikly/ci.yml?branch=main&event=push&label=3%2C200%2B%20tests)](https://github.com/gal-a/qikly/actions/workflows/ci.yml)
+[![3,400+ tests](https://img.shields.io/github/actions/workflow/status/gal-a/qikly/ci.yml?branch=main&event=push&label=3%2C400%2B%20tests)](https://github.com/gal-a/qikly/actions/workflows/ci.yml)
 [![pypi](https://img.shields.io/pypi/v/qikly?color=blue)](https://pypi.org/project/qikly/)
 [![python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)](https://pypi.org/project/qikly/)
 [![license](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/gal-a/qikly/blob/main/LICENSE)
@@ -59,6 +59,7 @@ It also surfaced 4 real problems; 2 are fixed so far.
 **Before you start**, three things:
 
 1. **Install qikly**: `pip install --upgrade qikly`.
+   [What it installs](https://github.com/gal-a/qikly/blob/main/docs/DEPENDENCIES.md): four packages.
 2. **Set one API key**, for steps 2 and 3: Google Gemini (free tier, no card),
    Anthropic or OpenAI. In the terminal you will run qikly from:
 

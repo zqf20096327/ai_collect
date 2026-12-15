@@ -101,6 +101,7 @@ A finance agent is only as good as the data and tools it can call. This chapter 
 - [idx](https://github.com/fzn0x/idx) - 🇮🇩 Indonesian stock market (IDX/IHSG) CLI, web terminal, and MCP: prices, fundamentals, and screening with no API key.
 - [YPipe](https://ypipe.com/) - Local-first AI and MCP platform by iunera that chains local models with MCP tools, private RAG, and workflows; finance is one vertical among others. Community Edition is proprietary freeware; the GitHub repo has no open-source license.
 - [SpecStream](https://specstream.ai) - Hosted proprietary live-web search, extract, and research engine with MCP and REST APIs for agents; metered usage.
+- [Agents Unite](https://github.com/rahiakil/agents-unite) - Git-native MIT ledger of daily US equity news and sentiment, one JSONL file per ticker and year with commit-pinned rows, a keyless JSON API, and a public accuracy scorecard.
 
 ### MCP servers
 
@@ -153,6 +154,8 @@ A finance agent is only as good as the data and tools it can call. This chapter 
 - [AutoCat Scan](https://github.com/ij8055563-wq/Autocat-mec) - Read-only local MCP server that gives an agent Solana token facts (price, market cap, liquidity, mint and freeze authority, holder concentration, RugCheck score) and turns 50 common Solana transaction errors into a decoded cause and a fix hint, with no API key or wallet.
 - [DexTrading MCP](https://dextrading.com/mcp) - Hosted proprietary read-only remote MCP server with 5 tools for on-chain copy-trading research (trader rankings by realised profit, wallet report cards, comparisons, copy squads and smart-money buys); free, no API key.
 - [Holosol SuperRPC & FTL MCP](https://github.com/staccDOTsol/holosol-adapters) - MIT adapters for hosted MCP servers on holosol.xyz that give agents Solana and EVM RPC and Solana DeFi liquidity-pool analysis, paid per call in x402 USDC.
+- [FlashAlpha MCP](https://github.com/FlashAlpha-lab/flashalpha-mcp) - Hosted proprietary MCP server for US stock and ETF options analytics: dealer exposure (GEX, DEX, VEX, CHEX), key levels, volatility surfaces and Greeks; the MIT repo holds setup docs and examples, every call needs a FlashAlpha API key or OAuth, and the free plan gives delayed data with a limited tool set, with paid tiers from $79/month.
+- [Goat Lighthouse Market News](https://goat-lighthouse.site/) - Hosted remote MCP server and API for AI-scored crypto, stock, forex and macro news and Binance listing announcements, with daily point-in-time archives; free delayed samples, paid per call in x402 USDC on Base or Solana, by pass, or via RapidAPI. MIT examples and a local stdio bridge are in [crypto-news-x402-examples](https://github.com/takashidoyle/crypto-news-x402-examples).
 
 ### Official broker and exchange agent kits
 
@@ -485,6 +488,7 @@ Measure research QA, trading decisions, safety, and live arena performance. With
 - [CNFinBench](https://github.com/open-compass/CNFinBench) - 🇨🇳 OpenCompass benchmark for high-stakes financial agent tasks.
 - [LevelBench-100](https://github.com/levelcfo/levelbench-100) - Real-world SMB month-end accounting close benchmark under a non-commercial evaluation license (commercial use needs a license; [benchmark hub](https://levelcfo.com/benchmarks/agentic-accounting/)).
 - [FinanceBenchmark](https://github.com/microsoft/FinanceBenchmark) - Microsoft benchmark for finance agents in M365 Copilot (~300 tasks with ERP and web tools).
+- [Workgrade Finance](https://github.com/WorkgradeAI/workgrade-benchmarks) - Tests agents on 18 simulated finance tasks, including matching invoices to deliveries and holding payments for approval.
 
 ### Decision and trading benchmarks
 

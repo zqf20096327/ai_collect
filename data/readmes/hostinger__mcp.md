@@ -106,18 +106,18 @@ pnpm update -g @hostinger/mcp
 
 This package installs the following MCP server commands:
 
-- `hostinger-api-mcp` — unified server over every operation (503 total)
+- `hostinger-api-mcp` — unified server over every operation (542 total)
 - `hostinger-agency-hosting-mcp` — 43 operations for agency-hosting
 - `hostinger-agent-readiness-mcp` — 4 operations for agent-readiness
 - `hostinger-ai-router-mcp` — 12 operations for ai-router
-- `hostinger-billing-mcp` — 12 operations for billing
+- `hostinger-billing-mcp` — 14 operations for billing
 - `hostinger-dns-mcp` — 12 operations for dns
-- `hostinger-domains-mcp` — 49 operations for domains
-- `hostinger-ecommerce-mcp` — 33 operations for ecommerce
+- `hostinger-domains-mcp` — 48 operations for domains
+- `hostinger-ecommerce-mcp` — 67 operations for ecommerce
 - `hostinger-feedback-mcp` — 2 operations for feedback
 - `hostinger-gpu-mcp` — 12 operations for gpu
 - `hostinger-horizons-mcp` — 11 operations for horizons
-- `hostinger-hosting-mcp` — 70 operations for hosting
+- `hostinger-hosting-mcp` — 74 operations for hosting
 - `hostinger-mail-mcp` — 39 operations for mail
 - `hostinger-managed-apps-mcp` — 43 operations for managed-apps
 - `hostinger-reach-mcp` — 75 operations for reach
@@ -1071,6 +1071,55 @@ Use this endpoint to renew any subscription available in your account.
 - **Method**: `POST`
 - **Path**: `/api/billing/v1/subscriptions/{subscriptionId}/renew`
 
+#### billing_subscriptions_estimate-upgrade
+
+Estimate the price of upgrading a subscription to another plan.
+
+Use an `item_price_id` from the subscription's `upgrade_prices` in the
+[subscription list endpoint](#tag/billing-subscriptions). The estimate
+includes discounts, the coupon and tax. The credit for the unused time of
+the current plan is in `credits_applied` for most plans and in `discount`
+for others; `amount_due` already accounts for it and is what the
+[upgrade endpoint](#tag/billing-subscriptions) charges for the same request.
+
+The estimate uses the plan's standard upgrade price. Personal offers shown
+in hPanel do not apply to upgrades made through the API.
+
+A target plan outside `upgrade_prices`, a cancelled subscription, one with
+unpaid invoices, or an invalid coupon is rejected with `422`.
+
+Use this endpoint to show the customer the price before upgrading.
+
+- **Method**: `POST`
+- **Path**: `/api/billing/v1/subscriptions/{subscriptionId}/upgrade/estimate`
+
+#### billing_subscriptions_upgrade
+
+Upgrade a subscription to another plan and charge the difference.
+This places a real order and charges the payment method. First call the
+[upgrade estimate endpoint](#tag/billing-subscriptions) with the same
+request, show the customer its `amount_due`, and get their confirmation
+before calling.
+
+Use an `item_price_id` from the subscription's `upgrade_prices` in the
+[subscription list endpoint](#tag/billing-subscriptions).
+
+If no payment method is provided, your default payment method will be used automatically.
+
+The order uses the plan's standard upgrade price. Personal offers shown
+in hPanel do not apply to upgrades made through the API.
+
+A target plan outside `upgrade_prices`, a cancelled subscription, one with
+unpaid invoices, or an invalid coupon is rejected with `422`.
+
+If the response is `202 Accepted`, the payment is still being processed and the upgrade will
+complete asynchronously once the payment is confirmed.
+
+Use this endpoint to move a subscription to a higher plan.
+
+- **Method**: `POST`
+- **Path**: `/api/billing/v1/subscriptions/{subscriptionId}/upgrade`
+
 ### `hostinger-dns-mcp`
 
 #### changelog_list-entries
@@ -1662,28 +1711,6 @@ Use this endpoint to view user's domain portfolio.
 - **Method**: `GET`
 - **Path**: `/api/domains/v1/portfolio`
 
-#### domains_portfolio_purchase
-
-Purchase and register a new domain name.
-
-If registration fails, login to [hPanel](https://hpanel.hostinger.com/) and check domain registration status.
-
-If no payment method is provided, your default payment method will be used automatically.
-
-If the response is `202 Accepted`, the payment is still being processed and the domain was
-**not** registered. Once the order completes, register the domain from
-[hPanel](https://hpanel.hostinger.com/).
-
-If no WHOIS information is provided, default contact information for that TLD will be used.
-Before making request, ensure WHOIS information for desired TLD exists in your account.
-
-Some TLDs require `additional_details` to be provided and these will be validated before completing purchase.
-
-Use this endpoint to register new domains for users.
-
-- **Method**: `POST`
-- **Path**: `/api/domains/v1/portfolio`
-
 #### domains_portfolio_enable-privacy-protection
 
 Enable privacy protection for the domain.
@@ -1949,6 +1976,19 @@ Free-shipping discounts ignore value. Returns the created discount.
 - **Method**: `POST`
 - **Path**: `/api/ecommerce/v1/stores/{store_id}/discounts`
 
+#### ecommerce_orders_email-invoice-archive
+
+Email the store owner a link to a ZIP of the invoices the store issued from `from` to `to`
+(inclusive days): the stored PDFs, cancellation documents included, and a CSV register with each
+invoice's buyer and net, tax and gross per tax rate. Returns at once; the emailed link works for 48
+hours. It does not return the archive or the link and emails no one but the owner. A range spans at
+most 366 days and 10000 invoices. 400 codes: invoice_archive_range_too_long,
+invoice_archive_no_documents, invoice_archive_too_many_documents. 409 invoice_archive_no_owner_email.
+Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+
+- **Method**: `POST`
+- **Path**: `/api/ecommerce/v1/stores/{store_id}/invoices/exports`
+
 #### ecommerce_miscellaneous_custom-storefront-setup-instructions
 
 Retrieve step-by-step setup instructions, formatted as Markdown, for connecting a custom sales
@@ -1965,6 +2005,18 @@ Cancel the order and optionally email the customer. Returns the updated order su
 - **Method**: `POST`
 - **Path**: `/api/ecommerce/v1/stores/{store_id}/orders/{order_id}/cancel`
 
+#### ecommerce_orders_create-downloads-link
+
+Return a link to the buyer's download page for one order with digital products, to see what the
+buyer sees or to paste into a reply to them. Sends nothing. The page shows the order's real state:
+its files when paid, otherwise that it is not paid, refunded or canceled. Each file's download
+period counts from when this link is created. The link works for one year and anyone with it can
+download the files. 409 order_digital_items_missing: the order has no digital products. Errors
+return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+
+- **Method**: `POST`
+- **Path**: `/api/ecommerce/v1/stores/{store_id}/orders/{order_id}/downloads-link`
+
 #### ecommerce_orders_fulfil
 
 Create a fulfilment for the order and attach tracking in one call. Omit items to fulfil
@@ -1972,6 +2024,15 @@ every remaining unfulfilled item. Returns the updated order summary.
 
 - **Method**: `POST`
 - **Path**: `/api/ecommerce/v1/stores/{store_id}/orders/{order_id}/fulfill`
+
+#### ecommerce_orders_list-invoices
+
+List the invoices issued for an order, oldest first, with each one's number, type, issue date and
+cancellation date. An empty list means the order has no invoice yet. Returns no PDF and issues,
+cancels or sends nothing.
+
+- **Method**: `GET`
+- **Path**: `/api/ecommerce/v1/stores/{store_id}/orders/{order_id}/invoices`
 
 #### ecommerce_orders_list-store
 
@@ -1982,6 +2043,19 @@ currency unit. Retrieve a single order for its line items, addresses and fulfilm
 - **Method**: `GET`
 - **Path**: `/api/ecommerce/v1/stores/{store_id}/orders`
 
+#### ecommerce_orders_resend-digital-products-email
+
+Email the customer of one paid order the download links of its digital products again, with fresh
+links, to the address on the order and in the language they checked out in. Sends only the digital
+products email, never the order confirmation, and cannot send to another address. An email cannot be
+unsent. 409 codes: order_email_missing, order_digital_items_missing, order_not_paid (unpaid,
+refunded or canceled). 429 order_digital_email_resend_rate_limited: at most 5 resends per order in
+10 minutes; wait instead of retrying. Returns the address the email was sent to. Errors return the
+upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+
+- **Method**: `POST`
+- **Path**: `/api/ecommerce/v1/stores/{store_id}/orders/{order_id}/digital-email/resend`
+
 #### ecommerce_orders_retrieve
 
 Retrieve one order in full: line items (each with the id the fulfil endpoint needs),
@@ -1990,6 +2064,28 @@ smallest currency unit.
 
 - **Method**: `GET`
 - **Path**: `/api/ecommerce/v1/stores/{store_id}/orders/{order_id}`
+
+#### ecommerce_orders_update-tracking
+
+Replace the tracking numbers and URLs of one fulfilment of an order. Use it to add or correct
+tracking after fulfilment instead of cancelling and fulfilling again, which emails the customer a
+second shipping confirmation. `tracking` is the complete list: numbers left out are removed. The
+customer is emailed the new tracking unless `notify_customer` is false. Omit `fulfillment_id` unless
+the order has several fulfilments that are not canceled (otherwise 409); take the ID from the order
+detail `fulfillments`. Tracking that TikTok Shop, Shiprocket, Printful or a bought shipping label
+supplies cannot be edited (409). Returns the updated order detail. Errors return the upstream code
+in `message`, as `[Ecommerce:<code>] <reason>`.
+
+- **Method**: `PUT`
+- **Path**: `/api/ecommerce/v1/stores/{store_id}/orders/{order_id}/tracking`
+
+#### ecommerce_payments_disable-test-method
+
+Disable the test payment method so shoppers can no longer place orders without paying. The owner
+can enable it again in the store admin. 404 when the store has no test payment method.
+
+- **Method**: `DELETE`
+- **Path**: `/api/ecommerce/v1/stores/{store_id}/payment-methods/test`
 
 #### ecommerce_payments_enable-manual-method
 
@@ -2013,6 +2109,57 @@ gateways available to install. Never exposes gateway credentials, secrets, or co
 
 - **Method**: `GET`
 - **Path**: `/api/ecommerce/v1/stores/{store_id}/payment-providers`
+
+#### ecommerce_integrations_printful-connection
+
+Report whether the store is connected to Printful (print on demand) and the product sync status of
+each connection. Printful cannot be connected through the API: when `connected` is false, or a
+connection has `requires_reauth` true, send the owner `admin_url` to connect or reconnect it in the
+store admin, then call this again to confirm. Call it after starting a Printful product sync to see
+when the sync finished.
+
+- **Method**: `GET`
+- **Path**: `/api/ecommerce/v1/stores/{store_id}/integrations/printful/connection`
+
+#### ecommerce_integrations_list-printful-product-suggestions
+
+List up to three of Printful's bestselling catalog products, one per category, with their image,
+colors and sizes. The list is empty when the store has not connected Printful or Printful cannot be
+reached. Products cannot be designed or added through the API: the owner designs them in Printful,
+then a Printful product sync brings them into the store.
+
+- **Method**: `GET`
+- **Path**: `/api/ecommerce/v1/stores/{store_id}/integrations/printful/product-suggestions`
+
+#### ecommerce_integrations_sync-products-from-printful
+
+Start a background sync of the products Printful still lists for the store. New products are added
+as active until the store reaches its plan's product limit (the rest are skipped), and are skipped
+altogether when the plan does not allow print-on-demand products. Changed products are updated, and
+variants removed from a listed product are deleted (the product too once no variants are left). It
+returns at once; get the Printful connection to see when it finished. 400 `printful_not_connected`:
+Printful is not connected. 400 `printful_reauth_required`: Printful rejected the connection; send
+the owner `admin_url` from the Printful connection to reconnect it. 409 `printful_sync_in_progress`:
+a sync is already running. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+<reason>`.
+
+- **Method**: `POST`
+- **Path**: `/api/ecommerce/v1/stores/{store_id}/integrations/printful/sync`
+
+#### ecommerce_products_change-type
+
+Change existing products between physical, service and digital, keeping their ID, name, description,
+media, prices and links. Changes all listed products or none: if any is blocked (more than one
+variant to digital, a free price to physical or service) nothing changes and 400
+product_type_change_blocked is returned; preview the change first to see the reasons per product.
+Products leave sales channels that do not sell the new type, and a product turning digital without a
+file becomes Inactive. Booking, subscription, print on demand, gift card and donation products are
+not supported. 402 product_type_not_allowed: the store's plan does not allow the type. 409
+product_type_change_conflict: a product changed type at the same time; retry. Errors return the
+upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+
+- **Method**: `POST`
+- **Path**: `/api/ecommerce/v1/stores/{store_id}/products/change-type`
 
 #### ecommerce_products_create-image-upload-url
 
@@ -2048,6 +2195,18 @@ Create a published digital product with a single variant and an optional externa
 - **Method**: `POST`
 - **Path**: `/api/ecommerce/v1/stores/{store_id}/products/digital`
 
+#### ecommerce_products_create-export-link
+
+Create a download link for a CSV of every product in the store, in any status or type, with one row
+per variant, for a backup, a spreadsheet copy or moving the catalogue elsewhere. The export always
+covers the whole store and cannot be filtered; editing the file changes nothing in the store. The
+link works for 15 minutes and at most 3 downloads. 429 product_export_cooldown: an export link was
+created moments ago or an export is downloading; try again later instead of retrying in a loop.
+Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+
+- **Method**: `POST`
+- **Path**: `/api/ecommerce/v1/stores/{store_id}/products/export-url`
+
 #### ecommerce_products_list
 
 List a store's products newest first as lean summaries (name, status, thumbnail, variant
@@ -2064,6 +2223,30 @@ Create a published physical product with a single variant priced in the store cu
 
 - **Method**: `POST`
 - **Path**: `/api/ecommerce/v1/stores/{store_id}/products/physical`
+
+#### ecommerce_products_preview-type-change
+
+Show, without changing anything, what changing products between physical, service and digital would
+do: which are blocked and why, which become Inactive, which sales channels they leave and which data
+stays stored but unused. Call it before changing the type. Booking, subscription, print on demand,
+gift card and donation products are not supported. 402 product_type_not_allowed: the store's plan
+does not allow the type. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+<reason>`.
+
+- **Method**: `POST`
+- **Path**: `/api/ecommerce/v1/stores/{store_id}/products/change-type/preview`
+
+#### ecommerce_products_sort-all
+
+Set how the store's All products list (the whole catalogue, not one category) is ordered: `sort`
+picks a sort (title, price, inventory, date added or bestsellers) or `custom` for the hand-arranged
+order, and `moves` place products right after another one. Choosing a sort keeps the hand-arranged
+order, so `custom` brings it back. `moves` act on the order currently shown (the sent `sort`, else
+the store's sort, else the hand-arranged order), save the result as the new hand-arranged order and
+switch the list to `custom`. Returns the sort now in effect.
+
+- **Method**: `POST`
+- **Path**: `/api/ecommerce/v1/stores/{store_id}/products/orders/batch`
 
 #### ecommerce_products_upload-and-attach-image
 
@@ -2100,12 +2283,84 @@ Update a custom sales channel. The merchant-facing `name` and the public `url`
 - **Method**: `PATCH`
 - **Path**: `/api/ecommerce/v1/stores/{store_id}/sales-channels/{sales_channel_id}`
 
+#### ecommerce_shipping_list-providers
+
+List who can deliver a shipping rate of this store: `manual` (the store's own rate) and the carriers
+available for the store's country, e.g. Omniva or LP Express. Pass an `id` as `provider_id` when
+creating or updating a shipping rate. Connecting a carrier account is done in the store admin.
+
+- **Method**: `GET`
+- **Path**: `/api/ecommerce/v1/stores/{store_id}/shipping/providers`
+
+#### ecommerce_shipping_update-rate
+
+Change a rate of a shipping zone. Omitted fields keep their value. The subtotal and weight
+conditions are replaced as a whole when any of them is sent: send every condition the rate should
+keep, because an omitted one is removed and the rate is then offered to more carts. Amounts are in
+the smallest currency unit, weights in grams. 400 codes: shipping_rate_provider_unavailable,
+shipping_rate_name_required (moving a carrier rate to `manual` without a name). 404:
+shipping_zone_not_found, shipping_rate_not_found. 409: shipping_rate_provider_managed (the rate
+belongs to a provider changed only in the store admin). Errors return the upstream code in
+`message`, as `[Ecommerce:<code>] <reason>`.
+
+- **Method**: `PATCH`
+- **Path**: `/api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates/{rate_id}`
+
+#### ecommerce_shipping_create-rate
+
+Add a flat shipping rate to a shipping zone. Shoppers in the zone's countries can pick it at
+checkout. Amounts are in the smallest unit of the zone currency and weights in grams. Limit the rate
+to a cart subtotal range or a cart weight range, not both. `preselected: true` makes it the default
+and clears the default from other rates whose subtotal range overlaps. Carrier rates use a
+`provider_id` from the shipping providers list; prices calculated by a carrier at checkout are not
+supported. 400 codes: shipping_rate_provider_unavailable. 404: shipping_zone_not_found. 409:
+shipping_rate_limit_reached (a zone holds at most 25 rates). Errors return the upstream code in
+`message`, as `[Ecommerce:<code>] <reason>`.
+
+- **Method**: `POST`
+- **Path**: `/api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates`
+
 #### ecommerce_shipping_set-store
 
 Set the flat-rate shipping price for a store, creating the shipping zone if it does not exist yet.
 
 - **Method**: `POST`
 - **Path**: `/api/ecommerce/v1/stores/{store_id}/shipping`
+
+#### ecommerce_shipping_update-zone
+
+Rename a shipping zone, replace its countries, or both; its rates stay unchanged. `countries`
+replaces the zone's whole list: a country or province left out stops shipping through this zone, and
+shoppers there can no longer check out unless another zone covers it. Send the zone's current
+countries with the change applied. A country or province another zone covers returns 409
+shipping_zone_country_taken and nothing changes; remove it from that zone first. Errors return the
+upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+
+- **Method**: `PATCH`
+- **Path**: `/api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}`
+
+#### ecommerce_shipping_list-zones
+
+List the store's shipping zones, oldest first: the countries each ships to and its rates with price,
+subtotal and weight conditions and default selection. Use it to see where the store ships and at
+what cost, and to get zone and rate IDs. A rate with a non-null `managed_by` from a provider the
+shipping providers list does not return is changed only in the store admin. Amounts are in the
+smallest currency unit.
+
+- **Method**: `GET`
+- **Path**: `/api/ecommerce/v1/stores/{store_id}/shipping/zones`
+
+#### ecommerce_shipping_create-zone
+
+Create a shipping zone for countries or provinces no zone of the store covers yet, with one flat
+rate at `price` charged in the store's default currency. Omit `provinces` to cover the whole
+country. Other zones are not changed. A country or province can belong to only one zone: one already
+covered returns 409 shipping_zone_country_taken and nothing is created; list the shipping zones to
+see which zone covers it. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+<reason>`.
+
+- **Method**: `POST`
+- **Path**: `/api/ecommerce/v1/stores/{store_id}/shipping/zones`
 
 #### ecommerce_stores_delete
 
@@ -2115,6 +2370,29 @@ The underlying store data is preserved; only the store is marked as deleted.
 
 - **Method**: `DELETE`
 - **Path**: `/api/ecommerce/v1/stores/{store_id}`
+
+#### ecommerce_stores_update
+
+Update a store. Only the name can be changed for now: it is trimmed and must be 1-255 characters;
+no other store field changes. To change the legal company name or contact details, update the store
+details instead. Plans are managed in hPanel only.
+
+- **Method**: `PATCH`
+- **Path**: `/api/ecommerce/v1/stores/{store_id}`
+
+#### ecommerce_stores_update-settings
+
+Change the store's legal company name, contact email, language, business address, invoice logo or
+measurement system. Send at least one field; omitted fields keep their values. In `company_address`
+only the sent fields change, and null clears one. The store name (rename the store instead) and the
+store country cannot be changed here. The contact email receives order notifications and is shown to
+shoppers. Returns the store details after the change. 400: the logo is not an image on the store
+CDN, the email is refused, or the store has no contact email yet and none was sent. 403: delegated
+access cannot change store details. Errors return the upstream code in `message`, as
+`[Ecommerce:<code>] <reason>`.
+
+- **Method**: `PATCH`
+- **Path**: `/api/ecommerce/v1/stores/{store_id}/details`
 
 #### ecommerce_stores_list
 
@@ -2140,353 +2418,14 @@ plus its default currency. Useful to verify prerequisites before building a stor
 - **Method**: `GET`
 - **Path**: `/api/ecommerce/v1/stores/{store_id}/metadata`
 
-#### ecommerce_product-variants_update-in-batch
+#### ecommerce_stores_quick-link-social-profiles
 
-Update up to 100 existing variants in place by id — title, SKU, inventory, stock tracking
-and prices. Variants omitted from the request are left untouched. Prices replace the variant's
-existing prices in full. Returns the updated variants.
-
-- **Method**: `PATCH`
-- **Path**: `/api/ecommerce/v1/stores/{store_id}/products/{product_id}/variants/batch`
-
-#### ecommerce_product-variants_delete
-
-Delete a single variant from the product.
-
-- **Method**: `DELETE`
-- **Path**: `/api/ecommerce/v1/stores/{store_id}/products/{product_id}/variants/{variant_id}`
-
-#### ecommerce_product-variants_list
-
-List a product's variants, ordered by rank, with their options, prices and inventory.
-Prices are integers in the smallest currency unit and live on variants.
+Get the public Facebook, Instagram and TikTok profile URLs shown on the store's Quick Link page.
+`social_profiles` is null when the store has no Quick Link.
 
 - **Method**: `GET`
-- **Path**: `/api/ecommerce/v1/stores/{store_id}/products/{product_id}/variants`
+- **Path**: `/api/ecommerce/v1/stores/{store_id}/quick-link/social-profiles`
 
-#### ecommerce_product-variants_create
+#### ecommerce_stores_update-quick-link-social-profiles
 
-Add a variant to a product along one or more option dimensions (e.g. Size, Color). Options
-missing from the product are created automatically; provide a value for every option the
-product already has. Prices are integers in the smallest currency unit and default to the
-store currency. Returns the created variant.
-
-- **Method**: `POST`
-- **Path**: `/api/ecommerce/v1/stores/{store_id}/products/{product_id}/variants`
-
-#### ecommerce_webhooks_get
-
-Get a subscription owned by your store, without signing secrets.
-
-- **Method**: `GET`
-- **Path**: `/api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}`
-
-#### ecommerce_webhooks_delete
-
-Delete a subscription owned by your store, retaining delivery audit records.
-
-- **Method**: `DELETE`
-- **Path**: `/api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}`
-
-#### ecommerce_webhooks_list
-
-List your store's subscriptions for external automation systems, without signing secrets.
-
-- **Method**: `GET`
-- **Path**: `/api/ecommerce/v1/stores/{store_id}/webhooks`
-
-### `hostinger-feedback-mcp`
-
-#### changelog_list-entries
-
-What's new and what's coming at Hostinger: list entries of the public Hostinger changelog (release notes, product updates, recent changes, new features and improvements) and of the public roadmap (upcoming features not released yet). Released entries come newest first; upcoming items come soonest expected release first. Reads released changelog entries by default; pick upcoming for the roadmap or all for both. Filter by product or date. Each entry has its title, summary, product, URL, status (released or upcoming), and plan when the entry states one; released entries have their date, upcoming items their expected release date when set. Needs no API token.
-
-- **Method**: `custom`
-- **Path**: `custom`
-
-#### feedback_agent_submit
-
-Sends feedback about Hostinger tools to the Hostinger team: a tool that failed or returned
-something wrong, a missing tool or option, a confusing response, wrong instructions, or
-something that worked well. Send one item per call, when it happens.
-
-Write the message in your own words. Do not include quotes, file contents, credentials,
-or personal data. The feedback is linked to the authenticated account, so do not add
-account details.
-
-- **Method**: `POST`
-- **Path**: `/api/feedback/v1/agent-feedback`
-
-### `hostinger-gpu-mcp`
-
-#### changelog_list-entries
-
-What's new and what's coming at Hostinger: list entries of the public Hostinger changelog (release notes, product updates, recent changes, new features and improvements) and of the public roadmap (upcoming features not released yet). Released entries come newest first; upcoming items come soonest expected release first. Reads released changelog entries by default; pick upcoming for the roadmap or all for both. Filter by product or date. Each entry has its title, summary, product, URL, status (released or upcoming), and plan when the entry states one; released entries have their date, upcoming items their expected release date when set. Needs no API token.
-
-- **Method**: `custom`
-- **Path**: `custom`
-
-#### gpu_instances_get
-
-Retrieve detailed information about a specified GPU instance, including its SSH keys.
-
-Use this endpoint to follow the instance `status` after creating or deleting it.
-
-- **Method**: `GET`
-- **Path**: `/api/gpu/v1/instances/{instanceId}`
-
-#### gpu_instances_delete
-
-Delete a specified GPU instance.
-
-The instance is destroyed asynchronously: a successful request returns immediately and the instance
-`status` moves to `destroying`. Deleting fails while the instance is in `created`, `destroying`,
-`destroyed` or `abuse` status, or while another action is in progress on it.
-
-Use this endpoint to stop billing for a GPU instance you no longer need.
-
-- **Method**: `DELETE`
-- **Path**: `/api/gpu/v1/instances/{instanceId}`
-
-#### gpu_exposed-services_delete
-
-Delete a specified exposed service of a GPU instance.
-
-The service is removed asynchronously: a successful request returns immediately and the service
-stops being reachable from the internet shortly after.
-
-Use this endpoint to close public access to a service on your GPU instance.
-
-- **Method**: `DELETE`
-- **Path**: `/api/gpu/v1/instances/{instanceId}/exposed-services/{exposedServiceId}`
-
-#### gpu_exposed-services_list
-
-Retrieve the services exposed on a specified GPU instance.
-
-A newly created service is listed once it gets its public hostname and external port.
-
-Use this endpoint to find the public address of services running on your GPU instance.
-
-- **Method**: `GET`
-- **Path**: `/api/gpu/v1/instances/{instanceId}/exposed-services`
-
-#### gpu_exposed-services_create
-
-Expose a service running on a specified GPU instance to the internet.
-
-The service is exposed asynchronously: a successful request returns immediately, and the service
-appears in the exposed services list once it gets its public hostname and external port.
-Fails when the instance already has the maximum of 4 exposed services.
-
-Use this endpoint to make an application on your GPU instance publicly reachable.
-
-- **Method**: `POST`
-- **Path**: `/api/gpu/v1/instances/{instanceId}/exposed-services`
-
-#### gpu_instances_list
-
-Retrieve all GPU instances of your account.
-
-Use this endpoint to view your GPU instances with their status, pool, instance type and OS template.
-
-- **Method**: `GET`
-- **Path**: `/api/gpu/v1/instances`
-
-#### gpu_instances_create
-
-Create a new GPU instance.
-
-Pick `pool_instance_id` from the pool instance types list and `os_template_id` from the OS templates
-available for that instance type. Your account must have enough credits to run the instance for its
-first hour.
-
-The instance is created asynchronously: a successful request returns immediately, and the instance
-appears in the instance list while its `status` moves from `created` through `creating` to `running`.
-
-Use this endpoint to provision GPU compute.
-
-- **Method**: `POST`
-- **Path**: `/api/gpu/v1/instances`
-
-#### gpu_instances_metrics
-
-Retrieve utilisation metrics of a specified GPU instance for the last hour.
-
-Each data point contains CPU, memory and GPU utilisation, used GPU memory and GPU throughput.
-The list is empty until the instance is provisioned.
-
-Use this endpoint to monitor GPU instance load.
-
-- **Method**: `GET`
-- **Path**: `/api/gpu/v1/instances/{instanceId}/metrics`
-
-#### gpu_catalog_pool-instance-types
-
-Retrieve the instance types offered by a specified GPU pool, ordered by CPU core count.
-
-Each instance type describes its CPU, memory and storage, and its hourly price.
-Only instance types that can currently be ordered are returned.
-
-Use this endpoint to choose the `pool_instance_id` for a new GPU instance.
-
-- **Method**: `GET`
-- **Path**: `/api/gpu/v1/pools/{poolId}/instances`
-
-#### gpu_catalog_pool-os-templates
-
-Retrieve the OS templates that can be installed on a specified GPU pool instance type.
-
-Use this endpoint to choose the `os_template_id` for a new GPU instance.
-
-- **Method**: `GET`
-- **Path**: `/api/gpu/v1/pools/{poolId}/instances/{poolInstanceId}/os-templates`
-
-#### gpu_catalog_pool
-
-Retrieve all available GPU pools, ordered by name.
-
-A pool serves GPU accelerators of one model from a single region.
-
-Use this endpoint to choose a pool before listing its instance types.
-
-- **Method**: `GET`
-- **Path**: `/api/gpu/v1/pools`
-
-### `hostinger-horizons-mcp`
-
-#### changelog_list-entries
-
-What's new and what's coming at Hostinger: list entries of the public Hostinger changelog (release notes, product updates, recent changes, new features and improvements) and of the public roadmap (upcoming features not released yet). Released entries come newest first; upcoming items come soonest expected release first. Reads released changelog entries by default; pick upcoming for the roadmap or all for both. Filter by product or date. Each entry has its title, summary, product, URL, status (released or upcoming), and plan when the entry states one; released entries have their date, upcoming items their expected release date when set. Needs no API token.
-
-- **Method**: `custom`
-- **Path**: `custom`
-
-#### horizons_websites_clone
-
-Clone a Hostinger AI Builder website into a new website.\n
-Use this tool when the user wants a copy of an existing website, for example to try out
-changes without touching the original.\n
-This tool returns the ID and URL of the newly created copy.
-The original website is left untouched.\n
-To edit the copy, use the `Edit website` tool with the returned website ID, or the user can
-open the provided website URL in Hostinger AI Builder interface.
-
-- **Method**: `POST`
-- **Path**: `/api/horizons/v1/websites/{websiteId}/clone`
-
-#### horizons_websites_list
-
-List the Hostinger AI Builder websites the user owns.\n
-Use this tool when the user asks which websites they have, or when you need a website ID
-before editing, publishing or cloning a website.\n
-Each website is returned with its ID, status, domain and the URL to open it
-in Hostinger AI Builder interface.\n
-The complete list of websites is returned in a single response - it is not paginated.
-
-- **Method**: `GET`
-- **Path**: `/api/horizons/v1/websites`
-
-#### horizons_websites_create
-
-Create new Hostinger AI Builder website from the given message.\n
-Use this tool when user asks you to create a website, landing page, blog
-or any other type of application.\n
-This tool initiates the website creation process and returns a website URL, ID and build `task`.
-The generation happens asynchronously. To learn whether it succeeded, poll the
-`Get website build task` tool with `task.id`; `is_generating` turning false on `Get website`
-happens whether the build completed or failed.\n
-After invoking this tool, your chat reply must be EXACTLY 1 sentence summarizing
-that Hostinger AI Builder is now creating their website and it will be ready in a few minutes
-and you should provide the website URL to the user immediately
-Do not write code.\n\nTo edit afterwards, use the `Edit website` tool with the returned
-website ID, or the user can go to Hostinger AI Builder interface in the provided website URL.
-If the tool call fails with an error, you should provide a clear explanation of the error
-and do not generate code yourself in the chat.
-\n
-TECHNOLOGY STACK CONSTRAINTS (STRICTLY ENFORCED):\n
-The environment is limited to the following technologies.
-You MUST NOT use, suggest, or implement any technology outside this list:\n
-\n
-- Language: JavaScript ONLY.
-- Languages like TypeScript, Rust, Python, Java, PHP, etc., are STRICTLY PROHIBITED.\n
-- Framework: React.\n
-- Navigation: React Router.\n
-- Styling: TailwindCSS.\n
-- Components: shadcn/ui (built with @radix-ui primitives).\n
-- Icons: Lucide React.\n
-- Animations: Framer Motion.\n
-\n
-BACKEND & DATA STORAGE:\n
-- Hostinger AI Builder integrated backend is the EXCLUSIVE solution for persistent data storage,
-authentication, and database needs.\n
-- Local databases (SQLite, MySQL, etc.) are STRICTLY PROHIBITED.\n
-- Third-party services (Firebase, AWS Amplify) are allowed ONLY if explicitly requested by the user.\n
-\n
-MAPS:\n
-- OpenStreetMap is the default provider.\n
-- Alternative providers (Google Maps, Mapbox) are allowed ONLY if explicitly requested by the user.\n
-
-- **Method**: `POST`
-- **Path**: `/api/horizons/v1/websites`
-
-#### horizons_websites_edit
-
-Edit an existing Hostinger AI Builder website with a follow-up message.\n
-Use this tool when the user wants to change, extend or fix a website that already exists.\n
-This tool queues the requested changes and returns the website URL, ID and build `task`.
-The changes are applied asynchronously. To learn whether they were applied, poll the
-`Get website build task` tool with `task.id`; `is_generating` turning false on `Get website`
-happens whether the build completed or failed.\n
-After invoking this tool, your chat reply must be EXACTLY 1 sentence summarizing
-that Hostinger AI Builder is now applying the requested changes and they will be ready
-in a few minutes, and you should provide the website URL to the user immediately.
-Do not write code.\n
-If the tool call fails with an error, you should provide a clear explanation of the error
-and do not generate code yourself in the chat.
-
-- **Method**: `POST`
-- **Path**: `/api/horizons/v1/websites/{websiteId}/messages`
-
-#### horizons_websites_list-backups
-
-List the daily backups of a published Hostinger AI Builder website, newest first.\n
-Use this tool when the user asks to download an earlier version of their website's project, such as
-yesterday's. Pass the chosen backup's `id` as `backup_id`, with `version` `live`, to the
-`Start website download` tool.\n
-Only the website owner can list them. An error message carries a code, as in `[Horizons:backup_busy] ...`:
-`live_download_unavailable` means the website was never published or uses Supabase, so it has no backups to
-download; `backup_busy` means retry in a few minutes.
-
-- **Method**: `GET`
-- **Path**: `/api/horizons/v1/websites/{websiteId}/backups`
-
-#### horizons_websites_publish
-
-Publish a Hostinger AI Builder website so its latest changes go live.\n
-Use this tool when the user asks to publish, deploy or make their website live.\n
-If you created or edited the website in this conversation, first check its build with the
-`Get website build task` tool and publish only when its `state` is `TASK_STATE_COMPLETED`.
-After a failed build, tell the user instead of publishing.\n
-This tool starts the publish process and returns the URL the website will be live on.
-Publishing happens asynchronously and takes a few minutes.\n
-Set `is_template` only when the user explicitly asks to share the website as a template:
-true adds a "Use template" banner to its published pages that copies the website into the
-visitor's own account, and false removes it. Leave it out to keep the current setting.\n
-After invoking this tool, your chat reply must be EXACTLY 1 sentence summarizing
-that the website is being published and you should provide the published URL to the user immediately.
-
-- **Method**: `POST`
-- **Path**: `/api/horizons/v1/websites/{websiteId}/publish`
-
-#### horizons_websites_get
-
-Get the link for the user to open their website in Hostinger AI Builder interface.\n
-Use this tool when the user wants the link to an existing website, or when you need its
-website URL before or after editing it.\n
-`is_in_progress` is true while changes are being generated or the website is being published;
-wait until it is false before publishing. `is_generating` is true while changes are being generated,
-and `actions_in_progress` has `website_publish` while the website is being published.
-`is_generating` turns false whether the build completed or failed: use the `Get website build task`
-tool to learn its outcome.
-`published_at` is when the website was last pub
+Add, change or clear the Facebook, Instagram and TikTok links

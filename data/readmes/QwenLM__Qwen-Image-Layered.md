@@ -16,6 +16,8 @@ We are excited to introduce **Qwen-Image-Layered**, a model capable of decomposi
 
 
 ## News
+- 2026.12.14: We released TransEditBench, a benchmark designed for instruction-guided transparent image editing, on [Huggingface datasets](https://huggingface.co/datasets/Qwen/TransEditBench).
+- 2026.10.21: We released our research paper [Qwen-Image-Layered 1.5](https://aclanthology.org/2026.emnlp-main.2409/), a pretrained unified image generation and editing model with native transparency awareness.
 - 2025.12.22: You can try Qwen-Image-Layered on [Huggingface Spaces](https://huggingface.co/spaces/Qwen/Qwen-Image-Layered) and [Modelscope Studio](https://modelscope.cn/studios/Qwen/Qwen-Image-Layered).
 - 2025.12.19: We released Qwen-Image-Layered weights! Check at [Huggingface](https://huggingface.co/Qwen/Qwen-Image-Layered) and [ModelScope](https://modelscope.cn/models/Qwen/Qwen-Image-Layered)!
 - 2025.12.19: We released Qwen-Image-Layered! Check our [Blog](https://qwen.ai/blog?id=qwen-image-layered) for more details!
@@ -131,13 +133,19 @@ Qwen-Image-Layered is licensed under Apache 2.0.
 We kindly encourage citation of our work if you find it useful.
 
 ```bibtex
-@misc{yin2025qwenimagelayered,
-      title={Qwen-Image-Layered: Towards Inherent Editability via Layer Decomposition}, 
-      author={Shengming Yin, Zekai Zhang, Zecheng Tang, Kaiyuan Gao, Xiao Xu, Kun Yan, Jiahao Li, Yilei Chen, Yuxiang Chen, Heung-Yeung Shum, Lionel M. Ni, Jingren Zhou, Junyang Lin, Chenfei Wu},
-      year={2025},
-      eprint={2512.15603},
-      archivePrefix={arXiv},
-      primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2512.15603}, 
+@inproceedings{yin2026qwenimagelayered,
+  title={Qwen-Image-Layered: Towards Inherent Editability via Layer Decomposition}, 
+  author={Yin, Shengming and Zhang, Zekai and Tang, Zecheng and Gao, Kaiyuan and Xu, Xiao and Yan, Kun and Li, Jiahao and Chen, Yilei and Chen, Yuxiang and Shum, Heung-Yeung and Zhou, Jingren and Lin, Junyang and Wu Chenfei},
+  booktitle={Proceedings of the IEEE/CVF conference on computer vision and pattern recognition},
+  pages={16196--16205},
+  year={2026}
+}
+
+@inproceedings{yin2026qwenimagelayered15,
+      title={Qwen-Image-Layered 1.5: Unified Image Generation and Editing with Native Transparency Awareness},
+      author={Yin, Shengming and Zhang, Zekai and Xu, Yixian and Gao, Kaiyuan and Wang, Zhendong and Jiang, Lihan and Tang, Ningyuan and Wu, Tianhe and Chen, Xiaoyue and Zhang, Yanran and Liu, Zihao and Zhou, Zikai and Li, Jiahao and Xu, Xiao and Yan, Kun and Chen, Yuxiang and Chen, Yilei and Shu, Yan and Zhang, Jie and Shum, Heung-Yeung and Ni, Lionel M. and Zhou, Jingren and Wu, Chenfei},
+      booktitle={Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing},
+      pages={54711--54723},
+      year={2026}
 }
 ```

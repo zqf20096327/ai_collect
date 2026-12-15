@@ -8,7 +8,7 @@
 
 不问「你想知道什么」，只在「你应该知道的时候」，把该看的推到你面前
 
-[![Tests](https://img.shields.io/badge/tests-1754%20passed-brightgreen)]()
+[![Tests](https://img.shields.io/badge/tests-见下方实测数字-blue)]()
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue)]()
 [![React](https://img.shields.io/badge/React-18-61dafb)]()
 [![License](https://img.shields.io/badge/usage-仅供学习-orange)]()
@@ -37,12 +37,36 @@
 |---|---|---|
 | **谁来发起** | 你 | **时间**（9 个盘中区间 + 盘前盘后） |
 | **谁来触发** | 你问一句 | **数据**（阈值越界、结构切换、区间规则命中） |
-| **没有输入时** | 什么都不做 | **持续扫描、主动推送、静默归档** |
+| **没有输入时** | 什么都不做 | **持续扫描、界面内醒目提示、静默归档**（*无离线推送通道，见「已知限制」*） |
 | **你不看它的时候** | 价值归零 | **照常把当天的账记完** |
 | **下一个问题从哪来** | 你自己想 | **它昨天晚上就写好了，并挂上了证伪条件** |
 
 > 它不是「有问必答」的助手，而是**一个每天准点上班、自己知道该盯着什么的同事**。
 > 你不打扰它，它也在工作；它找你的时候，通常是真有事。
+
+---
+
+## 〇、实测数字（可复现，勿手改）
+
+> 本页其它地方出现的任何数字，若与本区块冲突，**以本区块为准**。
+> 它由 `python -m scripts.docs_metrics` 从**真实产物**生成；
+> `--check` 会在数字过期时失败（已挂进 `scripts/test_gate.py`）。
+>
+> 早期版本这里写过「22,869 条命中」「P95 2.9 秒」「1,921 项测试」等手写数字，
+> 均已无法复现或与实测不符，已全部下线 —— **无法复现的数字比没有数字更糟**。
+
+<!--METRICS:START-->
+> **本区块由 `python -m scripts.docs_metrics` 生成，请勿手改。**
+
+| 数字 | 值 | 来源 |
+|---|---|---|
+| 自动化测试 | **2208 项收集**（`pytest --collect-only`） | 本次生成时实测 |
+| 区间扫描落盘 | **197,253 行 / 4 个交易日** | `var/iv/*.parquet` 实读 |
+| 决策口径回测 | 505 笔（计划 519）· 毛胜率 43.6% / 净胜率 37.0% · **逐笔 R** 毛 +0.0248 / 净 -0.1024（组合贡献净 -0.0057） | `var/backtest_judgement.json`（slippage 15bps/side + commission 3bps/side + stamp 5bps = 0.4100%/round-trip） |
+| 代理口径回测（**不能用于评价系统**） | 421 笔，毛胜率 34.4%，逐笔 R 净 -0.2687 | `var/backtest_proxy_open_cost.json` |
+| 日终判断行 | **56 条**（其中 **SUSPENDED 49** / 有结论 7；盘中轨迹不计入） | `data/memory/judgement_history.jsonl` |
+| 置信度校准样本 | 12 条（**低于 30，不足以校准**） | `data/calibration.json` |
+<!--METRICS:END-->
 
 ---
 
@@ -81,7 +105,11 @@
 
 同一批股票，**A2（午后成本区）以「1★ 缩量下跌」为主，O2 却以「6★」为主**——按全天均量看，这些差异会被完全抹平。
 
-全 A 股约 5,570 只标的、8 个区间实测 **22,869 条规则命中**，区间扫描 P95 **2.9 秒**。
+全 A 股约 5,570 只标的、**8 个可评估区间**（PRE/POST 不产生区间向量，不计入），
+逐日命中量见上方「实测数字」区块（实读 `var/iv/*.parquet`）。
+
+> 早期这里写过「22,869 条命中 / P95 2.9 秒」——**前者在全仓找不到任何产出它的文件或日志，
+> 后者只对「热态、不含拉分时」的窄口径成立**（生产端到端实测是百秒量级）。两者均已下线。
 
 同一套链路每天都能复现：最近三个交易日各跑 8 个边界，**24/24 全部成功**，
 单日命中 **5.6 万条**（12-11：55,965 · 12-10：56,592 · 12-09：57,026 行落库）。
@@ -197,7 +225,11 @@ Kagent 把这些当成第一性原理，而不是「提示词里提一句」：
 > [`Kagent-教学评析.md`](docs/Kagent-教学评析.md)（设计取舍评析）·
 > [`contracts/`](docs/contracts/index.md)（自动导出的 JSON Schema 参考）。
 >
-> 已落实的设计方案与逐轮改造记录**不再保留**——它们要么已写进代码，要么已被后续实现取代，留档只会误导。
+> **已落实的设计方案与逐轮改造记录不再保留**——它们要么已写进代码，要么已被后续实现取代，留档只会误导。
+>
+> **但有两份例外，必须留着**： [`RETROSPECTIVE.md`](docs/RETROSPECTIVE.md)（四十天复盘：做对了什么 / 做偏了什么 / 哪些烂尾）
+> 与 [`REMEDIATION_PLAN.md`](docs/REMEDIATION_PLAN.md)（按投入产出排序的修改计划）。
+> 它们不是过程记录，而是**当前状态的诚实说明书**——本页任何与此二者冲突的描述，以那两份为准。
 
 做「有问必答」的助手，只要把 Prompt 调好。**做会主动找你的 Agent，难度是另一个量级**：
 
@@ -258,9 +290,24 @@ if d >= hday: continue   # 少这一行，就是典型未来函数
 
 ## 五、60 秒看到它
 
+### Windows：一条命令
+
+```powershell
+.\start.ps1
+```
+
+前后端一起拉起，依赖缺失时自动 `pip install -e .` / `npm install`，
+启动后自动开浏览器 → http://localhost:5173 。停止用 `.\stop.ps1`。
+
+> 前置：**Python ≥ 3.11**、**Node ≥ 18**（脚本会先检查，不满足会直接说明原因）。
+> 若提示「无法加载文件，因为在此系统上禁止运行脚本」，执行一次：
+> `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`。
+
+### 手动启动（macOS / Linux，或想自己控制进程）
+
 ```bash
 pip install -e .
-python run_backend.py 8000      # 真实行情
+python run_backend.py 8000      # 真实行情（前端必须另起，后端不托管静态文件）
 cd frontend && npm install && npm run dev
 # → http://localhost:5173
 ```
@@ -269,18 +316,21 @@ cd frontend && npm install && npm run dev
 
 ### 区间扫描产线（可选，但要真实命中就需要它）
 
-区间判断的计算层在 `scanner_core`（独立的 scanner 仓库），不在本仓库内。
-把它加进 `PYTHONPATH` 后，下面这条命令每天都能产出真实命中：
+区间判断的计算层在 **`kagent/scanner_core/`**（本仓库内，随 `pip install -e .` 一起装好）。
+不需要再配 `PYTHONPATH` 指向外部 scanner 仓库：
 
 ```bash
-set PYTHONPATH=C:\...\opentdx\scanner;C:\...\Kagent
 python tools/scan_iv.py --days 3            # 最近 3 个交易日 × 8 个区间
 python tools/scan_iv.py --day 2026-12-11 --iv M1,O3   # 只补某天某几个区间
 ```
 
-找不到计算层时脚本**以退出码 2 明确失败**，不会静默写出空结果——「没跑」和「没命中」
+计算层不可用时脚本**以退出码 2 明确失败**，不会静默写出空结果——「没跑」和「没命中」
 在 UI 上必须是两件事。（`PRE` 集合竞价不在 09:30–15:00 分钟网格内，本身不产生区间向量，
 因此不在扫描边界里。）
+
+**数据目录**统一由 `kagent/paths.py` 解析：默认在本仓库之内（分时 `data/intraday/`、
+日线 `data/fakt_kline/4/1/`），外部数仓用 `KAGENT_DATA_ROOT` 指过去即可，
+不再按「隔壁有个 opentdx 目录」去猜路径。完整清单见 `kagent/paths.py` 的模块文档。
 
 ### 内置样本：不装计算层也能看到真实命中
 
@@ -374,10 +424,34 @@ python run_backend.py 8000
 
 ## 工程质感
 
-- **1,754 项自动化测试通过**（`python -m pytest tests/ -q`）
-- **契约零漂移**：pydantic v2 模型 → JSON Schema 自动导出，前后端类型同源
+- **测试规模见上方「实测数字」区块**（由脚本生成，不手写）
+- **决策口径的回测是真的**：`--plan-source judgement` 逐日重算 regime→门控→入场模板，
+  与 `--plan-source proxy`（涨停池）严格分口径，报告首页强制打标签
+- **成本模型**：`--cost-bps` / `--commission-bps` / `--stamp-bps`，毛/净两个口径并列给出
 - **决策全程留痕**：每张卡、每个阈值、每次人工确认都可回溯到具体字段
 - **矛盾不回避**：仓位达到上限时，界面直接写 `BLOCK 不可被 Agent 覆盖；人工复核可覆盖但需留理由`——**主动的 Agent 必须明说自己的边界**
+
+---
+
+## ⚠️ 已知限制（诚实清单）
+
+> 这一节存在的意义：**下面每一条都是实测确认过的，不是谦虚**。
+> 它们来自 [`docs/RETROSPECTIVE.md`](docs/RETROSPECTIVE.md) 的复盘与
+> [`docs/REMEDIATION_PLAN.md`](docs/REMEDIATION_PLAN.md) 的待办。
+
+| 限制 | 现状 |
+|---|---|
+| **没有离线推送通道** | 全仓无 smtp/webhook/钉钉/飞书；**用户不打开页面 = 告警没发生** |
+| **决策口径回测净期望为负** | 256 个可评估交易日、计划 519 / 成交 505、毛胜率 43.6%、**逐笔 R 毛 +0.0248 / 净 −0.1024**（净胜率 37.0%、组合贡献净 −0.0057R、累计 −8.83%）。跑输三组基准（计划等权 −0.157pct / 涨停池等权 −1.788pct / 全 A −0.241pct）。**这套规则目前没有被证明能赚钱** |
+| **有结论的判断太少** | 56 条 eod/legacy 里 **49 条是 SUSPENDED**、真正有结论仅 **7 条** —— 样本量不足以支撑任何统计结论。验证状态持久化已修（2026-12-15），待真跑数日 |
+| **置信度不是概率** | 校准样本仅 5 条（门槛 30），界面上的 `0.87` 是公式分，不能当概率读。展示层已能报出 n（此前误报 n=0） |
+| **阶段 job 只做事实采集** | 6 个阶段 handler 已接（payload 实测有数）；`sentinel_tick` / `plan_confirm_lock` 仍 deferred。handler **不做判定**，判断仍由 `journal`/pulse 负责 |
+| **`kagent/analysis/` 只保留 2 个** | 仅 `sector_rotation` / `sentiment_cycle` 进入主链；其余 10 个零引用模块已删除（D15-14，见 `docs/ANALYSIS_WIRING_STATUS.md`） |
+| **跨市场联动已删** | 数据源实测全空（期指/美股/港股/国际指数均返回 `[]`）→ 模块已删除，结论留档 |
+| **P2-2 事件推导未做** | 「预设触发 → 推导触发」的 reactor（分时斜率/异常形态临时插入判断窗口）**没有开工**；`poll_interval` 仍只按阶段。上一轮计划把它算进「P2 全部完成」是错的 |
+| **区间证据只进 live 入场模板** | `entered_kagent=True` 39,612/197,253（20.1%，= 被证据汇总采纳的命中）；**回测侧不加分**（`plan_source` 禁 import live）；`IV_CONFLICT` 未做 |
+| **回测没有样本外** | 决策口径回测是同一份历史数据上做的（模板排序等调整也在同一份数据上看过）→ 数字只说明「这套规则在这 325 天里怎样」，不是样本外验证 |
+| **契约同源只到生成层** | `docs/contracts/json/*` 由生成器导出 + 门禁校验；`types.gen.ts` 已生成并被 `types.ts` re-export（`Contract` 命名空间）。**页面尚未全量迁移到 `Contract.*`**，UI 手写类型仍在 |
 
 ---
 

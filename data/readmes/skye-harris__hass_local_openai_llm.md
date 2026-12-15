@@ -2,6 +2,9 @@
 
 **Allows use of generic OpenAI-compatible LLM services, such as (but not limited to):**
 
+- Atlara
+- Atlas Cloud
+- Basalt
 - DeepSeek
 - Google (Gemini)
 - llama.cpp
@@ -13,7 +16,11 @@
 - Requesty
 - Scaleway
 - UberLLM
+- Unsloth Studio
 - vLLM
+
+> [!NOTE]
+> Atlara, Atlas Cloud, OpenLLM, Requesty and UberLLM were added to this list by their own providers. These have been verified by their developer/agent at the API level only and have not been explicitly tested with this integration.
 
 **This integration has been forked from Home Assistants OpenRouter integration, with the following changes:**
 

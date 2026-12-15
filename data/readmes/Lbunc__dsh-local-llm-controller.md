@@ -67,11 +67,12 @@ npx @deepseek-ai/dsh plugin --profile web add dsh-local-llm-controller  # 未全
 ### 使用流程
 
 1. **配置槽位**：槽位 A / B 各填写一个模型文件夹路径（含模型 GGUF；视觉场景还需包含 mmproj 文件），点击保存配置。
-2. **写入模型列表**：保存后文件夹内全部模型 GGUF 显示为候选气泡（mmproj 不出现在列表中，视觉模式自动挂载）。选择一个模型，保存配置，点击「添加到模型列表」。模型名由文件名自动派生，如需修改名称请前往 设置 → 模型 页操作。写入条目每次启动就绪后按当前预设组自动同步（切换快速/长上下文并重新启动即更新），取值如下：
+2. **写入模型列表**：保存后文件夹内全部模型 GGUF 显示为候选气泡（mmproj 不出现在列表中，视觉模式自动挂载）。选择一个模型，保存配置，点击「添加到模型列表」。模型名由文件名自动派生，如需修改名称请前往 设置 → 模型 页操作。写入条目每次启动就绪后按当前预设组自动同步（切换槽位/模式、快速/长上下文并重新启动即更新），取值如下：
    | 写入条目          | 取值                                                  |
    | :------------ | :-------------------------------------------------- |
    | contextWindow | 槽位快速参数组的 -c 值                                       |
    | maxTokens     | 上述 -c 值的四分之一（v2.1.2 起由二分之一下调：预留过大会压低压缩阈值，见「本地压缩引擎」） |
+   | input         | 槽位当前模式的输入类型：文本档只有 `text`，视觉档为 `text` + `image`（切换槽位/模式并启动后更新） |
 
    > **思考档位映射**：写入模型条目时会附带四档 `reasoningEfforts`，默认档为 `high`，即向模型传 `xhigh`。完整映射为 `off → none`、`low → low`、`medium → high`、`high → xhigh`。这套取值面向 Qwen 系 chat 模板（Qwen4 只认 `xhigh/high/low/off`）；其他模型模板可接受的值可能不同，可在 设置 → 模型 页直接修改该模型条目的实际传入值，插件不会覆盖模型页的手工修改。
 
@@ -80,7 +81,7 @@ npx @deepseek-ai/dsh plugin --profile web add dsh-local-llm-controller  # 未全
 - API 密钥只有 `local-llm.config.json` 的 `apiKey` 一个来源：添加到模型列表时写入 DSH 凭据服务的同一个引用（`apiKeyEnv: DSH_LOCAL_LLM_API_KEY`），provider 不再自带 `headers.authorization`，Authorization 头由 DSH 生成。
 - 启动超时默认 90 秒，可在 `local-llm.config.json` 用 `startupTimeoutMs` 调整；超时后若服务端仍在持续输出，会最多自动延长两次，不会无条件杀进程。
 - 同一槽位更换模型文件后，Provider Key 随文件名变化：设置 → 模型 页的旧条目不会被自动覆写或删除，需手动删除后重新写入。
-- 旧版 llama-server 的图片解码器不支持 WebP。本插件已将 DSH 的图片请求预算提升至 16 MiB / 4096²，常规 PNG/JPEG 截图与大图可原样直达；WebP 源文件请先转换为 PNG/JPEG 再发送。
+- 旧版 llama-server 的图片解码器（STB）不支持 WebP，而 DSH 0.3 起会先把上传图片规范化，带 Alpha 通道的源图会被重编码成 WebP 后再发给 provider，导致原样转发时 llama-server 返回 `400 Failed to load image or audio file`。插件的遥测代理会在最后一跳把这类不可解码的图片（WebP/AVIF 等）自动转码为 PNG（保留透明）或 JPEG 后再转发，聊天里直接贴图即可；同时在 provider 上把 DSH 的图片请求预算提升到 16 MiB / 4096²，常规 PNG/JPEG 截图与大图原样直达。
 - 视觉投影器文件须在文件名中包含 mmproj 方可被自动识别，默认卸载到GPU，需要卸载到CPU添加 -mmdev none 。
 - 如需固定 Provider Key（更换模型文件后无需重选模型），可在 设置 → 模型 页为对应模型改名；模型页的修改不回写插件配置。
 
@@ -155,10 +156,13 @@ npx @deepseek-ai/dsh plugin --profile web add dsh-local-llm-controller  # 未全
 
 ## 日志与报告
 
-- **日志位置**：`~/.dsh/logs/local-llm/`，按 run 命名 `llama-server-<runId>.log` / `requests-<runId>.jsonl`；单文件超过 **128 MiB** 自动分片为 `.part2`、`.part3`…
+- **日志位置**：`~/.dsh/logs/local-llm/`，按 run 命名 `llama-server-<runId>.log` / `requests-<runId>.jsonl` / `requests-<runId>.txt`（人读单行明细）；单文件超过 **128 MiB** 自动分片为 `.part2`、`.part3`…
 - **保留策略**：启动清理按 run 计数保留，`serverLogKeep` 默认 **5**、`requestLogKeep` 默认 **10**；非整数、0、负数一律回退到默认值。`serverLogMaxBytes` / `requestLogMaxBytes` 已废弃，不再参与轮转（分片固定 128 MiB）。
 - **日志级别**：插件不注入任何 verbose 参数。`-v` 是**纯开关**（不跟数值），要指定级别请写 `-lv N`（`-lv 4` 已含 checkpoint 行，`do_checkpoint` 这类 DBG 行需 `-lv 5`）。
-- **生成报告**：`npm run report -- --requests <requests-*.jsonl> [--session <session.v4.jsonl.zstd>] [--server-log <llama-server-*.log>] [--out <report.html>]`。`--server-log` 会自动把同一 run 的 `.part2/.part3` 按序拼接；`n_ctx_slot` 取**首次出现**，verbose 重复打印不会覆盖。
+- **ctx 检查点遥测**：仅 `-lv 4` 才输出的 checkpoint 行会实时解析为 `requests-<runId>.jsonl` 中的 `ctx-config` / `ctx-event` / `ctx-check` / `ctx-state` 四种记录（不另开文件，随现有轮转与保留清理；未开启 `-lv 4` 时遥测产物与旧版一致）。报告新增「ctx 检查点与压缩距离」区块与「压缩离最近 ctx 平均距离」卡片；压缩请求按时间窗关联 ctx-check（优先 token 数一致，其次取最接近请求开始），`-np > 1` 多任务交错时 join 退化为近似匹配，报告中会注明。旧 run 可用 `--server-log` 由服务器日志补解析。报告另增「上下文与检查点随时间增长」区块，带「检查点位置 / 检查点个数」切换开关：位置视图（默认）把每个 KV 缓存检查点画成散点，与上下文 prompt tokens 用同一 token 刻度，便于直接对比覆盖范围，悬停可看位置 / nTokens / 占上下文% / 内存；个数视图为双纵轴曲线（左轴上下文 prompt tokens、右轴检查点数量）。检查点为服务器级状态，按会话时间窗截取、起点为会话前存量；原「ctx 检查点与压缩距离」区块顺延为第 9 节。
+- **人读明细（txt）检查点**：`requests-<runId>.txt` 每条请求行末尾附该时刻 KV 缓存的检查点数量与全部位置（`检查点=N [位置…]`）；压缩请求额外标出它读取的检查点及与 prompt 的距离（`读取检查点=X（距 prompt Y tokens）`，按请求开始前的检查点集合计算，避免把本次新建的检查点算进去）。未开启 `-lv 4` 或无检查点时显示 `检查点=—`。请求与 ctx 记录的关联是时间 + token 数的近似匹配，`-np > 1` 并发时不可靠。
+- **生成报告（单会话）**：报告只展示**一个会话**的数据，所有卡片/图表/表格均由该会话的请求计算。设置卡片的「生成报告」按钮固定生成**最近活跃会话**的报告；CLI 用 `--session-id <id>` 指定会话（省略时同样默认最近会话），`--list-sessions` 列出日志中的会话 ID、请求数与时间范围。未标记会话的请求一律忽略；日志中没有任何带会话标记的请求时明确报错（旧版日志）。`--requests` 可跟多个文件（`--requests a.jsonl b.jsonl`）以合并跨 run 的同一会话；报告文件名带会话短 ID 后缀。其余参数：`npm run report -- --requests <requests-*.jsonl> [--session <session.v4.jsonl.zstd>] [--server-log <llama-server-*.log>] [--out <report.html>]`；`--server-log` 会自动把同一 run 的 `.part2/.part3` 按序拼接；`n_ctx_slot` 取**首次出现**，verbose 重复打印不会覆盖。
+- **单会话口径**：ctx-event / ctx-state 清单是服务器级记录（不区分客户端会话），报告中列出的是本批日志全量；「ctx 检查点与压缩距离」的 join 表与距离卡片只统计所选会话的压缩请求。逐请求明细表不再有「会话」筛选（报告本身就是单会话），用途/状态/原因/时间范围/只看 0 命中筛选保留。
 - **缓存验证脚本**：`scripts/verify-cache-reuse.ps1`（PowerShell 5.1+），参数 `-BaseUrl`、`-ApiKey`、`-LogPath`、`-PromptTokens`（默认 30000）、`-Messages`（默认 0 = 单条大消息；`-Messages 20` 验证多消息边界下的 checkpoint 命中，偶数自动 +1 保证末条为 user）。
 
 ## 推荐阅读

@@ -19,6 +19,8 @@
 
 [![slashman413/cowork MCP server](https://glama.ai/mcp/servers/slashman413/cowork/badges/score.svg)](https://glama.ai/mcp/servers/slashman413/cowork)
 
+> **Cowork Pro (US$19/month)** — the playbook layer: 10 workflow templates (EN + 繁體中文), 10 portal plugins, LLM Cost Tools, priority support, 2 new templates every month. The core above is free and open source; Pro is optional. → https://slashmaster6.gumroad.com/l/cqruyc
+
 <br/>
 
 <a href="#-run--connect-in-30-seconds">
@@ -1266,8 +1268,8 @@ It includes:
 - **10 workflow templates** (English + 繁體中文) — quickstarts for Claude Code,
   Codex and Ollama (the direct local-model path), plus scenario templates for
   parallel development, bug fixing and more, with two new templates every month.
-- **9 portal plugins** — Video Studio, Voice Briefing, Shotcraft, ComfyUI,
-  Forgejo, Vault Viewer, Filebrowser, DeepTutor and Mautic. Video Studio lets
+- **10 portal plugins** — Video Studio, Voice Briefing, Shotcraft, ComfyUI,
+  Forgejo, Vault Viewer, Filebrowser, DeepTutor, Mautic and SGLang. Video Studio lets
   you dispatch your coding agent to produce 15–90s narrated videos from the
   dashboard (needs Claude Code, no GPU).
 - **LLM Cost Tools** and **priority support**.

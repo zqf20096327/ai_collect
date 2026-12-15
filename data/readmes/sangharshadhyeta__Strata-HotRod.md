@@ -19,11 +19,11 @@ pull requests are welcome.</p>
 
 <h1 align="center">Strata-HotRod</h1>
 
-<h2 align="center">111 GB of model. 30 GB of RAM. 12 GB of VRAM. Zero cloud.</h2>
+<h2 align="center">Qwen4-35B-A3B. 12 GB of VRAM. 31 GB of RAM. Zero cloud.</h2>
 
-<p align="center"><b>A 125-billion-parameter AI on one gaming card, streaming from your SSD.</b><br>
-Nothing leaves your PC.<br>
-<b>New: Qwen4-35B-A3B at about 100 tokens/s on the same card, on the <a href="https://github.com/sangharshadhyeta/Strata-HotRod/tree/qwen4-load">qwen4-load</a> branch.</b></p>
+<p align="center"><b>A 125-billion-parameter AI (Qwen3.8-Flash-Next) on one gaming card, streaming from your SSD.</b><br>
+<b>The same engine runs Qwen4-35B-A3B, a 35-billion-parameter mixture-of-experts model: 140+ tokens/s with MTP drafts, at a 262K-token context.</b><br>
+Nothing leaves your PC.</p>
 
 <p align="center">
 🔥 <b>hot experts</b> on the card &nbsp;→&nbsp; 🌡️ <b>warm</b> in RAM &nbsp;→&nbsp; ❄️ <b>cold</b> on the SSD
@@ -35,12 +35,14 @@ Nothing leaves your PC.<br>
   <img alt="12 GB VRAM" src="https://img.shields.io/badge/12%20GB-VRAM-76b900?style=for-the-badge">
   <img alt="IQ3_S, 78 GB: 50-70 tokens/s (131K context)" src="https://img.shields.io/badge/IQ3__S%2078%20GB-50--70%20TOK%2FS-e8590c?style=for-the-badge">
   <img alt="UD-Q4_K_XL, 111 GB: 15-25 tokens/s (14 Nov, learners still cold)" src="https://img.shields.io/badge/Q4__K__XL%20111%20GB-15--22%20TOK%2FS-e8590c?style=for-the-badge">
+  <img alt="UD-Q4_K_XL" src="https://img.shields.io/badge/UD--Q4__K__XL-Unsloth-555?style=for-the-badge">
+  <img alt="262K context" src="https://img.shields.io/badge/262K-CONTEXT-0a7ea4?style=for-the-badge">
+  <img alt="Qwen4-35B-A3B with MTP drafts: 140+ tokens/s (13 Dec, 262K context)" src="https://img.shields.io/badge/QWEN4%2035B--A3B-140%2B%20TOK%2FS-7048e8?style=for-the-badge">
 </p>
 
 <p align="center">
   <img alt="GPU: RTX 3060 12 GB" src="https://img.shields.io/badge/GPU-RTX%203060%2012%20GB-76b900?style=flat-square">
-  <img alt="Context: 262K" src="https://img.shields.io/badge/context-262K%20tokens-0a7ea4?style=flat-square">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-555?style=flat-square"></a>
+    <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-555?style=flat-square"></a>
 </p>
 
 <p align="center">
@@ -48,6 +50,8 @@ Nothing leaves your PC.<br>
   <a href="#how-fast">Speed</a> ·
   <a href="#what-you-see">The app</a> ·
   <a href="#how-it-works">How it works</a> ·
+  <a href="#models">Models</a> ·
+  <a href="#qwen4-35b-a3b">Qwen4</a> ·
   <a href="#install">Install</a> ·
   <a href="#where-this-came-from">Where from</a> ·
   <a href="#credits-and-license">Credits</a>
@@ -57,16 +61,29 @@ Nothing leaves your PC.<br>
 
 <table width="100%">
 <tr>
-<td align="center" width="25%"><h2>🧊 78 - 111 GB</h2>of model on a <b>30 GB</b> PC (IQ3_S and UD-Q4_K_XL)</td>
-<td align="center" width="25%"><h2>🔥 50-70 / 15-25</h2>tokens/s on one RTX 3060: IQ3_S (131K context, short answers)</td>
-<td align="center" width="25%"><h2>🐋 341 GB</h2>DeepSeek-V4.1-Flash: see the <a href="https://github.com/sangharshadhyeta/Strata-HotRod/tree/ds-v41"><b>ds-v41</b> branch</a></td>
-<td align="center" width="25%"><h2>⚡ 0.4 s</h2>to pick up a 45K-token conversation (next turn, from the saved state)</td>
+<td align="center" width="33%"><h2>🚀 140+</h2>tokens/s for <a href="#qwen4-35b-a3b"><b>Qwen4-35B-A3B</b></a> with MTP drafts (13 Dec, 262K context; 110-138 over whole answers)</td>
+<td align="center" width="33%"><h2>⚡ 1.5-1.9x</h2>the upstream Strata Qwen4 path on the same PC (104-131 tokens/s per request against about 68-70)</td>
+<td align="center" width="33%"><h2>🧩 50-95</h2>tokens/s on a simulated 16 GB RAM / 8 GB VRAM PC, tiered, with stand-ins</td>
+</tr>
+</table>
+
+<table width="100%">
+<tr>
+<td align="center" width="33%"><h2>🧊 78 - 111 GB</h2>of model on a <b>30 GB</b> PC (IQ3_S and UD-Q4_K_XL), Qwen3.8-Flash-Next</td>
+<td align="center" width="33%"><h2>🔥 50-70 / 15-25</h2>tokens/s on one RTX 3060: IQ3_S (131K context, short answers) / UD-Q4_K_XL</td>
+<td align="center" width="33%"><h2>⚡ 0.4 s</h2>to pick up a 45K-token conversation (next turn, from the saved state)</td>
 </tr>
 </table>
 
 <div align="justify">
 
-A fork of [Strata](https://github.com/Niko1221/Strata) by Niko1221 and contributors (MIT). Strata keeps Qwen's experts in
+A fork of [Strata](https://github.com/Niko1221/Strata) by Niko1221 and contributors (MIT). Strata keeps the experts in
+RAM and reads from the SSD when RAM is short. This fork works on that path: it spreads the experts over the card, RAM and
+the SSD and guesses ahead which ones to read. On Qwen4-35B-A3B (Unsloth UD-Q4_K_XL, 262K context) on one 12 GB card and
+31 GB of RAM it runs at 140+ tokens/s with MTP drafts (110-138 over whole answers), about 1.5-1.9x upstream's own Qwen4
+path on the same PC (13 Dec 2026).
+
+For Qwen3.8-Flash-Next, Strata keeps Qwen's experts in
 RAM and reads from the SSD when RAM is short; its docs call that path much slower. This fork works on that path: it
 spreads the experts over the card, RAM and the SSD and guesses ahead which ones to read, so the 78 GB IQ3_S runs on 30 GB
 of RAM at 50-70 tokens/s (131K context, short answers; the table below has the long prompts) further tested on their rig by [NoPlaceLikeLocalhost - (scorbo2) Benchmark](https://github.com/scorbo2/ai-playground/tree/master/benchmarking) , and Unsloth's 111 GB UD-Q4_K_XL
@@ -75,17 +92,209 @@ tokens/s; the learners were still cold, and it has not been measured as widely a
 
 </div>
 
-> ### 🚀 Looking for Qwen4-35B-A3B? It is on the `qwen4-load` branch.
-> **Go to the [`qwen4-load` branch](https://github.com/sangharshadhyeta/Strata-HotRod/tree/qwen4-load)**: the same engine serves
-> Qwen4-35B-A3B (Unsloth UD-Q4_K_XL) at 97-106 tokens/s with MTP drafts on this PC (13 Dec, 262K context), beside Qwen3.8. It is
-> experimental and set up by hand (its README has the build, pack and run commands); stand-ins and the other routing features are
-> being ported to it one by one. This page covers Qwen3.8 until that work is done.
+> ### 🚀 Looking for Qwen4-35B-A3B? It is on this page.
+> The same engine serves Qwen4-35B-A3B (Unsloth UD-Q4_K_XL, and the GSQ-RCO builds) beside Qwen3.8-Flash-Next. Its build, pack and
+> run steps are in the [Qwen4-35B-A3B](#qwen4-35b-a3b) section, and the GSQ-RCO builds are in [GSQ-RCO builds](#gsq-rco-builds).
+
+> ### Qwen3.8-Flash-Next and its figures are in this README.
+> The Qwen3.8 sections are [Can Qwen3.8-Flash-Next run on an RTX 3060 12 GB with low RAM?](#can-qwen38-flash-next-run-on-an-rtx-3060-12-gb-with-low-ram), [How fast](#how-fast) (its tables), the Qwen3.8 Models row, and the Qwen3.8 steps in [Install](#install).
 
 > ### 🐋 Looking for DeepSeek-V4.1-Flash? It is on another branch.
 > **Go to the [`ds-v41` branch](https://github.com/sangharshadhyeta/Strata-HotRod/tree/ds-v41)**: it has its own engine
 > (`strata-dsv41`), its own install steps and its own README, for the full model (IQ2_XXS, 7.5-8 tokens/s over a whole answer on this PC, peaking near 10) and
-> the **Coder** (a half-expert coding version, about 9 tokens/s). Everything on this page, `setup.py` included, is for Qwen3.8-Flash-Next.
+> the **Coder** (a half-expert coding version, about 9 tokens/s). `setup.py` is the Qwen3.8-Flash-Next installer; Qwen4 is built by hand (see below).
 > The two branches are kept apart on purpose.
+
+## Models
+
+<div align="justify">
+
+This engine (`strata`) runs Qwen3.8-Flash-Next and Qwen4-35B-A3B from the same code. Both are mixture-of-experts models; the
+architecture (layers, experts, shapes) is read from the model file.
+
+</div>
+
+| Model | Files | Status | Measured |
+|---|---|---|---|
+| **Qwen3.8-Flash-Next** (125B) | IQ3_S (setup) or UD-Q4_K_XL | Set up by `setup.py`. Stand-ins, the learned look-ahead and its learners, the learned mask, MTP drafts, and loop passes (opt-in, off by default). | IQ3_S: 50-70 tokens/s at 131K context, short answers (24 Oct); UD-Q4_K_XL: 15-22 tokens/s (14 Nov, learners still cold). |
+| **Qwen4-35B-A3B** (arch `qwen4exp`: 40 layers, 256 experts, top-8) | Unsloth UD-Q4_K_XL, 2 shards | First-class. Starts like any model. On: stand-ins and their learners, GPU look-ahead, MTP drafts with MTP slots, fused top-8 router, mode by fit (all in RAM when it fits, else tiered), RAM tier, adaptive swaps, route prior (opt-in), low-rank copies (opt-in), HC up-projection and multi-token stream kernels. Not on Qwen4: the loop adapter and DFlash ([status](#qwen4-status)). | MTP drafts: 110-138 tok/s, up to 140; lookup drafts: 71-76 tok/s, 262K context (13 Dec). | 13 Dec 2026: 110-138 tok/s with the MTP draft head (140+ at peak), decode over whole answers as the engine reports it; 71-76 tok/s with lookup drafts. Short coding prompt, one request. |
+
+Speed figures are for one RTX 3060-class 12 GB card, 31 GB RAM, NVMe, and a 262,144-token context unless noted.
+
+## Qwen4-35B-A3B
+
+<div align="justify">
+
+Qwen4-35B-A3B runs on the same `strata` binary. It has 2048 hidden width, 40 trunk layers (10 attention, 30 GDN),
+256 experts with top-8 routing, 4 hyper-connection streams and PLE. This section uses the Unsloth UD-Q4_K_XL GGUF; the GSQ-RCO builds are in [GSQ-RCO builds](#gsq-rco-builds).
+
+**No gate.** Qwen4 starts like any model. A start-up shape check refuses only a model whose shape some compiled kernel
+lacks. Old configs that still set `STRATA_QWEN4_EXPERIMENTAL` are accepted; the variable is ignored.
+
+**Measured on 13 Dec 2026** (RTX 3060-class 12 GB, 31 GB RAM, NVMe, 262,144 context; prompts with exact answers - a
+Fibonacci list, 2^40, an 80-number sum - each answer checked):
+
+- with the MTP draft head (`--mtp <dir> --spec 4`): 110-138 tok/s over whole answers, 140+ at peaks (decode as the engine reports it);
+- with lookup drafts (`--spec 4`, no `--mtp`): 71-76 tok/s;
+- draft acceptance per reached position: 89-97% on the measured prompts;
+- prompt read: a 351-token prompt in about 0.55 s (about 640 tokens/s);
+- the VRAM expert cache serves 92-95% of routed experts; the rest come from RAM over PCIe or from the CPU.
+
+The upstream Strata engine's own Qwen4 path ran at about 68 tok/s plain and about 70 with MTP drafts on the same PC
+(262K context, per request including the prompt read). This engine runs 104-131 tok/s per request on that basis, about
+1.5-1.9x. The upstream path is the baseline here; its authors' work is the starting point.
+
+**Smaller PC (simulated: 16 GB RAM limit, about 8 GB of VRAM).** Qwen4 runs tiered by fit: hot experts in RAM, the rest read
+from the SSD. 50-95 tok/s with stand-ins (ranks 3+), 20-30 tok/s without. On that setup stand-ins occasionally changed a
+digit of a memorised sequence; this is being solved with a weight-limited stand-in rule (`STRATA_ROUTE_WMAX`) now under
+test. With stand-ins off, answers were exact.
+
+</div>
+
+### Build the engine
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSTRATA_ENABLE_CUDA=ON -DSTRATA_BUILD_TESTS=OFF \
+  -DCMAKE_CUDA_ARCHITECTURES=86-real
+cmake --build build --target strata -j
+```
+
+<div align="justify">
+
+The binary is `build/strata` (`add_executable(strata ...)` in `CMakeLists.txt`; `EXE` in `setup.py`). `86-real` is the
+RTX 30-series architecture; set your card's. CMake fetches the pinned ggml unless `-DSTRATA_GGML_DIR` names a checkout
+(`CMakeLists.txt`, the `STRATA_GGML_DIR` option).
+
+</div>
+
+### Make the pack and the draft directory
+
+The pack is the model's index and dense tensors. The routed experts are read from the GGUF in place. Run from the
+checkout, with the Python that has `numpy` and the llama.cpp `gguf` package (`STRATA_GGUF_PY` can point to it):
+
+```bash
+.venv/bin/python tools/iq_pack.py --gguf <path-to-gguf>/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf --out <qwen4-pack-dir>
+
+.venv/bin/python tools/mtp_rt_any.py --layout qwen4 --gguf <path-to-mtp-gguf> --out <mtp-rt-dir>
+```
+
+<div align="justify">
+
+- `--gguf` for `iq_pack.py` is shard 1; the other shard must sit beside it. The pack folder gets `index.txt`, `dense.bin`,
+  `native_experts.txt`, and `tokenizer/` (the server reads the tokenizer from there).
+- If the packer says a tensor needs `--compat-bf16`, add that flag and run again. It names the tensors
+  (`tools/iq_pack.py`, the "needs --compat-bf16" messages).
+- `mtp_rt_any.py --layout qwen4` takes Qwen4's MTP GGUF: `mtp-Qwen4-35B-A3B-Q8_0.gguf`, in the `MTP/` folder of the same
+  Unsloth download as the model (also offered as Q6_K, Q5_K, Q4_K and BF16). `<mtp-rt-dir>` is the `--mtp` directory.
+
+</div>
+
+### Run it
+
+Through the server (below) is the normal way. The engine itself reads `GEN` lines on stdin with `--serve`
+(`serve/server.py`, the `StrataEngine` class), so a direct run is for checks only:
+
+```bash
+build/strata --serve --pack <qwen4-pack-dir> \
+  --native <path-to-gguf>/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf \
+  --expert-cache auto --prefill auto:4096 --max-context 262144 --kv int8 \
+  --expert-profile <profile.bin> --mtp <mtp-rt-dir> --spec 4
+```
+
+<div align="justify">
+
+- `--expert-cache auto` sizes the VRAM tier from the memory left after the weights (`generate.cpp`, `--expert-cache`).
+- `--prefill auto:4096` caps the automatic prompt chunk at 4096 tokens (`generate.cpp`, the `auto:N` notes).
+- `--kv int8` halves the KV cache's VRAM (`generate.cpp`, `--kv fp16|int8`). The default is `fp16`.
+- `--expert-profile` takes the file the engine writes with `--expert-profile-save <file>` (the server key
+  `expert_profile_save` does this). Not checked here: whether the engine starts when the file does not exist yet.
+
+</div>
+
+### Serve it with a config
+
+`serve/server.py` starts `strata --serve` with the config's `exe` and `args` (`engine_args`, `engine_spawn_from_config`). Put the
+engine options in `args` without `--serve`; the server adds it. Save this as `qwen4.json`:
+
+```json
+{
+ "exe": "<path-to-checkout>/build/strata",
+ "cwd": "<path-to-checkout>",
+ "args": ["--pack", "<qwen4-pack-dir>",
+          "--native", "<path-to-gguf>/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+          "--expert-cache", "auto", "--prefill", "auto:4096", "--max-context", "262144", "--kv", "int8",
+          "--expert-profile", "<profile.bin>", "--mtp", "<mtp-rt-dir>", "--spec", "4"],
+ "tokenizer": "<qwen4-pack-dir>/tokenizer",
+ "model_name": "qwen4-35b-a3b"
+}
+```
+
+```bash
+python serve/server.py --engine strata --config qwen4.json --port 8080
+```
+
+<div align="justify">
+
+- `model_name` is needed. Without it the server names the model after the file family, which is the Qwen3.8 name
+  (`FAMILY_MODEL_NAMES` in `serve/server.py`).
+- `tokenizer` is read by the server (`serve/server.py`, `if cfg.get("tokenizer")`).
+- The server's other keys are optional: `log`, `parallel`, `expert_profile_save`, `vision`, `mcp_servers`.
+- On a 31 GB PC, start the server inside a memory scope (`systemd-run --scope -p MemoryMax=...
+  -p MemorySwapMax=0`). Two uncapped runs once froze that PC.
+
+**The VRAM safety line.** `--vram-safe-mib N` or `STRATA_VRAM_SAFE_MIB=N` sets the free VRAM the engine leaves for other
+programs. The default is 512 MiB, and 1024 MiB on Windows (`src/program/generate.cpp`, `kVramSafeDefaultMib`). The
+About page shows it as "VRAM safety line" (`serve/engine_switches.py`). The automatic VRAM reserve is set from the
+last run's lowest free VRAM plus this line.
+
+</div>
+
+### Qwen4 status
+
+<div align="justify">
+
+- **Works:** load, decode with the MTP draft head or with lookup drafts, the VRAM expert cache, the RAM and CPU paths for
+  experts that are not on the card, the 262,144 context with `--kv int8`.
+- **On Qwen4:** stand-ins and their learners (stand-in learner, subfit, learned mask), GPU look-ahead with a per-model
+  learner, MTP drafts with MTP slots, fused top-8 router, mode by fit (all in RAM when it fits, else tiered), RAM tier,
+  adaptive swaps, route prior (opt-in), low-rank copies (opt-in), HC up-projection and multi-token stream kernels (opt-in: `STRATA_HC_UPMIX=1`, `STRATA_GR_UP75=1`; default on in the next push).
+- **Not on Qwen4:** the loop adapter and DFlash. Both are Qwen3.8-only.
+- **Speed switches checked on Qwen4 (13 Dec):** all seven earlier left off (`STRATA_QFUSE`, `STRATA_B6_MMVQ_ROWS`,
+  `STRATA_EXP_MODE`, `STRATA_GR_UP75`, `STRATA_QSA_ROWS`, `STRATA_HC_UPMIX`, `STRATA_HC_Q8`) run correctly or fall back
+  with a note; `STRATA_HC_UPMIX` and `STRATA_GR_UP75` become default on in the next push (=0 will turn them off).
+- **Shape check:** the start-up check refuses a model whose shape a compiled kernel lacks. Qwen4 starts like any model.
+- **Not tested:** other quantizations (the GSQ-RCO IQ3_XXS build is the exception, see below), a second card, several requests at once, prompts near the full 262,144 window.
+
+</div>
+
+### GSQ-RCO builds
+
+<div align="justify">
+
+The GSQ-RCO builds of Qwen4-35B-A3B (ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) run on the same `strata` engine. Measured on
+15 Dec 2026 with the IQ3_XXS build: 78 of 80 discovery questions right (the same as the Unsloth UD-Q4_K_XL build); exact-regime
+perplexity 6.224 against 6.372 for the Unsloth file; with the file's own draft head, 112-117 tok/s with 86-89% of drafts accepted.
+
+**Not working yet:** the native Q8_0 hyper-connection path (`--hc-q8`). Its perplexity came out at 416,348 (garbage). Do not use
+it. Build the pack without it, as below.
+
+**Build and pack.** Make the pack from the first shard with `--compat-bf16`. The n-gram table is file 2 of 2 and carries its
+own split keys, so it sits beside file 1 (`Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf`):
+
+```bash
+.venv/bin/python tools/iq_pack.py --gguf <path-to-gguf>/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf --out <qwen4-rco-pack-dir> --compat-bf16
+```
+
+**Draft head.** Convert the file's own draft head with `tools/mtp_rt_any.py --layout qwen4` (the command in
+[Make the pack and the draft directory](#make-the-pack-and-the-draft-directory)); its output is the `--mtp` directory.
+
+**Run.** Use [Run it](#run-it) with `--pack` and `--native` pointing at the GSQ-RCO files, `--mtp` at the converted draft head,
+`--spec 4`, and an expert profile in identity order for `--expert-profile`.
+
+The setup menu lists the Qwen4 builds as "not installable yet" until a release carries this engine; until then they are built
+and packed by hand as above.
+
+</div>
 
 ## What this fork adds
 
@@ -103,7 +312,7 @@ tokens/s; the learners were still cold, and it has not been measured as widely a
 **Stand-ins.** A missed expert is replaced by a resident one only when `router weight × logit gap ≤ budget`.
 The budget is spent unevenly across layers from a measured per-layer error map, an idea taken from RCO. Fitting the
 substitute to the layer's own output on calibration text is GSQ-inspired and has not shown a gain yet. The picking rule is
-this fork's own. Works at 512, 384, 257, 130 and 96 experts per layer.
+this fork's own. Works at 512, 384, 257, 256, 130 and 96 experts per layer (Qwen4 has 256; [status](#qwen4-status)).
 
 **Looping.** The core layers run twice through a loop adapter (`--loop-adapter`), the recurrent core and adapter of [Alexey Fateev (alesha-pro)](https://github.com/alesha-pro/Strata), ported onto this engine. Off by default; the About page sets it:
 
@@ -113,10 +322,12 @@ this fork's own. Works at 512, 384, 257, 130 and 96 experts per layer.
 | **Pass 2 new picks** | normal, standin, none | experts only pass 2 picks: computed, a stand-in, or none (pass 2 takes pass 1's experts) |
 | **Pass 1 picks in pass 2** | standin, all | pass-1 results reused, or every pick recomputed |
 
-Measured on one RTX 3060 (UD-Q4_K_XL): a decode window takes about 130 ms with the loop off, 168 ms on. We claim no quality gain.
+Measured on Qwen3.8-Flash-Next on one RTX 3060 (UD-Q4_K_XL): a decode window takes about 130 ms with the loop off, 168 ms on. We claim no quality gain.
 
-**Also:** MTP speculation (up to 3 drafted tokens) · conversation cache (a 45K-token follow-up in about 0.4 s) · optional vision ·
-the Monitor and About pages ([What you see](#what-you-see)).
+**Looping and DFlash** are Qwen3.8-only and are not on Qwen4 ([status](#qwen4-status)).
+
+**Also:** MTP speculation (up to 3 drafted tokens; `--mtp`, `--spec 4` for Qwen4) · conversation cache (a 45K-token follow-up
+in about 0.4 s) · optional vision · the Monitor and About pages ([What you see](#what-you-see)).
 
 </div>
 
@@ -136,6 +347,18 @@ with less RAM it reads the rest from the SSD, much slower.
 
 </div>
 
+## Does it run on a 12 GB card with 31 GB of RAM?
+
+<div align="justify">
+
+**Yes, measured on one RTX 3060 12 GB with 31 GB of RAM and an NVMe SSD:** Qwen4-35B-A3B (Unsloth UD-Q4_K_XL, 262,144
+context) runs at 110-138 tokens/s with MTP drafts, 140+ at peaks (13 Dec). The experts that do not fit on the card or in RAM
+are read from the SSD, and a look-ahead guesses ahead which ones. See [How fast](#how-fast) and [Qwen4-35B-A3B](#qwen4-35b-a3b).
+
+**Does it need a cloud service?** No. Everything runs on your PC. The model files are downloaded once.
+
+</div>
+
 > **Tested on one machine, with one model.** Other cards, AMD, Windows, macOS and other model sizes may work in upstream
 > Strata; we have not run them, so we do not describe them here.
 
@@ -143,8 +366,30 @@ with less RAM it reads the rest from the SSD, much slower.
 
 <div align="justify">
 
-Measured on one PC: RTX 3060 12 GB, i5-12400F, 30 GB RAM, NVMe (the full list is below). A token is about ¾ of a word. Every answer
-in these runs was read and checked.
+Measured on one PC: RTX 3060 12 GB, i5-12400F, 31 GB RAM, NVMe (the machine is described below). Qwen4-35B-A3B, Unsloth UD-Q4_K_XL, 262,144-token context, 13 Dec 2026. Decode speed is the engine's own figure over whole answers; the prompts have exact answers and each answer was checked.
+
+</div>
+
+<table width="100%">
+<tr><th align="left" width="980">Qwen4-35B-A3B, 13 Dec</th><th align="right" width="420">tokens/s</th></tr>
+<tr><td align="left">MTP drafts (<code>--mtp</code>, <code>--spec 4</code>), whole answers</td><td align="right">110 – 138 (140+ at peaks)</td></tr>
+<tr><td align="left">Lookup drafts (<code>--spec 4</code>, no <code>--mtp</code>)</td><td align="right">71 – 76</td></tr>
+<tr><td align="left">Upstream Strata's Qwen4 path, same PC, per request (plain / with MTP)</td><td align="right">about 68 / 70</td></tr>
+<tr><td align="left">This engine, per request, same PC (about 1.5 – 1.9x upstream)</td><td align="right">104 – 131</td></tr>
+<tr><td align="left">Smaller PC, simulated 16 GB RAM / 8 GB VRAM, with stand-ins (ranks 3+) / without</td><td align="right">50 – 95 / 20 – 30</td></tr>
+</table>
+
+<table width="100%">
+<tr><th align="left" width="730">Prompt read and drafts</th><th align="right" width="335">Measured</th></tr>
+<tr><td align="left">A 351-token prompt</td><td align="right">about 0.55 s (about 640 tokens/s)</td></tr>
+<tr><td align="left">Draft acceptance per reached position</td><td align="right">89 – 97%</td></tr>
+<tr><td align="left">Routed experts served by the VRAM expert cache</td><td align="right">92 – 95%</td></tr>
+</table>
+
+<div align="justify">
+
+Qwen3.8-Flash-Next, measured on the same PC (i5-12400F, 30 GB RAM, NVMe; the full list is below). A token is about ¾ of a word.
+Every answer in these runs was read and checked.
 
 </div>
 
@@ -166,8 +411,7 @@ in these runs was read and checked.
 
 <div align="justify">
 
-The 111 GB UD-Q4_K_XL ran at 15–22 tokens/s (14 Nov, learners still cold). DeepSeek-V4.1-Flash (341 GB) ran at about 5
-tokens/s on 31 Oct, and 7.5–8 over a whole answer on 13 Nov. These rest on fewer runs than the 78 GB result.
+The 111 GB UD-Q4_K_XL ran at 15–22 tokens/s (14 Nov, learners still cold); these rest on fewer runs than the 78 GB result.
 
 </div>
 
@@ -195,8 +439,9 @@ already read. A 262K context costs about 8% against 131K, because more of the at
 <tr><td align="left"><b>Disk</b></td><td align="left">500 GB NVMe (WD Blue SN5000) on a PCIe 3.0 link; the model files live on it</td></tr>
 <tr><td align="left"><b>System</b></td><td align="left">Rocky Linux 9.6, built with gcc-toolset-13</td></tr>
 <tr><td align="left"><b>Engine</b></td><td align="left">Strata 0.1.45 (upstream, merged 17 Oct 2026) plus this fork's changes</td></tr>
-<tr><td align="left"><b>Model</b></td><td align="left"><a href="https://huggingface.co/Qwen/Qwen3.8-Flash-Next">Qwen3.8-Flash-Next</a>, IQ3_S (about 3.5 bits per weight, 78 GB of files) by <a href="https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF">ISTA-DASLab</a></td></tr>
-<tr><td align="left"><b>Context</b></td><td align="left">262K tokens (the longest prompt served here: 114K; a community run served 196K)</td></tr>
+<tr><td align="left"><b>Model</b></td><td align="left">Qwen3.8-Flash-Next, IQ3_S (about 3.5 bits per weight, 78 GB of files) by <a href="https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF">ISTA-DASLab</a></td></tr>
+<tr><td align="left"><b>Model</b></td><td align="left">Qwen4-35B-A3B, Unsloth UD-Q4_K_XL (2 GGUF shards)</td></tr>
+<tr><td align="left"><b>Context</b></td><td align="left">262,144 tokens (Qwen3.8: the longest prompt served here 114K; a community run served 196K)</td></tr>
 </table>
 </details>
 
@@ -233,8 +478,8 @@ scores: Qwen3.8-27B 84.3%, Qwen3.8 Max 88.6%.
 
 <div align="justify">
 
-The model has 512 experts per layer and picks 10 for every token; only some fit on the card. Everything this fork adds is
-about the ones that do not.
+Qwen3.8 has 512 experts per layer and picks 10 for every token; Qwen4 has 256 and picks 8. Only some fit on the card.
+Everything this fork adds is about the ones that do not.
 
 </div>
 
@@ -247,8 +492,7 @@ about the ones that do not.
 **Stand-in experts.** A missing expert is replaced by one already on the card only when
 `router weight × logit gap ≤ budget`. **For extra certainty**, the flip re-check (`"STRATA_FRAGILE_RECHECK": "1"`) recomputes
 exactly the few tokens a stand-in could have flipped; with it on, the budget also tunes itself by measured speed and the
-stand-ins, the mask and the substitute corrections keep learning. It is off by default since 9 Nov: about a quarter slower,
-and every answer we read was correct either way.
+stand-ins, the mask and the substitute corrections keep learning. It is off by default since 9 Nov: on Qwen3.8 about a quarter slower, and every answer we read was correct either way.
 
 </div>
 
@@ -321,7 +565,7 @@ Every change and its measurement: [docs/HOTROD-DETAILS.md](docs/HOTROD-DETAILS.m
 [docs/PREDICTOR-EXPERIMENTS.md](docs/PREDICTOR-EXPERIMENTS.md) · the full log of ideas tried: [docs/perf-ideas.md](docs/perf-ideas.md) ·
 earlier experiments from a separate fork: [docs/EARLIER-EXPERIMENTS.md](docs/EARLIER-EXPERIMENTS.md).
 
-**New on main (22 Nov):** the engine tunes itself (an online tuner; calibration that runs by default and trains the learners on
+**New on Qwen3.8 (main branch, 22 Nov):** the engine tunes itself (an online tuner; calibration that runs by default and trains the learners on
 your PC; a final check that keeps the chosen set only if it beats the defaults by more than 3%), the learned residency profile is
 on for every model, the pin-segment reserve is computed, prompt stand-ins treat every token alike, co-prefill is on by default
 and the batch windows accept drafts probabilistically. Fixes: a read-ahead copy race, a stale pin after a failed read, STOP before
@@ -330,7 +574,7 @@ check, the PLE shard identity, the peer tier's reserve. From the commit log; eac
 speed did not move with them (22 Nov, three prompts at 262K on UD-Q4_K_XL: 19.9 tokens/s against 19.3 on the 18 Nov build; a
 13.6K-token read 343 against 338 tokens/s).
 
-**New on main (9 Nov):** the flip re-check is opt-in (`STRATA_FRAGILE_RECHECK=1`; off: 42-44 vs 31-34 tokens/s on this
+**New on Qwen3.8 (main branch, 9 Nov):** the flip re-check is opt-in (`STRATA_FRAGILE_RECHECK=1`; off: 42-44 vs 31-34 tokens/s on this
 PC at 262K, answers correct in both); the shift cap is opt-in (`STRATA_SHIFT_CAP=1`); the stand-in learner learns from the
 real experts again (it had read zeros since 8 Nov); a substitute-correction learner with a flip mode
 (`STRATA_SUBFIT_APPLY=flip`, needs the re-check; it applies a pair's correction only where its own held-out test shows a
@@ -348,44 +592,10 @@ cost (`STRATA_RING_COST`).
 
 <div align="justify">
 
-Each model has its own config (`strata-iq3_s.json` here): engine settings go in its `"env"` (a blank value means the
+Each model has its own config (`qwen4.json` above; Qwen3.8 uses `strata-iq3_s.json`): engine settings go in its `"env"` (a blank value means the
 engine's default), engine flags in `"args"`, server settings at the top level. Every switch, flag and server key, with
 its default and what it does: [docs/FEATURES-qwen.md](docs/FEATURES-qwen.md) (generated from the code by
 `tools/features_ref.py`).
-
-</div>
-
-## DeepSeek-V4.1-Flash too
-
-<div align="justify">
-
-**For DeepSeek, go to the [`ds-v41` branch](https://github.com/sangharshadhyeta/Strata-HotRod/tree/ds-v41)**: its
-README there is the one to follow. The same ideas ported to upstream Strata's DeepSeek engine run **DeepSeek-V4.1-Flash**
-(Starw1's uncensored GSQ-RCO IQ2_XXS backbone with DeepSeek's MXFP8 Engram, 341 GB of files) on this same PC at **7.5-8
-tokens/s over a whole answer** (the best answers peak near 10; 13 Nov, six runs of three questions; 6.33 on 6 Nov before later changes), and its **Coder** version (half the experts, about 285 GB) at about 9. That
-branch is upstream Strata 0.2.7.1 plus this fork's DeepSeek work, with its own engine, `strata-dsv41`; the two branches are kept
-apart and ported by hand.
-
-What it adds to upstream's DeepSeek engine, on by default when the ring is on (`=0` turns each off):
-
-- **A VRAM ring** (`DS4_RING=32`): the learned look-ahead's guesses for the next 1-2 layers are copied from a page-locked
-  RAM store into card slots; a pick uses its slot only if the copy has landed in time.
-- **Sticky ring** (`DS4_RING_STICKY`): a landed copy stays until its slot is needed, so a later token that picks the same
-  expert reuses it (about 80,000 reuses in one answer).
-- **The prompt pass's buffers as ring slots** (`DS4_LEND`, `DS4_LEND_RING`): the 1 GB the chunked prompt pass keeps on
-  the card holds 99-100 more ring slots while the model answers, and is handed back before a long prompt.
-- **A self-adjusting copy limit** (`DS4_RING_INFLIGHT`, auto): copies in flight follow the measured decode speed
-  (128-token averages, a 3% dead band; it settles at 11-12 on this PC). `=fixed` keeps 12.
-- **Stand-ins with their re-check and self-tuning budget**, the learned look-ahead and the learned VRAM reserve, as on Qwen.
-- **The RAM store gives back its coldest idle chunk** (unpinned first) when RAM runs short, and takes chunks back later.
-- **Pictures**: with Unsloth's `mmproj-BF16.gguf` in the pack (`--mmproj` to `pack_gguf.py`) and `--vision on`, the
-  engine's own vision tower reads images (319 MiB of VRAM; checked on a known picture: shapes, colours, positions and text
-  right). Known issue: with the tower on, the RAM store is sized 0 and the ring turns off (a free-RAM drop is taken for a
-  unified-memory machine); the fix is pending.
-
-Measured and left opt-in: `STRATA_LA_TAIL_READ=3` (a learned read-ahead of lower-ranked guesses: 23% slower, the drive is
-already at its limit here) and `DS4_PCIE_BALANCE=1` (Qwen's dynamic balance ported: its copies arrive too late and it is
-not yet safe - do not turn it on). DeepSeek's limit on this PC is the NVMe at about 2.8 GB/s.
 
 </div>
 
@@ -399,6 +609,19 @@ RAM cannot hold the experts (its low-RAM mode, like this 31 GB PC): the 84 GB do
 room for the MTP layer and, with pictures on, the vision files (setup.py's check, `need = to_fetch + MTP + vision + arena`; about 144 GB for a fresh install with pictures). Rocky / Alma / RHEL 9 ship `python3` as 3.9, which is
 too old: install `sudo dnf install -y python3.12 python3.12-pip` first (`setup.sh` looks for `python3.13` down to
 `python3.10` by name, then `python3`). The CUDA 13 toolkit and the NVIDIA driver are not installed for you.
+
+Qwen4-35B-A3B is built and packed by hand: see [Qwen4-35B-A3B](#qwen4-35b-a3b). The `setup.py` installer is for Qwen3.8-Flash-Next.
+
+</div>
+
+```bash
+sudo dnf install -y git gcc-toolset-13
+git clone https://github.com/sangharshadhyeta/Strata-HotRod.git
+cd Strata-HotRod
+python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
+```
+
+<div align="justify">
 
 What was tested from an empty folder (13 Nov, RTX 3060, Rocky Linux 9, CUDA 13.3, gcc-toolset-13): the `git clone` and
 `setup.sh --check` (which is how the Python problem above was found), a CMake configure of the clone with setup's CUDA flags,
@@ -431,14 +654,37 @@ scl enable gcc-toolset-13 -- ./setup.sh --model IQ3_S --context 131072 --build -
 
 <div align="justify">
 
+Then build the engine and make the pack and the draft directory, as in the sections above. The pack step also needs the
+llama.cpp `gguf` package (`STRATA_GGUF_PY` can point to it). Save the config as `qwen4.json` (see
+[Serve it with a config](#serve-it-with-a-config)); `--max-context 262144` is already in its `args`.
+
 **Run** inside a memory limit (94% of RAM; two uncapped runs once froze this PC):
 
 </div>
 
 ```bash
 systemd-run --scope -p MemoryMax=$(awk '/MemTotal/ {printf "%dK", $2 * 0.94}' /proc/meminfo) -p MemorySwapMax=0 \
-  .venv/bin/python serve/server.py --engine strata --config strata-iq3_s.json \
-  --port 8095 --host 0.0.0.0 --api-key YOUR_KEY
+.venv/bin/python serve/server.py --engine strata --config qwen4.json \
+--port 8080 --host 0.0.0.0 --api-key YOUR_KEY
+```
+
+<div align="justify">
+
+When it prints `ready: http://127.0.0.1:8080/v1`, open `http://127.0.0.1:8080`. For this PC only, leave out `--host` and
+`--api-key`.
+
+</div>
+
+<div align="justify">
+
+**Qwen3.8-Flash-Next** runs the same way from its own config (`strata-iq3_s.json`), inside the same memory limit:
+
+</div>
+
+```bash
+systemd-run --scope -p MemoryMax=$(awk '/MemTotal/ {printf "%dK", $2 * 0.94}' /proc/meminfo) -p MemorySwapMax=0 \
+.venv/bin/python serve/server.py --engine strata --config strata-iq3_s.json \
+--port 8095 --host 0.0.0.0 --api-key YOUR_KEY
 ```
 
 <div align="justify">
@@ -470,9 +716,9 @@ When it prints `ready: http://127.0.0.1:8095/v1`, open `http://127.0.0.1:8095`. 
   "STRATA_FRAGILE_RECHECK": "1"
   ```
 
-  The few tokens a stand-in could have flipped (6-8 in 100 here) are then recomputed with the real experts, and the learning
-  below runs. It costs about a quarter of the speed (31-34 instead of 42-44 tokens/s on this PC at 262K). Every answer we
-  read was correct either way; turn it on for long or high-stakes answers, or to let the engine keep fitting itself.
+  The few tokens a stand-in could have flipped (6-8 in 100 here on Qwen3.8) are then recomputed with the real experts, and the learning below runs.
+  On Qwen3.8 it costs about a quarter of the speed (31-34 instead of 42-44 tokens/s on this PC at 262K), and every answer we
+  read was correct either way; the Qwen4 cost is not measured yet. Turn it on for long or high-stakes answers, or to let the engine keep fitting itself.
 - **The learned mask** (7 Nov, CUDA; needs the re-check and route-resident stand-ins): each re-checked token
   measures how much the masked experts changed the output; the least harmful of the little-used experts are masked, the
   proven-harmless ones at every rank, and the depth follows the speed test. The look-ahead learns the picks that cost a read
@@ -482,8 +728,8 @@ When it prints `ready: http://127.0.0.1:8095/v1`, open `http://127.0.0.1:8095`. 
 - **What to watch** in the server log after a request (the tests and learners need the re-check on): `auto mask test` and `auto budget test` (each test's speeds and
   what it kept), `mask learn:` (share, masked, at all ranks, re-check divergence) and `look-ahead learner:` (its guess rates
   against the plain router).
-- **Smaller machines:** lower `--max-context` first (the KV cache is the largest fixed cost); setup refuses a PC that cannot
-  hold the fixed weights.
+- **Smaller machines:** lower `--max-context` first (the KV cache is the largest fixed cost); the engine needs room for the
+  fixed weights first.
 
 </div>
 
@@ -493,104 +739,16 @@ When it prints `ready: http://127.0.0.1:8095/v1`, open `http://127.0.0.1:8095`. 
 
 </div>
 
-### DeepSeek-V4.1-Flash
-
-<div align="justify">
-
-About **345 GB free on an NVMe** (139 GB of model, the 203 GB Engram table, 1 GB for pictures), the
-same toolchain, and the Qwen checkout above, installed with `--build` (that step downloads the pinned llama.cpp into its
-`third_party/llama.cpp`, which the DeepSeek engine builds against; a fresh clone does not have it). These are
-the commands this PC was set up with; the branch's own `setup.py --model Starw1-2.00bpw-MXFP8` downloads the same files
-and makes the pack, but that route is untested here.
-
-</div>
-
-```bash
-# the DeepSeek branch beside the Qwen checkout (run from inside Strata-HotRod, where the Qwen install left you)
-git fetch origin ds-v41 && git worktree add ../Strata-HotRod-ds ds-v41
-cd ../Strata-HotRod-ds
-PY=../Strata-HotRod/.venv/bin/python   # the Qwen install's venv runs this branch's server and tools too
-
-# the engine (sm_86 = RTX 30-series; set yours)
-scl enable gcc-toolset-13 -- bash -c 'cmake -G Ninja -S . -B build-dsv41 -DCMAKE_BUILD_TYPE=Release \
-  -DSTRATA_ENABLE_CUDA=ON -DSTRATA_BUILD_TESTS=OFF -DSTRATA_BUILD_DSV41=ON -DSTRATA_NATIVE_EXPERTS=ON \
-  -DCMAKE_CUDA_ARCHITECTURES=86-real -DSTRATA_GGML_DIR=$PWD/../Strata-HotRod/third_party/llama.cpp \
-  && ninja -C build-dsv41 strata-dsv41'
-
-# the model (M: the folder for the files): Starw1's 4 shards + the MXFP8 Engram, Unsloth's metadata shard,
-# and for pictures Unsloth's mmproj-BF16.gguf in $M/..
-M=/mnt/nvme/models/deepseek41-flash/GSQ-RCO-IQ2_XXS
-$PY - "$M" <<'EOF'
-import sys
-from huggingface_hub import hf_hub_download, snapshot_download
-m = sys.argv[1]
-snapshot_download("Starw1/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-IQ2_XXS-MXFP8-Engram-GGUF", local_dir=m)
-hf_hub_download("unsloth/DeepSeek-V4.1-Flash-1017-GGUF", "DeepSeek-V4.1-Flash-1017-UD-Q8_K_XL-00001-of-00009.gguf",
-                local_dir=m + "/unsloth")
-hf_hub_download("unsloth/DeepSeek-V4.1-Flash-1017-GGUF", "mmproj-BF16.gguf", local_dir=m + "/..")
-EOF
-
-# the pack (a few MB of index beside the files; no weights are copied)
-$PY tools/dsv41/pack_gguf.py --model $M \
-  --shards DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ2_XXS-0000{1,2,3,4}-of-00004.gguf \
-  --engram $M/DeepSeek-V4.1-Flash-Engram-MXFP8.gguf \
-  --engram-meta $M/unsloth/DeepSeek-V4.1-Flash-1017-UD-Q8_K_XL-00001-of-00009.gguf \
-  --mmproj $M/../mmproj-BF16.gguf --out /mnt/nvme/strata-data/packs/ds41v
-cp data/dsv41/profile-2.00.bin /mnt/nvme/strata-data/packs/ds41v/expert-profile.bin
-
-# the learned look-ahead (8 MB, trained on this pack's 384 experts; the engine loads it at start and keeps learning).  Optional: without it
-# the look-ahead starts empty and learns from your use.  Setup's DeepSeek route is not used here, so this is a manual download.
-P=/mnt/nvme/strata-data/packs/ds41v/hotrod-predictor.bin
-curl -L -o $P https://github.com/sangharshadhyeta/Strata-HotRod/releases/download/predictor-ds41-starw1-v2/hotrod-predictor-ds41-starw1-v2.bin
-echo "3e27dbab99643d7bc3f6cf72d5a7a28b5cd3a4ca6625c4d4b2a1672a75d5def9  $P" | sha256sum -c -   # must say OK; delete the file if not
-```
-
-<div align="justify">
-
-**The config** `strata-ds41.json` (the ring and stand-ins are switched on here; everything above follows from them):
-
-</div>
-
-```json
-{
- "exe": "/path/to/Strata-HotRod-ds/build-dsv41/strata-dsv41",
- "args": ["--pack", "/mnt/nvme/strata-data/packs/ds41v", "--max-context", "262144", "--eos", "1",
-          "--vision", "on", "--dspark", "auto"],
- "cwd": "/path/to/Strata-HotRod-ds",
- "tokenizer": "/mnt/nvme/strata-data/packs/ds41v/tokenizer",
- "model_name": "deepseek-v4.1-flash",
- "arch": "deepseek41",
- "engine_ready_s": 3600,
- "env": {"DS4_RING": "32", "DS4_RING_PIN": "1", "STRATA_STANDIN": "1"},
- "answer_room": false,
- "reasoning_budget_tokens": 0
-}
-```
-
-<div align="justify">
-
-- `"answer_room": false` and `"reasoning_budget_tokens": 0`: no limit but the context (otherwise DeepSeek's thinking
-  stops at 32,768 tokens and a client's cap keeps a quarter for the answer).
-- `--vision off` (or leaving out `--mmproj` when packing) gives text only, and today the faster setup (see the known issue).
-- **Run** it as Qwen, in the same memory limit, from `Strata-HotRod-ds` with `$PY serve/server.py --engine strata --config strata-ds41.json`. The first start at a new context size
-  learns its VRAM reserve; if it prints `ring: off (... would not fit)`, start it once more.
-- **On your own PC** it fits itself to the machine as Qwen does (above); its learned files sit in the pack folder
-  (`standin-tune.txt`, `vram-reserve.txt`, `mask-learn.bin`, `standin-learn.bin`, `hotrod-predictor.bin`) - when you move a
-  pack to another PC, delete all but `hotrod-predictor.bin`. The learned mask and the look-ahead's weighting are on by default
-  with the stand-ins (`"DS4_MASK": "0"` turns the mask off); stand-in learning and balance are opt-in.
-
-</div>
-
 ## Using it
 
 <div align="justify">
 
-Any OpenAI-compatible client works with **`http://127.0.0.1:8095/v1`** and your API key:
+Any OpenAI-compatible client works with **`http://127.0.0.1:8080/v1`** and your API key:
 
 </div>
 
 ```bash
-curl http://127.0.0.1:8095/v1/chat/completions \
+curl http://127.0.0.1:8080/v1/chat/completions \
   -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \
   -d '{"model":"strata","temperature":1.0,"top_p":0.95,"max_tokens":300,
        "messages":[{"role":"user","content":"Name the three largest cities in India."}]}'
@@ -621,9 +779,12 @@ Every option: [docs/DETAILS.md](docs/DETAILS.md) (upstream's reference; it cover
 <div align="justify">
 
 - Any other graphics card, any AMD card, Windows, macOS or another Linux.
-- Any other model or size (Q2_0, IQ2_XS, IQ3_XXS, Coder, Swift, Unsloth's files).
+- Any other model (DeepSeek-V4.1 is on the ds-v41 branch), or other quantizations of Qwen4 than the two measured
+  (Unsloth UD-Q4_K_XL and the GSQ-RCO IQ3_XXS build).
 - Several requests at once.
+- Any other model or size (Q2_0, IQ2_XS, IQ3_XXS, Coder, Swift, Unsloth's files).
 - Two graphics cards beyond one community run (2x RTX 3060 12 GB, issue #2: the peer tier, +2 to +4 tok/s decode, long-prompt reads 25-30% faster; see docs/SECOND_GPU.md).
+- Qwen4-35B-A3B on any card other than the reference PC, or with other quantizations (the smaller-PC figures are a simulation, see [Qwen4](#qwen4-35b-a3b)).
 - A prompt that fills the whole 262K window on the reference PC (the longest served here: 114K tokens; a community run served 196K in the 262K window on 64 GB, issue #2).
 
 </div>
@@ -680,8 +841,7 @@ attribution is [CITATIONS.md](https://github.com/sangharshadhyeta/Strata-HotRod/
 
 ### Models
 
-Qwen3.8-Flash-Next by the Qwen team, compressed by ISTA-DASLab; DeepSeek-V4.1-Flash and the GSQ-RCO quantisation named in
-the DeepSeek section. Each model keeps its own license.
+Qwen3.8-Flash-Next by the Qwen team, compressed by ISTA-DASLab. Qwen4-35B-A3B by the Qwen team, quantised to UD-Q4_K_XL by Unsloth. Each model keeps its own license.
 
 ### Prior art and papers
 
@@ -742,8 +902,7 @@ supporting evidence and not a proof of the rule used here.
   noise at inference and treats the result as an ensemble, again without training.
 - **Elbow routing** ([2608.04401](https://arxiv.org/abs/2608.04401)): a training-free rule that uses fewer experts when the
   router is confident (7.6 of 8 on average on one small model, within 0.33 points of accuracy). It spends exactness where the
-  router weight is large, as the stand-in budget does. Our own check on this model found the router's weight spread too wide
-  for it to prune anything here (mean 9.99 of 10 experts).
+  router weight is large, as the stand-in budget does.
 - **C3PO** ([2504.07964](https://arxiv.org/abs/2504.07964)): re-mixes the routing weights of a pretrained MoE per sample at
   test time and reports accuracy gains, so a model's routing choices are not fixed points.
 - **HOBBIT** ([2411.01433](https://arxiv.org/abs/2411.01433)): mixed-precision expert offloading. It scores each expert by
@@ -761,7 +920,6 @@ supporting evidence and not a proof of the rule used here.
   relaxation) against a block-output reconstruction loss on calibration text. RCO allocates a fixed budget (bits per layer or
   expert, or experts kept) by optimising the allocation against the model's own calibration loss, with the weights themselves
   left untouched. `STRATA_LAYER_SENS` borrows only RCO's idea of spending a fixed budget unevenly across layers, using a
-  measured per-layer error map instead of RCO's gradient-based search, and the engine's per-layer learning (`STRATA_LAYER_LEARN`) now measures that error itself from the work it does anyway, so each layer settles on its own skip threshold (0.078-0.169 on Qwen; the cost of a skip rises 3-5 times from the middle layers to the last twelve). GSQ's idea of choosing the rounding against block-output reconstruction on calibration text, and RCO's of spending a fixed budget unevenly, are what the data-aware low-rank copies (`STRATA_LOWRANK`, 4-bit factors fitted against the layer's own activations) borrow; the copies are opt-in and not shown to beat skipping in the engine. Details and the measured coherence: [docs/HOTROD-DETAILS.md](docs/HOTROD-DETAILS.md#what-the-per-layer-learning-settled-on-qwen38-flash-next-iq3_s-23-nov-2026).
-
+  measured per-layer error map instead of RCO's gradient-based search, and the engine's per-layer learning (`STRATA_LAYER_LEARN`) now measures that error itself from the work it does anyway, so each layer settles on its own skip threshold. GSQ's idea of choosing the rounding against block-output reconstruction on calibration text, and RCO's of spending a fixed budget unevenly, are what the data-aware low-rank copies (`STRATA_LOWRANK`, 4-bit factors fitted against the layer's own activations) borrow; the copies are opt-in and not shown to beat skipping in the engine.
 </div>
 </details>

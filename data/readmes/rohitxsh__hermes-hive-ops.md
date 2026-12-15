@@ -2,7 +2,7 @@
 
 [![checks](https://github.com/rohitxsh/hermes-hive-ops/actions/workflows/checks.yml/badge.svg)](https://github.com/rohitxsh/hermes-hive-ops/actions/workflows/checks.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Hermes Agent v1.0.0](https://img.shields.io/badge/Hermes%20Agent-v1.0.0-6f42c1.svg)](https://github.com/NousResearch/hermes-agent)
+[![Hermes Agent v1.0.2](https://img.shields.io/badge/Hermes%20Agent-v1.0.2-6f42c1.svg)](https://github.com/NousResearch/hermes-agent)
 
 **An opinionated operations kit for [Hermes Agent](https://github.com/NousResearch/hermes-agent).** It turns a vanilla
 Hermes install into an always-on team of agents on a small Linux VM: several profiles behind one gateway (Discord),
@@ -153,7 +153,7 @@ Drop a patch once its upstream fix is in the Hermes release you run (each patch'
 - `restart-idle` (while it waits for an idle moment it pauses new Kanban claims so running work drains, and restores them after the restart, on give-up and after a crash)
 - `consult`
 - `my-messages`
-- `quota` (`quota-status`, `automode`; `quota-status --gate --claude-code` and `--gate --codex-cli` check the subscription only and also hold a new coding run while `max_coding_runs` detached runs (default 3) are running, so a quota reset doesn't start every parked coding card at once; the quota guard pauses scheduled work once the subscriptions are used up, unless a profile's `quota-caps.json` has `"paid_api_fallback": true` and its fallback chain ends in pay-per-use `openai-api`/`anthropic` entries: then work continues on those keys, so set hard spend limits on them)
+- `quota` (`quota-status`, `automode`; `quota-status --gate --claude-code` and `--gate --codex-cli` check the subscription only and also hold a new coding run while `max_coding_runs` detached runs (default 3) are running, so a quota reset doesn't start every parked coding card at once; the quota guard pauses scheduled work once the subscriptions are used up, unless a profile's `quota-caps.json` has `"paid_api_fallback": true` and its fallback chain ends in pay-per-use `openai-api`/`anthropic` entries: then work continues on those keys, so set hard spend limits on them; `~/agents/quota-caps.json` sets a machine's caps (`five_hour`, `weekly`, `all_modes`, `wrap_margin`, and `track`, the providers whose usage is handled at all: others run until they refuse), and `~/.hermes/quota-switch.json` `{"demote": {"provider": "claude", "threshold": 95, "profiles": ["*"]}}` moves that subscription behind the next provider in each profile with paid fallback on while it is at or over the threshold, for a no-model job running `quota-switch` every 5 minutes)
 - `approval-notify` (`kanban-approval-health.py`, run by the self-check: reports a Kanban approval prompt still unanswered after 15 minutes while the exact admitted run holds its claim, read-only and never printing the prompt; `test_kanban_approval_health.py`)
 - `issues`
 - `kanban-github` (mirrors the team's Kanban work cards into GitHub issues on a Projects (v2) board and back: one issue per card with owners, a week milestone, Status and a "Waiting on" field; people's comments, closing and owner/label/week changes on GitHub are copied onto the card and wake its agent; owners and week are set only when an issue is first linked, so people's edits win; no card ids or VM paths reach GitHub; config `~/agents/kanban-github/config.json`, one no-model cron job)

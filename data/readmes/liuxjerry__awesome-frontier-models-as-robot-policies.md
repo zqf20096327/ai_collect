@@ -1,6 +1,6 @@
 # Awesome Frontier Models (LLMs / VLMs) as Robot Policies [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-![entries](https://img.shields.io/badge/entries-274-blue?style=flat-square) ![newest](https://img.shields.io/badge/newest%20entry-2026--12--10-green?style=flat-square) ![license](https://img.shields.io/badge/license-CC0--1.0-lightgrey?style=flat-square)
+![entries](https://img.shields.io/badge/entries-282-blue?style=flat-square) ![newest](https://img.shields.io/badge/newest%20entry-2026--12--11-green?style=flat-square) ![license](https://img.shields.io/badge/license-CC0--1.0-lightgrey?style=flat-square)
 
 > **Can a general-purpose frontier model (GPT, Claude, Gemini, Qwen…) *be* the robot policy, and if so, what is left for the learned System 1?**
 >
@@ -28,13 +28,13 @@
 <a id="latest-updates"></a>
 ## 📰 Latest updates
 
+- **2026-12-15** · ➕ [starRoboEval](#starroboeval), [Lento 1.0](#lento), [PLAMI](#plami), [Thinker-RSI](#thinker-rsi), [VTA (Visual Thought Action)](#vta), [SimpleUAV](#simpleuav), [Sim-to-Real WSP](#wsp-sim2real), [ETA0-27B (OpenETA)](#eta0) · ✏️ [Harness VLA](#harness-vla), [RoboVerify](#roboverify) · starRoboEval runs GPT-6-Astra with one prompt across 14 simulation benchmarks with simulator internals walled off, and it falls below the published reference on 11 of 12, including 20.0% vs 68.9% on RoboDojo. · <sub>27 candidates screened</sub>
 - **2026-12-13** · ➕ [RoboEden](#roboeden), [LoopROS](#loopros), [BodyHarness](#bodyharness), [REVEAL](#reveal-inhand), [PhysHow](#physhow), [The Vase Test](#vase-test), [PACE](#pace-embodied-priors), [Robot Intelligence Index](#robot-intelligence-index), [State of Robot VLA/WAM Research at ICLR 2027](#vla-iclr-2027-state) · ✏️ [Six Easy Tasks (SET)](#six-easy-tasks) · PhysHow turns written how-to guides into verified simulation tasks on which frontier agentic policies reach at most 28.9% success, while GPT-6.3 Astra posts the first successes on Six Easy Tasks (2 of 120, all on the bottle task). · <sub>35 candidates screened</sub>
 - **2026-12-12** · ➕ [PhAIL](#phail), [PyRUA-Coder 1.0](#pyrua-coder), [Steer-S1](#steer-s1), [OpenSauce](#opensauce), [AgentDexSpan](#agentdexspan), [ALTER (Learn, Then Edit)](#alter-learn-then-edit), [APE](#ape-progress-estimation), [Hy-Embodied-Apexio-1.0](#hy-embodied-apexio), [Six Easy Tasks (SET)](#six-easy-tasks) · ✏️ [FlashRUA](#flashrua) · PhAIL, a real-robot benchmark on 289 DROID tasks, puts zero-shot GPT-6.2 Astra (81.1%) ahead of every VLA and world-action model, while every autonomous system stays at or below 37% on multi-step tasks. · <sub>31 candidates screened</sub>
 - **2026-12-11** · ➕ [silos-0](#silos-0), [Robot Daily Exam (RDE)](#robot-daily-exam), [MobileRUA](#mobilerua), [PyRUA-Dex](#pyrua-dex), [Dataset as Policy (DaP)](#dataset-as-policy), [SpecRUA](#specrua), [RoboLive / Latent2Target](#robolive), [CaP-Safe](#cap-safe), [Phycoder / SPARK](#phycoder), [EDIT](#edit-weight-space), [RoboExam](#roboexam), [RoboEscape (dual-system)](#roboescape-dual) · ✏️ [FlashRUA](#flashrua) · TabTabTab's silos-0, an off-the-shelf GPT-6.1 Sol driving analytic motion tools with no trained weights, now tops the RoboLab-120 leaderboard at 89.2% (1,070/1,200), ahead of AMP1's 86.0%. · <sub>38 candidates screened</sub>
 - **2026-12-10** · ➕ [Robota-RSI](#robota-rsi), [Kinex](#kinex), [PhysGuide](#physguide), [PreFlight](#preflight), [AgentMimic](#agentmimic), [SyncWorld](#syncworld), [LoopVLN](#loopvln), [AgentHOI](#agenthoi), [Code as DAgger](#code-as-dagger), [HexaShell + VLA Monitor hybrid](#hexashell-vla-monitor), [Patch, Don't Retrain](#patch-dont-retrain), [FlashRUA](#flashrua) · Robota-RSI has a coding agent self-improve one shared robot harness with weights fixed, raising Claude Opus 5.5 from 9.1% to 49.4% on 34 RoboDojo configurations and GPT-6.2 Astra from 40.0% to 65.3% when transferred unchanged. · <sub>23 candidates screened</sub>
 - **2026-12-09** · ➕ [Thinking Faster (bicycle G1)](#thinking-faster), [CARIO](#cario), [ToaSt (Touch as a State)](#toast-touch-as-state), [R²SI](#r2si), [RUAcc-3D](#ruacc-3d), [EVA (sparse planning)](#eva-sparse-planning), [RoboShadow](#roboshadow), [RoboDeliberator](#robodeliberator), [e2RUA](#e2rua), [PhysicalHarm](#physicalharm), [SHARD](#shard-jailbreak), [RoboMetriX](#robometrix) · 🏁 [Thinking Faster (bicycle G1)](#thinking-faster) (added) · Thinking Faster changes only the clock: Claude Opus 5.5 rides a simulated bicycle slalom with time frozen (5 of 9) but never in real time, while its written-and-practiced controllers beat PPO on held-out rides (122 vs 95 of 126). · <sub>33 candidates screened</sub>
 - **2026-12-08** · ➕ [BennuFork (Sprout-and-Graft)](#bennufork), [Genie Master-Harness](#genie-master-harness), [Cléo (robot-dev agent)](#cleo-robot-dev), [SpecMotion](#specmotion), [RoboWild](#robowild) · BennuFork's forked coding agents write frozen RoboDojo controllers that call no model at inference and self-test at 86.4 / 81.0% (official board 80.09 / 73.38%), showing frontier compute can move from inference to development time. · <sub>19 candidates screened</sub>
-- **2026-12-07** · ➕ [Ember-0 (XDOF)](#xdof-ember-0) · XDOF's Ember-0 real-robot benchmark scores ten frontier models on 16 bimanual tasks; GPT-6.2 Astra leads at 41.2% overall task success, with no VLA baseline. · <sub>12 candidates screened</sub>
 - <sub>Older: [data/changelog.json](data/changelog.json)</sub>
 
 ## Contents
@@ -43,14 +43,14 @@
 - [🏁 Milestones](#milestones)
 - [📊 Leaderboards: who measured what](#leaderboards)
 - [🗂️ At a glance: what sits below the frontier model?](#at-a-glance)
-- [🎯 Frontier Model as Direct Policy](#direct) (17)
+- [🎯 Frontier Model as Direct Policy](#direct) (18)
 - [🧑‍💻 Agentic & Code-Writing Policies](#agentic) (45)
-- [🎛️ Frontier Model over a Learned System 1 / System 0](#orchestrated) (41)
-- [📈 Getting Better Without Weight Updates](#self-improving) (45)
-- [⚡ Making It Fast & Cheap](#fast) (19)
-- [🧠 The Incumbent: Dual-System VLAs](#dual-system) (18)
+- [🎛️ Frontier Model over a Learned System 1 / System 0](#orchestrated) (43)
+- [📈 Getting Better Without Weight Updates](#self-improving) (46)
+- [⚡ Making It Fast & Cheap](#fast) (21)
+- [🧠 The Incumbent: Dual-System VLAs](#dual-system) (19)
 - [📊 Benchmarks & Evaluation Reports](#benchmarks) (55)
-- [🔍 Analyses, Critiques & Reproducibility](#critiques) (13)
+- [🔍 Analyses, Critiques & Reproducibility](#critiques) (14)
 - [🗺️ Surveys, Essays & Perspectives](#perspectives) (16)
 - [🏛️ Foundations (pre-2025)](#foundations) (5)
 - [Legend](#legend) · [Maintenance](#how-this-list-is-maintained) · [Related lists](#related-lists) · [Contributing](#contributing) · [Citation](#citation)
@@ -103,9 +103,11 @@
 | Direct policy | GPT-6.1 Sol (medium effort) | frontier: direct | **70.7%** | same 15-task subset, 10 eps/task; + SyncWorld imagination 67.3%, + oracle previews 69.3%; not the full 120-task eval | Yang et al. (SyncWorld) | [SyncWorld](#syncworld) |
 | Astra — Orchestrated | GPT-6 Astra + Cosmos3-Nano-Policy | frontier over System 1 | **66.5%** | 5 seeds/task | NVIDIA (Astranomy) | [Astranomy](#astranomy) |
 | Astra — Direct (EEF) | GPT-6 Astra | frontier: direct | **66.3%** | 5 seeds/task | NVIDIA (Astranomy) | [Astranomy](#astranomy) |
+| Unconstrained agent (Lento's harness) | GPT-6 Astra (low effort) | frontier: agentic | **63.89%** | same harness and seeds as the Lento row, low reasoning effort | Zhang et al. (Lento) | [Lento 1.0](#lento) |
 | PyRUA-Coder 1.0 | Qwen3.8-27B (distilled from GPT-6 Astra traces + GRPO) | open model: post-trained agentic | **61.2%** | unseen benchmark, 120 tasks x 2 seeds (240 episodes); SFT only 52.5%; base model in same harness 20.0% | Si et al. (PyRUA-Coder) | [PyRUA-Coder 1.0](#pyrua-coder) |
 | TG-WGI-RSI (X-Humanoid) | VLA | learned System 1 | **61.0%** | 1830 / 3000, 25 eps/task; leaderboard Score 75.1; new entry (RFM track), best learned policy on the board as of 2026-12-12 | RoboLab leaderboard | [RoboLab](#robolab) |
 | SenseNova-RoboRSI | GPT-6-Astra (Max; board metadata: Codex with the SenseNova RoboRSI interface) | frontier: self-improving | **57.1%** | 685 / 1200, 10 eps/task; leaderboard Score 69.9 | RoboLab leaderboard | [Embo-Harness](#embo-harness) |
+| Lento 1.0 | Qwen3.8-27B (SFT on sim trajectories, open) | open model: post-trained agentic | **55.50%** | authors' harness, zero-shot (no RoboLab data in training), three seeds; episodes per task not stated | Zhang et al. (Lento) | [Lento 1.0](#lento) |
 | FLUX-mimic-x | WAM | learned System 1 | **54.6%** | 1638 / 3000, 25 eps/task; leaderboard Score 67.4; new entry | RoboLab leaderboard | [RoboLab](#robolab) |
 | Direct policy + SyncWorld imagination | GPT-6.1 Sol (low effort) | frontier: direct | **51.3%** | 15-task subset, 10 eps/task (77/150); oracle simulator previews 62.0%; not the full 120-task eval | Yang et al. (SyncWorld) | [SyncWorld](#syncworld) |
 | Lakeside | LWM | learned System 1 | **51.0%** | 1531 / 3000, 25 eps/task; leaderboard Score 65.3 | RoboLab leaderboard | [RoboLab](#robolab) |
@@ -153,6 +155,7 @@
 | uni-robot-agent (rerun) | GPT-6.2 Astra (xhigh) | frontier: agentic | **73.81% SR** | same 84 episodes, RGB only; USD 5.31 per episode | Gao et al. (Kinex) | [Kinex](#kinex) |
 | LEAP-Harness | Claude Opus 5.5 | frontier: agentic | **73.8% SR** | 42 tasks, one seed, 10 episodes per task (420); leaderboard baselines not rerun | Fan et al. (LEAP) | [LEAP (Lean-as-Policy)](#leap-lean-as-policy) |
 | BennuFork* | frozen code written by coding agents (not named); 0 LLM/VLM calls at inference | frontier-developed code | **73.38% SR · Score 80.09** | official leaderboard agent track, Avg. (w/o Open); starred: 'Instruction-routed task-specific skills, controllers, and action graphs' | RoboDojo leaderboard (contributed by RoboScience) | [BennuFork (Sprout-and-Graft)](#bennufork) |
+| HarnessVLA* | not stated on the board (closed-source planner) + VPP2 WAM | frontier over System 1 | **71.81% SR · Score 76.85** | official leaderboard agent track, Avg. (w/o Open), added 2026-12-14; starred: hardcoded official step limits guiding chunk selection, and task-routed pre-evaluation memory and raw action recipes from seed-0 exploration with native-success feedback | RoboDojo leaderboard (contributed by RPent Team) | [Harness VLA](#harness-vla) |
 | Boundary-Aware Policy Learning | Claude Opus 5.5 (high) + boundary-trained π0.5 | frontier over System 1 | **69.2%** | 26 Generalization/Memory/Open-vocabulary tasks only, 10 episodes per task; Harness VLA (VPP2) 40.8% under the same subset | Fang et al. (Boundary-Aware) | [Boundary-Aware Policy Learning](#boundary-aware-policy) |
 | Harness² | GPT-6 Astra (xhigh) + agent-trained skills (built by Claude Opus 5.5) | frontier: self-improving | **69.0% SR** | 8 fine-grained tasks only, 165 episodes per task (seeds 0–2); best previous per-task leaderboard result 38.5%; Astra direct control 0% | Li et al. (Harness²) | [Harness²](#harness-squared) |
 | Robota-Harness (direct transfer) | GPT-6.2 Astra (high); harness learned with Claude Opus 5.5 | frontier: self-improving | **65.3% SR · task score 0.717** | 34-configuration subset, not the official 42-task eval: 27 of 42 tasks kept after the authors' physics review + 7 randomized variants = 34 configurations, 10 episodes each (340); layouts seen during development; native success criteria; no Astra-specific RSI; Astra without harness 40.0% / 0.474 | NVIDIA (Robota-RSI) | [Robota-RSI](#robota-rsi) |
@@ -175,6 +178,7 @@
 | Robota-Harness | Claude Opus 5.5 | frontier: self-improving | **49.4% SR · task score 0.549** | 34-configuration subset, not the official 42-task eval: 27 of 42 tasks kept after the authors' physics review + 7 randomized variants = 34 configurations, 10 episodes each (340); layouts seen during development; native success criteria; pretrained harness 38.5%; Opus without harness 9.1% / 0.117 | NVIDIA (Robota-RSI) | [Robota-RSI](#robota-rsi) |
 | InteractVLA | VL agent + steerable VLA | frontier over System 1 | **48.62%** | with recursive self-improvement | Zhao et al. | [InteractVLA](#interactvla) |
 | SEEK (10 attempts) | GPT-6 Astra (xhigh) | frontier: self-improving | **48.0% SR · Score 54.4** | 42 tasks, 50 evaluation episodes per task after 10 evolution attempts; no carryover 19.7% SR · 27.0 | Guan et al. (SEEK) | [SEEK](#seek) |
+| Thinker-RSI (RGB-D review, before RSI) | GPT-6 Astra (high) + π0.5 + Thinker-WM | frontier over System 1 | **45%** | 10-task subset × 10 trials (100), not the official eval; ≤60 Astra calls per episode; standalone VLA 25%, direct Astra control 13% | UBTECH (Thinker-RSI) | [Thinker-RSI](#thinker-rsi) |
 | Steer-S1 (S2+S1) | GPT-6 Astra (xhigh) + Steer-S1 | frontier over System 1 | **42.0% SR · Score 57.50** | same 10-task, 50-case subset; 0.89M tokens and 18.7 min per episode | Yu et al. (Steer-S1) | [Steer-S1](#steer-s1) |
 | GR00T 2 SFT + RL (standalone) | world action model | learned System 1 | **40.8% SR** | layout bank 0, same protocol as the agentic rows; SFT alone 35.2% (official three-bank 35.5%) | NVIDIA (GR00T 2) | [GR00T 2 (Agentic)](#gr00t-2-agentic) |
 | No harness (PEAR prompt, per-arm EEF actions) | GPT-6.2 Astra (high) | frontier: direct | **40.0% SR · task score 0.474** | same 34-configuration subset, 340 episodes, local reproduction | NVIDIA (Robota-RSI) | [Robota-RSI](#robota-rsi) |
@@ -194,6 +198,7 @@
 | π0.5 (expert demonstrations only) | π0.5 | learned System 1 | **25.7% SR · Score 28.5** | same 6-task subset × Clean/Random, seed-2 layouts, 25 episodes per task and condition; 100 expert trajectories per task and condition, 20k updates | Zhou et al. (Code as DAgger) | [Code as DAgger](#code-as-dagger) |
 | ManipISA | Qwen3.8-Flash-Next (xhigh, open) | open model: agentic | **24.60% SR · Score 29.80** | full 42 tasks × 3 seeds; CPS $0.6509; uni-robot-agent with same model 25.00% (published) | Ye et al. (ManipISA) | [ManipISA](#manipisa) |
 | LLM as policy | GPT-6 Astra | frontier: direct | **22.48% SR · Score 28.97** | official 50 eps/task | Zhang et al. | [LLM as Policy on RoboDojo](#robodojo-astra) |
+| Native GPT-6-Astra Policy (starRoboEval) | GPT-6 Astra (high) | frontier: direct | **20.00% SR · Score 26.4** | 42 tasks × 5 layouts (210 episodes; one errored case counted as failure); native numeric actions, same prompt on 14 benchmarks, simulator internals walled off; score mean over 209 scored cases | StarVLA Community (starRoboEval) | [starRoboEval](#starroboeval) |
 | ORA (original) | DeepSeek-V4.1-Flash (low effort, open) | open model: agentic | **11.1% SR · Score 14.9** | same 252 cells and aggregation as the tool-layer row | Zhou et al. (RUAcc-3D) | [RUAcc-3D](#ruacc-3d) |
 | pi0.5 (native, frozen checkpoint) | pi0.5 | learned System 1 | **10.00%** | authors' matched run, same 54 configurations x 10 episodes = 54/540; not an official leaderboard evaluation | Meituan (PreFlight authors) | [PreFlight](#preflight) |
 | LLM as policy | DeepSeek-Flash | frontier: direct | **1.92% SR** | 10 eps/task | Zhang et al. | [LLM as Policy on RoboDojo](#robodojo-astra) |
@@ -309,6 +314,7 @@
 | direct EEF | Gemini-4 Argon | frontier: direct | **43%** | best effort level | Espinola et al. | [Frontier models on LIBERO-10](#libero10-frontier) |
 | No harness (PEAR prompt, EEF actions) | Claude Opus 5.5 (high) | frontier: direct | **56% (28/50)** | LIBERO-Long 10 tasks x 5 unseen initial states, USD 4 budget, official step limits; Opus 5.5 + Robota-Harness 80% (40/50) | NVIDIA (Robota-RSI) | [Robota-RSI](#robota-rsi) |
 | Phycoder (from zero) | Phycoder (RL-trained Qwen3.8-27B) | RL-trained open model: direct | **47.5%** | LIBERO-Long; RL-trained open model emitting 6-DoF waypoint chunks; held-out initial states disjoint from training; trained jointly on all 40 LIBERO tasks; trial counts not reported | Phycoder authors (Tsinghua / Manifold AI) | [Phycoder / SPARK](#phycoder) |
+| Native GPT-6-Astra Policy (starRoboEval) | GPT-6 Astra (high) | frontier: direct | **26.0% (13/50)** | LIBERO-Long 10 tasks × 5 initial states; benchmark-native numeric actions, up to five controls per call, no benchmark-specific tuning | StarVLA Community (starRoboEval) | [starRoboEval](#starroboeval) |
 
 > 6 models × 3 effort levels, 1,800 episodes total; only the top two are quoted in the abstract.
 
@@ -384,6 +390,10 @@
 
 | Work | Date | Frontier model | Role | Below it | Eval | Judged by |
 |---|---|---|---|---|---|---|
+| [Lento 1.0](#lento) | 2026-12-11 | Qwen3.8-27B (base of Lento, SFT), GPT-6 Astra (low effort, same-harness comparison) | agentic / code | analytic (IK / waypoints / scripted) | sim+real | each benchmark's success check (sim); real-robot trials audited by the authors |
+| [PLAMI](#plami) | 2026-12-11 | Claude Opus 5.5 (Claude Code, adaptive thinking), Claude Opus 4.6 (RoboVoLo), GPT-6.2 Astra (agent ablation), Qwen3.8-27B (agent ablation) | orchestrator | frozen learned policy | sim+real | simulator success signals hidden from the agent (sim); human evaluator with partial credit (real) |
+| [Thinker-RSI](#thinker-rsi) | 2026-12-11 | GPT-6 Astra (S2, high reasoning effort) | orchestrator | frozen learned policy | sim+real | benchmark success checks (sim); task criteria on UBTECH Walker C1 (real) |
+| [Sim-to-Real WSP](#wsp-sim2real) | 2026-12-11 | Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.1, Claude Fable 5.2 | self-improving | trained by the agent | sim+real | Robosuite success checks (sim); goal tolerances measured on Spot (real) |
 | [PyRUA-Coder 1.0](#pyrua-coder) | 2026-12-10 | GPT-6 Astra (teacher), Qwen3.8-27B (student: SFT + GRPO), GPT-6.1 Sol / GPT-6.2 Astra (perception ablation) | agentic / code | analytic (IK / waypoints / scripted) | sim+real | benchmark success checks (success if the check holds at any step within budget, PEAR's protocol); the check is hidden from the policy during RL; real-world repeated trials judged by the authors from video of the final state |
 | [OpenSauce](#opensauce) | 2026-12-10 | gpt-6.1-sol (high reasoning effort, Codex), DeepSeek V4.1 Flash (open-weight, adaptation only) | agentic / code | analytic (IK / waypoints / scripted) | sim+real | simulator native success signal; on the real NERO robot the experimenter judges success (only full-task success counts); development stops at first success, reported SR is from independent test trials of the frozen program |
 | [ALTER (Learn, Then Edit)](#alter-learn-then-edit) | 2026-12-10 | GPT-6 Astra (high reasoning effort, Codex CLI) | orchestrator | trained by the agent | sim | LIBERO simulator success predicate on 600 held-out episodes per method (stricter gripper-release check gives the same conclusions where applied); held-out set never visible to the agent; agent's own practice rollouts only for selection |
@@ -439,6 +449,7 @@
 | [SCAR](#scar) | 2026-12-01 | GPT-6 Astra (real robot) | agentic / code | analytic (IK / waypoints / scripted) | sim+real | native RoboDojo task checker (sim); real judge not stated |
 | [GigaEvo-Robotics](#gigaevo-robotics) | 2026-12-01 | GPT-6 Astra (high; recorded BEHAVIOR radio run), Claude Opus 5.5 (medium; radio reference profile), coding-agent model for other campaigns not stated | self-improving | analytic (IK / waypoints / scripted) | sim+real | benchmark evaluators using privileged simulator state (sim); physical outcomes counted by the authors, with operator-supervised attempts for RoboChemist |
 | [InSync](#insync) | 2026-12-01 | Qwen3.5-4B (RL-trained planner), Gemma-4-E4B-it (RL-trained planner, EB-ALFRED), GPT-6-Astra (reference, EB-ALFRED), GPT-5.6 (reference, EB-ALFRED) | orchestrator | frozen learned policy | sim | benchmark success checkers (RoboLab, LIBERO-PRO, EmbodiedBench); rule-based world-state verifier only shapes training reward |
+| [ETA0-27B (OpenETA)](#eta0) | 2026-12 | Qwen3.8-27B (base of ETA0-27B, full fine-tune), Kimi K3.1 Pro (same-harness LIBERO comparison), GPT-6 Astra / GPT-6.1 Sol (cited from PEAR, different harness) | direct | analytic (IK / waypoints / scripted) | sim+real | not stated (authors' OpenETA-Harness; timeouts count as failures) |
 | [HexaShell](#hexashell) | 2026-11-30 | GPT-6.2 Astra, GPT-6 Astra, Claude Opus 5.5 (real robots) | agentic / code | analytic (IK / waypoints / scripted) | sim+real | RoboDojo simulator checker (official leaderboard); the README's other results are the developers' own runs |
 | [RoboVerify](#roboverify) | 2026-11-30 | DeepSeek-V4.1-Flash (snapshot 1017), GPT-6 Astra | direct | frozen learned policy | sim+real | sim: each suite's native task predicates restricted to the interrupted subgoal (failure episodes proposed automatically and confirmed by human review); real: a human operator against written per-task success criteria |
 | [RoboMATCH (MATCH)](#robomatch) | 2026-11-30 | GPT-6 Astra | direct | analytic (IK / waypoints / scripted) | sim | RoboDojo native environment score (stage-transition rubric 0–100, normalized to 0–1), 'independent of the model's self-assessment'; subtask switching is declared by the model |
@@ -466,6 +477,7 @@
 | [SOLVE](#solve) | 2026-11-25 | GPT-6 Astra, GPT-6.1 Sol, Gemini 4 Argon | direct | analytic (IK / waypoints / scripted) | sim+real | RoboDojo / RoboLab simulator checkers; real-robot judge not stated |
 | [SEEK](#seek) | 2026-11-25 | GPT-6 Astra, GPT-6.2 Astra, Claude Opus 5.5 | self-improving | analytic (IK / waypoints / scripted) | sim+real | RoboDojo task score and strict SR; real robot: operator scores each episode with predefined rules |
 | [Skeptic](#skeptic) | 2026-11-25 | Qwen3.8-27B | self-improving | analytic (IK / waypoints / scripted) | sim | simulator task-completion predicate; skill admission also checks an independent verifier agent |
+| [SimpleUAV](#simpleuav) | 2026-11-25 | Qwen3.6-35B-A3B (default), Qwen3-VL-8B, Qwen3-VL-4B | direct | analytic (IK / waypoints / scripted) | sim | benchmark success radius (20 m UAV-ON, 3 m AerialDojo-200K) |
 | [MARGIN](#margin) | 2026-11-24 | Claude Opus 5.5 | self-improving | analytic (IK / waypoints / scripted) | sim | benchmark success check (LIBERO-Pro / LIBERO-90 / Robosuite) on held-out and fresh seeds; acceptance uses development seeds only |
 | [Next-Manip](#next-manip) | 2026-11-24 | GPT-6 Astra (medium), GPT-6 Luna (Decisions API, classifier) | orchestrator | frozen learned policy | sim+real | benchmark native success criteria (sim); real: recorded operator labels |
 | [Atomic Policy](#atomic-policy) | 2026-11-24 | gpt-6-astra, gemini-3.8-flash, claude-opus-5.5, gemini-2.5-flash, Qwen3-VL-235B | orchestrator | frozen learned policy | sim+real | benchmark success checks (sim); real: task score from completed grasp/place steps (scorer not stated) |
@@ -486,23 +498,4 @@
 | [SuperNav-1.5](#supernav-1-5) | 2026-11-23 | GPT-5.6-terra (high reasoning effort), KIMI-k3-256k (ablation), GLM-5.3-flash (ablation), GPT-6.1-sol (embodied QA) | agentic / code | analytic (IK / waypoints / scripted) | sim+real | benchmark metrics in simulator (SR/SPL, 1 m threshold); real robot qualitative only |
 | [Contact Harness](#contact-harness) | 2026-11-22 | GPT-6 Astra, Claude Fable 5.1, Claude Fable 5.2 | direct | analytic (IK / waypoints / scripted) | sim+real | task-specific success criteria (real: insertion counts only at the mechanical limit; judge not named); sim: task checks, Write judged by a person (VLA Write runs judged by GPT-6 Astra) |
 | [Waddle-1](#waddle-1) | 2026-11-20 | a set of cloud LLMs (not named) | orchestrator | frozen learned policy | real | Robocurve human grader (not blinded) |
-| [TRIP (Tripwire)](#trip-tripwire) | 2026-11-20 | GPT-6.1-sol, GPT-6 Astra, Claude Opus 5.5, Qwen3.5-9B (tripwire VLM) | orchestrator | frozen learned policy | sim+real | RoboCasa365 task check + geometric capsule-box human-contact check (sim); task outcome with no contact with the person (real) |
-| [NavRSI](#navrsi) | 2026-11-20 | GPT-6-Astra, GPT-6-Luna, GPT-5.6-Sol, GPT-6.1-Terra, GPT-6.1-Sol, GPT-6.2-Sol, GPT-6.2-Astra, Claude Sonnet-5, Claude Opus-5, Claude Opus-5.5, Claude Fable-5, Claude Fable-5.2, Gemini-3.8-Flash, Gemini-4-Hydrogen, Qwen3.7-Flash, Qwen3.8-Flash, Qwen3.8-27B | self-improving | none | sim+real | VLN-CE standard metrics in simulator (NE/OSR/SR/SPL); real-world judging not stated |
-| [Embodied-Harness](#embodied-harness) | 2026-11-20 | GPT-6 Astra | self-improving | analytic (IK / waypoints / scripted) | sim+real | benchmark success checks (RoboTwin 2.0, RoboSPA, RMBench); real-world judging not stated |
-| [EvoTER](#evoter) | 2026-11-20 | gpt-6.1-sol | self-improving | frozen learned policy | sim+real | 'externally evaluated task outcome' (RoboCasa365 checker in sim); real-world judge not stated |
-| [EmbodyAgent](#embodyagent) | 2026-11-19 | Astra Medium (black-box teacher), Qwen3.5-9B (student) | agentic / code | none | sim | LIBERO BDDL success predicate |
-| [RoC](#reasoning-on-call) | 2026-11-19 | GPT-6.1 Sol (xhigh), FastWAM (low-level) | orchestrator | frozen learned policy | sim+real | — |
-| [UniCraft](#unicraft) | 2026-11-19 | GPT-6 Astra, Gemini 3.8 Flash, DeepSeek-V4.1-Flash, transfer: GPT-6.1 Sol, GPT-6.1 Terra, MiniMax M3.1 Flash | self-improving | analytic (IK / waypoints / scripted) | sim | native benchmark success checks |
-| [A²-VLA](#a2-vla) | 2026-11-19 | GPT-6 Astra | orchestrator | jointly trained | sim+real | task-specific success criteria (simulated retargeting checks; real-robot judge not stated) |
-| [InteractVLA](#interactvla) | 2026-11-17 | vision-language agent | orchestrator | frozen learned policy | sim | benchmark checkers |
-| [Gemini 4 Hydrogen](#gemini-4-hydrogen) | 2026-11-17 | Gemini 4 Hydrogen (gemini-4-hydrogen) | agentic / code | — | real | — |
-| [ForceHarness](#forceharness) | 2026-11-16 | GPT-6 Astra, GPT-6.1 Sol, Claude Fable 5.2 | agentic / code | analytic (IK / waypoints / scripted) | sim+real | human operator (real); ForceBench public evaluator; HiddenPhys code check on final state |
-| [ATLAS](#atlas) | 2026-11-13 | Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, GPT-6.2 Astra, Qwen3-VL-32B | orchestrator | frozen learned policy | sim+real | authors |
-| [PEAR / RURL](#pear-rurl) | 2026-11-13 | open-weight 27B reasoning model (RL-trained) | direct | analytic (IK / waypoints / scripted) | sim+real | — |
-| [Reins](#reins) | 2026-11-12 | GPT-6.1 Sol, GPT-6 Astra, Claude Opus 5.5 | agentic / code | analytic (IK / waypoints / scripted) | real | — |
-| [ACE-CaP-0](#ace-cap-0) | 2026-11-12 | coding agent (development time only) | self-improving | analytic (IK / waypoints / scripted) | real | — |
-| [H2E](#h2e) | 2026-11-12 | LLM planner (teacher) + 8B VLA (student) | self-improving | trained by the agent | sim | benchmark |
-| [silos-0](#silos-0) | 2026-11-08 | GPT-6.1 Sol (high reasoning effort, API-hosted) | direct | analytic (IK / waypoints / scripted) | sim | RoboLab native task scoring (simulator checker), run by the RoboLab leaderboard; MolmoSpaces oracle success |
-| [AMP1](#amp1) | 2026-11-06 | Claude Opus 5.5 (main real-world), Gemini 4 Argon, 13 models incl. 6 open-weight | agentic / code | analytic (IK / waypoints / scripted) | sim+real | benchmark checkers (sim); experimenters (real) |
-| [DiMuRe](#dimure) | 2026-11-03 | DeepSeek V4.1 Flash (terminal replanning) | agentic / code | analytic (IK / waypoints / scripted) | sim | LIBERO-Disturb task checks |
-| [uni-robot-agent](#democratizi
+| [TRI

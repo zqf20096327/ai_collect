@@ -2,187 +2,85 @@
 
 # ⚡ ZeroToken Skill
 
-**让 Agent 用最少的 token 做最准的事**
+**让 AI 编程助手少读无关代码，少做重复调用，把 token 留给分析和验证。**
 
-> ⚔️ **先谋后动，军无二令 —— 省 token 是效率，尉缭子是秩序。**
->
-> 💬 **用不完，根本用不完，妈妈再也不用担心我缺 token 了。**
-
-[![Version](https://img.shields.io/badge/version-1.18.0-blue.svg)]()
+[![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-GPL--3.0-green.svg)](LICENSE)
-[![Author](https://img.shields.io/badge/author-phoenixlucky-orange.svg)]()
 [![CI](https://github.com/phoenixlucky/zerotoken-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/phoenixlucky/zerotoken-skill/actions/workflows/ci.yml)
 
-</div>
-
-> **ZeroToken Skill** 是一套为 AI Agent 设计的**提示词纪律规范**——在不降低回答准确性的前提下，压缩无效上下文、无效解释、无效工具调用和无效输出。
->
-> 它解决的核心问题是：Agent 在任务中经常过度读取、过度思考、过度输出，导致一次对话消耗成千上万不必要的 token。本 Skill 通过一套可执行的**模式决策表 + 行为约束 + 工具链策略**，让 Agent 在每一个任务环节都有明确的"省 token 行为准则"。
->
-> 🎯 **目标：** 用最精准的提示，做最少的往返，产最精炼的结果。
->
-> ✅ **适用于：** Reasonix / Codex CLI / OpenCode / Hermes / Cline 等主流 Agent 工具。一次学习，全平台受益。
-
-<div align="center">
-
-<img src="assets/zerotoken-banner.webp" alt="ZeroToken Skill 概览" width="900">
+[ClawHub](https://clawhub.ai/phoenixlucky/zerotoken-skill) · [使用示例](references/examples.md) · [完整规则](SKILL.md) · [更新日志](CHANGELOG.md)
 
 </div>
 
----
+ZeroToken 是一套给 AI 编程助手用的工作规则。比如排查一次测试失败，助手先从报错行找到相关函数和测试。如果问题涉及公共接口，就继续检查调用方。如果证据已经够用，就停止搜索，着手修复和验证。
 
-## 目录
+**你决定回答要多详细，改动的影响范围决定要检查什么。** 即使你只要一句结论，助手也应完成项目要求的检查，并说明哪些检查没能运行。
 
-- [安装](#-安装)
-- [能力一览](#-能力一览)
-- [任务模式速查](#-任务模式速查)
-- [平台集成](#-平台集成)
-- [文档地图](#-文档地图)
-- [延伸阅读](#-延伸阅读)
-- [核心原则（一句话版）](#-核心原则一句话版)
-- [Agent 预设](#-agent-预设)
-- [The King Skills](#-the-king-skills)
+## 快速开始
 
----
+如果你的助手支持从链接安装技能，可以直接发送下面这句话。
 
-## 🔌 安装
+```text
+安装这个技能 https://clawhub.ai/phoenixlucky/zerotoken-skill
+```
 
-| 方式 | 操作 |
-|------|------|
-| **AI 助手安装（推荐）** | 直接对助手说：`安装这个技能 https://github.com/phoenixlucky/zerotoken-skill`（或 ClawHub 源 `https://clawhub.ai/phoenixlucky/zerotoken-skill`） |
-| **远程 Skill 仓库引用** | `install-source --source https://github.com/phoenixlucky/zerotoken-skill`（或 `--source https://clawhub.ai/phoenixlucky/zerotoken-skill`） |
-| **手动载入** | 克隆仓库，将本目录作为 Skill 载入，入口为 [`SKILL.md`](SKILL.md) |
+也可以手动克隆仓库，把整个 `zerotoken-skill` 目录放入助手的技能目录，入口是 [SKILL.md](SKILL.md)。
 
-> 📦 分发双端：GitHub（源码）+ ClawHub（发布包）。详见 [`references/publishing-clawhub.md`](references/publishing-clawhub.md)（仅维护者）。
+```sh
+git clone https://github.com/phoenixlucky/zerotoken-skill.git
+```
 
----
+支持自动加载的助手可在编程、调试、项目分析、文件处理和日志审查时启用技能。日常聊天和创作默认跳过。也可以点名调用，试试下面的请求。
 
-## 📋 能力一览
+> 用 zerotoken-skill 审查当前 Git 差异。只找可能改变行为的地方，给出文件、行号和触发条件。不要修改文件。
 
-根据请求特征与系统环境，ZeroToken Skill 自动匹配**七种任务模式**。每种模式都有专属的**工具链**、**输出格式**和 **token 预算策略**：
+> 用 zerotoken-skill 排查这份日志里第一次超时的原因。详细解释事件顺序，标出时间戳，区分已确认的事实和推测。
 
-| 模式 | 一句话概括 | Token 成本 |
-|------|-----------|:----------:|
-| **A. 💬 简单问答** | 直接回答，不跑工具 | 🔵 极低 |
-| **B. 🔧 代码小改** | 定位 → 读 → 精准改 → 最小验证 | 🟢 低 |
-| **C. 📦 多文件任务** | 短计划 → 分批加载 → 按步推进 | 🟡 中 |
-| **D. 📚 大资料总结** | 要点 + 证据位置，不逐段复述 | 🟠 中高 |
-| **E. 🏗️ 重大架构调整** | 诊断根因 → 确认方案 → 增量迁移 | 🔴 高（但可控） |
-| **F. 🖥️ Windows/PowerShell 环境适配** | 系统参数自动识别保存 + 15 条陷阱规则 + 脚本工具，Windows 系统自动启用 | 🟢 低 |
-| **G. 🐧 POSIX 标准工作流** | Linux/macOS 自动启用：sh/bash 工具链，不套用 PowerShell 规则 | 🔵 极低 |
+## 2.0 如何选择读取范围
 
-> 平台环境由 `python scripts/detect_env.py` 自动识别（`SKILL.md` 中的 F/G 模式），无需用户声明语言或平台。
+助手先按任务选择起点，遇到新证据再调整范围。运行环境单独判断，同一类任务在 Windows、Linux 和 macOS 上都适用。
 
----
+| 任务 | 从哪里开始 | 什么时候继续查 |
+|---|---|---|
+| A · 简单问答 | 根据已知信息直接回答 | 事实不确定或需要核实来源 |
+| B · 局部修改 | 定位目标函数和相关测试 | 涉及公共接口、多个调用方或验证失败 |
+| C · 多文件任务 | 按依赖分批修改和回归 | 同类问题反复出现，需重新评估架构 |
+| D · 长文档与日志 | 搜索错误、日期和关键数字，保留原文位置 | 证据冲突或缺少上下文 |
+| E · 重大重构 | 诊断根因、比较方案、分步迁移 | 每次切换前核对调用方和影响范围 |
 
-## 🧩 任务模式速查
+**环境适配**　Windows 使用 PowerShell（F），重点处理中文编码和命令兼容性。Linux 和 macOS 使用 POSIX 工具链（G）。助手优先读取当前环境信息，缺少 Python 时仍可使用核心规则。只读或没有终端时，助手会说明哪些操作和验证受限。详见[宿主能力映射](references/tool-mapping.md)。
 
-| 模式 | 典型信号 | 行为要点 | 不做什么 |
-|------|---------|---------|---------|
-| **A. 简单问答** | 定义查询、翻译、短建议 | 从已加载上下文/内置知识提取，1-3 句直接回答 | ❌ 不搜索代码库 ❌ 不加客套话 |
-| **B. 代码小改** | 单文件 bug、配置调整、重命名 | ripgrep 定位 → 只读命中行附近 → 精准改 → 最小验证 | ❌ 不写长计划 ❌ 不重构无关代码 |
-| **C. 多文件任务** | 新增功能、常规重构、接口变更 | 3-5 步短计划，一次加载 2-3 个文件，改一批验一批 | ❌ 不一次性加载所有文件 ❌ 不超 5 步 |
-| **D. 大资料总结** | 长文档、日志、PR 差异 | 只标记关键信息，输出「要点 + 证据位置」 | ❌ 不逐段复述 ❌ 不加无关评语 |
-| **E. 重大架构调整** | 反复同类 bug、架构不匹配 | **唯一必须先确认方案再执行**：诊断根因 → 2-3 方案 → 增量迁移 | ❌ 不跳过影响面评估 ❌ 不做不可逆大改 |
-| **F. Windows/PowerShell** | `detect_env.py` 报 Windows | 按保存的系统参数选 PowerShell，含特殊符号/中文的写入走 Python 脚本 | ❌ 不在 Windows 用 bash ❌ 不用 `Add-Content` 写中文 |
-| **G. POSIX** | `detect_env.py` 报 Linux/macOS | sh/bash（macOS 默认 zsh），不套用 F 模式规则 | ❌ 不套用 PowerShell 规避规则 |
+## 可选的跨会话记忆
 
-> 完整行为定义、工具链与输出模板见 [`SKILL.md`](SKILL.md)；E 模式迁移手册见 [`references/refactor-playbook.md`](references/refactor-playbook.md)。
+如果每次打开项目都要重新查找测试入口，可以保存一个已验证的标签，例如 `pytest`。下次助手会先核对项目配置和当前权限，再决定是否沿用。
 
----
+在本仓库根目录运行以下命令可查看项目标签。查看其他项目时，先进入目标项目根目录，再把脚本路径换成已安装的 `zt.py` 绝对路径。
 
-## 💻 平台集成
+```sh
+python scripts/zt.py memory show
+```
 
-| 宿主 | 强化方向 |
-|------|---------|
-| **⚡ Reasonix** | 原生 Skill 引擎、请求特征自动匹配模式、按模式限制工具调用范围 |
-| **🤖 Codex CLI** | 提示词纪律、先搜索后局部读取、只返回结果+验证+注意 |
-| **🦾 Cline** | A-G 决策表约束读取深度、停止条件明确、结论先行输出 |
-| **🔧 OpenCode** | 行为可预期、避免全仓扫描、短计划分批执行、减少无效往返 |
-| **🧠 Hermes** | 降低每次 instruct 的 token 消耗、无装饰输出、system prompt 一次性注入 |
-| **🌐 openclaw（ClawHub）** | Skill 分发与版本托管，同一套规范跨平台复用 |
-
----
-
-## 📖 文档地图
-
-**文档分层：** `SKILL.md` 是常驻核心（决策表 + 原则 + 输出格式，≤14KB）；细节按需读取
-`references/` 下的参考文档——这样加载时不为当前任务用不到的内容付 token。
-
-**`SKILL.md`（常驻核心）**
-
-- 📐 **快速决策表** — 按请求类型匹配模式与工具链
-- 🧭 **核心原则（8 条）** — 先分类再预算、压缩提示词、先检索后阅读（ripgrep）、先给结果、不复述、plan 只写顶层步骤、设置停止条件、先识别环境再选 Shell
-- ⚔️ **AI 编程总纲（尉缭子十原则）** — 权限边界、单一指令、责任明确、执行一致
-- 📝 **精准提示词模板** — 目标 → 输入 → 约束 → 输出 → 预算
-- 🔄 **任务模式要点 (A-G)** — 每种模式的首轮行为
-- ⚡ **ZeroToken 强化模式 & 退出条件** / 🛡️ **质量底线**
-
-**`references/`（按需读取）**
-
-| 文档 | 内容 |
-|---|---|
-| [`windows-powershell.md`](references/windows-powershell.md) | F 模式：15 条已知陷阱 + 脚本工具表 + 推荐工作流 + 安全读写模板 |
-| [`refactor-playbook.md`](references/refactor-playbook.md) | E 模式：根因诊断 → 影响面 → 方案确认 → 增量迁移 → 收尾 |
-| [`ripgrep.md`](references/ripgrep.md) | 文件检索：rg 命令卡、输出收窄、退出码、无 rg 时的降级 |
-| [`search.md`](references/search.md) | 搜索资料规范：仅用已注册工具、显式授权桥、数据外发提示、禁用行为 |
-| [`tool-mapping.md`](references/tool-mapping.md) | 工具名跨宿主映射、宿主 verification 循环、plan/todo 注册行为 |
-| [`publishing-clawhub.md`](references/publishing-clawhub.md) | 维护者手册：C1-C6 发布陷阱 + 固定发布时序 |
-
-**其他目录**
-
-- 📜 **`docs/unicode-encoding-spec.md`** — Unicode 安全编码规范 15 条 + 项目执行细则
-- 🛠️ **`scripts/` 工具集** — `zt.py`（统一入口：`zt.py help` / `zt.py check`）, `detect_env.py`, `safe_io.py`, `detect_gbk_contamination.py`, `batch_edit.py`, `fix_encoding.py`, `verify_output.py`, `audit_encoding.py`, `audit_skill.py`, `bump_version.py`, `init_env.ps1`
-
----
-
-## 📚 延伸阅读
-
-以下内容在 `SKILL.md` / `references/` / `docs/` 有完整定义，此处只给入口，避免双份事实源：
-
-- 📝 **精准提示词模板** — [SKILL.md「精准提示词模板」](SKILL.md#-精准提示词模板)
-- ⚔️ **AI 编程总纲（尉缭子十原则）** — 完整十原则与 System Prompt 总纲见 [SKILL.md「AI 编程总纲」](SKILL.md#-ai-编程总纲尉缭子十原则)
-- ⚡ **ZeroToken 强化模式** — 更激进的压缩规则见 [SKILL.md「ZeroToken 强化模式」](SKILL.md#-zerotoken-强化模式)
-- 🚫 **何时退出 ZeroToken** — 教学/头脑风暴/深度研究自动切详尽模式，见 [SKILL.md「何时不使用 ZeroToken」](SKILL.md#-何时不使用-zerotoken)
-- 🔍 **搜索资料规范** — 已注册工具优先、抓取工具兜底，见 [`references/search.md`](references/search.md)
-- 🧭 **文件检索（ripgrep）** — `rg -l` 定范围 → `rg -n` 拿行号 → 局部读，见 [`references/ripgrep.md`](references/ripgrep.md)
-- 📜 **Unicode 安全编码规范** — 文本统一 UTF-8（`.ps1` 例外带 BOM），见 [`docs/unicode-encoding-spec.md`](docs/unicode-encoding-spec.md)
-
----
+项目标签和全局标签分开保存，有效期为 7 天。项目路径、关键配置或系统环境变化会使相关标签失效。记忆仅接受预定义标签，禁止保存日志、命令原文和敏感信息。详见[标签清单与清理方法](references/memory.md)。
 
 ## 🔑 核心原则（一句话版）
 
-| # | 原则 | 含义 |
-|:-:|------|------|
-| 1 | **先分类，再预算** | 接到请求先确定模式，再分配 token |
-| 2 | **压缩提示词** | 用最短的精确描述代替长段落 |
-| 3 | **先检索后阅读** | `rg -l` 定范围 → `rg -n` 取行号 → 只读命中附近 |
-| 4 | **先给结果** | 结论先行，细节随后 |
-| 5 | **不复述** | 不重复用户已说的内容 |
-| 6 | **plan 只写顶层步骤** | 避免 bullet 子步骤被 todo 系统注册为独立待办项 |
-| 7 | **设置停止条件** | 已定位目标、必要调用方和验证方式后即停止搜索，不重复读取未变化的文件 |
-| 8 | **先识别环境，再选 Shell** | 命令行任务先跑 `detect_env.py` 保存系统参数，再按平台选 PowerShell / POSIX shell |
+| # | 原则 | 实际做法 |
+|---|---|---|
+| 1 | 按影响范围分配精力 | 先解决最小可验证问题，风险增加时扩大检查。 |
+| 2 | 明确目标 | 提取输入、约束和验收条件，只追问会影响结果的信息。 |
+| 3 | 局部读取 | 已知位置直接读，未知位置先检索，再看命中处附近。 |
+| 4 | 结果先行 | 先说结论，再给证据、验证结果和剩余风险。 |
+| 5 | 避免重复 | 省去原样复述，保留用户要求的细节。 |
+| 6 | 按需计划 | 简单任务直接做，复杂任务先理清依赖。 |
+| 7 | 及时停止搜索 | 找到目标、相关调用方和验证方法后，复用未变化的内容。 |
+| 8 | 先确认环境 | 根据当前系统、工具和权限选择执行方式。 |
 
----
+## 验证范围与开发文档
 
-## 🤖 Agent 预设
+首轮评测面向 **Codex、Claude Code 和 DeepSeek Harness**。CI 在 Windows、Linux 和 macOS 上检查脚本、编码、文档和打包清单。真实助手的自动触发率、任务成功率和 token 节省幅度仍待对照评测，实验步骤见[评测指南](https://github.com/phoenixlucky/zerotoken-skill/blob/main/benchmarks/rubric.md)。
 
-针对 OpenAI 兼容接口（含 Codex、OpenCode、Hermes 等）的预设配置位于 [`agents/openai.yaml`](agents/openai.yaml)，可直接导入使用。
+- **查找代码与资料** · [ripgrep 命令卡](references/ripgrep.md) · [外部资料检索](references/search.md) · [重构手册](references/refactor-playbook.md)
+- **处理环境问题** · [Windows 与 PowerShell](references/windows-powershell.md) · [Unicode 编码规范](docs/unicode-encoding-spec.md)
+- **维护技能** · [助手预设](agents/openai.yaml) · [检查工具](scripts/zt.py) · [ClawHub 发布指南](references/publishing-clawhub.md)
 
----
-
-## 👑 The King Skills
-
-[**The King Skills**](https://phoenixlucky.github.io/theKingSkills/) 是一个 AI Agent Skill 索引网站，收集热门且好用的 AI Agent Skill，指导各种 AI Agent 快速一键安装配置。
-
-- 🌐 **网站地址：** https://phoenixlucky.github.io/theKingSkills/
-- 📂 **覆盖范围：** 10 大分类，持续收录优质 Skill
-- 🚀 **目标：** 让用户像安装 App 一样安装 AI Agent Skill
-
----
-
-<div align="center">
-
-**⚡ 少即是多 — Less is More**
-
-</div>
+更多 AI 助手技能见 [The King Skills](https://phoenixlucky.github.io/theKingSkills/)。

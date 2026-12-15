@@ -55,7 +55,7 @@ skills/
 - **Pages** — Create, read, update, archive pages with full property support
 - **Databases** — Query with filters, create schemas, manage entries
 - **Blocks** — Add and manage page content (paragraphs, headings, lists, code, etc.)
-- **Comments** — Read and create comments on pages
+- **Comments** — List a page's open threads, reply, edit, resolve and reopen them
 - **Files** — Upload images and attachments to pages, properties, icons/covers, and comments
 - **Users** — List workspace users and integrations
 
@@ -111,6 +111,8 @@ pnpm build
 # Link globally
 pnpm link --global
 ```
+
+The `notion` binary is `bin/notion.js`, which loads `dist/cli.js`. If `dist/` or `node_modules/` is deleted, it prints the rebuild command (`pnpm install && pnpm build`) instead of a Node stack trace.
 
 ### Requirements
 - Node.js 22.12+
@@ -259,6 +261,30 @@ notion page edit <page_id> --dry-run --at 3 --delete 1          # Preview withou
 ```
 
 ---
+
+## 💬 Comment Threads
+
+```bash
+notion comment threads <page_id> --llm         # every open thread on the page
+notion comment reply <discussion_id> -t "Done" # -m for Markdown, --dry-run
+notion comment update <comment_id> -t "Fixed"  # only comments this integration created
+notion comment list --page <page_id>           # comments on the page itself (or <id>, --block <id>)
+notion comment resolve <discussion_id...>      # also: reopen; --dry-run (needs Notion MCP sign-in)
+```
+
+`comment threads` walks every block of the page (tables, toggles and nested lists included) and groups the open comments by `discussion_id`. Each thread carries its block id and type, the block text as anchor, the exact commented text (`quote`) for inline comments, and each message with author, date and text. Threads on deleted blocks are marked `block_deleted` (`deleted_block` in `--llm`): Notion keeps them open, but the page does not show them. Output as text, `--llm` or `--json`.
+
+Comments hang off blocks, so the page needs one request per block, about 400 requests for a 400-block page. Requests run in parallel (`--concurrency`, default 3) under the client's 3 requests/second limit, Notion's documented average, so a 400-block page takes about two and a half minutes.
+
+**Resolving and reopening go through Notion's hosted MCP server.** The REST API has no endpoint for it ([list comments](https://developers.notion.com/reference/list-comments) returns only open comments), but Notion MCP has `notion-set-discussion-resolved` ([reference](https://developers.notion.com/guides/mcp/tools-comments-reference)), on Business and Enterprise plans. MCP takes a user sign-in, not the integration token:
+
+```bash
+notion mcp login     # once: OAuth in the browser, stored in ~/.config/notion/mcp.json (mode 600)
+notion mcp status
+notion mcp logout
+```
+
+Or set `NOTION_MCP_TOKEN` to an MCP token a workspace owner creates with **New MCP token** in the Developer portal. The access token is refreshed on its own; a refresh token lasts at most 180 days.
 
 ## 📎 Files & Attachments
 
@@ -878,7 +904,8 @@ Exposes 14 tools: `search`, `page_get`, `page_create`, `page_update`, `db_query`
 | **Pages** | `page get`, `page create`, `page update`, `page archive`, `page read`, `page write`, `page edit`, `page property` |
 | **Databases** | `db get`, `db query`, `db create`, `db update` |
 | **Blocks** | `block get`, `block list`, `block append`, `block update`, `block delete` |
-| **Comments** | `comment list`, `comment create`, `comment get` |
+| **Comments** | `comment threads`, `comment list`, `comment get`, `comment create`, `comment reply`, `comment update`, `comment resolve`, `comment reopen` |
+| **MCP sign-in** | `mcp login`, `mcp status`, `mcp logout` |
 | **Files** | `file upload`, `file import`, `file attach`, `file list`, `file get` |
 | **Users** | `user me`, `user list`, `user get`, `user resolve-guests` |
 | **Export** | `export page`, `export db` |
@@ -959,7 +986,7 @@ git describe --tags --exact-match          # confirm you're on the release tag
 npm publish                                # prepublishOnly runs the build
 ```
 
-`files` in `package.json` limits the tarball to `dist/`, `README.md`, and `LICENSE` — `npm pack --dry-run` shows exactly what ships. Run `pnpm test` before publishing; there is no CI gate on publish.
+`files` in `package.json` limits the tarball to `bin/`, `dist/`, `README.md`, and `LICENSE` — `npm pack --dry-run` shows exactly what ships. Run `pnpm test` before publishing; there is no CI gate on publish.
 
 ---
 

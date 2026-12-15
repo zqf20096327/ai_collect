@@ -55,6 +55,21 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
 - **End-of-meeting re-transcription** with a more accurate model and a fixed language (the
   interface language by default): no more French/English mix from the live pass.
 - **Speakers**: identified at the end of the meeting ("Speaker 1, 2…"), and renamable.
+- **Speaking time** (Transcript tab): each speaker's share and the total, worked out on your
+  computer from the sentences' times. Until the speakers are told apart at the end of the meeting:
+  you against the others. Asides, echoes and silences do not count; when two people talk at once,
+  that moment is split between them. It follows a renamed speaker, a deleted sentence and the
+  re-transcription; no AI call, nothing sent anywhere, shown for confidential meetings too, and not
+  in the summary, the exports or `steno mcp`.
+- **Correct a sentence by hand** once the meeting is over (Transcript tab, pencil): search, exports,
+  `.steno` files and a new summary read the correction; the transcribed text can be restored, the
+  end-of-meeting re-transcription never undoes it, and the word you fixed can be added to the
+  vocabulary in one click.
+- **Edit the summary by hand** (Summary tab, « Modify »): your text is saved as a new version, and the
+  agent's versions stay in the history; « Restore this version » makes an earlier one current again, as
+  a copy. Exports, the copy for chat and mail, `.steno` files and `steno mcp` read the edited text.
+  « Regenerate » asks before it replaces your edits. The decisions and actions tables do not change with
+  an edit yet.
 - **Import a recording**: an audio or video file (WAV, MP3, M4A/AAC, MP4/MOV, OGG/Opus, FLAC…)
   becomes a meeting: "Import a recording…" in the Meetings window, or drop the file on it, or
   `steno import <file>`. Title, date, project, confidentiality and context are asked first;
@@ -64,6 +79,20 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   cannot be redone, an import can): Sténo says so, and you start it again after the meeting. The file is neither copied nor changed, and no summary is written
   until you ask. On Linux, Opus and a few other codecs need `ffmpeg` (`sudo apt install ffmpeg`;
   the package does not install it). On macOS, FLAC in Ogg and WebM/Matroska are not supported.
+- **Import a transcript** made by another tool: WebVTT (`.vtt`), SubRip (`.srt`), text (`.txt`,
+  one `Name: sentence` per line, times optional) or Markdown (`.md`, kept as the meeting's notes; a
+  « Transcript » section in it is read as the transcript). "Import a transcript…" in the Meetings
+  window, or drop the file on it, or `steno import <file>`. Speakers keep their names, `Me` is you;
+  the meeting has no audio. A Markdown file whose front matter gives an `id` is imported only once.
+  No summary is written until you ask.
+- **Import many transcripts at once, or your Granola history** (experimental): a folder of
+  transcript files (sub-folders included), such as the Markdown files Granola export tools write,
+  or the CSV file Granola sends from Settings → Profile → "Generate CSV" (title, date, attendees,
+  your notes and Granola's summary as the meeting's notes, the transcript when the export has it).
+  The folder icon in the Meetings window lists what was found and lets you pick, or drop the
+  `.csv` on the window, or `steno import <folder or export.csv>`. Notes already imported are
+  recognised by their Granola id and skipped. Sténo does not read Granola's own files (encrypted) and
+  does not connect to its service: only what you exported, on your computer.
 - **Play a meeting back** (optional, off by default): turn on "Keep the meeting audio" before or
   while listening (or for every new meeting in Settings → Privacy), then click a sentence of the
   transcript to hear it: play/pause, ±5 s, speed. One compact track (your mic and the call mixed,
@@ -178,6 +207,15 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   or a renamed speaker shows in it. Deleting a meeting or making it confidential deletes its
   extracts, and a confidential meeting has none. Nothing is sent anywhere: you pass the text or
   the file on yourself.
+- **Chapters and suggested extracts**: the summary also splits the meeting into topics, with no
+  extra AI call (same agent, same policy). The transcript then shows a short table of contents and
+  a heading at each chapter; a click jumps to it, and plays from there when the audio is kept.
+  Chapters are in the Markdown and PDF exports of the transcript and in `.steno` files, follow the
+  summary (written again: new chapters; edited by hand: the same ones), and a chapter whose sentence
+  is deleted is gone. The summary also suggests extracts for the moments behind its decisions and
+  actions: "Keep" saves one as an extract, "Dismiss" drops it, and nothing becomes an extract
+  without you. Asides are never in a chapter or a suggestion. A confidential meeting gets chapters
+  only from the local AI, and never a suggested extract.
 - **Share a meeting with another Sténo user**: in a meeting's export menu, "Share as a Sténo
   file…" asks whether the transcript goes in, then saves a `.steno` file (summary with its https
   links to code and tools, decisions, actions with their checks, participants' names and, when
@@ -230,6 +268,22 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   from the command line: `steno export-selection --meetings <id>… | --projects <id>… --out <dir>
   [--transcript] [--password-file <file>]`, `steno import <file>.zip`, `steno meetings delete <id>…
   [--yes]`.
+- **Tags**: give a meeting your own tags ("hiring", "to review"…) under its title, or add and
+  remove one on every selected meeting with the tag button of the Meetings list's selection bar; tags already used are
+  suggested while you type, and case does not make two tags. The Meetings list (Filters) and the
+  Search page show only the meetings with a tag. Tags go in the note vault's `tags` header, in a
+  meeting's `.steno` file (importing it adds the sender's tags, which you can remove), and in `steno
+  mcp`'s `search_meetings` (a `tag` filter). Only you type them: the AI never proposes any. A
+  confidential meeting keeps its tags on this computer and stays out of `steno mcp` and the exports
+  as before.
+- **People**: a participant's name, under a meeting's title or on the Search page, opens their
+  page: their meetings across projects (most recent first), the actions they still owe (late ones
+  first) and the decisions of those meetings. It is gathered on this computer from the calendar
+  guests, the named speakers and the action owners, with no AI call, no photo and no lookup
+  elsewhere. The same name written another way ("L. Martin") is merged by hand with "Same person as
+  another name…", and separated again in one click.
+  Confidential meetings are listed there (the page stays on the computer); `steno mcp` does not
+  give this page.
 - **History**: full-text search, decisions and actions, natural-language questions, and a
   read-only MCP server (`steno mcp`) for your agents, which also exposes projects (status, open
   actions with their checks, standing decisions) and your extracts, and filters every tool by
@@ -520,7 +574,7 @@ in the log (`RUST_LOG=debug`) and every other environment variable Sténo reads:
 | Window | Meetings (summary, transcript, requests, notes, context), Projects, Live, Search, Decisions & actions, Settings · zoom ⌘+ / ⌘− / ⌘0 (Linux: Ctrl) |
 | Voice | "*Hey Sténo, search / check / take a note / summarize / cancel…*", "*Hey Sténo, stop listening*" (French or English; wake word and verbs are configurable) |
 | Shortcuts | ⌃⌥S start/stop · ⌃⌥Space aside (hold) · ⌃⌥N quick note · ⌃⌥M mark this moment in the notes (Linux: Ctrl+Alt+…, or `steno-app --toggle / --aside / --note / --mark` bound in the desktop settings). A shortcut that cannot be registered (taken by another app, misspelled) is reported once by a notification and no longer shown in the menu |
-| CLI | `steno ask "what did we decide about the export?"` · `steno export <id> [--format txt|srt|vtt]` · `steno export <id> --format steno [--transcript] [--password-file <file>] [--out <dir>]` · `steno export-project <id> [--transcript] [--password-file <file>] [--out <dir>]` · `steno import <file>.steno [--project <id>] [--confidential] [--update] [--password-file <file>]` · `steno import <file>.steno --merge-into <meeting id>` · `steno export-selection --meetings <id>… | --projects <id>… --out <dir> [--transcript] [--password-file <file>]` · `steno import <file>.zip [--project <id>] [--confidential] [--update] [--password-file <file>]` · `steno import <recording> [--title <title>] [--date <date>] [--project <id or name>] [--confidential] [--context <text>]` · `steno meetings delete <id>… [--yes]` · `steno doctor` · `steno mcp` · `steno skill install` · every command: [`docs/cli.md`](docs/cli.md) |
+| CLI | `steno ask "what did we decide about the export?"` · `steno export <id> [--format txt|srt|vtt]` · `steno export <id> --format steno [--transcript] [--password-file <file>] [--out <dir>]` · `steno export-project <id> [--transcript] [--password-file <file>] [--out <dir>]` · `steno import <file>.steno [--project <id>] [--confidential] [--update] [--password-file <file>]` · `steno import <file>.steno --merge-into <meeting id>` · `steno export-selection --meetings <id>… | --projects <id>… --out <dir> [--transcript] [--password-file <file>]` · `steno import <file>.zip [--project <id>] [--confidential] [--update] [--password-file <file>]` · `steno import <recording or transcript> [--title <title>] [--date <date>] [--project <id or name>] [--confidential] [--context <text>]` · `steno import <folder or Granola export.csv> [--project <id or name>] [--confidential]` · `steno meetings delete <id>… [--yes]` · `steno doctor` · `steno mcp` · `steno skill install` · every command: [`docs/cli.md`](docs/cli.md) |
 
 `steno ask` exits with 0 only when it printed an answer: 1 when there is none (agent failure,
 request cancelled, timed out), 3 when the request is refused by design (confidential meeting or
@@ -606,7 +660,7 @@ The interface language and the consent message are shared when the file has them
   project) or deleted loses that file; other files in the folder are never touched.
   **Note vault format** (Obsidian and similar, off by default, in the same place): readable names
   that keep a short id, `2026-12-04 Weekly committee [a1b2c3].md`; a YAML header (`date`,
-  `project`, `participants`, `tags`, `duration` in minutes, `steno_id`); optional `[[wikilinks]]`
+  `project`, `participants`, `tags` with the meeting's own tags, `duration` in minutes, `steno_id`); optional `[[wikilinks]]`
   to the project and the participants; actions as tasks (`- [ ] who: what (due)`, `- [x]` once
   done); a decision that replaces an earlier one says so. Renaming a meeting or its project
   rewrites the file under its new name; a confidential or deleted meeting loses its file, found by

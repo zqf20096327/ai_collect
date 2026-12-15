@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.5.4-success" alt="Version 1.5.4">
+  <img src="https://img.shields.io/badge/version-1.5.5-success" alt="Version 1.5.5">
   <a href="https://coveralls.io/github/orneryd/NornicDB?branch=main"><img src="https://coveralls.io/repos/github/orneryd/NornicDB/badge.svg?branch=main" alt="Coveralls Report"></a>
   <a href="https://hub.docker.com/u/timothyswt"><img src="https://img.shields.io/badge/Docker%20Pulls-97.2K%2B-blue" alt="Docker"></a>
   <a href="https://neo4j.com/"><img src="https://img.shields.io/badge/neo4j-compatible-008CC1?logo=neo4j" alt="Neo4j Compatible"></a>
@@ -42,13 +42,13 @@
 
 ### Docker and Homebrew
 
-New persistent stores require an external database password or KMS key. Set
-`NORNICDB_ENCRYPTION_PASSWORD` from your secret manager before using these
-Docker commands. For a disposable plaintext store, explicitly set
-`NORNICDB_ENCRYPTION_MODE=plaintext`.
+New persistent stores use plaintext by default. To require encryption at rest,
+set `NORNICDB_ENCRYPTION=aes-256` and supply `NORNICDB_ENCRYPTION_PASSWORD`
+from a secret manager or configure a KMS key before first startup.
+Existing stores keep their format. See the [encryption guide](docs/operations/fresh-install-encryption.md).
 
 ```bash
-# Homebrew (configure the service's external encryption secret before starting)
+# Homebrew
 brew tap orneryd/nornicdb && brew install nornicdb
 
 # arm64 / Apple Silicon

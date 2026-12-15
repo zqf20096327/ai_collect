@@ -267,7 +267,7 @@ or you start Claude with `tagteam run`, the plugin's hooks step aside, so nothin
 | Gemini CLI | ✅ hook | ✅ hook + MCP | ✅ files + shell | `.gemini/settings.json`, `GEMINI.md` |
 | Antigravity (CLI, App, IDE) | ✅ hook | ✅ hook + MCP | ✅ files + shell | `.agents/hooks.json`, `.agents/mcp_config.json`, `AGENTS.md` |
 | Codex | session hook + rules file | checkpoints with trusted hooks, structured saves via MCP / CLI | CI + status | `AGENTS.md`, `.codex/hooks.json` |
-| OpenCode | rules file | ✅ MCP | CI + status | `AGENTS.md`, `opencode.json` |
+| OpenCode | rules file | ✅ plugin (after each edit) + MCP | CI + status | `AGENTS.md`, `opencode.json`, `.opencode/plugins/tagteam.js` |
 | Cursor | rules file | MCP / CLI | CI + status | `.cursor/rules/tagteam.mdc` |
 | Cline | rules file | MCP / CLI | CI + status | `.clinerules/tagteam.md` |
 | Aider | `/run tagteam resume` | `/run tagteam capture` | CI + status | `CONVENTIONS.md`, `.aider.conf.yml` |
@@ -384,7 +384,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: MHRabea/tagteam-ai@v0.9.5
+      - uses: MHRabea/tagteam-ai@v0.9.6
 ```
 
 The same rule your AI agent was told about at session start is the one your CI checks, so an agent (or a person) can't quietly change a file you protected.
@@ -412,7 +412,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: MHRabea/tagteam-ai@v0.9.5
+      - uses: MHRabea/tagteam-ai@v0.9.6
         with:
           comment: true
 ```

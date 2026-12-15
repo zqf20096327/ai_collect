@@ -11,7 +11,7 @@
 <a href="https://github.com/OrderG-X/dsh-design-studio/releases/latest"><img alt="GitHub release" src="https://img.shields.io/github/v/release/OrderG-X/dsh-design-studio?label=release&amp;color=4D6BFE&amp;style=flat-square"></a>
 <a href="https://www.npmjs.com/package/dsh-design-studio"><img alt="npm" src="https://img.shields.io/npm/v/dsh-design-studio?color=414956&amp;style=flat-square"></a>
 <a href="https://github.com/OrderG-X/dsh-design-studio/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/OrderG-X/dsh-design-studio?label=stars&amp;color=414956&amp;style=flat-square"></a>
-<a href="package.json"><img alt="DSH 0.1, 0.2, 0.3.0-rc.1" src="https://img.shields.io/badge/DSH-0.1%20%C2%B7%200.2%20%C2%B7%200.3.0--rc.1-414956?style=flat-square"></a>
+<a href="package.json"><img alt="DSH 0.1, 0.2, 0.3.x (from 0.3.0-rc.1)" src="https://img.shields.io/badge/DSH-0.1%20%C2%B7%200.2%20%C2%B7%200.3.x-414956?style=flat-square"></a>
 <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-414956?style=flat-square"></a>
 </p>
 
@@ -110,6 +110,10 @@
 
 | 版本 | 变化 |
 | :--- | :--- |
+| [v2.8.13](CHANGELOG.md#v2813) | 第三方客户端的 CSP（`frame-src`）拦住本机 `127.0.0.1` 预览时立刻提示原因并提供「在浏览器里打开」入口（[#50](https://github.com/OrderG-X/dsh-design-studio/issues/50)），首帧超时卡同步补上浏览器打开兜底。 |
+| [v2.8.12](CHANGELOG.md#v2812) | 本机预览首帧迟迟未响应时，不再一直显示骨架屏；等待超时后可手动重试。 |
+| [v2.8.11](CHANGELOG.md#v2811) | 兼容 DSH 0.3.x（从 0.3.0-rc.1 起），保留原有 0.1、0.2 支持。 |
+| [v2.8.10](CHANGELOG.md#v2810) | 修复 DSH 桌面版组件缩略图与详情大图被 403 挡成空白（[#48](https://github.com/OrderG-X/dsh-design-studio/pull/48)，感谢 [@moao96](https://github.com/moao96)），并补齐响应头 `CSP sandbox` 双端防回归校验。 |
 | [v2.8.9](CHANGELOG.md#v289) | 本机悬停动态卡片 **60 ms** 后开始加载实时预览。同批素材共用一次下载和解包，三屏预览跳过完整布局测量。 |
 | [v2.8.8](CHANGELOG.md#v288) | 兼容 **DSH 0.3.0-rc.1**。作品索引读不出时保留原件，导入登记失败可回滚。 |
 | [v2.8.7](CHANGELOG.md#v287) | 普通新会话默认关闭 13 个设计工具和技能。可在插件页打开 **新会话默认启用设计台**，设计模式照常开启。 |
@@ -117,7 +121,7 @@
 
 从 [v2.8.0](CHANGELOG.md#v280) 起，支持无头浏览器配置和侧栏抓图回退。高刷屏连续绘制上限为 60 fps，`lint-design` 静态检查外链、占位内容等问题。
 
-[完整 72 个历史版本](CHANGELOG.md) · [GitHub Releases](https://github.com/OrderG-X/dsh-design-studio/releases)
+[完整 76 个历史版本](CHANGELOG.md) · [GitHub Releases](https://github.com/OrderG-X/dsh-design-studio/releases)
 
 <a id="faq"></a>
 

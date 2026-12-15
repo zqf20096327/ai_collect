@@ -118,7 +118,8 @@ Click any metric for a live panel in the style of Task Manager: usage history, t
 
 ## And more
 
-- **Clipboard history and emoji picker**, Windows shortcuts and a light/dark look that follows Windows.
+- **Clipboard history and emoji picker** in a floating acrylic bar. Press Win+V to browse or search by content, title or source app. Press F2 to name any card and Space to preview it. Pinned cards appear only in the Pinned tab.
+- **Optional AI titles** for new copies use the lightweight model selector from Choose for me. Enable them per PC in Clipboard settings. The provider may receive the source app and a filtered text sample (up to 160 characters), a domain, a filename or image dimensions. Filtering may miss sensitive data. Older items require an explicit request on each card.
 - **Settings › Updates** shows the installed version, a **Check for updates** button and what changed in each version.
 
 ## Updates

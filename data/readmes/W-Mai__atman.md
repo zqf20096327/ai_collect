@@ -365,6 +365,8 @@ atman run examples/edit_and_verify.at --flow edit_and_verify \
 
 ### Routing + lifecycle
 
+When `routes.at` is absent, ordinary routed messages go to `agent`. An existing file defines the entire routing policy, so an empty file or a file without a matching rule and default leaves the message unrouted.
+
 Routed prompts pass message text directly to the selected entry. URL query strings, code, quotes, and multiline pastes do not switch the message into command-argument parsing. See [input routing](docs/input-queue.md#sending-and-routing).
 
 ```atman
@@ -476,11 +478,15 @@ Add `atman acp` as a local external agent. Atman negotiates ACP v1 or v2 with th
 }
 ```
 
+On Unix, a standalone `atman acp` launched with a fresh `HOME` can use the configuration and credentials of the account that installed it. This applies when the executable is in the account’s `.cargo/bin/atman` or `.local/bin/atman` location, the account has `config.toml` or `auth.json` under `.config/atman`, and the current `HOME` has no `.config/atman` directory. An existing directory, even an empty one, or an explicit `ATMAN_CONFIG_DIR` or `XDG_CONFIG_HOME` keeps the configuration separate. Session storage and the `HOME` inherited by tools stay unchanged.
+
 ACP clients can send WAV or MP3 audio, up to 2 MiB of decoded audio per prompt. Select a Chat Completions model whose Atman configuration includes `input_modalities = ["text", "audio"]`. Audio is retained in the original Session and replayed on ACP reconnect.
 
 To run the agent on another machine, set the editor’s Atman arguments to `["acp", "--ssh", "my-host"]`, using an SSH destination from your client configuration. The editor provides project paths on the remote host. Both ACP versions negotiate over the SSH session, and the agent uses the remote Atman configuration and Session store. Set `--remote-atman /absolute/path/to/atman` when a POSIX host’s non-interactive SSH shell cannot find `atman` on `PATH`. Set up SSH authentication and the host key before opening an ACP session.
 
-To continue a running TUI Session from an editor, set the external agent arguments to `["acp", "--attach", "SESSION_UUID"]`. Add `"--flow", "FLOW_UUID"` to select a loaded Flow other than the Session default. The editor uses the Flow’s recorded working directory and existing tools. One ACP editor may attach to a Session at a time. Closing the editor leaves the native host and accepted work running. The same arguments can follow `--ssh HOST` when the TUI runs on the SSH host.
+When an editor resumes or loads an ACP Session that is already open in a local TUI or daemon, `atman acp` connects to the host that owns its original Flow. The working directory must match and the existing MCP configuration stays in place. A resume skips history unless the client requests replay.
+
+To open a running TUI Session explicitly from an editor, set the external agent arguments to `["acp", "--attach", "SESSION_UUID"]`. Add `"--flow", "FLOW_UUID"` to select a loaded Flow other than the Session default. The editor uses the Flow’s recorded working directory and existing tools. One ACP editor may attach to a Session at a time. Closing the editor leaves the native host and accepted work running. The same arguments can follow `--ssh HOST` when the TUI runs on the SSH host.
 
 ## Configuration
 

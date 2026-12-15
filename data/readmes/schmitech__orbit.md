@@ -50,6 +50,10 @@
   If this solves a problem for you, <a href="https://github.com/schmitech/orbit">⭐ star the repo</a> — it's the main signal that tells us (and other people searching for a self-hosted RAG/agent gateway) that ORBIT is worth their time.
 </p>
 
+<p align="center">
+  <strong>Using ORBIT in production?</strong> Add your project with a one-line pull request in the <a href="ADOPTERS.md">adopter list</a>, or share your use case privately through <a href="https://schmitech.ca/contact">our contact form</a>.
+</p>
+
 ## Why ORBIT
 
 An AI gateway, retrieval engine, and agent host in one Apache 2.0 project, with no gated features.
@@ -63,6 +67,8 @@ An AI gateway, retrieval engine, and agent host in one Apache 2.0 project, with 
 | **Real-time decisions** | Get structured choices, yes/no answers, and scores with probabilities for routing, triage, and moderation. |
 | **Your infrastructure** | Self-host on-premises or in a private cloud, including air-gapped deployments with local models. |
 | **Security and operations built in** | SSO, role-based access, PII detection, moderation, quotas, audit logs, and cost estimates, plus an admin UI for day-to-day management. |
+
+ORBIT stores its own data (users, API keys, prompts, chat history, audit logs) in one of three backends: **SQLite** (default), **PostgreSQL**, or **MongoDB**. Pick one with `internal_services.backend.type` in [`config/config.yaml`](config/config.yaml). See the [SQLite](docs/sqlite-schema.md) and [PostgreSQL](docs/postgres-schema.md) schema docs.
 
 | | ORBIT | LiteLLM | Open WebUI | Commercial platforms |
 | :--- | :--- | :--- | :--- | :--- |
@@ -116,25 +122,6 @@ See [who ORBIT is for](docs/ORBIT_AUDIENCE_MATRIX.md) for organization types, ne
   <br />
 </p>
 
-<details>
-<summary><strong>See other examples</strong></summary>
-
-Explore what you can build with ORBIT, from conversations over private data to voice assistants and tool-using agents.
-
-- [Talk to a municipal assistant in real time](https://github.com/user-attachments/assets/9c6530be-1116-4a14-aa82-321448ea5a8d)
-- [Choose AI models and configure model availability per agent](https://github.com/user-attachments/assets/17b2521c-b65a-4717-a842-074bfea9ffb7)
-- [Render music and play MIDI](https://github.com/user-attachments/assets/084024e7-5123-4943-8aa4-38d750332cfa)
-- [Query SQL data through a real-time voice conversation](https://github.com/user-attachments/assets/d1214904-267e-4295-8a0c-246dd37b7e56)
-- [Render Mermaid diagrams in OrbitChat](https://github.com/user-attachments/assets/b7eaf342-bfa5-40cd-8fe4-006a26693ef7)
-- [Chat with Elasticsearch data using an intent retriever](https://github.com/user-attachments/assets/e7fd2834-e438-4ac1-9173-0c0d56ca562b)
-- [Render charts in OrbitChat](https://github.com/user-attachments/assets/66a358b6-6e38-4b8c-8195-022b75f3eea5)
-
-</details>
-
-<p align="center">
-  See something you’d build with ORBIT? <a href="https://github.com/schmitech/orbit">Give the project a ⭐.</a>
-</p>
-
 ## Quick start
 
 <!-- **[Try the ORBIT Sandbox →](https://orbit.schmitech.ca/)** The quickest way to see what ORBIT can do: explore interactive demos in your browser, with no installation or account required. -->
@@ -154,7 +141,7 @@ Choose **one** flavor:
 | **OpenRouter** | `schmitech/orbit-openrouter:latest` | `OPENROUTER_API_KEY` exported in your shell. Free models. |
 | **Cohere** | `schmitech/orbit-cohere:latest` | `COHERE_API_KEY` exported in your shell. |
 
-Each image is also published with a version tag (e.g. `schmitech/orbit-ollama:2.3.0`) if you want to pin to a specific release instead of `:latest`.
+Each image is also published with a version tag (e.g. `schmitech/orbit-ollama:2.3.1`) if you want to pin to a specific release instead of `:latest`.
 
 **Ollama**
 
@@ -233,8 +220,8 @@ See the [Docker guide](docker/README.md#flavor-images-recommended-pull-and-run) 
 **Prerequisites:** Python 3.12+, an internet connection for downloads, and [Ollama](https://ollama.com/) installed and running. If needed, run `ollama serve` in a separate terminal. On Windows, follow the [installation guide](install/windows.md).
 
 ```bash
-curl -LO https://github.com/schmitech/orbit/releases/download/v2.3.0/orbit-2.3.0.tar.gz
-tar -xzf orbit-2.3.0.tar.gz && cd orbit-2.3.0
+curl -LO https://github.com/schmitech/orbit/releases/download/v2.3.1/orbit-2.3.1.tar.gz
+tar -xzf orbit-2.3.1.tar.gz && cd orbit-2.3.1
 ./install/setup.sh --profile default
 
 ollama pull gemma4:e2b
@@ -325,10 +312,6 @@ OrbitChat opens at [http://localhost:5173](http://localhost:5173). See the [exam
 | **Use a client** | [OrbitChat](clients/orbitchat/) · [Realtime Voice](clients/realtime-voice/) · [Node.js SDK](clients/node-api/) · [Python API example](examples/openai-compatible-api/chat_completions.py) |
 
 To understand how ORBIT works, start with [Ask DeepWiki](https://deepwiki.com/schmitech/orbit). Try “How does a chat request get from the API to a retrieval adapter?” and ask follow-up questions about the code. For setup instructions and architecture guides, browse the [documentation index](docs/README.md).
-
-## Who uses ORBIT?
-
-Our [public adopter list](ADOPTERS.md) is new. If your team runs ORBIT in production, please add yourself with a one-line pull request. If you prefer to share your use case privately, use the [Schmitech contact form](https://schmitech.ca/contact).
 
 ## Contributing
 

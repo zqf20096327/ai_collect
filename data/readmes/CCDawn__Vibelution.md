@@ -1,241 +1,221 @@
-<picture>
-  <source media="(max-width: 600px)" srcset="docs/assets/readme/showcase/cover-mobile.zh.svg">
-  <img src="docs/assets/readme/showcase/cover.zh.svg" alt="Vibelution — 让 Agent 协作，让知识延续。你的本地 AI Agent 工作台。" width="1200">
-</picture>
+<h1 align="center"><img src="docs/assets/readme/wordmark.svg" width="100%" alt="Vibelution"></h1>
 
 <p align="center">
-  <a href="https://github.com/CCDawn/Vibelution/actions/workflows/ci.yml"><img src="https://github.com/CCDawn/Vibelution/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License MIT"></a>
-  <a href="https://github.com/CCDawn/Vibelution/releases"><img src="https://img.shields.io/github/v/release/CCDawn/Vibelution" alt="GitHub release"></a>
-  <img src="https://img.shields.io/badge/platform-Windows%20%E6%A1%8C%E9%9D%A2%20%C2%B7%20macOS%2FLinux%20%E6%B5%8F%E8%A7%88%E5%99%A8-lightgrey" alt="Platform: Windows 桌面 · macOS/Linux 浏览器">
+  <strong>在本机组建你的 AI 团队</strong><br>
+  从一个人的代码评审，到一支团队的科研协作。
 </p>
 
 <p align="center">
-  中文 · <a href="README.en.md">English</a><br>
-  <a href="#start">快速开始</a> · <a href="#features">功能导览</a> · <a href="docs/guides/first-conversation.md">第一次对话</a> · <a href="docs/README.md">文档</a><br>
-  Windows 桌面优先的本地 AI Agent 工作台：让 Agent 协作，让知识延续，数据留在本机。
+  <a href="#features">功能导览</a> · <a href="#teams">团队协作</a> · <a href="#research">科研演示</a> · <a href="#start"><strong>快速开始</strong></a> · <a href="docs/README.md">文档</a> · <a href="README.en.md">English</a>
 </p>
 
-<p align="center">
-  为什么做 Vibelution：让日常工作留在本机完成——规划、开发与评审交给各司其职的 Agent，讨论与产物沉淀为可追溯的知识，数据保存在你自己的电脑上。
-</p>
+**Vibelution 是一个本地优先的 AI Agent 工作台。** 你可以先和一个 Agent 读代码、写文档，任务变复杂后，再让不同的 Agent 分别负责规划、开发和评审。每个成员都有自己的模型、工具权限和记忆。
 
-<p align="center">
-  <img src="docs/assets/readme/research-preview.gif" width="880" alt="操作循环演示：在研究画布组织任务，经团队讨论推进，最终沉淀为知识图谱">
-  <br>
-  <em>研究画布 · 团队讨论 · 知识图谱的真实操作循环</em>
-</p>
+下图是一个例子。你让 Agent 给任务看板补一份键盘操作指南。它读了 `TaskBoard.tsx`，在 `keyboard.md` 里写下 Tab、Enter 和 Esc 的用法，还留了一个待验证的问题。关闭详情后，焦点会回到原来的任务吗？评审员可以对照右侧的文件差异，接着验证。
 
-<a id="teams"></a>
-## 一个团队，各司其职
-
-把规划、开发与评审交给不同的 Agent。在同一张画布上查看成员分工，通过群聊和成员消息推进任务，保留讨论与交接记录。
-
-<picture>
-  <source media="(max-width: 600px)" srcset="docs/assets/readme/showcase/team-flow-mobile.zh.svg">
-  <img src="docs/assets/readme/showcase/team-flow.zh.svg" alt="团队分工示意：规划师派发任务给两位开发工程师，两位开发工程师向评审员提审。" width="960">
-</picture>
-
-*依据团队截图整理的分工示意，非产品界面。[查看真实团队画布 ↓](#team-interface)*
+[![工作台示例，左侧选择项目评审 Agent，中间查看工具调用，右侧审查 keyboard.md 的文件差异](docs/assets/readme/workbench-overview.zh.png)](docs/assets/readme/workbench-overview.zh.png)
 
 <a id="features"></a>
-## 从日常对话，到持续协作
 
-| 你想做什么 | 在 Vibelution 中 |
+## 你可以用它做什么
+
+| 场景 | 从这里开始 |
 | --- | --- |
-| [开始对话与编码](#conversation) | 按 Agent 和团队管理会话，查看工具过程与工作区产物。 |
-| [让团队一起工作](#teams) | 明确成员职责，在画布、群聊与成员会话之间协作。 |
-| [让个人助理跟进事务](#personal-assistant) | 梳理日常事务与目标，查看平台状态，并通过授权工具管理 Agent 和会话。 |
-| [把资料留给下一次](#knowledge) | 管理私有记忆与正式知识，按主题浏览并追溯来源。 |
-| [用验证推动改进](#evolution) | 查看基线、候选、复评、审核和版本激活的过程。 |
-| [开展金融研究](#finance) | 在专属工作台组织研究、行情、模拟资产和报告。 |
-| [与虚拟人相伴](#companion) | 在人物场景中对话，为启用插件的 Agent 配置生活与记忆。 |
+| 开发一个功能 | [组织团队](#teams)分配任务，在[对话工作区](#conversation)检查工具调用、文件改动和测试结果。 |
+| 跟进手头的项目 | 问[个人助理](#personal-assistant)哪些任务还在运行、哪些在等你确认。 |
+| 研究一个问题 | 在[研究画布](#research)组织讨论，把结论和原始资料一起存入[知识库](#knowledge)。 |
+| 改进一个 Agent | 在[进化工作台](#evolution)比较基线和候选方案，查看复评结果，再决定是否采用。 |
+| 跟踪公司或行业 | 在[金融研究工作台](#finance)整理行情、财报、研究报告与模拟组合。 |
+| 日常陪伴 | 为启用[虚拟人插件](#companion)的 Agent 配置人物、日程和长期记忆。 |
 
-<a id="start"></a>
-## 开始你的第一次对话
-
-推荐先体验 **Windows 桌面工作台**。准备 Python 3.11+（推荐 3.12）、Node.js 22.12+（24.x 已验证，25+ 暂不支持）、Git 和 VS 2022 生成工具（C++ 工作负载，安装命令见 [Windows 安装指南](docs/guides/install-windows.md)），装完请新开 PowerShell 窗口再执行：
-
-```powershell
-git clone https://github.com/CCDawn/Vibelution.git
-cd Vibelution
-powershell -ExecutionPolicy Bypass -File scripts/install_windows.ps1
-```
-
-1. 打开桌面的 **Vibelution Launcher**，按[模型配置指南](docs/ops/config/INDEX.md)设置服务商、模型和密钥引用。
-2. 进入「对话」，创建或选择一个 Agent，再新建会话。
-3. 发送第一条消息，收到回复后，再尝试文件、工具或团队任务。
-
-[第一次对话 →](docs/guides/first-conversation.md) · [Windows 安装与排错](docs/guides/install-windows.md) · [macOS](docs/guides/install-macos.md) · [Linux](docs/guides/install-linux.md)
-
-除 Windows 桌面工作台外，macOS / Linux 使用浏览器工作台。克隆仓库后在终端执行（同样需要 Python、Node.js 与 Git；便携安装包仍在规划中）：
-
-```sh
-bash scripts/install_posix.sh
-```
-
-[macOS 安装指南](docs/guides/install-macos.md)记录了 2026-09 在 macOS 26（Apple Silicon）实测通过，覆盖依赖安装、前端构建、启动/停止与健康检查。工作台在本机运行；数据与请求去向见[常见问题](#faq)。
-
+<a id="teams"></a>
 <a id="team-interface"></a>
-## 团队画布的实际界面
 
-成员列表、组织画布和成员详情放在同一个工作区。选择节点查看职责，通过群聊与成员消息开展讨论。
+## 团队协作 · 把一个需求交给多个 Agent
 
-[![开发团队实际界面：成员列表、四角色画布与成员详情](docs/assets/readme/showcase/team.png)](docs/assets/readme/showcase/team.png)
+假设你要为任务看板加上键盘导航。规划师先列出操作场景，两位开发者分别实现交互和补充测试，评审员再对照需求检查改动。你可以在群聊里讨论共性问题，也可以打开某位成员的会话，追问一个具体决定。
 
-*用户提供的完整原图，点击可放大查看。画布展示组织关系，右侧保留历史任务记录。*
+[![开发团队画布，左栏列出成员，中间展示团队结构，右栏显示所选成员的职责和历史任务](docs/assets/readme/showcase/team.png)](docs/assets/readme/showcase/team.png)
+
+<details>
+<summary>展开看这个四人团队如何分工</summary>
+
+![分工示意，规划师向两位开发工程师派发任务，开发工程师把改动交给评审员](docs/assets/readme/showcase/team-flow.zh.svg)
+
+如果按 Esc 关闭详情后丢失焦点，评审员可以把复现步骤交给开发者，再由负责测试的成员补上回归用例。画布记录组织关系，具体讨论和交接留在会话里。
+
+</details>
 
 <a id="conversation"></a>
-## 01 / 从一个会话开始
 
-为不同任务选择不同 Agent，把日常提问、项目讨论和编码工作留在各自的会话里。团队分组和多标签切换，让你更容易找回正在关注的事情。
+## 对话与编码 · 从一句要求到一份能检查的改动
 
-[![对话工作台：Agent 与团队分组、多会话标签和输入区](docs/assets/readme/showcase/conversation.png)](docs/assets/readme/showcase/conversation.png)
+同一个 Agent 可以有多个会话。把需求讨论、代码实现和问题排查分开放，切换标签就能回到各自的上下文。需要复查时，展开工具记录，结合文件预览、终端输出和 Git 差异查看过程。
 
-**按任务组织**：Agent、团队与会话集中浏览。**跟进过程**：在任务执行时查看回答与工具活动，并结合工作区文件、预览和终端继续工作。
+[![对话工作区中的 Agent 分组、会话标签和输入框](docs/assets/readme/showcase/conversation.png)](docs/assets/readme/showcase/conversation.png)
 
-*图为新会话状态，展示会话组织与输入界面，不是一次任务的完成记录。*
+想试试开头的例子，可以先让 Agent 确认范围，再让它修改文档。
 
-[会话与工作区](web/src/routes/chat/README.md) · [工具授权](docs/agents/tool-authorization-entrypoints.md)
+> **第一步**　读一下任务看板的键盘事件处理代码。列出支持的按键和对应文件，先别修改。
+>
+> **第二步**　把确认过的操作写进使用指南。把仍需在浏览器里验证的行为单独列出来。
+
+[会话与工作区](web/src/routes/chat/README.md) · [工具授权](docs/agents/tool-authorization-entrypoints.md) · [Git 配置](docs/ops/config/08-git-ui-user.md)
 
 <a id="personal-assistant"></a>
-## 02 / 让个人助理跟进你的事务
 
-把日常事务、近期目标和平台里的工作带到同一段对话中。首次进入工作台的「个人助理」页面，会初始化专属 Agent 和会话；完成模型配置后即可开始交流。
+## 个人助理 · 哪些事还在等我确认？
 
-| 你可以让助理做什么 | 已有能力 |
-| --- | --- |
-| 梳理事务与目标 | 通过对话整理待办、拆解下一步，在助理自己的私有记忆中记录偏好与目标。 |
-| 查看平台概况 | 查看 Agent、会话、运行状态和待确认事项，按状态筛选并进入相应会话。 |
-| 按指令管理 | 创建、调整或归档 Agent，创建、停止或删除会话；管理操作经过平台工具审批。 |
-| 在桌面继续聊天 | 使用 Windows 桌面浮窗，页面与桌面模式共享同一个助理身份、会话与记忆。 |
+在 Windows 上，从 **Vibelution Launcher** 打开个人助理。它有独立的会话和记忆，项目工作台重启后，你仍然可以接着跟进之前交代的事。
 
-可以先试一句：**「看看平台有哪些正在运行、等待确认或异常的任务，给我处理建议。先观察，不执行操作。」**
+> 帮我看看今天的项目。哪些任务还在跑，哪些等我确认，哪些异常退出了？每项附上对应会话，先别替我操作。
 
-桌面浮窗需要 Windows 桌面工作台。[模型配置](docs/ops/config/INDEX.md) · [工具授权](docs/agents/tool-authorization-entrypoints.md)
+- **安排日常事务**　把近期目标拆成待办，记录偏好，设置提醒。
+- **跟进项目进度**　查看已授权项目里的任务状态和返回结果，找到需要介入的会话。
+- **委派下一步**　通过项目工具把任务交给 Agent。可执行的操作取决于项目授权和审批设置。
+
+[个人助理与项目的关系](docs/adr/0012-launcher-owns-personal-assistant-runtime.md) · [项目工具与权限](core/web/services/personal_assistant_platform_api/README.md)
+
+<a id="research"></a>
+
+## 科研协作 · 从提出问题到复查证据
+
+如果要研究一个假说，可以让成员分别查找资料、提出解释、审查反例。在研究画布里回看每次交接，沿着团队讨论找到支持结论的文献和实验记录。
+
+<p align="center">
+  <a href="docs/assets/readme/challenge-cup-demo.mp4"><img src="docs/assets/readme/research-preview.gif" width="880" alt="科研任务历史回放，依次展示研究画布、团队讨论和知识图谱"></a>
+</p>
+
+这段历史回放节选自一次科研协作。完整视频还展示了资料提炼、假说形成和评审修订。
+
+[观看完整演示 · 2 分 37 秒，中文](docs/assets/readme/challenge-cup-demo.mp4) · [放大研究画布](docs/assets/readme/research-workflow.png) · [团队工作流](core/web/services/team_workflow/README.md)
 
 <a id="knowledge"></a>
-## 03 / 让知识有出处，也有去处
 
-各 Agent 的私有记忆、团队资料与正式知识分别管理。在知识全景中按主题浏览，再进入具体资料与来源，把已经积累的内容带到下一次工作中。
+## 记忆与知识 · 这条结论是从哪里来的？
 
-[![三维知识图谱：计算物理与能耗主题中的24条正式知识，可旋转浏览具体条目](docs/assets/readme/showcase/knowledge-3d.png)](docs/assets/readme/showcase/knowledge-3d.png)
+Agent 的私有记忆、团队资料和正式知识分开管理。团队可以把值得复用的结论提交审核，保留来源和修订记录。下次遇到相近的问题，先检索已有资料，再决定还需要查什么。
 
-**从主题找到资料**：浏览主题分组、检索知识与来源。**保留依据**：正式知识有提案、审核和来源管理；私有记忆遵循各自的访问范围。
+[![计算物理与能耗主题下的三维知识图谱，展示 24 条正式知识](docs/assets/readme/showcase/knowledge-3d.png)](docs/assets/readme/showcase/knowledge-3d.png)
 
-[![点选 Dennard scaling 后查看摘要、知识归属、修订信息和已记录来源关系](docs/assets/readme/showcase/knowledge-detail.png)](docs/assets/readme/showcase/knowledge-detail.png)
+以图中的 **Dennard scaling** 为例。选中节点后，可以查看摘要、知识归属、修订信息和已记录的来源关系。图中节点的距离用于辅助浏览，不能据此推断因果关系。
 
-*实拍正式页面，使用本机正式科研知识的独立副本；图中空间位置用于浏览，连线保留已记录关系，不代表额外的因果推断。*
+[![选中 Dennard scaling 后显示的知识详情与来源](docs/assets/readme/showcase/knowledge-detail.png)](docs/assets/readme/showcase/knowledge-detail.png)
 
-[记忆与检索](core/web/services/memory_rag_services.md) · [团队知识](core/web/services/team_knowledge/README.md)
+[记忆与检索](core/web/services/memory_rag_services.md) · [团队知识库](core/web/services/team_knowledge/README.md)
 
 <a id="evolution"></a>
-## 04 / 每一次改进，都能回看依据
 
-自进化围绕目标开展检查、修改与验证；监督进化把基线、候选和独立复评放在同一条流程中，交由审核决定是否集成。
+## Agent 进化 · 怎么判断一次修改有没有用？
 
-[![监督进化工作台：Agent 评审对话、候选改动与阶段进度](docs/assets/readme/showcase/evolution.webp)](docs/assets/readme/showcase/evolution.webp)
+**自进化**让 Agent 围绕指定目标检查问题、提出修改并验证。持续运行前需要用户批准，并设定停止条件。**监督进化**会保留修改前的基线、候选方案和独立复评记录，供你审核。
 
-**看见评审过程**：保留 Agent 对话、候选改动和复评记录。**区分完成阶段**：评测、审批、集成与运行版本激活分别展示，不把一个阶段的成功当成全部完成。
+[![监督进化工作台，展示评审对话、候选改动和各阶段进度](docs/assets/readme/showcase/evolution.webp)](docs/assets/readme/showcase/evolution.webp)
 
-*图中评分仅属于该评测案例；界面仍提示候选正在激活、尚未获得运行版本证明，不代表通用能力已从 30 提升到 99。持续自进化需要用户批准并设置停止条件。*
+图里的分数只适用于这次评测。即使候选方案得分更高，也可以继续检查评审意见、是否已合入，以及正在运行的版本是否已切换。
 
 [两种进化模式](core/web/services/evolution_services.md) · [进化配置](docs/ops/config/06-agent-evolution.md)
 
 <a id="finance"></a>
-## 05 / 一个专属的金融研究工作台
 
-围绕股票与主题展开研究，把分析员协作、行情、模拟账户、组合研究和报告资料放在同一处，减少在不同工具之间搬运上下文。
+## 金融研究 · 把行情、财报和研究判断放在一起
 
-[![金融研究工作台：研究、行情、资产和资料入口，以及研究对话侧栏](docs/assets/readme/showcase/finance.png)](docs/assets/readme/showcase/finance.png)
+围绕一家公司或一个行业建立研究任务，让不同分析员分别跟踪数据、阅读财报、整理报告。下次财报发布时，可以翻出上一次的研究假设，逐项对照新数据。
 
-| 工作环节 | 已有入口 |
-| --- | --- |
-| 研究与协作 | 股票研究、主题研究、分析员协作、研究任务 |
-| 行情与模拟资产 | 自选行情、股票筛选、模拟账户、组合研究、历史回测与交易复盘 |
-| 资料与积累 | 报告中心、研究记忆、技能中心与学习中心 |
+[![金融研究工作台，包含研究对话、行情、资产和资料入口](docs/assets/readme/showcase/finance.png)](docs/assets/readme/showcase/finance.png)
 
-*图为研究开始前的界面。行情与研究需要相应服务、数据和模型配置；模拟账户与历史回测不等于实盘交易，当前不包含券商交易执行。*
+- **研究与资料**　个股与主题研究、分析员协作、报告中心、研究记忆。
+- **行情与模拟**　自选行情、股票筛选、模拟账户、组合研究、历史回测与复盘。
+
+行情和财报需要相应数据服务。模拟账户和回测用于研究，工作台不提供券商实盘下单。
 
 [金融工作台说明](web/src/routes/finance/README.md) · [财报服务配置](docs/ops/config/financial-report-agent.md)
 
 <a id="companion"></a>
-## 06 / 工作之外，也可以聊聊生活
 
-在人物场景中继续日常对话。为显式启用虚拟人插件的 Agent 配置人物身份、日程、情绪与长期记忆，让陪伴有自己的呈现方式。
+## 虚拟人与桌宠 · 工作之外的日常对话
+
+启用虚拟人插件后，可以为 Agent 设置人物身份、日程、情绪和长期记忆。回到同一段对话时，可以接着聊上次没说完的话题。主动联系取决于插件设置和运行状态。
 
 <table>
   <tr>
     <td>
       <a href="docs/assets/readme/showcase/companion.webp">
-        <img src="docs/assets/readme/showcase/companion.webp" alt="虚拟人陪伴：人物场景、生活状态与日常对话" width="100%">
+        <img src="docs/assets/readme/showcase/companion.webp" alt="虚拟人陪伴中的人物场景、生活状态与日常对话" width="100%">
       </a>
     </td>
     <td width="340" valign="top">
-      <img src="docs/assets/readme/desktop-pet.gif" width="320" alt="桌宠待机动效：Live2D 形象的待机循环实录">
+      <img src="docs/assets/readme/desktop-pet.gif" width="320" alt="桌宠待机时的 Live2D 动效实录">
     </td>
   </tr>
 </table>
 
-**人物与场景**：沉浸式人物界面，生活状态与对话同屏。**持续对话**：插件提供主动联系、未完话题与记忆机制，并受启用状态和相关配置约束。
+左侧是人物场景，右侧是桌宠待机实录。[虚拟人插件](core/agent_plugins/virtual_human_life/README.md) · [素材来源与权利说明](docs/assets/readme/README.md)
 
-*左侧为人物场景截图，右侧为桌宠待机动效实录；主动调度和动态表现需要运行环境支持。角色名称与第三方素材的权利归各自权利人所有。*
+<a id="start"></a>
 
-[虚拟人插件](core/agent_plugins/virtual_human_life/README.md)
+## 快速开始
+
+推荐使用 **Git、Python 3.12 和 Node.js 24.x**。新开一个终端，按你的系统执行下面一组命令。
+
+**Windows · 桌面工作台**　[安装与排错](docs/guides/install-windows.md)
+
+```powershell
+git clone https://github.com/CCDawn/Vibelution.git
+cd Vibelution
+powershell -ExecutionPolicy Bypass -File scripts/install_windows.ps1 -Start
+```
+
+<details>
+<summary><strong>macOS / Linux · 浏览器工作台</strong></summary>
+
+```sh
+git clone https://github.com/CCDawn/Vibelution.git
+cd Vibelution
+bash scripts/install_posix.sh --start
+```
+
+在浏览器中打开终端输出的本机地址。查看 [macOS](docs/guides/install-macos.md) 或 [Linux](docs/guides/install-linux.md) 安装指南。
+
+</details>
+
+按[模型配置指南](docs/ops/config/INDEX.md)连接服务商或本地模型。打开工作台的「对话」，选择或新建一个 Agent，点击会话旁的 `+`，试着发一句话。
+
+> 请阅读这个项目的 README，列出新用户最容易卡住的三个步骤。先给建议，别改文件。
+
+[第一次对话与排错](docs/guides/first-conversation.md) · [服务商配置示例](docs/ops/config/05-llm-vendor-recipes.md)
+
+<a id="settings"></a>
+
+## 按项目配置工作台
+
+| 想调整什么 | 在哪里看 |
+| --- | --- |
+| Agent 的职责、提示词、模型和工具权限 | [Agent 管理](core/web/services/agent_directory/README.md) · [工具授权](docs/agents/tool-authorization-entrypoints.md) |
+| 模型服务、用量与本地运行状态 | [模型配置](docs/ops/config/INDEX.md) · [本地模型监控](docs/ops/local-model-monitor.md) |
+| 工具、技能与外部服务 | 在工具库查看可用范围，在技能库同步本机技能，按需[接入 MCP](docs/agents/mcp-managed-agent-gateway.md)。 |
+| 代码审查和运行排错 | 在 Git 页面核对文件差异与提交，在日志的「运行现场」查看问题摘要和原始记录。 |
 
 <a id="faq"></a>
+
 ## 常见问题
 
-**数据存在哪里？**
+**需要先搭一个团队吗？**<br>
+一个 Agent 和一条会话就可以开始。等任务需要分工时，再建立团队。
 
-会话、知识与配置保存在本机；仅当配置云端模型时，请求会发给所选服务商并可能产生费用；本地模型全程不出本机。详见[本地模型监控](docs/ops/local-model-monitor.md)。
+**数据存在哪里？**<br>
+会话、知识和配置保存在本机。使用云端模型时，请求内容会发给所选服务商，并可能产生费用。外部工具和数据服务也可能访问网络。
 
-**如何升级？**
+**不同系统有什么区别？**<br>
+Windows 提供桌面工作台、Launcher 和桌面浮窗。macOS 与 Linux 通过浏览器访问本机工作台。
 
-版本变化见[更新记录](CHANGELOG.md)。重新拉取代码后重跑对应平台的安装脚本即可，脚本幂等、可重复执行；步骤见 [Windows](docs/guides/install-windows.md) · [macOS](docs/guides/install-macos.md) · [Linux](docs/guides/install-linux.md) 安装指南。
-
-**桌面工作台和浏览器工作台有什么区别？**
-
-Windows 桌面工作台提供 Electron 桌面壳与桌面浮窗；macOS / Linux 目前通过 headless 启动器加浏览器访问，不提供桌面壳。桌面浮窗等功能需要 Windows 桌面工作台。
-
-**虚拟人角色与素材的权利归谁？**
-
-角色名称与第三方素材的权利归各自权利人所有，代码许可证不授予第三方角色素材的权利；展示素材来源见[素材说明](docs/assets/readme/README.md)。
-
-**金融模拟账户是实盘交易吗？**
-
-不是。模拟账户与历史回测不等于实盘交易，当前不包含券商交易执行；行情与研究需要相应服务、数据和模型配置。
-
-## 按你的方式配置工作台
-
-| 配套能力 | 用途 |
-| --- | --- |
-| **Agent 配置** | 分别配置身份、模型、提示词与工具权限。 |
-| **工具、Skills 与 MCP** | 查看工具授权、浏览本机技能，并配置受管 MCP 接入。 |
-| **Git 与文件审查** | 查看仓库状态、文件差异和提交，核对任务带来的改动。 |
-| **模型与用量** | 配置模型服务，查看用量与本地模型状态。 |
-| **日志与运行诊断** | 查阅运行记录，定位执行中的问题。 |
-
-[模型与用量配置](docs/ops/config/INDEX.md) · [MCP 接入](docs/agents/mcp-managed-agent-gateway.md) · [Git 配置](docs/ops/config/08-git-ui-user.md) · [本地模型监控](docs/ops/local-model-monitor.md)
+**如何升级？**<br>
+先保存自己的改动，拉取最新代码，再重新执行对应平台的安装脚本。升级前可查看[更新记录](CHANGELOG.md)。
 
 ## 文档与参与
 
-[贡献指南](CONTRIBUTING.md) · [文档地图](docs/README.md) · [交互式架构地图](docs/architecture/index.html)（离线单文件约 14MB，下载后用浏览器打开） · [测试指南](tests/README.md) · [更新记录](CHANGELOG.md) · [反馈问题](https://github.com/CCDawn/Vibelution/issues) · [安全问题](SECURITY.md)
+[文档地图](docs/README.md) · [交互式架构图](docs/architecture/index.html) · [测试指南](tests/README.md) · [贡献指南](CONTRIBUTING.md) · [反馈问题](https://github.com/CCDawn/Vibelution/issues) · [安全报告](SECURITY.md)
 
-路线图与进行中工作：[Issues](https://github.com/CCDawn/Vibelution/issues) · [更新记录](CHANGELOG.md)（顶部 Unreleased 为进行中的变更）
+[MIT 代码许可证](LICENSE) · [第三方组件](THIRD_PARTY_COMPONENTS.md) · [展示素材](docs/assets/readme/README.md) · [贡献者](https://github.com/CCDawn/Vibelution/graphs/contributors)
 
-<p align="center">
-  <a href="https://github.com/CCDawn/Vibelution/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=CCDawn/Vibelution" alt="贡献者">
-  </a>
-</p>
-
-<p align="center">
-  <img src="https://api.star-history.com/svg?repos=CCDawn/Vibelution&type=Date" alt="Star History">
-</p>
-
-相关项目：[briefbound-skills](https://github.com/CCDawn/briefbound-skills) · [Codex-Dynamic-Skin](https://github.com/CCDawn/Codex-Dynamic-Skin) · [harmony-codex](https://github.com/CCDawn/harmony-codex) · [pc-touchpad](https://github.com/CCDawn/pc-touchpad)
-
-[MIT 代码许可证](LICENSE) · [第三方组件](THIRD_PARTY_COMPONENTS.md)
-
-[展示素材来源与说明](docs/assets/readme/README.md)。界面截图用于展示功能入口与当时状态，不代替功能验收。代码许可证不授予第三方角色素材的权利。
+角色名称和第三方素材的权利归各自权利人所有。MIT 代码许可证不包含这些素材的使用授权。

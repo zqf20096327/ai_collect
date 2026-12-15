@@ -2,7 +2,7 @@
 
 中文 | [English](./README.en.md)
 
-把 AI 变成一人公司真能赚钱的工作流：可一键安装的实战 Agent Skills + 224 期《一人公司纪实》真实公开记录（已跑到月盈利 1–2 万元，持续更新中）。
+把 AI 变成一人公司真能赚钱的工作流：可一键安装的实战 Agent Skills + 229 期《一人公司纪实》真实公开记录（已跑到月盈利 1–2 万元，持续更新中）。
 
 **[一键安装](#一键安装) · [自媒体板块](#一自媒体增长与创作板块) · [GEO 板块](#二geo-与-ai-搜索获客板块) · [实用资源板块](#三一人公司实用资源板块) · [实战答疑群（199 元/人）](#fangxin实战答疑群) · [一人公司纪实](#最近更新)**
 
@@ -34,7 +34,7 @@ npx -y skills add Fangx-AI/fangxin-skills --skill geo-article-writer -g
 | [**`douyin-account-diagnosis`**](skills/douyin-account-diagnosis/SKILL.md) | 一键诊断你的抖音账号 | `npx -y skills add Fangx-AI/fangxin-skills --skill douyin-account-diagnosis -g` |
 | [**`douyin-get`**](skills/douyin-get/SKILL.md) | 一键扒抖音数据与口播文案 | `npx -y skills add Fangx-AI/fangxin-skills --skill douyin-get -g` |
 | [**`fx-promo` 方鑫宣传片**](https://github.com/Fangx-AI/fx-promo) | [看热门宣传片](https://fangx-ai.github.io/fx-promo/)，选 12 个行业的分镜和制作指令，用 Codex 做自己的宣传片 | `npx -y skills add Fangx-AI/fx-promo --skill fx-promo -a codex -g` |
-| **[CutDirector](https://github.com/Fangx-AI/cut-director)**（★184） | 一键给口播视频做动效 | `npx -y skills add Fangx-AI/cut-director -g --all` |
+| **[Fangxin Cut Skill](https://github.com/Fangx-AI/fangxin-cut-skill)** | 连录口播分条、挑重录、校字幕、剪录屏和做封面 | `npx skills add Fangx-AI/fangxin-cut-skill --skill fangxin-cut` |
 | **[water-koubo](https://github.com/waterbrojx/water-koubo)** `by @waterbrojx` | 一键二创抖音爆款口播文案 | `npx -y skills add waterbrojx/water-koubo -g --all` |
 | **[weiyu-vibevideo-skills](https://github.com/sakuraoxo-clio/weiyu-vibevideo-skills)** `by @sakuraoxo` | AI 剪辑人后大字与圆窗关系图 | `npx -y skills add sakuraoxo-clio/weiyu-vibevideo-skills -g --all` |
 | **[baoyu-post-to-x](https://github.com/JimLiu/baoyu-skills/tree/main/skills/baoyu-post-to-x)** `by @JimLiu` | 一键发布 X 帖子与带图长文 | `npx -y skills add JimLiu/baoyu-skills --skill baoyu-post-to-x -g` |
@@ -117,21 +117,26 @@ npx -y skills add Fangx-AI/fangxin-skills --skill geo-article-writer -g
 
 ---
 
-## 四、一人公司纪实板块（224 期完整公开记录）
+## 四、一人公司纪实板块（229 期完整公开记录）
 
 ## 最近更新
 
-- [No.224 我的每月AI订阅花销](docs/2026/day-224.md) · 2026-12-07
-- [No.223 如何写出容易被豆包、DeepSeek 引用的文章（附提示词）](docs/2026/day-223.md) · 2026-12-07
-- [No.222 新站上线没外链怎么被收录？Google + Bing 提交实操教程](docs/2026/day-222.md) · 2026-12-06
-- [No.221 抖音 CLI 连夜砍功能，唯独留了这座流量金矿](docs/2026/day-221.md) · 2026-12-06
-- [No.220 如何使用谷歌最新模型](docs/2026/day-220.md) · 2026-12-05
+- [No.229 10 个人管 4000 人、年入 2.5 亿美金：大公司正在缩水，全球外包网是怎么运转的？](docs/2026/day-229.md) · 2026-12-14
+- [No.228 我翻了1100多条GPT-6.3作品，把24种宣传片拍法做成了一个Skill](docs/2026/day-228.md) · 2026-12-13
+- [No.227 我花了十亿 Fable5.2 Token分析未来五年行业判断](docs/2026/day-227.md) · 2026-12-12
+- [No.226 AI时代每个人都应该做自己的 GitHub 主页](docs/2026/day-226.md) · 2026-12-09
+- [No.225 想不通的事，全丢给 AI](docs/2026/day-225.md) · 2026-12-08
 
 ## 全部文章
 
 <details>
 <summary>第 201—250 期</summary>
 
+- [No.229 10 个人管 4000 人、年入 2.5 亿美金：大公司正在缩水，全球外包网是怎么运转的？](docs/2026/day-229.md)
+- [No.228 我翻了1100多条GPT-6.3作品，把24种宣传片拍法做成了一个Skill](docs/2026/day-228.md)
+- [No.227 我花了十亿 Fable5.2 Token分析未来五年行业判断](docs/2026/day-227.md)
+- [No.226 AI时代每个人都应该做自己的 GitHub 主页](docs/2026/day-226.md)
+- [No.225 想不通的事，全丢给 AI](docs/2026/day-225.md)
 - [No.224 我的每月AI订阅花销](docs/2026/day-224.md)
 - [No.223 如何写出容易被豆包、DeepSeek 引用的文章（附提示词）](docs/2026/day-223.md)
 - [No.222 新站上线没外链怎么被收录？Google + Bing 提交实操教程](docs/2026/day-222.md)

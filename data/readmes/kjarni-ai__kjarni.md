@@ -236,6 +236,7 @@ same input gives byte-identical output in all of them, which the tests check.
 | Indexing and hybrid search | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Chat and streaming | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Speech to text (Whisper, Qwen3-ASR, Kyutai) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
+| Who speaks when (Nemotron diarization) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
 | Summarization | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
 | Translation | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
 | Pronunciation (word to IPA) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
@@ -273,6 +274,7 @@ vectors = client.embeddings.create(model="minilm-l6-v2", input=["hello", "world"
 | `/v1/completions` | OpenAI | continues raw text |
 | `/v1/embeddings` | OpenAI | embeddings, as floats or base64 |
 | `/v1/audio/transcriptions`, `/v1/audio/translations` | OpenAI | speech to text, and to English; JSON, text, SRT or WebVTT |
+| `/v1/audio/diarizations` | Kjarni | who speaks when, as JSON or RTTM |
 | `/v1/audio/live` | Kjarni | live speech to text over a WebSocket: audio in, each word out as it is heard |
 | `/v1/models` | OpenAI | every model Kjarni has, and which endpoint each serves |
 | `/v1/rerank` | Cohere and Jina | orders documents by relevance to a query |
@@ -463,6 +465,8 @@ speaker.Speak("Hello from Kjarni.").Save("hello.wav");
 ```bash
 kjarni speak "Hello from Kjarni." -o hello.wav
 kjarni speak --voice bm_george "Good afternoon."         # plays aloud
+kjarni speak "Say [Kokoro](/kˈOkəɹO/) right."            # a word's phonemes, inline
+kjarni speak --lexicon names.txt "Kjarni meets Nguyen."  # lines like: Kjarni /kjˈɑɹni/
 ```
 
 ### From the command line
@@ -535,6 +539,7 @@ Referenced by short name; the underlying HuggingFace model is listed for searcha
 | Instruction / seq2seq | `flan-t5-base` | `google/flan-t5-base` | 250 MB |
 | Instruction / seq2seq | `flan-t5-large` | `google/flan-t5-large` | 780 MB |
 | Grapheme-to-phoneme (word to IPA, about 100 languages); `kjarni pronounce --lang eng-us barbecued` | `byt5-g2p` | `kjarni-ai/g2p_multilingual_byT5_small_100` | 1.2 GB |
+| Grapheme-to-phoneme, small enough for a web page; `kjarni pronounce -m byt5-g2p-tiny --lang eng-us barbecued` | `byt5-g2p-tiny` | `kjarni-ai/g2p_multilingual_byT5_tiny_8_layers_100` | 29 MB |
 | Text-to-speech (American and British English); `kjarni speak "Hello from Kjarni." -o hello.wav` | `kokoro-82m` | `kjarni-ai/Kokoro-82M` | 330 MB |
 
 \* Downloaded from a safetensors conversion mirrored under [`olafuraron`](https://huggingface.co/olafuraron) or [`kjarni-ai`](https://huggingface.co/kjarni-ai); the upstream model and its license are unchanged.

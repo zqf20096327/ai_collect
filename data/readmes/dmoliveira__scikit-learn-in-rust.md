@@ -11,11 +11,18 @@
 [![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Support via Stripe](https://img.shields.io/badge/Support-Stripe-635bff?logo=stripe&logoColor=white)](https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00)
 
-**A personal, experimental Rust project for studying how machine learning works.**
-I’m reimplementing scikit-learn algorithms in Rust to understand the math,
-try different implementations and share what I learn. You can follow along
-or use the examples for your own experiments. APIs and numerical behavior
-are still evolving.
+**An experimental, open-source Rust project for exploring the science behind machine learning.**
+
+The goal is to understand the mathematics behind scikit-learn algorithms,
+explore different implementations, and test ideas on real-world data.
+
+This project is developed collaboratively, with assistance from AI tools.
+It is intended for scientific learning, education, and experimentation.
+APIs and numerical behavior are still evolving.
+
+**Everyone is welcome to [contribute](CONTRIBUTING.md).** Whether you’re
+learning Rust, studying machine learning, improving documentation, or
+exploring new algorithms, there’s room for you here. 🦀
 
 ## 📘 [Start learning on GitHub Pages →](https://dmoliveira.github.io/scikit-learn-in-rust/)
 
@@ -28,11 +35,13 @@ Rust experience required. Pick a question and change one thing at a time:
 | [🌐 How does a model draw a boundary?](https://dmoliveira.github.io/scikit-learn-in-rust/#models/knn) | Rotate the 3D surface and change the number of neighbors. Which predictions change first? |
 | [📉 What does regularization cost?](https://dmoliveira.github.io/scikit-learn-in-rust/#lab) | Increase the ridge penalty and watch the fitted line and residuals. |
 | [🧭 Why center the data?](https://dmoliveira.github.io/scikit-learn-in-rust/#projection) | Shift the points and compare PCA with truncated SVD. |
+| [⏱ Can a model beat the last reading?](https://dmoliveira.github.io/scikit-learn-in-rust/streams/) | Replay a sensor forecast. See how the model adapts when the rule changes. |
 | [🦀 How do I implement it?](https://dmoliveira.github.io/scikit-learn-in-rust/#playbook) | Switch between Rust and Python examples, then try changing the input locally. |
 
 [All visual notebooks](https://dmoliveira.github.io/scikit-learn-in-rust/#notebooks) ·
 [3D model gallery](https://dmoliveira.github.io/scikit-learn-in-rust/#models) ·
 [Estimator finder](https://dmoliveira.github.io/scikit-learn-in-rust/#catalog) ·
+[What has been tested?](https://dmoliveira.github.io/scikit-learn-in-rust/reliability/) ·
 [Rust API](https://dmoliveira.github.io/scikit-learn-in-rust/api/sklearn_rust/)
 
 ## 📓 Three-minute Rust notebooks
@@ -173,6 +182,16 @@ For classification, use `cargo ml fit gaussian-nb train.csv target/classes.json
 test.csv --proba` writes a CSV with one column per class. `score` reports
 accuracy. Run `cargo ml --help` for the full list.
 
+To forecast the next reading in a series, try the [traffic exercise](docs/streams/README.md#try-your-own-csv).
+The model scores each answer before learning from it.
+
+```sh
+cargo ml forecast cli/examples/traffic.csv --target vehicles_per_hour --level-scale 6000 --change-scale 120 --time event_s --max-gap 180
+```
+
+Replace `forecast` with `changes` to estimate the probability that the
+next reading will differ. [Inspect the first prediction and pause between files →](docs/streams/README.md#will-the-next-reading-change)
+
 For unlabeled numeric data, cluster by visits and orders. The first batch
 must have at least as many rows as clusters. Each batch updates the model
 once, so its size and the input order affect the result.
@@ -199,6 +218,7 @@ library independently of the tooling and Python extension.
 
 ```sh
 cargo xtask catalog                   # Compile the core and full Rust inventory
+cargo xtask reliability               # Check the evidence behind each mapped path
 cargo xtask notebooks                 # Run Rust cells and check their saved charts
 cargo xtask site                      # Build the playbook and Rust API
 cargo xtask lessons                   # Run the displayed Rust programs
@@ -211,8 +231,13 @@ exports use Chrome or Chromium. [Setup and all commands →](CONTRIBUTING.md)
 ### Save and resume training
 
 Enable `--features serde` to checkpoint `RidgeStats`, `StandardScaler`,
-`GaussianNB` or `MiniBatchClusters`. Each supports `partial_fit` after
-loading. Mini-batch clustering saves the random generator and effective
+`GaussianNB`, `MiniBatchClusters`, `SgdRegressorFit`, `SgdClassifierFit`,
+`RegressionStats`, `ClassificationStats` or `BinaryCalibration`.
+Each supports `partial_fit` after loading. [Online classification](docs/streams/online.md#7-what-survives-a-restart)
+preserves the class order and every binary solver’s learning clock.
+[Online regression](docs/streams/README.md#resume-an-online-model)
+saves the last iterate separately from the prediction average.
+Mini-batch clustering saves the random generator and effective
 center weights so reassignment can resume with the same sequence of draws.
 For lossless JSON round trips enable
 `serde_json`’s `float_roundtrip` feature. [Round-trip checks](tests/checkpoints.rs)
@@ -221,8 +246,16 @@ include resumed predictions and rejection of inconsistent shapes and counts.
 ## 🐍 Optional Python bindings
 
 From the clone, run `uv pip install .` inside a virtual environment.
-This builds the Rust extension locally. NumPy is the only required runtime
-dependency. Install `uv pip install '.[sparse]'` for SciPy sparse arrays.
+This builds the Rust extension locally without OpenBLAS. NumPy is the only
+required runtime dependency. Install `uv pip install '.[sparse]'` for SciPy
+sparse arrays (used by `FeatureHasher`, `HashingVectorizer`, and sparse
+transformers).
+
+To enable the optional 22 FerroLearn-backed estimators (SVMs, Gaussian
+mixtures, Gaussian processes, MLPs, `HistGradientBoosting*`, `IsolationForest`,
+`AdaBoost*`, `Bagging*`), install OpenBLAS (`brew install openblas` on macOS or
+`sudo apt install libopenblas-dev` on Debian/Ubuntu) and build with
+`maturin develop --release --features full`.
 
 ```python
 from sklearn_rust import Ridge
@@ -254,6 +287,13 @@ across workers. Choose accuracy or negative log loss. Set `parallel_folds`
 to bound simultaneous optimizers, and `store_paths` to retain every
 coefficient. `refit: false` averages the individual fold winners.
 [Independent fold fits and optimality checks →](tests/logistic_cv.rs)
+
+In Python, `LogisticRegressionCV` and the coordinate CV estimators accept
+`n_jobs` to bound simultaneous fold workspaces independently of the Rayon
+thread pool: `None` keeps the default of two, `-1` permits all folds, and
+positive integers set an explicit limit. Other negative values are unsupported.
+`LogisticRegressionCV(parallel_folds=...)` remains supported; pass only one
+of `n_jobs` and `parallel_folds`. Rust CV estimators use `parallel_folds`.
 
 `SGDRegressor`, `SGDClassifier` and `SGDOneClassSVM` learn one row at a
 time. Call `partial_fit` on the configuration to start, then on the fitted
@@ -1051,16 +1091,21 @@ the same Rust summaries.
 
 ## 🧭 Algorithm coverage
 
-The MVP compiles a Rust import for **every entry** in scikit-learn 1.10.0's
-[`all_estimators()` snapshot](docs/estimators.json). This includes transformers,
-selectors and meta-estimators. It does **not** imply full Python API or numerical parity.
+The default Rust build compiles imports for **all 207 paths** in scikit-learn
+1.10.0's [`all_estimators()` snapshot](docs/estimators.json). This includes
+transformers, selectors and meta-estimators. Options and numerical results
+can differ. Python bindings export all **207 paths** (185 core and
+pure-Python estimators out of the box, plus 22 optional FerroLearn-backed
+estimators when built with `--features full` and OpenBLAS).
 
-| Implementation | Paths | Examples |
-|---|---:|---|
-| Rust core in this repository | 163 | All 35 linear model, 19 preprocessing, 14 decomposition, 14 clustering, 6 manifold and 4 cross-decomposition paths, random projections, iterative and KNN imputation, feature selection, label spreading, QDA, random forests, TF-IDF |
-| [FerroLearn](https://github.com/dollspace-gay/ferrolearn) Rust integrations | 44 | Histogram boosting, kernel SVMs, neural networks, pipelines, model selection |
+Start with [mixed columns and cross-validation](docs/model_selection.md),
+[saving and reloading a fitted workflow](docs/native-workflow.md), or
+[a two-coordinate SVM step](docs/svm.md). The
+[coverage guide](docs/coverage.md) separates options, input formats,
+numerical checks and persistence, including how to reach the older backends.
 
-For the FerroLearn integrations install OpenBLAS (`brew install openblas` on macOS or
+For optional [FerroLearn](https://github.com/dollspace-gay/ferrolearn)
+backends install OpenBLAS (`brew install openblas` on macOS or
 `sudo apt install libopenblas-dev` on Debian/Ubuntu) and enable `full`:
 
 ```sh
@@ -1079,9 +1124,9 @@ estimators remain available via `sklearn_rust::neighbors::backend`.
   including [sparse text and held-out handwritten digits](tests/test_text.py).
 - [Lean 4](proofs/) checks identities behind [shard merging, fourth moments and covariance shrinkage](proofs/Streaming.lean), clustering,
   [KD-tree pruning, voting and local density](proofs/Neighbors.lean),
-  [tree split gains, forest averaging and residual shrinkage](proofs/Baselines.lean),
+  [tree split gains, histogram Newton steps, shared leaves and forest averaging](proofs/Baselines.lean),
   [naive Bayes likelihoods and Gaussian discriminants](proofs/NaiveBayes.lean),
-  [kernel centering and weighted dual regression](proofs/Kernels.lean) and
+  [kernel centering, SVM updates and Gaussian process solves](proofs/Kernels.lean) and
   [coordinate minimization and block inversion](proofs/Coordinate.lean).
   The proofs cover mathematical properties, not Rust floating-point execution.
 - [Contributing](CONTRIBUTING.md) · Next: more reference datasets, sparse classifiers

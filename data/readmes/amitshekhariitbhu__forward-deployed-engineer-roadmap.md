@@ -165,8 +165,10 @@ In this step, we will learn that there is no single best model. The right choice
 
 - [What are Small Language Models (SLMs)?](https://outcomeschool.com/blog/small-language-models-slms)
 - [What are Large Reasoning Models (LRMs)?](https://outcomeschool.com/blog/large-reasoning-models)
+- [What is Test-Time Compute? How LLMs Think Longer to Get Better Answers](https://outcomeschool.com/blog/test-time-compute)
 - [What is Mixture of Experts (MoE)?](https://outcomeschool.com/blog/mixture-of-experts)
 - [What is Multimodal AI?](https://outcomeschool.com/blog/multimodal-ai)
+- [How does CLIP work? Connecting Images and Text](https://outcomeschool.com/blog/contrastive-language-image-pretraining-clip)
 - [How does a Vision-Language Model (VLM) work?](https://outcomeschool.com/blog/vision-language-model-vlm)
 - [What is LLM Routing? How to Send Each Query to the Right LLM](https://outcomeschool.com/blog/llm-routing)
 
@@ -215,6 +217,7 @@ If you want a quick introduction to RAG before starting, watch: [AI Engineering 
 - [Agentic RAG Explained](https://www.youtube.com/watch?v=6nSegpuWJVw) (Video)
 - [What is GraphRAG? How Knowledge Graphs Improve RAG](https://outcomeschool.com/blog/graphrag)
 - [What is Vectorless RAG? RAG Without Embeddings or a Vector Database](https://outcomeschool.com/blog/vectorless-rag)
+- [How does Text-to-SQL work with LLMs?](https://outcomeschool.com/blog/text-to-sql)
 
 ### Step 6: AI Agents and Tool Integration
 
@@ -272,6 +275,7 @@ In this step, we will learn how to keep an AI system safe inside a customer's en
 - [How do LLM Guardrails work?](https://outcomeschool.com/blog/how-do-llm-guardrails-work)
 - [What is Prompt Injection in LLMs and How Do We Defend Against It?](https://outcomeschool.com/blog/prompt-injection-in-llms)
 - [What is jailbreaking in LLMs?](https://outcomeschool.com/blog/jailbreaking-in-llms)
+- [How do we secure AI Agents? Tool Poisoning, Sandboxing, and Least Privilege Explained](https://outcomeschool.com/blog/ai-agent-security)
 - [What is data poisoning in AI?](https://outcomeschool.com/blog/data-poisoning)
 - [How does LLM Watermarking work?](https://outcomeschool.com/blog/how-does-llm-watermarking-work)
 
@@ -307,6 +311,7 @@ In this step, we will learn what to do when prompting and RAG are not enough: wh
 - [How does QLoRA fine-tune on one GPU?](https://outcomeschool.com/blog/quantized-low-rank-adaptation-qlora)
 - [How does Prefix Tuning work?](https://outcomeschool.com/blog/how-does-prefix-tuning-work)
 - [How does Knowledge Distillation work?](https://outcomeschool.com/blog/how-does-knowledge-distillation-work)
+- [How does Synthetic Data train LLMs?](https://outcomeschool.com/blog/synthetic-data-for-llms)
 - [What is Continual Learning in LLMs? Solving Catastrophic Forgetting](https://outcomeschool.com/blog/continual-learning-in-llms)
 - [What is RLHF? Reinforcement Learning from Human Feedback Explained](https://outcomeschool.com/blog/reinforcement-learning-from-human-feedback-rlhf)
 - [What is Direct Preference Optimization (DPO)?](https://outcomeschool.com/blog/direct-preference-optimization-dpo)

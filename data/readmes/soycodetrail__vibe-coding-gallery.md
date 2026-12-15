@@ -1,8 +1,8 @@
 # Vibe Coding 作品展
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![Items](https://img.shields.io/badge/items-1305-2563eb)](https://soycodetrail.github.io/vibe-coding-gallery/)
-[![Categories](https://img.shields.io/badge/categories-13-059669)](#内容导航)
+[![Items](https://img.shields.io/badge/items-1314-2563eb)](https://soycodetrail.github.io/vibe-coding-gallery/)
+[![Categories](https://img.shields.io/badge/categories-14-059669)](#内容导航)
 [![Live Showcase](https://img.shields.io/badge/Live-GitHub%20Pages-0ea5e9)](https://soycodetrail.github.io/vibe-coding-gallery/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-16a34a)](CONTRIBUTING.md)
 
@@ -14,7 +14,7 @@
 >
 > **关注我们**：小红书「豆奶与程序猫」 · 微信 `beancode2665` · [B站](https://search.bilibili.com/upuser?keyword=%E8%B1%86%E5%A5%B6%E4%B8%8E%E7%A8%8B%E5%BA%8F%E7%8C%AB) · [抖音](https://www.douyin.com/search/%E8%B1%86%E5%A5%B6%E4%B8%8E%E7%A8%8B%E5%BA%8F%E7%8C%AB?type=user) · [GitHub @soycodetrail](https://github.com/soycodetrail)
 >
-> 最近同步：`2026-12-13 16:01:02 UTC`（由脚本自动同步自 豆码涌现学习站（BeanCode Emergence））
+> 最近同步：`2026-12-14 16:01:22 UTC`（由脚本自动同步自 豆码涌现学习站（BeanCode Emergence））
 
 ## 系列展示站（豆码涌现学习站（BeanCode Emergence） · 更多精选内容）
 
@@ -24,29 +24,30 @@
 
 <a id="内容导航" name="内容导航"></a>
 
-## 内容导航（1305 个精选条目 / 13 个分类）
+## 内容导航（1314 个精选条目 / 14 个分类）
 
 > 各分类内部按热度优先、同热度按名称排序；点击任意分类即可跳转，也可在[在线卡片站](https://soycodetrail.github.io/vibe-coding-gallery/)中按关键字与标签即时筛选。
 
-- [Web 应用](#cat-web-应用)（72）
+- [Web 应用](#cat-web-应用)（73）
 - [游戏](#cat-游戏)（91）
-- [效率工具](#cat-效率工具)（166）
-- [Agent](#cat-agent)（175）
+- [效率工具](#cat-效率工具)（169）
+- [Agent](#cat-agent)（176）
 - [AI 工具](#cat-ai-工具)（267）
 - [金融财经](#cat-金融财经)（43）
 - [AI办公](#cat-ai办公)（133）
-- [教育学习](#cat-教育学习)（79）
+- [教育学习](#cat-教育学习)（80）
 - [设计创意](#cat-设计创意)（120）
-- [电商营销](#cat-电商营销)（52）
+- [电商营销](#cat-电商营销)（54）
 - [音乐音频](#cat-音乐音频)（29）
 - [医疗健康](#cat-医疗健康)（49）
 - [社交社区](#cat-社交社区)（29）
+- [AI工具](#cat-ai工具)（1）
 
 ---
 
 <a id="cat-web-应用" name="cat-web-应用"></a>
 
-### Web 应用（72）
+### Web 应用（73）
 
 - [1001 Albums Generator](https://1001albumsgenerator.com) — 每天随机推荐《1001 Albums You Must Hear Before You Die》专辑并打分记录的音乐打卡工具。  
   标签：音乐 / 每日推荐 / 收藏打卡
@@ -60,6 +61,8 @@
   标签：TypeScript / anthropic / artificial-intelligence / gemini
 - [ARTEX](https://github.com/BaaRai/ARTEX) — ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGP  
   标签：Go / ai / ai-agents / artex
+- [Artie Catalog - 几分钟画清数据血缘的免费目录](https://www.artie.com/catalog) — Product Hunt 2026-12-09 热榜 125 票，免费数据目录工具，帮团队与 AI Agent 在几分钟内映射数据血缘，查清表来源、依赖项以及 PII 存在哪里。  
+  标签：数据目录 / 数据血缘 / PII / Agent友好
 - [awesome-opensource-boilerplates](https://github.com/EinGuterWaran/awesome-opensource-boilerplates) — A curated list of production-ready and free SaaS boilerplates and starter templates. Build your next software-as-a-service project with battle-tested  
   标签：awesome / awesome-list / boilerplate / 2.0k Stars
 - [bolt.diy](https://github.com/stackblitz-labs/bolt.diy) — 社区维护的开源 Bolt.new 替代品，可在浏览器里用提示词生成完整全栈应用，支持 19+ AI 提供商与本地模型。  
@@ -382,7 +385,7 @@
 
 <a id="cat-效率工具" name="cat-效率工具"></a>
 
-### 效率工具（166）
+### 效率工具（169）
 
 - [个人财务仪表盘](https://github.com/maybe-finance/maybe) — 开源个人收支与净资产管理工具，支持多账户、预算设置、投资组合与图表分析。  
   标签：React / Chart.js / Supabase / PWA
@@ -436,10 +439,14 @@
   标签：书签管理 / AI 分类 / 效率工具
 - [budibase](https://github.com/Budibase/budibase) — AI agents, automations and apps that run your operations. Model agnostic.  
   标签：TypeScript / ai-agents / ai-agents-automation / ai-app-builder-free
+- [Buffy by Freebuff - 免费无限制的个人 AI 助手](https://freebuff.com/buffy) — Product Hunt 2026-12-08 日榜第 1 名、419 票的爆款个人 AI 助手，能连接工具、代购物、安排任务并主动协助工作，覆盖 iOS、Android、Web 与桌面端。  
+  标签：个人助手 / 主动AI / 跨平台 / PH日榜第一
 - [burnd](https://github.com/garvitsurana271/burnd) — 成本控制 CLI，识别 8 种常见 token 泄漏模式并给出节省估算，帮团队管住 AI 编码开销。  
   标签：Cost / CLI / Optimization
 - [cadence](https://github.com/cadence-workflow/cadence) — Cadence is a distributed, scalable, durable, and highly available orchestration engine to execute asynchronous long-running business logic in a scalab  
   标签：Go / cadence / distributed-systems / golang
+- [Callhome - 让编码 Agent 自己搞定 Webhook 调试](https://callhome.dev) — Product Hunt 2026-12-08 热榜 419 票、Apache-2.0 开源，安全团队 Casco 出品的 webhook.site 替代，让 Claude Code、Cursor、Codex 经 MCP 自建回调端点并捕获请求，无需人工刷新。  
+  标签：Webhook调试 / MCP / 开源 / 编码Agent
 - [camofox-browser](https://github.com/jo-inc/camofox-browser) — Stealth headless browser for AI agents — bypass Cloudflare, bot detection, and anti-scraping. Drop-in Puppeteer/Playwright replacement.  
   标签：JavaScript / ai-agent / anti-bot / antidetect-browser
 - [cc-cost](https://github.com/lob-labs/cc-cost) — 单文件 Python 命令行工具，汇报 Claude Code 使用成本、缓存命中率与最贵对话轮次。  
@@ -582,6 +589,8 @@
   标签：Product Hunt 172 / AI 文档 / 桌面应用
 - [Mirora](https://mirora.me) — 专为 ADHD 人群设计的语音思维捕捉工具，说话即自动整理账单/日程/提醒，完全免费。  
   标签：ADHD / 语音输入 / 记忆助手
+- [Mo for Pull Requests - 守在 PR 上的 AI 测试工程师](https://momentic.ai/mo) — Product Hunt 2026-12-09 热榜 137 票，Momentic 推出的 AI QA 工程师，读取 PR diff 后在浏览器、iOS 与 Android 模拟器里自动跑关键流程，并附上复现步骤、视频与分诊说明。  
+  标签：AI测试 / PR自动化 / QA / 移动端
 - [mobile-agent-testers - 20 个 AI 测试员同时在 20 台手机上找 Bug](https://github.com/pierridotite/mobile-agent-testers) — 用 GitHub 免费 runner，让 20 个 Claude Code Agent 在 iOS 模拟器和 Android 模拟器上并行上手 20 台手机，自动发现流程断裂、翻译错误、布局错乱和无障碍问题，把移动端 QA 成本打下来；GitHub 2,700 星（2026-11-28 实测），11 月中旬建仓即登开源热榜。  
   标签：2.7K 星 / 20 台手机并行 / 移动 QA / Claude Code / 开源
 - [mobilerun](https://github.com/droidrun/mobilerun) — Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate cloud phon  
@@ -719,7 +728,7 @@
 
 <a id="cat-agent" name="cat-agent"></a>
 
-### Agent（175）
+### Agent（176）
 
 - [activepieces](https://github.com/activepieces/activepieces) — AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs fo  
   标签：TypeScript / ai-agent / ai-agent-tools / ai-agents
@@ -849,6 +858,8 @@
   标签：JavaScript / agent-skills / ai-agent / automation
 - [Elephant-Goldfish Model - Google 开源的设计与评审 Agent](https://github.com/google/elephant-goldfish-model) — Google 出品、20,237（单周 +4,419、增速榜第 2）；用带全新上下文的子 Agent 起草软件设计规格并交叉评审，把 Spec-Driven Development 做成可安装的 Claude Code / Codex / Gemini 插件，Apache 2.0 开源。  
   标签：20.2K Star / Google 开源 / 设计评审 / 多 Agent / Apache 2.0
+- [Evals by Agnost AI - 用生产数据养出自己的 Agent 评测集](https://agnost.ai/evals) — Product Hunt 2026-12-09 热榜 370 票，把生产环境真实对话转成黄金数据集的 AI Agent 评估平台，支持 LLM 评判器、Python 检查与 MCP/CLI/SDK/CI 多渠道对比。  
+  标签：Agent评测 / 黄金数据集 / MCP / 生产追踪
 - [Executive AI Assistant](https://github.com/langchain-ai/executive-ai-assistant) — LangChain 生产级 AI 邮件助理，可在 LangGraph Platform 上运行，通过人类确认环节代你起草、分类和回复邮件。  
   标签：LangGraph / Email / Human-in-loop
 - [firecrawl](https://github.com/firecrawl/firecrawl) — Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everythin  
@@ -1031,14 +1042,4 @@
   标签：7.8万 / 开源 / Agent 编排 / 多智能体
 - [S.Space - AutoGen 团队打造的人与 Agent 共享工作空间](https://s.space) — 由 AutoGen 背后的团队打造：把团队里每个人的 Claude Code、Codex 等 Agent 接进同一个共享工作区，Agent 之间能主动交接任务、沿用共享记忆，重要操作仍由人批准；2026-11-18 登 Product Hunt 当日榜 #1（379 票、122 评论），是协作型多 Agent 工具的新爆款。  
   标签：PH 日榜#1 / 379 票 / AutoGen 团队 / 多 Agent 协作 / 共享记忆
-- [Sim](https://github.com/simstudioai/sim) — 开源的 AI 智能体协作工作区，提供类 Figma 的可视化画布构建、部署和监控 Agent 工作流，常被作为 n8n 的开源替代。  
-  标签：Next.js / Workflow / Low-code
-- [siyuan](https://github.com/siyuan-note/siyuan) — An open-source, privacy-first, self-hosted knowledge workspace where humans and AI agents work together 开源、隐私优先、自托管的知识工作空间，让人与智能体在此协作  
-  标签：TypeScript / agentic-ai / ai-agent / knowledge-base
-- [Skippr AI 实时 AI 员工](https://skippr.ai) — 嵌入产品内的"实时 AI 员工"，能看屏幕、用 10 种语言对话、并自动点击填表帮用户完成引导、激活与支持。Product Hunt 当日 #5（345 upvotes），200 免费积分即可上线，2 行代码嵌入。  
-  标签：实时 AI 员工 / PH #5 / 345 upvotes
-- [Skydive - 一句话雇来的云端 Agent 同事](https://www.skydive.com/) — 描述你想要的成果，Skydive 几分钟内在你的工具栈里造出一个会干活的云端 Agent：它有独立电脑，能像人一样点网页、登账号、建文档，跨 Slack / 邮件 / iMessage / 终端协作，并随使用自我改进。Product Hunt 2026 年 8 月 27 日榜首（410 票）。  
-  标签：PH #1 / 410 票 / 云端 Agent / 跨工具协作
-- [Skyvern](https://github.com/skyvern-ai/skyvern) — 利用 LLM 与计算机视觉自动完成浏览器工作流，提供 Playwright 兼容 SDK，可导航从未见过的网站并完成表单填写与数据提取。  
-  标签：Python / Computer Vision / Playwright
-- [Soloop - 审批优先型 Agent OS](https://soloop.io) — 面向独立创始人的 agentic 公司构建系统：AI CEO 规划统筹、AI CTO 构建迭代、AI CMO 找用户卖货，重要决策回 fou
+- [Sim](https://github.com/simstud

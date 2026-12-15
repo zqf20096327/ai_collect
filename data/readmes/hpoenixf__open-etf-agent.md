@@ -19,7 +19,7 @@
 | Choose a path | First command | What you'll see |
 | --- | --- | --- |
 | **[Agent CLI](#quickstart)** | `npm run agent` | Compare documents and inspect the report, evidence, and execution trace. No model key needed. |
-| **[Try the research workspace](#try-workspace)** | `npm run workspace` | Open a browser and try conversations, progress, reports, and sources. No model key needed. |
+| **[Try the research workspace](#try-workspace)** | `npm run workspace` or local Compose | Open a browser and try conversations, progress, reports, and sources. Requires PostgreSQL, not a model key. |
 
 Just need a calculation? Run [ETF comparison](engineering/acceptance/ishares-etf-comparison/README.md), [financial statement verification](docs/financial-report.en.md), or the [holdings ledger](docs/portfolio-ledger.md) without starting the workspace.
 
@@ -54,7 +54,7 @@ GitHub treats embedded SVG as one image, so its cards are not individually click
 | L5 Publication & delivery | [Main → Report](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v01-first-readable-report) · [Report](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v01-first-readable-report) · [Financial Report](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v01-first-readable-report) · [Artifact / Revision](https://hpoenixf.com/eff-agent-article/en/articles/agent-artifact-version-access-sharing) · [Publication](https://hpoenixf.com/eff-agent-article/en/articles/019-agent-answer-publication) · [Report Review](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-report-review-workshop) |
 | L6 User interfaces | [Loopback Reader](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v010-system-design) · [Local Research GUI](https://hpoenixf.com/eff-agent-article/en/articles/agent-conversation-admission-task-continuation) · [Account Site](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v010-system-design) · [CLI Delivery Eval](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v01-first-readable-report) · [Portable Report Bundle](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v01-first-readable-report) · [ETF Snapshot Compare](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v01-first-readable-report) · [Skill Author Preflight](https://hpoenixf.com/eff-agent-article/en/articles/agent-skill-from-markdown-to-callable-research) · [Self-host Recovery](https://hpoenixf.com/eff-agent-article/en/articles/open-etf-agent-v010-system-design) · [Guest Session](https://hpoenixf.com/eff-agent-article/en/articles/agent-account-identity-private-scope) · [Owner Portfolio](https://hpoenixf.com/eff-agent-article/en/articles/agent-account-identity-private-scope) |
 
-**Current map: v1.2.3** · [Modules, source & evidence](docs/module-status.md) · [Six-layer article (Chinese original)](https://github.com/hpoenixf/eff-agent-article/blob/249f0b866f9446f33b57f186fbc6d35b5d82c119/articles/open-etf-agent-v010-system-design.md)
+**Current map: v1.2.11** · [Modules, source & evidence](docs/module-status.md) · [Six-layer article (Chinese original)](https://github.com/hpoenixf/eff-agent-article/blob/249f0b866f9446f33b57f186fbc6d35b5d82c119/articles/open-etf-agent-v010-system-design.md)
 
 Article links are reading navigation, not implementation parity or coverage qualification. This maps public implementation, not completion percentages. Live-model evidence qualifies only the paths in [version records](docs/verification/README.md), not financial accuracy, production or browser experience.
 <!-- module-map:end -->
@@ -84,7 +84,7 @@ Articles can describe a broader system than the public module. Coverage records 
 <a id="quickstart"></a>
 ## Quickstart
 
-Use **Node.js 26.8.1 or newer within Node 26**, plus npm. The demo runs offline after installation and needs no model key. The [reproducible release build](scripts/deploy/build-open-release.sh) and the optional [pinned web proxy profile](src/web-platform-profile.mjs) separately require **26.11.1**. If that profile reports `WEB_PLATFORM_RUNTIME_UNQUALIFIED`, use 26.11.1 for that process.
+Use **Node.js 26.8.1 or newer within Node 26**, plus npm. The demo runs offline after installation and needs no model key. The [reproducible release build](scripts/deploy/build-open-release.sh) and the optional [pinned web proxy profile](src/web/platform-profile.mts) separately require **26.11.1**. If that profile reports `WEB_PLATFORM_RUNTIME_UNQUALIFIED`, use 26.11.1 for that process.
 
 ```sh
 # Clone main for current development; use a release tag for a fixed version
@@ -116,7 +116,8 @@ Use `npm run agent -- --list` to see the general-purpose cases. For example, `np
 <a id="try-workspace"></a>
 ## Try the research workspace
 
-After installing the dependencies above, run:
+After installing the dependencies above, [prepare an isolated PostgreSQL database and runtime login](docs/local-gui.md#start).
+The standalone Agent CLI does not need a database.
 
 ```sh
 npm run workspace
@@ -124,7 +125,15 @@ npm run workspace
 
 Open the local address printed by the command and ask about one of the bundled synthetic sources. Follow the research progress, open the report, and follow an evidence link back to the source. The offline workspace does not call a live model, send email, or open a public listener. To research real material, [configure a local model provider and optional tools](docs/local-gui-live.md). This is not a shared hosted demo and does not load private hosted data.
 
-The existing `npm run demo` and `npm run gui` commands still work.
+**No local PostgreSQL yet?** In a source checkout, with Docker Engine 28+ and Compose v2 supporting `--wait`, start a disposable copy:
+
+```sh
+docker compose up --build --wait
+```
+
+Open [http://127.0.0.1:19876](http://127.0.0.1:19876). Compose starts its own PostgreSQL with no published database port; it does not use your existing database, model keys, or email. Run `docker compose down` to stop and keep the trial data, or `docker compose down --volumes` to remove the trial data.
+
+`npm run gui` is an alias with the same PostgreSQL requirement. `npm run demo` remains a source-checkout command.
 
 <a id="versions"></a>
 <a id="latest-three-modules"></a>
@@ -132,9 +141,9 @@ The existing `npm run demo` and `npm run gui` commands still work.
 
 **Three recent GitHub releases**
 
-- **[v1.2.2](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.2) · Run progress and MCP recovery.** The Workspace and conversation CLI can reopen the original Run after a disconnect. An MCP reconnect refreshes only the affected connection and does not replay uncertain calls. [Scope and checks](https://github.com/hpoenixf/open-etf-agent/blob/v1.2.2/docs/handoffs/v1.2.2-run-recovery.md)
-- **[v1.2.1](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.1) · Strict TypeScript checks and dependency maintenance.** Restores unused declaration checks in the typed implementations and updates the shared cross-spawn dependency. [Scope and checks](https://github.com/hpoenixf/open-etf-agent/blob/v1.2.1/docs/handoffs/v1.2.1-typescript-checks.md)
-- **[v1.2.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.0) · Workspace evidence and recovery.** Opt in to local text-PDF research with source-page links and to recent-conversation references or homepage recommendations. PostgreSQL Daily Watch and Digest recovery avoids replaying accepted or unknown deliveries. This release does not upgrade hosted environments. [Scope and checks](https://github.com/hpoenixf/open-etf-agent/blob/v1.2.0/docs/handoffs/v1.2.0-workspace-governance.md)
+- **[v1.2.11](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.11) · Runtime claim ownership and Daily Worker handoff.** Runtime binds writes to the original claim; PostgreSQL tests cover cancellation, original readback and Daily Worker rollback without replay. [Scope and checks](https://github.com/hpoenixf/open-etf-agent/blob/v1.2.11/docs/handoffs/v1.2.11-runtime-claim-governance.md)
+- **[v1.2.10](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.10) · Report ownership and fenced readback.** Report verifies immutable bytes, manifests, and the original receipt; Tool Host retains authorization and replay vetoes. [Scope and checks](https://github.com/hpoenixf/open-etf-agent/blob/v1.2.10/docs/handoffs/v1.2.10-report-owner-readback.md)
+- **[v1.2.9](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.9) · Runtime and Session publication ownership.** Keep unresolved work from publishing; recover the exact receipt without replay. [Scope and checks](https://github.com/hpoenixf/open-etf-agent/blob/v1.2.9/docs/handoffs/v1.2.9-publication-ownership.md)
 
 GitHub releases cover the open-source CLI/API; hosted environments roll out separately.
 
@@ -142,6 +151,24 @@ GitHub releases cover the open-source CLI/API; hosted environments roll out sepa
 
 <details>
 <summary>Earlier versions</summary>
+
+**[v1.2.8](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.8) · Daily Brief worker rollback and memory recall resilience.** Keep the original report on rollback without same-day replay; isolate optional memory diagnostics. [Scope and checks](https://github.com/hpoenixf/open-etf-agent/blob/v1.2.8/docs/handoffs/v1.2.8-daily-worker-rollback.md)
+
+**[v1.2.7](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.7) · Authorized Workspace memory recall.** New Owner conversations can use relevant memories when the host enables recall and rechecks authorization. [Scope and checks](https://github.com/hpoenixf/open-etf-agent/blob/v1.2.7/docs/handoffs/v1.2.7-owner-memory-recall.md)
+
+**[v1.2.6](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.6) · Daily Harness and Runtime claim boundaries.** Keep public commands and offer an explicit bounded Daily Brief execution loop. [Scope and checks](https://github.com/hpoenixf/open-etf-agent/blob/v1.2.6/docs/handoffs/v1.2.6-daily-harness-governance.md)
+
+**[v1.2.5](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.5) · Runtime boundaries and Workspace build output.** Explicit Runtime contracts, retired internal aliases, and generated Workspace browser assets. [Scope and checks](https://github.com/hpoenixf/open-etf-agent/blob/v1.2.5/docs/handoffs/v1.2.5-runtime-boundaries.md)
+
+**[v1.2.4](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.4) · One PostgreSQL path for Workspace and schedules.** No SQLite fallback; the standalone Agent CLI remains database-free, with an optional synthetic Workspace trial in Compose. [Scope and checks](https://github.com/hpoenixf/open-etf-agent/blob/v1.2.4/docs/handoffs/v1.2.4-postgres-workspace.md)
+
+**[v1.2.3](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.3) · Daily Watch ownership and TypeScript layout.** Schedule owns the Daily Watch definition and fingerprint; TypeScript implementations move into their owning modules. The Agent CLI and Workspace commands stay the same. [Scope and checks](https://github.com/hpoenixf/open-etf-agent/blob/v1.2.3/docs/handoffs/v1.2.3-daily-watch-boundary.md)
+
+**[v1.2.2](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.2) · Run progress and MCP recovery.** The Workspace and conversation CLI can reopen the original Run after a disconnect. An MCP reconnect refreshes only the affected connection and does not replay uncertain calls. [Scope and checks](https://github.com/hpoenixf/open-etf-agent/blob/v1.2.2/docs/handoffs/v1.2.2-run-recovery.md)
+
+**[v1.2.1](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.1) · Strict TypeScript checks and dependency maintenance.** Restores unused declaration checks in the typed implementations and updates the shared cross-spawn dependency. [Scope and checks](https://github.com/hpoenixf/open-etf-agent/blob/v1.2.1/docs/handoffs/v1.2.1-typescript-checks.md)
+
+**[v1.2.0](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.2.0) · Workspace evidence and recovery.** Opt in to local text-PDF research with source-page links and to recent-conversation references or homepage recommendations. PostgreSQL Daily Watch and Digest recovery avoids replaying accepted or unknown deliveries. This release does not upgrade hosted environments. [Scope and checks](https://github.com/hpoenixf/open-etf-agent/blob/v1.2.0/docs/handoffs/v1.2.0-workspace-governance.md)
 
 **[v1.1.17](https://github.com/hpoenixf/open-etf-agent/releases/tag/v1.1.17) · Strict TypeScript and native async PostgreSQL.** Typed production paths replace the synchronous PostgreSQL bridge on supported core paths. [Scope and checks](https://github.com/hpoenixf/open-etf-agent/blob/v1.1.17/docs/handoffs/v1.1.17-typescript-postgres.md)
 

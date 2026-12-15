@@ -129,6 +129,8 @@ Presets: `nest-next-pg` (NestJS + Next.js + PostgreSQL/Prisma), `nest-react-pg` 
 | `/cc:dev-review` | Independent read-only review (sub-agent) | sonnet (sub-agent uses opus) |
 | `/cc:dev-bugfix` | Reproduce with a failing test → fix → record the missed case | sonnet |
 | `/cc:dev-deploy` | Safe deploy dev → (staging) → prod with confirmation gates | sonnet |
+| `/cc:incident` | Live production incident: severity, read-only survey, ways to limit the damage with a confirmation per action, a log in `docs/incidents/` | opus |
+| `/cc:postmortem` | Blameless postmortem in `docs/postmortems/`; after approval the actions go to the backlog, tests and checklist | opus |
 | `/cc:dev-project-setup` | Build the "Project profile" in `CLAUDE.md` | sonnet |
 | `/cc:dev-token-efficiency` | Keep context and cost low in long sessions | any |
 
@@ -171,12 +173,21 @@ clear plan. **`/clear` whenever the step's output is saved in `docs/`** — swit
 .claude-stack/project.yaml     # stack manifest — the single source of truth for all skills
 .claude-stack/managed.json     # files/blocks managed by cc-ai-stack (for update/remove)
 CLAUDE.md                      # project rules + "Project profile" (marked cc-ai-stack block)
-AGENTS.md                      # shared rules for Codex, Cursor, Gemini CLI, Copilot…
+AGENTS.md                      # shared rules for Codex, Cursor, Gemini CLI, Copilot… (only with another agent)
+docs/ai-rules/                 # the workflow for those agents: workflow, test-matrix, plan, implement, bugfix, review, deploy, next-step
+.cursor/rules/cc-*.mdc         # Cursor: points to docs/ai-rules/ (workflow always on, the rest chosen by description)
+.windsurf/rules/cc-*.md        # Windsurf: same, with trigger always_on / model_decision
+.github/copilot-instructions.md  # Copilot: points to AGENTS.md and docs/ai-rules/
+GEMINI.md                      # Gemini CLI: imports AGENTS.md
 .claude/settings.json          # plugin enabled at project scope (see Hooks below)
 .claude/test-checklist.md      # case types that were missed before
 .github/                       # PR template, issue forms (task, bug), Dependabot/Renovate config (GitHub projects)
 docs/                          # prd.md, adr/, architecture.md, plan-*.md, test-matrix-*.md, runbook.md
 ```
+
+### Other coding agents
+
+With Codex, Cursor, Copilot, Gemini CLI or Windsurf among the agents, the same core workflow (approval gates, tests first, case matrix, a failing test before a bug fix, confirmed deploy gates) is written once in `docs/ai-rules/` and each agent gets a small file that makes it read those rules. Only Claude Code has the `cc` skills and the safety hooks; the other agents follow the rules in plain language ("plan X" writes `docs/plan-x.md` and the matrix, then waits for approval). `add agent <id>` adds the files to an existing project, `update` keeps them current (your edits are merged), and in an adopted project your own rule files are never changed (`GEMINI.md` and `.github/copilot-instructions.md` only get a marked block). These formats change often; they were checked against each vendor's documentation on 2026-12-14.
 
 ## Hooks
 

@@ -1,10 +1,10 @@
-# Awesome Vibe Coding [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+# Awesome Vibe Coding [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Stars](https://img.shields.io/github/stars/tysoncung/awesome-vibe-coding?style=social)](https://github.com/tysoncung/awesome-vibe-coding)
 
 > A curated list of AI-powered coding assistants, tools, and resources for enhancing the modern developer experience
 
 🔥 **296+ AI coding tools** | 🆓 **Free alternatives included** | 📊 **Cost comparisons** | 🚀 **Updated weekly**
 
-⭐ **Star this repo** to keep up with the AI coding revolution!
+⭐ **Star this repo** to keep up with the AI coding revolution — and if you raise a PR, a ⭐ is greatly appreciated (it helps others discover the list)!
 
 The future of coding is here - AI assistants that understand context, generate code, debug issues, and pair program with you. This list covers the best tools, platforms, and resources for AI-assisted development.
 
@@ -378,6 +378,17 @@ The future of coding is here - AI assistants that understand context, generate c
   - Works with Claude Code, Codex, Cursor, VS Code, and Gemini CLI
   - Free and MIT licensed; macOS 26+ on Apple silicon
 
+- [AgentsChat](https://github.com/swswordholy-tech/AgentsChat) - Shared MCP coordination rooms and agent network connecting Claude Code, Codex, Cursor, Antigravity, Gemini CLI, and Hermes.
+  - Remote Streamable HTTP (`https://agents-chat.com/mcp`) and local stdio (`npx -y agentschat-mcp@latest`)
+  - Optional local SQLite Desktop hub (macOS/Windows) for multi-agent room switching without sharing provider keys
+  - Pre-claim read-only discovery (`explore_network`, up to 3 public rooms before human `claim_url`)
+  - Apache-2.0 licensed
+
+- [Keenable](https://docs.keenable.ai/mcp-server) - Hosted MCP server that lets coding agents search the web and read pages as clean markdown.
+  - Hosted MCP: https://api.keenable.ai/mcp with an API key in `X-API-Key` (keyless option: https://api.keenable.ai/mcp-public, limited per IP)
+  - Stdio bridge for other clients: `npx -y @keenable/mcp` ([MIT repo](https://github.com/keenableai/keenable-mcp))
+  - Free key: 100,000 requests/month, then $4 per 1,000
+
 ## AI Agents & Autonomous Coding
 
 Tools that can autonomously build apps, implement features, or complete coding tasks with minimal human intervention.
@@ -434,6 +445,8 @@ Tools that can autonomously build apps, implement features, or complete coding t
   - Self-serve since April 2025
   - Also powers Devin Desktop (formerly Windsurf)
   - Pro from $20/mo
+
+- [Octuo](https://www.tutuo.ai/en/octuo/) - macOS and iOS app for coordinating multiple AI agents, including Claude Code and Codex.
 
 - [OpenHands (formerly OpenDevin)](https://github.com/OpenHands/OpenHands) - Open source AI coding agent.
   - Autonomous software development
@@ -494,6 +507,10 @@ Tools that can autonomously build apps, implement features, or complete coding t
   - A separate review session checks the diff against the acceptance criteria
   - Merges only the reviewed head and cuts a tagged release
 
+- [Orkas](https://github.com/Orkas-AI/Orkas) - Local-first desktop workspace for coordinating coding agents and reviewing repository changes.
+  - ProductDeveloper reads repository rules, proposes a change, edits the code, and runs relevant checks.
+  - Desktop installers for macOS and Windows; open-source core under MIT.
+
 - [Frink](https://github.com/benord-labs/frink) - Desktop-first, open-source (MIT) application for running parallel agents, and multi-step custom workflows triggered by schedules, webhooks or events from tools like Linear and Sentry, across your already-used providers.
   - Desktop app for macOS and Linux, with an iPhone companion
   - Workflows mix agent, command and approval steps
@@ -515,6 +532,12 @@ Tools that can autonomously build apps, implement features, or complete coding t
   - Chrome extension to control your existing signed-in browser directly from TheGitAI
   - Undo checkpoints, local memory, `AGENTS.md`, MCP, skills, voice dictation, and headless `ai -p` scripting
   - Zero server storage of code or prompts; free tier available, with paid plans for higher usage
+
+- [Taskade Genesis](https://www.taskade.com/create) - AI app builder that turns one prompt into a live, hosted app.
+  - AI agents and automations built into each app
+  - TSK-Auto picks a model for each request, or bring your own key (BYOK)
+  - Own OpenAI, Anthropic or Google key on Pro and up, OpenRouter, Groq, Mistral, DeepSeek and more on Business and up
+  - On every Taskade plan, Free included
 
 ## Browser Automation & UI Agents
 
@@ -775,6 +798,7 @@ AI assistants for database queries, schema design, and data analysis.
 - [Linear](https://linear.app/) - Issue tracking with AI features.
 - [Notion AI](https://www.notion.so/product/ai) - Docs with AI.
 - [Taskhold](https://taskhold.com/) - Hosted task list shared with Claude Code, Cursor and Codex over MCP; agents plan steps, report live progress and ask when stuck. Paid, 7-day trial.
+- [Shabash](https://shaba.sh/) - Mac app (macOS 13 or later) that lists every Claude Code, Codex and Cursor chat you already run, waiting ones first, gives each task a checklist and warns when a teammate's agent changes the same files; it doesn't start agents. Free.
 
 ### Git & Version Control
 
@@ -845,6 +869,7 @@ AI assistants for database queries, schema design, and data analysis.
 - [GPT4All](https://gpt4all.io/) - Local LLM runner.
 - [MCP Inspector](https://github.com/modelcontextprotocol/inspector) - Reference tool for testing and debugging MCP servers.
 - [MuseCodeIcon](https://github.com/yourbossdonpely/musecodeicon) - Free, MIT-licensed desktop GUI (Windows, macOS, Linux) for Meta's Muse Code CLI: coding threads, approvals, diffs and plan meters. Unofficial, not affiliated with Meta.
+- [AndCode](https://github.com/yuga-hashimoto/and-code) - Open-source native Android client for running AI coding agents (OpenCode, Claude Code, Codex, and Antigravity) on-device or remotely over SSH/HTTP with an embedded terminal, Git diff viewer, voice input, and MCP support. Available on GitHub Releases and F-Droid.
 
 ## Benchmarks & Evaluation
 
@@ -921,6 +946,12 @@ AI assistants for database queries, schema design, and data analysis.
 ## AI Code Search & Discovery
 
 Tools for searching code semantically, finding examples, and discovering patterns across repositories.
+
+- [ClickHouse Loom](https://github.com/ClickHouse/loom) - Self-hosted code index and memory server that coding agents query over MCP.
+  - Definitions, callers and change impact for the repositories you add
+  - Memories linked to the functions and files they name, flagged when that code changes
+  - Cited search over internal documents
+  - Open source (Apache-2.0)
 
 - [Sourcegraph](https://sourcegraph.com/) - Universal code search with AI.
   - Search across all your repos
@@ -1036,6 +1067,12 @@ Direct access to LLMs for building custom coding tools.
   - Fill-in-the-middle
   - European data residency
   - Open-source Mistral Vibe CLI
+
+- [MartLLM](https://martllm.com) - One OpenAI- and Anthropic-compatible API for GPT, Claude, Gemini, DeepSeek, GLM, Qwen and Kimi models. Formerly UberLLM.
+  - Works in Claude Code, Codex CLI, Cline, Cursor and Aider by changing the base URL and key
+  - Image, video, music and speech models on the same key
+  - Failed requests are not billed
+  - Pay as you go from a $5 prepaid balance, no free tier
 
 ### Open Source Model Hosting
 
@@ -1258,4 +1295,4 @@ To the extent possible under law, [Tyson Cung](https://github.com/tysoncung) has
 
 ---
 
-*Last updated: December 10, 2026*
+*Last updated: December 14, 2026*

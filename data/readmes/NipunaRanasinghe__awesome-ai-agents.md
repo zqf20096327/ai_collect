@@ -164,6 +164,7 @@ Agents designed for specific tasks or industries.
 | [Agon](https://github.com/AutoResearch-Factory/Agon)            | ![](https://img.shields.io/github/stars/AutoResearch-Factory/Agon)  | Prompt Economy orchestrator: reusable scientist/coder/auditor loops instead of per-task prompts, 18 roles, 10+ disciplines |
 | [Caesar](https://github.com/jasonzliang/caesar-agent)           | ![](https://img.shields.io/github/stars/jasonzliang/caesar-agent)   | Builds a knowledge graph while exploring the web, then refines drafts via adversarial synthesis                            |
 | [AlphaSift](https://github.com/ZhuLinsen/alphasift)             | ![](https://img.shields.io/github/stars/ZhuLinsen/alphasift)        | Multi-market equity research agent with deterministic red-flag cap, walk-forward validation, and 14-tool STDIO MCP         |
+| [QuantDinger](https://github.com/OpenByteInc/QuantDinger)       | ![](https://img.shields.io/github/stars/OpenByteInc/QuantDinger)    | Self-hosted financial research platform for agents to study market factors and test Python strategies against a baseline   |
 
 | [HumanPen Skill](https://github.com/humanpen/humanpen-skill)             | ![](https://img.shields.io/github/stars/humanpen/humanpen-skill)             | Academic document rewriting, translation, citation formatting, and condensation via a credit-based cloud service                                                                |
 
@@ -257,6 +258,7 @@ Tools and systems for managing AI agents.
 | [ax](https://github.com/Necmttn/ax)                             | ![](https://img.shields.io/github/stars/Necmttn/ax)               | Local-first evidence graph for coding-agent sessions, tool calls, skills, and cost    |
 | [Agent Evaluation](https://github.com/awslabs/agent-evaluation) | ![](https://img.shields.io/github/stars/awslabs/agent-evaluation) | Benchmarking agent capabilities                                                       |
 | [Simple Evals](https://github.com/openai/simple-evals)          | ![](https://img.shields.io/github/stars/openai/simple-evals)      | OpenAI's lightweight LLM evaluation library                                           |
+| [agentest](https://github.com/srpadmanabhuni/agentest)          | ![](https://img.shields.io/github/stars/srpadmanabhuni/agentest)  | Offline pytest checks of agent traces for false success claims and unauthorized tools |
 
 ### 📈 Observability
 
@@ -283,6 +285,7 @@ Tracing, monitoring, and debugging tools for agents in production.
 | [Warren](https://github.com/jayminwest/warren)                  | ![](https://img.shields.io/github/stars/jayminwest/warren)         | Runs coding agents with isolation, lifecycle management, spend limits, recovery, and Git delivery |
 | [Agent Substrate](https://github.com/agent-substrate/substrate) | ![](https://img.shields.io/github/stars/agent-substrate/substrate) | Kubernetes runtime that runs agents in gVisor or microVM sandboxes and suspends idle ones         |
 | [Buddy Sandbox SDK](https://github.com/buddy/sandbox-sdk)       | ![](https://img.shields.io/github/stars/buddy/sandbox-sdk)         | TypeScript SDK that creates isolated Ubuntu sandboxes in the Buddy.Works cloud and runs commands  |
+| [agentgateway](https://github.com/agentgateway/agentgateway)    | ![](https://img.shields.io/github/stars/agentgateway/agentgateway) | Proxy for routing, securing and observing agent traffic over MCP and A2A                          |
 
 ### 🔒 Security & Governance
 
@@ -311,6 +314,7 @@ Open protocols and implementations for agent-to-tool and agent-to-agent interope
 | [MCP Servers](https://github.com/modelcontextprotocol/servers)                         | ![](https://img.shields.io/github/stars/modelcontextprotocol/servers)              | Official collection of reference MCP server implementations                             |
 | [A2A](https://github.com/a2aproject/A2A)                                               | ![](https://img.shields.io/github/stars/a2aproject/A2A)                            | Open protocol started by Google for agent-to-agent communication across frameworks      |
 | [FastMCP](https://github.com/PrefectHQ/fastmcp)                                        | ![](https://img.shields.io/github/stars/PrefectHQ/fastmcp)                         | Pythonic framework for building MCP servers and clients                                 |
+| [AGENTS.md](https://github.com/agentsmd/agents.md)                                     | ![](https://img.shields.io/github/stars/agentsmd/agents.md)                        | Open format for giving coding agents project-specific instructions                      |
 
 ---
 
@@ -354,12 +358,13 @@ Join the conversation and stay updated on AI agent developments.
 
 ### 👥 Communities
 
-| Name                | Link                                                       | Description                                          |
-| ------------------- | ---------------------------------------------------------- | ---------------------------------------------------- |
-| LangChain Community | [Discord](https://discord.gg/langchain)                    | Active developer community                           |
-| AutoGen Discussions | [GitHub](https://github.com/microsoft/autogen/discussions) | Microsoft AutoGen community forum                    |
-| AgentOps Discord    | [Join](https://discord.gg/agentops)                        | Developer space for observability and testing agents |
-| Letta AI Community  | [Discord](https://discord.gg/letta)                        | Discussions on adaptive memory in AI agents          |
+| Name                  | Link                                                       | Description                                            |
+| --------------------- | ---------------------------------------------------------- | ------------------------------------------------------ |
+| LangChain Community   | [Discord](https://discord.gg/langchain)                    | Active developer community                             |
+| AutoGen Discussions   | [GitHub](https://github.com/microsoft/autogen/discussions) | Microsoft AutoGen community forum                      |
+| AgentOps Discord      | [Join](https://discord.gg/agentops)                        | Developer space for observability and testing agents   |
+| Letta AI Community    | [Discord](https://discord.gg/letta)                        | Discussions on adaptive memory in AI agents            |
+| Agentic AI Foundation | [Website](https://aaif.io)                                 | Linux Foundation home of MCP, A2A, goose and AGENTS.md |
 
 ### 📰 Newsletters
 

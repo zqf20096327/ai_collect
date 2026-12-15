@@ -4,7 +4,7 @@
 
 *Korean agent skills for Claude Code & Codex — idea → PRD → architecture → plan → verification harness → autonomous loop.* ([English](README.en.md))
 
-[![version](https://img.shields.io/badge/version-2.2.4-blue)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-2.3.0-blue)](CHANGELOG.md)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2)](#설치)
 [![Codex](https://img.shields.io/badge/Codex-plugin-10A37F)](docs/getting-started.md#codex)
@@ -15,7 +15,7 @@
 
 "이런 앱을 만들고 싶어"에서 출발해 요구·기술·설계 문서를 정리하고, 작업을 나누고, 검증 기준을 세운 뒤
 **그 기준을 실제로 통과할 때까지 구현·검증·복구를 스스로 이어 갑니다.**
-사람은 IDEA·PRD·TRD를 에이전트와 대화로 정하고, 시작 전에 목적·권한·예산을 정하며, 화면 제품이면 디자인을 고릅니다. Loop가 시작되면 질문 없이 끝까지 갑니다.
+사람은 IDEA·PRD·TRD를 에이전트와 대화로 정하고(누가 쓰는지와 역할별로 "쓸 수 있다"의 기준 포함), 시작 전에 목적·권한·예산을 정하며, 화면 제품이면 디자인을 고릅니다. Loop가 시작되면 질문 없이 끝까지 갑니다.
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "16px", "fontFamily": "Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif", "lineColor": "#94A3B8", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "transparent", "clusterBorder": "#CBD5E1"}, "flowchart": {"curve": "basis", "nodeSpacing": 28, "rankSpacing": 36, "padding": 14}}}%%
@@ -29,6 +29,8 @@ flowchart TB
         D["<b>구현</b><br/>독립 작업은 병렬"] --> E(["<b>게이트</b><br/>lint → unit → e2e"]) -->|PASS| F(["<b>독립 검증</b><br/>구현하지 않은 세션"])
         E -.->|FAIL| D
         F -.->|FAIL| D
+        F -->|"phase를 넘을 때 · 최종"| H(["<b>실사용 판정</b><br/>역할별 별도 시험자"])
+        H -.->|결함| D
     end
     G["<b>완료 보고</b><br/>증거 · 남은 미검증"]
     PREP --> LOOP
@@ -41,13 +43,14 @@ flowchart TB
     linkStyle default stroke:#94A3B8,stroke-width:1.6px
     class A,B,C prep
     class D work
-    class E,F gate
+    class E,F,H gate
     class G done
     style PREP fill:transparent,stroke:#818CF8,stroke-dasharray:4 4,color:#6366F1
     style LOOP fill:transparent,stroke:#22D3EE,stroke-dasharray:4 4,color:#0891B2
 ```
 
 - **완료는 증거로 판정합니다.** `lint → unit → e2e → task_validation` 순서로 판정하고, 마지막 판정은 그 코드를 만들지 않은 별도 세션이 실제로 실행해 내립니다.
+- **"명세대로 됐나"에서 멈추지 않고 "실제로 쓸 수 있나"까지 봅니다.** 사람이 쓰는 제품이면 PRD에서 누가 쓰는지(예: 치과 앱의 원장·실장·직원)와 역할별 기준을 정합니다. 프로젝트 중 몇 번과 마지막에, 만든 쪽의 시험 자료를 받지 않은 별도 시험자가 그 역할로 하루 업무를 이어서 해 봅니다([실사용 판정](docs/harness.md#실사용-판정-real_use)).
 - **질문은 Loop 전에 합니다.** IDEA·PRD·TRD는 대화로 정합니다. 내용을 구체적이고 사용자에게 맞게 만들도록 선택지·이유·추천안을 붙여 필요한 만큼 묻고, 문서마다 요약과 가정을 보여 드리고 검토를 받습니다. 목적·권한·예산·금지 사항, 쓸 모델과 사용량 한도에 걸렸을 때의 처리도 Loop 전에 정합니다.
 - **막히면 사람을 기다리지 않고 전략을 바꿉니다.** 같은 방식의 수정이 3번 안에 풀리지 않으면 원인을 다시 분석해 다른 방법을 씁니다. 끝내 안 되면 변경과 증거를 남기고 미완료로 정직하게 보고합니다.
 - **독립 작업은 병렬로 합니다.** 워커 수는 작업의 독립성과 자원을 보고 에이전트가 정합니다. [Orca](docs/loop.md#orca에서-병렬로-돌리기)가 있으면 워크트리 워커로 나눠 돌립니다.
@@ -85,7 +88,7 @@ codex plugin marketplace add GangJaeYu/harness_loop_full_korean
 codex plugin add harness-loop-fullstack-kor@harness-loop-fullstack-kor
 ```
 
-버전을 고정하려면 `GangJaeYu/harness_loop_full_korean@v2.2.4`처럼 붙입니다.
+버전을 고정하려면 `GangJaeYu/harness_loop_full_korean@v2.3.0`처럼 붙입니다.
 **1.x(`harness-loop-fullstack`)를 쓰고 있었다면** 2.0에서 플러그인 이름이 바뀌었으니 [시작하기](docs/getting-started.md#1x에서-옮기기)를 따라 바꿔 설치하세요.
 
 **필요한 것:** git, Claude Code 또는 Codex CLI. 나머지 도구(Docker, 브라우저 테스트, WSL, Orca 등)는 프로젝트에 필요할 때 에이전트가 확인하고, 없으면 Loop 전에 알려 줍니다.
@@ -110,7 +113,7 @@ $bug-fix 검색에서 소문자로 찾으면 결과가 빠져                   
 | 이럴 때 | 스킬 | 만들어지는 것 |
 |---|---|---|
 | 아이디어가 아직 막연하다 | `idea-brainstorm` | `docs/IDEA.md` |
-| 요구와 완료 기준을 정한다(화면이면 디자인 선택까지) | `prd-generator` | `docs/PRD.md`, 디자인 정본 |
+| 요구와 완료 기준, 쓰는 역할과 실사용 기준을 정한다(화면이면 디자인 선택까지) | `prd-generator` | `docs/PRD.md`, 디자인 정본 |
 | 기술을 정한다 | `trd-generator` | `docs/TRD.md` |
 | 구조와 흐름을 설계한다 | `architecture-generator` | `docs/ARCHITECTURE/` |
 | 작업을 나눈다 | `plan-generator` | `plan_setup/` |
@@ -123,8 +126,9 @@ $bug-fix 검색에서 소문자로 찾으면 결과가 빠져                   
 
 ## 알아 둘 점
 
-- **작은 일에는 가볍게 씁니다.** 문서만 원하거나 작은 수정이면 전체 흐름을 강제하지 않습니다. 다만 Loop로 완성까지 가는 일은 단일 프롬프트보다 시간과 토큰이 더 듭니다. 검증을 실제로 돌리기 때문입니다.
+- **작은 일에는 가볍게 씁니다.** 문서만 원하거나 작은 수정이면 전체 흐름을 강제하지 않습니다. 다만 Loop로 완성까지 가는 일은 단일 프롬프트보다 시간과 토큰이 더 듭니다. 검증을 실제로 돌리기 때문입니다. 실사용 판정은 작은 앱 시험에서 시간을 약 2배, 비용을 약 1.25배 늘렸습니다.
 - **부모(조정) 세션이 끊기면 멈춥니다.** 자동으로 되살리지 않습니다. 다시 부르면 기록과 실제 상태를 확인해 이어 갑니다.
+- **실사용 판정은 AI 시험자의 판정입니다.** 실제 사람이 써 본 결과를 대신하지 않으며, 보고에서도 구분합니다.
 - **Orca로 띄운 Claude 워커는 권한 확인 없이 실행됩니다.** Orca의 동작 방식입니다. 허용 범위는 Loop 전 합의에 분명히 적어 두세요.
 - Claude Code와 Codex 양쪽에서 아이디어부터 Loop 완료까지의 흐름을 확인했습니다. 화면·DB가 있는 큰 제품의 장시간 Loop는 아직 사례가 적습니다.
 
@@ -135,7 +139,7 @@ $bug-fix 검색에서 소문자로 찾으면 결과가 빠져                   
 | [시작하기](docs/getting-started.md) | 설치, 1.x에서 옮기기, 플러그인 없이 쓰기, 첫 프로젝트 |
 | [스킬 안내](docs/skills.md) | 스킬 13개의 용도·산출물·다음 단계 |
 | [진행 방식](docs/workflow.md) | 합의, 단계 확인, 디자인 선택, 문서가 바뀔 때 |
-| [검증 하네스](docs/harness.md) | 네 게이트, 독립 검증, 다른 OS 검증 |
+| [검증 하네스](docs/harness.md) | 네 게이트, 독립 검증, 실사용 판정, 다른 OS 검증 |
 | [개발 루프](docs/loop.md) | 병렬과 Orca, 실패와 전략 전환, 중단과 재개, 모델과 한도 |
 | [변경 기록](CHANGELOG.md) | 버전별 변경 |
 

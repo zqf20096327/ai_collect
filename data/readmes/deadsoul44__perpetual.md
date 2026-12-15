@@ -54,8 +54,9 @@ Perpetual is built in Rust and provides high-performance bindings for Python and
 - `pandas`: Enables support for training directly on Pandas DataFrames.
 - `polars`: Enables zero-copy training support for Polars DataFrames.
 - `scikit-learn`: Provides a scikit-learn compatible wrapper interface.
-- `xgboost`: Enables saving and loading models in XGBoost format for interoperability.
-- `onnxruntime`: Enables exporting and loading models in ONNX standard format.
+- `xgboost`: Lets you load models exported with `save_as_xgboost` in XGBoost for interoperability.
+- `onnx`: Required to export models in ONNX standard format with `save_as_onnx`.
+- `onnxruntime`: Lets you run inference with exported ONNX models.
 
 ## Usage
 
@@ -140,4 +141,4 @@ Contributions are welcome. Check <a href="https://github.com/deadsoul44/perpetua
 
 ## Paper
 
-PerpetualBooster prevents overfitting with a generalization algorithm. The paper is work-in-progress to explain how the algorithm works. Check our <a href="https://deadsoul44.github.io/perpetual/architecture.html#how-perpetual-works" target="_blank">documentation</a> for a high level introduction to the algorithm.
+PerpetualBooster prevents overfitting with a generalization algorithm. The paper is work-in-progress to explain how the algorithm works. Check our <a href="https://deadsoul44.github.io/perpetual/architecture.html#perpetualbooster-algorithm-how-it-works" target="_blank">documentation</a> for a high level introduction to the algorithm.

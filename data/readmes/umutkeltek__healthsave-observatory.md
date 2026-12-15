@@ -14,6 +14,10 @@
 </p>
 
 <p align="center">
+  On Android? HealthSave for Android reads Health Connect and is in a closed test on Google Play that anyone can join, in two steps: <a href="https://groups.google.com/g/healthsave-test">join the test group</a> with your Google Play account, then <a href="https://play.google.com/apps/testing/com.healthsave.android">tap “Become a tester”</a>. Pro is a separate purchase on each store.
+</p>
+
+<p align="center">
   <a href="https://github.com/umutkeltek/healthsave-observatory/releases/latest"><img src="https://img.shields.io/github/v/release/umutkeltek/healthsave-observatory?style=for-the-badge&label=Release&color=111318" alt="Latest release"></a>
   <a href="https://github.com/umutkeltek/healthsave-observatory/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/umutkeltek/healthsave-observatory/ci.yml?style=for-the-badge&label=CI&logo=githubactions&logoColor=white&color=111318" alt="CI"></a>
   <a href="LICENSING.md"><img src="https://img.shields.io/badge/License-Elastic%202.0-111318?style=for-the-badge" alt="License: Elastic 2.0"></a>
@@ -68,10 +72,10 @@ If you want your backups looked after, **Observatory Care** costs $99 a year or 
 You need Node.js and [Docker Compose v2](https://docs.docker.com/compose/install/) on macOS, Linux, or Windows through WSL2.
 
 ```bash
-npx -y healthsave@0.1.5 setup basic --ref v1.6.5 --dir "$HOME/healthsave-observatory" --no-input
+npx -y healthsave@0.1.5 setup basic --ref v1.6.6 --dir "$HOME/healthsave-observatory" --no-input
 ```
 
-The command installs Observatory v1.6.5 and runs **Basic setup**, which creates the passwords and an API key, then starts the default services. After that:
+The command installs Observatory v1.6.6 and runs **Basic setup**, which creates the passwords and an API key, then starts the default services. After that:
 
 1. Run `cd ~/healthsave-observatory && ./healthsave pair`. It prints your server's address and API key. If no QR code appears, install `qrencode` on the server and run the command again.
 2. Scan the QR code with the iPhone Camera. HealthSave opens Server Sync with the address and key filled in. Tap **Sync Latest Changes** to send the last 7 days, or **Backfill Past Data** for your whole history (needs Pro).

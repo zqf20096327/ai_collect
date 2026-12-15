@@ -99,8 +99,9 @@ The installer detects your AI tools, shows the proposed setup and asks **Write t
 | Codex | `codex` | OpenAI's terminal agent; read-only filesystem sandbox for `--audit`, project rules when main |
 | Gemini (via Antigravity CLI) | `agy` | Google's terminal agent; project rules and custom agents when main |
 | Grok | `grok` | xAI's terminal agent on a subscription |
-| Hermes | `hermes` | A free terminal agent using the providers you authenticate |
+| Hermes | `hermes` | A terminal agent whose usage cost depends on your provider |
 | Qwen Code | `qwen` | A terminal agent using your provider key; project rules when main |
+| [OpenCode](https://github.com/anomalyco/opencode) | `opencode` | Opt-in terminal agent for local or hosted models, with project rules when main |
 | Ollama | `ollama` | A model runtime that runs on your machine |
 | Claude, ChatGPT and Gemini apps | `claude-app`, `chatgpt-app`, `gemini-app` | `PASTE-INTO-YOUR-AGENT.md`: a routing block for your chat app |
 
@@ -121,7 +122,7 @@ aunx cli-run '<lane>' --brief TASK_BRIEF.md
 node bin/cli-run.mjs '<lane>' --brief TASK_BRIEF.md
 ```
 
-`--doctor --run` sends a small live check through your own vendor sign-ins. Each run records the requested model and effort and a fixed result class in a local log. A missing result returns nonzero. Add `--expect-file` or `--expect-json` when success needs a concrete output contract. Verify commands from a brief's `## Verify commands` section or repeatable `--verify` run after accepted output; a failure exits 24 and keeps the output. After a quota result, `fallbacks.json` guides the runner to the next installed lane in another billing pool and names the lane that ran; `--no-fallback` turns this off. [Runner reference](bin/README.md).
+`--doctor --run` sends a small live check through your own vendor sign-ins. Each run records the requested model and effort and a fixed result class in a local log. A missing result returns nonzero. Add `--expect-file` or `--expect-json` when success needs a concrete output contract. Verify commands from a brief's `## Verify commands` section or repeatable `--verify` run after accepted output; a failure exits 24 and keeps the output. After a quota result, `fallbacks.json` guides the runner to the next installed lane in another billing pool and names the lane that ran; `--no-fallback` turns this off. OpenCode stays out of automatic fallback. [Runner reference](bin/README.md).
 
 ## Task brief (`aunx brief`) and acceptance checks (`aunx checks`)
 
@@ -144,7 +145,39 @@ aunx route --class frontier --data private --write
 
 The first suggests cheap bulk work; the second suggests planning. Each prints the AI assigned to that role in your installation. Use `--dir PATH` for a custom rules folder; otherwise it reads `./ai-orchestrator/MANIFEST.json`, then `./MANIFEST.json`. With no install, it prints a generic suggestion and an install notice. The classifier uses keywords and points unmatched requests to `ROUTING.md`. It reads JSON and launches no worker.
 
-The class command prints the first installed lane eligible for that class, data and read or write access, and names why each earlier candidate was skipped. Classes live in editable `classes.json`; `--json` gives machine output.
+The class command respects the enabled lanes in your installation and prints the first installed lane eligible for that class, data and read or write access, and names why each earlier candidate was skipped. Classes live in editable `classes.json`; `--json` gives machine output.
+
+## More model choices
+
+For the Level 3 gateway, see [the model and endpoint table](docs/catalog.md#level-3-gateway-models). Try `google-neon` for interactive coding or `openai-astra` for demanding analysis. Each requires its own provider selection. The existing long-context and second-opinion routes keep their models.
+
+For vector retrieval, try `aunx route "generate embeddings for document search"`. Google embedding aliases use the embeddings endpoint. For local text work, two optional Ollama models have manual pull commands in the [Level 3 guide](docs/part-3-advanced.md#optional-local-models).
+
+### Choose a model in OpenCode
+
+```bash
+aunx opencode --discover
+aunx opencode --discover --prefer-local
+opencode models | aunx opencode
+```
+
+This shows task suggestions for the IDs in your current list. To see only models with recorded use, [supply a local statistics file](bin/README.md#opencode-model-suggestions). Discovery sends no prompt.
+
+### Delegate to OpenCode
+
+[OpenCode](https://github.com/anomalyco/opencode) is an MIT-licensed coding agent. Select it explicitly at Level 2 or 3. It can use [Ollama](https://docs.ollama.com/integrations/opencode) or hosted providers. Check the endpoint, permissions and cost before dispatch.
+
+```bash
+npx model-orchestrator --yes --level 2 --ais codex,opencode --primary codex --dry-run
+```
+
+Keep your own tools and project paths. Remove `--dry-run` to apply the setup. Then replace the quoted placeholder with a listed chat model.
+
+```bash
+aunx cli-run opencode --model '<provider>/<model-id>' 'Explain the project layout.'
+```
+
+The runner checks the current listing and uses the chosen ID. You can also [pin the model for this project](bin/README.md#send-a-task-to-opencode). A missing model stops the call. No automatic switch to another lane.
 
 ## See where your agent sends work (`aunx route-metrics`)
 
@@ -231,7 +264,7 @@ Run `npx model-orchestrator --uninstall --dir ./ai-orchestrator --project .` (ad
 <summary><strong>Platform support, and every test this suite skips</strong></summary>
 
 
-Node 18 or newer, with zero runtime dependencies. Works on macOS and Linux; the level 3 box templates assume Ubuntu. Windows: CI runs the suite on `windows-latest` (Node 18, 20, 22), including lane execution end to end through `cli-run` against a fake CLI installed the same way npm installs a real one (a `.cmd` shim). `cli-run` never runs a lane through `cmd.exe`: it resolves the shim to the Node script underneath and spawns Node directly, so a prompt reaching a real lane never passes through a Windows shell. A `.cmd` or `.bat` lane that cannot be resolved that way (an old or hand-edited shim) is refused with exit 13 and a message saying how to fix it, rather than run through `cmd.exe`: a batch file re-reads its arguments after `cmd.exe` has parsed them once, and no escaping fully contains a prompt through both passes. Install, detection, the hooks and `cli-run`'s `taskkill` tree kill are tested on Windows too, including SIGTERM/SIGINT to the wrapper (Windows has no OS-level signals: both terminate it unconditionally, verified there rather than treated the same as POSIX). The Windows skip list covers POSIX behavior, with each skip pinned by `test/prose.test.js`: `statSync().mode`'s executable bit (NTFS has none, so that one assertion is conditional inside a test that otherwise runs everywhere); a lane dying mid-run from a real POSIX signal (a real Windows lane cannot die "by signal"); running `weekly-audit.sh`'s watchdog functions for real under Git Bash's job control, both the end-to-end run and the `bounded()` timeout check (the script itself only ever runs on the Ubuntu box it targets); and a `mkfifo` FIFO at the rules path, the one case that proves `route-gate.mjs` cannot HANG on a non-regular file, since Windows has no `mkfifo` to build one (the guard behind it is covered on every OS by a directory at the same path); and an untracked `mkfifo` FIFO in the repository `cli-run --audit` sizes, the case that proves `--effort auto` never opens a non-regular file (the symlink half of that test runs on every OS). `test/prose.test.js` counts every `skip:` in the suite and requires this list to document each one.
+Node 18 or newer, with zero runtime dependencies. Works on macOS and Linux; the level 3 box templates assume Ubuntu. Windows: CI runs the suite on `windows-latest` (Node 18, 20, 22, 24), including lane execution end to end through `cli-run` against a fake CLI installed the same way npm installs a real one (a `.cmd` shim). `cli-run` never runs a lane through `cmd.exe`: it resolves the shim to the Node script underneath and spawns Node directly, so a prompt reaching a real lane never passes through a Windows shell. A `.cmd` or `.bat` lane that cannot be resolved that way (an old or hand-edited shim) is refused with exit 13 and a message saying how to fix it, rather than run through `cmd.exe`: a batch file re-reads its arguments after `cmd.exe` has parsed them once, and no escaping fully contains a prompt through both passes. Install, detection, the hooks and `cli-run`'s `taskkill` tree kill are tested on Windows too, including SIGTERM/SIGINT to the wrapper (Windows has no OS-level signals: both terminate it unconditionally, verified there rather than treated the same as POSIX). The Windows skip list covers POSIX behavior, with each skip pinned by `test/prose.test.js`: `statSync().mode`'s executable bit (NTFS has none, so that one assertion is conditional inside a test that otherwise runs everywhere); a lane dying mid-run from a real POSIX signal (a real Windows lane cannot die "by signal"); running `weekly-audit.sh`'s watchdog functions for real under Git Bash's job control, both the end-to-end run and the `bounded()` timeout check (the script itself only ever runs on the Ubuntu box it targets); and a `mkfifo` FIFO at the rules path, the one case that proves `route-gate.mjs` cannot HANG on a non-regular file, since Windows has no `mkfifo` to build one (the guard behind it is covered on every OS by a directory at the same path); and an untracked `mkfifo` FIFO in the repository `cli-run --audit` sizes, the case that proves `--effort auto` never opens a non-regular file (the symlink half of that test runs on every OS). `test/prose.test.js` counts every `skip:` in the suite and requires this list to document each one.
 
 Additional security regressions skip Windows for the project-hook symlink and manifest FIFO fixtures and the symlinked-manifest refusal message (symlink privileges and POSIX special files), the fsmonitor helper and runner lanes FIFO fixtures (POSIX executables and special files), the POSIX shell descendant timeout fixture (the argv equivalent still runs on Windows), and five weekly credential, report lifecycle and timeout marker runtime checks (the Ubuntu watchdog requires POSIX process-tree semantics). The rules-file replacement race also needs `mkfifo`. Their configuration and generated syntax remain covered on every platform. The prompt size cap regressions run the oversized-brief refusal on Linux and Windows only (macOS has no single-argument cap, so that brief runs there) and the spawn `E2BIG` fixture on Linux only (it needs a finite `ARG_MAX` to exceed); the cap arithmetic is covered on every platform.
 
@@ -264,6 +297,7 @@ The lane wiring and the output judges were written against these versions, which
 | `hermes` | Nous Research | 0.20.0 | `test/fixtures/hermes-0.20.0.txt`, a recorded run |
 | `qwen` | Alibaba | 0.22.3 | `test/fixtures/qwen-0.22.3-nokey.json`, a recorded run |
 | `ollama` | Ollama | 0.40.22 | the pinned image the level 3 box runs, `ollama/ollama:0.40.22@sha256:427a038b83452dcc780021326c41efad71d50a025602bb2afa61d7551948a3fd` |
+| `opencode` | Anomaly | 2.5.1 | `test/fixtures/opencode-2.5.1.jsonl`, a recorded run |
 
 Generated from `src/catalog.js` by `npm run gen:catalog`; `npm test` fails if this table and the catalog disagree. Original vendor fixtures were captured 2026-09-06; [fixture provenance](test/fixtures/README.md) records later captures and remaining gaps.
 

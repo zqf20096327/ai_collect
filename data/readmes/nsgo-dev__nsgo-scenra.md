@@ -7,7 +7,9 @@
 
 <p align="center">
   <strong>English</strong> |
-  <a href="README.zh-CN.md">简体中文</a>
+  <a href="README.zh-CN.md">简体中文</a> |
+  <a href="https://nsgo.dev/scenra/">Website</a> |
+  <a href="https://nsgo.dev/scenra/docs/">Docs</a>
 </p>
 
 <p align="center">
@@ -22,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img src="website/src/assets/screens/en/app-light.png" alt="Scenra">
+  <img src=".github/screenshots/en/app-light.png" alt="Scenra">
 </p>
 
 ## The name
@@ -75,7 +77,7 @@ On macOS, `.scenra` files open with the app from the Finder; on Windows and Linu
 5. Answer its questions and watch it make and draw the designs and flows; pick one in the list on the left.
 6. Start another conversation with ⌘N; new conversations keep the agent, model and settings chosen last.
 
-The [`flowfile` package comment](flowfile/) describes the file format.
+The [guide](https://nsgo.dev/scenra/docs/) covers projects, settings and the command line, and the [`flowfile` package comment](flowfile/) describes the file format.
 
 ## Command line
 

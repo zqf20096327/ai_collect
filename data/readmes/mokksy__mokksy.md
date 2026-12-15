@@ -18,7 +18,7 @@
 
 [Mokksy](https://mokksy.dev/) is a mock HTTP server with true response streaming and Server-Sent Events (SSE),
 built for testing LLM and agent clients where WireMock-style mocks fall short. One standalone Rust binary serves
-the mocks; thin Java, Kotlin and TypeScript clients register stubs, and the real provider SDK under test talks to it.
+the mocks; thin Java, Kotlin, TypeScript and Python clients register stubs, and the real provider SDK under test talks to it.
 
 Full documentation: https://mokksy.dev/. If you are an LLM or agent, read https://mokksy.dev/llms.txt.
 
@@ -59,6 +59,7 @@ the admin API (`/__mokksy/*`). Matching, SSE/NDJSON streaming, delays and the re
 | [`mokksy-client-kotlin`](jvm/mokksy-client-kotlin/)        | Kotlin Multiplatform client and DSL (JVM, macOS arm64)                         |
 | [`typescript/mokksy`](typescript/mokksy/)       | Zero-dependency TypeScript server launcher and client (Node 24+)            |
 | [`typescript/examples`](typescript/examples/)   | Examples with the official SDKs, run as conformance tests                      |
+| [`python`](python/)                             | Python client with a pytest plugin; the wheel bundles the server (Python 3.13+) |
 
 The former `ai-mocks-*` Kotlin mock modules were removed; the Rust server replaces them.
 
@@ -91,7 +92,7 @@ try (var mokksy = MokksyServer.start()) {
 }
 ```
 
-Kotlin Multiplatform (`dev.mokksy.aimocks:mokksy-client-kotlin`, package `dev.mokksy.client.kt`). It does not use the
+Kotlin Multiplatform (`dev.mokksy:mokksy-kotlin`, package `dev.mokksy.kotlin.client`). It does not use the
 Java client, and every call that talks to the server is `suspend`:
 
 ```kotlin
@@ -119,7 +120,7 @@ server.close();
 Add one dependency; it brings `mokksy-server`, so there is nothing to install:
 
 ```kotlin
-testImplementation("dev.mokksy.aimocks:mokksy-client:$mokksyVersion")
+testImplementation("dev.mokksy:mokksy:$mokksyVersion")
 ```
 
 The JVM clients run the first server binary they find:
@@ -133,8 +134,15 @@ In this repository, run `cargo build` in `rust/` once and JUnit tests start stra
 changing Rust code).
 
 For Gemini, use `gemini()` in Java and Kotlin and `gemini.generate` or `gemini.generate.stream` in raw stubs.
-Existing clients can still use the deprecated `genai()` entry point and the `genai.generate` and
-`genai.generate.stream` response kinds.
+
+Python ([guide](python/README.md)):
+
+```python
+with MokksyServer.start() as mokksy:  # runs the mokksy process
+    mokksy.openai.chat().model("gpt-4o").user_message_contains("hello").reply_text("Hi there")
+```
+
+In pytest, the `mokksy` fixture gives each test its own scope of a shared server.
 
 ### Install the server
 
@@ -146,8 +154,8 @@ brew install mokksy
 ```
 
 Or download an archive from [Releases](https://github.com/mokksy/mokksy/releases):
-`mokksy-<version>-<platform>.tar.gz` (`.zip` on Windows), where `<platform>` is `linux`, `macos` or `windows`
-followed by `-x86_64` or `-aarch64`. Each has a `.sha256` file:
+`mokksy-<version>-<platform>.tar.gz` (`.zip` on Windows), where `<platform>` is `linux-x86_64`, `linux-aarch64`,
+`macos-aarch64` or `windows-x86_64`. Each has a `.sha256` file:
 
 ```shell
 shasum -a 256 -c mokksy-<version>-<platform>.tar.gz.sha256
@@ -173,6 +181,12 @@ var mokksy = MokksyServer.connect("http://mokksy.internal:4242"); // Java; in Ko
 ```ts
 const mokksy = await MokksyClient.connect("http://mokksy.internal:4242");
 ```
+
+For test suites that can run either way, use `MokksyServer.open()` in Java or Kotlin/JVM, or
+`await MokksyClient.open()` in TypeScript. Set `MOKKSY_URL` to connect to a caller-managed server. When it is
+unset, the client starts a local process using `MOKKSY_BIN` or the launcher's default binary lookup. The
+`open()` arguments `url` and `binary` override their respective environment variables. A selected URL takes
+precedence over launching the binary.
 
 `close()` leaves a remote server running. Its stubs and journal are shared, so `reset()` and
 `verifyNoUnexpectedRequests()` affect everyone using it. The admin API has **no authentication**: expose it only on a
@@ -315,11 +329,9 @@ mokksy.openai().chat().userMessageContains("weather")
 `anthropic().messages()` has the same methods; match its tool result with `matchContains("", "tool_result")`. The Kotlin
 and TypeScript clients have `toolCall` and `replyToolCalls` too. In raw JSON the field is `"toolCalls": [{"name": "get_weather", "arguments": {...}}]`, with an
 optional `id`, on `openai.chat`, `anthropic.messages`, `gemini.generate`, `ollama.chat` and their `.stream` kinds
-(Gemini sends an `id` only when set; Ollama has no call id and rejects it). Every LLM kind uses the same reply field names: `text`,
+(Gemini and Ollama send an `id` only when set). Every LLM kind uses the same reply field names: `text`,
 `chunks`, `toolCalls`, `finishReason`, `messageId`, `model`; a kind rejects a field it cannot honour. The finish reason
-defaults to `tool_calls` or `tool_use` (OpenAI, Anthropic); Gemini defaults to `STOP` and Ollama to `stop`. Deprecated aliases still work: Anthropic `stopReason` (for `finishReason`) and
-Gemini `functionCalls` with `args` (for `toolCalls` with `arguments`); setting both is rejected. Ollama
-`ollama().chat().toolCalls(json)` also still takes the provider's own `tool_calls` array.
+defaults to `tool_calls` or `tool_use` (OpenAI, Anthropic); Gemini defaults to `STOP` and Ollama to `stop`.
 
 ### Config file
 
@@ -339,10 +351,8 @@ stubs:
       text: Hello
 ```
 
-An entry with `response` instead of `respond` is the deprecated legacy format of
-[Mokksy's file-based configuration](https://mokksy.dev/docs/mokksy/file-config/).
-In legacy entries `sse` and `stream` responses are always `200`: any other `status` on them is rejected at startup.
-Admin-format entries may set `status` on `sse`, `stream` and `live` (default `200`).
+An entry without `respond` (including the removed legacy `response` format) stops the start. `sse`, `stream` and
+`live` accept `status` (default `200`).
 
 ### Scripted and live streams
 

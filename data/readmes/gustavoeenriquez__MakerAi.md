@@ -36,7 +36,15 @@ Whether you need a simple one-provider integration or a multi-agent, multi-provi
 
 ---
 
-## 🚀 What's New in v4.1.2
+## 🚀 What's New in v4.2.0
+
+### C++Builder support
+MakerAI now works from **C++Builder** (RAD Studio 13.2) on Win32, Win64 and Win64x. [`Demos/CppBuilder/`](Demos/CppBuilder/) has ten C++ demos, C++ versions of the Café La Ladera series: chat with streaming, function calling, RAG, MCP server and client, an agent graph, system tools, persistent memory, human approval with checkpoints, guardrails and evals, and an FMX window with `TAIChatView`. Its README lists what a C++ project needs (`#pragma link "uMakerAi.Chat.Initializations"`, `MakerAI.lib` linked statically on Win32) and the pitfalls of calling a Delphi framework from C++. Two fixes made this possible: the Win32 object file of `uMakerAi.Chat.Initializations` was broken, and `AIChat.Control.FMX.hpp` did not compile.
+
+### ⚠️ Behaviour change
+- **The unit `uMakerAi.Utils.System` is now `uMakerAi.Utils.Process`** (same contents). In C++ the old name clashed with the RTL `System` namespace. Delphi code that lists it in a `uses` must change the name, or add `uMakerAi.Utils.System=uMakerAi.Utils.Process` to the project's *Unit aliases*.
+
+## What's New in v4.1.2
 
 A fix release: **the packages compile again on Delphi 11**. Three translated messages were longer than the 255 characters Delphi 11 allows in a string literal. `MakerAI`, `MakerAi.RAG.Drivers` and `MakerAiDsg` build on Delphi 11 (Win32/Win64); `MakerAi.UI` needs Skia, which ships with Delphi only from version 12 (on Delphi 11 install [Skia4Delphi](https://github.com/skia4delphi/skia4delphi)). No behaviour changes.
 
@@ -783,6 +791,12 @@ Small consoles with asserts that reproduce a specific issue against the live API
 
 ## 🔄 Changelog
 
+### v4.2.0 (2026-12-14)
+- New: **ten C++Builder demos** in `Demos/CppBuilder/` (chat with streaming, function calling, RAG, MCP server and client, agent graph, system tools, persistent memory, human approval with checkpoints, guardrails and evals, and an FMX window with `TAIChatView`), C++ versions of Café La Ladera demos, for Win32, Win64 and Win64x. Its README lists what a C++ project needs to use MakerAI. The old header check `Source/Packages/CppTest` is removed
+- Fix: **`AIChat.Control.FMX.hpp` did not compile in C++Builder**: the unit name becomes the namespace `Aichat::Control::Fmx`, so inside it `Fmx::Skia` pointed to the unit itself, and its implicit `using namespace Aichat::Control` made `Fmx` ambiguous in every later header (`AIChat.Input.hpp`...). The unit now emits namespace aliases into its header (`{$HPPEMIT}`) and turns off that `using`. Delphi code is not affected; recompile `MakerAi.UI` to regenerate the header
+- ⚠️ Change: **the unit `uMakerAi.Utils.System` is now `uMakerAi.Utils.Process`** (same contents: `TUtilsSystem`, `TInteractiveProcessInfo`, the process and pipe handles). In C++Builder the old name became the namespace `Umakerai::Utils::System`, which clashes with the RTL `System` namespace, so no C++ project that included the MakerAI headers compiled. Delphi code that lists the unit in its `uses` must change the name (or add `uMakerAi.Utils.System=uMakerAi.Utils.Process` to the project's *Unit aliases*). Demos 012, 041 and 051 are updated
+- Fix: **C++Builder Win32 could not link MakerAI** (`Invalid object file`): the Delphi 13 Win32 compiler writes a broken object file when a procedure has three or more `for ... in ['a', 'b']` loops over literal string arrays. The loops in `uMakerAi.Chat.Initializations` now iterate `TArray<string>.Create(...)` (same models). Checked with RAD Studio 13.2: a C++Builder program calls Claude through `TAiChatConnection` on Win32, Win64 and Win64x. A C++ project needs `#pragma link "uMakerAi.Chat.Initializations"` to register the drivers; on Win32, link `MakerAI.lib` statically (linking through `MakerAI.bpi` still fails)
+
 ### v4.1.2 (2026-12-13)
 - Fix: **the packages did not compile on Delphi 11** (`E2056 String literals may have at most 255 elements`): the `utils.python.arch` message in the English, Spanish and Portuguese tables was longer. It is now split in two literals (same text). `MakerAI`, `MakerAi.RAG.Drivers` and `MakerAiDsg` build on Delphi 11 (Win32/Win64); `MakerAi.UI` needs Skia, which Delphi 11 does not include (Skia4Delphi)
 
@@ -862,18 +876,4 @@ Small consoles with asserts that reproduce a specific issue against the live API
 - ⚠️ Fix: **TTS through `TAiChatConnection` sent an empty voice** — `SyncMediaParams` copied the connection's empty `TtsParams` over the voice the model's registry entry had set on the chat (`gpt-4o-mini-tts`: `Voice=alloy`) on every `Run`, and OpenAI answered 400 *Invalid value: ''* unless the voice was set by hand. Empty TTS and transcription fields on the connection no longer overwrite the chat's. Regression case `chat.tts.registry-voice`
 - Build: **packages and the regression suite compile without the IDE Library Path** (PR #132; `uMakerAi.Version.inc` included by relative path, missing search paths added, `MakerAI.dproj` synced with the `.dpk`); **Delphi sources check out with CRLF**, also in the GitHub ZIP (#133); PDF and audio marked as binary
 - New demos: **`Demos/Libro`** (chapters 3–37 of the 4.0 edition of the book), **`093-A2AChatAgentTool`** and **`094`–`105`** (*Café La Ladera* series); 012, 023, 036, 051 and 052 updated
-- Demos cleanup: the demo sets of 3.1, 3.4 and the previous book edition, plus six demos superseded by newer ones (010, 032-MCPServerDataSnap, 035, 062, 063, 065), moved to [`DeprecatedDemos/`](DeprecatedDemos/README.md); the demo list above is regrouped by topic and covers every project; the test consoles 014, 068 and 069 moved to `Tests/Integration/` (`IntegrationTests.groupproj`)
-- Demos `012-ChatAllFunctions` and `041-GeminiVeo` moved to `TAIChatView` / `TAIChatInput` (the last ones on the deprecated `TChatList`); `041` keeps the metadata to extend a video under the MD5 of its content and no longer leaks the result; `012` no longer pops up its connection parameters (with the resolved API key) when the driver changes
-- Demos on current models: `021` (`gpt-transcribe`, `gpt-4o-mini-tts`), Computer Use `066`/`083` (`claude-opus-5-5`, `gemini-3.8-flash`), `067`/`068` (`claude-haiku-5-5`, re-run live)
-- Regression suite: 158 cases (among the new ones: `a2a.executor.*`, `a2a.paths.multi-agent`, `a2a.bind-address`, `agents.suspend.after-free`, `chat.tts.registry-voice`, `rag.index.basic-score`, `chat.openai.media-model`, `chat.minimax.request`; `chat.gemini.request` now covers Argon and the new image alias)
-
-### v3.9.0 (2026-10-05)
-- Changed: **the PPM registry moved to `https://registry.cimamaker.com`** — new default in `TAiFunctions` (AutoMCP, PPM search), `TAiPrompts`, `TAiSkill`, the SKILL.md client and the demos. Code that sets `registry.pascalai.org` explicitly keeps working while that host stays up
-- ⚠️ Fix: **the OpenAI Responses driver never sent `max_output_tokens`** — `Max_Tokens` was silently ignored in the whole driver. `response.incomplete` now closes the stream with its finish reason, and `response.failed` / stream `error` events end the turn through the error path instead of leaving the caller waiting for its timeout
-- Fix: **parallel `tools/call` on a shared `TMCPClientSSE` lost responses** (a call waited 180 s and came back empty) — two races on the request id
-- New: **`TAiMCPServer.BindAddress`** (or the `MCP_BIND_ADDRESS` environment variable) binds SSE/HTTP MCP servers to one local IP; they always listened on 0.0.0.0
-- Fix: **Grok** — `reasoning_effort` reaches the grok-4 models and streaming returns usage (it came back as zeros)
-- Fix: `EnforceStrictSchema` crashed on JSON Schema union types (`"type": ["integer", "string"]`); Claude `code_execution` files keep their real names
-- New: **palette icons for every component** — 76 were missing (A2A, bridges, realtime, Jev, Qwen, GLM, Cohere, llama.cpp, tools, embeddings…), and the `MakerAi.UI` and `MakerAi.RAG.Drivers` packages had none because only `MakerAI` linked a resource. Each package now links its own `.res`. Generator and category sheet in `Source/Resources/`
-- Fix: **debug logs wrote to `C:\Temp` unconditionally** — the SChannel TLS transport (`schannel_diag.txt`), the Gemini Veo upload (`responses.txt`, which also leaked a stream) and the MakerAI realtime driver; the MCP client shutdown log did so in every Debug build. All off by default (opt-in: `MAKERAI_SCHANNEL_DIAG`, `MAKERAI_MCP_SHUTDOWN_LOG`). `MakerAiGrp.groupproj` now builds in the documented order and demo 059 lost an absolute `E:` path. Reported in #130
-- Fix: **`TAiMemory.Delete`, `Link` and `Unlink` return `Boolean`** — after the namespace isolation of 3.8 an operation
+- Demos cleanup: the demo sets of 3.1, 3.4 and the previous book edition, plus six demos superseded by newer ones (010, 032-MCPServerDataSnap, 035, 062

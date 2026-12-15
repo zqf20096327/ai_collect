@@ -234,8 +234,8 @@ The full tour is in [the manual](docs/manual/README.md).
   (see [SECURITY.md](SECURITY.md) for the exceptions).
 - **`/undo` and `/redo`** — put back everything an exchange changed, one exchange at a
   time, with a preview first. apogee snapshots the workspace, so a shell command's writes
-  are undoable too, and the history survives a restart: `apogee undo <session-id>`
-  reverts an unattended run.
+  are undoable too (a file over 64 MiB is left out, and named), and the history survives a
+  restart: `apogee undo <session-id>` reverts an unattended run.
 
 ### The terminal UI
 
@@ -247,7 +247,8 @@ The full tour is in [the manual](docs/manual/README.md).
   servers at a glance. Pin, fold or resize its sections, or set it with `/panel`
   ([side panel settings](docs/manual/configuration.md#the-side-panel)).
 - **Mouse everywhere** — every approval, picker and menu works with two clicks; the
-  footer's mode marker, git segment and model are clickable. Paths print as plain text, so your
+  footer's mode marker, git segment, model and host are clickable (a click on the host
+  opens the server picker). Paths print as plain text, so your
   terminal's own cmd/ctrl-click opens them.
 - **Git from the footer** — fetch, pull, push, sync, switch branch or rebase from a click
   or `/git`; the footer keeps the branch's ahead and behind counts current.

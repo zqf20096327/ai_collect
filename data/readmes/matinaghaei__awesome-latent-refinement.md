@@ -66,6 +66,8 @@ Architectures explicitly designed to perform reasoning through iterative latent-
 
 #### 2026
 
+- **When Do Two Hops Suffice? Learning Reusable Composition in Looped Transformers**. [![arXiv](https://img.shields.io/badge/arXiv-2612.15632-b31b1b.svg)](https://arxiv.org/abs/2612.15632)
+
 - **Looped mdlARC**: "Autoregressive transformer trained from scratch w/o LLMs". [![Paper](https://img.shields.io/badge/Paper-ARC%20Prize-blue.svg)](https://www.kaggle.com/competitions/arc-prize-2026-paper-track/writeups/looped-mdlarc-autoregressive-transformer-trained) [![Website](https://img.shields.io/badge/Website-Blog-blue.svg)](https://mvakde.github.io/blog/looped-mdlarc/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/mvakde/mdlARC) [![Website](https://img.shields.io/badge/Website-Weights%20%26%20Data-blue.svg)](https://github.com/mvakde/mdlARC/releases/tag/v3.1-nov2026) [![Website](https://img.shields.io/badge/Website-Kaggle%20Notebook-blue.svg)](https://www.kaggle.com/code/mithilavakde/440e-1024d) [![Website](https://img.shields.io/badge/Website-ARC%20Data%20Squeeze-blue.svg)](https://github.com/mvakde/arc-data-squeeze)
 
 - **InfiLoop**: "Scaling to Tens of Thousands of Test-Time Iterations with Loop-Native Attention Residuals". [![arXiv](https://img.shields.io/badge/arXiv-2610.11570-b31b1b.svg)](https://arxiv.org/abs/2610.11570) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/pixeli99/InfiLoop) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Sudoku-yellow.svg)](https://huggingface.co/pengxiang/InfiLoop-Sudoku)
@@ -98,9 +100,13 @@ Architectures explicitly designed to perform reasoning through iterative latent-
 
 #### Earlier
 
+- **On Logical Extrapolation for Mazes with Recurrent and Implicit Networks**. [![arXiv](https://img.shields.io/badge/arXiv-2410.03020-b31b1b.svg)](https://arxiv.org/abs/2410.03020) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/mines-opt-ml/maze-extrapolation)
+
 - **Looped Transformers for Length Generalization**. [![arXiv](https://img.shields.io/badge/arXiv-2409.15647-b31b1b.svg)](https://arxiv.org/abs/2409.15647) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/UW-Madison-Lee-Lab/looped-tf) [![OpenReview](https://img.shields.io/badge/OpenReview-Paper-8E44AD.svg)](https://openreview.net/forum?id=2edigk8yoU) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://sites.google.com/wisc.edu/looped-transformers-for-lengen/home)
 
 - **Looped Transformers are Better at Learning Learning Algorithms**. [![arXiv](https://img.shields.io/badge/arXiv-2311.12424-b31b1b.svg)](https://arxiv.org/abs/2311.12424) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/Leiay/looped_transformer) [![OpenReview](https://img.shields.io/badge/OpenReview-Paper-8E44AD.svg)](https://openreview.net/forum?id=HHbRxoDTxE)
+
+- **Path Independent Equilibrium Models Can Better Exploit Test-Time Computation**. [![arXiv](https://img.shields.io/badge/arXiv-2211.09961-b31b1b.svg)](https://arxiv.org/abs/2211.09961) [![Paper](https://img.shields.io/badge/Paper-NeurIPS-blue.svg)](https://proceedings.neurips.cc/paper_files/paper/2022/hash/331c41353b053683e17f7c88a797701d-Abstract-Conference.html)
 
 - **End-to-end Algorithm Synthesis with Recurrent Networks: Logical Extrapolation Without Overthinking**. [![arXiv](https://img.shields.io/badge/arXiv-2202.05826-b31b1b.svg)](https://arxiv.org/abs/2202.05826) [![OpenReview](https://img.shields.io/badge/OpenReview-Paper-8E44AD.svg)](https://openreview.net/forum?id=PPjSKy40XUB) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/aks2203/deep-thinking)
 
@@ -115,9 +121,17 @@ Language models that reason by repeatedly updating or extending latent states, s
 
 - **VLoop**: "Thinking Deeper, Not Longer: Adaptive Looped Latent Reasoning for Video". [![arXiv](https://img.shields.io/badge/arXiv-2611.40542-b31b1b.svg)](https://arxiv.org/abs/2611.40542) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://vision.cs.utexas.edu/projects/vloop/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/jbistanbul/vloop) [![HuggingFace](https://img.shields.io/badge/HuggingFace-7B-yellow.svg)](https://huggingface.co/jbistanbul/VLoop-7B) [![HuggingFace](https://img.shields.io/badge/HuggingFace-8B-yellow.svg)](https://huggingface.co/jbistanbul/VLoop-8B)
 
+- **Towards One-Loop Inference for Looped Language Models**. [![arXiv](https://img.shields.io/badge/arXiv-2611.37142-b31b1b.svg)](https://arxiv.org/abs/2611.37142)
+
 - **Learning from Recurrence: Internalizing Depth-Induced Preferences in Looped Language Models**. [![arXiv](https://img.shields.io/badge/arXiv-2611.33468-b31b1b.svg)](https://arxiv.org/abs/2611.33468)
 
+- **SwiftLoop**: "Selective Refinement for Adaptive Implicit Reasoning in Looped Transformers". [![arXiv](https://img.shields.io/badge/arXiv-2611.31481-b31b1b.svg)](https://arxiv.org/abs/2611.31481)
+
+- **Rectified Looped Transformer**. [![arXiv](https://img.shields.io/badge/arXiv-2611.16265-b31b1b.svg)](https://arxiv.org/abs/2611.16265) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://mushengli.dev/blogs/rectified-looped-transformer/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/Liusuthu/Rectified-Looped-Transformer) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Models-yellow.svg)](https://huggingface.co/collections/Liusuthu/rectified-looped-transformer-rlt)
+
 - **ELR**: "One Model to Loop Them All: Elastic Latent Recurrence for Language Models". [![arXiv](https://img.shields.io/badge/arXiv-2610.12582-b31b1b.svg)](https://arxiv.org/abs/2610.12582)
+
+- **What Makes Recurrence Effective in Looped Language Models?**. [![arXiv](https://img.shields.io/badge/arXiv-2609.36636-b31b1b.svg)](https://arxiv.org/abs/2609.36636) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://spherelab.ai/looplm/) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Models-yellow.svg)](https://huggingface.co/collections/Mihara-bot/looplm)
 
 - **RecurTrace**: "RecurTrace: Adaptive Latent Reasoning with Loop-Time Memory". [![arXiv](https://img.shields.io/badge/arXiv-2609.03379-b31b1b.svg)](https://arxiv.org/abs/2609.03379)
 

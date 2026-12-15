@@ -65,7 +65,7 @@ Every stage resumes from its own committed checkpoints as well, so a model can
 move pretrain → SFT → RL — and back for another round — without leaving the
 framework.
 
-## One API for Pretrain, SFT, CPT, and RL
+## One API for Pretrain, SFT, and CPT, extended to RL
 
 Our main usability goal is to make training-stage design feel like data design.
 Once the runtime and model assets are ready, you can keep the same
@@ -130,7 +130,7 @@ and vLLM inference, so the policy you sample is the policy you train.
 | **Reliability** | DCP checkpoints with committed-barrier resume — a fresh process restores model/optimizer/scheduler/RNG/policy version/data cursor, replays weights to every replica, passes a born-fresh probe, and continues training with closed accepted/excluded/pending counts. Fixed held-out evaluation tracks reward without touching training data. |
 | **Observability** | Unified run logging across pretrain/SFT/CPT/RL, metrics export to JSONL/TensorBoard/offline W&B, opt-in resource health (GPU/allocator/vLLM serving), and checkpoint progress heartbeats. |
 
-Validated end to end on **Kimi-VL-A3B (16B MoE), 4×H20**: math GRPO with a
+Validated end to end on **Kimi-VL-A3B (16B MoE), 4 GPUs**: math GRPO with a
 fixed held-out set improved mean reward 0.227 → 0.391 over two committed
 updates, and a fresh-process resume from the step-2 checkpoint passed weight
 replay, born-fresh probes, one more committed update, and checkpoint/held-out
@@ -353,6 +353,9 @@ RL is a separate public API (`from titaninfra.rl import RLConfig, RLTrainer, RLR
 Replace the neutral `/data/...`, `/models/...`, and `/outputs/...` paths first. The [training guide](docs/en/training.md) walks through data conversion, all required fields, launch, checkpoint resume, and HF export.
 
 ## Installation
+
+For the Ascend NPU platform, follow the [experimental deployment guide](docs/en/ascend.md).
+It covers the required compatibility patches and a two-step training check on two NPUs with synthetic data.
 
 The verified training environment is **Python 3.12 + PyTorch 2.15**. We develop TitanInfra on a rolling basis: `open-source` is our public development branch, so pin both its commit and the TorchTitan revision below for reproducible CPU/GPU runs. The README, recipes, and API reference in the same commit are the source of truth.
 

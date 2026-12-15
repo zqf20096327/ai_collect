@@ -2,7 +2,7 @@
 
 ## Description
 
-Local reversible anonymisation of Russian and UK English documents for use with external LLMs, and an open, reproducible benchmark of existing tools.
+Local reversible anonymisation of Russian and English (UK and US formats) documents for use with external LLMs, and an open, reproducible benchmark of existing tools.
 
 pii-roundtrip replaces personal data in a document with consistent placeholders such as `[PERSON_1]` or `[NHS_1]`, keeps the mapping in an encrypted local vault, and restores the original values in the model's answer. The document can be sent to any external LLM, while the personal data stay on the machine. The desktop app includes the models and works offline from the first launch; an installation from source downloads them once and then runs offline too.
 
@@ -30,6 +30,8 @@ Existing open-source tools work well on short messages but leak personal data in
 | OpenAI privacy-filter | 97.0% [95.7; 97.9] | 81.1% [78.6; 83.4] |
 | Prompt Anonymizer | n/a | 100.0% [99.6; 100.0] |
 | Regular expressions with checksums | 100.0% [99.6; 100.0] | 100.0% [99.6; 100.0] |
+
+Presidio runs here in the benchmark's configuration: confidence threshold 0.3 instead of the default 0, organisations kept although the defaults ignore them, and UK phone numbers only. With Presidio's own defaults its UK English share is 83.6% [81.2; 85.8]; with GLiNER Guard Omni added to Presidio in about 30 lines of code it is 30.3% [27.5; 33.2]. On the external Nemotron-PII texts the same two figures are 49.1% and 0.6%, against 0.4% for pii-roundtrip 1.3.0. On set 7 the leaks of Presidio with GLiNER are concentrated in the 420 documents whose numbers are written in words, with dots or with typos: 59.5% of them leak, against 9.1% of the other 580. Set 7 comes from the same generator that the rules of pii-roundtrip were written for. Code, predictions and all figures: [bench/presidio_configs](bench/presidio_configs/README.md).
 
 Full results, method and limitations are in [REPORT.en.md](REPORT.en.md). The complete tables in Russian are in [REPORT.md](REPORT.md).
 
@@ -75,6 +77,19 @@ External sets: nemotron_uk, nemotron_uk_ids.
 
 A threshold is met when the whole 95% confidence interval is on the right side of it, not met when the whole interval is on the wrong side, and undetermined when the interval spans it. Restoration comes from a round trip with qwen3.5:9b and gemma4:12b at temperature 0: for pii-roundtrip 380 answers per model on documents of held-out set 7, for the other tools 40 answers per model on set 5. The last row has no threshold: it shows how much of the masked text is personal data, so that a tool cannot reach high recall by masking everything.
 
+American English (held-out set 8, version 1.3.0, outside the paper; 1,002 documents):
+
+| Tool | Identifiers (≥99%) | Names, addresses, organisations (≥95%) | Documents with a leak (≤2%) |
+|---|---|---|---|
+| **pii-roundtrip** | 100.0% [99.6; 100.0] met | 99.4% [99.2; 99.6] met | 0.1% [0.0; 0.6] met |
+| OpenAI privacy-filter | 99.6% [99.4; 99.9] | 82.7% [81.7; 83.7] | 48.8% [45.7; 51.9] |
+| GLiNER Guard Omni | 87.2% [86.2; 88.3] | 92.4% [91.7; 93.1] | 35.0% [32.1; 38.0] |
+| Presidio | 89.3% [88.0; 90.5] | 62.6% [61.8; 63.4] | 30.0% [27.3; 33.0] |
+| Prompt Anonymizer | 18.6% [17.2; 20.0] | 55.6% [54.7; 56.5] | 99.6% [99.0; 99.8] |
+| Regular expressions with checksums | 13.0% [11.8; 14.2] | 0.0% [0.0; 0.0] | 100.0% [99.6; 100.00] |
+
+Set 8 checks the US rules added in 1.1 (SSN, ITIN, bank and routing numbers, driver's licences, NANP phones, USPS addresses) on documents generated after they were fixed, with a public pre-registration ([HOLDOUT.en.md](HOLDOUT.en.md), section "Set 8"). It uses the same document templates as the US development set, so it checks new values, not new kinds of documents. The one document with a leak is a signature with a misspelt first name ("Jno V. Hill": the surname was masked, "Jno" was not). The engine also masks text that is not annotated as personal data: 82.7% of masked fragments are personal data, the rest are mostly policy, invoice and case numbers, document dates and the words "Landlord" and "Tenants". No round trip with an LLM was run on this set. Presidio runs here with its own defaults (threshold 0, all its phone regions), chosen on the US development set; the first run with the British configuration (phone region GB only) gave 98.2% of documents with a leak, see the note in HOLDOUT.en.md. With Presidio's defaults, which ignore organisations, the share is 60.6%; with GLiNER Guard Omni added it is 0.8% ([bench/presidio_configs](bench/presidio_configs/README.md)).
+
 ## Desktop app for macOS and Windows
 
 For people who do not use the command line: drop in a Word file, a PDF or text, send the cleaned version to any AI tool, drop or paste its answer back and get it with the real values. Formatting is kept where the file allows it, the models are inside the installer, and the app works offline. Download the installer for macOS (Apple silicon, macOS 14 or later) or Windows 10 or 11 (beta) from the [Releases page](https://github.com/beskvladimir-create/pii-roundtrip/releases); details in [desktop/README.md](desktop/README.md). On a Mac it can also be installed with Homebrew:
@@ -100,13 +115,13 @@ uv sync --extra all
 uv run pii-roundtrip download-models          # once, needs network
 ```
 
-Without Russian NER the package can also be installed from PyPI. It has the rules and GLiNER Guard Omni, which is enough for UK English. For Russian it lacks pii-guard, and that setup was not measured in the benchmark, so use the full install for Russian documents.
+Without Russian NER the package can also be installed from PyPI. It has the rules and GLiNER Guard Omni, which is enough for English. For Russian it lacks pii-guard, and that setup was not measured in the benchmark, so use the full install for Russian documents.
 
 ```bash
 pip install "pii-roundtrip[gliner]"
 pii-roundtrip download-models          # once, needs network
 # the full install with pip, without cloning, at a fixed release:
-pip install "pii-roundtrip[all] @ git+https://github.com/beskvladimir-create/pii-roundtrip@v1.2.0"
+pip install "pii-roundtrip[all] @ git+https://github.com/beskvladimir-create/pii-roundtrip@v1.3.0"
 pii-roundtrip download-models
 ```
 
@@ -120,7 +135,7 @@ uv run pii-roundtrip anonymize -l en-GB -i letter.txt -o letter.clean.txt --vaul
 uv run pii-roundtrip restore -i answer.txt -o answer.restored.txt --vault letter.vault
 ```
 
-The vault password is read from `--password-file`, from `PII_ROUNDTRIP_PASSWORD`, or asked interactively. Output files are written with mode 0600. Use `-l ru` for Russian, `--append` to continue the same conversation, `--force` to overwrite an existing vault, and `--encoding cp1251` for legacy files.
+The vault password is read from `--password-file`, from `PII_ROUNDTRIP_PASSWORD`, or asked interactively. Output files are written with mode 0600. Use `-l ru` for Russian; `-l en-US` and `-l en-GB` run the same English engine, which recognises both UK and US formats. `--append` to continue the same conversation, `--force` to overwrite an existing vault, and `--encoding cp1251` for legacy files.
 
 ### Python
 

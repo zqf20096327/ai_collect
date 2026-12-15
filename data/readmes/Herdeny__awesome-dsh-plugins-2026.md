@@ -7,11 +7,11 @@
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![GitHub stars](https://img.shields.io/github/stars/Herdeny/awesome-dsh-plugins-2026?style=social)](https://github.com/Herdeny/awesome-dsh-plugins-2026)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Last updated: 2026-12-13](https://img.shields.io/badge/last--updated-2026--12--13-brightgreen.svg)
-![Projects: 365](https://img.shields.io/badge/projects-365-orange.svg)
+![Last updated: 2026-12-15](https://img.shields.io/badge/last--updated-2026--12--15-brightgreen.svg)
+![Projects: 367](https://img.shields.io/badge/projects-367-orange.svg)
 
 <!-- catalog-summary:start -->
-收录 **365 个项目**：主目录 334 个，生态资源 31 个。项目类型与安装方式不同，收录不代表已通过运行测试。
+收录 **367 个项目**：主目录 336 个，生态资源 31 个。项目类型与安装方式不同，收录不代表已通过运行测试。
 <!-- catalog-summary:end -->
 
 <a id="find-by-need"></a>
@@ -37,12 +37,12 @@
 <!-- recent-additions:start -->
 | 收录日期 | 项目 | 用途 |
 | --- | --- | --- |
+| [2026-12-15](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/0fc2ea6afc4128639c8e88134fa6eaae9ee52a86) | [Testiphi/dsh-stage-prose](https://github.com/Testiphi/dsh-stage-prose) | 长任务静默时播报进度，完成后折叠 |
+| [2026-12-14](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/089c780845149bfc1ee3ced3274f2c97ef5006f0) | [leliu/dsh-sidechat-plus](https://github.com/leliu/dsh-sidechat-plus) | 引用侧聊消息、追溯分支并跟踪跨会话回信 |
 | [2026-12-13](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/28e20e5d1b68cf17aa69e973f6aada12c7ec04f2) | [joesl3epy-cloud/dsh-hide-time](https://github.com/joesl3epy-cloud/dsh-hide-time) | 隐藏会话侧栏的相对时间，保留标题 |
 | [2026-12-11](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/3d944b58d5e3b2be5ad13c179dc4884ef0daa0b6) | [yanxuanm/dsh-mini-music-bar](https://github.com/yanxuanm/dsh-mini-music-bar) | 控制音乐播放并显示悬浮同步歌词 |
 | [2026-12-07](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/8b66a4247915bf179930557b36e74286cf34b785) | [MichengAI/dsh-btw](https://github.com/MichengAI/dsh-btw) | 在独立气泡旁问，不打断主任务 |
 | [2026-12-06](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/b265302f8509885293302761e18b30299384a843) | [souvc/dsh-privacy](https://github.com/souvc/dsh-privacy) | 截图前遮挡工作区名称、路径和插件名 |
-| [2026-12-05](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/c98150cc4d67a79dc224cf1f9991faef059fdc07) | [radres/dsh-plugin-call-me](https://github.com/radres/dsh-plugin-call-me) | 拨打配对手机并将口头回答转为文字 |
-| [2026-12-05](https://github.com/Herdeny/awesome-dsh-plugins-2026/commit/573688b34d2562cfa98909f4a53fe6cb9fcdb61a) | [hldz-top/dsh-story-weaver](https://github.com/hldz-top/dsh-story-weaver) | 断点续写长篇小说并导出互动档案 |
 <!-- recent-additions:end -->
 
 <a id="contents"></a>
@@ -342,11 +342,13 @@
 - [Herdeny/dsh-quickfind](https://github.com/Herdeny/dsh-quickfind) - 本地聊天历史搜索：会话内定位、全局标题与正文、拼音全拼与首字母、错字容错和离线 BGE 语义搜索；支持 macOS/Windows 桌面端及 Linux 本地 DSH Web，无需额外 API Key (⭐1) · `插件`
 - [HongMing-Huang/dsh-file-upload](https://github.com/HongMing-Huang/dsh-file-upload) - 文件消息插件：Claude 风格拖拽/回形针上传、内容嗅探、MarkItDown 文档转 Markdown（含 JS 兜底）、文本内联与 read_document 工具 (⭐24) · `插件`
 - [hoshF/dsh-md-export](https://github.com/hoshF/dsh-md-export) - 通过会话标题栏按钮或源码附带 CLI 将本地对话导出为 Markdown，默认不含思考和工具记录；支持保存对话框及下载回退，需 Node 22.15+，兼容 DSH 0.2.0-rc.2 至 0.2.2-rc.5，从 Git 仓库安装 (⭐0) · `插件`
+- [leliu/dsh-sidechat-plus](https://github.com/leliu/dsh-sidechat-plus) - 引用侧聊消息、追溯分支来源并跟踪跨会话投递和回信；作者实测 macOS Desktop 0.3.0-rc.1，使用配置的模型，可能产生模型调用费用 (⭐0) · `插件`
 - [lsz-asd/dsh-plugin-session-delete](https://github.com/lsz-asd/dsh-plugin-session-delete) - 从 UI 删除 DSH 会话：头部危险按钮 + 侧栏会话菜单项，风险确认对话框、先停止运行中的 Agent、列表原地刷新 (⭐31) · `插件`
 - [MichengAI/dsh-btw](https://github.com/MichengAI/dsh-btw) - 在 DSH Web 和兼容桌面端用 /btw 或划词基于当前会话提问，答案默认留在独立气泡；可配置工具白名单，复用会话模型（可能产生调用费用），npm 安装，核对 v1.4.5 (⭐74) · `插件`
 - [Nwflower/dsh-chat-import](https://github.com/Nwflower/dsh-chat-import) - 导入 14+ 外部 Agent 聊天记录（Claude Code、Codex、ChatGPT、Cursor、Gemini、DSH 等）为可续聊会话 (⭐268) · `插件`
 - [radres/dsh-plugin-call-me](https://github.com/radres/dsh-plugin-call-me) - 向已配对手机打电话或发消息，口头回答转写后回到会话；需付费 /call-me 手机应用和托管服务，从 Git 安装（核对 v0.1.4） (⭐8) · `插件`
 - [taxueseek/dsh-files](https://github.com/taxueseek/dsh-files) - 双面文件插件：会话隔离的文件上传（彩色 composer 卡片）+ read_document 工具（文本/PDF/DOCX/XLSX，内容嗅探与 LRU 缓存），原生图片直传视觉模型 (⭐33) · `插件`
+- [Testiphi/dsh-stage-prose](https://github.com/Testiphi/dsh-stage-prose) - 长任务在连续静默步骤后提示模型播报进度，完成后自动折叠；npm 安装，上游验证 Web 0.3.0-rc.2，复用当前模型 (⭐0) · `插件`
 - [THEWOLFWALKER/dsh-notifier](https://github.com/THEWOLFWALKER/dsh-notifier) - 统一通知推送插件：一个 notify() API，8 个渠道适配器（Telegram/钉钉/飞书/微信推送/Bark/Webhook 等），自动与手动双触发 (⭐88) · `插件`
 - [Totoro-qaq/dsh-plugin-bridge](https://github.com/Totoro-qaq/dsh-plugin-bridge) - 跨预设会话迁移插件：固定结构交接保留状态、源模型意图与未解决图像，迁移前可预览 (⭐163) · `插件`
 - [Walvez/dsh-codex-sync](https://github.com/Walvez/dsh-codex-sync) - OpenAI Codex 与 DSH 的双向桥接：聊天双向同步、Skills 实时挂载与 MCP 自动镜像 (⭐25) · `复合项目`
@@ -544,7 +546,7 @@
 ## 评测说明与覆盖率
 
 <!-- qc-summary:start -->
-主目录 334 个项目中，**82 个有历史评分记录（24.6%）**，252 个未标注评分；31 个生态资源不计入此覆盖率。
+主目录 336 个项目中，**82 个有历史评分记录（24.4%）**，254 个未标注评分；31 个生态资源不计入此覆盖率。
 
 - 🟢 70-100: 6
 - 🟡 50-69: 36

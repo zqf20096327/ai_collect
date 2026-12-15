@@ -6,6 +6,15 @@ Agent Huang brings AI intelligence into Chrome: a browser-native agent that live
 
 Think of it like Claude, but for your browser. It turns Chrome into a fully autonomous agent you control from a persistent console with session memory and compaction.
 
+## Quick guide
+
+1. **Install** the extension from [Releases](https://github.com/jimmytherat33/agent-huang/releases) and load it in `chrome://extensions`.
+2. **Add your API key** in Settings. The default NVIDIA endpoint works with a free key; any OpenAI-compatible endpoint can be used instead.
+3. **Open the sidebar** and start a session.
+4. **Ask normally** — the agent plans, uses browser tools, and verifies irreversible actions.
+5. **Reuse work** with Actions, Scripts, Skills, Files, and Scheduled events.
+6. **After updating**, reload the extension and refresh any open extension pages.
+
 ## What you need
 
 - **Chrome** (Manifest V3)
@@ -19,7 +28,7 @@ You are not locked to NVIDIA. Agent Huang speaks the OpenAI-compatible API, so y
 
 ## Download
 
-Get the latest build: **[agent-huang.zip](https://github.com/jimmytherat33/agent-huang/releases/download/v0.5.14/agent-huang.zip)** (~4 MB)
+Get the latest build: **[agent-huang.zip](https://github.com/jimmytherat33/agent-huang/releases/download/v0.5.40/agent-huang.zip)** (~4 MB)
 
 ## Install
 
@@ -39,9 +48,21 @@ Get the latest build: **[agent-huang.zip](https://github.com/jimmytherat33/agent
 
 ## Sessions, memory, and compaction
 
-- Every conversation is a session with its own messages, rolling summary, and short-term memory scratchpad.
-- Older messages are compacted into a summary automatically, so long sessions keep working without losing the thread.
-- The agent maintains a memory of the current goal, verified state, failed attempts, pending work, and important facts such as URLs, selectors, and coordinates.
+Memory has three tiers:
+
+- **Global memory** is shared across every session, injected first, and editable by you in the **Memory** panel. Use it for durable preferences, rules, and cross-session facts.
+- **Session memory** is the agent's scratchpad for the current session: goal, verified state, failed attempts, pending work, and important facts such as URLs, selectors, and coordinates. You can inspect or edit it in the same panel.
+- **Compacted archive** stores older messages verbatim. When the rolling summary drops a detail, the agent can recover it with `memory_search` and `read_archive`, and relevant archive snippets are auto-retrieved for the current request.
+
+Other behavior:
+
+- Older messages are compacted into a summary automatically once the context approaches the model's limit. The context window is detected from the model by default (set `0` in Settings to keep auto-detection, or enter an explicit value).
+- Long compaction runs map/reduce over the whole compacted range, so the oldest messages are summarized instead of falling outside a fixed tail window.
+- Memory precedence is explicit: current instructions and global memory > live browser context > session memory > summary > auto-retrieved archive snippets.
+- Every global and session memory write snapshots the previous version (last 10). Use **Restore previous** in the Memory panel to undo a change.
+- `memory_search` splits camelCase and snake_case identifiers, so queries like "deploy target" match `DeployTarget` and "launch code" matches `launch_code`.
+- Auto-recall blends recent user intent, the last answer, and the live page, so a bare "continue" can still recover compacted facts.
+- Auto-generated summaries and memory redact obvious credentials (API keys, bearer tokens, `password=...`) before storage.
 - The session dropdown refreshes automatically, so newly created and scheduled sessions appear without deleting or switching the current one.
 - Deleting a session does not delete its durable files.
 
@@ -177,6 +198,131 @@ Paste your **API key** and save. You can also change the **Base URL** and **Mode
 ## Use with care
 
 Agent Huang acts fast and can click Submit / Pay / Delete / Send faster than a human. That speed can trigger anti-AI detection mechanisms on some sites, and irreversible actions cannot be undone. Always verify critical actions yourself. With power comes responsibility: you are responsible for what the agent does in your browser.
+
+## Comparison
+
+| Feature | Agent Huang | Paid browser agents (typical) |
+| :--- | :--- | :--- |
+| **Cost** | Free to use ($0); bring a free NVIDIA API key or any compatible key | $20–$200/month subscriptions or metered per-task credits |
+| **Architecture** | Browser-native Chrome Manifest V3 sidebar extension | Cloud VMs, hosted browsers, desktop apps, or server-backed extensions |
+| **Supported models** | Any OpenAI-compatible endpoint (NVIDIA, OpenAI, Claude, Gemini, local) | Often locked to a single vendor's models |
+| **Automation features** | Tampermonkey-compatible userscripts, scheduler, reusable skills, shared files, quick actions | Usually chat-only, or requires separate automation tools |
+| **Data & privacy** | API keys, sessions, and files stay in local browser storage | Prompts, cookies, and session state are often routed through vendor servers |
+
+## Performance notes
+
+Agent Huang is browser-native, so it avoids several latency sources that hosted browser agents pay for: there is no remote browser to boot, no VM round trip for every click, and tools execute in the same browser that already has your logged-in tabs.
+
+```mermaid
+flowchart LR
+  subgraph Cloud["Typical hosted browser agent"]
+    U1[User] --> C1[Cloud service]
+    C1 --> B1[Remote browser VM]
+    B1 --> C1
+    C1 --> U1
+  end
+  subgraph Local["Agent Huang"]
+    U2[User] --> E2[Local Chrome extension]
+    E2 --> T2[Your tab via CDP]
+    T2 --> E2
+  end
+```
+
+That diagram shows architecture, not measured results. We do not publish speedup numbers without a reproducible benchmark; fair comparisons should measure task completion time, tool round trips, token usage, and success rate on the same tasks and the same model.
+
+## Benchmark snapshot (2026-12-14)
+
+These are the project's current comparison figures, not an independently audited benchmark. List prices change, and cold-start latency depends on hardware, network, model, and page. Measure before making purchasing decisions.
+
+### Agent Huang at a glance
+
+| Metric | Value |
+| :--- | :--- |
+| Monthly software cost | $0 |
+| Setup time | ~30 seconds |
+| Install footprint | ~4 MB |
+| External runtime dependencies | 0 |
+| Session persistence | Existing authenticated Chrome profile (no re-login) |
+| Model lock-in | None |
+
+Supported providers include NVIDIA NIM (free API tier), OpenAI, Anthropic Claude, Google Gemini, OpenRouter, and local servers such as Ollama or LM Studio.
+
+### Agent comparison
+
+| Agent | Type | Cost/month | Footprint | Cold start | Uses existing logins | Userscripts + cross-origin iframes | Built-in scheduler | Rolling compaction |
+| :--- | :--- | ---: | ---: | ---: | :---: | :---: | :---: | :---: |
+| **Agent Huang** | Browser-native sidebar extension (MV3) | $0 | ~4 MB | 150 ms | Yes | Yes | Yes | Yes |
+| Desktop CLI agents (e.g., Claude Code, Codex CLI) | Local terminal / Node / Python | $20 | ~180 MB | 1,800 ms | No | No | No | Yes |
+| Cloud browser agents (e.g., Operator-style SaaS) | Remote VM / streamed browser | $200 | 0 MB local | 4,500 ms | No | No | No | No |
+| Proprietary browser extensions (e.g., Claude in Chrome) | Vendor-locked extension | $20 | ~15 MB | 600 ms | Yes | No | No | No |
+
+### Relative to Agent Huang
+
+| Competitor | Cost savings | Footprint reduction | Cold-start speedup |
+| :--- | ---: | ---: | ---: |
+| Desktop CLI agents | 100% | 97.8% | 12× |
+| Cloud browser agents | 100% | n/a | 30× |
+| Proprietary browser extensions | 100% | 73.3% | 4× |
+
+### Cold-start latency
+
+```text
+Lower is better (milliseconds)
+
+Agent Huang              150  ██
+Proprietary extension    600  ████████
+Desktop CLI             1800  ████████████████████████
+Cloud browser           4500  ████████████████████████████████████████████████████████████
+```
+
+### Task workflow steps
+
+| Task | Agent Huang | Desktop CLI agent | Why |
+| :--- | ---: | ---: | :--- |
+| Authenticated multi-step form + file upload | 1 | 6 | Uses existing Chrome cookies and shared files; CLI agents must launch Playwright, handle login/2FA, and map local paths. |
+| Recurring page monitoring (every 15 minutes) | 1 | 4 | Native `schedule_event` versus external cron or Task Scheduler scripts. |
+| Persistent DOM modification + script injection | 1 | 5 | Built-in userscript manager with `patch_script`; CLI-side DOM edits are lost on reload. |
+
+## Frequently Asked Questions (FAQ)
+
+### What is Agent Huang?
+Agent Huang is a free, browser-native AI agent for Chrome (Manifest V3) that runs inside your browser sidebar. It can open and manage tabs, read page DOM, click elements, fill forms, run JavaScript, manage Tampermonkey-compatible userscripts, take screenshots, upload/download files, and run scheduled background tasks without external desktop software.
+
+### Is Agent Huang completely free to use?
+Yes. There is no subscription or paywall. By default it connects to NVIDIA's API (`build.nvidia.com`), which offers free API keys, or you can point it at any free or local OpenAI-compatible endpoint.
+
+### How does Agent Huang compare to Claude in Chrome or paid browser agents?
+Paid browser agents typically require a subscription or run a remote cloud browser. Agent Huang runs natively inside your existing Chrome profile using your own tabs, cookies, and logins, and includes a skill library, background task scheduling, rolling session memory compaction, and a userscript manager.
+
+### Can I use OpenAI, Claude, Gemini, or local models with Agent Huang?
+Yes. Agent Huang uses the OpenAI-compatible API format. Open **Settings** in the sidebar and change the **Base URL**, **Model**, and **API Key** to use OpenAI, Anthropic, Google Gemini, OpenRouter, or a local server such as Ollama or LM Studio.
+
+### How do I install Agent Huang in Chrome?
+1. Download and unzip the latest `agent-huang.zip` from [Releases](https://github.com/jimmytherat33/agent-huang/releases).
+2. Open `chrome://extensions` and enable **Developer mode**.
+3. Click **Load unpacked** and select the unzipped folder.
+4. Optionally enable **Allow User Scripts** on the extension details page if you want to run Tampermonkey userscripts.
+
+### Does Agent Huang send my API keys or browser data to a third-party server?
+No. API keys, skills, userscripts, scheduled jobs, and shared files are stored locally in extension storage. Requests go directly from your browser to the model endpoint you configure.
+
+### Can Agent Huang run my existing Tampermonkey scripts?
+Yes. Paste a userscript with its `==UserScript==` metadata block into the Scripts editor. Agent Huang parses `@name`, `@match`, `@include`, `@exclude`, `@grant`, `@require`, `@run-at`, and `@noframes`, and provides shims for common `GM_*` APIs. Scripts can also be exported back to `.user.js` form.
+
+### Why do I need to enable "Allow User Scripts"?
+Chrome requires an explicit user setting before an extension may register third-party code. Open `chrome://extensions` → Agent Huang → Details and enable **Allow User Scripts**. Firefox treats it as an optional permission; use the **Grant** button in the Scripts panel.
+
+### Can it access cross-origin iframes?
+Yes for extension-injected code: `list_frames` finds frame IDs and `run_js` can target a specific `frameId` when the extension has host permission. Ordinary page JavaScript still cannot bypass the same-origin policy.
+
+### Do my files survive deleting a session?
+Yes. Shared files are global across sessions and are not removed when a session is deleted. Only you can delete them from the Files panel, individually or with **Delete selected** / **Delete all**.
+
+### Can it run tasks on a schedule?
+Yes. Ask in chat or use the **Scheduled** tab. Events run in the background without taking focus, can reuse your shared files, and show running state and notifications.
+
+### Is Agent Huang open source?
+The source is publicly available on GitHub. Check the repository for its current license terms.
 
 ## Examples: learning any page
 

@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/%E4%B8%A5%E9%80%89%E5%8F%AF%E7%94%A8-8%20%E7%AB%99-blue" alt="严选可用">
   <img src="https://img.shields.io/badge/%E5%AE%9E%E6%B5%8B%E5%9C%A8%E7%BA%BF-8%2F8-brightgreen" alt="实测在线">
   <img src="https://img.shields.io/badge/%E9%A6%96%E6%97%A5%E6%9C%80%E9%AB%98-%241000-success" alt="首日最高">
-  <img src="https://img.shields.io/badge/%E6%9C%80%E8%BF%91%E6%B5%8B%E6%B4%BB-2026--12--13%2021.43%20UTC-informational" alt="最近测活">
+  <img src="https://img.shields.io/badge/%E6%9C%80%E8%BF%91%E6%B5%8B%E6%B4%BB-2026--12--14%2014.14%20UTC-informational" alt="最近测活">
 </p>
 
 <p align="center">
@@ -18,8 +18,8 @@
   <a href="https://sub.omniai.cc/register?aff=V9AGL7BASCUS"><b>👉 OmniAI 直达（gpt-6.3-astra 无限）</b></a> ·
   <a href="https://happycodeai.com/register?aff=HK4PXXM9VJN9"><b>👉 Happy Code 直达（邮箱直注即用）</b></a> ·
   <a href="https://openminds.one/register?aff=35U385GAKGWL"><b>👉 OpenMinds 直达（每日免费领额度）</b></a> ·
-  <a href="https://agi.zyxzy.top/register?aff=VAVJQMM6L33R"><b>👉 agi (zyxzy) 直达（邀 1 人激活（可小号））</b></a> ·
-  <a href="https://t.me/+_fSRiV7A5mA1Yzdh"><b>👉 KEY RUO 直达（gpt-6.3-astra 公益）</b></a>
+  <a href="https://t.me/+_fSRiV7A5mA1Yzdh"><b>👉 KEY RUO 直达（gpt-6.3-astra 公益）</b></a> ·
+  <a href="https://jarvisai.to/register?aff=5PURTZSNGRS5"><b>👉 贾维斯公益站 直达（≈$100）</b></a>
 </p>
 
 <p align="center"><a href="https://wilson040829.github.io/ai-coding-free-api/"><b>🌐 交互式精选导航站（推荐）</b></a> · <a href="https://wilson040829.github.io/ai-coding-free-api/compare/">📊 按次 vs 按量横评</a> · <a href="https://wilson040829.github.io/ai-coding-free-api/status/">🩺 可用性监控</a> · <a href="https://wilson040829.github.io/ai-coding-free-api/changelog/">🗓 变动日志</a></p>
@@ -29,13 +29,13 @@
 拒绝堆砌凑数与失效死链，严选实测**长期稳定、原生满血不降智、各有侧重优势**的 8 条优质路线：
 
 - **长期主力开发 · 多模型稳定不断供 → [AgentRouter](https://agentrouter.org/register?aff=rk8f)**：老牌公益主力站，主站 + 大陆备用域双线稳态运行；公开在架 DeepSeek-V4.1 / GPT-6.2 / Gemini-4，原生直连满血不降智，首日 $175 + 每日签到 $25 长期续航。
-- **电信官方直连 · 极低倍率顶级国模（Qwen4-Max / Kimi-K3.1-Pro / GLM-5.4 / DeepSeek） → [TeleAgent（电信星辰）](https://agent.teleai.com.cn/s/ZQFLRTNKD5)**：中国电信 TeleAI 官方「星辰超级智能体」出品，国内直连极稳不卡顿！通过入口注册并完成首次有效对话/任务即得 3,000 积分（约合 $500 额度，1 个月有效），搭配极低积分消耗倍率，畅用 qwen4-max、kimi-k3.1-pro、glm-5.4、DeepSeek 等顶级旗舰国模原生满血不降智；支持官方客户端 Harness，不想用官方 Harness 也可接开源反代转为本地 OpenAI 接口。
+- **电信官方直连 · 极低倍率顶级国模（Qwen4-Max / Kimi-K3.1-Pro / GLM-5.4 / DeepSeek） → [TeleAgent（电信星辰）](https://agent.teleai.com.cn/s/ZQFLRTNKD5)**：中国电信 TeleAI 官方「星辰超级智能体」出品，国内直连极稳不卡顿！通过入口注册并完成首次有效对话/任务即得 3,000 积分（约合 $500 额度，1 个月有效），搭配极低积分消耗倍率，畅用 qwen4-max、kimi-k3.1-pro、glm-5.4、DeepSeek 等顶级旗舰国模原生满血不降智；支持官方客户端 Harness，不想用官方 Harness 也可接开源本地反代转为标准 OpenAI 接口（GitHub：https://github.com/liao96312/teleagent-proxy 或 https://github.com/lizhun781021/teleagent-openai-proxy ）。
 - **高频长对话 · 0.25 倍率大额稳跑 gpt-6.3-astra → [星驰管家](https://t.me/xingchi66bot?start=inv_6063051512)**：独立高配额号池支撑，连续长程编码不易限流断供；起步 $1000 配合 0.25 超低倍率，已上线 gpt-6.3-astra（兼顾 GPT6a），全链路满血输出不降智、耐消耗。
 - **已上 gpt-6.3-astra / GPT-6 系列无限畅用 · 免任务直接注册 → [OmniAI](https://sub.omniai.cc/register?aff=V9AGL7BASCUS)**：基于成熟 Sub2API 架构稳态运行，无需繁琐任务，通过直达入口即可直接注册使用！现已上线 gpt-6.3-astra（6.3 astra）等 GPT-6 系列免费不限额度，原生双协议透传满血不降智，配套每日兑换码补给。
 - **稳定双域名分离架构 · 邮箱即注免老 GitHub 号 → [Happy Code](https://happycodeai.com/register?aff=HK4PXXM9VJN9)**：采用控制台（happycodeai.com）与独立 API 网关（happycodeapi.com）双域名分离的 Sub2API 架构，通道纯净稳定；开放普通邮箱验证直接注册（免老 GitHub 号门槛），支持 Anthropic 与 OpenAI 双协议原生输出不降智。
 - **已上 gpt-6.3-astra · GPT-6 全系列每日免费领额度 → [OpenMinds](https://openminds.one/register?aff=35U385GAKGWL)**：基于 Sub2API 架构稳态运行，自带节点通道监控与官方 TG 频道（t.me/openminds_one）实时状态播报；支持主流常用邮箱直接注册（免老 GitHub 号），现已上线 gpt-6.3-astra（6.3 astra）及 gpt-6.1-sol、gpt-6-astra 全系列原生满血直出不降智，每天 0 点恢复免费额度，另有 16:00 与 20:00 永久额度福利码。
-- **Claude + GPT + 国模全覆盖 · 邀 1 人即可激活（可小号通过） → [agi (zyxzy)](https://agi.zyxzy.top/register?aff=VAVJQMM6L33R)**：基于 Sub2API v0.2.28 架构稳态运行，内置 60 秒级节点通道监控保障链路稳定；核心主打同时提供 Claude、GPT 与主流国模（国产大模型），全路由（/v1/messages、/v1/chat/completions、/v1/responses）原生直出不降智！站内激活门槛为邀请 1 人即可使用，由于支持任意邮箱免验证码直注，也可直接注册一个小号轻松通过门槛。
 - **已上 gpt-6.3-astra 满血不降智 · 近九千人 TG 大群公益网关 → [KEY RUO](https://t.me/+_fSRiV7A5mA1Yzdh)**：基于最新版 Sub2API v0.2.29 架构运行，控制台（keyruo.com）与独立 API 网关（api.keyruo.com）双域名分离且开启 60 秒通道监控，背靠 8800+ 人活跃 TG 公益群（keyruo公益）；现已上线 gpt-6.3-astra（6.3 astra）全系列原生双协议满血不降智，支持免邮箱验证与 LinuxDO 快速注册，进群领码即用。
+- **40 并发 Codex 专属满血 gpt-6.3-astra · 前三天每日至少 $100 + 补给箱 → [贾维斯公益站](https://jarvisai.to/register?aff=5PURTZSNGRS5)**：支持高达 40 并发的 Codex 专属公益站（jarvisai.to），基于最新版 Sub2API v0.2.29 运行，多 Agent 并发任务稳如磐石、原生 Responses（/v1/responses）及 Anthropic（/v1/messages）直出不降智！已开放 gpt-6.3-astra（6.3 astra）与 gpt-6.1-sol（单会话 27 万上下文），主流邮箱 + Turnstile 注册，前三天签到每天至少 $100（连签递增 + 用满 $100 返 $50 + 战甲补给箱）。
 
 ## 🚀 精选站点总览
 
@@ -47,10 +47,10 @@
 | 🟢 [**OmniAI**](https://sub.omniai.cc/register?aff=V9AGL7BASCUS)<br><sub>直达入口直接注册（免任务）</sub> | [**立即直达 →**](https://sub.omniai.cc/register?aff=V9AGL7BASCUS) | gpt-6.3-astra 无限<br><sub>每日可在领取中心领额度兑换码</sub> | Anthropic<br>OpenAI | **gpt-6.3-astra · GPT-6 系列** | Sub2API 稳态直连 · 满血无限 gpt-6.3-astra |
 | 🟢 [**Happy Code**](https://happycodeai.com/register?aff=HK4PXXM9VJN9)<br><sub>邮箱验证注册（免老 GitHub 号）</sub> | [**立即直达 →**](https://happycodeai.com/register?aff=HK4PXXM9VJN9) | 邮箱直注即用<br><sub>—</sub> | Anthropic<br>OpenAI | **登录后于控制台查看可用模型** | 控制台/网关分离 · Sub2API 原生不降智 |
 | 🟢 [**OpenMinds**](https://openminds.one/register?aff=35U385GAKGWL)<br><sub>常用邮箱 + Turnstile 注册</sub> | [**立即直达 →**](https://openminds.one/register?aff=35U385GAKGWL) | 每日免费领额度<br><sub>每日 0 点刷新免费额度 · 16:00/20:00 频道发 $50~$200 永久福利码</sub> | Anthropic<br>OpenAI | **gpt-6.3-astra · gpt-6.1-sol · gpt-6-astra（GPT 全系列）** | 每日 0 点恢复 + 双时段永久码 · 满血 gpt-6.3-astra |
-| 🟢 [**agi (zyxzy)**](https://agi.zyxzy.top/register?aff=VAVJQMM6L33R)<br><sub>任意邮箱直注 · 邀 1 人解锁（可用小号自邀）</sub> | [**立即直达 →**](https://agi.zyxzy.top/register?aff=VAVJQMM6L33R) | 邀 1 人激活（可小号）<br><sub>—</sub> | Anthropic<br>OpenAI | **Claude 系列 · GPT 系列 · 主流国模** | 覆盖 Claude / GPT / 国模不降智 · 邀 1 人可小号激活 |
 | 🟢 [**KEY RUO**](https://t.me/+_fSRiV7A5mA1Yzdh)<br><sub>TG 进群 / LinuxDO 免邮箱验证</sub> | [**立即直达 →**](https://t.me/+_fSRiV7A5mA1Yzdh) | gpt-6.3-astra 公益<br><sub>TG 群内领兑换码 · 支持后台兑换</sub> | Anthropic<br>OpenAI | **gpt-6.3-astra（6.3 astra）** | Sub2API v0.2.29 双域分离 · 满血 gpt-6.3-astra · 大群稳态 |
+| 🟢 [**贾维斯公益站**](https://jarvisai.to/register?aff=5PURTZSNGRS5)<br><sub>主流邮箱 + Turnstile 注册</sub> | [**立即直达 →**](https://jarvisai.to/register?aff=5PURTZSNGRS5) | **≈$100**<br><sub>≈$100/天</sub> | Anthropic<br>OpenAI | **gpt-6.3-astra · gpt-6.1-sol** | 40 并发超稳不排队 · 满血 gpt-6.3-astra / gpt-6.1-sol · 签领≥$100/天 |
 
-> 3 个美元口径可注册站合计首日约 **$1675** 免费额度。
+> 4 个美元口径可注册站合计首日约 **$1775** 免费额度。
 
 ## ⚡ 一键配置脚本（Claude Code / Codex）
 
@@ -131,7 +131,7 @@ wire_api = "chat"
 | `gemini-4-neon` | 2 | $4 | $20 | gemini / openai |
 | `gemini-4-neon1` | 0.5 | $1 | $1 | gemini / openai |
 
-**实时探测**：延迟 330 ms · 开放注册 — · 每日签到 —（沿用 2026-11-26 09:21 UTC 快照）
+**实时探测**：延迟 237 ms · 开放注册 — · 每日签到 —（沿用 2026-11-26 09:21 UTC 快照）
 
 **备用入口**
 - 大陆高速备用入口：https://ps.air-outer.com/register?aff=rk8f
@@ -142,14 +142,14 @@ wire_api = "chat"
 
 ### 🟢 TeleAgent（电信星辰） · ⭐ 首推
 
-> **推荐理由**：中国电信 TeleAI 官方「星辰超级智能体」出品，国内直连极稳不卡顿！通过入口注册并完成首次有效对话/任务即得 3,000 积分（约合 $500 额度，1 个月有效），搭配极低积分消耗倍率，畅用 qwen4-max、kimi-k3.1-pro、glm-5.4、DeepSeek 等顶级旗舰国模原生满血不降智；支持官方客户端 Harness，不想用官方 Harness 也可接开源反代转为本地 OpenAI 接口。
+> **推荐理由**：中国电信 TeleAI 官方「星辰超级智能体」出品，国内直连极稳不卡顿！通过入口注册并完成首次有效对话/任务即得 3,000 积分（约合 $500 额度，1 个月有效），搭配极低积分消耗倍率，畅用 qwen4-max、kimi-k3.1-pro、glm-5.4、DeepSeek 等顶级旗舰国模原生满血不降智；支持官方客户端 Harness，不想用官方 Harness 也可接开源本地反代转为标准 OpenAI 接口（GitHub：https://github.com/liao96312/teleagent-proxy 或 https://github.com/lizhun781021/teleagent-openai-proxy ）。
 > **适合场景**：电信官方直连 · 极低倍率顶级国模（Qwen4-Max / Kimi-K3.1-Pro / GLM-5.4 / DeepSeek） ｜ **门槛**：手机 / 账号直登（约 $500 / 3,000 积分）
 
 <a href="https://agent.teleai.com.cn/s/ZQFLRTNKD5"><img src="https://img.shields.io/badge/%E7%AB%8B%E5%8D%B3%E6%B3%A8%E5%86%8C-TeleAgent%EF%BC%88%E7%94%B5%E4%BF%A1%E6%98%9F%E8%BE%B0%EF%BC%89-brightgreen?style=for-the-badge" alt="注册 TeleAgent（电信星辰）"></a>
 
 - 稳定性极高（中国电信 TeleAI 官方底座）：原生政企级国内骨干链路直连，无跨境代理波动与个人公益站跑路风险
 - 极低倍率 + 顶级旗舰国模不降智：新手首次有效对话即获 3,000 积分（约合 $500 额度），汇集 qwen4-max、kimi-k3.1-pro、glm-5.4、DeepSeek 等一线顶级国产模型，原生直出不缩水智商且极耐消耗
-- 官方 Harness + 开源反代双路线：默认可直接在官方桌面端/云电脑 Harness 编程使用；如果不想使用官方 Harness，可配合 GitHub 开源反代项目（teleagent-proxy / teleagent-openai-proxy）转成标准 OpenAI 接口给 Cursor / Cline / SDK 调用
+- 官方 Harness + 开源反代双路线：默认可直接在官方桌面端/云电脑 Harness 编程使用；如果不想使用官方 Harness，可配合 GitHub 开源反代项目（Windows/跨平台：https://github.com/liao96312/teleagent-proxy ｜ macOS：https://github.com/lizhun781021/teleagent-openai-proxy ）转成标准 OpenAI 接口给 Cursor / Cline / SDK 调用
 
 **额度**：首日 **≈$500**（注册 $500） · 之后每天 **到账 3,000 积分（约合 $500 · 1 个月有效）· 极低消耗倍率**
 
@@ -174,7 +174,7 @@ wire_api = "chat"
 
 > 重点提供 qwen4-max、kimi-k3.1-pro、glm-5.4、DeepSeek 等顶级国产旗舰模型，且积分扣除倍率极低；通过直达入口完成首次有效对话/任务即可获得 3,000 积分（约合 $500 额度，1 个月有效）。
 
-**实时探测**：延迟 1971 ms · 开放注册 — · 每日签到 —
+**实时探测**：延迟 1607 ms · 开放注册 — · 每日签到 —
 
 </details>
 
@@ -211,7 +211,7 @@ wire_api = "chat"
 
 > 已上线 gpt-6.3-astra（6.3 astra）并继续支持 GPT6a，满血不降智，倍率 0.25，额度充足。完整模型列表与实时调用 ID 请在机器人菜单内查看。
 
-**实时探测**：延迟 1315 ms · 开放注册 — · 每日签到 —
+**实时探测**：延迟 1316 ms · 开放注册 — · 每日签到 —
 
 </details>
 
@@ -270,7 +270,7 @@ wire_api = "chat"
 
 > 已上线 gpt-6.3-astra（6.3 astra）及 GPT-6 系列模型，实测满血不降智；具体可用模型 ID 与分组权限请登录 https://sub.omniai.cc 控制台确认。
 
-**实时探测**：延迟 1312 ms · 开放注册 ✅ · 每日签到 —
+**实时探测**：延迟 968 ms · 开放注册 ✅ · 每日签到 —
 
 </details>
 
@@ -330,7 +330,7 @@ wire_api = "chat"
 
 > 支持 Anthropic 与 OpenAI 双协议接入，客户端 Base URL 请填写独立网关 https://happycodeapi.com；具体可用模型 ID 与配额请登录后在 https://happycodeai.com 控制台确认。
 
-**实时探测**：延迟 1484 ms · 开放注册 ✅ · 每日签到 —
+**实时探测**：延迟 1022 ms · 开放注册 ✅ · 每日签到 —
 
 </details>
 
@@ -391,67 +391,7 @@ wire_api = "chat"
 
 > 已上线 gpt-6.3-astra（6.3 astra）并覆盖 gpt-6.1-sol、gpt-6-astra 等 GPT-6 全系列，满血不降智，原生适配 Codex CLI、Claude Code 与 Gemini CLI 编程使用。
 
-**实时探测**：延迟 1353 ms · 开放注册 ✅ · 每日签到 —
-
-</details>
-
----
-
-### 🟢 agi (zyxzy) · ⭐ 首推
-
-> **推荐理由**：基于 Sub2API v0.2.28 架构稳态运行，内置 60 秒级节点通道监控保障链路稳定；核心主打同时提供 Claude、GPT 与主流国模（国产大模型），全路由（/v1/messages、/v1/chat/completions、/v1/responses）原生直出不降智！站内激活门槛为邀请 1 人即可使用，由于支持任意邮箱免验证码直注，也可直接注册一个小号轻松通过门槛。
-> **适合场景**：Claude + GPT + 国模全覆盖 · 邀 1 人即可激活（可小号通过） ｜ **门槛**：任意邮箱直注 · 邀 1 人解锁（可用小号自邀）
-
-<a href="https://agi.zyxzy.top/register?aff=VAVJQMM6L33R"><img src="https://img.shields.io/badge/%E7%AB%8B%E5%8D%B3%E6%B3%A8%E5%86%8C-agi%20(zyxzy)-brightgreen?style=for-the-badge" alt="注册 agi (zyxzy)"></a>
-
-- 三大阵营模型齐全不降智：重点覆盖 Claude、GPT 以及国产主流大模型（国模），实测 /v1/messages、/v1/chat/completions 与 /v1/responses 三协议全在架直出不降智
-- 门槛极易通过（可注册小号激活）：站内规则为邀请 1 人即可激活使用；因开放任意邮箱验证直注且无验证码、不限制邮箱后缀，用备用邮箱注册一个小号走邀请即可快速达标
-- 稳定性强（新版 Sub2API v0.2.28 + 60s 实时监控）：内置 v1 通道实时监测与自动调度，保障开发高峰期请求稳定转发
-
-**额度**：覆盖 Claude、GPT 与国模；平台门槛为邀请 1 人即可解锁使用（任意邮箱免验证码直注，注册小号即可轻松通过门槛），详情登录后于控制台查看。
-
-<details><summary><b>展开：注册要求 / 接入配置 / 避坑与实时数据</b></summary>
-
-**注册要求**
-- 点击本页直达入口前往 https://agi.zyxzy.top 用常用邮箱接收验证码完成主号注册（无验证码拦截、无邮箱后缀限制）
-- 门槛为邀请 1 人即可开启使用：由于无验证码且不卡邮箱后缀，可用备用邮箱再注册一个小号通过该门槛，防失联 QQ 群：1131920144
-
-**接入配置**
-```bash
-# Claude Code (macOS / Linux)
-export ANTHROPIC_BASE_URL=https://agi.zyxzy.top
-export ANTHROPIC_AUTH_TOKEN=你的API_Key
-export ANTHROPIC_MODEL=<登录后在后台查看可用模型>
-claude
-```
-
-```powershell
-# Claude Code (Windows PowerShell)
-$env:ANTHROPIC_BASE_URL = "https://agi.zyxzy.top"
-$env:ANTHROPIC_AUTH_TOKEN = "你的API_Key"
-$env:ANTHROPIC_MODEL = "<登录后在后台查看可用模型>"
-claude
-```
-
-```toml
-# Codex CLI (~/.codex/config.toml)
-model = "<登录后在后台查看可用模型>"
-model_provider = "agizyx"
-
-[model_providers.agizyx]
-name = "agi (zyxzy)"
-base_url = "https://agi.zyxzy.top/v1"
-env_key = "AGIZYX_API_KEY"
-wire_api = "chat"
-```
-
-**⚠️ 注意事项**
-- 使用前需满足「邀请 1 人」激活门槛，建议用个人备用邮箱正常注册 1 个小号过门槛，切勿高频批量恶意刷号
-- 具体 Claude / GPT / 国模的模型列表与额度细则需在登录过门槛后于控制台查看；防失联 QQ 群：1131920144
-
-> 支持 Claude、GPT 与主流国产大模型（国模），同时覆盖 Anthropic /v1/messages、OpenAI /v1/chat/completions 与 Codex /v1/responses 协议；具体可用模型 ID 与配额请登录后于 https://agi.zyxzy.top 控制台确认。
-
-**实时探测**：延迟 89 ms · 开放注册 ✅ · 每日签到 —（沿用 2026-12-10 06:04 UTC 快照）
+**实时探测**：延迟 1097 ms · 开放注册 ✅ · 每日签到 —
 
 </details>
 
@@ -511,7 +451,69 @@ wire_api = "chat"
 
 > 已上线 gpt-6.3-astra（6.3 astra）并支持 Anthropic / OpenAI / Responses 全路由直连不降智；API Base URL 请配置独立网关 https://api.keyruo.com，完整可用模型列表请登录后于控制台查看。
 
-**实时探测**：延迟 1688 ms · 开放注册 ✅ · 每日签到 —
+**实时探测**：延迟 1358 ms · 开放注册 ✅ · 每日签到 —
+
+</details>
+
+---
+
+### 🟢 贾维斯公益站 · ⭐ 首推
+
+> **推荐理由**：支持高达 40 并发的 Codex 专属公益站（jarvisai.to），基于最新版 Sub2API v0.2.29 运行，多 Agent 并发任务稳如磐石、原生 Responses（/v1/responses）及 Anthropic（/v1/messages）直出不降智！已开放 gpt-6.3-astra（6.3 astra）与 gpt-6.1-sol（单会话 27 万上下文），主流邮箱 + Turnstile 注册，前三天签到每天至少 $100（连签递增 + 用满 $100 返 $50 + 战甲补给箱）。
+> **适合场景**：40 并发 Codex 专属满血 gpt-6.3-astra · 前三天每日至少 $100 + 补给箱 ｜ **门槛**：主流邮箱 + Turnstile 注册
+
+<a href="https://jarvisai.to/register?aff=5PURTZSNGRS5"><img src="https://img.shields.io/badge/%E7%AB%8B%E5%8D%B3%E6%B3%A8%E5%86%8C-%E8%B4%BE%E7%BB%B4%E6%96%AF%E5%85%AC%E7%9B%8A%E7%AB%99-brightgreen?style=for-the-badge" alt="注册 贾维斯公益站"></a>
+
+- 40 并发超强承载力：支持高达 40 并发请求，跑多 Subagent 协作、并行代码重构或自动化评审不易触发并发限流与排队卡顿
+- 稳定长上下文体验：基于 Sub2API v0.2.29 专注 Codex 编程场景，单会话最高支持 27 万 tokens 上下文，支持 Codex >= 0.156.0 远程目录同步模型清单
+- 已上 gpt-6.3-astra + gpt-6.1-sol 满血不降智：官方频道确认开放 gpt-6.3-astra（6.3 astra）与 gpt-6.1-sol，原生 Responses 接口直出不降智
+- 高频开发续航足：新注册前三天每天签到至少 $100（连签越多额度越高），另享每用满 $100 返 $50（每日最多 10 次）与战甲补给箱（单日用满 $50 / $200 / $500 领箱，可攒不过期）
+
+**额度**：首日 **≈$100**（首签 ≈$100） · 之后每天 **≈$100/天**
+
+<details><summary><b>展开：注册要求 / 接入配置 / 避坑与实时数据</b></summary>
+
+**注册要求**
+- 点击本页直达入口前往 https://jarvisai.to 使用白名单主流邮箱（Gmail / QQ / 163 / Outlook 等 16 种常用邮箱）完成验证与 Turnstile 校验注册（免老 GitHub 号）
+- 新号初始余额为 $0，登录后先到左侧「签到 · 战甲补给」（https://jarvisai.to/perks/）签到领取当日额度，再按官方教程（https://jarvisai.to/guide/）一键生成 Codex 配置
+
+**接入配置**
+```bash
+# Claude Code (macOS / Linux)
+export ANTHROPIC_BASE_URL=https://jarvisai.to
+export ANTHROPIC_AUTH_TOKEN=你的API_Key
+export ANTHROPIC_MODEL=<登录后在后台查看可用模型>
+claude
+```
+
+```powershell
+# Claude Code (Windows PowerShell)
+$env:ANTHROPIC_BASE_URL = "https://jarvisai.to"
+$env:ANTHROPIC_AUTH_TOKEN = "你的API_Key"
+$env:ANTHROPIC_MODEL = "<登录后在后台查看可用模型>"
+claude
+```
+
+```toml
+# Codex CLI (~/.codex/config.toml)
+model = "<登录后在后台查看可用模型>"
+model_provider = "jarvisai"
+
+[model_providers.jarvisai]
+name = "贾维斯公益站"
+base_url = "https://jarvisai.to/v1"
+env_key = "JARVISAI_API_KEY"
+wire_api = "responses"
+```
+
+**⚠️ 注意事项**
+- 【重要隐私提醒】该站登录协议包含将提交内容用于模型训练与数据加工的授权条款，请勿提交公司保密代码、真实密钥或敏感隐私数据，仅建议用于公开项目测试与个人学习
+- 协议与号池规范：Codex CLI 需配置 wire_api = "responses"（建议 Codex >= 0.156.0，/v1/chat/completions 不开放）；同一人仅限 1 个最早注册账号，严禁脚本或小号批量刷签到/补给箱
+- 仅支持 16 种常用白名单邮箱（Gmail、QQ、163、126、Yeah、Foxmail、Outlook、Hotmail、Live、iCloud、Me、Yahoo、Proton、Sina、Aliyun）注册，不支持一次性临时邮箱
+
+> 当前官方确认开放 gpt-6.3-astra（6.3 astra）与 gpt-6.1-sol，专精 Codex CLI / 桌面端 / VS Code 插件（须设置 wire_api = "responses"，建议配置 model_auto_compact_token_limit = 250000）。
+
+**实时探测**：延迟 1109 ms · 开放注册 ✅ · 每日签到 —
 
 </details>
 
@@ -519,14 +521,14 @@ wire_api = "chat"
 
 ## 🔔 自动更新与订阅
 
-GitHub Actions 每 6 小时自动探测所有站点的可用性、模型价格与开放状态（已记录 42 次快照，覆盖约 17.5 天）。点右上角 **Watch → Custom → Releases** 或订阅 [Atom Feed](https://wilson040829.github.io/ai-coding-free-api/feed.xml) 可接收重要变动提醒。
+GitHub Actions 每 6 小时自动探测所有站点的可用性、模型价格与开放状态（已记录 46 次快照，覆盖约 18.2 天）。点右上角 **Watch → Custom → Releases** 或订阅 [Atom Feed](https://wilson040829.github.io/ai-coding-free-api/feed.xml) 可接收重要变动提醒。
 
 最近变动：
+- `2026-12-14` 🆕 新收录 贾维斯公益站：每日签到 $100
 - `2026-12-13` 🆕 新收录 KEY RUO：加入官方 TG 公益群（keyruo公益）获取兑换码，前往 https://keyruo.com 注册（免邮箱验证与验证码，支持 LinuxDO 登录）后在后台兑换使用。
 - `2026-12-11` 🆕 新收录 TeleAgent（电信星辰）：注册送 3000 积分
 - `2026-12-08` 🆕 新收录 OpenMinds：每日可在站内「每日领取」（https://openminds.one/claim/）免费领取额度，次日北京时间 0 点恢复；每日 16:00、20:00 官方频道发放永久有效福利码。
 - `2026-12-07` 🆕 新收录 Happy Code：注册登录后在 https://happycodeai.com 控制台查看当前额度与可用套餐（支持邮箱验证注册）。
-- `2026-12-02` 🆕 新收录 OmniAI：GPT-6 系列 API 免费使用不限额度；领取中心 https://invite.omniai.cc 可每日领取额度兑换码。
 
 ## 🤝 提交新站点 & 维护方式
 
@@ -540,6 +542,6 @@ GitHub Actions 每 6 小时自动探测所有站点的可用性、模型价格�
 
 <p align="center"><b>如果对你有帮助，欢迎点个 ⭐ Star 收藏关注！</b></p>
 
-<sub>搜索关键词：Claude Code 免费 API · Claude Code 不降智中转站 · Codex 稳定可用 API · Cursor 免费 API · AI Coding 免费额度 · 公益站导航 · Anthropic 原生中转 · OpenAI 兼容网关 · DeepSeek-V4.1 API · GPT-6 API · AgentRouter · TeleAgent · 星辰超级智能体 · Happy Code · OpenMinds · agi.zyxzy.top · 星驰管家 · OmniAI · KEY RUO · keyruo公益 · qwen4-max · kimi-k3.1-pro · glm-5.4 · gpt-6.3-astra · 6.3 astra · gpt-6-astra · gpt-6.1-sol · Claude API · GPT API · 国产大模型 · free claude api · free ai coding api</sub>
+<sub>搜索关键词：Claude Code 免费 API · Claude Code 不降智中转站 · Codex 稳定可用 API · Cursor 免费 API · AI Coding 免费额度 · 公益站导航 · Anthropic 原生中转 · OpenAI 兼容网关 · DeepSeek-V4.1 API · GPT-6 API · AgentRouter · TeleAgent · 星辰超级智能体 · Happy Code · OpenMinds · 星驰管家 · OmniAI · KEY RUO · keyruo公益 · 贾维斯公益站 · jarvisai.to · qwen4-max · kimi-k3.1-pro · glm-5.4 · gpt-6.3-astra · 6.3 astra · gpt-6-astra · gpt-6.1-sol · Claude API · GPT API · 国产大模型 · free claude api · free ai coding api</sub>
 
 <!-- 本文件由 scripts/build.mjs 自动生成，请勿手改 -->

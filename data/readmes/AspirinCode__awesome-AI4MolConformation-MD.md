@@ -311,6 +311,11 @@ David S. Cerutti, Rafal Wiewiora, Simon Boothroyd, Woody Sherman.
 
 
 
+
+* **SURFF: A Simple, Universal and Robust Force Field** [2026]  
+ Dr. Bernardo de Souza, Dr. Markus Bursch, Dr. Hagen Neugebauer, et al.  
+[ChemRxiv. (2026)](https://doi.org/10.26434/chemrxiv.15013545/v1) | [code](https://github.com/faccts/surff-examples)  
+
 * **SMartini: automated small molecule parametrization for Martini 3 force field** [2026]  
 Danis Yangaliev, S. Banu Ozkan.  
 [bioRxiv(2026)](https://doi.org/10.64898/2026.09.29.755481) | [code](https://github.com/DanYev/SMartini)  
@@ -631,6 +636,7 @@ Gregory Fonseca, Igor Poltavsky, Valentin Vassilev-Galindo, Alexandre Tkatchenko
 * [multiSMD](https://github.com/kszewc/multiSMD) - A Python Toolset for Multidirectional Steered Molecular Dynamics.
 * [CCD2MD](https://github.com/keb721/CCD2MD) - A Suite of Packages for Preparing Co-Folded Outputs for Molecular Dynamics Simulations.
 * [cuPotential](https://github.com/nvidia/cupotential) - A CUDA-X library for efficient computation of molecular interactions found in standard forcefields for molecular dynamics.
+* [Replix](https://github.com/transferable-samplers/replix) - A JAX library for high-throughput, massively parallel replica-exchange molecular dynamics.
 
 
 
@@ -1176,7 +1182,9 @@ Wang, Han, Linfeng Zhang, Jiequn Han, and E. Weinan.
 
 
 
-
+* **Neutron Spectroscopy Transformed: Deuterated ZIF-8 and Machine-Learned Potentials Catch Nitrogen Threading Its Gates** [2026]  
+Jeff Armstrong, Hamish Cavaye, Pankaj Sharma, Matthew E. Potter.  
+  [arXiv:2611.32739 (2026)](https://doi.org/10.48550/arXiv.2611.32739)  
 
 * **Decoupling Solute Alignment from Internal Sampling: Relative Solvation Free Energies with Empirical and Machine-Learned Potentials** [2026]  
 Anna Katharina Picha, Stefan Boresch.  
@@ -1511,12 +1519,4 @@ William J. Baldwin, Ilyes Batatia, Martin Vondrák, Johannes T. Margraf, Gábor 
 [arXiv:2603.14700 (2026)](https://doi.org/10.48550/arXiv.2603.14700)  
 
 * **Simulating enzyme catalysis with electrostatically embedded machine learning potentials** [2026]  
-Gradisteanu, Valentin, Elliot W. Chan, Lester Hedges, Meritxell Malagarriga, Rolf David, Miguel de la Puente, Damien Laage, Iñaki Tuñón, Marc W. van der Kamp, and Kirill Zinovjev.  
-[Chem. Sci. (2026)](https://doi.org/10.1039/D6SC01156J) | [code](https://github.com/chemle/emle-enzymes-paper)  
-
-* **Bias in Universal Machine-Learned Interatomic Potentials and its Effects on Fine-Tuning** [2026]  
-Nicolas Wong, Julia H. Yang.  
-[arXiv:2603.10159 (2026)](https://doi.org/10.48550/arXiv.2603.10159) | [code](https://github.com/YangLab-GT/uMLIP_Finetuning)  
-
-* **Constructing Diabatic Potential Energy Matrices with Quantum Dynamic Accuracy: A Neural Network Based Δ-Machine Learning Approach** [2026]  
-Siting Hou, Zejie Zhang, and Changjia
+Gradisteanu, Valentin, Elliot W. Chan, Lester Hedges, Mer

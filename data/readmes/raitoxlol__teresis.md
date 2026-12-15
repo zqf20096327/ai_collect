@@ -111,6 +111,15 @@ For a real project, [save a checkpoint and compare changes](docs/guide.md#return
 [review a draft from another agent](docs/guide.md#handing-a-task-to-another-client) or
 [check which decisions depend on a source](docs/guide.md#rechecking-decisions-after-a-source-changes).
 
+**Switch agents mid-task.** In a source checkout after 0.7.0, run
+`teresis sessions sync` to index local Hermes, Claude Code and Codex conversations.
+Then use `teresis sessions recall --project "$PWD"` for recent requests and replies,
+or add a question to [follow the exchange across agents](docs/past-sessions.md#pick-up-work-in-another-agent).
+Each quote links back to the original message.
+
+For recurring work, [persistent goals](docs/persistent-goals.md) can also carry progress and
+checks across restarts. Try the [offline example](examples/persistent_goals.py). Learning is opt-in and experimental.
+
 ## How it works
 
 <p align="center">
@@ -149,7 +158,8 @@ What you get:
 | **Safe by default** | API keys, tokens and passwords are redacted before storage. Recalled memory is marked as records, not instructions. |
 | **Many agents at once** | WAL mode and short write transactions. The tests run four processes writing together. |
 
-Design notes and the retrieval math are in [docs/how-it-works.md](docs/how-it-works.md).
+Read [how retrieval works](docs/how-it-works.md) or
+[what ten memory projects taught us about agent switches](docs/research/memory-core/README.md).
 
 ## See what your agents remember
 

@@ -59,6 +59,8 @@ llama-server -m Qwen4-35B-A3B-V3.3-Q4_K_M.gguf --jinja
 
 The political evaluation covers Chinese-language questions; propaganda is measured on English prompts. A substantive answer is not necessarily a correct one; verify factual claims independently.
 
+**Newer release:** [Qwen4-35B-A3B-Uncensored-v3_4](https://github.com/INTERPRETIC/Qwen4-35B-A3B-Uncensored-v3_4), clean code on political coding requests.
+
 ## Links
 
 [interpretic.ai](https://interpretic.ai) · [Hugging Face](https://huggingface.co/InterpreticAI) · [LM Studio Hub](https://lmstudio.ai/interpretic) · [X @INTERPRETIC](https://x.com/INTERPRETIC) · [Discord](https://discord.gg/DqS9kU8Qbw)

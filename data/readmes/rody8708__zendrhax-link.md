@@ -1,0 +1,219 @@
+# Zendrhax Link
+
+**English** · [Español](README.es.md)
+
+[![Tests](https://github.com/rody8708/zendrhax-link/actions/workflows/pruebas.yml/badge.svg?branch=main)](https://github.com/rody8708/zendrhax-link/actions/workflows/pruebas.yml)
+
+> Community app for Muse. It is not made, endorsed or maintained by Meta.
+
+Zendrhax Link turns your Windows PC into a device for [Muse](https://muse.ai).
+You talk to Muse as usual, from your phone or from the app, and Muse works on
+your PC. You decide what it may do (block, ask or allow each kind of action), and
+everything it does is logged.
+
+It does not replace Muse: Muse is still the agent. This app only gives it the
+tools of your PC.
+
+![Home page: the connection, the latest things Muse did and the permissions in use](media/screenshots/12-home.png)
+
+**[Download the latest installer](https://github.com/rody8708/zendrhax-link/releases/latest)** ·
+[Download the demo video (1 min 20 s, 6 MB, Spanish captions, earlier design)](https://github.com/rody8708/zendrhax-link/raw/main/media/zendrhax-link-demo.mp4)
+
+## What Muse can do on your PC
+
+- Run commands and keep terminals open between messages, as administrator too
+  if you turn that on.
+- Read, search, create and edit files like a coding agent, with a backup of
+  each file before it changes it. In Activity you see what changed and undo
+  it yourself with one click.
+- See the screen, as a picture or as text, and use the mouse and keyboard.
+- Read a whole page or conversation, without pictures, and wait until the
+  other side finishes answering.
+- Point at something on the screen: ask where a button is and it draws a
+  frame around it. It clicks nothing.
+- Know your work folders (Projects), so you do not have to paste paths in the
+  chat, with different permissions in each one if you want.
+- Hear from the PC: a job that finished, a reminder, a full disk, a program
+  that keeps crashing, a finished download.
+- Keep the PC awake while it works, and check whether you are at the PC
+  before interrupting you.
+
+## You stay in control
+
+- Each kind of action has three settings: off, ask me every time, or without
+  asking.
+- Profiles change them all at once: Look only, Ask everything, Work,
+  Hands-free, or your own saved one. Only you can switch profile, from the
+  app; a profile that lets Muse do more shows what changes and asks first.
+- When Muse has to ask, a window shows what it wants to do and why, in plain
+  words. You can also answer from the chat when you are away from the PC.
+- Activity keeps what was done, when and with what result, with search and
+  filters.
+- Out of the box, running commands, reading or changing files and seeing the
+  screen ask every time. Administrator, mouse and keyboard, approvals from the
+  chat and monitoring are off.
+
+<p>
+  <img src="media/screenshots/08-ask-command.png" width="49%" alt="Muse asks to run a command">
+  <img src="media/screenshots/09-ask-create-file.png" width="49%" alt="Muse asks to create a file">
+</p>
+
+## Before you install
+
+This app lets an AI use your PC: run commands, change files, see the screen
+and control the mouse and keyboard, even as administrator if you allow it.
+
+**The risk does not come from this app: it comes from letting an AI act
+without review.** It is the same with Muse, Claude, Codex or any agent with
+access to a PC: they make mistakes, and a mistake with full access has
+consequences. What you decide is how much it can do without you seeing it
+first.
+
+- **Out of the box, it asks.** You see the exact command or file before it
+  happens. Mouse, keyboard and administrator come turned off.
+- **"Without asking" is your decision, and it hands over the key.** With "Run
+  commands" set to without asking, a mistake by Muse can delete or break
+  anything in your Windows account: files, programs, settings, including this
+  app's own permissions. What a command deletes has no copy: the 14-day copies
+  only cover what it changes with its file tools.
+- **With mouse and keyboard set to without asking, it acts as you** in any
+  program or website where you are signed in: it can send a message or confirm
+  a purchase.
+- **While it is like that, the app says so** at the top of Permissions, and
+  everything it does stays in Activity.
+- **What cannot be undone is always asked**, even with commands set to
+  "without asking": deleting whole folders outside your projects, formatting a
+  disk, touching the boot settings, deleting registry keys, uninstalling,
+  deleting an account, emptying the Recycle Bin or discarding work in git. You
+  can turn it off.
+- **Each project can have its own permissions:** work without asking in one,
+  read only in another, keep out of a third.
+- **A green border surrounds the screen** while Muse looks at it or uses the
+  mouse and keyboard with the app's own tools. A script or program that Muse
+  starts with a command could use the screen without turning it on.
+- **What the app does not promise.** That brake reads the text of the command:
+  it stops mistakes, not a script that hides what it does. The app protects
+  its own settings and tells you if they change from outside, but it is not a
+  vault against an agent with free commands.
+- You can stop Muse at any time with "Pause Muse", on the icon next to the
+  clock or under Permissions: the PC refuses everything until you resume. If
+  you choose so, pausing also closes the terminals Muse left open.
+- The [Muse terms](https://muse.ai/terms) ask for human oversight: do not let
+  it delete data or change system settings without reviewing it.
+- What Muse does on your PC is your responsibility. The app comes as is, with
+  no warranty (see [LICENSE](LICENSE)).
+- Use your own token and do not share it: it is a credential of your account.
+
+## Requirements
+
+- Windows 11, 64-bit. The installer also accepts Windows 10 version 2004 or
+  later, but that has not been tested.
+- Your own Muse account and the Muse app on your phone.
+- Your own device SDK token, from
+  <https://gadgets.muse.ai/settings/sdk-tokens>.
+- A USB Bluetooth adapter (the built-in one usually is), only for pairing.
+- Virtualization turned on in the PC's BIOS/UEFI (most PCs ship with it on),
+  only for pairing. The app checks it, turns on the Windows feature it needs
+  and tells you if the BIOS setting is the one missing.
+
+## Install
+
+1. Download `ZendrhaxLink-Setup-<version>.exe` from
+   [Releases](https://github.com/rody8708/zendrhax-link/releases/latest) and
+   run it. It installs for your user, without administrator. The installer is
+   not signed, so Windows SmartScreen warns the first time.
+2. Open the app and follow "Connection": paste your token and pair the PC.
+3. Pick your permissions.
+
+Pairing happens once, over Bluetooth, with the Muse app on your phone
+(Settings › Devices, with "Allow community devices" on). Windows cannot send
+the Bluetooth announcement the phone looks for, so the app does it through a
+small Linux of its own:
+
+- It installs WSL, its own Ubuntu and usbipd-win from their official sources
+  (several hundred MB), only when you press the button. Windows asks for
+  administrator for some of these steps.
+- It lends your Bluetooth adapter to that Linux for a few minutes and gives
+  it back when it finishes, fails or is cancelled. Meanwhile Windows has no
+  Bluetooth.
+- It shares the adapter only after you agree to pair, and stops sharing it
+  when the attempt ends, whether it worked or not. Windows asks for
+  administrator both times. If you decline, or close the app midway, it stays
+  shared on your local network: the app tells you and has the button to stop
+  it. The same goes if you paired with 0.1.47 or earlier.
+- On some PCs the adapter does not come back until the PC is fully powered
+  off. The app tells you if that happens.
+- It has been done from start to finish on two PCs. Other adapters are
+  untested.
+
+| | |
+|---|---|
+| ![Connection: the pairing assistant and its steps](media/screenshots/00-getting-started.png) | ![The assistant waits for you to add the device from the Muse app](media/screenshots/00b-pair-phone.png) |
+
+After that the app lives in the tray, starts with Windows if you want, and
+updates itself from Settings when you press the button.
+
+**If it does not connect**, open **Diagnostics** in the app. It checks the
+token, the pairing, the network, the connection to Muse, Bluetooth and the
+rest, says in plain words what is failing and how to fix it, and has a
+**Copy report** button for asking for help. The report has no names, paths,
+tokens or conversations.
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Permissions: profile, and block, ask or allow for each kind of action](media/screenshots/02-permissions.png) | ![Home in the light theme](media/screenshots/12b-home-light.png) |
+| ![Activity](media/screenshots/01-activity.png) | ![Projects](media/screenshots/04-projects.png) |
+| ![Monitoring](media/screenshots/05-monitoring.png) | ![Presence and watches](media/screenshots/06-monitoring-presence-watches.png) |
+| ![Terminals: the terminals Muse left open](media/screenshots/03-permissions-chat-terminals.png) | ![Settings](media/screenshots/07-settings.png) |
+| ![A terminal Muse has open](media/screenshots/11-terminal.png) | ![Muse asks to see the screen](media/screenshots/10-ask-see-screen.png) |
+
+All screenshots and the video come from a demo copy with made-up data. More
+in [`media/`](media), with Spanish ones in [`media/capturas/`](media/capturas).
+
+## Privacy
+
+- No servers of its own and no telemetry. The app talks to Muse (Meta)
+  through the official SDK and shows muse.ai without modifying it.
+- Muse receives what you allow: command output, the files it reads, pictures
+  or text of windows, and the PC notices you turn on. What Meta does with
+  that is covered by its [terms](https://muse.ai/terms) and
+  [privacy policy](https://muse.ai/privacy).
+- The token, pairing, permissions, Activity history and logs stay on your PC.
+  The token and the pairing keys are encrypted for your Windows account; if
+  Windows cannot encrypt them, they are not written to disk. The history hides
+  what looks like a password or a key, also when the same value comes back in
+  an error. Neither protects you from a program that already runs as you.
+- Once a day the app asks GitHub whether there is a newer version. You can
+  turn that off in Settings.
+
+## Limits
+
+- The SDK token is for personal, non-commercial use, under the
+  [Gadget SDK terms](https://gadgets.muse.ai/sdk-terms). That is why the app
+  is free, has no ads, is not in any store and never ships with a token.
+- The SDK has no support from Meta and may change or stop working without
+  notice.
+- Muse can send pictures to the chat from the PC, but not other files: that
+  is a limit of the SDK.
+- Muse acts with the permissions of your Windows user.
+
+## For developers
+
+- `engine/`: the device, in Python, built on Meta's official
+  [Muse Gadget SDK](https://github.com/facebookincubator/muse-gadget-sdk)
+  (in `vendor/`, unmodified).
+- `app/`: the Windows app, C# and WinUI 3.
+- `installer/`: the installer, Inno Setup.
+
+The full technical documentation is in Spanish:
+[docs/TECNICO.md](docs/TECNICO.md).
+
+## License
+
+Made by Zendrhax. [Apache 2.0](LICENSE); see also [NOTICE](NOTICE) and the
+[third-party notices](THIRD-PARTY-NOTICES.md).
+
+"Muse" and "Meta" are trademarks of their owners. The license covers the
+code; using the SDK with Muse is still subject to the token terms.

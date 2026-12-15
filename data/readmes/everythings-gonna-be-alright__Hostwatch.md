@@ -19,8 +19,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="assets/readme-hero-light.jpg">
-    <img src="assets/readme-hero-dark.jpg" width="100%" alt="Hostwatch: intrusion detection that understands your Mac. Learns what's normal, flags what isn't, and tells you the story. Beside it, the live HUD with a story about CleanMyDisk, and a question: node wants to connect to registry.npmjs.org, with what the AI thinks, Block or Allow.">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/everythings-gonna-be-alright/hostwatch-media/main/readme/hero-light.jpg">
+    <img src="https://raw.githubusercontent.com/everythings-gonna-be-alright/hostwatch-media/main/readme/hero-dark.jpg" width="100%" alt="Hostwatch: intrusion detection that understands your Mac. Learns what's normal, flags what isn't, tells you the story and asks you about the rest. Beside it, the main window with every program that ran, opened a file or connected. Above it, the live HUD with a story about DiskTonic, and a question: node wants to connect to registry.npmjs.org, with what the AI thinks, Block or Allow.">
   </picture>
 </p>
 
@@ -53,17 +53,19 @@ start in *Watch*, and the firewall is off until you turn it on. [All features](h
 
 ## What's new
 
+**0.30.0** (0.30.1: memory stays low)
+- 💬 **Agentic UI** – an assistant on every page, typed or spoken, with Claude, Apple's on-device model or your own server. Blip is its face. [The release post](https://hostwatch.tech/blog/agentic-ui.html).
+- 🤖 **Agents** – what your coding agents do, change and need, with a live trace, review and pause.
+- 🧩 **Pattern Composer** – say what work you do and approve its patterns at once. It learns from your past answers.
+- 🔔 **Fewer, clearer questions** – one command asks once, each says what it is about, and new stories, ports and knocks notify you.
+- 🗺️ **What a process does, as a map** – who started it, what it ran, opened and connected to, and where its CPU and memory go.
+- ☁️ **Any cloud model** – Codex, Gemini or an API instead of Claude, and a redesigned Settings.
+
 **0.28.0** (0.28.1: clearer Light Mode)
 - 🃏 **Question pop-ups in a deck** – one split card each, a burst stepped through with ⌘[ and ⌘].
 - 💬 **Claude's advice is one card**, and Ask AI about a story reads the whole story.
 - 🎯 **Fewer false alarms** – GitHub downloads, page loads in a browser, `npm run` in install scripts, the iOS Simulator.
 - 🔕 **Quieter AI notices** – a card, one line or nothing.
-
-**0.27.0**
-- 🔒 **Holds without the app** – Strict keeps blocking if Hostwatch is ended.
-- 📎 **Links, copies and moves** of protected files are held too.
-- 👁️ **Says when it's blind** to launches or files.
-- 🔑 **More secrets masked**, and no AI lets new unsigned code run by itself.
 
 Earlier versions: [changelog](CHANGELOG.md).
 
@@ -122,6 +124,9 @@ Build and test: [For developers](docs/reference/07-for-developers.md). Contribut
 
 **Free for everyone, at home and at work**, under the [PolyForm Shield License 1.0.0](LICENSE). The one limit: don't use
 it to build a competing product.
+
+[Hostwatch Voice](voice/README.md), the assistant's speech to text, is a separate program under the GPL 3.0, built with
+[tinyasr](https://github.com/dkaraush/tinyasr).
 
 Like most free software, it comes **as is, without a warranty**: we put a lot of care into it, but we can't take
 responsibility for what happens on your Mac. [More](https://hostwatch.tech/docs/privacy-security-and-limits.html#no-warranty).

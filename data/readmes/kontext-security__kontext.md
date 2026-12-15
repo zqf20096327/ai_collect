@@ -361,6 +361,8 @@ Managed deployments add:
 - deployment health and backlog monitoring;
 - onboarding for security and platform teams.
 
+For managed Cowork VM testing, see the [sensor deployment and removal guide](scripts/cowork-edr/README.md).
+
 For deployment planning and organization onboarding, contact
 [michel@kontext.security](mailto:michel@kontext.security) or
 [book a conversation](https://calendar.superhuman.com/book/11W5Y8b5JsB8dOzQbd/YECs9).
@@ -431,6 +433,11 @@ The repairs above are described for macOS; for Windows see
 - Kontext does not store model reasoning or full conversation history.
 - Managed deployments can export redacted records to the organization
   dashboard.
+- When a managed endpoint activates a verified Cedar policy, it reports the
+  revision, policy digest, effective mode, contract version, application time,
+  and a unique event ID. The report excludes policy text and tool activity.
+  The dashboard accepts reports only from a personal key bound to that endpoint.
+  If delivery fails, the policy stays active locally.
 - Tool output compaction, when an administrator turns it on, sends large tool
   outputs and recent conversation context to the Kontext API, with secrets
   replaced on the device first, and on macOS routes Codex's model requests

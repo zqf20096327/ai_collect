@@ -1,25 +1,25 @@
 <div align="center">
 
-<img src="assets/logo.svg" alt="LocalKVFlash Logo" width="96" height="96" />
+<img src="https://raw.githubusercontent.com/jfson/LocalKVFlash/main/assets/logo.svg" alt="LocalKVFlash Logo" width="96" height="96" />
 
 # LocalKVFlash
 
-**Run local LLMs on your Mac/PC at up to `120 tok/s` (rivaling commercial APIs) — expanding unified memory far beyond physical RAM.**
+**Run local LLMs on your Mac/PC at up to `130+ tok/s` (rivaling commercial APIs) — expanding unified memory far beyond physical RAM.**
 
 Run local AI without slowing down your computer. LocalKVFlash borrows spare SSD space as instant memory headroom so 16GB/24GB laptops smoothly run big open-source models while your browser, editor, and daily apps stay fast — and frees 100% of that space the moment you close it.
 
 <p>
-  <a href="https://github.com/jfson/LocalKVFlash/releases"><img src="https://img.shields.io/badge/release-v0.2.1-111111?style=flat-square" alt="Release v0.2.1"></a>
+  <a href="https://github.com/jfson/LocalKVFlash/releases"><img src="https://img.shields.io/badge/release-v0.3.1-111111?style=flat-square" alt="Release v0.3.1"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT"></a>
   <img src="https://img.shields.io/badge/macOS%20(MLX)%20%7C%20Windows%20%7C%20Linux-111111?style=flat-square" alt="Platforms">
   <img src="https://img.shields.io/badge/weight%20drift-0.000000-111111?style=flat-square" alt="0 Weight Drift">
   <img src="https://img.shields.io/badge/exit%20residue-0%20B-111111?style=flat-square" alt="0 B Exit">
 </p>
 
-**English** · [简体中文](README_CN.md) · [Website](https://jfson.github.io/LocalKVFlash/) · [SDK (`sdk/`)](sdk/) · [Desktop App (`app/`)](app/)
+**English** · [简体中文](README_CN.md) · [Website](https://jfson.github.io/LocalKVFlash/) · [SDK (`sdk/`)](sdk/) · [Desktop App (`app/`)](app/) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 <br/>
-<img src="assets/hf-chart-overview.png" alt="LocalKVFlash Real-Machine Benchmark Telemetry vs LM Studio (16GB–48GB+ MLX & GGUF)" width="900" />
+<img src="https://raw.githubusercontent.com/jfson/LocalKVFlash/main/assets/hf-chart-overview.png" alt="LocalKVFlash Real-Machine Benchmark Telemetry vs LM Studio (16GB–48GB+ MLX & GGUF)" width="900" />
 
 </div>
 
@@ -78,36 +78,39 @@ console.log(res.choices[0].message.content, res.lkvf);
 
 | Mac RAM | Recommended Primary Model (MLX) | Alternative / Coding Pick | Size | Best For |
 | :--- | :--- | :--- | :---: | :--- |
-| **16 GB** | [`Qwen3-8B-4bit`](https://huggingface.co/mlx-community/Qwen3-8B-4bit) | [`Qwen3-4B-Instruct-2507-4bit`](https://huggingface.co/mlx-community/Qwen3-4B-Instruct-2507-4bit) *(~118 tok/s)* | ~2.5–5 GB | Everyday chat & coding while Chrome/IDE stay silky smooth |
+| **16 GB** | [`Qwen3-8B-4bit`](https://huggingface.co/mlx-community/Qwen3-8B-4bit) | [`Qwen3-4B-Instruct-2507-4bit`](https://huggingface.co/mlx-community/Qwen3-4B-Instruct-2507-4bit) *(~131 tok/s)* | ~2.5–5 GB | Everyday chat & coding while Chrome/IDE stay silky smooth |
 | **24 GB** | [`Qwen3-30B-A3B-4bit`](https://huggingface.co/mlx-community/Qwen3-30B-A3B-4bit) *(MoE · 81 tok/s)* | [`gemma-4-26B-A4B-it-4bit`](https://huggingface.co/mlx-community/gemma-4-26B-A4B-it-4bit) *(Multimodal)* | ~14–17 GB | Best speed-to-intelligence ratio; SSD absorbs long-context KV |
 | **32 GB** | [`Qwen3-Coder-30B-A3B-Instruct-4bit`](https://huggingface.co/mlx-community/Qwen3-Coder-30B-A3B-Instruct-4bit) | [`Qwen3-32B-4bit`](https://huggingface.co/mlx-community/Qwen3-32B-4bit) / `Qwen4-35B-QAT` | ~17–22 GB | Flagship 30B–35B coding & reasoning with cold-table SSD offload |
-| **48 GB** | [`DeepSeek-R1-Distill-Qwen-32B-4bit`](https://huggingface.co/mlx-community/DeepSeek-R1-Distill-Qwen-32B-4bit) | `Qwen4-35B-5.2bit + DFlash2` *(102 tok/s)* | ~18–26 GB | 32B–35B flagship + 64K multi-agent pools with >20 GB free RAM |
+| **48 GB** | [`DeepSeek-R1-Distill-Qwen-32B-4bit`](https://huggingface.co/mlx-community/DeepSeek-R1-Distill-Qwen-32B-4bit) | `Qwen4-35B-5.2bit + DFlash2` *(up to 130.5 tok/s)* | ~18–26 GB | 32B–35B flagship + 64K multi-agent pools with >20 GB free RAM |
 | **48 GB+** *(64–128 GB)* | [`Llama-3.3-70B-Instruct-4bit`](https://huggingface.co/mlx-community/Llama-3.3-70B-Instruct-4bit) | 8-bit high-precision 32B / 70B+ MoE | ~40 GB+ | Full 70B+ & 8-bit fidelity with massive multi-session SSD pools |
 
 ## Core Benchmarks (Apple M4 Pro 48GB · HTTP API)
 
 <p align="center">
-  <img src="assets/benchmarks-preview.png" alt="LocalKVFlash 16GB-48GB+ Unified Memory & Speed Benchmarks" width="840" />
+  <img src="https://raw.githubusercontent.com/jfson/LocalKVFlash/main/assets/benchmarks-preview.png" alt="LocalKVFlash 16GB-48GB+ Unified Memory & Speed Benchmarks" width="840" />
 </p>
 
 | Pillar | Real-Machine Result |
 | :--- | :--- |
-| **Unified Memory Expansion** | **16 GB → `28–60 GB` (`2.3×–5.0×`)** · **24 GB → `42–66 GB`** · **32 GB → `68–84 GB`** · Exit residue **`0 B`** |
+| **Unified Working-Set Capacity** | **Active RAM + NVMe KV Pool**: **16 GB → `28–60 GB`** · **24 GB → `42–66 GB`** · **32 GB → `68–84 GB`** · Exit residue **`0 B`** |
+| **Physical RAM Reclaimed** | **`-11.92 GiB`** real RAM freed via lossless cold sparse-table offload (`Qwen4-35B-QAT-5.2bit`: `33.90 → 21.98 GiB`, **`0.000000` drift**) |
 | **Zero Impact on Daily Work** | **Run local AI without lag** — keeps system RAM in `NORMAL` state so your browser, editor & daily apps stay smooth (0 B left on close) |
-| **Near-API Speed** | **`118.4 tok/s`** MLX (`+47%`, 0 VRAM) · **`110.8 tok/s`** GGUF (`+58%`) · **`102.3 tok/s`** 35B+DFlash2 · **`28.9×–313.7×`** KV restore |
-| **Zero Weight Compression** | **`0.000000` logit drift** — 32 GB Mac unlocks `Qwen4-35B-QAT-5.2bit` (`33.90 → 21.98 GiB`, **`-11.92 GiB`**) |
+| **Near-API Speed (Workload-Honest)** | **`131.8 tok/s`** MLX 4B code-edit (`+63%`, 0 VRAM) · **`130.5 tok/s`** 35B+DFlash2 code-edit (`7.67 tok/cyc`, **`88.4`** math, **`79.0`** 2K code, **`40.4`** story protected) · **`110.8 tok/s`** GGUF · **`28.9×–313.7×`** KV restore |
+| **Agent-Ready & Local-Safe** | Full OpenAI `tools` / `tool_choice` / `stop` / `/v1/completions` (Claude Code, Cursor, Codex) · Loopback-only CORS & `/lkvf/*` DNS-rebinding guard ([`SECURITY.md`](SECURITY.md)) |
+
+> **Engineering Scope Note (How Memory Expansion Actually Works):** LocalKVFlash separates **Physical RAM Reclaimed** (cold sparse embedding/PLE tables paged directly from `safetensors`, e.g., `-11.92 GiB` on 35B) from **Total Working-Set Capacity** (active unified RAM + 4 KiB direct-I/O NVMe multi-session KV/checkpoint pool). Hot dense matrix-multiply weights and the current active turn stay in unified RAM — NVMe is **never** used to swap hot dense weights per token, ensuring full compute speed without SSD thrashing.
 
 <details>
 <summary><b>Full 4-Tier Benchmark Matrix (16 GB / 24 GB / 32 GB / 48 GB · MLX &amp; GGUF vs LM Studio)</b></summary>
 
-| Tier | Model | LM Studio | **LocalKVFlash** | Agent Share | 8K Restore | Effective RAM | Exit |
+| Tier | Model | LM Studio | **LocalKVFlash** | Agent Share | 8K Restore | Working-Set Pool | Exit |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :-: |
-| **16 GB** | `Qwen3-4B` (MLX) | `76–80.6 t/s` | **`118.4 t/s`** (`+47%`) | **`40.2×`** (`0.14s`) | **`51.1×`** (`0.31s`) | **`28–60 GB`** | `0 B` |
-| **16 GB** | `Qwen3-4B` (GGUF) | `~70.3 t/s` | **`110.8 t/s`** (`+58%`) | **`28.9×`** (`0.18s`) | **`36.4×`** (`0.40s`) | **`28–60 GB`** | `0 B` |
-| **24 GB** | `Gemma4-26B` (MLX) | `62.9 t/s` | **`70.0 t/s`** (`+11%`) | **`30.1×`** (`0.22s`) | **`73.8×`** (`0.24s`) | **`42–66 GB`** | `0 B` |
-| **24 GB** | `Qwen3-30B` (MLX) | `71–73.3 t/s` | **`81.6 t/s`** (`+11%`) | **`31.9×`** (`0.18s`) | **`33.0×`** (`0.51s`) | **`42–66 GB`** | `0 B` |
-| **32 GB** | `Qwen4-35B + DFlash2` | OOM | **`102.3 t/s`** peak | **`38.5×`** (`0.17s`) | **`40.2×`** (`0.44s`) | **`68–84 GB`** | `0 B` |
-| **48 GB** | `Qwen4-35B + DFlash2` | `40.6 t/s` | **`102.3 t/s`** peak | **`313.7×`** (64K) | **`42.5×`** (`0.42s`) | **`96 GB`** | `0 B` |
+| **16 GB** | `Qwen3-4B` (MLX) | `76–80.6 t/s` | **`131.8 t/s`** (`+63%`) | **`40.2×`** (`0.14s`) | **`51.1×`** (`0.31s`) | **`28–60 GB`** (RAM+KV) | `0 B` |
+| **16 GB** | `Qwen3-4B` (GGUF) | `~70.3 t/s` | **`110.8 t/s`** (`+58%`) | **`28.9×`** (`0.18s`) | **`36.4×`** (`0.40s`) | **`28–60 GB`** (RAM+KV) | `0 B` |
+| **24 GB** | `Gemma4-26B` (MLX) | `62.9 t/s` | **`70.0 t/s`** (`+11%`) | **`30.1×`** (`0.22s`) | **`73.8×`** (`0.24s`) | **`42–66 GB`** (RAM+KV) | `0 B` |
+| **24 GB** | `Qwen3-30B` (MLX) | `71–73.3 t/s` | **`81.6 t/s`** (`+11%`) | **`31.9×`** (`0.18s`) | **`33.0×`** (`0.51s`) | **`42–66 GB`** (RAM+KV) | `0 B` |
+| **32 GB** | `Qwen4-35B + DFlash2` | OOM | **`130.5 t/s`** peak *(79.0 2K code)* | **`38.5×`** (`0.17s`) | **`40.2×`** (`0.44s`) | **`68–84 GB`** (`-11.92 GiB` RAM) | `0 B` |
+| **48 GB** | `Qwen4-35B + DFlash2` | `40.6 t/s` | **`130.5 t/s`** peak *(88.4 math)* | **`313.7×`** (64K) | **`42.5×`** (`0.42s`) | **`96 GB`** (48 GB NVMe) | `0 B` |
 
 </details>
 
@@ -150,9 +153,9 @@ Auto-probed per model across **Qwen, DeepSeek, MiniMax, GLM, Gemma, Llama** (100
 
 | Version | Platform | Artifact | Install |
 | :--- | :--- | :--- | :--- |
-| **v0.2.1** | **macOS Apple Silicon** | [`LocalKVFlash-0.2.1-macos-arm64.dmg`](https://github.com/jfson/LocalKVFlash/releases/tag/v0.2.1) | Drag to `/Applications` |
-| **v0.2.1** | **Windows 10 / 11** | [`LocalKVFlash-0.2.1-windows.zip`](https://github.com/jfson/LocalKVFlash/releases/tag/v0.2.1) | Run `launch_localkvflash.ps1` |
-| **v0.2.1** | **Linux x64 / arm64** | [`LocalKVFlash-0.2.1-linux.tar.gz`](https://github.com/jfson/LocalKVFlash/releases/tag/v0.2.1) | Run `./install_linux.sh` |
-| **v0.2.1** | **Python SDK & npm CLI** | [`localkvflash-0.2.1` (`.whl` / `.tgz`)](https://github.com/jfson/LocalKVFlash/releases/tag/v0.2.1) | `npx localkvflash` / `pip install` |
+| **v0.3.1** | **macOS Apple Silicon** | [`LocalKVFlash-0.3.1-macos-arm64.dmg`](https://github.com/jfson/LocalKVFlash/releases/tag/v0.3.1) | Drag to `/Applications` |
+| **v0.3.1** | **Windows 10 / 11** | [`LocalKVFlash-0.3.1-windows.zip`](https://github.com/jfson/LocalKVFlash/releases/tag/v0.3.1) | Run `launch_localkvflash.ps1` |
+| **v0.3.1** | **Linux x64 / arm64** | [`LocalKVFlash-0.3.1-linux.tar.gz`](https://github.com/jfson/LocalKVFlash/releases/tag/v0.3.1) | Run `./install_linux.sh` |
+| **v0.3.1** | **Python SDK & npm CLI** | [`localkvflash-0.3.1` (`.whl` / `.tgz`)](https://github.com/jfson/LocalKVFlash/releases/tag/v0.3.1) | `npx localkvflash` / `pip install` |
 
 MIT © [Jfson Sun](https://github.com/jfson)

@@ -1151,6 +1151,16 @@ print(response["response"])
 ```
 
 </details>
+<details><summary>airub</summary>
+
+Set `AIRUB_API_KEY` (`sk-airub-` prefix) and use `provider="airub"` with a model ID from airub's model list (`GET https://api.airub.ru/v1/models` with your key), for example `claude-sonnet-5-5` (default), `gpt-5.4-mini` or `grok-4.7`. IDs are plain slugs without a vendor prefix. airub is an API gateway available from Russia, with one API key for GPT, Claude, Gemini, Grok and other models and payment in roubles. Requests go to the OpenAI-compatible Base URL `https://api.airub.ru/v1`; set `AIRUB_API_URL` to override it. See the [API docs](https://airub.ru/docs) and the [connection guide](https://airub.ru/connect).
+
+```python
+response = get_llm_response("Say hello in one short sentence.", model="claude-sonnet-5-5", provider="airub")
+print(response["response"])
+```
+
+</details>
 <details><summary>API Route</summary>
 
 Set `API_ROUTE_API_KEY` and use `provider="api-route"` with an exact model ID from your account's authenticated `GET /v1/models` response, for example `gpt-6.1-sol`. [API Route](https://api-route.com) uses the OpenAI-compatible Base URL `https://global.api-route.com/v1`; set `API_ROUTE_API_URL` to override it. The alias `api_route` is also accepted. Explicit `api_url` and `api_key` arguments take precedence.
@@ -1231,6 +1241,20 @@ Set `INFER_API_KEY` and use `provider="infer"` with a model ID from Infer's [mod
 response = get_llm_response("Say hello in one short sentence.", model="infer/gpt-6.2-sol:low-cost", provider="infer")
 print(response["response"])
 ```
+
+</details>
+<details><summary>Kunavo</summary>
+
+Set [`KUNAVO_API_KEY`](https://kunavo.com/docs/authentication#api-keys) and select `provider="kunavo"`. The default model is `claude-haiku-4-5`. To choose another, use the full `id` of an entry with `kunavo.endpoint` set to `chat` from authenticated `GET /v1/models`. A shorthand such as `sonnet` can return a 404.
+
+```python
+from npcpy.llm_funcs import get_llm_response
+
+response = get_llm_response("Say hello.", provider="kunavo", model="claude-sonnet-5-5", max_tokens=32)
+print(response["response"])
+```
+
+This example makes a billable request. The default base URL is `https://api.kunavo.com/v1`. Use `KUNAVO_API_URL` for a trusted override. Explicit `api_url` and `api_key` arguments take precedence. In a matrix with several providers, set each provider’s environment variables and omit shared connection arguments.
 
 </details>
 <details><summary>LLMTR</summary>
@@ -1472,7 +1496,7 @@ Has your research benefited from npcpy? Let us know!
 
 ## Contributing
 
-Contributions welcome! Submit issues and pull requests on the [GitHub repository](https://github.com/NPC-Worldwide/npcpy).
+Contributions welcome! Submit issues and pull requests on the [GitHub repository](https://github.com/NPC-Worldwide/npcpy). It is not necessary to disclose AI use when opening pull requests or issues and it is preferred that you do not disclose this as it is typically clear when AI is used versus when it is not. Commits must NOT contain AI contributors directly. AI agents are not contributors of their own volition and should not be regarded as so.
 
 ## License
 

@@ -19,7 +19,7 @@ docker compose run --build --rm demo
 pip install verilays
 ```
 
-[Run it on your servers](#run-it-on-your-servers) · [Use it on your agent](#use-it-on-your-agent) · [How it works](#how-it-works) · [Statuses](#statuses) · [What's next](#whats-next) · [Demo](#demo)
+[Run it on your servers](#run-it-on-your-servers) · [Use it on your agent](#use-it-on-your-agent) · [Check your agent's last 7 days](#check-your-agents-last-7-days) · [How it works](#how-it-works) · [Statuses](#statuses) · [What's next](#whats-next) · [Demo](#demo)
 
 Your agent tells a customer "you're booked for Tuesday at 10:00". The tool returned success, the trace looks fine, and nothing reached the database. Or it landed at 11:00. Or it landed twice. Verilays records what each tool claimed, reads the record back from your own database, and tells you which of these happened.
 
@@ -121,6 +121,18 @@ def create_order(customer, amount):
     return {"id": new_id}
 ```
 
+For a MongoDB collection, the same shape with `action.mongodb`, and the worker reads its connection URL from `VERILAYS_MONGODB` (or `VERILAYS_MONGODB_<DB>` when you pass `db=`, or your own variable's name with `url_env=`). The URL names the database, as in `mongodb://readonly:password@host:27017/shop`:
+
+```python
+@verilays.action.mongodb(collection="orders", lookup_field={"_id": "order_id"},
+                         fields_to_compare=["customer", "amount"], deadline="2m")
+def create_order(customer, amount):
+    ...
+    return {"order_id": str(new_id)}
+```
+
+A hex string matches an `ObjectId` `_id`. Only the compared fields are read back, so the rest of the document never reaches the action store. The worker only reads; give it a read-only user (MongoDB's built-in `read` role) so it can't write even if it tried. `exists=False` checks a delete tool, verified once the document is gone.
+
 For a Google Calendar event, use `action.google_calendar`:
 
 ```python
@@ -142,6 +154,21 @@ def charge_customer(amount, currency, customer):
 ```
 
 Give the worker `VERILAYS_STRIPE`: a restricted Stripe key scoped to PaymentIntents: Read, so the worker can read payments back but never move money. Charging more than one Stripe account? `account="eu"` reads `VERILAYS_STRIPE_EU`. Amounts compare in minor units (cents), as Stripe stores them. The PaymentIntent's status is always checked — `succeeded`, unless your tool only authorizes (`expected_status="requires_capture"`) — so a payment still processing, or stuck in `requires_action` waiting on the customer, never reads as verified: it is rechecked until the deadline, then reported as a mismatch naming its status.
+
+For a hotel reservation in [Mews](https://www.mews.com), use `action.mews`:
+
+```python
+@verilays.action.mews(lookup_field="reservation_id",
+                      fields_to_compare=["arrival", "departure", "room_category_id", "rate_id", "guests"],
+                      deadline="2m")
+def book_room(arrival, departure, room_category_id, rate_id, guests):
+    ...
+    return {"reservation_id": reservation["Id"]}
+```
+
+Give the worker `VERILAYS_MEWS_CLIENT_TOKEN` (your integration's client token) and `VERILAYS_MEWS` (the hotel's access token). Booking more than one hotel? `hotel="split"` reads `VERILAYS_MEWS_SPLIT`. Against Mews's demo, also set `VERILAYS_MEWS_URL=https://api.mews-demo.com`. The worker only reads reservations and the hotel's settings, but a Mews token can't be limited to reading the way a Stripe key can, so give the worker a dedicated integration with read permissions only.
+
+`arrival` and `departure` compare as dates at the hotel, in its time zone: `"2027-02-12"` matches a stay that starts that day, whatever its check-in time in UTC, and a stay that slipped a night is a mismatch, `arrival: expected 2027-02-12, got 2027-02-11`. The other fields are `room_category_id`, `rate_id`, `guest_id`, `guests` (the total of the reservation's person counts) and `state`. The state is always checked — `Confirmed`, unless your tool holds a room (`expected_state="Optional"`) — so a canceled reservation never reads as verified: it's a mismatch naming its state and Mews's cancellation reason. Canceled after it was verified, before the deadline, it's `ambiguous`; after the deadline a verified reservation isn't read again. The same booking twice inside `duplicate_window` (default `1m`), as when a retry books the same nights again, is listed as a duplicate.
 
 **A function that runs inside a transaction decorator** (DBOS `@transaction`, Django `@atomic`): put the Verilays decorator above it, so the write is committed before `check_now` looks for it.
 
@@ -295,6 +322,20 @@ Its tool `summary` gives each tool's counts: what needs attention by status, how
 
 The server runs on your machine over stdio, with no port, and opens the action store read-only. A read-only database user is still a good idea.
 
+## Check your agent's last 7 days
+
+No decorator needed. Add the skill, then, in your agent's folder, ask Claude Code or Cursor:
+
+```
+npx skills add yinoni/verilays
+```
+
+> Check what my agent did in the last 7 days.
+
+It finds what the agent said it did (Retell, Vapi or Langfuse with your own key, an exported file, or the agent's own tool-call log), shows you how each call matches a record, and after your yes runs `uvx verilays lookback`. Each call is checked read-only against the record as it is now. The chat gets only counts and the calls that went wrong, with no values. The full report, with values, is `verilays-report-<date>.html` in that folder. Nothing is sent to us.
+
+To run it by hand on an example, see [examples/lookback](examples/lookback/README.md).
+
 ## How it works
 
 1. The decorator runs your tool unchanged, then records the tool name, a deadline and what the worker needs to check: for `action.postgres`, only the lookup field and the compared fields. A custom `verify=` check also saves the tool's arguments and result.
@@ -325,7 +366,7 @@ Every verdict also records the version of Verilays that produced it (`checker_ve
 
 ## What it doesn't do (yet)
 
-- **Postgres, MySQL and Google Calendar checks are built in.** For anything else, write the check yourself (below).
+- **Postgres, MySQL, MongoDB, Google Calendar and Stripe checks are built in.** For anything else, write the check yourself (below).
 - **It only sees actions that go through a wrapped tool.** If the agent never calls the tool, there's nothing to check.
 - **It checks that the record matches what the agent passed, not whether it was the right action.**
 - **A row that already existed with the same values reads as `verified`.**

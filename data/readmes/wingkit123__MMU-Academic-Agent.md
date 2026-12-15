@@ -1,20 +1,28 @@
-<img src="docs/assets/hero-v2.jpg" alt="MMU Academic Agent for Windows with eBwise, CLiC, MCP and optional Google Calendar sync" width="100%">
+<div align="center">
+  <img src="docs/assets/logo.png" alt="MMU Academic Agent logo" width="108" height="108">
 
-# MMU Academic Agent
+  # MMU Academic Agent
 
-Check eBwise deadlines, review CLIC attendance and compare class sections on Windows, with optional calendar sync and AI assistance.
+  **Local-first, strictly read-only Windows academic companion for Multimedia University (MMU) students.**<br>
+  Track eBwise deadlines, watch CLiC 80% attendance, follow Teams course announcements, sync Google Calendar, and connect 16 read-only AI MCP tools — with zero stored passwords.
 
-[![Offline tests](https://img.shields.io/badge/tests-pytest-176947)](#quick-start-on-windows)
-![Windows](https://img.shields.io/badge/Windows-Python%203.11%2B%20%7C%20Node%2018%2B-174BE9)
-![License](https://img.shields.io/badge/license-MIT-091B3B)
+  [![Website](https://img.shields.io/badge/Website-EN%20%2F%20%E4%B8%AD%E6%96%87-1d4ed8?style=flat-square)](https://wingkit123.github.io/MMU-Academic-Agent/)
+  [![Offline tests](https://img.shields.io/badge/tests-pytest-176947?style=flat-square)](#quick-start-on-windows)
+  ![Windows](https://img.shields.io/badge/Windows-Python%203.11%2B%20%7C%20Node%2018%2B-0f172a?style=flat-square)
+  ![License](https://img.shields.io/badge/license-MIT-334155?style=flat-square)
 
-## Preview
+  **[Student Overview & Guided Setup (EN / 中文)](https://wingkit123.github.io/MMU-Academic-Agent/)** · **[Watch 2:46 Story Film](https://wingkit123.github.io/MMU-Academic-Agent/#film)** · **[Quick Start](#quick-start-on-windows)** · **[Student Wiki](docs/wiki/Home.md)** · **[Security](SECURITY.md)**
+</div>
 
-**What happens when a lecturer changes a deadline?** Follow one report from eBwise to a calendar update in this 110-second film with English narration and optional Chinese subtitles.
+---
 
-https://github.com/user-attachments/assets/20196d5c-6c67-4d55-ac87-aaf999f4df9b
+## Story Film (2 min 46 sec)
 
-**[Student Overview Website (EN / 中文)](https://wingkit123.github.io/MMU-Academic-Agent/)** · [1080p60 Full Film (Release v0.2.0)](https://github.com/wingkit123/MMU-Academic-Agent/releases/tag/v0.2.0) · [Build film locally](scripts/film/README.md) · [Original 42-second teaser](scripts/preview-video/README.md) · [Original banner](docs/assets/hero-banner.png)
+**What happens when a lecturer quietly moves a deadline?** Follow one end-to-end workflow from eBwise detection to previewed calendar sync, CLiC 80% attendance radar, and AI Q&A.
+
+[![Watch the 2:46 MMU Academic Agent Story Film](docs/assets/hero-v2.jpg)](https://wingkit123.github.io/MMU-Academic-Agent/#film)
+
+> **[Play the 2:46 Story Film on the Website](https://wingkit123.github.io/MMU-Academic-Agent/#film)** · [Direct MP4 (`docs/assets/preview-film.mp4`)](docs/assets/preview-film.mp4) · [GitHub Releases](https://github.com/wingkit123/MMU-Academic-Agent/releases) · [Build scripts](scripts/film/README.md)
 
 All examples are fictional. **Timetable Planner · Alpha** has been tested on simulated pages only. Live CLiC compatibility is unverified. Confirm components, linked sections and available seats in CLiC before you enroll.
 
@@ -35,12 +43,13 @@ All examples are fictional. **Timetable Planner · Alpha** has been tested on si
 Want **Antigravity, Claude Code, OpenAI Codex, Kiro, Cursor, or Windsurf** to set everything up for you? Copy and paste this prompt into your agent chat:
 
 ```text
-Clone https://github.com/wingkit123/MMU-Academic-Agent.git into a local workspace and set up MMU-Academic-Agent on my Windows machine (strictly read-only, local-first):
+Download and set up MMU-Academic-Agent on my Windows machine (strictly read-only, local-first):
 
-1. Run `.\bootstrap.cmd -CheckOnly` first (or create `.venv` with Python 3.11+, run `.\.venv\Scripts\python.exe -m pip install -e ".[test,html,pdf]"`, and `npm install --omit=dev`), then verify the offline baseline with `.\.venv\Scripts\python.exe -m pytest -q`.
-2. Start the dedicated browser window via `.\mmu.cmd start-browser` (add `-IncludeTeams` / `-IncludeOutlook` if I want Teams or Outlook Web read-only checks; default is Chrome/Edge CDP on `127.0.0.1:9224`, or `-Browser ego` if I ask for Ego Browser). Pause and ask me to sign in to MMU eBwise (https://ebwise.mmu.edu.my) and CLiC (https://clic.mmu.edu.my) inside that dedicated window.
-3. Once I confirm login, ask me to open a NORMAL Windows PowerShell window (outside packaged desktop app terminals, which redirect `%LOCALAPPDATA%` and fail with `WinError 17`), `cd` to the repo folder, and run `.\mmu.cmd setup`. It runs `doctor`, binds my numeric Moodle user ID via `enroll` (course -> Participants -> my profile -> digits after `id=`, not my student number; never print or log that ID), verifies it, and runs `refresh`, `deep-sync`, and `clic-sync`. Use `.\mmu.cmd doctor` to diagnose any issue.
-4. For clients without workspace auto-discovery, register the read-only `mmu-ebwise` stdio MCP server pointing to `.venv\Scripts\python.exe -I -m mmu_agent.local_snapshot_stdio` in my MCP client config (Antigravity auto-loads `.agents/plugins/mmu-academic-agent/`; for OpenAI Codex merge `config.example.toml` into `%USERPROFILE%\.codex\config.toml`; for Claude Code use `.mcp.json` from `.mcp.json.example`). Verify `health_check` reports a fresh local snapshot.
+1. Prefer downloading and extracting the latest Windows Release ZIP (`MMU-Academic-Agent-*-windows.zip`) from https://github.com/wingkit123/MMU-Academic-Agent/releases/latest into a local folder (it bundles the Google Calendar desktop OAuth client so `calendar-auth` works out of the box). Only fall back to `git clone https://github.com/wingkit123/MMU-Academic-Agent.git` if no release ZIP can be downloaded or I ask for source development.
+2. Run `.\bootstrap.cmd -CheckOnly` first (or create `.venv` with Python 3.11+, run `.\.venv\Scripts\python.exe -m pip install -e ".[test,html,pdf]"`, and `npm install --omit=dev`), then verify the offline baseline with `.\.venv\Scripts\python.exe -m pytest -q`.
+3. Start the dedicated browser window via `.\mmu.cmd start-browser` (add `-IncludeTeams` / `-IncludeOutlook` if I want Teams or Outlook Web read-only checks; default is Chrome/Edge CDP on `127.0.0.1:9224`, or `-Browser ego` if I ask for Ego Browser). Pause and ask me to sign in to MMU eBwise (https://ebwise.mmu.edu.my) and CLiC (https://clic.mmu.edu.my) inside that dedicated window.
+4. Once I confirm login, ask me to open a NORMAL Windows PowerShell window (outside packaged desktop app terminals, which redirect `%LOCALAPPDATA%` and fail with `WinError 17`), `cd` to the extracted/repo folder, and run `.\mmu.cmd setup`. It runs `doctor`, binds my numeric Moodle user ID via `enroll` (course -> Participants -> my profile -> digits after `id=`, not my student number; never print or log that ID), verifies it, and runs `refresh`, `deep-sync`, and `clic-sync`. Use `.\mmu.cmd doctor` to diagnose any issue.
+5. For clients without workspace auto-discovery, register the read-only `mmu-ebwise` stdio MCP server pointing to `.venv\Scripts\python.exe -I -m mmu_agent.local_snapshot_stdio` in my MCP client config (Antigravity auto-loads `.agents/plugins/mmu-academic-agent/`; for OpenAI Codex merge `config.example.toml` into `%USERPROFILE%\.codex\config.toml`; for Claude Code use `.mcp.json` from `.mcp.json.example`). Verify `health_check` reports a fresh local snapshot.
 ```
 
 ### Option 2: Double-click `bootstrap.cmd`
@@ -66,6 +75,7 @@ python -m venv .venv
 npm install --omit=dev
 .\mmu.cmd setup
 .\mmu.cmd doctor
+.\mmu.cmd configure   # adjust modules & local caches any time without re-running setup
 ```
 
 Run `.\.venv\Scripts\python.exe -m pytest -q` for the offline test suite. See [installation](docs/wiki/Installation.md) for troubleshooting.

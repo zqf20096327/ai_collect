@@ -693,6 +693,25 @@ Let's get started: [What is a Looped Transformer and How Does It Work?](https://
 
 ---
 
+## What is Positional Encoding in Transformers? Sinusoidal, Learned, RoPE, and ALiBi Explained
+
+In this blog, we will learn about Positional Encoding in Transformers. We will also see why a Transformer cannot see word order on its own, how Sinusoidal Positional Encoding uses waves to mark each position, how Learned Positional Encoding lets the model learn positions by itself, how RoPE rotates the query and the key to capture the distance between tokens, how ALiBi adds a penalty for distance, and when to use which one.
+
+We will cover the following:
+
+* Why does a Transformer need position information?
+* What is Positional Encoding?
+* Sinusoidal Positional Encoding
+* Learned Positional Encoding
+* Absolute vs Relative position
+* RoPE (Rotary Position Embedding)
+* ALiBi (Attention with Linear Biases)
+* Comparison of all four
+
+Let's get started: [What is Positional Encoding in Transformers? Sinusoidal, Learned, RoPE, and ALiBi Explained](https://outcomeschool.com/blog/positional-encoding-in-transformers)
+
+---
+
 ## Math Behind RoPE (Rotary Position Embedding)
 
 In this blog, we will learn about the math behind Rotary Position Embedding (RoPE) and why it is used in modern Large Language Models.
@@ -711,6 +730,26 @@ We will cover the following:
 * Quick Summary
 
 Let's get started: [Math Behind RoPE (Rotary Position Embedding)](https://outcomeschool.com/blog/math-behind-rope-rotary-position-embedding)
+
+---
+
+## How do LLMs extend their Context Window? Position Interpolation and YaRN Explained
+
+In this blog, we will learn about how LLMs extend their Context Window. We will also see what a Context Window is, why we cannot just give longer text to a model, how RoPE marks positions and why it breaks on long text, how Position Interpolation squeezes positions into the known range, how NTK-aware scaling and YaRN improve on it by treating fast and slow parts differently, and where each approach works well and where it fails.
+
+We will cover the following:
+
+* What is a Context Window?
+* Why not just train on long text?
+* A quick look at RoPE
+* Why does a model fail on longer text?
+* Approach 1: Just use bigger positions
+* Approach 2: Position Interpolation
+* Approach 3: NTK-aware scaling
+* Approach 4: YaRN
+* Comparison of all approaches
+
+Let's get started: [How do LLMs extend their Context Window? Position Interpolation and YaRN Explained](https://outcomeschool.com/blog/context-window-extension)
 
 ---
 
@@ -1046,6 +1085,25 @@ We will cover the following:
 * Where it works well and where it fails
 
 Let's get started: [How does Mechanistic Interpretability work?](https://outcomeschool.com/blog/mechanistic-interpretability)
+
+---
+
+## What are Sparse Autoencoders (SAEs)? How They Find Features Inside LLMs
+
+In this blog, we will learn about Sparse Autoencoders (SAEs) and how they find features inside LLMs. We will also see what the numbers inside an LLM look like, why a single neuron does not mean a single idea, how an autoencoder becomes a feature finder when we make it sparse, how we label the features it finds, how we use those features to understand and steer an LLM, and where it works well and where it fails.
+
+We will cover the following:
+
+* What happens inside an LLM?
+* The problem: one neuron, many meanings
+* What is an Autoencoder?
+* What is a Sparse Autoencoder?
+* How does an SAE find features?
+* How do we know what a feature means?
+* What can we do with these features?
+* Advantages and disadvantages
+
+Let's get started: [What are Sparse Autoencoders (SAEs)? How They Find Features Inside LLMs](https://outcomeschool.com/blog/sparse-autoencoder-sae)
 
 ---
 

@@ -28,7 +28,7 @@ Feishu ── IM adapter ─────────┘
 - **Resumable sessions**: conversation and execution events are written to an append-only JSONL journal, and the TUI and GUI can read the same kind of session.
 - **Memory and scheduled tasks**: global and workspace-scoped long-term memory, plus one-shot, interval, and cron tasks.
 - **Models and media**: OpenAI-compatible endpoints use the native OpenAI SDK; other routes and image generation use LiteLLM. Providers can be routed independently for the main agent, vision, image generation, auxiliary model calls, and each subagent role.
-- **Extension system**: standalone skills, skills / agents / MCP / [command hooks](docs/plugin-hooks.md) provided by plugins, and standalone MCP servers.
+- **Extension system**: standalone skills, skills / agents / [command tools](agent_runtime/defaults/skills/plugin-creator/references/plugin-json-spec.md#command-tools) / MCP / [command hooks](docs/plugin-hooks.md) provided by plugins, and standalone MCP servers.
 - **Multiple frontends**: the TUI suits terminal workflows; the GUI offers multi-session management, attachments, a file tree, settings, memory, and scheduled tasks; Feishu supports workspace and session selection, streaming text, questions, and approval cards.
 
 ## Quick start
@@ -107,6 +107,7 @@ public contracts, the two runtime layers, and every frontend / SDK document.
 | `~/.nosis/plugins/` | Plugin capability packages |
 | `~/.nosis/AGENTS.md` | User-level global workspace instruction |
 | `~/.nosis/MEMORY.md` | Global long-term memory |
+| `~/.nosis/directory.sqlite` | Workspace and session metadata for lookup and listing |
 | `~/.nosis/sessions/` | Session journals, workspace memory, artifacts, and subagent records |
 | `~/.nosis/schedule.jsonl` | Scheduled tasks and run records |
 | `<workspace>/.nosis/attachments/` | Uploaded attachments and agent-generated images |

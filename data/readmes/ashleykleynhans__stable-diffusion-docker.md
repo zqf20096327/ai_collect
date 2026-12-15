@@ -17,9 +17,8 @@ Now with SDXL support.
 
 * Ubuntu 22.04 LTS
 * CUDA 12.8
-* Python 3.12.13
-* Torch 2.7.1
-* xformers 0.0.31.post1
+* Python 3.12.16 (Kohya_ss: 3.11)
+* Torch 2.11.0
 * [Jupyter Lab](https://github.com/jupyterlab/jupyterlab)
 * [code-server](https://github.com/coder/code-server)
 * [Automatic1111 Stable Diffusion Web UI](
@@ -37,8 +36,8 @@ Now with SDXL support.
 * [CivitAI extension](https://github.com/civitai/sd_civitai_extension)
 * [CivitAI Browser+ extension](https://github.com/BlafKing/sd-civitai-browser-plus)
 * [Stable Diffusion Dynamic Thresholding (CFG Scale Fix) extension](https://github.com/mcmonkeyprojects/sd-dynamic-thresholding)
-* [Kohya_ss](https://github.com/bmaltais/kohya_ss) v26.0.0
-* [ComfyUI](https://github.com/comfyanonymous/ComfyUI) v0.48.0
+* [Kohya_ss](https://github.com/bmaltais/kohya_ss) v28.1.0
+* [ComfyUI](https://github.com/comfyanonymous/ComfyUI) v0.49.0
 * [ComfyUI Manager](https://github.com/ltdrdata/ComfyUI-Manager)
 * [InvokeAI](https://github.com/invoke-ai/InvokeAI) v7.0.0
 * [inswapper_128.onnx](
@@ -50,6 +49,26 @@ Now with SDXL support.
 * [rclone](https://rclone.org/)
 * [Application Manager](https://github.com/ashleykleynhans/app-manager)
 * [CivitAI Downloader](https://github.com/ashleykleynhans/civitai-downloader)
+
+> [!IMPORTANT]
+> All apps now run on torch 2.11.0, which requires an NVIDIA driver of R570 or
+> newer. Kohya_ss v27 and later need Python 3.11, so they run in their own
+> Python 3.11 venv in `/venvs/kohya_ss` with their dependencies pinned in the
+> repo's `uv.lock`. xformers is not installed for any app on CUDA 12.8 because
+> it has no supported `memory_efficient_attention` kernels on Blackwell GPUs
+> (compute capability 12.x). A1111, ComfyUI and InvokeAI use their built-in
+> PyTorch attention, and Kohya_ss uses sdpa, which the image sets as its
+> CrossAttention default in `config.toml`. TensorFlow is no longer installed
+> for Kohya_ss: WD14 tagging uses ONNX by default, and the legacy Keras path
+> needs a manual TensorFlow install in `/venvs/kohya_ss`.
+
+> [!NOTE]
+> Kohya_ss v28 opens the new GUI by default. Launch
+> `/workspace/kohya_ss/gui.sh --classic` if you prefer the previous interface.
+> The new GUI saves `.toml` configs, while existing `.json` configs still open.
+> The image creates a default `config.toml` with `logging_dir = "/workspace/logs"`
+> so the Start Tensorboard button and the TensorBoard on port 6006 both find
+> your training logs.
 
 ## Available on RunPod
 

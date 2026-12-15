@@ -84,6 +84,7 @@
   - 失败立即给出原因：`video_quota_exhausted`（所有账号的视频额度都用完了，见下）、`video_refused: <Gemini 的回复>`（Gemini 用文字回答而不是生成视频）
   - 视频额度换号：某个账号视频额度用完后，新视频会跳过它直到额度重置；任务落到这样的账号时会在同一个任务里换下一个账号。所有账号都在冷却时，`POST /v1/videos` 直接回 `429`（`code: video_quota_exhausted`，带 `Retry-After`），进行中的任务以 `retry_after=N`（距最早重置的秒数）失败
   - `GET /admin/api/video-quota`（管理接口）：每个账号滚动 5 小时窗口内的视频用量、状态和重置时间，读取各账号自己的 Gemini 历史（只读；拒绝消息里带 Google 的重置时间时用它，否则按首个视频 + 5 小时估算）。每次刷新每个号约 2 + N 次上游请求（N = 近几小时有更新的会话数，没变的走缓存），走代理池、计入单 IP 预算，别频繁轮询。开着 `temporary_chat` 或 `auto_delete_conversation` 时本服务生成的视频不在历史里，计数会偏少（响应里有 `history_incomplete` 提示）
+  - `GET /admin/api/quota`（管理接口）：每个启用账号在网页用量页（gemini.google.com/usage）上看到的真实额度，数据来自 Google 自己（rpc `jSf9Qc`）。`window` 为 `5h` / `weekly` 时带剩余、满额、已用比例 / 百分比和重置时间；`overage_credits` 是额度用完后可用的 AI 积分（只给余额），没见过的类型标 `unknown`，这两种只给余额和原始数组 `raw`。Workspace 号 Google 不报用量，`tier` 为 `-1` 并带 `error`。每次调用实时查询、不缓存，每个号 1 次上游请求，走代理池、计入单 IP 预算；单个号查失败只在那一项带 `error`
 - 真流式：上游每出一帧就转发增量，`/v1/chat/completions`、`/v1/responses`、带 `tools` 的请求都是（工具调用块收完整再发）
 - Bearer token / `x-api-key` / `x-goog-api-key` 鉴权，key 可在面板轮换
 - `usage` 用 tiktoken 算，`reasoning_tokens` 单列不计入 `completion_tokens`
@@ -244,7 +245,7 @@ docker 里就写 `http://host.docker.internal:8083` 或容器名），密钥填 
 
 Chat Completions 支持 `file`，Responses 支持 `input_file`。文档（如 PDF、Word、Excel、PowerPoint）、文本/代码、压缩包及音频均保留原始字节和文件名，通过 Gemini 上传接口发送；不提取、转码或拼入正文。网关不再按文件扩展名拒绝输入，具体格式能否分析由 Gemini 决定。需要登录账号。支持原始 base64 或 base64 data URL；可选 `mime_type`，未声明时按文件名及内容推断。`file_id` / `file_url` 尚不支持。
 
-本地 JSON 输入限制：每个请求最多 10 个附件（图片、视频、文件和音频合计，跨消息计算），解码后的附件合计最多 50 MiB，单个 `file` 最多 50 MiB。原有 `image_url` / `video_url` 分别沿用单张 12 MiB / 单个视频 50 MiB 上限；这些是网关限制，Gemini 的账号、格式及上下文限制仍适用。Chat 也支持 `input_audio: {format: "wav" | "mp3", data: "<base64>"}`。
+本地 JSON 输入限制：每个请求最多 10 个附件（图片、视频、文件和音频合计，跨消息计算），解码后的附件合计最多 50 MiB，单个 `file` 最多 50 MiB。最新一条消息里的附件超限会报错；历史消息里的附件（每轮都跟着重传）凑起来超限时，从新往旧保留，最早的丢掉，不报错。原有 `image_url` / `video_url` 分别沿用单张 12 MiB / 单个视频 50 MiB 上限；这些是网关限制，Gemini 的账号、格式及上下文限制仍适用。Chat 也支持 `input_audio: {format: "wav" | "mp3", data: "<base64>"}`。
 
 Gemini 格式接口的 `inlineData` 支持通用文件 MIME 类型，可选 `displayName` 保留文件名，缺省时按 MIME 生成文件名。非图片/视频的远程 `fileData` 请改传 `inlineData`；本项目没有实现 Google Files API。
 
@@ -619,6 +620,12 @@ JSON 形式 `{"cookie": "SID=...; ...", "sapisid": "..."}` 也吃。带 `SAPISID
 过期后 Gemini 不报错，只是把你当匿名用户。要确认有效性点列表里的「检测」按钮，它区分
 "登录态有效"和"过期/无效"，不用发一次真实对话去试。
 
+号多的时候用标题栏的「一键检测」：每个号（含停用的）抓一次页面，几个号同时查，同一出口的并发仍受单 IP
+上限约束，不发对话、不耗额度。结果分三种：有效、失效、检测不了（断网、出口被拦，说明不了号的死活）。
+「删除已失效」只删两种号：被自动停用的，和检测判为失效、之后没成功过的；删除前会列出来让你确认。
+手动停用的号、检测不了的号不会被删。对应管理接口 `POST /admin/api/cookies/check-all`、
+`GET` / `POST /admin/api/cookies/dead`。
+
 **cookie 会自动续期，不用你操心**。两件事一起做：
 
 - 上游几乎每个响应都会刷新 `SIDCC` / `__Secure-1PSIDCC` / `__Secure-3PSIDCC`，我们收下并写回账号。
@@ -774,6 +781,7 @@ internal/app/              全部实现
   videos.go                /v1/videos 异步视频任务
   video_cooldown.go        视频额度用完的账号冷却 + 任务内换号
   video_quota.go           /admin/api/video-quota：按账号读历史统计视频用量
+  quota.go                 /admin/api/quota：按账号查网页用量页的额度（jSf9Qc）
   mcp.go                   MCP server（/mcp）：web_search 等工具
   mcp_media.go             MCP 媒体工具：生图 / 音乐 / 视频
   sse.go                   SSE 写出器（懒发 header，失败仍能返回 502 JSON）

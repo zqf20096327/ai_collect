@@ -1,11 +1,13 @@
 
 # AIBoMGen CLI
 
-[![Build + Unit Tests](https://img.shields.io/github/actions/workflow/status/idlab-discover/aibomgen-cli/build.yml?label=Build+%2B+Unit+Tests)](https://github.com/idlab-discover/aibomgen-cli/actions/workflows/build.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/idlab-discover/aibomgen-cli/build.yml?branch=main&label=CI)](https://github.com/idlab-discover/aibomgen-cli/actions/workflows/build.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/idlab-discover/aibomgen-cli/badge)](https://scorecard.dev/viewer/?uri=github.com/idlab-discover/aibomgen-cli)
-[![Go version](https://img.shields.io/badge/go-1.27+-00ADD8?logo=go)](go.mod)
-[![Go Reference](https://img.shields.io/badge/pkg.go.dev-reference-007d9c?logo=go&logoColor=white)](https://pkg.go.dev/github.com/idlab-discover/aibomgen-cli)
-[![Go Report Card](https://img.shields.io/badge/go%20report-A%2B-brightgreen?logo=go&logoColor=white)](https://goreportcard.com/report/github.com/idlab-discover/aibomgen-cli)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/15303/badge)](https://www.bestpractices.dev/projects/15303)
+[![OpenSSF Baseline](https://www.bestpractices.dev/projects/15303/baseline)](https://www.bestpractices.dev/projects/15303/baseline-1)
+[![SLSA 2](https://slsa.dev/images/gh-badge-level2.svg)](docs/releasing.md#verifying-a-release)
+[![Go version](https://img.shields.io/github/go-mod/go-version/idlab-discover/aibomgen-cli?logo=go)](go.mod)
+[![Go Reference](https://pkg.go.dev/badge/github.com/idlab-discover/aibomgen-cli.svg)](https://pkg.go.dev/github.com/idlab-discover/aibomgen-cli)
 [![GitHub release](https://img.shields.io/github/v/release/idlab-discover/aibomgen-cli)](https://github.com/idlab-discover/aibomgen-cli/releases)
 [![License](https://img.shields.io/github/license/idlab-discover/aibomgen-cli)](LICENSE)
 
@@ -52,6 +54,8 @@ hash -r  # refresh shell command cache
 ```
 
 ### From release archive (preferred)
+
+Each release is signed and carries SBOMs and build provenance. [Verify a release](docs/releasing.md#verifying-a-release) before installing it.
 
 ```bash
 VERSION=0.2.0                      # replace with the desired version (without leading 'v')
@@ -309,19 +313,28 @@ validate:
 Any flag not passed on the CLI falls back to the config file value. CLI flags always take precedence. See [`config/defaults.yaml`](config/defaults.yaml) for a full reference of all available keys.
 
 
-## Docs and examples
+## Documentation
 
-- API reference: [pkg.go.dev/github.com/idlab-discover/aibomgen-cli](https://pkg.go.dev/github.com/idlab-discover/aibomgen-cli)
-- `targets/` — small repositories used in integration tests and examples
-- [`docs/mapping/`](docs/mapping/README.md) — field mapping: where every AIBOM value comes from
-- `docs/draft/` — examples and the demo recording
-- [`config/defaults.yaml`](config/defaults.yaml) — full reference of all config file keys
+| Document | Contents |
+| --- | --- |
+| [Requirements](docs/requirements.md) | What the tool does, per command, and how each requirement is tested |
+| [Architecture](docs/architecture.md) | Packages, data flow, trust boundaries, build and release pipeline |
+| [Field mapping](docs/mapping/README.md) | Specification: where every AIBOM value comes from |
+| [Testing](docs/testing.md) | Unit tests, fuzzing, CI checks and quality gates |
+| [Releasing](docs/releasing.md) | How releases are cut, and how to verify one |
+| [API reference](https://pkg.go.dev/github.com/idlab-discover/aibomgen-cli) | The `pkg/aibomgen/*` Go packages, with examples |
+| [Releases](https://github.com/idlab-discover/aibomgen-cli/releases) | Changes per release ([CHANGELOG](CHANGELOG.md) up to v0.3.1) |
+| [CONTRIBUTING](.github/CONTRIBUTING.md) | Development setup and pull request checklist |
+| [SECURITY](.github/SECURITY.md) | Supported versions and how to report a vulnerability |
+| [MAINTAINERS](MAINTAINERS.md) | Who maintains the project |
+
+Also: [`config/defaults.yaml`](config/defaults.yaml) lists every config file key, `targets/` holds small sample repositories used in tests and examples, and `docs/draft/` holds examples and the demo recording.
 
 ## Contact
 
 For inquiries, feel free to reach out
 
-Maintained by:
+Maintained by (see [MAINTAINERS.md](MAINTAINERS.md)):
 
 Wiebe Vandendriessche  
 [wiebe.vandendriessche@ugent.be](mailto:wiebe.vandendriessche@ugent.be)  

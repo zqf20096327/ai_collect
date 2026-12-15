@@ -53,7 +53,11 @@ agent-galaxy --allow-control script --code "$(cat workflows/youtube-search.js)" 
 
 SDK(`android.*`): `status` `read` `find` `observe` `screenshot` `locate` `tapFind` `tap` `type` `swipe` `scroll` `key` `back` `home` `launch` `openUri` `sleep` `log`, 인자는 `args`.
 
-예제 [`workflows/`](workflows): 유튜브 검색·재생(`youtube-search.js`), X 검색 글 수집(`x-search-latest.js`), X 글 → 구글 문서 저장 → 폰에서 열기(`x_to_docs.py`, 크롬 개발자 도구 연결로 페이지를 직접 읽음).
+**내장 워크플로** — 실제 갤럭시에서 `verified:true`를 확인한 8개가 실행 파일에 들어 있어 `script --list`에 바로 보이고 `--name`으로 실행됩니다: `youtube-search`, `chrome-search`, `playstore-search`, `open-app`, `settings-battery`, `settings-android-version`, `stopwatch`, `clock-world-list`. 에이전트는 새 작업을 짤 때 가장 비슷한 것을 `script --show <이름>`으로 꺼내 고쳐 씁니다.
+
+**보관함** — `script --file my.js --save my-flow`로 돌리면 결과가 `verified:true`일 때만 `~/.config/agent-galaxy/workflows/`에 저장되고, 이후 `--name`으로 돌릴 때마다 통과·실패 횟수가 목록에 쌓입니다.
+
+예제 [`workflows/`](workflows): 위 8개의 원본과, X 글 → 구글 문서 저장 → 폰에서 열기(`x_to_docs.py`, 크롬 개발자 도구 연결로 페이지를 직접 읽음).
 
 ## 안전장치
 
@@ -62,7 +66,9 @@ SDK(`android.*`): `status` `read` `find` `observe` `screenshot` `locate` `tapFin
 - **위험 버튼**: 송금·결제·삭제·전송·공유·허용·전화 걸기 같은 단어가 붙은 버튼은 승인(`--confirm-risky`) 없이 누르지 않습니다. `--find` 설명과, 실제로 짚은 자리의 라벨 둘 다 검사합니다.
 - **금융·인증 앱 차단**, 메신저에서 Enter(=전송) 차단, 통화 중 조작 차단(`IN_CALL`).
 - **화면이 바뀌었으면 거부**: 관찰한 뒤 다른 앱이 앞에 오면 옛 `@eN` 번호로는 누르지 않습니다(`STALE_OBSERVATION`).
-- `pause`로 사람이 넘겨받고, `resume`은 로컬 터미널에서만. 모든 조작은 감사 로그(`audit`)에 남고 입력한 글자는 가려집니다.
+- `pause`로 사람이 넘겨받고, `resume`은 로컬 터미널에서만. `pause --emergency`는 녹화 중지·화면 켜짐 유지 원복까지 한 번에 하는 비상 정지입니다. 모든 조작은 감사 로그(`audit`)에 남고 입력한 글자는 가려집니다.
+- **두 번 보내기 방지**: 조작이 "보냈는지 모름"으로 끝나면 화면을 다시 읽기 전까지 다음 조작을 막습니다(`SESSION_TAINTED`).
+- **캡처 직후 재확인**: 스크린샷을 찍는 사이 PIN·생체 인증 창이나 보안 창이 뜨면 그 이미지를 버립니다. 입력 직전에는 일시정지 여부를 다시 확인합니다.
 
 ## 설치
 

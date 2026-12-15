@@ -4,7 +4,7 @@
 [![CI](https://github.com/Sealjay/mcp-whatsapp/actions/workflows/ci.yml/badge.svg)](https://github.com/Sealjay/mcp-whatsapp/actions/workflows/ci.yml)
 [![Go 1.26+](https://img.shields.io/badge/Go-1.26%2B-00ADD8?logo=go&logoColor=white)](https://go.dev/)
 [![MCP](https://img.shields.io/badge/MCP-protocol-6366f1)](https://modelcontextprotocol.io/)
-[![43 tools](https://img.shields.io/badge/tools-43-blue)](#tools)
+[![45 tools](https://img.shields.io/badge/tools-45-blue)](#tools)
 [![whatsmeow](https://img.shields.io/badge/whatsmeow-multidevice-25D366?logo=whatsapp&logoColor=white)](https://github.com/tulir/whatsmeow)
 [![Sealjay/mcp-whatsapp MCP server](https://glama.ai/mcp/servers/Sealjay/mcp-whatsapp/badges/score.svg?)](https://glama.ai/mcp/servers/Sealjay/mcp-whatsapp)
 [![GitHub issues](https://img.shields.io/github/issues/Sealjay/mcp-whatsapp)](https://github.com/Sealjay/mcp-whatsapp/issues)
@@ -22,7 +22,7 @@ What you can do with it:
 - Transcribe voice notes through a speech-to-text service you configure (opt-in).
 - Run with `serve -read-only` to exclude message-sending and account-mutation tools.
 
-There are 43 tools advertised by default. That count includes `transcribe_audio`, which needs a speech-to-text endpoint before it can work. Four optional, read-only WhatsApp Business label tools bring the total to 47. See [Tools](#tools) for the full reference and the [mode table](#tool-availability-by-mode).
+There are 45 tools advertised by default. That count includes `transcribe_audio`, which needs a speech-to-text endpoint before it can work. Four optional, read-only WhatsApp Business label tools bring the total to 49. See [Tools](#tools) for the full reference and the [mode table](#tool-availability-by-mode).
 
 > **Data sharing.** Anything read through MCP tools or resources (messages, contact names, media bytes) is available to your client, which may pass it to its model provider. Transcription uploads audio to the endpoint you configure.
 
@@ -32,7 +32,7 @@ There are 43 tools advertised by default. That count includes `transcribe_audio`
 
 ### Prerequisites
 
-- Go 1.26+ to build from source.
+- Go 1.26+ to build from source. Use a patched toolchain (at least 1.26.12 or 1.27.5 on those release lines) for the [IDNA fix](https://pkg.go.dev/vuln/GO-2026-7051).
 - A C toolchain with CGO enabled for every source build (the SQLite driver needs it).
 - Make and Bash to use `make build`. On Windows, or without Make, build directly with Go: see [docs/windows.md](docs/windows.md).
 - An MCP client that can reach an HTTP MCP endpoint, directly or through a bridge (Claude Code, Cursor, Claude Desktop and others).
@@ -108,6 +108,8 @@ Restart the client after changing its configuration.
 
 Ask the client to call `get_status` (connection and pairing state) and `list_chats`. An empty chat list straight after pairing can mean initial history has not arrived yet. Keep the phone online and the daemon running to receive history and new messages. You can then explicitly request more history with `request_sync`: it needs a connected client and at least one cached message in the target chat, runs asynchronously and cannot bootstrap an empty cache.
 
+For a sparse chat, `list_messages` accepts `backfill: true` with one `chat_jid` on an unfiltered first page (no cursor, sender, search or time filters). It immediately returns cached messages and a backfill status. If a cached anchor exists, it sends a peer history request to your own phone for at most the smaller of 50 messages and the gap between the effective limit (default 20, maximum 100) and cached rows. WhatsApp delivers history asynchronously and may return fewer messages; re-query later. An empty cache cannot be bootstrapped this way. The daemon applies one shared one-minute cooldown across all automatic backfills, including aliases and uncertain sends; the cooldown resets on restart. This opt-in network action also works in read-only mode. Without `backfill`, the response and offline behaviour are unchanged. `request_sync` remains available for manual requests.
+
 ### Remote media transfer (opt-in)
 
 Use `whatsapp-mcp transfer` when an MCP client can handle HTTPS links but cannot access the daemon's files. It serves its own bearer-authenticated MCP endpoint and talks to a separate loopback listener on `serve`. Connect existing MCP clients to their usual endpoint.
@@ -149,14 +151,14 @@ location /media/ {
 
 ## Tools
 
-The default set is 43 tools grouped by purpose. `-enable-labels` adds four read-only WhatsApp Business tools (47 total).
+The default set is 45 tools grouped by purpose. `-enable-labels` adds four read-only WhatsApp Business tools (49 total).
 
 ### Tool availability by mode
 
 | Mode | Labels off | Labels on |
 |---|---|---|
-| Full access (`serve`) | 43 tools | 47 tools |
-| Read-only (`serve -read-only`) | 15 tools | 19 tools |
+| Full access (`serve`) | 45 tools | 49 tools |
+| Read-only (`serve -read-only`) | 16 tools | 20 tools |
 
 - `transcribe_audio` is always advertised in full-access mode but works only when `WHATSAPP_MCP_TRANSCRIBE_URL` is set. It is excluded from read-only mode because it uploads private audio to another service.
 - Read-only mode removes tools that send messages, mark messages read, publish presence or change the WhatsApp account. It still allows network access, media downloads, history requests, writes to the local cache (including label syncs), MCP resources, and the operator pairing and reset actions on `/pair`. It is not a network-isolation mode: cached queries work while disconnected, but live operations need a connection. A client can still read any cached data.
@@ -166,11 +168,12 @@ The default set is 43 tools grouped by purpose. `-enable-labels` adds four read-
 | Tool | Purpose |
 |---|---|
 | `search_contacts` | Substring search across cached contact names and phone numbers |
-| `list_messages` | Query + filter messages; returns formatted text with context windows; replies show what they quote |
-| `list_chats` | List chats with last-message preview; sort by activity or name |
+| `list_messages` | Search or page through messages as text with current reaction counts. If `get_message_context` reports an ambiguous ID, search within the right `chat_jid` and check the IDs in the results |
+| `list_chats` | List chats with last-message preview and a separate `last_incoming_reacted_by_me` flag; sort by activity or name |
 | `get_chat` | Chat metadata by JID |
-| `get_message_context` | Before/after window around a specific message, plus the message it replies to (or a flag when that message is not cached) |
+| `get_message_context` | Look up a known message ID. Returns JSON with surrounding messages and the original it quotes, if available |
 | `get_poll_results` | Return the tally for a poll we have cached (includes 0-vote options) |
+| `list_events` | List cached WhatsApp events by start time (unfinished ones by default), including edits and marked cancellations received from the organiser; if two updates share a timestamp, cancellation takes priority, otherwise the first update wins. Deleted events and RSVPs are not included |
 | `download_media` | Download persisted media to a local path |
 | `request_sync` | Ask WhatsApp to backfill history for a chat that already has at least one cached message |
 | `transcribe_audio` | Download an audio message, upload it to the configured speech-to-text service, and cache the transcript (opt-in; excluded from read-only mode) |
@@ -181,12 +184,36 @@ For `recipient`, use phone digits without a leading `+`, spaces or punctuation, 
 
 | Tool | Purpose |
 |---|---|
-| `send_message` | Send a text message to a phone number or JID |
-| `send_file` | Send image/video/document/raw audio with optional caption; `view_once: bool` marks image/video/audio submessages as view-once (ignored for documents) |
+| `send_message` | Send a text message to a phone number or JID, with optional group mentions; `link_preview: bool` (default true) applies only when the daemon has [link previews](#link-previews) enabled (off by default) |
+| `send_file` | Send image/video/document/raw audio, or send a static WebP sticker with `as_sticker: true`. `view_once: true` applies to image/video/audio |
 | `send_audio_message` | Send a voice note (auto-converts via ffmpeg if not `.ogg` Opus); supports `view_once: bool` |
 | `send_poll` | Send a poll with a question and 2+ options; `selectable_count` controls how many options a voter may pick. Generates the 32-byte `MessageSecret` required for votes to decrypt |
 | `send_poll_vote` | Cast a vote on a previously-seen poll; `options` must match option names exactly |
+| `create_event` | Send an event with a name, start time and optional end time, description and location that people can RSVP to; times need an explicit UTC offset and are sent to whole-second precision |
 | `send_contact_card` | Send a contact card; synthesises a vCard 3.0 from `name` + `phone`, or pass a raw `vcard` to skip synthesis. Incoming contact cards are stored as text (`[Contact] Name: +phone`) |
+
+To mention group members with `send_message`, pass their full, non-device JIDs in the optional `mentions` array. Use `get_group_info` to find the participants and the group's addressing mode. Each member needs a standalone `@<digits>` token in the message using that mode. For example, in a phone-number-addressed group:
+
+```json
+{
+  "recipient": "123456@g.us",
+  "message": "Thanks, @447700900001!",
+  "mentions": ["447700900001@s.whatsapp.net"]
+}
+```
+
+For a LID-addressed group, use the participant's LID digits in the message token. The array accepts either known JID form, once per member. Invalid or ambiguous mentions return `Success: false` without sending. Omit `mentions` or pass `[]` for ordinary text.
+
+To retry safely, supply a `client_message_id` of 1–128 printable characters. If the connection drops, repeat **the same request with the same ID**. Once reserved, the ID covers the recipient, text, ordered mentions, `mark_chat_read` and `link_preview`. A retry returns the stored result without repeating the send, preview or read receipt. Leave the ID out for the original behaviour.
+
+| `Outcome` | What to do |
+| --- | --- |
+| `confirmed` | WhatsApp acknowledged the message. `ID` is its WhatsApp message ID, not proof of delivery. |
+| `unknown` | The call may still be running or WhatsApp may have received the message. Retry with the same ID to check. Check the chat before using a new ID. |
+| `conflict` | You changed a reserved request. Use the original arguments to check its outcome. |
+| `refused` | This call did not send a message. Resolve the reported problem. A reserved refusal is final for that ID. |
+
+Each account can reserve 10,000 IDs. Records never expire. At capacity, existing IDs still work but new ones are refused. The retry record stores keyed hashes, the WhatsApp ID and the outcome, not the raw key or text. Sent messages are cached as usual. Back up `send-ledger.key` with `messages.db`. If the key is missing or mismatched, restore the matching pair and restart. A fresh store or an older backup cannot protect against attempts it never recorded.
 
 ### WhatsApp Business labels (opt-in)
 
@@ -203,8 +230,8 @@ Enable with `serve -enable-labels` or `WHATSAPP_MCP_LABELS=1`. Label tools are n
 
 | Tool | Purpose |
 |---|---|
-| `mark_read` | Mark specific message IDs as read |
-| `mark_chat_read` | Ack the most recent incoming messages in a chat to clear the unread badge |
+| `mark_read` | Mark specific incoming message IDs as read. In groups, send one request per sender |
+| `mark_chat_read` | Mark recent incoming messages across senders as read (default 50). Earlier receipts can reach senders even if a later batch fails |
 | `send_reaction` | React to a message (empty emoji clears an existing reaction) |
 | `send_reply` | Text reply that quotes a prior message |
 | `edit_message` | Edit a previously-sent message |
@@ -215,15 +242,15 @@ Enable with `serve -enable-labels` or `WHATSAPP_MCP_LABELS=1`. Label tools are n
 
 | Tool | Purpose |
 |---|---|
-| `create_group` | Create a group with a name and initial participants |
+| `create_group` | Create a group with a name and initial participants; only admins may share group history |
 | `leave_group` | Leave a group |
 | `list_groups` | List all groups the user is a member of |
-| `get_group_info` | Full group metadata (participants, settings, invite config) |
+| `get_group_info` | Check the participants and current group settings before making changes |
 | `update_group_participants` | Add / remove / promote / demote participants (`action: add\|remove\|promote\|demote`). Checks first that you are an admin; people whose privacy settings block a direct add get a group-invite card in their 1:1 chat (`send_invite`, default true; optional `invite_message` caption) |
 | `set_group_name` | Change the group subject |
-| `set_group_topic` | Change the group description; empty string clears it |
-| `set_group_announce` | Toggle announce-only mode (only admins can send) |
-| `set_group_locked` | Toggle locked mode (only admins can edit group metadata) |
+| `set_group_topic` | Change the group description. You must supply `topic`; use `""` to clear it |
+| `set_group_announce` | Admins can choose who can post. Set `announce_only` to `true` for admins only or `false` for everyone |
+| `set_group_locked` | Admins can choose who can edit group details. Set `locked` to `true` for admins only or `false` for everyone |
 | `get_group_invite_link` | Get the invite link; `reset: true` revokes the previous link first |
 | `join_group_with_link` | Join a group via a `chat.whatsapp.com` URL or bare invite code |
 
@@ -249,8 +276,8 @@ Enable with `serve -enable-labels` or `WHATSAPP_MCP_LABELS=1`. Label tools are n
 | Tool | Purpose |
 |---|---|
 | `is_on_whatsapp` | Batch-check which phone numbers are registered on WhatsApp |
-| `get_status` | Report daemon and connection status, and which account it's paired as |
-| `pairing_status` | Report the device-pairing state as a structured `setup_state` envelope (`ready` / `awaiting_qr` + `qr_payload` or `expired` / `error`) for programmatic supervisors that surface the linking QR |
+| `get_status` | Diagnose connection problems without retrieving a linking QR |
+| `pairing_status` | Check `setup_state` during authorised pairing only. Keep the linking QR secret |
 
 ### Deferred
 
@@ -264,7 +291,7 @@ Intentionally not exposed yet:
 
 - **LID resolution:** `@lid` JIDs are normalised to real phone numbers through whatsmeow's LID map, so contact matching works on numbers.
 - **Sent-message persistence:** outgoing messages are stored locally after they are sent, so the cached conversation includes your side.
-- **Disappearing-message timers:** a message sent to a group inherits the group's ephemeral timer. Individual-chat timers are not exposed by whatsmeow. The timer applies to the outgoing WhatsApp message; it does not make this cache purge anything.
+- **Disappearing-message timers:** group text, replies, media, polls and contact cards inherit the group's timer. If the group settings cannot be verified, the send is refused before any media upload. Individual-chat timers are not exposed by whatsmeow. The timer applies to the outgoing WhatsApp message; it does not make this cache purge anything.
 
 ## Serve flags and environment
 
@@ -278,8 +305,10 @@ Global flags go **before** the subcommand: `./bin/whatsapp-mcp -store /path/to/s
 - `-addr host:port` (env `WHATSAPP_MCP_ADDR`, default `127.0.0.1:8765`).
 - `-allow-remote`: bind a non-loopback address. Requires `WHATSAPP_MCP_TOKEN`, a bearer token for `/mcp` and `/pair/*`; `serve` exits without it. The flag enables the bind but does not configure TLS. When exposing the daemon beyond loopback, use an HTTPS reverse proxy and keep the daemon's upstream on loopback HTTP.
 - `-read-only` (env `WHATSAPP_MCP_READ_ONLY=1`): see [Tool availability by mode](#tool-availability-by-mode). `get_status` reports `read_only`, and MCP instructions report the mode. `-read-only=false` overrides an enabled environment setting; invalid environment values stop startup rather than silently enabling mutation tools.
+- `-allowed-chats` (env `WHATSAPP_MCP_ALLOWED_CHATS`): restrict every tool and media resource to a fixed list of chats — comma-separated phone numbers (digits), individual JIDs, LIDs or group JIDs. Each direct chat matches in both its phone-number and LID form. List and search tools return only these chats, tools that target another chat are refused, and account-wide tools (blocklist, privacy, status message, presence, create or join groups, labels) are removed. Unreviewed tools fail closed. The local cache still stores every chat; the restriction applies to what MCP clients can see and do. Pair the device before starting this mode: `/pair`, pairing status and automatic re-pairing are disabled, including after logout. Group discovery lists only permitted groups. Messages show sender identifiers without looking up private contact names. Backfill uses a single verified cached chat address and refuses ambiguous anchors. Group participant updates never send fallback direct invitations. Sender JIDs supplied to reply, reaction or read operations must also be allowed. A supplied list must contain at least one valid chat. Cannot be combined with `-transfer-addr`.
 - `-enable-labels` (env `WHATSAPP_MCP_LABELS=1`, default off): enable WhatsApp Business label event capture, one-time initial sync, and four read-only label tools. The flag is set before connecting; it is not changed during a live sync.
 - `-full-history` (env `WHATSAPP_MCP_FULL_HISTORY`): ask for a full history sync when pairing through `/pair`. Also accepted by `login` (see [Full history at pairing](#full-history-at-pairing)).
+- `-enable-link-previews` (env `WHATSAPP_MCP_LINK_PREVIEWS=1`, default off): attach link preview cards to `send_message` text; see [Link previews](#link-previews).
 
 Environment only:
 
@@ -303,13 +332,22 @@ For an archive or summarisation client, start with the explicit read-only mode:
 ./bin/whatsapp-mcp serve -read-only
 ```
 
+### Link previews
+
+Off by default: `send_message` sends plain text and fetches nothing. With `-enable-link-previews`, a `send_message` whose text contains an http(s) URL gets a preview card, as on a phone. The daemon fetches the first URL with the User-Agent `whatsapp-mcp link preview`, reads `og:title`, `og:description` and `og:image` (falling back to `<title>` and the meta description) and sends the text with the title, description and a JPEG thumbnail about 100 px wide. YouTube cards are marked as video previews. Short links that redirect across sites, including some `youtu.be` links, are sent as plain text.
+
+- The page and the image share a 5-second budget, each response is capped at 1 MiB, and at most 3 same-origin redirects are followed without a Referer header. Cross-origin redirects and URLs containing userinfo are refused. No cookies or proxy settings are used.
+- Every connection, including each redirect, must resolve to a public address, by the same check as `send_file_from_url`, so the daemon cannot be used to reach the local network.
+- Any failure sends the plain text unchanged. A missing or undecodable image (only JPEG, PNG and GIF are decoded) still sends the card without a thumbnail.
+- Both the linked site and any separate public thumbnail host chosen by that site see the daemon's IP address. The linked site receives the full request path and query, including any access token. Avoid previews for sensitive or single-use links. With previews enabled, `link_preview: false` sends one message without fetching.
+
 ## Sending and receiving files
 
 `WHATSAPP_MCP_MEDIA_ROOT` (default `<store>/uploads/`, created on first run) is the only directory the tools may touch for **user-supplied** send and output paths. The managed download cache lives separately under the store.
 
-- **Sending:** `send_file` and `send_audio_message` take a `media_path` under the root.
-- **Receiving:** `download_media` caches to `<store>/<chat_jid>/<hex(message_id)>/<safe_filename>` (checked against the stored size and SHA-256). An optional `output_path` also writes a separate copy under the root. An existing file there is never replaced: the call succeeds without downloading again if that file already holds this media, and fails otherwise.
-- **MCP resource:** `whatsapp://media/{chat_jid}/{message_id}` returns up to 5 MiB of media bytes over MCP, downloading (and, for expired links, asking your phone to re-upload) when needed. It is available in read-only mode. Use `download_media` with `output_path` for larger files.
+- **Sending:** `send_file` and `send_audio_message` take a `media_path` under the root. To send a sticker, call `send_file` with `as_sticker: true` and a static 512 × 512 `.webp` file up to 100 KiB. Leave `caption` empty and `view_once` false. `as_sticker` defaults to false, so a WebP file normally sends as an image.
+- **Receiving:** Stickers appear as `sticker` media in message listings and can be downloaded as WebP. `download_media` caches to `<store>/<chat_jid>/<hex(message_id)>/<safe_filename>` (checked against the stored size and SHA-256). An optional `output_path` also writes a separate copy under the root. An existing file there is never replaced: the call succeeds without downloading again if that file already holds this media, and fails otherwise.
+- **MCP resource:** `whatsapp://media/{chat_jid}/{message_id}` returns up to 5 MiB of media bytes over MCP, downloading (and, for expired links, asking your phone to re-upload) when needed. Percent-encode the chat JID, including `@` as `%40`. It is available in read-only mode. Use `download_media` with `output_path` for larger files.
 - **Expired media links:** media links from history sync carry a signed expiry and usually fail with HTTP 403 by the time you ask. `download_media` (and reads of the `whatsapp://media/…` resource) then asks the account's own phone to re-upload the file (WhatsApp's media retry receipt, the same request WhatsApp Web sends), waits up to 30 seconds for the answer, and downloads once more. The link is saved only after whatsmeow decrypts the payload and its size and SHA-256 match the cached message. This explicit recovery also works in read-only mode; the request goes only to your own phone, with no notification to the sender or chat. The phone must be online; media it has deleted cannot be recovered. This happens only for the message you asked for, never in bulk.
 
 Paths outside the root, including symlinks that resolve outside it, are rejected. Anything inside the root is readable and writable by the tools, so keep secrets out.
@@ -339,6 +377,24 @@ sqlite3 -readonly ./store/messages.db "
 Remove unwanted files from this list to free space, or restart with the same `-store` and a larger budget.
 
 Keep the same `-store` when restarting to preserve the queue and quota accounting. If the daemon stops part-way through a history batch, WhatsApp must deliver that batch again before its incomplete jobs can run. The worker logs aggregate backlog, quota pauses and expired links. It records an expired locator once and retries transient download failures once after five minutes. Use `download_media` to try phone-assisted recovery for a particular expired attachment.
+
+### Message read evidence
+
+`list_messages` shows a `[read_state: …]` annotation per message. `get_message_context` returns the same value in the JSON `read_state` field, including on surrounding messages and the cached quoted message.
+
+- `read_by_me` means the paired account read an incoming message, based on a linked-device read receipt or a read receipt successfully sent by this daemon. Each successful batch from `mark_read`, `mark_chat_read` or a transfer that marks the chat contributes evidence.
+- `read_by_other` means at least one other account sent a read receipt for an outgoing message. This also applies in groups.
+- `unknown` means this cache lacks positive read evidence. Older or unsynchronised messages and messages with suppressed receipts can all have this state. Treat it as unknown when presenting unread status.
+
+Read evidence survives restarts and can apply to a message cached after the receipt arrived. The tools expose these per-message states without reader identities or unread totals.
+
+### Find chats waiting for a reply
+
+Call `list_chats` with previews enabled (the default). Keep chats with an incoming preview where both `last_is_from_me` and `last_incoming_reacted_by_me` are `false`. A reaction from someone else does not count as your reply. When the cache knows both addresses for the same chat, the preview and flag take messages from both into account.
+
+Reacting to the latest incoming message changes only `last_incoming_reacted_by_me` to `true`. Removing your reaction or receiving a new message resets it to `false`. The flag also works with previews off. Reactions never move a chat up the list or create an extra message.
+
+`list_messages` shows current reaction counts alongside the original message, for example `[reactions: "👍" x2 (you)]`. It marks your emoji without naming the other people. These results reflect the reactions the cache has received.
 
 ### Edits and deletions
 
@@ -422,7 +478,7 @@ Do this only when nothing above works. It is not a routine fix.
 1. Stop the daemon **and** any supervisor (launchd, systemd, Docker restart policy) that would restart it.
 2. Work out the actual `-store` directory in use (the default `./store` depends on the working directory).
 3. Back up the **whole** store directory privately. It holds your credentials and downloaded media.
-4. Understand the cost. Removing `messages.db` loses cached history, transcripts, and media metadata and keys. Removing `whatsapp.db` loses the device identity, so you must pair again.
+4. Understand the cost. Removing `messages.db` loses cached history, transcripts, media metadata and keys, **and all protection against duplicate sends**. Reusing an old `client_message_id` after rebuilding can send a message twice, even if you kept `send-ledger.key`. Removing `whatsapp.db` loses the device identity, so you must pair again.
 5. After the backup, remove only the two named database files, `messages.db` and `whatsapp.db`, not the whole directory.
 6. Pair again, either with `login` while `serve` is stopped, or with `serve` and `/pair`. `-full-history` applies only to this new pairing.
 7. Expect an empty cache and no guarantee of completeness: what comes back is what WhatsApp chooses to send.

@@ -94,7 +94,7 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
   - Answer: [Byte Pair Encoding](https://outcomeschool.com/blog/bpe-in-llms)
 - Explain WordPiece and SentencePiece.
 - What is positional encoding, and why is it needed in Transformers?
-  - Answer: [Positional Embeddings in LLMs](https://outcomeschool.substack.com/p/positional-embeddings-in-llms)
+  - Answer: [Positional Embeddings in LLMs](https://outcomeschool.substack.com/p/positional-embeddings-in-llms) and [What is Positional Encoding in Transformers? Sinusoidal, Learned, RoPE, and ALiBi Explained](https://outcomeschool.com/blog/positional-encoding-in-transformers)
 - What are embeddings?
   - Answer: [Embeddings in Machine Learning](https://www.youtube.com/watch?v=LedXW6xl21s)
 - Explain the Query(Q), Key(K), and Value(V) in attention.
@@ -174,6 +174,8 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
   - Answer: [How does Mamba work?](https://outcomeschool.com/blog/mamba)
 - How does Rotary Position Embedding (RoPE) work, and why is it preferred over learned positional embeddings?
   - Answer: [Math Behind RoPE (Rotary Position Embedding)](https://outcomeschool.com/blog/math-behind-rope-rotary-position-embedding)
+- How do LLMs extend their context window beyond the trained length (Position Interpolation, YaRN)?
+  - Answer: [How do LLMs extend their Context Window? Position Interpolation and YaRN Explained](https://outcomeschool.com/blog/context-window-extension)
 - Explain Layer Normalization
   - Answer: [Batch Normalization vs Layer Normalization](https://outcomeschool.com/blog/batch-normalization-vs-layer-normalization)
 - Explain RMSNorm (Root Mean Square Layer Normalization)
@@ -210,6 +212,8 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
   - Answer: [Small Language Models (SLMs)](https://outcomeschool.com/blog/small-language-models-slms)
 - Large Reasoning Models (LRMs)
   - Answer: [Large Reasoning Models (LRMs)](https://outcomeschool.com/blog/large-reasoning-models)
+- What is test-time compute, and how does it make LLMs give better answers?
+  - Answer: [What is Test-Time Compute? How LLMs Think Longer to Get Better Answers](https://outcomeschool.com/blog/test-time-compute)
 - Jev and System One Models
   - Answer: [Jev and System One Models Explained](https://outcomeschool.com/blog/jev-and-system-one-models-explained)
 - What are Autoregressive Models?
@@ -325,6 +329,7 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
 - Vectorless RAG
   - Answer: [Vectorless RAG](https://outcomeschool.com/blog/vectorless-rag)
 - How do you handle structured data (tables, SQL databases) in a RAG pipeline?
+  - Answer: [How does Text-to-SQL work with LLMs?](https://outcomeschool.com/blog/text-to-sql)
 - What are the common failure modes of RAG systems, and how do you debug them?
 - How do you handle document updates and maintain freshness in a RAG system?
 - How do you optimize RAG for latency in production?
@@ -410,9 +415,9 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
 - How do you evaluate and test AI agents?
   - Answer: [AI Agent Evaluation](https://outcomeschool.com/blog/ai-agent-evaluation)
 - What are the security risks of agentic systems, and how do you mitigate them?
-  - Answer: [Prompt Injection in LLMs](https://outcomeschool.com/blog/prompt-injection-in-llms)
+  - Answer: [Prompt Injection in LLMs](https://outcomeschool.com/blog/prompt-injection-in-llms) and [How do we secure AI Agents? Tool Poisoning, Sandboxing, and Least Privilege Explained](https://outcomeschool.com/blog/ai-agent-security)
 - Your agent reads untrusted content (emails, web pages, documents) and can call tools. How do you prevent indirect prompt injection and data exfiltration?
-  - Answer: [Prompt Injection in LLMs](https://outcomeschool.com/blog/prompt-injection-in-llms)
+  - Answer: [Prompt Injection in LLMs](https://outcomeschool.com/blog/prompt-injection-in-llms) and [How do we secure AI Agents? Tool Poisoning, Sandboxing, and Least Privilege Explained](https://outcomeschool.com/blog/ai-agent-security)
 - What is the difference between reactive and proactive agents?
 - How do you manage token consumption and cost in long-running agent workflows?
   - Answer: [How does context compaction work?](https://outcomeschool.com/blog/how-does-context-compaction-work) and [How would you reduce the token consumption?](https://www.linkedin.com/posts/pallavi-shekhar_ai-aiagents-machinelearning-activity-7439550125015994368-LTmE)
@@ -479,6 +484,8 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
   - Answer: [Reinforcement Learning from Human Feedback (RLHF)](https://outcomeschool.com/blog/reinforcement-learning-from-human-feedback-rlhf)
 - What is a reward model, and how is it trained?
   - Answer: [What is a Reward Model and How Is It Trained?](https://outcomeschool.com/blog/reward-model)
+- What is the difference between a Process Reward Model (PRM) and an Outcome Reward Model (ORM)?
+  - Answer: [How do Process Reward Models (PRMs) work?](https://outcomeschool.com/blog/process-reward-model-prm)
 - What is Deep RL from Human Preferences, the paper that started RLHF?
   - Answer: [Deep RL from Human Preferences](https://outcomeschool.com/blog/decoding-deep-rl-from-human-preferences)
 - Why did DPO displace PPO-based RLHF at many labs? When is online RL still better?
@@ -493,6 +500,7 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
 - How do you evaluate a fine-tuned model's performance?
   - Answer: [LLM Evaluation](https://outcomeschool.com/blog/llm-evaluation)
 - What is synthetic data generation, and how do you use it for fine-tuning?
+  - Answer: [How does Synthetic Data train LLMs?](https://outcomeschool.com/blog/synthetic-data-for-llms)
 - What are the key hyperparameters for fine-tuning (learning rate, epochs, batch size, LoRA rank)?
   - Answer: [LoRA - Low-Rank Adaptation of LLMs](https://outcomeschool.com/blog/lora-low-rank-adaptation-of-llms)
 - Do the GPU memory math for full fine-tuning a 7B model in bf16 with Adam. Now with LoRA and QLoRA.
@@ -605,6 +613,7 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
 - Design a fraud detection system powered by LLMs.
 - Design an AI-powered data extraction pipeline from unstructured documents.
 - Design a Text-to-SQL system over a data warehouse with thousands of tables.
+  - Answer: [How does Text-to-SQL work with LLMs?](https://outcomeschool.com/blog/text-to-sql)
 - Design a personalized learning assistant.
 - Design an AI system for automated code migration.
 - Design an AI-powered legal document review system.
@@ -798,6 +807,8 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
 - What is the difference between interpretability and explainability?
 - What is mechanistic interpretability, and why do AI labs invest in it?
   - Answer: [How does Mechanistic Interpretability work?](https://outcomeschool.com/blog/mechanistic-interpretability)
+- What are sparse autoencoders (SAEs), and how do they help us interpret LLMs?
+  - Answer: [What are Sparse Autoencoders (SAEs)? How They Find Features Inside LLMs](https://outcomeschool.com/blog/sparse-autoencoder-sae)
 - How do you build trust with users in AI-powered applications?
 - What are adversarial attacks on AI systems, and how do you defend against them?
 - What is data poisoning, and how can it affect AI models?
@@ -846,12 +857,14 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
   - Answer: [Multimodal AI](https://outcomeschool.com/blog/multimodal-ai)
 - How do vision-language models process images?
   - Answer: [Multimodal AI](https://outcomeschool.com/blog/multimodal-ai) and [How does a Vision-Language Model (VLM) work?](https://outcomeschool.com/blog/vision-language-model-vlm)
+- What is a Vision-Language-Action (VLA) model, and how does it work?
+  - Answer: [What are Vision-Language-Action (VLA) Models and How Do They Work?](https://outcomeschool.com/blog/vision-language-action-model-vla)
 - How do LLMs process audio or speech input?
   - Answer: [How does an LLM learn to understand speech with an audio encoder and adapter?](https://outcomeschool.com/blog/audio-encoder-and-adapter)
 - How do Image Embeddings work?
   - Answer: [How do Image Embeddings work?](https://outcomeschool.com/blog/how-do-image-embeddings-work)
 - How does CLIP work, and why is it important for multi-modal AI?
-  - Answer: [What is Contrastive Learning?](https://outcomeschool.com/blog/contrastive-learning) and [How do Image Embeddings work?](https://outcomeschool.com/blog/how-do-image-embeddings-work)
+  - Answer: [How does CLIP work? Connecting Images and Text](https://outcomeschool.com/blog/contrastive-language-image-pretraining-clip), [What is Contrastive Learning?](https://outcomeschool.com/blog/contrastive-learning), and [How do Image Embeddings work?](https://outcomeschool.com/blog/how-do-image-embeddings-work)
 - What are the key architectures for multi-modal models?
   - Answer: [Multimodal AI](https://outcomeschool.com/blog/multimodal-ai)
 - How does image generation work with diffusion models (Stable Diffusion, DALL-E, Flux)?

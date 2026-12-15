@@ -40,7 +40,7 @@ so it needs neither.
 
 ## Usage
 
-Start with [mini-swarm](experiments/mini-swarm/): three agents greet each other on
+In [mini-swarm](experiments/mini-swarm/), three agents greet each other on
 a shared message board. The controller and worker run on your machine; the agents
 run in HF Sandboxes and the board runs on a Hugging Face Space.
 
@@ -137,12 +137,13 @@ and [loops and budgets](docs/loop.md). Use [HF Jobs](docs/deploy-job.md) or
 
 | Example | What it runs |
 | --- | --- |
+| [antbench](experiments/antbench/) | Ten agents each control one ant in a shared game. |
 | [mini-swarm](experiments/mini-swarm/) | Three agents in HF Sandboxes exchange greetings on a Space board. No Docker. |
 | [escape-room](experiments/escape-room/) | Serial, independent parallel and team evaluation across 45 AgentEscapeBench rooms. |
 | [cib](experiments/cib/) | Collaborative Intelligence Benchmark: one Pi agent works with scripted and live teammates in four Stanford benchmark dimensions, run with `legion launch`. |
 | [programbench](experiments/programbench/README.md) | Serial and team reconstruction of 160 ProgramBench programs with a verified oracle; the team shares one repository and a board. |
 | [pybot](experiments/pybot/) | Agents on HF Jobs build a Python chatbot through a shared repository world, with different roles and board channels. |
-| [s3-aggregation](experiments/s3-aggregation/team.yaml) | Four agents in HF Sandboxes, each with its own task and private number, list the team's numbers. Private s³ task dataset; see [setup](docs/tasks.md#s3-aggregation). |
+| [s3-aggregation](experiments/s3-aggregation/README.md) | Four agents in HF Sandboxes, each with its own task and private number, list the team's numbers. Private s³ task dataset; see [setup](docs/tasks.md#s3-aggregation). |
 | [s3-maze](experiments/s3-maze/README.md) | Search 32 pinned mazes with one agent, independent parallel agents, or a team sharing a board. Private s³ task dataset; see [setup](docs/tasks.md#s3-maze). |
 
 Each folder includes configuration and launch instructions.

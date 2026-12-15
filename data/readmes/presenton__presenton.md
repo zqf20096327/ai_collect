@@ -420,7 +420,7 @@ account setup available so an admin can finish configuration in Settings.
 | **TOGETHER_MODEL** | For example `openai/gpt-oss-20b` | Together AI model. |
 | **TOGETHER_BASE_URL** | `https://api.together.ai/v1` (default) | Together AI base URL. Model discovery requires a final HTTP(S) API base URL without a query or fragment and does not follow redirects. |
 | **CEREBRAS_API_KEY** | Required for `LLM=cerebras` | Cerebras API key. |
-| **CEREBRAS_MODEL** | `llama-3.3-70b` (default) | Cerebras model. |
+| **CEREBRAS_MODEL** | `gpt-oss-120b` (default) | Cerebras model. |
 | **CEREBRAS_BASE_URL** | `https://api.cerebras.ai/v1` (default) | Cerebras base URL. |
 | **ANTHROPIC_API_KEY** | Required for `LLM=anthropic` | Anthropic API key. |
 | **ANTHROPIC_MODEL** | `claude-sonnet-5-5` (default) | Anthropic model. |
@@ -441,7 +441,7 @@ account setup available so an admin can finish configuration in Settings.
 | **SEARXNG_BASE_URL** | Optional URL | Self-hosted SearXNG base URL. |
 | **TAVILY_API_KEY**, **EXA_API_KEY**, **FIRECRAWL_API_KEY**, **TINYFISH_API_KEY** | Optional | Credentials for hosted search providers. |
 | **KEENABLE_API_KEY** | Optional | Keenable works without a key. A key raises the rate limits. |
-| `webrouter` provider | No key | [WebRouter](https://github.com/Nimbleway/webrouter) searches through keyless backends with automatic fallback. It ignores search-provider keys in the environment. |
+| `webrouter` provider | No key | [WebRouter](https://github.com/Nimbleway/webrouter) searches through keyless backends with automatic fallback. When web search is on, it also reads up to three public pages linked in the prompt and adds their text as context. It ignores search-provider keys in the environment. |
 | **EXTENDED_REASONING** | `true` / `false` | Enables extended reasoning where supported. |
 | **LLM_GENERATION_PROFILE** | `fast`, `balanced` (default), `deep`, `model_max` | Global generation profile. |
 | **LLM_MAX_OUTPUT_TOKENS** | Optional positive integer | Output-token budget override. The current ChatGPT/Codex transport does not enforce it as a hard provider output limit. |

@@ -5,7 +5,7 @@
 # TS-ICL v2: A Continuous Time Series Foundation Model for Forecasting, Imputation and Classification
 
 
-[![arXiv](https://img.shields.io/badge/arXiv-2606.05878-b31b1b.svg)](https://arxiv.org/abs/2606.05878)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.13610-b31b1b.svg)](https://arxiv.org/pdf/2612.13610)
 [![PyPI](https://img.shields.io/pypi/v/tsicl.svg)](https://pypi.org/project/tsicl)
 [![test](https://github.com/EDF-Lab/ts-icl/actions/workflows/tests.yml/badge.svg)](https://github.com/EDF-Lab/ts-icl/actions/workflows/tests.yml)
 [![Python](https://img.shields.io/badge/python-%3E%3D3.12-blue.svg)](https://www.python.org/)
@@ -73,9 +73,9 @@ Step-by-step tutorials:
 
 | Notebook | Description |
 |---|---|
-| [get_started_imputation.ipynb](notebooks/get_started_imputation.ipynb) | Pointwise & block missingness, covariate-aware imputation, output format, batch processing |
-| [get_started_forecasting.ipynb](notebooks/get_started_forecasting.ipynb) | Univariate forecasting, partially observed look-back, covariate-aware forecasting, batch processing |
-| [get_started_classification.ipynb](notebooks/get_started_classification.ipynb) | Univariate UCR classification, variable-length & missing-value series, PCA/t-SNE geometry, feature caching |
+| [get_started_imputation.ipynb](https://github.com/EDF-Lab/ts-icl/blob/main/notebooks/get_started_imputation.ipynb) | Pointwise & block missingness, covariate-aware imputation, output format, batch processing |
+| [get_started_forecasting.ipynb](https://github.com/EDF-Lab/ts-icl/blob/main/notebooks/get_started_forecasting.ipynb) | Univariate forecasting, partially observed look-back, covariate-aware forecasting, batch processing |
+| [get_started_classification.ipynb](https://github.com/EDF-Lab/ts-icl/blob/main/notebooks/get_started_classification.ipynb) | Univariate UCR classification, variable-length & missing-value series, PCA/t-SNE geometry, feature caching |
 
 ---
 
@@ -178,7 +178,7 @@ If you use TS-ICL for research purposes, please consider citing the associated p
 
 ## License
 
-TS-ICL weights and code are released under a non-commercial license, see [LICENSE](LICENSE).
+TS-ICL weights and code are released under a non-commercial license, see [LICENSE](https://github.com/EDF-Lab/ts-icl/blob/main/LICENSE).
 
 ## Contact
 

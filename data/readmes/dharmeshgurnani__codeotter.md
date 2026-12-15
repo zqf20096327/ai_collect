@@ -72,6 +72,68 @@ CodeOtter's MCP server is also listed on [Glama](https://glama.ai/mcp/servers/dh
 
 ---
 
+## 🔍 GitHub Action
+
+There are two actions. A repository needs at most one:
+
+| Your situation | Use |
+|---|---|
+| A model key (or Ollama) and no CodeOtter server | The **standalone action**, `dharmeshgurnani/CodeOtter`, below |
+| A CodeOtter server without a GitHub webhook, reachable from the runner, where reviews should start at once | The **server action**, [`dharmeshgurnani/codeotter-action`](https://github.com/dharmeshgurnani/codeotter-action) |
+| A CodeOtter server with a GitHub App webhook, or where its 2-minute poll is soon enough | Neither: the server already reviews each pull request |
+
+Full comparison: [GitHub Actions](https://docs.codeotter.io/docs/github-action?utm_source=github&utm_medium=readme).
+
+### Standalone action
+
+Review each pull request with your own model key. The action runs `npx codeotter pr <number> --post-comment` on the runner and keeps one scorecard comment on the pull request, updated on every push. Add `.github/workflows/codeotter-review.yml`:
+
+```yaml
+name: CodeOtter review
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+  pull-requests: write
+concurrency:
+  group: codeotter-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  review:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7   # lets the review read AGENTS.md / CLAUDE.md and the repo
+      - uses: dharmeshgurnani/CodeOtter@v0.12.0
+        with:
+          provider: anthropic
+          api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+```
+
+Then add the key as a repository secret named `ANTHROPIC_API_KEY` (Settings → Secrets and variables → Actions).
+
+| Input | Default | What it does |
+|---|---|---|
+| `provider` | required | `anthropic`, `openai`, `gemini`, `openrouter`, `groq`, `deepseek`, `minimax` or `ollama` |
+| `api-key` | empty | The provider's key, from a secret. It reaches the CLI only as the provider's environment variable. Not used with `ollama`. |
+| `model` | the provider's default | Model id |
+| `base-url` | the provider's default | An OpenAI-compatible endpoint or an Ollama server |
+| `fail-on-gate` | `false` | `true` fails the step when the Quality score is below `min-score`. The comment is posted first. |
+| `min-score` | `60` | Lowest passing Quality score, 0 to 100 |
+| `version` | this action's version | The `codeotter` npm version to run |
+| `github-token` | `github.token` | Reads the pull request and writes the comment. Needs `pull-requests: write`. |
+
+- Pull requests from forks and Dependabot get no secrets. Then the action writes a notice, skips the review and the check stays green.
+- It runs on `pull_request` events only. Other events fail the step with one line.
+- With `provider: ollama` there is no key: start an Ollama server in an earlier step or set `base-url`. The [self-test workflow](.github/workflows/action-self-test.yml) shows one way. Each model call must answer within 5 minutes. On the runner's CPU that fits only a small diff, so for bigger pull requests use a hosted provider or an Ollama server with a GPU.
+- It needs Node 22.18 or later. When the runner has an older Node, the action installs Node 22.
+
+**What leaves the runner.** The pull request's diff, title and description, and the repository's `AGENTS.md` / `CLAUDE.md`, go to the provider you choose. With an Ollama server on the runner, they stay on the runner. No telemetry. The action's network calls are the npm registry (to install `codeotter`), the GitHub API (to read the pull request and its diff, and to read and write the scorecard comment), your model provider and, only when the runner's Node is older than 22.18, the Node download by `actions/setup-node`.
+
+---
+
 ## 🚀 Deploy in one click
 
 <p>
@@ -291,7 +353,7 @@ Want to be on this list? Start with a [`good first issue`](https://github.com/dh
 ## 📄 License & Community
 
 - **License**: Open source under the [GNU AGPL-3.0](LICENSE). Free to self-host, modify and redistribute; anyone who runs a modified version as a network service must publish their changes.
-- **Contributing**: Contributions and feedback are welcome! Please check out [`CONTRIBUTING.md`](CONTRIBUTING.md) to get started. Start with a [`good first issue`](https://github.com/dharmeshgurnani/CodeOtter/labels/good%20first%20issue).
+- **Contributing**: Contributions and feedback are welcome! Every pull request starts from an [issue](https://github.com/dharmeshgurnani/codeotter/issues/new/choose) (screenshots welcome) and links it with `Closes #N`; the steps are in [`CONTRIBUTING.md`](CONTRIBUTING.md). Start with a [`good first issue`](https://github.com/dharmeshgurnani/CodeOtter/labels/good%20first%20issue).
 - **Code of conduct**: [Contributor Covenant 2.1](CODE_OF_CONDUCT.md).
 - **What's next**: [Roadmap](https://github.com/users/dharmeshgurnani/projects/4) · [Changelog](CHANGELOG.md)
 - **Issues**: [Report a bug](https://github.com/dharmeshgurnani/CodeOtter/issues/new?template=bug.yml) · [Request a feature](https://github.com/dharmeshgurnani/CodeOtter/issues/new?template=feature.yml) · [Security policy](SECURITY.md)

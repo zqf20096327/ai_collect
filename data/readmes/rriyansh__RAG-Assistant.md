@@ -53,6 +53,12 @@ flowchart LR
 
 [CI workflow](.github/workflows/ci.yml) runs backend tests and checks the frontend build. The project walkthrough is not evidence that a hosted model or company deployment is configured for your instance.
 
+## First-run check: follow one answer back to its source
+
+Before indexing a real document collection, try one short text-based PDF that contains an easy-to-find sentence. Ask for that sentence in the document workspace, then open its citation and compare the answer to the original page. Next, ask a question the PDF does not answer. Treat a missing citation or an answer unsupported by the PDF as a failed check, not as permission to act on it.
+
+Keep the startup and model checks separate. The [local launcher](scripts/run-local.sh) waits for the API at `http://127.0.0.1:8000/health` and the frontend at `http://127.0.0.1:3000/`; that confirms both processes respond, not that a model is connected or citations work. If the launcher reports a busy port, stop the process already using it before retrying. If the UI opens but answering fails, check the selected model connection and the document's indexed state.
+
 ## What can you use Reso Agent for?
 
 - **Ask questions across multiple PDFs with source citations.** Index policy manuals, documentation or reference material. Ask a natural-language question and check the cited page before relying on the answer.
@@ -69,6 +75,7 @@ git clone https://github.com/rriyansh/RAG-Assistant.git && cd RAG-Assistant
 [ -f .env ] || cp .env.example .env
 # Keep provider credentials unset to smoke-test the UI and API without model calls.
 docker compose up --build api frontend
+Open [http://localhost:3000](http://localhost:3000) and check `curl --fail --silent --show-error http://127.0.0.1:8000/health` (the API health check still uses `127.0.0.1` and has no origin restriction).
 ```
 
 Requires Docker Engine/Desktop with Compose. Open http://127.0.0.1:3000 and check `curl --fail --silent --show-error http://127.0.0.1:8000/health` in another terminal. Stop with Ctrl+C. The Compose file already starts both services. For native development (Python 3.11 and Node.js 22), see [Run locally](#run-locally), which includes a one-command loopback-only launcher. Provider credentials or local Ollama models are required only for the corresponding inference features, not startup.
@@ -148,6 +155,8 @@ On Windows, use separate terminals: start `python -m uvicorn src.api.main:app
 
 Open the [workspace](http://localhost:3000) and complete onboarding. Loading the UI does not prove model access: configure and verify a provider before sending a message. If the frontend cannot connect, first check [API health](http://localhost:8000/health), then confirm the backend address under **Settings → Backend Connection**. The [interactive API docs](http://localhost:8000/docs) describe the API routes.
 
+In a populated chat, focus the conversation with Tab to scroll older messages using the keyboard. **Latest** jumps back to the newest messages and keeps focus in the transcript.
+
 **Docker alternative.** After configuring `.env`, run `docker compose up --build api frontend`. The web app uses port 3000 and the API uses port 8000. Compose mounts the host's `data/` directory into the API container so its files survive container replacement.
 
 ## Connect your model
@@ -198,6 +207,10 @@ The connector directory includes **35 entries across five categories**, includin
 4. In Agent mode, try **“Search my PDFs for the cancellation policy and cite the relevant pages.”** Use the document names and page references to check the result.
 
 Use the same embedding provider and model for indexing and retrieval. If the API runs in Docker and Ollama runs on the host, set `OLLAMA_BASE_URL` to an address reachable **from the container**.
+
+### Read citations from the streaming API
+
+`POST /ask/stream` responds with newline-delimited JSON (`application/x-ndjson`). Each `token` event carries answer text; the `done` event carries `citations` and `source_type`. A retrieved PDF citation is an object: `doc_name` is the filename, `page_number` is the page, `text` is the matched excerpt, and `chunk_id` and `score` identify and rank that passage. Use the document and page fields to link to the source instead of parsing the generated prose. Treat `done` as the end of the answer; a proxy can leave the connection open after the event. A disconnect before `done` or an `error` event is not a completed answer.
 
 ## Technology stack
 

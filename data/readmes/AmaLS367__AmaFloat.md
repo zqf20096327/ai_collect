@@ -47,7 +47,7 @@
 Each BF16 weight gets only the bits its exponent actually needs instead of a flat 16 bits. Weights stay compressed in VRAM and are decoded on the fly in registers inside the GEMV kernel — with zero calibration data and zero quantization error.
 
 - 🎯 **Bit-exact lossless BF16.** Compresses weights to **~67%** of their BF16 size with a **SHA-256 bit-identical** roundtrip, zero perplexity loss, and no calibration dataset.
-- 🚀 **Decode speed varies by GPU and model size.** On Qwen3-0.6B, `--hz` rose **13.3%** on the [RTX 3050](docs/model-benchmarks.md#rtx-3050), fell **8.3%** on the [RTX 5080](docs/community-benchmarks.md#3-nvidia-geforce-rtx-5080), and fell **34.8%** on the [RTX 2050](docs/community-benchmarks.md#2-nvidia-geforce-rtx-2050). On larger models on an **RTX 5080 16 GB**, `--hz` sped up [Gemma 4 E4B](docs/community-benchmarks.md#5-nvidia-geforce-rtx-5080) by **+16.8%** (`83.7 → 97.8 tok/s`, **−2142 MiB** VRAM, both fitting in VRAM) and [Qwen3.5-9B](docs/community-benchmarks.md#4-nvidia-geforce-rtx-5080) by **×23.4** (`3.0 → 71.1 tok/s`) by keeping all weights inside 16 GB VRAM instead of spilling to system RAM. On the RTX 3050 4 GB, AmaFloat speeds up `mistral.rs` decode by **+6.8%** on Qwen3.5-0.8B, and achieves **×16.7** faster decode on LFM3-1.7B by keeping all 24 layers inside 4 GB VRAM without CPU offload.
+- 🚀 **Decode speed varies by GPU and model size.** On Qwen3-0.6B, `--hz` rose **13.3%** on the [RTX 3050](docs/model-benchmarks.md#rtx-3050), **+2.0%** on the [RTX 4080 Laptop](docs/community-benchmarks.md#10-nvidia-geforce-rtx-4080-laptop-gpu), fell **8.3%** on the [RTX 5080](docs/community-benchmarks.md#3-nvidia-geforce-rtx-5080), and fell **34.8%** on the [RTX 2050](docs/community-benchmarks.md#2-nvidia-geforce-rtx-2050). On larger models on an **RTX 5080 16 GB**, `--hz` sped up 4B–7B models in VRAM by **+16.8% to +27.2%** ([Gemma 4 E4B](docs/community-benchmarks.md#5-nvidia-geforce-rtx-5080) `83.7 → 97.8`, [Qwen3-4B](docs/community-benchmarks.md#6-nvidia-geforce-rtx-5080) `108.5 → 131.2`, [Mistral-7B-v0.2](docs/community-benchmarks.md#7-nvidia-geforce-rtx-5080) `65.7 → 83.6 tok/s`, saving **2.0–3.7 GiB** VRAM) and 8B–9B models by **×15.0 to ×27.1** ([Llama-3.1-8B](docs/community-benchmarks.md#9-nvidia-geforce-rtx-5080) `5.3 → 79.4`, [Qwen3-8B](docs/community-benchmarks.md#8-nvidia-geforce-rtx-5080) `2.6 → 70.6`, [Qwen3.5-9B](docs/community-benchmarks.md#4-nvidia-geforce-rtx-5080) `3.0 → 71.1 tok/s`) by keeping all weights inside 16 GB VRAM instead of spilling to system RAM. On the RTX 3050 4 GB, AmaFloat speeds up `mistral.rs` decode by **+6.8%** on Qwen3.5-0.8B, and achieves **×16.7** faster decode on LFM3-1.7B by keeping all 24 layers inside 4 GB VRAM without CPU offload.
 - 💾 **Gemma 4 E2B on a 4 GB GPU.** In BF16 its decoder streams 4384 MiB of weights per token and does not fit in 4 GB at all; with AmaFloat (`--hz`) the same weights take 2959 MiB, the whole model 3174 MiB, and it decodes at **40.8 tok/s** on an RTX 3050 4 GB, losslessly ([details](docs/model-benchmarks.md#gemma-4-e2b-in-4-gb)).
 - 🧩 **Drop-in `mistral.rs` ISQ codec (`--isq amaf`).** Integrated as `QuantMethod` / `IsqType::AmaFloat` so every `mistral.rs` architecture (Qwen, LFM3, Llama, Gemma, etc.) works out of the box with CUDA Graphs, PagedAttention, `M == 1` compressed GEMV, `M > 1` temporary BF16 prefill, and O(1) embedding row gather.
 - 🦀 **Zero-dependency core codec.** `amafloat-core` is pure Rust (no CUDA or candle dependencies) with an independent 4096-weight block container (`.amaf`, CRC-32 on every tensor, validated before decoding) and warp-level GPU layout (`hgemv.rs`).
@@ -58,7 +58,7 @@ Each BF16 weight gets only the bits its exponent actually needs instead of a fla
 | :--- | :--- | :--- |
 | **CUDA** (`sm_75+`) | ✅ Supported | Standalone megakernel & `mistral.rs --isq amaf`. One build runs on any NVIDIA GPU from Turing up (T4, A10/A10G, A100, L4, H100, B200, RTX 20xx–50xx): the kernels ship as `sm_75` PTX that the driver compiles for the GPU at hand. With a CUDA 12 toolkit the target drops to `sm_70` (V100, untested). |
 | **CPU** | ✅ Supported | `mistral.rs --cpu --dtype bf16 --isq amaf` (memory savings over the shared `HgemvLayout`) |
-| **Vulkan** | ✅ Supported | `amafloat-gpu`: GEMV / dequant / gather kernels, bit-exact on NVIDIA and Intel ([details](#vulkan-metal)) |
+| **Vulkan** | ✅ Supported | `amafloat-run` / `amafloat-serve --backend vulkan` (AMD, Intel, NVIDIA): Llama-like models, LFM3, Nanbeige, Qwen3.5, Gemma 4, Qwen4 MoE with experts in host-visible memory; BF16 and `--hz`, `--kvz`, batched prefill, snapshots ([details](#vulkan-engine)). `amafloat-gpu` kernels bit-exact on NVIDIA and Intel ([details](#vulkan-metal)) |
 | **Metal** | 🧪 Implemented, not run on hardware | `amafloat-gpu`: same kernel set in MSL (`simdgroup`); verified by CPU emulation of the MSL and an `aarch64-apple-darwin` build |
 
 ---
@@ -179,6 +179,7 @@ Decode, batch 1, interleaved A/B, 3 × 400 tokens; perplexity on WikiText-2 (102
 
 - `--hz` logits are bit-identical to the BF16 megakernel on all three models.
 - **K % 256 ≠ 0** (SmolLM2 hidden 960, Qwen2.5 hidden 896): `HgemvLayout` numbers the 8-value chunks of a row group's rows consecutively and lane `j % 32` owns chunk `j`, so no zero padding is stored or decoded; a slice that starts mid-window gives its first lanes 8 dummy symbols (masked). BF16 GEMVs use the same lane rotation, so logits stay bit-identical. This build (`mega_hz_anyk`) costs ~5 % more per decoded window, so the engine estimates decode windows per model and picks native or zero-padded K (`AMAF_HZ_KPAD=0/1` forces it): Qwen2.5 goes native (`147.7 -> 158.2 tok/s`, `870 -> 806 MiB` vs padded); SmolLM2 stays padded (native: `-2 %` speed, `-32 MiB`).
+- **Stream layout v2 (default)**: the CUDA megakernel decodes rows in pairs, one forward and one backward from the same region, each pair with its own height. Weights shrink by about 2 % (Qwen3-0.6B `802.5 -> 785.8 MiB`) and load about 9 % faster, with bit-identical logits. `AMAF_HZ2=0` selects the v1 layout ([log](research/hz2/README.md)).
 - **LFM3** (`model_type` `lfm3`, own builds `mega_*_sw`): gated short-conv layers (`conv` op, width ≤ 8, ring of the last 8 positions), attention with a per-head sigmoid output gate, partial-rotary / sliding layers with their own RoPE, sandwich norms (the post-norm of each block is fused into the next GEMV's input stage). LFM3-1.7B: BF16 `47.2 tok/s` / `3462 MiB` → `--hz` **`56.4 tok/s` (+19.5 %)** / `2438 MiB`; PPL `9.64` / `9.64` (logits bit-identical); next-token log-probs match an independent `f32` NumPy reference within bf16 noise.
 - **Gemma 4** (`model_type` `gemma4`, dense text decoder; same `_sw` builds): GeGLU (`gelu_pytorch_tanh`), sandwich norms, q/k/v RMSNorm, sliding (head_dim 256) and global (head_dim 512, `proportional` RoPE) layers, KV shared by the last layers, double-wide MLP, per-layer inputs (the 4.7 GB `embed_tokens_per_layer` table stays in pinned host memory, one row per token), `layer_scalar`, final logit softcap; `<bos>` is prepended. Gemma-4-E2B-it does not fit in BF16 (4384 MiB of GEMV weights); `--hz`: **`40.8 tok/s`**, `3174 MiB`, matching an independent `f32` NumPy reference of the `transformers` model within bf16 rounding.
 - **Nanbeige 4.3** (`model_type` `nanbeige`): Llama layers looped `num_loops` times per token (shared weights, a KV cache per pass, the final norm between passes; one `OP_NORM` op in the megakernel). Nanbeige4.3-3B on a T4: BF16 `18.7 tok/s` / `8914 MiB` → `--hz` `15.0 tok/s` / **`6706 MiB`**, logits bit-identical, PPL `25.00` / `25.00` (`transformers` `24.79`); see [model benchmarks](docs/model-benchmarks.md#nanbeige43-3b-looped-layers).
@@ -218,6 +219,49 @@ cd crates/amafloat-gpu && tools/metal-emu/run.sh ../../models/qwen3.5-0.8B      
 ```
 
 Building the Vulkan backend needs `glslc` (shaderc / Vulkan SDK, or `GLSLC=path`). `AMAF_VK_STATS=1` prints the driver's per-pipeline statistics (registers, spills).
+
+<a id="vulkan-engine"></a>
+
+### Vulkan Engine (`amafloat-run --backend vulkan`)
+
+The fast engine's op list on Vulkan, for GPUs without CUDA (AMD, Intel; NVIDIA works too). Grid-wide sync is not portable, so the cooperative megakernel is not ported: every op of a token is one compute dispatch (`shaders/ops.comp`, ops read an op table through buffer device addresses), recorded once into a command buffer with a barrier after each dispatch and replayed per token. The ops keep the CUDA kernels' summation order (per-lane FMA chains, the same lane rotation, xor butterflies), so BF16 and `--hz` give bit-identical logits on Vulkan as they do in the megakernel.
+
+- **Models**: Llama-like (Llama, Mistral, Qwen2/2.5, Qwen3), LFM3, Nanbeige (looped layers), Qwen3.5, Gemma 4 (dense), Qwen4 MoE. BF16 or `--hz` weights.
+- **Qwen4 MoE**: routed experts live in device memory while `--expert-vram` lasts (default: the free device memory minus `--reserve`), the rest in host-visible memory that the GPU reads in place; on unified memory (Strix Halo, iGPUs) that memory is host-visible *and* device-local. `--expert-cache` keeps every expert in host-visible memory and the expert budget as slots for copies of the most used ones (decayed routing counts, swapped between tokens; same logits as without). `--kv-host`: KV caches in host-visible memory.
+- **`--kvz`**: the megakernel's lossless KV format (same planes, escapes and raw-row overflow pool, grown by the host before each submission); logits bit-identical to the plain cache. Qwen3-0.6B at 300 tokens: 109 KB of raw rows; Gemma 4 E2B: KV 36 → 27.6 MiB.
+- **Batched prefill**: prompts go in chunks of up to 256 tokens, one submission each (sized to ~1 s at most: `AMAF_VK_PF_SECS`). Buffers allocate lazily starting at 16 tokens and grow dynamically within available VRAM (`AMAF_VK_PF_MB` overrides the cap in MiB), falling back to token-by-token prefill if VRAM is too tight; recorded graphs are kept in a bounded 16-entry LRU cache. The prefill op table holds a copy of every op per token of the chunk with its activations in per-token rows; each GEMV becomes input stage → one tiled GEMM over the chunk (Huffman weights decoded to a dense scratch matrix first, so BF16 and `--hz` stay bit-identical) → row stores; attention writes the chunk's K / V rows, then attends; recurrent and position-ordered ops (conv, delta, Qwen4 PLE conv and QSA) run token by token; MoE runs every token at once. `AMAF_VK_PREFILL=0`: token by token.
+- **Snapshots**: save / restore / rewind as on CUDA (the `amafloat-serve` conversation cache), for every model but Qwen4 and `--kvz`.
+- **Devices**: `--device N` picks a device in `gpu-bench list` order (default: the first discrete GPU, or `AMAF_VK_DEVICE`). Needs Vulkan 1.2 with buffer device address, scalar block layout, 16-bit storage, `shaderInt64` and subgroup size 32 (requested via subgroup size control; wave64 runs as two 32-lane clusters).
+- **Checks**: `vk-check` compares the engine with the CPU reference (greedy tokens, teacher-forced logits), with the other weight format (`--both`, bit-identical) and, in CUDA builds, with the megakernel (`--cuda`), with the other KV cache (`--both-kv`, bit-identical); `cargo test -p amafloat-engine --no-default-features --features vulkan` runs synthetic Qwen3, LFM3, Nanbeige and Qwen4 MoE models (vs the CPU reference or the CUDA engine; KVZ, `--kv-host`, `--expert-cache`, dynamic prefill/fallback and snapshots against plain runs) on every machine with a Vulkan device. Pass `AMAF_REQUIRE_VULKAN=1` (or `scripts/check.sh --vulkan`, mirrored in `.github/workflows/vulkan-hw.yml`) to fail instead of skipping when no usable Vulkan device is present.
+
+| Model (RTX 3050 Laptop, Vulkan) | BF16 | `--hz` | vs CPU reference (teacher-forced, 200 steps) |
+| :--- | ---: | ---: | :--- |
+| Qwen3-0.6B | `112 tok/s` | `120 tok/s` | max \|Δlogit\| 0.56, argmax differs only at 2 near-ties |
+| Qwen3.5-0.8B | `93 tok/s` | `99 tok/s` | max \|Δlogit\| 0.38, 4 near-ties |
+| Gemma 4 E2B (`--hz` only: BF16 does not fit in 4 GB) | | `34 tok/s` | vs the CUDA megakernel (its CPU reference does not fit in RAM next to it): max \|Δlogit\| 0.94, 5 near-ties |
+| Qwen4 MoE (6-layer random test model) | | | max \|Δlogit\| 0.60, 8 near-ties; experts in device or host memory: same logits |
+
+Batched prefill, ~2.2k-token prompt (README text), RTX 3050 Laptop:
+
+| Model | token by token | batched | |
+| :--- | ---: | ---: | ---: |
+| Qwen3-0.6B (BF16 / `--hz`) | `134 / 131 tok/s` | `856 / 785 tok/s` | x6.4 / x6.0 |
+| Qwen3.5-0.8B | `137 tok/s` | `1227 tok/s` | x9.0 |
+| Gemma 4 E2B `--hz` | `40 tok/s` | `349 tok/s` | x8.7 |
+| Qwen4 MoE (6-layer test model) | `837 tok/s` | `4507 tok/s` | x5.4 |
+
+On the Intel UHD (TGL): Qwen3-0.6B `10 → 28 tok/s` (534 tokens). The GEMM is plain FP32 FMA on shared-memory tiles (no cooperative matrices yet); at long prompts the attention, a decode kernel per token, takes a growing share.
+
+The same models run correctly on an Intel UHD (TGL) iGPU (slowly: Gemma 4 E2B `0.2 tok/s`). On the same RTX 3050 the CUDA megakernel is faster (BF16 / `--hz`: Qwen3-0.6B `124 / 141`, Qwen3.5-0.8B `102 / 118`, Gemma 4 E2B `--hz` `40.8 tok/s`): a barrier after every dispatch idles the GPU between ops.
+
+Not yet supported on Vulkan: Gemma 4 with `K % 256 != 0`, snapshots of Qwen4 (as on CUDA) and with `--kvz`. lavapipe (llvmpipe) is not usable: its subgroups are 8 or 16 wide (32 only with `LP_NATIVE_VECTOR_WIDTH=1024`, where llvmpipe crashes). Not yet run on AMD hardware.
+
+```bash
+cargo build --release -p amafloat-engine --no-default-features --features vulkan --bin amafloat-run --bin amafloat-serve
+target/release/amafloat-run --model models/qwen3-0.6b --backend vulkan --hz --chat --prompt "Hi"
+target/release/amafloat-serve --model models/qwen3.5-0.8B --backend vulkan --device 0 --hz --port 8080
+target/release/vk-check --model models/qwen3-0.6b --chat --both          # vs the CPU reference
+```
 
 ---
 
@@ -261,7 +305,9 @@ AmaFloatLayer ─────┼── M > 1  (Prefill) ────► amafloat
 
 ### 1. Standalone Codec & Megakernel (`AmaFloat`)
 
-Requires Rust and the CUDA toolkit (see [`.cargo/config.toml`](.cargo/config.toml) for `/opt/cuda` and `sm_86` settings). The engine's own kernels do not depend on `CUDA_COMPUTE_CAP` (it only selects candle's kernels): they are built as PTX for the oldest architecture the toolkit supports, or for `AMAF_PTX_ARCH=<cap>`. The NVIDIA driver must be at least as new as the toolkit (`nvidia-smi` shows the CUDA version it supports).
+Requires Rust and the CUDA toolkit (`nvcc` and toolkit libraries are auto-detected from `CUDA_ROOT`, `CUDA_PATH`, `CUDA_HOME`, `PATH`, or standard paths; see [`.cargo/config.toml`](.cargo/config.toml) for `CUDA_COMPUTE_CAP`). The engine's own kernels do not depend on `CUDA_COMPUTE_CAP` (it only selects candle's kernels): they are built as PTX for the oldest architecture the toolkit supports, or for `AMAF_PTX_ARCH=<cap>`. The NVIDIA driver must be at least as new as the toolkit (`nvidia-smi` shows the CUDA version it supports).
+
+On Windows with CUDA 13+, `scripts/benchmark.py` sets up MSVC and CUDA automatically; when running `cargo build` directly, use a Visual Studio x64 Native Tools prompt (`vcvars64.bat`) with `NVCC_APPEND_FLAGS="-Xcompiler /Zc:preprocessor"` (needed by `candle-kernels`), and add `<CUDA>\bin\x64` to `PATH` if running the compiled `.exe` outside `cargo run`.
 
 ```bash
 cargo build --release
@@ -364,7 +410,10 @@ Requests run one at a time. Only the part of a prompt the model has not processe
 - [x] CI without a GPU: clippy, tests, the server against the official SDKs (mock engine), CUDA kernels compiled in a container
 - [ ] `amafloat-serve`: concurrent requests
 - [ ] Metal: run and tune on Apple Silicon
-- [ ] Vulkan / Metal backends in `mistral.rs` and a Vulkan / Metal `amafloat-run`
+- [x] Vulkan `amafloat-run` / `amafloat-serve` (`--backend vulkan`): Llama-like, Qwen3.5, Gemma 4, Qwen4 MoE
+- [x] Vulkan: batched prefill (x5–9), `--kvz`, snapshots, LFM3 / Nanbeige, Qwen4 `--kv-host` / `--expert-cache`
+- [ ] Vulkan: cooperative-matrix GEMM and a prefill attention kernel; run and tune on AMD (Strix Halo)
+- [ ] Vulkan / Metal backends in `mistral.rs` and a Metal `amafloat-run`
 - [ ] FP16 (`F16`) weight support: lossless entropy coding for FP16-native models (~15–17% reduction over raw storage)
 - [x] Arbitrary bit-width support (1..=64 bits, 8-bit FP8/INT8, 12-bit, 16-bit, 32-bit, 64-bit) with dynamic `LB=8/12` CPU/CUDA GEMV — see [docs/varbit-and-8bit.md](docs/varbit-and-8bit.md)
 - [x] Diffusion models in PyTorch / `diffusers` (`amafloat-torch`): bit-identical images, −31 % transformer VRAM on SANA 600M ([docs/diffusion.md](docs/diffusion.md))

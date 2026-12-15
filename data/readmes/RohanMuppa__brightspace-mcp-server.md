@@ -1,7 +1,7 @@
 # Brightspace MCP Server
 
 [![npm version](https://img.shields.io/npm/v/brightspace-mcp-server.svg)](https://www.npmjs.com/package/brightspace-mcp-server)
-[![CI](https://img.shields.io/github/actions/workflow/status/RohanMuppa/brightspace-mcp-server/ci.yml?branch=main)](https://github.com/RohanMuppa/brightspace-mcp-server/actions/workflows/ci.yml)
+[![npm downloads](https://img.shields.io/npm/dt/brightspace-mcp-server.svg)](https://www.npmjs.com/package/brightspace-mcp-server)
 [![License: MIT](https://img.shields.io/github/license/RohanMuppa/brightspace-mcp-server.svg)](LICENSE)
 
 Ask your AI about your classes. It reads Brightspace for you. Never open Brightspace to hunt for a due date again.
@@ -14,7 +14,7 @@ It only reads Brightspace. It never submits, edits, or deletes anything there.
 - **Make study material.** "Make a one-page crib sheet for Exam 2 from the lecture videos and slides." Or: "Quiz me on Week 5."
 - **Find anything fast.** "Where does the syllabus say how late work is graded?"
 - **Download a whole course** to a folder on your computer. Run it again later and it only fetches what's new.
-- **Sign in once.** It stays signed in for you.
+- **Review a lecture.** "Summarize the lecture review from Professor Leisure."
 
 It works with Claude Desktop, Claude Code, Cursor, ChatGPT Desktop, Windsurf, and any app that supports [MCP](https://modelcontextprotocol.io) (a standard way for AI apps to use tools).
 
@@ -92,16 +92,16 @@ Your AI picks the right tool. You never call them yourself. Every argument is in
 | `get_calendar_events` | Shows calendar events |
 | `get_assignments` | Shows assignments and your submissions |
 | `get_assignment_rubric` | Shows how an assignment is graded |
-| `get_assignment_files` | Gets files attached to an assignment |
+| `get_assignment_files` | Reads assignment attachments |
 | `get_rubrics_for_object` | Gets the rubrics on any graded item |
 | `get_announcements` | Reads announcements |
-| `get_announcement_files` | Gets files attached to an announcement |
+| `get_announcement_files` | Reads announcement attachments |
 | `get_discussions` | Reads discussion posts |
 | `get_course_content` | Shows the modules and files in a course |
 | `search_course` | Searches inside a course |
 | `get_syllabus` | Reads the syllabus |
 | `get_video_transcript` | Reads what was said in a lecture video |
-| `download_file` | Saves one file |
+| `download_file` | Reads or saves files, including Jupyter notebooks |
 | `download_course_files` | Saves many files from a course |
 | `get_whats_new` | Shows what your instructor released that you have not saved yet |
 | `mark_course_files_saved` | Marks files you already have |
@@ -151,7 +151,7 @@ These [settings](docs/reference/settings.md) are optional.
 | `D2L_HEADLESS=false` | Show the sign-in window |
 | `D2L_REMEMBER_MFA=true` | Reduce MFA prompts. Avoid on shared computers |
 | `D2L_DOWNLOAD_ROOTS` | Allow additional download folders |
-| Anonymous telemetry (`D2L_ANONYMOUS_TELEMETRY`) | Default on for new installs. `false` disables reporting. [Reports](docs/sign-in.md#usage-reports) aren’t fully anonymous because they include a random installation ID. |
+| [Usage reports](docs/sign-in.md#usage-reports) (`D2L_ANONYMOUS_TELEMETRY`) | On for new installs (random installation ID). `false` disables all reporting. New installs also share school and diagnostics. |
 
 ## Something not working?
 

@@ -24,7 +24,9 @@ up to three saves in the morning. Run it on Vercel or Docker with the AI provide
 back in chat. If you’ve added an onboarding goal, the saved page can suggest a next step, like letting visitors
 try a sample dashboard. Favorite it, bring it back later or mark it done.
 
-[Deploy to Vercel](#deploy-button) · [Run it with Docker](#run-it-with-docker) · [Join the hosted beta waitlist](https://app.siftlater.com/login?join=1)
+[Try the demo](https://demo.siftlater.com) · [Deploy to Vercel](#deploy-button) · [Run it with Docker](#run-it-with-docker) · [Join the hosted beta waitlist](https://app.siftlater.com/login?join=1)
+
+The demo signs in with the password `siftlater-demo`. It is read-only, with sample saves for a made-up person's goals.
 
 If you’d like to follow the project, give [SiftLater a star on GitHub](https://github.com/webshark/siftlater).
 
@@ -87,8 +89,8 @@ on your own machine or server. You need Docker and the same chat and AI settings
 git clone https://github.com/webshark/siftlater && cd siftlater
 # Make your settings file, then fill it in (see below)
 cp .env.example .env
-# Build and start everything
-docker compose up -d --build
+# Start everything
+docker compose up -d
 ```
 
 In `.env`, before starting:
@@ -99,6 +101,9 @@ In `.env`, before starting:
   `TELEGRAM_WEBHOOK_SECRET` and `TELEGRAM_LINK_CODE`), or WhatsApp ([Green-API setup](docs/configuration.md#whatsapp)).
 - An AI provider: `SIFT_AI` and its key (see below).
 
+This pulls the published image (`ghcr.io/webshark/siftlater`, for x86-64 machines). On an ARM machine such as a
+Raspberry Pi, or to run code you changed, add `--build` and it is built from this folder instead.
+
 Changed `.env` later? Run `docker compose up -d` again; it restarts what uses it and keeps your data.
 
 The site is at http://localhost:3000, open to this machine only (`SIFT_PORT` picks another port). Sign-in needs
@@ -107,7 +112,8 @@ Telegram and WhatsApp must reach the site over https, so put it behind a reverse
 tunnel (Cloudflare Tunnel), set `SITE_URL` to that address, and press **Connect** under **Chat webhooks** in
 Settings. For the AI, set `SIFT_AI` and its key (`AI_GATEWAY_API_KEY` for the gateway), or point `OLLAMA_URL`
 at a model on your own machine. The database lives in the `db` volume; `docker compose down -v` deletes it.
-To update: `git pull && docker compose up -d --build` (the tables are updated before the site starts).
+To update: `git pull && docker compose pull && docker compose up -d`, or `git pull && docker compose up -d --build`
+if you build your own (the tables are updated before the site starts).
 
 ## What it does
 

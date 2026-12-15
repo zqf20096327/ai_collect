@@ -61,7 +61,7 @@ A night looks like this (example):
 
 ```text
 ☾ sleepytoken v1.1.0
-until Wed 07:30 · results in ~/sleepytoken/2026-12-08
+23:41 → 07:30 (7h 49m) · 90m/run · max 6 tasks · results in ~/sleepytoken/2026-12-08 · Ctrl-C stops and still writes the report
   claude   ············ no usage report · runs until claude says stop
   codex    ███████░░░░░  56% left · resets 01:40 · week 93% left
   gemini   ············ no usage report · runs until gemini says stop
@@ -69,7 +69,7 @@ until Wed 07:30 · results in ~/sleepytoken/2026-12-08
 ▸ claude is reading the ideas and choosing tonight's work
 ✓ picked grok-adapter · build · came up in 3 sessions and your ideas.md this week
 ✓ picked usage-limits-research · research · you said "look into this later" twice
-23:41 claude   ▸ grilling grok-adapter
+23:41 claude   ▸ grilling · 7h 49m left grok-adapter
 23:52 claude   ✓ SPEC.md grok-adapter
 02:14 claude   ☾ hit its limit · back at 03:00 · grok-adapter goes back in the queue
 02:14 claude   ⤓ saved grok-adapter · 6 files changed, 241 insertions(+)
@@ -126,7 +126,7 @@ Every agent installed on your `PATH` takes part. Each one runs headless, in the 
 | Codex | `codex exec --sandbox workspace-write` | its session files: 5-hour and weekly windows, used percent and reset time |
 | Gemini CLI | `gemini --approval-mode yolo` | its quota message; with `daily_requests` set, an estimate from the replies in its session files over the last 24 hours (it stores no quota itself) |
 | Antigravity CLI (`agy`) | `agy -p --mode accept-edits --sandbox`, `proceed-in-sandbox`, `git push`, `gh` and publishing denied | `agy usage --json`: 5-hour and weekly windows, remaining percent and reset time |
-| Grok CLI | `grok --prompt` | its limit message |
+| Grok CLI | `grok -p` | its limit message |
 | Cursor | `cursor-agent -p --force` | its limit message |
 | Copilot CLI | `copilot -p --allow-all-tools`, `git push` denied | its limit message |
 | OpenCode, Qwen Code, Droid, Amp, Goose, Crush, Aider | their headless modes | their limit messages |
@@ -153,6 +153,14 @@ its notes, and the agent comes back when its window resets, if that is before yo
 By default, Markdown discovery also checks Obsidian's local vault registry for vaults outside the
 usual notes folders. Set `sources.markdown` to a list of folders to choose the Markdown roots
 yourself.
+
+OpenCode sessions are read from its database, `opencode.db` in its data folder
+(`~/.local/share/opencode`, or `$XDG_DATA_HOME/opencode`), from the database `OPENCODE_DB` names,
+from the one `opencode debug paths db` reports, and from the `opencode-<channel>.db` of other release
+channels, as well as from the `storage` files of OpenCode before 1.2. The database is opened
+read-only with the SQLite built into sleepytoken, so `sqlite3` is not needed. Subagent sessions,
+archived sessions, and the messages a fork copied from its parent are skipped. `sleepytoken config`
+names each database it will read.
 
 Mining happens on your machine. Before ideas go to the picking agent, keys, tokens, passwords and
 email addresses are replaced with `[redacted]`, and only short snippets are sent. An idea that came up
@@ -182,14 +190,16 @@ next night (`sleepytoken pin "continue <folder>"`), or throw it away.
 
 | Command | Does |
 | --- | --- |
-| `sleepytoken run [prompt]` | the night: `--until 07:30` or `--for 6h` (or `1h30m`), `--agents claude,codex`, `--max-tasks 6`, `--run-minutes 60` (longest single agent run, instead of `run_minutes`), `--reserve 20` (keep 20% for the morning on agents that report usage), `--dry-run` |
+| `sleepytoken run [prompt]` | the night: `--until 07:30` or `--for 6h` (or `1h30m`), `--agents claude,codex`, `--max-tasks 6`, `--run-minutes 60` (longest single agent run, instead of `run_minutes`), `--reserve 20` (keep 20% for the morning on agents that report usage), `--at 23:30` (start later, keeping the machine awake until then), `--out ~/nights` (where this night's folders go, instead of `out` in the config), `--dry-run` |
 | `sleepytoken ideas` | the ranked ideas (`--json`, `--limit`) |
 | `sleepytoken status` | every known agent, whether it is installed, and its budget (`--json`) |
 | `sleepytoken pin <text>` | queue something for the next night |
-| `sleepytoken report` | the latest morning report (`--json`) |
-| `sleepytoken replay` | play a night back in a few seconds (`--seconds 20`), made for screen recordings |
+| `sleepytoken report [night]` | the latest morning report, or the one of a night folder like `sleepytoken report ~/sleepytoken/2026-12-08` (`--json`) |
+| `sleepytoken replay [night]` | play the latest night, or a night folder like `sleepytoken replay ~/sleepytoken/2026-12-08`, back in a few seconds (`--seconds 20`), made for screen recordings |
 | `sleepytoken init` | create a starter `~/.sleepytoken/config.toml` tailored to installed agents (`--yes` for no questions, `--force` to overwrite) |
 | `sleepytoken config` | validate and print the active configuration |
+
+Add `--config <file>` to any command to use a config file other than `~/.sleepytoken/config.toml`.
 
 ## Config
 
@@ -219,10 +229,22 @@ repos = ["~/code"]              # where your repositories are
 enabled = false                 # skip an agent
 daily_requests = 1000           # or give Gemini your account's daily request limit, so `status` can show what is left
 
+[agents.codex]
+reserve_percent = 20            # keep 20% for the morning (agents with usage; 0 = off)
+
 [agents.mine]                   # any other agent
 command = ["my-agent", "--yes", "{prompt}"]
 limit_patterns = ["out of credits"]
+sessions = ["~/.my-agent/sessions"]  # replaces the built-in folders (.jsonl, .json, .zst)
 ```
+
+sleepytoken keeps these files in `~/.sleepytoken`:
+
+- `config.toml`: the file above.
+- `queue.md`: the tasks you pin with `sleepytoken pin`. The next night takes them and empties the file.
+- `history.json`: the last 100 finished ideas, so they are not picked again.
+
+Set `SLEEPYTOKEN_HOME=/some/folder` to move that whole folder instead, for example to keep a second setup apart.
 
 ## Safety
 

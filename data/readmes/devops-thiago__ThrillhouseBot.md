@@ -249,6 +249,7 @@ Fill in `.env`:
 | `GITHUB_WEBHOOK_SECRET` | The webhook secret you set |
 | `GITHUB_CLIENT_ID` | App settings → Identifying and authorizing users |
 | `GITHUB_CLIENT_SECRET` | App settings → Identifying and authorizing users |
+| `DASHBOARD_SESSION_KEY` | Generate one with `openssl rand -base64 32`. Required whenever `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` are both set |
 | `AI_API_KEY` | Your AI provider's API key |
 
 ### 3. Start the bot
@@ -314,6 +315,11 @@ Create the GitHub App before starting the bot; its credentials go in `.env`.
      | java scripts/GenEnv.java --host <your-host>
    ```
 
+   The script also writes a new random `DASHBOARD_SESSION_KEY`, which dashboard
+   login needs, and leaves `AI_API_KEY` and `DB_PASSWORD` for you to fill in. It
+   overwrites an existing `.env`, so running it again on a bot in use rotates
+   the key and signs every dashboard user out.
+
    For an app registered on another GitHub address, ask that GitHub for the
    conversion and pass its web address, so the `.env` gets `GITHUB_URL`
    (`gh` must be signed in there: `gh auth login --hostname <github-host>`).
@@ -378,6 +384,7 @@ boot while it is on.
 | `GITHUB_WEBHOOK_SECRET` | The GitHub App's webhook secret, used to check each delivery's HMAC signature. Required. Use a long random value; one shorter than 16 characters logs a warning at start. | _(none)_ |
 | `GITHUB_CLIENT_ID` | OAuth client ID for dashboard login, from the GitHub App's settings. Leave it and `GITHUB_CLIENT_SECRET` unset to disable login. | _(none)_ |
 | `GITHUB_CLIENT_SECRET` | OAuth client secret for dashboard login, from the GitHub App's settings. | _(none)_ |
+| `DASHBOARD_SESSION_KEY` | Base64 of a 32-byte key used to encrypt at rest the GitHub token each dashboard login holds and the session id inside a WebSocket ticket. Required while dashboard OAuth login is enabled (`GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` are set); generate one with `openssl rand -base64 32`. Rotating it signs every user out at their next request; rotate it on every replica together, in one step, so no replica is left reading sessions with an old key. | _(none)_ |
 | `DASHBOARD_URL` | Public dashboard URL, used for the OAuth callback and the session links posted to GitHub and in notifications. While it is unset or names a loopback or unspecified host, no session link is posted. | `http://localhost:8080` |
 | `DATABASE_URL` | JDBC URL of the production database (`jdbc:postgresql://db:5432/thrillhouse` in Docker Compose). | `%prod`: `jdbc:postgresql://localhost:5432/thrillhouse` |
 | `REVIEW_CI_GATING` | How CI affects approval: `strict` holds approval while required CI is pending, failing or unreadable; `warn` approves and notes the CI state; `off` ignores CI. See [CI gating](https://github.com/devops-thiago/ThrillhouseBot#ci-gating). | `strict` |
@@ -1580,16 +1587,4 @@ the diff does not show all of it, and when it cannot be read there, only the
 lines the diff shows are checked.
 
 An open finding from an earlier review is held to the same rule on every later
-review. When it matches, it is closed as `resolved` with that reason, its
-review thread is resolved, and the counts drop; it is not closed or counted
-again. A finding a maintainer replied to on its thread, cleared or declined
-keeps the state that gives it; here a reply or directive from anyone whose
-association could give them write access counts even when the bot could not
-confirm it, and nothing is closed this way when the review threads could not
-all be read. A clear or decline in the PR conversation counts only when the
-review read it: one past the conversation read limit, or in a conversation that
-could not be read, does not stop the close. More conditions apply to such a
-finding: no line it reads, its own included, may give a credential a value from
-a command or an expression the check does not follow, such as
-`${{ inputs.X }}`; its line is read only when its file is unchanged since the review that
-raised it, or when the lines its suggestion quotes stand o
+review. When it matches, it is closed as `reso

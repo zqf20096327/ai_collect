@@ -13,6 +13,16 @@ inference, and exposes an OpenAI-compatible API.
 
 ## Updates
 
+- **December 14, 2026 · Serving plans (`--plan`), activation quantization (`--act`), unified `--consensus`, and native Windows support.**
+  Added `--plan exact|balanced|fast|max-speed`, `--act auto|i8|fp8|none`,
+  lossless MTP draft quantization, and automatic free-VRAM KV sizing across
+  Dondon, Chimachima, and Dokidoki (exact BF16 KV cache only; up to `+32%`
+  prefill and `+55%` batched MTP decode on RTX PRO 6000). Updated `--consensus`
+  with a unified zero-execution selector for coding and long HTML artifacts, and
+  added experimental native Windows x86-64 support (`install.ps1`).
+  [8k/64k benchmarks](speed.md#gpu-pro-6000-1-qwen4-actquant) ·
+  [Consensus results](consensus.md) ·
+  [Windows guide](docs/windows.md)
 - **December 9, 2026 · Nanbeige4.3-3B (`nanbeige` looped transformer) and `--tensor-parallel-size`.**
   Added native serving for [`Nanbeige/Nanbeige4.3-3B`](https://huggingface.co/Nanbeige/Nanbeige4.3-3B)
   (BF16, stock GGML, and kaiPTQ ITQ/`itqvocab`, `262k` context) with custom
@@ -188,6 +198,8 @@ bash install.sh
 ~/.local/bin/kaillm doctor
 ```
 
+**Native Windows (x86-64, experimental):** See [docs/windows.md](docs/windows.md) for prerequisites (CUDA 13 Toolkit, Visual Studio Build Tools, native Windows vLLM wheel) and PowerShell installation via `powershell -ExecutionPolicy Bypass -File .\install.ps1`.
+
 The installer prepares an isolated Python 3.12 environment for the checked-out
 source. The first server start may take several minutes to prepare kernels
 and CUDA graphs. The launcher lives at `~/.local/bin/kaillm`.
@@ -269,6 +281,32 @@ the box without `--ple`, and `--ple` / `KAILLM_QWEN4_PLE` overrides shard 2 if
 set. Reasoning (`--reasoning-parser qwen3`) and tool calling
 (`--enable-auto-tool-choice --tool-call-parser qwen3_xml`) are enabled by
 default for the GGUF's Qwen4 chat template.
+
+### Serving plans and dynamic activation quantization (`--plan`, `--act`)
+
+Pass `--plan exact|balanced|fast|max-speed` (or explicit `--act auto|i8|fp8|none`)
+to `kaillm serve` to tune speed vs. exactness across Ampere, Hopper, and
+Blackwell GPUs while always keeping an **exact BF16 KV cache** (no KV cache
+quantization) and automatic free-VRAM KV sizing:
+
+- **`--plan exact` (default):** Untouched BF16/FP16 activations across all layers.
+- **`--plan balanced`:** Universal `sm_80+` near-lossless 8-bit sweet spot —
+  fused `i8_row` MoE (Dondon), `int8_row` + `DECODE_ROWS=1536` (Chimachima),
+  MoE-only `i8_moe` (Dokidoki), smooth post-RMSNorm `prenorm` FP8 dense on
+  `sm_89+` (`+0.0009` `voxel` KL delta), and lossless MTP draft quantization
+  (`0.0000 KL`, freeing `~1.9 GB` BF16 MTP weights). On RTX PRO 6000 (`8k/64k`,
+  exact BF16 KV), delivers `+16%–32%` `PP8k`, `+6%–11%` `8k`/`64k` B=1 MTP
+  decode, and `+30%–55%` `8k` B=32 MTP decode.
+- **`--plan fast` (`--plan speed`):** Peak 8-bit throughput per GPU architecture
+  (`MIN_R=256` on Blackwell Dondon, `fp8_row` on Hopper/Ada, safe INT8 fallback
+  on Ampere).
+- **`--plan max-speed` (`--plan ultra`):** `--plan fast` plus `--trust-me-bro 1`.
+
+```bash
+# Balanced 8-bit activation quant + lossless MTP quant (exact BF16 KV, auto KV sizing)
+kaillm serve /path/to/Qwen4-35B-A3B-dondon-Q3_K_S.gguf --ple /path/to/engram.gguf_file --plan balanced
+```
+See the [verified 8k/64k plain & MTP tables](speed.md#gpu-pro-6000-1-qwen4-actquant).
 
 ### Speculative decoding
 
@@ -368,17 +406,18 @@ exact-copy prose recall moves from `100%` (Exact / L1) to `76.6%` (L2) and
 
 Pass `--consensus [N]` (default `N=5`) to `kaillm serve` to fan out each
 `/v1/chat/completions` request into `N` diverse parallel streams in a single
-batched GPU pass (sharing prompt prefill and working alongside `--dspark`),
-returning one selected answer via confidence-weighted voting (structured/MC
-outputs) or AST-guarded code MBR (code/open-ended outputs). This feature is
-**experimental** and has **not been tested with an external standardized
-benchmark or agent harness**; see **[consensus.md](consensus.md)** for full
-details, flags, caveats, and all GPQA Diamond (`N=75`), SciCode 10%, and
-LiveCodeBench 10% results.
+batched GPU pass (sharing prompt prefill and working alongside `--dspark`/MTP),
+returning one selected answer via a unified zero-execution selector (confidence-weighted
+voting for structured/MC outputs, AST-guarded code MBR for coding, and static
+HTML/WebGL hygiene + framing selection for long HTML artifacts). On Qwen4-35B-A3B
+LiveCodeBench `v6` (`175` problems, zero execution), `--consensus` lifts BF16
+`76.57% → 85.14%` (`+8.57 pp` at `N=8`) and 8 GB `dondon` `54.29% → 60.57%`
+(`+6.29 pp` already at `N=2`), with `6/6` clean 3D Voxel HTML scenes. See
+**[consensus.md](consensus.md)** for full details, flags, and caveats.
 
 ```bash
-kaillm serve /path/to/Inkling-2-Mini-dondon-Q2_K_XXS.gguf --max-model-len 49152 \
-  --consensus 5 --dspark /path/to/dspark-Inkling-2-Mini-Q8_0.gguf
+kaillm serve /path/to/Qwen4-35B-A3B-dondon-IQ2_XXS.gguf \
+  --ple /path/to/Qwen4-35B-A3B-engram-IQ4_NL.gguf_file --consensus 2
 ```
 
 ### Inkling chat parsers, auto-KV sizing, and prefix caching

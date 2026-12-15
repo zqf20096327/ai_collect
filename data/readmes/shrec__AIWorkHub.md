@@ -264,15 +264,12 @@ inherit the manager's launch capability.
 - **semantic-edit-historical-cap-boundary**: historical capped a/b observation at 20k/200k ops shows a 29.329% reduction; this is a capped historical sample, not eligible as a live guarantee.
 - **context-bundle-v2-structural-only**: structural-only validation; live fleet remeasurement pending.
 
-## What's new in 0.13.34
+## What's new in 0.13.36
 
-- Workers waste fewer runs: they learn before they exit that a neighbour test is red or a module is over its line limit, and a broken card is reported in one call instead of worked around.
-- Accept is faster again: results whose inputs did not change are reused, only affected neighbour tests re-run, and heavy runs are admitted by measured host load and priority.
-- Long manager chats stay lean: rotate with explicit keep and drop notes, close finished topics, and get a bounded brief back after a compaction.
-- Source Graph indexes CMake, links SQL in JSON templates and call literals across languages, and searches bodies with a bounded regular expression.
-- Rework loses less: a Claude rework resumes its earlier session, a reject can amend immutable inputs and host commands, and replays survive base drift and cleanup.
-- Safer gates: protected paths need a literal grant, hidden Unicode is refused, and `deny_read` globs and a private-name guard keep denied content out of the stores.
-- The dashboard connects sooner, recovers from an extension-host restart and shows what a processing card is doing.
+- The idle MCP server no longer burns CPU: the storage janitor's reviewer check was rebuilt for every finished request and re-read the process ledger each time; it is now built once per sweep, from an estimated 730 CPU-seconds per sweep to about 0.2 s on a repository with about 6,000 finished requests.
+- Fewer wasted worker rounds: the exit preflight rehearses ruff, `git diff --check` and the OS-dependency boundary ratchet before the worker exits, a base-green neighbour test is amended into the card once, and a module near its size ceiling gets a sibling destination at create time.
+- Faster, more precise test selection: accept uses the test-impact lane instead of falling back on every card, one unsettled test file no longer forces the full suite, and conftest fan-out follows import-time edges only.
+- Correct failure triage: failing test ids come from the full output stream, not a truncated tail, so a red base is reported as environment-blocked instead of sent back to the worker, and Linux validation no longer turns red when tests write to `/tmp`.
 - The full release history is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Documentation

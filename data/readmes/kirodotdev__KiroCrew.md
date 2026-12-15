@@ -48,9 +48,11 @@
 
 You choose how to run Kiro Crew: the desktop app with automatic updates, a
 one-line install on your machine or a remote host, the Docker image for
-always-on servers, or a build from source. The default agent runs on
-`kiro-cli`, which you install and sign in to separately. First launch checks
-that prerequisite and links to the official setup guide when it is missing.
+always-on servers, or a build from source. The default agent runs on KAS,
+Kiro's agent engine, either on Kiro Crew's own bundled copy of the engine or
+through `kiro-cli`; `kirocrew doctor` names the route this host uses. First
+launch checks for `kiro-cli` and links to the official setup guide when it is
+missing.
 
 ### App downloads
 
@@ -120,9 +122,10 @@ model.
 ### Build from source
 
 macOS and Linux require Python 3.12+, Node.js 22.12+ (24 LTS recommended), and
-npm. The default ACP backend also requires
-[`kiro-cli`](https://kiro.dev/docs/cli/): install it on the Gateway host and run
-`kiro-cli login` before using that backend. Other verified ACP harnesses have
+npm. The default KAS backend runs on Kiro Crew's own bundled engine or through
+[`kiro-cli`](https://kiro.dev/docs/cli/)'s relay; the Kiro CLI backend
+(`agent.acp_backend: kiro`) requires `kiro-cli` on the Gateway host, signed in
+with `kiro-cli login`. Other verified ACP harnesses have
 their own prerequisites in the [install guide](docs/guides/install.md). Windows
 is supported through a native source install; follow the
 [Windows guide](docs/guides/windows-install.md) instead of the shell steps below.
@@ -886,5 +889,4 @@ make this tool possible:
 <a href="https://github.com/harking" title="George Montana Harkin"><img src="https://github.com/harking.png?size=64" width="64" height="64" alt="George Montana Harkin" /></a>
 <a href="https://github.com/harpreetmultani1994" title="Harpreet Singh"><img src="https://github.com/harpreetmultani1994.png?size=64" width="64" height="64" alt="Harpreet Singh" /></a>
 <a href="https://github.com/harshakshit" title="Harsh Akshit"><img src="https://github.com/harshakshit.png?size=64" width="64" height="64" alt="Harsh Akshit" /></a>
-<a href="https://github.com/harter-genesys" title="harter-genesys"><img src="https://github.com/harter-genesys.png?size=64" width="64" height="64" alt="harter-genesys" /></a>
-<a href="https://github.com/hazlijohar95" title="Hazli Johar"><img src="https://github.com/hazlijoh
+<a href="https://github.com/harter-genesys" title="harter-genesys"><img src="https://github.com/ha

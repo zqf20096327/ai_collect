@@ -781,6 +781,9 @@ Which tools are registered. The admin tools (set_credentials, get_status, use_in
 | `SN_CODESEARCH` | no | `false` | 1.1.0 | Opt in to the Code Search API (`sn_codesearch`) for `servicenow_search_code` (FT-7). When `true` and the plugin is active it replaces the LIKE iteration; falls back to LIKE on any failure. |
 | `SN_EXPERIMENTAL_TASKS` | no | `0` | next | M-9, **experimental**: `1` adds an optional `run_as_task:true` argument to `snapshot_instance`, `compare_instances`, `run_atf`, `check_code_health`, `document_app`, `document_instance` and `query_table` (`format:"file"` only). Such a call returns an MCP task handle at once (`_meta["io.modelcontextprotocol/related-task"]`); the client polls `tasks/get`, reads `tasks/result` (kept 1 h, redacted) or stops it with `tasks/cancel`. Off: schemas unchanged. Built on the SDK's experimental task API. |
 | `SN_MCP_APPS` | no | `0` | next | N-50, MCP Apps (SEP-1865): `1` registers four self-contained `ui://servicenow-mcp/…` HTML views (`text/html;profile=mcp-app`: plan diff, Mermaid diagram, flow explainer, UI Builder page tree) and links the write tools with `apply`, the Mermaid generators, `explain_flow` and `explain_ui_experience` to them through `_meta.ui.resourceUri` — only for a client that advertises the `io.modelcontextprotocol/ui` extension. The views render the tool's own result (no network: a strict CSP in the document and an empty `_meta.ui.csp` on the resource). Off: `tools/list`, resources and every result unchanged. |
+| `SN_CSP` | no | `0` | next | N-165, Craft Sharing Protocol (CSP 0.19.0), read-only: `1` registers `servicenow_search_crafts` and `servicenow_get_craft` over the local stores in `SN_CSP_STORES`. Every revision is verified (manifest digest, file hashes, Craft index history); a Craft's text reaches the agent only after the user approves that exact revision digest through an elicitation prompt. No network, no CSP backend or CLI. Off: `tools/list` and every result unchanged. |
+| `SN_CSP_STORES` | no | — | next | N-165: comma-separated CSP stores in the standard file layout (a folder holding `.csp_store/`): an absolute path or `csp+file:///` URI, or `<csp+https store URI>=<absolute path>` for a local Git checkout of a hosted store (its `csp_store.json` must name that URI). Listing a store is the trust decision; the server only reads it. |
+| `SN_CSP_STATE_FILE` | no | `$XDG_CONFIG_HOME/servicenow-mcp-ai/csp-state.json` | next | N-165: where the CSP client keeps the last accepted Craft index entry per store and Craft (rollback detection, known revocations) and the user's audit approvals, each bound to one revision digest. Written with mode 0600. |
 | `SN_LEGACY_TOOL_NAMES` | no | `0` | next | M-7 (B2), **deprecated bridge for one minor cycle**: every tool name renamed by the v3 naming convention is an alias of its new name — it dispatches to the new tool, accepts the old parameter names, and logs a one-time deprecation warning. Off (the default): the aliases still answer `tools/call` but are left out of `tools/list`. `1` also lists them and accepts the old parameter names on the new tool names. See the rename table in the README. |
 
 #### Access policy and write safety
@@ -1254,25 +1257,4 @@ _Generated from `TOOL_RENAMES` in `src/mcp/naming.ts` — run
 | `servicenow_list_atf_tests`        | `servicenow_list_atf`                  | Merged with list_atf_suites (kind: test). |
 | `servicenow_ops_read`              | `servicenow_read_ops`                  | Noun before verb.                         |
 | `servicenow_run_atf_suite`         | `servicenow_run_atf`                   | Merged with run_atf_test (kind: suite).   |
-| `servicenow_run_atf_test`          | `servicenow_run_atf`                   | Merged with run_atf_suite (kind: test).   |
-| `servicenow_table_logic`           | `servicenow_describe_table_logic`      | No verb.                                  |
-
-<!-- GENERATED:TOOL-RENAMES:END -->
-
-A 2.x client keeps working: every old name still answers `tools/call` as a
-hidden, deprecated alias of its new tool and accepts the old parameter names,
-at no `tools/list` cost. Set `SN_LEGACY_TOOL_NAMES=1` for one minor release to
-also list the aliases in `tools/list` and accept the old parameter names (`attachment_sys_id`, `item_sys_id`,
-`catalog_sys_id`, `test_sys_id`, `suite_sys_id`, `staging_table`, `fields` as
-a write payload, `attributes`) are accepted. Each use logs one deprecation
-warning. The tool manifest lists the renames (`toolRenames`) and each tool's
-accepted aliases.
-
-To keep every 2.x default while you migrate, set `SN_COMPAT=2`: unset
-settings then behave as in 2.x (protected tables writable, no plan token,
-unmapped batch rows allowed, old names listed, the `core` package set). An
-explicit setting still wins.
-
-### Tool packages
-
-Tools are grouped into packages so you can e
+| `servicenow_run_atf_test`  

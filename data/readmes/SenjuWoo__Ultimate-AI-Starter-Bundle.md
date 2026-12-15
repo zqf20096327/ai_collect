@@ -1,5 +1,5 @@
-<!-- Ultimate AI Starter Bundle v8.70.1 -->
-# Ultimate AI Starter Bundle v8.70.1
+<!-- Ultimate AI Starter Bundle v8.74.0 -->
+# Ultimate AI Starter Bundle v8.74.0
 
 <div align="center">
 
@@ -111,6 +111,9 @@ the bundle pins no version and never reimplements an owner's tools.
 - With a task table present, a small controller answers "what next" without a
   model call: `next`, `status`, `resume [--fix]`, `handoff`. Its absolute path is
   recorded in `MACHINE-MAP.md`, so it works from any project folder.
+  For a [small context window](docs/TASK-ROUTING.md#small-model-workflow), use
+  `handoff --json` for the next task and `python TOOLS/task_route.py --brief --provider hermes --stdin`
+  for matching skills and verification checks. Replace `hermes` with your app.
 - Personal preferences live in `~/.uabs/profile/PROFILE.md`; generated paths live
   in `MACHINE-MAP.md`. Neither is published.
 - Your model choices, instructions and configs are preserved; files are backed up
@@ -118,9 +121,9 @@ the bundle pins no version and never reimplements an owner's tools.
 
 ## Models
 
-The starter ships one routed default: **`openrouter/auto`** at high
-reasoning effort. One strong worker finishes more work per dollar than a cheap
-aggregator plus a planner; the MoA presets are defined but disabled. Routing sorts
+The starter ships **`deepseek/deepseek-v4.1-flash-1214`** at high
+reasoning effort for the main and advisor routes, with bulk execution on
+the free Muse model; the MoA presets are defined but disabled. Routing sorts
 by price with `require_parameters: true` and hardcodes no provider list.
 
 ```
@@ -129,7 +132,7 @@ python TOOLS/refresh-provider-routing.py --write <config>   # pin them (backup +
 ```
 
 Existing model choices are never replaced on upgrade, and there is **no fallback chain**: a silent downgrade is worse than a clear error. Shipped aliases are kept
-and documented but are not recommendations: `hermes model v4.1-flash`, `flash-1017`, `flash`,
+and documented but are not recommendations: `hermes model v4.1-flash-1214`, `v4.1-flash`, `flash-1017`, `flash`,
 `v4-pro`, `muse`, `gemini-flash`, `glm`, `grok`, `sol`, `opus`,
 `nemotron-ultra`, `nemotron-ultra-nofree`; `local` is whatever your own LM Studio
 serves, since the portable starter ships no machine-specific endpoint. Dated

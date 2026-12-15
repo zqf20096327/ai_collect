@@ -42,8 +42,8 @@ stated result through a proof ladder and answers `proved` / `refuted` /
 Caller code is **deny-by-default**: the full breadth of Sage mathematics is
 reachable, but imports, the external CAS interfaces, and the file / display /
 persistence primitives are not. The policy accepts **98.9% of SageMath's own
-438,124 documented doctest examples** (4,259 in-scope refusals, every one
-attributed to a named rule; 98.9% of 433,989 on the passagemath runtime) while
+438,124 documented doctest examples** (4,265 in-scope refusals, every one
+attributed to a named rule; 98.9% of 434,173 on the passagemath runtime) while
 refusing the rest — measured on every CI run (see [Security](#security)).
 
 Full manual: **[USAGE.md](USAGE.md)** — the tools and their parameters, how code
@@ -72,11 +72,11 @@ its own newest Python (3.15 at the time of writing), and the install fails there
 passagemath is a pip-installable, modularized SageMath. `from sage.all import *`
 and the worker run unmodified; the server detects the runtime at import and
 loads the matching security artifacts, so the deny-by-default policy is
-equivalent on both. It is pinned exactly (`passagemath-standard==10.8.15`) and
+equivalent on both. It is pinned exactly (`passagemath-standard==10.8.16`) and
 exercised by its own CI lane — the whole suite plus the doctest-corpus sweep
 against the pin — so a pin bump is verified end to end before it ships. 10.8.12
 to 10.8.14 passed that gate on first try; on 10.8.15 it caught a new CAS
-interface, which the scrub now strips
+interface, which the scrub now strips; 10.8.16 passed on first try again
 ([docs/passagemath_evaluation.md](docs/passagemath_evaluation.md)).
 macOS and Linux; native Windows support is partial, so on Windows use the
 container or WSL.
@@ -153,14 +153,18 @@ on the host; without a Sage of your own, use the `[passagemath]` extra above.
 **From conda-forge (Linux and macOS, next to conda-forge's Sage):**
 
 ```bash
-conda install -c conda-forge "sagemath-mcp>=0.10.1" sage
+conda install -c conda-forge "sagemath-mcp>=0.14.0" sage
 sagemath-mcp
 ```
 
-The version floor matters: earlier releases cannot start a worker on
+The version floor matters, and without it the solver may pick an older
+release. Releases before 0.14.0 lack two critical security fixes: caller code
+could use the PARI, GAP, Maxima and SymPy objects some offered methods return,
+and a `match` class pattern could read dunder attributes (REVIEW_ACTIONS items
+112 and 113). Releases before 0.10.1 cannot even start a worker on
 conda-forge's `sage` unless its environment is activated, which an MCP client
-does not do, and without the floor the solver may pick one. That `sage` is
-10.10, the release the security artifacts are generated from.
+does not do. That `sage` is 10.10, the release the security artifacts are
+generated from.
 
 Source install, Docker Compose, and the Kubernetes Helm chart are in
 **[USAGE.md](USAGE.md)**.

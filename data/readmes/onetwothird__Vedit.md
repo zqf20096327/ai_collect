@@ -2,12 +2,12 @@
 
 # Vedit
 
-**An open-source AI video editor for content creators. Raw footage in, finished video out.**
+**An open-source AI video editor for content creators. Raw footage in, finished video out: talks, streams, gameplay, events and vlogs.**
 
 **Not a coder? 👉 [START HERE](START_HERE.md): download, double-click to install, drag your video in. Works in English, Filipino and Taglish.**
 
 [![CI](https://github.com/onetwothird/vedit/actions/workflows/ci.yml/badge.svg)](https://github.com/onetwothird/vedit/actions/workflows/ci.yml)
-[![Python](https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FFmpeg](https://img.shields.io/badge/powered%20by-FFmpeg-007808?logo=ffmpeg&logoColor=white)](https://ffmpeg.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 [![Claude Code Skill](https://img.shields.io/badge/Claude%20Code-skill-D97757)](SKILL.md)
@@ -33,7 +33,7 @@ Editing a talking-head video takes hours of repetitive work: cutting pauses and 
 
 **Vedit automates that work.** It runs as:
 
-- **A desktop app, Vedit Studio.** Import a long video, pick the best clips, edit them with one rail of tools, export.
+- **A desktop app, Vedit Studio.** Choose what you are making (nine ways to start), import a long video, pick the best clips, edit them with one rail of tools, export. Each way to start has a short tour and sample works.
 - **A command-line tool.** One command turns a raw recording into a platform-ready video.
 - **A [Claude Code](https://docs.claude.com/en/docs/claude-code) skill.** Claude reads the word-level transcript, looks at frames from the video, and makes editorial decisions: picking the hook, removing tangents, choosing the best moments for Shorts. Then it renders the result.
 
@@ -45,6 +45,11 @@ Every edit is stored as a plain JSON file (`edl.json`, an *edit decision list*).
 
 ## Features
 
+### Highlights
+- **Speech highlights.** Finds the 20 to 90 second moments worth posting in a talk, podcast, webinar or sermon, with the reason each was picked.
+- **Game and event highlights.** For footage where speech is not the signal, it scores every second for loud bursts, fast motion and scene cuts (and excited commentary when there is a transcript), then keeps the best 15 to 60 second peaks. It works offline, for any game, with no AI key.
+- **Category suggestion.** After a first look at your video, Vedit suggests the category that fits (talk, game or event). It is a prompt with one button, never automatic.
+
 ### Editing
 - **Smart cuts.** Removes dead air, filler words (*um*, *uh*) and flubbed takes, keeping the final take. Cuts are word-accurate, so a word is never cut in half.
 - **Jump-cut masking.** Alternating punch-in zooms hide cuts in single-camera footage.
@@ -54,6 +59,7 @@ Every edit is stored as a plain JSON file (`edl.json`, an *edit decision list*).
 - **Motion and color.** Ken Burns zoom and pan, speed ramps, fades, color adjustment, 3D LUTs.
 - **Transitions.** Crossfade or whip between cuts, centred on each cut so the clip keeps its length.
 - **B-roll suggestions.** Finds the moments the transcript names a thing or place and matching photos or clips in a folder.
+- **B-roll modes.** Each layer is a *Cover* (full screen over the video), a *Small window* (a corner, the default for new drops) or an *Insert* (the main video pauses, the b-roll plays full screen with its own sound, then the video continues; captions and chapters shift to match).
 
 ### Captions
 - Animated word-by-word captions (`pop`, `box`, `karaoke`, `emoji`) or standard subtitles (`clean`)
@@ -98,7 +104,7 @@ Every edit is stored as a plain JSON file (`edl.json`, an *edit decision list*).
 
 | Requirement | Notes |
 |---|---|
-| Python 3.9+ | |
+| Python 3.10+ | |
 | FFmpeg | Must include `libass` (standard builds do) |
 | *Optional:* NVIDIA GPU | Used automatically for transcription and the preview copy (NVENC). PyTorch is not needed. On Windows also run `pip install nvidia-cublas-cu12 nvidia-cudnn-cu12` (or point `VEDIT_CUDA` at a folder with `cublas64_12.dll` and `cudnn64_9.dll`). Set `VEDIT_DEVICE=cpu` to turn the GPU off |
 | *Optional:* `OPENAI_API_KEY` / `ELEVENLABS_API_KEY` | Premium voices in story mode |
@@ -235,20 +241,27 @@ Claude analyzes the footage, drafts and refines the edit, renders a preview, che
 
 Vedit Studio is the same engine with a screen: drop in a long video, pick the best moments, edit each clip, export.
 
-Start from Home with one of five things to make:
+Start from Home with one of nine things to make. Each card has a **Tour and samples** link: three short steps and three
+sample works, so you know what to expect before you start. Not sure? **Choose a video** and Vedit suggests the category.
 
-- **Clip a long video.** A podcast, stream or interview becomes many 20 to 90 second clips (the steps below).
-- **Edit a vlog.** The whole video, tidied: dead air, filler words and retakes cut, clean captions, its own shape
-  (16:9 for a landscape video). Import goes straight to Edit.
-- **Quick Reel / Short.** One phone video as a fast vertical cut with pop-up captions, for Reels, Shorts or TikTok.
-- **Photos + script → Reel.** Put photos and clips in order and write what the narrator says over each (one caption
-  per line). Pick the shape, caption style, voice and optional music, then **Make video**: Vedit records the narration
-  with a free neural voice (this needs the internet the first time), animates the photos, adds the captions and saves
-  the video to `Videos\Vedit` (or the folder chosen in Settings). A clip can keep its own sound instead; its words
-  become the captions. Stories are saved as you type and listed under Recent projects.
-- **Batch & automate.** Add many videos at once, choose clips, a vlog or a Quick Reel for each, and Vedit analyses them
-  one after another and exports the results as each one finishes (or leaves them for you to review). You can leave
-  the screen while it works; every video also appears under Recent projects.
+| Card | What it does |
+|---|---|
+| **Clip a long video** | A podcast, stream or interview becomes many 20 to 90 second clips (the steps below). |
+| **Game highlights** | Finds the biggest moments in gameplay from loud bursts, fast action and big reactions. No speech needed. |
+| **Tutorial or screen recording** | One clean video: dead air and mistakes cut, zooms off so text stays readable, chapters and captions. |
+| **Webinar, class or sermon** | Short clips of complete thoughts from a long talk, ready to share. |
+| **Event or sports recap** | The best moments of a wedding, trip, match or party, from cheers, movement and scene changes. |
+| **Edit a vlog** | The whole video, tidied: dead air, filler words and retakes cut, clean captions, its own shape (16:9 for a landscape video). Import goes straight to Edit. |
+| **Quick Reel / Short** | One phone video as a fast vertical cut with pop-up captions, for Reels, Shorts or TikTok. |
+| **Photos + script to Reel** | Put photos and clips in order and write what the narrator says over each. Pick the shape, caption style, voice and optional music, then **Make video**: Vedit records the narration with a free neural voice (needs the internet the first time), animates the photos, adds captions and saves the video to `Videos\Vedit` (or the folder chosen in Settings). A clip can keep its own sound instead. Stories are saved as you type. |
+| **Batch & automate** | Add many videos at once, choose a type for each, and Vedit analyses them one after another and exports as each finishes. You can leave the screen while it works. |
+
+The look is one minimal design in two themes, dark and light, switched with the toggle.
+
+**Guided tours.** Every screen (sign in, Home, Import, Pick, Edit, Export, Settings, Batch, Story) plays a short tour the
+first time you open it: a pixel cursor glides to each part and says what it is for, in words that fit the category you
+chose. The **Tour** button in the top bar plays it again, and **Settings > General > Guided tours** turns the automatic
+tours off or replays them all.
 
 <img src="docs/images/home.png" alt="The Vedit Studio welcome screen: a podcast cut into three vertical clips, next to sign-in" width="800">
 
@@ -265,9 +278,9 @@ Start from Home with one of five things to make:
    | Transcript | Click a word to cut it or fix its spelling; crossed-out words are removed |
    | Captions | Style, font, size, all caps, exact words at a time, text and highlight colour, outline, shadow, word bounce, position; Reset look |
    | Text | Add text at the playhead, type it, place it top, middle or bottom, copy or delete it |
-   | B-roll | A photo or video over the clip, full screen or in a corner, with a fade. **Suggest b-roll** finds the moments the clip names a thing or place and the photos or videos in a folder you pick that show it (by file name, and by meaning with an AI key; only the words and file names are sent) |
+   | B-roll | A photo or video over the clip as a cover, a small window or an insert that pauses the main video, with a fade. **Suggest b-roll** finds the moments the clip names a thing or place and the photos or videos in a folder you pick that show it (by file name, and by meaning with an AI key; only the words and file names are sent) |
    | Sound | Loudness, voice polish, noise reduction, background music |
-   | Framing | Shape (9:16, 1:1, 4:5, 16:9), face tracking, zoom |
+   | Framing | Shape (9:16, 1:1, 4:5, 16:9 or your own, from 1:3 to 3:1), resolution (480p to 4K), face tracking, zoom, where the picture sits, crop or blur or pad |
    | Color | Brightness, contrast, saturation, sharpen, vignette |
    | Speed | 1× to 2×; voices keep their pitch, captions and layers stay on their words |
    | Transition | Cut, crossfade or whip between kept pieces, with a length; shown in the export |
@@ -299,7 +312,7 @@ never reads your files, so use it to try the screens, not to edit your videos.
 ### Building the installer
 
 Vedit Studio ships as one Windows installer (NSIS) with the engine and FFmpeg inside, so the people who install it
-need nothing else. From the repo root, on Windows with Python 3.10+, Node 20+ and Rust:
+need nothing else. From the repo root, on Windows with Python 3.10+, Node 22+ and Rust:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File packaging\build_installer.ps1
@@ -316,6 +329,32 @@ without it, installed copies can't be updated. A release uploads the setup `.exe
 GitHub Releases, where the app checks for updates.
 
 FFmpeg is a separate program under its own license, shipped beside the app with its license file.
+
+#### Sign-in and sync with the website
+
+Two optional build settings, read from `app/.env.local` or the environment when the installer is built (copy
+`app/.env.example` to start):
+
+- `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`: sign-in with a Vedit account (Supabase). Only the
+  publishable key belongs here; it ships inside the app.
+- `VITE_CLOUD_URL`: the website's cloud engine, `https://<workspace>--vedit-engine-api.modal.run` (the address
+  `modal deploy cloud/modal_app.py` prints). With it, a signed-in app keeps its projects in step with the website.
+  Without it there is no sync and the app works on its own.
+
+With `VITE_CLOUD_URL` set, `build_installer.ps1` also narrows the app's security policy (CSP) from every
+`*.modal.run` address to that one engine (`npm run csp:desktop` writes `app/src-tauri/tauri.cloud.conf.json`, which
+`tauri build --config` merges in). The cloud engine must list `http://tauri.localhost` in `VEDIT_ORIGINS` for the
+app to reach it (`cloud/README.md`, step 4).
+
+## Website
+
+The same app also runs in the browser at the Vedit website: sign in, upload a video, and the cloud engine does the
+work. It is the web build of `app/` (`npm run build:web`, `VITE_ENGINE=cloud`) on Vercel, the engine in
+`cloud/modal_app.py` on Modal, uploads and downloads in Cloudflare R2, and accounts and monthly minutes in Supabase
+(`cloud/supabase/001_usage.sql`). Videos and finished clips are removed 7 days after a project was last used.
+
+To put it online, follow [`cloud/README.md`](cloud/README.md): the accounts, keys, deploy, a live check
+(`cloud/smoke.py`) and the Vercel project, in order.
 
 ## Presets
 
@@ -435,6 +474,7 @@ vedit/
 │   ├── studio_projects.py saved projects
 │   ├── studio_stories.py  story projects for the app
 │   ├── engine_entry.py    entry point of the packaged engine
+│   ├── cloud_*.py         the website's engine: settings, sign-in, R2 storage, monthly minutes, jobs on Modal
 │   ├── edl_ops.py         the edits the app sends: cut, restore, trim, fix a word, patch a section
 │   ├── auto.py            one-command pipeline
 │   ├── analyze.py         footage analysis
@@ -442,7 +482,10 @@ vedit/
 │   ├── accel.py           NVIDIA GPU detection for speech recognition and NVENC
 │   ├── models.py          Whisper model downloads and status
 │   ├── proxy.py           fast preview copy of the source video
-│   ├── highlights.py      finds the moments worth posting
+│   ├── highlights.py      finds the moments worth posting (speech)
+│   ├── activity.py        highlights from loudness, motion and cuts (game, event)
+│   ├── categories.py      the home categories and what each one runs
+│   ├── suggest.py         suggests a category after a first look
 │   ├── highlights_llm.py  optional AI ranking of those moments
 │   ├── broll.py           b-roll suggestions from the transcript
 │   ├── autocut.py         draft edit generation
@@ -461,6 +504,7 @@ vedit/
 │   ├── cards.py           fact cards + thumbnails from brand.json
 │   ├── brand.py           brand.json loader + generated card background
 │   └── sfx.py             royalty-free whoosh / ding / pop generator
+├── cloud/                 the website's engine on Modal, its Supabase SQL and the setup guide (cloud/README.md)
 ├── references/            edl.json and story.json schemas
 ├── examples/              sample brand kit and story
 ├── templates/fact_reels/  starter kit to make fact Reels with your own brand and footage
@@ -479,6 +523,7 @@ vedit/
 | pip warnings about `license` / `BuildBackendWarning` | Harmless setuptools deprecation notices; ignore them |
 | First run is slow | The Whisper model is downloaded once: `small` 484 MB, `large-v3` 3 GB, `large-v3-turbo` 1.6 GB. Use `--model base` on slower machines |
 | Transcription is slow on a laptop | Without an NVIDIA GPU, Vedit uses `large-v3-turbo` in place of `large-v3` (about 2× real time on a 6-core CPU). With a GPU, check `pip install nvidia-cublas-cu12 nvidia-cudnn-cu12` on Windows |
+| Game or event finds nothing | The video is flat (a static screen or a constant roar). Try another recording, or use Clip a long video if people are talking |
 | Wrong transcription language | Pass `--language en` (or `tl`, `es`, `ja`, …) |
 | Captions use the wrong font | Set `captions.font` to an installed font, or add `.ttf` files to `fonts/` |
 | Vertical crop misses the subject | `pip install opencv-python`, or set `crop_x` per clip (see `vedit frames VIDEO --grid`) |
@@ -495,6 +540,10 @@ See [`docs/USAGE.md`](docs/USAGE.md) for a step-by-step guide.
 - [x] Automatic b-roll suggestions from the transcript
 - [ ] Speaker diarization for single-microphone podcasts
 - [x] Karaoke and emoji caption styles
+- [x] Game and event highlights, category suggestion, b-roll inserts
+- [ ] Tune the activity scoring on more real gameplay and event footage (timed: 1 hour of 720p30 in about 3.5 min)
+- [x] Automatic chapters for long talks, classes and tutorials (from pauses and keywords)
+- [ ] In-app GPU (CUDA) download
 - [ ] Claude Code plugin marketplace listing
 - [ ] PyPI release
 
@@ -503,11 +552,14 @@ See [`docs/USAGE.md`](docs/USAGE.md) for a step-by-step guide.
 Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) to get started. To report a security problem privately, see [SECURITY.md](SECURITY.md).
 
 ```bash
-pip install -e ".[all,dev]"
+pip install -e ".[all,dev,studio,cloud]"
 ruff check scripts tests
 pytest -q
-cd app && npm ci && npx tsc --noEmit && npx vitest run && npx playwright test
+cd app && npm ci && npx tsc --noEmit && npx vitest run && npx playwright test --project=chromium
 ```
+
+GitHub Actions runs the same checks on every push and pull request (the engine on Python 3.10 and 3.12, and the app's
+types, unit tests, screen tests and build). Dependabot opens monthly pull requests (one per ecosystem, minor and patch only) for Python, npm, Cargo and Actions updates.
 
 ## Acknowledgements
 

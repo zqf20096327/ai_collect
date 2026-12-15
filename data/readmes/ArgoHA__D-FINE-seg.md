@@ -63,8 +63,8 @@ One frame, three of the four tasks, one config flag:
 - **Mask-aware training** - box-cropped BCE + Dice (instance seg), CE + Dice with `ignore_index` (semantic seg), mask costs in matching and mask supervision on denoising queries - train-time only, zero inference cost
 - **Pretrained weights for every task** - detection on COCO (plain and Objects365-pretrained), COCO instance segmentation, Cityscapes semantic segmentation, COCO person keypoints
 - **Multi-channel inputs** - train on RGB + thermal / depth / NIR stacks (4-channel `.npy`), not just RGB
-- **Modern training stack** - Muon optimizer, DDP, EMA, mosaic + affine augs, knowledge distillation, OneCycle, early stopping, rare-class sampling (LVIS repeat-factor), WandB, auto-batch size.
-- **C++ core** - `libdfine.so` for all four tasks: TensorRT plus fused CUDA pre/postprocessing, no dependencies beyond CUDA and TensorRT, built to embed on robots and Jetson boards - a 1080p frame in under 1.6 ms with S ([numbers](#c-core))
+- **Modern training stack** - Muon optimizer, DDP, EMA, mosaic + affine augs, knowledge distillation, OneCycle, early stopping, rare-class sampling (LVIS repeat-factor), WandB, auto-batch size, tiled training & inference, and dataset caching.
+- **C++ core** - `libdfine.so` for all four tasks: TensorRT plus fused CUDA pre/postprocessing, no dependencies beyond CUDA and TensorRT, built to embed on robots and Jetson boards - a 1080p frame in under 1.4 ms with S ([numbers](#c-core))
 - **Beyond the model** - ByteTrack tracking, SAM3 auto-labeling, browser demo, INT8 quantization (OpenVINO / CoreML)
 
 How it works - backbone, encoder and every task's decoder: [docs/arch.md](https://github.com/ArgoHA/D-FINE-seg/blob/main/docs/arch.md).
@@ -87,7 +87,7 @@ Pretrained weights auto-download from [Hugging Face](https://huggingface.co/Argo
 |:--|:--|:--|
 | `pip install dfine-seg` | torch, torchvision, opencv, hydra, wandb, albumentations, … | inference + training |
 | `pip install 'dfine-seg[export]'` | onnx, onnxruntime, openvino, nncf, coremltools | `dfine export` |
-| `pip install 'dfine-seg[trt]'` | tensorrt *(Linux)* | TensorRT engines - build on the target GPU |
+| `pip install 'dfine-seg[trt]'` | TensorRT 11 *(Linux x86_64; a Jetson uses JetPack's)*, onnx | TensorRT engines - build on the target GPU, from a `.pt` or an exported `.onnx` |
 | `pip install 'dfine-seg[label]'` | transformers | SAM3 auto-labeling |
 | `pip install 'dfine-seg[all]'` | everything above | full setup |
 
@@ -224,6 +224,7 @@ train:
 |:--|:--|
 | `dfine init` | write `config.yaml` from the packaged template (`--task`, `--model`, `-d`, `--force`) |
 | `dfine split` | create train/val CSV splits (test split if configured) |
+| `dfine tile` | prepare overlapping [training tiles](#tiled-training-and-inference) from existing splits |
 | `dfine train` | train the model |
 | `dfine export` | export to ONNX, TensorRT, OpenVINO, CoreML |
 | `dfine bench` | benchmark all exported models on the val set |
@@ -231,7 +232,7 @@ train:
 | `dfine check-errors` | compare predictions against GT, save only mismatches (FP/FN) |
 | `dfine test-batching` | find optimal batch size for your GPU |
 | `dfine ov-int8` | INT8 accuracy-aware quantization for OpenVINO (can take hours) |
-| `dfine trt-int8` | TensorRT INT8 calibration |
+| `dfine trt-int8` | INT8 TensorRT engine: calibrates the convolutions on train images, writes `model_int8.onnx` + `model_int8.engine`. Keeps FP16 accuracy, but is slower than FP16 on TensorRT 11.5 |
 | `dfine main` | train -> export -> bench in sequence (same as the bare `make` target) |
 | `dfine demo` | launch the browser demo (image, webcam, video; SAM3 with `[label]`) |
 | `dfine predict` | run a model on an image or folder, no config needed |
@@ -272,6 +273,8 @@ Enable **DDP** (multi-GPU) by setting `train.ddp.enabled: True` and `train.ddp.n
 | **WandB integration** | Automatic experiment tracking |
 | **Optimal threshold search** | Auto-finds best confidence threshold after training |
 | **Background warm-up** | Ignore background-only images for N initial epochs |
+| **[Tiled training](#tiled-training-and-inference)** | For tiled inference, train on matching tiles first. Set `train.tiling.size`, run `dfine tile` to cut the dataset, then run `dfine train`. |
+| **Decoded-image cache** | `train.cache_images` decodes each image (and sem_seg mask) once into an uncompressed `.npy` under `<data>/.image_cache` and memory-maps it after: for large images when decoding bottlenecks training |
 | **Autoresearch loop** | Research/execute loop for agents (semantic segmentation on Cityscapes), see `experiments/program.md` |
 
 ## Export
@@ -279,7 +282,7 @@ Enable **DDP** (multi-GPU) by setting `train.ddp.enabled: True` and `train.ddp.n
 | Format | Half Precision | Notes |
 |:-------|:--------------:|:------|
 | **ONNX** | - | With optional fused postprocessor |
-| **TensorRT** | FP16 | Must be exported on the target GPU. **Static input shape only** |
+| **TensorRT** | FP16 | Must be exported on the target GPU and TensorRT version. **Static input shape only** |
 | **OpenVINO** | FP16, INT8 | Single export for FP32 or FP16 (pick during inference) and separate INT8 quantization script |
 | **CoreML** | FP16, INT8 | Cross-platform export, inference on macOS / iOS. FP32 and INT8 exported by default  |
 
@@ -327,6 +330,23 @@ Also provided:
 - `SAM3` - text-promptable zero-shot segmentation for auto-labeling (multi-class: repeat `--prompt` or pass `"car, person"`; `--classes FILE` maps each class to several synonym prompts; `--task sem_seg` writes dense class-id masks for semantic segmentation)
 - C++ core (`libdfine.so`) for TensorRT engines, plus an NVDEC -> NVENC video app: [cpp/README.md](https://github.com/ArgoHA/D-FINE-seg/blob/main/cpp/README.md)
 
+### Tiled training and inference
+
+For small objects in large images, set `train.tiling.size` to match `train.img_size` (e.g. `[640, 640]`). The default overlap is 20%.
+
+After splitting the dataset, run `dfine tile` then `dfine train`. Keep `train.data_path` unchanged. Rerun `dfine tile` after changing the data or tiling settings.
+
+Training reports **per-tile metrics**. Use `dfine bench` for full-image accuracy and latency. It merges predictions automatically, as do `dfine infer` and `dfine check-errors`.
+
+For standalone inference, reuse the training settings with `dfine predict model.pt photo.jpg --tile 640 --tile-overlap 0.2` or Python. Tiling does not support `sem_seg_probs`.
+
+```python
+from dfine_seg import Tiler, load_model, read_image
+
+model = Tiler(load_model("model.pt"), size=640, overlap=0.2)
+out = model(read_image("photo.jpg"), bgr=True)[0]
+```
+
 ### Multi-Object Tracking
 
 A simplified ByteTrack ([Zhang et al., ECCV 2022](https://arxiv.org/abs/2110.06864)) is included for persistent object tracking across video frames - uses constant-velocity motion prediction with EMA-smoothed velocity instead of a Kalman filter, blends IoU with centroid distance in the match cost, and does per-class matching by default.
@@ -340,6 +360,27 @@ dfine demo         # == make demo, then open http://127.0.0.1:7860
 A small web UI with no extra dependencies for running a model on an image (upload, drag-and-drop or paste), the live webcam, or a video file. Default model - COCO detection `s`. The **Model** panel allows you to pick another weights that were released (all supported tasks) or upload of your own `.pt` / `.onnx` / `.engine` / `.xml`. The confidence slider re-runs the current image as you drag. SAM3 is selectable as a second backend for text-promptable segmentation (needs `pip install 'dfine-seg[label]'`; prompts are comma-separated, each one becomes a class).
 
 It serves on `0.0.0.0:7860` (LAN-reachable) and prints a warning on startup: the Model panel loads any path the browser sends, so anyone who can reach the port can load files off this machine. `dfine demo --host 127.0.0.1` restores local-only. Browsers allow the webcam only on `localhost` or https, so from another machine open it through an SSH tunnel (`ssh -L 7860:localhost:7860 host`).
+
+### NVIDIA Jetson
+
+Tested on a Jetson Orin Nano 8 GB with JetPack 7.2 (TensorRT 11.4). pip has no TensorRT for Jetson, so install into a venv that sees JetPack's own:
+
+```bash
+python3 -m venv --system-site-packages .venv && source .venv/bin/activate
+pip install 'dfine-seg[trt]'
+```
+
+Copy `model.onnx` from the training machine (export writes it next to `model.pt`) and build the engine on the Jetson - an engine only runs on the GPU and TensorRT version that built it:
+
+```python
+from dfine_seg import export, load_model, read_image
+
+engine = export("model.onnx", "tensorrt")["tensorrt"]  # model.engine next to model.onnx
+model = load_model(engine, names={0: "ground", 1: "sky"})
+out = model(read_image("frame.png"))[0]
+```
+
+An engine stores no class names and no preprocessing settings: pass `names` and the values your training config used (e.g. `keep_ratio=True`) to `load_model`. `export("model.pt", "tensorrt")` also works on the Jetson with `dfine-seg[export]` installed. Without Python, e.g. in a ROS node, use the [C++ core](https://github.com/ArgoHA/D-FINE-seg/blob/main/cpp/README.md): `make cpp CUDA_ARCH=87`.
 
 ## Benchmarks
 
@@ -391,8 +432,8 @@ The [C++ core](https://github.com/ArgoHA/D-FINE-seg/blob/main/cpp/README.md) on 
 
 | | detect | segment | sem_seg | kpts |
 |---|---|---|---|---|
-| blocking, 1 slot | 1.100 ms (909 fps) | 1.580 ms (633 fps) | 1.281 ms (780 fps) | 1.465 ms (682 fps) |
-| async, 4 slots | 0.657 ms (1522 fps) | 1.153 ms (867 fps) | 1.059 ms (944 fps) | 0.929 ms (1077 fps) |
+| blocking, 1 slot | 1.001 ms (999 fps) | 1.364 ms (733 fps) | 1.140 ms (877 fps) | 1.290 ms (775 fps) |
+| async, 4 slots | 0.578 ms (1730 fps) | 0.991 ms (1009 fps) | 0.926 ms (1080 fps) | 0.775 ms (1290 fps) |
 
 ## Outputs
 
@@ -402,7 +443,7 @@ The [C++ core](https://github.com/ArgoHA/D-FINE-seg/blob/main/cpp/README.md) on 
 | Training history | `output/models/{exp_name}_{date}/history.jsonl` | One JSON line per epoch: val metrics, train loss, LR per param group, mosaic prob, best flag, epoch time |
 | Debug images | `output/debug_images/` | Preprocessed training images (with augmentations) |
 | Eval predictions | `output/eval_preds/` | Val set predictions with GT (green) and preds (blue) |
-| Bench images | `output/bench_imgs/` | Predictions from all exported models |
+| Bench images | `output/bench_imgs/` | Predictions from all exported models (`bench.save_images: False` skips them for a faster bench) |
 | Infer | `output/infer/` | Visualizations + YOLO txt annotations (sem_seg: overlays + PNG label maps) |
 | Check errors | `output/check_errors/` | FP and FN only - for finding mislabeled samples |
 

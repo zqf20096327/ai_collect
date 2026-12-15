@@ -279,6 +279,7 @@ Workspace crates:
 | `aprender-profile` | Pure Rust system call tracer with source-aware correlation for Rust binaries |
 | `aprender-profile-core` | Core tracing primitives for renacer — zero-dep span/event types for CPU-GPU pipelining instrumentation |
 | `aprender-ptx-debug` | Pure Rust PTX debugging and static analysis tool |
+| `aprender-pv-grade` | Contract-enforced lab grading shapes, fixtures, and verdict judge for provable-contracts |
 | `aprender-qa-certify` | Model certification tools and README synchronization |
 | `aprender-qa-cli` | CLI for APR model qualification testing |
 | `aprender-qa-gen` | Property-based scenario generator for APR model qualification |
@@ -294,7 +295,7 @@ Workspace crates:
 | `aprender-scene-ir` | no_std + alloc Scene IR (libm is the only dependency), AprScene trait, Sovereign Visual Design System OKLab LUTs, OKLCh gamut bisection, and broadcast-safe QA primitives |
 | `aprender-serve` | Pure Rust ML inference engine built from scratch - model serving for GGUF and safetensors |
 | `aprender-shell` | AI-powered shell completion trained on your history |
-| `aprender-simbake` | SIMBAKE base layer (org.paiml.project): FCPXML writer and reader, OPBD1 base digest, blob generator for public fixtures. Native-only; not published. |
+| `aprender-simbake` | SIMBAKE base layer (org.paiml.project): FCPXML writer and reader, OPBD1 base digest, blob generator for public fixtures. Native-only. |
 | `aprender-simulate` | Unified Simulation Engine for the Sovereign AI Stack |
 | `aprender-simulate-webgl` | WebGL2 + WASM 3D orbital mechanics renderer for aprender-simulate |
 | `aprender-solve` | Dense linear algebra solvers — LU, QR, SVD, Cholesky with provable contracts |

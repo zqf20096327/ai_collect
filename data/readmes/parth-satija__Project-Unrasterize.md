@@ -57,10 +57,10 @@ Every new checkpoint uses the new convention only.
 |---|---|
 | Data generation, calibration, `.gzc` cache, the three loading modes | Functional; under continued refinement |
 | `co1impostor` (Model 1): training, validation, ONNX/TensorRT export, Rust runtime | Functional (checkpoint `co1impostor_s50k_a60_r2`); evaluation and tuning ongoing |
-| `co2texgeo` (Model 2): training, export, Rust runtime | Trained and exported (checkpoint `co2texgeo_s50k_a60_r1`); evaluation, runtime benchmark and parity check **work in progress** |
+| `co2texgeo` (Model 2): training, export, Rust runtime | Trained and exported (checkpoint `co2texgeo_s50k_a60_r1`); runtime benchmarked (12.6); further evaluation and parity check **work in progress** |
 | **`co6funcnet` (Co6Funcnet, primary research direction)** | **Planned, design only** (6c): nothing implemented. Needs a mesh-derived curve export in the render pass; the first step is the curve-only test model `fu7functest` with pass/fail gates (6c.7) |
-| **`fu7functest` (Fu7Functest, viability test of Co6Funcnet)** | **Planned, design only** (6c.7): nothing implemented. Curves in, curves out, no rgb; needs the same mesh-derived curve export as Co6Funcnet |
-| **`co3signature` (Model 3, secondary research direction)** | **Work in progress**: architecture and scripts implemented; training, evaluation and diagnostics are in development; decode-only Rust/TensorRT runtime implemented (orbit viewer; no scene mode, parity and timings WIP) |
+| **`fu7functest` (Fu7Functest, viability test of Co6Funcnet)** | **Implemented** (6c.7): runtime timed (12.6); edge quality not reported. Curves in, curves out, no rgb; needs the same mesh-derived curve export as Co6Funcnet |
+| **`co3signature` (Model 3, secondary research direction)** | **Work in progress**: architecture and scripts implemented; training, evaluation and diagnostics are in development; decode-only Rust/TensorRT runtime implemented (orbit viewer; no scene mode, timings in 12.6, parity WIP) |
 | Dedicated benchmark section (multi-seed, three-model comparison, generalisation gap) | **Work in progress** (12.8) |
 | Scene mode: render-on-demand, sprite cache, pass budget, per-object LOD (9.3.1) | Implemented; not yet benchmarked (12.6) |
 | Scene mode: DLSS Super Resolution (`sr_plan.rs`, `dlss/`) | **Work in progress**: planning logic and Streamline backend exist, not wired into scene mode, disabled by default (9.3.1) |
@@ -118,7 +118,7 @@ Parameter counts, speeds and PSNR values are the ones reported in sections 5 and
 | Needs source views at runtime | yes | yes | no (code only) |
 | Needs ground-truth depth at runtime | yes (warp) | yes (warp) | no |
 | Held-out `psnr_fg` | 26.03 dB at step 50,000 (best seen 26.49) | 25.56 dB best seen; step-50,000 value WIP | 14.19 dB best seen (`co3signature_s70k_a60_r1`, step 70,000) |
-| GPU time at 256 px (TensorRT) | 2.25 ms | WIP | WIP (engine built) |
+| GPU time at 256 px (TensorRT, per-model benchmark, 12.6) | 2.33 ms (0.45 ms `--fast`) | 2.62 ms | 0.94 ms |
 | Training step (bench) | 54 ms | 74 ms | 63 ms |
 | Runtime / multires / LOD | yes / yes / yes | exportable (`texgeo`) / yes / yes | decode-only engine, no scene mode / no / no |
 
@@ -141,7 +141,7 @@ Parameter counts, speeds and PSNR values are the ones reported in sections 5 and
 | Splits appearance (texture decoder: rgb, alpha) from shape (geometry decoder: normal, depth), which is cleaner for relighting and for diagnosing which part fails | Not shown to beat Model 1 so far: its best validation `psnr_fg` (25.56 dB) is below Model 1's best (26.49 dB), with a single seed and three assets, so this is weak evidence either way |
 | Asset-level and view-level conditioning (signature + Fourier view embedding, FiLM at every stage) is a stepping stone towards Model 3 | About 2.2x the parameters and a slower training step (74 ms vs 54 ms) for no demonstrated quality gain yet |
 | Same runtime path as Model 1 (exportable as `texgeo`) | Its "signature" is only a conditioning vector on top of the full warp, so it carries none of Model 3's storage or generalisation benefits |
-| | Final-step validation, runtime benchmark and parity check are all WIP (12.2, 12.6) |
+| | Final-step training validation and parity check are WIP; runtime benchmark in 12.6 |
 
 **`co3signature` (Model 3; secondary research direction, work in progress)**
 
@@ -840,7 +840,7 @@ The Rust runtime has a third architecture, `signature`, that runs only the **dec
 * `kernels.cu` has `k_view_vec`, which computes the 16-d viewpoint vector on the GPU. Per frame the pipeline runs only that kernel and the network; compose, the CUDA graph and the viewer are shared with the warp models.
 * The GUI detects the checkpoint as "Asset Signature" and builds and runs it like the others. A fp16 TensorRT engine (256 px, 78.5 MB, 29 s build) has been built from `models/co3signature_s70k_a60_r1.pt`.
 
-**Limits** (from `SIGNATURE_MODEL.md`): scene mode is not available (refused in the UI; it would need a per-object signature binding and a sprite camera pinned to the model's fixed 2.5 R, which was not validated). The view vector uses the camera direction only, so dolly distance has no effect. Fixed resolution, no multires or dynamic shapes, and K is meaningless. Only baked assets are reachable, and "hold out" cannot apply because the baked signature averages all views of the asset, including the one shown. **Not yet done:** a `check` parity run against PyTorch for this model and runtime timings (12.6).
+**Limits** (from `SIGNATURE_MODEL.md`): scene mode is not available (refused in the UI; it would need a per-object signature binding and a sprite camera pinned to the model's fixed 2.5 R, which was not validated). The view vector uses the camera direction only, so dolly distance has no effect. Fixed resolution, no multires or dynamic shapes, and K is meaningless. Only baked assets are reachable, and "hold out" cannot apply because the baked signature averages all views of the asset, including the one shown. **Not yet done:** a `check` parity run against PyTorch for this model. Runtime timings are in 12.6.
 
 ---
 
@@ -1034,17 +1034,17 @@ Before training a Co6Funcnet sibling, train **one small model that does only the
 
 If the pipeline test already reaches most of the gain, the right architecture is a deferrable pass like M4 and M5, and a joint Co6Funcnet may not be needed. A sibling is justified only if feeding curve information into Model 1 improves hole filling and blend weights beyond that.
 
-### 6c.8 Risks and open questions
+### 6c.7b Fu8Curves: a curve-structured successor of the pilot
 
-* **Prediction accuracy is bounded by geometry.** The network sees the same K warped sources as Model 1, plus the exact source curves. Model 1's held-out depth error of 0.0087 R is roughly 3 to 4 px at 1024 (one pixel at 1024 px spans about 0.0025 R, 6b.5), so the visibility test in the target and the contour position are the weak points.
-* **A sharp edge in the wrong place is worse than a soft one in the right place.** Colour must follow the curve (6c.6), or fringes and halos appear.
-* **Contours transfer only approximately**, because they move with the view; they are the least certain part and the closest to the silhouette goal.
-* **Component labels** depend on artist-made mesh splits and are inconsistent across assets.
-* **Mesh versus render mismatches** (6c.4) must be caught by the alignment gate.
-* **Thin features and corners** are where an approximate curve representation fails first; report them separately.
-* **Threshold crossing** at 256 px can pop (6c.2).
-* **Evidence is thin today:** nothing here is measured, and Model 1's own validation rests on one seed and three held-out assets (12.2).
+Status: implemented; a 50,000-step checkpoint runs at 0.37 ms GPU per frame at 256 px (12.6). Edge quality is not reported. Full description: [FU8CURVES.md](FU8CURVES.md).
 
-### 6c.9 Order of work
+The per-point Fu7Functest model drew its output as independently gated points, which gave jagged targets reproduced as many short straight
+pieces, parallel duplicate strokes where two source views saw the same edge, almost no silhouette class, and no frame-to-frame identity
+(flicker). Fu8Curves (`train_fu8curves.py`) keeps the same data, warp, depth test, splits and training harness and changes three things:
 
-1. Extend the render and curator pipeline: 1024 px passes, per-view curves with types and visibility, static 3D creases and material boundaries with persistent IDs, and the alignment gate. Also export a per-pixel UV pass, a chart-ID pass and an 
+* **Targets** (`rebuild_targets.py`, writes `curves2.npz`): the silhouette (type 0) is the boundary of the 1024 px mask, every loop as one
+  closed smoothed curve; interior contours (type 3) are the old contour chains kept only where there is a real depth step, merged,
+  de-duplicated and capped at 30 per view; crease and material curves are unchanged. `plot_targets.py` draws them over neighbouring views
+  (PNG + GIF) for a visual check before training.
+* **Output**: the silhouette and interior contours are slots of a set decoder, each a closed (silhouette) or open (interior) cubic B-spline
+  with few control points and a presence logit; crease and material curves keep the point-w

@@ -134,6 +134,24 @@ See [tests/e2e/README.md](tests/e2e/README.md) for both harnesses.
   end-to-end (2026-12-13) plus extensive mock/fixture E2E; other
   providers, real IdPs, MITM cert-trust, and tunnel installs still
   need live credentials/environments to verify.
+- Windows/macOS runtime is not verified locally (Linux is the
+  proven platform; earlier recorded CI for parts of the matrix
+  is stale and CI/CD is currently ignored), and the macOS /
+  Windows release binaries will be unsigned. There is no
+  Windows installer.
+- Dashboard i18n: all 34 locale files carry the full
+  2,839-key set (round 50, incl. attribute, object-prop,
+  composed Monaco skip-link, all JSX-text, ternary/logical,
+  Astro, attribute-branch, branch/concat/Astro-residual,
+  template and imperative strings; those baselines are
+  empty, guarded by `check:jsx-text`/`check:astro-text`/
+  `check:i18n-residual`); the residual scan still pins
+  39 position literals (round 50: static baseline emptied,
+  core 2,839; new return/var/assignment position tier pins
+  39, console strings inventoried dev-only) in a
+  shrink-only baseline, which still fall back to English,
+  as do dynamic strings outside the set (see the draft
+  release notes).
 - Dependency audit residuals are documented in
   [docs/dependency-audit.md](docs/dependency-audit.md).
 
@@ -157,11 +175,14 @@ repo's GitHub releases) report. Release notes draft:
 - `web/` — Astro dashboard (static build → `web/dist`)
 - `tests/e2e/` — real-HTTP end-to-end harnesses (mock + live)
 - `docs/` — [build & release](docs/build-and-release.md),
-  feature/test matrices, dependency audit, release notes
+  feature/test matrices, dependency audit, CSP rollout
+  ([docs/csp-rollout.md](docs/csp-rollout.md)), headroom
+  isolation ([docs/headroom-isolation.md](docs/headroom-isolation.md)),
+  release notes
 - `install.sh` — release installer (Linux/macOS, see above)
 - `.agents/skills/` — 13 agent skills for driving OpenProxy
 - `scripts/` — repo checks (docs/route accuracy, perf-guard
-  p95 baseline, SBOM generation)
+  p95 baseline, SBOM generation, CSP soak sweep)
 - `Dockerfile`, `docker-compose.yml`, `.env.example` — packaging
 
 Contributors: see [CONTRIBUTING.md](CONTRIBUTING.md) (agents:

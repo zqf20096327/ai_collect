@@ -1,6 +1,6 @@
 **繁體中文** ｜ [English](README_en.md) ｜ [日本語](README_ja.md)
 
-# Jason Tools 文件工具箱 v1.17.70
+# Jason Tools 文件工具箱 v1.17.75
 
 > ### ⚠ 2026-09-13 之前用 git 安裝的，這一版升級前要先跑一行
 >
@@ -112,7 +112,7 @@ $f="$env:TEMP\jtdt-install.ps1"; try { Invoke-WebRequest 'https://cdn.jsdelivr.n
 - **檔案合併 / 頁面分拆**
 - **書籤與目錄** [需 OxOffice/LibreOffice] — 替 PDF 加書籤（閱讀器左側的導覽）與可點的目錄頁；**一次選多個檔案會自動串接，並以檔名建立第一層書籤**，子文件原有的書籤降一層保留，標案 / 年報這種十幾個檔合成幾百頁的文件最有感。也可自動偵測標題或貼上現成目錄清單（文書檔輸入時需引擎）
 - **掃描拼合** — 拉入多張掃描，自動抓出有內容的區塊、保留原彩色，依原位置合成到同一張 A4 白底；主打證件正反面，可拖曳微調、淡灰底自動淨白
-- **辦公文件編輯器**（Beta，選用）— 在瀏覽器裡直接開工作區的文書檔、試算表、簡報（DOCX / XLSX / PPTX / ODT / ODS / ODP，以及舊版 DOC / XLS / PPT）來檢視與編輯，存檔就回到工作區；編輯畫面由另外安裝的網頁 Office 伺服器（Collabora Online、OxOOL 或 NCODS）提供，預設關閉
+- **辦公文件編輯器**（選用）— 在瀏覽器裡直接開工作區的文書檔、試算表、簡報（DOCX / XLSX / PPTX / ODT / ODS / ODP，以及舊版 DOC / XLS / PPT）來檢視與編輯，存檔就回到工作區；編輯畫面由另外安裝的網頁 Office 伺服器（Collabora Online、OxOOL 或 NCODS）提供，預設關閉
 
 ### 內容處理
 - **擷取文字 / 圖片 / 附件** — 含 LLM 段落重排選項
@@ -125,10 +125,10 @@ $f="$env:TEMP\jtdt-install.ps1"; try { Invoke-WebRequest 'https://cdn.jsdelivr.n
 - **送件前檢核** — 批次驗收：頁面尺寸、字型嵌入、欄位完整、敏感資料殘留、隱藏內容
 - **清單處理** — 貼文字 / 上傳 .txt / .csv / .xlsx / .docx / .pdf 等檔案，一行一筆做排序 / 去重 / 篩選 / 取頭尾 / 大小寫轉換等，可組合多種操作；結果一鍵複製或下載 .txt / .csv / .xlsx
 - **電子發票處理** — 掃台灣電子發票 QR Code 解出發票號碼 / 日期 / 金額 / 統編，自動帶賣方公司名、行業、會計科目（規則 + 可選 LLM 判讀），支援報帳檢查 + 當期發票檢查，匯出 .xlsx / .ods / .csv / .json / .xml / .txt / .md（標題可自訂）
-- **名片辨識**（Beta）— 名片照片或掃描檔一次匯入（手機可以連拍），一張照片放好幾張名片也能自動切卡（可拖四角修正），辨識姓名 / 公司 / 職稱 / 電話 / 分機 / Email / 統編 / 地址（繁中＋英文，也可以選日文名片；直式（直書）名片也認得），逐欄對照原圖校對後匯出 .xlsx / .ods（純資料或打開就能篩選）/ .csv / .vcf / .json；可以存進**個人或共用名片簿**長期查詢（同一人換工作、升職都保留歷史名片與互動紀錄，共用名片簿分查詢 / 編修權限、每本各自設保留期限），也可以上傳之前匯出的檔案（含 VCF / JSON）或手上的聯絡人清單，合併並去除重複。不需要 AI（另有選用的 AI 協助）
+- **名片辨識**（Beta）— 名片照片或掃描檔一次匯入（手機可以連拍），一張照片放好幾張名片也能自動切卡（可拖四角修正），辨識姓名 / 公司 / 職稱 / 電話 / 分機 / Email / 統編 / 地址（繁中＋英文，也可以選日文名片；直式（直書）名片也認得），逐欄對照原圖校對後匯出 .xlsx / .ods（純資料或打開就能篩選）/ .csv / .vcf / .json；可以存進**個人或共用名片簿**長期查詢（同一人換工作、升職都保留歷史名片與互動紀錄，共用名片簿分查詢 / 編修權限、可以由使用者自己建立並管理成員（管理員看不到內容也改不了成員）、每本各自設保留期限），也可以上傳之前匯出的檔案（含 VCF / JSON）或手上的聯絡人清單，合併並去除重複。不需要 AI（另有選用的 AI 協助）
 - **乘車證明整理** — 拉一批台鐵購票證明 / 高鐵電子車票證明 / Uber 行程收據 PDF，自動整理日期 / 交通工具 / 來源-目的 / 費用成表格，欄位可自訂，匯出 .xlsx / .ods / .csv / .json / .xml / .txt / .md 報帳
 - **統編查詢** — 輸入 8 位統一編號反查，或公司 / 機關 / 學校名稱、地址、行業關鍵字模糊搜尋（標示命中字）；含類別篩選 + 批次查詢 + CSV 匯出
-- **事務機掃描取件** — 新增事務機（IP 或主機名稱）做連線測試與型號辨識，逐步列出 DNS / TCP / TLS 憑證 / HTTP 的診斷結果，可下載診斷報告；支援 eSCL（AirPrint / Mopria 掃描）的事務機可以直接掃描存進工作區（PDF 或 JPEG）。管理員可以建立共用事務機並指定成員；同一台一次只服務一個人，其他人自動排隊。只連內部網路，連線測試與掃描不傳送帳密。FUJIFILM 事務機的機內信箱取件已在 Apeos C5571 實機驗證（同系列一併支援），可選「取件並刪除」（檔案存好之後才刪除原件）；Canon Advanced Box、Konica Minolta 公用信箱、SHARP NAS 的檔案分享取件（WebDAV / SMB），以及 KYOCERA 文件匣、RICOH 文件伺服器的直接取件（SOAP）是實驗功能：依原廠工具的研究或手冊公開的方式寫成、尚未在實機上驗證，只讀取不刪除。預設存成 PDF
+- **事務機掃描取件** — 新增事務機（IP 或主機名稱）做連線測試與型號辨識，逐步列出 DNS / TCP / TLS 憑證 / HTTP 的診斷結果，可下載診斷報告；支援 eSCL（AirPrint / Mopria 掃描）的事務機可以直接掃描存進工作區（PDF 或 JPEG）。管理員可以建立共用事務機並指定成員；同一台一次只服務一個人，其他人自動排隊。只連內部網路，連線測試與掃描不傳送帳密。FUJIFILM 事務機的機內信箱取件已在 Apeos C5571 實機驗證（同系列一併支援），可選「取件並刪除」（檔案存好之後才刪除原件）；Canon Advanced Box、Konica Minolta 公用信箱、SHARP NAS 的檔案分享取件（WebDAV / SMB），以及 KYOCERA 文件匣、RICOH 文件伺服器的直接取件（SOAP）是實驗功能：依原廠手冊公開的方式或相容性實作寫成、尚未在實機上驗證，只讀取不刪除。預設存成 PDF
 
 ### 格式轉換 [需 OxOffice/LibreOffice]
 - **辦公文件轉 PDF** — 把辦公文件批次轉成 PDF
@@ -165,7 +165,7 @@ $f="$env:TEMP\jtdt-install.ps1"; try { Invoke-WebRequest 'https://cdn.jsdelivr.n
 - **我的工作區頁** — 首頁縮圖預覽（PDF 渲染第一頁）、容量條與保留期限、下載 / 重新命名 / 刪除、多選批次刪除、直接拖曳上傳；用辦公文件編輯器存過的檔案留有舊版本，可以下載或還原；「交給工具」把檔案直接帶到收得了這種格式的工具。
 - **管理員控管** — 啟用 / 停用整個功能（停用即完全隱藏）、統一每人容量額度、單檔上限、保留時數，可清空使用者佔用。
 - **隔離與安全** — 每人檔案僅自己可見；認證關閉時為單機共用工作區；保留時數到期由排程自動清理。
-- **檔案分享與多人共編**（Beta，預設關閉，要啟用登入）— 把一個檔案分享給使用者、群組或組織單位（OU），檔案仍在自己的工作區、不複製；每個對象各自設定能不能下載（不能下載的只在網頁上檢視轉成圖片的內容）與能不能編輯（辦公文件，用辦公文件編輯器跟你同時編輯同一份），有到期日、可隨時撤銷，對方在「與我共用」看得到、會收到通知。分享中的檔案不被保留期限清掉；管理員在「設定 → 工作區檔案分享」開啟與控管，看不到檔案內容。
+- **檔案分享與多人共編**（預設關閉，要啟用登入）— 把一個檔案分享給使用者、群組或組織單位（OU），檔案仍在自己的工作區、不複製；每個對象各自設定能不能下載（不能下載的只在網頁上檢視轉成圖片的內容）與能不能編輯（辦公文件，用辦公文件編輯器跟你同時編輯同一份），有到期日、可隨時撤銷，對方在「與我共用」看得到、會收到通知。分享中的檔案不被保留期限清掉；管理員在「設定 → 工作區檔案分享」開啟與控管，看不到檔案內容。
 
 預設啟用，管理員可於「設定 → 工作區設定」隨時關閉。
 
@@ -188,7 +188,7 @@ $f="$env:TEMP\jtdt-install.ps1"; try { Invoke-WebRequest 'https://cdn.jsdelivr.n
 
 ---
 
-## 辦公文件編輯器（Beta，選用，預設不啟用）
+## 辦公文件編輯器（選用，預設不啟用）
 
 在瀏覽器裡直接開工作區的文書檔、試算表、簡報（DOCX / XLSX / PPTX / ODT / ODS / ODP，以及舊版 DOC / XLS / PPT）來檢視與編輯，存檔就回到工作區。
 
@@ -196,7 +196,8 @@ $f="$env:TEMP\jtdt-install.ps1"; try { Invoke-WebRequest 'https://cdn.jsdelivr.n
 - **好幾台伺服器** — 挑選策略有優先順序、平均分配、依格式、固定四種，連不上或滿了自動換下一台；同一份文件正在編輯時一律開在同一台（同一個帳號在兩台電腦開同一份會一起編輯）。
 - **正在編輯與強制中止** — 設定頁列出誰正在編輯哪一份檔案、用哪一台伺服器、開了多久；管理員可以強制中止單一份或整台伺服器的文件，使用者畫面 3 秒內出現紅字通知、先存檔再關閉，之後那份文件的權杖一律失效。
 - **設定** — 管理員到「設定 → 辦公文件編輯器設定」填伺服器網址並啟用（要先啟用登入）；「測試連線」會列出伺服器版本、能編輯的格式，以及伺服器設定檔要加的那一行。
-- **一行安裝網頁 Office 伺服器** — 在另一台 Ubuntu 24.04 用 root 執行 `curl -fsSL https://cdn.jsdelivr.net/gh/jasoncheng7115/jt-doc-tools@main/install-office.sh | sudo bash -s -- --kind cool --jtdt https://<jt-doc-tools>`（OxOffice Online 改 `--kind oxool`，NCODS 改 `--kind ncods`，用 Docker）：加官方套件庫、安裝、只允許本站存取文件、開憑證驗證，最後印出反向代理範例與接下來的步驟；設定頁有完整的簡易 SOP。OxOffice Online 不可以跟本站或 OxOffice 桌面版裝在同一台（兩者共用核心套件，之後開試算表會當掉），安裝程式偵測到會停下來。
+- **一行安裝網頁 Office 伺服器** — 在另一台 Ubuntu 24.04 用 root 執行 `curl -fsSL https://cdn.jsdelivr.net/gh/jasoncheng7115/jt-doc-tools@main/install-office.sh | sudo bash -s -- --kind cool --jtdt https://<jt-doc-tools>`（OxOffice Online 改 `--kind oxool`，NCODS 改 `--kind ncods`，用 Docker）：加官方套件庫、安裝、只允許本站存取文件、開憑證驗證，最後印出反向代理範例與接下來的步驟；設定頁有完整的簡易 SOP。OxOffice Online 不可以跟本站或 OxOffice 桌面版裝在同一台（兩者共用核心套件，之後開試算表會當掉），安裝程式偵測到會停下來。COOL / OxOffice Online 的管理後台密碼會換成隨機密碼，安裝結束時顯示，另外存在 `/root/cool-admin-password.txt` 或 `/root/oxool-admin-password.txt`（只有 root 能讀，記下後可以刪掉；忘了可以用 `coolconfig` / `oxoolconfig set-admin-password` 重設）；NCODS 不開管理後台。
+- **離線安裝網頁 Office 伺服器** — 伺服器連不到外網時，先在一台有網路、同一個發行版的機器執行 `sudo bash install-office.sh --kind cool --make-bundle /tmp/office-bundle` 做離線包（套件連同全部相依，NCODS 另含映像；只下載、不改那台機器），整個資料夾帶進內網（例如放在同一個路徑）後用 `sudo bash /tmp/office-bundle/install-office.sh --kind cool --jtdt https://<jt-doc-tools> --bundle /tmp/office-bundle` 安裝，套件只從離線包來、會先核對 SHA-256。步驟見 [OFFLINE.md](OFFLINE.md) 的「C. 網頁 Office 伺服器的離線包」。
 - **權限** — 只能開自己工作區裡的檔案。每一次讀寫都驗證伺服器的簽章與權杖（權杖綁使用者、那一份檔案、讀寫模式），可再限制伺服器的來源 IP；存檔檢查格式不變與工作區容量，開啟與存檔都記稽核。
 
 ## 加密紙本備份（Beta）
@@ -239,7 +240,7 @@ $f="$env:TEMP\jtdt-install.ps1"; try { Invoke-WebRequest 'https://cdn.jsdelivr.n
 作業結束（成功或失敗）時主動通知，訊息只包含**工具名稱、檔名與狀態，不含檔案內容**。
 
 - **站內通知** — 側欄的通知按鈕顯示未讀數與最近完成的作業，認證關閉時一樣可用。
-- **Email** — HTML 版通知信，含站台 logo 與工具圖示（圖片隨信內嵌，不必對外連線），並附純文字版。收件地址取自帳號的信箱欄位；LDAP / AD / SSO 帳號自動由來源同步（可指定屬性，例如 `mail` / `mailPrimaryAddress`），本機帳號可自行在個人卡片修改。
+- **Email** — HTML 版通知信，含站台 logo 與工具圖示（圖片隨信內嵌，不必對外連線），並附純文字版。收件地址取自帳號的信箱欄位；LDAP / AD / SSO 帳號自動由來源同步（可指定屬性，例如 `mail` / `mailPrimaryAddress`），本機帳號可自行在個人卡片修改。寄到 SMTP 主機時預設驗證主機憑證（自簽憑證可以勾「不驗證憑證」，升級時既有的郵件設定自動勾上、行為不變）；加密選「不加密」又要登入時，要勾「我了解帳密會以明文傳送」才會送出帳密。
 - **通訊軟體 / Webhook** — Telegram、Slack、Microsoft Teams、Discord、Zulip、Nextcloud Talk、LINE、通用 Webhook。**這些管道目前標示為開發階段**：載荷格式有單元測試，但尚未接上真實服務端到端驗證過；只有 Email 是實機寄送、收件者確認收過的。
 - **每人自選** — 使用者自己決定要開哪些管道；管理員負責填連線設定（SMTP、Bot token 等）。
 
@@ -338,7 +339,7 @@ $f="$env:TEMP\jtdt-install.ps1"; try { Invoke-WebRequest 'https://cdn.jsdelivr.n
 | **[COMPLIANCE.md](COMPLIANCE.md)**（[線上網頁版](https://jasoncheng7115.github.io/jt-doc-tools/compliance.html)）| 資料保護與合規：文件留在哪裡、哪些情況會連到外部、工具做到的控制與組織要做的事，以及個資法、GDPR、ISO/IEC 27001:2022、ISO/IEC 42001:2023 的對照 |
 | **[CHANGELOG.md](CHANGELOG.md)** | 完整更新記錄 |
 | **[TEST_PLAN.md](TEST_PLAN.md)** | 測試清單、發版前檢查 |
-| **[OFFLINE.md](OFFLINE.md)** | 封閉網路 / 離線安裝（用 Docker 映像檔帶進內網、走公司 PyPI 代理） |
+| **[OFFLINE.md](OFFLINE.md)** | 封閉網路 / 離線安裝（用 Docker 映像檔帶進內網、走公司 PyPI 代理、網頁 Office 伺服器的離線包） |
 | **[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)** | 第三方套件授權聲明 |
 
 ---
@@ -436,6 +437,7 @@ JTDT_DEBUG=true uv run python -m app.main
 - 本軟體之 LLM / AI 校驗等功能為**選用且預設關閉**；若啟用後接外部模型供應商，相關資料傳輸風險由使用者自負
 - 本軟體之輸出結果（如表單自動填寫、去識別化、OCR、LLM 校對）僅供**輔助參考**，最終正確性仍須由使用者確認；對重要文件請務必對照原檔複核
 - 本軟體與 Adobe、Microsoft、OSSII、TheDocumentFoundation 等任何第三方公司**無任何附屬、贊助或背書關係**
+- 文中提到的公司、產品名稱與商標（如 FUJIFILM、RICOH、KYOCERA、Konica Minolta、Canon、SHARP、HP、Collabora、OSSII 等）屬各自的公司所有，僅用於說明相容性；事務機取件等功能是獨立的相容性實作，不是原廠提供，也未經原廠認可
 
 繼續使用即視為接受上述條款。
 

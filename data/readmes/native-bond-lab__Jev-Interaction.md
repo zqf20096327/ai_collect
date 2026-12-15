@@ -2,7 +2,7 @@
 
 # Jev-Interaction
 
-**System-One-controlled full-duplex voice interaction.**<br>Turn-taking as decisions you write — not a model you train.
+**Talk to your coding agent. It listens while it works.**<br>Full-duplex voice for Claude Code and DeepSeek Harness, on turn-taking you write — not a model you train.
 
 [中文](README.zh-CN.md) · [Cookbook](cookbook) · [Profiles](jev_interaction/profiles) · [Decisions](jev_interaction/judge/questions.py) · [Docs](#documentation)
 
@@ -17,9 +17,26 @@
 
 </div>
 
-> 🆕 **New: talk to your coding agent.** A plugin for Claude Code, Codex and DeepSeek Harness: say what you want, it
-> runs as a background task, and the voice tells you when it is done. [Get started ↓](#inside-a-coding-agent)
+## 🆕 Now a plugin for Claude Code and DeepSeek Harness
 
+Say what you want done. Your agent runs it in the background, tells you out loud how far it has got when you ask, and
+when it is done. Cut in at any time; it stays quiet while you think, and sleeps until it hears your voice again.
+
+| | Install | Start |
+|---|---|---|
+| **Claude Code** | `/plugin marketplace add native-bond-lab/Jev-Interaction`<br>`/plugin install interaction@jev-interaction` | `/interaction:start` |
+| **DeepSeek Harness** | `dsh plugin --profile tui add dsh-jev-interaction` | `/interaction` |
+
+Both run on one engine, installed once: `pipx install "jev-interaction[server,local]"`.
+
+- **Your agent, your models.** The talking is done by a fast model of the harness's own; no second subscription.
+- **Bring your own speech, or run it locally.** ElevenLabs, DashScope, Doubao, any OpenAI-compatible endpoint, or
+  models on your own machine with no key at all.
+- **Hands off the keyboard.** Permission prompts are read out and answered by voice; what you type still works.
+- **It knows your voice.** A colleague talking beside you neither wakes it nor gets an answer.
+
+Claude Code also has a skills-only edition, [`jev-voice`](connectors/claude-code-lite), with no MCP server and no
+hooks. More: [Inside a coding agent ↓](#inside-a-coding-agent) · [docs/harness.md](docs/harness.md)
 
 <img src="docs/cover.png" alt="Jev-Interaction — full-duplex voice, turn-taking you control" width="100%">
 
@@ -114,7 +131,7 @@ Events to the client: `line`, `listen`, `stop`, `finish_line`, `persona`, `hangu
 
 ### Inside a coding agent
 
-In Claude Code, DeepSeek Harness or Codex, one command brings up a voice companion for the session you are in: you talk to
+In Claude Code or DeepSeek Harness, one command brings up a voice companion for the session you are in: you talk to
 the computer, it hands what you ask for to the session as a background task, says how far it has got when you ask,
 tells you when it is done, and sleeps in between. The talking is done by a fast model of the harness's own that you
 choose the first time, speech recognition and synthesis by providers of your choice; there is no page and no window.
@@ -123,10 +140,12 @@ choose the first time, speech recognition and synthesis by providers of your cho
 pipx install "jev-interaction[server,local]"
 # Claude Code:        /plugin marketplace add native-bond-lab/Jev-Interaction
 #                     /plugin install interaction@jev-interaction      then  /interaction:start
-# DeepSeek Harness:   dsh plugin --profile tui add <this repo>/connectors/deepseek-harness      then  /interaction
-# Codex:              codex plugin marketplace add native-bond-lab/Jev-Interaction
-#                     codex plugin add interaction@jev-interaction                              then  $interaction
+# DeepSeek Harness:   dsh plugin --profile tui add dsh-jev-interaction      then  /interaction
 ```
+
+It can stay on all day (alpha in 0.5.0): quiet while you work, awake at your voice. It gets to know its owner's
+voice on the first call and keeps learning it, so a colleague talking beside you neither wakes it nor gets an answer
+([docs/voiceprint.md](docs/voiceprint.md)); between requests the session is idle and the keyboard stays yours.
 
 Setup, how it works and what is still open: [docs/harness.md](docs/harness.md). Background tasks and sleep in your own
 code (`Session(executors=...)`): [docs/tasks.md](docs/tasks.md).
@@ -245,7 +264,8 @@ knobs on, Jev-Interaction is first on 3 metrics and in the top three on 8.
 | [docs/policy.md](docs/policy.md) | the call policy in full: moments, questions, paces, personas |
 | [docs/benchmarks.md](docs/benchmarks.md) | every benchmark table, chart and trace; the tested knobs |
 | [docs/extending.md](docs/extending.md) | add a decision; the layout of the code |
-| [docs/harness.md](docs/harness.md) | voice interaction inside Claude Code, DeepSeek Harness and Codex: setup, how it works, what is open |
+| [docs/harness.md](docs/harness.md) | voice interaction inside Claude Code and DeepSeek Harness: setup, how it works, what is open |
+| [docs/voiceprint.md](docs/voiceprint.md) | whose voice it is: the kept voiceprint of a desk companion's owner, and how it keeps learning |
 | [docs/tasks.md](docs/tasks.md) | background tasks and sleep: the agent hands work off and keeps talking |
 | [docs/adapters.md](docs/adapters.md) | the providers for each node, and adding your own |
 | [docs/protocol.md](docs/protocol.md) | the events between the server and a client |
@@ -277,7 +297,7 @@ If Jev-Interaction helps your research, please cite it. GitHub's **Cite this rep
   author  = {Yang, Hengjie and Wu, Zipeng},
   title   = {Jev-Interaction: full-duplex voice turn-taking as plain-language decisions},
   year    = {2026},
-  version = {0.3.0},
+  version = {0.5.2},
   url     = {https://github.com/native-bond-lab/Jev-Interaction},
   license = {Apache-2.0}
 }
@@ -297,7 +317,7 @@ Jev judges every moment. Every benchmark number in [docs/benchmarks.md](docs/ben
 
 **This repository: 0.3, alpha.** The decision layer is the tested part. The browser client is a
 minimal stand-in; bring your own VAD, recognizer, language model and voice through the protocols in
-[Swappable pieces](#swappable-pieces). Jev is a hosted API (`JEV_API_KEY`).
+[Swappable pieces](#swappable-pieces). Jev is a hosted API (`JUDGE_API_KEY`).
 
 | | |
 |---|---|

@@ -1,6 +1,6 @@
 # DeepBlend Studio
 
-DeepSeek Flash 1017 / DSH 0.2.1-rc.1 适配与实测见[适配记录](deepblend/docs/deepseek-1017.md)，同时保留旧宿主 0.1.5-rc.2 支持。
+Supports **DSH `0.3.0-rc.2`** (aligned with DeepSeek-V4.1-Flash-1214 and native Messages; legacy `0.1.5-rc.2` / `0.2.x` anchors retired). Historical Flash 1017 notes are archived in [deepseek-1017.md](deepblend/docs/deepseek-1017.md).
 
 ![DeepBlend Studio: Create. Refine. Render. A conceptual workflow illustration, not a product screenshot](deepblend/docs/brand/banner.png)
 
@@ -21,7 +21,7 @@ Start with a product recipe or your own model. Shape the scene. Compare real ren
 
 [Quick start](#quick-start) · [See the workbench](#see-the-workbench) · [Documentation](deepblend/docs/README.md) · [Latest release](https://github.com/pearjelly/deep-blend/releases/latest) · [Contribute](CONTRIBUTING.md)
 
-**0.36.0 is published on GitHub and npm.** Place a complete lamp on a sloped surface, then keep editing it at its saved position. See the [release record](deepblend/docs/releases/0.36.0.md).
+**0.40.0 is published on GitHub and npm.** Request editable Blender ZIPs (with saved previews) from the agent or workbench, keep Blender file-browser paths project-relative, and use English built-in recipe controls. See the [release record](deepblend/docs/releases/0.40.0.md).
 
 The [lamp walkthrough](deepblend/docs/first-product-creation.md) shows how to preview camera motion, choose a saved camera and frame for review, and deliver images, video, and an editable Blender project.
 
@@ -29,7 +29,7 @@ Use **Save an editable copy** on the Revisions page to download a saved version 
 
 ## Quick start
 
-With **Node.js 22.23.3 or newer**, **DSH 0.1.5-rc.2**, **pnpm 10.28.2** and **Blender 5.2.1** ready:
+With **Node.js 24.22.3 or newer**, **DSH 0.3.0-rc.2**, **pnpm 10.28.2** and **Blender 5.2.1** ready:
 
 ```sh
 npm_config_ignore_workspace_root_check=true npm_config_auto_install_peers=false dsh plugin --profile web add @deepblend/dsh-blender-bundle
@@ -135,7 +135,7 @@ The [lamp walkthrough](deepblend/docs/first-product-creation.md) covers three im
 | **Work with an agent** | Describe a scene, inspect previews and make bounded changes with the DeepBlend Studio preset | [Agent creation guide](deepblend/docs/quick-start.md#work-with-an-agent) |
 | **Build your own recipes or tools** | Validate scene documents and content through the typed public SDK | [Authoring SDK](deepblend/docs/public-api.md) |
 
-The agent preset provides **20 model-visible tools** for scenes, assets, complete fitted views, previews, visual review and delivery.
+The agent preset provides **21 model-visible tools** for scenes, assets, complete fitted views, previews, visual review, poster composition and delivery.
 You can use the gallery and manual workbench controls for your first creation before asking an agent to edit it.
 
 Try this in a session using the DeepBlend Studio preset:
@@ -257,7 +257,7 @@ The host composition owns shared services; the agent preset owns a session's mod
 
 | Development prerequisite | Declared floor |
 | --- | --- |
-| **Node.js** | ≥ 22 for the packages; the DSH CLI needs 22.23.3+ |
+| **Node.js** | ≥ 24 for the packages; the pinned DSH CLI requires 24.22.3+ (or >=26.13.1) |
 
 ```sh
 npm run dev:setup

@@ -1,7 +1,7 @@
 # 🛡️ Carlos 工作流 (carlos-flow)
 
 [![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/skyer-now/carlos-flow)
-[![Version](https://img.shields.io/badge/version-3.10.5-blue)](https://www.npmjs.com/package/carlos-flow)
+[![Version](https://img.shields.io/badge/version-3.11.3-blue)](https://www.npmjs.com/package/carlos-flow)
 [![Glama](https://img.shields.io/badge/glama-mcp-green)](https://glama.ai/mcp/servers/skyer-now/carlos-flow)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -11,7 +11,7 @@
 
 **给 AI 编程 Agent 加一层「可追溯、可核对还原」的中立护栏**
 
-不管你用 OpenCode、Claude Code、Kimi CLI、Cursor 还是 Cline——让 AI 的每次改动**留得下痕迹、追得回现场、还原有依据**，长任务还能少烧点上下文。
+不管你用 OpenCode、Claude Code、Kimi CLI、VS Code（GitHub Copilot / Kilo Code）、Cursor 还是 Cline——让 AI 的每次改动**留得下痕迹、追得回现场、还原有依据**，长任务还能少烧点上下文。
 
 > **约束写在代码里，不写在提示词里。** AI 可以不听话，但越界会被机械拦下。
 
@@ -22,15 +22,16 @@
 | 常见翻车现场 | carlos-flow 怎么处理 |
 |---|---|
 | 让它只改登录接口，它顺手重构了半个仓库 | **作用域门禁**：任务卡绑定本次允许改动的文件（可细到函数级），越界写入在工具调用前被拦下，不依赖 AI 自觉 |
-| 它说「测试全通过了」，其实没跑 | **证据门禁**：没有真实进程退出码，加上负对照证明测试确有判别力，不允许标记完成 |
+| 它说「测试全通过了」，其实没跑 | **证据门禁**：没有真实进程退出码，加上负对照证明测试确有判别力，不允许标记完成；天然无法机器验证的项（如视觉质感、语气风格）必须显式标记 `unverifiable` 并说明理由，拒绝口头蒙混 |
 | 几万行日志打爆上下文 | **输出治理**：大输出落盘为工件，按行区间切片读取，上下文里只留元数据 |
 
 ---
 
-## 💊 三个差异化能力
+## 💊 四个核心能力
 
 - **📼 留痕（审计）**：每次判定与改动写入 SHA-256 哈希链流水，可离线校验。默认裸哈希只能发现意外损坏；设置 `CARLOS_FLOW_AUDIT_KEY` 后升级为 HMAC，能发现**有意篡改**——校验结果里会如实标注当前是哪种模式，不做夸大。
 - **⏪ 还原（计划式，不自动执行）**：派发时自动快照授权文件；`flow_revert_plan` 生成人话还原计划并核对文件摘要。**计划不会自己跑**，需要人工确认后落地，我们不做「悄悄回滚」。
+- **📝 无法机器验证项如实记账（unverifiable）**：对主观体验、长线效果等无法单次命令行验证的验收项，强制审查者在记 PASS 时**逐项声明**并说明原因（`unverifiable: [{ item, reason }]`）。必须匹配任务卡验收原文，且必须在开卡时通过 `unverifiableAcceptance` 显式标记过；不放宽代码验证与负对照门禁，落盘并公示在交付单第 4b 节，拒绝用「看起来没问题」敷衍蒙混。
 - **💰 省上下文**：工件句柄化 + 按行切片 + 字段投影 + 渐进式 Schema。基准脚本 `npm run bench:tokens` 可自行复跑，实测（本机 Node 22，单场景）：5000 行日志（约 274KB）→ 折叠回执 **−98.0%**；工件内按行读 50 行 **−61.3%**；状态接口字段投影 **−93.1%**；单动作 Schema **−95.0%**。500 行这种小体量只有约 −79%，**降幅随输出变大而上升，不是通用承诺**。
 
 ---
@@ -46,7 +47,7 @@
 | 改动审计留痕 | ✅ 哈希链 | 部分（本地 SQLite 记录 + 审计导出，无哈希链） | 部分（每次出报告，无持久链） | ❌ 无内置 |
 | 还原计划 | ✅（生成计划，人工执行） | ❌ 未见 | ❌ 未见 | ❌ 无内置 |
 | 上下文治理 | ✅ 工件切片 | 部分（token 预算与循环检测，无大输出切片） | ❌ 无 | ❌ 无内置 |
-| 写改分离 · 独立复核 | ✅ 双轴（规范 / 验收） | ❌ 无 | 部分（规则 + 你的 AI + 反驳式复核） | ❌ 无内置 |
+| 写改分离 · 独立复核 | ✅ 交叉复核（规范 / 验收） | ❌ 无 | 部分（规则 + 你的 AI + 反驳式复核） | ❌ 无内置 |
 | 真实验证驱动 | ✅ 负对照须有判别力 | ❌ 不执行验证命令 | ❌ 不跑测试，仅静态查「断言为空的测试」 | ❌ 无内置 |
 | 跨平台统一 | ✅ 多宿主共用同一内核 | ✅ 8 个 agent | ✅ git hook / Claude Code / GitHub Actions | ❌ 仅自家生态 |
 
@@ -73,6 +74,7 @@ npm install -g carlos-flow
 carlos-flow init --target opencode     # OpenCode：原生安装（配置 + 两个插件 + 安装标记）
 carlos-flow init --target claude-code  # Claude Code CLI：写入 PreToolUse 钩子
 carlos-flow init --target kimi         # Kimi CLI：写入 PreToolUse 钩子（退出码 2 物理阻断）
+carlos-flow init --target vscode       # VS Code 原生 MCP（GitHub Copilot）：写入 .vscode/mcp.json
 carlos-flow init --target generic      # 通用导出：生成 carlos-mcp.json
 carlos-flow init --target custom-file --file ./host.json --container mcpServers
 # 等价别名：custom-path / --path；未知容器、JSONC、坏 JSON 和链接路径一律拒写
@@ -85,6 +87,8 @@ carlos-flow init --all
 
 `claude-code` 与 `kimi` 两个目标会把**当前 node 的绝对路径**和钩子脚本路径写进宿主配置，并先生成带时间戳的备份；重复执行是幂等的。`claude` 是 Claude Desktop 的旧目标，仍然只做通用导出，不等同原生安装。
 
+`vscode` 目标生成项目级 `.vscode/mcp.json`（`servers` 容器），供 VS Code 原生 MCP 客户端（GitHub Copilot）使用；Kilo Code 等 VS Code 扩展没有专用 `init` 模板，在它自己的 MCP 配置里填同一条 stdio 命令即可。VS Code 系客户端（GitHub Copilot / Kilo Code）没有项目级 PreToolUse 钩子，门禁深度为 MCP 门面工具调用（非物理硬拦截）；Windows 上已通过实机使用反馈验证（详见下方实机状态表）。
+
 Qoder 与通义灵码是不同产品；Claude Desktop 与 Claude Code 也是不同客户端。未逐一进行真实宿主安装、连接、调用验收的平台，不宣称完全支持。
 
 配置前请核对官方材料：[MCP stdio](https://modelcontextprotocol.io/specification/latest/basic/transports)、[Claude Desktop](https://modelcontextprotocol.io/quickstart/user)、[Claude Code](https://code.claude.com/docs/en/mcp)、[OpenCode](https://opencode.ai/docs/mcp-servers/)、[Qoder](https://docs.qoder.com/)、[通义灵码](https://help.aliyun.com/zh/lingma/)。以上是规范/产品参考，不是本项目实测凭据。
@@ -96,7 +100,7 @@ carlos-flow flow_status '{"sessionId":"test"}'
 ```
 输出包含 `"ok": true` 即表示门禁服务已就绪。
 
-默认只拦高危操作（破坏性删除、强推、改凭据文件），日常读改不打扰。任务卡、负对照、双轴审查在需要时由 AI 调用门面工具启用。
+默认只拦高危操作（破坏性删除、强推、改凭据文件），日常读改不打扰。任务卡、负对照、交叉复核在需要时由 AI 调用门面工具启用。
 
 ---
 
@@ -108,8 +112,12 @@ carlos-flow flow_status '{"sessionId":"test"}'
 | **Claude Code (CLI)** | PreToolUse 钩子硬阻断 | ✅ `init --target claude-code` 已实现，测试通过 |
 | **Kimi CLI** | PreToolUse 退出码 2 物理阻断 | ✅ `init --target kimi` 已实现，测试通过 |
 | **Cindy** | 工具执行后旁听记账 + 出口改写 | ✅ 可用；**旁听发生在执行之后，不能事前拦截** |
-| **Cursor / Cline / VS Code** | MCP 协议对接 | ⚙️ 配置已对接，桌面端未逐一实机验收 |
+| **GitHub Copilot (VS Code)** | MCP 门面工具调用（无原生 PreToolUse 钩子） | ✅ 实机使用验证（v3.11.0 修复反馈问题），非物理硬拦截 |
+| **Kilo Code (VS Code 扩展)** | MCP 门面工具调用（无原生 PreToolUse 钩子） | ✅ 实机使用验证（v3.11.0 修复反馈问题），非物理硬拦截 |
+| **Cursor / Cline** | MCP 协议对接 | ⚙️ 配置已对接，桌面端未逐一实机验收 |
 | **Codex** | — | 🔬 不承诺硬门禁 |
+
+VS Code 系客户端（GitHub Copilot / Kilo Code）实测反馈的问题已在 v3.11.0 修复：业务拒绝带 `isError`、写操作强制真实 `sessionId`（`unknown` 拒绝）、普通项目文件降为元数据级、`schema_detail` 返回真实 Schema、非 Git 目录给 `git init` 指引、scope 通配符提示、缺 `verify.cmd` 提示、CLI `--key=value`/`--help`/`--version` 与 `doctor` 多副本盘点；完整清单见 [RELEASE_NOTES.md](./RELEASE_NOTES.md)。
 
 ---
 
@@ -120,8 +128,8 @@ carlos-flow flow_status '{"sessionId":"test"}'
 (记录目标与范围)  →  (领 executor 名额) → (自动生成代码快照)
                                                  │
                                                  ▼
-  6. 完工交付        5. 双轴独立审查       4. 真实命令验证
-(PASS 或一键还原) ← (规范轴与验收轴复核) ← (真跑测试拿有效证据)
+  6. 完工交付        5. 交叉复核独立审查       4. 真实命令验证
+(PASS 或一键还原) ← (规范与验收交叉复核) ← (真跑测试拿有效证据)
 ```
 *(💡 使用高阶门面 `carlos_task(action: "pipeline_start")` 可一键完成第 1~3 步)*
 
@@ -133,11 +141,11 @@ carlos-flow flow_status '{"sessionId":"test"}'
 
 ### 在 Cindy 桌面端中调用
 Cindy 插件采用高效的两段式目录：
-- `list_tools` —— 查看 5 大类目（门禁主链、真实验证、双轴审查与流水、状态·协议·还原、智能触发；默认对外收敛为 4 个门面，`legacy` 面可查看全部 27 个底层操作）；
+- `list_tools` —— 查看 5 大类目（门禁主链、真实验证、交叉复核与流水、状态·协议·还原、智能触发；默认对外收敛为 4 个门面，`legacy` 面可查看全部 27 个底层操作）；
 - `call_tool` —— 执行具体门禁门面或底层操作，参数填错或缺失时自动下发大白话自纠指引。
 
-### 在 OpenCode / Cursor / VS Code 等平台中调用
-OpenCode 先跑 `carlos-flow init --target opencode` 再重启：MCP、门禁插件、自动触发一起就位；其它平台通过标准 MCP 协议接入，在对话里让 AI 助手调用门禁工具链。
+### 在 OpenCode / VS Code / Cursor 等平台中调用
+OpenCode 先跑 `carlos-flow init --target opencode` 再重启：MCP、门禁插件、自动触发一起就位；VS Code 原生 MCP（GitHub Copilot）跑 `carlos-flow init --target vscode` 生成 `.vscode/mcp.json`，Kilo Code 等扩展在自身 MCP 配置中填同一条 stdio 命令；其它平台通过标准 MCP 协议接入，在对话里让 AI 助手调用门禁工具链。
 
 ---
 
@@ -196,7 +204,7 @@ node <npm-global-root>/carlos-flow/telemetry/uploader/telemetry-push.mjs --unins
 
 ## 💻 系统支持
 
-**Windows、Linux（Ubuntu）、macOS 三系统 CI 矩阵全绿**（2026-12-12 起）：`test`、`identity`、`bridge`、`package` 四个任务在 `windows-latest`、`ubuntu-latest`、`macos-latest` 上全部通过，不使用 `continue-on-error`。Windows 另有本机长期实跑；命令行宿主（Claude Code、OpenCode、Kimi CLI）已具备跨平台一键接入入口；GUI 桌面软件待实机充分验收。保留通用路径与进程安全代码不等于其它系统已验证，详见 [平台支持说明](docs/PORTABILITY.md)。开发工具适配不代表所有宿主组合均已实机验收。
+**Windows 本地长期实跑、macOS 全架构真机充分验收（Apple Silicon M 系列与 Intel 双实测通过）、Linux CI 矩阵全绿自动化验证**：`test`、`identity`、`bridge`、`package` 四个任务在 `windows-latest`、`ubuntu-latest`、`macos-latest` 上持续全绿且无 `continue-on-error`。macOS 上已实测完成入口 LF、无卡拦(2)/卡内放(0)/卡外拦(2)、负对照状态机闭环与 launchd 守护任务注册与对称卸载；CLI 命令行宿主（Claude Code、Kimi CLI、OpenCode）已全面具备一键接入；VS Code 内 GitHub Copilot / Kilo Code 已通过实机使用反馈验证（v3.11.0 修复问题，MCP 门面工具调用）；Cursor / Cline 与 GUI 桌面宿主待实机充分验收，详见 [平台支持说明](docs/PORTABILITY.md)。
 
 ---
 
@@ -206,6 +214,7 @@ node <npm-global-root>/carlos-flow/telemetry/uploader/telemetry-push.mjs --unins
 * [宿主支持矩阵与深度分级](./docs/HOST_SUPPORT_MATRIX.md) —— 各工具真实的门禁深度与实测定性
 * [工具契约与审查独立性](./docs/TOOL_CONTRACTS.md) —— 单向信道隔离与接口契约
 * [平台支持与通用安全说明](./docs/PORTABILITY.md) —— 跨平台覆盖清单与实现细节
+* [OpenCode 5 分钟上手](./docs/QUICKSTART_OPENCODE.md) —— 一页可复制的装→验证→开卡→拦截→查证据
 * [声明证据清单](./docs/CLAIMS_EVIDENCE.md) —— 首页每条硬声明对应的代码位置或可复跑命令
 * [吞错与 legacy 复核台账](./docs/SWALLOW_AUDIT.md) —— 41 处有意吞错逐处理由 + legacy 分支判定
 * [智能触发引擎使用指南](./TRIGGER_GUIDE.md) —— 触发评分、副作用分级与双阈值决策详解
@@ -215,7 +224,43 @@ node <npm-global-root>/carlos-flow/telemetry/uploader/telemetry-push.mjs --unins
 
 ---
 
-## 🌟 核心特性与亮点 (v3.10.5)
+## 🌟 核心特性与亮点 (v3.11.3)
+
+### v3.11.3 更新说明：纯新项目空目录开卡与 WorkBuddy 钩子 new_files 放行修复
+
+* **空目录纯新项目可正常开卡**：`scope: []` + `newFiles` 即可授权新建文件，父目录可随文件创建；`scope` 与 `newFiles` 同路径仍拒绝，越界/链接/已存在/敏感路径拦截不变。
+* **WorkBuddy 钩子放行 `new_files`**：写前钩子与共用 `card-scope` 都认 `new_files`；修复 shell 相对路径写入被误判为敏感路径。
+* **嵌套新目录快照**：新目录中的新文件派发时正确记录 `created:true`，负对照/还原可用。
+
+
+### v3.11.2 更新说明：修正 3.11.1 发布说明的计数笔误
+
+* 把 `RELEASE_NOTES.md` 3.11.1 节里写错的「3.11.0 节原文写『覆盖 53/53』」改回「覆盖 54/54」，并把 3.11.0 节的「覆盖 54/54」真正改为 53/53（以 `npm run check:ci-coverage` 的 53/53 为准）。代码与行为不变。
+
+
+### v3.11.1 更新说明：文档口径纠正（套件计数 / 上手进度 / 跨平台状态）
+
+* **套件计数改准**：3.11.0 发布说明原文写「54/54」，实际 `npm run check:ci-coverage` 是 53 个套件（53/53），已更正。
+* **进度写明**：`docs/ROADMAP.md` 5 分钟上手路径标为部分完成——OpenCode 已出 [5 分钟上手](./docs/QUICKSTART_OPENCODE.md)，Cindy / Kimi CLI / Claude Code 待补。
+* **跨平台文案对齐**：`docs/PORTABILITY.md` 删除与当前结论矛盾的过期段落（「仅支持 Windows」「均未验证」），阶段 2–5 标注已在 v3.9.2 完成，与 [宿主支持矩阵](./docs/HOST_SUPPORT_MATRIX.md) 一致。
+
+
+### v3.11.0 更新说明：实测反馈修复（路径别名 / 会话必填 / 元数据级敏感 / CLI）
+
+* **macOS 路径别名误拦修掉**：`/tmp` 与 `/private/tmp` 是同一目录，旧实现字面比较导致「开了卡却判成没开卡」；新增 `realKey()` 统一折真实路径，`card-scope` 与受保护路径判定都改用它。
+* **业务拒绝现在带 `isError`**：卡片不合规不会再显示成"调用成功"；**写操作必须传真实 `sessionId`**（`unknown` 会被拒并给下一步）。
+* **`package.json`/锁文件/Dockerfile/Makefile 不再算敏感路径**：降为元数据级（需确认、可放行），凭据级（`.env`/`id_rsa`/`.npmrc`）照旧硬敏感。
+* **CLI 终于好用**：`--help` / `--version` / `prune`，以及 `--key=value` 扁平参数（PowerShell 不用再拼 JSON 引号）；bridge 先复用同身份进程再起新的。
+* **`schema_detail` 返回真实 Schema**；`doctor` 盘点多副本与失效入口；`flow_stats` 增加 `backup_top`。
+* 新增 [OpenCode 5 分钟上手](./docs/QUICKSTART_OPENCODE.md)。
+
+
+### v3.10.6 更新说明：修复 Claude Code 钩子规范结构、基准脚本打包与 macOS 双架构实测
+
+* **Claude Code 官方钩子格式修复**：`init --target claude-code` 生成符合官方 settings 规范的 `hooks: [{ type: "command", command, args, timeout }]` 对象数组，自动识别并平滑迁移旧版扁平结构条目，避免旧条目残留。
+* **基准测试随包分发**：将 `scripts/bench-tokens.mjs` 正式纳入 npm 发布包白名单，使包安装用户可直接就地执行 `npm run bench:tokens` 验证输出治理降幅。
+* **macOS 双架构真机实测数据固化**：在 Apple Silicon M5 (arm64, Darwin 25.3.0, Node v24.21.0) 与 Intel i7 真实物理机上完成 2/0/2 机械拦截、带判别力负对照全链路验证以及 launchd 守护任务注册与对称卸载实测。
+
 
 ### v3.10.5 更新说明：macOS 命令行真机冒烟，修掉两处静默失效
 
@@ -257,9 +302,9 @@ node <npm-global-root>/carlos-flow/telemetry/uploader/telemetry-push.mjs --unins
 
 ### v3.10.0 更新说明：无法机器验证的验收项与交付单扩展
 
-* **无法机器验证的验收项**：`flow_verdict` 记 PASS 时可逐项声明 `unverifiable: [{ item, reason }]`——item 必须是卡上验收项原文、reason 必须写清楚。它**不放宽任何门禁**（验证/负对照/双轴照旧齐备），只把「这项没法用命令证明」记进状态、审计链与交付单；最多 20 项、总长 4KB，凭空造项与空原因一律拒绝。
+* **无法机器验证的验收项**：`flow_verdict` 记 PASS 时可逐项声明 `unverifiable: [{ item, reason }]`——item 必须是卡上验收项原文、reason 必须写清楚。它**不放宽任何门禁**（验证/负对照/交叉复核照旧齐备），只把「这项没法用命令证明」记进状态、审计链与交付单；最多 20 项、总长 4KB，凭空造项与空原因一律拒绝。
 * **交付单更可读可用**：验证失败会列出 `file:line` 定位（findings，最多 8 条）；新增第 4b 节列出无法机器验证项及其原因，PASS 头条注明「另有 N 项无法机器验证」；还原入口变成可直接复制的 `flow_revert_plan({ sessionId: "..." })`。
-* **测试**：新增 27 条断言，含真实全链路（提交→派发→验证→负对照→双轴→带声明 PASS→读状态→交付单投影）；该套件已进 CI，覆盖检查 50/50。
+* **测试**：新增 27 条断言，含真实全链路（提交→派发→验证→负对照→交叉复核→带声明 PASS→读状态→交付单投影）；该套件已进 CI，覆盖检查 50/50。
 
 
 ### v3.9.4 更新说明：补上 CI 覆盖缺口与文档矛盾
@@ -289,7 +334,7 @@ node <npm-global-root>/carlos-flow/telemetry/uploader/telemetry-push.mjs --unins
 
 * **融合方案：底层拦截精度、结构侵蚀度量与自批阻断**
   * **空洞重定向剥离与 Auditor 只读硬拦截 (`src/judge/gate-eval.js`)**：剥除 `2>/dev/null`、`2>&1`、`2>nul` 等无目标重定向以放行只读排障；对 `claimed_role === 'auditor'` 的审查会话硬阻断一切写操作。
-  * **结构侵蚀度量与分档审查 (`src/judge/structure.js` / `src/handlers/audit.js`)**：零新增依赖度量 Diff 圈复杂度与重复行；单文件改动只派 `spec` 轴，跨模块 / 敏感配置派双轴。
+  * **结构侵蚀度量与分档审查 (`src/judge/structure.js` / `src/handlers/audit.js`)**：零新增依赖度量 Diff 圈复杂度与重复行；单文件改动只派 `spec` 轴，跨模块 / 敏感配置派交叉复核。
   * **防假绿物理实测校验与自批阻断 (`src/handlers/audit.js` / `src/handlers/gate.js`)**：`sensitive` 档位强制 `coverage_disposition`；`PASS` 必须附物理实测证据，硬阻断 `executor` 自批。
   * **交付单证据硬度推断 (`ui/narrator.js`)**：自动标注 `[真实命令实测]` / `[AST结构守卫]` / `[静态核查]` / `[逻辑推演]`。
 * **跨平台发布链路与一键接入**
@@ -312,7 +357,7 @@ node <npm-global-root>/carlos-flow/telemetry/uploader/telemetry-push.mjs --unins
 > 本节依据 v3.9.0 真实 Git Diff 整理，详细说明见 [RELEASE_NOTES.md](./RELEASE_NOTES.md) 与 [CHANGELOG.md](./CHANGELOG.md)。
 
 * **全宿主支持矩阵与深度分级 (`docs/HOST_SUPPORT_MATRIX.md`)**：
-  * **真实数据定性**：依据 2500+ 条门禁流水明确 Kimi（物理硬门禁）、OpenCode（减速带）、Cindy（旁听改写）、Claude Code（进程内阻断）、Codex（不承诺硬门禁）、Cursor/VS Code（待充分实测）以及 Bridge（内部守护通道）深度分级，不将模板对接冒充验收。
+  * **真实数据定性**：依据 2500+ 条门禁流水明确 Kimi（物理硬门禁）、OpenCode（减速带）、Cindy（旁听改写）、Claude Code（进程内阻断）、Codex（不承诺硬门禁）、Cursor/VS Code（待充分实测）以及 Bridge（内部守护通道）深度分级，不将模板对接冒充验收。（该条为 v3.9.0 当时状态；v3.11.0 起 VS Code 系客户端实测状态见上方「实机状态」表。）
 * **验证失败结构化 findings 契约与死循环熔断 (`src/handlers/verify.js`)**：
   * **结构化契约下发**：测试失败时统一派生 `findings: [{ file, line, message }]`，且未探测到位置时如实返回 `null`，彻底清除硬编码回退虚拟位置逻辑。
   * **3 次失败熔断拦截**：同一卡片同一命令无改动连续 3 次失败自动阻断，防止模型盲目消耗 Token。
@@ -391,7 +436,7 @@ node <npm-global-root>/carlos-flow/telemetry/uploader/telemetry-push.mjs --unins
 * **四大高阶复合门面工具 (High-Level Facades)**：
   * **`carlos_task`**：聚合管理任务的留痕、开卡、角色认领、复合派发与结果保存 (`submit` / `claim` / `dispatch` / `start` / `pipeline_start` / `protocol` / `add_user_msg` / `save_result`)；
   * **`carlos_verify`**：聚合管理真实验证执行、反向负对照证伪、越界自查与触发检查 (`run` / `falsify` / `check_scope` / `trigger_check` / `diff_hunks`)；
-  * **`carlos_review`**：聚合管理双轴独立审查、审查结论提交、最终裁定与调研互审 (`axes` / `submit` / `guard` / `verdict` / `audit` / `advisory_axes` / `advisory_submit` / `advisory_guard`)；
+  * **`carlos_review`**：聚合管理交叉复核独立审查、审查结论提交、最终裁定与调研互审 (`axes` / `submit` / `guard` / `verdict` / `audit` / `advisory_axes` / `advisory_submit` / `advisory_guard`)；
   * **`carlos_manage`**：聚合管理状态查询、一键人话撤销、回滚计划与存储度量 (`status` / `cancel` / `revert` / `stats` / `bypass` / `mode`)。
 
 ### 3. 专用 MCP 服务端启动入口与多平台规范配置 (v3.3.3)
@@ -427,7 +472,7 @@ node <npm-global-root>/carlos-flow/telemetry/uploader/telemetry-push.mjs --unins
 ### 7. 调研与方案轻量互审体系与会话身份自动继承 (v3.1.0 ~ v3.2.1)
 * **Evidence 调研轴**：复核是否真的执行了查询、引用来源是否真实支撑结论、声明与证据是否一一对应。
 * **Feasibility 方案轴**：复核方案合理性、技术可行性、影响面评估以及可执行的回滚方案。
-* **纯规则轻量触发决策引擎**：支持中英双语语义识别，常规查询（`none`）静默不打扰，时效/排障问题单轴（`single`），高风险架构/发布方案决策双轴（`dual`）。
+* **纯规则轻量触发决策引擎**：支持中英双语语义识别，常规查询（`none`）静默不打扰，时效/排障问题单轴（`single`），高风险架构/发布方案决策交叉复核（`dual`）。
 * **会话身份自动继承 (session_context)**：支持宿主环境自动注入 `carlosContext.session_id`，调用方未手填时自动补位，彻底消除状态落到 `unknown` 导致任务卡与审计记录互不可见的问题；显式指定优先。
 
 ---

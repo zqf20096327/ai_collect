@@ -283,7 +283,6 @@ cd ios && pod install && open PocketPal.xcodeproj
 
 Feel free to reach out if you'd like to discuss on-device AI, digital pets, or anything interesting.
 
-- 微信 / WeChat：`YanZhi_CO_Ltd`
 - 邮箱 / Email：[qiaomimi1314@gmail.com](mailto:qiaomimi1314@gmail.com)
 
 ## 🌍 多语言 / Localization

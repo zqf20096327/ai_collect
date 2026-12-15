@@ -4,6 +4,12 @@ Predator is Aether AI LLC’s cybersecurity platform for authorized testing, inc
 
 Aether AI LLC develops and maintains Predator and its tools, including UCL, Nano, Agent Browser, AntiFlock, Scrambler, and Aether Agent. Aether maintains the operator software privately.
 
+**Where to start**
+
+- **Defense contractors.** Compare a supplier’s software release with the approved build in [Enterprise security](#enterprise-security). Follow changes through retest and prepare a [signed report](#investigations-and-reports) for your customer.
+- **National security programs.** Review who can approve work in the [Console](#r4d-console). [Rehearse a repair](#p-box-verification), follow [delivery to a disconnected site](#atlas-delivery) and [verify the incident record offline](#checking-a-blu4-record-yourself).
+- **New to Predator.** Start with the [70-second Console walkthrough](#r4d-console). If your website loads but customers can’t finish checkout, see how [browser checks](#agent-browser-and-http) and a [lab rehearsal](#web-policy-review) help narrow down what changed. The [subsystem map](#predator-subsystem-map) and [glossary](#glossary) explain the tools.
+
 **How Aether tracks cybersecurity generations**
 
 Aether’s generation labels describe shifts across the security industry and how Predator has evolved alongside them.
@@ -57,7 +63,11 @@ In the map below, solid lines show documented handoffs. Dashed lines show propos
 
 R4D is Predator’s red team for authorized security testing. Its private research case files identify the approved environment, the checks performed, and what Aether has disclosed publicly.
 
-[Console](#r4d-console) · [Operator tools](#engineering-and-operator-tools) · [UCL](#ucl) · [Agent Browser and HTTP](#agent-browser-and-http) · [P-BOX](#p-box) · [Crucible](#crucible-adaptive-quantum-threat-modeling) · [Nano × R4D](#nano-language-and-its-search-mechanics) · [Gen3 and HTB](#gen3-private-security)
+**Find a feature**
+
+- **Review and report.** [Console](#r4d-console) · [What the Console shows](#console-features) · [Investigations and reports](#investigations-and-reports) · [Enterprise security](#enterprise-security) · [Evidence tools](#evidence-tools)
+- **Run a test.** [Operator tools](#engineering-and-operator-tools) · [UCL](#ucl) · [Agent Browser and HTTP](#agent-browser-and-http) · [P-BOX](#p-box)
+- **Research.** [Crucible](#crucible-adaptive-quantum-threat-modeling) · [Attack-chain library](#attack-chain-coverage) · [CVE catalog](#cve-research-catalog) · [Nano × R4D](#nano-language-and-its-search-mechanics) · [Gen3 and HTB](#gen3-private-security)
 
 <a id="r4d-console"></a><a id="contract-walkthrough"></a>
 
@@ -106,16 +116,103 @@ R4D is Predator’s red team for authorized security testing. Its private resear
 
 </details>
 
-#### One working day, on one screen
+<a id="one-working-day-on-one-screen"></a><a id="console-features"></a>
 
-<p align="center">
-  <img src="docs/media/predator-console/console-working-day.gif" width="960" alt="One working day in the Predator console on sample records: the morning review puts what needs a person first and shows a sensor gone quiet as Blind; an authorized test is planned and its one-sentence plan signed; a run is rebuilt from its records; a finding shows its history and a rolled-back repair is not called fixed; a release gate names what to fix first; and the day ends with a record search and an export auditors can verify offline."><br>
-  <sub>Recorded from the console on sample records. No live system is shown.</sub>
-</p>
+#### What the Console shows
 
 - **Operator control.** The Console shows the operator, scope and permitted actions across R4D, BLU4 and ATL4S. Changes require a local signature.
-- **Approval checks.** In a scripted trial, only the approved request wrote a file. Denial, timeout and signer failure blocked the write. Live model chat remains untested. [Trial records](docs/research/console-approvals-v1.md)
+- **Approval checks.** In a scripted trial, only the approved request wrote a file. Denial, timeout and signer failure blocked the write. Live model chat remains untested. [Trial records](docs/research/console-approvals-v1.md) · [Approvals clip](docs/media/predator-console/r4d-approvals.gif)
+- **Decision history.** Trace a decision to the signed observation and journal entries available at the time. Later evidence stays visible without changing the original record.
+- **Missing approvals.** In a trial, a re-signed [mission pack](docs/research/mission-pack-v1.md) passed its integrity check. Comparing it with a separately retained list of required records exposed the missing approval.
 - **Next steps.** The [Next tab](docs/media/predator-console/r4d-next.gif) suggests up to five registered runs and starts none automatically. Its ranking has been tested on samples.
+- **Systems timeline.** Review scheduled checks and follow an incident from the first observation through recovery review.
+  - Open the supporting record to check its source, scope and freshness. Viewing the timeline grants no approval.
+- **Review workbench.** Open the workbench with `Ctrl+K` or `Cmd+K`.
+  - Preview a local JSON draft to see counts of findings, evidence references, timeline entries and publication blockers.
+  - In the offline review environment, with an authorized session, inspect a recorded observation, attach the result to a case and preview a report.
+
+<a id="investigations-and-reports"></a>
+
+### Investigations and reports
+
+Keep one case from the first note to a signed report that a reviewer can check without Aether. Aether tested these tools with synthetic records.
+
+<p align="center">
+  <a href="docs/media/predator-console/r4d-case-notebook.mp4"><img src="docs/media/predator-console/r4d-case-notebook.gif" width="960" alt="A 49-second walkthrough of one synthetic case. Notes, a question and a hypothesis are saved as revisions with their evidence, and a model suggestion stays marked unverified. A finding with a conflicting observation cannot be confirmed. It moves from draft to awaiting retest, is refused resolution without recovery evidence, resolves once independent retest evidence is attached, and is later reopened while revision 20 still reads resolved. A signed archive opens read-only at that revision and flags evidence that has since expired. Twelve report designs are shown, with PDF, HTML, Markdown and JSON exports and the checks that hold a release. The signed report verifies offline, then fails after a byte, the expected revision, the policy, an original or the signer is changed."></a><br>
+  <sub>Drawn from the review modules' output on a synthetic case with a lab key. It is not a recording of the Console.</sub>
+</p>
+
+- **Case notebook.** Keep notes, questions and hypotheses with the evidence available at each revision.
+  - Link supporting and conflicting observations to a finding. Keep model suggestions marked as unverified.
+  - Compare revisions or open a signed, read-only archive at an earlier cutoff. Flag evidence that is no longer available.
+- **Finding review.** Track a finding from draft through review, remediation and retest.
+  - Record the affected asset, expected and observed behavior, impact, severity, owner and recommended action.
+  - Require independent recovery evidence before resolution. Reopen a finding without losing the original decision.
+- **Report drafts.** Choose from 12 designs covering executive summaries, technical assessments, incident response, retests and evidence appendices.
+  - Export PDF, DOCX, HTML, Markdown or JSON. Check required sections, duplicate findings, unresolved placeholders and evidence references before release.
+  - Verify a signed report offline against the expected case revision, disclosure policy, exported files and retained originals.
+
+<a id="enterprise-security"></a>
+
+### Enterprise security
+
+R4D checks owner-approved exports and software artifacts offline. Aether tested these checks with synthetic records. Native execution and automatic integration across Predator remain unverified.
+
+<p align="center">
+  <a href="docs/media/predator-console/enterprise-checks.mp4"><img src="docs/media/predator-console/enterprise-checks.gif" width="960" alt="A 52-second walkthrough. Five Console screens on fixture data show the operator, scope and permitted actions, a hold answered with the operator's key, a decision page, the Next runs tab and one system's activity timeline. Then offline checks on synthetic records: Active Directory, smart cards and AWS each show a clean result, drift, and a stale or partial export reading unknown; Azure DevOps, source code and Linux binaries follow one approved revision and locate a changed binary to its section; SQL Server leaves the result open when audit evidence is missing. Evidence tools decode values locally, compare artifacts with a signed manifest and show which guidance is current."></a><br>
+  <sub>Console screens show fixture data. Check results come from running each check on synthetic records. PowerShell and scheduled reassessment were not run for this recording.</sub>
+</p>
+
+- **Active Directory.** Compare directory settings with the owner’s approved baseline.
+  - Identify changes to privileged group membership, permissions and delegated access.
+  - Check Kerberos policy, domain trusts and Group Policy hashes. Flag incomplete or stale exports.
+- **Azure DevOps.** Trace an approved source revision through build and deployment records.
+  - Check branch protections, required reviewers and pipeline approvals.
+  - Review service account roles, service connection owners and variable protection settings without recording secret values.
+- **SQL Server.** Review sanitized configuration exports without connecting to the database.
+  - Compare administrator privileges, linked-server relationships and scoped SCCM roles.
+  - Check authentication, auditing, database encryption and encrypted connections. Missing audit evidence leaves the result open.
+- **Linux binaries.** Inspect 32-bit and 64-bit ELF files in either byte order without running them.
+  - Identify x86, x86-64, ARM, ARM64, RISC-V, MIPS and PowerPC builds. Read the GNU build ID, declared dependencies and embedded resources.
+  - Compare file and section hashes with a signed inventory. Flag changes that weaken the security settings required for an approved release.
+- **AWS.** Review sanitized cloud inventories one account and region at a time.
+  - Compare IAM grants, trust relationships and resource dependencies with owner policy. Review administrative changes alongside CloudTrail coverage.
+  - Check storage, encryption, logging and backup settings. Compare S3 public access controls with literal values in Terraform or CloudFormation exports.
+- **Source code.** Search an approved repository snapshot at a specific commit.
+  - Find files by name or directory and trace Python definitions, calls and imports to individual lines.
+  - Compare revisions and flag changes outside the approved set. Reuse analysis for unchanged files.
+- **PowerShell.** Inspect a script’s syntax and structure without running it.
+  - Review declared functions, parameters and module references. Compare the script hash with the approved revision.
+- **Smart cards.** Review signed PIV and CAC observations from an enrolled reader offline.
+  - Check certificate validity, trust and revocation. Distinguish proof of key control from the reported origin of the key and evidence of a successful sign-in.
+- **Assessment planning.** Choose from 12 profiles and check which tools and environments can support the work.
+  - Check signed P-BOX inventories against the requirements for ten container profiles before scheduling a lab.
+  - Track completed checks, available evidence and policy compliance separately. A check can finish while proof of a fix is still missing.
+- **Scheduled reassessment.** Opt in to periodic checks or repeat an assessment when new evidence arrives, maintenance ends or a repair is recorded.
+  - Combine duplicate triggers and resume pending work after restart. If publication is uncertain, check the journal before retrying.
+  - Recheck owner authorization before dispatch and honor revocation and operator stop requests.
+
+#### Binary & Diagnostics
+
+The Console groups software and application evidence into 11 sections. Aether tested the workspace with sample records in desktop and mobile browser layouts.
+
+- **Software details.** Review the build, security settings and dependencies alongside the approved release.
+  - Use seven profiles to read structured records field by field. Keep the original evidence available for comparison.
+- **Application history.** Compare the last healthy observation with the first failure and the state after restart.
+  - Trace recurring failures to the affected application version. See where independent observations disagree or where a report is missing.
+- **Recovery review.** Open the lab results, proposed correction and supporting evidence together.
+  - Check whether the application loaded the approved version and resumed the work users depend on.
+
+<a id="evidence-tools"></a>
+
+#### Evidence tools
+
+- **Recorded data.** Inspect JSON and XML, classify text and binary inputs, and normalize Unicode and timestamps.
+  - Decode Base64, hexadecimal and URL-encoded values locally. Keep the original evidence intact and raw decoded text out of previews.
+- **Integrity checks.** Compare SHA-256 and SHA-512 digests with a signed manifest.
+  - Identify missing, changed and duplicate artifacts. Trace each transformation to its input and output digests.
+- **Technical references.** Search signed offline guidance by topic and title.
+  - See which revisions are current, stale, superseded or in conflict.
 
 <a id="engineering-and-operator-tools"></a>
 
@@ -140,6 +237,8 @@ R4D is Predator’s red team for authorized security testing. Its private resear
 
 - **AgentPool** coordinates workers and collects evidence for the approved mission.
 - **CircuitPool** saves verified procedures with their sources and checks that the conditions still hold before replay.
+  - Keep successful recoveries alongside failed attempts. Give less weight to procedures that caused regressions.
+  - Check that a procedure fits the current application, remains qualified and has current authorization. Each new repair needs its own approval.
 - **GenPool** plans training and independent evaluation from a fixed set of evidence. The current version is opt-in and produces plans only.
 - **Protocol 1** can send a case to JEV for an advisory review. A test on the software determines the result.
 
@@ -161,6 +260,10 @@ Unlimited Context (UCL) is Aether’s open-source memory system. It saves missio
 
 - **Shared browser.** Agent Browser is Aether’s open-source, self-hosted tool for sharing a Chrome session. In the [recorded demo](https://github.com/AetherAi4/agent-browser#readme), the operator takes over for two-factor authentication and returns control. [MCP integration](https://github.com/AetherAi4/agent-browser/blob/main/docs/MCP.md)
 - **Direct service checks.** HTTP shows how a service responds. In the [route pilot](docs/research/blu4-route-hold-demo.md), an independent HTTPS check confirmed application health while AntiFlock checked the network route.
+- **Publication review.** Compare a page’s recorded HTTP response and rendered browser view with the approved release.
+  - Track changes to scripts, assets and third-party integrations. Keep the two observations separate so reviewers can see where they disagree.
+- **Application retests.** Compare the same customer task before and after a release.
+  - In a local checkout test, a browser followed the order through confirmation while HTTP checks measured service availability separately. This helps explain how a site can respond while checkout still fails.
 
 <a id="p-box-htb-training"></a><a id="p-box"></a>
 <a id="disposable-pwnbox-for-autonomous-missions"></a>
@@ -228,6 +331,16 @@ On a configured Linux/KVM workstation, choose **Systems → Launch P-BOX**. A se
 - **Manage the session.** Check time remaining, CPU and memory use. Extend the session from Systems.
 - **Start fresh.** Choose **Destroy P-BOX**. The manager verifies cleanup before reusing the workspace.
 
+#### Build your own lab
+
+- **Visual Lab Builder.** Choose from 12 templates and 36 defensive exercises. Save the setup as a blueprint another reviewer can inspect.
+  - Define the expected behavior, record the starting configuration and compare a proposed change with the original.
+  - Rehearse a service restart or [web policy change](#web-policy-review). Check that other services stay available and restore the original settings.
+- **Experiment controls.** Pause at a checkpoint, resume an approved session or cancel the exercise.
+  - In simulated sessions, the lab stopped and released its reservation when approval expired, the owner revoked access or the operator stopped the run.
+
+Aether tested the builder in Chromium with a local application and simulated resource reservations. Multi-machine setup and independent cleanup verification on customer equipment remain unverified.
+
 <a id="p-box-verification"></a>
 
 #### Defensive verification for national security programs
@@ -236,18 +349,36 @@ A repair at a disconnected site should leave a record that outlasts the VM. Reta
 
 - **Signed approvals.** See who authorized the work, which environment they approved and when permission expires.
 - **Resource limits.** The environment broker schedules checks within the approved CPU and memory limits.
-- **12 defensive lab profiles.** Rehearse audit logging, service recovery and rollback before a field exercise.
+- **Signed R4D checks.** The defensive runner binds an approved audit-logging check to one environment request. It rechecks permission during the run and requests shutdown if authority expires.
+- **Linux/KVM isolation.** The opt-in provider separates supervision from observation. The broker keeps resources reserved until it can verify disposal of the exact VM.
+- **Defensive lab profiles.** Use the [Lab Builder](#build-your-own-lab) to rehearse audit logging, service recovery and rollback before a field exercise.
 - **Mission review.** Use R4D and Tasks to compare the approved plan with what ran and where.
 - **Decision replay.** In Crucible, replay a decision without one observation. Follow the original evidence in Memory.
 - **Offline deployment.** Plan installation and rollback without network access. The customer decides who holds and reviews the evidence.
 - **Evidence selection.** Nano and CFC research compares ways to choose the next check. Independent evaluation is pending.
+- **Repair rehearsals.** Test SQL audit changes and software replacements in simulated P-BOX sessions.
+  - Compare service health before and after each change, test rollback and verify signed cleanup records.
+  - Quarantine the test slot when cleanup remains unverified. A rehearsal report grants no delivery authority.
 
 **Evidence and limits**
 
 - Aether recorded [three live service cutovers in P-BOX](docs/research/blu3-watchdog-validation.md#live-scrambler-rotation-in-p-box) and a [separate ATL4S offline repair trial](#atlas-delivery).
-- The integrated workflow used simulated environments. Qualification on a real guest and independent customer replay remain pending.
+- P-BOX tests exercised the defensive runner and broker in simulated environments. Native Linux/KVM qualification and independent customer replay remain pending.
 
 [Discuss a defensive evaluation](#access-and-participation)
+
+#### Research Grounds
+
+- **Eight offline exercises** cover Linux applications, Windows policy records and software behavior.
+  - Compare source code with a compiled Python artifact and check configuration consistency across platforms.
+  - Each exercise fixes the input files, permitted evidence and time limits so reviewers can repeat the same task.
+- **Ten PowerShell and Windows exercises** cover script comprehension, permissions, logging and service recovery.
+  - Compare diagnoses under the same evidence budget and check how each reviewer handles conflicting observations.
+- **Repair checks** test whether a proposed fix restored the expected behavior.
+  - Preserve the first diagnosis and repair proposal, then check the outcome using independent observations and regression tests.
+  - Keep the case open when the fault persists. Record uncertainty when observations disagree.
+- **Application diagnostics** compare how reviewers interpret the same failure across releases.
+  - Examine whether a correction restored checkout, whether a dependent service recovered and whether a rollback brought back the original behavior.
 
 <a id="the-cli-crucible-and-the-research-loop"></a>
 <a id="crucible-adaptive-modeling-and-quantum-depth"></a>
@@ -257,6 +388,9 @@ A repair at a disconnected site should leave a record that outlasts the VM. Reta
 ### Crucible · Adaptive quantum threat modeling
 
 Crucible helps reviewers decide which check to run next. It records the source revision, the question under review and the tests that must keep passing as new evidence comes in.
+
+- **Investigation replay.** Attach software comparisons, browser observations and diagnostic records to the same case.
+  - Reopen a lab investigation after restart and check that the draft still matches the evidence available at the original review.
 
 <p align="center">
   <img src="docs/assets/crucible-lockpick.gif" width="960" alt="Illustrative Crucible lockpick diagram. A checkpoint holds verified evidence while candidate chains fan out. Modeled energy ranks tests; a native software receipt is required before a candidate can become a HIT. If configured, JEV gives advisory triage. Supported evidence and open obligations feed the next checkpoint, while the repair is validated separately. The four pins are schematic, not four executed workers."><br>
@@ -270,6 +404,7 @@ The four pins illustrate the design. The number of checks varies by run. The [ex
 
 - **Fan-out depth** shows the roles assigned to each step, what each role cost and which roles were paused or exceeded budget.
 - **Exploration** connects each step to the observations behind a finding. Dashed lines flag records that failed verification.
+- **Evidence review.** Follow the same checkpoint across Tasks, Crucible and Memory to see which observation supported a decision and whether a later rollback changed the current state.
 
 The clip uses sample records. A live task has yet to be demonstrated in this view.
 
@@ -305,7 +440,7 @@ The clip uses sample records. A live task has yet to be demonstrated in this vie
 <details>
 <summary><strong>Quantum depth: how cycles chain together</strong></summary>
 
-##### Quantum depth
+#### Quantum depth
 
 Each checkpoint records what the team learned and what the next step must address.
 
@@ -360,7 +495,7 @@ Crucible keeps earlier successes and failures visible. In the [CharLS study](doc
 
 **Research mode** uses these sources and CVE records to propose explanations and look for counterexamples. Reviewers must check the source and confirm the behavior on the software before recording a finding.
 
-##### AX · Anthropic SDK
+#### AX · Anthropic SDK
 
 The [Anthropic research card](docs/assets/anthropic-sdk-crucible-private.svg) maps three local hypotheses to one trust boundary. The paths are independent. Vendor confirmation and deployed impact remain unestablished.
 
@@ -373,6 +508,14 @@ The [Anthropic research card](docs/assets/anthropic-sdk-crucible-private.svg) ma
 - **Affected products.** Look up a CVE ID to see affected products and advisories from [CVE JSON 5.x](https://github.com/CVEProject/cvelistV5) records.
 - **Risk context.** NVD adds technical detail. CISA’s Known Exploited Vulnerabilities catalog flags documented exploitation. FIRST’s EPSS estimates the likelihood of exploitation.
 - **Review history.** Predator reads the shortlisted records before ranking them and logs which ones it reviewed.
+- **Dependency review.** Compare CycloneDX 1.5 inventories with pinned OSV advisories for PyPI and npm.
+  - Flag matching versions for review and retain signed exceptions or conflicting evidence alongside each finding.
+  - Java coverage is limited to an offline Log4Shell exercise that distinguishes Log4j Core from API-only inventories.
+- **Advisory history.** Reassess an inventory against signed offline vendor, CVE and OSV records.
+  - Track revisions, withdrawals and superseded guidance. Flag conflicting assessments of the same advisory and request missing version evidence.
+  - Search imported guidance across languages and trace each record to its source. Link relevant findings to MITRE ATT&CK techniques while keeping observed activity separate from research references.
+- **Patch status.** Check whether an update applies to the software a team actually runs.
+  - On Linux, account for fixes a vendor applied to an older release. On Windows, check whether an installed update took effect after restart.
 
 <a id="cross-reference-in-research-mode-and-drive"></a>
 
@@ -391,6 +534,9 @@ The [Anthropic research card](docs/assets/anthropic-sdk-crucible-private.svg) ma
 </p>
 
 Nano helps R4D choose what to check next. An independent verifier checks the results before the team reuses them.
+
+- **Repeatable comparisons.** Two runs of 19 public examples produced identical records across five approaches to selecting evidence.
+- **Candidate checks.** The evaluator rejects incomplete or incompatible selection rules before scoring. The reserved evaluation remains unscored and the current policy stays in place.
 
 <a id="three-engines"></a><a id="the-three-engines-in-plain-words"></a><a id="how-nano-represents-a-stalled-case"></a>
 
@@ -418,6 +564,15 @@ Nano helps R4D choose what to check next. An independent verifier checks the res
 <p align="center">
   <a href="docs/assets/engine-classical-search.svg"><img src="docs/assets/engine-classical-search.gif" width="760" alt="Classical search tests a candidate, uses blind feedback to continue within budget, and stops on independent verification or when it runs out of attempts. Open the static diagram."></a>
 </p>
+
+#### Choosing the next defensive check
+
+- **Evidence selection.** Compare how well each strategy diagnoses an incident with up to four observations.
+  - Replay the first decision across 60 synthetic cases covering identity, releases, SQL, Linux and Windows.
+  - The candidate diagnosed 50 cases correctly versus 47 for the incumbent, but closed five cases incorrectly versus two. Predator kept the incumbent.
+- **Independent evaluation.** The evaluator preserves first results and skipped cases for replay. Reserved cases remain unscored.
+- **Diagnostic research.** Compare a model’s choice of evidence with a fixed checklist and the current selection method.
+  - Track correct diagnoses, cases closed in error and the cost of each observation. The development exercises included hints, so independent testing is still needed before changing the default.
 
 <details>
 <summary><strong>How Nano records and verifies a decision</strong></summary>
@@ -451,6 +606,11 @@ flowchart LR
 
 BLU4 combines signed observations to decide whether an owner-approved response is warranted. Each incident records the trigger, action and recovery checks for offline review.
 
+<p align="center">
+  <a href="docs/media/blu4-console/blu4-one-incident.mp4"><img src="docs/media/blu4-console/blu4-one-incident.gif" width="960" alt="A 58-second walkthrough of the published sample incident on web-01. The owner first signs what BLU4 may do alone and for how long. One sensor fires and one source is slowed, then tarpitted, each confirmed by independent evidence, while a route sensor that goes blind for 50 seconds is recorded as a gap. Scrambler moves the service to a clean backend and freezes the old one. The service-wide hold comes only when edge and host sensors both report. Every action expires and the service returns to its original backend. The public offline verifier returns 28 of 28 lines verified and Verdict PASS, and all 15 altered copies fail. Three Console screens on fixture data show lost visibility, what may act without a person, and an unknown status."></a><br>
+  <sub>Timeline rows are the public verifier's output on the <a href="tools/blu4-incident-vectors/valid/bundle.json">sample incident</a>, shortened to fit. Console screens show fixture data. The Active Directory watchdog was not run for this recording.</sub>
+</p>
+
 <a id="the-blu4-loop"></a>
 <a id="how-blu4-makes-a-decision"></a>
 <a id="what-blu4-can-watch"></a>
@@ -458,6 +618,54 @@ BLU4 combines signed observations to decide whether an owner-approved response i
 - **Coverage.** [Sensors](docs/research/blu4-sensor-kit-v1.md) report on routes, web traffic, hosts and tool calls. A silent sensor leaves a visible gap.
 - **Approval.** New rules start in observation mode. The owner [sets the scope and duration](docs/research/blu4-promotion-ladder-v1.md) of any action.
 - **Corroboration.** A [service-wide hold](docs/research/blu4-contract-v1.md) requires agreement from two independent types of sensor.
+
+**Windows security review** uses sanitized records and signed reports offline.
+
+- **Authentication and services.** Review Windows authentication and service records against owner policy.
+  - Check legacy NTLM use, DCOM settings and whether an approved exception still applies.
+  - Compare WebClient startup and running states with policy. Review WebDAV policy separately.
+- **Runtime integrity.** Compare signed application reports with the approved software revision.
+  - Check the installed file hash, loaded components and authorized instrumentation for the same application.
+  - Flag stale reports and missing observations so reviewers can see which checks remain unresolved.
+
+### Enterprise watchdogs
+
+BLU4 can reassess approved records on a schedule or after an event. Aether tested these opt-in workflows offline with synthetic evidence. A configuration change alone cannot trigger containment.
+
+- **Active Directory.** Trace changes to privileged access and directory policy.
+  - Match group membership and delegation changes to approved maintenance and flag expired exceptions.
+  - Track changes to Kerberos, Group Policy, domain trusts and certificate authority settings.
+- **Software supply chain.** Follow an Azure DevOps release from source revision to deployment approval.
+  - Flag weaker branch protections and changes to reviewer requirements, service connection owners or variable protections.
+  - Check the build against its release manifest and request independent confirmation of its origin.
+- **SQL Server.** Track changes to auditing, authentication, encryption and administrative access.
+  - Compare role assignments, linked servers and SCCM permissions with approved changes.
+  - Request a fresh export when evidence expires. If required auditing is disabled, prepare a restoration proposal for review.
+- **Linux software integrity.** Compare an installed executable with its approved release.
+  - Locate changed sections and check the build ID and declared dependencies.
+  - Compare the file with signed runtime observations to see which version loaded after restart.
+- **Application health.** Match signed reports to the application and version under review.
+  - Flag a pending restart or a mismatch between installed and running versions. Flag conflicting reports for review and reopen the incident if the failure returns.
+- **Cloud monitoring.** Schedule AWS export reviews and follow changes within the same account and region.
+  - Review administrative events alongside policy differences and request independent confirmation of a correction.
+- **Source and release monitoring.** Connect a repository revision to its build, dependency inventory, deployed artifact and publication records.
+  - Track redacted scanner findings and check for independent removal and rotation evidence when credentials are affected.
+- **Windows policy monitoring.** Compare PowerShell and Windows configuration snapshots after maintenance or restart.
+  - Correlate sanitized activity with approved changes and flag unresolved differences in services, permissions and startup settings.
+- **Incident history.** Connect related observations across enterprise checks and Windows runtime reports.
+  - Match authenticated records to the same asset and revision. Repeated copies count as one source.
+  - Keep conflicting observations visible, request missing evidence within budget and reopen recurring incidents.
+
+<a id="web-policy-review"></a>
+
+### Web protection policy review
+
+- **Test changes before rollout.** Check whether a proposed rule blocks legitimate customer activity or disrupts a service that should stay available.
+  - Compare browser results with direct service checks. Verify that maintenance restrictions still apply and neighboring pages remain reachable.
+- **Review the decision.** In a local P-BOX exercise, the existing policy allowed two of three customer tasks. An incorrect change allowed only one, so BLU4 rejected it.
+  - A revised policy allowed all three tasks, including checkout. It remained under review. Restoring the original configuration reproduced the original result.
+
+The exercise used a local website and simulated authorization. Live firewall integration and independent deployment verification remain unverified.
 
 [AntiFlock × BLU4](#antiflock) · [Scrambler × BLU4](#scrambler) · [Recovery demo](#blu4-suite-demonstration) · [Check a record](#checking-a-blu4-record-yourself)
 
@@ -502,6 +710,12 @@ BLU4 combines signed observations to decide whether an owner-approved response i
 - **402 of 402 requests completed** in a Linux container rehearsal. Twenty needed one retry.
 - **Test conditions.** NGINX and Scrambler ran with local clients and a simulated route sensor. Production enrollment and rule promotion are pending. [Transcript](docs/media/blu4-suite/README.md)
 
+**BLU4 service recovery tests** used a simulated service and signed client observations.
+
+- **Customer-visible recovery.** A client opens the service, retrieves an item summary and checks the returned value over time. A healthy front page alone cannot establish recovery.
+- **Neighbor health.** Paired runs compare the same fault with response enabled and disabled while monitoring a second service.
+- **Rollback and recurrence.** All 30 pairs matched the expected outcomes, including a later outage and a failed rollback. Native service qualification is pending.
+
 <a id="what-an-operator-sees"></a>
 <a id="the-blu4-console"></a>
 <a id="blu4-console"></a>
@@ -538,6 +752,38 @@ ATL4S delivers signed repairs to disconnected systems. The operator approves the
 - **Roll back and revoke.** Rollback restored the original settings. A signed revocation blocked a fresh installation. [Verify the receipts](docs/research/atlas-receipt-verification.md)
 - **Check the signature format.** The trial used Ed25519. The [dual-signature format](docs/research/atlas-receipt-v2.md) adds ML-DSA-65 and has separate fixture evidence.
 
+**ATL4S offline recovery tests** used recorded receipts and simulated customer custody.
+
+- **Installation preflight.** Check the offline repair inputs and replay earlier installation and rollback receipts against the pinned verifier.
+- **Effective state.** Compare a separate observation of the audit setting with the approved repair and rollback history. All 22 test cases matched the expected outcome.
+- **Customer verification kit.** The offline verifier compares the package with separately held trust records and expected file hashes. In a same-machine simulation, it detected missing evidence in all three omission tests. Independent verification on a second machine is pending.
+
+**Repair planning** turns a verified discrepancy into a proposal for owner review.
+
+- **Scope the change.** Prepare a SQL audit correction, Linux software replacement or Windows service repair. Identity and release policy changes remain recommendations.
+  - Bind the proposal to the owner, resource version, policy and supporting evidence.
+  - Specify when to stop, restart, verify the result or roll back. The planner cannot approve or execute its own proposal.
+- **Prevent repeat actions.** The simulated SQL recovery workflow requires independent qualification and signed owner approval.
+  - Record each approval’s one-time use across retries and restarts. Rollback requires prior authorization.
+
+**Offline repair tests** use synthetic evidence.
+
+- **SQL auditing.** Verify that a repair enabled SQL Server auditing.
+  - Match the signed repair receipt to the approved plan, installation and database.
+  - Require an independent observer’s signed before-and-after evidence before confirming the change.
+  - Confirm that the database and neighboring services remain healthy. Keep the original failure on record even after a successful rollback.
+- **Windows recovery.** Check whether an approved change took effect after restart.
+  - Review update records and pending reboots, then compare the service’s startup setting with its observed running state.
+  - Require a fresh runtime report from the expected application instance before confirming recovery.
+- **Software replacement.** Verify updates and rollbacks against signed evidence.
+  - Compare Linux file and component hashes before and after an approved replacement.
+  - Check a fresh dependency inventory after an update or rollback to verify which versions are present.
+  - Compare the running version with the approved build after restart. A signed installation receipt alone leaves recovery unconfirmed.
+- **Application recovery.** Retest a complete user task and check the services it relies on.
+  - In a local checkout exercise, the verifier rejected an ineffective correction and replayed the recovery and rollback decisions using simulated approval and restart records.
+- **Hardware identity.** Match a smart-card configuration repair to the approved plan, enrolled site and resource.
+  - Verify that the independent observer’s signed readback covers the exact before-and-after observations for that repair.
+
 <a id="atl4s-deliver-preview"></a>
 
 ### Deliver workspace · Design preview
@@ -571,6 +817,9 @@ Follow a package from signing to arrival, installation and retest. The preview s
 - **Local model.** Aether runs Qwen3.5-9B locally and trains a small adapter while keeping the base model fixed.
 - **Decision accuracy.** In one study, accuracy rose from **49% to 91%** on 400 held-out synthetic cases.
 - **Harder cases.** When the model had to follow evidence across functions, an independent checker confirmed **18 of 46** findings. [Training and evaluation](docs/research/quantum-comm-ops.md#model-1-phase-a)
+- **[Research Grounds](#research-grounds).** The evaluator preserved 43 first results from offline controls.
+  - It accepted five correct repairs, rejected ten incorrect or unchanged submissions and caught one regression.
+  - It preserved uncertainty when observations conflicted. Independent model comparisons remain unscored.
 
 <a id="3-reconstruction-and-replay"></a>
 
@@ -688,6 +937,9 @@ Quantum Comm Ops sends short briefings that point recipients to verifiable evide
 ### Project history and qualification
 
 Gen3 records document the research missions, training fixtures, and hardware experiments. Gen4 qualification focuses on what a reviewer can check for a specific system, revision, and environment. [Generation history and qualification goals](docs/research/generations.md) · [Documentation and evidence index](docs/README.md)
+
+- **Release checks.** The qualification workflow pins one revision for Windows and Linux, checks the release manifests and stages an offline installation kit.
+- **Integrated review.** A shared test harness records results, failures and blocked cases against predefined criteria. Full release qualification and a disconnected customer demonstration remain pending.
 
 <a id="gen3-private-security"></a>
 

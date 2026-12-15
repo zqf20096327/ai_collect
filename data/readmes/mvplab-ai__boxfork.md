@@ -37,31 +37,35 @@ One binary changes a Linux machine into a sandbox service.
 
 The host is a Linux machine or a Linux VM.
 The installer needs root, and it sets up gVisor.
-On macOS, a daemon runs too: the program for macOS of a release from 0.4.2, or a build from the source with `make build`.
+On macOS, a daemon runs too: the program for macOS of a release from 0.5.0, or a build from the source with `make build`.
 The sandboxes are then plain containers, and gVisor does not run.
 Run only code that you trust in those containers.
 
 ```sh
 curl -fsSL https://github.com/mvplab-ai/boxfork/releases/latest/download/install.sh | sudo sh   # on a Linux machine
 curl -fsSL https://github.com/mvplab-ai/boxfork/releases/latest/download/install-client.sh | sh # the CLI and boxfork mcp on a Mac
-pip install boxfork                                                                             # the Python SDK
+python3 -m venv .venv && . .venv/bin/activate && pip install boxfork                            # the Python SDK
 ```
 
-Your laptop needs only a client. From release 0.4.2, the second command puts the CLI and `boxfork mcp` in `~/.local/bin` on a Mac, without `sudo`.
+Your laptop needs only a client. From release 0.5.0, the second command puts the CLI and `boxfork mcp` in `~/.local/bin` on a Mac, without `sudo`.
 It installs no daemon. With release 0.4.1 and the releases before it, build the client on a Mac from the source with Go.
 [Which machine needs what](docs/self-hosting.md#which-machine-needs-what) gives each part.
 
+<!-- example: python; prints: hello -->
 ```python
 from boxfork import Sandbox
 
 with Sandbox.create("python:3.12") as sbx:
     sbx.files.write("/work/hello.py", "print('hello')")
     print(sbx.run("python3 /work/hello.py").stdout)
-    copies = sbx.fork(2)          # two sandboxes with the same files
+    for copy in sbx.fork(2):      # two sandboxes with the same files
+        print(copy.run("python3 /work/hello.py").stdout)
+        copy.kill()
 ```
 
 On a host with one free NVIDIA GPU, the same call takes `gpu=1`:
 
+<!-- example: none; why: it needs a host with a free NVIDIA GPU -->
 ```python
 with Sandbox.create("python:3.12", gpu=1) as sbx: print(sbx.run("python3 -c 'print(6 * 7)'").stdout)
 ```
@@ -92,7 +96,8 @@ The name tells you what it does: a box, which is the sandbox, that you can fork.
 | Job | Command | Measured time |
 |---|---|---|
 | Put a coding agent in a fresh sandbox, with a copy of your project | `boxfork run --env ANTHROPIC_API_KEY claude` | Not measured |
-| Give a sandbox to Claude Code or a different MCP client | `claude mcp add boxfork -- boxfork mcp` | Not measured |
+| Give a sandbox and the skill to Claude Code | `claude plugin install boxfork --marketplace mvplab-ai/boxfork` | Not measured |
+| Give a sandbox to a different MCP client | `boxfork mcp` | Not measured |
 | Prepare one environment, then copy it for tries in parallel | `boxfork fork <sandbox> --count 4` | About 490 ms for a fork into one copy |
 | Put a sandbox back to a snapshot between two episodes of reinforcement learning | `boxfork reset <sandbox> <snapshot>` | 64 ms from a pool of the snapshot, 168 ms without a pool |
 | Run a job on a whole NVIDIA GPU | `boxfork create --gpu 1` | 452 ms to start, in one run on an NVIDIA L4 |
@@ -106,7 +111,8 @@ The time of the fork is one early run on that machine. The GPU time is one run o
 | You use | How boxfork connects |
 |---|---|
 | **A coding agent in a sandbox** | `boxfork run claude` puts Claude Code, or the Codex CLI, in a fresh sandbox with a copy of this directory. |
-| **Claude Code, Cursor and other MCP clients** | `claude mcp add boxfork -- boxfork mcp`. All other MCP clients start the same command. |
+| **Claude Code** | The plugin `boxfork` gives Claude Code the MCP server and the skill in one command. See [The plugin for Claude Code](docs/reference/mcp-and-tools.md#the-plugin-for-claude-code). |
+| **Cursor, Codex and other MCP clients** | They start `boxfork mcp`. The skill for the agent is [skills/boxfork/SKILL.md](skills/boxfork/SKILL.md). |
 | **A model that calls tools** | The tool kit gives the tools in the formats of OpenAI-compatible APIs, of the Anthropic API and of the Gemini API. |
 | **Python** | `pip install boxfork`. There is a client with threads and a client for `asyncio`. |
 | **TypeScript** | The [TypeScript SDK](sdk/typescript) in this repository. |
@@ -196,7 +202,7 @@ The section [Self-hosting](#self-hosting-for-the-person-who-runs-the-machine) be
 
 ### Use it from a terminal
 
-On the Linux machine, the installer put `boxfork` on the `PATH`. On a Mac, install the client with this command, from release 0.4.2:
+On the Linux machine, the installer put `boxfork` on the `PATH`. On a Mac, install the client with this command, from release 0.5.0:
 
 ```sh
 curl -fsSL https://github.com/mvplab-ai/boxfork/releases/latest/download/install-client.sh | sh
@@ -217,9 +223,12 @@ boxfork kill <id>
 ### Use it from Python
 
 ```sh
+python3 -m venv .venv
+. .venv/bin/activate
 pip install boxfork
 ```
 
+<!-- example: python; prints: hello -->
 ```python
 from boxfork import Sandbox
 
@@ -249,16 +258,19 @@ The recipe `codex` does the same for the OpenAI Codex CLI, with `OPENAI_API_KEY`
 The [user guide](docs/guide.md#run-a-coding-agent-in-a-sandbox) gives the recipes and each rule.
 
 An agent app that speaks MCP starts `boxfork mcp`.
-In Claude Code, use this command:
+In Claude Code, install the plugin `boxfork` from this repository. It gives the MCP server and the skill that tells the agent how to use the sandboxes:
 
 ```sh
-claude mcp add boxfork -- boxfork mcp
+claude plugin install boxfork --marketplace mvplab-ai/boxfork
 ```
+
+The plugin needs the client on the `PATH`, and `BOXFORK_URL` and `BOXFORK_API_KEY` in the environment of Claude Code. It installs nothing and asks for no key.
+[The plugin for Claude Code](docs/reference/mcp-and-tools.md#the-plugin-for-claude-code) gives the steps, and the command with two steps for Claude Code before 2.1.292.
 
 The agent gets a sandbox of its own on its first call.
 It sees and uses only the sandboxes of its session, so two agents on one daemon do not touch the work of each other.
 When the agent disconnects, `boxfork mcp` removes the sandboxes that the agent started, unless you start it with `--keep`.
-With `--session <name>` and a daemon of 0.4.2 or later, the sandboxes stay, and the agent finds them again after a restart. `--max-gpus` limits the GPUs of one agent.
+With `--session <name>` and a daemon of 0.5.0 or later, the sandboxes stay, and the agent finds them again after a restart. `--max-gpus` limits the GPUs of one agent.
 
 A model that calls tools gets the same tools as plain JSON Schema:
 
@@ -343,7 +355,7 @@ boxfork is new. The first release was on 6 December 2026. [CHANGELOG.md](CHANGEL
 | **Next** | Long-running sandboxes: a task continues after its sandbox ended, and the client learns why it ended ([#137](https://github.com/mvplab-ai/boxfork/issues/137)) |
 | **Next** | One GPU for many sandboxes ([#17](https://github.com/mvplab-ai/boxfork/issues/17)). The trusted isolation level for your own code is built ([#16](https://github.com/mvplab-ai/boxfork/issues/16)) |
 | **Next** | Adapters for agent frameworks ([#73](https://github.com/mvplab-ai/boxfork/issues/73)) |
-| **Next** | A plugin for coding agents ([#151](https://github.com/mvplab-ai/boxfork/issues/151)). The OpenAPI file of the API is built ([#152](https://github.com/mvplab-ai/boxfork/issues/152)). The client for macOS ([#150](https://github.com/mvplab-ai/boxfork/issues/150)) comes with release 0.4.2. |
+| **In 0.5.0** | The plugin for Claude Code ([#151](https://github.com/mvplab-ai/boxfork/issues/151)), the OpenAPI file of the API ([#152](https://github.com/mvplab-ai/boxfork/issues/152)) and the client for macOS ([#150](https://github.com/mvplab-ai/boxfork/issues/150)) |
 | **Later** | A microVM backend, for a kernel of its own for each sandbox and for snapshots that keep memory and processes ([#37](https://github.com/mvplab-ai/boxfork/issues/37)) |
 
 [ROADMAP.md](ROADMAP.md) has the full list, with an issue for each item.
@@ -394,6 +406,7 @@ The page [docs/self-hosting.md](docs/self-hosting.md) is the full guide, with a 
 
 Docker and gVisor do not run in a container that you rent, so there the daemon runs with `--isolation process`.
 A sandbox is then a folder and a Linux user of its own. The kernel of the machine is open to it, so that mode is for your own code only.
+`boxfork run` works there with an agent that the container already has ([#155](https://github.com/mvplab-ai/boxfork/issues/155)).
 
 You need a Linux machine, virtual or physical, x86_64 or arm64, with `sudo`. We tested Ubuntu 24.04.
 Docker Engine from docker.com can be on the machine already. If Docker is missing, the installer installs it.
@@ -418,28 +431,27 @@ boxfork kill $id
 ssh -N -L 7070:127.0.0.1:7070 <user>@<machine> &
 export BOXFORK_URL=http://127.0.0.1:7070
 export BOXFORK_API_KEY=<the key from step 2>
-pip install boxfork
+python3 -m venv .venv && . .venv/bin/activate && pip install boxfork
 curl -fsSL https://github.com/mvplab-ai/boxfork/releases/latest/download/install-client.sh | sh
 ```
 
 [Verify a release](docs/install.md#verify-a-release) tells you how to make sure that the files are the files that the project built.
-The CLI on your own computer is the same program, built for your computer. From release 0.4.2, `install-client.sh` puts it in `~/.local/bin` on a Mac, without `sudo`.
+The CLI on your own computer is the same program, built for your computer. From release 0.5.0, `install-client.sh` puts it in `~/.local/bin` on a Mac, without `sudo`.
 On Linux, the archive of a release has it. Elsewhere, `make build` puts it in `bin/boxfork`.
 
 ### Serve the API over HTTPS
 
-For clients outside a private network, give the daemon a certificate.
-You need a domain name that points to the machine, and certbot on the machine:
+For clients outside a private network, serve the API over HTTPS.
+You need a domain name that points to the machine. The installer gets a certificate for it with certbot, and certbot renews it:
 
 ```sh
-sudo certbot certonly --standalone -d box.example.com \
-  --deploy-hook "systemctl restart boxfork || true"
 curl -fsSL https://github.com/mvplab-ai/boxfork/releases/latest/download/install.sh | sudo sh -s -- \
-  --listen 0.0.0.0:443 \
-  --tls-cert /etc/letsencrypt/live/box.example.com/fullchain.pem \
-  --tls-key /etc/letsencrypt/live/box.example.com/privkey.pem
+  --tls-domain box.example.com \
+  --tls-acme-server https://acme-staging-v02.api.letsencrypt.org/directory
 ```
 
+That command gets a test certificate from the staging service of Let’s Encrypt, which has high limits.
+When it ends with success, run it again with `--tls-acme-server https://acme-v02.api.letsencrypt.org/directory` for the real certificate.
 Then set `BOXFORK_URL=https://box.example.com` on each client.
 Port 80 must be open for certbot, and port 443 must be open to each client.
 [Serving the API to other machines](docs/install.md#serving-the-api-to-other-machines) also gives the way for a private network.
@@ -455,6 +467,7 @@ The settings stay in `/etc/boxfork/boxfork.env`.
 | `--listen` | `127.0.0.1:7070` | The address of the API. The default address is open only to the machine itself. |
 | `--isolation` | `auto` | With `gvisor`, the daemon does not start without gVisor. With `auto`, it uses plain containers and writes a warning where gVisor does not work. `process` is for a container that you rent, for your own code only. |
 | `--tls-cert`, `--tls-key` | none: plain HTTP | The certificate and its key, to serve the API over HTTPS. |
+| `--tls-domain` | none | Get a certificate for this domain name with certbot, and serve the API over HTTPS on port 443. |
 | `--extra-args` | empty | The other flags of `boxfork serve`. A new value replaces the old one. |
 | `--max-sandboxes` | `0`: no limit | The maximum number of sandboxes at one time. |
 | `--default-timeout` | `5m` | The life of a sandbox that sets none. |

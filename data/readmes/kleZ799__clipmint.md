@@ -1182,6 +1182,7 @@ went. Good or bad, that is what decides what gets built next.
   feature, with a template for each.
 - **In the app:** **Send feedback** in the sidebar, or the stars it shows after
   a run. A star opens the form with that rating already filled in.
+- **Quick poll** (in **Send feedback**): one question, answered on the GitHub issue.
 
 The app asks on its own after your 1st, 4th and 10th runs that make clips,
 when you close the player, and stops the first time you pick a way to answer.
@@ -1661,4 +1662,4 @@ Ranking and rendering are separate on purpose, because they fail for different r
 
 **Then read the picks.** They're plain JSON with timestamps. Nudge a start time back three seconds, drop the one that didn't land, retitle the good ones.
 
-**Re-render from the edited list** — with no LLM calls at all. On Gemini's free tier this matters: re-ranking a long VOD burns quota, and once you've hand-picked five timestamps, re-ranking is pure waste. The rate-limit handler parses the `retry in Xs` hint out of a 429 and honours it rather than dropping the w
+**Re-render from the edited list** — with no LLM calls at all. On Gemini's free tier this matters: re-ranking a long VOD burns quota, and once you've hand-picked five timestamps, re-ranking is pure waste. The rate-limit handler

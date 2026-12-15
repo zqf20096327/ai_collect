@@ -33,6 +33,13 @@ This guide is a comprehensive, practitioner-oriented **Forward Deployed Engineer
 
 The companion leadership initiative, [Forward Deployed Engineering — Practice & Delivery Model](https://github.com/sanjoykumarmalik/forward-deployed-engineering), addresses establishment and scaling of an FDE practice. This guide addresses the engineer's execution responsibility within an engagement. Organizational structures, pricing and commercial matters appear only where they affect field execution.
 
+---
+
+<p align="center"><a href="https://sanjoykumarmalik.substack.com/subscribe" target="_blank"><img src="https://raw.githubusercontent.com/sanjoykumarmalik/the-boardroom-ai-handbook/main/book/images/subscribe-to-substack.png" width="418" alt="Agentic AI Engineering"/></a></p>
+<p align="center"><a href="https://sanjoykumarmalik.substack.com/subscribe" target="_blank">Subscribe to Agentic AI Engineering Publication</a></p>
+
+---
+
 ### Who should use this guide?
 
 | Audience | Expected outcome |
@@ -1098,12 +1105,4 @@ if __name__ == "__main__":
     unittest.main()
 ```
 
-Extend this slice with a real approved model adapter, authenticated request context, durable state, RAG authorization, approval-gated tools, trace correlation and independently maintained evaluations. Production timeout handling must enforce a real deadline and classify provider-specific errors; the example only illustrates an injected timeout. Record any actual test execution separately from expected behavior.
-
-### 24.5 Capstone implementation sequence
-
-These eight technical increments are not the eight engagement stages. Execute them within the governance boundaries below; simulated approvals are learning evidence only.
-
-| Increment | Build | Proof to collect | Lifecycle alignment |
-|:---|:---|:---|:---|
-| 1. Discover and frame | Problem, workflow, baseline, value hypoth
+Extend this slice with a real approved model adapter, authenticated request context, durable state, RAG authorization, approval-gated tools, trace correlation and independently maintained evaluations. Production timeout handling must enforce a real deadline and classify provider-specific errors; the example only illustrates an injected timeout. Rec

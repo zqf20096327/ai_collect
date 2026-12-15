@@ -4,6 +4,8 @@
 
 A copy-paste system prompt for people who use coding agents like Claude Code, Codex, or Cursor: paste it in, and your agent starts building a durable, self-improving agent system for general computer work.
 
+**Try a first task.** [Clean up a six-row CSV](examples/verified-first-task.md) and check that the three expected rows are in order. [Download both CSV exercises](https://github.com/fainir/most-capable-agent-system-prompt/releases/download/csv-practice-2026-12-15/csv-practice.zip).
+
 > **Want a ready-made version today?** [agent-harness](https://github.com/fainir/agent-harness) packages the operating rules this prompt asks your agent to build (done means verified with evidence, ledgers that keep long work going, one owner action at a time) as installable skills and hooks for Claude Code and Codex. Use this prompt to have your agent build its own system; use agent-harness to start from a working one.
 
 [Request a free setup review](https://aiyourwork.chat/services?utm_source=github&utm_medium=readme&utm_campaign=agent-harness-setup#implementation-request) to plan a harness installation in one repository. Share the coding agent you use and one workflow you want to verify. We agree on scope and price before any paid work.
@@ -41,11 +43,13 @@ If `/docs` redirects to `/docs/` and `/docs/` is the intended search URL, check 
 
 For a GitHub Pages project under a repository path, [verify the share image after deployment](examples/betterloop-two-site-review.md#github-pages-share-preview).
 
+For a streaming React page, [check the Open Graph tags in the HTTP response](examples/betterloop-two-site-review.md#react-streaming-share-preview).
+
 For a bilingual cutover, verify the localized pages and old-host redirects before switching traffic. [Run the Astro cutover fixture](examples/astro-bilingual-cutover.md).
 
 For AI crawler access, save the public HTML and robots.txt, then verify any crawler visits in your CDN or server logs. [Follow the AI crawler access checklist](https://betterloopai.com/docs/ai-crawler-access?utm_source=github&utm_medium=readme&utm_campaign=mcasp-crawler-guide).
 
-**Verify a first monitoring event.** [Run one Betterloop pageview on localhost](examples/betterloop-first-pageview.md) with the ready-to-copy test page in your Free project.
+**Verify a first monitoring event.** [Run one Betterloop pageview on localhost](examples/betterloop-first-pageview.md) with the downloadable test page in your Free project.
 
 [Try a two-site release review](examples/betterloop-two-site-review.md) before choosing a monitoring plan. You can check both homepages for free. [Betterloop Pro](https://betterloopai.com/pricing/from-readme) runs daily insights for up to five projects for US$19 a month plus applicable tax.
 
@@ -130,6 +134,8 @@ Once that check passes, [try a second export in a fresh session](examples/verifi
 
 [Check a launch schedule in a Gantt calendar](examples/plainer-gantt-calendar.md). Add a fictional task, move its deadline, and confirm both dates after a reload.
 
+**Open the sample board in Plainer’s guest workspace.** Save [board-status-snapshot.md](https://raw.githubusercontent.com/fainir/plainer-code/main/examples/board-status-snapshot.md). In the [guest workspace](https://plainer.app/try?utm_source=github&utm_medium=readme&utm_campaign=mcasp-plainer-board-sample), choose **Upload files**. On a phone, choose **New** first. Find **10:00 UTC** and the next step under **Review the pilot guide**, then reload and check that the board reopens.
+
 **Read a board snapshot in ChatGPT or Claude.** Import the fictional board into a Plainer account containing only sample files. Open [Plainer’s ChatGPT setup](https://plainer.app/connections?client=chatgpt&utm_source=github&utm_medium=readme&utm_campaign=mcasp-plainer-chatgpt) or [Plainer in the Claude Directory](https://claude.ai/directory/plainer). Make sure your chat is connected to the sample account with **Read files**, then ask for the capture time and the next step under **Review the pilot guide**. [Sample and verification steps](https://github.com/fainir/plainer-code#try-a-read-only-board-snapshot).
 
 [Read a project note from Gemini CLI](examples/plainer-gemini-handoff.md). Install the Plainer extension on Free, grant read access to a sample workspace, and check that the answer quotes the source note and spots a missing detail.
@@ -191,7 +197,7 @@ To choose, add a line after the prompt, for example `Use harness-wrapper mode ar
 
 A small services team spending 10 hours a week on lead follow-up can capture enquiries in its CRM and draft replies for a person to approve. Start with one inbound channel and track how many drafts need edits. Run a fictional enquiry in your browser, then replay it to see how the example keeps one CRM record and one draft. [Try the sample handoff](https://aiyourwork.chat/guides/lead-follow-up-for-service-companies?utm_source=github&utm_medium=readme&utm_campaign=lead-follow-up-demo-en#sample-enquiry). [Request implementation help from AI Your Work](https://aiyourwork.chat/services?utm_source=github&utm_medium=readme&utm_campaign=agent-workflow-assessment#implementation-request).
 
-If your enquiry form can time out, try local checks for duplicate notifications and uncertain delivery. The exercises cover both a saved enquiry and an email-only form. [Run the enquiry retry exercises](examples/enquiry-retry.md). Use the [stepped form prototype](examples/stepped-enquiry.md) to test the path before submission.
+If your enquiry form can time out, try local checks for duplicate notifications and uncertain delivery. Test whether a saved enquiry survives [an SMTP outage](examples/enquiry-retry.md#keep-an-enquiry-through-an-smtp-outage) or run the [email-only exercises](examples/enquiry-retry.md#check-an-email-only-form). Use the [stepped form prototype](examples/stepped-enquiry.md) to test the path before submission.
 
 [Try a named consulting enquiry](examples/consulting-enquiry.md). Follow an offer into the form, check that retry preserves one receipt, and verify that a paused intake refuses new entries.
 
@@ -2381,43 +2387,4 @@ The interface is good if a new user can:
 - find approvals and decisions quickly
 - inspect evidence without friction
 - pause or redirect the system confidently
-- zoom from one task to one project to one company to many companies without getting lost
-
-COMPLEX PROJECT OPERATING SYSTEM CAPABILITIES
-
-Company-running is one important example of a complex long-running project, but it is not the only one.
-
-The platform should be able to operate complex programs such as:
-- software products
-- research programs
-- client delivery programs
-- open-source maintenance programs
-- internal operations programs
-- companies
-
-Across all of them, the system should support:
-- goal and milestone intake
-- workstream decomposition
-- task graphs and dependencies
-- recurring operations
-- KPI tracking and anomaly detection
-- decision queues with escalation tiers
-- budget and cost tracking
-- source-of-truth system mapping
-- stakeholder mapping
-- risk registers
-- incident tracking
-- evidence and artifact capture
-- proactive next-step generation
-- long-running session continuity
-
-Useful cross-domain control objects include:
-- programs
-- projects
-- workstreams
-- milestones
-- KPIs
-- source systems
-- decisions
-- approvals
-- recurring opera
+- zoom from one task to one project to one company to many compan

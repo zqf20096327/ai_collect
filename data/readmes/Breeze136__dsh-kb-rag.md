@@ -2,471 +2,303 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/cover-en-dark.png">
     <img src="docs/assets/brand/cover-en-light.png" width="880"
-         alt="kb-rag cover: the wordmark and tagline beside the blue K icon plate — local literature RAG with passage-level provenance">
+         alt="kb-rag: local literature RAG with passage-level provenance">
   </picture>
 </p>
 
-# kb-rag: local literature RAG with passage-level provenance
+# kb-rag: local literature RAG — section, page and DOI citations, original figures when available
 
 [![npm version](https://img.shields.io/npm/v/dsh-kb-rag)](https://www.npmjs.com/package/dsh-kb-rag)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-kb-rag)](https://www.npmjs.com/package/dsh-kb-rag)
 [![GitHub release](https://img.shields.io/github/v/release/Breeze136/dsh-kb-rag)](https://github.com/Breeze136/dsh-kb-rag/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Awesome DSH Plugin](https://beancookie.github.io/awesome-dsh-plugin/badge.svg)](https://beancookie.github.io/awesome-dsh-plugin)
-[![dsh.so security](https://www.dsh.so/badges/kb-rag.svg)](https://www.dsh.so/artifact/kb-rag/)
 
 **English** | [Chinese](./README_CN.md)
 
-kb-rag is a local literature knowledge base for DSH (DeepSeek Harness) and other MCP clients. It indexes PDFs and Zotero libraries into one SQLite file, then returns the passages that answer a question. Each result carries its section, physical page and DOI, and the citations attached to that passage, including whether the cited work is already in your library.
+kb-rag is a local, offline-first literature retrieval-augmented generation (RAG) system.
 
-Indexing, embedding and reranking run on your machine. There is no API cost and nothing is uploaded. Warm queries take 0.33-0.38 s in `quick` mode and 1.4-1.9 s in `deep`; the first call after a restart can take up to 8.9 s while the models load.
+It converts a PDF collection or a Zotero library into a private, searchable knowledge base for
+**DSH** and any **MCP** host. Every answer reports the source publication, journal, year, DOI,
+section and PDF page, together with the source sentence and its surrounding context. When the
+source has figures, the answer includes the original images (use `kb_figures` to
+retrieve all figures for a document).
 
-The npm package [`dsh-kb-rag`](https://www.npmjs.com/package/dsh-kb-rag) is published from [`npm-package/`](./npm-package). One-page overview: [docs/promo.html](docs/promo.html). Forks and similarly named repositories are not release sources; the canonical repository is [Breeze136/dsh-kb-rag](https://github.com/Breeze136/dsh-kb-rag).
+Everything runs on your machine: documents are not uploaded, retrieval does not call a model API,
+and no copy of the library is stored remotely. The initial model download is
+approximately **1.15 GiB**; subsequent retrieval and ingestion operate offline.
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/explainer-en-dark.png">
-    <img src="docs/assets/brand/explainer-en-light.png" width="880"
-         alt="Explainer: ask your own PDFs; a highlighted answer line is tied by [1] to the quoted passage from your library, with its section, page, DOI and citation chain">
-  </picture>
-</p>
-<p align="center"><sub><b>Figure 1</b>　Every answer line traces back to a passage in your library: section, page, DOI, and who that passage cites.</sub></p>
+---
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/explainer-how-en-dark.png">
-    <img src="docs/assets/brand/explainer-how-en-light.png" width="880"
-         alt="How it works: PDFs and Zotero are chunked and embedded into one local SQLite file, searched by keywords and vectors, reranked, and returned as a passage with section, page and DOI">
-  </picture>
-</p>
-<p align="center"><sub><b>Figure 2</b>　All of it runs on your machine: chunking, embedding, keyword plus vector search, then a local rerank.</sub></p>
+## Demonstration
 
-## What a result looks like
-
-A `kb_rag` call returns evidence in this shape. The interface is in Chinese today, so the block below is a translation. `[in-library]` marks a cited work that is already indexed.
-
-```text
-**Knowledge base sources Top-2**
-deep · reranked with BAAI/bge-reranker-base · cache hit
-
-1. [Chemical vapour deposition of graphene on copper substrates](https://doi.org/10.5555/12345678) — Author A; Author B · 2024 · Carbon · Results · p.4
-> graphene domains nucleate on the copper surface and coalesce into a continuous film ... at a growth rate of ~2 um/min
-citations from this evidence ([in-library] = already held, searchable)
-  · [Ref 4] Author C, et al. Carbon 48, 1234 (2010)
-    [in-library] [Nucleation and growth of graphene on transition metals](https://doi.org/10.5555/12345684) (Author C · 2010 · Carbon) (this evidence's Ref 4) · [open in Zotero](zotero://open-pdf/library/items/EXAMPLEKEY1)
-  · 3 further citations collapsed (Ref 6-8); use the numbers to fetch them
-
-**Related work**
-- [A Practical Guide to Raman Spectroscopy of Graphene] — Author G et al. · 2020 (same author, related topic)
-```
-
-Authors, journals and DOIs are placeholders; the format is real. The full walkthrough is in [`docs/OUTPUT-FORMAT.md`](docs/OUTPUT-FORMAT.md).
-
-### Follow the citations
-
-A passage keeps the citation marks printed in the PDF. kb-rag resolves each mark against the
-library, so `[4, 7]` becomes two entries: one you already hold, with its own page number, and
-one that is still outside — a lead to fetch rather than a dead end.
+Below are three typical workflows. The sample corpus is graphene literature; the values shown in
+the interface are illustrative.
 
 <p align="center">
-  <img src="docs/assets/fig-b-en.png" width="880"
-       alt="A passage with citation marks [4, 7]; mark 4 resolves to a work in the library with its page, mark 7 to an entry outside the library, and a related work is listed separately as not a citation">
+  <img src="docs/assets/promo/motion/quick-deep-en.svg" width="1000"
+       alt="Animated demo: the same question answered by quick search in one sentence and by deep search with reranking, the citation chain and related papers.">
 </p>
-<p align="center"><sub><b>Figure 3</b>　Solid arrows are citations the parser resolved; the line at the bottom is a related work, not a citation.</sub></p>
-
-### Refilling is a loop
-
-Add an outside reference — by DOI with `kb_fetch`, or by dropping the PDF into the folder and
-ingesting again — and its own reference list enters the next search. The same question then
-returns more evidence and a longer chain to follow. Indexing stays incremental: unchanged files
-are skipped, nothing is rebuilt.
+<p align="center"><sub><b>Figure 1.</b> Two depths for one query. <code>quick</code> returns a one-sentence answer; <code>deep</code> adds reranking, the citation chain and related papers; the two can alternate, with each round's result determining the next question and search terms (the answers and values shown are illustrative; timings measured locally with CPU, warm models and a library of 248 papers / 20,760 chunks).</sub></p>
 
 <p align="center">
-  <img src="docs/assets/fig-e-en.png" width="880"
-       alt="Ref 7 is added to the library and opens at PDF page 9; its reference list splits into works already held (Ref 2) and one still outside (Ref 9), which feeds the next round of search">
+  <img src="docs/assets/promo/motion/evidence-quote-en.svg" width="1000"
+       alt="Animated demo: the number in the answer and its source sentence, context, section and page.">
 </p>
-<p align="center"><sub><b>Figure 4</b>　Ref 7 was outside the library; after refilling it opens at p.9, and its own Ref 9 becomes the next lead.</sub></p>
+<p align="center"><sub><b>Figure 2.</b> Provenance of a numerical answer. The reported value can be traced to the source sentence, together with its surrounding context, section, page and DOI.</sub></p>
 
-## What 1.6.8 changes
+<p align="center">
+  <img src="docs/assets/promo/motion/gap-fill-en.svg" width="1000"
+       alt="Animated demo: a library miss leads to a web search, a download and ingest, then a successful search and answer.">
+</p>
+<p align="center"><sub><b>Figure 3.</b> Library expansion. Documents absent from the library are found in public bibliographic sources, retrieved and ingested, and then take part in retrieval.</sub></p>
 
-1.6.8 fixes two things that broke the DSH 0.2 install: the peer range and the client injection list. With both wrong, the plugin was rejected during install and the tool cards stayed empty.
+---
 
-The release also adds HTML answer pages rendered by the engine and a title-level probe. `kb_stats` now reports model cache state, and deep searches return `no_hit` when the best reranked score stays below the floor. The search core is otherwise unchanged: on the same library, results line up with 1.6.7. The full list is in [CHANGELOG.md](CHANGELOG.md).
+## Why kb-rag
 
-## Install
+While drafting a review you remember a specific number from a paper, but not which paper, which page, or whether the authors measured it or inferred it. When the sentence enters the manuscript, should the qualifier be “about”, “up to” or “on average”? These boundaries are where general-purpose models turn vague.
 
-kb-rag runs in the DSH desktop app. Install it from the plugin panel. The command-line routes exist for maintainers and old web deployments; new users do not need them.
+General-purpose models have not indexed your library and do not retain it across sessions; cloud PDF assistants send your documents to a remote service. In kb-rag the library stays on your machine, retrieval calls no model API, and citations, pages, DOIs and figures come from the source documents. The model writes the prose.
 
-### A. DSH desktop app
+---
 
-1. Open **Settings → Plugins** (设置 → 插件).
-2. Search `kb-rag`. The package is `dsh-kb-rag`, and the entry should say **1.6.8**.
-3. Install, restart DSH, and start a new conversation.
+## Capabilities
 
-The desktop app needs to be 0.2 or newer. 1.6.7 and earlier fail that version's compatibility check; 1.6.8 is the first release that passes it.
+kb-rag has a three-step workflow. Each step works on its own, and they chain together:
 
-#### Model download (the usual blocker)
-
-The first search downloads the two models (~1.2 GB). This is the step most likely to stall. Let the plugin fetch them, or pre-download to a directory you choose:
-
-```powershell
-[Environment]::SetEnvironmentVariable("HF_HOME", "<cache-dir>", "User")
-# new shell
-$env:HF_HOME = "<cache-dir>"
-python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('BAAI/bge-small-zh-v1.5')"
-python -c "from sentence_transformers import CrossEncoder; CrossEncoder('BAAI/bge-reranker-base')"
-```
-
-Install `sentence-transformers` first if Python reports it missing. `kb_stats` reports whether both models are cached. If the default download stalls, set `HF_ENDPOINT=https://hf-mirror.com` and `KB_HF_MIRROR_FIRST=1`, restart DSH, and retry. Full notes: [docs/MIGRATION-1.6.8.md](docs/MIGRATION-1.6.8.md#模型预下载可选).
-
-Already on 1.6.7? The plugin panel checks the installed 1.6.7 manifest, so installing 1.6.8 can fail with an error that quotes 1.6.7. Uninstall 1.6.7 first, then install 1.6.8.
-
-### B. Coming from DSH web
-
-The web profile is not a supported install target. Install the DSH desktop app, then follow A. The knowledge base (`.kb`) stays where it is; only the plugin host changes. Remove the old web-profile copy so the two do not drift:
-
-```bash
-dsh plugin --profile web remove dsh-kb-rag
-```
-
-### C. From source (maintainers)
-
-```bash
-git clone https://github.com/Breeze136/dsh-kb-rag.git && cd dsh-kb-rag
-./npm-package/scripts/install.sh        # macOS / Linux / Git Bash
-# Windows: install.cmd, or npm-package\scripts\install.ps1
-```
-
-If your desktop build cannot search npm, install [dsh-plugin-registry](https://github.com/beancookie/dsh-plugin-registry) once and use its marketplace panel. kb-rag is listed there.
-
-> [!WARNING]
-> Do not run `npm install dsh-kb-rag` inside a DSH profile. It writes an npm-style `node_modules` next to pnpm's symlink store, and later `dsh plugin` operations become unpredictable. `npm install` is only for a deployment you manage by hand; see [npm-package/README.md](npm-package/README.md).
-
-### Troubleshooting
-
-| Symptom | What it means | Fix |
+| Workflow | What you do | What you get |
 |---|---|---|
-| Panel quotes `@1.6.7 ... incompatible` | It checks the installed 1.6.7 manifest | Uninstall 1.6.7, restart, install 1.6.8 |
-| `Cannot find package ...\dsh-kb-rag\index.js` | The GitHub repo root was installed, not npm | Uninstall it, install `dsh-kb-rag` from npm |
-| `.hotload\...\package.json` missing | Stale local-preview metadata | Reinstall 1.6.8; clear the panel cache if it persists |
-| Install worked, no `kb_*` tools | Old session, or the profile still has 1.6.7 | Restart DSH, open a new conversation, check the version |
-| `/kb` missing in a brand-new session | The command list has not refreshed yet | Send one message, then type `/kb`; the tools work without it |
-| Missing Python packages or models | Engine dependencies, not the plugin | Run the command in the error, or set `KB_AUTO_PIP=1`; models use `HF_ENDPOINT` |
+| **01 Build a local library** | Import a PDF folder or Zotero attachments; update incrementally | A searchable index on your machine |
+| **02 Check the evidence in the source** | Compare values, units, conditions and qualifiers across papers | Source sentences and a comparison table of studies |
+| **03 Put the evidence into the draft** | Fill gaps, organise the literature, link claims to evidence with `kb-paper` where needed | Evidence cards, an outline and auditable section drafts |
 
-Details and the before-report checklist: [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
+It also does a few other things:
 
-## User manual
+- **Library-wide retrieval**: a single query searches the whole index, not just one document.
+- **Claim verification**: every answer keeps the source sentence it is based on; a separate check returns one of four verdicts: matched, author claim, mismatch or not found.
+- **Figure retrieval**: when the source document contains figures, the answer includes the original images and their captions.
+- **Library expansion**: papers missing from the library can be found in public sources, downloaded, ingested and used in later queries.
+- **Local storage**: the library is a local folder on your machine (a SQLite index plus figure files); you can copy, back it up or delete it.
 
-### Build a library
+---
 
-Three ways in, depending on where the paper lives right now:
-
-**Zotero library (do this first).** Preview before syncing, so a whole library does not move in by accident:
-
-> Show me which Zotero items with PDF attachments can be ingested, without running it yet.
-
-That is `kb_zotero(dry_run=true)`. Drop `dry_run` to run it; add `async_mode=true` for a whole-library migration. Zotero's title, authors, year, journal and DOI are written into the search results; items without a local PDF attachment are skipped, and nothing is downloaded for you. If auto-detection fails, pass the `zotero.sqlite` path explicitly.
-
-**A folder of PDFs.**
-
-> Add this graphene literature folder to the knowledge base and tell me how many files were added, skipped and failed.
-
-Pass the folder path along; the agent calls `kb_ingest`, which handles PDF, TXT, MD and DOCX. Unchanged files are skipped by SHA-256; identical copies are recognised by hash and not indexed twice; a file is only re-parsed when its content changes.
-
-**A single paper.** Give `kb_fetch` a DOI or arXiv ID and it downloads and indexes in one step:
-
-> Use kb_fetch to fetch 10.5555/12345678, then ingest it.
-
-Above `KB_ASYNC_THRESHOLD` (default 25) pending files, the batch forks into a background job and returns a `job_id` immediately. Poll it with `kb_status` until it reports `done`; a host-side timeout does not interrupt the job.
-
-**Prefer PDFs that have a text layer.** A scanned PDF has none, so parsing fails with `no text extracted`; the engine does not OCR. Run such files through an OCR tool first, then ingest the result.
-
-### Ask
-
-- "Which papers discuss graphene growth on copper?" → `kb_search`
-- "Which page states this?" → the `page` field on the evidence, or the Zotero page link
-- "Answer only from the library" → strict mode through `kb_scope` (DSH)
-
-Two retrieval modes, `quick` by default:
-
-- **`quick` (default)** — find papers, look up terms, locate a passage fast. Hybrid recall, with no reranking, citation linking or related work.
-- **`deep`** — compare methods across papers, build a review, follow a citation chain. Adds a reranker on top of hybrid recall, plus citation links and related work.
-
-**Start with `quick`.** Its job is to confirm the library is built and returns grounded passages (0.2-0.4 s warm); once that checks out, switch to `deep` (1-2 s warm) for cross-paper comparison or citation chains. Switch in the conversation, set a session default with `/kb deep`, or pass `depth: "deep"` in MCP.
-
-For a formatted answer, say "generate an HTML report": the agent passes an `answer` object and the engine writes a self-contained HTML page next to a gallery of earlier answers. Ten templates cover an instant one-screen card, a review, a method breakdown, a comparison, numeric findings, a timeline, a glossary, disputes, a derivation, and Q&A. See [HTML answers](#html-answers).
+## System overview
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/explainer-flow-en-dark.png">
-    <img src="docs/assets/brand/explainer-flow-en-light.png" width="880"
-         alt="Three steps: ingest PDFs and Zotero into one local library, ask in the chat and get passages, then export a self-contained HTML answer">
-  </picture>
+  <img src="docs/assets/promo/github/pipeline-en.svg" width="1000"
+       alt="kb-rag pipeline: PDFs and Zotero are indexed locally, hybrid retrieval pulls evidence, the model answers from it, and delivery goes to DSH, MCP or a self-contained HTML page.">
 </p>
-<p align="center"><sub><b>Figure 5</b>　Three steps: build the library, ask in the chat, export a self-contained HTML answer. The index is built once.</sub></p>
+<p align="center"><sub><b>Figure 4.</b> Indexing and retrieval pipeline. Documents are parsed and embedded locally; retrieval combines lexical and dense representations; answers are generated from the retrieved passages.</sub></p>
+
+Indexing runs once; queries are then answered locally. Retrieval combines lexical and dense representations, a reranking stage orders the candidate passages, and the language model writes the answer from those passages.
+
+The cost of `deep` sits in local reranking and grows with the number of reranked candidates; the
+timings above come from one fixed library size measured on this machine and should not be
+extrapolated to a larger library.
+
+---
+
+## What it does automatically
+
+Just say what you want, for example: “fill in the literature for this direction, check the numbers,
+and write it into the proposal.” In DSH, Codex or Claude Code, the model takes it from there: it
+checks the library, finds and ingests the missing papers, verifies the numbers, and drafts. It
+chooses the `kb_*` tools itself.
+
+| It does automatically | Tools used | What happens when it is stuck |
+|---|---|---|
+| Decide whether the library has it | `kb_search` / `kb_rag` | says “not in the library” and moves on |
+| Find candidates outside | `kb_web` | metadata only; a failed source is named |
+| Fetch the full text | `kb_fetch` | paywall, no OA copy or bot protection → reason reported, step skipped |
+| Ingest | `kb_ingest` | parse failures are recorded as `error`, empty shells as `rejected`; an ingest above the threshold (25 files by default, 1 on first ingest) moves to the background with a `job_id` |
+| Search again | `kb_search` / `kb_rag` | still nothing → “not in the library”, no answer borrowed from neighbouring papers |
+| Verify numbers | `kb_verify` | `author_claim` is re-worded, `mismatch` lists both values |
+| Draft | `kb_rag` (`answer`) / `kb-paper` | claims with too little evidence are left in the draft, marked “to be filled” |
+
+> `kb-paper` is a session skill installed with the plugin, not a `kb_*` tool.
+
+---
+
+## Evidence verification
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/explainer-templates-en-dark.png">
-    <img src="docs/assets/brand/explainer-templates-en-light.png" width="880"
-         alt="Four of the ten answer templates: instant one-screen card, comparison table with bottom line, numeric KPIs with bars, timeline with events or a curve">
-  </picture>
+  <img src="docs/assets/promo/github/verify-en.svg" width="1000"
+       alt="One claim checked against four verdicts: matched, author claim, mismatch or not found; below it, the source sentence and where it is.">
 </p>
-<p align="center"><sub><b>Figure 6</b>　Four of the ten answer templates: instant card, comparison, numeric KPIs, timeline.</sub></p>
+<p align="center"><sub><b>Figure 5.</b> Evidence verification. A claim is assigned one of four verdicts, together with the source sentence it is based on.</sub></p>
 
-### HTML answers
+Give a claim to `kb_verify` and it returns one of four verdicts: matched, author claim, mismatch or not found, plus the source sentence the verdict is based on. Run it before a value goes into a manuscript, grant application or presentation.
 
-When a chat reply gets long and hard to scan, ask for an HTML report instead: in DSH, say "write this up as a shareable HTML report" and the agent passes an `answer` object to `kb_rag`. A plain `kb_rag` call returns evidence for the model to answer from and writes no file. The engine lays out the page itself: there is no model call, and rendering the sample pages takes 2-4 ms, separate from retrieval. The result's `answer_file` object carries `path`, `url`, `bytes`, `template`, `layout` and `warnings`.
+Here are three examples:
 
-<img src="docs/assets/answer-page-en.png" alt="Rendered English answer page with a comparison table, value bars, sources and timing footer" width="900">
+| Claim given to `kb_verify` | Verdict | What the verdict says |
+|---|---|---|
+| Graphene film size `up to 10 µm` | `matched` | the number matches; qualifiers are not judged |
+| Graphene film size `averaged 10 µm` | `matched` | the source gives no average |
+| Graphene film size `up to 11 µm` | `mismatch` | the value disagrees |
 
-*Rendered `compare` answer in English. The localized chrome is a preview of the next release; 1.6.8 ships Chinese chrome.* [Open the live page](https://breeze136.github.io/dsh-kb-rag/demo/answer-en.html)
+`matched` only means the number was found; it does not establish that the whole sentence holds — the
+verdict does not judge qualifiers, conditions or context. Before a value goes into a manuscript,
+check the page, the section and the qualifiers in the PDF itself.
 
-```jsonc
-{
-  "query": "graphene CVD nucleation density on copper",
-  "depth": "quick",
-  "answer": {
-    "template": "compare",                    // review is the default
-    "fields": {
-      "bottom_line": {
-        "text": "Pre-treatment changes nucleation density by up to two orders of magnitude; oxygen plasma gives the lowest density and the highest monolayer coverage.",
-        "refs": [1, 2]                        // 1-based indexes into this call's evidence
-      },
-      "matrix": {
-        "columns": [
-          { "label": "Pre-treatment" },
-          { "label": "Density (cm⁻²)", "num": true },
-          { "label": "Monolayer coverage", "num": true }
-        ],
-        "rows": [
-          ["Mechanical polish", "10⁶–10⁷", "80–90%"],
-          ["Electropolishing", "10⁶–10⁷", "90–95%"],
-          ["Oxygen plasma", "10⁵–10⁶", "95–97%"]
-        ]
-      },
-      "reading": ["Ranges come from different experiments; compare within a column, not across rows."]
-    }
-  }
-}
-```
+<sub>Illustrative · placeholder data (`Author A; Author B · Carbon · 2024 · 10.5555/12345678`).</sub>
 
-**Templates.** The template fixes the sections, their order and each block's renderer; fields it does not define are ignored, and empty ones are skipped.
+---
 
-| `template` | Use it for | Main fields |
-| --- | --- | --- |
-| `instant` | one-screen answer to a single question | `answer`, `limit`, `followup` |
-| `review` | synthesis across several papers | `bottom_line`, `state`, `methods`, `limits`, `takeaway` |
-| `method` | one method end to end | `what`, `when`, `steps`, `params`, `figure`, `caveats` |
-| `compare` | side-by-side comparison | `bottom_line`, `matrix`, `numbers`, `reading` |
-| `numeric` | when the numbers are the point | `bottom_line`, `kpis`, `numbers`, `trend`, `reading` |
-| `timeline` | how a line of work developed | `bottom_line`, `line` |
-| `concept` | terms and definitions | `cards` |
-| `dispute` | papers that disagree | `bottom_line`, `issues` |
-| `derivation` | a derivation with a checkable result | `conventions`, `deriv`, `figure`, `result`, `code`, `verify`, `pitfalls` |
-| `qa` | a concept explained in Q&A form | `intro`, `questions`, `summary` |
+## Library organisation
 
-`stage: "instant"` is a shortcut: it selects `instant`, sets a 300-character budget, and forces `quick`. `layout: "doc"` switches from the card layout to long-form. `summary` supplies a one-line lead when the template has no `bottom_line`, or that field is empty.
+<p align="center">
+  <img src="docs/assets/promo/motion/library-tree-en.svg" width="1000"
+       alt="Animated demo: unfiled papers fly into four domain folders while index.csv and a searchable catalog page appear on the right.">
+</p>
+<p align="center"><sub><b>Figure 6.</b> Library organisation. Documents are assigned to field-specific directories; a CSV index and a searchable catalogue are generated.</sub></p>
 
-**Fields.** A section takes a string, `{ text, refs }`, an array, a table (`{ columns: [{ label, num, heat, bar }], rows: [[...]] }` or a markdown pipe table), `{ items: [{ label, value, unit }] }` for `rank` and `kpis`, `{ x, series }` for `chart`, and `{ nodes, edges }` for `flow`. `refs` are 1-based indexes into this call's evidence; a number outside that range is reported in `warnings` and renders as a marker with no source. Write numbers and units as the paper gives them; the renderer derives axis ranges, ticks, bar lengths, heat levels and sort order, so do not pre-compute them. Fields are clipped at the template limit, and the whole envelope at `budget.max_total_chars` when set; every clip is listed in `warnings`.
+A single command organises the collection into field-specific directories and generates a
+CSV index and a searchable catalogue.
 
-**Files.** Pages land in `~/.kb-rag/answers/` as `<date>_<question-slug>-<hash8>.html`, next to `index.html` (a gallery of the latest 200 answers, newest first) and `index.json`. Set `answer_dir` on the call (an absolute path, or one starting with `~`), or `KB_ANSWER_DIR` in the environment, to move the folder. The filename carries a content hash, so re-rendering the same envelope on the same day overwrites one file instead of adding another.
+---
 
-**Open, print, share.** Open the file in any browser; it needs no server and no network. Formula pages are the one exception: they load MathJax from jsDelivr and fall back to raw TeX if that request fails. Two buttons at the top print or export to PDF and copy the body as Markdown; Ctrl/Cmd+P works too, and the layout holds down to phone width. The footer ends with the retrieval and render time for that answer:
+## How to ask for better answers
 
-```text
-检索 1.6 s · 渲染 12 ms
-```
+When you ask, mention these three things:
 
-Text-only clients still get the compact card; the HTML file is an addition, not a dependency.
+1. **What you need**: a method query, a survey of an unfamiliar field, a proposal, or preparation for a group meeting.
+2. **Scope**: the whole library, one folder or a single paper; and whether to go outside the library when it falls short. If you already know the library lacks the information, say so.
+3. **Criterion**: what makes an answer acceptable, for example “only `matched` numbers”, “page numbers required”, “include the source sentence and its context”, “compare across papers”.
 
-**Colours.** Four presets (blue, green, ink, warm) are switchable from a control at the bottom and are remembered in that browser. To pin a default for the workspace, create `.kb-rag/answer-theme.json` next to `.kb`; a `theme` object on the call overrides it.
+> You do not have to name `kb_search` or `kb_verify`: with the skill installed, the model picks the
+> right tool for the task; naming them just saves a step.
 
-**Limits in 1.6.8.** The page chrome is Chinese; English chrome is planned for the next release. Unknown `template` names fall back to `review` in the engine; the DSH tool schema rejects them first.
+---
 
-| Symptom | Fix |
-| --- | --- |
-| Text answer only, no file | `answer` was not passed; ask for a report explicitly |
-| `answer_file.ok` is false | the error text names the cause; fix it and re-run |
-| A section is missing | its field was empty; empty sections are omitted |
-| A field ends in `…` | the field hit its limit; `warnings` says which one |
-| A citation marker has no source | its `refs` number is outside this call's evidence; `warnings` names it |
-| Chinese labels in an English report | The chrome is Chinese; the body text is unchanged |
+## Use cases
 
-## Tools
+kb-rag is built for common research tasks: finding a passage, a value or a figure in a large collection, and checking where it came from.
 
-The DSH plugin registers 10 tools.
+| Task | You can ask | You get |
+|---|---|---|
+| Literature review | “Which studies in the library compare pre-treatments for graphene CVD on copper?” | Relevant passages and reported disagreements, to decide what to read in full. |
+| Manuscript preparation | “Trace each of the three numbers in this paragraph and say whether the paper measured or inferred it.” | Every number with a verdict, section, page and DOI. |
+| Figure reuse | “Provide the original Fig. 2 from this paper, with its caption.” | The original image and caption, ready to reuse. |
+| Peer-review response | “Find three passages that support or contradict this claim.” | Citations with page numbers and source sentences. |
+| Laboratory handover | “Ingest the 200 PDFs in this directory; skip duplicates and record invalid files.” | Incremental, de-duplicated ingestion; failures are recorded without stopping the batch. |
 
-| Tool | Purpose |
+Four tasks that take a bit longer:
+
+- **Library expansion (fetch first, then answer):** first try `kb_search` / `kb_rag`; if the library has nothing, say “not in the library”, then use `kb_web` for candidates, `kb_fetch` for the full text and `kb_ingest` to add them, and search again. Use `kb_library` afterwards if you want the new papers filed.
+- **Plan and parameters (turn conditions into a table you can schedule experiments from):** use `kb_rag(depth="deep", template="compare")` for the comparison and `kb_verify` to check each number. Put a value in “recommended starting point” only if it is `matched` and its qualifiers and conditions have been checked; list `author_claim` separately as reference. If values conflict, list them side by side instead of averaging them; mark conditions the literature does not cover as “to be verified”.
+- **Proposal (a defensible plan when time is short):** start with a cited outline of the current state (the `review` template), then add a technical route, a key-parameter table and a gap list. Mark preliminary results and cross-system extrapolations “to be verified”; do not cite papers that are not in the library.
+- **Group meeting (rehearse the likely questions in half an hour):** use `review` for the main line, `kb_verify` to check the numbers you will report, and `dispute` to find disagreements; then write down three likely questions and the gaps you cannot answer.
+
+---
+
+## Comparison
+
+| Criterion | General-purpose chat | Cloud PDF assistant | kb-rag |
+|---|---|---|---|
+| Library-wide retrieval | no | per upload | yes, single local index |
+| Citation with page and DOI | absent or fabricated | partial | derived from the parsed PDF |
+| Evidence vs. author claim | no | no | verdict plus the source sentence |
+| Original figures in response | no | partial | read from local storage |
+| Documents remain local | — | no | **yes** |
+
+---
+
+## Writing pipeline
+
+The `kb-paper` skill, installed with kb-rag at `<DSH_HOME>/skills/kb-paper/`, covers the stages below:
+
+| Stage | Output |
 |---|---|
-| `kb_ingest` | Ingest files or folders (PDF/TXT/MD/DOCX). Incremental skip, deduplication, section chunking, vectorisation. `metadata_only=true` refreshes title/authors/year/journal/DOI in place; `rebuild=true` re-parses every indexed document; large batches move to a background job |
-| `kb_status` | Poll a background job: progress while `running`, totals and recent files when `done`, or the error |
-| `kb_zotero` | Migrate a local Zotero library, including PDF attachments |
-| `kb_search` | Hybrid retrieval returning passages with title, authors, year, journal, DOI, page and section |
-| `kb_rag` | Evidence-based answering with numbered citations; optional HTML answer page |
-| `kb_scope` | Query scope (library / library plus web / web), strict mode, retrieval depth |
-| `kb_dedup` | Remove duplicate documents, keeping the earliest copy |
-| `kb_clear` | Wipe all documents and indexes; requires `confirm=true` |
-| `kb_stats` | Document, chunk and vector counts, recent ingests, model cache state, stale documents |
-| `kb_fetch` | Download a PDF by DOI or arXiv ID (publisher version first, open-access fallback) |
+| Evidence | Claim-level evidence cards, each with a verification verdict |
+| Argument | A claim map and a section-by-section outline |
+| Draft | Section drafts restricted to claims present in the map |
+| Audit | Reference, statistic, review and consistency checks |
+| Delivery | A Word manuscript with Zotero fields |
 
-The MCP server exposes 10 tools as well, including `kb_status` and a diagnostic `kb_mcp_status`. `kb_scope` is DSH-specific and has no MCP equivalent. MCP keeps `kb_rag`'s default at `deep`; the DSH plugin defaults to `quick`. Configuration and client snippets: [mcp-server/README.md](mcp-server/README.md).
-
-### Engine capabilities
-
-- Chunking is section-aware: abstracts get weight 1.5, methods 1.2. It also handles inline headings, abstract promotion, caption blocks and paragraph merging for non-article documents.
-- Retrieval combines BM25 (with CJK bigrams), bge-small vector cosine, RRF fusion and section weights.
-- Reranking uses bge-reranker-base to cut the top 20 down to 3, with a bge-large-en bi-encoder as fallback.
-- Every passage carries its PDF page and section. The page renders as `section · p.N` and maps onto Zotero's `?page=N` link.
-- In-text `[n]` markers resolve to reference entries. Nature-style superscripts are detected from font metrics, so `graphene1,2` becomes `graphene[1,2]`. Cited works are matched by DOI, normalised title, or first author plus year, and in-library matches are marked.
-- SHA-256 hashes skip unchanged files (about 40× faster on re-runs) and catch duplicate copies across folders.
-- Each document records the parser revision that wrote it (`docs.indexed_with`), so `kb_stats` can report rows an older revision left behind.
-- Identical queries hit a cache. Any ingest or engine rebuild clears it.
-- The engine runs as a resident daemon. Models load once, the daemon recovers from crashes, and it is released when the plugin stops.
-- If the library's vectors were built with a different embedding model, retrieval stops with an explicit error instead of falling back to keyword search.
-
-## Query guidance
-
-Ask in whatever language you think in. The agent rewrites your question into an English term string before it reaches the engine — most libraries are around 98% English — and adds a query in your own words when you want documents in that language.
-
-Two things are worth doing:
-
-- **Ask one thing at a time**, naming the material, method and property together. That retrieves far better than "summarise this for me".
-- **Say the limits out loud** — "only papers from 2020 on", "just this journal". The agent turns them into `filters` rather than stuffing them into the query.
-
-The mechanics — why a CJK keyword query cannot match English body text, which fields `filters` supports, what `lang_note` means — are in [docs/DESIGN.md](docs/DESIGN.md), section 5.
-
-## MCP
+The pipeline and its gates are documented in [docs/PAPER.md](docs/PAPER.md). Its Python
+dependencies (`PyYAML` for the gates, `python-docx` for Word delivery) are installed with
+`--with-paper`:
 
 ```bash
-pip install -r mcp-server/requirements.txt
-python mcp-server/server.py
+npx dsh-kb-rag install --agent codex --with-paper
 ```
 
-Register it as a stdio server in Claude Desktop, Cherry Studio, Kimi, Cursor, DeepSeek or another MCP host. The server shares the same engine and the same `kb.sqlite`. By default it uses `~/.kb-rag` rather than the DSH workspace `.kb`, and every tool accepts `kb_root` to point elsewhere. See [mcp-server/README.md](mcp-server/README.md) for config snippets, capability quarantine and timeout behaviour.
+The default installation omits these dependencies; retrieval and Q&A are unaffected.
 
-## Architecture
+---
 
-```text
-DSH model / MCP client (Claude, Cherry, Kimi, Cursor, ...)
-   |  tool call: kb_ingest / kb_search / kb_rag / kb_stats ...
-   v
-plugin host (JS) or MCP server (server.py + engine_client.py)
-   |  JSON lines over stdio, one request/response per line
-   v
-kb_engine.py -- resident `serve` daemon (models load once)
-   |-- ingest:  sha256 skip -> PyMuPDF extraction -> section chunking -> bge-small encode
-   |             (committed per file; above KB_ASYNC_THRESHOLD the batch is forked as a job
-   |              under .kb-jobs/ and a job_id is returned for kb_status to poll)
-   |-- search:  SQL prefilter -> BM25 + vector -> RRF fusion -> bge-reranker rerank
-   |             -> top-N verbatim passages with DOI, page, section and score
-   `-- storage: <kb_root>/kb.sqlite (docs, chunks, vecs, cache; schema v4,
-                migrations gated by PRAGMA user_version)
+## Requirements
+
+There is no hard floor: anything that can run Python can run kb-rag; the difference is speed. The table gives practical guidance.
+
+| Item | Minimum / practical | Comfortable |
+|---|---|---|
+| OS | Windows 10/11 x64 | — |
+| Host | DSH desktop 0.2.1+ (0.3.0-rc.2 tested); the MCP or CLI route only needs Python | — |
+| CPU | a recent 4-core CPU | — |
+| RAM | 8 GB (the installer warns below 8 GB but continues) | 16 GB |
+| Disk | about 5 GB free (models ~1.2 GB; CPU dependencies ~2–3 GB; CUDA torch adds 2–3 GB; the index grows with the library, ~90 MB per 20k chunks) | extra for your library |
+| GPU | not required | CUDA with 4 GB+ VRAM (8 GB is nicer) |
+
+- Python 3.10+; Node 18+ is only needed for the installer, not the engine. DSH is not needed for the MCP or CLI route.
+- `quick` only needs the embedding model (~95 MB); `deep` loads the reranker (~1.1 GB).
+- The first install needs the network; once the models are downloaded, retrieval works offline.
+
+---
+
+## Installation
+
+**DSH desktop.** Settings → Plugins → Add plugin → enter `dsh-kb-rag` (or the project address
+`https://github.com/Breeze136/dsh-kb-rag`) → install version **1.7.0** → restart DSH → open a new
+conversation. On first run, you are prompted to download the ~**1.15 GiB** local model; you can also run `/kb setup`
+in a conversation.
+
+**Codex / Claude Code.**
+
+```bash
+npx dsh-kb-rag install --agent codex        # or claude-code
 ```
 
-## Measured performance
+**Automated installation.** Give the prompt in [docs/INSTALL-PROMPT.md](docs/INSTALL-PROMPT.md) to your host; it runs the steps and tells you what it skipped. Existing 1.6.8 libraries do not require
+re-ingestion (the upgrade is schema-additive); figures are not extracted during the upgrade — use
+`kb_figures({all: true})` or re-run `kb_ingest` on the same path to backfill them; see
+[docs/UPGRADE-1.7.0.md](docs/UPGRADE-1.7.0.md) §5.
 
-Windows, CPU inference unless noted. Query numbers come from a 248-document / 20,760-chunk library; ingest numbers from a 242-file / 1.8 GB run.
+---
 
-| Metric | Result |
-|---|---|
-| Query latency (warm) | `quick` 0.33-0.38 s; `deep` 1.4-1.9 s, median 1.6 s |
-| Cold first call | up to 8.9 s while models load |
-| Ingest throughput | 242 PDF/DOCX files (1.8 GB) in 85.9 s, about 355 ms per document |
-| Incremental re-run | same directory in 2.17 s, a 40× speed-up |
-| HTML answer render | 2-4 ms per page in the sample set; retrieval is timed separately |
-| Full re-index (GPU) | 316 PDFs / 23.5k chunks / 20.1k vectors in 219 s on an 8 GB consumer GPU, zero errors |
-| Embedding throughput | 164 chunks/s on GPU vs 37 chunks/s on CPU (~4.4×); flat from batch 32 to 256, so tokenisation is the limiting factor |
+## Usage
 
-Methodology and design rationale: [`docs/DESIGN.md`](docs/DESIGN.md).
+Day to day, just describe the task. When you want to try something new and do not know where to start, state the project background and current progress, then say what you need:
 
-### Device handling (GPU / CPU)
+> “I am working on <topic>; the project covers …, and my approach is …. I want to try a new
+> method and have no leads: tell me which conditions are reliable, with the specific experimental
+> parameters and relevant figures; I will check the source paper myself before finalising the parameters.”
 
-Ingestion and search share one embedding model. A CUDA build of torch is used automatically (`KB_DEVICE=auto`, the default).
+- **Record current progress**: put non-confidential experimental progress in a Markdown file you
+  create in the workspace (any name, e.g. `PROGRESS.md`), and point the model to that file when
+  you want it to pick up the latest progress.
+- **Commands**: `/kb setup` starts model preparation and `/kb status` shows the status;
+  `/kb on`, `/kb off`, `/kb policy`, `/kb format`, `/kb scope`, `/kb strict`, `/kb thorough` and
+  `/kb save` are rarely needed day to day.
 
-- The device is probed before the first model load with a tiny matmul. A driver can report a GPU and still fail at the first kernel, so the probe catches that early and falls back to CPU with a readable reason. `KB_GPU_PROBE=0` skips the probe.
-- Device failures during a call degrade instead of aborting: the batch is halved, then cut to 4, then the model moves to CPU and the call finishes. The batch size that worked is remembered. Non-device errors are raised unchanged.
-- `reload` resets the device verdict after a driver fix. `drop_models=true` reloads the models onto the GPU without restarting the host.
-- Batch sizes follow the device and free VRAM. `KB_EMBED_BATCH` / `KB_RERANK_BATCH` override them, but raising them does not speed up small models.
-- CPU-only is about 4× slower on the embedding step. PDF extraction, chunking and BM25 are CPU-bound either way.
+---
 
-`kb_stats` reports the outcome in `device`, including `gpu_disabled_reason` and `note` when a fallback happened.
+## Technical appendix
 
-## Configuration
+Tool surface, test suite, performance measurements, library schema, limitations, output conventions
+and search terms are documented in [docs/APPENDIX.md](docs/APPENDIX.md). Installation, architecture
+and troubleshooting: [docs/INSTALL.md](docs/INSTALL.md) ·
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
 
-| Variable | Default | Applies to | Description |
-|---|---|---|---|
-| `KB_EMBED_MODEL` | `BAAI/bge-small-zh-v1.5` | Engine | Embedding model, downloaded to the Hugging Face cache on first use |
-| `KB_RERANK_MODEL` | `BAAI/bge-reranker-base` | Engine | Reranking model |
-| `KB_DEVICE` | `auto` | Engine | `auto` uses a working CUDA device; `cpu` / `cuda` / `cuda:1` / `mps` force a choice. Device failures fall back to CPU |
-| `KB_GPU_PROBE` | `1` | Engine | `0` skips the one-off "can this device compute?" probe |
-| `KB_EMBED_BATCH` | GPU 128 / CPU 32 (tiered below 8 GB) | Engine | Embedding batch size for ingest and search |
-| `KB_RERANK_BATCH` | GPU 64 / CPU 16 (tiered below 8 GB) | Engine | Reranking batch size |
-| `KB_MODEL_RETRY_SECS` | `120` | Engine | How long a failed model load is remembered before retrying (`0` = every call, negative = never) |
-| `HF_ENDPOINT` | none | Engine | `https://hf-mirror.com` on restricted networks |
-| `KB_HF_MIRROR_FIRST` | off | Engine | `1` tries the mirror before the direct download |
-| `KB_AUTO_PIP` | `0` | npm package | `1` installs missing Python dependencies at startup (fixed argv); by default only prints the command |
-| `KB_RAG_ROOT` | DSH: workspace `.kb`; MCP: `~/.kb-rag` | MCP | Knowledge base directory; per-call override with `kb_root` |
-| `KB_RAG_PYTHON` | current interpreter | MCP | Interpreter used for the engine |
-| `KB_ASYNC_THRESHOLD` | `25` | Engine | Pending files above which `kb_ingest` forks a background job |
-| `KB_SQLITE_WAL` | off | Engine | `1` enables SQLite WAL; the default is safer when `.kb` is synchronised |
-| `UNPAYWALL_EMAIL` | built-in placeholder | Engine | Contact address for Unpaywall in `kb_fetch`; set your own |
+Measured setup: Windows 10/11 x64, DSH desktop 0.2.1+ (0.3.0-rc.2 tested), CPU inference (GPU optional); 248 papers / 20,760 chunks, quick 0.33–0.38 s, deep 1.4–1.9 s. Keyword matching is in memory and needs extension beyond a few hundred thousand chunks (see [docs/TECHNICAL.md](docs/TECHNICAL.md) §14).
 
-A workspace file `.kb-rag/engine.env` (KEY=VALUE, one per line) is merged into the engine's environment at startup; explicit environment variables win. It is the practical way to pin a model or mirror per library without editing system settings.
+---
 
-## Repository layout
+## Contact and licence
 
-```text
-kb-rag/
-├─ kb_engine.py              Python engine: chunking, retrieval, reranking, serve daemon
-├─ install.cmd               Windows entry point (runs scripts\install.ps1)
-├─ scripts/                  Installer scripts (install.ps1, install.sh)
-├─ plugin/                   DSH dynamic plugin (kbrag.plugin.json, host.js, client.js)
-├─ npm-package/              npm package dsh-kb-rag (published contents, cordis.patch.yml)
-├─ dsh-kb-rag-install/       Micro-package for the bare `npx dsh-kb-rag-install` command
-├─ mcp-server/               MCP server (server.py, engine_client.py)
-├─ docs/                     DESIGN.md, OUTPUT-FORMAT.md, MIGRATION.md, BACKLOG.md
-├─ tests/                    Engine and client test suites
-├─ tools/                    Internal maintenance scripts (not published)
-└─ QUICKSTART.md, CHANGELOG.md, SECURITY.md, UNINSTALL.md, LICENSE
-```
+Bug reports and feature requests: [GitHub Issues](https://github.com/Breeze136/dsh-kb-rag/issues).
+Security: see [SECURITY.md](SECURITY.md).
 
-Runtime data: the DSH plugin writes to `.kb/kb.sqlite` in the session workspace; the MCP server defaults to `~/.kb-rag/kb.sqlite`. Background job files live in `<kb_root>/.kb-jobs/` and are removed when a job finishes.
-
-## Known limitations
-
-- Scanned PDFs are not supported. Documents without a text layer are skipped; OCR is out of scope.
-- Page anchors are PDF-only. TXT, MD and DOCX files, and documents indexed before schema v3, fall back to section-level location until re-ingested with `force`.
-- Citation linking requires a re-ingest. Superscript detection and reference splitting run at parse time.
-- Metadata is only as good as the PDF. It is never 100% accurate; when it is missing, title and year are judged from the cover page, and existing Zotero metadata is preferred.
-- Captions are searchable as text; content that exists only inside a figure is not.
-- Keyword matching is in memory. Beyond a few hundred thousand chunks, FAISS HNSW or SQLite FTS5 would be the next step.
-- Some publishers redirect automated PDF requests to a login page. `kb_fetch` reports the failure and leaves the manual path (download, then `kb_ingest`) as the fallback.
-
-## Documentation
-
-| Document | Contents |
-|---|---|
-| [QUICKSTART.md](QUICKSTART.md) | Five-minute setup |
-| [docs/DESIGN.md](docs/DESIGN.md) | Storage model, chunking, retrieval pipeline, engine protocol |
-| [docs/OUTPUT-FORMAT.md](docs/OUTPUT-FORMAT.md) | Output and citation conventions |
-| [docs/MIGRATION.md](docs/MIGRATION.md) | Schema migration, v1 through v4 |
-| [docs/UPGRADE-1.6.8.md](docs/UPGRADE-1.6.8.md) | Upgrading from 1.6.7 when the plugin panel quotes the installed version |
-| [docs/MIGRATION-1.6.8.md](docs/MIGRATION-1.6.8.md) | Migration notes for existing users (Chinese) |
-| [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Symptom-to-fix table and the before-report checklist |
-| [docs/BACKLOG.md](docs/BACKLOG.md) | Known gaps and how to verify a change |
-| [mcp-server/README.md](mcp-server/README.md) | MCP configuration, tool mapping, timeouts |
-| [npm-package/README.md](npm-package/README.md) | npm installation and troubleshooting |
-| [SECURITY.md](SECURITY.md) | Execution model and security boundaries |
-| [UNINSTALL.md](UNINSTALL.md) | Removal, leaving PDFs and Zotero untouched |
-| [CHANGELOG.md](CHANGELOG.md) | Release history |
-
-## Contact
-
-- Bugs and feature requests: [GitHub Issues](https://github.com/Breeze136/dsh-kb-rag/issues)
-- Questions: [GitHub Discussions](https://github.com/Breeze136/dsh-kb-rag/discussions)
-- Security: see [SECURITY.md](SECURITY.md)
-
-## License
-
-[MIT](LICENSE). The `BAAI/bge-*` models are downloaded at runtime and remain under their own licences.
+[MIT](LICENSE). The `BAAI/bge-*` models are downloaded at runtime and remain subject to their
+respective licences.

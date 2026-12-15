@@ -89,7 +89,7 @@ Last verified 2026-11-16 from each project's docs or repository; the source for 
 | Braintrust       | Closed                                | Data plane only (BYOC) | Yes            | Yes                    | Yes            |
 | AgentOps         | MIT SDK; app Elastic License 2.0      | Yes                    | Not documented | Not documented         | Not documented |
 | Noveum Trace     | Apache-2.0 SDK; hosted backend        | Not documented         | Not documented | Not documented         | Not documented |
-| Agnost AI        | Closed; MIT SDKs                      | Not documented         | Yes            | Yes                    | Yes            |
+| Agnost AI        | Closed; MIT SDKs                      | Enterprise plan        | Yes            | Yes                    | Yes            |
 
 - [Langfuse](https://github.com/langfuse/langfuse) - Self-hostable tracing, prompt management, datasets, and evals; ingests OTel as well as its own SDKs; open-core, MIT outside the `ee/` directories.
 - [Arize Phoenix](https://github.com/Arize-ai/phoenix) - Trace viewer and eval workbench that runs locally in a notebook or as a server; source-available under the Elastic License 2.0.
@@ -125,6 +125,7 @@ Telemetry, usage, and cost analysis for CLI coding agents such as Claude Code, C
 - [ccusage](https://github.com/ccusage/ccusage) - CLI that reads the local session logs of Claude Code, Codex, OpenCode, and other coding-agent CLIs and reports token use and estimated cost by day, week, month, or session, and for Claude Code by 5-hour billing block; MIT.
 - [Verovo](https://github.com/roy-tong/Verovo) - Local CLI, formerly AgentMeasure, whose `check` command reads Codex and Claude Code session logs and reports duplicate records, retry chains, and repeated tool failures, marking what the logs cannot decide as UNPROVABLE; most of its other commands audit AI vendor bills against usage records; MIT.
 - [ranwhat](https://github.com/MatijaMiki/ranwhat) - CLI that reads the session history that Claude Code and 29 other coding agents keep on your machine and reports, after the fact, the risky actions they ran (credential file reads, destructive Git commands and deletes, package publishing) and the secrets left in the transcripts; MIT, with an optional paid hosted plan for syncing findings across machines.
+- [TRACES.md](https://github.com/MaxonT/TRACES.md) - Plain-text, append-only task trace format that an agent writes one line per tool call into, plus a standard-library `traces` CLI that runs a command and records its real exit code, rejects a trace that marks a failed step as ok, and reports failure rates per tool and per command; MIT.
 
 ## Evaluation and testing
 
@@ -148,6 +149,7 @@ Telemetry, usage, and cost analysis for CLI coding agents such as Claude Code, C
 - [Traigent](https://github.com/Traigent/Traigent) - Python SDK that runs model and parameter configurations of an agent on your eval dataset and reports accuracy, and cost where it can be measured, for each configuration; AGPL-3.0 or a separate commercial license (dual-licensed).
 - [punchtape](https://github.com/neurophant/punchtape) - Runs the declared checks against a coding agent's work itself and records a checksummed finish in a local task journal only when all of them pass.
 - [agent-runtime-integrity-bench](https://github.com/tonydzi/agent-runtime-integrity-bench) - Breaks the four session-memory backends of the openai-agents SDK on purpose (redelivered batches, 200 concurrent appends, close and write-after-close races) and reports pass or fail per check as dated JSON, offline and without an API key; MIT.
+- [agent-inspect](https://github.com/rajudandigam/agent-inspect) - Checks tool use in recorded TypeScript agent runs and reports failures to CI.
 
 ## Agent and harness benchmarks
 
@@ -174,6 +176,7 @@ Tools that check whether an Agent Skill is loaded when it should be and whether 
 - [Guardrails AI](https://github.com/guardrails-ai/guardrails) - Runs input/output validators around a model call and enforces structured output.
 - [NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails) - NVIDIA toolkit for input, output, dialogue, and tool rails defined in Colang and Python.
 - [OpenAI Guardrails](https://github.com/openai/openai-guardrails-python) - Drop-in OpenAI client wrapper that runs configurable input and output checks (keywords, secret keys, PII, URLs, moderation, jailbreak and prompt-injection detection) and raises on a tripwire; preview release.
+- [Little Canary](https://github.com/hermes-labs-ai/little-canary) - Screens untrusted text for prompt injection and reports a routing verdict alongside which checks ran.
 - [garak](https://github.com/NVIDIA/garak) - LLM vulnerability scanner probing for jailbreaks, prompt injection, and data leakage.
 - [PyRIT](https://github.com/microsoft/PyRIT) - Microsoft AI Red Team's toolkit that sends single-turn or adaptive multi-turn attacks, optionally transformed by converters such as Base64, to a model, an HTTP endpoint, or a browser-driven app, and scores the responses with deterministic or LLM-judge scorers, from Python, a CLI scanner, or a web GUI; MIT.
 - [DeepTeam](https://github.com/confident-ai/deepteam) - Red-teaming framework that simulates jailbreaks, prompt injection, and related attacks against LLM and agent apps, built on DeepEval.

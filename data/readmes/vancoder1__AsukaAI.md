@@ -44,11 +44,13 @@ The installer sets up everything else, downloads her models and asks whether to 
 
 ## 🌟 Features
 
-- **Offline**: Speech recognition, the language model and the voice all run on your machine. Once the models are downloaded on the first start, she doesn't need internet at all.
+- **Offline**: Speech recognition, the language model and the voice all run on your machine. Once the models are downloaded on the first start, she doesn't need internet at all, only the weather does. `senses.city = "none"` keeps her fully offline.
 - **Hands-free**: There's no key to hold. Start talking and she answers when you're done. Stopping to think in the middle of a sentence doesn't cut you off.
 - **Quick to answer**: She starts speaking as soon as the first sentence of her reply is written, while the rest is still on its way.
 - **Interruptions**: Talk over her and she stops within a fraction of a second, keeps what she got to say and answers you. Her own voice coming back through the speakers is cancelled out, and coughs and background noise don't stop her.
 - **Long-term memory**: Every conversation is saved. She keeps a list of what you told her about yourself and a diary of your talks, and she knows the date and how long you were away. When a plan you told her about has passed, she asks how it went the next time you talk.
+- **Aware of you**: She knows the weather outside and the holidays coming up, which app you have open, what's playing and how long you've been at the computer, and brings it up when it fits. Ask her to look and she sees your screen.
+- **Does things when asked**: "Pause the music", "open Discord", "set a timer for ten minutes", "remind me to call mom at 6". Music, volume, brightness, apps, websites, searches, timers and reminders, see [What she can do](#what-she-can-do).
 - **Make her your own**: Any model from the Ollama library, over 60 English voices, and a personality that's a few paragraphs of text.
 - **Text mode**: Type to her when you can't talk, with or without her voice.
 - **Tray icon and mute key**: On Windows she sits in the tray, where you can hide her window, mute the mic or have her start with Windows. `Ctrl+Alt+M` mutes the mic from any window.
@@ -192,6 +194,7 @@ Type a message and press Enter, type `exit` to quit. She still talks out loud un
 | `--mute` | Only print her replies, don't say them out loud |
 | `--session NAME` | Use a separate memory, kept in `data/chats/NAME.json` |
 | `--devices` | List the microphones and speakers and exit |
+| `--setup` | Pick her microphone, speakers, voice and model by answering a few questions, then exit |
 | `--check` | She says back what she heard instead of answering, to check the mic and speakers. Ollama and her memory aren't used |
 | `--download` | Download everything she needs and exit, the installer runs this |
 | `--hidden` | Start with the window hidden in the tray, Windows only |
@@ -234,10 +237,17 @@ Everything you leave out keeps its default, and updates never touch this file. A
 | `llama.facts_token_limit` | `1000` | Room for what she knows about you, past it she lets go of the facts that matter least |
 | `llama.diary_token_limit` | `800` | Room for her diary, past it older days get rolled up into weeks and months |
 | `llama.context_length` | `8192` | How much text the model sees at once, all of the above and her reply have to fit |
+| `senses.city` | `""` | Your city for the weather and holidays, like `"Springfield, Illinois"`. Empty guesses it, `"none"` for no weather, see [Her senses](#her-senses) |
+| `senses.desktop` | `true` | Lets her see the app in front, what's playing, how long you've been at the computer and your screen when you ask |
 
 ### Microphone and speakers
 
-She uses the system's default devices. To pick others, list them first:
+She uses the system's default devices. The quickest way to pick others, and her voice and model too, is to answer a few questions:
+
+- **Windows**: `.\start.bat --setup`
+- **Linux and macOS**: `./start.sh --setup`
+
+It saves your answers to `config/config.toml` and leaves the rest of that file alone. To do it by hand instead, list the devices first:
 
 - **Windows**: `.\start.bat --devices`
 - **Linux and macOS**: `./start.sh --devices`
@@ -285,6 +295,45 @@ A `\` at the end of a line joins it with the next one. Keep the replies short, s
 
 A new personality shows fully in a new `--session`. In an old one her recent replies are still in the old voice, and they pull her back to it until they move into her memory.
 
+### Her senses
+
+Before each of your messages she gets a short note of what changed around you since the last one, and only brings it up when it fits:
+
+- **Weather**: She checks the weather every half hour. Without `senses.city` she guesses where you are from your internet address when she starts, and shows the guess in her window. It's usually the right city, but not behind a VPN. To set it yourself, run `--setup` or write your city in `senses.city`, with the state or country after a comma when there's more than one city with that name. `"none"` turns the weather and holidays off.
+- **Holidays**: The next holiday where that city is, from two weeks before it, days like Halloween too where the country has them.
+- **The app in front**: Its name and window title, and for how long once it passes an hour. Her own window doesn't count.
+- **What's playing**: The song or video and who it's by.
+- **Breaks**: How long you've been at the computer without a break, once it's over two hours. Ten minutes without touching the keyboard or mouse or talking to her counts as a break, and so does the computer sleeping that long. She's told once you've had one.
+- **Battery**: When the laptop is running on battery and getting low.
+- **Your screen**: When you ask her to look, like "look at this", "check this out" or "what's on my screen", she gets a picture of your main screen with that message. It needs a model that can see pictures, like the default one, with others she says she can't see it. The picture isn't kept, only that she saw it. In text mode her own window is in the picture too, so move it aside first.
+
+How much she can see depends on the system:
+
+- **Windows**: Everything.
+- **macOS**: The app in front without its window title. For the screen, macOS asks you once to give your terminal Screen Recording. For the music she asks Spotify and Music, macOS asks you once to allow that.
+- **Linux**: The app in front needs X11 and `xprop`, Wayland doesn't let apps see other windows. The breaks need `xprintidle` or GNOME, the music needs `playerctl`. The screen works on X11 only. Without them she just doesn't know those.
+
+`senses.desktop = false` turns off everything but the weather and holidays.
+
+### What she can do
+
+Ask her the way you'd ask a friend sitting at your computer, and she does it and answers in her own words:
+
+- **Music and videos**: "Pause", "skip this song", "go back", "play it again". "Play Blinding Lights" puts on the first YouTube video for it.
+- **Volume and brightness**: "Turn it up", "volume to 30", "mute", "make the screen darker". Brightness works on laptop screens.
+- **Apps, games and websites**: "Open Spotify", "start Elden Ring", "open my downloads", "go to reddit", "close Chrome". Closing is the same as clicking the X, so an app with unsaved work still asks.
+- **Searching**: "Google how to boil an egg", "search YouTube for lofi".
+- **Timers and reminders**: "Set a timer for 10 minutes for the pizza", "remind me to stretch in an hour", "wake me up at 7", "how long is left?", "cancel the timer". When one goes off she tells you, in text mode it shows in her window and she brings it up in her next reply. They're kept only while she runs.
+- **The computer**: "Take a screenshot" (saved in Pictures, Screenshots), "show the desktop", "lock my computer", "put the PC to sleep". Locking and sleeping wait until she's done talking.
+
+Only messages with words like these are checked for a command, with a quick extra question to the model, so normal talk isn't any slower. She can't shut down or restart the computer, a misheard word would cost too much.
+
+How much she can do depends on the system:
+
+- **Windows**: Everything.
+- **macOS**: Brightness isn't there. The music works with Spotify and Music, the first time macOS asks you to allow it.
+- **Linux**: The music needs `playerctl`, the volume `pactl`, the brightness `brightnessctl`, closing apps and showing the desktop `wmctrl` on X11.
+
 ## 🧠 Memory
 
 - Her memory is in `data/chats/asuka_session.json` and gets saved after every reply.
@@ -293,8 +342,8 @@ A new personality shows fully in a new `--session`. In an old one her recent rep
 - `--session NAME` gives her a separate memory, handy for testing or for a second character.
 - To make her forget everything, delete the file, or rename it to keep a copy.
 - Memory from an older version is converted on the first start, and the original stays next to it as a `.bak` file, or `.bak2` and so on when there is one already. The old summary turns into facts the first time you go quiet.
-- `logs/` has a log for each day, with everything you said to her. Delete them whenever you like.
-- Your voice, her memory and the logs stay on your computer. What you say and what she remembers about you go to Ollama, which runs here too, unless you point `OLLAMA_HOST` at another computer or pick a `-cloud` model. Other than that, the internet is only used to install, update and download models.
+- `logs/` has a log for each day, with everything you said to her and what she noticed. Delete them whenever you like.
+- Your voice, her memory and the logs stay on your computer. What you say and what she remembers about you go to Ollama, which runs here too, unless you point `OLLAMA_HOST` at another computer or pick a `-cloud` model. What she notices on your computer is kept with your message in her memory file and goes to Ollama with it. Other than that, the internet is only used to install, update and download models, and for the weather, which sends your city to [Open-Meteo](https://open-meteo.com). Without a city she first asks [ipwho.is](https://ipwho.is) where your internet address is.
 
 ## 🩺 Troubleshooting
 

@@ -17,6 +17,9 @@ where it came from. An AI assistant can drive the same recorder over MCP.
 
 ---
 
+<img width="1110" height="624" alt="image" src="https://github.com/user-attachments/assets/f66d9697-731f-4b21-a9ef-3ccd96d9e274" />
+
+
 ## What's new in 2.0
 
 | | |
@@ -96,7 +99,7 @@ Time is money.
 | | |
 |---|---|
 | **SAP GUI** | Required. Smart Debugger is built on `CL_GUI_*` controls and runs inside the New Debugger |
-| **Release** | ABAP 7.40+ (inline declarations, `VALUE`/`COND`, string templates) |
+| **Release** | ABAP 7.40+ (inline declarations, `VALUE`/`COND`, string templates); the standalone files are checked on 7.40 SP06 |
 | **Authorization** | Standard debugging authorization (`S_DEVELOP` with activity `DEBUG`) |
 | **abapMermaid** | *Optional.* [WegnerDan/abapMermaid](https://github.com/WegnerDan/abapMermaid), needed only for [Debug History](#debug-history-mermaid). Without it the button is not shown |
 | **SAP-GUI-MCP** | *Optional.* [ysichov/SAP-GUI-MCP](https://github.com/ysichov/SAP-GUI-MCP), needed only for [AI assistants over MCP](#ai-assistants-over-mcp) |
@@ -117,7 +120,7 @@ Paste **[`src/z_smart_debugger_standalone.prog.abap`](src/z_smart_debugger_stand
 a single self-contained file — into the debugger `Script` tab. Nothing is created in the system,
 nothing is transported.
 
-Use it on release 7.50 as well: the editor control there lacks one method the classes call, and the
+Use it on releases 7.40 and 7.50 as well: the editor control there lacks one method the classes call, and the
 standalone build leaves that call out.
 
 For MCP there is a second file of the same kind,

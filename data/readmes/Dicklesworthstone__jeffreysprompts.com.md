@@ -171,6 +171,7 @@ Claude Code skills are managed in **Jeffrey's Skills.md** (`jsm`). Use JFP for p
 | **SpotlightSearch** | `Cmd+K` command palette with fuzzy search |
 | **One-Click Copy** | Copy any prompt with animated feedback |
 | **Basket System** | Collect multiple prompts for bulk export |
+| **My Prompts** | Save and reopen personal templates on this device, import editable JSON, and prepare Markdown or SKILL.md |
 | **Bundles & Workflows** | Explore grouped prompt packs and multi-step prompt workflows |
 | **Ratings & Reviews** | Community scoring, summaries, and leaderboard views |
 | **Sharing & History** | Share prompts/bundles/workflows and track recently viewed content |
@@ -329,6 +330,36 @@ jfp --version
 jfp --help
 ```
 
+### Estimate a prepared prompt's cost (Bun CLI)
+
+`jfp cost` accepts the same `--VAR=value`, `--fill`, `--context`, `--stdin`, and
+`--max-context` inputs as `jfp render`. It resolves authored and dynamic defaults,
+reads explicit file variables, validates required inputs and select choices, and
+counts the completed prompt with its context headers and truncation notes.
+Every placeholder needs a value; optional inputs can be explicitly empty.
+
+```bash
+jfp cost custom-review --TARGET=Atlas --FILE=./changes.txt --output-tokens 1200
+jfp cost idea-wizard --context ./notes.txt --model gpt-4o-mini --json
+cat ./notes.txt | jfp cost idea-wizard --stdin --max-context 204800
+jfp cost <account-prompt-id> --prompt-source user --TARGET=Atlas --json
+```
+
+`--prompt-source registry`, `local`, `user`, `premium`, or `cache` selects the
+same document used by show/render/export, including when IDs collide. JSON adds
+source and preparation metadata without including input values, file contents,
+or the rendered prompt. Account content and Pro entitlement are checked again
+after input preparation, before results or budget alerts are written.
+
+Prepared text uses the existing approximate token heuristic (one token per four
+UTF-16 code units after trimming). Unchanged plain prompts retain their authored
+token estimate; `--input-tokens` overrides the count after input validation.
+`--price-in` and `--price-out` override prices per 1,000 tokens. Estimates and
+budget alerts are local calculations, with no model request or billable run.
+Configured caps compare against this single estimate; the monthly cap does not
+represent a cumulative spending ledger. Cost estimation requires a stored Pro
+sign-in; `--list-models` and `--alerts` remain available without one.
+
 ### Premium library and offline scopes
 
 The Bun CLI reads the canonical Pro `/api/cli/prompts` and `/api/cli/saved`
@@ -430,8 +461,16 @@ replacement still requires a complete successful download.
 
 Native snapshots live under the configured `library/native/` directory. They do
 not enter the public `jfp.db`, its JSONL backups, or the Bun CLI's JSON snapshot.
-The native commands use explicit offline selection; they do not hide rejected
-online requests by silently substituting cached data.
+Account discovery (`list --mine/--saved` and `search --mine/--saved/--all`)
+also uses a complete matching snapshot when a library request loses its
+connection or receives a server error. Results explicitly report `offline`,
+`lastSync`, a cache warning, and `promptSource: "cache"`; human output includes
+the snapshot date. Partial online pages are discarded together before cached
+results are selected, and discovery never overwrites the saved snapshot.
+Authorization failures, rate limits, redirects, malformed responses, and
+account changes remain errors. A successful empty online response remains
+empty. Rendering, exporting, mutations, and synchronization retain their
+explicit source and online/offline selection.
 
 Account template constraints are validated for both online and cached use.
 Server-authored file defaults are discarded: provide a file path explicitly
@@ -460,6 +499,57 @@ with a cache warning; run `jfp sync` to reconcile offline use. Saving one prompt
 does not create a complete account snapshot. Public IDs select the installed
 catalog even when a scratchpad prompt shadows that ID.
 
+### Native premium packs
+
+The Rust CLI can browse premium packs, inspect their prompts and changelogs,
+subscribe, download new versions, and unsubscribe. Installed-pack listings
+compare the server version with the actual downloaded contents, so a missing or
+stale offline cache appears as an available update.
+
+```bash
+jfp packs
+jfp packs --installed --json
+jfp packs show "$PACK_ID"
+jfp packs install "$PACK_ID" --tool claude-code
+jfp packs update "$PACK_ID"
+jfp packs changelog "$PACK_ID"
+jfp packs uninstall "$PACK_ID"
+jfp search "review" --all --offline
+jfp render "$PACK_PROMPT_ID" --prompt-source cache --var PROJECT=Atlas
+```
+
+`subscribe` aliases installation; `remove` and `unsubscribe` alias removal.
+Install and update fetch the pack's current templates and refresh the complete
+account snapshot. Uninstall also reconciles the complete library, retaining
+prompts that still belong to another pack, your own library, or your bookmarks.
+The new contents and downloaded-version record become visible together. Pack
+templates preserve their authored variables and guidance; server-authored file
+defaults never read files on your machine.
+
+If the server confirms installation or removal but the offline refresh fails,
+the previous complete snapshot stays available and JSON reports `cache.ok: false`.
+An explicit `packs update` exits unsuccessfully until its new contents are cached.
+Use `--prompt-source cache` to render, copy, or export a downloaded pack prompt,
+including IDs that are not UUIDs. Managing subscriptions requires an online
+Premium session; consuming an existing account snapshot does not.
+
+### Native personal notes
+
+The Rust CLI can read, add, and remove private notes on public or account prompts.
+The service checks prompt access, so notes work for personal prompts that have
+never been downloaded to this machine.
+
+```bash
+jfp notes idea-wizard
+jfp notes idea-wizard --add "Use this before reviewing the release plan."
+jfp notes idea-wizard --delete "$NOTE_ID"
+jfp notes "$PROMPT_ID" --json
+```
+
+Notes use the active account session and require an online connection. Additions
+are trimmed and limited to 10,000 characters. A changed login or an invalid server
+receipt prevents the command from reporting a successful mutation.
+
 ### Native collections
 
 Use the Rust CLI to list, inspect, create, and populate account collections.
@@ -482,6 +572,33 @@ unavailable members and incomplete responses fail visibly. `--stdout` streams
 the combined document, while `--json` returns structured results. Collection
 management and export currently require an online account session. Skill
 exports are handled by `jsm`.
+
+### Native recommendations
+
+The Rust CLI can recommend related prompts or discover prompts based on your
+synced bookmarks and explicit tag/category preferences. Each result explains
+the tags, category, author, or featured status that contributed to its ranking.
+
+```bash
+jfp sync
+jfp recommend --json
+jfp recommend idea-wizard --limit 10
+jfp recommend --prefer-tags review,testing --exclude-categories communication
+jfp recommend --prefer-categories documentation --exclude-tags beginner
+```
+
+Recommendations use the installed catalog and the active account's complete
+native snapshot. Only saved prompts contribute personal interests; owned or
+pack prompts alone do not. Saved prompts are excluded from discovery results,
+and recent saves have more influence. Without saved interests or preferences,
+the command shows featured prompts and explains when a sync is needed.
+Preference exclusions apply to the personalized feed; supplying a seed selects
+related mode and reports that preference filters are ignored. Results are capped
+at 50 and use prompt IDs to break equal scores consistently.
+
+An active stored Premium sign-in is required. Ranking and cached-library reads
+run locally; an expiring sign-in can refresh through the account service. An
+opaque `JFP_TOKEN` does not establish a Premium tier for this local feature.
 
 ### Local Markdown prompts
 
@@ -553,6 +670,24 @@ The Bun CLI's `search` and `suggest` commands combine `--category` with any requ
 `--tag` values before applying result limits. Tags can be comma-separated or repeated.
 Search keeps these filters for local prompts, current-account library scopes, and offline
 fallback; semantic suggestions rerank only matching candidates.
+
+### Use saved workflows offline
+
+After an online visit has cached the catalog, the standalone offline reader can
+open **My workflows** from the same browser. Select a saved workflow, curated
+workflow, bundle, or basket and choose its preparation action to fill inputs for
+the complete chain. Repeated prompts have independent step inputs; handoff notes
+and usage guidance remain in the exported document.
+
+Prepared chains support copy, Markdown, and SKILL.md downloads. Required inputs,
+select choices, and text-file limits are checked before producing the complete
+result. Missing catalog prompts are shown explicitly and prevent a partial chain
+from being presented as complete. Original-template actions remain available.
+
+**Download editable JSON** recovers a saved definition even when its prompt
+catalog is unavailable. These files contain reusable step references and guidance.
+Filled variables, uploaded text, and extra context stay in memory and reset when
+the selection or saved definition changes, including changes from another tab.
 
 ### Prepare Prompts, Collections, and Bundles
 
@@ -990,9 +1125,29 @@ This project welcomes contributions, but please note:
 Use `/contribute` to author a prompt with typed placeholders. Each `{{VARIABLE}}` can have
 a label, description, required flag, default, and text, multiline, select, file, or path input.
 The form validates definitions and preserves them in downloaded JSON and GitHub submissions.
-Its preparation preview runs the same local compiler used by exports. The reusable draft
-is saved in your browser; preview values and context remain separate and are never included
-in the saved draft or submission.
+Use **My prompts** on that page (also linked from Settings) to keep multiple reusable
+templates, reopen one for editing, or save an independent copy. **Import prompt JSON**
+opens an editable definition from the CLI or a previous download, preserving its version,
+metadata, and variable defaults. These templates are stored on this device; download JSON
+to back them up or move them to another browser. Saving a personal template does not
+publish it to the catalog.
+
+**Cmd+K** also finds personal templates by their title, body, tags, author, usage notes,
+examples, and input labels. Results are marked **Personal prompt** and open the exact
+saved copy, even when multiple copies share a prompt ID. These links can be bookmarked
+in the same browser; opening one asks before replacing an existing draft. Searches
+selected from personal results stay in local recent searches and are not sent to the
+account history service.
+
+Once the offline reader has been cached, **My prompts** remains available during an
+outage, including through `/contribute`. Search and prepare saved templates, copy the
+result, or download Markdown, SKILL.md, and editable JSON without the public registry.
+Prepared values stay in memory and are discarded if the selected saved copy changes
+or is removed. Editing reusable definitions remains available in the connected editor.
+
+Its preparation preview runs the same local compiler used by exports and can copy or
+download prepared Markdown and SKILL.md. Preview values and context remain separate
+from reusable templates and are never included in saved definitions or submissions.
 
 **Bug fixes, performance improvements, and documentation enhancements** are always welcome via pull request.
 

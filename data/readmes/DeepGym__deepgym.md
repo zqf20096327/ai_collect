@@ -225,8 +225,14 @@ into its pages. It has no login of its own, and a blind queue hides grades only 
 queue routes. A shared setup must put reviewers behind a login that reaches only those
 routes and ties each reviewer name to it ([DeepGym UI][ui], [review queues][review-queues]).
 
-<!-- Screenshot slot: add deepgym/docs/images/console-qa.png and console-taskset.png, then uncomment the next line.
-<p align="center"><img src="https://raw.githubusercontent.com/DeepGym/deepgym/main/deepgym/docs/images/console-qa.png" alt="A QA report in the DeepGym UI" width="49%"> <img src="https://raw.githubusercontent.com/DeepGym/deepgym/main/deepgym/docs/images/console-taskset.png" alt="A task set's leaderboard in the DeepGym UI" width="49%"></p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/DeepGym/deepgym/main/deepgym/docs/images/qa-report-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/DeepGym/deepgym/main/deepgym/docs/images/qa-report-light.png">
+  <img alt="The QA report of the python-slugify gym in the DeepGym UI: the reference solution passes, and the empty and shortcut answers earn nothing" src="https://raw.githubusercontent.com/DeepGym/deepgym/main/deepgym/docs/images/qa-report-light.png">
+</picture>
+
+<!-- Screenshot slot: add deepgym/docs/images/console-taskset.png, then uncomment the next line.
+<p align="center"><img src="https://raw.githubusercontent.com/DeepGym/deepgym/main/deepgym/docs/images/console-taskset.png" alt="A task set's leaderboard in the DeepGym UI" width="92%"></p>
 -->
 
 ## Why the rewards hold up
@@ -244,7 +250,8 @@ flowchart LR
 
 - A single-file answer never runs inside its verifier. The `deepgym_solution` helpers start
   it in a separate process with no network and pass back only plain data, so it can't read
-  the expected outputs, print a fake score or patch the verifier.
+  the expected outputs, print a fake score or patch the verifier
+  ([how isolation works][isolation]).
 - SWE-bench Pro, image-based repo tasks (`RepoPatchEnvironment`, such as MiMo), Harbor
   tasks and BigCodeBench run the answer's code next to the tests. There the sandbox, the
   test-infrastructure guard and a fresh grading sandbox do the isolating, and the reward
@@ -301,7 +308,7 @@ The same pages, with search, are at [deepgym.io/docs](https://deepgym.io/docs).
 |---|---|
 | Start here | [Core concepts][concepts] (how a run moves through environment, sandbox, verifier and trainer), [examples][examples] (every integration and workflow as code), [CLI reference][cli] (every `deepgym` command and its main flags) |
 | Environments | [Built-ins][built-ins], [importers][importers], [sessions][sessions], [computer use][computer-use], [run in Harbor][run-in-harbor] |
-| Authoring | [New, check, qa][authoring], [verifiers][verifiers], [the QA gate][qa-gate], [approvals][approvals] |
+| Authoring | [New, check, qa][authoring], [verifiers][verifiers], [verifier isolation][isolation], [the QA gate][qa-gate], [approvals][approvals] |
 | Training | [The reward contract][reward-contract], [rubric judge][rubric], [verl][verl], [TRL][trl], [OpenRLHF][openrlhf], [Axolotl][axolotl], [lm-eval][lm-eval] |
 | Running | [Sandboxes][sandboxes], [agents][agents], [DeepGym UI][ui], [API server][api-server] |
 | Traces and data | [Record and export][traces], [compare][compare], [scanners][scan-traces], [datasets][datasets], [labels][labels], [review queues][review-queues] |
@@ -340,6 +347,7 @@ Commercial use needs a license: [contact@deepgym.io](mailto:contact@deepgym.io).
 [agents]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/agent-harnesses.md
 [authoring]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/authoring/new-check-qa.md
 [verifiers]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/authoring/verifiers.md
+[isolation]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/authoring/verifier-isolation.md
 [qa-gate]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/authoring/qa-gate.md
 [approvals]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/authoring/approvals.md
 [build-with-an-agent]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/authoring/build-with-an-agent.md

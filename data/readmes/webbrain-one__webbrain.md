@@ -16,11 +16,11 @@
 
 <p align="center">
   <a href="README.md">English</a> ·
-  <a href="README.hi.md">हिन्दी</a> ·
-  <a href="README.zh-CN.md">中文</a> ·
-  <a href="README.fr.md">Français</a> ·
-  <a href="README.ja.md">日本語</a> ·
-  <a href="README.tr.md">Türkçe</a> ·
+  <a href="docs/translations/README.hi.md">हिन्दी</a> ·
+  <a href="docs/translations/README.zh-CN.md">中文</a> ·
+  <a href="docs/translations/README.fr.md">Français</a> ·
+  <a href="docs/translations/README.ja.md">日本語</a> ·
+  <a href="docs/translations/README.tr.md">Türkçe</a> ·
   <a href="docs/">Docs</a> ·
   <a href="https://webbrain.one">Website</a> ·
   <a href="https://discord.gg/cgC325ssfw">Discord</a> ·
@@ -116,6 +116,9 @@ streaming, and tool calls; see the [Osaurus setup](docs/providers-and-models.md#
 model discovery, and Ask streaming. See the [Rapid-MLX setup](docs/providers-and-models.md#rapid-mlx)
 for the required extension CORS origin and settings.
 
+<details>
+<summary><b>Model sizing, the full provider catalog, and research sharing</b></summary>
+
 Size the loaded context window for the selected tier's system prompt and tool
 schemas, the page/history, and the requested output. **16k is a configuration
 fallback, not a guaranteed minimum; Compact is not guaranteed to fit 8k.**
@@ -134,7 +137,7 @@ preview `ollama launch webbrain --model <model>` handoff. Details:
 **Cloud APIs** — OpenAI, Anthropic Claude, Google Gemini, Azure OpenAI, AWS
 Bedrock, Mistral, DeepSeek, xAI Grok, MiniMax, Kimi, Qwen, z.ai GLM, Groq,
 Together, Cloudflare, Nvidia NIM, Hugging Face, Fireworks, OpenRouter, and more.
-Settings → Models → LLM ships **157 built-in provider cards on Chromium** (156 on Firefox),
+Settings → Models → LLM ships **159 built-in provider cards on Chromium** (158 on Firefox),
 including an endpoint-free local WebGPU option with the tested LFM2.5 2.6B
 preset and an experimental custom Hugging Face ONNX repository option —
 see the [full catalog](docs/providers-and-models.md#extended-provider-catalog).
@@ -148,6 +151,8 @@ tool arguments, page content, or screenshots. If a run fails before a normal
 generation share, its bounded model-facing request and final blocker accompany
 the diagnostic record. No second sharing switch is
 required; turning the existing switch off also purges queued diagnostics.
+
+</details>
 
 ## Features
 
@@ -163,6 +168,10 @@ required; turning the existing switch off also purges queued diagnostics.
   approval, and pin the approved plan to the scratchpad before any tool runs
 - **Multi-step agent** — autonomous tool-use loop, configurable up to 195 steps
   (default 130), with a Continue button when it hits the limit
+
+<details>
+<summary><b>More features</b></summary>
+
 - **Saved workflows** — turn a successful run into a reusable, value-free
   workflow you can re-run, export, and share
 - **Scheduled tasks and watches** — `/schedule` for later, `/watch` to poll a
@@ -179,6 +188,8 @@ required; turning the existing switch off also purges queued diagnostics.
   banner, and a stop button that works mid-run
 - **Deterministic by default** — temperature `0.15` for browser-control
   decisions, `0.3` for Ask, `0` for vision screenshot descriptions
+
+</details>
 
 ## Agent tools
 
@@ -234,6 +245,7 @@ Chrome side panel shortcuts work when the WebBrain side panel has focus.
 |                                                                                                                          |                                                          |
 | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
 | [Architecture](docs/architecture.md)                                                                                     | System overview, turn flow, subsystems                   |
+| [Firefox parity](docs/firefox-parity.md)                                                                                 | What matches Chrome, the BiDi companion, and what differs |
 | [Agent tools](docs/agent-tools.md)                                                                                       | Tiers, modes, and the full tool matrix                   |
 | [Slash commands](docs/slash-commands.md)                                                                                 | Every command and flag                                   |
 | [Providers and models](docs/providers-and-models.md)                                                                     | All provider cards, local setup, tiers                   |
@@ -267,33 +279,29 @@ configuration. Bug reports and feature requests belong in
 src/chrome/     Manifest V3 build — service worker, chrome.scripting, sidePanel
 src/firefox/    Manifest V2 build — background page, executeScript, sidebar_action
 docs/           Design and reference docs (en, zh-CN, fr)
-mcp-server/     MCP server — delegate browser tasks from Claude Code, Codex, Cursor
-integrations/omarchy/  Omarchy Quickshell plugin and selected-agent setup helper
-lmstudio-plugin/  Web tools + browser delegation as a standalone LM Studio plugin
+apps/           Murshid browser and WebBrain Companion desktop app
+integrations/   MCP, LM Studio, Safari, embed widget, DeepSeek Harness, Omarchy
 web/            Landing site and docs site
 test/           Node test suite, LLM scenario benchmarks, security corpora
 ```
+
+For desktop setup, see [Run Murshid from source](apps/murshid/README.md#run-it)
+or [WebBrain Companion](apps/webbrain-systray/README.md).
 
 Nearly all agent code is shared between the two builds. See
 [architecture](docs/architecture.md#chrome-vs-firefox-key-differences) for where
 they diverge.
 
-## Known issues
+## Browser parity
 
-**Firefox is meaningfully weaker than Chrome.** Firefox has no equivalent to the
-Chrome DevTools Protocol via `chrome.debugger`, so the Firefox build has no
-shadow-DOM piercing, no real trusted mouse events (some React/Vue handlers won't
-fire), no closed-shadow-root traversal, no `resolveSelector` retry budget, no
-SPA-navigation-aware retry, and no CDP screenshots. It uses `tabs.captureTab`
-for viewport screenshots, including inactive run tabs, but still cannot provide
-Chrome's pixel-perfect or full-page CDP capture. Site adapters, vision
-detection, loop detection, the auto-screenshot loop, and the Compact prompt/tool
-set _are_ mirrored to Firefox. Some single-page apps may also fail to trigger
-content-script re-injection after client-side navigation.
+The Firefox build matches Chrome for the agent itself; the differences are at
+the browser-transport layer (no CDP). Trusted input is available via the
+optional [Firefox BiDi companion](firefox-companion/README.md). Full, current
+comparison: **[Firefox parity](docs/firefox-parity.md)**.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). To add a tool, follow the checklist in
+See [CONTRIBUTING.md](docs/CONTRIBUTING.md). To add a tool, follow the checklist in
 [adding a tool](docs/adding-a-tool.md). To add a provider, subclass
 `BaseLLMProvider`, implement `chat()` (and optionally `chatStream()`), and
 register it in `providers/manager.js` — mirroring both changes to
@@ -303,15 +311,20 @@ register it in `providers/manager.js` — mirroring both changes to
 
 Recent changes are in [CHANGELOG.md](CHANGELOG.md).
 
-## MCP server
+[Open tasks](docs/TODOs.md) · [Code of conduct](docs/CODE_OF_CONDUCT.md) ·
+[Governance](docs/GOVERNANCE.md) · [Report a vulnerability](docs/SECURITY.md)
 
-In DeepSeek Harness Desktop, open **Plugins → Installed → Add plugin**, enter `@webbrain/dsh-local@0.1.0` in **Package name or address**, click **Install**, then **Enable now**. With the CLI, install the [WebBrain plugin](integrations/deepseek-harness/) in your `web` profile.
+## Integrations
 
-```bash
-dsh plugin --profile web add @webbrain/dsh-local@0.1.0
-```
+WebBrain exposes *your signed-in browser* — cookies present, SSO already passed —
+to coding agents and desktop tools. A headless framework starts logged out and
+stalls at the first login wall; this does not. Full client setup, tool
+arguments, run lifecycle, safety boundaries and troubleshooting live at
+[webbrain.one/docs/mcp](https://www.webbrain.one/docs/mcp/) and in
+[`integrations/mcp-server/`](integrations/mcp-server/).
 
-In the WebBrain extension, choose **Settings → Bridge → DeepSeek Harness**. Follow the pairing steps there, then ask Harness to call `mcp__webbrain__webbrain_connection`. [DeepSeek Harness setup guide](https://www.webbrain.one/docs/mcp/#deepseek-harness)
+<details>
+<summary><b>MCP server — let a coding agent drive your browser</b></summary>
 
 Let a coding agent use *your* browser. Claude Code, Codex, Cursor and OpenClaw
 can delegate a task to WebBrain running in the session you are already signed
@@ -351,7 +364,7 @@ commands can use the opt-in token handshake described in
 If Settings reports **Connection error: WebSocket error**, nothing is normally
 listening at the configured URL. Start the MCP server, confirm that the URL uses
 port `17374`, and leave its process running. See the
-[`mcp-server` troubleshooting guide](mcp-server/README.md#troubleshooting) for a
+[`mcp-server` troubleshooting guide](integrations/mcp-server/README.md#troubleshooting) for a
 listener check and the other bridge ports.
 
 ```
@@ -368,52 +381,37 @@ connection diagnostics.
 in-browser approval prompts a human gets. The server exposes task delegation
 rather than the ~50 low-level browser primitives: WebBrain's permission gate
 lives in the agent loop, so per-primitive access over a socket would sit below
-the gate and bypass it. Details in [`mcp-server/`](mcp-server/).
+the gate and bypass it. Details in [`integrations/mcp-server/`](integrations/mcp-server/).
 
 The complete client setup, tool arguments, run lifecycle, structured-output
 examples, safety boundaries, and troubleshooting guide live at
-[`web/docs/mcp/`](web/docs/mcp/).
+[`web/docs/mcp/`](web/docs/mcp/) and in [`integrations/mcp-server/`](integrations/mcp-server/).
 
 > The extension holds **one** bridge socket at a time — WebBrain Cloud (17373),
 > the MCP server (17374), or the LM Studio plugin (17375). Choose the destination
 > under **Settings → Bridge**. Close the first MCP client before starting another
 > on port 17374.
 
-## Omarchy integration
+In DeepSeek Harness Desktop, open **Plugins → Installed → Add plugin**, enter
+`@webbrain/dsh-local@0.1.0`, click **Install**, then **Enable now** (CLI:
+`dsh plugin --profile web add @webbrain/dsh-local@0.1.0`), then in the extension
+choose **Settings → Bridge → DeepSeek Harness** and ask Harness to call
+`mcp__webbrain__webbrain_connection`.
+[DeepSeek Harness setup guide](https://www.webbrain.one/docs/mcp/#deepseek-harness)
 
-Use WebBrain from Omarchy's native desktop panel and your selected Claude Code,
-Codex, or OpenCode agent. The user-scoped installer builds the paired MCP server
-from the same checkout and installs a task launcher without changing your
-default agent:
+</details>
 
-```bash
-node integrations/omarchy/bin/webbrain-omarchy.mjs install --agent claude
-```
+**Omarchy** — use WebBrain from Omarchy's native desktop panel with your selected
+Claude Code, Codex, or OpenCode agent:
+`node integrations/omarchy/bin/webbrain-omarchy.mjs install --agent claude`,
+then pair the Chromium extension under **Settings → Bridge**. See the
+[Omarchy guide](docs/omarchy.md).
 
-Pair the Chromium extension under **Settings → Bridge**, then launch a browser
-task from the WebBrain bar widget or `webbrain-omarchy launch --task "..."`.
-The panel reports installation readiness; the selected agent owns the browser
-connection, results, and run controls. See the
-[Omarchy installation guide](docs/omarchy.md) for requirements, updates,
-uninstall, and troubleshooting.
-
-## LM Studio plugin
-
-A standalone [LM Studio](https://lmstudio.ai) plugin at
-[`webbrain/web-tools`](https://lmstudio.ai/webbrain/web-tools):
-
-```bash
-lms clone webbrain/web-tools
-```
-
-`fetch_url` and `research_url` are pure Node HTTP — no browser needed, but also
-no cookies, no session and no JavaScript. With the extension installed on a
-Chromium browser, `browser_task` adds delegation to your real signed-in browser,
-reaching the authenticated and client-rendered pages plain HTTP cannot. It
-degrades with an actionable message when no extension is attached, and the HTTP
-tools keep working on Firefox.
-
-Source: [`lmstudio-plugin/`](lmstudio-plugin/).
+**LM Studio plugin** — [`webbrain/web-tools`](https://lmstudio.ai/webbrain/web-tools)
+(`lms clone webbrain/web-tools`) adds `fetch_url`/`research_url` (pure Node HTTP,
+no browser) and, with the extension attached, `browser_task` delegation to your
+real signed-in browser; the HTTP tools keep working on Firefox. Source:
+[`integrations/lmstudio-plugin/`](integrations/lmstudio-plugin/).
 
 
 ## Sponsors

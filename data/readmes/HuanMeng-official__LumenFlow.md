@@ -21,7 +21,7 @@
 - **Long-conversation memory** – rolling summaries, active notes, on-demand recall and a dedicated role-play state viewer.
 - **Role cards & world info** – XML/TXT/`.lumenflow` cards, keyword-activated world info, character growth stages, avatars and illustrations, plus a built-in native Character Card Studio.
 - **Liquid Glass UI** – iOS 26 / macOS 26 style interface with calibrated rendering for every platform (3D refraction on Android/iOS/macOS, a tuned 2D look on Windows/Linux with an optional premium 3D switch).
-- **Local-first** – SQLite storage, credentials stay on the device, `.lumenflow` archives for backup and sharing.
+- **Local-first** – SQLite storage, API keys and MCP credentials encrypted via OS secure storage (Android Keystore, iOS/macOS Keychain, Windows DPAPI, Linux libsecret), `.lumenflow` archives for backup and sharing.
 
 ## Features
 
@@ -43,7 +43,7 @@
 
 ### Tools & MCP
 
-- **Built-in tools**: current time, date math, lunar calendar, calculator, text compare/statistics, unit conversion, user profile lookup, attachment reading, memory notes and recall.
+- **Built-in tools**: current time, date math, lunar calendar, calculator, text compare/statistics, unit conversion, currency conversion (UnionPay / Visa / Mastercard), user profile lookup, attachment reading, memory notes and recall.
 - **Web search & fetch** (opt-in): powered by the [DeepSeek search API](https://api-docs.deepseek.com/zh-cn/guides/search/). Enable it in *Tool Management* and enter your DeepSeek API Key.
 - **MCP**: connect Streamable HTTP MCP servers and expose their tools to the model.
 - `AgentRunner` alternates model turns and tool calls within a bounded iteration budget. Failed tools are reported back to the model as errors, and every call (arguments and results) is stored with the message.
@@ -66,8 +66,8 @@
 ### Data & Export
 
 - SQLite with foreign keys, indexes and transactions; history, search, edit, regenerate, resubmit and per-conversation settings.
-- Export TXT, JSON, PDF (embedded Noto Sans SC, subset per document) and `.lumenflow` archives; import `.lumenflow` v2 and raw JSON. See the [format specification](./LumenFlowFormatSpecification.md).
-- Settings backup and restore through `.lumenflow` archives.
+- Export TXT, JSON, PDF (embedded Noto Sans SC, subset per document) and `.lumenflow` archives; import `.lumenflow` v2.0/v2.1 and raw JSON. See the [format specification](./LumenFlowFormatSpecification.md).
+- One-click full backup & restore (SQLite snapshot, global memories, attachments, custom character cards, studio drafts, profile, settings & credentials) as well as settings-only backup through passphrase-encrypted `.lumenflow` v2.1 archives (PBKDF2-HMAC-SHA256 + AES-256-GCM; backward-compatible with v2.0 imports).
 
 ### Experience
 
@@ -119,8 +119,8 @@ Requirements:
 
 - Flutter 3.50+ / Dart 3.14+
 - Android: Android SDK 37, JDK 21 (minSdk 29)
-- Windows: Visual Studio 2022 with *Desktop development with C++*
-- Linux: GTK 3, clang, cmake, ninja, pkg-config
+- Windows: Visual Studio 2022 with *Desktop development with C++* (including C++ ATL)
+- Linux: GTK 3, clang, cmake, ninja, pkg-config, `libsecret-1-dev` (plus a runtime Secret Service keyring)
 - macOS / iOS: Xcode on a macOS host
 
 ```bash

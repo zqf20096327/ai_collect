@@ -24,6 +24,23 @@ uvx litert-lm@0.18.0 run \
 
 To use a published conversion in an Android app, add [hfmodels-android](https://github.com/john-rocky/hfmodels-android) with one Gradle dependency and a few lines of Kotlin ([code](docs/apps.md#android)). In an iPhone app, it loads through [swift-litert-lm](https://github.com/john-rocky/swift-litert-lm) ([code](docs/apps.md#iphone)).
 
+## Needle 3 text
+
+```bash
+uv run python scripts/convert.py Cactus-Compute/needle3 --recipe int8
+```
+
+The [Needle 3 route](docs/needle3.md) converts the pinned 121M safetensors checkpoint to a 256-token CPU bundle with its SentencePiece tokenizer. Choose float32, dynamic int8 or blockwise int4. The gate compares eight single-turn tool calls with the expected JSON. See the [CPU results and WebGPU refusals](needle3_work/RESULTS.md).
+
+## Kokoro speech synthesis
+
+```bash
+uv run python scripts/convert.py hexgrad/Kokoro-82M --voice af_heart --out out/kokoro
+uv run python kokoro_work/speak.py out/kokoro hello.wav --phonemes 'həlˈO.'
+```
+
+The route writes three variable-length LiteRT graphs and a preset voice pack. It supports float32 and smaller fp16 or int8 decoder weights. The optional INNO converter builds a voice pack from a local recording. See the [text frontend, eight-sentence comparison, enrollment and Android command](docs/kokoro.md).
+
 ## Convert a finetune
 
 ```bash
@@ -188,14 +205,19 @@ Conversions without a manifest and the non-chat ones (encoders, embeddings, text
 
 ## Granite Docling v2 image bundles
 
-The Granite Docling v2 vision encoder runs on CPU. GPU vision gives wrong output on a Pixel 11 Pro (PowerVR) with LiteRT-LM v0.19.0.
+The single-tile route accepts the 500M and 2B checkpoints. Both use CPU vision. The 500M produced incorrect output with GPU vision on a Pixel 11 Pro (PowerVR) running LiteRT-LM v0.19.0.
 
 ```sh
 uv run python scripts/convert.py ibm-granite/granite-docling-v2-500m --revision 5c755096c2bda47ca448794fb842f758dd959a58 --task vlm
+uv run python scripts/convert.py ibm-granite/granite-docling-v2-2b --revision 1188de9c73d1944d15bbd03ea8691fffe9d1ac09 --task vlm
 docling_v2_work/phone_check.sh SERIAL out/granite-docling-v2-500m/granite-docling-v2-500m-VL_int8.litertlm gpu
 ```
 
-The phone check compares each page's first 32 tokens with the source model's. Text tokens must match exactly. A box coordinate may differ by up to 2 of 512 units, and the report lists each such shift. On a Pixel 8a, the text of all four pages matched the source exactly. On one page, box coordinates came out one unit off: one coordinate with the GPU decoder and three with the CPU decoder. On a Pixel 11 Pro with the GPU decoder, the first 32 tokens matched exactly.
+The phone check compares each page's first 32 tokens with the source model's. Text tokens must match exactly. A box coordinate may differ by up to 2 of 512 units, and the report lists each such shift. With the 500M on a Pixel 8a, the text of all four pages matched the source exactly. On one page, box coordinates came out one unit off: one coordinate with the GPU decoder and three with the CPU decoder. On a Pixel 11 Pro with the GPU decoder, the first 32 tokens matched exactly.
+
+The 2B bundle has six prefill signatures and one decode signature. On x86-64 with LiteRT-LM v0.19.0 (2026-12-15), CPU decoding with CPU vision peaked at 17.65 GiB RSS on the paragraph with caching disabled. The CPU phone check now shares packed weights across signatures in its temporary remote directory. The same host run peaked at 5.24 GiB building the cache and 6.22 GiB reopening it. Allow space for the 3.21 GiB bundle plus the cache (3.28 GiB on x86-64).
+
+For either 2B decoder, the script requires 7 GiB of `MemAvailable` before transfer and before each page. This rounds up the host CPU measurement. Android and GPU memory use can differ. With the GPU decoder and CPU vision, the Pixel 11 Pro passed all four pages at 149–158 prefill and about 4 decode tokens/s. The uncached 11 Pro CPU run and the 8a GPU run both rebooted under memory pressure. The 8a started with 1.28 GB available and would now refuse the run.
 
 ## Qwen3.5 image bundles
 
@@ -224,23 +246,35 @@ The command runs the pinned PixAI pipeline on four drawings, exports float32 and
 
 The pinned base and large checkpoints export LiteRT forecasts for a single numeric series. The CPU check compares the raw quantile heads and scores held-out forecasts against the PyTorch source. [Commands, input contract and measurements](docs/chronos3.md)
 
+## Multimodal embeddings
+
+[Convert Mistral Multimodal Embed 1B](docs/mmembed.md) with `--task multimodal-embed` for text-to-image or image-to-text search. The route writes two LiteRT graphs and a text EmbeddingEngine bundle. The CPU check compares all 24 vectors and both retrieval directions against the pinned reference.
+
 ## Speech recognition models
 
-The same command converts transformers' `ParakeetForTDT` checkpoints: nvidia/parakeet-tdt-0.6b-v3 and finetunes saved with transformers. MediaPipe's `AudioTranscriber` runs the file ([example](docs/convert.md#speech-recognition-models)).
+The same command converts Parakeet TDT, Cohere Transcribe and [Whisper and Distil-Whisper](docs/asr-route.md#whisper-and-distil-whisper) checkpoints. MediaPipe's `AudioTranscriber` runs the file ([example](docs/convert.md#speech-recognition-models)).
+
+[Granite Speech 4.1 NAR](docs/granite-nar.md) transcribes a clip in one parallel editing pass. Run `uv run python scripts/convert.py ibm-granite/granite-speech-4.1-2b-nar --smoke` for LiteRT graphs and a CPU host.
 
 ## Text-to-speech models
 
 The same command converts Qwen3-TTS 12 Hz checkpoints (0.6B and 1.7B, Base and CustomVoice) and LoRA releases on them (cloud0day3/spero-1) to `.tflite` graphs and host tables, checked against the author's own qwen-tts output; `tts/qwen3_tts_runner.py` speaks with them ([docs/tts-route.md](docs/tts-route.md)).
 
+The VieNeu v3 Turbo route exports a cached backbone in float32 and int8, an acoustic predictor and a 48 kHz MOSS decoder. Its eight-sentence Vietnamese check compares preset speech against the author’s CPU pipeline. [Commands and measurements](docs/tts-route.md#vieneu-tts-v3-turbo)
+
+[VoxCPM2](docs/voxcpm2.md) synthesizes default-voice speech at 48 kHz. Run `uv run python scripts/convert.py openbmb/VoxCPM2 --task tts` for float32 or add `--recipe int8` or `--recipe int4` for smaller language models. The route includes CPU and Android runners and an eight-sentence speech comparison.
+
+Gradium Phonon 31M English exports a cached backbone, one-step flow head and streaming Mimi decoder. Both float32 and INT8 produce 24 kHz speech with the bundled default voice. [Phonon commands and comparison](docs/phonon-tts.md)
+
 ## Parler-TTS Mini
 
-The checked Mini v1.1 conversion builds five float32 LiteRT graphs and two tokenizers. Given text and a voice description, they synthesize up to 44,544 samples of mono speech at 44,100 Hz. [Graph interfaces and WAV example](docs/parler-tts.md)
+The checked Mini v1.1 conversion builds five float32 LiteRT graphs and two tokenizers. Given text and a voice description, the default 896-position decoder synthesizes up to 454,144 samples of mono speech at 44,100 Hz (10.30 s). Use `--parler-max-length 96` for the original one-second profile. [Graph interfaces and WAV example](docs/parler-tts.md)
 
 ```sh
 uv run python scripts/convert.py parler-tts/parler-tts-mini-v1.1 --revision fbb2dd281092c5b414ef29cf9d8895f386f1feef
 ```
 
-On the host CPU, float32 matched all 783 reference codebook tokens on each of five text and voice pairs.
+With the original 96-position profile, float32 matched all 783 reference codebook tokens on each of five text and voice pairs on the host CPU.
 
 | Prompt | Mean log-mel distance |
 | --- | ---: |
@@ -250,7 +284,7 @@ On the host CPU, float32 matched all 783 reference codebook tokens on each of fi
 | Please take a seat. | 2.5473e-05 |
 | See you tomorrow. | 1.1987e-05 |
 
-On a Pixel 11 Pro (LiteRT CPU, 2 threads, 2026-12-14), each of the five graphs ran once on the “Good morning.” fixture inputs and matched the host LiteRT outputs within 5e-5 (the largest difference was in the decoder-step logits, and the DAC waveform matched within 4e-7), with 7.4 s of wall time for all five graphs including process starts.
+On a Pixel 11 Pro (96-position profile, LiteRT CPU, 2 threads, 2026-12-14), each of the five graphs ran once on the “Good morning.” fixture inputs and matched the host LiteRT outputs within 5e-5 (the largest difference was in the decoder-step logits, and the DAC waveform matched within 4e-7), with 7.4 s of wall time for all five graphs including process starts.
 
 Int8 is unavailable because its decoder already picks a different first token for “Good morning.” The source model’s own PyTorch dynamic int8 decoder also diverges.
 
@@ -290,3 +324,75 @@ I wrote the two manifest resolvers and sent them as pull requests ([#25](https:/
 Code: Apache-2.0. Converted model files inherit their base model's license.
 
 This is an independent open-source project, not affiliated with or endorsed by Google. LiteRT and LiteRT-LM are Google projects, and `.litertlm` is their runtime's model file format.
+
+## Magenta RealTime 2 MIDI music generator
+
+Run `uv run python scripts/convert.py google/magenta-realtime-2 --task mrt2-codec --size small` to build the MIDI-conditioned generator, SpectroStream codec and MusicCoCa style graphs on Linux CPU. [RealTime 2 interface and checks](docs/mrt2.md)
+
+## Magenta RealTime 3 audio codec, style embeddings and music generator
+
+Convert the 48 kHz stereo SpectroStream encoder, quantizer and decoder to streaming float32 LiteRT graphs. The same command includes Google’s five MusicCoCa style graphs and the Depthformer music generator. Add `--recipe float16` for a roughly 4.68 GB generator with float32 arithmetic.
+
+```sh
+uv run python scripts/convert.py google/magenta-realtime-3 --revision d432ee581d834114ee99e1b11cca1b1d91f5b61b
+```
+
+| Linux CPU source comparison | Measured result |
+|---|---|
+| Float32 codec, four clips | 25,600/25,600 tokens identical, zero dequantized embedding error, lowest per-channel SNR 111.97 dB for both source-code and default decoding |
+| MusicCoCa, four text prompts and one audio prompt | 60/60 tokens identical, maximum embedding error 0 |
+| Float32 music generator, 20 clip–prompt pairs | 12,000/12,000 generated tokens identical, maximum fixed-input logit error 8.5830688e-05 |
+| Dynamic int8 generator, same 20 pairs | 3.50%–22.83% token agreement per pair, 0/20 reaching 95% |
+| Dynamic int8 codec, after one mixed-precision retry | 32.47–44.27% token agreement per clip against a 95% requirement. The converter refuses int8. |
+
+The generator comparison covers the greedy step (temperature 0, top-k 1) with the measured conditioning, including every step’s logits and a continuation from the returned state. The upstream default sampler (temperature 1.3, top-k 40) samples differently by design. The converted weights carry Google’s attribution and CC BY 4.0 licence notice. [Streaming interface, per-clip results and licences](docs/mrt3.md)
+
+## Mirage document OCR
+
+Run `uv run python scripts/convert.py Cactus-Compute/mirage --task document` for four static LiteRT graphs and a CPU runner.
+Read a page with `uv run python out/mirage/run.py out/mirage page.png --ocr-only`. Omit `--ocr-only` to also generate a scene description.
+Float32 and mixed `--recipe int8` reproduced all 68 OCR strings and boxes on eight pages against an independent PyTorch implementation using the original Mirage weights.
+See [the Mirage route](docs/mirage.md) for the pinned source, CPU measurements, GPU limitations and Android kit.
+
+## NVIDIA Nemotron Parse 2.0 documents
+
+Run `uv run python scripts/convert.py nvidia/NVIDIA-Nemotron-Parse-2.0 --task document` for a CPU document parser with separate LiteRT vision, cross-attention cache and token graphs. The default float32 route matched the author’s text and line order on all four Docling fixtures. The optional int8 recipe trades some accuracy for a smaller download. See [page inference, memory measurements and Android checks](docs/nemoparse.md).
+
+## BEN3 background removal
+
+With the `segmentation` extra installed (`uv sync --extra segmentation`), `--task segmentation` converts the pinned `PramaLLC/BEN3` generator to one 1024 × 1024 LiteRT graph with three foreground masks and their ranking logits. Use `--upsample subpixel` with float32 to replace all three transposed convolutions. FP32 passed all eight CPU comparisons. FP16 retained the selected mask on 8/8 photos at 208.51 MiB. [Build command and per-photo results](docs/segmentation-route.md)
+
+## SAM 3 image segmentation
+
+Convert the pinned `facebook/sam3` image detector from your local snapshot. One image and one short noun phrase produce instance masks, xyxy boxes in original image coordinates and confidence scores. The checked conversion compares 18 LiteRT graphs against Transformers 5.14.1 on CPU. The example uses float32.
+
+```sh
+SAM3_SNAPSHOT=/path/to/3c879f39826c281e95690f02c7821c4de09afae7 uv run python scripts/convert.py facebook/sam3 --revision 3c879f39826c281e95690f02c7821c4de09afae7 --recipe float32 --out out/sam3-float32
+```
+
+Float32 and int8 passed all eight image–phrase pairs on LiteRT 2.2.0 CPU on 2026-12-14. Keeping the final 1×1 semantic projection in float32 reduced the `camera-elephant` semantic difference from 2,997 to 2,523 of 262,144 pixels (0.962448%), within the 1% limit.
+
+Both precisions require the source instance count. At float32 every matched mask needs IoU ≥ 0.99 and at most 0.1% of the original image's pixels changed. At int8 the limits are IoU ≥ 0.95 and at most 1% changed. The same changed-pixel allowance applies independently to the semantic map on every pair. Only the float32 query logits, presence logits and boxes have a raw maximum absolute error limit of 0.001.
+
+All float32 instance and semantic masks matched the source pixel for pixel.
+
+| Image and phrase | Instances (source / int8) | Instance IoU | Changed instance pixels (% of image) | Semantic IoU | Changed semantic pixels (% of image) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| chelsea-cat | 1 / 1 | 0.995053 | 493 (0.364375%) | 0.997423 | 269 (0.198817%) |
+| chelsea-airplane | 0 / 0 | — | — | 0.999445 | 75 (0.055432%) |
+| camera-person | 1 / 1 | 0.996143 | 308 (0.117493%) | 0.998090 | 156 (0.059509%) |
+| camera-elephant | 0 / 0 | — | — | 0.974150 | 2,523 (0.962448%) |
+| coffee-coffee-cup | 1 / 1 | 0.995875 | 158 (0.065833%) | 0.998899 | 56 (0.023333%) |
+| coffee-bicycle | 0 / 0 | — | — | 0.995805 | 984 (0.410000%) |
+| horse-horse | 1 / 1 | 0.998869 | 49 (0.037348%) | 0.999117 | 39 (0.029726%) |
+| horse-refrigerator | 0 / 0 | — | — | 0.999355 | 84 (0.064024%) |
+
+In the int8 recipe, 558 fully connected and convolution operators read int8 weights and quantize their inputs at runtime. Embeddings and the final semantic projection retain float32. Keeping this projection in float32 adds 736 bytes to the 18-graph set. The graph folder includes the tokenizer and SAM License.
+
+The largest float32 corner error was 0.0000611 pixels. At both precisions the repository static GPU checker found 18 rank violations in the DETR decoder and four `GATHER_ND` violations in the mask head. The other 16 graphs each had zero violations. CPU inference is supported. GPU execution, video tracking, geometry prompts and weight-only quantization are outside the route. [Host usage, per-instance limits and fixture credits](docs/sam3.md)
+
+The local `facebook/sam3.1` revision `daa63191845a41281374e725f4c9e51c7a824460` contains `sam3.1_multiplex.pt`. Transformers 5.14.1 raised this error when loading it as an image model, so conversion is offered only for `facebook/sam3`.
+
+```text
+OSError: Error no file named model.safetensors, or pytorch_model.bin, found in directory hub-files/facebook/sam3.1/daa63191845a41281374e725f4c9e51c7a824460.
+```

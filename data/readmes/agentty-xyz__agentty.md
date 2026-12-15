@@ -32,14 +32,15 @@ ______________________________________________________________________
   terminal ADE (Agentic Development Environment). It runs AI coding agents in sessions,
   each on its own Git worktree branch, and shows every session's output and diff for
   review before you merge. It needs [Git](https://git-scm.com/) and a signed-in agent
-  CLI (Codex, Claude, or Antigravity).
+  CLI (Codex, Claude, or Antigravity) or a model for its built-in harness agent.
   [Install it](https://agentty.xyz/docs/getting-started/installation/) with
   `npm install -g agentty`, then see its
   [workflow](https://agentty.xyz/docs/usage/workflow/),
   [supported agents](https://agentty.xyz/docs/agents/backends/), and
   [headless runs](https://agentty.xyz/docs/usage/headless-runs/).
   - **[Agentty Remote](https://agentty.xyz/docs/usage/remote-control/)** (preview):
-    follow and steer sessions from a browser or phone, encrypted end to end.
+    follow and steer sessions from a browser or phone, encrypted end to end, through an
+    Agentty Platform that offers a relay.
 - **[Agentty Harness](apps/ag-harness-cli/README.md)** (`ag-harness`): a terminal chat
   with a model over a repository, with an unstable `serve` protocol for clients.
 - **[Agentty Sync](apps/sync/README.md)** (`sync-server`): Sync's self-hosted server.
@@ -47,6 +48,10 @@ ______________________________________________________________________
   take, note, and finish over MCP; run it
   [locally](https://agentty.xyz/docs/sync/local/) or on
   [Fly.io](https://agentty.xyz/docs/sync/fly/).
+- **[Agentty Vision](apps/vision/README.md)** (`agentty-vision`): a read-only review of
+  a pull request by a model of your choice, posted from a GitHub Actions job through
+  [its action](actions/vision/README.md);
+  [add it](https://agentty.xyz/docs/vision/setup/) to a repository.
 - **[Testty](apps/testty/README.md)** (`testty`): a framework for end-to-end tests of
   terminal apps through a real PTY.
 - **[Agentty Release](apps/ag-release/README.md)** (`ag-release`): plans and packages
@@ -64,10 +69,12 @@ ______________________________________________________________________
   remote-control protocol, pairing, and encryption.
 - **[`ag-relay`](https://agentty.xyz/docs/architecture/remote-control-design/)**: joins
   devices to Agentty instances, for a platform to embed.
+- **[`ag-vision`](crates/ag-vision/README.md)**: the review core of Agentty Vision, a
+  read-only pull-request reviewer on any model, for embedding in your own program.
 
-Sync has no release yet, so it installs from source, as its guides describe. The
-[module map](https://agentty.xyz/docs/architecture/module-map/) lists the other `ag-*`
-crates these tools share.
+Sync and Vision have no release yet, so they install from source, as their guides
+describe. The [module map](https://agentty.xyz/docs/architecture/module-map/) lists the
+other `ag-*` crates these tools share.
 
 ## Documentation
 
@@ -78,9 +85,12 @@ The full documentation is at [agentty.xyz/docs](https://agentty.xyz/docs/):
 - [Usage](https://agentty.xyz/docs/usage/): workflow, keybindings, headless runs, and
   remote control.
 - [Agents & Models](https://agentty.xyz/docs/agents/backends/): backends, permissions,
-  authentication, and models.
+  authentication, and models, with the built-in
+  [harness agent](https://agentty.xyz/docs/agents/harness/).
 - [Agentty Sync](https://agentty.xyz/docs/sync/): the model, tools, stores, and
   configuration, with guides to running it locally and on Fly.io.
+- [Agentty Vision](https://agentty.xyz/docs/vision/): setup, models, limits, and
+  configuration of the pull-request reviewer.
 - [Architecture](https://agentty.xyz/docs/architecture/) and
   [core components](https://agentty.xyz/docs/core-components/), including the
   programmatic session API's

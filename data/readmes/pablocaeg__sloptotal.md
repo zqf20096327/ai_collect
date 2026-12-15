@@ -420,6 +420,8 @@ export SLOPTOTAL_POOL_TMR=2
 | `SLOPTOTAL_CACHE_ENABLED` | `true` | Enable result caching (`true`, `1` or `yes`, case-insensitive) |
 | `SLOPTOTAL_DEVICE` | auto-detected | Override inference device with `cpu` or `cuda`; otherwise CUDA is used when available |
 | `SLOPTOTAL_RESERVED_CORES` | `2` | CPU cores reserved when calculating usable analyzer cores |
+| `SLOPTOTAL_FAST_RESERVED_CPUS` | `0` (off) | CPUs kept for fast mode (`SLOPTOTAL_WEB_FAST_ONNX`) so heavy analyses can never starve it: the last N CPUs the process may use (its cpuset) run only the fast ONNX model and its 6 checks, everything else runs on the rest at nice +5. Linux only; ignored when fewer than N+1 CPUs are available. Pair it with `docker run --cpuset-cpus` rather than `--cpus`, since a CPU quota is shared by all threads |
+| `SLOPTOTAL_FAST_QUEUE` | `64` | Fast-mode web scans waiting for a turn on the fast model before new ones get 429 (they wait in their own lane, never in full/short). Only real model failures count against fast mode: 3 in a row (load error, inference exception, one inference over 10 s) switch it off for 5 minutes |
 | `SLOPTOTAL_SHORT_LANE_WORDS` | `350` | Word-count threshold for the short-text lane |
 | `SLOPTOTAL_SHORT_WORKERS` | `4` | Short-text worker count |
 | `SLOPTOTAL_MAX_CONCURRENT_SHORT` | `2` | Concurrent short-text scan limit enforced by the queue manager |
@@ -429,6 +431,8 @@ export SLOPTOTAL_POOL_TMR=2
 | `SLOPTOTAL_POOL_FAKESPOT` | `1` (see below) | Fakespot model pool replicas |
 | `SLOPTOTAL_POOL_TMR` | `1` (see below) | TMR model pool replicas |
 | `SLOPTOTAL_QUIET` | off | `1`, `true` or `yes` drops the one-line GitHub star note from the startup log |
+| `SLOPTOTAL_WEB_FAST_ONNX` | off | `1`, `true` or `yes` enables the local ONNX fast mode (`SlopTotal Multilingual Fast` + 6 informational linguistic checks) for `fast=true` web scans and `/api/quick-score`; falls back cleanly if unavailable |
+| `SLOPTOTAL_FAST_ONNX_DIR` | unset | Local directory holding `calibration.json`, `tokenizer.json`, and `onnx/model.onnx` (or `onnx/model_int8.onnx`) for `SLOPTOTAL_WEB_FAST_ONNX=1` (never downloaded on demand inside requests) |
 | `HF_HOME` | `~/.cache/huggingface` (Docker image: `/app/models`) | Where model weights are cached |
 
 Startup profiles populate unset settings before the analyzer reads its fallback

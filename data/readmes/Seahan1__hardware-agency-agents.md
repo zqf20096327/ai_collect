@@ -3,15 +3,15 @@
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
 ![License](https://img.shields.io/badge/license-MIT-green)
-![Skills](https://img.shields.io/badge/skills-63-blue)
-![Domains](https://img.shields.io/badge/domains-8-orange)
+![Skills](https://img.shields.io/badge/skills-64-blue)
+![Domains](https://img.shields.io/badge/domains-10-orange)
 ![Language](https://img.shields.io/badge/language-bilingual-purple)
 
 Are you already used to AI giving hardware advice with great confidence while clearly not understanding hardware at all?
 
 If you are tired of suggestions like "just make the ground trace wider" or "place the capacitor anywhere first and tune it later", this repository is built for you.
 
-`hardware-agency-agents` is an open-source library of hardware engineering skills organized by real engineering roles. Each skill document focuses on a specific role boundary, technical constraints, workflows, communication style, and expected deliverables, so hardware tasks can be approached with more rigorous engineering judgment instead of generic assistant-style advice.
+`hardware-agency-agents` is an open-source library of hardware engineering skills. Choose a design or review role by responsibility, or use a specialized skill to analyze a datasheet, BOM, schematic, log or waveform and trace the result to its source.
 
 This repository is inspired by the organizational clarity of strong skill libraries, and it now maintains synchronized Chinese and English skill documents around the actual files in this repository, with a focus on board-level constraints and production-oriented design thinking.
 
@@ -22,16 +22,17 @@ This repository is inspired by the organizational clarity of strong skill librar
 - [Overview](#-overview)
 - [How To Use](#-how-to-use)
 - [Repository Structure](#-repository-structure)
+- [Specialized Skills](#-specialized-skills)
+  - [Optional tool integrations](#optional-tool-integrations)
 - [Skill Index](#-skill-index)
 - [How To Choose A Skill](#-how-to-choose-a-skill)
 - [What Makes This Repository Different](#-what-makes-this-repository-different)
 - [License](#-license)
 - [Contributing](#-contributing)
-- [GitHub Checks](#-github-checks)
 
 ## ⚡ Quick Start
 
-1. Install the skills for your agent:
+1. Choose the agent, language and role. This example installs only the English High-Speed PCB Engineer for Codex.
 
    Codex on macOS, Linux or Git Bash for Windows (one English role):
 
@@ -42,7 +43,7 @@ This repository is inspired by the organizational clarity of strong skill librar
    To install a tagged release, set `HARDWARE_AGENCY_REF`:
 
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/Seahan1/hardware-agency-agents/main/install.sh | HARDWARE_AGENCY_REF=v1.0.0 bash -s -- codex
+   curl -fsSL https://raw.githubusercontent.com/Seahan1/hardware-agency-agents/v1.2.0/install.sh | HARDWARE_AGENCY_REF=v1.2.0 bash -s -- codex
    ```
 
    Claude Code:
@@ -61,10 +62,10 @@ This repository is inspired by the organizational clarity of strong skill librar
 
    For Claude Code, run `.\install.ps1 claude-code`. Set `HARDWARE_AGENCY_REF` to install a specific branch or tag.
 
-   `--lang` / `-Lang` accepts `zh`, `en` or `all`. `--role` / `-Role` matches the exact `name` in a skill document, including design review roles. Omit the role to install every role in the selected language. Omit both filters to install all Chinese and English roles.
+   `--lang` / `-Lang` accepts `zh`, `en` or `all`. `--role` / `-Role` matches the exact `name` in a skill document, including review roles and specialized skills. Omit the role to install every skill in the selected language. Omit both filters to install all Chinese and English skills. Restart the agent after installation.
 
 2. Pick the closest skill for your task from the index below.
-3. Read that skill as the primary engineering role.
+3. Supply the inputs for a specialized skill or select a primary engineering role.
 4. Add one or two adjacent skills when the task crosses domains.
 5. Use the skill content to frame review comments, design constraints, debug hypotheses, and validation plans.
 
@@ -86,14 +87,14 @@ Suggested starting points:
 
 ## 📦 Overview
 
-- 48 hardware role skills plus 16 hardware design review skills with English and Chinese versions
-- 8 engineering domains
-- Coverage across PCB implementation, embedded hardware, power, EMC/compliance, validation, SoC/FPGA platforms, and communication interfaces
+- 51 hardware role skills, 8 hardware design review skills and 5 specialized skills, all available in English and Chinese
+- 10 engineering domains
+- Coverage across system architecture, PCB implementation, embedded hardware, power, thermal and mechanical co-design, EMC/compliance, validation, SoC/FPGA platforms, and communication interfaces
 - Suitable for schematic review, PCB constraint analysis, hardware design review, debug work, validation planning, and production-readiness discussions
 
 ## 🧭 How To Use
 
-You can treat each `.md` file in this repository as a reusable specialist role template:
+For a specific file or measurement, start with [Specialized Skills](#-specialized-skills). For ongoing design or review work, choose a role by responsibility.
 
 1. When the task boundary is clear, choose the most relevant skill as the primary role.
 2. When the problem crosses domains, choose one primary skill and add one or two closely related supporting skills.
@@ -104,7 +105,8 @@ Typical examples:
 - STM32 control board schematic review: start with `STM32 Hardware Engineer`, optionally add `PCB Hardware Engineer` and `EMC Hardware Engineer`
 - Buck converter stability and thermal analysis: start with `Power Hardware Engineer`
 - High-speed board layout and impedance constraints: start with `High-Speed PCB Engineer` or `SI/PI Engineer`
-- EVT/DVT validation closure: start with `Hardware Validation Engineer` or `EVT/DVT Engineer`
+- MCU power, reset, clock, or boot issues: start with `MCU Hardware Engineer`; use `Microcontroller Hardware Engineer` for peripheral interfaces and load drivers
+- An EVT/DVT prototype round: use `EVT/DVT Engineer`; use `Hardware Validation Engineer` for cross-phase coverage and release criteria
 - Hardware design review before board release or production introduction: start with the matching skill in `hardware-design-review-validation/en/`
 
 ## 🗂️ Repository Structure
@@ -119,7 +121,9 @@ hardware-agency-agents/
 │   ├── Testing and Validation/
 │   ├── Power and Power Electronics/
 │   ├── Chip Platforms and Low-Level Board Co-Design/
-│   └── Communication and Interfaces/
+│   ├── Communication and Interfaces/
+│   ├── System Architecture and Requirements/
+│   └── Thermal and Mechanical Co-Design/
 ├── hardware-agency-agents-cn/
 │   ├── PCB 与板级实现方向/
 │   ├── 可靠性 EMC 安规方向/
@@ -128,7 +132,12 @@ hardware-agency-agents/
 │   ├── 测试与验证方向/
 │   ├── 电源与功率电子方向/
 │   ├── 芯片平台与底层板级协同方向/
-│   └── 通信与接口方向/
+│   ├── 通信与接口方向/
+│   ├── 系统架构与需求方向/
+│   └── 热设计与结构协同方向/
+├── hardware-specialized-skills/
+│   ├── en/
+│   └── cn/
 └── hardware-design-review-validation/
     ├── en/
     └── cn/
@@ -140,16 +149,56 @@ Notes:
 - `README.zh-CN.md` is the matching Simplified Chinese page
 - `hardware-agency-agents-en` stores the English skill set
 - `hardware-agency-agents-cn` stores the Chinese skill set
+- `hardware-specialized-skills` contains standalone task guides in `cn/` and `en/`
 - `hardware-design-review-validation` stores hardware design review skills in English and Chinese
+
+## 🔬 Specialized Skills
+
+Choose a task by the material you have and the decision you need. Each skill includes a worked example with the evidence behind the result and the limits of the conclusion.
+
+| Specialized skill | What to provide | What you get |
+| --- | --- | --- |
+| [Datasheet Extraction and Component Substitution](./hardware-specialized-skills/en/Datasheet%20Extraction%20and%20Component%20Substitution.md) | Two datasheets, operating conditions and limits | Compare guaranteed parameters, sources, margins and substitution blockers |
+| [BOM Audit](./hardware-specialized-skills/en/BOM%20Audit.md) | CSV or XLSX and assembly variant | Locate conflicting assignments, quantity errors, omissions and DNP mismatches |
+| [Schematic Review](./hardware-specialized-skills/en/Schematic%20Review.md) | Schematic, netlist and assembly table | Trace findings and closure criteria to sheets, designators, pins and nets |
+| [Log Analysis Assistant](./hardware-agency-agents-en/Embedded%20Hardware/Embedded%20Log%20Analysis%20Engineer.md) | Serial or system logs from multiple boots | Align events, count retries by session and separate timeout paths from truncated captures |
+| [Oscilloscope Waveform Analysis](./hardware-specialized-skills/en/Oscilloscope%20Waveform%20Analysis.md) | Waveform CSV, channels and measurement window | Recalculate edge timing, overshoot, ripple and channel delay from samples |
+
+**Try it**　Give `BOM Audit` the assembly table and the designator list for the same revision. Ask “The total quantity for variant A matches. Why does the assembler still report missing parts? List duplicate and missing positions with source rows.”
+
+Select it with `--lang en --role 'BOM Audit'` or `-Lang en -Role 'BOM Audit'` in PowerShell. Log Analysis Assistant retains its original Embedded Hardware path and installation name.
+
+### Optional tool integrations
+
+Datasheet, BOM and schematic reviews work directly with the files you supply. To extract design data, choose the tool for your project. Connect the catalog only for part information, pricing or availability.
+
+| Tool | Setup | Evidence available to the skill |
+| --- | --- | --- |
+| [KiCad CLI](https://docs.kicad.org/10.0/en/cli/cli.html) | Install KiCad, run `kicad-cli version` in the agent's terminal and specify the saved root `.kicad_sch` and assembly variant | BOM, pin-level netlist and ERC report. Examples use KiCad 10 |
+| [JLCEDA Pro MCP](https://prodocs.lceda.cn/cn/api/guide/cli.html) | Use the desktop client V4.1.70 or later, open the target schematic and register `lceda-pro --mcp stdio` with the agent | Components, pins, netlist, BOM and schematic DRC in the selected project. Some export and check APIs are in beta and vary by client version |
+| [LCSC MCP](https://www.szlcsc.com/lc_agent.html) | Follow the catalog's client setup instructions and keep the API key in local credential settings | Candidates, manufacturer datasheets, price breaks and stock at lookup time |
+
+For example, with `lceda-pro` on PATH, register the JLCEDA service using the [Codex CLI](https://developers.openai.com/codex/mcp/).
+
+```sh
+codex mcp add jlceda -- lceda-pro --mcp stdio
+codex mcp list
+```
+
+These three skills read the design and generate analysis files. Catalog queries use only the necessary public part information and quantities. Reports distinguish checks performed, supplied evidence and information still missing.
+
+> Use Schematic Review on U7's MODE pin in the open JLCEDA project. Trace the pull-down through the netlist, check whether it is fitted in variant B and retrieve U7's manufacturer datasheet through LCSC. Report the evidence and gaps for connectivity, assembly and sampling conditions separately.
 
 ## 🧰 Skill Index
 
-### PCB and Board-Level Implementation (9)
+### PCB and Board-Level Implementation (11)
 
 | Skill | Focus |
 | --- | --- |
 | [DFA Engineer](./hardware-agency-agents-en/PCB%20and%20Board-Level%20Implementation/DFA%20Engineer.md) | Design for assembly, soldering risk, component spacing, orientation, and reworkability |
 | [DFM Engineer](./hardware-agency-agents-en/PCB%20and%20Board-Level%20Implementation/DFM%20Engineer.md) | Design for manufacturability, process limits, panelization, via process, and fabrication data review |
+| [Electronic Component Engineer](./hardware-agency-agents-en/PCB%20and%20Board-Level%20Implementation/Electronic%20Component%20Engineer.md) | BOM component qualification, approved alternates, lifecycle changes, and traceable release decisions |
+| [Hardware Design for Test Engineer](./hardware-agency-agents-en/PCB%20and%20Board-Level%20Implementation/Hardware%20Design%20for%20Test%20Engineer.md) | Board-side test access, observability, fault coverage, and ICT/FCT interface constraints before release |
 | [PCB Layout Engineer](./hardware-agency-agents-en/PCB%20and%20Board-Level%20Implementation/PCB%20Layout%20Engineer.md) | Layout and routing quality, stackup planning, constraints, impedance, vias, and return paths |
 | [PCB Footprint Library Engineer](./hardware-agency-agents-en/PCB%20and%20Board-Level%20Implementation/PCB%20Footprint%20Library%20Engineer.md) | Footprint library quality, pad rules, 3D models, and naming standards |
 | [PCB Hardware Engineer](./hardware-agency-agents-en/PCB%20and%20Board-Level%20Implementation/PCB%20Hardware%20Engineer.md) | End-to-end board implementation from schematic to manufacturable PCB with SI, PI, EMC, DFM, and outputs |
@@ -171,7 +220,7 @@ Notes:
 | [Hardware Reliability Engineer](./hardware-agency-agents-en/Reliability%20EMC%20and%20Safety/Hardware%20Reliability%20Engineer.md) | Derating, lifetime, thermal stress, environmental robustness, and MTBF-related methods |
 | [Certification Engineer (CE FCC UL and More)](./hardware-agency-agents-en/Reliability%20EMC%20and%20Safety/Certification%20Engineer%20-%20CE%20FCC%20UL%20and%20More.md) | Regulatory certification documents, lab coordination, and corrective support |
 
-### Embedded Hardware (8)
+### Embedded Hardware (7)
 
 | Skill | Focus |
 | --- | --- |
@@ -179,7 +228,6 @@ Notes:
 | [Microcontroller Hardware Engineer](./hardware-agency-agents-en/Embedded%20Hardware/Microcontroller%20Hardware%20Engineer.md) | Single-chip control hardware, buses, logic levels, pull-up/down handling, and protection |
 | [Embedded Hardware Engineer](./hardware-agency-agents-en/Embedded%20Hardware/Embedded%20Hardware%20Engineer.md) | Board-level embedded hardware with MCU/MPU peripherals, interfaces, power, and joint debug |
 | [Embedded Systems Hardware Engineer](./hardware-agency-agents-en/Embedded%20Hardware/Embedded%20Systems%20Hardware%20Engineer.md) | Complex embedded platforms, DDR, Flash, buses, timing, and system architecture |
-| [Log Analysis Assistant](./hardware-agency-agents-en/Embedded%20Hardware/Embedded%20Log%20Analysis%20Engineer.md) | Local filtering of large logs, timestamp alignment, and comparison of successful and failed runs |
 | [Industrial Control Hardware Engineer](./hardware-agency-agents-en/Embedded%20Hardware/Industrial%20Control%20Hardware%20Engineer.md) | Industrial anti-interference, isolation, surge, lightning, and wide-temperature design |
 | [Control Board Hardware Engineer](./hardware-agency-agents-en/Embedded%20Hardware/Control%20Board%20Hardware%20Engineer.md) | Controller main boards, functional boards, drive/protection design, and bring-up |
 | [Automation Control Hardware Engineer](./hardware-agency-agents-en/Embedded%20Hardware/Automation%20Control%20Hardware%20Engineer.md) | Automation control hardware, IO, relays, industrial buses, drives, and sensing |
@@ -232,8 +280,20 @@ Notes:
 | --- | --- |
 | [Communications Hardware Engineer](./hardware-agency-agents-en/Communication%20and%20Interfaces/Communications%20Hardware%20Engineer.md) | Communication boards, high-speed interfaces, link debug, transmission lines, and EMC-aware design |
 
+### System Architecture and Requirements (1)
 
-### Hardware Design Review and Validation (16)
+| Skill | Focus |
+| --- | --- |
+| [Hardware System Architecture and Requirements Engineer](./hardware-agency-agents-en/System%20Architecture%20and%20Requirements/Hardware%20System%20Architecture%20and%20Requirements%20Engineer.md) | Product requirements, subsystem allocation, shared budgets, interface contracts, and verification ownership |
+
+### Thermal and Mechanical Co-Design (1)
+
+| Skill | Focus |
+| --- | --- |
+| [Hardware Thermal and Mechanical Co-Design Engineer](./hardware-agency-agents-en/Thermal%20and%20Mechanical%20Co-Design/Hardware%20Thermal%20and%20Mechanical%20Co-Design%20Engineer.md) | Product heat paths, enclosure and cooling interfaces, thermal models, and correlated measurements |
+
+
+### Hardware Design Review and Validation (8 roles, 16 files)
 
 #### English Review Skills (8)
 
@@ -266,12 +326,38 @@ Notes:
 If your task is mainly about the following areas, start here:
 
 - Schematic-to-board implementation: `PCB Hardware Engineer`, `PCB Layout Engineer`, `High-Speed PCB Engineer`
+- Product requirements and subsystem budgets: `Hardware System Architecture and Requirements Engineer`
+- Product heat paths, enclosure and cooling interfaces: `Hardware Thermal and Mechanical Co-Design Engineer`
+- Board test access before layout release: `Hardware Design for Test Engineer`
+- BOM substitutions, component approval, and supplier changes: `Electronic Component Engineer`
 - Control boards and embedded platforms: `MCU Hardware Engineer`, `STM32 Hardware Engineer`, `Embedded Systems Hardware Engineer`
 - Precision analog and signal-chain work: `Analog Hardware Engineer`, `Signal Chain Hardware Engineer`, `Mixed-Signal Hardware Engineer`
 - Power, storage, and drives: `Power Hardware Engineer`, `Power Electronics Engineer`, `Motor Drive Hardware Engineer`, `BMS Hardware Engineer`
 - Compliance, reliability, and corrective work: `EMC Hardware Engineer`, `Safety Compliance Engineer`, `Hardware Reliability Engineer`, `Certification Engineer (CE FCC UL and More)`
 - Debug and validation closure: `Board-Level Debug Engineer`, `Hardware Test Engineer`, `Hardware Validation Engineer`, `EVT/DVT Engineer`
 - Board-release, design-review, EVT/DVT issue-closure, and production-introduction reviews: use the matching `Hardware Design Review and Validation` skill
+
+For commonly overlapping roles, choose the primary owner by the decision being made:
+
+| Decision | Primary role | Shift ownership when |
+| --- | --- | --- |
+| MCU minimum system / peripheral driver / STM32-specific limit / whole embedded board | `MCU Hardware Engineer` / `Microcontroller Hardware Engineer` / `STM32 Hardware Engineer` / `Embedded Hardware Engineer` | The main evidence and design object move to another of these boundaries |
+| Whole-board release / physical routing / high-speed channel geometry / quantified SI or PI margin | `PCB Hardware Engineer` / `PCB Layout Engineer` / `High-Speed PCB Engineer` / `SI/PI Engineer` | A specialist model or independent release review is needed |
+| EMC plan / measured emissions failure / port ESD / certification route | `EMC Hardware Engineer` / `EMI Remediation Engineer` / `ESD Protection Engineer` / `Certification Engineer (CE FCC UL and More)` | The task changes from design risk to failure localization or formal approval |
+| Lab measurement / test case / one EVT-DVT build / cross-phase verification | `Lab Test Engineer` / `Hardware Test Engineer` / `EVT/DVT Engineer` / `Hardware Validation Engineer` | The required output changes from raw data to coverage or a phase decision |
+| Product power tree / switching power stage / motor inverter | `Power Hardware Engineer` / `Power Electronics Engineer` / `Motor Drive Hardware Engineer` | Load-specific power-stage or motor fault behavior becomes the main risk |
+
+### Select by project stage
+
+| Stage | Start with | Handoff or supporting role |
+| --- | --- | --- |
+| Requirements and architecture | `Hardware System Architecture and Requirements Engineer` | Domain owners receive budgets, interfaces, and verification responsibilities |
+| Schematic and PCB | The relevant circuit or board role | `Hardware Design for Test Engineer` plans access before layout release; the matching review role checks the release evidence |
+| Bring-up, EVT, and DVT | `Board-Level Debug Engineer` or `EVT/DVT Engineer`, according to the task | `Hardware Test Engineer` executes cases; `Hardware Validation Engineer` owns cross-phase coverage and gate criteria |
+| PVT and production introduction | `Hardware Validation Engineer` and manufacturing roles | `Electronic Component Engineer` controls approved alternates; automated test owns fixtures and platforms |
+| Field failure | `Failure Analysis Engineer` | Bring in the affected design, EMC, or process role after the failure mechanism is supported by evidence |
+
+Design roles propose and implement changes. Review roles independently grade findings and check closure evidence; selecting both does not transfer design ownership to the reviewer.
 
 ## ✨ What Makes This Repository Different
 

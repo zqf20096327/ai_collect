@@ -159,17 +159,27 @@ python -m eda_agent install-scripts
 
 Default destination: wherever Altium already loads the script project from (its Global Projects list, for every Altium version installed), or `%USERPROFILE%\EDA Agent\scripts\` the first time. Use `--dest PATH` to put it elsewhere; Altium still talks to the same workspace either way. `eda-agent health` reports a registration that points at a missing file.
 
-Register the script as a Global Project in Altium (once):
+#### Start the bridge without global registration
 
-1. **Preferences** (the gear icon at the top right; **DXP → Preferences** before AD18) **→ Scripting System → Global Projects** → **Install from file**
-2. Select the `Altium_API.PrjScr` you just installed
+With Altium Designer running, run `eda-agent relaunch` from a Windows
+terminal. The launcher passes the project path directly to Altium. If you
+installed to a custom folder, use the command printed by the installer,
+for example `eda-agent relaunch --prjscr "C:\Board Scripts\Altium_API.PrjScr"`.
 
-From then on, every Altium startup compiles the script project and the polling loop is one click away:
+To start manually, open the installed `Altium_API.PrjScr` as an ordinary
+project. Choose **File → Run Script…**, expand **Altium_API → Dispatcher.pas**,
+select **StartMCPServer** and click **Run**.
 
-1. **File → Run Script...**
-2. Expand `Altium_API` → `Dispatcher.pas`, select **StartMCPServer**, click **Run**
+**Optional Global Projects shortcut.** To keep the script in the Run Script
+menu, go to **Preferences → Scripting System → Global Projects → Install from
+file** and select the installed project. Altium then compiles the whole
+project before every script started from the command line, unrelated ones
+included, which can add around 11 seconds to each.
 
-The polling loop starts and your MCP client can drive Altium.
+To undo it, remove only the `Altium_API.PrjScr` entry from Global Projects
+and keep the files on disk. Without a registration, later installs go to
+`%USERPROFILE%\EDA Agent\scripts\` unless you pass `--dest`; start the
+bridge with `eda-agent relaunch`, or `--prjscr` for another folder.
 
 ### Updating
 

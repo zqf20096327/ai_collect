@@ -14,12 +14,16 @@
 
 ---
 
-Stardust is two neural networks working together:
+One codebase builds two engines, so the project is never locked into one style of search:
 
-- **The evaluator** (NNUE, 1024 neurons per side) scores each position and estimates its own error.
-- **The search-worthiness network** looks at a position and decides whether more search could still find something the score misses, such as a hidden sacrifice, so the search does not prune it away.
+| Engine | Pruning | For |
+|:---|:---|:---|
+| **Stardust** (`stardust`) | hand-written rules, tuned by self-play | speed: bullet, blitz, rating lists. The dependable one. |
+| **StarWanderer** (`starwanderer`) | the hand-written rules **plus a learned move pruner** | the research engine. Experimental: so far it is weaker than Stardust. |
 
-Every training position is scored by Stardust itself, from its own games and from human games on Lichess. No other engine's evaluations are used.
+Both use **the evaluator**, a neural network (NNUE, 1024 neurons per side) that scores each position and estimates its own error. StarWanderer adds **the search-worthiness network**, the move pruner: it looks at the position after each candidate move and answers yes or no, is this move worth exploring? Moves it rejects are not searched at all; moves it keeps, including sacrifices the evaluator scores badly, get the full search. It learns from what a depth-16 search says about every legal move ([paper](PAPER.md)). If the experiment fails, Stardust is unaffected.
+
+The evaluator learns from Stardust's own games, from human games on Lichess scored by Stardust, and (from December 2026) from Leela Chess Zero's public training data with Leela's evaluations, as Stockfish's networks do. Stockfish's evaluations are never used.
 
 ## Strength
 
@@ -27,9 +31,69 @@ Every training position is scored by Stardust itself, from its own games and fro
 |---|---|---:|---|---:|
 | Stockfish, `UCI_Elo` 3190 | 60 s + 0.6 s | 60 | 32 / 18 / 10 | **+134 ± 59** |
 
-One thread each, December 2026. Stockfish's `UCI_Elo` setting is a rough yardstick, not a rating list, so this puts Stardust somewhere above 3190 on that scale; official ratings will come from CCRL and CEGT.
+One thread each, December 2026. Stockfish's `UCI_Elo` setting is a rough yardstick, not a rating list, so this puts Stardust somewhere above 3190 on that scale. Version 1.0.0 has been submitted to CCRL for an official rating.
 
-## Run it
+The search-worthiness network is still being trained: it is not built into the release yet, and loads with the UCI options `WorthFile` and `WorthMode=5`. New versions are trained and tested against each other every few hours ([TRAINING.md](TRAINING.md)).
+
+## Install
+
+There are two engines, each a single executable with its networks built in:
+
+- **`stardust`**: hand-written pruning. Fast; the one for bullet and rating lists.
+- **`starwanderer`**: the same engine with the search-worthiness network built in and on. Experimental, and currently weaker.
+
+Every method below installs both.
+
+**Linux and macOS**, the right build for your CPU into `~/.local/bin`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/farilyaz/Stardust/main/install.sh | sh
+```
+
+Set `STARDUST_ENGINES=stardust` (or `starwanderer`), `STARDUST_VERSION=v1.0.0` or `STARDUST_INSTALL_DIR=/usr/local/bin` before `sh` to change what goes where. Releases up to v1.0.0 have only `stardust`. The script checks the download against the release's `SHA256SUMS`.
+
+**Cargo**, from source with [Rust](https://rustup.rs) 1.95 or newer:
+
+```bash
+cargo install --locked --git https://github.com/farilyaz/Stardust
+```
+
+Add `RUSTFLAGS="-C target-cpu=native"` in front for a faster build tuned to your CPU.
+
+**Windows**, or by hand: download the archive for your platform, which holds both engines, from [Releases](https://github.com/farilyaz/Stardust/releases/latest). On x86-64, pick the `avx2` build if your CPU has AVX2 (most from 2015 on).
+
+Check it works with `stardust bench` or `starwanderer bench`, which print the node count and speed.
+
+Both engines build from the same source: `cargo build --release` makes `target/release/stardust` and `target/release/starwanderer`, and `cargo install` installs both. StarWanderer takes the same commands and options; `setoption name WorthFile value none` turns its pruner off, which makes it play exactly like Stardust.
+
+## Use it
+
+Stardust speaks [UCI](https://backscattering.de/chess/uci/), so any chess GUI or program can drive it. Its options are `Hash` (MB, default 256), `Threads`, `Ponder`, `SyzygyPath` and `UCI_Chess960`.
+
+- **GUIs** (Cute Chess, Arena, Banksia, En Croissant, Nibbler, ChessBase/Fritz): add a new UCI engine and pick the `stardust` or `starwanderer` executable (`which stardust` prints its path).
+- **[python-chess](https://python-chess.readthedocs.io/en/latest/engine.html)**:
+
+  ```python
+  import chess, chess.engine
+
+  with chess.engine.SimpleEngine.popen_uci("stardust") as engine:
+      engine.configure({"Hash": 256, "Threads": 1})
+      board = chess.Board()
+      result = engine.play(board, chess.engine.Limit(time=1.0))
+      info = engine.analyse(board, chess.engine.Limit(depth=16))
+      print(result.move, info["score"])
+  ```
+
+- **[cutechess-cli](https://github.com/cutechess/cutechess)**:
+
+  ```bash
+  cutechess-cli -engine cmd=stardust name=Stardust -engine cmd=stockfish \
+    -each proto=uci tc=60+0.6 option.Hash=256 -rounds 10 -games 2 -repeat -pgnout games.pgn
+  ```
+
+- **By hand**: run `stardust`, type `uci`, `position startpos moves e2e4`, `go movetime 1000`.
+
+## Run it from source
 
 Install [Rust](https://rustup.rs), then:
 
@@ -37,7 +101,7 @@ Install [Rust](https://rustup.rs), then:
 cargo run --release -- serve
 ```
 
-Open <http://localhost:8080>. For a chess GUI, run `cargo build --release` and add `target/release/stardust` as a UCI engine, or download a build from [Releases](https://github.com/farilyaz/Stardust/releases). The network is built in; options are `Hash` (default 256 MB), `Threads` and `SyzygyPath`.
+Open <http://localhost:8080> to play it in your browser. `cargo build --release` puts the engines at `target/release/stardust` and `target/release/starwanderer`.
 
 ## Learn more
 

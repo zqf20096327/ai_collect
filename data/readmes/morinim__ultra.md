@@ -3,7 +3,8 @@
 
 ![C++23](https://img.shields.io/badge/c%2B%2B-23-blue.svg)
 ![Platform](https://img.shields.io/badge/platform-cross--platform-lightgrey)
-[![Build and test all platforms](https://github.com/morinim/ultra/actions/workflows/build_release.yml/badge.svg)][build_status]
+[![Build and test](https://github.com/morinim/ultra/actions/workflows/build_release.yml/badge.svg)][build_status]
+[![Docker](https://github.com/morinim/ultra/actions/workflows/docker.yml/badge.svg)][docker_status]
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/8725/badge)][best_practices]
 [![License](https://img.shields.io/badge/license-MPLv2-blue.svg)][mpl2]
 [![DOI](https://zenodo.org/badge/697431443.svg)][doi]
@@ -209,20 +210,23 @@ As a side note, to build the global header manually, use:
 
 ## TRYING WITH DOCKER
 
-To experiment with ULTRA without setting up a C++23 toolchain locally, build
-and launch the playground image (based on Ubuntu 26.04 LTS) from the repository
-root:
+To try ULTRA without cloning the repository or installing a C++23 toolchain,
+launch the playground image (based on Ubuntu 26.04 LTS) from your working
+directory:
+
+```shell
+docker run --rm -it --user "$(id -u):$(id -g)" -v "$PWD:/work" ghcr.io/morinim/ultra
+```
+
+On Linux, `--user` lets the container write to the mounted directory as your
+host account. With rootless Docker, use `--user 0:0` for the same mapping.
+
+To build and run the image locally, use the repository root:
 
 ```shell
 docker build -t ultra .
 docker run --rm -it --user "$(id -u):$(id -g)" -v "$PWD:/work" ultra
 ```
-
-(Once published, `ghcr.io/morinim/ultra` can also be used directly instead of
-building locally.)
-
-On Linux, `--user` lets the container write to the mounted directory as your
-host account. With rootless Docker, use `--user 0:0` for the same mapping.
 
 Inside the container, `ultra.h`, `libultra.a`, `wopr`, sample datasets (`/opt/ultra/data`), and pre-built examples (`/opt/ultra/examples`) are ready to use:
 
@@ -251,7 +255,7 @@ files.
 Alternative build targets are also available:
 
 - `docker build --target wopr -t ultra-wopr .` for a minimal `wopr`-only CLI image
-- `docker build --target test .` to run the full `ctest` suite in a container
+- `docker buildx build --target test --no-cache-filter test .` to run the full `ctest` suite in a container
 
 
 ## LICENSE
@@ -279,6 +283,7 @@ So, don't be afraid of a different *MAJOR* version and read the release notes fo
 [build_status]: https://github.com/morinim/ultra/actions/workflows/build_release.yml
 [classification]: https://github.com/morinim/ultra/wiki/sonar_tutorial
 [cmake]: https://cmake.org/
+[docker_status]: https://github.com/morinim/ultra/actions/workflows/docker.yml
 [doi]: https://doi.org/10.5281/zenodo.23694787
 [download]: https://github.com/morinim/ultra/archive/master.zip
 [eos]: https://www.eosdev.it/

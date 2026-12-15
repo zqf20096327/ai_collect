@@ -630,7 +630,7 @@ it is enabled, landing a job on top of whatever a human is doing.
 
 | Task | Cadence | Does |
 |---|---|---|
-| `review` | 6h minimum | reviews every open PR, verifies claims, approves what passes the gate's proof, prunes merged branches, reports whether a release is owed |
+| `review` | 6h minimum | reviews every open PR, verifies claims, approves what passes the gate's proof, verifies again a PR the gate could not verify once the gate has changed, prunes merged branches, reports whether a release is owed |
 | `issues` | 36h minimum | files issues, places them with the person who has demonstrated the skill, prepares TWiR submissions |
 | `ci` | 60h minimum | audits one CI gate in depth |
 | `audit` | 108h minimum | sweeps every open issue for validity, accuracy, placement, labels |
@@ -701,7 +701,7 @@ The short version follows.
 ./scripts/check_drift.py    # the docs agree with the code
 ```
 
-<!-- fig:tests floor=100 -->2,800+<!-- /fig --> offline tests: no network, no GitHub, no model call. Every case tests a
+<!-- fig:tests floor=100 -->3,100+<!-- /fig --> offline tests: no network, no GitHub, no model call. Every case tests a
 *refusal*, because that is where this agent's safety lives. The suite is
 mutation-proved; removing a deny rule turns it red naming that rule, planting a
 home path turns the leak check red, restoring the renamed command in a prompt

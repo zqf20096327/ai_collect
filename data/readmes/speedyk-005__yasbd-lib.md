@@ -170,7 +170,18 @@ Yasbd shines in real-world text processing scenarios where robust sentence bound
 
 </details>
 
-You can also get a list from `yasbd.get_supported_langs`.
+Use `yasbd.SUPPORTED_LANGUAGES` for the immutable tuple of built-in codes, with `"auto"` first. External language packs are specific to each detector.
+
+```python
+from yasbd import SUPPORTED_LANGUAGES
+
+if "en" in SUPPORTED_LANGUAGES:
+    print("English is supported")
+
+codes = list(SUPPORTED_LANGUAGES)  # Make a private copy to edit.
+```
+
+Existing calls to `yasbd.get_supported_langs()` return a fresh list each time and issue a `DeprecationWarning` on the first call. Migrate before the function is removed in a future major release.
 
 ### How Language Profiles Are Built
 
@@ -614,11 +625,31 @@ pipe.preserve_quote_and_paren = False
 
 Need support for a language that isn't built in? Plug in your own lang pack. A lang pack is simply a Python module that exposes a `PROFILES` list of `Rules` subclasses.
 
+Each profile can declare an optional class-level `LANG` attribute so descriptive class names register under the desired language code:
+
+```python
+from yasbd.rules.base import Rules
+
+
+class EsperantoRules(Rules):
+    LANG = "eo"
+```
+
+- When `LANG` is omitted or `None`, the code falls back to `profile.__name__.removesuffix("Rules").lower()` (e.g. `EoRules` => `"eo"`).
+- Subclasses inherit `LANG` unless they override it or explicitly set `LANG = None` to restore class-name fallback.
+- Explicit `LANG` values must be non-empty strings without leading or trailing whitespace, and are normalized to lowercase (e.g. `"EO"` => `"eo"`).
+- Later profiles override earlier ones for the same language code (with a warning), and external packs take precedence over built-in languages.
+
 ```python
 from yasbd import BoundaryDetector
 
 detector = BoundaryDetector(lang="eo", external_lang_packs=["yasbd_auxlang"])
-detector.segment("Saluton. Kiel vi fartas?")
+
+# Inspect the language codes registered by the loaded packs
+print(detector.external_languages)
+
+sents = detector.segment("Saluton. Kiel vi fartas?")
+print(sents)
 ```
 
 > [!CAUTION]

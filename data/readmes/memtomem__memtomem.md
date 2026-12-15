@@ -2,6 +2,8 @@
 
 **English** · [한국어](README.ko.md)
 
+[Official website](https://memtomem.com/ltm/) · [한국어](https://memtomem.com/ko/ltm/) · [Try a handoff](https://memtomem.com/ltm/#handoff) · [Documentation](https://memtomem.com/ltm/overview/)
+
 > Local-first long-term memory for AI coding agents: Markdown files you own, found again with hybrid keyword + semantic search. Core usage is hook-free by default: memory changes happen only when you or your agent call memtomem.
 
 [![PyPI](https://img.shields.io/pypi/v/memtomem)](https://pypi.org/project/memtomem/)
@@ -11,6 +13,8 @@
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 [![Status: beta](https://img.shields.io/badge/status-beta-orange)](#stability)
 [![memtomem/memtomem MCP server](https://glama.ai/mcp/servers/memtomem/memtomem/badges/score.svg)](https://glama.ai/mcp/servers/memtomem/memtomem)
+
+**[Try the Web UI in your browser](https://memtomem.github.io/memtomem/)**: an interactive demo over synthetic notes. There is nothing to install, and what you type stays in the page.
 
 ## Install
 
@@ -171,6 +175,8 @@ mm web stop           # stop the tracked Web UI process
 
 `mm web` shows the polished page set. `mm web --dev` (or `MEMTOMEM_WEB__MODE=dev`) adds maintainer pages such as Sessions, Working Memory, and Health Report.
 
+To look around before installing, open the [browser demo](https://memtomem.github.io/memtomem/): the same Web UI over synthetic notes, where search, adding a memory and editing tags work, other changes are refused, and a reload starts over.
+
 <details>
 <summary><b>Other install options</b></summary>
 
@@ -265,7 +271,7 @@ These are **experimental** — their behaviour, output, or format can still chan
 
 ## Documentation
 
-Hosted at **[memtomem.com](https://memtomem.com)** and available as Markdown in this repo.
+Read the [LTM documentation](https://memtomem.com/ltm/overview/) online or browse the Markdown files in this repo.
 
 | Guide | Description |
 |-------|-------------|
