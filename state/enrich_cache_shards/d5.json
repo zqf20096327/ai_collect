@@ -258,10 +258,10 @@
    "JavaScript": 0,
    "CSS": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -382,12 +382,12 @@
   }
  },
  "Felix3322/PotPlayer_ChatGPT_Translate": {
-  "commit_90d": 23,
+  "commit_90d": 25,
   "commit_7d": 2,
-  "rel_ver": "v1.9.5",
-  "rel_pub": "2026-09-30",
-  "rel_days": 61,
-  "rel_n90": 1,
+  "rel_ver": "v1.9.6",
+  "rel_pub": "2026-12-14",
+  "rel_days": 1,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -402,10 +402,10 @@
    "Inno Setup": 16,
    "PowerShell": 12
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261130",
-   "release": "20261130",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4971,13 +4971,16 @@
    "Go": 5,
    "JavaScript": 1
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261215",
   "dim_ts": {
    "release": "20261210",
    "security": "20261210",
    "contrib": "20261210",
-   "lang": "20261210"
-  }
+   "lang": "20261210",
+   "commit": "20261215"
+  },
+  "commit_90d": 1047,
+  "commit_7d": 67
  },
  "Dawncoral/wallaby-memory": {
   "rel_ver": "v1.5.0",
@@ -5219,6 +5222,54 @@
    "security": "20261214",
    "contrib": "20261214",
    "lang": "20261214"
+  }
+ },
+ "daniel-furman/sft-demos": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Jupyter Notebook": 91,
+   "Python": 9,
+   "Shell": 0
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "Kyscn/longtemps-agent": {
+  "rel_ver": "v2.0.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 0,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 83,
+   "JavaScript": 8,
+   "TypeScript": 7,
+   "HTML": 1,
+   "PowerShell": 0
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
   }
  }
 }

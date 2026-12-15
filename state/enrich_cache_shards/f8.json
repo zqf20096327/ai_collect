@@ -4479,13 +4479,16 @@
    "C": 25,
    "Rust": 2
   },
-  "enriched_at": "20261105",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "release": "20261105",
+   "release": "20261215",
    "security": "20261105",
    "contrib": "20261105",
-   "lang": "20261105"
-  }
+   "lang": "20261105",
+   "commit": "20261215"
+  },
+  "commit_90d": 59,
+  "commit_7d": 10
  },
  "beasaltfish/bot-reborn": {
   "rel_ver": null,
@@ -5488,6 +5491,50 @@
    "security": "20261213",
    "contrib": "20261213",
    "lang": "20261213"
+  }
+ },
+ "ericb-goodfire/forking-fast": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {},
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "rnqg/yandex-music-rust": {
+  "rel_ver": "v1.3.7",
+  "rel_pub": "2026-12-14",
+  "rel_days": 1,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 81,
+   "Slint": 17,
+   "Python": 1,
+   "Shell": 0,
+   "GLSL": 0
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
   }
  }
 }

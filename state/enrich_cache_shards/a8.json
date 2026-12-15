@@ -5930,5 +5930,108 @@
    "contrib": "20261213",
    "lang": "20261213"
   }
+ },
+ "saadkamal/opensky": {
+  "commit_90d": 72,
+  "commit_7d": 72,
+  "rel_ver": "v0.6.3",
+  "rel_pub": "2026-12-15",
+  "rel_days": 0,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 8,
+  "lang": {
+   "JavaScript": 94,
+   "HTML": 3,
+   "CSS": 2,
+   "Shell": 0,
+   "Lua": 0
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "commit": "20261215",
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "hungga1711/workloft": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-11-27",
+  "rel_days": 18,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 92,
+   "JavaScript": 4,
+   "PLpgSQL": 2,
+   "MDX": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "Tarun450/Qwen4-35B-A3B-Fable-In-Opencode": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "phibrowser/phibrowser-linux": {
+  "rel_ver": "v0.1.5",
+  "rel_pub": "2026-12-14",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "C++": 67,
+   "TypeScript": 21,
+   "Python": 7,
+   "JavaScript": 3,
+   "CSS": 1
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
  }
 }

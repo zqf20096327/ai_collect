@@ -5693,5 +5693,26 @@
    "contrib": "20261211",
    "lang": "20261211"
   }
+ },
+ "Tanvir0072309/Recipe-App": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 68,
+   "CSS": 30,
+   "HTML": 2
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
  }
 }

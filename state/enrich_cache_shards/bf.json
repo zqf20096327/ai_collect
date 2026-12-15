@@ -767,11 +767,11 @@
   }
  },
  "testdriverai/testdriverai": {
-  "commit_7d": 0,
-  "commit_90d": 9,
+  "commit_7d": 1,
+  "commit_90d": 2,
   "rel_ver": "v7.4.5",
   "rel_pub": "2026-02-27",
-  "rel_days": 233,
+  "rel_days": 291,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -787,10 +787,10 @@
    "HTML": 1,
    "CSS": 1
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5733,6 +5733,31 @@
    "security": "20261214",
    "contrib": "20261214",
    "lang": "20261214"
+  }
+ },
+ "kiyeonjeon21/noetaxis": {
+  "rel_ver": "v0.6.0",
+  "rel_pub": "2026-06-03",
+  "rel_days": 195,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 63,
+   "Rust": 37,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
   }
  }
 }

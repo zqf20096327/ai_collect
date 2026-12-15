@@ -5340,11 +5340,11 @@
   }
  },
  "nomily-ai/nomily-app": {
-  "commit_90d": 52,
-  "commit_7d": 3,
+  "commit_90d": 56,
+  "commit_7d": 4,
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-10-30",
-  "rel_days": 25,
+  "rel_days": 46,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -5354,10 +5354,10 @@
   "sec_ids": [],
   "contrib_n": 2,
   "lang": {},
-  "enriched_at": "20261124",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261117",
    "contrib": "20261117",
    "lang": "20261117"
@@ -6155,6 +6155,56 @@
    "security": "20261214",
    "contrib": "20261214",
    "lang": "20261214"
+  }
+ },
+ "ajaybe-ops/ghostapply-2027": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 51,
+   "Python": 37,
+   "JavaScript": 5,
+   "PLpgSQL": 5,
+   "CSS": 1
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "HaloYu01/iJi": {
+  "rel_ver": "v1.0.6",
+  "rel_pub": "2026-12-15",
+  "rel_days": 0,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Kotlin": 99,
+   "TypeScript": 0,
+   "JavaScript": 0,
+   "PowerShell": 0,
+   "Python": 0
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
   }
  }
 }

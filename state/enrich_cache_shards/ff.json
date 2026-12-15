@@ -5917,5 +5917,56 @@
    "contrib": "20261213",
    "lang": "20261213"
   }
+ },
+ "xiaopeng66/magpie-model-lab": {
+  "rel_ver": "v1.1.3",
+  "rel_pub": "2026-12-12",
+  "rel_days": 3,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 90,
+   "CSS": 4,
+   "PowerShell": 4,
+   "HTML": 1
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "A16Nights/antigravity-azure-orbit": {
+  "rel_ver": "v1.2.5",
+  "rel_pub": "2026-12-14",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 81,
+   "HTML": 16,
+   "CSS": 2
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
  }
 }

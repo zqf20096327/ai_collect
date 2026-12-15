@@ -4908,8 +4908,8 @@
   }
  },
  "lmdk321321/GPT-Rankings": {
-  "commit_90d": 51,
-  "commit_7d": 8,
+  "commit_90d": 73,
+  "commit_7d": 22,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4918,10 +4918,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261208",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261208",
-   "release": "20261208",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261208",
    "contrib": "20261208",
    "lang": "20261208"
@@ -5075,6 +5075,87 @@
    "security": "20261213",
    "contrib": "20261213",
    "lang": "20261213"
+  }
+ },
+ "fknMega/Aether": {
+  "commit_90d": 2,
+  "commit_7d": 1,
+  "rel_ver": "v2.3.0",
+  "rel_pub": "2026-09-11",
+  "rel_days": 95,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 80,
+   "JavaScript": 13,
+   "CSS": 6,
+   "Nix": 1,
+   "HTML": 0
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "commit": "20261215",
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "icodehq/opensky": {
+  "commit_90d": 26,
+  "commit_7d": 26,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Go": 70,
+   "TypeScript": 24,
+   "CSS": 4,
+   "JavaScript": 2,
+   "HTML": 0
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "commit": "20261215",
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "madhav669/cite-rag": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 89,
+   "CSS": 9,
+   "HTML": 2
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
   }
  }
 }

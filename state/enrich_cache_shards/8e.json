@@ -83,7 +83,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.8.0",
   "rel_pub": "2025-03-11",
-  "rel_days": 626,
+  "rel_days": 644,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -101,8 +101,8 @@
   },
   "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -238,11 +238,11 @@
    "Rust": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261215",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261017",
+   "security": "20261215",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -5210,6 +5210,28 @@
    "security": "20261213",
    "contrib": "20261213",
    "lang": "20261213"
+  }
+ },
+ "melo-foundation/ai-plan-value": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 97,
+   "CSS": 2,
+   "HTML": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
   }
  }
 }

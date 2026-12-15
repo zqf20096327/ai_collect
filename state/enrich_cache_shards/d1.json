@@ -220,11 +220,11 @@
   }
  },
  "rust-ml/linfa": {
-  "commit_90d": 12,
-  "commit_7d": 1,
+  "commit_90d": 15,
+  "commit_7d": 3,
   "rel_ver": "0.9.0",
   "rel_pub": "2026-11-23",
-  "rel_days": 13,
+  "rel_days": 22,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -240,8 +240,8 @@
   },
   "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

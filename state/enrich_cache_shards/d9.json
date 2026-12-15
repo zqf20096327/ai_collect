@@ -299,7 +299,7 @@
   "commit_7d": 0,
   "rel_ver": "js==0.0.7",
   "rel_pub": "2026-03-03",
-  "rel_days": 228,
+  "rel_days": 287,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -313,10 +313,10 @@
    "TypeScript": 36,
    "JavaScript": 2
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4920,13 +4920,16 @@
    "Python": 6,
    "Shell": 3
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261215",
   "dim_ts": {
    "release": "20261205",
    "security": "20261205",
    "contrib": "20261205",
-   "lang": "20261205"
-  }
+   "lang": "20261205",
+   "commit": "20261215"
+  },
+  "commit_90d": 136,
+  "commit_7d": 4
  },
  "wwu-mmll/deepbet": {
   "rel_ver": "v0.0.2",
@@ -5291,6 +5294,46 @@
    "security": "20261214",
    "contrib": "20261214",
    "lang": "20261214"
+  }
+ },
+ "uniplore/llm-notebook-ai4s-uniresearch": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "Halfofthesky/reading-protocolized": {
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2026-12-11",
+  "rel_days": 4,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
   }
  }
 }

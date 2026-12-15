@@ -5227,8 +5227,8 @@
   "rel_pre": false
  },
  "continuousintelligence/ci": {
-  "rel_ver": null,
-  "rel_none": true,
+  "rel_ver": "v0.3.0",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -5237,16 +5237,20 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "release": "20261113",
+   "release": "20261215",
    "security": "20261113",
    "contrib": "20261113",
    "lang": "20261113",
    "commit": "20261212"
   },
   "commit_90d": 10,
-  "commit_7d": 0
+  "commit_7d": 0,
+  "rel_pub": "2026-12-01",
+  "rel_days": 14,
+  "rel_n90": 2,
+  "rel_pre": false
  },
  "fongfan999/offlinemask": {
   "rel_ver": "v2.7.0",
@@ -6105,6 +6109,30 @@
    "security": "20261214",
    "contrib": "20261214",
    "lang": "20261214"
+  }
+ },
+ "sellemain/galdr": {
+  "rel_ver": "v0.8.0",
+  "rel_pub": "2026-10-22",
+  "rel_days": 54,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
   }
  }
 }

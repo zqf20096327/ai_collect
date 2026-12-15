@@ -1093,8 +1093,8 @@
   }
  },
  "w95/awesome-claude-corporate-skills": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 2,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1105,10 +1105,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5738,6 +5738,55 @@
    "security": "20261213",
    "contrib": "20261213",
    "lang": "20261213"
+  }
+ },
+ "PoxenStudio/MyNexus": {
+  "rel_ver": "0.3.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 46,
+   "Go": 32,
+   "Vue": 17,
+   "TypeScript": 3,
+   "Shell": 1
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "wembleyoz/tear.drop": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 86,
+   "CSS": 13,
+   "JavaScript": 1,
+   "HTML": 0
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
   }
  }
 }

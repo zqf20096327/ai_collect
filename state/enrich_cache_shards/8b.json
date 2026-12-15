@@ -6555,5 +6555,28 @@
    "contrib": "20261212",
    "lang": "20261212"
   }
+ },
+ "aptes-set/evicted": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
  }
 }

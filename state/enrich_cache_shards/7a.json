@@ -276,12 +276,12 @@
   }
  },
  "unrealcv/unrealcv": {
-  "commit_90d": 79,
-  "commit_7d": 0,
+  "commit_90d": 1,
+  "commit_7d": 1,
   "rel_ver": "v1.1.2",
   "rel_pub": "2026-09-04",
-  "rel_days": 43,
-  "rel_n90": 3,
+  "rel_days": 102,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -296,10 +296,10 @@
    "MATLAB": 0,
    "C#": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1426,8 +1426,8 @@
   }
  },
  "mandarwagh9/openeyes": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 1,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1442,10 +1442,10 @@
    "CSS": 3,
    "Astro": 3
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261019",
-   "release": "20261019",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019"
@@ -5898,6 +5898,91 @@
    "security": "20261214",
    "contrib": "20261214",
    "lang": "20261214"
+  }
+ },
+ "muhammadibrahim313/EDUNEXUS-2.0": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "scavio-ai/scavio-mcp": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 99,
+   "JavaScript": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "hoangquan-ai/Attention-is-All-You-Need": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Jupyter Notebook": 86,
+   "Python": 14
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "LucasRPC/darkwing": {
+  "rel_ver": "v2.1.3",
+  "rel_pub": "2026-12-07",
+  "rel_days": 8,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "Shell": 0,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
   }
  }
 }

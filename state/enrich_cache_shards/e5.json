@@ -4855,5 +4855,40 @@
    "contrib": "20261213",
    "lang": "20261213"
   }
+ },
+ "pollinations/pollinations": {
+  "commit_90d": 3016,
+  "commit_7d": 586,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 21,
+  "sec_worst": "high",
+  "sec_last": "2026-12-14",
+  "sec_ids": [
+   "GHSA-7hf7-g949-mxgx(-,medium)",
+   "GHSA-9v35-xw93-jh57(-,medium)",
+   "GHSA-5v3q-3c24-qqh9(-,low)",
+   "GHSA-p92x-f55c-9mp9(-,low)",
+   "GHSA-jj6x-4v6q-ffc9(-,low)",
+   "GHSA-48w6-h464-mchm(-,low)",
+   "GHSA-92g3-72g9-ggx8(-,low)",
+   "GHSA-4374-wgg8-pr2x(-,low)"
+  ],
+  "contrib_n": 195,
+  "lang": {
+   "TypeScript": 84,
+   "JavaScript": 12,
+   "Python": 2,
+   "Shell": 1,
+   "CSS": 0
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "commit": "20261215",
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
  }
 }

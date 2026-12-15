@@ -244,7 +244,7 @@
   "commit_7d": 0,
   "rel_ver": "1.0.0",
   "rel_pub": "2025-02-05",
-  "rel_days": 661,
+  "rel_days": 678,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -256,10 +256,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

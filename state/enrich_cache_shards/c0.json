@@ -5347,13 +5347,16 @@
    "PowerShell": 59,
    "Shell": 41
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261215",
   "dim_ts": {
    "release": "20261210",
    "security": "20261210",
    "contrib": "20261210",
-   "lang": "20261210"
-  }
+   "lang": "20261210",
+   "commit": "20261215"
+  },
+  "commit_90d": 4,
+  "commit_7d": 0
  },
  "Security-Phoenix-demo/security-skills-claude-code": {
   "rel_ver": null,
@@ -5394,6 +5397,29 @@
    "security": "20261211",
    "contrib": "20261211",
    "lang": "20261211"
+  }
+ },
+ "archimedes-run/omniHarness": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 67,
+   "TypeScript": 25,
+   "HTML": 2,
+   "MDX": 2,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
   }
  }
 }

@@ -1,10 +1,10 @@
 {
  "unclecode/crawl4ai": {
-  "commit_7d": 0,
-  "commit_90d": 266,
+  "commit_7d": 2,
+  "commit_90d": 239,
   "rel_ver": "v0.9.6",
   "rel_pub": "2026-11-20",
-  "rel_days": 14,
+  "rel_days": 25,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -30,8 +30,8 @@
   },
   "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4376,8 +4376,8 @@
   "commit_7d": 7
  },
  "certeu/vigilo": {
-  "rel_ver": null,
-  "rel_none": true,
+  "rel_ver": "v1.0.0",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -4390,13 +4390,20 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261114",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "release": "20261114",
+   "release": "20261215",
    "security": "20261114",
    "contrib": "20261114",
-   "lang": "20261114"
-  }
+   "lang": "20261114",
+   "commit": "20261215"
+  },
+  "commit_90d": 25,
+  "commit_7d": 1,
+  "rel_pub": "2026-11-25",
+  "rel_days": 20,
+  "rel_n90": 1,
+  "rel_pre": false
  },
  "Harmonicapthink/ai--manus": {
   "rel_ver": null,
@@ -5041,6 +5048,23 @@
    "security": "20261214",
    "contrib": "20261214",
    "lang": "20261214"
+  }
+ },
+ "awilakeface294-maker/coregold-usdt-vcc-shanghai-electric-ai-data-center-power-cloud-server-finops-guide": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
   }
  }
 }

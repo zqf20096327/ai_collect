@@ -350,9 +350,9 @@
  },
  "simonlin1212/vibe-astock": {
   "commit_7d": 2,
-  "commit_90d": 136,
-  "rel_ver": "v2.1.7",
-  "rel_pub": "2026-11-28",
+  "commit_90d": 92,
+  "rel_ver": "v2.2.0",
+  "rel_pub": "2026-12-14",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -369,10 +369,10 @@
    "PowerShell": 0,
    "Shell": 0
   },
-  "enriched_at": "20261129",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261129",
-   "release": "20261129",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5485,6 +5485,54 @@
    "security": "20261214",
    "contrib": "20261214",
    "lang": "20261214"
+  }
+ },
+ "MakeHorizont/antigravity-ssd-shield": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 89,
+   "Go": 7,
+   "PowerShell": 2,
+   "Shell": 1,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "lanz/tenable-docs-mcp": {
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2026-11-15",
+  "rel_days": 30,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Go": 100,
+   "Shell": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
   }
  }
 }

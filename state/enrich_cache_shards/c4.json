@@ -1,10 +1,10 @@
 {
  "zyddnys/manga-image-translator": {
-  "commit_7d": 2,
+  "commit_7d": 1,
   "commit_90d": 24,
   "rel_ver": "beta-0.3",
   "rel_pub": "2022-04-23",
-  "rel_days": 1671,
+  "rel_days": 1697,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -22,8 +22,8 @@
   },
   "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261119",
-   "release": "20261119",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5713,6 +5713,29 @@
    "security": "20261212",
    "contrib": "20261212",
    "lang": "20261212"
+  }
+ },
+ "blixtrade/memecoin-mcp-server": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 100
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
   }
  }
 }

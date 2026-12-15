@@ -366,7 +366,7 @@
   }
  },
  "benman1/generative_ai_with_langchain": {
-  "commit_90d": 2,
+  "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -382,10 +382,10 @@
    "Dockerfile": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -419,11 +419,11 @@
   }
  },
  "ongridio/ongrid": {
-  "commit_90d": 143,
-  "commit_7d": 1,
+  "commit_90d": 129,
+  "commit_7d": 2,
   "rel_ver": "v0.22.5",
   "rel_pub": "2026-11-30",
-  "rel_days": 5,
+  "rel_days": 15,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -439,10 +439,10 @@
    "CSS": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5441,6 +5441,80 @@
    "security": "20261214",
    "contrib": "20261214",
    "lang": "20261214"
+  }
+ },
+ "YakupEmreYerli/mcp-firefly-iii": {
+  "rel_ver": "v1.5.0",
+  "rel_pub": "2026-12-08",
+  "rel_days": 7,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 89,
+   "JavaScript": 10,
+   "Makefile": 0,
+   "Python": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "thestuntcoder/pi-long-task": {
+  "rel_ver": "v0.7.3",
+  "rel_pub": "2026-12-09",
+  "rel_days": 6,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 99,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "ulx-open-source-consulting-distribution/hermes-rocketchat-team-gateway": {
+  "rel_ver": "v2.0.0",
+  "rel_pub": "2026-11-11",
+  "rel_days": 34,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
   }
  }
 }

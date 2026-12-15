@@ -637,11 +637,11 @@
   }
  },
  "quests-org/quests": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 1,
+  "commit_90d": 1,
   "rel_ver": "v1.14.0",
   "rel_pub": "2026-04-07",
-  "rel_days": 194,
+  "rel_days": 252,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -657,10 +657,10 @@
    "HTML": 0,
    "Shell": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5394,6 +5394,33 @@
    "security": "20261214",
    "contrib": "20261214",
    "lang": "20261214"
+  }
+ },
+ "0xZKnw/trellis": {
+  "rel_ver": "v3.0.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 6,
+  "lang": {
+   "Rust": 64,
+   "Swift": 16,
+   "Python": 14,
+   "JavaScript": 2,
+   "Metal": 2
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
   }
  }
 }

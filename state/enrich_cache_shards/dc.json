@@ -153,11 +153,11 @@
   }
  },
  "HIPS/autograd": {
-  "commit_7d": 6,
-  "commit_90d": 16,
+  "commit_7d": 0,
+  "commit_90d": 12,
   "rel_ver": "v1.9.1",
   "rel_pub": "2026-06-29",
-  "rel_days": 158,
+  "rel_days": 169,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -172,8 +172,8 @@
   },
   "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -385,10 +385,10 @@
  },
  "cloudflare/sandbox-sdk": {
   "commit_7d": 0,
-  "commit_90d": 172,
+  "commit_90d": 156,
   "rel_ver": "@cloudflare/sandbox@1.0.3",
   "rel_pub": "2026-10-22",
-  "rel_days": 47,
+  "rel_days": 54,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -406,10 +406,10 @@
    "Dockerfile": 1,
    "Shell": 0
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261208",
-   "release": "20261208",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5759,6 +5759,86 @@
    "security": "20261213",
    "contrib": "20261213",
    "lang": "20261213"
+  }
+ },
+ "CodebuffAI/freebuff": {
+  "commit_90d": 4344,
+  "commit_7d": 137,
+  "rel_ver": "v1.0.420-beta.185",
+  "rel_pub": "2025-10-21",
+  "rel_days": 420,
+  "rel_n90": 0,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 33,
+  "lang": {
+   "TypeScript": 99,
+   "JavaScript": 1,
+   "Shell": 0,
+   "C": 0,
+   "PHP": 0
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "commit": "20261215",
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "NON-OS/microkernel": {
+  "commit_90d": 13908,
+  "commit_7d": 4868,
+  "rel_ver": "v0.9.3",
+  "rel_pub": "2026-11-01",
+  "rel_days": 44,
+  "rel_n90": 2,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Rust": 76,
+   "Lean": 12,
+   "Python": 5,
+   "Assembly": 2,
+   "C": 2
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "commit": "20261215",
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "DmNep/volya": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "PowerShell": 0
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
   }
  }
 }

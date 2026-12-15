@@ -229,11 +229,11 @@
   }
  },
  "Toni-SM/skrl": {
-  "commit_90d": 45,
-  "commit_7d": 0,
+  "commit_90d": 43,
+  "commit_7d": 2,
   "rel_ver": "2.1.2",
   "rel_pub": "2026-11-15",
-  "rel_days": 13,
+  "rel_days": 30,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -245,10 +245,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

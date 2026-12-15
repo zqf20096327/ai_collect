@@ -66,12 +66,12 @@
   }
  },
  "huggingface/accelerate": {
-  "commit_7d": 0,
-  "commit_90d": 108,
+  "commit_7d": 1,
+  "commit_90d": 81,
   "rel_ver": "v1.16.0",
   "rel_pub": "2026-11-16",
-  "rel_days": 18,
-  "rel_n90": 2,
+  "rel_days": 29,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -87,8 +87,8 @@
   },
   "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -96,10 +96,10 @@
  },
  "tensorflow/examples": {
   "commit_7d": 1,
-  "commit_90d": 9,
+  "commit_90d": 10,
   "rel_ver": "tflmm/v0.3.2",
   "rel_pub": "2021-05-16",
-  "rel_days": 2025,
+  "rel_days": 2039,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -117,8 +117,8 @@
   },
   "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

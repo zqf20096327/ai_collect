@@ -5515,5 +5515,79 @@
    "contrib": "20261214",
    "lang": "20261214"
   }
+ },
+ "micro/mu": {
+  "commit_90d": 599,
+  "commit_7d": 81,
+  "rel_ver": "v3.2.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "Go": 90,
+   "JavaScript": 4,
+   "CSS": 2,
+   "Java": 2,
+   "TypeScript": 1
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "commit": "20261215",
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "the-ternellius/OPENDIVE": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 72,
+   "Swift": 25,
+   "Shell": 1,
+   "C": 1
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "ssl/ezAI": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "TypeScript": 68,
+   "JavaScript": 27,
+   "CSS": 4,
+   "HTML": 0
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
  }
 }

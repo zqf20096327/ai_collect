@@ -1916,10 +1916,10 @@
   }
  },
  "HoneyMeta/ccfingerprint": {
-  "rel_ver": "v2.3.1",
-  "rel_pub": "2026-10-08",
-  "rel_days": 12,
-  "rel_n90": 2,
+  "rel_ver": "v2.9.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 1,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1930,13 +1930,16 @@
   "lang": {
    "JavaScript": 100
   },
-  "enriched_at": "20261020",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "release": "20261020",
+   "release": "20261215",
    "security": "20261020",
    "contrib": "20261020",
-   "lang": "20261020"
-  }
+   "lang": "20261020",
+   "commit": "20261215"
+  },
+  "commit_90d": 12,
+  "commit_7d": 2
  },
  "driftkit-ai/driftkit-framework": {
   "rel_ver": null,
@@ -5601,6 +5604,30 @@
    "security": "20261214",
    "contrib": "20261214",
    "lang": "20261214"
+  }
+ },
+ "jianghubujian/ComfyUI-Anima-Translator": {
+  "rel_ver": "v1.2.1",
+  "rel_pub": "2026-12-15",
+  "rel_days": 0,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 86,
+   "JavaScript": 14
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
   }
  }
 }

@@ -4,7 +4,7 @@
   "commit_90d": 0,
   "rel_ver": "task-master-ai@0.43.1",
   "rel_pub": "2026-03-31",
-  "rel_days": 246,
+  "rel_days": 259,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -22,8 +22,8 @@
   },
   "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -31,10 +31,10 @@
  },
  "flipped-aurora/gin-vue-admin": {
   "commit_7d": 1,
-  "commit_90d": 34,
+  "commit_90d": 23,
   "rel_ver": "v2.9.2-stable",
   "rel_pub": "2026-07-17",
-  "rel_days": 133,
+  "rel_days": 151,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -61,8 +61,8 @@
   },
   "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4998,6 +4998,82 @@
    "security": "20261212",
    "contrib": "20261212",
    "lang": "20261212"
+  }
+ },
+ "marcopesani/mcp-server-serper": {
+  "commit_90d": 8,
+  "commit_7d": 8,
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2026-12-14",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "TypeScript": 99,
+   "Dockerfile": 1
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "commit": "20261215",
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "BlowMyKindAway/SnapyShock": {
+  "rel_ver": "v2.9.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 8,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 75,
+   "JavaScript": 18,
+   "MDX": 6,
+   "CSS": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "bigbigbo/damiao": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 99,
+   "CSS": 0,
+   "JavaScript": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
   }
  }
 }

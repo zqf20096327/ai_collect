@@ -145,8 +145,8 @@
   }
  },
  "Xnhyacinth/Awesome-LLM-Long-Context-Modeling": {
-  "commit_7d": 3,
-  "commit_90d": 21,
+  "commit_7d": 4,
+  "commit_90d": 26,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -155,10 +155,10 @@
   "sec_ids": [],
   "contrib_n": 23,
   "lang": {},
-  "enriched_at": "20261128",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

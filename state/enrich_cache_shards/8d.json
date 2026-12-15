@@ -5963,13 +5963,16 @@
    "PowerShell": 46,
    "JavaScript": 8
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261215",
   "dim_ts": {
    "release": "20261210",
    "security": "20261210",
    "contrib": "20261210",
-   "lang": "20261210"
-  }
+   "lang": "20261210",
+   "commit": "20261215"
+  },
+  "commit_90d": 4,
+  "commit_7d": 0
  },
  "tisankanj/slop-check": {
   "rel_ver": "v1.4.0",
@@ -6087,13 +6090,16 @@
    "JavaScript": 78,
    "HTML": 22
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261215",
   "dim_ts": {
    "release": "20261212",
    "security": "20261212",
    "contrib": "20261212",
-   "lang": "20261212"
-  }
+   "lang": "20261212",
+   "commit": "20261215"
+  },
+  "commit_90d": 71,
+  "commit_7d": 71
  },
  "ashishpatel26/Indian-Language-llm-model": {
   "rel_ver": null,
@@ -6135,6 +6141,49 @@
    "security": "20261214",
    "contrib": "20261214",
    "lang": "20261214"
+  }
+ },
+ "AEON-7/Qwen3.8-27B-AEON-ULTIMATE-UNCENSORED": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "b-ostrov/PreCog-kv": {
+  "rel_ver": "v1.3.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 1,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Python": 99,
+   "Shell": 1
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
   }
  }
 }

@@ -106,7 +106,7 @@
   "commit_90d": 2,
   "rel_ver": "v2026.08.12",
   "rel_pub": "2026-08-12",
-  "rel_days": 111,
+  "rel_days": 125,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -121,8 +121,8 @@
   },
   "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5070,6 +5070,26 @@
    "security": "20261212",
    "contrib": "20261212",
    "lang": "20261212"
+  }
+ },
+ "soumyarupsarkar/penance": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "Shell": 0
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
   }
  }
 }

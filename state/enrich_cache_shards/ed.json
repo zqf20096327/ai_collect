@@ -266,8 +266,8 @@
   }
  },
  "datawhalechina/hello-claw": {
-  "commit_7d": 2,
-  "commit_90d": 10,
+  "commit_7d": 0,
+  "commit_90d": 8,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -279,10 +279,10 @@
    "Python": 72,
    "JavaScript": 28
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261106",
-   "release": "20261106",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1985,9 +1985,9 @@
   }
  },
  "Hal0ai/hal0": {
-  "rel_ver": "v1.4.0-nightly.20261019015815",
-  "rel_pub": "2026-10-19",
-  "rel_days": 0,
+  "rel_ver": "v1.9.0-nightly.20261209194309",
+  "rel_pub": "2026-12-09",
+  "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -2003,13 +2003,16 @@
    "Shell": 4,
    "CSS": 2
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261215",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261215"
+  },
+  "commit_90d": 1128,
+  "commit_7d": 3
  },
  "ErickWendel/neo4j-ai-experiments": {
   "rel_ver": null,
@@ -5592,6 +5595,32 @@
    "security": "20261214",
    "contrib": "20261214",
    "lang": "20261214"
+  }
+ },
+ "Liyuk/Interview-Book": {
+  "commit_90d": 13,
+  "commit_7d": 7,
+  "rel_ver": "v2.0.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 6,
+  "lang": {
+   "TypeScript": 100
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "commit": "20261215",
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
   }
  }
 }

@@ -107,7 +107,7 @@
   "commit_90d": 2,
   "rel_ver": "v0.6.30",
   "rel_pub": "2025-04-21",
-  "rel_days": 585,
+  "rel_days": 603,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -122,8 +122,8 @@
   },
   "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -338,11 +338,11 @@
   }
  },
  "jx-sec/jxwaf": {
-  "commit_90d": 29,
-  "commit_7d": 2,
+  "commit_90d": 28,
+  "commit_7d": 1,
   "rel_ver": "v4.5",
   "rel_pub": "2025-03-28",
-  "rel_days": 617,
+  "rel_days": 627,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -358,10 +358,10 @@
    "Go Template": 3,
    "CSS": 2
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5344,6 +5344,80 @@
    "security": "20261214",
    "contrib": "20261214",
    "lang": "20261214"
+  }
+ },
+ "AEON-7/AEON-7": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "SophieCecil7793/coregold-usdt-vcc-huawei-ascend-1m-shipments-hybrid-compute-developers-guide": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "ObiGeorgette0043/coregold-usdt-vcc-shanghai-baoshan-biopharma-ai-agents-research-saas-guide-": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "Timelk/open-tradingview": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 78,
+   "Svelte": 16,
+   "Python": 4,
+   "JavaScript": 2,
+   "CSS": 0
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
   }
  }
 }

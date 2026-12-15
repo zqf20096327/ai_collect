@@ -5736,5 +5736,32 @@
    "contrib": "20261214",
    "lang": "20261214"
   }
+ },
+ "YuOS-Labs/Yu-OS": {
+  "rel_ver": "yuos-sdk-v0.1.0.dev2026121401",
+  "rel_pub": "2026-12-14",
+  "rel_days": 1,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 85,
+   "Python": 5,
+   "TypeScript": 4,
+   "Shell": 2,
+   "Go": 1
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
  }
 }

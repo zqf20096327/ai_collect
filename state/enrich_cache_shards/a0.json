@@ -628,8 +628,8 @@
   }
  },
  "zhuyansen/new-term-radar": {
-  "commit_90d": 67,
-  "commit_7d": 5,
+  "commit_90d": 69,
+  "commit_7d": 2,
   "rel_ver": "v0.8.0",
   "rel_none": false,
   "sec_n": 0,
@@ -640,16 +640,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   },
   "rel_pub": "2026-11-26",
-  "rel_days": 5,
+  "rel_days": 19,
   "rel_n90": 9,
   "rel_pre": false
  },

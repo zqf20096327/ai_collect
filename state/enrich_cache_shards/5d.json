@@ -4329,11 +4329,11 @@
   }
  },
  "SamurAIGPT/postiz-cheap": {
-  "commit_90d": 29,
+  "commit_90d": 31,
   "commit_7d": 1,
   "rel_ver": "v0.2.7",
   "rel_pub": "2026-06-15",
-  "rel_days": 164,
+  "rel_days": 183,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -4347,10 +4347,10 @@
    "CSS": 1,
    "TypeScript": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261127",
    "contrib": "20261028",
    "lang": "20261028"
@@ -5498,6 +5498,23 @@
    "security": "20261214",
    "contrib": "20261214",
    "lang": "20261214"
+  }
+ },
+ "pretty021/FaceLookup.online": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
   }
  }
 }

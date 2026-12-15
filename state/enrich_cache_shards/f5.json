@@ -5083,8 +5083,8 @@
   }
  },
  "NX-AI/vision-lstm": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 1,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -5097,10 +5097,10 @@
    "Jupyter Notebook": 13,
    "Shell": 0
   },
-  "enriched_at": "20261113",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261113",
-   "release": "20261113",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261113",
    "contrib": "20261113",
    "lang": "20261113"
@@ -6079,13 +6079,16 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261215",
   "dim_ts": {
    "release": "20261212",
    "security": "20261212",
    "contrib": "20261212",
-   "lang": "20261212"
-  }
+   "lang": "20261212",
+   "commit": "20261215"
+  },
+  "commit_90d": 59,
+  "commit_7d": 59
  },
  "xiaoyuhenguai/rangers": {
   "rel_ver": null,

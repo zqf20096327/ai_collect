@@ -5284,5 +5284,57 @@
    "contrib": "20261212",
    "lang": "20261212"
   }
+ },
+ "axel-labs-inc/prism": {
+  "rel_ver": "v1.2.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 0,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 72,
+   "JavaScript": 22,
+   "CSS": 4,
+   "Python": 2
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "shilinhwa-max/antigravity-desk": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 79,
+   "CSS": 12,
+   "HTML": 7,
+   "Python": 2
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
  }
 }

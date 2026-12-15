@@ -203,11 +203,11 @@
   }
  },
  "arxhr007/Aliens_eye": {
-  "commit_90d": 57,
-  "commit_7d": 2,
+  "commit_90d": 41,
+  "commit_7d": 1,
   "rel_ver": "v2.12.0",
   "rel_pub": "2026-11-19",
-  "rel_days": 8,
+  "rel_days": 26,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -222,8 +222,8 @@
   },
   "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -476,8 +476,8 @@
   }
  },
  "Ramakm/AI-Engineering": {
-  "commit_90d": 19,
-  "commit_7d": 0,
+  "commit_90d": 10,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -492,10 +492,10 @@
    "JavaScript": 0,
    "CSS": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6488,6 +6488,79 @@
    "security": "20261214",
    "contrib": "20261214",
    "lang": "20261214"
+  }
+ },
+ "midudev/yearin.ai": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 87,
+   "CSS": 6,
+   "HTML": 6,
+   "Python": 1
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "fedor850/job-radar": {
+  "rel_ver": "v1.1.4",
+  "rel_pub": "2026-11-04",
+  "rel_days": 41,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 96,
+   "JavaScript": 2,
+   "Shell": 1
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
+  }
+ },
+ "mihaellenic/opencode-modeltier": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-08",
+  "rel_days": 7,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 62,
+   "Python": 36,
+   "Shell": 1,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261215",
+  "dim_ts": {
+   "release": "20261215",
+   "security": "20261215",
+   "contrib": "20261215",
+   "lang": "20261215"
   }
  }
 }

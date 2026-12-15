@@ -5801,13 +5801,16 @@
    "Shell": 60,
    "PowerShell": 40
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261215",
   "dim_ts": {
    "release": "20261214",
    "security": "20261214",
    "contrib": "20261214",
-   "lang": "20261214"
-  }
+   "lang": "20261214",
+   "commit": "20261215"
+  },
+  "commit_90d": 2,
+  "commit_7d": 2
  },
  "agentogami/agentogami": {
   "rel_ver": "v0.1.0",

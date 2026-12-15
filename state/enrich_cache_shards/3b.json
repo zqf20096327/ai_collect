@@ -287,7 +287,7 @@
   "commit_90d": 0,
   "rel_ver": "v.0.4.2",
   "rel_pub": "2025-12-04",
-  "rel_days": 350,
+  "rel_days": 376,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -300,10 +300,10 @@
    "Python": 98,
    "HTML": 2
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261215",
   "dim_ts": {
-   "commit": "20261119",
-   "release": "20261119",
+   "commit": "20261215",
+   "release": "20261215",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
