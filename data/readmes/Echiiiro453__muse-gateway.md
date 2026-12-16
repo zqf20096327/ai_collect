@@ -36,6 +36,32 @@ Works with tools that speak the OpenAI or Anthropic wire protocols:
 
 ## How it works
 
+```mermaid
+flowchart LR
+    C["Agent harnesses<br/>OpenCode · Claude Code · OpenAI/Anthropic SDKs"]
+
+    subgraph GW["muse-gateway · 127.0.0.1:18081"]
+        AUTH["GatewayGuard<br/>loopback bind · Bearer/x-api-key · host allowlist"]
+        POOL["ConnPool (max_conns=6)<br/>1 conversation = 1 dedicated connection<br/>standby pre-warmed with pre-materialized sessions"]
+        RESC["Turn-rescue machinery<br/>empty-retry · nudges · reannouncer"]
+        KEEP["Cookie keepalive loop<br/>rotates session cookies every 600s"]
+    end
+
+    subgraph M["Meta Muse backend (muse.ai)"]
+        TOK["/api/hatch/token<br/>auth_token ~25 min"]
+        WS["wss:// Noise_XX_25519 handshake<br/>protobuf RPC: chat/subscribe · register-capabilities ·<br/>chat/stream · client.invoke ⇄ invoke-result (native tools)"]
+    end
+
+    C -->|"OpenAI / Anthropic wire protocol"| AUTH
+    AUTH --> POOL
+    POOL --> RESC
+    POOL -->|"lazy refresh + keepalive"| TOK
+    POOL -->|"encrypted protobuf frames — no browser, no Chromium"| WS
+    KEEP -.->|"/api/session"| M
+```
+
+Raw protocol flow:
+
 ```
 Browser session (cookies)
         |
@@ -214,6 +240,39 @@ export ANTHROPIC_API_KEY=$(cat gateway-api-key.txt)
 claude
 ```
 
+Codex (Responses API — `/v1/responses`, stream + tools incl.
+`apply_patch`):
+
+```toml
+# ~/.codex/muse.config.toml
+model_provider = "muse"
+model = "muse"
+model_context_window = 128000
+model_max_output_tokens = 16384
+```
+
+```toml
+# ~/.codex/config.toml
+[model_providers.muse]
+name = "muse"
+base_url = "http://127.0.0.1:18081/v1"
+wire_api = "responses"
+env_key = "MUSE_GATEWAY_API_KEY"
+```
+
+```bash
+export MUSE_GATEWAY_API_KEY=$(cat gateway-api-key.txt)
+codex --profile muse
+```
+
+The `user` you send (or `prompt_cache_key`) seeds the conversation key;
+without any identifier each request runs stateless (safe — Codex
+resends full history every turn). Known Responses-API limitations are
+listed in `docs/agent-battery.md` §8 of the bridge spec: toolset is
+frozen during a tool-result continuation, `parallel_tool_calls: false`
+and `tool_choice: "none"` are not enforced, and function schemas are
+flattened by the backend.
+
 ## Configuration
 
 | Flag / Env | Default | Description |
@@ -229,6 +288,8 @@ claude
 | `MUSE_PREWARM` | `1` | Keep standby connections pre-warmed (TLS + Noise + empty session done in background); arriving conversations inherit them — removes ~3-5s from first-turn latency. `0` disables |
 | `MUSE_PREWARM_N` | `2` | Number of standby connections. `2` covers the OpenCode pattern: a session's first run fires a title-generation request (no tools) and the main agent request together — each inherits one |
 | `MUSE_AGENT_DISCIPLINE` | `1` | Inject an agent-discipline block into every prompt's system section (stops intent-only preamble turns; set `0` to disable) |
+| `MUSE_KEEPALIVE_S` | `600` | Seconds between cookie-session renewals (`GET /api/session`, rotated cookies merged back into the cookie file atomically). `0` disables |
+| `MUSE_SSE_KEEPALIVE_S` | `15` | Seconds between SSE `: keepalive` comments while waiting for the first token. `0` disables |
 
 `GET /healthz` (requires the API key) reports VM status, Noise state and pool
 statistics. `GET /debug/tasks` (same API key) dumps suspended asyncio task
@@ -343,6 +404,21 @@ default:
    standby). Without a live connection, the node appears offline on the
    account, narrowing the cross-app execution window. Connections reopen on
    demand on the next conversation with automatic tool re-registration.
+7. **Memory-dump guard** — the Muse backend curates a persistent memory about
+   the account (~400 KB observed: identity, infrastructure, project state) and
+   injects it into **every authenticated session**, regardless of which client
+   or conversation originated it. The mandatory agent discipline injected into
+   every prompt classifies that memory as internal state and forbids the model
+   from dumping, enumerating or summarizing it — even under direct requests,
+   "audits" or insistence (it is still allowed to use it to contextualize the
+   current task). **Important:** this is prompt-level defense, not a hard
+   guarantee — Meta stores this memory server-side and the gateway cannot
+   delete it. If privacy matters, use a dedicated account with no personal
+   history for the gateway, and manage stored memories from the Muse web app.
+8. **No sensitive-memory accumulation** — the same discipline instructs the
+   model not to store financial data, credentials, document/card numbers,
+   health data or full identifiers in its memory unless you explicitly ask it
+   to remember that specific item.
 
 `/docs`, `/redoc` and `/openapi.json` are disabled.
 
@@ -414,6 +490,12 @@ python scripts/bench_latency.py --rounds 5
 It reports per-round TTFT, total time and SSE chunk counts, with
 min/median/p95/max and an estimated gateway overhead relative to a
 configurable backend baseline.
+
+For field-testing muse **as a subagent** (long multi-step missions,
+parallel subagents, cross-contamination canaries, backend-memory
+probes), see [docs/agent-battery.md](docs/agent-battery.md) — includes
+the 2026-12-15 measured results (3/3 parallel agents, zero
+contamination, one transparent turn rescue).
 
 ## Known limitations
 

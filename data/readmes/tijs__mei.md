@@ -12,7 +12,7 @@ inference runs on your Mac; Mei serves one model per process.
 
 [Website](https://mei.computer/) · [Releases](https://github.com/tijs/mei/releases/latest) · [API compatibility](docs/OPENAI-COMPATIBILITY.md)
 
-[Mei 1.1.1](https://github.com/tijs/mei/releases/tag/v1.1.1) · [Task scores and GiraffeBench videos](https://mei.computer/#benchmarks)
+[Mei 1.1.10](https://github.com/tijs/mei/releases/tag/v1.1.10) · [Task scores and GiraffeBench videos](https://mei.computer/#benchmarks)
 See the [changelog](CHANGELOG.md) for recent releases.
 
 ## What you need
@@ -29,7 +29,7 @@ See the [changelog](CHANGELOG.md) for recent releases.
 
 ### 1. Install Mei and the model downloader
 
-**Without Homebrew**, [download the signed Mei 1.1.1 installer](https://github.com/tijs/mei/releases/download/v1.1.1/mei-1.1.1-macos-arm64.pkg).
+**Without Homebrew**, [download the signed Mei 1.1.10 installer](https://github.com/tijs/mei/releases/download/v1.1.10/mei-1.1.10-macos-arm64.pkg).
 Open the package, follow the prompts and run `mei --version` in a new Terminal
 window. For model downloads, follow the
 [standalone hf installation guide](https://huggingface.co/docs/huggingface_hub/en/guides/cli).
@@ -144,6 +144,21 @@ uses a bundled Metal helper for local chat. Both are expected fits based
 on a 32 GiB M1 Max. Free memory matters too. See [model details](docs/MODELS.md)
 and [compare task scores and animations](https://mei.computer/#benchmarks).
 
+Gemma now tracks speaker changes without repeatedly scanning the chat
+history. This helps most when your app sends many short exchanges with
+each request. See the [long conversation tests](docs/RELEASE-1.1.8.md).
+
+Majorana uses less CPU while it [answers](docs/RELEASE-1.1.7.md) and
+[between requests](docs/RELEASE-1.1.9.md). You can keep your existing
+model and setup.
+
+On an M1 Max with at least 32 GiB of memory, Mei can speed up follow-up
+questions in two recent Gemma chats. With the default 8K setup it keeps
+[matching parts of long prompts in memory](docs/RELEASE-1.1.6.md) for reuse.
+If your app repeatedly sends the same [tool definitions](docs/RELEASE-1.1.10.md),
+Mei can reuse that work in spare cache space. Ordinary chats get priority.
+You can switch between conversations without choosing a cache setting.
+
 When a chat client asks Gemma to think, Mei [leaves room for an answer](docs/RELEASE-1.0.2.md)
 based on that reply’s budget. No extra setup is needed.
 
@@ -158,7 +173,12 @@ of 1,024–8,448 tokens, including tool calls. Structured output and raw
 completions bypass reuse. Mei checks for at least 8 GiB free on the temporary
 volume and limits the disk cache to 1 GiB. Total writes can exceed that limit.
 Mei removes its temporary files on normal shutdown, Ctrl-C or SIGTERM.
-Reuse can change generated text. Use `--cache-mode off` for the previous behavior.
+Reuse can change generated text. Use `--cache-mode off` to disable reuse.
+
+If you already use a disk cache with the Qwen4 preset, Mei now saves the
+state it captured during the turn instead of processing the prompt again.
+The [automatic cache](docs/RUNTIME-POLICIES.md) already does this.
+You can keep your usual launch command.
 
 You can also point Mei at an existing compatible MLX model directory containing
 its configuration, tokenizer, chat template, and safetensors weights. Support is
@@ -253,7 +273,7 @@ Use `mei --help` for the full list of options. Common settings are:
 | `--port PORT` | Listen on another port; default `8024` |
 | `--context-cap auto\|TOKENS` | Choose automatic sizing or a fixed total at launch. See [Advanced context settings](docs/RUNTIME-POLICIES.md#choose-a-context-limit). |
 | `--max-tokens TOKENS` | Set the server's maximum reply length |
-| `--kv-cache-dir DIR` | Configure an on-disk KV cache; support varies by model |
+| `--kv-cache-dir DIR` | Keep a private disk cache across restarts, including [linked model directories](docs/RUNTIME-POLICIES.md) on local APFS |
 | `--kv-spill-dir DIR` | Place active SSD KV pages in an existing writable directory |
 
 Run separate Mei processes on different ports to serve multiple models. By

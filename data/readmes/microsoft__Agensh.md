@@ -1,13 +1,14 @@
 <h1 align="center">Agensh: A Decentralized, Scalable Multiagent Harness</h1>
 
 <p align="center">
-  <a href="https://aka.ms/Agensh"><img src="https://img.shields.io/badge/Project-Page-blue?logo=githubpages" alt="Project Page"></a>
-  <a href="agensh.pdf"><img src="https://img.shields.io/badge/Paper-PDF-yellow?logo=arxiv" alt="Paper PDF"></a>
-  <a href="https://arxiv.org/abs/2609.26781"><img src="https://img.shields.io/badge/arXiv-Report-red?logo=arxiv" alt="arXiv Report"></a>
-  <a href="https://x.com/zhan8855/status/2102784066957500650"><img src="https://img.shields.io/badge/X-Post-black?logo=x" alt="X Post"></a>
+  <a href="https://aka.ms/Agensh-v1-5"><img src="https://img.shields.io/badge/Agensh%201.5-Blog%20Post-blue?logo=githubpages" alt="Agensh 1.5 Blog Post"></a>
+  <a href="https://aka.ms/Agensh"><img src="https://img.shields.io/badge/Agensh%201.0-Project%20Page-yellow?logo=githubpages" alt="Agensh 1.0 Project Page"></a>
+  <a href="https://arxiv.org/abs/2609.26781"><img src="https://img.shields.io/badge/Agensh%201.0-Paper-red?logo=arxiv" alt="Agensh 1.0 Paper"></a>
 </p>
 
 ### News
+
+🎉 **2026-12-15:** We release **Agensh 1.5** with its [blog post](https://aka.ms/Agensh-v1-5).
 
 ⚙️ **2026-10-29:** **Agensh** now supports [Copilot](https://github.com/github/copilot-cli), [Codex](https://github.com/openai/codex), [Claude Code](https://github.com/anthropics/claude-code), and [Pi](https://github.com/earendil-works/pi) as single-agent backends.
 
@@ -45,6 +46,21 @@ improvement of **41.64%**.
 
 [![Animated replay of 1,024 agents cooperating through Gitea, Mattermost and shared context](demo/agensh_demo_1024.gif)](https://agens-harness.github.io/project/replay.html)
 
+## Agensh 1.5
+
+**Agensh 1.5 further shows that multi-agent intelligence advances the cost-performance Pareto frontier.**
+We evaluated it on the five hardest ProgramBench tasks with Claude Opus 5.5 (xhigh,
+Claude Code harness) and GPT 6.1 Sol (high, Codex harness), each running a single
+agent or a team of 16 agents. Every run gets the same 96 agent-hours (1 agent for
+96h, 16 agents for 6h), and the Pareto frontiers are calculated from the test-pass
+rate and the token budget spent at each sixth of those agent-hours. Agensh improves both the
+cost-performance Pareto frontier and time-performance Pareto frontier compared to a
+single agent.
+
+![Two panels of mean test-pass rate over the five hardest ProgramBench tasks against token budget for Agensh 1.5 with 1 and 16 agents, at each sixth of a 96 agent-hour budget: GPT 6.1 Sol on the left, Claude Opus 5.5 on the right. In each, a green curve, labelled 16 agents, connects the model's Pareto frontier of its 16-agent checkpoints, over a light gray curve, labelled 1 agent, through its single agent's checkpoints, with the area under it shaded.](demo/pareto-mean.svg)
+
+![Two panels of mean test-pass rate over the five hardest ProgramBench tasks against wall time (hours, linear scale) for Agensh 1.5 with 1 and 16 agents, at each sixth of a 96 agent-hour budget: GPT 6.1 Sol on the left, Claude Opus 5.5 on the right. In each, a green curve, labelled 16 agents, connects the model's time-performance Pareto frontier of its 16-agent checkpoints, from 1 to 6 hours, left of a gray curve, labelled 1 agent, through its single agent's checkpoints, from 16 to 96 hours, with the area under it shaded.](demo/pareto-time.svg)
+
 ## How it works
 
 ![Agensh cooperation loop: gather context, claim a sub-task, take action, verify results and merge progress asynchronously through shared workspace, messaging and context](demo/loop.png)
@@ -57,34 +73,27 @@ infrastructure.
 [Gitea](https://about.gitea.com/) provides the shared workspace,
 [Mattermost](https://mattermost.com/) provides the messaging interface, and the
 shared context mechanism is adapted from [DeLM](https://github.com/yuzhenmao/DeLM).
-In our 1.0 experiments, we integrate Agensh on top of the per-agent agentic loop
-of [Copilot harness](https://github.com/github/copilot-cli).
-We also support [Pi](https://github.com/earendil-works/pi),
-[Codex](https://github.com/openai/codex), and
-[Claude Code](https://github.com/anthropics/claude-code) as underlying single-agent harnesses.
+We support [Copilot](https://github.com/github/copilot-cli), [Codex](https://github.com/openai/codex),
+[Claude Code](https://github.com/anthropics/claude-code), and [Pi](https://github.com/earendil-works/pi) as underlying single-agent harnesses.
+
+## Repository structure
+
+The codebase is organized into three levels.
+
+| Directory | Contains | Guide |
+|---|---|---|
+| [`core/`](core/README.md) | Shared multi-agent infrastructure | [core/README.md](core/README.md) |
+| [`skills/`](skills/README.md) | Custom plugins | [skills/README.md](skills/README.md) |
+| [`tasks/`](tasks/README.md) | Task-specific scripts | [tasks/README.md](tasks/README.md) |
 
 ## Reproducing the experiments
 
-This release includes a single-node team setup using Docker Compose and a
-standalone single-agent baseline. Copilot is the default. Select Pi, Codex, or
-Claude Code with `--agent-harness pi`, `--agent-harness codex`, or `--agent-harness claude`
-when preparing and launching runs.
-Pass `--harness-version VERSION` to choose a harness release.
-Each worker image includes only the selected harness. All expose ACP to the
-existing infrastructure; Pi, Codex, and Claude Code use adapters to their native runtimes.
-Copilot is the harness used for the 1.0 experiments.
-
-- [Software projects](tasks/software-project/README.md): run a team on your own
-  repository; [acceptance testing guide](docs/acceptance_testing.md).
-- [Reproduction guide](REPRODUCE.md): prerequisites, configuration, image builds,
-  launch commands, evaluation, recovery and release differences.
-- [Repository layout](REPRODUCE.md#repository-layout): component and folder guides.
-- [Harness configuration](agent/config/harness.json): model, reasoning effort,
-  prompt/output budgets and compaction settings.
-- [Team launcher](tasks/programbench/scripts/launch.sh) and
-  [single-agent launcher](tasks/programbench/scripts/launch_single_agent.py): experiment entrypoints.
+See [Reproduction guide](REPRODUCE.md): end-to-end reproduction guide for Agensh 1.5
+ProgramBench and DeepSWE-Hard experiments (smoke, multi-agent and single-agent runs, and canonical/Harbor scoring).
 
 ## Citation
+
+If you use Agensh in your work, please cite:
 
 ```bibtex
 @article{zhan2026agensh,

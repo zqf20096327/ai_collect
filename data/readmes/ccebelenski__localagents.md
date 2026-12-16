@@ -4,8 +4,8 @@
 
 localagents is an MCP server that gives Claude Code or OpenCode a `run_agent` tool. Each
 call starts a full headless agent session in your working tree, a Claude Code session by
-default or an OpenCode one, except its API traffic goes to a llama.cpp, vLLM or Strata
-server you run. The coordinating model writes the brief and checks the result. The local
+default or an OpenCode one, except its API traffic goes to a llama.cpp, vLLM, Strata,
+Basalt or Maya server you run. The coordinating model writes the brief and checks the result. The local
 model does the work, and the paid tokens go where the bigger model is actually needed.
 
 A 27B Qwen on one GPU can handle "add a CLI for this module and tests to match" on
@@ -153,8 +153,10 @@ lives are in [docs/using.md](docs/using.md).
 
 An endpoint is anything that lists its models at `/v1/models` and serves the API the
 job's harness speaks: Anthropic's `/v1/messages` for Claude Code jobs, OpenAI's
-`/v1/chat/completions` for OpenCode jobs. llama.cpp, Strata and vLLM serve both. Beyond that, what localagents can see depends on the backend and
-on how you start it. The `backend:` key in `models.yaml` picks the probe.
+`/v1/chat/completions` for OpenCode jobs. llama.cpp, Strata, Basalt, Maya and vLLM serve both. Beyond that, what localagents can see depends on the backend and
+on how you start it. The `backend:` key in `models.yaml` picks the probe, and it is taken at its word: an entry
+marked `strata`, `basalt` or `maya` that is really a vLLM server still runs jobs but
+reports no context window until the entry is corrected.
 
 | localagents reads | llama.cpp | Strata | vLLM |
 |---|---|---|---|
@@ -164,6 +166,8 @@ on how you start it. The `backend:` key in `models.yaml` picks the probe.
 | server counters (per-job cache hit and throughput, the monitor's speed tiles) | `/metrics`, **needs `--metrics`** | `/metrics`, always on (JSON) | `/metrics`, always on |
 | cache fields in each response's `usage` (the request tables' reused and prefill columns) | always | always | **needs `--enable-prompt-tokens-details`** |
 | GPU, VRAM, temperature, power | — | `/metrics` | — |
+
+Basalt and Maya read as the Strata column does; their own sections below have the differences.
 
 Nothing here is required for a job to run; a figure the server doesn't expose is left
 out of `list_models` and the status line. The two
@@ -207,6 +211,40 @@ slot occupancy, and `list_models` says so in a `hint`. Strata counts
 `max_tokens` against the window instead of clamping it, so it refuses a request
 earlier than llama-server would; the shim translates that refusal, or set
 `"fit_max_tokens": true` in its `strata-<model>.json` to clamp.
+
+### Basalt
+
+Mark it `backend: basalt`. Like Strata it needs no flags: `/slots` and a JSON `/metrics`
+are always on, so `list_models` shows `{total, busy, free}` plus `requests_waiting`, jobs
+get their cache and throughput record, and the monitor draws its hardware tiles. Basalt
+names its totals differently from Strata, which is why it has a kind of its own. Marked
+`llama.cpp` or `strata` it still runs jobs, with figures missing, and `list_models` says
+so in a `hint`.
+
+Two things read differently from a Strata box. Basalt reports each GPU separately and
+the monitor has one set of GPU tiles, so on a machine with several cards memory, power
+and PCIe traffic are the sum over the cards while utilisation and temperature are the
+busiest and hottest card's. And its totals carry no draft counters, so the
+speculative-decode acceptance figure is blank for a Basalt job.
+
+Basalt honours a job's reasoning effort, and on `/v1/messages` it also honours the effort
+Claude Code sends by itself when `run_agent` names none. A Claude Code job there runs at
+the session's default effort where the other backends would ignore it; pass `effort` to
+choose. Like Strata, Basalt counts `max_tokens` against the window and refuses a request
+that does not fit; the shim translates the refusal, or start Basalt with
+`--fit-max-tokens` to shorten the answer to the room left.
+
+### Maya
+
+Mark it `backend: maya`. Maya answers `/props`, `/slots` and `/metrics` in Strata's
+shapes, so everything the Strata section says about what `list_models`, a job's record
+and the monitor show holds for it, with no flags to set. It refuses a request that does
+not fit the window in words of its own, which the shim translates. Like Basalt it reads
+a job's reasoning effort, and on `/v1/messages` the effort Claude Code sends by itself.
+
+`localagents check --url` recognises a Maya server from its `/metrics`. Maya does not
+name itself anywhere the regular probe looks, so an entry marked `strata` reads the same
+figures and gets no hint to change.
 
 ### vLLM
 
@@ -308,7 +346,8 @@ endpoints:
 ```
 
 `endpoints` are the servers; besides them the file holds only the optional `defaults:`,
-the router's `pools:` ([docs/router.md](docs/router.md)) and the monitor's `monitor:`; which
+the sampler defaults' `sampling:` ([docs/using.md](docs/using.md#sampling)), the router's
+`pools:` ([docs/router.md](docs/router.md)) and the monitor's `monitor:`; which
 model a server is serving is found by probing it. Order is priority: with no model
 named, the first endpoint that is up and serving something wins. `backend`
 (`llama.cpp`, `vllm`, `strata`, `other`) selects the probe; `host` groups endpoints

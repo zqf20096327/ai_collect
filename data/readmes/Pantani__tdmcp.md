@@ -41,6 +41,7 @@ Full guides and reference live on the **docs site → <https://pantani.github.io
 | [Your first visual](https://pantani.github.io/tdmcp/guide/first-visual) | [Environment variables](https://pantani.github.io/tdmcp/reference/environment) |
 | [Shader Park](https://pantani.github.io/tdmcp/guide/shader-park) | [CLI & local copilot](https://pantani.github.io/tdmcp/reference/cli) |
 | [Prompt cookbook](https://pantani.github.io/tdmcp/guide/prompt-cookbook) | [Bridge & REST API](https://pantani.github.io/tdmcp/reference/bridge-api) |
+| [AI images & video](https://pantani.github.io/tdmcp/guide/ai-media) | [API stability](https://pantani.github.io/tdmcp/reference/API_STABILITY) |
 | [Recipe gallery](https://pantani.github.io/tdmcp/guide/recipes) | [Roadmap](docs/ROADMAP.md) |
 | [Troubleshooting](https://pantani.github.io/tdmcp/guide/troubleshooting) | [Deployment](docs/DEPLOYMENT.md) |
 
@@ -120,8 +121,12 @@ Open the **Textport** (`Dialogs → Textport and DATs`), paste this **one line**
 press Enter:
 
 ```python
-import urllib.request; exec(urllib.request.urlopen("https://github.com/Pantani/tdmcp/raw/v0.14.0/td/bootstrap.py").read().decode())
+import urllib.request; exec(urllib.request.urlopen("https://github.com/Pantani/tdmcp/raw/v0.15.0/td/bootstrap.py").read().decode())
 ```
+
+If you get `HTTP Error 404`, that version's tag is still being published. Replace the
+version in the URL with the one on the
+[latest release](https://github.com/Pantani/tdmcp/releases/latest) page and paste it again.
 
 You should see `[tdmcp] bridge running on port 9980 (/project1/tdmcp_bridge)`.
 
@@ -149,7 +154,7 @@ the [prompt cookbook](https://pantani.github.io/tdmcp/guide/prompt-cookbook).
 
 ## What you can do
 
-**509 tools** across three layers, plus foundation primitives, CLI automation,
+**514 tools** across three layers, plus foundation primitives, CLI automation,
 library/packaging, AI session memory and
 Obsidian vault integrations — from one-line artist generators
 (`create_feedback_network`, `create_audio_reactive`, `create_particle_system`,
@@ -161,6 +166,15 @@ always-current
 [tools reference](https://pantani.github.io/tdmcp/reference/tools) and the
 [recipe gallery](https://pantani.github.io/tdmcp/guide/recipes).
 
+## Optional: AI images, video and music
+
+Turn a prompt into a backdrop or a soundtrack, then play it live. Images use
+[fal.ai](https://fal.ai), video uses fal.ai or your own ComfyUI server, and music uses a
+local ACE-Step 1.5 server. All of it is off by default, and none of it has been tested
+against a live service yet. Setup:
+[AI images & video](https://pantani.github.io/tdmcp/guide/ai-media) ·
+[Music with ACE-Step](https://pantani.github.io/tdmcp/guide/ace-step).
+
 ## Optional: Creative RAG
 
 A local, opt-in creative repertoire of open-licensed artworks/artists/techniques
@@ -171,11 +185,24 @@ Full guide: [docs/CREATIVE_RAG.md](docs/CREATIVE_RAG.md).
 
 ## Security
 
-The bridge runs **arbitrary Python inside your TD process** and listens on port
-`9980` on all interfaces — treat it like an open door to that machine. Run it only
-on a trusted network, and for untrusted networks turn on bridge auth
-(`TDMCP_BRIDGE_TOKEN`) and/or disable the exec endpoints
-(`TDMCP_BRIDGE_ALLOW_EXEC=0`). Details:
+The bridge runs inside your TouchDesigner process and listens on port `9980` on all
+interfaces, so run it only on a trusted network.
+
+- **Other machines:** refused unless you set `TDMCP_BRIDGE_ALLOW_LAN=1` in TouchDesigner.
+  Some TouchDesigner builds don't report the caller's address, and there this check
+  doesn't apply.
+- **Arbitrary Python:** those endpoints stay closed unless you set
+  `TDMCP_BRIDGE_ALLOW_EXEC=1` in TouchDesigner.
+- **Authentication:** set the same `TDMCP_BRIDGE_TOKEN` on the server and in TouchDesigner
+  to reject requests without it. If you use the `.tox` package, set its **Token**
+  parameter before you click **Install**.
+
+The two `ALLOW` settings are on when the value is `1`, `true`, `yes` or `on`, in any case.
+The package's **Install** button overwrites two of these settings for the running
+TouchDesigner process: an empty **Token** clears `TDMCP_BRIDGE_TOKEN`, and **Allow Exec**
+sets `TDMCP_BRIDGE_ALLOW_EXEC`.
+
+Details:
 [Security](https://pantani.github.io/tdmcp/reference/architecture#security).
 
 ## Links & community

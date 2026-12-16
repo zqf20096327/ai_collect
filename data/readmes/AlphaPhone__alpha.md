@@ -14,6 +14,14 @@ If it shows a pause notice, wait for a signed factory image there. The nine
 images through v1532 have automatic OS updates disabled and are kept for recovery.
 If you already use Alpha OS, keep your installation. Launcher updates arrive separately.
 
+## Get involved
+
+- [Good first issues](https://github.com/AlphaPhone/alpha/issues?q=is%3Aopen+label%3A%22good+first+issue%22) — starter tasks across docs, site, and tooling
+- [Discussions](https://github.com/AlphaPhone/alpha/discussions) — ask questions or propose ideas
+- [Contributing guide](CONTRIBUTING.md) — repository layout, conventions, and checks
+- [Security policy](SECURITY.md) — how to report vulnerabilities privately
+- [Report a bug](https://github.com/AlphaPhone/alpha/issues/new?template=bug_report.yml) or [share a device report](https://github.com/AlphaPhone/alpha/issues/new?template=device_report.yml)
+
 ## This branch
 
 `vibestack` rebuilds Alpha on the [Vibestack](vibestack/README.md)
@@ -105,6 +113,22 @@ pnpm cli emulate twins --browse --json
 Omit site names to list the entire catalog. The command imports QA code from the specified checkout and returns browser and API links in `data.sites`. Set `VIBESTACK_TWINS_URL` or pass `--url` to use another local origin. The default is `http://127.0.0.1:4319`. With `--browse`, Alpha's pinned Eliza walkthrough engine drives Chromium using a deterministic planner. Each search runs in a separate synthetic session after demo sign-in and verification. The driver checks the visible result and API state, resets the temporary session and reports the verified sites. It needs no model key.
 
 In a disposable Android emulator with ADB enabled, forward the local port with `adb -s emulator-5554 reverse tcp:4319 tcp:4319` using its actual serial. Open a returned URL in the test browser, use demo sign-in, and keep approval prompts with the person. Remove that forwarding with `adb -s emulator-5554 reverse --remove tcp:4319` when done.
+
+### Shared weather API
+
+Start the local provider from the same trusted checkout or unpacked emulator bundle as the websites.
+
+```sh
+node "$VIBESTACK_EMULATORS_DIR/emulators/providers.ts" open-meteo --json
+```
+
+In another terminal at Alpha’s root, set `OPEN_METEO_BASE_URL` to the loopback origin printed in `environment`. Use its actual port in the command below.
+
+```sh
+OPEN_METEO_BASE_URL=http://127.0.0.1:4321 pnpm --filter @repo/agent test test/contacts-weather.test.ts
+```
+
+The same test uses Alpha’s local fixture by default. With the shared provider running, it maps this origin to Alpha’s existing `ALPHA_WEATHER_BASE_URL` for one agent instance and keeps both fallback endpoints on loopback. It checks a two-day forecast and an unknown location through `WEATHER_LOOKUP`. To use the same provider from a local Alpha agent, set `ALPHA_WEATHER_BASE_URL` to that loopback origin in the agent process. Stop the provider with Ctrl+C.
 
 ## Operating Alpha
 
@@ -1513,29 +1537,4 @@ the unsent synthetic draft after closing the sheet. SMS read, SMS send
 and Contacts accesses were denied throughout.
 
 With signed Core from `40ade956fd` and native Messages from `163981e5e6`,
-Ask Alpha described a filtered list and pressed **Start chat**. It filled
-**Recipient** and **Phone number** in the mounted **New conversation**
-editor. Declining the **Message (optional)** review left the field empty.
-Approving it filled the exact synthetic draft. **Cancel** returned to the
-same filtered list. Descriptions withheld the field values, and SMS and
-Contacts access stayed denied.
-
-With those APKs, **Open conversation in position 1** opened an already
-read synthetic SMS. Ask Alpha described **Back**, **Text message** and
-**Attach**, keeping the sender and message private. Declining the reply
-review left the field empty, and approving it filled the exact unsent
-draft. Reviewed **Back** discarded the draft and restored the same list.
-The lab verified the SMS record and default SMS app were unchanged,
-restored the read grant, and kept send permission denied.
-
-With signed native Phone and Core from `a1735f723e`, Ask Alpha described
-the open **Contact details** sheet without sharing the contact's name or
-number. In the same conversation, **Press Close contact details** returned
-**Done.** Android showed the same Contacts search and matching synthetic
-row after the sheet closed. Contacts and call permissions were denied.
-
-With signed native Phone and Core from `a33de18dba`, Ask Alpha opened
-**Open contact in position 2** in a filtered list and **Open favorite
-contact in position 1** with the filter cleared. Both opened the same
-synthetic card. **Close contact details** restored the originating list
-each time. The lab verified both provider record
+Ask Alpha descri

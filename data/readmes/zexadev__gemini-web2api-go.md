@@ -385,6 +385,7 @@ Claude Code / Cursor 这类 MCP 客户端直接调用。
 | `gemini-4-argon-thinking` | Carbon 开扩展思考。**目前拿到的是普通档**：让 Carbon 不卡住的那个请求参数会关掉思考档，两者暂时不能兼得。**要付费/Ultra 号 cookie** |
 | `gemini-4-argon-thinking-medium` | Carbon 的中等思考档（上游 Medium，不带 `reasoning_content`），**要付费/Ultra 号 cookie**（请求里同样带着上一条说的参数，中档还生不生效没验证）|
 | `gemini-image` | 生图（Nano Banana），产物 base64，**要配 cookie** |
+| `gemini-gif` | 动图（GIF，640×360，异步约 30-60 秒），产物 base64，**要配 cookie**（只在付费号上测过）|
 | `gemini-music` | 音乐（Lyria，约 30 秒），产物 base64，**要配 cookie** |
 | `gemini-canvas` | 画布，生成交互 HTML 文档（内联返回 ```html 块），**要配 cookie** |
 | `gemini-video` | 生视频（异步，几十秒~几分钟），产物 base64 MP4，**要 Pro/付费号**；免费号被上游内容政策拒 |
@@ -403,6 +404,20 @@ Hydrogen 仅提供网页端普通档和扩展/High 档，不提供官方 API 的
 不是额外的模型。服务端回报的名字会带 `High`（如 `4 Hydrogen High`，上游早期叫 `Extended`），
 思考链明显变长。
 **只在登录态生效**：匿名请求带上这个开关会被服务端静默忽略，所以没 cookie 时不暴露。
+
+**也可以不换模型名，用客户端自带的思考强度参数切**：`/v1/chat/completions` 的 `reasoning_effort`、`/v1/responses` 的
+`reasoning.effort`、Gemini 原生接口的 `generationConfig.thinkingConfig.thinkingLevel` / `thinkingBudget`。
+
+| 参数值 | 效果 |
+|---|---|
+| `none` / `minimal` / `low`，`thinkingBudget: 0` | 用普通版（请求的是 `-thinking` 名也切回普通版） |
+| `high` / `xhigh`，`thinkingBudget` 为正数 | 用 `-thinking` 版 |
+| `medium`、没传、`thinkingBudget: -1` | 不改，按模型名 |
+
+`medium` 不映射到上游的中档：它是 OpenAI 的默认值，有的客户端什么都没选也会发；中档在 Hydrogen 上也还没验证。
+没有 `-thinking` 版的模型（如 `gemini-4-carbon`、媒体模型）和匿名请求会忽略这些参数。返回的 `model` 仍是请求里写的名字。
+Neon / Carbon 传 `high` 目前跟用 `-thinking` 名一样，拿到的是普通档（原因见下文「能用 Gemini 4 Carbon（原 4 Argon）吗？」）。
+Codex CLI 对这类模型名默认不带 effort，只有在配置里设了 `model_reasoning_effort` 才会带上。
 
 旧的 `gemini-3.5-flash`、`gemini-3.5-flash-thinking`、
 `gemini-3.5-flash-thinking-lite`、`gemini-auto`、`gemini-flash-lite` **已移除**
@@ -445,7 +460,7 @@ I've successfully defined..."
 要登录的模型匿名时被静默降级成 3.5 Flash-Lite，所以干脆不暴露。
 
 挂上 cookie 额外解锁：**4 Hydrogen**、**扩展思考版（`-thinking`）**、**读图 / 读视频**、
-**更长的上下文**（超长对话自动转成文本附件发，见下文），以及 **生图（`gemini-image`）**、
+**更长的上下文**（超长对话自动转成文本附件发，见下文），以及 **生图（`gemini-image`）**、**动图（`gemini-gif`）**、
 **音乐（`gemini-music`）**、**画布（`gemini-canvas`）**、**生视频（`gemini-video`，要 Pro 号）**。
 
 深度研究仍**未实现**（多步异步流程）。管理面板的「实际模型」列会把服务端实际用了哪个
@@ -475,6 +490,22 @@ curl http://127.0.0.1:8083/v1/chat/completions \
 约 3-4.5MB）；**普通号**拿不到放大，但拿到的是没被重新压缩的原始文件（尺寸不变，约 0.8MB，
 默认那张约 0.2MB）。每张图多一次请求，返回体积大几倍。取不到就退回默认那张，不会重新生成。
 
+**动图**：`gemini-gif` 出 GIF（640×360，几十帧，1-5MB），用法跟 `gemini-image` 一样，user 消息里写要画什么；
+消息里带一张图，就是让这张图动起来。返回的是 `![image](data:image/gif;base64,…)`。上游是异步生成的，一次要
+30-60 秒。只在付费号上测过，免费号能不能出没验证。`gemini-image` 的提示词里写了
+「GIF / 动图」时，上游也会改出动图，同样能取回；但开着临时对话（`temporary_chat`）时取不回，会直接报错，要动图请用
+`gemini-gif`。
+
+**上游出错时换模型出图**：Google 那边出故障时，`gemini-image` 会成批回「I encountered an error doing what you asked…」
+这类出错话术（上游回报的模型还是 4 Hydrogen，没走到生图那一步），重试也救不回来。在「设置」里填上
+**生图出错时改用**（`image_fallback_models`，逗号分隔，如 `gemini-4-carbon,gemini-4-neon`）后，遇到这种情况会按顺序
+改用这些文本模型、在提示词前加 `Generate an image: ` 再发一次，由上游自己切到 Nano Banana 出图，返回格式跟
+`gemini-image` 一样（多一段 `reasoning_content`）。只在付费号上换，并固定用刚才出错的那个号（免费号请求 Carbon / Neon
+实际给的是 Hydrogen）；拒答、动图、已经开始往客户端输出的请求都不换；换过去回了文字却没出图，也算失败、接着换下一个。
+每换一次多等约一分钟，多扣一条该模型的额度。默认留空（不换）。依据是 #134 提报人的实测（故障时段请求 Carbon 直接要图，
+10/10 出图）。真实的上游出错没法按需造出来；换模型这一步在 Ultra 号上实测过：纯文字、带参考图各一次，都出了图
+（45 / 65 秒），带参考图时是按原图改的。
+
 **多轮上下文默认是把 `messages` 拼成单个 prompt 发的**（打开「设置」里的服务端多轮续接
 `multi_turn` 后，认出是续接就只发新增消息、历史留在服务端，见[配置](#配置)）。拼接的代价是每轮重发全部历史，于是撞上
 单次输入的长度墙：**约 13 万 UTF-8 字节**，超了上游**从尾部静默截断且不报错**——而最新
@@ -503,6 +534,7 @@ curl http://127.0.0.1:8083/v1/chat/completions \
 | 自动删会话（`auto_delete_conversation`） | 默认关。开启后每次出完结果自动删掉 gemini.google.com 上留下的这条会话，免得登录账号里堆一堆。只登录态生效，异步 best-effort、删失败不影响响应。 |
 | 临时对话（`temporary_chat`） | 默认关。开启后走 Gemini 网页端原生「临时对话」：会话压根不进账号的会话列表、不用于模型训练，比「自动删会话」更干净，还省掉那次删除请求。只登录态有意义；开了「服务端多轮续接」时自动不生效（临时对话不留列表，多轮要靠服务端留会话）。视频和音乐例外：临时对话的会话查不到历史，而它们的产物只能从历史里取，所以这两种照常建会话，取回产物后自动删掉。 |
 | 生图下载原图/放大（`image_upscale`） | 默认关。开启后照网页「下载」按钮取生成的图：Ultra 号放大到宽高各 2 倍，普通号拿到未重新压缩的原始文件。每张图多一次请求；取不到就退回默认那张。见上文「生图 / 音乐」。 |
+| 生图出错时改用（`image_fallback_models`） | 默认空（不换）。`gemini-image` 回出错话术、重试也失败时，按顺序改用这些文本模型出图，逗号分隔，如 `gemini-4-carbon,gemini-4-neon`。只在付费号上、用同一个号换；拒答和动图不换。见上文「生图 / 音乐」。 |
 | 匿名优先（`anon_first`） | 默认关。开启后不需要登录态能力的请求（纯文本、非思考、无工具、不带图）走匿名、不占用 cookie 账号，省账号额度；用到 4 Hydrogen / 4 Neon / 4 Carbon / 扩展思考 / 生图 / 传文件这些才挑号。关掉则只要池里有号就一律用号。 |
 | 严格模型校验（`strict_model`） | 默认关。账号某一档额度用完时，上游不报错，而是静默换成更弱的模型照样回 200。开启后，服务端自报的模型跟请求的不一致就不把降级回答当成功：换下一个号重试，全池都被降级就回 `429 insufficient_quota`（`code: model_downgraded`，带 `Retry-After`）。流式在吐出第一个字之前就判断，不会先吐一半再报错。媒体模型（生图/音乐/视频/画布）不参与判断。 |
 | 降级冷却（`strict_model_cooldown_min`） | 配合严格模型校验：被降级的号在这个模型上歇多久再用，默认 300 分钟（网页端用量按 5 小时窗口算）。降级时会顺带查一次账号用量，5 小时或每周额度确实用完的，改成冷却到额度重置时间。0 = 不记，每次请求都重新试。 |
@@ -573,7 +605,7 @@ Cookie 池（按 URL、cookie 内容去重），之后一律从面板管理。�
 ## Cookie（可选）
 
 挂 Google 账号 cookie 后请求走登录态，多出来的能力是 **4 Hydrogen + 思考链**
-（见上文「思考链」一节）、**读图 / 读视频**、**生图（`gemini-image`）/ 音乐（`gemini-music`）
+（见上文「思考链」一节）、**读图 / 读视频**、**生图（`gemini-image`）/ 动图（`gemini-gif`）/ 音乐（`gemini-music`）
 / 画布（`gemini-canvas`）/ 生视频（`gemini-video`，要 Pro 号）**。免费账号实测
 请求 Flash 路由回报的就是 `4 Hydrogen`。
 
@@ -772,6 +804,7 @@ internal/app/              全部实现
   conversation.go          服务端多轮续接（multi_turn）：匹配历史前缀，只发新增消息
   media.go                 生图 / 音乐 / 画布 / 视频：工具位 + 产物抽取与下载
   image_upscale.go         生图下载原图/放大（rpc c8o8Fe，开关 image_upscale）
+  image_fallback.go        生图上游出错时改用文本模型出图（开关 image_fallback_models）
   search.go                联网搜索引用来源抽取
   strict_model.go          严格模型校验：识别静默降级、按（账号, 模型）冷却
   xsrf.go                  带 cookie 时必需的 XSRF token：抓取 + 按 cookie 缓存 + 过期自愈
@@ -812,7 +845,7 @@ docker-compose.yml         单容器，默认拉 ghcr 镜像，sqlite 挂 volume
 ## 限制
 
 - **单 IP 上限**：突发地打，实测 **80-180 次请求**后被重定向到 sorry 页（连接复用能多打约 60%：并发 10 时复用 172/177、每次新建 106/109）。但**平缓打几乎打不满**——静态 IP 上 10 次/分钟连打 800 次没被拦。默认 `per_ip_rph=80` 取的是区间下沿 → 要放大产能配代理池，或按低速率跑并调高限额
-- **登录态功能**：生图（`gemini-image`）、音乐（`gemini-music`）、画布（`gemini-canvas`）、生视频（`gemini-video`，只有 Pro 号——免费号被内容政策拒）已实现；深度研究没实现（多步异步流程）
+- **登录态功能**：生图（`gemini-image`）、动图（`gemini-gif`）、音乐（`gemini-music`）、画布（`gemini-canvas`）、生视频（`gemini-video`，只有 Pro 号——免费号被内容政策拒）已实现；深度研究没实现（多步异步流程）
 - **Function calling**：prompt 级实现，模型不一定每次都按格式返回（OpenAI 真协议层我们做不到）
 - **多模态**：读图/读视频要挂 cookie；生图/音乐/画布/生视频挂 cookie 可用，其中生视频还要 Pro/付费号
 - **长上下文有两堵墙**：请求体约 13 万字节、附件约 16 万字节（后者是模型能看到的内容**总量**，切成多份附件不涨额度）。挂 cookie 只能把可用长度从 13 万提到约 16 万，真正的长对话仍需客户端自己压缩

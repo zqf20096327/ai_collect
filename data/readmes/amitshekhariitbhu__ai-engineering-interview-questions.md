@@ -336,7 +336,7 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
 - What is the role of metadata filtering in RAG systems?
   - Answer: [How does a Vector Database work?](https://outcomeschool.com/blog/how-does-a-vector-database-work)
 - Compare RAG vs fine-tuning. When would you use each?
-  - Answer: Explained in this video: [AI Engineering Explained: LLM, RAG, MCP, Agent, Fine-Tuning, Quantization](https://www.youtube.com/watch?v=lnfWvX66FUk)
+  - Answer: Explained in this video: [AI Engineering Explained: LLM, RAG, MCP, Agent, Fine-Tuning, Quantization](https://www.youtube.com/watch?v=lnfWvX66FUk) and [RAG vs Fine-Tuning](https://outcomeschool.com/blog/rag-vs-fine-tuning)
 - Long context windows keep getting cheaper. When should you use retrieval (RAG) vs putting everything in the context window?
   - Answer: [The Lost in the Middle Problem in LLMs](https://outcomeschool.com/blog/lost-in-the-middle-problem-in-llms)
 - What is query transformation in RAG (HyDE, query decomposition, step-back prompting)?
@@ -365,7 +365,9 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
 ### AI Agents and Agentic Systems
 
 - What is an AI agent, and how does it differ from a simple LLM call?
-  - Answer: Explained in this video: [AI Engineering Explained: LLM, RAG, MCP, Agent, Fine-Tuning, Quantization](https://www.youtube.com/watch?v=lnfWvX66FUk) and [AI Agent Explained](https://outcomeschool.com/blog/ai-agent)
+  - Answer: Explained in this video: [AI Engineering Explained: LLM, RAG, MCP, Agent, Fine-Tuning, Quantization](https://www.youtube.com/watch?v=lnfWvX66FUk), [AI Agent Explained](https://outcomeschool.com/blog/ai-agent) and [LLM vs AI Agent](https://outcomeschool.com/blog/llm-vs-ai-agent)
+- What is Agentic AI, and how is it different from Generative AI?
+  - Answer: [What is Agentic AI? Agentic AI vs Generative AI Explained](https://outcomeschool.com/blog/agentic-ai-vs-generative-ai)
 - AI Agent Memory
   - Answer: [AI Agent Memory](https://outcomeschool.com/blog/ai-agent-memory)
 - Harness Engineering in AI
@@ -391,6 +393,8 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
   - Answer: Explained in this video: [AI Engineering Explained: LLM, RAG, MCP, Agent, Fine-Tuning, Quantization](https://www.youtube.com/watch?v=lnfWvX66FUk) and [What is MCP (Model Context Protocol)?](https://outcomeschool.com/blog/what-is-mcp-model-context-protocol)
 - How does MCP differ from traditional function calling?
   - Answer: [What is MCP (Model Context Protocol)?](https://outcomeschool.com/blog/what-is-mcp-model-context-protocol) and [How does Function Calling work in LLMs?](https://outcomeschool.com/blog/how-does-function-calling-work-in-llms)
+- What is the difference between MCP and an API?
+  - Answer: [MCP vs API](https://outcomeschool.com/blog/mcp-vs-api)
 - What is the A2A (Agent-to-Agent) Protocol, and how is it different from MCP?
   - Answer: [How does the Agent-to-Agent (A2A) Protocol work?](https://outcomeschool.com/blog/agent-to-agent-protocol-a2a)
 - What are AI SubAgents?

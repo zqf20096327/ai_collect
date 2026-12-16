@@ -22,7 +22,7 @@ Rove is an agentic development environment (ADE) for your terminal. [Claude Code
 </p>
 
 <p align="center">
-  <img src="docs/assets/demo-landing.gif" alt="Rove demo, six scenes: one agent hands parts of a job to Claude Code and Codex and merges their reports; a live preview; a session switched to Codex when Claude hits its usage limit; sessions on remote machines and in a sandbox; a scheduled run; and two agents side by side, one writing a fix and one reviewing it." />
+  <img src="docs/assets/demo-landing.gif" alt="A tour of Rove in ten short scenes. A bot hands work to Claude Code and Codex, an app runs in a live preview, a session moves to Codex when Claude runs out of usage, agents run on a remote machine and in a sandbox, a bot answers messages from a phone, an agent builds a mod and a new theme, a routine runs on schedule, one agent reviews another's fix, and the inbox shows what needs your attention." />
 </p>
 
 ## Quick start
@@ -69,7 +69,7 @@ The terminal, the desktop app, a browser and your phone all talk to the same Rov
 | Terminal | `rove` |
 | Browser | `rove --web`, then open the link it prints ([Web](./docs/WEB.md)) |
 | Desktop app | [Download](./docs/DESKTOP.md#download) for macOS, Windows or Linux; it offers to install Rove if you don't have it |
-| Phone | Settings → Connectors → Phone in the web page shows a QR code; scan it with the [iOS](./docs/IOS.md) or [Android](./docs/ANDROID.md) app |
+| Phone | **Connectors → Other devices** in the web page shows a QR code; scan it with the [iOS](./docs/IOS.md) or [Android](./docs/ANDROID.md) app |
 | Chat apps | Message your agent from [WeChat](./docs/WEIXIN.md) or [Lark](./docs/LARK.md) |
 
 How the processes fit together: [Architecture](./docs/ARCHITECTURE.md). What is planned: [Roadmap](./docs/ROADMAP.md).

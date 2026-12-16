@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Last Updated](https://img.shields.io/badge/Last%20Updated-December%2015%2C%202026-blue.svg)](#)
-[![Resources](https://img.shields.io/badge/Resources-1510%2B-orange.svg)](#)
+[![Resources](https://img.shields.io/badge/Resources-1530%2B-orange.svg)](#)
 [![Categories](https://img.shields.io/badge/Categories-38-purple.svg)](#)
 [![Audited](https://img.shields.io/badge/Spam_Audited-2026--12--15-success.svg)](#️-status-legend)
 [![Chinese](https://img.shields.io/badge/Lang-中文-red.svg)](README.zh-CN.md)
@@ -62,26 +62,26 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 | Category | Description | Count |
 |----------|-------------|-------|
 | [🧠 Foundation Models](#-foundation-models-2026) | Latest LLMs from OpenAI, Anthropic, Google, Meta, and 22+ providers | 320+ |
-| [🎨 Multimodal & Generative AI](#-multimodal--generative-ai) | Image, video, audio, and music generation | 90+ |
+| [🎨 Multimodal & Generative AI](#-multimodal--generative-ai) | Image, video, audio, and music generation | 95+ |
 | [🔗 Agent Protocols](#-agent-protocols--standards) | MCP, A2A, and interoperability standards | 40+ |
 | [🏗️ Agent Frameworks](#️-agent-frameworks) | Libraries for building autonomous AI agents | 65+ |
 | [🛠️ Agent IDEs & Visual Builders](#️-agent-ides--visual-builders) | Visual / low-code environments for designing agent flows | 10+ |
 | [🧠 Agent Memory](#-agent-memory) | Persistent memory and context management | 25+ |
 | [🔌 Tool & API Integration](#-tool--api-integration) | Connecting agents to external services | 30+ |
 | [💱 Agent Economy & Marketplaces](#-agent-economy--marketplaces) | Where agents pay, get paid, and discover services | 10+ |
-| [🧪 Sandboxing & Compute Isolation](#-agent-sandboxing--compute-isolation) | Secure runtimes for agent-generated code | 10+ |
+| [🧪 Sandboxing & Compute Isolation](#-agent-sandboxing--compute-isolation) | Secure runtimes for agent-generated code | 15+ |
 | [🛡️ Agent Security](#️-agent-security) | Prompt injection defense and guardrails | 70+ |
 | [🔍 RAG & Knowledge](#-rag--knowledge) | Retrieval-augmented generation systems | 20+ |
 | [⚙️ Local LLM Runtimes](#️-local-llm-runtimes--inference-serving) | Open-weight runtimes and serving engines | 25+ |
 | [🚦 LLM Gateways](#-llm-gateways-routing--cost-control) | Gateways, routing and spend limits | 15+ |
-| [🎯 Fine-tuning & Agent RL](#-fine-tuning-post-training--agent-rl) | Fine-tuning, post-training and agent RL | 15+ |
+| [🎯 Fine-tuning & Agent RL](#-fine-tuning-post-training--agent-rl) | Fine-tuning, post-training and agent RL | 20+ |
 | [🧩 Prompt Programming](#-prompt-programming--structured-output) | Prompt languages and JSON Schema output | 20+ |
 | [📄 Document AI & OCR](#-document-ai-ocr--parsing) | PDF, OCR and document parsers | 10+ |
 | [🕸️ Web Search & Crawl APIs](#️-web-search-crawling--data-apis-for-agents) | Search, crawl and page-text APIs | 15+ |
 | [💻 Coding Agents](#-coding-agents) | AI-powered software engineering | 75+ |
 | [🤖 Physical AI](#-physical-ai--embodied-agents) | Humanoid robots, embodied AI, industrial automation | 65+ |
 | [🎮 Simulation & World Models](#-agent-simulation--world-models) | Sim environments for training and stress-testing agents | 20+ |
-| [📊 Benchmarks](#-benchmarks--leaderboards) | Leaderboards tracking frontier capability | 45+ |
+| [📊 Benchmarks](#-benchmarks--leaderboards) | Leaderboards tracking frontier capability | 50+ |
 | [🖥️ Computer Use](#️-computer-use--desktop-agents) | Desktop automation and OS-level control | 20+ |
 | [🌐 Browser & Web Agents](#-browser--web-agents) | Agents that drive real browsers | 25+ |
 | [🗣️ Voice & Multimodal Agents](#️-voice--multimodal-agents) | Voice-enabled conversational AI | 25+ |
@@ -98,7 +98,7 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 | [📊 Evaluation & Observability](#-agent-evaluation--observability) | Testing, monitoring, and benchmarking | 35+ |
 | [🔬 AI Research Tools](#-ai-research-tools) | Tools for AI/ML research and experimentation | 20+ |
 | [📚 Learning Resources](#-learning-resources) | Papers, courses, and tutorials | 35+ |
-| [🇨🇳 Chinese AI Ecosystem](#-chinese-ai-ecosystem) | Major projects from China-based teams | 45+ |
+| [🇨🇳 Chinese AI Ecosystem](#-chinese-ai-ecosystem) | Major projects from China-based teams | 50+ |
 | [📝 Compare](#-compare--side-by-side-tables) | Side-by-side comparison tables | — |
 | [🗺️ Scenario Guide](#️-scenario-guide--what-should-i-use-for) | Curated scenario-to-tool mappings | 117 |
 | [📋 Stack Recipes](#-stack-recipes--curated-tool-combinations) | Curated multi-tool combinations | 23 |
@@ -310,7 +310,7 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 - [Sakana AI Applied Research Lab](https://sakana.ai/applied-research-lab/) - 🆕 **November 24, 2026**. Tokyo lab applying Sakana's multi-agent and evolutionary AI research to real-world systems (starting with Computational Finance & Economics); separately, Sakana outlined its sovereign *Sawara Small* model roadmap (pre-training started late 2026, weights targeted for spring 2027 — not yet released).
 - [Sakana Namazu](https://console.sakana.ai/models) - Japanese-specialized LLM exposed as `sakana-namazu-v1.0`; the `sakana-namazu` alias follows the current release. On **November 25, 2026**, Sakana AI introduced **[Sakana Namazu Small](https://sakana.ai/namazu-small/)**, a 30B Japanese reasoning model built via continual pretraining and post-training on NVIDIA Nemotron 3 Nano under METI/NEDO GENIAC (on-premises deployment planned; benchmarks vendor-reported); on **December 2, 2026**, the free official **[Sakana AI mobile app](https://sakana.ai/sakana-ai-app/)** launched on iOS and Android across 8 countries/regions (Japan, US, Canada, Australia, New Zealand, Taiwan, South Korea, Singapore) exposing Sakana Chat (`Sakana Fugu` and `Sakana Namazu`).
 - [Sakana RL Conductor](https://venturebeat.com/orchestration/how-sakana-trained-a-7b-model-to-orchestrate-gpt-5-claude-sonnet-4-and-gemini-2-5-pro) - **Paper April 27, 2026; Fugu beta late-April / early-May 2026**. 7B RL-trained orchestrator (built on Qwen2.5-7B) that routes subtasks between GPT-5, Claude Sonnet 4, Gemini 2.5 Pro, etc. SOTA on LiveCodeBench (83.9%) and GPQA-Diamond (87.5%) at ~1.8K tokens/query — roughly 6× cheaper than other multi-agent ensembles.
-- [Sakana Fugu / Fugu Ultra](https://console.sakana.ai/models) - Model orchestration API with `fugu`, `fugu-ultra-v1.1` and pay-as-you-go `fugu-cyber-v1.0`, supporting OpenAI-compatible Responses and Anthropic-compatible Messages. On **December 11, 2026**, Sakana AI and Hitachi announced a [strategic alliance](https://sakana.ai/hitachi-sakanaai/) pairing `Sakana Fugu Cyber` with Hitachi OT expertise (with human expert sign-off) for Physical AI cybersecurity across railways, energy and manufacturing, and validating Japan-developed small model `Sakana Sawara` (planned spring 2027) for sovereign AI.
+- [Sakana Fugu / Fugu Ultra](https://console.sakana.ai/models) - Model orchestration API with `fugu`, `fugu-ultra-v1.1` and pay-as-you-go `fugu-cyber-v1.0`, supporting OpenAI-compatible Responses and Anthropic-compatible Messages. On **December 11, 2026**, Sakana AI and Hitachi announced a [strategic alliance](https://sakana.ai/hitachi-sakanaai/) pairing `Sakana Fugu Cyber` with Hitachi OT expertise (with human expert sign-off) for Physical AI cybersecurity across railways, energy and manufacturing, and validating Japan-developed small model `Sakana Sawara` (planned spring 2027) for sovereign AI. On **December 15, 2026**, Sakana AI launched **[Fugu Max v2](https://sakana.ai/sakana-code-release/)** (GA API at **$1.00 input / $4.50 output / $0.10 cached** per 1M tokens) as its next-generation multi-model orchestration model and the default backend for Sakana Code.
 
 ### Preferred Networks (PLaMo)
 
@@ -442,5 +442,4 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 - [MAI Cyber 2 Flash](https://microsoft.ai/news/introducing-mai-cyber-2-flash/) - 🆕 **November 17, 2026 (Microsoft Ignite 2026)**. Proprietary specialist cybersecurity model superseding `MAI-Cyber-1-Flash` across Microsoft security products; Microsoft reports 92.3% on CyberGym-E2E vs GPT-6 Astra's 91.5% at <2% of per-task cost (vendor-reported).
 - [MAI Realtime 1](https://microsoft.ai/news/introducing-mai-realtime-1/) - 🆕 **November 17, 2026 (Microsoft Ignite 2026)**. Microsoft AI's first proprietary speech-to-speech realtime voice model for enterprise conversational apps, starting at **$0.01 per audio minute** (vendor-reported Big Bench Audio and Tau-Voice gains over GPT Realtime 2.1).
 - [MAI Image 2.7 & MAI Image 2.7 Flash (+ Canvas)](https://microsoft.ai/news/introducing-mai-image-2-7/) - 🆕 **November 17, 2026 (Microsoft Ignite 2026)**. Proprietary image generation and editing models in public preview on Microsoft Foundry (~**$35 per 1,000 images**), superseding `MAI-Image-2.6` alongside the interactive **Canvas** editing workspace powered by `MAI Image 2.7 Flash`.
-- [MAI-Transcribe-2-Streaming](https://microsoft.ai/news/our-first-streaming-transcription-model/) - 🆕 **October 1, 2026**. Microsoft's first streaming speech-recognition model: 60 languages with continuous language detection and first partial transcripts in about 100 ms; offered in Microsoft Foundry, MAI Playground, Vercel and Azure Voice Live at an introductory $0.54 per audio hour through year-end.
-- 
+- [MAI-Transcribe-2-Streaming](https://microsoft.ai/news/our-first-streaming-transcription-model/) - 🆕 **October 1, 2026**. Microsoft's 

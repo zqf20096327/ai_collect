@@ -35,7 +35,7 @@ that you and they both use, and bees on all your machines join one hive.
 
 - **Every coding agent in one workspace:** Claude Code, Codex, Antigravity, Grok, Muse and OpenCode run as sessions with live terminal windows; close a window and the agent keeps working.
 - **Agents drive agents:** a scoped MCP server lets any agent open other agents' sessions, send them work, wait for results and talk on durable threads.
-- **Bring your own MCP client:** `bee mcp connect --name "Terminal Claude"` pairs a client through **Needs you** and prints Claude Code and Codex configuration once; **Agents → MCP clients → Revoke** cuts access.
+- **Bring your own MCP client:** in the folder of a running Bee in this machine's hive (`bee hive init`), `bee mcp connect --name "Terminal Claude"` pairs a client through **Needs you** and prints Claude Code and Codex stdio configuration once (`bee mcp serve` bridges the client to the folder's node, so the configuration names no port); **Agents → MCP clients → Revoke** cuts access.
 - **Apps built on demand:** ask in plain words and an agent builds a real Wippy application: a terminal UI for you, tools for agents, its own SQLite database with migrations, and Lua tests it runs inside Bee.
 - **One approval, exact permissions:** an app asks for only what it needs, such as a database, agent tools, one HTTP origin or one command in a folder; **Needs you** shows what it can do and what data it changes, and nothing is decided twice.
 - **Library:** apps and drivers your agents made, versions other bees share and Hub packages in one place, with updates, history, going back and removing while keeping data.
@@ -98,6 +98,7 @@ maximizes, **Ctrl+W** closes the focused app, **Ctrl+Q** leaves the desktop.
 | `bee hive init` | Join every Bee node on this machine into one hive |
 | `bee hive invite` | Print a token that joins another machine to this hive; it is single use and valid ten minutes to join, and a joined machine stays in the hive. Keep it running until the other machine joins |
 | `bee hive join TOKEN` | Join this machine to the hive the token names; bees already running restart themselves into it |
+| `bee hive rename NAME` | Name this machine in its hive; it starts as the host name, a taken name gets a `-2` suffix, and the Bees window renames it with `M` |
 | `bee help` | Show the commands |
 | `bee gov revert OWNER` | Restore an installed application's previous version from the command line |
 

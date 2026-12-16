@@ -10,7 +10,7 @@ Use it for decisions, architecture, conventions and repeatable workflows that wo
 
 ## Install
 
-This README describes Encephalon 0.7.0. For earlier releases, use the documentation at the matching Git tag. The linked main-branch contract tracks current development.
+This README describes Encephalon 0.8.0. For earlier releases, use the documentation at the matching Git tag. The linked main-branch contract tracks current development.
 
 Use Node.js **24.22.1 or later** on Linux, macOS or Windows. Install at the Git repository root, using a package-manager layout that exposes `node_modules/encephalon` there. Workspace-local or ephemeral installations and Yarn Plug'n'Play are unsupported. The installed package has zero runtime dependencies, no installation lifecycle scripts and no Bun requirement.
 
@@ -70,7 +70,7 @@ Parallel pull requests can each supersede, or each start, the same kind and subj
 - A canonical corpus accepts **50,000 records and 128 MiB of record JSON**, with at most **1 MiB per record**.
 - Full, compact and complete gather responses each have an independent **4 MiB** budget. Duplicates count on every occurrence. Oversized results fail instead of being silently truncated.
 
-Use narrower queries, compact search or smaller limits when a response exceeds its budget. The [Public contract](https://github.com/isaachinman/encephalon/blob/main/docs/contract.md) defines all field, payload, corpus, path and response limits and their accounting rules.
+Use narrower queries, compact search or smaller limits when a response exceeds its budget. The [Public contract](https://github.com/marcoappio/encephalon/blob/main/docs/contract.md) defines all field, payload, corpus, path and response limits and their accounting rules.
 
 ## Validate and recover
 
@@ -129,9 +129,9 @@ The upcoming lean runtime retains valid 0.3 canonical records, artifacts and man
 
 ## Contributing
 
-Build and test Encephalon with Bun; runtime consumers use Node. The repository's [contributor checks and performance guide](https://github.com/isaachinman/encephalon/blob/main/docs/performance.md#contributor-checks) lists local commands, CI selection, exact-candidate handling and the manual publication boundary.
+Build and test Encephalon with Bun; runtime consumers use Node. The repository's [contributor checks and performance guide](https://github.com/marcoappio/encephalon/blob/main/docs/performance.md#contributor-checks) lists local commands, CI selection, exact-candidate handling and the manual publication boundary.
 
-The [Public contract](https://github.com/isaachinman/encephalon/blob/main/docs/contract.md) is the normative behaviour reference. The [Changelog](https://github.com/isaachinman/encephalon/blob/main/CHANGELOG.md) preserves release history. Historical designs and old benchmark reports are retained as immutable Encephalon artifacts, not current requirements.
+The [Public contract](https://github.com/marcoappio/encephalon/blob/main/docs/contract.md) is the normative behaviour reference. The [Changelog](https://github.com/marcoappio/encephalon/blob/main/CHANGELOG.md) preserves release history. Historical designs and old benchmark reports are retained as immutable Encephalon artifacts, not current requirements.
 
 ## Licence
 

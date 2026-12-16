@@ -448,6 +448,7 @@ This course dives deep into sequence modeling techniques for Natural Language Pr
 - **[Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 3 - LLM training](https://youtu.be/S3bCDcJhz4s?si=p9qNfNDL1JDFzaTA)** - FREE
 - **[Reinforcement Learning with LLMs](https://www.youtube.com/watch?v=3Vaj0Oka_t4)** - FREE
 - **[Biology of a Large Language Model](https://youtu.be/vRQs7qfIDaU?si=ykPX7eZTW1BFYXI_)** - FREE
+- **[How to Run an LLM Locally to Interact with Your Documents](https://www.freecodecamp.org/news/run-an-llm-locally-to-interact-with-your-documents/?fbclid=IwY2xjawWNw2JleHRuA2FlbQIxMABwZG9mAWJyaWQRMU9zYU5WeHN6Yzl6c2dyZGJzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfC_zLEBA15ZuIu3n0hyVhs0IDVGZh0hun-2DWh7rxQJhTi-B9eth4Kujack4_aem_fdB6cKamB9WX5GjXO6fI2Q_)** - FREE
 - **[10 Hugging Face Models Worth Knowing in 2026](https://www.kdnuggets.com/10-hugging-face-models-worth-knowing-in-2026?fbclid=IwY2xjawV_xENleHRuA2FlbQIxMQBwZG9mAXNydGMGYXBwX2lkEDIyMjAzOTE3ODgyMDA4OTIAAR-FuEs8WXMZuBqeE5ofehxEn0Ed-CZUjJan_s1mvPFdBcVjygjou4QTdwQrVQ_aem_1oIrypP1gBWNwDehURkGWQ_)** - FREE
 #### Road Map 
 - **[Best LLMs cheatsheet](https://substack.com/@analyticalrohit/note/c-271591664?r=f2squ)** - FREE
@@ -521,8 +522,3 @@ This course dives deep into sequence modeling techniques for Natural Language Pr
   |**🌐1-FastText**| |[![Colab icon](https://img.shields.io/badge/Colab-Open-blue.svg?logo=colab&logoColor=white)](https://github.com/hussain0048/Natural-language-processing/blob/main/Natural_Language_Processing.ipynb)|---|---|
  |**✅3-What Are Word Embeddings?**| [**1**](https://youtu.be/hVM8qGRTaOA?si=W57t170sR0rHuO6w)[-2](https://drive.google.com/file/d/1RYwh5O6AV2-r0WCWGTWeDpm2Wrf5eyKh/view?usp=sharing)[-3](https://youtu.be/cDmCjvU_umM?si=btcdx5s-S75Rp13B)|[![Colab icon](https://img.shields.io/badge/Colab-Open-blue.svg?logo=colab&logoColor=white)](https://github.com/hussain0048/Natural-language-processing/blob/main/Natural_Language_Processing.ipynb)|[1](https://github.com/dr-mushtaq/natural-language-processing-projects-python/blob/main/Understanding%20Large%20Language%20Model/What%20Are%20Word%20Embedding.m)|
  | ✅**2-Using Word Embeddings**| [1](https://drive.google.com/file/d/1eru0hAGpGZXcTpveXWad9RLXFS_GYxoa/view?usp=sharing)[-2](https://youtu.be/VXMD62LlaBU?si=vA5EcSLvP4lJELPZ)| [![Colab icon](https://img.shields.io/badge/Colab-Open-blue.svg?logo=colab&logoColor=white)](https://github.com/hussain0048/Deep-Learning/blob/master/Deep_Learning.ipynb) |
- |**🌐1-Parallel Processing**| |[![Colab icon](https://img.shields.io/badge/Colab-Open-blue.svg?logo=colab&logoColor=white)](https://github.com/hussain0048/Natural-language-processing/blob/main/Natural_Language_Processing.ipynb)|---|[]()|
-
- ### Week 2-[**📚Chapter2:Transformers Architecture, Attention Mechanism and Variants**]()
- 
- | Topic Name/Tutorial | V

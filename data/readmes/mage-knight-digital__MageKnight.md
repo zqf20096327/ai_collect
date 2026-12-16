@@ -62,7 +62,7 @@ git config core.hooksPath .githooks
 
 ### 2. Play Locally (Web Client + Rust Server)
 
-Start both the Rust WebSocket server (`mk-server`) and the Vite/React web client in parallel:
+Start both the Rust WebSocket server (`mk-server`) and the Bun/React web client in parallel:
 
 ```bash
 bun run dev
@@ -210,3 +210,5 @@ Contributions, bug reports, rules edge-case reproductions, and AI research exper
 ### Source Code License
 
 All original source code in this repository (Rust engine, TypeScript/React client code, and Python SDK) is released under the **[MIT License](LICENSE)**.
+
+The web client bundles the **IM Fell English SC**, **JetBrains Mono**, and **Spectral** web fonts locally under the **SIL Open Font License 1.1**; full font attributions and license text are in [packages/client/THIRD_PARTY_NOTICES.txt](packages/client/THIRD_PARTY_NOTICES.txt).

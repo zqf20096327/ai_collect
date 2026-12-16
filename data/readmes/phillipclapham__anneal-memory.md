@@ -24,7 +24,7 @@ There is one consolidation method, a rolling rewrite.
 
 A catch-up over several days is several steps in order, each one starting from the file the last one saved. It is never one merged log. After a save, `pending_count` says how many episodes are still waiting; if it is not zero, prepare the next step.
 
-The save checks what the reply answers, never what the file says. It refuses an empty reply, and a reply over the step's limit: 26,000 characters by default, set with `--max-chars` / `max_chars` on `prepare_wrap`, and the save accepts no other limit. It requires the token of the step `prepare_wrap` opened, since without it a save cannot tell which step the reply answers. On a store that requires the baton, a step prepared under the gate must be saved by the session that prepared it, naming that session's id. The baton holder cannot commit another session's step, so a take of the baton does not move an open step. To abandon one, cancel it under its preparing session: `wrap-cancel --wrap-token <token> --session-id <preparing session>`, where the session id is the `wrap_gated_session` that `wrap-status --json` shows. Then prepare again from the new holder. The save reads the open wrap again under its write lock, and refuses the reply if the wrap has changed since the save first read it: its prepare time, the list of episodes frozen into it, its limit, its preparing session, or the memory file. It also refuses if any episode frozen into the wrap was deleted or pruned after prepare, since the reply may carry its content: cancel the wrap and prepare again. Do not reuse a caller-supplied token. A reply written for a wrap that was cancelled and prepared again under the same token cannot be reliably told apart from a reply for the new wrap, because the token is all the save is given. The CHANGELOG says what the checks can and cannot see. The save checks nothing about the content: there is no required section layout and nothing is parsed out of the file. The prompt asks the model to keep what would change how the assistant works with this user or what it should do next, drop what is finished or superseded, and stay under the limit. How the file is organised is the model's call.
+The save checks what the reply answers, never what the file says. It refuses an empty reply, and a reply over the step's limit: 26,000 characters by default, set with `--max-chars` / `max_chars` on `prepare_wrap`, and the save accepts no other limit. It requires the token of the step `prepare_wrap` opened, since without it a save cannot tell which step the reply answers. On a store that requires the baton, a step prepared under the gate must be saved by the session that prepared it, naming that session's id. The baton holder cannot commit another session's step, so a take of the baton does not move an open step. To abandon one, cancel it under its preparing session: `wrap-cancel --wrap-token <token> --prepare-id <its prepare id> --session-id <preparing session>`, where the prepare id is the one that step's prepare returned and `wrap-status` shows, and the session id is the `wrap_gated_session` that `wrap-status --json` shows. A step prepared by a version before 4.2 has no prepare id and is cancelled by its token alone. Then prepare again from the new holder. The save reads the open wrap again under its write lock, and refuses the reply if the wrap has changed since the save first read it: its prepare time, the list of episodes frozen into it, its limit, its preparing session, or the memory file. It also refuses if any episode frozen into the wrap was deleted or pruned after prepare, since the reply may carry its content: cancel the wrap and prepare again. Do not reuse a caller-supplied token. A reply written for a wrap that was cancelled and prepared again under the same token cannot be reliably told apart from a reply for the new wrap when the token is all the save is given. Pass the save the `prepare_id` that the same `prepare_wrap` returned too (CLI: the `Prepare id:` line, `save-continuity --prepare-id`), and it refuses a reply to any other wrap. The CHANGELOG says what the checks can and cannot see. The save checks nothing about the content: there is no required section layout and nothing is parsed out of the file. The prompt asks the model to keep what would change how the assistant works with this user or what it should do next, drop what is finished or superseded, and stay under the limit. How the file is organised is the model's call.
 
 A refused save writes nothing; follow what the refusal says. Every previous version of the file stays in the database (`history` and `diff` show them), so a fact that a rewrite dropped can be found and put back. See [Recovering an older version](#recovering-an-older-version).
 
@@ -56,7 +56,8 @@ while True:
         break
     step = wrap["step"]                # step["system"], step["user"], step["prompt"]
     reply = run_model(step["system"], step["user"])   # your model call, fresh context
-    saved = validated_save_continuity(store, reply, wrap_token=wrap["wrap_token"])
+    saved = validated_save_continuity(store, reply, wrap_token=wrap["wrap_token"],
+                                      prepare_id=wrap["prepare_id"])  # prepare_id: 4.2 or later
     if saved["pending_count"] == 0:
         break
 
@@ -80,10 +81,11 @@ anneal-memory search "database"
 anneal-memory baton claim me
 
 anneal-memory prepare-wrap --session-id me
-# Prints "Wrap token: <hex>" and the prompt. Keep that token with the prompt, run
-# the prompt in a fresh context, write the model's whole reply to memory.md, then:
+# Prints "Wrap token: <hex>", "Prepare id: <hex>" (4.2 or later) and the prompt. Keep
+# both with the prompt, run it in a fresh context, write the model's whole reply to memory.md, then:
 WRAP_TOKEN=paste-the-token-here
-anneal-memory save-continuity memory.md --session-id me --wrap-token "$WRAP_TOKEN"
+PREPARE_ID=paste-the-prepare-id-here
+anneal-memory save-continuity memory.md --session-id me --wrap-token "$WRAP_TOKEN" --prepare-id "$PREPARE_ID"
 
 anneal-memory continuity        # print the current memory file
 anneal-memory stale             # its lines past their date and still looking forward (--today YYYY-MM-DD reads it as of another day)
@@ -91,7 +93,7 @@ anneal-memory history           # the wraps so far
 anneal-memory diff              # how recent wraps changed the file
 ```
 
-`prepare-wrap --json` returns the same thing as an object (`step.system`, `step.user`, `wrap_token`), which is easier to script. `prepare-wrap` exits 3 when the wrap was downgraded to capture-only; see below. `history` lists each wrap with its episode count and the size of the file it saved. `diff` shows the last few wraps (`--wraps N`) with the change in size and lines, and the text diff of the newest one against the file before it. `stats` adds counts by episode type, age and source.
+`prepare-wrap --json` returns the same thing as an object (`step.system`, `step.user`, `wrap_token`, `prepare_id`), which is easier to script. `prepare-wrap` exits 3 when the wrap was downgraded to capture-only; see below. `history` lists each wrap with its episode count and the size of the file it saved. `diff` shows the last few wraps (`--wraps N`) with the change in size and lines, and the text diff of the newest one against the file before it. `stats` adds counts by episode type, age and source.
 
 Other commands: `status`, `episodes`, `get`, `supersede`, `unsupersede`, `state`, `trust`, `delete`, `prune`, `verify`, `audit-repair`, `wrap-status`, `wrap-cancel`, `revert-wrap`, `wrap-token-current`, `baton`, `audit`, `stats`, `export`, `import`, `team-import`, `team-status`, `team-forget-key`, `migrate`, and the `spore` and `intention` groups. `anneal-memory --help` is the list for your installed version. Every command takes `--json`.
 
@@ -179,7 +181,7 @@ The CLI and the MCP server are thin adapters over the library. All three call th
 | **Read the memory file** | `store.load_continuity()` | `continuity` | `read_continuity` |
 | **Lines past their date** | `find_stale(text, today)` | `stale` | `stale` |
 | **Open a step** | `prepare_wrap(store)` | `prepare-wrap` | `prepare_wrap` |
-| **Keep the reply** | `validated_save_continuity(store, text, wrap_token=...)` | `save-continuity FILE` | `save_continuity` |
+| **Keep the reply** | `validated_save_continuity(store, text, wrap_token=..., prepare_id=...)` | `save-continuity FILE` | `save_continuity` |
 | **Best for** | Frameworks, custom agents | Agents with a shell, operators | MCP-enabled editors |
 
 A recall reads one committed state, as of its start. An episode deleted before the recall begins is never returned; a delete that commits while a recall runs may or may not show, as with any database read.
@@ -243,7 +245,7 @@ Wrap at the end of a session, or when episodes have piled up, and check that the
 - **Wrap once per prepare.** A second `save_continuity` with no new `prepare_wrap` is refused by design.
 - **Several days waiting means several steps.** Keep preparing until `pending_count` is 0.
 - **`prepare_wrap` says "empty"** when nothing is waiting. Skip the save.
-- **A stuck wrap.** If `prepare_wrap` refuses because a wrap is already open and that wrap will not be finished, clear it with `wrap_cancel` (MCP) or `anneal-memory wrap-cancel`. Episodes are not deleted. Check `status` first: a wrap that began moments ago may be a live session still working. Pass `--wrap-token` to cancel only your own wrap.
+- **A stuck wrap.** If `prepare_wrap` refuses because a wrap is already open and that wrap will not be finished, clear it with `wrap_cancel` (MCP) or `anneal-memory wrap-cancel`. Episodes are not deleted. Check `status` first: a wrap that began moments ago may be a live session still working. Pass `--wrap-token` and `--prepare-id` (4.2 or later) from your own prepare to cancel only your own wrap.
 - **A wrap you want back.** `anneal-memory revert-wrap WRAP_ID --reason "..."` undoes the newest completed wrap: the file goes back to what it was before (saved as a new version, so the history stays whole) and the wrap's episodes are offered again. `WRAP_ID` must be the newest wrap's id, the number `history` shows.
 - **A wrap left open by 3.x.** A wrap that was open when you upgraded blocks `prepare_wrap` until it is cancelled with `anneal-memory wrap-cancel`. Its episodes are released, not deleted.
 - **Short sessions are fine.** A few episodes still make a useful step.
@@ -287,7 +289,7 @@ Reading needs nothing special. To put a fact back, record it again as a new epis
 | `read_continuity` | At session start: returns the current memory file, or a note that there is none yet |
 | `stale` | Between wraps, to check the memory file: lists the lines past their date that still look forward. Optional `today` |
 | `prepare_wrap` | At a session boundary: opens one step, returns the token and the prompt to run in a fresh context. Optional `max_chars`, `tz` |
-| `save_continuity` | With the model's whole reply as `text` and the token as `wrap_token` (both required). The limit is the step's, so leave `max_chars` out |
+| `save_continuity` | With the model's whole reply as `text` and the token as `wrap_token` (both required), and the prepare id as `prepare_id`. The limit is the step's, so leave `max_chars` out |
 | `wrap_cancel` | Abandon an open wrap that will not be finished. Optional `wrap_token`, `session_id`, `partial`, `force` |
 | `delete_episode` | Remove content that should not exist (PII, secrets). The text is overwritten in the database file (`secure_delete`) and the WAL is emptied afterwards; the tombstone and audit events keep a hash keyed by a per-store salt. Backups, the migration's `.bak` copy and text already carried into the memory file are not reached; the CHANGELOG says exactly what is and is not erased. In Claude Code (2.1.199 or later) this tool is marked to ask the person on every call, even in bypass-permissions mode, and a plain unattended `claude -p` run is refused; an Agent SDK app can still approve the call, other clients are untested, and the CLI `anneal-memory delete <id> --force` and direct writes to the database file are not prompted by this mark |
 | `status` | Memory health: episode counts, wraps, file size, whether a wrap is open, audit health |

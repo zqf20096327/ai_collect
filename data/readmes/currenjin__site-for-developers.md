@@ -249,6 +249,7 @@
     - [Wiro AI <sub>EN, $</sub>](https://wiro.ai) - 이미지·영상·오디오·3D·LLM 모델을 API 키 하나로 호출하는 AI 모델 API 플랫폼. 앱에 생성형 AI 기능을 넣거나 여러 모델을 워크플로우로 이어 실행할 때 사용. OpenAI 호환 LLM 게이트웨이와 원격 MCP 서버도 제공. 계정과 API 키가 필요하며 실행한 만큼 선불 크레딧에서 차감되고, 모델별 가격은 공개 가격 페이지에서 확인. 입력은 Wiro AI로 전송되며 제3자 모델 사용 시 해당 제공사에 전달될 수 있음. 제작자 기여.
     - [AssetFeed <sub>EN, F, $</sub>](https://assetfeed.com/models) - 텍스트 임베딩·리랭킹 모델, OCR 모델, 영어 AI 작성 텍스트 탐지기를 API 키 하나로 호출하는 REST API. 임베딩은 OpenAI 호환 형식. 탐지는 영어 50단어 이상만 지원하며 결과는 추정치. 계정과 API 키 필요, 무료 계정은 월 100 크레딧. 제작자 기여.
     - [Free LLM API Hub <sub>EN, F</sub>](https://freellmapihub.com/) - 무료 티어·체험 크레딧을 제공하는 LLM/AI 모델 API 제공사를 정리한 데이터셋. 무료로 쓸 LLM API를 고를 때 한도·카드 필요 여부·상업적 이용 조건을 비교하는 데 사용. 각 항목에 확인일과 제공사 공식 문서 링크가 있음. 인증 없는 JSON API·CSV·llms.txt로 제공되며 계정·API 키 불필요. 데이터와 MCP 서버는 MIT(GitHub 저장소), 웹사이트 코드는 비공개이며 동의한 경우 Google Analytics 사용. 제작자 기여.
+    - [Atlara <sub>EN, $</sub>](https://atlara.ai/) - DeepSeek·GLM·Qwen 등 오픈 모델과 Claude·GPT·Gemini를 API 키 하나로 호출하는 호스팅 OpenAI 호환 API(`https://api.atlara.ai/v1`). 계정·API 키 필요, 토큰 단위 과금. API 요청은 Atlara로 전송되며 모델에 따라 제3자 제공사에 전달될 수 있음. 데이터 처리 정책은 사용 전 atlara.ai/privacy에서 확인. 제작자 기여.
 
   - <span id="ai-agent">에이전트 & 프레임워크</span>
     - [LangChain <sub>F, O</sub>](https://www.langchain.com) - LLM 애플리케이션 개발 프레임워크
@@ -594,6 +595,7 @@
     - [npmscan <sub>EN, F, O</sub>](https://npmscan.com/) - npm 패키지의 알려진 취약점·악성 패키지 정보와 신뢰 신호를 조회하는 원격 API·MCP 서비스. 계정·API 키 없이 사용 가능하며 MCP는 IP당 분당 30회 제한. MIT 라이선스 클라이언트 플러그인 제공
     - [SiftingIO <sub>EN, F, $</sub>](https://sifting.io/docs) - 미국 주식·ETF, 외환, 원자재·암호화폐의 실시간 데이터를 REST·WebSocket으로, 과거 데이터를 REST로 조회하는 시장 데이터 API. 계정·API 키 필요. 내부·비상업적 평가용 한도형 무료 플랜과 유료 플랜 제공
     - [AllRatesToday Open API <sub>EN, F, $</sub>](https://allratestoday.com/open-api/) - 환율 조회 REST API. 유럽중앙은행(ECB) 기준환율 약 30개 통화(영업일 1회 갱신)의 환산 API는 계정·API 키 없이 호출 가능하고 CORS를 지원하며 상업적 이용도 무료(공개 페이지에 환율을 표시하면 출처 링크 필요). 일부 중앙은행(Fed·RBI 등)의 최신 공식 환율표도 키 없이 조회 가능하지만 개발·평가·개인·내부용이며, 이를 쓰는 상업용 서비스는 유료 플랜 필요. 한국은행 등 일부 기관의 환율표, 과거 일자 조회, 실시간 시장 환율은 API 키 필요(무료 키는 개발·개인·내부용, 상업용은 유료). 제작자 기여
+    - [SeedTopic <sub>KR, EN, $</sub>](https://seedtopic.com/api-docs?lang=ko) - Reddit 마케팅 자동화와 서브레딧 규정 사전 점검을 제공하는 Customer REST API(OpenAPI 3.1, 한국어·영어 등 7개 언어 문서 지원). 계정·API 키(Bearer)로 게시판 규정 조회, 주문 사전 점검, 공개 여부 확인과 게시물 노출 증빙 조회를 처리하며, 즉시·예약 게시 등 필요한 쓰기 요청에는 멱등성 키(`Idempotency-Key`)를 사용함. 웹 브랜드 진단은 첫 회 무료이며, API 게시·댓글 실행은 선불 크레딧 유료(48시간 유지 보증·보증 기간 내 삭제 확인 시 크레딧 자동 반환). 제작자 기여
     - [LogBrew <sub>EN, F, $</sub>](https://logbrew.co/en) - 오류 추적·로그·트레이스·메트릭을 한곳에서 보는 호스팅 모니터링 서비스. OpenTelemetry 데이터를 받으며, 원격 MCP 서버로 코딩 에이전트가 승인한 프로젝트의 이슈와 로그를 읽음(쓰기는 허용한 경우에만). 계정 필요(GitHub·GitLab·Bitbucket·Google 로그인), 무료 플랜은 카드 없이 월 오류 10만 건·로그 50GB·스팬 5천만 개, 보존 기간 30일. 데이터는 제공사 서버에 저장됨
     - [BrewPage <sub>EN, F</sub>](https://brewpage.app/) - HTML·Markdown·파일을 붙여넣거나 업로드하면 공유용 HTTPS 링크로 게시하는 호스팅. REST API와 원격 MCP 서버로 AI 에이전트도 직접 게시 가능. 계정 불필요, 게시물은 기본 15일 후 만료(최대 30일, 무료 프로필 90일), 페이지·파일당 5MB. 데이터는 제공사 서버에 저장됨
     - [Buddy <sub>EN, F, $</sub>](https://buddy.works) - 빌드·테스트·배포 파이프라인과 격리된 Linux VM 샌드박스를 제공하는 호스팅 서비스. 원격 MCP 서버(OAuth 또는 개인 액세스 토큰)와 `bdy` CLI로 AI 에이전트가 파이프라인 실행, 샌드박스 생성, 로그 조회를 직접 수행. 계정 필요, 무료 플랜은 1인·동시 실행 2개·월 $1 사용량 크레딧(소진 시 갱신 전까지 실행 중지), 60일간 활동이 없는 무료 워크스페이스는 동결 후 30일 뒤 삭제. 코드·아티팩트·로그는 제공사 서버(AWS)에 저장됨
@@ -611,6 +613,7 @@
     - [Hand On Web Website Speed Test <sub>EN, F</sub>](https://www.handonweb.com/tools/website-speed-test) - 공개 URL의 서버 응답 시간·HTML 크기·페이지 내 SEO 항목을 점검하는 무료 도구. 입력한 URL은 서버에서 조회하며 실제 사용자 Core Web Vitals는 별도로 확인해야 함. 제작자 기여
     - [Mdpresso <sub>EN, F</sub>](https://mdpresso.com/) - PDF를 범위 또는 개별 페이지로 나누고 원하는 페이지만 추출하는 브라우저 도구. 계정 없이 사용하며 파일은 브라우저에서 처리
     - [Technovier SEO Meta Tag Checker <sub>EN, F</sub>](https://technovier.com/tools/seo-meta-tag-checker) - 배포 전 공개 페이지의 제목·설명·canonical·robots·H1·소셜 미리보기 항목을 확인하는 무료 도구. 입력한 공개 URL은 Technovier 서버에서 조회하며, 검색 순위·색인 여부나 JavaScript 렌더링 콘텐츠는 검증하지 않음. 제작자 기여
+    - [CoopRank Server Config Generators <sub>EN, F</sub>](https://cooprank.com/en/tools) - 게임 전용 서버(Palworld·Minecraft·Valheim·Factorio 등 11종)의 설정 파일(INI·JSON·XML·TXT)과 UFW 방화벽 명령·JVM 실행 스크립트를 계정 없이 브라우저에서 생성하는 무료 도구 모음. 공개 CC-BY 4.0 RAM·포트 JSON API(`/api/benchmarks`)와 읽기 전용 MCP(`/api/mcp`)도 제공함. 제작자 기여
 
   - <span id="search-tool">Search</span>
     - [Google](https://www.google.com/) - 검색 엔진
@@ -623,6 +626,7 @@
     - [내도메인.한국](https://xn--220b31d95hq8o.xn--3e0b707e) - 무료 한국 도메인 발급
     - [Fast.com <sub>F</sub>](https://fast.com/ko/) - 넷플릭스에서 제공하는 인터넷 속도 측정기 (브라우저)
     - [ZoneBI <sub>KR, EN, F, $</sub>](https://zonebi.com/ko/) - 도메인 만료·DNS·SSL 인증서·사이트 가동·메일 설정(SPF·DKIM·DMARC)·Spamhaus 블랙리스트를 외부에서 점검하고 고칠 점을 알려주는 모니터링 서비스. 첫 화면의 간이 진단은 계정 없이 사용 가능하고, 감시 등록은 계정(이메일) 필요. 무료 플랜은 카드 없이 도메인 3개·5분 간격 점검, 유료 플랜은 더 많은 도메인, 더 짧은 점검 간격, SMS 알림을 제공. 데이터는 일본의 서버에 저장됨. 제작자 기여
+    - [12happy <sub>EN, F, $</sub>](https://www.12hpy.com/) - 웹사이트·API·TCP 포트·도메인의 가동 상태를 뉴욕·암스테르담·텔아비브에서 점검하고, 장애는 다른 위치에서 한 번 더 확인한 뒤 이메일·Slack·Microsoft Teams·Discord·Telegram·모바일 앱 푸시로 알리는 업타임 모니터링·상태 페이지 서비스. 감시 등록은 계정 필요. 무료 플랜은 카드 없이 모니터 50개·5분 간격·상태 페이지 1개. 제작자 기여
 
   - <span id="git-tool">Git</span>
     - [Gitmoji](https://gitmoji.dev) - 깃 커밋 이모지 모음

@@ -813,7 +813,7 @@ This kind of estimation is what we do in AI System Design interviews. The number
 
 ## Load Balancing for LLM Servers
 
-In regular system design, we use round-robin or least-connection algorithms to distribute requests.
+In regular system design, we use round-robin or least-connection algorithms to distribute requests. We have a detailed blog on [What is a Load Balancer and How Does It Work?](https://outcomeschool.com/blog/load-balancer) that explains these algorithms step by step.
 
 In AI, round-robin is a bad choice. Why?
 
@@ -1529,4 +1529,4 @@ To learn RAG, Vector Databases, embeddings, and retrieval pipelines end to end w
 
 ## Context Window Management
 
-Every LLM has a maximum [context window](https://outcomeschool.com/blog/context-window). GPT-5.5 has up to 400k tokens. Claude Sonnet 4.6 and Opus 4.8 have up to 1 million tokens. Som
+Every LLM has a m

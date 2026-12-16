@@ -328,6 +328,7 @@ A curated guide to using and building with AI, covering large language models (L
 * [objekto.io](https://objekto.io/en) — a French AI design and manufacturing service that turns a description, photo, or sketch into a physical object. It designs a 3D-printable model part by part, checks printability, and supplies an exploded view, parts list, and assembly guide. An industrial 3D printing workshop makes and ships the object, initially within France only. New accounts get 2,500 credits once, without a payment card. French subscriptions start at €29/month including VAT. Physical printing costs extra.
 * [Modelfy 3D](https://modelfy.art/) — generate a textured 3D model from an image or text prompt in the browser. The free plan supports standard generation and GLB downloads. Paid plans add formats such as STL, OBJ, and USDZ. See [plan limits and asset licenses](https://modelfy.art/pricing).
 * [Mint Modeler](https://mint.gg/) — describe a 3D object and download a static GLB model with embedded textures. Generate in the browser, through a remote MCP server, or via the REST API. Generation uses credits, with 5,000 included for new accounts. Mint also offers a separate library of free CC0 models.
+* [TrueDraft CAD](https://www.truedraftcad.com/) — an [open-source](https://github.com/truedraftcad/truedraft-cad) browser tool for drawing floor plans and previewing them in 3D. AI traces walls from uploaded sketches or PDFs twice per 24 hours for free without sign-up. Exporting watermark-free PDFs, DXF files, or 3D models costs $9 or more as a one-time purchase.
 
 ### AI Avatars, Audio-Driven Video, and Text-to-Speech
 
@@ -350,8 +351,8 @@ A curated guide to using and building with AI, covering large language models (L
 * [ReSyncer](https://guanjz20.github.io/projects/ReSyncer/) — a research project that generates natural lip-sync from speech and a video template for applications such as AI avatars. Only the research paper is available, with no public product.
 * [MaskGCT](https://maskgct.github.io/) — an open-source voice cloning model from The Chinese University of Hong Kong, Shenzhen and Guangzhou Quwan Network Technology. Its zero-shot TTS can clone a voice from a one-second sample. [Online demo](https://huggingface.co/spaces/amphion/maskgct).
 * [Ultralight-Digital-Human](https://github.com/anliyuan/Ultralight-Digital-Human) — an open-source, lightweight talking-avatar model that runs in real time on mobile devices.
-* [NanoAvatar](https://github.com/wpydcr/NanoAvatar) — generate high-fidelity talking-avatar videos from audio on an Android phone without a cloud GPU. The code, weights, and APK are public, and you can record audio and try it offline.
 * [clone-voice](https://github.com/jianchang512/clone-voice) — an open-source web interface for creating recordings in your own voice or another reference voice. Supports Windows, macOS, and Linux.
+* [TalkPix](https://www.talkpix.ai/) — turn one photo plus a script or an audio file into a lip-synced talking-photo video. A REST API and a hosted MCP server for Claude are available. No free tier; one-time credit packs start at $5, with no subscription.
 
 ### Online Stable Diffusion Tools
 
@@ -377,6 +378,7 @@ A curated guide to using and building with AI, covering large language models (L
 * [GVS subtitle extractor](https://pyvideotrans.com/aiocr) — recognizes and extracts Chinese and English subtitles burned into video frames.
 * [OpenAI Whisper](https://github.com/openai/whisper) — an open-source multilingual speech recognition model. Transcribe interviews, podcasts, and videos locally, export subtitles in SRT or VTT, or translate speech in other languages into English. Both code and weights are MIT-licensed.
 * [Plainsay](https://plainsay.app/) — dictate into the active text field on a Mac. After a one-time model download, Whisper or Parakeet transcribes speech on the device for free, without an account. The [MIT-licensed app](https://github.com/conrader/plainsay) supports Apple silicon Macs running macOS 14 or later. For optional text cleanup, connect your own provider or use Plainsay Cloud ($4/month or $40/year).
+* [Audio Visualizer Online](https://audiovisualizeronline.com/audio-transcriber) — transcribe audio files locally in your browser with Whisper and export text or subtitles for free. No sign-up or upload required. Optional live dictation may send microphone audio to your browser vendor.
 * [Stenografista](https://stenografista.com/) — a free call recorder for Apple silicon Macs running macOS 14.2 or later. It records the microphone and the call app on separate tracks. After the first model download, it transcribes calls, labels speakers, and produces searchable notes and summaries locally. [MIT-licensed source](https://github.com/pantafive/stenografista).
 * [echo99](https://www.echo99.app/) — a free call recorder for Apple silicon and Intel Macs running macOS 15 or later. It records your microphone and system audio on separate tracks. After the initial model downloads, you can transcribe calls and generate summaries offline without an account.
 * [OpenAI transcription API](https://developers.openai.com/api/docs/guides/transcription) — use `gpt-transcribe` to transcribe an existing recording or `gpt-live-transcribe` for real-time captions from a microphone or live stream. Hosted by OpenAI and billed by usage.
@@ -398,6 +400,7 @@ A curated guide to using and building with AI, covering large language models (L
 * [Huiwa](https://www.ihuiwa.com/) — Alibaba’s tool for generating e-commerce product photos that show AI fashion models wearing selected outfits.
 * [OOTDiffusion](https://github.com/levihsu/OOTDiffusion) — an open-source virtual try-on model. [Online demo](https://huggingface.co/spaces/levihsu/OOTDiffusion).
 * [TryOffDiff](https://github.com/rizavelioglu/tryoffdiff) — an open-source virtual try-off model that reconstructs a standalone product image of a garment from a photo of someone wearing it. [Online demo](https://huggingface.co/spaces/rizavelioglu/tryoffdiff).
+* [Hang a Masterpiece](https://hangamasterpiece.com/your-room) — a free AI assistant that suggests public-domain paintings, frames, and layouts. Upload a room photo to preview the artwork to scale, or describe your space without a photo. Framed prints cost extra and shipping excludes China.
 
 This list is updated regularly.
 
@@ -460,6 +463,7 @@ This list is updated regularly.
 * [Photoroom](https://www.photoroom.com/zh) — an online photo editor. Free users can remove backgrounds, erase objects, and enhance photos.
 * [Enhance.Place](https://enhance.place/) — enhance images and video. The web tool upscales one JPG, PNG, or WebP image for free without login and uploads it to a server for processing. Inputs can be up to 6 MB and 8 megapixels. It offers 2× upscaling, or 4× for images up to 2 megapixels. The Windows 10/11 app uses your GPU to upscale, denoise, and restore photos and videos in batches. Exporting from the app requires a subscription.
 * [AI Photo Enhancer](https://enhancephoto.org/) — sharpen blurry portraits and product photos or reduce noise in low-light images. Quick Enhance runs in the browser and exports without a watermark for free. Standard AI uses 2 credits per image. Guests get 2 starter credits, and its free exports carry a watermark. For 2K or 4K output, use the separate [image upscaler](https://enhancephoto.org/image-upscaler).
+* [Images Upscale](https://www.images-upscale.com/en/image-upscaler) — upscale JPG, PNG, or WebP images up to 25 MB by 2× or 4×. Guests get 2 free credits daily and can export without a watermark.
 * [Tattoo Stencil Online](https://tattoostencilonline.com/) — turn a reference photo into a tattoo stencil, preview it on skin, and export a PNG or a single-page PDF at actual size. These tools run locally in the browser and are free without an account. AI redrawing uploads the image with your consent. AI redrawing, text-to-design generation, and tiled PDFs use account credits.
 * [500Toolbox Remove Background](https://www.500toolbox.com/tools/image/remove-background) — remove a photo background, refine the edges, and export a transparent PNG for free without a watermark. The browser downloads an approximately 84 MB model once and processes the image on the device. When the service’s AI server is online, the tool also sends it a reduced copy to produce a second cutout for comparison.
 * [AI Glow Studio](https://zerobox.fastmesh.dev/app/ai-glow-remix) — relight a portrait with six presets, compare it with the original, and adjust color and contrast. Two watermarked previews per day and a sample Portra 400 color grading LUT are free without sign-up. Watermark-free HD downloads start at $4. A $9 one-time pack includes 15 HD renders and all six `.CUBE` LUTs.
@@ -508,6 +512,7 @@ This list is updated regularly.
 * [MaxKB](https://github.com/1Panel-dev/MaxKB) — a ready-to-use LLM question-answering system for knowledge bases that you can embed in an existing business application.
 * [WFGY 16 Problem Map](https://github.com/onestardao/WFGY/blob/main/ProblemMap/README.md) — an open-source LLM debugging framework with a map of 16 common failure modes in LLMs and RAG pipelines. Includes hands-on tutorials and remediation checklists for debugging and stress testing.
 * [Knovum](https://github.com/madebyzan/knovum) — a free, MIT-licensed knowledge base for macOS and Windows. Search documents, scans, and recordings locally once the OCR, transcription, and search models have downloaded. For answers with links to source passages, connect a local model or a cloud provider. Cloud requests send the relevant context to that provider.
+* [Enhanciar](https://enhanciar.in) — a team knowledge base that answers questions with links to sources in Slack, Gmail, Google Drive, Notion, and GitHub. Draft replies and tickets require human approval. $35 per user per month.
 
 ### Advertising and Marketing
 
@@ -544,6 +549,9 @@ This list is updated regularly.
 * [OursMeme MCP](https://ours.meme/en/agent) — connect an AI assistant to a perpetual futures platform on BNB Chain Testnet. The remote server can read BTC, ETH, and gold prices and funding rates, and prepare unsigned transactions. The [MIT-licensed Node.js bridge](https://github.com/muranwirebaugh-cmyk/ours-mcp) can also place test orders after you authorize a trading session in your wallet. The platform uses test tokens.
 * [HumanCalls](https://humancalls.ai/) — ask a human caller to contact a US or Canadian business during local business hours via MCP or REST API. The caller discloses the recording. You receive answers, a summary, a recording, and a transcript. The first 10 minutes are free, then $1 per connected minute. Unanswered calls are free.
 * [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com) — a health reference directory with 8 language editions and links to resources in 7 additional languages. Includes 41 free clinical tools and 5 agent skills. The read-only MCP server supports searches and calculations without an API key.
+* [AI Agent Approval Policy Builder](https://agentsfinance.io/free-tools/ai-agent-approval-policy/) — a free browser tool that turns ERP workflows and spending limits into a permissions matrix and a policy prompt for AI agents. No sign-up or ERP connection required.
+* [QuorumProof](https://quorumproof.com/docs/) — a free, read-only [MCP server](https://quorumproof.com/mcp) for checking DNS settings, comparing rounding in .NET and SQL, and looking up database support dates. No API key required. An [open-source verifier](https://github.com/Quorum-Proof/quorumproof-verify) checks signed results offline.
+* [The Face Report](https://thefacereport.com/tools/face-shape) — check your face shape and proportions for free in your browser. No account required, and the photo stays on your device. A full styling report costs a one-time fee. Also offers a read-only [MCP server](https://thefacereport.com/plugin) and [aggregate facial measurements](https://github.com/TaroSchenker/facial-measurement-norms) under CC BY 4.0.
 
 ### Tutorials
 
@@ -552,6 +560,7 @@ This list is updated regularly.
 * [WayToAGI knowledge base (in Chinese)](https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e)
 * [AI coding tutorials in Chinese](https://aiworkflowtutorials.com/) — setup guides, introductions, and hands-on tutorials for Chinese-speaking developers using OpenAI Codex, Claude Code, Cursor, GitHub Copilot, Gemini CLI, and other tools.
 * [NanoBanana for Photos: product-photo prompt guide](https://nanobananaforphotos.com/best-nanobanana-prompts-for-product-photos) — six copyable prompt templates for product images, a downloadable text pack, and an offline checklist for reviewing logos, packaging text, color, shape, and other details. Free to read and download without an account; image generation uses an external service with its own access limits and fees.
+* [The AI Engineer's Field Guide](https://ai-purplemaple.com/learn/en/books/ai-engineering/) — a free 10-chapter guide to LLMs, hybrid retrieval for RAG, MCP agents, evaluation, and deployment. Includes Python 3.12 examples and Colab notebooks. Available in English and Simplified and Traditional Chinese.
 
 This list is updated regularly.
 

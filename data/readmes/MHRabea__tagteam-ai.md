@@ -157,7 +157,11 @@ More detail: [step-by-step quick start](docs/quick-start.md) (also `tt guide`).
 
 See the [complete Windows user guide](docs/user-guide.md) for setup, terminal recovery, and switching between Claude Code and Codex in the terminal or desktop apps.
 
-After saving a handoff, run **`tt app codex`** or **`tt app claude`** in the checkout. Add `--task fix-retries` for a named task or `--dry-run` to preview. This requests a new local project draft with the exact saved handoff ID. Check the folder and model in the app, then send. The app controls the model and account. The draft also asks the agent to save a handoff before it stops: Codex in Work mode runs the conversation on ChatGPT's servers, so tagteam's hooks do not fire there and that handoff has no conversation record. Work mode also lets the agent write only inside the project, so tagteam queues the save in `.tagteam/inbox` (ignored by git) and moves it into place the next time tagteam runs outside that sandbox.
+After saving a handoff, run **`tt app codex`** or **`tt app claude`** in the checkout. Add `--task fix-retries` for a named task or `--dry-run` to preview. This requests a new local project draft with the exact saved handoff ID. Check the folder and model in the app, then send. The app controls the model and account. The draft asks for an explicit handoff because a host may have no local hooks or transcript.
+
+**Working in a sandbox?** If writes to the default store are denied, TagTeam saves a private, Git-ignored checkpoint in `.tagteam/inbox`. Continue with `tagteam resume` or `tagteam restore <id>` immediately in the same checkout. The next authorized CLI or MCP access imports pending records and verifies them before cleanup. No background service is needed. Keep the same task ID across sessions.
+
+If the desktop host exposes no MCP tools, use the CLI in the checkout. Run `tagteam sync --status` for diagnostics, `tagteam sync --dry-run` for a read-only check, or `tagteam sync` to retry. See [desktop troubleshooting and recovery](docs/user-guide.md#desktop-mcp-and-pending-handoffs).
 
 Run `tt destination codex desktop` or `tt destination claude desktop` to prefer that app for MCP handoffs in this checkout. Run `tt destination` to see both preferences. Use `terminal` to reset either one. An explicit `continue_in` request such as `{"to":"codex","destination":"desktop"}` overrides the preference. Other profiles and `tt run` still use a terminal.
 
@@ -362,7 +366,7 @@ One rule, three layers:
 2. **At handover (detection).** Every agent sees the rule at session start, and `tagteam status` flags any diff that touches those paths (exit code 2). This also catches writes the hook can't see, such as scripts, and agents without hooks (Codex).
 3. **In CI (gate).** `tagteam check` and the GitHub Action fail a pull request that touches the path (below).
 
-Need to change a protected file yourself? Run `tagteam guard off` in your own terminal (per repo), make the change, then `tagteam guard on`. It refuses to run without a terminal, so an agent cannot switch off its own guard; in CI use `TAGTEAM_GUARD=off`. While a rule is active, agents also cannot edit tagteam's own rules and settings or the `.claude/settings*.json` that runs the hook. Matching ignores letter case on Windows and macOS and follows symlinks. A rule saved with `--warn-only` warns but never blocks.
+Need to change a protected file yourself? Run `tagteam guard off` in your own terminal (per repo), make the change, then `tagteam guard on`. It refuses to run without a terminal, so an agent cannot switch off its own guard; in CI use `TAGTEAM_GUARD=off`. While a rule is active, agents also cannot edit tagteam's own rules and settings or the `.claude/settings*.json` that runs the hook. Matching ignores letter case on Windows and macOS and follows symlinks. A rule saved with `--warn-only` warns but never blocks. If the guard itself fails, it blocks the action and says so instead of letting it through; `TAGTEAM_GUARD=off` lets actions through until it is fixed.
 
 ### Team rules that also guard your pull requests
 
@@ -384,7 +388,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: MHRabea/tagteam-ai@v0.9.6
+      - uses: MHRabea/tagteam-ai@v0.9.8
 ```
 
 The same rule your AI agent was told about at session start is the one your CI checks, so an agent (or a person) can't quietly change a file you protected.
@@ -412,7 +416,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: MHRabea/tagteam-ai@v0.9.6
+      - uses: MHRabea/tagteam-ai@v0.9.8
         with:
           comment: true
 ```
@@ -437,6 +441,14 @@ Command from the handoff: npm test
 Run this command in the repo? [y/N] y
 ...
 ✗ tagteam verify: claimed pass, but the tests FAIL now. The next agent will see this result.
+```
+
+A result can also be older than the code: the agent runs the tests, edits more, then saves a handoff with the old result. In Claude Code, Gemini CLI and Antigravity, tagteam's hook notes the code each test run sees. When files changed after the run the result came from, the next agent is told so and asked to re-run all of the tests:
+
+```
+## ⚠ Test result is older than the code
+The tests last ran at 2026-12-15T10:42 (`npm test`), and the code changed after that run: test/calc.test.js.
+The "fail" result was not produced by the current code: it may no longer hold, or fail for a different reason.
 ```
 
 A pass also only covers what ran. The agent lists checks that still have to run in `pending_checks`, each with the reason it hasn't run, and the next agent sees them first:

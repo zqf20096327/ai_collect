@@ -7,11 +7,15 @@
 
   **Open Retrieval-Based Inference Toolkit**
 
-  **The self-hosted AI gateway for RAG, agents, and natural-language data access.**
-  Point it at your PDFs, SQL/NoSQL databases, vector stores, or MCP tools, and talk to all of them through one OpenAI-compatible API — on your own infrastructure, with any local or hosted model.
+  **Ask questions across your databases, documents, and APIs through one OpenAI-compatible endpoint.**
+  Self-hosted AI gateway for RAG, agents, and natural-language data access. Works with local or hosted models. Apache 2.0, with no paid tier.
 
   <p>
     <a href="#quick-start">Quick start</a>
+    &nbsp;·&nbsp;
+    <a href="#where-orbit-fits">Where it fits</a>
+    &nbsp;·&nbsp;
+    <a href="#more-demos">Demos</a>
     &nbsp;·&nbsp;
     <a href="docs/">Documentation</a>
   </p>
@@ -27,71 +31,6 @@
 <br/>
 
 <p align="center">
-  <strong>Triangulate answers: discuss with many models at once.</strong>
-  <br />
-  <img width="700" alt="ORBIT querying multiple models and data sources at once, correlating results, and generating artifacts" src="https://github.com/user-attachments/assets/54c79988-e8ae-4990-824e-208d365d6bab" />
-  <br />
-  <sub>Discuss with many models at once, pull data from multiple sources at once, then correlate, mix, extract insights, and generate artifacts. This is <a href="docs/tutorial/customer-360-cross-adapter.md">Customer 360 cross-adapter composition</a> in action, with multiple model selection and skills.</sub>
-  <br />
-</p>
-
-<br/>
-
-<p align="center">
-  <strong>Chat with your documents and images</strong>
-  <br />
-  <img width="700" alt="ORBIT multimodal agent answering questions about uploaded documents and images" src="https://github.com/user-attachments/assets/8526017b-756c-420d-b880-8ebe1a5dd33e" />
-  <br />
-  <sub>Upload files and ask questions in plain language to find answers in your documents and images.</sub>
-  <br />
-</p>
-
-<p align="center">
-  If this solves a problem for you, <a href="https://github.com/schmitech/orbit">⭐ star the repo</a> — it's the main signal that tells us (and other people searching for a self-hosted RAG/agent gateway) that ORBIT is worth their time.
-</p>
-
-<p align="center">
-  <strong>Using ORBIT in production?</strong> Add your project with a one-line pull request in the <a href="ADOPTERS.md">adopter list</a>, or share your use case privately through <a href="https://schmitech.ca/contact">our contact form</a>.
-</p>
-
-## Why ORBIT
-
-An AI gateway, retrieval engine, and agent host in one Apache 2.0 project, with no gated features.
-
-| | What you get |
-| :--- | :--- |
-| **Your data, connected** | Query files, SQL, NoSQL, vector stores, and APIs through YAML-configured adapters, with hybrid retrieval and reranking. |
-| **Your choice of models** | Use local or hosted models through one OpenAI-compatible API, with automatic model selection and provider fallbacks. |
-| **Agents that take action** | Connect MCP tools, route requests to specialized skills, and coordinate agents through A2A or async messaging. |
-| **Beyond text chat** | Process documents and images, build voice experiences, and generate images, audio, and video. |
-| **Real-time decisions** | Get structured choices, yes/no answers, and scores with probabilities for routing, triage, and moderation. |
-| **Your infrastructure** | Self-host on-premises or in a private cloud, including air-gapped deployments with local models. |
-| **Security and operations built in** | SSO, role-based access, PII detection, moderation, quotas, audit logs, and cost estimates, plus an admin UI for day-to-day management. |
-
-ORBIT stores its own data (users, API keys, prompts, chat history, audit logs) in one of three backends: **SQLite** (default), **PostgreSQL**, or **MongoDB**. Pick one with `internal_services.backend.type` in [`config/config.yaml`](config/config.yaml). See the [SQLite](docs/sqlite-schema.md) and [PostgreSQL](docs/postgres-schema.md) schema docs.
-
-| | ORBIT | LiteLLM | Open WebUI | Commercial platforms |
-| :--- | :--- | :--- | :--- | :--- |
-| What it is | AI gateway + multi-source RAG + agent host | LLM API proxy/router | Chat UI for local/cloud LLMs | Managed cloud AI service |
-| Data sources | SQL (9 dialects), NoSQL, vector DBs, REST/GraphQL, web search | None built in | Vector DBs + web search | Cloud-native connectors |
-| License | Apache 2.0, one tier, nothing gated | OSS core, paid Enterprise tier | BSD-3 through v0.6.5, enterprise license after | Proprietary |
-
-Full breakdown in the [capability matrix](docs/ORBIT_CAPABILITY_MATRIX.md).
-
-See [who ORBIT is for](docs/ORBIT_AUDIENCE_MATRIX.md) for organization types, needs, relevant features, and pilot ideas.
-
-<p align="center">
-  <strong>ORBIT control plane</strong>
-  <br />
-  <img width="700" alt="ORBIT admin panel in action: resource monitoring, API keys, users, audit logs, and MCP tools" src="https://github.com/user-attachments/assets/9d56a174-fbf1-4caa-887b-691c4f1b07a7" />
-  <br />
-  <sub>Monitor resources, manage API keys and users, review audit logs, and configure MCP tools—all in one place.</sub>
-</p>
-
-<br/>
-
-
-<p align="center">
   <strong>Chat with your data</strong>
   <br />
   <img width="700" alt="ORBIT answering questions and analyzing data from connected sources" src="https://github.com/user-attachments/assets/1f6f7cdd-992f-4ba0-93f0-030cfc9fff65" />
@@ -100,38 +39,51 @@ See [who ORBIT is for](docs/ORBIT_AUDIENCE_MATRIX.md) for organization types, ne
   <br />
 </p>
 
-<br/>
-
-<p align="center">
-  <strong>Real-time AI-powered decisions</strong>
-  <br />
-  <img width="700" alt="Decision Car Simulation showing ORBIT-powered lane choices in an arcade driving game" src="https://github.com/user-attachments/assets/cc4d9839-263b-4632-b0a2-770b90121e57" />
-  <br />
-  <sub>Turn context into fast, structured decisions with probabilities for routing requests, triaging tickets, and moderating content.</sub>
-  <br />
-</p>
-
-<br/>
-
-<p align="center">
-  <strong>Connect your agents to MCP tools</strong>
-  <br />
-  <img width="700" alt="MCP Tool Calling" src="https://github.com/user-attachments/assets/2e3ea9a0-d0fa-4592-a8fd-7a210fccfdc5" />
-  <br />
-  <sub>Configure MCP servers in one place, then call MCP tools from your ORBIT client.</sub>
-  <br />
-</p>
-
 ## Quick start
 
 <!-- **[Try the ORBIT Sandbox →](https://orbit.schmitech.ca/)** The quickest way to see what ORBIT can do: explore interactive demos in your browser, with no installation or account required. -->
 
+With Docker running, start ORBIT with a bundled local model. No API key needed:
+
+```bash
+docker run -d --name orbit \
+  -p 127.0.0.1:5173:5173 -p 127.0.0.1:3000:3000 \
+  -v orbit-data:/orbit/data \
+  -v orbit-models:/orbit/models \
+  schmitech/orbit-ollama:latest
+```
+
+The first start downloads the models, so give it a few minutes. Follow progress with `docker logs -f orbit`.
+
+Then open [OrbitChat](http://localhost:5173) to chat or upload a document, or call ORBIT with the standard OpenAI SDK (`pip install openai`):
+
+```python
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="http://localhost:3000/v1",
+    api_key="default-key",
+    # A session belongs to the API key that created it; use a new ID if you change keys
+    default_headers={"X-Session-ID": "simple-chat-demo"},
+)
+
+response = client.chat.completions.create(
+    model="simple-chat",
+    messages=[{"role": "user", "content": "Say hello in one sentence"}],
+)
+print(response.choices[0].message.content)
+```
+
+Next, [connect your own data](docs/tutorial/connecting-your-own-data.md).
+
+⭐ **If ORBIT is useful to you, [a star](https://github.com/schmitech/orbit) helps other people find it.**
+
+### More ways to run it
+
 <details>
-<summary><strong>Try with Docker</strong></summary>
+<summary><strong>Use OpenAI, Gemini, OpenRouter, or Cohere with Docker</strong></summary>
 
-With Docker installed and running, use a prebuilt flavor image to try ORBIT without downloading a tarball or cloning the repo. Each image bundles the ORBIT server, OrbitChat web UI, and document chat for PDFs, Word, Excel, images, and Markdown.
-
-Choose **one** flavor:
+Each prebuilt image bundles the ORBIT server, OrbitChat web UI, and document chat for PDFs, Word, Excel, images, and Markdown. Choose **one** flavor:
 
 | Flavor | Image | What you need |
 | :--- | :--- | :--- |
@@ -143,20 +95,12 @@ Choose **one** flavor:
 
 Each image is also published with a version tag (e.g. `schmitech/orbit-ollama:2.3.1`) if you want to pin to a specific release instead of `:latest`.
 
-**Ollama**
-
-```bash
-docker pull schmitech/orbit-ollama:latest
-docker run -d --name orbit \
-  -p 127.0.0.1:5173:5173 -p 127.0.0.1:3000:3000 \
-  -v orbit-data:/orbit/data \
-  -v orbit-models:/orbit/models \
-  schmitech/orbit-ollama:latest
-```
+Cloud flavors read the API key from your shell. Replace the placeholder in the `export` line with your key, and keep `-e` followed by the variable **name**: `-e sk-...` does not work, and the container exits with `requires OPENAI_API_KEY to be set`. If that happens, run `docker rm -f orbit` before trying again.
 
 **OpenAI**
 
 ```bash
+export OPENAI_API_KEY="your-api-key"
 docker pull schmitech/orbit-openai:latest
 docker run -d --name orbit \
   -p 127.0.0.1:5173:5173 -p 127.0.0.1:3000:3000 \
@@ -168,6 +112,7 @@ docker run -d --name orbit \
 **Gemini**
 
 ```bash
+export GOOGLE_API_KEY="your-api-key"
 docker pull schmitech/orbit-gemini:latest
 docker run -d --name orbit \
   -p 127.0.0.1:5173:5173 -p 127.0.0.1:3000:3000 \
@@ -179,6 +124,7 @@ docker run -d --name orbit \
 **OpenRouter**
 
 ```bash
+export OPENROUTER_API_KEY="your-api-key"
 docker pull schmitech/orbit-openrouter:latest
 docker run -d --name orbit \
   -p 127.0.0.1:5173:5173 -p 127.0.0.1:3000:3000 \
@@ -190,6 +136,7 @@ docker run -d --name orbit \
 **Cohere**
 
 ```bash
+export COHERE_API_KEY="your-api-key"
 docker pull schmitech/orbit-cohere:latest
 docker run -d --name orbit \
   -p 127.0.0.1:5173:5173 -p 127.0.0.1:3000:3000 \
@@ -198,9 +145,20 @@ docker run -d --name orbit \
   schmitech/orbit-cohere:latest
 ```
 
+If you already started the Ollama container, remove it first with `docker rm -f orbit`; your data stays in the `orbit-data` volume.
+
 Once startup completes, open [OrbitChat](http://localhost:5173) to chat or upload a document. The API is available at [http://localhost:3000](http://localhost:3000), with the bundled `multimodal` API key for the document-chat adapter.
 
+To sign in to the [admin dashboard](http://localhost:3000/admin), find the generated username and password in the container log with `docker logs orbit | grep -A3 "one-time admin password"`.
+
 View startup progress with `docker logs -f orbit`. Data persists in `orbit-data`; the Ollama flavor also stores downloaded models in `orbit-models`.
+
+See the [Docker guide](docker/README.md#flavor-images-recommended-pull-and-run) for more details.
+
+</details>
+
+<details>
+<summary><strong>Sign in to the Docker admin dashboard</strong></summary>
 
 To sign in to the [admin dashboard](http://localhost:3000/admin), grab the one-time generated admin password from the container log (it's not baked into the image):
 
@@ -208,14 +166,20 @@ To sign in to the [admin dashboard](http://localhost:3000/admin), grab the one-t
 docker logs orbit | grep -A3 "one-time admin password"
 ```
 
-Log in with `admin` and that password.
+Look for:
 
-See the [Docker guide](docker/README.md#flavor-images-recommended-pull-and-run) for more details.
+```text
+Generated a one-time admin password for this deployment (not stored anywhere else):
+  username: admin
+  password: <generated password>
+```
+
+Save it: removing the container deletes its log, while the admin account stays in the `orbit-data` volume.
 
 </details>
 
 <details>
-<summary><strong>Run it locally</strong></summary>
+<summary><strong>Run it locally without Docker</strong></summary>
 
 **Prerequisites:** Python 3.12+, an internet connection for downloads, and [Ollama](https://ollama.com/) installed and running. If needed, run `ollama serve` in a separate terminal. On Windows, follow the [installation guide](install/windows.md).
 
@@ -250,6 +214,25 @@ curl -X POST http://localhost:3000/v1/chat \
     ],
     "stream": false
   }'
+```
+
+Or use the OpenAI SDK (`pip install openai`):
+
+```python
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="http://localhost:3000/v1",
+    api_key="default-key",
+    # A session belongs to the API key that created it; use a new ID if you change keys
+    default_headers={"X-Session-ID": "simple-chat-demo"},
+)
+
+response = client.chat.completions.create(
+    model="simple-chat",  # the ORBIT adapter name; each adapter can override the default AI model
+    messages=[{"role": "user", "content": "Say hello in one sentence"}],
+)
+print(response.choices[0].message.content)
 ```
 
 Continue with [your first chat](docs/tutorial/first-chat.md) to create an API key, or use the [Docker quick start](docker/README.md#flavor-images-recommended-pull-and-run) for containers.
@@ -300,6 +283,104 @@ OrbitChat opens at [http://localhost:5173](http://localhost:5173). See the [exam
 
 </details>
 
+## Why ORBIT
+
+An AI gateway, retrieval engine, and agent host in one Apache 2.0 project, with no gated features.
+
+| | What you get |
+| :--- | :--- |
+| **Your data, connected** | Query files, SQL, NoSQL, vector stores, and APIs through YAML-configured adapters, with hybrid retrieval and reranking. SQL and HTTP adapters can also handle follow-up questions. |
+| **Your choice of models** | Use local or hosted models through one OpenAI-compatible API, with provider fallbacks. [Auto model selection](docs/adapters/auto-model-selection.md) can send simple requests to a cheaper or faster model and harder ones to a more capable one. |
+| **Agents that take action** | Connect [MCP tools](docs/tutorial/mcp-tool-calling.md), including [servers that need an OAuth login](docs/adapters/mcp-agent.md), route requests to specialized skills, and coordinate agents through A2A or async messaging. |
+| **Beyond text chat** | Process documents and images, build voice experiences, and generate images, audio, and video. |
+| **Your own chat experience** | Build custom chat apps with the [TypeScript/JavaScript client](clients/node-api/), with streaming, file uploads, conversation history, autocomplete, and feedback. |
+| **Real-time decisions** | Get structured choices, yes/no answers, and scores with probabilities for routing, triage, and moderation. |
+| **Your infrastructure** | Self-host on-premises or in a private cloud, including air-gapped deployments with local models. |
+| **Security and operations built in** | SSO, role-based access, PII detection, moderation, quotas, audit logs, and cost estimates, plus an admin UI for day-to-day management. |
+
+ORBIT stores its own data (users, API keys, prompts, chat history, audit logs) in one of three backends: **SQLite** (default), **PostgreSQL**, or **MongoDB**. Pick one with `internal_services.backend.type` in [`config/config.yaml`](config/config.yaml). See the [SQLite](docs/sqlite-schema.md) and [PostgreSQL](docs/postgres-schema.md) schema docs.
+
+See [who ORBIT is for](docs/ORBIT_AUDIENCE_MATRIX.md) for organization types, needs, relevant features, and pilot ideas.
+
+## What's new
+
+- **December 2026:** MCP 2026-07-28 support for both ORBIT's MCP server and client, still compatible with older versions.
+- **October 2026:** Opt-in [follow-up query rewriting](docs/adapters/playbook-intent-followup-rewrite.md) for SQL and HTTP data sources, so a question can build on the previous one.
+- **October 2026:** Opt-in [auto model selection](docs/adapters/auto-model-selection.md), which picks a model based on how much reasoning a request needs.
+
+See the [changelog](CHANGELOG.md) for every release.
+
+## Where ORBIT fits
+
+ORBIT is a good fit if you want to:
+
+- Query SQL and NoSQL databases, documents, and APIs in plain language from one endpoint
+- Run on your own infrastructure, including air-gapped with local models
+- Get SSO, role-based access, and audit logs without a paid tier
+
+See the [capability matrix](docs/ORBIT_CAPABILITY_MATRIX.md) for the full feature list. Already using Open WebUI? [Connect it to ORBIT](docs/openwebui/openwebui-integration.md).
+
+## More demos
+
+<details>
+<summary><strong>Watch documents, multi-model, admin, decision, and MCP demos</strong></summary>
+
+<br/>
+
+<p align="center">
+  <strong>Chat with your documents and images</strong>
+  <br />
+  <img width="700" alt="ORBIT multimodal agent answering questions about uploaded documents and images" src="https://github.com/user-attachments/assets/8526017b-756c-420d-b880-8ebe1a5dd33e" />
+  <br />
+  <sub>Upload files and ask questions in plain language to find answers in your documents and images.</sub>
+  <br />
+</p>
+
+<br/>
+
+<p align="center">
+  <strong>Triangulate answers: discuss with many models at once.</strong>
+  <br />
+  <img width="700" alt="ORBIT querying multiple models and data sources at once, correlating results, and generating artifacts" src="https://github.com/user-attachments/assets/54c79988-e8ae-4990-824e-208d365d6bab" />
+  <br />
+  <sub>Discuss with many models at once, pull data from multiple sources at once, then correlate, mix, extract insights, and generate artifacts. This is <a href="docs/tutorial/customer-360-cross-adapter.md">Customer 360 cross-adapter composition</a> in action, with multiple model selection and skills.</sub>
+  <br />
+</p>
+
+<br/>
+
+<p align="center">
+  <strong>Connect your agents to MCP tools</strong>
+  <br />
+  <img width="700" alt="MCP Tool Calling" src="https://github.com/user-attachments/assets/2e3ea9a0-d0fa-4592-a8fd-7a210fccfdc5" />
+  <br />
+  <sub>Configure MCP servers in one place, then call MCP tools from your ORBIT client.</sub>
+  <br />
+</p>
+
+<br/>
+
+<p align="center">
+  <strong>ORBIT control plane</strong>
+  <br />
+  <img width="700" alt="ORBIT admin panel in action: resource monitoring, API keys, users, audit logs, and MCP tools" src="https://github.com/user-attachments/assets/9d56a174-fbf1-4caa-887b-691c4f1b07a7" />
+  <br />
+  <sub>Monitor resources, manage API keys and users, review audit logs, and configure MCP tools—all in one place.</sub>
+</p>
+
+<br/>
+
+<p align="center">
+  <strong>Real-time AI-powered decisions</strong>
+  <br />
+  <img width="700" alt="Decision Car Simulation showing ORBIT-powered lane choices in an arcade driving game" src="https://github.com/user-attachments/assets/cc4d9839-263b-4632-b0a2-770b90121e57" />
+  <br />
+  <sub>Turn context into fast, structured decisions with probabilities for routing requests, triaging tickets, and moderating content.</sub>
+  <br />
+</p>
+
+</details>
+
 ## Explore more
 
 | I want to… | Start here |
@@ -315,9 +396,9 @@ To understand how ORBIT works, start with [Ask DeepWiki](https://deepwiki.com/sc
 
 ## Contributing
 
-Contributions are welcome: new retrievers and provider integrations, deployment guides, tests, fixes, and documentation. Read [CONTRIBUTING.md](CONTRIBUTING.md), pick an [open issue](https://github.com/schmitech/orbit/issues), or start a discussion.
+Contributions are welcome: new retrievers and provider integrations, deployment guides, tests, fixes, and documentation. Read [CONTRIBUTING.md](CONTRIBUTING.md), then [open an issue](https://github.com/schmitech/orbit/issues) or [start a discussion](https://github.com/schmitech/orbit/discussions).
 
-Maintained by [Remsy Schmilinsky](https://www.linkedin.com/in/remsy/).
+Maintained by [Schmitech](https://schmitech.ai).
 
 ## License
 

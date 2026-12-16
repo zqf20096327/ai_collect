@@ -11,7 +11,7 @@
   <a href="https://pypi.org/project/roboglot/"><img src="https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python 3.11+"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="Apache 2.0"></a>
   <a href="docs/guides/mcp.md"><img src="https://img.shields.io/badge/MCP-ready-8A2BE2" alt="MCP ready"></a>
-  <a href="docs/adapters/status.md"><img src="https://img.shields.io/badge/robots-10%20adapters%2C%201%20on%20hardware%2C%2012%20described-f5c518" alt="robots: 10 adapters, 1 on hardware, 12 described"></a>
+  <a href="docs/adapters/status.md"><img src="https://img.shields.io/badge/robots-8%20adapters%2C%201%20on%20hardware%2C%2012%20described-f5c518" alt="robots: 8 adapters, 1 on hardware, 12 described"></a>
 </p>
 
 <p align="center">
@@ -69,9 +69,9 @@ The whole run at ten times speed, filmed on a phone. It opens on the command goi
 - **Bring any LLM.** Claude, OpenAI, Gemini, Grok, Mistral, DeepSeek, Cohere, Qwen, Kimi, GLM and Meta work over their APIs, and so do the LLMs OpenRouter routes to, behind one key of its own. Open source LLMs work on your own machine through Ollama, vLLM, llama.cpp or LM Studio, with no key ([Which models work](#which-models-work)).
 - **Know every robot by its name.** Each kind of robot joins through an adapter, which declares what the body is and what it can do, as a manifest. You register yours once, by name, with how to reach it, and every command after that takes the name.
 
-**How far it has got.** Ten robots have an adapter. **One has run on real hardware**, the SO-101 arm in the recording. The other nine, one of them a duck you can print and build yourself, have run only on a mock, an in-memory stand-in for the robot. More are described from their makers' figures and not driven at all.
+**How far it has got.** Eight robots have an adapter. **One has run on real hardware**, the SO-101 arm in the recording. The other seven, one of them a duck you can print and build yourself, have run only on a mock, an in-memory stand-in for the robot. More are described from their makers' figures and not driven at all.
 
-The honest label for today is *LLM driven, goal directed control of one real arm and nine mocked bodies, alone or in teams*. No team has yet crossed from one machine to a second. Goals like *"find my keys"*, handed to a team that sorts out who does what, are where this is going, not what it does yet. [Which robots work](#which-robots-work) says exactly how far each one has got.
+The honest label for today is *LLM driven, goal directed control of one real arm and seven mocked bodies, alone or in teams*. No team has yet crossed from one machine to a second. Goals like *"find my keys"*, handed to a team that sorts out who does what, are where this is going, not what it does yet. [Which robots work](#which-robots-work) says exactly how far each one has got.
 
 <br>
 
@@ -89,7 +89,7 @@ The honest label for today is *LLM driven, goal directed control of one real arm
 - [How it works (the simple version)](#how-it-works-the-simple-version)
 - [Example](#example)
 - [Which robots work](#which-robots-work)
-  * [The ten robots](#the-ten-robots)
+  * [The eight robots](#the-eight-robots)
   * [What has run on a real robot, and what has not](#what-has-run-on-a-real-robot-and-what-has-not)
 - [Which models work](#which-models-work)
   * [Pilot LLMs](#pilot-llms)
@@ -187,7 +187,7 @@ uvx --from "roboglot[microduck,openai]" roboglot run microduck-lookout --llm oll
 ```
 
 - **The square.** A wheeled base's mock keeps a pose that follows what it is told to drive, so `run --goal "walk in a square" --robot rosbridge:mock` ends with `closed the square 0.00 m from where it started, after four 0.50 m legs with a 90 degree turn between each`.
-- **The ball.** Seven of the other mocks draw an orange one for the detector to find.
+- **The ball.** Six of the other mocks draw an orange one for the detector to find.
 - **Why every line has `--from`.** It names a body, because Roboglot itself ships none ([Installation](#installation)).
 - **Where a key goes.** In the environment or in a `.env` file ([Configuration](#configuration)). `roboglot doctor` tells you what is missing.
 
@@ -257,7 +257,7 @@ Either way you need the arm and its serial port, a USB webcam, and Python 3.12 o
 
 7. **The first task moves nothing itself.** `lerobot-lookout` allows `report_state` and `stop` and nothing else: it reads the arm and says what it found. There is nothing to improvise, so the scripted pilot is enough and this costs no tokens.
 
-   **From here on, start with the arm lying in its fold and your hands out of its way.** Connecting takes torque off for a moment, and the run then drives the arm there at once, with no count for your hands.
+   **From here on, start with the arm lying in its fold and your hands out of its way.** Connecting takes torque off for a moment, so support an arm that is not in its fold while it connects. The run then says it is about to fold it and gives your hands 3 seconds to come away before it drives the arm there, and Ctrl-C or q in those seconds stops the run with nothing moved. An arm already lying in its fold starts with no wait.
 
     ```bash
     roboglot run lerobot-lookout --robot arm-01 --llm fake
@@ -553,7 +553,7 @@ The verbs the LLM can pick from are the robot's real, existing capabilities and 
 
 | Kind | Verbs | What they are |
 |---|---|---|
-| Core | `observe` `report_state` `stop` `say` `move` `go_to` `search_scan` `approach_and` `map` `mark_place` `forget_place` `go_to_place` | on any robot whose manifest satisfies their requirements (a camera, a twist intent, a sound intent). The last four name the spots a robot stood on, list them and walk back to them, on one whose connection says where it is: a Microduck, a MOSS rover and a rosbridge base by their own odometry, and the mocks of all three ([docs/concepts/places.md](docs/concepts/places.md)) |
+| Core | `observe` `report_state` `stop` `say` `move` `go_to` `search_scan` `approach_and` `map` `mark_place` `forget_place` `go_to_place` | on any robot whose manifest satisfies their requirements (a camera, a twist intent, a sound intent). The last four name the spots a robot stood on, list them and walk back to them, on one whose connection says where it is: a Microduck and a rosbridge base by their own odometry, and the mocks of both ([docs/concepts/places.md](docs/concepts/places.md)) |
 | Microduck | `sit` `stand` `stand_up` `kick` `grab` `gaze` `quack` `watch` | one each per behaviour the robot ships with, each an *intent* the robot's own controllers execute. `watch` is Roboglot's own reflex, told below |
 | LeRobot arm | `move_joints` `gripper` `place` `pick` `manipulate` | an SO-101 class arm. `pick` and `manipulate` are each one skill intent the arm's own learned policy executes, confirm gated, and there when a run names a policy server with `--policy-url` and always on the mock, which scripts its own. `manipulate` hands the policy one short subtask and never says the task is done |
 | rosbridge base | `introspect` | a wheeled base over ROS 2. It gets `move`, `stop` and `report_state`, plus `observe`, `go_to`, `search_scan` and `approach_and` once an image topic is configured. `introspect` asks the bridge what the body is: the topic list and the robot's own description, which is where its weight and its joint count come from |
@@ -561,8 +561,6 @@ The verbs the LLM can pick from are the robot's real, existing capabilities and 
 | XLeRobot | `move_joints` `gripper` | a dual-arm cart. The arm joints are a normalised -100..100 range, not degrees, and `gripper` takes a `side` because there are two of them |
 | AlohaMini | `lift` `move_joints` `gripper` `home_arms` | two arms on a motorised lift. The arm verbs refuse until Roboglot's own host wrapper is running on the robot ([why](#connect-any-robot)) |
 | ToddlerBot | `look` `stand` `perform` `grip` | a humanoid. `look` turns a two joint neck, and `search_scan` sweeps that head instead of turning the body. `stand` slews to the safe pose and is not a way up from a fall. `perform` plays only the keyframe motions the daemon actually loaded, and `grip` appears on the gripper builds, which carry two more motors |
-| Huebot | `sit` `stand` `stand_up` `kick` `quack` | a 25 cm biped with the Microduck's verbs, because the shim its maker is writing is to answer the Microduck's protocol. `gaze` and `watch` are missing since that shim does not answer `robot.look` yet, and `grab` waits for its maker to say what `ground_pick` does on Huebot. `sit`, `stand` and `kick` are there only when the shim lists the skill each one sends ([docs/adapters/huebot/README.md](docs/adapters/huebot/README.md)) |
-| MOSS | `drive_to` `explore` `pick_and_drop` `stow_arm` `collect_litter` | a small tracked rover that picks up litter. `drive_to` and `explore` hand a goal or a few minutes to MOSS's own planner and explorer, and `pick_and_drop` and `stow_arm` play the maker's fixed arm cycle, which reaches for nothing. `collect_litter` gives the rover to MOSS's own litter mission. It is the one `dangerous` verb, and it runs once per stack start ([docs/adapters/moss/README.md](docs/adapters/moss/README.md)) |
 | Industrial arm on ROS 2 | `move_joints` | rehearsed only. `move_joints` sends one goal to every joint, at most at a tenth of each joint's rated speed at its fastest, and asks a person first every time. On `rosarm:mock` `--yes` may answer for them, and on `rosarm:ws` it does not. There is no gripper and no `pick`: Roboglot drives no tool, and it never powers, enables or un-brakes an arm ([docs/adapters/rosarm/README.md](docs/adapters/rosarm/README.md)) |
 | Aliases | `get_frame` `walk_to` `walk` | the 0.3 names of `observe`, `go_to` and `move`. They keep working in every `.glot` file, and the older starter files still spell `go_to` as `walk_to` |
 | Learned | *(none yet)* | [v2](#roadmap): policies registered like any other verb. The arm's `pick` and `manipulate` do run a learned policy, and they are the arm's own verbs rather than these ([docs/guides/policies.md](docs/guides/policies.md)) |
@@ -617,7 +615,7 @@ And the same shape with two robots, from the `team.jsonl` of a `team-hello` run:
 
 ## Which robots work
 
-Ten robots have an adapter. **Exactly one of the ten has driven the real robot, an SO-101 arm, first on 2026-09-15.** For the other nine the honest question is still how much of the path to a first run is tested, which the marks below say:
+Eight robots have an adapter. **Exactly one of the eight has driven the real robot, an SO-101 arm, first on 2026-09-15.** For the other seven the honest question is still how much of the path to a first run is tested, which the marks below say:
 
 - ✅ has run a whole task on its [mock](#no-robot-yet-try-it-in-60-seconds), which stands in for the whole robot.
 - 🧪 is code that reaches a real robot and has never met one. It has run against a **fake**, which stands in for what Roboglot's real connection talks to. After the mark, **daemon** says everything except the robot is exercised, and **names** that the names Roboglot uses were read from upstream source.
@@ -640,16 +638,16 @@ Ten robots have an adapter. **Exactly one of the ten has driven the real robot, 
 
 </details>
 
-### The ten robots
+### The eight robots
 
-Each has two rows, its mock and the real one. Its name links to its page, and [Installation](#installation) has the extra that brings it. `roboglot list-adapters` prints all ten whatever you installed, and marks the ones this machine cannot run, whether the adapter is missing or the library its real backend needs.
+Each has two rows, its mock and the real one. Its name links to its page, and [Installation](#installation) has the extra that brings it. `roboglot list-adapters` prints all eight whatever you installed, and marks the ones this machine cannot run, whether the adapter is missing or the library its real backend needs.
 
 | Robot | `--robot` | The body | How far it has got |
 |---|---|---|---|
 | **[Microduck](docs/adapters/microduck/README.md)** | `microduck:mock` | a 25 cm, 800 g biped from [Pollen Robotics](https://pollen-robotics.com/microduck/) | ✅ mock |
 | | `microduck:jsonrpc` | the real one, over `robotd` | 🧪 names. Early pre-orders arrive around Christmas 2026, later orders in four to six months ([checklist](docs/adapters/microduck/hardware-checklist.md)) |
 | **[Open Duck Mini v2](docs/adapters/open_duck/README.md)** | `open_duck:mock` | a 42 cm [biped](https://github.com/apirrone/Open_Duck_Mini) you can 3D print and build yourself | ✅ mock |
-| | `open_duck:bridge` | the real one, through a daemon Roboglot ships for its Raspberry Pi | 🧪 daemon. **The nearest of the nine to a first run of its own**, because the hardware is buildable today ([checklist](docs/adapters/open_duck/hardware-checklist.md)) |
+| | `open_duck:bridge` | the real one, through a daemon Roboglot ships for its Raspberry Pi | 🧪 daemon. **The nearest of the seven to a first run of its own**, because the hardware is buildable today ([checklist](docs/adapters/open_duck/hardware-checklist.md)) |
 | **[LeRobot arm](docs/adapters/lerobot/README.md)** | `lerobot:mock` | an SO-101 class desktop arm | ✅ mock |
 | | `lerobot:real` | the real one, through LeRobot | 🤖 hardware, first on 2026-09-15 ([every day, and what went wrong](#what-has-run-on-a-real-robot-and-what-has-not)), on Python 3.12 or 3.13 ([Quickstart](#quickstart-a-lerobot-so-101-arm), [first run](docs/adapters/lerobot/first-run.md), [checklist](docs/adapters/lerobot/hardware-checklist.md)) |
 | **[Any ROS base](docs/adapters/rosbridge/README.md)** | `rosbridge:mock` | any wheeled base that takes a Twist | ✅ mock |
@@ -660,10 +658,6 @@ Each has two rows, its mock and the real one. Its name links to its page, and [I
 | | `alohamini:zmq` | the real one, over the ZeroMQ host it already ships | 🧪 names. The wire is exercised against a fake host over loopback ([checklist](docs/adapters/alohamini/hardware-checklist.md)) |
 | **[ToddlerBot](docs/adapters/toddlerbot/README.md)** | `toddlerbot:mock` | a small open source humanoid you can build | ✅ mock |
 | | `toddlerbot:bridge` | the real one, through a daemon Roboglot ships for it | 🧪 daemon: the protocol and the daemon's own safety machinery exercised against a fake body over loopback ([checklist](docs/adapters/toddlerbot/hardware-checklist.md)) |
-| **[Huebot](docs/adapters/huebot/README.md)** | `huebot:mock` | a 25 cm [biped](https://ce-net.com/huebot) from Leif Rydenfalk, with behaviour code of its own, a camera, a distance sensor and an LED face | ✅ mock |
-| | `huebot:jsonrpc` | the real one, over a shim its maker is writing for it | 🧪 names. Exercised against a fake shim over loopback, and nobody has seen the real one ([what it must answer](docs/adapters/huebot/README.md#what-huebots-shim-must-answer)). Its maker's page says every kit order ships before Christmas ([checklist](docs/adapters/huebot/hardware-checklist.md)) |
-| **[MOSS](docs/adapters/moss/README.md)** | `moss:mock` | a small tracked [rover](https://github.com/metrox-eth/moss) that picks up litter, with an arm that drops what it picks into a bin on top | ✅ mock |
-| | `moss:cockpit` | the real one, over its own cockpit and a bridge Roboglot ships for the rover | 🧪 names. Nothing has run on a rover ([checklist](docs/adapters/moss/hardware-checklist.md)) |
 | **[Industrial arm on ROS 2](docs/adapters/rosarm/README.md)** | `rosarm:mock` | a Universal Robots UR5e, a KUKA LBR iisy 3 R760, a KUKA LBR iiwa 7 R800 or a Yaskawa MotoMini, chosen with `--robot-type` | ✅ mock: the real transport over a fake rosbridge and a fake of each arm's driver, written from reading its source. `rosarm-lookout` and a confirmed wave run on all four |
 | | `rosarm:ws` | the real one, through its ROS 2 driver and `rosbridge_server` | 📄 described: bound code that refuses at `make()` and at `roboglot robot add` until somebody names an owner and a date for its first hardware run. No job has run it against a real controller either ([status](docs/adapters/rosarm/README.md#status)) |
 
@@ -704,12 +698,11 @@ An SO-101 has run Roboglot on 8 days on record: 2026-09-15 on 0.9.0, 2026-09-23 
 
 </details>
 
-**The other nine bodies have not met hardware.** Their real backends speak names read from upstream source at a pinned commit, and have only ever talked to fakes, MOSS's to its maker's cockpit in demo mode as well:
+**The other seven bodies have not met hardware.** Their real backends speak names read from upstream source at a pinned commit, and have only ever talked to fakes:
 
 - **Open Duck Mini and ToddlerBot.** Those fakes are the daemons Roboglot itself ships for the robot, exercised over loopback, so there only the body is untested.
-- **MOSS.** The bridge is Roboglot's own too, exercised over loopback in its fake mode, beside a fake of MOSS's cockpit. Roboglot's client has also run against MOSS's own cockpit in its demo mode, on Windows and on Linux.
 
-**Described bodies.** Beyond the ten, Roboglot describes robots it drives no part of, such as a Unitree B2 and a Franka Research 3. Each is one file of its maker's published figures, with a source and the day it was read beside every one, and nothing here has checked a figure against a robot ([ADR-0077](docs/adr/0077-a-body-roboglot-only-describes-is-one-yaml-in-the-core.md)).
+**Described bodies.** Beyond the eight, Roboglot describes robots it drives no part of, such as a Unitree B2 and a Franka Research 3. Each is one file of its maker's published figures, with a source and the day it was read beside every one, and nothing here has checked a figure against a robot ([ADR-0077](docs/adr/0077-a-body-roboglot-only-describes-is-one-yaml-in-the-core.md)).
 
 <details>
 <summary>What a described body is for, which there are, and how one joins</summary>
@@ -849,12 +842,12 @@ Version 0.35, one real arm and mocks for the rest. No team, no learned policy an
 
 | Piece | Status |
 |---|---|
-| Manifests and core verbs (`roboglot list-adapters`, `roboglot list-verbs --robot`) | ✅ ten adapters, twelve core verbs that appear only where the manifest meets their requirements, speed limits from the manifest, `manifest.schema.json` generated and drift tested |
+| Manifests and core verbs (`roboglot list-adapters`, `roboglot list-verbs --robot`) | ✅ eight adapters, twelve core verbs that appear only where the manifest meets their requirements, speed limits from the manifest, `manifest.schema.json` generated and drift tested |
 | MCP server (`roboglot serve-mcp`) | ✅ for Claude Code and Claude Desktop, its nine `robot_*` tools tested in process against the mocks, no Claude Desktop session on record |
 | Driving by hand (`roboglot drive`) | ✅ tested offline against the mock Microduck, the scripted pilot and stand-ins for a decision LLM. 🧪 one session has driven a real robot from a keyboard, the SO-101 in [E186](docs/examples/lerobot/e186/README.md), and no real decision LLM has answered its question ([docs/guides/drive.md](docs/guides/drive.md)) |
 | The page (`roboglot ui`, `roboglot[ui]`) | ✅ its screens driven by Streamlit's own test harness in CI's `ui` job, which also starts `roboglot ui` and waits for its health check to answer, and the guide's screenshots are real runs with the scripted pilot. 🧪 never tried from a phone: at a phone's width it has been seen only in a headless browser ([docs/guides/web-ui.md](docs/guides/web-ui.md)) |
 | Memory between runs (`roboglot memory`, `remember`) | ✅ tested end to end offline. 🧪 the `remember` tool exercised by one cloud LLM on a real robot, `gpt-6-astra` on 2026-09-15 ([What happened in that run](#what-happened-in-that-run), [docs/guides/memory.md](docs/guides/memory.md)) |
-| Places (`mark_place`, `map`, `forget_place`, `go_to_place`, `roboglot map`, `roboglot places`) | ✅ against the Microduck mock's scripted pose, against stand-ins for MOSS's cockpit and a rosbridge base, and from the command line on `rosbridge:mock`. 🧪 Roboglot's `mapd` client has met only a stand-in, never `mapd`, the real duck's own mapper, which Roboglot read on a branch before robotd's releases had it (UNVERIFIED), and no real robot has walked back to a place ([docs/concepts/places.md](docs/concepts/places.md)) |
+| Places (`mark_place`, `map`, `forget_place`, `go_to_place`, `roboglot map`, `roboglot places`) | ✅ against the Microduck mock's scripted pose, against a stand-in for a rosbridge base, and from the command line on `rosbridge:mock`. 🧪 Roboglot's `mapd` client has met only a stand-in, never `mapd`, the real duck's own mapper, which Roboglot read on a branch before robotd's releases had it (UNVERIFIED), and no real robot has walked back to a place ([docs/concepts/places.md](docs/concepts/places.md)) |
 | Providers: twelve cloud vendors, fake | ✅ tested offline against stubbed SDK clients, with one hand curated catalogue of 122 LLM ids (`roboglot list-models`). 🧪 two of those LLMs have driven a real robot, the SO-101 arm: OpenAI's `gpt-6-astra` and `gpt-6-sol`. No OpenRouter LLM has answered a real Roboglot request: its chat requests have only reached a stand-in on 127.0.0.1, through the real `openai` SDK |
 | Local LLMs (Ollama, vLLM, llama.cpp, LM Studio, any OpenAI compatible server) | ✅ tested against the OpenAI wire format, 🧪 never run on this machine. What one contributor measured with Qwen3-32B-AWQ on vLLM is their report ([docs/guides/local-llms.md](docs/guides/local-llms.md#honest-notes)) |
 | Registered robots and teams (`roboglot robot`, `roboglot team`) | ✅ both command groups tested offline, with `robot list --probe` answered by the mocks. Pointed at hardware on 2026-09-23, when the SO-101 was registered as `arm-01` with a rest pose and every run of the day named it ([docs/guides/registry.md](docs/guides/registry.md)) |
@@ -895,10 +888,10 @@ You need Python 3.11 or newer and [`uv`](https://docs.astral.sh/uv/), on Windows
 
 **Coming from 0.34.0?** Nothing in this release reads the earlier name, and [docs/guides/upgrading.md](docs/guides/upgrading.md) is what to move, rename and replace, on your computer and on each robot, in order.
 
-**`uv pip install roboglot` installs no robot.** It brings the core: the loop, the executor and the contract. Each of the ten bodies is its own package on PyPI (`roboglot-microduck`, `roboglot-lerobot` and eight more) that the extra of the same name pulls in, so the only robot code on your machine is the robot you own. `roboglot[robots]` is all of them. Until one is installed, every command that needs a body refuses and says what to install. Which one a command means when you name none is in [Configuration](#configuration).
+**`uv pip install roboglot` installs no robot.** It brings the core: the loop, the executor and the contract. Each of the eight bodies is its own package on PyPI (`roboglot-microduck`, `roboglot-lerobot` and six more) that the extra of the same name pulls in, so the only robot code on your machine is the robot you own. `roboglot[robots]` is all of them. Until one is installed, every command that needs a body refuses and says what to install. Which one a command means when you name none is in [Configuration](#configuration).
 
 <details>
-<summary>The ten bodies, with the extra and the package of each</summary>
+<summary>The eight bodies, with the extra and the package of each</summary>
 
 <!-- generated: adapters, by scripts/adapters_docs.py from roboglot/adapters/catalogue.py. Change a row there and run the script, not this table. -->
 
@@ -911,8 +904,6 @@ You need Python 3.11 or newer and [`uv`](https://docs.astral.sh/uv/), on Windows
 | [XLeRobot](docs/adapters/xlerobot/README.md) | `roboglot[xlerobot]` | `roboglot-xlerobot` |
 | [AlohaMini](docs/adapters/alohamini/README.md) | `roboglot[alohamini]` | `roboglot-alohamini` |
 | [ToddlerBot](docs/adapters/toddlerbot/README.md) | `roboglot[toddlerbot]` | `roboglot-toddlerbot` |
-| [Huebot](docs/adapters/huebot/README.md) | `roboglot[huebot]` | `roboglot-huebot` |
-| [MOSS](docs/adapters/moss/README.md) | `roboglot[moss]` | `roboglot-moss` |
 | [Industrial arm on ROS 2](docs/adapters/rosarm/README.md) | `roboglot[rosarm]` | `roboglot-rosarm` |
 
 <!-- end generated: adapters -->
@@ -923,14 +914,14 @@ The extras are independent and they compose. One line for each:
 
 ```bash
 uvx roboglot --version                                   # the core on its own: the loop, the executor, the contract
-uv pip install "roboglot[microduck]"                     # then a body: or lerobot, rosbridge, open_duck, xlerobot, alohamini, toddlerbot, huebot, moss, rosarm
-uv pip install "roboglot[robots]"                        # or all ten at once, each with the SDK its real backend needs
+uv pip install "roboglot[microduck]"                     # then a body: or lerobot, rosbridge, open_duck, xlerobot, alohamini, toddlerbot, rosarm
+uv pip install "roboglot[robots]"                        # or all eight at once, each with the SDK its real backend needs
 uv pip install "roboglot[microduck-camera]"              # the duck plus its WebRTC camera
 uv pip install "roboglot[lerobot-vla]"                   # the arm's policy server: LeRobot, torch and transformers, Python 3.12 or 3.13
 uv pip install "roboglot[ui]"                            # the page in a browser or on a phone, roboglot ui: Streamlit
 uv tool install "roboglot[onboard]"                      # on a robot's own computer: roboglot onboard, Robot Passport, with --python 3.12 on JetPack 6
 uv pip install "roboglot[anthropic]"                     # the brain: or openai, gemini, grok, mistral, deepseek, cohere, qwen, kimi, glm, meta, openrouter, all
-git clone https://github.com/rokbenko/roboglot && cd roboglot && uv sync   # contributors: the core and all ten adapters, editable
+git clone https://github.com/rokbenko/roboglot && cd roboglot && uv sync   # contributors: the core and all eight adapters, editable
 ```
 
 **The arm needs Python 3.12 or 3.13,** because those are what LeRobot has a build for. `roboglot[lerobot]` installs on every Python Roboglot runs on, 3.11 to 3.15, and on the others it leaves you with `lerobot:mock`. The install output does not say so and `roboglot doctor` does. What works on which Python: [docs/faq.md](docs/faq.md#which-python-do-i-need).
@@ -956,7 +947,7 @@ On 2026-12-03 the built wheel alone, in a new Python 3.12 environment, came to 1
 
 </details>
 
-**What a version promises.** The eleven packages always ship together, with one version. A requirement that allows one minor takes every fix to it and nothing new.
+**What a version promises.** The nine packages always ship together, with one version. A requirement that allows one minor takes every fix to it and nothing new.
 
 <details>
 <summary>While Roboglot is 0.x: what a patch and a minor may change</summary>
@@ -979,7 +970,7 @@ uvx --from "roboglot[rosbridge]" roboglot run --goal "walk in a square" --robot 
 # the same goal with Claude
 uvx --from "roboglot[rosbridge,anthropic]" roboglot run --goal "walk in a square" --robot rosbridge:mock --llm anthropic
 
-# a task file (seventeen ship with the core, the starter table below lists them)
+# a task file (sixteen ship with the core, the starter table below lists them)
 uvx --from "roboglot[microduck]" roboglot run hello-world --llm fake
 ```
 
@@ -1039,4 +1030,20 @@ Cloud or local, same command. [Pilot LLMs](#pilot-llms), in the section on model
 
 **`roboglot run`**
 
-- **The cost.** `--price` says what the pilot LLM costs in USD per million tokens (`in=3,out=15[
+- **The cost.** `--price` says what the pilot LLM costs in USD per million tokens (`in=3,out=15[,cache_read=0.3,cache_write=3.75]`), when Roboglot has no published rate for it or yours is negotiated.
+- **The map.** `--map-address` says where a real Microduck's own map, `mapd`, answers beside its robotd, in robotd's releases from `daemon-v0.21.0` (UNVERIFIED: it was read on a branch before that).
+- **The exit code.** 1 when a run does not succeed, 3 when the pilot judged the task beyond this body and nothing moved, and 4 when it succeeded and its record refused a write, which it says on stderr.
+
+**`roboglot serve-mcp`**
+
+- `--glotfile` starts with a contract loaded on the default robot, and `--lock-glotfile` refuses a later file that asks for more than it.
+- It also takes `--address`, `--dry-run`, `--no-memory`, `--memory-dir` and `--no-log`. The last drops the `log` block the four tools that reach the robot come back with, as well as the same lines on stderr.
+
+**`roboglot policy serve`** and the two beside it
+
+- **`list`** prints the policy types `serve` serves and the ones it refuses with why, on a machine with no LeRobot. `--json` for a script.
+- **`serve --policy OWNER/NAME@REVISION`** serves a LeRobot checkpoint of [the families it has read](#learned-policies-and-vlas), with `roboglot[lerobot-vla]` on Python 3.12 or 3.13. It runs at `--fps` or the rate of the dataset the checkpoint was trained on. It refuses any processor step it has not read, any code the checkpoint names and any model it names inside itself that `--pin REPO@REVISION` does not fix.
+- **`serve --policy scripted:NAME`** serves a scripted one that needs no torch. `scripted:hold` holds the arm where it is, and `scripted:sweep` swings its wrist.
+- **Either runs** on `127.0.0.1:9875` until Ctrl+C.
+- **`check`** asks a running server what it serves (`--policy-url`, with `--policy-token` or `ROBOGLOT_POLICY_TOKEN`), or serves `--policy` itself for the length of the check. A tiny random ACT and a tiny random X-VLA run through it in CI, and a trained ACT has on a laptop's CPU.
+- **`--bench`** on `check` streams synthetic observations at the policy's rate. It says the rate it achieved, the ticks with nothing to send and the ones skipped while it waited, the round trip, and the `--latency-s` to declare. That is r

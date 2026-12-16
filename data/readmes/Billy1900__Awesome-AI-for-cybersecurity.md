@@ -107,6 +107,7 @@ Notable solutions include Next-Generation Firewall (NGFW),Web Application Firewa
 
 
 ## 9. AI Security Agents
+- [AutoCat Solana Token Risk MCP](https://github.com/ij8055563-wq/Autocat-mec) - Open-source (MIT) read-only MCP server that gives AI agents Solana token risk data: RugCheck score with its open flags, mint and freeze authority, top-holder and liquidity readings, plus 50 decoded Solana errors. No wallet, key or sign-up.
 - [Darkmoon](https://github.com/ASCIT31/Dark-Moon) — Open-source (GPL-3.0) autonomous AI pentest platform and MCP host with per-tech offensive sub-agents, Active Directory and Kubernetes coverage, 80+ tools, and an evidence trail per finding.
 - [DevLab MCP Scanner](https://github.com/devlab-group/mcp-scanner) - Open-source (Apache-2.0) scanner for MCP servers that agents connect to: source code in six languages, npm and PyPI packages, and live servers. It traces tool inputs to command, file and network sinks, flags servers reachable without authentication and poisoned tool descriptions, and reports what it could not check.
 - [EnigmAgent](https://github.com/Agnuxo1/EnigmAgent) — AI security agent for research infrastructure (pentest + blue team + CTF). 14+ specialized agent roles (Scientist, Pentester, SOC Analyst, Forensic Investigator) with zero-configuration deployment via Docker Compose.
@@ -132,5 +133,6 @@ Notable solutions include Next-Generation Firewall (NGFW),Web Application Firewa
 ### 8.2 Survey Paper
 - [Deep Learning Algorithms for Cybersecurity Applications: A Technological and Status Review](https://www.sciencedirect.com/science/article/pii/S1574013720304172)
 - [Machine Learning and Cybersecurity Hype and Reality](https://cset.georgetown.edu/publication/machine-learning-and-cybersecurity/)
+- [QuorumProof MCP & Verify](https://github.com/Quorum-Proof/quorumproof-verify) - Free, no-signup read-only Streamable HTTP MCP server (`https://quorumproof.com/mcp`, `com.quorumproof/quorumproof-mcp`) for deterministic live DMARC/SPF/DNSSEC/CAA/MTA-STS domain security audits, paired with an MIT Python 3.10+ offline SHA-256/Ed25519 evidence-bundle verifier CLI.
 
 

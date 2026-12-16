@@ -30,6 +30,7 @@ https://github.com/user-attachments/assets/6aea9bf3-704a-4654-b324-319c21de99d0
 - Inspect request history with filters (all-selected-by-default multi-selects, so "every key except this one" is one click), sorting, shareable time ranges, payloads, and timing details. Usage rollups outlive raw request logs.
 - Load and unload models, inspect capabilities and history, pause inference (llama-swap v268+), and edit validated configuration.
 - Control access with dashboard login, API keys, rate limits, model permissions, and MCP relay allow-lists.
+- See when each key was last used on the **API Keys** page. Hover over the relative time for the exact local timestamp. “Never” means no request for that key remains in the log.
 - Log where your agents connect: llama-dash doubles as an `HTTPS_PROXY` that records each tunnel's host, port, key, duration and bytes (metadata only, no TLS interception). Off by default.
 - Route requests to local models, peers, or direct upstreams. Rewrite model names, reject requests, inject credentials or system prompts, and limit request sizes.
 - Test chat, image, speech, transcription, and realtime voice models in the playground.
@@ -189,7 +190,9 @@ NO_PROXY=llama-dash,localhost,127.0.0.1 \
 claude
 ```
 
-Each completed CONNECT tunnel logs its destination host and port, API key ID, duration, bytes each way, and outcome. The **Network** page streams new rows into the filtered list. The chart and totals refresh within five seconds of activity.
+Each completed CONNECT tunnel logs its destination host and port, API key ID, duration, bytes each way, and outcome. The **Network** page (`/network`) highlights completed tunnels as they arrive. Press `/` to search by host, use `↑` and `↓` to navigate, and press Enter to inspect a connection. The chart and totals refresh within five seconds of activity.
+
+Both **Requests** and **Network** let you select time buckets to narrow the log. **Clear filters** resets the search, filters, and selected buckets while keeping the timeframe. On smaller screens, expand **Filters** or **Traffic** to use those controls.
 
 Host search matches substrings, while links in the drawer match the exact host. Select a row to compare connections by host, key or client within the current time range. Use **J** and **K** to step between rows, **Enter** to inspect and **Esc** to close. The CONNECT code describes the proxy response. The total duration includes setup and the TCP connect time.
 

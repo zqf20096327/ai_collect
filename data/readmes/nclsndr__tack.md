@@ -44,6 +44,7 @@ file.
 | --------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | Skills    | A link in each harness's skills folder, for you across every project or for one project.                                        |
 | Agents    | A link in Claude Code's agents folder, for you across every project or for one project.                                         |
+| Hooks     | Entries in Claude Code's and Codex's settings files, only for the hooks you turn on.                                            |
 | Docs      | A mount at `.tack/docs` in every worktree, a local browser reader and `tack docs search`.                                       |
 | Scripts   | `tack script run NAME` in any registered project, with only the secrets the script declares and a run history.                  |
 | Profiles  | A reviewed set to turn on beside your own picks, or to fix a project to exactly, carried to another machine in one bundle file. |
@@ -93,7 +94,8 @@ The documentation lives on [tackup.dev](https://tackup.dev/docs/):
   [docs resources and the reader](https://tackup.dev/docs/reference/docs) and the
   [automation contract](https://tackup.dev/docs/reference/automation).
 
-The [glossary](CONTEXT.md) defines source, resource identity, scope and activation.
+The [examples](examples/README.md) are small, complete sources to read or copy. The
+[glossary](CONTEXT.md) defines source, resource identity, scope and activation.
 
 ## Contributing
 

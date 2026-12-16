@@ -88,7 +88,7 @@ separate until the qualification work in #730 is complete.
 | PyPI package | [`kicad-mcp-pro`](https://pypi.org/project/kicad-mcp-pro/) |
 | npm wrapper | [`kicad-mcp-pro`](https://www.npmjs.com/package/kicad-mcp-pro) |
 | MCP Registry name | `io.github.oaslananka/kicad-mcp-pro` |
-| Version | `4.30.4` | <!-- x-release-please-version -->
+| Version | `4.32.1` | <!-- x-release-please-version -->
 | OSS maturity report | [`docs/repo-maturity-report.md`](docs/repo-maturity-report.md) |
 | OpenSSF evidence | [`docs/openssf-evidence.md`](docs/openssf-evidence.md) |
 
@@ -190,7 +190,12 @@ KiCad test board and verify its independent on-disk state.
 
 `setup` guides the local MCP client configuration without requiring a Cloud
 account. For scripts, use `kicad-mcp-pro setup --agent claude-code`; the
-existing `init` and `quickstart` aliases remain supported.
+existing `init` and `quickstart` aliases remain supported. `quickstart` pins the
+configured `uvx` launcher to the **exact running CLI version**, then tests
+that saved command, including the reported server identity, exact version and
+effective read-only stdio mode. After upgrading KiCad MCP Pro, rerun
+`quickstart` to refresh the version pin. A fully offline first launch requires the matching
+distribution to already be cached; it never silently substitutes an older release.
 
 To check for a stable update or safely remove a CLI installation:
 

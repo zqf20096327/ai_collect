@@ -41,6 +41,14 @@ cd your-repo
 gh sheriff install
 ```
 
+On first install, Sheriff asks who pays for planning and reviews. Choose **Individual accounts**
+(`--personal`) to install without repository AI keys, or **Shared repository account** (`--shared`)
+to fund all tasks with the same keys.
+
+With individual accounts, the issue creator can opt into paying for planning. Once
+someone accepts a task, their account covers replans and reviews. See [setting up individual accounts](COLLABORATION.md#runner-setup)
+before turning on required checks, since a task without an authorized payer cannot pass review.
+
 ## From issue to production
 
 Suppose you open a GitHub issue asking for a CSV export of transaction history. Once you've set up a
@@ -129,7 +137,8 @@ gives no free retry.
 - Admin rights on the repository.
 - [GitHub CLI](https://cli.github.com), logged in.
 - Python 3.9 or newer.
-- A Claude subscription, and optionally an OpenCode Go or Zen key ([Reviewers](#reviewers)).
+- For repository billing, a Claude subscription and optionally an OpenCode Go or Zen key ([Reviewers](#reviewers)).
+  For individual billing, an isolated Linux runner with access to authorized credentials before the first AI job.
 - Runners: Sheriff runs on every pull request event, by default on GitHub-hosted runners, which bill Actions minutes on
   private repositories. Plan for self-hosted ones ([Runners and Actions minutes](#runners-and-actions-minutes)).
 
@@ -141,6 +150,11 @@ gh sheriff install --repo owner/name
 gh sheriff doctor --repo owner/name
 ```
 
+Choose who pays before Sheriff writes any settings or asks for credentials. There is no default.
+For scripts and `--yes`, pass `--personal` or `--shared` on first install. This also applies to
+`--dry-run` without a terminal. Reinstalling keeps the saved choice, including shared billing on older
+installations. Sheriff refuses `--shared` on a repository already configured for individual accounts.
+
 `install` sets a repository up for the first time. It works for organisations and personal accounts and is safe to
 re-run: it adds what is missing, rewrites the `Sheriff` ruleset only when it differs from the current rules, closes older
 install pull requests and keeps the modes you chose. `install --dry-run` changes nothing and prints every change it would
@@ -148,8 +162,9 @@ make. A repository that already has Sheriff takes new releases with [`gh sheriff
 
 1. Creates two environments only the default branch can use: `sheriff` (the GitHub App key) and `sheriff-review`
    (the reviewer keys).
-2. Creates a GitHub App for your account (one click in the browser). Only this App can post `Review` and `Merge gate`.
-3. Asks which reviewers to use and stores their keys. A new install also turns planning on (`--plan off` skips it) and
+2. Creates a GitHub App for your account and [sets up its icon](#sheriff-icon). Only this App can post `Review` and `Merge gate`.
+3. Asks which reviewers to use. With `--shared`, it stores their keys in `sheriff-review`. With `--personal`, it sets
+   `SHERIFF_PERSONAL=on` and skips AI keys. Reinstalling and `gh sheriff models` respect that setting. A new install also turns planning on (`--plan off` skips it) and
    sets `SHERIFF_PLAN_SINCE`; if the App cannot post plans yet, planning stays off and `install` prints how to grant
    the permission. A new install merges one pull request per deploy; `--merges bundle` batches them ([Merges](#merges)).
 4. Opens a pull request adding `.github/workflows/sheriff.yml` and `sheriff-relay.yml`, which Sheriff reviews and which
@@ -157,11 +172,28 @@ make. A repository that already has Sheriff takes new releases with [`gh sheriff
    finishes (those runs never start a review); run `install` again after adding or renaming one.
 5. Turns on auto-merge and creates a ruleset named `Sheriff` on the default branch. It requires a pull request,
    `Review` and `Merge gate`, and every review thread resolved, and it blocks deletion and force-pushes. Your existing
-   required checks are kept.
+   required checks are kept. With individual accounts and no `SHERIFF_RUNS_ON`, installation leaves merge
+   rules unchanged even with `--yes`. Set up the isolated runner and verify a payer before running
+   `gh sheriff install` again to require reviews.
 6. Adds four issue fields to your account and a Projects board named `<repo> work`, or the existing board you name with
    `--project-name` (saved as `SHERIFF_PROJECT`), then turns work state on and sets `SHERIFF_WORK_STATE_SINCE` (skip
    with `--no-work-state`). Re-running `install` on an existing install never turns work state on; use
    `gh sheriff update --work-state on`.
+
+### Sheriff icon
+
+Sheriff includes its [icon](assets/sheriff.png) in published plans and reviews automatically.
+GitHub manages the avatar next to the bot's name separately. One avatar applies to every repository using that App.
+
+On a new App registration, `install` can upload the bundled PNG through GitHub's settings page.
+For automated upload, install Python Playwright and its Chromium browser in the Python environment that runs Sheriff
+(`python3 -m pip install playwright`, then `python3 -m playwright install chromium`). Sign in to GitHub as an
+App manager in the temporary browser when prompted. Sheriff selects the file and clicks **Set new avatar**.
+Reinstalling or rotating a key preserves an existing App's avatar.
+
+To replace an existing avatar, run `gh sheriff avatar --repo owner/name`. With `--no-browser`, or if automation
+is unavailable, Sheriff prints the App settings and image links. In **Display information**, choose **Upload a logo**,
+select the PNG and click **Set new avatar**. See [GitHub's badge instructions](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/creating-a-custom-badge-for-your-github-app).
 
 ## Updates
 
@@ -182,10 +214,15 @@ gh sheriff update
 `update` opens the trigger-files pull request only when the templates changed, rewrites the `Sheriff` ruleset only when
 it differs, and, while work state is on, adds missing issue fields, board columns, views and open task issues, and sets a
 variable a release needs (such as `SHERIFF_WORK_STATE_SINCE`) when it is missing. It never touches secrets or keys,
-reviewer models, the plan, merge or updates modes, the board's own Status options or views, and it never turns a feature
-on or off. A second `update` changes nothing. On a repository without Sheriff it stops and points to `install`.
+reviewer models, the plan, merge or updates modes, custom Status options or existing views. It adds missing Stage options to a default Status field.
+Feature switches change only when requested. A second `update` changes nothing. On a repository without Sheriff it stops and points to `install`.
 
-Work state is an explicit choice on an existing repository: `gh sheriff update --work-state on [--project-name "<board>"]`
+On an existing individual-account installation, use `gh sheriff update --issue 42` as the person who
+accepted the upgrade task. Replace 42 with its open issue number. The same flag works on `install`.
+When files change, Sheriff links the generated pull request to that task and includes its ID in the title.
+It never accepts the cost for you. No issue is needed to bootstrap a new install.
+
+Work state is an explicit choice on an existing repository. `gh sheriff update --work-state on [--project-name "<board>"]`
 turns it on with `SHERIFF_WORK_STATE_SINCE` set to now, so issues closed before it are never reopened, and reuses the
 board you name; `--work-state off` turns it off and keeps the fields, the board and every Stage. With `--dry-run`, turning
 it on also previews the first sync: how many tasks it would move, reopen and close.
@@ -368,7 +405,7 @@ and review in GitHub Actions. You can also give the prompt below to a coding age
    ```
 
 4. In [Settings → Scheduled tasks](https://t3.codes/docs/project-settings#scheduled-tasks-and-webhooks), choose
-   this project and a coding model. Run every 10 minutes with **One thread (fresh session each run)** and use
+   this project and a coding model. For individual accounts, apply the ownership filters below before enabling the worker. Run every 10 minutes with **One thread (fresh session each run)** and use
    this prompt:
 
 ```text
@@ -384,7 +421,8 @@ plan decision. Stop if there is no eligible work.
 
 Run gh sheriff task claim <ID> before starting and again before pushing. Stop if it fails.
 For new work, create a separate worktree on ai/<ID> from the default branch. Follow the plan,
-write and run tests, push the branch and open a PR whose title ends in (<ID>).
+write and run tests, push the branch and open a PR whose title ends in (<ID>). Include exactly
+one closing reference to the task in its body, such as Closes #42.
 Mark it ready for review. Fix failing checks and Sheriff findings. Answer human PR comments
 and end the reply with <!-- sheriff-ack --> on its own line. If you need a person's decision,
 run gh sheriff task ask <ID> --question "..." and stop. Once answered, act on the reply and
@@ -399,10 +437,10 @@ same work. Your deploy workflow ships the merge. For tasks requiring a live chec
 still needs to [verify the result in production](#tracking-work-with-issues-and-projects).
 
 **Who pays?** Each scheduled run uses the AI account configured in T3 Code, even when it only checks for work.
-Sheriff's plans and reviews use the [repository's credentials](#reviewers) regardless of who claimed the issue.
+With shared billing, Sheriff's plans and reviews use the [repository's credentials](#reviewers).
 The example above lets workers pick up any matching issue. For [multiple collaborators](COLLABORATION.md),
 use `task status --mine --json` and `task claim <ID> --mine` with a personal GitHub login to pick up your
-own or explicitly accepted tasks. Enabling [personal accounts](COLLABORATION.md#runner-setup) separately
+own or explicitly accepted tasks. Shared Apps must use `--owner-id` with that worker’s authenticated owner on both commands and wait for acceptance. Enabling [personal accounts](COLLABORATION.md#runner-setup) separately
 lets the author fund planning and the accepted owner fund subsequent replans and reviews.
 
 **Scaling up.** Replace `t3-1` in the prompt with a unique name for each worker. To reserve harder tasks for a
@@ -420,6 +458,14 @@ Claude models run on a Claude subscription, not an Anthropic API key:
 | Claude (any plan that includes Claude Code) | The smart review and the plan, or a cheap review with a small model | `claude:claude-opus-5-5`, `claude:claude-haiku-5-5` | `CLAUDE_CODE_OAUTH_TOKEN`, from `claude setup-token` |
 | [OpenCode](https://opencode.ai) Go or Zen | The cheap review | `opencode:opencode-go/deepseek-v4.1-flash`, or another `opencode:` model | `OPENCODE_API_KEY` |
 
+On shared accounts, set `SHERIFF_PLAN_MODEL` or `SHERIFF_REVIEW_MODEL` to `claude:claude-opus-5-5+fable`
+to let Opus consult [Fable 5.2](https://code.claude.com/docs/en/advisor) when needed. Use plain
+`claude:claude-opus-5-5` to turn it off. First passes always run without this advisor.
+[Individual accounts](COLLABORATION.md#runner-setup) must opt in separately for each stage.
+Consultations use the same Claude account and can consume usage credits depending on its plan.
+Sheriff includes both models in the stage totals. The usage record includes `fable_input` when
+Claude Code reports Fable usage.
+
 Not supported yet: Anthropic API keys, OpenAI or Codex.
 
 `gh sheriff models` changes reviewers. `gh sheriff stats` shows the smart model's share of the review work and its
@@ -430,10 +476,13 @@ cost, and exits with an error when the share of tokens without cache reads is ab
 
 | Command | Description |
 |---|---|
-| `gh sheriff install` | Set up a repository. Flags: `--repo`, `--first-pass`, `--review-model`, `--plan on\|off`, `--merges serial\|bundle`, `--no-work-state`, `--project-name`, `--no-files`, `--no-browser`, `--dry-run`, `--new-key` (store a fresh App key), `--rotate-secrets` (replace reviewer keys), `--updates auto\|pinned`, `--yes` |
-| `gh sheriff update` | Bring an existing install to this release, keeping every setting you chose. Flags: `--repo`, `--dry-run`, `--work-state on\|off`, `--project-name` |
+| `gh sheriff install` | Set up a repository. Flags: `--repo`, `--issue NUMBER`, `--personal` or `--shared`, `--first-pass`, `--review-model`, `--plan on\|off`, `--merges serial\|bundle`, `--no-work-state`, `--project-name`, `--no-files`, `--no-browser`, `--dry-run`, `--new-key` (store a fresh App key), `--rotate-secrets` (replace reviewer keys), `--updates auto\|pinned`, `--yes` |
+| `gh sheriff avatar` | Set the installed App's icon across its repositories. Use `--repo owner/name` to select the App or `--no-browser` to print the setup links. |
+| `gh sheriff update` | Bring an existing install to this release, keeping every setting you chose. Flags: `--repo`, `--issue NUMBER`, `--dry-run`, `--work-state on\|off`, `--project-name` |
 | `gh sheriff doctor` | Check the setup and print what to fix. Flags: `--repo`, `--no-work-state`, `--project-name` |
 | `gh sheriff models` | Choose the cheap and the smart reviewer. Flags: `--repo`, `--first-pass`, `--review-model`, `--rotate-secrets` |
+| `gh sheriff account add` | [Register a collaborator](COLLABORATION.md#runner-setup) in the trusted runner's repository map using numeric IDs and vault item references |
+| `gh sheriff account list --repo-id ID` | Show local enrollment, automatic planning, providers and model choices without reading credentials |
 | `gh sheriff stats` | Show review and plan usage and cost. Flags: `--repo`, `--prs` (default 50), `--limit` (default 10) |
 | `gh sheriff task new "<title>"` | Create a task issue at Stage Candidate and add it to the board. Flags: `--id`, `--type`, `--verify` (default Live check), `--body-file`, `--project`, `--blocked-by <ID>` and `--blocks <ID>` (repeatable) |
 | `gh sheriff task show <ID>` | Print one task as JSON, with the same fields as `status --json` |
@@ -445,7 +494,7 @@ cost, and exits with an error when the share of tokens without cache reads is ab
 | `gh sheriff task release <ID>` | Clear a task's claim. Flags: `--by`, `--force` (someone else's claim) |
 | `gh sheriff task status` | List open tasks by stage, ready and blocked tasks, and comments waiting for a reply (`--json` for agents) |
 | `gh sheriff task sync [--apply]` | Move each task's `Stage` from pull request and release facts, which CI runs (a dry run without `--apply`; `--task`, `--pages`) |
-| `gh sheriff task board-status [--apply]` | Set the board's built-in `Status` to each item's `Stage` where they differ (a dry run without `--apply`; `--project`) |
+| `gh sheriff task board-status [--apply]` | Mirror this repository’s issue stages. Preview by default. Use `--project` to select the board, `--enroll-since <UTC timestamp>` to add missing issues and repeat `--issue <number>` to limit the scan. |
 | `gh sheriff task reply <ID> --body-file F` | Reply to a person's comment on an issue |
 
 ## Configuration
@@ -454,6 +503,7 @@ All settings are optional repository variables.
 
 | Variable | Default | Description |
 |---|---|---|
+| `SHERIFF_PERSONAL` | Chosen at install | `off` or unset uses shared keys. `on` selects individual accounts. Missing authorization or credentials pause work. The model settings below become defaults for each payer. |
 | `SHERIFF_FIRST_PASS` | none | Cheap reviewer, e.g. `opencode:opencode-go/deepseek-v4.1-flash` |
 | `SHERIFF_REVIEW_MODEL` | `claude:claude-opus-5-5` | Smart model for the final review |
 | `SHERIFF_FIRST_PASS_ROUNDS`, `SHERIFF_REVIEW_ROUNDS` | `3`, `3` | Reviews allowed per pull request |
@@ -473,6 +523,7 @@ All settings are optional repository variables.
 | `SHERIFF_ACK_AUTHORS` | none | Logins, besides bots, that count as agents when replying to comments and as trusted authors for planning |
 | `SHERIFF_UNLOCK_AUTHORS` | none | Logins, besides admins and maintainers, who may grant an extra review (`/sheriff review`) or plan (`/sheriff plan`) |
 | `SHERIFF_DECIDERS` | the issue's author | People asked when a plan needs a decision, and who may answer it besides admins and maintainers ([Planning](#planning)); also whom `task ask` asks without `--to` |
+| `SHERIFF_BOARD_APP` | empty | Optional alternate App slug for organization boards. Selects the `work-state` environment and its worker secrets. |
 | `SHERIFF_PROJECT` | `<repo> work` | Title of the work board; `install --project-name` sets it |
 | `SHERIFF_WORK_STATE_SINCE` | set when work state is turned on | Verified issues closed before this time (UTC) are not audited for evidence, so turning work state on never reopens old work. Without it, closed issues are not audited |
 | `SHERIFF_RUNS_ON` | `ubuntu-latest` | Runner label for the gate, reviews, plans and work state ([Runners and Actions minutes](#runners-and-actions-minutes)) |
@@ -545,10 +596,29 @@ back. `task verify` works only from Released, and `task set` can't set Verified.
 merge among recent pull requests and by searching for its ID; work that no pull request names at all (a setting changed
 by hand) records its evidence without a commit. The sync also runs when an issue is opened or retitled. Pull requests from forks are ignored.
 
-The board is `<repo> work` unless `SHERIFF_PROJECT` names another. Its built-in `Status` mirrors `Stage` only when a `gh` login with Projects access writes it (`task set`,
-`task verify`, `task board-status --apply`). CI's sync runs with the job token, which can't write Projects, so run
-`task board-status --apply` to catch up. The board's Auto-add has to be switched on in the browser, because GitHub has no API for it; `install` opens the
-page for you.
+The board is `<repo> work` unless `SHERIFF_PROJECT` names another. On organization repositories with work state on,
+Sheriff adds new issues even without a task ID or labels. Once an issue has a `Stage`, Sheriff copies it to the board’s
+built-in `Status`. Changing Status by hand lasts until the next sync. GitHub’s Auto-add workflow is optional.
+
+The state job writes issue fields with the repository token. A separate **Sync project board** job on the default
+branch gets an App token limited to issue read and organization Projects write. It checks opened or retitled issues
+and any issues whose Stage changed. Relay events, deploy refreshes (`after_run`) and targeted pull request or
+review dispatches skip the board job when no Stage changed. Only the half-hourly schedule and a Sheriff dispatch
+with all inputs at their defaults reconcile the whole board, including closed issues.
+The state and board jobs each run serially and queue up to 100 pending jobs. If a burst exceeds that limit,
+the next full sync repairs missed updates. To repair sooner, run Sheriff on the default branch with empty inputs.
+Enrollment covers issues created since `SHERIFF_WORK_STATE_SINCE`.
+Archived items and issues from other repositories are left alone. Missing Status options are reported in
+`no_status_option` and fail the board job so you can restore those options and rerun it.
+
+New organization Apps request Projects write access. For an older App, grant that permission and approve it on the
+installation, or set the repository variable `SHERIFF_BOARD_APP` to the slug of an installed App with those permissions.
+For that second option, restrict a `work-state` environment to the default branch and put `WORK_APP_ID` and
+`WORK_APP_KEY_B64` there. The job checks the App identity before changing the board. No AI credentials are needed.
+
+Run `gh sheriff task board-status --enroll-since "$(gh variable get SHERIFF_WORK_STATE_SINCE)"` to preview a full
+repair with your Projects login. Add `--apply` to write it. For personal repositories, enable GitHub’s Auto-add in
+the project’s workflow settings and run the command with your own login because Apps cannot write user-owned projects.
 
 Board views: Needs human, Blocked, Ready, In flight, Awaiting verification, All open by stage.
 
@@ -626,7 +696,9 @@ git switch -c ai/LOGIN-FIX                    # then push and open the pull requ
 
 ```sh
 for t in tests/*.test.py; do python3 "$t"; done
-actionlint .github/workflows/*.yml templates/*.yml
+actionlint .github/workflows/*.yml templates/sheriff-relay.yml
+# Only actionlint versions that predate queue support need this exception.
+actionlint -ignore '^unexpected key "queue" for "concurrency" section\.' templates/sheriff.yml
 zizmor --offline .github/workflows/ templates/ actions/
 ```
 

@@ -22,7 +22,7 @@
 <a href="https://github.com/VonSdite/LLM_Proxy/network/members">
   <img alt="GitHub Forks" src="https://img.shields.io/github/forks/VonSdite/LLM_Proxy?style=flat-square&logo=github">
 </a>
-<img alt="Version" src="https://img.shields.io/badge/version-3.0.10-2f80ed?style=flat-square">
+<img alt="Version" src="https://img.shields.io/badge/version-3.1.0-2f80ed?style=flat-square">
 <img alt="Python 3.12+" src="https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white">
 <img alt="Vue 3" src="https://img.shields.io/badge/Vue-3-42b883?style=flat-square&logo=vuedotjs&logoColor=white">
 
@@ -40,7 +40,7 @@
 | --- | --- |
 | **🔀 多协议网关** | 同时提供 OpenAI Chat Completions、OpenAI Responses、Claude Messages 与图片接口；内置跨协议请求、响应和流式事件转换。 |
 | **🧭 灵活模型路由** | 支持 `provider/model` 路由、自定义模型映射、多目标优先级与粘滞故障切换、目标冷却和模型可见性管理。 |
-| **🔑 凭据池与 OAuth** | Auth Group 提供多 Key 调度、并发与请求配额、429 冷却；Codex OAuth 支持认证文件管理、账号切换、状态跟踪和可选的 Responses Lite 生图兼容模式。同机 Codex 客户端可按会话自动保存原图到项目的 `.codex/generated_images/` 目录。 |
+| **🔑 凭据池与 OAuth** | Auth Group 提供多 Key 调度、并发与请求配额、429 冷却；Codex OAuth 支持账号切换、独立图片生成与编辑。保留 Codex 客户端的原生工具和 Lite 协议，详见[图片接口](docs/user-guide.md#原生生图与独立图片接口)。 |
 | **🛡️ 访问控制与脱敏** | 提供下游 API Key、模型权限、Token 配额、并发与分钟/每日限制、IP 白名单，以及可选的请求级安全脱敏。 |
 | **📊 用量可观测** | 查看请求趋势、Token、缓存命中、上游成功率、首字延迟、TPS 与费用；趋势按日期范围提供 5 分钟、小时和天粒度切换，支持请求、映射、响应模型独立筛选，统计表格列宽自适应，以及 Excel 和数据迁移导出。 |
 | **🧩 扩展与 Agent 集成** | 通过 Hook 定制 Header、请求、响应和模型发现；使用页面注册表和受控 Python 动作扩展管理端；集中维护 Claude、Codex、opencode、Hermes 的本机或 SSH 配置。 |
@@ -96,6 +96,8 @@ providers:
 
 启动前替换管理密码和上游 API Key。更多 Provider、Auth Group、OAuth 与功能开关见 [配置样例](config.sample.yaml) 和 [完整使用手册](docs/user-guide.md)。
 
+内置服务默认最多同时处理 128 个模型请求。超过上限时返回 HTTP 503 和 `Retry-After`，管理页面和模型列表不占用此额度。并发、超时与流式事件大小可通过 [`proxy_limits`](docs/user-guide.md#模型请求的并发与超时) 设置。
+
 ### 3. 启动服务
 
 ```bash
@@ -132,8 +134,8 @@ curl http://127.0.0.1:8080/v1/chat/completions \
 | `POST /v1/responses` | OpenAI Responses 兼容请求 |
 | `POST /v1/responses/compact` | Codex OAuth 上下文压缩 |
 | `POST /v1/messages` | Claude Messages 兼容请求 |
-| `POST /v1/images/generations` | 图片生成 |
-| `POST /v1/images/edits` | 图片编辑 |
+| `POST /v1/images/generations` | Codex OAuth 独立图片生成 |
+| `POST /v1/images/edits` | 图片编辑，最多 5 张参考图 |
 | `GET /v1/models` | 查询当前可用模型 |
 
 模型 ID 按来源使用三种形式：

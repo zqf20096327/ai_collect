@@ -266,6 +266,7 @@ claim that Hermes core has no persisted record of pre-compression history.
 ### Prerequisites
 
 - Hermes Agent 1.0.3 or later (`requires_hermes` in `plugin.yaml`); on an older Hermes, stay on LCM-X v0.32.x
+- Not supported: Hermes' opt-in Codex app-server runtime (`model.openai_runtime: codex_app_server`, or `model.api_mode: codex_app_server`). Codex and GPT models work with LCM-X in Hermes' default runtime: unset `model.openai_runtime` or set it to `auto`, set `model.api_mode` to another mode or unset it, then start a new session ([#3653](https://github.com/electricsheephq/lcm-x/issues/3653))
 - Python 3.11+
 - No required third-party runtime dependencies
 
@@ -740,6 +741,7 @@ use the default with one WARNING per process. `/lcm doctor` shows the effective
 | `LCM_FOREGROUND_HARD_SECONDS` | `120` | Sweep hard bound, counted from `compress()` entry: no summariser call starts unless it is expected to end, with a finalize reserve, by then, and none gets a timeout past it (`0` or invalid = `120`) |
 | `LCM_NEW_SESSION_RETAIN_DEPTH` | `2` | DAG depth retained after manual `/new` (`-1` all, `0` none) |
 | `LCM_DATABASE_PATH` | auto | SQLite database path. Empty config resolves to `HERMES_HOME/lcm.db`; plugin installs or operators may set this env var to another profile-scoped path such as `${HOME}/.hermes/hermes-lcm.db`. |
+| `LCM_ALLOW_SHARED_DATABASE` | false | Allow a profile to deliberately open a database outside its own default path, even if the store has another profile's stamp. |
 | `LCM_FTS_INTEGRITY_CHECK_INTERVAL_HOURS` | `24` | Minimum hours between startup FTS5 deep integrity-checks (O(index size)). `0` checks every startup; a negative value never checks on startup. Structural checks always run regardless. |
 | `LCM_ENABLE_SLASH_COMMAND` | `false` | Enable the optional `/lcm` operator command surface |
 | `LCM_EMBEDDING_AUTO_CATCHUP_ENABLED` | `true` | Register missing or changed cloud profiles and catch up in bounded background passes. When catch-up is inactive, registered summary profiles use single-pass maintenance and cloud chunks require manual backfill |
@@ -751,6 +753,11 @@ that would begin inside an assistant tool-call/result group is moved back to tha
 assistant even when doing so exceeds a configured bound.
 
 ### Filtering and storage settings
+
+Keep one store per Hermes profile at `<home>/lcm.db`. LCM-X refuses a
+database stamped for another profile when opened outside that default path.
+Check inherited `LCM_DATABASE_PATH` values on gateways serving multiple
+profiles, and set `LCM_ALLOW_SHARED_DATABASE=true` only for deliberate sharing.
 
 Recall experiments can opt into a different recency floor or stemmed full-text
 grep through `config.yaml` (the corresponding environment variables take precedence):
@@ -1514,20 +1521,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for branch, validation, and PR guidance.
 See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for project conduct expectations
 and [SECURITY.md](SECURITY.md) for vulnerability reporting.
 See the [releases page](https://github.com/electricsheephq/lcm-x/releases),
-[tags page](https://github.com/electricsheephq/lcm-x/tags), and
-[CHANGELOG](CHANGELOG.md) for version history. The release marked **Latest** is the current
-stable one; verify its exact SHA before installation.
-
-## License
-
-[MIT](LICENSE)
-
-## Star history
-
-<a href="https://www.star-history.com/?repos=electricsheephq%2Flcm-x&type=timeline&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=electricsheephq/lcm-x&type=timeline&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=electricsheephq/lcm-x&type=timeline&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=electricsheephq/lcm-x&type=timeline&legend=top-left" />
- </picture>
-</a>
+[tags page](https

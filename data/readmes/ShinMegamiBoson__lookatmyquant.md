@@ -1,12 +1,52 @@
 # LookAtMyQuant
 
+**[Choose a Qwen4 build for Apple Silicon or NVIDIA](https://lookatmyquant.com/qwen4/)**. Compare measured peak memory, disk space and speed across ten builds. The 11.8 GB build takes 19.77 GB on disk.
+
 LookAtMyQuant is a quantization compiler and multi-platform runtime for Apple Silicon (MLX), NVIDIA GPUs (CUDA), and iOS/macOS (Swift). The compiler measures how much compressing each stored piece of a model hurts its output — measured by Kullback–Leibler (KL) divergence from the full-precision model — then picks a code for each piece so the whole model fits a size budget with the least damage. For low-bit reasoning models where minimizing raw-text KL alone degrades downstream answers, `accuracy_quant.py` adds focused-contest thinking-trace calibration weighting and a three-stage exact-byte allocator that reaches 2.52× to 3.39× the sealed holdout accuracy of KL-only allocation on Qwen3.5-4B below 2.5 bits per weight. On Gemma 4 E2B, the compiler cuts KL divergence 12× below `Q4_K_M` at the same file size; across larger models, it fits a 26.4B mixture-of-experts (MoE) model into 3.9 GB of phone memory, drives bit-exact 4-bit speculative decoding past 368 tok/s on an Apple M5 Max and 1,175 tok/s on an H100, and runs 0.39–4.5 GB local deception monitors.
 
 The papers, methods, and full results live at [lookatmyquant.com](https://lookatmyquant.com/): [LookAtMyQuant compiler](https://lookatmyquant.com/compiler/), [LookAtMyQuant 2](https://lookatmyquant.com/2/), [Encyclopedia of LLM homologies](https://encyclopedia.lookatmyquant.com/), [Sovereign](https://lookatmyquant.com/sovereign/), and [Sentinel](https://lookatmyquant.com/sentinel/). All published checkpoints are on [Hugging Face](https://huggingface.co/shinmegamiboson). The code is under the MIT license.
 
 ## Published models
 
+### DeepSeek-V4.1-Flash-1214
+
+[The Hugging Face collection](https://huggingface.co/collections/shinmegamiboson/deepseek-v41-flash-1214-lookatmyquant-6b20be2de33cc9d1f2403d3e) has six model sizes and four shared downloads. Choose a model by available memory. The smallest tier streams experts from disk or host memory, so it still needs 177 GB of storage before embeddings and Engram tables.
+
+| Model alias | CUDA preset | Peak GPU memory (GB) | Peak host memory (GB) | Next token agreement |
+|---|---|---:|---:|---:|
+| `deepseek-v41-297gb` | `all` | 297.92 | 107.13 | 98.02% |
+| `deepseek-v41-215gb` | `all` | 215.83 | 18.65 | 95.32% |
+| `deepseek-v41-181gb` | `all` | 181.55 | 18.46 | 94.31% |
+| `deepseek-v41-99gb` | 128gb | 99.19 | 183.48 | 91.74% |
+| `deepseek-v41-69gb` | `80gb_h100` | 68.82 | 182.80 | 90.20% |
+| `deepseek-v41-27gb` | `32gb_5090` | 26.55 | 242.86 | 93.78% |
+
+The model cards report these NVIDIA measurements. Agreement is the share of 10,518 reasoning tokens for which the model and the reference chose the same next token. The default 8-bit Engram tables take another 203 GB on disk. Use `--engram fp4` for the 104 GB version.
+
+Install with `python -m pip install -e .` on Apple Silicon or `python -m pip install -e '.[cuda]'` on NVIDIA. The same commands work with a model alias, a full Hugging Face repository ID or a local directory. The smallest tier defaults to `32gb_mac` on Apple Silicon.
+
+```sh
+lamq download deepseek-v41-27gb --directory model --engram fp4
+lamq run model --engram fp4 -p "What is 17 times 23?"
+lamq bench model --engram fp4 --max-tokens 128
+lamq serve model --engram fp4 --port 8080
+```
+
+```python
+from runtime_mlx.deepseek_v41 import MLXRuntime
+# On NVIDIA, use the following import and replace MLXRuntime with CUDARuntime.
+# from runtime_cuda.deepseek_v41 import CUDARuntime
+
+with MLXRuntime("model", engram_format="fp4") as model:
+    for text in model.stream_generate("What is 17 times 23?", reasoning_effort=100):
+        print(text, end="", flush=True)
+```
+
+The server lists models at `/v1/models`. Both streaming and non-streaming responses from `/v1/chat/completions` put reasoning in `reasoning_content` and the answer in `content`. Set `--reasoning-effort 0` to skip thinking. Add `--drafter rtr2` for speculative decoding or `--vision auto` for images. See the [CUDA examples](runtime_cuda/README.md#deepseek-v41-flash-1214) for memory settings.
+
 ### Qwen4-35B-A3B (3.5 GB mobile splits to 18.6 GB, compact and full 16-bit fact table)
+
+[Compare all ten builds](https://lookatmyquant.com/qwen4/) and copy the command for your machine. The guide times all ten builds on the same H100 without a draft model. The table below reports the original release measurements. The model name describes the size tier. Leave room for the attention cache and the operating system.
 
 Five quantization tiers of [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B) (69.06 GB of transformer weights; 111.04 GB total including the 1.02 GB 16-bit input token embedding and the 40.96 GB 160-million-row Layer-1 n-gram fact table), spanning **3.5 GB peak RAM** disk-streaming mobile splits up to **18.6 GB** full-precision parity — with zero fine-tuning or retraining.
 
@@ -197,6 +237,76 @@ Inkling prefill runs in one pass when the prompt fits the estimated MLX memory b
 - `--global-kv k2v1_disk` (recommended on 16–24 GB Macs at 128K–500K): spills exact `Q8_0` global key–value (KV) cache to an unlinked temporary non-volatile memory (NVMe) file (8.1 GiB disk at 500K), keeping only `K2V1` + a 4,096-slot `Q8_0` RAM cache (1.82 GiB KV RAM at 500K, -88% vs. `fp16`), with 2-layer-ahead async NVMe prefetch — fits 5.4 GB + 500K in 6.9 GiB active RAM (12.8 GB + 500K in 13.8 GiB).
 - Also supports `q8` (`q8_0`), `fp8`, `q4`, `lm4`, `lm4_3`, `lm4_2`, `lm3`, `lm3_2`, `lm2`, and `lm2_1`.
 
+### Qwen4 on longer conversations
+
+For a local coding assistant on Apple Silicon, keep the server running between tool calls. Use the same system message and append new messages so the server can reuse the beginning of the prompt. Pick one of these commands. Each loads a second, smaller model to propose tokens for the main model to check.
+
+```sh
+lamq serve shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-11.8GB \
+  --drafter shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-mtp \
+  --max-batch 1 --prompt-cache 2 --reasoning-effort none --temp 0
+```
+
+```sh
+lamq serve shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB \
+  --drafter shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-drafter \
+  --max-batch 1 --prompt-cache 2 --reasoning-effort none --temp 0
+```
+
+On Apple Silicon, the split models now schedule several experts together. On NVIDIA, the runtime groups work on supported layers of the in-memory builds when a prompt chunk routes enough tokens to each expert. Try `--prefill-chunk 2048` for long prompts. The default remains 512. Longer chunks use more memory, and the first run can take longer while the kernels compile.
+
+On NVIDIA, a split build can keep its less frequently used experts in memory. This trades memory for speed. For example, on one H100 the current 3.5 GB split used 3.27 GB of GPU memory with disk streaming and 12.54 GB with all experts on the GPU. These are peak PyTorch allocations in a short text test. Longer prompts need more room.
+
+```sh
+LAMQ_QWEN4_COLD_EXPERTS=resident LAMQ_SPLIT_CACHE_MB=16384 \
+  lamq generate shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-17.1GB \
+    --device cuda --no-mtp --router-mode stock -p "What is 17 times 23?" --stats
+```
+
+`LAMQ_SPLIT_CACHE_MB` limits the extra GPU space for experts in mebibytes. On supported Linux systems, `LAMQ_QWEN4_PINNED_EXPERT_MB` also lets the GPU read up to that many mebibytes of pinned system memory. It defaults to zero. If the experts do not fit, the runtime reports why and keeps streaming from disk. Both grouped computation and keeping experts in memory can change rounding and generated text.
+
+These changes adapt [Apple scheduling from #22](https://github.com/ShinMegamiBoson/lookatmyquant/pull/22), [grouped prompt processing from #26](https://github.com/ShinMegamiBoson/lookatmyquant/pull/26) and [expert placement from #31](https://github.com/ShinMegamiBoson/lookatmyquant/pull/31).
+
+### Decoder profiles
+
+Pass `--automaton-profile auto` to select a [decoder profile](https://lookatmyquant.com/decoder-harness/) for the model family. If a reasoning step repeats, the decoder can roll back a stalled attempt and continue from an earlier token. This mode uses the target model alone. Omit the flag for standard generation. In Python, pass `automaton_profile="auto"` to `Runtime.generate`.
+
+```sh
+lamq generate shinmegamiboson/Qwen3.5-4B-LookAtMyQuant-Turbo4-3.6GB \
+    --thinking --automaton-profile auto --max-tokens 8192 \
+    -p "What does print(sum(range(11))) output?" --stats
+```
+
+### Bounded memory and residual recall (`--global-kv bounded_recall`)
+
+Qwen3.5 (`opgraph-packed-1`) and Gemma 4 (`lamq`) packs can run long contexts in constant global KV memory on both Apple Silicon MLX and PyTorch CUDA. Pass `--global-kv bounded` to hold each global layer at a fixed slot count: multi-KV-head hybrids automatically use online spherical `e-means` clustering (64 anchor tokens, 512 centroids, and a 512-token recent window), while single-KV-head `k_eq_v` models use bounded anchor-plus-window streaming (64 anchor tokens and 1,024 recent tokens). Keys retain true rotary positions inside the model's trained context and switch to a bounded position frame only past `max_position_embeddings`. Short prompts that fit inside the exact window match unmodified full attention.
+
+Pass `--global-kv bounded_recall` (or `--global-kv bounded_recall_multihop` for three-hop associative chaining) to pair that fixed base cache with a per-token residual archive. During prefill, the runtime fits a zero-config ZCA-whitened Hadamard projection on the first 1,024 tokens of the session, saving 32 bytes per token of binary residual codes across two layers plus 4 bytes per token of raw token IDs (1.4 MB of binary codes at 44K tokens). When a turn exceeds the exact recent window, a stateless half-depth pass (`0..L/2`) scores the binary codes with KL-specificity MaxSim (~1–4 ms scan), forks the base cache with a 4,096-token readout window, and replays up to 10 chronologically merged spans before generation. Because those replayed spans live only on the forked branch, multi-turn `lamq chat` and `lamq serve` sessions reuse the archived prefix without polluting the base cache.
+
+```sh
+lamq generate shinmegamiboson/Qwen3.5-4B-LookAtMyQuant-1.2GB --global-kv bounded_recall --stats -p - < long_doc_and_question.txt
+lamq chat /path/to/gemma4-e2b-pack --global-kv bounded_recall --thinking --stats
+lamq generate shinmegamiboson/Qwen3.5-4B-LookAtMyQuant-1.2GB --device cuda --global-kv bounded_recall --stats -p - < long_doc_and_question.txt
+```
+
+Use `bounded_emeans` or `bounded_stream` to choose the base cache explicitly. For recall, the following modes add to the 36 bytes per document token used by `bounded_recall` (alias `recall`). Key storage depends on the model’s attention heads.
+
+| Mode | When to use it | Extra bytes per token on Gemma 4 E2B | Extra bytes per token on Qwen3.5 4B |
+| --- | --- | ---: | ---: |
+| `bounded_recall_qk` | Find related passages using residuals and one-bit attention keys | 151 | 833 |
+| `bounded_recall_qk2` | Use two-bit keys for more precise attention matches | 295 | 1,601 |
+| `bounded_recall_diverse` | Favor distinct passages across 4,096-token blocks without storing attention keys | 1 | 1 |
+
+Use `bounded_recall_qk_8k` for one-bit keys or `bounded_recall_qk2_8k` for two-bit keys to double the readout window from 4,096 to 8,192 tokens. The larger window uses more device memory during readout. The packed archive stays the same size.
+
+For a smaller index, use `--global-kv bounded_recall_pq` with a 4,096-token readout window or `bounded_recall_pq_8k` with an 8,192-token window. Both modes compress attention keys with product quantization. The index grows with the document even though the base cache stays fixed.
+
+All six attention recall modes reuse scans across 16-, 32- and 128-token passages and favor evidence that becomes more relevant on a second search. They cache a graph of rare token sequences in host memory for follow-up questions. In a conversation, replay includes the speaker even when a passage starts midway through a turn.
+
+If the question comes first, add `--anchor-query-tokens N` to `lamq generate` with any recall mode. Count the first N tokens of the user message, excluding the chat header. For raw input, count from the start of the prompt. The model scores passages against the opening question as it reads, then repeats the question after the retrieved passages. It stores the opening keys plus two bytes per retained question token, global query head and document span. Each span covers 32 tokens in the six key modes and 256 in other recall modes. The server accepts `anchor_query_tokens` and the Python API accepts `explicit_query_end`.
+
+For ranked document slices, call `session.retrieve_blocks(query_ids, count=4)` on an archived recall session. Each pair gives a start offset and an exclusive end offset in document tokens. With `feedback=True`, the model rereads the best span from each selected block before choosing the next one.
+
 **Python API.** `runtime_mlx.load` returns a `(model, tokenizer)` pair compatible with `mlx_lm.generate` and `mlx_lm.stream_generate` (auto-detecting `opgraph-packed-1`, `inkling2-packed`, `inkling2-split-v2`, `turbo4-packed-1`, and `lamq.json` exports):
 
 ```python
@@ -228,6 +338,29 @@ for chunk in rt.stream(
 ):
     print(chunk.text, end="", flush=True)
 ```
+
+### Retry with full context
+
+For long documents, `lamq generate --retry-full-context` tries compact recall first. If the model hits the output limit, the runtime reads the original prompt with full attention and tries once more. You get one answer after generation finishes. A wrong answer that finishes normally cannot trigger a retry.
+
+```sh
+lamq generate shinmegamiboson/Qwen3.5-4B-LookAtMyQuant-1.2GB \
+  -p "$(cat document.txt)
+Which depot was assigned?" \
+  --retry-full-context --max-tokens 3500 --stats
+```
+
+Each attempt gets the same token limit. A retry can double the output budget and needs memory for the full prompt. If it cannot run, you get the first answer. Check `--stats` for both attempts and the reason the runtime chose its answer. In Python, call `runtime_mlx.adaptive.generate_adaptive(model, prompt)` and read `result.stats["retry_full_context"]`.
+
+This option is off by default. It supports packed Qwen3.5 and Gemma 4 text models in the `opgraph-packed-1` and `lamq` formats on Apple Silicon and CUDA.
+
+### Shared expert cache
+
+A split model can share a single cache across layers. Frequently used experts stay in memory, and the runtime evicts the least recently used entries when it needs space. To put all experts on disk and let the cache choose which to retain, use `repack_qwen4_to_unified_lru_split` in `runtime_cuda.qwen4.codec` or `repack_inkling_to_unified_lru_split` in `runtime_mlx.inkling.split`. Write to a new directory so the original pack stays intact.
+
+### Tree verification
+
+The optional tree verifiers visit smaller branches first so they can reuse state buffers. On Apple Silicon, call `verify_gdn_tree_dfs_mlx` in `runtime_mlx.strategies.tree_gdn_dfs_q35`. On NVIDIA, call `verify_gdn_tree_dfs` in `runtime_cuda.turbo4.deltanet_dfs_tree`. Both preserve the initial state.
 
 ### CUDA GPUs
 
@@ -270,6 +403,15 @@ See [`runtime_swift/README.md`](runtime_swift/README.md) for Xcode/SwiftPM integ
 ### HTTP server and browser chat (`lamq serve`)
 
 `lamq serve` serves packed Inkling-2-Mini and Qwen4 models over HTTP on Apple Silicon or CUDA (`--device cuda`).
+
+For faster follow-ups with stacked Inkling on a Mac, keep two prompt snapshots in memory.
+
+```sh
+lamq serve shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-0.6-8.7GB \
+  --max-batch 1 --global-kv fp16 --prompt-cache 2
+```
+
+The server reuses complete chunks of matching text. Check `usage.prompt_tokens_details.cached_tokens` in the chat response. Pass `"cache_prompt": false` in a request to skip reuse. This stacked model supports one active request and in-memory snapshots with a 16-bit attention cache. An API key or a network listener disables shared snapshots.
 
 ```sh
 lamq serve shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB \
@@ -417,6 +559,8 @@ modal run --detach modal_app.py --jobs lm2Math,lm2Math216,lm2TextKL
 - **Differences from our published run:** Our GSM8K solutions were written earlier with thinking off, and our 13-source KL used 52 separately sampled windows (`--sources mix` uses the mix's own evaluation windows, scoring 0.44 where the page reports 0.45).
 
 ### Accuracy-first calibration and allocation
+
+The installed `accuracy_quant` module requires PyTorch. Install the `compiler` extra to run the example below.
 
 LookAtMyQuant originally ranked its stored matrices by Kullback–Leibler (KL) divergence on short prose or code windows, and that works well for general perplexity and higher-bit tiers. Below 2.5 bits per weight on reasoning models, optimizing raw-text KL alone fails because generic prefill text never exercises long chain-of-thought rollouts or thinking-closure (`</think>`) boundaries. At 2.25 bits per weight on Qwen3.5-4B, a policy that cut raw-text calibration KL by 16% (from 0.0620 to 0.0521 nats) drove five-axis downstream accuracy down from 29.78 to 11.80 out of 100 across 200 items as quantized hesitation loops climbed past 72%.
 

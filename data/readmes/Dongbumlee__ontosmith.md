@@ -391,7 +391,7 @@ referents, so every later "during the Term" attaches
 to the same node: definition and uses are one entity,
 not a scatter of string matches. (Corpus-profile
 example, Legal Contract pack,
-`packs/legal-contract/profile/profile.json`; CUAD,
+`packs/industry/legal-contract/profile/profile.json`; CUAD,
 CC BY 4.0.)
 
 The appendix items are machine-adjudicated
@@ -580,7 +580,7 @@ runs when an embedder is bound
 
 ## Status
 
-Release 0.2.2, published on PyPI. The pipeline,
+Release 0.2.3, published on PyPI. The pipeline,
 profiler, ontology builder, inspect viewer,
 verification cores, packs, and the serving surface
 (search command, sample API, and the MCP server)

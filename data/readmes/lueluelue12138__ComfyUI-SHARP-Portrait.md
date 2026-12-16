@@ -57,10 +57,10 @@
 
 **安装与体验**
 
-最新 Release 不保证这三个工作台直接可用，体验最新功能可选以下方式。
+体验工作台参考以下安装步骤：
 
-- 下载或克隆[最新源码](https://github.com/lueluelue12138/sharp-gui/archive/refs/heads/main.zip)，按[安装文档](https://github.com/lueluelue12138/sharp-gui/blob/main/docs/deployment.md)自行构建部署。
-- 下载[最新 Windows 便携完整包](https://github.com/lueluelue12138/sharp-gui/releases/latest)，用「设置 → 更新中心 → Latest」尝试更新到最新主线。
+1. 下载安装[最新正式 Windows 便携完整包](https://github.com/lueluelue12138/sharp-gui/releases/latest)。
+2. 下载[Sharp GUI v2.0.0 ComfyUI 工作台补丁](https://github.com/lueluelue12138/sharp-gui/releases/tag/hotfix-v2.0.0-comfy-workbenches.1),按照发布页说明在前一个完整包上覆盖安装即可。
 
 所需的 ComfyUI 节点和模型需自行安装。遇到问题，可以把文档和报错交给 AI 助手协助处理。
 

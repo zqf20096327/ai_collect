@@ -6,16 +6,20 @@
   <a href="https://github.com/saksham10arora-dotcom/everything-claude-codex/stargazers"><img src="https://img.shields.io/github/stars/saksham10arora-dotcom/everything-claude-codex?style=flat&color=c2a4ff" alt="Stars" /></a>
   <a href="https://github.com/saksham10arora-dotcom/everything-claude-codex/actions/workflows/test.yml"><img src="https://github.com/saksham10arora-dotcom/everything-claude-codex/actions/workflows/test.yml/badge.svg" alt="Tests" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT" /></a>
+  <a href="https://claude.ai/plugins/id/2c8401dd-9c00-44a9-a6ad-5a3643bd47d3%40anthropic-plugin-directory?via=directory"><img src="https://img.shields.io/badge/Claude%20plugin%20directory-listed-e8835f" alt="Listed in the Claude plugin directory" /></a>
   <img src="https://img.shields.io/badge/Claude%20Code-supported-e8835f" alt="Claude Code" />
   <img src="https://img.shields.io/badge/Codex-supported-8f73e6" alt="Codex" />
   <img src="https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&logoColor=white" alt="Python 3.9+" />
+  <img src="https://img.shields.io/badge/running%20daily%20on-Claude%20Code%202.1.346%20%C2%B7%20Codex%200.177.1-2ea44f" alt="Running daily on Claude Code 2.1.346 and Codex 0.177.1" />
 </p>
+
+<p align="center">English | <a href="README.zh-CN.md">简体中文</a></p>
 
 # ECX: everything claude codex
 
-![Tell Codex a codeword by voice, ask Claude a minute later without reading any file, and it knows](assets/demo-agent-sync.png)
+<p align="center"><img src="assets/demo.gif" alt="A 28-second tour: a codeword passes from Codex to Claude, duo plans blind and beats either agent alone, and the guard blocks rm -rf ~" width="100%" /></p>
 
-<sub><b>Real, unedited.</b> A codeword told to Codex by voice. A minute later Claude knows it, without reading a single file.</sub>
+<sub>A codeword told to Codex by voice reaches Claude a minute later without any file being read, duo plans blind and beats either agent alone, and the guard blocks <code>rm -rf ~</code>.</sub>
 
 **Claude Code and Codex, working as one team.** Two agents from two different labs share one memory and see each other's latest messages, so you can start a task in one and finish it in the other without explaining anything twice. Around that team: every session starts already knowing you, your notes are searchable by meaning, the setup checks its own tools before they break, and it keeps working from your phone with your laptop shut.
 
@@ -37,7 +41,32 @@ you talk to either agent  ->  both remember  ->  your notes answer  ->  your pho
 | Health checks | **16+** | `doctor` checks every part at the start of every session and tells you the exact fix |
 | Tests | **300+** | Hooks, installer, doctor and duo tested against the real Claude Code payload, on macOS, Linux and Windows |
 
+## Measured
+
+- **The danger guard stopped 50 of 50 destructive commands** rebuilt from public reports of coding agents wiping data (home folders, Windows drives, force pushes, dropped databases, deleted buckets), up from 24. That set is [gstack's public eval](https://github.com/garrytan/gstack-evals), where gstack's own guard stops 49. ([details](bench/guard/RESULTS.md))
+- **It stays quiet on real work:** replayed over 21,583 commands from six months of daily use, it asked on 2.7% and let 97.2% run with no prompt. Run `python3 bench/guard/history.py` to replay your own.
+- **duo solved 3 of 6 of the hardest SWE-bench Verified issues**, against 2 for Claude Code alone and 2 for Codex alone, graded by the official harness. ([details](bench/duo/RESULTS.md))
+
 ## Install in 30 seconds
+
+**In Claude Code**, one line. The danger guard is on right away; then type `/ecx:setup` and it installs the rest with you:
+
+```text
+/plugin install ecx --marketplace saksham10arora-dotcom/everything-claude-codex
+```
+
+**In Codex:**
+
+```bash
+codex plugin marketplace add saksham10arora-dotcom/everything-claude-codex
+codex plugin add ecx@ecx
+```
+
+Then ask Codex to "set up ECX".
+
+Also listed in the [Claude plugin directory](https://claude.ai/plugins/id/2c8401dd-9c00-44a9-a6ad-5a3643bd47d3%40anthropic-plugin-directory?via=directory), where `/ecx:setup` points you to these steps.
+
+**Or from a terminal:**
 
 ```bash
 git clone https://github.com/saksham10arora-dotcom/everything-claude-codex ~/ecx
@@ -123,6 +152,48 @@ Anything else not working on Windows? [Open an issue](https://github.com/saksham
 | Your nightly index stops updating | You find out months later | Your next session opens with a warning and when it last updated |
 | The agent says "done" but the tests fail | You find out later | It can't stop until your tests pass. Claude Code and Codex both get sent back with the failing output |
 | `rm -rf ~` | Most guards read a variable Claude Code never sets, so they block nothing | Blocked. Tested against the real hook payload |
+
+## The best-practice tips, already wired in
+
+The people who build Claude Code and Codex keep sharing the same advice. ECX turns it into hooks and skills that run on their own, so you don't have to remember any of it. Tips are paraphrased; each source link has the original.
+
+| The tip | Source | What ECX does |
+|---|---|---|
+| Use a Stop hook to make Claude verify its work before it finishes | [Boris Cherny](https://x.com/bcherny/status/2021701059253874861), creator of Claude Code | **Tests before done:** Claude Code and Codex can't finish until your tests pass |
+| Have a second agent review the plan, or use a different model for review | [Boris Cherny](https://x.com/bcherny/status/2017742745365057733) | **duo:** Claude and Codex each plan blind, then critique each other's plan before anything is built |
+| Separate context windows find bugs that one agent misses | [Boris Cherny](https://x.com/bcherny/status/2031151689219321886) | **duo** runs two agents from two labs on one goal, in one chat you watch |
+| If you do something more than once a day, make it a skill or command | [Boris Cherny](https://x.com/bcherny/status/2017742748984742078) | **21 skills** for the daily loop: `/boot`, `/daily`, `/ship`, `/catchup` and more |
+| Keep CLAUDE.md short and specific | [Claude Code docs](https://code.claude.com/docs/en/memory) | A 31-line `CLAUDE.md` template. What changes week to week lives in `hot.md`, loaded by a hook |
+| Give Codex its project rules in AGENTS.md | [Codex docs](https://developers.openai.com/codex/guides/agents-md) | An `AGENTS.md` template, so Codex boots knowing what Claude knows |
+
+### Try one hook without installing anything
+
+The danger guard is one standard-library Python file. Download it:
+
+```bash
+mkdir -p ~/.claude/hooks
+curl -fsSL -o ~/.claude/hooks/guard_dangerous.py \
+  https://raw.githubusercontent.com/saksham10arora-dotcom/everything-claude-codex/main/hooks/guard_dangerous.py
+```
+
+Then add this to `~/.claude/settings.json` (merge it into `"hooks"` if you already have one):
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "python3 ~/.claude/hooks/guard_dangerous.py", "timeout": 5 }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Claude Code now refuses `rm -rf ~`, disk formats and fork bombs. Like it? The install above adds the other 20 hooks.
 
 ## Without a system vs. with ECX
 
@@ -247,6 +318,8 @@ duo solved every issue that either agent solved alone; neither alone got all of 
 
 
 ## Works great with
+
+**Learning Claude Code itself?** [claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice) collects the tips from the Claude Code team and the community, and [everything-claude-code](https://github.com/affaan-m/ECC) is a big pack of agents, skills and rules. ECX is the layer that connects Claude Code and Codex and runs those tips for you.
 
 ECX plays well with these (not bundled, all worth installing): [superpowers](https://github.com/obra/superpowers) (planning, TDD, debugging workflows), [remember](https://github.com/Digital-Process-Tools/claude-remember) (session summaries; ECX triggers it after every reply), [reference](https://github.com/Kuberwastaken/reference) by Kuber (search each agent's full history), [graphify](https://github.com/Graphify-Labs/graphify) (knowledge graph of a codebase), [claude-video](https://github.com/bradautomates/claude-video) (watch any video).
 

@@ -1,13 +1,13 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://img.alicdn.com/imgextra/i4/O1CN01jabKYTuwdSB2R3ey_!!6000000006036-49-tps-1200-400.webp" />
-  <img src="https://img.alicdn.com/imgextra/i3/O1CN01vSNftsu4W4D2R3ey_!!6000000001430-49-tps-1200-400.webp" width="480" alt="" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://img.alicdn.com/imgextra/i1/O1CN01rvikM9zdiUC2R3ey_!!6000000001909-49-tps-1200-400.webp" />
+  <img src="https://img.alicdn.com/imgextra/i4/O1CN01J5327WEZzqL2R3ey_!!6000000007207-49-tps-1200-400.webp" width="480" alt="" />
 </picture>
 
 <h1>Mearl</h1>
 
-<p><strong>用 AI Agent 操作网页、桌面与手机。</strong></p>
+<p><strong>跨网页、桌面与手机，让 AI Agent 实景验证。</strong></p>
 
 <p>
   <a href="https://mearlhq.github.io/mearl/">产品官网</a> ·
@@ -31,7 +31,7 @@
 
 </div>
 
-让 Agent 在浏览器里操作页面、查看网络请求和控制台日志，并验证结果。可接入日常使用的 Chrome，沿用已有标签页和登录态；安装官方 Provider 后，还能用同一套命令控制桌面原生 App 与手机。
+从你日常已登录的 Chrome 起步——运行 `npx @mearl/setup` 即可通过 CLI、Skill 或可选 MCP 接入，无需额外下载浏览器。Agent 可直接复用现有标签页与登录态，操作页面、查看网络请求与控制台日志、原地 Mock 接口以验证空态和异常分支，或免开标签页直接带 Cookie 发送 HTTP 请求；重复的检查流程还能沉淀为 Skill 或工具箱。需要跨端实景验证时，按需安装官方 Provider，即可用同一套命令延伸到 macOS / Windows / Linux 桌面原生 App 与 iOS / Android 真机。
 
 https://github.com/user-attachments/assets/c3f60657-70c8-45f6-b05e-ade62020d583
 

@@ -1,12 +1,8 @@
 # pii-roundtrip
 
-## Description
+**Send documents to ChatGPT, Gemini or any other LLM without the names, ID numbers and addresses in them, and get the real values back in the answer.**
 
-Local reversible anonymisation of Russian and English (UK and US formats) documents for use with external LLMs, and an open, reproducible benchmark of existing tools.
-
-pii-roundtrip replaces personal data in a document with consistent placeholders such as `[PERSON_1]` or `[NHS_1]`, keeps the mapping in an encrypted local vault, and restores the original values in the model's answer. The document can be sent to any external LLM, while the personal data stay on the machine. The desktop app includes the models and works offline from the first launch; an installation from source downloads them once and then runs offline too.
-
-[Русская версия](README.ru.md)
+Runs on your machine. English (UK and US formats) with the install below; Russian needs the [full install](#install). Apache 2.0. [Русская версия](README.ru.md)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23478192.svg)](https://doi.org/10.5281/zenodo.23478192)
 [![PyPI](https://img.shields.io/pypi/v/pii-roundtrip)](https://pypi.org/project/pii-roundtrip/)
@@ -14,6 +10,48 @@ pii-roundtrip replaces personal data in a document with consistent placeholders 
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 [![Dataset on Hugging Face](https://img.shields.io/badge/dataset-Hugging%20Face-yellow)](https://huggingface.co/datasets/besktech/pii-roundtrip-holdout7)
 [![arXiv](https://img.shields.io/badge/arXiv-2610.34012-b31b1b)](https://arxiv.org/abs/2610.34012)
+
+```bash
+pip install "pii-roundtrip[gliner]"
+pii-roundtrip download-models   # once, then it works offline
+```
+
+```python
+from pii_roundtrip import anonymize, deanonymize
+
+clean, session = anonymize(text, "en-GB")   # names, NI, NHS, IBAN, email, phone, address -> [PERSON_2], [NHS_1] ...
+answer = call_your_llm(clean)               # the model never sees the real values
+print(deanonymize(answer, session))         # they come back here, locally
+```
+
+## What the model sees
+
+| Your letter | What the LLM gets | The answer you read |
+|---|---|---|
+| I confirm that Daniel Reeve (NI number QQ 12 34 56 C, NHS number 999 000 0018) will join the team on Monday. | I confirm that [PERSON_2] (NI number [ID_1], NHS number [NHS_1]) will join the team on Monday. | Confirm that Daniel Reeve (NI number QQ 12 34 56 C, NHS number 999 000 0018) will join the team on Monday. |
+| His salary will be paid to GB82 WEST 1234 5698 7654 32. | His salary will be paid to [IBAN_1]. | Ensure the salary is paid to GB82 WEST 1234 5698 7654 32. |
+
+Output of version 1.3.0 with a local Qwen3 4B model; all values are invented. Script: [examples/roundtrip_demo.py](examples/roundtrip_demo.py).
+
+## How it compares
+
+On 2,333 texts from NVIDIA's Nemotron-PII with injected UK identifiers, the share of texts in which a name, address, phone number, email or ID number was left after masking (organisations are not counted, because Presidio ignores them by default):
+
+| | Texts with a leak |
+|---|---|
+| Presidio, default settings | 20.2% |
+| Presidio with GLiNER Guard Omni, about 30 lines of code | 0.6% |
+| **pii-roundtrip 1.3.0** | **0.4%** |
+
+The last two differ by less than their confidence intervals; what pii-roundtrip adds is the way back: consistent placeholders, an encrypted local vault and restoration of the values in the model's answer. Intervals and the other datasets: [bench/presidio_configs](bench/presidio_configs/README.md) and [REPORT.en.md](REPORT.en.md).
+
+If pii-roundtrip is useful to you, a star on GitHub helps other developers find it.
+
+## Description
+
+Local reversible anonymisation of Russian and English (UK and US formats) documents for use with external LLMs, and an open, reproducible benchmark of existing tools.
+
+pii-roundtrip replaces personal data in a document with consistent placeholders such as `[PERSON_1]` or `[NHS_1]`, keeps the mapping in an encrypted local vault, and restores the original values in the model's answer. The document can be sent to any external LLM, while the personal data stay on the machine. The desktop app includes the models and works offline from the first launch; an installation from source downloads them once and then runs offline too.
 
 DOI 10.5281/zenodo.23478192 covers all versions and always resolves to the latest one; each release also has its own version DOI on Zenodo.
 
@@ -31,7 +69,7 @@ Existing open-source tools work well on short messages but leak personal data in
 | Prompt Anonymizer | n/a | 100.0% [99.6; 100.0] |
 | Regular expressions with checksums | 100.0% [99.6; 100.0] | 100.0% [99.6; 100.0] |
 
-Presidio runs here in the benchmark's configuration: confidence threshold 0.3 instead of the default 0, organisations kept although the defaults ignore them, and UK phone numbers only. With Presidio's own defaults its UK English share is 83.6% [81.2; 85.8]; with GLiNER Guard Omni added to Presidio in about 30 lines of code it is 30.3% [27.5; 33.2]. On the external Nemotron-PII texts the same two figures are 49.1% and 0.6%, against 0.4% for pii-roundtrip 1.3.0. On set 7 the leaks of Presidio with GLiNER are concentrated in the 420 documents whose numbers are written in words, with dots or with typos: 59.5% of them leak, against 9.1% of the other 580. Set 7 comes from the same generator that the rules of pii-roundtrip were written for. Code, predictions and all figures: [bench/presidio_configs](bench/presidio_configs/README.md).
+Presidio runs here in the benchmark's configuration: confidence threshold 0.3 instead of the default 0, organisations kept although the defaults ignore them, and UK phone numbers only. With Presidio's own defaults its UK English share is 83.6% [81.2; 85.8]; with GLiNER Guard Omni added to Presidio in about 30 lines of code it is 30.3% [27.5; 33.2]. On the external Nemotron-PII texts the same two figures are 49.1% and 0.6%, against 0.4% for pii-roundtrip 1.3.0. On set 7 the leaks of Presidio with GLiNER are concentrated in the 420 documents whose numbers are written in words, with dots or with typos: 59.5% of them leak, against 9.1% of the other 580. Set 7 comes from the same generator that the rules of pii-roundtrip were written for. Code and all figures: [bench/presidio_configs](bench/presidio_configs/README.md); predictions: [results/presidio_configs](results/presidio_configs).
 
 Full results, method and limitations are in [REPORT.en.md](REPORT.en.md). The complete tables in Russian are in [REPORT.md](REPORT.md).
 
@@ -88,7 +126,7 @@ American English (held-out set 8, version 1.3.0, outside the paper; 1,002 docume
 | Prompt Anonymizer | 18.6% [17.2; 20.0] | 55.6% [54.7; 56.5] | 99.6% [99.0; 99.8] |
 | Regular expressions with checksums | 13.0% [11.8; 14.2] | 0.0% [0.0; 0.0] | 100.0% [99.6; 100.00] |
 
-Set 8 checks the US rules added in 1.1 (SSN, ITIN, bank and routing numbers, driver's licences, NANP phones, USPS addresses) on documents generated after they were fixed, with a public pre-registration ([HOLDOUT.en.md](HOLDOUT.en.md), section "Set 8"). It uses the same document templates as the US development set, so it checks new values, not new kinds of documents. The one document with a leak is a signature with a misspelt first name ("Jno V. Hill": the surname was masked, "Jno" was not). The engine also masks text that is not annotated as personal data: 82.7% of masked fragments are personal data, the rest are mostly policy, invoice and case numbers, document dates and the words "Landlord" and "Tenants". No round trip with an LLM was run on this set. Presidio runs here with its own defaults (threshold 0, all its phone regions), chosen on the US development set; the first run with the British configuration (phone region GB only) gave 98.2% of documents with a leak, see the note in HOLDOUT.en.md. With Presidio's defaults, which ignore organisations, the share is 60.6%; with GLiNER Guard Omni added it is 0.8% ([bench/presidio_configs](bench/presidio_configs/README.md)).
+Set 8 checks the US rules added in 1.1 (SSN, ITIN, bank and routing numbers, driver's licences, NANP phones, USPS addresses) on documents generated after they were fixed, with a public pre-registration ([HOLDOUT.en.md](HOLDOUT.en.md), section "Set 8"). It uses the same document templates as the US development set, so it checks new values, not new kinds of documents. The one document with a leak is a signature with a misspelt first name ("Jno V. Hill": the surname was masked, "Jno" was not). The engine also masks text that is not annotated as personal data: 82.7% of masked fragments are personal data, the rest are mostly policy, invoice and case numbers, document dates and the words "Landlord" and "Tenants". No round trip with an LLM was run on this set. Presidio runs here with its default threshold (0) and default phone regions, chosen on the US development set, and with organisations kept, as on the other sets; the first run with the British configuration (phone region GB only) gave 98.2% of documents with a leak, see the note in HOLDOUT.en.md. With Presidio's full defaults, which also ignore organisations, the share is 60.6%; with GLiNER Guard Omni added it is 0.8% ([bench/presidio_configs](bench/presidio_configs/README.md)).
 
 ## Desktop app for macOS and Windows
 
@@ -121,7 +159,7 @@ Without Russian NER the package can also be installed from PyPI. It has the rule
 pip install "pii-roundtrip[gliner]"
 pii-roundtrip download-models          # once, needs network
 # the full install with pip, without cloning, at a fixed release:
-pip install "pii-roundtrip[all] @ git+https://github.com/beskvladimir-create/pii-roundtrip@v1.3.0"
+pip install "pii-roundtrip[all] @ git+https://github.com/beskvladimir-create/pii-roundtrip@v1.3.1"
 pii-roundtrip download-models
 ```
 
@@ -148,6 +186,23 @@ print(deanonymize(answer, session))   # originals restored locally
 ```
 
 Pass the same `session` to `anonymize` for follow-up messages so that known people and numbers keep their placeholders.
+
+### Use with Open WebUI
+
+[integrations/openwebui/pii_roundtrip_filter.py](integrations/openwebui/pii_roundtrip_filter.py) is a filter function for [Open WebUI](https://openwebui.com) 0.12.0 or later. Before each call to the model it replaces personal data in the chat with placeholders, and it puts the real values back into the finished answer. The model sees `[PERSON_1]` and `[PHONE_1]`, while the user gets the real names and numbers.
+
+To install it, open **Settings > Functions** (admin section) (Admin Panel > Functions before 0.14), create a new function, paste the file and save. Open WebUI installs `pii-roundtrip[gliner]` from the `requirements` line. If package installs are disabled (`ENABLE_PIP_INSTALL_FRONTMATTER_REQUIREMENTS=False` or `OFFLINE_MODE=True`), run `pip install "pii-roundtrip[gliner]"` yourself in Open WebUI's Python environment; in `OFFLINE_MODE`, put the models into the Hugging Face cache beforehand. Then switch the function on and make it global, or select it for particular models in **Workspace > Models**. The first message downloads the detection models (about 2.3 GB) from Hugging Face and loads them. It took about 14 minutes on a Mac running Open WebUI 0.14.0 in Docker. Later messages take seconds.
+
+Every message the model receives is masked, including the text of attached files, retrieved chunks, web search results and tool results. Each chat has its own session, so the same person keeps the same placeholder across turns. The settings (valves) choose the language (`en-GB`, `en-US` or `ru`), turn restoring on or off, set how long a chat's placeholders are kept, and allow or block the model download.
+
+What the filter does not cover:
+
+- Open WebUI runs no filter on its background calls. Chat titles, tags, follow-up suggestions, autocomplete and context compaction are generated from the unmasked chat. If the chat model is external, point the system model at a local model in **Settings > System Model** (admin section), or switch these features off there.
+- The system prompt of a workspace model is added after the filter and reaches the model as written.
+- Images and audio are not masked.
+- Sessions live in the memory of the Open WebUI process. After a restart, placeholders from earlier turns are no longer restored. Run Open WebUI with one worker, since with several workers a chat's request and its response can end up in different processes.
+- Direct calls to `/api/chat/completions` get placeholders in the HTTP response, because Open WebUI applies the restored answer only to the saved chat.
+- The PyPI package has no Russian NER (see Install). For Russian chats, install the full version into Open WebUI's Python environment.
 
 ### Reproduce the benchmark
 
@@ -212,7 +267,7 @@ If you use pii-roundtrip or its benchmark, please cite the software (see also [C
 
 ```bibtex
 @software{beskorovainyi2026piiroundtrip,
-  title   = {pii-roundtrip: reversible anonymisation of Russian and UK English documents for external LLMs, and an open benchmark of existing tools},
+  title   = {pii-roundtrip: reversible anonymisation of Russian and English documents for external LLMs, and an open benchmark of existing tools},
   author  = {Beskorovainyi, Vladimir},
   year    = {2026},
   publisher = {Zenodo},

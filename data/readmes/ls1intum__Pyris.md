@@ -1,17 +1,27 @@
-# Pyris V2
+# Pyris
 
-Pyris is an intermediary system that connects the [Artemis](https://github.com/ls1intum/Artemis) platform with various Large Language Models (LLMs). It provides a REST API that allows Artemis to interact with different pipelines based on specific tasks.
+Pyris is an intermediary system that connects the [Artemis](https://github.com/ls1intum/Artemis) platform with various
+Large Language Models (LLMs). It provides a REST API that allows Artemis to interact with different pipelines based on
+specific tasks.
 
-Currently, Pyris powers [Iris](https://artemis.cit.tum.de/about-iris), a virtual AI tutor that assists students with their programming exercises on Artemis in a pedagogically meaningful way.
+Currently, Pyris powers [Iris](https://artemis.cit.tum.de/about-iris), a virtual AI tutor that assists students with
+their programming exercises on Artemis in a pedagogically meaningful way.
+
+[Documentation](https://ls1intum.github.io/Pyris/) · [Installation](docs/docs/admin/deployment.md) · [Issues](https://github.com/ls1intum/Pyris/issues)
 
 ## Table of Contents
-- [Pyris V2](#pyris-v2)
-  - [Table of Contents](#table-of-contents)
+
+- [Pyris](#pyris)
+  - [Artemis compatibility](#artemis-compatibility)
   - [Features](#features)
+  - [Global Search instance ownership](#global-search-instance-ownership)
   - [Setup](#setup)
     - [Prerequisites](#prerequisites)
     - [Local Development Setup](#local-development-setup)
       - [Steps](#steps)
+      - [Testing](#testing)
+      - [Linting](#linting)
+      - [Detect Secrets](#detect-secrets)
     - [Docker Setup](#docker-setup)
       - [Prerequisites](#prerequisites-1)
       - [Docker Compose Files](#docker-compose-files)
@@ -20,23 +30,104 @@ Currently, Pyris powers [Iris](https://artemis.cit.tum.de/about-iris), a virtual
         - [**Production Environment**](#production-environment)
           - [**Option 1: With Nginx**](#option-1-with-nginx)
           - [**Option 2: Without Nginx**](#option-2-without-nginx)
+          - [External Weaviate](#external-weaviate)
       - [Managing the Containers](#managing-the-containers)
       - [Customizing Configuration](#customizing-configuration)
   - [Troubleshooting](#troubleshooting)
 
+## Artemis compatibility
+
+Choose the Pyris release for your Artemis version. The rows below come from the
+[historical EduTelligence matrix](https://github.com/ls1intum/edutelligence/blob/7fe1df7c3/iris/docs/docs/overview/compatibility.md) and refer only to Pyris.
+The Pyris team adds a row for each standalone release after testing it with Artemis.
+
+| Artemis version | Pyris version | Release                                                                               |
+| --------------- | ------------- | ------------------------------------------------------------------------------------- |
+| 10.9.x          | 3.9.x         | [EduTelligence v3.9](https://github.com/ls1intum/edutelligence/releases/tag/v3.9)     |
+| 10.8.x          | 3.8.x         | [EduTelligence v3.8](https://github.com/ls1intum/edutelligence/releases/tag/v3.8)     |
+| 10.7.x          | 3.7.x         | [EduTelligence v3.7](https://github.com/ls1intum/edutelligence/releases/tag/v3.7)     |
+| 10.6.x          | 3.6.x         | [EduTelligence v3.6](https://github.com/ls1intum/edutelligence/releases/tag/v3.6)     |
+| 10.5.x          | 3.5.x         | [EduTelligence v3.5](https://github.com/ls1intum/edutelligence/releases/tag/v3.5)     |
+| 10.4.x          | 3.4.x         | [EduTelligence v3.4](https://github.com/ls1intum/edutelligence/releases/tag/v3.4)     |
+| 10.3.x          | 3.3.x         | [EduTelligence v3.3](https://github.com/ls1intum/edutelligence/releases/tag/v3.3)     |
+| 10.2.x          | 3.2.x         | [EduTelligence v3.2](https://github.com/ls1intum/edutelligence/releases/tag/v3.2)     |
+| 10.1.x          | 3.1.x         | [EduTelligence v3.1](https://github.com/ls1intum/edutelligence/releases/tag/v3.1)     |
+| 10.0.x          | 3.0.x         | [EduTelligence v3.0](https://github.com/ls1intum/edutelligence/releases/tag/v3.0)     |
+| 9.7.x - 9.9.x   | 2.7.x         | [EduTelligence v2.7](https://github.com/ls1intum/edutelligence/releases/tag/v2.7)     |
+| 9.6.x           | 2.6.x         | [EduTelligence v2.6](https://github.com/ls1intum/edutelligence/releases/tag/v2.6)     |
+| 9.5.x           | 2.5.x         | [EduTelligence v2.5](https://github.com/ls1intum/edutelligence/releases/tag/v2.5)     |
+| 9.4.x           | 2.4.x         | [EduTelligence v2.4](https://github.com/ls1intum/edutelligence/releases/tag/v2.4)     |
+| 9.3.x           | 2.3.x         | [EduTelligence v2.3](https://github.com/ls1intum/edutelligence/releases/tag/v2.3)     |
+| 9.2.x           | 2.2.x         | [EduTelligence v2.2](https://github.com/ls1intum/edutelligence/releases/tag/v2.2)     |
+| 9.1.x           | 2.1.x         | [EduTelligence v2.1.0](https://github.com/ls1intum/edutelligence/releases/tag/v2.1.0) |
+| 9.0.x           | 2.0.x         | [EduTelligence v2.0.0](https://github.com/ls1intum/edutelligence/releases/tag/v2.0.0) |
+| 8.8.x           | 1.8.0         | [EduTelligence v1.8.0](https://github.com/ls1intum/edutelligence/releases/tag/v1.8.0) |
+| 8.7.2 - 8.7.4   | 1.7.2         | [EduTelligence v1.7.2](https://github.com/ls1intum/edutelligence/releases/tag/v1.7.2) |
+| 8.7.0 - 8.7.1   | 1.7.0         | [EduTelligence v1.7.0](https://github.com/ls1intum/edutelligence/releases/tag/v1.7.0) |
+| 8.6.2 - 8.6.4   | 1.6.2         | [EduTelligence v1.6.2](https://github.com/ls1intum/edutelligence/releases/tag/v1.6.2) |
+| 8.6.0 - 8.6.1   | 1.6.0         | [EduTelligence v1.6.0](https://github.com/ls1intum/edutelligence/releases/tag/v1.6.0) |
+| 8.5.x           | 1.5.x         | [EduTelligence v1.5.0](https://github.com/ls1intum/edutelligence/releases/tag/v1.5.0) |
+| 8.4.0 - 8.4.4   | 1.4.x         | [EduTelligence v1.4.0](https://github.com/ls1intum/edutelligence/releases/tag/v1.4.0) |
+| 8.3.0 - 8.3.4   | 1.3.x         | [EduTelligence v1.3.0](https://github.com/ls1intum/edutelligence/releases/tag/v1.3.0) |
+| 8.1.0 - 8.2.4   | 1.1.x         | [EduTelligence v1.1.0](https://github.com/ls1intum/edutelligence/releases/tag/v1.1.0) |
+| 8.0.x           | 1.0.x         | [EduTelligence v1.0.0](https://github.com/ls1intum/edutelligence/releases/tag/v1.0.0) |
+
+Follow the [deployment guide](docs/docs/admin/deployment.md) for a new installation.
+For paths and commands used before the repository split, see the [EduTelligence deployment guide](https://github.com/ls1intum/edutelligence/blob/7fe1df7c3/iris/docs/docs/admin/deployment.md).
+
 ## Features
 
-- **Exercise Support**: Empowers Iris to provide feedback on programming exercises, enhancing the learning experience for students. Iris analyzes submitted code, feedback, and build logs generated by Artemis to provide detailed insights.
+- **Exercise Support**: Empowers Iris to provide feedback on programming exercises, enhancing the learning experience
+  for students. Iris analyzes submitted code, feedback, and build logs generated by Artemis to provide detailed
+  insights.
 
-- **Course Content Support**: Leverages RAG (Retrieval-Augmented Generation) to enable Iris to provide detailed explanations for course content, making it easier for students to understand complex topics based on instructor-provided learning materials.
+- **Course Content Support**: Leverages RAG (Retrieval-Augmented Generation) to enable Iris to provide detailed
+  explanations for course content, making it easier for students to understand complex topics based on
+  instructor-provided learning materials.
 
-- **Competency Generation**: Automates the generation of competencies for courses, reducing manual effort in creating Artemis competencies.
+- **Competency Generation**: Automates the generation of competencies for courses, reducing manual effort in creating
+  Artemis competencies.
+
+- **MCQ Generation**: The course and lecture chat pipelines can generate interactive multiple-choice questions when
+  prompted by students. The LLM responds with a structured JSON object (`"type": "mcq"`) that Artemis renders as an
+  interactive quiz widget in the chat. This requires the corresponding Artemis client changes from the
+  `feature/iris/quiz-questions` branch.
+
+## Global Search instance ownership
+
+The synchronous `POST /api/v1/search/lectures` request requires `artemisBaseUrl`.
+The asynchronous Global Search request uses its existing `settings.artemisBaseUrl`.
+Artemis supplies its configured `server.url`; this is a trusted server identity,
+not a value from the student's search input. Blank or missing identity is rejected.
+Deploy callers that send this field before enabling the secured Iris endpoint.
+
+Iris API keys are not bound to an Artemis instance. A valid key is a trusted service
+credential: it can already ingest, delete and retrieve for the `base_url` it sends.
+This check restricts results to the exact URL supplied by a trusted caller. It does
+not isolate instances from a holder of a valid key or a malicious Artemis operator.
+Binding keys to instances would be a separate change to the authentication contract.
+
+Search compares this identity byte-for-byte with the existing `base_url` tags before
+processing lecture content. Weaviate's word-tokenized URL filters only narrow the
+query; they do not establish ownership. URLs are not normalized or aliased, and
+missing tags have no fallback. This change does not modify schemas, stored objects,
+IDs or vectors. Before rollout, verify each caller's actual `server.url` against its
+owned stored tags and confirm a known-owned search result. An unknown or mismatched
+identity blocks rollout and needs investigation, rather than a tag rewrite.
+
+Token-matching foreign rows can consume the configured lane-depth, metadata-join
+and expansion caps. Search expands saturated lanes within those bounds, but does
+not promise complete recall beyond them. Foreign-instance drops are logged, including
+an empty final result; that observation alone does not prove a configuration mismatch.
+Expansion visits the surviving anchors in their existing order under one raw-row
+budget per collection. The first anchor can use that budget; each lane performs at
+most the configured number of selected-anchor reads, with query counts and time logged.
 
 ## Setup
 
 ### Prerequisites
 
-- **Python 3.12**: Ensure that Python 3.12 is installed.
+- **Python 3.13**: Ensure that Python 3.13 is installed.
 
   ```bash
   python --version
@@ -48,32 +139,68 @@ Currently, Pyris powers [Iris](https://artemis.cit.tum.de/about-iris), a virtual
 
 ### Local Development Setup
 
-> **Note:** If you need to modify the local Weaviate vector database setup, please refer to the [Weaviate Documentation](https://weaviate.io/developers/weaviate/quickstart).
+> **Note:** If you need to modify the local Weaviate vector database setup, please refer to
+> the [Weaviate Documentation](https://weaviate.io/developers/weaviate/quickstart).
 
 #### Steps
 
-1. **Clone the Pyris Repository**
-
-   Clone the Pyris repository into a directory on your machine:
+1. **Clone Pyris**
 
    ```bash
-   git clone https://github.com/ls1intum/Pyris.git Pyris
+   git clone https://github.com/ls1intum/Pyris.git
+   cd Pyris
    ```
+
+   Run the following commands from the repository root.
 
 2. **Install Dependencies**
 
-   Navigate to the Pyris directory and install the required Python packages:
+   Iris uses [Poetry](https://python-poetry.org/) to manage the dependencies and virtual environment.
+   To setup the virtual environment and install the dependencies, run the following command:
 
    ```bash
-   cd Pyris
-   pip install -r requirements.txt
+   poetry install
    ```
 
-3. **Create Configuration Files**
+3. **Setup pre-commit**
 
+   The repository also uses [pre-commit](https://pre-commit.com/) to enforce code style and quality using a variety of
+   tools.
+   pre-commit is not part of the Poetry environment. Install it once as a tool, for example with
+   `pipx install pre-commit` or `brew install pre-commit`.
+   To install the pre-commit hooks, run the following command from the repository root:
+
+   ```bash
+   pre-commit install
+   ```
+
+4. **Setup your IDE**
+
+   If you use an IDE like PyCharm, you'll want to setup your interpreter to use the Poetry environment.
+   For PyCharm you can do this by following these steps:
+   1. Open the repository root as a new PyCharm project
+   2. Go to `File > Settings > Project > Python Interpreter`
+   3. Click the gear icon and select `Add...`
+   4. Select `Poetry Environment` and choose the `poetry` executable
+   5. Click `OK` and `Apply`
+   6. PyCharm should now use the Poetry environment for the project
+
+   You should also configure the IDE to use the correct source directories.
+   Not doing this may mess up the imports your IDE automatically adds in the code.
+   In PyCharm, you can do this like this:
+   1. Right-click on the `src` folder in the project view
+   2. Select `Mark Directory as > Sources Root`
+   3. This will tell PyCharm to use the `src` folder as the source root
+   4. Right-click on the `tests` folder in the project view
+   5. Select `Mark Directory as > Test Sources Root`
+   6. This will tell PyCharm to use the `tests` folder as the test source root
+   7. Now select `File > Invalidate Caches...` and click `Invalidate and Restart`
+
+5. **Create Configuration Files**
    - **Create an Application Configuration File**
 
-     Create an `application.local.yml` file in the root directory. You can use the provided `application.example.yml` as a base.
+     Create an `application.local.yml` file in the root directory. You can use the provided `application.example.yml`
+     as a base.
 
      ```bash
      cp application.example.yml application.local.yml
@@ -93,112 +220,146 @@ Currently, Pyris powers [Iris](https://artemis.cit.tum.de/about-iris), a virtual
      env_vars:
      ```
 
-   - **Create an LLM Config File**
+     - **Create an LLM Config File**
 
-     Create an `llm_config.local.yml` file in the root directory. You can use the provided `llm_config.example.yml` as a base.
+       Create an `llm_config.local.yml` file in the root directory. You can use the provided `llm_config.example.yml` as
+       a base.
 
-     ```bash
-     cp llm_config.example.yml llm_config.local.yml
-     ```
+       ```bash
+       cp llm_config.example.yml llm_config.local.yml
+       ```
 
-     **Example OpenAI Configuration:**
+       **Example OpenAI Configuration:**
 
-     ```yaml
-     - id: "oai-gpt-35-turbo"
-       name: "GPT 3.5 Turbo"
-       description: "GPT 3.5 16k"
-       type: "openai_chat"
-       model: "gpt-3.5-turbo"
-       api_key: "<your_openai_api_key>"
-       tools: []
-       capabilities:
-         input_cost: 0.5
-         output_cost: 1.5
-         gpt_version_equivalent: 3.5
-         context_length: 16385
-         vendor: "OpenAI"
-         privacy_compliance: false
-         self_hosted: false
-         image_recognition: false
-         json_mode: true
-     ```
+       ```yaml
+       - id: "oai-gpt-41-mini"
+         name: "GPT 4.1 Mini"
+         description: "GPT 4.1 Mini on OpenAI"
+         type: "openai_chat"
+         model: "gpt-4.1-mini"
+         api_key: "<your_openai_api_key>"
+         tools: []
+         cost_per_million_input_token: 0.4
+         cost_per_million_output_token: 1.6
+       ```
 
-     **Example Azure OpenAI Configuration:**
+       **Example Azure OpenAI Configuration:**
 
-     ```yaml
-     - id: "azure-gpt-4-omni"
-       name: "GPT 4 Omni"
-       description: "GPT 4 Omni on Azure"
-       type: "azure_chat"
-       endpoint: "<your_azure_model_endpoint>"
-       api_version: "2024-02-15-preview"
-       azure_deployment: "gpt4o"
-       model: "gpt4o"
-       api_key: "<your_azure_api_key>"
-       tools: []
-       capabilities:
-         input_cost: 6
-         output_cost: 16
-         gpt_version_equivalent: 4.5  # Equivalent GPT version of the model
-         context_length: 128000
-         vendor: "OpenAI"
-         privacy_compliance: true
-         self_hosted: false
-         image_recognition: true
-         json_mode: true
-     ```
+       ```yaml
+       - id: "azure-gpt-4-omni"
+         name: "GPT 4 Omni"
+         description: "GPT 4 Omni on Azure"
+         type: "azure_chat"
+         endpoint: "<your_azure_model_endpoint>"
+         api_version: "2024-02-15-preview"
+         azure_deployment: "gpt4o"
+         model: "gpt4o"
+         api_key: "<your_azure_api_key>"
+         tools: []
+         cost_per_million_input_token: 0.4
+         cost_per_million_output_token: 1.6
+       ```
 
-     **Explanation of Configuration Parameters**
+       **Explanation of Configuration Parameters**
 
-     The configuration parameters are used by Pyris's capability system to select the appropriate model for a task.
+       The configuration parameters are used by Pyris's capability system to select the appropriate model for a task.
 
-     **Parameter Descriptions:**
+       **Parameter Descriptions:**
+       - `api_key`: The API key for the model.
+       - `description`: Additional information about the model.
+       - `id`: Unique identifier for the model across all models.
+       - `model`: The official name of the model as used by the vendor (e.g., "gpt-4.1", "gpt-4.1-mini").
+       - `name`: A custom, human-readable name for the model.
+       - `type`: The model type, used to select the appropriate client (e.g., `openai_chat`, `azure_chat`, `ollama`).
+       - `endpoint`: The URL to connect to the model.
+       - `api_version`: The API version to use with the model.
+       - `azure_deployment`: The deployment name of the model on Azure.
+       - `tools`: The tools supported by the model.
+       - `cost_per_million_input_token`: The cost per million input tokens for the model.
+       - `cost_per_million_output_token`: The cost per million output tokens for the model.
 
-     - `api_key`: The API key for the model.
-     - `capabilities`: The capabilities of the model.
+     Iris forwards `usage.cost` as `totalCostUsd` only when
+     `usage.cost_currency` is explicitly `USD`. This includes the final usage
+     frame from Chat Completions and Responses API streams. A valid provider
+     amount, including zero, takes precedence over a configured estimate.
 
-       - `context_length`: The maximum number of tokens the model can process in a single request.
-       - `gpt_version_equivalent`: The equivalent GPT version of the model in terms of overall capabilities.
-       - `image_recognition`: Whether the model supports image recognition (for multimodal models).
-       - `input_cost`: The cost of input tokens for the model.
-       - `output_cost`: The cost of output tokens for the model.
-       - `json_mode`: Whether the model supports structured JSON output mode.
-       - `privacy_compliance`: Whether the model complies with privacy regulations.
-       - `self_hosted`: Whether the model is self-hosted.
-       - `vendor`: The provider of the model (e.g., OpenAI).
-       - `speed`: The model's processing speed.
+     If the provider supplies no usable USD amount, Iris can estimate it from
+     `cost_per_million_input_token_usd`, `cost_per_million_output_token_usd`,
+     `cost_per_million_cached_input_token_usd` and
+     `cost_per_million_cache_write_input_token_usd`. Every used token class
+     needs its own rate. Cache reads and writes are subtracted from the normal
+     input count, and the existing long-context multipliers apply to these USD
+     rates. Missing prices stay unpriced.
 
-     - `description`: Additional information about the model.
-     - `id`: Unique identifier for the model across all models.
-     - `model`: The official name of the model as used by the vendor.
-     - `name`: A custom, human-readable name for the model.
-     - `type`: The model type, used to select the appropriate client (e.g., `openai_chat`, `azure_chat`, `ollama`).
-     - `endpoint`: The URL to connect to the model.
-     - `api_version`: The API version to use with the model.
-     - `azure_deployment`: The deployment name of the model on Azure.
-     - `tools`: The tools supported by the model.
+     Upgrade Pyris together with Artemis. Pyris still sends the older rate
+     fields for compatibility with previous Artemis releases.
 
-     > **Notes on `gpt_version_equivalent`:** The `gpt_version_equivalent` field is subjective and used to compare capabilities of different models using GPT models as a reference. For example:
-     >- GPT-4 Omni equivalent: 4.5
-     >- GPT-4 Omni Mini equivalent: 4.25
-     >- GPT-4 equivalent: 4
-     >- GPT-3.5 Turbo equivalent: 3.5
+     > **Note:** Most existing pipelines in Pyris currently require the full GPT-4.1 model family to be configured.
+     > Some features require special models. Watch the logs for any warnings regarding missing models.
 
-     > **Warning:** Most existing pipelines in Pyris require a model with a `gpt_version_equivalent` of **4.5 or higher**. It is advised to define models in the `llm_config.local.yml` file with a `gpt_version_equivalent` of 4.5 or higher.
-
-4. **Run the Server**
+6. **Run the Server**
 
    Start the Pyris server:
 
    ```bash
    APPLICATION_YML_PATH=./application.local.yml \
    LLM_CONFIG_PATH=./llm_config.local.yml \
-   uvicorn app.main:app --reload
+   poetry run uvicorn iris.main:app --reload
    ```
 
-5. **Access API Documentation**
+7. **Access API Documentation**
 
-   Open your browser and navigate to [http://localhost:8000/docs](http://localhost:8000/docs) to access the interactive API documentation.
+   Open your browser and navigate to [http://localhost:8000/docs](http://localhost:8000/docs) to access the interactive
+   API documentation. It is served when `api_docs_enabled: true` is set in `application.local.yml`.
+
+#### Testing
+
+To run the tests, run the following command from the repository root:
+
+```bash
+poetry run pytest
+```
+
+To run the tests with coverage:
+
+```bash
+poetry run coverage run -m pytest # Run the tests
+poetry run coverage html # Generate the coverage report in HTML
+```
+
+#### Updating dependencies
+
+Regenerate `poetry.lock` with Poetry and `docs/package-lock.json` with npm.
+The docs pin every entry in `overrides` to an exact version because Renovate
+updates an overridden package's lock entry through an explicit npm install. npm
+rejects a range override when the temporary direct dependency has a different
+spec, even if that version satisfies the range (`EOVERRIDE`). Keep every
+override exact when updating it; do not remove the security overrides or bypass
+npm validation. Dependabot does not update overrides, so Renovate moves them.
+
+#### Linting
+
+To lint the code, you can use pre-commit. Run the following command from the repository root:
+
+```bash
+pre-commit run --all-files
+```
+
+This will run all the pre-commit hooks on all files in the repository.
+
+#### Detect Secrets
+
+To manually scan all Iris files in the repository for secrets, run the following command from the repository root:
+
+```bash
+git ls-files -z | xargs -0 detect-secrets-hook --baseline .secrets.baseline
+```
+
+To add all current secrets to the `.secrets.baseline` file, run the following command from the repository root:
+
+```bash
+git ls-files -z | xargs -0 detect-secrets scan --baseline .secrets.baseline
+```
 
 ---
 
@@ -211,7 +372,8 @@ Deploying Pyris using Docker ensures a consistent environment and simplifies the
 - **Docker**: Install Docker from the [official website](https://www.docker.com/get-started).
 - **Docker Compose**: Comes bundled with Docker Desktop or install separately on Linux.
 - **Clone the Pyris Repository**: If not already done, clone the repository.
-- **Create Configuration Files**: Create the `application.local.yml` and `llm_config.local.yml` files as described in the [Local Development Setup](#local-development-setup) section.
+- **Create Configuration Files**: Create the `application.local.yml` and `llm_config.local.yml` files as described in
+  the [Local Development Setup](#local-development-setup) section.
 
   ```bash
   git clone https://github.com/ls1intum/Pyris.git Pyris
@@ -220,18 +382,28 @@ Deploying Pyris using Docker ensures a consistent environment and simplifies the
 
 #### Docker Compose Files
 
-- **Development**: `docker-compose/pyris-dev.yml`
-- **Production with Nginx**: `docker-compose/pyris-production.yml`
-- **Production without Nginx**: `docker-compose/pyris-production-internal.yml`
+- **Development**: `compose/pyris-dev.yml`
+- **Production with Nginx**: `compose/pyris-production.yml`
+- **Production without Nginx**: `compose/pyris-production-internal.yml`
+- **Production with external Weaviate**: `compose/pyris-production-external-weaviate.yml`
+
+Keep existing Pyris installations on their current `docker/` production profile. The legacy database
+uses Weaviate 1.25.3. [Prepare a staged database upgrade](docs/docs/admin/deployment.md#legacy-pyris-installations)
+before moving any existing data to the new profiles. For local builds use `compose/pyris-dev.yml`. See
+the [deployment guide](docs/docs/admin/deployment.md#migration-from-edutelligence)
+for moving an EduTelligence deployment to `compose/`.
 
 #### Running the Containers
 
 ##### **Development Environment**
 
+Set `weaviate.host` to `weaviate` in `application.local.yml` so Pyris reaches
+the bundled database inside Docker.
+
 1. **Start the Containers**
 
    ```bash
-   docker-compose -f docker-compose/pyris-dev.yml up --build
+   WEAVIATE_BIND_ADDRESS=127.0.0.1 docker compose -f compose/pyris-dev.yml up --build
    ```
 
    - Builds the Pyris application.
@@ -239,30 +411,34 @@ Deploying Pyris using Docker ensures a consistent environment and simplifies the
    - Mounts local configuration files for easy modification.
 
 2. **Access the Application**
-
    - Application URL: [http://localhost:8000](http://localhost:8000)
-   - API Docs: [http://localhost:8000/docs](http://localhost:8000/docs)
+   - API Docs: [http://localhost:8000/docs](http://localhost:8000/docs) (needs `api_docs_enabled: true`)
 
 ##### **Production Environment**
+
+Prepare `docker.env` with the absolute paths to both configuration files, a
+compatible image tag, and the bind addresses for your network. See the
+[production setup](docs/docs/admin/deployment.md#production-deployment). Make
+sure the application configuration uses `weaviate` as its database host when
+running the bundled database.
 
 ###### **Option 1: With Nginx**
 
 1. **Prepare SSL Certificates**
-
-   - Place your SSL certificate (`fullchain.pem`) and private key (`priv_key.pem`) in the specified paths or update the paths in the Docker Compose file.
+   - Place your SSL certificate (`fullchain.pem`) and private key (`priv_key.pem`) in the specified paths or update the
+     paths in the Docker Compose file.
 
 2. **Start the Containers**
 
    ```bash
-   docker-compose -f docker-compose/pyris-production.yml up -d
+   docker compose --env-file docker.env -f compose/pyris-production.yml up -d
    ```
 
-   - Pulls the latest Pyris image.
+   - Pulls the Pyris image with the tag you set in `docker.env`.
    - Starts Pyris, Weaviate, and Nginx.
    - Nginx handles SSL termination and reverse proxying.
 
 3. **Access the Application**
-
    - Application URL: `https://your-domain.com`
 
 ###### **Option 2: Without Nginx**
@@ -270,15 +446,25 @@ Deploying Pyris using Docker ensures a consistent environment and simplifies the
 1. **Start the Containers**
 
    ```bash
-   docker-compose -f docker-compose/pyris-production-internal.yml up -d
+   docker compose --env-file docker.env -f compose/pyris-production-internal.yml up -d
    ```
 
-   - Pulls the latest Pyris image.
+   - Pulls the Pyris image with the tag you set in `docker.env`.
    - Starts Pyris and Weaviate.
 
 2. **Access the Application**
-
    - Application URL: [http://localhost:8000](http://localhost:8000)
+
+###### External Weaviate
+
+Configure the database endpoint and credentials in `application.yml`. This
+profile starts Pyris and Nginx. Use the same certificate settings as Option 1.
+
+```bash
+docker compose --env-file docker.env -f compose/pyris-production-external-weaviate.yml up -d
+```
+
+See [external Weaviate setup](docs/docs/admin/weaviate-setup.md#mode-2-external-weaviate).
 
 ---
 
@@ -287,7 +473,7 @@ Deploying Pyris using Docker ensures a consistent environment and simplifies the
 - **Stop the Containers**
 
   ```bash
-  docker-compose -f <compose-file> down
+  docker compose -f <compose-file> down
   ```
 
   Replace `<compose-file>` with the appropriate Docker Compose file.
@@ -295,13 +481,13 @@ Deploying Pyris using Docker ensures a consistent environment and simplifies the
 - **View Logs**
 
   ```bash
-  docker-compose -f <compose-file> logs -f <service-name>
+  docker compose -f <compose-file> logs -f <service-name>
   ```
 
   Example:
 
   ```bash
-  docker-compose -f docker-compose/pyris-dev.yml logs -f pyris-app
+  docker compose -f compose/pyris-dev.yml logs -f pyris-app
   ```
 
 - **Rebuild Containers**
@@ -309,7 +495,7 @@ Deploying Pyris using Docker ensures a consistent environment and simplifies the
   If you've made changes to the code or configurations:
 
   ```bash
-  docker-compose -f <compose-file> up --build
+  docker compose -f <compose-file> up --build
   ```
 
 #### Customizing Configuration
@@ -317,21 +503,60 @@ Deploying Pyris using Docker ensures a consistent environment and simplifies the
 - **Environment Variables**
 
   You can customize settings using environment variables:
-
   - `PYRIS_DOCKER_TAG`: Specifies the Pyris Docker image tag.
   - `PYRIS_APPLICATION_YML_FILE`: Path to your `application.yml` file.
   - `PYRIS_LLM_CONFIG_YML_FILE`: Path to your `llm_config.yml` file.
   - `PYRIS_PORT`: Host port for Pyris application (default is `8000`).
   - `WEAVIATE_PORT`: Host port for Weaviate REST API (default is `8001`).
   - `WEAVIATE_GRPC_PORT`: Host port for Weaviate gRPC interface (default is `50051`).
+  - `WEAVIATE_BIND_ADDRESS`: The bundled database binds to `127.0.0.1` by default. Keep it private.
+  - `PYRIS_BIND_ADDRESS`: The internal profile publishes Pyris on every address unless you set this to a private or loopback address.
 
 - **Configuration Files**
 
   Modify configuration files as needed:
-
   - **Pyris Configuration**: Update `application.yml` and `llm_config.yml`.
-  - **Weaviate Configuration**: Adjust settings in `weaviate.yml`.
-  - **Nginx Configuration**: Modify Nginx settings in `nginx.yml` and related config files.
+    - `application.yml` must include an `llm_configuration` section that maps pipeline `implementation_id`s to variant IDs and roles with `local`/`cloud` LLM IDs (matching `llm_config.yml` `id`). Use `application.example.yml` as a template.
+    - Bulk-replace an LLM ID across all `llm_configuration` entries:
+
+      ```bash
+      # adjust these three values
+      export APP_YML=application.yml
+      export OLD_MODEL=gpt-4.1-mini
+      export NEW_MODEL=gpt-4o-mini
+
+      python - <<'PY'
+      import os
+      import pathlib
+      import yaml
+
+      path = pathlib.Path(os.environ["APP_YML"])
+      old = os.environ["OLD_MODEL"]
+      new = os.environ["NEW_MODEL"]
+
+      data = yaml.safe_load(path.read_text(encoding="utf-8"))
+      llm_cfg = data.get("llm_configuration", {})
+
+      def walk(node):
+          if isinstance(node, dict):
+              return {k: walk(v) for k, v in node.items()}
+          if isinstance(node, list):
+              return [walk(v) for v in node]
+          if isinstance(node, str) and node == old:
+              return new
+          return node
+
+      data["llm_configuration"] = walk(llm_cfg)
+      path.write_text(
+          yaml.safe_dump(data, sort_keys=False, allow_unicode=True),
+          encoding="utf-8",
+      )
+      print(f"Replaced {old} -> {new} in {path}")
+      PY
+      ```
+
+  - **Weaviate Configuration**: Adjust settings in `compose/weaviate.yml`.
+  - **Nginx Configuration**: Modify Nginx settings in `compose/nginx.yml` and related config files.
 
 ## Troubleshooting
 

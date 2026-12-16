@@ -48,22 +48,37 @@ through Ollama or LM Studio.
 | | |
 | --- | --- |
 | **Act in any app** | Clicks, double-clicks, drags, scrolls, types and presses shortcuts in whatever is on screen. |
-| **Type or talk** | A floating command bar for text, and push-to-talk voice input. |
+| **Just talk** | Always listening: say what you want and it acts when you pause. Prefer typing? `opensky run "..."` in a terminal. |
+| **Knows the controls** | On Windows it reads the buttons, fields, links, tabs and menu items of the app in front through UI Automation and sends the model a numbered list with each screenshot. The model presses a control by its number instead of guessing pixels: 9 ms a press against 365 ms for a mouse click (measured), and no near misses. Password fields are never read, and only the app in front is. |
 | **Show, don't just tell** | Ask "where's the mute button?" and it points at it. It can circle, box, arrow and label things on a transparent overlay, and show short on-screen captions. |
 | **Knows your context** | Picks up the active window and any text you had selected when you summoned it. |
-| **You stay in charge** | Press `Esc` twice, hit **Stop**, or press the shortcut again to stop. Move your mouse and it steps back immediately. |
-| **Reviews risky steps** | Sending, posting, paying, deleting and similar actions wait for your **Allow**. |
-| **Fast loop** | Chains several actions per turn and gets a fresh screenshot automatically after each batch, so it never wastes a round trip asking to look. |
+| **You stay in charge** | Press `Esc` twice, hit **Stop**, or press the shortcut again to stop. Use your mouse or keyboard and it pauses, then carries on once you stop. Talk while it works to change what it does. |
+| **Reviews risky steps** | Sending, posting, paying, deleting and similar actions wait for your **Allow**, with a pointer on the spot a click would land while you decide. Pressing a control named Send, Delete, Pay, Submit and the like always asks, even when the model did not flag it. |
+| **Fast loop** | Chains several actions per turn and gets a fresh screenshot automatically after each batch, so it never wastes a round trip asking to look. With an API key the reply streams in and each action runs as soon as the model has written it, while it writes the next. Screenshots go as JPEG: ready in 70 ms and about 140 KB on a 1080p screen, against 210 ms and 450 KB as PNG (measured). After acting it looks once the screen stops changing, so a menu or a new page is shown finished, not half drawn, and a launched app is seen as soon as its window settles: 0.66 s after the launch instead of a fixed 1.46 s (measured, Notepad). |
 | **Private by default** | Screenshots go only to the model provider you configure, or nowhere at all with a local model. Nothing is stored. |
 
 Full comparison with Skydive: [docs/SKYDIVE.md](docs/SKYDIVE.md).
 
 ## Download
 
-**Windows:** grab `OpenSky-<version>-Setup.exe` from the
-[latest release](https://github.com/Abhishek764/opensky/releases/latest), run it,
-and OpenSky opens its settings so you can paste an API key. A portable zip is
-there too. macOS and Linux: run from source below for now.
+**Windows:** grab `OpenSkySetup.exe` from the
+[latest release](https://github.com/Abhishek764/opensky/releases/latest) and run
+it. OpenSky installs for your user (no admin prompt), starts listening, and
+starts with Windows from then on (switch that off in the tray menu). Pick a
+model in Settings the first time. A portable zip is there too. macOS and Linux
+have no desktop app yet: install from source below and use `opensky run`.
+
+The installer is not code-signed yet, so Windows SmartScreen may say "Windows
+protected your PC" the first time: choose **More info**, then **Run anyway**.
+Microsoft Defender finds no threats in it. Each release carries `SHA256SUMS.txt`
+with the SHA-256 of every file, so you can check your download.
+
+To build the installer yourself:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File packaging\build_engine.ps1   # the Python engine, as plain files
+cd desktop; npm run make                                              # out\make\squirrel.windows\x64\OpenSkySetup.exe
+```
 
 ## Quick start (from source)
 
@@ -81,10 +96,20 @@ opensky init --provider openai
 export OPENAI_API_KEY=sk-...          # Windows PowerShell: $env:OPENAI_API_KEY="sk-..."
 
 opensky doctor --ping                  # checks screen capture, input, key, model
-opensky                                # launch
 ```
 
-Press **Ctrl+Alt+Space** to summon the command bar from anywhere.
+Then start the desktop app (Windows) with Node 22:
+
+```bash
+cd desktop
+npm install
+npm start
+```
+
+It uses the `.venv` above; set `OPENSKY_PYTHON` to use a different Python.
+OpenSky's windows are hidden from screenshots; set `OPENSKY_SHOW_IN_CAPTURE=1`
+when you want to capture them. On macOS and Linux there is no desktop app yet:
+use `opensky run` in a terminal.
 
 Try:
 
@@ -94,6 +119,57 @@ Try:
 - *"Summarise what I selected and paste it into a new note."*
 
 Prefer the terminal? `opensky run "open example.com and scroll to the bottom"`.
+
+### The desktop app
+
+`desktop/` is the Windows app: an Electron shell (bar, overlay, settings, tray)
+that drives the Python agent through `opensky engine`, a JSON-lines process on
+stdin and stdout.
+
+The desktop app is driven by voice alone, and it is always listening: there is
+nothing to type. Say what you want ("open my downloads") and OpenSky acts on it
+as soon as you pause. While it
+works, anything you say changes the task under way, so it can start on the
+first step while you are still explaining the rest. When it asks before a risky
+step, say "yes" or "no" ("no, send it to Alex" works too). The mic button turns
+the microphone off and on. In a room where other people talk, turn on *Only
+start a task when I say "Sky" first* in Settings, and OpenSky then ignores
+sentences that don't start with "Sky" ("Sky, open my downloads"). A small dot at the top middle of the screen is always there: blue while
+OpenSky listens (it swells as you speak), amber while it works, grey when the
+microphone is off. Click it to open the bar, or press **Ctrl+Alt+Space** to
+have it take your next sentence. OpenSky keeps running in the tray until you say "Quit OpenSky" (or
+"Sky, quit") or choose **Quit OpenSky** in the tray menu. If the microphone
+is unplugged, the PC sleeps, or no microphone is free at start-up, OpenSky keeps
+trying and starts listening again by itself; it stays off only when you mute it. If the bar or the pointer overlay crashes, or is closed with Alt+F4, it
+comes straight back. An installed OpenSky starts with Windows; switch that off
+with **Start with Windows** in the tray menu.
+
+Everyday commands skip the model and happen at once: "make it bigger", "zoom
+out", "scroll down", "go back", "new tab", "close the tab", "copy", "paste",
+"undo", "save", "press enter", "volume up", "show the desktop", "minimize",
+"find on this page", and "write ..." or "type ..." to type words where the
+cursor is ("write who are you"). Within 15 seconds of a scroll, zoom, volume or
+tab command, "again", "more" or "keep going" repeats it and "a little more"
+scrolls half as far. On Windows, a request that names one control on screen, such as
+"click Save", "open the File menu" or "go to the Inbox tab", presses that
+control directly: 80 to 150 ms from the request to the press (measured on
+Notepad). If no control or more than one has that name, or the name says it
+sends, pays or deletes, the model handles it. "Open Chrome" and other apps work the same way. Anything else goes to
+the model, which takes about 4 to 5 seconds a step on the ChatGPT plan. When
+the model knows its actions finish the job (a shortcut, an app, some typing) it
+says so in the same reply, and OpenSky stops there instead of spending another
+step to look at the result; a failed action is still checked; that is
+the service's own response time (measured: the same with a smaller screenshot
+or with GPT-5.6 Luna). Speech is turned into text on your PC with NVIDIA's
+Parakeet TDT 0.6B v3, no key needed: about 0.1 s for a short command against
+0.55 s for Whisper `base.en` (median of 8 clips, measured on a laptop CPU).
+Transcribing starts as soon as you pause, so the
+text is ready within about 0.1 s of the end of your sentence (measured on five
+spoken commands; 0.55 s without the early start). If you carry on talking, the
+early text is dropped and the whole sentence is transcribed again.
+"Open Chrome" and similar commands skip the model and open the app you named
+in about a millisecond; if that app isn't on the PC, OpenSky says so instead of
+opening a different one.
 
 ### Platform notes
 
@@ -130,12 +206,20 @@ with your account, so there is no API key to fund:
 
 | Plan | `opensky init --provider` | Install and sign in once | Notes |
 | --- | --- | --- | --- |
-| ChatGPT (Plus, Pro, Business) | `chatgpt` | `npm i -g @openai/codex`, then `codex login` | tested; about 10 to 14 s a step |
+| ChatGPT (Plus, Pro, Business) | `chatgpt` | `npm i -g @openai/codex`, then `codex login` | tested; the first step about 10 s, then 2 to 6 s |
 | OpenCode | `opencode` | `npm i -g opencode-ai`, then `opencode auth login` | uses the models you set up in OpenCode; pick one with `--model` |
 | Google account | `gemini-cli` | `npm i -g @google/gemini-cli`, then run `gemini` once | Gemini CLI's free tier |
 
-These are slower than an API key, because each step starts the CLI. For the
-fastest steps use an API key with a fast vision model (Gemini Flash, Groq).
+OpenSky keeps one `codex app-server` running for the ChatGPT plan, so each step
+is a turn on a conversation Codex already holds and only the newest screenshot
+and results are sent. Measured on one task: 11 s a step with a fresh `codex exec`
+each time, 2 to 6 s a step on the warm server after a first step of about 10 s.
+The server starts without your Codex MCP servers, plugins and skill list, which
+halves the prompt Codex sends at the start of each conversation (9,800 tokens
+against 18,800). Each action runs as soon as the model has written it, about
+0.6 s before the reply ends.
+OpenCode and the Gemini CLI still start once per step, so they take longer. For
+the fastest steps use an API key with a fast vision model (Gemini Flash, Groq).
 
 Claude Pro and Max can't be used this way: Anthropic doesn't allow other apps
 to sign in with a claude.ai account. Use an Anthropic API key, or Claude
@@ -146,8 +230,12 @@ Any other OpenAI-compatible server: set `base_url` and `model` in the config.
 `OPENSKY_API_KEY`, `OPENSKY_PROVIDER`, `OPENSKY_MODEL` and `OPENSKY_BASE_URL`
 override the file.
 
-Voice uses a speech-to-text endpoint (`/audio/transcriptions`). OpenAI and Groq
-both offer one; set `stt_base_url`, `stt_api_key` and `stt_model` to use a
+Voice runs on your PC when the `voice` extra is installed. The first start
+fetches the Parakeet model once in the background (about 670 MB, from one
+pinned revision, each file checked against its SHA-256) and uses Whisper
+`base.en` until it is ready. Set `speech_model` to `"whisper"` to keep Whisper.
+Without it, voice uses a speech-to-text endpoint (`/audio/transcriptions`).
+OpenAI and Groq both offer one; set `stt_base_url`, `stt_api_key` and `stt_model` to use a
 different provider from the main model.
 
 ## Configuration
@@ -160,23 +248,30 @@ API keys are never written to this file; keep them in environment variables.
 | `hotkey` | `<ctrl>+<alt>+<space>` | Summon / stop shortcut ([pynput format](https://pynput.readthedocs.io/en/latest/keyboard.html#global-hotkeys)) |
 | `mouse_speed` | `0.15` | Seconds per cursor move. `0` is instant; raise it to follow along. |
 | `confirm_all_actions` | `false` | Review every action, not only sensitive ones. |
-| `mouse_interrupt` | `true` | Step back when you move the mouse. |
+| `mouse_interrupt` | `true` | Pause while you use the mouse or keyboard, then carry on. |
 | `grab_selection` | `true` | Read your selected text when summoned. |
+| `wake_word` | `false` | Desktop app: with no task running, act only on sentences that start with "Sky". |
+| `instructions` | `""` | Your own rules for every task, such as "answer in Hindi". |
 | `max_steps` | `30` | Model turns per task. |
 | `screenshot_max_width` | `1280` | Screenshots are scaled to this width. |
 | `grid` | `true` | Draw a faint coordinate grid on screenshots; improves click accuracy. |
 | `keep_screenshots` | `2` | How many recent screenshots stay in the conversation. |
+| `settle_seconds` | `1.5` | Most time to wait for the screen to stop changing after an action. |
+| `speech_model` | `"parakeet"` | Speech to text on your PC: `"parakeet"`, or `"whisper"` for Whisper `base.en`. |
 
 ## How it works
 
 ```
- hotkey ─▶ command bar ─▶ Agent loop ────────────▶ model (any provider)
+ voice ──▶ engine ──────▶ Agent loop ────────────▶ model (any provider)
               ▲              │   ▲                        │
               │              │   └─ screenshot after ◀────┘ tool calls
      Stop / Esc Esc /        ▼        every batch
      mouse moved        ToolBox ─▶ Executor (mouse, keyboard, apps)
                            └────▶ Overlay  (pointer, shapes, captions)
 ```
+
+The bar, overlay and settings are Electron windows; the agent, voice, screen
+capture, input and hotkey run in Python behind `opensky engine`.
 
 The full design, including the threading model, coordinate mapping and the
 safety layer, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
@@ -220,7 +315,7 @@ pytest
 
 ## Built on
 
-[Qt for Python](https://doc.qt.io/qtforpython-6/) ·
+[Electron](https://www.electronjs.org/) ·
 [pyautogui](https://github.com/asweigart/pyautogui) ·
 [mss](https://github.com/BoboTiG/python-mss) ·
 [pynput](https://github.com/moses-palmer/pynput) ·

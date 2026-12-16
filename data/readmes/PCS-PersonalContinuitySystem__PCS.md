@@ -64,7 +64,7 @@ Use **Quit PCS** when you finish; closing the browser tab alone can leave PCS ru
 
 Share feedback through [GitHub Issues](https://github.com/PCS-PersonalContinuitySystem/PCS/issues) or [Discord](https://discord.com/invite/2ssCQhNgAN). Include your PCS version, connection and the steps that led to the problem, and remove keys, passphrases and personal records from anything you attach.
 
-This repository hosts project information and downloads. On the **[newest release](https://github.com/PCS-PersonalContinuitySystem/PCS/releases/latest)**, the file ending in **-Source.zip** contains the application source, tests and build tools; GitHub's automatic **Source code** archive contains only this download repository. Verify downloads with the file ending in **-SHA256SUMS.txt** on the same release.
+The **[source](source/)** folder holds the PCS 1.0.0 application source, tests and build tools: the same files as the one ending in **-Source.zip** on the **[newest release](https://github.com/PCS-PersonalContinuitySystem/PCS/releases/latest)**, where the Windows download is too. Verify downloads with the file ending in **-SHA256SUMS.txt** on the same release.
 
 PCS first-party code is licensed under **GPL-3.0-only**, without warranty. Third-party components keep their own terms: see [LICENSE](LICENSE), [COPYRIGHT](COPYRIGHT) and [third-party notices](THIRD_PARTY.md).
 

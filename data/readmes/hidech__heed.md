@@ -1,0 +1,203 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="heed" width="72" height="72" />
+</p>
+
+<h1 align="center">heed</h1>
+
+<p align="center">
+  <strong>Local meeting transcription, speaker diarization, and AI notes for your Mac.</strong><br/>
+  Live while you talk. A full, higher-accuracy pass when you stop. Your audio never leaves your machine.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/macOS-Apple_Silicon-111827?style=flat-square&logo=apple" alt="macOS on Apple Silicon" />
+  <img src="https://img.shields.io/badge/Linux-experimental-F59E0B?style=flat-square&logo=linux&logoColor=white" alt="Linux: experimental" />
+  <img src="https://img.shields.io/badge/100%25-local-10B981?style=flat-square" alt="100% local" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563EB?style=flat-square" alt="MIT license" /></a>
+</p>
+
+<p align="center">
+  <img src="assets/demo.gif" alt="heed demo: record a call, live transcript, speakers separated by voice, AI notes" width="100%" />
+</p>
+
+```bash
+npx create-heed
+```
+
+> **Platform status, honestly:** heed is built and tested on **macOS with Apple Silicon** (M1 or newer, macOS 14+).
+> **Linux is experimental**: the code path exists but lags the Mac engine and has known install gaps ([details](#platform-support)).
+> **Windows is not supported.**
+
+---
+
+## Why heed
+
+- **Nothing leaves your machine.** Speech recognition, diarization, and AI notes all run locally. No account, no API keys, no subscription, no upload.
+- **Live and post-stop.** Text appears while you record. When you press stop, heed re-transcribes the whole recording with real timestamps for a clean final transcript.
+- **Speakers by voice, not by login.** The final pass embeds each segment's voice and clusters by similarity, so it can tell people apart in any app, even when nobody is logged in.
+- **Voice memory.** Rename a speaker once and heed recognizes that voice in later meetings. The voiceprints live in a local file on your disk.
+- **Mic and system audio on separate channels.** Your voice and the call's audio are kept apart all the way through. That is how heed attributes your words to you and catches people talking over each other.
+- **Fast on Apple Silicon.** Speech recognition (Parakeet TDT v3) and diarization run on the Apple Neural Engine through [FluidAudio](https://github.com/FluidInference/FluidAudio). On an M5 MacBook Air, heed's built-in benchmark measures about **139x real-time**: a 30 s clip is transcribed in about 0.2 s.
+- **Works over any call.** Zoom, Meet, Teams, Discord, YouTube: if your Mac plays it, heed can capture it. Nobody else needs to install anything, and no bot joins your call.
+
+---
+
+## Install (macOS, Apple Silicon)
+
+```bash
+npx create-heed
+```
+
+The installer checks your machine first and installs only what's missing:
+
+1. **Bun** (official installer), and **ffmpeg** and **Python 3.10–3.12** (through Homebrew if missing).
+2. **The Neural Engine sidecar.** A small Swift binary (Parakeet + FluidAudio) built locally. This needs the Xcode Command Line Tools (`xcode-select --install`). Without them, heed falls back to MLX-Whisper on the GPU.
+3. **System-audio permission.** macOS asks once for Screen Recording permission so heed can capture call audio through ScreenCaptureKit. If you say no, heed records your mic only.
+4. **Ollama (optional).** It powers AI notes. heed recommends a model that fits your RAM; you choose which one.
+5. **A self-test** (`doctor`) that transcribes and diarizes a sample to confirm everything works.
+
+Then heed opens at `http://localhost:5170`, or as a floating always-on-top panel over your call.
+
+```bash
+npx create-heed update     # pull the latest, rebuild only what changed
+npx create-heed doctor     # end-to-end health check
+npx create-heed fallback   # install the MLX-Whisper engine if the sidecar can't build
+```
+
+<details>
+<summary><strong>Manual install (from source)</strong></summary>
+
+```bash
+git clone https://github.com/isjunrod/heed.git
+cd heed
+bun install
+bun run dev          # server + client + transcription service
+# open http://localhost:5170
+```
+
+Requirements: Bun, Python 3.10–3.12 (in `.venv`), ffmpeg, and optionally Ollama.
+On Apple Silicon, build the sidecar with `cd packages/transcription/native/heed-parakeet && swift build -c release`.
+
+</details>
+
+---
+
+## Platform support
+
+| | **macOS, Apple Silicon** | **Linux** | macOS, Intel | Windows |
+|---|---|---|---|---|
+| Status | **Supported, tested** | **Experimental** | Untested | Not supported |
+| Speech recognition | Parakeet TDT v3 on the Neural Engine (MLX-Whisper fallback) | faster-whisper (CUDA fp16, or CPU int8) | faster-whisper (CPU) | — |
+| Live transcript | Streaming, updates under 1 s | 3 s chunks, every ~2 s | 3 s chunks | — |
+| Live speaker labels | Yes | No (mic is "Me", call audio unlabeled until stop) | No | — |
+| Post-stop diarization | FluidAudio + per-segment voice clustering, no token | pyannote 3.1 (gated model, see below) | pyannote 3.1 | — |
+| Mic echo removal (no headphones) | Yes | No | No | — |
+| Voice memory | Yes | Only if pyannote loads | Only if pyannote loads | — |
+| System audio capture | ScreenCaptureKit (BlackHole fallback) | PipeWire / PulseAudio monitor | BlackHole | — |
+| Meeting-app detector | No (uses `pactl`) | Yes | No | — |
+
+**Known Linux gaps** (help welcome):
+
+- **Python version.** heed needs Python 3.10–3.12 for its ML wheels, and the installer stops if it can't find one. Ubuntu 26.04 ships only Python 3.14, so you have to provide a `python3.12` yourself.
+- **Gated diarization model.** `pyannote/speaker-diarization-3.1` is gated on Hugging Face (you must accept its terms). heed loads it in offline mode, so it only works if the model is already in your Hugging Face cache, downloaded once with your own token. Without it, diarization is off. The post-stop pass currently refuses to run without diarization, so stopping a recording fails on a fresh Linux install. This is read from the code and has not been reproduced on hardware.
+- **Feature lag.** No live diarization, no echo removal, and no voice clustering in the final pass. These features use the Mac-only FluidAudio sidecar.
+- **Not verified.** The current Linux path has not been verified end-to-end on real hardware.
+
+---
+
+## How it works (Apple Silicon)
+
+```
+Your mic ──┐
+           ├── ffmpeg ──► one stereo WAV   (L = you, R = the call)
+System ────┘  (ScreenCaptureKit)
+                     │
+        ┌────────────┴─────────────┐
+        │ LIVE, while you talk     │  Parakeet streaming ASR on the Neural Engine
+        │ → text + speaker labels  │  + rolling-window diarization
+        └────────────┬─────────────┘
+                     │   you press stop
+        ┌────────────┴─────────────┐
+        │ POST-STOP, full pass     │  re-transcribe with per-token timestamps,
+        │ → timestamps             │  embed every segment (WeSpeaker, 256-dim),
+        │ → voice clustering       │  cluster by cosine similarity, strip mic echo,
+        │ → known voices named     │  match against saved voiceprints
+        └────────────┬─────────────┘
+                     ▼
+              Transcript + AI notes (Ollama, local)
+```
+
+ASR and diarization run as two resident processes, so the diarizer never blocks the transcriber.
+On first run, heed benchmarks your hardware and picks models that fit it. A runtime governor steps down to a lighter model if live transcription falls behind.
+
+---
+
+## Features
+
+- **Live + final transcript**, with real timestamps after stop.
+- **Speaker diarization by voice**, plus **voice memory** across meetings. Merge two speakers in one click when the diarizer splits a voice.
+- **AI notes with templates**: summary, 1-on-1, standup, interview, brainstorm, customer call, or your own. They run locally through Ollama.
+- **Smart titles** generated from the transcript, in the language that was spoken.
+- **Floating panel**: an always-on-top window (Chrome `--app`) to record without leaving your call.
+- **Crash recovery**: audio is written to disk as you record, so you can recover it on next launch.
+- **`#tags`** in session titles to organize by client, project, or topic.
+- **English and Spanish UI**, detected from your system.
+- **Offline** once installed.
+
+---
+
+## Project layout
+
+```
+packages/
+├── client/         Vite + React 19 + TypeScript + Zustand
+├── server/         Bun: HTTP, SSE, ffmpeg capture, Ollama proxy
+├── transcription/  Python: engine router (Parakeet / MLX-Whisper / faster-whisper), diarization, voice memory
+│   └── native/heed-parakeet/   Swift sidecar: Parakeet + FluidAudio (CoreML) + heed-syscap (ScreenCaptureKit)
+├── shared/types/   types shared by client and server
+├── desktop/        floating-panel launcher
+└── cli/            npx create-heed
+```
+
+```bash
+bun run dev       # start everything
+bun run build     # build the client
+bun run desktop   # open the floating panel
+```
+
+---
+
+## Roadmap
+
+- [ ] Linux: zero-token diarization (replace or mirror the gated pyannote model)
+- [ ] Linux: per-segment voice clustering and live speaker labels, matching the Mac engine
+- [ ] Installer: provision Python 3.12 automatically on distros that ship only 3.13+
+- [ ] Meeting-app detector on macOS
+- [ ] Export to Markdown, Obsidian, and Notion
+- [ ] Search across all sessions
+- [ ] Global record shortcut
+
+---
+
+## Community
+
+- **[heed-macos](https://github.com/augustocbx/heed-macos)** by Augusto César Batista Xavier ([@augustocbx](https://github.com/augustocbx)): a macOS adaptation of heed with menu bar controls, automatic recording when a Slack call starts, audio playback synced to the transcript, and Brazilian Portuguese transcription.
+
+Built something on top of heed? Open a PR to add it here.
+
+---
+
+## Contributing
+
+Issues and PRs are welcome, especially from **Linux users**. The [known gaps](#platform-support) above are the best place to start.
+Run `bun run dev`, then `npx create-heed doctor` to check your setup. When you [open an issue](https://github.com/isjunrod/heed/issues), please include the doctor output.
+
+If heed is useful to you, **a star helps other people find it.**
+
+## License
+
+[MIT](LICENSE)
+
+## Acknowledgments
+
+Inspired by [trx](https://github.com/crafter-station/trx) by [CrafterStation](https://www.crafterstation.com/). Apple Silicon inference by [FluidAudio](https://github.com/FluidInference/FluidAudio). Speech models: NVIDIA Parakeet TDT v3, OpenAI Whisper (via [faster-whisper](https://github.com/SYSTRAN/faster-whisper) and [MLX](https://github.com/ml-explore/mlx-examples)), and [pyannote](https://github.com/pyannote/pyannote-audio).

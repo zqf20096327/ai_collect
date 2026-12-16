@@ -38,7 +38,7 @@ Awesome RSI collects **benchmarks, methods, and systems for Recursive Self-Impro
 
 <!-- BEGIN GENERATED COUNTS -->
 
-**168 method papers · 34 benchmark papers · 3 systems**
+**170 method papers · 34 benchmark papers · 3 systems**
 
 <!-- END GENERATED COUNTS -->
 
@@ -86,6 +86,7 @@ The student's model parameters are updated to improve task performance. This inc
 | [AeroRSI: Recursive Self-Improvement for Aerial Vision-Language Navigation](https://arxiv.org/abs/2611.24077) | arXiv preprint |
 | [HandRSI: Recursive Self-Improvement for Hand Pose Estimation](https://arxiv.org/abs/2611.22164) | arXiv preprint |
 | [SkillDuet: Co-Evolving Models and Skills through Response Feedback](https://arxiv.org/abs/2611.12109) | arXiv preprint |
+| [ECG-RSI: Recursive Self-Improvement through Targeted Electrocardiogram Waveform Evolution](https://arxiv.org/abs/2610.17718) | arXiv preprint |
 | [EmbodiRSI: Recursive Self-Improvement for Data-Efficient Robot Adaptation](https://arxiv.org/abs/2609.38905) | arXiv preprint |
 | [ReSAIL: Mitigating Collapse in Iterative Agent Self-Distillation](https://arxiv.org/abs/2609.39306) | arXiv preprint |
 | [Gödel Forest: Balancing Search Depth and Breadth for Data-Centric Recursive Self-Improvement](https://arxiv.org/abs/2609.36675) | arXiv preprint |
@@ -114,6 +115,7 @@ Executable agent, harness, control-flow, self-improvement, or tool code is modif
 
 | Paper or project | Publication |
 | :--- | :--- |
+| [ExperienceCompiler: Grounding Agent Experience in Verified Instances](https://arxiv.org/abs/2612.22033) | arXiv preprint |
 | [Better at Tasks, Better at Self-Improvement? Controlling Collateral Regressions in Recursive Self-Improvement via Error Books](https://arxiv.org/abs/2612.16674) | arXiv preprint |
 | [NovaHarness: Recursive Self-Improvement of Financial Agent Harnesses](https://arxiv.org/abs/2612.07186) | arXiv preprint |
 | [EvoSkill3D: Benchmarking Skill-Centric Recursive Self-Improvement in 3D Coding Agents](https://arxiv.org/abs/2611.38648) | arXiv preprint |
@@ -202,6 +204,7 @@ Prompts or working context are updated. Observations, feedback, and experience c
 
 | Paper or project | Publication |
 | :--- | :--- |
+| [ExperienceCompiler: Grounding Agent Experience in Verified Instances](https://arxiv.org/abs/2612.22033) | arXiv preprint |
 | [Better at Tasks, Better at Self-Improvement? Controlling Collateral Regressions in Recursive Self-Improvement via Error Books](https://arxiv.org/abs/2612.16674) | arXiv preprint |
 | [NovaHarness: Recursive Self-Improvement of Financial Agent Harnesses](https://arxiv.org/abs/2612.07186) | arXiv preprint |
 | [RecurNav: A Vision-Language Navigation Harness with Recursively Evolving Spatio-temporal Memory](https://arxiv.org/abs/2611.39306) | arXiv preprint |
@@ -344,6 +347,7 @@ Information or experience is stored, updated, and retrieved across steps, trajec
 
 | Paper or project | Publication |
 | :--- | :--- |
+| [ExperienceCompiler: Grounding Agent Experience in Verified Instances](https://arxiv.org/abs/2612.22033) | arXiv preprint |
 | [NovaHarness: Recursive Self-Improvement of Financial Agent Harnesses](https://arxiv.org/abs/2612.07186) | arXiv preprint |
 | [RecurNav: A Vision-Language Navigation Harness with Recursively Evolving Spatio-temporal Memory](https://arxiv.org/abs/2611.39306) | arXiv preprint |
 | [EvoSkill3D: Benchmarking Skill-Centric Recursive Self-Improvement in 3D Coding Agents](https://arxiv.org/abs/2611.38648) | arXiv preprint |
@@ -442,6 +446,7 @@ Reusable strategies, procedures, workflows, or skill resources are created and r
 
 | Paper or project | Publication |
 | :--- | :--- |
+| [ExperienceCompiler: Grounding Agent Experience in Verified Instances](https://arxiv.org/abs/2612.22033) | arXiv preprint |
 | [NovaHarness: Recursive Self-Improvement of Financial Agent Harnesses](https://arxiv.org/abs/2612.07186) | arXiv preprint |
 | [RecurNav: A Vision-Language Navigation Harness with Recursively Evolving Spatio-temporal Memory](https://arxiv.org/abs/2611.39306) | arXiv preprint |
 | [EvoSkill3D: Benchmarking Skill-Centric Recursive Self-Improvement in 3D Coding Agents](https://arxiv.org/abs/2611.38648) | arXiv preprint |

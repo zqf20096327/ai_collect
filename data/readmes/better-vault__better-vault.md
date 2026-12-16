@@ -127,10 +127,12 @@ Contributors and AI coding agents should also read [AGENTS.md](AGENTS.md), which
 
 The UI is fully translatable with [i18next](https://www.i18next.com). English is the source language. To add a language:
 
-1. Copy `locales/en/` to `locales/<code>/` (for example `locales/fr/`) and translate the values, not the keys.
+1. Copy `locales/en/` to `locales/<code>/` (for example `locales/fr/`) and translate every value, not the keys. Give each plural key the forms your language uses.
 2. Import the new files in `lib/i18n/resources.ts`.
 3. Add the language to `lib/i18n/config.ts`, with `dir: "rtl"` for right-to-left scripts.
-4. Run `npm run i18n:check` to find missing or extra keys, then open a pull request.
+4. Run `npm run i18n:check`. It finds missing or extra keys, missing plural forms and values still in English. Then open the app in your language and open a pull request.
+
+better-vault ships English and Arabic today. Every language is kept complete: a change that adds an English string adds its translation to every language too.
 
 ## 🐛 Reporting issues
 
@@ -148,6 +150,23 @@ Please search existing issues first, and **never paste API keys** into an issue.
 - [Hugeicons](https://hugeicons.com) for icons.
 - [Excalidraw](https://excalidraw.com), whose whiteboard inspired ours, for Excalifont (SIL Open Font License 1.1); [Rough.js](https://roughjs.com) and [perfect-freehand](https://github.com/steveruizok/perfect-freehand) draw the sketchy shapes and pen strokes.
 - Inspired by Google's NotebookLM.
+
+## 🤝 Contributors
+
+Thank you to everyone who has shipped something here. If you would like to join them, [CONTRIBUTING.md](CONTRIBUTING.md) is the place to start.
+
+<p align="center">
+  <a href="https://github.com/Khalidabdi1" title="@Khalidabdi1"><img src="https://github.com/Khalidabdi1.png?size=112" width="56" height="56" alt="@Khalidabdi1" /></a>
+  <a href="https://github.com/assemsabry" title="@assemsabry"><img src="https://github.com/assemsabry.png?size=112" width="56" height="56" alt="@assemsabry" /></a>
+</p>
+
+### Issue reporters
+
+A clear bug report is how most fixes here start. Thank you to everyone who took the time to [open one](https://github.com/better-vault/better-vault/issues/new/choose).
+
+<p align="center">
+  <a href="https://github.com/alphagiel" title="@alphagiel"><img src="https://github.com/alphagiel.png?size=112" width="56" height="56" alt="@alphagiel" /></a>
+</p>
 
 ## 📄 License
 

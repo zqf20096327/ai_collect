@@ -149,8 +149,8 @@ async with IsolatedConverter(workers=2) as converter:      # 2 GB and 2 minutes 
         print(exc.code, exc)                               # stable code + a message safe to show users
 ```
 
-One bad file ends one worker; your server and the next upload carry on. In a script, run this under
-`if __name__ == "__main__":`, because the workers import the main module again. See [docs/server.md](https://github.com/hyeonsang010716/OpenDocKit/blob/main/docs/server.md).
+One bad file ends one worker; your server and the next upload carry on. A worker does not run your script's main
+module; `if __name__ == "__main__":` around this code is still the safe habit. See [docs/server.md](https://github.com/hyeonsang010716/OpenDocKit/blob/main/docs/server.md).
 
 ### Command line
 
@@ -259,7 +259,7 @@ openclaw skills install @hyeonsang010716/opendockit
 ```
 
 The skill needs the `opendockit` command: `openclaw skills info opendockit` shows its install, `uv tool install
-opendockit==0.4.2`. Then ask the agent about a file on your machine in a new session: it runs the command, reads a long document in parts and needs no API key. What the skill runs:
+opendockit==0.4.3`. Then ask the agent about a file on your machine in a new session: it runs the command, reads a long document in parts and needs no API key. What the skill runs:
 [plugins/openclaw-plugin/README.md](https://github.com/hyeonsang010716/OpenDocKit/blob/main/plugins/openclaw-plugin/README.md).
 
 ### Dify

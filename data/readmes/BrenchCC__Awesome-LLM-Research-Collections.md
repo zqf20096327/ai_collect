@@ -48,6 +48,7 @@
   - [Agent Evaluation](#agent-evaluation)
   - [Memory](#memory)
 - [Vision](#vision)
+  - [Vision Encoders](#vision-encoders)
   - [Generative Visual Perception](#generative-visual-perception)
   - [Object Detection](#object-detection)
   - [OCR](#ocr)
@@ -836,5 +837,4 @@
 
 - **Self-Distillation Enables Continual Learning** (2026.01) \
   **Description**: This paper introduces Self-Distillation Fine-Tuning (SDFT), an on-policy self-distillation method that learns from expert demonstrations by using a demonstration-conditioned model as its own teacher. It improves new-task acquisition while reducing catastrophic forgetting, enabling sequential accumulation of skills and knowledge without explicit reward functions. \
-  <a href="https://arxiv.org/abs/2601.19897"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
-  <a href="https://
+  <a href="https://arxiv.org/abs/2601.19897"><img src="assets/icons/arxiv.svg" alt="Pa

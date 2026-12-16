@@ -5,15 +5,24 @@
   <img src=".github/assets/hero-light.svg" width="100%" alt="TrenTorch: learn ML by building it" />
 </picture>
 
-<p><b>A machine learning framework you build yourself in NumPy, and <!-- question-count -->1647<!-- /question-count --> coding problems that run in your browser.</b></p>
+<p><b>A machine learning framework you build yourself in NumPy, and <!-- question-count -->2197<!-- /question-count --> coding problems that run in your browser.</b></p>
 
 [![CI](https://github.com/TrenTorch/TrenTorch/actions/workflows/validate.yml/badge.svg?branch=TrenTorch-Dev)](https://github.com/TrenTorch/TrenTorch/actions/workflows/validate.yml)
-[![Contributors](https://img.shields.io/badge/contributors-25-orange.svg)](#team-engineers)
+[![Contributors](https://img.shields.io/badge/contributors-27-orange.svg)](#team-engineers)
 [![CodeFactor A+](https://img.shields.io/badge/CodeFactor-A%2B-2ecc71?logo=codefactor&logoColor=white)](https://www.codefactor.io/repository/github/trentorch/trentorch)
 [![Python](https://img.shields.io/badge/python-3.11.5+-3776ab?logo=python&logoColor=white)](https://python.org)
 [![License](https://img.shields.io/badge/license-PolyForm--Noncommercial--1.0.0-blue.svg)](LICENSE)
 
 [**Open trentorch.com**](https://trentorch.com) &nbsp;·&nbsp; [Quickstart](#quickstart) &nbsp;·&nbsp; [Curriculum](#curriculum) &nbsp;·&nbsp; [Contributing](#contributing) &nbsp;·&nbsp; [FAQ](#faq)
+
+<table>
+  <tr>
+    <td align="center" width="170"><b><!-- question-count -->2197<!-- /question-count --></b><br /><sub>coding problems</sub></td>
+    <td align="center" width="170"><b>12</b><br /><sub>topic areas</sub></td>
+    <td align="center" width="170"><b>20</b><br /><sub>CLI modules</sub></td>
+    <td align="center" width="170"><b>0</b><br /><sub><code>import torch</code> needed</sub></td>
+  </tr>
+</table>
 
 <p>
   <img src=".github/assets/screenshot-questions.png" width="49%" alt="The TrenTorch ML curriculum page: subjects, chapters and problem counts, with a track menu on the left" />
@@ -28,12 +37,14 @@
 
 Most people learn ML frameworks by importing them. TrenTorch goes the other way: every operation traces back to raw NumPy, the architecture matches what production frameworks use, and there is no `import torch` anywhere in the curriculum. You know what `loss.backward()` does because you wrote it.
 
+It is for people who already use PyTorch and want to know what happens underneath, and for people preparing for ML interviews who would rather solve real problems than reread notes. You need Python and some NumPy. You do not need a GPU.
+
 There are two ways in, and they cover the same ground:
 
 | | [TrenTorch Web](https://trentorch.com) | TrenTorch CLI |
 |---|---|---|
 | **Where** | Your browser. Nothing to install. | Your terminal and Jupyter |
-| **What** | <!-- question-count -->1647<!-- /question-count --> coding problems across 12 topic areas | 20 modules that build a framework, from tensors to a capstone |
+| **What** | <!-- question-count -->2197<!-- /question-count --> coding problems across 12 topic areas | 20 modules that build a framework, from tensors to a capstone |
 | **How it runs** | Python in WebAssembly (Pyodide), graded instantly | Your own machine, on the CPU with NumPy |
 | **Progress** | Saved to your account | Saved locally under `user_data/` |
 | **Code** | [`TrenTorch_Web/`](TrenTorch_Web) (SvelteKit) | [`TrenTorch_CLI/`](TrenTorch_CLI) (Python) |
@@ -224,9 +235,21 @@ flowchart TD
 
 ## Contributing
 
-Issues and pull requests are welcome. Start with the [contributing guide](TrenTorch_CLI/docs/CONTRIBUTING.md): open an issue first, and ask to be assigned before you start on it. CI has to be green and one review from someone other than the author is required to merge. The first-contribution bot greets you on your first PR. Code quality is tracked on [CodeFactor](https://www.codefactor.io/repository/github/trentorch/trentorch), where the repository is graded A+.
+Issues and pull requests are welcome. The full rules are in the [contributing guide](TrenTorch_CLI/docs/CONTRIBUTING.md). In short:
 
-Found a security problem? Do not open a public issue. Read [SECURITY.md](SECURITY.md).
+1. Pick an issue, or open one. Issues labelled [`good first issue`](https://github.com/TrenTorch/TrenTorch/labels/good%20first%20issue) are a good place to start.
+2. Ask to be assigned before you begin.
+3. Open a pull request. CI has to be green, and one review from someone other than the author is needed to merge.
+
+The first-contribution bot greets you on your first PR, and once it merges you appear in the contributors grid below.
+
+| Need | Where |
+|---|---|
+| Try the product | [trentorch.com](https://trentorch.com) |
+| Ask a question or share an idea | [Discussions](https://github.com/TrenTorch/TrenTorch/discussions) |
+| Report a bug | [Issues](https://github.com/TrenTorch/TrenTorch/issues) |
+| Report a security problem | [SECURITY.md](SECURITY.md). Do not open a public issue. |
+| Get in touch | [trentorch.com/contact](https://trentorch.com/contact) |
 
 ---
 
@@ -246,7 +269,7 @@ The maintainers, code owners first and then most active first (PRs plus issues).
         <br />
         <sub>Catches bugs, builds solutions &amp; ships fast</sub>
         <br />
-        <sub>Issues: 14 &middot; PRs: 72</sub>
+        <sub>Issues: 14 &middot; PRs: 88</sub>
         <br />
         &nbsp;
       </td>
@@ -257,7 +280,7 @@ The maintainers, code owners first and then most active first (PRs plus issues).
         <br />
         <sub>Processor engineer, breathes Assembly &amp; CUDA</sub>
         <br />
-        <sub>Issues: 1 &middot; PRs: 21</sub>
+        <sub>Issues: 1 &middot; PRs: 23</sub>
         <br />
         &nbsp;
       </td>
@@ -274,7 +297,7 @@ The maintainers, code owners first and then most active first (PRs plus issues).
 Everyone else who has had a PR merged, most active first (PRs plus issues), or is credited as a `Co-authored-by:` on one. Want to show up here? Get a PR merged, or get credited as a co-author on someone else's: the first-contribution bot will say hello on your first PR, and this grid updates automatically after it merges. A closed-without-merging PR doesn't count, and neither does an issue on its own.
 
 <details>
-<summary>Show all 23 contributors</summary>
+<summary>Show all 25 contributors</summary>
 
 <div align="center">
 
@@ -286,7 +309,7 @@ Everyone else who has had a PR merged, most active first (PRs plus issues), or i
         <br />
         <b>Shashank-Tripathi-07</b>
         <br />
-        <sub>Spots bugs, fixes them & contributes</sub>
+        <sub>Spots bugs, fixes them &amp; contributes</sub>
         <br />
         <sub>Issues: 18 &middot; PRs: 190</sub>
       </td>
@@ -295,7 +318,7 @@ Everyone else who has had a PR merged, most active first (PRs plus issues), or i
         <br />
         <b>ShivtejG236</b>
         <br />
-        <sub>Spots bugs, fixes them & contributes</sub>
+        <sub>Spots bugs, fixes them &amp; contributes</sub>
         <br />
         <sub>Issues: 6 &middot; PRs: 130</sub>
       </td>
@@ -326,7 +349,7 @@ Everyone else who has had a PR merged, most active first (PRs plus issues), or i
         <br />
         <b>TryingtobeingNikhil</b>
         <br />
-        <sub>Spots bugs, fixes them & contributes</sub>
+        <sub>Spots bugs, fixes them &amp; contributes</sub>
         <br />
         <sub>Issues: 5 &middot; PRs: 5</sub>
       </td>
@@ -389,6 +412,28 @@ Everyone else who has had a PR merged, most active first (PRs plus issues), or i
         <sub>Issues: 0 &middot; PRs: 2</sub>
       </td>
       <td align="center" valign="top" width="25.0%">
+        <a href="https://github.com/AYUSH-RAJ-1"><img src=".github/assets/avatars/AYUSH-RAJ-1.svg" width="96" height="96" alt="AYUSH-RAJ-1"/></a>
+        <br />
+        <b>AYUSH-RAJ-1</b>
+        <br />
+        <sub>Spots bugs, fixes them & contributes</sub>
+        <br />
+        <sub>Issues: 1 &middot; PRs: 1</sub>
+      </td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <td align="center" valign="top" width="25.0%">
+        <a href="https://github.com/c2-07"><img src=".github/assets/avatars/c2-07.svg" width="96" height="96" alt="c2-07"/></a>
+        <br />
+        <b>c2-07</b>
+        <br />
+        <sub>Spots bugs, fixes them & contributes</sub>
+        <br />
+        <sub>Issues: 1 &middot; PRs: 1</sub>
+      </td>
+      <td align="center" valign="top" width="25.0%">
         <a href="https://github.com/NaveenChandraAdhikari"><img src=".github/assets/avatars/NaveenChandraAdhikari.svg" width="96" height="96" alt="NaveenChandraAdhikari"/></a>
         <br />
         <b>NaveenChandraAdhikari</b>
@@ -397,10 +442,6 @@ Everyone else who has had a PR merged, most active first (PRs plus issues), or i
         <br />
         <sub>Issues: 1 &middot; PRs: 1</sub>
       </td>
-    </tr>
-  </tbody>
-  <tbody>
-    <tr>
       <td align="center" valign="top" width="25.0%">
         <a href="https://github.com/pendi1901"><img src=".github/assets/avatars/pendi1901.svg" width="96" height="96" alt="pendi1901"/></a>
         <br />
@@ -419,6 +460,10 @@ Everyone else who has had a PR merged, most active first (PRs plus issues), or i
         <br />
         <sub>Issues: 1 &middot; PRs: 1</sub>
       </td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
       <td align="center" valign="top" width="25.0%">
         <a href="https://github.com/Shreyacodess20"><img src=".github/assets/avatars/Shreyacodess20.svg" width="96" height="96" alt="Shreyacodess20"/></a>
         <br />
@@ -437,10 +482,6 @@ Everyone else who has had a PR merged, most active first (PRs plus issues), or i
         <br />
         <sub>Issues: 0 &middot; PRs: 1</sub>
       </td>
-    </tr>
-  </tbody>
-  <tbody>
-    <tr>
       <td align="center" valign="top" width="25.0%">
         <a href="https://github.com/bernalalexis-try"><img src=".github/assets/avatars/bernalalexis-try.svg" width="96" height="96" alt="bernalalexis-try"/></a>
         <br />
@@ -459,6 +500,10 @@ Everyone else who has had a PR merged, most active first (PRs plus issues), or i
         <br />
         <sub>Issues: 0 &middot; PRs: 1</sub>
       </td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
       <td align="center" valign="top" width="25.0%">
         <a href="https://github.com/MahekPatel-2403"><img src=".github/assets/avatars/MahekPatel-2403.svg" width="96" height="96" alt="MahekPatel-2403"/></a>
         <br />
@@ -477,10 +522,6 @@ Everyone else who has had a PR merged, most active first (PRs plus issues), or i
         <br />
         <sub>Issues: 0 &middot; PRs: 1</sub>
       </td>
-    </tr>
-  </tbody>
-  <tbody>
-    <tr>
       <td align="center" valign="top" width="25.0%">
         <a href="https://github.com/MayurK-cmd"><img src=".github/assets/avatars/MayurK-cmd.svg" width="96" height="96" alt="MayurK-cmd"/></a>
         <br />
@@ -499,6 +540,10 @@ Everyone else who has had a PR merged, most active first (PRs plus issues), or i
         <br />
         <sub>Issues: 0 &middot; PRs: 1</sub>
       </td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
       <td align="center" valign="top" width="25.0%">
         <a href="https://github.com/Saaarthak0102"><img src=".github/assets/avatars/Saaarthak0102.svg" width="96" height="96" alt="Saaarthak0102"/></a>
         <br />

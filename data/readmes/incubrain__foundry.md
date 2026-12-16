@@ -39,6 +39,19 @@ NUXT_PUBLIC_SITE_ID=my-site                # optional — defaults to the reques
 Write content under `content/`, deploy, point your consumer at
 `/api/_signals/export`. See `examples/foundry` for a complete app.
 
+### Blog (optional)
+
+Blog posts come from a content source, not Markdown files. Payload is the default:
+
+```ts
+foundry: { blog: { enabled: true } }   // plus NUXT_PAYLOAD_URL, NUXT_PAYLOAD_TENANT,
+                                       // NUXT_PAYLOAD_API_KEY, NUXT_REVALIDATE_SECRET
+```
+
+For local work without a CMS use `content: { source: 'fixture' }` and a
+`content.fixture.json`. Setup, the preview page and the `foundry-blog` CLI are in
+`layer/modules/blog/README.md`; the source interface is in `layer/modules/content-source/README.md`.
+
 ## Signal architecture
 
 Everything the site captures — analytics events *and* error/warning logs — becomes one
@@ -82,7 +95,7 @@ SignalRow {
   content-free by construction — authored element identity and labels only, never pixel
   coordinates, input values, or keystrokes. Sections are named by `data-section` or a plain
   `<section id>`; `SectionWrapper` stamps it for you. `data-signal-ignore` excludes a subtree.
-- **Client errors** (`window.onerror`, `unhandledrejection`, Vue `errorHandler`) land in the
+- **Client errors** (`window.onerror`, `unhandledrejection`, Nuxt's `vue:error` hook) land in the
   same stream as `kind: 'log'` rows. So do Nitro request errors, server-side.
 - **Form captures** POST to `/api/v1/webhook` (historical route name — it is the
   form-capture endpoint, not a webhook sender), pass honeypot/timing and zod validation, and
@@ -227,7 +240,7 @@ events: {
 ```
 layer/              The Nuxt layer — published as @incubrain/foundry
   app/              Components, composables, layouts, pages
-  modules/          events (signal capture), rss, markdown-rewrite, config, css
+  modules/          events (signal capture), rss, markdown-rewrite, config, css, blog, content-source
   server/           MCP tools, content API, caching
 examples/foundry/   Reference app — the one to copy
 playground/         Test harness (unit + nuxt + e2e specs)

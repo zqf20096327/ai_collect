@@ -293,7 +293,7 @@
   - Answer: [Continual Learning in LLMs](https://outcomeschool.com/blog/continual-learning-in-llms)
 - Prompting, RAG or fine-tuning: give me your decision framework with cost and latency attached.
   - Asked at: [OpenAI](#openai), [Mistral AI](#mistral-ai), [Cohere](#cohere), [Microsoft](#microsoft), [Databricks](#databricks), [Glean](#glean)
-  - Answer: Explained in this video: [AI Engineering Explained: LLM, RAG, MCP, Agent, Fine-Tuning, Quantization](https://www.youtube.com/watch?v=lnfWvX66FUk)
+  - Answer: Explained in this video: [AI Engineering Explained: LLM, RAG, MCP, Agent, Fine-Tuning, Quantization](https://www.youtube.com/watch?v=lnfWvX66FUk) and [RAG vs Fine-Tuning](https://outcomeschool.com/blog/rag-vs-fine-tuning)
 - Do the GPU memory maths for full fine-tuning a 7B model in bf16 with Adam. Now with LoRA.
   - Asked at: [Mistral AI](#mistral-ai), [Hugging Face](#hugging-face)
 - What is RLVR (RL with verifiable rewards) and where does it beat a learned reward model?
@@ -347,7 +347,7 @@
   - Answer: [What is RLAIF? Reinforcement Learning from AI Feedback Explained](https://outcomeschool.com/blog/reinforcement-learning-from-ai-feedback-rlaif)
 - How do you prevent an agent with tool access from exfiltrating data via a malicious web page?
   - Asked at: [OpenAI](#openai)
-  - Answer: [Prompt Injection in LLMs](https://outcomeschool.com/blog/prompt-injection-in-llms)
+  - Answer: [Prompt Injection in LLMs](https://outcomeschool.com/blog/prompt-injection-in-llms) and [How do we secure AI Agents? Tool Poisoning, Sandboxing, and Least Privilege Explained](https://outcomeschool.com/blog/ai-agent-security)
 - How do you handle PII in prompts, logs and training data?
   - Asked at: [Abridge](#abridge)
 - What is mechanistic interpretability and why do labs invest in it?
@@ -516,7 +516,7 @@
 #### Safety, Security and Responsible AI
 
 - Your agent reads inbound email and can send replies and search internal docs. Walk me through the prompt-injection attack surface and your defences.
-  - Answer: [Prompt Injection in LLMs](https://outcomeschool.com/blog/prompt-injection-in-llms)
+  - Answer: [Prompt Injection in LLMs](https://outcomeschool.com/blog/prompt-injection-in-llms) and [How do we secure AI Agents? Tool Poisoning, Sandboxing, and Least Privilege Explained](https://outcomeschool.com/blog/ai-agent-security)
 - What do you see as the most pressing unsolved problem in AI alignment?
 - How would you balance performance optimisation with model interpretability?
 - How would you approach designing a system to ensure the safe deployment of AI models in production?
@@ -592,6 +592,7 @@
 
 - How do you approach GenAI safety in consumer products?
 - How would you design safeguards for an AI system that can take actions on behalf of a user?
+  - Answer: [How do we secure AI Agents? Tool Poisoning, Sandboxing, and Least Privilege Explained](https://outcomeschool.com/blog/ai-agent-security)
 
 #### Applied and Forward-Deployed Scenarios
 
@@ -1243,8 +1244,4 @@
 
 #### ML and DL Fundamentals
 
-- Explain strategies to combat overfitting in tree-based classification models.
-- Summarize the differences and benefits of the Adam optimizer compared with other methods for neural-network image classification.
-  - Answer: [What are Optimizers in Deep Learning? SGD, Momentum, RMSProp, and Adam Explained](https://outcomeschool.com/blog/optimizers-in-deep-learning)
-- A network confuses pugs and pit bulls and some training labels are wrong. How do you modify the model and the data?
-- How do you evaluate a clustering model's effectivene
+- Explain strategies to comba

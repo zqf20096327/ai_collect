@@ -127,7 +127,7 @@ The interesting part of this project is less the LLM call than what's built arou
 
 **Verify, don't trust.** After every run, the server checks the result: unfinished sections, invalid verdicts, notes over budget, links to concepts that don't exist, concepts missing their "Seen in" entry, rewording of existing text (diffed), and edits outside the allowed folders. Problems show as warnings in the extension rather than being fixed silently, so a drifting prompt gets noticed.
 
-**Treat every source as hostile.** Transcripts and posts are untrusted input, so each run is boxed in. Claude's working folder is the vault and nothing else. Its tools are an allowlist (Read, Edit, Write, Glob, Grep, plus WebSearch when needed): no shell, no WebFetch, no MCP servers, and no user settings (`--strict-mcp-config`, `--setting-sources project,local`). Post pictures are downloaded only from the platforms' own image servers, checked to be real images, kept outside the vault and deleted after the run. *Ask the brain* gets read-only tools.
+**Treat every source as hostile.** Transcripts and posts are untrusted input, so each run is boxed in. Claude's working folder is the vault and nothing else. Its tools are an allowlist (Read, Edit, Write, Glob, Grep, plus WebSearch when needed): no shell, no WebFetch, no MCP servers, and no user settings (`--strict-mcp-config`, `--setting-sources project,local`). Post pictures are downloaded only from the platforms' own image servers, checked to be real images, kept outside the vault and deleted after the run. The page a short post links to is fetched by the server, never by Claude, from public addresses only (no `localhost`, no private network). *Ask the brain* gets read-only tools.
 
 **Agentic retrieval instead of embeddings.** *Ask the brain* has no vector store. Sonnet gets the catalog (one line per note and concept, with each video's spoiler) and the 8 best BM25F matches for the question, then decides what to read with read-only tools. It can open notes, follow their links (a concept's "Seen in" videos and posts, a video's concepts) and grep for exact words, within 12 steps. The catalog is the system prompt, so it's cached between questions: follow-ups use 3 to 5 times less of your plan than the first question. Every point in the answer is cited, and the page shows each note as it's read.
 
@@ -162,7 +162,7 @@ Runs on **macOS, Linux and Windows**. Needs Python 3.10+, Chrome (or another Chr
 
 - [Setup and use](docs/setup.md): requirements, config, syncing across devices, known limits
 - [How it works](docs/how-it-works.md): a run step by step, the checks, the sandbox, the project layout
-- [LinkedIn and X posts](docs/sources.md): capture, post notes, X articles, pictures, adding a source
+- [LinkedIn and X posts](docs/sources.md): capture, post notes, X articles, pictures, linked pages, adding a source
 - [The web app](docs/web-app.md): dashboard, graph, search syntax, Ask the brain
 - [Developing Feed Brain](docs/development.md): a safe dev server, the headless Claude contract, platform traps, screenshots and numbers
 - [Ask the brain evaluation](evals/ask/README.md): 12 multi-hop questions with known answers, the paths Claude took, and the bug it found

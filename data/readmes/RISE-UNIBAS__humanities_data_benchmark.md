@@ -260,7 +260,7 @@ This benchmark suite currently tests models from the following providers:
 | | ~~claude-opus-4-20250514~~                | ~~Claude Opus 4~~ (legacy)                                 |
 | | claude-opus-4-5-20251101                  | Claude Opus 4.5                                            |
 | | ~~claude-sonnet-4-20250514~~              | ~~Claude Sonnet 4~~ (legacy)                               |
-| | claude-sonnet-4-5-20250929                | Claude Sonnet 4.5                                          |
+| | ~~claude-sonnet-4-5-20250929~~            | ~~Claude Sonnet 4.5~~ (legacy)                             |
 | | claude-opus-4-6                           | Claude Opus 4.6                                            |
 | | claude-opus-4-7                           | Claude Opus 4.7                                            |
 | | claude-opus-4-8                           | Claude Opus 4.8                                            |
@@ -290,12 +290,12 @@ This benchmark suite currently tests models from the following providers:
 | | ~~gemini-2.0-flash~~                      | ~~Gemini 2.0 Flash~~ (legacy)                              |
 | | ~~gemini-2.0-flash-lite~~                 | ~~Gemini 2.0 Flash-Lite~~ (legacy)                         |
 | | ~~gemini-2.0-pro-exp-02-05~~              | ~~Gemini 2.0 Pro (experimental)~~ (legacy)                 |
-| | gemini-2.5-flash                          | Gemini 2.5 Flash                                           |
+| | ~~gemini-2.5-flash~~                      | ~~Gemini 2.5 Flash~~ (legacy)                              |
 | | gemini-2.5-flash-lite                     | Gemini 2.5 Flash-Lite                                      |
 | | ~~gemini-2.5-flash-lite-preview-09-2025~~ | ~~Gemini 2.5 Flash-Lite (preview, Sep 2025)~~ (legacy)     |
 | | ~~gemini-2.5-flash-preview-04-17~~        | ~~Gemini 2.5 Flash (preview, Apr 2025)~~ (legacy)          |
 | | ~~gemini-2.5-flash-preview-09-2025~~      | ~~Gemini 2.5 Flash (preview, Sep 2025)~~ (legacy)          |
-| | gemini-2.5-pro                            | Gemini 2.5 Pro                                             |
+| | ~~gemini-2.5-pro~~                        | ~~Gemini 2.5 Pro~~ (legacy)                                |
 | | ~~gemini-2.5-pro-exp-03-25~~              | ~~Gemini 2.5 Pro (experimental)~~ (legacy)                 |
 | | ~~gemini-2.5-pro-preview-05-06~~          | ~~Gemini 2.5 Pro (preview, May 2025)~~ (legacy)            |
 | | ~~gemini-exp-1206~~                       | ~~Gemini experimental (Dec 2024)~~ (legacy)                |
@@ -304,12 +304,12 @@ This benchmark suite currently tests models from the following providers:
 | | gemini-3.1-flash-lite                     | Gemini 3.1 Flash-Lite                                      |
 | | gemini-3.1-pro-preview                    | Gemini 3.1 Pro (preview)                                   |
 | | ~~gemini-3-pro-preview~~                  | ~~Gemini 3 Pro (preview)~~ (legacy)                        |
-| | gemini-3.5-flash                          | Gemini 3.5 Flash                                           |
+| | ~~gemini-3.5-flash~~                      | ~~Gemini 3.5 Flash~~ (legacy)                              |
 | | gemini-3.6-flash                          | Gemini 3.6 Flash                                           |
 | | gemini-3.5-flash-lite                     | Gemini 3.5 Flash-Lite                                      |
-| | gemini-3.7-flash                          | Gemini 3.7 Flash                                           |
+| | ~~gemini-3.7-flash~~                      | ~~Gemini 3.7 Flash~~ (legacy)                              |
 | | gemini-3.8-flash                          | Gemini 3.8 Flash                                           |
-| | gemini-4-argon                            | Gemini 4 Argon                                             |
+| | ~~gemini-4-argon~~                        | ~~Gemini 4 Argon~~ (legacy)                                |
 | | gemini-4-carbon                           | Gemini 4 Carbon                                            |
 | | gemini-4-neon                             | Gemini 4 Neon                                              |
 | | gemini-4-hydrogen                         | Gemini 4 Hydrogen                                          |
@@ -341,7 +341,7 @@ This benchmark suite currently tests models from the following providers:
 | | ~~gpt-4.5-preview~~                       | ~~GPT-4.5 (preview)~~ (legacy)                             |
 | | gpt-4o                                    | GPT-4o; multimodal                                         |
 | | gpt-4o-mini                               | GPT-4o Mini; multimodal                                    |
-| | gpt-5                                     | GPT-5                                                      |
+| | ~~gpt-5~~                                 | ~~GPT-5~~ (legacy)                                         |
 | | gpt-5.1-2025-11-13                        | GPT-5.1 (Nov 2025)                                         |
 | | gpt-5.2-2025-12-11                        | GPT-5.2 (Dec 2025)                                         |
 | | gpt-5.3-codex                             | GPT-5.3 Codex; coding                                      |
@@ -357,9 +357,10 @@ This benchmark suite currently tests models from the following providers:
 | | gpt-6.1-terra                             | GPT-6.1 Terra                                              |
 | | gpt-6.2-sol                               | GPT-6.2 Sol                                                |
 | | gpt-6.2-astra                             | GPT-6.2 Astra                                              |
-| | gpt-5-mini                                | GPT-5 Mini                                                 |
-| | gpt-5-nano                                | GPT-5 Nano                                                 |
-| | o3                                        | OpenAI o3; reasoning                                       |
+| | gpt-6.3-astra                             | GPT-6.3 Astra                                              |
+| | ~~gpt-5-mini~~                            | ~~GPT-5 Mini~~ (legacy)                                    |
+| | ~~gpt-5-nano~~                            | ~~GPT-5 Nano~~ (legacy)                                    |
+| | ~~o3~~                                    | ~~OpenAI o3; reasoning~~ (legacy)                          |
 | **OpenRouter** | google/gemma-4-26b-a4b-it                 | Gemma 4, 26B MoE (4B active), instruction-tuned            |
 | | google/gemma-4-31b-it                     | Gemma 4, 31B, instruction-tuned                            |
 | | meta-llama/llama-4-maverick               | Llama 4 Maverick                                           |
@@ -392,7 +393,7 @@ This benchmark suite currently tests models from the following providers:
 | | nvidia/nemotron-3.5-super-vl              | Nemotron 3.5 Super VL (NVIDIA); multimodal                 |
 | | meta/muse-spark-open                      | Muse Spark Open (Meta), open weights; multimodal           |
 | | meta/muse-wonder                          | Muse Wonder (Meta); multimodal                             |
-| | stepfun/step-5-preview                    | StepFun Step 5 (preview); multimodal                       |
+| | ~~stepfun/step-5-preview~~                | ~~StepFun Step 5 (preview); multimodal~~ (legacy)          |
 | | qwen/qwen3.8-max-prime                    | Qwen 3.8 Max Prime; multimodal                             |
 | | xiaomi/mimo-v2.6-pro                      | MiMo V2.6 Pro (Xiaomi); multimodal                         |
 | | xiaomi/mimo-v2.6-flash                    | MiMo V2.6 Flash (Xiaomi); multimodal                       |
@@ -401,8 +402,13 @@ This benchmark suite currently tests models from the following providers:
 | | elorian/glimpse                           | Glimpse (Elorian); multimodal                              |
 | | fireworks/ember-1                         | Ember 1 (Fireworks); multimodal                            |
 | | bytedance-seed/seed-2-1-turbo             | Seed 2.1 Turbo (ByteDance); multimodal                     |
-| | nex-agi/nex-n2.5-mini                     | Nex N2.5 Mini (Nex AGI); multimodal                        |
-| | nex-agi/nex-n2.5-pro                      | Nex N2.5 Pro (Nex AGI); multimodal                         |
+| | ~~nex-agi/nex-n2.5-mini~~                 | ~~Nex N2.5 Mini (Nex AGI); multimodal~~ (legacy)           |
+| | ~~nex-agi/nex-n2.5-pro~~                  | ~~Nex N2.5 Pro (Nex AGI); multimodal~~ (legacy)            |
+| | z-ai/glm-5.4                              | GLM-5.4 (Z.ai); multimodal                                 |
+| | minimax/minimax-m4                        | MiniMax M4; multimodal                                     |
+| | stepfun/step-5                            | StepFun Step 5; multimodal                                 |
+| | meta/muse-ember                           | Muse Ember (Meta); multimodal                              |
+| | tencent/hy4                               | Hy4 (Tencent); multimodal                                  |
 | **sciCORE** | ~~GLM-4.5V-FP8~~                              | ~~GLM-4.5V, FP8 quantization; multimodal (Univ. of Basel HPC)~~ (legacy) |
 | | ~~qwen3-235b-fp8~~                            | ~~Qwen3 235B, FP8 quantization (Univ. of Basel HPC)~~ (legacy)          |
 | | ~~qwen35-397b-a17b-fp8~~                  | ~~Qwen3.5 397B-A17B, FP8 quantization (Univ. of Basel HPC)~~ (legacy) |

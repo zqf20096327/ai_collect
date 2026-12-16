@@ -19,7 +19,7 @@ pull requests are welcome.</p>
 
 <h1 align="center">Strata-HotRod</h1>
 
-<h2 align="center">Qwen4-35B-A3B. 12 GB of VRAM. 31 GB of RAM. Zero cloud.</h2>
+<h2 align="center">111 GB of model. 30 GB of RAM. 12 GB of VRAM. Zero cloud.</h2>
 
 <p align="center"><b>A 125-billion-parameter AI (Qwen3.8-Flash-Next) on one gaming card, streaming from your SSD.</b><br>
 <b>The same engine runs Qwen4-35B-A3B, a 35-billion-parameter mixture-of-experts model: 140+ tokens/s with MTP drafts, at a 262K-token context.</b><br>
@@ -33,8 +33,8 @@ Nothing leaves your PC.</p>
   <img alt="Streams from SSD" src="https://img.shields.io/badge/STREAMS%20FROM-SSD-1c7ed6?style=for-the-badge">
   <img alt="30 GB RAM, up to 111 GB model" src="https://img.shields.io/badge/30%20GB%20RAM-111%20GB%20MODEL-d6336c?style=for-the-badge">
   <img alt="12 GB VRAM" src="https://img.shields.io/badge/12%20GB-VRAM-76b900?style=for-the-badge">
-  <img alt="IQ3_S, 78 GB: 50-70 tokens/s (131K context)" src="https://img.shields.io/badge/IQ3__S%2078%20GB-50--70%20TOK%2FS-e8590c?style=for-the-badge">
-  <img alt="UD-Q4_K_XL, 111 GB: 15-25 tokens/s (14 Nov, learners still cold)" src="https://img.shields.io/badge/Q4__K__XL%20111%20GB-15--22%20TOK%2FS-e8590c?style=for-the-badge">
+  <img alt="Qwen3.8-Flash-Next IQ3_S, 78 GB: 50-70 tokens/s (131K context)" src="https://img.shields.io/badge/QWEN3.8%20IQ3__S%2078%20GB-50--70%20TOK%2FS-e8590c?style=for-the-badge">
+  <img alt="Qwen3.8-Flash-Next UD-Q4_K_XL, 111 GB: 15-25 tokens/s (14 Nov, learners still cold)" src="https://img.shields.io/badge/QWEN3.8%20Q4__K__XL%20111%20GB-15--22%20TOK%2FS-e8590c?style=for-the-badge">
   <img alt="UD-Q4_K_XL" src="https://img.shields.io/badge/UD--Q4__K__XL-Unsloth-555?style=for-the-badge">
   <img alt="262K context" src="https://img.shields.io/badge/262K-CONTEXT-0a7ea4?style=for-the-badge">
   <img alt="Qwen4-35B-A3B with MTP drafts: 140+ tokens/s (13 Dec, 262K context)" src="https://img.shields.io/badge/QWEN4%2035B--A3B-140%2B%20TOK%2FS-7048e8?style=for-the-badge">
@@ -62,16 +62,16 @@ Nothing leaves your PC.</p>
 <table width="100%">
 <tr>
 <td align="center" width="33%"><h2>🚀 140+</h2>tokens/s for <a href="#qwen4-35b-a3b"><b>Qwen4-35B-A3B</b></a> with MTP drafts (13 Dec, 262K context; 110-138 over whole answers)</td>
-<td align="center" width="33%"><h2>⚡ 1.5-1.9x</h2>the upstream Strata Qwen4 path on the same PC (104-131 tokens/s per request against about 68-70)</td>
-<td align="center" width="33%"><h2>🧩 50-95</h2>tokens/s on a simulated 16 GB RAM / 8 GB VRAM PC, tiered, with stand-ins</td>
+<td align="center" width="33%"><h2>⚡ 1.5-1.9x</h2>the upstream Strata Qwen4-35B-A3B path on the same PC (104-131 tokens/s per request against about 68-70)</td>
+<td align="center" width="33%"><h2>🧩 50-95</h2>tokens/s for <b>Qwen4-35B-A3B</b> on a simulated 16 GB RAM / 8 GB VRAM PC, tiered, with stand-ins</td>
 </tr>
 </table>
 
 <table width="100%">
 <tr>
 <td align="center" width="33%"><h2>🧊 78 - 111 GB</h2>of model on a <b>30 GB</b> PC (IQ3_S and UD-Q4_K_XL), Qwen3.8-Flash-Next</td>
-<td align="center" width="33%"><h2>🔥 50-70 / 15-25</h2>tokens/s on one RTX 3060: IQ3_S (131K context, short answers) / UD-Q4_K_XL</td>
-<td align="center" width="33%"><h2>⚡ 0.4 s</h2>to pick up a 45K-token conversation (next turn, from the saved state)</td>
+<td align="center" width="33%"><h2>🔥 50-70 / 15-25</h2>tokens/s on one RTX 3060, Qwen3.8-Flash-Next: IQ3_S (131K context, short answers) / UD-Q4_K_XL</td>
+<td align="center" width="33%"><h2>⚡ 0.4 s</h2>to pick up a 45K-token conversation, Qwen3.8-Flash-Next (next turn, from the saved state)</td>
 </tr>
 </table>
 
@@ -872,6 +872,12 @@ Qwen3.8-Flash-Next by the Qwen team, compressed by ISTA-DASLab. Qwen4-35B-A3B by
   [docs/INTEL_ARC.md](docs/INTEL_ARC.md#hotrod-results-from-the-community)).
 - [mpisat](https://github.com/mpisat): benchmarked this fork on an RTX 3060 and carried the Arc Pro B50 testing through the
   SYCL fixes and the prompt-reading port ([#7](https://github.com/sangharshadhyeta/Strata-HotRod/issues/7)).
+
+- [lombalo](https://github.com/lombalo): asked for Qwen4-35B-A3B and the ISTA-DASLab GSQ-RCO builds, ran the first GSQ-RCO file on this engine with its
+  own MTP head on an RTX 4060 Ti 8 GB (114 tok/s,
+  [bench/results/2026-12-13-community-rtx-4060ti-qwen4-gsq-rco](bench/results/2026-12-13-community-rtx-4060ti-qwen4-gsq-rco/README.md)),
+  and reported the format and CUDA changes it needed ([#16](https://github.com/sangharshadhyeta/Strata-HotRod/issues/16)) and the optional MTP
+  download ([#21](https://github.com/sangharshadhyeta/Strata-HotRod/issues/21), `--no-mtp`).
 
 The author has no Intel hardware; Intel Arc testing is community work.
 

@@ -40,9 +40,9 @@
 <br>
 
 <p>
-  <img src="assets/readme/hero-demo-v02.gif" width="100%" alt="Prismux v1.0.0 Electron 44 GPU 实机演示：8 分区液态玻璃、16 帧动态思考强度滑条、任意分屏与 24 小时动态天穹">
+  <img src="assets/readme/hero-demo-v100.gif" width="100%" alt="Prismux v1.0.0 Electron 44 GPU 实机演示：8 分区液态玻璃、春夏秋冬四季流转与春节彩蛋、五档自定义思考分组、2×2 任意分屏与灵檐像素伴宠">
   <br>
-  <sub><strong>实机 Electron 44 GPU 演示</strong>（<a href="assets/readme/hero-demo-v02.webp">查看 1200×750 高清 Animated WebP</a>）：实时调节 <strong>8 分区液态玻璃</strong> 通透折射、滑动 <strong>16 帧奔跑小人推理强度条</strong> 并切换加速模式、以及在 <strong>2×2 任意分屏</strong> 与 <strong>24 小时动态天穹</strong> 下并行协作。</sub>
+  <sub><strong>实机 Electron 44 GPU 演示</strong>（<a href="assets/readme/hero-demo-v100.webp">查看 1200×750 高清 Animated WebP</a>）：实景展示 <strong>8 分区液态玻璃</strong>、<strong>方案 C 五档模型选择与紧凑动态思考条</strong>、<strong>春夏秋冬四季物理堆料与春节彩蛋</strong>、<strong>灵檐像素 AI 娘伴宠</strong> 及 <strong>2×2 任意分屏</strong>。</sub>
 </p>
 
 </div>
@@ -74,38 +74,50 @@
 <table>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="assets/readme/01-workbench-orca-sidebar-v02.png" width="100%" alt="Prismux 紧凑树状侧边栏、24 小时动态天穹与 8 分区液态玻璃主工作台">
+      <img src="assets/readme/01-workbench-orca-sidebar-v100.png" width="100%" alt="Prismux v1.0.0 紧凑树状侧边栏、24 小时动态天穹、春樱堆料与灵檐像素伴宠主工作台">
       <br>
-      <sub><strong>紧凑树状侧边栏 + 24 小时动态天穹</strong>：左侧按宿主机与项目分组呈现会话与主秘书常驻入口，顶部 24 小时天穹随真实时间柔和演进，底部精简状态栏实时展示系统资源与额度。</sub>
+      <sub><strong>紧凑树状侧边栏 + 24 小时动态天穹</strong>：左侧按宿主机与项目分组呈现会话与主秘书常驻入口，顶部 24 小时星穹随真实时间柔和演进，输入框屋檐呈现季节堆料与像素 AI 娘伴宠。</sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="assets/readme/02-glass-8zones-bubble-overview-v02.png" width="100%" alt="Prismux 8 分区液态玻璃用户气泡、通透概览面板与原生 KaTeX 数学公式">
+      <img src="assets/readme/02-glass-8zones-bubble-overview-v100.png" width="100%" alt="Prismux v1.0.0 8 分区液态玻璃用户气泡、通透概览面板、原生 KaTeX 数学公式与冬雪彩蛋">
       <br>
-      <sub><strong>8 分区液态玻璃 + 独立会话概览</strong>：方向性 Fresnel 微光气泡、默认开启的 KaTeX 数学渲染，以及右侧清透概览卡片集中展示引用文件、已用技能、MCP 服务与外链。</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <img src="assets/readme/03-split-anything-2x2-v02.png" width="100%" alt="Prismux 2×2 任意分屏工作台与实时动态壁纸">
-      <br>
-      <sub><strong>任意递归分屏（Split Anything）</strong>：多智能体对话与多终端自由左右/上下拆分，内交界零圆角、细线分隔，在动态壁纸与液态玻璃下流畅稳定运行。</sub>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <img src="assets/readme/04-codex-picker-dsh-effort-v02.png" width="100%" alt="Prismux 模型选择器与 16 帧奔跑小人思考强度滑条">
-      <br>
-      <sub><strong>多代理一键切换 + 16 帧思考强度滑条</strong>：纯 Logo 快速切换全部智能体，模型识别动态思考条内置 9 大家族 10 款 16 帧奔跑小人形象与 7 档推理强度及加速模式切换。</sub>
+      <sub><strong>8 分区液态玻璃 + 独立会话概览</strong>：方向性 Fresnel 微光气泡、开箱即染的 KaTeX 行内/块级数学公式、清透会话概览卡片，以及冬日积雪挂霜与雪人像素伴宠同框。</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="assets/readme/05-glass-8zones-drawer-v02.png" width="100%" alt="Prismux 右侧外观与壁纸实时调节抽屉">
+      <img src="assets/readme/03-split-anything-2x2-v100.png" width="100%" alt="Prismux v1.0.0 2×2 任意分屏工作台与双集成终端">
       <br>
-      <sub><strong>就地外观与多源壁纸抽屉</strong>：无需离开当前对话即可切换 6 款诗意基底、精调 8 大分区的玻璃通透度与模糊度，并管理本地图片、视频与 Steam 创意工坊壁纸。</sub>
+      <sub><strong>任意递归分屏（Split Anything）</strong>：多智能体对话与双集成终端自由左右/上下拆分，内交界零圆角、细线分隔，在动态壁纸、液态玻璃与秋枫堆料下流畅并行。</sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="assets/readme/06-settings-appearance-v02.png" width="100%" alt="Prismux 全宽低密度设置中心与外观配色预览">
+      <img src="assets/readme/04-model-picker-5tier-effort-v100.png" width="100%" alt="Prismux v1.0.0 方案 C 跨 Harness 模型选择器、五档思考分组与紧凑动态思考滑条">
       <br>
-      <sub><strong>全宽低密度设置中心</strong>：所有设置页面采用统一全宽布局，涵盖智能体配置、秘书记忆、外观配色实时预览、插件市场、合规声明与国内外双源测速更新。</sub>
+      <sub><strong>方案 C 跨 Harness 模型选择器 + 五档思考分组</strong>：左侧固定「五档」与全代理图标导轨、右侧跨 Harness 无缝滚选全厂商模型，底部紧凑无刻度杠动态小人思考滑条支持加速档切换。</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/readme/05-glass-8zones-drawer-v100.png" width="100%" alt="Prismux v1.0.0 右侧外观与 8 分区液态玻璃实时调节抽屉">
+      <br>
+      <sub><strong>就地外观与 8 分区玻璃抽屉</strong>：无需离开当前对话即可在浅色/深色/玻璃间滑动切换、挑选 6 款诗意基底（星语紫夜等）并精调 8 大分区的独立通透度与模糊半径。</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/readme/06-settings-appearance-v100.png" width="100%" alt="Prismux v1.0.0 全宽低密度设置中心与主题配色预览">
+      <br>
+      <sub><strong>全宽低密度设置中心</strong>：重构分级导航的全宽布局，统一承载主题与玻璃、智能体与秘书记忆、按需插件中心、合规护栏及国内外双源正式版 / Beta 测速更新。</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/readme/07-seasonal-four-seasons-v100.png" width="100%" alt="Prismux v1.0.0 春夏秋冬四季物理堆料与互动道具实景四联图">
+      <br>
+      <sub><strong>24 节气春夏秋冬物理堆料引擎</strong>：按本机时区自动演进「春·立春落樱 / 夏·夏至萤火 / 秋·秋分红枫 / 冬·大雪积雪」，堆料厚度随会话上下文动态生长，并与灵檐 AI 娘伴宠原生联动。</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/readme/08-seasonal-festival-control-v100.png" width="100%" alt="Prismux v1.0.0 切换节气与节日控制台与春节鎏金花环专属彩蛋">
+      <br>
+      <sub><strong>12 中西节日彩蛋 + 节气控制台（<code>Ctrl+Alt+S</code>）</strong>：节日当天自动点亮专属厂商花环、随机 5 句节日语录与屋檐彩蛋（如图示春节鎏金灯笼），控制台支持随时试看堆料与压缩抖落。</sub>
     </td>
   </tr>
 </table>
@@ -360,5 +372,4 @@ prismux/
 | **v0.4.1-RC.2**        | **任务进度面板自动回收注销 + 同会话新任务重置 + 全 Agent 积极任务清单引导**：① `AgyTodoChecklist` 根治跨 `planId`/中间非运行帧的自动收起漏拍，全部步骤完成且运行结束后自动播放 3.2 s 绿色倒计时并平滑淡出注销整个 Dock 面板（悬停暂缓、持久化防切页回流），并新增轻量 `×` 一键关闭按钮；② 修复 `extractActiveTodoChecklist` 仅对 `stale` 过滤而放行旧轮次 `completed` 计划的问题并由 `ChatView` 传入 `latestRunId`，同会话新任务发起即零延迟清空旧面板，同步支持 ACP/DSH/Claude 空列表（`steps: []` / `todos: []`）显式清空及跨轮已完成具名计划自动 `superseded`；③ 在会话级静态 `buildRuntimeInstructions` 中为主线程注入零缓存破坏的 `<task_progress>` 引导块，提升全部 6 家智能体主动建单、完结勾选与新任务重置积极性                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 已完成并通过全仓验证 |
 | **v0.4.1-RC.1**        | **用量 53 周强调色热力图与双币定价预设（#27）+ 时间线卡片浅色/深色/液态玻璃三态修复 + 壁纸引擎与液态玻璃全链路 GPU/显存低功耗减负**：① 合入 PR #27，为用量页新增支持强调色与三态主题的 53 周热力图切换、重排 4 栏 KPI 概览并引入 USD/CNY 双币切换与官方参考定价预设；② 修复 `ChangedFilesCard`（「已更改的文件」）及吸顶表头与 4 个同级时间线卡片（`ChildThreadApprovals`、`TimelineV2EventRow`、`ProposedPlanCard`、`BackgroundWorkDetails`）在玻璃态下底色丢失与滚过透字问题，统一为单层 `.pmx-step-card` / `.pmx-changed-files-*` 语义表面（零嵌套模糊、≥ 4.5:1 对比度）；③ 全面实施壁纸与视觉渲染 GPU/显存减负：`WallpaperWebBridge` 补齐帧批处理 `rAF` 真实 FPS 限速、HiDPI `devicePixelRatio` 封顶 `1.0`（2K/4K 像素着色 -55%～-75%）、WebGL 默认 `low-power` 与首帧后卸载 `drawElements/drawArrays` 代理；`SteamScenePackage` 取消纯静态图片场景 30 FPS 空转呼吸重绘改为按需视差 0 FPS 静默；`VideoStage` 归零 `freezeCanvas` 释放 8–16 MB 显存残留、消除 `timeupdate` 4 Hz 冗余状态写入、暂停态 `preload="metadata"`、淡出隐藏 4K Poster、补齐托盘 `"hidden"` 0 ms 硬遮挡并引入失焦 15 FPS 平滑降档；顶栏壁纸流光空闲静止 0% GPU 且窗口遮挡/失焦时自动暂停全站无限 CSS 动画与 16 层流光边框 WAAPI 动画                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | 已完成并通过全仓验证 |
 | **v0.4.0-RC.1**        | **全 6 家智能体 + ACP 步级实时遥测重构 + 幽灵 OpenCode 过滤 + QQBOT 多模式可选 TTS 引擎与独立「语音与 TTS」工作台**：① 新增共享 `TurnStepTimingTracker`，将 `Antigravity`（新增实机 SQLite 实时轮询推送）、`DSH`、`Claude Code`、`Codex`、`OpenCode v1/v2`、`Pi` 与通用 `ACP Registry` 统一升级为真实步级（per-step）`TPS`、实时 Token 计数、缓存命中率与上下文占比统计，根治长轮次 `TPS` 随 `1/t` 假衰减、数据定死与 `/usage` 重复汇总行，同步精修底部遥测胶囊与双弹窗排版；② 修复未安装/未配置 `OpenCode` 在 `/usage` 账本与筛选器中意外出现幽灵统计的问题；③ 全新构建完全可选、零 Prompt Token 消耗的 QQ 多模式 TTS 引擎与独立顶级标签页「语音与 TTS」，支持关闭（默认）、**推荐免费 Fish Audio**（硬锁 `https://api.fish.audio/v1/tts` 与请求头 `model: s3-pro-free` 防扣费 + 4 步申请教程 +「曼波 / 影视解说」等热门音色在线检索与面板内实时试听）、**通用协议 + Key / 云端**（OpenAI / Fish / 自定义 JSON + SSRF 防护）与 **本机显存部署**，密钥统一落盘 `0600` 加密凭据库，支持混合按需触发（`/voice`、`发语音`、回复语音条或可选全自动语音，私聊/群聊等价）、OneBot `record` `base64://` 投递与失败静默降级纯文字                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | 已完成并通过全仓验证 |
-| **v0.3.9-RC.2**        | **热修与安全加固：严格 QQ 群聊触发门控 + O(1) 零污染表情包热重载 + QQ/桌面审批回传全链路修复 + 依赖安全加固**：① 严格收紧 `at_only` 群聊触发（禁止裸秘书名与未 @ 引用误触接话）、真实累计被忽略群消息驱动 `Stale-Cancel`、回复落盘刷新冷却锚点并开放接话/表情包触发概率滑块；② 彻底取消每条消息拼接 `[可选表情包标签列表...]` 造成的上下文污染，改为精简语义标签 `[STICKER:<emotion                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | scene                | id>]`由宿主侧按需匹配，并新增`stickers.json`文件`mtimeMs` 热重载与中英情绪别名扩展（`surprised`/`lazy`/`playful`/`helpless`等）；③ 修复存在待审批/待回答项时误走`steer`及旧目录尾缀串味导致的 QQ 回复「批准」触发`Provider turn failed`崩溃；④ 重构`ChiefCompletionBridge`异步完结桥接（提前注册同步等待句柄、跨续跑链追踪、4 小时审批态 TTL 续期、30 秒回调重试与 QQ 远程审批自动绑定`replyTarget`），修复桌面端点击批准后不回传 QQ；⑤ 升级 `cross-spawn@7.1.2`、`tar@8.1.3`、`minimatch@11.0.10`、`vite-plus@1.5.1`、`fast-xml-parser@5.12.1`、`ws@8.23.1`、`xml2js@0.6.2`、`katex@0.19.1`并更新`@nodable/entities@3.1.0` 许可声明，消除 35/36 条 GitHub Dependabot 告警（Critical / High / Low 全面清零） | 已完成并通过全仓验证 |
-| **v0.3.9-RC.1**        | **
+| **v0.3.9-RC.2**        | **热修与安全加固：严格 QQ 群聊触发门控 + O(1) 零污染表情包热重载 + QQ/桌面审批回传全链路修复 + 依赖安全加固**：① 严格收紧 `at_only` 群聊触发（禁止裸秘书名与未 @ 引用误触接话）、真实累计被忽略群消息驱动 `Stale-Cancel`、回复落盘刷新冷却锚点并开放接话/表情包触发概率滑块；② 彻底取消每条消息拼接 `[可选表情包标签列表...]` 造成的上下文污染，改为精简语义标签 `[STICKER:<emotion                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      

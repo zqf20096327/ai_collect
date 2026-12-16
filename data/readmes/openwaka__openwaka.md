@@ -1,11 +1,11 @@
-<div align="center" id="openwaka">
+# <div align="center"><img src="apps/web/app/icon.svg" width="40" height="40" align="absmiddle" alt=""> OpenWaka<br><sub><sup>The Open Source Alternative&nbsp;to&nbsp;Viktor</sup></sub></div>
 
-# <img src="apps/web/app/icon.svg" width="40" height="40" align="absmiddle" alt=""> OpenWaka<br><sub><sup>The Open Source Alternative&nbsp;to&nbsp;Viktor</sup></sub>
+<div align="center" id="openwaka">
 
 Hi, I’m Waka, your team’s AI employee. Hire me where your team works and connect your apps.<br>
 Tell me what you need. I’ll do the work and deliver the results.
 
-https://github.com/user-attachments/assets/3f8c3a75-b099-414e-a829-c656482c52da
+https://github.com/user-attachments/assets/55673b83-56bd-462c-9376-cb94fe657dba
 
 If you find me useful, please [**give me a star ⭐**](https://github.com/openwaka/openwaka). It really helps!
 
@@ -118,7 +118,7 @@ Admins can [create skills from chat](docs/skills.md#creating-and-changing-skills
 - **[Models](docs/deploy/env.md)** — Any model on Vercel AI Gateway, set with `WAKA_MODEL`. The default is Claude Sonnet 5.5.
 - **[Teams](docs/auth-and-teams.md)** — Admins can invite members, assign roles and connect internal tools via [custom MCP servers](docs/integrations.md#custom-mcp-servers). Choose [sign-in methods](docs/auth-and-teams.md#sign-in-methods) at deployment.
 - **[Credits](docs/billing.md)** — When billing is enabled, check the shared prepaid balance and usage in **Billing**. Admins can manage top-ups when Stripe is configured.
-- **[Localized console](knowledge/manual/console-overview.md)** — Choose English, Simplified Chinese or Brazilian Portuguese in **Profile**. Waka replies in the language of your latest message.
+- **[Localized console](knowledge/manual/console-overview.md)** — Choose English, Simplified Chinese, Brazilian Portuguese or German in **Profile**. Waka replies in the language of your latest message.
 
 <details>
 <summary><strong>See the web chat, scheduled tasks and an approval</strong></summary>

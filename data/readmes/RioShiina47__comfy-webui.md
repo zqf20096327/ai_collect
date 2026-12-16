@@ -79,7 +79,7 @@ Integrating an intuitive graphical interface (UI) with high-level semantic inter
   - **Instruction editing:** `FireRed-Image-Edit`, `LongCat-Image-Edit`, `ChronoEdit`, `Flux-Kontext-Dev` etc.
   - **Reference editing:** `ByteDance USO`
     - **Dynamic Subject & Style chains:** (for ByteDance USO) Inject an arbitrary number of subject and style reference images, automatically constructing resolution rescaling, VAE latent encoding, and multi-conditioning fusion chains for each input image.
-  - **Video generation:** [`🤗Minimax-H3`](https://huggingface.co/spaces/RioShiina/MiniMax-H3), [`🤗LTX-2.5`](https://huggingface.co/spaces/RioShiina/LTX-2.5), `LTX-2.3`, `LTX-2`, `Wan-2.2`, `Wan-2.1`, `HunyuanVideo-1.5`, `HuMo`, `Kandinsky`
+  - **Video generation:** [`🤗Minimax-H3`](https://huggingface.co/spaces/RioShiina/MiniMax-H3), `Pika H3 Flex`, `FastH3`, [`🤗LTX-2.5`](https://huggingface.co/spaces/RioShiina/LTX-2.5), `LTX-2.3`, `LTX-2`, `Wan-2.2`, `Wan-2.1`, `HunyuanVideo-1.5`, `HuMo`, `Kandinsky`
     - **Dynamic Multi-Modal Reference chains:** (for MiniMax-H3 / REF2VA) Dynamically mount arbitrary numbers of reference audios, reference images, and video slices at runtime to expand the model's conditioning guidance network.
     - **Dynamic Latent Spatial & Temporal Upscaling chains:** (for LTX-2.5) Seamlessly switch between standard generation, 2x spatial upscaler, 2x temporal upscaler, or multi-stage combined latent enhancement pipelines.
     - **Dynamic Track Generation & Concat chains:** (for WanMove) Dynamically generate multiple motion tracks and concatenate them on the fly into complex, continuous camera trajectories.

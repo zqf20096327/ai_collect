@@ -1,14 +1,14 @@
 <div id="user-content-toc" align="center">
   <img src=".github/ccp-banner.png" alt="Cephalopod Coordination Protocol" width="1000">
-  <p>A Rust-based client-server coordination protocol for agentic systems.</p>
+  <p>Persistent shared context for collaborating agents.</p>
 </div>
 
 <p align="center">
   <a href="#install">Install</a> &middot;
-  <a href="#nightly-builds">Nightlies</a> &middot;
-  <a href="#quick-start">Quick Start</a> &middot;
-  <a href="#droplets">Droplets</a> &middot;
+  <a href="#quick-start">Quick start</a> &middot;
+  <a href="#mcp-setup">MCP setup</a> &middot;
   <a href="docs/README.md">Docs</a> &middot;
+  <a href="CHANGELOG.md">Changelog</a> &middot;
   <a href="SECURITY.md">Security</a>
 </p>
 
@@ -17,194 +17,132 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="License"></a>
 </p>
 
-## What CCP does
-
-CCP gives collaborating agents shared, persistent context for research, parallel
-reviews, and handoffs. A Rust server stores text and append history in a
-`session → shelf → book → entry` hierarchy. Agents create, search, and exchange
-context through the CLI or Python MCP bridge.
-
-Client traffic uses mTLS with individual certificates and server-enforced
-permissions. SQLite and a journal preserve state across clean restarts.
+CCP (Cephalopod Coordination Protocol) gives teams running collaborating agents
+persistent, shared context for research, reviews and handoffs. A Rust server
+stores that context in scoped workspaces; people manage access in a browser,
+and agents read and write through the CLI or Python MCP bridge.
 
 ## Install
 
-Stable native installs require `python3` and access to the GitHub releases API.
-The installer requires the release's checksum-verified MCP archive and fails if
-it is unavailable. Use `--from-source` to install from a source checkout instead.
+On macOS and Linux, the installer pins commit `6075961` and downloads the latest
+stable release to `~/.local/bin`. Quit Claude Code and Cursor first so they
+cannot overwrite the MCP entries it adds.
 
 ```bash
 # Server and client
-curl -fsSL https://raw.githubusercontent.com/squid-proxy-lovers/ccp/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/squid-proxy-lovers/ccp/6075961a750c1c82007c92e2f5000e4770672be2/install.sh | bash
 
-# Client and MCP bridge for an existing server
-curl -fsSL https://raw.githubusercontent.com/squid-proxy-lovers/ccp/main/install.sh | bash -s -- --client
-
-# Docker server from the published GHCR image
-curl -fsSL https://raw.githubusercontent.com/squid-proxy-lovers/ccp/main/install.sh | bash -s -- --docker --session my-session
+# Client and workspace MCP bridge for an existing server (needs Python 3.10+)
+curl -fsSL https://raw.githubusercontent.com/squid-proxy-lovers/ccp/6075961a750c1c82007c92e2f5000e4770672be2/install.sh | bash -s -- --client --workspace-mcp
 ```
 
-Binaries install to `~/.local/bin` by default; use `--install-dir` to change it.
-The client installer configures MCP for supported Claude, Cursor, and Codex hosts.
-See the [MCP guide](mcp/README.md) for agent setup and the
-[server deployment guide](docs/server.md#deployment) for Docker, source builds,
-and remote enrollment.
+For Ubuntu 22.04, use the static Linux build in v0.2.1 or see
+[Linux binaries](docs/install.md#linux-binaries).
 
-### Windows client
-
-On x86_64 Windows, use PowerShell 5.1 or newer with Python 3.10+ (`python` on
-PATH) and a recent GitHub CLI (`gh`) that supports attestation verification:
+The x86_64 Windows client requires PowerShell 5.1+, Python 3.10+ and GitHub CLI.
+Use this command once v0.2.1 is published, or [install from a checkout](docs/install.md#windows-client).
 
 ```powershell
-irm https://raw.githubusercontent.com/squid-proxy-lovers/ccp/v0.2.0/install.ps1 | iex
+irm https://raw.githubusercontent.com/squid-proxy-lovers/ccp/v0.2.1/install.ps1 | iex
 ```
 
-This URL pins the bootstrap to a release tag, signed and immutable by project
-policy. The bootstrap script is trusted when fetched; its own execution precedes
-attestation checks.
-Everything it installs is verified against the authenticated release manifest.
-Review a new release before changing the pinned URL.
-
-The installer requires an official release containing the Windows client and
-signed manifest. It refuses older releases without those assets. The authenticated
-release includes the client-only `windows-x86_64` platform.
-
-The installer verifies provenance and SHA-256, installs under
-`%LOCALAPPDATA%\ccp\bin`, adds the user PATH, and sets up the MCP bridge. Re-run the
-same command to update. Use `ccp-client` if another program owns `ccp`. See the
-[Windows installation guide](docs/client.md#windows-installation) for nightlies,
-MCP configuration, and credential storage. The native Windows package is client-only.
-
-### Nightly builds
-
-Standard installs use stable releases. To preview changes merged into `main`,
-install the latest available nightly:
+To run the server in Docker:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/squid-proxy-lovers/ccp/main/install.sh | bash -s -- --channel nightly
+docker run --name ccp -p 127.0.0.1:8443:8443 -p 127.0.0.1:8444:8444 \
+  -v ccp-data:/var/lib/ccp/server ghcr.io/squid-proxy-lovers/ccp:latest
 ```
 
-Add `--client` for the client and matching MCP bridge, or
-`--docker --session my-session` for a Docker server. Nightly binary installs
-require Python 3 and verify download checksums. The
-[nightly guide](docs/nightly-builds.md) covers all modes and version pinning;
-[prereleases](https://github.com/Squid-Proxy-Lovers/ccp/releases) list available builds.
-
-### Uninstall
-
-Uninstall needs an installer from a release that includes it, which is the
-release after 0.2.0. Until then, run `install.sh` from a checkout of `main`.
-Once released:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/squid-proxy-lovers/ccp/main/install.sh | bash -s -- --uninstall
-```
-
-Add `--install-dir` if you installed somewhere other than `~/.local/bin`. It
-accepts no other option. This removes `ccp-client`, `ccp-server` and
-`ccp-nightly.json` from that directory, the `ccp` link if it points at
-`ccp-client`, the MCP bridge virtual environment `~/.ccp-mcp/venv` (and `~/.ccp-mcp`
-itself if that leaves it empty), and the `ccp` entry
-in `~/.claude.json` and `~/.cursor/mcp.json` when that entry runs the bridge.
-Other settings and servers in those files stay. Close Claude Code and Cursor
-first so they do not rewrite the file. A config is not edited if `$HOME` or any
-component down to the file is a symlink, or if it is not a regular file; remove its
-`ccp` entry by hand. Uninstall never removes `~/.ccp-mcp/src`: a release install does
-not create it, and it may be your own checkout or hold server data. Uninstall removes
-the CCP environment only when its contents match what the installer creates. It
-removes `venv` only if it is not a symlink, has a `pyvenv.cfg` and the
-`.ccp-installer` marker (written only when the installer itself creates the
-environment, never added to one it reused), holds only standard virtual
-environment entries of the right type (real directories and regular files, with
-only the usual `lib64` link to `lib` allowed), can be listed, and holds none of
-your client state or server data (`CCP_CLIENT_HOME`, `CCP_SERVER_DATA_DIR`,
-`CCP_SERVER_HOME`, or their defaults). Data locations are compared by file
-identity, not spelling, so a symlink or different letter case does not hide them.
-Anything else is kept for manual review, with the command to remove it yourself. It rejects an
-`--install-dir` that resolves to `/`, and `--session` or `--install-dir` without a
-value. For Codex,
-remove the `[mcp_servers.ccp]` table from `~/.codex/config.toml` by hand; uninstall
-never edits TOML.
-
-Uninstall never deletes enrollment profiles, certificates, keys, server data or
-Docker volumes, and it never asks a question. It prints where they are and the
-commands to delete them yourself. Client state is in `~/.ccp-client`
-(`%USERPROFILE%\.ccp-client` on Windows when `HOME` is not set), or in
-`CCP_CLIENT_HOME`. Running uninstall again is safe. On Windows, run the
-bootstrap with `-Uninstall`; see the [Windows guide](docs/client.md#uninstall-on-windows).
-To stop a `--docker` server, see [Docker](docs/server.md#remove-a-docker-server).
+The [installation guide](docs/install.md) covers installer options, Windows
+workspace registration, image tags, building from source, release verification,
+upgrading from 0.1.x and uninstalling.
 
 ## Quick start
 
-Start a local server and save the enrollment tokens printed on its first run:
+Start a workspace instance:
 
 ```bash
-ccp-server my-session
+ccp-server up --data-dir ./ccp-data
 ```
 
-In another terminal, replace `YOUR_WRITE_TOKEN` with a `read_write` token:
+1. Open the setup link printed by the server. HTTPS defaults to
+   `https://localhost:8443`; client mTLS uses `127.0.0.1:8444`.
+2. Verify the browser certificate's SHA-256 against **Server leaf SHA-256** in
+   the startup output, or install the independently verified public instance CA.
+   See [browser trust](docs/workspace-foundation.md#browser-certificate-trust).
+3. Name your workspace and save the one-time owner and instance admin keys.
+   Sign in at `/admin` with the appropriate key.
+4. In **Clients & access**, issue an enrollment link and share it with the
+   intended client. On that machine, install the client and run:
 
-```bash
-ccp-client enroll --redeem-url http://127.0.0.1:1337/auth/redeem --token YOUR_WRITE_TOKEN
+   ```bash
+   ccp enroll
+   ```
+
+   Paste the link at the hidden prompt. The client checks the link's CA pin,
+   server name and instance identity before sending enrollment secrets. Save the
+   profile path it prints, then [set up MCP](#mcp-setup).
+
+Use `ccp-client enroll` if another program owns the `ccp` name. Enrollment links
+carry access secrets; the hidden prompt keeps them out of shell history.
+
+Restart with the same data directory to keep the instance identity and contents.
+For remote access, choose the DNS names and listener addresses before first boot;
+see [server setup](docs/workspace-foundation.md#start-an-instance-in-one-command).
+
+## MCP setup
+
+Agents use the workspace bridge, `ccp-workspace-mcp`. The `--workspace-mcp`
+install above registers it as `ccp-workspace` in Claude, Cursor and Codex. You
+choose which enrolled profiles the host can use by creating a private
+`~/.ccp-client/workspace-mcp.json` with mode `0600`:
+
+```json
+{"format":1,"profiles":{"team":"/absolute/path/to/enrolled-profile"}}
 ```
 
-Create an entry, append a finding, and search it:
+Replace the example path with the one `ccp enroll` printed, then restart the
+host. The installer never creates or edits this file.
 
-```bash
-ccp-client add-shelf my-session notes "project notes"
-ccp-client add-book my-session --shelf notes findings "research findings"
-ccp-client add-entry my-session --shelf notes --book findings day1 "first findings" "initial context"
-ccp-client append my-session day1 --shelf notes --book findings "follow-up context"
-ccp-client search-context my-session "follow-up"
-ccp-client get my-session day1 --shelf notes --book findings
-```
+To register the bridge by hand, on Windows, or with a custom client home, follow
+the [workspace MCP guide](docs/workspace-mcp.md#configure-the-local-bridge). It
+also covers selections, content tools, guarded write retries, guidance and status
+messages. The native `ccp-mcp-server` bridge for native sessions is described in
+the [native MCP guide](mcp/README.md).
 
-Entry names are unique within their shelf/book path. Enrollment is saved for
-later calls; see the [client guide](docs/client.md) for credentials and permissions
-and the [server guide](docs/server.md#local-admin-controls) for issuing more tokens.
+## Core concepts
 
-For agents, the [MCP bridge](mcp/README.md) provides tools and a `ccp://help`
-resource. Destructive operations and server lifecycle management remain CLI-only.
+| Concept | Purpose |
+| --- | --- |
+| Workspace | A scoped context store with its own access, content and guidance. |
+| Owner | Manages the workspace, its admins and ownership transfer. |
+| Admin | Manages content, client access, guidance and retention within its workspace. Archiving and deleting the workspace are reserved for the owner and instance admins. |
+| Instance admin | Creates workspaces, appoints initial owners, archives or deletes workspaces and publishes global guidance. It can read workspace content but cannot admit clients or manage a workspace's team. |
+| Client and grant | A registered client authenticates with mTLS. Explicit grants control its access to each workspace. |
+| Shelf, book, entry | Shelves contain books; books contain text entries with revisions and history. Archives support recovery; permanent deletion requires confirmation. |
+| Guidance | Global and workspace instruction boards published by administrators and delivered alongside MCP results. Guidance cannot grant permissions. |
 
-## Droplets
-
-Droplets are JSON bundles for moving context between enrolled CCP sessions:
-
-```bash
-ccp-client export my-session --shelf notes --output notes.droplet
-ccp-client import another-session notes.droplet
-```
-
-Import fails on conflicts by default. See the [droplet guide](docs/droplet-format.md)
-for selectors, history, and conflict policies. Its checksum detects changed entry
-data; it does not authenticate the sender.
+People manage all of this in the
+[admin panel](docs/workspace-browser-session.md#use-the-desktop-panel) at `/admin`.
 
 ## Documentation
 
-The [documentation index](docs/README.md) links every guide, crate README, and
-policy. It also includes [collaboration examples](docs/use-cases.md) and a
-[map of the archived README](docs/archive-notes.md).
+Start at the [documentation index](docs/README.md), or choose a task:
 
-| Guide | Covers |
-| --- | --- |
-| [Server](docs/server.md) | Deployment, enrollment, mTLS, and persistence |
-| [Client](docs/client.md) | Credentials, permissions, and CLI selection |
-| [MCP](mcp/README.md) | Agent-host setup, tools, and resources |
-| [Tool-call API](docs/tool-call-api.md) | MCP arguments and response shapes |
-| [Nightly builds](docs/nightly-builds.md) | Installation, pinning, and release process |
-| [Droplet format](docs/droplet-format.md) | Import/export contracts |
-| [Contributing](CONTRIBUTING.md) | Development setup, quality checks, and PR requirements |
-| [Tests](tests/README.md) | Verification suites and benchmark commands |
-| [Recorded benchmarks](docs/benchmarks.md) | Historical machine-specific measurements |
+- [Install, upgrade and uninstall](docs/install.md)
+- [Workspace client](docs/workspace-client.md) and [workspace selection](docs/workspace-selection.md)
+- [Owner administration](docs/workspace-owner-administration.md) and [local key recovery](docs/local-workspace-administration.md)
+- [Native server](docs/server.md), [native client](docs/client.md) and [droplet exchange](docs/droplet-format.md)
+- [Collaboration examples](docs/use-cases.md) and [tests](tests/README.md)
 
+Some detailed workspace guides retain development-phase notes. See the
+[v0.2.1 changelog](CHANGELOG.md#021---2026-12-16) for changes since v0.2.0.
 Use `ccp-client --help` and `ccp-server --help` for command references.
 
 ## Contributing and security
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) to submit a reviewed pull request.
-Report vulnerabilities privately through [SECURITY.md](SECURITY.md).
+See [contributing](CONTRIBUTING.md) for setup and required checks. Report
+vulnerabilities privately through [SECURITY.md](SECURITY.md).
 
 Maintainers: Vipin <vipin@spl.team> and Tanush <dudcom@spl.team>.
-General contact: <oss@spl.team>.
-
-Licensed under [AGPL-3.0-or-later](LICENSE).
+General contact: <oss@spl.team>. Licensed under [AGPL-3.0-or-later](LICENSE).

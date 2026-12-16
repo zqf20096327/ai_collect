@@ -122,9 +122,9 @@ Keep the agent running on another machine with the Node companion. Work on it fr
 
 ## Skins and themes
 
-<img src="screenshots/fate-ui-angelcore.png" alt="Fate UI with the Angelcore skin, Monochrome palette, and a locally dithered conversation background" width="100%">
+<img src="persistence-update/qa/3.0.2/detail/orbit-session.png" alt="Fate UI with the Angelcore skin, Monochrome palette, and a locally dithered conversation background" width="100%">
 
-<p align="center"><sub>An earlier build with the Angelcore skin, Monochrome palette and a personal dithered background.</sub></p>
+<p align="center"><sub>Angelcore with the Monochrome palette and the <a href="examples/wallpapers/Orbit.png">Orbit wallpaper</a>. For this look, choose Mono dither, 34% density and 18% strength.</sub></p>
 
 You can change how Fate UI looks without changing how it works. Skins restyle the chrome. Colors, fonts, and a background stay independent, so Angelcore can sit on Monochrome, Default can keep a Pi theme, and an imported pack does not rewrite models, permissions, or the session.
 
@@ -147,7 +147,7 @@ You can change how Fate UI looks without changing how it works. Skins restyle th
 
 New profiles start in Graphite. Choose another built-in palette, a custom `themes.json` or a Pi theme from a trusted project. Interface font and code font are separate.
 
-Drop in a PNG, JPEG, or WebP. Fate converts it on this machine to a still, palette-tinted dither behind the conversation. The original image is not uploaded or kept.
+In **Settings → Skins**, choose a PNG, JPEG or WebP. Adjust the spacing with **Density** and the opacity with **Strength**. Click the eye to preview changes over your workspace. Fate UI remembers each effect’s density on this device. [See the seven effects](persistence-update/qa/3.0.2/README.md#wallpapers).
 
 [Themes →](docs/themes.md)
 
@@ -157,7 +157,7 @@ Drop in a PNG, JPEG, or WebP. Fate converts it on this machine to a still, palet
 
 ## Download
 
-[**Latest stable**](https://github.com/Master0fFate/fateUI/releases/latest) · [**3.0.1-beta · Persistence**](https://github.com/Master0fFate/fateUI/releases/tag/v3.0.1-beta) · [Beta notes](.github/release-notes/v3.0.1-beta.md) · [All releases](https://github.com/Master0fFate/fateUI/releases)
+[**Latest stable**](https://github.com/Master0fFate/fateUI/releases/latest) · [**3.0.2-beta · Persistence**](https://github.com/Master0fFate/fateUI/releases/tag/v3.0.2-beta) · [Beta notes](.github/release-notes/v3.0.2-beta.md) · [All releases](https://github.com/Master0fFate/fateUI/releases)
 
 Choose your installer under **Assets**. Beta updates are opt-in. Stable clients stay on the stable channel.
 
@@ -168,7 +168,7 @@ Choose your installer under **Assets**. Beta updates are opt-in. Stable clients 
 | Linux | x64 | `.AppImage` or `.deb` |
 
 > [!IMPORTANT]
-> **Windows SmartScreen and macOS Gatekeeper may warn or block launch.** Windows Authenticode, Apple Developer ID signing and macOS notarization are unavailable. The 3.0.1-beta download includes `SHA256SUMS` for integrity checks. It has no separate update signature. See [how to verify downloads and upgrade](docs/signed-updates.md).
+> **Windows SmartScreen and macOS Gatekeeper may warn or block launch.** Windows Authenticode, Apple Developer ID signing and macOS notarization are unavailable. The 3.0.2-beta download includes `SHA256SUMS` for integrity checks. It has no separate update signature. See [how to verify downloads and upgrade](docs/signed-updates.md).
 
 ## Get started in 60 seconds
 

@@ -36,6 +36,22 @@ it, and quality sits at `Q4_K_M`.
 
 The numbers, with the machine and the method, are on each [model page](docs/models/README.md).
 
+## How we test quality
+
+A 4-bit file is worth running only if it still does the work, so every published file is measured against **the
+bf16 checkpoint of the same weights**, at two levels:
+
+- **Token by token** (`golden`, `eval`): the same prompts through our file and through a bf16 reference, compared by
+  KL divergence, argmax and top-1 at every position. It says how far the file drifted.
+- **On real work** (`task_compare`, `session_replay`): the same coding tasks with unit tests, and the same agent
+  turns, several answers each, on our file and on the bf16 checkpoint served elsewhere (pinned to bf16, no
+  fallback), scored by a checker and not by eye. It says whether the drift costs anything, and when both fail, the
+  limit is the model's and not the quantization's.
+
+The second level is the one that decides: a model goes public only after its file has been compared with bf16 on
+real tasks, and its Hugging Face card carries the result. The rule, the gates and the commands are in
+[quality](docs/quality.md#against-bf16).
+
 ## Quick start
 
 Requirements: Linux x86_64 with the `amdgpu` driver (`/dev/kfd` and a render node the user can open), glibc 2.34

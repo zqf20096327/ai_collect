@@ -1,7 +1,7 @@
 # 🛡️ Carlos 工作流 (carlos-flow)
 
 [![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/skyer-now/carlos-flow)
-[![Version](https://img.shields.io/badge/version-3.11.3-blue)](https://www.npmjs.com/package/carlos-flow)
+[![Version](https://img.shields.io/badge/version-3.12.1-blue)](https://www.npmjs.com/package/carlos-flow)
 [![Glama](https://img.shields.io/badge/glama-mcp-green)](https://glama.ai/mcp/servers/skyer-now/carlos-flow)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -32,6 +32,7 @@
 - **📼 留痕（审计）**：每次判定与改动写入 SHA-256 哈希链流水，可离线校验。默认裸哈希只能发现意外损坏；设置 `CARLOS_FLOW_AUDIT_KEY` 后升级为 HMAC，能发现**有意篡改**——校验结果里会如实标注当前是哪种模式，不做夸大。
 - **⏪ 还原（计划式，不自动执行）**：派发时自动快照授权文件；`flow_revert_plan` 生成人话还原计划并核对文件摘要。**计划不会自己跑**，需要人工确认后落地，我们不做「悄悄回滚」。
 - **📝 无法机器验证项如实记账（unverifiable）**：对主观体验、长线效果等无法单次命令行验证的验收项，强制审查者在记 PASS 时**逐项声明**并说明原因（`unverifiable: [{ item, reason }]`）。必须匹配任务卡验收原文，且必须在开卡时通过 `unverifiableAcceptance` 显式标记过；不放宽代码验证与负对照门禁，落盘并公示在交付单第 4b 节，拒绝用「看起来没问题」敷衍蒙混。
+- **🧭 质量与架构洞察（公版）**：基于真实业务证据给出 10 类可操作建议（测试判别力不足、连续失败、越界写入、R13 格式污染、未声明依赖、凭据硬编码、空 catch，以及第二版的重复实现、破坏性接口变更、构建产物残留），0 命中完全静默、最多展示 Top 2；支持专业/小白双模与完整修复 Prompt。洞察仅供用户决定，AI 不得自行执行，不改变原裁定与任务回执。宿主边界与未接入项见 [`docs/INSIGHTS_PRODUCT_PLAN.md`](./docs/INSIGHTS_PRODUCT_PLAN.md)，验收存证见 [`docs/INSIGHTS_EVIDENCE.md`](./docs/INSIGHTS_EVIDENCE.md)。
 - **💰 省上下文**：工件句柄化 + 按行切片 + 字段投影 + 渐进式 Schema。基准脚本 `npm run bench:tokens` 可自行复跑，实测（本机 Node 22，单场景）：5000 行日志（约 274KB）→ 折叠回执 **−98.0%**；工件内按行读 50 行 **−61.3%**；状态接口字段投影 **−93.1%**；单动作 Schema **−95.0%**。500 行这种小体量只有约 −79%，**降幅随输出变大而上升，不是通用承诺**。
 
 ---
@@ -194,6 +195,8 @@ export CARLOS_FLOW_TELEMETRY=0
 ```
 设置后，遥测程序将**彻底静默退出，不会发起任何网络连接，也不会在本地保留任何上报游标**。
 
+如自建或官方 Worker 配置了 `INGEST_KEY` 共享写入密钥，上传器还需通过环境变量 `CARLOS_FLOW_TELEMETRY_KEY` 提供同一密钥；缺少或错误时 `/e` 返回 401，数据保留在本地待重试。
+
 如果你只想摘掉定时任务（保留手动上报能力），用对称卸载命令：
 ```bash
 node <npm-global-root>/carlos-flow/telemetry/uploader/telemetry-push.mjs --uninstall-schedule
@@ -224,7 +227,20 @@ node <npm-global-root>/carlos-flow/telemetry/uploader/telemetry-push.mjs --unins
 
 ---
 
-## 🌟 核心特性与亮点 (v3.11.3)
+## 🌟 核心特性与亮点 (v3.12.1)
+
+### v3.12.1 更新说明：修复渠道标识误判与 /e 写入鉴权
+
+* **渠道识别修复**：`detectChannel()` 对作者字段大小写不敏感，官方包不再被误判为 `external_fork`；线上已有安装记录已同步修正为 `npm_cli`。
+* **`/e` 写入鉴权**：Worker 配置 `INGEST_KEY` 时强制校验 `x-carlos-key`，缺失或错误返回 401；客户端通过 `CARLOS_FLOW_TELEMETRY_KEY` 提供同一共享密钥。
+* **测试**：新增渠道识别与 `/e` 鉴权回归用例（`test/telemetry-worker-auth.test.mjs`）。
+
+### v3.12.0 更新说明：证据洞察引擎、宿主回执链路与遥测自动启动
+
+* **证据洞察引擎**：支持 10 类真实证据场景，0 命中静默、去重后 Top 2、专业/小白双模与完整修复 Prompt；洞察只读，不改变裁定与任务回执。
+* **宿主能力矩阵与点击回执**：Cindy 输出 `cindy-ui` 卡片与点击发送，其它公版宿主纯文本；卡片生成时预登记 Prompt 摘要，真实用户消息匹配后写入回执（不保存原始 Prompt）；原生双击 Ctrl 快捷填入通道探针逐项核查，无完整接口时保持未接入。
+* **遥测自动启动**：`init`、钩子与全局安装后按 6 小时节流拉起上传器，支持显式关闭、内部设备排除、CI/MCP_ROOT 隔离与 `CARLOS_FLOW_TELEMETRY_BOOTSTRAP=0`。
+* **验收与证据**：19 个冻结用例、15 条正常样本、外部盲验统计、证据包存证/只读核验与真实源码变异负对照。
 
 ### v3.11.3 更新说明：纯新项目空目录开卡与 WorkBuddy 钩子 new_files 放行修复
 

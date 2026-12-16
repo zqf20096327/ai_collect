@@ -12,7 +12,7 @@
 
 Valqore is an infrastructure governance engine that scans Kubernetes manifests, Terraform configurations, and cloud resources — then returns a **score (0-100)** and a **verdict** (PASS, PASS_WITH_MONITORING, or BLOCK).
 
-**1,432 built-in rules** across security, cost, **carbon/sustainability (GreenOps)**, compliance, and AI governance, organised into **19 compliance packs** (including OWASP Top 10 for Agentic Applications 2026, EU AI Act Annex III, CRA, DORA, SOC2, HIPAA, FedRAMP, SR 11-7, and PQC Migration / CNSA 2.0). No configuration needed. Runs anywhere Docker runs.
+**1,432 built-in rules** across security, cost, **carbon/sustainability (GreenOps)**, compliance, and AI governance, organised into **19 compliance packs** (including OWASP Top 10 for Agentic Applications 2026, EU AI Act Annex III, CRA, DORA, SOC2, HIPAA, FedRAMP, SR 11-7, and PQC Migration / CNSA 2.0). A scan asks the rules that fit what it reads (in 1.25 the built-in scans ask 1,187 of them; the rest run on evidence you supply). No configuration needed. Runs anywhere Docker runs.
 
 ---
 
@@ -62,7 +62,7 @@ valqore agent-audit ./k8s/                 # who governs your AI agents?
 | **K8s admission control** | [`helm install` the `valqore-stack` chart](#30-second-cluster-install-kubernetes-native) | Cluster-wide enforcement via native `ValidatingAdmissionPolicy` |
 | **VS Code extension** | [`valqore-vscode`](https://docs.valqore.io) `.vsix` | Real-time CodeLens + hover + quick-fix in YAML / Terraform / Helm |
 | **Freelens K8s IDE** | [`freelens-valqore`](https://docs.valqore.io) extension | Resource-detail panels + cluster overview + right-click policy checks |
-| **MCP for Claude / Cursor** | `valqore mcp` | 137 governance tools your AI assistant can call |
+| **MCP for Claude / Cursor** | `valqore mcp` | 143 governance tools your AI assistant can call |
 
 ## 30-second cluster install (Kubernetes-native)
 
@@ -79,12 +79,14 @@ helm install valqore oci://ghcr.io/valqore/charts/valqore-stack \
 Within 30 seconds, **8 native `ValidatingAdmissionPolicy` objects** materialise on the cluster — the K8s API server enforces them. **Valqore is not in the data path.**
 
 ```bash
-kubectl get valqorepolicy enforce-owasp-agentic
-# NAME                    PACK            ACTION   READYVAPS
-# enforce-owasp-agentic   owasp_agentic   Warn     8
+kubectl get valqorepolicy enforce-owasp-agentic -o jsonpath='{.status.readyVAPs}'   # 8
 ```
 
 Flip `action: Warn` → `action: Deny` when you're confident, then watch the API server reject unannotated agent workloads at admission time.
+
+> **Before you use `Deny` or uninstall:** the packs `cra`, `dora` and part of `focus_1_3` apply to every pod, the cluster's
+> own included. Keep them on `Warn` in chart 0.3.0. To uninstall, run `kubectl delete valqorepolicy --all` first, or the
+> rules stay in force. [Details](https://docs.valqore.io/integrations/kubernetes-admission)
 
 **Key differentiators:**
 - **GreenOps built-in** — CO2e emissions per workload, greener region suggestions, carbon budgets, GPU emissions tracking. 77 cloud regions with grid carbon intensity data.
@@ -121,13 +123,13 @@ docker run --rm -v valqore-data:/app/data ghcr.io/valqore/engine-ai:1.13.6 valqo
 
 Every published image is cryptographically signed and carries an SPDX SBOM, so you can prove exactly what you're running. Install [cosign](https://docs.sigstore.dev/cosign/system_config/installation/), then:
 
-**Public image** (`ghcr.io/valqore/engine:1.23.0`) — keyless-signed in CI via Sigstore (GitHub OIDC + Rekor):
+**Public image** (`ghcr.io/valqore/engine:1.25.1`) — keyless-signed in CI via Sigstore (GitHub OIDC + Rekor):
 
 ```bash
-cosign verify ghcr.io/valqore/engine:1.23.0 \
+cosign verify ghcr.io/valqore/engine:1.25.1 \
   --certificate-identity-regexp 'https://github.com/valqore/valqore-engine/.*' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
-cosign verify-attestation ghcr.io/valqore/engine:1.23.0 --type spdxjson \
+cosign verify-attestation ghcr.io/valqore/engine:1.25.1 --type spdxjson \
   --certificate-identity-regexp 'https://github.com/valqore/valqore-engine/.*' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
@@ -403,10 +405,12 @@ Mount your kubeconfig:
 - name: Valqore Gate
   run: |
     docker run --rm -v ${{ github.workspace }}:/work -w /work \
-      ghcr.io/valqore/engine:latest valqore evaluate ./ --score --fail-on block
+      ghcr.io/valqore/engine:latest valqore evaluate ./ --recursive --score || [ $? -eq 2 ]
 ```
 
-Exit code 1 on BLOCK verdict = PR fails.
+Exit code 1 (BLOCK) fails the PR. Exit code 2 (PASS_WITH_MONITORING) is let through here.
+
+> `--recursive` (1.24.0 and later) reads the YAML and Dockerfiles in subfolders too. The [PR action](action/) collects the changed files for you.
 
 ### Cost gate in pipeline
 

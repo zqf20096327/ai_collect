@@ -1,6 +1,6 @@
 # hf-to-litertlm
 
-Convert open-weight Hugging Face LLMs and VLMs into `.litertlm` files for Google's LiteRT-LM runtime (Android, iOS, macOS, Windows, Linux). There are 121 published conversions below, most with speeds measured on a phone and a Mac.
+Convert open-weight Hugging Face LLMs and VLMs into `.litertlm` files for Google's LiteRT-LM runtime (Android, iOS, macOS, Windows, Linux). There are 123 published conversions below, most with speeds measured on a phone and a Mac.
 
 <p align="center">
 <picture>
@@ -16,7 +16,7 @@ If you want an open model in an Android or iPhone app, look for it in the [list 
 On a Mac, before it goes on a phone (needs [uv](https://docs.astral.sh/uv/)):
 
 ```bash
-uvx litert-lm@0.18.0 run \
+uvx litert-lm@0.20.1 run \
   --from-huggingface-repo=litert-community/LFM2.5-1.2B-Instruct \
   LFM2.5-1.2B-Instruct_int4_gpu.litertlm \
   --prompt="What is 17 + 25? Answer briefly."
@@ -114,6 +114,7 @@ The list runs from LFM2.5-230M to Qwen3.5-122B-A10B: chat, reasoning, vision, OC
 | [Ornith-1.0-9B](https://huggingface.co/litert-community/Ornith-1.0-9B) | 8.95B | agentic coding | — | M4 Max GPU 44.9 | [recipe](REPRODUCE.md#2026-10-16--ornith-10-9b-a-qwen35-9b-finetune-on-the-9b-hybrid-recipe-with-thinking-off-in-the-template) |
 | [Ornith-1.5-9B](https://huggingface.co/litert-community/Ornith-1.5-9B) | 8.95B | agentic coding | — | M4 Max GPU 45.6 | [recipe](REPRODUCE.md#2026-10-16--ornith-15-9b-the-same-9b-hybrid-recipe-plus-one-step-that-puts-the-model-repos-tokenizerjson-in-the-file) |
 | [Qwen3.5-9B](https://huggingface.co/litert-community/Qwen3.5-9B) | 8.95B | chat | — | M4 Max GPU 46.1 | [recipe](REPRODUCE.md#2026-10-16--qwen35-9b-the-9b-hybrid-recipe-the-repos-tokenizerjson-in-the-tokenizer-section-the-qwen35-4b-thinking-switch-in-the-metadata) |
+| [MiniCPM5-15B-A2.5B-GPU](https://huggingface.co/mlboydaisuke/MiniCPM5-15B-A2.5B-GPU-LiteRT) | 15B | chat, Mac GPU | — | M4 Max GPU 124.9–138.7 | [recipe](REPRODUCE.md#minicpm5-15b-a25b-gpu-files-made-from-openbmbs-litert-lm-file-2026-12-08-and-2026-12-15-utc) |
 | [Qwen3.8-27B](https://huggingface.co/litert-community/Qwen3.8-27B) | 26.9B | chat | — | M4 Max GPU 18.2 | [recipe](REPRODUCE.md#2026-10-22--qwen38-27b-the-9b-hybrid-recipe-at-27b-exported-from-an-f32-copy-of-the-checkpoint-and-quantized-from-the-float-tflite-without-a-float-litertlm) |
 | [Qwen3-30B-A3B](https://huggingface.co/litert-community/Qwen3-30B-A3B) | 30.5B | chat, thinking (LiteRT-LM built from source) | — | M4 Max GPU 101.5 | [recipe](REPRODUCE.md#qwen3-30b-a3b--a-48-layer-moe-decoder-written-with-the-litert-tensor-api-each-layers-128-silu-experts-in-one-moe-custom-op-with-int4-blockwise-weights-int8-attention-and-lm_head-a-4096--or-2048-token-cache-for-a-litert-lm-built-with-two-open-litert-pull-requests-2026-11-03) |
 | [Qwen3-Coder-30B-A3B-Instruct](https://huggingface.co/litert-community/Qwen3-Coder-30B-A3B-Instruct) | 30.5B | code, tool calls (LiteRT-LM built from source) | — | M4 Max GPU 101.6 | [recipe](REPRODUCE.md#qwen3-coder-30b-a3b-instruct--the-qwen3-30b-a3b-decoder-steps-with-the-sources-chat-template-rewritten-for-litert-lm-the-xml-tool-call-patterns-and-the-generic_model-type-a-4096--or-2048-token-cache-for-a-litert-lm-built-with-two-open-litert-pull-requests-2026-11-09) |
@@ -129,6 +130,7 @@ The list runs from LFM2.5-230M to Qwen3.5-122B-A10B: chat, reasoning, vision, OC
 | [Spark-X2.5-1.7B](https://huggingface.co/litert-community/Spark-X2.5-1.7B) | 1.71B | reasoning | Galaxy S26 GPU 38.2 | M4 Max GPU 103.6 | [recipe](REPRODUCE.md#spark-x25-17b--4b-sparkllm-team-thinking--a-remote-code-architecture-exported-by-patching-the-vendor-file-not-re-implementing-it) |
 | [Spark-X2.6-1.7B](https://huggingface.co/litert-community/Spark-X2.6-1.7B) | 1.71B | reasoning | iPhone 18 Pro GPU 51.5 | M4 Max GPU 151.5 | [recipe](REPRODUCE.md#spark-x26-17b--4b-sparkllm-team-thinking--the-x25-recipe-on-new-weights-a-mixed-int4-17b-file-and-a-gpu-graph-rewrite) |
 | [MiniCPM5-2B](https://huggingface.co/mlboydaisuke/MiniCPM5-2B-LiteRT) | 2.52B | chat, hybrid thinking | Galaxy S26 GPU 16.1–18.6 | M4 Max GPU 92.8 | [card](cards/minicpm5-2b-litert.md) |
+| [MiniTranslator-2B](https://huggingface.co/litert-community/MiniTranslator-2B) | 2.52B | translation, Chinese, English and 20 more languages | — | — | [recipe](REPRODUCE.md#minitranslator-2b-int8-with-gpu-composites-for-litert-lm-020-2026-12-16) |
 | [LFM2.5-2.6B](https://huggingface.co/litert-community/LFM2.5-2.6B) | 2.6B | reasoning | Galaxy S26 GPU 20.9 | M4 Max GPU 161.6 | [recipe](REPRODUCE.md#lfm25-26b-the-thinking-flagship) |
 | [Ministral-3-3B-Reasoning-2512](https://huggingface.co/litert-community/Ministral-3-3B-Reasoning-2512) | 3B | reasoning | Galaxy S26 GPU 22.3 | M4 Max GPU 95.8 | [card](cards/ministral3-3b-reasoning-litert.md) |
 | [Nanbeige4.1-3B](https://huggingface.co/litert-community/Nanbeige4.1-3B) | 3B | reasoning | Galaxy S26 GPU 21.9 | M4 Max GPU 90.1 | [card](cards/nanbeige4.1-3b-litert.md) |
@@ -250,6 +252,14 @@ The pinned base and large checkpoints export LiteRT forecasts for a single numer
 
 [Convert Mistral Multimodal Embed 1B](docs/mmembed.md) with `--task multimodal-embed` for text-to-image or image-to-text search. The route writes two LiteRT graphs and a text EmbeddingEngine bundle. The CPU check compares all 24 vectors and both retrieval directions against the pinned reference.
 
+## Overtone stereo bandwidth extension
+
+```sh
+uv run --frozen python scripts/convert.py mrfakename/overtone --revision 779a51098736eab030fc2985e0e359009a55e47a --out out/overtone
+```
+
+The command exports base and small as float32 LiteRT graphs. It runs the NumPy host on all five 48 kHz stereo card inputs and checks the complete waveforms and restored 9–24 kHz band against the pinned PyTorch pipeline on CPU. [Host interface, limits and results](docs/overtone.md)
+
 ## Speech recognition models
 
 The same command converts Parakeet TDT, Cohere Transcribe and [Whisper and Distil-Whisper](docs/asr-route.md#whisper-and-distil-whisper) checkpoints. MediaPipe's `AudioTranscriber` runs the file ([example](docs/convert.md#speech-recognition-models)).
@@ -329,6 +339,16 @@ This is an independent open-source project, not affiliated with or endorsed by G
 
 Run `uv run python scripts/convert.py google/magenta-realtime-2 --task mrt2-codec --size small` to build the MIDI-conditioned generator, SpectroStream codec and MusicCoCa style graphs on Linux CPU. [RealTime 2 interface and checks](docs/mrt2.md)
 
+## Inworld Voice Isolator
+
+Export offline and stateful realtime voice isolation for 48 kHz mono speech. The command checks both float32 LiteRT graphs against the pinned PyTorch implementation, including a 10.77-second continuous stream.
+
+```sh
+uv run --frozen python scripts/convert.py inworld/voice-isolator --revision 9b0285b3fe8403aa8e2f1dbb2165a80a4294c970 --out out/voice-isolator
+```
+
+The output includes a NumPy host for framing, spectral correction and overlap-add. The offline graph uses one-second windows. The realtime graph carries attention and Mamba state in 50-frame blocks. The optional dynamic int8 recipe failed the quiet-chunk checks. [Streaming interface, checks and replay](docs/voice-isolator.md)
+
 ## Magenta RealTime 3 audio codec, style embeddings and music generator
 
 Convert the 48 kHz stereo SpectroStream encoder, quantizer and decoder to streaming float32 LiteRT graphs. The same command includes Google’s five MusicCoCa style graphs and the Depthformer music generator. Add `--recipe float16` for a roughly 4.68 GB generator with float32 arithmetic.
@@ -346,6 +366,14 @@ uv run python scripts/convert.py google/magenta-realtime-3 --revision d432ee581d
 | Dynamic int8 codec, after one mixed-precision retry | 32.47–44.27% token agreement per clip against a 95% requirement. The converter refuses int8. |
 
 The generator comparison covers the greedy step (temperature 0, top-k 1) with the measured conditioning, including every step’s logits and a continuation from the returned state. The upstream default sampler (temperature 1.3, top-k 40) samples differently by design. The converted weights carry Google’s attribution and CC BY 4.0 licence notice. [Streaming interface, per-clip results and licences](docs/mrt3.md)
+
+## Pleias-OCR document recognition
+
+```sh
+uv run --frozen python scripts/convert.py PleIAs/Pleias-OCR --revision 1b64b7684b082493708657aab7dd6fb39103ef70 --out out/pleias
+```
+
+This pinned CPU route exports 14 float32 LiteRT files from 12 PyTorch checkpoints. It runs the original Python page pipeline on eight sample pages and checks Markdown character error rate, line counts and graph outputs. See [Pleias-OCR](docs/pleias-ocr.md) for the runner, fixed shapes, dependencies and lock replay.
 
 ## Mirage document OCR
 

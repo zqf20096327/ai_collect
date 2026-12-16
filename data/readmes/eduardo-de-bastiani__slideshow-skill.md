@@ -2,6 +2,9 @@
   <img src="https://raw.githubusercontent.com/eduardo-de-bastiani/slideshow-skill/128d968fa1681b363bafdfbc70bc32016a7f3b20/docs/previews/logo-dark.webp#gh-dark-mode-only" width="160" alt="">
   <img src="https://raw.githubusercontent.com/eduardo-de-bastiani/slideshow-skill/128d968fa1681b363bafdfbc70bc32016a7f3b20/docs/previews/logo-light.webp#gh-light-mode-only" width="160" alt="">
   <h1>Slideshow</h1>
+
+[![HOL Guard](https://hol.org/api/registry/badges/plugin?slug=eduardo-de-bastiani%2Fslideshow-skill&metric=release&format=svg)](https://hol.org/registry/plugins/eduardo-de-bastiani%2Fslideshow-skill?utm_source=hol_marketplace&utm_medium=plugins_badge&utm_campaign=plugins&utm_content=eduardo-de-bastiani%2Fslideshow-skill&ref=plugin-author-6aab6c7c)
+
   <p>An agent skill for building and editing standalone HTML slide decks. <a href="skills/slideshow/SKILL.md">Read the skill</a></p>
 </div>
 

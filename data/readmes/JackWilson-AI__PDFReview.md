@@ -24,10 +24,15 @@
 
 > **Select text or drop a pin on any PDF → Instant dual-track translation & Word-style redline comments → Auto-synced `<file>.review.md` checklist → Paste one prompt to Claude Code / Cursor / Antigravity / Codex → AI edits your source files & checks off `- [x]` → Live zero-lock PDF hot reload.**
 
+> **🆕 What's New in v0.2.1 — Instant Click-to-LaTeX SyncTeX Navigation**:
+> - **`Ctrl + Click` (`Cmd + Click`)** anywhere on the PDF jumps immediately (0ms delay) to the exact `.tex` line in side-by-side split view.
+> - **Auto Plain-Click Sync (`pdfreview.synctex.clickJump`, default `auto`)**: when a `.tex` editor is open side-by-side or **`</> LaTeX`** Sync is active, simply single-click any sentence/equation/figure on the PDF to follow along in `.tex` without stealing focus or disrupting text selection.
+> - **Overhauled Pure-JS SyncTeX Parser**: full `pdflatex` / `xelatex` / `lualatex` hbox-tree parity, `=` shorthand, paragraph-end artifact filtering, `.cls`/`.sty` filtering, `build/`/`out/` + Overleaf path support, and same-column text-anchor fallback when `.synctex.gz` is absent. ([Full Changelog](./CHANGELOG.md))
+
 <div align="center">
-  <img src="./media/demo.gif" alt="PDFReview Live Demo" width="96%" />
+  <img src="./media/demo.gif" alt="PDFReview v0.2.1 Full Feature Demo" width="96%" />
   <br/>
-  <sub>🎬 <a href="https://github.com/JackWilson-AI/PDFReview/releases/download/v0.2.0/PDFReview_Demo_v0.2.0.mp4">Watch / Download 1280×720 HD Demo Video (MP4)</a></sub>
+  <sub>🎬 <a href="https://github.com/JackWilson-AI/PDFReview/releases/download/v0.2.1/PDFReview_Demo_v0.2.1.mp4">Watch / Download 1280×720 HD Demo Video (MP4, v0.2.1 Full Walkthrough)</a></sub>
 </div>
 
 ---
@@ -55,7 +60,7 @@ Most PDF extensions either **only translate** (no review workflow) or **mutate/l
   - **Draggable & Resizable Figure / Table / Equation Region Boxes (`▭ Box / Pin`)**: Drag a rectangle over any figure, subfigure, table, or equation (or single-click for a pin). Auto-detects `Fig. 1` / `Table I` / `Eq. (4)` captions, lets you drag/resize anytime, and optionally crops high-DPI PNG snapshots into `crops/` (`pdfreview.review.captureRegionSnapshots`) for multimodal AI agents.
   - **Offline MathLive Visual Formula Editor (MathType-Style) & Half-LaTeX / Half-PDF Split (`</> LaTeX`)**:
     - Built-in 100% offline **MathLive** WYSIWYG math editor with a quick template ribbon + full virtual keyboard + live two-way LaTeX code box.
-    - Pure Node.js zero-dependency **`.synctex.gz` parser** + fuzzy `.tex` fallback (`Ctrl + Double-Click` PDF or click `</> LaTeX`) opens native side-by-side **LaTeX + PDF** editing, auto-loads `.tex` equations into MathLive, and writes edits back atomically (`Ctrl+Z` undoable while preserving `\label{...}`).
+    - Pure Node.js zero-dependency **`.synctex.gz` parser** (full `pdflatex` / `xelatex` / `lualatex` hbox tree & `=` shorthand support) + same-column fuzzy `.tex` fallback: press **`Ctrl + Click`** anywhere on the PDF—or simply **plain-click** when a `.tex` editor is open side-by-side / **`</> LaTeX`** Sync is active—to jump directly to the exact `.tex` line, auto-load equations into MathLive, and write edits back atomically (`Ctrl+Z` undoable while preserving `\label{...}`).
   - **Zoom-Invariant & Multi-Page Highlights**: Percentage-based overlays re-attach cleanly on zoom and span across page boundaries (`Pages 2–3`).
   - **Exact DOM Context Anchors**: Captures 80 characters before and after the actual DOM selection range—zero ambiguity even when short phrases repeat multiple times on the same page.
 - **📝 Live Auto-Synced `.review.md` & Two-Way `[x]` Resolution**
@@ -82,8 +87,8 @@ Most PDF extensions either **only translate** (no review workflow) or **mutate/l
 | Dual-Track & Streaming AI Translation | Bubble Mode In-Place Card & Draggable Figure Box (`✓ / Edit / ∑ / </> / ✕`) |
 | :---: | :---: |
 | <img src="./media/screenshots/01-review-and-translate.png" alt="Review and Translate" width="100%" /> | <img src="./media/screenshots/02-ai-streaming-and-pin.png" alt="Bubble Card and Draggable Figure Region Box" width="100%" /> |
-| **Offline MathLive Visual Formula Editor** | **Half-LaTeX / Half-PDF 50/50 SyncTeX Split & Edit Trail** |
-| <img src="./media/screenshots/03-markdown-two-way-sync.png" alt="MathLive Visual Formula Editor" width="100%" /> | <img src="./media/screenshots/05-latex-half-split.png" alt="Half-LaTeX Half-PDF Split Mode" width="100%" /> |
+| **Offline MathLive Visual Formula Editor** | **Click-to-LaTeX SyncTeX 50/50 Split & Auto Edit Trail (`v0.2.1`)** |
+| <img src="./media/screenshots/03-markdown-two-way-sync.png" alt="MathLive Visual Formula Editor" width="100%" /> | <img src="./media/screenshots/05-latex-half-split.png" alt="Click-to-LaTeX SyncTeX 50/50 Split Mode" width="100%" /> |
 | **One-Click Full AI Prompt (PDF Review + LaTeX Audit Trail)** | **Two-Way `[x]` Sync, Local-Only Ollama & Instant `EN \| 中` Switch** |
 | <img src="./media/screenshots/06-ai-prompt-preview.png" alt="Clipboard AI Prompt Preview" width="100%" /> | <img src="./media/screenshots/04-bilingual-en-mode.png" alt="Bilingual EN Mode with LaTeX Edit Trail" width="100%" /> |
 
@@ -99,7 +104,7 @@ Most PDF extensions either **only translate** (no review workflow) or **mutate/l
 - **Cursor / Antigravity / Windsurf / VSCodium**: Search **`PDFReview`** (`xd11012202.pdfreview-ai`) directly in the built-in Open VSX extension panel.
 
 ### Option 2: Offline `.vsix` Package
-Download `pdfreview-ai-0.2.0.vsix` from [GitHub Releases](https://github.com/JackWilson-AI/PDFReview/releases) and install via **Extensions → `...` → Install from VSIX...**.
+Download `pdfreview-ai-0.2.1.vsix` from [GitHub Releases](https://github.com/JackWilson-AI/PDFReview/releases) and install via **Extensions → `...` → Install from VSIX...**.
 
 ---
 
@@ -121,7 +126,8 @@ Click **`⚙ Settings`** in the PDFReview sidebar (or search `pdfreview` in VS C
 
 - `Enter` *(in review note box)*: Save as `🔵 Modify` (or `📌 Pin`); `Shift + Enter` inserts a newline
 - `Alt + 1 / 2 / 3 / 4` *(in review note box)*: Submit `🔴 Delete` / `🔵 Modify` / `🟢 Insert` / `🟡 Question`
-- `Ctrl + Double-Click` *(anywhere on PDF)*: Jump directly to the exact `.tex` line / equation / figure in native Half-LaTeX / Half-PDF split mode
+- `Ctrl + Click` (`Cmd + Click`) *(anywhere on PDF)*: Jump directly to the exact `.tex` line / equation / figure in native Half-LaTeX / Half-PDF split mode
+- Plain Single-Click *(when `.tex` is open side-by-side or `</> LaTeX` Sync is active)*: Automatically navigate the side-by-side `.tex` editor to the exact clicked line (configurable via `pdfreview.synctex.clickJump`)
 - `Ctrl + S` (`Cmd + S`): Sync `.review.md` and copy the AI agent prompt to clipboard
 - `Esc`: Exit Box/Pin mode, close Popover / MathLive modal / floating bubble
 
@@ -134,15 +140,15 @@ Zero external runtime npm dependencies—requires only Node.js (`>= 18`):
 ```bash
 git clone https://github.com/JackWilson-AI/PDFReview.git
 cd PDFReview
-npm test       # Run built-in node:test suite
-npm run package # Build pdfreview-ai-0.1.0.vsix
+npm test        # Run built-in node:test suite
+npm run package # Build pdfreview-ai-0.2.1.vsix
 ```
 
 ---
 
 ## Sister Project & Ecosystem
 
-Reviewing **Markdown** documents with inline redlining and formal math verification (`SymPy` / `Z3` / `Lean 4`)? Check out our sister extension **[MarkReview](https://github.com/JackWilson-AI/MarkReview)** (`xd11012202.markreview-ai`)!
+Reviewing **Markdown** documents with inline redlining, vector preview zoom (`− 100% +` & `Ctrl+Wheel`), and formal math verification (`SymPy` / `Z3` / `Lean 4`)? Check out our sister extension **[MarkReview](https://github.com/JackWilson-AI/MarkReview)** (`xd11012202.markreview-ai`)!
 
 ## Co-Creation & Contributors
 

@@ -88,6 +88,8 @@ teamcity auth login
 
 Scripts and desktop apps can sign in through the browser without a terminal: `teamcity auth login --server <url> --web --json` never prompts and prints the authorization URL as a JSON line.
 
+Long-running commands and prompts report their status with [OSC 7501](https://www.superlogical.com/rex/docs/build/program-status), so supporting terminals such as Rex show when work finishes or needs input. Reports are suppressed for JSON output and CI.
+
 Then:
 
 ```bash
@@ -119,6 +121,8 @@ Every command takes `--json` or `--plain` for [scripting](https://www.jetbrains.
 For a queued run, `teamcity run view <id>` reports agent and cloud-image compatibility, including unmet requirements, when the server supports it. Large pools are summarized; use `--json` and read `.compatibility` for every entry.
 
 `teamcity run download` writes only inside `--output`, and a failed or incomplete transfer leaves existing files untouched.
+
+`agent exec` reports remote command failures and incomplete execution. Run commands that exit their shell inside a child shell, for example `teamcity agent exec 1 "sh -c 'exit 0'"`.
 
 ## Commands
 

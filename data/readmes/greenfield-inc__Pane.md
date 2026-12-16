@@ -8,6 +8,10 @@
   <strong>Your coding agents do the work. You make the decisions, from anywhere.</strong>
 </p>
 
+<p align="center">
+  <sub>The open-source AI agent manager. Run any coding agent, on any OS, from desktop or phone.</sub>
+</p>
+
 <div align="center">
 
 <a href="https://runpane.com/api/download?version=latest&amp;platform=mac&amp;arch=arm64&amp;format=dmg&amp;source=gh-readme"><img src="https://img.shields.io/badge/Download_for_macOS-000?style=for-the-badge&logo=apple&logoColor=white" height="40" alt="Download for macOS (Apple Silicon)"></a>
@@ -50,7 +54,7 @@ irm https://runpane.com/install.ps1 | iex
 <div align="center">
 
 <a href="https://runpane.com" title="Click on this image to see more themes and demo">
-  <img src="assets/readme-remote-pane.png" alt="Pane desktop app and Remote Pane mobile browser app" title="Pane desktop app and Remote Pane mobile browser app" width="100%">
+  <img src="assets/readme-remote-pane.png" alt="Pane on a Mac: a Session asks which dark mode to ship, with both looks open in Pane's browser. The same question is open in Pane's iPhone app and on an Apple Watch." title="Pane on desktop, phone and watch" width="100%">
 </a>
 
 [![AGPL-3.0 License](https://img.shields.io/badge/License-AGPL--3.0-555555.svg?labelColor=333333&color=666666)](./LICENSE)
@@ -73,6 +77,13 @@ irm https://runpane.com/install.ps1 | iex
 - **Get a second opinion.** An agent can ask a different agent or model one question and get the answer back.
 - **Keep API keys out of the chat.** An agent asks for a key on a masked card, and [Pane hands it to the command](docs/PANE_SECRETS.md) that needs it. It works with 1Password too.
 - **Review and ship in the same window.** Read the diff, then commit, rebase and merge from the keyboard.
+
+<p align="center">
+  <img src="assets/readme-devices.png" alt="Pane on a foldable phone with Approvals beside the sidebar, iPhone home-screen widgets, an Apple Watch asking to approve a push, and a question on Even G2 and Glassly glasses" title="Pane on your foldable, home screen, wrist and glasses" width="100%">
+</p>
+<p align="center">
+  <sub>Two columns on a foldable, widgets on iPhone and Android, approvals on Apple Watch, and your agents' questions on Even G2 and Glassly glasses.</sub>
+</p>
 
 Agents can start other agents, open Panes, use browser tabs, ask you a question, and commit and push, through the [`runpane` command](#agent-operable-cli) and an [MCP server](docs/PANE_MCP.md).
 
@@ -124,7 +135,7 @@ Each of these is a small thing. Together they compound fast.
 | **Pane Workspaces** | Let an agent on one of your machines read files, run commands, and drive Pane on another over Pane's relay, Tailscale or SSH. Hand off a task with its branch and a written note; a handoff to the same agent continues your own session there. | [Workspaces](#pane-workspaces) · [Handoff](#hand-off-a-task) |
 | **Agent-Operable CLI** | Pane ships with `runpane agent-context`, `runpane repos add`, and `runpane panes create`, so a coding agent can discover Pane's command schema, register a repo, open a Pane for each new issue, and add agent tabs to existing Panes for review and fixes (one Pane per feature). The same commands are available as MCP tools, and Claude can also get them, with Pane's skills, from the [Pane Claude plugin](claude-plugin/README.md). | [Contract](docs/RUNPANE_CLI_CONTRACT.md) · [MCP](docs/PANE_MCP.md) |
 | **Open in Pane links** | Put a button on a web page, in docs or in a chat message that starts Claude, Codex or another agent on your prompt in Pane. The person sees the prompt and presses Start; without Pane installed, the link offers the download. Build one with `runpane links create --prompt "..." --web` or **Create Open in Pane link…** in the Command Palette. | [Open in Pane links](docs/OPEN_IN_PANE_LINKS.md) |
-| **Approvals** | Agents ask you through the `notify` MCP tool instead of waiting in their terminal. Inside Pane, an Approvals row in the sidebar opens everything that waits on you, newest first, or by Session or project, beside that Session's live tabs; in the background, a system notification and the app badge tell you, or turn on floating cards to answer over other apps. ⌃⇧Space answers the whole queue by keyboard. In a Session, workers relay to their orchestrator, which posts for them. A Pane desktop shows the questions of every machine it has saved, and your phone gets an alert. | [Approvals](docs/PANE_NOTIFY.md) |
+| **Approvals** | Agents ask you through the `notify` MCP tool instead of waiting in their terminal. Inside Pane, an Approvals row in the sidebar opens everything that waits on you, newest first, or by Session or project, beside that Session's live tabs; in the background, a system notification and the app badge tell you, or turn on the approvals shelf to answer over other apps. ⌃⇧Space opens the next approval by keyboard. In a Session, workers relay to their orchestrator, which posts for them. A Pane desktop shows the questions of every machine it has saved, and your phone gets an alert. | [Approvals](docs/PANE_NOTIFY.md) |
 | **Pane secrets** | An agent asks you for an API key on a masked card, then runs its command with `runpane secrets exec`. The card keeps the value out of the chat, and Pane hands it to the command. Secrets are shared by every agent and synced to every machine you have saved, and Project Settings variables can point at them. | [Pane secrets](docs/PANE_SECRETS.md) |
 | **Game controllers** | Drive Pane on desktop or the phone with an Xbox, PlayStation or Switch-style pad: the stick moves a focus ring, + opens the next thing that needs you, holding R2 dictates into the box, and Y sends. Letters follow what is printed on your pad. | [Game controllers](docs/CONTROLLERS.md) |
 | **Pane on Even G2 glasses** | See every Notify card from all your computers on Even Realities G2 glasses, answer with the R1 ring or your voice, and open any Pane's live terminal to read it and dictate into it. Pair once from the Pane phone app. | [Even G2 glasses](docs/EVEN_G2_GLASSES.md) |

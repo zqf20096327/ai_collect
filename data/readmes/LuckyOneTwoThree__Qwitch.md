@@ -54,7 +54,7 @@ Qwitch 把多工具账号资产、本地多协议网关与 Agent 配置接入收
 
 - **账号库**：账号、AES-256-GCM 加密凭据、额度快照、用量统计与操作日志存于本机 SQLite；主密钥优先放系统钥匙串，支持加密备份与跨机迁移。
 - **本地网关**：只监听 `127.0.0.1:8187`（默认关闭），在 OpenAI Chat / Responses / Anthropic Messages 之间双向互转，按号池规则选号转发并具备长流保活；每个 Agent 独立令牌，同工具内选号、不跨工具顶替、不偷换模型。
-- **Agent 接入**：直接写入内置桌面/CLI 客户端（Claude Code CLI、Codex、OpenCode、Claude Desktop、DeepSeek Harness、MiMo Code、MiniMax Code、ZCode）的配置，并支持声明式入口插件（如 Zed、Qoder），改前加密备份、落盘自检、可一键还原。
+- **Agent 接入**：直接写入内置桌面/CLI 客户端（Claude Code CLI、Codex、OpenCode、Claude Desktop、DeepSeek Harness、MiMo Code、MiniMax Code、ZCode、Hermes Agent）的配置，并支持声明式入口插件（如 Zed、Qoder），改前加密备份、落盘自检、可一键还原。
 - **插件架构 V2**：内置订阅工具与内置 Agent 接入统一走插件清单与同一兼容引擎，可在插件中心按需添加、停用、移除与排序；支持导入目录 / `.zip` / 声明式 `.json` 外部插件，默认不加载。
 
 适合同时使用多个 AI 工具、多个账号或多个桌面/CLI Agent 的人；如果只用一个账号、一个官方客户端，帮助不大。Qwitch 不做云端同步、团队共享、远程网关或批量注册，也不绕过平台计费与限制。
@@ -95,7 +95,7 @@ Qwitch 把多工具账号资产、本地多协议网关与 Agent 配置接入收
 ### 本地网关与号池
 
 - **三协议互转**：OpenAI Chat / Responses / Anthropic Messages，支持流式、多模态视觉与工具调用。
-- **10 个内置订阅工具**：全部走 Rust 原生上游协议，不经过第三方桥接（Claude Pro/Max 默认合规模式不入池代理）。
+- **11 个内置订阅工具**：全部走 Rust 原生上游协议，不经过第三方桥接（Claude Pro/Max 默认合规模式不入池代理）。
 - **号池**：同工具多账号按主备顺序、剩余额度或轮询选择；同一会话优先留在同一账号，复用上游 Prompt Cache。
 - **故障转移**：429 冷却换号、401 单飞刷新凭据并写回加密库、502/503 透传上游错误摘要；可配置通用 API Key 兜底。
 - **长流稳定与企业网络**：所有流式上游禁用总超时，启用 TCP keepalive 与 180 秒首包/空闲超时，并每 15 秒向下游发送 SSE 保活帧（Anthropic `event: ping` / OpenAI `: keep-alive`）；自动展开底层断链错误链并脱敏凭据；支持 `SSL_CERT_FILE` / `CURL_CA_BUNDLE` 自定义企业 CA 证书。
@@ -114,7 +114,7 @@ Qwitch 把多工具账号资产、本地多协议网关与 Agent 配置接入收
 
 - **模型方案**：按工具勾选模型、设默认与主备顺序，一套方案可跨订阅复制 / 同步。
 - **真实模型目录**：自动探测上游模型（实时与本地缓存），标注来源，可按「已勾选 / 免费低倍率 / 主力旗舰」筛选；多档位上下文窗口会区分展示并写入配置。
-- **安全写入**：改前显示差异、加密备份；支持漂移检测、一键修复、解绑还原与强制清除。还原会清理 Claude 非法 `deploymentMode`、DSH 悬空默认模型，按版本写 OpenCode 的 `provider` / `providers`，并保留 Claude Code / MiniMax Code 原有权限与 YAML 锚点。
+- **安全写入**：改前显示差异、加密备份；支持漂移检测、一键修复、解绑还原与强制清除。还原会清理 Claude 非法 `deploymentMode`、DSH 悬空默认模型，按版本写 OpenCode 的 `provider` / `providers`，并保留 Claude Code / MiniMax Code 原有权限与 YAML 锚点；Hermes Agent 采用外科式还原，只删 `providers.qwitch` 并保留其它 provider、注释与用户后续编辑。
 - **生效跟踪**：记录写入时的运行进程，客户端重启后「待重启生效」自动转为已生效。
 - **兼容徽章**：每个工具显示兼容 / 降级可用 / 不兼容，跨协议降级一目了然。
 - 修改网关端口后可一键重启正在运行的客户端；未安装的客户端不显示重启按钮。
@@ -221,6 +221,7 @@ Qwitch 把多工具账号资产、本地多协议网关与 Agent 配置接入收
 | **Claude Pro / Max（合规模式）** | 5h / 7d 滑动窗口额度 | 隔离临时目录 `claude auth login` / 本机凭据或 macOS Keychain / Token | 支持（本地 Claude Code 凭据，切前只读回吸） | 限制（合规模式：默认不入池代理） |
 | **Trae CN** | 额度与套餐；每日签到 Credits | 内置网页登录 / 本机读取 / Token | 支持 | 支持 |
 | **WorkBuddy** | 签到状态；每日签到与积分领取 | 内置登录 / 本机凭据 / Token | 支持 | 支持 |
+| **WorkBuddy AI（国际版）** | 签到状态；每日签到与积分领取 | 内置登录 / 本机凭据 / Token | 支持 | 支持 |
 | **Qoder CN** | 活动 Credits；一键领取 | 本机读取 / 内置 OAuth（PKCE）授权 / PAT | 支持 | 支持 |
 | **MiniMax Code CN** | 积分水位；每日签到 | 本机读取 / 内置设备码授权 / Token | 支持 | 支持 |
 | **LobsterAI（有道龙虾）** | 积分水位；每日签到 | 内置 OAuth 授权 / 本机读取 / Token | 支持 | 支持 |
@@ -230,7 +231,7 @@ Qwitch 把多工具账号资产、本地多协议网关与 Agent 配置接入收
 
 说明：
 
-- 10 个内置订阅工具均以 **Rust 原生协议**实现，并在插件中心与 Agent 接入统一走插件清单，可按需启停或裁剪。
+- 11 个内置订阅工具均以 **Rust 原生协议**实现，并在插件中心与 Agent 接入统一走插件清单，可按需启停或裁剪。
 - **Claude Pro / Max（合规模式）**：为尊重 Anthropic 消费级服务条款并降低封号风险，`claude_sub` 刻意限制为 5h/7d 额度监控与本地 Claude Code 凭据切换，不开放跨工具 OAuth 网关代理。
 - **豆包工作**：原生 HTTP/SSE 上游，支持流式 / 非流式与临时会话清理；切号需先「关联本机」（保存整份 profile 快照），只写 Cookie 不足以进入登录态。
 - **码道 CodeArts**：华为云签名上游，支持 `USER_LOGIN` 每日签到；本机只读凭据可直接参与调度且不消耗一次性 `refreshToken`；macOS 支持双向切号并自动回吸轮换令牌。
@@ -245,7 +246,7 @@ Qwitch 把多工具账号资产、本地多协议网关与 Agent 配置接入收
 
 ### 接入的 Agent
 
-Qwitch 内置 **8 个桌面 / CLI 客户端**配置写入，同时在 [`qwitch-plugins/`](qwitch-plugins/) 提供声明式入口插件（如 Zed、Qoder），并提供主流 IDE / 终端的通用端点一键复制模板。
+Qwitch 为内置桌面 / CLI 客户端直接写入配置，同时在 [`qwitch-plugins/`](qwitch-plugins/) 提供声明式入口插件（如 Zed、Qoder），并提供主流 IDE / 终端的通用端点一键复制模板。
 
 | Agent | 接口 | Qwitch 会做什么 |
 | --- | --- | --- |
@@ -257,6 +258,7 @@ Qwitch 内置 **8 个桌面 / CLI 客户端**配置写入，同时在 [`qwitch-p
 | **MiMo Code** | OpenAI Chat | 写入 `~/.config/mimocode/mimocode.jsonc`，重启后生效。 |
 | **MiniMax Code（mcode CLI）** | OpenAI Chat | 写入 `~/.minimax/config.yaml`（或 `$MINIMAX_HOME/config.yaml`）中受管的 `custom_provider.qwitch` 段与 `defaultModel`，保留原有 provider 与 YAML 锚点，重启后生效。 |
 | **ZCode** | Anthropic Messages | 写入 `~/.zcode/v2/config.json` 与 `provider_config.json`，重启后生效。 |
+| **Hermes Agent** | OpenAI Chat | 写入 `~/.hermes/config.yaml`（或 `$HERMES_HOME/config.yaml`）的 `providers.qwitch` 与主 `model` 路由，并同步已存在的命名 profile 配置；保留注释、其它 provider 与 `_config_version`，重启后生效。 |
 | **Zed / Qoder（声明式插件）** | OpenAI Chat | 在 [`qwitch-plugins/ingress/`](qwitch-plugins/ingress/) 提供声明式入口插件，安装后可直接接入 Zed / Qoder。 |
 | **通用端点** | OpenAI / Anthropic | 提供 **Shell Env**、**Cline / Roo / Kilo**、**Cursor / Windsurf** 一键复制模板，供任意兼容客户端使用。 |
 
@@ -277,6 +279,7 @@ Qwitch 内置 **8 个桌面 / CLI 客户端**配置写入，同时在 [`qwitch-p
 | MiMo Code | `~/.config/mimocode/mimocode.jsonc` |
 | MiniMax Code | `~/.minimax/config.yaml`（或 `$MINIMAX_HOME/config.yaml`） |
 | ZCode | `~/.zcode/v2/config.json` + `~/.zcode/v2/provider_config.json` |
+| Hermes Agent | `~/.hermes/config.yaml`（或 `$HERMES_HOME/config.yaml`）+ `profiles/*/config.yaml` |
 
 </details>
 
@@ -352,7 +355,7 @@ xattr -dr com.apple.quarantine /Applications/Qwitch.app
 <details>
 <summary><b>修改网关端口后，已经打开的 Agent 怎么生效</b></summary>
 
-修改端口时，Qwitch 会检测端口占用、重启网关，并重新写入所有已挂载 Agent 的配置。Claude、Codex、MiMo Code、ZCode 这类启动时读取配置的客户端，可以在「设置与环境 → 客户端环境」里确认一键批量重启，也可以回到「Agent 接入与调度」单独重启某个客户端；Claude Code CLI 在下次启动命令时自动生效。
+修改端口时，Qwitch 会检测端口占用、重启网关，并重新写入所有已挂载 Agent 的配置。Claude、Codex、MiMo Code、ZCode、Hermes Agent 这类启动时读取配置的客户端，可以在「设置与环境 → 客户端环境」里确认一键批量重启，也可以回到「Agent 接入与调度」单独重启某个客户端；Claude Code CLI 在下次启动命令时自动生效。
 
 </details>
 
@@ -413,7 +416,7 @@ Qwitch/
 ├─ src-tauri/                # Rust 后端
 │  └─ src/
 │     ├─ commands/           # Tauri IPC 命令（accounts / api_providers / plugins / pools / backup / usage / oauth / settings ...）
-│     ├─ providers/          # 10 个内置订阅工具统一封装（manifest / adapter / egress / discoverer / paths）
+│     ├─ providers/          # 11 个内置订阅工具统一封装（manifest / adapter / egress / discoverer / paths）
 │     ├─ gateway/            # 本地多协议网关（ir.rs 三协议 IR / scheduler.rs / textcalls.rs / 长流保活）
 │     ├─ plugins/            # 插件架构 V2：清单 / 注册表 / 兼容引擎 / 安装器 / subprocess & daemon 宿主
 │     ├─ agent_wiring/       # 内置 Agent 挂载门面（实现位于 plugins/ingress，按需探测、事务写入、备份还原与漂移检测）

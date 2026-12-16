@@ -4,14 +4,17 @@
 
 # 🪶 Feather Wand
 
+**No API key needed to start: 10 free messages + offline Extract this, Parameterize this & Workload Designer**
+
 **AI-powered assistant for Apache JMeter**
 
 [![Release](https://img.shields.io/github/v/release/QAInsights/jmeter-ai?logo=github&style=flat-square)](https://github.com/QAInsights/jmeter-ai/releases)
+[![Downloads](https://img.shields.io/github/downloads/QAInsights/jmeter-ai/total?logo=github&style=flat-square&label=downloads)](https://github.com/QAInsights/jmeter-ai/releases)
 [![PerfAtlas](https://img.shields.io/badge/PerfAtlas-View_Plugin-b0d600?logo=apachejmeter&logoColor=white&style=flat-square)](https://plugins.jmeter.ai/plugin/feather-wand-jmeter-ai-agent/)
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/QAInsights/jmeter-ai?style=flat-square&logo=github)](https://github.com/QAInsights/jmeter-ai)
 
-[Features](#-features) · [Install](#-installation) · [Configure](#-configuration) · [Commands](#-special-commands) · [Changelog](https://github.com/QAInsights/jmeter-ai/releases)
+[Features](#-features) · [Install](#-installation) · [Configure](#%EF%B8%8F-configuration) · [Commands](#-special-commands) · [Changelog](https://github.com/QAInsights/jmeter-ai/releases)
 
 </div>
 
@@ -19,7 +22,7 @@
   
 > 🤩 Show off your project in this [Feather Wand showcase](https://github.com/QAInsights/featherwand-showcase).  
 
-> 🔒 **Anonymous usage telemetry:** starting with v3.8.6, Feather Wand sends one anonymous ping per day so we can see how many people use it and which features matter. No prompts, keys, or test plan content ever leave your machine. [See what is collected and how to turn it off](#-privacy-and-telemetry).
+> 🔒 **Anonymous usage telemetry:** starting with v3.8.6, Feather Wand sends one anonymous ping per day so we can see how many people use it and which features matter. The telemetry ping never includes prompts, keys, or test plan content. [See what is collected and how to turn it off](#-privacy-and-telemetry).
 
 <div align="center">
 
@@ -37,7 +40,8 @@
 
 - [Features](#-features)
 - [Installation](#-installation)
-- [Configuration](#-configuration)
+- [Configuration](#%EF%B8%8F-configuration)
+- [Configuration reference](docs/configuration.md)
 - [Corporate LLM gateways](#corporate-llm-gateways)
 - [ChatGPT / Codex subscriptions](#-using-feather-wand-with-chatgpt--codex)
 - [Claude Code subscriptions](#-using-feather-wand-with-claude-code)
@@ -53,10 +57,10 @@
 - [Response Chime](#-response-chime)
 - [Pets](#-pets)
 - [AI CLI Terminal](#-multi-ai-cli-terminal)
-- [API Setup](#-api-configuration)
+- [API Setup](#%EF%B8%8F-api-configuration)
 - [Privacy and telemetry](#-privacy-and-telemetry)
 - [Roadmap & Issues](#-report-issues)
-- [Disclaimer](#-disclaimer-and-best-practices)
+- [Disclaimer](#%EF%B8%8F-disclaimer)
 
 ---
 
@@ -88,8 +92,34 @@
 
 ## 📥 Installation
 
+**No API key needed to start: 10 free messages + offline Extract this, Parameterize this & Workload Designer**
+
+Install Feather Wand, then open it from the JMeter toolbar and send your first message with [Feather Wand Free](#feather-wand-free).
+
 **Requirements:** Apache JMeter 5.6.3+ running on Java 17 or newer. Feather Wand is compiled for Java 17 (class version 61), although JMeter itself runs on Java 8+. On Java 8 or 11, JMeter cannot load the plugin and its toolbar button will not appear.
 Check with `java -version` or in JMeter's `jmeter.log`.
+
+### One-Command Installer *(No Plugins Manager needed)*
+
+Detects `$JMETER_HOME`, checks Java 17+, downloads and SHA-256-verifies the latest JAR into `lib/ext/`, and prints the launch command:
+
+**macOS / Linux:**
+
+```sh
+curl -fsSL https://jmeter.ai/install.sh | sh
+```
+
+**Windows (PowerShell):**
+
+```powershell
+irm https://jmeter.ai/install.ps1 | iex
+```
+
+To target a specific JMeter directory or release version:
+
+```sh
+curl -fsSL https://jmeter.ai/install.sh | JMETER_HOME=/path/to/apache-jmeter-5.6.3 FEATHER_WAND_VERSION=4.0.6 sh
+```
 
 ### Plugins Manager *(Recommended)*
 
@@ -101,27 +131,19 @@ Check with `java -version` or in JMeter's `jmeter.log`.
 5. Select it → Apply Changes and Restart JMeter
 ```
 
-### Manual Installation
-
-```text
-1. Download the latest JAR from Releases
-2. Drop it into JMeter's lib/ext directory
-3. Start or restart JMeter, then connect a provider as described below
-```
-
-See [Releases](https://github.com/QAInsights/jmeter-ai/releases) for the latest JAR.
-
-### Run your test plans headless in CI
-
-Feather Wand works in the JMeter GUI. To run the plans it builds in CI or on a load generator, use the [qainsights/jmeter](https://hub.docker.com/r/qainsights/jmeter) Docker image (multi-arch, Java 21, plugins installed at startup with `JMETER_PLUGINS`) or the [PerfAction](https://github.com/marketplace/actions/perfaction-for-jmeter) GitHub Action:
+With Plugins Manager installed, run from your JMeter directory on macOS or Linux:
 
 ```bash
-docker run --rm -v "$PWD:/jmeter" qainsights/jmeter:5.6.3 -n -t test-plan.jmx -l results.jtl -e -o report
+bin/PluginsManagerCMD.sh install feather-wand-jmeter-ai-agent
 ```
 
-## ⚙️ Configuration
+On Windows, run `bin\PluginsManagerCMD.bat install feather-wand-jmeter-ai-agent`.
 
-To turn off Feather Wand's activity animations while keeping the status outlines visible, toggle **⋯ → Preferences → Reduce motion** or set `jmeter.ai.ui.reduce_motion=true` in JMeter's `user.properties` and restart JMeter.
+### Manual Installation
+
+1. Download the latest JAR from [Releases](https://github.com/QAInsights/jmeter-ai/releases).
+2. Drop it into JMeter's `lib/ext` directory.
+3. Start or restart JMeter, open Feather Wand from the toolbar, and send a message with [Feather Wand Free](#feather-wand-free). No API key required.
 
 ### Feather Wand Free
 
@@ -149,6 +171,16 @@ Set `jmeter.ai.starter.enabled=false` in JMeter's `bin/user.properties` to disab
 Free entirely. `jmeter.ai.starter.url` overrides the OpenAI-compatible base URL
 (default `https://telemetry.jmeter.ai/v1/starter`). Restart after changing properties.
 
+### Run your test plans headless in CI
+
+Feather Wand works in the JMeter GUI. To run the plans it builds in CI or on a load generator, use the [qainsights/jmeter](https://hub.docker.com/r/qainsights/jmeter) Docker image (multi-arch, Java 21, plugins installed at startup with `JMETER_PLUGINS`) or the [PerfAction](https://github.com/marketplace/actions/perfaction-for-jmeter) GitHub Action:
+
+```bash
+docker run --rm -v "$PWD:/jmeter" qainsights/jmeter:5.6.3 -n -t test-plan.jmx -l results.jtl -e -o report
+```
+
+## ⚙️ Configuration
+
 **Prefer your own provider?** Connect a provider in JMeter:
 
 1. Install the plugin using one of the methods above, then open Feather Wand with the toolbar wand button, **Ctrl+Shift+A** (**⌘⇧A** on macOS), or **Run → AI**.
@@ -160,6 +192,10 @@ Free entirely. `jmeter.ai.starter.url` overrides the OpenAI-compatible base URL
 5. Pick a model and use Chat immediately, with no restart needed. Agent Mode requires a supported provider; Ollama, AWS Bedrock, and Apple on-device are chat-only. Settings are saved to JMeter's `bin/user.properties` for you (or your configured `user.properties` path).
 
 The JSR223 refactor menu picks up a new provider after a JMeter restart. Smart routing can also be configured in this dialog. Common live preferences (**Stream responses**, **Confirm destructive agent actions**, **Restore last chat on open**, and **Response chime**) are also available directly from the **⋮ → Preferences** menu.
+
+To turn off Feather Wand's activity animations while keeping the status outlines visible, toggle **⋯ → Preferences → Reduce motion** or set `jmeter.ai.ui.reduce_motion=true` in JMeter's `user.properties` and restart JMeter.
+
+Chat exports (HTML and Markdown) and Fix Report files and copies include “Generated with Feather Wand — jmeter.ai” by default. To omit it from new exports and anything copied with the Fix Report dialog’s **Copy** button, set `jmeter.ai.share.attribution.enabled=false` in JMeter’s `bin/user.properties` and restart JMeter. Existing files are not rewritten.
 
 Under **⋯ → Preferences → Message delivery**, choose **Queue messages** (default)
 to send follow-ups one at a time in the order you submitted them, or **Wait for
@@ -188,7 +224,7 @@ jmeter.ai.service.type=anthropic
 anthropic.api.key=YOUR_ANTHROPIC_API_KEY
 ```
 
-That is all Feather Wand needs; every other setting has a default. [`jmeter-ai-sample.properties`](jmeter-ai-sample.properties) is the full reference: copy only the settings you want to change from it into `user.properties` (or `jmeter.properties`). The tables below list each setting and its default.
+That's all you need for this provider; other settings have defaults. See the [configuration reference](docs/configuration.md) for property names and defaults. Copy only the settings you want to change from [`jmeter-ai-sample.properties`](jmeter-ai-sample.properties) into `user.properties` (or `jmeter.properties`).
 
 ### Welcome screen
 
@@ -196,259 +232,11 @@ The welcome screen includes use-case cards. Prompt cards fill the message box wi
 
 ### General Settings
 
-| Property | Description | Default |
-|----------|-------------|---------|
-| `jmeter.ai.streaming.enabled` | Stream AI responses token-by-token | `true` |
-| `jmeter.ai.response.chime` | Play a chime when AI finishes | `false` |
-| `jmeter.ai.refactoring.enabled` | Enable JSR223 editor AI refactoring | `true` |
-| `jmeter.ai.extract.enabled` | Add **Extract this** to the right-click menu of View Results Tree responses | `true` |
-| `jmeter.ai.param.enabled` | Enable the tree **Parameterize this** menu and `@param` command | `true` |
-| `jmeter.ai.service.type` | Default AI service for refactoring (`anthropic`, `openai`, `ollama`, `deepseek`, `apple`, and others) | `anthropic` |
-| `jmeter.ai.cli.max.history.size` | Conversation entries replayed with each one-shot Codex/Claude Code/OpenCode chat request | `10` |
-| `jmeter.ai.dev.menu` | Show the [AI Dev tool items](#dev-menu-items) under the Run menu | `false` |
+Customize streaming, notification sounds, JSR223 refactoring, offline tools, and developer menus. See [General settings](docs/configuration.md#general-settings) for property names and defaults.
 
 ### AI Service Settings
 
-<details>
-<summary><b>Anthropic (Claude)</b></summary>
-
-| Property | Description | Default |
-|----------|-------------|---------|
-| `anthropic.api.key` | Claude API key | **Required** (optional behind a gateway that authenticates via headers) |
-| `anthropic.base.url` | Endpoint speaking the Anthropic `/v1/messages` format; point this at a [corporate gateway](#corporate-llm-gateways) | `https://api.anthropic.com` |
-| `anthropic.extra.headers` | Extra request headers, `;`-separated `name=value` pairs | *(empty)* |
-| `anthropic.max.retries` | Automatic SDK retries on 429/5xx; set `0` behind a [quota-limited gateway](#token-quotas-and-429-errors) | `2` |
-| `anthropic.models` | Explicit model list (comma-separated) for gateways that don't expose model listing | *(empty)* |
-| `claude.default.model` | Default model | `claude-sonnet-4-6` |
-| `claude.temperature` | Temperature (0.0-1.0) | `0.5` |
-| `claude.max.tokens` | Max response tokens | `1024` |
-| `claude.max.history.size` | Conversation history size | `10` |
-| `claude.system.prompt` | System prompt | See sample file |
-| `anthropic.log.level` | Logging (`info`/`debug`) | *(empty)* |
-
-</details>
-
-<details>
-<summary><b>OpenAI</b></summary>
-
-| Property | Description | Default |
-|----------|-------------|---------|
-| `openai.api.key` | OpenAI API key | **Required** (optional behind a gateway that authenticates via headers) |
-| `openai.base.url` | Endpoint speaking the OpenAI `/v1/chat/completions` format; point this at a [corporate gateway](#corporate-llm-gateways) | `https://api.openai.com/v1` |
-| `openai.extra.headers` | Extra request headers, `;`-separated `name=value` pairs | *(empty)* |
-| `openai.models` | Explicit model list (comma-separated) for gateways that don't expose `GET /v1/models` | *(empty)* |
-| `openai.max.retries` | Automatic SDK retries on 429/5xx; set `0` behind a [quota-limited gateway](#token-quotas-and-429-errors) | `2` |
-| `openai.default.model` | Default model | `gpt-4o` |
-| `openai.temperature` | Temperature (0.0-1.0) | `0.5` |
-| `openai.max.tokens` | Max response tokens | `1024` |
-| `openai.max.history.size` | Conversation history size | `10` |
-| `openai.system.prompt` | System prompt | See sample file |
-| `openai.log.level` | Logging (`INFO`/`DEBUG`) | *(empty)* |
-
-</details>
-
-<details>
-<summary><b>Apple on-device (macOS)</b></summary>
-
-Apple on-device is available in the chat model picker and for JSR223 Refactor. The Agent option is disabled while Apple on-device is selected, and Apple on-device is not available in Record Mode. It uses Apple's FoundationModels framework locally, so no API key or network inference service is required. The model has an approximately 4K-token context window.
-
-Requirements: macOS 26 or later, Apple silicon, and Apple Intelligence enabled in System Settings. The model appears in the picker only when the helper reports it is available.
-
-| Property | Description | Default |
-|----------|-------------|---------|
-| `apple.enabled` | Enable Apple on-device model discovery | `true` |
-| `apple.fm.helper.path` | Override the bundled native helper executable path | *(bundled helper)* |
-| `apple.max.history.size` | Conversation entries replayed with each request | `6` |
-| `apple.system.prompt` | Instructions sent separately from the conversation | JMeter default |
-| `apple.temperature` | Optional generation temperature | *(system default)* |
-| `apple.max.tokens` | Optional maximum response tokens | *(system default)* |
-| `jmeter.ai.service.type` | Select Apple on-device for JSR223 Refactor | Set to `apple` |
-
-The bundled helper is for macOS arm64. See [`native/apple-fm/README.md`](native/apple-fm/README.md) to rebuild it.
-
-</details>
-
-<details>
-<summary><b>ChatGPT / Codex (CLI-managed account; no plugin API key)</b></summary>
-
-Uses the authentication managed by your local [Codex CLI](https://github.com/openai/codex). It normally uses ChatGPT, but an API key configured inside Codex is also recognized. Feather Wand does not require or inspect `openai.api.key` for this provider. See [Using Feather Wand with ChatGPT / Codex](#-using-feather-wand-with-chatgpt--codex).
-
-| Property | Description | Default |
-|----------|-------------|---------|
-| `jmeter.ai.codex.enabled` | Show the ChatGPT/Codex status and models in the picker after restart | `false` |
-| `jmeter.ai.codex.executable` | Full path to the `codex` binary | *(PATH auto-detect)* |
-| `jmeter.ai.codex.timeout.seconds` | Hard timeout for one `codex exec` request | `120` |
-| `jmeter.ai.codex.login.timeout.seconds` | Timeout for the CLI-owned browser login flow | `300` |
-| `jmeter.ai.codex.models` | Comma-separated raw model ids added beside `codex:default` | *(empty = CLI default only)* |
-| `jmeter.ai.codex.sandbox` | Sandbox passed to `codex exec` (`read-only`, `workspace-write`, or `danger-full-access`) | `read-only` |
-
-</details>
-
-<details>
-<summary><b>Claude Code (CLI-managed account; no plugin API key)</b></summary>
-
-Uses the authentication managed by your local [Claude Code CLI](https://docs.anthropic.com/en/docs/claude-code), including a Claude subscription, Anthropic Console key, or supported cloud credentials. Feather Wand does not require or inspect `anthropic.api.key` for this provider. See [Using Feather Wand with Claude Code](#-using-feather-wand-with-claude-code).
-
-| Property | Description | Default |
-|----------|-------------|---------|
-| `jmeter.ai.claudecode.provider.enabled` | Show the Claude Code status and models in the picker after restart | `false` |
-| `jmeter.ai.claudecode.executable` | Full path to the `claude` binary | *(PATH auto-detect)* |
-| `jmeter.ai.claudecode.timeout.seconds` | Hard timeout for one `claude -p` request | `120` |
-| `jmeter.ai.claudecode.login.timeout.seconds` | Timeout for the CLI-owned browser login flow | `300` |
-| `jmeter.ai.claudecode.models` | Comma-separated raw model ids added beside `claude-code:default` | *(empty = CLI default only)* |
-
-</details>
-
-<details>
-<summary><b>OpenCode CLI (free models or CLI-managed providers)</b></summary>
-
-OpenCode's free models work without signing in. Other providers use credentials managed by OpenCode. Feather Wand does not read or store those credentials.
-
-| Property | Description | Default |
-|----------|-------------|---------|
-| `jmeter.ai.opencode.enabled` | Enable the OpenCode Chat and Agent Mode provider | `false` |
-| `jmeter.ai.opencode.executable` | Full path to the `opencode` binary | *(PATH auto-detect)* |
-| `jmeter.ai.opencode.timeout.seconds` | Hard timeout for one `opencode run` request | `180` |
-| `jmeter.ai.opencode.models` | Comma-separated raw provider/model ids added beside `opencode:default` | *(empty = discovered models plus CLI default)* |
-
-Feather Wand runs OpenCode in an empty temporary directory. File writes, shell, and web tools are denied, as are reads outside that directory. Feather Wand's own JMeter tools do the plan editing. To enable OpenCode without editing properties, open **Connect a provider**, choose **OpenCode**, click **Test connection**, then **Save and connect**. It takes effect immediately without restarting JMeter. As a manual alternative, set `jmeter.ai.opencode.enabled=true` and optionally `jmeter.ai.opencode.executable=/path/to/opencode` in `user.properties`.
-
-> This Chat and Agent Mode provider is separate from `jmeter.ai.terminal.opencode.*`, which controls the interactive terminal tab.
-
-</details>
-
-> These Chat and Agent Mode providers are **not** the `jmeter.ai.terminal.*` integration, which controls the separate interactive terminal tab.
-
-<details>
-<summary><b>Google Gemini</b></summary>
-
-| Property | Description | Default |
-|----------|-------------|---------|
-| `google.api.key` | Google AI API key | **Required** |
-| `google.default.model` | Default model | `gemini-3.5-flash` |
-| `google.temperature` | Temperature (0.0-1.0) | `0.7` |
-| `google.max.tokens` | Max response tokens | `4096` |
-| `google.max.history.size` | Conversation history size | `10` |
-| `google.system.prompt` | System prompt | See sample file |
-
-</details>
-
-<details>
-<summary><b>Ollama (Local)</b></summary>
-
-| Property | Description | Default |
-|----------|-------------|---------|
-| `ollama.host` | Server host | `http://localhost` |
-| `ollama.port` | Server port | `11434` |
-| `ollama.default.model` | Default model | `deepseek-r1:1.5b` |
-| `ollama.temperature` | Temperature (0.0-1.0) | `0.5` |
-| `ollama.max.history.size` | Conversation history size | `10` |
-| `ollama.thinking.mode` | Extended thinking (`ENABLED`/`DISABLED`) | `DISABLED` |
-| `ollama.thinking.level` | Thinking depth (`LOW`/`MEDIUM`/`HIGH`) | `MEDIUM` |
-| `ollama.request.timeout.seconds` | Request timeout | `120` |
-| `ollama.system.prompt` | System prompt | See sample file |
-
-> ⚠️ If `ollama.thinking.mode=ENABLED`, raise `ollama.request.timeout.seconds` to at least `300`.
-
-</details>
-
-<details>
-<summary><b>Grok (xAI)</b></summary>
-
-| Property | Description | Default |
-|----------|-------------|---------|
-| `grok.api.key` | xAI API key | **Required** |
-| `grok.base.url` | Base URL endpoint | `https://api.x.ai/v1` |
-| `grok.default.model` | Default model | `grok-4.5` |
-| `grok.temperature` | Temperature (0.0-1.0) | `0.7` |
-| `grok.max.tokens` | Max response tokens | `4096` |
-| `grok.max.history.size` | Conversation history size | `10` |
-| `grok.system.prompt` | System prompt | See sample file |
-
-</details>
-
-<details>
-<summary><b>OpenRouter</b></summary>
-
-OpenRouter uses its OpenAI-compatible Chat Completions API for Chat and Agent Mode. The key is shared with OpenRouter Decisions. The model picker requests only models advertising tool support, so every listed model can be used with Agent Mode.
-
-| Property | Description | Default |
-|----------|-------------|---------|
-| `openrouter.api.key` | OpenRouter API key, shared with OpenRouter Decisions | **Required** |
-| `openrouter.base.url` | API base URL | `https://openrouter.ai/api/v1` |
-| `openrouter.default.model` | Default model | `anthropic/claude-sonnet-5.5` |
-| `openrouter.temperature` | Temperature | `0.7` |
-| `openrouter.max.tokens` | Maximum response tokens | `4096` |
-| `openrouter.max.history.size` | Conversation history size | `10` |
-| `openrouter.system.prompt` | System prompt | JMeter default |
-| `openrouter.models` | Comma-separated featured model IDs, shown first when available | See sample file |
-
-The model list is fetched from OpenRouter with `supported_parameters=tools`. Featured IDs missing from the live tool-capable catalog are skipped. OpenRouter attribution headers identify requests as JMeter and Feather Wand.
-
-</details>
-
-<details>
-<summary><b>DeepSeek</b></summary>
-
-| Property | Description | Default |
-|----------|-------------|---------|
-| `deepseek.api.key` | DeepSeek API key | **Required** |
-| `deepseek.api.format` | Wire format: `openai` or `anthropic` | `openai` |
-| `deepseek.base.url` | Base URL endpoint; use `https://api.deepseek.com/anthropic` with the `anthropic` format | `https://api.deepseek.com` |
-| `deepseek.default.model` | Default model (`deepseek-chat` or `deepseek-reasoner`) | `deepseek-chat` |
-| `deepseek.temperature` | Temperature (0.0-1.0) | `0.7` |
-| `deepseek.max.tokens` | Max response tokens | `4096` |
-| `deepseek.max.history.size` | Conversation history size | `10` |
-| `deepseek.system.prompt` | System prompt | See sample file |
-
-</details>
-
-<details>
-<summary><b>Meta Muse</b></summary>
-
-| Property | Description | Default |
-|----------|-------------|---------|
-| `meta.api.key` | Meta AI API key | **Required** |
-| `meta.base.url` | Base URL endpoint | `https://api.meta.ai/v1` |
-| `meta.default.model` | Default model | `muse-spark-1.1` |
-| `meta.temperature` | Temperature (0.0-1.0) | `0.7` |
-| `meta.max.tokens` | Max response tokens | `4096` |
-| `meta.max.history.size` | Conversation history size | `10` |
-| `meta.system.prompt` | System prompt | See sample file |
-
-</details>
-
-<details>
-<summary><b>AWS Bedrock</b></summary>
-
-Feather Wand uses Bedrock's standardized **Converse** and **ConverseStream** APIs for chat requests. This provides one request and streaming format across compatible Anthropic, Meta, Mistral, MiniMax, Amazon, and other Bedrock text-generation models instead of requiring a provider-specific payload formatter.
-
-| Property | Description | Default |
-|----------|-------------|---------|
-| `bedrock.api.key` | Bedrock API key (bearer token) | *(empty)* |
-| `bedrock.aws.access.key` | IAM access key; used when no Bedrock API key is set | *(empty)* |
-| `bedrock.aws.secret.key` | IAM secret key | *(empty)* |
-| `bedrock.aws.region` | AWS Region used for discovery and inference | `us-east-1` |
-| `bedrock.default.model` | Default Bedrock model ID or inference profile | `global.anthropic.claude-sonnet-4-6` |
-| `bedrock.model.providers` | Comma-separated provider filter | `Anthropic` |
-| `bedrock.temperature` | Temperature | `0.5` |
-| `bedrock.max.tokens` | Maximum response tokens | `4096` |
-| `bedrock.max.history.size` | Conversation history size | `10` |
-| `bedrock.system.prompt` | System prompt | See sample file |
-
-**Authentication priority:** Bedrock API key, IAM access key and secret key, then the AWS default credential chain. Do not commit credentials to a properties file or source repository.
-
-**Model discovery:** The selector includes active, text-capable foundation models and active system-defined inference profiles matching `bedrock.model.providers`. Inference profiles are checked for agreement, authorization, entitlement, and regional availability before they are shown. Models such as image, embedding, reranking, and speech models are excluded from the chat selector.
-
-**Anthropic access:** Anthropic models may require the Bedrock First-Time Use form, AWS Marketplace permissions, a valid payment method, and an active model agreement. If `get-foundation-model-availability` reports `agreementAvailability=NOT_AVAILABLE`, the model can be visible in AWS discovery but cannot be invoked by the account yet.
-
-**Compatibility:** Chat models must support Bedrock Converse/ConverseStream. Models that only provide embeddings, image generation, audio, video, or other non-chat capabilities require a separate feature flow and cannot be used in this chat panel.
-
-Restart JMeter after changing Bedrock properties or installing a new plugin JAR.
-
-See the [Bedrock Converse API documentation](https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html) and [model access documentation](https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html) for account setup and model availability details.
-
-</details>
+Feather Wand supports API providers, local models, and CLI-managed accounts. See [AI service settings](docs/configuration.md#ai-service-settings) for provider-specific keys, endpoints, models, and defaults.
 
 ### Corporate LLM Gateways
 
@@ -540,43 +328,11 @@ Restart JMeter after changing gateway properties.
 
 ### AI CLI Terminal
 
-| Property | Description | Default |
-|----------|-------------|---------|
-| `jmeter.ai.terminal.claudecode.enabled` | Enable the embedded terminal | `true` |
-| `jmeter.ai.terminal.claudecode.path` | Full path to `claude` binary | *(auto-detect)* |
-| `jmeter.ai.terminal.copilot.enabled` | Enable GitHub Copilot CLI | `false` |
-| `jmeter.ai.terminal.copilot.path` | Full path to `copilot` binary | *(auto-detect)* |
-| `jmeter.ai.terminal.antigravity.enabled` | Enable Antigravity CLI | `false` |
-| `jmeter.ai.terminal.grok.enabled` | Enable Grok CLI | `false` |
-| `jmeter.ai.terminal.codex.enabled` | Enable OpenAI Codex CLI | `false` |
-| `jmeter.ai.terminal.opencode.enabled` | Enable OpenCode CLI | `false` |
-| `jmeter.ai.terminal.<cli>.prompt` | Starter prompt for that CLI (`claudecode`, `copilot`, `antigravity`, `grok`, `codex`, `opencode`) | See sample file |
-| `jmeter.ai.terminal.font.family` | Terminal font family (e.g. `Consolas`, `Noto Sans Mono CJK SC`) | *(auto-detect)* |
-| `jmeter.ai.terminal.font.size` | Terminal font size | `16.0` |
-| `jmeter.ai.terminal.font.cjk.fallback` | Fall back to a CJK-capable font when the selected font cannot display CJK | `true` |
+Configure enabled CLI integrations, paths, starter prompts, and fonts in the [AI CLI Terminal reference](docs/configuration.md#ai-cli-terminal). The reference also lists prerequisite CLIs and installation links.
 
 #### Terminal font & CJK support
 
-The terminal uses the font family you configure. If `jmeter.ai.terminal.font.cjk.fallback=true` and the selected font cannot display CJK characters, the plugin automatically picks the best CJK-capable font installed on your system (`NSimSun`, `SimSun`, `MS Gothic`, `Microsoft YaHei`, `Malgun Gothic`, etc.).
-
-| Use case | Recommended configuration |
-|----------|---------------------------|
-| English / Latin only; keep your Western monospaced font | `jmeter.ai.terminal.font.family=Consolas`<br>`jmeter.ai.terminal.font.size=16.0`<br>`jmeter.ai.terminal.font.cjk.fallback=false` |
-| CJK support; let the plugin pick the best available font | `jmeter.ai.terminal.font.size=16.0`<br>`jmeter.ai.terminal.font.cjk.fallback=true` |
-| CJK support with a specific installed font | `jmeter.ai.terminal.font.family=Noto Sans Mono CJK SC`<br>`jmeter.ai.terminal.font.size=16.0`<br>`jmeter.ai.terminal.font.cjk.fallback=false` |
-
-> ⚠️ When `cjk.fallback=true` with a non-CJK font like `Consolas`, the configured family is overridden because `Consolas` has no CJK glyphs. If you want to force `Consolas`, set `cjk.fallback=false`; CJK will then render as boxes.
-
-**Prerequisite CLIs**
-
-| CLI | Binary | Install Guide |
-|-----|--------|---------------|
-| Claude Code | `claude` | [Docs](https://docs.anthropic.com/en/docs/claude-code) |
-| OpenAI Codex | `codex` | [Repo](https://github.com/openai/codex) |
-| GitHub Copilot | `copilot` | [Docs](https://docs.github.com/en/copilot/how-tos/copilot-cli/cli-getting-started) |
-| OpenCode | `opencode` | [Repo](https://github.com/sst/opencode) |
-| Antigravity | `agy` | [Site](https://www.antigravity.google/product/antigravity-cli) |
-| Grok CLI | `grok` | [Console](https://console.x.ai/) |
+Feather Wand falls back to an installed CJK-capable font by default when the selected font can't display those characters. See [terminal font settings and examples](docs/configuration.md#terminal-font--cjk-support) to customize the font or keep a fixed monospaced family.
 
 ### Custom System Prompts
 
@@ -586,23 +342,13 @@ Each service supports its own `*.system.prompt` property; tweak them in your pro
 
 Used by `find_correlation_candidates` / `apply_correlation`, which replay the plan with 1 thread and 1 iteration and look for dynamic values.
 
-| Property | Description | Default |
-|----------|-------------|---------|
-| `jmeter.ai.correlation.known_tokens` | Token names to detect in cookies, JSON keys, form fields, and URL parameters (comma-separated, case-insensitive) | `JSESSIONID,jsessionid,sessionId,_sourcePage,__fp,_token,csrf,access_token,id_token,code,state,nonce` |
-| `jmeter.ai.correlation.custom.<n>` | Custom pattern as `name::regex`, numbered `1` to `50` | `uuid`, `jwt`, `hex` in the sample file |
-| `jmeter.ai.correlation.exclude_values` | Static values that are never correlated (comma-separated) | `true,false,null,undefined,application/json,text/html,utf-8,en-us` |
-| `jmeter.ai.correlation.min_value_length` | Minimum length for a value to count as dynamic | `3` |
-| `jmeter.ai.correlation.min_entropy` | Minimum entropy (0.0-8.0) for auto-detected values; `0` disables entropy detection | `2.8` |
+See [Correlation settings](docs/configuration.md#correlation-settings) for token names, custom patterns, exclusions, and detection thresholds.
 
 ### Advanced: JVM System Properties
 
 These are read as Java system properties, not from `jmeter.properties` / `user.properties`. Set them in JMeter's `system.properties` or pass them with `-D` (for example `JVM_ARGS="-Djmeter.ai.session.dir=/data/fw-sessions" ./jmeter`).
 
-| Property | Description | Default |
-|----------|-------------|---------|
-| `jmeter.ai.session.dir` | Folder for saved conversations | `~/.jmeter-ai/sessions` |
-| `jmeter.ai.preferences.file` | Model picker pins, recents, and custom model ids | `~/.jmeter-ai/model-selector.json` |
-| `jmeter.ai.record.mcp.command` | Command that starts the Playwright MCP server for [Browser Recording](#-browser-recording) | `npx -y @playwright/mcp@latest` |
+See [JVM system properties](docs/configuration.md#jvm-system-properties) for session storage, model-picker preferences, and the browser recorder command.
 
 ## 🔐 Using Feather Wand with ChatGPT / Codex
 
@@ -864,11 +610,7 @@ Make it pass reports missing dependencies, such as a JDBC pool or a Java Request
 
 Before the first run, Feather Wand shows the HTTP sampler and HTTP Request Defaults hosts and asks for confirmation. Host variables are resolved when their values are available; unresolved placeholders remain literal. Confirmed host sets are remembered only for the current JMeter session. The repair agent cannot remove, disable, or move requests; remove or weaken assertions; add or change scripts (JSR223, BeanShell, or `__groovy`-style functions) or non-HTTP samplers; or change Thread Group settings or variables used in hosts. A result card offers **Keep**, **Undo all**, and JMeter's **Save as** action. Undo all asks before discarding edits made after the fix finished. Automatic backups are saved under `~/.jmeter-ai/fix-backups/`; the newest ten are kept.
 
-| Property | Description | Default |
-| --- | --- | --- |
-| `jmeter.ai.fix.max.rounds` | Maximum repair rounds, clamped from 1 to 10 | `5` |
-| `jmeter.ai.fix.timeout.seconds` | Timeout for each JMeter check, clamped from 10 to 900 seconds | `120` |
-| `jmeter.ai.fix.concurrency.check` | Run the final two-user, two-loop check and repair its failures | `true` |
+See [Make it pass settings](docs/configuration.md#make-it-pass) to change the repair-round limit, timeout, or final concurrency check.
 
 ### Optional Jev Smart Routing
 
@@ -1010,34 +752,7 @@ Feather Wand already talks to more providers than Agent Mode currently supports;
 
 ### Agent Settings
 
-| Property | Description | Default |
-|----------|-------------|---------|
-| `jmeter.ai.agent.enabled` | Enable the agent tool-calling loop (set `false` to keep the Agent option off) | `true` |
-| `jmeter.ai.agent.max.tokens` | Max tokens per agent response | `4096` |
-| `jmeter.ai.agent.max.iterations` | Max reason-act iterations per request | `500` |
-| `jmeter.ai.agent.review.mode` | Default approval mode: `review`, `auto-edits`, or `full-auto` | `review` |
-| `jmeter.ai.typesafe.enabled` | Master switch for TypeSafe/Jev integrations | `false` |
-| `jmeter.ai.typesafe.agent.routing.enabled` | Use Jev to select a focused Agent Mode tool pack | `false` |
-| `jmeter.ai.typesafe.agent.routing.min.confidence` | Minimum confidence for using a focused pack; lower values use all tools | `0.75` |
-| `jmeter.ai.typesafe.agent.routing.expansion.enabled` | Let a focused run ask for more tools via `expand_tools` | `false` |
-| `jmeter.ai.typesafe.agent.routing.expansion.max` | Max tool-set expansions per Agent Mode run | `1` |
-| `jmeter.ai.typesafe.agent.triage.enabled` | Use Jev to classify `get_test_results` failures into root-cause buckets | `false` |
-| `jmeter.ai.typesafe.agent.triage.max.failures` | Max unique failure signatures classified per run | `5` |
-| `typesafe.api.key` | TypeSafe API key; required for Jev routing and triage (without a real key Jev stays off) | *(empty)* |
-| `typesafe.base.url` | TypeSafe API root | `https://api.typesafe.ai` |
-| `typesafe.model` | TypeSafe System One model | `jev-latest` |
-| `typesafe.timeout.seconds` | Routing and triage request timeout (both backends) | `15` |
-| `jmeter.ai.judgment.provider` | Backend for routing and triage: `typesafe` (Jev), `openai` (OpenAI Decisions, uses `openai.api.key`) or `openrouter` (OpenRouter Decisions, uses `openrouter.api.key`) or `ollama` (local embeddings, routing only, no key) | `typesafe` |
-| `jmeter.ai.embeddings.model` | Ollama embedding model when `jmeter.ai.judgment.provider=ollama` | `embeddinggemma` |
-| `jmeter.ai.embeddings.local.model` | Hugging Face ONNX model when `jmeter.ai.judgment.provider=local` | `onnx-community/embeddinggemma-300m-ONNX` |
-| `jmeter.ai.embeddings.local.dir` | Folder for downloaded local models | `~/.jmeter-ai/models` |
-| `jmeter.ai.embeddings.local.download` | Download the local model on first use | `true` |
-| `jmeter.ai.embeddings.local.base.url` | Hugging Face base URL or mirror for the download | `https://huggingface.co` |
-| `jmeter.ai.embeddings.local.threads` | ONNX Runtime CPU threads for the local model | half the cores, at most 4 |
-| `openai.decisions.model` | OpenAI Decisions model when `jmeter.ai.judgment.provider=openai` | `gpt-6-luna` |
-| `openrouter.api.key` | OpenRouter API key; required when `jmeter.ai.judgment.provider=openrouter` (without a real key the backend stays off) | *(empty)* |
-| `openrouter.decisions.model` | OpenRouter Decisions model | `microsoft/microsoft-decision-1` |
-| `openrouter.base.url` | OpenRouter API root, shared with Chat; requests go to the normalized Decisions endpoint | `https://openrouter.ai/api/v1` |
+See [Agent settings](docs/configuration.md#agent-settings) for approval defaults, agent limits, and routing and triage settings.
 
 > 💡 **Undo support**: JMeter's Undo/Redo is disabled by default (`undo.history.size=0`). Add `undo.history.size=50` to `user.properties` and restart JMeter so you can Ctrl+Z agent-made changes. The agent will remind you once if it's off.
 
@@ -1068,4 +783,269 @@ The agent has 24 tools at its disposal. Jev Smart Routing can advertise a focuse
 | `move_element` | Reparents an element to become the last child of a new parent. **Confirmation gated.** |
 | `duplicate_element` | Deep-clones an element's subtree as the next sibling. |
 | `rename_element` | Renames an element (non-destructive; reports the new tree-path id). |
-| `reorder_elem
+| `reorder_element` | Repositions an element among its current siblings by index. |
+| `parameterize_values` | Scans a scope for hard-coded values without changing anything. With selected `{value, variableName}` entries and a CSV filename, writes or appends CSV columns, replaces bounded values and adds or reuses a core CSV Data Set Config. **File writes are confirmation gated.** |
+
+**Run**
+
+| Tool | What it does |
+|------|--------------|
+| `run_test` | Checks readiness, then starts the test with JMeter's normal Start action. |
+| `stop_test` | Stops the running test (`force=true` for immediate shutdown). |
+| `get_test_results` | Runs the plan in a private engine, blocks until completion or timeout, and reports pass/fail counts with failure details. |
+
+Before a plugin-initiated run, `run_test`, `get_test_results`, Make it pass, and Guided First Run check the tree they're about to run without editing it. Missing HTTP destinations (including scoped HTTP Request Defaults), JDBC pools, Module Controller targets, and unloadable Java Request or Backend Listener clients block the run. Messages identify the element and what to fix. Disabled branches are skipped, and unresolved variable references are warnings, not errors. JMeter's own Start button is unchanged.
+
+**Correlation**
+
+| Tool | What it does |
+|------|--------------|
+| `find_correlation_candidates` | Probes the test plan (1 thread/1 loop) and detects dynamic values that need correlation. |
+| `apply_correlation` | Applies selected correlation candidates: adds extractors and rewrites matching values to `${variable}`. **Confirmation gated.** |
+
+**File**
+
+| Tool | What it does |
+|------|--------------|
+| `save_plan` | Saves the test plan to a `.jmx` file. |
+| `open_plan` | Opens a `.jmx` file, replacing the current plan. **Confirmation gated.** |
+| `import_plan_content` | Replaces the current plan with complete JMX text (max 1 MiB, no DOCTYPE); the result is unsaved until `save_plan`. **Confirmation gated.** |
+
+#### Parameterize values through Agent Mode or MCP
+
+`parameterize_values` uses the same deterministic scanner, boundary-aware replacement, CSV writer and rollback as [Parameterize this](#parameterize-this). It makes no AI call itself and needs no provider key. First scan the scope using its id from `get_tree_state`:
+
+```json
+{"element_id":"Test Plan/Users/Login"}
+```
+
+Omitting `values` (or passing an empty array) returns `{dryRun:true,candidates:[...]}` without a confirmation prompt, file writes or plan changes. Each candidate contains `path`, `value`, a suggested `variable`, and `occurrences`. Apply chosen current values using `variableName` for each selection:
+
+```json
+{
+  "element_id": "Test Plan/Users/Login",
+  "values": [{"value": "alice", "variableName": "username"}],
+  "filename": "data/users.csv",
+  "delimiter": ",",
+  "recycle": true,
+  "stopThread": false,
+  "shareMode": "shareMode.all"
+}
+```
+
+`filename` is required for apply. Relative paths resolve against the saved `.jmx` directory; unsaved plans require an absolute path. Defaults are comma, recycle on, stop thread off and all-thread sharing. Other sharing modes are `shareMode.group` and `shareMode.thread`. Names must be valid and unique across existing CSV and User Defined Variables in scope. An enabled matching CSV config directly under the Thread Group is reused, preserving its consumer settings and appending columns to every existing row. Reuse requires matching delimiter and UTF-8 or default encoding. New files, overwrites and appends all use the normal `ToolConfirmationGate` policy. The result lists `variables`, `replacedCount`, the absolute `filePath` and whether reused settings were preserved. Plan changes are undoable when JMeter undo history is enabled; disk changes are not undone by Ctrl+Z.
+
+Codex, Claude Code and OpenCode use the same registry-driven JSON tool protocol, so no client-specific setup is needed for this tool. Jev exposes it in correlation, plan-editing and plan-file packs.
+
+### How It Works
+
+1. You type a request in the chat box (e.g. *"Add an HTTP Request under the Thread Group and set its path to /login"*)
+2. The agent reads the current tree state via `get_tree_state`
+3. It reads the creation requirements with `get_element_schema`
+4. It calls `add_element` with `config: {"HTTPSampler.path": "/login"}`
+5. It verifies the configured element with `get_element_config` and summarizes the change
+
+Use property keys from `get_element_schema` in `add_element.config`. For example, a Response Assertion can use
+`{"Assertion.test_field":"Assertion.response_code","Assertion.test_type":8,"patterns":["200"]}`.
+The agent asks for missing required values instead of inserting a blank element. Rejected configurations do not
+change the tree or its undo history. Existing elements can still be edited with the scalar and list tools.
+
+Each tool call and result is streamed to the chat in real time, so you can follow along. The agent's final answer is replayed token-by-token (gated by `jmeter.ai.streaming.enabled`).
+
+### Safety
+
+- **Plan review**: Interactive Agent Mode stages supported edits before applying them, according to its [approval mode](#plan-review-and-approval-modes). Whole-plan replacements, correlation, and CSV writes still show an **Allow/Deny** impact preview outside Full auto.
+- **Bounded iterations**: The agent stops after `jmeter.ai.agent.max.iterations` (default 500) even if the task isn't complete.
+- **Graceful degradation**: If the agent loop fails (API error, malformed response, etc.), it falls back to a plain-text answer describing what it attempted.
+- **Undo**: All agent mutations fire the same JMeter tree-model events as GUI actions, so they're undoable with Ctrl+Z when `undo.history.size > 0`. After an undo, the agent history is rewritten so the next request reasons about the restored plan.
+
+### Examples
+
+Try these in the chat box with Agent Mode enabled and a Claude, OpenAI, Google Gemini, DeepSeek, Grok, OpenRouter, or Meta Muse model selected:
+
+| Request | What the agent does |
+|---------|-------------------|
+| *Add an HTTP Request under the Thread Group and set its path to /login* | `get_tree_state` → `get_element_schema` → `add_element` with the path in `config` → `get_element_config` |
+| *Disable the second HTTP Request* | `get_tree_state` → `toggle_element` |
+| *Add a Response Assertion that checks for 200* | `get_tree_state` → `get_element_schema` → `add_element` with the assertion field, match mode, and patterns in `config` |
+| *Move the JSON Extractor under the first HTTP Request* | `get_tree_state` → `move_element` (asks confirmation) |
+| *Run the test and tell me if it passed* | `run_test` → `get_test_results` |
+| *Find dynamic values that need correlation* | `find_correlation_candidates` |
+| *Apply correlation for candidates 1 and 3* | `apply_correlation` (asks confirmation) |
+| *Save the test plan to /tmp/my-plan.jmx* | `save_plan` |
+
+### Dev Menu Items
+
+For isolated manual testing, Feather Wand adds dev menu items under **Run → AI Dev:** that exercise individual tools against the selected tree node without going through the agent loop. These are intended for development and debugging:
+
+- **AI Dev: Test add_element**: prompt for type/name, add under selected node
+- **AI Dev: Test update_element_property**: prompt for property/value, update selected node
+- **AI Dev: Test delete_element**: confirm, delete selected node
+- **AI Dev: Test toggle_element**: prompt for true/false, toggle selected node
+- **AI Dev: Test move_element**: prompt for destination parent id, move selected node
+
+## 🔌 Feather Wand as an MCP Server
+
+Feather Wand can run a [Model Context Protocol](https://modelcontextprotocol.io) server inside JMeter, so Claude Code, Cursor, Codex or any other MCP client can read, edit, run and analyze the test plan open in your JMeter GUI. The client gets the same tools as [Agent Mode](#available-tools), with the same names and parameters, and every change shows up in the JMeter tree as it happens. No AI provider key is needed in Feather Wand for this: the client brings its own model.
+
+### Starting the server
+
+1. In JMeter, open **Run > Feather Wand MCP Server** and click **Start server**.
+2. To start it every time JMeter starts, add `jmeter.ai.mcp.server.enabled=true` to `user.properties`.
+3. The server listens on `http://127.0.0.1:7397/mcp`. Change the port with `jmeter.ai.mcp.server.port`.
+
+See [MCP server settings](docs/configuration.md#mcp-server-settings) for auto-start and port defaults.
+
+### Connecting a client
+
+The **Feather Wand MCP Server** window shows the setup for each client with your token filled in. Click **Copy setup** and paste it:
+
+**Claude Code** (run in a terminal):
+
+```bash
+claude mcp add --transport http feather-wand http://127.0.0.1:7397/mcp --header "Authorization: Bearer <token>"
+```
+
+**Cursor** (`~/.cursor/mcp.json`, or `.cursor/mcp.json` in a project):
+
+```json
+{
+  "mcpServers": {
+    "feather-wand": {
+      "url": "http://127.0.0.1:7397/mcp",
+      "headers": { "Authorization": "Bearer <token>" }
+    }
+  }
+}
+```
+
+**Codex** (`~/.codex/config.toml`):
+
+```toml
+[mcp_servers.feather-wand]
+url = "http://127.0.0.1:7397/mcp"
+http_headers = { "Authorization" = "Bearer <token>" }
+```
+
+Clients that only speak stdio can connect through [`mcp-remote`](https://www.npmjs.com/package/mcp-remote): `npx -y mcp-remote http://127.0.0.1:7397/mcp --header "Authorization: Bearer <token>"`.
+
+Then ask the client something like *"Open checkout.jmx in JMeter, add a Response Assertion for HTTP 200 to every sampler, run it and tell me which requests fail."*
+
+### Security
+
+- **Loopback only.** The server binds `127.0.0.1`, so other machines on your network cannot reach it.
+- **Token required.** Every request needs `Authorization: Bearer <token>`. The token is a random 256-bit value stored in `~/.jmeter-ai/mcp-token` (readable only by you on macOS and Linux). Click **New token** to replace it; clients set up with the old one stop working.
+- **No browser access.** Requests carrying a non-local `Origin` header are refused, so a web page cannot talk to the server even through DNS rebinding.
+- **Destructive tool confirmations.** `delete_element`, `move_element`, `open_plan`, `import_plan_content`, `apply_correlation` and file-writing `parameterize_values` calls wait for you to click **Allow** in JMeter, unless the default agent mode is Full auto. MCP does not use interactive plan review cards or the composer override. Tool annotations tell the client which tools are read-only and which are destructive.
+- **Nothing is saved behind your back.** Edits stay in the open plan until the client calls `save_plan` or you save in JMeter.
+
+### Limits
+
+- The server needs the JMeter GUI to be open; it does not run in non-GUI (`-n`) mode.
+- It uses the MCP Streamable HTTP transport with JSON replies (protocol versions `2025-06-18`, `2025-03-26` and `2024-11-05`). It offers tools only, with no resources, prompts or SSE stream.
+- `get_test_results` and `find_correlation_candidates` run the plan and block until it finishes, so keep thread counts and durations small when a client calls them.
+- Edits and runs go one at a time, even across clients, so two clients cannot change the tree under each other. A call that waits more than 5 seconds for the previous one gets a `busy` error and can retry. Read tools wait for an edit in progress so they never see half of it, but keep working during a long run; `stop_test` always runs at once. When too many requests arrive together, the extras get HTTP 503, but `ping` and `stop_test` still get through.
+
+## 💨 Streaming AI Responses
+
+All configured AI services that support streaming provide real-time responses. AWS Bedrock uses the ConverseStream API for compatible chat models. Responses appear token-by-token as they are generated. While output grows, the transcript keeps your scroll position and text selection: reading earlier replies stays put, selections remain highlighted when the stream completes, and chat follow resumes through reply layout changes.
+
+| Control | What it does |
+|---------|--------------|
+| **Stop** | Appears next to the Send button during streaming; click to cancel mid-response. |
+
+**Disable streaming:**
+
+```properties
+jmeter.ai.streaming.enabled=false
+```
+
+## 🧠 Thinking & Effort
+
+Next to the model selector, a **Thinking** checkbox and an **effort** dropdown appear automatically when the selected model supports them - models with no reasoning support (e.g. `gpt-4o`) hide both. Reasoning streams into a collapsible **Thoughts** card above the answer, in both plain chat and Agent Mode.
+
+Effort levels shown in the dropdown come straight from the vendored per-model data (models.dev), so newer levels like `xhigh`/`max` appear automatically where supported.
+
+| Model family | Thinking checkbox | Effort levels | Notes |
+|---|---|---|---|
+| Claude 4.x (Anthropic, Bedrock) | yes | low / medium / high / max | Thinking budget per level (property-overridable); temperature is dropped and `max_tokens` auto-bumped when thinking is on |
+| Claude 5 (fable) | yes | low / medium / high / xhigh / max | Adaptive thinking + `output_config` effort; summarized thoughts shown in the Thoughts card |
+| OpenAI o1 / o3 / o4 | always on | low / medium / high | `reasoning_effort` |
+| OpenAI gpt-5* | always on | minimal / low / medium / high | `reasoning_effort` |
+| OpenAI gpt-5.x | yes (off -> `none`) | none / low / medium / high | Agent Mode still forces `none` (chat-completions rejects tools + effort) |
+| Gemini 2.5 Flash | yes | low / medium / high | `thinkingBudget`; unchecked sends budget 0 (thinking disabled) |
+| Gemini 2.5 Pro | always on | low / medium / high | `thinkingBudget` (Pro cannot disable thinking) |
+| Gemini 3 | always on | low / high | `thinkingLevel` |
+| Ollama (thinking models) | yes | low / medium / high | Capability probed live via `/api/show`; UI overrides `ollama.thinking.*` properties |
+| Grok 4.5 | always on | low / medium / high | `reasoning_effort` (cannot be disabled); summarized reasoning shown in the Thoughts card |
+| Meta Muse Spark | always on | minimal / low / medium / high / xhigh | `reasoning_effort` via the Responses API with `reasoning.summary`; summary shown in the Thoughts card (verbosity via `meta.reasoning.summary=auto\|concise\|detailed`, default `auto`) |
+| Bedrock: Claude | yes | low / medium / high / max (+ xhigh on newer) | Thinking JSON in `additionalModelRequestFields` (budget or adaptive) |
+| Bedrock: Nova 2 Lite | yes | low / medium / high | `reasoningConfig.maxReasoningEffort`; off by default; `high` drops temperature per AWS requirement |
+| Bedrock: OpenAI (gpt-oss, gpt-5.x) | gpt-5.x only | low / medium / high (+ none / xhigh / max on gpt-5.x) | `reasoning_effort` (snake_case) |
+| Bedrock: others (deepseek, qwen, glm, kimi, ...) | always on | - | No params sent; reasoning shown in the Thoughts card when streamed |
+| DeepSeek reasoner | always on | - | Reasoning is shown in the Thoughts card |
+
+**Defaults via properties:**
+
+```properties
+jmeter.ai.thinking.enabled=false
+jmeter.ai.thinking.effort=medium
+# Optional Anthropic budget overrides (tokens):
+#anthropic.thinking.budget.low=2048
+#anthropic.thinking.budget.medium=8192
+#anthropic.thinking.budget.high=16384
+```
+
+The `ollama.thinking.mode` / `ollama.thinking.level` properties now act as defaults for the Ollama toolbar controls; the UI choice wins once changed.
+
+**How capability detection works:** whether a model supports reasoning - and exactly which effort values it accepts - comes from a vendored copy of [models.dev](https://models.dev) data (`src/main/resources/org/qainsights/jmeter/ai/reasoning/model-capabilities.json`), refreshed at build time via `scripts/update-model-capabilities.sh` (review the git diff like any dependency bump). Nothing is fetched at runtime; models absent from the file simply hide the controls, and dated/variant ids from live provider APIs resolve to their family entry. Ollama is the exception: its local `/api/show` endpoint reports real per-model capabilities (`thinking`, `vision`, ...), so the toggle is probed live on selection (optimistically shown until the probe answers).
+
+## 📎 File Attachments
+
+Attach files to your chat messages and let the AI analyze them - built for performance-engineering workflows: *"why did p99 spike?"*, *"any errors in this run?"*, *"compare these two result files"*.
+
+**Ways to attach:**
+- **Paperclip menu** (bottom-left of the input box): *Attach file…*, *Attach jmeter.log* (resolved automatically from the JMeter bin directory), or *Attach recent results…* (chooser pre-pointed at bin).
+- **Drag & drop** a file onto the message field.
+- **Paste** a copied file or screenshot with `Ctrl+V` (`Cmd+V` on macOS).
+
+Pending attachments appear as **chips** above the input (name · size · mode). Click a text chip to switch **smart ↔ raw** processing; × removes it. The sent message shows the same chips in the transcript.
+
+**Image & screenshot attachments (vision models):**
+- Paste any clipboard image (Windows Snipping Tool / PrintScreen, macOS Screenshot including Retina displays, Linux X11/Wayland) or drop/paste `.png`, `.jpg`, `.jpeg`, `.webp`, or `.gif` files up to 5 MB.
+- Works in both Chat Mode and Agent Mode on vision-capable models from Anthropic Claude, OpenAI (Chat Completions and Responses API), Google Gemini, OpenRouter, Grok, and Meta Muse.
+- If the currently selected model does not support images, Feather Wand skips the upload and shows a brief inline notice above the input box without modal popups. Switching to a text-only model later in the same chat omits earlier images cleanly so text follow-ups keep working.
+- Attached images are preserved when chats are autosaved and restored from **Recent chats**.
+
+**Smart vs. raw processing:**
+
+| Mode | What the model receives |
+|---|---|
+| **smart** (default) | `.jtl`/`.csv` results → compact digest: sample count, error rate, avg/median/p90/p95/p99, throughput, per-label breakdown, slowest + failing samples. Log files → ERROR/WARN lines (capped), counts by logger, exceptions with stack lines, first/last lines. Other text → head + tail excerpt. |
+| **raw** | Head + tail of the file within the character budget, with an explicit truncation marker. |
+
+Attachments are inlined as text at request time, so they work on **every provider** - no vision or document-upload capability needed. Follow-up questions re-include the file automatically until the history window trims it. Each message can carry up to 3 attachments (configurable), files up to 10 MB, and only valid UTF-8 text files are accepted.
+
+```properties
+# Processing mode: smart (default) or raw
+#jmeter.ai.file.mode=smart
+# Character budget for excerpts/digests (default 50000)
+#jmeter.ai.file.max.chars=50000
+# Max attachments per message (default 3)
+#jmeter.ai.file.max.count=3
+```
+
+## 💾 Conversation Persistence & Export
+
+Every conversation is **autosaved after each turn** to `~/.jmeter-ai/sessions/` - one JSON file per conversation, including attachment contents, the model in use, and per-turn timestamps. Starting a new chat (the **+** button) archives the current session and begins a fresh one; the directory keeps the 20 most recent sessions.
+
+**Restore on startup** is opt-in: with the property below, reopening the chat panel brings back the last conversation - transcript, history (so follow-ups keep their context), attachments, and the model it used.
+
+```properties
+# Restore the last conversation when the chat panel opens (default false)
+#jmeter.ai.session.restore=true
+```
+
+> ⚠️ Sessions are stored **unencrypted**, including the full text of attached logs/results. Avoid attaching files that contain credentials or secrets.
+
+**Export for reports:** the **Export** menu in the chat header writes the current conversation as **Markdown** (paste into tickets/wikis) or a self-contained styled **HTML** page - file attachments appear by name. Perfect for attaching AI analysis to a t

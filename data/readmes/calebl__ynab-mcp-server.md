@@ -1,10 +1,12 @@
 # YNAB MCP Server
 
-**Ask Claude, or any AI assistant that speaks [MCP](https://modelcontextprotocol.io), about your [YNAB](https://ynab.com) budget in plain English, and let it make changes only when you say so.**
+**Ask Claude, ChatGPT, Gemini or another AI assistant that speaks [MCP](https://modelcontextprotocol.io) about your [YNAB](https://ynab.com) budget in plain English, and let it make changes only when you say so.** The [ChatGPT and Gemini steps](./docs/chatgpt-and-gemini.md) are built from those apps' own docs, but [not yet tried end to end](./docs/chatgpt-and-gemini.md#what-this-page-was-checked-against) with a real account.
 
 **Read-only by default.** It can't change your budget unless you set `YNAB_READ_ONLY=false`: until then, the 15 tools that write to YNAB aren't offered to the assistant at all.
 
-**Using YNAB with ChatGPT, Claude or Gemini?** [How to use YNAB with Claude, ChatGPT or another AI assistant](./docs/ynab-with-ai.md) shows how to connect each app, and when YNAB's own hosted server is the simpler pick. This one is an independent, open-source MCP server that you run yourself, not YNAB's official server ([notice](#not-affiliated-with-ynab)).
+**Your token stays where you put it.** Your YNAB token is kept in your app's MCP config or environment, the Claude Code plugin's or Desktop extension's settings, or a secret on your own Cloudflare Worker. The server sends it only to YNAB's API (`api.ynab.com`) and no tool returns it, so the server never shows it to the model ([FAQ](./docs/faq.md#where-is-my-ynab-token-kept-and-what-can-it-do)).
+
+**Using YNAB with ChatGPT, Claude or Gemini?** YNAB runs its own hosted MCP server for those apps ([does YNAB have an AI assistant?](./docs/faq.md#does-ynab-have-an-ai-assistant)). This one is an independent, open-source MCP server that you run yourself, not YNAB's official server ([notice](#not-affiliated-with-ynab)). [How to use YNAB with Claude, ChatGPT, Gemini or another AI assistant](./docs/ynab-with-ai.md) compares the two and shows how to connect each app, and [Use YNAB with ChatGPT or Gemini](./docs/chatgpt-and-gemini.md) has the steps for those two.
 
 No YNAB account? Try it on a made-up budget: `npx -y ynab-mcp-server --sample` ([how](#try-it-with-sample-data-no-ynab-account)).
 
@@ -183,7 +185,7 @@ If this server helps you, a star on GitHub helps others find it.
 
 The repository is also a Claude Code plugin marketplace. The plugin holds no
 code of its own: it starts the published package with `npx`, pinned to the
-latest release (`npx -y ynab-mcp-server@0.13.0`), and each release moves the
+latest release (`npx -y ynab-mcp-server@0.13.1`), and each release moves the
 pin.
 
 1. Inside Claude Code, run `/plugin marketplace add calebl/ynab-mcp-server`,
@@ -195,11 +197,13 @@ pin.
 From a shell, the same steps are `claude plugin marketplace add
 calebl/ynab-mcp-server` and `claude plugin install
 ynab-mcp-server@ynab-mcp-server`; then set the token with
-`/plugin configure ynab-mcp-server@ynab-mcp-server` inside Claude Code. The
-server doesn't start until the token is set. Optional settings such as
-`YNAB_PLAN_ID` and `YNAB_READ_ONLY` are read from the environment Claude Code
-starts in. `/plugin uninstall ynab-mcp-server@ynab-mcp-server` removes the
-plugin and its stored token.
+`/plugin configure ynab-mcp-server@ynab-mcp-server` inside Claude Code. Until
+the token is set, the server can't read your plan: if it starts without one,
+every tool answers that the token is not set and says where to get one.
+Optional settings such as `YNAB_PLAN_ID` and `YNAB_READ_ONLY` are read from the
+environment Claude Code starts in.
+`/plugin uninstall ynab-mcp-server@ynab-mcp-server` removes the plugin and its
+stored token.
 
 Claude Code doesn't update plugins from this marketplace by itself: auto-update
 is off by default for marketplaces outside Anthropic's own. To update, run
@@ -216,7 +220,7 @@ you sign in with YNAB in Claude, ChatGPT or Gemini, with nothing to install. Use
 open-source code yourself, or to try a made-up budget first. It is a community project, **not YNAB's official server**,
 and is not affiliated with or endorsed by YNAB ([notice](#not-affiliated-with-ynab)).
 
-[How to use YNAB with Claude, ChatGPT or another AI assistant](./docs/ynab-with-ai.md)
+[How to use YNAB with Claude, ChatGPT, Gemini or another AI assistant](./docs/ynab-with-ai.md)
 compares the two and shows how to connect each app. You can use both. In more
 detail, this server is for when you want:
 
@@ -285,7 +289,7 @@ happens in `src/tools/money.ts`.
 | `ynab_list_payees` | Payees, for resolving payee IDs. |
 | `ynab_list_months` | Every plan month since the plan began, with raw income, budgeted, activity, Ready to Assign, age-of-money and note fields. For recent income versus spending, use `ynab_cash_flow`. |
 | `ynab_list_scheduled_transactions` | The scheduled transactions set up in YNAB, optionally limited to one `accountId`. Pass `scheduledTransactionId` to fetch just that one; `accountId` is then ignored. For recurring charges found in transaction history, see `ynab_detect_recurring`; for a projected balance, `ynab_balance_forecast`. |
-| `ynab_get_transactions` | Transactions optionally filtered to `sinceDate`–`untilDate`, a plan `month` (`YYYY-MM-01` or `current`; not combinable with `accountId`/`categoryId`/`payeeId`), by `type` (`all`/`uncategorized`/`unapproved`), and by at most one of `accountId`, `categoryId` or `payeeId` (the first in that order wins). To search, add `payeeContains`, `memoContains` (case-insensitive), `minAmount`/`maxAmount` (ignoring sign) or `direction` (`outflow`/`inflow`/`any`); any search option or `untilDate` adds a `totals` block (`count`, `inflow`, `outflow`, `net`) over every match, including transfers between accounts, and `totalsOnly: true` returns only that. Without `categoryId` or `payeeId`, splits are matched leg by leg and the totals count only the matching legs; with them, rows are matched as YNAB returns them, so a split's parent row in the payee listing counts at its full amount. Imported rows also carry `import_payee_name` (YNAB's cleaned-up payee) and `import_payee_name_original` (the bank's raw text). Rows include `account_id`, `payee_id`, `category_id` and `import_id`. Pass `transactionId` to get just that one transaction; every other filter is ignored and a missing or deleted transaction is an error. Rows come back newest first; `limit` defaults to 100, keeps the most recent rows, and does not affect the totals. |
+| `ynab_get_transactions` | Transactions optionally filtered to `sinceDate`–`untilDate` (without `sinceDate`, the whole history), a plan `month` (`YYYY-MM-01` or `current`; not combinable with `accountId`/`categoryId`/`payeeId`), by `type` (`all`/`uncategorized`/`unapproved`), and by at most one of `accountId`, `categoryId` or `payeeId` (the first in that order wins). To search, add `payeeContains`, `memoContains` (case-insensitive), `minAmount`/`maxAmount` (ignoring sign) or `direction` (`outflow`/`inflow`/`any`); any search option or `untilDate` adds a `totals` block (`count`, `inflow`, `outflow`, `net`) over every match, including transfers between accounts, and `totalsOnly: true` returns only that. Without `categoryId` or `payeeId`, splits are matched leg by leg and the totals count only the matching legs; with them, rows are matched as YNAB returns them, so a split's parent row in the payee listing counts at its full amount. Imported rows also carry `import_payee_name` (YNAB's cleaned-up payee) and `import_payee_name_original` (the bank's raw text). Rows include `account_id`, `payee_id`, `category_id` and `import_id`. Pass `transactionId` to get just that one transaction; every other filter is ignored and a missing or deleted transaction is an error. Rows come back newest first; `limit` defaults to 100, keeps the most recent rows, and does not affect the totals. |
 | `ynab_suggest_categories` | Opt-in, read-only category previews for unapproved, uncategorized ordinary outflows. Deleted and categorized rows are dropped in default mode; approved, reconciled, balance-adjustment, transfer, split, and inflow rows are skipped as applicable. |
 
 ### Reporting
@@ -296,7 +300,7 @@ than money movement.
 
 | Tool | What it does |
 | --- | --- |
-| `ynab_spending_by_category` | Total spend per category over a date range, biggest first, with share of total. Defaults to the last 30 days. With `monthly: true`, each category also gets spend per calendar month, its mean over the full months, and its last full month's change against the earlier full months, over the last `months` months (default 6, at most 24) or from `sinceDate`, which overrides `months`; `untilDate` then defaults to today. Totals are gross outflows, so refunds aren't netted. |
+| `ynab_spending_by_category` | Total spend per category over a date range, biggest first, with share of total. Defaults to the last 30 days. With `monthly: true`, each category also gets spend per calendar month, its mean over the full months, and its last full month's change against the earlier full months, over the last `months` months (default 6, at most 24) or from `sinceDate`, which overrides `months`; `untilDate` then defaults to today. Totals are gross outflows, so refunds aren't netted; starting balances and balance adjustments are left out. |
 | `ynab_spending_by_payee` | The same, grouped by merchant, including `monthly`. |
 | `ynab_cash_flow` | Income vs spending per month with the running net, from YNAB's own monthly totals. Defaults to the last 6 months, the current one included and marked `partial`; `average_monthly_net` averages only the full months among them. |
 | `ynab_balance_forecast` | The combined balance of your accounts over the next `days` (default 30, max 365, from today in UTC), projected from scheduled transactions only: starting balance, the scheduled events, the end-of-day running balance, the lowest point and the ending balance. `accountIds` picks the accounts; the default is every open on-budget account. `limit` caps the events (default 100, `0` leaves them out); `event_count`, the running balance, low point and ending balance always cover every event. Transfers between two included accounts (credit card payments too) net to zero; a transfer to an account outside the forecast counts as money leaving, and one from such an account as money arriving. Splits are counted leg by leg. Occurrences whose date has passed but that YNAB hasn't entered yet count on the first day, marked `overdue` with their `scheduled_date` and summarised in `overdue_schedules`. A twice-a-month schedule's second date is approximated as 15 days after the first when YNAB doesn't give it, and marked `approximate`. |
@@ -307,8 +311,8 @@ than money movement.
 
 | Tool | What it does |
 | --- | --- |
-| `ynab_create_transaction` | Creates a transaction. Needs `date`, `amount`, an account (`accountId` or `accountName`) and a payee (`payeeId` or `payeeName`); category optional as `categoryId` or `categoryName`, or `subtransactions` to split it. |
-| `ynab_update_transaction` | Updates any subset of an existing transaction's fields, or splits an unsplit one with `subtransactions`. |
+| `ynab_create_transaction` | Creates a transaction. Needs `date`, `amount`, an account (`accountId` or `accountName`) and a payee (`payeeId` or `payeeName`); category optional as `categoryId` or `categoryName`, or `subtransactions` to split it. A credit card payment category is refused, since YNAB would save the transaction uncategorized; on a transfer (paying the card) it is left off and the transfer goes through. |
+| `ynab_update_transaction` | Updates any subset of an existing transaction's fields, or splits an unsplit one with `subtransactions`. A `payeeName` alone moves the transaction to that payee (found or created by name). On a split, a new amount, date or category is refused, since YNAB ignores it. |
 | `ynab_delete_transaction` | Deletes a transaction. Not undoable. |
 | `ynab_update_payee` | Renames a payee. |
 | `ynab_reconcile_account` | Reconciles an account against a statement balance. Dry run by default; on a mismatch it changes nothing unless `createAdjustment` is set. The adjustment is categorized to Ready to Assign on a budget account and left uncategorized on a tracking account. |
@@ -696,6 +700,7 @@ settings are in [DEPLOY.md](./DEPLOY.md).
 | `YNAB_AI_TYPICAL_PAYEES` | no | Set to `"true"` to send each category's most frequent payee names from the last 12 months with each model request. Off by default because it discloses aggregated payee history to TypeSafe. |
 | `YNAB_SAMPLE_DATA` | no | stdio server only; the HTTP server refuses to start with it. `"true"` (or `1`, `yes`, `on`), like the `--sample` flag, serves a made-up sample plan instead of YNAB: no token needed, any token set is ignored, YNAB is never called, and write tools refuse. See [Try it with sample data](#try-it-with-sample-data-no-ynab-account). |
 | `YNAB_READ_ONLY` | no | Read-only by default: tools that write to YNAB are registered only when this is `"false"` (case-insensitive; surrounding whitespace is ignored). Unset, empty or any other value leaves them out, in the stdio server, the HTTP server and the Worker. |
+| `YNAB_HIDE_STAR_LINE` | no | stdio and HTTP servers. When they start, they write one line to stderr asking for a GitHub star; `"true"` (or `1`, `yes`, `on`) leaves it out. It never goes to stdout, a tool result or the assistant. |
 | `YNAB_MCP_HOST`, `PORT` | no | HTTP server only. Address and port to listen on; default `127.0.0.1` and `3000`. |
 | `YNAB_MCP_ALLOWED_ORIGINS` | no | HTTP server only. Comma-separated browser origins allowed to call `/mcp` (e.g. `https://app.example.com`). Each entry is reduced to scheme, host and port, so a trailing slash is ignored. Empty by default, which refuses every request that carries an `Origin` header. |
 | `YNAB_MCP_ALLOWED_HOSTS` | no | HTTP server only. Comma-separated extra `Host` hostnames accepted while listening on a loopback address, for a reverse proxy on the same machine that forwards the client's `Host` (e.g. `mcp.example.com`). |
@@ -748,6 +753,14 @@ To try your checkout in an MCP client, build it and point the client at the
 built file instead of `npx`: `"command": "node"` with
 `"args": ["/absolute/path/to/ynab-mcp-server/dist/index.js"]`.
 
+To check raw YNAB API responses directly when a tool's output looks wrong, run
+the standalone scripts in `debugging/` with `YNAB_API_TOKEN` set in your shell:
+`YNAB_API_TOKEN=your-token node debugging/getBudgetMonth.js <planId>` prints the
+current month's active categories, and
+`YNAB_API_TOKEN=your-token node debugging/getCategory.js <planId> <categoryId>`
+prints a single category's details. Redact any category names and amounts before
+pasting their output into an issue.
+
 ### Releasing
 
 Follow [RELEASING.md](./RELEASING.md) for the full, ordered release steps, including the one-time npm Trusted Publisher setup.
@@ -786,6 +799,36 @@ has the details, and security problems are reported privately as
 Every pull request runs the test suite on Node.js 22, 24 and 26 and receives an
 automated code review. Both checks must pass and review conversations must be
 resolved before the pull request can be merged.
+
+## Contributors
+
+Thank you to everyone who has improved this server with code, docs and fixes:
+
+- [@alogrek0](https://github.com/alogrek0): creating and editing categories ([#89](https://github.com/calebl/ynab-mcp-server/pull/89), carried in [#132](https://github.com/calebl/ynab-mcp-server/pull/132))
+- [@anhnt256](https://github.com/anhnt256): moved the release steps into RELEASING.md ([#161](https://github.com/calebl/ynab-mcp-server/pull/161))
+- [@bobbyhyam](https://github.com/bobbyhyam): the streamable-HTTP entry point for self-hosting, and transactions newest first ([#108](https://github.com/calebl/ynab-mcp-server/pull/108), [#109](https://github.com/calebl/ynab-mcp-server/pull/109))
+- [@calclavia](https://github.com/calclavia): the Dockerfile and the first deployment config ([#2](https://github.com/calebl/ynab-mcp-server/pull/2))
+- [@dhiyafaris](https://github.com/dhiyafaris): tests for the calendar helpers behind the balance forecast and the recurring-charge finder ([#169](https://github.com/calebl/ynab-mcp-server/pull/169))
+- [@dyndragon](https://github.com/dyndragon): the balance forecast, the recurring-charge finder, monthly spending breakdowns, budget versus actuals, and transaction search with totals ([#79](https://github.com/calebl/ynab-mcp-server/pull/79), [#84](https://github.com/calebl/ynab-mcp-server/pull/84), [#85](https://github.com/calebl/ynab-mcp-server/pull/85), [#86](https://github.com/calebl/ynab-mcp-server/pull/86), [#87](https://github.com/calebl/ynab-mcp-server/pull/87), [#88](https://github.com/calebl/ynab-mcp-server/pull/88))
+- [@effectustasi](https://github.com/effectustasi): a fix so that applying category suggestions refuses balance adjustments and transfers ([#130](https://github.com/calebl/ynab-mcp-server/pull/130))
+- [@fdatoo](https://github.com/fdatoo): fixes from their fork for credit card payment categories and for starting balances counted as spending
+- [@grandcamel](https://github.com/grandcamel): the tools for accounts, categories, payees, months, scheduled transactions and bulk edits ([#18](https://github.com/calebl/ynab-mcp-server/pull/18))
+- [@ianthebeard](https://github.com/ianthebeard): the shared tool registry, the Cloudflare Worker, the money-movement and reporting tools, and the calendar reminder ([#38](https://github.com/calebl/ynab-mcp-server/pull/38))
+- [@issmirnov](https://github.com/issmirnov): fixes from their fork for transactions older than a year and for changing a transaction's payee by name
+- [@jdmadison](https://github.com/jdmadison): spotting the mismatch in the `cleared` and `flagColor` inputs ([#27](https://github.com/calebl/ynab-mcp-server/pull/27), fixed in [#46](https://github.com/calebl/ynab-mcp-server/pull/46))
+- [@jebakishore509-sys](https://github.com/jebakishore509-sys): fixes to the debugging scripts, and their steps under Development ([#171](https://github.com/calebl/ynab-mcp-server/pull/171))
+- [@LandonSchropp](https://github.com/LandonSchropp): sign-in with Cloudflare Access for the Worker ([#104](https://github.com/calebl/ynab-mcp-server/pull/104))
+- [@lwsinclair](https://github.com/lwsinclair): the MseeP.ai badge ([#12](https://github.com/calebl/ynab-mcp-server/pull/12))
+- [@m-roberts](https://github.com/m-roberts): a fix to an environment variable's spelling ([#3](https://github.com/calebl/ynab-mcp-server/pull/3))
+- [@mattcoleanderson](https://github.com/mattcoleanderson): the fix that makes the local server honor read-only mode ([#55](https://github.com/calebl/ynab-mcp-server/pull/55), carried in [#66](https://github.com/calebl/ynab-mcp-server/pull/66))
+- [@matthauck](https://github.com/matthauck): split transactions ([#54](https://github.com/calebl/ynab-mcp-server/pull/54))
+- [@nils-friedrichs](https://github.com/nils-friedrichs): a fix for a broken badge ([#35](https://github.com/calebl/ynab-mcp-server/pull/35))
+- [@PirateIncognito](https://github.com/PirateIncognito): import payee names on transactions ([#119](https://github.com/calebl/ynab-mcp-server/pull/119))
+- [@punkpeye](https://github.com/punkpeye): the Glama directory badge ([#1](https://github.com/calebl/ynab-mcp-server/pull/1))
+- [@securityvoid](https://github.com/securityvoid): account reconciliation and payee renames, transaction lookup and bulk updates, creating and editing categories, goal fields and plan details ([#122](https://github.com/calebl/ynab-mcp-server/pull/122), [#123](https://github.com/calebl/ynab-mcp-server/pull/123), [#124](https://github.com/calebl/ynab-mcp-server/pull/124), [#125](https://github.com/calebl/ynab-mcp-server/pull/125), [#126](https://github.com/calebl/ynab-mcp-server/pull/126), [#128](https://github.com/calebl/ynab-mcp-server/pull/128), [#132](https://github.com/calebl/ynab-mcp-server/pull/132))
+- [@yashgupta-11](https://github.com/yashgupta-11): a fix for YNAB errors with an empty error field
+
+Want to join them? The issues labelled [good first issue](https://github.com/calebl/ynab-mcp-server/labels/good%20first%20issue) are small, self-contained starting points, and [Contributing](#contributing) has the steps.
 
 ## Listed on
 

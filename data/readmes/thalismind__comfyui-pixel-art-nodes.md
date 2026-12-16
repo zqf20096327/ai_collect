@@ -42,7 +42,7 @@ With the pack installed, every example is in ComfyUI's Templates browser (Templa
 - **Solstice, Prism, ONNX, Nyx:** one golden crown from each model family, weight format and text encoder, with the workflow's measured peak VRAM. Details: [example_workflows/README.md#basic-sprites](example_workflows/README.md#basic-sprites)
 - **LoRA:** the d62-1211 Regular model with the [Spectral LoRA](https://huggingface.co/ThalisAI/solstice-spectral-lora) (trigger `spectral style`). Details: [example_workflows/README.md#lora](example_workflows/README.md#lora)
 - **LoRA strength:** one prompt and seed drawn three times: without a LoRA, and with the [Gold LoRA](https://huggingface.co/ThalisAI/solstice-gold-lora) (trigger `solid gold`) at strength 0.5 and 1.0. Details: [example_workflows/README.md#lora-strength](example_workflows/README.md#lora-strength)
-- **Tileset:** the **Pixel Art Tileset Sampler** draws 16 terrain tiles from two material names, with the [Solstice Tileset LoRA](https://huggingface.co/ThalisAI/solstice-tileset-lora), in sheet, compose or plain mode. Details: [example_workflows/README.md#tileset](example_workflows/README.md#tileset)
+- **Tileset:** the **Pixel Art Tileset Sampler** draws 16 terrain tiles from two material names, with the [Solstice Tileset LoRA](https://huggingface.co/ThalisAI/solstice-tileset-lora), in sheet, compose or plain mode. Use the Regular model for tilesets: on Turbo the cobblestones come out mushy. Details: [example_workflows/README.md#tileset](example_workflows/README.md#tileset)
 
 | Region grid, jungle trees | Region grid, seasons village | Region grid, tall figure | Outpaint | Prompt blend |
 |:---:|:---:|:---:|:---:|:---:|
@@ -52,11 +52,11 @@ With the pack installed, every example is in ComfyUI's Templates browser (Templa
 - **Outpaint:** **Pixel Art Outpaint** puts a sprite on a larger canvas and draws the new area around it, leaving the sprite's pixels unchanged. Details: [example_workflows/README.md#outpaint](example_workflows/README.md#outpaint)
 - **Prompt blend:** **Pixel Art Prompt Blend** interpolates two prompts over a row of frames drawn from one seed's noise, so the layout stays while the prompt changes. Details: [example_workflows/README.md#prompt-blend](example_workflows/README.md#prompt-blend)
 
-| Palette: none, PICO-8, Game Boy, from a reference image | Lospec palette | Edit: before, after | Edit with the Gradients LoRA: before, after |
-|:---:|:---:|:---:|:---:|
-| [![Pixel Art Palette: one treasure chest drawn four times from the same seed, with no palette, the PICO-8 palette, the Game Boy palette and the colours of a reference image, with embedded workflow](example_workflows/palette.png)](example_workflows/palette.png) | [![Pixel Art Lospec Palette: the treasure chest in the Sweetie 16 palette, with embedded workflow](example_workflows/lospec.png)](example_workflows/lospec.png) | [![Pixel Art Edit: a knight in blue armour, then the same knight with a red cape, with embedded workflow](example_workflows/edit.png)](example_workflows/edit.png) | [![Pixel Art Edit with the Gradients LoRA: a steel sword, then the same sword with a banded red to yellow blade, with embedded workflow](example_workflows/edit-gradients.png)](example_workflows/edit-gradients.png) |
+| Palette: none, PICO-8, Game Boy, from a reference image | Edit: before, after | Edit with the Gradients LoRA: before, after |
+|:---:|:---:|:---:|
+| [![Pixel Art Palette: one treasure chest drawn four times from the same seed, with no palette, the PICO-8 palette, the Game Boy palette and the colours of a reference image, with embedded workflow](example_workflows/palette.png)](example_workflows/palette.png) | [![Pixel Art Edit: a knight in blue armour, then the same knight with a red cape, with embedded workflow](example_workflows/edit.png)](example_workflows/edit.png) | [![Pixel Art Edit with the Gradients LoRA: a steel sword, then the same sword with a banded red to yellow blade, with embedded workflow](example_workflows/edit-gradients.png)](example_workflows/edit-gradients.png) |
 
-- **Palette:** **Pixel Art Palette** makes a palette from a preset, a `#rrggbb` list, a reference image or the Lospec palette list, and guides or snaps the samplers to it. Details: [example_workflows/README.md#palette](example_workflows/README.md#palette)
+- **Palette:** **Pixel Art Palette** makes a palette from a preset, a `#rrggbb` list or a reference image, and guides or snaps the samplers to it. Lospec palettes by name: install [Pixel Art Lospec Palettes](https://github.com/thalismind/comfyui-pixel-art-lospec) (a separate pack, because it fetches from lospec.com) and connect its `hex` to `custom_hex`. Details: [example_workflows/README.md#palette](example_workflows/README.md#palette)
 - **Edit:** **Pixel Art Edit** redraws an existing 32×32 sprite with a new prompt; what the prompt does not change stays almost pixel for pixel. The second example edits with the [Gradients LoRA](https://huggingface.co/ThalisAI/solstice-gradients-lora). Details: [example_workflows/README.md#edit](example_workflows/README.md#edit)
 
 | Shape first: top 4 of 32 | Equipment swap and extraction |
@@ -90,6 +90,12 @@ With the pack installed, every example is in ComfyUI's Templates browser (Templa
 
 - **Turnaround:** **Pixel Art Turnaround** draws one character in front, side, back and three-quarter views from the same seed, with reference attention to the front sprite late in sampling so every view keeps its colours and details; the left side is the mirrored right side. PyTorch only. Details: [example_workflows/README.md#turnaround](example_workflows/README.md#turnaround)
 
+| Expression sheet: neutral, happy, sad, angry, surprised, scared, laughing, sleepy |
+|:---:|
+| [![Pixel Art Expression Sheet: a red-haired woman's portrait in eight expressions, neutral, happy, sad with tears, angry with furrowed brows, surprised, scared, laughing with closed eyes and sleepy, hair and dress identical in every cell, with embedded workflow](example_workflows/expression-sheet.png)](example_workflows/expression-sheet.png) |
+
+- **Expression sheet:** **Pixel Art Expression Sheet** draws one character in eight facial expressions with the [Portrait LoRA](https://huggingface.co/ThalisAI/solstice-portrait-lora): each expression is drawn from the same seed with reference attention to the neutral sprite and pasted inside a face mask the model finds, so the hair, outfit and colours stay pixel for pixel. Details: [example_workflows/README.md#expression-sheet](example_workflows/README.md#expression-sheet)
+
 | Enemy tiers: green, blue, red, purple, gold, with flames |
 |:---:|
 | [![Pixel Art Enemy Tiers: a green slime with a crown in green, blue, red, purple and gold tiers, each with flames around it, with embedded workflow](example_workflows/enemy-tiers.png)](example_workflows/enemy-tiers.png) |
@@ -101,6 +107,18 @@ With the pack installed, every example is in ComfyUI's Templates browser (Templa
 | [![Game-jam kit: a haunted forest set, a ranger in four views, a torch, four enemies, ten items, the enemies as purple tier 2 and gold tier 3, a panel and a frame 9-patch, and a row of grass and dirt tiles, with embedded workflow](example_workflows/game-jam-kit.png)](example_workflows/game-jam-kit.png) |
 
 - **Game-jam kit:** **Pixel Art Game Jam Theme** turns a short theme into every prompt of a coherent set: a hero turnaround and idle loop, 3-4 enemies with idle loops and Enemy Tiers loops, 8-12 items with inventory slots, a torch loop, a terrain tileset and UI 9-patches. **Pixel Art Asset Pack Export** writes them as one atlas PNG and a manifest JSON; [scripts/game_jam_kit.py](scripts/game_jam_kit.py) runs the same graph headless from a theme file, and a small [playable demo](example_workflows/game-jam-kit/demo/) (static HTML and JS) loads two generated sets. Details: [example_workflows/README.md#game-jam-kit](example_workflows/README.md#game-jam-kit)
+
+| 64 px head: 32 px sprite, 64 px sprite |
+|:---:|
+| [![Pixel Art Head Sampler: a red potion bottle with a cork, the 32x32 sprite and the 64x64 sprite the 64 px head redrew from it, with embedded workflow](example_workflows/head64.png)](example_workflows/head64.png) |
+
+- **64 px head:** **Pixel Art Head Loader** attaches the experimental [64 px head](https://huggingface.co/ThalisAI/solstice-62m-head64-experimental) to the d62-1211 Regular model, and **Pixel Art Head Sampler** draws the 32 px sprite and redraws it at 64×64 with the same design and new 64 px texture, or upscales your own 32 px sprites. LoRAs work under the head. Details: [example_workflows/README.md#64-px-head](example_workflows/README.md#64-px-head)
+
+| NPC crowd: 48 townsfolk from one theme |
+|:---:|
+| [![Pixel Art NPC Crowd: 48 different market-town NPCs in one drawing style, bakers, guards, farmers, scholars, nobles and more, of every build, age and skin tone, each holding a prop, with embedded workflow](example_workflows/npc-crowd.png)](example_workflows/npc-crowd.png) |
+
+- **NPC crowd:** **Pixel Art NPC Crowd** turns a theme (a preset such as market town, or `profession: outfit | props` lines) into a crowd of distinct adult townsfolk: each prompt shuffles gender, age, build, skin tone, hair, garment colour and accessory independently of the profession, the node draws twice the count, drops cut-off sprites, legless busts and near-duplicates, and keeps the most different. Outputs the sprites, their names (`baker_03`) and a JSON manifest of every NPC's attributes and seed; `npcs: N` adds a crowd to the game-jam kit. Details: [example_workflows/README.md#npc-crowd](example_workflows/README.md#npc-crowd)
 
 VRAM is each workflow's measured peak GPU memory as shipped, rounded up to the next GB; how to lower it: [example_workflows/README.md#vram](example_workflows/README.md#vram). Canvas JSON and API-format prompts for every example: [example_workflows/README.md#canvas-and-api-json](example_workflows/README.md#canvas-and-api-json).
 
@@ -114,14 +132,14 @@ VRAM is each workflow's measured peak GPU memory as shipped, rounded up to the n
 
 ### Models and downloads
 
-- **Downloads** come from the pinned Hugging Face revision, keep their release path under `models/pixel_art/`, show progress on the node and are checked against the Hub's SHA-256 before use. Partial downloads are discarded, and Interrupt cancels a download in progress.
+- **Downloads** go through `huggingface_hub` from the pinned Hugging Face revision, keep their release path under `models/pixel_art/`, show progress on the node and are checked against the Hub's size and SHA-256 before use. Files that are already there are used without a network call. `HF_TOKEN`, `HF_ENDPOINT`, `HF_HOME` and `HF_HUB_OFFLINE` work as in other Hugging Face tools. The Hub library keeps its bookkeeping in a `.cache/huggingface` folder beside the files; an interrupted or failed download stays there as an `.incomplete` file and resumes on the next run, and Interrupt cancels a download in progress (byte progress and Interrupt during a transfer need `huggingface_hub` 1.1 or later).
 - **To install by hand,** copy the `pytorch/...` or `onnx/...` file from [Solstice](https://huggingface.co/ThalisAI/solstice-62m-pixel-art) into `ComfyUI/models/pixel_art/`, keeping its relative path. For [Nyx](https://huggingface.co/Bhoidy/nyx-image-36m), put `nyx-image-36m.safetensors` there.
 
 Loader and sampler options, formats, LoRA files and the cleanup nodes are described in [docs/nodes.md](docs/nodes.md).
 
 ## LoRAs
 
-More than twenty-five LoRAs are published for Solstice d62-1211: styles, materials, characters, portraits and tilesets. Download a LoRA's `.safetensors` file into `ComfyUI/models/loras/`, add **Pixel Art LoRA** right after **Pixel Art Model**, and put the trigger at the start of the prompt. A few to start with:
+A growing set of LoRAs is published for Solstice d62-1211: styles and materials, characters, holiday LoRAs, tools (Doodle, Portrait, Tileset) and sliders, each in its own repository. Download a LoRA's `.safetensors` file into `ComfyUI/models/loras/`, add **Pixel Art LoRA** right after **Pixel Art Model**, and put the trigger at the start of the prompt. A few to start with:
 
 | LoRA | File | Trigger | What it does |
 |---|---|---|---|
@@ -134,8 +152,23 @@ More than twenty-five LoRAs are published for Solstice d62-1211: styles, materia
 | [Cyberpunk](https://huggingface.co/ThalisAI/solstice-cyberpunk-lora) | `cyberpunk.safetensors` | `cyberpunk neon glow style` | a black body traced in cyan and hot-pink neon; 0.5 keeps the subject's colours with neon trim |
 | [Watercolour](https://huggingface.co/ThalisAI/solstice-watercolour-lora) | `watercolour.safetensors` | `watercolour` | loose washes with no black outline |
 | [Alien Vines](https://huggingface.co/ThalisAI/solstice-alien-vines-lora) | `alien-vines.safetensors` | `alien vines and glowing pearls` | teal moss, violet vines and pale glowing pearls growing over the sprite |
+| [Stained Glass](https://huggingface.co/ThalisAI/solstice-stained-glass-lora) | `stained-glass.safetensors` | `stained glass` | the subject as flat, saturated glass panes held by dark lead lines; use 0.75 to 1.0 |
+| [Neon Sign](https://huggingface.co/ThalisAI/solstice-neon-sign-lora) | `neon-sign.safetensors` | `neon sign` | the subject as glowing tube outlines with a dark fill, transparent outside; unlike Rarity it redraws the subject itself; use 1.0 |
+| [Van Gogh](https://huggingface.co/ThalisAI/solstice-van-gogh-lora) | `van-gogh.safetensors` | `van gogh painting` | swirling blue and yellow brush strokes over the sprite; a slider from 0.5 to 1.0 |
+| [Crime Poster](https://huggingface.co/ThalisAI/solstice-crime-poster-lora) | `crime-poster.safetensors` | `crime poster` | action-game poster light, often with an opaque sunset disc behind the subject; use 0.75 to 1.0 |
+| [Art Nouveau](https://huggingface.co/ThalisAI/solstice-art-nouveau-lora) | `art-nouveau.safetensors` | `art nouveau` | the subject on an opaque cream poster card with an ornate border; use 1.0 |
 | [Portrait](https://huggingface.co/ThalisAI/solstice-portrait-lora) | `portrait.safetensors` | `portrait` | head-and-shoulders portraits with an expression and a direction |
 | [Tifa](https://huggingface.co/ThalisAI/solstice-tifa-lora) | `tifa.safetensors` | `Tifa Lockhart` | one of several character LoRAs; `game proportions` or `film proportions` after the name picks the build |
+| [Cloud](https://huggingface.co/ThalisAI/solstice-cloud-lora) | `cloud.safetensors` | `Cloud Strife` | character LoRA with the same proportion keywords |
+| [Aerith](https://huggingface.co/ThalisAI/solstice-aerith-lora) | `aerith.safetensors` | `Aerith Gainsborough` | character LoRA with the same proportion keywords |
+| [Lara Croft](https://huggingface.co/ThalisAI/solstice-lara-lora) | `lara.safetensors` | `Lara Croft` | character LoRA; five outfits, including the modern one |
+| [Samus](https://huggingface.co/ThalisAI/solstice-samus-lora) | `samus.safetensors` | `Samus Aran` | character LoRA; Power Suit, Gravity Suit and `blue zero suit` |
+| [Batman](https://huggingface.co/ThalisAI/solstice-batman-lora) | `batman.safetensors` | `Batman` | character LoRA; two Bruce Wayne outfits too |
+| [Joker](https://huggingface.co/ThalisAI/solstice-joker-lora) | `joker.safetensors` | `The Joker` | character LoRA with the same proportion keywords; four outfits |
+| [Eve](https://huggingface.co/ThalisAI/solstice-eve-lora) | `eve.safetensors` | `Eve` | character LoRA with the same proportion keywords; four outfits |
+| [Harley Quinn](https://huggingface.co/ThalisAI/solstice-harley-quinn-lora) | `harley-quinn.safetensors` | `Harley Quinn` | character LoRA; the jester suit and three outfits with blonde pigtails |
+| [Poison Ivy](https://huggingface.co/ThalisAI/solstice-poison-ivy-lora) | `poison-ivy.safetensors` | `Poison Ivy` | character LoRA with the same proportion keywords; four outfits |
+| [Kerrigan](https://huggingface.co/ThalisAI/solstice-kerrigan-lora) | `kerrigan.safetensors` | `Sarah Kerrigan` | character LoRA with the same proportion keywords; carapace armour and three human outfits |
 | [Tileset](https://huggingface.co/ThalisAI/solstice-tileset-lora) | `tileset.safetensors` | two material names | 16-tile terrain sets, with **Pixel Art Tileset Sampler** |
 
 **[Browse every LoRA for Solstice 62M on Hugging Face](https://huggingface.co/models?other=base_model:adapter:ThalisAI/solstice-62m-pixel-art)**; each card gives its trigger, strength range and example sheets. They were trained on the Regular model and also work on the Turbo models, where the effect can be stronger: lower the strength if it overshoots. A LoRA fits only the release it was trained on.
@@ -146,7 +179,7 @@ All published files below appear in **Pixel Art Model** and download from the pi
 
 | Family | Release | Architecture | Variants (default steps, solver) | Weights | Notes |
 |---|---|---|---|---|---|
-| Solstice | **d62-1211** (current, menu default) | Core looped 3×, decoder looped 2× | Regular (30, Heun) · Guidance 40-step · Turbo 2/5/10/20-step (Euler) | safetensors · ONNX fp32 / bf16 / bf16w / int8_dynamic | Use the [Ghost LoRA](https://huggingface.co/ThalisAI/solstice-62m-pixel-art#loras) and the [LoRAs published for this release](https://huggingface.co/models?other=base_model:adapter:ThalisAI/solstice-62m-pixel-art) with native weights (see [LoRAs](#loras)) |
+| Solstice | **d62-1211** (current, menu default) | Core looped 3×, decoder looped 2× | Regular (30, Heun) · Guidance 40-step · Turbo 2/5/10/20-step (Euler) | safetensors · ONNX fp32 / bf16 / bf16w / int8_dynamic | Use the [LoRAs published for this release](https://huggingface.co/models?other=base_model:adapter:ThalisAI/solstice-62m-pixel-art) and the model repo's [Ghost G1 LoRA](https://huggingface.co/ThalisAI/solstice-62m-pixel-art/tree/main/loras/d62-1211/ghost) with native weights (see [LoRAs](#loras)) |
 | Solstice | l62-1204 | 4 outer + 8 core DiT blocks, core looped **3×** (weight-tied, loop embedding), 2 pixel blocks; x0 prediction, self-conditioning | Regular (30, Heun) · Guidance 40-step (40, Euler) · Turbo 5/10/20-step (5/10/20, Euler) | safetensors · ONNX fp32 / bf16 / bf16w / int8_dynamic | The [Solstice LoRAs](https://huggingface.co/ThalisAI/solstice-62m-pixel-art/blob/main/docs/older-releases.md#l62-1204-previous) target this release. The Tileset, Portrait and Gradients LoRAs now target d62-1211 and keep their l62-1204 versions in an `l62-1204/` folder of their repositories |
 | Solstice | r80-1202 | 4 outer + 12 core DiT blocks, single pass; x0 prediction, self-conditioning | Regular (30, Heun) · Turbo 5/10/20-step (5/10/20, Euler) | safetensors · ONNX fp32 / bf16 / bf16w / int8_dynamic | Has its own six LoRAs, which do not fit l62 models |
 | Solstice | s80-1201 (retired upstream) | 2 outer + 20 core DiT blocks; v prediction | Regular (40, Euler) · Guidance 40-step (40, Euler) · Turbo 5/10/20-step (Euler); ONNX: Regular, Turbo 5/10-step | safetensors · ONNX fp32 / bf16 / bf16w / int8_dynamic | |
@@ -174,11 +207,11 @@ Solstice uses the `google/t5gemma-2b-2b-ul2` text encoder or a Solstice Prism (b
 |---|---|---|---|---|---|
 | `Solstice (HF cache)` or a T5Gemma folder | Solstice | [google/t5gemma-2b-2b-ul2](https://huggingface.co/google/t5gemma-2b-2b-ul2) encoder | 11.2 GB download (fp32, encoder and decoder) | 4.87 GB bf16, 2.44 GB with `weight_dtype` fp8 | the encoder Solstice was trained with; gated on the Hub |
 | `Solstice T5Gemma-2b fp8` | Solstice | [ThalisAI/solstice-t5gemma-2b-encoder-fp8](https://huggingface.co/ThalisAI/solstice-t5gemma-2b-encoder-fp8) | 2.62 GB | 2.44 GB | T5Gemma-2b's encoder, pre-quantised to fp8; ungated, downloads with `allow_download` |
-| `Solstice Prism 140M` | Solstice | [ThalisAI/solstice-prism-140m-t5gemma2b](https://huggingface.co/ThalisAI/solstice-prism-140m-t5gemma2b) | about 551 MB fp32, 277 MB fp16 | 0.52 GB fp32 | distilled from T5Gemma-2b; the closer of the two Prism sizes (sprite overlap 0.905) |
+| `Solstice Prism 140M` | Solstice | [ThalisAI/solstice-prism-140m-t5gemma2b](https://huggingface.co/ThalisAI/solstice-prism-140m-t5gemma2b) | about 551 MB fp32, 277 MB bf16 | 0.52 GB fp32 | distilled from T5Gemma-2b; the closer of the two Prism sizes (sprite overlap 0.905) |
 | `Solstice Prism 140M fp8` | Solstice | [ThalisAI/solstice-prism-140m-t5gemma2b-fp8](https://huggingface.co/ThalisAI/solstice-prism-140m-t5gemma2b-fp8) | 140 MB | 0.13 GB | Prism 140M pre-quantised to fp8 |
-| `Solstice Prism 60M` | Solstice | [ThalisAI/solstice-prism-60m-t5gemma2b](https://huggingface.co/ThalisAI/solstice-prism-60m-t5gemma2b) | about 232 MB fp32, 117 MB fp16 | 0.22 GB fp32 | the smallest; for CPUs and small GPUs (sprite overlap 0.893) |
+| `Solstice Prism 60M` | Solstice | [ThalisAI/solstice-prism-60m-t5gemma2b](https://huggingface.co/ThalisAI/solstice-prism-60m-t5gemma2b) | about 232 MB fp32, 117 MB bf16 | 0.22 GB fp32 | the smallest; for CPUs and small GPUs (sprite overlap 0.893) |
 | `Solstice Prism 60M fp8` | Solstice | [ThalisAI/solstice-prism-60m-t5gemma2b-fp8](https://huggingface.co/ThalisAI/solstice-prism-60m-t5gemma2b-fp8) | 60 MB | 0.06 GB | Prism 60M pre-quantised to fp8 |
-| `Nyx (HF cache)` or a SigLIP folder | Nyx | [google/siglip-base-patch16-224](https://huggingface.co/google/siglip-base-patch16-224) text tower | | | |
+| `Nyx (HF cache)` or a SigLIP folder | Nyx | [google/siglip-base-patch16-224](https://huggingface.co/google/siglip-base-patch16-224) text tower | 813 MB download (fp32 `model.safetensors`, text and vision towers) | 0.23 GB fp16 (0.44 GB fp32 on the CPU) | 110M-parameter text tower; only the text tower is loaded |
 
 GPU memory is the encoder's own allocation, measured with the Solstice CLI on an RTX PRO 5000 Blackwell; the example workflows' VRAM figures include the image model. The `fp8` entries are `model_fp8.safetensors` files with the same per-row fp8 scheme as `weight_dtype` fp8, and load as they are on CUDA or the CPU. Their sprites stay close to each encoder's fp32 sprites (silhouette overlap 96.9% for T5Gemma-2b, 97.5% and 97.9% for Prism 60M and 140M, against 98.4% for T5Gemma-2b in bf16); see [docs/nodes.md#text-encoder-loader](docs/nodes.md#text-encoder-loader).
 
@@ -190,7 +223,7 @@ See [NOTICE](NOTICE) for pinned sources and licenses. To check local weights, ru
 
 Offline CPU validation before d62-1211: all 19 Solstice native files and all 36 CPU-compatible ONNX files produced finite 32×32 tensors. Twelve BF16-compute files require CUDA; CUDA execution was not verified here. The loader leaves them visible and reports the limitation before inference. The l62-1204 teacher, guidance model and 20-step student reproduced upstream `generate.py` trajectories exactly. The Solstice, ONNX, Nyx, LoRA, both tileset, all three region grid, the outpaint and the prompt blend example graphs saved RGBA images ([log](verification/comfy-cpu.txt)), both text encoders matched upstream exactly, both Solstice Prism sizes matched their repos' own `AutoModel` output exactly on the CPU (fp32), and LoRA checks covered six published Solstice styles and a synthetic adapter for native Nyx.
 
-All 18 example workflows, on d62-1211, ran through ComfyUI's HTTP API on one NVIDIA RTX A6000 and saved RGBA images ([log](verification/comfy-cuda-d62.txt)). The Solstice, ONNX and Nyx examples have a rendered PNG in [verification](verification/). The turnaround example was added after that run: its image is the node's output on an NVIDIA RTX PRO 5000 (CUDA), from the same release files. The enemy tiers example was added later still: its image is the output of the workflow's own node classes (Clip Encode, Sampler, Enemy Tiers) run outside the ComfyUI server on an NVIDIA RTX PRO 5000 Blackwell, from the same release files. The game-jam kit example ran through ComfyUI's HTTP API (the pinned revision) on the same RTX PRO 5000 and saved its asset pack; `scripts/game_jam_kit.py` run in one process wrote the same atlas and manifest, byte for byte. After its tiers moved to Enemy Tiers, the example image and the demo sets were made again with `scripts/game_jam_kit.py` in one process on the same GPU.
+All 27 example workflows of 0.3.0 (d62-1211; Nyx 36M for the Nyx example), the 26 in this pack and the Lospec example that has since moved to [Pixel Art Lospec Palettes](https://github.com/thalismind/comfyui-pixel-art-lospec), ran through ComfyUI's HTTP API at the pinned revision on one NVIDIA RTX PRO 5000 Blackwell on 2026-12-15 and saved their images ([log](verification/comfy-e2e-20261215.txt)); each canvas JSON also loaded in the ComfyUI frontend, and its converted prompt gave the same images, pixel for pixel. The example images match these runs up to a few pixels' colour drift between GPUs and torch builds; the Edit with the Gradients LoRA, Doodle to sprite and NPC crowd images were redrawn from this run. In the same day's first run, of the 25 examples before Expression sheet and NPC crowd, the Solstice examples other than ONNX also ran on the Turbo 20-step and 5-step students (the tileset examples want the Regular model: on Turbo the cobblestones come out mushy). An earlier run of the first 18 examples on an NVIDIA RTX A6000 is in [verification/comfy-cuda-d62.txt](verification/comfy-cuda-d62.txt), and the Solstice, ONNX and Nyx examples have a rendered PNG in [verification](verification/). In an earlier check, `scripts/game_jam_kit.py` run in one process wrote the same atlas and manifest as the game-jam kit workflow, byte for byte.
 
 ## More nodes
 
@@ -203,16 +236,19 @@ All 18 example workflows, on d62-1211, ran through ComfyUI's HTTP API on one NVI
 - **9-Patch Border** and **Border Preset** (a 9-slice border inside the canvas or around it, tiled or stretched with nearest sampling): [docs/nodes.md#9-patch-border](docs/nodes.md#9-patch-border)
 - **Idle Animation** (modes, masks, strengths, blink and accent prompts) and **Save GIF**: [docs/nodes.md#idle-animation](docs/nodes.md#idle-animation)
 - **Turnaround** (views, `<view>` prompts, reference window, mirror, rerolls, your own front sprite): [docs/nodes.md#turnaround](docs/nodes.md#turnaround)
+- **Expression Sheet** (expressions, `<expression>` prompts, the word table, face mask, methods, rerolls, your own sprite): [docs/nodes.md#expression-sheet](docs/nodes.md#expression-sheet)
 - **Walk Cycle** (side, front and back walks, hops, shear or redraw legs, stride, repair): [docs/nodes.md#walk-cycle](docs/nodes.md#walk-cycle)
 - **Enemy tiers** (tier presets and custom hues, what is protected, grey sprites, effects, refine): [docs/nodes.md#enemy-tiers](docs/nodes.md#enemy-tiers)
 - **Game-jam kit** (Game Jam Theme, Idle Set, Asset Pack Add and Export, the manifest format): [docs/nodes.md#game-jam-kit](docs/nodes.md#game-jam-kit)
+- **NPC Crowd** (theme presets and lines, attribute lists, clean and near-duplicate checks, palette and skin ramp, the manifest, `npcs:` in the game-jam kit): [docs/nodes.md#npc-crowd](docs/nodes.md#npc-crowd)
+- **Head Loader** and **Head Sampler** (64×64 sprites with the experimental 64 px head: head files and versions, LoRAs under the head, the cascade, anchoring, colour clean-up, upscaling your own 32 px sprites): [docs/nodes.md#heads-64-px-sprites](docs/nodes.md#heads-64-px-sprites)
 
 ## Tests and CI
 
-[GitHub Actions](.github/workflows/test.yml) and [Forgejo Actions](.forgejo/workflows/test.yml) run the weight-free CPU suite on pushes and pull requests against a pinned ComfyUI checkout. From an environment with the plugin and ComfyUI dependencies installed:
+[GitHub Actions](.github/workflows/test.yml) and [Forgejo Actions](.forgejo/workflows/test.yml) run the weight-free CPU suite on pushes and pull requests against a pinned ComfyUI checkout. Before the tests, a scan of the files the Comfy registry receives (`git ls-files` minus `.comfyignore`) fails on network, process, environment, pickle and `torch.load` calls outside an allowlist ([.github/scripts/scan_allowlist.txt](.github/scripts/scan_allowlist.txt), empty). A tag push publishes to the Comfy registry and creates the GitHub release page ([publish.yml](.github/workflows/publish.yml)); the manual [GitHub release](.github/workflows/github-release.yml) workflow backfills or updates the page for an existing tag. From an environment with the plugin and ComfyUI dependencies installed:
 
 ```sh
 HF_HUB_OFFLINE=1 PYTHONPATH=/path/to/ComfyUI python -m unittest discover -s tests -v
 ```
 
-The suite checks node sockets and example graphs, the Solstice Prism conditioning contract, menu and pinned downloads (with a tiny random Prism), solver guidance and self-conditioning, LoRA isolation, mask polarity, repair connectivity, preview pixels and the release inventory. To also check real Prism weights against each repo's own modelling code, set `PIXEL_ART_PRISM_60M` and `PIXEL_ART_PRISM_140M` to full clones of the two Hub repos; without them those two tests report as skipped. The heavyweight `scripts/check_matrix.py`, `scripts/check_reference.py` and `scripts/check_adapters.py` checks are separate: they need locally installed release files and are not silently skipped as CI passes.
+The suite checks node sockets and example graphs, the Solstice Prism conditioning contract, menu and pinned downloads (with a tiny random Prism), solver guidance and self-conditioning, LoRA isolation, mask polarity, repair connectivity, preview pixels and the release inventory. To also check real Prism weights against each repo's own modelling code, set `PIXEL_ART_PRISM_60M` and `PIXEL_ART_PRISM_140M` to full clones of the two Hub repos; without them those two tests report as skipped. The 64 px head's cascade is checked offline against pixels drawn by the head repository's own `cascade64.py` code on a tiny random model (`tests/data/head64_tiny.npz`, from `scripts/head64_fixture.py`); set `SOLSTICE_REPO` to a Solstice 62M clone with the d62-1211 weights and `HEAD64_REPO` to a clone of the [head repository](https://huggingface.co/ThalisAI/solstice-62m-head64-experimental) to compare the nodes with the real model and head, pixel for pixel on the CPU (`HEAD64_PROMPT=1` also runs `cascade64.py` itself with a prompt and T5Gemma-2b). The heavyweight `scripts/check_matrix.py`, `scripts/check_reference.py` and `scripts/check_adapters.py` checks are separate: they need locally installed release files and are not silently skipped as CI passes.

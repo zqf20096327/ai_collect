@@ -88,8 +88,8 @@ Download macOS, Linux, and Windows binaries from [GitHub Releases](https://githu
 #### Windows (x64)
 
 The prebuilt ZIP is the easiest installation and does not require Rust. On the
-[v0.7.7 release page](https://github.com/0xMassi/webclaw/releases/tag/v0.7.7),
-download `webclaw-v0.7.7-x86_64-pc-windows-msvc.zip`. Extract it in File Explorer,
+[v0.7.10 release page](https://github.com/0xMassi/webclaw/releases/tag/v0.7.10),
+download `webclaw-v0.7.10-x86_64-pc-windows-msvc.zip`. Extract it in File Explorer,
 open PowerShell in the extracted folder containing `webclaw.exe`, and run:
 
 ```powershell
@@ -112,7 +112,7 @@ directory if bindgen cannot find it, for example:
 
 ```powershell
 $env:LIBCLANG_PATH = "C:\Program Files\LLVM\bin"
-cargo install --git https://github.com/0xMassi/webclaw.git --tag v0.7.7 --locked webclaw-cli
+cargo install --git https://github.com/0xMassi/webclaw.git --tag v0.7.10 --locked webclaw-cli
 webclaw --version
 ```
 
@@ -131,8 +131,8 @@ docker run --rm ghcr.io/0xmassi/webclaw https://example.com
 ### Cargo
 
 ```bash
-cargo install --git https://github.com/0xMassi/webclaw.git --tag v0.7.7 --locked webclaw-cli
-cargo install --git https://github.com/0xMassi/webclaw.git --tag v0.7.7 --locked webclaw-mcp
+cargo install --git https://github.com/0xMassi/webclaw.git --tag v0.7.10 --locked webclaw-cli
+cargo install --git https://github.com/0xMassi/webclaw.git --tag v0.7.10 --locked webclaw-mcp
 ```
 
 If building from source fails because native build tools are missing, install the platform prerequisites:
@@ -454,7 +454,7 @@ The index is a free shared service, so webclaw sends it one request at a time, a
 
 `--path-prefix`, `--include-paths` and `--exclude-paths` filter the list as they filter a crawl, and the fallback crawl spends its pages inside them. `--query` lists the URLs best match first by the words in their paths, weighting words that few of the site's paths share, and putting whole-word matches ahead of longer words a query word only starts ("auto" in `auto.html` before `autovacuum.html`). It reads no page, so it only helps when the URL names the topic: "cancel an asyncio task" puts `asyncio-task.html` first among the docs.python.org URLs. `--map-limit` keeps the first N, after the ranking. The MCP `map` tool takes `source`, `limit` and `query`.
 
-On 10 sites in our benchmark (docs, news, shops and blogs, half of them without a sitemap), `--map-source sitemap,cc` found 44,122 URLs on the sites' own hosts against 17,026 for plain `--map`, and 96% of a sample answered 200 with HTML. On the day we measured, the index failed on 4 of the 10 sites even so. See [benchmarks](benchmarks/README.md#url-discovery).
+On 10 sites in our benchmark (docs, news, shops and blogs, half of them without a sitemap), `--map-source sitemap,cc` found 44,122 URLs on the sites' own hosts against 17,026 for plain `--map`, and 96% of a sample answered 200 with HTML. On the day we measured, the index failed on 4 of the 10 sites even so.
 
 ### Workflow examples
 
@@ -702,6 +702,10 @@ webclaw/
 
 ## Configuration
 
+The CLI and the MCP server read these from the environment, and from `~/.webclaw/.env`
+when it exists, or from the file `WEBCLAW_ENV_FILE` names instead. They never read a
+`.env` or `proxies.txt` from the current directory.
+
 | Variable | Description |
 | --- | --- |
 | `WEBCLAW_API_KEY` | Hosted API key |
@@ -714,10 +718,12 @@ webclaw/
 | `ORCAROUTER_BASE_URL` | OrcaRouter base URL (defaults to https://api.orcarouter.ai/v1) |
 | `WEBCLAW_PROXY` | Single proxy URL |
 | `WEBCLAW_PROXY_FILE` | Proxy pool file |
+| `WEBCLAW_ENV_FILE` | Env file the CLI and MCP server load instead of `~/.webclaw/.env` |
 | `WEBCLAW_ALLOW_CIDRS` | Comma-separated CIDRs or addresses that webclaw may fetch although they are private or reserved, e.g. `198.18.0.0/15` when a TUN-mode proxy's fake-IP DNS answers every domain with an address from that range (otherwise every page tool fails with "blocked private or internal address"). For the MCP server, set it in the server's `env` block. Loopback, link-local, multicast and cloud metadata addresses stay blocked whatever it lists |
 | `WEBCLAW_RENDER` | MCP server rendering: `auto` (default), `always` or `never`; needs a `browser` build |
 | `WEBCLAW_CDP_URL` | MCP server renders with the browser at this DevTools endpoint instead of launching Chrome |
 | `WEBCLAW_BROWSER_PROFILE` | MCP server keeps its browser's cookies and storage in this directory between runs; see `--browser-profile` |
+| `WEBCLAW_ALLOW_SESSION_ACCESS` | Set to `1` to let MCP clients run `executeJavascript` steps in the persistent browser profile and request `capture_credentials`; both are refused otherwise |
 | `WEBCLAW_CHROME` | Chrome executable to launch for rendering |
 | `WEBCLAW_MCP_TOKEN` | Bearer token `webclaw-mcp --http` requires from every client |
 

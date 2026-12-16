@@ -12,7 +12,7 @@
 ![Papers](https://img.shields.io/badge/papers-401-B31B1B?style=flat-square&logo=arxiv&logoColor=white)
 ![Systems](https://img.shields.io/badge/systems-122-0EA5E9?style=flat-square&logo=probot&logoColor=white)
 ![Workbenches](https://img.shields.io/badge/workbenches-64-181717?style=flat-square&logo=github&logoColor=white)
-![Benchmarks](https://img.shields.io/badge/benchmarks-85-F59E0B?style=flat-square&logo=speedtest&logoColor=white)
+![Benchmarks](https://img.shields.io/badge/benchmarks-86-F59E0B?style=flat-square&logo=speedtest&logoColor=white)
 ![Datasets](https://img.shields.io/badge/datasets-55-10B981?style=flat-square&logo=databricks&logoColor=white)
 ![Daily Papers](https://img.shields.io/badge/%F0%9F%A4%97%20daily%20papers-285-FFD21E?style=flat-square)
 
@@ -32,7 +32,7 @@
 - [🔭 Research Stages](#-research-stages) (73)
 - [🌍 Domains](#-domains) (60)
 - [🧠 Scientific Foundation Models](#-scientific-foundation-models) (14)
-- [📊 Benchmarks & Evaluation](#-benchmarks--evaluation) (85)
+- [📊 Benchmarks & Evaluation](#-benchmarks--evaluation) (86)
 - [🏆 Leaderboards & Live Trackers](#-leaderboards--live-trackers) (5)
 - [📦 Datasets, Corpora & Environments](#-datasets-corpora--environments) (55)
 - [🛡️ Safety, Ethics & Policy](#-safety-ethics--policy) (20)

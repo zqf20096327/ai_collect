@@ -4,39 +4,38 @@
 [![License](https://img.shields.io/badge/License-AGPLv3-blue.svg?style=flat-square)](LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.com/invite/wnBb7ZQDUC)
 
-Observer is a framework that deploys micro-agents that monitor your screen, camera and audio, and take action when something happens. It runs on local models, so your data stays **100% private**.
+**Your agent shouldn't burn tokens waiting.**
 
-<img src="./assets/demo.gif" alt="Observer demo: an agent that calls you when a Steam download finishes" />
+It costs [a median of $4.65 USD](https://arxiv.org/abs/2606.05342) for an agent to monitor a 40 minute task. Observer does it for free. 
 
-## What you can do
+Monitoring anything on screen with decision models.
 
-### When X then Y. 
+It works with Claude Code, OpenCode, Codex, OpenClaw, Hermes or any MCP client.
 
-- When my training crashes, call me.
-- When I'm out of the queue, SMS me. 
-- When I get distracted, WhatsApp me. 
-- When my Steam game downloads, Telegram me. 
-- When my overnight render fails, call me. 
-- When I haven't made progress, WhatsApp me. 
-- When an appointment is available, send me a Whatsapp. 
-- When an item is back in stock, send me a Telegram.
+<img src="./assets/demo.gif" alt="Sped-up recording: Claude Code waits for a Colab training with Observer and wakes up to fix it when it crashes" />
 
-## MCP Mode
+## Install
 
-It gives your agent the tools to monitor anything without wasting tokens. See [sentinel-bench](https://github.com/microsoft/sentinel_environments/).
+```
+curl -fsSL https://observer-ai.com/install.sh | sh
+```
 
-Let Claude Code, OpenClaw, Hermes, (or any MCP client) build and run your micro-agents. 
+On Windows, in PowerShell: `irm https://observer-ai.com/install.ps1 | iex`
+
+Then add it to your agent:
 
 ```
 claude mcp add observer -- observe mcp
 ```
+claude, codex, opencode, hermes, agy 
 
-This lets the harness open Observer when it needs it.
-
-### OR
+or openclaw:
+```
+openclaw mcp add observer --command observe --arg mcp
+```
 
 <details>
-<summary>Connect over HTTP instead</summary>
+<summary>Connect over HTTP instead (cool for iOS and Android)</summary>
 
 For clients that want to connect directly (e.g. mobile app). Observer has to be open already:
 
@@ -48,9 +47,25 @@ The token is on App Settings -> MCP
 
 </details>
 
-- "Keep an eye on the jobs page. If a new role mentions Kubernetes in the requirements, apply to it and let me know."
 
-## Get started
+
+## What you can ask your agent
+
+- When my Ansys Mechanical solve stops, check the results and SMS me the report.
+- When my After Effects queue finishes, upload the renders to Drive, if it fails call me.
+- When my Colab training crashes, fix the error and Telegram me.
+- When the new UI rolls out in my app, screenshot it and post it on Slack.
+- When my GitHub workflow is stuck for 2h, cancel it and rerun it.
+- When my COMSOL study stops, export the data and plot it.
+- When I stop drawing on Krita, roast me back to work.
+
+## How waiting works
+
+1. Your agent calls `wait_for("Is the training still running?")`, with a box around the part that matters.
+2. A small local decision model checks that box every 10 seconds.
+3. When the answer changes, your agent wakes up.
+
+## Using the App (just notifications)
 
 **Web app (no install):** open [app.observer-ai.com](https://app.observer-ai.com/) and download a model to run it in your browser.
 
@@ -60,7 +75,7 @@ The token is on App Settings -> MCP
 
 Then describe what you want Observer to watch, or build an agent yourself from the **Micro Agents** tab.
 
-## How it works
+## How the framework works
 
 Each micro-agent runs in a loop: **Sensors → Model → Code**.
 
@@ -110,7 +125,7 @@ if (response.includes("OBSERVER")) {
 - `sendPushover(user_token, message, images?, title?)`
 - `call(phone_number, message)`†
 - `sendWhatsapp(phone_number, message, images?, videos?)`†
-- `sendSms(phone_number, message, images?, videos?)`†: blocked for US/Canada (A2P policy)
+- `sendSms(phone_number, message, images?, videos?)`†
 - `notify(title, options)`: browser notification (some browsers block these)
 - `sound(name?, volume?)`: local sound, no account needed
 
@@ -218,4 +233,4 @@ Free code signing on Windows provided by [SignPath.io](https://signpath.io/), ce
 
 ## License
 
-[AGPLv3](LICENSE). Built by Roy Medina for the Observer AI community.
+[AGPLv3](LICENSE). Built with ❤️  by Roy Medina for the Observer AI community.

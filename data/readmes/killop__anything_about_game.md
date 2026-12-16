@@ -984,6 +984,7 @@ Table of Contents
 - https://github.com/Yunasawa/YNL-Audio
 - [Online Tone Generator](https://theaudiostuff.com/tools/signal-generator/) Free browser tone, noise and sweep generator (sine, square, triangle, saw; white, pink, brown noise) with WAV export, no signup. 免费在线音频信号发生器，可导出 WAV。
 - [UI Sound Board](https://anipixels.github.io/tools/ui-sound-board/) Free browser board to play 133 game UI sound effects and short jingles (clicks, coins, puzzle, card, cozy and winter sounds) with search, pack filter and volume; the sounds are free WAV/OGG downloads, commercial use allowed, credit optional. 免费在线试听 133 个游戏 UI 音效和短音乐。
+- [Plastic Audio Trimmer](https://plastic.audio/audio-trimmer/) Free browser tool to trim the start and end of WAV/MP3 sound effects and music, files stay on your device, no signup.
 #### Music-Tool/Editor
 - https://www.image-line.com/
 - https://www.goldwave.com
@@ -1058,6 +1059,7 @@ Table of Contents
 - [flux-dynamic-hair](https://assetstore.unity.com/packages/tools/animation/flux-dynamic-hair-skirt-tail-bone-control-tool-164940?)
 - [fluffy-grooming](https://assetstore.unity.com/packages/tools/modeling/fluffy-grooming-tool-193828)
 - [Unity-HairFX-Tutorial](https://learn.u3d.cn/tutorial/Unity-HairFX-Tutorial?
+- [vibegameengine/mesh-2-hair](https://github.com/vibegameengine/mesh-2-hair)：mesh-2-hair：在浏览器中用 WebGPU 把单个网格的 .GLB 角色半身像（Tripo、Meshy、Rodin、ZBrush 等雕刻或 AI 生成、皮肤以绿幕色标记）转换为可用于生产的 3D 头发与面部毛发 groom：按绿幕皮肤遮罩分离头发区域并去除绿溢色，重建封闭的头皮与被胡须遮住的上唇、下颌轮廓；生成头皮头发、胡子、络腮胡、胡茬和眉毛五个区域的发丝曲线；提供 7 种 Blender 风格的实时发丝曲线雕刻笔刷和 60 Hz 的 Chaos/Niagara FTL-XPBD 发丝物理；导出符合 UE5 Groom 导入规范与 MetaHuman 的二进制 Ogawa Alembic (.abc)，以及 OBJ 折线、JSON 曲线和 GLB；另有无界面 SDK；MIT 许可
 ##### Human/Stage
 - [poser](https://www.posersoftware.com/) 
 - [daz3d](https://www.daz3d.com/home)
@@ -1102,6 +1104,7 @@ Table of Contents
 - [nuke](https://www.foundry.com/products/nuke)
 - [emberGen](https://jangafx.com/software/embergen/)
 - [vfx.lab](https://github.com/spellbound-labs/vfx.lab)：浏览器里的风格化 3D 特效绘制工具，面向游戏和动漫：沿路径绘制粒子、飘带和着色网格，用时间轴叠层，可一键套风格并导出视频、精灵图或效果文件
+- [achrefelouafi/VFXPlayground2Gen2ThreeJS](https://github.com/achrefelouafi/VFXPlayground2Gen2ThreeJS)：浏览器里的 Three.js 法术特效秀（VFX Shots 2）：十个实时电影级法术，可暂停、逐帧回放并在编辑器里调大小、光晕和颜色；在线演示 https://vfxplayground2.chirostudio.xyz/
 ##### Course
 - https://study.163.com/course/introduction.htm?courseId=1002818014#/courseDetail?tab=1
 #### Material
@@ -1489,6 +1492,7 @@ Table of Contents
 - https://github.com/linfuqing/ZGUPEntitiesAnimations supported
 - [AnimationRiggingExtensions](https://github.com/madc0der/AnimationRiggingExtensions) Repository with patched or new constraints for Unity AnimationRigging package
 - [unity-animation-system](https://github.com/amirhoseinjfri/unity-animation-system) A robust Unity animation manager that enables smooth crossfade transitions, queuing, looping, and layer locking with callback support
+- [GameFXAI/reverse-animate-anything](https://github.com/GameFXAI/reverse-animate-anything)：把任意已绑定骨骼的 3D 角色或生物的动画重定向到 AI 生成的 3D 模型的引擎与命令行工具：自动检测 Unity Humanoid、UE5、VRM、Mixamo、ActorCore 等目标骨骼预设，标定 T 姿势，带脚部接触检测、双骨腿部 IK 与地面钳制；可为未绑定的 AI 生物网格重建 123 骨骨架并转移蒙皮权重，提供量化基准和单片段校验，无损导出带动画的 GLB；另有实验性的视频动作匹配流程（供编程 Agent 对照参考视频修正动作）和只读 MCP 服务器
 #### Character-Controller
 - [Project_TCC](https://github.com/unity3d-jp/Project_TCC)
 - [Unity-3d-Movements](https://github.com/Egecekic/Unity-3d-Movements)
@@ -1663,6 +1667,7 @@ Table of Contents
 - https://github.com/Gaurav-Gosain/tuios
 - https://clig.onev.dev/
 - https://wezterm.org/
+- [Rabbit Developer Console](https://github.com/Lost-Rabbit-Digital/lrd_developer_console) godot-plugin, in-game developer console
 
 ## Scenes
 #### Terrain
@@ -1676,18 +1681,4 @@ Table of Contents
 - [CTS](https://assetstore.unity.com/packages/tools/terrain/cts-2019-complete-terrain-shader-140806) UnityPlugin
 - [Map Magic](https://assetstore.unity.com/packages/tools/terrain/mapmagic-world-generator-56762) UnityPlugin
 - [UnityMapMagic2Extensions](https://github.com/yolanother/UnityMapMagic2Extensions)
-- [Terrain Composer](https://assetstore.unity.com/packages/tools/terrain/terrain-composer-2-65563) UnityPlugin
-- [Landscape Builder](https://assetstore.unity.com/packages/tools/terrain/landscape-builder-55463) UnityPlugin
-- [TerraLand 3](https://assetstore.unity.com/packages/tools/terrain/terraland-3-119097) UnityPlugin
-- [MegaSplat](https://assetstore.unity.com/packages/tools/terrain/megasplat-76166?aid=1011l37NJ&utm_source=aff) UnityPlugin
-- [World Streamer](https://assetstore.unity.com/packages/tools/terrain/world-streamer-2-176482) UnityPlugin
-- [Voxeland](https://assetstore.unity.com/packages/tools/terrain/voxeland-9180) UnityPlugin
-- [terrain-grid-system](https://assetstore.unity.com/packages/tools/terrain/terrain-grid-system-47215)UnityPlugin
-- [terrain-slicing-dynamic-loading-kit](https://assetstore.unity.com/packages/tools/terrain/terrain-slicing-dynamic-loading-kit-5982) UnityPlugin
-- [floating-origin](https://assetstore.unity.com/packages/tools/network/floating-origin-ultimate-infinite-multiplayer-world-solution-204179?) UnityPlugin
-- [gaia](https://forum.unity.com/threads/backwoods-gamings-addons-for-gaia.389067/)
-- https://github.com/JuniorDjjr/Unity-Procedural-Stochastic-Texture-Terrain-Shader
-- https://github.com/staggartcreations/UnityTerrainLayerSampler
-- https://github.com/roundyyy/Fast-Terrain-To-Mesh-Coverter
-##### Unity-Tool
-- [PrefabPainter](https
+- [Terrain Composer](https://assetstore.unity.com/packages/tools/terrain/terrain-composer-2-65563) Unity

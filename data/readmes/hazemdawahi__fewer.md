@@ -7,6 +7,8 @@
 
 <h3 align="center">Fewer for Claude Code: <!--n:rounds-tokens-->89–94%<!--/n--> fewer tokens on <!--n:tasks-count-->9<!--/n--> everyday jobs added together, in every benchmark round. Same answers, nothing forgotten.</h3>
 
+<p align="center">Claude reads the short version of long outputs. The full text stays on your computer for when it needs more.</p>
+
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-6366F1?style=flat-square" alt="License: Apache 2.0"></a>
   <img src="https://img.shields.io/badge/version-1.3.0-818CF8?style=flat-square" alt="Version 1.3.0">
@@ -126,8 +128,8 @@ To show your own number: `fewer badge` makes a badge for your README from your o
 | `fewer update` | Get the new version, and update Fewer's plugin in Claude Code if you have it (`--no-plugin` leaves it) |
 | `fewer claude-md on` / `off` | Helpers and workflow agents read your CLAUDE.md files (the default), or start without them |
 | `fewer tools` / `fewer tools all` | Which Claude Code tools Fewer leaves out of a chat's start, or every tool back |
-| `fewer autoclear off` / `on` | Long chats: your next message goes to a fresh chat by itself, where you were carried over; long helpers and workflow agents forget their old outputs, elephant memory (Fewer's plugin; on by default) |
-| `fewer threads off` / `on` | New in 1.3. Turn Claude Code's message threads off, or back on, so elephant memory can work on long helpers. Opt-in: Fewer never sets it by itself |
+| `fewer autoclear off` / `on` | Long chats: your next message goes to a fresh chat by itself, where you were carried over; long helpers and workflow agents leave their old outputs out of what they read (Fewer's plugin; on by default) |
+| `fewer threads off` / `on` | New in 1.3. Turn Claude Code's message threads off, or back on, so Fewer can keep long helpers small too. Opt-in: Fewer never sets it by itself |
 | `fewer notes KEY` | New in 1.3. The notes a helper wrote on its job's files, where `short_report = on` kept them out of the main chat. KEY: as the helper's report says |
 
 In a Claude Code chat: `/fewer-tokens`, `/fewer-analyze`, `/fewer-memory`, `/fewer-off`, `/fewer-on`, `/fewer-claude-md` (and its `-on`, `-off`; the old names `fewer subagents claude-md` and `/fewer-subagents-claude-md` still work). With Fewer's plugin they need no reply of Claude's.

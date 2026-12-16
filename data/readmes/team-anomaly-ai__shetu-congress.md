@@ -29,7 +29,7 @@
 
 <p align="center">
   <a href="https://shetu-congress.vercel.app"><b>Live app</b></a> ·
-  <a href="https://youtu.be/XpyHd9gYYn0">Video (3 min)</a> ·
+  <a href="https://youtu.be/Ci3E9ws1YRg">Video (3 min)</a> ·
   <a href="https://shetu-api.onrender.com">API status</a> ·
   <a href="https://shetu-api.onrender.com/docs">API reference</a> ·
   <a href="#using-the-demo">Demo guide</a>
@@ -173,6 +173,7 @@ Three roles are always named in the same order: **the employee is the person She
 - A live rules inspector; approval unlocks only when every rule passes
 - Load bars showing each person's weekly cover hours against their total spare hours, with the cover they already hold on other leaves
 - Changes during leave reported in one sentence and decided in one click
+- Each cover colleague's private link can be copied, or opened as a ready message in the manager's own mail app; Shetu emails nothing itself
 
 **For cover colleagues**
 - A signed link to a phone page with their own duties and the employee's words about them; no account needed

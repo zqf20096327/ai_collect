@@ -32,7 +32,7 @@
 
 Open-source calorie and nutrition tracker for iPhone, iPad, and Android. Log food by voice, photo, barcode, text, or manual entry; review the estimate before saving; and track macros, water, progress, and workouts. Use your own AI key, choose a supported on-device option, or subscribe to optional Hosted Plus/Pro without managing a key. The core tracker has no required account, general Fud AI-operated cloud sync, analytics, or ads. The optional 18+ Weekly Challenge shares a display profile and aggregate scores, not your raw diary.
 
-**In this build:** Home has the seven-day diary strip, a calendar popup, and a round **+** for logging food or finding Favorites. Open Weekly Challenge inside Progress, or switch between your workout diary and exercise library inside Workouts. Live Voice starts from the orb; you can choose a mascot in Settings. [Release notes](RELEASE_NOTES.md)
+**In this build:** Home has the seven-day diary strip, a calendar popup, and a round **+** for logging food or finding Favorites. Open Weekly Challenge inside Progress, or switch between your workout diary and exercise library inside Workouts. Live Voice starts from the orb; you can choose a mascot in Settings, and the Talk to Fud AI control on the Lock Screen and in Control Center (the Quick Settings tile and voice widget on Android) shows the one you pick. [Release notes](RELEASE_NOTES.md)
 
 Normal updates preserve existing local and Health data.
 
@@ -56,12 +56,13 @@ Its Dun & Bradstreet D-U-N-S Number is **311099925**, issued on **28 October 202
 - **Multi-photo library import** — select up to 10 existing images, add an optional note, and analyze them together
 - **Text input** — type food descriptions
 - **Voice input** — speak your meals hands-free (6 STT options with per-provider language selection, see below)
-- **iOS Siri Shortcuts** — say phrases like "Log food in Fud AI", "Calories today in Fud AI", or "Log my weight in Fud AI"; the phrase guide lives under + → Describe Meal → Siri Phrases
+- **iOS Siri Shortcuts** — say phrases like "Log food in Fud AI", "Calories today in Fud AI", or "Log my weight in Fud AI"; the phrase guide lives under + → Describe Meal → Siri Phrases. Shortcuts actions also log water, read a day's diary, edit or delete an entry, and export the diary as JSON or CSV
 - **Manual Entry** — log known calories and macros without AI
 - **Smart serving units** — AI can show slices, pieces, cups, ml, or other visible serving units while grams stay the source of truth
 - **Review nutrition unlock** — correct calories, macros, and detailed nutrients before logging, then lock again so serving changes scale from your edits
 - **Meal What if?** — preview how a reviewed meal changes today's calories and macros, then ask AI for a practical suggestion before logging
 - **Saved Meals** — Recents, Frequent, and Favorites with safer swipe actions, search, and drag-to-reorder
+- **Repeating foods** — choose Repeat… on a logged food (a daily vitamin, your morning coffee) and it logs itself on the days and at the time you pick; pause it, skip the next day, or stop it from Saved Meals. Entries are added when the app opens, once per day, and a deleted one never comes back
 - **Retryable analysis** — failed image analysis offers Retry and Cancel without limiting the number of retries
 
 ### Intelligence
@@ -80,6 +81,7 @@ Its Dun & Bradstreet D-U-N-S Number is **311099925**, issued on **28 October 202
 - **Scrollable week calendar** — swipe to any past week, configurable start day
 - **Food log sorting** — keep the default grouped view, or sort meal sections by latest logging order from the Home screen
 - **Progress charts** — switch between weight, optional body fat, and calculated workout burn, alongside calorie history and macro averages (1W to All Time)
+- **Diet quality score and health age** — Progress scores the nutrients you log (0–100, against general dietary guidelines) and estimates a health age from weight, activity, diet quality and water; both are calculated on the device, explained in the app, and can be switched off in App Settings. Not a medical assessment. Rules: [shared/health-insights](shared/health-insights/README.md)
 - **Progress summaries** — weight and body-fat ranges show average and net change for the selected week, month, or longer window
 - **Decimal nutrition totals** — macros and detailed nutrients preserve decimal precision in logs, Home, widgets, and View More
 - **Weight History** — tap-to-delete past entries and sync supported deletions to Apple Health / Health Connect
@@ -87,7 +89,7 @@ Its Dun & Bradstreet D-U-N-S Number is **311099925**, issued on **28 October 202
 - **Adaptive Goals** — weekly calorie correction from observed weight trend; pinned macros stay pinned and unlocked macros auto-balance. On by default for new installs (stays off if you hand-edit your plan during onboarding)
 - **Six activity levels** — Sedentary, Light, Moderate, Active, Very Active, and Extra Active use work and training descriptions instead of step-count requirements
 - **Custom meal times** — choose when Breakfast, Lunch, Dinner, and Snack begin; the app uses those boundaries for automatic meal grouping
-- **Optional water tracking** — off by default; set any practical daily goal, quick-log one to three glasses or a custom amount, see progress below calories, optionally schedule a local reminder, and optionally write water logs to Apple Health / Health Connect behind their own switch
+- **Optional water tracking** — off by default; set any practical daily goal, quick-log one to three glasses or a custom amount, see progress below calories, optionally schedule a local reminder once a day or every 1–4 hours between two times, and optionally write water logs to Apple Health / Health Connect behind their own switch
 - **Optional fasting tracking** — off by default; choose a 1–168 hour goal, start/end/cancel from the Home + menu, keep an active timer through app restarts, optionally receive a local goal alert, and edit or delete completed sessions without changing nutrition totals
 
 ### Workouts

@@ -20,8 +20,7 @@ Windows.
 - **Accessibility-first control (v0.3.0):** AX-first `ax_read` / `ax_activate`
   that reject stale snapshots, a 64-step `batch_actions` limit with structured
   failure reports, the Nova.app permission owner (development preview) and an
-  optional Chrome DevTools sidecar. Latest release: **v0.3.0** —
-  [Releases](https://github.com/bigduu/Nova/releases/tag/v0.3.0).
+  optional Chrome DevTools sidecar. [Latest release](https://github.com/bigduu/Nova/releases/latest).
 
 <p align="center"><img src="docs/demos/browser-checklist.gif" alt="Nova uses real browser MCP actions to check two demo items and prepare a review." width="720"></p>
 
@@ -33,14 +32,242 @@ macOS/Windows desktop control or model reasoning. The reproduction notes explain
 the `--npx` adapter and isolated browser.
 
 
+## Nova Agent on macOS and Windows (v0.3.2 preview)
+
+Use `nova agent --list-tools` to inspect the local semantic controls and Bamboo's
+published MCP tools. Listing requires a running Bamboo host and skips inference.
+For example, with a calendar service connected to Bamboo, try
+
+```sh
+nova agent "What meetings do I have tomorrow?"
+nova agent --execute "明天的第一场会议在哪里？"
+nova agent --mcp-server calendar --execute "List tomorrow's meetings"
+```
+
+Replace `calendar` with the server ID shown by the listing. The filter excludes
+all other tools, including local controls. Select an admitted DeepSeek V4.1 Flash model in Bamboo Vision, or use
+`--model` to require another exact catalog ID. Planning sends the task, local time, platform and
+tool definitions to the model. The default preview stops at the first proposal.
+With `--execute`, review each tool and its arguments before typing `yes`.
+This authorizes both execution and returning the result to the model. Window
+titles, calendar data and other private content may be included. Only connect
+trusted servers. MCP tools can change data. Press Return to decline.
+Agent stops on MCP image results. Check the tool before retrying, since
+the approved action may already have run.
+
+The agent refreshes the catalog between calls. A local activation requires a
+fresh semantic read and another read of the same window before completion.
+The default limit is six calls. A timeout can leave an action in flight.
+Check the target before retrying. Calendar and weather data depend on an
+authorized tool or accessible desktop content. Use the matching Bamboo source
+build for direct loopback MCP execution. An older host may list a tool and
+return HTTP 404 on execution.
+
+## Nova Live on macOS and Windows (v0.3.2 preview)
+
+With `--window`, Live selects a route automatically. Omit `--execute` for preview.
+
+1. **Local controls.** A complete instruction such as `click Start Demo` or
+   `点击“开始”` can select a unique enabled button without contacting Bamboo.
+   Preview skips image capture. Execution still checks the window and control
+   around each individual confirmation.
+2. **Text planning.** For semantic matching across languages, Bamboo receives
+   the goal, step limit and up to 48 eligible button names. These names may be
+   sensitive. The model selects numbered buttons. The text request omits
+   screenshots and editable field values. During execution Nova captures the
+   local confirmation frame while waiting for the text response.
+3. **Visual planning.** Live may send the selected window image if no usable
+   names are available, the text planner requests vision or the expected
+   status needs visual verification. A rejection, invalid reply or cancellation
+   stops the task. Nova never retries clicks automatically.
+
+For tasks that depend on the window layout, add `--vision`. After local
+matching, Nova skips the text request and prepares the screenshot while
+discovering the model. This can save one model round trip. Even a preview
+may send the window image. Execution still checks the window again after
+confirmation.
+
+Use `--local-only` to keep the task and images on this device. For connected
+enterprise tools such as calendars use `nova agent`.
+
+With no `--window`, Nova sends only the
+task text. The model can propose one public web search, ask for a missing
+detail or stop. Check the engine and keywords before approving. Use
+`--search` for literal keywords without contacting Bamboo.
+
+Name Google, Baidu or Bing in your request or use `--engine`. Conflicting
+selections stop the search. Set `NOVA_SEARCH_ENGINE` to `google`, `baidu` or
+`bing` to choose a default. Without a preference, Nova uses Baidu when the
+system region is mainland China (CN) and Google otherwise. This uses the
+system setting without IP geolocation. Nova never retries with another engine.
+
+```sh
+nova live 'Could you look up the latest AI news for me?'
+nova live '最近のAIニュースを調べてくれますか？'
+nova live --execute 'Please look up Rust programming language'
+nova live --engine bing --search --execute 'Rust programming language'
+NOVA_SEARCH_ENGINE=baidu nova live "Look up today's weather in Shanghai"
+```
+
+On Windows a confirmed search opens an encoded HTTPS search URL in the
+default browser. This may leave browser history. Nova reports the browser
+handoff only. Use `--engine bing` to select Bing explicitly.
+
+On macOS search requires Google Chrome in Applications and Accessibility
+permission. After you type `yes`, Nova opens a temporary Chrome profile,
+fills the selected search box, checks its contents and presses Return. It
+verifies the query and looks for a result heading inside a link. Nova leaves
+the results for you to read. Press Ctrl-C to close the temporary browser.
+Without `--execute` the browser stays closed and no query goes to the search engine.
+Network errors, consent pages and layout changes can stop the task.
+If a city is missing for weather, rerun with the city included. The search
+route has no access to personal calendars and cannot schedule meetings.
+
+On Windows, keep the target visible and uncovered. Live requires Windows
+Graphics Capture and uses UI Automation patterns for clicks and scrolling.
+Text entry requires an empty, writable, focused, non-password edit control.
+A missing pattern or unverified target stops execution. Live never falls back
+to global input. After a debug build, run `.\scripts\test-live-windows.ps1`
+in an interactive PowerShell terminal to test preview and one confirmed press.
+
+Use a unique visible window title. On macOS Nova needs Screen Recording for window
+checks and Accessibility for native controls. With `--window`, visual actions
+are restricted to that window. The goal and the interface may use different
+languages. Execution requires `yes` in the terminal before each input.
+
+```sh
+nova live --window "Demo" 'デモを開始してください'
+nova live --window "Demo" --vision 'Click the large button at the bottom center'
+nova live --window "Demo" --execute --expect "Demo — Complete" 'click "Start Demo"'
+nova live --window "Demo" --local-only --execute --expect "Demo — Complete" 'click "Start Demo" then click "Finish Demo"'
+```
+
+### Find one target offline
+
+```sh
+nova live --window "Demo" --match '安排会议'
+nova live --window "Demo" --ocr 'Create Meeting'
+nova live --window "Demo" --ocr --match '安排会议'
+```
+
+Without a configured session these commands run offline. Supply one short target label. Similarity
+ranking cannot reliably interpret negation, conditions or multiple steps.
+Preview first and check the proposed target before confirming with `--execute`.
+
+- `--match` ranks native buttons. If there are no named buttons or the
+  accessibility snapshot is incomplete, Nova uses system OCR.
+- `--ocr` finds one exact line of visible text without a model pack. Add
+  `--match` for cross-language matching. Windows needs the relevant OCR
+  language pack. A text location may have no action. Windows still requires
+  an actionable UIA control.
+- Exact matches skip model loading. Semantic matching compares up to 48
+  candidates and stops on weak or close scores, missing files or a bad
+  checksum. For icons or complex instructions, use `--vision` separately.
+
+### Share one resident model with Jiandu
+
+Install the 66.9 MB Chinese and English MiniLM INT8 model and tokenizer on
+the Bamboo host. Extract `minilm-zh-en-v1.zip` under `~/.bamboo` or
+`%USERPROFILE%\.bamboo` on Windows. The files live in
+`models/minilm-zh-en-v1/`. Keep older packs in their original directory.
+The [upstream model](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2)
+was trimmed to 106,185 tokens, which can reduce quality in other languages.
+
+For a local Mac preview in the Zenith checkout, build Nova in release mode,
+Bamboo in debug mode and Jiandu in debug mode with `local-semantic`. Open
+[`shared-minilm-macos.command`](scripts/shared-minilm-macos.command).
+It starts a temporary loopback Bamboo server and warms the pack with a
+disposable Jiandu query. In this terminal run `minilm_demo` or
+`nova live --window Demo --match 安排会议`. Type `exit` to close the
+temporary server. It does not replace a running desktop installation.
+
+For other launches, give Bamboo and trusted clients the same fresh `BAMBOO_MINILM_KEY`
+(32 random bytes encoded as 64 hex digits). Keep it out of arguments and
+logs. Set `BAMBOO_MINILM_PORT` on both clients for custom HTTP ports
+(default 9562). Nova's explicit `--port` overrides this setting.
+In this session `nova live --window Demo --match 安排会议` and Jiandu
+`passages` with `local-semantic` and `"semantic":true` use one Bamboo
+encoder. It loads on demand. A missing or invalid key in a configured session
+prevents semantic inference. Use `--shared` to require a session explicitly.
+
+For standalone operation omit both session variables, or explicitly use
+`--local-only --match` in Nova. Nova checks its home pack first and then
+the directory beside the binary if the home pack is absent. Every loader
+checks size and SHA-256 before parsing and never downloads a missing file.
+
+Exact matches skip inference. For semantic matching Nova sends the target
+and candidate labels, including OCR text if used, to Bamboo on loopback.
+Screenshots stay in Nova. Shared mode stops on connection or inference failure.
+The packaging flag below only controls which files are included.
+Run `bash scripts/test-live-macos.sh shared` with the three binaries built
+to verify reuse and offline behavior using a disposable window.
+Run `bash scripts/test-live-macos.sh bench-shared` to sample process RSS in
+standalone and shared modes. RSS counts shared pages in each process.
+
+To package the program and model separately, run these commands. On Windows
+use the path to the built `nova.exe`.
+
+```sh
+python3 scripts/package-live-local.py --shared target/release/nova nova-shared.zip
+python3 scripts/package-live-local.py --model-only minilm-zh-en-v1.zip
+```
+
+Building the trimmed pack from upstream files requires Python with
+`onnx==1.23.2` and `numpy==2.5.5` on the packaging machine only.
+An already trimmed, verified pack also works without those dependencies.
+Omit both mode flags for a standalone ZIP with bundled weights. When packaging
+the model, `--assets` accepts a local directory containing `model.onnx`,
+`tokenizer.json` and `LICENSE-2.0.txt`. On macOS set `NOVA_BIN` to the extracted
+binary and run `bash scripts/test-live-macos.sh bench-local` for all three offline previews.
+
+### Execution and verification
+
+On its own, `--local-only` keeps screenshots on the device and skips Bamboo. Button names
+must match exactly. Nova resolves each button again in the current window
+and stops on an ambiguous or stale target. Use `--expect` for exact visible
+status text. When that text is already present, Nova skips input. Without
+a status check, local and text plans only confirm dispatch of the requested
+presses. Move the pointer or press Ctrl-C to stop.
+
+Both text and visual planning use the same account and model selected
+through Bamboo Vision discovery. Configure an OpenAI-compatible account for Magpie (for example
+`http://127.0.0.1:3425/v1`), admit the exact gateway ID such as
+`remote-magpie/auto/dashscope.deepseek-v4.1-flash-1214`, and select it
+for Vision. Use `--model` to pin another ID or `account/model`, and
+`--port` to change the Bamboo port (9562). DeepSeek Flash requests use
+`reasoning_effort=none`. Actual reasoning depends on the gateway.
+
+Close sensitive content first. Visual decisions send the goal, expected
+status, attempts, available button centers and selected window image to
+the model, including in preview mode. A final status check may use a crop of
+the changed region. Crops cannot authorize input. One decision can queue
+one to four named presses. Nova also supports individual clicks, scrolling
+and single-line typing. The default limit is six actions and a final check.
+Verify model-reported success yourself.
+
+After a debug build, run `bash scripts/test-live-macos.sh bench` to measure
+ten default local runs. The script immediately confirms one press in its own
+disposable window. Each measurement runs from process start through status
+readback, excluding fixture setup and human response time. The first run starts
+a capture daemon and the remaining nine reuse it. Use `sequence` for an
+interactive offline test. The `text`, `vision` and `vision-sequence` modes
+use the configured model and may incur charges.
+
+With Bamboo running, `bash scripts/test-live-macos.sh bench-model` measures
+five text and five direct visual previews on the same disposable window.
+It uses the configured model and may incur charges. It checks the selected
+button and request count, then reports median latency and the fraction
+under two seconds from process start to preview exit. Timing excludes
+confirmation, input and status verification. Set `BAMBOO_PORT` for a custom port.
+
 ## Install
 
-| Platform | Published v0.3.0 |
+| Platform | Install source |
 | --- | --- |
 | macOS 14+ (Homebrew) | `brew install bigduu/tap/nova` |
-| macOS 14+ (manual) | `nova-v0.3.0-universal-apple-darwin.tar.gz` from [Releases](https://github.com/bigduu/Nova/releases/tag/v0.3.0) |
-| Windows x86_64 | `nova-v0.3.0-x86_64-pc-windows-msvc.zip` |
-| Windows ARM64 | `nova-v0.3.0-aarch64-pc-windows-msvc.zip` |
+| macOS 14+ (manual) | `nova-v<version>-universal-apple-darwin.tar.gz` from [Releases](https://github.com/bigduu/Nova/releases/latest) |
+| Windows x86_64 | `nova-v<version>-x86_64-pc-windows-msvc.zip` |
+| Windows ARM64 | `nova-v<version>-aarch64-pc-windows-msvc.zip` |
 | Linux | Desktop control is not supported (headless protocol checks only) |
 
 **Homebrew (macOS):**
@@ -57,9 +284,9 @@ below: usually `/opt/homebrew/bin/nova` on Apple Silicon and
 `/usr/local/bin/nova` on Intel Macs.
 
 **npm (macOS and Windows):** Homebrew stays the recommended macOS install.
-`@bigduu/nova` (package version 0.3.1) is a Node launcher that downloads the
-matching [v0.3.1](https://github.com/bigduu/Nova/releases/tag/v0.3.1) GitHub
-Release binary: universal macOS, or Windows x64 / ARM64. It does not install a
+`@bigduu/nova` is a Node launcher that downloads the GitHub Release binary
+matching its package version and the host platform. It supports universal
+macOS and Windows x64 / ARM64. It does not install a
 Linux desktop binary. The MCP Registry name is `io.github.bigduu/nova`.
 
 ```sh
@@ -131,7 +358,8 @@ unrelated project. The npm package is `@bigduu/nova` (see above).
 | Path | What you get |
 | --- | --- |
 | [Published v0.3.0](https://github.com/bigduu/Nova/releases/tag/v0.3.0) (Homebrew and release archives) | Screenshots, `zoom_region`, OCR, numbered marks with `click_mark`, mouse/keyboard input, AX/UIA actions including `ax_read` / `read_ui` / `ax_activate`, `inspect_app`, managed `nova mcp`, Nova.app development preview, optional Chrome DevTools sidecar, consent-based [Chrome bridge](chrome/README.md), windows/apps, clipboard, `batch_actions` (64-step limit + structured failure), `wait`. |
-| `master` (tip of development) | Whatever lands after v0.3.0 — build from source for unreleased work. |
+| [v0.3.2](https://github.com/bigduu/Nova/releases/tag/v0.3.2) | Adds `nova live` and `nova agent`. Shared semantic matching requires a compatible Bamboo host and a separate MiniLM pack. |
+| `master` (tip of development) | Build from source for unreleased work. |
 
 Nova.app remains a **development preview** (ad-hoc signed, not notarized). Menu-bar status and virtual cursor are labelled **Preview** pending live-device acceptance ([#34](https://github.com/bigduu/Nova/issues/34), [#70](https://github.com/bigduu/Nova/issues/70)).
 
@@ -545,19 +773,15 @@ which requires a universal binary and the matching Cargo version as arguments.
 > The existing universal CLI `.tar.gz` remains the supported artifact consumed
 > by Homebrew and Bamboo; the app `.zip` does not replace it.
 
-#### Initial app setup and explicit local signing (0.3.1 source)
+#### Initial app setup and explicit local signing
 
-The current source adds `nova app status` and an explicit initial installer:
+Use the app archive and connector from the same release.
 
 ```sh
 nova app status
-nova app install --archive /absolute/path/to/nova-v0.3.1-universal-apple-darwin-development-app.zip \
+nova app install --archive /absolute/path/to/nova-v0.3.2-universal-apple-darwin-development-app.zip \
   --sha256 <64-hex-digits-from-a-trusted-release-or-catalogue>
 ```
-
-These commands are **not included in the already published v0.3.0 connector**.
-Build this source or use the matching 0.3.1 release when published; installing
-the existing v0.3.0 Bamboo plugin does not invoke setup or install Nova.app.
 
 Both commands print one JSON report with `state`, `success`, `message`, and
 `next_action`; valid apps also report their path, version, signing type,
@@ -921,14 +1145,23 @@ x86_64/ARM64 archives and the Bamboo plugin bundle. The CLI `.tar.gz` name and
 checksum outputs stay unchanged for Homebrew and the Bamboo plugin
 manifest.
 
+After signed stable plugin assets are uploaded, Release dispatches
+`publish-plugin-npm.yml` on `master` for `@bigduu/nova-plugin`. Configure the
+npm trusted publisher for `bigduu/Nova`, that workflow file and the
+`npm-plugin` environment, restricted to `master`. The CLI token is separate.
+To check or retry a release without rebuilding, run **Publish Nova plugin to npm**
+on `master` with its version (omit `v`) and `verify` or `publish`. Existing
+versions must match the signed contents. Only newer stable versions can advance
+`latest`. The one-time `activate` operation uses release `0.3.1` to publish
+`0.3.1-oidc.0` under `oidc-check`, preserving the signed plugin and `latest`.
+
 Run the hermetic release checks before tagging:
 
 ```sh
 scripts/test-release-workflow.sh
 ```
 
-The published release is **v0.3.0**. When cutting the next release, make sure the tag matches the
-manifest version. Release tags must be protected from force updates;
+The release tag must match the manifest version. Release tags must be protected from force updates;
 the workflow also serializes runs by tag and re-verifies the tag before its first
 upload. The Nova.app asset must remain labeled
 **DEVELOPMENT ONLY** until all production distribution gates are complete:

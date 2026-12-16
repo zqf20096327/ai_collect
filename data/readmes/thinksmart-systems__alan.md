@@ -36,9 +36,10 @@ early development. Its retained implementation contains:
   Agent Process state through AgentFS;
 - a terminal Shell entry, an Agent renderer and direct management commands.
 
-Alan for macOS is retired; its App, helper and shell-core/FFI source has been
-removed, together with the Ghostty dependency and `alan shell` desktop-control
-command. The file-native Alan Shell remains supported. Alan is standard-terminal-native: it
+On supported macOS targets the [installer](docs/standalone_cli_distribution.md)
+includes the optional NSH desktop and links `alan` to the CLI inside Alan.app.
+Use `--no-app` for CLI only. The former Ghostty-based desktop remains retired.
+The file-native Alan Shell
 runs in any ordinary POSIX/VT terminal (Ghostty, iTerm2, Kitty, WezTerm,
 Terminal.app, tmux, SSH) and depends on no particular terminal host.
 See [ADR-0054](docs/adr/0054-retire-desktop-client-prefer-terminal-hosts.md) and
@@ -60,6 +61,15 @@ publishes `/srv/package`; Quartermaster runs as the ordinary `/bin/q` Process.
 Installing changes the catalog only. A Process sees immutable package content
 at `/lib/pkg/<package-id>` only when its launch context carries an explicit
 package reference.
+
+## Where Alan is heading
+
+The goal is [proactive personal computing](docs/adr/0070-proactive-personal-computing.md).
+Once you delegate a recurring concern, Alan should notice relevant changes,
+check the evidence and bring you only the decisions that need your judgment.
+For example, a fix in one project could reveal the same mistake in another
+authorized project before you ask. This is a design goal. Today's workflows
+still require explicit setup.
 
 ## Execution model
 

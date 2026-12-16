@@ -33,6 +33,23 @@ Let's get started: [AI Engineering Explained: LLM, RAG, MCP, Agent, Fine-Tuning,
 
 ---
 
+## What is Agentic AI? Agentic AI vs Generative AI Explained
+
+In this blog, we will learn about Agentic AI. We will also see what Generative AI is, the loop that every AI Agent follows, a step-by-step example of an agent booking a flight, how Agentic AI differs from Generative AI, and when to use which one.
+
+We will cover the following:
+
+- What is Generative AI?
+- What is Agentic AI?
+- How does Agentic AI work?
+- An example: booking a flight
+- Agentic AI vs Generative AI
+- When to use which one?
+
+Let's get started: [What is Agentic AI? Agentic AI vs Generative AI Explained](https://outcomeschool.com/blog/agentic-ai-vs-generative-ai)
+
+---
+
 ## AI Agent Explained
 
 In this blog, we will learn about the AI Agent - what it is, how it is different from a plain LLM, its five core parts, how it works end to end, the main types, and when to use one.
@@ -52,6 +69,24 @@ We will cover the following:
 - Quick Summary
 
 Let's get started: [AI Agent Explained](https://outcomeschool.com/blog/ai-agent)
+
+---
+
+## LLM vs AI Agent
+
+In this blog, we will learn about LLM vs AI Agent. We will also see what an LLM cannot do on its own, what an AI Agent is, what turns an LLM into an AI Agent, how an agent completes a task step by step, how they differ, and when to use which one.
+
+We will cover the following:
+
+- What is an LLM?
+- What can an LLM not do on its own?
+- What is an AI Agent?
+- What turns an LLM into an AI Agent?
+- How does an AI Agent complete a task?
+- LLM vs AI Agent
+- When to use which one?
+
+Let's get started: [LLM vs AI Agent](https://outcomeschool.com/blog/llm-vs-ai-agent)
 
 ---
 
@@ -327,6 +362,23 @@ We will cover the following:
 - Summary
 
 Let's get started: [What is MCP (Model Context Protocol)?](https://outcomeschool.com/blog/what-is-mcp-model-context-protocol)
+
+---
+
+## MCP vs API
+
+In this blog, we will learn about MCP vs API. We will also see what an API is, what MCP is, why we need MCP when we already have APIs, how an MCP server wraps an API with code, how MCP and API differ from each other, and when to use which one.
+
+We will cover the following:
+
+- What is an API?
+- What is MCP?
+- Why do we need MCP when we already have APIs?
+- How does MCP work with an API?
+- MCP vs API
+- When to use which one?
+
+Let's get started: [MCP vs API](https://outcomeschool.com/blog/mcp-vs-api)
 
 ---
 

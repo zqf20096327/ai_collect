@@ -45,17 +45,17 @@ The same 15 categories appear in reports, the CLI and the docs. Four score group
 
 | Category | Rules | What it covers |
 |----------|-------|----------------|
-| Accessibility | 63 | WCAG coverage: ARIA roles and names, form labels and autocomplete tokens, colour contrast, heading order, landmarks, tables and lists, focus visibility, touch targets, captions |
-| Security | 45 | Transport and header hygiene: HTTPS and HSTS, CSP, cookie flags, mixed content, subresource integrity, leaked secrets, tokens in web storage, exposed files, open redirects, third-party cookies, and outdated JavaScript libraries with known vulnerabilities |
-| Performance | 31 | Core Web Vitals and delivery: LCP, CLS and INP hints, TTFB, compression, caching, render-blocking resources, DOM size, font delivery, legacy and unminified JS/CSS |
-| Agent experience (AX) | 19 | How ready you are for AI agents to read, discover and act on the site: whether GPTBot and Claude-User get the same content a browser does, AGENTS.md, llms.txt, Markdown responses, content signals, agent manifests |
+| Accessibility | 64 | WCAG coverage: ARIA roles and names, form labels and autocomplete tokens, colour contrast, heading order, landmarks, tables and lists, focus visibility, touch targets, captions |
+| Security | 46 | Transport and header hygiene: HTTPS and HSTS, CSP, cookie flags, mixed content, subresource integrity, leaked secrets, tokens in web storage, exposed files, open redirects, third-party cookies, and outdated JavaScript libraries with known vulnerabilities |
+| Performance | 33 | Core Web Vitals and delivery: LCP, CLS and INP hints, TTFB, compression, caching, render-blocking resources, DOM size, font delivery, legacy and unminified JS/CSS |
+| Agent experience (AX) | 20 | How ready you are for AI agents to read, discover and act on the site: whether GPTBot and Claude-User get the same content a browser does, AGENTS.md, llms.txt, Markdown responses, content signals, agent manifests |
 | On-page SEO | 32 | The per-page fundamentals: title, meta description, H1, canonical, charset, doctype, robots meta, URL shape and slugs, Open Graph and Twitter cards, social profiles, and local business signals such as NAP consistency |
 | Crawling and indexing | 31 | Whether search engines and agents can reach and index you at all: robots.txt, sitemap validity and coverage, indexability conflicts, redirect and canonical chains, soft 404s, plus hreflang and language declarations |
 | Structured data | 25 | JSON-LD validity and rich-result eligibility for Article, Product, FAQ, Review, Breadcrumb, Organization, LocalBusiness, Video and site search, and the entity graph a site declares across pages |
 | Links | 21 | Internal and external link health: broken and dead links, in-page anchors whose target is gone, redirect chains, anchor-text quality, orphan and dead-end pages, click depth |
 | Content | 35 | Text quality and honesty: common misspellings, duplicate titles and descriptions, near-duplicate pages, title-template consistency, readability, placeholder copy and development hosts left in production |
 | Trust | 20 | Evidence a reader uses to trust a site: author bylines and credentials, about and contact pages, citations, editorial policy, disclaimers, privacy policy, terms of service, cookie consent and subprocessor disclosure |
-| Images and media | 19 | Alt text, modern formats, responsive `srcset`, intrinsic dimensions and aspect-ratio mismatches, lazy loading above versus below the fold, file weight, plus video markup, thumbnails and captions |
+| Images and media | 20 | Alt text, modern formats, responsive `srcset`, intrinsic dimensions and aspect-ratio mismatches, lazy loading above versus below the fold, file weight, plus video markup, thumbnails and captions |
 | Mobile | 8 | Viewport configuration, tap-target size, legible font sizes, horizontal scroll, blocked zoom, form fields small enough to zoom the page on focus, intrusive interstitials, the web app manifest |
 | Reliability | 23 | Does it work: scripts, stylesheets and fonts that fail to load, JavaScript errors on rendered pages, broken forms and form actions, signs of compromise (injected pages, phishing kits, cloaking), content that breaks under ad blockers, and analytics tags |
 | Commerce | 2 | Product structured data and shopping-agent readiness. Scored for ecommerce and marketplace sites only; shown as Not applicable on any other site |
@@ -63,7 +63,7 @@ The same 15 categories appear in reports, the CLI and the docs. Four score group
 
 **Total: 380+ rules across 15 categories**
 
-Cloud audits also run ten [third-party rules](https://docs.squirrelscan.com/cloud/third-party) (compromised, proxied and unpinned vendor scripts, session replay and tag managers on sign-in and checkout pages, vendor counts). They are cloud-only and are not counted above.
+Cloud audits also run one opt-in LLM rule, `content/cross-page-contradictions` (not counted above, like the gap rules), and ten [third-party rules](https://docs.squirrelscan.com/cloud/third-party) (compromised, proxied and unpinned vendor scripts, session replay and tag managers on sign-in and checkout pages, vendor counts). They are cloud-only and are not counted above.
 
 See the [rules reference](https://docs.squirrelscan.com/rules) for full details.
 
@@ -266,7 +266,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Contributi
 
 ## Telemetry
 
-Telemetry is enabled by default and is deliberately minimal: event name, CLI version, a random install ID, and bounded error categories. It does not send API keys, URLs, report contents, or raw error messages. After `squirrel auth login`, telemetry requests carry your login session (the 90-day sign-in token from login, never an API key) so events tie to your account; signed out, they are anonymous. Nothing is sent when telemetry is off.
+Telemetry is enabled by default and is deliberately minimal: event name, CLI version, a random install ID, and bounded error categories. A crash prints a `cli_` reference and, with telemetry on, sends that reference and the crash's code locations (function, file name and line, no directories) through our API, never to a third party. It does not send API keys, URLs, report contents, or raw error messages. After `squirrel auth login`, telemetry requests carry your login session (the 90-day sign-in token from login, never an API key) so events tie to your account; signed out, they are anonymous. Nothing is sent when telemetry is off.
 
 Disable it permanently with:
 

@@ -8,9 +8,9 @@
 
 <h1>AnySwarm</h1>
 
-<p><strong>Build your own multi-agent Harness.</strong></p>
+<p><strong>Give your coding agent a swarm.</strong></p>
 
-<p>Build teams of isolated Agents that share findings, use host Services, and leave inspectable results. Define the workflow in TypeScript or adapt it with your Coding Agent.</p>
+<p>Call peers from your current session, keep working and change direction as you learn. Start with FreeSwarm or build a custom Harness with the TypeScript SDK.</p>
 
 <p>
   <a href="https://github.com/AnySwarm/anyswarm/releases">GitHub Releases</a>
@@ -32,6 +32,33 @@
 
 ---
 
+## Call a swarm from your current project
+
+Install the CLI on Linux or macOS with Node.js 22.19+ and a configured Codex or Pi. Local peers work in your checkout and consume model quota. No Docker setup is needed for this path.
+
+```sh
+npm install -g @anyswarm/core@latest
+anyswarm start --agents 2 --time 15m "Reproduce the parser failure. Preserve my edits."
+anyswarm list
+```
+
+Use the returned run ID in place of `RUN`. Add `--backend pi` to the start command to use Pi instead of the default Codex.
+
+```sh
+anyswarm send RUN "Keep the public API unchanged."
+anyswarm spawn RUN --workspace worktree "Try an alternative fix with the same tests."
+anyswarm inspect RUN --member a3
+anyswarm close RUN
+```
+
+**Prefer to stay in chat?** [Connect your coding agent](docs/en/reference/cli.md#freeswarm-from-an-existing-session) · [中文安装和使用](docs/zh/reference/cli.md#在当前会话里调用-freeswarm)
+
+> Ask two peers to review my diff for ten minutes. Have one check API compatibility and the other check failure recovery. Leave my files alone.
+
+The Codex, Claude Code and Pi skills can choose **free**, **repair**, **compare** or **review**. DSH uses native sessions. An Orca coordinator can start managed workers and an optional panel shows workspace activity. Shared peers can overwrite each other's edits. Review instructions are advisory. Closing stops members and preserves changes, including candidate worktrees.
+
+## Building an isolated Harness
+
 AnySwarm separates **how Agents collaborate (the Harness)** from **how Agents are isolated, supervised, and observed (the Runtime)**. You write a lightweight TypeScript Harness — host-governed Services, Agent Profiles & permissions, orchestration & events, and independent acceptance checks. The Runtime owns isolated OpenSandbox execution, host-gated model & credential access, authenticated Service bridging, partitioned archives, and verified `Stop → Export → Delete` cleanup.
 
 > Read the architecture essay: **[What Burning 100B Tokens on Agent Swarms Taught Us](docs/en/blog/100b-tokens.md)** · **[中文版文章](docs/zh/blog/100b-tokens.md)**
@@ -44,6 +71,8 @@ AnySwarm separates **how Agents collaborate (the Harness)** from **how Agents ar
 - **One Runtime, any coordination contract** — Swap between hierarchical Subagents, leased TaskPool, open-ended Substrate, or leaderless AutoResearch in plain TypeScript without changing the Runtime.
 
 ## Quick Start
+
+For local FreeSwarm, use the [short setup above](#call-a-swarm-from-your-current-project). The options below prepare OpenSandbox for isolated Harness runs.
 
 ### Option A — Set up with your Coding Agent (Recommended)
 

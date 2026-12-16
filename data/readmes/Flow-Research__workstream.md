@@ -1,254 +1,245 @@
 # Workstream
 
-Workstream is software that manages work done by people, AI agents, or both.
-It checks submitted work and makes a permanent record of the result.
+Workstream is a shared protocol for governed work and the software that
+enforces it for humans, AI agents, or both. It turns project-defined tasks,
+immutable submissions, policy-governed checks, and policy-governed acceptance
+into trusted `ContributionRecord` facts.
 
-A project sets the rules for its work. A contributor does a task and submits
-the result. Workstream checks the result against the project rules. When the
-work is accepted, Workstream makes a record that shows who did what, under
-which rules, and with what result. Other systems can then use that record.
-For example, a payment system can use it to pay the contributor.
+A project sets the rules for its work. A contributor claims a task and submits
+the result. Workstream checks the result against the project's locked rules.
+When work is accepted, Workstream writes a permanent `ContributionRecord`
+establishing who completed what, under which locked rules, using which exact
+artifact, and with what verified outcome. Finance workflows, applications, and
+future reputation projections consume those facts without controlling
+Workstream lifecycle truth.
 
 Workstream is two things:
 
-- **A shared protocol.** The protocol is the set of rules for valid work. It
-  defines how tasks are assigned, how work is submitted, checked, and reviewed,
-  and which records are made.
-- **The software that applies those rules.** This repository contains that
-  software.
+- **A shared protocol.** The rules governing valid tasks, immutable
+  submissions, checking, review, revision, and contribution records.
+- **The software that applies those rules.** This repository contains the
+  backend API, durable workers, isolated checker runtime, Finance fulfillment
+  module, Go CLI, and MCP server implementing those rules.
 
-The protocol does not yet have a separate, versioned specification or a
-conformance test suite. That work is still to be done. For more information,
-see [Protocol And Implementation](docs/protocol-and-implementation.md).
+A standalone versioned specification and independent conformance suite remain
+future formalization work; see
+[Protocol And Implementation](docs/protocol-and-implementation.md).
 
 ## How Workstream works
 
-Each piece of work goes through these steps:
+Each piece of work flows through one governed lifecycle:
 
-1. **A project sets its rules.** A project manager uploads a project guide.
-   Workstream helps turn the guide into versioned policies. Approved policies
-   are locked, so later changes do not affect work that has already started.
-2. **A contributor gets a task.** A contributor claims a ready task.
-3. **The contributor prepares the work.** The contributor puts the work into
-   one ZIP file.
-4. **Workstream checks the package before it accepts the submission.** These
-   are the *pre-submission checks*. If the package has a problem, the
-   contributor gets feedback and no submission is made.
-5. **Workstream stores the submission.** After a submission is stored, nobody
-   can change it.
-6. **Workstream checks the submitted work.** These are the *post-submission
-   checks*. They compare the work with the project's requirements.
-7. **The work is accepted, sent back, or rejected.** By default, a project
-   requires a human reviewer to make this decision. Live human review is not
-   complete yet. A project can turn off human review. If it does, work that
-   passes all required checks is accepted automatically. Failed checks can
-   send the work back. On the last permitted attempt, failed checks reject
-   the work.
-8. **The contributor revises the work if necessary.** When the work is sent
-   back, the contributor can submit a new version. The project sets the
-   maximum number of revisions and a deadline.
-9. **Workstream makes permanent records.** Every valid human review makes a
-   reviewer contribution record. An accepted submission also makes a
-   `FinalAcceptance` record and a contribution record for the contributor.
+1. **A project sets its rules.** A project manager uploads a project guide and
+   runs guide setup (`assistant` or `manager_authored`). Authorized humans
+   select registered pre-submission and post-submission checker images and
+   approve each policy phase. Approved policies are locked so later publication
+   does not alter work already in progress (revision preparation after
+   `needs_revision` may rebase a continuing task and assignment to the current
+   policy context).
+2. **A contributor claims a task.** An authorized Submitter claims a `ready`
+   task, moving it directly to `in_progress` under the project's locked rules
+   (or voluntarily skips it back to `ready` before submission).
+3. **The contributor prepares one ZIP package.** Humans and AI agents work in
+   their own tools and bundle the deliverable into a ZIP archive.
+4. **Pre-submission checks (PRE) run before a Submission is created.**
+   Workstream's pinned default PRE intake and the project's selected PRE image
+   verify package safety, size bounds, and basic structure. If PRE fails, the
+   contributor receives actionable feedback and **no `Submission` is created**.
+5. **Workstream commits an immutable `Submission`.** Once PRE passes, the
+   submission artifact and lineage are stored permanently in object storage
+   (`ArtifactStore`, backed by AWS S3 in hosted deployments and MinIO locally).
+6. **Post-submission checks (POST) run asynchronously.** Durable Celery workers
+   dispatch the project's selected POST image to the isolated Smol microVM
+   checker runner to evaluate the work against locked project requirements.
+7. **Policy-governed review or automatic acceptance decides the outcome:**
+   - **Human review required (`human_review_required=true`, default):** Passing
+     required POST checks admits the submission to the human review queue. An
+     independent Reviewer claims a lease, inspects the bounded review packet,
+     and records `accept`, `needs_revision`, or `reject`.
+   - **Automatic acceptance (`human_review_required=false`):** Passing required
+     POST checks invokes the same shared authorized `FinalAcceptance` operation
+     used by human `accept`, without fabricating a `Review` or reviewer
+     contribution.
+   - **Failed required POST checks:** Route the task to `needs_revision` while
+     revisions remain, or close the assignment and return the task to `ready`
+     when revisions are exhausted. Infrastructure failures remain distinct and
+     recoverable via Operator retry.
+8. **Revision when requested.** On `needs_revision`, the contributor submits a
+   corrected v2+ ZIP on the same assignment (with `finding_responses` for
+   blocking human review findings) within the locked revision limit and
+   deadline.
+9. **Permanent records and conditional awards.** Every valid human review
+   writes an immutable reviewer `ContributionRecord` (`completed_review`).
+   `FinalAcceptance` atomically commits the submitter `ContributionRecord`
+   (`accepted_submission`) and any frozen `CompensationAward` rows defined by
+   the locked `ContributionPolicy`.
+10. **Finance & payout fulfillment.** Downstream of accepted contributions,
+    Workstream Finance admits frozen `CompensationAward` obligations, supports
+    contributor NGN bank-account and earnings self-service, and gives Finance
+    Authorities rule configuration, weekly or immediate payout-batch previews
+    and releases, Paystack transfer execution, transient OTP finalization, and
+    webhook reconciliation.
 
-Workstream keeps the full history. It does not overwrite submissions,
-findings, reviews, or records.
+Workstream preserves full history—it never overwrites submissions, findings,
+reviews, contribution records, or payout audit trails.
+
+## What's in Workstream v0.1
+
+Workstream **v0.1** delivers the complete end-to-end backend, isolated checker
+runtime, Finance module, Go CLI, and MCP Server (a web frontend is intentionally
+deferred beyond v0.1):
+
+| Surface | Capabilities in v0.1 |
+|---|---|
+| **Backend API & Celery Workers (`backend/`)** | `181` FastAPI routes across PostgreSQL + Alembic (`18` migrations) and Celery workers covering external Flow Identity OIDC verification, project/guide setup (`assistant` & `manager_authored`), tasks, single-request ZIP submissions & 500 MiB upload authorizations, PRE/POST checking, both `ReviewPolicy` branches (`human_review_required=true` and `false`), `ContributionRecord` exports, Audit Authority reads, Operator recovery & lifecycle controls, and optional Resend email notifications. |
+| **Isolated Checker Runtime (`external_checkers/`)** | Rust checker service running pinned OCI images inside self-hosted Smol microVMs, with multi-node mTLS placement and failover, strict runner-cache and `requirement_id` validation, and a metered OpenRouter model proxy for model-based POST evaluation and AI-assisted guide setup. |
+| **Finance & Paystack Fulfillment (`backend/`, `cli/`, `mcp_server/`)** | `35` `/api/v1/finance/*` routes, `4` `/api/v1/compensation/awards/*` fulfillment routes, `compose.finance.yml` background worker overlay, `30` Go CLI commands (`workstream finance ...`), and `30` flattened MCP tools (`workstream_finance_*`). Covers contributor NGN bank accounts & earnings, Finance Authority source/binding/rule/payee/destination/arrangement management, obligation planning & authorization, weekly/immediate payout batches, and Paystack transfers (`test` mode live today; live payout mode configured per deployment). |
+| **Go CLI & Terminal Workbench (`cli/`)** | `164` commands for humans and agents covering browser and headless device login (`workstream login --device --store file`), projects, guides, tasks, ZIP submission, human review, contribution exports, audit reads, operator controls, `workstream finance ...`, and an opt-in interactive `workstream tui`. |
+| **MCP Server (`mcp_server/`)** | Authenticated Model Context Protocol adapter exposing `164` tools across `17` modules with flat, client-safe JSON input schemas, non-echoing validation errors, 500 MiB single-use submission upload authorizations, and full review, operator, and Finance tool coverage. |
+| **Hosted Operations (`deploy/hosted/`)** | Digest-pinned (`@sha256:`) GHCR container releases for `backend` and `mcp`, atomic `rollout.py` + `compose.py` deployment orchestration, Caddy TLS ingress, and health/readiness probes. |
+
+See [v0.1 Roadmap And Capability Status](docs/roadmap_status.md) for the
+detailed capability ledger, hosted deployment status, and post-v0.1 roadmap.
 
 ### Key terms
 
 | Term | Meaning |
 |---|---|
-| Project guide | The document that describes the work a project wants. |
-| Policy | A versioned set of rules made from the project guide, for example the checks to run. |
-| Task | One unit of work that a contributor does. |
-| Submission | The work a contributor sends for a task. A submission cannot be changed. |
-| Pre-submission check | A check on the ZIP package before Workstream accepts it as a submission. |
-| Post-submission check | A check on the stored submission against the project requirements. |
-| Review | A decision by an authorized reviewer: `accept`, `needs_revision`, or `reject`. |
-| `FinalAcceptance` | The record that a submission is accepted, by a reviewer or automatically. Only this record can make a contribution record for accepted work. |
-| `ContributionRecord` | A permanent record of accepted work or of a valid human review. Nobody can create or edit it directly. |
+| Project guide | The source document describing a project's deliverables and standards. |
+| Policy | A versioned, locked set of rules approved from a project guide (PRE checks, POST checks, review, revision, and contribution rules). |
+| Task | One unit of work claimed and completed by a contributor. |
+| Submission | An immutable work package committed after passing pre-submission checks. |
+| Pre-submission check (PRE) | Package intake check run before a `Submission` is created. |
+| Post-submission check (POST) | Asynchronous work evaluation run on a committed `Submission`. |
+| Review | An authorized human decision: `accept`, `needs_revision`, or `reject`. |
+| `FinalAcceptance` | The single authorized acceptance record (from human `accept` or `human_review_required=false` policy) that atomically writes the submitter `ContributionRecord` and frozen `CompensationAward` rows. |
+| `ContributionRecord` | A permanent record of accepted work or a valid human review. Cannot be forged or edited directly. |
+| `CompensationAward` & Finance | Conditional award rows—frozen for submitters at `FinalAcceptance` and for reviewers on eligible recorded human reviews (including paid `needs_revision` or `reject` reviews without `FinalAcceptance`)—fulfilled downstream through Finance obligations, payout rules, and Paystack transfers without altering Workstream lifecycle truth. |
 
-The [glossary](docs/glossary.md) defines all Workstream terms.
+See the [Glossary](docs/glossary.md) for all Workstream terms.
 
 ### What Workstream does not do
 
-- **It does not do the work.** People and agents use their own tools.
-  Workstream receives and checks the result.
-- **It does not log users in.** An external service verifies who a user is.
-  For v0.1, that service is Flow Identity. Workstream itself decides what
-  each user is permitted to do.
-- **It does not send payments.** Workstream records the contributions that a
-  project can pay for. Payment delivery is planned, not available.
-- **It does not depend on one application.** Any application, organization,
-  or industry can use the same steps.
-
-## Current status
-
-Workstream is in development. Version 0.1 is not released.
-
-These parts work in a local test run:
-
-- Set up a project from a guide, with separate approval of the pre-submission
-  and post-submission policies.
-- Create tasks, one at a time or in batches.
-- Claim a task, submit a ZIP file, and get check results.
-- Accept work automatically when a project turns off human review.
-- Make contribution records and conditional awards for accepted work.
-
-The local test run used recorded AI model output. It does not prove project
-setup with a live AI model.
-
-An isolated hosted API/Celery/Smol/AWS run also passed both review-policy
-branches. A separate live OpenRouter POST reached automatic acceptance with
-recorded model usage and replay protection. These runs used fixture identity
-and engineering submissions; they do not prove the full real-project journey.
-
-These parts are not complete:
-
-- Live human review and revision after a human decision.
-- Reviewer contribution records, because live human review is not complete.
-- Proof of project setup with a live AI model.
-- The full hosted project journey with production Flow identity.
-- Payment delivery.
-
-The [v0.1 Roadmap And Capability Status](docs/roadmap_status.md) gives the
-full, current status. Read it before you rely on a feature.
+- **It does not perform the task.** Humans and AI agents use their own tools;
+  Workstream governs rules, checks, review, and evidence.
+- **It does not own user login or passwords.** An external identity provider
+  verifies who a caller is (Flow Identity for v0.1); Workstream governs all
+  product roles, project grants, and authorization decisions.
+- **It is not tied to one application.** Any organization, product, or agent
+  workflow can run on the same lifecycle and consume `ContributionRecord` facts.
 
 ## Run Workstream on your computer
 
-This quick start uses Docker. For other setups, read the full
-[Developer Setup](docs/engineering/developer-setup.md) guide.
+This quick start uses Docker. For native Linux setup, environment variables,
+and troubleshooting, read [Developer Setup](docs/engineering/developer-setup.md).
 
 You need Git, Docker Engine, and Docker Compose v2.
 
-1. Copy the example configuration file:
+1. Copy the example configuration file and restrict permissions:
 
    ```bash
    cp .env.example .env
-   ```
-
-2. Make the file private:
-
-   ```bash
    chmod 600 .env
    ```
 
-   This command works on Linux, macOS, and Git Bash. On PowerShell, make the
-   file readable only by your Windows user before you add secrets.
+   (On Windows PowerShell, restrict `.env` to your user account before adding
+   secrets.)
 
-3. In `.env`, give `COMPOSE_PROJECT_NAME` a unique value.
+2. In `.env`, set a unique `COMPOSE_PROJECT_NAME`, choose unused host ports,
+   and replace every `change-me` placeholder with your own secrets (see
+   [local pilot runbook](docs/engineering/local-pilot.md)).
 
-4. In `.env`, replace every `change-me` value with your own secret. The
-   [local pilot runbook](docs/engineering/local-pilot.md) tells you how to
-   make the secrets.
-
-5. In `.env`, select host ports that no other program uses.
-
-6. Build and start Workstream:
+3. Build and start the core backend stack (API, Celery worker, beat scheduler,
+   PostgreSQL, Redis, and MinIO):
 
    ```bash
    docker compose --profile backend up --build --wait
    ```
 
-   This command starts the API, the background worker, the scheduler,
-   PostgreSQL, Redis, and MinIO (local file storage).
+   Optional Compose profiles (`submission-intake`, `model-proxy`, `finance`)
+   can be layered when exercising those local services.
 
-7. Make sure the API is running. Replace `<WORKSTREAM_API_HOST_PORT>` with the
-   port that you selected in `.env`. On macOS, Linux, or Git Bash:
+4. Verify liveness and readiness (replace `<WORKSTREAM_API_HOST_PORT>` with the
+   port from `.env`):
 
    ```bash
    curl --fail http://127.0.0.1:<WORKSTREAM_API_HOST_PORT>/api/v1/health
+   curl --fail http://127.0.0.1:<WORKSTREAM_API_HOST_PORT>/api/v1/ready
    ```
 
-   On PowerShell:
+   `/api/v1/health` returns `{"status":"ok"}`.
 
-   ```powershell
-   Invoke-RestMethod http://127.0.0.1:<WORKSTREAM_API_HOST_PORT>/api/v1/health
-   ```
-
-   The correct response is `{"status":"ok"}`.
-
-8. To stop Workstream:
+5. Stop the local stack:
 
    ```bash
    docker compose --profile backend down
    ```
 
-## Use the command-line client
+## CLI and MCP clients
 
-The [Workstream CLI](cli/README.md) is a terminal client for the public API.
-Download published binaries from [GitHub Releases](https://github.com/Flow-Research/workstream/releases)
-and follow the [installation and verification instructions](cli/README.md#install-a-released-binary).
-Linux x86-64, Windows x86-64, Intel Mac and Apple Silicon are supported.
-A successful build or release tag is not a published download: the release
-workflow waits for independent human approval before publishing. A CLI release
-does not deploy the backend or certify the whole service for production.
-
-You can use it to set up projects, find and claim tasks, submit work, read
-authorized task audit context and evidence, and export contribution records.
-It sends your Flow token, from
-`WORKSTREAM_TOKEN`, with each request.
-
-An eligible Submitter can read the project's approved guide before claiming work.
-The CLI uses the same ZIP command for initial work and revisions. Run
-`workstream task status ASSIGNMENT_ID` to read current status, feedback and
-accepted evidence. The API and MCP use the same assignment ID through revisions.
-[Contributor CLI guide](cli/README.md#submit-and-inspect-contributor-work).
+- **Go CLI (`cli/`):** `164` commands covering project setup, tasks, ZIP
+  submissions, human review, contribution exports, audit reads, operator
+  controls, contributor & Finance Authority operations (`workstream finance ...`),
+  and an opt-in interactive terminal workbench (`workstream tui`). Supports
+  `WORKSTREAM_TOKEN`, browser login (`workstream login`), and headless device
+  login with persistent refresh tokens (`workstream login --device --store file`).
+  - See [CLI Guide](cli/README.md) (including
+    [installation instructions](cli/README.md#install-a-released-binary) and the
+    [contributor guide](cli/README.md#submit-and-inspect-contributor-work)) and
+    the full [CLI Command Reference](docs/cli_command_reference.md).
+  - Native release binaries target Linux x86-64, Windows x86-64, Intel Mac, and
+    Apple Silicon via GitHub Releases.
+- **MCP Server (`mcp_server/`):** Authenticated Model Context Protocol adapter
+  exposing `164` tools across `17` modules with client-safe flattened input
+  schemas, enriched non-echoing validation errors, 500 MiB single-use
+  Workstream upload authorizations for ZIP submissions, and full human-review,
+  operator, and Finance (`workstream_finance_*`) tool coverage.
+  - See [MCP Server Guide](mcp_server/README.md).
 
 ## Repository layout
 
 | Folder | Contents |
 |---|---|
-| `backend/` | The Workstream API and background workers (Python and FastAPI). |
-| `cli/` | The command-line client (Go). |
-| `mcp_server/` | The authenticated MCP adapter exposing Workstream operations to agent clients. |
-| `external_checkers/` | The service and SDK that run external checker images (Rust). |
-| `contracts/` | Shared data contracts. |
-| `docs/` | Product, architecture, and operations documents. |
-| `docker/` | Container builds for development and release. |
-| `deploy/` | Hosted deployment, ingress and Flow Identity configuration. |
-| `packages/` | Shared typed external-service adapter contracts, installed by the backend and MCP packages. |
-| `.ci/` and `.github/` | Validation contracts, test inventories and hosted workflows. |
-| `.agents/` and `.codex/` | Repository skills and reviewer configuration. |
-| `scripts/` | Scripts that check the repository and its documents. |
-| `examples/` | Project guides, sample submissions and project-owned checker examples. |
-| `.commitrail/` | Engineering records about changes to this repository. |
+| `backend/` | Workstream API (FastAPI, SQLAlchemy 2.x async, Alembic, Pydantic), Finance module, and Celery workers. |
+| `cli/` | Go command-line client (`164` commands) and interactive `workstream tui`. |
+| `mcp_server/` | Authenticated MCP adapter (`164` tools across `17` modules) for AI agent clients. |
+| `external_checkers/` | Rust checker runner service (Smol microVM engine) and checker SDK. |
+| `contracts/` | Shared JSON/API data contracts. |
+| `packages/` | Shared typed `ExternalServiceAdapter` contracts used by backend and MCP. |
+| `docs/` | Product, architecture, specifications, operations runbooks, and CLI command reference. |
+| `docker/` | Container builds for development and digest-pinned releases. |
+| `deploy/` | Hosted AWS deployment orchestration, Compose overlays, and Caddy ingress (Flow Identity lives in `Flow-Research/flow-identity`). |
+| `examples/` | Sample project guides, submissions, and project-owned checker images. |
+| `scripts/` | Repository verification, stale-wording, link, and Commitrail gates. |
+| `.ci/` and `.github/` | Reviewer matrix, validation inventories, and GitHub Actions CI/release workflows. |
+| `.agents/` and `.codex/` | Shared repository skills and canonical internal reviewer definitions. |
+| `.commitrail/` | Durable engineering change records and initiative index. |
 
-## Learn more
+## Learn more & contribute
 
-| If you want to | Read |
+| Topic | Document |
 |---|---|
-| Understand the product | [Product Brief](docs/product_brief.md) and [Product Principles](docs/product_principles.md) |
-| Read the detailed lifecycle and implementation notes | [Workstream Technical Reference](docs/workstream_reference.md) |
-| Understand the architecture | [System Architecture](docs/architecture_system_architecture.md) and [Architecture Lockdown](docs/architecture_lockdown.md) |
-| See what works now | [v0.1 Roadmap And Capability Status](docs/roadmap_status.md) |
-| Find a term | [Glossary](docs/glossary.md) |
-| See all documents | [Documentation index](docs/README.md) |
+| Capability status & release ledger | [v0.1 Roadmap And Capability Status](docs/roadmap_status.md) |
+| Product vision & principles | [Product Brief](docs/product_brief.md), [Product Principles](docs/product_principles.md) |
+| Lifecycle & technical deep dive | [Workstream Technical Reference](docs/workstream_reference.md), [Architecture Lockdown](docs/architecture_lockdown.md) |
+| Project setup & checker authoring | [Project Operating Manual](docs/operations_project_operating_manual.md), [Checker Setup Guide](docs/operations_checker_setup_guide.md), [Checker Model Operations](docs/operations_checker_models.md) |
+| Finance & compensation operations | [Compensation And Reputation Operations](docs/operations_payment_reputation.md) |
+| CLI & MCP usage | [CLI Command Reference](docs/cli_command_reference.md), [CLI Guide](cli/README.md), [MCP Server Guide](mcp_server/README.md) |
+| Local dev & hosted deployment | [Developer Setup](docs/engineering/developer-setup.md), [Hosted Deployment Runbook](deploy/hosted/README.md) |
+| Terms & complete doc index | [Glossary](docs/glossary.md), [Documentation Index](docs/README.md) |
 
-## Contribute
-
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before you change this repository.
-Each change follows this sequence:
+To contribute, read [CONTRIBUTING.md](CONTRIBUTING.md). Every change follows:
 
 ```text
 Intent -> Plan -> Bounded Change -> Tests -> Review -> Pull Request -> Human Merge
 ```
-
-For complete local commands, environment settings and troubleshooting, use
-[Developer Setup](docs/engineering/developer-setup.md). Hosted deployment has its
-own [runbook](deploy/hosted/README.md). Project setup and policy approval are in the
-[Project Operating Manual](docs/operations_project_operating_manual.md); model
-access and budgets are in [Checker Model Operations](docs/operations_checker_models.md).
-The [Technical Reference](docs/workstream_reference.md) explains the lifecycle;
-the [capability ledger](docs/roadmap_status.md) distinguishes delivered behavior
-from remaining work.
 
 ## License
 
 Workstream is licensed under the
 [GNU Affero General Public License v3.0 only](LICENSE) (`AGPL-3.0-only`).
 
-You may change Workstream and let users use your changed version over a
-network. If you do, AGPLv3 requires you to offer those users the corresponding
-source code under the license terms. Third-party packages and included material stay
-under their own licenses. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+If you modify Workstream and let users interact with your modified version over
+a network, AGPLv3 requires offering those users the corresponding source code
+under the license terms. Third-party packages and included material remain under
+their own licenses. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

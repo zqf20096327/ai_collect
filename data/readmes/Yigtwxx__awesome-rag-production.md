@@ -363,7 +363,8 @@ Choose the right framework for your use case with this production-focused compar
     frameworks.
 - [Firecrawl](https://github.com/firecrawl/firecrawl)
   - Effortlessly turn websites into clean, LLM-ready markdown.
-- [LlamaParse](https://github.com/run-llama/llama_cloud_services)
+- [LlamaParse](https://github.com/run-llama/llama-parse-py)
+  <!-- verified: 2026-12-15 -->
   - Specialized parsing for complex PDFs with table extraction capabilities.
 - [Marker](https://github.com/datalab-to/marker)
   - High-efficiency PDF, EPUB to Markdown converter using vision models.
@@ -415,14 +416,14 @@ selection criteria, MTEB caveats, dimensionality vs. cost, and when to fine-tune
 | [BAAI BGE-M3](https://huggingface.co/BAAI/bge-m3) | Multi-lingual, multi-granularity | 8,192 tokens | Self-host | Open-weight multilingual | [\[3P\]](benchmarks.md#2-embeddings--retrieval) |
 | [Nomic nomic-embed-text-v1.5](https://huggingface.co/nomic-ai/nomic-embed-text-v1.5) | Long context, Apache 2.0 license | 8,192 tokens | Self-host / API | Open, long-context | — |
 | [Alibaba gte-multilingual-base](https://huggingface.co/Alibaba-NLP/gte-multilingual-base) | 70+ languages, compact | 8,192 tokens | Self-host | Multilingual, cost-sensitive | — |
-| [Jina jina-embeddings-v3](https://huggingface.co/jinaai/jina-embeddings-v3) | Task-adaptive LoRA adapters | 8,192 tokens | Self-host / API | Task-specific fine-tuning | — |
+| [Jina jina-embeddings-v3](https://huggingface.co/jinaai/jina-embeddings-v3) | Task-adaptive LoRA adapters, CC BY-NC 4.0 weights | 8,192 tokens | Self-host / API | Task-specific fine-tuning | — |
 
 **Selection guide:**
 
 - Use **MTEB Retrieval** scores (nDCG@10 on BEIR) as the primary benchmark — not overall MTEB average, which includes tasks irrelevant to RAG.
 - For **domain-specific corpora** (legal, medical, code), fine-tune a base model with `sentence-transformers` on your own labeled pairs; generic MTEB rankings will not predict your performance.
 - **Always use the same model** for indexing and querying — mismatched models are a silent recall killer (see [rag-pitfalls.md](rag-pitfalls.md#embedding-model-selection)).
-- For **multilingual** pipelines: BGE-M3, Cohere embed-v4, or jina-embeddings-v3 with task adapters.
+- For **multilingual** pipelines: BGE-M3, Cohere embed-v4, or jina-embeddings-v3 with task adapters. The Jina weights are CC BY-NC 4.0, so commercial self-hosting needs a separate license from Jina.
 
 **Trade-offs:**
 
@@ -798,9 +799,12 @@ their retrieval strategy based on intermediate results.
 ### Frameworks & Tools
 
 - [AutoGen](https://github.com/microsoft/autogen)
+  <!-- verified: 2026-12-15 -->
   - Microsoft's framework for building multi-agent conversational systems. Agents
     can collaborate, debate, and refine answers through back-and-forth dialogue,
-    improving output quality through consensus.
+    improving output quality through consensus. Microsoft archived the repository
+    in November 2026, so it will not receive fixes. For new work use its
+    successor, [Microsoft Agent Framework](https://github.com/microsoft/agent-framework).
 - [CrewAI](https://github.com/crewAIInc/crewAI)
   - A lightweight framework for orchestrating role-playing autonomous AI agents.
     Define specialized "crew members" (Researcher, Writer, Critic) that work
@@ -918,9 +922,9 @@ pipeline and preserving layout information that text extraction destroys.
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Byaldi](https://github.com/AnswerDotAI/byaldi) | Quick ColPali deployment | Document pages (image) | Late interaction | Unmaintained since 2025-01 | — |
 | [ColPali](https://github.com/illuin-tech/colpali) | Layout-rich PDF retrieval | Document pages (image) | Late interaction | Research → Production | [\[3P\]](benchmarks.md#9-gaps--not-publicly-measured) |
-| [Jina CLIP v2](https://huggingface.co/jinaai/jina-clip-v2) | Multilingual vision search | Text + Image | Bi-encoder | Production | — |
+| [Jina CLIP v2](https://huggingface.co/jinaai/jina-clip-v2) | Multilingual vision search (CC BY-NC 4.0 weights) | Text + Image | Bi-encoder | Production | — |
 | [LlamaIndex Multi-Modal](https://docs.llamaindex.ai/en/stable/module_guides/models/multi_modal/) | End-to-end multimodal RAG | Text + Image | Framework module | Production | — |
-| [Marqo](https://github.com/marqo-ai/marqo) | Hybrid multimodal search | Text + Image | CLIP-based | Production | — |
+| [Marqo](https://github.com/marqo-ai/marqo) | Hybrid multimodal search | Text + Image | CLIP-based | Archived 2026-11 | — |
 | [Nomic Embed Vision](https://huggingface.co/nomic-ai/nomic-embed-vision-v1.5) | Drop-in cross-modal search | Text + Image | Bi-encoder | Production | — |
 | [Voyage Multimodal-3](https://docs.voyageai.com/docs/multimodal-embeddings) | Mixed text-image documents | Text + Image | Managed API | Production | — |
 
@@ -938,17 +942,24 @@ pipeline and preserving layout information that text extraction destroys.
     the fragile OCR → text-chunk → embed pipeline, preserving layout, tables, and
     diagrams that plain text extraction loses.
 - [Jina CLIP v2](https://huggingface.co/jinaai/jina-clip-v2)
+  <!-- verified: 2026-12-15 -->
   - A multilingual text-image embedding model supporting 89 languages with
     competitive retrieval benchmarks. Available as open weights and a managed API,
-    it is suited for global products that need cross-lingual visual search.
+    it is suited for global products that need cross-lingual visual search. The
+    weights are CC BY-NC 4.0; for commercial use, go through Jina's API or a
+    cloud marketplace listing.
 - [LlamaIndex Multi-Modal](https://docs.llamaindex.ai/en/stable/module_guides/models/multi_modal/)
   - First-class multimodal support within the LlamaIndex ecosystem: dedicated
     loaders, indexes, and query engines for mixing text and images in a single
     production pipeline without switching frameworks.
 - [Marqo](https://github.com/marqo-ai/marqo)
+  <!-- verified: 2026-12-15 -->
   - An open-source multimodal vector engine with CLIP-family models built in. It
     handles the full ingestion-to-search pipeline in one self-hosted service,
-    reducing integration overhead for image-heavy corpora.
+    reducing integration overhead for image-heavy corpora. The open-source project
+    was deprecated and archived in November 2026 and will not receive fixes; for
+    new work, pair an embedding model from this section with a maintained
+    [vector database](#vector-databases).
 - [Nomic Embed Vision](https://huggingface.co/nomic-ai/nomic-embed-vision-v1.5)
   - A vision encoder that shares the same embedding space as
     `nomic-embed-text-v1.5`. This alignment enables drop-in cross-modal search

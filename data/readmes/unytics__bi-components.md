@@ -16,7 +16,7 @@
 
 ---
 
-**BI Components** are HTML tags for dashboards (`<score-card>`, `<bar-chart>`, `<data-table>`…) that your apps, your developers and your LLM write. Each tag asks a question with names (`measure="revenue" by="country" compare="year"`); **your engine answers it**, with your definitions, your comparable periods, your backends and the rights of the person looking. Nothing to migrate, no accounts to create, no metrics to define twice.
+**BI Components** are HTML tags for dashboards (`<score-card>`, `<bar-chart>`, `<data-table>`…) that your apps, your developers and your LLM write. Each tag asks a question with names (`measure="revenue" by="country" compare="year"`); **your engine answers it**, with your definitions, your comparable periods, your backends and the rights of the person looking. Nothing to migrate, no accounts to create, no measures to define twice.
 
 It is not a BI tool. It puts dashboards **inside the apps you already have**: Streamlit, an internal portal, a business app, your documentation, or Claude and ChatGPT through MCP Apps.
 
@@ -66,16 +66,16 @@ The guide of each answer: [Get started](https://unytics.io/bi-components/guides/
 ## Install
 
 ``` html
-<script src="https://cdn.jsdelivr.net/npm/bi-components@1.17.0/dist/bi-components.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/bi-components@1.18.0/dist/bi-components.js" defer></script>
 ```
 
-Or `npm install bi-components`, with wrappers for React and Vue (`bi-components/react`, `bi-components/vue`), and `pip install bi-components` for FastAPI and Streamlit. Files, weights and versions: [Install and versions](https://unytics.io/bi-components/guides/install/). Changes: [changelog](https://github.com/unytics/bi-components/blob/main/CHANGELOG.md).
+Or `npm install bi-components`, with wrappers for React and Vue (`bi-components/react`, `bi-components/vue`), and `pip install bi-components` for FastAPI and Streamlit. Files, weights and versions: [Install and versions](https://unytics.io/bi-components/reference/install/). Changes: [changelog](https://github.com/unytics/bi-components/blob/main/CHANGELOG.md).
 
 ## Links
 
 - [Playground](https://unytics.io/bi-components/examples/playground/): recorded conversations, the dashboards they produce, and a hostile dashboard being stopped
 - [Get started](https://unytics.io/bi-components/guides/): who writes the tags, who answers the queries, and an example for each pair
-- [Components](https://unytics.io/bi-components/components/): every tag and its attributes, with live examples
+- [Components](https://unytics.io/bi-components/reference/components/): every tag and its attributes, with live examples
 - [Examples](https://unytics.io/bi-components/examples/): working pages, by engine and by front
 - [Open Data Analytics](https://opendata.unytics.io): a gallery of dashboards on public data, built with BI Components ([source](https://github.com/unytics/open-data-analytics))
 - [When to use something else](https://unytics.io/bi-components/compare/): BI tools, data agents, assistants, building it yourself

@@ -382,6 +382,7 @@ List of all GPU renting/hosting providers <sup>[1](#status)</sup>
 | [Akash](https://akash.network)                              | [Pricing](https://akash.network/pricing/gpus) (0.26 \$/h)              |             |      |             |
 | [gpu.nz](https://gpu.nz/en)                                 | [Pricing](https://gpu.nz/en/pricing) (0.31 \$/h)                       | No          |      |             |
 | [CUDO Compute](https://www.cudocompute.com)                 | [Pricing](https://www.cudocompute.com/gpu-rental) (0.35 \$/h)          | No          |      |             |
+| [EmpirioLabs AI](https://empiriolabs.ai)                    | [Pricing](https://empiriolabs.ai/gpu-cloud) (0.35 \$/h)                | No          |      |             |
 | [CloudTTK](https://cloud.ttk.ru)                            | [Pricing](https://cloud.ttk.ru/computing) (0.38 \$/h)                  | No          |      |             |
 | [dCompute](https://dcompute.cloud)                          | [Pricing](https://dcompute.cloud) (0.38 \$/h)                          |             |      |             |
 | [CloudRift](https://www.cloudrift.ai)                       | [Pricing](https://www.cloudrift.ai/pricing) (0.39 \$/h)                |             |      |             |
@@ -485,8 +486,10 @@ See [AI Coding Subscriptions](https://github.com/dalisoft/awesome-ai-coding?tab=
 | [Aster](https://asterlab.ai)                  | [Pricing](https://asterlab.ai/inference) (0.30/1.20 \$/1M token)              | -           | -    |
 | [Cerebras](https://www.cerebras.ai) ⛔️        | [Pricing](https://www.cerebras.ai/pricing) (0.35/0.75 \$/1M token)            | 200K tokens | Yes  |
 | [wafer](https://wafer.ai)                     | [Pricing](https://www.wafer.ai) (0.60/3.60 \$/1M token)                       | -           |      |
+| [Atlara](https://atlara.ai)                   | [Pricing](https://atlara.ai/pricing)                                          | -           | -    |
 | [Atlas Cloud](https://www.atlascloud.ai)      | [Pricing](https://www.atlascloud.ai/pricing/models)                           | No          |      |
 | [Chutes](https://chutes.ai)                   | [Pricing](https://chutes.ai/pricing)                                          | -           | -    |
+| [EmpirioLabs AI](https://empiriolabs.ai)      | [Pricing](https://empiriolabs.ai/pricing)                                     | -           | -    |
 | [nahcrof](https://ai.nahcrof.com) ❌          | [Pricing](https://ai.nahcrof.com/pricing)                                     | -           |      |
 | [Nodecode](https://nodecode.ai)               | [Pricing](https://nodecode.ai/pricing)                                        | -           | -    |
 | [Sciforium](https://sciforium.com)            | [Pricing](https://console.sciforium.com/on-demand)                            | -           | -    |
@@ -558,6 +561,7 @@ while executes with Build (cheap) model.
 | [Cloudorado](https://www.cloudorado.com) ⚠️          | VPS  | -         |
 | [CompareVPS](https://www.comparevps.com)             | VPS  | 4+        |
 | [ComparisonHost](https://www.comparisonhost.com)     | All  | 55        |
+| [Dedistock](https://dedistock.com)                   | VDS  | 41        |
 | [FindHost](https://www.findhost.app)                 | All  | 218       |
 | [Free LLM API Hub](https://freellmapihub.com)        | LLM  | 60+       |
 | [GetDeploying](https://getdeploying.com)             | All  | 10+       |
@@ -570,11 +574,13 @@ while executes with Build (cheap) model.
 | [InfraRabbit](https://infrarabbit.com/prices/vps)    | All  | 184       |
 | [Lantern Works](https://thelanternworks.com)         | GPU  | 25        |
 | [LowENDBox](https://lowendbox.com)                   | VPS  | -         |
+| [Neocloud Companies](https://neocloudcompanies.com)  | GPU  | 89        |
 | [NodeRings](https://noderings.com)                   | VPS  | -         |
 | [ServerBudget](https://serverbudget.com)             | VPS  | 3         |
 | [Serverhunter](https://www.serverhunter.com)         | VPS  | 900+      |
 | [serverlist.dev](https://serverlist.dev)             | All  | 44        |
-| [StackRates](https://stackrates.ai)                  | VPS  | 60        |
+| [SpotVPS](https://spotvps.com)                       | VPS  | 12        |
+| [StackRates](https://stackrates.ai)                  | VPS  | 103       |
 | [VPSRanker](https://vpsranker.com)                   | VPS  | 41        |
 | [vpsticker](https://vpsticker.com)                   | VPS  | 15        |
 

@@ -57,8 +57,8 @@ Four jobs, one binary:
 Discovery has two steps. The binary resolves `_dnsaddr.bootstrap.bitllm.org`
 to get seed addresses, then the DHT and gossip carry everything else: which
 peer serves which model, how to reach it, and which public nodes can relay. If
-the name does not resolve, it tries the `boot.bitllm.org` fallback; if that
-fails too, the node starts alone and prints a join code that another machine
+the name does not resolve, it dials two seeds by the addresses compiled into
+it; if that fails too, the node starts alone and prints a join code that another machine
 can pass to `--bootstrap`.
 
 Only these pieces are centrally hosted, and none of them carries inference
@@ -66,17 +66,15 @@ traffic:
 
 | piece | where | what it does | if it is down |
 |---|---|---|---|
-| DNS seed list | Cloudflare DNS, `_dnsaddr.bootstrap.bitllm.org` | names the seeds for first contact | a node with a join code still joins; `boot` covers a missing record, not a dead zone |
+| DNS seed list | Cloudflare DNS, `_dnsaddr.bootstrap.bitllm.org` | names the seeds for first contact | a node with a join code still joins; so does one that can dial the seed addresses in the binary |
 | site and installers | Cloudflare Worker, bitllm.org | the page, `install.sh`, `llms.txt` | installed nodes keep running; install by hand from GitHub |
 | release binaries | GitHub | downloads, checksums, self-update | no new installs or updates |
 
 Everything else is peer to peer: no coordinator, no database, no KV store.
-Cloudflare serves DNS and the static site, not inference; the one exception is
-traffic relayed through the temporary `boot` tunnel. DNS is used only to find
+Cloudflare serves DNS and the static site, not inference. DNS is used only to find
 the first peer; an inference request goes from your gateway to the serving
 peer, directly or through a relay. Public relays are not centrally hosted:
-any operator with a public address can run one. The Mac mini that runs
-`boot.bitllm.org` today is a transition fallback, not part of the design.
+any operator with a public address can run one.
 
 ### What each piece depends on
 
@@ -108,7 +106,7 @@ Contents: [How it works](#how-the-network-fits-together) · [Install](#install-a
 
 No port forwarding, no configuration. The script picks the build for your machine, verifies its
 checksum and installs to `~/.local/bin` (no sudo). The node joins through the DNS seed list in
-[docs/bootstrap.md](docs/bootstrap.md), or through `boot.bitllm.org` while that fallback lasts. If
+[docs/bootstrap.md](docs/bootstrap.md), or through two seeds it knows by address. If
 neither answers, it starts its own network and prints a join code:
 `bitllm --bootstrap /ip4/.../p2p/...`.
 
@@ -212,7 +210,7 @@ gate; any id is accepted.
 | network name | weights |
 |---|---|
 | `deepseek-v4.1-flash-1017` | DeepSeek V4.1 Flash, 1017 release, official weights |
-| `deepseek-v4.1-flash-1017-heretic` | same, heretic (uncensored) fine-tune |
+| `deepseek-v4.1-flash-1214-uncensored` | DeepSeek V4.1 Flash, 1214 release, uncensored edit |
 | `Hygaard/Inkling-2-Small-oQe-3.07bpw-MLX` | Inkling 2 Small (Thinking Machines Lab), Hygaard's oQe 3.07-bit MLX quant on Apple silicon; reasoning model, accepts images, 128K context |
 
 Same name must mean same weights. A Hub id is the simplest way to make that true across
@@ -239,9 +237,10 @@ Every node, sharing or not, has a gateway at `http://127.0.0.1:7778/v1`:
 
 ```bash
 bitllm                                 # use only, share nothing
+bitllm models --test                   # in another terminal: which models answer right now
 curl localhost:7778/v1/models
 curl localhost:7778/v1/chat/completions \
-  -d '{"model":"deepseek-v4.1-flash-1017-heretic","stream":true,"messages":[{"role":"user","content":"hi"}]}'
+  -d '{"model":"deepseek-v4.1-flash-1214-uncensored","stream":true,"messages":[{"role":"user","content":"hi"}]}'
 curl localhost:7778/v1/chat/completions \
   -d '{"model":"tee/phala/deepseek-v4.1-flash-1017-uncensored","stream":true,"messages":[{"role":"user","content":"hi"}]}'
 curl localhost:7778/status             # your peer id, connections, ledger
@@ -249,7 +248,10 @@ curl localhost:7778/queue              # slots, running jobs and the wait list
 ```
 
 No account is needed to use the network. `/v1/models` lists what is online right now, with the
-number of nodes serving each one. Slot totals on the [network map](docs/network-map.md) count a node
+number of nodes serving each one and, when the servers state it, the `context_length`. Models that
+answered this node in the last hour come first, and ones that just failed come last. Online does
+not mean reachable: `bitllm models --test` sends each model a short request and says which answer
+(`--json` for a script, or name the models to test). Slot totals on the [network map](docs/network-map.md) count a node
 once per model it serves, so adding up the models overstates capacity.
 
 Open `http://127.0.0.1:7778` for a dashboard with copy-paste setup for your agent and a
@@ -257,15 +259,15 @@ connection test. The gateway speaks both OpenAI (`/v1/chat/completions`, `/v1/co
 Anthropic (`/v1/messages`), so Claude Code works as is:
 
 ```bash
-M=deepseek-v4.1-flash-1017-heretic   # any name from /v1/models, a tee/ one included
-ANTHROPIC_BASE_URL=http://127.0.0.1:7778 ANTHROPIC_API_KEY=bitllm ANTHROPIC_MODEL=$M \
+M=deepseek-v4.1-flash-1214-uncensored   # any name from /v1/models, a tee/ one included
+ANTHROPIC_BASE_URL=http://127.0.0.1:7778 ANTHROPIC_AUTH_TOKEN=bitllm ANTHROPIC_API_KEY= ANTHROPIC_MODEL=$M \
 ANTHROPIC_DEFAULT_OPUS_MODEL=$M ANTHROPIC_DEFAULT_SONNET_MODEL=$M ANTHROPIC_DEFAULT_HAIKU_MODEL=$M \
 CLAUDE_CODE_SUBAGENT_MODEL=$M claude
 ```
 
 OpenAI clients (Cline, Continue, OpenCode, Aider...): base URL `http://127.0.0.1:7778/v1`, any API key.
 Anthropic requests need the serving peer's upstream to support `/v1/messages` (vLLM does).
-The response header `X-Bitllm-Peer` says which peer answered.
+The response header `X-Bitllm-Peer` says which peer answered. To test one server, send `X-Bitllm-Ask-Peer: <peer id>`: only that server is asked, and a server that does not serve the model is a 503 rather than another server's answer. `GET /v1/models?peers=1` lists the peer ids that serve each model.
 
 A model whose name starts with `tee/` runs inside a TEE (`"privacy": "tee-e2ee"` in `/v1/models`).
 Its servers say so in what they announce, and nobody has to take their word for it: before
@@ -558,7 +560,13 @@ node's account through its claim (below).
 
 ```bash
 bitllm invite 0xADDRESS           # invite with a recovery-words account
+bitllm invite --code              # or: make a ready account, invite it, print an invite code
+bitllm accept bitllm-invite-...   # your friend, with their node running: join with that code
 ```
+
+An invite code is a secret: it holds the key of the new account, so send it privately. Whoever made
+the code can also use that account. `bitllm accept` saves the recovery words to `account.words` in
+the data directory instead of printing them.
 
 With a browser wallet, use the Invite box in the dashboard instead.
 
@@ -610,7 +618,9 @@ Separately, each node keeps a private ledger of work exchanged with each peer
 ## Run a seed
 
 A seed is the first peer a new node dials. It answers DHT queries, relays for NATed peers until
-they hole-punch a direct connection, and serves the receipt history a node syncs on join. It is a
+they hole-punch a direct connection, and serves the receipt history a node syncs on join. A node
+that shares a model syncs the whole history; one that only uses the network gets the latest few
+thousand receipts (about 1 MB), so its credits table is partial and the dashboard says so. It is a
 public relay that is also listed in `_dnsaddr`; it does not answer inference requests or decide
 membership.
 
@@ -656,8 +666,8 @@ installs the service next to the model server.
 
 The default list is a DNS seed list at `_dnsaddr.bootstrap.bitllm.org`. Publish it with
 `deploy/seed-dns.py`, and a new node joins through any of the records. Adding or retiring a seed is
-a DNS change, not a release. When neither that list nor the temporary `boot.bitllm.org` fallback
-answers, a default node starts its own network and prints a join code; nothing fails. The failure
+a DNS change, not a release. When neither that list nor the two seed addresses in the binary
+answer, a default node starts its own network and prints a join code; nothing fails. The failure
 behavior is in [docs/bootstrap.md](docs/bootstrap.md).
 
 No public IP? Put it behind an HTTPS tunnel that passes WebSockets (Cloudflare Tunnel, free):

@@ -345,8 +345,11 @@ Lifecycle behavior:
   interactive use. Automation must pass `--force`.
 - `logs` is redacted before it leaves the manager; `logs --follow` streams it.
 - `cancel` requests cancellation of the latest queued or running operation.
-- `play` and `recreate` probe NVIDIA access through CDI first and Docker GPU
-  requests second. `--gpu` requires usable access; `--no-gpu` skips detection.
+- Play automatically uses available NVIDIA GPUs for local notebooks.
+  `--gpu` requires access; `--no-gpu` skips detection.
+  On confirmed SELinux device denial, Play can disable labeling for the GPU
+  notebook only. To [require labels](docs/play-manager.md#gpu-notebooks),
+  run `NAIJ_GPU_ALLOW_UNLABELED=0 naij play manager update --yes`.
   `--pull always|missing|never` retains Compose-style policy.
 - `--open` opens Jupyter after a successful `play` or `recreate`; commands do
   not open a browser by default.
@@ -358,6 +361,11 @@ Lifecycle behavior:
 - `start` and `restart` keep saved images. Use `naij play recreate ORG/COMPETITION
   --pull always` to refresh an existing environment without deleting its workspace.
   `--pull never` requires cached images and never downloads a replacement.
+- In a local fallback notebook, select **Python (Google Colab)** beside
+  **Python 3** in the regular JupyterLab launcher. No second container or
+  host Jupyter installation is needed. Use Colab only where permitted.
+  All Play notebooks can read or change the [shared Google account](docs/play-manager.md#colab-account-storage).
+  Release Google runtimes before stopping Play.
 
 The retired competition `--port`, `--proxy-port`, and `--bind` flags produce
 guidance instead of publishing a container port. Configure the single manager
@@ -573,7 +581,7 @@ python3 -m twine check dist/*
 docker build -f manager/Dockerfile -t naij-play-manager:dev .
 NAIJ_DOCKER_INTEGRATION=1 NAIJ_PLAY_MANAGER_IMAGE=naij-play-manager:dev \
   python3 -m unittest discover -s tests/integration -v
-git tag v3.2.0
+git tag v3.3.3
 git push origin main --tags
 ```
 

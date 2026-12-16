@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/catalog/banner.png" alt="Inovin Music Studio — Draft Lyrics. Render Locally." width="100%"/>
+</p>
+
 ![Music Studio: describe a song, Hermes drafts it with you, then renders it on your own machine](assets/brand/banner.png)
 
 # Hermes Music Studio
@@ -344,6 +348,8 @@ MIT. See [LICENSE](LICENSE). Models and services carry their own licences, recor
 Special thanks to sovthpaw. A passionate advocate, a dedicated community member, and someone who genuinely gives a damn about open AI. Respect doesn't require agreement.
 
 Built by [KeyArgo](https://github.com/KeyArgo) · InovinLabs
+
+> ⭐ **Enjoying Music Studio?** Star this repo on GitHub to help other Hermes Desktop users discover it in the Marketplace.
 
 ## More from the InovinLabs Hermes Suite
 

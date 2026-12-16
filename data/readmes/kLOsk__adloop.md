@@ -6,7 +6,7 @@
 
 **The Google Ads MCP server for Claude, ChatGPT and Cursor.**
 
-Plus Microsoft Advertising, Reddit Ads, GA4 and your tracking code, with a preview before every change.
+Plus Microsoft Advertising, Reddit Ads, LinkedIn Ads, GA4 and your tracking code, with a preview before every change.
 
 [![PyPI](https://img.shields.io/pypi/v/adloop.svg)](https://pypi.org/project/adloop/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -17,7 +17,7 @@ Plus Microsoft Advertising, Reddit Ads, GA4 and your tracking code, with a previ
 [![GitHub stars](https://img.shields.io/github/stars/kLOsk/adloop?style=social)](https://github.com/kLOsk/adloop)
 [![Smithery](https://img.shields.io/badge/Smithery-adloop-FF5601.svg)](https://smithery.ai/servers/adloop/adloop)
 
-An MCP server that gives your AI assistant read + write access to Google Ads, Microsoft Advertising, Reddit Ads and GA4, with safety guardrails that prevent accidental spend.
+An MCP server that gives your AI assistant read + write access to Google Ads, Microsoft Advertising, Reddit Ads and GA4 (and read access to LinkedIn Ads), with safety guardrails that prevent accidental spend.
 
 **[☁️ Skip the setup — use AdLoop Cloud (free plan, no card)](https://getadloop.com)** &nbsp;·&nbsp; or self-host: `pip install adloop`
 
@@ -212,6 +212,20 @@ The Google account also needs **Edit** permission on the container (and **Publis
 |------|-------------|
 | `list_gsc_sites` | List Search Console properties the connected account can access |
 | `run_gsc_report` | Organic search analytics: clicks, impressions, CTR, position by query/page/country/device/date/searchAppearance/hour. Supports fresh data (`data_state="all"`), `aggregation_type`, and paging past 25,000 rows with `start_row` |
+| `inspect_gsc_url` | Google's indexed state of one URL: verdict, coverage state, robots.txt and noindex, last crawl, Google- vs user-declared canonical, rich result issues |
+| `check_gsc_indexing` | Indexing check for up to 25 URLs (ad final URLs, a sitemap's pages) with the URLs grouped by issue; stops cleanly at the inspection quota |
+| `list_gsc_sitemaps` | Submitted sitemaps with errors, warnings, last download and submitted URLs; flags sitemaps Google stopped reading |
+| `get_gsc_sitemap` | Detail of one sitemap |
+| `compare_gsc_periods` | Two periods side by side (default: last 28 final days vs the 28 before, or year over year): totals with the change explained, plus the queries/pages that lost and gained most, new and lost ones included |
+| `diagnose_gsc_traffic_drop` | One call for "organic traffic dropped": the day it stepped down, the pages, queries, devices and countries that lost, and the indexing state of the top losing pages |
+
+#### Search Console write tools (opt-in)
+
+Off by default. Set `gsc.write_enabled: true` in `~/.adloop/config.yaml` and restart; the next call asks you to re-consent with the Search Console read-write scope, which is never part of the default grant. Everything follows the usual draft → preview → `confirm_and_apply` flow.
+
+| Tool | What It Does |
+|------|-------------|
+| `draft_gsc_sitemap` | Submit or resubmit a sitemap (checked for reachability and property first), or delete one from Search Console (double confirmation; pages stay indexed) |
 
 ### Web Performance Tools
 
@@ -279,6 +293,24 @@ Microsoft Advertising (Bing, Yahoo, AOL and DuckDuckGo search ads) through the R
 The same management rules as Google Ads apply: broad match is refused unless the campaign uses conversion-based bidding (at the draft and again at apply; Maximize Clicks does not count), moving to any other strategy is refused while active broad keywords exist, and a campaign's first ad schedule needs a double confirmation. MaxConversions is refused while the account has no active conversion goal, because Microsoft refuses such a campaign.
 
 > **Setup for Microsoft Advertising tools** — You need a developer token (Microsoft Advertising → **Settings → Developer settings**, or [developers.ads.microsoft.com](https://developers.ads.microsoft.com/Account)) and an app registration in Microsoft Entra ID: allow public client flows, add the delegated `msads.manage` permission of Microsoft Advertising, and add `http://localhost/callback` as a mobile and desktop redirect URI (the sign-in listens on a free port; Entra ignores the port of localhost redirects). Put the token and the app's client id under `microsoft_ads` in `~/.adloop/config.yaml`, then run `adloop microsoft-login` and sign in with the user that has access to the ad accounts. It stores the refresh token at `~/.adloop/microsoft_token.json`. Directories with security defaults block the device-code flow (sign-in error 530035), so `adloop microsoft-login --device-code` is only a fallback. Signing in with a Google identity is not supported yet: if the account's users sign in to Microsoft Advertising with Google, invite a Microsoft account or work (Entra) user to the ad account and sign in as that user. Microsoft has no validate-only mode, so `confirm_and_apply(dry_run=true)` re-reads the target, refuses one that changed since the draft and re-checks the caps; the real apply runs the same checks again first.
+
+### LinkedIn Ads Tools
+
+LinkedIn Ads through the Marketing API, read-only for now. Every tool takes `ad_account_id` to pick an account other than the configured default.
+
+| Tool | What It Does |
+|------|-------------|
+| `list_linkedin_ad_accounts` | Ad accounts the signed-in member has a role on, with currency, status, test flag and role |
+| `get_linkedin_campaign_groups` / `get_linkedin_campaigns` | Structure with objective, cost type, budgets, bids, schedules, serving status, LinkedIn Audience Network and audience expansion, raw targeting on request |
+| `get_linkedin_creatives` | Ads with review status, serving holds and the promoted post, ad copy on request |
+| `get_linkedin_performance` | Spend, reach, frequency, clicks, CTR, CPC, CPM, website conversions, CPA, lead form leads and cost per lead per account/campaign group/campaign/creative, by day, device, placement or carousel card, compact mode with insights |
+| `get_linkedin_targeting` | Who each campaign targets, as a sentence with names: locations, job functions, seniorities, titles, skills, industries, company sizes, companies, matched audiences and exclusions |
+| `get_linkedin_conversion_setup` | Conversion tracking audit: Insight Tag and where it was last seen, every conversion with its rule, windows, last event and campaigns, and spending campaigns without one |
+| `search_linkedin_targeting` | Find targeting values by name (places, titles, skills, companies, industries, functions, seniorities, company sizes) |
+| `estimate_linkedin_audience` | Audience size, LinkedIn's suggested bids and budget limits, and impressions and clicks per day for a budget, for new targeting or a what-if on a campaign |
+| `get_linkedin_demographics` | Who saw the ads: impressions, share, clicks and spend by job function, seniority, industry, company size, company, job title, country, region or county, with readable names and how much of the totals LinkedIn attributes |
+
+> **Setup for LinkedIn Ads tools**: create an app at [linkedin.com/developers](https://www.linkedin.com/developers/apps), verify it with your company page and request the **Advertising API** product. In the app's Auth tab, add `http://localhost:8765/callback` as an authorized redirect URL. Put the client id and client secret under `linkedin_ads` in `~/.adloop/config.yaml`, then run `adloop linkedin-login` and sign in as the member who has a role on the ad accounts. The tokens are stored at `~/.adloop/linkedin_token.json`; a sign-in lasts up to a year.
 
 ### Image Uploads
 

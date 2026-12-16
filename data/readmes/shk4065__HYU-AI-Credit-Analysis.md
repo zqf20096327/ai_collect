@@ -1,15 +1,35 @@
+<div align="center">
+
+<a href="https://hyu-ai-credit-analysis.streamlit.app/"><img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=260&color=0:0B1F4D,50:1D4ED8,100:22D3EE&text=AI%20Credit%20Analysis&fontColor=ffffff&fontSize=60&fontAlignY=38&desc=Human%20%C3%97%20AI%20Collaboration&descSize=22&descAlignY=60&animation=fadeIn" alt="AI 기업진단 지원 서비스" /></a>
+
+[개발 배경](#1-개발-배경) · [서비스 시연](#2-서비스-시연) · [인간-ai 협업](#3-인간과-ai의-협업) · [팀 역할](#4-팀-역할과-개발-과정) · [성과](#5-사용자-피드백과-개발-성과) · [저작자](#acknowledgments) · [상세 기술 문서](#부록--상세-기술-및-검증-자료)
+
 # AI 기업진단 지원 서비스
+
+<img src="https://readme-typing-svg.demolab.com?font=Noto+Sans+KR&weight=600&size=24&duration=2800&pause=900&color=2563EB&center=true&vCenter=true&width=700&height=50&lines=%F0%9F%93%82+%EA%B8%B0%EC%97%85%EC%9E%90%EB%A3%8C+%EA%B2%80%ED%86%A0;%F0%9F%93%88+%EC%9E%AC%EB%AC%B4%EB%B6%84%EC%84%9D;%F0%9F%A4%96+AI+%EA%B8%B0%EC%97%85%EB%B6%84%EC%84%9D;%F0%9F%94%8D+%ED%98%84%EC%9E%A5%EC%8B%A4%EC%82%AC;%F0%9F%93%84+%EB%B3%B4%EA%B3%A0%EC%84%9C+%EC%B6%9C%EB%A0%A5" alt="기업자료 검토, 재무분석, AI 기업분석, 현장실사, 보고서 출력" />
 
 ### 기업심사 담당자의 자료 검토부터 보고서 작성까지 돕는 인간·AI 협업 웹서비스
 
-2026학년도 2학기 한양대학교 산업융합학부 정보공학과  
+2026학년도 2학기 한양대학교 산업융합학부 정보공학과<br>
 「인간-인공지능협업제품서비스설계」 팀 프로젝트
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE) [![Streamlit](https://img.shields.io/badge/Streamlit-웹앱%20체험-FF4B4B)](https://hyu-ai-credit-analysis.streamlit.app/)
 
 **[웹앱 바로 체험하기](https://hyu-ai-credit-analysis.streamlit.app/)** · [사용자 설문](https://docs.google.com/forms/d/e/1FAIpQLSdG0NE7hLhXaCvCUYt9lK03_gVVpl8g2ePHFdHeF7WpxAtgcA/viewform) · [비로그인 체험 안내](docs/DEMO_TEST_GUIDE.md)
 
-[개발 배경](#1-개발-배경) · [서비스 시연](#2-서비스-시연) · [인간-ai 협업](#3-인간과-ai의-협업) · [팀 역할](#4-팀-역할과-개발-과정) · [성과](#5-사용자-피드백과-개발-성과) · [저작자](#acknowledgments) · [상세 기술 문서](#부록--상세-기술-및-검증-자료)
+[![Streamlit](https://img.shields.io/badge/Streamlit-웹앱%20체험-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://hyu-ai-credit-analysis.streamlit.app/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](./LICENSE)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Gemini](https://img.shields.io/badge/Google-Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-Auth%20%26%20DB-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white)
+
+<table>
+<tr>
+<td align="center" width="33%"><h1>📈</h1><b>재무분석</b><br><sub>4대 재무비율 자동 계산<br>한국은행 업종 평균 비교</sub></td>
+<td align="center" width="33%"><h1>🤖</h1><b>AI 기업분석</b><br><sub>5개 항목 분석<br>현장실사 질문 제안</sub></td>
+<td align="center" width="33%"><h1>📄</h1><b>보고서 출력</b><br><sub>편집 가능한 초안<br>PDF · Word · 한글 · TXT</sub></td>
+</tr>
+</table>
+
+</div>
 
 ---
 
@@ -19,25 +39,31 @@
 
 실무의 반복적인 자료 정리와 검토 과정을 AI와 함께 수행할 수 있도록 하나의 웹서비스로 연결했습니다.
 
-| 기존 업무의 어려움 | 서비스의 해결 방법 |
+| 😥 기존 업무의 어려움 | ✨ 서비스의 해결 방법 |
 | --- | --- |
 | 여러 기업자료를 일일이 검토 | DART 공식 공시·파일 입력 |
 | 재무수치 계산 및 비교 | 재무비율 자동 계산·공식 업종 평균 비교 |
 | 사업성 검토와 추가 확인사항 도출 | AI 기업분석 및 현장실사 질문 제안 |
 | 보고서 작성 반복 | 편집 가능한 검토보고서 초안 생성 |
 
-**AI가 기업심사를 대신하는 것이 아니라, 담당자가 더 체계적으로 검토하도록 지원하는 서비스입니다.**
+> [!IMPORTANT]
+> **AI가 기업심사를 대신하는 것이 아니라, 담당자가 더 체계적으로 검토하도록 지원하는 서비스입니다.**
 
 ## 2. 서비스 시연
 
-**[실제 서비스 열기](https://hyu-ai-credit-analysis.streamlit.app/)** — 회원가입 없이 비로그인 체험 가능
+**[🚀 실제 서비스 열기](https://hyu-ai-credit-analysis.streamlit.app/)** — 회원가입 없이 비로그인 체험 가능
 
 ```mermaid
 flowchart LR
-    A["기업자료 준비"] --> B["재무분석"]
-    B --> C["AI 기업분석"]
-    C --> D["현장실사"]
-    D --> E["보고서 출력"]
+    A["📂 기업자료 준비"] --> B["📈 재무분석"]
+    B --> C["🤖 AI 기업분석"]
+    C --> D["🔍 현장실사"]
+    D --> E["📄 보고서 출력"]
+    style A fill:#0B1F4D,color:#fff,stroke:#0B1F4D
+    style B fill:#1E3A8A,color:#fff,stroke:#1E3A8A
+    style C fill:#1D4ED8,color:#fff,stroke:#1D4ED8
+    style D fill:#0284C7,color:#fff,stroke:#0284C7
+    style E fill:#0891B2,color:#fff,stroke:#0891B2
 ```
 
 | 단계 | 시연할 핵심 기능 |
@@ -52,18 +78,22 @@ flowchart LR
 
 ## 3. 인간과 AI의 협업
 
-| AI와 시스템이 지원하는 업무 | 사람이 수행하는 업무 |
+| 🤖 AI와 시스템이 지원하는 업무 | 🧑‍💼 사람이 수행하는 업무 |
 | --- | --- |
 | 공개 공시·문서 내용 정리 | 원본 자료의 사실관계 확인 |
 | 재무비율 계산 및 비교 | 회계연도·금액·분석 기준 확정 |
 | 기업의 강점·위험요인 및 실사 질문 제안 | 현장실사 및 증빙 검증 |
 | 검토보고서 초안 작성 | 최종 보고서 수정·판단 |
 
-**신뢰성을 위한 핵심 설계**
+### 🛡️ 신뢰성을 위한 핵심 설계
 
-- **공식 근거:** DART 원문과 한국은행 통계 활용, 기업·회계연도·공시 출처 확인
-- **장애 대응:** Gemini 장애 시 독립 무료 예비 AI(Groq)로 조건부 전환
-- **인간 중심:** 미확인 정보는 추정하지 않고 원문·증빙 확인을 안내
+<table>
+<tr>
+<td align="center" width="33%"><h2>🏛️</h2><b>공식 근거</b><br><br>DART 원문과 한국은행 통계 활용, 기업·회계연도·공시 출처 확인</td>
+<td align="center" width="33%"><h2>🔄</h2><b>장애 대응</b><br><br>Gemini 장애 시 독립 무료 예비 AI(Groq)로 조건부 전환</td>
+<td align="center" width="33%"><h2>🧑‍⚖️</h2><b>인간 중심</b><br><br>미확인 정보는 추정하지 않고 원문·증빙 확인을 안내</td>
+</tr>
+</table>
 
 AI는 최종 신용등급이나 보증 승인 여부를 결정하지 않습니다. 발췌 자료를 이용한 분석은 그 범위를 별도로 표시합니다.
 
@@ -71,19 +101,23 @@ AI는 최종 신용등급이나 보증 승인 여부를 결정하지 않습니�
 
 | 담당 | 역할 | 주요 기여 |
 | --- | --- | --- |
-| **김서현 (A)** | 웹서비스·전체 통합 | UI, DART·DB 연동, 기능 통합, 배포, 모바일 개선 및 장애 대응 |
-| **박채영 (B)** | 재무분석 | 4대 재무비율, 5종 위험요인, PDF 재무제표 탐색 및 검증 |
-| **김수정 (C)** | 기업분석·보고서 | 5개 평가기준, 검증사항 및 실사 질문, 보고서 4종 출력 구현 |
+| 💻 **김서현 (A)** | 웹서비스·전체 통합 | UI, DART·DB 연동, 기능 통합, 배포, 모바일 개선 및 장애 대응 |
+| 📊 **박채영 (B)** | 재무분석 | 4대 재무비율, 5종 위험요인, PDF 재무제표 탐색 및 검증 |
+| 📝 **김수정 (C)** | 기업분석·보고서 | 5개 평가기준, 검증사항 및 실사 질문, 보고서 4종 출력 구현 |
 
 각 담당자의 기능을 통합하고 실제 기업자료로 검증했습니다. 외부 시연에서 발생한 오류와 사용성 문제도 수정·재검증했습니다.
 
-[팀별 기여 및 통합 현황](docs/TEAM_IMPLEMENTATION_DASHBOARD_2026-11-29.md) · [개인별 업무일지](docs/personal-work/README.md) · [회의·의사결정](docs/meetings/KAKAO_DISCUSSIONS_2026-11-05_TO_12-02.md)
+| Read | For |
+| --- | --- |
+| [통합 대시보드](docs/TEAM_IMPLEMENTATION_DASHBOARD_2026-11-29.md) | 팀별 기여 및 통합 현황 |
+| [업무일지](docs/personal-work/README.md) | 개인별 업무일지 |
+| [회의 기록](docs/meetings/KAKAO_DISCUSSIONS_2026-11-05_TO_12-02.md) | 회의·의사결정 |
 
 ## 5. 사용자 피드백과 개발 성과
 
 **실사용자 의견을 반영해 개선했습니다.**
 
-| 사용자 피드백·오류 | 개선 결과 |
+| 💬 사용자 피드백·오류 | ✅ 개선 결과 |
 | --- | --- |
 | 동종업계 비교자료 필요 | 한국은행 공식 업종 평균과 차이 표시 |
 | 모바일 화면 불편·기업분석 버튼 미노출 | 가로 진행표·카드형 화면·순차적 단계 이동 |
@@ -92,19 +126,30 @@ AI는 최종 신용등급이나 보증 승인 여부를 결정하지 않습니�
 | Gemini 서버 오류 반복 | Groq 무료 예비 AI 도입 |
 | 업종코드만 표시 | 전체 3~5자리 KSIC 명칭 지원 |
 
-### 주요 성과 — 2026-12-10 기준
+### 🏆 주요 성과 — 2026-12-10 기준
 
-| 구현·검증 항목 | 결과 |
+<div align="center">
+<table>
+<tr>
+<td align="center" width="33%"><h2>152개</h2>단위 테스트<br><b>152개 통과</b></td>
+<td align="center" width="33%"><h2>3종</h2>모바일 브라우저 검사<br><b>3종 화면 크기 통과</b></td>
+<td align="center" width="33%"><h2>8개</h2>실제 재무비율 원본 대조<br><b>2개 기업, 8개 비율 값 일치</b></td>
+</tr>
+<tr>
+<td align="center"><h2>128개</h2>공식 업종 평균 자료<br><b>128개 업종 통계표</b></td>
+<td align="center"><h2>1,940개</h2>산업분류 명칭<br><b>1,940개 업종코드</b></td>
+<td align="center"><h2>✅</h2>예비 AI 실제 연결<br><b>사용자 최소 호출 성공 확인</b></td>
+</tr>
+</table>
+</div>
+
+| Read | For |
 | --- | --- |
-| 단위 테스트 | **152개 통과** |
-| 모바일 브라우저 검사 | **3종 화면 크기 통과** |
-| 실제 재무비율 원본 대조 | **2개 기업, 8개 비율 값 일치** |
-| 공식 업종 평균 자료 | **128개 업종 통계표** |
-| 산업분류 명칭 | **1,940개 업종코드** |
-| 예비 AI 실제 연결 | **사용자 최소 호출 성공 확인** |
+| [GitHub Actions](https://github.com/shk4065/HYU-AI-Credit-Analysis/actions/runs/48549479032) | 최종 자동검사 결과 |
+| [홍보 기록](docs/PROMOTION.md) | 사용자 피드백·홍보 |
+| [개발 기록](docs/ERRORS.md) | 오류 해결 및 개발 기록 |
 
-[최종 자동검사 결과](https://github.com/shk4065/HYU-AI-Credit-Analysis/actions/runs/48549479032) · [사용자 피드백·홍보](docs/PROMOTION.md) · [오류 해결 및 개발 기록](docs/ERRORS.md)
-
+> [!NOTE]
 > **프로젝트의 의미:** 기업자료 준비부터 보고서 작성까지 분리되어 있던 업무를 하나의 서비스로 연결하고, 실제 외부 사용자 피드백으로 개선했습니다. 교육용 시제품으로서 모든 기업자료의 완전 자동 분석이나 무중단 서비스를 보장하지 않으며, 최종 심사 판단은 사람이 수행합니다.
 
 ---
@@ -310,10 +355,9 @@ Streamlit Community Cloud에 웹서비스를 공개하고, 체험 가이드와 �
 
 최종 신용평가나 보증 결정은 사람이 수행해야 합니다.
 
-
 </details>
 
-### 기술 스택
+### 🧰 기술 스택
 
 | 구성 | 사용 기술 |
 | --- | --- |
@@ -337,7 +381,7 @@ streamlit run main.py
 
 실제 기능 사용에는 Gemini·DART·Supabase 등의 운영 설정이 필요합니다. ECOS 외부 조회와 Groq 예비 엔진은 별도 선택 설정입니다. Groq 무료 계정은 [설정 문서](docs/AI_BACKUP_SETUP.md)에 따라 `GROQ_API_KEY`와 선택 모델을 Streamlit Secrets에 등록합니다. API 키나 인증 정보를 공개 저장소·로그에 업로드하지 마세요. 무료 계정의 사용량 제한을 확인하고, 과제 종료 후 필요 없어진 키는 폐기합니다.
 
-| 문서 | 내용 |
+| Read | For |
 | --- | --- |
 | [상세 사용법·DART·보안·로컬 실행 가이드](docs/README_DETAILED_GUIDE.md) | 세부 설정 및 기존 개발 참고자료 |
 | [체험 안내](docs/DEMO_TEST_GUIDE.md) | 비로그인 체험 동선 |
@@ -351,9 +395,14 @@ streamlit run main.py
 
 </details>
 
-
 ---
+
+<div align="center">
 
 **[웹앱 체험하기](https://hyu-ai-credit-analysis.streamlit.app/)** · [사용자 설문](https://docs.google.com/forms/d/e/1FAIpQLSdG0NE7hLhXaCvCUYt9lK03_gVVpl8g2ePHFdHeF7WpxAtgcA/viewform) · [GitHub 개선 의견](https://github.com/shk4065/HYU-AI-Credit-Analysis/issues/new/choose)
 
 <sub>한양대학교 2026학년도 2학기 팀 프로젝트 · 신용보증기금의 공식 서비스가 아닌 교육용 시제품 · AI는 최종 보증심사를 대체하지 않습니다.</sub>
+
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=120&section=footer&color=0:0B1F4D,50:1D4ED8,100:22D3EE" alt="" />
+
+</div>

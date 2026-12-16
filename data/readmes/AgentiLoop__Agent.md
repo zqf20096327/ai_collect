@@ -11,22 +11,7 @@
 [![macOS 14.6+](https://img.shields.io/badge/macOS-14.6+-green?style=for-the-badge)](https://github.com/apple)
 [![Swift 6.4](https://img.shields.io/badge/Swift-6.4-orange?style=for-the-badge)](https://www.swift.org)
 
-<a href="https://launchnest.io/p/agentiloop-agent" target="_blank"><img src="https://launchnest.io/badge/agentiloop-agent.svg?variant=featured" alt="AgentiLoop Agent! on LaunchNest" width="220" height="56" /></a>
-
 > ⭐ **If Agent! saves you time, please [star the repo](https://github.com/AgentiLoop/Agent/stargazers).** Stars help other Mac users find a free, native, open-source AI agent — and keep the project going.
-
-## 🆕 New Kid on the Block: AgentiLoop CLI ⚡️
-
-**The agentic loop, unleashed in your terminal. Mac. Windows. Linux. Your call.**
-
-Meet the Agent! family's newest members: two cross-platform CLIs with the **exact same capabilities**. Pick your flavor:
-
-<a href="https://github.com/AgentiLoop/AgentiLoopCLI"><img src="docs/agentiloop-cli-ad-v2.svg" width="900" alt="AgentiLoop CLI: two versions, Rust and Go, with the exact same capabilities. macOS, Windows, Linux." /></a>
-
-*Built by AgentiLoop Agent! for Mac. Yes, the agent wrote its own little siblings.* 🤖✨ **v0.0.10 is out:** a bigger toolbox — glob/grep search, web_fetch, todos, AGENTS.md, /undo, custom slash commands and --json. Download it today!
-
-<a href="https://github.com/AgentiLoop/AgentiLoopCLI"><img src="docs/agentiloop-rust-cli-button.svg" width="222" height="44" alt="Rust CLI on GitHub" /></a>
-<a href="https://github.com/AgentiLoop/AgentiLoopGo"><img src="docs/agentiloop-go-cli-button.svg" width="212" height="44" alt="Go CLI on GitHub" /></a>
 
 ## README Translations
 

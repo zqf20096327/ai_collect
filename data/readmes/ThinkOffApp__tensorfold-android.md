@@ -42,7 +42,7 @@
   <img src="docs/img/android-0.4.0.png" alt="TensorFold for Android 0.4.0 on a Galaxy Z Fold8: the model wrote a fireworks animation, shown live next to its code. Fast mode, best runs: Fold8 22.5 tok/s prompt reading and 15.1 tok/s writing; S26 Ultra 19.6 and 13.6 tok/s. Exact mode: Fold8 8.9 and 10.5, S26 Ultra 9.4 and 11.3 tok/s." width="100%">
 </p>
 
-**Download:** [LocalFrontier-0.4.1.apk](https://github.com/ThinkOffApp/tensorfold-android/releases/tag/v0.4.1) (release v0.4.1; same engine as 0.4.0).
+**Download:** [LocalFrontier-0.5.apk](https://github.com/ThinkOffApp/tensorfold-android/releases/latest) (release v0.5; same engine as 0.4.4).
 
 ### Quick Start
 
@@ -184,7 +184,7 @@ The 4-bit weights are a speed setting: answers can differ from the 8-bit path. S
 | `app/src/main/java/com/thinkoff/tensorfold/SpeechLoop.java`, `SpeechText.java` | Hands-free voice: on-device recognition, speech output in chunks as tokens arrive |
 | `app/src/main/cpp/chat_jni.c` | JNI bridge to the engine's C interface |
 | `scripts/build-native.sh` | Builds the engine library from a pinned engine checkout, and the JNI library |
-| `scripts/test-voice-text.sh`, `tests/` | Host-side test of the speech text splitting |
+| `scripts/test-voice-text.sh`, `tests/` | Host-side tests: speech text splitting, reply styling, the starters, Canvas share names, the plain-words stats line, the first-run answers |
 | `engine-pin.json` | Exact engine repository, branch and commit this app is built against |
 
 ---
@@ -209,13 +209,17 @@ sh scripts/build-native.sh       # writes app/src/main/jniLibs/arm64-v8a/
 # container image named hexagon-cc:amd64, see the engine's vulkan_m1/hmx/build_skel.sh)
 HEXAGON_SDK_ROOT=/path/to/Hexagon_SDK/6.7.0.0 sh ../TensorFold/vulkan_m1/hmx/build_skel.sh
 cp ../TensorFold/vulkan_m1/hmx/build/libhmx_prefill_skel.so app/src/main/jniLibs/arm64-v8a/
-./gradlew assembleDebug
+./gradlew assembleGithubDebug    # app/build/outputs/apk/github/debug/app-github-debug.apk
 ```
+
+Two flavors, one per install channel: `github` (this repository's release APK, which updates itself from the next
+GitHub release after you confirm) and `play` (Google Play, which updates through Play and never holds the
+install-packages permission).
 
 Host checks (no phone needed):
 
 ```sh
-./gradlew assembleDebug lintDebug
+./gradlew assembleGithubDebug lintGithubDebug
 sh scripts/test-voice-text.sh
 ```
 

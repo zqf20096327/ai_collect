@@ -259,6 +259,24 @@ docs/         截图、发布与安全说明
 
 <img width="263" height="329" alt="电子商务行业交流群二维码，QQ群1125134674" src="src/assets/community/qq-group.png" />
 
+## 🧋 支持项目
+
+如果这个项目对你有所帮助，欢迎请作者喝杯奶茶。
+
+付款时请备注项目名。想在下方的致谢名单里留名，可以顺手写上昵称。
+
+<p>
+  <img src="docs/support/wechat.png" alt="微信支付二维码" width="168">
+  <img src="docs/support/alipay.png" alt="支付宝二维码" width="168">
+</p>
+
+<details>
+<summary>❤️ 致谢名单</summary>
+
+| 日期 | 昵称 | 赞赏金额 |
+| :---: | :---: | :---: |
+
+</details>
 
 ## 许可证
 

@@ -1,4 +1,6 @@
-# مِرصاد — MIRSAD
+# MIRSAD
+
+**English** · [Arabic](README.ar.md)
 
 ![MIRSAD — one memory for every AI agent](assets/banner.svg)
 
@@ -22,7 +24,7 @@
 </p>
 <p align="center"><sub>Live MCP tool calls against a fictional demo workspace — no real data.</sub></p>
 
-> **MIRSAD (مِرصاد)** is a shared, living memory hub for AI agents — one local
+> **MIRSAD** is a shared, living memory hub for AI agents — one local
 > store that Claude, ChatGPT and any MCP client can all read and write.
 > Bi-temporal facts (nothing is ever silently overwritten), decisions stored
 > as first-class units with their reasons, evidence and outcomes, and
@@ -34,11 +36,11 @@
 > _Keywords: MCP server, AI agent memory, shared memory, temporal knowledge
 > graph, decision log, Claude, ChatGPT, SQLite, local-first._
 
-_One project, three labels: the product is **MIRSAD** (مِرصاد); the GitHub
+_One project, three labels: the product is **MIRSAD**; the GitHub
 repository is `Mersad`; the PyPI package and its command are `mirsad-mcp`
 (Python import: `mirsad`). All three names refer to this same project._
 
-**ذاكرة جماعية واحدة لكل مساعداتك.** خادم ذاكرة مبني على رسم معرفي زمني (Temporal Knowledge Graph) يقرأ منه ويكتب فيه كل مساعداتك وأنت نفسك — عبر بروتوكول MCP نفسه — فلا يضيع قرار اتُّخذ مع مساعدٍ عن بقيّة المساعدين، ولا تُنسى أسبابه وأدلّته ونتائجه.
+**One collective memory for all your assistants.** A memory server built on a temporal knowledge graph that all your assistants, and you yourself, read and write through MCP, so a decision made with one assistant is never lost to the others, and its reasons, evidence and outcomes are never forgotten.
 
 
 ## What is MIRSAD?
@@ -60,11 +62,23 @@ they can read and write: Claude, ChatGPT, or any MCP client.
   pending candidate until the owner's ruling decides which value stands.
   Nothing is silently lost, and a machine's version never wins by
   arriving later.
+- **Writer-claimed verification** — a fact can be marked `verified`
+  (checked against a source/observation) or `hypothesis` (inference or
+  guess); unmarked means no claim. The system records the claim, never
+  adjudicates truth, and status never auto-wins a conflict — the owner
+  sees both sides' marks when ruling.
+- **Cross-agent attestations** — another agent who checked a fact can
+  attest it `verified` or `disputed` (`attest_fact`, or automatically
+  by re-writing the same value as `verified`). Append-only, each
+  agent counted once by their latest stance, shown on fact reads and
+  both sides of a conflict. Attestations are information for the
+  owner — no score, no threshold, no auto-win, and a dispute alone
+  opens no conflict.
 - **Live graph viewer** — open the local page and watch the memory as a
   living network (entities, decisions, values, edges) while agents write;
   click any node to read its story.
 - **Arabic + English name resolution** — normalization and entity aliases,
-  so a fact stored as "MIRSAD" is found when an agent searches «مِرصاد».
+  so a fact stored under one spelling is found when an agent searches the other.
 - **Zero LLM in the write path** — deterministic storage on a single
   SQLite file; runs anywhere, even on a phone via Termux.
 
@@ -82,26 +96,54 @@ at the `mirsad-mcp` command (stdio by default; set
 git clone https://github.com/amkkoussay/Mersad.git
 cd Mersad
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-MIRSAD_DB=~/mirsad.db .venv/bin/python -m mirsad.mcp_server
+MIRSAD_TRANSPORT=streamable-http MIRSAD_DB=~/mirsad.db .venv/bin/python -m mirsad.mcp_server
 # MCP endpoint: http://127.0.0.1:8765/mcp  ·  Live graph: http://127.0.0.1:8765/
 ```
 
 Then add `http://127.0.0.1:8765/mcp` as a custom MCP connector in your
 assistant of choice, and it shares this memory with every other client.
 
-## لماذا وُجد؟ (ما وجدناه في مراجعة الأنظمة الكبرى)
+## Why it exists (what we found reviewing the major systems)
 
-راجعنا Graphiti وCognee وMem0 وLetta وgraph-agent-memory وMemori. الخلاصة: لا واحد منها يخزّن **«القرار وسببه ودليله ونتيجته» كوحدة أولى جاهزة**، وأغلبها يحتاج LLM مدفوعًا وقاعدة رسوم منفصلة لمجرّد الكتابة، وفي Mem0 يحسم نموذجٌ لغوي التناقضات تلقائيًا بلا انتظار حكمك، وLetta يترك الذاكرة لقرار النموذج. مِرصاد يأخذ أفضل أفكارهم ويصلح أضعف نقاطهم:
+We reviewed Graphiti, Cognee, Mem0, Letta, graph-agent-memory and Memori. The conclusion: none of them stores **"the decision, its reason, its evidence and its outcome" as a ready first-class unit**, most need a paid LLM and a separate graph database just to write, in Mem0 a language model settles contradictions automatically without waiting for your ruling, and Letta leaves memory to the model's discretion. MIRSAD takes their best ideas and fixes their weakest points:
 
-| الفكرة | من أين | كيف في مِرصاد |
+| Idea | From | How in MIRSAD |
 |---|---|---|
-| حقائق ثنائية الزمن (valid/recorded) تُبطَل ولا تُحذف | Graphiti | نفس النموذج، لكن **بلا LLM في طريق الكتابة** — الحسم حتمي بالكود |
-| التعارضات سجلّات صريحة لا دمج صامت | Cognee (FactConflict) | أيّ كتابة من وكيل فوق حقيقة نشطة لوكيل آخر تفتح **تعارضًا** ينتظر قرارك |
-| نسبة كل سجلّ لكاتبه | Mem0 | `source_agent` على كل حقيقة وقرار |
-| مرآة Markdown قابلة للمراجعة والنسخ عبر git | Letta / Basic Memory | `export` يولّد سجلًّا مقروءًا كاملًا |
-| ذاكرة الاستدلال طبقة أولى | graph-agent-memory | **القرار وحدة واحدة**: قرار ← أسباب ← أدلّة ← بدائل مرفوضة ← ملفات متأثرة ← نتائج، مع سلسلة استبدال (supersedes) |
+| Bi-temporal facts (valid/recorded), invalidated never deleted | Graphiti | Same model, but **no LLM in the write path** — resolution is deterministic code |
+| Conflicts as explicit records, not silent merges | Cognee (FactConflict) | Any agent writing over another agent's active fact opens a **conflict** awaiting your decision |
+| Every record attributed to its writer | Mem0 | `source_agent` on every fact and decision |
+| A Markdown mirror you can review and version with git | Letta / Basic Memory | `export` generates a complete readable log |
+| Reasoning memory as a first-class layer | graph-agent-memory | **The decision is one unit**: decision, reasons, evidence, rejected alternatives, affected files, outcomes, with a supersedes chain |
 
-والفرق العملي الأكبر: **ملف SQLite واحد، صفر خدمات خارجية، صفر مفاتيح API** — يعمل على أيّ جهاز، حتى هاتفك عبر Termux.
+The biggest practical difference: **one SQLite file, zero external services, zero API keys** — it runs on any device, even your phone via Termux.
+
+
+## Screenshots
+
+<p align="center">
+  <img src="assets/viewer.png" alt="MIRSAD live graph viewer — entities, values and decisions as a network (fictional demo data)" width="880" />
+</p>
+<p align="center"><sub>The live graph viewer (demo data). It polls adaptively: fast while agents write, backing off when idle, paused in hidden tabs.</sub></p>
+
+## Benchmarks
+
+Local, no LLM in the write path, single SQLite file. Reproduce with
+`python benchmark.py` (numbers below: one Linux VM run, 2026-12-15;
+yours will differ by hardware).
+
+| Operation | n | median ms | p95 ms |
+|---|---:|---:|---:|
+| remember_fact | 1000 | 0.16 | 0.28 |
+| record_decision | 200 | 0.08 | 0.19 |
+| recall (keyword) | 200 | 2.23 | 3.24 |
+| current_fact | 500 | 0.10 | 0.12 |
+
+Database size after 1,000 facts + 200 decisions: 204 KB.
+
+Real-world evidence, not a benchmark: in one day of live multi-agent use
+(8 Claude Code seats, 5 projects), agents stored 20 facts and 8 decisions
+with zero conflicts and zero tool errors, and the database survived the
+server process being killed (integrity check passed on reopen).
 
 ## How MIRSAD compares
 
@@ -123,86 +165,88 @@ Letta (formerly MemGPT) takes a different shape: it is an agent framework
 whose agents edit their own memory blocks, rather than a shared store that
 several independent agents write to.
 
-## نموذج البيانات
+## Data model
 
-- **كيانات (Entities):** أشخاص، مشاريع، ملفات، مفاهيم.
-- **حقائق (Facts):** (كيان، علاقة، قيمة) مع أربعة أزمنة: متى صحّت في العالم، متى توقّفت، متى سُجّلت، متى أُبطلت — فيمكن السؤال: «ما الصحيح الآن؟» و«ما الذي كان صحيحًا وقتها؟».
-- **قرارات (Decisions):** الوحدة الكاملة أعلاه، بحالات proposed/accepted/rejected/superseded.
-- **حلقات (Episodes):** النصّ الخام المصدر لكل سجلّ — لا يُحذف أبدًا (الأصل/Provenance).
-- **تعارضات (Conflicts):** خلافات بين الوكلاء تنتظر حكمك، وحكمك نفسه يُحفظ.
+- **Entities:** people, projects, files, concepts.
+- **Facts:** (entity, relation, value) with four times: when it became true in the world, when it stopped, when it was recorded, when it was invalidated — so you can ask "what is true now?" and "what was true then?".
+- **Decisions:** the complete unit above, with states proposed/accepted/rejected/superseded.
+- **Episodes:** the raw source text for every record — never deleted (provenance).
+- **Conflicts:** disagreements between agents awaiting your ruling, and your ruling itself is stored.
 
-المسار بصريًا — كل المكوّنات أعلاه جداول في ملف SQLite واحد:
+Visually, all of the above are tables in one SQLite file:
 
 ```mermaid
 flowchart LR
-    A["AI agents<br/>Claude · ChatGPT · any MCP client"] -->|"remember_fact · record_decision"| S["MIRSAD MCP server<br/>15 tools"]
+    A["AI agents<br/>Claude - ChatGPT - any MCP client"] -->|"remember_fact - record_decision"| S["MIRSAD MCP server<br/>16 tools"]
     S --> F[("Bi-temporal facts<br/>invalidated, never deleted")]
-    S --> D[("Decision units<br/>reason · evidence · rejected alternatives · outcome")]
+    S --> D[("Decision units<br/>reason - evidence - rejected alternatives - outcome")]
     S --> E[("Episodes<br/>raw provenance")]
     S -->|"another agent overwrites a fact"| Q["Conflict queue"]
     Q -->|"owner resolves"| S
-    A -->|"recall · why · timeline"| S
+    A -->|"recall - why - timeline"| S
 ```
 
-## التشغيل
+## Running
 
 ```bash
 cd Mersad
 python3 -m venv .venv && .venv/bin/pip install "mcp[cli]<2"
 
-# خادم MCP عبر HTTP (للموصّلات) — المنفذ 8765 افتراضيًا
-MIRSAD_DB=~/mirsad.db .venv/bin/python -m mirsad.mcp_server
+# MCP server over HTTP (for connectors) - port 8765 by default
+MIRSAD_TRANSPORT=streamable-http MIRSAD_DB=~/mirsad.db .venv/bin/python -m mirsad.mcp_server
 
-# أو عبر سطر الأوامر
-.venv/bin/python -m mirsad.cli --db ~/mirsad.db fact "Project" cache_backend Redis --agent agent-a
+# Or via the command line
+.venv/bin/python -m mirsad.cli --db ~/mirsad.db fact "Project" cache_backend Redis --agent agent-a --verification verified
 .venv/bin/python -m mirsad.cli --db ~/mirsad.db why Redis
 .venv/bin/python -m mirsad.cli --db ~/mirsad.db export
-.venv/bin/python -m mirsad.cli --db ~/mirsad.db export --format json  # تصدير القرارات JSON لأدوات أخرى
+.venv/bin/python -m mirsad.cli --db ~/mirsad.db export --format json  # export decisions as JSON for other tools
+.venv/bin/python -m mirsad.cli --db ~/mirsad.db fact-at "Project" cache_backend 2026-12-01  # what was true then?
+.venv/bin/python -m mirsad.cli --db ~/mirsad.db conflicts  # disagreements waiting for your ruling
+.venv/bin/python -m mirsad.cli --db ~/mirsad.db resolve 3 --winner challenger --resolution "Owner ruling: B is correct"  # owner only: apply a ruling
 ```
 
-الأدوات الخمس عشرة عبر MCP: `remember_fact`، `current_fact`، `timeline`، `subject_brief`، `record_decision`، `record_outcome`، `add_alias`، `why`، `recall`، `list_subjects`، `fact_provenance`، `open_conflicts`، `resolve_conflict`، `memory_stats`، `version_info`.
+The sixteen MCP tools: `remember_fact`, `attest_fact`, `current_fact`, `fact_at`, `timeline`, `subject_brief`, `record_decision`, `record_outcome`, `add_alias`, `why`, `recall`, `list_subjects`, `fact_provenance`, `open_conflicts`, `memory_stats`, `version_info`.
 
-يمكن استخدام `recall` مع `compact=true` لتقليل تكرار الحقائق ومصادرها؛ ويبقى العرض الكامل هو الافتراضي. استخدم `fact_provenance` مع معرّف الحقيقة لاسترجاع مصدرها عند الحاجة.
+`remember_fact` accepts `verification` (`verified` / `hypothesis` /
+`unmarked`, default `unmarked`); the CLI mirrors it as
+`fact --verification`. A different agent re-writing the same value as
+`verified` attests the standing fact instead of duplicating it;
+`attest_fact(fact_id, agent, status)` records a `verified`/`disputed`
+stance explicitly (CLI: `attest FACT_ID --agent X --status disputed`). `recall` accepts `compact=true` to reduce repetition of facts and their sources; the full view remains the default. Use `fact_provenance` with a fact ID to retrieve its source when needed.
 
-## خريطة الذاكرة الحية (النسخة المحلية)
+## Live memory map (local version)
 
-شغّل الخادم المحلي ثم افتح **http://127.0.0.1:8765/** في المتصفح: شبكة حية
-لذاكرتك — الكيانات والقرارات والقيم عقدٌ، والحقائق والروابط روابط. تتحدث
-الخريطة لحظيًا بينما يكتب أي وكيل في الذاكرة (الكتابة الجديدة تنبض وتظهر
-في مكانها)، والضغط على أي عقدة يفتح قصتها: حقائقها الحالية، خطها الزمني،
-القرارات التي شاركت فيها ومَن كتب ماذا ومتى. التعارضات المفتوحة تُعلَّم
-بحلقة حمراء. كل ذلك محلي بالكامل — صفحة واحدة بلا أي اعتماديات خارجية،
-والمحرك يعرّض البيانات عبر `GET /graph`.
+Run the local server, then open **http://127.0.0.1:8765/** in your browser: a live network of your memory — entities, decisions and values are nodes, facts and links are edges. The map updates in real time while any agent writes to memory (a new write pulses and appears in place), and clicking any node opens its story: its current facts, its timeline, the decisions it took part in, and who wrote what and when. Open conflicts are marked with a red ring. All of it is fully local — one page with no external dependencies, and the engine exposes the data via `GET /graph`.
 
-## الاختبارات (قابلة للفشل فعليًا)
+## Tests (they can genuinely fail)
 
 ```bash
-.venv/bin/python demo.py       # 24 فحصًا على المحرّك: قرارات، زمن، تعارض بين وكيلين، أسماء بديلة، استبدال
-.venv/bin/python test_mcp.py   # خادم حقيقي + عميل MCP رسمي: كتابة من وكيل وقراءة من آخر
-.venv/bin/python test_graph.py # 13 فحصًا على خريطة الذاكرة الحية: عقد وروابط وقصص وعدّاد تغييرات
-.venv/bin/python test_core_fixes.py # 36 فحصًا لمعاني 0.3.0: المتحدّي المنتظِر، فهرسة الحلقات، subject_brief، الكتابة الذرّية
-# وحزم أخرى: test_hardening.py (التصليب)، test_recall_like.py + test_recall_echo.py (حدود البحث)، test_annotations.py (تعليقات الأدوات)
+.venv/bin/python demo.py       # 24 engine checks: decisions, time, two-agent conflict, aliases, supersession
+.venv/bin/python test_mcp.py   # real server + official MCP client: one agent writes, another reads
+.venv/bin/python test_graph.py # 13 checks on the live memory map: nodes, edges, stories, change counter
+.venv/bin/python test_core_fixes.py # 36 checks on 0.3.0 semantics: pending challenger, episode indexing, subject_brief, atomic writes
+# plus other suites: test_hardening.py, test_recall_like.py + test_recall_echo.py (search bounds), test_annotations.py (tool annotations)
 ```
 
-## توصيل التطبيقات — الحقيقة كما تحققنا منها (نوفمبر 2026)
+## Connecting apps — the truth as we verified it (November 2026)
 
-- **Claude (هاتف وويب):** يدعم موصّلات MCP بعيدة على **كل الخطط** (المجانية: موصّل واحد) بأدوات قراءة **وكتابة**. أضف الخادم من claude.ai ← Settings ← Connectors، وسيعمل داخل محادثات الهاتف (الاتصال من سحابة Anthropic).
-- **ChatGPT:** إضافة خادم مخصص من **الويب فقط**، ثم يعمل على الهاتف. لكن على الخطط الفردية (Pro) الصلاحية **قراءة فقط** — يقرأ الذاكرة المشتركة ولا يكتب فيها؛ الكتابة عبر MCP محفوظة لخطط Business/Enterprise/Edu. (Plus: غير مُتحقق منه بدقة من مصدر OpenAI.)
-- **شرط تقني لا مفرّ منه:** الخادم يجب أن يكون على **رابط HTTPS عام** ليصل إليه التطبيقان (localhost لا يكفي). خيارات الاستضافة: نفق آمن (مثل Cloudflare Tunnel) من جهازك، أو خدمة سحابية مجانية، أو VPS رخيص — القرار والخطوة التالية عليك (تحتاج حسابك).
-- **تنبيهان صادقان:** (1) الذاكرة عبر MCP «عند الطلب» — المساعد يستدعي الأدوات أثناء المحادثة حين يقرّر أو حين تطلب منه، ليست مرآة حيّة تلتقط كل شيء تلقائيًا. (2) هوية الكاتب (`agent`) في هذه النسخة يصرّح بها العميل نفسه؛ في نسخة الإنتاج يجب أن تأتي من تسجيل الدخول (OAuth) حتى لا ينتحل وكيلٌ اسم آخر.
-- **حماية HTTP برمز (Token):** عند تعريض الخادم خارج الجهاز المحلي عيّن `MIRSAD_TOKEN`؛ عندها تتطلب كل المسارات (نقطة MCP والخريطة و`/graph`) ترويسة `Authorization: Bearer <token>` (الخريطة تقبل `?token=` وتحوّله لترويسة)، ويحذّر الخادم عند الربط على عنوان غير محلي دون رمز. الرابط السرّي وحده ليس مصادقة. التفاصيل في SECURITY.md.
-- **حذف البيانات (للمالك فقط):** لا توجد أداة حذف عبر MCP عمدًا — الوكيل لا يستطيع مسح الذاكرة أبدًا. المالك من سطر الأوامر: `python -m mirsad.cli --db ~/mirsad.db purge --term school` (معاينة بالأعداد فقط) ثم إضافة `--yes` للحذف الفعلي شاملًا التاريخ والحلقات وفهرس البحث.
+- **Claude (phone and web):** supports remote MCP connectors on **all plans** (free: one connector) with read **and write** tools. Add the server from claude.ai, Settings, Connectors, and it works inside phone conversations (the connection comes from Anthropic's cloud).
+- **ChatGPT:** adding a custom server is **web only**, then it works on the phone. But on individual plans (Pro) access is **read only** — it reads the shared memory and cannot write to it; writing via MCP is reserved for Business/Enterprise/Edu plans. (Plus: not precisely verified from an OpenAI source.)
+- **An unavoidable technical condition:** the server must be on a **public HTTPS URL** for both apps to reach it (localhost is not enough). Hosting options: a secure tunnel (such as Cloudflare Tunnel) from your device, a free cloud service, or a cheap VPS — the decision and the next step are yours (they need your account).
+- **Two honest warnings:** (1) memory via MCP is "on demand" — the assistant calls the tools during the conversation when it decides to or when you ask; it is not a live mirror capturing everything automatically. (2) the writer identity (`agent`) in this version is declared by the client itself; in a production version it must come from sign-in (OAuth) so one agent cannot impersonate another.
+- **HTTP token protection:** when exposing the server beyond the local device, set `MIRSAD_TOKEN`; then every route (the MCP endpoint, the map and `/graph`) requires an `Authorization: Bearer <token>` header (the map accepts `?token=` and converts it to a header), and the server warns when binding to a non-local address without a token. A secret URL alone is not authentication. Details in SECURITY.md.
+- **Resolving conflicts (owner only):** agents can list disagreements (`open_conflicts`) but there is deliberately no resolve tool over MCP — an agent can never settle a disagreement itself, or fabricate your ruling. You rule from the command line: `python -m mirsad.cli --db ~/mirsad.db conflicts`, then `python -m mirsad.cli --db ~/mirsad.db resolve <id> --winner challenger --resolution "..."` (`--winner standing` keeps the value current at ruling time). The output shows the value that was current when you ruled and every fact the ruling closed.
+- **Deleting data (owner only):** there is deliberately no delete tool over MCP — an agent can never wipe the memory. The owner, from the command line: `python -m mirsad.cli --db ~/mirsad.db purge --term school` (preview counts only), then add `--yes` for actual deletion including history, episodes and the search index.
 
-## خريطة الطريق
+## Roadmap
 
-1. OAuth حقيقي للخادم (هوية موثّقة لكل مساعد/جهاز).
-2. استيراد أرشيف محادثات ChatGPT (conversations.json) وClaude وتحويله لحلقات.
-3. استخراج تلقائي اختياري بالـLLM لمن يريده — كطبقة فوق الكتابة اليدوية، لا بديلًا عنها.
-4. بحث دلالي بالتضمينات بجانب البحث النصي والرسمي الحالي.
+1. Real OAuth for the server (verified identity per assistant/device).
+2. Import ChatGPT (conversations.json) and Claude chat archives and convert them to episodes.
+3. Optional automatic extraction with an LLM for those who want it — as a layer above manual writing, not a replacement for it.
+4. Semantic search with embeddings alongside the current keyword and structural search.
 
-## المساهمون / Contributors
+## Contributors
 
-- **Moutia Bouguerra** — HTTP token protection and owner-only purge (PR #9), Mirsad's first external contribution. شكرًا!
-- **Cristian Gîrlea** — compact recall + `fact_provenance` (PR #14) and grouped dependency updates (PR #15). شكرًا!
-- **Shidori** — Windows launcher transport fix (PR #17). شكرًا!
-- **gwb-forge** — discovery + namespace filter: agent IDs in `memory_stats`, `list_subjects`, and `recall(subject_prefix=...)` (PR #18). شكرًا!
+- **Moutia Bouguerra (gwb-forge)** — HTTP token protection and owner-only purge (PR #9, Mirsad's first external contribution), discovery + namespace filter: agent IDs in `memory_stats`, `list_subjects`, and `recall(subject_prefix=...)` (PR #18), and JSON decision export (PR #19). Thank you!
+- **Cristian Gîrlea** — compact recall + `fact_provenance` (PR #14) and grouped dependency updates (PR #15). Thank you!
+- **Shidori** — Windows launcher transport fix (PR #17). Thank you!

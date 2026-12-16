@@ -129,6 +129,12 @@ for the comparison of six through ten draft tokens. The recipe includes
 DFlash2 output is not guaranteed bit-identical to single-token decoding; these
 speed measurements are not a model-quality evaluation.
 
+## Highlights in 0.7.1
+
+- Install the lean core with `pip install eole` or use `pip install "eole[all]"` for the optional features previously included by default. See the [migration notes](CHANGELOG.md#071).
+- Run `eole doctor` to check your installation, CUDA kernels, and optional backends.
+- Try [TranslateGemma 4B](recipes/translategemma/README.md) or [rerank translation candidates](recipes/scoring/README.md#rerank-translation-candidates-during-file-prediction) with batched quality estimation.
+
 ## Highlights in 0.7.0
 
 - Start with the redesigned [documentation](https://eole-nlp.github.io/eole/), with CPU and NVIDIA quickstarts and guides for the [local workspace](recipes/ui/README.md) and [RunPod deployment](recipes/runpod/README.md).
@@ -194,6 +200,52 @@ must be measured on the chosen checkpoint.
 
 ## Installation
 
+### From a wheel
+
+The default install is CPU-complete: training on local corpora, prediction,
+checkpoint conversion, and serving all work out of the box.
+
+```bash
+python -m pip install eole
+```
+
+Optional features install as extras:
+
+| Extra | Provides |
+|---|---|
+| `eole[train]` | Hugging Face `datasets` corpora and TensorBoard logging |
+| `eole[transforms]` | The terminology, inline tags, clean language-id, and fuzzymatch transforms |
+| `eole[ct2]` | The CTranslate2 inference backend |
+| `eole[audio]` | Speech input with `torchcodec` |
+| `eole[all]` | All of the above in one command |
+| `eole[ui]`, `eole[translation]`, `eole[ocr]`, `eole[rag]`, `eole[wer]`, `eole[trackio]`, `eole[nvfp4]` | Workspace, document, RAG, speech-evaluation, tracking, and NVFP4 extras |
+
+Combine several extras in one command, for example
+`python -m pip install "eole[all,ui]"`.
+
+The PyPI wheel is pure Python. On a GPU, unquantized inference runs on
+PyTorch and Triton kernels, with PyTorch implementations standing in when
+the compiled `eole._ops` extension is absent. The extension is required by
+the quantized routes: Marlin INT4 checkpoints, runtime INT8 quantization,
+W8A8 dense quantization, and FP8 Marlin. Build it from source (next) or use
+the Docker image.
+
+Starting with the 0.7.1 release, each release also publishes a prebuilt
+CUDA wheel carrying the extension for the Docker default combination
+(PyTorch 2.15.0, CUDA 13.2, Python 3.12) and the architectures of the Docker
+build. On Linux x86-64, download the index first because GitHub serves
+release assets as binary downloads and pip requires HTML for a remote index.
+
+```bash
+index=$(mktemp --suffix=.html) && \
+  curl -fsSL https://github.com/eole-nlp/eole/releases/download/0.7.1/wheel-index.html -o "$index" && \
+  python -m pip install "eole[all]==0.7.1+cu132torch215" --find-links "$index"
+```
+
+Run `eole doctor` to check the installed variant and compiled kernels.
+In 0.7.1, use the command above in place of the remote `--find-links`
+URL printed by `eole doctor`.
+
 ### From source
 
 - Python >= 3.11 (current CI uses Python 3.12).
@@ -211,6 +263,9 @@ python -c 'import torch; print(torch.__version__, torch.version.cuda); print("GP
 nvcc --version
 MAX_JOBS=2 python -m pip install -e . --no-build-isolation
 ```
+
+Source installs use the same extras as the wheel; add them to the same command,
+for example `MAX_JOBS=2 python -m pip install -e ".[all]" --no-build-isolation`.
 
 `setup.py` builds Eole's `eole._ops` CUDA extension, including normalization,
 rotary embeddings, activations, and Marlin quantization kernels. It enables
@@ -282,7 +337,11 @@ runtime. Import checks confirm availability, not kernel execution or backend
 selection; inspect the recipe's backend diagnostics during a GPU run. INT4
 Marlin recipes require Eole's compiled CUDA extension.
 
-Install other optional task dependencies as needed:
+Optional feature stacks install as pip extras rather than through this file:
+`eole[transforms]` provides the `spacy` and `rapidfuzz` imports used by the
+terminology, inline tags, clean language-id, and fuzzymatch transforms, and
+`eole[train]` provides the TensorBoard logging that some training recipes
+enable. Other optional task dependencies install as before:
 
 ```bash
 python -m pip install -r requirements.opt.txt

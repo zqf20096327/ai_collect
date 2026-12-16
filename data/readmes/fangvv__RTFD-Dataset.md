@@ -3,12 +3,16 @@
 [![GitHub](https://img.shields.io/badge/Project_Homepage-181717?logo=github)](https://github.com/fangvv/RTFD-Dataset) — [https://github.com/fangvv/RTFD-Dataset](https://github.com/fangvv/RTFD-Dataset)
 
 <p align="center">
-  <img src="types.png" alt="缺陷类型" width="80%">
+  <img src="rtfd_preview.gif" alt="RTFD-Dataset 数据集预览动图" width="90%">
 </p>
 
 ## 📖 数据集简介
 
 本数据集由课题组任中伟同学搜集整理，主要用于钢轨表面缺陷检测任务。所有图像统一为 **224×224** 大小，使用 **ResNet18** 模型可达 **93%** 的预测精度。
+
+<p align="center">
+  <img src="types.png" alt="缺陷类型" width="80%">
+</p>
 
 ### 数据来源
 
@@ -65,6 +69,7 @@ RTFD-Dataset/
 │   └── MyFed.py                     # 核心模块
 ├── RailwayDefectDetectionDatabase V1.rar    # 数据集 V1
 ├── RailwayDefectDetectionDatabase V2.zip    # 数据集 V2（论文实验用）
+├── rtfd_preview.gif                 # 数据集预览动图
 ├── types.png                        # 缺陷类型示意图
 └── README.md
 ```

@@ -79,6 +79,10 @@ This section covers data quality for traditional structured and unstructured dat
 - [EazyDataFix](https://github.com/suneelprojects/eazydatafix) - A Python library for data quality scoring, validation contracts, and cleaning pipelines for pandas, CSV, and Excel, with Power BI-ready output. (2026)
 - [falseok](https://github.com/benchmarked-hq/falseok) - A dependency-free Python and JavaScript library and CLI that flags scraped pages that came back 200 OK but are really block pages, login walls or empty shells, and compares a dataset with the previous run to catch silent breakage. (2026)
 - [dedupe-csv](https://github.com/ljm2002cn/automation-packs/tree/main/free-tools/dedupe-csv) - A standard-library Python CLI that trims whitespace, drops blank rows and removes duplicate rows by a chosen key column in one CSV file, keeping the first (or last) occurrence. (2026)
+- [SheetReview](https://github.com/uniqueopensource/unique-sheetreview) - Checks CSV and Excel files for data-quality issues and exports an annotated Excel review workbook.
+- [DataSimula](https://datasimula.com/) - A free browser-local synthetic data and relational fixture generator (no upload) with seeded SQLite, DuckDB, Parquet, JSON Schema boundary/negative cases, and CC0 reconciliation benchmarks. (2026)
+- [pygarble](https://github.com/brightertiger/pygarble) - A Python library that flags gibberish text (keyboard mashing, random strings, mojibake) locally with no dependencies in the base install, for data cleaning and input validation. (2025)
+- [QuorumProof Data & Rounding Verifiers](https://quorumproof.com/tools/spreadsheet-compare/) - Free browser-local CSV/spreadsheet diffing and C# vs SQL Server banker's rounding tie-out tools with zero server upload, paired with the MIT offline SHA-256/MANIFEST.sha256 and batch rounding CLI [quorumproof-verify](https://github.com/Quorum-Proof/quorumproof-verify).
 
 ### Data Readiness Assessment
 
@@ -185,6 +189,7 @@ This section covers data quality for multimodal data, including image-text pairs
 - [Autelica Capture QA API](https://app.autelica.com/check/docs/api) - A commercial API that scores real-world video captured for robot learning second by second (sync, blur, exposure, camera motion) and returns a usable/unusable timeline with a reason for each rejected second; OpenAPI 3.1 spec, self-serve API keys, free preview. (2026)
 - [CLIP-Benchmark](https://github.com/LAION-AI/CLIP-Benchmark) - A benchmark for evaluating CLIP models. (2021)
 - [img2dataset](https://github.com/rom1504/img2dataset) - A tool for efficiently downloading and processing image-text datasets. (2021)
+- [Kalanos](https://github.com/KalanosAI/kalanos) - Open-source CLI for auditing LeRobot, HDF5, and ROS 2 MCAP recordings before training, with per-episode HTML and JSON reports and optional frozen-frame checks.
 - [leCop](https://github.com/michele-xilo/leCop) - A fast Rust CLI that checks LeRobot robot-learning datasets (state, action and video) for broken episodes, timestamp drift, wrong stats and video/metadata mismatches, without decoding video. (2026)
 
 ## Tabular Data

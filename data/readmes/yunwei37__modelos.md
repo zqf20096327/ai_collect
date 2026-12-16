@@ -145,10 +145,12 @@ per model when updating an existing deployment.
 2. Serve the prepared boot receipt in the foreground:
 
    ```sh
-   python3 tools/serve.py --image /workspaces/core/mtp-build/build-done.json --port 8000 --watchdog
+   python3 tools/serve.py --port 8000 --watchdog
    ```
 
-   The receipt selects the boot disk, model disks and memory. The command waits
+   Without `--image` it reads `build-done.json` from the configured build
+   directory (`build` in `paths.toml`); the receipt selects the boot disk, model
+   disks and memory. The command waits
    for readiness before exposing HTTP. `--dry-run` prints its plan; Ctrl-C or
    SIGTERM tears down serving and keeps logs in the reported evidence directory.
    If the VM exits before readiness, the error includes its return code, boot
@@ -167,6 +169,18 @@ per model when updating an existing deployment.
      -d "{\"model\":\"$MODEL\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}],\"max_completion_tokens\":16,\"temperature\":0,\"stream\":true}"
    curl -fsS "$MODELOS_URL/metrics"
    ```
+
+4. Check the running endpoint with a single standard-library command:
+
+   ```sh
+   python3 tools/smoke_serve.py "$MODELOS_URL" --model "$MODEL"
+   ```
+
+   This checks health, readiness, discovery, metrics, JSON and SSE answers,
+   stop handling, concurrent requests and recovery after a client disconnect.
+   It prints a JSON report and exits nonzero on failure. No benchmark fixtures
+   are required; see [smoke verification](tools/README.md#serving-smoke-verification)
+   for timeouts and answer checks.
 
 Completions return JSON by default; `stream: true` returns SSE ending in
 `[DONE]`. Chat supports Qwen ChatML text messages with thinking disabled.

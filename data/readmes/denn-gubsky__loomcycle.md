@@ -22,7 +22,7 @@
 
 ---
 
-> 🌳 **Stable and in production.** loomcycle is past v1.0 (currently v1.184) — feature-complete, hardened, and distribution-ready (Homebrew, multi-arch Docker, a Claude Code plugin, TS + Python adapters, a TrueNAS app). **Validated by two months of continuous production operation at JobEmber.ai** under real user load, with multi-replica HA on Postgres. Development since v1.0 has been new primitives plus hardening — see [`REVISIONS.md`](REVISIONS.md) for recent releases and [the releases page](https://github.com/denn-gubsky/loomcycle/releases) for the full history. Apache-2.0. We welcome bug reports, security disclosures, feature contributions, downstream consumers, and forks. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
+> 🌳 **Stable and in production.** loomcycle is past v1.0 (currently v1.186) — feature-complete, hardened, and distribution-ready (Homebrew, multi-arch Docker, a Claude Code plugin, TS + Python adapters, a TrueNAS app). **Validated by two months of continuous production operation at JobEmber.ai** under real user load, with multi-replica HA on Postgres. Development since v1.0 has been new primitives plus hardening — see [`REVISIONS.md`](REVISIONS.md) for recent releases and [the releases page](https://github.com/denn-gubsky/loomcycle/releases) for the full history. Apache-2.0. We welcome bug reports, security disclosures, feature contributions, downstream consumers, and forks. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ---
 
@@ -214,15 +214,19 @@ been primitives plus hardening: memory, documents, teams, sandboxing, retention
 and erasure. The agentic-memory subsystem and the document surfaces built on it
 remain the main direction.
 
-The most recent line (v1.184.0) lets a document bound to a git repository
-sync both ways in one call: each side's changes go to the other, and a part
-changed on both follows the binding's conflict rule and is kept as a record
-until someone settles it. A binding marked `auto` pushes on its own once its
-document is quiet, and a guard stops a sync that would rewrite most of a
-document. `Surface op=snapshot` takes `data` and `design` with a trial tree
-again. Read the upgrade notes in [`REVISIONS.md`](REVISIONS.md).
+The most recent line (v1.186.0) lets several people share one FluidUI
+surface, each a viewer or a participant opening it with their own credentials,
+and lets a surface on a durable workspace outlive its run: it parks, stays
+served as last drawn, and a later run of the same user and agent adopts it
+(both off by default). `Context op=wait` waits in one call for outside work, a
+run is told which MCP servers it could not list, and a taxonomy draft's
+clusters can be merged, moved, split and renamed. Every user delete now leaves
+a deletion mark. Read the upgrade notes in [`REVISIONS.md`](REVISIONS.md).
 
-Before it, v1.183.0 records a set of documents as a named, immutable release,
+Before it, v1.185.0 gives FluidUI surfaces more controls and tenant fonts,
+syncs a document with a Skybits doc and clusters a lens into a draft taxonomy;
+v1.184.0 lets a document bound to a git repository sync both ways
+with conflict records, and a binding marked `auto` push on its own; v1.183.0 records a set of documents as a named, immutable release,
 keeps a document in step with a git repository one direction per sync, lets
 loomcycle act for a person at a forge (commit author, placed credentials, an
 OpenID Connect provider, durable git workspaces) and lets an agent take a

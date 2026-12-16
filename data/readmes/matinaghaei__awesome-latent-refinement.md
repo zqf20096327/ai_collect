@@ -37,7 +37,6 @@
 - [🎮 Interactive Agents](#-interactive-agents)
   - [🦾 Vision-Language-Action Models](#-vision-language-action-models)
   - [🗺️ Model-Free Planning](#️-model-free-planning)
-  - [♻️ Recurrent Reasoning Agents](#-recurrent-reasoning-agents)
   - [⏱️ Compute in RL](#-compute-in-rl)
 - [🔒 Inclusion Criteria](#-inclusion-criteria)
 - [🔗 Related Awesome Lists](#-related-awesome-lists)
@@ -67,6 +66,8 @@ Architectures explicitly designed to perform reasoning through iterative latent-
 #### 2026
 
 - **When Do Two Hops Suffice? Learning Reusable Composition in Looped Transformers**. [![arXiv](https://img.shields.io/badge/arXiv-2612.15632-b31b1b.svg)](https://arxiv.org/abs/2612.15632)
+
+- **Scaling Latent Width: Dynamic-Width Looped Transformers for Non-Monotonic Constraint Satisfaction**. [![arXiv](https://img.shields.io/badge/arXiv-2612.14915-b31b1b.svg)](https://arxiv.org/abs/2612.14915)
 
 - **Looped mdlARC**: "Autoregressive transformer trained from scratch w/o LLMs". [![Paper](https://img.shields.io/badge/Paper-ARC%20Prize-blue.svg)](https://www.kaggle.com/competitions/arc-prize-2026-paper-track/writeups/looped-mdlarc-autoregressive-transformer-trained) [![Website](https://img.shields.io/badge/Website-Blog-blue.svg)](https://mvakde.github.io/blog/looped-mdlarc/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/mvakde/mdlARC) [![Website](https://img.shields.io/badge/Website-Weights%20%26%20Data-blue.svg)](https://github.com/mvakde/mdlARC/releases/tag/v3.1-nov2026) [![Website](https://img.shields.io/badge/Website-Kaggle%20Notebook-blue.svg)](https://www.kaggle.com/code/mithilavakde/440e-1024d) [![Website](https://img.shields.io/badge/Website-ARC%20Data%20Squeeze-blue.svg)](https://github.com/mvakde/arc-data-squeeze)
 
@@ -117,7 +118,11 @@ Language models that reason by repeatedly updating or extending latent states, s
 
 #### 2026
 
+- **LoopBit: Low-Bit Looped LLMs Whose Loops Learn to Refine**. [![arXiv](https://img.shields.io/badge/arXiv-2612.15928-b31b1b.svg)](https://arxiv.org/abs/2612.15928)
+
 - **Recurloop**: "Recurloop Transformer: Superposition Across Depth and Tokens". [![arXiv](https://img.shields.io/badge/arXiv-2612.03907-b31b1b.svg)](https://arxiv.org/abs/2612.03907) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/zgcagi/Recurloop) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Models-yellow.svg)](https://huggingface.co/collections/zgcagi/recurloop)
+
+- **Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models**. [![arXiv](https://img.shields.io/badge/arXiv-2612.03067-b31b1b.svg)](https://arxiv.org/abs/2612.03067) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://doczbs.github.io/ShallowTraining/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/DocZbs/ShallowTraining)
 
 - **VLoop**: "Thinking Deeper, Not Longer: Adaptive Looped Latent Reasoning for Video". [![arXiv](https://img.shields.io/badge/arXiv-2611.40542-b31b1b.svg)](https://arxiv.org/abs/2611.40542) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://vision.cs.utexas.edu/projects/vloop/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/jbistanbul/vloop) [![HuggingFace](https://img.shields.io/badge/HuggingFace-7B-yellow.svg)](https://huggingface.co/jbistanbul/VLoop-7B) [![HuggingFace](https://img.shields.io/badge/HuggingFace-8B-yellow.svg)](https://huggingface.co/jbistanbul/VLoop-8B)
 
@@ -129,6 +134,8 @@ Language models that reason by repeatedly updating or extending latent states, s
 
 - **Rectified Looped Transformer**. [![arXiv](https://img.shields.io/badge/arXiv-2611.16265-b31b1b.svg)](https://arxiv.org/abs/2611.16265) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://mushengli.dev/blogs/rectified-looped-transformer/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/Liusuthu/Rectified-Looped-Transformer) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Models-yellow.svg)](https://huggingface.co/collections/Liusuthu/rectified-looped-transformer-rlt)
 
+- **There Is No Free Loop: When Does Looping a Trained Model Pay for Its Inference Compute?**. [![arXiv](https://img.shields.io/badge/arXiv-2610.42030-b31b1b.svg)](https://arxiv.org/abs/2610.42030) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://www.microsoft.com/en-us/research/publication/there-is-no-free-loop-when-does-looping-a-trained-model-pay-for-its-inference-compute/)
+
 - **ELR**: "One Model to Loop Them All: Elastic Latent Recurrence for Language Models". [![arXiv](https://img.shields.io/badge/arXiv-2610.12582-b31b1b.svg)](https://arxiv.org/abs/2610.12582)
 
 - **What Makes Recurrence Effective in Looped Language Models?**. [![arXiv](https://img.shields.io/badge/arXiv-2609.36636-b31b1b.svg)](https://arxiv.org/abs/2609.36636) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://spherelab.ai/looplm/) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Models-yellow.svg)](https://huggingface.co/collections/Mihara-bot/looplm)
@@ -137,7 +144,7 @@ Language models that reason by repeatedly updating or extending latent states, s
 
 - **LOTUS**: "Bridging the Gap Between Latent and Explicit Reasoning with Looped Transformers". [![arXiv](https://img.shields.io/badge/arXiv-2606.31779-b31b1b.svg)](https://arxiv.org/abs/2606.31779) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://yingfan-bot.github.io/lotus/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/yingfan-bot/lotus) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Models-yellow.svg)](https://huggingface.co/collections/yingfanbot/looped-padded)
 
-- **A Mechanistic Analysis of Looped Reasoning Language Models**. [![arXiv](https://img.shields.io/badge/arXiv-2604.11791-b31b1b.svg)](https://arxiv.org/abs/2604.11791)
+- **A Mechanistic Analysis of Looped Reasoning Language Models**. [![arXiv](https://img.shields.io/badge/arXiv-2604.11791-b31b1b.svg)](https://arxiv.org/abs/2604.11791) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/HughBlayney/looped-mechanistic-analysis)
 
 - **Loop, Think, & Generalize: Implicit Reasoning in Recurrent-Depth Transformers**. [![arXiv](https://img.shields.io/badge/arXiv-2604.07822-b31b1b.svg)](https://arxiv.org/abs/2604.07822) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/OSU-NLP-Group/Loop-Think-Generalize)
 
@@ -193,12 +200,16 @@ Agents that use iterative latent computation to decide how to act in an environm
 
 Vision-language-action systems that use iterative latent computation to choose actions.
 
+- **PLAR**: "Look Ahead, Speak Once: Latent Reasoning Distilled from Privileged Solver Plans for Long-Horizon Visual Puzzles". [![arXiv](https://img.shields.io/badge/arXiv-2612.15943-b31b1b.svg)](https://arxiv.org/abs/2612.15943) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://amirabaskohi.github.io/PLAR/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/AmirAbaskohi/PLAR) [![HuggingFace](https://img.shields.io/badge/HuggingFace-4B-yellow.svg)](https://huggingface.co/AmirhosseinAbaskohi/PLAR-Qwen3-VL-4B-Thinking)
+
 - **LoopVLA**: "Learning Sufficiency in Recurrent Refinement for Vision-Language-Action Models". [![arXiv](https://img.shields.io/badge/arXiv-2605.09948-b31b1b.svg)](https://arxiv.org/abs/2605.09948)
 
 - **RD-VLA**: "Recurrent-Depth VLA: Implicit Test-Time Compute Scaling of Vision-Language-Action Models via Latent Iterative Reasoning". [![arXiv](https://img.shields.io/badge/arXiv-2602.07845-b31b1b.svg)](https://arxiv.org/abs/2602.07845) [![OpenReview](https://img.shields.io/badge/OpenReview-Paper-8E44AD.svg)](https://openreview.net/forum?id=hsIm52gD9p) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://rd-vla.github.io/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/rd-vla/rd-vla)
 ### 🗺️ Model-Free Planning
 
-Recurrent agents that exhibit planning-like behavior through internal latent computation without explicit world models.
+Agents trained with reinforcement learning that exhibit planning-like behavior through iterative latent computation, without an explicit world model.
+
+- **HRM-Agent**: "HRM-Agent: Training a recurrent reasoning model in dynamic environments using reinforcement learning". [![arXiv](https://img.shields.io/badge/arXiv-2510.22832-b31b1b.svg)](https://arxiv.org/abs/2510.22832)
 
 - **Path Channels and Plan Extension Kernels: a Mechanistic Description of Planning in a Sokoban RNN**. [![arXiv](https://img.shields.io/badge/arXiv-2506.10138-b31b1b.svg)](https://arxiv.org/abs/2506.10138) [![OpenReview](https://img.shields.io/badge/OpenReview-Paper-8E44AD.svg)](https://openreview.net/forum?id=aAshH4kQ1v) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/AlignmentResearch/learned-planner)
 
@@ -207,12 +218,6 @@ Recurrent agents that exhibit planning-like behavior through internal latent com
 - **Planning in a recurrent neural network that plays Sokoban**. [![arXiv](https://img.shields.io/badge/arXiv-2407.15421-b31b1b.svg)](https://arxiv.org/abs/2407.15421) [![OpenReview](https://img.shields.io/badge/OpenReview-Paper-8E44AD.svg)](https://openreview.net/forum?id=ORxjH9kTp8) [![Code](https://img.shields.io/badge/Code-Analysis-green.svg)](https://github.com/AlignmentResearch/learned-planner) [![Code](https://img.shields.io/badge/Code-Training-green.svg)](https://github.com/AlignmentResearch/train-learned-planner) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Models-yellow.svg)](https://huggingface.co/AlignmentResearch/learned-planner)
 
 - **An Investigation of Model-Free Planning**. [![arXiv](https://img.shields.io/badge/arXiv-1901.03559-b31b1b.svg)](https://arxiv.org/abs/1901.03559) [![Code](https://img.shields.io/badge/Code-Boxoban-green.svg)](https://github.com/google-deepmind/boxoban-levels) [![Paper](https://img.shields.io/badge/Paper-PMLR-blue.svg)](https://proceedings.mlr.press/v97/guez19a.html) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://sites.google.com/view/modelfreeplanning/home)
-
-### ♻️ Recurrent Reasoning Agents
-
-Agents trained with reinforcement learning that develop reusable latent reasoning dynamics across environment interactions.
-
-- **HRM-Agent**: "HRM-Agent: Training a recurrent reasoning model in dynamic environments using reinforcement learning". [![arXiv](https://img.shields.io/badge/arXiv-2510.22832-b31b1b.svg)](https://arxiv.org/abs/2510.22832)
 
 ### ⏱️ Compute in RL
 

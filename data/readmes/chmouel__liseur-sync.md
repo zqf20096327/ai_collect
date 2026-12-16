@@ -44,8 +44,9 @@ LiseurSync keeps books, reading positions, and reading statistics together acros
 - Sync highlights, notes, bookmarks, and reading preferences with supported readers.
 - Read EPUBs in the browser, or [save them for offline reading](https://chmouel.github.io/liseur-sync/ipad/) and sync when back online.
 - Play audiobooks stored beside EPUBs. The page follows the narration, with optional sentence highlighting.
-- [Prepare sentence timings](docs/deployment.md#prepare-audiobook-sentence-timings) from a book page for English and French M4B or Audiobookshelf recordings.
-- Follow listening from [Audiobookshelf](docs/deployment.md#following-an-audiobook-on-audiobookshelf).
+- Play M4Bs and [folders of MP3, OGG or Opus tracks](docs/deployment.md#local-audiobooks) alongside an EPUB.
+- Generate or upload [transcripts](docs/deployment.md#audiobook-transcripts) for local audiobooks and Audiobookshelf recordings.
+- Sync reading and listening progress by percentage with [Audiobookshelf](docs/deployment.md#following-an-audiobook-on-audiobookshelf).
 - Switch between EPUBs and [Spotify audiobooks](docs/deployment.md#resuming-an-ebook-from-spotify) with hourly sync and manual alignment.
 - Save vocabulary words and sync their reviews across devices.
 - Track reading time, sessions, streaks, reading speed, and daily activity.
@@ -56,7 +57,7 @@ LiseurSync keeps books, reading positions, and reading statistics together acros
 
 - [Liseur on Android](https://chmouel.github.io/liseur-sync/liseur/), [KOReader](https://chmouel.github.io/liseur-sync/koreader/), [CrossPoint](https://chmouel.github.io/liseur-sync/crosspoint/), and the built-in web reader.
 - Device setup for KOReader and CrossPoint from the web interface.
-- An optional [MCP connection for ChatGPT and other assistants](https://chmouel.github.io/liseur-sync/assistants/) to ask about books, characters, reading progress, highlights, and vocabulary. Access is read-only and controlled by the reader.
+- An optional [MCP connection for ChatGPT and other assistants](https://chmouel.github.io/liseur-sync/assistants/) to ask about books, characters, reading progress, highlights, and vocabulary. Readers can also opt in to library editing.
 - A [REST API](docs/openapi.yaml) for other clients.
 
 ## Readers

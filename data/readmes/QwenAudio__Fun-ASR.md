@@ -27,6 +27,12 @@ Online Experience:
 
 [Runnable examples](examples/README.md) cover quickstart inference, direct inference, speaker diarization, vLLM batch inference, and the streaming SDK.
 
+[Serve the transcription API on CPU with BentoML or OpenLLM](examples/bentoml/)
+
+[Show live captions on a projector or in OBS](docs/realtime_demo_en.md#show-captions-on-a-second-screen). Rehearse offline with one HTML file.
+
+[Turn a video or phone recording into subtitles](docs/realtime_demo_en.md#from-a-phone-recording-or-video-to-subtitles) · [Try a nine-second clip offline](examples/README.md#media-example)
+
 [Save a WebSocket transcript as SRT, WebVTT or JSON](docs/realtime_demo_en.md) and jump to clips in the original recording.
 
 </div>
@@ -108,8 +114,10 @@ pip install -r requirements.txt
 
 # Capability boundaries
 
-- [x] Checkpoint-native character timestamps (hub-specific checkpoint state)
-  > The current ModelScope `FunAudioLLM/Fun-ASR-Nano-2512` checkpoint includes all 86 trained `ctc_decoder.*` / `ctc.*` tensors (`model.pt` SHA-256 `81fec8616083c69377f3ceef36aba3655660ee0ca69a5d4a1e9810cd340ca499`) and produces native CTC timestamps. The Hugging Face checkpoint at revision `272c57b82523ada6fd87095e955f8e29100979ab` is still the older text-only artifact (`model.pt` SHA-256 `55ae0d2fee369f0f11cce0795f6927934ad17cf11b278a7e56a51272074160bb`) with no CTC tensors. When this repository's current `model.py` is used with `funasr>=1.3.26`, incomplete checkpoints fail closed: transcription remains available, but `timestamps` are omitted instead of returning random 60 ms alignments. Use `hub="ms"` for checkpoint-native timestamps until the Hugging Face artifact and remote code are synchronized. See [issue #70](https://github.com/QwenAudio/Fun-ASR/issues/70) and [FunASR #3496](https://github.com/modelscope/FunASR/issues/3496).
+- [x] Native token timestamps
+  > Use the current native `FunAudioLLM/Fun-ASR-Nano-2512` on [Hugging Face](https://huggingface.co/FunAudioLLM/Fun-ASR-Nano-2512/tree/ed5c98c5b042d340472622e03ae56e40ff752bb2) (`hub="hf"`) or [ModelScope](https://modelscope.cn/models/FunAudioLLM/Fun-ASR-Nano-2512) (`hub="ms"`). Both copies contain all 86 trained CTC tensors. The `model.pt` SHA-256 is `81fec8616083c69377f3ceef36aba3655660ee0ca69a5d4a1e9810cd340ca499`.
+  >
+  > If `timestamps` is missing, download a fresh copy and use the current `model.py`. The older revision [`272c57b82523ada6fd87095e955f8e29100979ab`](https://huggingface.co/FunAudioLLM/Fun-ASR-Nano-2512/tree/272c57b82523ada6fd87095e955f8e29100979ab) (SHA-256 `55ae0d2fee369f0f11cce0795f6927934ad17cf11b278a7e56a51272074160bb`) supports transcription only. [#70](https://github.com/QwenAudio/Fun-ASR/issues/70) · [FunASR #3496](https://github.com/modelscope/FunASR/issues/3496)
 - [ ] Checkpoint-native speaker diarization
   > Fun-ASR-Nano and Fun-ASR-MLT-Nano do not emit speaker labels by themselves. Compose them in FunASR with the separate `fsmn-vad` and `cam++` models, as shown below.
   > For one-pass anonymous diarization with transcription and timestamps, use the third-party OpenMOSS [MOSS-Transcribe-Diarize deployment guide](https://www.funasr.com/deploy/moss-transcribe-diarize.html). It is a separate model rather than a Fun-ASR-Nano checkpoint feature.
@@ -117,24 +125,43 @@ pip install -r requirements.txt
 
 # Usage 🛠️
 
+<details>
+<summary>Read timestamps on CPU with the bundled Japanese recording</summary>
+
+Run from the repository root. Each row gives a token, its start and end in seconds, and an alignment score. Punctuation can have zero duration. This example uses the native Nano checkpoint. MLT-Nano, Transformers and vLLM use separate packages.
+
+```python
+from funasr import AutoModel
+
+model = AutoModel(
+    model="FunAudioLLM/Fun-ASR-Nano-2512",
+    hub="hf",
+    trust_remote_code=True,
+    remote_code="./model.py",
+    device="cpu",
+)
+result = model.generate(
+    input=[f"{model.model_path}/example/ja.mp3"], cache={}, batch_size=1, language="日文"
+)
+for item in result[0]["timestamps"]:
+    print(item["token"], item["start_time"], item["end_time"], item["score"])
+```
+
+</details>
+
 ## Inference
 
 ### Run on CPU / edge — llama.cpp / GGUF (no GPU, no Python)
 
-Run Fun-ASR-Nano as a **single self-contained binary** — like [whisper.cpp](https://github.com/ggml-org/whisper.cpp) but for FunASR, with strong Chinese accuracy. Built-in FSMN-VAD, no Python at runtime.
+[Transcribe a six-second sample on Linux x86-64](runtime/llama.cpp/README.md#first-cpu-transcript) with Fun-ASR-Nano. The first run downloads and verifies the [CPU executable](https://github.com/modelscope/FunASR/releases/tag/runtime-llamacpp-v0.2.6), two [GGUF weights](https://huggingface.co/FunAudioLLM/Fun-ASR-Nano-GGUF) and the clip, about 1.28 GB in total. The [reference transcript](runtime/llama.cpp/tests/golden/nano.txt) is **我想问我在滨海新区有房**.
+
+After setup, rerun offline from the directory containing `nano-cpu`. Replace `sample.wav` with an absolute path to try a short 16 kHz mono WAV of your own.
 
 ```bash
-bash runtime/llama.cpp/download-funasr-model.sh nano ./gguf
-llama-funasr-cli --enc ./gguf/funasr-encoder-f16.gguf -m ./gguf/qwen3-0.6b-q8_0.gguf -a audio.wav --vad ./gguf/fsmn-vad.gguf
+(cd nano-cpu && ./llama-funasr-cli --enc funasr-encoder-f16.gguf -m qwen3-0.6b-q8_0.gguf -a sample.wav)
 ```
 
-`fsmn-vad.gguf` is hosted in the shared [FunAudioLLM/fsmn-vad-GGUF](https://huggingface.co/FunAudioLLM/fsmn-vad-GGUF) repo, not inside the Nano GGUF repo. The `nano` downloader above fetches it automatically; to fetch only VAD from the Hugging Face UI/CLI, use:
-
-```bash
-hf download FunAudioLLM/fsmn-vad-GGUF --include "*.gguf" --local-dir ./gguf
-```
-
-**Prebuilt binaries:** [Releases](https://github.com/QwenAudio/Fun-ASR/releases) · **Download & quickstart:** [funasr.com/llama-cpp](https://www.funasr.com/llama-cpp.html) · **GGUF:** [Nano encoder/LLM](https://huggingface.co/FunAudioLLM/Fun-ASR-Nano-GGUF) · [FSMN-VAD](https://huggingface.co/FunAudioLLM/fsmn-vad-GGUF) · **Docs & benchmarks:** [runtime/llama.cpp/](./runtime/llama.cpp/)
+[Other platforms](https://www.funasr.com/llama-cpp.html) · [Long recordings](runtime/llama.cpp/README.md#long-recordings-and-alternate-weights) · [FSMN-VAD weights](https://huggingface.co/FunAudioLLM/fsmn-vad-GGUF) · [Build and benchmarks](runtime/llama.cpp/)
 
 ### Using funasr for inference
 
@@ -172,6 +199,7 @@ def main():
 
     model = AutoModel(
         model=model_dir,
+        hub="hf",
         trust_remote_code=True,
         vad_model="fsmn-vad",
         vad_kwargs={"max_single_segment_time": 30000},
@@ -187,25 +215,34 @@ if __name__ == "__main__":
     main()
 ```
 
-### Faster batch transcription (no vLLM)
+### Transcribe VAD segments with PyTorch
 
-When transcribing long audio or many files on the `funasr` (PyTorch) path, pass
-`batch_size_s` to batch the VAD segments through the LLM decoder together. This
-greatly improves GPU utilization:
+Run this from the repository root. Replace the sample path with a longer
+recording to try several speech segments. `batch_size_s` sets the audio
+duration budget in seconds for grouping VAD segments. FunASR schedules one
+segment at a time on CPU. When several segments arrive together, this
+repository's `model.py` decodes them individually to preserve their order
+and any CTC timestamps.
 
 ```python
+from funasr import AutoModel
+
+model = AutoModel(
+    model="FunAudioLLM/Fun-ASR-Nano-2512",
+    hub="ms",
+    trust_remote_code=True,
+    remote_code="./model.py",
+    vad_model="fsmn-vad",
+    device="cpu",
+)
 res = model.generate(
-    input=[wav_path],
+    input=[f"{model.model_path}/example/zh.mp3"],
     cache={},
     language="中文",
-    itn=True,
-    batch_size_s=120,   # batch VAD segments up to ~120s of audio per LLM call
+    batch_size_s=120,
 )
+print(res[0]["text"])
 ```
-
-On Fun-ASR-Nano-2512 (184 Chinese files / 11,539 s, single H100) this is about
-**1.6x faster** than the default per-segment decoding (RTFx 19.8 -> 31.8) with no
-loss in accuracy. For the highest throughput, use the vLLM path below.
 
 ### Speaker Diarization
 
@@ -252,7 +289,7 @@ from model import FunASRNano
 
 def main():
     model_dir = "FunAudioLLM/Fun-ASR-Nano-2512"
-    m, kwargs = FunASRNano.from_pretrained(model=model_dir, device="cuda:0")
+    m, kwargs = FunASRNano.from_pretrained(model=model_dir, hub="hf", device="cuda:0")
     m.eval()
 
     wav_path = f"{kwargs['model_path']}/example/zh.mp3"

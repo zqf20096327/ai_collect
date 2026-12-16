@@ -21,7 +21,7 @@
 ## Features
 
 - **One binary, local console.** The gateway, management API and web console share `127.0.0.1:19530`. Configuration and request logs are stored in a local SQLite database.
-- **Multi-protocol clients.** Accepts OpenAI Chat Completions, OpenAI Responses, Anthropic Messages and Gemini generateContent, and converts requests when the upstream uses a different protocol. OpenAI-compatible embeddings are also supported.
+- **Multi-protocol clients.** Accepts OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, Gemini generateContent, and Gemini Interactions, and converts requests when the upstream uses a different protocol. OpenAI-compatible embeddings and structured decision protocols (`systemone`, OpenAI `decisions`, and `gemini-decisions`) are also supported.
 - **Built-in and custom providers.** Anthropic, DeepSeek, Google and OpenAI are built in. Any upstream that speaks a supported protocol can be added as a custom provider.
 - **MCP gateway.** Each MCP service is exposed at `/mcp/{id}` with an explicit tool allowlist and uses the same client keys as model requests.
 - **Three ways to run.** Manage everything in the console, serve a YAML file, or serve a single model from the command line.
@@ -32,13 +32,13 @@
 macOS and Linux:
 
 ```sh
-curl -fsSL https://get.lemconn.com/openlynx.sh | sh
+curl -fsSL https://openlynx.lemconn.com/install.sh | sh
 ```
 
 Windows (PowerShell):
 
 ```powershell
-irm https://get.lemconn.com/openlynx.ps1 | iex
+irm https://openlynx.lemconn.com/install.ps1 | iex
 ```
 
 Prebuilt binaries are also available on the [Releases](https://github.com/lemconn/openlynx/releases) page. Run `openlynx upgrade` to update an existing installation.

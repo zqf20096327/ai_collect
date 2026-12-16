@@ -30,6 +30,8 @@ Add a project folder, type what you want, and you have an agent. Start another a
 Then, in **Settings**:
 
 - **Keep running in the background** (macOS): starts Forkspace at login and restarts it if it stops.
+- **Agents carry on by themselves**: if Forkspace stops while agents are working, they pick up where they were when it starts again. On from the start.
+- **Repeating tasks**: an agent does something every day at a time, or every few hours, with no window open. Ask for it in the chat, or right click an agent → Repeat on a schedule. You choose if it notifies you. Forkspace has to be running and the Mac awake; a missed time runs once when it's back.
 - **Mac app** (macOS): a native Forkspace app in your Applications folder. It chimes and shows a banner when an agent finishes or needs you, even with its window closed. Compiled on your Mac from `mac/Forkspace.swift` when Xcode's command line tools are there, else taken from the copy built from that file in `mac/`. Signed on your Mac, so macOS doesn't block it.
 
 Forkspace is a third party app, so it signs in with an API key. Anthropic asks third party apps not to use Claude.ai logins.
@@ -38,7 +40,7 @@ Forkspace is a third party app, so it signs in with an API key. Anthropic asks t
 
 | Part | What it does |
 |---|---|
-| **Sidebar** | Home, then your projects, each with its agents under it. The order stays put when you switch: fold a project with its arrow, drag agents to reorder, **+** starts an agent in that project. Each agent shows if it needs you, failed, is ready or is working, and the Projects heading counts the ones waiting on you. Sub-agents show under their agent while they work. History, Journal, Notes and Settings sit at the bottom. |
+| **Sidebar** | Two parts. **Active**: every agent you're working on, from all your projects, with its project's icon in front. An agent stays there while it runs, waits on you or has an open pull request, and for 4 hours after it finished and you saw the result. Drag an agent, or right click it, to move it between Active and idle yourself. **Projects**: each project with its idle agents under it. The order stays put: hover a project's icon to fold it, drag agents to reorder, **+** starts an agent in that project. Each agent shows if it needs you, failed, is ready or is working. Sub-agents show under their agent while they work. History, Journal, Notes, Repeats and Settings sit at the bottom. |
 | **Tabs** | One per agent. Drag to reorder, pin the ones you keep coming back to, `←` `→` to move between them. The selected tab and its sidebar row always match. |
 | **Panes** | Each agent reads like a terminal: what you asked on a shaded line, then what it said and did, with each result under it and edits as red and green lines. **Split** puts another agent beside it, up to three. ⌘ click an agent in the sidebar to open it beside the one you're on. |
 | **Status line** | Where you are, how many agents are idle or working, theme, **Terminal** and `⌘K`. |
@@ -49,7 +51,7 @@ Forkspace is a third party app, so it signs in with an API key. Anthropic asks t
 
 Projects are for code. **Home**, at the top of the left bar, is for the rest. It works in your home folder with your files, your Chrome and the terminal, and knows your projects.
 
-- **Everyday jobs:** "move the PDFs on my Desktop into a Bills folder", "fill in this job application in Chrome". It is told to stop and ask before anything that submits, sends, buys or deletes.
+- **Everyday jobs:** "move the PDFs on my Desktop into a Bills folder", "fill in this job application in Chrome". It is told to stop and ask before anything that submits, sends, buys or deletes, and to end with a screenshot of the result (the booking, the sent form). Screenshots are saved on your Mac.
 - **Coding goes to the right project.** Home starts an agent in that project, with its own context and rules, and checks on it for you. A new idea gets its own folder and project first.
 - **Your tracker, if you connect one.** With a to-do and project tracker connected as an MCP server, Home keeps it current. It checks that new work has a project and a to-do. It adds them when you ask, and suggests them otherwise.
 - It runs in Auto mode, and it's on your phone like any project. Remove it like a project if you don't want it.
@@ -115,19 +117,23 @@ Step in any time by replying. The team waits, and **Carry on** has it check agai
 
 - **Rules.** When a pull request reviewer or the adversary catches something the builder had to fix, Forkspace proposes a rule if it teaches something beyond that one change. You keep or drop it. Kept rules go to every brief, build and adversary. They lapse after 90 days unless they catch a change breaking them, or you renew them.
 - **Weekly notes sweep.** A read-only check of CLAUDE.md, the README, docs and plans against the code. **Fix these notes** starts a task to update them.
-- **Pull requests.** When a finished task's pull request gets a failing check or a new review comment, the team fixes it, checks it again and tells you to push. Up to 3 times, then it asks you. Agents never push.
+- **Pull requests.** When a finished task's pull request gets a failing check or a conflict, the team fixes it, checks it again and tells you to push. Up to 3 times, then it asks you. New comments show **Needs you**: you decide, and **Fix these** sends them. Agents never push.
 - **Parts at once.** If a brief splits into 2 or 3 parts that change different files, **Build parts at once** builds each in its own copy, checks each, then joins them and checks the whole.
 
 ## Pull requests it chases
 
 A thread keeps an eye on its pull requests until each is merged or you close the thread. A thread can have several, say a planned series opened one by one, and each is chased on its own. Forkspace links one when the agent opens or views it, when the agent pushes a branch that has one, or when you run `gh pr create` or `git push` yourself in that thread's terminal (**Run** on a command does that). A pull request it finds is linked only when it's in this project's own GitHub repo and is your work: you opened it, or its branch is in your repo. Reading someone else's (a library's fix, say) links nothing. You can also paste any link.
 
-Each pull request shows under its agent in the sidebar: failing checks, new comments, checks running, ready or merged. New failing checks, review comments, bug finders' threads or conflicts start a fix on their own:
+Each pull request shows under its agent in the sidebar: failing checks, new comments, checks running, ready or merged. New failing checks and conflicts start a fix on their own:
 
 - **Go mode:** the agent fixes, commits and pushes, then keeps watching.
 - **Other modes:** the agent fixes and ends with the commit and push commands. Run them, and it keeps watching.
 
-It never posts on GitHub for you. A comment it disagrees with gets a draft reply for you to post. After 3 fixes in a row on a pull request, or with **Fix pull requests on their own** off in project settings, the pull request shows **Needs you** with the reason.
+**Comments are always your call, in every mode.** When a reviewer or a bug finder comments, the agent reads the comment and the code, says whether it's right and what it suggests, and changes nothing. The pull request shows **Needs you** and you get a notification. Answer in the chat ("1 yes, 2 leave it") and it does only that. **Fix these** sends everything open and counts as your yes.
+
+It never posts on GitHub for you; it drafts the reply for you to post. Outside Go mode a finished fix shows **Push it** until GitHub has your push, and the commands cover every fix you haven't pushed yet. After 3 fixes in a row on a pull request, or with **Fix pull requests on their own** off in project settings, the pull request shows **Needs you** with the reason.
+
+In the sidebar, an agent with an open pull request is under **Active**, with the pull request's number and state on the line below. An agent stays in the sidebar and the tabs until you close it, in either place. A merged pull request or a commit never puts it away.
 
 ## Questions first, then live notes
 
@@ -140,7 +146,9 @@ While it works, the agent drops short notes in the chat, each in its own colour:
 - **Decision**: what it picked and what it gave up
 - **How it looks**: what someone will see or do
 
-Pick how they're pitched (new to code, new to this project, or expert), or turn them off, in project settings. The phone apps show them too.
+Pick how they're pitched (new to code, new to this project, or expert) in project settings. The phone apps show them too.
+
+This is **Learn mode**, and it's on by default. Turn it off in Settings → General for a plain chat everywhere, or in one project's settings for just that project. Notes and diagrams already in a chat are hidden while it's off and come back when you turn it on.
 
 ### Live diagrams
 
@@ -249,7 +257,7 @@ Already worked in a folder with Claude Code? **Bring in Claude Code sessions** (
 | `1` `2` `3` | Agents, Code, Map |
 | `←` `→` | Previous or next tab |
 | `Y` `N` `A` | Allow, skip, always (on a question) |
-| `Esc` | Stop the agent |
+| `Esc` | Stop the agent. A message you had waiting is sent next |
 | `]` | Open or close Changes |
 | `⌘\` | Show or hide the sidebar |
 | `` Ctrl+` `` | Terminal |
@@ -298,6 +306,7 @@ Forkspace runs agents with your user's permissions. See [SECURITY.md](SECURITY.m
 ```bash
 npm run dev        # server with reload + Vite on http://localhost:5173 (Node 22.18+)
 npm run typecheck
+npm run check:store  # saving and reading back, with damaged files (also check:guard, check:changes)
 npm run build      # client to dist/, server to build/
 ```
 

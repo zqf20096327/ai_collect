@@ -62,8 +62,8 @@ Ask an AI coding agent (Claude Code, Codex, Cursor and the like) for a plan, a c
 - **Find old pages.** Ask your agent to open the austere home page ([Hub](docs/hub.md)):
   - The inbox lists first the pages that need you: changed by the agent since you looked, a teammate's notes waiting for you, or a failed run.
   - Leave it open: the tab's title counts those pages, and it can notify you when one starts to need you. In Chrome or Edge it installs as an app with its own window ([While you are not looking](docs/hub.md#while-you-are-not-looking)).
-  - A sidebar lists your pinned pages and each project's open pages; search finds a page or any part of one. The same sidebar sits beside every review page.
-  - Drag a page onto a project to move it there.
+  - A top bar holds the views, search (a page or any part of one) and settings, on the home page and above every review page.
+  - Your pinned pages come first in the list of pages, and you can filter it by project.
   - From a review page, the project name goes back home and Ctrl+K jumps to another page.
   - To put a page away, choose Archive on its row or in its ⋯ menu.
 
@@ -160,4 +160,4 @@ Bug reports, examples, docs fixes and packs are welcome. See [CONTRIBUTING.md](C
 
 ## License
 
-MIT. Builds on [OpenUI](https://github.com/thesysdev/openui) (MIT). RiskRadar's seven risk dimensions and their wording, and the design of TradeoffChart and PlanStrip, come from Kun Chen's Infinitary (MIT).
+MIT. Builds on [OpenUI](https://github.com/thesysdev/openui) (MIT). RiskRadar's seven risk dimensions and their wording, and the design of TradeoffChart and PlanStrip, come from Kun Chen's Infinitary (MIT). The card sources read Kun Chen's [firstmate](https://github.com/kunchenguid/firstmate) and [no-mistakes](https://github.com/kunchenguid/no-mistakes) (both MIT) through their own files and commands; the no-mistakes test fixture copies its table definitions.

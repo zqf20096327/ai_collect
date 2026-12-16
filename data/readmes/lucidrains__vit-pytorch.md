@@ -1223,9 +1223,9 @@ The factorized encoder variant is a spatial transformer followed by a temporal o
 
 ```python
 import torch
-from vit_pytorch.vivit import ViT
+from vit_pytorch.vivit import ViViT
 
-v = ViT(
+v = ViViT(
     image_size = 128,          # image size
     frames = 16,               # number of frames
     image_patch_size = 16,     # image patch size
@@ -2529,6 +2529,30 @@ Coming from computer vision and new to transformers? Here are some resources tha
     archivePrefix = {arXiv},
     primaryClass = {cs.AI},
     url     = {https://arxiv.org/abs/2607.27230},
+}
+```
+
+```bibtex
+@misc{wang2025vggtvisualgeometrygrounded,
+    title   = {VGGT: Visual Geometry Grounded Transformer},
+    author  = {Jianyuan Wang and Minghao Chen and Nikita Karaev and Andrea Vedaldi and Christian Rupprecht and David Novotny},
+    year    = {2025},
+    eprint  = {2503.11651},
+    archivePrefix = {arXiv},
+    primaryClass = {cs.CV},
+    url     = {https://arxiv.org/abs/2503.11651},
+}
+```
+
+```bibtex
+@misc{tandon2025e2ettt,
+    title   = {End-to-End Test-Time Training for Long Context},
+    author  = {Arnuv Tandon and Karan Dalal and Xinhao Li and Daniel Koceja and Marcel Rød and Sam Buchanan and Xiaolong Wang and Jure Leskovec and Sanmi Koyejo and Tatsunori Hashimoto and Carlos Guestrin and Jed McCaleb and Yejin Choi and Yu Sun},
+    year    = {2025},
+    eprint  = {2512.23675},
+    archivePrefix = {arXiv},
+    primaryClass = {cs.LG},
+    url     = {https://arxiv.org/abs/2512.23675},
 }
 ```
 

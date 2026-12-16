@@ -126,6 +126,7 @@ If an SDK is part of a monorepo, its popularity is counted as 0 stars.
 
 ### C#/.NET
 
+- [recursive-ai-oss/onemodelcontext-csharp](https://github.com/recursive-ai-oss/onemodelcontext-csharp) #️⃣ - A C# SDK for MCP clients and servers: the 2026-07-28 revision and the older ones behind one API, stdio and Streamable HTTP, generated tool schemas, OAuth on both sides, NativeAOT-ready
 - [salty-flower/ModelContextProtocol.NET](https://github.com/salty-flower/ModelContextProtocol.NET) #️⃣ - A C# SDK for building MCP servers on .NET 9 with NativeAOT compatibility ⚡ 🔌
 
 ### Scala
@@ -200,6 +201,7 @@ If an SDK is part of a monorepo, its popularity is counted as 0 stars.
 - [isokron-ai/mcp-writecheck-action](https://github.com/isokron-ai/mcp-writecheck-action) 📇 - GitHub Action that runs mcp-writecheck against an MCP server's write tools in CI and reports verdicts per requirement ID of the MCP Write-Safety Requirements (MWS 0.9) and per write path. Ships two Agent Skills for building and calling write tools.
 - [Frank-Masciopinto/ironheights](https://github.com/Frank-Masciopinto/ironheights) 📇 - Rule-based static scanner for agent skills (SKILL.md) and MCP configs: flags `curl|sh` or unpinned `npx` launches, literal secrets in `env` and broad filesystem roots, with file/line findings, SARIF and a GitHub Action. Also runs as a local MCP server (`npx -y ironheights mcp`) that checks a skill before install and pins MCP tool descriptions to flag drift.
 - [webinstudio-plugins/webin-mcp-guard](https://github.com/webinstudio-plugins/webin-mcp-guard) 📇 - Offline MCP config (`mcp.json`) secret scanner, unsafe-command auditor, and LLM context token-cost estimator for VS Code, Cursor, Windsurf, CLI, and GitHub Actions with `--fix` auto-remediation, SARIF 2.1.0 output, and a 100%-local browser scanner.
+- [ShmueLior/mcpprobe](https://github.com/ShmueLior/mcpprobe) #️⃣ - Test kit and CLI for .NET MCP servers built with the official C# SDK. In-memory host, assertions, tool-surface snapshots that fail on breaking changes, and lint.
 
 ### Authorization Testing
 > Resources for testing MCP servers with authentication and authorization

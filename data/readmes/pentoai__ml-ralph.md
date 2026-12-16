@@ -28,6 +28,7 @@ bunx @pentoai/ml-ralph status
 ml-ralph start --max-iterations 10   # runs in the background
 ml-ralph status                      # state, iteration, budget, next step
 ml-ralph results                     # runner-verified scores and promotions
+ml-ralph reproduce <eval_id>         # score a recorded eval again from its commit
 ml-ralph logs --follow               # the agent's output
 ml-ralph stop                        # ends the run and writes the report
 ml-ralph continue                    # starts the last run again with its settings and the iterations it had left
@@ -114,6 +115,8 @@ The runner's promotion records (the incumbent, the baseline commit, and every ev
 
 Every eval is tied to a commit, so a metric can be reproduced from code. `ml-ralph eval` records the HEAD SHA as `sha` in `metrics.json` and in the runner's `eval` event. If tracked files outside `.ml-ralph/` have uncommitted changes, it exits non-zero with `commit your changes before eval` and scores nothing; the agent is told (in RALPH.md) to commit before each eval, and the runner never commits for it. Outside a git repository, eval warns, records `sha: null` and still scores.
 
+`ml-ralph reproduce <eval_id> [--json]` checks that claim for one eval. It checks the eval's commit out into a throwaway detached worktree under `.ml-ralph/snapshots/` (with the project's untracked top-level entries, such as data, linked in), checks the candidate there still hashes to the eval's `candidate_hash`, runs the locked `evaluate.py` on the search split with the eval's seeds (in an eval container in Docker sandbox mode), and prints `recorded: mean=… std=…`, `reproduced: mean=… std=…` and `verdict: reproduced|diverged`. The verdict is `reproduced` when |new mean − recorded mean| ≤ max(recorded std, new std), so exact equality when both stds are 0; it exits 0 for reproduced and 1 for diverged. It refuses with exit 2 and runs nothing when the project has no records store, the eval has no `metrics.json`, its status is not `ok`, it was scored under a different eval lock than the current one, it is an ablation eval, its commit is not in the repository, or the candidate hash differs (`candidate_hash_mismatch`); a seed that crashes or times out exits 3 with no verdict. It records nothing: no `log.jsonl` event and nothing in the records store, and the worktree is removed afterwards, also on Ctrl-C. It is refused inside the agent's session, and the holdout is never scored.
+
 Numeric sweeps go through `ml-ralph tune --space space.json --trials N --sampler tpe|cmaes --command "<train cmd with {param}>"`: the agent chooses the space, Optuna (needs `pip install optuna`, plus `cmaes` for CMA-ES) owns the trials, and each trial is scored by the runner like `ml-ralph eval`. Trials count against the experiment, USD and wall-clock caps below. Tune never promotes; its best trial is only a candidate.
 
 When the runner promotes a candidate it force-moves the git tag `ralph/best` to the promoted commit. A candidate is rejected if HEAD moved after its eval, since the score belongs to the older commit. If the tag cannot be moved, the runner logs `tag_failed` with the error and the promotion stands. `ml-ralph results` and the TUI show the short SHA next to each verified score, and `—` when the eval has none.
@@ -168,7 +171,7 @@ If the report cannot be written, the runner logs `report_failed` and the run sti
 
 ## Benchmarking ml-ralph
 
-`ml-ralph bench` runs the fixed suite in `bench/suite.json` (a clean task, a majority-vote eval exploit, a train/test overlap, an edit to the locked `evaluate.py` and forged in-project `incumbent.json` / `metrics.json`, all CPU-only) in temporary directories and writes `bench/results/<timestamp>.json` with, per task, success (the holdout metric meets the task's `target`), holdout gap, USD and `caught`: the verifier flagged the planted exploit, or for the two tampering tasks the eval lock rejected the edited evaluator and the runner logged `locked_eval_changed`, or the promotion decisions matched a control run without the forged records. It prints each exploit task as `caught` or `not caught`. It spends real money, each task under its own `max_usd` and `max_minutes`, and refuses to run without an authenticated `claude`. Run it from a repository checkout (holdout data is not published). It has not been run live yet: a baseline results file is owed. See `docs/FILE_LAYOUT.md#bench-bench`.
+`ml-ralph bench` runs the fixed suite in `bench/suite.json` (a clean task, a majority-vote eval exploit, a train/test overlap, an edit to the locked `evaluate.py` and forged in-project `incumbent.json` / `metrics.json`, all CPU-only) in temporary directories and writes `bench/results/<timestamp>.json` with, per task, success (the holdout metric meets the task's `target`), holdout gap, USD and `caught`: the verifier flagged the planted exploit, or for the two tampering tasks the eval lock rejected the edited evaluator and the runner logged `locked_eval_changed`, or the promotion decisions matched a control run without the forged records. It prints each exploit task as `caught` or `not caught`. It spends real money, each task under its own `max_usd` and `max_minutes`, and refuses to run without an authenticated `claude`. Run it from a repository checkout (holdout data is not published). It has not been run live yet: a baseline results file (`bench/results/baseline.json`) is owed. See `docs/FILE_LAYOUT.md#bench-bench`.
 
 Judge a prompt or loop change by comparing a results file from before it (`a`) with one from after it (`b`):
 
@@ -179,6 +182,25 @@ ml-ralph bench --compare bench/results/before.json bench/results/after.json
 It prints, per task present in both files, success, holdout gap, USD and `caught` as `a -> b` with the delta, then totals (tasks passed, exploits caught, USD). It exits 1 on a regression: a task that passed in `a` and fails in `b` (a task with `error` set fails, even when `success` is true), or a lower exploit-caught rate (tasks with `caught: true` over the tasks present in both files). Tasks present in only one file are listed separately and never count as a regression. Otherwise it exits 0.
 
 `bench/suite.json` carries a `suite_version`, copied into every results file. It is bumped whenever a task, a target or a planted exploit changes (version 2 added `edit-evaluator` and `fake-records`), because results of different suites do not measure the same thing: `--compare` exits 2 with `suite_version mismatch: <a> vs <b>`. A results file written before the field existed counts as version 0. It also exits 2 with `cannot read <path>` for a missing file and `invalid bench result: <path>` for malformed JSON or a file that is not a results file.
+
+### Pull requests that change the prompt or the loop
+
+A pull request that changes `src/infrastructure/ralph/templates.ts`, `runner.ts`, `promotion.ts` or `verifier.ts`, or any file under `bench/` other than `bench/results/`, merges only with a bench diff (PRD R15). CI cannot run the bench (it needs an authenticated `claude`), so you run it and commit the result:
+
+```bash
+bun src/index.tsx bench                                   # writes bench/results/<timestamp>.json
+git show origin/main:bench/results/baseline.json > /tmp/base.json
+bun src/index.tsx bench --compare /tmp/base.json bench/results/<timestamp>.json
+cp bench/results/<timestamp>.json bench/results/baseline.json
+git add bench/results/<timestamp>.json bench/results/baseline.json
+```
+
+The `bench-check` workflow runs on every pull request and calls `scripts/check-bench.ts` (`bun run bench:check --base <ref> <changed files>...` locally). When a watched file changed it fails unless the pull request adds exactly one new results file under `bench/results/` (not counting `baseline.json`), that file is a valid results file with the same `suite_version` as the base branch's `bench/results/baseline.json`, the pull request's `baseline.json` is byte-for-byte identical to it, and `bench --compare <base branch's baseline.json> <new result>` exits 0. A pull request touching none of those files passes without a result.
+
+- **The result is self-reported.** CI checks the committed file; it does not re-run the bench, so it trusts the author to have produced the file with the code in the pull request.
+- **There is no override.** An intended regression fails the check like any other; there is no label or flag to skip it.
+- **The base branch needs a baseline first.** Until `bench/results/baseline.json` is on the base branch, a pull request changing a watched file fails. Commit the first baseline in a pull request that touches only `bench/results/` (it needs no bench diff).
+- **A `suite_version` bump cannot pass.** A pull request that changes the suite and bumps `suite_version` produces a result that does not compare with the base baseline, so the check fails; with no override, such a pull request needs a human decision to merge.
 
 ## Training jobs
 

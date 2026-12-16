@@ -25,6 +25,17 @@
   </picture>
 </p>
 
+<details>
+<summary>GLM-5.3-Flash</summary>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/speed-glm-dark.png">
+    <img src=".github/assets/speed-glm.png" alt="Speed of each sample and the average, for GLM-5.3-Flash on one DGX Spark" width="880">
+  </picture>
+</p>
+</details>
+
 <p align="center">If you find STBLarge useful, a star helps more people find it. ⭐️</p>
 
 ## Beyond the Single DGX Spark
@@ -80,6 +91,12 @@ python3 -m venv .venv && . .venv/bin/activate && pip install -e . && make -C stb
 `stblarge doctor` checks whether the machine has what the engine needs ([docs/doctor.md](docs/doctor.md)).
 
 `stblarge run MODEL` does everything in one step. The first time, it downloads the model and converts it if the model needs that, and then it opens a chat. Later runs start from what is already on the machine, and a download or a conversion that was stopped goes on from where it stopped.
+
+**[DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214)** (510 GB download)
+
+```bash
+stblarge run deepseek-ai/DeepSeek-V4.1-Flash-1214
+```
 
 **[DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017)** (510 GB download)
 
@@ -213,7 +230,7 @@ Endpoints and request parameters: [docs/server.md](docs/server.md).
 To run the server in Docker, with a model directory `M` already on the machine ([docs/docker.md](docs/docker.md) explains each flag):
 
 ```bash
-docker build -t stblarge . && mkdir -p ~/.cache/stblarge
+docker build -f docker/Dockerfile -t stblarge . && mkdir -p ~/.cache/stblarge
 docker run --rm --gpus all --init --hostname stblarge --user "$(id -u):$(id -g)" \
   --ulimit memlock=-1 --security-opt seccomp=docker/seccomp-io_uring.json \
   -p 127.0.0.1:8008:8008 -v "$M:$M:ro" -v ~/.cache/stblarge:/home/stbl/.cache/stblarge -e HF_HUB_OFFLINE=1 \
@@ -234,8 +251,10 @@ The internal SSD of my DGX Spark has read more than **8.8 PB**, over 2,000 times
 
 ## In Progress
 
-- Image input for Qwen3.8-Flash-Next and the server API
 - Inkling 2 Small with its official weights, on a single DGX Spark
+- GLM-5.3-Flash with NVFP4 weights
+- Faster prefill on more models
+- AMD and macOS ports, by the community
 - Kimi K3.1 Pro on four DGX Sparks, by the community
 
 ## License

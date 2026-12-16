@@ -63,7 +63,9 @@ Quill then opens a practice email. Hold the right ⌥ key and say "make it direc
 
 Hold the right ⌥ key and talk. Release the key to send. If you prefer to type, press ⌘K. To use another key, open **Settings > Shortcuts**.
 
-Select text first, and "this" means the selection. With only the caret placed, "this" means its paragraph. Under the field, Quill shows what the co-writer will read, including each link in the passage; click ✕ on a link to leave it out.
+In a source build, select a sentence and press ⌘K to send just that passage as the working copy. With the cursor in a paragraph, choose **Paragraph only** or leave **Whole note** selected. Check the word count and links under the field. Click ✕ to leave a link out. Your voice notes and pinned references can still go with the request.
+
+If a change is close, click **Refine** and ask for another version. Quill includes a little text on each side for context. Compare versions on the page with ← and →. **Revert** brings back your own words. You can type your next request while the first one runs and send it when the co-writer finishes.
 
 Ask a question, or ask "what do you think?", and the co-writer answers without a change. A short answer shows in the pill. A longer one stays in the margin beside the passage until you dismiss it. Say "just notes", or press ⌥↩ in the command bar, to get notes without any edit.
 
@@ -99,7 +101,7 @@ Pick **Fast** or **Deep** in the command bar to set how hard the co-writer works
 
 ## Think it through first
 
-Press ⇧⌘B to open Brainstorm beside your note. Each note keeps its own conversation, and the replies keep their headings, lists, and code. Press **+ Pin…** to give the co-writer more files or folders to read. When an idea settles, press **Apply to note** and review the changes like any other edit.
+Press ⇧⌘B to open Brainstorm beside your note. Each note keeps its own conversation, and the replies keep their headings, lists, and code. Press **+ Pin…** to give the co-writer more files or folders to read. When an idea settles, press **Apply to note** and review the changes like any other edit. In a source build, choose **Insert at cursor** or **Replace selection** to use the exact reply without another request. You can still keep or revert it.
 
 A co-writer can also propose new Markdown files, such as the parts of a plan. Quill shows each one with **Create file** and **Dismiss**, and adds nothing to your folder until you press **Create file**.
 

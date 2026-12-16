@@ -1,15 +1,15 @@
 <div align="center">
 
-<h1>🌉 Bridge Studio <sub>0.16.1</sub></h1>
+<h1>🌉 Bridge Studio <sub>0.19.0</sub></h1>
 
 <p><strong>本地优先的 ComfyUI 素材管理与创作工作台</strong><br>
 把图片参数、图库、提示词、画风、LoRA、工作流和队列收进一个可在本机运行的工作台。</p>
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-[![Version 0.16.1](https://img.shields.io/badge/version-0.16.1-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version 0.19.0](https://img.shields.io/badge/version-0.19.0-2ea44f?style=flat-square)](CHANGELOG.md)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
-[![tests: 505 Python · 123 JS](https://img.shields.io/badge/tests-505%20Python%20%C2%B7%20123%20JS-6f42c1?style=flat-square)](tests/run_release.py)
-[![26 plugins](https://img.shields.io/badge/plugins-26-8b5cf6?style=flat-square)](docs/features.md)
+[![tests: 584 Python · 146 JS](https://img.shields.io/badge/tests-584%20Python%20%C2%B7%20146%20JS-6f42c1?style=flat-square)](tests/run_release.py)
+[![27 plugins](https://img.shields.io/badge/plugins-27-8b5cf6?style=flat-square)](docs/features.md)
 [![Windows portable | Web UI](https://img.shields.io/badge/Windows-portable%20%7C%20Web%20UI-0078D6?style=flat-square&logo=windows&logoColor=white)](docs/quickstart.md)
 
 [快速开始](#quickstart) · [核心功能](#features) · [架构](#architecture) · [工作流导入](#workflow-import) · [插件生态](#plugins) · [安全模型](#security) · [文档导航](#docs)
@@ -21,7 +21,7 @@
 <a id="why"></a>
 ## 💡 为什么是 Bridge Studio
 
-Bridge Studio 是一个**本地优先（local-first）**的 ComfyUI 周边工作台：浏览器或桌面壳连接本机 `127.0.0.1:8196` 上的轻量 Python 服务（Web 面板基于标准库 `http.server`，不依赖 aiohttp、Flask 等框架），26 个插件通过 Plugin Bus 注册命令、Web 路由、面板、静态资源、能力与持久化存储。
+Bridge Studio 是一个**本地优先（local-first）**的 ComfyUI 周边工作台：浏览器或桌面壳连接本机 `127.0.0.1:8196` 上的轻量 Python 服务（Web 面板基于标准库 `http.server`，不依赖 aiohttp、Flask 等框架），27 个插件通过 Plugin Bus 注册命令、Web 路由、面板、静态资源、能力与持久化存储。
 
 它不替代 ComfyUI，也不打包模型、节点或账号。把 **ComfyUI 当成生成引擎**，把 Studio 当成生成前后的控制台：
 
@@ -34,32 +34,34 @@ Bridge Studio 是一个**本地优先（local-first）**的 ComfyUI 周边工作
 **核心卖点**
 
 - 🧠 **一条完整创作链**：查看器解析 → 图片入库 → 提示词/画风/LoRA → 工作流导入 → 字段映射/预检 → 队列 → 图库归档 → 重抽。
-- 🔌 **真正的插件化**：26 个顶层插件各自带 `manifest.json`，统一注册 CLI、Web 路由、面板、静态资源、能力与存储；删除 `hello` 示例插件不影响框架。
+- 🔌 **真正的插件化**：27 个顶层插件各自带 `manifest.json`，统一注册 CLI、Web 路由、面板、静态资源、能力与存储；删除 `hello` 示例插件不影响框架。
 - 🛡️ **本地优先与严格边界**：默认只监听回环地址；会话、Host/Origin、路径包含、插件路由与 Agent 能力白名单均有显式校验。
 - 🤖 **为 AI 助手而设计**：`bin/agent.cmd` 提供 JSON/JSONL 标准流，能力目录可查询，读写分离，非读取操作强制 `confirm`，输出字段受投影限制。
 - 🪟 **Windows 桌面与 Web 双入口**：便携包内含 WebView2 桌面壳与离线手册，运行需要系统 .NET Framework 4.8 与 WebView2 Evergreen Runtime；也可用系统浏览器或手机访问（需认证）。
 - 📚 **离线可用、可维护**：根目录内置中文离线手册与给 AI 的纯文本指南，文档、测试、发行白名单和卸载器均有独立校验流程。
 
 <a id="release"></a>
-## 🆕 0.16 新特性
+## 🆕 0.19.0 新特性
 
-> 0.16.1 安全与稳定性修复见 [CHANGELOG.md](CHANGELOG.md)。
+> 0.18.0 的模块拆分、BridgeSDK、Subgraph/rgthree Context 与图库快照等能力继续保留；0.19.0 新增独立「画师与图鉴」插件、抽取器联动、Anima 外部词库本地导入，以及设置页版本与更新检查。
 
-### 工作流导入体验重做
+- **画师与图鉴（`tag_library` 1.0.0）**：独立插件，三栏浏览 8 个分组 / 40 个大类 / 381 个分类 ID；五类取数（总榜缓存、画师名单、版权角色、作品/长尾/总览卡精确取数、FTS5+trigram 通用搜索）；校对状态与裁决详情；支持导入千绘 `tags.sqlite` / `danbooru-dictionary` / JSON（含插件快照）/ CSV / TSV / TXT，合并或替换（替换前自动备份，单事务回滚保护），后台任务可轮询/取消。
+- **抽取器联动（`extractor` 2.5.0）**：图鉴选中浮层可发送到抽取器指定库（`prompt.save`），并显示已保存/已存在条目；抽取器工具栏「从图鉴加入」仅在有写权限且检测到该插件时显示，通过同源 iframe picker 与 `postMessage` 把归一化后的标签追加到编辑框，校验来源、ticket、origin 与 dialog 状态。
+- **Anima 外部词库本地导入**：兼容 `anima-wardrobe-v4/pools@N` 等格式，保留浏览/筛选/多选/复制/发送/picker 与 canon 预设展开体验；词库数据与上游源码不随框架仓库或发行包分发，仅在界面与文档提供作者署名、上游链接、PolyForm Strict 许可说明与导入引导，由用户导入自己的本地副本。canon 展开为独立 clean-room 实现（按导入 JSON 原始键序，可能与上游节点输出顺序不同）。
+- **设置页版本与更新检查**：每次启动后台尝试检查一次 GitHub 最新 Release，支持手动检查、显示当前/最新版本与快捷打开项目地址；不弹出更新或失败提示，连接不上 GitHub 时显示「无法链接至 GitHub」；并发检查单飞合并。
+- **开发者升级指南**：新增 `docs/ai-upgrade.md`，说明给 AI 升级版本时的同步清单、白名单、离线手册与双包校验。
 
-- **自动发现范围扩大**：首次设置的 ComfyUI 目录探测扩展到 `Downloads`、`Desktop`、`Documents` 下的嵌套目录，减少手动查找路径。
-- **选择与拖拽工作流文件**：设置向导与工作流工具台支持选择文件、拖拽工作流 JSON；工具台同时保留粘贴文本与路径导入。
-- **工作流 ID 自动生成**：导入时可留空 ID 由系统生成，也可手动指定自定义 ID。
-- **提示词槽位识别增强**：可穿过 `Conditioning` 中间节点识别正向/反向提示词槽位，降低复杂工作流的手工映射成本。
-- **预览与写入更清晰**：导入前明确区分预览与正式写入；重复工作流、缺失节点、格式错误等以结构化列表呈现。
-- **显式角色接口**：`/api/me` 返回明确角色字段；工作流工具台的只读判断不再依赖错误文案匹配。
-- **导入链性能修复**：按节点类缓存 `object_info`，预览与后续字段推断复用同一次转换结果。
+## 🆕 0.18.0 新特性
 
-### 0.15.0 安全与稳定性基线（沿用）
+> 0.17.0 的 SQLite 并发底座与性能热点继续保留；0.18.0 完成审计路线图阶段 3/4：巨石模块拆分、前端 BridgeSDK 与多脚本化、ComfyUI Subgraph/rgthree Context/视频字段、术语与界面收敛。更早版本见 [CHANGELOG.md](CHANGELOG.md)。
 
-- **传输与资源**：主 Web 服务启用 HTTP/1.1；静态资源支持 ETag 与流式发送；限制内存缓存、会话与失败记录增长。
-- **浏览器边界**：更严格的 CSP 与 iframe 沙箱；修正前端超时、401 与轮询竞态。
-- **组件加固**：加固 ComfyUI 伴随节点、独立入库服务、升级包校验与回滚、统一入口路径检查；修复工作流删除/改名/恢复的事务回滚、并发锁、批处理路径校验与只读泄露面。
+- **后端巨石拆分**：`intake_core/libraries.py` 拆为 `lib_io` / `lib_md` / `lib_dedupe` / `lib_registry` / `lib_styles` / `lib_prompts`；`intake_core/api.py` 拆为 `api_ingest` / `api_catalog` / `api_export`；`extractor/terminal_core/store.py` 拆为 `store_core` / `store_volumes` / `store_search` / `store_settings` / `store_migrate` mixin；原路径保留薄门面与全部私有符号兼容。
+- **共享媒体底座**：新增 `agentbridge.media_meta`（有界容器读取、EXIF 子 IFD、PNG/JPEG/WebP 尺寸、有限解压）；gallery 直接复用，intake 在宿主内可选复用并保留独立运行回退。
+- **前端 BridgeSDK 与多脚本**：新增 `web/static/bridge-sdk.js` 统一 `esc` / `safeUrl` / `safeOpen` / `api`（超时与 401 停轮询）/ `createPoller` / `BridgeChannel`；intake、extractor 的前端拆为多份普通 `<script>`（不使用 ES Module，兼容 Node vm 测试）；`style` 改由 `BridgeChannel` 通知宿主，不再穿透宿主文档；`toolflow` / `workflow` 补齐请求序号。
+- **ComfyUI 进阶图结构**：`uiconvert` 支持 Subgraph 递归展平、实例输入/输出重接、实例 widgets 常量注入、rgthree Context / Context Big 字段路由与级联；`tools/ui2api.py` 复用同一转换器；`LoadVideo` / `VHS_LoadVideo` / `VHS_VideoCombine` 等视频工作流在解析器与自动字段中推断视频源、帧率、帧数、缩放、格式/前缀/CRF 等字段。
+- **图库快照复用**：`gallery` 为快照增加轻量文件树变更签名（目录 mtime + 媒体文件大小/mtime），首页优先复用 `latest_snapshot()`；新出图/回收会立即使其失效，显式 `snapshot` 仍可固定分页视图。
+- **工作流配方与画风档案库**：`style` 定名为「工作流配方（参数快照）」，`intake` 定名为「画风档案库」，画风档案卡片新增“生成配方”一键写入 `style.json`；设置页插件列表按「核心底座模块（13）/ 扩展工作台（13）」分组。
+- **工程与回归**：静态门禁扩展检查所有 HTML CSP、脚本引用已登记、禁止直接访问宿主 `parent.document/state` 与顶层 `return`；当前回归基线 **542 Python · 129 JS · 41 语法检查**，0 跳过。
 
 <a id="features"></a>
 ## 🧩 核心功能
@@ -67,18 +69,18 @@ Bridge Studio 是一个**本地优先（local-first）**的 ComfyUI 周边工作
 ### 创作与生成
 
 - **创作工作台（`studio`）**：选择工作流并按字段映射编辑当次参数，覆盖提示词、尺寸、步数、CFG、种子、采样器/调度器与 LoRA 栈；提交前预检，查看队列与历史，把输出图一键作为参考图回传 ComfyUI input。预检只检查计划，不会上传或提交任务。
-- **工作流工具台（`toolflow`）**：导入、预览、分析 UI 与 API 工作流，识别节点、资产、提示词槽位与 LoRA 栈；可视化编辑 `fields` / `defaults` / 节点输入，提供备份/恢复、重命名、复制、删除、校验与运行；可联动提示词/画风保存。写入与运行需要管理员会话，其中按本机路径导入与设置向导文件上传仅限本机回环；远程管理员可粘贴 JSON 文本。
+- **工作流工具台（`toolflow`）**：导入、预览、分析 UI 与 API 工作流（含 Subgraph 递归展平、rgthree Context 路由与视频工作流字段），识别节点、资产、提示词槽位与 LoRA 栈；可视化编辑 `fields` / `defaults` / 节点输入，提供备份/恢复、重命名、复制、删除、校验与运行；可联动提示词/画风保存。写入与运行需要管理员会话，其中按本机路径导入与设置向导文件上传仅限本机回环；远程管理员可粘贴 JSON 文本。
 - **首次设置与工作流管理（`setup` / `workflow`）**：`setup` 自动探测 ComfyUI、扫描工作流与 LoRA、批量导入并推断字段，推断不确定时写入 `notes` 而非静默猜测；`workflow` 保留工作流列表、参数表与 UI JSON 导入等基础入口。
-- **提示词、画风与预设（`prompt` / `style` / `preset`）**：`prompt` 负责提示词编译、校验与随机池，固定抽词种子便于复查；`style` 一键切换画风，把 LoRA 栈与提示词/参数一起切换，支持继承、局部覆盖与撤销；`preset` 保存/应用 LoRA 栈与提示词的命名快照，并支持导入导出。
+- **提示词、工作流配方与预设（`prompt` / `style` / `preset`）**：`prompt` 负责提示词编译、校验与随机池，固定抽词种子便于复查；`style` 是「工作流配方（参数快照）」，把 LoRA 栈与提示词/参数一起切换，支持继承、局部覆盖、撤销，并可从画风档案一键生成配方；`preset` 保存/应用 LoRA 栈与提示词的命名快照，并支持导入导出。
 - **LoRA 中心与 LoRA 栈（`lora_hub` / `lora`）**：`lora_hub` 在自选模型目录建立本地索引，支持来源匹配/检索、分块上传安装、管理器联动与画风配栈草稿；`lora` 页查看并增删改当前工作流默认 LoRA 栈。
 - **批量、执行与模型（`batch` / `run` / `queue` / `models`）**：`batch` 从提示词池抽取 N 条互不重复的随机词一次排队；`run` 提供提交/等待/一步到位四种出图模式；`queue` 查看队列与单任务详情、移除指定等待、中断、清空等待；`models` 枚举底模、LoRA、采样器与调度器。
 - **状态与素材（`status` / `image`）**：`status` 做环境体检，支持本机管理员启动 ComfyUI 与释放显存；`image` 上传本地图片到 ComfyUI `input` 目录，用于 img2img、inpaint 或参考图。
 
 ### 素材与知识库
 
-- **统一图库 2.0（`gallery`）**：支持多个媒体目录（scope）、本地 SQLite 索引、元数据解析与人工补录、按提示词/标签/媒体类型筛选、收藏与标签、同盘回收站与恢复，以及一键重抽（草稿 → 预览 → 确认 → 回执，含过期与防重放设计）。源文件不修改，用户元数据保存在本地索引。
+- **统一图库 2.1（`gallery`）**：支持多个媒体目录（scope）、本地 SQLite 索引、元数据解析与人工补录、按提示词/标签/媒体类型筛选、收藏与标签、同盘回收站与恢复，以及一键重抽（草稿 → 预览 → 确认 → 回执，含过期与防重放设计）；列表优先复用带文件树签名校验的快照。源文件不修改，用户元数据保存在本地索引。
 - **图库查看器（`viewer`）**：拖入图片查看原图与六分类元数据，一键复制字段、快捷入库（可选目标库）、推送节点、导入导出；换图后重新扫描，不沿用旧结果。
-- **图片入库（`intake`）**：解析图片元数据并做多库分类、自定义库增删改、默认库、跨库去重、预览与提示词补录；统一资源按内容 SHA-256 识别，分别管理集合引用、索引、缩略图与兼容 JSON/Markdown 导出，并支持推到 ComfyUI 节点及独立服务运行。
+- **画风档案库（`intake`）**：解析图片元数据并做多库分类、自定义库增删改、默认库、跨库去重、预览与提示词补录；统一资源按内容 SHA-256 识别，分别管理集合引用、索引、缩略图与兼容 JSON/Markdown 导出，支持推到 ComfyUI 节点、从画风档案一键生成工作流配方及独立服务运行。
 - **抽取器终端（`extractor`）**：提示词库多库浏览与抽取（可选一个或多个库），自动扫描 `intake` 已选库目录；支持导入、槽位渲染与统一提交。
 - **收藏与标记（`annotations`）**：跨库收藏、颜色、标签、备注、文案翻译与定位；来源插件自己的收藏保持不变；翻译属于外发能力，需要明确确认。
 - **Civitai 中心（`civitai_hub`）**：检索图片/模型、查看提示词与参数、模型候选、工作流预览与生成映射；归库、生成、每日账号操作均需明确确认；镜像站点可选，仅在本机管理员界面配置账号并按需选择代理，密钥用当前 Windows 用户 DPAPI 保护。
@@ -104,7 +106,7 @@ flowchart LR
 
     subgraph Instance["Bridge Studio 本机实例"]
         Web["Web 服务<br/>127.0.0.1:8196 · Python stdlib"]
-        Bus["Plugin Bus<br/>26 plugins · registry<br/>capability · workflow_store"]
+        Bus["Plugin Bus<br/>27 plugins · registry<br/>capability · workflow_store"]
         Local["本地数据<br/>.state · 图库索引 · 提示词/画风库<br/>工作流 · 配置"]
     end
 
@@ -138,9 +140,9 @@ flowchart LR
 
 ### 方式一：Windows 便携版（推荐）
 
-1. 从可信发行渠道取得 `BridgeStudio-v0.16.1-win64.zip` 与独立 `SHA256SUMS`，在下载目录核对摘要：
+1. 从可信发行渠道取得 `BridgeStudio-v0.19.0-win64.zip` 与独立 `SHA256SUMS`，在下载目录核对摘要：
    ```powershell
-   Get-FileHash -Algorithm SHA256 .\BridgeStudio-v0.16.1-win64.zip
+   Get-FileHash -Algorithm SHA256 .\BridgeStudio-v0.19.0-win64.zip
    ```
 2. 将 ZIP 解压到**新的本地 NTFS 目录**；不要在压缩包内直接运行，不要覆盖正在使用的实例，也不要放在网络共享或链接目录。
 3. 双击 `Bridge Studio.exe`（需要 .NET Framework 4.8 与 Microsoft Edge WebView2 Evergreen Runtime）或运行 `启动面板.cmd`（使用系统浏览器）。二者选其一，不要重复启动。
@@ -148,7 +150,7 @@ flowchart LR
    ```powershell
    .\runtime\python.exe -I -B -X utf8 py/main.py --version
    ```
-   应输出 `agent-bridge 0.16.1`。
+   应输出 `agent-bridge 0.19.0`。
 
 ### 方式二：从源码运行
 
@@ -214,61 +216,59 @@ ComfyUI 工作流分两种格式：**UI JSON** 保存画布布局与节点位置
 | `prompt_slot` | 正向/反向提示词槽位映射；0.16.0 可穿过 `Conditioning` 中间节点识别 |
 | `id` | 工作流稳定标识；用于创作台、工具台、Agent 能力与预设引用 |
 
-### 子图与缺失节点限制
+### 子图、Context 与视频工作流
 
-- **UI 格式转换依赖在线 ComfyUI**：需要目标 ComfyUI 的 `object_info` 才能把画布节点映射为 API 图；离线时只能导入 API 格式或稍后重试。
+- **UI 格式转换依赖在线 ComfyUI**：需要目标 ComfyUI 的 `object_info` 才能把画布节点映射为 API 图；离线时只能导入 API 格式或稍后重试。解析前会先递归展平 Subgraph，再按实际内部节点类收集 `object_info`。
+- **Subgraph 递归展平**：支持 `definitions.subgraphs` 递归展开与多层嵌套（深度上限 16，循环引用会给出警告并跳过）；实例输入的外部链接重接到内部目标，未外接的 widget 值经合成 PrimitiveNode 注入；实例输出按定义重接给下游；实例 bypass/mute 状态会传播到内部节点。
+- **rgthree Context 字段路由**：`Context (rgthree)` / `Context Big (rgthree)` 作为透明路由器，按输出槽名把上游链接/常量转发给下游；支持 `context` 输入的级联继承与字段覆盖。找不到对应上游输入时会给出警告并断开该链路。
+- **视频工作流一等字段**：`LoadVideo` / `VHS_LoadVideo` / `VHS_LoadVideoPath` 等的视频源、帧率、缩放、帧数、跳过帧与抽帧间隔，以及 `VHS_VideoCombine` / `SaveVideo` 等的输出帧率、格式、文件名前缀、循环、CRF 等会推断为可编辑字段（工具台分析与首次设置均支持）。
 - **缺失自定义节点会明确报告**：`missing_classes` / `unsupported` / `warnings` 会列出缺少或不支持的节点类型，不会静默丢弃或伪装成功；先在目标 ComfyUI 安装对应节点，再重新扫描/导入。
-- **子图（subgraph）与特殊 UI 节点**：当前版本不宣称完整支持所有子图或未知 UI 节点；复杂子图可能需要拆解、手动补充映射，或改用 API 格式。导入后务必先看分析结果并执行预检。
 - **提示词与 LoRA 栈**：自动推断失败时会给出 `notes`，需要人工指定 `prompt_slot` 或编辑字段；LoRA 栈与模型字段以最终预检为准。
 - **安全分享**：工作流可能包含绝对路径、文本和外部资源引用，分享前请单独审查。
 
 <a id="plugins"></a>
-## 🔌 插件生态（26 个顶层插件）
+## 🔌 插件生态（27 个顶层插件）
 
 所有插件位于 `plugins/<id>/`，目录名与 `manifest.json` 的 `id` 一致，通过宿主 API 2 注册。下列版本与随包清单一致；实际加载结果以当前实例为准。
 
-### 创作与生成
+### 核心底座模块（13）
 
 | 插件 ID | 版本 | 用途 |
 |---|---|---|
 | `studio` | 1.0.0 | 创作工作台：字段编辑、预检、队列、历史、参考图 |
-| `toolflow` | 0.5.0 | 工作流工具台：导入、分析、字段编辑、运行与插件联动 |
+| `toolflow` | 0.6.0 | 工作流工具台：Subgraph/rgthree Context/视频字段、导入分析、字段编辑、运行与插件联动 |
 | `workflow` | 1.1.0 | 工作流基础管理：列表、参数表、导入 UI JSON |
 | `setup` | 1.1.0 | 首次设置：探测 ComfyUI、扫描并批量导入工作流、生成字段表 |
 | `prompt` | 1.1.0 | 提示词编译、校验与随机池 |
-| `style` | 1.1.0 | 画风切换：提示词/参数 + LoRA 栈，继承/覆盖/撤销 |
+| `style` | 1.2.0 | 工作流配方（参数快照）：提示词/参数 + LoRA 栈，继承/覆盖/撤销，可从画风档案生成 |
 | `preset` | 1.1.0 | 预设：LoRA 栈与提示词的命名快照及导入导出 |
 | `lora` | 1.1.0 | LoRA 栈：查看、增删改当前工作流默认栈 |
-| `lora_hub` | 1.0.0 | LoRA 中心：本地索引、来源匹配、安装、管理器联动、画风配栈 |
 | `batch` | 1.1.0 | 批量出图：从池中抽 N 条不重复随机词并排队 |
 | `run` | 1.1.0 | 出图：提交/等待/一步到位，四种出图模式 |
 | `queue` | 1.2.0 | 队列：查看队列与单任务详情、移除等待、中断、清空等待 |
 | `models` | 1.1.0 | 模型枚举：底模、LoRA、采样器、调度器 |
 | `status` | 1.2.0 | 状态与电源：环境体检、启动 ComfyUI、释放显存 |
+
+### 扩展工作台（14）
+
+| 插件 ID | 版本 | 用途 |
+|---|---|---|
 | `image` | 1.1.0 | 图片素材：上传本地图片到 ComfyUI input 目录 |
-
-### 素材与知识库
-
-| 插件 ID | 版本 | 用途 |
-|---|---|---|
-| `gallery` | 2.0.0 | 统一图库：多目录、索引、元数据、标签、收藏、回收站、一键重抽 |
+| `gallery` | 2.1.0 | 统一图库：多目录、索引、元数据、标签、收藏、回收站、快照复用、一键重抽 |
 | `viewer` | 1.5.0 | 图库查看器：拖图解析、六分类元数据、快捷入库/复制/推送 |
-| `intake` | 1.7.0 | 图片入库：元数据解析、多库分类、去重、预览、统一资源 |
-| `extractor` | 2.3.0 | 抽取器终端：多库提示词浏览/抽取、槽位渲染、统一提交 |
+| `intake` | 1.8.0 | 画风档案库：元数据解析、多库分类、去重、预览、统一资源与一键生成配方 |
+| `extractor` | 2.5.0 | 抽取器终端：多库提示词浏览/抽取、槽位渲染、统一提交；支持从画师与图鉴加入标签 |
+| `tag_library` | 1.0.0 | 画师与图鉴：本地标签库浏览、五类取数、校对状态、数据导入、Anima 外部词库本地导入与抽取器联动 |
 | `annotations` | 1.1.0 | 收藏与标记：跨库收藏、颜色/标签/备注、按需翻译 |
+| `lora_hub` | 1.0.0 | LoRA 中心：本地索引、来源匹配、安装、管理器联动、画风配栈 |
 | `civitai_hub` | 1.0.0 | Civitai 中心：检索、提示词/模型、工作流预览、确认式联动 |
-
-### 接入与平台
-
-| 插件 ID | 版本 | 用途 |
-|---|---|---|
 | `qqinbox` | 1.0.0 | 群聊采集箱：AstrBot 本机 HMAC 接收、逐项复核与入库 |
 | `agent_gateway` | 1.0.0 | Agent 命令入口：JSON/JSONL 标准流，不启动网络服务 |
 | `meta` | 1.1.0 | 框架信息：插件列表、加载错误、生效配置 |
 | `web` | 1.1.0 | Web 界面：启动手机可访问的单页界面 |
 | `hello` | 1.0.0 | Hello 示例插件：CLI/路由/静态资源/持久化四件套 |
 
-> 外装伴随组件 [ComfyUI-Image-Meta-Inspector](companions/ComfyUI-Image-Meta-Inspector/README.md) 与 [AstrBot 适配器](companions/astrbot_plugin_studio_inbox/README.md) 不计入以上 26 个顶层插件，也不会因解压自动安装。
+> 外装伴随组件 [ComfyUI-Image-Meta-Inspector](companions/ComfyUI-Image-Meta-Inspector/README.md) 与 [AstrBot 适配器](companions/astrbot_plugin_studio_inbox/README.md) 不计入以上 27 个顶层插件，也不会因解压自动安装。
 
 <a id="security"></a>
 ## 🔐 安全与隐私
@@ -335,7 +335,7 @@ Bridge Studio 自带 `agent_gateway` 插件，给本地 AI 助手提供稳定的
 | [docs/README.md](docs/README.md) | 文档索引与组件入口 |
 | [docs/quickstart.md](docs/quickstart.md) | 安装、登录设置、便携包与源码启动、卸载流程 |
 | [docs/user.md](docs/user.md) | 用户手册：从一张图到一次可核对的生成 |
-| [docs/features.md](docs/features.md) | 26 个顶层插件速查表 |
+| [docs/features.md](docs/features.md) | 27 个顶层插件速查表 |
 | [docs/maintenance.md](docs/maintenance.md) | 停机、备份、迁移与配置/状态位置 |
 | [docs/troubleshooting.md](docs/troubleshooting.md) | 按症状排障与可复现反馈模板 |
 | [docs/upgrade.md](docs/upgrade.md) | 升级、回退、恢复与保留数据卸载 |
@@ -343,6 +343,7 @@ Bridge Studio 自带 `agent_gateway` 插件，给本地 AI 助手提供稳定的
 | [docs/plugin-dev.md](docs/plugin-dev.md) | 插件开发：清单、API 2 注册、约束与测试 |
 | [docs/workers.md](docs/workers.md) | 独立进程插件与 worker 配置 |
 | [docs/release.md](docs/release.md) | 构建、离线回归、双包验收与发行 |
+| [docs/ai-upgrade.md](docs/ai-upgrade.md) | 给 AI 的版本升级指南：同步版本、白名单、手册与双包校验 |
 | [FOR_AI.md](FOR_AI.md) | 给本地 AI 助手的任务边界与操作约定 |
 | [SECURITY.md](SECURITY.md) | 隐私与安全模型、登录、卸载器与数据边界 |
 | [THIRD_PARTY.md](THIRD_PARTY.md) | 第三方组件、许可证与再分发条件 |
@@ -359,7 +360,7 @@ Bridge Studio 自带 `agent_gateway` 插件，给本地 AI 助手提供稳定的
 ```text
 py/agentbridge/      核心：入口、配置、插件加载、registry、workflow_store、能力与内置服务
 web/                 标准库 HTTP 服务与静态单页界面（web/static）
-plugins/             26 个顶层插件，各自含 manifest.json、plugin.py、静态资源与测试
+plugins/             27 个顶层插件，各自含 manifest.json、plugin.py、静态资源与测试
 companions/          Windows 桌面壳、ComfyUI Image-Meta-Inspector 节点、AstrBot 适配器
 tools/               source_release、build_manual、portable、upgrade、plugin_package、ui2api 等
 tests/               Python unittest 套件、Node.js UI 测试（*.test.cjs）、发布回归与维护夹具
@@ -383,7 +384,7 @@ python -I -B -X utf8 tools/build_manual.py
 python -I -B -X utf8 tools/build_manual.py --out "$env:TEMP\bridge-manual-review"
 ```
 
-- 当前发布回归基线：**505 Python tests · 123 JS tests · 28 JS syntax checks**，无跳过；`tests/run_release.py` 会在 `tests/` 下的临时隔离目录复制公开源码，清空 `AGENT_BRIDGE_*` 等环境变量后逐套件执行。
+- 当前发布回归基线：**584 Python tests · 146 JS tests · 44 JS syntax checks**，无跳过；`tests/run_release.py` 会在 `tests/` 下的临时隔离目录复制公开源码，清空 `AGENT_BRIDGE_*` 等环境变量后逐套件执行。
 - 完整回归需要 Node.js、Python 依赖与 Windows x64 桌面构建环境（`windows-full` profile）；缺失桌面条件时使用 `standard` profile。便携运行时为固定 CPython 3.14.7 x64（详见 [docs/release.md](docs/release.md)）。
 - 单插件开发与约束见 [docs/plugin-dev.md](docs/plugin-dev.md)；新插件必须登记到 `tools/source_release.py` 的公开白名单，并补充正常、拒绝、恢复与回滚测试。
 - 修改行为或文档后，同步 `docs/` Markdown、根目录离线手册与发行白名单；不要在真实使用中的实例目录里运行构建或测试。
@@ -393,10 +394,10 @@ python -I -B -X utf8 tools/build_manual.py --out "$env:TEMP\bridge-manual-review
 
 - **贡献**：欢迎提交 Bug 报告、文档修正与聚焦的 Pull Request。改动前先说明目标与影响面；为行为变更补充正常、拒绝、恢复/回滚测试；不要提交真实配置、`.state`、图片、token 或内部日志；安全敏感问题请按 [SECURITY.md](SECURITY.md) 的私密渠道报告。
 - **许可证**：项目自身代码采用 [MIT License](LICENSE)。便携运行时、Python 依赖、WebView2 SDK、ComfyUI 节点与 AstrBot 适配器等按各自许可分发，完整清单见 [THIRD_PARTY.md](THIRD_PARTY.md)。
-- **致谢**：感谢 ComfyUI、AstrBot 与所有开源依赖的维护者；感谢 26 个顶层插件与 3 个可选伴随组件（Windows 桌面壳、`Image-Meta-Inspector`、AstrBot 采集适配器）的持续打磨。伴随组件不会因解压自动安装，也不计入 26 个顶层插件。
+- **致谢**：感谢 ComfyUI、AstrBot 与所有开源依赖的维护者；感谢 27 个顶层插件与 3 个可选伴随组件（Windows 桌面壳、`Image-Meta-Inspector`、AstrBot 采集适配器）的持续打磨。伴随组件不会因解压自动安装，也不计入 27 个顶层插件。
 
 ---
 
 <div align="center">
-<sub>Bridge Studio 0.16.1 · Studio 负责组织和提交，ComfyUI 负责生成。</sub>
+<sub>Bridge Studio 0.19.0 · Studio 负责组织和提交，ComfyUI 负责生成。</sub>
 </div>

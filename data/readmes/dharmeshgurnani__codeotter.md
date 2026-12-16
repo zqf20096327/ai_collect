@@ -106,7 +106,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7   # lets the review read AGENTS.md / CLAUDE.md and the repo
-      - uses: dharmeshgurnani/CodeOtter@v0.12.0
+      - uses: dharmeshgurnani/CodeOtter@v0.13.0
         with:
           provider: anthropic
           api-key: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -186,7 +186,7 @@ Full guides: **[Quickstart](https://docs.codeotter.io/docs/quickstart?utm_source
 
 ### Review Dashboard
 
-Six 0–100 score gauges beside the streaming review, a blast-radius diagram and severity-ranked findings. Re-run scores or the review on its own with one click.
+Six 0–100 score gauges beside the live review agent, a blast-radius diagram and severity-ranked findings. Re-run scores or the review on its own with one click.
 
 [Review dashboard →](https://docs.codeotter.io/docs/review-features?utm_source=github&utm_medium=readme)
 

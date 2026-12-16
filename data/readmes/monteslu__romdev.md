@@ -67,9 +67,23 @@ The Rizin/Ghidra analysis engine works on all 19 systems except sync32, whatever
 
 To ship something quickly, start with Game Boy, Game Boy Color, Master System, Game Gear, C64 or PICO-8. To modify an existing game, Genesis and Game Boy are the gentlest.
 
+### On-demand platform plugins
+
+Approved plugins appear in the existing platform and example lists before installation. The first request that needs the package installs it and continues on the same server. Subsequent requests reuse the cached release offline. All existing systems stay bundled. The official catalog currently provides a fallback for a missing PICO-8 core.
+
+See the [plugin guide](packages/romdevtools/src/plugins/README.md) for operator approval, offline use and the npm package format.
+
+Three **local previews** have build recipes. Each produces a private archive and a catalog entry. To try several together, combine the JSON arrays in one operator catalog. These targets are experimental and require explicit opt-in.
+
+| Preview | Starter | Current scope |
+| --- | --- | --- |
+| [DOS](plugins/dos/README.md) | Skywire, Aurora | NASM projects with includes and binary assets, VGA, PC speaker and 16 controller keys |
+| [PSP](packages/romdevtools/scripts/psp/README.md) | Sunset Rush | Freestanding MIPS II C, fixed-address ELF, GLES presentation, input and PCM |
+| [PS2](plugins/ps2/README.md) | Orbit Run, Prism Relay | Freestanding C ELF, software 3D on the EE, fixed GS framebuffer and PADMAN input |
+
 ## Examples, sound and docs per platform
 
-Every classic platform ships starter projects, a sound API, a music demo on that platform's usual engine, and five genre examples (shmup, platformer, puzzle, sports, racing); the Atari 2600 has four (no puzzle). GameTank, sync32, PICO-8, N64, PlayStation and Dreamcast ship genre examples too. Fork one with `examples({op:'fork', example:'nes/platformer', name, path})`. The platformer side-scrolls with a hardware camera on every platform except NES and the Atari 2600. Each platform has a mental model and troubleshooting guide readable in session with `platform({op:'doc', platform, name})`.
+All 20 retro platforms have five playable examples covering shooters, platformers, puzzles, sports and racing. Fork a game with `examples({op:'fork', example:'nes/platformer', name, path})` and build that directory with `build({output:'run', platform:'nes', path})`. Use `platform({op:'doc', platform, name:'mental_model'})` for machine-specific guidance and `name:'troubleshooting'` for common pitfalls.
 
 | Platform | Core | Compiler / SDK | Music engine |
 |---|---|---|---|
@@ -87,9 +101,9 @@ Every classic platform ships starter projects, a sound API, a music demo on that
 | MSX / MSX2 | blueMSX | SDCC | AY-3-8910 PSG |
 | GameTank | GameTank core | cc65 | ACP audio coprocessor |
 | sync32 | s32core | arm-none-eabi gcc | game-side software synth |
-| Nintendo 64 | parallel-n64 (glide64, GPU) | mips gcc | - |
-| PlayStation | Beetle PSX HW (GPU) | mips gcc, PSn00bSDK | - |
-| Dreamcast | Flycast (GPU) | sh gcc | - |
+| Nintendo 64 | parallel-n64 (glide64, GPU) | mips gcc | AI stereo PCM |
+| PlayStation | Beetle PSX HW (GPU) | mips gcc | SPU sample playback |
+| Dreamcast | Flycast (GPU) | sh gcc | AICA PCM |
 | PICO-8 | FAKE-08 | Lua | built in |
 | wasmcart | wasmcart host (no emulator) | your own | 48 kHz PCM ring |
 | jsgame | rungame (no emulator) | your own | WebAudio |
@@ -123,6 +137,12 @@ npx romdevtools      # MCP on http://127.0.0.1:7331/mcp
 ```
 
 The first run downloads the packages; later runs start from the npm cache. `PORT` and `HOST` change the bind address; `ROMDEV_GPU=<PCI address>` keeps all GPU work on one GPU on a machine with two. Each session's emulator runs in its own process (`ROMDEV_HOST_WORKERS=0` turns that off). `http://127.0.0.1:7331/livestream` shows tool calls and running sessions live for a human watching.
+
+Each host worker has a **4 GiB resident memory limit** by default. Set `ROMDEV_RUNNER_MAX_RSS_MB` to a positive integer in MiB before starting romdev to change it. Check `catalog({op:"status"})` under `serverHealth.hostRunners` for each worker’s `rssMb` and `maxRssMb`. When a worker exceeds the limit, romdev stops that session’s process, including any playtest window. Unsaved emulator state is lost. Reload the game in that session to continue.
+
+The **combined worker budget** defaults to 8 GiB per server. Set `ROMDEV_RUNNERS_MAX_RSS_MB` (plural) in MiB to change it. See `serverHealth.maxHostRunnersRssMb`. The server first removes individual offenders from the calculation. If the rest still exceed the budget it stops idle workers first, then active calls, then workers with open playtest windows. The largest worker in each group goes first. Shared resident pages can count toward more than one process.
+
+The watchdog samples every 100 ms. Linux checks from the server even during a blocked frame. On other systems the worker reports when its event loop runs. Allocations can exceed the threshold between checks. Both limits exclude subprocesses and apply only with host workers enabled. Use an OS memory limit for a hard ceiling across the whole server.
 
 ### Claude Code
 
@@ -164,7 +184,22 @@ Any streamable-HTTP MCP client can use `http://127.0.0.1:7331/mcp`. Both the ses
 
 Without MCP, every tool is an HTTP route: `POST /tool/{name}` with a JSON body and an `x-romdev-session` header. `GET /openapi.json` describes them, `GET /documentation` is a browsable console, and `GET /skills/romdev/SKILL.md` is an Agent Skill generated from the running server.
 
-Then describe what you want:
+### Small context windows
+
+Start the server with `ROMDEV_COMPACT=1 npx romdevtools` to shorten MCP descriptions. All tool names, operations and validation rules stay available. Reconnect the client after changing modes. The default skill and connection instructions list supported systems even when a local core is missing. Check the selected system with `platform({op:"list",platform:"nes",slim:true})`.
+
+Use the built-in compiler, emulator, debugger and capture tools. Search before writing a helper.
+
+```js
+catalog({op:"search",query:"take a screenshot"})
+catalog({op:"help",tool:"frame",fields:["path","frames"]})
+frame({op:"screenshot",inline:true})
+frame({op:"video",frames:480,path:"/absolute/game.mp4"})
+```
+
+The last two calls use the loaded game. Video uses the server’s ffmpeg integration. For a complete tool description use `catalog({op:"help",tool:"frame",detail:true})`. The full HTTP manual is at `/skills/romdev/SKILL.md?full=1`. Refresh saved skills from `/skills/romdev/SKILL.md` after updating.
+
+Then describe what you want
 
 ```
 > Make me a tiny NES game where a sprite moves around the screen.

@@ -42,13 +42,21 @@ core, complemented by functionality and modules developed specifically for its c
 
 <p align="center"><img src="images/bizdiag-premium_gui.png" alt="BizDiag GUI entry point" width="100%"></p>
 
-Some modules share the same name across both editions but provide different levels of functionality. For instance, the
-`Capability_Based_Planning` module in BizDiag-Premium extends the capabilities of its open-source counterpart by
-automatically generating Excel-based data-entry files. These files provide users with a convenient, consolidated
-interface for supplying the enterprise information required by the planning process, relieving them of much of the
-cumbersome manual data-entry work within Archi, enabling them to leverage Excel's ease of use amd rapid data-entry
-features. The collected information can then be processed by the module's automation scripts to populate the
-corresponding ArchiMate model elements and generate the required to-be architectural views programmatically.
+BizDiag and BizDiag-Premium are two distinct editions of the BizDiag software suite, offering different levels of 
+functionality and capabilities. While BizDiag provides the open-source foundation, BizDiag-Premium extends it with 
+additional automation features, enhanced capabilities, optimized UX, and exclusive functionality designed to deliver 
+greater value to Enterprise Architecture practitioners. Some modules share the same name across both BizDiag and 
+BizDiag-Premium, but provide different levels of functionality.
+
+> 🔒 **Capability Based Planning Modules: Premium Edition Functionality**
+> 
+> The `Capability_Based_Planning` module in BizDiag-Premium extends the capabilities of its open-source counterpart by 
+> automatically generating Excel-based data-entry files. These files provide users with a convenient, consolidated 
+> interface for supplying the enterprise information required by the planning process, relieving them of much of the 
+> cumbersome manual data-entry work within Archi and enabling them to take advantage of Excel's ease of use and rapid 
+> data-entry capabilities. The collected information can then be processed by the module's automation scripts to 
+> populate the corresponding ArchiMate model elements and programmatically generate the required to-be architectural 
+> views.
 
 Beyond extending existing modules, BizDiag-Premium is intended to evolve into a broader digital strategy automation
 suite. New modules will progressively expand its scope beyond enterprise architecture automation, addressing
@@ -141,11 +149,11 @@ The consultation is delivered through three online sessions, focusing on helping
 effectively, become familiar with its features and capabilities, address your specific Enterprise Architecture needs, 
 and get the greatest practical value from the software suite.
 
-> **🎁 Complimentary Consultation — BizDiag-Premium™ Exclusive**
+> **🔒 BizDiag-Premium™ Exclusive — Complimentary Enterprise Architecture Consultation & Training**
 >
-> The **7-hour Enterprise Architecture online consultation** is included with every BizDiag-Premium™ purchase at no 
-> additional cost and is available worldwide. **This benefit is exclusive to BizDiag-Premium™ and is not included with 
-> the free BizDiag license.**
+> Every BizDiag-Premium™ purchase includes **7 hours of online Enterprise Architecture consultation and training** with 
+> the developer, at no additional cost. Available worldwide, this exclusive benefit is **not included with the free 
+> BizDiag license**.
 
 ---
 
@@ -1739,14 +1747,4 @@ maintenance, customization, implementation services, or other professional servi
 
 BizDiag's design principles describe how the suite turns architecture models
 into useful analysis while keeping the model, tools, and human decisions
-connected. They are reflected across its jArchi diagnostics, pragmatic approach
-towards the digital strategy concepts, structured-data and database integrations, 
-Business Model Canvas tools, local-AI workflows, AI incorporation into EA applications, 
-and capability-based planning. The principles guide implementation; they do
-not imply that every module has identical features or deployment requirements.
-
-### 17.1 Model as Data
-
-BizDiag treats an ArchiMate model as structured information that can be queried
-and transformed, not only as a visual diagram. Its tools inspect model elements,
-properties, and rel
+connected. They are reflected across its jArchi diagnostics,

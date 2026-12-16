@@ -234,7 +234,8 @@ Termux/Android, udocker; it does not embed the image and pulls it on demand:
 g4f-go sandbox                    # small API-only sandbox (latest-slim)
 g4f-go sandbox --desktop          # full desktop image, pulled on first use
 g4f-go sandbox --desktop install chrome
-g4f-go sandbox-cli list           # shorthand for `g4f-go sandbox --desktop cli`
+g4f-go sandbox cli list           # sandbox-cli in the desktop container
+g4f-go sandbox-cli harness list   # sandbox-cli on this machine
 g4f-go sandbox status
 g4f-go sandbox down
 ```
@@ -326,6 +327,7 @@ g4f mcp --http --host 127.0.0.1 --port 3000
 
 HTTP mode provides:
 - `POST http://localhost:8765/mcp` - JSON-RPC endpoint
+- `ws://localhost:8765/mcp` - the same JSON-RPC endpoint over WebSocket (one JSON-RPC object per frame)
 - `GET http://localhost:8765/health` - Health check
 
 **Configuring with Claude Desktop:**
@@ -488,7 +490,7 @@ be installed with `sandbox-cli install nodejs`.
 - Four APIs, any model: Anthropic Messages (`/v1/messages`), OpenAI Chat Completions (`/v1/chat/completions`), OpenAI Responses (`/v1/responses`) and Gemini (`/v1beta/models/{model}:generateContent`).
 ```bash
 g4f harness list
-g4f harness claude-code --opus GeminiCLI:gemini-2.5-pro --haiku Ollama:qwen3 --run
+g4f harness claude --opus GeminiCLI:gemini-3-pro-preview --haiku Ollama:qwen3 --run
 g4f harness codex --model Pollinations:openai --print
 ```
 - Guide incl. "Use The API Directly": [docs/harnesses.md](docs/harnesses.md)

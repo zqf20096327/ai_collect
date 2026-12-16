@@ -64,24 +64,14 @@ You don't need to publish your own code. [License and notice requirements](https
 
 Import a PDF or image, then generate a play-along track. Download on [Google Play](https://play.google.com/store/apps/details?id=com.musicsheets)
 
-### Try the bundled scale
+### Install the command-line tool
 
 Use **Python 3.10 or 3.11** and **Java 17+** on your PATH (or set `JAVA_HOME`).
 Run these commands in a folder where you can save files.
 
 ```sh
 python -m pip install "score-reader[pdf,audio]"
-score-reader --demo -o demo.json --musicxml demo.musicxml --midi demo.mid
 ```
-
-Look for **1 page and 8 notes**. Open `demo.musicxml` in a notation editor
-or play `demo.mid`. You should hear eight rising notes from G to G.
-The same run saves the note data in `demo.json`.
-
-| Input image | Recognized score |
-| --- | --- |
-| ![Original two-measure scale](https://raw.githubusercontent.com/Luckolite/Score-Reader/main/examples/scale.png) | ![Engraved MusicXML from the conversion](https://raw.githubusercontent.com/Luckolite/Score-Reader/main/examples/review/scale-rendered.png) |
-[Listen to preview](https://raw.githubusercontent.com/Luckolite/Score-Reader/main/examples/review/scale.mp3) · [Inspect notes](https://github.com/Luckolite/Score-Reader/tree/main/examples/review) · [Download MusicXML](https://raw.githubusercontent.com/Luckolite/Score-Reader/main/examples/review/scale.musicxml)
 
 ### Read your own score
 
@@ -95,7 +85,7 @@ score-reader "My scan.pdf" --pages 1 -o preview.json --mp3 preview.mp3
 Remove `--pages 1` to read the whole PDF. Compare the first measure with the
 print before relying on the export. Recognition can miss notes or misread rhythms.
 
-[Walk through the demo](https://github.com/Luckolite/Score-Reader/blob/main/docs/README.md) · [Choose an export](https://github.com/Luckolite/Score-Reader/blob/main/docs/README.md#choose-an-export) · [Troubleshooting](https://github.com/Luckolite/Score-Reader/blob/main/docs/README.md#troubleshooting)
+[Try the bundled scale](https://github.com/Luckolite/Score-Reader/blob/main/docs/README.md#try-the-bundled-scale) · [Choose an export](https://github.com/Luckolite/Score-Reader/blob/main/docs/README.md#choose-an-export) · [Troubleshooting](https://github.com/Luckolite/Score-Reader/blob/main/docs/README.md#troubleshooting)
 
 Processing runs locally. Run `score-reader --help` for all options.
 
@@ -137,6 +127,11 @@ from Java. See [API examples and output format](https://github.com/Luckolite/Sco
 An optional [native Java decoding service](https://github.com/Luckolite/Score-Reader/blob/main/docs/runtime/native-decoder.md) supports
 bounded, source-matched geometry and analysis requests from local workers.
 The Python reader runs bundled-model OCR automatically on images and scanned PDFs.
+When a photo shows one small page surrounded by empty space, the reader looks for
+the paper edges or a group of staves on a light background. It straightens the page
+and runs recognition again at the larger scale. It keeps the original image and
+maps the result back to it. For best results, show all four corners of a single page.
+If the crop has too few notes or measures, the reader falls back to the original.
 The separate [shared Java OCR pipeline](https://github.com/Luckolite/Score-Reader/blob/main/docs/runtime/portable-ocr.md) and optional ONNX
 binding remain available for cross-platform evaluation. The optional
 [desktop ONNX segmentation adapter](https://github.com/Luckolite/Score-Reader/blob/main/docs/runtime/portable-segmentation.md) uses the pinned

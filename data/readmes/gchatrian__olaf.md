@@ -80,6 +80,37 @@ olaf show
 
 Send any message to your bot from your phone: it replies with a pairing code. In Olaf's window type `/telegram:access pair <code>`, then `/telegram:access policy allowlist` so that only you can reach it. Olaf is ready: write to it on Telegram.
 
+## It remembers what it did
+
+Olaf keeps a record of its own work. After every task it adds an entry to its journal: what you asked, what it did, how it ended, what is still open. Weeks later you can just ask:
+
+> **You:** The printer stopped working. Did we change something?
+>
+> **Olaf:** Yes, on 12 March. You asked me to update the system, and the printer driver went from version 2.1 to 2.3. I can go back to the previous version: do you want me to?
+>
+> **You:** Yes
+>
+> **Olaf:** Done, the test page printed. I wrote it in the journal, so the next update will not catch us by surprise.
+
+The memory works on two levels:
+
+- **The journal** keeps everything: one file per day, entries are only added, never rewritten. When you ask about something old, Olaf looks it up there.
+- **The compact memory** is what Olaf always has in mind: the state of the computer, the last few days, what is pending, your decisions and preferences. Every night it is rewritten from the journal, and Olaf starts the new day fresh, without dragging along an endless conversation.
+
+It is all plain text on your own computer: you can open it, search it and back it up like any other file. Details: [Journal and compact memory](docs/usage.md#5-journal-and-compact-memory).
+
+## It learns your habits
+
+Olaf notices what you keep asking for. Every night it looks through its journal for the requests that come back often, and in the morning it makes a proposal:
+
+> **Olaf:** In the last month you asked me for the visits of your website 9 times. I can make a skill of it: I read the statistics, compare them with the day before and reply with three lines. Shall I create it?
+>
+> **You:** Yes
+>
+> **Olaf:** Done. From now on just write "site statistics".
+
+A skill is a written procedure that Olaf follows from then on, instead of working everything out again. Nothing is created without your yes, a no is remembered, and Olaf proposes at most one a day. Details: [Habits](docs/usage.md#17-habits).
+
 ## A butler, not just a sysadmin
 
 A butler knows the house, remembers what was asked yesterday, gets on with the routine without being told twice, and asks before doing anything that cannot be undone. Olaf works the same way, in three roles.
@@ -200,8 +231,9 @@ These are directions, not features of the current release. Contributions and ide
 - **Telegram interface.** Tasks arrive from a Telegram bot you own; replies go to the same chat. Only accounts you have paired can talk to it.
 - **Written rules.** Behavior is defined in a plain-text rules file (`CLAUDE.md`) that you can read and edit.
 - **Confirmation for critical operations.** Deleting data, changing network or user settings, restarting the machine, spending money, publishing in your name and changing its own rules all require your explicit confirmation.
-- **Journal.** Every task is recorded in a dated journal file.
+- **Journal.** Every task is recorded in a dated journal file, which Olaf searches when you ask about the past. See [It remembers what it did](#it-remembers-what-it-did).
 - **Compact memory.** A nightly job summarizes the recent journal into a compact memory file and restarts the session, so context carries over from day to day.
+- **Habits.** Olaf notices the requests you repeat and proposes to turn them into skills, which it creates only if you agree. See [It learns your habits](#it-learns-your-habits).
 - **Supervised session.** The session starts at boot or login and is restarted automatically if it exits.
 - **Scheduled activities.** Olaf can carry out a request at a set time, once or regularly: "every weekday at 07:30 check my email and send me a summary". You create them from a terminal, from the web dashboard or by asking Olaf on Telegram, which saves them only after your confirmation. See [docs/scheduling.md](docs/scheduling.md).
 - **Remote access (optional).** With Tailscale you can reach Olaf's computer from anywhere, for example to restart Olaf when it does not reply on Telegram or to sign in to a website in its browser. See [docs/remote-access.md](docs/remote-access.md).

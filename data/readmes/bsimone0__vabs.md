@@ -13,8 +13,8 @@ permission (isolated in a sandbox on Linux), and can be reached from your phone.
 also available in Italian (`/language it`).*
 
 > **Platform:** tested on real hardware only on **Linux x86_64** (Debian 13, Python 3.13). **Windows 10/11 x64** is
-> supported natively (no WSL) but **experimental**: tested only by simulation, never on a real Windows PC, and without
-> a sandbox (every command asks Yes/No). macOS is not supported. Details:
+> supported natively (no WSL) and **macOS** (Apple Silicon) too, both **not yet tested**: same features as Linux (table
+> below), but no full sandbox on Windows (every command asks Yes/No). Details:
 > [docs/en/PLATFORMS.md](docs/en/PLATFORMS.md).
 
 ## Why V.A.B.S
@@ -75,9 +75,11 @@ Details: [AI provider terms](docs/en/THIRD-PARTY-LICENSES.md#ai-provider-terms).
 
 ## Quick start
 
-Before installing, check that you have: **Linux with `apt`** (Debian, Ubuntu and derivatives) and `sudo` for the system
-packages, **Python 3.10–3.13** (3.11+ recommended; voice on the PC requires 3.11+), `git`, and **at least one free API
-key** (Groq or OpenRouter; Gemini after confirming Google's terms, see below). 4 GB of RAM is enough without local models.
+Choose your system. Everywhere you need **Python 3.10–3.13** (3.11+ recommended; voice on the PC requires 3.11+),
+`git` and **at least one free API key** (OpenRouter; Groq and Gemini after confirming their terms, see below).
+4 GB of RAM is enough without local models. No administrator rights are needed except `sudo` for `apt` on Linux.
+
+### Linux (Debian, Ubuntu and derivatives)
 
 ```bash
 git clone https://github.com/bsimone0/vabs.git
@@ -95,14 +97,48 @@ are sent only to their own provider; `--diagnostics` checks keys, providers, san
 tells you what is missing; the last line starts the chat in the current folder. Every command and option also works
 with its Italian name (`--diagnostica`).
 
-Full guide, Windows, voice, updates, uninstalling and settings: **[docs/en/INSTALL.md](docs/en/INSTALL.md)**.
+### macOS (Apple Silicon, not yet tested)
+
+Needs [Homebrew](https://brew.sh). In **Terminal**:
+
+```bash
+git clone https://github.com/bsimone0/vabs.git
+cd vabs
+./setup.sh
+open -e .env
+./vabs.sh --diagnostics
+./vabs.sh
+```
+
+`setup.sh` installs Python 3.13, git and ripgrep with Homebrew, then the same hashed packages as on Linux.
+Step by step: [docs/en/MACOS.md](docs/en/MACOS.md).
+
+### Windows 10/11 x64 (not yet tested)
+
+Needs Python from python.org (not the Microsoft Store one) and Git for Windows (it brings Git Bash for the shell
+tool). In **PowerShell**, not as administrator:
+
+```powershell
+git clone https://github.com/bsimone0/vabs.git
+cd vabs
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+notepad .env
+.\vabs.cmd --diagnostics
+.\vabs.cmd
+```
+
+`-ExecutionPolicy Bypass` applies only to that PowerShell process. Add `-Voice` to install voice too.
+Step by step: [docs/en/WINDOWS.md](docs/en/WINDOWS.md).
+
+What changes between the three systems: section [Linux, macOS and Windows](#linux-macos-and-windows).
+Full guide, voice, updates, uninstalling and settings: **[docs/en/INSTALL.md](docs/en/INSTALL.md)**.
 
 ## Free API keys
 
 | Provider | Where to get it | Variable in `.env` |
 |---|---|---|
 | Google Gemini (after `./vabs.sh --gemini-terms`) | https://aistudio.google.com/apikey | `GEMINI_API_KEY` |
-| Groq | https://console.groq.com/keys | `GROQ_API_KEY` |
+| Groq (after `./vabs.sh --groq-terms`) | https://console.groq.com/keys | `GROQ_API_KEY` |
 | OpenRouter (`:free` models) | https://openrouter.ai/settings/keys | `OPENROUTER_API_KEY` |
 | NVIDIA (optional, after `./vabs.sh --nvidia-terms`) | https://build.nvidia.com/ | `NVIDIA_API_KEY` |
 
@@ -112,7 +148,10 @@ API is for developers with professional or business purposes, not consumer use, 
 apps offered to other users must use paid services, so web app guests never use Gemini. Your confirmation is stored on
 the PC and can be revoked (`--gemini-terms revoke`); it is your statement, not proof of compliance. **NVIDIA** works the
 same way with `./vabs.sh --nvidia-terms`: its terms allow trial use only, not production, and forbid making the API
-available to others, so web app guests never use NVIDIA either.
+available to others, so web app guests never use NVIDIA either. **Groq** is used only after `./vabs.sh --groq-terms`:
+the Groq Services Agreement says its cloud and AI model services are not for consumer use (they are for developers and
+businesses) and require you to be 18. Without these confirmations V.A.B.S works with OpenRouter `:free` models or with
+local Ollama models. What leaves your PC and who decides about the data: [PRIVACY.md](PRIVACY.md).
 
 ## Usage
 
@@ -128,7 +167,9 @@ available to others, so web app guests never use NVIDIA either.
 In order: chat in the current folder; windowed interface; ask before every action that is not a read; a single
 question, then exit; resume the last chat; the integrity checks done at every start.
 
-In the chat: `/help` lists the commands, `annulla` ("undo") reverts the last change, `/clear` opens a new chat.
+In the chat: `/help` lists the commands, `annulla` ("undo") reverts the last change, `/clear` opens a new chat,
+`/cartella` or `/folder` followed by a path moves to another project folder without restarting. To show V.A.B.S a screenshot or a photo, give the
+file name: a free model that can see images reads it (`VABS_VISION_MODELS` chooses which).
 
 ### Local models (optional)
 
@@ -176,6 +217,21 @@ approve it from the main device or from the PC.
 
 The prompt can be written in English too ("check the disk space and warn me if it is below 10%"); `--jobs` lists the jobs.
 
+### Binary analysis (optional tools)
+
+Ask "analyze the binary prog.exe": V.A.B.S reads it without running or changing it (format, SHA-256, strings, symbols,
+sections, disassembly) and only for lawful study or interoperability; cracks, keygens and licence or DRM bypasses are
+refused. It works in pure Python and gets more complete with these free programs, which V.A.B.S suggests but never
+installs:
+
+| Program | Adds | Linux (Debian/Ubuntu) | macOS | Windows |
+|---|---|---|---|---|
+| binutils | symbols, sections, disassembly | `sudo apt install binutils` | `brew install binutils` | MSYS2, then `pacman -S mingw-w64-ucrt-x86_64-binutils` |
+| rizin | functions and imports of PE and Mach-O | `sudo apt install rizin` | `brew install rizin` | installer from github.com/rizinorg/rizin/releases |
+| jadx | Java classes in APK, JAR, DEX | zip from github.com/skylot/jadx/releases | `brew install jadx` | zip from github.com/skylot/jadx/releases |
+| binwalk | embedded files (scan only) | `sudo apt install binwalk` | `brew install binwalk` | `cargo install binwalk` |
+| Ghidra | pseudo-C decompiler, used by you | zip from ghidra-sre.org + OpenJDK 21 | `brew install --cask ghidra` | zip from ghidra-sre.org + OpenJDK 21 |
+
 ## Where the data lives
 
 Your configuration, keys, chats, logs and notes are stored on your PC: keys in `.env`, chats and settings in
@@ -191,17 +247,35 @@ Keys go in `.env` (section above, or `/chiave` in the chat). Other settings (san
 memory): "Useful settings" table in [docs/en/INSTALL.md](docs/en/INSTALL.md). The rules you give Claude in `CLAUDE.md`
 (global and per project) also apply to V.A.B.S.
 
+## Linux, macOS and Windows
+
+The same features on all three systems; only the plumbing changes. Linux is tested on a real computer (Debian 13);
+macOS and Windows: **not yet tested**.
+
+| What you can do | Linux | macOS | Windows |
+|---|---|---|---|
+| Agent, chat, windowed interface, phone app | yes | yes | yes |
+| Command sandbox | bubblewrap + passt + seccomp | `sandbox-exec`, only if the startup self-test passes | low integrity + Yes/No for every command |
+| Scheduled jobs (`--job-add`) | systemd timers | launchd agents | Task Scheduler, no admin |
+| Start at login, desktop launcher | yes | yes (Terminal) | yes (Startup folder) |
+| Voice and voice wake-up (`--wake`) | `./setup_voice.sh` | `./setup_voice.sh` (ffmpeg from Homebrew) | `install.ps1 -Voice` (ffmpeg from winget) |
+| Web app service (`--web-setup`) | dormant port, 0% CPU until you connect | on at login, low priority | on at login |
+| Public link for a few hours, power off from the phone, notifications | yes | yes | yes |
+| Free models look at images, `/cartella` to change folder | yes | yes | yes |
+| Binary analysis helpers (suggested, never installed) | `apt` | `brew` | MSYS2, GitHub releases, `cargo` |
+
+Only on Linux: `cal:<…>` schedules, `--migrate`, `--ollama-permission` (they are not needed elsewhere).
+
 ## Known limitations
 
-- Tested on a real computer only on **Linux x86_64** (Debian 13, Python 3.13). Windows 10/11: simulated tests only, no
-  sandbox, no systemd features (web app service, scheduled jobs, voice wake-up). Linux aarch64: package resolution
-  only. macOS: not supported ([docs/en/PLATFORMS.md](docs/en/PLATFORMS.md)).
+- Tested on a real computer only on **Linux x86_64** (Debian 13, Python 3.13). Windows 10/11 and macOS: not yet
+  tested. Linux aarch64: package resolution only ([docs/en/PLATFORMS.md](docs/en/PLATFORMS.md)).
 - **Voice follows the interface language**: in English the Piper voices `en_US-ljspeech-medium` and
   `en_US-norman-medium` (public domain), the Vosk English model and the wake phrase "agent wake up"; with `/lingua it`
   the Italian ones (Paola, Riccardo, «agente svegliati»). Voices and models are downloaded on first use, with SHA-256
   fingerprints checked. Claude and the free models are instructed to reply in the interface language: it is an
   instruction to the model, which a model can occasionally ignore.
-- The command sandbox exists only on Linux; voice on the PC requires Python 3.11+.
+- Full command sandbox only on Linux (see the table above); voice on the PC requires Python 3.11+.
 - Security and privacy limits: [SECURITY.md](SECURITY.md#known-limitations).
 
 ## Documentation
@@ -212,7 +286,8 @@ memory): "Useful settings" table in [docs/en/INSTALL.md](docs/en/INSTALL.md). Th
 | Complete guide (HTML page) | [docs/guide.html](docs/guide.html) | [docs/guida.html](docs/guida.html) |
 | Installation (Linux, Windows), settings | [docs/en/INSTALL.md](docs/en/INSTALL.md) | [docs/it/INSTALLAZIONE.md](docs/it/INSTALLAZIONE.md) |
 | Platforms and limits | [docs/en/PLATFORMS.md](docs/en/PLATFORMS.md) | [docs/it/PIATTAFORME.md](docs/it/PIATTAFORME.md) |
-| Windows step by step (experimental) | [docs/en/WINDOWS.md](docs/en/WINDOWS.md) | [docs/it/WINDOWS.md](docs/it/WINDOWS.md) |
+| Windows step by step (not yet tested on a real PC) | [docs/en/WINDOWS.md](docs/en/WINDOWS.md) | [docs/it/WINDOWS.md](docs/it/WINDOWS.md) |
+| macOS step by step (not yet tested on a real Mac) | [docs/en/MACOS.md](docs/en/MACOS.md) | [docs/it/MACOS.md](docs/it/MACOS.md) |
 | Security and privacy | [SECURITY.md](SECURITY.md) | [SECURITY.it.md](SECURITY.it.md) |
 | Contributing | [CONTRIBUTING.md](CONTRIBUTING.md) | [CONTRIBUTING.it.md](CONTRIBUTING.it.md) |
 | Changes | [CHANGELOG.md](CHANGELOG.md) | [CHANGELOG.it.md](CHANGELOG.it.md) |
@@ -238,10 +313,11 @@ What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 V.A.B.S is experimental software provided **"as is", without any warranty** (sections 15-16 of the [LICENSE](LICENSE)).
 It is an agent that **reads, writes and deletes files and runs commands** on the computer where you install it: anyone
 who downloads, installs or uses it does so **at their own risk and under their sole responsibility**, including for what
-the AI models decide to do. The authors are not liable for damage, data loss, costs, violations of the providers' terms
+the AI models decide to do. To the extent permitted by law, the authors are not liable for damage, data loss, costs, violations of the providers' terms
 or unlawful use. Use it only on computers and accounts that are yours or that you have permission to use, always review
 the confirmation requests and keep backups of your data. The project is not affiliated with or endorsed by Google, Groq,
-OpenRouter, Anthropic, Ollama or Tailscale; their services are subject to their own terms and free-tier limits.
+OpenRouter, Anthropic, Ollama or Tailscale; their services are subject to their own terms and free-tier limits. Nothing here limits liability that the law does not
+allow to be excluded (for example for wilful misconduct or gross negligence) or the rights of consumers.
 
 By using V.A.B.S you accept the terms of use of every provider you configure (including minimum age and permitted uses).
 On the free tiers, some providers may use the texts you send to improve their services: **do not send other people's
@@ -255,10 +331,12 @@ Copyright © 2026 bsimone0 (original author) and the V.A.B.S contributors.
 
 Distributed under the [GNU GPL v3.0 or later](LICENSE): you may use, modify and redistribute it free of charge, but any
 modified version you share must remain **open source under the same license**, **keep this copyright notice** and state
-that it has been modified. The program is provided without any warranty. This summary is for convenience only: the
+that it has been modified. The program is provided "as is", without any warranty (GPL-3.0 sections 15-16). Whoever
+uses it is responsible for complying with the terms of use of the AI services it connects to and with the licenses of
+the models they download. This summary is for convenience only: the
 binding terms are those of [LICENSE](LICENSE).
-The skills in `vabs/claude_plugin/` come from the superpowers project (MIT, © Jesse Vincent, see
-`vabs/claude_plugin/LICENSE-superpowers`). Dependency licenses:
+The skills in `vabs/claude_plugin/` are adapted from the caveman project (Apache-2.0, © 2026 Julius Brussee, see
+`vabs/claude_plugin/NOTICE-caveman` and `vabs/claude_plugin/LICENSE-caveman-Apache-2.0`). Dependency licenses:
 [docs/en/THIRD-PARTY-LICENSES.md](docs/en/THIRD-PARTY-LICENSES.md).
 Google, Gemini, Groq, OpenRouter, Anthropic, Claude, Ollama and Tailscale are trademarks of their respective owners and
 are mentioned only to indicate which services V.A.B.S works with.

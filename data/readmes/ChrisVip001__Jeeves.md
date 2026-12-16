@@ -38,6 +38,8 @@ cd Jeeves
 
 For a file delivery, you can [bind an acceptance command to the file](docs/protocol.md#receipts-and-command-acceptance). Studio checks that the output changed and that the same version survived verification.
 
+For a repository bug, ask Studio to [trace a caller, test a copy and show the diff](products/studio/README.md#working-on-code). You can recover the latest task evidence after a disconnect with `jeeves-work delivery TASK`.
+
 Want to inspect edits first? Run [`jeeves studio --review`](docs/operations.md#studio) in a Git repository to edit a copy of tracked files and review the patch on exit.
 
 **Try the personal agent.** Run `just local-up` from the checkout and follow the [setup guide](docs/guide.md) to create the owner account and connect a model. Save a preference such as “Start my briefings with decisions you need from me.” Confirm it, then try a new private chat.
@@ -71,7 +73,7 @@ This agent can count inventory with shell access disabled. It exits while waitin
 
 Start with [the local host](docs/operations.md#standalone-general-tool-tasks) to work in a directory. Connect existing tools over [MCP](docs/operations.md#mcp-servers) without adding a function declaration for each one to every model request. The [product architecture](docs/product-architecture.md) shows how the two agents share the engine while keeping their conversations and settings separate.
 
-Studio can edit a file and run its check in one command. Saving the output keeps the same source lines visible. For long results the agent can read omitted lines from [saved command output](docs/internals/04-tools.md#run_command). The [execution loop](docs/internals/03-model-and-loop.md#315-tool-result-budget) keeps earlier results stable between ordinary tool calls and points back to repeated lines.
+In a local Studio session, [`studio-code`](products/studio/README.md#working-on-code) can locate a Python symbol, preview a patch, or edit a file and test the change in a copy. Saving the output keeps the same source lines visible. For long results the agent can read omitted lines from [saved command output](docs/internals/04-tools.md#run_command). The [execution loop](docs/internals/03-model-and-loop.md#315-context-and-tool-output) keeps earlier results stable between ordinary tool calls.
 
 Have a test for a specific file? [Ask Studio to check it after edits](docs/protocol.md#recovering-a-checked-file). The host can send failures back for repair and keep a passing version for download without overwriting your work. On macOS, see [running project tests in a restricted workspace](docs/operations.md#restricted-macos-commands).
 
@@ -89,11 +91,11 @@ Have a test for a specific file? [Ask Studio to check it after edits](docs/proto
 
 ### Built-in & host-control tools
 
-In Studio, start a request with `/code` to enable code navigation. The model can then use `run_command` to inspect `@help find_symbol` and invoke `@call find_symbol`. Jeeves uses the same interface for memory and scheduling. Where authorized, [`run_command.agent`](docs/internals/04-tools.md#subagents) delegates work. The table shows operations across configurations. [How discovery and permissions work →](docs/internals/04-tools.md#what-the-model-sees)
+When actions are available the model gets one tool, `run_command`. It takes `command` and optionally `timeout_s`. Run Bash or ask `jeeves --help` which operations this session permits. The host checks permissions for each operation. [Tools and permissions →](docs/internals/04-tools.md#what-the-model-sees)
 
 | Interface or operation | Purpose |
 |---|---|
-| `run_command` | reports the execution OS and runs sandboxed, allowlisted commands with standard `bash -c` semantics when `runtime.exec_enabled=1`. Relative working directories resolve inside the session workspace for both foreground and background commands. See [execution scope](docs/internals/04-tools.md) and [foreground deadline](docs/configuration.md). [Revoke command grants](docs/internals/04-tools.md#credential-vault) · [Review offline skills](docs/internals/05-memory.md#58-skills) |
+| `run_command` | runs sandboxed, allowlisted commands with standard `bash -c` semantics when `runtime.exec_enabled=1`. Relative working directories resolve inside the session workspace for both foreground and background commands. See [execution scope](docs/internals/04-tools.md) and [foreground deadline](docs/configuration.md). [Revoke command grants](docs/internals/04-tools.md#credential-vault) · [Review offline skills](docs/internals/05-memory.md#58-skills) |
 | `memory_search` / `memory_remember` / `memory_forget` / `memory_list` / `memory_episodes` | host-control MCP tools for semantic memory, facts, and episodes |
 | `outbox_draft` | host-control MCP tool that writes message drafts into the outbox; never sends |
 | `schedule_save` / `schedule_list` / `schedule_cancel` | host-control MCP tools for scheduled jobs in `state.db` |

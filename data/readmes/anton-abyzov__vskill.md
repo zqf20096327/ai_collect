@@ -401,3 +401,16 @@ Inside this repo dependency install scripts are disabled (`.npmrc`): run `npm ci
 ## License
 
 MIT
+
+### Local experiments in Skill Studio
+
+Open a source skill in **Tests → Improve with exact answers**. Use this for short canonical outputs such as classification labels. Use regular evaluations for prose, tools and integration work.
+
+1. Enter an installed local Ollama GGUF model name. Studio uses loopback port 11434. It never pulls a model or switches provider. Use a trusted local server with cloud features disabled.
+2. Enter development cases or draft them with the model. Correct the answers against independent evidence. Supply a separate holdout from different real examples. Each set takes 2–4 JSON objects with string fields `prompt` and `expected`, including at least two distinct answers. Remove sensitive content first.
+3. Choose **3 or 5 trials** and **1–3 edit rounds** independently. Defaults are three trials and two edits. Review both sets and freeze them. Each trial scores every case once, matching the full reply after trimming outer whitespace and normalizing line endings. The same case order and seeds are used for every version within a split. Reusing the incumbent scores saves calls. Local model inference can still vary.
+4. Each edit adds one instruction. All trials must agree on each case. Every edit must fix a failure without losing a pass. A tie, loss, mixed case or incomplete run keeps the original, even after an earlier gain. A perfect development score stops further proposals. Only the original and finalist see holdout prompts during final scoring. A stable original must leave room for improvement and the finalist must pass every holdout on every trial. Rotate holdouts after use. Inspect any candidate before copying it. No skill or benchmark is written.
+
+**Cost and noise.** The ceiling is `((rounds + 1) × development cases + 2 × holdout cases) × trials + rounds` local chat calls, excluding the model check and optional draft. With four cases in each split, defaults allow 62 calls. Five trials at two rounds allow 102, and five at three allow 123. A run stops at ten minutes or after a single request takes 60 seconds. Cancellation disconnects the run. Incomplete generations cannot promote. Input and output token totals cover only calls reporting both counts.
+
+**Download scores only** saves a JSON report in the browser. It includes the plan, generation usage, completed trial counts, paired differences, verdict and score range in percentage points. It excludes prompts, answers, model replies and the candidate. A zero range can hide cases trading places, so check mixed cases too. The range is an observation, not a confidence interval. Rerun the broader suite before adopting an edit.

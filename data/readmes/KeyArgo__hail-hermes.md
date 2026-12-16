@@ -1,6 +1,10 @@
-# Hail Hermes
+<p align="center">
+  <img src="assets/catalog/banner.png" alt="Hail Hermes — Desktop Voice + Wear OS Companion" width="100%"/>
+</p>
 
-**Talk to your Hermes agent out loud — in the desktop panel, or from a watch it pairs with in four digits.**
+<h1 align="center">Hail Hermes</h1>
+
+<p align="center"><em>Talk to your Hermes agent out loud — in the desktop panel, or from a Wear OS / Galaxy Watch paired in four digits.</em></p>
 
 [![checks](https://github.com/KeyArgo/hail-hermes/actions/workflows/checks.yml/badge.svg)](https://github.com/KeyArgo/hail-hermes/actions/workflows/checks.yml)
 ![tests](https://img.shields.io/badge/tests-403%20passing-brightgreen)
@@ -145,6 +149,8 @@ Hail Hermes uses `<profile>/hail-hermes` for new state. Existing `<profile>/pock
   fails if the two copies differ.
 - **The seven Nous looks** ship idle/blink/talk frames only; `listening` and `thinking` have no
   artwork yet, and the watch falls back to idle for those two states.
+
+> ⭐ **Enjoying Hail Hermes?** Star this repo on GitHub to help other Hermes Desktop users discover it in the Marketplace.
 
 ## More from the InovinLabs Hermes Suite
 

@@ -68,6 +68,7 @@ The ultimate goal of the TeleMem project is to _use an agent's hindsight to impr
 ---
 
 ## 📢 Latest Updates
+- **[2026-12-15] 🎉 TeleMem [v1.11.0](https://github.com/TeleAI-UAGI/telemem/releases/tag/v1.11.0): `add()` now stores every round of a conversation, where earlier releases stored one memory per call. Each summary covers the whole round (the user turn and the replies to it). See the [changelog](CHANGELOG.md) for the migration note.**
 - **[2026-08-15] 🎉 TeleMem [v1.10.0](https://github.com/TeleAI-UAGI/telemem/releases/tag/v1.10.0) adds first-class [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) support: an opt-in Cordis/MCP patch starts TeleMem with `uvx`, registers all 8 memory tools under `mcp__telemem__*`, and securely forwards provider configuration. See the [MCP server docs](docs/MCP.md#deepseek-harness).**
 - **[2026-08-06] 🎉 TeleMem [v1.9.0](https://github.com/TeleAI-UAGI/telemem/releases/tag/v1.9.0) is on the latest MCP standard: migrated to the official [MCP Python SDK v2](https://github.com/modelcontextprotocol/python-sdk) (spec 2026-07-28) — all 8 tools now declare titles, behavior annotations, and structured output, while staying compatible with older MCP clients. See the [MCP server docs](docs/MCP.md).**
 - **[2026-07-11] 🎉 TeleMem [v1.8.0](https://github.com/TeleAI-UAGI/telemem/releases/tag/v1.8.0) — the "claims = contracts" release: character-memory extraction fix, `infer=False`/`prompt`/`memory_type` now fully honored, offline contract test suite, telemetry disabled by default, and a [multi-NPC demo](examples/multi_npc.py)!**
@@ -265,7 +266,7 @@ for hit in results["results"]:   # same result shape as mem0
     print(hit["memory"])
 ```
 
-`Memory()` uses the default provider settings inherited from `mem0ai`. To use the repository's local Qwen + FAISS configuration, load `config/config.yaml` explicitly:
+`Memory()` with no config uses OpenAI and needs `OPENAI_API_KEY`: `gpt-6-luna` writes the summaries and `text-embedding-3-small` the embeddings. To use the repository's local Qwen + FAISS configuration, load `config/config.yaml` explicitly:
 
 ```python
 from telemem.utils import load_config
@@ -300,11 +301,11 @@ memory = mem0.Memory(config=config)
 ```
 
 Key points for MiniMax usage:
-- **LLM**: `MiniMax-M3.1-Flash` (default) or `MiniMax-M3`, both with a 1,000,000-token context window and text/image/video input. Existing configs keep their explicit model IDs, including legacy and custom models.
+- **LLM**: `MiniMax-M3.1-Flash` (default), `MiniMax-M4`, or `MiniMax-M3`, all with a 1,000,000-token context window and text/image/video input. M4 is the flagship model and costs about five times as much per token as Flash ([pricing](https://platform.minimax.io/docs/pricing/overview)). Existing configs keep their explicit model IDs, including legacy and custom models.
 - **Regional endpoints**: use `https://api.minimax.io/v1` (global) or `https://api.minimax.cn/v1` (China) as `openai_base_url`; existing custom endpoint values are preserved.
-- **Thinking**: Flash always uses adaptive thinking, with `max` reasoning effort when omitted. The preset sets `is_reasoning_model: true` so mem0 forwards an optional `reasoning_effort` (`low`, `medium`, `high`, `xhigh`, or `max`) and omits its small default token cap. Flash rejects disabled thinking, `reasoning_effort="none"`, `service_tier`, and `reasoning_split=false`. See the [OpenAI-compatible API contract](https://platform.minimax.io/docs/api-reference/text-openai-api) for details.
+- **Thinking**: M4 and Flash always use adaptive thinking, with `max` reasoning effort when omitted. The preset sets `is_reasoning_model: true` so mem0 forwards an optional `reasoning_effort` (`low`, `medium`, `high`, `xhigh`, or `max`) and omits its small default token cap. M4 and Flash reject disabled thinking and `reasoning_effort="none"` and do not support `service_tier`; Flash also rejects `reasoning_split=false`. See the [OpenAI-compatible API contract](https://platform.minimax.io/docs/api-reference/text-openai-api) for details.
 - **Tool history**: when calling the LLM adapter directly, use mem0's `response_callback` to capture the complete SDK assistant message and append it with tool results on the next call. Preserve both `reasoning_content` and `tool_calls`; the adapter's simplified return value is not a complete assistant message.
-- **Temperature**: ignored by Flash and M3, which use a fixed value of 1.
+- **Temperature**: ignored by all three models, which use a fixed value of 1.
 - **Embeddings**: MiniMax does not provide a public embedding API; configure a separate embedder (e.g. `text-embedding-3-small`) in the `embedder` section
 
 ### More LLM Providers
@@ -316,7 +317,7 @@ TeleMem works with **any OpenAI-compatible endpoint**. Ready-to-use config examp
 | **Ollama** (fully local) | [`config.ollama.yaml`](config/config.ollama.yaml) | any local model (e.g. `qwen3:8b`) | `nomic-embed-text`, local | **No API key, no cloud** — everything runs on your machine |
 | **DeepSeek** | [`config.deepseek.yaml`](config/config.deepseek.yaml) | `deepseek-chat` / `deepseek-reasoner` | external (e.g. OpenAI) | `DEEPSEEK_API_KEY` + `OPENAI_API_KEY` |
 | **Moonshot (Kimi)** | [`config.moonshot.yaml`](config/config.moonshot.yaml) | `kimi-k2-0905-preview` | external (e.g. OpenAI) | `.cn` and `.ai` endpoints supported |
-| **MiniMax** | [`config.minimax.yaml`](config/config.minimax.yaml) | `MiniMax-M3.1-Flash` / `MiniMax-M3` | external (e.g. OpenAI) | see section above |
+| **MiniMax** | [`config.minimax.yaml`](config/config.minimax.yaml) | `MiniMax-M3.1-Flash` / `MiniMax-M4` / `MiniMax-M3` | external (e.g. OpenAI) | see section above |
 
 ```shell
 TELEMEM_CONFIG=config/config.ollama.yaml python examples/quickstart.py   # 100% local memory
@@ -402,14 +403,11 @@ def add(
 
 #### 🔁 Internal Workflow of `add()`
 
-1. **Message preprocessing**: Merge consecutive messages from the same speaker; normalize turn structure.
-2. **Multi-perspective summarization**:
-   - Global event summary
-   - Character 1’s perspective (actions, preferences, relationships)
-   - Character 2’s perspective
+1. **Round splitting**: The dialogue is split into rounds, each a user turn and the replies to it. Every round is ingested, so a list of N rounds costs about N summarization calls and N merge calls.
+2. **Summarization**: Each round is summarized with up to three earlier rounds as context: from the perspective of the character named by `user_id` (actions, preferences, relationships), or as a shared event when `user_id` is omitted. If the messages never mention the `user_id`, as in an ordinary user/assistant chat, `add()` takes the `user` speaker to be that character. `add_batch()` does both in one call: a pass for every listed character plus a shared `"events"` pass.
 3. **Vectorization & similarity search**: Generate embeddings and retrieve existing similar memories.
-4. **Batch processing**: When buffer threshold is reached, invoke LLM to **semantically merge** similar memories.
-5. **Persistence**: Dual-write to **FAISS (for retrieval)** and **JSON (for metadata)**.
+4. **Merging**: An LLM decides what to store against the similar memories. `add_batch()` buffers new memories and, when the buffer threshold is reached, **semantically merges** each cluster of similar ones.
+5. **Persistence**: Memories are written to the configured vector store (FAISS in the shipped configs), and each change is recorded in the history database.
 
 > 🎭 **Multi-character demo**: [examples/multi_npc.py](examples/multi_npc.py) runs five tavern
 > NPCs through one scene — a single `add_batch(scene, user_id=[...])` call gives each NPC a

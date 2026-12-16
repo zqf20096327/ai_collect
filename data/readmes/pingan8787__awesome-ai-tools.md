@@ -291,6 +291,7 @@ Add table-of-contents, search, bookmarks, and export to long AI chats. Browse an
 - [Prompt to Asset](https://github.com/MohamedAbdallah-14/prompt-to-asset) — MCP server that generates production-ready visual assets (app icons, favicons, OG images, logos, wordmarks) by routing requests across 30+ image generation models. Zero API key required for first run.
 - [Punch Needle Generator](https://www.punchneedle.co.il/en) — AI-powered punch needle embroidery pattern generator with color-coded yarn maps. Generates patterns from text prompts or image uploads, exports PDF/PNG/SVG.
 - [Veida AI](https://veida.ai/) — Unlimited free AI image generator. Sign in with Google to make pictures and edit your own photos on Veida AI Image v1 with no limit and no card.
+- [Raphael AI](https://raphael.app/) — Browser-based AI image and video generator supporting 32 languages with background removal, outpainting (uncrop), and image-to-image editing; free standard generation without sign-up.
 
 <a id="category-2"></a>
 ## ✍️ Writing
@@ -713,5 +714,4 @@ Add table-of-contents, search, bookmarks, and export to long AI chats. Browse an
 - [Variafy](https://www.variafy.com/) — Ask ChatGPT or Claude which Meta, Google and Amazon ads bring paying customers, using payments from your CRM.
 - [Xembly](https://www.xembly.com/) — An automated chief of staff to handle the tasks that slow you down. Work through the mundane. Focus on the meaning.
 - [Twig](https://www.twig.so/) — Twig is an AI assistant that resolves customer issues instantly, supporting both users and support agents 24/7.
-- [Overloop CLI](https://github.com/sortlist/overloop-cli) — AI-powered outbound engine. Source 450M+ contacts, launch email + LinkedIn campaigns, manage conversations. JSON output, agent-native. `npm i -g overloop-cli`
-- [Signals CLI](https://github.com/sortlist/signals-cli) — Intent signal monitoring. Track LinkedIn engagers
+- [Overloop CLI](https://github.com/sortlist/overloop-cli) — AI-powered outbound engine. Source 450M+ con

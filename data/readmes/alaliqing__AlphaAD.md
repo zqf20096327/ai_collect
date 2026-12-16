@@ -3,8 +3,8 @@
 # 🚗 AlphaAD · Autonomous Driving Research
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![Last Update](https://img.shields.io/badge/Last%20Updated-2026--12--14-blue)
-![Total Papers](https://img.shields.io/badge/Papers-1384-green)
+![Last Update](https://img.shields.io/badge/Last%20Updated-2026--12--15-blue)
+![Total Papers](https://img.shields.io/badge/Papers-1393-green)
 ![Auto Update](https://img.shields.io/badge/Auto--Update-Daily-brightgreen)
 
 **A daily, explainable research signal for autonomous driving.**<br>
@@ -20,20 +20,20 @@ Browse one primary topic per paper, then refine the signal with method and resou
 
 ## Browse by topic
 
-All 1384 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
+All 1393 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
 
 | Topic | Papers | Latest | Jump |
 |:--|--:|:--|:--|
-| Perception & Sensor Fusion | 219 | 2026-12-10 | [View papers](#category-perception-sensor-fusion) |
-| Prediction & World Models | 114 | 2026-12-10 | [View papers](#category-prediction-world-models) |
-| Planning & Decision-Making | 85 | 2026-12-09 | [View papers](#category-planning-decision-making) |
+| Perception & Sensor Fusion | 221 | 2026-12-14 | [View papers](#category-perception-sensor-fusion) |
+| Prediction & World Models | 114 | 2026-12-14 | [View papers](#category-prediction-world-models) |
+| Planning & Decision-Making | 87 | 2026-12-14 | [View papers](#category-planning-decision-making) |
 | Control & Vehicle Dynamics | 59 | 2026-12-09 | [View papers](#category-control-vehicle-dynamics) |
 | Mapping & Localization | 41 | 2026-12-10 | [View papers](#category-mapping-localization) |
-| End-to-End & VLA | 173 | 2026-12-10 | [View papers](#category-end-to-end-vla) |
-| Safety, Security & Verification | 196 | 2026-12-09 | [View papers](#category-safety-security-verification) |
-| Systems, Deployment & Connectivity | 148 | 2026-12-08 | [View papers](#category-systems-deployment-connectivity) |
-| Human Factors & Policy | 28 | 2026-12-01 | [View papers](#category-human-factors-policy) |
-| Cross-cutting / Other | 321 | 2026-12-11 | [View papers](#category-cross-cutting-other) |
+| End-to-End & VLA | 172 | 2026-12-14 | [View papers](#category-end-to-end-vla) |
+| Safety, Security & Verification | 196 | 2026-12-13 | [View papers](#category-safety-security-verification) |
+| Systems, Deployment & Connectivity | 151 | 2026-12-12 | [View papers](#category-systems-deployment-connectivity) |
+| Human Factors & Policy | 29 | 2026-12-13 | [View papers](#category-human-factors-policy) |
+| Cross-cutting / Other | 323 | 2026-12-14 | [View papers](#category-cross-cutting-other) |
 
 ---
 
@@ -45,25 +45,57 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 | Tag | Papers | Filter |
 |:--|--:|:--|
-| Dataset | 100 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Dataset) |
-| Benchmark | 98 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Benchmark) |
-| Simulation | 195 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Simulation) |
-| Synthetic Data | 26 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Synthetic+Data) |
-| Cooperative / V2X | 111 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Cooperative+%2F+V2X) |
-| VLA | 96 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=VLA) |
-| World Model | 129 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
+| Dataset | 102 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Dataset) |
+| Benchmark | 101 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Benchmark) |
+| Simulation | 200 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Simulation) |
+| Synthetic Data | 24 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Synthetic+Data) |
+| Cooperative / V2X | 114 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Cooperative+%2F+V2X) |
+| VLA | 95 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=VLA) |
+| World Model | 130 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
 | Reinforcement Learning | 133 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Reinforcement+Learning) |
 | Imitation Learning | 29 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Imitation+Learning) |
-| Hardware / Real-Time | 92 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Hardware+%2F+Real-Time) |
+| Hardware / Real-Time | 93 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Hardware+%2F+Real-Time) |
 | Survey | 26 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Survey) |
 | Explainability | 87 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Explainability) |
-| Human Interaction | 20 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Human+Interaction) |
+| Human Interaction | 21 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Human+Interaction) |
 
 ---
 
 <a id="category-perception-sensor-fusion"></a>
 
-## Perception & Sensor Fusion · 219 papers
+## Perception & Sensor Fusion · 221 papers
+
+<a id="paper-2612-22840"></a>
+
+### Reins: Agentic Autonomous Driving ![New](https://img.shields.io/badge/New-red)
+
+**Authors:** Ellington Kirby, Elias Ramzi, Éloi Zablocki, Monika Wysoczanska, Amaia Cardiel, et al.<br>
+**Published:** 2026-12-14<br>
+**Research tags:** Simulation<br>
+**Links:** [arXiv abstract](https://arxiv.org/abs/2612.22840) | [PDF](https://arxiv.org/pdf/2612.22840.pdf) | [↑ BackToTop](#browse-by-topic)
+
+**Abstract:** Agents autonomously write software and run experiments, yet struggle to drive, a skill most humans learn in hours. We show that with a simple harness and access to tools, they drive competitively...
+
+<a id="paper-2612-22124"></a>
+
+### A versatile meta-optical vision sensor for efficient perception ![New](https://img.shields.io/badge/New-red)
+
+**Authors:** Danlin Xu, Yuchen Ma, Haoyu Yue, Wenyang Hu, Guangzhou Geng, et al.<br>
+**Published:** 2026-12-14<br>
+**Research tags:** Hardware / Real-Time<br>
+**Links:** [arXiv abstract](https://arxiv.org/abs/2612.22124) | [PDF](https://arxiv.org/pdf/2612.22124.pdf) | [↑ BackToTop](#browse-by-topic)
+
+**Abstract:** Vision sensors for edge intelligence require fast, energy-efficient processing, yet electronic feature extraction consumes substantial computational resources. Optical front-end processing can...
+
+<a id="paper-2612-21626"></a>
+
+### RCGOcc: Scale-Adaptive Gaussian Splatting for Radar-Camera 3D Occupancy Prediction ![New](https://img.shields.io/badge/New-red)
+
+**Authors:** Geunju Baek, Geonho Bang, Dongyoung Lee, Eunho Lee, Wonjun Jeong, et al.<br>
+**Published:** 2026-12-14<br>
+**Links:** [arXiv abstract](https://arxiv.org/abs/2612.21626) | [PDF](https://arxiv.org/pdf/2612.21626.pdf) | [↑ BackToTop](#browse-by-topic)
+
+**Abstract:** Reliable 3D semantic occupancy prediction is essential for autonomous driving. Despite recent advances in camera-based methods, depth ambiguity and adverse imaging conditions remain challenging,...
 
 <a id="paper-2612-17894"></a>
 
@@ -108,7 +140,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2612-12175"></a>
 
-### Lane Detection and Tracking Datasets: Efficient Investigation and New Measurement by a Novel "Dataset Scenario Detector" Application ![New](https://img.shields.io/badge/New-red)
+### Lane Detection and Tracking Datasets: Efficient Investigation and New Measurement by a Novel "Dataset Scenario Detector" Application ![Recent](https://img.shields.io/badge/Recent-orange)
 
 **Authors:** Hossein Maghsoumi, Nasser Masoumi, Babak Nadjar Araabi<br>
 **Published:** 2026-12-07<br>
@@ -119,7 +151,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2612-11085"></a>
 
-### PRISM: Prompt-Queried Rotation-Equivariant Representations for Outdoor Point Cloud Registration under Large Rotations ![New](https://img.shields.io/badge/New-red)
+### PRISM: Prompt-Queried Rotation-Equivariant Representations for Outdoor Point Cloud Registration under Large Rotations ![Recent](https://img.shields.io/badge/Recent-orange)
 
 **Authors:** Guohao Peng, Yichen Zhou, Heshan Li, Zhipeng Gu, Yanpu Yun, et al.<br>
 **Published:** 2026-12-07<br>
@@ -129,7 +161,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2612-10540"></a>
 
-### X-MOS: A Heterogeneous Cross-LiDAR Generalization Framework for Moving Object Segmentation ![New](https://img.shields.io/badge/New-red)
+### X-MOS: A Heterogeneous Cross-LiDAR Generalization Framework for Moving Object Segmentation ![Recent](https://img.shields.io/badge/Recent-orange)
 
 **Authors:** Minjae Lee, Ilhwan Ha, Sang-Min Choi, Gun-Woo Kim, Suwon Lee<br>
 **Published:** 2026-12-07<br>
@@ -139,7 +171,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2612-10538"></a>
 
-### LoRa-MOS: Density-Decay-Robust LiDAR Moving Object Segmentation via Logarithmic Spatial Representation and Range-Balanced Learning ![New](https://img.shields.io/badge/New-red)
+### LoRa-MOS: Density-Decay-Robust LiDAR Moving Object Segmentation via Logarithmic Spatial Representation and Range-Balanced Learning ![Recent](https://img.shields.io/badge/Recent-orange)
 
 **Authors:** Minjae Lee, Jiho Bae, Jongmin Kim, Gun-Woo Kim, Suwon Lee<br>
 **Published:** 2026-12-07<br>
@@ -150,7 +182,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2612-12332"></a>
 
-### Scene-Level Conformal Guarantees for Bird's-Eye-View Object Detection with Per-Axis Uncertainty Scales ![New](https://img.shields.io/badge/New-red)
+### Scene-Level Conformal Guarantees for Bird's-Eye-View Object Detection with Per-Axis Uncertainty Scales ![Recent](https://img.shields.io/badge/Recent-orange)
 
 **Authors:** Mehak Saleem, Eunjeong Hyeon<br>
 **Published:** 2026-12-07<br>
@@ -1336,7 +1368,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2609-16919"></a>
 
-### NeuroSymbEAD: A Large Scale Neuro-Symbolic Caption Dataset for Omni-Directional Embodied Autonomous Driving ![Fresh](https://img.shields.io/badge/Fresh-yellow)
+### NeuroSymbEAD: A Large Scale Neuro-Symbolic Caption Dataset for Omni-Directional Embodied Autonomous Driving
 
 **Authors:** Muhammad Ahmed Ullah Khan, Mohammed Elamine, Sheikh Talha Uddin, Didier Stricker, Sk Aziz Ali, et al.<br>
 **Published:** 2026-09-15<br>
@@ -1347,7 +1379,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2609-16909"></a>
 
-### PiPS: Post-Hoc Prototypical Explanations for Interpretable Semantic Segmentation ![Fresh](https://img.shields.io/badge/Fresh-yellow)
+### PiPS: Post-Hoc Prototypical Explanations for Interpretable Semantic Segmentation
 
 **Authors:** Miłosz Adamczyk, Tymoteusz Zapala, Piotr Borycki, Przemysław Spurek<br>
 **Published:** 2026-09-15<br>
@@ -1609,36 +1641,4 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 **Authors:** Oleg Miroshnichenko<br>
 **Published:** 2026-08-22<br>
-**Links:** [arXiv abstract](https://arxiv.org/abs/2608.22023) | [PDF](https://arxiv.org/pdf/2608.22023.pdf) | [↑ BackToTop](#browse-by-topic)
-
-**Abstract:** Context-adaptive Kalman filters calibrate their noise covariance matrices Q and R from innovation residuals via online regression. When the underlying sensor or signal carries periodic structure --...
-
-<a id="paper-2608-21099"></a>
-
-### A2DINOv3: Rethinking Multi-Modal Object Detection via Socialized Collaboration
-
-**Authors:** Jiekang Feng, Zhihe Fan, Yunqi Zhu, Xinjie Yao, Yueying Zhang, et al.<br>
-**Published:** 2026-08-21<br>
-**Research tags:** Cooperative / V2X<br>
-**Links:** [arXiv abstract](https://arxiv.org/abs/2608.21099) | [PDF](https://arxiv.org/pdf/2608.21099.pdf) | [↑ BackToTop](#browse-by-topic)
-
-**Abstract:** Multi-modal object detection is essential for robust scene understanding in challenging conditions, including low-light and adverse environments. Recent vision foundation models (e.g., DINOv3) have...
-
-<a id="paper-2608-20874"></a>
-
-### Multi-Modal Traffic Sign Detection with Semantic Attributes for Autonomous Driving
-
-**Authors:** Meda Lazar, Sourab Sridhar, Shashwata Gupta, Alexandra Tripcea, Varun Ravi, et al.<br>
-**Published:** 2026-08-21<br>
-**Research tags:** Dataset<br>
-**Links:** [arXiv abstract](https://arxiv.org/abs/2608.20874) | [PDF](https://arxiv.org/pdf/2608.20874.pdf) | [↑ BackToTop](#browse-by-topic)
-
-**Abstract:** Reliable traffic sign detection is a prerequisite for the global deployment of autonomous driving systems, where regulatory compliance and road safety depend on perceiving signs correctly across...
-
-<a id="paper-2608-18715"></a>
-
-### The Impact of CutMix on Reliability and Robustness in Semantic Segmentation
-
-**Authors:** Steven Landgraf, Markus Ulrich<br>
-**Published:** 2026-08-19<br>
-**Links:** [arXiv abstract](https://arxiv.org/abs/2608.18715) | [PDF](https://arxiv.org/pdf/2608.18715.pdf) | [↑ BackToTop](#browse-by-to
+**Links:** [arXiv abstract](https://arxiv.org/abs/2608.22023) | [PDF](http

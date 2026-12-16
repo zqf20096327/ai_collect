@@ -30,6 +30,7 @@ Used as the definitive source in:
 
 | What | Date | Link |
 |------|------|------|
+| **Claude widgets** | December 15, 2026 | [iPhone widget builder skill](Anthropic/claude-code/skills/iphone-widget-builder/SKILL.md) · [Android](Anthropic/claude-code/skills/android-widget-builder/SKILL.md) |
 | **OpenAI API tools** | December 13, 2026 | [OpenAI API tool prompts and definitions](OpenAI/tools) · [Persistent reasoning](OpenAI/Codex/persistent-mode-api.md) |
 | **GPT-6.3 Astra (Codex)** | December 13, 2026 | [GPT-6.3-Astra Codex system prompt](OpenAI/Codex/gpt-6.3-astra.md) · [Persistent mode](OpenAI/Codex/persistent-mode.md) |
 | **GPT-6.2 Astra and Sol (Codex)** | December 13, 2026 | [GPT-6.2-Astra Codex system prompt](OpenAI/Codex/gpt-6.2-astra.md) · [Sol](OpenAI/Codex/gpt-6.2-sol.md) |
@@ -41,7 +42,6 @@ Used as the definitive source in:
 | **Kagi Quick Answer** | December 4, 2026 | [Kagi Quick Answer system prompt](Misc/kagi-quick-answer.md) |
 | **Claude Ship** | November 26, 2026 | [Ship](Anthropic/claude-code/skills/ship/SKILL.md) · [Steward](Anthropic/claude-code/skills/steward/SKILL.md) · [Claude Approvals](Anthropic/claude-code/skills/claude-approvals/SKILL.md) |
 | **Reasoning effort values** | November 23, 2026 | [Claude](Anthropic/reasoning-effort.md) · [GPT](OpenAI/reasoning-effort.md) · [Gemini](Google/reasoning-effort.md) |
-| **Claude API tools** | November 20, 2026 | [Claude API tool prompts and definitions](Anthropic/tools) |
 
 ---
 ## Anthropic — Claude
@@ -82,31 +82,31 @@ Used as the definitive source in:
 
 | Component | Prompt | Captured |
 |-----------|--------|----------|
-| **Claude Code** | [Claude Code system prompt (Fable 5.2)](Anthropic/claude-code/claude-code-fable-5.2.md) | December 12, 2026 |
+| **Claude Code** | [Claude Code system prompt (Fable 5.2)](Anthropic/claude-code/claude-code-fable-5.2.md) | December 15, 2026 |
 | **Claude Code Desktop** | [Claude Code desktop app system prompt (Fable 5.2)](Anthropic/claude-code/claude-code-desktop-fable-5.2.md) | November 18, 2026 |
 | **Claude Code on the web (cloud)** | [Claude Code on the web (cloud) system prompt (Fable 5.2)](Anthropic/claude-code/claude-code-cloud-fable-5.2.md) | November 14, 2026 |
-| **Claude Code -p mode** | [Claude Code headless system prompt (Fable 5.2)](Anthropic/claude-code/claude-code-headless-fable-5.2.md) | December 12, 2026 |
-| **Claude Code Mode** | [Claude Code Mode system prompt (Fable 5.2)](Anthropic/claude-code/claude-code-code-mode-fable-5.2.md) | December 12, 2026 |
-| **Opus 5.5** | [Claude Code system prompt (Opus 5.5)](Anthropic/claude-code/claude-code-opus-5.5.md) | December 12, 2026 |
-| **Sonnet 5.5** | [Claude Code system prompt (Sonnet 5.5)](Anthropic/claude-code/claude-code-sonnet-5.5.md) | December 12, 2026 |
-| **Haiku 5.5** | [Claude Code system prompt (Haiku 5.5)](Anthropic/claude-code/claude-code-haiku-5.5.md) | December 12, 2026 |
-| Skills & prompts | [Claude Code skills](Anthropic/claude-code/skills) · [Other prompts](Anthropic/claude-code/prompts) | December 13, 2026 |
-| Subagents | [Claude Code subagent system prompts](Anthropic/claude-code/agents) | December 12, 2026 |
+| **Claude Code -p mode** | [Claude Code headless system prompt (Fable 5.2)](Anthropic/claude-code/claude-code-headless-fable-5.2.md) | December 15, 2026 |
+| **Claude Code Mode** | [Claude Code Mode system prompt (Fable 5.2)](Anthropic/claude-code/claude-code-code-mode-fable-5.2.md) | December 15, 2026 |
+| **Opus 5.5** | [Claude Code system prompt (Opus 5.5)](Anthropic/claude-code/claude-code-opus-5.5.md) | December 15, 2026 |
+| **Sonnet 5.5** | [Claude Code system prompt (Sonnet 5.5)](Anthropic/claude-code/claude-code-sonnet-5.5.md) | December 15, 2026 |
+| **Haiku 5.5** | [Claude Code system prompt (Haiku 5.5)](Anthropic/claude-code/claude-code-haiku-5.5.md) | December 15, 2026 |
+| Skills & prompts | [Claude Code skills](Anthropic/claude-code/skills) · [Other prompts](Anthropic/claude-code/prompts) | December 15, 2026 |
+| Subagents | [Claude Code subagent system prompts](Anthropic/claude-code/agents) | December 15, 2026 |
 | Claude Code for VS Code | [VS Code extension context prompt](Anthropic/claude-code/claude-code-for-vs-code.md) | November 20, 2026 |
 
 <details><summary>More</summary>
 
 | Component | Prompt | Captured |
 |-----------|--------|----------|
-| Fable 5.1 | [Claude Code system prompt (Fable 5.1)](Anthropic/claude-code/claude-code-fable-5.1.md) | December 12, 2026 |
-| Opus 5 | [Claude Code system prompt (Opus 5)](Anthropic/claude-code/claude-code-opus-5.md) | December 12, 2026 |
-| Fable 5 | [Claude Code system prompt (Fable 5)](Anthropic/claude-code/claude-code-fable-5.md) | December 12, 2026 |
-| Opus 4.8 | [Claude Code system prompt (Opus 4.8)](Anthropic/claude-code/claude-code-opus-4.8.md) | December 12, 2026 |
-| Sonnet 5 | [Claude Code system prompt (Sonnet 5)](Anthropic/claude-code/claude-code-sonnet-5.md) | December 12, 2026 |
-| Opus 4.7 | [Claude Code system prompt (Opus 4.7)](Anthropic/claude-code/claude-code-opus-4.7.md) | December 12, 2026 |
-| Opus 4.6 | [Claude Code system prompt (Opus 4.6)](Anthropic/claude-code/claude-code-opus-4.6.md) | December 12, 2026 |
-| Sonnet 4.6 | [Claude Code system prompt (Sonnet 4.6)](Anthropic/claude-code/claude-code-sonnet-4.6.md) | December 12, 2026 |
-| Haiku 4.5 | [Claude Code system prompt (Haiku 4.5)](Anthropic/claude-code/claude-code-haiku-4.5.md) | December 12, 2026 |
+| Fable 5.1 | [Claude Code system prompt (Fable 5.1)](Anthropic/claude-code/claude-code-fable-5.1.md) | December 15, 2026 |
+| Opus 5 | [Claude Code system prompt (Opus 5)](Anthropic/claude-code/claude-code-opus-5.md) | December 15, 2026 |
+| Fable 5 | [Claude Code system prompt (Fable 5)](Anthropic/claude-code/claude-code-fable-5.md) | December 15, 2026 |
+| Opus 4.8 | [Claude Code system prompt (Opus 4.8)](Anthropic/claude-code/claude-code-opus-4.8.md) | December 15, 2026 |
+| Sonnet 5 | [Claude Code system prompt (Sonnet 5)](Anthropic/claude-code/claude-code-sonnet-5.md) | December 15, 2026 |
+| Opus 4.7 | [Claude Code system prompt (Opus 4.7)](Anthropic/claude-code/claude-code-opus-4.7.md) | December 15, 2026 |
+| Opus 4.6 | [Claude Code system prompt (Opus 4.6)](Anthropic/claude-code/claude-code-opus-4.6.md) | December 15, 2026 |
+| Sonnet 4.6 | [Claude Code system prompt (Sonnet 4.6)](Anthropic/claude-code/claude-code-sonnet-4.6.md) | December 15, 2026 |
+| Haiku 4.5 | [Claude Code system prompt (Haiku 4.5)](Anthropic/claude-code/claude-code-haiku-4.5.md) | December 15, 2026 |
 | Docs assistant | [docs.claude.com assistant instructions](Anthropic/claude-code/claude-code-docs-assistant.md) | June 3, 2026 |
 
 </details>
@@ -409,7 +409,7 @@ Used as the definitive source in:
 | Indus AI | [Indus AI system prompt](Misc/indus-ai.md) | April 8, 2026 |
 | Kagi Assistant | [Kagi assistant system prompt](Misc/kagi-assistant.md) · [July 2025](Misc/old/kagi-assistant.md) | October 29, 2026 |
 | Kagi Quick Answer | [Kagi Quick Answer system prompt](Misc/kagi-quick-answer.md) | December 4, 2026 |
-| Pi (Inflection) | [Pi system prompt](Pi/instructions.md) | July 16, 2026 |
+| Pi | [Pi system prompt](Pi/instructions.md) | July 16, 2026 |
 | Proton Lumo AI | [Proton Lumo AI system prompt](Misc/proton-lumo-ai.md) | August 26, 2025 |
 | Raycast AI | [Raycast AI system prompt](Misc/raycast-ai.md) | July 17, 2025 |
 | Sesame AI Maya & Miles | [Sesame AI Maya and Miles system prompts](Misc/sesame-ai-maya-miles.md) | November 14, 2026 |

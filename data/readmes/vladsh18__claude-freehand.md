@@ -10,7 +10,7 @@ Built for big projects and multi-agent setups.
 ![macOS | Linux](https://img.shields.io/badge/os-macOS%20%7C%20Linux-lightgrey)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 
-`9/9 tasks solved` · `3.2× fewer input tokens` · `46% less time` than a fresh Claude Code · [measured](#measured)
+`27/27 runs solved` · `2.5× fewer input tokens` · `28% less time` · `37% less cost` than a fresh Claude Code · [measured](#measured)
 
 </div>
 
@@ -29,7 +29,7 @@ Needs Claude Code signed in with Opus access, macOS or Linux with `git`, and Pyt
 ([details](docs/features.md#requirements-and-commands)).
 
 ```bash
-git clone https://github.com/VladShumlin/claude-freehand && cd claude-freehand && ./install.sh
+git clone https://github.com/vladsh18/claude-freehand && cd claude-freehand && ./install.sh
 ```
 
 ```bash
@@ -40,7 +40,7 @@ claude-freehand undo                              # put back what the last turn 
 ```
 
 When a run ends, it says what it cost against Claude Code, for example:
-`claude-freehand: $1.62, 11 min; ~52% cheaper and 13% faster than Claude Code (est.)`
+`claude-freehand: $1.62, 11 min; ~49% cheaper and 11% faster than Claude Code (est.)`
 
 ## What changes
 
@@ -60,9 +60,15 @@ Your `CLAUDE.md`, skills, settings, hooks and MCP servers carry over; plugins do
 ## Measured
 
 Twelve tasks from `evals/bench.py`, against fresh Claude Code and Claude Code with plugins: nine pass/fail with hidden
-graders, three scored on quality. Claude Opus 5.5, one run per task.
+graders, three scored on quality. Claude Opus 5.5, three runs per task. At the same pass rate as fresh Claude Code,
+claude-freehand read 2.5× fewer input tokens and took 28% less time and 37% less cost.
 
-<p align="center"><img src="docs/figures/bench.svg" alt="Over twelve tasks, input tokens: claude-freehand 1,722K, fresh Claude Code 5,532K, Claude Code with plugins 10,508K. Wall time: 1,260 s, 2,320 s, 2,644 s. Pass/fail tasks solved: 9, 8 and 9 of 9. Mean quality on the three graded tasks: 0.91, 0.89, 0.90" width="100%"></p>
+<p align="center"><img src="docs/figures/bench.svg" alt="Over twelve tasks, three runs each, per run: input tokens claude-freehand 1,885K, fresh Claude Code 4,782K, Claude Code with plugins 9,768K. Wall time: 1,153 s, 1,599 s, 2,588 s. API cost: $3.66, $5.77, $11.07. Pass/fail runs solved: 27, 27 and 26 of 27. Mean quality on the three graded tasks: 0.90, 0.91, 0.92" width="100%"></p>
+
+On larger tasks, up to a repository of about 530K tokens and five agents merging their branches, both solved each one,
+with claude-freehand reading 1.7× to 4.4× fewer input tokens (one or two runs each):
+
+<p align="center"><img src="docs/figures/scale.svg" alt="Larger tasks, claude-freehand against fresh Claude Code, both solved all: seam (57 files): input tokens 60K against 266K, cost $0.24 against $0.38; backlog (46 files, 15 items): 98K against 374K, $0.39 against $0.58; sprawl (a ~530K-token repo, mean of 2 runs): 333K against 934K, $0.60 against $0.89; seam_split (five agents, a ~530K-token repo): 1,624K against 2,685K, $2.22 against $2.36. One or two runs each" width="100%"></p>
 
 Per task results and the behaviour evals are in [Features](docs/features.md#measured).
 
@@ -79,6 +85,7 @@ scripts in files.
 - [Features](docs/features.md): the meter, handoff, workers, undo, MCP, results, questions, limits
 - [Using it on a project](docs/using-on-a-project.md): what carries over, UI checks, wikis, workers
 - [How it works](docs/how-it-works.md): every flag, one turn, the evals
+- [Changelog](CHANGELOG.md)
 - [Contributing](CONTRIBUTING.md)
 
 MIT, see [LICENSE](LICENSE). Parts adapted from Freehand (MIT, Microsoft): [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

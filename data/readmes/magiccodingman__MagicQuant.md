@@ -31,6 +31,7 @@ A model is not equally sensitive to compression everywhere. Two GGUFs with a sim
 | Preserve a carefully optimized representation | Opt in to exact tensor freezing for supported prepared GGUFs, while still optimizing eligible tensors in partially frozen groups. |
 | Target an aggressive compression region | Choose a discovery anchor and independently configure the maximum ordinary candidate bit family. |
 | Quantize a related fine-tune | Clone a published tensor recipe set onto compatible source weights and benchmark the results locally. |
+| Avoid rebuilding the same weights for every experiment | [Tensor graphing](wiki/docs/Tensor-Graphing.md) reuses exact encodings and can evaluate eligible recipes without a temporary full GGUF. |
 | Understand and reproduce the result | Export model cards, measured outcomes, exact maps and manifests; reuse compatible measurement evidence. |
 
 MagicQuant is not another inference runtime or a guarantee that every model can be made smaller without a loss of capability. It is a tool for **discovering, measuring and sharing better numerical trade-offs** on the models and toolchains it supports.
@@ -130,6 +131,11 @@ Update with `dotnet tool update --global MagicQuant`. Pin a package version with
 
 Use the full pipeline when you want to learn a model's own trade-offs. Standard llama.cpp recipes are available as starting points; optional compatible external recipes (Unsloth is the maintainer's recommended starting point) broaden the search. [Commands](https://github.com/magiccodingman/MagicQuant/blob/main/docs/commands.md) · [External-provider example](https://github.com/magiccodingman/MagicQuant/blob/main/examples/pipeline-external.yaml).
 
+To measure a discovery run, enable [pipeline tracing](docs/commands.md#opt-in-pipeline-performance-tracing).
+The throughput report separates fresh evaluations from reused results and
+shows how much time evaluators spend loaded or running. Independent
+same-GPU evaluation in the current release requires a matching [device receipt](docs/configuration.md); resource-based admission without research receipts is the intended replacement.
+
 ### Clone an existing release onto compatible weights
 
 Reuse a published manifest rather than repeating full discovery. Configure the target model and run:
@@ -157,6 +163,20 @@ discovery:
 
 These are independent opt-ins; the normal model directory and architecture configuration are still required. Q8 remains the default discovery anchor. A family ceiling limits nominal recipes, not every tensor's actual type. The prepared source remains the production evaluation reference. Arbitrary native-map anchors, independent primary optimization references and mixed-source weight transplantation are not supported production workflows in this version. [Prepared-source and anchor configuration](https://github.com/magiccodingman/MagicQuant/blob/main/docs/configuration.md#discovery-anchor-and-prepared-gguf-source).
 
+**Publishing a precision-optimized source?** Use the recommended **QO (Quantization-Optimized)** release designation, for example `Qwen4-35B-A3B-MagicQuant-QO-NVFP4-GGUF`, when preserving designated optimized source tensors and discovering additional compression in the eligible remainder. See the [release naming convention](docs/manifests-and-cloning.md#recommended-release-naming).
+
+### Qualify a component independently
+
+Some architectures store a large component separately from the GPU weights. Qwen4 Engram is the first research case. The bounded workflow measures whether a component can be compressed within a strict fidelity envelope, then reuses the exact qualified bytes when comparing the surrounding weights. It reports component bytes, remaining model bytes, total download size, and runtime memory separately. The draft implementation supports bounded rehearsals and source-bound cloning. A recipe learned from another publisher keeps its original record, then uses the same qualified component as other baselines in the comparison. To retain authoritative weights, specify exact source tensor names, even when other tensors share their precision. [Independent components and resource-aware discovery](wiki/qualified-components.md).
+
+### Tensor graphing: reuse the weights, not just the recipe
+
+If a candidate changes one group in a 30 GB model, why write another 30 GB file just to test it? MagicQuant can index the source in place, retain verified tensor encodings, and compose new recipes from those exact bytes. The construction design reuses existing encodings, generates missing ones and retains unique payloads so later candidates need less work. Selected loading avoids temporary full GGUFs; ordinary assembly remains available when needed. The general-purpose integration is in progress; see the configuration reference for current release restrictions. Finalists still receive independent measurements, and the published models remain ordinary GGUFs.
+
+In a matched LFM3 rehearsal, graph-first discovery reduced full native build requests from 25 to 5 while retaining the same measured frontier and curated survivors. Fresh-score lifecycle time did not improve in that initial comparison; later preparation and scheduling research targeted the remaining bottlenecks.
+
+[Learn how tensor graphing works](wiki/docs/Tensor-Graphing.md) · [Configure graphing](docs/configuration.md#tensor-graphing) · [Research and measured results](docs/research/tensor-graphing.md)
+
 ## Documentation: start simple, go as deep as you like
 
 | I want to… | Start here |
@@ -164,6 +184,7 @@ These are independent opt-ins; the normal model directory and architecture confi
 | Understand MagicQuant without reading research papers | [Plain-English guide](https://github.com/magiccodingman/MagicQuant/blob/main/docs/understanding-magicquant.md) |
 | Download a model or see measured comparisons | [Hugging Face collection](https://huggingface.co/collections/magiccodingman/magic-quant) · [Model showcase](https://github.com/magiccodingman/MagicQuant/blob/main/wiki/showcase.md) |
 | Run, configure or publish my own quantizations | [Application guides](https://github.com/magiccodingman/MagicQuant/blob/main/docs/index.md) |
+| Learn how MagicQuant avoids redundant model builds | [Tensor graphing](wiki/docs/Tensor-Graphing.md) |
 | Understand prediction, selection and evidence | [Technical and research wiki](https://github.com/magiccodingman/MagicQuant/blob/main/wiki/index.md) |
 | Inspect exact experiments, failures and limitations | [Research campaigns and ledger](https://github.com/magiccodingman/MagicQuant/blob/main/docs/research/README.md) |
 | Extend the engine | [Architecture](https://github.com/magiccodingman/MagicQuant/blob/main/docs/architecture.md) · [Contributor guide](https://github.com/magiccodingman/MagicQuant/blob/main/CONTRIBUTING.md) |

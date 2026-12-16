@@ -79,7 +79,8 @@ Plugins can draw live views inside tool calls, in any language. [This one](examp
 - Compaction shown in the transcript with token counts and the summary.
 - Command output streams into the transcript while it runs; the log button opens the full output, live or once the command ends, even past pi's 2,000-line cut.
 - Nine built-in theme palettes with light and dark variants, plus your own themes (six colors are enough) and Zed themes.
-- The interface in English, Simplified Chinese, Ukrainian, Belarusian, Polish and Russian. It follows the system language, and a text file adds a language of your own; see [docs/LANGUAGES.md](docs/LANGUAGES.md).
+- Scrollbars in the chat, the sidebar, Settings and the panels: drag the thumb, or click the track to jump there. They follow the system by default (on macOS they show while scrolling unless System Settings says otherwise); Settings can make them always or never visible.
+- The interface in English, Simplified Chinese, Ukrainian, Belarusian, Polish, Russian, German, Spanish, French and Brazilian Portuguese. It follows the system language, and a text file adds a language of your own; see [docs/LANGUAGES.md](docs/LANGUAGES.md).
 - Sessions can be renamed, hidden, closed (⌘W stops their pi, the session stays) or deleted (to the Trash).
 - Updates for pi and its extensions next to the pi version, with versions and whether this app supports the new pi. Applied with pi's own `pi update`, only when you click.
 
@@ -115,10 +116,11 @@ On Linux and Windows `⌘` is `Ctrl` and `⌥` is `Alt`, with one exception: com
 ```jsonc
 {
   "theme": "system",              // or "Nord", "system:nord", "Ayu Dark", or a custom theme
-  "language": "system",           // or "en", "zh-CN", "uk", "be", "pl", "ru", or your own
+  "language": "system",           // or "en", "zh-CN", "uk", "be", "pl", "ru", "de", "es", "fr", "pt-BR", or your own
   "ui_font_family": ".SystemUIFont",
   "agent_font_size": 14,          // messages and answers
   "content_max_width": 820,       // widest the chat column gets, in pixels, or "full"
+  "scrollbar": "system",          // "system" (macOS: as in System Settings; Windows, Linux: shown), "always", "never"
   "buffer_font_family": "JetBrains Mono NL",  // code; bundled with the app
   "buffer_font_size": 12,
   "pi_setups": [                  // optional, see below
@@ -181,7 +183,7 @@ A theme is a JSON file in the `themes` folder next to `settings.json`; "New them
 
 ### Languages
 
-**Settings → Language** switches between English, Simplified Chinese, Ukrainian, Belarusian, Polish and Russian, or follows the system. What pi and the model write stays as it is.
+**Settings → Language** switches between English, Simplified Chinese, Ukrainian, Belarusian, Polish, Russian, German, Spanish, French and Brazilian Portuguese, or follows the system. What pi and the model write stays as it is.
 
 A language is a [Fluent](https://projectfluent.org) text file. "New language" on the Settings page writes one with the English texts into the `languages` folder next to `settings.json` and opens it; a file named after a built-in language (`ru.ftl`) changes single texts of it. Changes apply on save. [docs/LANGUAGES.md](docs/LANGUAGES.md) has the details, and how to send a translation.
 
@@ -200,6 +202,7 @@ The Linux app is the same code as the Mac app. What differs:
 - Shortcuts use `Ctrl` (see [Keys](#keys)); text fields follow the usual Linux keys (`Ctrl+←/→` by word, `Home`/`End`, `Ctrl+Backspace`).
 - Settings, projects and plugins live in `~/.config/pi-gpui` (or `$XDG_CONFIG_HOME/pi-gpui`).
 - Deleted sessions go to the Trash through `gio`, `kioclient` or `trash-put`; without any of them nothing is deleted.
+- Pasting files copied in a file manager needs `wl-clipboard` (`wl-paste`) on Wayland or `xclip` on X11; without them only text and images paste.
 - Only one app runs per user: starting `pi-gpui` again, with a folder or a `pi-gpui://` link, hands it to the running app.
 - A copy that was not installed into a `pi-gpui.app` folder (a distro package, a `cargo build`) does not update itself.
 

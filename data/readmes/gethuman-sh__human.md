@@ -161,6 +161,7 @@ human jira issue edit KAN-1 --title "New title"
 human jira issue comment add KAN-1 "Shipped"
 
 human bug create "Login button does nothing on Safari"       # file a bug auto-scoped to the configured PM group (bug-typed; needs the daemon)
+human bug create "Lost update on save" --scan findbugs --finding "store/save.go::Store.Save::concurrency"  # a scan finding: filed once, skipped while its ticket is open or after it was declined
 human security create "Auth token leaks in error logs"       # file a security ticket on the configured PM group (needs the daemon)
 
 human pr create --head fix-login --title "Fix login" --body "Closes #42"  # open a PR; forge + repo derived from the git origin remote
@@ -316,7 +317,9 @@ This writes skill and agent files to `.claude/` in the current directory. Re-run
 | `/human-review` | Diffs the current branch against acceptance criteria |
 | `/human-findbugs` | Multi-agent pipeline to find logic errors, race conditions, and security issues |
 | `/human-security` | Deep security audit with attack chain analysis and OWASP Top 10 coverage |
-| `/human-gardening` | Multi-agent pipeline for codebase health analysis, refactoring triage, and automated fixes |
+| `/human-gardening` | Multi-agent pipeline for codebase health analysis, refactoring triage, and automated fixes. Scheduled with `scans: gardening:`, it files one ticket per finding, each fixed by `/human-refactor` |
+| `/human-refactor` | Applies one refactoring from a gardening ticket behind a behaviour-preservation proof: tests pinning today's behaviour committed first, the gate green before and after, the pinning tests untouched, coverage of the touched lines not lower. Only a proven refactoring goes to review |
+| `/human-deps` | Finds vulnerable and outdated dependencies in every manager the project uses, in any language, and commits the upgrades the project's own gate accepts. Fresh releases wait out a 7-day cooldown, breaking changes get a bounded migration attempt, and refused upgrades go to the fix pipeline. Scheduled with `scans: deps:`, it files one ticket per run whose fix run lands the upgrades through review and a pull request |
 | `/human-features` | Generate `FEATURE.json` — a grouped, human-readable map of what the codebase can do, with per-feature tickets and recent-change markers |
 | `/human-mockups` | Create annotated static HTML mockups exploring N distinct UI options for a feature, matched to the project's real look; iterate any option into variation groups (`--variation`) and mark a winner the board hands to planning/execution |
 

@@ -388,13 +388,16 @@ feature ([`TranscribeCpp` template](docs/sdk/MODEL_METADATA.md#transcribecpp)).
 
 | Model | Registry IDs | Highlights |
 |-------|--------------|------------|
-| **Phonon 31M** · Gradium | [`phonon-31m-en`](https://www.xybrid.ai/models/phonon-31m-en) | English, streaming, 38 voices; Android arm64 in the Kotlin and React Native SDKs |
+| **Phonon 31M** · Gradium | [`phonon-31m-en`](https://www.xybrid.ai/models/phonon-31m-en) | English, streaming, 38 voices; Android arm64 in the Kotlin and React Native SDKs; iOS in the Swift and React Native SDKs from 0.24.0 |
 | **Kokoro 82M** · hexgrad | [`kokoro-82m`](https://www.xybrid.ai/models/kokoro-82m) | 24 American and British English voices; all platforms |
 | **NeuTTS Nano / Air** · Neuphonic | [`neutts-nano-q4`](https://www.xybrid.ai/models/neutts-nano-q4) · [`neutts-air-q4`](https://www.xybrid.ai/models/neutts-air-q4) | 120M and about 500M parameters; English, 6 and 2 preset voices |
+| **Phonon 13.3M / 6.8M / 4.5M** · Gradium | [`phonon-13.3m-en`](docs/sdk/PHONON.md#the-non-commercial-checkpoints) · [`phonon-6.8m-en`](docs/sdk/PHONON.md#the-non-commercial-checkpoints) · [`phonon-4.5m-en-9voices`](docs/sdk/PHONON.md#the-non-commercial-checkpoints) | **Non-commercial use only** (CC BY-NC 4.0); English, streaming, 38 voices (4.5M: 9 built-in voices); Android arm64 in the Kotlin and React Native SDKs; not in the registry yet |
 
 Xybrid worked with Gradium to bring Phonon text-to-speech to Android. `phonon-31m-en` runs
-on-device in Kotlin and React Native apps on arm64 devices with Android 10 or later. The
-[Phonon guide](docs/sdk/PHONON.md) covers voices, streaming, and custom builds for macOS and Linux.
+on-device in Kotlin and React Native apps on arm64 devices with Android 10 or later. From 0.24.0,
+it also runs in Swift and React Native apps on iOS devices and the arm64 iOS Simulator. The
+[Phonon guide](docs/sdk/PHONON.md) covers voices, streaming, the engine notices an iOS app must
+ship, and custom builds for macOS and Linux.
 
 ### Bring your own model
 

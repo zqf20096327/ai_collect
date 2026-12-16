@@ -1,0 +1,104 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/deepvariance/tensorfactory-integrations/main/assets/banner-dark.png">
+    <img src="https://raw.githubusercontent.com/deepvariance/tensorfactory-integrations/main/assets/banner.png" alt="TensorFactory" width="400">
+  </picture>
+</p>
+
+<p align="center"><strong>Use TensorFactory models in your coding tools. One command sets them up.</strong></p>
+
+<p align="center">TensorFactory serves open models such as DeepSeek, Qwen, Kimi and GLM behind an OpenAI-compatible
+endpoint. This repo connects that endpoint to the tools you already use.</p>
+
+<p align="center">
+  <a href="https://github.com/deepvariance/tensorfactory-integrations/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/deepvariance/tensorfactory-integrations/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/deepvariance/tensorfactory-integrations/main/assets/demo.gif" alt="The setup command finds the coding tools on a computer, signs in, sets each one up, then shows their status" width="820">
+</p>
+
+```sh
+curl -fsSL https://tensorfactory.ai/install.sh | sh
+```
+
+With Node: `npx tensorfactory`.
+
+It finds your coding tools, signs you in, and sets each one up with a TensorFactory model. Every file it changes is
+backed up first. [All options](docs/install.md)
+
+It edits your tools' config files and saves a key file, so read it before you run it: [install.sh](install.sh). Or
+take a pinned copy from a [release](https://github.com/deepvariance/tensorfactory-integrations/releases), check it,
+read it, then run it:
+
+```sh
+curl -fsSLO https://github.com/deepvariance/tensorfactory-integrations/releases/download/v0.3.1/install.sh
+curl -fsSLO https://github.com/deepvariance/tensorfactory-integrations/releases/download/v0.3.1/SHA256SUMS
+shasum -a 256 -c SHA256SUMS   # on Linux: sha256sum -c SHA256SUMS
+less install.sh
+sh install.sh
+```
+
+Runs on macOS and Linux. It needs a POSIX shell, so on Windows use WSL or Git Bash. We have not tested either.
+
+## Works with
+
+<table>
+  <tr>
+    <td align="center" width="120"><a href="agents/opencode/"><img src="https://raw.githubusercontent.com/deepvariance/tensorfactory-integrations/main/assets/logos/opencode.png" alt="" height="36"><br>OpenCode</a></td>
+    <td align="center" width="120"><a href="agents/cline/"><img src="https://raw.githubusercontent.com/deepvariance/tensorfactory-integrations/main/assets/logos/cline.png" alt="" height="36"><br>Cline</a></td>
+    <td align="center" width="120"><a href="agents/kilo/"><img src="https://raw.githubusercontent.com/deepvariance/tensorfactory-integrations/main/assets/logos/kilo.png" alt="" height="36"><br>Kilo Code</a></td>
+    <td align="center" width="120"><a href="agents/goose/"><img src="https://raw.githubusercontent.com/deepvariance/tensorfactory-integrations/main/assets/logos/goose.png" alt="" height="36"><br>Goose</a></td>
+    <td align="center" width="120"><a href="agents/aider/"><img src="https://raw.githubusercontent.com/deepvariance/tensorfactory-integrations/main/assets/logos/aider.png" alt="" height="36"><br>Aider</a></td>
+  </tr>
+  <tr>
+    <td align="center" width="120"><a href="agents/pi/"><img src="https://raw.githubusercontent.com/deepvariance/tensorfactory-integrations/main/assets/logos/pi.png" alt="" height="36"><br>Pi</a></td>
+    <td align="center" width="120"><a href="agents/qwen/"><img src="https://raw.githubusercontent.com/deepvariance/tensorfactory-integrations/main/assets/logos/qwen.png" alt="" height="36"><br>Qwen Code</a></td>
+    <td align="center" width="120"><a href="agents/crush/"><img src="https://raw.githubusercontent.com/deepvariance/tensorfactory-integrations/main/assets/logos/crush.png" alt="" height="36"><br>Crush</a></td>
+    <td align="center" width="120"><a href="agents/interpreter/">Open Interpreter</a></td>
+    <td align="center" width="120"><a href="docs/vscode.md"><img src="https://raw.githubusercontent.com/deepvariance/tensorfactory-integrations/main/assets/logos/vscode.png" alt="" height="36"><br>VS Code</a></td>
+  </tr>
+</table>
+
+Each coding agent above has a recorded test run ([what that covers](GUIDES.md#what-verified-means)); for Cline and
+Kilo Code the record does not say whether the extension or the CLI ran. VS Code has its own setup:
+`npx @tensorfactory/vscode`. Guides for 12 more coding agents (Zed and Codex CLI among them, which `install.sh` can set
+up), 10 SDKs and 6 chat apps are in [GUIDES.md](GUIDES.md); none of those has a test run yet.
+
+## Your API key
+
+Sign in with your browser during setup, or make a key on the [API keys page](https://tensorfactory.ai/settings/keys)
+and paste it. It is saved in `~/.config/tensorfactory/api_key`, readable only by you.
+
+## Check or undo
+
+Run the same command with `sh -s -- doctor` at the end to check every setup and repair it, or `sh -s -- uninstall` to
+put every file back the way it was.
+
+## Sandboxes
+
+A sandbox is an isolated microVM with its own kernel and OpenCode inside, set up to use TensorFactory models.
+Outbound traffic is blocked except TensorFactory's API and the hosts you allow, and the sandbox never holds your API
+key. In our tests a sandbox was ready in under 2 seconds (size M). You pay for the time it runs, and a stopped sandbox
+is not charged. Sandboxes are not open to every account yet.
+
+The commands come with the npm package (`npm install -g tensorfactory`), under the short name `tf`:
+
+```sh
+tf sandbox create --size m --allow pypi.org     # prints its id, price an hour and start time
+tf sandbox exec sbx_... -- uname -a              # exits with the command's exit code
+tf sandbox run sbx_... "Review the code in /workspace"
+tf sandbox stop sbx_...                          # resume it later with: tf sandbox resume sbx_...
+tf sandbox rm sbx_...
+```
+
+`tf` is also a common alias for Terraform. If yours is taken, `tensorfactory sandbox` is the same command.
+`tf sandbox --help` lists every option. The sandbox commands need only Node and are tested on Windows in CI. The
+[sandbox guide](https://tensorfactory.ai/docs/guides/sandboxes/) has sizes, prices and limits.
+
+## Help
+
+[Report a bug or ask a question](https://github.com/deepvariance/tensorfactory-integrations/issues),
+[report a security issue privately](SECURITY.md), read the [TensorFactory docs](https://tensorfactory.ai/docs), or
+[contribute](CONTRIBUTING.md). MIT licensed.

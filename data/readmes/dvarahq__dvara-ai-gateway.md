@@ -157,13 +157,19 @@ gateway key.
 - **Videos**: `/v1/videos` jobs on OpenAI and Azure OpenAI (Sora): start, check, download, list and delete, after the same policy, PII and guardrail checks as a chat call. A job is visible only to the workspace that started it, is metered once in seconds of video when it completes, and its audit record carries a SHA-256 of the starting image and of the downloaded content, never the video. In `/v1/models`, a video model carries `supports_video_generation: true`.
 - **Anthropic Messages, OpenAI Responses and Gemini `generateContent` APIs**, so Claude Code, Codex CLI and Gemini CLI can point at the gateway.
 - **Cursor** (preview), **Batch** and an in-memory **response cache**.
-- **Images**: `POST /v1/images/generations`, `/v1/images/edits` and `/v1/images/variations` on OpenAI and Azure OpenAI (gpt-image and DALL·E; variations are DALL·E 2 on OpenAI only), after the same policy, PII and guardrail checks as a chat call; an uploaded image is checked as an image part, as in a vision chat. Each call is metered as images, by size and quality, and its audit record carries a SHA-256 of each image sent and returned, never the image. In `/v1/models`, an image model carries `supports_image_generation: true`.
+- **Images**: `POST /v1/images/generations`, `/v1/images/edits` and `/v1/images/variations` on OpenAI and Azure OpenAI (gpt-image and DALL·E; variations are DALL·E 2 on OpenAI only), after the same policy, PII and guardrail checks as a chat call; an uploaded image is checked as an image part, as in a vision chat. Each call is metered as images, by size and quality, and its audit record carries a SHA-256 of each image sent and returned, never the image. In `/v1/models`, an image model carries `supports_image_generation: true`, and `supports_image_edit: true` or `supports_image_variation: true` where it takes those calls.
 - **Speech**: `POST /v1/audio/speech` on OpenAI, Azure OpenAI and ElevenLabs. The text goes through the same policy,
   PII and guardrail checks as chat, the audio streams back as it is made, and the call is metered in characters.
 - **Web search**: `POST /v1/search` on Tavily and Perplexity. The query goes through the same policy, PII and guardrail
   checks as chat, and every title, snippet and answer through the output checks, so a page that carries an injection
   is caught. Results are held to the domain lists, the gateway's own (`dvara.llm-gateway.search.*`) narrowed by the
   call's, and each call is metered as one search.
+- **OCR**: `POST /v1/ocr` on Mistral OCR, in the shape of Mistral's OCR API. A PDF, another document or an image,
+  named by a URL, a `data:` URL or a provider file id, comes back as markdown page by page. The call goes through the
+  same policy and budget checks as chat, the text read through the output checks, and it is metered in pages: the
+  pages a request names are planned before the call. Its audit record carries a SHA-256 of how the document was
+  named, never its text. In `/v1/models`, an OCR model carries `supports_ocr: true`. Structured annotations
+  (`document_annotation_format`, `bbox_annotation_format`) are refused with `400`.
 
 **Operations**
 - **One file**, `gateway.yaml`, with `${VAR}` from the environment, so no secret is written to disk.
@@ -228,7 +234,12 @@ providers:
       mode: managed-identity      # or workload-identity, client-secret
       client_id: ""               # a user-assigned identity, or the application for the other two modes
       tenant_id: ""               # workload-identity and client-secret
+      client_secret: ""           # client-secret only: plain or ENC(...)
 ```
+
+In client-secret mode the secret comes from `entra.client_secret` in gateway.yaml or the
+`AZURE_OPENAI_ENTRA_CLIENT_SECRET` environment variable (`AZURE_AI_ENTRA_CLIENT_SECRET` for Azure AI Foundry), or from
+a vault under `provider.azure-openai.client-secret`. It is never logged.
 
 Azure AI Foundry serves the models deployed in a Foundry resource (Mistral, Llama, DeepSeek, Phi, Cohere and others)
 from one endpoint, `https://<resource>.services.ai.azure.com/models`. Ask for a model as `azure-ai/<deployment>`, the
@@ -372,7 +383,7 @@ providers:
 <dependency>
   <groupId>com.dvarahq</groupId>
   <artifactId>dvara-spring-boot-starter</artifactId>
-  <version>1.37.0</version>
+  <version>1.40.0</version>
 </dependency>
 ```
 

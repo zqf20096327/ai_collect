@@ -290,7 +290,7 @@ ay read <keyword>                      # same, with pagination (--last/--range/â
                                        #   ay read <keyword> paginates the rendered log
 ay send <keyword> "next: run tests"    # append a prompt to that agent's stdin
 ay send <keyword> "" --code=ctrl-c     # send a Ctrl+C
-ay attach <keyword>                    # interactive attach (detach: Ctrl-\)
+ay attach <keyword...>                 # interactive attach (detach: Ctrl-\)
 ay stop <keyword>                      # graceful shutdown (claude/codex: /exit)
 ```
 
@@ -442,6 +442,37 @@ ay share rotate --join    # a new join secret, so a new room too: every viewer l
 
 Only a room's owner can rotate its room; a member host can still rotate its own
 serve token.
+
+### Remote MCP for cloud agents (`ay share mcp`, `ay serve --mcp`)
+
+Cloud agents (ChatGPT, Claude, hosted assistants) can't join a WebRTC room, but
+they speak remote MCP over HTTPS. `https://agent-yes.com/mcp` is a remote MCP
+server (Streamable HTTP + OAuth 2.1) that relays tool calls to your own
+machines. Each machine dials **out** to agent-yes.com over one WebSocket, so it
+works behind NAT with no public IP, port forwarding, or VPN.
+
+```bash
+ay share mcp login          # once per machine: approve it in the browser with your Google account
+ay serve --mcp        # keep the relay running (or: ay serve install --mcp)
+```
+
+Then add `https://agent-yes.com/mcp` as a remote MCP server (a "connector") in
+your MCP client and sign in with the same Google account. The client gets
+`ay_ls`, `ay_status`, `ay_tail`, `ay_send` and `ay_spawn` across your connected
+machines.
+
+- Only Google-signed-in accounts can relay: the machine needs a device token
+  that the signed-in owner approved, and every MCP client needs an OAuth token
+  the owner granted on a consent page. Each account only ever reaches its own
+  machines.
+- At the consent page you can grant read-only access (`ay:read`: list and read
+  agents) or also `ay:write` (send messages, start agents).
+  `ay serve --mcp --mcp-read-only` makes one machine refuse writes regardless.
+- `ay share mcp status` shows the account and device; `ay share mcp logout` revokes this
+  machine's token at once. `https://agent-yes.com/auth/mcp` lists your machines
+  and connected MCP clients and disconnects any of them.
+
+See [docs/remote-mcp.md](docs/remote-mcp.md) for the protocol and security model.
 
 ### Recurring reminders (`ay cron`)
 

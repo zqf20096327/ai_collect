@@ -7,9 +7,7 @@
   <a href="https://www.aeon.fun/connect"><img src="../docs/assets/btn-run.svg" alt="Run now: start your Diel Cloud agent in the browser" height="34" align="absmiddle"></a>&nbsp;&nbsp;
   <a href="https://github.com/aeonfun/diel-cloud/stargazers"><img src="../docs/assets/btn-star.svg" alt="Star Diel Cloud on GitHub" height="34" align="absmiddle"></a>&nbsp;&nbsp;
   <a href="https://www.aeon.fun"><img src="../docs/assets/btn-site.svg" alt="aeon.fun" height="34" align="absmiddle"></a>&nbsp;&nbsp;
-  <a href="https://www.aeon.fun/docs"><img src="../docs/assets/btn-docs.svg" alt="Diel Cloud docs" height="34" align="absmiddle"></a>&nbsp;&nbsp;
-  <a href="https://x.com/aeonframework"><img src="../docs/assets/btn-x.svg" alt="@aeonframework on X" height="34" align="absmiddle"></a>&nbsp;&nbsp;
-  <a href="https://bankr.bot/discover/0xbf8e8f0e8866a7052f948c16508644347c57aba3"><img src="../docs/assets/btn-bankr.svg" alt="$AEON on Bankr" height="34" align="absmiddle"></a>
+  <a href="https://x.com/aeonframework"><img src="../docs/assets/btn-x.svg" alt="@aeonframework on X" height="34" align="absmiddle"></a>
 </p>
 
 <p align="center">
@@ -29,13 +27,7 @@
 [![license](https://img.shields.io/badge/license-MIT-F4EFE1?style=flat-square&labelColor=0d0c0a)](../LICENSE)
 [![node](https://img.shields.io/badge/node-20+-F4EFE1?style=flat-square&labelColor=0d0c0a)](https://nodejs.org/)
 
-[![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)
-
 </div>
-
-<p align="center">
-  <img src="../docs/assets/diel-cloud-demo.gif" alt="Diel Cloud live demo — the dashboard configures skills, schedules them on cron, and Diel Cloud runs unattended: shipping PRs, disclosing vulnerabilities, and reporting back to your channels." />
-</p>
 
 ---
 

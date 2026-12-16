@@ -7,7 +7,7 @@
   </a>
 </p>
 
-<h3 align="center">Your agent knows everything you ever did with it. With receipts. Stop writing handoff notes.</h3>
+<h2 align="center">Stop writing handoff notes.</h2>
 
 <p align="center">
   <a href="https://github.com/nanafy/memhole/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/nanafy/memhole?style=flat&color=FF8F3F"></a>
@@ -15,21 +15,17 @@
 </p>
 
 <p align="center">
-  Every new chat starts from zero. So you end every session writing a handoff note. Long chats get compacted
-  and forget how they started. And what you told Codex, Claude Code never heard.
+  If you switch from Claude Code to Codex, or open a new chat the next day, your agent starts from scratch. You end up re-explaining what you tried, why it failed, and what to run next.
 </p>
 
 <p align="center">
-  memhole saves every chat on its own, on your machine. Your agent just checks it before it answers.
-  Nothing to write. Nothing to keep up.
+  memhole indexes your chats locally as the original conversations, not LLM-written summaries. When a summary drops the reason you ruled something out, your agent can pull up the exact chat with the date and what you actually said.
 </p>
 
 <p align="center">
-  <a href="#the-scoreboard"><b>99.11% of the evidence found. One search per question.</b></a>
+  <a href="#the-scoreboard"><b>99.11% evidence recall on LongMemEval-S (487/500 right in one search).</b></a>
   <br>
-  <a href="docs/BENCHMARKS.md#whole-messages-on-longmemeval-s">97.4% answer accuracy on LongMemEval-S</a>
-  · <a href="docs/BENCHMARKS.md#four-tools-each-through-its-own-mcp-server">First of four on all three passes</a>
-  · <a href="docs/BENCHMARKS.md#memhole-vs-mempalace">432/450 in our latest experiment</a>
+  <a href="docs/BENCHMARKS.md#native-mcp-comparison">35.8% fewer reader tokens than MemPalace in native MCP · Built solo, runs locally</a>
 </p>
 
 <p align="center">
@@ -43,8 +39,7 @@ claude plugin marketplace add nanafy/memhole
 claude plugin install memhole@nanafy
 ```
 
-That's it. The first start takes a few minutes to grab its models. Then it indexes every chat you
-already had, and keeps up after every reply. Needs Node 22+.
+The first start takes a few minutes while it downloads the local models. After that, it indexes all the chats you already have and keeps up after every reply. You need Node 22 or newer.
 
 <details>
 <summary>Codex</summary>
@@ -54,42 +49,136 @@ codex plugin marketplace add nanafy/memhole
 codex plugin add memhole@nanafy
 ```
 
-Then open `/hooks` and trust memhole's hooks so it keeps indexing while you chat.
+Open `/hooks` after installing and trust memhole's hooks so it keeps indexing while you chat.
 
 </details>
 
+<details>
+<summary>Antigravity CLI (agy)</summary>
+
+```bash
+npm i -g memhole
+memhole hooks add antigravity
+```
+
+Restart `agy` after running this. It installs the MCP server, hooks, status line, and bundled skills. If `agy` asks you to review the sidecar, run `/plugin enable` once. You can also allow `mcp(memhole_memhole/*)` in `settings.json` so it doesn't ask before each tool call.
+
+</details>
+
+<details>
+<summary>pi</summary>
+
+```bash
+npm i -g memhole
+pi mcp add memhole --exposure direct -- memhole mcp
+memhole hooks add pi
+```
+
+Restart `pi` or run `/reload` so it indexes after every reply.
+
+</details>
+
+<details>
+<summary>opencode</summary>
+
+```bash
+npm i -g memhole
+memhole hooks add opencode
+```
+
+Add this to your `opencode.json` and restart opencode:
+
+```json
+{ "mcp": { "memhole": { "type": "local", "command": ["memhole", "mcp"] } } }
+```
+
+</details>
+
+<details>
+<summary>Cursor, Claude Desktop, and other MCP clients</summary>
+
+```bash
+npm i -g memhole
+```
+
+Add `memhole mcp` to your client's MCP config:
+
+```json
+{
+  "mcpServers": {
+    "memhole": { "command": "memhole", "args": ["mcp"] }
+  }
+}
+```
+
+It indexes on startup and searches the same local database as your other agents. Cursor and other generic MCP clients use this standard config and haven't had a dedicated acceptance test here.
+
+</details>
+
+On Linux x64, use `ONNXRUNTIME_NODE_INSTALL=skip npm i -g memhole` for the global npm install. See [Features by agent](docs/REFERENCE.md#features-by-agent) for what each client supports and what has been tested.
+
+## Try this in a fresh chat
+
+> Pick up where we left off. Check the branch against our last chat. Show me the last
+> failing test, the exact command to rerun it, and the fixes we already ruled out.
+
+With the hooks turned on, Claude Code and Codex open with a timeline of your previous session.
+The checkpoint skill compares your current branch and working tree against that history.
+If a long chat gets summarized and loses context, the hooks bring back references to your earlier searches.
+
+## What happens when two chats disagree?
+
+Say you picked Redis on Monday, rolled back to SQLite on Tuesday, and on Wednesday
+someone asked if you should try Redis again. SQLite is still the actual decision, even
+though the Redis question is newer.
+
+In deep search, memhole checks for later messages on the same topic after the top match.
+Your agent reads the original dated messages, sees who said what, and checks what
+actually changed. A newer question doesn't override an earlier decision.
+
+Across all 500 LongMemEval-S histories, one search from the shipped plugin got **77 of 78 updated-fact questions right**
+([full breakdown](docs/BENCHMARKS.md#whole-messages-on-longmemeval-s)).
+On long histories up to 485 chats with a 20 KiB reply limit, it got **10/10 compared to MemPalace's 6/10**
+([long-history test](docs/BENCHMARKS.md#one-search-per-tool-on-short-and-long-histories)).
+
 ## See it work
 
-Real Claude Code and Codex on a demo chat history, sped up. Every one is a brand new chat.
+These are real Claude Code and Codex sessions on a demo chat history, sped up. Each one starts in a brand new chat.
 
-**Same bug is back.** It finds the day you hit it, what caused it and how you fixed it.
+**Same bug comes back.** It finds the day you hit it, what caused it, and how you fixed it.
 
 <img alt="Asked whether we hit the payments webhook ECONNRESET before, it answers: yes, on 2026-09-19, with the cause and the fix." src="docs/assets/clips/same-bug-again.gif" width="600">
 
-**Fixed it in Codex, ask Claude Code.** They all search the same memory.
+**Fixed it in Codex, asked in Claude Code.** Every connected agent searches the same memory.
 
 <img alt="First real Codex: image uploads over 1 MB failed with a 413, client_max_body_size 20m on /uploads fixed it, and Codex writes the commit message. Then a new Claude Code chat asks how we fixed the 413 and answers: you fixed it today in a Codex session, with the same fix." src="docs/assets/clips/fixed-in-codex.gif" width="600">
 
-**Not just code.** Literally anything you ever told your agent.
-
-<img alt="Asked how long the ramen broth cooked last time, it answers: 90 minutes on 22 November, and you said next time 100 minutes." src="docs/assets/clips/not-just-code.gif" width="600">
-
-**New chat picks up where you left off.** Just ask. It already knows.
-
-<img alt="Asked where did we leave off, it recaps the last session and the next steps." src="docs/assets/clips/new-chat-picks-up.gif" width="600">
-
-**It learns your habits.** Ask for the same thing in every chat and it offers to make it a rule.
+**Turns repeated asks into rules.** If you keep asking for the same thing across chats, it offers to save it as a rule.
 
 <img alt="The repeats command lists tests and lint before commit, asked in 11 chats, and offers to save it as a rule." src="docs/assets/clips/learns-your-habits.gif" width="600">
 
-**It saves itself.** After every reply the footer says indexing, then a tick. You don't do anything.
+<details>
+<summary>More demos (change of plan, session recap, auto-indexing)</summary>
+
+<br>
+
+**Catch a change of plan.** Last time you cooked the broth for 90 minutes, and you said you wanted 100 next time.
+
+<img alt="Asked how long the ramen broth cooked last time, it answers: 90 minutes on 22 November, and you said next time 100 minutes." src="docs/assets/clips/not-just-code.gif" width="600">
+
+**Pick up a project after a break.** Ask what you finished and what is still left.
+
+<img alt="Asked where did we leave off, it recaps the last session and the next steps." src="docs/assets/clips/new-chat-picks-up.gif" width="600">
+
+**Indexes on its own.** After each reply, the footer shows indexing and then a checkmark. You don't have to do anything.
 
 <img alt="The footer of Claude Code changes from mem: indexing to mem with a tick and the time, right after the reply." src="docs/assets/clips/saves-itself.gif" width="600">
 
+</details>
+
 ## Use it
 
-Just ask your agent like you'd ask a teammate. It searches every past chat and answers with the exact words
-and the date.
+You can ask for the original message and whatever changed after it, so you can always check the answer against the actual chat.
 
 | When | Ask your agent |
 |---|---|
@@ -99,92 +188,90 @@ and the date.
 | You forgot what it was called | "What was that PDF library we looked at a while back?" |
 | You fixed it in another project | "Didn't we fix dropped connections like this in the other repo?" |
 | You fixed it in another agent | "How did we fix the 413 in Codex?" |
-| A long chat got compacted | "What did we decide earlier in this chat about the cache?" |
+| A long chat lost context | "What did we decide earlier in this chat about the cache?" |
 | You changed your mind | "What's the latest we decided about the rate limits?" |
 
-## Why not just grep your chats
+## Why not grep your chat files?
 
-Your code shows what you built. Why you picked it, and what you tried first and threw out, is in your chats.
-Claude Code can grep its own chat files. But grep only finds the exact words you give it.
+Your repo shows the code you ended up with, not what you tried first or why you threw it out.
+Claude Code can grep its own chat files, but grep only matches exact words.
 
-1. **Finds it without the word.** Ask it the way you remember it. It searches by meaning and by exact words.
-2. **Every agent.** Claude Code's chat files only have Claude Code in them. memhole searches Claude Code, Codex,
-   Antigravity, pi and opencode together. Fix it in Codex, ask in Claude Code. Anything that speaks MCP can
-   search it too. [Agents](docs/REFERENCE.md#features-by-agent)
-3. **Skips the noise.** Most of a chat file is tool calls and logs, and grep matches all of that too. memhole
-   saves tool output but keeps it out of search unless you turn it on.
-4. **Speaks first.** A new chat opens with a timeline of the last one. When a long chat gets compacted, memhole
-   hands back the searches the summary dropped.
-5. **Notices what you keep asking.** Ask for the same thing in ten chats and it offers to save it as a skill, a
-   rule or a note. [Repeats](docs/REFERENCE.md#repeats)
+1. **You don't need the exact words.** Ask the way you remember it. memhole searches by meaning and exact keywords at the same time.
+2. **Works across all your agents.** Claude Code's files only have Claude Code chats in them. memhole indexes
+   Claude Code, Codex, Antigravity, pi, and opencode into one place, so you can fix something in Codex and ask
+   about it in Claude Code. Any MCP client can search it too. [Agents](docs/REFERENCE.md#features-by-agent)
+3. **Keeps tool spam out of your results.** Most of a raw chat file is tool calls and log dumps, and grep hits
+   all of it. memhole saves tool output separately and leaves it out of search unless you turn it on.
+4. **Starts the chat with context.** New sessions open with a timeline of your last chat. When a long chat gets
+   summarized, memhole brings back the search results the summary dropped.
+5. **Catches things you keep repeating.** If you ask for the same thing in ten different chats, it offers to save
+   it as a skill, a rule, or a note. [Repeats](docs/REFERENCE.md#repeats)
 
-## Also
+## Other features
 
-- **Never stale.** Every answer has its date, and your agent can pull the newest first. Change your mind on
-  Tuesday, it goes with Tuesday.
-- **Decisions in order.** Ask how a project got where it is and it lays the chats out oldest first, with dates.
-- **One file through every chat.** Give it a file, a line, a ticket or a PR. It finds every chat that talked
-  about it, next to the git history.
-
-- **Refusals stay out of memory.** Sometimes a model hits a false-positive refusal for no reason. memhole keeps
-  that reply and the retry loop around it out of search, zoom and session recaps, so one bad "no" won't poison
+- **Stays up to date.** Every result comes with its date, and your agent can pull the newest matches first so
+  Tuesday's decision beats Monday's.
+- **Shows decisions in order.** Ask how a project got where it is and it pulls the chats oldest first with dates.
+- **Follows a file across every chat.** Give it a file path, line number, ticket, or PR and it finds every chat
+  that mentioned it alongside the git history.
+- **Keeps bad refusals out of memory.** Sometimes a model throws a false-positive refusal for no reason. memhole
+  strips that reply and the retry loop around it out of search, zoom, and recaps so one bad refusal doesn't derail
   your next chat. [Refusal shield](docs/REFERENCE.md#refusal-shield)
-- **Nothing to maintain.** No memory file to write or keep up to date. No AI model reading your chats to take
-  notes. It just saves them.
-- **Your notes too.** Point it at a notes folder or an Obsidian vault and your agent searches it next to your
-  chats. PDFs get their own search.
-- **Every PC you own.** Your chats follow you to every machine, through a sync server you run yourself. [Sync](docs/REFERENCE.md#sync-across-machines)
-- **It's yours.** The index stays on your machine. No account. No API key. [Privacy](docs/REFERENCE.md#privacy)
-
-## How it works
-
-1. **You just work.** memhole saves every chat to one index on your machine.
-2. **Your agent searches it when it needs to.** By meaning and by exact words, across every chat and every agent.
-3. **It answers with receipts.** The exact words and the date, so you can check it.
+- **Nothing to maintain.** There is no memory file to edit by hand, and no second LLM reading your chats to write
+  notes. It indexes the chats as you go.
+- **Searches your notes and PDFs too.** Point it at a notes folder or an Obsidian vault and your agent searches it
+  alongside your chats. PDFs get searched separately.
+- **Syncs across your machines.** You can keep your chats synced across every PC you own using a sync server you
+  host yourself. [Sync](docs/REFERENCE.md#sync-across-machines)
+- **Runs locally.** The index stays on your machine with no account and no API key. [Privacy](docs/REFERENCE.md#privacy)
 
 ## The scoreboard
 
-**888 of 896 marked messages found.** On LongMemEval-S, memhole 1.13 searched each
-question's own history once. Sonnet 5.5 got **487 of 500 answers right**, including
-every question about user facts (70/70) and earlier assistant replies (56/56).
+All of the numbers below come from the **shipped plugin** with no extra answer-checking wrapper.
+The full methods, caveats, and raw CSVs are in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
-[![On all 500 LongMemEval-S histories, memhole 1.13 found 888 of 896 marked messages. Sonnet answered 487 questions correctly, including 70 of 70 user facts and 56 of 56 earlier assistant replies.](docs/assets/one-search.png)](docs/BENCHMARKS.md#whole-messages-on-longmemeval-s)
+### One search across all 500 LongMemEval-S histories
 
-### First of four on all three passes
+With one search per history, memhole found **99.11% of the marked evidence (888/896)** and answered
+**97.4% of the questions right (487/500)**. That includes **70/70** user facts, **56/56** past replies,
+and **77/78** updated facts. You can rerun the retrieval test with one command.
 
-We gave four memory tools the same 120 cases three times. memhole got **22 more answers
-right than the runner-up** and led on correct answers per minute.
+[![On LongMemEval-S, memhole found 888 of 896 marked messages in one search per history and answered 487 of 500 correctly.](docs/assets/one-search.png)](docs/BENCHMARKS.md#whole-messages-on-longmemeval-s)
 
-[![Correct answers out of 360. memhole 302 (83.89%), MemPalace 280 (77.78%), deja-vu 266 (73.89%), agentmemory 239 (66.39%). memhole got 93 cases right all three times and averaged 4 correct answers per minute.](docs/assets/accuracy.png)](docs/BENCHMARKS.md#four-tools-each-through-its-own-mcp-server)
+### Native MCP: memhole 1.13 vs. MemPalace 3.12
 
-[Compare all four tools on accuracy, consistency, speed, tokens and cost](docs/BENCHMARKS.md#four-tools-each-through-its-own-mcp-server)
+Both tools ran through their own shipped MCP servers with the same reader model, the same prompt, and no extra
+checker across 450 attempts. memhole used **35.8% fewer reader tokens** (`20.1M` vs. `31.3M`), coming out cheaper
+in **142 of 150** comparisons and using **48.2% fewer tokens** on the 23,867-chat archive. It also made
+**27% fewer tool calls** (`577` vs. `791`) with zero failed calls, and scored **413/450** against **405/450**
+(the accuracy difference is within statistical noise).
 
-### 15 more correct answers on long histories
+[![Native MCP comparison. memhole 1.13 used 35.8% fewer reader tokens and 27% fewer tool calls than MemPalace 3.12 across 450 attempts, scoring 413 to 405.](docs/assets/native-mcp.png)](docs/BENCHMARKS.md#native-mcp-comparison)
 
-Each tool got one search and 20 KiB per reply on the same 60 LongMemEval-M questions.
-**memhole got 58 right. MemPalace got 43.** Every question MemPalace answered correctly,
-memhole answered correctly too. The paired test gave p = 0.000061.
+### One search on long histories (up to 485 chats)
 
-[![LongMemEval-M sample, memhole 1.12 vs. MemPalace 3.12. Updated facts 10 vs. 6 out of 10. Full messages 89 vs. 59 out of 95. Estimated search result tokens 278k vs. 335k.](docs/assets/long-histories.png)](docs/BENCHMARKS.md#one-search-per-tool-on-short-and-long-histories)
+When both tools got one search and a 20 KiB reply limit on 60 LongMemEval-M questions, memhole got **58/60** right
+compared to MemPalace's **43/60** (`p = 0.000061`). Local search itself was slower on memhole at 278 ms median
+compared to 150 ms.
 
-### At least 35% fewer reader tokens in all three runs
+[![LongMemEval-M sample. memhole got 58 of 60 right and MemPalace got 43.](docs/assets/long-histories.png)](docs/BENCHMARKS.md#one-search-per-tool-on-short-and-long-histories)
 
-With an experimental answer checker, memhole scored **430, 436 and 432 out of 450**.
-Each run used about 20 million reader tokens against 31.33 million for the archived
-MemPalace run. The chart shows our best run. The 450 attempts repeat 85 questions,
-and the latest accuracy gap was inconclusive.
+### Four tools side by side (November 2026)
 
-[![Best of three experimental runs. memhole scored 436/450 versus the archived MemPalace score of 405/450, with 69% fewer misses and 36% fewer reader tokens.](docs/assets/head-to-head.png)](docs/BENCHMARKS.md#memhole-vs-mempalace)
+Across 120 cases run three times each, memhole finished first on accuracy on all three passes (**302/360**, ahead
+of MemPalace at 280, deja-vu at 266, and agentmemory at 239). On token use and cost per correct answer, **deja-vu**
+beat everyone.
 
-[All three runs and the score sheet](docs/BENCHMARKS.md#memhole-vs-mempalace) ·
-[Plugin results without the checker](docs/BENCHMARKS.md#native-mcp-comparison) ·
-[One search on 500 histories](docs/BENCHMARKS.md#whole-messages-on-longmemeval-s)
+[![November results across 360 attempts per tool. memhole 302, MemPalace 280, deja-vu 266 and agentmemory 239.](docs/assets/accuracy.png)](docs/BENCHMARKS.md#four-tools-each-through-its-own-mcp-server)
 
-Everything else is in the [reference](docs/REFERENCE.md) and on [memhole.dev](https://memhole.dev).
+[Full benchmark report & CSVs](docs/BENCHMARKS.md) ·
+[Experimental answer-checker runs (436/450)](docs/BENCHMARKS.md#memhole-vs-mempalace) ·
+[Reference](docs/REFERENCE.md) ·
+[memhole.dev](https://memhole.dev)
 
 ## License
 
-Free for people, small companies, schools and charities. A company with 100+ people or $1M+ revenue
-needs a paid license: hello@memhole.dev. [Details](LICENSE)
+Free for personal use, small companies, schools, and charities. Companies with 100+ people or $1M+ in revenue
+need a paid license: hello@memhole.dev. [Details](LICENSE)
 
-Pull requests are welcome. Just tick the [contributor agreement](.github/CLA.md) box in yours.
+Pull requests are welcome. Check the [contributor agreement](.github/CLA.md) box when you open one.

@@ -71,9 +71,14 @@ You are going to set up Neuron AI, a PHP framework for building agentic applicat
 
 - First: install the framework: check composer.json, and if `neuron-core/neuron-ai` is not already required, run `composer require neuron-core/neuron-ai`;
 
-- Second: install the agent skills that ship with the package by running `npx --yes skills add ./vendor/neuron-core/neuron-ai/skills -y -a <agent>`, where `<agent>` is your own skills agent id (e.g. claude-code, codex, cursor). Add the same command, with the -a flag, to `post-update-cmd`. From then on, load the relevant skill before you write any Neuron code instead of relying on what you remember about the framework;
+- Second: install the agent skills that ship with the package. Use the first of these three ways that applies, and only that one, or you get every skill twice:
+  - If the project uses Symfony AI Mate (`mate/extensions.php` exists), Mate installs the skills as `mate-neuron-*` on every Composer install or update. Run `vendor/bin/mate discover` if they are missing;
+  - If the project uses Laravel Boost (`boost.json` exists), add `neuron-core/neuron-ai` to the `packages` list in `boost.json` and run `php artisan boost:update`. Add `@php artisan boost:update --ansi` to `post-update-cmd` if it is not there. If `php artisan boost:list-skills` lists no `neuron-*` skill, use the next way instead;
+  - Otherwise run `npx --yes skills add ./vendor/neuron-core/neuron-ai/skills -y -a <agent>`, where `<agent>` is your own skills agent id (e.g. claude-code, codex, cursor). Add the same command, with the -a flag, to `post-update-cmd`.
 
-- Third: work out what kind of app this is. Look at composer.json and the project structure to see whether it is an application based on Laravel, Symfony, or another framework, then activate the matching skill: `neuron-laravel-integration` or `neuron-symfony-integration`. If Neuron is already part of the app go through the skill's foundations checklist item by item. Report what differs from the recommended setup;
+  From then on, load the relevant skill before you write any Neuron code instead of relying on what you remember about the framework;
+
+- Third: work out what kind of app this is. Look at composer.json and the project structure to see whether it is an application based on Laravel, Symfony, or another framework, then activate the matching skill: `neuron-laravel-integration` or `neuron-symfony-integration` (with a `mate-` prefix if Mate installed them). If Neuron is already part of the app go through the skill's foundations checklist item by item. Report what differs from the recommended setup;
 
 If Neuron is not in the app yet, follow the same checklist to do the first setup. If the app uses neither framework, start from a plain PHP agent using the neuron-agent skill. Finish with a short summary of what you installed and what you found.
 ```
@@ -242,6 +247,8 @@ class DataAnalystAgent extends Agent
 ```
 
 The select tool runs each query in a read-only transaction, so the database refuses any write. It can still read everything the connection's user can read. For production, consider giving the toolkit its own connection, with a user that can only `SELECT` the tables the agent needs and a statement timeout.
+
+To let the agent change data, keep `MySQLWriteTool` in the toolkit. It runs one `INSERT`, `UPDATE` or `DELETE` per call with the privileges of the connection's user, so an `UPDATE` or `DELETE` can reach every row that user can write. Give it a user that can only write the tables the agent needs, and consider asking a human to approve each write: `->with(MySQLWriteTool::class, fn (MySQLWriteTool $tool): ToolInterface => $tool->requireApproval())`.
 
 Ask the agent something about your database:
 

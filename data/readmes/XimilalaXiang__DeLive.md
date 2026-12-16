@@ -97,13 +97,22 @@ https://github.com/user-attachments/assets/d363c237-e112-4f47-b72e-252aef45e6b4
 | macOS | `.dmg`, `.zip` (Intel x64 and Apple Silicon arm64) |
 | Linux | `.AppImage`, `.deb` |
 
-> 🧪 60db, FunASR / SenseVoice, the Korean UI, and file transcription for local providers are newer than the current stable release. Try them in the [prereleases](https://github.com/XimilalaXiang/DeLive/releases) or build from source.
+> 🧪 **2.4.0 Beta Preview** — try the [v2.4.0-beta.4 prerelease](https://github.com/XimilalaXiang/DeLive/releases/tag/v2.4.0-beta.4) or build from source. Major upgrades (React 19, Express 5, TypeScript 7) are intentionally not included.
+
+## ✨ What's New in 2.4.0 Beta
+
+- **Main-process credential vault** — cloud provider, AI, and cloud-backup keys stay in main-process safeStorage; renderer settings and proxy tests only pass placeholders or provider markers.
+- **Long-session performance** — append-only token hot path, batched transcript/caption updates, lazy session-detail hydration, worker-backed search, and background autosave.
+- **Compressed audio and reconnect resilience** — ffmpeg-backed main-process decoding, MediaRecorder/PCM reconnect buffers, upstream heartbeats, retry backoff, and remote job resume.
+- **AI review upgrades** — chunked long-transcript correction, map-reduce briefings and mind maps, retrieval-based Q&A, glossary prompts, and optional cross-session RAG.
+- **Editing and export workflow** — microphone mixing, session audio playback, segment editing, revision history, Copy Markdown, Obsidian vault export, and TXT/Markdown/JSON/SRT/VTT/DOCX/PDF exports.
+- **Trust and test gates** — server/MCP audit fixes, docs/OpenAPI drift checks, live fake-provider Electron E2E, runtime binary verification, and stricter release engineering.
 
 ## 🔌 Supported ASR Providers
 
 | Provider | Type | Transport | File | Highlights |
 |----------|------|-----------|------|------------|
-| **Soniox V5** | Cloud | Realtime streaming | Yes | Token-level transcription, realtime translation, bilingual captions, speaker diarization |
+| **Soniox V6** | Cloud | Realtime streaming | Yes | Token-level transcription, realtime translation, bilingual captions, speaker diarization |
 | **Volcengine** | Cloud | Realtime streaming | Yes | Chinese-oriented realtime path with embedded proxy |
 | **ElevenLabs** | Cloud | Realtime streaming | Yes | Scribe v2 Realtime (Standard / Turbo / Lite); 99 languages |
 | **Mistral AI** | Cloud | Realtime streaming | Yes | Voxtral Realtime |
@@ -266,7 +275,7 @@ graph TB
     style REG fill:#f59e0b,color:#000
     style PROXY fill:#10b981,color:#fff
     style RTM fill:#0f766e,color:#fff
-    style SEC fill:#ef4444,color:#fff
+    style SEC fill:#ef4804,color:#fff
     style SAFE fill:#a855f7,color:#fff
     style IDB fill:#3b82f6,color:#fff
 ```
@@ -299,7 +308,7 @@ DeLive/
 | Frontend | React 18.3 + TypeScript 5.6 + Vite 6 |
 | Styling | Tailwind CSS 3.4 |
 | State management | Zustand 4.5 |
-| Testing | Vitest 4 (373 tests / 44 files) |
+| Testing | Vitest 4 (495 tests / 88 files) |
 | Persistence | IndexedDB, localStorage, Electron safeStorage |
 | Packaging | electron-builder + GitHub Actions |
 

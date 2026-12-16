@@ -5,11 +5,10 @@
 [![Learn on GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Start%20learning-91e8d0?logo=github)](https://dmoliveira.github.io/scikit-learn-in-rust/)
 [![Status: Experimental](https://img.shields.io/badge/status-experimental-ff875a)](https://dmoliveira.github.io/scikit-learn-in-rust/#catalog)
 [![Test](https://github.com/dmoliveira/scikit-learn-in-rust/actions/workflows/ci.yml/badge.svg)](https://github.com/dmoliveira/scikit-learn-in-rust/actions/workflows/ci.yml)
-[![Playbook](https://github.com/dmoliveira/scikit-learn-in-rust/actions/workflows/pages.yml/badge.svg)](https://dmoliveira.github.io/scikit-learn-in-rust/)
+[![Playbook](https://img.shields.io/github/deployments/dmoliveira/scikit-learn-in-rust/github-pages?label=Playbook)](https://dmoliveira.github.io/scikit-learn-in-rust/)
 [![Rust 2024](https://img.shields.io/badge/Rust-2024-ff875a?logo=rust)](Cargo.toml)
 [![Lean 4](https://img.shields.io/badge/Lean-4.36-91e8d0)](proofs/Streaming.lean)
 [![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![Support via Stripe](https://img.shields.io/badge/Support-Stripe-635bff?logo=stripe&logoColor=white)](https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00)
 
 **An experimental, open-source Rust project for exploring the science behind machine learning.**
 
@@ -19,6 +18,9 @@ explore different implementations, and test ideas on real-world data.
 This project is developed collaboratively, with assistance from AI tools.
 It is intended for scientific learning, education, and experimentation.
 APIs and numerical behavior are still evolving.
+
+[Release notes](CHANGELOG.md) ·
+[Published versions and source downloads](https://github.com/dmoliveira/scikit-learn-in-rust/releases)
 
 **Everyone is welcome to [contribute](CONTRIBUTING.md).** Whether you’re
 learning Rust, studying machine learning, improving documentation, or
@@ -54,8 +56,21 @@ Each notebook has three steps, two saved figures and a short experiment.
 | [![Two arrival peaks](https://dmoliveira.github.io/scikit-learn-in-rust/notebooks/kde.svg)](https://dmoliveira.github.io/scikit-learn-in-rust/#book-kde) | [![Fifteen riders and three stops](https://dmoliveira.github.io/scikit-learn-in-rust/notebooks/kmeans.svg)](https://dmoliveira.github.io/scikit-learn-in-rust/#book-kmeans) | [![One review versus sixty](https://dmoliveira.github.io/scikit-learn-in-rust/notebooks/target-encoding.svg)](https://dmoliveira.github.io/scikit-learn-in-rust/#book-target-encoding) |
 | [Kernel density · .ipynb](notebooks/kde.ipynb) | [K-means · .ipynb](notebooks/kmeans.ipynb) | [Target encoding · .ipynb](notebooks/target-encoding.ipynb) |
 
+[Can a bad reading hide its own error?](https://dmoliveira.github.io/scikit-learn-in-rust/notebooks/ridge-cv.html)
+Move one sensor reading and compare two fitted lines in the
+[leave-one-out notebook](notebooks/ridge-cv.ipynb).
+
+[Can a class win without a vote?](https://dmoliveira.github.io/scikit-learn-in-rust/#models/signed-votes)
+Try giving two models negative weights in the [parcel sorting notebook](notebooks/signed-votes.ipynb).
+
+[Can a row with zero weight unlock a split?](https://dmoliveira.github.io/scikit-learn-in-rust/#models/fourth-row)
+Move a faulty sensor reading in the [histogram boosting notebook](notebooks/fourth-row.ipynb).
+
+[Does a new cutoff rewrite yesterday?](https://dmoliveira.github.io/scikit-learn-in-rust/notebooks/rain-rule.html)
+Compare a running count with a full replay in the [rain sensor notebook](notebooks/rain-rule.ipynb).
+
 [Run in Jupyter →](notebooks/README.md#run-in-jupyter) ·
-[Play all three charts →](https://dmoliveira.github.io/scikit-learn-in-rust/#notebooks)
+[Play all fourteen charts →](https://dmoliveira.github.io/scikit-learn-in-rust/#notebooks)
 
 ## 🔭 Explore models in 3D
 
@@ -108,6 +123,8 @@ save your view as a PNG or open the matching Rust and Python lesson.
 [k-NN](https://dmoliveira.github.io/scikit-learn-in-rust/#models/knn),
 [Lasso](https://dmoliveira.github.io/scikit-learn-in-rust/#models/lasso),
 [multi-task selection](https://dmoliveira.github.io/scikit-learn-in-rust/#models/multitask),
+[variance threshold](https://dmoliveira.github.io/scikit-learn-in-rust/#models/variance-layout),
+[minibatch loss](https://dmoliveira.github.io/scikit-learn-in-rust/#models/batch-loss),
 [elastic net cross-validation](https://dmoliveira.github.io/scikit-learn-in-rust/#models/elastic-cv),
 [matching pursuit](https://dmoliveira.github.io/scikit-learn-in-rust/#models/pursuit),
 [least-angle Lasso](https://dmoliveira.github.io/scikit-learn-in-rust/#models/lasso-lars),
@@ -140,7 +157,8 @@ cargo run --release --locked --example stream
 ```
 
 In a Rust project, run `cargo add --git https://github.com/dmoliveira/scikit-learn-in-rust scikit-learn-in-rust`.
-The library imports as `sklearn_rust`.
+The library imports as `sklearn_rust`. To repeat a published experiment,
+add `--tag v0.1.0` or choose another [release tag](https://github.com/dmoliveira/scikit-learn-in-rust/releases).
 
 ```rust
 use sklearn_rust::{array, linear_model::RidgeStats};
@@ -176,6 +194,12 @@ the order, and prediction ignores the optional target. Use unique headers
 and finite numeric features. `fit` creates a new file; `update` replaces it
 after validating the new state. Set `--batch-size` to change the default
 8,192 rows per batch.
+
+`fit`, `update`, `inspect`, `predict` and `score` allow **64 MiB** of
+JSON per checkpoint by default. For a wider model, pass a larger byte
+limit on each command, e.g. `--max-checkpoint-bytes 134217728` for
+128 MiB. An update must fit both the old and new file individually.
+[How feature count affects checkpoint size →](BENCHMARKS.md#cli-checkpoint-sizes)
 
 For classification, use `cargo ml fit gaussian-nb train.csv target/classes.json
 --target species`. Targets can be strings. `cargo ml predict target/classes.json
@@ -231,14 +255,17 @@ exports use Chrome or Chromium. [Setup and all commands →](CONTRIBUTING.md)
 ### Save and resume training
 
 Enable `--features serde` to checkpoint `RidgeStats`, `StandardScaler`,
-`GaussianNB`, `MiniBatchClusters`, `SgdRegressorFit`, `SgdClassifierFit`,
-`RegressionStats`, `ClassificationStats` or `BinaryCalibration`.
+`MinMaxScaler`, `MaxAbsScaler`, `GaussianNB`, `DiscreteModel`,
+`CategoricalModel`, `MiniBatchClusters`, `SgdRegressorFit`, `SgdClassifierFit`,
+`SgdOutlierFit`, `RegressionStats`, `ClassificationStats` or `BinaryCalibration`.
 Each supports `partial_fit` after loading. [Online classification](docs/streams/online.md#7-what-survives-a-restart)
 preserves the class order and every binary solver’s learning clock.
 [Online regression](docs/streams/README.md#resume-an-online-model)
 saves the last iterate separately from the prediction average.
 Mini-batch clustering saves the random generator and effective
 center weights so reassignment can resume with the same sequence of draws.
+See [why the scaler saves its extrema](docs/fitted-state.md#what-does-a-scale-of-one-mean)
+and which preprocessing steps can be saved with a model.
 For lossless JSON round trips enable
 `serde_json`’s `float_roundtrip` feature. [Round-trip checks](tests/checkpoints.rs)
 include resumed predictions and rejection of inconsistent shapes and counts.
@@ -248,12 +275,19 @@ include resumed predictions and rejection of inconsistent shapes and counts.
 From the clone, run `uv pip install .` inside a virtual environment.
 This builds the Rust extension locally without OpenBLAS. NumPy is the only
 required runtime dependency. Install `uv pip install '.[sparse]'` for SciPy
-sparse arrays (used by `FeatureHasher`, `HashingVectorizer`, and sparse
-transformers).
+sparse arrays (used by `DictVectorizer`, `FeatureHasher`, `HashingVectorizer`,
+and sparse transformers).
 
-To enable the optional 22 FerroLearn-backed estimators (SVMs, Gaussian
-mixtures, Gaussian processes, MLPs, `HistGradientBoosting*`, `IsolationForest`,
-`AdaBoost*`, `Bagging*`), install OpenBLAS (`brew install openblas` on macOS or
+The default build includes [native neural networks](docs/mlp.md):
+`MLPClassifier`, `MLPRegressor` and `BernoulliRBM`. All three accept
+dense and CSR inputs and support `partial_fit`.
+
+`RandomTreesEmbedding` also runs in the default build. Trace
+[which tree and leaf produced a column](examples/anomaly_forest.md#which-tree-owns-column-three)
+with `get_feature_names_out()`. Choose `sparse_output=False` for dense NumPy output.
+
+To enable the optional 14 FerroLearn-backed estimators (SVMs, Gaussian
+mixtures, `IsolationForest`, `AdaBoost*`, `Bagging*`), install OpenBLAS (`brew install openblas` on macOS or
 `sudo apt install libopenblas-dev` on Debian/Ubuntu) and build with
 `maturin develop --release --features full`.
 
@@ -266,12 +300,17 @@ model.partial_fit([[2], [3]], [5, 7])
 print(model.predict([[4]]))  # [8.16666667]
 ```
 
+You can save this fitted `Ridge` with `pickle` and continue with the next
+batch. [Why does a restart need more than the line?](docs/fitted-state.md)
+
 Browse the [Python bindings](https://dmoliveira.github.io/scikit-learn-in-rust/#python-api).
 Dense arrays are copied before releasing the GIL. Use `partial_fit` on `Ridge`, `MiniBatchKMeans`,
 `StandardScaler`, `MaxAbsScaler`, `MinMaxScaler` or any of the five naive Bayes
 classifiers to bound batch size.
 
 `Lasso` and `ElasticNet` fit dense and CSR data with cyclic coordinate descent.
+Try [moving a sensor's zero](docs/scaling.md#should-moving-the-zero-change-a-slope)
+to see why centering matters.
 Both require `alpha > 0` and report `n_iter_`, `dual_gap_` and `converged_`.
 For `ElasticNet(l1_ratio=0)`, the equivalent ridge penalty is `alpha * n_samples`
 because the two estimators scale the squared error differently.
@@ -281,7 +320,7 @@ with L-BFGS. Set `alpha` for L2 regularization (equivalently `1 / C`).
 Sample weights and `class_weight="balanced"` are supported. See the
 [held-out Iris comparison](tests/test_linear_model.py).
 
-`LogisticRegressionCV` tunes penalties and L1 ratios on stratified folds.
+`LogisticRegressionCV` tunes penalties and L1 ratios on stratified folds by default.
 Each path warm-starts the next fit and shares the dense or CSR matrix
 across workers. Choose accuracy or negative log loss. Set `parallel_folds`
 to bound simultaneous optimizers, and `store_paths` to retain every
@@ -294,6 +333,10 @@ thread pool: `None` keeps the default of two, `-1` permits all folds, and
 positive integers set an explicit limit. Other negative values are unsupported.
 `LogisticRegressionCV(parallel_folds=...)` remains supported; pass only one
 of `n_jobs` and `parallel_folds`. Rust CV estimators use `parallel_folds`.
+
+For grouped observations or time windows, pass a [split plan](docs/model_selection.md#when-a-fold-leaves-rows-out).
+Rust borrows `&[Split]`; Python accepts splitters and iterables of index
+pairs. Pass `groups=` to `fit` when the splitter needs group labels.
 
 `SGDRegressor`, `SGDClassifier` and `SGDOneClassSVM` learn one row at a
 time. Call `partial_fit` on the configuration to start, then on the fitted
@@ -322,13 +365,17 @@ of visiting every column. CSR intercept updates use 1% of the dense step,
 matching scikit-learn. The one-class model returns +1 for a nonnegative
 `score_samples − offset` and −1 for an outlier.
 
-With `average` enabled, Rust keeps the last and averaged intercepts
-separate across classifier batches. This can differ from scikit-learn
-1.10 when a subsequent `partial_fit` reuses a stale binary intercept or
-overwrites a multiclass average. The [binary example](tests/stochastic.rs)
-checks the intercept against eight explicit logistic updates.
-The [reference tests](tests/test_stochastic.py) also check the mean of
-the individual unaveraged updates.
+Use `partial_fit_with_config` to change the learning rate, freeze the
+intercept or move the averaging start between batches. The sample clock
+keeps advancing. [What survives a change of settings?](docs/streams/online.md#what-survives-a-change-of-settings)
+
+By default Rust averages the updated slopes and carries the last intercept
+forward. The Python bindings match scikit-learn 1.10's lazy L1 and
+ElasticNet averages and binary intercept handling. Rust can request these
+conventions with `SgdPenalty::ReferenceElasticNet` and
+`SGDClassifier::fit_with_reference_intercept`. For multiclass intercepts,
+both Rust and the bindings keep the [arithmetic average](tests/test_stochastic.py);
+the reference can overwrite it on a later batch.
 
 `DBSCAN` finds clusters in dense Euclidean data without choosing a cluster
 count. It queries neighborhoods on demand, so auxiliary storage is linear
@@ -357,8 +404,8 @@ matrices gives all deleted residuals, across all penalties and targets.
 Set `store_cv_results` to retain the individual squared errors, or
 `alpha_per_target` to tune each regression target independently.
 For large sparse problems where both dimensions exceed 8,192, use
-`cv: Some(5)` to fit with matrix-free LSQR on each fold. Explicit folds
-score regression with R² and classification with stratified accuracy.
+`cv: Some(5)` to fit with matrix-free LSQR on each fold. Fold scores use
+R² for regression and accuracy for classification.
 
 ## 🎯 Shared feature selection for related targets
 
@@ -445,10 +492,21 @@ responses share an inlier mask. [Weighted consensus checks →](tests/ransac.rs)
 `TheilSenRegressor` takes the spatial median of many small least-squares
 fits. `TheilSenOptions` controls subset size, intercept and stopping
 tolerance. The native sampler draws small subsets directly; the optional
-`permutation` mode reproduces NumPy's seeded shuffles. Only a bounded
-batch of row indices is held at once.
+`permutation` mode reproduces NumPy's seeded shuffles. Direct sampling
+uses a 64-bit seed, shuffling requires a 32-bit seed, and exhaustive
+enumeration ignores the seed. Only a bounded batch of row indices is
+held at once.
 
 ## 📉 Regression with uncertainty
+
+`GaussianProcessRegressor` predicts a mean and a standard deviation at
+each query. The [repeated sensor notebook](notebooks/repeat-sensor.ipynb)
+shows why taking a second reading narrows the uncertainty band most at the
+sensor. [Explore the same predictions in 3D →](https://dmoliveira.github.io/scikit-learn-in-rust/#models/repeat-sensor)
+
+The default Python package uses the same Rust regression and classification
+solvers. [Compare prior and posterior uncertainty](docs/gaussian-process.md#predicting-in-python)
+for one or several targets.
 
 `BayesianRidge` learns the noise precision α and one coefficient precision
 λ. The fitted mean matches ridge with penalty λ/α. `ARDRegression` learns
@@ -639,7 +697,8 @@ updates each center with the weighted mean of the rows assigned to it,
 including the weight accumulated in earlier batches. Both accept dense
 and CSR matrices, explicit starting centers, random rows or greedy
 k-means++ initialization. `transform` returns distances to all centers;
-`score` returns negative inertia.
+`score` returns negative inertia. `KMeans` accepts seeds from 0 through
+4,294,967,295, the same range as NumPy's `RandomState`.
 
 ```rust
 use sklearn_rust::{array, cluster::MiniBatchKMeans};
@@ -735,8 +794,9 @@ branches with `ClusterSelection::Eom` or fine-grained groups with
 `ClusterSelection::Leaf`. The result includes membership strengths and
 offers `dbscan_clustering(distance, min_size)` to cut the tree without
 border points. Optional centroids and medoids use those strengths as
-weights. The exact spanning-tree pass takes quadratic time and linear
-working space in the row count; it never builds a pairwise distance table.
+weights. The exact spanning-tree pass uses linear working space and takes
+quadratic time in the worst case. For narrow Euclidean inputs it can
+[skip a whole block of points](docs/sparse-distances.md#when-can-hdbscan-skip-an-edge).
 Equal-weight edges keep their insertion order. A different tie order in
 NumPy's default sort can change branch membership or strength at a split.
 
@@ -787,10 +847,43 @@ print(model.predict(words.transform(["rose bloom", "goal kick"])))
 by default. With `sparse_output=True` they return SciPy CSR matrices.
 `TfidfTransformer`, `BernoulliNB`, `MultinomialNB` and `ComplementNB` accept
 sparse inputs directly. Discrete Bayes models use positive scalar smoothing.
-`CategoricalNB` accepts dense nonnegative integer codes.
+`CategoricalNB` accepts dense nonnegative integer codes. A new smoothing
+value applies to accumulated counts. A new `BernoulliNB` cutoff changes
+which **incoming** signals count as hits. [Try the two rules in 3D →](https://dmoliveira.github.io/scikit-learn-in-rust/#models/rain-rule)
 
 The [Rust example](examples/sparse_text.rs) turns documents into sparse
 TF-IDF rows and classifies new text with multinomial naive Bayes.
+
+For named measurements, Python's `DictVectorizer` returns CSR by default.
+Use `sparse=False` for a NumPy array. Rust's `DictVectorizer::transform_sparse`
+keeps explicit zeros and skips unseen names. Try [lesson 105](https://dmoliveira.github.io/scikit-learn-in-rust/#playbook)
+to tell a zero reading from an absent gauge.
+
+### Check word boundaries before training
+
+Inspect the terms on a sample of your training text:
+
+```python
+from sklearn_rust import CountVectorizer
+
+docs = ["किताब है", "किताब red", "blue"]
+print(CountVectorizer().fit(docs).get_feature_names_out().tolist())
+# ['blue', 'red', 'किताब', 'है']
+```
+
+The default `CountVectorizer` in scikit-learn 1.10.0 keeps only `blue` and
+`red` here (see [scikit-learn/scikit-learn#30935](https://github.com/scikit-learn/scikit-learn/issues/30935)).
+Our `CountVectorizer`, `TfidfVectorizer` and `HashingVectorizer` share a
+[tokenizer](src/feature_extraction.rs) that lowercases text and keeps runs
+of at least two Unicode scalar values matching Rust's `is_alphanumeric()`
+or `_`. Rust counts the vowel signs in `किताब` and `है` as alphabetic,
+while Python's default `\w` excludes them. The virama (`U+094D`) breaks
+the Rust run too: `हिन्दी english` yields `हिन`, `दी` and `english`.
+
+This character rule can split Indic words. Different boundaries change
+feature columns and TF-IDF weights, so reuse the training vectorizer for
+prediction. Even with the same hash width, different terms can populate
+different buckets.
 
 ### Discover topics without labels
 
@@ -811,9 +904,9 @@ topic-by-term arrays and the random stream between calls.
 
 | Estimator | Training method | When to use it |
 |---|---|---|
-| `PCA` | Full centered SVD; optional whitening and variance-fraction selection | Dense data that fits in memory |
+| `PCA` | Full centered SVD on dense data, implicit centering on CSR; optional whitening | Keep directions of variation around the training mean |
 | `IncrementalPCA` | Update a truncated basis with `partial_fit` | Dense batches; batch boundaries can affect the result |
-| `TruncatedSVD` | Full uncentered SVD on dense data, seeded randomized SVD on CSR | Sparse text where centering would fill in zeros |
+| `TruncatedSVD` | Full uncentered SVD on dense data, seeded randomized SVD on CSR | Measure from zero, for example in a document-term matrix |
 | `FastICA` | Whiten, then rotate to separate statistically independent signals | Recover sources mixed across several sensors |
 | `FactorAnalysis` | Estimate common factors and a separate noise variance for each feature | Compare latent dimensions by held-out log likelihood |
 | `NMF` | Alternate nonnegative updates of sample weights and dictionary rows | Explain counts as sums of parts |
@@ -827,6 +920,8 @@ These models support `transform` and `inverse_transform`. Python `IncrementalPCA
 also accepts sparse input and densifies one batch at a time. The
 [projection lab](https://dmoliveira.github.io/scikit-learn-in-rust/#projection)
 shows how centering changes the axis that gets retained.
+In the [blank note notebook](notebooks/blank-note.ipynb), see why a
+sparse row without a single stored entry can have a nonzero PCA score.
 
 `FastICA::new(2)` looks for two independent signals. The parallel algorithm
 updates both directions together; deflation extracts one at a time. Both
@@ -900,8 +995,9 @@ eigensolve. New rows reuse the training coordinates through local interpolation.
 `TSNE` fits a visualization rather than a reusable projection. Select
 `TsneMethod::Exact` for all pairs or `TsneMethod::BarnesHut { angle: 0.5 }`
 for sparse attractions and approximate repulsion in up to three dimensions.
-For CSR input or precomputed distances use `TsneInit::Random` or supply
-starting coordinates. Use `manifold::trustworthiness` to check how well
+Dense and CSR features support the default centered PCA start. For
+precomputed distances use `TsneInit::Random` or supply starting coordinates.
+Use `manifold::trustworthiness` to check how well
 neighbors survived the embedding. Compare neighborhoods across runs:
 t-SNE coordinates can rotate, reflect and settle at different local minima.
 The [sparse t-SNE example](examples/sparse_tsne.rs) maps points on separate
@@ -1010,6 +1106,14 @@ or `OneHotEncoder` for one indicator block per column. These Rust types
 accept strings or comparable numeric values. [Encoding checks](tests/encoding.rs)
 include a sparse round trip with 10,000 categories.
 
+Python's `LabelEncoder` and `LabelBinarizer` also accept one-shot
+iterators. `fit_transform` reads each target once and reuses the labels
+in Rust to learn the vocabulary and encode the rows. For example,
+`LabelEncoder().fit_transform(iter(["b", "a", "b"]))` gives `[1, 0, 1]`.
+Keep IDs as integers: converting `2**63 + 1` and `2**63 + 2` to floats
+before fitting makes them indistinguishable.
+[Try the exact integer and sparse examples →](tests/test_label_sequences.py)
+
 `TargetEncoder::fit_transform` returns a fitted map and cross-fitted
 training features. Each training row uses only targets from other folds.
 New categories use the training mean or class proportions. To keep related
@@ -1094,8 +1198,8 @@ the same Rust summaries.
 The default Rust build compiles imports for **all 207 paths** in scikit-learn
 1.10.0's [`all_estimators()` snapshot](docs/estimators.json). This includes
 transformers, selectors and meta-estimators. Options and numerical results
-can differ. Python bindings export all **207 paths** (185 core and
-pure-Python estimators out of the box, plus 22 optional FerroLearn-backed
+can differ. Python bindings export all **207 paths** (193 core and
+pure-Python estimators out of the box, plus 14 optional FerroLearn-backed
 estimators when built with `--features full` and OpenBLAS).
 
 Start with [mixed columns and cross-validation](docs/model_selection.md),
@@ -1112,7 +1216,9 @@ backends install OpenBLAS (`brew install openblas` on macOS or
 cargo run --locked --features full --example workflow
 ```
 
-For integrated models, import `Fit`, `Predict` or `Transform`. See the
+For a FerroLearn model, import `Fit`, `Predict` or `Transform` from the crate
+root. Use the [explicit `::backend` paths](docs/coverage.md#migrating-a-full-import)
+for older `full` imports. See the
 [Iris workflow](examples/workflow.rs) for a training-only scaler and held-out test set.
 The core k-nearest neighbors estimators use exact Euclidean search, keeping at
 most `2k` candidates per active query. With `full`, the original generic and tree-based
@@ -1132,9 +1238,10 @@ estimators remain available via `sklearn_rust::neighbors::backend`.
 - [Contributing](CONTRIBUTING.md) · Next: more reference datasets, sparse classifiers
   and additional bindings. Changes land by feature.
 
-## ❤️ Support
+## 🤝 Contributors
 
-[Donate via Stripe](https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00) to support
-new lessons, experiments and maintenance. The library and playbook are free.
+- **[Diego Marinho](https://github.com/dmoliveira)** — project maintainer.
+- **[Community contributors](https://github.com/dmoliveira/scikit-learn-in-rust/graphs/contributors)** — code, tests and documentation.
+- **GPT (OpenAI)** — AI assistant for drafting this README.
 
 [MIT](LICENSE) · Independent project, unaffiliated with scikit-learn.

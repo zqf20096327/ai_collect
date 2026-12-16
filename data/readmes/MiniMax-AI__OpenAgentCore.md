@@ -1,3 +1,5 @@
+![One core. Many agents. Open infrastructure for AI agents.](docs/assets/banner.jpg)
+
 # OpenAgentCore
 
 An open-source implementation of Managed Agents. Define an agent once, then run it in long sessions that call tools and work in a sandbox of their own, on your machines and with your models.
@@ -25,7 +27,7 @@ This starts the server and MySQL and prints the Console address. Open it, create
 
 The Console is in English and Chinese. It follows the language of the browser, and the sidebar has a switch.
 
-The account you created is the administrator. To let someone else in, create a workspace for them under **Workspaces** and send them its API key: it signs them in to the Console, the CLI and the API, and they see only that workspace. See [Who can do what](docs/access.md).
+The account you created is the administrator. To let someone else in, create a space for them under **Spaces** and send them its API key: it signs them in to the Console, the CLI and the API, and they see only that space. They create and change things through the CLI or the API; the Console shows them what they have. See [Who can do what](docs/access.md).
 
 The same agent is available over the API. Create a key under **Account & Keys**, then:
 
@@ -47,7 +49,7 @@ curl -s "$OAC/v1/sessions/$SESSION/events" -H "x-api-key: $KEY" | jq -r '.data[]
 
 Run the last command again to see the session progress, or open it in the Console.
 
-The `oac` command does the same in one line and waits for the reply, which suits scripts and other agents: `~/.oac/core/oac login http://localhost:8080`, then `~/.oac/core/oac run 'Write a haiku to /workspace/haiku.txt, then read it back.'`. See [docs/cli.md](docs/cli.md).
+The `oac` command does the same and prints the turn as it happens, which suits scripts and other agents. On another machine, `curl -fsSL https://openagentcore.dev/cli.sh | bash` installs it. On this one: `~/.oac/core/oac login --api-url http://localhost:8080 --with-api-key`, then `~/.oac/core/oac sessions run 'Write a haiku to /workspace/haiku.txt, then read it back.' --agent "$AGENT" --environment "$ENVIRONMENT"`. It has a command for every operation of the API. See [docs/cli.md](docs/cli.md).
 
 ## How it works
 

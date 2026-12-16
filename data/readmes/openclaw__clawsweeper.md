@@ -304,16 +304,15 @@ Review is proposal-only. It never closes items.
 - Each admitted item gets its own review workflow for the selected target.
 - The `CLAWSWEEPER_CODEX_AUTH_MODE` repository variable determines how hosted
   Codex reviews select a model. In `login` and `proxy` modes, the
-  `CLAWSWEEPER_MODEL` GitHub Actions secret sets the model. Both modes use
-  medium reasoning. In `clawrouter` mode, Codex uses a
+  `CLAWSWEEPER_MODEL` GitHub Actions secret sets the model. In
+  `clawrouter` mode, Codex uses a
   [private inference alias](docs/private-inference.md) instead.
-- Issues and pull requests authored by an OWNER, MEMBER, or
-  COLLABORATOR, or by anyone whose live repository permission is `write`,
-  `maintain`, or `admin`, use priority (fast) service; other items use standard
-  service. Write access alone does not make an item maintainer-authored for
-  close policy. Assist answers always use priority service because only
-  write-access maintainers can request them. Sweep planning and close-coverage
-  proofs use the configured ordinary-item defaults. Reviews have
+- Every hosted Codex run (reviews, assist answers, sweep planning, and
+  close-coverage proofs) uses one profile, whoever authored the item: high
+  reasoning on standard service by default. The `CLAWSWEEPER_REASONING_EFFORT`
+  and `CLAWSWEEPER_SERVICE_TIER` repository variables (for example `medium`,
+  `fast`) override it on the next run, without a deploy. Local reviews keep
+  medium reasoning. Reviews have
   a 10-minute per-item timeout.
 - Each item becomes a flat report under
   `records/<repo-slug>/items/<number>.md` with the decision, evidence,
@@ -539,8 +538,12 @@ publication, and queue lifecycle.
   the token in a URL, log it, or send it to a non-GitHub host. Without a token,
   use public endpoints and pre-fetched context. Read downloaded media through
   the local proof manifest. A blocked request is not evidence against a PR.
-  Setup must prove allowed HTTPS, denied unlisted HTTPS, and denied checkout
-  writes before reviews can publish. Offline local reviews retain their existing
+  On Linux the profile lets an allowlisted hostname resolve to a loopback
+  address, because hosted runners with the Actions egress proxy answer
+  `api.github.com` with a local forwarder; loopback and private IP literals and
+  unlisted names stay blocked, and macOS keeps the stricter default.
+  Setup must prove allowed HTTPS, denied unlisted HTTPS, an unreachable host
+  loopback listener, and denied checkout writes before reviews can publish. Offline local reviews retain their existing
   network restriction. The `review-network-smoke` PR CI job proves the same
   enforcement on Ubuntu without secrets. Capability text follows the active
   runner: OpenClaw uses gateway network execution without the Codex proxy or

@@ -628,7 +628,7 @@ Token groups:
 
 > **Stability contract**: token _names_ and _roles_ follow semver. Exact default _values_ may shift under minor bumps as the visual design evolves — override what you need locked.
 
-Vue accepts `:typography="ArticleShell"` and `:extra-styles="StyleScope"`. A Vue shell receives the theme props it declares (`fontSize`, `variant`, `colorScheme`), and the inline font-size anchor falls through to its single root. In React, replace the `Typography` prop; remember to forward `style` so injected CSS custom properties reach descendants. For automatic document ordering, attach the supplied React `ref` to the element wrapping the content. See [Custom typography](https://ai-markdown.github.io/docs/guides/custom-typography/).
+In Vue, use `const theme = defineTheme({ Typography: ArticleShell, ExtraStyles: StyleScope })` and bind the object with `<AIMarkdown v-bind="theme" :content="source" />`. A Vue shell receives the theme props it declares (`fontSize`, `variant`, `colorScheme`), and the inline font-size anchor falls through to its single root. In React, replace the `Typography` prop; remember to forward `style` so injected CSS custom properties reach descendants. For automatic document ordering, attach the supplied React `ref` to the element wrapping the content. See [Custom typography](https://ai-markdown.github.io/docs/guides/custom-typography/).
 
 ## TypeScript
 
@@ -840,7 +840,7 @@ Issues and pull requests are welcome. For non-trivial changes, please open an is
 
 Reporting a bug helps most when it includes:
 
-- The package and version (`@ai-markdown/react@3.10.0` …)
+- The package and version (`@ai-markdown/react@3.11.0` …)
 - The relevant `<AIMarkdown>` / `<MantineAIMarkdown>` props
 - A minimal markdown sample that reproduces the issue
 - For streaming-related bugs: the chunk sequence (one string per chunk)

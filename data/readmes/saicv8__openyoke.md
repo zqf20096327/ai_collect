@@ -41,7 +41,7 @@ Most local-LLM tools give you a plain chat box. OpenYoke gives you a **thinking 
 - ✍️ **Streaming responses** — tokens render live as the model generates, like the tools you already love.
 - 📚 **In-app model management** — browse open models (Llama, Qwen, Mistral, Gemma, Phi, DeepSeek, and more), pull them with progress, and remove them to reclaim disk.
 - 💾 **Your data, your folder** — pick where conversations and settings are saved; everything persists across restarts as plain JSON.
-- 🎨 **Minimal, Notion-inspired UI** — clean, compact, and out of your way. **Light and dark themes** (explicit or following your system), an adjustable **text size**, and a sidebar you can slide shut with `⌘B` when you want the full window for thinking. Configuration lives in one **Settings** dialog and saves as you type.
+- 🎨 **Calm, warm UI** — warm neutrals with a jade accent, answers set in a bundled serif (or sans, if you prefer), and every colour checked for WCAG AA contrast. **Light and dark themes** (explicit or following your system), an adjustable **text size**, and a sidebar you can slide shut with `⌘B` when you want the full window for thinking. The chat sits in a centred column with the graph in a pane beside it, which you can resize, hide, or expand to fill the window. **Settings** and **Models** are full pages, and settings save as you type.
 - 🔌 **Local *and* cloud — your choice.** Run open models locally with Ollama, or bring your own API key for **Anthropic (Claude)**, **OpenAI (and any OpenAI-compatible API — OpenRouter, Groq, etc.)**, and **Google Gemini**. Pick any model per question, all in the same branching UI. Keys are stored locally and sent only to the provider.
 - 🌐 **Web search for *any* model.** Toggle it on and OpenYoke searches the web itself and feeds cited results into the prompt — so even a local, offline-trained model can answer with current information. No search API key required.
 
@@ -81,7 +81,7 @@ winget install Ollama.Ollama                          # or the installer from ol
 curl -fsSL https://ollama.com/install.sh | sh
 ```
 
-Make sure it's running (`ollama serve`) — it listens on `http://127.0.0.1:11434`, the address OpenYoke connects to by default. You do **not** need to pull models from the terminal; do it from the Models tab.
+Make sure it's running (`ollama serve`) — it listens on `http://127.0.0.1:11434`, the address OpenYoke connects to by default. You do **not** need to pull models from the terminal; do it from the **Models** page.
 
 ### Run the app
 
@@ -107,67 +107,104 @@ cargo test
 
 ### 1. First launch — choose a storage folder
 
-The first time you open OpenYoke it asks where to save your data. Enter an
-**absolute path** (e.g. `/Users/you/OpenYoke`) and click **Save & continue**.
+The first time you open OpenYoke it asks where to save your data. Click
+**Choose…** to pick a folder, or type its full path (e.g. `/Users/you/OpenYoke`),
+then click **Save & continue**.
 Your conversations and settings live there; you can change it later from
 **Settings → Storage**.
 
-> **Where are the settings?** Everything configurable — appearance, Ollama URL,
-> cloud API keys, system prompt, storage folder — is behind the **Settings**
-> button at the bottom of the sidebar. Changes save as you make them; there's no
-> Save button.
+> **Where are the settings?** Everything configurable — system prompt,
+> appearance, Ollama URL, cloud API keys, storage folder — is on the **Settings**
+> page, from the button at the bottom of the sidebar. Changes save as you make
+> them; there's no Save button. **Esc** takes you back to the chat.
 
 ### 2. Get a model to chat with
 
 You can use local models, cloud models, or both.
 
-**Local models (via Ollama)** — open the **Models** tab:
+**Local models (via Ollama)** — open **Models** in the sidebar. The dot beside
+**Ollama** at the bottom of the sidebar is green when OpenYoke can reach it.
 - **Model library** lists open models pulled live from Ollama. Type in the
   search box to filter, then click a size (e.g. `3B`) to download it — a progress
   bar shows the pull.
 - Or use **Download a model** to pull any model by its exact name (e.g.
   `llama3.2:3b`).
-- Downloaded models show under **Installed models**, where you can delete them to
+- Downloaded models show under **Installed models** with what each can do
+  (vision, tools, thinking, context size), and you can delete them there to
   reclaim disk.
 
-**Cloud models (bring your own key)** — open **Settings → Cloud API keys** and
+**Cloud models (bring your own key)** — open **Settings → Providers** and
 paste a key for **Anthropic**, **OpenAI**, and/or **Google Gemini** (OpenAI also
 takes an optional base URL for OpenRouter/Groq/etc.). Keys save as you type, and
 are stored locally and only sent to that provider.
 
 ### 3. Pick your model
 
-Use the **Active model** dropdown at the top of the sidebar. Models are grouped by
-provider (Ollama, Anthropic, OpenAI, Google). Your selection is remembered, and
-you can use a different model on different branches.
+Click the model name under the question box. It always says where your question
+will go: **Local** (it stays on this computer) or **Cloud · Anthropic**, **Cloud ·
+OpenAI** and so on. The list is grouped by provider, with icons for what each model
+can do (vision, tools, thinking) and its context size; type to search, and use the
+arrow keys and **Enter** to choose. **Manage models…** opens the Models page.
+
+Each conversation remembers its model, and a new conversation starts with the last
+one you chose. A retry with another model is for that one answer: the conversation
+keeps its own. If a conversation's model isn't available (Ollama isn't running, or
+a key was removed), OpenYoke says so and uses another for now, going back to the
+conversation's own once it's there again. The stand-in is a local model whenever
+one is installed, so a question never moves to the cloud without your choosing it.
 
 ### 4. Have a (branching) conversation
 
-The **Graph** tab is where you chat. A conversation is a tree of nodes, each node
-being one question + answer.
+A conversation is a tree of nodes, each node being one question + answer. The
+chat shows one path through it, from the first question down to the node you're
+on; the graph beside it shows the whole tree, with that node highlighted.
 
-- **Start:** click **New conversation** (sidebar) or **+ New thread** (side panel),
-  type in the **Ask the next question…** box, and hit **Ask**. Your question
+- **Start:** click **New chat** (sidebar) or **+ New thread** (graph pane), type
+  your question and press **Enter** (**Shift+Enter** for a new line). Your question
   becomes the first node and the answer streams in live.
+- **Stop:** while an answer streams, the send button becomes **Stop** (or press
+  **Esc**). What it has written so far is kept. You can type your next question
+  meanwhile; **Enter** sends it once the answer is done.
+- **Copy:** hover a question or an answer and click its copy icon. An answer is
+  copied as the model wrote it (markdown), not as the page shows it.
+- **Retry:** under each answer, **Retry** (↻) asks the same question again with the
+  same model, and the **▾** beside it picks another one. The new answer is a sibling
+  beside the original, which stays, so you can compare the two in the graph. An
+  answer that failed or was stopped, with nothing asked under it, is replaced in
+  its place instead.
+- **Edit:** click **Edit** beside a question (or press **↑** in an empty box to
+  edit the last one), change it, and click **Ask** (or **⌘Enter**). The edited
+  question becomes a new branch beside the original, which stays as it was. **Esc** cancels.
+- **Versions:** a turn that was retried or edited shows **‹ 2/3 ›** under its
+  answer (thread roots count too). Step through the versions there; each shows
+  the latest branch asked under it.
+- **Sources:** an answer that used web search lists its sources as numbered chips
+  under it, matching its `[1]`, `[2]` citations.
 - **Continue a line of thought:** click the node you want to build on, then ask —
-  a new child node appears beneath it.
-- **Branch:** click an *earlier* node and ask something different. That node now
-  has two children — two independent directions. Each branch only ever sees the
+  a new child node appears beneath it. Or click **Branch** under an earlier answer
+  in the chat to ask from there.
+- **Branch:** click an *earlier* node and ask something different. The composer
+  says **↳ New branch from turn N** when a node already has a follow-up. That node
+  now has two children — two independent directions. Each branch only ever sees the
   path from the root down to itself, so alternatives never contaminate each other.
 - **Navigate the canvas:** drag the background to **pan**, scroll to **zoom**, and
-  drag a node to **reposition** it (positions are saved). Click a node to open its
-  full path transcript in the side panel.
-- **Delete:** remove a node and everything after it with **Delete node** in the
-  panel; delete a whole conversation by hovering it in the sidebar and clicking the
-  trash icon.
+  drag a node to **reposition** it (positions are saved). Click a node to read the
+  path to it in the chat. A conversation reopens on the node you left it on.
+- **The graph pane:** drag its edge to resize it, **⤢** to expand it over the whole
+  window (again to put it back), and **✕** to hide it. In a narrow window it slides
+  over the chat instead; open it from the button at the top right of the chat.
+- **Delete:** remove the node you're on and everything after it with the trash icon
+  in the graph pane's toolbar; delete a whole conversation by hovering it in the
+  sidebar and clicking its trash icon.
 
-### 5. Web search (on by default)
+### 5. Web search (off until you turn it on)
 
-The **🌐 Web** toggle in the composer is on by default. When it's on, OpenYoke
-searches the web for your question and feeds the results — with sources — into the
-prompt. This works with **any** model, including local ones, so an offline model
-can still answer with current information. The sources are saved with the answer,
-numbered the way it cites them. Toggle it off for a plain answer.
+The **Web** toggle in the composer is off by default, so nothing goes to a search
+engine unless you ask. Each conversation remembers whether you turned it on. When
+it's on, OpenYoke searches the web for your question and feeds the results — with
+sources — into the prompt. This works with **any** model, including local ones, so
+an offline model can still answer with current information. The sources are saved
+with the answer, numbered the way it cites them. Toggle it off for a plain answer.
 
 ### 6. Tune the system prompt (optional)
 
@@ -204,6 +241,7 @@ OpenYoke is a **pure Tauri** app — a Rust backend and a dependency-free web UI
 │   • tree.rs   branching + context     │
 │   • providers/ one file per model API │
 │   • stream.rs  reading a reply stream │
+│   • generation.rs  ask + save replies │
 │   • storage.rs your data folder       │
 │   • store.rs  conversations on disk   │
 │   • catalog.rs model library          │
@@ -214,6 +252,7 @@ OpenYoke is a **pure Tauri** app — a Rust backend and a dependency-free web UI
 - `src-tauri/src/tree.rs` — pure branching-tree logic and the context-isolation walk.
 - `src-tauri/src/providers/` — one file per model provider (Ollama, Anthropic, OpenAI-compatible, Gemini) behind a shared `Provider` trait; `ollama.rs` also downloads and deletes local models.
 - `src-tauri/src/stream.rs` — reads every provider's streamed reply the same way, and stops it on cancel.
+- `src-tauri/src/generation.rs` — runs a generation: saves the node as soon as it's asked, saves the answer as it streams, and records how it ended (complete, cut off, stopped, interrupted or failed).
 - `src-tauri/src/model.rs` — the typed conversation and node format stored on disk.
 - `src-tauri/src/store.rs` — one file per conversation plus a rebuildable index.
 - `src-tauri/src/storage.rs` — resolves the user-chosen storage folder.
@@ -225,9 +264,9 @@ Milestones, epics and what we've explicitly ruled out live in
 **[ROADMAP.md](ROADMAP.md)**; the principles behind those calls are in
 **[VISION.md](VISION.md)**.
 
-Up next in **v0.2.0 — "A graph you can live in"**: stop and regenerate a
-running answer, navigate large trees (collapse, tidy layout, in-conversation
-search), and full keyboard/accessibility support.
+Up next in **v0.2.0 — "A graph you can live in"**: navigate large trees
+(collapse, tidy layout, in-conversation search), and full keyboard/accessibility
+support.
 
 ## Contributing
 

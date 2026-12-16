@@ -25,6 +25,8 @@ Go Music DL 是一个多平台音乐搜索与下载工具，支持 **Web**、**T
 Android 用户优先选择 `arm64-v8a` APK，只有分片 APK 无法安装时再使用全 ABI 兼容包。
 iOS 的未签名 IPA 需要先签名才能安装。可以使用 [xtool](https://github.com/xtool-org/xtool)、SideStore、AltStore 或自己的开发者证书。
 
+iOS 默认将歌曲保存到「文件」App → 浏览 → 我的 iPhone（或 iPad）→ MusicDL → Downloads。自定义目录请填写相对路径，例如 `Downloads/音乐`。旧版因目录权限失败的任务可在升级后重试。
+
 ### 使用 xtool 签名安装 iOS 应用
 
 从上表下载 `music-dl-ios-unsigned.ipa`。按 xtool 官方指南配置 [Linux 或 Windows（WSL 2）](https://xtool.sh/documentation/xtooldocs/installation-linux) 或 [macOS](https://xtool.sh/documentation/xtooldocs/installation-macos)。Linux 和 WSL 环境还需安装 `zip` 和 `unzip`。
@@ -167,7 +169,8 @@ Spotify 不再强制要求 Cookie 或开发者凭据：歌曲、专辑、歌单�
 ## 歌单分类与我的歌单
 
 * **歌单分类**：支持网易云、QQ、酷狗、酷我、咪咕、千千、JOOX、汽水、Apple Music 和 Spotify；汽水提供每日推荐、流行、华语、欧美、国风等分类。
-* **我的歌单**：登录或配置 Cookie / Token 后，可读取网易云、QQ、酷狗、汽水和 Spotify 的个人歌单、收藏及喜欢的歌曲。
+* **我的歌单**：登录或配置 Cookie / Token 后，可读取网易云、QQ、酷狗、汽水、Bilibili 和 Spotify 的个人歌单、收藏及喜欢的歌曲。
+* **B 站收藏夹**：在搜索框粘贴 `https://space.bilibili.com/用户UID` 查看可见的收藏夹歌单，或粘贴 `https://space.bilibili.com/用户UID/favlist?fid=收藏夹ID` 打开指定歌单。每条视频对应一首曲目，多分 P 视频播放第一 P。登录后可在「我的歌单」查看自己的收藏夹。
 * **站内处理**：分类歌单和个人歌单均可查看详情、播放、下载、批量操作或导入本地歌单。
 
 ## 排行榜
@@ -412,7 +415,7 @@ TUI 在输入界面按 `w` 直接拉取推荐歌单，然后回车进详情。
 | 5sing       | `fivesing` | ✅   | ✅   | ✅   | ✅       | ✅       | ❌       | ❌       | ❌       | ❌          | ✅       | ✅           | ❌       | ❌       | ❌           |                                                                                                                                                                   |
 | Jamendo     | `jamendo`  | ✅   | ✅   | ✅   | ✅       | ⚠️     | ❌       | ❌       | ❌       | ❌          | ✅       | ✅           | ✅       | ✅       | ✅           | 歌单搜索可能返回空，公开歌单链接可解析                                                                                                                            |
 | JOOX        | `joox`     | ✅   | ✅   | ✅   | ✅       | ✅       | ❌       | ✅       | ❌       | ❌          | ✅       | ✅           | ✅       | ✅       | ✅           | 歌单支持 OpenJOOX 接口和网页数据兜底                                                                                                                              |
-| Bilibili    | `bilibili` | ✅   | ✅   | ✅   | ✅       | ✅       | ❌       | ❌       | ❌       | ✅          | ✅       | ✅           | ❌       | ❌       | ❌           | 支持 FLAC 无损                                                                                                                                                    |
+| Bilibili    | `bilibili` | ✅   | ✅   | ✅   | ✅       | ✅       | ❌       | ❌       | ✅       | ✅          | ✅       | ✅           | ❌       | ❌       | ❌           | 支持 FLAC 无损                                                                                                                                                    |
 | Apple Music | `apple`    | ✅   | ⚠️ | ✅   | ✅       | ✅       | ❌       | ✅       | ❌       | ❌          | ✅       | ✅           | ✅       | ✅       | ✅           | 下载仅 preview，完整需 gamdl 解密                                                                                                                                 |
 | Spotify     | `spotify`  | ✅   | ⚠️ | ✅   | ✅       | ✅       | ✅       | ✅       | ✅       | ❌          | ✅       | ✅           | ✅       | ✅       | ✅           | 官方 API 仅提供 30 秒 preview；歌曲 / 专辑 / 歌单搜索、公开链接解析、分类、榜单和歌词均无需凭据，搜索走匿名 Web Player，配置凭据后优先官方 API；个人歌单仍需 OAuth |
 
@@ -518,7 +521,7 @@ Web 首页歌单入口旁提供“歌单分类”和“我的歌单”。歌单�
 先确认系统已安装 FFmpeg 且 `ffmpeg -version` 可执行；若不可用，程序会降级为原始音频下载（不内嵌封面/歌词）。
 
 **Q: 桌面版的数据保存在哪里？**
-`desktop_go` 会忽略启动时的工作目录，统一使用系统用户配置目录下的 `music-dl`：设置数据库为 `music-dl/data/settings.db`，Cookie 和默认下载目录也在该数据目录中。macOS 从 Finder 双击启动、Windows 从安装目录启动时都不会再尝试写入只读的当前目录。
+`desktop_go` 将设置数据库和 Cookie 保存到系统用户配置目录下的 `music-dl/data`。桌面版优先将新曲库放在系统音乐文件夹的 `MusicDL` 子目录，已有的 `data/downloads` 目录继续使用。Android 默认使用共享存储的 `Music/MusicDL`，需要授予文件访问权限。iOS 默认使用「文件」里的 `MusicDL/Downloads`。自定义的有效路径会保留。可在设置里点击「打开已保存的下载目录」查看文件。
 
 ### Windows 任务栏缩略图工具栏
 

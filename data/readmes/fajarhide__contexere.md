@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="media/logo.png" alt="Contexere Logo" width="300" />
+  <img src="media/logo.png" alt="Contexere Logo" width="160" />
 
 <h1>Contexere</h1>
 <p align="center">
@@ -55,6 +55,8 @@ It costs about 21 ms per command. Savings depend on what your agent does; run `c
 ```bash
 brew install fajarhide/tap/contexere
 ```
+
+On an Apple silicon Mac this also installs the desktop app, and `brew upgrade fajarhide/tap/contexere` keeps both on the same version. Open it with `contexere app`.
 
 | Where | Command |
 |---|---|

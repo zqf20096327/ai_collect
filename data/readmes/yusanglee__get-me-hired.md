@@ -9,6 +9,7 @@ finds new roles, scores them against your background, and shows them on one revi
 builds a tailored resume from bullets you've already approved, drafts cover letters and answers, and fills the
 application forms up to the Submit button. It works for any field: setup builds the search around your own resumes
 and job titles. **Nothing is submitted, sent or written to your tracker until you say yes to that specific item.**
+Claude Code is tested on a Mac and on a Windows PC ([platform support](#platform-support)).
 
 ![The review page: every role found today, scored and grouped by tier, with Apply, Hold, Pass and Manual buttons](docs/images/review-page.png)
 
@@ -88,8 +89,9 @@ flowchart TD
 |---|---|
 | An AI coding tool | Claude Code is recommended and the only one tested. Codex CLI, Gemini CLI and Antigravity CLI are experimental. |
 | Homebrew (macOS only) | A free installer for Mac. It installs everything below with two commands. |
+| Git (Windows only) | Claude Code on Windows runs its commands in Git Bash, which comes with Git for Windows. |
 | Python 3.9 or newer | Runs the engine (`gmh`). Standard library only, no `pip install`. |
-| Node.js 18 or newer | Builds resumes and cover letters, and runs the browser server for filling forms. |
+| Node.js 22 or newer | Builds resumes and cover letters, and runs the browser server for filling forms. |
 | LibreOffice | Turns resumes and cover letters into PDFs. |
 | poppler (`pdftotext`) | Reads PDF resumes during setup and checks every built PDF. |
 | Google Chrome | The browser that forms are filled in. |
@@ -142,7 +144,7 @@ sudo apt update
 sudo apt install python3 nodejs npm libreoffice poppler-utils
 npx playwright install chrome
 ```
-Check `node -v` says 18 or newer. Ubuntu 22.04 and older ship an older Node; install a current one from
+Check `node -v` says 22 or newer. Ubuntu 24.04 and older ship an older Node; install a current one from
 [nodejs.org](https://nodejs.org) instead.
 
 ### Windows
@@ -154,21 +156,27 @@ winget install OpenJS.NodeJS.LTS
 winget install TheDocumentFoundation.LibreOffice
 winget install Google.Chrome
 winget install oschwartz10612.Poppler
+winget install Git.Git
 ```
-Open a new terminal afterwards and check `py -3 --version`, `node -v` and `pdftotext -v`. If `pdftotext` isn't
-found, add poppler's `bin` folder to your PATH. Native Windows is covered by CI for the engine, but the full plugin
-flow hasn't been run on Windows yet.
+Close PowerShell and open a new PowerShell window (so it sees the new programs), then check `py -3 --version`,
+`node -v` and `pdftotext -v`; each should print a version. winget adds poppler to your PATH itself. If you installed
+the Claude app before these, quit it fully (right-click its tray icon, Quit) and open it again.
+
+Git for Windows ships a different `pdftotext` (from xpdf) that Claude Code's shell finds before poppler's. The engine
+looks for poppler's on its own, and `gmh setup check` tells you if it finds only xpdf's.
 
 ## Install on Claude Code (recommended)
 
 Install Claude Code first ([claude.com/claude-code](https://claude.com/claude-code)) and sign in.
 
-1. **Add the marketplace and install the plugin.** In Claude Code:
+1. **Add the marketplace and install the plugin.** In Claude Code in a terminal:
    ```
    /plugin marketplace add yusanglee/get-me-hired
    /plugin install get-me-hired@get-me-hired
    ```
-2. **Restart Claude Code.**
+   In the Claude desktop app (Code tab), typing `/plugin` opens the app's plugin settings instead: add the marketplace
+   there with `yusanglee/get-me-hired`, then install get-me-hired from it.
+2. **Restart Claude Code** (in the desktop app, quit it fully and open it again).
 3. **Check it worked.** `/plugin` lists get-me-hired with no errors, and typing `/get-me-hired:` lists its skills
    (`/get-me-hired:setup`, `/get-me-hired:today` and the rest).
 4. **Run setup**, with the folder you want your job-search files in:
@@ -184,49 +192,49 @@ Install Claude Code first ([claude.com/claude-code](https://claude.com/claude-co
    gmh setup tools --workspace ~/JobSearch
    ```
 
-**What is `gmh`?** The engine's command line. The skills run it for you; you rarely need to. It lives in the
-plugin's `bin/` folder: `~/.claude/plugins/marketplaces/get-me-hired/bin/gmh` for an installed plugin (on Windows,
-`bin\gmh.cmd` in that folder). `gmh --help` lists its commands. Commands take `--workspace <folder>`, or set
-`GMH_WORKSPACE` to your workspace once.
+**What is `gmh`?** The engine's command line. The skills run it for you; you rarely need to. Inside Claude Code it's
+on the PATH, so plain `gmh` works. Outside it (your own terminal), run it from the plugin's `bin/` folder:
+`~/.claude/plugins/marketplaces/get-me-hired/bin/gmh` for an installed plugin; on Windows in PowerShell,
+`& "$env:USERPROFILE\.claude\plugins\marketplaces\get-me-hired\bin\gmh.cmd"`. `gmh --help` lists its commands.
+Commands take `--workspace <folder>`, or set `GMH_WORKSPACE` to your workspace once.
 
 **Optional:** `gmh setup permissions --workspace ~/JobSearch` merges a suggested deny list (no `rm -rf`, no
 `git push`, no reading `~/.ssh` or `.env` files, no direct edits to `tracker.csv`) into
 `~/JobSearch/.claude/settings.json`. Review it first; it keeps what is already there.
 
 **Pick one path:** install from the marketplace as above, *or* try a clone without installing with
-`claude --plugin-dir <folder>`. Not both at once.
+`claude --plugin-dir <folder>`. Not both at once. To install a local folder (a clone or a test build) for the desktop
+app, which can't add a folder marketplace itself, use the `claude` command line once
+(`npm install -g @anthropic-ai/claude-code`): remove the GitHub marketplace in the app first (both are named
+get-me-hired), then `claude plugin marketplace add <folder>` and `claude plugin install get-me-hired@get-me-hired`,
+and restart the app.
 
 ## Other tools (experimental, untested)
 
-Codex CLI, Gemini CLI and Antigravity CLI support is built and covered by structure tests, but has **never been run
-on a real Codex, Gemini or Antigravity install**. Expect rough edges, and please open an issue with what you find.
+Codex has been through a real daily run on macOS, Confirm choices on the review page included; on Codex you fill
+and submit application forms yourself. Gemini CLI and Antigravity CLI support is experimental, covered by structure
+tests only. Use one AI tool per workspace at a time: two tools writing the same workspace at once can lose a
+tracker or queue update.
 
-### Codex CLI
-1. Add the marketplace (`.agents/plugins/marketplace.json` in this repo), then install the plugin from `/plugins`
-   inside Codex:
-   ```
-   codex plugin marketplace add yusanglee/get-me-hired
-   ```
-   If your Codex version uses a different command for adding a marketplace, follow Codex's own docs; the
-   marketplace file is the same.
-2. Tell the engine it's working for Codex, so setup writes `AGENTS.md` (Codex's context file) instead of
-   `CLAUDE.md`. Set this in your shell before starting Codex:
+### Codex CLI and desktop
+
+1. Add the marketplace, install the plugin, and check that it is enabled.
    ```bash
-   export GMH_TOOL=codex
+   codex plugin marketplace add yusanglee/get-me-hired
+   codex plugin add get-me-hired@get-me-hired
+   codex plugin list --marketplace get-me-hired
    ```
-   In PowerShell: `$env:GMH_TOOL = "codex"`.
-3. Ask Codex to use the get-me-hired setup skill, with your workspace folder. Setup creates the workspace and writes
-   the helper agents into `<workspace>/.codex/agents/`. The commands it runs, if you'd rather run them yourself from
-   the plugin folder:
+   In the desktop app, open a new Codex chat. Reopen the app if the skills have not refreshed.
+2. Open a local folder dedicated to your job search and ask for the `get-me-hired:setup` skill. Codex setup writes
+   `AGENTS.md`. From the plugin folder you can also initialize it explicitly.
+   ```bash
+   ./bin/gmh setup init ~/JobSearch --pack later --tool codex
+   ./bin/gmh setup agents --tool codex ~/JobSearch
+   ./bin/gmh setup check --tool codex --workspace ~/JobSearch
    ```
-   gmh setup init ~/JobSearch --pack later --tool codex
-   gmh setup agents --tool codex ~/JobSearch
-   ```
-   `gmh setup check --tool codex` repairs an existing `AGENTS.md` after an update.
-4. Each day, ask Codex to use the get-me-hired today skill.
-
-**Submitting on Codex:** Codex runs a hook's "ask" without asking, so the guard *blocks* every submit-capable
-browser call. You always click Submit yourself in the browser tab, then say it went through.
+3. Once setup is complete, ask for `get-me-hired:today` in the same workspace. Select roles on the local review
+   page and click **Confirm choices**. Codex reads the choices and shows a dry run for approval. Use **Copy picks**
+   if localhost access is unavailable. Codex prepares the materials, and you fill and submit forms in your browser.
 
 ### Gemini CLI
 Gemini CLI is now for Gemini Code Assist Standard and Enterprise (a paid plan or API key): Google moved free, Google
@@ -264,8 +272,9 @@ call that could submit, and the context file tells the model to have you click S
 asks before any browser call that could submit, if Antigravity honors it (untested).
 
 ### What doesn't work outside Claude Code
-- **No claude.ai review page.** You get the same page as a local file (`<workspace>/run-review/run-review.html`).
-  Its **Copy picks** button copies a line you paste into chat; there's no Confirm button.
+- **No claude.ai review page.** You get the same page from a local review server (`gmh review serve`), with a
+  **Confirm choices** button; then the chat shows a dry run. If the server can't run, the page is a local file
+  (`<workspace>/run-review/run-review.html`) whose **Copy picks** button copies a line you paste into chat.
 - **No claude.ai Gmail connector.** Use a Gmail MCP server if you have one, or a Google Takeout `.mbox` export.
 - **Agent models are approximate.** Codex agents run on the session's model, with a reasoning effort mapped from
   the Claude model; Gemini agents inherit the session's model.
@@ -278,8 +287,8 @@ asks before any browser call that could submit, if Antigravity honors it (untest
 |---|---|---|---|
 | Claude Code | macOS | Tested | None known. |
 | Claude Code | Linux | CI only | Engine tests run on Ubuntu in CI; the full plugin flow hasn't been run. |
-| Claude Code | Windows | CI only | Engine and resume-builder tests run on Windows in CI; the full plugin flow hasn't been run. Use `bin\gmh.cmd`. |
-| Codex CLI | macOS, Linux, Windows | Untested | Structure tests only. You click Submit. No artifact review page or Gmail connector. |
+| Claude Code | Windows | Tested on a PC | Windows 11 PC with the Claude desktop app: setup, a full day (Gmail sync, find and score, review page, resumes, cover letters) and one form filled up to Submit. Needs Git for Windows. The fixes from that test (1.0.2) passed CI on Windows but haven't been run on the PC again. |
+| Codex CLI / desktop | macOS | Daily run tested | You fill and submit forms. Local review page with Confirm choices. Gmail is optional. Linux and Windows untested. |
 | Gemini CLI | macOS, Linux, Windows | Untested | Structure tests only. Needs a paid plan or API key. You click Submit. No artifact review page or Gmail connector. |
 | Antigravity CLI | macOS, Linux, Windows | Untested | Structure tests only. No helper agents (the session does their work). You click Submit. No artifact review page or Gmail connector. |
 
@@ -306,7 +315,7 @@ helper agents inside it; nothing opens another session.
    day; if you start the day twice, it asks before running again.
 4. **Reads.** Each new A and B role is read against your resume by a helper agent.
 5. **Review and pick.** You get the review page (in Claude Code with claude.ai artifacts, a private page beside the
-   chat with a **Confirm choices** button; elsewhere a local file with **Copy picks**). Pick apply, manual, hold or
+   chat with a **Confirm choices** button; elsewhere a local page with **Confirm choices**, or **Copy picks** if it can't run). Pick apply, manual, hold or
    pass per role or per section. It shows you a dry run of your picks; **you approve** before anything is written.
 
    ![The review page with tiers, fit scores, strength badges and Apply, Hold, Pass and Manual buttons](docs/images/review-page.png)
@@ -409,9 +418,8 @@ submit or write the tracker.
   no one-word last lines, and how much space page 1 may leave empty. Set them with
   `gmh setup config resume <key> <value>`; [docs/GUIDE.md](docs/GUIDE.md#resume-layout-rules) lists every key.
 - **The submit guard**: a second check before any browser call that could submit an application. Claude Code: a
-  hook (`hooks/claude.json`, `hooks/approval_guard.js`) opens a permission prompt. Codex: the same guard blocks the
-  call, so you click Submit. Gemini CLI: a policy (`policies/submit-guard.toml`) asks you. Antigravity CLI: you click
-  Submit, and a hook (`hooks.json`) asks if Antigravity honors it.
+  hook (`hooks/claude.json`, `hooks/approval_guard.js`) opens a permission prompt. In Codex, you fill and submit
+  the form in your own browser. Gemini CLI uses a policy prompt. In Antigravity CLI, you click Submit.
 
 ## Where it works best (honest limits)
 
@@ -446,8 +454,8 @@ submit or write the tracker.
   by accident.
 - **If you fork this repo, your fork is public.** Keep your workspace out of it. Never copy `profile.yaml`,
   `tracker.csv`, resumes or anything else from your workspace into the repo folder.
-- **The submit guard** is a second check, not the approval: Claude Code asks with a permission prompt, Codex blocks
-  the call so you click Submit, Gemini CLI asks through a policy, and on Antigravity CLI you click Submit.
+- **The submit guard** adds a permission prompt in Claude Code. In Codex, you fill and submit in your browser.
+  Gemini CLI asks through a policy, and on Antigravity CLI you click Submit.
 
 ## FAQ and troubleshooting
 
@@ -461,7 +469,8 @@ Run `gmh setup tools --workspace <your workspace>`. It installs the package into
 survives plugin updates.
 
 **"LibreOffice not found".**
-Install LibreOffice. If it's installed somewhere unusual, set `paths.soffice` in your workspace's `config.json` to the
+Install LibreOffice (Windows: `winget install TheDocumentFoundation.LibreOffice`). If it's installed somewhere
+unusual, set `paths.soffice` in your workspace's `config.json` to the
 full path of `soffice` (or set the `SOFFICE` environment variable).
 
 **Very few roles in my field.**
@@ -473,6 +482,10 @@ Give your pack a Built In category or a remote100k category and turn those board
 **Windows: gmh says it needs Python 3.9, or `python` opens the Microsoft Store.**
 Install Python from python.org or with `winget install Python.Python.3.13`; it includes the `py` launcher.
 `bin\gmh.cmd` tries `py -3` first, then `python`.
+
+**Windows: resume checks fail, or `gmh setup check` says "pdftotext ... is xpdf's".**
+Install poppler (`winget install oschwartz10612.Poppler`) and restart the Claude app. Git for Windows' own
+`pdftotext` can't read the resumes' layout; the engine uses poppler's once it's installed.
 
 **"RERUN-GUARD" when I start the day again.**
 Finding and scoring run once a day. It asks whether to keep today's results or run again anyway; nothing changes

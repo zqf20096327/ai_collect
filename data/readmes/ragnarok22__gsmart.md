@@ -37,7 +37,7 @@ Prefer another package manager? Use `pnpm add -g gsmart` or `yarn global add gsm
 gsmart login
 ```
 
-- **OpenAI:** choose **ChatGPT subscription** to sign in through your browser, or **API key** to paste a key.
+- **OpenAI:** choose **Continue with ChatGPT** to sign in through your browser and pick a model from your plan, or **API key** to paste a key.
 - **Other hosted providers:** paste your API key when prompted.
 - **Custom / local:** enter an OpenAI-compatible base URL and model ID; leave the key blank for a keyless server.
 

@@ -30,23 +30,18 @@ If you maintain local research builds, [Kiku Lab](control/docs/MODELS.md#kiku-la
 
 ## Getting started
 
-Use Windows 10 or 11 (64-bit), a dedicated NVIDIA GPU with a current Vulkan driver, Git, Rust and MSVC C++ build tools. A fresh setup needs **9.9 GB for models** plus two Python environments and CUDA libraries. VoxCPM2 requires CUDA with BF16 support.
+Download **Kiku-Studio-Setup-vX.Y.Z.exe** from the [latest Windows release](https://github.com/levox00/Kiku/releases/latest). Open it and choose whether to download the voice models now. The installer includes Studio, the Rust Discord gateway and the Brain service. No Git checkout or Rust compiler is required.
 
-Setup can install Node.js 22.13+, FFmpeg and Python 3.12 x64 via WinGet. To skip the default model download, set `$env:KIKU_INSTALL_NERVE='0'` in PowerShell before running the installer. [Existing installations and alternatives](docs/STUDIO.md#getting-started).
-
-~~~powershell
-git clone https://github.com/levox00/Kiku.git
-cd Kiku
-.\INSTALL.cmd
-cargo build --locked --manifest-path control/Cargo.toml
-~~~
+Use 64-bit Windows 10 or 11 with an NVIDIA GPU and current Vulkan drivers. Setup needs internet access and can install Node.js 22.13+ and FFmpeg via WinGet. The optional Kiku Nerve setup adds about 9.9 GB of models plus Python 3.12 and CUDA runtimes. VoxCPM2 requires BF16 support. [Developer checkout and alternatives](docs/STUDIO.md#getting-started).
 
 1. Search for **Kiku Studio** in Windows Start or run `KIKU-CONTROL.cmd`. Without a token, select **Use microphone** on first launch. Studio remembers this choice and keeps the mic off until you start a conversation.
 2. For Discord only, create a bot in the [Discord Developer Portal](https://discord.com/developers/applications) and invite it with `bot` and `applications.commands`. Grant **View Channel**, **Connect** and **Speak**. Paste the token into **Connect Discord** and choose **Save and connect**. If the bot is on several servers, fill in **Server ID**. Keep `.env` private. It stores the token in plain text.
 3. New installations use [Kiku Nerve](docs/STUDIO.md#kiku-nerve). Check Nemotron 3.5 ASR Streaming 0.6B and Qwen3 0.6B in **Models**, then VoxCPM2 in **Voices**. Allow extra time for the first reply while the models load.
 4. Choose a [local microphone](docs/STUDIO.md#local-microphone) in **Call**, or join a Discord voice channel and run `/join`. On Discord, use `/leave` to disconnect.
 
-**[Windows updates](control/docs/UI.md#studio-updates)** · Studio checks for stable GitHub releases at startup and hourly. Choose **Update now** to prepare a build, then **Restart and install**. Existing users can register the Start menu shortcut with `powershell -NoProfile -ExecutionPolicy Bypass -File .\setup\start-menu.ps1` from the project folder.
+Moving an existing profile? [Import a Brain and keep local models](docs/PROFILE-MIGRATION.md). The installer can import a trusted local profile into a new installation. Model directories stay linked to their original locations. Keep those folders in place.
+
+**[Windows updates](control/docs/UI.md#studio-updates)** · Studio checks for stable GitHub releases at startup and hourly. Choose **Update now** to prepare the update, then **Restart and install**. Existing users can register the Start menu shortcut with `powershell -NoProfile -ExecutionPolicy Bypass -File .\setup\start-menu.ps1` from the project folder.
 
 <details>
 <summary>The bot stops before connecting on v0.15.0 or v0.16.0</summary>
@@ -64,9 +59,15 @@ Check **Speak** in the channel and wait for the first model load. To isolate the
 
 ## Kiku Nerve
 
-For hosted replies, open [Models → Conversation API](docs/STUDIO.md#conversation-api). Choose **9Router** to browse the models on your local gateway, including TokenRouter DeepSeek Free when available. You can also use OpenRouter directly. **Use API model** sends conversation text and relevant memory context to the selected provider. Local models remain the default on new installations.
+For hosted replies, open [Models → Conversation API](docs/STUDIO.md#conversation-api). Choose **9Router** to browse the models on your local gateway, including TokenRouter DeepSeek Free when available. You can also use OpenRouter directly. Where supported, set **Thinking** for the selected route. Studio remembers the choice per model and provider. **Use API model** sends conversation text and relevant memory context to the selected provider. Local models remain the default on new installations.
 
-Native Nemotron listens to one speaker in English or German. For several microphones, choose **Parakeet v3**. In **Voices**, describe a voice or choose **Reference audio** to import an authorized 1–30 second recording. Both audio pickers detect the format and convert a local copy for the selected model. Examples include WAV, MP3, FLAC, M4A, Opus, WMA and audio-only WebM. [Voice requirements](control/docs/TTS.md) · [Model settings and upgrades](control/docs/MODELS.md#kiku-nerve-and-upgrades)
+Start in [Models → By task](control/docs/UI.md). Check which model handles speech recognition, conversation, voice, memory building and Discord tools. Studio distinguishes a selected model from a loaded worker and shows verified sharing with a Lab voice. Conversation can use available memories. The Brain builder organizes memories separately.
+
+[![Models by task in a synthetic setup with local speech, reply, voice and memory models](docs/media/kiku-model-tasks.png)](docs/media/kiku-model-tasks.png)
+
+For group calls, [Parakeet Ultra, RNNT 1.1B and Multitalker](control/docs/MODELS.md#parakeet-for-discord-groups) use one local worker with separate audio per participant. Choose Ultra for German. Multitalker shows interim English captions.
+
+Native Nemotron listens to one speaker in English or German. For several microphones, choose **Parakeet v3** in **Models → Speech recognition**. Q8_0 uses a smaller file (668 MB). F16 provides 16-bit weights (1.26 GB). In **Voices**, describe a voice or choose **Reference audio** to import an authorized 1–30 second recording. Both audio pickers detect the format and convert a local copy for the selected model. Examples include WAV, MP3, FLAC, M4A, Opus, WMA and audio-only WebM. [Voice requirements](control/docs/TTS.md) · [Model settings and upgrades](control/docs/MODELS.md#kiku-nerve-and-upgrades)
 
 **During a Discord call**, open **Loaded models** to unload a worker and free memory. Choose **Resume models** for paused Cascade stages or load a compatible replacement in **Models**. Switching interrupts the current reply and keeps the call connected. [See the controls](docs/STUDIO.md#change-models-during-a-call).
 
@@ -106,6 +107,12 @@ With **Listen to everyone** on, Kiku automatically processes eligible participan
 
 To investigate missed or repeated replies, open **Settings → Debug**. [Channel debugging](docs/STUDIO.md#channel-debugging) is off by default. It records local text and playback events for participating speakers in Discord Cascade calls.
 
+Open **Brain** during a call. The bottom bar shows the local conversation model or API provider and model, the current reply stage and brief interruption or error notices. It stays visible with captions hidden.
+
+Live captions appear under each speaker’s name. They fade away after speech ends. Expand transcript history to revisit a line. When Brain confirms a new memory, a thread follows the speaker’s branch and slows as it reaches the memory. The new point appears as the thread reaches it. [How live captions work](control/docs/UI.md#live-captions) · [Watch the 18-second Studio demo](https://github.com/levox00/Kiku/releases/download/v0.50.2/Kiku-Brain-Flow.mp4)
+
+[![Synthetic call in Brain with Alex’s caption and the local Qwen3.5 4B model generating a reply](docs/media/kiku-brain-live.png)](docs/media/kiku-brain-live.png)
+
 In [Brain](docs/STUDIO.md#memory-folders), each person gets a separate branch by default. Follow a topic such as **Projects → Kiku** outwards to its memories. Folder counts include items in review. The activity bar shows pending or stalled transcripts for the desktop profile. Kiku only retrieves approved memories allowed for the current audience. With automatic memory enabled, Kiku skips common greetings and microphone checks before sending speech to the local memory service. Other speech may still be stored as evidence.
 
 <details>
@@ -125,6 +132,10 @@ To add an avatar, link [Kiku Model Viewer](https://github.com/levox00/Kiku-Model
 [![Kiku Waifu · Desktop tour](docs/media/kiku-waifu.png)](control/docs/KIKU_WAIFU.md#call-view)
 
 </details>
+
+### Rehearse a group call
+
+[Call replay](docs/CALL-REPLAY.md) simulates group conversations, speaker changes and provider outages without joining Discord. Filter the local report by speaker and outcome, or run the optional DeepSeek test through 9Router to check whether Kiku keeps three people named Alex apart.
 
 ### Compare conversation models
 
@@ -162,7 +173,9 @@ In **Models → Conversation → Mixture of Experts**, choose a family and compa
 
 ### Discord integrations
 
-Describe how Kiku should speak in [Personality → Character](docs/STUDIO.md#persona-prompt). Save your own words or ask an installed Conversation model for a local rewrite. You can compare the suggestion with your draft before saving.
+The [Rust gateway](bot/README.md) handles all bundled Discord connections and reconnects. Studio keeps the same slash commands, moderation, voice playback and call controls. The installer includes the gateway. The previous default is archived on [legacy/javascript-bot](https://github.com/levox00/Kiku/tree/legacy/javascript-bot).
+
+Describe how Kiku should speak in [Personality → Character](docs/STUDIO.md#persona-prompt). The model next to **Improve prompt** rewrites your draft. If you select an API, the provider receives the draft and editing instructions when you click. Compare the suggestion before saving. To edit a Discord character’s biography, open `/character` in that server.
 
 Give the bot a different name and picture in each server under [Personality → Server profile](docs/STUDIO.md#server-profile). Turn on **Use Discord name in conversations** to have the bot introduce itself by that server’s nickname and respond to it in calls. You can keep the same character and voice across servers.
 
@@ -171,6 +184,8 @@ Studio uses English examples and defaults for new Discord settings. Change **Rep
 Under [Discord → AI Actions](control/docs/DISCORD-ACTIONS.md#natural-requests), **Natural requests** lets the dialogue model propose an enabled action from a chat mention or spoken request. Try `@Kiku let everyone vote on what to play tonight: Minecraft, Valorant or Rocket League?` Review the question and choices before confirming. You can also supply nickname roulette entries in the message. Both saved lists are optional.
 
 To invite Kiku from chat, open [Discord → AI Actions](control/docs/DISCORD-ACTIONS.md#join-call) on your command server. Enable **Discord actions**, **Chat mentions** and **Join call**, check **Request access** and save. Enter a voice channel, select the bot’s real mention, type `@Kiku join` and choose **Confirm**. You can also use `/join` directly.
+
+Ask “Who’s in the call?” in a Discord Cascade call. Kiku checks the current voice channel, including silent listeners. For “What is Sam playing?”, Sam can say **Kiku gaming on** followed by **Kiku share game on** with [game activity enabled](control/docs/DISCORD-SOCIAL.md#gaming). [Optional follow-ups](control/docs/AUTONOMY.md#initiative) require everyone’s Events opt-in.
 
 Open [Companion → Autonomy](control/docs/AUTONOMY.md) to choose when Kiku speaks in group calls, tune her humor and set timers for her own server mutes, deafens and moves. Select a server and save. Autonomy starts off.
 

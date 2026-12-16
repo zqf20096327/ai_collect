@@ -76,7 +76,20 @@ That's it. The CLI handles setup, configuration, investigation, diagnostics, and
 If using Amazon Bedrock, the worker needs these env vars (set automatically by the CLI):
 - `CLAUDE_CODE_USE_BEDROCK=1`
 - `AWS_REGION=us-east-1` (or your region)
-- `ANTHROPIC_MODEL=us.anthropic.claude-sonnet-4-20250514-v1:0` (or your preferred model)
+- `ANTHROPIC_MODEL=claude-sonnet-5-5` (the default; known IDs and the Bedrock map are in `src/model_ids.py`)
+
+On Bedrock a plain model ID, or a `us.` profile ID, becomes the same model's inference profile in the worker's region. The region is `AWS_REGION`, else `AWS_DEFAULT_REGION`, else `us-east-1`; an `AWS_REGION` that is set but empty counts as no region. Where the `us.` profile exists it is kept, as before. `global.` is used only when no narrower profile for that model exists in the region:
+
+| region | profile used |
+|---|---|
+| US regions, GovCloud, China, ISO, EUSC (`eusc-*`), no region | `us.` (unchanged) |
+| EU regions | `eu.` (Fable 5.2: `global.`) |
+| `ap-southeast-2` | `au.` (Fable 5.2: `global.`) |
+| `ap-northeast-1`, `ap-northeast-3` | `jp.` where it exists, else `global.` |
+| `ca-central-1` | `us.` (unchanged: those profiles exist there) |
+| other commercial regions | `global.` |
+
+Picking `global.`, or changing a `us.` ID you gave, logs one warning line naming the model given, the model used, the region and why. An ID you give with another prefix (`eu.`, `global.`, `apac.`, ...) or an ARN is sent as given. A model with no profile in the region (for example Opus 4.1 outside the US) fails the run once with a message naming the model and region.
 
 Auth options: IAM role (recommended), access keys, AWS profile, or Bedrock API keys.
 See [CLI docs](https://github.com/reposwarm/reposwarm-cli#-configure-llm-provider) for setup.
@@ -197,6 +210,28 @@ Or edit `prompts/repos.json` directly:
   }
 }
 ```
+
+### What the Model Reads (file contents)
+
+Each analysis section sends the model the repository's file tree **and the text of selected files**, chosen for that section. Before this, the model saw only the tree and the documents said so.
+
+- **Which files:** root manifests and the root README first (`package.json`, `pyproject.toml`, `go.mod`, `Dockerfile`, ...; together at most a third of the budget), then files whose path matches the section (routes and controllers for APIs, models and migrations for DBs, CI workflows and Terraform for deployment, ...), then entry points (`main.*`, `index.*`, `app.*`) and nested manifests, then the rest. Code comes before config, tests and docs. The order is fixed, so the same commit gives the same prompt.
+- **How much:** the whole "File Contents" block of a section, headers and fences included, is at most `PROMPT_FILES_MAX_CHARS` characters (default `24000`, about 10k tokens); at most 6000 characters from one file. Cut files and files left out are marked in the prompt.
+- **Never sent:**
+  - credential files by name: `.env*`; anything under `.aws/`, `.kube/`, `.docker/`, `.ssh/`, `.gnupg/`, `.azure/`, `.gcloud/`; names holding `.tfstate` or `.tfvars`; `kubeconfig*`, `admin.conf`; `.s3cfg`, `.boto`, `.npmrc`, `.pypirc`, `pip.conf`, `pip.ini`, `.yarnrc`, `.yarnrc.yml`, `.netrc`, `.pgpass`, `.my.cnf`, `.mylogin.cnf`, `.git-credentials`, `.htpasswd`, `.vault-token`, `.terraformrc`, `authorized_keys`, `netrc`, `my.cnf`, `rclone.conf`, `.flaskenv`, `env.*` data files, `local.settings.json`, `deploy_key`; `service-account*.json`, `*sa-key*.json`, `firebase-adminsdk*.json`; keys and certificates (`*.pem`, `*.key`, `*.p8`, `*.p12`, `*.crt`, `id_rsa*`, ...)
+  - data files (`.json`, `.yaml`, `.csv`, `.txt`, `.ini`, no extension, ...) whose name holds `secret`, `credential`, `creds`, `password`, `apikey`, `accesskey` or similar, or ends in `token` (so `credentials.csv`, `creds.json`, `token.txt`, `secrets.yaml`). Source files, scripts, templates, styles and docs with those words stay: `credentials.py`, `secret_service.ts`, `auth/token.py`, `fetch-secrets.sh`, `password_reset.html`, `docs/secrets.md`
+  - files by content: a private-key header, a Docker `"auths"` block with `"auth"` values, kubeconfig `client-key-data:` / `client-certificate-data:`, a Kubernetes `kind: Secret` manifest
+  - lock files, binaries, files that are mostly non-printable, empty files, minified and generated files (`*.min.js`, `*.gen.*`, `@generated` / `DO NOT EDIT`), `node_modules`, `vendor`, build output, files over 1 MB
+  - names with control characters, symlinks, hard links, and anything that resolves outside the clone; paths over 400 characters or more than 25 directories deep
+- **Masked** with `[MASKED]`: AWS key IDs and secret keys; GitHub, GitLab, Slack (tokens and webhook URLs), Stripe, Anthropic, OpenAI, Google (`AIza`, `ya29.`), npm, PyPI, SendGrid, Hugging Face, EKS and Vault (`hvs.`, `hvb.`, `s.`) tokens; JWTs (`eyJ...`); DER key bodies (`MII...`); the password in `scheme://user:password@host`, `?password=`, `;Password=`, `curl -u user:password`; `Authorization: Basic/Bearer` values and Azure `AccountKey=` / `sig=`; values of password, secret, token and API-key settings in `.env`, YAML, properties, ini and docker-compose form (`PASSWORD=`, `db.password: `, `- POSTGRES_PASSWORD=`, `_authToken=`). Plain settings such as `API_KEY_HEADER=X-Api-Key`, `TOKEN_URL=https://...`, `TOKEN_ALGORITHM=HS256`, and code that reads a secret (`SECRET_KEY = os.environ[...]`, `API_KEY=${API_KEY}`) are left as they are.
+- **Best effort.** These rules cut known credential files and key shapes. They do not promise that no secret ever reaches the model: a secret in an unusual file or format can still be sent. If that is not acceptable for a repository, set `PROMPT_FILES_MAX_CHARS=0` to turn file text off.
+- **Bounded time:** every mask pattern is bounded, so a hostile file cannot make it slow (at most about 40 ms for 24,500 characters of hostile text, measured over 57 input families). The work runs in a worker thread, not on the worker's event loop, and a section that takes over 20 s is sent with the tree only and logs a warning. At most 100,000 names are looked at and 400 files opened per section.
+- **Text:** UTF-8; a file that is not valid UTF-8 is read as Latin-1.
+- **Safety:** file text is fenced and labelled as untrusted data; nothing in it is run. Control characters in names are shown as `?` in the tree.
+
+**Cost.** A run has 17 sections (more for typed repos). Extra input tokens per run depend on the repository; these are measured examples, not a promise. A tiny library (`is-fullwidth-code-point`, Bedrock, Sonnet 5.5) took about 54k more: about 129k input tokens per run with file contents, about 75k with `PROMPT_FILES_MAX_CHARS=0`. A larger repo that fills the budget adds about 125k-150k (at most about 9.3k per section). At list prices that is about $0.30 per large-repo run on Sonnet 5.5 ($2 per million input tokens) or about $0.015 on Haiku 5.5; Bedrock prices can differ.
+
+**Tune it** on the worker: `PROMPT_FILES_MAX_CHARS=12000` halves the cost; `PROMPT_FILES_MAX_CHARS=0` turns file contents off (tree only, the old behavior). The smallest useful value is about `1500`: below about 1,350 the fixed header and footer leave no room and the section is empty. The setting is not part of the cache key: after you change it, run `reposwarm investigate <repo> --force` to redo cached sections.
 
 ### Analysis Prompt Types
 

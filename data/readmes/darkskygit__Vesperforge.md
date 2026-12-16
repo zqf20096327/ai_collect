@@ -3,10 +3,9 @@
 Native long-context, multimodal and multi-stream inference for Apple silicon.
 
 Vesperforge runs frontier MoE and dense language models, diffusion image
-generation and super-resolution natively on Apple unified memory. One
-`brew install` puts self-contained Rust and Metal binaries plus the
-`vesperforge-serve` OpenAI-compatible daemon on your `PATH`, with no Python
-interpreter or virtual environment.
+generation and super-resolution natively on Apple unified memory. Install the
+prebuilt CLI with Homebrew. Start its OpenAI-compatible server with
+`vesperforge serve --config serve.toml` in Homebrew v0.0.56 or later.
 
 <!-- benchmarks:hero -->
 On a single 256 GB Mac Studio, Vesperforge runs Qwen4-35B-A3B at 1M context.
@@ -32,7 +31,7 @@ canonical reference arithmetic everywhere.
   allocating multi-gigabyte FP32 index mirrors, and keep linear-attention
   recurrent state in GPU registers across steps. Four 1M-token sessions run in
   `131.7 GiB` instead of aborting past `218 GiB`.
-- **Zero-padding interleaved prefill.** In `vesperforge-serve`, prompts of
+- **Zero-padding interleaved prefill.** In `vesperforge serve`, prompts of
   different lengths pack into ragged cohorts without padding using fair
   short-priority scheduling (`CohortOrder::Fair`, prioritizing prompts with
   `<= 2048` remaining tokens for at most `3` consecutive steps before forcing
@@ -70,7 +69,7 @@ canonical reference arithmetic everywhere.
 | Krea 2 (Raw, Turbo) | Image generation | 1024 × 1024 | Text to image | SafeTensors, LoRA |
 | Real-ESRGAN, Real-CUGAN | Super-resolution | 2×, 3×, 4× upscale | Image to image | SafeTensors, PyTorch |
 
-Image input (`--image`) requires SafeTensors checkpoints. GGUF checkpoints are text-only. Image generation models default to `1024 × 1024` and accept custom dimensions (`16` to `4096` in multiples of `16` for MOSS-Image, Anima and Krea 2, `32` to `4096` in multiples of `32` for MiniMax-H3-Image, and `256` to `2048` for MOSS-Image in `vesperforge-serve`).
+Image input (`--image`) requires SafeTensors checkpoints. GGUF checkpoints are text-only. Image generation models default to `1024 × 1024` and accept custom dimensions (`16` to `4096` in multiples of `16` for MOSS-Image, Anima and Krea 2, `32` to `4096` in multiples of `32` for MiniMax-H3-Image, and `256` to `2048` for MOSS-Image in `vesperforge serve`).
 
 Official `MiniMax-H3-Image` weights are governed by the MiniMax Model License (including regional and commercial or hosted-service restrictions), and Vesperforge does not distribute model weights (see the [official model card](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image)).
 
@@ -104,15 +103,18 @@ Each format loads every variant except these:
   Vision tower tensors stay unloaded. Any other text tensor stops the load.
   Official `FP8` snapshots convert during load, while headline benchmarks run
   the 4-bit quantized MLX SafeTensors checkpoint.
-- DeepSeek-V4.1-Flash loads MLX `affine` 2-bit and 3-bit (`g64`), `mxfp8` and
-  `mxfp4` (`g32`), and `BF16` SafeTensors only, plus the `"omlx_oqh"` rotated
-  routed experts above (without
-  `model.safetensors.index.json`, it reads `model.safetensors`). Every
+- DeepSeek-V4.1-Flash loads MLX `affine` at 2, 3, 4, 5, 6 or 8 bits (`g64`
+  with `BF16` scales and biases), `mxfp8` and `mxfp4` (`g32`), and `BF16`
+  SafeTensors, plus the `"omlx_oqh"` rotated routed experts above. Without
+  `model.safetensors.index.json`, it reads `model.safetensors`. Every
   checkpoint, including a `BF16` one, needs packed Engram tensors: main shards
   hold the `mxfp8` projection `engram.wkv.weight` (`U32`) with
-  `engram.wkv.scales` (`U8`), and the sidecar shards under `engram/` hold the
-  table `engram.embed.weight` (`F8_E4M3`) with `engram.embed.scale`
-  (`F8_E8M0`). Official upstream `FP8`/`FP4` snapshots do not load directly:
+  `engram.wkv.scales` (`U8`). Both tables can use sidecar shards under `engram/`
+  with `engram.embed.weight` (`F8_E4M3`) and `engram.embed.scale` (`F8_E8M0`),
+  or main shards with affine `engram.embed.weight` (`U32`),
+  `engram.embed.scales` and `engram.embed.biases` (both `BF16`). Affine tables
+  share the same bit width (2, 4 or 8) and group size (32, 64 or 128).
+  Official upstream `FP8`/`FP4` snapshots do not load directly:
   convert them once with `vesperforge quantize` (see
   [Convert a checkpoint](#convert-a-checkpoint)).
 - Ling-3.2-air loads the native block-`FP8` SafeTensors checkpoint (`120.4 GiB`,
@@ -463,7 +465,9 @@ for models with PLE tables. See [table streaming and memory](docs/operations.md#
 ### Concurrent streams
 
 `--requests` reads one JSON object per line and serves them on `1`, `2`
-(default) or `4` stream slots (`--streams`). Each request needs a unique `id`
+(default) or `4` stream slots (`--streams`). DeepSeek-V4.1-Flash accepts
+any slot count from `1` to `32` and prefills up to four streams per cohort.
+Each request needs a unique `id`
 and either `prompt` or `prompt_ids`. Optional fields are `system`, `thinking`,
 `max_tokens` (default `128`), `ignore_eos`, `precision`, `contract`, `stream`
 (or pass `--stream` / `VESPERFORGE_BATCH_STREAM=1` for all requests),
@@ -489,7 +493,7 @@ Results are JSONL in completion order. Failed request lines preserve `"status": 
 | --- | --- | --- |
 | `--precision` | `auto` (default), `exact`, `fast` | `exact` runs canonical exact kernels (`TF32`/`FP32` for `MOSS-Image`). `auto` enables ragged cohort prefill sharing, `AUTO_CERTIFIED` plans in `src/precision.rs`, the approved sparse QSA prefill attention kernel with bit-exact block selection, `Ling-3.2` fused Metal kernels, `ERNIE-5.5` prefill kernels, and native `BF16` block projections with an `FP32` residual trunk for `MOSS-Image`. `fast` adds plans in `FAST_CERTIFIED`, which is currently empty so text runs match `auto`. Set `VESPERFORGE_CANDIDATE_PLAN` to select a candidate plan for gating. A request's `"precision"` overrides the flag, and while an exact request is active, new `auto` requests also run exact. |
 | `--sentinel` | `off`, `shadow` (default), `active` | Batch mode only. Watches each lane for non-finite logits, repeated-token loops and a broken output `"contract"` (`"json"` or `{"json_schema": ...}`). `shadow` counts only. `active` replays a lossy lane once with the exact plan from its prompt frontier if nothing was streamed yet (subject to a 2% wall-clock token bucket with a 60 s burst, recording `fallback_suppressed` when exhausted), otherwise marks it `fallback_recommended`. Exact lanes are only counted. |
-| `--mtp` / `--no-mtp` | | In `--requests` batch mode, `Qwen4-35B-A3B` and `Qwen3.8-Flash-Next` MTP (at `--streams` 1, 2 or 4), `GLM-5.3-Flash` NextN and `Ling-3.2-air` NextN (at `--streams` 1, 2 or 4) load by default. DSpark loads by default when wired memory headroom allows in single-prompt (`W=1`) and `--requests --streams 1` runs on `DeepSeek-V4.1-Flash` and `ERNIE-5.5-Flash-Preview`, and in both single-prompt (`W=1`) and `--requests` (`--streams` 1, 2 or 4) runs on `Inkling-2-Mini`. Inkling-2-Mini uses ordinary decoding when the prompt reaches 262,144 tokens. Single-prompt runs enable MTP or NextN with `--mtp` (not allowed with `--image`). A single Flash-Next or Qwen4 MoE stream also verifies up to six tokens copied from a 6-gram history match anchored on the draft (`VESPERFORGE_COPY_DRAFT=0` turns this off). `--no-mtp` disables MTP, NextN, and `Inkling-2-Mini` or `ERNIE-5.5-Flash-Preview` DSpark, while `VESPERFORGE_MTP=0` (or `VESPERFORGE_DSV41_DSPARK=0` for DeepSeek, `VESPERFORGE_FLASH_MTP=0` for Flash-Next/Qwen4, `VESPERFORGE_GLM_MTP=0` for GLM) disables speculative heads including `DeepSeek-V4.1-Flash` DSpark. `--mtp-probe` reports the head's hit rate without using it (single-prompt only, unsupported on `DeepSeek-V4.1-Flash`, `Inkling-2-Mini` and `ERNIE-5.5-Flash-Preview`). |
+| `--mtp` / `--no-mtp` | | In `--requests` batch mode, `Qwen4-35B-A3B` and `Qwen3.8-Flash-Next` MTP (at `--streams` 1, 2 or 4), `GLM-5.3-Flash` NextN and `Ling-3.2-air` NextN (at `--streams` 1, 2 or 4) load by default. DSpark loads by default when wired memory headroom allows in single-prompt (`W=1`) and `--requests --streams 1` runs on `DeepSeek-V4.1-Flash` and `ERNIE-5.5-Flash-Preview`, and in both single-prompt (`W=1`) and `--requests` (`--streams` 1, 2 or 4) runs on `Inkling-2-Mini`. Set `VESPERFORGE_DSV41_DSPARK_BATCH_K=1..5` to enable DeepSeek neural DSpark for two to 32 streams when memory permits. Inkling-2-Mini uses ordinary decoding when the prompt reaches 262,144 tokens. Single-prompt runs enable MTP or NextN with `--mtp` (not allowed with `--image`). A single Flash-Next or Qwen4 MoE stream also verifies up to six tokens copied from a 6-gram history match anchored on the draft (`VESPERFORGE_COPY_DRAFT=0` turns this off). `--no-mtp` disables MTP, NextN, and `Inkling-2-Mini` or `ERNIE-5.5-Flash-Preview` DSpark, while `VESPERFORGE_MTP=0` (or `VESPERFORGE_DSV41_DSPARK=0` for DeepSeek, `VESPERFORGE_FLASH_MTP=0` for Flash-Next/Qwen4, `VESPERFORGE_GLM_MTP=0` for GLM) disables speculative heads including `DeepSeek-V4.1-Flash` DSpark. `--mtp-probe` reports the head's hit rate without using it (single-prompt only, unsupported on `DeepSeek-V4.1-Flash`, `Inkling-2-Mini` and `ERNIE-5.5-Flash-Preview`). |
 | `--mtp-file` | GGUF file | Enable the matching single-layer Flash-Next or Qwen4 MoE MTP head for a GGUF `--model` without embedded MTP. Requires greedy unconstrained decoding and an MTP-compatible precision plan. Conflicts with `--no-mtp` and `--draft-model`. |
 | `--draft-model` | directory | Opt-in external Apache-2.0/MIT DFlash2 speculative draft model directory (`Qwen3.8-27B` `W=1..4`, `Qwen4-35B-A3B` / `Qwen3.8-Flash-Next` `W=1`). Supports greedy and unconstrained sampled decoding. On a NAX GPU, `auto` and `fast` use NAX projections for eligible eight-row Qwen3.8-27B verification at `W=1`. Batch requests with an output grammar use ordinary decoding. Unsupported with `--image`, `--mtp` or `--mtp-probe`. |
 | `--draft-quant` | `q4` (default), `q8`, `bf16` | Weight layout for `--draft-model`. Requires `--draft-model`. Eight-row NAX projection verification requires a Q4 draft with a block size of at least eight and supported affine target projections. |
@@ -501,31 +505,31 @@ defaults are the qualified configuration and each switch exists to select
 the stock control in an A/B run. They are documented next to the code that
 reads them and in [`docs/`](docs).
 
-### Images (`vesperforge-image`)
+### Images (`vesperforge image`)
 
 ```sh
-./target/release/vesperforge-image --model /path/to/models/MOSS-Image \
+./target/release/vesperforge image --model /path/to/models/MOSS-Image \
   --prompt 'A red sphere to the left of a blue cube on a matte gray surface.' \
   --width 1024 --height 1024 --steps 50 --cfg 3 --shift 5 --seed 42 \
   --output sphere.png
 
-./target/release/vesperforge-image --model /path/to/models/MiniMax-H3-Image \
+./target/release/vesperforge image --model /path/to/models/MiniMax-H3-Image \
   --prompt 'A red sphere to the left of a blue cube on a matte gray surface.' \
   --width 1024 --height 1024 --seed 42 --output h3_sphere.png
 
-./target/release/vesperforge-image --model /path/to/models/Anima-Base-v1.0-Diffusers \
+./target/release/vesperforge image --model /path/to/models/Anima-Base-v1.0-Diffusers \
   --prompt 'A serene sunlit anime courtyard with cherry blossoms.' \
   --width 1024 --height 1024 --steps 30 --cfg 4 --shift 3 --sampler er_sde \
   --seed 42 --output anima_courtyard.png
 
-./target/release/vesperforge-image --model /path/to/models/Krea-2 \
+./target/release/vesperforge image --model /path/to/models/Krea-2 \
   --variant turbo --prompt 'A stone lighthouse overlooking calm turquoise cliffs at sunrise.' \
   --width 1024 --height 1024 --steps 8 --cfg 1.0 --seed 42 --output krea2_lighthouse.png
 ```
 
-`vesperforge-image` detects `MOSS-Image`, `MiniMax-H3-Image`, `Anima` and `Krea 2`
+`vesperforge image` detects `MOSS-Image`, `MiniMax-H3-Image`, `Anima` and `Krea 2`
 automatically from `-m` / `--model` or explicit component paths,
-accepts `--flag=value` syntax, `-p` / `--prompt-file`, `-o` / `--output`, piped stdin prompts,
+prints a JSON result to stdout, accepts `--flag=value` syntax, `-p` / `--prompt-file`, `-o` / `--output`, piped stdin prompts,
 `--seed random` (defaulting to `42` when omitted), `-q` / `--quiet`, and
 writes a UTF-8 `vesperforge` JSON metadata `iTXt` chunk into each PNG before `IEND`
 unless `--no-metadata` is set. Prompt truncation (above `512` tokens on Anima or
@@ -567,16 +571,16 @@ loading DiT weights to lower peak memory). `--noise` injects a
 float32 initial noise tensor for reference parity comparisons,
 `--dump-stages DIR` exports per-stage tensors for `MiniMax-H3-Image`, `Anima`
 and `Krea 2`, and `--dry-run` prints token IDs and the sigma schedule.
-`vesperforge-serve` image jobs serve `MOSS-Image` (resident with bounded
+`vesperforge serve` image jobs serve `MOSS-Image` (resident with bounded
 conditioning reuse), `Anima`, `Krea 2` and `MiniMax-H3-Image` (staged streaming
 residency), with optional upscaler chaining.
 
-### Super-resolution (`vesperforge-upscale`)
+### Super-resolution (`vesperforge upscale`)
 
 ```sh
-./target/release/vesperforge-upscale --weights /path/to/RealESRGAN_x4plus.safetensors \
+./target/release/vesperforge upscale --weights /path/to/RealESRGAN_x4plus.safetensors \
   --input input.png --output output_4x.png --tile 512
-./target/release/vesperforge-upscale --self-test
+./target/release/vesperforge upscale --self-test
 ```
 
 Accepts `--flag=value` options and exits cleanly on downstream `BrokenPipe`. Loads `.safetensors`, PyTorch ZIP `.pth` and legacy `.pth` (Real-CUGAN only)
@@ -585,14 +589,17 @@ checkpoints directly in Rust without Python (`Real-ESRGAN` `x4plus` / `x2plus`
 standard plus `2x` / `3x` `pro`), defaulting to FP16 (`--fp32` for FP32) and
 preserving exact receptive-field halos and global SE statistics across tiles.
 
-### Production serving daemon (`vesperforge-serve`)
+### Production serving daemon (`vesperforge serve`)
+
+With Homebrew v0.0.56 or later, run `vesperforge serve --config serve.toml`.
+For a local source build, use the binary under `target/release`.
 
 ```sh
-./target/release/vesperforge-serve --config serve.toml
+./target/release/vesperforge serve --config serve.toml
 # Or launch a single model without a config file:
-./target/release/vesperforge-serve --model /path/to/models/Qwen4-35B-A3B --port 8080
+./target/release/vesperforge serve --model /path/to/models/Qwen4-35B-A3B --port 8080
 # Or read ~/.vesperforge/vesperforge.toml, which the first start creates:
-./target/release/vesperforge-serve
+./target/release/vesperforge serve
 ```
 
 `VESPERFORGE_HOME` (default `~/.vesperforge`) holds `vesperforge.toml`, the
@@ -732,14 +739,15 @@ longer read the corpus.
 
 | Path | Contents |
 | --- | --- |
-| `src/` | Rust runtime: CLI, dialects, streaming tool-call parser, grammar masks, `F_NOCACHE` context store, MOSS LoRA, upscaler, `ImageFrame` pipeline, `quantize` checkpoint conversion |
-| `src/bin/` | `vesperforge-image`, `vesperforge-upscale`, benchmark, quality, lossy-gate and checkpoint tools |
-| `crates/vf-serve/` | `vesperforge-serve` HTTP/SSE + WebSocket `Responses API` and image-job daemon |
+| `src/` | Rust runtime: dialects, streaming tool-call parser, grammar masks, `F_NOCACHE` context store, MOSS LoRA, upscaler, `ImageFrame` pipeline, `quantize` checkpoint conversion |
+| `src/bin/` | `vesperforge-lossy-gate` |
+| `crates/vf-cli/` | `vesperforge` command-line entry point, subcommands and CLI integration tests |
+| `crates/vf-serve/` | HTTP/SSE and WebSocket Responses API, image jobs and server startup |
 | `native/` | C++20 model graphs and Metal kernels behind a small C ABI |
 | `native/vendor/` | Adapted third-party Metal kernels (Apache-2.0) |
 | `docs/` | Subsystem architecture, benchmark methodology and protocol specifications (`architecture.md`, `benchmarks.md`, `probe.md`, `text-api.md`, `context-store.md`, `images.md`, `runtime.md`, `operations.md`) |
 | `tests/` | Native operator parity suites, Rust integration tests and Python harness tests |
-| `tools/` | Validation, quality and benchmark harnesses; `release.sh` release packaging |
+| `tools/` | Validation and benchmark harnesses and `release.sh` packaging |
 | `Formula/` | Homebrew formula for the prebuilt release |
 | `site/` | `vesperforge.dev` landing page and Cloudflare Worker |
 

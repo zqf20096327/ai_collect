@@ -75,6 +75,10 @@ This repository tracks papers and resources about large language models (LLMs) i
 
 ## Applications of Large Language Models in Legal Tasks
 
+- Policy-Gated Verifiable Inference for GraphRAG [paper](https://arxiv.org/abs/2612.20492) — Builds a GraphRAG pipeline over six statutory and regulatory corpora, including GDPR and the EU AI Act. Signed receipts bind retrieval evidence, policy version and response for later auditing; receipt integrity does not establish legal correctness.
+- Beyond Task Completion: Measuring AI's Ability to Anticipate Human Work [paper](https://arxiv.org/abs/2612.19590) — Evaluates LLM forecasting of remaining team hours on legal matters from one law firm. EFFORT-Bench compares 12 LLMs and 10 non-LLM baselines and separates accuracy from evidence use and uncertainty calibration; it does not assess legal reasoning.
+- Open for All, Fit for One: LLM-Embeddings of Procurement Eligibility Requirements as Ex-Ante Corruption Risk Signal [paper](https://arxiv.org/abs/2612.19432) — Encodes eligibility clauses from 4,718 Estonian public procurements to flag single-bid risk before award. Text embeddings improve within-sector ROC-AUC by up to 0.25; single bidding is an audit lead, not proof of corruption.
+
 - Reading the Bench: Forecasting Appellate Outcomes from Judges' Words and Voices with Large Language Models [paper](https://arxiv.org/abs/2612.17521) — Uses speaker-labelled U.S. appellate transcripts and LLM stance labels to study whether oral argument predicts votes and case dispositions. Acoustic signals show associations but add no predictive gain to the transcript model in the held-out-outcome comparison.
 
 - Graph-Based Evidence Retrieval and System 1 Decisions for Insurance Question Answering in Persian and English [paper](https://arxiv.org/abs/2612.15075) — Builds reviewed links between insurance provisions, exclusions, and tables for evidence-grounded RAG on Iranian regulations and Singaporean policy wordings.
@@ -578,13 +582,4 @@ This repository tracks papers and resources about large language models (LLMs) i
 - Questioning Biases in Case Judgment Summaries: Legal Datasets or Large Language Models? [paper](https://arxiv.org/pdf/2312.00554.pdf)
 - Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models
 - A Legal Framework for Natural Language Processing Model Training in Portugal [paper](http://arxiv.org/pdf/2405.00536v1)
-- LegalBench-RAG: A Benchmark for Retrieval-Augmented Generation in the Legal Domain [paper](https://arxiv.org/abs/2408.10343)
-- Bias in Large Language Models: Origin, Evaluation, and Mitigation [paper](https://arxiv.org/abs/2411.10915)
-- An Information Theoretic Approach to Operationalize Right to Data Protection [paper](https://arxiv.org/abs/2411.08506)
-- Protecting Privacy in Multimodal Large Language Models with MLLMU-Bench [paper](https://arxiv.org/abs/2410.22108)
-- Standardizing Intelligence: Aligning Generative AI for Regulatory and Operational Compliance [paper](https://arxiv.org/abs/2503.04736)
-- TRIDENT: Benchmarking LLM Safety in Finance, Medicine, and Law [paper](https://arxiv.org/pdf/2507.21134)
-- Large Language Models as Search Engines: Societal Challenges [paper](https://arxiv.org/abs/2512.08946)
-- From Unfamiliar to Familiar: Detecting Pre-training Data via Gradient Deviations in Large Language Models [paper](https://papers.cool/arxiv/2603.04828)
-- TimeMark: A Trustworthy Time Watermarking Framework for Exact Generation-Time Recovery from AIGC [paper](https://papers.cool/arxiv/2604.12216)
-- To See is Not to Learn: Prote
+- LegalBench-RAG: A Benchmark for Retrieval-Augmented Gene

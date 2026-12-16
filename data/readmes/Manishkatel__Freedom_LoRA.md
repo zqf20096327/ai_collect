@@ -101,6 +101,7 @@ actionless prompts. We chose to drop the class and keep prompt freedom for the o
 Freedom_LoRA/
 ├── README.md
 ├── previews/                          # small images used in this README
+├── presentations/                     # project slide decks, named by date (2026-09-29 to 2026-11-17)
 ├── freedom-lora-sdxl/                 # LoRA 4: Freedom LoRA (the main one)
 │   ├── README.md                      # dataset, training, ComfyUI and results in detail
 │   ├── dataset/                       # PPE-v4: 160 images + captions
@@ -239,6 +240,9 @@ Freedom LoRA draws the right gear most often, at the cost and speed of plain SDX
 (p < 0.001) and Klein (p = 0.02) is significant; against Qwen it is not (p = 0.54), and Qwen needs 13 times the time
 per image. The larger models still make cleaner scenes with fewer broken tools, which is the main thing left to
 improve.
+
+**More evaluation is yet to be done.** These results come from one run of 32 prompts with a single seed and an AI
+rater. Further evaluation is planned, including more prompts and seeds, human ratings, and more varied job-site scenes.
 
 The LoRA weights are not included in this repository because of GitHub's 100 MB file limit.
 

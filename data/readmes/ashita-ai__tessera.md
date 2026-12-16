@@ -20,47 +20,58 @@ Suppose Orders drops `currency` from `GET /orders/{id}`. Two services call it. C
 
 ## 60-Second Quickstart
 
-[Download the binary](docs/getting-started/installation.md) or run `make build` and `export PATH="$PWD/bin:$PATH"` in this repository. The agent server, CLI and browser UI ship together.
+[Install Tessera](docs/getting-started/installation.md) or run `make install` from this checkout with Go, Node.js 22 and Make. The CLI, agent server and browser UI ship together.
 
-| Start with | Run | Look for |
-|---|---|---|
-| A coding agent | [Connect Tessera over stdio](#mcp-for-ai-agents) | A caller, its handler and a test for the proposed change |
-| A Git checkout | `tessera review --head HEAD -f brief` | The latest commit compared with its first parent |
-| Uncommitted edits | `tessera review -f brief` | Tracked changes against `HEAD`. New files must be staged to be included. |
-| A service map | `tessera explore .` | Open **Explore contracts** to see API files, routes outside OpenAPI and callers |
-| A team alert | `tessera explore .` | Open **API map → Watch**, preview a message and [export a rule for CI](docs/guides/ci-cd.md#watch-an-operation) |
-| A compatibility freeze | `tessera explore . --head HEAD` | Choose **Explore contracts → Test contract freeze** to replay the last commit |
-| An empty machine | `tessera demo` | A pending review, sample traffic and two consumers of the same endpoint |
+```sh
+# From the Tessera source directory on macOS or Linux
+make install
+export PATH="$HOME/.local/bin:$PATH"
+
+# From the project you want to understand
+cd /path/to/project
+tessera explore .
+```
+
+Open the URL printed in that terminal. Use **API map → Trace code** to follow a call from a file and line, or **Recent changes** to investigate a clean Git checkout. Stop the temporary server with Ctrl+C. No live traffic, database setup or running application is required.
+
+**Want a known result first?** [Trace a broken bookshop client](docs/getting-started/first-review.md) in a disposable checkout. To try a team approval flow without any files, run `tessera demo`.
+
+| Question | Where to start |
+|---|---|
+| Who could break if I edit this line? | [Connect a coding agent](#mcp-for-ai-agents) and ask for a trace. |
+| What changed in my working tree? | `tessera review -f brief` compares tracked files with `HEAD`. Stage new files first. |
+| What changed in the latest commit? | `tessera review --head HEAD -f brief` compares with the first parent. |
+| How do I gate pull requests in CI? | Add `ashita-ai/tessera@v2` for [sticky PR comments without a server](docs/guides/ci-cd.md#github-action-no-server-required), or run `tessera review -f markdown`. |
+| How do I alert the team? | In `tessera explore .` choose **API map → Watch** and [export a rule for CI](docs/guides/ci-cd.md#watch-an-operation). |
+| Would this commit pass a freeze? | `tessera review --freeze --head HEAD -f brief` runs [stricter checks](docs/guides/ci-cd.md#test-a-contract-freeze). |
 
 ## MCP for AI Agents
 
-Give the MCP client a directory it can read. Replace both absolute paths. This local mode runs offline with no database, instrumentation or running services.
+From the project you want the agent to understand, print its local configuration.
 
-```json
-{
-  "mcpServers": {
-    "tessera": {
-      "command": "/absolute/path/to/tessera",
-      "args": ["mcp", "--local", "/absolute/path/to/project"]
-    }
-  }
-}
+```sh
+tessera mcp --local . --print-config
 ```
+
+Add the `tessera` entry to your client’s `mcpServers` settings. If it uses a different format, copy the generated command and arguments into its stdio settings. The client starts Tessera. Local mode works offline without a database or a running application. [Setup and examples](docs/guides/mcp-agents.md#connect-a-checkout)
 
 Try asking your agent this question.
 
 > Find a recent change that could break a consumer. Show the call site, what the reader expects, and the smallest test that would settle it. Tell me which part still needs a decision.
 
-1. **Before editing**, give [`tessera_impact`](docs/guides/mcp-agents.md#trace-a-line-of-code) a project-relative `file` and optional `line`. See the handler, contract, possible callers and conflicting declarations. On a Python dictionary assignment, [check whether the response schema names the key](docs/guides/mcp-agents.md#check-a-response-key-before-deleting-it). If you only know a service or operation, search with `tessera_context`.
-2. **On a clean checkout**, `tessera_history` searches recent first-parent pairs for contract and Go JSON edits. Pass a returned `head_commit` to `tessera_review` as `commit`.
-3. **For a single operation**, [`tessera_watch`](docs/guides/mcp-agents.md#check-one-operation) takes the producer and operation key. Add an expected unaffected neighbor as `control_operation`. Get the source locations for both, a proposed rule and a message preview. The tool cannot send it.
-4. **After editing**, `tessera_review` returns a short JSON brief. Read `status`, `coverage` and `unknowns` alongside `gate`. Page through findings or request the evidence for one `finding_id`. A duplicate OpenAPI path blocks the gate. Check [partial review hints](docs/guides/mcp-agents.md#review-a-file-with-duplicate-paths) for changes elsewhere in the same file.
+1. **Start in one call** with [`tessera_preflight`](docs/guides/mcp-agents.md#tool-sequence). Pass a project-relative `file` (and optional `line`) to combine impact tracing with any matching tracked diff findings and ready-to-use `watch_targets`. Omit `file` to review tracked changes, or on a clean checkout to surface recent breaking commits whose `head_commit` works immediately on the next call.
+2. **Drill down on a line or symbol** with [`tessera_impact`](docs/guides/mcp-agents.md#trace-a-line-of-code) for a project-relative `file` and optional `line`. See the handler, contract, possible callers and conflicting declarations. In JavaScript and TypeScript, [follow a possible field read back to the request](docs/guides/mcp-agents.md#follow-a-client-read-back-to-the-request). On a Python dictionary assignment, [check whether the response schema names the key](docs/guides/mcp-agents.md#check-a-response-key-before-deleting-it). If you only know a service or operation, search with `tessera_context`.
+3. **On a clean checkout**, `tessera_history` looks for contract edits, Go JSON changes and missing HTTP registrations. Route checks cover selected commits. Inspect `history.route_search` for coverage. If the same invalid spec recurs, look for `partial_hint_count` to find possible changes elsewhere in the file. Pass a returned `head_commit` to `tessera_preflight` or `tessera_review` as `commit`.
+4. **For a single operation**, [`tessera_watch`](docs/guides/mcp-agents.md#check-one-operation) takes the producer and operation key. Pass `watch_targets[i]` from `tessera_preflight` or `watch_arguments` from an impact or review result when available. Repeat the same `commit` selection for historical reviews. Add an expected unaffected neighbor as `control_operation`. Get the source locations for both, a proposed rule and a message preview. The tool cannot send it.
+5. **After editing**, `tessera_review` returns a full paged JSON brief. Read `status`, `coverage` and `unknowns` alongside `gate`. For large changes, use [`breaking_rules`](docs/guides/mcp-agents.md#read-a-large-review) to see counts and inspect an example of each common rule. Page through findings or pass a finding’s `id` as `finding_id` to inspect its evidence. A duplicate OpenAPI path blocks the gate. Check [partial review hints](docs/guides/mcp-agents.md#review-a-file-with-duplicate-paths) for changes elsewhere in the same file.
+
+**Separate checkouts or API files?** Repeat `--local` for each input. [Trace across projects](docs/guides/mcp-agents.md#trace-across-projects) with `tessera_preflight`, `tessera_context` and `tessera_impact`. These three tools also work on a folder before the first commit. Start a new session with one Git checkout for comparisons.
 
 For shared deployments, use `POST /mcp`. Inspect a service and its current contract before checking a candidate. With a pending proposal, `tessera_get_changeset` accepts `action_only: true`. The result names one next action, its owner when known and what to verify. A stale baseline takes precedence over a request for approval. [Agent guide and examples](docs/guides/mcp-agents.md)
 
-### Start with your repository
+## Start with your repository
 
-Run `tessera explore .` in a Git checkout. In **API map → Trace code**, paste a relative path with a line number or try the suggested location. **Copy for agent** includes the request and its evidence. Choose **Follow** on the map, then **Find operation** to inspect the provider. **Review changes** checks the working tree. Choose **Check HTTP routes** to compare registrations, then **Copy brief for agent** to share the bounded review. **Recent changes** opens past comparisons without switching branches.
+Run `tessera explore .` in a Git checkout. In **API map → Trace code**, paste a relative path with a line number or try the suggested location. **Copy for agent** includes the request and its evidence. Choose **Follow** on the map, then **Find operation** to inspect the provider. Open **Review changes** or **Recent changes** directly from either map. The comparison covers the repository. Closing the dialog returns you to your trace. Choose **Check HTTP routes** to compare registrations, then **Copy brief for agent** to share the bounded review. **Recent changes** opens past comparisons without switching branches.
 
 The [Airflow walkthrough](docs/getting-started/airflow.md) follows `GET /api/v2/version` from a TypeScript client to its Python handler and response fields.
 
@@ -72,19 +83,20 @@ You can also pass several checkouts or individual API files. This offline exampl
 tessera explore testdata/storefront testdata/specs/catalog.yaml
 ```
 
-Follow `GET /books` from the TypeScript client to the catalog schema. The local map stays in memory until you press Ctrl+C. Rerun `explore` to rescan the map after edits. [Workspace guide](docs/getting-started/quickstart.md)
+In **API map → Trace code**, try `storefront/client.ts:2` and follow `GET /books` to `catalog/catalog.yaml`. An agent can repeat the trace with `tessera mcp --local testdata/storefront --local testdata/specs/catalog.yaml`. The local map stays in memory until you press Ctrl+C. Rerun `explore` to rescan the map after edits. [Workspace guide](docs/getting-started/quickstart.md)
 
-### Work from the terminal
+## Work from the terminal
 
 ```sh
 tessera scan . --format json
 tessera review --base origin/main --head HEAD --format brief
+tessera review --base origin/main --head HEAD --format markdown
 tessera review --base origin/main --head HEAD --routes --format json
 ```
 
 A passing gate can still carry a review finding. For example, an old Go reader can silently discard a renamed JSON key. The brief distinguishes a field-level decoder experiment from an actual call in the base revision. Test both rollout orders with complete messages. Use `--fail-on-wire` to make Go JSON findings and comparison gaps fail CI. [Review semantics and limits](docs/guides/ci-cd.md)
 
-### Try a complete review without a project
+## Try a complete review without a project
 
 ```sh
 tessera demo
@@ -148,10 +160,11 @@ Each engine compares the original protocol and its compatibility rules.
 |---|---|---|
 | `tessera explore` | Start a temporary local browser map | `tessera explore .` |
 | `tessera explore` | Combine local projects and API files | `tessera explore ./web ./orders ./catalog.yaml` |
+| `tessera watch` | Preview operation alerts using rules from the base commit | `tessera watch --base origin/main --head HEAD --baseline-rules` |
 | `tessera scan` | Map local services and dependencies | `tessera scan .` |
-| `tessera review` | Review a local diff with caller evidence | `tessera review --base origin/main -f brief` |
+| `tessera review` | Review a local diff with caller evidence (`table`, `json`, `brief`, `markdown`) | `tessera review --base origin/main -f markdown` |
 | `tessera demo` | Try a pending proposal on loopback | `tessera demo` |
-| `tessera serve` | Start HTTP server (`:9440`), OTLP/gRPC (`:4317`), embedded UI, `/v1/traces`, `/mcp`, `/docs` | `tessera serve --addr :9440 --otlp-grpc :4317 --db sqlite://./tessera.db` |
+| `tessera serve` | Start HTTP server (`:9440`), OTLP/gRPC (`:4317`), embedded UI, `/v1/traces`, `/mcp`, `/docs` | `tessera serve --addr 127.0.0.1:9440 --otlp-grpc off --db sqlite://./tessera.db` |
 | `tessera diff` | Offline protocol-native diff (auto-detects protocol; exits `1` on breaking) | `tessera diff old.yaml new.yaml --mode backward --format table` |
 | `tessera check` | CI / PR compatibility & live blast-radius dry-run gate (`table`, `markdown`, `json`) | `tessera check --service orders-api --spec api/openapi.yaml --format markdown` |
 | `tessera changeset list` | Search pending proposals | `tessera changeset list --query currency` |

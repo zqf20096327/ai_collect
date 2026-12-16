@@ -1,22 +1,24 @@
 <p align="center">
-  <img src="docs/brand/png/localdive-banner.png" alt="localdive: talk to your computer. It listens, answers and does the task." width="1280">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/png/localdive-banner-dark.png">
+    <img src="docs/brand/png/localdive-banner.png" alt="localdive: talk to your computer. It listens, answers and does the task." width="1280">
+  </picture>
 </p>
 
 <h1 align="center">localdive</h1>
 
-<p align="center"><strong>The open source alternative to OpenAI Skydive.</strong></p>
+<p align="center"><strong>The fully local, free and open source alternative to OpenAI Skydive.</strong></p>
 
 <p align="center">Talk to your computer. It listens, answers and does the task, with local models on your own machine.</p>
 
 <!-- mcp-name: io.github.EschatiaLabs/localdive -->
-<!-- Restore the PyPI badge after the first PyPI release. -->
 <p align="center">
   <a href="https://github.com/EschatiaLabs/localdive/actions/workflows/ci.yml"><img src="https://github.com/EschatiaLabs/localdive/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://www.apache.org/licenses/LICENSE-2.0"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License"></a>
   <img src="https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-3776ab" alt="Python 3.11, 3.12 and 3.13">
   <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-176b58" alt="macOS, Windows and Linux">
+  <a href="https://www.npmjs.com/package/localdive"><img src="https://img.shields.io/npm/v/localdive?label=npm" alt="npm version"></a>
   <a href="https://github.com/EschatiaLabs/localdive/stargazers"><img src="https://img.shields.io/github/stars/EschatiaLabs/localdive?style=flat" alt="Stars"></a>
-  <a href="https://github.com/EschatiaLabs/localdive/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FEschatiaLabs%2Flocaldive%2Fbadges%2Fdownloads.json" alt="Downloads"></a>
   <a href="https://github.com/EschatiaLabs/localdive/discussions"><img src="https://img.shields.io/badge/GitHub-Discussions-blue" alt="Discussions"></a>
   <a href="https://localdive.mertkayacs.com"><img src="https://img.shields.io/badge/site-localdive.mertkayacs.com-176b58" alt="Site"></a>
 </p>
@@ -40,7 +42,6 @@
 
 <p align="center">
   <a href="#quick-start">Install</a>&nbsp;&nbsp;
-  <a href="#demo">Demo</a>&nbsp;&nbsp;
   <a href="docs/duplex.md">Duplex voice</a>&nbsp;&nbsp;
   <a href="#how-it-works">How it works</a>&nbsp;&nbsp;
   <a href="#models">Models</a>&nbsp;&nbsp;
@@ -49,36 +50,96 @@
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
+> Want to support us? For sponsorship inquiries: **[founders@eschatialabs.com](mailto:founders@eschatialabs.com?subject=Sponsorship%20inquiry%3A%20localdive)**. We also accept GPU sponsorships.
+
 ## Quick start
 
 Install and start [Ollama](https://ollama.com) 0.12.11 or newer for the default model profiles. The decider reads first-token logprobs. Then install localdive.
 
-### macOS and Linux
+The easiest start on any OS is npm. It needs [Node.js](https://nodejs.org) 18 or newer and either [uv](https://docs.astral.sh/uv/getting-started/installation/) or pipx on `PATH`:
+
+```sh
+npx localdive
+```
+
+To keep the `localdive` command, install it globally instead:
+
+```sh
+npm install -g localdive
+```
+
+`npx localdive` and `npm install -g localdive` need the localdive npm release. Until it is published, use the Homebrew, Scoop, uv, or pipx commands below.
+
+### macOS
 
 ```sh
 brew install eschatialabs/tap/localdive
 ```
 
+Homebrew installs uv for you. With Node.js, run `npx localdive` or `npm install -g localdive` instead.
+
 ### Windows
+
+In PowerShell:
 
 ```powershell
 scoop bucket add eschatialabs https://github.com/EschatiaLabs/scoop-bucket
 scoop install localdive
 ```
 
-### Any OS with uv
+Scoop installs uv for you. With Node.js, run `npx localdive` or `npm install -g localdive` instead.
+
+### Linux
 
 ```sh
-uv tool install "localdive[all] @ git+https://github.com/EschatiaLabs/localdive"
+brew install eschatialabs/tap/localdive
 ```
 
-### Any OS with pipx
+With Node.js, run `npx localdive` or `npm install -g localdive` instead. On Debian or Ubuntu, install the audio and Qt libraries if they are missing:
 
 ```sh
-pipx install "localdive[all] @ git+https://github.com/EschatiaLabs/localdive"
+sudo apt install libportaudio2 libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0
 ```
 
-PyPI and npm packages are coming.
+Use an X11 session. Wayland has input and capture limits in this release.
+
+### Any OS (npm, pnpm, Bun)
+
+The Node.js launchers need Node.js 18 or newer and either uv or pipx on `PATH`. The launcher links to the uv installation page when both are missing.
+
+With npm, run once or install globally:
+
+```sh
+npx localdive
+npm install -g localdive
+```
+
+With pnpm, run once or install globally:
+
+```sh
+pnpm dlx localdive
+pnpm add -g localdive
+```
+
+With Bun:
+
+```sh
+bunx localdive
+```
+
+### From source
+
+With uv:
+
+```sh
+uv tool install git+https://github.com/EschatiaLabs/localdive
+```
+
+With pipx:
+
+```sh
+pipx install git+https://github.com/EschatiaLabs/localdive
+```
 
 Review the recommended profile and approve its model downloads:
 
@@ -132,13 +193,6 @@ Speakers can make localdive hear its own voice. Headphones work best. Read [dupl
   </tr>
 </table>
 <p align="center"><sub>Rendered from the built-in FakeSession. The resident bar expands for a request and collapses to an idle orb between requests.</sub></p>
-
-## Demo
-
-<p align="center">
-  <img src="docs/demo/localdive-show-me.gif" alt="Asked where to turn on dark mode, localdive draws a ring around the dark mode toggle" width="900">
-</p>
-<p align="center"><sub>Real-time recording on Linux, cropped: <code>localdive point "where do I turn on dark mode"</code> with Deixis-0.8B as the eyes.</sub></p>
 
 ## What it does
 
@@ -221,13 +275,13 @@ You can also point the brain and eyes at any OpenAI-compatible server. A custom 
 
 ## Use it from your agent
 
-Until the first PyPI release, start MCP with this command:
+Start MCP from the source repository with this command:
 
 ```sh
 uvx --from "localdive @ git+https://github.com/EschatiaLabs/localdive" localdive mcp
 ```
 
-After that release, `uvx localdive mcp` is the shorter form. An existing installation can run `localdive mcp` directly.
+An existing installation can run `localdive mcp` directly.
 
 ### Hermes Agent
 
@@ -398,3 +452,7 @@ localdive uses [mss](https://github.com/BoboTiG/python-mss), [pynput](https://gi
 Apache-2.0. Model weights and voice assets have their own licenses, listed with their sources in the model registry.
 
 Made by [Eschatia Labs](https://eschatialabs.com).
+
+---
+
+<sub>Like this project? [Become a sponsor](mailto:founders@eschatialabs.com?subject=Sponsorship%20inquiry%3A%20localdive) and see your company or product here.</sub>

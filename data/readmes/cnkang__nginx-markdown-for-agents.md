@@ -7,20 +7,26 @@ English | [Simplified Chinese](README_zh-CN.md)
 > HTML in. Markdown out.
 > When the client asks for it, or when you decide to serve it.
 
-> Current release line: v0.9.4, published 2026-11-22 as the latest public
-> stable release. v0.9.4 is a compatibility maintenance release that keeps
+**Linux** · [Install and test Markdown on an existing site](#quick-start)
+
+> Current release line: v0.9.5, published 2026-12-15 as the latest public
+> stable release. v0.9.5 is a compatibility maintenance release that keeps
 > the 20 active directives and their defaults, HTTP representation, metrics,
 > diagnostics, reason codes, and FFI ABI version 3 unchanged. v0.9.2 is the
 > final planned breaking release before v1.0. Use release-tag downloads.
 
-> The project published 1.0.0-rc.2 as a prerelease on 2026-12-14.
+> The project published 1.0.0-rc.3 as a prerelease on 2026-12-15. The stable
+> default remains v0.9.5.
 
 > Release publication requires CI build, load, and request evidence for each
 > `verified` compatibility row, bound to the approved release commit and its
 > workflow run. Check each target's state in the matrix. See the
-> [0.9.4 release notes](docs/releases/0.9.4-release-notes.md).
+> [0.9.5 release notes](docs/releases/0.9.5-release-notes.md) and the
+> [RC.3 release notes](docs/releases/1.0.0-rc.3-release-notes.md).
 
-The v0.9.4 release also moves error handling, configuration merge, large
+The v0.9.5 release prepares module artifacts for the patched NGINX stable
+1.30.9 and mainline 1.31.11 builds and refreshes the Ubuntu-native package
+revisions. The v0.9.4 release moved error handling, configuration merge, large
 responses, streaming failure and cache tests, and module benchmark threshold
 decisions to Rust. The existing test and performance commands still work.
 
@@ -48,9 +54,21 @@ The same URL can continue to serve HTML to browsers.
 
 ### 1. Install the module
 
-Use the [Installation Guide](docs/guides/INSTALLATION.md#2-shortest-success-path)
-for the signed release installer and platform-specific packages. The guide
-also covers Docker, source builds, Homebrew, and installation troubleshooting.
+**Linux** — Run `nginx -v`. On Debian and Ubuntu, also check
+`apt-cache policy nginx` for the installed package source. Follow the
+[Linux quick start](docs/guides/PACKAGE_INSTALLATION.md#linux-quick-start) to verify and install the matching package.
+
+| Installed NGINX | Run in Bash |
+|---|---|
+| nginx.org on Debian or Ubuntu | `SOURCE=deb` |
+| Ubuntu archive on 24.04 or 26.04 | `SOURCE=ubuntu` |
+| nginx.org on RHEL or compatible systems | `SOURCE=rpm` |
+
+If `nginx -v` ends in `(Ubuntu)`, use `SOURCE=ubuntu` with the
+[signed DEB instructions](docs/guides/PACKAGE_INSTALLATION.md#download-and-install).
+Skip the generic installer and the manual `load_module` line.
+Ubuntu and nginx.org builds can have different ABIs at the same version.
+For other environments, see the [Installation Guide](docs/guides/INSTALLATION.md#2-shortest-success-path).
 
 For macOS, the project Homebrew tap provides a release-tag package:
 
@@ -64,28 +82,21 @@ Dynamic modules must match the exact NGINX version they load into. Check
 
 ### 2. Enable Markdown on a location
 
+[Load the module](docs/guides/PACKAGE_INSTALLATION.md#serve-your-first-markdown-page)
+`ngx_http_markdown_filter_module.so` only once.
+Add this directive inside an existing HTML location. Keep its `root` or `proxy_pass`.
+
 ```nginx
-load_module modules/ngx_http_markdown_filter_module.so;
-
-events {}
-
-http {
-    upstream backend {
-        server 127.0.0.1:8080;
-    }
-
-    server {
-        listen 80;
-
-        location / {
-            markdown_filter on;
-            markdown_streaming auto;
-            markdown_auto_decompress on;
-            proxy_pass http://backend;
-        }
-    }
-}
+markdown_filter on;
 ```
+
+For a first install, check the configuration and reload the running server. Restart NGINX after a module upgrade.
+
+```bash
+sudo nginx -t && sudo nginx -s reload
+```
+
+Replace the URLs below with an HTML page in that location.
 
 ### 3. Verify both representations
 
@@ -244,9 +255,9 @@ tested NGINX versions, platforms, artifacts, and support tiers. See the
 [package compatibility guide](docs/guides/PACKAGE_COMPATIBILITY.md) for
 installation-specific details.
 
-The support matrix describes the current candidate qualification. The
-published v0.9.4 release does not contain the 1.30.8 or 1.31.10 packages.
-Use only assets present in a release.
+The support matrix describes the current release qualification. The
+published v0.9.5 release contains the 1.30.9 and 1.31.11 packages. Use only
+assets present in a release.
 
 <!-- BEGIN:release-matrix:support-matrix -->
 
@@ -276,8 +287,8 @@ Use only assets present in a release.
 | 1.30.7 | stable | linux | musl | arm64 | dynamic-module | supported | verified | Yes |
 | 1.30.7 | stable | linux | glibc | amd64 | dynamic-module | supported | verified | Yes |
 | 1.30.7 | stable | linux | musl | amd64 | dynamic-module | supported | verified | Yes |
-| 1.28.3 | stable | ubuntu-26.04 | glibc | arm64 | deb-package | supported | verified | Yes |
-| 1.28.3 | stable | ubuntu-26.04 | glibc | amd64 | deb-package | supported | verified | Yes |
+| 1.28.3 | stable | ubuntu-26.04 | glibc | arm64 | deb-package | supported | pending | Yes |
+| 1.28.3 | stable | ubuntu-26.04 | glibc | amd64 | deb-package | supported | pending | Yes |
 | 1.28.3 | stable | linux | glibc | arm64 | dynamic-module | supported | verified | Yes |
 | 1.28.3 | stable | linux | musl | arm64 | dynamic-module | supported | verified | Yes |
 | 1.28.3 | stable | linux | glibc | amd64 | dynamic-module | supported | verified | Yes |
@@ -301,8 +312,8 @@ Use only assets present in a release.
 | 1.26.3 | stable | alpine3.20 | musl | amd64 | docker-image | supported | verified | Yes |
 | 1.26.3 | stable | almalinux9 | glibc | arm64 | rpm-package | supported | verified | Yes |
 | 1.26.3 | stable | almalinux9 | glibc | amd64 | rpm-package | supported | verified | Yes |
-| 1.24.0 | stable | ubuntu-24.04 | glibc | arm64 | deb-package | supported | verified | Yes |
-| 1.24.0 | stable | ubuntu-24.04 | glibc | amd64 | deb-package | supported | verified | Yes |
+| 1.24.0 | stable | ubuntu-24.04 | glibc | arm64 | deb-package | supported | pending | Yes |
+| 1.24.0 | stable | ubuntu-24.04 | glibc | amd64 | deb-package | supported | pending | Yes |
 | 1.24.0 | stable | linux | glibc | arm64 | dynamic-module | supported | verified | Yes |
 | 1.24.0 | stable | linux | musl | arm64 | dynamic-module | supported | verified | Yes |
 | 1.24.0 | stable | linux | glibc | amd64 | dynamic-module | supported | verified | Yes |
@@ -320,8 +331,8 @@ Use only assets present in a release.
 | Install or build | [Installation](docs/guides/INSTALLATION.md), [Build Instructions](docs/guides/BUILD_INSTRUCTIONS.md) |
 | Configure directives | [Configuration Reference](docs/guides/CONFIGURATION.md) |
 | Deploy and operate | [Deployment Examples](docs/guides/DEPLOYMENT_EXAMPLES.md), [Operations](docs/guides/OPERATIONS.md) |
-| Upgrade or roll back | [0.9.4 upgrade](docs/guides/UPGRADE-TO-0.9.4.md), [0.9.4 rollback](docs/guides/VERSION_ROLLBACK-0.9.4.md), [0.9.2 migration](docs/guides/MIGRATION-0.9.2.md) |
-| Prepare 1.0.0-rc.2 (candidate) | [Upgrade](docs/guides/UPGRADE-TO-1.0.0-rc.2.md), [Migration](docs/guides/MIGRATION-1.0.0-rc.2.md), [Rollback](docs/guides/VERSION_ROLLBACK-1.0.0-rc.2.md) |
+| Upgrade or roll back | [0.9.5 upgrade](docs/guides/UPGRADE-TO-0.9.5.md), [0.9.5 rollback](docs/guides/VERSION_ROLLBACK-0.9.5.md), [0.9.4 upgrade](docs/guides/UPGRADE-TO-0.9.4.md), [0.9.4 rollback](docs/guides/VERSION_ROLLBACK-0.9.4.md), [0.9.2 migration](docs/guides/MIGRATION-0.9.2.md) |
+| 1.0.0-rc.3 prerelease | [Upgrade](docs/guides/UPGRADE-TO-1.0.0-rc.3.md), [Migration](docs/guides/MIGRATION-1.0.0-rc.3.md), [Rollback](docs/guides/VERSION_ROLLBACK-1.0.0-rc.3.md) |
 | Understand features | [Features index](docs/features/README.md), [Decompression](docs/features/DECOMPRESSION.md), [Streaming](docs/features/STREAMING_COMPATIBILITY.md) |
 | Understand architecture | [Architecture index](docs/architecture/README.md), [System Architecture](docs/architecture/SYSTEM_ARCHITECTURE.md) |
 | Validate or contribute | [Testing index](docs/testing/README.md), [Harness index](docs/harness/README.md) |
@@ -392,7 +403,9 @@ BSD 2-Clause "Simplified" License. See [LICENSE](LICENSE).
 
 | Version | Date | Change |
 |---------|------|--------|
+| 1.0.0-rc.3 | 2026-12-15 | Published the RC.3 prerelease and recorded its qualification, observation, and post-publication verification. |
 | 1.0.0-rc.1 | 2026-11-25 | Recorded the candidate identity and the release-state documents for the 1.0 line. |
+| 0.9.5 | 2026-12-15 | Published the v0.9.5 compatibility maintenance release and recorded its post-publication verification. |
 | 0.9.4 | 2026-11-23 | Added same-SHA release preflight qualification reuse guidance. |
 | 0.9.2 | 2026-10-08 | Unified the release date to 2026-10-08 and the published release status, and added the Ubuntu 26.04 default-repository NGINX 1.28.3 support rows |
 | 0.9.2 | 2026-10-03 | Update release target, simplify migration guidance, and document complete validation |

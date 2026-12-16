@@ -6,6 +6,8 @@
 
 ![king k rool with blunderbuss](https://blainehansen.me/assets/img/krool-blunderbuss.1ae5aedf.jpg)
 
+[![Crates.io Version](https://img.shields.io/crates/v/blunderbuss?style=flat-square)](https://crates.io/crates/blunderbuss)
+
 `blunderbuss` is a coding harness that acknowledges LLMs are dangerous, not just because they often [take unexpected destructive action](https://airisk.mit.edu/ai-incident-tracker/incident-timeline), but because they're cognitively toxic. They [encourage cognitive debt](https://www.mdpi.com/2075-4698/15/1/6), [push you towards mediocrity](https://archive.is/OPObK), [encourage your delusions](https://www.science.org/doi/10.1126/science.aec8352), and [gaslight you when you push back](https://www.hbs.edu/ris/Publication%20Files/26-021_8db29bd1-04ed-4e98-86de-d286721afc7a.pdf).
 
 If you want a full discussion of the philosophy and design of `blunderbuss`, read this blog post:
@@ -23,10 +25,19 @@ If you want a full discussion of the philosophy and design of `blunderbuss`, rea
 
 ## Usage
 
-Install using `cargo`:
+Install using `cargo`, `homebrew`, an installer script set up by [`cargo-dist`](https://axodotdev.github.io/cargo-dist/book/installers/shell.html), or any other method listed [on the releases page](https://github.com/unbreaking-lab/blunderbuss/releases):
 
 ```sh
+cargo binstall blunderbuss # if you have it
+```
+```sh
 cargo install blunderbuss
+```
+```sh
+brew install unbreaking-lab/tap/blunderbuss
+```
+```sh
+curl --proto '=https' --tlsv1.2 -LsSf https://github.com/unbreaking-lab/blunderbuss/releases/latest/download/blunderbuss-installer.sh | sh
 ```
 
 `blunderbuss` always reads `blunderbuss.local.md` to get its instructions (putting `*.local.*` in your `.gitignore` is probably a good idea), and is invoked as `blb`.
@@ -39,6 +50,7 @@ blb
 > looks good
 > nope revert
 > try again
+> leave it
 ```
 
 The raw transcript of the LLM chat will be output to `blunderbuss.output.local.yml`, in case you want to see what's happening under the hood.
@@ -51,7 +63,7 @@ Here's a quick example, and below we'll go through each option.
 
 ```
 ---
-model: gemini::gemini-3.5-flash-lite
+model: opencode_go::glm-5.3-flash
 tools:
 - git diff
 - git log
@@ -85,7 +97,7 @@ disallow:
 
 ```yaml
 # user level default for `model`
-default_model: gemini::gemini-3.5-flash-lite
+default_model: opencode_go::glm-5.3-flash
 # user level default for `maxturns`
 default_maxturns: 100
 # user level default for `max_retry_times`
@@ -101,6 +113,7 @@ tools:
 - tree
 # all of these can also be supplied as env vars instead
 api_keys:
+  OPENCODE_GO_API_KEY: ...
   FIREWORKS_API_KEY: ...
   TOGETHER_API_KEY: ...
   GROQ_API_KEY: ...
@@ -109,7 +122,6 @@ api_keys:
   MIMO_API_KEY: ...
   MOONSHOT_API_KEY: ...
   NEBIUS_API_KEY: ...
-  XAI_API_KEY: ...
   DEEPSEEK_API_KEY: ...
   MISTRAL_API_KEY: ...
   ZAI_API_KEY: ...
@@ -121,7 +133,6 @@ api_keys:
   OMLX_API_KEY: ...
   VERTEX_API_KEY: ...
   GITHUB_TOKEN: ...
-  OPENCODE_GO_API_KEY: ...
   BEDROCK_API_KEY: ...
   OPEN_ROUTER_API_KEY: ...
   ATLASCLOUD_API_KEY: ...
@@ -137,6 +148,7 @@ api_keys:
   OPENAI_API_KEY: ...
   GEMINI_API_KEY: ...
   ANTHROPIC_API_KEY: ...
+  XAI_API_KEY: ...
   OLLAMA_API_KEY: ...
 ```
 
@@ -154,6 +166,7 @@ Here's a reference table for all the provider prefixes and their associated api 
 
 | provider prefix | api key name |
 |---|---|
+| `opencode_go::` | `OPENCODE_GO_API_KEY` |
 | `fireworks::` | `FIREWORKS_API_KEY` |
 | `together::` | `TOGETHER_API_KEY` |
 | `groq::` | `GROQ_API_KEY` |
@@ -162,7 +175,6 @@ Here's a reference table for all the provider prefixes and their associated api 
 | `mimo::` | `MIMO_API_KEY` |
 | `moonshot::` | `MOONSHOT_API_KEY` |
 | `nebius::` | `NEBIUS_API_KEY` |
-| `xai::` | `XAI_API_KEY` |
 | `deepseek::` | `DEEPSEEK_API_KEY` |
 | `mistral::` | `MISTRAL_API_KEY` |
 | `zai::` | `ZAI_API_KEY` |
@@ -174,7 +186,6 @@ Here's a reference table for all the provider prefixes and their associated api 
 | `omlx::` | `OMLX_API_KEY` |
 | `vertex::` | `VERTEX_API_KEY` |
 | `github_copilot::` | `GITHUB_TOKEN` |
-| `opencode_go::` | `OPENCODE_GO_API_KEY` |
 | `bedrock_api::` | `BEDROCK_API_KEY` |
 | `open_router::` | `OPEN_ROUTER_API_KEY` |
 | `atlascloud::` | `ATLASCLOUD_API_KEY` |
@@ -192,6 +203,7 @@ Here's a reference table for all the provider prefixes and their associated api 
 | `gemini::` | `GEMINI_API_KEY` |
 | `gemini_ix::` | `GEMINI_API_KEY` |
 | `anthropic::` | `ANTHROPIC_API_KEY` |
+| `xai::` | `XAI_API_KEY` |
 | `ollama_cloud::` | `OLLAMA_API_KEY` |
 | `ollama::` | none |
 
@@ -212,13 +224,15 @@ fn main() {
 ## Roadmap
 
 - [X] Add "init" behaviors to create configs if they don't exist.
-- [ ] Add dedicated `init` subcommand.
+- [X] Other installation paths than `cargo` ([`cargo-dist`](https://axodotdev.github.io/cargo-dist/book/introduction.html)).
+- [ ] Rework grep tool to use [`grep` crate](https://docs.rs/grep/latest/grep/).
 - [ ] Add `allow` and `deny` to task config, to change file-level permissions rather than only using `.gitignore`.
+- [ ] Add `tree` or `ls`-like tools that respect ignore rules.
+- [ ] Add ability to read web pages at explicitly allowed URLs.
+- [ ] Test Mac compatibility.
 - [ ] Create [eval suite](https://hamel.dev/blog/posts/evals-faq/) for security of built-in tools.
 - [ ] Create "tedium bench" benchmark to see how well different models perform on tasks people would find tedious and uninteresting, partially to find out how small a model can be used for such tasks.
-- [ ] Add ability to read web pages at explicitly allowed URLs.
-- [ ] Test Windows and Mac compatibility (`cargo install` would work but `sh -c` is used so blunderbuss itself wouldn't work).
-- [ ] Other installation paths than `cargo`.
+- [ ] Windows compatibility.
 - [ ] Change `model` to allow a list of models that will be rotated through when rate limits are hit.
 - [ ] Create "watch subcommand" that is built to babysit long-running processes such as CI jobs.
 - [ ] MCP tool support

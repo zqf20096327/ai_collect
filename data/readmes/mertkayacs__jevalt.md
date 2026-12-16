@@ -19,6 +19,16 @@
   <img alt="Python and llama.cpp" src="https://img.shields.io/badge/Python%20%2B%20llama.cpp-3776AB?style=flat-square&logo=python&logoColor=white">
   <a href="https://huggingface.co/mertkayacs/Deem-4B-GGUF"><img alt="Peak RAM of 3.0 GB for the Q4_K_M build on a CPU" src="https://img.shields.io/badge/peak%20RAM-3.0%20GB-1B1A17?style=flat-square"></a>
   <a href="https://github.com/mertkayacs/jevalt"><img alt="GitHub stars" src="https://img.shields.io/github/stars/mertkayacs/jevalt?style=flat-square&logo=github&color=8A6D3B"></a>
+  <a href="https://huggingface.co/collections/mertkayacs/jevalt-6abde16559675245349acea0"><img alt="JevAlt downloads across all platforms" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals.json&query=%24.projects.jevalt.downloads&label=downloads&style=flat-square&color=8A6D3B"></a>
+</p>
+
+<p align="center">
+  <a href="https://huggingface.co/collections/mertkayacs/jevalt-6abde16559675245349acea0"><img alt="JevAlt downloads on Hugging Face" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals.json&query=%24.projects.jevalt.byPlatform.huggingFace&label=Hugging%20Face&style=flat-square&color=8A6D3B&logo=huggingface&logoColor=white"></a>
+  <a href="https://huggingface.co/models?other=base_model:quantized:eschatialabs/Deem-4B"><img alt="JevAlt downloads of community quantizations on Hugging Face" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals.json&query=%24.projects.jevalt.byPlatform.community&label=community%20quantizations&style=flat-square&color=8A6D3B"></a>
+  <a href="https://github.com/mertkayacs/jevalt/releases"><img alt="JevAlt downloads from GitHub releases" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals.json&query=%24.projects.jevalt.byPlatform.githubReleases&label=GitHub%20releases&style=flat-square&color=8A6D3B&logo=github&logoColor=white"></a>
+  <a href="https://ollama.com/mertkayacs/deem-4b"><img alt="JevAlt downloads on Ollama" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals.json&query=%24.projects.jevalt.byPlatform.ollama&label=Ollama&style=flat-square&color=8A6D3B&logo=ollama&logoColor=white"></a>
+  <a href="https://hub.docker.com/r/mertkayacs/deem-4b"><img alt="JevAlt downloads on Docker Hub" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals.json&query=%24.projects.jevalt.byPlatform.dockerHub&label=Docker%20Hub&style=flat-square&color=8A6D3B&logo=docker&logoColor=white"></a>
+  <a href="https://www.modelscope.ai/models/mertkayaai/Deem-4B"><img alt="JevAlt downloads on ModelScope" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals.json&query=%24.projects.jevalt.byPlatform.modelScope&label=ModelScope&style=flat-square&color=8A6D3B"></a>
 </p>
 
 <p align="center">
@@ -46,6 +56,8 @@ JevAlt is a set of three open-weights 4B decision models: Deem-4B for English, K
 
 ---
 
+> Want to support us? For sponsorship inquiries: **[founders@eschatialabs.com](mailto:founders@eschatialabs.com?subject=Sponsorship%20inquiry%3A%20JevAlt)**. We also accept GPU sponsorships.
+
 ## Why JevAlt
 
 Small decision models trip over planted instructions, long policies, negations and missing facts; JevAlt trains on each one and publishes the results.
@@ -70,10 +82,10 @@ Small decision models trip over planted instructions, long policies, negations a
     <td width="50%" valign="top">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/turkish-dark.webp">
-        <img src="docs/assets/readme/turkish-light.webp" alt="Emberwick in Turkish before a storm: the miller Ottilie&#x27;s panel shows Karar-4B choosing to harvest the ripe wheat at 82%, followed by the next options and their probabilities">
+        <img src="docs/assets/readme/turkish-light.webp" alt="Emberwick in English before a storm: the miller Ottilie&#x27;s panel shows Karar-4B choosing to harvest the ripe wheat at 82%, followed by the next options and their probabilities">
       </picture>
-      <h3>Turkish, with Karar-4B</h3>
-      The same village in Turkish. Karar-4B decides, and the panel names the model and shows the leading options with their probabilities.
+      <h3>English, with Karar-4B</h3>
+      The same village in English. Karar-4B decides, and the panel names the model and shows the leading options with their probabilities.
     </td>
     <td width="50%" valign="top">
       <picture>
@@ -158,7 +170,16 @@ jevalt serve --model mertkayacs/Karar-4B-GGUF --file Karar-4B-Q4_K_M.gguf
 jevalt serve --model mertkayacs/Wahler-4B-GGUF --file Wahler-4B-Q4_K_M.gguf
 ```
 
-To answer one request without a server, run `jevalt ask request.json`. On a GPU, install the `hf` extra and run `jevalt serve --backend hf --model mertkayacs/Deem-4B`. [Run locally](https://mertkayacs.github.io/jevalt/local/) covers memory, speed and TypeSafe's Python SDK.
+To answer one request without a server, run `jevalt ask request.json`. For many requests, `jevalt ask --jsonl requests.jsonl` (or `--jsonl -` for stdin) loads the model once, reads one JSON request per line and prints one compact JSON response per line, in order:
+
+```sh
+jevalt ask --jsonl requests.jsonl > answers.jsonl
+cat requests.jsonl | jevalt ask --jsonl - | jq -c '.answers'
+```
+
+A line that is not a valid request stops the batch with its line number.
+
+On a GPU, install the `hf` extra and run `jevalt serve --backend hf --model mertkayacs/Deem-4B`. [Run locally](https://mertkayacs.github.io/jevalt/local/) covers memory, speed and TypeSafe's Python SDK.
 
 ### Requirements
 
@@ -296,8 +317,12 @@ If JevAlt is useful to you, a ⭐ helps other people find it.
 
 ## License
 
-Code and weights: [Apache-2.0](LICENSE). JevAlt starts from Intern-Decision-4B, released under Apache-2.0, and its API follows TypeSafe's public `/v1/systemone` specification. JevAlt is an independent project with no affiliation to TypeSafe AI; Jev is a TypeSafe AI model. Photos behind the screenshots are credited in [docs/assets/readme/CREDITS.md](docs/assets/readme/CREDITS.md). JevAlt is an [Eschatia Labs](https://eschatialabs.com/?utm_source=github&utm_medium=readme&utm_campaign=jevalt-repo&utm_content=lab-link) project by [Mert Kaya](https://mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=jevalt-repo&utm_content=author-link). Eschatia Labs is an independent, non-profit open-source AI research lab.
+Code and weights: [Apache-2.0](LICENSE). JevAlt starts from Intern-Decision-4B, released under Apache-2.0, and its API follows TypeSafe's public `/v1/systemone` specification. JevAlt is an independent project with no affiliation to TypeSafe AI; Jev is a TypeSafe AI model. Photos behind the screenshots are credited in [docs/assets/readme/CREDITS.md](docs/assets/readme/CREDITS.md). JevAlt is an [Eschatia Labs](https://eschatialabs.com/?utm_source=github&utm_medium=readme&utm_campaign=jevalt-repo&utm_content=lab-link) project by [Mert Kaya](https://mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=jevalt-repo&utm_content=author-link). Eschatia Labs is an independent, non-profit, international open-source AI research lab based in Türkiye.
 
 **More from [Mert Kaya](https://mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=jevalt-repo&utm_content=more-from) and [Eschatia Labs](https://eschatialabs.com/?utm_source=github&utm_medium=readme&utm_campaign=jevalt-repo&utm_content=more-from):** [Deixis](https://github.com/EschatiaLabs/Deixis), [ReevesAgents](https://github.com/mertkayacs/reevesagents), [xdfdet](https://github.com/mertkayacs/xdfdet), [postkitty](https://github.com/mertkayacs/postkitty), [Ultra Mod](https://github.com/mertkayacs/ultramod).
 
 [![views](https://hits.sh/github.com/mertkayacs/jevalt.svg?view=today-total&style=flat-square&label=views&color=9A3B2E&labelColor=1B1A17)](https://jevalt.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=jevalt-repo&utm_content=views-badge)
+
+---
+
+<sub>Like this project? [Become a sponsor](mailto:founders@eschatialabs.com?subject=Sponsorship%20inquiry%3A%20JevAlt) and see your company or product here.</sub>

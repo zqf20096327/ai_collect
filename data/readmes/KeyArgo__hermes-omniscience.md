@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="assets/catalog/banner.png" alt="Omniscience — Live Agent Execution Graph & Replay" width="100%"/>
+</p>
+
+<p align="center">
   <img src="assets/brand/mark.svg" width="88" height="88" alt="Omniscience"/>
 </p>
 
@@ -22,9 +26,6 @@
   <img src="docs/media/omniscience-demo.gif" alt="Omniscience inside Hermes Desktop watching a real agent session: the live map, then the timeline" width="900"/>
   <br/><sub><b>Omniscience inside Hermes Desktop</b>, watching a real agent session. <a href="https://x.com/MHArgonaut/status/2120633813705363663">Watch the full demo ▶</a></sub>
 </p>
-
-<p align="center"><img src="docs/media/omni-map.gif" alt="Omniscience: each message with its model calls and tools on the map, then the timeline" width="100%"/>
-<br/><sub><b>The map and the timeline.</b> Each message with its model calls and tools, then the same run in time order.</sub></p>
 
 <p align="center">
   <a href="#install">Install</a> ·
@@ -244,6 +245,8 @@ Omniscience is built for [Hermes Agent](https://github.com/NousResearch/hermes-a
 <p align="center">
   Built by <a href="https://github.com/KeyArgo">KeyArgo</a> · InovinLabs
 </p>
+
+> ⭐ **Enjoying Omniscience?** Star this repo on GitHub to help other Hermes Desktop users discover it in the Marketplace.
 
 ## More from the InovinLabs Hermes Suite
 

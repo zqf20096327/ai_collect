@@ -10,7 +10,7 @@
 A private AI assistant that runs entirely on your Android phone.</p>
 
 <p align="center">
-  <a href="https://github.com/Nido007-cmyk/Nido/releases/tag/v0.1.148-alpha"><img alt="Version: 0.1.148-alpha" src="https://img.shields.io/badge/version-0.1.148--alpha-3A563F"></a>
+  <a href="https://github.com/Nido007-cmyk/Nido/releases/tag/v0.1.149-alpha"><img alt="Version: 0.1.149-alpha" src="https://img.shields.io/badge/version-0.1.149--alpha-3A563F"></a>
   <a href="https://github.com/Nido007-cmyk/Nido/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Nido007-cmyk/Nido/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
   <img alt="Platform: Android" src="https://img.shields.io/badge/platform-Android-3A563F">
@@ -54,7 +54,9 @@ device, encrypted. There are no accounts, no cloud and no analytics.
   each fact came from. Settings › Backup › "Export memory" saves it as one
   JSON file encrypted with age to a key shown once, which the official age
   tool opens on any computer; "Import memory" brings it back (0.1.136,
-  [how it works](docs/MEMORY_EXPORT.md)).
+  [how it works](docs/MEMORY_EXPORT.md)). It is also how your memory
+  travels between the phone and NIDO PC: a full backup only restores on
+  the platform that made it.
 - **Acts on your requests**: reminders (once, or every day, week, month or
   year), countdowns, notes, calendar events, unit conversions, arithmetic,
   opening links. Anything with an effect outside the app asks for your
@@ -116,6 +118,23 @@ device, encrypted. There are no accounts, no cloud and no analytics.
   fails its check can be undone with one tap; long conversations open
   with their latest messages; a download Android stops halfway resumes;
   every control you tap is 48 points, checked on every screen.
+- **A full audit of what each feature does** (0.1.149): "I have an
+  emergency" gets the fixed safe text with your region's number;
+  overdue scheduled tasks run and Stop cuts them; a daily reminder
+  keeps its time across summer time; read aloud reads the whole
+  answer; shared packs over 150 KB arrive; the revoked list is
+  encrypted and picker copies are deleted; the text size you pick
+  applies everywhere and screen readers hear when an answer is ready;
+  Wi-Fi, Bluetooth and negotiation texts are translated; a backup from
+  NIDO for PC is named as such.
+- **A full audit of the interface, screen by screen** (0.1.149): the
+  buttons under an answer wrap instead of pushing Copy off screen;
+  notices in the chat (deep research, stopped or cut-short answers,
+  privacy) wrap instead of being cut; the compatibility note on
+  catalog cards, the Counter-propose button, the Memory tabs, the
+  Library segments and the Emergency tab label fit on a phone with
+  large text; Telemetry, Evaluation and agent permissions show plain
+  words in your language instead of internal names.
 - **Interface fixes found on a real tablet** (0.1.148): a paired
   contact in NIDO messages no longer renders in a column one letter
   wide; the download progress line on catalog cards wraps instead of
@@ -378,7 +397,7 @@ reading column instead of stretching across the whole width.
 ## Install
 
 1. Download `app-release.apk` from the
-   [v0.1.148-alpha release](https://github.com/Nido007-cmyk/Nido/releases/tag/v0.1.148-alpha).
+   [v0.1.149-alpha release](https://github.com/Nido007-cmyk/Nido/releases/tag/v0.1.149-alpha).
 2. Check it against the `app-release.apk.sha256` file published next to it.
 3. Install it on an Android phone (arm64).
 4. On first launch NIDO downloads its language model, between about 0.4
@@ -395,7 +414,7 @@ reading column instead of stretching across the whole width.
 NIDO also lives on Windows, with the same promise: fully offline,
 private, no accounts, and room for the larger models a computer can
 carry. Get the current Windows release,
-[v0.1.6-alpha](https://github.com/Nido007-cmyk/Nido008/releases/tag/v0.1.6-alpha),
+[v0.1.7-alpha](https://github.com/Nido007-cmyk/Nido008/releases/tag/v0.1.7-alpha),
 from the PC repository.
 
 ## Privacy and security

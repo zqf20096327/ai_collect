@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.5%20Beta-1bd9ce?style=flat-square" alt="Version 1.5 Beta"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.8%20Beta-1bd9ce?style=flat-square" alt="Version 1.8 Beta"></a>
   <a href="docs/BETA_STATUS.md"><img src="https://img.shields.io/badge/status-beta-d6c247?style=flat-square" alt="Beta software"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-a38bd0?style=flat-square" alt="MIT license"></a>
   <a href="docs/PLATFORMS.md"><img src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux%20(source)-2b3740?style=flat-square" alt="Windows, macOS and Linux from source"></a>
@@ -19,8 +19,8 @@
 
 <p align="center">
   <a href="https://cutroom-studio.expo.app/"><strong>Website</strong></a> ·
-  <a href="https://github.com/VanoPeradze/cutroom/releases/download/v1.5-beta-20261215-drafts1/CUTROOM-1.5-Beta-Windows-952e9de.zip"><strong>Windows ZIP</strong></a> ·
-  <a href="https://github.com/VanoPeradze/cutroom/releases/download/v1.5-beta-20261215-drafts1/CUTROOM-1.5-Beta-combined-952e9de.zip"><strong>Mac ZIP</strong></a> ·
+  <a href="https://github.com/VanoPeradze/cutroom/releases/download/v1.8-beta-20261215-flow1/CUTROOM-1.8-Beta-Windows-2b43dcd.zip"><strong>Windows ZIP</strong></a> ·
+  <a href="https://github.com/VanoPeradze/cutroom/releases/download/v1.8-beta-20261215-flow1/CUTROOM-1.8-Beta-combined-2b43dcd.zip"><strong>Mac ZIP</strong></a> ·
   <a href="docs/USER_GUIDE_EN.md">User guide</a> ·
   <a href="docs/README_HE.md">Hebrew README</a>
 </p>
@@ -33,7 +33,15 @@
 
 ## What's new
 
-**1.5 Beta** lets you hear what a saved draft would leave out. Open the draft review, choose **Left out** or **New**, then **Play all**. Return to **Draft** to hear the proposed passages. These previews use source A in recording order. Your current edit stays in place until you apply the draft. [See the same recording in all three views](https://cutroom-studio.expo.app/#compare).
+**1.8 Beta · Find a frame without losing your place.** Press **Shift+F** to focus on a selection or the current clip. Drag the window under the tracks to look around. Choose **Center** to find the playhead, or press **Shift+F** again to return. **G** accepts a time, a step like **+12f** or a jump like **-2s**. [See the timeline](https://cutroom-studio.expo.app/#flow) · [Timeline guide](docs/USER_GUIDE_EN.md#navigate-the-timeline-in-18-beta).
+
+**1.7 Beta · One shot at a time.** Park the playhead on a clip, open **Edit** and choose **Effects**. Pick **Source A** or **Source B** in **Clip picture**. Try a slow push in, adjust the color and click **Show before** to compare. **Copy** and **Paste** transfer the look and motion without changing the cut or sound. [Compare the same frame before and after](https://cutroom-studio.expo.app/#picture).
+
+**Stabilize footage** can process just the shot at the playhead. It makes a separate copy you can place from the media pool. [Read the short guide](docs/USER_GUIDE_EN.md#adjust-one-shot-in-17-beta).
+
+**Two-camera playback** reduces unnecessary jumps during A/B playback when a split continues the same recording. Each side of the cut remains editable. On a busy timeline, try **Proxy** for lighter playback and **Original** to inspect detail. Export uses the original files. [Step across a cut in the demo](https://cutroom-studio.expo.app/#sync).
+
+**Hear what a saved draft would leave out.** Open the draft review, choose **Left out** or **New**, then **Play all**. Return to **Draft** to hear the proposed passages. These previews use source A in recording order. Your current edit stays in place until you apply the draft. [See the same recording in all three views](https://cutroom-studio.expo.app/#compare).
 
 **Audio** lets you level a quiet mic without changing the next cut. In **Audio**, set a clip's level and fades, or detach the sound from an added video to trim it separately. **Export** flags gaps you can jump to before rendering.
 
@@ -41,7 +49,7 @@ Before you try another cut, save a named version from **Projects**. Restoring a 
 
 **Choose what you hear.** Open **Audio** and look under **Sound at playhead**. Keep your mic on A, bring in B for a single highlight, or mute an added video while the music continues. **Auto** restores the default for that source clip.
 
-**Check the cut.** Press **Shift+P** to play across the nearest cut and return to it. Use **Previous** and **Next** in **Clip tools** to review the sequence. Saved AI proposals show matching transcript excerpts from source A. [15 December beta and checks](https://github.com/VanoPeradze/cutroom/releases/tag/v1.5-beta-20261215-drafts1).
+**Check the cut.** Press **Shift+P** to play across the nearest cut and return to it. Use **Previous** and **Next** in **Clip tools** to review the sequence. Saved AI proposals show matching transcript excerpts from source A. [1.8 Beta downloads and checks](https://github.com/VanoPeradze/cutroom/releases/tag/v1.8-beta-20261215-flow1).
 
 **December 2026 Pro editor beta.** Switch between lightweight editing proxies and original footage, link media in place, and tailor the workspace with saved panel layouts. Roll and Slide are available on the Pro timeline. Preview LUTs live and check color with scopes.
 
@@ -136,8 +144,8 @@ These ten views show the main editing windows. [Open the original Clips screensh
 
 | Platform | Download | Launcher |
 | --- | --- | --- |
-| **Windows** | [Windows ZIP](https://github.com/VanoPeradze/cutroom/releases/download/v1.5-beta-20261215-drafts1/CUTROOM-1.5-Beta-Windows-952e9de.zip) | **START CUTROOM.bat** |
-| **macOS** | [Mac ZIP](https://github.com/VanoPeradze/cutroom/releases/download/v1.5-beta-20261215-drafts1/CUTROOM-1.5-Beta-combined-952e9de.zip) | **START CUTROOM.command** |
+| **Windows** | [Windows ZIP](https://github.com/VanoPeradze/cutroom/releases/download/v1.8-beta-20261215-flow1/CUTROOM-1.8-Beta-Windows-2b43dcd.zip) | **START CUTROOM.bat** |
+| **macOS** | [Mac ZIP](https://github.com/VanoPeradze/cutroom/releases/download/v1.8-beta-20261215-flow1/CUTROOM-1.8-Beta-combined-2b43dcd.zip) | **START CUTROOM.command** |
 
 1. Extract the entire ZIP into a fresh folder. Keep **App**, **START HERE.html** and the launcher together.
 2. Open the launcher beside **App** and let setup finish. In a combined ZIP, open **windows** or **mac** first.
@@ -215,7 +223,7 @@ See the [platform guide](docs/PLATFORMS.md) for exact prerequisites, commands an
 
 ## Beta status
 
-CUTROOM 1.5 Beta is for testing. Start with a short recording, keep your originals, and review captions, AI selections, synchronization, sound and the exported MP4 before publishing. The default YouTube cleanup keeps your recording's order.
+CUTROOM 1.8 Beta is for testing. Start with a short recording, keep your originals, and review captions, AI selections, synchronization, sound and the exported MP4 before publishing. The default YouTube cleanup keeps your recording's order.
 
 With two recordings, confirm that both sources show the same moment. A camera appears only where its track has footage. Added media and custom text do not generally follow source reordering; **Together → Close gaps** moves them with the edit. Saved transcript-caption corrections follow surviving source speech. See [timeline controls and limits](docs/INDEPENDENT_TRACKS.md).
 

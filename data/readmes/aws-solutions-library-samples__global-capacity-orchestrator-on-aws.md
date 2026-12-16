@@ -390,7 +390,7 @@ Real terminal recordings, not mock-ups. Each one is reproducible from the script
 
 ![A recorded gco session: fleet status, capacity discovery, four schedulers, shared storage, a vector search and live LLM inference](demo/live_demo.gif)
 
-*A real `gco` session, reproducible from [`demo/live_demo.sh`](demo/live_demo.sh): fleet status, capacity discovery, four schedulers plus KEDA, shared storage, a globally replicated vector store and live LLM inference ([walkthrough](demo/LIVE_DEMO.md) · [re-record](demo/record_demo.sh))*
+*A real `gco` session, reproducible from [`demo/live_demo.py`](demo/live_demo.py): fleet status, capacity discovery, four schedulers plus KEDA, shared storage, a globally replicated vector store and live LLM inference ([walkthrough](demo/LIVE_DEMO.md) · [re-record](demo/record_demo.py))*
 
 </details>
 
@@ -399,7 +399,7 @@ Real terminal recordings, not mock-ups. Each one is reproducible from the script
 
 ![GCO Deploy](demo/deploy.gif)
 
-*Fresh `gco stacks deploy-all -y --enable fsx_lustre,valkey,aurora_pgvector,vector_store,slurm,yunikorn` from a clean account — the six add-ons ship disabled in `cdk.json` because each bills continuously, so the recording enables them for one run through [run-scoped overrides](docs/CUSTOMIZATION.md#run-scoped-enablement-overrides) ([re-record](demo/record_deploy.sh))*
+*Fresh `gco stacks deploy-all -y --enable fsx_lustre,valkey,aurora_pgvector,vector_store,slurm,yunikorn` from a clean account — the six add-ons ship disabled in `cdk.json` because each bills continuously, so the recording enables them for one run through [run-scoped overrides](docs/CUSTOMIZATION.md#run-scoped-enablement-overrides) ([re-record](demo/record_deploy.py))*
 
 </details>
 
@@ -408,7 +408,7 @@ Real terminal recordings, not mock-ups. Each one is reproducible from the script
 
 ![GCO Destroy](demo/destroy.gif)
 
-*Full teardown with `gco stacks destroy-all -y --enable fsx_lustre,valkey,aurora_pgvector,vector_store,slurm,yunikorn`, repeating the deploy's overrides so it evaluates the same app ([re-record](demo/record_destroy.sh))*
+*Full teardown with `gco stacks destroy-all -y --enable fsx_lustre,valkey,aurora_pgvector,vector_store,slurm,yunikorn`, repeating the deploy's overrides so it evaluates the same app ([re-record](demo/record_destroy.py))*
 
 </details>
 
@@ -418,7 +418,7 @@ Real terminal recordings, not mock-ups. Each one is reproducible from the script
 ![GCO Autopilot with Claude Code](demo/autopilot-claude-code.gif)
 
 *A real session: `gco autopilot` launches [Claude Code](https://code.claude.com/docs/en/overview) on [Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html) (GCO's default Claude Opus profile) with the [GCO MCP server](gco_mcp/README.md) + [companion MCPs](gco_mcp/README.md#recommended-companion-mcp-servers) wired in,
-and it answers from the project's own MCP tools ([docs](docs/AUTOPILOT.md) · [re-record](demo/record_autopilot.sh)).*
+and it answers from the project's own MCP tools ([docs](docs/AUTOPILOT.md) · [re-record](demo/record_autopilot.py)).*
 
 </details>
 
@@ -428,7 +428,7 @@ and it answers from the project's own MCP tools ([docs](docs/AUTOPILOT.md) · [r
 ![GCO Autopilot with OpenAI Codex](demo/autopilot-codex.gif)
 
 *A real Bedrock-backed `gco autopilot --engine codex --no-companions` session using a least-privilege recording profile: required GCO MCP, only `find_docs`/`read_resource`, no built-in shell, and no trust or approval prompts.
-A normal `gco autopilot --engine codex` launch includes the recommended companions ([docs](docs/AUTOPILOT.md) · [re-record](demo/record_autopilot.sh) with `DEMO_ENGINE=codex DEMO_MODE=live`).*
+A normal `gco autopilot --engine codex` launch includes the recommended companions ([docs](docs/AUTOPILOT.md) · [re-record](demo/record_autopilot.py) with `DEMO_ENGINE=codex DEMO_MODE=live`).*
 
 </details>
 
@@ -438,7 +438,7 @@ A normal `gco autopilot --engine codex` launch includes the recommended companio
 ![GCO Autopilot with OpenCode](demo/autopilot-opencode.gif)
 
 *A real Bedrock-backed `gco autopilot --engine opencode --no-companions` session (Moonshot AI's Kimi K3) using a least-privilege recording profile: only the GCO MCP `find_docs`/`read_resource` tools, every built-in OpenCode tool denied, and no permission prompts.
-A normal `gco autopilot --engine opencode` launch includes the recommended companions and OpenCode's ordinary tool set behind an ask-first permission floor ([docs](docs/AUTOPILOT.md) · [re-record](demo/record_autopilot.sh) with `DEMO_ENGINE=opencode DEMO_MODE=live`).*
+A normal `gco autopilot --engine opencode` launch includes the recommended companions and OpenCode's ordinary tool set behind an ask-first permission floor ([docs](docs/AUTOPILOT.md) · [re-record](demo/record_autopilot.py) with `DEMO_ENGINE=opencode DEMO_MODE=live`).*
 
 </details>
 
@@ -458,9 +458,9 @@ Other clients and options: [setup guide](gco_mcp/README.md#setup).
     <th><a href="https://code.visualstudio.com/docs/copilot/chat/mcp-servers">VS Code</a></th>
   </tr>
   <tr>
-    <td><a href="https://kiro.dev/launch/mcp/add?name=gco&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--python%22%2C%223.14%22%2C%22--from%22%2C%22git%2Bhttps%3A%2F%2Fgithub.com%2Faws-solutions-library-samples%2Fglobal-capacity-orchestrator-on-aws.git%40v9.9.0%22%2C%22gco-mcp%22%5D%7D"><img src="https://kiro.dev/images/add-to-kiro.svg" alt="Add to Kiro"></a></td>
-    <td><a href="https://cursor.com/install-mcp?name=gco&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLXB5dGhvbiIsIjMuMTQiLCItLWZyb20iLCJnaXQraHR0cHM6Ly9naXRodWIuY29tL2F3cy1zb2x1dGlvbnMtbGlicmFyeS1zYW1wbGVzL2dsb2JhbC1jYXBhY2l0eS1vcmNoZXN0cmF0b3Itb24tYXdzLmdpdEB2OS45LjAiLCJnY28tbWNwIl19"><img src="https://img.shields.io/badge/Add_to-Grok_Build-FF9900?style=flat-square" alt="Add to Grok Build" height="28"></a></td>
-    <td><a href="https://insiders.vscode.dev/redirect/mcp/install?name=gco&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--python%22%2C%223.14%22%2C%22--from%22%2C%22git%2Bhttps%3A%2F%2Fgithub.com%2Faws-solutions-library-samples%2Fglobal-capacity-orchestrator-on-aws.git%40v9.9.0%22%2C%22gco-mcp%22%5D%7D"><img src="https://img.shields.io/badge/Install_on-VS_Code-FF9900?style=flat-square" alt="Install on VS Code" height="28"></a></td>
+    <td><a href="https://kiro.dev/launch/mcp/add?name=gco&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--python%22%2C%223.14%22%2C%22--from%22%2C%22git%2Bhttps%3A%2F%2Fgithub.com%2Faws-solutions-library-samples%2Fglobal-capacity-orchestrator-on-aws.git%40v9.10.1%22%2C%22gco-mcp%22%5D%7D"><img src="https://kiro.dev/images/add-to-kiro.svg" alt="Add to Kiro"></a></td>
+    <td><a href="https://cursor.com/install-mcp?name=gco&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLXB5dGhvbiIsIjMuMTQiLCItLWZyb20iLCJnaXQraHR0cHM6Ly9naXRodWIuY29tL2F3cy1zb2x1dGlvbnMtbGlicmFyeS1zYW1wbGVzL2dsb2JhbC1jYXBhY2l0eS1vcmNoZXN0cmF0b3Itb24tYXdzLmdpdEB2OS4xMC4xIiwiZ2NvLW1jcCJdfQ%3D%3D"><img src="https://img.shields.io/badge/Add_to-Grok_Build-FF9900?style=flat-square" alt="Add to Grok Build" height="28"></a></td>
+    <td><a href="https://insiders.vscode.dev/redirect/mcp/install?name=gco&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--python%22%2C%223.14%22%2C%22--from%22%2C%22git%2Bhttps%3A%2F%2Fgithub.com%2Faws-solutions-library-samples%2Fglobal-capacity-orchestrator-on-aws.git%40v9.10.1%22%2C%22gco-mcp%22%5D%7D"><img src="https://img.shields.io/badge/Install_on-VS_Code-FF9900?style=flat-square" alt="Install on VS Code" height="28"></a></td>
   </tr>
 </table>
 <!-- END MCP INSTALL TABLE -->

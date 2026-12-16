@@ -52,6 +52,9 @@ files (uploaded via Grok's presigned upload pipeline). Supported input types:
 - Responses API: message content parts `input_text`, `input_image`,
   `input_file` (`file_data` data URL or `file_id`, llmcord-go's shape), plus
   top-level `input_image`/`input_file` items
+- Audio: `input_audio` parts (both APIs; e.g. Discord voice messages from
+  llmcord-go) upload as `voice-message.<format>` audio files, which Grok
+  listens to (mp3 and Ogg/Opus verified)
 
 If every attachment upload fails (e.g. anti-bot gating of grok.com REST), the
 request fails with an upstream error instead of silently sending the prompt

@@ -81,6 +81,8 @@
   - **Cross-process execution and a [unified task inbox](guides/cli-and-api.md#research-task-inbox)** — An independent worker claims jobs from a persistent SQLite queue. The inbox links pending decisions, execution status and backtest reports. [Self-hosting](guides/cli-and-api.md#run-on-a-server-while-the-client-is-offline) on an always-on server lets submitted jobs continue after the client disconnects.
   - **[Event-driven research](guides/cli-and-api.md#ask-a-question-when-an-event-arrives)** — Rules evaluate period returns, drawdowns or external events. Review is the default, with automatic execution available by opt-in. The agent selects each analysis from prior results. Event deduplication, cooldowns and call budgets limit repeated work.
   - **[Automations](guides/cli-and-api.md#scheduled-research)** — While the service is online, new paper and shadow accounts settle daily by default. New investment theses receive 1-, 3- and 6-month reviews. Each task shows host availability, last result and next run. Imported research schedules start paused. Automated research and summaries may incur model fees.
+  - **Alpha Zoo and paper trading** — Use [`alpha bench --costs`](guides/research.md#strategy--backtesting) to compare gross and net returns for the factor with the highest in-sample IR. The replay includes slippage, market impact and short borrow fees. In five-minute paper trading, orders for the same symbol now share one volume cap per bar.
+  - **Desk** — All seats and retries within a step share its budget. Use `/desk` in place of the retired `/swarm` command. Archived reports remain available in Desk.
 
 - **2026-12-14** 🧩 **Build a research team in Desk** — Choose **Build my team** or drag roles onto the canvas, lock steps and save the workflow. An analyst can invite a specialist mid-run for a fresh calculation in one model call. The chair can focus on the final decision while Desk checks the base and stress cases against the same limit. Resume interrupted work from verified results. [Desk preview guide](guides/research.md#desk-workflows)
 
@@ -444,7 +446,7 @@ missing names and data gaps are recorded in the result's `_meta`.
 - **Run an investment committee.** Choose a stock and follow the bull and bear cases through to the final report.
 
 ```bash
-vibe-trading --swarm-run investment_committee '{"target":"TSLA","market":"US"}'
+vibe-trading desk run investment_committee '{"target":"TSLA","market":"US"}'
 ```
 
 ## 🌐 API Server
@@ -712,4 +714,4 @@ Thank you to everyone who has contributed to Vibe-Trading.
 <details>
 <summary>v0.1.14 cycle contributors</summary>
 
-- @Shizoqua — a 13-PR correctness sweep across nearly every subsystem: grounding auto-recovers identity and price evidence within a bounded budget (#1092), swarm isolates worker artifacts between retries (#1053), rejects raw `ok`/`success` tool-result envelopes (#1052) and truncates oversized results with the shared notice (#1110), MCP gains offset paging for SEC filings and statements (#1138), routes `load_skill` through the registry so oversized skills page (#1137) and carries market-data provenance on `get_market_data` (#1131), plus `excess_return` consistency (#1058), Wilder-E
+- @Shizoqua — a 13-PR correctness sweep across nearly every subsystem: groundin

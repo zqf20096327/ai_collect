@@ -58,15 +58,33 @@
 
 ## Screenshots
 
-*All screenshots reflect FBC GUI v2.18 (build 296 — monochrome SVG icons, merged Styles & Preview Split View, modular AI toggles) and automatically adapt to your GitHub theme (Modern Dark / Modern Light).*
+*All screenshots reflect FBC GUI v2.19 (build 387 — Comic Books & Manga CBZ/CBR studio, Local Folder & Online Libraries, FB3 support, 9-provider Online Lookup) and automatically adapt to your GitHub theme (Modern Dark / Modern Light).*
 
-### Local INPX Library & Reading Tracker
-*700k+ books, alphabet bar, reading statuses, custom shelves, `'✓ On reader'` badges & OPDS / Wi-Fi button*
+### Unified Library: Local Folders (Books & Comics), INPX, LitRes, Author.Today & OPDS
+*Collapsible source rail, books + comics filter, reading tracker, custom shelves, `'✓ On reader'` badges & OPDS / Wi-Fi button*
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://pashka.eu/fbc_gui/assets/images/themes/modern-library-dark-en.webp">
-  <source media="(prefers-color-scheme: light)" srcset="https://pashka.eu/fbc_gui/assets/images/themes/modern-library-light-en.webp">
-  <img alt="FBC GUI v2.18 — Local INPX Library & Reading Tracker" src="https://pashka.eu/fbc_gui/assets/images/themes/modern-library-dark-en.webp" width="850">
+  <source media="(prefers-color-scheme: dark)" srcset="https://pashka.eu/fbc_gui/assets/images/crops/crop-local-libraries-v219-dark-en.webp">
+  <source media="(prefers-color-scheme: light)" srcset="https://pashka.eu/fbc_gui/assets/images/crops/crop-local-libraries-v219-light-en.webp">
+  <img alt="FBC GUI v2.19 — Local Folders, INPX, LitRes, Author.Today & OPDS Library" src="https://pashka.eu/fbc_gui/assets/images/crops/crop-local-libraries-v219-dark-en.webp" width="850">
+</picture>
+
+### Comic Books & Manga Studio (`CBZ` & `CBR`)
+*Native `.cbz`/`.cbr` queue, Fixed-Layout EPUB/KEPUB & PDF conversion, E Ink optimization, Manga RTL, `ComicInfo.xml` write-back & Comic Omnibus*
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://pashka.eu/fbc_gui/assets/images/crops/crop-comics-v219-dark-en.webp">
+  <source media="(prefers-color-scheme: light)" srcset="https://pashka.eu/fbc_gui/assets/images/crops/crop-comics-v219-light-en.webp">
+  <img alt="FBC GUI v2.19 — Comic Books & Manga Studio (CBZ / CBR)" src="https://pashka.eu/fbc_gui/assets/images/crops/crop-comics-v219-dark-en.webp" width="850">
+</picture>
+
+### Online Cover & Metadata Lookup (9 Providers: Books, Comics & Manga)
+*FantLab, LitRes, Open Library, Google Books, OPDS + MangaDex, AniList, ComicVine & Metron with side-by-side comparison & cover gallery*
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://pashka.eu/fbc_gui/assets/images/crops/crop-online-lookup-v219-dark-en.webp">
+  <source media="(prefers-color-scheme: light)" srcset="https://pashka.eu/fbc_gui/assets/images/crops/crop-online-lookup-v219-light-en.webp">
+  <img alt="FBC GUI v2.19 — Online Cover & Metadata Lookup (9 Providers)" src="https://pashka.eu/fbc_gui/assets/images/crops/crop-online-lookup-v219-dark-en.webp" width="850">
 </picture>
 
 ### Built-in Wi-Fi / QR Web Shelf & Mini-OPDS 1.2 Server
@@ -144,7 +162,7 @@
   <img alt="FBC GUI v2.18 — Redesigned 8-Category Settings" src="https://pashka.eu/fbc_gui/assets/images/themes/modern-settings-dark-en.webp" width="850">
 </picture>
 
-*More interactive dark/light comparisons (including the **Golden** theme and all 18 feature dialogs) are available on [pashka.eu/fbc_gui](https://pashka.eu/fbc_gui/).*
+*More interactive dark/light comparisons (including the **Golden** theme and all 19 feature cards) are available on [pashka.eu/fbc_gui](https://pashka.eu/fbc_gui/).*
 
 ---
 
@@ -195,9 +213,10 @@ Most e-book preparation workflows force you to stitch together multiple tools ac
 - **Comic Omnibus Merger:** combine multiple issues or chapters into a single `.cbz`, `.epub`, `.kepub.epub`, or `.pdf` volume with an automatic per-issue Table of Contents.
 - **Libraries, Online Catalogs & Direct E-Reader Delivery:** index and organize comic folders in **Local Folder Libraries** (filter by **Comics**, view page counts & `RTL` badges, track reading status & shelves), optionally browse and download comics in **LitRes** and **OPDS**, and deliver directly to **Kobo** (with `KoboReader.sqlite` series/shelves), **Kindle**, **PocketBook**, **ONYX BOOX**, **KOReader**, and the built-in **Wi-Fi / QR & OPDS 1.2** server.
 
-### 📖 Local INPX Library Browser (freeLib-Style), Reading Tracker & Custom Shelves
-- **Opt-in Library tab:** enable **Library tab** at the top of Settings to add a dedicated **Library** view next to Converter, with an integrated `.inpx` connection bar (**Choose INPX...**, **Reindex**, and collection status).
-- **Instant performance on 700,000+ book catalogs:** indexes standard Flibusta / Lib.rus.ec and custom `structure.info` `.inpx` archives into a local SQLite cache (`library_cache.sqlite`, schema v5 with `LIBID`) with **FTS5 full-text search**, precomputed author/series/genre/language summaries, covering indexes, and a warm memory-mapped read-only connection (`< 1 ms` tab switching).
+### 📖 Local INPX / FLibrary 7z Library Browser (freeLib-Style), Reading Tracker & Custom Shelves
+- **Opt-in Library tab & multiple named INPX libraries:** enable **Library tab** in Settings and connect one or multiple named **INPX (ZIP)** or compressed **FLibrary 7z (`.inpx` + `.7z` + `covers/` / `images/` + JPEG XL)** collections on demand — each with its own isolated SQLite FTS5 cache, custom name, and one-click sidebar switching, plus JSON **Export / Import** of all library configurations (without secrets).
+- **Compressed FLibrary 7z collections:** reads `.7z` archives via system `7z`/`7zz` (configurable per source), decodes **JPEG XL (`.jxl`)** covers and illustrations out of the box (`pillow-jxl-plugin`), displays annotations and covers in the preview card, and automatically reconstructs complete `.fb2` files with embedded binaries when queuing to Converter or sending to an e-reader.
+- **Instant performance on 700,000+ book catalogs:** indexes standard Flibusta / Lib.rus.ec and custom `structure.info` `.inpx` archives into a local SQLite cache (schema v5 with `LIBID`) with **FTS5 full-text search**, precomputed author/series/genre/language summaries, covering indexes, and a warm memory-mapped read-only connection (`< 1 ms` tab switching).
 - **Familiar two-pane navigation & alphabet bar:** browse by **Authors**, **Series**, **Genres** (with instant filtering and book counts), or **Search** (multi-field title/author/series/genre search), paired with a language filter, hide-deleted (`DEL=1`) toggle, and two-row `А–Я` / `* # A–Z` alphabet bar.
 - **Hierarchical book tree, annotation & cover preview:** `Author → Series → Books` tree with high-contrast vector cascading checkboxes, ratings, sizes, dates, and genres; bottom pane displays clickable author/series/genre links, on-demand FB2 annotation, archive metadata, and book cover.
 - **Reading tracker & custom shelves (`user_state.db`):** independent WAL-mode SQLite database isolated from `library_cache.sqlite` rebuilds, with deterministic `inpx:{libid}` keys and NFC/NFD `fp:{sha1_16}` fallback. Filter books by status (**All / Unread / Want to Read / Reading / Read / Dropped**) and custom shelves, track series completion with `[read / total]` badges, view theme-aware status markers alongside `✓ On reader`, rate books 1–5 stars, attach debounced personal notes, and use series context-menu actions (*Mark entire series as Read*, *Add unread series volumes to Converter*, *Clear series statuses*).
@@ -385,6 +404,7 @@ fbc-gui/
 ├── cleaner_rules_defaults/ # Built-in RU/EN ad/spam & watermark cleaner rules
 ├── docs/                   # Bilingual User Guides (EN/RU) & Release Notes
 ├── fonts/                  # PT Astra Serif & Pomorsky Unicode + OFL-1.1.txt
+├── vignettes/              # 20 E Ink-ready monochrome CC0 SVG book vignettes + LICENSE.txt
 └── tests/                  # 550 CI unit tests across importers, cleaner, custom rules, structure editor, typography, MTP, Kobo DB, reMarkable, WebDAV/SFTP/KOReader, LAN/QR + OPDS server, Watch Folder, INPX, user_state, AI foundation, Cover AI, X-Ray/Word Wise, TTS -> M4B, Headless CLI, controllers, UI, and workers
 ```
 
@@ -461,4 +481,5 @@ pytest -m local_release
 - **Bundled Fonts** (distributed as separate unmodified assets under their own open font license, not relicensed under GPLv3 — full license text in **[fonts/OFL-1.1.txt](fonts/OFL-1.1.txt)**):
   - **PT Astra Serif** (`fonts/PT-Astra-Serif_*.ttf`) — Copyright © 2016 JSC «RPA RusBITech» (designed by A. Korolkova & I. Chaeva, ParaType Ltd), licensed under the **SIL Open Font License 1.1 (OFL-1.1)** with Reserved Font Name `PT Astra Serif`.
   - **Pomorsky Unicode** (`fonts/PomorskyUnicode.otf`) — Copyright 1999–2000 Nikita Simmons; Copyright 2015 Aleksandr Andreev and Nikita Simmons (Church Slavonic Initiative / Ponomar Project), licensed under the **SIL Open Font License 1.1 (OFL-1.1)**.
+- **Bundled Book Vignettes** (`vignettes/*.svg`) — original monochrome vector book ornaments dedicated to the public domain under **CC0 1.0 Universal** (see **[vignettes/LICENSE.txt](vignettes/LICENSE.txt)**).
 - **fb2cng (`fbc`)** — external third-party converter ([rupor-github/fb2cng](https://github.com/rupor-github/fb2cng), GPL-3.0). Not bundled with FBC GUI; located on the user's system or downloaded on demand from GitHub.

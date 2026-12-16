@@ -32,6 +32,20 @@
 
 ---
 
+<div align="center">
+
+<b>목차</b>
+
+[💡 의미](#-meaning--의미) · [🎯 문제와 목표](#-why--문제와-목표) · [🙋 페르소나](#-persona--가상-페르소나-설정) · [🔄 고객 여정](#-journey--고객-여정) · [📱 6단계 사용법](#-how--6단계로-끝나요) · [🔁 평가 뒤 현장 관리](#-평가-뒤에도-계속--평가-뒤-현장-관리)
+
+[✨ 기능](#-features--현재-동작하는-기능-1213-기준) · [💻 실행하기](#-get-started--내-컴퓨터에서-실행하기) · [🛠️ 기술 구성](#️-tech-stack--기술-구성) · [🗺️ 진행 상황](#️-roadmap--진행-상황) · [📣 홍보 과정](#-promotion--써-본-사람들과-홍보-과정) · [🚧 한계](#-limits--한계와-다음-과제)
+
+[👥 만든 사람들](#-team--만든-사람들) · [📚 프로젝트 기록](#-docs--프로젝트-기록) · [⚠️ 주의](#️-notice--주의) · [📄 라이선스](#-license--라이선스) · [Acknowledgments](#acknowledgments)
+
+</div>
+
+---
+
 ## 💡 MEANING · 의미
 
 <b>AHCHA!(아차)</b>는 안전 분야에서 말하는 <b>아차사고(Near-miss)</b>, 곧 다칠 뻔했지만 다치지 않은 순간에서 이름을 따왔습니다.
@@ -199,7 +213,7 @@ Gemini 키는 [Google AI Studio](https://aistudio.google.com/apikey)에서 무�
 > <br><sub>— 제조업 · 자동차 부품 제조공장 안전 담당자 (1차 체험)</sub>
 
 - 가장 도움이 된 기능: **조치 관리** (14명 중 8명)
-- 채널: [Instagram @ahcha_safety](https://www.instagram.com/ahcha_safety/) · [YouTube @ahcha_safety](https://www.youtube.com/@ahcha_safety) · GitHub ⭐ 54 (12/15)
+- 채널: [Instagram @ahcha_safety](https://www.instagram.com/ahcha_safety/) · [YouTube @ahcha_safety](https://www.youtube.com/@ahcha_safety) · GitHub ⭐ 59 (12/16)
 - 기록: [홍보 기록](docs/04_홍보/홍보기록.md) · [실무자 의견](docs/04_홍보/실무자의견.md) · [2차 체험 결과](docs/04_홍보/2026-12-13_2차체험의견_결과_v1.md) · [카드뉴스](docs/04_홍보/카드뉴스/)
 
 ## 🚧 LIMITS · 한계와 다음 과제

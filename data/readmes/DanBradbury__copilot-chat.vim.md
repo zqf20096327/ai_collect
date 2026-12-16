@@ -128,7 +128,30 @@ filetype plugin indent on
 | Mode | Key | Action |
 | ---- | --- | ------ |
 | Normal | `<CR>` | Submit current prompt |
+| Normal | `<leader>cy` | Yank the current code block without its fences |
+| Normal | `]]` / `[[` | Jump to the next / previous reply heading |
+| Normal | `]c` / `[c` | Jump to the next / previous code block |
 | Normal (Models popup) | `<CR>` or `<Space>` | Select the highlighted model |
+
+### Reading and copying replies
+
+Replies display styled Markdown by default. Headings, emphasis, links, lists,
+quotes and inline code use Vim syntax highlighting and concealment. Fenced
+blocks show a right-aligned language label, inset code and a shaded background.
+The padding and label are virtual text, so they stay out of the clipboard.
+This works without installing PrettyView.
+
+Main headings and section numbers use amber, while subheadings use blue.
+The accents blend with your colorscheme in GUI and true-color Vim. Dividers
+and code backgrounds follow the editor background. Changing colorschemes
+updates open chats automatically. Terminals with fewer colors use a fallback
+palette.
+
+- Use normal Vim yanks to copy the original Markdown, including hidden markup.
+- Put the cursor inside a fenced block or on either fence and press `<leader>cy`
+  or run `:CopilotChatYankCode`. Paste with `p`. To copy to the system clipboard
+  on a Vim with clipboard support, run `:CopilotChatYankCode +`.
+- Run `:CopilotChatPretty` to toggle formatting in the current chat.
 
 ### Example User Mappings
 
@@ -195,7 +218,7 @@ Save and restore your chat conversations:
 :CopilotChatList  " View all saved chat histories
 ```
 
-History files are stored in `~/.vim/copilot-chat/history/` as JSON files.
+History files are stored as JSON files in `history/` inside `g:copilot_chat_data_dir` (default `~/.vim/copilot-chat/history/`).
 
 ### Prompt Templates
 
@@ -240,6 +263,7 @@ Customize behavior by setting global variables in your `.vimrc`:
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `g:copilot_chat_window_position` | `'right'` | Split direction: `'right'`, `'left'`, `'top'`, `'bottom'` |
+| `g:copilot_chat_pretty` | `1` | Set to `0` to start chats with raw Markdown |
 | `g:copilot_chat_disable_mappings` | `0` | Set to `1` to disable default chat window mappings |
 | `g:copilot_chat_create_on_add_selection` | `1` | Create new chat when adding selection if none exists |
 | `g:copilot_chat_jump_to_chat_on_add_selection` | `1` | Jump to chat window after adding selection |

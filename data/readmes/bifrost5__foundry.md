@@ -1,5 +1,7 @@
 # Foundry
 
+Foundry keeps AI agents working through multi-day software jobs, checks every result against your tests and sends failures back to be fixed. Learn more at [bifrost5.com/foundry](https://bifrost5.com/foundry/?utm_source=github&utm_medium=readme&utm_campaign=foundry).
+
 <div align="center">
 
 [![Status](https://img.shields.io/badge/Status-Beta-orange?style=for-the-badge)](https://github.com/bifrost5/foundry) 

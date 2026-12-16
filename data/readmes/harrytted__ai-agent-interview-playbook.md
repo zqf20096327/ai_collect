@@ -1,28 +1,42 @@
-# AI Agent 系统学习与面试手册
+# AI Agent 面试宝典
 
-一份中文 Agent 工程手册。沿着一次任务，理解模型读到了什么、程序执行了什么、结果怎么核对。可以从头学，也可以在做项目时按问题回查。
+**110 道面试题 · 330 个追问 · 4 套模拟面试 · 29 章工程原理**
 
-**[10 章基础目录](learning/README.md) · [19 章进阶目录](advanced/README.md) · [110 道题索引](docs/question-index.md)**
+准备 AI Agent 或大模型应用开发面试？先用 60 秒讲清一个项目决策，再练习面试官会怎样追问。覆盖 RAG、MCP、Function Calling、记忆、多 Agent 协作、评测和系统设计。
 
-[在线阅读](https://harrytted.github.io/ai-agent-interview-playbook/learning/) · [知识主线](learning/knowledge-map.md)
+**[在线抽题自测](https://harrytted.github.io/ai-agent-interview-playbook/practice/drill/) · [面试精选 20 题](practice/sprint.md) · [7 天冲刺](practice/sprint.md#七天冲刺) · [全部 110 题](docs/question-index.md)**
 
-<div class="learning-paths" markdown="1">
+## 创建工单等了十秒还没响应，能直接重试吗？
 
-- **[系统入门](learning/01-system-map.md)**<br>
-  从 Agent 的组成开始，顺着工具、检索和任务状态读完基础十章。
+![工单服务已经写入，但响应在返回途中丢失。先按原操作编号核对结果。](website/assets/timeout.svg)
 
-- **[工程回查](#工程进阶)**<br>
-  按任务找资料。长任务恢复、检索、评测、性能和上线维护都可以单独阅读。
+<details>
+<summary>展开参考回答和追问</summary>
 
-- **[面试复习](#面试复习)**<br>
-  先做 [三道试读题](practice/three-question-preview.md)，也可以按主题查题，从解析回到对应章节。
+我会先把状态记为“结果未知”。超时只能说明调用方没收到响应。用原操作编号查到工单，就直接返回工单号。如果接口支持幂等重试，沿用相同的键和参数。既查不到又无法保证幂等时，暂停自动重试，转人工核对。
 
-</div>
+**追问：本地已经有去重表，为什么还会创建两张工单？**
 
-## 正文试读
+远端可能已经写入，本地却在保存结果前崩溃。恢复后，本地表里没有成功记录。此时换一个编号重发，远端就可能当成新请求。
 
-- **[基础 · RAG 与检索](learning/06-rag-and-retrieval.md)**  顺着入库、召回、重排和模型输入定位证据丢失。
-- **[进阶 · Agent 故障排查与发布验证](advanced/19-incident-review-and-release.md)**  从执行轨迹找偏差，把修复变成回归检查，再决定能否扩大上线范围。
+[看 Q042 的完整解析](questions/Q042.md) · [动手复现崩溃恢复](examples/advanced/README.md)
+
+</details>
+
+再试两题：[检索到正确文档，回答为什么还会错？](questions/Q024.md) · [企业知识库客服 Agent 怎么设计？](questions/Q049.md)
+
+## 按面试时间选路线
+
+| 剩余时间 | 练习安排 |
+| --- | --- |
+| 明天面试 | [先练 10 题](practice/sprint.md#明天面试)，每题说出一个失败场景。 |
+| 还有 3 天 | [精选 20 题](practice/sprint.md#三天精选)，每天留出时间重答卡住的追问。 |
+| 还有 7 天 | [每天 5 题](practice/sprint.md#七天冲刺)，最后用自己的项目做一次模拟面试。 |
+| 有一个月 | [30 天路线](docs/00-roadmap.md)，从基础实验做到项目演示。 |
+
+**[四套模拟面试](practice/mock-interviews.md)** 可按岗位选一轮计时练习。基础与执行 45 分钟，系统设计 60 分钟，项目深挖 30 分钟，进阶系统 60 分钟。
+
+[三题自测与参考答案](practice/three-question-preview.md) · [在线阅读](https://harrytted.github.io/ai-agent-interview-playbook/) · [知识主线](learning/knowledge-map.md) · [19 章进阶目录](advanced/README.md)
 
 <div id="从组成看懂协作"></div>
 <div id="基础课程"></div>

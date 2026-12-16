@@ -17,11 +17,17 @@
 
 <!-- mcp-name: io.github.IvenKooLab/loci -->
 
-**Turn scattered notes, project docs and agent memories into a knowledge base you can search and ask questions about — as an MCP server, from your terminal, or in the browser.**
+**Give your AI tools a shared memory you can check.** Ask why a decision changed and trace the answer back to the Markdown file and heading. Keep writing in Obsidian or your usual editor.
+
+**Try your own notes first** · Python 3.11+ · from this source checkout
+
+```bash
+python main.py search --vault ~/notes "release rollback" -k 3
+```
+
+Replace `~/notes` and the keywords with yours. This read-only search needs no package install, model key or config. [Connect the same folder to an MCP client](docs/obsidian.en.md#read-only-search) with `serve --vault`. For semantic retrieval, cited answers and writable memories, use the [full setup](#quick-start).
 
 loci combines vector search with BM25 and returns answers with `file > section` citations. Your files and index stay on your machine. Embedding and chat requests go to the providers you configure; local endpoints can keep the entire workflow offline.
-
-**MCP is the point.** Mount `loci-mcp` in Claude Desktop, Cursor, Cline or any other MCP host and your assistant gets the whole knowledge base as tools. The console and a desktop shell are alternate front-ends to the same index — you never need them.
 
 [Quick start](#quick-start) · [MCP setup](#connect-your-ai-tools) · [Web console](#web-console) · [Usage guide](docs/guide.en.md) · [中文说明](README.zh-CN.md)
 
@@ -202,6 +208,7 @@ Use an absolute executable path if your client cannot find `loci-mcp`. The insta
 | `brain_memory_health` | Which memory notes are cited, corrected, or dead weight |
 | `brain_links` · `brain_graph` | Explore note links and extracted relations |
 | `brain_wiki` · `brain_harness` | Consolidate knowledge and inspect agent memories |
+| `brain_capture` | Propose memories from messages the host hands over; written only when the evidence is the user's own words |
 | `brain_governance` · `brain_quality` | Lifecycle scan (superseded / duplicate / stale notes) and retrieval-quality drift |
 | `brain_stats` · `brain_ingest` | Inspect and refresh the index |
 

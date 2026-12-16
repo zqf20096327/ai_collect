@@ -28,7 +28,7 @@ in `profile.json`, and every draft picks the project of yours that best matches 
 call is ever added. Every message waits in your Drafts until you read it and press Send.
 
 ```
-sources (HN / Product Hunt / manual) -> scraper -> LLM extractor -> email finder
+sources (YC / HN / Product Hunt / funding news / manual) -> scraper -> LLM extractor -> email finder
         -> email generator -> Gmail draft -> SQLite (dedupe + status)
 ```
 
@@ -79,7 +79,7 @@ Edit `profile.json`. It is git-ignored, so your details stay on your machine.
 | `role_pitch` | yes | Completes "I'd love to join Company as ..." e.g. `a remote Backend intern.` (long emails) |
 | `experience` | yes | One or two sentences about your most relevant experience. (long emails) |
 | `stack` | yes | Your core technologies, as a phrase. |
-| `projects` | yes | Paragraphs per company domain: `DevTools`, `Fintech`, `AI Agents`, `B2B SaaS`, and a required `Other` fallback. Short emails use the **first sentence of the first paragraph**, so make that sentence your strongest proof (e.g. `I built Angizo (1st prize, Hexafalls 2026), ...`). |
+| `projects` | no | Paragraphs per company domain: `DevTools`, `Fintech`, `AI Agents`, `B2B SaaS`, and an `Other` fallback. Short emails use the **first sentence of the first paragraph**, so make that sentence your strongest proof (e.g. `I built ExampleCRM, ...`). Without a matching topic or `Other`, a short email quotes the first sentence of `experience` and a long one leaves the projects paragraph out. |
 | `keywords` | no | Your own topics, e.g. `{"Sports": ["sport", "cricket"]}` with a `"Sports"` entry under `projects`. When one of the words is in what the company does (whole words, plurals too), that entry is used instead of the domain's, and the company is never skipped as "not software". Use it where your experience beats a project, e.g. an internship in that field. |
 | `portfolio`, `github`, `linkedin`, `resume`, `phone` | no | Shown at the bottom. Blank ones are left out. |
 | `subject` | no | Fallback subject line, used only when the model gives no usable subject for a company (each company normally gets its own, about their product); `{company}` is replaced with the company name. |
@@ -108,6 +108,8 @@ cp .env.example .env                     # Windows: copy .env.example .env
 | `GEMINI_MODEL` | `gemini-3.5-flash-lite` | A named model, so drafts and eval scores don't change when Google moves its `-latest` aliases (on 15 Nov 2026, `gemini-flash-lite-latest` answered as this model). When Google retires it, or requests keep failing as "busy", set another model id from AI Studio. |
 | `ANTHROPIC_MODEL` | `claude-haiku-5-5` | Any Claude model id |
 | `APOLLO_API_KEY` | empty | Optional. Apollo's person lookup is a paid-plan API, so most people leave it blank. |
+| `HUNTER_API_KEY` | empty | Optional. Hunter finds a founder address the site doesn't show. Free plan: 50 a month; a miss costs nothing. |
+| `PROSPEO_API_KEY`, `TOMBA_API_KEY` + `TOMBA_SECRET_KEY`, `SNOV_API_USER_ID` + `SNOV_API_USER_SECRET`, `FINDYMAIL_API_KEY` | empty | Optional. More finder services, tried after Hunter in this order. Free plans: about 25 to 100 lookups a month each; a miss costs nothing. |
 | `FIRECRAWL_API_KEY` | empty | Optional ([firecrawl.dev](https://www.firecrawl.dev), free tier about 1,000 credits a month). Reads a site the plain scraper couldn't (blocked, or built by JavaScript); a readable site never uses it. |
 | `FIRECRAWL_PAGES_PER_RUN` | `20` | Most Firecrawl page reads in one run (1 credit each) |
 | `TAVILY_API_KEY` | empty | Optional ([tavily.com](https://tavily.com), free tier about 1,000 credits a month). When a homepage links no team or about page, searches the company's own site for one. Only pages on that site are read. |
@@ -145,7 +147,7 @@ python main.py run --limit 10 --dry-run
 
 # Real run: saves drafts to Gmail and records each company so it is never drafted twice
 python main.py run --limit 5
-python main.py run --limit 5 --source yc          # all | yc | launchhn | hn | producthunt
+python main.py run --limit 5 --source yc          # all | yc | launchhn | hn | producthunt | funding
 python main.py run --limit 5 --digest digest.md   # also write a short summary: roles to apply for, founders to reach
 
 # Queue your own list; the next `run` processes these before sourced leads
@@ -291,7 +293,8 @@ notes across monorepo packages. Would love to connect.
 - **Ranking by region** (`PREFER_REGIONS`, off by default): list regions most wanted first, for example
   `PREFER_REGIONS=India,Remote`. Companies listing the first come first, then the second, then the rest;
   nothing is dropped (use `YC_REGIONS` to drop). Only YC lists regions, using the names above; Hacker News
-  roles are remote-only, so they count as `Remote`; Launch HN and Product Hunt leads count as the rest.
+  roles are remote-only, so they count as `Remote`; funding news from Inc42 and Entrackr counts as `India`;
+  Launch HN, Product Hunt and TechCrunch leads count as the rest.
   A YC company listing both `India` and `Remote` ranks as `India`.
 - **Hacker News** (`hn`): finds the latest two "Ask HN: Who is hiring?" threads, then searches their comments for
   remote roles mentioning backend, Python, AI/ML, intern, forward-deployed or systems. Links to job boards
@@ -299,6 +302,16 @@ notes across monorepo packages. Would love to connect.
   searching its own comments returns nothing; the job posts are replies by other users.)
 - **Product Hunt**: reads the public feed and follows each post's outbound link. Best effort: Product Hunt
   sometimes blocks scrapers, in which case this source yields nothing.
+- **Funding news** (`funding`, first written by `amit-dev01`): startups that just raised, from the RSS feeds of
+  TechCrunch (startups), Inc42 and Entrackr. Only items whose headline announces a raise are read (funding,
+  seed or Series A, or "raises", "bags", "secures" or "nabs" with an amount), and only where the site's
+  `robots.txt` allows it, checked again at every redirect; a site whose `robots.txt` can't be read is left
+  alone. The company's site is a link **inside the article text** whose name or domain the headline mentions,
+  and only the one who raised when it says who ("Acme raises $5M from Shiplog Capital": Acme, never
+  Shiplog Capital), so the site's menus,
+  newsletters and events, the investors and quoted sources are not taken for it; news sites, social networks,
+  app stores and well-known investors never count. An article with no such link is dropped, not guessed.
+  With `PREFER_REGIONS=India`, the Inc42 and Entrackr feeds are read first.
 - **Extraction**: the LLM must return JSON matching a Pydantic schema (company, summary, domain, founder
   name, one-sentence technical hook). A company worth writing to then gets its own subject line from a
   separate small prompt. Invalid output is retried once, and busy errors are retried with
@@ -310,7 +323,9 @@ notes across monorepo packages. Would love to connect.
   allows. `MAX_EMPLOYEES=0` turns it off.
 - **Email finding**, best first: Apollo-verified (if you set a key; this needs a paid Apollo plan, and on
   the free plan seedreach notices the refusal once and stops asking), the founder's own address on the site,
-  the founder's name in the format the site's addresses use (`first.last@`), anyone's address on the site,
+  then email-finder services in order: Hunter, Prospeo, Tomba, Snov, Findymail (each only with its key; only
+  an address the service verified counts, except Findymail, whose results are labelled `found`; a service that
+  says its key is wrong or its credits are used up is skipped for the rest of the run), the founder's name in the format the site's addresses use (`first.last@`), anyone's address on the site,
   then a generic inbox (`hello@`). A bare `{first}@domain` guess is **not drafted**: the company is listed
   under *Needs a contact* in `status` so you can find an address and retry with `target <url> --force`
   (`ALLOW_GUESSED_EMAILS=1` restores the old behaviour). A founder the model names is only used if the
@@ -424,6 +439,10 @@ Known gaps, each the subject of a follow-up:
   companies instead, so it was left as is.
 - **Domains**: reading more pages made the domain slightly less accurate and less stable; consumer and
   health companies are sometimes filed as B2B SaaS or AI Agents.
+- **Funding news from India**: Inc42 and Entrackr articles rarely link the company's own site, so these
+  feeds give few leads (in December 2026, one of 31 funding articles did), while TechCrunch's nearly always
+  do. That one was an interview with an investment banker whose headline mentioned "funding": the filter let
+  it through and it yielded the bank's site, which the software check then skipped.
 
 To run the evals on your own set of startups, see [evals/README.md](evals/README.md). The dataset itself
 isn't in the repo, because it holds real founder names.
@@ -458,7 +477,7 @@ It must be private: Actions logs and the database contain founder email addresse
    gh secret set PROFILE_JSON      -R you/seedreach-runner < profile.json
    gh secret set GEMINI_API_KEY    -R you/seedreach-runner      # paste the key when prompted
    ```
-   Optional: `ANTHROPIC_API_KEY`, `APOLLO_API_KEY`, `FIRECRAWL_API_KEY`, `TAVILY_API_KEY`, and repo variables `LLM_PROVIDER` / `GEMINI_MODEL` /
+   Optional: `ANTHROPIC_API_KEY`, `APOLLO_API_KEY`, the finder-service keys (`HUNTER_API_KEY` and the rest), `FIRECRAWL_API_KEY`, `TAVILY_API_KEY`, and repo variables `LLM_PROVIDER` / `GEMINI_MODEL` /
    `YC_REGIONS` / `PREFER_REGIONS` (for example `gh variable set PREFER_REGIONS -R you/seedreach-runner
    --body "India,Remote"`).
 5. **Test it:** Actions tab > seedreach > Run workflow, with "dry run" ticked.

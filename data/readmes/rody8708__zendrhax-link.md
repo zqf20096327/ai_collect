@@ -27,6 +27,8 @@ tools of your PC.
   each file before it changes it. In Activity you see what changed and undo
   it yourself with one click.
 - See the screen, as a picture or as text, and use the mouse and keyboard.
+- Read visible text with local Windows OCR. Muse receives the recognized text.
+- Operate supported controls in the background without moving the pointer.
 - Read a whole page or conversation, without pictures, and wait until the
   other side finishes answering.
 - Point at something on the screen: ask where a button is and it draws a
@@ -39,6 +41,26 @@ tools of your PC.
   before interrupting you.
 
 ## You stay in control
+
+Under **Permissions → Excluded apps**, you pick apps Muse can't read, capture
+or control: from the ones open now, the installed ones, or by choosing their
+`.exe`. It covers everything: their windows, their files and folders, and
+commands or MCP calls that name them. With any exclusions active, only allowed
+windows can be captured. In files and commands they are recognized by the
+program's name and folders: it is a brake, not a guarantee.
+
+Password managers and authenticators (1Password, Bitwarden, KeePass, LastPass,
+Authy and others), any browser's password pages (Edge, Chrome, Firefox and
+the rest, read by the tab's address), the files where browsers keep passwords and Windows
+Credential Manager are **blocked by default** for everything: screen, files,
+commands and MCP. You can lift it in the same tab. For commands only their
+text is checked: it is a brake, not a guarantee.
+
+For direct actions you can authorize up to ten operations of the same kind
+in the same window for three minutes. Activating a button covers only that
+same button; toggling, selecting, expanding or collapsing covers any control
+in the window. Only the PC's own permission window grants it, never the
+chat. Pausing Muse revokes the grant.
 
 - Each kind of action has three settings: off, ask me every time, or without
   asking.

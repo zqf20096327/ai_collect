@@ -139,8 +139,8 @@ extracted release ZIP with `node scripts/verify.mjs`.
 - **Permissions and evidence:** Setup scripts, tools, custom graders, and AI
   judges can run code and incur charges under local permissions.
   A passing check doesn't guarantee the AI will get it right every time.
-- **Saved results:** Reports write locally to `.copilot/evals/results`; review
-  them before sharing.
+- **Saved results:** Saved in your project by the eval runner; run details stay
+  private outside it. Review before sharing.
 
 ## Telemetry and privacy
 

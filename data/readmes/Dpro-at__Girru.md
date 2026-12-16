@@ -318,7 +318,7 @@ These are research and development goals. Availability depends on the release, h
 Download Girru for **macOS, Windows or Linux** from [girru.dev](https://girru.dev/). Follow the [installation guide](docs/INSTALLATION.md) and check the [latest release notes](https://github.com/Dpro-at/Girru/releases/latest) for platform support and verification instructions.
 
 - 💬 **Join the community** on [Discord](https://discord.gg/mx8eY8mAuV) or in the [Facebook group](https://www.facebook.com/groups/girru).
-- 🧑‍💻 **Contribute** to [Girru](CONTRIBUTING.md) or the [Store](https://github.com/Dpro-at/girru-store/blob/main/CONTRIBUTING.md). Read our [community guide](COMMUNITY.md).
+- 🧑‍💻 **Contribute** to [Girru](CONTRIBUTING.md) or the [Store](https://github.com/Dpro-at/girru-store/blob/main/CONTRIBUTING.md). Read our [community guide](COMMUNITY.md). Pull requests go to the `develop` branch, which holds the newest work; `main` holds the released version and is updated once a week.
 - 🐞 **Report an issue** on [GitHub](https://github.com/Dpro-at/Girru/issues). Report vulnerabilities through [SECURITY.md](SECURITY.md).
 
 <details>

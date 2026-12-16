@@ -326,7 +326,7 @@ localcpa doctor
 
 ## How LocalCPA Compares
 
-LocalCPA is designed to be **complementary** to tax-filing software and cloud ERPs rather than a bloated clone — see the full **[2026 Comparison Guide (QBO vs. Beancount vs. hledger vs. LocalCPA)](https://dev.to/mozap/quickbooks-online-vs-beancount-vs-hledger-vs-localcpa-2026-comparing-cloud-plain-text--41o2)** and [`docs/competitive-eval.md`](https://github.com/mfzeidan/localcpa/blob/main/docs/competitive-eval.md):
+LocalCPA is designed to be **complementary** to tax-filing software and cloud ERPs rather than a bloated clone — see [`docs/competitive-eval.md`](https://github.com/mfzeidan/localcpa/blob/main/docs/competitive-eval.md):
 
 | Tool | Best For | Zero Cloud Egress (`IRC § 7216`) | Double-Entry & `$0.00` Tie-Outs | Deterministic CPA / GAAP / GASB / Audit Tools | MCP Server | License & Stack |
 |---|---|---:|---:|---:|---:|---|

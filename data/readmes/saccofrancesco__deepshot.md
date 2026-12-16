@@ -62,29 +62,9 @@ DeepShot is a machine learning-based NBA game predictor using advanced rolling s
 git clone https://github.com/saccofrancesco/deepshot.git
 cd deepshot
 pip install -r requirements.txt
-# Train the model with notebook cell 1 to generate `model/deepshot.pkl`
-python model/model.py --cell 1
+# Train model by running the notebook
+# Open `model.ipynb` and run the cell to generate `deepshot.pkl`
 python main.py  # Launches the NiceGUI web app
-```
-
-### Running notebook cells from Python
-
-Each notebook now has a matching Python script. Pass the original notebook's
-zero-based cell index with the required `--cell` argument. Markdown cells are
-not executable; use `--help` to see the available code cell indexes.
-
-```bash
-python data/averager.py --cell 1
-python data/builder.py --cell 1
-python data/fetcher.py --cell 1  # Fetch team game logs
-python data/fetcher.py --cell 3  # Fetch the season schedule
-python data/fetcher.py --cell 5  # Format a schedule CSV
-python model/correlator.py --cell 1
-python model/correlator.py --cell 3
-python model/model.py --cell 1  # Train and save the model
-python model/model.py --cell 3  # Inspect feature importance
-python model/model.py --cell 5  # Plot SHAP feature importance
-python model/tuner.py --cell 1
 ```
 
 ---

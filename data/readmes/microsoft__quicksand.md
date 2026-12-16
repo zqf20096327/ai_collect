@@ -7,9 +7,9 @@
 
 ![Quicksand](docs/banner-light.png)
 
-**Run any Docker container from Python, without requiring Docker on your users' machines.**
+**Run Docker images as Linux VMs with a single Python dependency. No Docker required.**
 
-Add `quick-sandbox` as a Python dependency and your app or AI agent can boot hardware-isolated Linux VMs on macOS, Windows, and Linux. Your users install your package like any other Python tool, with no Docker daemon, WSL2, root privileges, or cloud account to set up.
+With `quick-sandbox`, your app or AI agent can boot hardware-isolated VMs on macOS, Windows, and Linux. Your users install your package as usual, without WSL2, root privileges, or a cloud account.
 
 ```bash
 uv add quick-sandbox  # or: pip install quick-sandbox
@@ -23,6 +23,12 @@ async with Sandbox(image="python:3.12-slim") as sb:
     print(result.stdout)
 ```
 
+Or run any container straight from your terminal with zero setup:
+
+```bash
+uvx quick-sandbox run python:3.12-slim python3 -c "print('hello from a VM')"
+```
+
 ## Why Quicksand?
 
 - **Ship container-backed Python tools with zero host setup:** Pull any Docker or OCI image on demand, or distribute a custom image as a PyPI wheel for offline boot and lockfile pinning. See [Docker & OCI Images](docs/user-guide/docker-images.md).
@@ -31,7 +37,7 @@ async with Sandbox(image="python:3.12-slim") as sb:
 ## 🤝 Notable Projects
 
 - **[external-sandbox](https://github.com/prime-radiant-inc/external-sandbox):** Tools for running coding agents against external sandboxes.
-- **[MagenticLite](https://github.com/microsoft/magentic-ui):** An experimental agent that works across the browser and local file system.
+- **[MagenticLite](https://github.com/microsoft/magentic-ui):** Human-in-the-loop desktop agent built for small models that automates web research, form filling, and local file workflows.
 
 ## Installation
 
@@ -68,10 +74,12 @@ async def main():
 asyncio.run(main())
 ```
 
-Or open an interactive shell from the terminal:
+Or run a command or interactive shell directly from the terminal with `uvx` (or `quicksand` once installed):
 
 ```bash
-quicksand run alpine:3.23
+uvx quick-sandbox run python:3.12-slim python3 --version
+uvx quick-sandbox run -v .:/work -w /work -e MODE=ci python:3.12-slim python3 -m unittest
+uvx quick-sandbox run alpine:3.23
 ```
 
 Distroless and `scratch` images without `/bin/sh` work too by passing an argument list to `execute()`:
@@ -180,7 +188,7 @@ async with UbuntuSandbox() as sb:
 
 ### Save and load
 
-Save the VM's disk state to a directory. Load it later, even on a different machine.
+Save the VM's disk changes to a directory. Load them later on any machine with the same backing image.
 
 ```python
 from quicksand import NetworkPolicy, Sandbox, UbuntuSandbox
@@ -300,6 +308,7 @@ uv run uvr build --all-packages
 | Desktop Control | [Screenshots, keyboard, mouse](docs/user-guide/06-desktop-control.md) | [VNC, GPU, USB tablet, QMP input injection](docs/under-the-hood/06-desktop-control.md) |
 | Network and Isolation | [`NetworkPolicy`, egress/ingress rules, port forwarding](docs/user-guide/07-network-and-isolation.md) | [`quicksand-net` (`-netdev stream`), Fake-IP, SNI/Host inspection](docs/under-the-hood/07-network-and-isolation.md) |
 | Performance | [What makes it fast](docs/user-guide/08-performance.md) | [`io_uring`, IOThreads, TCG vs KVM](docs/under-the-hood/08-performance.md) |
+| Sandboxing an AI Agent | [Host-side agent loop with OpenAI Responses API](https://microsoft.github.io/quicksand/user-guide/09-sandboxing-an-agent.html) | — |
 
 ### Contributing
 

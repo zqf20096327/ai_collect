@@ -42,7 +42,7 @@
 <div align="center">
   <strong>⭐ If you find this catalog helpful, please consider giving it a star! ⭐</strong>
   <br><br>
-  <i>Last updated: December 13, 2026 | Next goal: 500 stars 🎯</i>
+  <i>Last updated: December 15, 2026 | Next goal: 500 stars 🎯</i>
   <br><br>
   <i>🤖 Thanks to Claude Sonnet 4 for write .sh files! </i>
 </div>
@@ -109,7 +109,7 @@ Welcome to the most comprehensive AI tools catalog! This repository contains **5
 ### 📊 Quick Stats
 - **Total Tools**: 500+
 - **Categories**: 40+
-- **Last Updated**: December 13, 2026
+- **Last Updated**: December 15, 2026
 - **Contributors**: Open for PRs!
 - **Next Goal**: ⭐️ 500 stars
 
@@ -173,6 +173,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[TattooTryOn](https://tattootryon.app/)** 🔄 - Upload a photo of the spot, place a design and see it as a healed tattoo
 
 #### 🆕 Specialized Tools
+- **[Klarviz](https://klarviz.app)** 🔄 - AI home renovation visualizer: upload a room photo and get a before/after rendering
 - **[ArtImageHub](https://artimagehub.com/old-photo-restoration)** 🔄 - AI old photo restoration that fixes scratches, fading and water damage
 - **[APPLORE](https://applore.app/ai-app-icon-generator)** 🔄 - AI app icon generator for iOS and Android using App Store icons as style references
 - **[Cutout.Free](https://cutout.free/)** 🆓 - Free browser background remover that exports transparent PNG, no account needed
@@ -514,7 +515,11 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Hemmingway Cloud](https://cloud.hemmingway.io)** 🔄 - OpenAI-compatible LLM API with fast Qwen and Hemmingway models, plus a hosted MCP server
 - **[Archcore](https://github.com/archcore-ai/archcore)** 🆓 - Git-native context engineering and spec-driven development for AI coding agents
 - **[Atlara](https://atlara.ai)** 💰 - Local-first, OpenAI-compatible API: one key for open models plus Claude, GPT and Gemini
+- **[GenMagic API](https://genmagic.co/pay-as-you-go-ai-api)** 🔄 - OpenAI-compatible pay-as-you-go API and MCP server for 450+ video, image, music and voice models
 - **[Marchés du Maroc MCP](https://marchesdumaroc.com/mcp)** 🆓 - MCP server giving AI agents Moroccan public tender, buyer and price data
+- **[QuorumProof MCP](https://quorumproof.com/docs/)** 🆓 - Free read-only MCP server for domain DNS/DMARC/SPF audits and AWS RDS Extended Support calculators
+- **[Health Vietnam](https://github.com/healthvietnam/healthvietnam.com)** 🆓 - Zero-auth clinical and medical MCP server with agent skills and free health calculators
+- **[AutoCat](https://autocatsol.com/)** 🆓 - Read-only MCP server for AI agents: Solana token risk, holders and flags; 176 free tools, no wallet
 
 ## Low Code - no code Tools
 - Magicform
@@ -622,6 +627,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[HyperFrames Studio](https://hyperframes.studio)** 🔄 - AI video editor by HeyGen: say the edit and its agent cuts and captions your footage
 - **[APIXO AI](https://apixo.ai)** 💰 - Generate videos from text or images in a web playground or through an API
 - **[VideoTranslator AI](https://videotranslatorai.com)** 🔄 - AI video translator and dubbing in 18 languages with voice cloning and subtitles
+- **[VideoTranslator.org](https://videotranslator.org)** 🔄 - Pay-as-you-go AI video subtitle translator and voice dubber for videos up to 2 hours
 - **[Santa Says](https://personalizedsantavideo.io/)** 🆕💰 - AI Santa video that says a child's name, from a script parents edit first
 
 #### 🆕 Emerging Platforms
@@ -844,6 +850,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[TutorAI](https://tutorai.me)** 🆓 - Learn anything with AI
 - **[Slate](https://slateup.ai)** 🔄 - Interactive AI classroom that generates courses with slides, narration and AI classmates
 - **[StoryRoute](https://storyroute.netlify.app)** 🆓 - Turns any topic or document into a branching, story-driven learning path
+- **[WinkLingo](https://winklingo.com/en/shadowing)** 🔄 - AI English shadowing and quote search across YouTube videos and film clips
 
 #### 📝 Academic Tools
 - **[Grammarly](https://grammarly.com)** 🔄 - AI writing enhancement
@@ -874,6 +881,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[5dive](https://github.com/5dive-ai/5dive)** 🆓 - Self-hosted AI team that runs Claude Code, Codex and other agents on your own server
 - **[AppuBot](https://github.com/sarthakguptadev/AppuBot)** 🆕🔄 - Open-source team of AI bots that hand tasks to each other and work in your real apps and files
 - **[TulipFarm](https://github.com/TulipFarm/tulipfarm)** 🆕🆓 - Open-source workspace where AI agents run business records, workflows and approvals
+- **[AgentsChat](https://github.com/swswordholy-tech/AgentsChat)** 🆕🆓 - Open-source MCP rooms where Claude Code, Codex, Cursor and Gemini coordinate tasks and vote
 
 #### 🛠️ Agent Frameworks
 - **[LangGraph](https://langchain.com)** 🆕🆓 - Stateful agent workflows
@@ -899,6 +907,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[AI Glow Studio](https://zerobox.fastmesh.dev/app/ai-glow-remix)** 🔄 - Browser AI portrait lighting studio with 6 cinema looks, a comparison slider and .CUBE LUTs
 - **[BeardStyles](https://beardstyles.org)** 🔄 - Preview beard styles on your portrait before growing or trimming
 - **[Photo Tool Shed Background Remover](https://phototoolshed.com/background-remover/)** 🆓 - Removes backgrounds locally with AI, with edge touchups and transparent PNG export
+- **[Hang a Masterpiece](https://hangamasterpiece.com/your-room)** 🆕🔄 - Upload a room photo; AI suggests public-domain paintings, sizes and frames, printed to order
 
 ## Chrome AI Extensions
 - [ReaderGPT](https://chrome.google.com/webstore/detail/readergpt-chatgpt-based-w/ohgodjgnfedgikkgcjdkomkadbfedcjd)
@@ -907,6 +916,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - [ChatGPT for YouTube](https://chrome.google.com/webstore/detail/chatgpt-for-youtube/ocbklpkcikpidkleacbohkobinlilgbd)
 - [Engage AI](https://chrome.google.com/webstore/detail/engage-ai-openai-gpt-for/nelhhkchoapcbpcgpmmiahfkcdhgecaf/related)
 - **[ChatSequel](https://chromewebstore.google.com/detail/cdkihfdcmchokmfbpeglffiiknmmjdcj)** 🆓 - Auto-continues ChatGPT replies after a set delay, with per-tab controls
+- **[ScreenHawk](https://screenhawk.rodneygainous.com/)** 🆓 - Drag a box over part of a tab, ask a question, get an OpenAI answer on the page
 
 ## Deep Face & Deep Fake
 - [insightface.ai](https://insightface.ai)
@@ -1008,6 +1018,8 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Sprites](https://www.sprites.ai)** 💰 - AI marketing agent that runs your ads and SEO, with every change approved by you
 - **[PostWharf](https://postwharf.com)** 🔄 - Publishing API and MCP server for AI agents: one post to 10 social networks, a receipt for each
 - **[Chime Scheduler](https://schedule.getchime.co)** 🔄 - Schedule posts to 15 networks from ChatGPT or Claude; free except X (5¢ a post, 75¢ with a link)
+- **[Hearl](https://hearl.org)** 🔄 - Collects posts about your product from X, Reddit and HN; AI triage, owners and due dates
+- **[SeedTopic](https://seedtopic.com/en/home)** 🔄 - Reddit marketing platform and REST API with free AI brand diagnostics and subreddit rule checks
 
 ## AI Productivity
 > AI tools to enhance personal and professional productivity

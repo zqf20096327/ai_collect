@@ -22,14 +22,14 @@
 
 ## AI team chat
 
-Four agents in one Telegram group, each posting as its own bot, with spend caps and a 07:00 local-time run.
+Four agents work as one team, each taking its turn under its own name, with spend caps (per member, per chat). Try it in your browser (no bot tokens needed, only your model's API key, such as `OPENAI_API_KEY`):
 
 ```bash
-pip install "praisonai-bot[gateway,bot]"
-praisonai-bot gateway start --config examples/yaml/team-chat.yaml
+pip install "praisonai[dashboard]"
+praisonai-bot claw --config examples/yaml/team-chat.yaml
 ```
 
-Setup steps are at the top of [`team-chat.yaml`](examples/yaml/team-chat.yaml).
+Then run the same team in a Telegram group, each agent as its own bot, with a 07:00 local-time run: `praisonai-bot gateway start --config examples/yaml/team-chat.yaml`. Setup steps are at the top of [`team-chat.yaml`](examples/yaml/team-chat.yaml).
 
 <table>
 <tr>
@@ -41,8 +41,8 @@ Setup steps are at the top of [`team-chat.yaml`](examples/yaml/team-chat.yaml).
 </td>
 <td width="33%" valign="top">
 <a href="src/praisonai-bot"><b>Bot</b></a><br />
-<sub>Your agent on Telegram, Discord, Slack and WhatsApp, 24/7.</sub><br />
-<code>pip install "praisonai-bot[gateway,bot]"</code><br />
+<sub>Your agent on Telegram, Discord, Slack and WhatsApp, 24/7. Add <code>[bot]</code> for Discord and Slack.</sub><br />
+<code>pip install praisonai-bot</code><br />
 <code>praisonai-bot onboard</code>
 </td>
 <td width="33%" valign="top">
@@ -62,7 +62,7 @@ Setup steps are at the top of [`team-chat.yaml`](examples/yaml/team-chat.yaml).
 <td valign="top">
 <a href="src/praisonai-train"><b>Train</b></a><br />
 <sub>Fine-tune an open model on your own GPUs, and train agents on past runs.</sub><br />
-<code>pip install "praisonai-train[llm]"</code><br />
+<code>pip install "praisonai-train[cuda]"</code><br />
 <code>praisonai-train --help</code>
 </td>
 <td valign="top">

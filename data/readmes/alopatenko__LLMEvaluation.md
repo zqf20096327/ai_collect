@@ -177,6 +177,8 @@ My view on LLM Evaluation: [Deck 24](LLMEvaluation.pdf), and [SF Big Analytics a
 - [OrcaReplay](https://github.com/Continuum-AI-Corp/OrcaReplay) records the HTTP traffic between an eval harness and its model server, then serves it back, so a published eval result can be re-derived with no endpoint reachable, no key and no spend. Re-running an EvalScope eval against the recording with the model server killed reproduced every metric byte-for-byte; only latency differed. Apache-2.0.
 - [YYLO Benchmark](https://github.com/yylo-dev/yylo-benchmark) Benchmark harness for coding agents: user-supplied task suites, explicit scoring protocol, transcript-verified per-attempt results. MIT.
 - [EvalShift](https://github.com/evalshift/evalshift-cli) Regression testing for model changes: runs the same test cases, or agent runs recorded in production, on the current and a candidate model and reports per-case output and tool-call regressions with paired statistics. Apache-2.0.
+- [ShardEval](https://github.com/aniketatgithub/shardeval) Shards your existing eval tasks into multi-turn conversations and runs FULL vs CONCAT vs SHARDED with the same scorer, reporting the accuracy drop and premature-commit rate, with a CI gate. Tool form of Laban et al., LLMs Get Lost In Multi-Turn Conversation, May 2025 [arxiv](https://arxiv.org/abs/2505.06120)
+- [conformal-gate](https://github.com/aniketatgithub/conformal-gate) Emit/abstain gate for LLM answers and judge verdicts, calibrated by split conformal prediction at a chosen alpha; reports coverage and selective vs marginal error, with a distribution-shift warning. Stdlib-only Python CLI with CI exit codes. MIT.
 
 ﻿---
 ### LLM Evaluation articles
@@ -390,6 +392,7 @@ in tech media and blog posts and podcasts from companies
 ---
 ## LLM Evaluation
 ### Embeddings
+- Correcting Mean Bias in Text Embeddings: A Refined Renormalization with Training-Free Improvements on MMTEB, Nov 2025, [arxiv](https://arxiv.org/abs/2511.11041)
 - MIEB: Massive Image Embedding Benchmark, apr 2025, [arxiv](https://arxiv.org/abs/2504.10471)
 - MMTEB: Massive Multilingual Text Embedding Benchmark, Feb 2025, [hugging face](https://huggingface.co/papers/2502.13595), [leaderboard](https://huggingface.co/spaces/mteb/leaderboard) Brief:  1043 languages in total, primarily in Bitext mining (text pairing), but also 255 in classification, 209 in clustering, and 142 in Retrieval., 550 tasks, anything from sentiment analysis, question-answering reranking, to long-document retrieval. 17 domains, like legal, religious, programming, web, social, medical, blog, academic, etc. Across this collection of tasks, we subdivide into a lot of separate benchmarks, like MTEB(eng, v2), MTEB(Multilingual, v1), MTEB(Law, v1). Our new MTEB(eng, v2) is much smaller and faster than the original English MTEB, making submissions much cheaper and simpler. [from Tom Aarsen's linkedin](https://www.linkedin.com/feed/update/urn:li:activity:7298723379514155008/)
 - ChemTEB: Chemical Text Embedding Benchmark, an Overview of Embedding Models Performance & Efficiency on a Specific Domain, Nov 2024, [arxiv](https://arxiv.org/abs/2412.00532)
@@ -666,6 +669,7 @@ A few corrections/qualifications are important:
 - The MASK Benchmark: Disentangling Honesty From Accuracy in AI Systems, The Center for Safe AI, Scale AI, [arxiv](https://arxiv.org/abs/2503.03750)  [MASK Benchmark](https://www.mask-benchmark.ai/)
 - Lessons From Red Teaming 100 Generative AI Products, Microsoft, Jan 2025, [arxiv](https://arxiv.org/abs/2501.07238)
 - Trading Inference-Time Compute for Adversarial Robustness, OpenAI, Jan 2025, [arxiv](https://openai.com/index/trading-inference-time-compute-for-adversarial-robustness/)
+- Jailbreaking LLMs' Safeguard with Universal Magic Words for Text Embedding Models, Tsinghua University etc, Jan 2025, [arxiv](https://arxiv.org/abs/2501.18280)
 - Medical large language models are vulnerable to data-poisoning attacks, New York University, Jan 2025, [Nature Medicine](https://www.nature.com/articles/s41591-024-03445-1)
 - Benchmark for general-purpose AI chat model, December 2024, AILuminate from ML Commons, [mlcommons website](https://ailuminate.mlcommons.org/benchmarks/)
 - Fooling LLM graders into giving better grades through neural activity guided adversarial prompting, Stanford University, Dec 2024, [arxiv](https://www.arxiv.org/abs/2412.15275)
@@ -762,16 +766,4 @@ agents that answer business questions over a data warehouse: schema discovery, q
 - SEAHORSE: A Multilingual, Multifaceted Dataset for Summarization Evaluation, May 2023, [arxiv](https://arxiv.org/abs/2305.13194) [benchmark data](https://github.com/google-research-datasets/seahorse?tab=readme-ov-file)
 - Human-like Summarization Evaluation with ChatGPT, Apr 2023, [arxiv](https://arxiv.org/abs/2304.02554)
 - Evaluating the Factual Consistency of Large Language Models Through News Summarization, Nov 2022, [arxiv](https://arxiv.org/abs/2211.08412)
-- USB: A Unified Summarization Benchmark Across Tasks and Domains, May 2023, [arxiv](https://arxiv.org/abs/2305.14296)
-- QAFactEval: Improved QA-Based Factual Consistency Evaluation for Summarization, Jan 2021, [arxiv](https://arxiv.org/abs/2112.08542)
-- SummaC: Re-Visiting NLI-based Models for Inconsistency Detection in Summarization, Nov 2021, [arxiv](https://arxiv.org/abs/2111.09525) [github data](https://github.com/tingofurro/summac)
-- WikiAsp: A Dataset for Multi-domain Aspect-based Summarization, 2021, [Transactions ACL](https://direct.mit.edu/tacl/article/doi/10.1162/tacl_a_00362/98088/WikiAsp-A-Dataset-for-Multi-domain-Aspect-based) [dataset](https://huggingface.co/datasets/wiki_asp)
-  
----
-### LLM  quality (generic methods: overfitting, redundant layers etc)
-- [WeightWatcher](https://calculatedcontent.com/2024/01/23/evaluating-fine-tuned-llms-with-weightwatcher/)
-  
----
-### Inference Performance
-- LLM-Inference-Bench: Inference Benchmarking of Large Language Models on AI Accelerators, Oct 2024, [arxiv](https://arxiv.org/abs/2411.00136v1)
-- Ray/Anyscale's LLM Performance [Leaderbo
+- USB: A Unified Summarization Benchmark Across Tasks and Domains, May 2023, [arxiv](https://ar

@@ -106,7 +106,7 @@ pnpm update -g @hostinger/mcp
 
 This package installs the following MCP server commands:
 
-- `hostinger-api-mcp` — unified server over every operation (542 total)
+- `hostinger-api-mcp` — unified server over every operation (545 total)
 - `hostinger-agency-hosting-mcp` — 43 operations for agency-hosting
 - `hostinger-agent-readiness-mcp` — 4 operations for agent-readiness
 - `hostinger-ai-router-mcp` — 12 operations for ai-router
@@ -120,7 +120,7 @@ This package installs the following MCP server commands:
 - `hostinger-hosting-mcp` — 74 operations for hosting
 - `hostinger-mail-mcp` — 39 operations for mail
 - `hostinger-managed-apps-mcp` — 43 operations for managed-apps
-- `hostinger-reach-mcp` — 75 operations for reach
+- `hostinger-reach-mcp` — 78 operations for reach
 - `hostinger-vps-mcp` — 65 operations for vps
 - `hostinger-wordpress-mcp` — 43 operations for wordpress
 
@@ -949,6 +949,9 @@ This unified endpoint places an order for one or more catalog items and
 works across all Hostinger products, leveraging the existing billing
 infrastructure. Use the [catalog endpoint](#tag/billing-catalog) to look
 up the `item_id` values available for purchase.
+
+Domain registration items need the domain name in `metadata.domain`. Once the order
+completes, register the domain with `Complete domain setup`.
 
 If no payment method is provided, your default payment method will be used automatically.
 
@@ -2424,8 +2427,4 @@ Get the public Facebook, Instagram and TikTok profile URLs shown on the store's 
 `social_profiles` is null when the store has no Quick Link.
 
 - **Method**: `GET`
-- **Path**: `/api/ecommerce/v1/stores/{store_id}/quick-link/social-profiles`
-
-#### ecommerce_stores_update-quick-link-social-profiles
-
-Add, change or clear the Facebook, Instagram and TikTok links
+- **Path**: `/api/ecommerce/v1/stores/{store_id}/q

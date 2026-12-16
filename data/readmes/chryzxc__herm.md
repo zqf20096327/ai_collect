@@ -184,13 +184,17 @@ The notch changes to reflect what Hermes is doing, so you don't have to keep a t
 
 Choose **Tasks** for session activity and **Kanban** cards, or **Quota** for provider limits. The notch remembers your choice when it closes. Select a Kanban card to open its board and inspector. The notch checks Kanban every 15 seconds while work is active and about once a minute when idle. The initial load stays quiet, and unchanged or failed refreshes do not announce. Up to 30 recent card updates remain until opened; active cards stay visible.
 
+The notch quick panel shows **Needs your attention** first, followed by **In progress** and **Finished**. Kanban cards waiting for review appear below those sections when present.
+
 The Activity preview separates **Needs your attention**, **In progress**, and **Finished, not opened**. **In progress** shows the same working Bot count as the Bot picker. Working Bots without session rows appear beside the count or wrap below it on narrower screens. In each row, the Bot avatar or status icon shows activity alongside the chat title and latest update. The gateway and **Current** labels stay together beside the title.
 
 Approval requests and clarification questions show their own status and a short summary, including requests from other sessions. New requests open the preview; select the row to review and respond in the workspace.
 
 An automatic decision preview stays open for about six seconds and remains actionable while hovered. It collapses without dismissing the request, which remains available in Activity or its conversation.
 
-Working and waiting Bots keep animating in every skin while you scroll or switch to another app. Core Animation handles whole-face movement. Reduce Motion pauses these animations.
+Hover over an idle Herm face in the Bots list to see it turn around and face you again. Active Bots keep their status expression. Group chat thread titles show their full text in a tooltip without moving adjacent tabs. Panel reveals, selections, and jumps to messages use short transitions that respect Reduce Motion.
+
+In the side notch and top island, the lead working Herm face occasionally nods and makes the same upright turn. Uploaded portraits stay facing forward. Working and waiting Bots keep animating in every skin while you scroll or switch to another app. Core Animation handles whole-face movement. Reduce Motion pauses these animations.
 
 The expanded top island fits its toolbar beside the camera housing, with Tasks, Quota, and the mic on the left and the ear and tab actions on the right. The toolbar moves below the housing when it needs more room.
 
@@ -198,7 +202,7 @@ Activity rows in the side notch and top island have no background fill at rest, 
 
 The top island’s black workspace band keeps its status headline, counts, and provider quota readable with every skin.
 
-Chat also shows Hermes Agent’s connector authorization and directory, MCP setup, and catalog install cards. Pending connection cards return when you reopen the chat. Connection and setup cards use the same callout styling as approval and clarification, with visible decision buttons and expandable technical details. Hermes reports the outcome back to the card, and saved tool results show a read-only summary. Guided setup can collect your name and first-task choice in chat, and points you to Herm’s settings for Desktop-specific appearance and setup steps.
+Chat also shows Hermes Agent’s connector authorization and directory, MCP setup, and catalog install cards. Pending connection cards return when you reopen the chat. Connection and setup cards use the same callout styling as approval and clarification, with visible decision buttons and expandable technical details. Hermes reports the outcome back to the card, and saved tool results show read-only cards with spacing between consecutive results. Guided setup can collect your name and first-task choice in chat, and points you to Herm’s settings for Desktop-specific appearance and setup steps.
 
 Conversation approvals, clarification choices, and secret/login requests share a compact neutral card with explicit status, labeled inputs, and grouped actions that stack in narrow panes. Reopening a local or remote gateway chat restores its pending approval or clarification and answer choices. Multi-select answers show their selected state; submitting keeps an in-place progress indicator and disables duplicate responses.
 Clarification questions appear once above their answers, even when the running turn repeats the question in its reply stream.
@@ -542,12 +546,14 @@ Refreshing a conversation keeps locally retained prompts near their original pla
 so a reply does not jump above its prompt just because Hermes has not confirmed the prompt as a saved message.
 Sending means submission is in flight. Accepted means Hermes accepted the input, not that storage is confirmed;
 Queued reflects an explicit queued acknowledgment. A matching turn start, proven row receipt, or
-conservative history match clears the status. Delivery unconfirmed offers a read-only, bounded Check
-status action, never automatic resend. A row missing from that window is inconclusive. Status appears
-in user-message metadata, not assistant content, and there is no permanent stored badge or read receipt.
-If preparation fails before submission, Herm removes the temporary message and restores the draft and
-attachments when the composer is free. A submission timeout leaves the message in the conversation
-with **Delivery unconfirmed**.
+conservative history match clears the status. Herm keeps unconfirmed messages and attachment copies
+on this Mac, scoped to their gateway, profile, and conversation, so they survive refresh and restart.
+On unconfirmed messages, hover over the time to see the full date. In narrow chats, both
+recovery links sit below the warning.
+**Check status** reads recent Hermes history. **Resend…** checks that history before sending the same
+message and attachments to the idle conversation. A missing row leaves delivery uncertain, so Herm
+asks you to confirm the chance of a duplicate before it resends. If initial preparation fails before
+submission, Herm restores the draft and attachments when the composer is free.
 
 Recently viewed conversations can show their last loaded messages immediately while
 Herm refreshes them from Hermes. Herm also preloads a bounded set of recent and pinned
@@ -632,7 +638,7 @@ memory. The opening preview includes bot replies received while you were away.
 Herm gives running sessions priority when it preloads bot main chats, pinned
 chats and recent sessions. It shows the latest available messages while Hermes
 confirms live state. Text still in transit appears when Hermes delivers it.
-Group chats reuse recent messages from the sidebar or the last visit. Opening
+Group chats render messages as you scroll and reuse recent messages from the sidebar or the last visit. Opening
 a long room starts with 100 log entries, with earlier history available on demand.
 A complete, already-read preload can show immediately on the first visit while
 Hermes confirms the session.
@@ -901,9 +907,16 @@ Drafts are saved during navigation; typing continues to update only the composer
 Short drafts keep the composer compact; it grows with wrapped and explicit lines and shrinks as text is removed.
 In narrow chat panes, the composer toolbar wraps so the model, quota, context,
 and send controls remain visible. Hover or click the context ring to see its percentage and usage details.
+The quota and context indicators sit together in the composer toolbar.
 Toolbar buttons have extra space from the sides and bottom of the input card, and
 Refresh uses the same button style as Attach.
 Typing a leading `/` immediately opens the command menu while Hermes loads its commands.
+
+When a remote gateway refuses a send because the chat attachment is stale, Herm
+reopens the saved conversation and retries once if it verifies the same live
+session. If delivery is unclear, Herm checks the saved transcript automatically.
+Herm verifies gateway-owned command approvals over SSH before sending your
+decision to the profile that requested it.
 
 Background processes listed for the current chat can be stopped after confirmation,
 even when the general activity capability probe is unavailable. Process output
@@ -965,7 +978,4 @@ The voice stage keeps worktree details out of the conversation view.
 - **Continuous conversation** with local speech recognition, voice activity detection, and Hermes-configured speech synthesis. Local recognition starts without waiting for backend recorder checks; Hermes' session recorder is used when local transcription is unavailable. Recognized requests submit after speech stops, including in a noisy room. Herm waits about two seconds after you stop speaking before committing a conversation turn and waits longer when your words trail off. This does not shorten Hermes model or synthesis latency.
 - Voice belongs only to the session where you activate it. In Talk, switching conversations or leaving Voice mode stops capture and playback, including delayed audio that finishes synthesizing afterward. The always-on wake listener skips smart-turn analysis until a call is listening for a request. Spoken requests and reply voices stay with that conversation's Bot profile. Playback returns to listening when its audio finishes; failed requests or playback pause Voice mode and show the error in chat. Microphone startup failures appear on the voice stage with a Retry microphone action. Capture reconnects after sleep or an audio-device change while voice is still enabled. Muting the microphone releases capture, including during replies.
 - **On-device speech input:** Settings → Voice shows the recognizer and language last used by the notch. Apple’s newer model installs automatically when supported. Its status appears in Voice Settings and the sidebar’s quick Voice menu. Change the speech language or select Classic Apple Speech if you want to compare. Hermes Agent’s speech-to-text provider settings do not change this notch path. Herm holds through short pauses, waits for the final transcript, and asks you to repeat an unfinished request rather than sending its live guess.
-- **Voice acknowledgment:** On by default. Herm gives a spoken acknowledgment in the same voice as the answer. Apple Intelligence writes a phrase or a full sentence that fits the request on this Mac. If the answer is ready before the receipt starts, Herm goes straight to the answer. Muting replies also silences acknowledgments. Saying only the wake phrase gets “I’m listening,” even when the notch is already listening. Tool and skill activity stays on screen.
-- **Speech-ready replies:** Herm speaks the prose without reading Markdown markers, fenced code, or visual directives. The chat keeps the formatted reply.
-- **Spoken interruption and steering:** Speak over a reply to quiet it without canceling the task. Ask to read a preview option or give a correction while the agent works. Say “stop talking” to quiet the reply, “cancel the task” to stop the work, or “end the call” to close voice. The orb still lets you send, cancel, or resume directly.
-- **A native voice stage** with an audio-reactive orb (Bots wearing a Herm face appear live at its core only when Hermes reports the `hermes-bots` plugin enabled; uploaded or generated avatars keep the plain orb), listening/thinking/speaking states, centered spoken-reply captions, subagent indicators, and labeled microphone, reply, interrupt, and end controls. The conversation stays centered without floating activity cards covering captions or controls. Immersive mode gives the conversation the workspace.
+- **Voice acknowledgment:** On by default. Herm gives a spoken acknowledgment in the same voice as the answer. Apple Intelligence writes a phrase
