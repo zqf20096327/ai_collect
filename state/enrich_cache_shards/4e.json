@@ -173,11 +173,11 @@
    "Cuda": 9,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261215",
    "release": "20261215",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -203,11 +203,11 @@
    "Rust": 2,
    "Java": 2
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -233,11 +233,11 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261121",
    "release": "20261121",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -259,11 +259,11 @@
    "Shell": 1,
    "TypeScript": 0
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261214",
    "release": "20261214",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -289,11 +289,11 @@
    "Ruby": 0,
    "Objective-C++": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -322,11 +322,11 @@
   }
  },
  "ls1intum/Artemis": {
-  "commit_7d": 50,
-  "commit_90d": 833,
-  "rel_ver": "9.9.7",
-  "rel_pub": "2026-11-12",
-  "rel_days": 4,
+  "commit_7d": 37,
+  "commit_90d": 837,
+  "rel_ver": "10.9",
+  "rel_pub": "2026-12-08",
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -349,10 +349,10 @@
    "SCSS": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -474,12 +474,12 @@
   }
  },
  "richardr1126/openreader": {
-  "commit_7d": 8,
-  "commit_90d": 143,
-  "rel_ver": "v5.4.1",
-  "rel_pub": "2026-10-30",
-  "rel_days": 17,
-  "rel_n90": 8,
+  "commit_7d": 9,
+  "commit_90d": 211,
+  "rel_ver": "v5.7.1",
+  "rel_pub": "2026-12-12",
+  "rel_days": 4,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -494,10 +494,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

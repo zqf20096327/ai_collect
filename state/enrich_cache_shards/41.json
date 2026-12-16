@@ -101,11 +101,11 @@
   }
  },
  "clusterzx/paperless-ai": {
-  "commit_90d": 271,
-  "commit_7d": 62,
-  "rel_ver": "v4.9.3",
-  "rel_pub": "2026-12-06",
-  "rel_days": 3,
+  "commit_90d": 309,
+  "commit_7d": 37,
+  "rel_ver": "v4.11.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -124,10 +124,10 @@
    "CSS": 5,
    "Dockerfile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261209",
-   "release": "20261209",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -186,11 +186,11 @@
    "Shell": 0,
    "HTML": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -212,11 +212,11 @@
   "lang": {
    "TypeScript": 100
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261214",
    "release": "20261214",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -239,11 +239,11 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261206",
    "release": "20261206",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -291,11 +291,11 @@
    "Shell": 3,
    "Makefile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -320,17 +320,17 @@
    "HTML": 2,
    "PowerShell": 1
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "Alanosy/exam-platform": {
-  "commit_90d": 123,
+  "commit_90d": 116,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -343,10 +343,10 @@
    "Java": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

@@ -172,11 +172,11 @@
   }
  },
  "jolibrain/deepdetect": {
-  "commit_7d": 0,
-  "commit_90d": 30,
+  "commit_7d": 1,
+  "commit_90d": 31,
   "rel_ver": "v0.30.2",
   "rel_pub": "2026-11-17",
-  "rel_days": 22,
+  "rel_days": 29,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -192,11 +192,11 @@
    "CMake": 2,
    "Dockerfile": 1
   },
-  "enriched_at": "20261209",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261209",
-   "release": "20261209",
-   "security": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -219,11 +219,11 @@
    "C": 99,
    "Makefile": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -246,11 +246,11 @@
    "Shell": 100,
    "JavaScript": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -274,11 +274,11 @@
    "Jinja": 3,
    "Shell": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261024",
    "release": "20261024",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -294,16 +294,16 @@
   "rel_none": false,
   "sec_n": 30,
   "sec_worst": "critical",
-  "sec_last": "2026-11-04",
+  "sec_last": "2026-12-08",
   "sec_ids": [
-   "GHSA-48q6-q453-cm77(-,low)",
-   "GHSA-r946-225c-5x88(-,medium)",
-   "GHSA-9cx8-qjp8-hcmr(-,medium)",
-   "GHSA-4mmv-84cq-wpc5(-,low)",
-   "GHSA-vpxw-wqc5-hvvj(-,medium)",
-   "GHSA-hphw-285h-wx93(-,low)",
-   "GHSA-34v6-3chg-hcjq(-,low)",
-   "GHSA-6jr9-6vw5-xjf6(-,medium)"
+   "GHSA-fhhm-2gph-285x(-,high)",
+   "GHSA-fh86-4f7v-vh32(-,medium)",
+   "GHSA-jqjg-5x88-g57r(-,high)",
+   "GHSA-5fh2-98ff-q6h4(-,high)",
+   "GHSA-rh68-xw7c-42pm(-,high)",
+   "GHSA-7qc3-49rr-gxcw(-,high)",
+   "GHSA-5x6r-24vj-xcqf(-,high)",
+   "GHSA-48q6-q453-cm77(-,low)"
   ],
   "contrib_n": 58,
   "lang": {
@@ -313,11 +313,11 @@
    "JavaScript": 2,
    "TypeScript": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }

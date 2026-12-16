@@ -455,11 +455,11 @@
    "Cuda": 4,
    "JavaScript": 3
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261210",
    "release": "20261210",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -494,11 +494,11 @@
    "Python": 5,
    "Shell": 2
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -523,11 +523,11 @@
    "Blade": 0,
    "Hack": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261109",
    "release": "20261109",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -550,11 +550,11 @@
    "Python": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261215",
    "release": "20261215",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -578,11 +578,11 @@
    "Dockerfile": 2,
    "Makefile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -631,11 +631,11 @@
    "Jupyter Notebook": 2,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -658,11 +658,11 @@
    "Java": 97,
    "Python": 3
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261120",
    "release": "20261120",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -684,11 +684,11 @@
    "Python": 0,
    "HTML": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -712,11 +712,11 @@
    "HTML": 0,
    "Shell": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261124",
    "release": "20261124",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -769,11 +769,11 @@
    "GDScript": 98,
    "GDShader": 2
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -857,7 +857,7 @@
   }
  },
  "MagnivOrg/prompt-layer-library": {
-  "commit_90d": 13,
+  "commit_90d": 6,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -870,10 +870,10 @@
    "Python": 100,
    "Makefile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -900,12 +900,12 @@
   }
  },
  "tetherto/qvac": {
-  "commit_90d": 1248,
-  "commit_7d": 104,
-  "rel_ver": "sdk-v0.23.0",
-  "rel_pub": "2026-11-02",
-  "rel_days": 14,
-  "rel_n90": 11,
+  "commit_90d": 1262,
+  "commit_7d": 90,
+  "rel_ver": "sdk-v0.27.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 2,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -920,21 +920,21 @@
    "Python": 9,
    "Kotlin": 7
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "agentpit-io/hunter-community": {
-  "commit_90d": 394,
-  "commit_7d": 48,
-  "rel_ver": "v3.5.3",
-  "rel_pub": "2026-11-16",
-  "rel_days": 0,
+  "commit_90d": 465,
+  "commit_7d": 1,
+  "rel_ver": "v3.5.7",
+  "rel_pub": "2026-12-05",
+  "rel_days": 11,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -950,10 +950,10 @@
    "JavaScript": 4,
    "PLpgSQL": 2
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

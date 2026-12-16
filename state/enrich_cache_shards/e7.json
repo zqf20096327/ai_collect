@@ -254,11 +254,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261202",
    "release": "20261202",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -277,11 +277,11 @@
    "TypeScript": 86,
    "CSS": 14
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261214",
    "release": "20261214",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -307,11 +307,11 @@
    "Python": 4,
    "Perl": 2
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -337,11 +337,11 @@
    "JavaScript": 1,
    "Shell": 1
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -355,18 +355,18 @@
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 15,
+  "sec_n": 22,
   "sec_worst": "critical",
-  "sec_last": "2026-10-31",
+  "sec_last": "2026-12-09",
   "sec_ids": [
-   "GHSA-929v-v9hq-5xhr(CVE-2026-105140,medium)",
-   "GHSA-xhpw-65qw-wj6m(CVE-2026-105139,medium)",
-   "GHSA-q5wf-87f5-cxgq(CVE-2026-105138,medium)",
-   "GHSA-57qx-69p6-3w3g(-,high)",
-   "GHSA-cv8w-jqg2-jg55(-,medium)",
-   "GHSA-x3hf-v55x-jcp6(-,high)",
-   "GHSA-2mfp-9vv3-q737(-,medium)",
-   "GHSA-r3m3-5rmh-h3fm(-,medium)"
+   "GHSA-j4vr-8r3p-jmp9(-,high)",
+   "GHSA-9c8h-62wc-j78p(-,critical)",
+   "GHSA-jwgp-hqmv-m4p6(-,high)",
+   "GHSA-89qx-gch8-6rcw(-,medium)",
+   "GHSA-gjv5-3gxw-g748(-,high)",
+   "GHSA-cp2w-pc8v-r54p(-,critical)",
+   "GHSA-4h4x-wccp-crrx(-,medium)",
+   "GHSA-929v-v9hq-5xhr(CVE-2026-105140,medium)"
   ],
   "contrib_n": 30,
   "lang": {
@@ -376,11 +376,11 @@
    "Go Template": 0,
    "CSS": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -457,11 +457,11 @@
   }
  },
  "cloudwego/eino-ext": {
-  "commit_90d": 32,
-  "commit_7d": 1,
-  "rel_ver": "components/model/ark/v0.1.72",
-  "rel_pub": "2026-11-09",
-  "rel_days": 7,
+  "commit_90d": 13,
+  "commit_7d": 0,
+  "rel_ver": "components/model/agenticark/v0.2.7",
+  "rel_pub": "2026-11-30",
+  "rel_days": 16,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -474,18 +474,18 @@
    "Go": 100,
    "Shell": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "markovka17/dla": {
-  "commit_90d": 15,
-  "commit_7d": 0,
+  "commit_90d": 18,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -496,10 +496,10 @@
   "lang": {
    "Jupyter Notebook": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -615,11 +615,11 @@
   }
  },
  "anthropics/life-sciences": {
-  "commit_90d": 12,
+  "commit_90d": 13,
   "commit_7d": 0,
   "rel_ver": "v1.1.1",
   "rel_pub": "2026-01-09",
-  "rel_days": 311,
+  "rel_days": 341,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -631,10 +631,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

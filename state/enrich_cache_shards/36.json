@@ -363,11 +363,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261209",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261209",
    "release": "20261209",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -392,11 +392,11 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -414,11 +414,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261210",
    "release": "20261210",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -441,11 +441,11 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261121",
    "release": "20261121",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -477,11 +477,11 @@
   }
  },
  "xberg-io/html-to-markdown": {
-  "commit_7d": 29,
-  "commit_90d": 1011,
-  "rel_ver": "v3.22.2",
-  "rel_pub": "2026-11-15",
-  "rel_days": 1,
+  "commit_7d": 14,
+  "commit_90d": 773,
+  "rel_ver": "v4.1.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -497,10 +497,10 @@
    "C": 1,
    "MDX": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

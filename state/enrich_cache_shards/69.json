@@ -50,11 +50,11 @@
    "CSS": 1,
    "Batchfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -78,11 +78,11 @@
    "MDX": 19,
    "JavaScript": 4
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261210",
    "release": "20261210",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -108,11 +108,11 @@
    "JavaScript": 1,
    "Cython": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -136,11 +136,11 @@
    "Python": 4,
    "Shell": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -166,11 +166,11 @@
    "TypeScript": 0,
    "Python": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -192,11 +192,11 @@
    "Vue": 4,
    "JavaScript": 2
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -229,8 +229,8 @@
   }
  },
  "microsoft/TypeAgent": {
-  "commit_90d": 329,
-  "commit_7d": 16,
+  "commit_90d": 242,
+  "commit_7d": 5,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -245,10 +245,10 @@
    "C#": 4,
    "Kotlin": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -285,7 +285,7 @@
   }
  },
  "ValueByte-AI/Awesome-LLM-in-Social-Science": {
-  "commit_90d": 11,
+  "commit_90d": 13,
   "commit_7d": 4,
   "rel_ver": null,
   "rel_none": true,
@@ -295,10 +295,10 @@
   "sec_ids": [],
   "contrib_n": 12,
   "lang": {},
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

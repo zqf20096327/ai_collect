@@ -179,11 +179,11 @@
    "Python": 82,
    "Jinja": 18
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261202",
    "release": "20261202",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -229,11 +229,11 @@
   "sec_ids": [],
   "contrib_n": 26,
   "lang": {},
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -249,11 +249,11 @@
   "sec_ids": [],
   "contrib_n": 5,
   "lang": {},
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261106",
    "release": "20261106",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -275,11 +275,11 @@
    "Smali": 13,
    "CSS": 7
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -309,12 +309,12 @@
   }
  },
  "Anyesh/wardrowbe": {
-  "commit_90d": 358,
-  "commit_7d": 15,
-  "rel_ver": "wardrowbe-v1.13.0",
-  "rel_pub": "2026-11-09",
-  "rel_days": 7,
-  "rel_n90": 10,
+  "commit_90d": 383,
+  "commit_7d": 38,
+  "rel_ver": "wardrowbe-v1.15.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 4,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -329,10 +329,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

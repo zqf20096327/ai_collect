@@ -172,11 +172,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -194,11 +194,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -222,11 +222,11 @@
    "JavaScript": 1,
    "CSS": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -252,11 +252,11 @@
    "CMake": 1,
    "Shell": 1
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -281,11 +281,11 @@
    "Dockerfile": 1,
    "HTML": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261202",
    "release": "20261202",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -309,11 +309,11 @@
    "HTML": 27,
    "JavaScript": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261024",
    "release": "20261024",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -335,11 +335,11 @@
   "lang": {
    "Go": 100
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261206",
    "release": "20261206",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -360,11 +360,11 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -384,21 +384,21 @@
   "sec_ids": [],
   "contrib_n": 2,
   "lang": {},
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261024",
    "release": "20261024",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "libxsmm/libxsmm": {
-  "commit_7d": 2,
-  "commit_90d": 24,
+  "commit_7d": 4,
+  "commit_90d": 29,
   "rel_ver": "2.1.0",
   "rel_pub": "2026-07-25",
-  "rel_days": 114,
+  "rel_days": 144,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -414,10 +414,10 @@
    "Python": 1,
    "C++": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

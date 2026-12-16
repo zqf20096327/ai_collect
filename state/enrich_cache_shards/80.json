@@ -230,11 +230,11 @@
   "lang": {
    "Java": 100
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261202",
    "release": "20261202",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -256,11 +256,11 @@
    "CSS": 1,
    "HTML": 1
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261124",
    "release": "20261124",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -282,11 +282,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261205",
    "release": "20261205",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -312,11 +312,11 @@
    "Go Template": 1,
    "Shell": 0
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261214",
    "release": "20261214",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -332,11 +332,11 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -362,11 +362,11 @@
    "JavaScript": 0,
    "HTML": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -392,11 +392,11 @@
    "Swift": 2,
    "Astro": 2
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261210",
    "release": "20261210",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -419,11 +419,11 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -448,11 +448,11 @@
    "CSS": 11,
    "JavaScript": 1
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261203",
    "release": "20261203",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -474,11 +474,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -500,11 +500,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261214",
    "release": "20261214",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -528,11 +528,11 @@
    "Dockerfile": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -563,8 +563,8 @@
   }
  },
  "antoinejaussoin/retro-board": {
-  "commit_7d": 2,
-  "commit_90d": 28,
+  "commit_7d": 1,
+  "commit_90d": 30,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -579,10 +579,10 @@
    "CSS": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

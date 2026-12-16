@@ -156,11 +156,11 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -186,11 +186,11 @@
    "TypeScript": 1,
    "Python": 0
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261210",
    "release": "20261210",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -210,11 +210,11 @@
   "sec_ids": [],
   "contrib_n": 10,
   "lang": {},
-  "enriched_at": "20261210",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261210",
    "release": "20261210",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -240,11 +240,11 @@
    "Python": 2,
    "TypeScript": 1
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -265,11 +265,11 @@
    "Cython": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -295,11 +295,11 @@
    "Python": 1,
    "Go": 1
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -349,11 +349,11 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -367,13 +367,18 @@
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 3,
+  "sec_n": 12,
   "sec_worst": "critical",
-  "sec_last": "2026-09-06",
+  "sec_last": "2026-11-27",
   "sec_ids": [
-   "GHSA-cgmg-9xf6-rrgw(-,critical)",
-   "GHSA-hp3x-79wr-rx66(-,high)",
-   "GHSA-r6hp-67wp-c7jx(-,critical)"
+   "GHSA-h9gm-855f-88jw(-,low)",
+   "GHSA-gw5v-gc33-3wg6(-,medium)",
+   "GHSA-qg99-6frq-2h5m(-,medium)",
+   "GHSA-gwq9-733j-cg85(-,high)",
+   "GHSA-qp8f-gxq7-x6h9(-,high)",
+   "GHSA-2g97-3v45-p9f4(-,high)",
+   "GHSA-g9hr-vm84-pjjr(-,high)",
+   "GHSA-qgh6-qr94-7prg(-,low)"
   ],
   "contrib_n": 20,
   "lang": {
@@ -383,11 +388,11 @@
    "Shell": 5,
    "Dart": 2
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -413,11 +418,11 @@
    "Meson": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261210",
    "release": "20261210",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }

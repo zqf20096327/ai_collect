@@ -208,11 +208,11 @@
    "Shell": 4,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -234,11 +234,11 @@
    "CSS": 7,
    "HTML": 3
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261024",
    "release": "20261024",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -264,11 +264,11 @@
    "CMake": 1,
    "HIP": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -284,11 +284,11 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -313,11 +313,11 @@
    "CSS": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -343,11 +343,11 @@
    "Shell": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -363,11 +363,11 @@
   "sec_ids": [],
   "contrib_n": 17,
   "lang": {},
-  "enriched_at": "20261204",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261204",
    "release": "20261204",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -389,22 +389,22 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "retentioneering/retentioneering-tools": {
-  "commit_7d": 2,
-  "commit_90d": 205,
+  "commit_7d": 0,
+  "commit_90d": 178,
   "rel_ver": "v5.3.0",
   "rel_pub": "2026-10-27",
-  "rel_days": 20,
-  "rel_n90": 6,
+  "rel_days": 50,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -419,10 +419,10 @@
    "Makefile": 0,
    "CSS": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -481,11 +481,11 @@
  },
  "guangxiangdebizi/FinanceMCP": {
   "commit_7d": 1,
-  "commit_90d": 31,
+  "commit_90d": 14,
   "rel_ver": "v4.11.2",
   "rel_pub": "2026-09-04",
-  "rel_days": 73,
-  "rel_n90": 5,
+  "rel_days": 103,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -498,10 +498,10 @@
    "JavaScript": 10,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -532,11 +532,11 @@
   }
  },
  "mlcommons/ck": {
-  "commit_7d": 7,
+  "commit_7d": 0,
   "commit_90d": 9,
   "rel_ver": "cmx-v4.1.4",
   "rel_pub": "2025-03-13",
-  "rel_days": 613,
+  "rel_days": 643,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -552,10 +552,10 @@
    "C": 2,
    "HTML": 2
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -642,8 +642,8 @@
   }
  },
  "NeptuneHub/AudioMuse-AI-NV-plugin": {
-  "commit_7d": 2,
-  "commit_90d": 12,
+  "commit_7d": 0,
+  "commit_90d": 11,
   "rel_ver": "v12",
   "rel_pub": "2026-11-06",
   "rel_days": 10,

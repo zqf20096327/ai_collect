@@ -150,11 +150,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -170,11 +170,11 @@
   "sec_ids": [],
   "contrib_n": 20,
   "lang": {},
-  "enriched_at": "20261215",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261215",
    "release": "20261215",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -195,11 +195,11 @@
    "CSS": 5,
    "HTML": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261103",
    "release": "20261103",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -281,11 +281,11 @@
    "JavaScript": 1,
    "Shell": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261103",
    "release": "20261103",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -294,7 +294,7 @@
   "commit_7d": 0,
   "commit_90d": 0,
   "rel_ver": "nightly",
-  "rel_pub": "2026-11-15",
+  "rel_pub": "2026-12-15",
   "rel_days": 1,
   "rel_n90": 1,
   "rel_pre": true,
@@ -310,10 +310,10 @@
    "Dockerfile": 0,
    "Just": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -379,11 +379,11 @@
   }
  },
  "kitfunso/hippo-memory": {
-  "commit_7d": 29,
-  "commit_90d": 1088,
-  "rel_ver": "v3.5.1",
-  "rel_pub": "2026-11-10",
-  "rel_days": 6,
+  "commit_7d": 51,
+  "commit_90d": 1320,
+  "rel_ver": "v3.22.2",
+  "rel_pub": "2026-12-15",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -399,22 +399,22 @@
    "Astro": 1,
    "CSS": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "Haohao-end/openagent": {
-  "commit_7d": 216,
-  "commit_90d": 782,
-  "rel_ver": "v1.1.4",
-  "rel_pub": "2026-06-15",
-  "rel_days": 154,
-  "rel_n90": 0,
+  "commit_7d": 43,
+  "commit_90d": 1148,
+  "rel_ver": "v1.2.1",
+  "rel_pub": "2026-12-11",
+  "rel_days": 5,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -429,10 +429,10 @@
    "Shell": 1,
    "HTML": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -459,10 +459,10 @@
   }
  },
  "qf-studio/pilot": {
-  "commit_7d": 83,
-  "commit_90d": 1554,
-  "rel_ver": "v2.321.1",
-  "rel_pub": "2026-11-15",
+  "commit_7d": 86,
+  "commit_90d": 1581,
+  "rel_ver": "v2.343.1",
+  "rel_pub": "2026-12-15",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -479,10 +479,10 @@
    "TypeScript": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

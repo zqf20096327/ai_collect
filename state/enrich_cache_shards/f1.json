@@ -233,11 +233,11 @@
    "C": 2,
    "CMake": 1
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261210",
    "release": "20261210",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -253,11 +253,11 @@
   "sec_ids": [],
   "contrib_n": 22,
   "lang": {},
-  "enriched_at": "20261117",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261117",
    "release": "20261117",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -283,11 +283,11 @@
    "HTML": 9,
    "SCSS": 7
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -313,11 +313,11 @@
    "Rust": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -335,21 +335,21 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "mosecorg/mosec": {
-  "commit_90d": 18,
-  "commit_7d": 0,
+  "commit_90d": 25,
+  "commit_7d": 10,
   "rel_ver": "0.9.8",
   "rel_pub": "2026-10-12",
-  "rel_days": 35,
+  "rel_days": 65,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -364,10 +364,10 @@
    "Dockerfile": 1,
    "Makefile": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

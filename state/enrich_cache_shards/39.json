@@ -274,11 +274,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261127",
    "release": "20261127",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -304,11 +304,11 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -330,11 +330,11 @@
    "SCSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261208",
    "release": "20261208",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -360,11 +360,11 @@
    "C++": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261126",
    "release": "20261126",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -384,11 +384,11 @@
    "R": 0,
    "Python": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }

@@ -150,11 +150,11 @@
    "Python": 39,
    "PowerShell": 16
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261210",
    "release": "20261210",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -174,11 +174,11 @@
    "CSS": 6,
    "JavaScript": 2
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -203,11 +203,11 @@
    "Shell": 10,
    "TypeScript": 6
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -229,11 +229,11 @@
    "Astro": 3,
    "TeX": 2
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -252,21 +252,21 @@
    "TypeScript": 85,
    "PowerShell": 15
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261210",
    "release": "20261210",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "Vincentwei1021/video-talkcraft": {
-  "commit_90d": 87,
-  "commit_7d": 4,
+  "commit_90d": 64,
+  "commit_7d": 7,
   "rel_ver": "gallery-media",
   "rel_pub": "2026-08-28",
-  "rel_days": 103,
+  "rel_days": 110,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -282,11 +282,11 @@
    "JavaScript": 3,
    "CSS": 0
   },
-  "enriched_at": "20261209",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261209",
-   "release": "20261209",
-   "security": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -305,11 +305,11 @@
    "MDX": 96,
    "JavaScript": 4
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -331,11 +331,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261215",
    "release": "20261215",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -360,11 +360,11 @@
    "Shell": 0,
    "PowerShell": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -385,11 +385,11 @@
    "kvlang": 0,
    "Shell": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -419,8 +419,8 @@
   }
  },
  "riba2534/happyclaw": {
-  "commit_90d": 1842,
-  "commit_7d": 62,
+  "commit_90d": 1913,
+  "commit_7d": 19,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -435,10 +435,10 @@
    "CSS": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -509,22 +509,22 @@
    "JavaScript": 2,
    "Shell": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "rackslab/Slurm-web": {
-  "commit_90d": 23,
-  "commit_7d": 2,
-  "rel_ver": "v7.1.0",
-  "rel_pub": "2026-11-10",
-  "rel_days": 6,
-  "rel_n90": 1,
+  "commit_90d": 213,
+  "commit_7d": 0,
+  "rel_ver": "v8.0.0",
+  "rel_pub": "2026-12-08",
+  "rel_days": 8,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -539,10 +539,10 @@
    "Jinja": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

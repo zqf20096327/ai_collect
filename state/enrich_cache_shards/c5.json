@@ -185,11 +185,11 @@
    "Shell": 0,
    "HTML": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -215,11 +215,11 @@
    "CSS": 3,
    "Shell": 0
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261210",
    "release": "20261210",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -242,11 +242,11 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -272,11 +272,11 @@
    "HTML": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261201",
    "release": "20261201",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -301,11 +301,11 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -331,11 +331,11 @@
    "CSS": 0,
    "C": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261027",
    "release": "20261027",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -355,11 +355,11 @@
    "HTML": 4,
    "PLpgSQL": 2
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261215",
    "release": "20261215",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -381,11 +381,11 @@
    "PowerShell": 6,
    "Python": 3
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261112",
    "release": "20261112",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -404,11 +404,11 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -434,22 +434,22 @@
    "C": 0,
    "Shell": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "BryceWG/BiBi-Keyboard": {
-  "commit_7d": 14,
-  "commit_90d": 212,
-  "rel_ver": "v4.6.1",
-  "rel_pub": "2026-11-13",
-  "rel_days": 3,
-  "rel_n90": 11,
+  "commit_7d": 4,
+  "commit_90d": 153,
+  "rel_ver": "v4.7.1",
+  "rel_pub": "2026-12-12",
+  "rel_days": 4,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -462,22 +462,22 @@
    "Java": 0,
    "AIDL": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "scverse/anndata": {
-  "commit_7d": 3,
-  "commit_90d": 62,
-  "rel_ver": "0.13.4",
-  "rel_pub": "2026-09-18",
-  "rel_days": 59,
-  "rel_n90": 2,
+  "commit_7d": 9,
+  "commit_90d": 77,
+  "rel_ver": "0.14.0",
+  "rel_pub": "2026-12-04",
+  "rel_days": 12,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -488,10 +488,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -570,8 +570,8 @@
   }
  },
  "MMMU-Benchmark/MMMU": {
-  "commit_7d": 1,
-  "commit_90d": 2,
+  "commit_7d": 2,
+  "commit_90d": 4,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -584,22 +584,22 @@
    "HTML": 8,
    "Shell": 4
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "intel/llm-scaler": {
-  "commit_7d": 6,
-  "commit_90d": 68,
+  "commit_7d": 0,
+  "commit_90d": 43,
   "rel_ver": "vllm-1.5",
   "rel_pub": "2026-10-16",
-  "rel_days": 31,
-  "rel_n90": 3,
+  "rel_days": 61,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -614,10 +614,10 @@
    "Dockerfile": 2,
    "C": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

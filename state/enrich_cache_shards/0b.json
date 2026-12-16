@@ -295,11 +295,11 @@
    "Astro": 1,
    "Rust": 1
   },
-  "enriched_at": "20261209",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261209",
    "release": "20261209",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -325,11 +325,11 @@
    "Shell": 0,
    "TypeScript": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -355,11 +355,11 @@
    "Shell": 2,
    "Dockerfile": 0
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261213",
    "release": "20261213",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -377,11 +377,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261205",
    "release": "20261205",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -407,11 +407,11 @@
    "HTML": 2,
    "Dockerfile": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -4759,11 +4759,11 @@
   }
  },
  "nace-ai/kapitsa": {
-  "commit_90d": 1496,
-  "commit_7d": 40,
+  "commit_90d": 1500,
+  "commit_7d": 4,
   "rel_ver": "v0.2.45",
   "rel_pub": "2026-12-07",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4779,10 +4779,10 @@
    "Shell": 2,
    "Objective-C++": 2
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261209",
-   "release": "20261209",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261210",
    "contrib": "20261109",
    "lang": "20261109"

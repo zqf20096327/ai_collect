@@ -332,10 +332,12 @@
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 4,
+  "sec_n": 6,
   "sec_worst": null,
-  "sec_last": "2026-10-16",
+  "sec_last": "2026-11-27",
   "sec_ids": [
+   "GHSA-h2gp-f5c5-7464(-,medium)",
+   "GHSA-c5c9-93r2-gcjf(-,medium)",
    "GHSA-7q44-75hx-2x3h(-,medium)",
    "GHSA-6ffw-f7m6-gpxj(-,medium)",
    "GHSA-h668-6x6g-f8r5(CVE-2026-55832,medium)",
@@ -349,11 +351,11 @@
    "Jinja": 3,
    "Cuda": 2
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -376,11 +378,11 @@
    "Python": 100,
    "Batchfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -432,11 +434,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -455,11 +457,11 @@
    "Python": 100,
    "Jinja": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -485,11 +487,11 @@
    "Rust": 0,
    "CSS": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -515,11 +517,11 @@
    "JavaScript": 1,
    "HTML": 1
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261211",
    "release": "20261211",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -542,11 +544,11 @@
    "Kotlin": 100,
    "AIDL": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261024",
    "release": "20261024",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -580,8 +582,8 @@
   }
  },
  "open-webui/docs": {
-  "commit_7d": 39,
-  "commit_90d": 690,
+  "commit_7d": 14,
+  "commit_90d": 1126,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -595,10 +597,10 @@
    "TypeScript": 20,
    "Python": 19
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -635,12 +637,12 @@
   }
  },
  "daggerhashimoto/openclaw-nerve": {
-  "commit_7d": 11,
-  "commit_90d": 18,
-  "rel_ver": "v1.5.4",
-  "rel_pub": "2026-10-06",
-  "rel_days": 41,
-  "rel_n90": 1,
+  "commit_7d": 93,
+  "commit_90d": 601,
+  "rel_ver": "v1.6.0",
+  "rel_pub": "2026-11-23",
+  "rel_days": 23,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -655,10 +657,10 @@
    "JavaScript": 0,
    "HTML": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

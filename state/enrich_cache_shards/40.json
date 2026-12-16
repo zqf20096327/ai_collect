@@ -140,11 +140,11 @@
   }
  },
  "nextlevelbuilder/goclaw": {
-  "commit_7d": 45,
-  "commit_90d": 118,
-  "rel_ver": "v3.15.0-beta.290",
-  "rel_pub": "2026-12-09",
-  "rel_days": 0,
+  "commit_7d": 42,
+  "commit_90d": 158,
+  "rel_ver": "v3.15.0-beta.326",
+  "rel_pub": "2026-12-15",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -160,10 +160,10 @@
    "HTML": 0,
    "PLpgSQL": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261209",
-   "release": "20261209",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -190,11 +190,11 @@
    "JavaScript": 10,
    "Shell": 4
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261116",
    "release": "20261116",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -219,11 +219,11 @@
    "Starlark": 1,
    "Shell": 1
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261210",
    "release": "20261210",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -279,11 +279,11 @@
    "HTML": 3,
    "SCSS": 2
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -306,11 +306,11 @@
    "Shell": 83,
    "PowerShell": 17
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261030",
    "release": "20261030",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -336,11 +336,11 @@
    "PowerShell": 0,
    "HTML": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -356,11 +356,11 @@
   "sec_ids": [],
   "contrib_n": 14,
   "lang": {},
-  "enriched_at": "20261215",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261215",
    "release": "20261215",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -376,11 +376,11 @@
   "sec_ids": [],
   "contrib_n": 5,
   "lang": {},
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -402,11 +402,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -472,11 +472,11 @@
   }
  },
  "pion/mediadevices": {
-  "commit_7d": 0,
-  "commit_90d": 23,
+  "commit_7d": 2,
+  "commit_90d": 24,
   "rel_ver": "v0.10.1",
   "rel_pub": "2026-10-12",
-  "rel_days": 35,
+  "rel_days": 65,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -492,10 +492,10 @@
    "Objective-C": 2,
    "Makefile": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4503,10 +4503,10 @@
  },
  "datalab-to/marker": {
   "commit_90d": 60,
-  "commit_7d": 10,
+  "commit_7d": 1,
   "rel_ver": "v2.2.1",
   "rel_pub": "2026-12-07",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -4519,10 +4519,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261209",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261209",
-   "release": "20261209",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261118",
    "contrib": "20261118",
    "lang": "20261118"

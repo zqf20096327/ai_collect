@@ -138,11 +138,11 @@
   }
  },
  "modelscope/FunClip": {
-  "commit_7d": 13,
-  "commit_90d": 57,
+  "commit_7d": 4,
+  "commit_90d": 51,
   "rel_ver": "v2.2.1",
   "rel_pub": "2026-09-01",
-  "rel_days": 99,
+  "rel_days": 106,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -155,10 +155,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261209",
-   "release": "20261209",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -284,11 +284,11 @@
    "Python": 77,
    "Shell": 23
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -314,11 +314,11 @@
    "TypeScript": 3,
    "Mustache": 1
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -344,11 +344,11 @@
    "Go Template": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -374,11 +374,11 @@
    "JavaScript": 0,
    "C++": 0
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261213",
    "release": "20261213",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -398,11 +398,11 @@
    "JavaScript": 22,
    "Python": 8
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -425,11 +425,11 @@
    "Jinja": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }

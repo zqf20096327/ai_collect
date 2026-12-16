@@ -304,11 +304,11 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -334,11 +334,11 @@
    "Svelte": 0,
    "Shell": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -361,11 +361,11 @@
    "Python": 99,
    "Makefile": 1
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -379,18 +379,18 @@
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 18,
+  "sec_n": 19,
   "sec_worst": "critical",
-  "sec_last": "2026-11-10",
+  "sec_last": "2026-12-01",
   "sec_ids": [
+   "GHSA-vv7v-wc9h-fm6f(-,high)",
    "GHSA-f7xp-798c-mghg(-,high)",
    "GHSA-33vh-h489-26cq(-,medium)",
    "GHSA-jv5c-wm2x-qxj6(-,low)",
    "GHSA-w845-x732-gj6p(-,low)",
    "GHSA-v789-xg97-vg68(-,low)",
    "GHSA-m4cr-86fc-6jx9(-,low)",
-   "GHSA-6g8h-x538-6fvj(-,low)",
-   "GHSA-pmjr-23rr-w3qh(-,high)"
+   "GHSA-6g8h-x538-6fvj(-,low)"
   ],
   "contrib_n": 39,
   "lang": {
@@ -400,11 +400,11 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -422,11 +422,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -452,21 +452,21 @@
    "Python": 3,
    "Cuda": 2
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "aws-samples/bedrock-chat": {
-  "commit_90d": 36,
-  "commit_7d": 8,
+  "commit_90d": 35,
+  "commit_7d": 0,
   "rel_ver": "v3.18.0",
   "rel_pub": "2026-10-19",
-  "rel_days": 51,
+  "rel_days": 58,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -482,11 +482,11 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261209",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261209",
-   "release": "20261209",
-   "security": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -509,11 +509,11 @@
    "Python": 100,
    "Makefile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261116",
    "release": "20261116",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -539,11 +539,11 @@
    "JavaScript": 8,
    "Rust": 4
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -559,11 +559,11 @@
   "sec_ids": [],
   "contrib_n": 41,
   "lang": {},
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -581,11 +581,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -606,11 +606,11 @@
    "Shell": 0,
    "Cython": 0
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261208",
    "release": "20261208",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -629,11 +629,11 @@
    "Python": 95,
    "Jupyter Notebook": 5
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -796,12 +796,12 @@
   }
  },
  "NVIDIA/nvshmem": {
-  "commit_90d": 525,
-  "commit_7d": 161,
-  "rel_ver": "v3.8.0-0",
-  "rel_pub": "2026-09-22",
-  "rel_days": 55,
-  "rel_n90": 1,
+  "commit_90d": 353,
+  "commit_7d": 0,
+  "rel_ver": "v3.9.1-0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 9,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -816,17 +816,17 @@
    "Cython": 10,
    "C": 8
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "microsoft/DebugMCP": {
-  "commit_90d": 65,
+  "commit_90d": 28,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -839,10 +839,10 @@
    "TypeScript": 99,
    "JavaScript": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

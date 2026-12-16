@@ -95,11 +95,11 @@
    "Go Template": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -118,11 +118,11 @@
    "Python": 98,
    "JavaScript": 2
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261208",
    "release": "20261208",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -145,11 +145,11 @@
    "TypeScript": 98,
    "JavaScript": 2
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261205",
    "release": "20261205",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -175,11 +175,11 @@
    "C": 6,
    "CMake": 3
   },
-  "enriched_at": "20261125",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261125",
    "release": "20261125",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -205,11 +205,11 @@
    "HTML": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261208",
    "release": "20261208",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -233,11 +233,11 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261104",
    "release": "20261104",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -263,11 +263,11 @@
    "CSS": 3,
    "JavaScript": 3
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261213",
    "release": "20261213",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -289,11 +289,11 @@
   "lang": {
    "Java": 100
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261215",
    "release": "20261215",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -309,21 +309,21 @@
   "sec_ids": [],
   "contrib_n": 24,
   "lang": {},
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "huggingface/dataset-viewer": {
-  "commit_90d": 53,
-  "commit_7d": 1,
+  "commit_90d": 181,
+  "commit_7d": 7,
   "rel_ver": "0.21.0",
   "rel_pub": "2023-02-14",
-  "rel_days": 1371,
+  "rel_days": 1401,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -339,10 +339,10 @@
    "Makefile": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -376,11 +376,11 @@
   }
  },
  "Hash-Studios/Prism": {
-  "commit_90d": 3024,
-  "commit_7d": 278,
-  "rel_ver": "v3.30.0+375",
-  "rel_pub": "2026-11-14",
-  "rel_days": 2,
+  "commit_90d": 3495,
+  "commit_7d": 301,
+  "rel_ver": "v3.39.0+385",
+  "rel_pub": "2026-12-15",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -396,10 +396,10 @@
    "Swift": 2,
    "JavaScript": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

@@ -334,11 +334,11 @@
    "Swift": 5,
    "CSS": 2
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -357,11 +357,11 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -403,11 +403,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -423,11 +423,11 @@
   "sec_ids": [],
   "contrib_n": 16,
   "lang": {},
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -514,10 +514,10 @@
   }
  },
  "hatayama/unity-cli-loop": {
-  "commit_7d": 65,
-  "commit_90d": 696,
-  "rel_ver": "v3.33.0",
-  "rel_pub": "2026-11-16",
+  "commit_7d": 86,
+  "commit_90d": 559,
+  "rel_ver": "v3.39.14",
+  "rel_pub": "2026-12-16",
   "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
@@ -534,10 +534,10 @@
    "PowerShell": 1,
    "Python": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -545,7 +545,7 @@
  },
  "UNLINEARITY/CLI-WeChat-Bridge": {
   "commit_7d": 1,
-  "commit_90d": 158,
+  "commit_90d": 102,
   "rel_ver": "1.4.1",
   "rel_pub": "2026-10-20",
   "rel_days": 27,

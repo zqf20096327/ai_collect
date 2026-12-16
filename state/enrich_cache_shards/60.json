@@ -218,11 +218,11 @@
    "C#": 6,
    "TypeScript": 5
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -241,11 +241,11 @@
    "Python": 98,
    "Shell": 2
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -301,11 +301,11 @@
    "HTML": 2,
    "Dockerfile": 1
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -328,11 +328,11 @@
    "Python": 74,
    "JavaScript": 26
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -381,11 +381,11 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261031",
    "release": "20261031",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -403,11 +403,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -439,12 +439,12 @@
   }
  },
  "nextcloud/recognize": {
-  "commit_90d": 106,
-  "commit_7d": 15,
-  "rel_ver": "v13.2.0",
-  "rel_pub": "2026-11-03",
-  "rel_days": 13,
-  "rel_n90": 5,
+  "commit_90d": 119,
+  "commit_7d": 18,
+  "rel_ver": "v13.2.1",
+  "rel_pub": "2026-11-23",
+  "rel_days": 23,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -458,10 +458,10 @@
    "Vue": 6,
    "Makefile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -518,11 +518,11 @@
   }
  },
  "useLexora/Lexora": {
-  "commit_90d": 633,
-  "commit_7d": 30,
-  "rel_ver": "v0.22.0",
-  "rel_pub": "2026-11-13",
-  "rel_days": 3,
+  "commit_90d": 572,
+  "commit_7d": 34,
+  "rel_ver": "v0.26.1",
+  "rel_pub": "2026-12-15",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -538,10 +538,10 @@
    "JavaScript": 4,
    "SCSS": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

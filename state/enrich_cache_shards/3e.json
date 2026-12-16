@@ -230,11 +230,11 @@
   "sec_ids": [],
   "contrib_n": 55,
   "lang": {},
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -260,21 +260,21 @@
    "Dockerfile": 0,
    "Mako": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "liliu-z/stashbase": {
-  "commit_90d": 918,
-  "commit_7d": 131,
-  "rel_ver": "v2.19.8",
-  "rel_pub": "2026-12-08",
-  "rel_days": 1,
+  "commit_90d": 1036,
+  "commit_7d": 246,
+  "rel_ver": "v2.22.4",
+  "rel_pub": "2026-12-16",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -290,11 +290,11 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261209",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261209",
-   "release": "20261209",
-   "security": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -319,22 +319,22 @@
    "Python": 17,
    "CSS": 4
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "AQBot-Desktop/AQBot": {
-  "commit_90d": 182,
+  "commit_90d": 73,
   "commit_7d": 0,
-  "rel_ver": "v0.0.165",
-  "rel_pub": "2026-10-26",
-  "rel_days": 21,
-  "rel_n90": 12,
+  "rel_ver": "v0.0.167",
+  "rel_pub": "2026-11-30",
+  "rel_days": 16,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -349,22 +349,22 @@
    "CSS": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "liveloveapp/hashbrown": {
-  "commit_90d": 357,
-  "commit_7d": 0,
-  "rel_ver": "v0.8.3",
-  "rel_pub": "2026-10-26",
-  "rel_days": 21,
-  "rel_n90": 5,
+  "commit_90d": 325,
+  "commit_7d": 8,
+  "rel_ver": "v0.9.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 1,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -378,10 +378,10 @@
    "CSS": 2,
    "HTML": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -469,13 +469,13 @@
   }
  },
  "EvotecIT/OfficeIMO": {
-  "commit_90d": 9885,
-  "commit_7d": 1661,
-  "rel_ver": "OfficeIMO-v3.6.1",
-  "rel_pub": "2026-11-10",
-  "rel_days": 6,
+  "commit_90d": 15535,
+  "commit_7d": 1903,
+  "rel_ver": "showcase-pdf-tagged-tables",
+  "rel_pub": "2026-11-25",
+  "rel_days": 21,
   "rel_n90": 12,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -489,10 +489,10 @@
    "PowerShell": 1,
    "Python": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

@@ -263,11 +263,11 @@
    "Shell": 2,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -281,10 +281,11 @@
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 2,
-  "sec_worst": "high",
-  "sec_last": "2026-10-30",
+  "sec_n": 3,
+  "sec_worst": "critical",
+  "sec_last": "2026-11-23",
   "sec_ids": [
+   "GHSA-h3wg-3xfc-p3hh(-,critical)",
    "GHSA-5j72-ffcm-fw55(-,high)",
    "GHSA-c5r6-m4mr-8q5j(CVE-2026-49856,medium)"
   ],
@@ -296,11 +297,11 @@
    "Python": 0,
    "AppleScript": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -314,10 +315,13 @@
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 0,
-  "sec_worst": null,
-  "sec_last": null,
-  "sec_ids": [],
+  "sec_n": 2,
+  "sec_worst": "low",
+  "sec_last": "2026-11-28",
+  "sec_ids": [
+   "GHSA-hp3r-v9ww-x9rq(-,low)",
+   "GHSA-64h2-72vp-rh82(-,low)"
+  ],
   "contrib_n": 4,
   "lang": {
    "C++": 87,
@@ -326,11 +330,11 @@
    "Python": 3,
    "CMake": 2
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -350,11 +354,11 @@
    "JavaScript": 46,
    "Shell": 1
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261210",
    "release": "20261210",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -370,11 +374,11 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }

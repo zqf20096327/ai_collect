@@ -182,11 +182,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -212,11 +212,11 @@
    "Dockerfile": 1,
    "Go Template": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -240,11 +240,11 @@
    "Makefile": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -306,12 +306,12 @@
   }
  },
  "widget-js/widgets": {
-  "commit_90d": 11,
-  "commit_7d": 3,
+  "commit_90d": 6,
+  "commit_7d": 0,
   "rel_ver": "26.11.9",
   "rel_pub": "2026-11-09",
-  "rel_days": 7,
-  "rel_n90": 6,
+  "rel_days": 37,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -325,22 +325,22 @@
    "HTML": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "wshobson/maverick-mcp": {
-  "commit_90d": 98,
-  "commit_7d": 0,
+  "commit_90d": 67,
+  "commit_7d": 9,
   "rel_ver": "v1.2.1",
   "rel_pub": "2026-10-17",
-  "rel_days": 30,
-  "rel_n90": 3,
+  "rel_days": 60,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -354,10 +354,10 @@
    "Makefile": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -365,11 +365,11 @@
  },
  "RobotecAI/rai": {
   "commit_90d": 18,
-  "commit_7d": 2,
+  "commit_7d": 0,
   "rel_ver": "2.12.4",
   "rel_pub": "2026-09-08",
-  "rel_days": 69,
-  "rel_n90": 4,
+  "rel_days": 99,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -383,10 +383,10 @@
    "Dockerfile": 0,
    "Jinja": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

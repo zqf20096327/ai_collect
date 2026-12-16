@@ -142,11 +142,11 @@
    "CSS": 12,
    "Python": 9
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -171,11 +171,11 @@
    "PowerShell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261215",
    "release": "20261215",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -193,11 +193,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -223,11 +223,11 @@
    "Jupyter Notebook": 0,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261215",
    "release": "20261215",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -252,11 +252,11 @@
    "Dockerfile": 0,
    "RenderScript": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -282,11 +282,11 @@
    "HTML": 0,
    "Python": 0
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261203",
    "release": "20261203",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -308,11 +308,11 @@
    "PowerShell": 2,
    "HTML": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   },
@@ -364,11 +364,11 @@
    "JavaScript": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -418,11 +418,11 @@
   }
  },
  "google/ml-compiler-opt": {
-  "commit_90d": 23,
-  "commit_7d": 2,
+  "commit_90d": 22,
+  "commit_7d": 0,
   "rel_ver": "inlining-Oz-v1.2",
   "rel_pub": "2025-04-08",
-  "rel_days": 587,
+  "rel_days": 617,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -436,21 +436,21 @@
    "Shell": 2,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "Waikato/moa": {
-  "commit_90d": 8,
+  "commit_90d": 10,
   "commit_7d": 0,
   "rel_ver": "2024.07.0",
   "rel_pub": "2024-07-18",
-  "rel_days": 851,
+  "rel_days": 881,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -466,10 +466,10 @@
    "Dockerfile": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

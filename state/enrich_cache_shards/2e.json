@@ -125,21 +125,23 @@
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 1,
+  "sec_n": 3,
   "sec_worst": "low",
-  "sec_last": "2025-10-02",
+  "sec_last": "2026-11-30",
   "sec_ids": [
+   "GHSA-mwp2-gfww-48fq(-,medium)",
+   "GHSA-p29c-qjxj-wfp2(-,medium)",
    "GHSA-6px8-mr29-cj4r(CVE-2025-61677,low)"
   ],
   "contrib_n": 33,
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261212",
    "release": "20261212",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -155,11 +157,11 @@
   "sec_ids": [],
   "contrib_n": 23,
   "lang": {},
-  "enriched_at": "20261215",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261215",
    "release": "20261215",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -185,11 +187,11 @@
    "CSS": 2,
    "EJS": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261215",
    "release": "20261215",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -210,11 +212,11 @@
    "TypeScript": 4,
    "HTML": 2
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261124",
    "release": "20261124",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -236,11 +238,11 @@
    "Jupyter Notebook": 1,
    "Shell": 1
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261202",
    "release": "20261202",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -268,11 +270,11 @@
    "PowerShell": 0,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261215",
    "release": "20261215",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -294,11 +296,11 @@
    "MATLAB": 0,
    "TSQL": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -323,11 +325,11 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -349,11 +351,11 @@
    "Shell": 3,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -377,11 +379,11 @@
    "TeX": 32,
    "JavaScript": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261017",
    "release": "20261017",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -403,11 +405,11 @@
    "PowerShell": 2,
    "Dockerfile": 0
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261210",
    "release": "20261210",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -427,11 +429,11 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
    "commit": "20261116",
    "release": "20261116",
-   "security": "20261116",
+   "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -491,12 +493,12 @@
   }
  },
  "aimeos/pagible": {
-  "commit_7d": 5,
-  "commit_90d": 313,
-  "rel_ver": "0.13.2",
-  "rel_pub": "2026-10-12",
-  "rel_days": 35,
-  "rel_n90": 5,
+  "commit_7d": 35,
+  "commit_90d": 299,
+  "rel_ver": "0.14.0",
+  "rel_pub": "2026-12-03",
+  "rel_days": 13,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 3,
@@ -515,10 +517,10 @@
    "Vue": 6,
    "Blade": 6
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
