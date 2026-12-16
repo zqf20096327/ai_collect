@@ -1361,7 +1361,7 @@
  "lanl/hippynn": {
   "rel_ver": "hippynn-0.1.3",
   "rel_pub": "2025-06-16",
-  "rel_days": 490,
+  "rel_days": 548,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1373,13 +1373,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261216",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261216"
+  },
+  "commit_90d": 9,
+  "commit_7d": 1
  },
  "fal-ai-community/genmedia-cli": {
   "rel_ver": "v0.7.0",
@@ -5762,6 +5765,33 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "gpuvortex/gpuvortex": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-08",
+  "rel_days": 8,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 60,
+   "TypeScript": 36,
+   "CSS": 2,
+   "Makefile": 1,
+   "Dockerfile": 1
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
   }
  }
 }

@@ -449,7 +449,7 @@
   }
  },
  "BoardUI/boardui": {
-  "commit_90d": 50,
+  "commit_90d": 7,
   "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
@@ -465,8 +465,8 @@
   },
   "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5414,6 +5414,33 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "QuocHuannn/some-uiux": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 2,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 99,
+   "JavaScript": 0,
+   "MDX": 0,
+   "Shell": 0,
+   "CSS": 0
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
   }
  }
 }

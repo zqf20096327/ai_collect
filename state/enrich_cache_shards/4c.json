@@ -451,11 +451,11 @@
   }
  },
  "IBM/aihwkit": {
-  "commit_7d": 0,
-  "commit_90d": 44,
+  "commit_7d": 2,
+  "commit_90d": 46,
   "rel_ver": "v1.2.0",
   "rel_pub": "2026-10-21",
-  "rel_days": 26,
+  "rel_days": 56,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -471,10 +471,10 @@
    "Cuda": 12,
    "CMake": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5530,6 +5530,32 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "hali886/DG-LAB_Studio": {
+  "rel_ver": "v0.2.5",
+  "rel_pub": "2026-12-05",
+  "rel_days": 11,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 73,
+   "JavaScript": 13,
+   "HTML": 8,
+   "CSS": 6
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
   }
  }
 }

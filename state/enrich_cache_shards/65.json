@@ -588,8 +588,8 @@
   }
  },
  "TangleML/tangle": {
-  "commit_90d": 75,
-  "commit_7d": 29,
+  "commit_90d": 83,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -602,10 +602,10 @@
    "Batchfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

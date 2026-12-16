@@ -557,7 +557,7 @@
   "commit_90d": 50,
   "rel_ver": "v0.10.0",
   "rel_pub": "2026-07-22",
-  "rel_days": 117,
+  "rel_days": 147,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -573,22 +573,22 @@
    "CMake": 1,
    "Shell": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "thiswillbeyourgithub/wdoc": {
-  "commit_7d": 0,
-  "commit_90d": 16,
+  "commit_7d": 2,
+  "commit_90d": 11,
   "rel_ver": "5.2.2",
   "rel_pub": "2026-08-24",
-  "rel_days": 84,
-  "rel_n90": 1,
+  "rel_days": 114,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -600,10 +600,10 @@
    "Python": 96,
    "Shell": 4
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5839,6 +5839,49 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "microsoft/DIRA": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 6,
+  "lang": {
+   "Python": 100,
+   "Makefile": 0
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
+  }
+ },
+ "GrafeoDB/grafeo-memory": {
+  "rel_ver": "v0.4.1",
+  "rel_pub": "2026-11-16",
+  "rel_days": 30,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
   }
  }
 }

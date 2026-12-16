@@ -621,10 +621,10 @@
   }
  },
  "BlockRunAI/Franklin": {
-  "commit_7d": 5,
-  "commit_90d": 227,
-  "rel_ver": "v3.49.29",
-  "rel_pub": "2026-11-14",
+  "commit_7d": 34,
+  "commit_90d": 222,
+  "rel_ver": "v3.49.47",
+  "rel_pub": "2026-12-14",
   "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
@@ -643,10 +643,10 @@
    "Shell": 0,
    "HTML": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

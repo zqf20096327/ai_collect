@@ -5689,5 +5689,80 @@
    "contrib": "20261215",
    "lang": "20261215"
   }
+ },
+ "ming1091/Flint": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 92,
+   "CSS": 5,
+   "JavaScript": 2,
+   "Shell": 1,
+   "HTML": 0
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
+  }
+ },
+ "BTekV4/comfyui-imagine": {
+  "rel_ver": "v0.4.1",
+  "rel_pub": "2026-11-21",
+  "rel_days": 25,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 84,
+   "CSS": 7,
+   "JavaScript": 4,
+   "Shell": 2,
+   "Python": 1
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
+  }
+ },
+ "yjh051108/dsh-advisor": {
+  "rel_ver": "v1.1.6",
+  "rel_pub": "2026-12-16",
+  "rel_days": 0,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 91,
+   "TypeScript": 6,
+   "HTML": 3
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
+  }
  }
 }

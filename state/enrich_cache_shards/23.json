@@ -598,11 +598,11 @@
   }
  },
  "ertugrulakben/cashclaw": {
-  "commit_7d": 0,
-  "commit_90d": 2,
+  "commit_7d": 1,
+  "commit_90d": 3,
   "rel_ver": "v1.7.0",
   "rel_pub": "2026-05-19",
-  "rel_days": 152,
+  "rel_days": 211,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -616,10 +616,10 @@
    "CSS": 6,
    "HTML": 4
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4979,6 +4979,29 @@
    "security": "20261214",
    "contrib": "20261214",
    "lang": "20261214"
+  }
+ },
+ "zhengzhentao86/doubao-reverse-video-prompt": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 6,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
   }
  }
 }

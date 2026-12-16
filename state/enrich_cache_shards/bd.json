@@ -555,11 +555,11 @@
   }
  },
  "AltimateAI/vscode-dbt-power-user": {
-  "commit_90d": 57,
-  "commit_7d": 17,
-  "rel_ver": "0.69.0",
-  "rel_pub": "2026-11-13",
-  "rel_days": 3,
+  "commit_90d": 117,
+  "commit_7d": 16,
+  "rel_ver": "0.73.0",
+  "rel_pub": "2026-12-09",
+  "rel_days": 7,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -575,10 +575,10 @@
    "SCSS": 2,
    "HTML": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

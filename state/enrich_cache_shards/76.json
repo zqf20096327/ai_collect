@@ -4865,5 +4865,77 @@
    "contrib": "20261215",
    "lang": "20261215"
   }
+ },
+ "R-GOPIRAM/Campusiq": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 90,
+   "JavaScript": 10
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
+  }
+ },
+ "T-AI-Labs/awesome-agents": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 6,
+  "lang": {
+   "JavaScript": 76,
+   "CSS": 19,
+   "HTML": 5
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
+  }
+ },
+ "Topurrra/vkllm": {
+  "rel_ver": "v1.7.3",
+  "rel_pub": "2026-12-14",
+  "rel_days": 2,
+  "rel_n90": 11,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C": 86,
+   "Python": 12,
+   "C++": 1,
+   "Shell": 1,
+   "GLSL": 0
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
+  }
  }
 }

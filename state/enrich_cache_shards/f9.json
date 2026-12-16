@@ -564,11 +564,11 @@
   }
  },
  "itbench-hub/ITBench": {
-  "commit_90d": 307,
-  "commit_7d": 41,
+  "commit_90d": 419,
+  "commit_7d": 50,
   "rel_ver": "v1.4.1",
   "rel_pub": "2026-01-13",
-  "rel_days": 307,
+  "rel_days": 337,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -584,10 +584,10 @@
    "Makefile": 8,
    "Dockerfile": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5369,6 +5369,29 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "caelangleason-spec/Privacy-Preserving-Control-Plane": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Java": 59,
+   "Go": 22,
+   "Python": 10,
+   "Shell": 6,
+   "JavaScript": 2
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
   }
  }
 }

@@ -380,10 +380,10 @@
    "Shell": 4,
    "Makefile": 1
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4924,11 +4924,11 @@
   }
  },
  "GAIK-project/gaik-toolkit": {
-  "commit_90d": 668,
-  "commit_7d": 338,
-  "rel_ver": "v0.10.0",
-  "rel_pub": "2026-11-16",
-  "rel_days": 0,
+  "commit_90d": 3257,
+  "commit_7d": 34,
+  "rel_ver": "v0.15.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4944,10 +4944,10 @@
    "Go Template": 1,
    "Batchfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261116",
    "contrib": "20261116",
    "lang": "20261116"
@@ -5656,6 +5656,52 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "MSkill1/zynkbot": {
+  "rel_ver": "v0.9.7-beta2",
+  "rel_pub": "2026-12-04",
+  "rel_days": 12,
+  "rel_n90": 6,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 54,
+   "JavaScript": 25,
+   "Kotlin": 12,
+   "CSS": 3,
+   "Python": 3
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
+  }
+ },
+ "discry-ai/discry-index": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "JavaScript": 100
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
   }
  }
 }

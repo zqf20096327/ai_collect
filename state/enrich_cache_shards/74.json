@@ -849,12 +849,12 @@
   }
  },
  "cnighswonger/claude-code-cache-fix": {
-  "commit_90d": 46,
+  "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": "v4.4.0-beta.0",
   "rel_pub": "2026-08-07",
-  "rel_days": 72,
-  "rel_n90": 1,
+  "rel_days": 131,
+  "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 1,
@@ -871,10 +871,10 @@
    "Dockerfile": 0,
    "C": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5368,13 +5368,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261214",
+  "enriched_at": "20261216",
   "dim_ts": {
    "release": "20261214",
    "security": "20261214",
    "contrib": "20261214",
-   "lang": "20261214"
-  }
+   "lang": "20261214",
+   "commit": "20261216"
+  },
+  "commit_90d": 17,
+  "commit_7d": 17
  },
  "jindongwang/transferlearning": {
   "commit_90d": 2,
@@ -5448,6 +5451,58 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "PrashnaLabs/aether": {
+  "rel_ver": "alpha-0.1.2",
+  "rel_pub": "2026-12-13",
+  "rel_days": 3,
+  "rel_n90": 3,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Rust": 99,
+   "Python": 1,
+   "Shell": 0,
+   "TypeScript": 0,
+   "Makefile": 0
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
+  }
+ },
+ "yueyinmin/QingJi-Android": {
+  "rel_ver": "v1.5.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 3,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Kotlin": 98,
+   "Python": 2,
+   "Shell": 0
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
   }
  }
 }

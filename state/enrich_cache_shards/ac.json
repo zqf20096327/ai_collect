@@ -4504,16 +4504,16 @@
    "C": 0,
    "Shell": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261216",
   "dim_ts": {
    "release": "20261211",
    "security": "20261111",
    "contrib": "20261111",
    "lang": "20261111",
-   "commit": "20261112"
+   "commit": "20261216"
   },
-  "commit_90d": 2,
-  "commit_7d": 2,
+  "commit_90d": 5,
+  "commit_7d": 1,
   "rel_pub": "2026-12-09",
   "rel_days": 2,
   "rel_n90": 4,
@@ -5218,6 +5218,27 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "hexsyro/late-delivery-batch-predictor": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Jupyter Notebook": 79,
+   "Python": 20,
+   "Shell": 0
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
   }
  }
 }

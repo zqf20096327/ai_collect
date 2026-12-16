@@ -539,9 +539,9 @@
   }
  },
  "kydlikebtc/awesome-jev": {
-  "commit_7d": 42,
-  "commit_90d": 461,
-  "rel_ver": "catalog-2026-10",
+  "commit_7d": 34,
+  "commit_90d": 604,
+  "rel_ver": "catalog-2026-11",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -554,17 +554,17 @@
    "JavaScript": 2,
    "CSS": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
   },
-  "rel_pub": "2026-11-01",
-  "rel_days": 15,
-  "rel_n90": 1,
+  "rel_pub": "2026-12-02",
+  "rel_days": 14,
+  "rel_n90": 2,
   "rel_pre": false
  },
  "X-DataInitiative/tick": {
@@ -5416,6 +5416,60 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "AKDworks/Synapane": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 84,
+   "CSS": 15,
+   "JavaScript": 1,
+   "HTML": 0,
+   "VBScript": 0
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
+  }
+ },
+ "turing-draw/turing": {
+  "rel_ver": "v0.2.1",
+  "rel_pub": "2026-12-10",
+  "rel_days": 6,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 78,
+   "TypeScript": 19,
+   "CSS": 3,
+   "Shell": 0,
+   "Python": 0
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
   }
  }
 }

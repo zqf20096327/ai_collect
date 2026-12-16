@@ -762,11 +762,11 @@
   }
  },
  "dappros/ethora": {
-  "commit_90d": 118,
-  "commit_7d": 6,
-  "rel_ver": "v26.11",
-  "rel_pub": "2026-11-01",
-  "rel_days": 15,
+  "commit_90d": 108,
+  "commit_7d": 1,
+  "rel_ver": "v26.12",
+  "rel_pub": "2026-12-02",
+  "rel_days": 14,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -778,10 +778,10 @@
   "lang": {
    "JavaScript": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

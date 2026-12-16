@@ -1270,10 +1270,10 @@
   }
  },
  "sky-valley/pi": {
-  "rel_ver": "v0.99.26",
-  "rel_pub": "2026-10-01",
-  "rel_days": 18,
-  "rel_n90": 6,
+  "rel_ver": "v1.10.38",
+  "rel_pub": "2026-12-12",
+  "rel_days": 4,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1287,13 +1287,16 @@
    "JavaScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261216",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261216"
+  },
+  "commit_90d": 862,
+  "commit_7d": 69
  },
  "gongnyang/deck-factory": {
   "rel_ver": "showcase-v1",
@@ -4885,6 +4888,33 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "kartikksandhu/ClipApp": {
+  "rel_ver": "v0.5.2",
+  "rel_pub": "2026-12-15",
+  "rel_days": 1,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 60,
+   "HTML": 31,
+   "JavaScript": 7,
+   "PowerShell": 1,
+   "Inno Setup": 1
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
   }
  }
 }

@@ -2043,18 +2043,18 @@
    "TypeScript": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "release": "20261205",
+   "release": "20261216",
    "security": "20261120",
    "contrib": "20261021",
    "lang": "20261021",
-   "commit": "20261205"
+   "commit": "20261216"
   },
-  "commit_90d": 490,
-  "commit_7d": 47,
+  "commit_90d": 501,
+  "commit_7d": 11,
   "rel_pub": "2026-10-26",
-  "rel_days": 40,
+  "rel_days": 51,
   "rel_n90": 1,
   "rel_pre": false
  },
@@ -4759,11 +4759,11 @@
   }
  },
  "Primordial-Order/Tianshu-harness": {
-  "commit_90d": 796,
+  "commit_90d": 721,
   "commit_7d": 0,
   "rel_ver": "v4.1.55-migration-b0eda79cd6ca9f2fc57a",
   "rel_pub": "2026-11-26",
-  "rel_days": 9,
+  "rel_days": 20,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4779,10 +4779,10 @@
    "Vue": 0,
    "C": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205"

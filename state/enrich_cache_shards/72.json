@@ -316,13 +316,13 @@
   }
  },
  "KohakuBlueleaf/LyCORIS": {
-  "commit_7d": 22,
-  "commit_90d": 49,
-  "rel_ver": "v4.1.3",
-  "rel_pub": "2026-10-19",
-  "rel_days": 5,
-  "rel_n90": 8,
-  "rel_pre": false,
+  "commit_7d": 3,
+  "commit_90d": 25,
+  "rel_ver": "v4.1.4.dev20261215222659",
+  "rel_pub": "2026-12-15",
+  "rel_days": 1,
+  "rel_n90": 6,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -334,8 +334,8 @@
   },
   "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261024",
-   "release": "20261024",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

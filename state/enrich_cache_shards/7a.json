@@ -624,11 +624,11 @@
   }
  },
  "emdgroup/baybe": {
-  "commit_90d": 433,
-  "commit_7d": 56,
+  "commit_90d": 573,
+  "commit_7d": 72,
   "rel_ver": "0.15.2",
   "rel_pub": "2026-11-13",
-  "rel_days": 3,
+  "rel_days": 33,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -640,10 +640,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -2119,9 +2119,9 @@
   }
  },
  "zinin/sketchup-mcp2": {
-  "rel_ver": "v0.4.0",
-  "rel_pub": "2026-10-20",
-  "rel_days": 0,
+  "rel_ver": "v0.5.0",
+  "rel_pub": "2026-11-20",
+  "rel_days": 26,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -2135,13 +2135,16 @@
    "Python": 25,
    "HTML": 1
   },
-  "enriched_at": "20261020",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "release": "20261020",
+   "release": "20261216",
    "security": "20261020",
    "contrib": "20261020",
-   "lang": "20261020"
-  }
+   "lang": "20261020",
+   "commit": "20261216"
+  },
+  "commit_90d": 169,
+  "commit_7d": 0
  },
  "getsynkora/synkora-ai": {
   "rel_ver": "v1.17.34",
@@ -5983,6 +5986,60 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "haqaliz/rereflect": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-10-21",
+  "rel_days": 56,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 67,
+   "TypeScript": 32,
+   "CSS": 0,
+   "Shell": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
+  }
+ },
+ "iq-stream/iq-stream": {
+  "rel_ver": "1.3.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 3,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 87,
+   "JavaScript": 11,
+   "Dockerfile": 1,
+   "Shell": 1,
+   "PHP": 0
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
   }
  }
 }

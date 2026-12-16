@@ -48,11 +48,11 @@
   }
  },
  "microsoft/unilm": {
-  "commit_7d": 0,
-  "commit_90d": 3,
+  "commit_7d": 3,
+  "commit_90d": 4,
   "rel_ver": "yoco.v0",
   "rel_pub": "2024-05-09",
-  "rel_days": 890,
+  "rel_days": 951,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -68,10 +68,10 @@
    "Cuda": 1,
    "C++": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5452,6 +5452,100 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "TTDiang2/TT_AutoManga": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-12-09",
+  "rel_days": 7,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 57,
+   "TypeScript": 36,
+   "CSS": 5,
+   "Batchfile": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
+  }
+ },
+ "derdennis1012/unofficial-samsung-food-mcp": {
+  "rel_ver": "v0.2.2",
+  "rel_pub": "2026-12-02",
+  "rel_days": 14,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "JavaScript": 92,
+   "HTML": 6,
+   "CSS": 2,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
+  }
+ },
+ "huizhi-ai/AI-Auto-Testcase": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
+  }
+ },
+ "mdyaseen28/NeoASK": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 30,
+   "CSS": 27,
+   "Python": 23,
+   "HTML": 20
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
   }
  }
 }

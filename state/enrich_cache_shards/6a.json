@@ -93,7 +93,7 @@
  },
  "steven2358/awesome-generative-ai": {
   "commit_7d": 1,
-  "commit_90d": 27,
+  "commit_90d": 14,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -102,10 +102,10 @@
   "sec_ids": [],
   "contrib_n": 189,
   "lang": {},
-  "enriched_at": "20261215",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261125",
-   "release": "20261125",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

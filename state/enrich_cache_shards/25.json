@@ -596,8 +596,8 @@
   }
  },
  "miantiao-me/aigc-weekly": {
-  "commit_90d": 8,
-  "commit_7d": 0,
+  "commit_90d": 5,
+  "commit_7d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -611,10 +611,10 @@
    "JavaScript": 6,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -625,7 +625,7 @@
   "commit_7d": 0,
   "rel_ver": "cmind-v0.1.13",
   "rel_pub": "2026-10-28",
-  "rel_days": 19,
+  "rel_days": 49,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -641,10 +641,10 @@
    "Makefile": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5713,6 +5713,29 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "Komalpreet2809/Vanta": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 74,
+   "TypeScript": 22,
+   "CSS": 3,
+   "Shell": 1,
+   "Dockerfile": 1
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
   }
  }
 }

@@ -2188,9 +2188,9 @@
   }
  },
  "hongfaqiu/strata-manager": {
-  "rel_ver": "v0.2.13",
-  "rel_pub": "2026-10-21",
-  "rel_days": 0,
+  "rel_ver": "v0.2.67",
+  "rel_pub": "2026-12-14",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2206,13 +2206,16 @@
    "CSS": 5,
    "Python": 2
   },
-  "enriched_at": "20261021",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "release": "20261021",
+   "release": "20261216",
    "security": "20261021",
    "contrib": "20261021",
-   "lang": "20261021"
-  }
+   "lang": "20261021",
+   "commit": "20261216"
+  },
+  "commit_90d": 404,
+  "commit_7d": 17
  },
  "iamngoni/gitwhisper": {
   "rel_ver": "v1.0.10",

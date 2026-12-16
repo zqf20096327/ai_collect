@@ -417,12 +417,12 @@
   }
  },
  "ome-projects/ome": {
-  "commit_7d": 6,
-  "commit_90d": 436,
-  "rel_ver": "v1.2.2",
-  "rel_pub": "2026-08-05",
-  "rel_days": 103,
-  "rel_n90": 0,
+  "commit_7d": 9,
+  "commit_90d": 317,
+  "rel_ver": "v1.3.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 9,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -437,10 +437,10 @@
    "jq": 0,
    "Rust": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5353,6 +5353,52 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "iscyy/YOLOAir": {
+  "commit_90d": 1,
+  "commit_7d": 1,
+  "rel_ver": "v1.0",
+  "rel_pub": "2022-08-26",
+  "rel_days": 1573,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "commit": "20261216",
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
+  }
+ },
+ "jcpsimmons/refusal-dimmer": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 97,
+   "Shell": 3
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
   }
  }
 }

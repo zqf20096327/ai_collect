@@ -5505,5 +5505,32 @@
    "contrib": "20261215",
    "lang": "20261215"
   }
+ },
+ "Gldywn/gatekeeper": {
+  "rel_ver": "v1.2.0",
+  "rel_pub": "2026-12-09",
+  "rel_days": 7,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 89,
+   "CSS": 5,
+   "Astro": 4,
+   "JavaScript": 2,
+   "Swift": 1
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
+  }
  }
 }

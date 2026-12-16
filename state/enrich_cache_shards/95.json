@@ -6161,10 +6161,10 @@
   }
  },
  "mistqkw/cl0udly-mobile": {
-  "rel_ver": "v0.0.2-beta-2",
-  "rel_pub": "2026-11-16",
-  "rel_days": 0,
-  "rel_n90": 6,
+  "rel_ver": "v0.0.3-beta-6",
+  "rel_pub": "2026-12-14",
+  "rel_days": 2,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -6178,9 +6178,9 @@
    "JavaScript": 1,
    "Shell": 0
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "release": "20261116",
+   "release": "20261216",
    "security": "20261116",
    "contrib": "20261116",
    "lang": "20261116",

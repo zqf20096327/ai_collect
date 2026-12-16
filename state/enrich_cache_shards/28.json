@@ -5732,5 +5732,55 @@
    "contrib": "20261215",
    "lang": "20261215"
   }
+ },
+ "rainruined/Jikimao-AI-Desktop-Pet": {
+  "rel_ver": "v0.3.8",
+  "rel_pub": "2026-12-15",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 79,
+   "TypeScript": 13,
+   "JavaScript": 6,
+   "CSS": 2,
+   "HTML": 0
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
+  }
+ },
+ "wllzhang/WebsiteGPS": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 100
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
+  }
  }
 }

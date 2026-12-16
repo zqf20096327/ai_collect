@@ -223,7 +223,7 @@
  },
  "taichengguo/LLM_MultiAgents_Survey_Papers": {
   "commit_7d": 2,
-  "commit_90d": 24,
+  "commit_90d": 26,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -234,8 +234,8 @@
   "lang": {},
   "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261207",
-   "release": "20261207",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5363,6 +5363,23 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "kzari/Ai-Manus": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
   }
  }
 }

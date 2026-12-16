@@ -5214,12 +5214,12 @@
   }
  },
  "Fzkuji/OpenProgram": {
-  "commit_90d": 2041,
-  "commit_7d": 3,
-  "rel_ver": "v1.4.0",
-  "rel_pub": "2026-11-16",
+  "commit_90d": 123,
+  "commit_7d": 14,
+  "rel_ver": "v1.15.4",
+  "rel_pub": "2026-12-16",
   "rel_days": 0,
-  "rel_n90": 9,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5234,10 +5234,10 @@
    "CSS": 2,
    "Shell": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261116",
    "contrib": "20261116",
    "lang": "20261116"

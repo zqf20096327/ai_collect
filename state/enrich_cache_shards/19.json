@@ -509,11 +509,11 @@
   }
  },
  "apocas/restai": {
-  "commit_90d": 22,
+  "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": "v6.4.1",
   "rel_pub": "2026-08-09",
-  "rel_days": 99,
+  "rel_days": 129,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -531,10 +531,10 @@
    "HTML": 0,
    "CSS": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

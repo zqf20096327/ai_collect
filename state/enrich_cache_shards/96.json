@@ -739,11 +739,11 @@
   }
  },
  "waybarrios/opencode-power-pack": {
-  "commit_90d": 27,
+  "commit_90d": 20,
   "commit_7d": 0,
   "rel_ver": "v0.6.0",
   "rel_pub": "2026-10-27",
-  "rel_days": 20,
+  "rel_days": 50,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -759,21 +759,21 @@
    "CodeQL": 2,
    "TypeScript": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "triton-inference-server/model_analyzer": {
-  "commit_90d": 7,
+  "commit_90d": 6,
   "commit_7d": 0,
   "rel_ver": "v1.58.0",
   "rel_pub": "2026-09-30",
-  "rel_days": 47,
+  "rel_days": 77,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -788,10 +788,10 @@
    "Go Template": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1736,16 +1736,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261106",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261216",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261106"
+   "commit": "20261216"
   },
-  "commit_90d": 0,
-  "commit_7d": 0
+  "commit_90d": 1,
+  "commit_7d": 1
  },
  "edgeleap/diffsense": {
   "rel_ver": "diffsense@f4c2a47",
@@ -6205,6 +6205,71 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "aseelert/watsonx-openai-api": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "Python": 98,
+   "Dockerfile": 2
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
+  }
+ },
+ "xreacherhq/pilot": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "TypeScript": 81,
+   "Shell": 13,
+   "JavaScript": 5,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
+  }
+ },
+ "xiaodu-niubi/insurance": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Jupyter Notebook": 62,
+   "TypeScript": 17,
+   "Python": 16,
+   "CSS": 5,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
   }
  }
 }

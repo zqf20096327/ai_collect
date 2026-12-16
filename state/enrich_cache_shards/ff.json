@@ -267,11 +267,11 @@
   }
  },
  "xororz/local-dream": {
-  "commit_90d": 49,
+  "commit_90d": 46,
   "commit_7d": 2,
   "rel_ver": "v3.0.0-alpha.8",
   "rel_pub": "2026-11-22",
-  "rel_days": 10,
+  "rel_days": 24,
   "rel_n90": 8,
   "rel_pre": true,
   "rel_none": false,
@@ -287,10 +287,10 @@
    "C": 0,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5967,6 +5967,49 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "Ak-cybe/soc-roadmap-2026-27": {
+  "commit_90d": 2,
+  "commit_7d": 2,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Shell": 100
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "commit": "20261216",
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
+  }
+ },
+ "nishant203code/TeraAlert---Landslide-Detection-Early-Warning-System": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 61,
+   "HTML": 39,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
   }
  }
 }

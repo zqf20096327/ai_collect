@@ -5737,5 +5737,55 @@
    "contrib": "20261215",
    "lang": "20261215"
   }
+ },
+ "pqthangv/AutoInternshipClaude": {
+  "commit_90d": 243,
+  "commit_7d": 56,
+  "rel_ver": "v1.1.21",
+  "rel_pub": "2026-12-15",
+  "rel_days": 1,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 62,
+   "JavaScript": 32,
+   "HTML": 4,
+   "CSS": 1
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "commit": "20261216",
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
+  }
+ },
+ "1tordroid/OmniTor-Releases": {
+  "rel_ver": "v2.0.9",
+  "rel_pub": "2026-12-11",
+  "rel_days": 5,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
+  }
  }
 }

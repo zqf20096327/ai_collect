@@ -87,11 +87,11 @@
   }
  },
  "Akegarasu/lora-scripts": {
-  "commit_7d": 10,
-  "commit_90d": 23,
+  "commit_7d": 3,
+  "commit_90d": 17,
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-11-03",
-  "rel_days": 6,
+  "rel_days": 43,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -107,10 +107,10 @@
    "Shell": 0,
    "Jupyter Notebook": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261109",
-   "release": "20261109",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

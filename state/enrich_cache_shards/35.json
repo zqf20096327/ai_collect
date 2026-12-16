@@ -294,8 +294,8 @@
   }
  },
  "killop/anything_about_game": {
-  "commit_7d": 3,
-  "commit_90d": 60,
+  "commit_7d": 6,
+  "commit_90d": 62,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -304,10 +304,10 @@
   "sec_ids": [],
   "contrib_n": 16,
   "lang": {},
-  "enriched_at": "20261215",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -546,10 +546,10 @@
  "UNLINEARITY/CLI-WeChat-Bridge": {
   "commit_7d": 1,
   "commit_90d": 102,
-  "rel_ver": "1.4.1",
-  "rel_pub": "2026-10-20",
-  "rel_days": 27,
-  "rel_n90": 12,
+  "rel_ver": "1.5.0",
+  "rel_pub": "2026-11-17",
+  "rel_days": 29,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -564,10 +564,10 @@
    "CSS": 1,
    "Standard ML": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

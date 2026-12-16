@@ -108,8 +108,8 @@
   }
  },
  "google/mcp": {
-  "commit_7d": 0,
-  "commit_90d": 2,
+  "commit_7d": 1,
+  "commit_90d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -118,10 +118,10 @@
   "sec_ids": [],
   "contrib_n": 15,
   "lang": {},
-  "enriched_at": "20261215",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -473,10 +473,10 @@
   }
  },
  "petrobras/3W": {
-  "commit_7d": 22,
-  "commit_90d": 166,
-  "rel_ver": "v.1.102.0",
-  "rel_pub": "2026-11-15",
+  "commit_7d": 26,
+  "commit_90d": 158,
+  "rel_ver": "v.1.110.0",
+  "rel_pub": "2026-12-15",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -493,10 +493,10 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5753,6 +5753,29 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "hidech/heed": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 45,
+   "Python": 33,
+   "JavaScript": 10,
+   "CSS": 8,
+   "Swift": 3
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
   }
  }
 }

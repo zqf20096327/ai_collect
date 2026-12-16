@@ -631,8 +631,8 @@
   }
  },
  "yzfly/Awesome-AGI-Agents": {
-  "commit_90d": 37,
-  "commit_7d": 10,
+  "commit_90d": 35,
+  "commit_7d": 4,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -641,10 +641,10 @@
   "sec_ids": [],
   "contrib_n": 12,
   "lang": {},
-  "enriched_at": "20261116",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -3285,13 +3285,16 @@
    "Shell": 1,
    "HTML": 0
   },
-  "enriched_at": "20261024",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "release": "20261024",
+   "release": "20261216",
    "security": "20261024",
    "contrib": "20261024",
-   "lang": "20261024"
-  }
+   "lang": "20261024",
+   "commit": "20261216"
+  },
+  "commit_90d": 28,
+  "commit_7d": 0
  },
  "Alan-512/AI-vision-studio": {
   "rel_ver": "v2026.03.14",
@@ -5719,6 +5722,30 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "ariaesm/news-sentiment-trader": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-11-22",
+  "rel_days": 24,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 99,
+   "Makefile": 1
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
   }
  }
 }

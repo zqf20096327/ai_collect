@@ -1669,16 +1669,16 @@
    "Shell": 2,
    "Rust": 1
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261216",
   "dim_ts": {
    "release": "20261119",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261116"
+   "commit": "20261216"
   },
-  "commit_90d": 1184,
-  "commit_7d": 42
+  "commit_90d": 826,
+  "commit_7d": 17
  },
  "hyyhf/agent-book-code": {
   "rel_ver": "v1.0.0",
@@ -5329,6 +5329,33 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "Debaq/Annotix": {
+  "rel_ver": "v2.12.2",
+  "rel_pub": "2026-12-15",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 59,
+   "TypeScript": 38,
+   "HTML": 1,
+   "Shell": 1,
+   "CSS": 1
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
   }
  }
 }
