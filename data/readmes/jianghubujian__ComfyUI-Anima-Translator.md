@@ -92,7 +92,7 @@ UNETLoader ───────────────────────
 EmptyLatent ──────────────────────────────→ 一采
 ```
 
-配置：832×1216，一采 9 步 cfg 1.3，放大 bislerp 1.5×，二采 10 步 cfg 1.0 从第 7 步接。
+配置：832×1216，一采 40 步 cfg 4.0，放大 bislerp 1.5×，二采 40 步 cfg 4.0 从第 20 步接（无官方加速 LoRA 的默认值）。如果你装了官方加速 LoRA，可以减步：一采 9 步 cfg 1.3 → 二采 10 步 cfg 1.0 从第 7 步接。
 
 节点带中文标题（①…⑫）、翻译器插槽带中文显示名（CLIP 大模型 / 正面提示词 / 负面提示词 / 翻译报告），并附一张使用说明 Note。
 
@@ -102,6 +102,25 @@ EmptyLatent ──────────────────────�
 2. 在 ④ 号的「中文描述」里写中文
 3. 要角色就点节点底部的「📦 选择 LoRA / 触发词」
 4. 运行
+
+## 双人画面
+
+一句话里出现两个人时，引擎会自动做双人处理（1.3.0 新增）：
+
+- 检测：`两人 / 二人 / 两个人 / 双人 / 同框 / 面对面 / 情侣 / 恋人 / 夫妻 / 兄弟 / 姐妹 / 兄妹 / 姐弟 / 双胞胎 / 搭档 / 两个女孩 / 一男一女 / 哥哥和妹妹`，以及亲属词成对出现（哥哥+妹妹）
+- 去掉单人独占标签：`solo` / `solo focus` / `single subject` 不再出现（`1girl` 保留，人数仍由 `2girls` 表达）
+- 补双人标签：`2people`、`two people interacting`、`shared frame`
+- 负面提示词：去掉单人的反词（`multiple girls / 2girls / crowd`），补双人纠错词 `solo, solo focus, 1girl alone, single subject, crossed arms between them, merged bodies, overlapping faces, fused limbs, conjoined`
+- 词库补齐：`男人/女人/哥哥/弟弟/妹妹/姐姐/父亲/母亲`、`情侣/夫妻/搭档/朋友/双胞胎/主仆/师徒`、`两人/二人/一男两女/两男一女`
+- 修掉误指向词条（`两人→twoearle`、`镜头→talnory`、`哥哥→gothorita`、`一个→a~chan`、`女人→womi`）
+
+```
+输入：两个女孩在图书馆里，绿发少女和白发少女面对面坐着，一个看书一个托腮
+输出：2girls, 1girl, green hair, white hair, sitting, face-to-face, reading, book,
+      library, 2people, two people interacting, shared frame, …
+负面：…, solo, solo focus, 1girl alone, single subject, crossed arms between them,
+      merged bodies, overlapping faces, fused limbs, conjoined
+```
 
 ## 翻译引擎是怎么工作的
 

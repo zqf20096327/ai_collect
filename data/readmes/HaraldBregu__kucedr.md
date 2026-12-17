@@ -36,7 +36,7 @@ and reusable skills.
 
 Conversations, settings, memory, and workspace files live in your local Kucedr profile. A Kucedr
 account is optional for local use. Tasks that use external models or connected services send the
-required inputs to those services; selected folders can also be backed up or synchronized remotely.
+required inputs to those services; selected folders can also be backed up remotely.
 See [Control and Privacy](#control-and-privacy) for credential handling and data boundaries.
 
 Start with the [application guide](docs/APPLICATION.md), or explore the full
@@ -94,15 +94,16 @@ npm run dev
 ```
 
 The root install includes the Electron app, `@kucedr/sdk`, and `@kucedr/cli` through npm
-workspaces and one lockfile. The manifest also declares a `website` workspace, but that
-directory is absent in this checkout; website scripts require it to be supplied separately.
+workspaces and one lockfile. The website is not part of this repository: it lives in
+[kucedr-web](https://github.com/HaraldBregu/kucedr-web), where `npm run dev` and `npm run build`
+run it.
 
 On first launch, follow the [Start Page Flow](docs/ui/START.md) to sign in or continue local-only,
 save a model-provider API key, and select the provider and model for the assistant. Search,
 database, speech, and media configuration are optional and can be completed later in Settings.
 Configure an S3-compatible provider and select folders for backup in **Settings → Storage**.
-Folder backup does not require account sign-in. Version history sync requires sign-in and a
-configured backend; see [Cloud file synchronization](docs/STORAGE_SYNC.md).
+Folder backup does not require account sign-in. Version history sync is designed but not wired
+into the app yet; see [Cloud file synchronization design](docs/STORAGE_SYNC.md).
 See [Home UI](docs/ui/HOME.md) for the chat workspace's states and interactions.
 See [Settings UI](docs/ui/SETTINGS.md) for configuration navigation and behavior.
 

@@ -74,7 +74,7 @@ It's important to understand how A1111 handles inpainting in "Only masked" mode 
 
 All images are generated from some sort of noise (hence the term "denoising"). The only difference between txt2img and img2img is the source of the noise the AI model receives as input. In pure txt2img mode the backend generates a canvas full of noise then performs N *inference steps* (where N is usually 15 to 40) to derive the desired image from this noise guided by the prompt. The "X/Y/Z plot" script helps visualize this process:
 
-![Denoising an image from noise in txt2img mode](images/parakeet-example/001-denoising.jpg)
+![Denoising an image from noise in txt2img mode](images/parakeet-example/001-denoising.webp)
 
 In img2img or inpainting mode, instead of receiving a fully noisy canvas, the AI model takes only the **user-selected (masked) area, which is then resized to the specified dimensions**.
 
@@ -166,4 +166,7 @@ This project is licensed under GPL v3, except for a small piece of code borrowed
 This project uses [ruff](https://github.com/astral-sh/ruff) and [biome](https://github.com/biomejs/biome) for enforcing the consistent code style for Python and Javascript, respectively.
 
 ## Compatibility
-This extension supports UIs based on Gradio v3 (A1111, old Forge, reForge) and v4 (modern Forge, reForge on v4 branch).
+This extension supports UIs based on:
+* Gradio v3: A1111 (verified against commit 1a626e13), old Forge, old Panchovix' reForge (739b2e1d)
+* Gradio v4: Haoming02's Forge Neo (48805ea7)
+* Gradio v6: modern Panchovix' reForge (895cef03)

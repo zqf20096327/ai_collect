@@ -28,7 +28,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/KitionAI/kition?style=flat-square&amp;color=5645d4" alt="License: Apache-2.0" /></a>
   <a href="https://github.com/KitionAI/kition/releases/latest"><img src="https://img.shields.io/github/downloads/KitionAI/kition/total?label=downloads&amp;style=flat-square&amp;color=5645d4" alt="Downloads" /></a>
-  <img src="https://img.shields.io/badge/version-0.2.3-5645d4?style=flat-square" alt="Version 0.2.3" />
+  <img src="https://img.shields.io/badge/version-0.2.4-5645d4?style=flat-square" alt="Version 0.2.4" />
   <img src="https://img.shields.io/badge/status-beta-f5d75e?style=flat-square" alt="Project status: beta" />
   <img src="https://img.shields.io/badge/macOS-supported-5645d4?style=flat-square&amp;logo=apple&amp;logoColor=white" alt="macOS supported" />
   <img src="https://img.shields.io/badge/Windows-supported-5645d4?style=flat-square&amp;logo=windows11&amp;logoColor=white" alt="Windows supported" />
@@ -46,6 +46,22 @@ An AI agent works in the same editors. Ask it to update a chart, rewrite a claus
 layer in the file you have open. You can watch the changes as you work.
 
 Everything is open source: the app, the sixteen editors and the protocol the agent speaks.
+
+## Watch and read
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://youtu.be/Jw-Fm0PlMKg"><img src="https://img.youtube.com/vi/Jw-Fm0PlMKg/maxresdefault.jpg" alt="Kition video on YouTube" width="100%" /></a><br />
+      <a href="https://youtu.be/Jw-Fm0PlMKg"><strong>Video: Kition in action</strong></a><br />
+      <sub>Watch on YouTube</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://medium.com/@Kition/we-rebuilt-16-professional-editors-from-the-ground-up-for-ai-c73d0a90bc59"><strong>We rebuilt 16 professional editors from the ground up for AI</strong></a><br />
+      <sub>Why Kition exists and how its editors were built for people and AI agents to work on the same files. Read on Medium.</sub>
+    </td>
+  </tr>
+</table>
 
 ## Sixteen editors, one app
 
@@ -208,8 +224,9 @@ More in the [`kition` guide](https://github.com/KitionAI/kition-sdk/blob/main/do
   anyone can implement, for another agent or for a new kind of file.
 - **Your files.** You can edit locally without an account. If you use a remote AI model, its
   provider receives your prompts and may receive document content and attachments.
-- **No tracking, no ads.** Kition Desktop collects and sends no usage analytics, and there is no
-  setting that turns them on. There are no ads in the app, the kits or the SDK.
+- **No activity tracking, no ads.** Kition Desktop does not record what you do in it. Update
+  checks and sign-in carry an anonymous install ID, which you can turn off in Settings › General ›
+  Privacy. There are no ads in the app, the kits or the SDK.
 
 ## How Kition is built
 

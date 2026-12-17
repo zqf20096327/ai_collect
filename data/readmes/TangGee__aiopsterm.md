@@ -1,70 +1,104 @@
 # aiopsterm
 
-中文 | [English](README.en.md)
+English | [简体中文](README.zh-CN.md)
 
-**为人和 AI 打造的运维终端**：把终端、SSH 与堡垒机、主机 Agent、AI 会话、文件、资产、MCP、数据库 AI 和 Kubernetes 收进同一个桌面工作区。
+**An open-source operations terminal built for humans and AI (macOS / Windows / Linux)**: unify SSH & bastion terminals, agentless AI host troubleshooting, multi-agent session management (Codex, Claude Code, Google Antigravity, Kimi Code, OpenCode), remote IM gateway control (Feishu, Telegram, Infoflow), Dual-Pane SFTP, assets, two-way MCP, Database AI, and Kubernetes in one local-first desktop workspace.
 
-[官网](https://aiopsterm.com/zh-cn/) · [下载](https://aiopsterm.com/zh-cn/download/) · [文档](https://aiopsterm.com/zh-cn/docs) · [GitHub Releases](https://github.com/TangGee/aiopsterm/releases)
+[Website](https://aiopsterm.com/) · [Download v0.1.5](https://aiopsterm.com/download/) · [Docs](https://aiopsterm.com/docs/) · [Release Notes](docs/usage/release-0.1.5.md) · [GitHub Releases](https://github.com/TangGee/aiopsterm/releases)
 
 [![GitHub Release](https://img.shields.io/github/v/release/TangGee/aiopsterm)](https://github.com/TangGee/aiopsterm/releases)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![CI](https://github.com/TangGee/aiopsterm/actions/workflows/ci.yml/badge.svg)](https://github.com/TangGee/aiopsterm/actions/workflows/ci.yml)
-[![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey)](https://aiopsterm.com/zh-cn/download/)
-[![Discord](https://img.shields.io/badge/Discord-加入社区-5865F2?logo=discord&logoColor=white)](https://discord.gg/jbWEjKCm8w)
+[![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey)](https://aiopsterm.com/download/)
+[![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/jbWEjKCm8w)
 
-![aiopsterm 主界面：Agents 会话列表、分屏终端与 AI 面板](docs/usage/best-practices/images/zh-CN/agents-mode.png)
+![aiopsterm main window: Agents session list, split terminals, and the AI panel](docs/usage/best-practices/images/en-US/agents-mode.png)
 
-## 功能特性
+## Why aiopsterm?
 
-- **多标签终端工作区** — 本地与远程终端共享标签、左右/上下分屏、拖拽合并、搜索与多终端广播，内置 `aio`、`aiossh` 等控制命令。
-- **SSH 与堡垒机** — 密钥与 SSH Agent 认证、标准跳板与 relay-shell，支持 JumpServer 堡垒机资产同步，双击主机即可连接。
-- **主机 Agent** — 内嵌 Codex CLI 与 Classic 助手，AI 通过绑定终端执行命令、读写文件；远程主机无需安装 Agent，经代理或跳板的主机同样可管理。
-- **AI 会话管理** — 集中接入 Codex、Claude Code、OpenCode、Kimi Code 等外部 AI 编程会话，实时状态与桌面通知，可查看、搜索并修订完整 transcript，审查项目文件变更。
-- **MCP 双向集成** — 既能接入第三方 MCP Server 扩展工具，也能把主机 SSH、托管 AI 会话和数据库只读能力通过 MCP 导出给外部 Agent。
-- **Kubernetes 运维** — kubeconfig 导入、资源概览、日志与 Describe、隔离的 kubectl 终端，以及集群 Agent 命令栏。
-- **数据库与 DB AI** — MySQL、PostgreSQL、Oracle、SQL Server、SQLite 等连接管理与 SQL 控制台，DB AI 支持自然语言转 SQL、解释、优化与诊断。
-- **安全与隐私** — 全平台安装包签名发布并附带 SHA-256 校验和，macOS 经 Apple 签名与公证；遥测匿名且可关闭，不采集终端内容、SSH 凭据或 AI 对话。
+| Everyday Ops Friction | How aiopsterm Solves It |
+| --- | --- |
+| Copy-pasting logs and commands back and forth between SSH and web AI chats | **Target-bound Host Agent**: AI inspects live output and runs approved commands through your active terminal—**zero remote agent installation** |
+| Running multiple Codex / Claude Code / Antigravity sessions and missing approval prompts | **Unified AI Session Hub**: central inbox with live status, desktop notifications, full transcript search/revision, and project file diff review |
+| Needing to check a server, run a command, or guide Codex while away from your desk | **IM Gateway Control**: pick terminals, drive interactive TUIs via `/key`, view terminal screenshots, control embedded AI (`/ai`), and complete SSH `/auth` from Telegram, Feishu, or Infoflow |
+| Paying recurring subscriptions for closed SSH clients while juggling separate K8s/DB tools | **Apache-2.0, local-first**: SSH/bastion, Dual-Pane SFTP, Kubernetes, read-only Database AI, and two-way MCP in one signed desktop workspace |
 
-## 界面预览
+## Features (Current Stable Release v0.1.5)
 
-**终端分屏与主机资源**
+- **Multi-tab terminal workspace** — local and remote terminals share tabs, right/down splits, drag-to-merge, scrollback search, session recovery, explicit tab rename dialog, and multi-terminal broadcast, plus built-in `aio` / `aiossh` control commands.
+- **SSH and bastion hosts** — password, private key, Keychain, and SSH Agent auth, standard jump hosts and `relay-shell` fallback, plus JumpServer bastion asset sync; double-click any host to connect.
+- **Agentless Host Agent** — embedded Codex CLI and Classic AI assistant run bounded read-only checks and approval-gated commands through the bound terminal; works across proxies and jump hosts without installing anything on remote servers.
+- **Multi-Agent Session Hub** — tracks external coding-agent sessions from Codex, Claude Code, Google Antigravity, OpenCode, and Kimi Code in one inbox with live status, desktop notifications, transcript search/revision, and project file review.
+- **IM Gateway remote control** — connect Telegram, Feishu, or Baidu Infoflow to select/create remote SSH or local terminals (`/sessions`, `/bind`, `/new`), drive interactive remote TUIs with `/key` (`down`, `enter`, `ctrl c`, etc.), attach to a remote host's embedded AI (`/ai`, `/switch t|c`), grab terminal PNG snapshots (`/screenshot`), and complete SSH password/OTP prompts in private chat (`/auth`).
+- **Voice input** — dictate prompts in Classic AI or interactive terminal Codex with explicit manual review and submission before running anything.
+- **Two-way MCP integration** — connect third-party MCP servers to extend AI tools, and export host SSH, managed AI sessions, and read-only database queries to external agents over MCP.
+- **Kubernetes operations** — kubeconfig import, resource overview, pod logs & describe, isolated `kubectl` terminals, and a cluster agent command bar.
+- **Database and DB AI** — connection management and SQL consoles for MySQL, PostgreSQL, Oracle, SQL Server, SQLite, and more; strictly read-only DB AI generates, explains, optimizes, and diagnoses SQL.
+- **Security and privacy** — every stable installer is signed and published with SHA-256 checksums (Apple-notarized macOS DMG/ZIP, Authenticode-signed Windows installer, Linux AppImage/DEB); anonymous telemetry is opt-out and never collects terminal content, SSH credentials, or AI conversations.
 
-![终端分屏](docs/usage/best-practices/images/zh-CN/terminal-split.png)
+## Live Remote-SSH & Feature Walkthroughs (Native English UI)
 
-**Kubernetes 资源与 AI 命令**
+- 72-second Narrated English Flagship Tour: [Watch on YouTube](https://youtu.be/usjTGIHP0x0) · [Interactive Demos on aiopsterm.com](https://aiopsterm.com/)
 
-![Kubernetes 与 AI](docs/usage/best-practices/images/zh-CN/kubernetes-ai-workflow.png)
+**Right-Hand Embedded Codex Controlling a Real Remote SSH Host (`prod-api-01` HTTP 502 → Read-Only Diagnostics → Approved Fix → HTTP 200)**
 
-**数据库工作区与 DB AI**
+![Embedded Codex controlling remote SSH host prod-api-01](https://aiopsterm.com/demos/en-US/01-remote-ssh-502-codex-repair.gif)
 
-![数据库与 DB AI](docs/usage/best-practices/images/zh-CN/database-ai-workflow.png)
+**Mobile IM Remote SSH Control: `/sessions` Host Bind + `/key` Interactive Remote TUI Navigation + `/ai` + `/screenshot`**
 
-## 下载
+![Mobile IM remote SSH host control with /key TUI navigation and Embedded Codex](https://aiopsterm.com/demos/en-US/03-im-remote-host-key-and-codex.gif)
 
-- 官网下载页：[aiopsterm.com/zh-cn/download](https://aiopsterm.com/zh-cn/download/)（macOS / Windows / Linux）
-- GitHub Releases：[github.com/TangGee/aiopsterm/releases](https://github.com/TangGee/aiopsterm/releases)
+<details>
+<summary><strong>Expand more native English workflow GIFs (Deep Multi-Fault 503 RCA / Split Remote SSH + Bound Codex / 5-Agent Inbox / K8s & Read-Only DB AI / Bastions, SFTP & Controlled MCP)</strong></summary>
 
-每个正式安装包均签名发布并附带 SHA-256 校验和，下载后可比对校验；macOS 安装包（DMG/ZIP）经 Apple 签名与公证，可直接通过 Gatekeeper 检查。
+<br />
 
-## 文档
+**Deep Multi-Fault Remote Troubleshooting: Embedded Codex Uncovers Both Stale Dead-PID Lock & 30MB Debug Spool Trip over SSH (`503 → 200 healthy`)**
 
-完整文档随桌面安装包一起提供，也可以从[官网文档索引](https://aiopsterm.com/zh-cn/docs)或 GitHub 阅读：
+![Deep multi-fault remote worker troubleshooting over SSH](https://aiopsterm.com/demos/en-US/02-remote-worker-multifault-rca.gif)
 
-- [使用文档索引](docs/usage/index.md)
-- [安装与运行时依赖说明](docs/usage/installation.md)
-- [双语场景化使用指南](docs/usage/best-practices/index.md)
-- [产品总览与快速上手](docs/usage/best-practices/zh-CN/01-getting-started.md)
-- [终端与主工作区](docs/usage/best-practices/zh-CN/02-terminal-workspace.md)
-- [主机 Agent](docs/usage/best-practices/zh-CN/03-host-agent.md)
-- [Agents 产品会话](docs/usage/best-practices/zh-CN/04-agents-product-sessions.md)
-- [AI 会话管理](docs/usage/best-practices/zh-CN/05-ai-sessions.md)
-- [快捷命令与宏](docs/usage/best-practices/zh-CN/06-quick-commands.md)
-- [快捷键与内置命令参考](docs/usage/best-practices/zh-CN/07-shortcuts.md)
-- [Kubernetes](docs/usage/best-practices/zh-CN/14-kubernetes.md)
-- [数据库与 DB AI](docs/usage/best-practices/zh-CN/15-database.md)
-- [故障排查](docs/usage/best-practices/zh-CN/17-troubleshooting.md)
+**Split Remote SSH Terminals Paired Live with Actively Bound Right-Hand Embedded Codex & Quick Commands**
 
-## 从源码构建
+![Split remote SSH workspace with bound right-hand Embedded Codex](https://aiopsterm.com/demos/en-US/04-split-remote-terminals-with-codex.gif)
+
+**Unified 5-Agent Coding Inbox, Full Transcript Editor & Live Project File Review**
+
+![5-agent coding inbox and transcript editor](https://aiopsterm.com/demos/en-US/05-multi-agent-inbox-and-transcript.gif)
+
+**Cross-Stack Infrastructure Ops: Kubernetes Workspace & Strictly Read-Only Database AI**
+
+![Kubernetes workspace and read-only Database AI](https://aiopsterm.com/demos/en-US/06-kubernetes-and-readonly-db-ai.gif)
+
+**Local-First Foundation: SSH Hosts/Bastions/Keys, Dual-Pane SFTP, Markdown Runbooks & Controlled MCP Export**
+
+![Bastions, SFTP, runbook knowledge base, and controlled MCP export](https://aiopsterm.com/demos/en-US/07-assets-sftp-knowledge-and-mcp.gif)
+
+</details>
+
+## Download
+
+- Website download page (global & China mirrors): [aiopsterm.com/download/](https://aiopsterm.com/download/) (macOS / Windows / Linux)
+- GitHub Releases: [github.com/TangGee/aiopsterm/releases](https://github.com/TangGee/aiopsterm/releases)
+
+Every stable release ships with `SHA256SUMS.txt` checksums. macOS packages (DMG/ZIP) are signed and notarized by Apple for Gatekeeper, and Windows installers are Authenticode-signed.
+
+## Documentation
+
+Complete documentation ships inside the desktop app and is also available on the [website docs](https://aiopsterm.com/docs/) or directly on GitHub:
+
+- [Usage documentation index](docs/usage/index.md) · [v0.1.5 Release Notes](docs/usage/release-0.1.5.md) · [Changelog](CHANGELOG.md)
+- [Installation and runtime dependencies](docs/usage/installation.md) · [Package verification](docs/usage/package-verification.md)
+- [Bilingual task-oriented guide (17 guides)](docs/usage/best-practices/index.md)
+- [Product tour and getting started](docs/usage/best-practices/en-US/01-getting-started.md)
+- [Terminal and main workspace](docs/usage/best-practices/en-US/02-terminal-workspace.md)
+- [Host Agent](docs/usage/best-practices/en-US/03-host-agent.md) · [Agents product sessions](docs/usage/best-practices/en-US/04-agents-product-sessions.md) · [AI session management](docs/usage/best-practices/en-US/05-ai-sessions.md)
+- [IM Gateway (Feishu / Telegram / Infoflow)](docs/usage/im-gateway.md) · [Antigravity sessions](docs/usage/antigravity.md)
+- [Quick Commands and macros](docs/usage/best-practices/en-US/06-quick-commands.md) · [Keyboard shortcuts and built-in commands](docs/usage/best-practices/en-US/07-shortcuts.md)
+- [Kubernetes](docs/usage/best-practices/en-US/14-kubernetes.md) · [Database and DB AI](docs/usage/best-practices/en-US/15-database.md) · [Troubleshooting](docs/usage/best-practices/en-US/17-troubleshooting.md)
+
+## Building From Source
+
+Built with Electron, Vue 3, and TypeScript:
 
 ```bash
 npm ci
@@ -73,18 +107,23 @@ npm run typecheck
 npm test
 ```
 
-平台构建和发布审计见[开发命令](docs/usage/development-commands.md)与[技术开发说明](docs/technical/development.md)，参与贡献请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。
+Platform builds and release audits are documented in [development commands](docs/usage/development-commands.md) and [technical development notes](docs/technical/development.md).
 
-## 隐私
+## Contributing
 
-匿名遥测默认开启，可在设置中关闭。遥测仅用于版本、平台、架构、启动和功能使用统计；不包含终端内容、命令、路径、日志、SSH 凭据或 AI 对话内容。
+Contributions, bug reports, and workflow improvements are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, coding conventions, testing requirements, and pull request guidelines before submitting changes.
 
-## 社区与支持
+## Privacy
 
-- 普通问题请提交 [GitHub Issues](https://github.com/TangGee/aiopsterm/issues)。
-- 邮件支持：support@aiopsterm.com。
-- 安全漏洞请按 [SECURITY.md](SECURITY.md) 中的流程报告。
+Anonymous telemetry is enabled by default and can be disabled anytime in Settings. Telemetry is limited to version, platform, architecture, launch, and feature-usage counts. It never collects terminal content, commands, paths, logs, SSH credentials, or AI conversation content.
+
+## Community And Support
+
+- Bug reports & feature requests: [GitHub Issues](https://github.com/TangGee/aiopsterm/issues)
+- Live chat: [Discord Community](https://discord.gg/jbWEjKCm8w)
+- Email support: support@aiopsterm.com
+- Security reports: follow [SECURITY.md](SECURITY.md)
 
 ## License
 
-aiopsterm 自有代码采用 [Apache License 2.0](LICENSE)；第三方归因见 [NOTICE](NOTICE)，第三方依赖许可见 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)。
+aiopsterm-owned code is licensed under the [Apache License 2.0](LICENSE). Third-party attributions are listed in [NOTICE](NOTICE), and dependency licenses in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).

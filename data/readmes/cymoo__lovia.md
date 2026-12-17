@@ -96,9 +96,8 @@ pip install "lovia[web]"
 lovia web
 ```
 
-It opens your browser (paired, the first time only), you add a model, and it
-is working in the folder you started from (`lovia web ~/code/app` picks
-another). After that `http://127.0.0.1:5683` is enough.
+Open `http://127.0.0.1:5683`, add a model, and it is working in the folder you
+started from (`lovia web ~/code/app` picks another).
 
 ![The lovia web UI](https://raw.githubusercontent.com/cymoo/lovia/main/docs/images/web-ui.webp)
 
@@ -118,7 +117,7 @@ still running in the background: two tasks and two commands.*
 - **Runs outlive the tab.** Close it and the work goes on. Steer a run while
   it works, branch a conversation, schedule runs, keep a memory you can edit,
   and find any chat by what was said in it.
-- **Extensions (beta).** Settings → Extensions installs the official ones in a
+- **Extensions.** Settings → Extensions installs the official ones in a
   click: talk to your assistant from WeChat or Telegram, get a notification on
   your phone when a reply is ready or it needs you, collect the to-dos from every chat. Others
   install from PyPI, GitHub or a local path; they run as lovia itself, so
@@ -127,7 +126,9 @@ still running in the background: two tasks and two commands.*
 Everything stays in `~/.lovia`, never in your repository. On `127.0.0.1` no
 credentials are needed; any other address requires a token.
 
-**→ [Web UI guide](https://cymoo.github.io/lovia/web-ui/)**
+**→ [Using lovia web](https://cymoo.github.io/lovia/web-ui/)** ·
+[Files and changes](https://cymoo.github.io/lovia/web-files/) ·
+[Settings and CLI](https://cymoo.github.io/lovia/web-settings/)
 
 ## The base for your own harness
 
@@ -222,10 +223,10 @@ lovia needs Python 3.10 or newer.
 
 ## Status
 
-lovia is in beta, on its way to 1.0. Until then, breaking changes can ship in
-patch releases; pin a version if that matters to you.
-[Stability](https://cymoo.github.io/lovia/stability/) lists what 1.0 will
-promise to keep.
+lovia is stable as of 1.0. What [Stability](https://cymoo.github.io/lovia/stability/)
+covers is renamed or removed only behind a deprecation shim kept for at least
+one minor release, and [Upgrading](https://cymoo.github.io/lovia/upgrading/)
+lists every breaking change.
 
 ## License
 

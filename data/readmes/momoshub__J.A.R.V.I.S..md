@@ -642,9 +642,8 @@ finishes the approval is decided by **asking GitHub** for the PR's review
 decision rather than inferring it - `CHANGES_REQUESTED` means no approval, and
 it says so in the thread.
 
-Every approval the bot submits carries its reason as the review body (never an empty
-approve), and the thread gets one line per PR with the verdict, the reason and the
-link. A PR that conflicts with its base is never approved - it is skipped with
+Every approval the bot submits has an empty body on GitHub (its reasoning is internal),
+and the thread gets one line per PR with the verdict, the reason and the link. A PR that conflicts with its base is never approved - it is skipped with
 "conflicts with base" - and one whose mergeability GitHub has not worked out yet is
 re-read a few times, then treated as not approvable.
 
@@ -1066,4 +1065,4 @@ What runs under it is cut off from the keychain, `~/.config/gh`, `~/.config/jarv
 4. A reviewer or verifier posts with a ticket that carries `comment` (a proxied review is a comment; approvals are not available inside).
 5. Run `bin/sandbox-selftest.sh` (macOS) to see every escape refused, A-D included. Switch off: `SEATBELT=off` and clear the Orca override.
 
-**What is left for you before switching on:** follow the Dashboard section's owner steps for the admin secret (hole E is closed in code); do steps 1-3; run `bin/sandboxed-claude.sh -p hi` once with the token file in place (a turn through the OAuth token has not been run end to end; the first run also creates Claude's own config folder, `<worker home>/sandbox-claude/<caller>` (one per caller; a worker cannot touch another's or the bot's), so your own `~/.claude` instructions and permissions are copied in, never shared); if workers cut worktrees in other repos, put those checkouts in `JAR
+**What is left for you before switching on:** follow the Dashboard section's owner steps for the admin secret (hole E is closed in code); do steps 1-3; run `bin/sandboxed-claude.sh -p hi` once with the token file in place (a turn through the OAuth token has not been run end to end; the first run also creates Claude's own config folder, `<worker home>/sandbox-claude/<caller>` (one per caller; a worker cannot touch another's or the bot's), so your own `~/.claude` instructions and permissions are copied in, never shared); if workers cut worktrees in other repos, put those checkouts in `JARVIS_SAN

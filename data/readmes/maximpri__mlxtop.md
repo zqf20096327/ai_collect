@@ -45,9 +45,11 @@ problem, for example heavy paging or requests waiting for their first token.
 Press `b` to see what slowed the server down, ranked by the time it cost,
 with one fix for each.
 
-**Whether a model fits.** The memory panel shows how many GiB are left for
-models before the OS starts to swap. If a model is too big and is read from
-disk while it answers, mlxtop says so.
+**Whether a model fits — and how far you can push it.** The memory panel shows
+how many GiB are left before the OS starts to swap, and flags when a model is
+read from disk while it answers. Press `4` for **Advisor** to see in one table
+which quantization, context window and KV cache (`FP16`, `int8`, `Q4`) fit on
+your server for the loaded model, and tune them live with arrow keys.
 
 **Why the first token is late.** Every session has a row that shows what it
 is doing (answering, reading its prompt or waiting) and how large its
@@ -59,9 +61,16 @@ On Apple silicon it also shows the GPU's power and clock speed, without
 sudo. `clock held` means the GPU is busy but running below its top speed.
 
 **What happens when agents share a model.** Each session gets its own row,
-its speed and its last ten minutes. Sharing a model makes answers slower,
-and mlxtop doesn't report that as a fault. With Splash it tells a coding
+its own live speed and its last ten minutes, alongside the server's total.
+Aggregate-only engines label concurrent totals (`total of N requests`) so a
+shared burst never reads as one request's speed. Sharing a model makes answers
+slower, and mlxtop doesn't report that as a fault. With Splash it tells a coding
 agent from the subagents it starts: `1 agent · 4 subagents`.
+
+**Whether prefix caching is actually working.** The KV cache panel shows a
+cached-vs-computed share bar over a time-aligned hit strip (`●` hit, `◐`
+partial, blue cold open, red follow-up miss), and expands to the full `0–100%`
+history with `Enter`.
 
 ## Install
 
@@ -131,14 +140,17 @@ dashboard. Both list what your engine reports and how to turn on the rest.
 | **1 · Overview** | The verdict and the biggest limit; memory, KV cache and runtime disk, paging; prompt load, sessions and the queue; generation, prefill, GPU load and GPU power; recent events |
 | **2 · Processes** | Model processes and the CPU, memory, compressed memory and page-ins each one uses |
 | **3 · Journal** | Requests and resource changes since mlxtop started |
-| **4 · Settings** | Every config option, edited in place and applied without a restart |
+| **4 · Advisor** | What fits on this server for the loaded model (`quant × context × KV cache`), a 5-row arrow-key tuner and engine-specific parameter guidance across all 17 engines |
+| **5 · Settings** | Every config option — including any local or remote inference server — edited in place and applied without a restart |
 
 <details>
 <summary>Keys</summary>
 
 | Key | Action |
 | --- | --- |
-| `1`–`4` / `Tab` | Switch view |
+| `1`–`5` / `Tab` | Switch view (Overview, Processes, Journal, Advisor, Settings) |
+| `↑↓` / `←→` (in Advisor) | Pick a parameter (`Quant`, `Context Window`, `KV Cache`, `Parallel Users`, `Engine`) and adjust it live; `0` resets |
+| `←→` / `Enter` (in Settings) | Step engine and theme choices, toggle switches or edit values in place |
 | Arrows / click, `Enter` / double-click | Select a chart, enlarge or restore it |
 | `+` `-` / wheel | Zoom chart history |
 | Drag a border, `Ctrl`/`Alt`+arrows | Resize panels (saved); double-click a border resets it |
@@ -174,7 +186,7 @@ what each engine adds.
 | [oMLX](https://github.com/jundot/omlx) | 🟢 live | ✅ | ✅ | ✅ | Requests with prefill progress; follows oMLX serving through Splash |
 | [MLX-LM](https://github.com/ml-explore/mlx-lm), [LocalAI](https://github.com/mudler/LocalAI), [Jan](https://github.com/janhq/jan), [GPT4All](https://github.com/nomic-ai/gpt4all), [Magnitude](https://github.com/magnitudedev/magnitude) | 🟢 proxy | ✅ proxy | ✅ proxy | — | Model catalogue |
 | [KoboldCpp](https://github.com/LostRuins/koboldcpp) | 🟡 last request | ✅ | — | — | Model name, the last request's token counts |
-| [Splash](https://github.com/incoai/splash) | 🟢 live | ✅ | ✅ | ✅ | Prefill progress, DFlash acceptance, first-token time, the model's quant, Engram table and loop adapter |
+| [Splash](https://github.com/incoai/splash) | 🟢 live | ✅ | ✅ | ✅ | Per-request live speed, prefill progress, DFlash acceptance, first-token time, quant, Engram table and loop adapter |
 | [mlx-serve](https://github.com/ddalcu/mlx-serve), [sushi](https://github.com/beamivalice/sushi) | 🟢 live | ✅ | ✅ | ✅ | Each running request's own speed (mlx-serve needs `--metrics`) |
 | [TensorFold](https://github.com/ashhart/TensorFold) | 🟢 live | ✅ | ✅ | ✅ | Draft tokens per pass, preemptions, refused requests |
 | [Strata](https://github.com/niko1221/strata) | 🟢 live | ✅ | ✅ | ✅ | KV-cache occupancy, first-token time, each finished request's prompt and cache share |
@@ -307,26 +319,33 @@ so it can tell a slow model from a busy machine.
 Those are good monitors, and mlxtop doesn't replace them for general system
 work. For local inference, it is the only one of these that reads the engine.
 
-## What's new in 3.8
+## What's new in 3.9
 
-- **Live readings for quiet engines.** `mlxtop proxy ollama` (or another
-  engine's name) shows each request as it runs on Ollama, LM Studio,
-  MLX-LM, LocalAI, Jan, GPT4All and Magnitude. No prompt is stored. See
-  [proxy mode](#proxy-mode-for-quiet-engines).
-- **The theme follows the terminal**: light on a light background, dark on
-  a dark one.
-- **Strata request history**, read from Strata's own list of finished
-  requests.
-- **Shortcuts on Cyrillic and Greek keyboards** act by the key's position.
+- **Parameter Advisor (`4 · Advisor`).** Shows in one `what fits` table which
+  quantization, context window and KV cache (`FP16`, `int8`, `Q4`) fit on your
+  server for the loaded model, paired with a 5-row arrow-key tuner (`Quant`,
+  `Context Window`, `KV Cache`, `Parallel Users`, `Engine`) and tailored tuning
+  guidance for all 17 supported engines.
+- **Universal Inference Server Settings (`5 · Settings`).** Configure any local
+  or remote engine (`Engine`, `Endpoint URL`, `Host`, `Port`, `API key` and
+  remote-key opt-in) directly in Settings with immediate live reload, replacing
+  the oMLX-only host and port fields while keeping older configs compatible.
+- **Refreshed TUI visual language.** True-black canvas with thin rounded panel
+  borders (skipped only on compact strips to save screen space), stippled
+  headroom bars, large hero numbers on tall rate charts and visual indicators in
+  Journal and Limits.
 
 Every release is in the [changelog](CHANGELOG.md).
 
 ## Configuration
 
-mlxtop works without configuration. Press `4` for **Settings**: every option
-is edited in place, applied at once and saved to
-`~/.config/mlxtop/config.json`. Every field and default is listed in the
-[configuration reference](docs/USER_GUIDE.md#configuration).
+mlxtop works without configuration. Press `5` for **Settings**: every option —
+including selecting any of the 17 supported local or remote inference servers
+(`provider.engine`, `provider.url`, `provider.host`, `provider.port`, `api_key`,
+`provider.allow_remote_auth`) — is edited in place, applied at once and saved to
+`~/.config/mlxtop/config.json`. Existing `omx.host` / `omx.port` keys and
+`MLXTOP_PROVIDER*` environment variables continue to work. Every field and
+default is listed in the [configuration reference](docs/USER_GUIDE.md#configuration).
 
 ## Limits
 

@@ -1,11 +1,3 @@
-## 🧰 How to Use This Template    
-
-Click the green **"Use this template"** button at the top of the page, then choose **"Create a new repository"**.   
-
-This will create your own copy of this project, which you can modify freely — no need to fork!   
-
----    
-
 <div align="center">
     <img src="figures/logo.png" alt="logo" width="50%">
 </div>
@@ -1294,3 +1286,12 @@ For a complete production deployment example, refer to the new `production` dire
 ## 13. Technical Jargon Glossary
 
 A comprehensive glossary of technical terms and concepts used in this project is available in the [Technical Jargon Glossary](docs/jargon.md).
+
+
+---
+
+## 🧰 How to Use This Template    
+
+Click the green **"Use this template"** button at the top of the page, then choose **"Create a new repository"**.   
+
+This will create your own copy of this project, which you can modify freely — no need to fork!   

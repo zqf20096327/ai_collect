@@ -41,6 +41,9 @@ Este Vade Mecum monitora **diariamente** os textos oficiais do Planalto, detecta
 
 | Referência | Norma | Norma Alteradora | Mudanças | Explicação e Comparativo |
 |---|---|---|---:|---|
+| `2026-12-17` | **Lei 9.605/1998** | Lei nº 15.587, de 2026 | 1 | O comparativo fornecido para o art. 29-A não apresenta diferença textual identificável entre o antes e o de... · [Antes/Depois](alteracoes/2026/2026-12-17__lei-crimes-ambientais-9605-1998.md) |
+| `2026-12-17` | **CF/88** | Emenda Constitucional nº 20, de 1998; Emenda Constitucional nº 141, de 2026; Emenda Constitucional nº 53, de 2006 | 1 | O comparativo fornecido para o art. 7º da CF/88 não mostra alteração textual: o trecho antes e depois é idê... · [Antes/Depois](alteracoes/2026/2026-12-17__constituicao-federal-1988.md) |
+| `2026-12-16` | **Lei 9.605/1998** | Lei nº 15.587, de 2026; Lei nº 14.064, de 2020; Lei nº 15.150, de 2025 | 5 | A alteração torna mais graves algumas condutas contra a fauna, ao substituir penas de detenção por reclusão... · [Antes/Depois](alteracoes/2026/2026-12-16__lei-crimes-ambientais-9605-1998.md) |
 | `2026-12-14` | **CF/88** | Emenda Constitucional nº 97, de 2017; Emenda Constitucional nº 111, de 2021; Emenda Constitucional nº 117, de 2022 | 16 | O comparativo fornecido mostra, de forma textualmente visível, a inclusão do art. 164-B, que exige que Pode... · [Antes/Depois](alteracoes/2026/2026-12-14__constituicao-federal-1988.md) |
 | `2026` | **LGPD** | Lei nº 15.452, de 2026 | 1 | A alteração promovida pela Lei nº 15.452, de 2026, no art. 55-A da LGPD tem caráter exclusivamente redacion... · [Antes/Depois](alteracoes/2026/2026__lgpd-2018__lei-n-15-452-de-2026.md) |
 | `2026` | **LGPD** | Lei nº 15.352, de 2026 | 4 | A alteração promovida pela Lei nº 15.352, de 2026, tem efeito formal: os dispositivos do art. 5º, XIX, e do... · [Antes/Depois](alteracoes/2026/2026__lgpd-2018__lei-n-15-352-de-2026.md) |
@@ -48,9 +51,6 @@ Este Vade Mecum monitora **diariamente** os textos oficiais do Planalto, detecta
 | `2026` | **ECA** | Lei nº 15.426, de 2026 | 15 | A Lei nº 15.426/2026 altera o ECA para padronizar a denominação dos Conselhos dos Direitos da Criança e do... · [Antes/Depois](alteracoes/2026/2026__eca-1990__lei-n-15-426-de-2026.md) |
 | `2026` | **CTN** | Lei Complementar nº 236, de 2026 | 171 | A alteração inclui dispositivos sobre solução de consulta e pareceres jurídicos no art. 107, definindo efei... · [Antes/Depois](alteracoes/2026/2026__codigo-tributario-nacional-1966__lei-complementar-n-236-de-2026.md) |
 | `2026` | **CTN** | Lei Complementar nº 227, de 2026 | 18 | A Lei Complementar nº 227/2026 revogou o parágrafo único do art. 34 do CTN, que estabelecia tantos fatos ge... · [Antes/Depois](alteracoes/2026/2026__codigo-tributario-nacional-1966__lei-complementar-n-227-de-2026.md) |
-| `2026` | **CPP/1941** | Lei nº 15.438, de 2026 | 2 | A alteração renomeia o antigo parágrafo único do art. 38 para § 1º, mantendo o mesmo conteúdo sobre decadên... · [Antes/Depois](alteracoes/2026/2026__codigo-processo-penal-1941__lei-n-15-438-de-2026.md) |
-| `2026` | **CPP/1941** | Lei nº 15.358, de 2026 | 12 | Alteração detectada em 12 dispositivo(s) de Código de Processo Penal (Decreto-Lei nº 3.689/1941) (CPP/1941)... · [Antes/Depois](alteracoes/2026/2026__codigo-processo-penal-1941__lei-n-15-358-de-2026.md) |
-| `2026` | **CPC/2015** | Lei nº 15.484, de 2026 | 24 | A Lei nº 15.484/2026 incorpora ao CPC/2015 o regime de relevância da questão de direito federal infraconsti... · [Antes/Depois](alteracoes/2026/2026__codigo-processo-civil-2015__lei-n-15-484-de-2026.md) |
 
 Ver linha do tempo completa em **[`alteracoes/HISTORICO.md`](alteracoes/HISTORICO.md)** ou dados estruturados em **[`alteracoes/changelog.jsonl`](alteracoes/changelog.jsonl)**.
 

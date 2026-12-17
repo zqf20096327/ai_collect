@@ -75,6 +75,18 @@ goes to the checked address; pushes do not use `HTTP(S)_PROXY` unless
 `allow_private_push_urls=True`. Without `auth_token`, any
 client can make the server send requests.
 
+A client can limit what it receives with `acceptedOutputModes` in its send
+request. URL, file and data parts whose media type is not in that list are not
+sent; text always is. An entry matches a type exactly, as `image/*`, or as
+`*/*`; a bare token such as `text` means `text/*` (so a `text/html` or
+`text/csv` file part passes `["text"]`), and MIME parameters (including
+`q=0`) are ignored. A part with no media type is sent only for
+`*/*` (a data part without one counts as `application/json`). If filtering
+leaves nothing, the task fails with "The agent's response has no parts in the
+accepted output modes." after the agent has run. With no list, every part is
+sent, as before. Each entry is one type: `"text/plain, image/png"` matches
+nothing.
+
 ### Supported SDK Adapters
 
 | Framework or agent | Adapter | Streaming | Example |
@@ -275,6 +287,23 @@ a readable head plus a digest. A saved session whose context id was altered by e
 (mixed case, punctuation, edge dashes) or did not fit (including UUIDs with a
 `--session-id` over 27 characters) starts fresh on its next message. The old
 history stays on disk, unused, because it may mix several conversations.
+
+OpenClaw replies can attach media (`mediaUrl` / `mediaUrls`). These are dropped
+unless you start the server with `--media-output` (`OpenClawAdapter(media_output=True)`).
+With it, each media reference that is a public `https` URL is returned as an A2A
+URL part next to the text, in reply order and once per reference, and the Agent
+Card lists the media types. The adapter never fetches or reads the media. Local
+paths (`/workspace/out.png`, `~/...`, `file:`, `media://inbound/...`), `http:` and
+`data:` URLs, URLs with credentials, and hosts on the client's own machine or
+network (single-label names such as `localhost`, `*.local`, `*.internal`,
+`*.localdomain`, `*.home.arpa`, private and loopback IPs) are not
+sent; the server log counts them without showing them. A reply that has text
+keeps it. A reply whose only content is media that could not be sent fails: if
+OpenClaw gave a `message`, it goes to the server log and the client gets the
+generic error; otherwise the client gets "OpenClaw returned media that A2A
+clients cannot access." Without `--media-output` the same reply completes empty.
+Files ending in `.svg` are labelled `application/octet-stream`, since inline SVG
+can carry script.
 
 | Server option | Default | Purpose |
 |---|---|---|

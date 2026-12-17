@@ -455,6 +455,8 @@ spectroscopic data obtained with near-infrared spectrograph NIRSPEC, installed i
 
 [fazang](https://github.com/yizhang-yiz/fazang): library for reverse-mode automatic differentiation, inspired by Stan/Math library, by Yi Zhang
 
+[fortad](https://github.com/lazy-fortran/fortad): source-transformation automatic differentiation (AD): it reads a procedure and writes its derivative as standard Fortran, with no runtime library or compiler plug-in, by Christian Albert
+
 [hyperdualize-fortran](https://github.com/atmmod/hyperdualize-fortran): Python script that converts Fortran source code by replacing standard numeric type declarations (e.g., `real`, `double precision`, `int`, `integer`) with a custom Fortran type `type(hyperdual)`, from atmmod. It also converts variable initializations—including scalars and arrays—to calls to the hyperdual constructor and automatically inserts a `use HDMod` statement into modules, programs, subroutines, or functions that need it.
 
 [m_ad](https://github.com/octoflar/m_ad): collection of matrix derivative tests for forward and reverse mode algorithmic differentiation, by R. Quast. Associated paper: Giles, M. (2008) [Collected matrix derivative results for forward and reverse mode algorithmic differentiation](https://link.springer.com/chapter/10.1007/978-3-540-68942-3_4), Advances in Automatic Differentiation pp 35–44
@@ -783,7 +785,4 @@ StormSurgeLive, provides software infrastructure for automating ADCIRC for real 
 [RegCM](https://github.com/ictp-esp/RegCM): Regional Climate Model system RegCM, originally developed at the National Center for Atmospheric Research (NCAR), is maintained in the Earth System Physics (ESP) section of the ICTP.
 
 [Regional Atmospheric Modeling System (RAMS)](https://github.com/RAMSmodel/RAMS): highly versatile numerical code
-developed by several groups over the years, including the scientists at Colorado State University, the ASTER division of Mission Research Corporation, and ATMET. RAMS is used for
-simulating and forecasting meteorological phenomena. 
-
-[RTE+RRTMGP](https://github.com/earth-system-radiation/rte-rrtmgp) computes radiat
+developed by several groups over the years, including the scientists at Colorad

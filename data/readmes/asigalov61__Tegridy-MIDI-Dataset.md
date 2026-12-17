@@ -18,6 +18,14 @@
 
 ***
 
+# MCP Sever
+
+[![MCP Server](https://img.shields.io/badge/MCP-Tegridy%20MIDI-8A2BE2?style=for-the-badge&logo=modelcontextprotocol&logoColor=white)](https://sepolia.fangorn.network/apps/tegridy-midi-sepolia/mcp)
+[![Protocol](https://img.shields.io/badge/Protocol-MCP-007ACC?style=for-the-badge)](https://modelcontextprotocol.io/)
+[![User Manual](https://img.shields.io/badge/User-Guide-627EEA?style=for-the-badge&logo=ethereum&logoColor=white)](https://github.com/asigalov61/Tegridy-MIDI-Dataset/blob/master/MCP.md)
+
+***
+
 # Abstract
 
 > The Tegridy MIDI Dataset is a comprehensive, multi-instrumental symbolic music resource specifically designed for Music Information Retrieval (MIR) and the development of Music AI models. This repository provides a curated collection of high-quality MIDI files alongside a meticulously assembled ecosystem of external datasets, software tools, and AI applications. The core dataset offerings include original, normalized MIDI collections such as the *Tegridy MIDI Dataset*, *Tegridy Piano*, *Tegridy Piano-Violin*, and *Tegridy Children Songs*, among others, all released under the CC BY-NC-SA license. Beyond its own data, the project functions as a central hub, cataloging and linking to a vast array of essential external resources. These include massive, processed corpora like **Discover** (over 6.74 million MIDI files) and **Godzilla** (over 5.8 million MIDI files), specialized research datasets such as **MAESTRO**, **GiantMIDI**, and **Groove**, and numerous thematic collections. The repository also integrates must-have software (e.g., FluidSynth, MIDI editors), soundfonts for audio rendering, and a wide range of online and Colab-based AI tools for tasks including audio-to-MIDI transcription, MIDI captioning, generation, mixing, and humanization. By providing this unified platform—combining original data, external references, and practical tooling—the Tegridy MIDI Dataset aims to lower the barrier to entry and accelerate research in symbolic music processing, multi-instrumental music generation, and multimodal music understanding.
@@ -347,6 +355,9 @@ The University of Rochester Multi-Modal Music Performance (URMP) dataset focuses
 ## [Slakh2100](https://doi.org/10.5281/zenodo.4599666)
 The Synthesized Lakh (Slakh) Dataset is a large-scale dataset for **music source separation and multi-instrument automatic transcription**. It contains **2100 automatically mixed multi-track audio pieces**, synthesized from the Lakh MIDI Dataset using professional, sample-based virtual instruments. The result is **145 hours of mixture data** with perfectly aligned, ground-truth MIDI files for each individual instrument track (e.g., Piano, Guitar, Drums, Bass). All audio is provided in FLAC format, and the dataset includes detailed metadata for each source track.
 
+## [Slakh2100 Alternatives](https://htmlpreview.github.io/?https://github.com/asigalov61/Tegridy-MIDI-Dataset/blob/master/Misc/MIDI_Audio_Datasets.html)
+A comprehensive guide to alternatives to Slakh2100. Compare stems, recording quality, note timing and reuse terms for MIDI-conditioned audio synthesis and transcription.
+
 ## [Internet Archive Music Dataset](https://huggingface.co/datasets/Telecom-Paris/iamd_v0)
 4.25 million captioned music segments from Creative-Commons audio on the Internet Archive — openly licensed audio paired with natural-language descriptions, at a scale hand-annotation cannot reach. Code is available [on GitHub](https://github.com/bvm810/IAMD)
 
@@ -523,12 +534,15 @@ A curated list of online demos, colab notebooks, and software for audio processi
 
 <details>
 
+- **[Online] [OpenPiano](https://github.com/qiao/openpiano)** - Watch and hear any piano MIDI file played on an open-front upright piano in your browser.
 - **[Software] [MIDITrail](https://github.com/wdmss/MIDITrail)** - A 3D MIDI visualization software that displays notes falling down a "trail," providing an immersive view of the music's structure.
 - **[Software] [midis2jam2](https://github.com/wyskoj/midis2jam2)** - A 3D visualizer that animates instruments and notes from a MIDI file, creating a fun and engaging music video.
 - **[Software] [MIDIVisualizer](https://github.com/kosua20/MIDIVisualizer)** - A highly customizable, real-time 3D visualization application for MIDI files, built with OpenGL.
 - **[Software] [MIDIFall](https://github.com/Gawehold/MIDIFall)** - A "falling notes" style visualizer (like in Guitar Hero) for MIDI files, built with Unity.
 - **[GitHub] [euphony](https://github.com/qiao/euphony)** - A web-based, interactive 3D MIDI visualizer that runs in the browser using Three.js.
 - **[GitHub] [midi picasso](https://github.com/Elvenson/midi_picasso)** - A creative tool that generates static visual art pieces based on the data and structure of a MIDI file.
+- **[GitHub] [Piano Simulator](https://github.com/fuleinist/piano-simulator)** - Three.js 88-key piano visualizer: MIDI playback, flowing note bars, and animated pianist hands for practice and video recording.
+- **[GitHub] [pianoize](https://github.com/zeikar/pianoize)** - Turn any song into a two-hand piano arrangement, played as falling notes.
 
 </details>
 

@@ -16,7 +16,7 @@ All KBs use `openai/text-embedding-3-large` (`1024`-dim Cosine) with Arabic + En
 ### Multi-Book Collections
 
 <details>
-<summary><strong>Sahih al-Bukhari</strong> - Books 1-22 (22 KBs, 1,220 chunks)</summary>
+<summary><strong>Sahih al-Bukhari</strong> - Books 1-25 (25 KBs, 1,727 chunks)</summary>
 
 | ID | Book / Title | Chunks | Release |
 | :--- | :--- | ---: | :--- |
@@ -42,6 +42,9 @@ All KBs use `openai/text-embedding-3-large` (`1024`-dim Cosine) with Arabic + En
 | `sahih-bukhari-20-makkah-madinah-prayer` | [Book 20: Virtues of Prayer at Masjid Makkah & Madinah (1188-1197)](kbs/hadith/sahih-bukhari-20-makkah-madinah-prayer/README.md) ([QA](kbs/hadith/sahih-bukhari-20-makkah-madinah-prayer/QA.md)) | 9 | [`sahih-bukhari-20-makkah-madinah-prayer-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-20-makkah-madinah-prayer-v1.0.0) |
 | `sahih-bukhari-21-actions-in-prayer` | [Book 21: Actions while Praying (1198-1223)](kbs/hadith/sahih-bukhari-21-actions-in-prayer/README.md) ([QA](kbs/hadith/sahih-bukhari-21-actions-in-prayer/QA.md)) | 26 | [`sahih-bukhari-21-actions-in-prayer-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-21-actions-in-prayer-v1.0.0) |
 | `sahih-bukhari-22-forgetfulness-in-prayer` | [Book 22: Forgetfulness in Prayer / Sujud as-Sahw (1224-1236)](kbs/hadith/sahih-bukhari-22-forgetfulness-in-prayer/README.md) ([QA](kbs/hadith/sahih-bukhari-22-forgetfulness-in-prayer/QA.md)) | 13 | [`sahih-bukhari-22-forgetfulness-in-prayer-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-22-forgetfulness-in-prayer-v1.0.0) |
+| `sahih-bukhari-23-funerals` | [Book 23: Funerals / Al-Jana'iz (1237-1394)](kbs/hadith/sahih-bukhari-23-funerals/README.md) ([QA](kbs/hadith/sahih-bukhari-23-funerals/QA.md)) | 148 | [`sahih-bukhari-23-funerals-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-23-funerals-v1.0.0) |
+| `sahih-bukhari-24-zakat` | [Book 24: Obligatory Charity Tax / Zakat (1395-1512)](kbs/hadith/sahih-bukhari-24-zakat/README.md) ([QA](kbs/hadith/sahih-bukhari-24-zakat/QA.md)) | 112 | [`sahih-bukhari-24-zakat-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-24-zakat-v1.0.0) |
+| `sahih-bukhari-25-hajj` | [Book 25: Hajj / Pilgrimage (1513-1772)](kbs/hadith/sahih-bukhari-25-hajj/README.md) ([QA](kbs/hadith/sahih-bukhari-25-hajj/QA.md)) | 247 | [`sahih-bukhari-25-hajj-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-25-hajj-v1.0.0) |
 
 </details>
 

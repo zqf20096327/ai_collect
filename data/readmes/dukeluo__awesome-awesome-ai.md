@@ -28,6 +28,7 @@ An awesome list for collecting awesome lists related to AI.
 | [Awesome DeepSeek Agent](https://github.com/deepseek-ai/awesome-deepseek-agent) | A curated list of guides for integrating DeepSeek models into popular AI agent and coding-assistant tools. | ![stars](https://img.shields.io/github/stars/deepseek-ai/awesome-deepseek-agent?style=flat) | ![last commit](https://img.shields.io/github/last-commit/deepseek-ai/awesome-deepseek-agent?style=flat) |
 | [Awesome Vibe Coding](https://github.com/taskade/awesome-vibe-coding) | A guide to vibe coding with tools, frameworks, best practices, and resources for building software through natural language prompts. | ![stars](https://img.shields.io/github/stars/taskade/awesome-vibe-coding?style=flat) | ![last commit](https://img.shields.io/github/last-commit/taskade/awesome-vibe-coding?style=flat) |
 | [Awesome AI Coding Sandboxes](https://github.com/fhiltscher/awesome-ai-coding-sandboxes) | A curated list of sandboxing and isolation solutions for running AI coding agents' code, ranked by isolation strength, network egress control, and secrets handling. | ![stars](https://img.shields.io/github/stars/fhiltscher/awesome-ai-coding-sandboxes?style=flat) | ![last commit](https://img.shields.io/github/last-commit/fhiltscher/awesome-ai-coding-sandboxes?style=flat) |
+| [Awesome AI Agents](https://github.com/ianwieds/awesome-ai-agents) | A curated list of AI agent frameworks, coding agents, browser agents, tools, platforms, and research. | ![stars](https://img.shields.io/github/stars/ianwieds/awesome-ai-agents?style=flat) | ![last commit](https://img.shields.io/github/last-commit/ianwieds/awesome-ai-agents?style=flat) |
 
 ## AI Directories
 
@@ -60,13 +61,12 @@ An awesome list for collecting awesome lists related to AI.
 | Resource | Description | Stars | Last Commit |
 |----------|-------------|-------|-------------|
 | [prompts.chat](https://github.com/f/prompts.chat) | An open-source library for sharing, discovering, and self-hosting prompts for modern AI chat models. | ![stars](https://img.shields.io/github/stars/f/prompts.chat?style=flat) | ![last commit](https://img.shields.io/github/last-commit/f/prompts.chat?style=flat) |
-| [ChatGPT 中文调教指南](https://github.com/PlexPt/awesome-chatgpt-prompts-zh) | 一个收集了关于 ChatGPT 中文调教的指南和优秀的调教案例的资源列表。 | ![stars](https://img.shields.io/github/stars/PlexPt/awesome-chatgpt-prompts-zh?style=flat) | ![last commit](https://img.shields.io/github/last-commit/PlexPt/awesome-chatgpt-prompts-zh?style=flat) |
 | [Awesome Nano Banana Pro Prompts](https://github.com/YouMind-OpenLab/awesome-nano-banana-pro-prompts) | Curated Nano Banana Pro prompts with multilingual examples and preview images. | ![stars](https://img.shields.io/github/stars/YouMind-OpenLab/awesome-nano-banana-pro-prompts?style=flat) | ![last commit](https://img.shields.io/github/last-commit/YouMind-OpenLab/awesome-nano-banana-pro-prompts?style=flat) |
 | [PromptBin](https://github.com/mattnigh/ChatGPT-Free-Prompt-List) | An open-source prompt library and manager for organizing reusable prompts for LLMs and agents. | ![stars](https://img.shields.io/github/stars/mattnigh/ChatGPT-Free-Prompt-List?style=flat) | ![last commit](https://img.shields.io/github/last-commit/mattnigh/ChatGPT-Free-Prompt-List?style=flat) |
 
 ---
 
-_Last audited: 2026-07-16_
+_Last audited: 2026-12-14 06:15 UTC_
 
 [x-image]: https://img.shields.io/badge/follow-ihuanluo-black?logo=x
 [pr-image]: https://img.shields.io/badge/PRs-welcome-brightgreen.svg

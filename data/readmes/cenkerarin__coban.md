@@ -85,7 +85,7 @@ coban export [--out file.md]                   history as a Markdown report (tim
 coban usage                                    per-account usage, least spent first
 coban doctor [--json]                          check Node, config, profile CLIs, Claude logins, socket, git (exit 1 on failure)
 coban merge <id> [--no-test] [--rm]            merge a worker's worktree branch into the current branch (undone on conflict / failing test)
-coban kill <id> · coban log                    every command takes --json
+coban kill <id> [--done|--force] · coban log   every command takes --json
 ```
 
 ## Install
@@ -119,6 +119,7 @@ Run `coban doctor` first: it checks Node, the config, each profile's CLI on `PAT
 | a profile is missing | its CLI is not on `PATH` when coban first ran: install it and delete the config file, or add the profile by hand |
 | `coban çalışmıyor` from a `coban ...` command | open the TUI first with plain `coban`: those commands talk to the running app |
 | stale socket after a crash | `rm ~/.coban/coban.sock` (coban also replaces it at start) |
+| workers were still running when coban quit or crashed | coban keeps unfinished workers and queued jobs in `~/.coban/session.json` (`0600`; `COBAN_SESSION` moves it), rewritten on every change so even `kill -9` leaves it. The next session sends the orchestrator (or you, if none starts within ~15 s) one notice listing them (id, profile, task, cwd, worktree/branch, owner, or "never started"). Nothing is restarted: check `git status`/`git log` and decide. Finished workers, manual agents and the orchestrator are not listed |
 | Codex: `coban: connect EPERM` / can't commit in a worktree | coban launches codex with a permission profile `coban` (`-c default_permissions="coban"`, extends `:workspace`) that allows only coban's socket as a unix socket and turns on codex's network proxy with no domain allowed, so `coban` works but the internet stays off; `"network": true` drops the proxy (full network). In a `--worktree` checkout the shared git dir and the worktree's git dir are added as writable so it can `git commit`. Applies to codex workers started after coban restarts. If your profile sets its own `--sandbox`/`permissions`, it must allow the socket itself |
 | Cursor asks before every `coban` call | add `"Shell(coban)"` to `permissions.allow` in `~/.cursor/cli-config.json`, or answer from coban's approval box |
 
@@ -244,7 +245,17 @@ priority · waiting for capacity", which keeps a spinner going), on a limit erro
 account is full on the server and its log has been silent for 90 s while it looks busy.
 When a worker hits a usage limit, coban **hands its task off** to the least-spent account of the same kind: the new
 worker gets the original task plus the old worker's last screen, undelivered mail follows it, and the board and the
-orchestrator are told.
+orchestrator are told. A worker that crashes is handed off once the same way; another eligible account is tried
+first, its own account only when nothing else fits. The new task also carries a **handoff note**: the branch, the
+commits since the old worker started, `git status --short`, `git diff --stat`, the old worker's last messages and its
+report path, quoted as untrusted data (secrets masked, size-capped). Coban's git calls for it are read-only and
+time-limited and never use the worker repo's own config, hooks or filters (git runs on a private copy of HEAD and
+the index); whatever can't be read is left out and the handoff goes ahead.
+If the takeover worker hits a limit too, the task moves on to an account not yet tried in that chain (`-devir-2`,
+`-devir-3` …; a crashed takeover worker is not handed off again). When no eligible account is left, the job waits:
+at the earliest known reset of an account it may use it is resumed once there and the orchestrator is told; with no
+known reset time it is only reported. `coban kill <id>` cancels the wait. A user's account rule (`for`) applies at
+every step.
 
 ## Approvals and the input line
 
@@ -282,7 +293,15 @@ Three `coban spawn` flags let the orchestrator hand off sequencing, isolation an
 - **`--after id1,id2`** queues the spawn. It starts once every listed agent is done: idle or exited after having
   worked, with its verify gate passed (or given up). A worker **killed before it was done is not done**: its
   dependents keep waiting (the orchestrator is told) until an agent spawned again under the same `--name` finishes;
-  one killed after finishing still counts. A limit handoff moves the dependency to the `-devir` worker.
+  one killed after finishing still counts. A worker that **crashes** (exits non-zero, not 0/130/143) before it was
+  done is not done either; one that had finished and exits later still counts. A worker cut off by a usage limit is
+  not done (no dependents, no verify) until it really works again, even if it later looks idle. A limit or crash handoff moves the
+  dependency to the `-devir` worker; when no handoff can be made the dependents keep waiting and the orchestrator is
+  told their names and the `coban kill <id> --done|--force` way out.
+  `coban kill <id>` from the CLI or the orchestrator **refuses** an unfinished agent (or queued spawn) that has
+  dependents, closing nothing, and names them: `--done` counts it as done so they start (a verify gate not passed is
+  noted as `verify geçmeden bitti sayıldı`), `--force` kills it unfinished so they keep waiting. `--done` also works on
+  an id killed earlier, which unblocks a stuck queue. Closing it in the TUI or from Telegram is not refused (as `--force`).
   `coban agents` lists queued spawns as `kuyrukta (bekliyor: …)`; `coban kill <id>` cancels one (its own dependents
   then wait too). Dependencies may themselves be queued (chains).
 - **`--worktree[=branch]`** creates a git worktree next to the repo (`<repo>-<id>`, branch `coban/<id>` unless

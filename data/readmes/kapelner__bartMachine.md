@@ -1,11 +1,3 @@
-IMPORTANT
-===========
-
-* For the newest version >=1.4, *before* you load the package, you must set *both* the memory and the special speedup module and newer GC params are also recommended: `options(java.parameters = c("-Xmx20g", "--add-modules=jdk.incubator.vector", "-XX:+UseZGC"))`. If you don't do this you will get errors such as `Error in .jnew("bartMachine.bartMachineRegressionMultThread") : java.lang.NoClassDefFoundError: jdk/incubator/vector/Vector`. If you want GPU optimizations, see the necessary options setup in this README further on.
-
-* For version <1.4, you must set the memory before `options(java.parameters = "-Xmx20g")` to set a larger amount of RAM than the default of 500MB which will get you intro trouble. Only after setting these options, then invoke `library(bartMachine)`. If you don't do this YOU WILL GET OUT OF MEMORY ERRORS OR STUFF THAT LOOKS LIKE THIS `Error in validObject(.Object) : invalid class “jobjRef” object: invalid object for slot "jobj" in class "jobjRef": got class "NULL", should be or extend class "externalptr"`.
-
-
 # bartMachine <img src="bartMachine/man/figures/logo.png" align="right" height="139" alt="bartMachine hex logo" />
 
 [![CRAN status](https://www.r-pkg.org/badges/version/bartMachine)](https://CRAN.R-project.org/package=bartMachine)
@@ -40,6 +32,8 @@ Recent News
 
 December, 2026
 
+v1.4.5 - the last release with the Java engine before the C++ port in 2.0.0. The MCMC sampler's grow, prune and change steps are corrected so it targets the BART posterior exactly. New features include several chains with `num_chains` (reproducible for any number of cores), `dispersed_starts`, `thin`, and convergence diagnostics with `bart_machine_convergence_diagnostics()` (R-hat, effective sample size, Geweke). The release also adds an optional split-point grid (`num_cuts`), better classification tuning in `bartMachineCV()` (Brier loss and a `k` grid of 0.5, 1, 2), and `bart_machine_export()` to carry models to 2.0.0. Models saved by 1.3.4 and later load again. Prediction, cross-validation and wide-data fits are faster, and many bugs are fixed, notably in cross-validation, the permutation tests and the σ² draws. See [NEWS](bartMachine/NEWS.md) for details.
+
 v1.4.4 released - bug fixes (`calc_prediction_intervals()` works on a model loaded into a fresh R session), performance improvements (regression fits are about 1.5-2x faster and allocate about 85-90% less RAM) and more tests (98% coverage of the R code and much of the Java backend).
 
 September, 2026
@@ -55,7 +49,7 @@ v1.3.5-1.4.1.1 released - major speedups using Java 21+ advancements and "Vector
 The Paper
 ---------
 
-For a vignette describing the BART model and bartMachine's features, see our [JSS paper](https://www.jstatsoft.org/article/view/v070i04).
+For a vignette describing the BART model and bartMachine's features, see our [JSS paper](https://www.jstatsoft.org/article/view/v070i04). An updated version for 1.4.5, with every example rerun and new sections on multiple chains and convergence diagnostics, reproducibility, exporting models and using models with [bartMan](https://CRAN.R-project.org/package=bartMan) and [bartXViz](https://CRAN.R-project.org/package=bartXViz), ships with the package: `vignette("bartMachine")`.
 
 
 The Manual
@@ -71,6 +65,15 @@ Setup Instructions
 To install the bartMachine package in R, you first need to install Java and rJava and configure your computer, then you 
 can install the package from CRAN or compile from source.
 
+**bartMachine 2.0.0 and later will not need Java.** 1.4.5 is the last release with the Java engine; 2.0.0 replaces it
+with a C++ engine, so it needs neither Java, rJava nor `options(java.parameters = ...)` (a `java.parameters` option that
+is set is ignored silently; memory is managed by R). Every 1.x release, this one included, still needs Java, rJava and
+`java.parameters` set before the package is loaded, as described below. Also ignored from 2.0.0: the `use_xoshiro`
+argument and the `bartMachine.use_gpu` option (2.0.0 has one random number generator and no GPU support); 1.4.5 warns
+once per R session when either is set to a value other than its default. Models saved with `serialize = TRUE` by 1.x
+cannot be read by 2.0.0: write the models you want to keep with `bart_machine_export(bart_machine, file)` in 1.4.5,
+which saves them in a portable format that 2.0.0 is planned to import.
+
 ### Install Java JDK (not the JRE)
 
 `bartMachine` requires `rJava` which requires the JDK; you cannot just have a JRE! Download the latest [Java JDK](https://jdk.java.net/) and install it properly. (Java >=21 is required for version >=1.4; Java >=8 is required for version <1.4). Specifically v21 is required for GPU optimizations. 
@@ -78,6 +81,18 @@ can install the package from CRAN or compile from source.
 ### Install rJava
 
 Use `install.packages("rJava")` within R. If you experience errors, make sure your `JAVA_HOME` system variable is set to the root of your java installation (on a windows machine that would look something like `C:\Program Files\Java\jdk-13.0.2`). Also try running `R CMD javareconf` from the command line. On ubuntu, you should run `sudo apt-get install r-cran-rjava` to install from the command prompt. If you still have errors, you are not alone! rJava is tough to install and idiosyncratic across different platforms. Google your error message! The majority of issues have been resolved on Q&A forums.
+
+### Set the Java options before loading bartMachine
+
+In every R session, set the Java heap and the Vector API module *before* `library(bartMachine)`, for example
+
+```r
+options(java.parameters = c("-Xmx8g", "--add-modules=jdk.incubator.vector"))
+library(bartMachine)
+```
+
+Without the module you get `java.lang.NoClassDefFoundError: jdk/incubator/vector/Vector`; with too small a heap,
+out-of-memory errors. Use at least `-Xmx8g`, and more for large data. The GPU path needs more flags (see below).
 
 ### Install bartMachine via CRAN
 
@@ -115,7 +130,7 @@ Make sure you add the bin directory for ant to your system PATH variable (on a w
 
 4. Compile the JAVA source code into a JAR using `ant`. You should see a compilation record and then `BUILD SUCCESSFUL` and a total time.
 
-5. Now you can install the package into R using `R CMD INSTALL bartMachine`. On Windows systems, this may fail because it expects multiple architectures. This can be corrected by running `R CMD INSTALL --no-multiarch bartMachine` (I haven't seen this issue in years though). This may also fail if you don't have the required packages installed (e.g. run `install.packages("bartMachineJARs")`, `install.packages("missForest")`, etc). Upon successful installation, the last line of the output should read `DONE (bartMachine)`. In R, you can now run `library(bartMachine)` and start using the package normally.
+5. Now you can install the package into R using `R CMD INSTALL bartMachine`. On Windows systems, this may fail because it expects multiple architectures. This can be corrected by running `R CMD INSTALL --no-multiarch bartMachine` (I haven't seen this issue in years though). This may also fail if you don't have the required packages installed (e.g. run `install.packages("bartMachineJARs")`, `install.packages("checkmate")`, etc). Upon successful installation, the last line of the output should read `DONE (bartMachine)`. In R, you can now run `library(bartMachine)` and start using the package normally.
 
 
 ### Install bartMachine via compilation from source (GPU + CPU)
@@ -130,63 +145,44 @@ GPU acceleration is available via [TornadoVM](https://tornadovm.readthedocs.io/)
 
 4. Install into R using `R CMD INSTALL bartMachine`. **IMPORTANT: You must run this command after building with `ant` to ensure the updated `bart_java.jar` is moved into your R library.**
 
-5. Before loading the package in R, set the JVM flags for your GPU hardware. The five base flags are always required; the rest are TornadoVM backend flags.
+5. In a new R session, set the Java options before loading the package. TornadoVM needs many options, which depend on its version and backend; its installation lists them in the file `$TORNADO_SDK/tornado-argfile`, and this code reads them from there:
 
-   - `-Xmx20g` — heap size
-   - `--add-modules=jdk.incubator.vector` — Vector API (required by bartMachine ≥ 1.4)
-   - `-XX:+UseZGC` — low-pause GC recommended for real-time workloads
-   - `--enable-preview` — TornadoVM's JARs are compiled with Java preview features
-   - `-javaagent:/path/to/bart_java.jar=deps` — TornadoVM's kernel compiler reads class bytes via `ClassLoader.getSystemClassLoader()`; rJava adds this jar to a child class loader after JVM startup, so the system loader cannot see it. Using the jar as a Java agent causes the JVM to append it to the system classpath before any user classes load (Java SE specification guarantee). Since `bart_java.jar` is then on the system classpath, its dependencies (from `bartMachineJARs`) must also be added to the system classpath search; we pass them as agent arguments.
-
-   **Recommended setup snippet for GPU:**
    ```r
-   # 1. Locate the main jar and dependency jars
+   # 1. The options TornadoVM needs, without those that R cannot pass on or that set the memory,
+   #    written as --option=value
+   argfile <- file.path(Sys.getenv("TORNADO_SDK"), "tornado-argfile")
+   flags <- trimws(readLines(argfile))
+   flags <- flags[grepl("^-", flags) & !grepl("^-server|UseParallelGC|UseZGC|^-Xm", flags)]
+   flags <- sub("^(--[a-z-]+) ", "\\1=", flags)
+
+   # 2. The agent that puts bartMachine's jar and its dependencies on the system class path
    bart_jar <- system.file("java", "bart_java.jar", package = "bartMachine")
-   deps     <- c(
-     system.file("java", "fastutil-core-8.5.18.jar", package = "bartMachineJARs"),
-     system.file("java", "commons-math-2.1.jar",     package = "bartMachineJARs")
-   )
-   deps <- deps[nzchar(deps) & file.exists(deps)]
-   agent_flag <- paste0("-javaagent:", bart_jar, "=", paste(deps, collapse = .Platform$path.sep))
+   deps <- system.file("java", c("fastutil-core-8.5.18.jar", "commons-math-2.1.jar"), package = "bartMachineJARs")
+   agent <- paste0("-javaagent:", bart_jar, "=", paste(deps, collapse = .Platform$path.sep))
 
-   # 2. Set JVM flags (change backend as needed: ptx-backend, spirv-backend, opencl-backend, metal-backend)
-   options(java.parameters = c("-Xmx20g", "--add-modules=jdk.incubator.vector", "-XX:+UseZGC",
-       "--enable-preview",
-       agent_flag,
-       "-Dtornado.backends=ptx-backend", #this is for Nvidia (for other hardware, see next five sections below)
-       "--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED",
-       "--add-opens=java.base/jdk.internal.loader=ALL-UNNAMED"))
-
-   # 3. Load the package
+   # 3. Set the options and load the package
+   options(java.parameters = c("-Xmx8g", "--add-modules=jdk.incubator.vector", flags, agent))
    library(bartMachine)
    ```
 
-   **NVIDIA GPU (CUDA/PTX backend):**
-   Keep `-Dtornado.backends=ptx-backend` in the snippet above.
+   `TORNADO_SDK` must also be set in the environment that R runs in (check `Sys.getenv("TORNADO_SDK")`). The `-javaagent` option is needed because TornadoVM's kernel compiler looks for class files on the system class path, while rJava loads `bart_java.jar` through a child class loader.
 
-   **Intel GPU (Level Zero / SPIR-V backend):**
-   Use `-Dtornado.backends=spirv-backend` in the snippet above instead of `-Dtornado.backends=ptx-backend`.
+   The backend is chosen when TornadoVM is installed: PTX for NVIDIA GPUs, SPIR-V for Intel GPUs, OpenCL for AMD, Intel and others (and Macs), or Metal for Apple Silicon (experimental). The options in `tornado-argfile` match it.
 
-   **AMD GPU or Intel GPU (OpenCL backend):**
-   Use `-Dtornado.backends=opencl-backend` in the snippet above instead of `-Dtornado.backends=ptx-backend`.
+   **Check that the GPU is found.** If anything is missing, bartMachine uses the CPU without an error or a message:
+   ```r
+   rJava::.jfield("bartMachine.GpuPredictorBridge", "Z", "GPU_AVAILABLE")  # should be TRUE
+   ```
+   If it is `FALSE`, the usual causes are that bartMachine was compiled without TornadoVM (step 3), that the options were set after Java had started (any package that uses rJava starts it), or a missing GPU driver. `$TORNADO_SDK/bin/tornado --devices` lists the devices TornadoVM itself finds.
 
-   **Mac — Apple Silicon or Intel Mac (OpenCL backend, supported):**
-   Use `-Dtornado.backends=opencl-backend` in the snippet above instead of `-Dtornado.backends=ptx-backend`.
-   Note: macOS ships with OpenCL (deprecated but functional) and is the recommended path. TornadoVM's Metal backend is still experimental but can be tried on Apple Silicon:
-
-   **Mac — Apple Silicon (Metal backend, experimental):**
-   Use `-Dtornado.backends=metal-backend` in the snippet above instead of `-Dtornado.backends=ptx-backend`.
-
-   For the authoritative, version-specific list of all required flags for your TornadoVM build, run `$TORNADO_SDK/bin/tornado --printJVMFlags` and append any additional flags it emits to the `java.parameters` vector above.
-
-6. GPU acceleration is enabled by default. You can toggle it per-session:
+6. GPU acceleration is enabled by default. The option is read when a model is built, so set it before building:
    ```r
    options(bartMachine.use_gpu = TRUE)   # default — use GPU when available
    options(bartMachine.use_gpu = FALSE)  # force CPU path
    ```
    At runtime the GPU path activates only when a real CUDA/OpenCL device is found; it falls back to CPU transparently if no GPU is available or if `GpuForestPredictor` cannot be loaded.
 
-The following regression operations dispatch directly to the GPU when the number of test records is ≥ 1,000:
+The following operations, for both regression and classification, dispatch directly to the GPU when the number of test records is ≥ 1,000:
 
 - **Posterior mean prediction** (`predict`)
 - **Posterior samples** (`bart_machine_get_posterior`)
@@ -198,12 +194,27 @@ The following regression operations are Java-parallelized (CPU thread pool) and 
 - **Covariate importance tests** (`cov_importance_test`)
 - **k-fold cross-validation** (`k_fold_cv`)
 
-Classification and prediction batches with fewer than 1,000 records always use the CPU path.
+Prediction batches with fewer than 1,000 records, and `calc_prediction_intervals` for any number of records, always use the CPU path.
 
 
 #### Limiting CPU core usage
 
 (At least under GNU/Linux) even if you set `set_bart_machine_num_cores(1)`, CPU usage per process can be much larger than 100% (reaching at times 200% or 300%). This can lead to CPU overloading, especially if you run multiple bartMachines in parallel (for example, if you use the [SuperLearner](https://cran.r-project.org/web/packages/SuperLearner/) package and use parallelization). This seems to be a consequence of the garbage collector. One way to avoid this problem is to issue `Sys.setenv(JAVA_TOOL_OPTIONS = "-XX:ParallelGCThreads=1")` *before* invoking `library(bartMachine)`. (If you use a cluster, for example a SNOW cluster, you will want to do this in the slaves too, for example `clusterEvalQ(the_name_of_your_cluster, {Sys.setenv(JAVA_TOOL_OPTIONS = "-XX:ParallelGCThreads=1")})`).
+
+#### Number of chains for large n
+
+When the training set is large, prefer several MCMC chains with fewer draws each to one long chain. Tan, Ronen, Saarinen & Yu ([2024](https://doi.org/10.48550/arXiv.2406.19958)) show that the number of iterations the BART sampler needs to reach the region of high posterior probability grows with n, and in their simulations splitting a fixed budget of posterior draws among 2 to 10 chains (each with its own burn-in) lowered the RMSE and improved credible-interval coverage, more so as n grew. In bartMachine, set `num_chains` in `bartMachine()` and keep `num_iterations_after_burn_in`, which is the total number of draws over all chains, e.g. `bartMachine(X, y, num_chains = 8, seed = 1)`. Every chain repeats the `num_burn_in` burn-in iterations, so chains beyond the number of cores add build time. With a `seed` and `num_chains` the model is the same for any number of cores, and `dispersed_starts = TRUE` starts the chains from different trees. By default there is one chain per core, as before.
+
+#### Checking convergence across chains (R-hat)
+
+`bart_machine_convergence_diagnostics()` compares the chains of a model by the rank-normalised split R-hat and the bulk and tail effective sample sizes (ESS) of Vehtari, Gelman, Simpson, Carpenter & Bürkner ([2021](https://doi.org/10.1214/20-BA1221)), for sigma^2 (regression), the number of leaves of the sum of trees, and f(x) at a sample of training rows, and it flags R-hat above 1.01. It is written in base R and agrees with the [posterior](https://cran.r-project.org/package=posterior) package. `summary()` shows the R-hat of sigma^2 (the number of leaves for classification) and `plot_convergence_diagnostics()` puts it in the sigma^2 plot. Among the BART packages on CRAN, none of BART, dbarts, BayesTree, stochtree and flexBART computes R-hat or ESS (BART has the within-chain Geweke test, `gewekediag()`). Chains that all start from stumps can agree and still share a bias, so for a stronger check build the model with several chains and dispersed starts:
+
+```r
+bart_machine = bartMachine(X, y, num_chains = 4, dispersed_starts = TRUE, seed = 1)
+bart_machine_convergence_diagnostics(bart_machine)
+```
+
+BART chains mix slowly, so R-hat is often above 1.01 at the default chain lengths; more burn-in (`num_burn_in`) and more draws per chain bring it down. The same function also reports, for each quantity, the largest Geweke (1992) |z| over the chains (column `geweke_z_max`, flagged above 1.96 in `geweke_flag`), a within-chain test comparing the first 10% of each chain's draws with the last 50% that works even with one chain and agrees with `coda::geweke.diag()`.
 
 #### Benchmarks
 

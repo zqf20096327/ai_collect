@@ -106,22 +106,22 @@ pnpm update -g @hostinger/mcp
 
 This package installs the following MCP server commands:
 
-- `hostinger-api-mcp` — unified server over every operation (545 total)
+- `hostinger-api-mcp` — unified server over every operation (552 total)
 - `hostinger-agency-hosting-mcp` — 43 operations for agency-hosting
 - `hostinger-agent-readiness-mcp` — 4 operations for agent-readiness
 - `hostinger-ai-router-mcp` — 12 operations for ai-router
 - `hostinger-billing-mcp` — 14 operations for billing
-- `hostinger-dns-mcp` — 12 operations for dns
+- `hostinger-dns-mcp` — 11 operations for dns
 - `hostinger-domains-mcp` — 48 operations for domains
 - `hostinger-ecommerce-mcp` — 67 operations for ecommerce
 - `hostinger-feedback-mcp` — 2 operations for feedback
 - `hostinger-gpu-mcp` — 12 operations for gpu
 - `hostinger-horizons-mcp` — 11 operations for horizons
-- `hostinger-hosting-mcp` — 74 operations for hosting
-- `hostinger-mail-mcp` — 39 operations for mail
-- `hostinger-managed-apps-mcp` — 43 operations for managed-apps
-- `hostinger-reach-mcp` — 78 operations for reach
-- `hostinger-vps-mcp` — 65 operations for vps
+- `hostinger-hosting-mcp` — 79 operations for hosting
+- `hostinger-mail-mcp` — 41 operations for mail
+- `hostinger-managed-apps-mcp` — 46 operations for managed-apps
+- `hostinger-reach-mcp` — 73 operations for reach
+- `hostinger-vps-mcp` — 68 operations for vps
 - `hostinger-wordpress-mcp` — 43 operations for wordpress
 
 Every binary exposes the same seven tools; a scoped binary only searches and executes its own group's operations. `hostinger-api-mcp` remains the backwards-compatible default.
@@ -953,6 +953,13 @@ up the `item_id` values available for purchase.
 Domain registration items need the domain name in `metadata.domain`. Once the order
 completes, register the domain with `Complete domain setup`.
 
+Ordering a Managed apps plan (catalog category `MANAGED_APPS`) creates a virtual machine that
+waits for setup. The order response does not include the virtual machine ID: find the new virtual
+machine with Managed apps `List virtual machines`, which lists newest first, as the first one in the
+`initial` state, and use its `id` (not the subscription ID) as `virtualMachineId`. Finish with
+`Setup virtual machine`: `data_center_id` is required; leave out `catalog_application_id` for an
+empty Debian 13 virtual machine with Docker.
+
 If no payment method is provided, your default payment method will be used automatically.
 
 If the response is `202 Accepted`, the payment is still being processed and the order will
@@ -1189,21 +1196,6 @@ Use this endpoint to view current DNS configuration for domain management.
 - **Method**: `GET`
 - **Path**: `/api/dns/v1/zones/{domain}`
 
-#### dns_records_update
-
-Deprecated: to add a record use the add DNS record endpoint, to change one value use the update one
-DNS record endpoint, to remove one value use the delete DNS records endpoint with `content`.
-
-Update DNS records for the selected domain.
-
-Using `overwrite = true` will replace existing records with the provided ones. 
-Otherwise existing records will be updated and new records will be added.
-
-Use this endpoint to modify domain DNS configuration.
-
-- **Method**: `PUT`
-- **Path**: `/api/dns/v1/zones/{domain}`
-
 #### dns_records_delete
 
 Delete DNS records for the selected domain.
@@ -1238,6 +1230,9 @@ when omitted, the existing TTL is kept (a new name and type gets the default TTL
 Adding a mail record (`MX`, or an SPF or DKIM `TXT`) to a domain without real mail records also removes
 the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF
 and DMARC), because they would block the new mail setup.
+
+The domain must have a DNS zone at Hostinger. If it has none, for example because its DNS is hosted
+by another provider, the response is `404` and nothing changes.
 
 To change one existing value, use the update one DNS record endpoint. To remove one, use the
 delete DNS records endpoint with `content`.
@@ -1689,6 +1684,10 @@ After registration, the registry may require the owner contact to be verified by
 number or contact name before a deadline, after which the domain is suspended. The
 `contact_verification` field shows what needs verifying, its state and the deadline.
 
+Only domains registered at Hostinger are found here. A domain registered elsewhere, even one used
+by a Hostinger website or DNS zone, returns 404 `Domain is not registered at Hostinger`. Call
+`Get domain list` first to see which domains are in the portfolio.
+
 Use this endpoint to view comprehensive domain configuration and status.
 
 - **Method**: `GET`
@@ -1741,6 +1740,10 @@ Use this endpoint to make domain owner's information publicly visible.
 Retrieve renewal information for a specified domain, including its status, current
 expiration date, whether it can be renewed, whether it is in its grace or redemption period,
 and when each of those periods ends.
+
+Only domains registered at Hostinger have renewal information. A domain registered elsewhere,
+even one used by a Hostinger website or DNS zone, returns 404 `Domain is not registered at
+Hostinger`. Call `Get domain list` first to see which domains are in the portfolio.
 
 Use this endpoint to build renewal automation and expiry monitoring for a single domain.
 
@@ -2406,25 +2409,4 @@ Retrieve the stores associated with your account.
 
 #### ecommerce_stores_create
 
-Create a new store for your account.
-
-A primary sales channel is created alongside the store.
-
-- **Method**: `POST`
-- **Path**: `/api/ecommerce/v1/stores`
-
-#### ecommerce_stores_metadata
-
-Get a store's readiness metadata: whether payment methods and shipping are configured,
-plus its default currency. Useful to verify prerequisites before building a storefront.
-
-- **Method**: `GET`
-- **Path**: `/api/ecommerce/v1/stores/{store_id}/metadata`
-
-#### ecommerce_stores_quick-link-social-profiles
-
-Get the public Facebook, Instagram and TikTok profile URLs shown on the store's Quick Link page.
-`social_profiles` is null when the store has no Quick Link.
-
-- **Method**: `GET`
-- **Path**: `/api/ecommerce/v1/stores/{store_id}/q
+Create a new store for your acco

@@ -49,7 +49,8 @@ homelab box or a server.
   revisions stay, tags never move and nothing is deleted.
 - **Several upstreams.** List more than one, in order. When Hugging Face
   is down the registry carries on from the next, which can be another
-  Model Delivery registry.
+  Model Delivery registry. A repository it holds keeps taking its
+  branches and tags from the upstream it came from.
 - **Push and upload your own**, with `modelctl push` or with Hugging Face
   tools: `hf upload`, `upload_folder`, `create_commit`. See
   [the note on large files](#hugging-face-compatibility).
@@ -173,8 +174,9 @@ The server and the command line are the same program, `modelctl`.
 | **With Go** | `go install github.com/model-delivery/registry/cmd/modelctl@latest` |
 | **From source** | `task build`; see [building from source](#building-from-source). |
 
-The Homebrew and Scoop packages install the same release binaries and
-follow each release within about an hour, and so does the Helm chart.
+The Homebrew and Scoop packages install the same release binaries. They
+and the Helm chart are updated on a schedule, so they can take up to about
+a day to follow a release.
 The Unraid template runs the `latest` image. More package managers and NAS app catalogues are
 [on the roadmap](docs/roadmap.md#packaging).
 
@@ -199,7 +201,16 @@ modelctl restore <file>|--latest    put a backup back (registry stopped)
 ```
 
 Client commands read `MODELCTL_ENDPOINT` (default `http://localhost:8080`)
-and `MODELCTL_TOKEN`. Every one accepts `--json` for scripts. `mirror`,
+and `MODELCTL_TOKEN`. Every one accepts `--json` for scripts, and then
+prints the registry's answer as it was sent (see [docs/api.md](docs/api.md);
+for `mirror`, the stream's last line; for `inspect --revision`, both answers, as
+`repository` and `revision`). Up to v0.6.1, `mirror --json` also printed
+keys that are always empty on its last line (`path`, `status`, `size`,
+`error`, `kind`, `outcome`, `previous`, `detail`, and `refs` as `null`;
+with `--all-refs`, also `sha`, `ref`, a `files` of `0`, and a ref's empty
+`sha`, `previous` or `detail`); they are no longer printed, and every
+other key still is. `pull`, `token revoke`, `follow stop`,
+`backup download` and `verify` print a document of their own. `mirror`,
 `push`, `pull`, `list`, `inspect`, `delete`, `follow stop` and `sync` work
 on models unless given `--repo-type dataset`, the same flag `hf download`
 and `hf upload` take.
@@ -314,13 +325,15 @@ row, and the exact routes.
 - **A sync only adds.** A branch or tag deleted upstream stays in the
   registry, and a tag moved upstream is reported, not moved.
 - **Pull-through caching never refreshes a branch it already holds.** It
-  fetches what the registry lacks; following is what keeps a branch
-  current.
+  fetches what the registry lacks, under whatever name it is asked for;
+  following is what keeps a branch current.
 - **`modelctl mirror` copies whole revisions.** To fetch only some files
   of a repository, use pull-through caching.
 - **Several upstreams are tried in order, not combined.** A revision's
-  listing comes whole from one upstream, and the first upstream that has a
-  repository decides what its branches and tags point at. See
+  listing comes whole from one upstream. A repository's branches and tags
+  come from the upstream it was first recorded from, and for one not held
+  yet from the first upstream that has it, among those whose scope covers
+  it. See
   [several upstreams](docs/operations.md#several-upstreams).
 - **Repository ids are `namespace/name`**, and are case-sensitive.
 

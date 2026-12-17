@@ -1,34 +1,26 @@
-<div align="center">
-  <img src="assets/hero.svg" width="100%" alt="Lightweight Speech Enhancement — State-space modeling meets efficient convolution" />
-</div>
+<h1 align="center">
+  <img src="assets/wave.svg" width="78" height="60" alt=""><br>
+  Lightweight Speech Enhancement
+</h1>
 
 <p align="center">
-  <a href="https://doi.org/10.1016/j.dsp.2026.105987"><img src="https://img.shields.io/badge/Paper-DSP%202026-7C3AED?style=for-the-badge" alt="Paper" /></a>
-  <a href="https://doi.org/10.1016/j.dsp.2026.105987"><img src="https://img.shields.io/badge/DOI-10.1016%2Fj.dsp.2026.105987-0891B2?style=for-the-badge" alt="DOI" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/Code-MIT-10B981?style=for-the-badge" alt="MIT License" /></a>
+  <strong>State-space modeling and depthwise separable convolution</strong><br>
+  Chen&nbsp;Jiang<sup>*</sup> · Dai&nbsp;Gao<sup>*</sup> · Sirui&nbsp;Wang · Chengxuan&nbsp;Zou · Jie&nbsp;Liu<br>
+  <sub><sup>*</sup> Equal contribution</sub>
 </p>
 
 <p align="center">
-  Official PyTorch implementation of<br />
-  <strong>Lightweight speech enhancement with state-space model and depthwise separable convolution</strong>
+  <em>Digital Signal Processing · Vol. 174 · 2026</em>
 </p>
 
 <p align="center">
-  Chen Jiang<sup>*</sup> · Dai Gao<sup>*</sup> · Sirui Wang · Chengxuan Zou · Jie Liu<br />
-  <sub><sup>*</sup>Equal contribution · Digital Signal Processing, Volume 174, 2026</sub>
+  <a href="https://doi.org/10.1016/j.dsp.2026.105987">Paper</a> &nbsp;·&nbsp;
+  <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
+  <a href="#results">Results</a> &nbsp;·&nbsp;
+  <a href="#citation">Citation</a>
 </p>
 
-## At a glance
-
-The model combines a lightweight state-space FeatureMask with depthwise separable convolution, psychoacoustic spectral compression, multi-scale context modeling, and efficient phase refinement. On VoiceBank + DEMAND, it reaches **PESQ 3.32** and **STOI 0.956** with only **1.65M parameters** and **0.50G MACs**.
-
-### Why it is lightweight
-
-- **AISC** preserves low-frequency detail while compressing high-frequency bins through a fixed ERB filter bank.
-- **DSConv + ASPP** extracts multi-scale context with substantially lower cost than standard convolution.
-- **LightS4 FeatureMask** models long-range time–frequency dependencies along two paths.
-- **GLA refinement** improves phase with only three Griffin–Lim iterations.
-- **Auxiliary speaker classification** strengthens enhancement in human-voice interference during training only.
+This PyTorch model suppresses noise by learning a mask across time and frequency. On VoiceBank + DEMAND, it achieves **3.32 PESQ** and **0.956 STOI** with **1.65M parameters** and **0.50G MACs**.
 
 ## Architecture
 
@@ -37,6 +29,14 @@ The model combines a lightweight state-space FeatureMask with depthwise separabl
 </div>
 
 <p align="center"><sub>Figure 1 from the paper. The classifier is used during training; Griffin–Lim refinement is used during inference.</sub></p>
+
+### Why it is lightweight
+
+- **AISC** preserves low-frequency detail while compressing high-frequency bins through a fixed ERB filter bank.
+- **DSConv + ASPP** extracts multi-scale context with substantially lower cost than standard convolution.
+- **LightS4 FeatureMask** models long-range time–frequency dependencies along two paths.
+- **GLA refinement** improves phase with only three Griffin–Lim iterations.
+- **Auxiliary speaker classification** strengthens enhancement in human-voice interference during training only.
 
 ### Module breakdown
 
@@ -122,7 +122,7 @@ pip install -e ".[profile]"
 
 ### 2. Prepare metadata
 
-Training consumes JSON lists that pair clean speech with a noise recording:
+Create separate training and validation JSON files. Each entry pairs a clean speech recording with a noise-only recording. Use absolute paths or paths relative to the working directory.
 
 ```json
 [
@@ -133,7 +133,7 @@ Training consumes JSON lists that pair clean speech with a noise recording:
 ]
 ```
 
-Speaker labels for the auxiliary classifier are inferred from clean filenames such as `p226_001.wav`.
+The loader converts audio to mono at 16 kHz and reads speaker IDs from clean filenames such as `p226_001.wav`. Training samples a two-second segment and mixes it at 0, 5, 10, or 15 dB. Validation uses a repeatable noise segment for each entry and cycles through 2.5, 7.5, 12.5, and 17.5 dB.
 
 ### 3. Train
 
@@ -145,7 +145,20 @@ python scripts/train.py \
 
 The defaults reproduce the paper configuration: 16 kHz audio, 2 s training segments, a 400-point STFT with 100-point hop, Adam at `5e-4`, exponential decay `0.99`, and 150 epochs.
 
-### 4. Profile
+### 4. Validation and checkpoints
+
+Validation runs after each epoch on up to 100 full utterances. Set `--eval_limit` to the size of your validation list to score the whole split. Use `--no-eval_full_length` for two-second segments.
+
+| Output | Contents |
+| --- | --- |
+| `results/training_history.csv` | Losses, learning rates, paired wideband PESQ means and skipped counts |
+| `results/pesq_analysis/epoch_*_pesq.csv` | Per-utterance scores for the noisy and enhanced signals |
+| `checkpoints/best_model_metricgan.pth` | Checkpoint with the highest mean enhanced PESQ |
+| `checkpoints/epoch_*_model.pth` | Periodic checkpoints, every five epochs by default |
+
+PESQ requires the `pesq` extension, which may need a C compiler during installation. Both means use the same utterances. Validation stops if no pair can be scored.
+
+### 5. Profile
 
 ```bash
 python scripts/profile_model.py --num_speakers 28
@@ -162,13 +175,13 @@ python scripts/profile_flops.py
 .
 ├── assets/                         # model figure and original result tables
 ├── scripts/
-│   ├── train.py                    # training entry point
+│   ├── train.py                    # training and validation
 │   ├── profile_model.py            # parameter profiling
 │   ├── profile_flops.py            # MAC profiling
 │   └── profile_discriminator.py
 └── src/speech_enhancement/
     ├── config.py                   # paper defaults
-    ├── data/                       # VoiceBank + DEMAND pipeline
+    ├── data/                       # audio I/O, mixing and speaker labels
     ├── dsp/                        # STFT utilities
     ├── models/                     # AISC, DSConv, ASPP, LightS4, decoder
     └── training/                   # losses, metrics, evaluation, checkpoints

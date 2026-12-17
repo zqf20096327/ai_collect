@@ -8,7 +8,7 @@
   <a href="https://www.linkedin.com/feed/update/urn:li:activity:7536303632422576128/"><img alt="LinkedIn post" src="https://img.shields.io/badge/LinkedIn-post-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
   <a href="https://amberox.vercel.app"><img alt="Live demo" src="https://img.shields.io/badge/▶_Live_demo-amberox.vercel.app-f59e0b?style=for-the-badge" /></a>
   <a href="https://github.com/tharunkumardeveloper/amberox/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/tharunkumardeveloper/amberox/ci.yml?branch=main&style=for-the-badge&label=CI&logo=githubactions&logoColor=white" /></a>
-  <img alt="Tests: 125 passing" src="https://img.shields.io/badge/tests-125_passing-10b981?style=for-the-badge&logo=vitest&logoColor=white" />
+  <img alt="Tests: 128 passing" src="https://img.shields.io/badge/tests-128_passing-10b981?style=for-the-badge&logo=vitest&logoColor=white" />
   <img alt="Lighthouse accessibility 100" src="https://img.shields.io/badge/Lighthouse_a11y-100-10b981?style=for-the-badge&logo=lighthouse&logoColor=white" />
   <img alt="Google Gemini" src="https://img.shields.io/badge/Google_Gemini-8e75b2?style=for-the-badge&logo=googlegemini&logoColor=white" />
   <img alt="Cloud Run ready" src="https://img.shields.io/badge/Cloud_Run-ready-4285f4?style=for-the-badge&logo=googlecloud&logoColor=white" />
@@ -20,6 +20,12 @@
   <img src="docs/screenshots/2-agents-live.jpg" alt="A real catch: Devil's Advocate rejects the checklist because it has no permissions task, a red send-back edge leads to a Fix checklist node, and Workhorse adds it before the plan is verified" width="900" />
   <br/><sub>A real catch: Devil's Advocate's code check rejects a checklist with no permissions task → Workhorse fixes it → 5/5 checks pass → <b>Verified ✓</b></sub>
 </p>
+
+## Demo Video
+
+[![Amberox demo video: 3 AI agents that argue until it's right](https://img.youtube.com/vi/2XG4aPgSuo0/maxresdefault.jpg)](https://www.youtube.com/watch?v=2XG4aPgSuo0)
+
+**▶ [Watch on YouTube (4 min)](https://www.youtube.com/watch?v=2XG4aPgSuo0)**: live run, a real Devil's Advocate catch, stress test, tech stack and security. Chapters and captions: [docs/DEMO_VIDEO.md](docs/DEMO_VIDEO.md).
 
 ## Chosen Vertical
 
@@ -86,7 +92,7 @@ One evidence file per judged area, with measured numbers: [Code quality](docs/CO
 | **Code quality** | Typed end to end (TypeScript + zod), one module per agent and per validator. ESLint enforces **complexity ≤ 12, ≤ 80 lines per function, depth ≤ 3, ≤ 4 params** on server *and* client, all clean in [CI](.github/workflows/ci.yml) |
 | **Security** | Strict input schemas, prompt-injection guard, helmet, CORS allow-list, rate limits, see [Security](#security) |
 | **Efficiency** | Parallel steps, one AI review, 15-minute cache, 0-call demo, see [Efficiency](#efficiency) |
-| **Testing** | 125 tests incl. API, fallback, stress test and axe scans, plus a [single AI vs trio benchmark](docs/benchmark.md), see [Testing](#testing) |
+| **Testing** | 128 tests incl. API, fallback, stress test and axe scans, plus a [single AI vs trio benchmark](docs/benchmark.md), see [Testing](#testing) |
 | **Accessibility** | Lighthouse 100 + automated axe-core checks, see [Accessibility](#accessibility) |
 | **Google services** | Gemini for all agents, Cloud Run config, Calendar export, see [Google Services](#google-services) |
 
@@ -126,7 +132,7 @@ Lighthouse **100** on mobile and desktop. Every field has a label with linked er
 
 ## Testing
 
-**125 Vitest tests** (80 server, 45 client) run on every push in [CI](.github/workflows/ci.yml): lint → typecheck → test → build. They cover validators, input limits and injection, midnight end times, retry and the Gemini → Groq fallback, the revision loop and budget safety net, 400/404/429, CORS, the zero-call recorded run, the concierge, the Cloud Run static mode, graph connectivity, SSE parsing, `.ics`, saved plans, the rule-based fallback (every event kind passes all 5 checks), safety + contingency rules, the readiness score, the stress-test API, form validation, the run sheet, WhatsApp lists, plan diffs and axe-core WCAG 2.1 AA scans with a negative control. Per-suite table: [docs/overview.md](docs/overview.md#testing).
+**128 Vitest tests** (80 server, 48 client) run on every push in [CI](.github/workflows/ci.yml): lint → typecheck → test → build. They cover validators, input limits and injection, midnight end times, retry and the Gemini → Groq fallback, the revision loop and budget safety net, 400/404/429, CORS, the zero-call recorded run, the concierge, the Cloud Run static mode, graph connectivity, SSE parsing, `.ics`, saved plans, the rule-based fallback (every event kind passes all 5 checks), safety + contingency rules, the readiness score, the stress-test API, form validation, the run sheet, WhatsApp lists, plan diffs, the opening animation (skips, reduced motion) and axe-core WCAG 2.1 AA scans with a negative control. Per-suite table: [docs/overview.md](docs/overview.md#testing).
 
 ## Efficiency
 
@@ -173,6 +179,15 @@ Step-by-step: [implementation.md §10](implementation.md#10-deploy-on-vercel).
 ---
 
 _The logo was prepared before the event; all code was written during the event window._
+
+## Team
+
+**Team AMBEROX** · PromptWars × Syntax Squad
+
+| Member | GitHub |
+| --- | --- |
+| Tharun Kumar C (team lead) | [@tharunkumardeveloper](https://github.com/tharunkumardeveloper) |
+| Dharani K | [@dharanikarthi](https://github.com/dharanikarthi) |
 
 ## Repository Layout
 

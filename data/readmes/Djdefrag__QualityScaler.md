@@ -16,7 +16,7 @@
     </div>
     <br>
     <div align="center">
-        <img src="https://github.com/user-attachments/assets/040e3880-3adb-478a-9a82-df2c5dc12fad">
+        <img src="https://github.com/user-attachments/assets/4a53b5a4-d2fb-4574-8fee-53f81f75f879">
     </div>
 </body>
 </html>
@@ -47,19 +47,18 @@
 QualityScaler is a Windows app powered by AI to enhance, upscale and de-noise photographs and videos.
 
 ## ✨ Features
-- Elegant and easy to use GUI
-- Image and video upscale
+- Elegant and easy-to-use GUI
+- Image and video upscaling
 - Multiple GPUs support
-- Compatible images - jpg, png, tif, bmp, webp, heic
-- Compatible video - mp4, webm, mkv, flv, gif, avi, mov, mpg, qt, 3gp
-- Automatic image tiling to avoid GPU VRAM limitation
-- Resize image/video before upscaling
-- Interpolation between the original file and the upscaled file
-- Video upscaling STOP & RESUME
-- 🔒 Privacy focused - no internet connection required, everything runs on your PC
-
-## 🎬 How to use QualityScaler?
-[movie_max_vp9.webm](https://github.com/user-attachments/assets/4a1984be-c8c8-464b-a3d1-43445635b165)
+- Compatible images: jpg, jpeg, png, webp, bmp, tif, tiff
+- Compatible videos: mp4, webm, mkv, flv, gif, m4v, avi, mov, qt, 3gp, mpg, mpeg, vob
+- Automatic image tiling to help manage GPU memory
+- Resize images and videos before upscaling
+- AI sharpening with OFF, Low and High options
+- Choose between On disk and In-memory video processing
+- Video upscaling STOP & RESUME with the On disk pipeline; In-memory jobs restart from the beginning
+- Light, Dark and System themes
+- Privacy focused - processing runs locally; an internet connection is only needed to download the models and FFmpeg
 
 ## 🤖 Other AI projects
 - [RealScaler](https://github.com/Djdefrag/RealScaler) - image/video AI upscaler (Real-ESRGAN)
@@ -86,16 +85,17 @@ QualityScaler is completely written in Python, from backend to frontend.
 
 ## 🧑‍💻 Make it work by yourself
 **Prerequisites**
-- [Python](https://www.python.org/downloads/) installed on your PC
+- [Python](https://www.python.org/downloads/) installed on your PC. Use a version compatible with `onnxruntime-directml==1.24.4`.
 - [VSCode](https://code.visualstudio.com/) installed on your PC
-- [AI models](https://gofile.io/d/b4Ds9u) downloaded
+- [AI models](https://gofile.io/d/2JtkMMNk) downloaded
 - [ffmpeg.exe](https://www.gyan.dev/ffmpeg/builds/) downloaded (release build > ffmpeg-release-essentials.7z)
 
 **Getting started**
 - Download the project on your PC (green button Code > Download ZIP)
 - Extract the project from the .zip
-- Extract the AI models files in the `/AI-onnx` folder
-- Extract `ffmpeg.exe` in the `/Assets` folder
+- Keep the `commonCore` and `commonUI` folders in the project root, next to `QualityScaler.py`. They are included in this repository.
+- Extract the ONNX model files directly into the `/AI-onnx` folder, not into a nested subfolder.
+- Extract `ffmpeg.exe` directly into `/Assets`, so its path is `/Assets/ffmpeg.exe`.
 - Open the project with VSCode (drag & drop the project directory onto VSCode)
 - Click on `QualityScaler.py` in the left sidebar (VSCode will ask to install the Python extension)
 - Install dependencies: open the VSCode "Terminal" panel and run `pip install -r requirements.txt`
@@ -148,8 +148,9 @@ QualityScaler is completely written in Python, from backend to frontend.
     - [x] Updated AI-engine (onnxruntime-directml)
     - [x] Video frames extraction by FFMPEG (x10 times faster)
 - [ ] 2026.X version
-    - [x] Implement new AI models
-    - [x] App interface % scaling
+    - [x] Implement new AI models, including experimental TinySRx4
+    - [x] App interface scaling and Light/Dark/System themes
+    - [x] In-memory video processing pipeline
     - [ ] TTA upscale mode
 
 </details>

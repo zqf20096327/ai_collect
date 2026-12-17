@@ -101,12 +101,12 @@
 | :--- | :--- | :--- | :--- |
 | **Windows (x64)** | **`AI_Knowledge_Studio_Setup_v1.0.exe`** | [点此高速下载](https://soure.oss-cn-hangzhou.aliyuncs.com/soft/knowledge/AI_Knowledge_Studio_Setup_v1.0.exe) | **⭐ 推荐 Windows 大众用户**：标准安装向导，自动创建桌面快捷方式 |
 | **Windows (x64)** | **`LocalKnowledgeAI_v1.0_Portable.zip`** | [点此高速下载](https://soure.oss-cn-hangzhou.aliyuncs.com/soft/knowledge/LocalKnowledgeAI_v1.0_Portable.zip) | **Windows 绿色便携版**：解压双击 `LocalKnowledgeAI.exe` 直接运行，免安装 |
-| **macOS (M1–M4)** | **`LocalKnowledgeAI-macOS-arm64-v1.1.0.dmg`** | [点此高速下载](https://soure.oss-cn-hangzhou.aliyuncs.com/soft/knowledge/LocalKnowledgeAI-macOS-arm64-v1.1.0.dmg) | **⭐ 推荐所有 Mac 用户**：拖入 Applications 即用，内置原生桌面窗口 |
+| **macOS (M1–M4)** | **`LocalKnowledgeAI-macOS-arm64-v1.1.1.dmg`** | [点此高速下载](https://soure.oss-cn-hangzhou.aliyuncs.com/soft/knowledge/LocalKnowledgeAI-macOS-arm64-v1.1.1.dmg) | **⭐ 推荐所有 Mac 用户**：拖入 Applications 即用，内置原生桌面窗口 |
 
 <details>
 <summary>⚙️ 进阶 / 极客选项：macOS 无界面 Web 服务版 & SHA256 校验文件（普通 Mac 用户直接下上方 .dmg 即可）</summary>
 
-- **macOS 绿色 Web 服务版 (`LocalKnowledgeAI-macOS-arm64-v1.1.0-WebService.zip`)**：[阿里云 OSS 直链](https://soure.oss-cn-hangzhou.aliyuncs.com/soft/knowledge/LocalKnowledgeAI-macOS-arm64-v1.1.0-WebService.zip)（免安装，解压后运行 `启动Web服务版.command` 在浏览器打开）
+- **macOS 绿色 Web 服务版 (`LocalKnowledgeAI-macOS-arm64-v1.1.1-WebService.zip`)**：[阿里云 OSS 直链](https://soure.oss-cn-hangzhou.aliyuncs.com/soft/knowledge/LocalKnowledgeAI-macOS-arm64-v1.1.1-WebService.zip)（免安装，解压后运行 `启动Web服务版.command` 在浏览器打开）
 - **全平台校验文件 (`SHA256SUMS.txt`)**：[阿里云 OSS 直链](https://soure.oss-cn-hangzhou.aliyuncs.com/soft/knowledge/SHA256SUMS.txt)
 
 </details>

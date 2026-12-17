@@ -8,8 +8,6 @@ Please consult the readme that applies to your version of the plugin you are run
 
 [Claude](docs/ai/claude/README.md), [GitHub Copilot](docs/ai/github_copilot/README.md), [Grok](docs/ai/grok/README.md), [Codex](docs/ai/codex/README.md), [Pi](docs/ai/pi/README.md), [OpenCode](docs/ai/opencode/README.md) and [OpenAI Compatible](docs/ai/openai_compatible/README.md) (LM Studio, llama.cpp, vLLM, Ollama, hosted APIs), compared in [Backends](docs/BACKENDS.md). Each session has its own backend (the AI service it talks to), model, settings, project, chat history and instructions. Sessions of different backends run side by side.
 
-**Ollama (Deprecated)** is switched off at every IDE start. Use OpenAI Compatible with server type Ollama instead.
-
 **Copilot CLI** 1.0.113 changed its protocol. Plugin 1.6.7 and later support both: they detect the CLI's version when a session starts and use the matching Copilot SDK, so older and newer CLIs both work without any setting. Earlier plugin versions need Copilot CLI 1.0.112 or older.
 
 ## What it provides
@@ -21,6 +19,7 @@ Please consult the readme that applies to your version of the plugin you are run
 - Usage and context gauges where a backend reports them.
 - Inter-AI messaging between opted-in sessions, with inbox notices, interruption and idle watchers.
 - NetBeans-aware search, navigation, diagnostics, build, test, refactoring, Git, file, database and web tools, with diff review for AI-proposed writes and confirmation for destructive actions.
+- Custom MCP tools: developers can add their own tools to AI Coder from a NetBeans plugin ([Custom MCP tools](docs/mcp_registration/README.md)).
 
 ## Requirements
 
@@ -58,7 +57,7 @@ Follow the [Getting started tutorial](docs/GETTING_STARTED.md).
 ### Reference
 
 - [UI guide](docs/UI_GUIDE.md) · [Settings](docs/SETTINGS.md) · [MCP tool reference](docs/MCP_REFERENCE.md)
-- [MCP tool access](docs/MCP_TOOL_ACCESS.md) · [Templates](docs/TEMPLATES.md)
+- [MCP tool access](docs/MCP_TOOL_ACCESS.md) · [Templates](docs/TEMPLATES.md) · [Custom MCP tools](docs/mcp_registration/README.md)
 - [Claude](docs/ai/claude/README.md) · [GitHub Copilot](docs/ai/github_copilot/README.md) · [Grok](docs/ai/grok/README.md) · [Codex](docs/ai/codex/README.md) · [Pi](docs/ai/pi/README.md) · [OpenCode](docs/ai/opencode/README.md)
 - [OpenAI Compatible](docs/ai/openai_compatible/README.md): [context](docs/ai/openai_compatible/CONTEXT.md), [advanced settings](docs/ai/openai_compatible/ADVANCED.md), [memory](docs/ai/openai_compatible/MEMORY.md)
 
@@ -66,6 +65,10 @@ Follow the [Getting started tutorial](docs/GETTING_STARTED.md).
 
 - [Sessions](docs/SESSIONS.md) · [Change review](docs/CHANGE_REVIEW.md)
 - [Collaboration](docs/COLLABORATION.md) · [Backends](docs/BACKENDS.md)
+
+## Custom MCP tools from other plugins
+
+Other NetBeans modules can register their own MCP tools for AI Coder sessions. A tool can read, propose a file edit through the diff panel, or perform an action outside files after an Allow/Deny prompt that follows the session's auto-accept rule. AI Coder cannot preview or undo an action. External tools never run a command through AI Coder. A person turns on the external-plugin switch and approves the owning module in **Options → AI Coder → External Plugins**, then enables individual tools under **External Plugin Tools** in an MCP template or the session's **MCP Tools** tab. Every tool starts off. See [Custom MCP tools](docs/mcp_registration/README.md) for the overview, authoring guide and v1 contract.
 
 ## Architecture
 

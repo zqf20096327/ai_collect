@@ -19,7 +19,7 @@ The examples are available from the repository. Download [passages.json](https:/
 semantic-chapters group passages.json
 ```
 
-The grouping command uses prepared embeddings and runs locally. It evaluates feasible topic counts up to `max_topics` using cosine silhouette. The single-topic and all-singleton partitions have a neutral score of zero. On equal scores it prefers the partition whose passages lie closer to the other members of their group, then the smaller count, so passages with nothing in common stay apart. The optional `min_size` and `max_size` constrain sizes and report each changed chunk assignment. The score describes the partition before rebalancing. Grouping uses quadratic memory in the number of passages.
+The grouping command uses prepared embeddings and runs locally. It evaluates feasible topic counts up to `max_topics` using cosine silhouette. The single-topic and all-singleton partitions have a neutral score of zero. On equal scores it prefers the partition whose passages lie closer to the other members of their group, then the smaller count, so passages with nothing in common stay apart. The optional `min_size` and `max_size` constrain sizes and report each changed chunk assignment. The score describes the partition before rebalancing. Grouping uses quadratic memory in the number of passages. `group` also reads a build input, with the limits of its `settings`: look at the groups before paying for the build.
 
 Each chunk is summarized in exactly one topic. A topic's `shared_chunk_ids` lists the chunks of other topics that lie, on average, at least as close to it as to the other members of their own topic: a passage between two themes, or one moved by the size limits, is found from both.
 
@@ -27,9 +27,11 @@ Topics are cut from a Ward hierarchy over the unit vectors, at the number of top
 
 ## Build and search from the terminal
 
-Prepare a JSON file with the document metadata, settings, chunk IDs, passage text, and embeddings. Use [the sample build input](https://raw.githubusercontent.com/Gramscii-Git/semantic-chapters/main/examples/build.json) for the shape. Configure the generation, verification, and embedding endpoints with [the sample runtime file](https://raw.githubusercontent.com/Gramscii-Git/semantic-chapters/main/examples/runtime.json). The CLI uses OpenAI-compatible chat completions with JSON schema and embeddings, and counts tokens with the server's own tokenizer. Set the model names and endpoints for your deployment. If an endpoint requires authentication, set `token_env` to the name of the environment variable containing its bearer credential.
+Prepare a JSON file with the document metadata, settings, chunk IDs, passage text, and embeddings. Use [the sample build input](https://raw.githubusercontent.com/Gramscii-Git/semantic-chapters/main/examples/build.json) for the shape. Configure the generation, verification, and embedding endpoints with [the sample runtime file](https://raw.githubusercontent.com/Gramscii-Git/semantic-chapters/main/examples/runtime.json). The CLI uses OpenAI-compatible chat completions with JSON schema and embeddings, and counts tokens with the server's own tokenizer. Set the model names and endpoints for your deployment. If an endpoint requires authentication, set `token_env` to the name of the environment variable containing its bearer credential. To compute the passages' embeddings with the configured embedding endpoint, start from [the sample input without vectors](https://raw.githubusercontent.com/Gramscii-Git/semantic-chapters/main/examples/text.json) and run `semantic-chapters embed text.json --runtime runtime.json --output build.json`: each passage gets its vector, the object's other fields stay, and a passage longer than the embedding model reads is named, never cut, since its text is what quotes are checked against. An embedder that stops halfway means running `embed` again.
 
 Each endpoint names its server's `api`: `vllm` (the default) or `llama.cpp`. A vLLM endpoint's `tokenize_url` is its `/tokenize` route. A llama.cpp endpoint's `tokenize_url` is the `/tokenize` of the same `llama-server`; the CLI renders the chat template with that server's `/apply-template` and reads its context from `/props`. Serve a llama.cpp embedding model with `--embeddings` and a physical batch (`-ub`) as large as its context, or a long input is refused.
+
+An embedding model whose card asks for a prefix before each kind of input, as E5 and EmbeddingGemma do, takes them in the embeddings endpoint: `document_prefix` goes before passages embedded with `embed`, before a section's text and before each claim; `query_prefix` before keywords and search queries. A token count reads a text with the longer of the two. The index records the prefixes, and `search`, `claims`, `evaluate` and `embed-claims` refuse a runtime that writes texts another way. Passages embedded outside `embed` must carry the same document prefix: the index cannot tell.
 
 ```json
 {
@@ -41,7 +43,7 @@ Each endpoint names its server's `api`: `vllm` (the default) or `llama.cpp`. A v
 }
 ```
 
-`sampling` holds the generation parameters sent with each chat request, such as `temperature`, `top_p` or `seed`; without it the server's defaults apply. `request_options` holds a provider's own fields, sent as given with each request to `url`: a hosted provider that may answer with another model when the asked one is busy needs its switch here, such as Regolo's `{"disable_fallbacks": true}`. `chat_template_kwargs` is sent with each chat request and with its token count. Each attempt waits at most `timeout` seconds for an answer. A refused connection, a timeout or a busy status (408, 425, 429, 502, 503, 504) is tried again `retries` times, after 1, 2, 4 seconds and so on; any other error stops the build, which the checkpoint resumes.
+`sampling` holds the generation parameters sent with each chat request, such as `temperature`, `top_p` or `seed`; without it the server's defaults apply. `request_options` holds a provider's own fields, sent as given with each request to `url`: a hosted provider that may answer with another model when the asked one is busy needs its switch here, such as Regolo's `{"disable_fallbacks": true}`. `chat_template_kwargs` is sent with each chat request and with its token count. Each attempt waits at most `timeout` seconds for an answer. A refused connection, a timeout or a busy status (408, 425, 429, 502, 503, 504), or llama.cpp's HTTP 500 "Compute error", is tried again `retries` times, after 1, 2, 4 seconds and so on; any other error stops the build, which the checkpoint resumes.
 
 Save the downloaded samples as `build.json` and `runtime.json` in your working directory, then run:
 
@@ -50,17 +52,19 @@ semantic-chapters build build.json --runtime runtime.json \
   --checkpoint report.sqlite --output report-topics.json
 semantic-chapters search report-topics.json "Did the sample complete the test?" \
   --runtime runtime.json --limit 3 --min-score 0.4
+semantic-chapters claims report-topics.json "Did the sample complete the test?" \
+  --runtime runtime.json --limit 5 --min-score 0.4
 ```
 
-Use the same embedding space for input passages and search queries. Search ranks vectors that contain the section title, its verified claims, and its keyword text. A keyword retains only its text and nearest source chunk IDs. Its temporary vector is used during indexing to locate those chunks.
+Use the same embedding space for input passages and search queries. `search` ranks topics by their closest section vector, which holds the section title, its verified claims, and its keyword text, and, when the index holds claim vectors, by the mean of that score and the score of their closest claim; `--rank sections` or `--rank claims` asks for one of the two alone. It prints one line for each topic: its score, number, title and chunk IDs, and the claims of that topic closest to the question (`--claims`, 3 by default), each with its score, section and evidence. `--full` adds the topic's sections and summary. `claims` returns the closest claims of the whole index, one line each, with the topic and section they come from. Each claim has its own vector (`"claim_embeddings": true`, the default), stored as base64 of float32: the real example's index below weighs 1.80 MB with them and 0.37 MB without, about 19 MB for 1,000 passages at 768 dimensions. With `"claim_embeddings": false` the index holds none, and `semantic-chapters embed-claims INDEX --runtime runtime.json --embedding-context-window N --output OUT` adds them later, calling only the embedding model; an index built before 0.6.0 gains them the same way. A keyword retains only its text and nearest source chunk IDs. Its temporary vector is used during indexing to locate those chunks. A summary longer than the embedding model reads is embedded in pieces of whole lines, and its vector is their mean weighted by length. Repeated keywords, and those beyond `keyword_limit`, are dropped without another request.
 
 The pipeline counts input tokens and reserves completion tokens before every generation request. Set the shared context window no higher than the smaller chat model context. Verification batching reserves room for both the candidate and the verdict. A large topic is summarized in multiple source batches. Each batch is the longest run of chunks that fits, found by doubling and then halving its length, so a batch of n chunks takes about 2 log2(n) token counts. A chunk that cannot fit on its own produces an explicit error and should be split before indexing.
 
-The build checks that each cited quote occurs verbatim in its source chunk and sends the title and claims to a separate verification call. Quote and chunk are compared after Unicode compatibility normalization, with every quotation mark in one form, without hyphens, dashes and soft hyphens unless a digit follows (a minus sign stays, joined to its digit, and so does the dash of a range, as one form), without invisible formatting characters, without the line break that follows a hyphen, and with each other run of whitespace read as one space: a quote of PDF text whose line break came back as a space, or whose hyphenated word came back whole, still matches. A quote needs at least `min_quote_length` characters (16 by default), unless it is its whole chunk. The feedback for a rejected summary names every claim whose quote failed. The verifier checks whether the evidence supports the claims in context. Verification is model-assisted and its accuracy depends on the models and documents. On the 38-page article above, Qwen3-4B summarizing sections of 8 to 15 passages matched 61 of 98 quotes; every answer held some invented quotes, so no section passed whole. Qwen3.8-27B, with `max_output_tokens` 4096 in a 10240-token context, verified 23 of 25 sections and 178 claims, and a second run on the same checkpoint verified one more. Choose the generation model on your own documents.
+The build checks that each cited quote occurs verbatim in its source chunk and sends the title and claims to a separate verification call. On the 0.6.0 build of the real example below, 24 verified claims changed one at a time (a number, a name, a negation, an added fact) were each rejected, and the 8 sections asked about as built were all accepted, by the same model, prompt and sampling the build uses. When the verifier rejects only the title, the verified claims are kept and a new title is written from them and verified, instead of a new summary. Quote and chunk are compared after Unicode compatibility normalization, with every quotation mark in one form, without hyphens, dashes and soft hyphens unless a digit follows (a minus sign stays, joined to its digit, and so does the dash of a range, as one form), without invisible formatting characters, without the line break that follows a hyphen, and with each other run of whitespace read as one space: a quote of PDF text whose line break came back as a space, or whose hyphenated word came back whole, still matches. A quote needs at least `min_quote_length` characters (16 by default), unless it is its whole chunk. The feedback for a rejected summary names every claim whose quote failed by its number and the start of its text, and likewise a title or claims the verifier rejects. The verifier checks whether the evidence supports the claims in context. Verification is model-assisted and its accuracy depends on the models and documents. On the 38-page article above, Qwen3-4B summarizing sections of 8 to 15 passages matched 61 of 98 quotes; every answer held some invented quotes, so no section passed whole. Qwen3.8-27B, with `max_output_tokens` 4096 in a 10240-token context, verified 23 of 25 sections and 178 claims, and a second run on the same checkpoint verified one more. Choose the generation model on your own documents.
 
 A section whose summary fails its checks `max_attempts` times stops the build (`"unverified": "stop"`, the default). With `"unverified": "mark"` in the settings the build goes on: that section keeps its chunk IDs, holds no summary or keywords, states why in `unverified`, and is found by the mean of its chunks' embeddings. A topic takes the title of its verified section whose passages point, on average, closest to the topic's own (by cosine, so a section of one passage has no head start); a topic none of whose sections could be verified has no title. The build command reports the number of `unverified_sections`.
 
-Each successful verified summary, keyword extraction, section, and topic is persisted in the checkpoint database. Rerun with the same input, settings, model identifiers and checkpoint to continue. The build rejects a checkpoint for a different configuration. Model responses that violate the schema or grounding checks get up to the configured `max_attempts`. An answer cut off at the output limit, or one that is not complete JSON, is asked again with fewer and shorter items. A provider that checks answers against the schema itself, such as Regolo, refuses a cut-off answer with an error instead: the build stops with the provider's reason, the checkpoint keeps what was verified, and `max_output_tokens` needs more room. A fenced JSON response is accepted when its contents match the schema. Exhausted retries report the failed step. The final index is written atomically after all topics complete.
+Each successful verified summary, keyword extraction, section, and topic is persisted in the checkpoint database. To continue a build, run it again with the same input, model identifiers and checkpoint. Between runs you may change how hard the build tries and how it packs: `max_attempts`, `unverified`, `context_window`, `max_output_tokens` and `embedding_context_window`, and `max_topics`, `min_size` and `max_size` as long as the passages group as before. A finished topic stays as it was built, vectors included; in an unfinished topic a section that holds the same passages at the same place is kept and the others are written again. The passages, the document's fields, the models, the prompts, `keyword_limit`, `chunks_per_keyword`, `min_quote_length` and `claim_embeddings` are what a saved stage depends on: the build refuses a checkpoint in which one of them differs and names it, and refuses a checkpoint written by another version of the package. Model responses that violate the schema or grounding checks get up to the configured `max_attempts`. An answer cut off at the output limit, or one that is not complete JSON, is asked again with fewer and shorter items. A provider that checks answers against the schema itself, such as Regolo, refuses a cut-off answer with an error instead: the build stops with the provider's reason, the checkpoint keeps what was verified, and a run with a larger `max_output_tokens` continues from it. A fenced JSON response is accepted when its contents match the schema. Exhausted retries report the failed step. The final index is written atomically after all topics complete.
 
 ## A real example
 
@@ -68,35 +72,54 @@ Wikipedia's article [Italy](https://en.wikipedia.org/w/index.php?title=Italy&old
 
 | Topic | Title | Passages | Sections |
 |---|---|---|---|
-| 1 | Geography and Biodiversity of Italy | 7 | 2 |
-| 2 | Italy: Political Landscape, Economy, International Relations, and Socio-Economic Structure | 17 | 3 |
-| 3 | Etymology, Geography, and Early History of Italy | 5 | 1 |
-| 4 | Key Facts from Italian Architecture, Visual Arts, Literature, and Philosophy | 12 | 3 |
-| 5 | Key Events in Italian History from the War of the Spanish Succession through the Rise of Fascism | 8 | 2 |
-| 6 | Italian Legal System, Military Structure, and International Deployments | 4 | 1 |
-| 7 | Facts About Italy's Geography, Demographics, Languages, and Culture | 10 | 2 |
-| 8 | Italy's Contributions to Theatre, Music, Fashion, Cinema, and Cuisine | 11 | 2 |
+| 1 | Geography, Climate, and Biodiversity of Italy | 7 | 2 |
+| 2 | Italy: Politics, Economy, Society, and International Relations | 17 | 3 |
+| 3 | History and Etymology of Italy: From Ancient Peoples to the Roman Empire | 5 | 1 |
+| 4 | Italian Architecture, Visual Arts, Literature, and Philosophy: A Historical Overview | 12 | 3 |
+| 5 | History of Italy: From Foreign Domination to Unification, World War I, and Fascism | 8 | 2 |
+| 6 | Italian Law, Military, and International Operations | 4 | 1 |
+| 7 | Italy: Administrative Divisions, Demographics, Languages, and Religion | 10 | 2 |
+| 8 | Italian Culture: Theatre, Music, Fashion, Cinema, and Cuisine | 11 | 2 |
 
-The article's own headings are History, Geography, Politics, Economy, Demographics and Culture. The topics follow them without being told them, and split the longest: history before and after the eighteenth century, culture as arts and thought apart from stage, food and sport. They also cross them where the text does: topic 2 joins politics and economy, and topic 4 opens with the Renaissance city-states of the History heading. The sections of topics 4 and 8, with their chunks and keywords; a section holds its topic's chunks in document order, not always a continuous run:
+The article's own headings are History, Geography, Politics, Economy, Demographics and Culture. The topics follow them without being told them, and split the longest: history before and after the eighteenth century, culture as arts and thought apart from stage, food and sport. They also cross them where the text does: topic 2 joins politics and economy, and topic 4 opens with the four passages of the History heading from Charlemagne to the Renaissance city-states. The sections of topics 4 and 8, with their chunks and keywords; a section holds its topic's chunks in document order, not always a continuous run:
 
 | Chunks | Section title | Keywords |
 |---|---|---|
-| p007 to p010, p055 | Italy's Historical Role in European Politics, Culture, and Exploration | Italian city-states; Renaissance Italy; Italian maritime republics |
-| p056 to p061 | Key Facts from Italian Architecture, Visual Arts, Literature, and Philosophy | Filippo Brunelleschi dome Florence Cathedral; Dante Alighieri Divine Comedy Italian literature |
-| p062 | Italian Philosophy and Theatre: Key Movements, Figures, and Historical Development | Italian philosophy; Italian theatre history; Maria Montessori philosophy of education |
-| p063 to p068 | Italy's Contributions to Theatre, Music, Fashion, Cinema, and Cuisine | commedia dell'arte; Italian opera origins; Italian neorealism cinema |
-| p069 to p073 | Italian Cuisine, Sports, Olympic Achievements, Holidays, and Festivals | Giro d'Italia cycling; Scuderia Ferrari Formula One; Venice Film Festival |
+| p007 to p010, p055 | Italy's Architectural Heritage: From Ancient Rome to the Renaissance | Italian architecture; Renaissance architecture; Romanesque architecture; Palladianism; basilica |
+| p056 to p061 | Italian Architecture, Visual Arts, Literature, and Philosophy: A Historical Overview | Filippo Brunelleschi dome Cathedral of Florence; St. Peter's Basilica Bramante design; Italian Renaissance painting golden age; Dante Alighieri modern Italian language; Thomas Aquinas Aristotelian philosophy Christianity |
+| p062 | Italian Philosophy and Theatre: Historical Movements, Key Figures, and Developments | Italian philosophy; Italian theatre history; Antonio Gramsci cultural hegemony; Maria Montessori philosophy of education; Italian analytic philosophy |
+| p063 to p068 | Italian Culture: Theatre, Music, Fashion, Cinema, and Cuisine | commedia dell'arte; Italian opera history; Cinecittà studio; Italian neorealism cinema; Italian cuisine influences |
+| p069 to p073 | Italian Culture: Cuisine, Sports, Holidays, and Festivals | Italian cuisine; Giro d'Italia cycling race; Scuderia Ferrari Formula One; Venice Film Festival; Italy Summer Olympics medals |
 
-A section's summary is its title and a list of claims, 345 in this index, each resting on a verbatim quote of the chunk it names. Two claims of topic 1, quoting the article:
+A section's summary is its title and a list of claims, 348 in this index, each resting on a verbatim quote of the chunk it names. Two claims of topic 1, quoting the article:
 
 ```json
-{"text": "Italy is officially the Italian Republic and is located in Southern and Western Europe.",
- "evidence": [{"chunk_id": "p000", "quote": "Italy, officially the Italian Republic, is a country in Southern and Western Europe."}]}
-{"text": "Italy shares land borders with France to the west; Switzerland and Austria to the north; Slovenia to the east; and the enclaves of Vatican City and San Marino.",
+{"text": "Italy is the tenth-largest country in Europe by area, covering 301,340 km2 (116,350 sq mi).",
+ "evidence": [{"chunk_id": "p000", "quote": "It is the tenth-largest country in Europe by area, covering 301,340 km2 (116,350 sq mi)"}]}
+{"text": "Italy shares land borders with France to the west, Switzerland and Austria to the north, Slovenia to the east, and the enclaves of Vatican City and San Marino.",
  "evidence": [{"chunk_id": "p000", "quote": "Italy shares land borders with France to the west; Switzerland and Austria to the north; Slovenia to the east; and the two enclaves of Vatican City and San Marino."}]}
 ```
 
-The claims are the index's material, not prose: an application writes its answer from the claims a search returns, with their chunk IDs as sources. The same model on a 38-page meta-analysis verified 18 of its 25 sections on the first run: a section it could not quote verbatim in three attempts keeps its chunk IDs and holds no summary, as described above.
+The claims are the index's material, not prose: an application writes its answer from the claims a search returns, with their chunk IDs as sources. For "Who designed the dome of Florence Cathedral?", `claims` returns first, at 0.83, the claim on Filippo Brunelleschi's dome for the Cathedral of Florence, with its quote of chunk p056. The same model on a 38-page meta-analysis verified 18 of its 25 sections on the first run: a section it could not quote verbatim in three attempts keeps its chunk IDs and holds no summary, as described above.
+
+### How well it finds answers
+
+The index, its input, 100 factual questions and 30 general ones with the passages that answer them, and the questions' vectors are in [bench/italy](https://github.com/Gramscii-Git/semantic-chapters/tree/main/bench/italy), under the article's license. `evaluate` measures any index this way, from vectors in a file and without a server:
+
+```sh
+semantic-chapters evaluate bench/italy/topics.json bench/italy/questions.json \
+  --query-embeddings bench/italy/queries.json --passages bench/italy/build.json
+```
+
+| Method | Factual questions: first result right | General questions: first topic holds most of the theme |
+|---|---|---|
+| Topics, ranked by their closest section (`--rank sections`) | 87 of 100 | 26 of 30 |
+| Topics, ranked by their closest claim (`--rank claims`) | 95 of 100 | 22 of 30 |
+| Topics, ranked by the mean of the two, as `search` ranks them | 94 of 100 | 25 of 30 |
+| Claims, then the passages they cite | 89 of 100 | |
+| Passages, searched directly | 95 of 100 | |
+
+A factual question ("Which is the poorest region of Italy by GDP per capita?") is answered by one claim, which a section's vector, holding all its claims, dilutes; a general question ("What does the article say about Italy's economy?") is answered by a whole section. The mean of the two scores keeps both: against ranking by sections it gains 7 factual questions and loses none (exact sign test, p = 0.016), and on the general questions the two are even (2 against 3). The mean was chosen on an earlier build of the same article, where it found 98 factual questions and 25 general ones; this build confirms it. A direct search of the passages finds the facts at least as well as the topics, and better than the claims (9 against 3, p = 0.15); the topics narrow the document to a theme rather than to an answer. It is one document, and its general questions are few. With `--runtime` instead of `--query-embeddings`, `evaluate` embeds the questions itself.
 
 ## Python API
 
@@ -104,7 +127,11 @@ The claims are the index's material, not prose: an application writes its answer
 from pathlib import Path
 
 from semantic_chapters import TopicIndex, build_index
+from semantic_chapters.endpoints import RuntimeSettings, http_runtime
 
+settings_file = RuntimeSettings.model_validate_json(Path("runtime.json").read_bytes())
+runtime = http_runtime(settings_file, context_window=settings.context_window,
+                       embedding_context_window=settings.embedding_context_window)
 index = build_index(
     passages, document=document, settings=settings, runtime=runtime,
     checkpoint=Path("report.sqlite"),
@@ -112,18 +139,20 @@ index = build_index(
 Path("report-topics.json").write_text(index.model_dump_json(), encoding="utf-8")
 
 index = TopicIndex.model_validate_json(Path("report-topics.json").read_bytes())
-query_vector = runtime.embed(["Did the sample complete the test?"])[0]
-for match in index.search_summaries(
-    query_vector, embedding_model=runtime.embedding_model, limit=3, min_score=0.4,
+query_vector = (runtime.embed_queries or runtime.embed)(["Did the sample complete the test?"])[0]
+for match in index.search_claims(
+    query_vector, embedding_model=runtime.embedding_model, limit=5, min_score=0.4,
 ):
-    print(match.topic.title, match.topic.summary, match.topic.chunk_ids)
+    print(match.score, match.claim.text, [evidence.chunk_id for evidence in match.claim.evidence])
 ```
+
+`search_summaries` ranks topics the same way as the `search` command, and `evaluate` takes the questions and their vectors.
 
 The `Runtime` contract accepts generation, embedding and token counting functions. Generation receives the JSON schema and output token allowance in `GenerationRequest`. Input token counting includes the request's model-specific chat template and schema handling. Fetch and cite original passages using the returned chunk IDs.
 
 ## Indexing cost
 
-Clustering uses cosine similarity over the embeddings already computed for the chunks. The language model runs on the resulting topic sections. Each section typically takes three generative requests. One produces the title and claims, one verifies them against excerpts, and one extracts keywords. Long topics can span several sections, and verification batches or retries can add requests. Embedding and token counting have their own cost. For example, 1,000 chunks grouped into 20 single-section topics would take 60 generative requests if every stage fits and succeeds on the first attempt.
+Clustering uses cosine similarity over the embeddings already computed for the chunks. The language model runs on the resulting topic sections. Each section typically takes three generative requests. One produces the title and claims, one verifies them against excerpts, and one extracts keywords. Long topics can span several sections, and verification batches, retries or a rejected title can add requests. Embedding and token counting have their own cost. For example, 1,000 chunks grouped into 20 single-section topics would take 60 generative requests if every stage fits and succeeds on the first attempt.
 
 The standard Microsoft GraphRAG indexing pipeline uses an LLM to extract entities and relationships from each text unit, then summarizes graph descriptions and communities. FastGraphRAG uses linguistic methods for extraction and still generates community reports. Semantic Chapters produces a topic index for passage retrieval. Grouping and summaries can miss relevant details, so the index keeps the original chunk IDs and cited excerpts. Measure input and output tokens as well as request counts to compare the cost of indexing the same corpus. [Microsoft GraphRAG indexing methods](https://microsoft.github.io/graphrag/index/methods/)
 
@@ -133,7 +162,7 @@ The built-in search ranks enriched summary embeddings by cosine similarity and r
 
 A host application can also index topic summaries as the first stage of a hybrid search. Apply metadata and access filters, search by meaning and with BM25, fuse the scores, and rerank the summary candidates. A second query variant and a starting fusion weight of 70% vector and 30% BM25 are configurable choices for that host. Expand the selected summaries to their chunk IDs, then retrieve and rank the original passages for the answer and citations.
 
-A compact summary index can narrow the candidate set. LLMs can make mistakes, and embedding-based clustering can put passages in the wrong group. That's why you should test the groups and tune similarity thresholds on real documents. To calibrate the minimum cosine score (`min_score`), use questions with known supporting chunks and compare evidence recall, answer quality and query latency against direct chunk retrieval.
+A compact summary index can narrow the candidate set. LLMs can make mistakes, and embedding-based clustering can put passages in the wrong group. That's why you should test the groups and tune similarity thresholds on real documents. To calibrate the minimum cosine score (`min_score`), use questions with known supporting chunks and compare evidence recall, answer quality and query latency against direct chunk retrieval: `evaluate` takes such questions, compares with the passages when given the build input, and reports how many first topics each `min_score` from 0.3 to 0.7 keeps and how many of them hold the answer.
 
 ## Development
 

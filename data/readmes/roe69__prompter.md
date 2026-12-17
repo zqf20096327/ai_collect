@@ -29,12 +29,13 @@ Website: [roe69.github.io/prompter](https://roe69.github.io/prompter/)
 | Linux (ARM) | [AppImage](https://github.com/roe69/prompter/releases/latest/download/PrompterInstaller-arm64.AppImage), [.deb](https://github.com/roe69/prompter/releases/latest/download/PrompterInstaller-arm64.deb), [.rpm](https://github.com/roe69/prompter/releases/latest/download/PrompterInstaller-arm64.rpm), [.tar.gz](https://github.com/roe69/prompter/releases/latest/download/PrompterInstaller-arm64.tar.gz) |
 
 The agent CLIs found on your computer are on from the first start. Turn on the
-others in **Settings, Providers**: Prompter can install a missing CLI for you,
-then you sign in once with the CLI's own login. On a Mac, the first time,
+others in **Settings, Providers**: Prompter can [install a missing CLI](docs/GUIDE.md#installing-tools)
+for you, even when PowerShell blocks `npm.ps1` on Windows. Then you sign in
+once with the CLI's own login. On a Mac, the first time,
 right-click Prompter and choose **Open** (the app is not notarized). More
 install help is in the [guide](docs/GUIDE.md#installing).
 
-Prompter updates itself: it checks GitHub Releases every hour, verifies the
+Prompter updates itself: it checks GitHub Releases every hour (or as often as you set), verifies the
 download against the release's SHA-256 sums and installs it in the background.
 A .deb or .rpm install, and macOS, ask first. See [Updates](docs/GUIDE.md#updates).
 
@@ -45,7 +46,8 @@ A .deb or .rpm install, and macOS, ask first. See [Updates](docs/GUIDE.md#update
 - **Your sessions, your CLIs.** Prompter runs the CLIs themselves, with their
   own settings, project instructions, hooks and login. Every session of every
   provider is in one sidebar, grouped by folder, with pins, favourites, search
-  and undo.
+  and undo. When starting a chat, search recent folders by name or path
+  and remove old entries from the picker.
 - **You see what the agent does.** Edits show as diffs, shell commands show
   their output while they run, subagents and workflows have rows of their own
   above the message box: whether each is working, waiting on a long command

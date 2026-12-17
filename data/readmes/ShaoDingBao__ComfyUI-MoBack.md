@@ -5,6 +5,8 @@
 <h1 align="center">ComfyUI-MoBack</h1>
 
 <p align="center">
+  <a href="https://orange-3dv-team.github.io/MoBack/"><img src="https://raw.githubusercontent.com/Orange-3DV-Team/MoBack/main/assets/badges/project.svg" alt="Project Page"></a>
+  <a href="https://github.com/Orange-3DV-Team/MoBack"><img src="assets/badges/github.svg" alt="GitHub · MoBack"></a>
   <a href="https://arxiv.org/abs/2612.03507"><img src="https://raw.githubusercontent.com/Orange-3DV-Team/MoBack/main/assets/badges/arxiv.svg" alt="arXiv 2612.03507"></a>
   <a href="https://huggingface.co/ShaoDingBao/MoBack-Turbo"><img src="https://raw.githubusercontent.com/Orange-3DV-Team/MoBack/main/assets/badges/huggingface.svg" alt="Hugging Face Models"></a>
   <a href="https://www.modelscope.cn/models/lalaalla/MoBack-Turbo"><img src="https://raw.githubusercontent.com/Orange-3DV-Team/MoBack/main/assets/badges/modelscope.svg" alt="ModelScope Models"></a>
@@ -16,13 +18,17 @@
 <p align="center">
   <a href="https://orange-3dv-team.github.io/MoBack/start/?mode=comfy"><b>Get started</b></a> ·
   <a href="#example-workflows">Workflows</a> ·
-  <a href="#model-weights">Weights</a> ·
-  <a href="https://github.com/Orange-3DV-Team/MoBack">Python</a>
+  <a href="#model-weights">Weights</a>
 </p>
 
 [![Compare four MoBack-Turbo edits with the original footage](https://raw.githubusercontent.com/Orange-3DV-Team/MoBack/main/assets/moback-preview.webp)](https://orange-3dv-team.github.io/MoBack/)
 
 Use the same **MoBack-Turbo Video Edit** node for a text prompt, a background image or an edited keyframe. It works with native ComfyUI video nodes and VideoHelperSuite on Linux and Windows.
+
+## News
+
+- **2026-12-14** — Released **v1.0.1** on [Comfy Registry](https://registry.comfy.org/publishers/shaodingbao/nodes/comfyui-moback), improving Transformers compatibility and adding FP8 weight checksums.
+- **2026-12-10** — Released **v1.0.0** with native ComfyUI nodes, BF16 and FP8 checkpoints, and three ready-to-use workflows.
 
 ## Installation
 
@@ -49,9 +55,9 @@ After placing the [weights](#model-weights), restart ComfyUI. For a first run, d
 
 | Mode | Workflow | Description |
 | :--- | :--- | :--- |
-| **Task A** | [`task_a_text_edit.json`](example_workflows/task_a_text_edit.json) | Text-guided background replacement & relighting |
-| **Task B** | [`task_b_bg_reference.json`](example_workflows/task_b_bg_reference.json) | Replace background using 1–3 reference background images |
-| **Task C** | [`task_c_keyframe_propagation.json`](example_workflows/task_c_keyframe_propagation.json) | Propagate 1–3 edited keyframes across the full video |
+| **Task&nbsp;A** | [`task_a_text_edit.json`](example_workflows/task_a_text_edit.json) | Text-guided background replacement & relighting |
+| **Task&nbsp;B** | [`task_b_bg_reference.json`](example_workflows/task_b_bg_reference.json) | Replace background using 1–3 reference background images |
+| **Task&nbsp;C** | [`task_c_keyframe_propagation.json`](example_workflows/task_c_keyframe_propagation.json) | Propagate 1–3 edited keyframes across the full video |
 
 For B and C, load a reference image with the same width and height as the source video. The default anchor `0` refers to the first frame. For C, use an edited full frame that includes the subject.
 

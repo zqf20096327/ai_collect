@@ -1,39 +1,156 @@
-# Telegram Muse Bridge Plus (v3.2.0)
+<div align="center">
 
-> **English** | [简体中文](README_ZH.md) | [Gadget On-Demand Gateway Deploy](gadget-gateway/DEPLOY.md) | [Architecture & Ops Runbook](docs/ARCHITECTURE_AND_OPS.md)
+![Telegram & WeChat Muse Bridge](docs/assets/social-preview.png)
 
-**Dual-mode Telegram remote control for Meta Muse AI agents — choose either zero-server In-VM polling (Mode 1) or 24/7 VPS On-Demand Wake-Up via the official Meta Muse Gadget SDK (Mode 2), sharing the same Markdown→HTML renderer, code-fence-aware splitter, 0-wake group ambient buffer, and Hindsight memory sync plugin.**
+# Telegram & WeChat Muse Bridge (`v3.6.0`)
+
+**24/7 Self-Hosted Remote Control for Meta Muse AI Agents — Telegram, WeChat (iLink), On-Demand Cloud VM Wake-Up, Native Approval Cards, `/screen` & Live `/watch` Browser Preview**
 
 [![CI](https://github.com/z1010223zero-pixel/telegram-muse-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/z1010223zero-pixel/telegram-muse-bridge/actions/workflows/ci.yml)
-![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
-![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-green.svg)
+[![Release](https://img.shields.io/github/v/release/z1010223zero-pixel/telegram-muse-bridge?color=blueviolet)](https://github.com/z1010223zero-pixel/telegram-muse-bridge/releases)
+[![Stars](https://img.shields.io/github/stars/z1010223zero-pixel/telegram-muse-bridge?style=flat&color=gold)](https://github.com/z1010223zero-pixel/telegram-muse-bridge/stargazers)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-## [v3.2.0 · SDK-first Web Wake](https://github.com/z1010223zero-pixel/telegram-muse-bridge/releases/tag/v3.2.0)
+**English** · [简体中文](README_ZH.md) · [Mode 2 Deploy Guide](gadget-gateway/DEPLOY.md) · [WeChat Setup](docs/wechat-integration/DEPLOYMENT.md) · [Architecture & Ops](docs/ARCHITECTURE_AND_OPS.md)
 
-[Linux tar.gz](https://github.com/z1010223zero-pixel/telegram-muse-bridge/releases/download/v3.2.0/telegram-muse-bridge-v3.2.0-clean.tar.gz) · [ZIP](https://github.com/z1010223zero-pixel/telegram-muse-bridge/releases/download/v3.2.0/telegram-muse-bridge-v3.2.0-clean.zip) · [SHA-256](https://github.com/z1010223zero-pixel/telegram-muse-bridge/releases/download/v3.2.0/SHA256SUMS) · [Release notes](CHANGELOG.md)
-
-Mode 2 tries the official Gadget SDK first. After 15 seconds without a connection, an opted-in account can start Chrome briefly to request a wake. The gateway checks that the Web session matches the paired VM and waits for SDK registration before forwarding messages. Chrome exits after the attempt. There is no periodic keepalive.
-
-Existing configurations keep SDK-only behavior. The persistent profile option requires Google Chrome, an isolated Linux user and Playwright in a separate Python environment. Complete the guided login once and wait for `PERSISTENCE_VERIFIED`. Sign in again if the session expires. See [setup and rollback](gadget-gateway/DEPLOY.md#可选-web-wake).
-
+</div>
 
 ---
 
-## Two Deployment Modes (Choose What Fits You)
+> **Control your Meta Muse AI assistant from Telegram and WeChat with zero public ports, zero webhooks, and zero idle VM cost.**
+> Built on the official [Meta Muse Gadget SDK](https://github.com/facebookincubator/muse-gadget-sdk), with a durable SQLite WAL (Schema v4) turn ledger, cross-process wake/sleep leases, interactive native approval cards, and verified cloud browser screenshots & live preview (`/screen`, `/watch`).
 
-| Capability | **Mode 1: In-VM Bridge (v2.1.0)** | **Mode 2: Gadget On-Demand Gateway (v3.2.0)** |
+## Why Telegram & WeChat Muse Bridge?
+
+Meta Muse cloud VMs scale to zero when idle, and official chat connectors don't give you a private, self-hosted, multi-channel gateway you fully control. This project solves that with **two deployment modes** in one repository:
+
+- **Mode 1 — Zero-Server In-VM Bridge**: Runs directly inside your Meta Muse VM via one-sentence auto-deploy (`AGENTS.md`). Zero VPS required.
+- **Mode 2 — 24/7 VPS Multi-Account Gateway (Recommended)**: A lightweight, stdlib-only Python daemon keeps your Telegram & WeChat bots always online, wakes `musegadget@<account>.service` (and suspended cloud VMs via optional SDK-first Web Wake) **only when an authorized message arrives**, streams multi-hour replies without truncation, and puts the connection back to sleep automatically when idle.
+
+---
+
+## Feature Showcase
+
+<div align="center">
+
+![Telegram & WeChat Muse Bridge v3.6.0 Feature Showcase — Dual-channel Telegram & WeChat, Native Approval Cards with Payment Guard, and Single-Session /watch Cloud Browser Preview](docs/assets/feature-showcase.png)
+
+*Sanitized capability overview: synchronized Telegram & WeChat turns on a shared SQLite WAL ledger, atomic native approval cards with fail-closed payment blocking, and single-session `/watch` cloud browser preview.*
+
+</div>
+
+---
+
+## Architecture
+
+<div align="center">
+
+![Telegram & WeChat Muse Bridge v3.6.0 Mode 2 Architecture Overview — Telegram & WeChat Channels, Shared SQLite WAL v4 Ledger with 30-day Retention, On-Demand Gadget SDK, Isolated Worker, and Ops Tooling](docs/assets/architecture-overview.png)
+
+*Mode 2 (`v3.6.0`) system and operations topology: zero public listening ports, shared SQLite WAL v4 ledger with 30-day TTL retention + `WAL TRUNCATE`, isolated unprivileged workers, and idempotent ops tooling (`setup.py`, `deploy.sh`, `muse_doctor.py`).*
+
+</div>
+
+```mermaid
+flowchart LR
+    TG["Telegram Bot(s)\n(Long-Polling, No Webhook)"] --> GW["tg_muse_ondemand_gateway.py\n(Stdlib-only, Multi-Account)"]
+    WX["WeChat (iLink)\n(Headless QR/PIN, AES Media)"] --> WXS["wechat-bridge/service.py\n(Isolated Process)"]
+
+    GW <--> DB[("SQLite WAL Ledger\nturns.sqlite3 + turns.leases.sqlite3")]
+    WXS <--> DB
+
+    GW -->|On-Demand Unix Socket| SDK["musegadget@account.service\n(Official Meta Muse Gadget SDK)"]
+    WXS -->|On-Demand Unix Socket| SDK
+
+    GW -.->|Isolated OS User\nmuse-wake-account| WEB["muse_web_control.py\n(Zero Cookie Export)"]
+
+    SDK <-->|Noise XX Encrypted| VM["Meta Muse Cloud VM\n(Chat · Side Sessions · File Ops)"]
+    WEB <-->|Short-Lived Web Noise| VM
+    WEB -->|sentinel /approvals| APPR["Native Approvals\n(Allow Once / Deny)"]
+    WEB -->|daemon /computer/context| SCR["Cloud Browser Preview\n(/screen · /watch Live)"]
+```
+
+---
+
+## Headline Features
+
+| Area | Capabilities |
+| :--- | :--- |
+| **Multi-Channel (Telegram + WeChat)** | Always-on **Telegram** (multi-bot, supergroups, Forum Topics, Markdown→HTML, code-fence splitter, 0-wake group ambient buffer) + headless **WeChat iLink** (QR/PIN login with auto-refresh, owner-only private chats, per-user quote cache, AES-encrypted resumable CDN media, `-14` backoff cooldown & fair per-account outbox). |
+| **24/7 On-Demand Wake & Auto-Sleep** | Zero idle Muse connections across both channels via shared SQLite cross-channel activity tracking (`musegadget@<account>` stops after `idle_timeout_sec`). Optional **SDK-first Web Wake** wakes suspended cloud VMs (~25s field-verified) with isolated per-account Chrome profiles and `sha256(vm_id)` identity binding. |
+| **Native Muse Approvals (Opt-In)** | Real-time `approvals.snapshot` & `needs_approval` observer with strict PII/JSON/Cookie redaction, sleep-blocking `LEASE_APPROVAL_PENDING`, startup stuck-approval recovery, and interactive Telegram inline cards (`ma:<opaque-token>:a\|d`) backed by atomic SQLite CAS (`allow_once` / `deny_once`, camelCase/compound payment Allow blocked on Telegram). |
+| **Cloud Browser `/screen` & `/watch`** | Fetches real Muse cloud VM browser screenshots (`1920×959` verified live) via isolated Web Noise worker with **single-session persistent `/watch` streaming** (reuses 1 Noise session across the 120s preview window instead of cold-starting Chromium per frame), strict session/task isolation, SHA-256 unchanged-frame skipping, in-place `editMessageMedia` + Stop/Refresh buttons + `LEASE_BROWSER_SESSION`, and `0600` private `ArtifactStore`. Never wakes sleeping VMs; never fakes local Chrome. |
+| **Crash-Safe Durable Delivery** | Long-lived `subscribe_chat` streaming with immediate wake reconnect & idle side-session pruning, SQLite WAL (Schema v4) ledger (`turns`, `turn_replies`, `outbound_deliveries`, `approval_requests`) with configurable **30-day TTL retention** & periodic **`PRAGMA wal_checkpoint(TRUNCATE)`**, cross-process SQLite leases (`wake`/`sleep`/`session`/`turn_submit`/`approval_pending`/`browser_session`), `kill -9` restart recovery, >64 KiB safe truncation, and explicit `UNCERTAIN` guards. |
+| **Security & 24/7 Ops Hardening** | Zero public listening ports, no webhooks, strict user-level ACL on privileged commands, HTTPS-only API validation with redirects disabled & handler-level token redaction, `0600` configs/credentials, `O_NOFOLLOW` symlink-safe media handling, pure-stdlib **`scripts/setup.py`** onboarding wizard, idempotent **`scripts/deploy.sh`** (`--chmod=D755,F644`, no `--delete`), and strictly read-only **`muse_doctor.py`** with cross-user worker readability/importability preflight checks. |
+
+---
+
+## Deployment Modes Comparison
+
+| Capability | **Mode 1: In-VM Bridge (`v2.1.0`)** | **Mode 2: VPS On-Demand Gateway (`v3.6.0`)** |
 | :--- | :--- | :--- |
-| **Extra hardware / VPS** | **None** (runs inside Meta Muse VM) | Linux VPS (e.g. Oracle A1 / GCP) + one-time BLE pairing via [muse-gadget-sdk](https://github.com/facebookincubator/muse-gadget-sdk/tree/main/linux) |
-| **Overnight / idle responsiveness** | Limited by Muse cloud VM scale-to-zero | Always-on Telegram listener with on-demand SDK connection and optional Web Wake |
-| **Muse idle resource footprint** | Sleeps when VM idles | **Zero idle Muse connection** (`musegadget@<account>.service` auto-stops after idle timeout) |
-| **Multi-account hosting** | 1 VM per Muse account | **1 gateway manages all local bots** (`musegadget@*.service`) on each host |
-| **Shared rich features** | Markdown→HTML, code-fence split, 3-way `DROP/AMBIENT/WAKE` router, `hindsight_sync.py`, durable queue & approvals | Reuses `telegram_bot.py` Markdown→HTML & code-fence split, 0-wake group ambient buffer, `/status` `/sleep` `/new` `/main`, and `hooks.on_record_script` |
+| **Extra VPS / Hardware** | **None** (runs inside Meta Muse VM) | Any Linux VPS / home server + one-time pairing via [muse-gadget-sdk](https://github.com/facebookincubator/muse-gadget-sdk/tree/main/linux) |
+| **Channels** | Telegram | **Telegram + WeChat (iLink)** |
+| **24/7 Overnight Wake-Up** | Limited by Muse VM scale-to-zero | **Always-on listener** + on-demand SDK & optional Web Wake |
+| **Multi-Account Hosting** | 1 VM per account | **1 gateway manages all local Muse accounts** |
+| **Long-Running Tasks (>10 min)** | Hook polling | **Event-driven `subscribe_chat` + SQLite crash recovery** |
+| **Native Approvals & Browser Preview** | Legacy approval store | **Native `sentinel` approval cards + `/screen` & live `/watch` VM preview** |
 
 ---
 
 ## Quick Start
 
-### Mode 1: One-Sentence Deploy in Meta Muse (Zero VPS)
+### Option A — Mode 2: 24/7 VPS On-Demand Gateway (Recommended)
+
+1. **Install & Pair Gadget SDK**:
+   Clone this repo to `/opt/telegram-muse-bridge`, pair your Muse account(s) via [facebookincubator/muse-gadget-sdk](https://github.com/facebookincubator/muse-gadget-sdk/tree/main/linux), and disable 24/7 autostart so the gateway owns wake/sleep:
+   ```bash
+   sudo systemctl disable --now musegadget@<account>.service
+   ```
+2. **Run the Interactive Onboarding Wizard** (zero `pip` dependencies — Python 3.10+ stdlib only):
+   ```bash
+   sudo python3 /opt/telegram-muse-bridge/scripts/setup.py
+   ```
+   Generates `0600` Telegram and/or WeChat `config.json` files (preserving all fail-closed defaults and shared `turn_db`), writes `0644` systemd unit files (`Group=muse-bridge` + `UMask=0007`), never echoes tokens, and runs `muse_doctor.py preflight`. Supports `--non-interactive` with `--bot-token-env` / `--bot-token-stdin` for automation.
+3. **Reload & Start systemd Service** (and use `scripts/deploy.sh` for safe future upgrades):
+   ```bash
+   sudo systemctl daemon-reload && sudo systemctl enable --now tg-muse-gateway.service
+   # Safe idempotent production upgrades (enforces --chmod=D755,F644, never uses --delete,
+   # validates --check & muse_doctor.py preflight before restarting services):
+   sudo bash /opt/telegram-muse-bridge/scripts/deploy.sh
+   ```
+   Full step-by-step guide (including manual template setup, optional Web Wake, native approvals, and `/screen`): **[`gadget-gateway/DEPLOY.md`](gadget-gateway/DEPLOY.md)**.
+
+### Option B — Add WeChat (iLink) Channel to Mode 2
+
+Shares the same SQLite ledger (`/var/lib/tg-muse-gateway/turns.sqlite3`) and cross-process wake/sleep leases with Telegram — now supporting **QR auto-refresh**, **WeChat voice transcription**, **`ref_msg` quote restoration**, **live typing indicators**, **HTTP Range (206) resumable CDN downloads**, **outbound image/video/file**, **idle-reset burst merging**, and **`-14` stale grace tracking**:
+
+```bash
+python3 -m venv /opt/wechat-muse-bridge/venv
+/opt/wechat-muse-bridge/venv/bin/pip install -r /opt/telegram-muse-bridge/wechat-bridge/requirements.txt
+# Configure /etc/wechat-muse-bridge/config.json (see wechat-bridge/config.template.json)
+/opt/wechat-muse-bridge/venv/bin/python /opt/telegram-muse-bridge/wechat-bridge/login.py \
+  --config /etc/wechat-muse-bridge/config.json --account <name> \
+  --show-qr-url --max-qr-refreshes 3
+```
+Full guide: **[`docs/wechat-integration/DEPLOYMENT.md`](docs/wechat-integration/DEPLOYMENT.md)**.
+
+### Option C — Docker Compose (Self-Hosted VPS / NAS)
+
+```bash
+mkdir -p config data
+cp gadget-gateway/config.template.json config/tg-gateway.json
+cp wechat-bridge/config.template.json  config/wechat.json
+# Edit configs and mount host musegadget sockets in docker-compose.yml, then:
+docker compose up -d tg-gateway
+# Optional WeChat channel:
+docker compose run --rm wechat-bridge python3 /app/wechat-bridge/login.py \
+  --config /config/wechat.json --account <name> --show-qr-url --max-qr-refreshes 3
+docker compose --profile wechat up -d wechat-bridge
+```
+
+### Option D — Mode 1: One-Sentence Auto-Deploy inside Meta Muse (Zero VPS)
 
 Send this message directly to your Meta Muse:
 
@@ -41,74 +158,112 @@ Send this message directly to your Meta Muse:
 Help me connect Telegram using https://github.com/z1010223zero-pixel/telegram-muse-bridge — follow AGENTS.md.
 ```
 
-### Mode 2: VPS On-Demand Gateway (`gadget-gateway/`, v3.2.0)
-
-1. Extract the release and install the full project under `/opt/telegram-muse-bridge`. Pair your Muse account(s) via [facebookincubator/muse-gadget-sdk](https://github.com/facebookincubator/muse-gadget-sdk/tree/main/linux) and disable 24/7 autostart (`sudo systemctl disable --now musegadget@<account>.service`).
-2. Copy `gadget-gateway/config.template.json` to `/etc/tg-muse-gateway/config.json` (`0600`), fill `allowed_user_ids`, each account's `bot_token`, `socket_path` (`/run/musegadget-<account>/musegadget.sock`), and `systemd_unit` (`musegadget@<account>.service`).
-3. Install `gadget-gateway/tg-muse-gateway.service.template` as `/etc/systemd/system/tg-muse-gateway.service` and start it. Full Chinese deployment & 4-step verification guide: [`gadget-gateway/DEPLOY.md`](gadget-gateway/DEPLOY.md).
-
-Optional [Web Wake](gadget-gateway/DEPLOY.md#可选-web-wake) runs only when SDK connection stalls. Choose an isolated, on-demand Chrome profile per account or a static cookie file. Disabled by default.
-
-[Field test](gadget-gateway/DEPLOY.md#休眠恢复验收记录2026-12-14) · A suspended VM reconnected in 25.1 seconds and returned a verified SDK reply in about 30 seconds. Full power-off recovery remains unverified.
+See [`docs/MODE1_IN_VM_GUIDE.md`](docs/MODE1_IN_VM_GUIDE.md) for the complete Mode 1 reference.
 
 ---
 
-## Earlier changes in v3.1.2
+## Bot Commands Cheat Sheet
 
-- **Acknowledgement-based reply channel (v3.1.0)**: the gateway no longer blocks on `send_and_wait`. Sending only waits for the Muse ACK, replies arrive over a long-lived `subscribe_chat` stream owned by the gateway, so the SDK's 300/600 second deadline no longer truncates long answers.
-- **SQLite turn ledger + restart recovery (v3.1.0+)**: four tables (`turns`, `turn_events`, `delivered_messages`, `subscription_gaps`) record every turn. After a `kill -9`, `submitted` turns are re-attached, undelivered bodies are re-sent, and delivered messages are de-duplicated by Muse message id.
-- **At-least-once inbound (v3.1.2)**: the Telegram offset is persisted only after a turn is durably created. A crash mid-handling now causes redelivery, and `turn_by_user_msg()` prevents the same update from being executed twice. A crash between `create_turn()` and the Muse ACK cannot be retried safely (Muse has no idempotency key), so the gateway tells the user to resend instead of silently dropping it.
-- **Recovery gate (v3.1.2)**: a turn restored after a restart is not allowed to settle while its subscription is still down (`_resume_pending`), and a live turn gets a 30 s grace on disconnect. Without this, a resumed turn was declared "finished, no text" within seconds.
-- **Failure-injection harness (`gadget-gateway/tests/inject_faults.py`)**: runs the real gateway against a fake Bot API and a fake musegadget socket to reproduce the five failure modes (crash before commit, send failure, 60 s subscription outage, ACK-only, terminal-then-late-body).
+| Command | Wake VM? | Description |
+| :--- | :---: | :--- |
+| `/status` | No | Show awake/sleeping state, active session, and idle sleep countdown |
+| `/sleep` | No | Immediately disconnect `musegadget` (blocked safely if a turn or native approval is pending) |
+| `/new` | No | Create a fresh isolated Side Chat (`UUIDv5`) |
+| `/main` | No | Switch back to Muse main chat |
+| `/sessions` | No | List tracked side chats (`/use <n>` to switch, `/rename <n> <name>` to label) |
+| `/approvals` | No | Query pending Muse native approvals and issue interactive cards *(opt-in)* |
+| `/screen` | No | Capture and send the active Muse cloud browser screenshot via `sendPhoto` *(opt-in)* |
+| `/watch [sec]` | No | Bounded low-FPS in-place cloud browser live preview with Stop/Refresh buttons & `LEASE_BROWSER_SESSION` *(opt-in)* |
 
-## Earlier changes in v3.0.5
+### Ops Diagnostics CLI (`muse_doctor.py`)
 
-- **On-Demand Multi-Account Gadget Gateway (`gadget-gateway/tg_muse_ondemand_gateway.py`)**: Zero third-party pip dependencies (Python 3.10+ stdlib only). Polls Telegram 24/7 while keeping every `musegadget@<account>.service` stopped until an authorized message arrives; probes `{"op": "muse_name"}` over `/run/musegadget-<account>/musegadget.sock` (with automatic directory→`musegadget.sock` fallback), supports text & ≤2 MiB images, and auto-stops idle instances after `idle_timeout_sec` (default 600s).
-- **Direct Reuse of v2.1.0 Core Modules**: Automatically loads `markdown_to_telegram_html`, code-fence-aware `split_text`, and HTML parse-error fallback from `custom-connectors/custom.telegram-bot/bin/telegram_bot.py`; implements 0-wake group Ambient Buffering (max 30 msgs / 24h) and fires `hooks.on_record_script` (compatible with `telegram-bridge/plugins/hindsight_sync.py`).
-- **Zero-Wake Local Commands**: `/status` (awake/sleep state & idle countdown), `/sleep` (immediate disconnect), `/new` (fresh Side Chat `session_id`), `/main` (main Muse chat).
-- **File Inbox (v3.0.5)**: Telegram documents, audio, voice, video and animations are downloaded to `<inbox_dir>/<account>/` on the gateway host (20 MiB cap) and handed to Muse as an absolute path, so it can read them with the SDK's own `file.read` (64 KiB chunks) or process them with `system.run`. No public port, no third-party upload service. Files are pruned after `inbox_retention_sec` (24 h by default).
-- **Side-Chat Ledger (v3.0.5)**: `/sessions` lists previously created side chats, `/use <n>` switches back to one, `/rename <n> <name>` labels it. State is persisted in `state.json` so restarts keep your place. Note: only sessions created after this gateway took over are tracked — the Muse SDK exposes no API to enumerate older chats.
+Standard monitoring exit codes (`0=OK`, `1=WARN`, `2=CRIT`), zero secret output:
+
+```bash
+python3 gadget-gateway/muse_doctor.py preflight  --tg-config /etc/tg-muse-gateway/config.json --wechat-config /etc/wechat-muse-bridge/config.json
+python3 gadget-gateway/muse_doctor.py health     --tg-config /etc/tg-muse-gateway/config.json --wechat-config /etc/wechat-muse-bridge/config.json
+python3 gadget-gateway/muse_doctor.py stats      --tg-config /etc/tg-muse-gateway/config.json --wechat-config /etc/wechat-muse-bridge/config.json
+python3 gadget-gateway/muse_doctor.py smoke-test --tg-config /etc/tg-muse-gateway/config.json --no-send
+```
 
 ---
 
-## Repository Layout
+## Known Limitations & Protocol Boundaries
+
+- **WeChat outbound voice bubbles are dropped by Tencent's iLink channel**: Inbound voice messages work via WeChat's server-side transcription (`voice_item.text`), but Tencent's iLink server silently drops outbound bot voice items. Send audio as files/videos instead.
+- **WeChat iLink bot scope**: iLink is an official bot identity; it only receives messages sent directly to the bot and cannot read personal chat history, contacts, or Moments.
+- **Muse VM Gadget SDK vs. Web User Token**: The Gadget SDK device token (`vm_auth_token`) can chat over `musegadget`, but Muse's VM returns `403` for `sentinel /approvals*` and `daemon /api/computer/context`. Native approvals and `/screen` therefore use an isolated, unprivileged per-account Web Noise worker (`muse_web_control.py`) with zero cookie/token export.
+- **Payment approvals fail closed**: Payment-related Muse approvals (including camelCase/compound terms) are never allowed via Telegram inline buttons and must be confirmed directly inside the official Meta Muse Web/App UI.
+- **Exclusive browser takeover (`/takeover`) stays gated**: Live probes confirmed Muse's cloud browser runs on X11 `:98` and returns `403` on debug lease endpoints, so `/takeover` intentionally remains fail-closed until an official write-lock input API exists.
+
+---
+
+## Verification & Quality
+
+Every push and PR runs **370+ automated offline tests** plus **CodeQL** across 5 suites on GitHub Actions CI:
+
+```bash
+python3 -m pip install -r wechat-bridge/requirements.txt
+python3 -m compileall -q telegram-bridge gadget-gateway custom-connectors tests wechat-bridge
+bash -n hooks/telegram-bridge.template.sh
+PYTHONPATH=gadget-gateway python3 -m unittest discover -s gadget-gateway/tests -v   # 209 tests
+PYTHONPATH=gadget-gateway python3 -m unittest discover -s wechat-bridge/tests -v    # 122 tests
+PYTHONPATH=gadget-gateway python3 -m unittest discover -s tests -v                  # 39 tests
+PYTHONPATH=gadget-gateway python3 gadget-gateway/tests/test_turn_driver.py          # lifecycle & recovery
+PYTHONPATH=gadget-gateway python3 gadget-gateway/tests/test_socket_io.py            # NDJSON streaming & gaps
+```
+
+<details>
+<summary><strong>Repository Layout</strong></summary>
 
 ```text
 .
 ├── README.md                                  # English overview (this file)
 ├── README_ZH.md                               # 简体中文完整文档
-├── AGENTS.md                                  # One-sentence auto-deploy runbook for Meta Muse (Mode 1)
-├── docs/ARCHITECTURE_AND_OPS.md               # Architecture, deployment, recovery & rollback runbook
-├── gadget-gateway/                            # Mode 2 (v3.2.0): VPS On-Demand Gateway for Muse Gadget SDK
-│   ├── tg_muse_ondemand_gateway.py            # Multi-account 24/7 Telegram listener + on-demand wake/sleep
-│   ├── muse_profile.py                        # Optional isolated Chrome login and VM binding
-│   ├── muse_web_wake.py                       # Optional cloud VM wake fallback
-│   ├── muse_delivery.py                       # Long-lived chat subscription, TurnView, SQLite turn ledger
-│   ├── muse_turn_driver.py                    # Single-turn orchestration: submit → run → deliver → tail
-│   ├── tests/                                 # State-machine, socket and fault-injection suites
-│   ├── ARCHITECTURE.md                        # v3.1 reply channel, state machine and recovery matrix
-│   ├── config.template.json                   # Clean template (musegadget@<account>.service + full .sock path)
-│   ├── tg-muse-gateway.service.template       # systemd unit template
-│   └── DEPLOY.md                              # Single/multi-host deployment & 4-step verification runbook
-├── custom-connectors/custom.telegram-bot/     # Shared Telegram Bot API helper (HTML, code-fence split, ledger)
-├── hooks/                                     # Mode 1: In-VM hook poller & history search
-├── telegram-bridge/                           # Mode 1: Queue state machine, router, companions & plugins
-│   ├── config.template.json
-│   ├── plugins/hindsight_sync.py              # Shared post-record Hindsight memory sync plugin
-│   └── bin/
-└── tests/                                     # 39 bridge tests plus 56 gateway tests under gadget-gateway/tests
+├── AGENTS.md                                  # v3.4 automated deployment runbook for Meta Muse
+├── Dockerfile & docker-compose.yml            # Containerized Telegram + WeChat deployment (UID 10001)
+├── CHANGELOG.md                               # Bilingual release notes
+├── SECURITY.md                                # Security model & vulnerability reporting
+├── CONTRIBUTING.md                            # Contribution guidelines
+├── gadget-gateway/                            # Mode 2: 24/7 VPS Multi-Account Gateway
+│   ├── tg_muse_ondemand_gateway.py            # Multi-account Telegram gateway + /approvals + /screen + /watch
+│   ├── muse_delivery.py                       # Long-lived subscribe_chat, TurnView, SQLite WAL (v4) ledger
+│   ├── muse_turn_driver.py                    # Turn lifecycle: submit → stream → deliver → tail
+│   ├── runtime_lease.py                       # Cross-process SQLite WAL wake/sleep/session/approval/browser leases
+│   ├── muse_native_approvals.py               # Strict allowlist sanitizer & native approval state machine
+│   ├── muse_artifacts.py                      # Pure-stdlib image verification, private store & TG upload
+│   ├── muse_web_control.py                    # Unprivileged isolated Web Noise worker (zero cookie export)
+│   ├── muse_web_bridge.py                     # Stdlib async bridge to isolated Web control worker
+│   ├── muse_doctor.py                         # Unified read-only ops CLI (preflight / health / stats / smoke-test)
+│   ├── muse_profile.py / muse_web_wake.py     # Optional SDK-first Web Wake
+│   ├── DEPLOY.md / ARCHITECTURE.md            # Deployment & state-machine runbooks
+│   └── tests/                                 # 209 gateway, security, lease, approval, preview & doctor tests
+├── wechat-bridge/                             # Mode 2: Headless WeChat iLink Channel
+│   ├── service.py / login.py / ilink_client.py / media.py / notifier.py / quote_cache.py / security.py
+│   └── tests/                                 # 122 WeChat offline tests
+├── scripts/                                   # Pure-stdlib setup.py onboarding wizard & idempotent deploy.sh
+├── custom-connectors/custom.telegram-bot/     # Shared Markdown→HTML renderer & code-fence splitter
+├── telegram-bridge/ & hooks/                  # Mode 1: In-VM queue, 3-way router, Hindsight sync plugin
+└── docs/                                      # Mode 1 guide, research, security reviews, WeChat & Phase 2–4 specs
 ```
+
+</details>
 
 ---
 
-## Verification
+## Roadmap
 
-Run the 95 offline tests on Linux with Python 3.11 and Bash. No live accounts or Chrome installation are needed.
+- [x] **v3.0 – v3.2**: Multi-account on-demand Gadget SDK gateway, event-driven `subscribe_chat`, SQLite crash recovery, file inbox, SDK-first Web Wake
+- [x] **v3.3 – v3.4**: Headless WeChat iLink channel (QR auto-refresh, voice transcription, `ref_msg` quote cache, typing, Range resume, image/video), cross-process SQLite WAL leases, native Muse approvals, `/screen`, Docker Compose, and `muse_doctor.py` ops CLI
+- [x] **Phase 4A**: Bounded low-FPS in-place live cloud browser preview (`/watch` via `editMessageMedia`, `sha256` change skip, Stop/Refresh inline buttons, `control_owner` telemetry, and `LEASE_BROWSER_SESSION`)
+- [x] **v3.6.0**: Single-session persistent `/watch` Noise streaming, SQLite 30-day TTL retention + periodic `WAL TRUNCATE`, cross-user `muse_doctor.py preflight` worker probe, pure-stdlib `scripts/setup.py` onboarding wizard, and idempotent `scripts/deploy.sh`
+- [ ] **Phase 4B (Gated)**: Exclusive human takeover (`browser_task.takeover`) — intentionally fail-closed until Muse exposes a third-party pause-write-lock API (X11 `:98` / `403` debug lease evidence documented in `docs/MUSE_REMOTE_CONTROL_PHASE4_NOTES.md`)
 
-```bash
-python3 -m unittest discover -s gadget-gateway/tests -v
-PYTHONPATH=gadget-gateway python3 -m unittest discover -s tests -v
-```
+## Star & Support
+
+If **Telegram & WeChat Muse Bridge** helps you run your Meta Muse 24/7 from your phone, consider giving this repo a **Star ⭐** — it helps more Meta Muse & self-hosted AI builders discover the project!
+
+Questions, bug reports, or ideas? Open an [Issue](https://github.com/z1010223zero-pixel/telegram-muse-bridge/issues) or submit a [Pull Request](CONTRIBUTING.md).
 
 ## License
 

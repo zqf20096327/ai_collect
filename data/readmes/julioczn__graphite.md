@@ -42,6 +42,8 @@
 - **Generate SQL** from any table: `SELECT`, `SELECT` with `JOIN`s following the foreign keys, `INSERT`, `UPDATE`, `DELETE`.
 - **Auto-commit or manual transactions** per connection, with commit/rollback (PostgreSQL uses savepoints so one error
   doesn't abort the transaction).
+- **Reconnect in place**: when the server drops a connection, its tabs stay open and one click brings it back, on the
+  same database and commit mode.
 - **ER diagram** with automatic layout, inferred relations, search, keys-only mode and SVG/PNG export.
 - **Backup and restore** in `.sql` / `.sql.gz` without `pg_dump` or `mysqldump`, streamed, with progress and cancel.
 - **Export** tables or full query results to Excel (`.xlsx`), CSV, JSON, JSON Lines or SQL `INSERT`s, with no row limit.
@@ -73,8 +75,8 @@
   for PostgreSQL, MySQL, SQL Server, Oracle and ClickHouse (server numbers also for SQLite and DuckDB).
 - **Editor helpers**: hints while you type (`UPDATE`/`DELETE` without `WHERE`, `= NULL`, unknown tables, `JOIN`
   without `ON`), a confirmation before running a whole-table `UPDATE`/`DELETE`, **rename** with `F2` (every use of
-  the name in the script, strings and comments left alone), **Vim mode**, and a **local history** of each query tab
-  with a diff and restore.
+  the name in the script, strings and comments left alone), **Vim mode**, optional syntax colors, and a **local
+  history** of each query tab with a diff and restore.
 - History per connection, saved queries, quick search (`⌘/Ctrl+P`), tabs, and the full list of keyboard shortcuts
   (`⌘/Ctrl+Shift+/` or the keyboard button).
 - **English, Português (Brasil) and Español**: follows the system language, switch any time from the globe icon.

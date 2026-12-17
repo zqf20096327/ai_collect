@@ -3,7 +3,7 @@
 [中文说明](./README.zh-CN.md)
 
 <div align="center">
-  <img src="https://pbs.twimg.com/media/HZewRWTbAAAf9Oh?format=jpg&name=large" alt="agent-buffer.nvim preview" width="800" />
+  <img src="https://github.com/user-attachments/assets/c1201466-dc8e-4e8b-af07-da6559c5eb35" alt="agent-buffer.nvim preview" width="800" />
   <br />
 </div>
 
@@ -23,6 +23,29 @@ Not tied to any specific Agent, no chat UI, no Agent manager. Buffers, windows, 
 Neovim's native mechanisms. The plugin only adds a handful of Agent-oriented defaults, lifecycle
 commands, and extension points.
 
+## How it compares
+
+Most AI plugins put a layer between you and the agent: a chat UI, a prompt library, diff review,
+Copilot suggestions. This one does the opposite — the agent is a plain terminal buffer and Neovim
+keeps ownership of buffers, windows and tabs. That is a deliberate trade-off, not a claim that the
+plugins below are worse: if you want diffs, prompts or Next Edit Suggestions, use one of them.
+
+| | **agent-buffer.nvim** | [sidekick.nvim](https://github.com/folke/sidekick.nvim) | [claudecode.nvim](https://github.com/coder/claudecode.nvim) | [claude-code.nvim](https://github.com/greggh/claude-code.nvim) |
+|---|---|---|---|---|
+| Scope | any CLI agent as a terminal buffer | Copilot NES + AI CLI wrapper | Claude Code IDE protocol | Claude Code in a window |
+| Agents | any (5 built in) | ~11 built in | Claude Code only | Claude Code only |
+| Neovim ↔ agent link | plain terminal buffer | plugin-managed terminal window | WebSocket MCP (the protocol the VS Code extension uses) | plugin-managed terminal window |
+| Sending context | `send_line` / `send_visual` / `open_current_file` | `{this}` / `{file}` / `{selection}` templates, prompt library | live selection tracking, `:ClaudeCodeSend`, `:ClaudeCodeAdd` | – |
+| Diff review | – | inline/block diff, hunk navigation | native Neovim diff, `:w` accepts | – |
+| Who owns buffers/windows/tabs | Neovim (`:ls`, `:bdelete!`, `:split`, `:tab`) | the plugin | the plugin (split + diff windows) | the plugin (split/float) |
+| Keymaps | none, `<Plug>` only | recommended set in README | none for diffs, snippet in README | toggle/window keys built in |
+| Session resume | the CLI's own flag via `profiles` | tmux/zellij backend | `--resume` / `--continue` | `--continue` argument |
+| Dependencies | none | copilot LSP; optional snacks.nvim, tmux/zellij, lsof | snacks.nvim (optional, enhanced terminal) | plenary.nvim |
+| Windows | first-class (`.cmd`, E903) | not covered in its docs | WSL only | not covered in its docs |
+| Neovim | 0.11+ | 0.11.2+ | 0.8+ | 0.7+ |
+
+All four can be installed side by side; nothing here conflicts with them.
+
 ## Requirements
 
 - Neovim **0.11+** (verified on 0.12.6)
@@ -37,8 +60,10 @@ commands, and extension points.
     require("agent-buffer").setup({
       default_profile = "claude", -- optional; auto-picked if omitted (claude first)
       auto_insert = true,         -- enter Terminal Mode on open (cursor lands in the Agent input)
-      close_on_exit = true,       -- close buffer + window when the Agent exits cleanly (e.g. pi's /q)
+      close_on_exit = true,       -- close buffer + window on a clean exit (e.g. pi's /q); "always" also on crashes
+      notify_on_exit = "hidden",  -- notify when an Agent finishes while no window shows it (default)
       normal_scroll = true,       -- forward mouse-wheel to the Agent in Normal Mode (scroll its history)
+      ready_timeout_ms = 4000,    -- open_current_file: give up waiting for the first screen after this long
     })
   end,
 }
@@ -67,6 +92,21 @@ require("agent-buffer").setup({
 > **Cursor**: with `auto_insert = true` the buffer opens straight into Terminal Mode; the terminal cursor is
 > managed by the terminal itself (the TUI Agent places it in its own input box). Navigate the output with
 > native commands in Terminal-Normal mode.
+
+**Options worth knowing**
+
+| Option | Default | Meaning |
+|---|---|---|
+| `close_on_exit` | `false` | `true`/`"success"` close the buffer only on a clean exit; `"always"` also on crashes / Ctrl-C. `:AgentBufferRestart` / `:AgentBufferKill` never trigger it — you asked to stop, so the output stays |
+| `notify_on_exit` | `"hidden"` | `"hidden"` notifies only when no window shows the Agent (so a background run can't finish unnoticed); `"always"` notifies even while you watch; `false` never. The message carries the profile, exit code and run time. Restart/Kill and quitting Neovim stay silent |
+| `ready_delay_ms` / `ready_timeout_ms` | `150` / `4000` | `open_current_file`: wait for the Agent's first screen, then send the path; `ready_pattern` (per profile) can pin the exact marker |
+| `normal_scroll_keys` | `true` | `j`/`k` move natively first, then forward the remaining count to the Agent at the buffer edge |
+
+Without `ready_pattern`, any non-blank output counts as "ready". An Agent that prints a banner and *then*
+enters raw mode can still lose the paste — give slow starters a `ready_pattern` (Lua pattern) in their profile.
+
+Run `:checkhealth agent-buffer` to verify the version, `autoread`, every profile's executable (including the
+Windows `.cmd` variant) and the current Agent buffers.
 
 ## Quick start
 
@@ -122,9 +162,14 @@ profiles = {
     input_marker = "┃",               -- dialog when this is not left of the cursor on its line
     dialog_hint = "esc to close",      -- dialog when found in the bottom 5 non-empty lines (case-insensitive)
     dialog_pattern = "\n>[^\n]*\n",    -- dialog when this Lua pattern matches the visible text ("\n"-joined)
+    scroll_send = "arrow",            -- what j/k forward at the buffer edge (page/arrow/sgr/x10/opencode_line)
   },
 }
 ```
+
+Patterns are validated when the buffer is opened: a broken `dialog_pattern` / `ready_pattern` is dropped with a
+warning instead of throwing on every `<Esc>`, and `:checkhealth agent-buffer` lists it (along with misspelled
+profile keys, which are otherwise silently ignored).
 
 If a dialog is not recognized, map `<Plug>(AgentBufferSendEsc)` (Terminal Mode) to send `<Esc>` manually.
 Set `map_esc = false` to restore native behavior (leave with `<C-\><C-n>` or `<Plug>(AgentBufferTermNormal)`).
@@ -135,8 +180,15 @@ Set `map_esc = false` to restore native behavior (leave with `<C-\><C-n>` or `<P
 |---|---|
 | `:AgentBuffer [profile]` | Jump to the most recent live buffer for that profile; create one if none. Supports `:vertical`/`:tab` modifiers |
 | `:AgentBufferNew [profile]` | Always create a new Agent buffer |
-| `:AgentBufferRestart` | Start a new process with the current buffer's profile (new buffer, old one kept) |
+| `:AgentBufferSend[!] [text]` | Send `text` to the target Agent; with a range (`:'<,'>AgentBufferSend`) send those lines; `!` also presses Enter |
+| `:AgentBufferRestart` | Restart the current buffer's profile: stops the old process, opens a new buffer (the old one is kept) |
 | `:AgentBufferKill` | Terminate the current buffer's process |
+
+`profile` completes from the built-in and your own profiles on both `:AgentBuffer` and `:AgentBufferNew`.
+`send`-type commands target the current Agent buffer; when called from a normal buffer they go to the
+**most recently focused** running Agent (falling back to the most recently started one).
+`:AgentBufferRestart` checks that the profile's command is runnable **before** stopping the old process, so a
+broken profile never leaves you with nothing running.
 
 `<C-\><C-n>` leaves Terminal Mode (native). Hiding/closing a window **does not** stop the process
 (`bufhidden=hide`). Deleting a **running** Agent buffer makes Neovim raise E89; an explicit `:bdelete!`
@@ -146,23 +198,34 @@ actually terminates it.
 
 ```lua
 local ab = require("agent-buffer")
-ab.open("pi")            -- open/jump (reuses a live buffer); accepts { smods = { vertical = true } }
-ab.new("pi")             -- always create new
-ab.restart()             -- restart the current Agent buffer (new buffer, old kept)
-ab.kill()                -- terminate the current Agent buffer's process
-ab.send(text, { bufnr }) -- send text to an Agent buffer (multi-line uses bracketed paste)
-ab.send_line()           -- send the current line to the target Agent buffer
-ab.send_visual()         -- send the Visual selection to the target Agent buffer
-ab.open_current_file()   -- open an Agent in a vertical split and send the current file path as context
-ab.scroll("up")          -- forward a mouse-wheel event to the Agent (scroll its own history)
-ab.send_esc()            -- send a literal Esc to the Agent (close its dialog)
+ab.open("pi")                     -- open/jump (reuses a live buffer); accepts { smods = { vertical = true } }
+ab.new("pi")                      -- always create new
+ab.restart()                      -- restart the current profile (new buffer, old one kept)
+ab.restart({ kill_old = false })  -- keep the running process instead of stopping it first
+ab.kill()                         -- terminate the current Agent buffer's process
+ab.send(text, { bufnr, submit })  -- send text (multi-line uses bracketed paste); submit = true presses Enter
+ab.send_line({ submit, profile })   -- send the current line to the target Agent buffer
+ab.send_visual({ submit, profile }) -- send the Visual selection to the target Agent buffer
+ab.send_command("text", opts)     -- backing implementation of :AgentBufferSend
+ab.open_current_file()            -- open an Agent in a vertical split and send the current file path as context
+ab.scroll("up", { silent })       -- forward a mouse-wheel event to the Agent (scroll its own history)
+ab.send_esc()                     -- send a literal Esc to the Agent (close its dialog)
+ab.is_agent_buffer(bufnr)         -- true when the buffer is an Agent buffer
+ab.list()                         -- snapshot: { bufnr, profile, job_id, status, exit_code, cwd, started_at }[]
 ```
+
+`send_line` / `send_visual` default to *not* submitting (the selection is pasted into the Agent's input, you
+write the question and press Enter yourself); pass `submit = true` to send and submit in one go.
+With several Agents running, pass `profile = "claude"` to address one of them explicitly.
 
 ## `<Plug>` mappings (bind your own keys; the plugin ships no keymaps)
 
 ```lua
 vim.keymap.set("n", "<leader>al", "<Plug>(AgentBufferSendLine)", { remap = true })
 vim.keymap.set("x", "<leader>av", "<Plug>(AgentBufferSendVisual)", { remap = true })
+-- Same, but also press Enter after sending (paste + submit in one step)
+vim.keymap.set("n", "<leader>aL", "<Plug>(AgentBufferSendLineAndSubmit)", { remap = true })
+vim.keymap.set("x", "<leader>aV", "<Plug>(AgentBufferSendVisualAndSubmit)", { remap = true })
 vim.keymap.set("n", "<leader>ao", "<Plug>(AgentBufferOpen)", { remap = true })
 vim.keymap.set("t", "<Esc><Esc>", "<Plug>(AgentBufferTermNormal)", { remap = true }) -- optional: leave Terminal Mode
 vim.keymap.set("t", "<C-]>", "<Plug>(AgentBufferSendEsc)", { remap = true })        -- optional: send Esc to the Agent
@@ -209,7 +272,7 @@ if wk_ok then
   wk.add(spec)
 end
 
--- Send-type actions use <Plug> (agent-agnostic; goes to the current/most recent running Agent)
+-- Send-type actions use <Plug> (agent-agnostic; goes to the current / most recently focused running Agent)
 vim.keymap.set("x", "<leader>aa", "<Plug>(AgentBufferSendVisual)", { remap = true })
 ```
 
@@ -224,6 +287,7 @@ vim.b.agent_buffer = {
   status = "running", -- "running" | "exited"
   exit_code = nil,    -- set on exit
   cwd = "/path/to/project",
+  started_at = 12948504, -- vim.uv.now() in milliseconds (integer, used for ordering)
 }
 ```
 
@@ -272,9 +336,10 @@ Two separate things are going on, and they may have different causes:
   `<ScrollWheelDown>` to the Agent (as SGR mouse-wheel sequences via `chansend`), so the wheel scrolls the
   Agent's own history without leaving Normal Mode. Set it to `false` to disable.
 - **`normal_scroll_keys = true` (default)**: `j` / `k` still move line by line in the terminal buffer;
-  at the buffer's start/end, further movement is forwarded to the Agent. OpenCode uses its one-line
-  scroll bindings automatically; other Agents use `normal_scroll_send`. Set `normal_scroll_keys_send`
-  to override or `normal_scroll_keys = false` to keep native `j` / `k` behavior everywhere.
+  at the buffer's start/end, further movement is forwarded to the Agent. Agents declare their own bindings
+  via `scroll_send` in the profile (the built-in `opencode` profile does); other Agents use
+  `normal_scroll_send`. Set `normal_scroll_keys_send` to override or `normal_scroll_keys = false` to keep
+  native `j` / `k` behavior everywhere.
 - **Also works**: stay in Terminal Mode (don't press `<Esc>`; keep `i`) and use the wheel — Neovim passes
   mouse events through there natively.
 - **codex users**: pass `--no-alt-screen` (e.g. profile `{ "codex", "--no-alt-screen" }`) — codex then runs
@@ -291,10 +356,13 @@ E4 delete lifecycle, E5 multi-line send, E6 resize, E7 scrollback/alt-screen).
 ## Testing
 
 ```sh
-nvim --headless -u NONE -l tests/phase1_smoke.lua   # core start/exit/file refresh
+nvim --headless -u NONE -l tests/phase1_smoke.lua    # core start/exit/file refresh
 nvim --headless -u NONE -l tests/phase2_lifecycle.lua # multi-instance/restart/kill/delete cleanup
-nvim --headless -u NONE -l tests/phase4_send.lua    # send API contract
-nvim --headless -u NONE -l tests/pi_smoke.lua       # real pi start + output
+nvim --headless -u NONE -l tests/phase4_send.lua     # send API contract
+nvim --headless -u NONE -l tests/phase5_ux.lua       # close_on_exit, open_current_file, cursor
+nvim --headless -u NONE -l tests/phase6_normal_scroll.lua # wheel/j-k forwarding
+nvim --headless -u NONE -l tests/phase7_features.lua # send!submit, :AgentBufferSend, list(), health paths
+nvim --headless -u NONE -l tests/pi_smoke.lua        # real pi start + output
 ```
 
 ## License

@@ -1,6 +1,8 @@
 ![Kaman AI Translator](assets/translator-banner.jpg)
 
-<p align="center">Telegram channel: <a href="https://t.me/mohaka_programmer">@mohaka_programmer</a></p>
+<h2 align="center">Telegram channel: <a href="https://t.me/mohaka_programmer">@mohaka_programmer</a></h2>
+
+<p align="center"><strong>Persian user guide:</strong> a Persian guide to using this app is posted on the <a href="https://t.me/mohaka_programmer">Telegram channel</a> — visit the channel to download it.</p>
 
 # Kaman AI Translator
 
@@ -174,6 +176,21 @@ you configured** (and for the "Get key" page window described above):
 
 If your provider is reachable directly, you never need this feature,
 and you can leave it off.
+
+## System requirements
+
+- **Operating system:** 64-bit Windows 10 or Windows 11
+- **Processor:** dual-core, Intel Core i3 (4th generation) or equivalent
+- **Memory:** 2 GB RAM minimum, 4 GB recommended
+- **Disk space:** about 500 MB free for installation (the installer
+  itself is about 165 MB)
+- **Internet:** required for requests to your AI provider
+
+Translation runs on your provider's servers, not on your computer, so
+the app itself is light and runs comfortably on modest hardware. (With
+a local server such as Ollama or LM Studio, the requirements depend on
+that server and its model.) No separate VPN is needed, and the
+interface is available in Persian, English and Arabic.
 
 ## Install
 

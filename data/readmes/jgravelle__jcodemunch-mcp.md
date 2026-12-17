@@ -209,9 +209,9 @@ That's the highlight reel. The complete tour of the full tool set (90+ tools beh
 <!-- WHATSNEW:START -->
 #### What's new
 
-- **[v1.108.544](https://github.com/jgravelle/jcodemunch-mcp/releases/tag/v1.108.544)** (2026-12-15) — assemble_task_context and find_implementations say what their budget cut
-- **[v1.108.543](https://github.com/jgravelle/jcodemunch-mcp/releases/tag/v1.108.543)** (2026-12-15) — a test that only imports a function no longer counts as testing it
-- **[v1.108.542](https://github.com/jgravelle/jcodemunch-mcp/releases/tag/v1.108.542)** (2026-12-15) — a savings file that cannot be written says why
+- **[v1.108.557](https://github.com/jgravelle/jcodemunch-mcp/releases/tag/v1.108.557)** (2026-12-17) — the delete check no longer certifies what the Swift, Groovy or Apex runtime calls
+- **[v1.108.556](https://github.com/jgravelle/jcodemunch-mcp/releases/tag/v1.108.556)** (2026-12-17) — a Razor page is no longer reported dead, and a large JS declaration is no longer dropped
+- **[v1.108.555](https://github.com/jgravelle/jcodemunch-mcp/releases/tag/v1.108.555)** (2026-12-17) — the delete check no longer certifies what Spring calls itself
 <!-- WHATSNEW:END -->
 
 ---

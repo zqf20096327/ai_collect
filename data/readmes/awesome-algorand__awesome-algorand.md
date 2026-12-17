@@ -87,6 +87,7 @@ A curated list of production-grade Algorand tools, Post-Quantum security librari
 - [falcon-py](https://github.com/algorandfoundation/falcon-py) - Python bindings for Algorand Falcon-1024 post-quantum signatures.
 - [falcon-ts-wasm](https://github.com/algorandfoundation/falcon-ts-wasm) - TypeScript and WebAssembly library for Falcon-1024 post-quantum signing in browsers and Node.js.
 - [Post-Quantum Accounts Guide](https://dev.algorand.co/concepts/accounts/post-quantum/) - Official developer documentation for native Falcon-1024 post-quantum accounts on Algorand.
+- [Post-Quantum Blockchains: Algorand](https://balance0014.github.io/post-quantum-blockchains/chains/algorand/) - Dated, source-linked rating of Algorand's post-quantum signature status, including opt-in Falcon-1024 accounts on mainnet.
 - [react-native-falcon](https://github.com/algorandfoundation/react-native-falcon) - React Native bindings for Falcon-1024 post-quantum cryptography in mobile wallets.
 - [Smart Contract Security Best Practices](https://github.com/algorand-devrel/Smart-Contract-Security-Best-Practices) - Practical security reference for Algorand TypeScript and Algorand Python smart contracts.
 
@@ -169,6 +170,7 @@ A curated list of production-grade Algorand tools, Post-Quantum security librari
 - [Kibisis](https://github.com/kibis-is/web-extension) - Open-source Algorand browser extension wallet built with React and TypeScript.
 - [Liquid Auth](https://github.com/algorandfoundation/liquid-auth) - Self-hosted passkey-to-keypair authentication and P2P signaling service ([JS client](https://github.com/algorandfoundation/liquid-auth-js)).
 - [Pera Wallet](https://perawallet.app/) - Open-source, community-driven Algorand wallet for mobile and web with post-quantum Falcon account support ([GitHub](https://github.com/perawallet)).
+- [Voi Wallet](https://getvoi.app/) - Open-source mobile wallet for Algorand and Voi with network switching, WalletConnect and airgapped signing ([GitHub](https://github.com/xarmian/voi_wallet)).
 
 ### Wallet Development
 

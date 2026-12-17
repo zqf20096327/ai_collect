@@ -57,9 +57,9 @@ commands and MCP. You can lift it in the same tab. For commands only their
 text is checked: it is a brake, not a guarantee.
 
 For direct actions you can authorize up to ten operations of the same kind
-in the same window for three minutes. Activating a button covers only that
-same button; toggling, selecting, expanding or collapsing covers any control
-in the window. Only the PC's own permission window grants it, never the
+in the same window for three minutes. Activating a button or ticking a box
+covers only that same control; selecting, expanding or collapsing covers any
+control in the window. Only the PC's own permission window grants it, never the
 chat. Pausing Muse revokes the grant.
 
 - Each kind of action has three settings: off, ask me every time, or without
@@ -67,6 +67,12 @@ chat. Pausing Muse revokes the grant.
 - Profiles change them all at once: Look only, Ask everything, Work,
   Hands-free, or your own saved one. Only you can switch profile, from the
   app; a profile that lets Muse do more shows what changes and asks first.
+- You can add the MCP servers of your programs (Blender, Unity and others).
+  They start off, and each tool asks the first time Muse uses it, even
+  if the server is set to not ask, and again if the tool changes.
+- Before opening a path on another computer, the app asks you, even with files
+  set to without asking: just looking at it makes Windows sign in there with
+  your account. The computers where your projects are already count as allowed.
 - When Muse has to ask, a window shows what it wants to do and why, in plain
   words. You can also answer from the chat when you are away from the PC.
 - Activity keeps what was done, when and with what result, with search and
@@ -108,9 +114,14 @@ first.
   disk, touching the boot settings, deleting registry keys, uninstalling,
   deleting an account, emptying the Recycle Bin or discarding work in git. You
   can turn it off.
+- **So is pressing a button that deletes, starts over, sends or buys**, even
+  with the mouse set to "without asking". It reads what the button says, in
+  Spanish or English: it does not see an icon without text, a keyboard shortcut
+  or an Enter that sends a message. You can turn it off too.
 - **Each project can have its own permissions:** work without asking in one,
   read only in another, keep out of a third.
-- **A green border surrounds the screen** while Muse looks at it or uses the
+- **A pulsing green border surrounds the screen, and Muse has its own cursor**,
+  with its mascot beside it if your Muse shares it, while it looks at it or uses the
   mouse and keyboard with the app's own tools. A script or program that Muse
   starts with a command could use the screen without turning it on.
 - **What the app does not promise.** That brake reads the text of the command:
@@ -130,6 +141,8 @@ first.
 
 - Windows 11, 64-bit. The installer also accepts Windows 10 version 2004 or
   later, but that has not been tested.
+- A PC with an Intel or AMD processor (x64). On ARM PCs (Snapdragon) it has not
+  been tested.
 - Your own Muse account and the Muse app on your phone.
 - Your own device SDK token, from
   <https://gadgets.muse.ai/settings/sdk-tokens>.
@@ -143,14 +156,35 @@ first.
 1. Download `ZendrhaxLink-Setup-<version>.exe` from
    [Releases](https://github.com/rody8708/zendrhax-link/releases/latest) and
    run it. It installs for your user, without administrator. The installer is
-   not signed, so Windows SmartScreen warns the first time.
+   not signed for Windows, so SmartScreen warns the first time. If you want to
+   check it before opening it, see [below](#check-the-installer).
 2. Open the app and follow "Connection": paste your token and pair the PC.
 3. Pick your permissions.
+
+<a id="check-the-installer"></a>
+**Check the installer (optional).** Each installer comes with a `.sig` file,
+signed with a key that is not on GitHub. The app checks it by itself when it
+updates; for one you download by hand, get both files and
+[`verify.ps1`](installer/verify.ps1) into the same folder and run there:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File verify.ps1 ZendrhaxLink-Setup-<version>.exe
+```
+
+It is only worth as much as your copy of `verify.ps1`: keep the one you already
+trust for later versions. It does not remove the SmartScreen warning.
 
 Pairing happens once, over Bluetooth, with the Muse app on your phone
 (Settings › Devices, with "Allow community devices" on). Windows cannot send
 the Bluetooth announcement the phone looks for, so the app does it through a
-small Linux of its own:
+small Linux of its own. The phone and the app show the same six-digit code: if
+they match, accept on the PC first and then on the phone. Without your yes, the
+token does not leave the PC.
+
+If you paired before and now the phone fails or shows no code, forget this PC
+(`MuseGadget…`) in the phone's own Bluetooth settings and try again.
+
+About the Linux and your Bluetooth:
 
 - It installs WSL, its own Ubuntu and usbipd-win from their official sources
   (several hundred MB), only when you press the button. Windows asks for
@@ -165,14 +199,15 @@ small Linux of its own:
   it. The same goes if you paired with 0.1.47 or earlier.
 - On some PCs the adapter does not come back until the PC is fully powered
   off. The app tells you if that happens.
-- It has been done from start to finish on two PCs. Other adapters are
-  untested.
+- It has been done from start to finish on two PCs; with the six-digit code,
+  which came in 0.1.78, on one. Other adapters and phones are untested.
 
 | | |
 |---|---|
 | ![Connection: the pairing assistant and its steps](media/screenshots/00-getting-started.png) | ![The assistant waits for you to add the device from the Muse app](media/screenshots/00b-pair-phone.png) |
 
-After that the app lives in the tray, starts with Windows if you want, and
+After that the app lives in the tray (and, if you want, as a mascot loose on
+the desktop that opens a quick chat with Muse when you click it), starts with Windows if you want, and
 updates itself from Settings when you press the button.
 
 **If it does not connect**, open **Diagnostics** in the app. It checks the

@@ -59,9 +59,15 @@ Check **Speak** in the channel and wait for the first model load. To isolate the
 
 ## Kiku Nerve
 
-For hosted replies, open [Models → Conversation API](docs/STUDIO.md#conversation-api). Choose **9Router** to browse the models on your local gateway, including TokenRouter DeepSeek Free when available. You can also use OpenRouter directly. Where supported, set **Thinking** for the selected route. Studio remembers the choice per model and provider. **Use API model** sends conversation text and relevant memory context to the selected provider. Local models remain the default on new installations.
+While idle, choose **Models → API models → 9Router** or **OpenRouter**, narrow the list and click **Test latency**. A short request goes to each match, including later pages. Charges may apply. Studio ranks completed replies and shows time to first text separately. [How to compare results](docs/STUDIO.md#api-models).
 
-Start in [Models → By task](control/docs/UI.md). Check which model handles speech recognition, conversation, voice, memory building and Discord tools. Studio distinguishes a selected model from a loaded worker and shows verified sharing with a Lab voice. Conversation can use available memories. The Brain builder organizes memories separately.
+Open [Models → By task](control/docs/UI.md) and choose **Conversation**, **Brain builder** or **Discord tools**. The [API models](docs/STUDIO.md#api-models) tab keeps that task selected. Choose a 9Router or OpenRouter model. Set each task to **Apply** to use the selection or **Keep** to retain its current model. You can use three different models or share one across any combination of tasks.
+
+Local models remain the default on new installations. To use a separate local text model for Brain or Discord, open that task and select **Choose model → Installed**. Review the provider before saving an API choice. It may receive dialogue, permitted memories or Discord context for the tasks you select. Server permissions and memory consent still apply.
+
+[![Choosing an independent Brain model in Studio with a sample 9Router catalog](docs/media/kiku-task-picker.png)](control/docs/MODELS.md#conversation-tasks)
+
+[![Conversation with Discord tools on and Brain builder off in a synthetic setup](docs/media/kiku-conversation-tasks.png)](control/docs/UI.md#voice-and-models)
 
 [![Models by task in a synthetic setup with local speech, reply, voice and memory models](docs/media/kiku-model-tasks.png)](docs/media/kiku-model-tasks.png)
 
@@ -105,13 +111,19 @@ In a private Nerve call, Kiku can [continue after a short “mhm”](control/doc
 
 With **Listen to everyone** on, Kiku automatically processes eligible participants’ microphones in Discord group calls. Tell everyone before starting. Parakeet keeps a separate audio stream for each speaker. [Group replies](control/docs/AUTONOMY.md#conversation) uses names and recent spoken replies to decide when Kiku should answer a question addressed to “you”. Guests can opt out with `/leave` and return with `/join`. **Voice memory is on by default** for new Discord profiles and previously unconfigured guests. Brain stores eligible transcripts separately per speaker. Each participant can use `/callstatus memory:false` to stop future storage or `/callstatus memory:true` to resume on this server. [Learn how call profiles work](docs/STUDIO.md#group-call-profiles).
 
+In busy Discord groups, a slow API reply gets a short chance to speak. **Next queued** means Kiku kept the newest follow-up. Say “Kiku, stop” to cancel. A spoken introduction can clarify a nickname for this audience. Conflicting names stay ambiguous.
+
 To investigate missed or repeated replies, open **Settings → Debug**. [Channel debugging](docs/STUDIO.md#channel-debugging) is off by default. It records local text and playback events for participating speakers in Discord Cascade calls.
 
-Open **Brain** during a call. The bottom bar shows the local conversation model or API provider and model, the current reply stage and brief interruption or error notices. It stays visible with captions hidden.
+Open **Brain** during a call. The bottom bar shows the local conversation model or API provider and model, the current reply stage and brief interruption or error notices. It stays visible with captions hidden. [Group reply settings](control/docs/AUTONOMY.md#conversation) explain when Kiku listens or answers. With Parakeet, a brief sound alone is less likely to interrupt a reply.
+
+Brain shows when it checks saved speech, finds no new facts or has a suggestion awaiting review. A check can finish after you leave a call. A blocked model change needs another click after the check finishes.
 
 Live captions appear under each speaker’s name. They fade away after speech ends. Expand transcript history to revisit a line. When Brain confirms a new memory, a thread follows the speaker’s branch and slows as it reaches the memory. The new point appears as the thread reaches it. [How live captions work](control/docs/UI.md#live-captions) · [Watch the 18-second Studio demo](https://github.com/levox00/Kiku/releases/download/v0.50.2/Kiku-Brain-Flow.mp4)
 
-[![Synthetic call in Brain with Alex’s caption and the local Qwen3.5 4B model generating a reply](docs/media/kiku-brain-live.png)](docs/media/kiku-brain-live.png)
+[![Synthetic group call in Brain with speech detected and the memory check in progress](docs/media/kiku-brain-live.png)](docs/media/kiku-brain-live.png)
+
+Explain a phrase naturally, for example “Around here, Waffel means the end of the workday.” Open **Brain → Kiku → Vocabulary → Slang** for expressions or **Brain → speaker → Communication → Inside jokes** for personal references. Select a pending item, click **Review suggestion**, check the original line and choose **Approve memory** to allow recall within its authorized audience. [See the vocabulary example](docs/STUDIO.md#slang-and-inside-jokes).
 
 In [Brain](docs/STUDIO.md#memory-folders), each person gets a separate branch by default. Follow a topic such as **Projects → Kiku** outwards to its memories. Folder counts include items in review. The activity bar shows pending or stalled transcripts for the desktop profile. Kiku only retrieves approved memories allowed for the current audience. With automatic memory enabled, Kiku skips common greetings and microphone checks before sending speech to the local memory service. Other speech may still be stored as evidence.
 
@@ -175,7 +187,7 @@ In **Models → Conversation → Mixture of Experts**, choose a family and compa
 
 The [Rust gateway](bot/README.md) handles all bundled Discord connections and reconnects. Studio keeps the same slash commands, moderation, voice playback and call controls. The installer includes the gateway. The previous default is archived on [legacy/javascript-bot](https://github.com/levox00/Kiku/tree/legacy/javascript-bot).
 
-Describe how Kiku should speak in [Personality → Character](docs/STUDIO.md#persona-prompt). The model next to **Improve prompt** rewrites your draft. If you select an API, the provider receives the draft and editing instructions when you click. Compare the suggestion before saving. To edit a Discord character’s biography, open `/character` in that server.
+In [Personality → Character](docs/STUDIO.md#persona-prompt), edit the active Discord character and personality for your configured server and target user. **Improve prompt** sends only the draft and editing instructions to the selected model. Compare the suggestion before saving. Kiku asks the model to follow the current speaker’s language on every turn, including language changes during a call.
 
 Give the bot a different name and picture in each server under [Personality → Server profile](docs/STUDIO.md#server-profile). Turn on **Use Discord name in conversations** to have the bot introduce itself by that server’s nickname and respond to it in calls. You can keep the same character and voice across servers.
 

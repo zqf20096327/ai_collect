@@ -76,6 +76,11 @@ and generate hooks stay isolated. Both the default message surface and legacy
 `CODEMEM_INJECT_SURFACE=system` surface work. See
 [OpenCode host support, troubleshooting, and rollback](docs/plugin-reference.md#opencode-host-support-troubleshooting-and-rollback).
 
+The standard OpenCode 2 plugin does not run checkout discovery. Only
+[supervised evaluations](docs/opencode-v2-contract.md#supervised-checkout-discovery)
+can opt in through a local viewer or a custom adapter factory. Discovery
+does not affect recall.
+
 1. Install the OpenCode plugin and MCP config:
 
 ```text
@@ -306,6 +311,8 @@ Setup, config, uninstall, and troubleshooting: [Pi extension](docs/plugin-refere
 > The workflow below illustrates the OpenCode 1 hook names. OpenCode 2 uses
 > `session.context` for the same automatic recall behavior, with the latest
 > user-message ID required for safe turn identity.
+> Standard startup does not register an HTTP recall hook. Turning on Adaptive
+> learning prepares reviews only. It does not change outgoing model requests.
 
 ## How it works
 
@@ -333,6 +340,8 @@ PL->>OC: inject codemem context
 **Retrieval** combines keyword search via SQLite FTS5 with BM25 scoring and semantic similarity via sqlite-vec embeddings. Hybrid packs combine channel ranks rather than raw scores; recency and other preferences break exact ties. See the [ranking contract](docs/pack-ranking.md). Near-related memories stay fully rendered by default; use compact rendering or `CODEMEM_PACK_COMPRESSION=ids` only when you intentionally want ID-based expansion via `memory_get_observations`.
 
 In MCP and native OpenCode tools, pass `compact: true` to `memory_get_observations` to read the full text of selected memories without their metadata. Full rows are the default.
+
+After OpenCode compacts a conversation, codemem skips the checkpoint summary when searching for memories. When combining the opening prompt with a new request, codemem drops the opener if the full query would exceed 250 characters or contain angle brackets.
 
 **Injection** happens automatically. The plugin builds a query from the current session context (first prompt, latest prompt, project, recently modified files), asks the long-lived local viewer to build the pack, and appends the result to the latest user message via `experimental.chat.messages.transform`. Before sending prompt-derived POST data, it performs a payload-free viewer/profile handshake and rejects redirects. Retryable viewer transport, version, database-target, effective identity/config-target, compression-setting, embedding-setting mismatch, or pre-handshake structured request failures fall back to the existing CLI path; structured request errors become terminal only after compatibility is established. Prior injected message blocks are replayed byte-for-byte on later turns so provider prompt caches can keep the stable prefix. Set `CODEMEM_INJECT_SURFACE=system` to use the legacy system-prompt surface. Raw-event capture uses a separate queue-first path: Viewer durably accepts the envelope before SQLite ingestion and returns `202`; if Viewer is unavailable, OpenCode saves the exact envelope to a private local spool and retries it over HTTP without launching a per-event CLI process. Bounded database, identity, contract, and connection notices omit target values, paths, payloads, subprocess output, and addresses. Each retrieval and current-request cache reuse is recorded through the viewer-backed local evidence ledger with bounded memory identities, machine-readable reason codes, delivery status, and safe repository-relative working-set paths; retryable ledger transport failures retain the CLI fallback. Repository-contained absolute tool paths are converted to repository-relative `/` paths before retrieval; outside-repository, traversing, blank, and overlong paths are omitted. Prompts, pack text, memory content, and absolute paths are not copied into the ledger, historical message reconstruction creates no new attempts, and recording failures never block injection. After a plugin restart, usable context also remains fail-open when fresh ledger-identity repair fails; fallback bytes are injected without attributing delivery to either the conflicted or failed attempt.
 

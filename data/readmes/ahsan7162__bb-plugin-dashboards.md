@@ -44,13 +44,13 @@ flowchart LR
 
 ### Dashboards that open in the side panel
 
-The agent's reply holds a small `bb-dashboard` block with the dashboard's id, which bb draws as a card. "Open in side panel" opens the dashboard in its own tab beside the thread. The header shows the title, how the dashboard refreshes, and the Edit, Colours and version controls. If bb cannot open the side panel where the card is, the card points to the Dashboards page. See [docs/getting-started.md](docs/getting-started.md).
+The agent's reply holds a small `bb-dashboard` block with the dashboard's id, which bb draws as a card. "Open in side panel" opens the dashboard in its own tab beside the thread. The header shows the title, how the dashboard refreshes, and the Edit, Colours, What changed, Export, Full page and version controls. Full page opens the same dashboard full width in bb's main area, on the Dashboards page, where a layout made for a wide screen has room. If bb cannot open the side panel where the card is, the card points to the Dashboards page. See [docs/getting-started.md](docs/getting-started.md).
 
 <img width="3200" height="2000" alt="02-card" src="https://github.com/user-attachments/assets/165489b8-be99-4215-9389-da5217a93088" />
 
 ### Changing a dashboard by prompt, and versions
 
-Ask "add a chart by region", "make it dark green" or "mark the third task Done". The agent reads the current program with `dashboard_get` and saves a patch of only the new or changed statements; the plugin merges it, checks the whole program again and saves the next version. The newest 100 versions are kept. Each can be viewed, read-only, from the header's version list, and restored as the new latest version. Your filter choices survive a new version. See [docs/editing.md](docs/editing.md).
+Ask "add a chart by region", "make it dark green" or "mark the third task Done". The agent reads the current program with `dashboard_get` and saves a patch of only the new or changed statements; the plugin merges it, checks the whole program again and saves the next version. The newest 100 versions are kept. Each can be viewed, read-only, from the header's version list, compared with the version before it ("What changed"), and restored as the new latest version. Your filter choices survive a new version. See [docs/editing.md](docs/editing.md).
 
 <img width="3200" height="2000" alt="03-versions" src="https://github.com/user-attachments/assets/e2bac3ff-a584-44c5-9027-4e8d4b36f989" />
 
@@ -61,7 +61,9 @@ A dashboard declares named, read-only sources and reads each with a `Query` stat
 - a JSON or CSV file in the thread's folder or its thread storage;
 - the branch's commits since its base branch, its changed files, and its pull request with checks and review state, read through bb's built-in Git and pull request plugins;
 - a read-only tool of an MCP server you added on the Connections page;
+- a GET request to a web API you added there, with its token and headers;
 - a script you read and approved, run on your machine;
+- the history of a number from another source, for a trend that source cannot give;
 - data the agent fetches and stores, when nothing else reaches it ("Refresh asks the agent").
 
 All but the last refresh by themselves, every 10 seconds at the shortest, and pause while the tab is hidden. `Freshness` shows when a source last answered; `RefreshButton` refreshes now. See [docs/data-sources.md](docs/data-sources.md), [docs/connections.md](docs/connections.md) and [docs/scripts.md](docs/scripts.md).
@@ -104,7 +106,7 @@ Some bb plugins let an agent draw charts and tables inline in a reply. The `dash
 
 ## Components
 
-100 components: the 45 of OpenUI's dashboard library (its Card gains an optional `look`), and 55 of the plugin's own. Full signatures are in [docs/components.md](docs/components.md). Any dashboard can also take one of four one-word presets (control room, pastel, editorial, terminal) and five card looks (glass, gradient, tint, edge, glow); see [docs/themes-and-colours.md](docs/themes-and-colours.md).
+104 components: the 45 of OpenUI's dashboard library (its Card gains an optional `look`), and 59 of the plugin's own. Full signatures are in [docs/components.md](docs/components.md). Any dashboard can also take one of seven one-word presets (control room, pastel, editorial, terminal, aurora, sunset, mono) and five card looks (glass, gradient, tint, edge, glow); see [docs/themes-and-colours.md](docs/themes-and-colours.md).
 
 | Group | Component | What it does |
 | --- | --- | --- |
@@ -230,15 +232,15 @@ What it replaces:
 What makes it different:
 
 - **Checked, declarative programs instead of free HTML.** A dashboard is an OpenUI Lang program. Before it is stored, the plugin checks that it parses, that every component sits where its parent allows, that every `Query` names a declared source, that links are `http` or `https`, and that it contains no `Mutation`. Programs are parsed and drawn by OpenUI's renderer, never run as JavaScript. Free code is possible only inside a `Frame`, which is sandboxed with no network.
-- **No model call to view or refresh.** Opening, filtering, drilling down, switching versions, changing colours and refreshing file, git, pull request, MCP and approved-script sources all happen without the model. Only changes, AskAgent buttons and agent-source refreshes cost a turn.
+- **No model call to view or refresh.** Opening, filtering, drilling down, switching versions, changing colours and refreshing file, git, pull request, MCP, web API and approved-script sources all happen without the model. Only changes, AskAgent buttons and agent-source refreshes cost a turn.
 - **Read-only by design.** Each path has its own guard: no `Mutation`, fixed read functions for built-in sources, only confirmed read-only MCP tools, a sandboxed frame, and an approval dialog for scripts. See [docs/security-and-privacy.md](docs/security-and-privacy.md).
 
 ## Safety and privacy
 
 In brief; the full page is [docs/security-and-privacy.md](docs/security-and-privacy.md).
 
-- **Read-only.** A program cannot write; MCP tools are callable only when the server marks them read-only and you confirmed them; built-in sources use fixed read functions; the `Frame` has no network.
-- **What runs where.** The save check, source reads, MCP connections and scripts run in bb's server on your machine. The browser only draws, and gets data only by naming a declared source.
+- **Read-only.** A program cannot write; MCP tools are callable only when the server marks them read-only and you confirmed them; a web API gets only GET requests under the address you added; built-in sources use fixed read functions; the `Frame` has no network.
+- **What runs where.** The save check, source reads, MCP connections and scripts run in bb's server on your machine. A small host entry in bb's daemon only watches the folders of an open dashboard's files. The browser only draws, and gets data only by naming a declared source.
 - **Secrets** (tokens, secret variables and headers, script secrets) are kept in the operating system's secure store under the service `bb-dashboards`, passed on standard input, never shown to the page or the agent. A web connection needs `https` (plain `http` only on this machine). Only macOS has been tested.
 - **Callers.** Other plugins are refused on every function the plugin offers. bb's app, its command line and agents cannot be told apart, so all three are accepted.
 - **Scripts** run only after you approve the exact text in a dialog that warns, shows the whole script, flags risky lines and keeps Approve off until you have read to the end. Its stated limit: bb cannot tell the plugin's page from bb's command line, so an agent you allow to run shell commands could approve a script without the dialog, and could also run commands directly. An approved script is not sandboxed.
@@ -288,8 +290,8 @@ The full list is [docs/limits.md](docs/limits.md). The main ones:
 - Tested in the real app on macOS with the Claude Code provider only. Windows and Linux, other providers, and installing from git or a marketplace are untested.
 - Windows and Linux secure stores are checked only by the exact commands they would run. Scripts are not supported on Windows.
 - Approving and then running a script was never clicked through in the real app; it is covered by tests.
-- Not supported: writing anywhere, exporting or sharing a dashboard, refreshing while no one has it open, browser sign-in (OAuth) or SSE for connections, using the agent's own MCP connectors, clicking a library chart or table row.
-- Only the newest 100 versions of a dashboard are kept; a restored version shows the latest stored agent data, which is not versioned.
+- Not supported: writing anywhere, sharing a dashboard (Export saves only a static copy), refreshing while no one has it open, browser sign-in (OAuth) or SSE for connections, using the agent's own MCP connectors, clicking a library chart or table row.
+- Only the newest 100 versions of a dashboard are kept. A history source records only while the dashboard is open, so its trend has gaps.
 - An approved script is not sandboxed, an MCP server's read-only mark is its own claim, and an agent allowed to run shell commands can do what the Dashboards page does.
 - No capture of real network traffic was made; the no-network claims come from tests.
 

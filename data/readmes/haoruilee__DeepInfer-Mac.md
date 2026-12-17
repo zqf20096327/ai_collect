@@ -91,8 +91,12 @@ Supported features:
 - Image input (ViT + aligner, VL routing bias)
 - OpenAI / Anthropic / Responses-compatible server on [deepseek-recipe](https://github.com/deepseek-ai/deepseek-recipe)
 - Offline batch generation (`deepinfer-mac batch`, `deepinfer_mac/batch_job.py`): continuous batching on one Mac; each prompt is prefilled once and shared by its samples, finished rows are refilled or dropped. See [Batch generation](#batch-generation)
-- Long-context prefill indexer (`deepinfer_mac/model/flash_indexer_mlx.py`): causal key tiles sized to the system-level cache, a two-pass 16-bit radix Top-K, two-level candidate blocks scored with `simdgroup_bfloat8x8`, YOCO Layer-20 replay-boundary hoisting, and DoSA-style certified screening ported to Metal. Every benchmark selects the same Top-K as exhaustive indexing. End-to-end cold prefill on a 24 GB M4 Air: 568.9 → 528.1 s at 32K and 2613 → 2471 s at 128K with identical greedy output; 20/20 needle retrieval from 16K to 128K
+- Long-context prefill indexer (`deepinfer_mac/model/flash_indexer_mlx.py`): causal key tiles sized to the system-level cache, a two-pass 16-bit radix Top-K, two-level candidate blocks scored with `simdgroup_bfloat8x8`, YOCO Layer-20 replay-boundary hoisting, and DoSA-style certified screening ported to Metal. The [adaptive DoSA replay](paper/logs/dosa_gate/) checks all eight layers against exhaustive Top-K and isolates screening from the other indexer optimizations. End-to-end cold prefill on a 24 GB M4 Air: 568.9 → 528.1 s at 32K and 2613 → 2471 s at 128K with identical greedy output; 20/20 needle retrieval from 16K to 128K
 - Multi-Mac batched decoding (`deepinfer_mac/pipeline.py`, `deepinfer_mac/batch.py`, `deepinfer_mac/scaling.py`, `scripts/batch_pipe.py`): lockstep waves of thousands of rows circulate through a layer pipeline across Macs linked by Thunderbolt, with ragged variable-length prefill and decode, in-flight EOS replacement, expert parallelism, loop-cut anchor slabs, thermal- and SSD-aware stage partitioning and expert-affinity wave packing. On four 24 GB MacBook Airs: 103.6 tok/s averaged over a 100-step, 1,024,000-token run with 64 prompts × 160 samples, and 180.6 tok/s over 16 steps with 10,240 rows sampling one prompt; whole-board energy falls from 11.22 J/token (one Mac, batch 1) to 0.52–0.61 J/token. Details in the [technical report](paper/)
+  For equal-length work on fixed stages, `PIPE_SCHEDULE=cohort PIPE_COHORT=2`
+  shares expert reads between pairs of waves without synchronizing the
+  whole pipeline. [Four-Mac replay](paper/logs/night18/#circulating-cohorts-share-reads-and-keep-the-stages-busy):
+  12.00 → 23.72 tok/s at 16 rows × 8 waves, with identical IDs.
 - Other architectures (`scripts/qwen_slab_engine.py`, `paper/logs/cross_model_generality.json`): on four Airs, with the slab capped below the model size so that weights stream from the SSD, Qwen3-30B-A3B decodes at 188.5 tok/s and Qwen3-14B at 314.0 tok/s (B=1024)
 - Measurement suite (`experiments/`): launchers for a cluster of Macs, a trace-calibrated working-set model of out-of-core MoE throughput ([`experiments/THEORY.md`](experiments/THEORY.md), in Chinese), and a head-to-head harness against other engines such as [ds4](https://github.com/antirez/ds4), on distinct prompts (`e5_baselines.sh h2h`) and on sampling (`e5_baselines.sh h2hs`)
 
@@ -232,15 +236,91 @@ python -m deepinfer_mac gateway --port 8000 8101 8102
 python experiments/serve_load.py comparison.json --clients 4
 ```
 
-Use the same API at `http://127.0.0.1:8000/v1`. The gateway balances outstanding requests
-and recent latency. An optional opaque `X-DeepInfer-Session` header favors the last replica
+Use the same API at `http://127.0.0.1:8000/v1`. The gateway estimates queued work from request bytes divided by four plus the requested
+output budget (capped at 4,096 for scheduling). It weights that estimate by each worker’s
+moving average seconds per work unit. These are routing estimates, not billed tokens. An optional opaque `X-DeepInfer-Session` header favors the last replica
 for a conversation. The gateway only retries connection failures before submission.
 `GET /stats` lists each worker and combined counters.
+
+Serve a converted Qwen3 slab through the same command:
+
+```bash
+python -m deepinfer_mac serve --backend qwen --model "$SLAB" --cache-gb 16
+```
+
+This backend accepts greedy text chat at `/v1/chat/completions` (temperature
+zero, streaming or ordinary JSON). Greedy MoE replicas start with a
+2 ms collection window and normally decode up to four requests together.
+Prefill chunks are interleaved with active decode rows. The scheduler reuses a
+vacant KV slot when the new request fits and rebuilds the wave otherwise.
+`/stats` reports admissions into a running batch as `scheduler.refills`.
+
+Resident replicas reuse the previous prompt's exact matching prefix and
+keep up to 256 MiB of immutable 64-token pages for earlier prompts with
+the same system message. The last input token is evaluated for fresh
+logits. Pages are shared in the prefix tree. Add `--paged-attention` for
+direct Metal reads from shared KV pages during resident greedy decode.
+The page table selects 64-token blocks. Full cached prefix blocks can be
+shared across active requests even beyond the persistent cache budget.
+When a warm prefix already has contiguous KV, read its full pages in
+place and keep only private tails in the growing GPU arena. Up to eight
+short branches of the same warmed long document can share a prefill pass. During decode,
+long 128-dimension GQA reuses each KV tile across its eight query heads.
+This mode changes softmax reduction order and may change tokens, so
+contiguous decode remains the default. `/stats` reports reused page
+references as `peak_shared_pages` and full prefix pages read in place
+as `peak_borrowed_pages`. See the
+[30B shared-document replays](paper/logs/night18/#batched-suffixes-of-a-warmed-document).
+
+For queued compact requests with all experts resident, use
+`--resident-compact-rows 8`, `16`, or `32`. With Qwen3-30B-A3B, `--cache-gb 16`
+fits the expert slab. The scheduler combines short fresh prompts when
+at least eight are ready, and refills the wave as requests finish.
+Choose this mode for burst throughput; the four-row default starts
+the first few replies sooner. See the
+[streaming HTTP replay](paper/logs/night18/#resident-compact-waves-over-streaming-http).
+
+When experts stream from SSD, the scheduler combines compact requests
+in waves of up to 16. For large queued bursts, try `--compact-rows 32`,
+`64` or `128`. A compact
+request has one message of at most 256 UTF-8 bytes and requests at most
+128 output tokens. A longer request drains the compact wave to fewer
+than four rows before admission. Each prefill iteration shares a
+token budget across pending prompts, rising from 256 for a regular
+wave to 4,096 beyond 64 prompts. Each row keeps its own
+causal KV. Prompt and decode rows share expert reads within their respective
+passes. Refill favors requests with previously observed expert overlap;
+the oldest request may be bypassed twice. Wider waves improve aggregate throughput
+but can increase first-request latency and change greedy continuations. See the
+[512 MiB burst and sustained replays](paper/logs/night18/#streaming-30b-with-a-512-mib-expert-cache).
+
+Speculative and dense replicas process one request at a time.
+For copying, add `--spec --spec-k 12`. For an experimental neural draft,
+install the `draft` extra and supply `--draft-model PATH --spec-k 4`.
+The hybrid policy tries prompt lookup before neural proposals and retires
+a slow draft. Direct decoding remains the default because
+[verification can change outputs](paper/logs/qwen_h2h/online/).
+See [document sessions](paper/logs/qwen_h2h/session/) for Python usage.
 
 For document Q&A, keep the directory or document first and put the changing question last.
 The text engine learns a shared prefix on the second matching request and can reuse it from
 the third. See `/stats` for `reused_tokens` and `prefill_expert_bytes`. Use
 `LLM(shared_prefix=False)` to compare against ordinary conversation caching.
+
+### Distributed index scoring
+
+DeepSeek replicas can [split independent index scoring across a trusted TCP mesh](paper/logs/dosa_gate/README.md#replicated-deepseek-generation-with-key-sharded-index-scoring).
+Use `python -m deepinfer_mac.distributed_index --help` for the rank launcher. Add `--shard-kv` on all ranks to trade network round trips for lower compressed KV storage.
+All ranks need the complete checkpoint. Index scoring is distributed;
+weights, index keys and sliding windows remain replicated.
+
+`--packed-kv` stores DeepSeek's compressed values in their original
+FP4 codes and scales, with no additional quantization. It uses 9 instead
+of 32 bytes per 16 channels and unpacks only the pages attention reads.
+Use it with single-Mac `chat` or `serve`, or pass it to **all ranks**
+with `--shard-kv` to send the same compact values over TCP. The [8K
+four-Mac replay](paper/logs/night18/#four-macs-packed-compressed-kv) reports
+memory, wire bytes and latency separately.
 
 ## How it works
 
@@ -294,6 +374,7 @@ How each optimization adds up. On the right, every configuration replays the sam
 | Flag | Default | Effect |
 | :--- | :--- | :--- |
 | `--cache-gb` | auto: min(free RAM − dense − 4 GiB, RAM − dense − 9 GiB), floored at zero | Hard expert-slab budget; too-small budgets fail before allocation. This is not a process RSS cap or a guarantee of free OS memory. |
+| `--prefill-chunk N` | 4,096 (DeepSeek single request), 256 (Qwen resident) | Wider chunks share more expert reads at the cost of temporary memory. The [16K DeepSeek replay](paper/logs/night18/#prefill-width-on-a-16k-deepseek-prompt) found 8,192 faster than either 4,096 or 16,384 on a 24 GB M4 Air. |
 | `--skip-miss 0.08` | off | Skip an uncached expert carrying < 8% of a token's routing weight. Earlier, non-interleaved measurement: +19% decode speed; top-1 agreement 91.2% → 88.8%. |
 | `--skip-miss 0.12` | off | +29% decode speed, agreement 88.8%, NLL +13%. |
 | `--prefill-topk 4` | off | Route prompt tokens outside the last 140 to their top-4 experts (lossy; helps only short-to-medium prompts). |

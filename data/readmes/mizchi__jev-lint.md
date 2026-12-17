@@ -6,6 +6,8 @@ A lint tool that uses [Jev](https://typesafe.ai/) -- a fast classifier that
 answers a natural-language question with a calibrated probability instead of
 writing text -- to decide what a parser cannot.
 
+Have a Google AI Studio key? [Run a named rule with Gemini](#google-decisions-api-experimental).
+
 ## Try it on tracked files
 
 To run your first lint check, you need Node.js 24+, a Git working tree, and **either `OPENROUTER_API_KEY` or `TYPESAFE_API_KEY`**. Choose one of the following commands.
@@ -124,7 +126,7 @@ npx jev-lint init                      # writes .jev-lint.yaml
 npx jev-lint check src --dry-run       # what it would ask, and the price. No request.
 ```
 
-The key is read from the environment only — `OPENROUTER_API_KEY`, `TYPESAFE_API_KEY`, or
+The key is read from the environment only — `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `TYPESAFE_API_KEY`, or
 `TYPESAFEAI_API_KEY` — and never from the config file, which belongs in
 version control and a key does not. Everything that does not ask the model
 works without one: `--dry-run` prices a run, `jev-lint rules` lists what
@@ -173,6 +175,23 @@ from a repository checkout. `just clef-plan` previews the requests and cost;
 `just clef-eval` runs the comparison with Cloudflare credentials. See the
 [evaluation guide](docs/clef-evaluation.md) for setup, recorded results and
 the limits of fitting new cutoffs on the same fixtures.
+
+## Google Decisions API (experimental)
+
+Set `GEMINI_API_KEY` from [Google AI Studio](https://aistudio.google.com/apikey).
+This example sends matching code directly to Google for review.
+
+```sh
+export GEMINI_API_KEY='<your-api-key>'
+npx jev-lint run typescript/fn-name-promises src --model google:gemini-decision-1
+```
+
+Use `run` for a named rule or `check` with configured rules. Automatic starter
+selection is unavailable with Gemini. To try Decision 2, replace the model
+with `google:gemini-decision-2`. Only Decision 1 has
+[model-specific thresholds](docs/reference.md#google-decisions-api).
+The [December comparison](docs/model-comparison-2026-12.md) covers accuracy,
+request latency and cost for Jev and both Gemini Decision models.
 
 ## Using it
 

@@ -23,13 +23,15 @@
 > these pinned versions instead of the current development branch:
 >
 > - **PPTAgent (EMNLP 2025):** [paper](https://arxiv.org/abs/2501.03936) · [code at v0.2.0](https://github.com/icip-cas/PPTAgent/tree/v0.2.0)
-> - **DeepPresenter (ACL 2026):** [paper](https://arxiv.org/abs/2602.22839) · [code at v1.1.38](https://github.com/icip-cas/PPTAgent/tree/v1.1.38)
+> - **DeepPresenter (ACL 2026):** [paper](https://arxiv.org/abs/2602.22839) · [reproduction baseline v1.1.39](https://github.com/icip-cas/PPTAgent/tree/v1.1.39) · [release notes](https://github.com/icip-cas/PPTAgent/releases/tag/v1.1.39)
+>
+> For the DeepPresenter CLI, install the same version with `python -m pip install "pptagent==1.1.39"`. See the [versioned setup guide](https://github.com/icip-cas/PPTAgent/blob/v1.1.39/README.md) for the Web UI and Docker Compose.
 
 <p align="center">
   <img src="resource/pptagent-demo.gif" width="50%" alt="PPTAgent demo">
 </p>
 
-  
+
 ## 📅 News
 
 - **[2026/09]** 🚀 Introducing **Atria Dawn Preview**, a new agentic model jointly released by Shanghai AI Laboratory, Fudan University, the Institute of Software (Chinese Academy of Sciences), Renmin University of China, the Institute of Automation (Chinese Academy of Sciences), and East China Normal University. **Claim a generous free Token Plan:** [Discovery](https://discovery-home.intern-ai.org.cn/) · [Atria](https://api.atria-asi.ai/). [Use Atria with PPTAgent Skill →](skills/pptagent/README.md#try-atria)

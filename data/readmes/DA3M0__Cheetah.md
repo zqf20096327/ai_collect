@@ -6,6 +6,7 @@
 |---|---|
 | 🧠 **Ant tiered memory** | per-tensor VRAM/RAM/Disk residency acting on real pages — idle RSS scales with the plan on a 0.5B model: ~123 MB (16 MB/32 MB, nearly all disk) → ~0.6 GB (RAM-tier 512 MB) → ~1.0 GB full-resident — and climbs slowly to the inference peak from that baseline (vs 2.5 GB untiered) |
 | 🚀 **native CPU backend** | mmap-backed BF16 weights, AVX2 SIMD kernels — up to 10 tok/s on Qwen2-0.5B; chunked prefill runs batched GEMMs (`CHEETAH_PREFILL_CHUNK`), an int8 KV cache by default (`CHEETAH_KV_Q8=0` restores bit-exact f32) cuts cache and prefix-snapshot memory ~4× and speeds attention up (measured: -16% prefill, +13% decode), an LRU KV-prefix cache skips re-prefilling shared history across turns, and serve warms the model up before binding |
+| ⚡ **Vulkan backend** | one registration per family on the GPU too; batched decode records a whole decoder layer into one submission (llama/qwen3 when every weight is Ant-VRAM-resident) instead of one submit per operator, and the KV cache is device-resident by default (`CHEETAH_VK_DEVICE_KV=0` restores the host mirror) — appended rows never round-trip through host memory; `CHEETAH_VK_PROFILE=1` prints per-op dispatch/traffic statistics at shutdown |
 | 🧩 **declarative model registry** | one registration file per family — architecture, chat template, stop markers, both backends, family constants; build.rs generates the registry, lookups derive from it |
 | 🔌 **OpenAI-compatible API** | `/v1/chat/completions` with SSE streaming, tool calls, API keys |
 | 🧰 **MCP, both directions** | **Server**: built into `cheetah serve` — the model is exposed at `POST /mcp` for any MCP agent, no flags needed. **Client**: `--mcp-server` / `--mcp-config` connects MCP servers whose tools the model calls in an agentic loop. Guide: [docs/MCP.md](docs/MCP.md) |
@@ -18,7 +19,7 @@
                                                                       ▼
                     ┌──────────────────────┬──────────────────────────┐
                     │ native (CPU)         │ Vulkan executor           │
-                    │ mmap + Ant tiers     │ Candle-free, Ant buckets │
+                    │ mmap + Ant tiers     │ Ant GPU buckets       │
                     └──────────────────────┴──────────────────────────┘
 ```
 
@@ -107,11 +108,15 @@ Key variables (full list in [docs/CODEBASE.md](docs/CODEBASE.md) §4):
 | Variable | Values | Default |
 |----------|--------|---------|
 | `CHEETAH_DEVICE` | `cpu` / `vulkan` | `cpu` (native backend) |
-| `CHEETAH_QUANT_Q8` | `1` / `0` | `0` (full precision; both backends) — works for EVERY supported model (runtime weight quantization, not a checkpoint format) |
+| `CHEETAH_QUANT_Q8` | `1` / `0` | `0` (full precision; both backends) — works for EVERY supported model (runtime weight quantization, not a checkpoint format). Measure the quality cost with `cheetah ppl <model> --corpus <text-file>`: run it under `CHEETAH_QUANT_Q8=0` and `=1` and compare the perplexity |
 | `CHEETAH_KV_Q8` | `1` / `0` | `1` (int8 KV cache; `0` = bit-exact f32) |
 | `CHEETAH_PREFILL_CHUNK` | positive integer | `256` (rows per chunked-prefill GEMM batch, native backend) |
 | `RUST_LOG` | env-filter | `info` in serve (per-request TTFT/prefill timing on stderr) |
-| `CHEETAH_VRAM_POOL_SIZE` | bytes | `838860800` (800 MiB; Vulkan C substrate pool) |
+| `CHEETAH_VRAM_POOL_SIZE` | bytes | `838860800` (800 MiB; Vulkan C substrate pool — also bounds the device-resident KV cache; raise it for long contexts on the Vulkan path) |
+| `CHEETAH_VK_BATCH` | `1` / `0` | `1` (Vulkan batched decode: one recorded submission per layer when every layer weight is Ant-VRAM-resident; `0` = per-operator eager graph) |
+| `CHEETAH_VK_DEVICE_KV` | `1` / `0` | `1` (Vulkan device-resident KV cache: rows append on-device and attention binds the persistent buffers; `0` = legacy host-mirror cache) |
+| `CHEETAH_VK_PROFILE` | `1` / `0` | off (print per-op dispatch/submit/byte-traffic/fence-wait statistics at Vulkan shutdown) |
+| `CHEETAH_VK_DEVICE` | name substring | unset (first eligible device) — pin a device on multi-GPU hosts: `Intel`, `NVIDIA`, `Radeon`… |
 
 ### 5. Run a chat
 
@@ -202,7 +207,36 @@ cargo build --release --features vulkan
 CHEETAH_DEVICE=vulkan ./target/release/cheetah /path/to/model   # inline = one-shot
 ```
 
-You also need a Vulkan-capable device and its driver. If `glslc` is not on `PATH`, set `GLSLC` to its executable path before building. Vulkan inference is available for Qwen2, Qwen3, Gemma, Llama, Phi, Mistral, and Mixtral when built with `--features vulkan`; support depends on compatible model configuration and weights. Device parity (every operator output vs the CPU reference) is verified per vendor: Intel Haswell iGPU, NVIDIA GT 730M (driver 470.256.02, re-verified with the v1.3.4 shader optimizations), and Lavapipe. Vulkan builds on platforms other than Linux require a compatible Vulkan SDK and loader.
+**Windows native** is also supported for the CPU (native) backend — no
+WSL2 needed: install Rust and run `cargo build --release` (MSVC compiles
+the C substrate automatically; the platform layer is a single header).
+The `vulkan` feature on Windows compiles but has no device validation on
+this line yet (a Windows Vulkan GPU has not been in the verification
+loop — see the device & driver requirements above).
+
+You also need a Vulkan-capable device and its driver. If `glslc` is not on `PATH`, set `GLSLC` to its executable path before building. Vulkan inference is available for Qwen2, Qwen3, Gemma, Llama, Phi, Mistral, and Mixtral when built with `--features vulkan`; support depends on compatible model configuration and weights. Vulkan builds on platforms other than Linux require a compatible Vulkan SDK and loader.
+
+#### Vulkan device & driver requirements
+
+**Hard requirements** (checked at device init with clear errors):
+
+- a Vulkan 1.0+ physical device with a compute queue;
+- a `HOST_VISIBLE | HOST_COHERENT` memory heap of at least `CHEETAH_VRAM_POOL_SIZE` (default 800 MiB — this also bounds the device-resident KV cache);
+- `maxComputeWorkGroupInvocations ≥ 256` and 16×16 workgroups (the matmul shaders).
+
+**Minimum driver versions** (per vendor; the batched decode path records multi-dispatch command buffers, which one legacy driver stack is known to mishandle):
+
+| Vendor | Batched decode | Notes |
+|--------|----------------|-------|
+| Intel (Mesa ANV) | ✅ | Haswell (2013) iGPUs and newer — oldest verified stack, all v1.4 paths green. Mesa's open-source drivers have no EOL cut, so the floor is architectural, not a driver version |
+| AMD (Mesa RADV) | expected ✅ | GCN1 (HD 7000) and newer; vanilla SPIR-V 1.0 usage; not vendor-verified yet |
+| NVIDIA | expected ✅ on **GTX 10xx (Pascal) and newer, current mainline** | untested on real hardware; the batch-submit pattern is standard usage, so a mainline break is unlikely — but the exact cutoff is unmeasured. Note NVIDIA moves GPU generations to the legacy branch over time (Maxwell/Pascal/Volta end at the 580 branch): re-verify batched decode on a generation's terminal driver before relying on it long-term. The conservative floor for batched decode is therefore **Turing (RTX 20xx) and newer** |
+| NVIDIA **470 legacy branch** | ❌ | the terminal branch for Keplar/Maxwell/Volta (GT 6xx/7xx/9xxM-class): segfaults nondeterministically inside `libnvidia-glcore` on ANY batched submission. The eager per-op path (incl. device-resident KV) works and is the supported fallback for these GPUs |
+| Lavapipe (software) | ✅ | CI parity device |
+
+**Hardware floor, one line:** batched decode = NVIDIA GTX 10xx+ (conservatively RTX 20xx+), AMD GCN1+, Intel Haswell iGPU+ — i.e. any GPU whose vendor still ships a current driver branch. Older hardware runs the eager per-op path (full features, slower); the CPU backend runs everywhere.
+
+**Verified devices** (full operator parity vs the CPU reference, re-run per release): Intel HD Graphics 4600 (Haswell iGPU) and Lavapipe — both green across the whole v1.4 surface (device-resident KV, batched decode, resident lm_head, GEMV); NVIDIA GT 730M — per-op parity at v1.3.4, re-partially-verified at v1.4.1 (all eager paths incl. device-resident KV, GEMV, quantized formats), batched submissions broken as above. On multi-GPU hosts, pin a device by name substring with `CHEETAH_VK_DEVICE` (e.g. `CHEETAH_VK_DEVICE=Intel`).
 
 On Windows, GPU builds under WSL2 additionally require the relevant GPU and driver support to be available inside WSL; the Linux commands alone do not install or configure that support.
 
@@ -310,7 +344,7 @@ On the default CPU path (the native backend), tiers act on **real memory pages**
 
 | Ant plan | idle RSS | inference peak | after request |
 |----------|----------|----------------|---------------|
-| tiered (16 MB VRAM / 32 MB RAM, rest disk) | **123 MB** (vs 2,497 MB for the retired Candle CPU path) | **~220 MB** | ~210 MB |
+| tiered (16 MB VRAM / 32 MB RAM, rest disk) | **123 MB** (vs 2,497 MB pre-tiering) | **~220 MB** | ~210 MB |
 | RAM-tier plan (16 MB VRAM / 512 MB RAM, rest disk) | **~603 MB** | **~735 MB** | ~689 MB |
 | **default** — full-resident (8 GiB/16 GiB budgets; measured both via a model preset and with no preset file — identical) | **~1.0 GB** | **~1.12 GB** | ~1.10 GB |
 
@@ -329,7 +363,7 @@ The interactive preset wizard was removed in v1.3.3: `cheetah init` auto-configu
 | Device | Backend | Notes |
 |--------|---------|-------|
 | `CHEETAH_DEVICE=cpu` (default) | native mmap backend (Qwen2, Llama, Qwen3, Mixtral MoE, Mistral, Gemma, Phi) | Ant-tiered, SIMD kernels; requires a prepared model directory (`cheetah init`); architectures without a native backend report guidance |
-| `CHEETAH_DEVICE=vulkan` | independent Vulkan executor (`--features vulkan`) | Candle-free; Ant bucketed residency (VRAM/streams); Q8 quantization; verified on Lavapipe, Intel Haswell iGPU, NVIDIA GT 730M |
+| `CHEETAH_DEVICE=vulkan` | independent Vulkan executor (`--features vulkan`) | Ant bucketed residency (VRAM/streams); Q8 quantization; device-resident KV + batched decode + GEMV — minimum driver per vendor table in the Vulkan section (NVIDIA 470 legacy branch unsupported for batched decode) |
 
 The startup banner prints the backend capability list per architecture (`backends: native, vulkan`) and the resolved device (`device: native-cpu` / `device: Vulkan`). If the device does not match your expectation, check that `CHEETAH_DEVICE` is exported — an unexported variable silently falls back to the default. The OpenAI-compatible server resolves Ant from the model's preset file like chat; generation requests may additionally pass a `resident_units` override list.
 
@@ -435,13 +469,15 @@ The server loads one model at a time. Generation requests are queued in arrival 
 
 ## Supported models and limitations
 
-- **Inference:** Safetensors **decoder-only, text-only** models — Cheetah
-  runs causal, autoregressive decoder architectures over plain text only;
-  encoder or encoder–decoder models (BERT/T5-style bidirectional attention,
-  cross-attention) and multimodal inputs (vision, audio, image) are out of
-  scope by design. Supported families: Qwen2, Llama, Qwen3, Mixtral (native CPU backend, Ant-tiered; Mixtral is the mixture-of-experts with per-token expert routing via `num_experts_per_tok`), plus the dense delta families Mistral (decoding-time sliding window), Gemma (offset norms, sqrt(hidden) embedding scale, GeGLU), and Phi (biased LayerNorms, parallel residual, fused projections, partial rotary). Every family also runs on the independent Vulkan executor with F32, F16, BF16, Q8 (row-wise int8) or Q4 (row-wise int4) weights, subject to model configuration compatibility.
+- **Inference:** Safetensors **decoder-only** models — Cheetah runs causal,
+  autoregressive decoder architectures; encoder or encoder–decoder models
+  (BERT/T5-style bidirectional attention, cross-attention) are out of scope
+  by design. **Text-only is the default posture; image-text is an optional
+  declared capability** landing as the `image` feature in v1.5
+  (LLaVA-OneVision family first — see [docs/CAPABILITIES.md](docs/CAPABILITIES.md)), with
+  audio/video as future declared domains. Supported families: Qwen2, Llama, Qwen3, Mixtral (native CPU backend, Ant-tiered; Mixtral is the mixture-of-experts with per-token expert routing via `num_experts_per_tok`), plus the dense delta families Mistral (decoding-time sliding window), Gemma (offset norms, sqrt(hidden) embedding scale, GeGLU), and Phi (biased LayerNorms, parallel residual, fused projections, partial rotary). Every family also runs on the independent Vulkan executor with F32, F16, BF16, Q8 (row-wise int8) or Q4 (row-wise int4) weights, subject to model configuration compatibility. Supported families: Qwen2, Llama, Qwen3, Mixtral (native CPU backend, Ant-tiered; Mixtral is the mixture-of-experts with per-token expert routing via `num_experts_per_tok`), plus the dense delta families Mistral (decoding-time sliding window), Gemma (offset norms, sqrt(hidden) embedding scale, GeGLU), and Phi (biased LayerNorms, parallel residual, fused projections, partial rotary). Every family also runs on the independent Vulkan executor with F32, F16, BF16, Q8 (row-wise int8) or Q4 (row-wise int4) weights, subject to model configuration compatibility.
 - **Inspection and preparation:** Safetensors model directories and weight files.
-- **Not supported:** encoder or encoder–decoder architectures (BERT/T5-style), multimodal model inputs (vision/audio/image tokens), GGUF inference, ONNX, and PyTorch `.bin`/pickle inference. Cheetah's `formats` command lists its supported inputs.
+- **Not supported:** encoder or encoder–decoder architectures (BERT/T5-style), GGUF inference, ONNX, and PyTorch `.bin`/pickle inference. Cheetah's `formats` command lists its supported inputs. Multimodal model inputs arrive as the `image` capability feature in v1.5 (see [docs/CAPABILITIES.md](docs/CAPABILITIES.md)); audio/video follow as future declared domains. Also not supported by policy: a CUDA backend — Vulkan is the sole GPU strategy.
 
 Model inference requires enough system or GPU memory for the weights, context, and generated output. Actual performance depends on model size, backend, and hardware.
 
@@ -482,3 +518,8 @@ Older builds used case-sensitive device lookup. This was fixed — all casing no
 ## License
 
 Cheetah is distributed under the [Apache-2.0](LICENSE) license.
+
+**Third-party code:** the Windows directory shim (`platform/dirent.h`) is
+vendored from [tronkko/dirent](https://github.com/tronkko/dirent)
+(© Toni Ronkko, MIT license) — full license text in
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

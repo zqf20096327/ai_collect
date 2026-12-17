@@ -1,7 +1,7 @@
 # Robot Arm Controller Firmware
 
-Embedded firmware for a **6-DOF robotic arm with gripper** based on an STM32 microcontroller.
-The project combines low-level hardware access in C with higher-level control logic in C++ and provides both **manual joystick control** and **automatic positioning using forward and inverse kinematics**, with support for **AI-assisted robot control via an external MCP host bridge**.
+Embedded firmware for a **6-DOF robotic arm (5-DOF manipulator + 1-DOF gripper)** based on an STM32 microcontroller.
+The project combines low-level hardware access in C with higher-level control logic in C++ and provides both **manual joystick control** and **automatic positioning using forward and inverse kinematics**. A **serial API over Bluetooth** supports direct remote control and **AI-assisted robot control via an external MCP host bridge**.
 
 <p align="center">
   <img src="docs/images/robot-arm-demo.gif" width="800"><br>
@@ -19,7 +19,7 @@ The project combines low-level hardware access in C with higher-level control lo
 - **Kinematics and calibration:** Forward kinematics for position calculation, with configurable servo offsets and direction inversion.
 - **Motion control:** Gradual interpolation toward target joint angles and emergency stop functionality.
 - **STM32 peripheral integration:** Nominal 100 Hz control loop scheduled by timer interrupts and continuous ADC acquisition via DMA; blocking UART output can delay control cycles.
-- **Bluetooth and AI integration:** Bidirectional HC-05 communication for remote motion commands and status queries, with AI-assisted control via an external [MCP host bridge](#ai--mcp-host-bridge-hc-05).
+- **Bluetooth and AI integration:** A [serial API](docs/user-manual.md#remote-target-commands-hc-05) over HC-05 Bluetooth supports remote motion commands and status queries, with AI-assisted control via an external [MCP host bridge](#ai--mcp-host-bridge-hc-05).
 - **Modular C/C++ architecture:** C-based peripheral drivers separated from C++ application logic.
 
 This project was developed as part of personal advanced training in embedded C / C++ and robotics (see [Disclaimer](#disclaimer)).
@@ -131,10 +131,11 @@ This project was developed as part of personal advanced training in embedded C /
 ## Project Overview
 
 The purpose of this project is to control a robotic arm with multiple axes using an STM32 microcontroller.  
-The system allows the arm to be operated in two different ways:
+The system allows the arm to be operated in three different ways:
 
 1. **Manual mode**, in which the user directly controls the robot by means of analog joysticks and buttons.
 2. **Automatic mode**, in which the robot moves to predefined Cartesian target positions by calculating the required joint angles through inverse kinematics.
+3. **Remote control**, in which applications send commands in manual mode through the [serial API over Bluetooth](docs/user-manual.md#remote-target-commands-hc-05), either directly or via an external [MCP host bridge](#ai--mcp-host-bridge-hc-05) for AI-assisted control.
 
 The firmware integrates several functional areas:
 
@@ -154,7 +155,7 @@ The overall goal is to provide a clean and technically robust embedded software 
 1. The joystick panel generates analog and digital control signals.
 2. ADC and GPIO drivers continuously acquire the input state.
 3. The RobotController evaluates the selected operating mode.
-4. In manual mode, target joint angles are updated directly from joystick input.
+4. In manual mode, remote motion commands received through the serial API take priority over joystick input.
 5. In automatic mode, inverse kinematics calculates joint targets from Cartesian coordinates.
 6. The ServoController interpolates motion toward the target angles.
 7. The PCA9685 generates PWM signals to drive the servos.
@@ -1008,6 +1009,7 @@ This architecture is well suited for embedded systems because it offers determin
 ## Control Concept
 
 The robot supports two main operating modes.
+The serial API accepts status queries in both modes, but motion commands only in manual mode. The same applies to AI clients using the [MCP host bridge](#ai--mcp-host-bridge-hc-05).
 
 ---
 

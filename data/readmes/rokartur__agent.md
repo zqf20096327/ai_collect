@@ -26,6 +26,8 @@ irm https://agent.rokartur.com/install.ps1 | iex
 
 macOS, Linux and Windows ([notes](docs/features.md#windows)). It updates itself (`agent update` to update now).
 
+The installers check for Git, Bash, grep, Bun, ripgrep (`rg`) and `fd`. They also try to install missing tools for PDFs, images, video and remote sessions. This can download large packages and request administrator privileges. [See the tool list and installation options](docs/features.md#installation-options).
+
 ## Quick start
 
 ```sh
@@ -38,9 +40,11 @@ agent attach                       # return to a running session from any termin
 agent acp                          # Agent Client Protocol for Zed and other editors
 ```
 
+Open [`/settings`](cli/docs/configuration.md#settings-panel) to search settings, check usage or switch profiles. Use ← and → to switch tabs and ↑ and ↓ to select a row. Use [`/effort`](cli/docs/configuration.md#reasoning-effort) to adjust reasoning or toggle Ultracode for the session.
+
 With a ChatGPT login, `/model` lists the models available to your account, including GPT-6.3 Astra and GPT-6.2 Sol/Astra.
 
-Prefer pay as you go? Paste an Anthropic or OpenRouter API key in `/login`, and every OpenRouter model is in `/model`. With Google's Antigravity CLI (`agy`) installed and signed in, its models are in `/model` as `antigravity/...` and run on your Google AI plan the way Google allows. The same goes for Meta's Muse Code CLI (`muse`), as `muse-code/...` on a Muse Code subscription; a Model API key in `MODEL_API_KEY` with `{"name": "meta"}` in `custom_providers` runs the same models pay as you go.
+Prefer pay as you go? Save an Anthropic or OpenRouter API key in `/login`. OpenRouter models appear in `/model` with a saved OpenRouter key or `OPENROUTER_API_KEY`. With Google's Antigravity CLI (`agy`) installed and signed in, its models are in `/model` as `antigravity/...` and run on your Google AI plan the way Google allows. The same goes for Meta's Muse Code CLI (`muse`), as `muse-code/...` on a Muse Code subscription; a Model API key in `MODEL_API_KEY` with `{"name": "meta"}` in `custom_providers` runs the same models pay as you go.
 
 Several Claude subscriptions? Connect them to a [usagefleet](https://usagefleet.com) server, hosted or your own. With the usagefleet plugin (`agent plugin install usagefleet`), add its pool in `/login` as "UsageFleet (Proxy)" with the server URL and a device token: `/account` shows one account whose limits are all of them stacked.
 
@@ -55,6 +59,7 @@ Several Claude subscriptions? Connect them to a [usagefleet](https://usagefleet.
 - **Subagents and sessions.** Parallel child agents, and whole sessions in their own git worktrees, here or on your other computers.
 - **Sessions outlive the terminal.** Close it mid-turn and the turn finishes; `agent attach` picks it up again.
 - **Extensible.** Plugins in any language, MCP servers, skills, prompts and saved workflows, all in `~/.agents`.
+- **Claude Code files.** Agent reads `~/.claude/CLAUDE.md`, `CLAUDE.md` and `.claude/CLAUDE.md` alongside `AGENTS.md`. In these instructions, `@path/to/file` inserts the file’s text relative to the importing file. Imports stay inside the project (your home directory for global instructions), skip Markdown code, and follow up to five levels and 1 MiB per instruction file. It loads skills from `.claude/skills` and Markdown prompts from `.claude/commands` in your home directory and trusted projects. At the same directory level, `.agents` wins name conflicts. Claude settings and hooks stay separate.
 - **Sees more than code.** Web search and fetch, PDFs, videos, generated images, and pages it opens in your browser.
 
 [Every feature in detail](docs/features.md).

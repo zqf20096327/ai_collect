@@ -6,6 +6,12 @@
 
 **中文** | [English](README_EN.md)
 
+[![M8ven Verified](https://m8ven.ai/badge/mcp/jjo37/new-acad?variant=verified)](https://m8ven.ai/mcp/jjo37/new-acad?s=readme)
+
+<a href="https://aiagentsdirectory.com/agent/new-acad" target="_blank" rel="noopener" title="Discover new-acad on AI Agents Directory">
+  <img src="https://aiagentsdirectory.com/featured-badge.svg?v=2024" alt="new-acad - Featured on AI Agents Directory" width="200" height="50" />
+</a>
+
 不是"给 AI 加一堆 CAD 工具"，而是**把一个懂 C3D 工程实践的 Agent 装进 CAD 里**。
 内置 Agent 对模型**只暴露 2 个工具**（调插件、调 MCP）—— **448 个 CAD 方法一个都不直接丢给模型**，由一层工程判断决定"这个任务该走哪条通道"。
 
@@ -29,7 +35,7 @@ new-acad 由三块拼成，各司其职：
 |------|------|--------|
 | **C3D 插件**（C#） | `plugin/AcBridge-v24/` | 跑在 AutoCAD / Civil 3D 进程内，执行真实的绘图与 C3D 建模 API；对外是 TCP JSON-RPC 服务（默认 `:8080`） |
 | **面板 + relay**（Node） | `plugin/AcBridge-v24/src/HankPalette.cs`、`server/` | 面板内嵌在 C3D 里（调色板）；relay 是中枢：把你这边的自然语言转给 AI，再把 AI 的调用转成插件调用，然后把结果推回面板 |
-| **MCP 服务器**（Node + TypeScript） | `server/mcp/` | 274 个 MCP 工具（默认 `:3000`；不开别名只暴露 35 个 canonical，`CIVIL3D_ENABLE_TOOL_ALIASES=true` 才是全量），任何支持 MCP 的客户端都能直接接，不限于本项目的面板 |
+| **MCP 服务器**（Node + TypeScript） | `server/mcp/` | 274 个 MCP 工具（默认 `:3000`；不开别名只暴露 35 个 canonical，`CIVIL3D_ENABLE_TOOL_ALIASES=true` 才是全量），任何支持 MCP 的客户端都能直接接，不限于本项目的面板；默认暴露的 35 个 canonical 工具静态清单见 `server/mcp/mcp-manifest.json`（运行时以 `GET /tools` 为准） |
 
 ### 两种 AI 模式
 

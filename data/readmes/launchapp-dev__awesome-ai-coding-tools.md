@@ -131,6 +131,8 @@ Frameworks for running multiple agents, coordinating workflows, or building your
 - [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) 🟢 — OpenAI's agent framework with handoffs and tracing.
 - [Ordewell](https://github.com/ordewell/ordewell) 🟢 🆓 — Terminal CLI and TUI that turns one goal into an ordered, editable plan of coding agent tasks, each with its own harness, model and mode, and accepts a task as done only when its completion marker appears in that runner's output.
 - [Orkas](https://github.com/Orkas-AI/Orkas) 🟢 🆓 🏠 — Open-source, local-first desktop AI workforce whose Commander coordinates specialist and external coding agents through one chat.
+- [Partwise](https://github.com/nimbarkparam/partwise) 🟢 🏠 - Local orchestrator (AGPL-3.0, Windows for now) that splits a task into parallel Claude Code sessions, each in its own git worktree, and by default lets a part merge only after a separate session has reviewed that exact commit.
+- [Piⁿ](https://github.com/zhexusun10/Pi-n) 🟢 — Local-first coding workbench that compiles a goal into a dependency graph and runs independent Pi tasks in parallel.
 - [Podium](https://podium.do/) 🟢 🏠 — Open-source workspace for taking ideas from conversation to coordinated work with coding agents. A shared task system lets them organize the effort while developers follow progress and change direction.
 - [ProPR](https://propr.dev/) 🟢 🆓 🏠 — Self-hosted software factory that runs coding agents in parallel with a Docker container and Git worktree per task, then turns labeled GitHub issues into pull requests for review.
 - [smolagents](https://github.com/huggingface/smolagents) 🟢 — Hugging Face's minimal code-writing agents.
@@ -147,6 +149,7 @@ Frameworks for running multiple agents, coordinating workflows, or building your
 
 Tools that review pull requests, suggest improvements, or gate merges.
 
+- [AI PR Reviewer BYOK](https://github.com/mubarak-saeed/ai-pr-reviewer) 🟢 — Zero-server GitHub Action for BYOK AI pull request reviews with Gemini, OpenAI, or Anthropic, posting one summary and deduplicated inline suggested changes.
 - [Bubo](https://github.com/mountainowl/bubo) 🟢 🆓 🏠 — Self-hosted AI code reviewer for GitHub and GitLab that posts evidence-backed inline findings or LGTM and learns from repository feedback.
 - [CodeOtter](https://codeotter.io/) 🟢 🆓 🏠 — Self-hosted AI pull request reviewer for GitHub, Forgejo and Gitea that scores PRs, enforces merge gates and posts inline fixes using local GGUF models or your own API key.
 - [code-review-gate-skill](https://github.com/kyy-logs/code-review-gate-skill) 🟢 🆓 🏠 — Static-first code review skill for Claude Code and Codex with four evidence probes and a JSON-derived merge gate.
@@ -213,6 +216,7 @@ For when you want to own the stack.
 - [LiteLLM](https://github.com/BerriAI/litellm) 🟢 🏠 — Unified gateway for 100+ LLM providers.
 - [Ollama](https://github.com/ollama/ollama) 🟢 🏠 — Run LLMs locally.
 - [LM Studio](https://lmstudio.ai/) 🆓 🏠 — Local LLM desktop UI.
+- [Ruvo](https://github.com/nri99/ruvo) 🟢 🆓 🏠 — Local-first coding agent for the terminal and a web UI that runs on your own GPU via llama.cpp and checks its own work after every edit.
 - [Sillage](https://github.com/MarlBurroW/sillage) 🟢 🏠 - Mobile-first web UI that drives the native Claude Code and Codex CLIs on your own machine; sessions that outlive the client, full-text search across conversations, an IDE panel and an installable PWA. Single Docker container.
 
 ## Model Context Protocol (MCP)
@@ -224,6 +228,7 @@ Anthropic's open standard for connecting AI tools to data sources and capabiliti
 - [Aident Loadout](https://aident.ai) 🆓 — Remote MCP that connects Codex, Claude Code, Cursor and ChatGPT to 1,000+ apps and 400+ Skills through one setup.
 - [awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) — Curated MCP server directory.
 - [CallMeMCP](https://github.com/radres/call-me) 🟢 💰 — Hosted MCP server that lets a coding agent ring the developer's iPhone, ask a question aloud and get the spoken answer back as text; the iPhone app needs a paid subscription.
+- [ClickHouse Loom](https://github.com/ClickHouse/loom) 🟢 🏠 — Self-hosted MCP server for coding-agent memory linked to code: a lesson follows a renamed symbol and is flagged when that code changes, next to a code index and document search.
 - [FastMCP](https://github.com/PrefectHQ/fastmcp) 🟢 — Pythonic MCP server framework.
 - [Firecrawl MCP](https://github.com/firecrawl/firecrawl-mcp-server) 🟢 🆓 💰 — MCP server that lets coding agents search the web and scrape docs pages to Markdown, with a hosted endpoint that works without an API key.
 - [Keenable MCP](https://github.com/keenableai/keenable-mcp) 🟢 🆓 💰 — Hosted MCP server that lets coding agents search the web and fetch docs pages as clean Markdown, with 100K free requests a month on a `KEENABLE_API_KEY`.
@@ -234,6 +239,7 @@ Anthropic's open standard for connecting AI tools to data sources and capabiliti
 - [npmscan](https://github.com/salemalem/npmscan-mcp-plugin) 🆓 — Hosted MCP server and agent plugin (Claude Code, Codex, Gemini CLI) that lets coding agents check npm packages for malware, known vulnerabilities, maintainer changes and install scripts before installing them, with no API key.
 - [Official MCP servers](https://github.com/modelcontextprotocol/servers) 🟢 — Reference implementations (filesystem, git, GitHub, Slack, etc).
 - [Oh My Android](https://github.com/ateymoori/oh-my-android) 🟢 🆓 — Native macOS app whose built-in MCP server lets coding agents see and drive the Android Emulator and phones: screenshots and UI tree in dp, taps, logcat, dark mode, font scale, RTL.
+- [Soloknuckle](https://github.com/z99wE/soloknuckle) 🟢 🆓 🏠 — Local MCP server and CLI hygiene gate for AI coding agents that checks secrets, forbidden patterns, risky shell commands, and lint/typecheck/test status.
 - [UCU](https://github.com/betoxf/universal-computer-use) 🟢 🆓 — Local macOS MCP server that lets Claude Code, OpenCode and other agents use desktop apps in the background without moving the pointer or taking focus.
 - [Zaru](https://myzaru.com/) 🆓 — Hosted MCP gateway that gives Claude Code, Cursor and other coding clients one endpoint for their tools.
 

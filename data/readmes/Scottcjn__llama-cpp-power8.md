@@ -12,7 +12,7 @@ Run your own models on your own hardware. This provides POWER8-specific optimiza
 ## What's Included
 
 - **power8-compat.h** - POWER9 intrinsics compatibility layer for POWER8
-- **ggml-dcbt-resident.h** - Full L2/L3 cache-resident prefetch hints
+- **ggml-dcbt-resident.h** - `dcbt` cache prefetch helpers
 - **ggml-intelligent-collapse.h**, **ggml-topk-collapse-vsx.h** - vec_perm collapse kernels (from [ram-coffers](https://github.com/Scottcjn/ram-coffers))
 - **ggml-top4-vsx.h** - exact VSX top-4 threshold used by the collapse (POWER8 and POWER9)
 - **ggml-p9-collapse.h** - POWER9 (ISA 3.0) path for the collapse kernels, falls back to the POWER8 headers elsewhere
@@ -56,7 +56,13 @@ Speedup on TinyLlama 1.1B Q4, prompt processing (pp128), same S824:
 |---|---|---|---|
 | Stock llama.cpp, scalar (no vector code) | 16.7 | 1.0x | — |
 | Stock llama.cpp with POWER8 VSX | 66.5 | 4.0x | 1.0x |
-| This patch set (PSE + resident prefetch) | 147.5 | 8.8x | **2.2x** |
+| This patch set (PSE) | 147.5 | 8.8x | **2.2x** |
+
+> **Correction (2026-12-16):** this result used to be credited to "L2/L3 resident
+> prefetch". That explanation was wrong: the prefetch instruction in
+> `ggml-dcbt-resident.h` was malformed, and POWER has no "resident" `dcbt` hint. The
+> 147.5 tokens/s is the figure recorded in December 2025. We have not re-measured it
+> since, and we do not yet know what produced the gain over the earlier 84.6.
 
 > **2026-06 update:** the PSE patch set ported cleanly onto Gemma 4-era llama.cpp
 > (master `ac4cdde`) and delivered **1.7x generation / 3.1x prompt processing** on the
@@ -143,6 +149,10 @@ Outputs are bit-identical to the POWER8 kernels (1,000,000 random trials per ker
 
 The optional `p9c_vec_dot_q4_0_q8_0` in `ggml-p9-collapse.h` (`vmsummbm` with a bias correction) measured 1.33x on the q4_0 x q8_0 dot product, but only with the fp16 lookup table for the block scales. On this POWER9 a dependent `xscvhpdp` costs about 40-46 cycles, and using it made the dot product 2.5x slower than the table.
 
+## POWER10: MMA Kernels for Q4_K and MXFP4 (Experimental)
+
+[`power10/`](power10/) has a llama.cpp patch that uses the POWER10 matrix units for Q4_K and MXFP4 models. On gpt-oss-20b, prompt processing went from 30 to about 80 tokens per second and generation from 18.4 to 22.5, compared with the same build with the new path turned off. Measured with 8 vCPUs on a shared virtualized instance at the OSU Open Source Lab. See [`power10/README.md`](power10/README.md) for all results, limits and build steps.
+
 ## Running Inference
 
 ```bash
@@ -172,9 +182,10 @@ numactl --interleave=all ./bin/llama-cli -m ~/models/large-model.gguf -p "Test" 
 
 ### Cache Prefetch
 
-The `ggml-dcbt-resident.h` header provides cache-resident prefetch hints:
-- `DCBT_RESIDENT_FULL()` - Keeps data in L2/L3 until explicit eviction
-- Critical for weight reuse in attention/matmul
+The `ggml-dcbt-resident.h` header has small helpers around the `dcbt` prefetch
+instruction. They ask the CPU to load a cache line early. They cannot pin data in
+cache, despite the older "resident" names, which are kept only for compatibility.
+We have no measurement showing that they make inference faster.
 
 ### Memory Alignment
 
@@ -189,7 +200,7 @@ requirement.
 ```
 powerpc/
 ├── power8-compat.h       # POWER9 → POWER8 intrinsic compatibility
-└── ggml-dcbt-resident.h  # Cache-resident prefetch hints
+└── ggml-dcbt-resident.h  # dcbt cache prefetch helpers
 
 altivec_benchmark.c       # VSX/AltiVec performance test
 ```
@@ -258,6 +269,10 @@ If this helped you, please:
 - [ggerganov/llama.cpp](https://github.com/ggerganov/llama.cpp) - Original project
 - **Scott (Scottcjn)** - Creator, architect, hardware lab, POWER8 optimizations
 - **Claude (Opus 4.1/4.5)** - Implementation assistance
+- **[Oregon State University Open Source Lab](https://osuosl.org/)** - Hosts the POWER10 virtual machine used for the POWER10 work. Thank you!
+- **[IBM](https://www.ibm.com/power)** - Approved our POWER10 access through the Open Source Lab. Thank you!
+
+These thanks are for hardware access and do not imply endorsement by Oregon State University or IBM.
 
 *Designed by Scott, coded with Claude*
 

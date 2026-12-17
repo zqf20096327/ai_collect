@@ -20,13 +20,15 @@
 
 📖 **Monograph 6:** [December 2026 Frontier Digest — sub-cubic prefill, sparse attention, sealed KV & safe MoE routing](docs/monograph/frontier-dec2026.en.md) by Aleksei Boklag, in 12 languages ([all](docs/monograph/README.md)) · checklist [#1329](https://github.com/goodmai/basalt/issues/1329)
 
+📖 **Monograph 7:** [3D visualization and projections of weight spaces and MoE architectures (2000–2027)](docs/monograph/weight-viz-3d.en.md) by Aleksei Boklag, in EN & RU ([all](docs/monograph/README.md)) · checklist [#1429](https://github.com/goodmai/basalt/issues/1429)
+
 [![Website](https://img.shields.io/badge/website-bas--alt.vercel.app-FF5E36.svg)](https://bas-alt.vercel.app)
 [![Release v0.21.0](https://img.shields.io/badge/release-v0.21.0-0A84FF.svg)](https://github.com/goodmai/basalt/releases/tag/v0.21.0)
 [![CI Release](https://github.com/goodmai/basalt/actions/workflows/release.yml/badge.svg)](https://github.com/goodmai/basalt/actions/workflows/release.yml)
 [![Security Audit](https://github.com/goodmai/basalt/actions/workflows/security-audit.yml/badge.svg)](https://github.com/goodmai/basalt/actions/workflows/security-audit.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
-[![Models on HF](https://img.shields.io/badge/%F0%9F%A4%97%20Models-goodmai%20%2865%2B%29-black.svg)](https://huggingface.co/collections/goodmai/basalt-inference-and-quantization-stack-6af94bed95c64cce97e188fc)
-[![mlx-community LLM/VLM loadable](https://img.shields.io/badge/mlx--community%20LLM%2FVLM-82%25%20loadable-0A84FF.svg)](scripts/hf_model_coverage.swift)
+[![Models on HF](https://img.shields.io/badge/%F0%9F%A4%97%20Models-goodmai%20%2895%2B%29-black.svg)](https://huggingface.co/collections/goodmai/basalt-inference-and-quantization-stack-6af94bed95c64cce97e188fc)
+[![mlx-community LLM/VLM loadable](https://img.shields.io/badge/mlx--community%20LLM%2FVLM-84%25%20loadable-0A84FF.svg)](scripts/hf_model_coverage.swift)
 [![Run with Basalt](https://img.shields.io/badge/%E2%96%B6%20Run%20with%20Basalt-1--click-0A84FF.svg)](https://goodmai-run-with-basalt.static.hf.space/?lang=en)
 
 [![Platform](https://img.shields.io/badge/platform-macOS%2027%2B%20%C2%B7%20Apple%20Silicon-black.svg)](docs/install.md#requirements)
@@ -69,14 +71,15 @@
 - **Monographs 4–6 Engine, STEEL Sparse MLA Cluster/ANE, PlayStrategy.org Bot API, External MACaQ Loaders & SHA-Pinned 3-Volume KDP Book ([#1324](https://github.com/goodmai/basalt/issues/1324)–[#1329](https://github.com/goodmai/basalt/issues/1329), [#1332](https://github.com/goodmai/basalt/issues/1332), [#1338](https://github.com/goodmai/basalt/issues/1338), [#1340](https://github.com/goodmai/basalt/issues/1340), [#1346](https://github.com/goodmai/basalt/issues/1346), [#1347](https://github.com/goodmai/basalt/issues/1347), [#1349](https://github.com/goodmai/basalt/pull/1349)).** `THESEUS`/`HARC`/`PRIME`/`TIES`/`DARE`/`DELLA` expert merging & `8→10` zero-forgetting grafting, `SteerMoE`/`GRIP`/`MoTE` reversible soft-disable, `REAP`/`OptEP+EWU`/`AlphaEdit`/`LEACE`/`MPOA` hard excision + 4-bit resurrection gate, `Wanda 2:4` & `SVD-LLM`, all `22/22` Dec 2026 Frontier methods (`DropKS`, `MiniMesh SSR`, `CHALICE`, `PSA`, `SealKV`, `CAR-KV`), STEEL Sparse MLA + shard-before-load cluster + opt-in `!hasNAX` ANE, `SECURITY.md` + `slice_model.py` + `DJ-23`, PlayStrategy.org Draughts/Backgammon Bot API (`basalt solver playstrategy --uci-stdio`), native `hermitdave/macaq-mlx` & `huawei-csl/MACaQ` loaders, **`Qwen3-4B-PHOTON`** (`13.37 PPL` / `7.63` chat), **`TS-21` NNUE** & **`TS-22` Narde** HF releases, and 3-volume KDP book *Evolution of AI* pinned to commit `35d7015545b5`.
 - **TS Solver v3 Multi-Game Expansion (`1919` Rated Lichess Blitz, 10-Board Chess/Draughts/Narde & `TS-23` Replay Auto-Train, [#1318](https://github.com/goodmai/basalt/issues/1318), [#1319](https://github.com/goodmai/basalt/issues/1319), [#1323](https://github.com/goodmai/basalt/issues/1323), [#1330](https://github.com/goodmai/basalt/issues/1330)).** `TS-20` `rsLoRA` DoRA zero-overhead merging (`100%` wins up to 1754 Elo, 10-board simultaneous play), Short & Long Narde (`BackgammonNardeEnv` + 21-roll Expectiminimax + 10 boards), and autonomous Lichess replay DAgger relabeling + 3-tier `SPRTShadowGate`.
 
----|---|---|
+| Model | Architecture | Golden |
+|---|---|---|
 | [`mlx-community/gemma-4-26B-A4B-it-qat-4bit`](https://huggingface.co/mlx-community/gemma-4-26B-A4B-it-qat-4bit) | sliding-window + full attention, MoE | [golden](Tests/BasaltTests/Fixtures/golden/mlx-community--gemma-4-26B-A4B-it-qat-4bit.json) |
 | [`lukaskremla/Qwen3.8-27B-3bit-MLX-TextOnly`](https://huggingface.co/lukaskremla/Qwen3.8-27B-3bit-MLX-TextOnly) | hybrid linear/full attention, dense | [golden](Tests/BasaltTests/Fixtures/golden/lukaskremla--Qwen3.8-27B-3bit-MLX-TextOnly.json) |
 | [`LiquidAI/LFM2.5-24B-A2B-MLX-4bit`](https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-MLX-4bit) | hybrid conv + attention, MoE | [golden](Tests/BasaltTests/Fixtures/golden/LiquidAI--LFM2.5-24B-A2B-MLX-4bit.json) |
 | [`KRAFTON/Raon-1-nano-mlx`](https://huggingface.co/KRAFTON/Raon-1-nano-mlx) | Hybrid RDA + NoPE Gated MLA + Helmert mHC + PLE v2, dense | [golden](Tests/BasaltTests/Fixtures/golden/KRAFTON--Raon-1-nano-mlx.json) |
 | [`KRAFTON/Raon-1-mini-mlx`](https://huggingface.co/KRAFTON/Raon-1-mini-mlx) | Hybrid RDA + NoPE Gated MLA + Helmert mHC + SiTU, MoE (128 experts, top-6) | [golden](Tests/BasaltTests/Fixtures/golden/KRAFTON--Raon-1-mini-mlx.json) |
 
-### One-click launch (`Run with Basalt` · 65+ verified packs on [`huggingface.co/goodmai`](https://huggingface.co/collections/goodmai/basalt-inference-and-quantization-stack-6af94bed95c64cce97e188fc))
+### One-click launch (`Run with Basalt` · 95+ verified packs on [`huggingface.co/goodmai`](https://huggingface.co/collections/goodmai/basalt-inference-and-quantization-stack-6af94bed95c64cce97e188fc))
 
 Every model card carries a **Run with Basalt** button ([`goodmai-run-with-basalt.static.hf.space`](https://goodmai-run-with-basalt.static.hf.space/?lang=en)) opening `Basalt.app` via `basalt://run?model=...` or printing the exact CLI command:
 
@@ -141,6 +144,17 @@ Details: [compose reference](docs/compose.md) · [pipelines](docs/pipelines.md) 
 - **Live introspection & Monograph 3 (`28 / 28`).** Inspect running models via `basalt xray` (`glassbox`), `POST /v1/xray/*`, and MCP (`model_describe`, `model_tensors`, `model_tensor`, `kv_inspect`, `trace_run`, `trace_tokens`, `SARM`, `SHAP-RM`, `Poly/Odd/ProxySHAP`, `TN-SHAP`, `TextGenSHAP`, `FIxLIP`, `CausalPC`, `BasaltAdditiveMLX`, Belnap `SIXTEEN_3` epistemic states, Marchenko–Pastur spectra, OpenMetrics).
 - **Reversible surgery (`--research-tools`).** `intervene`, `weights_delta`, `tensor_pack`/`tensor_unpack`, `activation_contrast`, `steer_search`/`steer_commit`, `experiment_compare`, and `introspect` — every change is an undoable in-memory overlay with TTL and audit journal; weights on disk are never touched.
 - **Executable benchmarks.** Official 5-rung coding ladder (including Earth-to-Moon lunar mission), ARC-AGI pass@2, and `TS Solver v3` (**95.0%** 7-bucket mastery).
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="docs/monograph/images/weight-viz-3d/qwen4-loss-landscape-3d.gif" alt="Live BasaltMac 3D Loss Landscape on Qwen4-35B-A3B"><br><sub><b>3D Loss Landscape</b> (<code>Qwen4-35B-A3B</code>, <code>47.5 ms</code>)</sub></td>
+    <td align="center" width="50%"><img src="docs/monograph/images/weight-viz-3d/qwen4-trajectory-pca3d.gif" alt="Live BasaltMac PCA-3D Weight Trajectory on Qwen4-35B-A3B"><br><sub><b>3D Trajectory (<code>PCA-3D</code>)</b> (<code>T=0.85, C=0.88</code>)</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="docs/monograph/images/weight-viz-3d/qwen4-smoothquant-alpha-sweep.gif" alt="Live BasaltMac SmoothQuant / MACaQ alpha sweep on Qwen4-35B-A3B"><br><sub><b>SmoothQuant / MACaQ α-Sweep</b> (<code>10.54×</code> peak reduction)</sub></td>
+    <td align="center" width="50%"><img src="docs/monograph/images/weight-viz-3d/qwen4-moe-routing-domains.gif" alt="Live BasaltMac 6-Domain MoE Routing on Qwen4-35B-A3B"><br><sub><b>Live 6-Domain MoE Routing</b> (<code>256</code> experts, <code>97.98%</code> SIEVE+PSR)</sub></td>
+  </tr>
+</table>
 
 Details: [Model X-Ray (Glass-Box) & research tools](docs/research-tools.md) · [research foundations (95+ papers)](docs/research-foundations.md) · [benchmarks](docs/benchmarks.md)
 

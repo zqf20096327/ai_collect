@@ -104,3 +104,37 @@ app.add_api_route(
 ```
 
 [Run](#run) and [Check](#check) as above.
+
+## Release
+
+The CI workflow checks the code and builds the package. It does not publish the package.
+
+1. Update the version in `pyproject.toml`.
+2. Move the entries from `Unreleased` to a dated version section in `CHANGELOG.md`.
+3. Keep an empty `Unreleased` section for future changes.
+4. Install the development dependencies and run the release checks:
+
+   ```shell
+   poetry install --with dev
+   poetry run ruff format --check fastapi_mlflow tests
+   poetry run ruff check fastapi_mlflow tests
+   poetry run mypy fastapi_mlflow tests
+   poetry run pytest tests
+   poetry build
+   ```
+
+5. Commit and merge the release changes into `main`.
+6. Create and push an annotated Git tag:
+
+   ```shell
+   git tag -a $(poetry version --short) -m "v$(poetry version --short)"
+   git push origin --tags
+   ```
+
+7. Publish the package:
+
+   ```shell
+   poetry run twine upload dist/fastapi_mlflow-$(poetry version --short)*
+   ```
+   
+   Enter PyPI API token when prompted.

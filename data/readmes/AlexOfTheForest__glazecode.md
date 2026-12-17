@@ -23,6 +23,11 @@
 </p>
 
 <p align="center">
+  <img src="docs/demo-commands.gif" width="760" alt="Glazecode writes tests for a Python file, asks to run them with a plain explanation, reads the failure, fixes the bug and runs the tests again until they pass"><br>
+  <sub>Any language: it writes tests, says what each command does before it runs, reads the failure and fixes the code. Same 7B model.</sub>
+</p>
+
+<p align="center">
   <a href="../../releases/latest"><b>Download</b></a> (Windows, macOS, Linux) &nbsp;·&nbsp;
   <a href="https://alexoftheforest.github.io/glazecode/">Website</a> &nbsp;·&nbsp;
   <a href="#connect-your-model-2-minutes">Connect a model</a> &nbsp;·&nbsp;
@@ -77,11 +82,11 @@ If Windows shows *"Windows protected your PC"*, that's because the download is n
 - **Ubuntu, Debian, Mint:** download **`glazecode_<version>_amd64.deb`** and install it with `sudo apt install ./glazecode_<version>_amd64.deb`. Glazecode then appears in your app menu, and `glazecode` works in a terminal.
 - **Any other distribution:** download **`Glazecode-linux-x64-<version>.tar.gz`**, unpack it anywhere and run `./Glazecode/glazecode`.
 
-On macOS and Linux, the **Update** button opens the release page so you can download the new version. GitHub Copilot works only in the Windows version for now; everything else works the same, including models on your own computer with [Ollama](https://ollama.com/download).
+GitHub Copilot works only in the Windows version for now; everything else works the same, including models on your own computer with [Ollama](https://ollama.com/download).
 
 ## Updates
 
-Glazecode checks for a new version a few seconds after every start. When one is out, you see it right away: a **New version available** strip with an **Update** button at the top of the chat, a badge on the chat icon, an **Update to x.y.z** button at the left of the status bar, and a card on the home screen. One click downloads the installer from this repo's GitHub Releases, **verifies its SHA-256**, closes Glazecode, installs, and reopens it. Unsaved work is restored. Nothing installs without your click, and you can turn update checks and notices off in Settings → App → **Check for updates and show them**.
+Glazecode checks for a new version a few seconds after every start. When one is out, you see it right away: a **New version available** strip with an **Update** button at the top of the chat, a badge on the chat icon, an **Update to x.y.z** button at the left of the status bar, and a card on the home screen. One click downloads the installer from this repo's GitHub Releases, **verifies its SHA-256**, closes Glazecode, installs, and reopens it. Unsaved work is restored. It works the same on Windows, macOS and Linux (since 0.6.0). With the `.deb`, your system asks for your password. The Windows portable version, and copies from Flathub or the AUR, open the release page or update through their own store instead. Nothing installs without your click, and you can turn update checks and notices off in Settings → App → **Check for updates and show them**.
 
 ## Connect your model (2 minutes)
 
@@ -90,6 +95,8 @@ Glazecode looks at your memory, graphics card and free space and tells you hones
 One click installs [Ollama](https://ollama.com) (its installer must be signed by Ollama), downloads the model and connects it.
 Low on space? Click **Use another drive…** to keep the models on a different disk; models you already downloaded are moved for you.
 If your PC is too weak for local AI, it says so and offers cloud providers instead (OpenRouter, Anthropic, OpenAI, Google Gemini, xAI Grok, Groq, Mistral, GitHub Models, DeepSeek). These need an API key from the provider and are paid per use or have a free tier. **GitHub Models** only needs a GitHub account (free with daily limits; GitHub Copilot plans get higher limits).
+
+**Want it free without a strong PC?** Pick **OpenRouter** in Set up AI and paste a [free key](https://openrouter.ai/keys). There is no model to choose: Glazecode always uses the best free model, going by the test results OpenRouter publishes, and switches by itself when one is busy or gone. Models that cost money are never used. OpenRouter allows 50 free requests a day for all free models together, so suggestions while you type are off. The companies behind free models may keep what you send or learn from it, so don't use them for private code.
 
 **Already pay for ChatGPT?** Click **Continue with ChatGPT** in Set up AI and sign in on OpenAI's own page. Glazecode then uses your Plus, Pro, Business or Go plan instead of an API key, through OpenAI's [sign-in for open-source apps](https://developers.openai.com/siwc/token-sharing-open-source). Glazecode never sees your password, the sign-in is kept in the Windows Credential Manager, and requests count toward the same limits as ChatGPT and Codex. OpenAI still calls this a preview.
 
@@ -118,8 +125,13 @@ API keys and the ChatGPT and Copilot sign-ins are stored in the Windows Credenti
 | **Chat** | `Ctrl+L` | Ask about the open file or selection. A chip shows exactly what will be attached; click it to exclude. `+ file` attaches more. Code blocks have **Copy / Insert / Apply**. |
 | **Agent, Ask, Team** | mode menu | **Agent** builds and edits files, **Ask** only answers, **Team** lets several AIs share the work: a planner, builders and a reviewer, each on the model you choose. |
 | **Websites** | Agent mode | Describe a site and it's planned and built one section at a time, with a live preview. The footer gets a small "Made with Glazecode" link; turn it off in Settings → Building, or just delete the line. |
+| **Any language** | Agent mode | Python, Rust, Go, C#, Java, C and C++, Node, PHP, Ruby, Kotlin, Swift, Dart, Lua, shell and more. Glazecode sees what the project is written in, checks the code with the real compiler when it's installed and lets the AI fix what fails. Missing packages are added for you. **Run** (or `/run`) starts the program in its own terminal tab, where you can type its input or arguments; if it crashes, **Fix it** hands the error to the AI. |
+| **Game engines** | Agent mode | Unity, Unreal Engine, Godot and Roblox (Rojo) projects: scripts go where the engine expects them, in its style, and the files the engine owns (`.meta`, scenes, `Library/`, `.uasset`) are never touched. |
+| **Big projects** | Agent and Ask | When a project is too big for the model, the code the request is about comes in full, the rest as a map of what each file declares, and the model can read and search more before it changes anything. Moves, renames and deletes are done for you, and *undo all* brings everything back. |
+| **Runs commands** | Agent mode | The AI can ask to run tests, install a package or use git. Each command waits in the chat for **Run** or **Skip**, its output shows as it runs and goes back to the AI, which fixes what failed. Risky ones are marked. Commands you trust can run without asking (`glazecode.agent.allowedCommands`). |
+| **Project rules** | `/rules` | Write `.glazecode/rules.md` once ("Unity 2022, new Input System", "tests with pytest") and the AI follows it in every chat, plan and `Ctrl+I` edit. `AGENTS.md`, Cursor's `.cursorrules` and `.cursor/rules/`, and Copilot's instructions work too. |
 | **Your own agents** | Settings → Agents | Give an agent a name, instructions and its own model, then pick it from the mode menu. |
-| **Slash commands** | type `/` | `/compact` summarizes a long chat so the model keeps the thread, plus `/clear`, `/ask`, `/agent`, `/team`, `/model`. |
+| **Slash commands** | type `/` | `/compact` summarizes a long chat so the model keeps the thread, `/run` starts the program, `/rules` opens the project's rules for the AI, plus `/clear`, `/ask`, `/agent`, `/team`, `/model`. |
 | **GitHub** | sidebar | Like GitHub Desktop, built in: sign in, publish a project as a private or public repository, and push your changes with one click. Git doesn't have to be installed. Secrets such as `.env` are never uploaded. |
 | **Extensions** | Settings → Extensions | Make your own: a working starter, one-click install, share it as a file or on Open VSX. Extensions can add agents and `/commands` to the chat. Find other people's with the `glazecode` tag. |
 | **First start** | | Pick your language (13 languages) and take a short tour, or skip it. |
@@ -144,18 +156,19 @@ VSCodium release (MIT, telemetry-free build of Code - OSS)
   = dist/Glazecode-Setup-x64-<ver>.exe  and  …-portable.zip
 ```
 
-The AI code in `ai/src` is plain JavaScript with **zero dependencies** (just `fetch`), about 6,000 lines. The one exception is opt-in: GitHub's Copilot SDK, downloaded on first use for people who pick Copilot (`ai/src/copilot.js`). You can read all of it in a weekend:
+The AI code in `ai/src` is plain JavaScript with **zero dependencies** (just `fetch`), about 10,000 lines. The one exception is opt-in: GitHub's Copilot SDK, downloaded on first use for people who pick Copilot (`ai/src/copilot.js`). You can read all of it in a weekend:
 
 | File | What it does |
 |---|---|
 | `providers.js` | The only code that talks to a model. OpenAI-compatible + Anthropic streaming, FIM, model listing. |
+| `openrouter.js` | Picks the best free model on OpenRouter and what to do when one fails. |
 | `log.js` | The traffic log. Every call in `providers.js` goes through it. |
 | `chat.js` + `media/chat.*` | Chat panel. |
 | `inlineEdit.js` | `Ctrl+I` edits and "Apply" from chat, shown as a diff. |
 | `autocomplete.js` | Ghost-text completions. |
 | `setup.js` | "Connect model" flow, first-run look. |
 | `home.js` + `media/home.*` | Home screen. |
-| `updater.js` | Update check + verified one-click install. |
+| `updater.js`, `selfinstall.js` | Update check + verified one-click install. |
 
 ## Make an extension
 
@@ -195,7 +208,7 @@ To preview the chat and home UIs in a browser while designing, run `node dev/ser
 
 Each of these has an [open issue](../../issues). Comment on one if you'd like to pick it up.
 
-- [ ] Codebase indexing with a local embedding model
+- [x] Codebase indexing with a local embedding model
 - [ ] Glazecode Light theme
 - [x] macOS and Linux builds
 - [ ] Build from Code - OSS source for deeper UI changes

@@ -28,7 +28,6 @@
 - **Multi-Agent & SSH Hub**: Manage **Antigravity**, **Codex**, and **Claude Code** sessions across your local machine and SSH hosts in one feed — with status filters, pinning, interactive approvals, and **live mid-session switching for models, reasoning effort, and Claude permission modes**.
 - **Visual Diffs & Git Review**: Approval cards and tool steps render color-coded unified diffs; tap the top-bar **Git Changes drawer** anytime for a read-only working tree review.
 - **Images, Files & Mobile Ergonomics**: Upload screenshots or files from your phone (stored outside your repo so `git status` stays clean), preview Markdown/logs read-only, enjoy per-session drafts, ⚡ quick-prompt chips, and keyboard or cloud voice dictation.
-- **Off-Screen Push Notifications**: Get lock-screen alerts via **ntfy / Telegram / Bark / Feishu / Webhook** with a single-use 15-minute jump ticket so tapping a notification opens the exact session without exposing your main token.
 - **Built for 24/7 Runs**: Tasks run on your computer (locking your phone never interrupts them). Public HTTPS tunnels auto-reconnect via a built-in watchdog, and `deskpilot daemon` handles background execution & login autostart.
 
 ## Why DeskPilot?
@@ -38,7 +37,6 @@
 | **Multi-Agent & SSH Aggregation** | ✅ Antigravity + Codex + Claude Code + SSH hosts in one feed | ⚠️ Manual tmux / terminal juggling | ❌ Locked to one vendor |
 | **Reuse Existing Subscriptions** | ✅ Uses your local CLI logins — zero extra API keys | ✅ Uses local logins | ✅ Uses that vendor's plan |
 | **Mobile UX & Diff Approvals** | ✅ Mobile PWA, red/green Diff cards, read-only Git drawer | ❌ Tiny terminal, hard-to-read raw diffs | ⚠️ Varies by client |
-| **Off-Screen Push Deep Links** | ✅ ntfy / Telegram / Bark / Feishu with one-tap session jump | ❌ Drops on lock screen, no alerts | ⚠️ Limited channels |
 | **Privacy & Control** | ✅ 100% self-hosted, MIT open source, no central relay server | ✅ Direct connection | ❌ Cloud-relayed |
 
 ---
@@ -89,25 +87,20 @@ Scan the QR code printed in your terminal with your phone camera to connect righ
 | **Local Wi-Fi / LAN direct access** | `deskpilot` |
 | **Bind your own custom domain (permanent URL)** | `deskpilot setup-tunnel` |
 | **Run silently in background / status / stop / logs** | `deskpilot daemon start --tunnel` / `status` / `stop` / `logs` |
+| **Show the daemon pairing URL with the main token** | Run `deskpilot daemon pair` in a local interactive terminal. Keep its output private. |
 | **Install / remove login autostart (Win/macOS/Linux)** | `deskpilot daemon install --tunnel` / `uninstall` |
 | **Mount extra SSH remote hosts** | `deskpilot --tunnel --ssh-hosts dev-server,gpu-box` |
 | **Tailscale private network access** | `deskpilot --tailscale` |
 | **Force CLI language (`en` or `zh`)** | `deskpilot --lang en` (auto-detected by default) |
 | **Rotate access token** | `deskpilot --reset-token` |
 
+**When upgrading**, identify and stop the old daemon first. The new stop command uses an instance-specific local request and refuses to stop an unverified process. If older logs or pairing links may have been shared, stop the service, rotate the token, restart and pair again. Reinstall autostart if its arguments included a token and review existing log files.
+
+**When creating a session**, check the execution host and working directory. SSH hosts must be connected and writable. Antigravity uses the host CLI permission settings. Handle interactive approval requests on the host.
+
 ---
 
 ## Advanced Setup & FAQ
-
-<details>
-<summary><strong>Off-Screen Push Alerts (ntfy / Telegram / Bark / Feishu / Webhook)</strong></summary>
-
-1. Open DeskPilot on your phone → top-left ☰ → **Settings** → expand **Off-Screen Push Alerts**.
-2. Choose a channel (**ntfy** works cross-platform, **Telegram Bot** adds an inline open button, **Bark** supports iOS time-sensitive notifications), paste your endpoint/credentials, save, and tap **Send Test**.
-3. Enable **Only push when phone is disconnected** to avoid duplicate notifications while actively watching.
-4. For Feishu/Lark bots, security settings can be left empty or configured with custom keyword `DeskPilot`.
-
-</details>
 
 <details>
 <summary><strong>Permanent Custom Domain & Multi-Machine Switching</strong></summary>
@@ -124,7 +117,7 @@ Scan the QR code printed in your terminal with your phone camera to connect righ
 - **Session Sync**: Codex and Claude Code sync bidirectionally. Antigravity CLI sessions sync both ways; desktop sessions stream live and seamlessly hand off follow-ups to `agy` CLI.
 - **Voice Input**: Your phone keyboard's native dictation works out of the box. Setting `OPENAI_API_KEY` or `GEMINI_API_KEY` in the bridge environment unlocks in-app 🎤 cloud transcription and voice command routing (`stop task`, `new session`, `switch to ...`).
 - **Attachments & Cache**: Uploaded images (≤10 MB) and files (≤20 MB) are saved under `~/.deskpilot/uploads/` (or the same path on SSH hosts) so your repo's `git status` stays untouched. Files older than 14 days are auto-pruned on startup, or clear anytime in Settings.
-- **Security**: Purely self-hosted with no central relay server. Access tokens are stored in `~/.deskpilot/config.json` (`0600`) with constant-time verification and brute-force rate limiting. Push deep links carry single-use 15-minute jump tickets instead of your main token.
+- **Security**: Purely self-hosted with no central relay server. Access tokens are stored in `~/.deskpilot/config.json` (`0600`) with constant-time verification and brute-force rate limiting.
 
 </details>
 
@@ -141,7 +134,7 @@ pnpm start -- --tunnel
 ```text
 deskpilot/
 ├── packages/protocol/  # Shared WebSocket JSON protocol & domain types
-├── packages/bridge/    # deskpilot-cli daemon, tunnels, push, Git & agent adapters
+├── packages/bridge/    # deskpilot-cli daemon, tunnels, Git & agent adapters
 └── packages/web/       # Embedded mobile-first PWA (React + Vite + TypeScript)
 ```
 

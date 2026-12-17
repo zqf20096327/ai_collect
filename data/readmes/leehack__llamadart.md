@@ -22,6 +22,8 @@ need no network once the model is downloaded. Web support is experimental.
 | Feature | What you get | Guide |
 | --- | --- | --- |
 | Chat and text generation | Streaming replies, multi-turn `ChatSession`, cancellable tasks | [Generation and streaming](https://llamadart.leehack.com/docs/guides/generation-and-streaming) |
+| Sampler controls | Typical-p, top-n-sigma, XTC, dynamic temperature, Mirostat, DRY and logit bias on capable llama.cpp runtimes | [Runtime parameters](https://llamadart.leehack.com/docs/configuration/runtime-parameters#sampler-controls) |
+| Browser-held GGUF files | Load a model, ordered shards, a projector or a speculative draft from browser files and OPFS handles | [Load browser files](https://llamadart.leehack.com/docs/guides/model-lifecycle#load-from-browser-files) |
 | Structured output | JSON constrained to a schema | [Structured output](https://llamadart.leehack.com/docs/guides/generation-and-streaming#structured-json-output) |
 | Tool calling | Function calls driven by the model's chat template | [Tool calling](https://llamadart.leehack.com/docs/guides/tool-calling) |
 | Vision and audio input | Images and audio with multimodal models | [Multimodal](https://llamadart.leehack.com/docs/guides/multimodal) |
@@ -61,7 +63,7 @@ To pick a runtime and device, see
 
 ```yaml
 dependencies:
-  llamadart: ^0.30.0
+  llamadart: ^0.31.0
 ```
 
 Requires Dart SDK `>=3.10.7`. Flutter apps need Flutter `>=3.38.6`, iOS `16.4`
@@ -123,10 +125,10 @@ Companions share the core's `MAJOR.MINOR`; see
 
 ```yaml
 dependencies:
-  llamadart: ^0.30.0
-  llamadart_llama_cpp_flutter: ^0.30.0 # GGUF / llama.cpp
-  llamadart_litert_lm_flutter: ^0.30.0 # Apple .litertlm / LiteRT-LM targets
-  llamadart_stable_diffusion_flutter: ^0.30.0 # Apple image generation, opt-in
+  llamadart: ^0.31.0
+  llamadart_llama_cpp_flutter: ^0.31.0 # GGUF / llama.cpp
+  llamadart_litert_lm_flutter: ^0.31.0 # Apple .litertlm / LiteRT-LM targets
+  llamadart_stable_diffusion_flutter: ^0.31.0 # Apple image generation, opt-in
 ```
 
 **Web.** Run `dart run llamadart:web_setup` once to add the bridge assets; see
@@ -178,7 +180,7 @@ More in the [examples overview](https://llamadart.leehack.com/docs/examples/over
 | --- | --- |
 | Native llama.cpp / GGUF | `leehack/llamadart-native@v1.1.1-6` |
 | Native LiteRT-LM / `.litertlm` | `leehack/litert-lm-native@v0.20.2` |
-| Web llama.cpp / GGUF | `leehack/llama-web-bridge-assets@v0.1.104` |
+| Web llama.cpp / GGUF | `leehack/llama-web-bridge-assets@v0.1.108` |
 | Web LiteRT-LM / `.litertlm` | `@litert-lm/core@0.20.1` |
 
 The LiteRT-LM pin is published native

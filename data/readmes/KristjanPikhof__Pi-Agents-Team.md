@@ -1,122 +1,172 @@
 # Pi Agents Team
 
-Pi main session acts as the coordinator, while background RPC workers execute the tasks. The orchestrator does not view complete transcripts from the workers, receiving only concise summaries and one `<final_answer>` block per worker. Meanwhile, the user can monitor cost, tokens, active workers, readable Activity, Raw diagnostics, and the retained/latest assistant-text tail.
+Give Pi a task in chat. Your main session (the **orchestrator**) assigns work to background agents, handles routine questions and brings their results back to you. It receives summaries and final answers rather than full worker transcripts. Open `/team` to see what each agent is doing, answer a question directly or check costs.
 
-<p align="center">
-  <img width="auto" height="900" alt="pi-agents-team" src="https://github.com/user-attachments/assets/5dd744c3-3fef-4c9c-9e1a-29443f0570bb" />
-
-</p>
-
-- **Repo:** [`git@github.com:KristjanPikhof/pi-agents-team.git`](https://github.com/KristjanPikhof/Pi-Agents-Team)
-- **Release:** `2026.10.8`. See the [Pi compatibility review](docs/pi-compatibility.md) for changes since Pi 0.85.1.
-- **Requires:** Pi ([`@earendil-works/pi-coding-agent`](https://www.npmjs.com/package/@earendil-works/pi-coding-agent)) `>=1.1.0` (tested with `1.1.0`), Node `>=22.19.0`, and Git. npm and `package-lock.json` are the authoritative dependency workflow for this repository.
-
-Workers keep running through Pi retries and compaction. When Pi settles, the team reports unresolved provider failures, aborts, and output-limit stops instead of treating them as successful idle workers. Cancelling a worker clears its queued messages before aborting it.
+[Start a task](#start-a-task) · [Answer a question](#who-answers-worker-questions) · [Commands](#operator-commands) · [Changelog](CHANGELOG.md)
 
 ## Install
 
-Install the published package from npm:
+You need [Pi](https://www.npmjs.com/package/@earendil-works/pi-coding-agent) `>=1.1.0` (tested with `1.10.0`), Node `>=22.19.0` and Git.
 
 ```bash
 pi install npm:pi-agents-team
 ```
 
-`pi install` persists the package source in your Pi settings, so future sessions load it automatically. For project-local package activation, run:
+Start a new Pi session and enter `/team`. No configuration file is required.
+
+- **Just this project:** `pi install -l npm:pi-agents-team`. Use `pi config -l` to manage local package activation. The project's `agents-team.json` controls roles, not installation.
+- **Try it once:** `pi -e npm:pi-agents-team` runs without saving the package in your settings.
+- **Develop from source:** [run a local checkout](#run-a-local-checkout). Direct Git installs don't build the required `dist/` files.
+
+**Windows:** The [2026.12.17 compatibility checks](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/docs/pi-compatibility.md#offline-interoperability-checks) passed on Ubuntu but failed on native Windows. Known failures include Git worktrees, package loading and worker shutdown.
+
+## Start a task
+
+In chat, try: **“Find where login is handled and explain how the tests cover it. Don't edit any files.”** Pi can answer small questions itself. For larger tasks it can split the work among agents.
+
+To choose the agent and review its permissions yourself:
+
+1. Open `/team`, press **n** and type a goal, such as `Update README.md to document setup`.
+2. Press **Tab** to reach **Agent**. Use **←/→** to change the selection. **Quick** runs one agent. For an independent review of an edit, go to **Mode** and press **Space** to choose **Verified**.
+3. Press **Enter** to preview. Check the directory and every editable path. Press **p** to change paths or **Esc** to go back.
+4. Press **y** to launch. To work in a separate checkout, enable **Git isolation** with Tab and Space before previewing. Check the base commit and destination and press uppercase **I** instead of **y**. You'll need to merge the changes yourself.
+
+Tasks you start in the dashboard always use a fresh agent. [Walk through a scoped edit](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/docs/operations.md#complete-a-scoped-task).
+
+## Who answers worker questions?
+
+| What you see | What to do |
+|---|---|
+| **Awaiting orchestrator** | Keep working. Pi handles routine decisions within the original instructions, even for tasks you started in `/team`. |
+| **Awaiting you** | Pi needs permission or a choice only you can make. Pick an option, write a reply or press Esc to decide later. |
+
+**Reply through chat** when you want Pi to interpret your answer. For example, “Use the existing test folder and leave the other files alone.” If several questions are open, say which task you mean. You don't need a decision ID.
+
+**Reply directly** when you know what to tell the agent:
+
+- Run `/team reply`. Pick a question if prompted, then choose an answer or **Write a reply**. **Answer in chat instead** leaves it open.
+- In `/team`, select the agent and press **Enter**. Choose the question if there are several. Type a reply or use **↑↓** to select an offered answer, then press **Enter** to send. **Esc** cancels without sending.
+
+Only a targeted reply resolves the question. **m** and **s** send ordinary instructions. A reply can't expand an agent's write permissions. If you see a refresh warning after delivery, check **Activity** before doing anything else. Don't resend an accepted answer.
+
+**Automatic wake-ups can cost money.** In an interactive team session, new questions can wake an idle orchestrator up to three times between user prompts. Pi groups questions that arrive together. Use `/team-enable off` to stop automatic wake-ups without stopping existing workers. You can still answer directly.
+
+## See what's happening
+
+Open `/team` and use **↑↓** to choose a task. Questions and errors come first. The chat preview shows up to eight agents; the dashboard lists them all.
+
+| View | What to look for |
+|---|---|
+| **1 · Workers** | Task, elapsed time, latest update and recent tools. Press **Enter** to reply to a live question or open details if there isn't one. |
+| **2 · Inspect** | Questions, results, review status and recent activity. Press **d** to see details without replying. |
+| **3 · Console** | Select an Activity row and press **Enter** to toggle tool output. Errors stay expanded. Press **f** or **G** to resume following, **r** to switch between Activity and Raw. |
+| **4 · Cost** | Pi's estimated worker usage. The selected agent's cost is already included in the total. |
+
+Outside Console, **r** refreshes worker state. Press **?** for shortcuts or **q** to close the dashboard without stopping the team. **p** removes all idle and stopped agents. If this could discard questions, reviews or checks, read the warning before confirming with **P**.
+
+<p align="center">
+  <img width="auto" height="900" alt="Pi Agents Team dashboard" src="https://github.com/user-attachments/assets/5dd744c3-3fef-4c9c-9e1a-29443f0570bb" />
+</p>
+
+## Operator commands
+
+| Command | What it does |
+|---|---|
+| `/team [worker-id\|reply\|worktrees]` | Open the dashboard, inspect one worker, answer a question or manage isolated checkouts. Outside the TUI, `/team` and `/team <id>` print a summary. |
+| `/team-steer <id\|all> [--running-only] [--queue] <message>` | Guide a running worker now or use `--queue` for its next turn. Idle and waiting workers wake even with `--queue`. Use `all --running-only` to avoid waking them. |
+| `/team-stop <id\|all>` | Cancel running workers or close idle sessions. Already stopped workers are skipped. |
+| `/team-copy <id>` | Copy the task, summary, final answer, retained assistant text, Activity and Raw diagnostics. Review the contents before sharing. |
+| `/team-result <id> [--retry]` | Show the result and review receipt. Use `--retry` only when the receipt offers a replacement reviewer. |
+| `/team-enable on\|off [--local\|--global]` | Switch between team and solo mode. Without a flag the change lasts for this session. Solo keeps controls for existing workers. |
+| `/team-init [global\|local] [--force]` | Create a configuration with the built-in roles. `--force` backs up an existing file before replacing it. |
+
+Type `@` for worker IDs or `$` for roles in editors that support autocomplete. If a broadcast reports an uncertain delivery, check the individual worker before retrying. Don't repeat the broadcast.
+
+## Editing and reviewing files
+
+**Choose the narrowest paths that cover the task.** For example, use `src/login` instead of the entire project. In a task's editable paths, `~/docs` means the `docs` folder in your home directory. A bare `~` means your entire home directory. In `agents-team.json`, role paths follow [different rules](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/docs/profiles.md#how-paths-resolve).
+
+Write scopes are launch checks and instructions, **not a filesystem sandbox**. If two writers need the same files, narrow the paths, wait for the other writer or explicitly approve that overlap. [How write ownership works](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/docs/operations.md#write-ownership).
+
+**Verified** shares before-and-after text, including deletions, with an independent reviewer. Don't choose it for material you can't share. You approve each local check command separately. The reviewer can request one repair within the original scope, followed by a fresh review. Without review, checks are the worker's own reports.
+
+Check the receipt in **Inspect** or `/team-result <id>`. Only an accepted review of the current changes counts. If a repair stalls, the previous review describes the earlier revision. An offered `--retry` launches one replacement reviewer, not another repair.
+
+### Dependency plans (TUI, opt in)
+
+1. Open `/team` and press **l** (lowercase L). Paste a [JSON plan](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/docs/operations.md#run-a-dependency-plan) or use **Ctrl+T** to cycle through [configured templates](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/docs/profiles.md#workflow-templates). Keep secrets out of the inputs.
+2. Press **Enter** to preview. Use **b** to edit goals and **v** to confirm review if requested.
+3. Press **y** to start, or **i** then **I** for isolation. Return to **l** to see blockers, cancel work or retry an eligible step.
+
+A plan runs 1–16 steps, up to four at once. Each step uses a fresh agent. A dependent step waits for a valid deliverable or an accepted review. Waking a finished agent doesn't complete its old step. Plans don't resume after reload.
+
+For isolation, start from a trusted, clean Git repository root with a commit, no gitlinks or hidden index flags, and permission to work outside the project. All steps share one separate checkout. Integrate and verify the changes yourself, then prune the finished workers before using `/team worktrees`. Cancellation, pruning and reload leave the checkout on disk. After reload, use `git worktree list --porcelain` to find it. [Worktree safeguards](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/docs/operations.md#worktree-safeguards).
+
+## Configuration and costs
+
+Run `/team-init local` and edit `.pi/agent/agents-team.json`. Save your results before running `/reload` because it disconnects live workers. A trusted project's nearest config replaces the global `~/.pi/agent/agents-team.json` file in full. Until you trust the project, Pi uses the global file or the built-in roles.
+
+| Goal | Setting or action |
+|---|---|
+| Change who can do what | [Edit roles and tools](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/docs/profiles.md). A nonempty `roles` map replaces the defaults. |
+| Keep delegated paths inside the project | Set `workerAccess.allowPathsOutsideProject` to `false`. Prompt files must stay inside their allowed root regardless. |
+| Choose a worker model | Set a role's model or configure [task-class rules](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/docs/profiles.md#task-class-model-routing). A missing requested route doesn't silently switch providers. |
+| Inherit Pi's thinking level | Remove the role's `thinkingLevel` field. `"default"` and `""` are invalid. Pi can limit the requested level to what the model supports. |
+| Get a spending warning | Set `"workerBudgetUsd": 2.5` for a one-time warning at $2.50. It doesn't stop work. |
+| Include eligible worker usage in Pi's totals | Set `"nativeUsage": true` with cost display enabled (Pi 1.8+). Coverage is partial. Don't add the team total to Pi's combined total. |
+
+Team **Σ** excludes the orchestrator and includes pruned workers. Usage can arrive after a result, and Pi's `cacheWarming` setting can incur charges while workers are idle. **Best effort** means Pi couldn't confirm a final total. [Cost reporting](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/docs/operations.md#see-aggregate-token-usage-and-cost).
+
+## Session persistence and recovery
+
+**Before `/reload`, save any results you need and finish pending decisions.** Reload disconnects workers. You can inspect saved summaries and usage, but you can't resume those processes, answer their old questions or recover their full answers from the team's saved state.
+
+The extension saves compact status, summary and usage records on the active Pi session branch. It leaves out task instructions, questions, final answers, transcripts, tool output and Activity. `/team-copy` includes more live information than the saved summary.
+
+Pi's session log is append-only. Pruning agents doesn't shrink the file. At 10,000 compact records or 64 MiB of compact data on the active branch, Pi warns you to start a new session. If Pi disables persistence, stop Pi and back up the log before inspecting it offline. `/reload` alone won't fix it. Older multi-gigabyte sessions may be unsafe to resume. Start a new session instead. [Recovery and storage instructions](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/docs/operations.md#manage-persisted-session-growth).
+
+## How it works (in a nutshell)
+
+These are tools Pi uses internally. You don't need to type them in chat.
+
+1. **Delegate.** `delegate_task` starts a worker with `pi --mode rpc --no-session`. The worker gets a role, a brief and any explicitly requested skills. By default it loads only explicitly configured extensions.
+2. **Wait.** `wait_for_agents` reports unseen decisions, including questions that arrived before the wait began. It doesn't repeat a question you've deferred. A timeout or cancelled wait doesn't mean the task finished.
+3. **Decide.** The orchestrator uses `agent_message` with the worker ID, exact `relayId` and answer. If only you can decide, `askUser: true` opens a prompt. Dismissing it leaves the decision pending. The orchestrator can continue other work.
+4. **Read the result.** `agent_end` ends a model loop. Pi may still retry or compact. After `agent_settled`, `agent_result` returns the worker's `<final_answer>` or explains what's missing. Even `all_terminal` can mean a worker stopped with an open question. The orchestrator checks these before reporting success.
+
+A worker with an unanswered question can't be reused. For compatible work, the orchestrator normally reuses sessions below 50% context and prefers a fresh worker above 70%. Reuse is blocked at 80% or higher, or with 32,768 tokens or fewer remaining. [Waits and reuse](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/docs/operations.md#reuse-an-idle-worker).
+
+## Run a local checkout
 
 ```bash
-pi install -l npm:pi-agents-team
-```
-
-Use `pi config -l` only to enable or disable local packages or override local resources. Package activation is separate from `<project>/.pi/agent/agents-team.json`, which configures team roles after the package is active.
-
-To try the extension for one run without writing settings, launch Pi with `-e` instead:
-
-```bash
-pi -e npm:pi-agents-team
-```
-
-The npm package ships native ESM JavaScript and TypeScript declarations. Its package export and Pi extension entry both resolve to `dist/extensions/index.js`; the packaged prompts and profiles also live under `dist/`. Direct Git package installs are not supported because `dist/` is ignored in the repository and Pi's Git install flow does not build it.
-
-### Run a local checkout
-
-Use the TypeScript entrypoint when developing from source:
-
-```bash
-git clone git@github.com:KristjanPikhof/pi-agents-team.git
-cd pi-agents-team
-npm install
+git clone git@github.com:KristjanPikhof/Pi-Agents-Team.git
+cd Pi-Agents-Team
+npm ci
 pi -e ./extensions/index.ts
 ```
 
-Pi loads this local-development shim through `jiti`, so a build is not required before each run. This checks the source path only; it does not validate the compiled or published package entrypoint. Validate those paths separately:
+Pi loads the TypeScript source through `jiti`. This checks the source path only; it does not validate the compiled or published package entrypoint. The npm package uses `dist/extensions/index.js` and includes TypeScript declarations, prompts and profiles.
+
+[Install both test fixtures](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/CONTRIBUTING.md#local-setup) before checking the packaged extension:
 
 ```bash
 npm run build
 npx tsx --test tests/package-manifest.test.ts tests/package-publish.test.ts
 ```
 
-The focused package tests check the `dist/` manifest contract, run `npm pack`, install the tarball offline, and import it from a clean consumer.
-
-## Operator commands
-
-Slash commands available once the extension is loaded. The orchestrator's own tool surface (`delegate_task`, `wait_for_agents`, `agent_result`, etc.) is documented in [prompting](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/docs/prompting.md); you don't invoke those directly. See [operations](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/docs/operations.md) for dashboard keys, copy output, steer semantics, and troubleshooting.
-
-| Command | What it does |
-|---|---|
-| `/team [worker-id]` | Open the live dashboard. Tabs cover Workers, Inspect, Console, and Cost; `/team <worker-id>` opens Inspect for that worker in TUI sessions. RPC/non-TUI sessions print a summary dashboard instead. |
-| `/team-steer <id\|all> [--queue] <message>` | Message one worker or broadcast to all. Running workers receive `steer` by default; `--queue` sends the message after the current turn. Idle or waiting workers are woken with a fresh prompt. |
-| `/team-stop <id\|all>` | Stop one worker or every non-terminal worker. Running/starting workers are canceled, idle/waiting workers are closed, and terminal workers are skipped. |
-| `/team-copy <id>` | Copy task, summary, final answer, retained assistant tail, Activity, and Raw diagnostics to the clipboard. |
-| `/team-result <id>` | Print the transcript-free worker result and verbatim `<final_answer>` contents when available. |
-| `/team-enable on\|off [--local\|--global]` | Toggle routing between **team** and **solo**. Without a flag the change is session-only; `--local` or `--global` persists `routingMode` to that config scope. |
-| `/team-init [global\|local] [--force]` | Scaffold `agents-team.json` with built-in roles, schema/scaffold markers, default routing, and worker access defaults. Existing files require `--force`, which backs up the previous file first. |
-
-In TUI sessions that support editor autocomplete, type `@` to complete tracked workers (`@w1`) and `$` to complete configured roles (`$reviewer`) while writing prompts or command arguments.
-
-## Session persistence and recovery
-
-Pi Agents Team writes compact worker transitions to Pi's append-only JSONL session. It persists bounded worker/profile identity, terminal status and timestamps, compact summaries, and Pi-reported usage. Task metadata, prompts, paths, relays, final answers, transcripts, stream deltas, activity/tool output, process IDs, raw runtime errors, and lifecycle guards stay out of the persisted payload.
-
-Runtime churn and timestamp-only refreshes add no records. A terminal transition or substantive terminal summary/usage revision writes a v2 `worker_terminal` record; prune writes `worker_pruned`. Each compact record is at most 16 KiB of serialized UTF-8, with Unicode-safe trimming. Reload replays the active branch only, deduplicates records by ID, ignores malformed or future entries, and reads legacy v1 state through the compact allowlist. Restored live or reusable workers become `exited` because their RPC processes are not attached, while saved summaries and authoritative usage remain available.
-
-**Storage warning:** Pi session JSONL is append-only. Reload, prune, tree navigation, and fork do not physically shrink the session file. At 10,000 recognized compact records or 64 MiB of compact payloads on the active branch, the extension warns once and recommends a genuinely new session. To reclaim disk space, start a new session or perform an offline migration while Pi is stopped. This release does not repair existing multi-gigabyte legacy sessions, which may be unsafe to resume. See [operations](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/docs/operations.md#manage-persisted-session-growth) for the recovery procedure and measurement details.
-
-## How it works (in a nutshell)
-
-The orchestrator may answer trivial, already-known or tiny bounded asks directly; substantial investigation, review, mapping, tests, and multi-file work goes to background workers. 
-
-For delegated work, the orchestrator **picks a role** from the loaded config (seven [built-ins](https://github.com/KristjanPikhof/Pi-Agents-Team/tree/main/prompts/agents) by default: explorer, fixer, reviewer, librarian, observer, oracle, designer) and calls `delegate_task`. The runtime spawns `pi --mode rpc --no-session` and feeds the worker its role prompt plus a task prompt that requires the final reply to wrap the deliverable in a `<final_answer>…</final_answer>` block. If `delegate_task.skills` names installed Pi skills, worker skill discovery is enabled and the worker is told to load and apply those requested skill names from its available skill context.
-
-Roles can also declare `access.extensions` when a worker needs a custom provider/model extension. The default `worker-minimal` launch disables ambient extension discovery with `--no-extensions`, then passes each explicit source with Pi `--extension`/`-e`, so a model such as `myAnthropic/claude-opus-4-7` can be made available without loading the full orchestrator into the worker.
-
-`delegate_task` shows a launch title such as `Launching fixer agent` (or `Reusing fixer agent (w1)` for warm reuse), then returns one compact receipt line such as `w1 · Build seam (t1)`.
-
-The chat preview puts questions and failures before active workers, with up to eight worker rows. Finished workers appear only as a count, so they cannot hide running agents. Routine rows show the task and elapsed time once; questions and failures add a short detail. `/team` keeps the full registry. Both views use the Pi theme's accent for work in progress, warning for questions, error for recovery, and dim text for finished workers. When every worker has finished successfully, the preview shows `All agents finished` and a `/team-result <id>` shortcut. Agent usage totals remain below the preview when cost display is enabled.
-
-The seven team tools request Pi's preferred strict JSON-schema sampling, so supporting providers produce schema-valid arguments while other models keep the normal tool-calling fallback. Worker launches inherit Pi's current effective thinking level unless the tool or role overrides it.
-
-Worker RPC events get normalized into compact in-memory state: status, last tool, last summary, pending relay questions, token usage, known context budget, and a bounded Activity stream. Pi compaction and branch-summary retry events appear as informational Activity rows without changing worker lifecycle state. `agent_end` marks the end of a model loop but is not completion; a worker becomes successfully idle, result-ready, and reusable only when Pi emits `agent_settled`. Cancelled settlements stay `aborted`, including cancellation before the first assistant response. Tool Activity and copies keep Pi's recorded execution duration when available. Console opens in Activity with auto-follow on. Each row starts with a colored, bold tool name and a muted command/path/search summary. Status and duration line up on the right, running tools animate, and the selected row has a theme-colored background. Tool results stay in their tool’s details instead of appearing again as assistant messages. Select a row with `↑` / `↓` and press `enter` to hide or show its output; errors stay expanded. Manual navigation pauses following; `f` or `G` resumes it. Long output keeps an explicit hidden-line count such as `… +14 lines hidden`. The footer shows common shortcuts; `?` reveals the rest. Workers uses aligned columns on wide screens and stacked task rows on narrow ones. Inspect puts questions, summaries, and results ahead of long instructions; `enter` shows or hides full task and assistant-text details. Cost keeps the agent total visible while scrolling and switches to labelled usage blocks when a table will not fit. Raw remains available for debugging. In Console, `r` toggles Activity and Raw; outside Console, `r` refreshes worker state. Tool status and git-style `+` / `-` output use the active Pi theme roles while keeping plain-text markers for copies. Worker-controlled terminal text is sanitized before render/copy surfaces. Inspect summarizes the same source under `Recent activity`. Copy payloads put `## Activity` before `## Console timeline (Raw)` and show a retained assistant-text tail with an explicit truncation note when line or byte caps are hit. Raw transcripts/events are not persisted or used as a synthesis fallback.
-
-Subagent reuse is context-aware: same-scope idle workers are cheap below 50% context window, fresh workers are preferred above 70%, and reuse is rejected at or above 80% context or at/below 32768 remaining tokens. The orchestrator waits with `wait_for_agents` (zero-token wait, wakes early on relay questions by subagents), responds to relay wakes with `agent_message` and another `wait_for_agents`, reads each worker's `agent_result`, and synthesizes one user-facing answer. Waits remain active through intermediate `agent_end` events and finish successfully only after `agent_settled`. `wait_for_agents` returns human-readable outcomes such as `Wait: all agents finished`, `Wait: relay question raised`, `Wait: timeout`, `Wait: aborted`, or `Wait: no agents` with a `Next:` instruction. `agent_result` is the authoritative worker deliverable: a compact title/task/relay/summary wrapper plus the verbatim `<final_answer>` block, or an explicit missing-block message when no final answer was extracted. Worker transcripts are not persisted or used as a fallback synthesis source.
-
-Optional config lives at `~/.pi/agent/agents-team.json` (global) and/or `<project>/.pi/agent/agents-team.json` (nearest ancestor of cwd). Project-local config is ignored until Pi reports that the current project is trusted; global config and built-ins still work. Once trusted, the project file fully replaces global; nothing merges across layers. Role names are free-form, so you can **rename the seven defaults**, **drop the ones you don't need** or **add your own**. Top-level controls include `enabled: false` (dormant mode) and `workerAccess.allowPathsOutsideProject: false` (restrict delegated worker path scopes to the project root/current cwd; prompt-file containment remains unchanged). Use `/team-init` to scaffold a config file and `/team-enable on|off` to toggle routing without editing JSON.
-
-Path-shaped role prompts must resolve to regular files; otherwise the active config is invalid and delegation stays disabled. Prose-shaped prompt strings remain available for intentional inline prompts.
-
-Tip: `/team-init local` writes the packaged role defaults (`explorer`/`observer`: `low`, `oracle`/`reviewer`: `high`, `designer`/`fixer`/`librarian`: `medium`) rather than your current live Pi thinking level. `max` is available as an explicit opt-in when the selected Pi model/provider supports it; Pi may clamp it to a lower effective level. Existing defaults, schema/scaffold versions, and config files do not change or regenerate automatically. Delete a role's `thinkingLevel` when you want that role to inherit through the launch cascade instead. Do not write `"thinkingLevel": "default"` or `""`; both are invalid and get dropped with a warning.
-
-Config freshness warnings are based on the active config layer only: project-local wins by file presence, otherwise global. A stale or missing active `scaffoldVersion` produces a soft boot warning and the file keeps loading; refresh explicitly with `/team-init <local|global> --force` (backs up first).
+The package tests install offline and check all seven commands with Pi `1.1.0` and `1.10.0`. [Live smoke checks](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/docs/operations.md#authorized-live-smoke-checks) use a paid provider and require explicit approval and a spending limit. `npm run check` uses an offline stand-in.
 
 ## Documentation
 
-| File | Covers |
+| Guide | What it covers |
 |---|---|
-| [Architecture](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/docs/architecture.md) | Layering, runtime flow, state contract, animation layer. |
-| [Operations](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/docs/operations.md) | Install, dashboard keys, copy flow, steer semantics, troubleshooting. |
-| [Profiles](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/docs/profiles.md) | Default roles, how to create your own, prompt resolution, project vs global config, version bumps, launch-time safety. |
-| [Prompting](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/docs/prompting.md) | Orchestrator + worker prompt contracts, the `<final_answer>` rules. |
-| [Contributing](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/CONTRIBUTING.md) | Local dev setup, tests, smoke scripts, package layout. |
-| [Claude notes](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/CLAUDE.md) | Load-bearing invariants and anti-patterns. Read before touching state transitions. |
+| [Operations](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/docs/operations.md) | Dashboard keys, examples and troubleshooting |
+| [Profiles](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/docs/profiles.md) | Roles, permissions, prompts and project settings |
+| [Prompting](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/docs/prompting.md) | How agents ask questions and report results |
+| [Architecture](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/docs/architecture.md) | Runtime, worker lifecycle and saved state |
+| [Pi compatibility](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/docs/pi-compatibility.md) | Supported versions, test results and recovery |
+| [Contributing](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/CONTRIBUTING.md) | Local setup, tests and packaging |
+| [Contributor rules](https://github.com/KristjanPikhof/Pi-Agents-Team/blob/main/CLAUDE.md) | Checks to preserve when changing worker behavior |
 
 ## License
 

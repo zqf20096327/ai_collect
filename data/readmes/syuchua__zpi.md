@@ -1,0 +1,253 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/zpi-banner-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/zpi-banner-light.svg" />
+  <img alt="Zpi — Native Zig Terminal Coding Agent" src="assets/zpi-banner-dark.svg" width="520" />
+</picture>
+
+<p>
+  <strong>An experimental terminal coding agent written in Zig 0.17.0.</strong><br />
+  4.17 MB standalone binary · 2.73 ms startup · 2.16 MiB peak RSS · OS-sandboxed · Zero-Node official plugins
+</p>
+
+<p>
+  <a href="https://zpi.yuchu.me"><img src="https://img.shields.io/badge/Website-zpi.yuchu.me-F7A41D?style=flat-square&logoColor=09090B" alt="Website" /></a>
+  <a href="https://github.com/syuchua/zpi/releases/latest"><img src="https://img.shields.io/github/v/release/syuchua/zpi?style=flat-square&color=10B981" alt="Latest Release" /></a>
+  <a href="https://github.com/syuchua/zpi/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/syuchua/zpi/ci.yml?style=flat-square&label=CI" alt="CI" /></a>
+  <a href="https://github.com/syuchua/zpi-plugins"><img src="https://img.shields.io/badge/Plugins-syuchua%2Fzpi--plugins-18181B?style=flat-square" alt="Official Plugins" /></a>
+  <img src="https://img.shields.io/badge/Zig-0.17.0-F7A41D?style=flat-square&logo=zig&logoColor=white" alt="Zig 0.17.0" />
+</p>
+
+<p>
+  <a href="https://zpi.yuchu.me">Website</a> ·
+  <a href="#quick-start">Quick Start</a> ·
+  <a href="#benchmarks">Benchmarks</a> ·
+  <a href="#official-zig-plugins">Official Plugins</a> ·
+  <a href="#documentation">Docs</a>
+</p>
+
+<p>
+  <img alt="Zpi v0.5.5 terminal coding agent demo — OS sandbox, inline diff, floating settings drawer, BM25 Context Mode, and /cost cache analytics" src="assets/hero.gif" width="840" /><br />
+  <sub><code>zpi doctor</code> · fullscreen TUI · auto-expanded inline diff · floating settings drawer · pure-Zig BM25 Context Mode (<code>ctx -631</code>) · live <code>/cost</code> cache analytics</sub>
+</p>
+
+</div>
+
+---
+
+**Zpi** takes inspiration from [pi](https://github.com/earendil-works/pi) and [pi-rust](https://github.com/bigfish1913/pi-rust), focusing on instant native startup, minimal memory footprint, a Zig-native interactive terminal, OS-level sandboxing, and pure-Zig executable worker plugins. Zpi is an independent implementation, not a drop-in replacement for pi — see the [compatibility matrix](docs/spec/compatibility-matrix.md) for feature-level parity.
+
+## Quick Start
+
+### Install a Prebuilt Release
+
+Supports **macOS (`arm64` / `x64`)** and **Linux (`x64` / `arm64`, both `glibc` and `musl`)**:
+
+```sh
+# Shell installer (auto-detects OS/Arch/libc, SHA-256 verified, atomic symlink)
+curl -fsSL https://zpi.yuchu.me/install.sh | bash
+
+# Homebrew (macOS & Linux)
+brew install syuchua/tap/zpi
+
+# Container image (multi-arch linux/amd64 & linux/arm64 on GHCR)
+docker run --rm -it -e ANTHROPIC_API_KEY -v "$PWD:/workspace" ghcr.io/syuchua/zpi:latest
+```
+
+> The shell installer is POSIX `sh`-compatible (`| sh` also works). Pass `--without-search-tools` or `--with-search-tools` to control optional `rg` / `fd` installation. Upgrade Zpi anytime with `zpi update` (add `--plugins` to also update managed plugins, or `--only-plugins` for plugins only).
+
+### First Five Minutes
+
+Run `zpi` directly in a terminal — if no credentials are configured yet, the **interactive first-run wizard** walks you through choosing a provider (OpenAI, Anthropic, Gemini, Codex, Copilot, OpenRouter), logging in via API key (`0600`) or OAuth, setting a default model, and checking OS sandbox status. Re-run the wizard anytime with `zpi init`.
+
+```sh
+# 1. Interactive one-step setup (or simply run `zpi` on first launch)
+zpi init
+# Non-interactive alternative:
+#   zpi auth login anthropic               # or: zpi auth set openai --api-key-env OPENAI_API_KEY
+#   zpi models set-default anthropic/claude-sonnet-4-6
+
+# 2. Optional: install official pure-Zig plugins (zero Node.js required)
+zpi plugin install syuchua/zpi-plugins/plugins/lsp
+zpi plugin install syuchua/zpi-plugins/plugins/memory
+
+# 3. Verify credentials, OS sandbox backend, and tools (add --strict for non-zero exit on warnings)
+zpi doctor
+
+# 4. Run a one-shot prompt or open the interactive TUI
+zpi -p "Explain this project"
+zpi
+```
+
+### Build from Source
+
+Requires **Zig 0.17.0** on macOS or Linux (`rg` and `fd`/`fdfind` are optional for `grep`/`find`):
+
+```sh
+zig build                      # ReleaseSafe binary -> ./zig-out/bin/zpi
+zig build -Doptimize=Debug     # Debug build
+zig build -Dtui=none           # Headless binary for -p, --mode json, --mode rpc, --mode acp
+```
+
+---
+
+## Benchmarks
+
+### Multi-Agent CLI Snapshot (Same Host, Apple M4 / macOS arm64)
+
+Measured on Apple M4, macOS 27.2.1 (`arm64`), isolated temporary `HOME`, 3 warmups + 20 samples via Python `wait4`. Disk sizes are inode-deduplicated:
+
+| Agent | Runtime | Disk Footprint | `--version` p50 | `--help` p50 (p95) | Peak RSS (`--help`) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| **Zpi 0.4.0** | **Zig 0.17.0 (Native)** | **3.69 MB** | **3.41 ms** | **2.85 ms** (3.83) | **2.11 MiB** |
+| **Codex 0.174.0** | Rust native binary\* | 266.1 MB (347 MB npm) | 11.11 ms\* | 12.49 ms\* (13.08) | 18.53 MiB |
+| **Claude Code 2.1.337** | Bun single executable | 393.3 MB | 14.61 ms | 52.68 ms (54.37) | 88.38 MiB |
+| **OpenCode 2.4.5** | Bun single executable | 224.9 MB | 41.83 ms | 40.92 ms (43.07) | 86.52 MiB |
+| **pi 1.7.0** | Node.js 24 (TS/JS) | 121.0 MB (+ Node) | 115.40 ms | 137.48 ms (143.99) | 126.20 MiB |
+
+<sub>\*For fairness, Codex was timed directly on its underlying Rust native binary; launching via the default npm wrapper (`codex.js`) measured 38.15 ms (`--version`) / 37.74 ms (`--help`). CLI startup benchmarks measure process launch and initialization, not remote LLM API latency.</sub>
+
+### Deep Session Restore, Streaming & Native TUI
+
+Same-host loopback RPC and 80×24 PTY measurements from [docs/spec/performance-baseline.md](docs/spec/performance-baseline.md):
+
+| Workload | Zpi | rpi | pi |
+| --- | ---: | ---: | ---: |
+| Load 128-message session (RPC ready p50) | **3.45 ms** | 26.00 ms | 125.69 ms |
+| Load 8,192-message session (2.28 MB JSONL, p50) | **11.90 ms** | 70.00 ms | 133.47 ms |
+| Stream 64 KiB in 64 SSE chunks (settled p50) | **1.81 ms** | 2.22 ms | 21.78 ms |
+| Read 4 KiB file tool round-trip (p50) | **0.91 ms** (`0.054 ms` tool) | 1.38 ms | 21.85 ms |
+| Fullscreen TUI restore (8,192 messages, p50) | **38.1 ms** (`19.5 MiB` RSS) | — | — |
+| TUI editor keypress → synchronized frame (p50) | **0.050 ms** | — | — |
+
+---
+
+## Core Capabilities
+
+- **Native Fullscreen & Scrollback TUI**: Syntax-highlighted Markdown code blocks, dynamically reflowing CJK pipe tables, inline `/diff`, pre-turn filesystem checkpoints with `/rewind`, autonomous verification loops (`/goal --verify`), mouse selection copy, and OSC 7501 idle/working/blocked status.
+- **Multi-Provider Engine & 3-Layer Model Catalog**: Native OpenAI (Chat Completions & Responses with `prompt_cache_key` and encrypted reasoning replay), Anthropic Messages (automatic ephemeral prompt caching & signed extended thinking), and Google Gemini (`streamGenerateContent?alt=sse` with `thoughtSignature` replay) over persistent HTTP keep-alive. Supports image input (`--image`, `Ctrl+V`, `read` on PNG/JPEG/GIF/WebP), OAuth logins (`zpi auth login`), and `zpi models sync`.
+- **Built-in Tools, Context Mode, Code Mode & Default OS Sandboxing**: Concurrent read-only tool batching (`read`, `grep`, `find`, `ls`, `web_search`, `web_fetch`, `get_content`, `context_search`, `context_read`), `write`/`edit`/`bash`/`code_exec`/`todo`/`ask_user`/`subagent`, persistent background jobs (`bg_run`, `bg_status`, `bg_logs`, `bg_kill`), pure-Zig SSRF-hardened web search (Exa default, Brave, Tavily, SearXNG, DuckDuckGo), and **default `workspace-write` OS confinement** (Seatbelt on macOS, Landlock/`bwrap` on Linux; opt out with `--sandbox off`, or harden with `--security secure` for strict read/network/env confinement + `[y/s/a/N]` approvals).
+- **Context Mode & Code Mode ([`docs/context-mode.md`](docs/context-mode.md))**: Pure-Zig session-scoped BM25 off-context indexing automatically turns bulky tool outputs into compact signal-preserving digests (`ctx_N`) retrievable via `context_search`/`context_read`, while `code_exec` runs Python/JS/shell scripts inside the OS sandbox with a zero-socket `zpi.call(...)` bridge to read-only, Context Mode, and authorized MCP tools. Live `/cost` (`/stats`) and footer badges track API-accurate prompt cache hit rate, dollar savings, and Context Mode token savings.
+- **Untrusted Project Context Protection**: `AGENTS.md` and `CLAUDE.md` are never silently trusted — opt in live via `/context trust [--save]` or `--enable-project-context` (bounded to 64 KiB/file, 128 KiB total, framed as data).
+- **Parallel Git-Worktree Subagents**: Enabled by default (`--subagent-isolation auto` isolates parallel batches in git worktrees automatically; disable with `--tools -subagent`). Runs up to 8 concurrent child agents with strict tool subsetting (`readOnly`, `tools`), auto-compaction, unified diff capture, and aggregated `/cost` reporting.
+- **MCP, JSONL RPC v1.1, Zed ACP v1 & Opt-In Pi Extension Host**:
+  - Persistent **stdio**, **Streamable HTTP**, and **Legacy SSE** MCP servers (`zpi mcp list|add|login|remove`) with pagination, resources, slash prompts, and progress notifications.
+  - Schema-backed `--mode rpc` with zero-dependency TypeScript ([`packages/zpi-rpc-sdk`](packages/zpi-rpc-sdk/)) and Python ([`packages/zpi-rpc-sdk-py`](packages/zpi-rpc-sdk-py/)) SDKs.
+  - Native `--mode acp` (Agent Client Protocol v1) for editors like **Zed** with model selection, streaming updates, permission prompts, and slash commands.
+  - Experimental opt-in **pi TypeScript/Node extension host** (`--pi-sdk` + `-e`) powered by your installed `@earendil-works/pi-coding-agent` SDK + `pi-ai` validator, plus offline **pi v3 session import** (`--import-pi-session`).
+- **Atomic Self-Updater**: `zpi update [--check] [--version vX.Y.Z] [--plugins] [--only-plugins]` verifies SHA-256 checksums, smoke-tests `--version`, and switches `~/.local/bin/zpi` atomically.
+
+---
+
+## Official Zig Plugins
+
+Zpi supports **native executable worker plugins** (`runtime: "executable"` in `zpi-plugin.json`) that run inside the Zpi sandbox over NDJSON with **zero Node.js dependency** (JS/TS Node workers remain supported as well).
+
+Official prebuilt pure-Zig plugins live in **[`syuchua/zpi-plugins`](https://github.com/syuchua/zpi-plugins)** (~460 KB stripped binaries, auto-downloaded and SHA-256 verified per platform):
+
+| Plugin | Size (stripped) | What it does | Install |
+| --- | ---: | --- | --- |
+| **`zpi-lsp`** | 459–572 KB | Single-threaded `poll()` JSON-RPC 2.0 LSP bridge (`zls`, `tsserver`, `pyright`, `ruff`, `gopls`, `rust-analyzer`, `clangd`); 5 tools + automatic post-edit diagnostics | `zpi plugin install syuchua/zpi-plugins/plugins/lsp` |
+| **`zpi-memory`** | 475–601 KB | Dual-scope (`project` + `global`) atomic `0600` store with bilingual EN + CJK BM25 recall and silent session context injection | `zpi plugin install syuchua/zpi-plugins/plugins/memory` |
+| **`zpi-render`** | 457–567 KB | Lazy-loaded `render_block` renderer for 2D Unicode LaTeX math (`$$...$$`, ```` ```latex ````), Mermaid diagrams (`flowchart`, `sequenceDiagram`, `stateDiagram`, `pie`), and 30+ language syntax cards | `zpi plugin install syuchua/zpi-plugins/plugins/render` |
+| **`zpi-browser`** | 475–595 KB | Pure-Zig Chrome DevTools Protocol (CDP) worker (`open`, `snapshot` with `[eN]` refs, `act`, multimodal `screenshot`, `logs`, `eval`) — zero Node.js/Playwright | `zpi plugin install syuchua/zpi-plugins/plugins/browser` |
+
+Scaffold your own native Zig worker plugin in one command:
+
+```sh
+zpi plugin init my-plugin --zig
+zpi plugin update                 # or: zpi update --plugins
+```
+
+<p align="center">
+  <img alt="zpi-browser demo — pure-Zig CDP headless Chrome worker returning multimodal screenshots" src="assets/browser.gif" width="800" /><br />
+  <sub><code>zpi-browser</code> (pure-Zig CDP worker, zero Node.js/Playwright): open URL → DOM snapshot → multimodal screenshot analysis</sub>
+</p>
+
+### Pi TypeScript/Node Extensions &amp; SDK Compatibility (Opt-In)
+
+While Zpi's core and official Zig plugins require **zero Node.js**, Zpi also ships an opt-in Node extension host (`share/zpi/ts-host.mjs` + `pi-sdk.mjs`) that loads an explicitly supplied `@earendil-works/pi-coding-agent` SDK (verified with `1.5.2` / `1.6.0` and matching `pi-ai` TypeBox schema validation) and explicit pi TypeScript extensions:
+
+```sh
+# Run an unmodified pi TypeScript extension using your installed pi SDK
+zpi --pi-sdk /path/to/@earendil-works/pi-coding-agent \
+    -e /path/to/extension.ts \
+    -p "Use my extension tool"
+
+# Import a supported pi v3 JSONL session into Zpi
+zpi --import-pi-session /path/to/pi-session.jsonl --session ./imported.jsonl
+```
+
+Supported extension hooks cover `input` (transform/handle), `tool_call` (block/mutate), `tool_result` (transform), `session_start` / `session_shutdown`, and custom TypeBox-validated extension tools in print-mode context. Extensions run as explicit trusted user code outside the OS sandbox; pi TUI widgets, commands, provider registries, and auto-discovery are not implemented — see [`docs/spec/typescript-extension-host.md`](docs/spec/typescript-extension-host.md) for the exact contract.
+
+---
+
+<details>
+<summary><strong>Interactive Commands, Keybindings &amp; Subagent Example</strong></summary>
+
+### Slash Commands
+`/help`, `/hotkeys`, `/changelog`, `/model`, `/login`, `/logout`, `/auth`, `/security` (interactive policy and sandbox menu), `/full-access` (confirmed unrestricted mode), `/sandbox [status|off|on|mode|allow|remove]`, `/settings`, `/thinking` (level menu or explicit level), `/theme` (palette and save menu, or `/theme [amber|default|nord|catppuccin] [--save]`), `/cost`, `/context` (overview and mode menu, or `/context [trust [--save]]`), `/plan` (action menu or `/plan [on|off|toggle|status]`), `/todo`, `/diff [--staged|--stat]`, `/export [path.md]`, `/history [N|full|compact]`, `/rewind [list|last|<N>] [--branch]`, `/resume`, `/rename <title>`, `/new`, `/tree`, `/compact`, `/goal [--max-iterations N] [--verify "<cmd>"] <objective>`, `/copy`, `/session`, `/jobs [list|run|logs|kill|clear]`, `/plugins`, `/mcp [ping]`, `/search`, `/exit`.
+
+### Keybindings
+- `Shift+Tab` — cycle thinking levels
+- `Ctrl+O` — toggle compact/expanded tool outputs
+- `Ctrl+L` — force clear and redraw terminal screen
+- `Ctrl+B` — detach a running foreground `bash` command to background (when prompt is empty)
+- `Ctrl+S` — steer an active turn
+- `Ctrl+F` — search retained transcript rows (`Ctrl+P` / `Ctrl+N` cycle matches or jump between user prompts)
+- `Ctrl+V` — paste clipboard image (`pbcopy`/`wl-paste`/`xclip`)
+- `Ctrl+X` — copy last assistant reply as raw Markdown
+- `@git:diff`, `@git:staged`, `@path` — inline git & `fd`-backed fuzzy file context expansion
+
+In fullscreen mode, typing `/` opens a searchable command drawer. Enter accepts a partial command suggestion, and a second Enter runs it. `/security`, `/sandbox`, `/thinking`, `/plan`, `/context`, and `/theme` open searchable settings menus that highlight the current value. Full Access and sandbox removal require confirmation. Short status output clears automatically while command errors remain visible. The `/help` and `/hotkeys` dialogs support arrow-key scrolling and Page Up/Page Down navigation.
+
+### Parallel Subagent Call Example
+```json
+{
+  "tasks": [
+    { "name": "review", "task": "Review src/agent.zig cancellation handling", "readOnly": true, "thinkingLevel": "low" },
+    { "name": "tests", "task": "Add unit tests for worktree diff capture", "isolation": "worktree", "maxTurns": 12 }
+  ],
+  "timeoutSeconds": 120
+}
+```
+
+</details>
+
+---
+
+## At a Glance: Zpi vs pi
+
+| | Zpi | pi |
+| --- | --- | --- |
+| Runtime | Standalone Zig executable (`4.17 MB` stripped); zero Node required for core & Zig plugins | Node.js 22.19+ |
+| Interactive UI | Fullscreen & native-scrollback Zig TUI, streaming, search, `/rewind`, `/goal`, OSC 7501 | Full-featured interactive TUI with broader extension UI |
+| Built-in Web & Jobs | Pure-Zig `web_search`, `web_fetch`, `get_content` (SSRF-hardened), `bg_run` / `bg_*` | Available via tool/extension ecosystem |
+| Plugins & Extensions | Native Zig/C executable workers (`lsp`, `memory`, `render`, `browser`), JS/TS workers, opt-in pi TS extension host | Broad TypeScript extension and package ecosystem |
+| Sessions | Zpi JSONL format + offline import for supported pi v3 sessions | pi session format and broader session tooling |
+
+### Current Status & Known Gaps
+
+Zpi is a daily-usable native coding agent with automated 4-platform CI (`macos-arm64`, `macos-x64`, `linux-arm64`, `linux-x64`), OS sandboxing, and CI startup/restore regression guards. Remaining gaps (such as split-turn compaction prefix summarization, Azure/Bedrock/Vertex adapters, pi JSONL export parity, and a frozen C/Rust native plugin ABI) are tracked per capability and platform in the [compatibility matrix](docs/spec/compatibility-matrix.md).
+
+---
+
+## Documentation
+
+- **Website**: [zpi.yuchu.me](https://zpi.yuchu.me)
+- **Community**: [LINUX DO](https://linux.do) — shared & discussed with the LINUX DO community
+- **Guides & Operations**: [Install, upgrade & remove](docs/install.md) · [Configuration (`settings.json`)](docs/settings.md) · [Security notes](docs/security.md) · [Capability & audit contract](docs/spec/security-capabilities.md) · [Execution boundaries](docs/spec/security-boundaries.md)
+- **Specs & Benchmarks**: [Compatibility matrix](docs/spec/compatibility-matrix.md) · [Performance baseline](docs/spec/performance-baseline.md) · [Platform verification](docs/spec/platform-verification.md) · [Implementation spec](docs/spec/implementation-spec.md)
+- **Plugins & Protocols**: [Zpi plugin contract](docs/spec/zpi-plugin-contract.md) · [Manifest schema](docs/spec/zpi-plugin-manifest.schema.json) · [Worker protocol](docs/spec/zpi-plugin-protocol.md) · [JSONL RPC v1](docs/spec/zpi-rpc-v1.md) · [Native C/Zig ABI](docs/spec/native-plugin-abi.md) · [TypeScript extension host](docs/spec/typescript-extension-host.md)
+- **Recent Releases**: [v0.5.6](docs/releases/v0.5.6.md) · [v0.5.5](docs/releases/v0.5.5.md) · [v0.5.4](docs/releases/v0.5.4.md) · [v0.5.3](docs/releases/v0.5.3.md) · [v0.5.2](docs/releases/v0.5.2.md) · [v0.5.1](docs/releases/v0.5.1.md) · [v0.5.0](docs/releases/v0.5.0.md) · [v0.4.4](docs/releases/v0.4.4.md) · [v0.4.3](docs/releases/v0.4.3.md) · [v0.4.2](docs/releases/v0.4.2.md) · [v0.4.1](docs/releases/v0.4.1.md) · [v0.4.0](docs/releases/v0.4.0.md) · [v0.3.7](docs/releases/v0.3.7.md) · [v0.3.6](docs/releases/v0.3.6.md) · [v0.3.5](docs/releases/v0.3.5.md) · [v0.3.4](docs/releases/v0.3.4.md) · [v0.3.3](docs/releases/v0.3.3.md) · [v0.3.2](docs/releases/v0.3.2.md) · [v0.3.1](docs/releases/v0.3.1.md) · [v0.3.0](docs/releases/v0.3.0.md) · [All releases](https://github.com/syuchua/zpi/releases)
+
+## Development Checks
+
+```sh
+zig fmt --check build.zig build.zig.zon src
+zig build test -Ddebug
+zig build wasm && node scripts/test-wasm-core.mjs
+zig build install native-fixtures
+python3 scripts/run-e2e-suites.py --zpi ./zig-out/bin/zpi
+```

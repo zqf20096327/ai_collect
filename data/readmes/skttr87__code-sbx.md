@@ -35,11 +35,12 @@ Lately, AI coding agents seem to make more unpredictable, sometimes hallucinated
 
 ## Get started
 
-Requirements: Windows 10 or 11 (no administrator password needed).
+Requirements: Windows 11, or Windows 10 (designed for, not tested yet). No administrator password needed.
 
 1. Download & Unzip: Get the [latest release](https://github.com/skttr87/code-sbx/releases/latest) and unzip it to a folder outside your C: drive (for example, D:\code-sbx).
-2. First-Time Setup: Double-click `setup.bat`, type `y`, and press Enter to download the required tools (~450 MB). Close the window once it finishes.
+2. First-Time Setup: Double-click `setup.bat`, type `y`, and press Enter to download the required tools (~460 MB). Close the window once it finishes.
 3. Launch: Double-click `code-sbx.exe` to open the editor.
+4. Update later: close code-sbx and double-click `updater.bat`. It asks before it changes anything and keeps your projects, settings and sign-ins. Coming from v0.1.5 or older: unzip the new release over your folder and run `setup.bat` again.
 
 > [!NOTE]
 > code-sbx is not code-signed yet. If Windows SmartScreen warns you, click **More info**, then **Run anyway**.
@@ -59,14 +60,14 @@ Requirements: Windows 10 or 11 (no administrator password needed).
 - **One window at a time.** Closing the window stops everything inside.
 - **Paste with Ctrl+V.** Right-click Paste doesn't work in most places. Programs inside can't read your clipboard, but they can see what you paste in.
 - **Git:** use `https://` links. `git@` (SSH) links don't work.
-- **Search:** `rg` (ripgrep) is available in the terminal for fast code search. code-sbx doesn't change how agents search on their own: Claude Code keeps using its built-in ripgrep (`USE_BUILTIN_RIPGREP` is left unset). To make Claude Code use the shared `rg` instead, set `USE_BUILTIN_RIPGREP=0` yourself.
+- **Search:** `rg` (ripgrep) is available in the terminal for fast code search, and Claude Code uses the same `rg` for its own searches (code-sbx sets `USE_BUILTIN_RIPGREP=0`). To switch Claude Code back to its built-in ripgrep, see the [full guide](https://github.com/skttr87/code-sbx/blob/main/docs/GUIDE.md#terminal-and-tools).
 - **Python:** install packages in a virtual environment. In the editor's terminal:
   ```powershell
   python -m venv .venv
   .venv\Scripts\Activate.ps1
   pip install <package>
   ```
-- **Node.js and npm** are not included yet.
+- **Node.js and npm:** `node`, `npm` and `npx` work in the terminal and for agents. npm keeps its cache in a hidden `.npm` folder on the workspace drive. pnpm does not work inside.
 - **Local AI models (Ollama)** have to run inside code-sbx; see the [full guide](https://github.com/skttr87/code-sbx/blob/main/docs/GUIDE.md#local-ai-models-ollama).
 - **Projects made inside stay inside.** Files an agent wrote (for example Git hooks or build scripts) can run code if you open the project outside code-sbx. Take your work out with `git push`, or copy only the files you need.
 

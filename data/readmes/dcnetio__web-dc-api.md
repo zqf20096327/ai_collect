@@ -220,7 +220,7 @@ console.log(notes);
 | `ethAccount` | `string` | EVM 兼容账号 |
 | `dc.publicKey?.string()` | `string` | 当前 DC 身份公钥；钱包登录成功后才是当前用户的应用公钥 |
 
-`dc.init()` 的第 4 步会先创建临时身份，因此不能只用 `dc.publicKey` 是否存在来判断钱包登录状态。业务模块调用前应以 `accountLoginWithWallet()` 成功返回 `Account` 为准；需要在其他代码路径校验时，同时检查 `dc.userInfo` 和 `dc.publicKey`。正常退出请使用 `await dc.exit()`，不要只调用 `auth.exitLogin()` 后继续复用旧身份字段。
+`dc.init()` 会先创建临时身份，因此不能只用 `dc.publicKey` 是否存在来判断钱包登录状态。业务模块调用前应以 `accountLoginWithWallet()` 成功返回 `Account` 为准；需要在其他代码路径校验时，同时检查 `dc.userInfo` 和 `dc.publicKey`。正常退出请使用 `await dc.exit()`，不要只调用 `auth.exitLogin()` 后继续复用旧身份字段。
 
 ## 初始化配置
 
@@ -253,27 +253,40 @@ new DC({
 ```ts
 const [account, error] = await dc.auth.accountLoginWithWallet({
   needQuickPassword: false,
-  loginMethod: "wechat",
+  rememberLogin: autoLoginEnabled,
+  // 省略 loginMethod，允许优先解锁上次使用的密码账号。
 });
 ```
 
 | 登录参数 | 默认值 | 说明 |
 | --- | --- | --- |
-| `needQuickPassword` | `true` | `false` 时跳过快捷密码，每次都需重新登录，不保存本次登录凭据。钱包自身仍需快捷密码。 |
-| `loginMethod` | 普通手机浏览器为 `"phone"`，其他环境为 `"wechat"` | 可选 `"wechat"`、`"phone"` 或 `"password"`，用户仍可切换。微信/短信只提供应用账号，不提供 EVM 权限。 |
+| `needQuickPassword` | 密码登录默认开启 | 微信和短信登录始终免快捷密码。 |
+| `rememberLogin` | `true` | 传入 DApp 的自动登录开关。开启时允许钱包保存和恢复应用登录，关闭时只保留当页会话。 |
+| `loginMethod` | 优先解锁上次使用的密码账号，否则普通手机浏览器为 `"phone"`，其他环境为 `"wechat"` | 可选 `"wechat"`、`"phone"` 或 `"password"`，用户仍可切换。微信/短信只提供应用账号，不提供 EVM 权限。 |
 
-选项仅作用于本次调用；下一次省略参数时恢复默认值。`accountLoginWithWallet()` 的原有无参调用继续有效。底层 `accountLoginWithWalletCall(accountInfo, options)` 保留第一个账号参数，登录选项放在第二个参数；`getLoginInfo(options)` 也可传入 `needQuickPassword: false` 来禁止读取缓存登录。
+SDK 按钱包来源和应用 ID 在 DApp 本地记录上次是否使用密码登录。退出或关闭自动登录后，该标记仍可让微信 H5 跳过登录方式选择框。钱包会检查本地账号并要求解锁。改用微信或短信成功后清除标记。明确指定 `loginMethod` 时优先使用指定入口。要求重新输入账号密码时，同时传入 `loginMethod: "password"` 和 `needQuickPassword: false`。
 
-在微信内置浏览器的顶层 H5 页面调用钱包登录时，默认先显示微信授权组件。选择其他登录方式时打开钱包 iframe，并进入手机号登录。点击微信授权时，SDK 生成并保存 state，在前端组装授权 URL，经钱包域名根路径的 `/redirect` 中转页进入微信。授权回跳后，SDK 校验 `dc_wechat_state`、恢复原地址（含 query 和 hash），再打开钱包 iframe 兑换授权码、登录或绑定手机号。快捷密码按本次调用的 `needQuickPassword` 处理。
+手动登录、微信回跳和启动恢复都应传入相同的 `rememberLogin` 设置。登录后可调用 `await dc.auth.setRememberLogin(enabled)` 立即保存或移除当前应用的凭据。关闭后当前页面仍能签名。`await dc.exit()` 同时清除当前登录和已保存的记录。省略 `rememberLogin` 时默认记住登录，即使设置了 `needQuickPassword: false` 也会保存。用户关闭自动登录后，DApp 应持续传入 `rememberLogin: false`。
+
+此功能需要同步更新 dcapi 和 wallet-iframe。钱包验签后，将 AES-GCM 加密的应用凭据保存在钱包域的 localStorage，随机密钥保存在 DApp 域，按来源和应用 ID 隔离。旧版加密的 IndexedDB 会话仍可读取。应用私钥只在钱包内使用。浏览器限制存储时仍可手动登录。自动登录开启时，刷新直接调用 `getLoginInfo`，无需 DApp 另存会话标记。
+
+微信浏览器和小程序 WebView 的顶层 H5 页面默认显示“微信授权登录 / 其他登录方式”弹框，无需额外开关。选择其他登录方式时打开钱包 iframe，并进入手机号登录。点击微信授权时，SDK 生成并保存 state，在前端组装授权 URL，经钱包域名根路径的 `/redirect` 中转页进入微信。授权回跳后，SDK 校验 `dc_wechat_state`、恢复原地址（含 query 和 hash），再由隐藏的钱包 iframe 兑换授权码。已绑定账号自动登录，首次使用该应用时自动注册。需要绑定手机号、恢复旧账号或处理错误时才显示表单。微信回跳始终免快捷密码。
 
 默认公众号 AppID 来自 `config.prod.json`。使用其他公众号时，在导入 SDK 前设置 `globalThis.walletWechatOfficialAppId`，并使其与登录服务的 `WECHAT_OFFICIAL_APP_ID` 一致。部署此入口需配套更新 dcapi、wallet-web 和 login-server。
 
-DApp 顶层导航会重新加载页面。应在 SDK 初始化消费回调参数前记录 `dc_wechat_state`、`dc_wechat_code` 或 `dc_wechat_error` 是否存在，首次登录或关闭自动登录时也应继续本次授权。已有启动恢复逻辑可调用：
+微信授权会重新加载 DApp。`dc.init()` 识别并完成当前应用的微信回跳，沿用发起授权时的登录选项。成功后可直接读取 `dc.userInfo`。授权失败仍允许 SDK 初始化成功，`init()` 的布尔值只表示初始化结果。普通启动不会自动向钱包查询已保存的账号。
+
+已有应用在初始化后首次调用 `getLoginInfo()` 或 `accountLoginWithWallet()` 时会复用本次微信登录结果（含失败），无需解析微信参数。推荐启动时统一调用 `getLoginInfo()` 更新页面和用户数据库。即使本地没有 threadID 或登录标记也应读取登录结果。SDK 无法直接更新 DApp 的界面状态。
 
 ```ts
-const [account, error] = await dc.auth.getLoginInfo();
-if (account && !error) onLoginSuccess(account);
+// 在 dc.init() 成功后执行，未提供自动登录开关的应用可以省略参数。
+const [account, error] = await dc.auth.getLoginInfo({ rememberLogin: autoLoginEnabled });
+if (!error && account?.nftAccount) {
+  await onLoginSuccess(account); // 与手动登录共用账户状态更新和用户数据库初始化逻辑
+}
 ```
+
+请等待调用结束再决定是否展示登录页。没有可恢复的会话时保留手动登录入口，由用户点击后调用 `accountLoginWithWallet()`。同一实例、同一应用且记住登录设置一致时，并发的 `getLoginInfo()` 共享一次处理结果。回跳校验失败时本次调用不会改用缓存账号。
 
 此流程需要配套更新 dcapi 和 wallet-web。SDK 仍能处理旧流程中的 `dc_wechat_ticket`。授权回跳依赖当前标签页的 sessionStorage，回调被消费后刷新需重新发起授权。中转页允许浏览器省略 Referer，DApp 在回跳后使用本次授权的 state 恢复登录。
 
@@ -1397,6 +1410,8 @@ const checkoutUrl = pay.buildHostedCheckoutUrl({
 
 window.location.assign(checkoutUrl);
 ```
+
+托管收银台链接默认携带当前应用的 `appInfo.appId`。跨应用支付时，在 `createPayOrder` 和 `buildHostedCheckoutUrl` 中传入相同的 `dappid`。
 
 支付能力包括：
 

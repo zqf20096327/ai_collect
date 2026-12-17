@@ -28,7 +28,7 @@
 
   <p>
     <a href="https://github.com/cryndal-software/cryndal-browser/releases">
-      <img src="https://img.shields.io/badge/Version-3.1.0-0B57D0?style=flat-square" alt="Version 3.1.0" />
+      <img src="https://img.shields.io/badge/Version-3.1.1-0B57D0?style=flat-square" alt="Version 3.1.1" />
     </a>
     <a href="https://github.com/cryndal-software/cryndal-browser/actions/workflows/build.yml">
       <img src="https://img.shields.io/github/actions/workflow/status/cryndal-software/cryndal-browser/build.yml?branch=main&style=flat-square&label=Build" alt="Build Status" />
@@ -59,7 +59,7 @@
 ---
 
 > [!TIP]
-> **Cryndal Browser v3.1.0 (`versionCode 310`) is here.** Userscripts and extensions, a full encrypted backup that can carry settings, bookmarks, history and site logins to a new phone, working JavaScript dialogs, and a player that opens straight from the media detector. It installs over 3.0 and keeps your data.
+> **Cryndal Browser v3.1.1 (`versionCode 311`) is here.** Website notifications with a per-site switch, a 20-language interface picked in Settings with right-to-left reading for Urdu and Arabic, and a round of bug fixes. It installs over 3.1.0 and keeps your data.
 
 ---
 
@@ -73,14 +73,19 @@ There are **no ads, no analytics SDKs, no account requirements, and no hidden tr
 
 ## Key Features
 
+### Userscripts, Extensions & Addons
+- **Userscripts on a phone**: open a `.user.js` from Tampermonkey, GreasyFork or any link that ends in `.user.js` and the browser offers to install it. The script runs only on the sites it matches, at `document-start`, `document-end` or `document-idle`, with `GM_getValue`, `GM_setValue`, `GM_addStyle`, `GM_info` and `unsafeWindow` provided.
+- **Extension `.zip` import**: pick a `.zip` with a `manifest.json` and `content_scripts` — the same package a desktop browser loads — and its page scripts and CSS run on the matching sites. An add-on that needs a background page or native browser APIs is refused with a message instead of failing silently, because Android WebView has no extension runtime.
+- **Ten addons built in, nothing to install**: cookie banner auto-reject, YouTube ad and sponsor skip, return YouTube dislike, tracking and redirect cleaner, unlock copy/select/paste, app promo and overlay remover, YouTube background play and 4x speed, GitHub and code enhancer, AMOLED pure black booster, comfortable reading typography.
+- **One switch per script**: the Addons screen lists every userscript and built-in addon with its own toggle and a category filter. Nothing runs while JavaScript is off, and each script only gets the page it matches.
+
 ### Browsing & Interface
 - **Modern Material 3 UI**: Built with Jetpack Compose, supporting Light, Dark, System, and **Material You** dynamic theming (Android 12+), plus forced dark mode for web pages.
 - **Chrome-Style Adaptive Navigation**: Sleek 56dp omnibox top bar and configurable auto-hiding top/bottom bars, orientation lock, text zoom (`85%`–`130%`), and full-screen browsing.
 - **Unlimited Tabs & Session Restore**: Visual tab grid with live page previews, tab filter, close-all, incognito/private tabs, persistent session restore, and instant reopen for closed tabs.
 - **Custom User-Agent & Data Saver**: Switch between Android Mobile, Desktop Chrome, Tablet, iPhone Safari, or custom User-Agent strings, plus quick toggles for JavaScript and image loading.
-- **Bilingual Experience**: Complete **English** and **Bengali (বাংলা)** interface with one-tap page translation.
+- **20 Languages**: English, Bengali, Vietnamese, Indonesian, Hindi, Urdu, Chinese, Arabic, Spanish, Portuguese, Russian, French, Turkish, Japanese, Korean, German, Thai, Malay, Filipino and Italian, with right-to-left layout for Urdu and Arabic, plus one-tap page translation.
 - **Customizable 3-Page Menu**: Reorder or toggle menu actions to fit your daily workflow.
-- **Userscripts & Addons**: install a `.user.js` from Tampermonkey, GreasyFork or any URL, import an extension `.zip`, and switch each one on or off. Ten built-in addons ship with the app, such as cookie banner auto-reject, YouTube ad and sponsor skip, return YouTube dislike, tracking and redirect cleaner, unlock copy and paste, and an AMOLED black booster.
 - **JavaScript Dialogs & Permissions**: `alert`, `confirm`, `prompt` and the leave-page warning show as native dialogs, site permission requests are answered in-app, and `data:` URL downloads are saved.
 
 ### Media Player & Smart Downloads

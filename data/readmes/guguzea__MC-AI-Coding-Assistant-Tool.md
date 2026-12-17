@@ -448,7 +448,7 @@ MCP 宿主里工具全不可调 ⇒ 多半是 `dist/` 未编译或宿主未重�
 | `npm ci` | 安装依赖 | 首次 clone（仓库/Release 不含 `node_modules`） |
 | `npm test` | 全量门链（构建 + 单测 + 各 `assert-*.mjs` 门） | 提交前 |
 | `npm run test:core` | 核心单测（含规则加载 / 兼容注释钉子） | 改了 core / 规则加载 |
-| `npm run test:cli` | CLI 契约单测（参数解析 + 信封 + 退出码） | 改了 CLI 入口 / 信封 / 退出码 |
+| `npm run test:cli` | CLI 回归：参数解析、真实进程失败通道、入口测试（隔离缓存，AT 用自建 JAR） | 改了 CLI 入口 / 信封 / 退出码 |
 | `npm run test:cli:quick` / `test:cli:full` | CLI 快档（已进默认门链）/ 全量档（不默认跑，权威名单跑时现取） | 改了 CLI |
 | `npm run test:scripts` | `mcp-server/scripts/**` 门链 | 改了脚本 / 门（**收口必跑**） |
 | `npm run test:audit` | 数据审计单测 | 改了 `data/` 或审计器 |
@@ -752,8 +752,104 @@ Cursor 主路径是 **tools**；协议层仍注册 Prompt/Resource，工具兜�
 
 - 只从脚本声明的官方来源重建数据。
 - 运行 `cd mcp-server && npm run audit:data`；任何 `ERROR` 表示数据包不宜发布。
+
+  - 全量验收使用 `npm run audit:data:fail-on-error`。JSON 的 `coverage` 列出已扫目录、要求的基础语料、缺件以及逐语料的索引、正文和可读页数。缺失的已发布语料会出错；指定版本时，不属于该版本轴的语料标为 `not_applicable`。
+  - Bedrock 分开验教程与固定 npm 版本的 Script API 摘录。Paper 教程、`paper-api` 签名和 `spigot` 签名分开验，不能互相补位。ModLoader 验仓内历史 API 节点及版本引用，不要求 Java 映射或 `raw/`。本门检查磁盘语料与出处引用的一致性，不访问上游，也不是游戏运行或语义索引召回测试。
+  - 可用 `npm run audit:data -- --platform=bedrock --version=stable` 单验稳定版；`--platform=paper`、`paper-api`、`spigot`、`modloader` 分别选择对应语料。默认读本仓 `data/`；`MC_SKILL_DATA` 可替换它，`--data-root` 优先。
 - 完整数据包可通过 GitHub Release 的 `mc-skill-data-full-*.zip` + `SHA256SUMS-*.txt` + `data-manifest.json` 分发。
 - 本地原始包丢失时应重新 fetch，不要跨版本复制改名。
+
+## 给模组作者：工程验收、API 调用点与数据清单
+
+这三项是既有工具的可选模式。对你的模组子工程（不是 MC Skill 知识库或脚手架根目录）运行：
+
+```text
+node mcp-server/dist/cli.js validate_project --workflow=build --projectPath="F:/mods/MyForgeMod" --version=1.20.1
+node mcp-server/dist/cli.js analyze_porting_path --projectPath="F:/mods/MyForgeMod" --targetPlatform=forge --targetVersion=1.20.4 --includeApiMigration
+node mcp-server/dist/cli.js diagnose_data_paths --downloadPlan --projectPath="F:/mods/MyForgeMod" --intent=develop
+node mcp-server/dist/cli.js diagnose_data_paths --downloadPlan --platform=bedrock --version=stable --intent=api
+```
+
+- **工程验收**：`validate_project workflow=build|port|playtest` 复用工程、依赖、配方及适用证据检查。结果的 `checks[].status` 区分 `missing_prerequisite`、`failed`、`unverified`、`passed`、`not_applicable`。CLI 只有总体通过才退出 0。它不安装依赖、不执行构建、不启动游戏。Bedrock 的静态包校验不会冒充实际引擎运行，Java 检查也不用到 Bedrock Script API 上。
+- **已跑过，怎么验收**：先取得结果中的 `project.inputSha256`，在自己的 CI 或终端执行构建或 Playtest。把可信回执和日志放在选定工程内，如 `.mc-skill/verify/`。构建用 `--buildLogPath=.mc-skill/verify/build.log --receiptPath=.mc-skill/verify/build.json`；Playtest 用 `--workflow=playtest --evidenceDir=<已授权证据目录> --receiptPath=.mc-skill/verify/playtest.json`。回执对象共有 `schema:"mc-skill/project-proof@1"`、`workflow`、`platform`、`version`、`projectInputSha256`；构建加实际 `exitCode` 和原始日志的 `logSha256`（小写 SHA-256），Playtest 加已完成证据的 `roundId`。这绑定所提供的证据与当前有界工程输入，不是签名或独立运行记录；没有运行回执不会判绿。
+- **API 调用点**：`includeApiMigration=true` 在迁移路径之外另列文件、行号、参数类型、源/目标签名与证据版本，状态为 `retained`、`changed`、`unknown`。当前只对精确命中的 Java 静态调用下结论；同名重载按字面参数类型分开。实例动态分派、Kotlin、跨映射翻译、缺摘要不会猜，也不会编辑源码。可用 `sourceMapping` / `targetMapping` 指定摘要的字面映射名。调用点静态核验不替代目标工程构建。
+- **按需清单**：`downloadPlan=true` 仅规划，`intent` 可选 `docs`、`api`、`mappings`、`develop`、`playtest`。报告明确标出本地已有文件、缺失、不适用及未核实；本机字节数与 SHA-256 只证明本机文件，远端逐文件下载可用性、校验值和体积未验证。缺必要数据不判绿，不自动联网、不拉全量 ZIP、不安装。Bedrock 的 `stable` 是语料渠道，不是目标引擎版本。
+
+### Windows CI：把真实构建和 Playtest 记录绑定到工程
+
+以下是在 PowerShell 7 **由模组作者或 CI 显式执行**的示例。替换两个目录，使用你信任的工程和已配置的 Gradle；如果构建已有专门的 CI 步骤，就复用那一步刚写出的日志及真实退出码，别拿旧成功日志再生成回执。只有日志时，验收会返回 `unverified`。`validate_project` 自身不会运行 Gradle。
+
+```powershell
+$repo = 'F:\MC-AI-Coding-Assistant-Tool'
+$project = 'F:\mods\MyForgeMod'
+$cli = Join-Path $repo 'mcp-server\dist\cli.js'
+$out = Join-Path $project '.mc-skill\verify'
+New-Item -ItemType Directory -Path $out -Force | Out-Null
+$log = Join-Path $out 'build.log'
+$receipt = Join-Path $out 'build.json'
+
+# 初次只读取输入摘要；没有运行回执，CLI 退出 1 属预期。
+$PSNativeCommandUseErrorActionPreference = $false
+$raw = & node $cli validate_project '--workflow=build' "--projectPath=$project"
+$inputProof = (($raw -join "`n") | ConvertFrom-Json).result.project
+if (-not $inputProof.inputSha256 -or -not $inputProof.platform -or -not $inputProof.version) {
+    throw '无法确定工程输入摘要、平台或版本；先处理验收报告中的前置问题。'
+}
+
+Push-Location -LiteralPath $project
+try {
+    $lines = & .\gradlew.bat --console=plain build 2>&1
+    $buildExit = $LASTEXITCODE
+} finally {
+    Pop-Location
+}
+$lines | ForEach-Object { $_.ToString() } | Set-Content -LiteralPath $log -Encoding utf8NoBOM
+@{
+    schema = 'mc-skill/project-proof@1'
+    workflow = 'build'
+    platform = $inputProof.platform
+    version = $inputProof.version
+    projectInputSha256 = $inputProof.inputSha256
+    logSha256 = (Get-FileHash -LiteralPath $log -Algorithm SHA256).Hash.ToLowerInvariant()
+    exitCode = $buildExit
+} | ConvertTo-Json | Set-Content -LiteralPath $receipt -Encoding utf8NoBOM
+
+& node $cli validate_project '--workflow=build' "--projectPath=$project" "--buildLogPath=$log" "--receiptPath=$receipt"
+exit $LASTEXITCODE
+```
+
+构建回执示例（摘要仅演示格式；实际值由上面命令生成）：
+
+```json
+{
+  "schema": "mc-skill/project-proof@1",
+  "workflow": "build",
+  "platform": "forge",
+  "version": "1.20.1",
+  "projectInputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "logSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "exitCode": 0
+}
+```
+
+Playtest 用同样方式在执行前保存 `project.inputSha256`，由你运行实际场景。等 `inspect_playtest_evidence` 的 `verdict` 为 `pass` 后，从本次 `round-status.json` 取 `roundId`，写入工程内的 UTF‑8 回执；不使用构建日志摘要和退出码字段。下面的 `roundId` 是示例，不可当作真实证据：
+
+```json
+{
+  "schema": "mc-skill/project-proof@1",
+  "workflow": "playtest",
+  "platform": "forge",
+  "version": "1.20.1",
+  "projectInputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "roundId": "b24647d1-adb3-4bfb-a4f8-950d770b6f73"
+}
+```
+
+```text
+node mcp-server/dist/cli.js validate_project --workflow=playtest --projectPath="F:/mods/MyForgeMod" --evidenceDir="F:/mods/MyForgeMod/playtest-evidence" --receiptPath=".mc-skill/verify/playtest.json"
+```
+
+证据目录须在已授予 Playtest 权限的根内；切到下一轮、更改源输入或只拷贝旧日志，都不能复用刚才的回执。
 
 ## 目录约定
 
@@ -1093,35 +1189,4 @@ authored/lib-*.md frontmatter（+ library-integration / library-integration-jei-
 | `validate_at`                                          | 字节码级校验 Forge/NeoForge `*_at.cfg`：类/成员存在性（继承链/record/内部类）、映射层不匹配建议、跨文件冲突。 | 校验类：结论在 `errors[]`；本档未记载其专属三态名，以响应 `ok` / `error` 为准      | —           |
 | `validate_aw`                                          | 字节码级校验 Fabric `.accesswidener`：header/namespace、条目类型、存在性、transitive、跨文件冲突。 | 校验类：同上                                                               | —           |
 | `audit_resources`                                      | 静态检查模型纹理引用、孤儿纹理、modId 命名等。                                           | 校验类：同上（静态面，不做字节码级）                                             | —           |
-| `validate_datapack_json`                               | recipe / loot_table / advancement / tag 精简 JSON 校验（1.21+ recipe `result` 可为对象；不是完整 pack_format schema）。                  | 校验类：**精简 schema ⇒ 通过 ≠ 完整 pack_format 合规**，只证明覆盖了本节列出的面 | —           |
-| `get_workflow_template`                                | 工作流全文（以 `get_workflow_template` 列表为准；与 MCP Prompt 同名；Cursor tools 兜底）。 | 命中类：`ok` + 全文；模板名以该工具的列表为准（不是靠猜名字）                     | —           |
-| `list_knowledge_resources` / `read_knowledge_resource` | 列出/读取 `mcskill://`（含 patterns、schema、workflow、community 等）。          | 命中类：`ok` + URI 列表 / 正文；缺 URI ⇒ `ok:false`                        | —           |
-
-> 判读列口径：`ok:true` = 有结果；`ok:false` = 工具失败（原因在 `errors[]` / `error`）。**命中类工具的空结果不等于目标不存在**。生成类另有 `resultKind` 三态，见 §10。
-> 错误码列的 `—` = 本仓库文档未记载该工具的专属错误码；实际错误以响应里的 `errors[]` / `error.code` 为准，**禁止凭记忆补码**。本组唯一的确证码是 `CACHE_MISS`（`mixin_analyze deep` 的 jar 未缓存引导，不是错误而是"先补缓存"）。
-
-> 计数口径：本组 **9 个工具 / 8 行** —— 末行把 `list_knowledge_resources` 与 `read_knowledge_resource` 合并为一行，标题「（9）」数的是工具数。
-
-字节码级校验（`mixin_analyze deep` / `validate_at` / `validate_aw`）依赖 T2 缓存管线：
-jar 未缓存时返回 `CACHE_MISS` 引导（先调 `get_minecraft_source`），**绝不自动大下载**。
-
-
-
-
-### 10. 代码生成模板（11）
-
-本组 11 项工具**默认只吐文本 + `suggestedPath`，不写盘**。可选写盘须同时满足：`write=true` + `confirmed=true` + 环境变量 `MC_SKILL_ALLOW_WRITE=1` + 绝对路径 `MC_SKILL_PROJECT_ROOT`（缺失即 `PROJECT_ROOT_REQUIRED`）；写入路径必须相对工程根且不含 `..`，越界报 `PATH_OUTSIDE_ALLOWLIST`。缺任一条件只回文本，不会静默落盘。**三态语义**：默认（无 `write`）= dry-run，恒 `ok:true` + `resultKind:"ok"`；**生成失败** ⇒ `ok:false` + `resultKind:"generation_failed"`（原因在 `errors[]`）；**写入未完成** ⇒ `ok:false` + `resultKind:"write_blocked"`（CLI `success:false` + exit 1，写盘未发生，文本预览仍在 `result`，细粒度原因在 `writeError.code`）。计数口径：本组就是下表 11 项；**`generate_datagen`（DataGen Provider 模板）归 §2 工程辅助**，不在本组内。
-
-| 工具 | 作用 |
-|------|------|
-| `generate_model` | 方块/物品 JSON 模型与 blockstate 模板。**必填** `modId` / `blockName` / `version`；`kind` 默认 `block`，`kind=item` 只出物品模型（无 blockstates，`blockName` 位置传物品名）。物品模型路径按档分叉：`1.21.4+` / `1.21.11` / `26.1` 走 `assets/<mod>/items/`（Client Items），早期走 `models/item/`；另有时代上界哨兵（`eraUpperBoundError`），编造版本直接拒。 |
-| `generate_lang` | en_us + zh_cn lang JSON 骨架。**必填** `modId` / `entries` / `version`；骨架不随 pack_format 变。**空 `entries` 不静默（S6-③）**：仍 `ok:true`，但响应带披露 warning + 机读 `emptyEntries:true` ⇒ 那是空骨架，不是成品。 |
-| `generate_network_packet` | 网络包（C2S / S2C）骨架，按平台与版本给注册与收发样板。**必填** `modId` / `packetName` / `platform`；`version` 可选，但版本差异（payload vs `SimpleChannel`）只有传了才按档出样板。 |
-| `generate_capability` | Capability / DataAttachment 骨架。**必填** `modId` / `name` / `platform` / `version`。forge 1.20.1（及 1.18.2–1.20.4）Capability；neoforge 1.20.1 同 Capability 形态、1.20.4+ Data Attachment；fabric/quilt → error 改口 CCA。 |
-| `generate_config` | 配置骨架。**必填** `modId` / `loader` / `version`，禁止默认 forge。neoforge 1.21+/26.1/1.20.4/1.20.6 用 ModConfigSpec；1.20.1 用 ForgeConfigSpec（Forge 兼容）；forge 侧只覆盖 ForgeConfigSpec 时代（1.13+，已核实 1.20.1；1.12.2 的 `Configuration` 不出）；fabric/quilt 吐 Cloth Config 最小骨架并 warning 声明依赖（不是改口 mc-config）。fabric/quilt 的**默认永远是 Cloth**；YACL 只作**显式 opt-in**（`library` 参数已实现：枚举 `cloth \| yacl`，默认 `cloth`，不传即 Cloth；禁止改默认）。**传 `library=yacl` 拿到的是结构壳**：除类声明与已核实成员名外全是 `// TODO(未核实)`，用户必须另外对自己的 yacl jar 跑 `ingest_loader_api` 才能编译。Cloth / YACL 等**第三方配置库不是 loader API**：要用其方法名，必须先由用户自备 jar 走 `ingest_loader_api` 入库（默认 dryRun，只写 `$MC_SKILL_CACHE` overlay），未入库 → `query_loader_api` 只回 `found:false`，只能留 `// TODO(未核实)`。 |
-| `generate_entity_renderer` | 实体渲染器骨架。**必填** `modId` / `entityName` / `platform` / `version`；fabric/quilt 直接 error。 |
-| `generate_worldgen` | 世界生成 JSON 骨架。**必填** `modId` / `featureName` / `platform` / `version`，且有**两端版本哨兵**：1.x 只收 1.18.2–1.21.x、26.x 只收本仓核到的 26.1.x（上界常量 `WORLDGEN_MAX_MINOR_1X` / `MC_MAX_MINOR_26X`；编造版本号如 `1.99.9`、越界代如 `26.2` 一律拒绝并点名抬哨兵出口，不默默生成）；`platform=forge` × 26.x 直接拒绝（Forge 无 26.x）。forge / neoforge 的 feature JSON；fabric / quilt 仅 `configured_feature` / `placed_feature`（禁止 forge `biome_modifier`）。无模板时 `errors` 列出支持档。 |
-| `localize_mod` | 汉化：自有模组 `diff` / `draft_zh`，或第三方 jar `extract` / `pack_draft`。无机器翻译，未填项标 `needsTranslation`；无 `en_us` 时可回退其它语言作源。 |
-| `generate_playtest_driver` | 游玩自测骨架（**必填** `platform` / `version`）：`driverMode` 默认 `external_bridge`（桥动作序列 + 后置条件 + 证据约定）；`in_jvm_player_agent` 在 **`PLAYTEST_VERIFIED_TIER` 列出的档**（唯一真源；正文不数档，档位列表以生成器现读为准）出**真执行器**（意图菜单 + 邮箱消费 + 类型化后置条件 + 逐意图预算），表外档只出契约 + 结构壳。不装桥、不跑游戏。 |
-| `generate_paper_plugin` | 生成 Paper 插件工程骨架 —— **服务端面，独立于模组面**（载体 `gradlew runServer` 而非 `runClient`；API 是 Bukkit/Paper 抽象层而非 `net.minecraft.*`；生命周期 `plugin.yml`+`onEnable` 而非 `@Mod`+事件总线；逐档 javap 改写表对本面**零适用**）。**只吐文本**、默认 dry-run，落盘由 `write=true` 控制 —— **不写仓库、不建平台树、不进任何模组面 scaffold 门**。**边界**：`paperApiVersion` 不给 ⇒ 生成一个会在依赖解析期**显式报错**的占位符（不静默取 `latest`）；`plugin.yml` 的 `api-version` 默认 `TODO-未核实`（写错会导致加载期拒绝）；**不产出二进制**（gradle wrapper jar 须自备）；证据等级 = **结构壳**，未构建未运行。**非法输入**：`pluginName` 不是合法 Java 标识符、`packageName` 不是合法 Java 包名 ⇒ 直接拒。 |
-| `generate_playtest_server_driver` | 生成**服务端面**（Paper/Bukkit）游玩自测驱动（**必填** `evidenceDir`）—— **用法（最小闭环 / plan verb / 证据契约 / 判据范式 / 无人值守配方 / 起实例必备配置 / BOM 坑）见 `AGENTS.md` 的「服务端面的自动测试 loop 怎么用」**。⚠ 另注：与客户端 driver **证据契约逐字复用**（`state.json` / `exit-code.txt` **仅 0\|1** / `qa.log` / `rounds.jsonl` / `plan.txt` 同名同目录 ⇒ 判读侧 `inspect_playtest_evidence` 与 `inspect_playtest_multi` **零改动**）；**执行面另造**：服务端没有客户端 ⇒ `move`/`goto`/`break`
+| `validate_datapack_json`                               | recipe / loot_table / advancement / tag 精简 JSON 校验（1.21+ recipe `result` 可为对象；不是完整 pack_format schema）。                  | 校验类：**精简 schema ⇒ 通过 ≠ 完整 pack_format 合规*

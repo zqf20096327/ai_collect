@@ -41,9 +41,9 @@
 
 ## 先看这 12 张图
 
-### RAG 三阶段原理与失败场景
+### RAG 三个阶段分别做什么？
 
-<img src="images/rag-q0630.svg" alt="RAG 三阶段原理与失败场景 概念图" width="720">
+<img src="images/rag-q0630.svg" alt="RAG 三个阶段分别做什么？ 概念图" width="720">
 
 > RAG 离线完成清洗、分块、向量化与索引，在线依次检索、重排、组装上下文并生成带依据的回答。
 
@@ -51,9 +51,9 @@
 
 ---
 
-### Agent 系统实现流程与核心组件
+### Agent 系统的实现流程是什么？
 
-<img src="images/rag-q0513.svg" alt="Agent 系统实现流程与核心组件 概念图" width="720">
+<img src="images/rag-q0513.svg" alt="Agent 系统的实现流程是什么？ 概念图" width="720">
 
 > Agent 以感知、规划、工具执行和记忆组成反馈闭环，并通过停止条件、失败处理、权限与观测控制循环。
 
@@ -61,9 +61,9 @@
 
 ---
 
-### RAG 错误根源怎么定位?
+### RAG 错误根源怎么定位？
 
-<img src="images/rag-q0142.svg" alt="RAG 错误根源怎么定位? 概念图" width="720">
+<img src="images/rag-q0142.svg" alt="RAG 错误根源怎么定位？ 概念图" width="720">
 
 > 用黄金文档替换、检索消融和证据对齐可隔离变量，结合 Recall、相关性与忠实度定位检索或生成故障。
 
@@ -71,9 +71,9 @@
 
 ---
 
-### 混合检索怎么提升 RAG 召回?
+### 混合检索怎么提升 RAG 召回？
 
-<img src="images/rag-q0052.svg" alt="混合检索怎么提升 RAG 召回? 概念图" width="720">
+<img src="images/rag-q0052.svg" alt="混合检索怎么提升 RAG 召回？ 概念图" width="720">
 
 > 混合检索利用BM25词面匹配与稠密语义召回的互补性，并通过名次融合、校准或重排合并结果。
 
@@ -81,9 +81,9 @@
 
 ---
 
-### Reranker 训练数据怎么构造?
+### Reranker 训练数据怎么构造？
 
-<img src="images/rag-q0117.svg" alt="Reranker 训练数据怎么构造? 概念图" width="720">
+<img src="images/rag-q0117.svg" alt="Reranker 训练数据怎么构造？ 概念图" width="720">
 
 > Reranker 数据应包含真实相关正样本、线上召回分布中的难负样本和适量易负样本，并持续质检回流。
 
@@ -91,9 +91,9 @@
 
 ---
 
-### 怎么让模型稳定输出 JSON?
+### 怎么让模型稳定输出 JSON？
 
-<img src="images/rag-q0340.svg" alt="怎么让模型稳定输出 JSON? 概念图" width="720">
+<img src="images/rag-q0340.svg" alt="怎么让模型稳定输出 JSON？ 概念图" width="720">
 
 > 稳定结构化输出应优先使用严格 Schema 或工具协议，再做解析校验、错误回灌、有限重试与失败降级。
 
@@ -101,9 +101,9 @@
 
 ---
 
-### Flash Attention 原理怎么理解?
+### Flash Attention 原理怎么理解？
 
-<img src="images/sys-flash-attn-q0002.svg" alt="Flash Attention 原理怎么理解? 概念图" width="720">
+<img src="images/sys-flash-attn-q0002.svg" alt="Flash Attention 原理怎么理解？ 概念图" width="720">
 
 > FlashAttention 分块计算 Q、K、V 并用在线 softmax 累积，不物化完整注意力矩阵，从而减少 HBM I/O。
 
@@ -111,9 +111,9 @@
 
 ---
 
-### LoRA 低秩分解 vs 全量微调怎么选?
+### LoRA 为什么能高效微调大模型？
 
-<img src="images/train-q0205.svg" alt="LoRA 低秩分解 vs 全量微调怎么选? 概念图" width="720">
+<img src="images/train-q0205.svg" alt="LoRA 为什么能高效微调大模型？ 概念图" width="720">
 
 > LoRA 冻结原权重，将增量写成缩放后的低秩乘积 BA，只训练 A、B，从而显著降低可训练参数和优化器状态。
 
@@ -141,9 +141,9 @@
 
 ---
 
-### Chunking 策略怎么选?
+### Chunking 策略怎么选？
 
-<img src="images/rag-q0083.svg" alt="Chunking 策略怎么选? 概念图" width="720">
+<img src="images/rag-q0083.svg" alt="Chunking 策略怎么选？ 概念图" width="720">
 
 > 分块需在语义完整、检索噪声、召回覆盖和存储成本间权衡，并依据文档结构与查询类型在评测集上选参。
 
@@ -151,9 +151,9 @@
 
 ---
 
-### DPO vs PPO 怎么选?
+### DPO vs PPO 怎么选？
 
-<img src="images/rl-q0076.svg" alt="DPO vs PPO 怎么选? 概念图" width="720">
+<img src="images/rl-q0076.svg" alt="DPO vs PPO 怎么选？ 概念图" width="720">
 
 > PPO 依赖在线 rollout、奖励与价值估计闭环，DPO 直接学习离线偏好对，工程链路更短但适用反馈不同。
 

@@ -287,3 +287,6 @@ One identity format, one ledger format, every chamber linked:
 - [CETI home](https://ceti.darknet.ca/) · [ceti-node page](https://ceti.darknet.ca/ceti-node/)
 
 An identity.dat or a signed chain from any chamber verifies in the others.
+* **HiveMind // SEAR** — portable EMU memory and signed build receipts, Chamber EMU: [repo](https://github.com/virtuehearts/HiveMind) · [Labs](https://labs.darknet.ca/)
+
+One `identity.dat` data cassette loads in every chamber — JSON, raw or hex — and every chamber derives both names for the key (`node-…`/`NODE-…` and `jn1…`/`CETI-…`) plus the same Bitcoin address. Proven 2026-12-17: 30 cross-chamber checks, signatures cross-verify between Python and JS.

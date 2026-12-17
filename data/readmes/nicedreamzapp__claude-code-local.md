@@ -18,8 +18,8 @@ That's the Mac and Linux install. Windows is [one PowerShell line](#-on-linux-or
 
 <!-- live-stats:start -->
 
-⭐ **3,900** stars across all my GitHub repos ([github.com/nicedreamzapp](https://github.com/nicedreamzapp)) · ⬇️ **93,977** downloads across all my Hugging Face models ([huggingface.co/divinetribe](https://huggingface.co/divinetribe))<br>
-This repo: ⭐ **3,664** stars · models on Hugging Face: [23 MLX builds at huggingface.co/divinetribe](https://huggingface.co/divinetribe) (⬇️ **80,337** of those downloads)
+⭐ **3,903** stars across all my GitHub repos ([github.com/nicedreamzapp](https://github.com/nicedreamzapp)) · ⬇️ **100,862** downloads across all my Hugging Face models ([huggingface.co/divinetribe](https://huggingface.co/divinetribe))<br>
+This repo: ⭐ **3,665** stars · models on Hugging Face: [23 MLX builds at huggingface.co/divinetribe](https://huggingface.co/divinetribe) (⬇️ **86,635** of those downloads)
 
 <!-- live-stats:end -->
 
@@ -548,6 +548,8 @@ This isn't the only way to run Claude Code against models you choose, and some o
 - **[claude-code-proxy](https://github.com/1rgs/claude-code-proxy)** translates Claude Code's requests to OpenAI-style APIs. Handy if your model already sits behind an OpenAI-compatible server.
 
 What this repo adds is an MLX-native server tuned for Apple Silicon and for the tool-call formats local models actually emit.
+
+Want the whole landscape? **[Awesome Local AI Coding](https://github.com/nicedreamzapp/awesome-local-ai-coding)** is our curated list of coding agents, editor extensions, runtimes and voice tools that all run on your own machine.
 
 ### 🌱 Built by the community
 

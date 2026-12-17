@@ -8,12 +8,28 @@
 
 <p align="center">
   <a href="https://github.com/h4lo-void/bageo-call/actions/workflows/ci.yml"><img src="https://github.com/h4lo-void/bageo-call/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/h4lo-void/bageo-call/releases/tag/v2.7.2"><img src="https://img.shields.io/badge/release-v2.7.2-brightgreen.svg" alt="Release v2.7.2"></a>
+  <a href="https://github.com/h4lo-void/bageo-call/releases/tag/v2.7.3"><img src="https://img.shields.io/badge/release-v2.7.3-brightgreen.svg" alt="Release v2.7.3"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-blue.svg" alt="License: AGPL-3.0-only"></a>
   <a href="COMMERCIAL_LICENSE.md"><img src="https://img.shields.io/badge/commercial-dual%20license-gold.svg" alt="Commercial license available"></a>
 </p>
 
 Bageo answers calls on your own number, and can place calls for you. Self-hosted and open source. You need a rooted Android phone with your SIM in it, and your own Gemini key. The name comes from the crested myna (八哥, bāgē), a bird that picks up how the people around it talk.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/images/readme/en-quick-card.webp" width="200" alt="Call card opened from the status bar chip"><br>Peek from the status bar</td>
+    <td align="center"><img src="docs/images/readme/en-live-call.webp" width="200" alt="Live call screen with the transcript"><br>Watch the call live</td>
+    <td align="center"><img src="docs/images/readme/en-incoming-ring.webp" width="200" alt="Incoming call with Decline, Let AI answer and Answer buttons"><br>Decline, let AI answer, or answer</td>
+    <td align="center"><img src="docs/images/readme/en-notifications.webp" width="200" alt="Notifications settings page"><br>Pick how you are told</td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/images/readme/en-live-call-landscape.webp" width="800" alt="Live call screen in landscape"><br>
+  Live call, landscape
+</p>
 
 ## What it does
 

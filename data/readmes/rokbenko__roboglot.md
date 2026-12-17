@@ -3,12 +3,12 @@
 <p align="center"><strong>Talk to your robots. Let them talk to each other.</strong><br>
 <sub>Roboglot is the communication layer between people and robots, and between robots themselves.</sub></p>
 
-<p align="center">Say what you want in your own words, from a terminal, a page or Claude, and an LLM flies the robot, one skill at a time, inside rules you set. Give a team one goal and its robots divide the work. Robots that have never met check each other's passports before they talk.</p>
+<p align="center">Say what you want in your own words, from a terminal or Claude, and an LLM flies the robot, one skill at a time, inside rules you set. Give a team one goal and its robots divide the work. Robots that have never met check each other's passports before they talk.</p>
 
 <p align="center">
   <a href="https://github.com/rokbenko/roboglot/actions/workflows/ci.yml"><img src="https://github.com/rokbenko/roboglot/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://pypi.org/project/roboglot/"><img src="https://img.shields.io/pypi/v/roboglot?color=f5c518&label=PyPI&cacheSeconds=3600" alt="PyPI"></a>
-  <a href="https://pypi.org/project/roboglot/"><img src="https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python 3.11+"></a>
+  <a href="https://pypi.org/project/roboglot/"><img src="https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&logoColor=white" alt="Python 3.12+"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="Apache 2.0"></a>
   <a href="docs/guides/mcp.md"><img src="https://img.shields.io/badge/MCP-ready-8A2BE2" alt="MCP ready"></a>
   <a href="docs/adapters/status.md"><img src="https://img.shields.io/badge/robots-8%20adapters%2C%201%20on%20hardware%2C%2012%20described-f5c518" alt="robots: 8 adapters, 1 on hardware, 12 described"></a>
@@ -65,7 +65,7 @@ The whole run at ten times speed, filmed on a phone. It opens on the command goi
 - **Talk to one robot.** Give it a goal like *"find the ball and kick it"*. An LLM picks one of the robot's own skills, its **verbs**, Roboglot runs it, looks at the camera and asks again, until the job is done or clearly impossible.
 - **Talk to a team.** Give the same goal to several robots. Each gets an LLM of its own, and they divide the work by telling each other what they are going to do ([Team mode](#team-mode)).
 - **Let robots meet.** A robot can carry a passport signed by its owner. Two that have never met check each other's, and then they may talk ([Robot Passport](#robot-passport)).
-- **Stay in charge.** A goal can come from a chat, the page, a command line or a `.glot` task file. Whichever way it comes, Roboglot holds the pilot, the LLM that flies the robot, to a contract it cannot talk its way out of: which skills are allowed, how many steps, when a human must say yes, when to abort.
+- **Stay in charge.** A goal can come from a chat, a command line or a `.glot` task file. Whichever way it comes, Roboglot holds the pilot, the LLM that flies the robot, to a contract it cannot talk its way out of: which skills are allowed, how many steps, when a human must say yes, when to abort.
 - **Bring any LLM.** Claude, OpenAI, Gemini, Grok, Mistral, DeepSeek, Cohere, Qwen, Kimi, GLM and Meta work over their APIs, and so do the LLMs OpenRouter routes to, behind one key of its own. Open source LLMs work on your own machine through Ollama, vLLM, llama.cpp or LM Studio, with no key ([Which models work](#which-models-work)).
 - **Know every robot by its name.** Each kind of robot joins through an adapter, which declares what the body is and what it can do, as a manifest. You register yours once, by name, with how to reach it, and every command after that takes the name.
 
@@ -93,7 +93,6 @@ The honest label for today is *LLM driven, goal directed control of one real arm
   * [What has run on a real robot, and what has not](#what-has-run-on-a-real-robot-and-what-has-not)
 - [Which models work](#which-models-work)
   * [Pilot LLMs](#pilot-llms)
-  * [Decision LLMs](#decision-llms)
   * [Learned policies and VLAs](#learned-policies-and-vlas)
 - [Status](#status)
 - [Installation](#installation)
@@ -102,7 +101,6 @@ The honest label for today is *LLM driven, goal directed control of one real arm
   * [The `.glot` file](#the-glot-file)
   * [Pilot it from Claude (MCP)](#pilot-it-from-claude-mcp)
   * [Drive it yourself](#drive-it-yourself)
-  * [From a browser or a phone](#from-a-browser-or-a-phone)
   * [What it remembers](#what-it-remembers)
 - [Safety](#safety)
 - [Connect any robot](#connect-any-robot)
@@ -139,7 +137,7 @@ The rest of the documentation is in [docs/](docs/), and [docs/README.md](docs/RE
 
 ## No robot yet? Try it in 60 seconds
 
-You need no robot and no key, only Python 3.11 or newer and [`uv`](https://docs.astral.sh/uv/). Here a Microduck, a 25 cm biped, is on lookout: it stands still, looks around and says what it can see. It is not the real duck but its **mock**, a stand-in:
+You need no robot and no key, only Python 3.12 or newer and [`uv`](https://docs.astral.sh/uv/). Here a Microduck, a 25 cm biped, is on lookout: it stands still, looks around and says what it can see. It is not the real duck but its **mock**, a stand-in:
 
 ```bash
 uvx --from "roboglot[microduck]" roboglot run microduck-lookout --llm fake
@@ -204,7 +202,7 @@ Either way you need the arm and its serial port, a USB webcam, and Python 3.12 o
 
 ### From the terminal
 
-1. **Install the arm and a pilot into one environment.** Pin the interpreter: on 3.11, and on 3.14 and newer, the `lerobot` extra brings no LeRobot, while the install still reports success.
+1. **Install the arm and a pilot into one environment.** Pin the interpreter: on 3.14 and newer the `lerobot` extra brings no LeRobot, while the install still reports success.
 
     ```bash
     uv venv --python 3.12
@@ -329,12 +327,6 @@ roboglot run --goal "draw what is in the picture" --robot arm-01 --image sketch.
 
 ```bash
 roboglot run --goal "draw what is in the picture" --robot arm-01 --image sketch.png --by-hand
-```
-
-**Put a decision LLM in front of the pilot.** It answers the turns that are a choice, and every joint angle is still the pilot's ([Decision LLMs](#decision-llms)). It changes none of the ten steps, and in `shadow` mode nothing about the run: the record says whether it is worth switching on for your bench.
-
-```bash
-roboglot run arm-grip-check --robot arm-01 --by-hand --decision-llm jev --decision-mode shadow
 ```
 
 **How much of this path an arm has walked.** The recording above took it without step 5, which existed and was not used, and step 6, which is newer, as `--by-hand` and `--image` are. Both steps were taken on the same arm on 2026-09-23, and it [could not reach its rest pose](#what-has-run-on-a-real-robot-and-what-has-not). Walk all ten and you are the second person down this path, so what differs on your bench is the part worth writing down.
@@ -554,7 +546,7 @@ The verbs the LLM can pick from are the robot's real, existing capabilities and 
 | Kind | Verbs | What they are |
 |---|---|---|
 | Core | `observe` `report_state` `stop` `say` `move` `go_to` `search_scan` `approach_and` `map` `mark_place` `forget_place` `go_to_place` | on any robot whose manifest satisfies their requirements (a camera, a twist intent, a sound intent). The last four name the spots a robot stood on, list them and walk back to them, on one whose connection says where it is: a Microduck and a rosbridge base by their own odometry, and the mocks of both ([docs/concepts/places.md](docs/concepts/places.md)) |
-| Microduck | `sit` `stand` `stand_up` `kick` `grab` `gaze` `quack` `watch` | one each per behaviour the robot ships with, each an *intent* the robot's own controllers execute. `watch` is Roboglot's own reflex, told below |
+| Microduck | `sit` `stand` `stand_up` `kick` `grab` `gaze` `quack` | one each per behaviour the robot ships with, each an *intent* the robot's own controllers execute |
 | LeRobot arm | `move_joints` `gripper` `place` `pick` `manipulate` | an SO-101 class arm. `pick` and `manipulate` are each one skill intent the arm's own learned policy executes, confirm gated, and there when a run names a policy server with `--policy-url` and always on the mock, which scripts its own. `manipulate` hands the policy one short subtask and never says the task is done |
 | rosbridge base | `introspect` | a wheeled base over ROS 2. It gets `move`, `stop` and `report_state`, plus `observe`, `go_to`, `search_scan` and `approach_and` once an image topic is configured. `introspect` asks the bridge what the body is: the topic list and the robot's own description, which is where its weight and its joint count come from |
 | Open Duck Mini v2 | `gaze` `express` `quack` | a 42 cm biped. No `sit`, no `kick`, no `stand_up`: its runtime has no such skill, so the verb does not exist rather than being refused |
@@ -564,8 +556,6 @@ The verbs the LLM can pick from are the robot's real, existing capabilities and 
 | Industrial arm on ROS 2 | `move_joints` | rehearsed only. `move_joints` sends one goal to every joint, at most at a tenth of each joint's rated speed at its fastest, and asks a person first every time. On `rosarm:mock` `--yes` may answer for them, and on `rosarm:ws` it does not. There is no gripper and no `pick`: Roboglot drives no tool, and it never powers, enables or un-brakes an arm ([docs/adapters/rosarm/README.md](docs/adapters/rosarm/README.md)) |
 | Aliases | `get_frame` `walk_to` `walk` | the 0.3 names of `observe`, `go_to` and `move`. They keep working in every `.glot` file, and the older starter files still spell `go_to` as `walk_to` |
 | Learned | *(none yet)* | [v2](#roadmap): policies registered like any other verb. The arm's `pick` and `manipulate` do run a learned policy, and they are the arm's own verbs rather than these ([docs/guides/policies.md](docs/guides/policies.md)) |
-
-**The Microduck's `watch`** moves the head alone. It keeps something you describe in view for up to 30 seconds, by asking a [decision LLM](#decision-llms) that can see where it is in each camera frame. Roboglot's own arithmetic turns the head, so the decision LLM says where the thing is and never how far to turn ([ADR-0054](docs/adr/0054-a-reflex-may-look-through-a-decision-llm.md)). It is there only on a run started with `--decision-llm openai --decision-frames`, and on a real duck only through mediad's `/frame` ([docs/adapters/microduck/README.md](docs/adapters/microduck/README.md#watch-a-head-that-keeps-something-in-view)).
 
 </details>
 
@@ -693,7 +683,7 @@ An SO-101 has run Roboglot on 8 days on record: 2026-09-15 on 0.9.0, 2026-09-23 
 - **The setup on 2026-09-15.** An SO-101 follower arm on a Windows 11 laptop, with Python 3.12.12, lerobot 0.6.1 and Roboglot 0.9.0. It was reached as `--robot lerobot:real --address COM3`, with no registered name. The camera was a USB webcam at `opencv://2`, 640x480.
 - **The extended poses** it held were at `shoulder_lift` -39 and `elbow_flex` 24 to 30.
 - **Two aborts that day.** One dry run aborted on a single heartbeat `TimeoutError` that never came back. Another aborted because the pilot answered `uncertain` and the human said no.
-- **The 26 runs on 2026-09-23** were on Roboglot 0.12.0. Of these, 23 ran ten task files written for that afternoon, which now sit among the 246 in [docs/examples/lerobot/](docs/examples/lerobot/README.md). The other three were goals typed on the line.
+- **The 26 runs on 2026-09-23** were on Roboglot 0.12.0. Of these, 23 ran ten task files written for that afternoon, which now sit among the 242 in [docs/examples/lerobot/](docs/examples/lerobot/README.md). The other three were goals typed on the line.
 - **What the fold past the travel did that day.** Runs aborted before their first LLM call, every run that got to its end kept torque on, and the stop at the end of a run hauled the folded shoulder up out of its fold. The power switch was the only way to put down an arm a run had left holding itself up ([ADR-0045](docs/adr/0045-a-rest-pose-the-calibration-cannot-reach.md), [The torque rule](docs/adapters/lerobot/README.md#the-torque-rule)).
 
 </details>
@@ -720,23 +710,21 @@ An SO-101 has run Roboglot on 8 days on record: 2026-09-15 on 0.9.0, 2026-09-23 
 
 ## Which models work
 
-Twelve cloud vendors work over their APIs, and LLMs work on your own machine too. A run has up to three models in it, and only the first is required:
+Twelve cloud vendors work over their APIs, and LLMs work on your own machine too. A run has up to two models in it, and only the first is required:
 
 - **A pilot LLM** plans, calls the robot's verbs and judges the result. Two have flown a real robot, both OpenAI's and both on the SO-101 arm.
-- **A decision LLM**, optional, sits in front of the pilot and answers the turns that are a choice. None has answered a real robot.
 - **A learned policy**, on the SO-101 arm only, drives the arm for one short segment at a time. None has driven the real arm.
 
-`roboglot list-models` prints every pilot LLM Roboglot knows, and with `--kind decision` or `--kind policy` the other two. [docs/models/](docs/models/README.md) has the same rows, what each one needs and who makes it, rendered from the code that decides what Roboglot takes.
+`roboglot list-models` prints every pilot LLM Roboglot knows, and with `--kind policy` the policy types. [docs/models/](docs/models/README.md) has the same rows, what each one needs and who makes it, rendered from the code that decides what Roboglot takes.
 
 <details>
-<summary>The three side by side, and how far each has got</summary>
+<summary>The two side by side, and how far each has got</summary>
 
-<!-- generated: readme-roles, by scripts/models_docs.py from the three catalogues and ARM_BENCH. Change a row there and run the script, not this table. -->
+<!-- generated: readme-roles, by scripts/models_docs.py from the two catalogues and ARM_BENCH. Change a row there and run the script, not this table. -->
 
 | Role | Named with | What it does | What Roboglot names | How far it has got |
 |---|---|---|---|---|
 | **Pilot LLM**, required | `--llm VENDOR[:LLM]` | reads the robot's manifest, plans, calls its verbs one turn at a time and judges the result | 122 LLM ids from twelve cloud vendors, more through OpenRouter, and any LLM your own Ollama, vLLM, llama.cpp or LM Studio serves | 🤖 two LLMs have flown the SO-101 arm, `openai:gpt-6-astra` first on 2026-09-15 and `openai:gpt-6-sol` first on 2026-09-23. No OpenRouter LLM has answered a real Roboglot request |
-| **Decision LLM**, optional | `--decision-llm NAME[:LLM]` | answers the turns that are a choice among calls the body already has, with a probability, and writes nothing | seven decision LLMs, hosted or your own | 🧪 stand-ins only. None has answered a real robot |
 | **Learned policy**, the SO-101 arm only | `--policy-url`, to `roboglot policy serve` or to an endpoint as `hf:NAME` | drives the arm for one `manipulate` or `pick` segment, at the arm's rate, with every goal held to its travel | six LeRobot policy types from the Hub, five of them VLAs: ACT, SmolVLA, Pi0.5, Pi0, X-VLA and GR00T N1.7 | 🧪 a trained ACT from the Hub has answered Roboglot's own client from a laptop's CPU, and none has driven the real arm |
 
 <!-- end generated: readme-roles -->
@@ -794,21 +782,6 @@ Every row above runs on the Microduck's mock, because `roboglot[microduck]` is t
 
 Local setup, tool calling flags per server and what to expect from small LLMs: [docs/guides/local-llms.md](docs/guides/local-llms.md).
 
-### Decision LLMs
-
-An LLM is the pilot on every run but a scripted one. `--decision-llm` puts a second kind of LLM in front of it, off unless you name one. Try one in shadow first, where it is asked every turn and changes nothing, and the run's record says what it would have answered:
-
-```bash
-roboglot run arm-grip-check --robot lerobot:mock --llm openai --decision-llm jev --decision-mode shadow
-```
-
-- **What it does.** It writes no text. It scores a fixed set of options against a state and returns one, with a probability for each. So with `--decision-mode on` it answers the turns that are a choice among calls the robot already has, and can no more write a joint angle than a thermometer can. Every pose, every sentence and every feasibility verdict stays the pilot's, and it cannot end a run. It is sent text only, unless a run passes `--decision-frames`.
-- **It is not a pilot LLM** and cannot pilot a robot on its own, so it is not in the pilots' table and `--llm` does not take one.
-- **Which there are.** Seven. `jev`, TypeSafe's, was the first, and it and `openai`, OpenAI's Decisions API, are hosted by their makers. `kev`, `openjev` and `opendecision` are open servers you run yourself, `local` is any other server that speaks the same wire format, and `laya` is a checkpoint loaded into Roboglot's own process.
-- **How far it has got.** It is new. Roboglot's client for it is tested against a stub, and has never run against any decision LLM's real API or checkpoint, hosted or self-hosted, nor on hardware. Of the four confidence floors it gates on, two are numbers TypeSafe publish and two are Roboglot's own, all four shaped around Jev and inherited unmeasured by every other one.
-
-Each has a page of its own ([docs/guides/decision-llms/README.md](docs/guides/decision-llms/README.md)), and each one's key, extra, address and rate are in [docs/models/decision-llms.md](docs/models/decision-llms.md).
-
 ### Learned policies and VLAs
 
 On the SO-101 arm a learned policy from Hugging Face's Hub can drive one short segment at a time. A VLA is a policy that is told the subtask in words. Roboglot's own policy server, `roboglot policy serve`, runs it in a process of its own and never in the one that owns the arm's serial bus. That is on the laptop, on a GPU you rent and tunnel to, or on a Hugging Face Inference Endpoint, a GPU that Roboglot starts for you and Hugging Face bills by the hour.
@@ -835,7 +808,7 @@ What each family needs, its licence, where it runs and what is not served and wh
 
 ## Status
 
-Version 0.35, one real arm and mocks for the rest. No team, no learned policy and no decision LLM has run on hardware, no local LLM on this project's machine, and nothing of Robot Passport on a Jetson. In the table ✅ says what is built and tested, and 🧪 how much has met the real thing.
+Version 0.37, one real arm and mocks for the rest. No team and no learned policy has run on hardware, no local LLM on this project's machine, and nothing of Robot Passport on a Jetson. In the table ✅ says what is built and tested, and 🧪 how much has met the real thing.
 
 <details>
 <summary>Every piece, and how far each has actually been exercised</summary>
@@ -844,8 +817,7 @@ Version 0.35, one real arm and mocks for the rest. No team, no learned policy an
 |---|---|
 | Manifests and core verbs (`roboglot list-adapters`, `roboglot list-verbs --robot`) | ✅ eight adapters, twelve core verbs that appear only where the manifest meets their requirements, speed limits from the manifest, `manifest.schema.json` generated and drift tested |
 | MCP server (`roboglot serve-mcp`) | ✅ for Claude Code and Claude Desktop, its nine `robot_*` tools tested in process against the mocks, no Claude Desktop session on record |
-| Driving by hand (`roboglot drive`) | ✅ tested offline against the mock Microduck, the scripted pilot and stand-ins for a decision LLM. 🧪 one session has driven a real robot from a keyboard, the SO-101 in [E186](docs/examples/lerobot/e186/README.md), and no real decision LLM has answered its question ([docs/guides/drive.md](docs/guides/drive.md)) |
-| The page (`roboglot ui`, `roboglot[ui]`) | ✅ its screens driven by Streamlit's own test harness in CI's `ui` job, which also starts `roboglot ui` and waits for its health check to answer, and the guide's screenshots are real runs with the scripted pilot. 🧪 never tried from a phone: at a phone's width it has been seen only in a headless browser ([docs/guides/web-ui.md](docs/guides/web-ui.md)) |
+| Driving by hand (`roboglot drive`) | ✅ tested offline against the mock Microduck and the scripted pilot. 🧪 one session has driven a real robot from a keyboard, the SO-101 in [E186](docs/examples/lerobot/e186/README.md) ([docs/guides/drive.md](docs/guides/drive.md)) |
 | Memory between runs (`roboglot memory`, `remember`) | ✅ tested end to end offline. 🧪 the `remember` tool exercised by one cloud LLM on a real robot, `gpt-6-astra` on 2026-09-15 ([What happened in that run](#what-happened-in-that-run), [docs/guides/memory.md](docs/guides/memory.md)) |
 | Places (`mark_place`, `map`, `forget_place`, `go_to_place`, `roboglot map`, `roboglot places`) | ✅ against the Microduck mock's scripted pose, against a stand-in for a rosbridge base, and from the command line on `rosbridge:mock`. 🧪 Roboglot's `mapd` client has met only a stand-in, never `mapd`, the real duck's own mapper, which Roboglot read on a branch before robotd's releases had it (UNVERIFIED), and no real robot has walked back to a place ([docs/concepts/places.md](docs/concepts/places.md)) |
 | Providers: twelve cloud vendors, fake | ✅ tested offline against stubbed SDK clients, with one hand curated catalogue of 122 LLM ids (`roboglot list-models`). 🧪 two of those LLMs have driven a real robot, the SO-101 arm: OpenAI's `gpt-6-astra` and `gpt-6-sol`. No OpenRouter LLM has answered a real Roboglot request: its chat requests have only reached a stand-in on 127.0.0.1, through the real `openai` SDK |
@@ -855,10 +827,8 @@ Version 0.35, one real arm and mocks for the rest. No team, no learned policy an
 | LAN discovery (`roboglot discover`, `roboglot announce`, `roboglot[lan]`) | ✅ record format and both commands on fakes in the suite, 🧪 real zeroconf exercised once on one machine, never between two ([docs/guides/lan.md](docs/guides/lan.md)) |
 | MQTT team bus (`MqttBus`, library only) | ✅ its one message kind, `TALK`, and a whole `team-hello` run on a fake broker, 🧪 exercised once between two nodes through a local broker on one machine, never a team across machines ([docs/guides/lan.md](docs/guides/lan.md)) |
 | Robot Passport on a robot's own computer (`roboglot onboard`, `roboglot[onboard]`, `roboglot passport check`) | ✅ built for an NVIDIA Jetson and tested on the `sim` board, where two simulated robots on one laptop meet over a simulated air in `roboglot onboard demo`. 🧪 nothing of it has run on a Jetson, over a real Bluetooth radio or between two machines ([docs/passport/roadmap.md](docs/passport/roadmap.md)) |
-| Discrete stepper (`--decision-llm`, `roboglot[decision]`, `roboglot[laya]`) | ✅ tested offline against a stub SDK, and `--decision-frames` against a stand-in for OpenAI's API, with the classification of every verb of every shipped body frozen in a test. 🧪 never run against a decision LLM's real API and never on hardware ([Decision LLMs](#decision-llms)) |
 | A learned policy as the arm's executor (`manipulate`, `roboglot policy serve`, `roboglot[lerobot-vla]`) | ✅ the policy loop, the server and its protocol, the checks the arm makes before any torque and `--controller vla`, tested against a fake arm with scripted policies. A trained ACT from the Hub, served on a laptop's CPU, answered Roboglot's own client under `serve-mcp` on 2026-09-28 and under OpenAI's `gpt-6-sol` in a `roboglot run --goal` on 2026-09-29. 🧪 `--controller vla` and its judge prompt have never run with a trained checkpoint, and no policy has driven the arm ([docs/guides/policies.md](docs/guides/policies.md)) |
 | Playing a part (`--play`, `play: true` at `glot: 4`) | ✅ one section in the system prompt, built from the body, the run's verbs and its memory and never from the task's words. Tests hold the prompt to the plain one plus that section on every shipped body, and cover the record, the header and the refusals. 🧪 118 of the arm's example files play it, and no played run has run on the arm or asked a paid LLM yet ([docs/guides/play.md](docs/guides/play.md)) |
-| Head reflex (`watch`, on a Microduck) | ✅ tested offline: the head closes on the ball over a mock whose camera draws it where the head points, with a fake that finds it in each JPEG it is handed, through Roboglot's own client for OpenAI's Decisions API on a fake of its SDK. Every way a call can end has a test. 🧪 never run against OpenAI, so how long a look takes and what it costs are unmeasured, and never on a duck, whose head numbers are starting values until one is measured ([docs/adapters/microduck/README.md](docs/adapters/microduck/README.md#watch-a-head-that-keeps-something-in-view)) |
 | Learned verbs | 🗺️ v2, interface and docs only ([docs/concepts/learned-verbs.md](docs/concepts/learned-verbs.md)) |
 
 </details>
@@ -866,11 +836,10 @@ Version 0.35, one real arm and mocks for the rest. No team, no learned policy an
 <details>
 <summary>What the tests of driving by hand and of a learned policy cover</summary>
 
-- **Driving by hand.** The tests cover the exact and fast lanes, the presets on every shipped body, the brake, a newer command ending the one moving, and the keyboard through prompt_toolkit's own pipe input. Goals too: held to the session's contract, flown with run's flags and putting their questions to the person driving. The real session ran from PowerShell and no other shell. A VLA session has flown only the LeRobot mock's scripted policy.
+- **Driving by hand.** The tests cover the exact lane, the presets on every shipped body, the brake, a newer command ending the one moving, and the keyboard through prompt_toolkit's own pipe input. Goals too: held to the session's contract, flown with run's flags and putting their questions to the person driving. The real session ran from PowerShell and no other shell. A VLA session has flown only the LeRobot mock's scripted policy.
 - **A learned policy.** A CI job on Python 3.12 serves a tiny random ACT and a tiny random X-VLA through the real server to the real client. The trained ACT proves the plumbing and nothing about the task.
   * SmolVLA loaded on that laptop and took minutes a chunk on its CPU, so it wants a GPU.
   * pi05, pi0, GR00T N1.7 and a trained X-VLA have not run in the server, and FLUX 3 Action is not served at all.
-  * No real decision LLM has run beside a policy. One is shown `manipulate` and never takes it.
   * How fast the loop runs on the real bus while the same laptop infers is a number only a bench can give.
 
 </details>
@@ -881,7 +850,7 @@ Everything Roboglot assumes about each robot's API, and how sure we are: [docs/a
 
 ## Installation
 
-You need Python 3.11 or newer and [`uv`](https://docs.astral.sh/uv/), on Windows, macOS or Linux. No GPU needed: Roboglot's core touches none. A body and a brain are one install, here a Microduck and Claude:
+You need Python 3.12 or newer and [`uv`](https://docs.astral.sh/uv/), on Windows, macOS or Linux. No GPU needed: Roboglot's core touches none. A body and a brain are one install, here a Microduck and Claude:
 
 - **Into your environment:** `uv pip install "roboglot[microduck,anthropic]"`
 - **Or installing nothing:** `uvx --from "roboglot[microduck,anthropic]" roboglot run ...`
@@ -918,21 +887,19 @@ uv pip install "roboglot[microduck]"                     # then a body: or lerob
 uv pip install "roboglot[robots]"                        # or all eight at once, each with the SDK its real backend needs
 uv pip install "roboglot[microduck-camera]"              # the duck plus its WebRTC camera
 uv pip install "roboglot[lerobot-vla]"                   # the arm's policy server: LeRobot, torch and transformers, Python 3.12 or 3.13
-uv pip install "roboglot[ui]"                            # the page in a browser or on a phone, roboglot ui: Streamlit
 uv tool install "roboglot[onboard]"                      # on a robot's own computer: roboglot onboard, Robot Passport, with --python 3.12 on JetPack 6
 uv pip install "roboglot[anthropic]"                     # the brain: or openai, gemini, grok, mistral, deepseek, cohere, qwen, kimi, glm, meta, openrouter, all
 git clone https://github.com/rokbenko/roboglot && cd roboglot && uv sync   # contributors: the core and all eight adapters, editable
 ```
 
-**The arm needs Python 3.12 or 3.13,** because those are what LeRobot has a build for. `roboglot[lerobot]` installs on every Python Roboglot runs on, 3.11 to 3.15, and on the others it leaves you with `lerobot:mock`. The install output does not say so and `roboglot doctor` does. What works on which Python: [docs/faq.md](docs/faq.md#which-python-do-i-need).
+**The arm needs Python 3.12 or 3.13,** because those are what LeRobot has a build for. `roboglot[lerobot]` installs on every Python Roboglot runs on, 3.12 to 3.15, and on the others it leaves you with `lerobot:mock`. The install output does not say so and `roboglot doctor` does. What works on which Python: [docs/faq.md](docs/faq.md#which-python-do-i-need).
 
 <details>
-<summary>The other extras: the policy server, YOLO, LAN, decision LLMs, onboard</summary>
+<summary>The other extras: the policy server, YOLO, LAN, onboard</summary>
 
 - `roboglot[lerobot-vla]` belongs wherever the policy runs rather than in the process that drives the arm ([Learned policies and VLAs](#learned-policies-and-vlas)).
 - `roboglot[yolo]` is the other detector, and `roboglot[lan]` is LAN discovery.
-- `roboglot[decision]` is the System One client for an optional [decision LLM](#decision-llms), and `roboglot[laya]` is the one that runs in this process instead of behind a server. Neither is part of `roboglot[all]`, deliberately, because one nobody asked for should never be installed by asking for everything. `--decision-llm openai` needs neither, because its client is the `openai` SDK the pilot already uses.
-- `roboglot[onboard]` goes on a robot's own computer ([what it brings](#putting-a-passport-on-a-robot)), and on a laptop for the `sim` board and its demo. It is not part of `roboglot[all]` either.
+- `roboglot[onboard]` goes on a robot's own computer ([what it brings](#putting-a-passport-on-a-robot)), and on a laptop for the `sim` board and its demo. It is not part of `roboglot[all]`.
 
 </details>
 
@@ -970,7 +937,7 @@ uvx --from "roboglot[rosbridge]" roboglot run --goal "walk in a square" --robot 
 # the same goal with Claude
 uvx --from "roboglot[rosbridge,anthropic]" roboglot run --goal "walk in a square" --robot rosbridge:mock --llm anthropic
 
-# a task file (sixteen ship with the core, the starter table below lists them)
+# a task file (fifteen ship with the core, the starter table below lists them)
 uvx --from "roboglot[microduck]" roboglot run hello-world --llm fake
 ```
 
@@ -1002,16 +969,15 @@ Cloud or local, same command. [Pilot LLMs](#pilot-llms), in the section on model
 
 | Command | What it does |
 |---|---|
-| `roboglot run <task>` or `roboglot run --goal "..."` | Run a task. `--robot` picks the body (a spec or a registered name) and `--llm` the pilot as `VENDOR[:LLM]`. `--team` runs several at once, and `--dry-run` sends nothing. `--image`, `--by-hand` and `--decision-llm` are told in the [Quickstart](#from-the-terminal), `--play`, `--no-play`, `--policy-url`, `--accept-other-frame`, `--no-async-chunks` and `--controller` in [Configuration](#configuration), and `--price`, `--map-address` and the exit codes below this table. `roboglot run --help` has the rest, grouped |
+| `roboglot run <task>` or `roboglot run --goal "..."` | Run a task. `--robot` picks the body (a spec or a registered name) and `--llm` the pilot as `VENDOR[:LLM]`. `--team` runs several at once, and `--dry-run` sends nothing. `--image` and `--by-hand` are told in the [Quickstart](#from-the-terminal), `--play`, `--no-play`, `--policy-url`, `--accept-other-frame`, `--no-async-chunks` and `--controller` in [Configuration](#configuration), and `--price`, `--map-address` and the exit codes below this table. `roboglot run --help` has the rest, grouped |
 | `roboglot drive` | Drive one robot (`--robot`), one command at a time: a verb, a preset walk, or a goal for the pilot (`--llm`). `--map-address` works as on `run`. See [Drive it yourself](#drive-it-yourself) |
-| `roboglot ui` | A page in the browser for what `run` and `drive` do. `--bind 0.0.0.0` reaches it from a phone on the same Wi-Fi, and `--new-token` makes the token it asks for anew. Needs `roboglot[ui]`. See [From a browser or a phone](#from-a-browser-or-a-phone) |
 | `roboglot validate tasks/*.glot` | Check task files against the spec and a robot's manifest (`--robot`, a registered name or a spec, repeatable, `--robots` for a team, or the file's own `robots:` if it has one). Exits 1 with field level errors. `--json` prints one object per file and keeps the same exit code. See [The `.glot` file](#the-glot-file) |
 | `roboglot serve-mcp` | Expose a robot (`--robot <adapter>:<backend>` or a registered name), or a team of them with `--robots name=<adapter>:<backend>,...` or `--team NAME` for a stored one, as MCP tools over stdio. `--yes` allows confirm gated verbs but never a `dangerous` one. `--policy-url`, `--accept-other-frame`, `--no-async-chunks` and `--map-address` work as on `run`, and it refuses `--controller`, since over MCP the client is the pilot |
 | `roboglot policy list\|serve\|check\|endpoint` | A learned policy for the arm, in a process of its own, so no Roboglot command loads a checkpoint beside the arm's serial bus. `run --policy-url` points the arm at a server, and `--policy-url hf:NAME` at an endpoint. `endpoint up NAME --policy OWNER/NAME@REVISION` starts one on a GPU Hugging Face bills by the hour, and asks before it bills. Roboglot has never created one. See [docs/guides/policies.md](docs/guides/policies.md) |
 | `roboglot doctor` | Keys, extras, adapters, local LLM servers, and every upstream assumption on this machine, ending in one line saying whether anything can run here. `--robot` is for one robot's manifest, and `--address` asks a real robot what it is running. A registered name with an address stored connects without it. `--map-address` asks a real Microduck's map too. It exits 1 when nothing here can run or nothing answers at `--map-address`, so a setup script can branch on it, and `--json` is for a script too. Before it connects the LeRobot arm it warns that connecting takes torque off every motor for a moment, and it returns the arm to its rest pose if one is recorded |
 | `roboglot list-verbs` | The vocabulary with parameters and safety classes (`--robot` for another robot, `--json` for a script) |
 | `roboglot list-adapters` | The robot adapters this build knows, their backends and status (`--json` for a script) |
-| `roboglot list-models` | Every LLM this build knows for every cloud vendor, and `--llm NAME` prints one vendor. `--kind decision` lists the decision LLMs `--decision-llm` names instead, `--kind policy` the policy types `roboglot policy serve` serves and the ones it refuses with why, as `roboglot policy list` prints them, and `--kind all` the three, with `--kind pilot` the default. `--json` for a script, each row saying which kind it is |
+| `roboglot list-models` | Every LLM this build knows for every cloud vendor, and `--llm NAME` prints one vendor. `--kind policy` lists the policy types `roboglot policy serve` serves and the ones it refuses with why instead, as `roboglot policy list` prints them, and `--kind all` the two, with `--kind pilot` the default. `--json` for a script, each row saying which kind it is |
 | `roboglot discover` | The Roboglot robots answering on the LAN, and the [robot passports](#how-robots-find-each-other) beside them, browsed at once (zeroconf, needs `roboglot[lan]`). `--timeout` seconds to listen, `--json` one object per robot, a passport's carrying `"kind": "passport"`. See [docs/guides/lan.md](docs/guides/lan.md) |
 | `roboglot announce --robot <adapter>:<backend>` | Advertise a robot's identity on the LAN (a static manifest, no robot connection). `--name` sets the manifest id, `--for` seconds to stay announced, default until Ctrl+C |
 | `roboglot onboard` and `roboglot onboard sign\|status\|preflight\|show\|goal\|stop\|met\|pin\|forget\|serve\|demo\|uninstall` | Robot Passport on the robot's own computer. Bare, it is the wizard that makes the keys and signs the passport, and `--board jetson\|generic\|sim` names the computer. See [Putting a passport on a robot](#putting-a-passport-on-a-robot) and [Robot Passport in Roboglot](#robot-passport-in-roboglot) |
@@ -1046,4 +1012,70 @@ Cloud or local, same command. [Pilot LLMs](#pilot-llms), in the section on model
 - **`serve --policy scripted:NAME`** serves a scripted one that needs no torch. `scripted:hold` holds the arm where it is, and `scripted:sweep` swings its wrist.
 - **Either runs** on `127.0.0.1:9875` until Ctrl+C.
 - **`check`** asks a running server what it serves (`--policy-url`, with `--policy-token` or `ROBOGLOT_POLICY_TOKEN`), or serves `--policy` itself for the length of the check. A tiny random ACT and a tiny random X-VLA run through it in CI, and a trained ACT has on a laptop's CPU.
-- **`--bench`** on `check` streams synthetic observations at the policy's rate. It says the rate it achieved, the ticks with nothing to send and the ones skipped while it waited, the round trip, and the `--latency-s` to declare. That is r
+- **`--bench`** on `check` streams synthetic observations at the policy's rate. It says the rate it achieved, the ticks with nothing to send and the ones skipped while it waited, the round trip, and the `--latency-s` to declare. That is read at the 95th percentile of every step it timed, so bench again served with it.
+
+**`roboglot list-models`**
+
+- **A row** is the id `--llm` takes after the colon, a label, one of five statuses (`current`, `legacy`, `preview`, `specialised`, `open`) and notes. The notes mark each vendor's default, the OpenAI LLMs that need the Responses API, and the LLMs Roboglot sends text detections to rather than a frame.
+- **`--llm NAME`** reads a whole spec or a bare LLM id for its vendor too, so `--llm claude-opus-5` prints Anthropic's rows.
+- **Local presets** have no rows, because they take any id their server serves. **OpenRouter's rows** are the ones Roboglot carries, and `--llm openrouter:` [can name others](#configuration).
+
+</details>
+
+### Your robots, by name
+
+Register a robot once, and `--robot NAME` means the same thing in every command that takes a robot. A name also carries where an arm is left when a run ends, so this is the place to look when an arm will not let go.
+
+#### An arm that is holding itself up
+
+Torque is still on, because the arm is not at its [rest pose](#where-an-arm-rests), and a run lets go by itself only there. A run whose fold missed or was cut short can leave an arm like this, and so can a probe or a dry run of an arm away from its rest pose, which used to drop it. **Do not leave it holding.** Holding heats the servos, and a servo that reaches its cut-off goes slack without announcing it. To put it down:
+
+1. **Clear whatever is in the arm's way,** and run `roboglot robot release NAME`. It says what it is about to do, and asks before it connects (`--yes` skips only that question).
+2. **Support the arm before you say yes, and while it connects,** because connecting takes torque off every motor for a moment. An arm it then refuses, such as an uncalibrated one, drops before the message is printed.
+3. **Take your hands away when it says so,** in the 3 seconds it waits before it folds. It folds the arm to its rest pose, closes the gripper and lets go of it there. A Ctrl-C or `q` stops it.
+4. **If the fold misses,** it asks you to clear the arm's way and press Enter, and folds once more. If that gets there, it lets go there.
+5. **Only if that fold misses too** does it ask whether to take torque off where the arm stands. **Enter at that question drops the arm, so hold it first.** Anything but Enter at either question leaves torque on.
+
+It then reads torque back off every motor, and exits 1 unless every one of them reads off. The other way down is to hold the arm and cut its power.
+
+**An arm with no rest pose recorded** has nothing to fold to. Its one question, which says the arm will drop, comes before anything connects, so hold the arm before you answer it.
+
+**Only a person can ask for torque off.** No verb and no MCP tool can do it, and `--by-hand` does it at the rest pose and nowhere else ([ADR-0058](docs/adr/0058-letting-go-of-the-arm-means-putting-it-down-first.md)).
+
+#### Register a robot, and a team
+
+Reaching a real robot takes a spec, an address, a token and a camera URL, and retyping them on every command puts that token in your shell history. `roboglot robot add` keeps them instead: which body, where it is, its token and its cameras, the board it uses (`--host`), where an arm should be left when a run ends, and optionally the `--llm` that pilots it. A team is a named list of those entries, and `run` and `serve-mcp` take it as `--team NAME`.
+
+```bash
+roboglot robot add duck microduck:mock
+roboglot robot add arm lerobot:mock
+roboglot robot add scout open_duck:bridge --address tcp://10.0.0.5:9871 --token 8f2c...   # a real one, when you have it
+roboglot robot rest-pose arm                                   # fold the arm by hand first, then record where it rests
+roboglot robot list --probe                                    # who is actually answering
+roboglot team create pair --robot duck --robot arm
+roboglot run team-hello --team pair --llm fake          # one pilot per member, talking
+roboglot serve-mcp --team pair                                # the same team behind one MCP server
+```
+
+`--probe` connects to every registered robot at once, asks how it is, and closes again. **Hold an arm that is holding itself up before you probe it:** the connect takes torque off every motor for a moment, and gives no warning first.
+
+```
+robots (--robot NAME)
+┌───────┬──────────────────┬─────────────────────┬───────┬───────────────────────┐
+│ name  │ robot            │ address             │ teams │ reachable             │
+├───────┼──────────────────┼─────────────────────┼───────┼───────────────────────┤
+│ arm   │ lerobot:mock     │                     │ pair  │ ✓ ok                  │
+│ duck  │ microduck:mock   │                     │ pair  │ ✓ ok, battery 88%     │
+│ scout │ open_duck:bridge │ tcp://10.0.0.5:9871 │       │ ✗ timed out after 5 s │
+└───────┴──────────────────┴─────────────────────┴───────┴───────────────────────┘
+```
+
+A mock always answers. `scout` is a real robot's address with nothing at it, which is what a robot that is switched off looks like, and it makes the command exit 1 so a script can branch on it.
+
+The robots and the teams are two files under `~/.roboglot/`, and `--registry-dir` or `ROBOGLOT_REGISTRY_DIR` moves them. **Tokens are stored there in plain text.** What a name changes, and what happens when a team's member goes missing: [docs/guides/registry.md](docs/guides/registry.md).
+
+#### Where an arm rests
+
+`roboglot robot rest-pose` records the folded pose an arm is driven to at both ends of a run. An SO-101 has no brake, and LeRobot's `disconnect()` disables torque by its own default. Until 0.24 a clean close with no rest pose recorded asked for exactly that, so the arm dropped from wherever a run ended, and the next run started from there. Now a real arm with no rest pose is refused a run, a dry run and an MCP session before anything connects.
+
+An arm that is [holding itself up](#an-arm-that-is-holding-itself-up), as `roboglot doctor` can leave one with no rest pose, has to be let go of into y

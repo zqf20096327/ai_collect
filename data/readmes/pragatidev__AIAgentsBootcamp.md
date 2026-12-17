@@ -29,7 +29,7 @@ Use Python 3.13 from python.org's standalone installer; 3.11 and 3.12 also work,
 
 The DataFlow desk refuses when the knowledge base has nothing. It does not invent a policy. It does not write a refund until a named reviewer resumes the parked card.
 
-For labs that call a model, install Ollama and run `ollama pull qwen3:8b`. Models live in `config.py`. Never commit `.env`. Capstones: `labs/19_dataflow/starter`, `labs/19_research/starter`, `labs/19_talentflow/starter`.
+For labs that call a model, install Ollama and run `ollama pull qwen3:8b`. Models live in `config.py`. Never commit `.env`. Capstones: your fork with `CAPSTONE.md` (the spec and the run steps) and a `clone_bar.toml`, checked by `python scripts/clone_bar.py <your fork>`; this repo's own `clone_bar.toml` is the DataFlow desk's.
 `requirements-frameworks.txt` is an optional extra that no lab in this course needs, so skip it. If you want the other agent frameworks anyway, the steps are in that file (CrewAI and AutoGen get their own venv).
 
 ## Layout
@@ -51,7 +51,6 @@ evals/              one line that points to eval/harness.py
 exercises/          a starter for one coding exercise (an unknown order id)
 solutions/          the solution to that exercise
 prompts/            the DataFlow system prompt
-business/           a DataFlow offer and price, and TalentFlow versus a recruiting ATS
 career/             PM pages (spec, metrics, cost model) and a QA test plan for DataFlow
 docs/               CURRENCY.md: check that a model id is live before you use it
 ops/                tracing/runs/, where the DataFlow service writes its request log
@@ -64,3 +63,7 @@ conftest.py         keeps pytest out of the lab scripts
 The DataFlow knowledge desk, how to run it, its tests, design decisions and known limits: `dataflow/README.md`.
 
 First lab: `labs/00_03_setup_check.py`. Twins: `python scripts/make_twins.py`. License MIT.
+
+## Open the desk in your browser
+
+From the repo root, with Ollama running: `streamlit run dataflow/ui/streamlit_desk.py`, then open the address it prints. Ask a question and watch each step finish and the answer arrive with its sources. Ask for a refund and the page gives you a reference while a person reviews it. The reviewer opens the same address with `/review` on the end, types their name, and approves or rejects each parked refund; their name goes on the ledger row. Parked refunds live in `dataflow/data/screen_checkpoints.sqlite`; the page reads `DATAFLOW_CHECKPOINTER`, `DATAFLOW_SQLITE_PATH` and `DATAFLOW_PG_URL` the way the service door does, so the same settings share one store.

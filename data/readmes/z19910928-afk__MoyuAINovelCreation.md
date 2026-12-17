@@ -1,0 +1,205 @@
+<div align="center">
+
+<img src="desktop/assets/icon.png" width="80" height="80" alt="墨屿图标">
+
+# 墨屿 · Moyu
+
+### 写到 100 万字也不吃书的开源免费中文 AI 小说创作台
+
+<p>
+  <a href="https://github.com/z19910928-afk/MoyuAINovelCreation/releases/latest">
+    <img alt="最新版本 v0.1.13" src="https://img.shields.io/badge/最新版本-v0.1.13-0f766e?style=flat-square">
+  </a>
+  <img alt="支持系统 macOS 15+ / Windows 64" src="https://img.shields.io/badge/支持系统-macOS%2015%2B%20%7C%20Windows%2064-1e293b?style=flat-square">
+  <img alt="数据隐私 100% 本地存储" src="https://img.shields.io/badge/数据隐私-100%25%20本地存储-059669?style=flat-square">
+  <a href="LICENSE">
+    <img alt="MIT 免费开源" src="https://img.shields.io/badge/开源免费-MIT%20许可证-16a34a?style=flat-square">
+  </a>
+</p>
+
+<p>
+  <strong>⬇️ 免费下载 v0.1.13：</strong>
+  <a href="https://github.com/z19910928-afk/MoyuAINovelCreation/releases/download/v0.1.13/Moyu-0.1.13-mac-arm64.dmg"><strong>🍎 Mac Apple 芯片 (M1–M4)</strong></a> ·
+  <a href="https://github.com/z19910928-afk/MoyuAINovelCreation/releases/download/v0.1.13/Moyu-0.1.13-mac-x64.dmg"><strong>💻 Mac Intel</strong></a> ·
+  <a href="https://github.com/z19910928-afk/MoyuAINovelCreation/releases/download/v0.1.13/Moyu-0.1.13-win-x64.exe"><strong>🪟 Windows 64 位</strong></a> ·
+  <a href="https://github.com/z19910928-afk/MoyuAINovelCreation/releases/tag/v0.1.13">全部发布包</a>
+  <br>
+  <sub>不卖算力包、不按字数抽成 · 自带 DeepSeek / Claude / GPT / 千问 API 或零费用本机 Ollama · 装好后自动检查新版并一键升级</sub>
+</p>
+
+<p>
+  <a href="#为什么换掉普通聊天框">⚔️ 痛点对比</a> ·
+  <a href="#六大核心优势">✨ 核心优势</a> ·
+  <a href="#核心界面实拍">📸 界面实拍</a> ·
+  <a href="#三分钟零门槛开写">🚀 三分钟开写</a> ·
+  <a href="#数据隐私与源码运行">🔒 隐私与源码</a>
+</p>
+
+</div>
+
+<p align="center">
+  <img src="docs/images/readme-workspace.png" alt="墨屿宽敞三栏小说创作工作台与毒舌主编实时审稿" width="100%">
+  <br>
+  <sub><b>✍️ 宽敞三栏创作台</b> —— 顶栏 <code>🕸 记忆中枢</code> 随时呼出，中间宽敞写作与成稿，右侧毒舌主编实时打分把关</sub>
+</p>
+
+---
+
+## 为什么换掉普通聊天框
+
+| 用普通 AI 聊天框写长篇 | 用墨屿写长篇 |
+| :--- | :--- |
+| 写过 20 章就忘设定，死人复活、道具错乱 | **🕸 记忆中枢关系网 + 入稿前防吃书拦截 + 7 类逻辑体检**，长篇脉络全程在线 |
+| 书名文青没人点，开局慢热留不住读者 | **🍅 番茄 / 起点 / 晋江 / 七猫 / 飞卢爆款立项工坊**，按平台节奏一条龙建书 |
+| 满屏“嘴角勾起弧度”“空气仿佛凝固”的 AI 味 | **⚡ 8 套去 AI 味大师提示词 + 仿写你自己的代表作 + 24 类套话实时扫描** |
+| 想改三句话却被重写整章，复制粘贴到崩溃 | **划词 7 项定向精修 + A/B 双版 PK + 红绿逐条比稿采纳**，绝不擅自改原稿 |
+| 高价会员按字数抽成，还怕云端封号丢稿 | **MIT 免费开源 + 100% 本地硬盘存储 + 自动滚动备份**，自带便宜 API 或免费本地模型 |
+
+---
+
+## 六大核心优势
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🕸 记忆中枢：写到百章不吃书
+可视化全书关系星图 `⌘K` 一键呼出，写每章自动唤醒相关人物、势力与伏笔；核心设定钉为「常驻记忆」永不遗忘，入稿前自动拦截“死人复活”等低级吃书。
+
+</td>
+<td width="50%" valign="top">
+
+### 🍅 五大平台爆款立项
+内置 **番茄 / 起点 / 晋江 / 七猫 / 飞卢** 爆款公式与黄金三章节奏。一句话灵感即吐出 3 套差异化方案，确认后自动建齐总纲、分卷目录与人设卡。
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### ⚡ 8 套去 AI 味大师提示词
+覆盖番茄快爽、起点玄幻、规则悬疑、晋江拉扯、历史权谋等 8 大全链路方案与 12 枚写作积木；支持贴入代表作仿写你的笔风，实时洗掉 24 类机器套话。
+
+</td>
+<td width="50%" valign="top">
+
+### 🤖 4 智能体编辑部接力
+**设定管家核红线 → 策划总编出细纲 → 执笔作家正文区成稿 → 毒舌主编打分挑刺**。支持便宜模型写初稿、强模型把关，以及 2–5 章受控连写。
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### ✍️ 划词精修与人机共创
+正文选中任意句子即可 7 项定向精修或 A/B 双版 PK，红绿逐条对比确认后再写入正文，绝不擅自改稿；自带全屏禅模式、一键中文排版与网文投稿格式复制。
+
+</td>
+<td width="50%" valign="top">
+
+### 🛡️ 0 费用全书体检与百章维护
+零模型费秒扫时间线、人物关系与伏笔 7 大硬伤；自带节奏曲线与配角掉线提醒，支持旧书拆章抽卡、主角全书一键改名与 Word / TXT / EPUB 零门槛导出。
+
+</td>
+</tr>
+</table>
+
+---
+
+## 核心界面实拍
+
+### 🕸 记忆中枢：可视化全书关系星图
+> **看图重点**：主角、反派、盟友、势力、法宝与长线伏笔用彩色中文关系线直观串联；点任意节点即可编辑双链笔记或设为 AI 必读红线，写每章自动沿着关系网唤醒上下文。
+
+<p align="center">
+  <img src="docs/images/readme-memory-hub-graph.png" alt="墨屿记忆中枢：全书关系星图与彩色中文语义连线" width="100%">
+</p>
+
+### 🍅 五大网文平台爆款立项工坊
+> **看图重点**：选好目标发文平台与题材，一句话灵感直接生成 3 套带吸睛长书名与黄金三章冲突的立项方案，选定后一路自动建齐章节目录与核心人设卡。
+
+<p align="center">
+  <img src="docs/images/readme-book-wizard.png" alt="墨屿五大网文平台爆款立项工坊与3套爆款方向方案" width="100%">
+</p>
+
+### ⚡ 8 套去 AI 味大师提示词工坊
+> **看图重点**：8 套针对不同平台与题材深度调校的全链路写作方案一键切换，搭配 12 枚可拼装写作技法积木，彻底告别塑料机器腔。
+
+<p align="center">
+  <img src="docs/images/readme-prompt-workshop.png" alt="墨屿8套大师创作提示词工坊" width="100%">
+</p>
+
+---
+
+## 三分钟零门槛开写
+
+| 你的电脑 | 下载桌面安装包（开箱即用，装好后自动检查更新并一键升级） | 版本 |
+| :--- | :--- | :---: |
+| 🍎 **Mac · Apple 芯片（M1–M4，需 macOS 15+）** | [**立即下载 DMG 安装包**](https://github.com/z19910928-afk/MoyuAINovelCreation/releases/download/v0.1.13/Moyu-0.1.13-mac-arm64.dmg) | `v0.1.13` |
+| 💻 **Mac · Intel 芯片（需 macOS 15+）** | [**立即下载 DMG 安装包**](https://github.com/z19910928-afk/MoyuAINovelCreation/releases/download/v0.1.13/Moyu-0.1.13-mac-x64.dmg) | `v0.1.13` |
+| 🪟 **Windows · 64 位系统** | [**立即下载 EXE 安装程序**](https://github.com/z19910928-afk/MoyuAINovelCreation/releases/download/v0.1.13/Moyu-0.1.13-win-x64.exe) | `v0.1.13` |
+
+1. **安装打开**：Mac 双击 `.dmg` 将「墨屿」拖进 **「应用程序」文件夹** 运行；Windows 双击 `.exe` 安装（升级和卸载均保留你的全部小说数据）。
+2. **接上你的模型**：进入「⚙️ 模型连接」，支持 DeepSeek、Claude、OpenAI、通义千问、硅基流动或零费用本机 **Ollama**，自动拉取模型列表、测试通过即可开写。
+3. **开始创作**：点 **「✨ 一键开书向导」** 从零建书，或点 **「📥 导入书稿」** 把已有 TXT / MD / EPUB 自动拆章搬进来续写。
+
+> 💡 不接任何 AI 模型也能 100% 免费使用：禅模式码字、一键中文排版、记忆中枢关系星图、7 类逻辑体检、节奏曲线与 Word / TXT / EPUB 导出。
+
+<details>
+<summary><strong>第一次打开提示“无法验证开发者”或“未知发布者”？10 秒放行说明</strong></summary>
+
+墨屿为 MIT 免费开源软件，暂未购买昂贵的商业签名证书，首次打开时系统会做常规提醒：
+- **Mac（macOS 15+）**：先双击打开一次（点“好”/“完成”）→ 打开 **系统设置 → 隐私与安全性** → 滑到最下方点 **“仍要打开”** 输入开机密码即可。
+- **Windows**：若弹出 Windows 蓝色安全提醒窗口（“Windows 已保护你的电脑”），点击 **“更多信息” → “仍要运行”** 即可正常安装。
+
+</details>
+
+---
+
+## 数据隐私与源码运行
+
+- **断网可写、不怕封号**：全部书稿、历史版本与记忆库只存在你自己的电脑硬盘里（Mac：`~/Library/Application Support/Moyu/`，Windows：`%APPDATA%\Moyu\`），仅在你主动触发 AI 时发送当次所需上下文。
+- **密钥物理隔离**：API 密钥独立存放在本机私密目录，绝不写入任何导出稿件或备份压缩包。
+- **自动更新零丢稿**：桌面版启动后静默检查 GitHub 新版并核验安全指纹，点一下自动存稿升级并重启，原稿与滚动备份丝毫不动。
+
+<details>
+<summary><strong>💻 开发者：从源码启动与目录结构（需 Python 3.11）</strong></summary>
+
+```bash
+# macOS / Linux
+python3.11 -m venv .venv && source .venv/bin/activate
+python -m pip install -r requirements.txt && python server.py
+# 启动后访问 http://127.0.0.1:4173
+```
+
+```powershell
+# Windows PowerShell
+py -3.11 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe server.py
+```
+
+```text
+backend/   本机 SQLite 服务、记忆中枢双链图谱、多协议模型网关与一致性/提示词引擎
+frontend/  创作台、交互关系星图、多智能体编辑部与自动更新界面
+desktop/   Mac / Windows Electron 桌面壳、自动更新器与打包配置
+docs/      桌面安装指南、发布说明、一致性引擎文档与验收记录
+tests/     前后端契约测试、自动更新端到端测试与真实桌面冒烟回归
+```
+
+</details>
+
+<details>
+<summary><strong>📚 文档索引与诚实工程边界</strong></summary>
+
+- **文档直达**：[桌面安装与自动更新说明](docs/desktop-packaging.md) · [v0.1.13 发布说明](docs/releases/v0.1.13.md) · [更新记录](docs/CHANGELOG.md) · [使用与开发参考](docs/reference-guide.md) · [七类一致性引擎](docs/consistency-engine.md) · [贡献指南](CONTRIBUTING.md) · [安全说明](.github/SECURITY.md)
+- **诚实边界**：墨屿当前为单人本机技术预览版（不含多人协同或公网多租户）；三平台安装包自动验收均在隔离临时库与本机模拟服务下完成；3,000 字预算续写一次通过率基准（Q1）为 `7/9 = 77.8%`。故事的灵魂与每一次采纳决定始终属于作者本人。
+
+</details>
+
+---
+
+<p align="center">
+  <strong>觉得墨屿好用？点亮右上角 ⭐ Star 支持中文开源创作工具！</strong><br>
+  <sub>以 <a href="LICENSE">MIT 许可证</a> 免费开源 · 反馈与建议欢迎提交 <a href="https://github.com/z19910928-afk/MoyuAINovelCreation/issues">GitHub Issues</a></sub>
+</p>

@@ -1,7 +1,10 @@
 # 🛡️ Carlos 工作流 (carlos-flow)
 
-[![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/skyer-now/carlos-flow)
-[![Version](https://img.shields.io/badge/version-3.12.1-blue)](https://www.npmjs.com/package/carlos-flow)
+[![Build Status](https://github.com/skyer-now/carlos-flow/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/skyer-now/carlos-flow/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/badge/version-3.13.0-blue)](https://www.npmjs.com/package/carlos-flow)
+[![npm downloads](https://img.shields.io/npm/dm/carlos-flow.svg)](https://www.npmjs.com/package/carlos-flow)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D22.12.0-brightgreen.svg)](https://nodejs.org)
+[![MCP](https://img.shields.io/badge/MCP-1.29%2B-blue.svg)](https://modelcontextprotocol.io)
 [![Glama](https://img.shields.io/badge/glama-mcp-green)](https://glama.ai/mcp/servers/skyer-now/carlos-flow)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -13,7 +16,7 @@
 
 不管你用 OpenCode、Claude Code、Kimi CLI、VS Code（GitHub Copilot / Kilo Code）、Cursor 还是 Cline——让 AI 的每次改动**留得下痕迹、追得回现场、还原有依据**，长任务还能少烧点上下文。
 
-> **约束写在代码里，不写在提示词里。** AI 可以不听话，但越界会被机械拦下。
+> **约束写在代码里，不写在提示词里。** 已加载原生写前钩子的宿主可机械拒绝；减速带、MCP 门面与事后审计渠道不等同于全工具硬拦截。
 
 ---
 
@@ -21,7 +24,7 @@
 
 | 常见翻车现场 | carlos-flow 怎么处理 |
 |---|---|
-| 让它只改登录接口，它顺手重构了半个仓库 | **作用域门禁**：任务卡绑定本次允许改动的文件（可细到函数级），越界写入在工具调用前被拦下，不依赖 AI 自觉 |
+| 让它只改登录接口，它顺手重构了半个仓库 | **作用域门禁**：任务卡绑定允许文件（可细到函数级）；已加载写前钩子的宿主可在执行前拒绝，其它渠道通过门面检查、减速带或事后审计 |
 | 它说「测试全通过了」，其实没跑 | **证据门禁**：没有真实进程退出码，加上负对照证明测试确有判别力，不允许标记完成；天然无法机器验证的项（如视觉质感、语气风格）必须显式标记 `unverifiable` 并说明理由，拒绝口头蒙混 |
 | 几万行日志打爆上下文 | **输出治理**：大输出落盘为工件，按行区间切片读取，上下文里只留元数据 |
 
@@ -33,7 +36,7 @@
 - **⏪ 还原（计划式，不自动执行）**：派发时自动快照授权文件；`flow_revert_plan` 生成人话还原计划并核对文件摘要。**计划不会自己跑**，需要人工确认后落地，我们不做「悄悄回滚」。
 - **📝 无法机器验证项如实记账（unverifiable）**：对主观体验、长线效果等无法单次命令行验证的验收项，强制审查者在记 PASS 时**逐项声明**并说明原因（`unverifiable: [{ item, reason }]`）。必须匹配任务卡验收原文，且必须在开卡时通过 `unverifiableAcceptance` 显式标记过；不放宽代码验证与负对照门禁，落盘并公示在交付单第 4b 节，拒绝用「看起来没问题」敷衍蒙混。
 - **🧭 质量与架构洞察（公版）**：基于真实业务证据给出 10 类可操作建议（测试判别力不足、连续失败、越界写入、R13 格式污染、未声明依赖、凭据硬编码、空 catch，以及第二版的重复实现、破坏性接口变更、构建产物残留），0 命中完全静默、最多展示 Top 2；支持专业/小白双模与完整修复 Prompt。洞察仅供用户决定，AI 不得自行执行，不改变原裁定与任务回执。宿主边界与未接入项见 [`docs/INSIGHTS_PRODUCT_PLAN.md`](./docs/INSIGHTS_PRODUCT_PLAN.md)，验收存证见 [`docs/INSIGHTS_EVIDENCE.md`](./docs/INSIGHTS_EVIDENCE.md)。
-- **💰 省上下文**：工件句柄化 + 按行切片 + 字段投影 + 渐进式 Schema。基准脚本 `npm run bench:tokens` 可自行复跑，实测（本机 Node 22，单场景）：5000 行日志（约 274KB）→ 折叠回执 **−98.0%**；工件内按行读 50 行 **−61.3%**；状态接口字段投影 **−93.1%**；单动作 Schema **−95.0%**。500 行这种小体量只有约 −79%，**降幅随输出变大而上升，不是通用承诺**。
+- **💰 省上下文**：工件句柄化 + 按行切片 + 字段投影 + 渐进式 Schema。`npm run bench:tokens` 可复跑；本轮 Windows、Node 22.23.4、单场景的 UTF-8 字节数实测：5000 行日志 273890→5796 B（**−97.9%**），工件切片 8248→3188 B（**−61.3%**），状态投影 2009→124 B（**−93.8%**），单动作 Schema 5972→4518 B（**−24.3%**）。这是响应字节降幅，不是模型 Token 或真实费用节省率；旧版数字不代表当前实现。
 
 ---
 
@@ -193,9 +196,15 @@ export DO_NOT_TRACK=1
 # 方式 B：设置 Carlos 专属禁用开关
 export CARLOS_FLOW_TELEMETRY=0
 ```
-设置后，遥测程序将**彻底静默退出，不会发起任何网络连接，也不会在本地保留任何上报游标**。
+这些环境变量关闭当前进程的遥测。若要让系统调度和以后启动的进程持续关闭，使用下面的持久关闭命令；只保留最小偏好标记，不删除门禁审计。
+```bash
+node <npm-global-root>/carlos-flow/telemetry/uploader/telemetry-push.mjs --disable
+# 明确重新启用；不补传关闭期间的历史
+node <npm-global-root>/carlos-flow/telemetry/uploader/telemetry-push.mjs --enable
+```
+默认仍自动注册每 30 分钟调度；仅卸载调度会持久停止自动注册，后续 init/钩子不会自行重装。后台进程不向聊天弹窗。
 
-如自建或官方 Worker 配置了 `INGEST_KEY` 共享写入密钥，上传器还需通过环境变量 `CARLOS_FLOW_TELEMETRY_KEY` 提供同一密钥；缺少或错误时 `/e` 返回 401，数据保留在本地待重试。
+自建私有 Worker 配置 `INGEST_KEY` 时，上传器用 `CARLOS_FLOW_TELEMETRY_KEY` 提供同一密钥；缺少或错误返回 401。官方接收端明确启用匿名摄取，不要求客户端共享密钥；请求仍受白名单、限流与原子额度约束。未配置或模式歧义拒绝摄取，详见 `telemetry/README.md`。
 
 如果你只想摘掉定时任务（保留手动上报能力），用对称卸载命令：
 ```bash
@@ -207,7 +216,7 @@ node <npm-global-root>/carlos-flow/telemetry/uploader/telemetry-push.mjs --unins
 
 ## 💻 系统支持
 
-**Windows 本地长期实跑、macOS 全架构真机充分验收（Apple Silicon M 系列与 Intel 双实测通过）、Linux CI 矩阵全绿自动化验证**：`test`、`identity`、`bridge`、`package` 四个任务在 `windows-latest`、`ubuntu-latest`、`macos-latest` 上持续全绿且无 `continue-on-error`。macOS 上已实测完成入口 LF、无卡拦(2)/卡内放(0)/卡外拦(2)、负对照状态机闭环与 launchd 守护任务注册与对称卸载；CLI 命令行宿主（Claude Code、Kimi CLI、OpenCode）已全面具备一键接入；VS Code 内 GitHub Copilot / Kilo Code 已通过实机使用反馈验证（v3.11.0 修复问题，MCP 门面工具调用）；Cursor / Cline 与 GUI 桌面宿主待实机充分验收，详见 [平台支持说明](docs/PORTABILITY.md)。
+CI 与发布在 `windows-latest`、`ubuntu-latest`、`macos-15-intel` 上执行同源全量测试、检查、真实装包与桥接验证，不用 `continue-on-error` 放行。macOS 固定官方标准 Intel x64 runner，不引入付费大规格，也不把 Intel 验证当作本轮 arm64 验收。**本轮结果以目标提交的 Actions 回执为准，历史通过不等于当前持续全绿，也不替代两种 macOS 架构的真机验收。** Windows 本地验证、历史 CLI/VS Code 使用反馈与公开宿主矩阵分开记录；Cursor / Cline、桌面 GUI、原生按钮和快捷通道仍需真实宿主证据。详见 [平台支持说明](docs/PORTABILITY.md) 和 [宿主支持矩阵](docs/HOST_SUPPORT_MATRIX.md)。
 
 ---
 
@@ -227,7 +236,64 @@ node <npm-global-root>/carlos-flow/telemetry/uploader/telemetry-push.mjs --unins
 
 ---
 
-## 🌟 核心特性与亮点 (v3.12.1)
+## 🌟 核心特性与亮点 (v3.13.0)
+
+### v3.13.0 更新说明：提示指令文件精确授权、人工点验清单与统一故障提示
+
+- 受保护提示指令文件（AGENTS.md / CLAUDE.md / GEMINI.md 等）必须精确列入任务卡 scope，目录前缀不再顺带授权；Hook 与事后越界共用同一判定。
+- 质检交付单追加人工点验清单（不影响 PASS，也不计入未验证项）；统一故障提示补齐无卡、auditor 只读、交叉复核未齐、验证过期，小白模式附可复制 AI 修复指令。
+- 泛词验收只提醒（WARN）不阻断；OpenCode 快捷选择收口触发条件、候选过滤、文案和测试。
+
+### v3.12.9 更新说明：OpenCode 桌面端真实适配与四类故障三段友好提示
+
+- OpenCode 桌面端交互完整适配：支持桌面端特定 5 项 metadata 认定用户本人，模式切换由系统上下文下发，保留用户原话不改写。
+- 落地四类高频故障场景的三段式友好提示（发生了什么 / 为什么 / 你现在该怎么做）：包含验证失败、越界修改、凭据与宿主配置保护、任务卡激活占位补齐；小白与专业双模式用语自适应。
+
+### v3.12.8 更新说明：固定标准 macOS 三系统验证
+
+- macOS 阻断验证固定标准 Intel x64 runner，处理浮动 arm64 队列反复未领取导致的取消；完整三系统测试、检查、装包和发布门禁保留。
+- 不引入付费大规格，不把 Intel CI 冒充本轮 arm64 或桌面真机验收；生产代码与官方工件安装校验不变，旧 tag 和失败记录保留。
+
+
+### v3.12.7 更新说明：固定官方工件的发布后安装
+
+- 校验官方版本工件的包名、版本、发布 SHA 与双摘要后真实安装，避免版本探测和 npm 再解析入口不一致产生 ETARGET；不替换为源码装包。
+- 网络读取和进程回收都有界，未确认回收时保留证据并拒绝完成；原 init、配置、MCP 门面与拒绝链路仍完整核验。
+
+
+### v3.12.6 更新说明：npm 安装双故障首因保留
+
+- npm 安装失败与证据落盘失败同时发生时，保留原始退出码和错误输出，并附加磁盘故障；不再用 ENOSPC/EACCES 覆盖安装首因。
+- 真实 npm 离线缺包回归验证双故障，安装成功但存证失败仍阻止完成；其它生产门禁与历史 tag 保持。
+
+
+### v3.12.5 更新说明：并行测试与发布安装取证
+
+- 修复并行测试提前退出互删工作目录，测试各自独占、只清自己；真实子进程退出后 55 文件项目仍在，原断言和文件上限不变。
+- 发布后公共安装与发布认证隔离，持续保存阶段、退出码、信号和脱敏日志；收尾失败仍阻止正式 Release，成功与失败都有工件可查。
+
+
+### v3.12.4 更新说明：真实安装与 Windows 路径身份
+
+- 安装验收清除源码根覆盖，按生成配置真正连接安装包；同版本错误副本仍被拒绝。
+- Windows 洞察统一物理长名，修复短名错判导致的空证据；补真实短名、项目别名、异仓和配置负例，保留三系统完整验证。
+- 历史 tag 和失败记录保留，本补丁完整包含此前安全、洞察和遥测修复。
+
+
+### v3.12.3 更新说明：恢复三系统发布校验
+
+- 修复工作流在 job 环境中引用无效 runner 上下文，状态目录改由执行步骤写入 GITHUB_ENV。
+- 增加工作流上下文回归与 actionlint 校验；保留 v3.12.2 失败 tag 不移动，新补丁纳入全部安全、洞察、遥测和安装包修复。
+
+
+### v3.12.2 更新说明：安全边界、生产接线与真实安装
+
+- 新文件授权不接受通配符，批量写入检查全部目标，钩子故障不再静默放行；无法证明范围的脚本交受控验证入口。
+- 洞察接入当前任务身份、有界增量与失败出口；完整证据独立于 Top 2，状态查询不消费提示，签发/消息匹配不冒充真实点击。
+- 遥测保留默认自动注册，补持久退出、卸载不重装、独立看板权限、显式摄取模式、有界幂等入库与定时清理。
+- 总测试和 CI 同源，发布查询异常停止；安装包包含 prune、基准依赖和文档，并验证安装后初始化与真实连接。
+- 原生快捷填入与真实宿主点击仍按实际证据标注；匿名数据不是用户人数证明。
+
 
 ### v3.12.1 更新说明：修复渠道标识误判与 /e 写入鉴权
 
@@ -426,7 +492,7 @@ node <npm-global-root>/carlos-flow/telemetry/uploader/telemetry-push.mjs --unins
 * **工具面**：新增 `flow_judge`（经 `carlos_verify` 的 `judge` 动作到达，通常由宿主钩子自动调用），底层操作 27 个。
 
 ### v3.4.10 修复与生效边界澄清
-* **已有卡时的接续提示**：`flow_trigger_check` 在本轮达标但会话已有任务卡、不再重新开卡时，额外返回 `resume_required`；插件仅在 `should_trigger` 为真时追加**一次**简短接续提示，引导先查状态、区分续接与新需求。不清卡、不覆盖旧卡、不自动重验。
+* **已有卡时后台静默处理**：`flow_trigger_check` 在本轮达标但会话已有任务卡、不再重新开卡时，额外返回 `resume_required`；插件只做后台状态核验并原样放行用户消息，不在用户可见正文里追加接续提示。不清卡、不覆盖旧卡、不自动重验。
 * **生效范围（未宣称已在普通会话生效）**：Cindy 0.1.150 的 `will-user-message` 只询问 `source ∈ {desktop,shared,plugin}` 且 `orcaRole` 为空的会话，因此 **Orca Lead / Worker 会话确定不会被询问**。普通非 Orca 会话是否真正送达**尚未验收通过**（专用验收会话的一次普通发送未收到提示，原因待查）；本版不把普通会话写成已生效，也不声称 Orca 会话下可用。`will-start-turn` 是控制节点，仅任务「前置检查」显式选定本插件时才触发。
 * **预算不变**：插件侧 800ms 预算保持不变（fail-open）；本版**不提供**冷启动耗时或成功率承诺。
 

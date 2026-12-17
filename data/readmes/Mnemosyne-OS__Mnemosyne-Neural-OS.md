@@ -12,8 +12,8 @@ it, only where you allow. It is called an OS because it manages that memory,
 your models and your machine's resources for your AI agents, the way an
 operating system does for programs ([why an OS](#why-call-it-an-os)).
 
-<sub>**License:** open core. The SDK, the CLI and the examples are MIT.
-The desktop app and the memory engine inside it are closed. [Details](#open-core--licensing).</sub>
+<sub>**License:** open core. The desktop interface is **AGPL-3.0** (in this repo); the SDK, CLI and examples are **MIT**.
+The memory engine inside the desktop app is closed. [Details](#open-core--licensing).</sub>
 
 [![Mnemosyne OS trust badge](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dmnemosyne-os%252Fmnemosyne-neural-os%26metric%3Dtrust%26style%3Dflat)](https://hol.org/registry/plugins/mnemosyne-os%2Fmnemosyne-neural-os)
 [![Mnemosyne OS publisher badge](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dmnemosyne-os%252Fmnemosyne-neural-os%26metric%3Dpublisher%26style%3Dflat)](https://hol.org/registry/plugins/mnemosyne-os%2Fmnemosyne-neural-os)
@@ -38,12 +38,12 @@ The desktop app and the memory engine inside it are closed. [Details](#open-core
 ![Tests](https://img.shields.io/badge/tests-passing-22c55e)
 [![Mnemosyne OS Benchmark](https://img.shields.io/badge/LongMemEval--M-77.1%25_on_holdout_questions_·_verifiable-33ffd6?style=flat-square)](https://github.com/Mnemosyne-OS/MnemosyneOS---benchmarks/tree/main/longmemeval-rerun-2026-10)
 ![License](https://img.shields.io/badge/license-open--core-8b5cf6)
-[![version](https://img.shields.io/badge/version-v2.4.5--infinity-f59e0b)](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases)
+[![version](https://img.shields.io/badge/version-v2.5.0--infinity-f59e0b)](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases)
 
 <br/><br/>
 
 <!-- Download + MnemoForge badges: auto-updated by `.github/workflows/sync-readme-release-badges.yml` on Release (tags `v…` = OS setup, `cli-…` = CLI). Keep the Download badge on one line: the workflow finds it with a regex. -->
-[![Download Mnemosyne OS](https://img.shields.io/static/v1?label=Download&message=Mnemosyne+OS+%28v2.4.5-infinity%29+%C2%B7+NEW&color=111827&logo=github&style=for-the-badge)](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.4.5-infinity)
+[![Download Mnemosyne OS](https://img.shields.io/static/v1?label=Download&message=Mnemosyne+OS+%28v2.5.0-infinity%29+%C2%B7+NEW&color=111827&logo=github&style=for-the-badge)](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.5.0-infinity)
 [![MnemoForge CLI](https://img.shields.io/badge/%F0%9F%93%A6_MnemoForge_CLI_%28MIT%29-8b5cf6?style=for-the-badge&logo=npm)](https://www.npmjs.com/package/@mnemosyne_os/forge)
 
 <br/>
@@ -64,15 +64,11 @@ The desktop app and the memory engine inside it are closed. [Details](#open-core
 ---
 
 > [!IMPORTANT]
-> **✨ New in 2.4.5 · Make It Yours.** Describe an app, and a local or OpenRouter
-> model builds it (Creation, beta). My Day is a dashboard to open every day (beta).
-> Write your rules for the local model in Settings, it gets them with every answer.
-> Several seats of a team connect to one company server.
-> **The app logs its web requests, each with its reason.** A [diagnostic port](egress-audit/README.md)
-> lets you or your AI agent check that log against a capture taken outside the app.
-> The flaws found by our internal review and fixed in 2.4.5 are listed in [SECURITY-TESTING.md](SECURITY-TESTING.md#the-december-2026-review).
+> **✨ New in v2.5.0 · The Interface Is Yours (AGPL-3.0).** Control and customize the entire dashboard, add your own widgets directly in [`apps/infinity-edition/src/renderer/`](apps/infinity-edition/src/renderer/), and load your local build inside the installed app (**Settings › Developers › Personal interface**).
 >
-> **[→ The release notes](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.4.5-infinity)** · [Connect your coding agent](https://mnemosyne-os.io/mcp)
+> **One-click internet cut & [diagnostic port](egress-audit/README.md).** Disconnect the app from the internet in the title bar, and inspect every outgoing request with its reason (or let your AI agent audit it). Also aboard: Creation (beta), My Day (beta), LFM3 Omni 2B & WePocketModel 2B, and [SECURITY-TESTING.md](SECURITY-TESTING.md#the-december-2026-review).
+>
+> **[▶ Try the browser UI preview on Hugging Face](https://huggingface.co/spaces/Mnemosyne-OS/mnemosyne-os-preview)** *(UI demo only, no local engine or models)* · **[→ v2.5.0 release notes](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.5.0-infinity)** · [Connect your coding agent](https://mnemosyne-os.io/mcp)
 
 ## 🚀 Start here
 
@@ -386,6 +382,7 @@ Prefer to start from scratch? Copy the
 [![graphify](https://img.shields.io/badge/graphify-code_graph-111827)](https://docs.mnemosyne-os.io/settings/connectors)
 [![Home Assistant](https://img.shields.io/badge/Home_Assistant-Oikos-18bcf2?logo=homeassistant&logoColor=white)](https://docs.mnemosyne-os.io)
 [![KiCad](https://img.shields.io/badge/KiCad-PCB_Workshop-314cb0?logo=kicad&logoColor=white)](https://docs.mnemosyne-os.io)
+[![Tailscale](https://img.shields.io/badge/Tailscale-P2P_%26_remote-242424?logo=tailscale&logoColor=white)](https://docs.mnemosyne-os.io/settings/p2p)
 
 Cloud models: Claude, GPT, Gemini and Vertex AI, Mistral, DeepSeek, Groq,
 MiniMax, and any OpenAI-compatible endpoint.
@@ -619,7 +616,7 @@ executes, what's stored, and what syncs.
 | 🛩️ **Agent control room** | Your coding agents appear as cards on the canvas, through herdr. A risky command waits for your approval on a card |
 | 🖐️ **Voice and gestures** | Talk to the orb, or move windows with your hands through your webcam (beta). Speech and hand tracking run locally |
 | 📚 **Memory Packs** | Public knowledge fetched from its official source into your memory ([the packs](#-memory-packs-knowledge-your-ai-can-quote)) |
-| 🕸️ **Synaptic P2P** | Pair your machines on your local network, share a vault read-only or keep one together (beta) |
+| 🕸️ **Synaptic P2P** | Pair your machines on your local network or across networks via Tailscale, share a vault read-only or keep one together (beta) |
 | 🎭 **Avatar Studio and the orb** | A face, a voice and a personality for your assistant. The orb opens and drives your apps when you ask |
 | 💬 **Conversation import** | Your ChatGPT, Claude and Gemini conversations, read one by one before they enter memory |
 | 🛡️ **Sentinel** | Your avatar watches the locked screen. Unlock by code, Windows Hello or Touch ID |
@@ -1178,7 +1175,7 @@ A new build ships most weeks. Windows builds are **code-signed** (Certum OV, RFC
 
 | Date | Release | In one line |
 |------|---------|-------------|
-| **Dec 5, 2026** | [**v2.4.5 · Make It Yours**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.4.5-infinity) | **Creation (beta)**: describe an app, a local or OpenRouter model builds it. **My Day (beta)**, a dashboard for every day. Your rules for the local model. **Several seats on one company server.** The app logs its web requests with their reason, and an [audit kit](egress-audit/AGENT-AUDIT.md) lets your agent check them. An internal security review, the fixes [published](SECURITY-TESTING.md#the-december-2026-review). Windows, macOS and Linux. |
+| **Dec 16, 2026** | [**v2.5.0 · The Interface Is Yours**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.5.0-infinity) | **Open interface (AGPL-3.0)**: control the whole dashboard, add your own widgets in `apps/infinity-edition/src/renderer/`, and load your local build inside the installed app (**Settings › Developers › Personal interface**), plus a [browser UI preview](https://huggingface.co/spaces/Mnemosyne-OS/mnemosyne-os-preview). **One-click internet cut & diagnostic port**: disconnect from the internet in the title bar and inspect every outgoing request on screen, with an [audit kit](egress-audit/AGENT-AUDIT.md) for your agent. **Creation (beta)**, **My Day (beta)**, LFM3 Omni 2B & WePocketModel 2B, Neural Map far view, and maximum-protection vault read prompts. Windows, macOS and Linux. |
 | **Nov 27, 2026** | [**v2.4.0 · Every Language**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.4.0-infinity) | **Search in all your languages**: ask in English, find a French or Spanish document. A **search engine written in Rust** for large vaults. Whisper models ranked for your graphics card. Local models on **llama.cpp v1.1.0**, and they start on a full card. **Piper voices speak on macOS.** Windows, macOS and Linux. |
 | **Nov 20, 2026** | [**v2.3.0 · Your Conversations**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.3.0-infinity) | **Import your ChatGPT, Claude and Gemini conversations** from their export file, each one kept in its own vault. A menu that reacts under the pointer, three new icon packs, a **command palette** in the title bar. Choose the stable or the beta update channel. On macOS, Piper voices do not work yet: a fix is coming. Windows, macOS and Linux. |
 | **Nov 14, 2026** | [**v2.2.1 · Stronger Backups**](https://github.com/Mnemosyne-OS/Mnemosyne-Neural-OS/releases/tag/v2.2.1-infinity) | **Automatic, encrypted backup** to the folder of your choice, keys included. **Screen captures for your coding assistant** (Ctrl+Shift+Alt+S). Install a voice model from Hugging Face with « Use this model ». **The Mac app is signed and notarized by Apple**: Keychain access is asked once, then no more at updates. Windows, macOS and Linux. |

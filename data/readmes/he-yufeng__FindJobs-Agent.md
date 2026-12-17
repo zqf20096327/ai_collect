@@ -155,6 +155,34 @@ register_source(RemotiveSource(search="llm", category="software-dev", limit=100)
 # pipeline.step1_crawl_jobs(sources=[RemotiveSource(limit=100)])
 ```
 
+A fourth bundled source, **Greenhouse**, reads the public job board API behind Anthropic, Databricks, Scale AI, Figma, and Coinbase. One key-less call per board brings back every live opening with its full description, which is HTML-decoded to plain text before it reaches the analyzer. It stays off by default; enable it with `--greenhouse` or run it standalone:
+
+```bash
+findjobs --greenhouse --greenhouse-companies anthropic,databricks --greenhouse-max 200
+python -m findjobs.greenhouse_source -c anthropic,scaleai -m 100
+```
+
+A fifth bundled source, **Lever**, reads the public Postings API behind Palantir, Spotify, Shield AI, and other companies. Each key-less call returns the board's current openings with team, location, commitment, plain-text description, and apply URL. It is also off by default:
+
+```bash
+findjobs --lever --lever-companies palantir,spotify --lever-max 100
+python -m findjobs.lever_source -c palantir -m 50
+```
+
+A sixth bundled source, **SmartRecruiters**, reads the key-less public Postings API with real `offset` / `limit` / `totalFound` pagination. Each listed job is hydrated through its `ref` detail URL, bringing back the full JD, qualifications, released date, workplace type, and apply URL. Repeated pages stop the crawl instead of looping; a detail failure keeps the summary without inventing description text. It is off by default:
+
+```bash
+findjobs --smartrecruiters --smartrecruiters-companies smartrecruiters --smartrecruiters-max 100
+python -m findjobs.smartrecruiters_source -c smartrecruiters -m 50
+```
+
+A seventh bundled source, **Meituan (美团)**, reads the key-less public recruitment JSON API with nested `page` pagination (`pageNo` / `pageSize` / `totalPage`). Every row already carries duties, requirements, cities, job family and refresh time, so it needs neither detail hydration nor a local browser. It is off by default:
+
+```bash
+findjobs --meituan --meituan-max 100
+python -m findjobs.meituan_source -m 50
+```
+
 Filter vocabularies are read from `/api/v1/jobs/facets` at runtime instead of being hardcoded.
 
 ### Job data sources
@@ -173,12 +201,16 @@ Last full verification 2026-10-13 (`python scripts/verify_crawlers_v2.py` reruns
 | Ctrip (携程) | Moka ATS (`app.mokahr.com`) | campus channel; adapter verified healthy, zero openings as of 2026-10 |
 | Remotive | `remotive.com/api/remote-jobs` | key-less remote-jobs API; full JD (HTML stripped to text) and apply links included |
 | Ashby board | `api.ashbyhq.com/posting-api/job-board/{company}` | key-less board API used by OpenAI, Perplexity, Notion, Linear, Ramp; one call returns every listed opening with the full plain-text JD. Opt in with `--ashby` (plus `--ashby-companies` to pick slugs), verified live 2026-10-22 |
+| Greenhouse board | `boards-api.greenhouse.io/v1/boards/{board}/jobs?content=true` | key-less board API used by Anthropic, Databricks, Scale AI, Figma, Coinbase; one call returns every live opening with the full JD (HTML-escaped HTML decoded to text). Opt in with `--greenhouse` (plus `--greenhouse-companies` to pick board tokens), verified live 2026-12-16 |
+| Lever board | `api.lever.co/v0/postings/{company}?mode=json` | key-less Postings API; each row includes title, team, location, commitment, plain-text JD and apply URL. Opt in with `--lever` (plus `--lever-companies` to pick company slugs); defaults to `palantir,spotify,shieldai`, verified live 2026-12-17 (Palantir has openings; the other two are valid empty boards) |
+| SmartRecruiters board | `api.smartrecruiters.com/v1/companies/{company}/postings` | key-less paginated Postings API plus per-job detail hydration; full JD, qualifications, released date, workplace type and apply URL. Opt in with `--smartrecruiters` (plus `--smartrecruiters-companies`); verified live 2026-12-17 with one real posting |
+| Meituan (美团) | `zhaopin.meituan.com/api/official/job/getJobList` | key-less public JSON API with nested `page` pagination; each row includes duties, requirements, cities and job family. Opt in with `--meituan` (plus `--meituan-max`), no browser required; verified live 2026-12-17 with 3,460 listed postings |
 
 `data/latest_jobs.json` holds the latest snapshot: 1,180 postings across these four (refreshed 2026-09-24), committed so the pipeline has real data to chew on without a fresh crawl. `data/latest_enriched.jsonl` is the same set after LLM analysis (degree, major requirement, scored skill tags, job family), so the site and the matcher work out of the box with zero API spend.
 
 Skill tags only mean "the model found a genuine match in the technical label library": planning/design/operations jobs are never force-labeled, so an empty tag list is a legitimate result that reads as "non-technical role", not missing data.
 
-Alibaba, Meituan and JD stay in the registry as Selenium adapters and want a local Chrome plus `webdriver-manager`. The other 2023-era adapters (Baidu, Kuaishou, Xiaomi, Bilibili, DiDi, Pinduoduo, Huawei, NIO, XPeng, Li Auto, OPPO, VIVO, SenseTime, MiHoYo, SHEIN, Shopee, KE, Yuanfudao, Zuoyebang, Zhilian, Lagou, Microsoft, Google) all failed the 2026-10-13 verification, mostly WAF gates or moved endpoints, and were removed from the registry; their code stays in git history as repair reference, and an issue asking for one moves it up the queue.
+Alibaba and JD stay in the registry as Selenium adapters and want a local Chrome plus `webdriver-manager`. The legacy `-c meituan` Selenium adapter also remains, while `--meituan` uses the public JSON source above without a browser. The other 2023-era adapters (Baidu, Kuaishou, Xiaomi, Bilibili, DiDi, Pinduoduo, Huawei, NIO, XPeng, Li Auto, OPPO, VIVO, SenseTime, MiHoYo, SHEIN, Shopee, KE, Yuanfudao, Zuoyebang, Zhilian, Lagou, Microsoft, Google) all failed the 2026-10-13 verification, mostly WAF gates or moved endpoints, and were removed from the registry; their code stays in git history as repair reference, and an issue asking for one moves it up the queue.
 
 ## API Endpoints
 

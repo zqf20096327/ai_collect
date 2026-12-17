@@ -1,5 +1,8 @@
 # aicommit
-![logo](./docs/aicommit-logo.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/public/brand/lockup-dark.png">
+  <img src="docs/public/brand/lockup-light.png" alt="aicommit" width="320">
+</picture>
 
 [![Crates.io](https://img.shields.io/crates/v/aicommit.svg)](https://crates.io/crates/aicommit)
 [![Documentation](https://docs.rs/aicommit/badge.svg)](https://docs.rs/aicommit)
@@ -7,7 +10,7 @@
 [![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/suenot.suenot-aicommit-vscode?label=VS%20Code%20extension&color=23a2f0)](https://marketplace.visualstudio.com/items?itemName=suenot.suenot-aicommit-vscode)
 [![Wiki](https://img.shields.io/badge/wiki-documentation-blue)](docs/wiki/)
 
-📚 [Website & Documentation](https://suenot.github.io/aicommit/)
+📚 [Website & Documentation](https://aicommit.suenot.com/)
 
 A CLI tool that generates concise and descriptive git commit messages using LLMs (Large Language Models).
 
@@ -23,16 +26,21 @@ A CLI tool that generates concise and descriptive git commit messages using LLMs
 - ✅ Automatically stages changes with `--add` option
 - ✅ Pushes commits automatically with `--push`
 - ✅ Push to all remotes at once with `--push-all` (github, gitlab, etc.)
-- ✅ Interactive mode with `--dry-run`
+- ✅ Interactive mode with `--generate`: pick one of several messages, edit it in `$EDITOR` or regenerate it with extra context ([details](#interactive-mode))
+- ✅ Preview a message with `--dry-run`
+- ✅ One commit per file with `--by-file`, or per feature with `--by-feature` ([details](#one-commit-per-file-or-per-feature))
 - ✅ Watch mode with `--watch`
 - ✅ Verbose mode with `--verbose`
 - ✅ Version control helpers:
   - Automatic version bumping (`--version-iterate`)
-  - Cargo.toml version sync (`--version-cargo`)
-  - package.json version sync (`--version-npm`)
+  - Version sync for Cargo, npm, Python, Gradle, Maven and Helm (`--version-cargo`, `--version-npm`, `--version-python`, `--version-gradle`, `--version-maven`, `--version-helm`)
   - GitHub version update (`--version-github`)
+- ✅ Message options: gitmoji, "why" mode, custom prompt, 20+ languages, per-file body, one-line mode, length limit and templates with the issue id from the branch ([details](#commit-message-options))
+- ✅ Follows the project's commitlint rules: types, scopes, lengths and case ([details](#commitlint-rules))
+- ✅ Reasoning models (OpenAI o-series, GPT-5, DeepSeek R1, QwQ)
+- ✅ Proxy and timeout settings, environment variables and a per-project `.env`
 - ✅ Smart retry mechanism for API failures
-- ✅ Easy configuration management
+- ✅ Easy configuration management, and `aicommit --init` to set up a repository in one step
 - ✅ VS Code extension available
 
 ## Simple Free Mode
@@ -128,12 +136,21 @@ For Rust users, you can install using cargo:
 cargo install aicommit
 ```
 
+With Homebrew on macOS or Linux:
+
+```
+brew install suenot/tap/aicommit
+```
+
+Each [GitHub release](https://github.com/suenot/aicommit/releases) also has prebuilt binaries for Linux, macOS and Windows (x86_64 and ARM64), `.deb` and `.rpm` packages, and a `SHA256SUMS` file.
+
 ## Quick Start
 
-1. **Set up a provider:**
+1. **Set up aicommit for your repository:**
 ```bash
-aicommit --add-provider
+aicommit --init
 ```
+It asks only about what is missing: a provider (if none is set up), a `.gitignore`, the `prepare-commit-msg` hook, and message options for this repository (language, gitmoji, subject length, saved as `AICOMMIT_*` keys in `.env`). Running it again is safe. To add only a provider, use `aicommit --add-provider`.
 
 2. **Generate a commit message:**
 ```bash
@@ -191,17 +208,23 @@ aicommit supports automatic version management with the following features:
 aicommit --version-file version --version-iterate
 ```
 
-2. Synchronize version with Cargo.toml:
+2. Copy the version into your project's manifests:
 ```bash
-aicommit --version-file version --version-iterate --version-cargo
+aicommit --version-file version --version-iterate --version-python
 ```
 
-3. Synchronize version with package.json:
-```bash
-aicommit --version-file version --version-iterate --version-npm
-```
+| Flag | Files it updates |
+|------|------------------|
+| `--version-cargo` | `Cargo.toml` (`[package]` or `[workspace.package]`) and, through `cargo update --workspace`, `Cargo.lock` |
+| `--version-npm` | `package.json`, plus `package-lock.json` or `npm-shrinkwrap.json` when present |
+| `--version-python` | every file with a literal version: `pyproject.toml` (`[project]` or `[tool.poetry]`), `setup.cfg` (`[metadata]`), `setup.py` |
+| `--version-gradle` | `version=` in `gradle.properties`, else the first `version` in `build.gradle.kts` or `build.gradle` |
+| `--version-maven` | the project's own `<version>` in `pom.xml`, or the property it names, as `<revision>` for `${revision}` |
+| `--version-helm` | `version` and `appVersion` in `Chart.yaml`, or in each `charts/*/Chart.yaml` when the root has no chart |
 
-4. Update version on GitHub (creates a new tag):
+Only the version is replaced: formatting, key order and comments stay as they were. aicommit stages just the files it changed, so other edits in the working tree stay out of the commit unless you add `--add`.
+
+3. Update version on GitHub (creates a new tag):
 ```bash
 aicommit --version-file version --version-iterate --version-github
 ```
@@ -238,6 +261,111 @@ Once installed, you can generate commit messages directly from the Source Contro
 
 See the [VS Code Extension README](./vscode-extension/README.md) for more details.
 
+## Interactive mode
+
+```bash
+aicommit -g      # one message, then: Commit, Edit in $EDITOR, Regenerate, Add context and regenerate, Cancel
+aicommit -g 3    # three different messages to pick from (one request each)
+```
+
+`--generate` (`-g`) takes 1 to 5 messages. **Regenerate** asks for messages that differ from the ones shown; **Add context and regenerate** asks what changed and why and adds it to the prompt. It needs a terminal; in scripts use `--dry-run`, which only prints a message. Details: [Interactive and Dry-run Modes](https://aicommit.suenot.com/wiki/command-reference/interactive_dry-run-mode/).
+
+### Clipboard, amend and the last message
+
+```bash
+aicommit -c                 # copy the message instead of committing
+aicommit --amend            # new message for the last commit, staged changes included
+aicommit --last             # print the last generated message, e.g. after a hook rejected the commit
+```
+
+`--amend` never pushes; if the commit is already on a remote, aicommit reminds you that pushing needs `--force-with-lease`. Details: [Interactive and Dry-run Modes](https://aicommit.suenot.com/wiki/command-reference/interactive_dry-run-mode/).
+
+### One commit per file or per feature
+
+```bash
+aicommit --by-file          # each staged file gets its own commit and message
+aicommit --add --by-file    # stage everything first
+aicommit --by-feature       # the model groups the files by change, one commit per group
+```
+
+With `--by-feature`, aicommit first sends the model the list of files with the start of each diff and asks which files belong to the same change, then writes a message for each group. A file the model leaves out goes into one more commit at the end.
+
+A rename is one commit with both paths. Only staged content is committed: unstaged edits stay in the working tree. Files matched by `.aicommitignore` get a plain message such as "Update path" instead of one from the model; with `--by-feature` they are not shown to the model and go together into the last commit. With `--pull` and `--push`, aicommit pulls and pushes once, after the last commit. If a message cannot be generated, the commits made so far stay and the remaining files stay staged.
+
+## Commit Message Options
+
+These options change how the message is written. They work with every provider.
+
+| Option | Environment / `.env` | Config key (`message`) | Effect |
+|---|---|---|---|
+| `--gitmoji` | `AICOMMIT_GITMOJI` | `gitmoji` | Start the subject with a [gitmoji](https://gitmoji.dev): `✨ feat: add login`. A `:sparkles:` code from the model is turned into the emoji. |
+| `--why` | `AICOMMIT_WHY` | `why` | Ask the model to say why the change was made, not only what changed. |
+| `--prompt "<text>"` | `AICOMMIT_PROMPT` | `prompt` | Extra instructions for the model, e.g. `--prompt "name the affected module"`. |
+| `--locale <lang>` | `AICOMMIT_LOCALE` | `locale` | Language of the description: `ru`, `zh`, `es`, `de`, `fr`, `ja` and others. The type (`feat`, `fix`), paths and identifiers stay as they are. |
+| `--per-file` | `AICOMMIT_PER_FILE` | `per_file` | Add a body with one line per changed file or group of files. |
+| `--one-line` | `AICOMMIT_ONE_LINE` | `one_line` | Force a single line. Any body is dropped. |
+| `--max-length <n>` | `AICOMMIT_MAX_LENGTH` | `max_length` | Maximum subject length. A longer subject is cut at a word boundary. Without it, the prompt asks for 72 characters, but nothing is cut, unless commitlint sets `header-max-length` ([commitlint rules](#commitlint-rules)). |
+| `--template "<tpl>"` | `AICOMMIT_TEMPLATE` | `template` | Wrap the message: `$msg` is the message, `$branch` the branch name, `$issue_id` the issue id taken from the branch name. |
+
+```bash
+aicommit --gitmoji --why
+aicommit --locale ru --one-line
+aicommit --prompt "mention the migration number"
+
+# On branch feature/ABC-42-login: "ABC-42: feat: add login form"
+aicommit --template '$issue_id: $msg'
+# On branch fix/123-empty-config: "fix: handle empty config (#123)"
+aicommit --template '$msg (#$issue_id)'
+```
+
+The issue id is a Jira-style key (`ABC-42`) or, failing that, the first number in the branch name. When the template needs `$issue_id` and the branch has none, the template is skipped. A template without `$msg` is put before the message as it is.
+
+With OpenRouter, Simple Free, Ollama and OpenAI-compatible APIs, reasoning models (OpenAI o-series and GPT-5, DeepSeek R1, QwQ and other "thinking" models) are sent no temperature and at least 4096 output tokens, since they spend tokens on reasoning first. Claude Code and OpenCode run their own agent, which sets these parameters itself. `<think>` blocks are removed from every reply; `--verbose` shows the reasoning.
+
+### commitlint rules
+
+If the repository has a [commitlint](https://commitlint.js.org) config, aicommit puts its rules into the prompt, so the message passes the project's `commit-msg` check. It reads the first config that commitlint itself would use: the `commitlint` key of package.json, `.commitlintrc` (JSON or YAML), `.commitlintrc.json`, `.yaml`, `.yml`, `.js`, `.cjs`, `.mjs`, `.ts`, `.cts` or `commitlint.config.js`, `.cjs`, `.mjs`, `.ts`, `.cts`, in the repository root.
+
+| Rule | Effect |
+|---|---|
+| `type-enum` | The model picks the type from this list instead of the default one. |
+| `scope-enum`, `scope-empty` | The model uses one of these scopes, a required scope, or no scope. |
+| `header-max-length` | The prompt asks for this length, and a longer subject is cut at a word boundary, as with `--max-length` (the smaller of the two wins). |
+| `subject-max-length` | The prompt limits the description after `type: `. |
+| `subject-case`, `header-case` | The prompt names the required or forbidden case. |
+| `subject-full-stop` | The prompt says which character must not end the subject. |
+| `body-max-line-length` | With `--per-file`, the prompt limits the body lines. |
+
+`extends: ['@commitlint/config-conventional']` adds that preset's defaults (its types, 100-character header and body lines, no sentence case or upper case). Rules with level 0 are off. aicommit reads the config as text and does not run JavaScript, so a rule whose value is a variable or a function is skipped. Prompt rules make a passing message likely; only the length is enforced.
+
+### Provider, model and key for one run
+
+`--provider` picks a configured provider by its id or by type: `openrouter`, `ollama`, `openai-compatible`, `simple-free`, `claude-code`, `opencode`. `--model` and `--api-key` replace the configured model and key for this run; the config file is not changed.
+
+```bash
+aicommit --provider ollama --model qwen3
+aicommit --model openai/gpt-4o-mini
+```
+
+Simple Free picks its own free model, so `--model` does not apply to it. Claude Code and OpenCode receive the model as their own `--model` argument. The environment variables are `AICOMMIT_PROVIDER`, `AICOMMIT_MODEL` and `AICOMMIT_API_KEY`.
+
+### Proxy and timeout
+
+`--proxy <url>` (`AICOMMIT_PROXY`, config `network.proxy`) sends API requests through a proxy, for example `http://proxy.corp:8080` or `socks5://127.0.0.1:1080`. Hosts in `NO_PROXY` are still reached directly. Claude Code and OpenCode get the proxy as `HTTPS_PROXY`, `HTTP_PROXY` and `ALL_PROXY`. Without this option the standard `HTTP_PROXY`, `HTTPS_PROXY` and `NO_PROXY` variables apply.
+
+`--timeout <seconds>` (`AICOMMIT_TIMEOUT`, config `network.timeout_secs`) sets the request timeout. Defaults: 60 seconds, 120 for Ollama, 15 per model for Simple Free. Claude Code and OpenCode have no default limit; a timeout you set stops them when it runs out.
+
+### Where settings come from
+
+Each setting is taken from the first place that has it:
+
+1. the command line;
+2. environment variables (`AICOMMIT_*`);
+3. a `.env` file in the repository root (only `AICOMMIT_*` keys are read, except `AICOMMIT_API_KEY` and `AICOMMIT_PROXY`);
+4. `~/.aicommit.json`.
+
+For on/off options, `false`, `0`, `no` or `off` in the environment turns off a setting that the config file turns on. The API key and the proxy are never read from `.env`: otherwise a repository you clone could swap your account or send your diff through its own proxy.
+
 ## Configuration
 
 The configuration file is stored at `~/.aicommit.json`. You can edit it directly with:
@@ -254,7 +382,17 @@ The configuration file supports the following global settings:
 {
   "providers": [...],
   "active_provider": "provider-id",
-  "retry_attempts": 3  // Number of attempts to generate commit message if provider fails
+  "retry_attempts": 3,  // Number of attempts to generate commit message if provider fails
+  "message": {          // Optional, see Commit Message Options
+    "locale": "ru",
+    "gitmoji": true,
+    "max_length": 72,
+    "template": "$msg (#$issue_id)"
+  },
+  "network": {          // Optional, see Proxy and timeout
+    "proxy": "http://proxy.corp:8080",
+    "timeout_secs": 90
+  }
 }
 ```
 
@@ -450,7 +588,6 @@ LM Studio runs a local server that is OpenAI-compatible. Here's how to configure
 - ⏳ Integration with IDEs and editors
 - ⏳ EasyCode: VS Code integration for commit message generation directly from editor
 - ⏳ Command history and reuse of previous messages
-- ⏳ Message templates and customization options
 
 ## Usage Information
 
@@ -481,7 +618,7 @@ aicommit --add
 # Stage all changes, commit, and push (automatically sets up upstream if needed)
 aicommit --add --push
 
-# Stage all changes, pull before commit, and push after (automatically sets up upstream if needed)
+# Stage all changes, commit, pull, then push (automatically sets up upstream if needed)
 aicommit --add --pull --push
 
 # Stage all changes, commit, and push to ALL configured remotes (github, gitlab, etc.)

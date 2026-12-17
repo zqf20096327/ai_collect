@@ -18,9 +18,23 @@
   <strong>한국어</strong> | <a href="README_EN.md">English</a>
 </p>
 
+<p align="center">
+  <a href="https://demo-frontend-production-3c93.up.railway.app/playground"><strong>설치 없이 Playground 체험</strong></a> ·
+  <a href="https://github.com/notadev-iamaura/OneRAG/releases/tag/v2.0.0">v2.0.0 다운로드</a> ·
+  <a href="docs/playground.md">사용 방법</a>
+</p>
+
 ## 내 문서로 비교하기
 
 같은 제품을 두고 **“AR-200의 탑재 무게는?”** 이라고 물어보세요. 샘플 문서에는 ‘적재 중량’이라고 적혀 있습니다. 키워드 검색은 답변을 보류하고, 한국어 확장 검색은 **50 kg**을 찾아 원문에서 표시합니다.
+
+[공개 데모](https://demo-frontend-production-3c93.up.railway.app/playground)에서 두 검색 결과가 바로 열립니다. **일괄 평가 → 평가 실행**을 누르면 답변과 보류를 문항별로 비교할 수 있습니다. 공개 서버에는 민감한 문서를 올리지 마세요. 비공개 문서는 아래 로컬 실행 방법을 이용하세요.
+
+**사용 사례**　[고객센터](https://demo-frontend-production-3c93.up.railway.app/playground?example=support) · [제품 사양서](https://demo-frontend-production-3c93.up.railway.app/playground?example=specs) · [사내 규정](https://demo-frontend-production-3c93.up.railway.app/playground?example=policy)
+
+각 링크는 가상 업무 문서로 시작합니다. [18문항의 정답과 보류 기준](docs/playground.md#사용-사례)을 확인하거나, [로컬 실행용 ZIP과 이전 안내](docs/release-v2.md)를 참고하세요.
+
+PDF 페이지와 표·엑셀의 셀 위치를 확인하려면 **문서 변경**을 선택하세요. **내보내기 → 보고서 열기**에서는 원문과 질문을 제외한 [비교 결과를 공유](docs/playground.md#읽기-전용-보고서)할 수 있습니다. 이 기능은 공개 Playground와 최신 소스에서 사용할 수 있습니다.
 
 ![동일한 질문에 대한 검색 결과와 인용 구절 비교](assets/playground.jpeg)
 
@@ -44,6 +58,8 @@ make playground
 **다른 표현과 상충하는 자료도 시험해 보세요.** 예시 선택에서 **조건과 충돌 · 30문항**을 골라 두 방식의 결과가 다른 문항만 볼 수 있습니다. `make eval EVAL_ARGS="--sample-corpus"`는 원본 제품 사양서와 분기 보고서에서 복수 출처와 후속 질문까지 확인합니다.
 
 [설정과 평가 방법](docs/playground.md) · [샘플 데이터](frontend/src/playground/sample.json) · [채팅 API 독립 평가 116문항](docs/release-readiness/rag-chat-results.md) · [이전 공개 평가](docs/release-readiness/rag-quality-results.md) · [기여 방법](CONTRIBUTING.md)
+
+[공개 예시 56문항 비교](docs/framework-benchmark.md) · [외부 한국어 문단 80문항 비교](docs/korquad-transfer.md) · [반례 제보와 도입 사례 공유](docs/community.md)
 
 ### 아키텍처 한눈에 보기
 
@@ -235,7 +251,7 @@ Query → Router → Expansion → Retriever → Cache → Reranker → Generato
 
 ## 프론트엔드 UI
 
-별도의 React 기반 웹 UI가 포함되어 있습니다. **[라이브 데모](https://demo-frontend-production-3c93.up.railway.app)**에서 바로 체험하거나, 로컬에서 실행할 수 있습니다.
+별도의 React 기반 웹 UI가 포함되어 있습니다. **[라이브 데모](https://demo-frontend-production-3c93.up.railway.app/playground)**에서 바로 체험하거나, 로컬에서 실행할 수 있습니다.
 
 <p align="center">
   <img src="assets/screenshot-chat-dark.png" alt="OneRAG Chat - Dark Mode" width="49%"/>

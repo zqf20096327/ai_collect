@@ -207,9 +207,13 @@ with no `-api-key` set, any API key string is accepted.
 ```bash
 curl -s http://127.0.0.1:8080/v1/chat/completions -H 'Content-Type: application/json' -d '{
   "model": "qwen2.5-coder-1.5b-instruct-q4_k_m",
-  "messages": [{"role": "user", "content": "Write a Go function that reverses a string."}]
+  "messages": [{"role": "user", "content": "Write a Go function that reverses a string."}],
+  "temperature": 0
 }'
 ```
+
+`"temperature": 0` (greedy) makes the output repeatable. A request that sends no sampling fields samples at the model's
+`generation_config.json` values, or at temperature 1.0 when it has none.
 
 ```python
 from openai import OpenAI
@@ -228,8 +232,8 @@ The HTTP surface (OpenAI, Anthropic, multi-model, vision, embeddings, admin) is 
 7,169 tokens on 2026-12-12 ([record](docs/measurements/cold-user-2026-12-12-mbp2.md), scenario B), opencode 1.18.29's 11,137 on
 2026-10-01, and Claude Code 2.1.268's is 19,692, over 16384 ([its recipe](docs/integrations/claude-code.md) uses `-ctx 32768`). The default GPU context holds it when the model leaves room for 16384 positions
 in each KV slot (4 on CUDA, 2 on Metal); on a model too big for that the server picks less and says so at startup in a `harness:` line,
-so start the server for an agent with `-ctx 16384` as those recipes do; a longer prompt gets a 400 that names `-ctx`. `serve check` and the `tools:` line of
-`goinfer-chat models` report which checkpoints hold up under a real agent's tool schema. The one measured to: Qwen2.5-7B-Instruct `q4_k_m` on an 8 GB RTX 2070 SUPER (CUDA), the only card it has been tried on. Qwen2.5-Coder-7B-Instruct on the same card did not (opencode made no edits), so run `serve check` before trusting a checkpoint for an agent ([measured table](docs/integrations/opencode.md#picking-a-model)).
+so start the server for an agent with `-ctx 16384` as those recipes do; a longer prompt gets a 400 that names `-ctx`. `serve check`'s two harness rows and the `tools:` line of
+`goinfer-chat models` show only that a checkpoint calls a tool named in a short request among a dozen; an agent's request is thousands of tokens and names no tool, and the 1.5B demo made no tool call for opencode (it passes the harness rows only on a server started with `-lenient-tool-calls`; on a default server it makes no call). `serve check`'s `tools, agent request` row sends a request built from opencode v2.5.1's source, and is skipped with its estimated time where that prompt would take over a minute to read (`-agent-budget 0` runs it). The one checkpoint measured to hold up under an agent: Qwen2.5-7B-Instruct `q4_k_m` on an 8 GB RTX 2070 SUPER (CUDA), the only card it has been tried on. Qwen2.5-Coder-7B-Instruct on the same card did not (opencode made no edits), so run `serve check` before trusting a checkpoint for an agent ([measured table](docs/integrations/opencode.md#picking-a-model)).
 
 `POST /v1/systemone` answers TypeSafe's decisions wire shape, so clients such as jevx work against
 it ([recipe](docs/integrations/typesafe-jevx.md)). By default it scores the option labels with the
@@ -313,8 +317,9 @@ five seconds; with it, RSS peaked at 8.95 GB with zero swapouts.
 goinfer-chat pull gpt-oss-20b
 ```
 
-Before loading it, ask how this machine would place it. `fit` reads the checkpoint and loads nothing; for each backend it
-prints the plan, or a refusal that names the flag to use instead:
+Before loading it, ask how this machine would place it. For each backend `fit` prints the plan, or a refusal that names the flag to use instead.
+It is not free: each GPU line loads the model as that backend would, with the same memory and load time; only the cpu line of
+a `.gguf` whose sidecar is not built yet reads just the header:
 
 ```bash
 goinfer-chat fit ~/models/gpt-oss-20b-MXFP4.gguf
@@ -329,6 +334,8 @@ goinfer-serve -stream-weights -weight-cache 6 -model ~/models/gpt-oss-20b-MXFP4.
 either binary, with the flag or without it, loads a `.gguf` through a sidecar `.giw` it writes once beside it, about the
 model's size on disk: that is the default load path, so resident weights are mapped rather than copied (`-direct-load`
 skips it). The progress line reads `sidecar: transcoding …` either way: it is the sidecar build, not weight streaming.
+There is one sidecar per backend: loading the same model on another backend writes another; `goinfer-chat cache` lists them,
+and `goinfer-chat cache prune-sidecars` reclaims those in a format this build no longer reads.
 
 **GPU — `-moe-cache-experts`.** The non-expert core stays in VRAM and experts stream host→VRAM on
 demand: 50.2 tok/s at ctx 2048 for `gemma-4-26b-a4b` on an 8 GB RTX 2070 SUPER (2026-11-20;
@@ -449,7 +456,7 @@ Each cell: where the image or audio **tower** runs / where the **decoder** runs 
 |---|---|---|---|---|
 | Gemma 3 (`gemma3`) | CPU / CPU | GPU / GPU | GPU / GPU | GPU / GPU |
 | Gemma 4 E2B, E4B (`gemma4`) | CPU / CPU | GPU / GPU | GPU / GPU | GPU / GPU |
-| Gemma 4 E2B, E4B audio (`gemma4`) | CPU / CPU | CPU / GPU | GPU / GPU | CPU / GPU |
+| Gemma 4 E2B, E4B audio (`gemma4`) | CPU / CPU | GPU / GPU | GPU / GPU | CPU / GPU |
 | Gemma 4 26B (`gemma4`) | CPU / CPU | GPU / GPU | GPU / GPU | GPU / GPU |
 | Gemma 4 31B (`gemma4`) | CPU / CPU | GPU / GPU | GPU / GPU | GPU / GPU |
 | Qwen2.5-VL (`qwen2_5_vl`) | CPU / CPU | GPU / GPU | GPU / GPU | GPU / GPU |

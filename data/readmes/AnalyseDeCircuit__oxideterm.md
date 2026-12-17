@@ -32,10 +32,10 @@ OxideTerm is a free, open-source native SSH client for macOS, Windows and Linux.
 ## Why OxideTerm
 
 - **Bring your hosts with you.** Import from `~/.ssh/config` or from SecureCRT, Xshell, Termius, MobaXterm, WindTerm, Electerm, FinalShell and XTerminal. You preview everything before it's saved.
+- **Runs everywhere, connects to anything.** macOS, Windows and Linux on x64, ARM64, RISC-V and LoongArch64. SSH, SFTP, RDP/VNC/SPICE, Mosh, Eternal Terminal, Docker, Serial, Telnet and BLE, from legacy OpenSSH servers to post-quantum KEX and SM2/SM3/SM4 (GMSSL).
 - **Actively maintained and regularly updated.**
 - **Light on memory.** Drawn on the GPU with [GPUI](https://github.com/zed-industries/zed/tree/main/crates/gpui), the framework behind Zed. No Electron, no WebView, no GC. About 81 MB idle on macOS and 24 MB on Windows, with compressed scrollback.
 - **Make it yours.** Separate app and terminal themes, a built-in theme editor, frosted glass, image and video backgrounds, and up to 16 split panes in one tab.
-- **Runs everywhere, connects to anything.** macOS, Windows and Linux on x64, ARM64, RISC-V and LoongArch64. SSH, Mosh, Eternal Terminal, SFTP, Docker, Serial, Telnet, BLE and RDP/VNC/SPICE, from legacy OpenSSH servers to post-quantum KEX and SM2/SM3/SM4 (GMSSL).
 - **Offline-ready, AI optional.** One switch, or the `--offline` flag, turns off update checks, version history and plugin marketplace requests, while local and intranet connections keep working, so it fits air-gapped networks. AI stays off until you turn it on. No account and no telemetry either way.
 - **Built for coding agents.** Claude Code and Codex connect over ACP, other agent CLIs launch in one click, and MCP lets agents read your open terminals and connect to hosts, with permissions you can revoke. `SKILL.md` skills and a built-in remote IDE come with it.
 
@@ -50,6 +50,20 @@ Idle memory before and after the move from Tauri (1.x) to native GPUI (2.0). The
 | Windows | 182.4 MB | 23.5 MB | 87% |
 
 ![Idle memory of OxideTerm 1.x and 2.0 in the system process monitors](docs/screenshots/oxideterm-memory-comparison.png)
+
+</details>
+
+<details>
+<summary><b>Scrollback storage compared with xterm.js (estimate)</b></summary>
+
+For 20 terminals with one million lines each, scrollback rows would take **3.28 GiB** in OxideTerm versus **26.82 GiB** in xterm.js, or **87.8% less**.
+
+![Estimated storage for 20 million lines: 26.82 GiB for xterm.js and 3.28 GiB for OxideTerm, a reduction of 87.8%.](docs/screenshots/oxideterm-scrollback-comparison.png)
+
+- **xterm.js 6.0.0** · [three 32-bit integers per cell](https://github.com/xtermjs/xterm.js/blob/6.0.0/src/common/buffer/BufferLine.ts#L18-L61) · `120 × 3 × 4 = 1,440 B`
+- **OxideTerm 2.5.3** · [56-byte row header](https://github.com/AnalyseDeCircuit/oxideterm/blob/v2.5.3/crates/alacritty-terminal/src/grid/row.rs#L14-L34) + [120 bytes of text](https://github.com/AnalyseDeCircuit/oxideterm/blob/v2.5.3/crates/alacritty-terminal/src/term/cell/history.rs#L321-L335) · `56 + 120 = 176 B`
+
+This estimate assumes a 64-bit system and 120 columns filled with default-style ASCII, with no repeated characters at the end of each line. It excludes JavaScript object overhead, spare capacity, allocator overhead and rendering resources. Unicode and styling can change the result.
 
 </details>
 

@@ -126,6 +126,44 @@ The example runs without networking. Use `kumabox --help` and
 [systemd unit](packaging/systemd/kumabox.service) is included for service deployment;
 `make guest` builds the native guest image using Docker.
 
+### Single-host tuning
+
+Set `sandbox.disk_pool_size` in the daemon configuration to preformat up to 64
+blank 10 GiB sparse ext4 disks for default-size cold creates. The default is 0.
+Each disk goes to one sandbox only. A miss uses normal foreground creation.
+
+Set `vmm.cgroup_pool_size` to precreate up to 256 empty cgroup v2 scopes for
+snapshot clones. The default is 0. Each scope has a fresh sandbox ID. The daemon
+still applies all workload limits before starting the VMM.
+
+Pass `--cpuset-cpus auto` to `run`, `create` or `clone` for load-aware placement
+within the effective host CPU set. The daemon prefers one shared last-level cache,
+then one NUMA node, then multiple nodes. CPUs can be shared. This policy does
+not bind guest memory.
+
+With an explicit CPU list or `auto`, KumaBox distributes writable virtio-blk
+queues across the effective CPUs for multi-queue disks. Restore and clone
+recompute queue affinity on the destination host.
+
+### Incremental memory capture
+
+`snapshot save` and `hibernate` accept `--incremental` after a private mmap
+restore (`CopyOnWrite`). The monitor must implement
+[Cloud Hypervisor Delta capture](https://github.com/cocoonstack/cloud-hypervisor/blob/e5556d2a2459875389795abe477160219543e308/vmm/src/guest_memory_delta.rs).
+KumaBox retains a hard link to the memory base for the lifetime of the VMM.
+A missing base or unsupported Delta format fails the request. Omit the flag
+for a full capture. This option is incompatible with `--filesystem-only`.
+
+```bash
+sudo ./bin/kumabox clone golden --name worker --restore-mode mmap --cpuset-cpus auto
+sudo ./bin/kumabox snapshot save worker --name checkpoint --incremental
+```
+
+KumaBox merges pages changed since restore into a private copy of the base.
+The published snapshot is self-contained. Without reflink support, a sparse
+copy can increase latency and disk usage. Save resumes the guest before the
+merge. Hibernate waits for a durable snapshot before stopping.
+
 ## API and SDKs
 
 External HTTP APIs, E2B compatibility, and reverse proxying are owned by

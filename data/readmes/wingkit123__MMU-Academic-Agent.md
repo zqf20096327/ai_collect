@@ -16,18 +16,18 @@
 
 ---
 
-## [Download v0.3.0 for Windows x64](https://github.com/wingkit123/MMU-Academic-Agent/releases/download/v0.3.0/MMU-Academic-Agent-v0.3.0-windows.zip)
+## [Download v0.3.3 for Windows x64](https://github.com/wingkit123/MMU-Academic-Agent/releases/download/v0.3.3/MMU-Academic-Agent-v0.3.3-windows.zip)
 
 **Extract the ZIP and double-click `bootstrap.cmd`.** Keep Chrome or Edge installed. The ZIP includes Python, Node.js, the browser driver and a Google Calendar desktop client. You can use it without Git, an AI subscription or a personal Google Cloud project.
 
-[Changelog](CHANGELOG.md) · [Release notes and checksums](https://github.com/wingkit123/MMU-Academic-Agent/releases/tag/v0.3.0) · [Installation guide](docs/wiki/Installation.md) · [Sync performance and recovery](docs/SYNC_PERFORMANCE.md)
+[Changelog](CHANGELOG.md) · [Release notes and checksums](https://github.com/wingkit123/MMU-Academic-Agent/releases/tag/v0.3.3) · [Installation guide](docs/wiki/Installation.md) · [Sync performance and recovery](docs/SYNC_PERFORMANCE.md)
 
 | Setting | What happens |
 | --- | --- |
 | Daily sync | Windows refreshes at 09:00 and 21:00 local time when enabled. Keep the dedicated browser signed in. |
 | Optional 15-minute check | Checks the latest discussions in known announcement forums and upcoming eBwise deadlines. The first check sets a baseline. Later changes trigger a full refresh. |
 | Calendar | Review the first changes, confirm the write and choose separately whether to allow future updates. Dates needing review block writes. |
-| Upgrading | Extract into a new folder. Run setup there to update scheduled task paths and point your MCP client to the new folder. |
+| Upgrading | Run `.\mmu.cmd update`. It downloads the newest release from GitHub, checks its SHA-256, installs it in `%LOCALAPPDATA%\MMU-Academic-Agent\app\<version>` and points `app\current` at it. Background sync moves to the new version by itself. Point your MCP client once to `app\current\portable\python.exe`; that path stays the same for later updates. Background sync shows a Windows notification when a new version is out (checked at most once a day). Your data is shared, and the old folder keeps working. |
 
 ## Story Film (2 min 46 sec)
 
@@ -35,7 +35,7 @@
 
 [![Watch the 2:46 MMU Academic Agent Story Film](docs/assets/hero-v2.jpg)](https://wingkit123.github.io/MMU-Academic-Agent/#film)
 
-> **[Play the 2:46 Story Film on the Website](https://wingkit123.github.io/MMU-Academic-Agent/#film)** · [Direct MP4 (`docs/assets/preview-film.mp4`)](docs/assets/preview-film.mp4) · [GitHub Releases](https://github.com/wingkit123/MMU-Academic-Agent/releases) · [Build scripts](scripts/film/README.md)
+> **[Play the 2:46 Story Film on the Website](https://wingkit123.github.io/MMU-Academic-Agent/#film)** · [Direct MP4](https://github.com/wingkit123/MMU-Academic-Agent/releases/download/v0.3.1/preview-film.mp4) · [GitHub Releases](https://github.com/wingkit123/MMU-Academic-Agent/releases) · [Build scripts](scripts/film/README.md)
 
 All examples are fictional. **Timetable Planner · Alpha** has been tested on simulated pages only. Live CLiC compatibility is unverified. Confirm components, linked sections and available seats in CLiC before you enroll.
 
@@ -99,7 +99,7 @@ Run `.\.venv\Scripts\python.exe -m pytest -q` for the offline test suite. See [i
 ## Choose your path
 
 - **AI assistant** — Open the workspace in Antigravity (auto-loads `.agents/plugins/mmu-academic-agent/`), configure **OpenAI Codex** via `%USERPROFILE%\.codex\config.toml` ([config.example.toml](config.example.toml)) or **Claude Code** via `.mcp.json` ([.mcp.json.example](.mcp.json.example)), or [connect any local MCP client](docs/wiki/AI-Agents-MCP.md). Ask “Which assignments are due this week, and how fresh is the data?”
-- **Calendar** — “Strictly read-only, local-first” limits what the AI assistant may do: it must not authorize or trigger Calendar writes on your behalf. You can opt in and write directly yourself: [connect Google Calendar](docs/CALENDAR.md), then run `.\mmu.cmd calendar-sync` to preview and confirm deadlines/notices, or `.\mmu.cmd calendar-sync -Timetable` to write weekly CLIC classes. Use `.\mmu.cmd calendar-sync -Preview` for a no-write preview, or `.\mmu.cmd export-ics` to create an importable file without connecting an AI client. The legacy `gcalendar` CLI remains optional.
+- **Calendar** — “Strictly read-only, local-first” limits what the AI assistant may do: it must not authorize or trigger Calendar writes on your behalf. You can opt in and write directly yourself: [connect Google Calendar](docs/CALENDAR.md), then run `.\mmu.cmd calendar-sync`. It connects Google the first time, shows what is new or changed, and asks before writing. Use `.\mmu.cmd calendar-sync -Timetable` to write weekly CLIC classes, or `.\mmu.cmd export-ics` to create an importable file without connecting an AI client. The legacy `gcalendar` CLI remains optional.
 - **Timetable Planner · Alpha** — In the dedicated Chrome or Edge window, open one CLiC tab and select your term in My Planner. Try `.\mmu.cmd plan-timetable -FromPlanner -DayOff FRI -HtmlOut "$env:TEMP\week.html"`. See [course search and offline alternatives](docs/wiki/Timetable-Planner.md). No automatic enrollment.
 
 ## Daily workflow

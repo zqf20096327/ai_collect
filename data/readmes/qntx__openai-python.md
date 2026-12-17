@@ -4,6 +4,8 @@
 
 Drop-in OpenAI Python client with transparent [x402](https://www.x402.org/) payment support.
 
+User documentation lives in [docs/](docs/); contributor rules live in [AGENTS.md](AGENTS.md).
+
 ## License
 
 Licensed under the MIT License ([LICENSE](LICENSE) or <https://opensource.org/licenses/MIT>).

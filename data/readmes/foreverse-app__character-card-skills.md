@@ -25,23 +25,33 @@ Why this repo exists, in one experiment: we asked LLM judges to tell human-writt
 
 Grab any PNG under `cards/` and import it — SillyTavern (character import), Foreverse (character page → import), or anything that reads `chara`/`ccv3` PNG chunks. The `.v2.json` next to it is the same card for frontends that prefer JSON. Lorebooks, alternate greetings and example dialogues are embedded.
 
-## Running SillyTavern cards on Android
+## Running SillyTavern cards on Android & iOS
 
-Every card in this repo runs on a phone; the question is where the server lives. The three real options in 2026: SillyTavern inside Termux (free, but Android's phantom-process killer hunts the Node server), a cloud VPS you administer yourself, or a native tavern app with no server at all. We compared the three honestly — exact commands, failure modes, who should pick which — in [SillyTavern on Android: three roads](https://foreverse.app/blog/sillytavern-on-android-three-ways). The native-app road is what [Foreverse on Google Play](https://play.google.com/store/apps/details?id=app.foreverse.android) is for: PNG/JSON/charx cards, lorebooks, presets, regex and group chats import directly, no Termux and no server, BYOK across 62 providers.
+Every card in this repo runs on a phone; the question is where the server lives. The three real options in 2026: SillyTavern inside Termux (Android only — free, though Android's phantom-process killer can drop the Node server), a cloud VPS you administer yourself, or a native tavern app with no server at all. We compared the routes honestly in [SillyTavern Mobile Alternatives](https://foreverse.app/sillytavern-alternatives) and our [iPhone Guide](https://foreverse.app/sillytavern-iphone). The native-app road is what [Foreverse](https://github.com/foreverse-app/foreverse) ([App Store](https://apps.apple.com/app/id6791037004) · [Google Play](https://play.google.com/store/apps/details?id=app.foreverse.android)) is for: PNG/JSON/`.charx` cards, lorebooks, presets, regex and group chats import directly on Android and iPhone with no Termux and no server, BYOK across 60+ providers.
+
+Prefer inspecting or editing cards in your browser first? Try our free, zero-upload web tools at [foreverse.app/labs](https://foreverse.app/labs) ([Card Studio](https://foreverse.app/labs/card-studio) · [Card Checkup](https://foreverse.app/labs/card-checkup) · [Lorebook Editor](https://foreverse.app/labs/lorebook-editor) · [MVU Validator](https://foreverse.app/labs/mvu-validator)) or our sister MIT CLI/TypeScript repo [`foreverse-app/character-card-tools`](https://github.com/foreverse-app/character-card-tools).
 
 ## Use the skills
 
+Every skill under `skills/` is **self-contained** — it bundles its own `references/card-md-format.md` and `scripts/*.py` helpers so standalone installs work without keeping the full repository around:
+
 ```bash
 git clone https://github.com/foreverse-app/character-card-skills
-# Claude Code
-cp -r character-card-skills/skills/* ~/.claude/skills/
-# Cursor (project-level)
-cp -r character-card-skills/skills/* your-project/.cursor/skills/
-# Codex
-cp -r character-card-skills/skills/* ~/.codex/skills/
+cd character-card-skills
+
+# Recommended one-command install (macOS / Linux):
+./install.sh claude          # -> ~/.claude/skills/
+./install.sh codex           # -> ~/.codex/skills/
+./install.sh cursor /path/to/project   # -> /path/to/project/.cursor/skills/
+
+# Windows PowerShell:
+# .\install.ps1 -Target claude
+
+# Or copy directly (now self-contained):
+cp -r skills/* ~/.claude/skills/
 ```
 
-Then ask your agent to "write a character card" (写一张角色卡) — it will route through the four-axis positioning, read the matching genre playbook, and self-check against the prose discipline. For English-audience cards, ask for "an English character card" and the agent should read `character-card-author-en` instead. In the [Foreverse Android app](https://foreverse.app) the same skills are built in, wired to native scoring, cover generation, one-tap import and community publishing.
+Then ask your agent to "write a character card" (写一张角色卡) — it will route through the four-axis positioning, read the matching genre playbook, and self-check against the prose discipline. For English-audience cards, ask for "an English character card" and the agent should read `character-card-author-en` instead. In [Foreverse (Android & iOS)](https://github.com/foreverse-app/foreverse) the same skills are built in, wired to native scoring, cover generation, one-tap import and community publishing.
 
 Two authoring skills, two calibrations — not a translation pair. The Chinese skill's rules come from Chinese community data (its `SKILL.en.md` is a translated mirror for agents that prefer English instructions). The English skill's rules come from English community data, and several of them *contradict* the Chinese ones where the communities genuinely differ: greeting bands (150–350 words vs 800–2,600 characters), HTML status panels (a Western anti-pattern vs a Chinese art form), lorebook density, even the em-dash (an AI tell in Chinese prose; ordinary furniture in English RP prose — our calibration data showed 8 of 30 top human English cards exceed the density that would flag a Chinese card). The first three English cards in `cards/en/` (Rosalind, Caleb, The Lighthouse) were written *before* that re-derivation, with the Chinese methodology on an English surface; they stay in the repo as an honest contrast group. The three newer ones (Edmund, Frankie, Redline) were written by the English-native skill.
 
@@ -108,7 +118,7 @@ Content note: the genre playbooks cover adult-genre *narrative methodology* (dar
 
 ## About Foreverse
 
-We build [Foreverse](https://foreverse.app), a free Android app where novel reading, plot branching and character chat share one bookshelf — import a TXT/EPUB, fork the plot from any paragraph, chat spoiler-free with the cast, or hand a whole book to the on-shelf agent and get character cards drafted from it. Deep SillyTavern compatibility (PNG/JSON/charx, lorebooks, presets, regex, group chat) and BYOK for 60+ providers. The app itself is a free closed-source product; this repo is the open, standalone part and works without it. These skills started as the app's built-in agent skills; open-sourcing them is our way of paying the card-making community back — the statistical baselines came from reading what that community publishes. [Google Play](https://play.google.com/store/apps/details?id=app.foreverse.android) · [foreverse.app](https://foreverse.app) · [@foreverseapp](https://x.com/foreverseapp)
+We build [Foreverse](https://github.com/foreverse-app/foreverse), a native **Android & iOS** app where novel reading, plot branching and character chat share one bookshelf — import a TXT/EPUB, fork the plot from any paragraph, chat spoiler-free with the cast, or hand a whole book to the on-shelf agent and get character cards drafted from it. Deep SillyTavern compatibility (PNG/JSON/`.charx`, lorebooks, presets, regex, group chat) and BYOK for 60+ providers with zero monthly subscription. The app itself is a closed-source product; this repo and [`foreverse-app/character-card-tools`](https://github.com/foreverse-app/character-card-tools) are the open, standalone parts and work without it. [GitHub Product Hub](https://github.com/foreverse-app/foreverse) · [App Store](https://apps.apple.com/app/id6791037004) · [Google Play](https://play.google.com/store/apps/details?id=app.foreverse.android) · [foreverse.app](https://foreverse.app) · [Free Web Tools](https://foreverse.app/labs) · [@foreversesup](https://x.com/foreversesup)
 
 ## Contributing & license
 

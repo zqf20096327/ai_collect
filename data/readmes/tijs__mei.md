@@ -12,7 +12,7 @@ inference runs on your Mac; Mei serves one model per process.
 
 [Website](https://mei.computer/) · [Releases](https://github.com/tijs/mei/releases/latest) · [API compatibility](docs/OPENAI-COMPATIBILITY.md)
 
-[Mei 1.1.10](https://github.com/tijs/mei/releases/tag/v1.1.10) · [Task scores and GiraffeBench videos](https://mei.computer/#benchmarks)
+[Mei 1.1.15](https://github.com/tijs/mei/releases/tag/v1.1.15) · [Task scores and GiraffeBench videos](https://mei.computer/#benchmarks)
 See the [changelog](CHANGELOG.md) for recent releases.
 
 ## What you need
@@ -29,7 +29,7 @@ See the [changelog](CHANGELOG.md) for recent releases.
 
 ### 1. Install Mei and the model downloader
 
-**Without Homebrew**, [download the signed Mei 1.1.10 installer](https://github.com/tijs/mei/releases/download/v1.1.10/mei-1.1.10-macos-arm64.pkg).
+**Without Homebrew**, [download the signed Mei 1.1.15 installer](https://github.com/tijs/mei/releases/download/v1.1.15/mei-1.1.15-macos-arm64.pkg).
 Open the package, follow the prompts and run `mei --version` in a new Terminal
 window. For model downloads, follow the
 [standalone hf installation guide](https://huggingface.co/docs/huggingface_hub/en/guides/cli).
@@ -146,11 +146,16 @@ and [compare task scores and animations](https://mei.computer/#benchmarks).
 
 Gemma now tracks speaker changes without repeatedly scanning the chat
 history. This helps most when your app sends many short exchanges with
-each request. See the [long conversation tests](docs/RELEASE-1.1.8.md).
+each request. It also [handles long tool histories faster](docs/RELEASE-1.1.15.md)
+by stopping when it reaches the end of each group of tool results.
 
-Majorana uses less CPU while it [answers](docs/RELEASE-1.1.7.md) and
+Majorana [uses less working memory](docs/RELEASE-1.1.13.md) while
+reading prompts. Mei [uses less temporary memory](docs/RELEASE-1.1.12.md) when checking
+Majorana at startup. Majorana uses less CPU while it [answers](docs/RELEASE-1.1.7.md) and
 [between requests](docs/RELEASE-1.1.9.md). You can keep your existing
-model and setup.
+model and setup. On an M1 Max with at least 32 GiB, Majorana can also
+[reuse shared instructions and tools](docs/RELEASE-1.1.14.md) from the third
+matching request onward.
 
 On an M1 Max with at least 32 GiB of memory, Mei can speed up follow-up
 questions in two recent Gemma chats. With the default 8K setup it keeps

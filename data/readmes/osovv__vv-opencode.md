@@ -61,6 +61,7 @@ Use `vvoc sync --scope project` in each project with its own installation.
 - VVOC no longer provides `vvoc lint`, Spec Guard or eleven portable skills.
   Existing files stay in place. Check for old skill copies that could shadow new ones.
 - VVOC manages `vvoc-usage-analytics` and `vvoc-project-session-history`.
+  The history skill includes read-only SQL examples for retrospectives. Ordinary recaps do not invoke decision models.
   You install and update other skills separately.
 
 [Migration and rollback](docs/migration.md) · [Release notes](https://github.com/osovv/vv-opencode/releases)
@@ -202,30 +203,32 @@ Reading the npm package offline? The [full guides on GitHub](https://github.com/
 
 ## CLI at a glance
 
-| Command | Purpose |
-|---|---|
-| `vvoc init` | Guided setup; pass `--non-interactive` to skip prompts |
-| `vvoc inspect [sessionID]` | Read context evidence with `--json` or `--section context\|system\|tools\|cache\|changes`. Use `--section history [--top 10]` for active tool estimates or `--tree` for native subtree usage. Add [`--group-by agent\|model\|provider`](docs/plugins.md#inspect-the-session-tree) to compare recorded steps with tree totals. |
-| `vvoc inspect diff [sessionID]` | Compare the last two reported prompts and cache counts. Show [intervening history estimates](docs/plugins.md#compare-recent-prompts) and independent hook changes. Accepts `--json`. |
-| `vvoc explain [topic]` | Compare selected, recorded and observed session settings. Topics: `model`, `agent`, `config`, `tools`, `permissions`. Accepts `--session <id>` and `--json`. |
-| `vvoc install` | Non-interactive setup and scaffolding |
-| `vvoc sync` | Refresh native plugins/agents/skills registrations, prompts, skills, config |
-| `vvoc launch` | Launch OpenCode with deterministic runtime and vvoc config sources after a host-window preflight |
-| `vvoc status` | Show current installation state, including the installed OpenCode version against the supported window and combined-package registration |
-| `vvoc doctor` | Diagnose OpenCode version/window/runtime/vvoc setup problems and warn about stale managed prompts/skills, duplicate skills roots, and deprecated permission actions (exits non-zero on problems) |
-| `vvoc config validate` | Validate canonical `vvoc.json` |
-| `vvoc role list\|set\|unset` | Manage model role assignments |
-| `vvoc preset list\|show\|<name>` | Inspect or apply named presets |
-| `vvoc session set` | Change a family’s preset, role or plugin toggle, or pull defaults. Local writers coordinate through the [shared data home](docs/configuration.md#session-families). |
-| `vvoc guardian config` | Print or write the guardian section |
-| `vvoc plugin list` | List configured OpenCode package entries, removal selectors and VVOC toggles |
-| `vvoc plugin enable\|disable` | Toggle a vvoc-managed plugin on or off |
-| `vvoc patch-provider stepfun-ai\|codex\|deepseek\|alibaba\|zai\|xiaomi\|all` | Patch OpenCode providers; `codex` adds real gpt-5.5/5.6/6 models with effort variants (also accepts `openai`), `deepseek`/`alibaba`/`zai`/`xiaomi` add `#variant` suffixes on real models, `stepfun-ai` sets the StepFun `.ai` baseURL, `all` patches every provider at once |
-| `vvoc completion` | Install Bash, Zsh or Fish completions. Bash and Fish respect `XDG_CONFIG_HOME`. |
-| `vvoc telegram status\|log` | Diagnose the Telegram bridge (config, token, topics) and print the tail of its plugin log |
-| `vvoc upgrade` | Upgrade the global package and run follow-up sync; sync failure or an out-of-window host exits non-zero with best-effort method-aware host guidance |
-| `vvoc analytics cache-hit-rate` | Read the cached share of local OpenCode message input, with separate step coverage. [Definition and sources](docs/plugins.md#cache-hit-rate-analytics). |
-| `vvoc version` | Print installed version |
+Run `vvoc --help` to list commands. Add `--help` at any level, for example
+`vvoc analytics decisions --help`.
+
+History defaults to seven UTC dates through report start. Pass `--since YYYY-MM-DD`
+and `--before-ms MS` (exclusive review start), reusing both with `nextOffset`
+until null. Restart after backdated imports or edits; the cutoff is not a snapshot.
+Without a review boundary the invoking session's candidates are uncertain.
+
+Compaction reports use the same seven UTC dates and pagination. JSON is the
+default. They read local OpenCode history without making model calls.
+
+```sh
+vvoc analytics compactions --json                     # current checkout
+vvoc analytics compactions --session "$session_id"     # one local session
+vvoc analytics compactions --all-projects              # all local projects
+```
+
+**Retrospective inference is enabled by default, only on a decisions report request.**
+Masked excerpts may go to another provider and incur charges. Auto prefers the caller's
+provider, then the first enabled decision model. Pin `decisionModel` for an exclusive
+route. Set `decisionAnalytics` to `false` in `vvoc.json` to disable retrospective
+inference only, or `decisionModel` to `false` for all native decisions.
+One report can send many exchanges. Estimate with `sessions` and narrow the
+interval as needed. Check coverage, `knownCost` and `unknownCharges`; missing
+charges are not zero. Scores rank within reported model groups. A null identity
+means the provider did not supply a recognized model identifier.
 
 **Idle decisions are automatic.** If the session provider has no enabled decision model, VVOC can send [recent dialogue](docs/plugins.md#idle-decisions) to another enabled provider and incur charges. In `vvoc.json`, set top-level `decisionModel` to `false` to disable native decisions, or pin an exact route such as `"typesafe/jev-latest"`. [Guardian](docs/plugins.md#native-decision-backend) shares this selector only when `guardian.decisionBackend` is `"native"`; its default stays `fast`. See [migration instructions](docs/migrate-to-v3.md) for old decision backends.
 

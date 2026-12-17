@@ -102,21 +102,22 @@ See the [Python guide](python/README.md) for the PyTorch-style API.
 | **Layers** | 28 layers: Linear, Conv1d/2d/3d, ConvTranspose, RNN, LSTM, GRU, Transformer, BatchNorm, LayerNorm, RMSNorm, pooling, Dropout, PixelShuffle |
 | **Training** | 11 optimizers · 13 losses · 8 LR schedulers · gradient checkpointing · DDP · pipeline and tensor parallelism |
 | **LLMs** | LLaMA 7B–70B · LoRA / QLoRA · Flash Attention · GQA · ALiBi · RoPE scaling · paged and sliding-window KV cache · MoE · ring attention · speculative decoding · continuous-batching server |
-| **Compiler** | IR with 5 fusion patterns · linearization · codegen to C, PTX, SPIR-V, WGSL and MSL · AOT and JIT · kernel cache |
+| **Compiler** | IR with 9 fusion patterns plus user-defined ones · linearization · codegen to C, PTX, SPIR-V, WGSL and MSL · AOT and JIT · kernel cache |
 | **Runtime** | LLVM JIT with shape-specialized SIMD and an interpreter fallback · f32, f64, f16, bf16 and int dtypes · BLAS · TLSF allocator · memory and thread pools |
-| **Model I/O** | GGUF · SafeTensors · ONNX · PyTorch checkpoints · int8, int4 and NF4 quantization |
+| **Model I/O** | GGUF · SafeTensors · ONNX · PyTorch checkpoints · int8, int4 and NF4 quantization · quantized GGUF matmul (Q8_0, Q4_0, Q4_K) |
 | **Python** | CFFI bindings · NumPy interop · operator overloading |
 
 ## Backend status
 
 CI runs every GPU path through the CPU reference backend, mocks and emulators.
 Driver calls are only proven correct on real hardware, so the GPU backends are
-marked accordingly. Status as of 2026-08:
+marked accordingly. Status as of 2026-12:
 
 | Backend | Status | What that means |
 |:--|:--|:--|
 | CPU: SIMD, BLAS, LLVM JIT | **Stable** | Default backend; the full test suite runs on it |
 | HCQ queues, signals, pipelines | **Stable** | Same dispatch path for every backend, tested on the CPU reference |
+| Metal | **Hardware-tested** | Full test suite passes on Apple silicon, including Metal dispatch |
 | CUDA, ROCm, OpenCL, Vulkan, WebGPU | **Build-verified** | Compile everywhere, load at runtime and fail cleanly without hardware; not yet validated on a GPU |
 | NV (RM ioctl), AMD (KFD) drivers | **Experimental** | Covered by mock tests; real ioctl paths need hardware |
 | Multi-GPU: peer copy, device placement | **Simulated** | Runs on the device simulator only |

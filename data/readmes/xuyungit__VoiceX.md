@@ -2,6 +2,8 @@
 
 [English](./README.en.md) | 中文
 
+VoiceX 是一款适用于 macOS 和 Windows 的桌面语音工具。在任意应用里按下热键说话，识别结果会直接输入到光标所在处，也可以先由大模型纠错或翻译。选中文字后，还能朗读原文、译文或摘要。
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/zh/main-window-dark.png" />
@@ -9,22 +11,19 @@
   </picture>
 </p>
 
-<p align="center">
-  <img src="assets/screenshots/hud-recording.png" alt="VoiceX 录音中 HUD：空心柔光环随输入音量柔和扩张" width="80" />
-  <img src="assets/screenshots/zh/hud-window.png" alt="VoiceX 实时听写 HUD：已确认文字为白色，待定文字为灰色，底缘正中以对称声光脊显示输入电平（示例文本）" width="333" />
-  <img src="assets/screenshots/hud-waiting.png" alt="VoiceX 等待识别 HUD：冰蓝双翼对称柔光环缓旋" width="80" />
-</p>
+| 悬浮窗样式 | 录音中 | 实时听写 | 等待识别 |
+| :--- | :---: | :---: | :---: |
+| **增强** | <img src="assets/screenshots/hud-recording.png" alt="增强录音光环" width="93" /> | <img src="assets/screenshots/zh/hud-window.png" alt="增强实时听写，白色为已确认文字，灰色为待定文字" width="278" /> | <img src="assets/screenshots/hud-waiting.png" alt="增强等待识别动画" width="93" /> |
+| **经典** | <img src="assets/screenshots/classic-hud-recording.png" alt="经典录音光环" width="93" /> | <img src="assets/screenshots/zh/classic-hud-window.png" alt="经典实时听写，白色为已确认文字，灰色为待定文字" width="278" /> | <img src="assets/screenshots/classic-hud-waiting.png" alt="经典等待识别动画" width="93" /> |
 
-VoiceX 是一个跨平台的桌面语音工作台，在任意应用里说、译、听：按下热键说话，识别结果（可选经大模型纠错或翻译）直接输入到当前应用，并保存到历史记录；反过来，选中的文字也可以直接读出来，或先翻译再朗读。
-
-截图来自当前版本界面：概览核心统计为真实的累计使用数据，活动热力图、应用分布、历史、设备名称和其他设置均为示例数据，不含个人听写内容或 API 密钥。
+截图来自 macOS 原生客户端。首图中听写和朗读的累计统计及本机对照取自实际使用。常用应用、活动分布、历史记录、设备、设置和悬浮窗内容均为模拟示例。
 
 ## 亮点
 
-- **跨平台** — 支持 macOS 和 Windows，界面、HUD、托盘菜单均提供中文和英文，并可选浅色、深色或跟随系统。
+- **原生桌面界面** — macOS 和 Windows 版均使用 Rust 和 GPUI。界面、悬浮窗和托盘菜单支持中英文，主题可选浅色、深色或跟随系统。
 - **十余种语音识别引擎** — 云端和本地引擎自由切换，兼顾准确率、延迟、语种和隐私。
 - **一键多用** — 一个全局热键：轻点免提听写，长按按住说话，双击翻译。
-- **统一微光 HUD** — 置顶胶囊统一采用柔和微光反馈：录音时以空心柔光环响应音量，流式出字后收起光环并在底缘正中以对称声光脊显示电平（白色已确认、灰色待定），等待识别时切为冰蓝双翼柔光环，写入后原位淡出。
+- **两种悬浮窗样式** — 增强样式用波形显示音量，经典样式用光带。实时听写时，白色是已确认的文字，灰色部分还可能变化。
 - **大模型后处理** — 可选让大模型纠错或翻译识别结果，提示词可自定义，并会参考你的词典。
 - **选中朗读** — 在任意应用选中文字，听原文、译文或概要，支持逐句字幕。
 - **智能输入** — 通过剪贴板粘贴（自动恢复原剪贴板）或模拟键入，可按应用分别设置。
@@ -37,14 +36,12 @@ VoiceX 是一个跨平台的桌面语音工作台，在任意应用里说、译�
 
 **macOS（Apple Silicon）**
 
-1. 打开 `VoiceX_x.y.z_aarch64.dmg`，把 VoiceX 拖到「应用程序」。VoiceX 必须从 `/Applications` 启动，放在其他位置时不会运行。
+1. 打开 `VoiceX_x.y.z_aarch64.dmg`，把 VoiceX 拖到「应用程序」，再从那里启动。
 2. 安装包使用本地证书签名，未经 Apple 公证，首次打开会被系统拦截。到 **系统设置 → 隐私与安全性** 点击「仍要打开」，或在终端执行：
 
    ```bash
    xattr -dr com.apple.quarantine /Applications/VoiceX.app
    ```
-
-Intel Mac 暂无安装包，可[从源码构建](./docs/development.md)。
 
 **Windows（x64）**
 
@@ -52,7 +49,9 @@ Intel Mac 暂无安装包，可[从源码构建](./docs/development.md)。
 
 **应用内更新**
 
-正式版可在「关于」或托盘菜单检查并安装更新。更新优先从镜像下载，并验证签名；安装前会确认听写、朗读和历史处理等工作已结束。内置的本地识别引擎随应用更新，已下载的模型会保留。
+正式版可在「关于」或托盘菜单检查更新。更新包优先从镜像下载，通过签名验证后可离线安装。安装前会确认听写、朗读和历史处理等工作已结束。内置的本地识别引擎随应用更新，已下载的模型会保留。
+
+从 0.23.1 升级到 GPUI 版时，VoiceX 会沿用原来的设置、历史记录和录音目录。请先退出旧版再启动新版。如果从未设置过录音热键，请在「输入 → 热键」确认当前按键。新版在没有已保存热键时使用 **F8**。
 
 ## 首次启动
 
@@ -63,7 +62,7 @@ VoiceX 需要系统权限才能听到你的声音并替你输入。缺少权限�
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/zh/permission-setup-dark.png" />
-    <img src="assets/screenshots/zh/permission-setup.png" alt="概览页的权限设置卡片：麦克风、辅助功能、输入监控" width="648" />
+    <img src="assets/screenshots/zh/permission-setup.png" alt="概览页的权限设置卡片：麦克风、辅助功能、输入监控" width="900" />
   </picture>
 </p>
 
@@ -89,12 +88,14 @@ macOS 上需要三项权限：
 
 Windows 不需要额外授权。只有当系统关闭了麦克风权限时才会出现提示卡片，点击「打开设置」，在 **设置 → 隐私和安全性 → 麦克风** 中打开「麦克风访问权限」和「允许桌面应用访问你的麦克风」。
 
-授权完成后，可随时在 **通用** 页统一查看各项系统权限状态，并开启「登录时自动启动」（macOS 走系统登录项，Windows 写入启动项）：
+授权完成后，可以在 **通用** 页查看系统权限，也可以开启「登录时自动启动」。
+
+在 **通用 → 悬浮窗** 中，可以切换「经典」和「增强」样式，也可以开启半透明。点击「预览」即可查看听写和朗读的效果，预览期间不会录音或输入文字。
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/zh/general-settings-dark.png" />
-    <img src="assets/screenshots/zh/general-settings.png" alt="VoiceX 通用设置：登录时自动启动与系统权限状态" width="900" />
+    <img src="assets/screenshots/zh/general-settings.png" alt="VoiceX 通用设置中的启动选项、悬浮窗样式与系统权限" width="900" />
   </picture>
 </p>
 
@@ -104,7 +105,7 @@ Windows 不需要额外授权。只有当系统关闭了麦克风权限时才会
 
 ### 3. 开始听写
 
-默认听写热键在 macOS 上是 **右侧 Command**（Windows：**Ctrl + Alt + Win + Space**），可在 **输入** 页修改。光标放在任意输入框，轻点热键开始说话。
+在 **输入 → 热键** 查看或修改录音热键（图中为 **F8**）。把光标放在任意输入框，轻点一次开始说话，再按一次结束。
 
 ## 交互模式
 
@@ -118,6 +119,12 @@ Windows 不需要额外授权。只有当系统关闭了麦克风权限时才会
 
 长按阈值和双击间隔均可调。录音期间按 **Escape** 可随时取消并丢弃。
 
+使用增强样式时，翻译听写会显示金色波形，方便你在说话时确认当前模式。
+
+<p align="center">
+  <img src="assets/screenshots/zh/hud-translate.png" alt="翻译听写时的金色波形" width="203" />
+</p>
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/zh/input-settings-dark.png" />
@@ -125,7 +132,7 @@ Windows 不需要额外授权。只有当系统关闭了麦克风权限时才会
   </picture>
 </p>
 
-**录音时静音**（可选，默认关闭）：在「输入 → 麦克风」开启后，录音期间会把系统默认输出静音，结束后恢复。只切换静音开关、不改音量，播放器继续播放，音乐不会被录进去。本来就静音的设备不受影响；无法软件静音的设备（如 macOS 上的 HDMI 输出）会在设置页提示。
+在「输入 → 录音」中开启 **录音时静音**（默认关闭）后，录音期间会把系统默认输出静音，结束后恢复。只切换静音开关、不改音量，播放器继续播放，音乐不会被录进去。本来就静音的设备不受影响；无法软件静音的设备（如 macOS 上的 HDMI 输出）会在设置页提示。
 
 ## 普通朗读、翻译朗读和概要朗读
 
@@ -143,10 +150,11 @@ Windows 不需要额外授权。只有当系统关闭了麦克风权限时才会
 
 概要、翻译和整理的提示词默认收起。展开「概要提示词」可编辑整份模板，预览实际提示词或恢复默认。`{{DETAIL}}` 会替换为当前档位的要求，删除后可自行规定篇幅。超长文本分段时，模板用于最终讲稿。概要模板只保存在本机。
 
-支持进度回报的引擎会逐句显示大字幕：
+引擎支持进度回报时，可逐句显示大字幕。关闭字幕或使用系统语音时，悬浮窗会切换为紧凑的朗读指示器。
 
 <p align="center">
-  <img src="assets/screenshots/zh/reading-caption.png" alt="VoiceX 朗读字幕：当前句子显示在深色字幕条中（示例文本）" width="730" />
+  <img src="assets/screenshots/zh/reading-caption.png" alt="朗读中的当前句字幕" width="635" />
+  <img src="assets/screenshots/hud-speaking.png" alt="紧凑朗读悬浮窗" width="182" />
 </p>
 
 <p align="center">
@@ -161,7 +169,7 @@ Windows 不需要额外授权。只有当系统关闭了麦克风权限时才会
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/zh/translate-reading-settings-dark.png" />
-    <img src="assets/screenshots/zh/translate-reading-settings.png" alt="VoiceX 翻译朗读设置：语言、模型、音色和字幕开关" width="900" />
+    <img src="assets/screenshots/zh/translate-reading-settings.png" alt="VoiceX 朗读长度、概要详略程度和译文音色" width="900" />
   </picture>
 </p>
 
@@ -182,6 +190,10 @@ Windows 不需要额外授权。只有当系统关闭了麦克风权限时才会
 
 云端引擎均为流式合成，开始出声的时间因服务和网络而异，长文本分段合成。音色和支持的参数按引擎保存，可先试听；部分阿里云模型还支持用一句话描述朗读风格。
 
+Edge 无需密钥。保存朗读密钥后，可按区域查询 Azure 音色，或查询百炼 Qwen-Audio 和 CosyVoice 当前模型可用的复刻、设计音色。Azure 和百炼支持点 **ID** 分别手填普通朗读和翻译朗读音色。
+
+这三家服务的音色列表在本地缓存 24 小时，切换引擎或重启后仍可复用。过期后再次打开时可先选用已有音色，列表会在后台更新。点刷新可立即重新查询。查询不会发送朗读文本。
+
 DeepSeek 语音识别和朗读与 DeepSeek 大模型共用 API Key；语速不可调。
 
 **Windows：** 没有系统语音，默认使用 Edge 在线朗读。以管理员身份运行的应用读不到选中文字，除非 VoiceX 也以管理员身份运行。
@@ -198,14 +210,17 @@ macOS 自带同类功能（系统设置 → 辅助功能 → 朗读内容，默�
 
 ### 命令行导出 MP3
 
-`voicex-tts` 可以把文本或 Markdown 文件合成为 MP3，复用桌面端保存的朗读引擎、音色和大模型设置。目前需要从源码运行：
+`voicex-tts` 可以把文本或 Markdown 文件合成为 MP3，复用桌面端保存的朗读引擎、音色和大模型设置。桌面安装包和更新包不包含这个命令行工具。需要时可在仓库根目录单独编译，或直接从源码运行。
 
 ```bash
+# 单独编译到 target/release/voicex-tts（Windows 为 voicex-tts.exe）
+cargo build --locked --release -p voicex-gpui --bin voicex-tts
+
 # 直接使用 Edge 在线语音，不经过大模型
-cargo run --manifest-path src-tauri/Cargo.toml --bin voicex-tts -- notes.md --tts edge --no-llm
+cargo run -p voicex-gpui --bin voicex-tts -- notes.md --tts edge --no-llm
 
 # 使用已配置的朗读大模型翻译成英文，并保留处理后的文本
-cargo run --manifest-path src-tauri/Cargo.toml --bin voicex-tts -- notes.md --translate --to en --save-text notes.en.txt -o notes.en.mp3
+cargo run -p voicex-gpui --bin voicex-tts -- notes.md --translate --to en --save-text notes.en.txt -o notes.en.mp3
 ```
 
 默认输出为输入文件名加 `.mp3`（如 `notes.md.mp3`），完整选项见 `--help`。桌面端选择系统语音时，导出改用 Edge；DeepSeek 暂不支持 MP3 导出，请使用 `--tts` 选择其他引擎。合成全部成功后才替换目标文件，失败时保留原文件。
@@ -235,7 +250,7 @@ cargo run --manifest-path src-tauri/Cargo.toml --bin voicex-tts -- notes.md --tr
 | Fun-ASR Realtime | 云端实时 | 阿里云百炼；低延迟；部分模型可使用词典作为上下文 |
 | 通义千问（百炼 ASR） | 云端实时流式（默认） / 录完识别 | Qwen Audio 需要百炼业务空间 ID 或完整的业务空间端点，支持热词权重和实时上下文。录后整段精修默认关闭；录完识别和启用录后精修时单次最长 5 分钟 |
 | Google Gemini | 云端实时 / 录完识别（默认） | 两个专用实时转写模型单次最长 10 分钟。`gemini-3.8-live` 和 `gemini-4-live` 可能在录音结束后才出字，也可能产生语音输出费用。4 Live 实测可能漏掉句尾 |
-| Cohere | 录完识别 | 需指定语言，提供阿语预设 |
+| Cohere | 录完识别 | 14 种语言可选，Transcribe 2 / Nano 支持自动检测 |
 | Soniox | 云端实时 | 支持热词和语言提示 |
 | StepAudio（阶跃星辰） | 录完识别 | 单次录音最长 30 分钟 |
 | 小米 MiMo | 录完识别 | 默认自动检测语言，可指定中文或英文 |
@@ -250,7 +265,7 @@ cargo run --manifest-path src-tauri/Cargo.toml --bin voicex-tts -- notes.md --tr
 
 ### 内置 ASR 模型预设
 
-下表按识别模式列出 [VoiceX 模型目录](src/shared/asrModels.json) 中的可选预设。
+下表按识别模式列出 [VoiceX 模型目录](assets/config/asr/models.json) 中的可选预设。
 
 | 引擎 | 识别模式 | 默认模型 | 其他可选模型 |
 |---|---|---|---|
@@ -309,12 +324,21 @@ VoiceX 提供两种内置本地离线识别引擎，音频均在本机识别、�
 
 ## 大模型（LLM）
 
-可选让大模型对识别结果做纠错或翻译。在 **LLM** 页选择提供商并填入 API Key，支持一键刷新并选择可用模型：
+可以让大模型纠错或翻译听写结果。在 **LLM** 页选择服务提供方，填入 API Key，点击「刷新模型」获取可用模型。
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/zh/llm-settings-dark.png" />
     <img src="assets/screenshots/zh/llm-settings.png" alt="VoiceX 大模型设置：提供商、模型刷新、推理强度预览与连通性测试" width="900" />
+  </picture>
+</p>
+
+「模型名称」支持直接输入模型 ID，也可以展开列表，输入关键词筛选后选择。
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/zh/model-choices-dark.png" />
+    <img src="assets/screenshots/zh/model-choices.png" alt="可输入的模型名称和展开的模型列表" width="300" />
   </picture>
 </p>
 
@@ -336,7 +360,16 @@ VoiceX 提供两种内置本地离线识别引擎，音频均在本机识别、�
 
 ## 词典与替换规则
 
-- **词典** — 每行一个词。在 ASR 页为当前引擎打开「此服务使用热词 / 词典」，即可把词典作为识别提示传给该引擎。开关按引擎分别保存。Google Gemini 和腾讯云语音识别默认关闭。百度语音识别、Cohere、小米 MiMo、DeepSeek 和 Coli 的词典开关不可用。大模型纠错独立使用词典。
+在 **热词** 页输入专有名词，按回车添加。点击词条旁的 × 即可移除。
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/zh/dictionary-dark.png" />
+    <img src="assets/screenshots/zh/dictionary.png" alt="热词页中的示例词条" width="684" />
+  </picture>
+</p>
+
+- **词典** — 在 ASR 页为当前引擎打开「此服务使用热词 / 词典」，即可把词典作为识别提示传给该引擎。开关按引擎分别保存。Google Gemini 和腾讯云语音识别默认关闭。百度语音识别、Cohere、小米 MiMo、DeepSeek 和 Coli 的词典开关不可用。大模型纠错独立使用词典。
 - **腾讯云热词** — 打开词典开关后，混元 ASR 单次最多发送 100 个词条，中英大模型 2.0 最多发送 128 个。每条最多 30 个字符，其中汉字最多 10 个，且不能含空白、英文逗号或竖线。
 - **替换规则** — 精确、包含或正则匹配，在输入前替换识别结果；精确匹配忽略末尾标点。
 - **文本格式** — 自动去掉短句末尾的标点（字数阈值可调），也可选删除多余空行。
@@ -358,13 +391,13 @@ VoiceX 提供两种内置本地离线识别引擎，音频均在本机识别、�
 
 - 按日期分组浏览全部听写，点击行即可查看详情，也可回放录音、复制，并对比原始识别结果与大模型纠正结果。
 - 搜索本机保存的全部历史，包括原文、输出文本和修改稿；空格分隔的关键词须全部命中，英文忽略大小写。可按听写、翻译听写、翻译朗读、识别失败或目标应用筛选，结果标亮命中内容并保留原有操作。
-- 可直接编辑最终文本，修改后标记为「已修改」，复制时使用修改稿；修改只保存在本机。
+- 可直接编辑最终文本，修改后标记为「已修改」，复制时使用修改稿。如需跨设备同步修改稿，请在「同步」页开启「同时同步听写历史」和「同步修改稿」。
 - 在「输入」中开启「记录输入后的修改」后，会短时观察你在支持的应用中对文字的后续修改，并在「历史 → 修改记录」中展示前后对比（默认关闭）。
 - 可把某条记录翻译成英文并复制译文。
 - 可对任意录音换一个引擎重新识别，对比效果；也可以把结果重新输入到当前应用。
 - 识别失败的录音会保留下来，稍后可重新识别，不必重说。
 - 文本和录音的保留期可选 7 / 30 / 180 / 365 天或永久。
-- 概览统计听写和朗读的总量、时长、速度和 AI 调用次数（同时给出账户总计与本机数据），切换到「活动与应用」还可查看近 52 周的听写活动热力图与各目标应用的使用分布：
+- 在「概览」中选择「全部设备」，可以在累计数字下方对照本机用量。选择「仅本机」可单独查看当前设备。切换到「活动与应用」可查看近 52 周的听写热力图、应用分布和模型用量。
 
 <p align="center">
   <picture>
@@ -377,6 +410,13 @@ VoiceX 提供两种内置本地离线识别引擎，音频均在本机识别、�
 
 在「设置 → 同步」中配对设备，可端到端加密同步统计、听写历史与修改稿。词典、替换规则、自定义提示词各有独立开关，每台设备默认关闭。首次开启会合并已有内容。同一原词的规则发生冲突时会暂停生效，两版都可在同步设置中查看和选择。录音和 API 密钥保存在本机。[自建服务器说明](./sync-server/README.md)
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/zh/sync-settings-dark.png" />
+    <img src="assets/screenshots/zh/sync-settings.png" alt="同步设置示例，显示本机同步范围、同步状态和两台已关联设备" width="900" />
+  </picture>
+</p>
+
 ## 已知限制
 
 - macOS 安装包仅支持 Apple Silicon，且未经 Apple 公证。
@@ -384,7 +424,7 @@ VoiceX 提供两种内置本地离线识别引擎，音频均在本机识别、�
 
 ## 从源码构建
 
-开发环境、构建、本地签名和项目结构见 [docs/development.md](./docs/development.md)。
+原生桌面版使用 Rust 和 GPUI。按[开发指南](./docs/development.md)准备环境后，在仓库根目录运行 `cargo xtask lab` 可隔离试用。运行 `cargo xtask dev` 会使用正式版的数据和同步设置。
 
 ## License
 

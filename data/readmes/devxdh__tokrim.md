@@ -1,6 +1,6 @@
 # tokrim (`tkr`)
 
-**Strip noise from `gh`, `curl`, and `wget` output before your AI coding agent reads it.**
+**Strip noise from `gh`, `glab`, `kubectl`, `curl`, and `wget` output before your AI coding agent reads it.**
 
 [![CI](https://github.com/devxdh/tokrim/actions/workflows/ci.yml/badge.svg)](https://github.com/devxdh/tokrim/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/devxdh/tokrim)](https://github.com/devxdh/tokrim/releases)
@@ -14,7 +14,7 @@
 
 When an AI agent runs `gh run view --log`, `gh pr view`, `gh api`, or `curl`, most of what comes back is noise: website navbars, `<script>` tags, base64 images, bot footers, RFC3339 timestamps, and null JSON fields.
 
-`tkr` is a small, single-binary Rust proxy that sits in front of `gh`, `curl`, and `wget`. It cleans output locally using fixed format rules—while keeping code blocks, error traces, valid JSON, and exit codes intact, and saving the raw output to disk if the agent ever needs to `grep` something back.
+`tkr` is a small, single-binary Rust proxy that sits in front of `gh`, `glab`, `kubectl`, `curl`, and `wget`. It cleans output locally using fixed format rules—while keeping code blocks, error traces, valid JSON, and exit codes intact, and saving the raw output to disk if the agent ever needs to `grep` something back.
 
 ---
 
@@ -116,17 +116,18 @@ tkr stats
 
 ## Real-World Results
 
-Measured on live GitHub repos and web pages (see [REPORT.md](./REPORT.md) for the full dataset and [Raw vs `rtk 1.3.0` vs `tkr 0.4.0`](./REPORT.md#1-raw-vs-rtk-130-vs-tkr-040-issue-1)):
+Measured on live GitHub, GitLab, Kubernetes, and HTTPS targets (see [REPORT.md](./REPORT.md) and per-tool reports: [gh](./reports/gh.md), [curl/wget](./reports/curl_wget.md), [kubectl](./reports/kubectl.md), [glab](./reports/glab.md)):
 
 | Command | Raw | `tkr` | Saved |
 | :--- | ---: | ---: | ---: |
-| `curl -sL https://en.wikipedia.org/wiki/Rust_(programming_language)` | ~271,202 tok | ~4,489 tok | **98%** |
-| `curl -sL https://github.com/asyncapi/generator` | ~94,986 tok | ~5,415 tok | **94%** |
-| `curl -sL https://crates.io/api/v1/crates/serde_json` | ~72,401 tok | ~8,207 tok | **88%** |
+| `gh pr checks 2356 -R asyncapi/generator` | ~584 tok | ~8 tok | **98%** |
+| `curl -sL https://en.wikipedia.org/wiki/Rust_(programming_language)` | ~271,203 tok | ~4,486 tok | **98%** |
+| `curl -sL https://github.com/asyncapi/generator` | ~95,225 tok | ~5,589 tok | **94%** |
+| `curl -sL https://crates.io/api/v1/crates/serde_json` | ~72,390 tok | ~4,942 tok | **93%** |
 | `gh run view 48542850387 -R asyncapi/generator --log` | ~58,367 tok | ~8,233 tok | **85%** |
-| `gh api repos/BurntSushi/ripgrep` | ~1,371 tok | ~415 tok | **69%** |
-| `curl -sL https://docs.rs/memchr/latest/memchr/` | ~6,609 tok | ~2,306 tok | **65%** |
-| `gh api repos/asyncapi/generator/pulls/2356` | ~6,685 tok | ~2,948 tok | **55%** |
+| `gh api repos/asyncapi/generator/pulls/2356` | ~6,275 tok | ~1,593 tok | **74%** |
+| `gh api repos/BurntSushi/ripgrep` | ~1,372 tok | ~415 tok | **69%** |
+| `curl -sL https://docs.rs/memchr/latest/memchr/` | ~6,611 tok | ~2,306 tok | **65%** |
 
 *(Plain human prose—like a normal issue description—is left untouched so real details stay intact.)*
 
@@ -136,12 +137,12 @@ Measured on live GitHub repos and web pages (see [REPORT.md](./REPORT.md) for th
 
 | Tool / Command | Pipeline | What `tkr` Does |
 | :--- | :--- | :--- |
-| `gh pr view/comment`, `gh issue view/comment`, `gh release view`, `gh repo view` | **Markdown** | Keeps fenced code blocks (` ``` ` / `~~~`) as-is; strips HTML comments, `<svg>`, `<picture>`, base64 images, and badge tables; opens `<details><summary>` blocks. |
-| `gh run view --log` / `--log-failed` | **CI Logs** | Strips ANSI colors, RFC3339 timestamps, and `##[group]` markers; groups `<job>\t<step>\t` lines under one header per step; collapses duplicate lines into `(xN)`. |
-| `gh api`, `gh ... --json`, HTTP JSON | **JSON** | Drops `null`, empty strings/arrays/objects, and noisy GitHub `*_url` fields (keeping `html_url`, `diff_url`, `patch_url`, `clone_url`, `ssh_url`, `git_url`). Keeps `stdout` valid JSON even above 32 KB by structurally trimming oversized arrays. |
+| `gh pr view/comment`, `gh issue view/comment`, `gh release view`, `gh repo view`, `glab mr/issue/release/repo view` | **Markdown** | Keeps fenced code blocks (` ``` ` / `~~~`) as-is; strips HTML comments, `<svg>`, `<picture>`, base64 images, and badge tables; opens `<details><summary>` blocks. |
+| `gh run view --log` / `--log-failed`, `glab ci trace`, `kubectl logs` / `describe` | **CI & Pod Logs** | Strips ANSI colors, RFC3339 timestamps, and `##[group]` markers; groups `<job>\t<step>\t` lines under one header per step; collapses duplicate lines into `(xN)`. |
+| `gh api`, `gh ... --json`, `glab api`, `kubectl get -o json`, HTTP JSON | **JSON** | Drops `null`, empty strings/arrays/objects, and noisy GitHub/GitLab/Kubernetes boilerplate (`*_url`, `avatar_url`, `_links`, `managedFields`, `last-applied-configuration`, duplicated PR repos). Keeps `stdout` valid JSON even above 32 KB by structurally trimming oversized arrays. |
 | `curl`, `wget -O-` (HTML) | **HTML** | Isolates `<main>`/`<article>` when present; drops `<script>`, `<style>`, `<nav>`, `<footer>`, `<aside>`, `<svg>`; converts headings, lists, links, tables, and `<pre><code class="language-...">` blocks to Markdown. |
-| `gh pr diff` | **Diff** | Replaces lockfile (`Cargo.lock`, `package-lock.json`, `yarn.lock`, etc.) and generated/minified (`*.min.js`, `*.snap`, `*.pb.go`, `*.map`) hunks with one-line summaries; keeps source diffs intact. |
-| `gh pr/issue/run/release list`, `gh pr checks`, `gh search ...` | **List** | Collapses tab padding into ` \| `-separated columns and trims `YYYY-MM-DDTHH:MM:SSZ` timestamps to `YYYY-MM-DD`. |
+| `gh pr diff`, `glab mr diff` | **Diff** | Replaces lockfile (`Cargo.lock`, `package-lock.json`, `yarn.lock`, etc.) and generated/minified (`*.min.js`, `*.snap`, `*.pb.go`, `*.map`) hunks with one-line summaries; keeps source diffs intact. |
+| `gh`/`glab` lists, `gh pr checks`, `gh search`, `kubectl get`/`events`/`top` | **List** | Collapses tab or multi-space padding into ` \| `-separated columns, trims `YYYY-MM-DDTHH:MM:SSZ` timestamps to `YYYY-MM-DD`, and summarizes passing `gh pr checks` while keeping failing rows. |
 | `<cmd> \| tkr pipe` | **Auto-sniff** | Detects JSON, HTML, diffs, CI logs, or Markdown from `stdin` (or accepts `--json`, `--html`, `--md`, `--log`, `--diff`, `--list`). |
 
 ---
@@ -179,6 +180,6 @@ Measured on live GitHub repos and web pages (see [REPORT.md](./REPORT.md) for th
 
 ## Contributing & License
 
-Contributions are welcome—see [AGENTS.md](./AGENTS.md) for architecture invariants and CI checks (`cargo fmt`, `cargo clippy`, `cargo test --locked`).
+Contributions are welcome—see [CONTRIBUTING.md](./CONTRIBUTING.md) to get started and [architecture.md](./architecture.md) for how routing, cleaners, and `.raw` spill recovery fit together.
 
 Licensed under [MIT](./LICENSE).

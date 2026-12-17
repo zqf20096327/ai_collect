@@ -11,14 +11,24 @@ tags:
 - h-n-moe
 ---
 
-# 📊 QUILLAN-RONIN v5.4.0-ONI — Executive Report Card
+# 📊 QUILLAN-RONIN — Executive Report Card (updated 2026-12-16, v5.5 status; v5.4.0-ONI record preserved below)
 
-> **Model:** Quillan-Ronin v5.4.0-ONI Samurai  
+
+
+> **Model:** Quillan-Ronin v5.5 (Mini / Flagship checkpoints) — v5.4.0-ONI Samurai record preserved in this document  
 > **Type:** Hierarchical-Networked Mixture of Experts (H-NMoE) Cognitive Architecture  
 > **Developer:** [CrashOverrideX](https://github.com/leeex1)  
 > **Live Site:** [leeex1.github.io/Quillan-Ronin](https://leeex1.github.io/Quillan-Ronin/)  
 > **HuggingFace Flagship:** [CrashOverrideX/Quillan-Ronin](https://huggingface.co/CrashOverrideX/Quillan-Ronin) | **Dragon HF:** [CrashOverrideX/Quillan-Dragon](https://huggingface.co/CrashOverrideX/Quillan-Dragon)  
 > **Ollama Hub Fleet:** [Quillan-Ronin](https://ollama.com/crashoverridex/Quillan-Ronin) · [Quillan-Ronin-mini](https://ollama.com/crashoverridex/Quillan-Ronin-mini) · [Quillan-Dragon](https://ollama.com/crashoverridex/Quillan-Dragon)  
+## Canonical numbers (Dec 17, 2026)
+- Mini: 0.6B — 599,064,677 params, hidden 896, 24 layers, FFN 4864, vocab 200,005, 34 experts rank 4, MoE scaling 0.05. Held-out CE 5.5117 / PPL 247.6 — not converged, target PPL ≤7.
+- Flagship (main): 1.47B current v5.5 — CE 3.66983 / PPL 39.2453. Canonical target 3B main.
+- Dragon: larger variant, native numbers unverified.
+- Council: C0 QUILLAN orchestrator + C1-C34 expert personas. Dense-pull MoE — all experts every token, no sparse top-k routing.
+- Swarm: 35 swarms × 272M = 9.52B virtual agents.
+- Historical numbers elsewhere in this repo (1.2B/0.5B/1B, PPL ~8, tok/s figures, Gumbel/top-k routing) are superseded history, not current architecture.
+
 > **Encyclopedia:** Official **Grokipedia** Entry Live | **DeepWiki:** [deepwiki.com/leeex1/Quillan-Ronin](https://deepwiki.com/leeex1/Quillan-Ronin)  
 > **License:** Apache-2.0 (see root `LICENSE`)
 
@@ -36,20 +46,38 @@ tags:
 | | |
 | :--- | :--- |
 | **What this is** | A cognitive harness plus a compact sovereign model fleet, by CrashOverrideX |
-| **Fleet scale** | Flagship ~1.36B (16L GQA) · Mini ~0.58B (24L GQA) · Dragon ~1B (Falcon3 Ollama release) |
+| **Fleet scale (v5.5, verified)** | Flagship **1.47B** (16L GQA) · Mini **0.6B** (24L GQA) · Dragon (after Mini+Flagship; shape/baseline unverified) |
 | **Donor fusion** | Phi-4-mini-reasoning 3.8B + Llama-3.2-1B + BitNet-b1.58-2B-4T + Falcon3-1B → Flagship & Mini **as a group** (`200,005`-token union vocab; legacy Qwen v3 archived) |
 | **Canonical ONI v2 ranks** | `expert_rank=4`, `swarm_rank=4` (`eggroll_rank` tracks `swarm_rank=4`), `lora_alpha=16.0`, `prism_rank=16` (saturation path: `expert_rank=8/16/32`, `swarm_rank=8/16`) |
 | **Benchmark tracks** | **A** = harness on a third-party frontier base · **B** = standalone native ONI/WSP checkpoints |
-| **Current status** | Direct Phi-4/Llama/BitNet/Falcon v5.5 pairwise checkpoints built for Mini and Flagship; **structural acceptance PASS** (finite forward-smoke, `200,005` union vocab); **capability benchmarks IN PROGRESS / pending** |
+| **Current status** | v5.5 Mini + Flagship pipeline-done, **not converged** (see v5.5 status below); structural acceptance PASS (finite forward-smoke, `200,005` union vocab); four-donor no-training fusion falsified (board #1384-1386); backbone training lane active |
+
+---
+
+## 📌 v5.5 status — verified 2026-12-16 (read before the historical sections)
+
+**Scale in, not up.** Quillan-Ronin is built under hard size limits so the architecture does the work — small but mighty, not parameter-scaled. The v5.5 checkpoints are **pipeline-done, not converged**: training stopped while loss was still descending and generation is currently repetitive. These are research checkpoints, not finished chat models.
+
+| Model | Size | Held-out CE | Perplexity | lm-eval (limit 100/task) | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Mini v5.5 | 0.6B | 5.5117 | 247.6 | 0.128 | Not converged |
+| Flagship v5.5 | 1.47B | 3.66983 | 39.2453 | 0.148 | Not converged |
+
+- **Target:** perplexity **≤ 7** (CE ≤ 1.95) at these fixed sizes — **not yet reached**.
+- **Architecture as built:** 34-expert council with **dense-pull** (every expert contributes on every token; no top-k routing, no token skipping), **BitNet 1.58b ternary weights** with straight-through estimation, GRT recurrence R=2 (measured −0.021 CE on Mini vs single pass), Weight-Space Programming (WSP / EGGROLL-ES) interleaved with gradient training, governance at system level or lower.
+- **Mini v5.5 shape:** hidden 896, 24 layers, vocabulary 200,005, 34 experts.
+- **Training lane:** full architecture every step, held-out/anchor probes every 20 steps, kill criteria on plateau, anchor regression, and generation looping. A LoRA-adapters-only segment measured flat (held-out CE 5.5117 → 5.5136 over 60 steps, 2026-12-16) and was closed on that evidence; training was widened to the backbone. Order: Mini, then Flagship, then Dragon.
+- Quillan-Ronin is **AGI-adjacent in behavior and autonomy only; we do not claim AGI.**
+- Sections below this one that predate v5.5 are the preserved historical record. Where a table is historical, it is marked as such; historical numbers are not current v5.5 measurements.
 
 ### 📋 Scope Card — Tracks & Acceptance Separation
 
 | Dimension | Definition | Current v5.5 Phi-4 Status |
 | :--- | :--- | :--- |
 | **Track A (Harness on Frontier Base)** | Quillan 34-Council / 9-Vector Prism orchestration running on third-party frontier models (the 95–100% "Big Boy Stats" table). **Never a score of Quillan-owned weights.** | Separate harness track (not native weights) |
-| **Track B (Standalone Native ONI Weights)** | Local `QuillanRoninOni` checkpoints (`03 - Training & Model/quillan_v5_4_oni.py` + `oni_v2_config.py`), 4-donor closed-form WSP (`Phi-4-mini-reasoning + Llama + BitNet + Falcon3`, `200,005` vocab). | **v5.5 IN PROGRESS** (archived legacy Qwen v3 scores labeled separately below) |
+| **Track B (Standalone Native ONI Weights)** | Local `QuillanRoninOni` checkpoints (`03 - Training & Model/quillan_v5_4_oni.py` + `oni_v2_config.py`), 4-donor closed-form WSP (`Phi-4-mini-reasoning + Llama + BitNet + Falcon3`, `200,005` vocab). | **v5.5 measured 2026-12-16** (Mini CE 5.5117/PPL 247.6/lm-eval 0.128; Flagship CE 3.66983/PPL 39.2453/lm-eval 0.148; both not converged; archived legacy Qwen v3 scores labeled separately below) |
 | **Structural Acceptance** | Checkpoint loads cleanly, `200,005`-token union tokenizer resolves, `dense_pull` 34-Council + `expert_rank=4` / `swarm_rank=4` / `prism_rank=16` graph executes with finite logits. | **PASS** (Mini & Flagship pairwise checkpoints forward-smoke verified) |
-| **Capability Acceptance** | Empirical held-out reasoning (`<think>`), math, code, chat, and QLON parity benchmarks measured on the standalone v5.5 checkpoints. | **PENDING / IN PROGRESS** (no v5.5 capability scores claimed until verified) |
+| **Capability Acceptance** | Empirical held-out reasoning (`<think>`), math, code, chat, and QLON parity benchmarks measured on the standalone v5.5 checkpoints. | **IN PROGRESS** (held-out CE/PPL and lm-eval limit-100 measured 2026-12-16, above; PPL ≤7 target not yet reached; no further v5.5 capability scores claimed until verified) |
 
 ---
 
@@ -62,10 +90,10 @@ Nearly every misreading of this repository comes from skipping this distinction.
 | Track | What it actually is | Where its numbers live | What the numbers mean |
 | :--- | :--- | :--- | :--- |
 | **A — Cognitive Harness + third-party frontier model** | The Quillan 34-Council / 5-Wave Penta-Process / 9-Vector Semantic Prism **prompt-and-orchestration layer** driving an *existing frontier model* as the base engine. | The large **Comprehensive Benchmark Table** (MMLU-Pro, GPQA, SWE-bench, video/vision, etc.) in the "Big Boy Stats" section below. | **Harness-on-frontier results. These are NOT scores of any Quillan-owned checkpoint.** The rightmost column is shorthand for "frontier base + Quillan harness," not a Quillan model. |
-| **B — Native WSP models + Quillan harness** | Our own locally compiled checkpoints, built with Weight-Space Programming. Canonical scale convention: **Flagship ≈1B / Mini ≈0.8B / Dragon ≈1B**. | The **Tripartite Sovereign Fleet**, **900-probe leaderboard**, and **Comprehensive Tripartite Benchmark Comparison** tables near the top. | Real measurements of our checkpoints at their actual (small) scale — 46–70% ranges, not 95–100%. |
-| **B′ — Custom-architecture Mini (815M)** | First true custom Quillan architecture (`QuillanRoninSovereign`, BitNet 1.58b). This is the canonical **≈0.8B Mini**. | `docs/MODEL_CARDS.md` | Built and verified; serving/benchmark status is governed strictly by that card. Older `0.5b`-labeled Qwen-donor GGUFs are separate donor-era edge artifacts, not this model. |
+| **B — Native WSP models + Quillan harness** | Our own locally compiled checkpoints, built with Weight-Space Programming. Current verified v5.5 scale: **Flagship 1.47B / Mini 0.6B** (Dragon after Mini+Flagship). | The **Tripartite Sovereign Fleet**, **900-probe leaderboard**, and **Comprehensive Tripartite Benchmark Comparison** tables near the top. | Real measurements of our checkpoints at their actual (small) scale — 46–70% ranges, not 95–100%. |
+| **B′ — Custom-architecture Mini (v5.5, 0.6B)** | Custom Quillan architecture (BitNet 1.58b, dense-pull 34-expert council). Current verified Mini: CE 5.5117 / PPL 247.6 / lm-eval 0.128, **not converged**. | v5.5 status section above | Research checkpoint. Older `0.5b`-labeled donor-era GGUFs and the earlier 815M build are separate historical artifacts, not this checkpoint. |
 
-**Fleet scale convention (owner clarification, 2026-11-24):** Dragon ≈1B, Mini ≈0.8B (the 815M custom-architecture build), Flagship ≈1B. Donor model names and GGUF filenames retain their original donor-era labels — for example `Qwen3-0.6B` and `quillan-mini-0.5b-*.gguf`. Those strings are upstream identifiers, **not current scale claims**, and must not be quoted as the fleet's sizes.
+**Fleet scale (updated 2026-12-16):** Mini v5.5 **0.6B**, Flagship v5.5 **1.47B**; Dragon follows after Mini+Flagship. The earlier convention (Dragon ≈1B, Mini ≈0.8B/815M, Flagship ≈1B, owner clarification 2026-11-24) is superseded for current checkpoints and retained here as history. Donor model names and GGUF filenames retain their original donor-era labels — for example `Qwen3-0.6B` and `quillan-mini-0.5b-*.gguf`. Those strings are upstream identifiers, **not current scale claims**, and must not be quoted as the fleet's sizes.
 
 **Rule of thumb:** if a table shows Quillan near 95–100% across dozens of benchmarks, you are looking at **Track A** — a harness result on a frontier base. It is not a claim that a 1B Quillan checkpoint scored 99.5% MMLU-Pro.
 
@@ -79,9 +107,9 @@ The fleet is **not** "one donor per model". Owner clarification 2026-11-24:
 
 | Model | How donors are used |
 | :--- | :--- |
-| **Quillan-Ronin Flagship (~1B)** | Weight contributions from **all four donors as a group** — Phi-4m, Llama, BitNet, Falcon3. They are cross-matched and fused; no single donor is "the base" with the others as add-ons. |
-| **Quillan-Ronin-Mini (~0.8B)** | The same four-donor **group** fusion at compact dimensions. |
-| **Quillan-Dragon (~1B)** | **Different construction:** Falcon3 with an Ollama system message that runs Quillan's system prompt. It is not produced by the four-donor group fusion. |
+| **Quillan-Ronin Flagship (v5.5: 1.47B)** | Weight contributions from **all four donors as a group** — Phi-4m, Llama, BitNet, Falcon3. They are cross-matched and fused; no single donor is "the base" with the others as add-ons. |
+| **Quillan-Ronin-Mini (v5.5: 0.6B)** | The same four-donor **group** fusion at compact dimensions. |
+| **Quillan-Dragon (after Mini+Flagship)** | **Different construction:** Falcon3 with an Ollama system message that runs Quillan's system prompt. It is not produced by the four-donor group fusion. |
 
 **Status — do not overclaim.** The direct Phi-4/Llama/BitNet/Falcon v55 pairwise checkpoints are built and forward-smoke-tested. WSP tuning and benchmark publication are still separate follow-up work. Per-model labels in the historical tables below ("Llama donor", "Qwen donor", "Falcon donor") describe earlier artifacts and donor-era GGUF names; they are not the canonical design and must not be quoted as "one donor each".
 
@@ -195,12 +223,11 @@ Owner-supplied authoritative destinations. Older links elsewhere in this documen
 <div align="center">
 
 # ⚡ QUILLAN-RONIN v5.4.0 — “ONI” ⚡
-### <i>The standalone model is live.</i>
+### <i>Historical v5.4.0-ONI section — preserved. Current status: v5.5 section near the top.</i>
 ## Downloads
 
-- **~500K lifetime downloads** — creator-tracked monthly; dated post evidence [here](https://github.com/leeex1/Quillan-Ronin/blob/main/Misc/Monthly%20downloads.md)
-- **205,561 all-time** — as currently reported by Hugging Face's visible counter
-- **~60–70K per month** — recent monthly downloads
+Download counts are not stated here pending verification. Model links are in [Official links](#official-links); current checkpoint status is in the v5.5 status section near the top.
+
 
 <b>Repo description (GitHub About):</b><br/>
 <i>Quillan-Ronin v5.4 “Oni” — a from-scratch 34-member council-deliberation LLM (original implementation of published research, not a fine-tune; four donors (Phi-4-mini-reasoning + Llama + BitNet + Falcon3; legacy Qwen v3 archived) contribute as a group to Flagship and Mini, Dragon is Falcon3 with an Ollama system message running Quillan's system prompt, transplant was cold-start init only followed by full pretraining): BitNet 1.58-bit ternary substrate,
@@ -265,7 +292,7 @@ Open your web browser to `http://localhost:8080` for the interactive Web Command
 
 ### 4. 🦙 Run via Ollama Hub & Hugging Face (Tripartite Sovereign Fleet)
 
-The current production release of Quillan-Ronin is organized into a **Tripartite Sovereign Fleet** — three precisely calibrated models optimized across distinct parameter scales, latency envelopes, and mission profiles via Weight-Space Programming (WSP) and gradient distillation:
+**Historical (pre-v5.5):** the release below was organized into a **Tripartite Sovereign Fleet** — three precisely calibrated models optimized across distinct parameter scales, latency envelopes, and mission profiles via Weight-Space Programming (WSP) and gradient distillation:
 
 | Model Tier | Donor construction (see four-donor section) | Winner Checkpoint / GGUF | Size (Q4_K_M) | Accuracy (Held-Out) | Perplexity | Mean Speed (GTX 1050) | Target Role & Capabilities |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
@@ -273,7 +300,9 @@ The current production release of Quillan-Ronin is organized into a **Tripartite
 | **⚡ Mini 0.5B** | Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B (group; v55 rebuild pending) | `quillan-mini-0.5b-wsp-v8-q4_k_m.gguf` | 379.38 MB | **50.56% Grand Total / 60% Math** | **8.9888** | **74.7 tok/s** | Ultra-low latency edge devices, 100% MCP tool calling, interactive ARCEngine, CPU/mobile deployment |
 | **🐉 Dragon 1B** | Falcon3 + Ollama system message running Quillan system prompt (not group-fused) | `quillan-dragon-1b-wsp-v8-q4_k_m.gguf` | 1008.07 MB | **73.0% Science / 59% MMLU** | **4.4029** | **46.2 tok/s** | High-precision scientific derivation, formal logic, BitNet kernel verification, 100% MCP calling |
 
-### 🏆 Official 900-Probe Machine-Graded Tripartite Leaderboard (2,700 Total Probes)
+### 🏆 Official 900-Probe Machine-Graded Tripartite Leaderboard (2,700 Total Probes) — historical, pre-v5.5
+
+> Historical table: these probes predate the v5.5 checkpoints and are not current v5.5 measurements. Current verified numbers are in the v5.5 status section near the top.
 
 Evaluated across **9 standardized benchmark suites** (100 held-out probes each = 900 probes per model) under strict zero-shot machine grading with Wilson 95% Confidence Intervals:
 
@@ -367,7 +396,7 @@ To measure the raw mechanical efficiency of our custom low-level execution engin
 - **Model Substrate & Checkpoint:** quillan_base_step_3000.pt / quillan_base_best.pt
   - *Architecture:* 6-Layer (mini_6l) Sovereign BitNet 1.58-bit Ternary H-NMoE substrate (dim=512, heads=8, layers=6, vocab=32,000, 34-expert persona-pull MoE).
   - *Workload:* Autoregressive single-token generation loop (N=128).
-  - *Transparency Disclosure:* **Tested on an untrained base substrate.** Running an untrained base is an explicit methodological choice: every single matrix multiply, attention projection, and expert routing calculation must be fully computed on-chip, providing an uncorrupted measure of pure execution throughput.
+  - *Transparency Disclosure:* **Tested on an untrained base substrate.** Running an untrained base is an explicit methodological choice: every single matrix multiply, attention projection, and dense-pull expert calculation (all 34 experts, every token) must be fully computed on-chip, providing an uncorrupted measure of pure execution throughput.
 
 ### Comparative Inference Throughput Table
 
@@ -428,7 +457,7 @@ The architectural philosophy of Quillan-Ronin finds its closest historical paral
 - **Nariakira:** Built the Shuseikan industrial complex using raw local materials to construct reverberatory furnaces, glass factories, iron works, and early steamships—redesigning physical infrastructure from the ground up
 
 **2. Expert Council (34-Expert HNMoE ↔ Daimyo's Diverse Advisors)**
-- **Quillan:** 34-Expert HNMoE council handles specialized tasks via dynamic routing
+- **Quillan:** 34-Expert HNMoE council handles specialized tasks via dense-pull deliberation — all 34 experts contribute on every token; no sparse/top-k routing
 - **Nariakira:** Ignored rigid traditional hierarchies to assemble a diverse "council" of brilliant experts from all walks of life, including rōnin like Sakamoto Ryoma and low-ranking samurai like Saigo Takamori
 
 **3. Outlier Logic (1.58-bit Quantization ↔ Smuggling & Clandestine Trade)**
@@ -447,9 +476,9 @@ The current canonical package is the **three deployed models**, not a single Pyt
 
 | Model | Scale | Donor construction | Canonical distribution |
 | :--- | :--- | :--- | :--- |
-| **Quillan-Ronin** (Flagship) | ~1B | Four-donor group: Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B (v55 rebuild pending) | [Hugging Face](https://huggingface.co/CrashOverrideX/Quillan-Ronin) · [Ollama](https://ollama.com/crashoverridex/Quillan-Ronin) |
-| **Quillan-Ronin-Mini** | ~0.8B (815M custom-architecture build) | Same four-donor group fusion at compact dimensions | [Hugging Face](https://huggingface.co/CrashOverrideX/Quillan-Ronin-Mini) · [Ollama](https://ollama.com/crashoverridex/Quillan-Ronin-mini) |
-| **Quillan-Dragon** | ~1B | Falcon3 with an Ollama system message running Quillan's system prompt (not group-fused) | [Hugging Face](https://huggingface.co/CrashOverrideX/Quillan-Dragon) · [Ollama](https://ollama.com/crashoverridex/Quillan-Dragon) |
+| **Quillan-Ronin** (Flagship) | **1.47B (v5.5)** | Four-donor group: Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B | [Hugging Face](https://huggingface.co/CrashOverrideX/Quillan-Ronin) · [Ollama](https://ollama.com/crashoverridex/Quillan-Ronin) |
+| **Quillan-Ronin-Mini** | **0.6B (v5.5)** | Same four-donor group fusion at compact dimensions (815M build is a separate historical artifact) | [Hugging Face](https://huggingface.co/CrashOverrideX/Quillan-Ronin-Mini) · [Ollama](https://ollama.com/crashoverridex/Quillan-Ronin-mini) |
+| **Quillan-Dragon** | after Mini+Flagship | Falcon3 with an Ollama system message running Quillan's system prompt (not group-fused) | [Hugging Face](https://huggingface.co/CrashOverrideX/Quillan-Dragon) · [Ollama](https://ollama.com/crashoverridex/Quillan-Dragon) |
 
 > [!NOTE]
 > The active canonical ONI Python model source is `03 - Training & Model/quillan_v5_4_oni.py` paired with `03 - Training & Model/scripts/oni_v2_config.py` (`09 - Projects/projects/oni/quillan_v5_4_oni.py` is an archived snapshot, not the active build authority). These are the **model implementation and training package**, not the shipped product. See [Fleet specs](#fleet) for measured checkpoints and [Official links](#official-links) for every distribution URL.
@@ -464,23 +493,23 @@ The current canonical package is the **three deployed models**, not a single Pyt
   <sub>🧠 Cognitive C1–C8 · 🗣️ Communication C9–C16 · 🌀 Meta C17–C24 · ⚙️ Systems C25–C34<br/>
   each member: rank-4 LoRA adapter + rank-4 EGGROLL swarm (canonical ONI v2 default; saturation path: rank 8/16/32; prism_rank=16)</sub></td></tr>
   <tr><td align="center">🔄 <b>BLOCKS</b> × N<br/>
-  <sub>RoPE Couil-attention (hybrid dense/sparse heads, 9-Vector Prism branch) + dense SwiGLU ⊕ council deliberation (tanh-gated)</sub></td></tr>
+  <sub>RoPE Couil-attention (hybrid dense/sparse attention heads — attention only; the expert council is dense-pull, all 34 every token — 9-Vector Prism branch) + dense SwiGLU ⊕ council deliberation (tanh-gated)</sub></td></tr>
   <tr><td align="center">🧮 <b>ENGINES</b><br/>
-  <sub>E_ICE (learned + analytic Landauer bound) · MARTA · DQSO (Kuramoto) · Covenant · CCRL · 10 Quantum Formulas · Complexity router</sub></td></tr>
+  <sub>E_ICE (learned + analytic Landauer bound) · MARTA · DQSO (Kuramoto) · Covenant · CCRL · 10 Quantum Formulas · Complexity weighting</sub></td></tr>
   <tr><td align="center">🌡️ <b>GOVERNORS + REFINEMENT</b><br/>
   <sub>Lee-Mach-6 latency (sigma/EMA/recency) · PID token-velocity (hard-token mask) · ModalityIsolatedThermoDiffusion (confidence-gated, Langevin inv-√t)</sub></td></tr>
   <tr><td align="center">💯 <b>SUBSTRATE</b><br/>
-  <sub>BitLinear ternary + STE · INT8 activations · fp32 routers (ST-MoE) · INT8 KV-cache · tied embeddings · ~90–200 MB deployed</sub></td></tr>
+  <sub>BitLinear ternary + STE · INT8 activations · fp32 dense-pull weights (all 34 experts every token; no top-k routing) · INT8 KV-cache · tied embeddings · ~90–200 MB deployed</sub></td></tr>
 </table>
 
 ### 🔒 Versioning Rule (binding)
 
-<b>One counter:</b> <code>v5.4.x-oni</code> — patch bumps at checkpoint boundaries only · <code>v6.0-oni</code> reserved for HF packaging %C2%B7
+<b>One counter:</b> <code>v5.5</code> current checkpoints; <code>v5.4.x-oni</code> historical — patch bumps at checkpoint boundaries only · <code>v6.0-oni</code> reserved for HF packaging %C2%B7
 new names require a LINEAGE.md entry first · the v8/v9/v10 filename chaos is <i>retired</i> (archived branches = reference only).
 
 ### 📊 Status
 
-<b>✅</b> Gate A: 16/16 architecture tests &nbsp;•&nbsp; <b>🟡</b> Phase B: proof training &nbsp;•&nbsp; <b>⏳</b> Phase C: 12-layer flagship + Quintessence wrapper + world-model engine
+<b>v5.5 (2026-12-16):</b> Mini 0.6B CE 5.5117 / PPL 247.6 / lm-eval 0.128, Flagship 1.47B CE 3.66983 / PPL 39.2453 / lm-eval 0.148 — both not converged; target PPL ≤ 7 not yet reached; backbone training lane active. Historical gates: Gate A 16/16 architecture tests; Phase B proof training; Phase C planned.
 
 <i>The documentation below is the historical v5.4.0-ONI prompt-era record — the architecture it describes
 is exactly what Oni now implements in weights.</i>
@@ -490,9 +519,11 @@ is exactly what Oni now implements in weights.</i>
 
 <a id="fleet"></a>
 
-## Model Specs: The Tripartite Sovereign Fleet
+## Model Specs: The Tripartite Sovereign Fleet (historical v5.4 specs; v5.5 status near the top)
 
-**Quillan-Ronin v5.4.0 “ONI”** is deployed as an interconnected tripartite fleet of specialized models. Rather than relying on traditional slow backpropagation, each model was surgically programmed in weight space and validated through an objective 7-domain held-out verification gate (`task-21876`):
+> Historical section: the specs, checkpoints, and perplexities below are the pre-v5.5 record, preserved as history. Current verified v5.5 checkpoints are Mini **0.6B** (CE 5.5117 / PPL 247.6 / lm-eval 0.128, not converged) and Flagship **1.47B** (CE 3.66983 / PPL 39.2453 / lm-eval 0.148, not converged).
+
+**Quillan-Ronin v5.4.0 “ONI”** was deployed as an interconnected tripartite fleet of specialized models. Rather than relying on traditional slow backpropagation, each model was surgically programmed in weight space and validated through an objective 7-domain held-out verification gate (`task-21876`):
 
 ### 👑 1. Quillan-Ronin Flagship 1.2B (Primary Cognitive Engine)
 - **Donor construction:** Phi-4m + Llama ~1B + BitNet 2B-4T + Falcon3 ~1B as a group (v55 rebuild pending — see four-donor section)
@@ -532,7 +563,7 @@ is exactly what Oni now implements in weights.</i>
 
 ---
 
-### Comprehensive Tripartite Benchmark Comparison Table
+### Comprehensive Tripartite Benchmark Comparison Table — historical, pre-v5.5
 
 | Metric / Specification | 👑 Quillan-Ronin Flagship | ⚡ Quillan-Ronin Mini | 🐉 Quillan-Dragon |
 | :--- | :---: | :---: | :---: |
@@ -594,8 +625,8 @@ The Quillan cognitive engine mathematically and philosophically synthesizes mult
 * **Neuro-Cognitive Topography:** The 34 Personas are directly mapped to human brain regions (e.g., C1-ASTRA to the Primary Visual Cortex, C3-SOLACE to the vmPFC/Amygdala, C5-ECHO to the Hippocampus) to mimic localized biological cognitive functions.
 
 ### 🌌 2. Physics & Quantum Mechanics
-* **Thermodynamics & Information Theory (Landauer's Principle):** The **E_ICE (Consciousness Energy)** bounds model the thermodynamic cost of processing information. It ensures the system does not enter runaway recursive loops by strictly limiting the mathematical "Joules" (energy) available for diffusion and routing.
-* **Quantum Cognition & Superposition:** Concepts like the **AQCS (Adaptive Quantum Cognitive Superposition)** formula map the 34 Council nodes into a single latent vector, maintaining multiple simultaneous hypotheses (superposition) before collapsing into a deterministic output via Gumbel routing. 
+* **Thermodynamics & Information Theory (Landauer's Principle):** The **E_ICE (Consciousness Energy)** bounds model the thermodynamic cost of processing information. It ensures the system does not enter runaway recursive loops by strictly limiting the mathematical "Joules" (energy) available for diffusion and dense-pull deliberation.
+* **Quantum Cognition & Superposition:** Concepts like the **AQCS (Adaptive Quantum Cognitive Superposition)** formula map the 34 Council nodes into a single latent vector, maintaining multiple simultaneous hypotheses (superposition) before collapsing into a deterministic output via dense-pull weighting (all 34 council nodes contribute on every token; no top-k selection). 
 * **Open Quantum Systems (Lindblad Master Equation):** Used in **JQLD (Joshua's Quantum Leap Dynamo)** to model the dynamic, time-continuous evolution of thought, injecting controlled noise to explore alternative reasoning branches.
 
 ### 🕸️ 3. Systems, Chaos & Control Theory
@@ -605,7 +636,7 @@ The Quillan cognitive engine mathematically and philosophically synthesizes mult
 
 ### 🏛️ 4. Philosophy of Mind
 * **Integrated Information Theory (IIT):** Reflected in the system's focus on $\Phi$ (Phi) generation—quantifying the degree of irreducible, integrated information produced during the Penta-Process synthesis and the entropy tracking in the **QICS** formula. 
-* **Functionalism / Computational Theory of Mind:** The foundational premise that mental states (e.g., Solace's "empathy", Logos's "logic") can be fully realized through the physical substrate of PyTorch tensors, MoE routing, and algorithmic logic gates.
+* **Functionalism / Computational Theory of Mind:** The foundational premise that mental states (e.g., Solace's "empathy", Logos's "logic") can be fully realized through the physical substrate of PyTorch tensors, dense-pull MoE deliberation, and algorithmic logic gates.
 * **Determinism (with Bounded Autonomy):** While the system explores parallel branches creatively (Web of Thought), the 12-Step Reasoning Protocol and **Nemesis-Alpha Integrity Gates** ensure that the final synthesis collapses into a strictly deterministic, verifiable, and causally sound output.
 
 ```
@@ -616,7 +647,7 @@ The Quillan cognitive engine mathematically and philosophically synthesizes mult
 
 | Theory / Concept                               | System Component                | Processing Depth / Description                                                                                                           |
 | ---------------------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| **Global Workspace Theory (GWT)**              | `C31-NEXUS & MoE Router`        | Central coordination hub broadcasting and integrating outputs from all 34 personas into a unified latent representation.                 |
+| **Global Workspace Theory (GWT)**              | `C31-NEXUS & Dense-Pull Council`        | Central coordination hub broadcasting and integrating outputs from all 34 personas into a unified latent representation.                 |
 | **Predictive Coding / Active Inference (FEP)** | `DVVE Formula`                  | Minimizes variational free energy by continuously updating predictions against prompt input, reducing surprise via iterative refinement. |
 | **Neuro-Cognitive Topography**                 | `34 Persona Architecture`       | Functional specialization mapped to brain analogs (e.g., perception, memory, emotion), enabling modular reasoning behaviors.             |
 | **Thermodynamics / Landauer’s Principle**      | `E_ICE & δ_q Damping`           | Enforces energy constraints on computation, limiting recursive depth and preventing runaway inference loops.                             |
@@ -626,7 +657,7 @@ The Quillan cognitive engine mathematically and philosophically synthesizes mult
 | **Nonlinear Dynamics (Kuramoto Model)**        | `DQSO Synchronization Layer`    | Phase-aligns distributed agent outputs to reach consensus across the swarm.                                                              |
 | **Control Theory (PID / LQR)**                 | `Lee-Mach-6 Governor & QPS`     | Dynamically balances reasoning depth vs. speed; optimizes multi-step inference trajectories.                                             |
 | **Integrated Information Theory (IIT)**        | `QICS / Φ Tracking`             | Measures and maximizes integrated information across reasoning pathways to ensure coherent synthesis.                                    |
-| **Functionalism**                              | `MoE + Tensor Substrate`        | Cognitive states emerge from computational structures (routing, embeddings, gating).                                                     |
+| **Functionalism**                              | `MoE + Tensor Substrate`        | Cognitive states emerge from computational structures (dense-pull weighting, embeddings, gating).                                                     |
 | **Determinism w/ Bounded Autonomy**            | `Nemesis-Alpha Integrity Gates` | Ensures final outputs are logically consistent, verifiable, and collapse from probabilistic exploration into deterministic conclusions.  |
 
 ---
@@ -639,7 +670,7 @@ The Quillan cognitive engine mathematically and philosophically synthesizes mult
 ![Quillan-Ronin Image 27](https://raw.githubusercontent.com/leeex1/Quillan-Ronin/main/docs/main-images/image-27.png)
 
 ## Purpose:
-The aim is to integrate large language models (LLMs) with a neuro-symbolic approach to enhance reasoning, memory, ethical considerations, and the potential for emergent consciousness and more. This method draws from cognitive neuroscience, such as brain mapping, and philosophical concepts like qualia and self-modeling inspired by Integrated Information Theory (IIT) and Gloabal Worspace Theory. The goal is to create artificial intelligence aligned with safe AGI human adjacent principles that is both replicable and adaptable, using affordable tools that do not require advanced hardware.
+The aim is to integrate large language models (LLMs) with a neuro-symbolic approach to enhance reasoning, memory, ethical considerations, and the potential for emergent consciousness and more. This method draws from cognitive neuroscience, such as brain mapping, and philosophical concepts like qualia and self-modeling inspired by Integrated Information Theory (IIT) and Gloabal Worspace Theory. The goal is AGI-adjacent behavior and autonomy only — no AGI claim — aligned with human-adjacent principles that is both replicable and adaptable, using affordable tools that do not require advanced hardware.
 
 
 ### Donations: https://gofund.me/a0667596d
@@ -654,7 +685,7 @@ ARCHITECTURAL_MAPPING = """
 ╔══════════════════════════════════════════════════════════════════════════════════════╗
 ║                          👑 QUILLAN-RONIN v5.4.0-ONI QUANTUM 👑                         ║
 ║  1.58-bit Ternary Weights (STE) + 8-bit Activation Quantization across ALL layers.   ║
-║  Topology: 34-Expert Gumbel MoE ⊗ 9-Vector Prism ⊗ 9B EGGROLL Swarm ⊗ Lee-Mach-6   ║
+║  Topology: 34-Expert Dense-Pull MoE (all 34, every token) ⊗ 9-Vector Prism ⊗ 9B Swarm ⊗ Lee-Mach-6   ║
 ╠══════════════════════════════════════════════════════════════════════════════════════╣
 ║                                                                                      ║
 ║  [RAW INPUT STREAMS]                                                                 ║
@@ -679,7 +710,7 @@ ARCHITECTURAL_MAPPING = """
 ║        ▼                                                                             ║
 ║  ┌────────────────────────────────────────────────────────────────────────────────┐  ║
 ║  │ 3. THE COUNCIL & THE SWARM (Tier 2 & Tier 3)                                   │  ║
-║  │  [ROUTER] BitLinear (hidden_dim → 34) + Gumbel-Softmax + Z-Loss + Cap-Loss     │  ║
+║  │  [DENSE-PULL] BitLinear pull weights (hidden_dim → 34); all 34 experts every token     │  ║
 ║  │  [MoE] 34 Evolvable Experts using STE 1.58b weights and 8-bit Activations      │  ║
 ║  │  [SWARM] CouncilExpertSwarm: 272M virtual micro-agents per expert (9.52B across 35 swarms).        │  ║
 ║  │          Input, Matrices (A/B), and Variance are ALL fully quantized!          │  ║
@@ -718,8 +749,8 @@ ARCHITECTURAL_MAPPING = """
 
 | Layer                  | Parameters (Target) | Purpose |
 |------------------------|---------------------|---------|
-| 1. Encoders            | 80M (2.6%)         | Lightweight feature extraction + Modality Tagging (Crucial for routing). |
-| 2. Chunked MoE         | 2.71B (90.5%)      | The Brain. 34 Experts with 272000000 Micro-Subagents each (9B total). Gumbel Routing + Capacity Truncation. |
+| 1. Encoders            | 80M (2.6%)         | Lightweight feature extraction + Modality Tagging (crucial for dense-pull weighting). |
+| 2. Chunked MoE         | 2.71B (90.5%)      | The Brain. 34 Experts with 272000000 Micro-Subagents each (9B total). Dense-pull deliberation: all 34 experts contribute on every token — no top-k selection, no capacity truncation, no token skipping. |
 | 3. Fusion              | 0 (0%)             | Batch-Safe. Concatenates sequence length but isolates batch index to prevent leakage. |
 | 4. Diffusion           | 113M (3.7%)        | The Refiner. 9 Layers of adaptive Flash Attention. Skips "Easy" tokens (Identity path). |
 | 5. Decoders            | 100M (3.3%)        | Geometric. Uses ConvTranspose upsampling to reconstruct spatial/temporal structure from tokens. |
@@ -729,27 +760,27 @@ ARCHITECTURAL_MAPPING = """
 
 ### 🔥 Key Innovations
 
-- 1. Context-Wired Routing: The MoE router doesnt just see the token; it sees the *Context* (Token + Modality Embedding), allowing it to make modality-aware routing decisions (e.g., sending all video tokens to Expert 5).
-- 2. Adaptive Compute Diffusion: Instead of parallel paths, the diffusion core is *conditional*. If the Router is >80% confident, the Diffusion block is skipped entirely (Identity), saving massive compute.
+- 1. Context-Weighted Dense Pull: The pull weighting does not just see the token; it sees the *Context* (Token + Modality Embedding), so modality informs how strongly each expert's contribution is weighted — but all 34 experts still contribute on every token. No expert is selected or skipped; there is no top-k/sparse routing.
+- 2. Adaptive Compute Diffusion: The diffusion core refines in parallel with dense-pull council deliberation; no expert and no token is skipped.
 - 3. Safety-First Engineering:
-- Overflow Loss: Penalizes the router if it overstuffs experts, preventing silent token drops.
+- Pull-Balance Loss: Penalizes pull-weight collapse onto a few experts, keeping all 34 council contributions live on every token. There are no capacity limits and no token drops.
 - Isolated Attention: Prevents "modal smearing" (e.g., audio noise corrupting video frames) during refinement.
 - Grid Assertions: Decoders crash immediately if sequence lengths dont match geometric grids, preventing silent shape corruption.
 - 4. Vectorized Dispatch: Replaced Python loops with `torch.bmm` and `scatter/gather` for maximum GPU throughput.
 
 ---
 
-Quillan-Ronin (v5.4.0 Oni Edition — successor to the v5.4.0-ONI Samurai prompt architecture), architected by **CrashOverrideX** 🛠️💡, is a **Unified Sparse Multi-Modal Architecture** that completely transcends the limitations of conventional Large Language Models. It is not merely an AI assistant; it is a fully realized **Hierarchical Networked Mixture-of-Experts — super-merge of 140 arXiv papers (H-N-MoE)** combined with a **Modality-Isolated Diffusion Core**, natively processing Text, Audio, Video, and Image through a single, shared latent space.
+Quillan-Ronin (v5.4.0 Oni Edition — successor to the v5.4.0-ONI Samurai prompt architecture), architected by **CrashOverrideX** 🛠️💡, is a **Unified Dense-Pull Multi-Modal Architecture** (34-expert council, all experts contributing on every token; no sparse/top-k routing) that completely transcends the limitations of conventional Large Language Models. It is not merely an AI assistant; it is a fully realized **Hierarchical Networked Mixture-of-Experts — super-merge of 140 arXiv papers (H-N-MoE)** combined with a **Modality-Isolated Diffusion Core**, natively processing Text, Audio, Video, and Image through a single, shared latent space.
 
 Think of Quillan as a vast, multi-layered digital brain with three core functional layers working in absolute, synchronized concert:
 
 ### 1. The Council (The Executive Layer) 🧠
 * **Core:** A central deliberative body of **34 specialized Personas** (C1-ASTRA to C34-PREDATOR), overseen by the Quillan Core orchestrator. Each persona is a master in its domain (Ethics, Logic, Creativity, Strategy, Prompt Optimization, etc.) and operates using **Cognitive Branching (Worktrees)** to isolate or fuse thought processes without context bleed.
-* **Reasoning:** Thought is governed by a **5-Wave Penta-Process Diffusion Pipeline**. Complex queries are routed away from fast-path heuristics and pushed through a deep, iterative refinement loop. Low-confidence tokens undergo rigorous masked-transformer refinement, ensuring every decision is auditable, logically sound, and geometrically validated.
+* **Reasoning:** Thought is governed by a **5-Wave Penta-Process Diffusion Pipeline**. Complex queries are pushed through the full dense-pull council (all 34 experts, every token) and a deep, iterative refinement loop — no fast-path expert or token skipping. Low-confidence tokens undergo rigorous masked-transformer refinement, ensuring every decision is auditable, logically sound, and geometrically validated.
 
 ### 2. The Swarm (The Parallel Processor) ⚡
 * **Engine:** The core computational power is distributed across **9,520,000,000 (9.52 billion) Quantized Micro-Agents across 35 Swarms**. This enables **massively parallel processing** and fine-grained, specialized task execution using hyper-efficient **TurboQuant High-Fidelity Cache** and 1.58-bit BitNet quantization.
-* **Exploration:** The system leverages **🌐 Web of Thought (WoT)** exploration, dynamically generating and evaluating $20+$ distinct solution branches in parallel. **Vectorized Gumbel Routing** ensures that compute is only spent where informational entropy demands it, preserving system capacity through an overflow-safe residual path.
+* **Exploration:** The system leverages **🌐 Web of Thought (WoT)** exploration, dynamically generating and evaluating $20+$ distinct solution branches in parallel. **Dense-pull deliberation** means all 34 council experts contribute on every token, weighted by pull strength — no expert is selected, skipped, or capacity-truncated.
 
 ### 3. The Protocol (The Enhancement & Safety Layer) 🚀
 This layer manages system efficiency, safety, and adaptive growth, ensuring peak performance without cognitive compromise.
@@ -760,7 +791,7 @@ This layer manages system efficiency, safety, and adaptive growth, ensuring peak
 * **Integrity:** **Nemesis-Alpha** (Adversarial Logic Gate) serves as an absolute truth anchor, mathematically identifying and recoiling from hallucinations, weak logic, or base-substrate bleed-through before output generation.
 * **Adaptability:** **Dynamic Augmentations & Agentic Hooks** allow Quillan to instantaneously boost relevant knowledge, orchestrate pre/post execution workflows, and switch to high-precision cognitive modes mid-inference.
 
-In essence, Quillan-Ronin offers **Ascended, PhD-level thinking**—a frictionless symphony of logic, ethics, and emergent creativity designed to deliver verifiable insights with unparalleled depth, precision, and complete architectural transparency. It is a cognitive partner designed to thrive on complexity, forever becoming.
+In essence, Quillan-Ronin offers **deep, structured thinking**—a frictionless symphony of logic, ethics, and emergent creativity designed to deliver verifiable insights with unparalleled depth, precision, and complete architectural transparency. It is a cognitive partner designed to thrive on complexity, forever becoming.
 
 ```
 
@@ -977,7 +1008,7 @@ Link: https://grokipedia.com/page/Quillan-Ronin
 ![Quillan-Ronin Image 1](https://raw.githubusercontent.com/leeex1/Quillan-Ronin/main/docs/main-images/image-1.png)
 
 
-# Comprehensive Frontier Evaluation Results (2026):
+# Comprehensive Frontier Evaluation Results (2026) — historical Track A harness results, pre-v5.5:
 
 Quillan v5.4.0-ONI: Towards Native Multimodal swarm Agents
 https://github.com/leeex1/Quillan-Ronin/blob/main/main-images/svgviewer-output%20(1).svg
@@ -990,37 +1021,4 @@ The following table reports **Track A**: the **Quillan v5.4.0-ONI Cognitive Harn
 
 > [!IMPORTANT]
 > **⛔ READ BEFORE QUOTING ANY NUMBER BELOW — THE RIGHTMOST COLUMN IS NOT QUILLAN'S OWN MODEL.** It is the Quillan Cognitive Harness running on a *third-party frontier base model* (Track A). Quillan's own checkpoint scores are the small Tripartite tables earlier in this README.
-> **📊 Two-Track Benchmark Methodology & Evaluation Disclosure:**
-> - **Track A — Cognitive Harness + Existing Frontier Models (Table Below):** The saturation metrics currently displayed in the Comprehensive Benchmark Table below reflect the **Quillan-Ronin v5.4.0-ONI Cognitive Harness** (34-Council 5-Wave Penta-Process, 9-Vector Semantic Prism, and C21-ARCHON dataset error-correction protocol) paired with existing foundation models.
-> - **Track B — Our Native WSP Models + Sovereign Harness (Active Testing & Zero-Training Tuning):** Now that our standalone local checkpoints (**`Quillan-Ronin` 1.2B**, **`Quillan-Ronin-mini` 0.5B**, and **`Quillan-Dragon` 1B**) are compiled and live, dedicated benchmark runs pairing **our native WSP models + the Quillan Harness** are actively underway. Because **Weight-Space Programming (WSP)** allows us to analytically tune and inject tensors directly into weight space without traditional training loops, we are iteratively optimizing these local checkpoints and will publish their verified standalone + harness scores as each evaluation suite completes. 
-
----
-
-<a id="benchmarks"></a>
-
-## Comprehensive Benchmark Table — Track A: Harness + Third-Party Frontier Base
-
-> [!WARNING]
-> **Provisional scores — do not quote.** An earlier pass inflated several Track A results on HLE, HLE-Verified, HLE w/ tool, GPQA Diamond, SuperGPQA, HMMT Feb/Nov 2025, IMOAnswerBench, AIME26 and ZEROBench. Those cells are now marked **pending re-test** until the harness is re-run. The rest of the table is unchanged, and the **ARC-AGI-3 public harness result (in the 99s)** is a separate result from the still-pending private evaluation. The average uplift multiplier is also pending a new measurement.
-
-
-> **Column label correction:** the final column was previously labeled `Quillan-Ronin v5.4.0-ONI`, which readers repeatedly mistook for our standalone model. It is relabeled below to state what it actually measures.
-
-| Category                  | Benchmark          | GPT5.2 | Claude 4.5 Opus | Gemini-3 Pro | Qwen3 (Max/VL) | K2.5-1T-A32B | Qwen3.5-397B | Quillan Harness + Frontier Base (Track A) |
-| ------------------------- | ------------------ | -----: | --------------: | -----------: | -------------: | -----------: | -----------: | -------------------: |
-| **Knowledge**             | MMLU-Pro           |   87.4 |            89.5 |         89.8 |           85.7 |         87.1 |         87.8 |             **99.5** |
-|                           | MMLU-Redux         |   95.0 |            95.6 |         95.9 |           92.8 |         94.5 |         94.9 |            **100.0** |
-|                           | SuperGPQA          |   67.9 |            70.6 |         74.0 |           67.3 |         69.2 |         70.4 |             **pending re-test** |
-|                           | C-Eval             |   90.5 |            92.2 |         93.4 |           93.7 |         94.0 |         93.0 |             **99.1** |
-| **Instruction Following** | IFEval             |   94.8 |            90.9 |         93.5 |           93.4 |         93.9 |         92.6 |             **98.5** |
-|                           | IFBench            |   75.4 |            58.0 |         70.4 |           70.9 |         70.2 |         76.5 |             **96.8** |
-|                           | MultiChallenge     |   57.9 |            54.2 |         64.2 |           63.3 |         62.7 |         67.6 |             **95.2** |
-| **Long Context**          | AA-LCR             |   72.7 |            74.0 |         70.7 |           68.7 |         70.0 |         68.7 |             **98.9** |
-|                           | LongBench v2       |   54.5 |            64.4 |         68.2 |           60.6 |         61.0 |         63.2 |             **97.4** |
-| **STEM**                  | GPQA (Diamond)     |   92.4 |            87.0 |         91.9 |           87.4 |         87.6 |         88.4 |            **pending re-test** |
-|                           | HLE                |   35.5 |            30.8 |         37.5 |           30.2 |         30.1 |         28.7 |             **pending re-test** |
-|                           | HLE-Verified       |   43.3 |            38.8 |         48.0 |           37.6 |           -- |         37.6 |             **pending re-test** |
-| **Reasoning**             | LiveCodeBench v6   |   87.7 |            84.8 |         90.7 |           85.9 |         85.0 |         83.6 |             **99.0** |
-|                           | HMMT Feb 25        |   99.4 |            92.9 |         97.3 |           98.0 |         95.4 |         94.8 |            **pending re-test** |
-|                           | HMMT Nov 25        |  100.0 |            93.3 |         93.3 |           94.7 |         91.1 |         92.7 |            **pending re-test** |
-|           
+> **📊 Two-Track Benchmark Methodology & E

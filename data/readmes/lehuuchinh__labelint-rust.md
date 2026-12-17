@@ -119,8 +119,9 @@ pip install labelint
 labelint --version
 ```
 
-The wheel holds only the labelint binary, nothing else. To run it without
-installing, use `uvx labelint lint <path>` with [uv](https://docs.astral.sh/uv/).
+The wheel holds the labelint binary and a small Python module that runs it
+(see [From Python](#from-python)). To run it without installing, use
+`uvx labelint lint <path>` with [uv](https://docs.astral.sh/uv/).
 
 Or download a pre-built binary (no Rust, Python or GPU needed):
 
@@ -447,6 +448,7 @@ The format is detected from the path. You can force it with `--format`.
 | `image-too-small` | error | Image is smaller than 10 pixels; Ultralytics skips it. |
 | `size-mismatch` | error | Image size in the annotation differs from the real image. |
 | `invalid-reference` | error | COCO file has duplicate ids, dangling references, or a category id that is another class in another file. |
+| `class-folders-differ` | error | Class folders differ between splits, so torchvision numbers the classes differently in each split. |
 | `split-leakage` | error | The same image (or, with `--deep`, a near-identical one) is in two splits. |
 | `empty-class-folder` | error | Class folder has no images; torchvision's ImageFolder refuses to load the split. |
 | `box-out-of-bounds` | warning | Box extends beyond the image border. |
@@ -707,6 +709,28 @@ best of 3:
 | `labelint lint` (labels + image headers) | 0.22 s |
 | `labelint lint --deep` (decode and hash every image) | 2.1 s |
 
+## From Python
+
+`pip install labelint` also installs a module that runs the binary and returns
+the JSON report as a dict, so a notebook or a training script can stop on
+errors:
+
+```python
+import labelint
+
+report = labelint.lint("datasets/coco8/data.yaml", deep=True)
+errors = [i for i in report["issues"] if i["severity"] == "error"]
+for issue in errors:
+    print(issue["rule"], issue.get("file", ""), issue["message"])
+
+print(labelint.stats("datasets/coco8/data.yaml")["images"])
+```
+
+`args` passes more options, such as `args=["--allow", "missing-label"]`.
+Exit codes 0 and 1 both return the report; anything else raises
+`RuntimeError` with the error message. `python -m labelint` is the command
+itself. The fields are described in [docs/json-report.md](docs/json-report.md).
+
 ## As a library
 
 ```rust
@@ -726,9 +750,6 @@ fn main() -> Result<(), labelint::Error> {
 
 ## Roadmap
 
-- A Python API, so a notebook or training script can call the linter and read
-  its issues directly (`pip install labelint` installs the command-line tool
-  today; [#132](https://github.com/lehuuchinh/labelint-rust/issues/132)).
 - More classification datasets: CSV files and Hugging Face parquet, next to
   the class folders read today.
 - More from the vectors of `lint --embed`: near-duplicates that differ in more
@@ -769,15 +790,17 @@ any new rule.
   `data.yaml` (#115), class names given twice (#116), Roboflow copies of one
   photo across splits (#117), two decimals for the class balance (#118) and
   the Colab notebooks for detection (#119) and classification (#165); then
-  fixes to the Pascal VOC writer (#181).
+  fixes to the Pascal VOC writer (#181); then the Python module (#163) and
+  the benchmark for class-folder datasets (#164).
 - [@suirindo](https://github.com/suirindo): `stats` counts label files without
   images and versions its JSON (#57).
 - [@Aadithya-kl](https://github.com/Aadithya-kl): `--diff` prints the planned
   changes as a unified diff (#60).
-- [@yztutu](https://github.com/yztutu): two checks for class-folder datasets,
-  hidden folders that torchvision reads as classes (#70) and class folders
-  without images (#71), and the first version of `conflicting-labels` for
-  copies filed under two classes (#73).
+- [@yztutu](https://github.com/yztutu): three checks for class-folder
+  datasets, hidden folders that torchvision reads as classes (#70), class
+  folders without images (#71) and class folders that differ between splits
+  (#72); the first version of `conflicting-labels` for copies filed under two
+  classes (#73); and the error that names the dataset one folder down (#74).
 - [@ngovanquang](https://github.com/ngovanquang): `class-missing-in-split`, a
   class with no boxes in a validation or test split, where its AP is undefined
   (#61).
@@ -810,6 +833,10 @@ any new rule.
   DVC stage before the training (#176).
 - [@ndp-hust](https://github.com/ndp-hust): `convert --to voc` writes Pascal VOC
   (#178).
+- [@namn44241](https://github.com/namn44241): `stats` counts videos, tracks
+  and how long the tracks are (#189).
+- [@Moaz-Khur](https://github.com/Moaz-Khur): `class-folders-differ` says which
+  class ids an extra class folder shifts (#194).
 
 ## License
 

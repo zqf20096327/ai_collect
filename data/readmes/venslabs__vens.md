@@ -7,10 +7,13 @@
 
 # vens — Rate each CVE by the context you declare
 
-vens re-rates the CVEs Trivy or Grype finds against the system you describe, with [OWASP Risk Rating](https://owasp.org/www-community/OWASP_Risk_Rating_Methodology). It writes the ratings to a [CycloneDX VEX](https://cyclonedx.org/capabilities/vex/) file that a CI gate can fail the build on and [Dependency-Track 5.1+](https://venslabs.github.io/vens/guides/dependency-track/) copies onto matching findings.
+vens re-rates the CVEs Trivy or Grype finds against the system you describe, with [OWASP Risk Rating](https://owasp.org/www-community/OWASP_Risk_Rating_Methodology). It writes the ratings to a [CycloneDX VEX](https://cyclonedx.org/capabilities/vex/) file that a CI gate can fail the build on, [Dependency-Track 5.1+](https://venslabs.github.io/vens/guides/dependency-track/) copies onto matching findings, and [DefectDojo](https://venslabs.github.io/vens/guides/defectdojo/) imports as findings with the vens severity.
 
 <p align="center">
-  <img src="docs/assets/vens-logic.png" alt="vens takes a scanner report and your system context, asks an LLM closed questions on up to 7 of the 16 OWASP factors for every CVE, sets the other factors and computes the rating itself in Go, and emits a CycloneDX VEX plus a CDXA attestation that a CI gate and Dependency-Track consume" width="820">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/vens-logic-dark.png">
+    <img src="docs/assets/vens-logic.png" alt="vens reads a Trivy or Grype scan report and your config.yaml. An LLM picks fixed answers on up to 7 of the 16 OWASP factors, vens computes the severity in code and writes a CycloneDX VEX, one OWASP rating per CVE, that a CI gate, Dependency-Track and DefectDojo read, plus an optional CDXA audit trail" width="820">
+  </picture>
 </p>
 
 ## Why vens?
@@ -86,6 +89,7 @@ Every flag of [`vens generate`](https://venslabs.github.io/vens/reference/genera
 - [config.yaml reference](https://venslabs.github.io/vens/reference/config-schema/): every field
 - [GitHub Actions](https://venslabs.github.io/vens/guides/github-actions/): rate and gate in CI
 - [Dependency-Track](https://venslabs.github.io/vens/guides/dependency-track/): the ratings on your findings
+- [DefectDojo](https://venslabs.github.io/vens/guides/defectdojo/): findings with the vens severity
 - [Limitations](https://venslabs.github.io/vens/concepts/limitations/): vens does not check reachability, and the evaluation of v0.7.0 reads ["requirements not met"](https://github.com/venslabs/vens-kpi/tree/main/campaigns/v0.7.0-c3)
 - [Documentation](https://venslabs.github.io/vens/): installation, guides, reference
 

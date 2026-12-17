@@ -1,7 +1,8 @@
 # xibe
 
 **An agent harness for your terminal.** Ready to type in 47 ms, 21 MB of memory while idle.<br>
-One small native binary. Use the Claude, ChatGPT or Copilot plan you already pay for, or any model, even local.
+One small native binary. Use the Claude, ChatGPT or Copilot plan you already pay for, or any model, even local.<br>
+<sub>Pronounced X-I-B-E.</sub>
 
 <p>
   <a href="https://github.com/xibe-ai/xibe/releases/latest"><img src="https://img.shields.io/github/v/release/xibe-ai/xibe?style=flat-square&color=blue" alt="Release" /></a>
@@ -140,7 +141,8 @@ learns your repo across sessions. Off is a strict no-op. [Smart Mode ↗](https:
 ### Scripts and CI
 `xibe run "fix the failing test"` runs one prompt with tools and prints the answer. `--json`,
 `--timeout`, `--events jsonl`, clear exit codes, and `--read-only --no-network` for untrusted
-code. [Docs ↗](https://xibe.ai/docs/cli/#xibe-run)
+code. `--print --output-format json|stream-json` speaks Claude Code's headless format, and
+`xibe prompt` shows what a request carries. [Docs ↗](https://xibe.ai/docs/cli/#xibe-run)
 
 </td>
 </tr>

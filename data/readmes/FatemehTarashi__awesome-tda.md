@@ -70,7 +70,7 @@ If you know of any other tools or resources, please read the [Contribution Guide
 ### Algorithms
 
 - [Chunk](https://www.researchgate.net/publication/235766026_Clear_and_Compress_Computing_Persistent_Homology_in_Chunks) - Fast computation of persistent homology with small memory footprint.
-- [Mapper](http://diglib.eg.org/handle/10.2312/SPBG.SPBG07.091-100) ([brief summary](https://github.com/ognis1205/spark-tda/wiki/Mapper))
+<!-- - [Mapper](http://diglib.eg.org/handle/10.2312/SPBG.SPBG07.091-100) ([brief summary](https://github.com/ognis1205/spark-tda/wiki/Mapper))-->
 - [PHrow](https://arxiv.org/pdf/1107.5665.pdf)
 - [Twist](https://www.researchgate.net/publication/228605960_Persistent_homology_computation_with_a_twist)
 - [Vineyards](https://www.mrzv.org/publications/vineyards)
@@ -260,6 +260,7 @@ If you know of any other tools or resources, please read the [Contribution Guide
 - [A Topology Layer for Machine Learning](https://arxiv.org/abs/1905.12200)
 - [Architectures of Topological Deep Learning: A Survey on Topological Neural Networks](https://arxiv.org/abs/2304.10031) - Papillon, Sanborn, Hajij, Miolane.
 - [Cellular Complex Networks: Beyond Graph Neural Networks](https://arxiv.org/abs/2010.00743) - Bodnar, Frasca, Wang, Otter, Montufar, Lio.
+- [Empirical Evidence for Simply Connected Decision Regions in Image Classifiers](https://arxiv.org/abs/2605.06380) - Swaminathan, Akgün.
 - [From Topological Data Analysis to Deep Learning: No Pain No Gain](https://towardsdatascience.com/from-tda-to-dl-d06f234f51d)
 - [How TDA and Machine Learning Enhance Each Other](https://www.ayasdi.com/blog/bigdata/how-tda-and-machine-learning-enhance-each-other/)
 - [Machine Learning Explanations with Topological Data Analysis](https://sauln.github.io/blog/tda_explanations/)
@@ -280,7 +281,6 @@ If you know of any other tools or resources, please read the [Contribution Guide
 - [A Guide to Data Science from mathematics](https://github.com/Hulalazz/A-_Guide_-to_Data_Sciecne_from_mathematics/blob/f42b92bb6a34f32d8c4e7afe98c9bdc889413688/TDA.md)
 - [An Algebraic Geometry Perspective on Topological Data Analysis](https://sinews.siam.org/Details-Page/an-algebraic-geometry-perspective-on-topological-data-analysis)
 - [Theory and applications of topological data analysis](https://datawarrior.wordpress.com/category/tda/)
-- [Topological Data Analysis](https://people.clas.ufl.edu/peterbubenik/intro-to-tda/) - UFL.
 - [Topological Data Analysis - A Very Short Introduction](https://medium.com/@varad.deshmukh/topological-data-analysis-a-very-short-introduction-611d3238a0bd)
 - [Topological Data Analysis for Data Professionals](https://www.kdnuggets.com/2018/01/topological-data-analysis.html)
 
@@ -297,7 +297,6 @@ If you know of any other tools or resources, please read the [Contribution Guide
 ## Events
 
 - [Applied Algebraic Topology Research Network Calendar](https://appliedtopology.org/) - Community announcements for applied topology, TDA, workshops, schools, and related opportunities.
-- [Conferences and workshops](https://people.clas.ufl.edu/peterbubenik/conferences/) - Curated list of TDA, applied topology, and computational topology events.
 - [CG Week / Symposium on Computational Geometry](https://www.computational-geometry.org/cg-week/) - Annual computational geometry conference series; includes computational topology, topological data analysis, and related workshops.
 
 ### 2027

@@ -30,6 +30,7 @@ This isn't just another (awesome) list. It's a call to action!
 * [👩‍🏫 Courses](#courses)
 * [📙 Guidelines](#guidelines)
 * [🤝 Initiatives](#initiatives)
+* [⚖️ Legislation](#legislation)
 * [💡 Patents](#patents)
 * [📋 Reports](#reports)
 * [🛣️ Roadmaps](#roadmaps)
@@ -40,7 +41,6 @@ This isn't just another (awesome) list. It's a call to action!
 * [👷🏼 Working Groups](#working-groups)
 * [👾 Miscellaneous](#miscellaneous)
 * [🏁 Meta](#meta)
-* [About Us](#about-us)
 * [Contributions](#contributions)
 * [Contributors](#contributors)
 * [Citation](#citation)
@@ -561,7 +561,6 @@ If you're in a hurry or just don't like reading, here's a podcast-style breakdow
 * (DIU) [Reponsible AI Guidelines](https://www.diu.mil/responsible-ai-guidelines)
 * (ESA) [ECSS-E-HB-40-02A – Machine learning handbook](https://ecss.nl/home/ecss-e-hb-40-02a-15-november-2024/)
 * (European Commission) [Ethics guidelines for trustworthy AI](https://digital-strategy.ec.europa.eu/en/library/ethics-guidelines-trustworthy-ai)
-* (European Union) [The EU AI Act](https://artificialintelligenceact.eu/)
 * (FDA) [Good Machine Learning Practice for Medical Device Development: Guiding Principles](https://www.fda.gov/medical-devices/software-medical-device-samd/good-machine-learning-practice-medical-device-development-guiding-principles)
 * (Google) [AI Principles](https://ai.google/responsibility/principles/)
 * (Google) [SAIF // Secure AI Framework: A practitioner's guide to navigating AI security](https://saif.google/)
@@ -598,6 +597,86 @@ If you're in a hurry or just don't like reading, here's a podcast-style breakdow
 * [Future of Life Institute](https://futureoflife.org/)
 * [Responsible AI Institute](https://www.responsible.ai/)
 * [WASP WARA Public Safety](https://wasp-sweden.org/industrial-cooperation/research-arenas/wara-ps-public-safety/)
+
+## <a id="legislation"></a>⚖️ Legislation
+
+<small>[🔼 Back to top](#toc)</small>
+
+> Covers safety-, mission- and business-critical systems. Entries tagged `Proposal` are not law yet, and entries tagged `Non-binding` create no legal obligations.
+
+### General
+
+* (California, 2025) [SB 53: Transparency in Frontier Artificial Intelligence Act](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53): safety frameworks and critical incident reporting for frontier model developers
+* (Colorado, 2026) [SB 26-189: Automated Decision-Making Technology](https://leg.colorado.gov/bills/sb26-189): rules for automated systems used in consequential decisions, replacing the 2024 Colorado AI Act from January 2027
+* (European Union, 2024) [Artificial Intelligence Act (2024/1689)](https://eur-lex.europa.eu/eli/reg/2024/1689/oj): harmonised, risk-based rules for AI, including requirements for high-risk systems
+* (European Union, 2024) [Cyber Resilience Act (2024/2847)](https://eur-lex.europa.eu/eli/reg/2024/2847/oj): cybersecurity requirements for products with digital elements
+* (European Union, 2026) [Digital Omnibus on AI (2026/1744)](https://eur-lex.europa.eu/eli/reg/2026/1744/oj): amends the AI Act, moving high-risk obligations to December 2027 (Annex III) and August 2028 (AI in regulated products)
+* (European Union, 2023) [Machinery Regulation (2023/1230)](https://eur-lex.europa.eu/eli/reg/2023/1230/oj): health and safety requirements for machinery, including safety functions based on machine learning
+* (European Union, 2024) [Product Liability Directive (2024/2853)](https://eur-lex.europa.eu/eli/dir/2024/2853/oj): no-fault liability for defective products, explicitly covering software and AI systems
+* (Italy, 2025) [Legge 23 settembre 2025, n. 132](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-09-23;132): national AI law with sector-specific rules, including for healthcare (in Italian)
+* (Japan, 2025) [Act on Promotion of Research and Development, and Utilization of Artificial Intelligence-related Technology](https://www.japaneselawtranslation.go.jp/en/laws/view/5066): framework for national AI policy, including measures against misuse <sup>[1](#legislation-note-1)</sup>
+* (New York, 2026) [Responsible AI Safety and Education (RAISE) Act](https://www.nysenate.gov/legislation/bills/2025/S8828): safety frameworks and incident reporting for frontier model developers, effective January 2027
+* (South Korea, 2025) [Framework Act on the Development of Artificial Intelligence and the Creation of a Foundation for Trust](https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=73499): the AI Basic Act, with safety obligations for high-impact AI <sup>[3](#legislation-note-3)</sup>
+* (Taiwan, 2026) [Artificial Intelligence Basic Act](https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=H0160093): principles for AI governance and a mandate to adapt sectoral laws <sup>[1](#legislation-note-1)</sup>
+
+### Automotive
+
+* (California) [Vehicle Code §38750](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=38750): conditions for testing and deploying autonomous vehicles on public roads
+* (European Union, 2022) [Automated Driving Systems Implementing Regulation (2022/1426)](https://eur-lex.europa.eu/eli/reg_impl/2022/1426/oj): type-approval of the automated driving system of fully automated vehicles
+* (European Union, 2019) [General Safety Regulation (2019/2144)](https://eur-lex.europa.eu/eli/reg/2019/2144/oj): type-approval requirements for motor vehicle safety, including driver assistance and automated vehicles
+* (Germany, 2021) [Straßenverkehrsgesetz, §1d ff.](https://www.gesetze-im-internet.de/stvg/__1d.html): permits and regulates autonomous vehicles in defined operating areas (in German)
+* (Singapore, 2017) [Road Traffic (Autonomous Motor Vehicles) Rules](https://sso.agc.gov.sg/SL/RTA1961-S464-2017): authorisation of autonomous vehicle trials and use on public roads
+* (United Kingdom, 2024) [Automated Vehicles Act 2024](https://www.legislation.gov.uk/ukpga/2024/10/contents): authorisation, operation and legal responsibility for self-driving vehicles
+* (United Nations, 2026) [UN Regulation on Automated Driving Systems](https://unece.org/sustainable-development/press/unece-adopts-first-ever-global-rules-allowing-fully-autonomous): safety case, safety management and in-service monitoring requirements for automated driving systems <sup>[2](#legislation-note-2)</sup>
+
+### Aviation
+
+* (European Union, 2018) [EASA Basic Regulation (2018/1139)](https://eur-lex.europa.eu/eli/reg/2018/1139/oj): common rules for civil aviation safety, amended in 2026 to account for AI
+* (European Union, 2019) [Unmanned Aircraft Operations Regulation (2019/947)](https://eur-lex.europa.eu/eli/reg_impl/2019/947/oj): risk-based rules for drone operations
+
+### Defence
+
+* (United States, 2024) `Non-binding` [National Defense Authorization Act for Fiscal Year 2025, Sec. 1638](https://www.govinfo.gov/content/pkg/PLAW-118publ159/html/PLAW-118publ159.htm): position of Congress on the use of AI to support strategic deterrence <sup>[4](#legislation-note-4)</sup>
+
+### Energy & Infrastructure
+
+* (European Union, 2022) [Critical Entities Resilience Directive (2022/2557)](https://eur-lex.europa.eu/eli/dir/2022/2557/oj): resilience obligations for providers of essential services
+* (European Union, 2024) [Network Code on Cybersecurity for Electricity (2024/1366)](https://eur-lex.europa.eu/eli/reg_del/2024/1366/oj): cybersecurity rules for cross-border electricity flows
+* (European Union, 2022) [NIS2 Directive (2022/2555)](https://eur-lex.europa.eu/eli/dir/2022/2555/oj): cybersecurity risk management and incident reporting for essential and important entities
+* (European Union, 2009) [Nuclear Safety Directive (2009/71/Euratom)](https://eur-lex.europa.eu/eli/dir/2009/71/oj): framework for the safety of nuclear installations
+
+### Finance
+
+* (European Union, 2022) [Digital Operational Resilience Act (2022/2554)](https://eur-lex.europa.eu/eli/reg/2022/2554/oj): ICT risk management, incident reporting and resilience testing for financial entities
+
+### Maritime
+
+* (IMO, 2026) `Non-binding` [International Code of Safety for Maritime Autonomous Surface Ships (MASS Code)](https://www.imo.org/en/mediacentre/meetingsummaries/pages/temporary-msc-111.aspx): safety code for autonomous and remotely operated ships <sup>[6](#legislation-note-6)</sup>
+
+### Medical
+
+* (European Union, 2017) [In Vitro Diagnostic Medical Devices Regulation (2017/746)](https://eur-lex.europa.eu/eli/reg/2017/746/oj): applies to AI-based diagnostic software, which the AI Act classes as high-risk when a notified body assessment is required
+* (European Union, 2017) [Medical Device Regulation (2017/745)](https://eur-lex.europa.eu/eli/reg/2017/745/oj): applies to AI-based medical device software, which the AI Act classes as high-risk when a notified body assessment is required
+* (United States, 2022) [21 U.S.C. §360e-4: Predetermined change control plans for devices](https://www.law.cornell.edu/uscode/text/21/360e-4): lets manufacturers make pre-authorised changes to approved devices, including AI models, without a new submission <sup>[5](#legislation-note-5)</sup>
+
+### Rail
+
+* (European Union, 2013) [Common Safety Method for Risk Evaluation and Assessment (402/2013)](https://eur-lex.europa.eu/eli/reg_impl/2013/402/oj): how significant changes to a railway system, including new technology, are risk-assessed
+* (European Union, 2016) [Railway Safety Directive (2016/798)](https://eur-lex.europa.eu/eli/dir/2016/798/oj): safety management and certification requirements for railways
+
+### Space
+
+* (European Union, 2025) `Proposal` [EU Space Act](https://defence-industry-space.ec.europa.eu/eu-space-act_en): proposed rules on the safety, resilience and sustainability of space activities <sup>[7](#legislation-note-7)</sup>
+
+#### Notes
+
+1. <a id="legislation-note-1"></a>Promotional or framework law: sets policy and principles, with no penalties for non-compliance.
+2. <a id="legislation-note-2"></a>Links to the UNECE announcement. The regulation applies only in countries that are party to the 1958 Agreement and choose to apply it.
+3. <a id="legislation-note-3"></a>Links to an English translation with no legal force. The Korean text is authoritative.
+4. <a id="legislation-note-4"></a>A "sense of Congress" provision, which is not legally binding.
+5. <a id="legislation-note-5"></a>Links to Cornell LII's copy of the U.S. Code, which is not an official publication.
+6. <a id="legislation-note-6"></a>In effect since July 2026 on a voluntary basis. A mandatory version is still being developed.
+7. <a id="legislation-note-7"></a>Proposed by the European Commission in June 2025 and still under negotiation as of December 2026.
 
 ## <a id="patents"></a>💡 Patents
 
@@ -738,7 +817,7 @@ If you're in a hurry or just don't like reading, here's a podcast-style breakdow
 
 ### Bleeding Edge ⚗️
 
-> **Just a quick note** 📌 This section includes some promising, open-source tools we're currently testing and evaluating at Critical Software. We prioritize minimal, reliable, security-first, `prod`-ready tools with support for local deployment. **If you know better ones, feel free to reach out to one of the maintainers or open a pull request.**
+> **Just a quick note** 📌 This section includes some promising, open-source tools we're currently testing and evaluating. We prioritize minimal, reliable, security-first, `prod`-ready tools with support for local deployment. **If you know better ones, feel free to reach out to one of the maintainers or open a pull request.**
 
 * [`agno-agi/agno`](https://github.com/agno-agi/agno): a lightweight library for building multi-modal agents
 * [`Arize-ai/phoenix`](https://github.com/Arize-ai/phoenix): an open-source AI observability platform designed for experimentation, evaluation, and troubleshooting
@@ -799,86 +878,4 @@ If you're in a hurry or just don't like reading, here's a podcast-style breakdow
 * (SafeExplain, 2024) [Explainable AI for systems with functional safety requirements](https://www.youtube.com/watch?v=rJPbqjbN8QQ)
 * (Simons Institute, 2022) [Learning to Control Safety-Critical Systems](https://www.youtube.com/watch?v=Jpw1JeZBu8M) with Adam Wierman
 * (Stanford, 2022) [Stanford Seminar - Challenges in AI Safety: A Perspective from an Autonomous Driving Company](https://www.youtube.com/watch?v=N5ts_HdOLMU)
-* (Stanford, 2024) [Best of - AI and safety critical systems](https://www.youtube.com/watch?v=t5NN0ilvcIk)
-* (valgrAI, 2024) [Integrating machine learning into safety-critical systems](https://www.youtube.com/watch?v=HSxwnuxaCoo) with Thomas Dietterich
-  - Slides available [here](https://www.dropbox.com/scl/fi/b9grmh0rtyxx7tb28mw11/Tom-Dietterch-ml-for-safety-engineering-v1.pdf?rlkey=odd8wnzvhsssb0gqmdk9tk40x&e=1&dl=0)
-  - [Can We Make Machine Learning Safe For Safety-Critical Systems? (Tom Dietterich @ASU SCAI)](https://www.youtube.com/watch?v=mXi2VQao46A)
-
-## <a id="whitepapers"></a>📄 Whitepapers
-
-<small>[🔼 Back to top](#toc)</small>
-
-* (Alan Turing Institute) [Defence AI Assurance: Identifying Promising Practice and A System Card Template for Defence](https://www.turing.ac.uk/news/publications/defence-ai-assurance-identifying-promising-practice-and-system-card-template)
-* (Fraunhofer) [Dependable AI: How to use Artificial Intelligence even in critical applications?](https://www.iese.fraunhofer.de/en/services/dependable-ai.html)
-* (IET) [The Application of Artificial Intelligence in Functional Safety](https://electrical.theiet.org/guidance-and-codes-of-practice/publications-by-category/artificial-intelligence/the-application-of-artificial-intelligence-in-functional-safety/)
-* (MathWorks) [Verify an Airborne Deep Learning System](https://www.mathworks.com/help/deeplearning/ug/verify-an-airborne-deep-learning-system.html)
-* (Parasoft) [How to Ensure Safe & Secure Software for AI/ML-Driven Embedded Systems](https://www.parasoft.com/white-paper/ensure-safety-ai-embedded-systems)
-* (Thales) [The Challenges of using AI in Critical Systems](https://www.thalesgroup.com/en/worldwide/group/magazine/challenges-using-ai-critical-systems)
-
-## <a id="working-groups"></a>👷🏼 Working Groups
-
-<small>[🔼 Back to top](#toc)</small>
-
-* (CWE) [Artificial Intelligence WG](https://cwe.mitre.org/community/working_groups.html)
-* (EUROCAE) [WG-114 / Artificial Intelligence](https://www.eurocae.net/working-group/wg-114)
-* (Linux Foundation) [ONNX Safety-Related Profile](https://github.com/ericjenn/working-groups/tree/ericjenn-srpwg-wg1/safety-related-profile)
-* (SCSS) [Safety of AI / Autonomous Systems Working Group](https://scsc.uk/index.php/working-groups/joomla-core-user-profile/autonomous-systems)
-
-## <a id="miscellaneous"></a>👾 Miscellaneous
-
-<small>[🔼 Back to top](#toc)</small>
-
-* [AI Incident Database](https://incidentdatabase.ai/): dedicated to indexing the collective history of harms or near harms realized in the real world by the deployment of AI systems
-* [AI Safety](https://www.aisafety.com/): the hub for AI safety resources
-* [AI Safety Landscape](https://futureoflife.org/landscape/): AI safety research agendas
-* [AI Safety Quest](https://aisafety.quest/): designed to help new people more easily navigate the AI Safety ecosystem, connect with like-minded people and find projects that are a good fit for their skills
-* [AI Safety Support](https://www.aisafetysupport.org/home): a community-building project working to reduce the likelihood of existential risk from AI by providing resources, networking opportunities and support to early career, independent and transitioning researchers
-* [AI Safety Atlas](https://ai-safety-atlas.com/): the central repository of AI Safety research, distilled into clear, interconnected and actionable knowledge
-* [AI Snake Oil](https://www.aisnakeoil.com/): debunking hype about AI's capabilities and transformative effects
-* [DARPA's Assured Autonomy Tools Portal](https://assured-autonomy.org/)
-* [Avid](https://avidml.org/): AI vulnerability database, an open-source, extensible knowledge base of AI failures
-* [Awful AI](https://github.com/daviddao/awful-ai), a collection of scary AI use cases
-* [CO/AI](https://getcoai.com/): actionable resources & strategies for the AI era
-* [Data Cards Playbook](https://sites.research.google/datacardsplaybook/): a toolkit for transparency in AI dataset documentation
-* [DHS AI](https://www.dhs.gov/ai): guidance on responsible adoption of GenAI in homeland security, including pilot programs insights, safety measures, and use cases
-* [ECSS's Space engineering – Machine learning qualification handbook](https://ecss.nl/home/public-review-of-ecss-e-hb-40-02a-dir1-space-engineering-machine-learning-qualification-handbook-due-date-8-september-2023/)
-* [Google's Responsible Generative AI Toolkit](https://ai.google.dev/responsible)
-* [Hacker News on The Best Language for Safety-Critical Software](https://news.ycombinator.com/item?id=3943556)
-* [MITRE ATLAS](https://atlas.mitre.org/): navigate threats to AI systems through real-world insights
-* [ML Safety](https://www.mlsafety.org/): the ML research community focused on reducing risks from AI systems
-* [MLSecOps](https://mlsecops.com/) by Protect AI
-* [Orca AI Incident Archive](https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive): open database of real-world AI agent security incidents, each record backed by a primary source and flagged for whether harm actually occurred or was only demonstrated
-* [OWASP's Top 10 LLM Applications & Generative AI](https://genai.owasp.org/)
-* [Paul Niquette's Software Does Not Fail essay](http://www.niquette.com/paul/issue/softwr02.htm)
-* [RobustML](https://robust-ml.github.io/): community-run hub for learning about robust ML
-* [Safety Architectures for AI Systems](https://www.iks.fraunhofer.de/en/services/safety-architectures-ai.html): part of the [Fraunhofer IKS services](https://www.iks.fraunhofer.de/en/services.html) landing page
-* [SEBoK Verification and Validation of Systems in Which AI is a Key Element](https://sebokwiki.org/wiki/Verification_and_Validation_of_Systems_in_Which_AI_is_a_Key_Element)
-* [StackOverflow discussion on Python coding standards for Safety Critical applications](https://stackoverflow.com/questions/69673807/python-coding-standard-for-safety-critical-applications)
-* The gospel of Trustworthy AI according to
-  * [Deloitte](https://www2.deloitte.com/us/en/pages/deloitte-analytics/solutions/ethics-of-ai-framework.html)
-  * [IBM](https://research.ibm.com/topics/trustworthy-ai)
-  * [Microsoft](https://blogs.microsoft.com/blog/2024/09/24/microsoft-trustworthy-ai-unlocking-human-potential-starts-with-trust/)
-  * [NIST](https://www.nist.gov/trustworthy-and-responsible-ai)
-  * [NVIDIA](https://www.nvidia.com/en-us/ai-data-science/trustworthy-ai/)
-
-## <a id="meta"></a>🏁 Meta
-
-<small>[🔼 Back to top](#toc)</small>
-
-* [safety-critical-systems](https://github.com/topics/safety-critical-systems) GitHub topic
-* [Awesome LLM Apps](https://github.com/Shubhamsaboo/awesome-llm-apps): a collection of awesome LLM apps with AI Agents and RAG using OpenAI, Anthropic, Gemini and opensource models
-* [Awesome Python Data Science](https://github.com/krzjoa/awesome-python-data-science): (probably) the best curated list of data science software in Python
-* [Awesome MLOps](https://github.com/kelvins/awesome-mlops): a curated list of awesome MLOps tools
-* [Awesome Production ML](https://github.com/EthicalML/awesome-production-machine-learning): a curated list of awesome open source libraries that will help you deploy, monitor, version, scale, and secure your production machine learning
-* [Awesome Prompt Hacking](https://github.com/PromptLabs/Prompt-Hacking-Resources): an awesome list of curated resources on prompt hacking and AI safety
-* [Awesome Trustworthy AI](https://github.com/MinghuiChen43/awesome-trustworthy-deep-learning): list covering different topics in emerging research areas including but not limited to out-of-distribution generalization, adversarial examples, backdoor attack, model inversion attack, machine unlearning, &c.
-* [Awesome Responsible AI](https://github.com/AthenaCore/AwesomeResponsibleAI): a curated list of awesome academic research, books, code of ethics, courses, data sets, frameworks, institutes, maturity models, newsletters, principles, podcasts, reports, tools, regulations and standards related to Responsible, Trustworthy, and Human-Centered AI
-* [Awesome Safety Critical](https://github.com/stanislaw/awesome-safety-critical): a list of resources about programming practices for writing safety-critical software
-* [Common Weakness Enumeration](https://cwe.mitre.org): discover AI common weaknesses such as improper validation of generative AI output
-* [FDA Draft Guidance on AI](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/artificial-intelligence-enabled-device-software-functions-lifecycle-management-and-marketing): regulatory draft guidance from the US Food & Drug Association, which regulates the development and marketing of Medical Devices in the US (open for comments until April 7th 2025)
-
-## About Us
-
-<small>[🔼 Back to top](#toc)</small>
-
-[Critical Software](https://criticalsoftware.com/en) is a Portuguese company 
+* (Stanford, 2024) [Best of - AI and safety critical systems](https://www.youtube.com/watch?v=t5NN0ilvcI

@@ -30,7 +30,7 @@ Valery's resources lead each relevant section. The other entries prioritise edit
 <!-- Introduction to Conformal Prediction Amazon paperback: add verified direct product URL here. -->
 <!-- Introduction to Conformal Prediction Amazon hardcover: add verified direct product URL here. -->
 
-**[Author website][author]** · [Newsletter][newsletter] · [LinkedIn][linkedin] · [X][twitter]
+**[Author website][author]** · [The Hidden History of Soviet AI (Free Ch. 1–2)][soviet-ai] · [Who Invented Transformers? (Nadaraya 1964)][nadaraya-transformers] · [Newsletter][newsletter] · [LinkedIn][linkedin] · [X][twitter]
 
 ---
 
@@ -629,4 +629,4 @@ Leo Dreyfus-Schmidt (Dataiku, 2020).
 34. [SafeImpute: Reliable Clinical Data Imputation via Conformal Selection](https://arxiv.org/abs/2607.05613) by Xinrui He et al. (KDD 2026). Uses conformal p-values and multiple-testing correction to control unacceptable errors among released clinical imputations.
 35. [Spectral and Conformal: Neural Network Methods for Calibrated Trajectory Prediction and Control-Point Intervals](https://tmlr.infinite-conf.org/paper_pages/zKLMev1mnQ.html) by Jasmine Ratchford and Raffaele Romagnoli (TMLR 2026). Uses modified conformal quantile regression for trajectory-level coverage and interval arithmetic to extend the result to control points under the specified dynamics.
 36. [Uncertainty Quantification for Named Entity Recognition via Conformal Prediction](https://proceedings.mlr.press/v300/singer26a.html) by Matthew Singer et al. (AISTATS 2026). Calibrates prediction sets over complete named-entity label sequences and tests scores tailored to sentence length and language.
-37. [A Quiet Failure in Calibrated Virtual Screening: Marginal Conformal Prediction Under-Covers the Minority Class, and a Class-Conditional Fix Recovers It](https://arxiv.org/abs/2607.06605) by Muhammadjon Tursunbadalov and Mustafojon Tursunbadalov (2026 preprint). Documents rare-class undercoverage in virtual scre
+37. [A Quiet Failure in Calibrated Virtual Screening: Marginal Conformal Prediction Under-Covers the Minority Class, and a Class-Conditional Fix Recovers It](https://arxiv.org/abs/2607.

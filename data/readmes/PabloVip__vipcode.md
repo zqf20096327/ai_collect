@@ -39,7 +39,7 @@ Escribe lo que quieres hacer («arregla el test que falla», «añade un botón 
 - [Cómo elige el modelo](#cómo-elige-el-modelo)
 - [Conversaciones largas](#conversaciones-largas)
 - [Uso](#uso): [en la interfaz](#en-la-interfaz) · [comandos](#comandos) · [agentes](#agentes) · [conversaciones](#conversaciones) · [cuánto te queda](#cuánto-te-queda)
-- [Personalizar](#personalizar): [configuración](#configuración) · [agentes y comandos propios](#agentes-y-comandos-propios) · [skills](#skills) · [instrucciones del proyecto](#instrucciones-del-proyecto)
+- [Personalizar](#personalizar): [configuración](#configuración) · [hooks](#hooks) · [agentes y comandos propios](#agentes-y-comandos-propios) · [skills](#skills) · [instrucciones del proyecto](#instrucciones-del-proyecto)
 - [Seguridad y privacidad](#seguridad-y-privacidad)
 - [Preguntas frecuentes](#preguntas-frecuentes)
 - [Colaborar](#colaborar) · [Licencia](#licencia)
@@ -110,6 +110,8 @@ Para añadir una clave:
 
 Anthropic es la única excepción de pago, para quien ya tenga su clave: vipcode le habla con su API propia, con la caché de prompts (repetir la conversación en cada paso cuesta mucho menos) y su razonamiento entre pasos. Pagas lo que uses, así que pon un límite de gasto en su consola y, si quieres trabajar solo con uno de sus modelos, elígelo con `/favoritos` (por ejemplo `anthropic/claude-sonnet-5-5`, que cuesta la mitad que Opus).
 
+vipcode calcula lo que te cuesta cada llamada con los precios oficiales de Anthropic (entrada, salida, escritura y lectura de la caché), también la de los subagentes y los resúmenes: `/usage` enseña lo gastado en la sesión, lo de hoy y cada modelo, la barra de abajo lo lleva a la vista y `vipcode run` lo dice al acabar. Con **maxCost** y **maxCostPerDay** en la [configuración](#configuración) le pones tope: al 80 % te avisa y, al llegar, deja los modelos de pago y sigue con los gratis (o se para y te lo dice, si solo trabajas con favoritos de pago). Es una cuenta aproximada: lo que te cobran de verdad lo ves en la consola de Anthropic.
+
 ## Cómo elige el modelo
 
 vipcode empieza por los mejores modelos gratis que tienes disponibles y va cambiando de uno a otro según haga falta:
@@ -119,12 +121,14 @@ vipcode empieza por los mejores modelos gratis que tienes disponibles y va cambi
 - **Lentos.** Si un modelo no empieza a contestar en unos 40 segundos (60 en Gemini, que suele tardar más; algo más con conversaciones largas), prueba otro y se acuerda de que es lento para ponerlo detrás. Si ya ha empezado a contestar, se le espera.
 - **Proveedores caídos.** Si dos modelos distintos del mismo proveedor no responden en pocos minutos, lo que falla es el proveedor: lo pausa entero 5 minutos y sigue enseguida con otros, en vez de esperar a cada uno de sus modelos.
 - **Modelos que se atascan.** Si un modelo falla una y otra vez en lo mismo, repite la misma llamada, da vueltas buscando sin avanzar o solo anuncia lo que va a hacer, pasa detrás de los demás unas horas y otro coge la tarea, con una nota de lo que ya está hecho. Si lo has fijado con `/model`, se respeta lo que has elegido.
+- **Respuestas cortadas.** Si un modelo llega al máximo de texto que puede escribir de una vez, lo que iba a ejecutar a medias no se ejecuta: vipcode te avisa y le pide que siga o que lo haga en partes (hasta dos veces; la segunda lo puede coger otro modelo). Si sigue cortándose, para y te lo dice, y `vipcode run` termina con error.
 - **Modelos que desaparecen.** Si un modelo ya no existe o no admite herramientas, lo descarta. Cada día añade solos los modelos gratis nuevos que publican los proveedores.
 - **Calidad.** Con una clave gratuita de [LLM Stats](https://llm-stats.com/developer) (`vipcode auth login llm-stats`) los ordena por su ranking, dando más peso a programar y a usar herramientas.
+- **Cada trabajo, su modelo.** Los mejores modelos se guardan para el trabajo principal. Los resúmenes de la conversación van a uno rápido, en el que quepa de una vez lo que hay que resumir y con cupo de sobra: se saltan la mitad mejor de los modelos libres y los que tienen poco cupo ese día (como los `:free` de OpenRouter, 50 al día). Los subagentes, a un término medio: se saltan la cuarta parte mejor. Si no queda otro, usan también los mejores. Con `models` en la [configuración](#configuración) fijas tú cuál hace cada cosa, y `/usage` dice qué modelo ha hecho el trabajo principal, los subagentes y los resúmenes.
 
-Para una tarea compleja puede que prefieras que no entre cualquier modelo: con **`/favoritos`** eliges con cuáles trabajar y solo se usan esos, también para los subagentes y los resúmenes. Si se agotan, vipcode espera si vuelven pronto y, si no, para y te dice cuándo vuelven, en vez de pasarle tu tarea a otro modelo; `/favoritos off` usa todos durante esa sesión. Mejor 3 modelos o más, de al menos 2 proveedores: el cupo gratis se acaba antes cuantos menos sean.
+Para una tarea compleja puede que prefieras que no entre cualquier modelo: con **`/favoritos`** eliges con cuáles trabajar y solo se usan esos, también para los subagentes y los resúmenes (en el orden de tu lista; solo lo que fijes en `models` se usa aunque no esté en ella). Si se agotan, vipcode espera si vuelven pronto y, si no, para y te dice cuándo vuelven, en vez de pasarle tu tarea a otro modelo; `/favoritos off` usa todos durante esa sesión. Mejor 3 modelos o más, de al menos 2 proveedores: el cupo gratis se acaba antes cuantos menos sean.
 
-`/models` enseña cada modelo con su estado (disponible, en pausa hasta…, lento, atascado) y un ♥ en tus favoritos, `/model <proveedor/modelo>` fija uno y `/model auto` vuelve a la rotación. En la [configuración](#configuración), `order` pone primero los que prefieras.
+`/models` enseña cada modelo con su estado (disponible, en pausa hasta…, lento, atascado) y un ♥ en tus favoritos, `/model <proveedor/modelo>` fija uno (también para los resúmenes y los subagentes, salvo lo que fijes en `models`) y `/model auto` vuelve a la rotación. En la [configuración](#configuración), `order` pone primero los que prefieras.
 
 ## Conversaciones largas
 
@@ -147,6 +151,7 @@ vipcode "arregla el test"    # y empieza con ese mensaje
 vipcode -c                   # sigue con la última conversación de esta carpeta
 vipcode --plan               # empieza con el agente planear (solo lectura)
 vipcode run "tarea"          # hace la tarea sin interfaz y termina (útil en scripts)
+vipcode run --json "tarea"   # igual, con la salida en JSON para scripts y CI
 vipcode limites              # cuánto te queda hoy de cada plan gratis
 vipcode models               # modelos disponibles (refresh busca modelos gratis nuevos)
 vipcode doctor               # comprueba que todo funciona
@@ -154,7 +159,7 @@ vipcode bug                  # avisa de un fallo en GitHub con el informe de vip
 vipcode tutorial             # aprende lo básico en 5 pasos, en una carpeta de prácticas
 ```
 
-Otras opciones: `-s <id>` abre una conversación concreta, `-m <proveedor/modelo>` elige el modelo preferido, `--agent <nombre>` el agente con el que empezar, `--image <fichero>` adjunta una imagen, `--plain` usa una interfaz de texto simple y `--yolo` aprueba todo sin preguntar. `vipcode --help` las enseña todas.
+Otras opciones: `--resume <id o número>` retoma una conversación concreta de esta carpeta, `-m <proveedor/modelo>` elige el modelo preferido, `--agent <nombre>` el agente con el que empezar, `--image <fichero>` adjunta una imagen, `--plain` usa una interfaz de texto simple y `--yolo` aprueba todo sin preguntar. `vipcode --help` las enseña todas.
 
 ### En la interfaz
 
@@ -191,6 +196,7 @@ La barra de abajo enseña el agente, el modelo, cuánto te queda de su plan grat
 | `/connect`, `/disconnect`, `/providers` | Añadir, quitar y ver las claves de los proveedores |
 | `/agents`, `/agent <nombre>`, `/planear`, `/programar`, `/profe` | Cambiar de agente |
 | `/undo`, `/redo`, `/diff [all]` | Deshacer y rehacer el último mensaje (ficheros y conversación; solo lo que cambió ese mensaje, sin pisar lo que hayas hecho después); ver los cambios |
+| `/commit [mensaje]` | Hace un commit de lo que tienes preparado en git (si no hay nada, te ofrece preparar todos los cambios). La IA propone el mensaje con el estilo de tus últimos commits y tú lo confirmas, lo editas o cancelas; con `/commit <mensaje>` usa el tuyo. No le manda el contenido de los ficheros que suelen guardar claves (`.env`, `*.pem`…), respeta tus hooks de git y nunca hace push. `/undo` no deshace un commit |
 | `/todos` | Lista de tareas del agente |
 | `/skills` | Skills instaladas; elige una para usarla (o escribe `/nombre-de-la-skill tarea`) |
 | `/compact` | Resumir la conversación |
@@ -202,14 +208,15 @@ La barra de abajo enseña el agente, el modelo, cuánto te queda de su plan grat
 | `/bug [qué ha pasado]` | Avisa de un fallo: abre un issue en GitHub con el informe de `/doctor` y las cuentas de `/usage` ya puestos (sin tus claves ni lo que hayas escrito) |
 | `/tutorial` | Aprende lo básico en 5 pasos, en una carpeta de prácticas |
 | `/interfaz` | Elige cómo se ve vipcode: pantalla completa, compacta, zen o criaturas |
-| `/usage` | Tokens usados y lo que ha pasado en la conversación: modelos, cambios de modelo, atascos y errores (solo cuentas) |
-| `/procesos [parar [id]]` | Lo que el agente ha dejado en segundo plano, como unas pruebas largas: verlo y pararlo |
+| `/usage` | Tokens usados, lo gastado en modelos de pago (en la sesión, hoy y en cada modelo) y lo que ha pasado en la conversación: modelos (y cuál ha hecho el trabajo principal, los subagentes y los resúmenes), cambios de modelo, atascos y errores (solo cuentas) |
+| `/procesos [parar [id]]` | Lo que el agente ha dejado en segundo plano, como unas pruebas largas: verlo, pararlo y ver cómo acabaron los que han terminado hace poco |
 | `/mcp [login\|logout <servidor>]`, `/lsp` | Estado de los servidores MCP y de lenguaje; iniciar o cerrar sesión en los MCP que lo piden |
-| `/yolo [on\|off]` | Aprobar todo sin preguntar durante la sesión (menos leer ficheros con secretos) |
+| `/yolo [on\|off]` | Aprobar todo sin preguntar durante la sesión (menos leer ficheros con secretos y escribir en la configuración de git) |
 | `/reset-limits` | Olvidar las pausas guardadas de los proveedores |
 | `/update` | Actualizar vipcode |
 | `/init` | Crea o mejora `AGENTS.md` con las instrucciones del proyecto |
 | `/review` | Revisa los cambios sin confirmar (sin tocar nada) |
+| `/hooks` | Los [hooks](#hooks) configurados: comandos que se ejecutan solos |
 | `/config`, `/help`, `/exit` | Rutas de la configuración, ayuda y salir |
 
 ### Agentes
@@ -223,7 +230,25 @@ Puedes crear los tuyos: mira [Agentes y comandos propios](#agentes-y-comandos-pr
 
 ### Conversaciones
 
-Cada conversación se guarda sola en `~/.vipcode/sessions/`, también en Markdown (`.md`) para leerla o compartirla. Para volver a una: `vipcode -c` (la última de esta carpeta), `/sessions` (eliges de la lista) o `vipcode -s <id>`. Ves toda la conversación anterior y el modelo sigue donde lo dejasteis.
+Cada conversación se guarda sola en `~/.vipcode/sessions/`, también en Markdown (`.md`) para leerla o compartirla. Para volver a una: `vipcode -c` (la última de esta carpeta), `/sessions` (eliges de la lista) o `vipcode --resume <id o número>` (también con `vipcode run`). El id y el número salen en `vipcode sessions`, en `/sessions` y al acabar `vipcode run`; el número 1 es la más reciente. Ves toda la conversación anterior y el modelo sigue donde lo dejasteis.
+
+Solo se retoman las conversaciones de la carpeta en la que estás: una de otra carpeta trae lo que se hizo allí (rutas, tareas a medias, lo que leyó de ese proyecto) y seguirla aquí lo haría en el sitio equivocado. Si lo intentas, vipcode te dice de qué carpeta es para que vayas a ella.
+
+### En scripts y CI
+
+`vipcode run --json "tarea"` escribe en la salida normal (stdout) solo JSON, una línea por cada cosa que pasa ([JSON Lines](https://jsonlines.org/)), sin colores. Los avisos para personas van a la salida de errores (stderr). La última línea es siempre el resultado:
+
+```json
+{"type":"result","status":"ok","exitCode":0,"answer":"Hecho.","model":"groq/openai/gpt-oss-120b","models":["groq/openai/gpt-oss-120b"],"sessionId":"20261029-174512-k3x","tokens":{"input":1830,"output":95},"durationMs":5120}
+```
+
+- **status**: `ok`, `cancelled` (Ctrl+C, código 130) o `error` (código 1, con el motivo en `error`).
+- **answer**: la respuesta final; **model**, el modelo que la dio, y **models**, todos los que han contestado. **tokens**: los que cuentan los proveedores (los que no lo dicen no suman).
+- **sessionId**: para seguir con `vipcode run --resume <id> --json "…"` (`null` si no llegó a guardarse nada).
+
+Antes van los eventos, cada uno con su `type`: `start` (con `sessionId` y `resumed`), `model` (el modelo al que se pregunta, cada vez que cambia), `text` (lo que escribe el modelo en cada paso), `tool_call` (herramienta y `summary`, sus argumentos resumidos), `tool_result` (`isError` y el principio de `output`), `permission`, `todos`, `notice`, `info` y `error`. Las claves van en inglés, como las del `config.json`: son para programas y no cambian aunque cambien los textos de vipcode; los mensajes siguen en español.
+
+Con `--json` no se puede preguntar nada: lo que necesite permiso y no esté permitido por tus reglas `permission` (o por `--yolo`) se rechaza, igual que con `vipcode run` sin terminal, y sale como un evento `permission` con `"allowed": false`.
 
 ### Cuánto te queda
 
@@ -257,18 +282,59 @@ La tuya está en `~/.vipcode/config.json`, y un proyecto puede traer la suya en 
 ```
 
 - **favorites**: si hay alguno, solo se usan estos modelos, en este orden (`"favorites": ["gemini/gemini-3-flash", "kilo/*", "groq"]`: admite comodines y nombres de proveedor). Lo mismo que `/favoritos`.
+- **models**: qué modelo hace los resúmenes de la conversación y los subagentes (`"models": { "summary": "cerebras/gpt-oss-120b", "subagent": "gemini/*" }`: admite comodines). Si lo pones tú, se usa aunque no esté entre tus favoritos y va antes que el fijado con `/model`; el de la configuración de un proyecto, no: con favoritos o con `/model` se ignora, para que un proyecto no pueda mandar tus resúmenes a un proveedor que no usas; si está agotado o en pausa, sigue la rotación. Un agente con su propio `model` lo conserva. Sin ponerlo, vipcode deja los mejores para el trabajo principal (mira [cómo elige el modelo](#cómo-elige-el-modelo)).
 - **order**: modelos que van primero. **disabledProviders**: proveedores que no quieres usar.
 - **providers**: un servidor tuyo compatible con la API de OpenAI (o cambios en los modelos de uno del catálogo).
 - **permission**: `allow`, `ask` o `deny` para `edit`, `bash`, `webfetch`, `mcp` y `secrets` (leer ficheros que suelen guardar claves); en `bash` y `mcp` gana el patrón más concreto. Las reglas `deny` se respetan incluso con `--yolo`. Piénsatelo antes de poner `webfetch` en `allow`: un texto malicioso podría hacer que el modelo mande tus datos a una web sin preguntarte.
 - **mcp**: servidores MCP locales (`command`) o remotos (`url`); si uno remoto pide iniciar sesión, `/mcp` lo dice y `/mcp login <servidor>` la inicia en el navegador. La sesión se recuerda y se renueva sola, y vipcode nunca abre el navegador ni se registra en un servidor sin que lo pidas. Si un servidor no deja registrarse solo, crea tu aplicación en ese servicio y ponla en `"oauth": { "clientId": "…", "clientSecret": "{env:NOMBRE}", "scope": "…", "callbackPort": 3334 }`; con tu propia cabecera `Authorization` o con `"oauth": false`, vipcode no se mete. Un servidor local no recibe tus variables de entorno (ni tus claves), solo lo imprescindible para arrancar: lo que necesite, ponlo en `environment`. Ahí, en `headers` y en `oauth`, `{env:NOMBRE}` se cambia por esa variable tuya. Sus herramientas se llaman `servidor_herramienta`; si dos acaban con el mismo nombre, la segunda lleva `_2` detrás.
 - **keyless**: `false` para no usar nunca los proveedores sin clave. **checkUpdates**: `false` para no buscar versiones nuevas.
+- **remoteCatalog**: `false` para no descargar la lista de [modelos retirados](#seguridad-y-privacidad) (los del catálogo que han desaparecido); entonces vipcode los sigue probando hasta que una versión nueva los quite.
 - **interfaz**: la que eliges con `/interfaz` (`completa`, `compacta`, `zen` o `criaturas`). La clásica y la de alto contraste (y el `"fullscreen": false` de antes) ya no existen: si las tenías, vipcode te avisa una vez y usa la pantalla completa.
+- **notify**: si no estás mirando, vipcode te avisa cuando termina una tarea larga y cuando se queda esperando tu permiso. Con `"auto"` (lo de serie) usa la notificación de tu terminal (iTerm2, WezTerm, Ghostty, Windows Terminal, kitty, foot, Konsole y las de GNOME que la admiten) y, en las demás o dentro de tmux o screen, el pitido; `"bell"`, siempre el pitido; `"off"`, nada. Si la terminal dice que la estás mirando, no avisa. **notifyAfterSeconds**: lo que tiene que durar la tarea, y llevar tú sin tocar la terminal, para avisar (30). La notificación solo dice «vipcode: tarea terminada» o «vipcode: espera tu permiso», nunca nada que escriba el modelo.
 - **firstResponseMs**: cuánto se espera a que una IA empiece a contestar antes de probar otra (40000, unos 40 s; algo más con conversaciones largas). A Gemini se le espera al menos 60 s, porque suele tardar más. No cuenta para los modelos de tu ordenador.
 - **stickyWaitMs**: si el modelo que lleva una tarea se queda sin cupo un rato corto (como mucho esto), vipcode le espera en vez de pasarle la tarea a medias a otro modelo (30000, 30 s; 0 para no esperar nunca). No cambia lo que se espera a un modelo lento en contestar: eso es **firstResponseMs**. Si al final cambia de modelo, el nuevo recibe una nota de relevo con los ficheros ya cambiados y las tareas pendientes.
 - **verifyCode**: si el modelo cambia código y termina sin haber ejecutado nada, o con la comprobación fallando, se le pide una vez que lo compruebe o lo arregle, o que diga claramente cómo ha quedado. `false` para no pedírselo.
 - **autoCompactTokens**: el máximo de tokens que se le manda a un modelo aunque admita más (90000). Por encima, le llega la [versión resumida](#conversaciones-largas).
+- **maxCost** y **maxCostPerDay**: tope de gasto en los modelos de pago, en dólares (USD, la moneda en que cobra Anthropic), en cada sesión (desde que abres vipcode hasta que lo cierras) y en el día (desde tu medianoche, sumando todas las ventanas de vipcode); 0 o sin poner, sin tope. Por ejemplo `"maxCost": 2, "maxCostPerDay": 10`. Al 80 % avisa; al llegar, no usa más los de pago (la llamada que estaba en marcha termina). La configuración de un proyecto puede bajarlos, pero no subirlos ni quitarlos, y tampoco cambiar precios. Un modelo de pago sin precio conocido no se usa mientras haya tope.
+- **price** (en un modelo de `providers`): su precio en dólares por millón de tokens, para un servidor tuyo con `"api": "anthropic"` u otro de pago: `{ "input": 3, "output": 15 }`, y si quieres también `cacheWrite`, `cacheWrite1h` y `cacheRead` (si no, 1,25 veces, 2 veces y una décima parte de la entrada, como cobra Anthropic). Los Claude de Anthropic ya lo traen; sin precio, su gasto sale como «coste desconocido».
 
 Variables de entorno: `VIPCODE_HOME` (otra carpeta en lugar de `~/.vipcode`), `VIPCODE_SHELL` (otra shell para los comandos: `pwsh`, `powershell`, `cmd` o un bash), `VIPCODE_BROWSER` (otro navegador) y `VIPCODE_CLIPBOARD` (otro programa para copiar, que reciba el texto por su entrada).
+
+### Hooks
+
+Los hooks son comandos tuyos que vipcode ejecuta solo en ciertos momentos: dar formato a cada fichero que cambia el agente, pasar el linter o las pruebas cuando termina, impedirle algo… Van en `hooks` de la configuración:
+
+```json
+{
+  "hooks": {
+    "afterTool": [
+      { "tools": "edit_file|write_file", "files": "*.ts|*.tsx", "command": "npx prettier --write \"$VIPCODE_FILE\"" },
+      { "tools": "edit_file|write_file", "files": "*.py", "command": "ruff check \"$VIPCODE_FILE\"" }
+    ],
+    "beforeTool": [
+      { "tools": "bash", "command": "node scripts/revisar-comando.mjs" }
+    ],
+    "onFinish": [
+      { "files": "*.ts", "command": "npm test || exit 2", "timeoutMs": 300000 }
+    ],
+    "onStart": ["git status --short"]
+  }
+}
+```
+
+| Momento | Cuándo | Si sale con código 2 | Si falla con otro código |
+|---|---|---|---|
+| `onStart` | Al empezar cada conversación. Si sale bien, lo que escribe le llega al agente con tu primer mensaje | Como cualquier fallo | Se te avisa |
+| `beforeTool` | Antes de usar una herramienta | La herramienta no se usa, y el agente recibe lo que ha escrito el hook para saber por qué | Se te avisa y la herramienta se usa |
+| `afterTool` | Después de usar una herramienta, si ha salido bien | El agente recibe lo que ha escrito el hook junto al resultado (los errores del linter, por ejemplo) | Igual que con 2 |
+| `onFinish` | Cuando el agente da su respuesta final | El agente sigue trabajando con lo que ha escrito el hook (como mucho 3 veces por mensaje tuyo) | Se te avisa |
+
+- **tools**: a qué herramientas se aplica (`edit_file`, `write_file`, `bash`, `read_file`, las de MCP como `github_*`…), con `*` y `|`. Sin poner, a todas.
+- **files**: a qué ficheros, con `*` y `|`; `*.ts` vale para un `.ts` de cualquier carpeta. En `onFinish`, los que ha cambiado el agente con `edit_file` o `write_file` en esa tarea: así `npm test` no se ejecuta cuando solo le has hecho una pregunta.
+- **timeoutMs**: lo que puede tardar (60 s por defecto, como mucho 10 minutos). Si se pasa, se para con todo lo que haya lanzado y se te avisa.
+- El comando se ejecuta en la carpeta del proyecto, con la misma shell que los comandos del agente (en Windows, Git Bash o PowerShell), y **sin tus claves** en el entorno. Recibe `VIPCODE_HOOK` (el momento), `VIPCODE_TOOL` (la herramienta), `VIPCODE_FILE` (la ruta completa del fichero) y `VIPCODE_ROOT` (la carpeta del proyecto); y por la entrada, en JSON, todo junto: los argumentos de la herramienta (`input`), su resultado (`output`), la respuesta final del agente o los ficheros cambiados (`files`). Pon el fichero entre comillas (`"$VIPCODE_FILE"`; en PowerShell, `$env:VIPCODE_FILE`).
+- Lo que escribe se le pasa al agente recortado y sin caracteres de control. `/hooks` enseña los que tienes, y `vipcode doctor` cuántos.
+- Los hooks del proyecto se suman a los tuyos y solo se usan si confías en la carpeta: al preguntarte se enseña cada comando entero. El agente no puede cambiar `vipcode.json` ni `.vipcode/config.json` sin preguntarte, ni con `/yolo`.
 
 ### Agentes y comandos propios
 
@@ -335,20 +401,21 @@ vipcode también lee las skills que ya tengas de otros programas (`~/.claude/ski
 
 vipcode lee `AGENTS.md` (o `CLAUDE.md`) de tu proyecto y tus instrucciones generales de `~/.vipcode/AGENTS.md`. `/init` crea un `AGENTS.md` analizando el proyecto.
 
-Después de cada edición, le pasa al modelo los errores que encuentre el servidor de lenguaje: con TypeScript y JavaScript sin instalar nada, y con otros lenguajes si tienes su servidor instalado en tu ordenador (pyright, gopls, rust-analyzer, clangd…). Los que traiga un proyecto en su `node_modules` no se usan.
+Después de cada edición, le pasa al modelo los errores que encuentre el servidor de lenguaje: con TypeScript y JavaScript sin instalar nada, y con otros lenguajes si tienes su servidor instalado en tu ordenador (pyright, gopls, rust-analyzer, clangd…). Los que traiga un proyecto en su `node_modules` no se usan. Los que pueden ejecutar código del proyecto (rust-analyzer ejecuta sus `build.rs`, pyright su entorno de Python, gopls su `go`…) y los que añadas en `lsp` no arrancan hasta que confías en la carpeta con `vipcode trust`; `/lsp` y `vipcode doctor` te dicen cuáles y por qué.
 
 ## Seguridad y privacidad
 
 - **Permisos.** Antes de editar un fichero, ejecutar un comando, salir a internet o usar una herramienta MCP, vipcode pregunta enseñando el comando entero. Solo se aprueban solos unos pocos comandos que no cambian nada (`git status`, `git diff`, `git log`, `ls`…), y nunca si miran fuera del proyecto o pueden ejecutar programas (como `git difftool`). Con `--yolo` o `/yolo` se aprueba todo menos lo que tengas en `deny`: úsalo solo en carpetas sin nada que perder.
-- **Lo que trae un proyecto no se ejecuta solo.** vipcode no arranca programas de la carpeta del proyecto (ni servidores de lenguaje de su `node_modules`, ni un `git` o un `rg` que traiga), no lee `AGENTS.md`, agentes, comandos ni skills que sean enlaces a ficheros de fuera, y pregunta siempre antes de escribir en `.git` (sus hooks y su configuración se ejecutan cuando usas git).
-- **Carpetas en las que confías.** Un proyecto puede traer su propia configuración de vipcode, y eso podría arrancar programas o mandar tus claves a otro sitio. Por eso vipcode no la usa hasta que confías en la carpeta: te enseña qué cambiaría y te pregunta (`vipcode trust` y `vipcode untrust` lo cambian a mano).
+- **Lo que trae un proyecto no se ejecuta solo.** vipcode no arranca programas de la carpeta del proyecto (ni servidores de lenguaje de su `node_modules`, ni un `git` o un `rg` que traiga), no lee `AGENTS.md`, agentes, comandos ni skills que sean enlaces a ficheros de fuera, y pregunta siempre, también con `/yolo`, antes de escribir en `.git` (también la de un submódulo o un repositorio dentro de otro), en `.gitmodules` o en la carpeta de hooks (`.husky`, `.githooks` o la de `core.hooksPath`): git ejecuta lo que hay ahí cuando lo usas.
+- **Carpetas en las que confías.** Un proyecto puede traer su propia configuración de vipcode, y eso podría arrancar programas (servidores, [hooks](#hooks)) o mandar tus claves a otro sitio. Por eso vipcode no la usa hasta que confías en la carpeta: te enseña qué cambiaría y te pregunta (`vipcode trust` y `vipcode untrust` lo cambian a mano). Los servidores de lenguaje que ejecutan código de la carpeta también esperan a que confíes en ella, aunque no traiga configuración: en ese caso, usa `vipcode trust`. El agente tampoco puede cambiarla sin preguntarte, ni con `/yolo`, y si cambia, se te vuelve a preguntar.
 - **Ficheros e internet.** Solo lee, busca y escribe dentro de la carpeta del proyecto, y no puede leer ni cambiar tus claves ni su configuración. Antes de entrar en una dirección de tu ordenador o de tu red (tu router, `localhost`…) pregunta siempre, aunque tengas `webfetch` en `allow`.
 - **Tus claves.** Los servidores MCP y de lenguaje que arranca vipcode no reciben tus claves: si el paquete de uno estuviera comprometido, no podría llevárselas. «Sí siempre a este comando» tampoco vale si el comando escribe en un fichero (`>`) o lleva `$(…)`: eso se pregunta siempre.
 - **Resúmenes.** Los resúmenes de las conversaciones largas los escribe un modelo a partir de todo lo anterior (también de webs o de salidas de comandos), así que van marcados como contexto y no como instrucciones tuyas.
 - **Ficheros con secretos.** Lo que el agente lee se envía al modelo, que puede ser de un proveedor sin cuenta. Por eso `.env`, `.ssh`, `.aws`, `.npmrc`, `*.pem`, `*.key` y otros parecidos no se leen sin preguntar, ni siquiera con `/yolo` (`permission.secrets` lo cambia), y `grep` no enseña lo que contienen. Si los adjuntas tú con `@`, no se pregunta: lo estás pidiendo.
 - **Comandos que no terminan.** El agente no lanza servidores de desarrollo ni modos «watch» (`npm start`, `ng serve`, `vite`, `docker compose up` sin `-d`, `tail -f`…): se rechazan con la alternativa (`npm run build`, `ng build`…), y esos los arrancas tú. Si uno se escapa, se corta cuando lleva 30 s callado y lo último que escribió parece un servidor listo. Esc, el tiempo máximo, `/exit` y Ctrl+C dos veces nunca esperan al comando, y paran también todo lo que haya lanzado. Cada subagente tiene su propio tiempo máximo (`subagentTimeoutMs`, 15 minutos).
-- **Comandos en segundo plano.** Lo que el agente deja en marcha (unas pruebas largas, un build grande) se aprueba como cualquier otro comando, se ve en la barra de abajo y en `/procesos`, y se para al cerrar vipcode. Lo que hayas aprobado para una carpeta no vale en otra.
-- **Tus datos.** vipcode no envía datos de uso a nadie: las cuentas de `/usage` se quedan en tu ordenador y `/bug` solo las pone en el formulario que revisas y envías tú. Solo habla con los proveedores de IA que uses, con las webs que consulte el agente, con tus servidores MCP, con LLM Stats si le das tu clave y, como mucho una vez por hora, con npm y GitHub para ver si hay versión nueva.
+- **Comandos en segundo plano.** Lo que el agente deja en marcha (unas pruebas largas, un build grande) se aprueba como cualquier otro comando, se ve en la barra de abajo y en `/procesos`, y se para al cerrar vipcode. Cuando termina (bien, con error o porque se ha caído) te lo dice con su código de salida y lo que ha durado, y el agente se entera con lo último que escribió: enseguida si está trabajando o, si no, con tu próximo mensaje. Lo que hayas aprobado para una carpeta no vale en otra.
+- **Tus datos.** vipcode no envía datos de uso a nadie: las cuentas de `/usage` se quedan en tu ordenador y `/bug` solo las pone en el formulario que revisas y envías tú. Solo habla con los proveedores de IA que uses, con las webs que consulte el agente, con tus servidores MCP, con LLM Stats si le das tu clave, como mucho una vez por hora con npm y GitHub para ver si hay versión nueva y, una vez al día, con GitHub para la lista de modelos retirados.
+- **Modelos retirados.** Los modelos gratis desaparecen sin aviso. La vigilancia diaria del repositorio publica cuáles del catálogo ya no están en la lista de su proveedor en dos días distintos, para que una lista publicada a medias un día no quite nada (`modelos-retirados.json`, en la release `vigilancia` de GitHub), y vipcode la descarga una vez al día en segundo plano (como mucho 64 KB, con 10 s de tiempo máximo) y se los salta; en `/models` salen como «retirado». La petición no lleva nada tuyo, solo «vipcode/versión» como nombre del programa. Esa lista solo puede **quitar** modelos del catálogo que trae vipcode: nunca añade proveedores, modelos, direcciones ni cabeceras, así que no puede cambiar a dónde van tus datos ni tus claves. Si algo de ella no cuadra (otro formato, una fecha rara, más de 200 modelos), se ignora entera; y si quitaría todos los modelos de un proveedor, más de la cuarta parte del catálogo o todos los que puedes usar, también. Los modelos que hayas puesto tú en `providers` no se quitan nunca. Para no descargarla, pon `"remoteCatalog": false` en la configuración.
 - **Planes gratuitos.** Los proveedores sin clave y varios planes gratis pueden guardar lo que les envías o usarlo para entrenar sus modelos. No mandes contraseñas ni código confidencial; para eso usa un modelo local (Ollama, LM Studio) y pon `"keyless": false` en la configuración.
 
 Si encuentras un fallo de seguridad, avísalo en privado como explica [SECURITY.md](SECURITY.md).

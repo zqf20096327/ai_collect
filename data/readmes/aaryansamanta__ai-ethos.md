@@ -55,7 +55,7 @@ The current state of AI-powered tutoring has created a stark divide: privileged 
 
 <div align="center">
 
-| 📊 1,500+ | 🌐 7 | ✏️ 22% | 🌍 75% | 🧩 20 |
+| 📊 75+ | 🌐 3 | ✏️ 22% | 🌍 75% | 🧩 20 |
 |:---:|:---:|:---:|:---:|:---:|
 | Students Reached | Languages Supported | Avg. Math Score Improvement | From Underserved Communities | Neurodiverse Learners Supported |
 

@@ -41,6 +41,7 @@
 | **Trae** | 本机装了 Trae（桌面版或 Trae CLI）并登录过，自动识别，什么都不用做；所以装了 Trae CLI 的 VPS 也能签 | 签到送积分（实测每天 200） |
 | **Qoder** | 粘贴一次个人访问令牌（国内版、国际版都行） | 领当天的签到积分 |
 | **WorkBuddy 国内版** | 登录一次（可以加几个账号） | 签到送积分 |
+| **WorkBuddy 国际版** | 登录一次（弹国际版授权页，可以加几个账号） | 签到送积分 |
 | **豆包**（实验） | Mac / Windows 上点「从本机自动读取」，读豆包电脑版或浏览器里已登录的账号；也可以手动粘贴 Cookie（只支持个人账号） | 「天天领额度」送体验额度 |
 | **OfficeAce**（华为云，实验） | 点「+ 添加 OfficeAce」，在浏览器里登录华为云账号（VPS 上也能用） | 领每日积分 |
 | **MiniMax Code** | 本机装了并登录过，自动识别 | 签到积分（每天 400） |
@@ -57,7 +58,7 @@
 - **登录过期就地处理**：失败项旁边直接有「打开 Trae 重新登录」（或对应的重新登录 / 重新填凭据）和「重新签到」，Trae 会说清是本机哪个 Trae 的登录过期了。每个签到项都能「不再签」（没有活动的、不用的旧账号都行，详情里能恢复）。
 - **这台还能签哪些**：卡片里列出支持、但这台还没设置的，旁边就是「+ 添加」。
 - **放到 VPS 上签，不会漏**：「复制签到账号到另一台机器」导出一段加密文本和提取码，到 VPS 的页面里「导入」即可（Qoder、豆包；WorkBuddy、OfficeAce 在 VPS 上各自登录，Trae 留在装了 Trae 的电脑上签）。
-- **多账号**：一家可以签几个账号。在签到卡片的「详情」里「+ 添加 WorkBuddy 账号」（打开链接授权）、「+ 再加一个 Qoder 账号」；本机装了几个 Trae 会自动按账号各签一次。
+- **多账号**：一家可以签几个账号。在签到卡片的「详情」里「+ 添加 WorkBuddy 账号」（打开链接授权）、「+ 添加 WorkBuddy 国际版账号」（弹国际版授权页）、「+ 再加一个 Qoder 账号」；本机装了几个 Trae 会自动按账号各签一次。
 - **手动填凭据，VPS 也能签**：灵犀、DuMate、AStudio、CodeArts、小浣熊、TeleAgent 和自定义的服务，都能在「+ 手动填签到凭据」里贴 Cookie / token（每家可以加几个账号），不再依赖本机装了那个 App。
 - **只签到，不碰积分**：积分留在你的账号里，照常在各家官方软件里用。命令行：`dsh-model checkin`。
 
@@ -77,6 +78,7 @@
 - **还能领什么，一目了然**：设置页「免费额度」卡片列出每一份额度（周期、平台给的免费数量、门槛、截止日），没领的点「去领」打开官方页面、「填 key」就进池。
 - **自动发现新的**：每天检查一次额度目录有没有新条目、已接入的平台有没有上新免费模型，**问过你**再加。
 - **自己加**：任何 OpenAI 兼容服务都能手动加（可以加很多个），勾「免费额度」就进池。
+- 在设置页「免费额度」的 **按来源管理免费池** 中，选来源或搜索模型名，就能勾选多个模型或全选筛选结果。到「池内模型」批量移出，到「自己加模型进免费池」批量加入或放回。**手动加入前请逐个核对官网价格**，调用收费模型会花钱。
 
 只能在产品里用的签到积分（Trae、Qoder、MiniMax Code……）不进 key，由上面的签到替你领。命令行：`dsh-model free`。
 
@@ -247,6 +249,7 @@ dsh · 编辑器 · 脚本 ──Bearer key──▶ 引擎 127.0.0.1:8317/v1（
 - [@yan896455089-glitch](https://github.com/yan896455089-glitch)：智谱免费档列不出来、Flash 名字误标收费模型（[#5](https://github.com/AIcivilization/dsh-model/issues/5)）
 - [@a4you2163](https://github.com/a4you2163)：数据跟着 DSH 走（便携版、不占 C 盘），加导出 / 导入配置（[#7](https://github.com/AIcivilization/dsh-model/issues/7)）
 - [@Simon404Error](https://github.com/Simon404Error)：「不再签」「打开 App 重新登录」被插件放行名单挡住，附了定位、补丁和验证（[#8](https://github.com/AIcivilization/dsh-model/issues/8)）
+- [@peng533-w](https://github.com/peng533-w) 建议按来源分组和搜索免费池模型，支持批量加入和移出（[#9](https://github.com/AIcivilization/dsh-model/issues/9)）
 
 有问题或建议，欢迎 [提 issue](https://github.com/AIcivilization/dsh-model/issues)。
 

@@ -2,16 +2,18 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Runtime: Python 3](https://img.shields.io/badge/runtime-python3-blue.svg)](https://www.python.org/)
-[![Version: 0.5.0](https://img.shields.io/badge/version-0.5.0-2ea44f.svg)](VERSION)
+[![Version: 0.7.0](https://img.shields.io/badge/version-0.7.0-2ea44f.svg)](VERSION)
 
 **English** | [中文](./README.zh-CN.md)
 
-Repo-local continuity skills for coding agents. Save the goal, decisions, files,
-verification, and next steps in `.agents/checkpoints/`, then resume the same
-working lane after an interruption, model switch, or machine change.
+**Hand off work between coding agents in the same Git project.** Start in
+Codex, then pick up in Claude Code, Pi, OpenCode, or any tool that reads
+Markdown. The next agent can see what changed, what you verified, and what
+still needs work without access to the original chat.
 
-The checkpoint format is shared across Codex/OpenAI CLI, Claude Code, opencode,
-and other agents that can read Markdown.
+You control the Markdown files in `.agents/checkpoints/`. The scripts record
+Git state and validate the handoff you or your agent write. They need no
+model API and do not summarize chats, plan tasks, or sync data.
 
 ## Demo
 
@@ -22,7 +24,7 @@ before exploring the repository in the next session.
 
 ## Quick start
 
-Requirements: Python 3, Git, and Bash.
+Requirements: macOS or Linux, Python 3.10+, Git, and Bash.
 
 ```bash
 git clone https://github.com/hotalexnet/agent-checkpoint.git
@@ -33,17 +35,28 @@ bash install-repo-skills.sh
 From the root of any Git repository:
 
 ```bash
-# End a session: create a handoff scaffold and fill in its TODOs.
-python3 ~/.agents/skills/repo-checkpoint/scripts/save_checkpoint.py \
-  --title "chat-routing-root-cause" --agent codex
+SAVE=~/.agents/skills/repo-checkpoint/scripts/save_checkpoint.py
+RESUME=~/.agents/skills/repo-resume/scripts/resume_snapshot.py
+python3 "$SAVE" --title "fix-login-flow" --agent codex
+```
 
-# Start the next session: restore the active lane.
+Open the generated draft and replace every `TODO` with actual progress.
+Replace the example filename below with the draft’s filename, without its path.
+`publish` updates the local `current.md`; it does not push to GitHub.
+
+```bash
+python3 "$RESUME" publish 20261213-015017-fix-login-flow.md
+```
+
+In the next session, read the handoff from the same repository root:
+
+```bash
 python3 ~/.agents/skills/repo-resume/scripts/resume_snapshot.py
 ```
 
 ## What gets installed
 
-The installer places two self-contained skills under `~/.agents/skills/`:
+The installer places two companion skills under `~/.agents/skills/`:
 
 - `repo-checkpoint` — creates a Markdown handoff in
   `.agents/checkpoints/`.
@@ -65,7 +78,10 @@ command into a shell.
 | Create a timestamped checkpoint | `save_checkpoint.py --title "work"` |
 | Initialize an absent current handoff | `save_checkpoint.py --current --title "active-lane"` |
 | Keep a checkpoint indefinitely | `save_checkpoint.py --expires-in 0` |
+| Publish a completed draft locally (filename only) | `resume_snapshot.py publish FILENAME` |
 | Resume the active lane | `resume_snapshot.py` |
+| List lanes | `resume_snapshot.py lanes` |
+| Show recent local events for this lane | `resume_snapshot.py recent` |
 | List checkpoints and status | `resume_snapshot.py list` |
 | Validate structure and metadata | `resume_snapshot.py validate` |
 | Reject unfinished `TODO`s too | `resume_snapshot.py validate --strict` |
@@ -85,10 +101,27 @@ python3 "$RESUME" list
 The generated file is a scaffold. Replace every `TODO` with concrete session
 information before handing the repository to another agent.
 
-## Features in 0.5.0
+## Features
 
-- Complete a timestamped snapshot and run `resume_snapshot.py publish FILENAME`. This validates before replacing current.md, retaining a private .bak in that directory. Do not commit backups. --current is for initialization only. Resume prefers a valid current file. Check branch, expiry and HEAD before use.
-- `validate --strict --current` checks the current handoff only. Without --current, history is checked too. Prune previews by default. Only use --apply after reviewing and authorizing the list.
+Install both skills together. The Python scripts use only the standard library.
+
+- **Local publication:** `publish` validates a completed draft before replacing
+  `current.md`. Keep hidden `.bak` backups private. Use `--current` on the save
+  script only for first-time initialization. Resume prefers a valid current
+  handoff. Check the branch, expiry, and HEAD before continuing.
+- **Lanes:** Set `export AGENT_CHECKPOINT_LANE=api` per terminal or pass
+  `--lane api` before a subcommand. Lanes separate handoffs, not source edits.
+  The default lane keeps the original paths and reads existing handoffs.
+- **Conflict protection:** A per-lane lock serializes writes. If the current
+  handoff changed since you started the draft, publication exits with code 2.
+  Review both files and create a new draft instead of editing the revision.
+- **Validation and cleanup:** `validate --strict --current` checks only the
+  current handoff. Omit `--current` to include history. Review the `prune`
+  preview before authorizing deletion with `--apply`.
+- **Optional event logging:** Off by default. Enable it per worktree and lane
+  and configure the client. Local events and optional short excerpts never
+  replace the handoff. See [setup and privacy](repo-checkpoint/AUTOSAVE.md).
+
 - **Expiry tracking:** new checkpoints expire after 30 days by default.
   Use `--expires-in 0` to disable expiry.
 - **Git association:** checkpoints record the branch and base commit. Resume
@@ -152,7 +185,7 @@ directory before replacing it.
 
 The handoff is intentionally tool-independent. A typical workflow is:
 
-1. Agent A runs `save_checkpoint.py` and fills in the handoff.
+1. Agent A runs `save_checkpoint.py` and fills in the draft, then publishes it locally.
 2. The checkpoint is committed, copied, or left locally according to your
    privacy needs.
 3. Agent B runs `resume_snapshot.py` from the same repository.
@@ -173,14 +206,14 @@ To keep personal handoffs out of Git:
 .agents/checkpoints/
 ```
 
-To share handoffs with a team, commit them like any other Markdown files.
+Share only reviewed handoffs with explicit permission. Keep hidden backups and event stores private.
 
 ## Limitations
 
 - Resume quality depends on the details written into the checkpoint.
 - The scaffold does not summarize an entire conversation automatically.
 - A checkpoint with unfilled `TODO`s is a template, not a complete handoff.
-- The project targets Git repositories and requires Python 3 and Git.
+- The project targets Git repositories and requires Python 3.10+ and Git.
 
 ## Development
 
@@ -201,7 +234,10 @@ agent-checkpoint/
 ├── upgrade-repo-skills.sh
 ├── repo-checkpoint/
 │   ├── SKILL.md
+│   ├── adapters/
 │   └── scripts/
+│       ├── autosave.py
+│       ├── lanes.py
 │       ├── redact.py
 │       └── save_checkpoint.py
 ├── repo-resume/

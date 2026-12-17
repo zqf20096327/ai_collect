@@ -84,13 +84,33 @@ From a source checkout instead: `pip install -e .` or `python novium-upm.py <com
 | `nupm r` | Auto-sync → build if needed → launch |
 | `nupm t` | Run declared or auto-detected tests |
 | `nupm up` | Bump deps to newest compatible versions |
+| `nupm uninstall <pkg>` | Remove a package from the project store + lockfile (`--dry-run` previews) |
 | `nupm h` | Security & consistency hardening gate |
 
 Each auto-syncs first when the manifest changed — and build/run/test tasks are
 auto-detected from `package.json`, Makefiles, Cargo, Go, CMake, and Python
-projects, so most need no configuration. Everything else (`setup` options,
+projects, so most need no configuration. **Every command accepts `--dry-run`**
+(mutating ones preview exactly what they would change) and the agent-facing
+commands (`search`, `install`, `list`, `uninstall`, …) accept `--json` for
+machine-readable output. Everything else (`setup` options,
 `dev-tools`, `doctor`, `share`, `benchmark`, `fun`, runtimes, the `novium`
 family, flags, config, env vars) is in the **[full command reference](COMMANDS.md)**.
+
+## Install with your native package manager
+
+`apt`, `brew`, `choco`, RPM and Arch packages are published with every
+release — no `curl | bash` needed:
+
+```bash
+sudo apt install ./nupm_<version>_all.deb          # Debian/Ubuntu
+brew install --formula ./nupm.rb                   # macOS/Linux (formula URL+SHA-256 filled in)
+choco install nupm -s . -y                         # Windows (uses nupm-setup.exe, SHA-256-verified)
+```
+
+See **[docs/INSTALL.md](docs/INSTALL.md)** for every channel and for
+uninstalling (`nupm uninstall <pkg>` for project packages;
+`nupm-setup.exe --uninstall` / `install.ps1 -Uninstall` / your package
+manager's remove for NUPM itself).
 
 ## How it works
 
@@ -118,6 +138,37 @@ family, flags, config, env vars) is in the **[full command reference](COMMANDS.m
 
 **Telemetry: none.** Nothing is ever collected or sent. **License:** Apache-2.0
 — see [LICENSE](LICENSE) / [NOTICE](NOTICE).
+
+## Why NUPM
+
+### For developers who care about engineering quality
+- **100% statement + branch coverage** — every statement and branch in `nupm/` is exercised by the test suite, measured via combined multi-platform CI (Linux, Windows, macOS).
+- **Deterministic lockfiles** — `novium.lock.json` is content-hashed and byte-reproducible; no timestamps, no drift.
+- **Typing and linting enforced** — `ruff` and `mypy` run in CI; Python is typed and linted.
+- **VERSIONINFO embedded** — Windows EXEs carry FileVersion, CompanyName, and product metadata; SmartScreen context is explicit.
+- **No telemetry** — nothing is collected or sent. Ever.
+
+### For developers who build with AI agents and headless tooling
+- **Registry is just JSON over HTTP** — `registry.json` on GitHub Pages. Any agent or script can fetch it with no auth, no API key, no SDK.
+- **CLI-first, no GUI** — `nupm i <package>` from a shell script; every operation is scriptable and scriptable-friendly.
+- **Headless by design** — no GUI dependencies; ideal for containers, runners, and CI.
+- **Dev tools ready out of the box** — Playwright, Puppeteer, Chromium, Node, Python, Rust, Go — one command to install anything an AI agent needs to browse, scrape, or build.
+- **One command per OS** — `curl | bash` or `iwr | iex`; fresh PC to working environment in one line.
+
+### For teams that care about cross-platform parity
+- **Tested on Windows 11 x86_64, Windows ARM64, Windows Server 2022, Ubuntu 22.04, Ubuntu latest, Fedora 44 ARM64 (QEMU), Arch Linux ARM (QEMU)** — full suite on every target.
+- **macOS coverage** — included in the combined 100% coverage measurement via `macos-latest` CI.
+- **Same suite everywhere** — the same pytest suite runs on every platform; no "it works on my machine" gaps.
+
+## Official registry (static, static-hosted)
+
+**`https://invarisum.github.io/Novium-Universal-Package-Manager/registry.json`**
+
+A static GitHub Pages registry — no account required to read, no API key, no hosted account to moderate. Any agent or script can `curl` it and install. This is the registry `nupm --registry https://invarisum.github.io/Novium-Universal-Package-Manager/registry.json` points to by default for `search` and `install`.
+
+Registered packages include browsers (Chrome, Firefox, Safari, Opera, Vivaldi), runtimes (Python 3.10–3.13, Node.js, Java 8/17/21, Go, Rust), dev tools (Git, VS Code, JetBrains tools, Postman, Docker Desktop), media (Spotify, VLC, Blender), security (Wireshark, Nmap, Bitwarden), and system tools (PowerToys, Windows Terminal, PuTTY, WinSCP).
+
+See `nupm --registry https://invarisum.github.io/Novium-Universal-Package-Manager/registry.json search` for the full list.
 
 ## Hack on it
 

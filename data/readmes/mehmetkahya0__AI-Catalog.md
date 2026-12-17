@@ -42,7 +42,7 @@
 <div align="center">
   <strong>⭐ If you find this catalog helpful, please consider giving it a star! ⭐</strong>
   <br><br>
-  <i>Last updated: December 15, 2026 | Next goal: 500 stars 🎯</i>
+  <i>Last updated: December 17, 2026 | Next goal: 500 stars 🎯</i>
   <br><br>
   <i>🤖 Thanks to Claude Sonnet 4 for write .sh files! </i>
 </div>
@@ -109,7 +109,7 @@ Welcome to the most comprehensive AI tools catalog! This repository contains **5
 ### 📊 Quick Stats
 - **Total Tools**: 500+
 - **Categories**: 40+
-- **Last Updated**: December 15, 2026
+- **Last Updated**: December 17, 2026
 - **Contributors**: Open for PRs!
 - **Next Goal**: ⭐️ 500 stars
 
@@ -196,6 +196,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Pet Tarot Cards](https://pettarotcards.com/)** 🔄 - Paints a 78-card tarot deck from your pet's photo. First card free, then $39 once.
 - **[Lapel](https://lapelshot.com)** 🔄 - AI professional and LinkedIn headshots from one selfie; first one free
 - **[FrameSprite](https://www.framesprite.com/)** 🔄 - Generate transparent sprite sheets, 2D animations and tilemaps from static images
+- **[SelfieForge](https://selfieforge.com)** 🔄 - 3 free daily AI headshots and dating profile photos from one selfie, no subscription
 
 #### 📱 Browser/Extension Tools
 - **[Canva AI](https://canva.com)** 🔄 - Integrated design platform with Dream Lab
@@ -448,6 +449,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Friday](https://github.com/splashxmoon/friday-code)** 🆕🆓 - Desktop app running 20+ coding CLIs on one task board; tasks hand off when one hits its limit
 - **[AI-Driven Dev](https://github.com/ai-driven-dev/framework)** 🆓 - Framework that helps engineering teams go from idea to draft pull request with AI
 - **[PzzaCode](https://github.com/pzzaworks/pzza-code)** 🆓 - Desktop app running 29 coding agent CLIs in tmux-backed tiles, with worktree tasks and Best of N
+- **[Mel](https://openmel.dev)** 🆕🔄 - The agentic terminal: AI agents plan, write, test and ship code with your approval
 
 #### 💻 Code Assistants
 - **[GitHub Copilot](https://github.com/features/copilot)** 💰 - AI pair programmer from GitHub
@@ -520,6 +522,10 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[QuorumProof MCP](https://quorumproof.com/docs/)** 🆓 - Free read-only MCP server for domain DNS/DMARC/SPF audits and AWS RDS Extended Support calculators
 - **[Health Vietnam](https://github.com/healthvietnam/healthvietnam.com)** 🆓 - Zero-auth clinical and medical MCP server with agent skills and free health calculators
 - **[AutoCat](https://autocatsol.com/)** 🆓 - Read-only MCP server for AI agents: Solana token risk, holders and flags; 176 free tools, no wallet
+- **[Inola](https://inola.ai)** 🔄 - One API for routine decisions, cited answers and prompt injection checks; free plan, no card
+- **[Agnost AI](https://agnost.ai/)** 🔄 - Evals for AI agents in production: judges every conversation, turns failures into eval datasets
+- **[MakersMCP](https://makersmcp.com)** 🔄 - MCP server with open-source kits for agents: brand kits, screenshots, launch films, captions
+- **[Rubk](https://rubk.ai/)** 🆓 - API gateway for OpenAI and Gemini models with per-key model and IP restrictions
 
 ## Low Code - no code Tools
 - Magicform
@@ -549,12 +555,14 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[FastScribe](https://fastscribe.org/)** 🔄 - Transcribes recordings and public videos into editable text and timestamped subtitles
 - **[TimedSubs](https://timedsubs.com/en)** 🔄 - Aligns a script with a voiceover to create timed subtitles for SRT and VTT export
 #### 🎙️ Voice & Speech
+- **[Free Speech to Text](https://free-speech-to-text.web-free.site/)** 🆓 - In-browser Whisper transcription with word timestamps and TXT/SRT export, no upload
 - **[ElevenLabs](https://elevenlabs.io)** 🔄 - Advanced AI voice synthesis
 - **[Murf](https://murf.ai)** 🔄 - AI voice generator for content
 - **[Speechify](https://speechify.com)** 🔄 - Text-to-speech with natural voices
 - **[Resemble AI](https://resemble.ai)** 💰 - Custom voice cloning
 - **[Voiceshard](https://voiceshard.com)** 🔄 - Free AI text to speech: create and listen with no signup, sign in free to download
 - **[Plainsay](https://plainsay.app)** 🔄 - Native macOS menu bar dictation using local WhisperKit and Parakeet models
+- **[Lector](https://lector.page)** 🔄 - Offline Android EPUB and PDF reader with 29 on-device AI voices across 11 languages
 
 #### 🎵 Music Generation
 - **[Suno AI](https://suno.ai)** 🆕 - AI music and song generation
@@ -578,6 +586,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 
 - **[Vidmoat](https://www.vidmoat.com)** 🔄 - Hosted AI video editor: edit by chat on a real timeline, render MP4
 - **[PalaPili](https://palapili.com/)** 🔄 - AI image and video studio with an infinite canvas for branching and comparing iterations
+- **[AxiomStory](https://axiomstory.com/)** 🔄 - AI video studio: script or story chapter to short video, same characters in every shot
 #### 🔥 Professional Video Tools
 - **[Gemini Omni](https://gemini.google.com)** 🆕🔄 - Google's any-to-any model, starting with video generation (2026)
 - **[Seedance 2.5](https://seed.bytedance.com)** 🆕🔄 - ByteDance's model for 30-second multi-reference videos (July 2026)
@@ -629,6 +638,9 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[VideoTranslator AI](https://videotranslatorai.com)** 🔄 - AI video translator and dubbing in 18 languages with voice cloning and subtitles
 - **[VideoTranslator.org](https://videotranslator.org)** 🔄 - Pay-as-you-go AI video subtitle translator and voice dubber for videos up to 2 hours
 - **[Santa Says](https://personalizedsantavideo.io/)** 🆕💰 - AI Santa video that says a child's name, from a script parents edit first
+- **[SpokesX](https://www.spokesx.com)** 💰 - AI spokesperson video workspace with reusable AI actors, brand assets, and review workflow
+- **[Magic Hour](https://magichour.ai)** 🔄 - Browser-based AI video, image, and audio studio for image-to-video, lip sync, and video API
+- **[Marly Studio](https://marly.studio)** 🆕🔄 - Free VOD-to-Shorts clipper for Twitch, Kick and TikTok streams; 4h/week free, no signup
 
 #### 🆕 Emerging Platforms
 - **[Haiper AI](https://haiper.ai)** 🆕🔄 - Fast video generation
@@ -671,6 +683,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - Alpha3D
 - **[objekto.io](https://objekto.io/en)** 🆕🔄 - Words, a photo or a sketch to a multi-part 3D-printable design, then printed and delivered
 - **[Modelfy 3D](https://modelfy.art/)** 🆕🔄 - Turns images or text into textured 3D meshes with GLB, OBJ, STL and USDZ exports
+- **[TrueDraft CAD](https://www.truedraftcad.com)** 🔄 - Open-source AI floor plan sketch to 2D CAD, 3D model, DXF, SVG and printable STL
 
 ## Search Engines & Chatbot's
 > AI-powered search and conversational interfaces

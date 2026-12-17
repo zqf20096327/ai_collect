@@ -1,0 +1,212 @@
+# Theophilus
+
+**A self-hosted personal AI agent that never forgets.**
+
+Theophilus is a personal AI agent for one user, and it runs on the user's own machine. The user talks to it in one continuous conversation, and it keeps a long-term memory of everything said, so the agent always knows the user, their work and the people in their life. It runs either in Docker or from source on macOS.
+
+Theophilus currently works with Claude Code, on the user's existing Claude subscription. Support for other model providers through their APIs is planned.
+
+<p align="center"><img src="docs/theophilus.png" alt="Theophilus, a self-hosted personal AI agent that never forgets: the App on the desktop and on a phone, where the agent answers a question about the Uffizi from what the user said the evening before" width="100%"></p>
+
+## Features
+
+- **It remembers, so the user never explains twice.** Mind Palace, the memory component, records every conversation. Each day it consolidates what was said into events, profiles of the people and things discussed, and summaries of days and weeks. The agent starts every session with that context and can search the rest on demand.
+- **One continuous conversation.** There are no separate chats to start, name or find again. The user and the agent share a single ongoing conversation that picks up where it left off, across days and devices.
+- **The memory belongs to the user.** It is stored on the user's machine in an encrypted SQLite database. When the user corrects the agent, the memory replaces the earlier record with the correction.
+- **The user controls what the agent does.** Every action that needs permission is checked against the grants the user has saved, or shown in the App for approval. A grant can be given once or always, and revoked at any time.
+- **It works with the tools the user already has.** The agent uses Claude Code's built-in tools, any MCP server the user adds, and the connectors of the user's Claude account.
+- **It runs on an existing Claude subscription.** Theophilus uses Claude Code as its provider, so no API key is required.
+- **It is available on desktop and phone.** The App runs in a browser, and can be opened from a phone over a private network.
+- **Its activity is visible.** A log in the App shows what the agent did, in plain sentences, and stores no message content.
+
+## How it works
+
+<p align="center"><img src="docs/how-it-works.svg" alt="How Theophilus works: the App, the API server, the Chat turn, Guardrails, the Tool server, Mind Palace, the Scheduler and Worker, Claude Code and the Model, with one message numbered through them in ten steps" width="560"></p>
+
+1. The App sends a message to the API server.
+2. The Chat turn builds the session's context from Mind Palace.
+3. The Chat turn records the message.
+4. The Chat turn starts Claude Code, the provider, with the context.
+5. Claude Code calls the model.
+6. When the model requests it, Claude Code searches the memory through the Tool server.
+7. When a tool requires permission, Guardrails allows it by a saved grant, asks the user in the App, or denies it.
+8. The API server streams the reply to the App.
+9. The Chat turn records the reply.
+10. A wrap-up, run daily or at the user's request, consolidates the session into episodes, events and profiles, followed by summaries of days and weeks.
+
+## Installation
+
+Theophilus is installed in one of two ways. Choose one.
+
+| | Option 1: Docker | Option 2: From source on macOS |
+|---|---|---|
+| Runs on | macOS or Linux, in a container. Docker on Windows should work but has not been tested. | A Mac, directly on the system |
+| The agent's access | The container only, with no access to the host's files | The user's own account on the Mac |
+| Requires | Git, and Docker with Compose v2 | macOS 13 or later, Git, Python, Node.js and Claude Code |
+
+Both options require a Claude subscription that includes Claude Code.
+
+## Option 1: Docker
+
+**Requirements:** Git, and Docker with Compose v2.
+
+1. Clone the repository. All later commands run from its root.
+
+   ```sh
+   git clone https://github.com/abigailzeke/theophilus.git
+   cd theophilus
+   ```
+
+2. Build the image and start the container. The first build takes a few minutes.
+
+   ```sh
+   docker compose -f deploy/docker/compose.yaml up -d --build
+   ```
+
+3. Sign in to Claude Code. This is required once. The command prints a link: open it in a browser, sign in with the Claude account, and paste the code shown into the terminal.
+
+   ```sh
+   docker compose -f deploy/docker/compose.yaml exec theophilus claude auth login
+   ```
+
+4. Open http://127.0.0.1:8642 and enter the user's name and the agent's name. The names cannot be changed later.
+
+To check the sign-in, run the command of step 3 with `claude auth status` in place of `claude auth login`. Before sign-in, a message returns the error "The provider could not take the message, and nothing reached the Model." To view the server's output:
+
+```sh
+docker compose -f deploy/docker/compose.yaml logs theophilus
+```
+
+### Configuration
+
+Set a variable in the shell before `up`, or as a line such as `THEOPHILUS_PORT=8650` in `deploy/docker/.env`, which Git ignores.
+
+| Variable | Default | Description |
+|---|---|---|
+| `THEOPHILUS_PORT` | `8642` | The port the App is served on. |
+| `TZ` | `Etc/UTC` | The time zone of the memory's days, for example `Europe/London`. |
+| `THEOPHILUS_HOSTS` | none | Additional addresses the server accepts, each a host or a host:port, separated by commas. Required for access from another device. |
+
+If another program is using port 8642, the container fails to start with `address already in use`. Set `THEOPHILUS_PORT` and run step 2 again.
+
+### Access from a phone
+
+The App can be opened from another device over a private network that terminates on the host. With Tailscale installed and signed in on both devices:
+
+1. On the host, serve the App's port within the tailnet over HTTPS. Tailscale prompts to enable HTTPS for the tailnet if it is disabled.
+
+   ```sh
+   tailscale serve --bg --https=8642 http://127.0.0.1:8642
+   ```
+
+   `tailscale serve status` shows the address, for example `https://computer.example.ts.net:8642`.
+
+2. Add the address, without `https://`, to `deploy/docker/.env`, and restart the container. The server rejects requests for any address it has not been given.
+
+   ```sh
+   echo 'THEOPHILUS_HOSTS=computer.example.ts.net:8642' >> deploy/docker/.env
+   docker compose -f deploy/docker/compose.yaml up -d
+   ```
+
+3. On the phone, with Tailscale connected, open the address.
+
+To stop serving the port, run `tailscale serve --https=8642 off`.
+
+### Data
+
+Data is kept in three named volumes:
+
+| Volume | Contents |
+|---|---|
+| `theophilus-data` | Settings, grants, the agent's photo, the memory, its key and the log. |
+| `theophilus-sign-in` | Claude Code's own files: its sign-in and the records of its runs. Theophilus stores no credentials itself. |
+| `theophilus-workspace` | The Workspace, the agent's files. |
+
+A memory deleted together with its key cannot be recovered.
+
+### Stop, update and uninstall
+
+Stop the container and keep the volumes:
+
+```sh
+docker compose -f deploy/docker/compose.yaml down
+```
+
+To start it again, run the same command with `up -d` in place of `down`. While the container is not stopped, Docker restarts it whenever Docker starts. To update, run `git pull`, then step 2. To uninstall, sign out and remove the container, the image and all three volumes:
+
+```sh
+docker compose -f deploy/docker/compose.yaml exec theophilus claude auth logout
+docker compose -f deploy/docker/compose.yaml down --volumes --rmi local
+```
+
+### Limitations
+
+- The server and the agent run as the same account, `theo`. The memory database, its key, the settings and the log are within the agent's reach.
+- The App has no authentication. The port is published on the host's loopback address only, where any local program can reach it.
+- The volumes are not backed up. Removing them deletes the memory.
+
+## Option 2: From source on macOS
+
+The agent runs as the user's own account and has that account's access to the Mac. The permissions granted in the App are the only control on it.
+
+**Requirements:** macOS 13 or later; Git; Python 3.11 or later; Node.js 20.19 or later, or 22.12 or later, with npm; and Claude Code on the login shell's `PATH`.
+
+1. Clone the repository.
+
+   ```sh
+   git clone https://github.com/abigailzeke/theophilus.git
+   cd theophilus
+   ```
+
+2. Run the installer, in Terminal on the Mac.
+
+   ```sh
+   python3 deploy/mac/install.py
+   ```
+
+   The installer asks for the Workspace, the agent's folder (`~/Theophilus` by default); whether to keep the Mac awake while on power; the addresses other devices use to open the App, such as the Mac's Tailscale name; and the macOS privacy consents to request. It then builds the App, signs Theophilus in to Claude Code in the browser, installs the program and starts it through a launch agent, which also starts it at each login. `--help` lists the options, and `--dry-run` lists each step without making changes.
+
+3. Open the App at the address the installer prints, port 8642 on the Mac, and enter the user's name and the agent's name. The names cannot be changed later.
+
+### Data
+
+- `~/Library/Application Support/Theophilus`: `Settings`, `Memory`, `Key`, `Log`, `Provider` (Claude Code's own files, including its sign-in), `Program` and `Runs`.
+- `~/Library/Logs/Theophilus/theophilus.log`: the server's output.
+- `~/Library/LaunchAgents`: `local.theophilus.plist` and `local.theophilus.awake.plist`.
+- `~/Theophilus`, or the folder chosen at install: the Workspace.
+
+A memory deleted together with its key cannot be recovered.
+
+### Stop, update and uninstall
+
+Stop Theophilus and the launch agent that keeps the Mac awake. Both start again at the next login.
+
+```sh
+launchctl bootout gui/$(id -u)/local.theophilus
+launchctl bootout gui/$(id -u)/local.theophilus.awake
+```
+
+To start Theophilus again, or to update it from a newer copy of the repository, run the installer again. It keeps the memory, the settings and the sign-in. After an update of the Python that runs Theophilus, run the installer with `--consents`. To uninstall:
+
+```sh
+python3 deploy/mac/remove.py
+```
+
+It removes the program, the launch agents and `Runs`, and asks for confirmation before removing the data or signing out of Claude Code. The Workspace is never removed.
+
+## Coming soon
+
+- **API providers.** A model provider reached with an API key, as an alternative to Claude Code.
+- **Dashboard.** A screen of the App with a panel for each connected tool the user selects, showing that tool's current data.
+- **Incognito chat.** A conversation that is not recorded in the memory.
+- **Schedules and notifications.** Prompts that run at a set time, and messages the agent sends first.
+- **Uploads.** Files sent to the agent from the App.
+- **Hardened Docker deployment.** The memory kept out of the agent's reach, device pairing for the App, and backup and restore of the memory.
+
+## Architecture
+
+[ARCHITECTURE.md](ARCHITECTURE.md) describes the components, the code layout and the rules the code follows.
+
+## License
+
+[PolyForm Shield 1.0.0](LICENSE.md). Theophilus may be used, modified and distributed for any purpose except providing a product that competes with it.

@@ -2,7 +2,7 @@
 
 **An agent skill that picks the best model and effort for every subagent, using live [Artificial Analysis](https://artificialanalysis.ai) rankings, and spreads the work across all your AI subscriptions so no single one runs out first.**
 
-The rankings update themselves. When a new model ships and climbs the leaderboard, the router starts using it. You don't edit a prompt or a model list.
+The rankings update themselves. When a model you have climbs the leaderboard, the router starts using it, with no prompt to edit. When a new model ships, the scorecard ranks it straight away and flags it until you add it to your model list.
 
 ![Rankings: self-updating](https://img.shields.io/badge/rankings-self--updating-2ea44f)
 ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB)
@@ -53,7 +53,7 @@ flowchart LR
 ```
 
 - **Automatic:** each pick checks how old the saved scores are. At 7 days or more it fetches fresh rankings first. That costs 4 requests of the free tier's 100 a day, and it retries at most every 6 hours when you're offline.
-- **Full refresh:** say "refresh the router" to fetch scores, ping every model, and list newly released models from vendors you use.
+- **Full refresh:** say "refresh the router" to update the skill itself, fetch scores, ping every model, and list newly released models from vendors you use.
 - **Safety net:** if scores are more than 14 days old (say the refresh keeps failing), every pick carries a warning.
 
 ## What it picks
@@ -106,13 +106,18 @@ The Pro columns apply once you run `python3 refresh.py --tier pro` with a Pro ke
 
 For each subscription the router computes a **pace**: the fraction of the quota used, divided by the fraction of the window that has passed. A pace of 1.0 is on track, 0.5 is under-used and 2.0 is burning too fast. Among models of similar quality, it picks the one on the lowest-paced subscription. A subscription at 90% or more of any window is skipped while others can take the work.
 
+Some plans also cap a single model. Claude's usage includes a weekly cap for Fable alone, a share of the plan's allowance, so Fable can run out while the plan still has room. The router counts that cap for Fable's Claude routes only: when it nears 90%, ranked picks move to the next model and a pick that names Fable warns. Other Claude models keep using the plan.
+
+A small pool can run dry mid-task before it reaches 90%. Set its own threshold, and how old its cached reading may be, in `routes.json` ([Your catalog](#your-catalog-routesjson)).
+
 | Subscription | Usage readable | How |
 |---|---|---|
-| Claude | yes | your Claude Code login (Keychain on macOS, `~/.claude/.credentials.json` elsewhere) |
+| Claude | yes, with any per-model cap (Fable's) | your Claude Code login (Keychain on macOS, `~/.claude/.credentials.json` elsewhere) |
 | Codex | yes | local Codex session logs, no network |
 | OpenCode Go | with an API key | OpenCode's usage endpoint |
 | Antigravity | yes, as two pools | T3 Code's Antigravity sign-in. Gemini models and Claude/GPT models have separate quotas, so they are balanced separately as `antigravity-gemini` and `antigravity-claude-gpt` |
 | Cursor | not yet | counted as neutral (pace 1.0) |
+| A second account | no | its own pool, counted as neutral (pace 1.0); see [Your catalog](#your-catalog-routesjson) |
 
 Details and how to add a reader: [docs/usage-sources.md](docs/usage-sources.md).
 
@@ -197,7 +202,7 @@ The agent will:
 2. ping every model with a one-line connectivity check, and mark each one `ok` or `failed`;
 3. fetch the rankings (4 API requests) and build `scorecard.md`;
 4. read your subscription usage;
-5. offer a weekly "refresh the router" job. This is optional, since picks refresh old scores on their own.
+5. offer a weekly "refresh the router" job. Picks refresh old scores on their own, but the weekly job is what keeps the skill itself up to date (see Updating).
 
 On macOS, the first usage read may ask whether `python3` can use the **Claude Code-credentials** Keychain item. Choose *Always Allow* to balance your Claude usage, or *Deny* to treat it as neutral.
 
@@ -230,7 +235,7 @@ Routing: coding/hard → GPT-6.2 Astra via codex (gpt-6.2-astra) options {"reaso
 | `$model-router` | usage table, scorecard date and the current picks for every task type |
 | `$model-router review this supplier contract` | shows the pick, alternates and usage, then asks whether to run it |
 | `$model-router review this contract and do it` | picks and delegates straight away |
-| "refresh the router" | fresh scores, pings every model, reports changes and new models |
+| "refresh the router" | updates the skill, fresh scores, pings every model, reports changes and new models |
 | "set up the model router" | the setup above |
 
 **From the command line.** Example output (scores and usage made up):
@@ -269,7 +274,7 @@ antigravity-claude-gpt ok       pace 0.10  5h 0% (resets 2026-12-10)  weekly 5% 
 | `--effort LEVEL` | with `--model`: run at `low`, `medium`, `high`, `xhigh` or `max` instead of the difficulty's effort |
 | `--vision` | must see images |
 | `--min-context TOKENS` | needs a large context window |
-| `--exclude-subscription S` | skip `claude`, `codex`, `cursor`, `opencode-go`, `antigravity` (both pools), `antigravity-gemini` or `antigravity-claude-gpt` |
+| `--exclude-subscription S` | skip `claude`, `codex`, `cursor`, `opencode-go`, `antigravity` (both pools), `antigravity-gemini`, `antigravity-claude-gpt`, or a pool a route names in `routes.json` |
 | `--json` | machine-readable output |
 | `--no-auto-refresh` | never fetch scores during this pick (or set `MODEL_ROUTER_NO_AUTO_REFRESH=1`) |
 
@@ -288,8 +293,9 @@ Exit codes:
 | Script | Does |
 |---|---|
 | `refresh.py` | Fetches rankings and writes `data/`, `scorecard.md` and `changelog.md`. `--input FILE` re-scores saved data without an API request; `--tier pro` uses a Pro key's benchmarks. |
-| `usage.py` | Prints the pace of each subscription. `--refresh` skips the 15-minute cache. |
+| `usage.py` | Prints the pace of each subscription, and of any per-model cap on its own line (`claude (fable)`). `--refresh` skips the 15-minute cache. |
 | `setup_router.py` | `check`, `init`, `list` and `mark`; see Setup. |
+| `update.py` | Updates the skill from the git remote you cloned from, fast-forward only; see Updating. `--check` only reports. Exit 0 up to date or updated, 7 update available but not applied, 8 can't check. |
 
 ## Your catalog: `routes.json`
 
@@ -323,7 +329,15 @@ Exit codes:
 - **`effort_values`** maps the router's effort levels to the values the provider accepts. A provider without xhigh maps it to its high value. A route that tops out below max maps max to its top value and sets `max_level` to that level.
 - **`routes`** lists every way to reach the model, such as Claude through Claude Code or through Antigravity. The router chooses between them by usage.
 - **`status`** is set by pinging. Only `ok` routes are used.
-- To **add a model**, copy an entry, change its fields, then run "refresh the router". Each refresh lists newly released models from your vendors in `changelog.md`.
+- **`pool`** (optional) gives a route its own usage pool. Use it for a second account on a provider, reached through its own T3 provider instance: set `provider` to the instance id and `pool` to a name such as `codex-personal`. The router balances that pool separately from the provider's own. It has no usage reader, so it counts as neutral; `--exclude-subscription` takes its name.
+- **`pools`** (optional, at the top level) sets per-pool limits. `near_limit` is the share of a window that counts as near the limit (default 0.9). `max_age_s` is how old a cached usage reading may be before a pick reads that pool again (default 900). For a pool that one job can drain:
+
+  ```json
+  "pools": {"antigravity-claude-gpt": {"near_limit": 0.6, "max_age_s": 60}}
+  ```
+
+  `setup_router.py check` notes a name here that matches no pool.
+- To **add a model**, copy an entry, change its fields, then run "refresh the router". Each refresh ranks newly released models from your vendors in `scorecard.md` on the same scale as your catalog, marked "not in routes.json", and lists them with their best overall score in `changelog.md`. Picks can't use a model until it has an entry.
 
 ## Privacy and network calls
 
@@ -334,6 +348,7 @@ Exit codes:
 | `opencode.ai` | usage check, only if you route to OpenCode Go and a key is found | that key, from OpenCode's `auth.json`, `OPENCODE_API_KEY`, T3 Code's settings or the Keychain |
 | `daily-cloudcode-pa.googleapis.com` (consumer sign-ins) or `cloudcode-pa.googleapis.com` | usage check, only if you route to Antigravity and T3 Code is signed in to it | the access token and project id from T3 Code's Antigravity sign-in files |
 | `oauth2.googleapis.com` | only when that access token has expired | the sign-in's refresh token, to get a new access token (nothing is written back) |
+| `github.com`, or wherever you cloned from | the weekly refresh, through `update.py` | a `git fetch` of this repository; nothing about your setup |
 
 - Nothing else is contacted, and there is no telemetry. Usage is read only for subscriptions that have working routes in your `routes.json`.
 - Codex usage is read from local files.
@@ -342,11 +357,23 @@ Exit codes:
 
 ## Updating
 
+The weekly "refresh the router" updates the skill first. `update.py` fetches new commits from the repository you cloned and fast-forwards to them, and the refresh summary lists what changed. If you have edited or committed files in the folder, it leaves the folder as it is and the summary says an update is waiting.
+
+Installed before 2026-12-17? Your copy doesn't have that step yet, so update once by hand. The same command updates at any time:
+
 ```bash
-git -C ~/.agents/skills/model-router pull
+git -C ~/.agents/skills/model-router pull --ff-only
 ```
 
-Your `routes.json` and data are left alone. To pick up models newly added to `routes.example.json`, copy their entries into your `routes.json`, or rerun `setup_router.py init --force` and ping again.
+If git says it can't fast-forward, your copy has commits of its own: merge or rebase them yourself. Without a weekly refresh, the skill only changes when you run that command.
+
+Automatic updates run new code from this repository on your machine before you have read it. To get the notice in the refresh summary instead, and update by hand:
+
+```bash
+mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}/model-router" && touch "${XDG_CONFIG_HOME:-$HOME/.config}/model-router/no-auto-update"
+```
+
+Updates never touch your `routes.json` or data, which git ignores. To pick up models newly added to `routes.example.json`, copy their entries into your `routes.json`, or rerun `setup_router.py init --force` and ping again.
 
 A `routes.json` from before the xhigh effort level still works, but most of its routes run critical work at their `high` value (routes whose max value is `xhigh` send `xhigh`), and `setup_router.py check` notes how many. Say "refresh the router" to have your agent add the values, or copy each route's `effort_values` from `routes.example.json`. Where a route's max value was `xhigh`, also set its `max_level` to `xhigh`.
 

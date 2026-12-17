@@ -20,9 +20,10 @@ GO for Large LanguagE Model (GOLLEM)
 ## Supported LLMs
 
 - [x] **Gemini** (see [models](https://ai.google.dev/gemini-api/docs/models?hl=ja))
+  - Labels for Cloud Billing and the Vertex AI inference request metadata log (see [Labels](docs/llm.md#labels-and-inference-request-metadata-logging))
 - [x] **Anthropic Claude** (see [models](https://docs.anthropic.com/en/docs/about-claude/models/all-models))
   - Direct access via Anthropic API
-  - Via Google Vertex AI (see [LLM Provider Configuration](docs/llm.md#claude-vertex-ai))
+  - Via Google Vertex AI (see [LLM Provider Configuration](docs/llm.md#claude-vertex-ai)), with labels for Cloud Billing and the inference request metadata log (see [Labels](docs/llm.md#labels))
 - [x] **OpenAI** (see [models](https://platform.openai.com/docs/models))
 - [x] **Ollama** (local or remote Ollama server, and Ollama Cloud; see [LLM Provider Configuration](docs/llm.md#ollama))
 
@@ -142,6 +143,26 @@ for _, r := range res.Results {
 	fmt.Println(r.URL, r.Title, r.PageAge, r.Excerpts)
 }
 fmt.Println("billed searches:", res.WebSearchRequests, "tokens:", res.InputToken, res.OutputToken)
+```
+
+### Decision (Experimental)
+
+Evaluate yes/no, multiple-choice and rubric-scored questions against one input in a single request with `LLMClient.Decide`, and get calibrated probabilities. The Gemini client (the Gemini Decisions API, in Preview) and the OpenAI client (the OpenAI Decisions API) support it; the other clients return `gollem.ErrUnsupportedOperation`. **`Decide` and its types are experimental and may change in a breaking way in a future release.** [Learn more →](docs/llm.md#decision-gemini-experimental)
+
+```go
+res, err := client.Decide(ctx, []gollem.Input{gollem.Text("My card was charged twice.")},
+	map[string]gollem.DecisionQuestion{
+		"is_complaint": gollem.NoulQuestion{Instructions: "Is the customer complaining?"},
+		"team": gollem.ChoiceQuestion{
+			Instructions: "Which team should handle this message?",
+			Criteria:     map[string]string{"billing": "payments and refunds", "shipping": "delivery issues"},
+		},
+	})
+if err != nil {
+	return err
+}
+team := res.Answers["team"].(*gollem.ChoiceAnswer)
+fmt.Println(team.Choice, team.Probabilities)
 ```
 
 ### Structured Output

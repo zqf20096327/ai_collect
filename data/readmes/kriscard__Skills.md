@@ -1,10 +1,10 @@
 # Skills
 
-Agent skills for software development, Obsidian workflows, writing, productivity, dotfiles, and learning.
+Portable agent skills for product engineering, software development, Obsidian, writing, productivity, dotfiles, and learning. Use an individual skill directly or ask `kstack` to coordinate the workflow.
 
 ## Install
 
-Install the collection globally with the Skills CLI:
+Install the published collection globally with the Skills CLI. A local candidate is not available from GitHub until published. If you already use Kriscard Stack, [check compatibility and rollback](docs/product-engineering.md) before changing your installation.
 
 ```bash
 npx skills@latest add kriscard/Skills -g
@@ -24,7 +24,13 @@ Start a new agent session and make a request that matches a skill. For example:
 Review this React component for rendering bugs.
 ```
 
-The agent loads the relevant skill automatically. Skills that represent explicit workflows can also be invoked by name, such as `/daily`, `/standup`, or `/close-day`.
+Skill discovery and command syntax depend on the host. If you know the job, request the owner directly, such as `debug` or `code-review`. For an open decision, try:
+
+> Use kstack to investigate why customers retry checkout. Separate observed failures from assumptions. Recommend the smallest useful experiment. Do not edit or delegate.
+
+For independent work, state the boundaries:
+
+> Use orchestrate to plan a read-only investigation of request ownership and billing. Identify dependencies and verification gaps. Do not launch workers yet.
 
 ## Review skill migration
 
@@ -36,6 +42,16 @@ before installing this version rather than silently overwriting it.
 
 ## Skill catalog
 
+### Product engineering
+
+| Skill | Use it to |
+| --- | --- |
+| [kstack](skills/product-engineering/kstack/SKILL.md) | Choose one workflow owner and decide what would prove the outcome. |
+| [orchestrate](skills/product-engineering/orchestrate/SKILL.md) | Coordinate authorized independent work, bound delegation and recover interrupted assignments. |
+| [propose-principles](skills/product-engineering/propose-principles/SKILL.md) | Turn demonstrated lessons into reviewable proposals without automatically changing skills or personal notes. |
+
+These skills use the host's tools and authentication. No separate Kstack package is required. See [workflow examples and migration checks](docs/product-engineering.md).
+
 ### Development
 
 | Skill | Description |
@@ -43,19 +59,26 @@ before installing this version rather than silently overwriting it.
 | `analyze-repo` | Audits a full repository and produces a visual architecture and technical-debt report |
 | `architect` | Guides system and module design decisions, trade-offs, and ADRs |
 | `commit` | Creates safe conventional commits and optionally pushes them after approval |
+| `create-verification-skill` | Designs reusable, scoped project verification through real application boundaries |
 | `create-pr` | Prepares, opens, updates, and recovers GitHub PRs with repository-aware descriptions, verified targets, and explicit publication authority |
-| `debug` | Diagnoses bugs, failures, and unexpected behavior from root cause to verification |
-| `frontend` | Reviews frontend architecture, TypeScript boundaries, accessibility, and browser security |
+| `debug` | Diagnoses failures, helps triage live incidents, and drafts incident retrospectives |
+| `frontend` | Builds and reviews browser contracts, accessibility, security and product journeys |
 | `code-review` | Reviews PR, branch, working-tree, or selected code with evidence-based risk, standards, spec, and design checks; coordinates authorized repair and verification loops |
-| `react` | Audits React and Next.js rendering, effects, performance, and modern APIs |
+| `codebase-design` | Evaluates module depth, seams, ownership and caller burden |
+| `msw` | Models network contracts and isolates request handlers in tests |
+| `playwright` | Authors and diagnoses browser tests with Playwright Test |
+| `react` | Guides component architecture, rendering, state ownership and effects |
 | `react-hook-form` | Builds and modifies React Hook Form forms |
 | `react-hook-form-audit` | Audits React Hook Form code for correctness, accessibility, and performance |
 | `refactor` | Improves code structure while preserving behavior and public APIs |
-| `research` | Retrieves current, source-grounded framework and API documentation |
+| `research` | Verifies technical claims and investigates engineering decisions or practices |
+| `resolving-merge-conflicts` | Reconciles both sides' intent in active merges and rebases |
 | `implement` | Executes approved specs or bounded ticket work through feature, bug-fix, refactor, and migration playbooks using applicable specialist skills |
 | `spec` | Builds separately reviewed requirements, technical design, and an executable plan, then records approval and stops before implementation |
+| `tailwind` | Checks installed CSS capabilities, utilities, source detection and build output |
 | `tanstack-query` | Implements, debugs, and reviews modern TanStack Query resource, cache, mutation, and framework-integration behavior |
 | `test` | Builds behavior-focused tests, selects credible boundaries, and records executable evidence across test runners |
+| `typescript` | Reviews language contracts, runtime boundaries, inference and compiler behavior |
 | `zod` | Implements, reviews, and debugs practical Zod 4 boundaries, conversions, errors, and artifacts |
 
 ### Obsidian
@@ -89,10 +112,12 @@ before installing this version rather than silently overwriting it.
 
 | Skill | Description |
 | --- | --- |
-| `career` | Produces evidence-based career decisions, artifacts, and promotion cases |
+| `career` | Prepares career decisions, development conversations and evidence-based promotion cases |
+| [`catch-up`](skills/productivity/catch-up/SKILL.md) | Recovers current work, stale assumptions and decisions needing attention without resuming execution |
 | `check-communication` | Reviews messages for clarity, tone, framing, and next steps |
 | `deslopify` | Removes AI-sounding filler from prose and code diffs |
-| `standup` | Produces an evidence-backed daily standup from Git and non-code work |
+| `standup` | Drafts a team update from Git or supplied evidence, including non-code work and dependencies |
+| [`task-brief`](skills/productivity/task-brief/SKILL.md) | Turns rough requests into precise assignments with an observable check, without executing them |
 
 ### Dotfiles
 
@@ -133,6 +158,8 @@ To add a skill:
 1. Create `skills/<category>/<name>/SKILL.md`.
 2. Add optional detail under `skills/<category>/<name>/references/`.
 3. Run `pnpm run validate` to check structure, frontmatter, and references.
+
+For behavioral and routing checks, use the [engineering scenarios](docs/scenarios/README.md). Keep reviewer keys separate from the prompts. Structural validation does not execute agent scenarios.
 
 ## License
 

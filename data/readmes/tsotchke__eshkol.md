@@ -10,9 +10,11 @@ Eshkol is a Scheme-based programming language that unifies functional programmin
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-v1.4.0--connection-blue.svg)](RELEASE_NOTES.md)
 
-**Current release:** v1.4.0-connection (SHIPPED Friday, December 4, 2026).
-Verified with 1,667 CTests, 512/512 VM parity (`1,007/1,007 vm-supported`, 0 waivers, 0 gaps),
-and multi-platform Darwin/Linux/WASM security and precision hardening.
+**Prepared for publication** v1.4.0-connection
+**Release date:** Sunday, December 13, 2026.
+
+The release profile registers 1,798 CTest cases. Publication requires the full
+test suite, cross-engine parity and platform checks to pass on the same commit.
 See the [latest published release](https://github.com/tsotchke/eshkol/releases/latest),
 [release notes](RELEASE_NOTES.md) and [upgrading guide](docs/UPGRADING.md).
 
@@ -116,6 +118,35 @@ for the full walkthrough, or [CHANGELOG.md](CHANGELOG.md) for the phase-by-phase
 ## Quick Start
 
 ### Installation
+
+Once `v1.4.0-connection` is published, use the command for your platform to
+install the `lite` SDK in `.eshkol` under your home directory. The installer
+selects the archive for your processor, checks its SHA-256 digest against
+`SHA256SUMS.txt`, and verifies the installed compiler version.
+
+**macOS and Linux**
+
+```sh
+curl -fsSL https://eshkol.ai/install.sh | sh
+```
+
+Run the printed `export` command to add Eshkol to your current shell's `PATH`.
+To choose a different build and directory, replace the final `sh` with
+`sh -s -- --variant xla --prefix "$HOME/tools/eshkol"`.
+Linux also supports `--variant cuda`.
+
+**Windows PowerShell**
+
+```powershell
+irm https://eshkol.ai/install.ps1 | iex
+```
+
+The installer adds Eshkol to your user `PATH`. For a custom installation,
+save [install.ps1](https://eshkol.ai/install.ps1) and run
+`.\install.ps1 -Variant xla -Prefix "$HOME\Tools\Eshkol"`.
+Windows x64 also supports `-Variant cuda`.
+
+**Build from source**
 
 ```bash
 # Prerequisites: CMake 3.14+, LLVM, C17/C++20 compiler
@@ -227,7 +258,7 @@ Eshkol is implemented as a **production compiler** written in C17/C++20, utilizi
 
 - **Parser driven by an explicit continuation stack** — a child parse suspends into a heap-allocated coroutine frame, so native stack consumption is independent of grammar nesting — with comprehensive macro expansion (syntax-rules)
 - **HoTT type checker** with bidirectional checking: synthesis, and the checking direction for lambdas, applications, `let`, `define`, declarations and `(the T e)`, judged tail by tail; dependent types (Pi, Sigma, universe levels, length-indexed vectors, `define-type` families) with definitional equality by normalization, enforced at compile time (ADR-0042)
-- **LLVM backend** with 39 code generation modules totalling 120,353 lines (`find lib -iname '*codegen*.cpp'`); the extraction from the original monolith is ongoing, not complete — `llvm_codegen.cpp` itself is still 48,067 lines — measured at `v1.4.0-connection`
+- **LLVM backend** with 39 code generation modules totalling 122,999 lines (`find lib -iname '*codegen*.cpp'`); the extraction from the original monolith is ongoing, not complete — `llvm_codegen.cpp` itself is still 49,003 lines — measured at `v1.4.0-connection`
 - **Arena memory allocator** with optimized allocation primitives
 - **Production JIT REPL** enabling interactive development with persistent state
 
@@ -580,6 +611,9 @@ Identity types, univalence and higher inductive types are checked and computed b
 
 ## Installation and Quick Start
 
+For a prebuilt SDK, use the [one-line installers](#installation). The
+prerequisites below apply to source builds.
+
 ### Prerequisites
 
 - **CMake** 3.14+ (build system)
@@ -824,8 +858,8 @@ limits of what it establishes. **46.**
   or not readline is present; interactive sessions keep their prompts. Release
   builds require a native image I/O backend.
 - **Publication is bound to its measurements.** The release gate validates the
-  full configured <!-- release-record:ctest -->CTest **1,670/1,670**<!-- /release-record -->
-  and <!-- release-record:vm-parity -->VM parity differential **512/512**<!-- /release-record -->
+  full configured <!-- release-record:ctest -->CTest **1,794/1,794**<!-- /release-record -->
+  and <!-- release-record:vm-parity -->VM parity differential **520/520**<!-- /release-record -->
   against the exact source, workflow run and build cohort; coverage and
   measurement run as separate bounded steps. Hosted ESKM v2 model I/O remains
   explicitly experimental behind build- and run-time opt-in; ESKM v1 stays the
@@ -1210,7 +1244,7 @@ its headline view.
 - v1.3.6 (shipped 2026-10-19): the documented mathematics examples, exact
   browser numerics, and measurement-bound publication
 
-### v1.4.0-connection (December 2026) — SHIPPED (2026-12-04)
+### v1.4.0-connection (December 2026) — RELEASE CANDIDATE (2026-12-11)
 - TCP/UDP sockets, OpenSSL TLS (Linux & macOS), Unix domain sockets, and
   HTTP/WebSocket on the shipped event loop, with linear resource types for
   every handle; agent runtime SSE, subprocess, and WAL persistence
@@ -1246,7 +1280,7 @@ Eshkol welcomes contributions from researchers and practitioners. The codebase i
 - **Modular codegen**: Add new backends by implementing CodegenModule interface
 - **Type system**: Extend HoTT types through TypeFamily registration
 - **Standard library**: Pure Eshkol implementations in `lib/core/`
-- **Testing**: v1.4.0-connection qualification requires the aggregate suites, <!-- release-record:ctest -->CTest **1,670/1,670**<!-- /release-record -->, executable language coverage and <!-- release-record:vm-parity -->VM parity differential **512/512**<!-- /release-record --> at the final release SHA. [docs/TEST_COVERAGE.md](docs/TEST_COVERAGE.md) distinguishes measurement preparation, final-source qualification and historical evidence.
+- **Testing**: v1.4.0-connection qualification requires the aggregate suites, <!-- release-record:ctest -->CTest **1,794/1,794**<!-- /release-record -->, executable language coverage and <!-- release-record:vm-parity -->VM parity differential **520/520**<!-- /release-record --> at the final release SHA. [docs/TEST_COVERAGE.md](docs/TEST_COVERAGE.md) distinguishes measurement preparation, final-source qualification and historical evidence.
 
 See **[CONTRIBUTING.md](CONTRIBUTING.md)** for development setup and coding standards.
 
@@ -1308,7 +1342,7 @@ Eshkol is released under the **MIT License**. For academic use, please cite:
 - **Memory**: Arena-based allocation with deterministic cleanup
 - **Types**: HoTT-based gradual typing with dependent type support
 - **AD**: Forward/reverse/symbolic modes with nested computation
-- **Testing**: v1.4.0-connection publication verifies the aggregate suites, <!-- release-record:ctest -->CTest **1,670/1,670**<!-- /release-record -->, execution-backed coverage of 1,702 constructs at the tagged source (0 deficit) and <!-- release-record:vm-parity -->VM parity differential **512/512**<!-- /release-record --> over a 1,007-row manifest (1,007 `vm-supported`, 0 `native-only-justified`, 0 `gap`), regenerated by the Release workflow at the tagged commit. [docs/TEST_COVERAGE.md](docs/TEST_COVERAGE.md) distinguishes required final-source qualification from historical measurements.
+- **Testing**: v1.4.0-connection publication verifies the aggregate suites, <!-- release-record:ctest -->CTest **1,794/1,794**<!-- /release-record -->, execution-backed coverage of 1,702 constructs at the tagged source (0 deficit) and <!-- release-record:vm-parity -->VM parity differential **520/520**<!-- /release-record --> over a 1,007-row manifest (1,007 `vm-supported`, 0 `native-only-justified`, 0 `gap`), regenerated by the Release workflow at the tagged commit. [docs/TEST_COVERAGE.md](docs/TEST_COVERAGE.md) distinguishes required final-source qualification from historical measurements.
 - **Platform**: macOS x64/ARM64, Linux x64/ARM64, and Windows x64/ARM64. CUDA 12.4 packages target Linux x64/ARM64 and Windows x64; Windows ARM64 CUDA is not advertised.
 
 ---

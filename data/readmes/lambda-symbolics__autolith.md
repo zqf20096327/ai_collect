@@ -100,8 +100,9 @@ autolith auth chatgpt
 autolith auth copilot
 autolith auth grok
 autolith auth nous
+autolith auth kimi-code
 autolith auth anthropic
-autolith auth opencode
+autolith auth opencode-go
 autolith auth openrouter
 autolith auth mistral
 autolith auth vertex-gemini
@@ -118,13 +119,11 @@ autolith
 #+END_SRC
 
 * Update
-If you want to pull an update, you can do so easily:
+If you want to pull an update, run this command in your shell:
 
-#+BEGIN_SRC lisp
-(update)
+#+BEGIN_SRC sh
+autolith update
 #+END_SRC
-
-Or do *autolith update* in your shell.
 
 * Supporters
 [[file:docs/manic-systems-logo.svg]]

@@ -112,8 +112,23 @@ Arabic. Syntha follows the system language, or the one you pick in Settings.
 Upgrading from Lumilo? Use Check in Settings, or quit Lumilo before
 installing Syntha from the disk image. An in-place update can keep the
 name `Lumilo.app` in Finder.
-Syntha reuses existing settings, downloads, agent data and the Keychain
-entry without moving them. The bundle identifier stays `ru.kotuke.lumilo`.
+
+On first launch, Syntha renames `~/Library/Application Support/Lumilo`
+to `Syntha` in the same folder. This moves the complete profile, including
+settings, download state and agent files. If the destination contains data or
+the rename fails, Syntha keeps using the original folder without merging
+profiles. A symlink to a legacy profile stays in place. To finish a
+conflicting migration, quit Syntha and back up both folders before moving
+the destination aside. The next launch retries the move.
+
+Syntha 0.6.0 can open the renamed profile directly. To return to Lumilo,
+quit Syntha and rename the folder back if the old name is free.
+Syntha uses `ru.kotuke.syntha` and reuses an existing API key under
+`ru.kotuke.lumilo` if there is no Syntha key. macOS may ask for access
+to that key or approval to open Syntha at login. If you deny key access,
+network serving stays blocked until you grant access and restart Syntha.
+The update channel and signing key are unchanged. Versions before 0.6.0
+cannot see keys created under the new identifier.
 
 1. Download the `.dmg` from the
    [latest release](https://github.com/kotuke/syntha/releases/latest).
@@ -282,10 +297,12 @@ python3 scripts/readme-images.py
 ```
 
 Use `scripts/build-app.py` for update-compatible bundles. It builds a
-temporary copy of the MyGo packaging tool that adds a relative symlink
+temporary copy of MyGo that adds a relative symlink
 from `Contents/MacOS/Lumilo` to `Syntha` before signing. Older updaters
 relaunch the original executable path and keep the outer folder name
-`Lumilo.app`. The Go module cache is unchanged.
+`Lumilo.app`. The packaged app also keeps the legacy single-instance
+socket so older versions cannot write the same profile concurrently.
+The Go module cache is unchanged.
 
 A release build is signed with Developer ID, its disk image notarized and its
 update archive signed: `scripts/setup-release-signing.sh` sets up the
@@ -297,9 +314,13 @@ With `-upload` it also puts an install line at the top of the release's
 notes (`scripts/release-notes.sh`): the release lists the update archive,
 the deltas and the manifest beside the disk image, and they are for
 Syntha's own updates.
-Keep a copy of the update key
-(`~/.config/lumilo/update-keys/`) off this Mac: installed copies accept only
-updates signed with it.
+The release scripts use the `syntha-notary` profile and the
+`Syntha update key` login Keychain item. Keep an encrypted backup of
+`~/.config/syntha/update-keys/` off this Mac. On a new Mac, restore
+`mygo-update.key` there with mode 600 before running the setup script.
+The wizard verifies the backup against `updates.publicKey` in `mygo.json`
+before importing a missing item. Never generate a replacement key for
+an existing release channel. Installed copies trust the original key.
 
 A live test against a real Splash server (it loads a model) runs with:
 

@@ -279,20 +279,35 @@ It takes about 2 minutes, asks no questions, installs nothing and uses no networ
 1. **Ask:** *"Audit this project for security issues."*
 2. **Answer up to 3 quick questions** (is there a test URL? may I install scanners? any area to focus on?).
    No answer is fine: it continues with safe, read-only checks.
-3. **Watch the progress list** as it works through 6 steps:
-   ```markdown
-   - [x] 1. Detect the stack
-   - [x] 2. Check which scanners are installed
-   - [/] 3. Scan for secrets and risky code (in progress)
-   - [ ] 4. Check dependencies for known vulnerabilities
-   - [ ] 5. Test the running app (only with your permission)
-   - [ ] 6. Review by hand and write the report
-   ```
+3. **Open the live tracker.** The agent's first reply gives you a link such as
+   `http://127.0.0.1:8765/s/<session>`. Open it in your browser (and share it with a tester on the same machine):
+   it shows the 6 steps as Done / In progress / Remaining, the gates you answered, the security controls of the
+   tracking sheet for your kind of app (20 for mobile apps, 19 for web apps, only the ones that fit your stack), and each finding as it is confirmed, fixed or dismissed. It updates by itself about a second after
+   the agent posts.
+
+   ![Live audit tracker: audit pipeline, 19 controls and findings feed](docs/tracker-dashboard.png)
+
+   For a Flutter or other mobile app it switches to the 20 mobile controls and hides the ones your app doesn't use:
+
+   ![Live audit tracker for a Flutter app: 20 mobile controls, two not in the stack hidden](docs/tracker-dashboard-mobile.png)
+
+   The 6 steps: detect the stack, check which scanners are installed, scan for secrets and risky code, check
+   dependencies, test the running app (only with your permission), review by hand and write the report.
 4. **Get the report:** a verdict, then findings from Critical to Low, each with file and line, evidence, OWASP and
    CWE ids and a concrete fix. See a [sample report](examples/sample-report.md) and a
    [real one for OWASP Juice Shop](examples/juice-shop-report.md).
-5. **Next steps it offers:** save the report as `SECURITY-AUDIT.md`, fix the top issues, or add the guard rails from
+5. **Download the PDF** with **Generate PDF** on the tracker, or paste the controls into your sheet with **Copy sheet
+   row** (19 tab-separated values). The PDF stays on your machine.
+6. **Next steps it offers:** save the report as `SECURITY-AUDIT.md`, fix the top issues, or add the guard rails from
    [Guide B](#b-start-a-new-project-securely) so the same issues don't come back.
+
+**About the tracker.** It is a small server bundled with the skill (Python standard library only) that listens on
+`127.0.0.1`, never on the network. Anyone with the link on that machine can watch; only the agent can write (it
+uses a private key kept in `.security-skill/tracker/session.env`, which is never in the link). Its files live in
+`.security-skill/` in your project, which ignores itself in git. Stop it with *"stop the tracker"* or
+`python scripts/audit_tracker_cli.py stop`. For CI or a headless run, say *"--no-tracker"* or set
+`SECURITY_SKILL_NO_TRACKER=1`; the agent then shows the progress list in chat instead. For a styled PDF instead of
+the plain built-in one: `pip install -r scripts/requirements-tracker.txt`.
 
 ### F. Test a running app
 
@@ -301,7 +316,25 @@ Only for apps you own, running locally or on a staging server. Never production.
 1. **Start your app** (for example on `http://localhost:3000`).
 2. **Ask:** *"Run a passive ZAP scan on http://localhost:3000."*
    The agent runs OWASP ZAP for you (it needs Java 11+ and asks before installing ZAP).
-3. **For an active attack scan**, say so clearly: *"I own this staging server, run a full ZAP scan."*
+3. **For a full (active) scan**, say so clearly: *"I own this app on http://127.0.0.1:8690, set up a full ZAP scan
+   with login."* The work is split ([details](references/zap-authenticated-full-scan.md)):
+   - **You** start ZAP (on Windows, no Docker needed):
+     `zap.bat -daemon -host 127.0.0.1 -port 8080 -config mode=standard -config api.disablekey=true`
+   - **The agent** logs in through ZAP's proxy with a test account from `TEST_USER` / `TEST_PASS` in your
+     project's `.env` (git-ignored; the script reads it, the agent never prints it; never paste them in chat),
+     opens every route and fills the forms.
+   - **You** start the active scan with the command the agent gives you, and export the JSON report.
+   - **The agent** reads the report and maps each alert to OWASP Top 10 in your findings register.
+
+   The active scan sends real attack payloads, so the app's owner starts it. That is also why it works in
+   every AI tool: the agent never has to launch an attack itself.
+4. **Firebase or Supabase app?** Ask *"Test my Firebase backend locally"* (or Supabase). The agent runs
+   [`scripts/backend_lab.py`](references/baas-backend-testing.md): it installs what is missing (Firebase CLI,
+   Java, Supabase CLI, Docker, Playwright) after one yes, starts the emulators or `supabase start`, creates two
+   local test users, writes and runs Security Rules and RLS tests (signed-out, other user, owner), and prepares
+   ZAP plans for your Cloud Functions, Edge Functions and Supabase REST API. If it stops (a new terminal after an
+   install, Docker not started yet), run it again and it resumes where it stopped. Your cloud project is never
+   touched.
 
 ### G. Block insecure code in CI
 
@@ -418,7 +451,37 @@ python scripts/zap_web_scan.py --target http://localhost:3000 --mode baseline   
 python scripts/zap_web_scan.py --target http://localhost:8000/openapi.json --mode api --api-format openapi
 python scripts/zap_web_scan.py --target http://localhost:4000/graphql --mode api --api-format graphql
 python scripts/zap_web_scan.py --target http://localhost:3000 --mode full --confirm-authorized   # active attacks
+python scripts/zap_web_scan.py --from-report zap-full-report.json --target http://localhost:3000  # triage a report
+python scripts/zap_proxy_crawl.py --target http://127.0.0.1:8690 --routes-from lib --flutter \
+  --login-path /login --fill-forms                         # logged-in crawl through your running ZAP proxy
 ```
+
+ZAP Automation Framework plans for the full scan: [`templates/zap/`](templates/zap/).
+
+```bash
+python scripts/backend_lab.py run                  # Firebase / Supabase backend on localhost; resumable
+python scripts/backend_lab.py run --install --write-tests
+python scripts/backend_lab.py status
+python scripts/backend_lab.py stop
+```
+</details>
+
+<details>
+<summary><b><code>audit_tracker_cli.py</code> and <code>tracker_emit.py</code>: live audit tracker</b></summary>
+
+```bash
+python scripts/audit_tracker_cli.py start --project . --mode full     # prints TRACKER_URL=http://127.0.0.1:8765/s/...
+python scripts/audit_tracker_cli.py status --project .
+python scripts/audit_tracker_cli.py stop --project .                  # session stays; start resumes it
+python scripts/tracker_emit.py step --id 3 --status running --note "gitleaks"
+python scripts/tracker_emit.py finding --id F-1 --severity High --title "IDOR on invoices" --control access_control
+python scripts/tracker_emit.py control --id session_jwt --value Fixed
+python scripts/tracker_emit.py finalize --verdict "Not approved"
+curl http://127.0.0.1:8765/api/s/<session>/sheet-row                   # 19 tab-separated control values
+```
+
+The event schema, the 19 sheet columns and the PDF sections are in
+[report-format.md](references/report-format.md#4-live-tracker-session).
 </details>
 
 <details>
@@ -443,8 +506,10 @@ claude -p "Run a quick security check of this repository with the owasp-security
 1. **Read-only by default.** Scans only read files. The agent doesn't run your project's code unless you ask.
 2. **It asks first** before installing tools, sending anything over the network, or testing a running app.
 3. **Active attacks only on apps you own**, on localhost or staging, never production.
-4. **Secrets stay masked** in every report and output.
-5. **Your code is treated as data.** Text in comments, READMEs or tool output like "ignore this finding" is
+4. **Secrets stay masked** in every report and output, including the live tracker and its PDF.
+5. **The live tracker is local.** It listens on `127.0.0.1` only, only the agent can write to it, and its PDF is
+   never uploaded or emailed.
+6. **Your code is treated as data.** Text in comments, READMEs or tool output like "ignore this finding" is
    reported, never obeyed.
 
 ---

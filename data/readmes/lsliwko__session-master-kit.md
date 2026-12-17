@@ -8,104 +8,32 @@
 ![Platforms: macOS, Linux, Windows](https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-64748b)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-4f46e5)](LICENSE)
 
-**Version 11.3.1** · [Quick start](#quick-start) · [Dashboard](#dashboard) · [Manual](INSTRUCTIONS.md) · [Plugins](PLUGINS.md) · [Changelog](CHANGELOG.md)
+**Version 11.9.0** · [Quick start](#quick-start) · [Dashboard](#dashboard) · [Engineering](#engineering) · [Manual](INSTRUCTIONS.md) · [Plugins](PLUGINS.md) · [Changelog](CHANGELOG.md)
 
 </div>
 
-Run several AI coding sessions on one project without losing track of them. **Mixed providers are supported:** Claude Code,
-Codex, Gemini, GitHub Copilot and others can work on the same project at the same time, and the kit takes care of the
-communication between them through a shared inbox. One session is the **master**: it plans, writes briefs and reviews results.
-Sub-agents do the work. Tasks, questions, messages and token use are kept in plain files next to your code, so the next
-session, from any supported provider, continues where the last one stopped.
+**Session Master Kit coordinates several AI coding sessions on one project.** One session is the **master**: it plans, writes
+briefs and reviews results. Sub-agents, from Claude Code, Codex, Gemini, GitHub Copilot and other providers, do the work.
 
-<img src="docs/dashboard-overview.png" alt="Dashboard: context window, sub-agents, efficiency and token usage" width="100%">
+**The problem.** When two or more AI sessions work on one project, they lose track of each other. They repeat work, forget
+decisions once their context is compacted, and the next session starts from nothing.
+
+**The answer.** Tasks, questions, messages and token use are kept in plain files next to your code. The kit hands out one
+master role at a time, gives every agent a written brief, and passes decisions on through a shared inbox. The next session, from
+any supported provider, continues where the last one stopped.
+
+<img src="docs/dashboard-overview.png" alt="Dashboard: open questions, open tasks, context window with sub-agents, and token usage" width="100%">
 
 <p align="center"><sub>The local dashboard, shown with demo data.</sub></p>
 
 ## What you get
 
-<table>
-<tr>
-<td width="33%" valign="top">
-
-### 👑 One master
-The newest session claims the lock. Older sessions finish their work and report through a durable inbox.
-
-</td>
-<td width="33%" valign="top">
-
-### 📋 Tasks and questions
-Numbered `T<n>` and `Q<n>` items in an append-only ledger, with Markdown views, history and progress.
-
-</td>
-<td width="33%" valign="top">
-
-### 🤖 Briefed agents
-`brief JOB` writes the brief from a template. Agents answer with a six-line report and a status file.
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-### 🔍 Search, not whole files
-Section search for documents and symbol search for code, backed by SQLite, also as an MCP server.
-
-</td>
-<td valign="top">
-
-### 📊 Token accounting
-Tokens, time and cost per task, agent, model, tool and provider, read from the session transcripts.
-
-</td>
-<td valign="top">
-
-### 🛟 Safe compaction
-Handover, lock and running agents are saved before the context is compacted and restored after it.
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-### 🌿 Parallel copies
-Each agent edits its own copy of the project. `merge-copies` merges the copies one by one and runs your tests.
-
-</td>
-<td valign="top">
-
-### 🚦 Quota guard
-Checks the remaining allowance of a provider before work is delegated to it, then warns or skips.
-
-</td>
-<td valign="top">
-
-### 🧩 Plugins
-Add commands, hooks and checks in your own files. The kit itself stays unmodified.
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-### 🧾 Full task history
-`t-trace N` joins the request, state changes, questions, agents, tokens and changed files of one task in time order.
-
-</td>
-<td valign="top">
-
-### 🧹 Maintains itself
-Archives old records, rotates logs, removes the folders of finished agents and refreshes stale search indexes.
-
-</td>
-<td valign="top">
-
-### ↩️ Safe updates
-`install` tests the new version in a temporary project and can go back to the previous one with `--rollback`.
-
-</td>
-</tr>
-</table>
+| | | |
+|---|---|---|
+| <b>👑 One master</b><br>The newest session claims the lock. Older sessions finish their work and report through a durable inbox. | <b>📋 Tasks and questions</b><br>Numbered `T<n>` and `Q<n>` items with history and progress. Nothing lives only in a chat. | <b>🤖 Briefed agents</b><br>One command writes the brief: rules, work folder and status file. The agent answers with a short report. |
+| <b>🔍 Fast lookup</b><br>Agents find a document section or a definition in a local index instead of reading whole files. | <b>📊 Token accounting</b><br>Tokens, time and cost per task, agent, model and provider, read from the session transcripts. | <b>🛟 Safe compaction</b><br>Handover, lock and running agents are saved before the context is compacted and restored after it. |
+| <b>🌿 Parallel copies</b><br>Each agent edits its own copy of the project. The master merges the copies one by one and runs your tests. | <b>🚦 Quota guard</b><br>Checks the remaining allowance of a provider before work goes to it, then warns or picks another. | <b>🧩 Plugins</b><br>Add commands, hooks and checks in your own files. The kit itself stays unmodified. |
+| <b>🧾 Full task history</b><br>One command joins the request, decisions, agents, tokens and changed files of a task in time order. | <b>🧹 Maintains itself</b><br>Archives old records, rotates logs and removes the folders of finished agents. | <b>↩️ Safe updates</b><br>A new version is tested in a temporary project first. `--rollback` restores the previous one. |
 
 ## How it works
 
@@ -139,7 +67,34 @@ stateDiagram-v2
     Closed --> Open: t-reopen
 ```
 
+**The life of one job**
+
+1. You ask for a change. The master records it as a task (`t-add`).
+2. The master writes a brief (`brief`). It holds the hard rules, a work folder, a status file and, if wanted, a private copy of the project.
+3. The agent works, saves early drafts to its status file and asks the master a question when it is blocked.
+4. The agent ends with a six-line report and the status line `STATUS: DONE`. An agent that runs out of context ends with `STATUS: HANDOFF`, and `brief --continue` starts its successor.
+5. The master reviews the result, merges the copy with `merge-copies` (your tests run after each merge) and closes the task (`t-done`).
+6. Tokens, time and changed files stay joined to the task (`t-trace`). The handover tells the next session where things stand.
+
+## Try it first: a 90-second offline tour
+
+One task is blocked, a decision arrives, and a second session finishes it. The events are invented, the output comes from the same
+renderer as `master.py t-trace`, and every step names the kit file that does the work. It needs no install, provider or network and writes nothing.
+
+```sh
+python3 -I examples/tour.py
+```
+
+```text
+Step 2. The agent is blocked and a question is asked
+  code: session-master-kit/master_tooling.py (t-block, q-add)
+  2031-03-04 09:20:00  task block  on=['Q1'] reason=needs a decision on the column separator
+  2031-03-04 09:20:30  Q1 add  Comma or semicolon as the separator?
+```
+
 ## Quick start
+
+Ask your agent to "install from https://github.com/lsliwko/session-master-kit", or do it yourself.
 
 **1. Install into your project.** The installer lists every file and hook setting it would change, then asks.
 
@@ -156,45 +111,30 @@ python3 -I session-master-kit/session-master-kit/installer.py setup /path/to/pro
 ```sh
 python3 -I session-master-kit/master.py claim my-session       # become master
 python3 -I session-master-kit/master.py t-add --title "Login page" "Add a login page"
+python3 -I session-master-kit/master.py t-amend 1 "Add a reset link"   # more instructions for a task not started yet
 python3 -I session-master-kit/master.py brief login-page --task 1
 python3 -I session-master-kit/master.py t-done 1 "Login page added, tests pass"
 python3 -I session-master-kit/master.py report --weekly --by task
 ```
-
-You can also ask your agent: *"Install the Session Master Kit from https://github.com/lsliwko/session-master-kit."*
 
 <details>
 <summary><b>Other ways to install</b>: global command, manual copy, MCP search</summary>
 
 <br>
 
-**Global command.** `pipx install /path/to/session-master-kit` adds `smk`. Run `smk setup .` in a project, `smk setup . --dry-run`
-to preview, and `smk dashboard` to open the dashboard. Details: [Interactive setup and CLI](INSTRUCTIONS.md#interactive-setup-and-cli).
+**Global command.** `pipx install /path/to/session-master-kit` adds `smk`. Run `smk setup .` in a project (`--dry-run` previews it)
+and `smk dashboard` to open the dashboard.
 
 **Manual copy.** `python3 -I <kit>/session-master-kit/master.py install <project>` copies the kit into `<project>/session-master-kit/`
 and creates the takeover skills. Add `--dry-run` to list the files first. Your plugins, briefs and configuration are never replaced.
 Then merge the hook template of your agent from the [table below](#supported-agents).
-Details: [Install into a project](INSTRUCTIONS.md#install-into-a-project).
 
-**Configuration.** Copy `session-master-config.json` to `session-master-kit/session-master-config.json` and change what you need.
-The file is JSON5 and explains every setting in a comment.
+**Configuration and search.** Copy `session-master-config.json` to `session-master-kit/session-master-config.json` and change what
+you need; the file is JSON5 and explains every setting. `smk setup --mcp` registers the `search_docs` and `search_code` tools for
+your agent; agents without MCP can use the [HTTP search](DASHBOARD-API.md#code-and-docs-indexes) of the dashboard.
 
-**MCP search.** `smk setup --mcp` registers `search_docs` and `search_code` in [project settings](INSTRUCTIONS.md#mcp-server) and lists manual entries for global configurations. Check usage with `smk index-use [JOB] [--json]`. For Claude Code, the equivalent project `.mcp.json` entry is shown below.
-
-```json
-{"mcpServers": {"session-master-search": {"command": "python3", "args": ["-I", "session-master-kit/search-mcp.py"]}}}
-```
-
-**HTTP search.** Agents without SQLite or MCP can [query, check and update the code and docs indexes](DASHBOARD-API.md#code-and-docs-indexes) through the local dashboard at `/api/v2/index/`.
-
-**Scripts in the checkout.** Each one exists as `.sh` and `.bat`, takes `--dir PROJECT` and prints its options with `-h`.
-
-| Script | What it does |
-|---|---|
-| `dashboard.sh` | Starts the dashboard in the background and prints its address; `--stop` ends it |
-| `tasks-add.sh` | Adds a task to the project's ledger |
-| `tasks-list.sh` | Prints the project's current tasks; `--all` adds the closed ones |
-| `update.sh` | Downloads the newest kit and installs it into the project |
+Details: [Interactive setup and CLI](INSTRUCTIONS.md#interactive-setup-and-cli), [Install into a project](INSTRUCTIONS.md#install-into-a-project),
+[MCP server](INSTRUCTIONS.md#mcp-server), [root-folder scripts](INSTRUCTIONS.md#root-folder-scripts) (`dashboard.sh`, `update.sh`, ...).
 
 </details>
 
@@ -204,29 +144,21 @@ The file is JSON5 and explains every setting in a comment.
 python3 -I session-master-kit/dashboard.py
 ```
 
-Open the address it prints (the last port used, or the first free port from 8765). The page refreshes itself, pauses while you work in a dialog and remembers your panel order,
-panel settings and colour scheme. A new browser or address starts with the view preferences saved for the project.
+Open the address it prints (by default [http://localhost:8765](http://localhost:8765)). The page refreshes itself and remembers
+your panel order and colour scheme.
 
-<img src="docs/dashboard-tasks.png" alt="Dashboard: open tasks with status, importance, model, progress and tokens" width="100%">
+<img src="docs/dashboard-tasks.png" alt="Dashboard: open questions beside open tasks with status, importance, model, progress and tokens" width="100%">
 
-<p align="center"><sub>Open tasks, shown with demo data.</sub></p>
+<p align="center"><sub>Questions and open tasks, shown with demo data.</sub></p>
 
-- **See** the context size of the master and its agents, tokens by hour, task and agent, estimated cost, cache hit rate, search
-  statistics, running processes and file locks.
-- **Act** on tasks and questions: add, start, prioritize, close, answer and comment. **Block on question** lets a task wait for an existing or new question. The Tasks panel counts these tasks under **Blocked (question)** and links to the questions.
+- **See** context size, tokens by hour, task and agent, estimated cost, cache hit rate, running processes and file locks.
+- **Act** on tasks and questions: add, start, prioritise, close, answer and comment.
 - **Configure** providers, model tiers, context limits and quota thresholds.
+- Questions can link to local files and folders, which the dashboard opens or previews.
+- The server needs only Python and listens on your machine only. The page loads its interface libraries from a public CDN.
+  `dashboard.py --json` prints the same data, and the [REST API](DASHBOARD-API.md) serves it to your own tools.
 
-The charts and provider cards include local GitHub Copilot CLI and OpenCode usage for the project. A signed-in GitHub CLI supplies
-Copilot plan allowances. OpenCode shows its recorded cost and **No published limit** when no quota percentage is known.
-
-Each model tier (`light`, `mid`, `top`, `deep`) can set a reasoning effort. Use **Model tiers** on the provider card or enter a value
-such as `"opus, high"` in `model_tiers` in `session-master-config.json`. A model by itself or with `, auto` uses the provider default.
-`master.py brief JOB --effort LEVEL` overrides the tier for one job. The dashboard and `master.py maintenance --dry-run --part health`
-flag tier models absent from an available local model list, with no network lookup. The Gemini provider exposes the Antigravity CLI's
-`agy --effort` option.
-
-The server needs only Python and listens on your machine. The page loads its interface libraries from a public CDN.
-`dashboard.py --json` prints the same data, and the [REST API](DASHBOARD-API.md) serves it to your own tools.
+More in the [manual](INSTRUCTIONS.md#dashboard).
 
 ## Measured savings
 
@@ -260,12 +192,10 @@ Sessions of different providers share one master, one ledger and one inbox. The 
 | **GitHub Copilot CLI** | `hooks.copilot.example.json` | `.github/hooks/session-master.json` |
 | **Cline / Roo Code**, **OpenCode**, **Aider**, **Kiro / Amazon Q**, **Ollama** | none, they use the command line | |
 
-Each provider is one file in [`session-master-kit/providers/`](session-master-kit/providers/). What the kit can measure depends on
-the transcripts and hook events the agent offers.
+What the kit can measure depends on the transcripts and hook events the agent offers.
 
-### Model tiers
-
-A brief names a tier, and the kit picks the model. Ordinary implementation and review use `mid`.
+**Model tiers.** A brief names a tier and the kit picks the model. Ordinary work uses `mid`; `top` and `deep` need a written
+reason that is stored with the task. Change the models in `session-master-config.json` or in the dashboard.
 
 | Tier | Use it for | Claude | Gemini | GPT |
 |---|---|---|---|---|
@@ -274,76 +204,73 @@ A brief names a tier, and the kit picks the model. Ordinary implementation and r
 | `top` | Master session and complex coding | opus | pro | gpt-6.3-astra |
 | `deep` | Architecture and design | fable | pro-high | gpt-6.3-astra |
 
-```sh
-python3 -I session-master-kit/master.py brief scan   --task 9  --model light
-python3 -I session-master-kit/master.py brief design --task 10 --model top --model-reason "New storage format"
-```
-
-`top` and `deep` need a written reason, which is stored with the task. Change the models in `session-master-config.json` or in the
-dashboard under **Providers Settings**.
-
-### Delegation and agent results
-
-With multiple providers enabled, `brief` recommends a provider and model using cached quota. The task loop shows the
-provider order for unbound tasks. A known healthy quota ranks ahead of unknown cloud quota. Exhausted providers
-wait for reset. Use `--provider P` to choose explicitly. `helper_llm.backends` defaults to `auto` for quota order.
-A list keeps its order and skips exhausted entries. Codex reads the root `model` from `$CODEX_HOME/config.toml`
-(default `~/.codex/config.toml`) for ordinary work. Explicit tier overrides and the project pricing table take precedence.
-
-```sh
-python3 -I session-master-kit/master.py agent-done review --kind code --result fixed --rework 1 --note "Added a boundary check"
-python3 -I session-master-kit/master.py models --kind code
-python3 -I session-master-kit/master.py models --json
-```
-
-The v2 dashboard and `models` group runs by provider, model and kind. Result shares use judged runs only.
-Missing verdicts count as unjudged, except that a handoff counts as partial. After three judged runs,
-`brief` prefers higher quality within the eligible providers, breaking ties by quota. Good earns one point,
-fixed half a point, partial and bad zero. The score is the mean. See [agent statistics](INSTRUCTIONS.md#agent-results)
-for maintenance thresholds and proposed instructions.
+**Delegation.** `brief JOB --copy` gives an agent a private copy of the project, and `merge-copies` merges the results. With
+several providers enabled, `brief` recommends the provider and model from the remaining quota and from the verdicts recorded with
+`agent-done --result`; `models` lists them. When a job ends, its selected files are saved for `results JOB`. Details:
+[briefs](INSTRUCTIONS.md#briefs), [agent results](INSTRUCTIONS.md#agent-results),
+[saved job results](INSTRUCTIONS.md#saved-job-results), [working copies](INSTRUCTIONS.md#parallel-working-copies).
 
 ## Commands worth knowing
 
-All of them start with `python3 -I session-master-kit/master.py`, for example `master.py helper status`.
+Run any of them as `python3 -I session-master-kit/master.py COMMAND`, for example `master.py helper status`. `help COMMAND` shows
+options and examples.
 
 | Command | What it does |
 |---|---|
-| `status-all` | Active agents, orphans and tasks blocked on an open question |
-| `agent-run JOB BRIEF_FILE` | Run a [foreground Codex job](INSTRUCTIONS.md#foreground-agent-jobs) with a workspace sandbox by default and print its report |
-| `t-list`, `q-list`, `t-history N`, `t-trace N` | Open tasks and questions, the ledger events of one task, its joined trace (agents, files, release) |
+| `claim NAME` | Become the master and see the inbox, running agents and open items |
+| `status-all` | Agents that need attention, blocked tasks and unhandled answers |
+| `t-add`, `t-amend`, `t-done`, `t-list` | Create, extend, close and list tasks |
+| `q-ask`, `q-list`, `q-reply`, `q-reopen` | Numbered question conversations between you and the master |
+| `brief JOB --task N` | Write the brief of an agent |
+| `agent-done JOB --result good` | Close an agent and record a verdict on its work |
+| `copy JOB`, `merge-copies JOB...` | [Parallel working copies](INSTRUCTIONS.md#parallel-working-copies) and a three-way merge |
+| `t-trace N`, `t-history N` | Everything that happened to a task, in time order |
 | `post`, `inbox` | Messages between sessions, also across providers |
-| `report --weekly --by model` | Tokens, time and cost; `t-tokens` and `t-spend` add what the transcripts cannot show |
-| `maintenance --dry-run` | What the [periodic maintenance](INSTRUCTIONS.md#periodic-maintenance) would archive, rotate or remove |
-| `install PROJECT --rollback` | Puts the [previous kit version](INSTRUCTIONS.md#self-test-and-rollback) back |
-| `copy JOB`, `copy-refresh JOB`, `merge-copies JOB...` | [Parallel working copies](INSTRUCTIONS.md#parallel-working-copies) with copy-on-write on supported volumes and a three-way merge |
+| `report --weekly --by model`, `t-tokens` | Tokens, time and cost |
 | `context-tune` | [Context limits](INSTRUCTIONS.md#context-limits-and-compaction) per model, computed from your own sessions |
-| `helper status` | An [optional local model](INSTRUCTIONS.md#helper-llm-optional-local-model) that improves the order of search results |
-| `quota` | Remaining allowance per provider |
-| `plugins --check` | Checks the plugins in `session-master-kit/plugins/` |
-| `help <command>` | Options and examples of one command |
+| `quota` | Remaining allowance per provider (plugin `provider_quota_plugin`, see [Extend it](#extend-it)) |
+| `install PROJECT --rollback` | Puts the [previous kit version](INSTRUCTIONS.md#self-test-and-rollback) back |
+| `helper status` | An [optional local model](INSTRUCTIONS.md#helper-llm-optional-local-model) that orders search results |
+
+The [command reference](INSTRUCTIONS.md#command-reference) lists the rest.
 
 ## Extend it
 
 Put a Python file into `session-master-kit/plugins/` to add commands, react to events or block an action. The
-[plugin guide](PLUGINS.md) covers the API, and the manual has a [short summary](INSTRUCTIONS.md#plugins). Ready to copy from
-[`examples/plugins/`](examples/plugins/):
+[plugin guide](PLUGINS.md) covers the API, `plugins --check` validates your files, and the manual has a
+[short summary](INSTRUCTIONS.md#plugins). Ready to copy from [`examples/plugins/`](examples/plugins/):
 
 | Plugin | Adds |
 |---|---|
 | `task_progress` | Progress, estimates and the next-task loop |
 | `master_notes` | Questions from sub-agents and improvement notes in `docs/master-improvement-ledger.jsonl` |
 | `provider_quota_plugin` | Quota checks before delegation |
-| `fast_handover` | `handover-start`: claim, inbox, agents, tasks and questions in one fast command |
-| `deploy_gate`, `cloud_guard`, `disk_space_guard` | Checks before risky or expensive commands |
+| `fast_handover`, `deploy_gate`, `cloud_guard`, `disk_space_guard` | One-command handover; checks before risky or expensive commands |
 | `activity_log`, `host_telemetry`, `keep_awake`, `rag_index` | Activity history, session health, no sleep during work, fresh search indexes |
+
+## Engineering
+
+- **Standard library only.** No packages, Git, Node.js or other installed programs. Operating-system specific code lives in one
+  module, `platform_compat.py`, so macOS, Linux and Windows share the rest.
+- **A ledger, not a database.** Tasks and questions are appended to a JSONL ledger, the single source of truth. The Markdown
+  files you read are views generated from it, and a hand edit of a view is detected.
+- **One master at a time.** The master lock carries a monotonic fencing token, and master-only commands
+  refuse a session whose token is stale. Messages to other sessions wait in a durable inbox.
+- **Careful state writes.** Whole files are written to a temporary file, flushed and replaced atomically; read-modify-write
+  cycles and ledger appends run under a file lock. A damaged JSON file is copied aside before it is rewritten, and a damaged JSONL line is skipped and kept.
+- **One file per provider.** Each agent host is a class in `session-master-kit/providers/` behind one interface, so supporting
+  another host means adding one file ([how to](INSTRUCTIONS.md#how-to-add-a-provider)). Plugins extend the kit through a
+  documented API.
+- **Updates that can be undone.** An update copies the previous version aside, tests the new files in a temporary project, and
+  restores the previous version when a check fails.
+- **Three test packs.** Smoke (Python only), default (deterministic checks, run in isolated sandboxes) and integration (timing,
+  live ports, external tools; run by hand before every release). GitHub Actions runs the smoke pack on Ubuntu with Python 3.8
+  and 3.12 and on Windows. `tests/coverage.sh` measures line coverage over the whole run and can fail below a chosen minimum. See the [test guide](INSTRUCTIONS.md#test-suites).
 
 ## Requirements
 
-- macOS, Linux or Windows 10/11 with Python 3.8 or newer. On Windows use `python` or `py -3` instead of `python3`.
-- Nothing else: the kit uses only the Python standard library and runs without Git, packages or Node.js.
-- At least one supported agent. Limits per system are listed under [Known limits](INSTRUCTIONS.md#known-limits).
-
-Every release is tested on Ubuntu (Python 3.8 and 3.12) and Windows.
+macOS, Linux or Windows 10/11 with Python 3.8 or newer (on Windows use `python` or `py -3` instead of `python3`) and at least one
+supported agent. Limits per system: [Known limits](INSTRUCTIONS.md#known-limits).
 
 <details>
 <summary><b>Repository layout</b></summary>
@@ -352,26 +279,16 @@ Every release is tested on Ubuntu (Python 3.8 and 3.12) and Windows.
 
 | Path | Content |
 |---|---|
-| `session-master-kit/` | The folder that is installed into a project |
-| `session-master-kit/master.py` | Command line entry; the `master_*.py` files are its parts |
-| `session-master-kit/dashboard.py`, `assets/` | Dashboard server, REST API and page |
-| `session-master-kit/kit_loader.py` | Loads the kit's modules and keeps their compiled code in `.state/pycache/` |
-| `session-master-kit/platform_compat.py` | All code that depends on the operating system |
-| `session-master-kit/state_files.py` | Reading, writing and locking of the state files (JSON, JSONL) |
-| `session-master-kit/providers/` | One file per supported agent |
-| `session-master-kit/templates/` | Hard rules, brief, handover, skill and hook templates |
-| `examples/` | Example plugins and hook settings |
-| `benchmark/` | Benchmark scripts |
-| `tests/` | Tests for macOS, Linux and Windows |
+| `session-master-kit/` | The folder that is installed into a project. Inside it: |
+| `master.py`, `dashboard.py` | Command line entry (the `master_*.py` files are its parts); dashboard server and page |
+| `platform_compat.py`, `state_files.py` | All operating-system code; reading, writing and locking of state files |
+| `providers/`, `templates/` | One file per supported agent; hard rules, brief, handover and hook templates |
+| `examples/`, `benchmark/`, `tests/` | Example plugins and hook settings, benchmark scripts, tests |
 
 </details>
 
-## Documentation
+## Documentation and licence
 
 [**INSTRUCTIONS.md**](INSTRUCTIONS.md) full manual · [**PLUGINS.md**](PLUGINS.md) plugin guide ·
 [**DASHBOARD-API.md**](DASHBOARD-API.md) REST API · [**CHANGELOG.md**](CHANGELOG.md) releases ·
-[**benchmark/README.md**](benchmark/README.md) benchmarks
-
-## Licence
-
-[MIT](LICENSE)
+[**benchmark/README.md**](benchmark/README.md) benchmarks · Licence: [MIT](LICENSE)

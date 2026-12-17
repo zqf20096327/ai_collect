@@ -9,6 +9,7 @@
 <p align="center">
   <a href="https://github.com/HyunSeob/droidpod/actions/workflows/ci.yml"><img src="https://github.com/HyunSeob/droidpod/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/HyunSeob/droidpod/releases"><img src="https://img.shields.io/github/v/release/HyunSeob/droidpod?sort=semver" alt="Release"></a>
+  <a href="https://github.com/HyunSeob/droidpod/stargazers"><img src="https://img.shields.io/github/stars/HyunSeob/droidpod" alt="GitHub stars"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/Android-9%2B%20%C2%B7%20arm64%20%2F%20armeabi--v7a-3DDC84" alt="Android 9+ arm64 and armeabi-v7a">
   <img src="https://img.shields.io/badge/MCP-Streamable%20HTTP%20%2B%20OAuth%202.0-8A2BE2" alt="MCP Streamable HTTP + OAuth 2.0">
@@ -60,8 +61,9 @@ and turn off your computer.
 Use a **spare ARM phone (64-bit or 32-bit) running Android 9 or newer**, a [Tailscale account](https://tailscale.com)
 and a client that supports remote MCP over Streamable HTTP with OAuth.
 
-> **Early release.** So far, device testing covers one POCO X3 Pro running Android 17.
-> Review [what an agent can access](#security-and-privacy) before pairing.
+> **Runs on** Samsung, Xiaomi, Motorola and OnePlus devices with Android 10, 13, 15, 16 and 17, as tested by
+> the project and its users ([device list](docs/setup.md#tested-on)). DroidPod is still an early release:
+> review [what an agent can access](#security-and-privacy) before pairing.
 
 <p align="center">
   <a href="https://hyunseob.github.io/droidpod/install.html"><img src="docs/assets/install-qr.png" width="164" alt="Scan on Android to install DroidPod"></a><br>
@@ -76,7 +78,8 @@ and a client that supports remote MCP over Streamable HTTP with OAuth.
 3. **Sign in to Tailscale.** Enable MagicDNS and HTTPS certificates. For a cloud connector,
    also enable **Public Funnel** in your tailnet policy. If the client runs inside your tailnet,
    choose **Tailnet Only** to keep the endpoint private. Wait for **LIVE**.
-4. **Pair your agent.** Add the phone’s **MCP URL** to your client as a remote connector.
+4. **Choose protected apps** on the Home tab before pairing. New installs start with an empty list.
+   **Pair your agent.** Add the phone’s **MCP URL** to your client as a remote connector.
    Review the requested permissions and enter the six-digit code only on the DroidPod
    consent page at the same HTTPS host as the MCP URL. **Never paste the pairing code into chat.**
 5. **Check the connection.** Ask the agent to call `phone_status`. If you granted control,
@@ -93,7 +96,7 @@ and help with blocked callbacks, see the [full setup guide](docs/setup.md).
 Paste this into a chat that can read [the agent setup guide](docs/agent-setup.md).
 
 ```text
-Read https://hyunseob.github.io/droidpod/agent-setup.md and guide me through DroidPod setup one step at a time. I’ll enter the pairing code only on the consent page. Verify the connection with phone_status.
+Read https://hyunseob.github.io/droidpod/agent-setup.md and guide me through DroidPod setup one step at a time. If the connector is missing or fails, check direct HTTPS access and use OAuth Device Flow if you can store tokens privately and call MCP. I’ll enter the pairing code only on the DroidPod consent page. Verify with phone_status. If phone_status succeeds and you support skills, offer to install the optional DroidPod skill (https://raw.githubusercontent.com/HyunSeob/droidpod/main/SKILL.md) once. Install it only with my explicit consent. If blocked, tell me which step failed and what to try next.
 ```
 
 </details>
@@ -148,17 +151,20 @@ and can request a screenshot when it needs visual context.
   **Revoke All** removes paired clients and invalidates their tokens.
 - **See what agents did.** **Recent activity** on the Home tab lists tool calls, results and access
   changes, without screen content, typed text, app names or links. The record stays on the phone.
-- **Know the guard’s limits.** Sensitive App Guard blocks known banking, authentication
-  and password manager apps by default. Add your own bank, messenger or work apps under
-  **Protected apps** on the Home tab. It cannot identify a banking website in a browser.
+- **Choose what to protect.** Sensitive App Guard is on by default and covers only your rules under
+  **Home → Protected apps**. Upgrading from a version with a built-in list copies the old rules into
+  your settings once, preserving your exceptions. The guard cannot identify a banking website in a browser.
 - **Webhooks are optional.** Enabling one sends notification content to the destination you configure.
+- **Updates come from GitHub Releases.** DroidPod checks for a new version once a day and installs it
+  from the app, or when an agent with control access asks for it. It accepts only a newer DroidPod
+  signed with the same key. Both the check and updates by agents can be switched off in **Settings → Updates**.
 
 ## Documentation
 
 | Guide | Contents |
 | --- | --- |
-| [Setup and troubleshooting](docs/setup.md) | Permissions, Tailscale policy, client setup and Device Flow |
-| [MCP tools](docs/tools.md) | All 20 tools, selectors, list reading, scripts, screen trees, action results and safety checks |
+| [Setup and troubleshooting](docs/setup.md) | Permissions, Tailscale policy, client setup, Device Flow and updates |
+| [MCP tools](docs/tools.md) | All 23 tools, selectors, list reading, scripts, screen trees, action results and safety checks |
 | [Notification webhook](docs/webhook.md) | App filters, payloads and signature verification |
 | [Security and privacy](docs/security.md) | OAuth scopes, pairing, token lifetime and data protection |
 | [Development](docs/development.md) | Architecture, tests, APK builds, signing and releases |
@@ -167,9 +173,10 @@ and can request a screenshot when it needs visual context.
 
 ## Known limitations
 
+- On Android 10 and older, screenshots use MediaProjection: enable them once in the DroidPod app (Enable screenshots); a remote client cannot trigger the consent dialog, and pausing or revoking access turns screenshots off again.
 - DroidPod cannot enter your PIN, pattern or password. It opens only a lock screen that needs none.
   Waking the display depends on the device.
-- Screenshots require Android 11 or newer. Android versions below 17 are untested.
+- Android 12 and 14 have no device reports yet. Android 9 and 11 have only been tried on emulators.
 - Some manufacturers restrict background services even after battery optimization is disabled.
 - Webhook deliveries are not retried.
 
@@ -188,6 +195,15 @@ Please report vulnerabilities through a private GitHub security advisory, as des
 MCP Registry: `io.github.HyunSeob/droidpod`
 
 [![HyunSeob/droidpod MCP server](https://glama.ai/mcp/servers/HyunSeob/droidpod/badges/score.svg)](https://glama.ai/mcp/servers/HyunSeob/droidpod)
+
+## Star History
+
+<a href="https://www.star-history.com/#HyunSeob/droidpod&amp;Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=HyunSeob/droidpod&amp;type=Date&amp;theme=dark">
+    <img src="https://api.star-history.com/svg?repos=HyunSeob/droidpod&amp;type=Date" alt="DroidPod GitHub stars over time">
+  </picture>
+</a>
 
 ## License
 

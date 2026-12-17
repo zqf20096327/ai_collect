@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Milkes06st/astroai/releases/latest">Скачать APK (v1.0.25)</a> ·
+  <a href="https://github.com/Milkes06st/astroai/releases/latest">Скачать APK (v1.0.28)</a> ·
   <a href="https://astro.zetro.sbs">Официальный сайт</a>
 </p>
 

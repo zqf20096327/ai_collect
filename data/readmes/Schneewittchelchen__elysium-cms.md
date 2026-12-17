@@ -11,7 +11,7 @@
 
 ![Visual editing in the admin: click a headline on your website and type](docs/images/visual-editing.gif)
 
-Elysium CMS gives editors a page tree and a visual editor that shows your real website inside the CMS: they click a headline and type. The public website itself has no login – changes are only saved through the CMS. Developers get every page as plain JSON and build the site with the framework they like.
+Elysium CMS gives editors a page tree and a visual editor that shows your real website inside the CMS: they click a headline and type. The public website itself has no login – changes are only saved through the CMS. Developers get every page as plain JSON and build the site with the framework they like – or start from a ready-made website for Nuxt, Next.js, React, Vue or Angular.
 
 ```bash
 npx --allow-git=all github:Schneewittchelchen/elysium-cms my-site
@@ -24,6 +24,7 @@ npx --allow-git=all github:Schneewittchelchen/elysium-cms my-site
 - **Editors see the website, not a form.** Texts are changed where they are read, images swapped where they are seen, new sections added where they belong. The layout stays yours: editors can only use the content elements you defined.
 - **One process, one folder.** Node.js and SQLite. No database server, no cloud service, no price per editor. MIT licensed.
 - **A small API.** `GET /page/<path>` returns a page with its elements and the navigation. Images come with sizes, links with current paths, rich text as structured JSON – never HTML. TypeScript types are generated from your content types.
+- **Start from a working website.** Starters for Nuxt, Next.js, React, Vue and Angular show every page and element of a fresh installation and work with visual editing out of the box. For each new content type, the admin generates a component in your framework.
 - **It looks after itself.** One-click updates try the new version on a copy of your data and switch back if anything goes wrong. Backups run daily and are verified.
 - **AI if you want it.** An assistant drafts pages, fills elements and translates the site – always as a proposal you confirm. AI agents connect through the built-in MCP server with exactly one user's rights. Without AI, everything works the same.
 
@@ -39,13 +40,15 @@ You need [Node.js](https://nodejs.org) 22 or newer.
 npx --allow-git=all github:Schneewittchelchen/elysium-cms my-site
 ```
 
-The installer asks for a site name, your admin account and whether to add example pages. Then:
+The installer asks for a site name, your admin account and whether to add a ready-made website and example pages. Then:
 
 ```bash
-cd my-site && npm start   # http://localhost:4000/admin/
+cd my-site && npm start            # the CMS: http://localhost:4000/admin/
+# in a second terminal, from the same folder you ran the installer in:
+cd my-site-frontend && npm run dev # the website, if you chose a starter
 ```
 
-Open **Visual editing** in the admin, click a headline and type – a small demo website is built in, so this works before you have connected your own. Every published page is also available as JSON:
+Open **Visual editing** in the admin, click a headline on your website and type. Every published page is also available as JSON:
 
 ```bash
 curl http://localhost:4000/page
@@ -59,7 +62,7 @@ Prefer Docker? `docker compose up -d` with the [`docker-compose.yml`](docker-com
 - **Publishing:** working copy next to the live version, version history, scheduled publishing, publishing several pages together, trash, redirects
 - **Multilingual:** translated pages, addresses and navigation, with a hint when the original has changed
 - **Team:** roles from single permissions, page areas, two-factor sign-in, passkeys, invitations and password reset by email, an admin interface in eight languages
-- **For developers:** delivery API, generated TypeScript types, live updates, search, sitemap, extensions in TypeScript, forms and webhooks included
+- **For developers:** delivery API, generated TypeScript types, website starters, live updates, search, sitemap, extensions in TypeScript, forms and webhooks included
 - **AI:** page assistant with the provider of your choice, MCP server for agents – optional
 - **Operations:** one-click updates with automatic rollback, daily verified backups, Docker image, cookie-free visitor statistics
 
@@ -71,6 +74,7 @@ The [features page](https://elysium-cms.com/docs/features/) lists everything.
 | --- | --- |
 | [Introduction](https://elysium-cms.com/docs/) | What Elysium CMS is and how it fits together |
 | [Installation](https://elysium-cms.com/docs/installation/) | Installer, Docker, from source |
+| [Website starters](https://elysium-cms.com/docs/starters/) | Nuxt, Next.js, React, Vue, Angular |
 | [Fetching content](https://elysium-cms.com/docs/fetching-content/) | The delivery API for your website |
 | [Visual editing](https://elysium-cms.com/docs/visual-editing/) | Connect your website to the editor |
 | [Extensions](https://elysium-cms.com/docs/extensions/) | Add content types, routes and backend areas |
@@ -98,6 +102,7 @@ npm run typecheck   # TypeScript for server and admin
 server/      Fastify app: content, delivery, auth, extensions, CLI (TypeScript)
 admin/       Admin interface (Vue 3, Tailwind CSS 4)
 extensions/  Bundled extensions
+starters/    Website starters (shared core in starters/_shared)
 packages/create-elysium-cms/   The installer
 docs/en/     Documentation (the source of the website's docs)
 site/        The website

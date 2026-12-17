@@ -1,16 +1,17 @@
 <div align="center">
 
-<a href="https://webkubor.github.io/wicket/"><img src="docs/assets/banner.png" width="860" alt="Wicket：你和你的 Agent 共用一个邮箱"></a>
+<a href="https://wicket.webkubor.online/"><img src="docs/assets/banner.png" width="860" alt="Wicket：你和你的 Agent 共用一个邮箱"></a>
 
 # Wicket
 
-**人和 AI Agent 都能用的 Mac 邮箱。你在 App 里收所有邮箱的信、一键拿验证码；Claude Code、Codex 经 MCP 读信、写草稿，每次都要你批准。开源免费。**
+[![CI](https://github.com/webkubor/wicket/actions/workflows/ci.yml/badge.svg)](https://github.com/webkubor/wicket/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-111111.svg)](LICENSE)
+[![macOS 11+ Apple Silicon](https://img.shields.io/badge/macOS-11%2B%20Apple%20Silicon-111111.svg)](https://wicket.webkubor.online/#install)
+[![Agent MCP + Skill](https://img.shields.io/badge/Agent-MCP%20%2B%20Skill-111111.svg)](https://wicket.webkubor.online/#agent)
 
-[![Release](https://img.shields.io/github/v/release/webkubor/wicket?label=release&color=1b1b1b)](https://github.com/webkubor/wicket/releases/latest)
-[![License: MIT](https://img.shields.io/badge/license-MIT-1b1b1b)](./LICENSE)
-[![Platform](https://img.shields.io/badge/platform-macOS%2011%2B%20·%20Apple%20Silicon-1b1b1b?logo=apple&logoColor=white)](https://github.com/webkubor/wicket/releases/latest)
+**免费开源的 Mac 邮箱。多个账号一起搜，登录验证码点一下就能复制。还可以让 Claude Code 或 Codex 只看指定来信，帮你起草回复。**
 
-[官网](https://webkubor.github.io/wicket/) · [看 46 秒产品短片](https://webkubor.github.io/wicket/#film) · [下载](https://github.com/webkubor/wicket/releases/latest) · [English](README.en.md)
+[下载 Mac 版](https://wicket.webkubor.online/#install) · [看交互演示](https://wicket.webkubor.online/#film) · [快速开始](#快速开始) · [English](README.en.md)
 
 </div>
 
@@ -19,54 +20,45 @@
   <img src="docs/assets/inbox-light.png" alt="Wicket 主界面：左边两个 Gmail 和一个 163，中间是全部收件箱，验证码直接显示在列表上，右边在读一封 GitHub 登录验证码邮件">
 </picture>
 
-## Agent 读你的邮件，每次都要你点头
+## 先加一个邮箱试试
 
-想让 Claude Code、Codex 帮你找验证码、回用户来信，又不想把邮箱密码交出去？在 Wicket 里，Agent 拿不到密码，只能经 MCP 来申请。每次申请都会弹出这个框：
+可以添加 Gmail、QQ、163、126，也可以通过官方命令行[接入飞书或 Lark](docs/lark-mail.md)。在「全部收件箱」搜服务名，找到登录邮件，直接点列表里的验证码就能复制。日常收信、搜索和复制验证码都不需要接入 AI。
+
+## 只让 AI 帮忙回客服邮件
+
+假设客服邮件和私人邮件进了同一个邮箱。接入 Claude Code 或 Codex 后，可以这样说：
+
+> 请申请 1 小时的读信和写草稿权限，只看测试邮箱里收件地址包含 `support@example.org` 的来信。概括最新一封的问题，写一封回复给我看。不要申请直接发信。
+
+把示例地址换成自己的地址。Agent 通过 MCP（调用 Wicket 工具的协议）提交申请。批准前，核对弹窗里实际申请的账号、操作、筛选条件和时长。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/gate-dialog-dark.png">
   <img src="docs/assets/gate-dialog-light.png" alt="审批框：vex 想读邮件、写草稿，涉及一个 163 邮箱，只看发到 support@ 地址的信，理由是先把回复写成草稿等你确认，时长 24 小时；下面写着「写草稿不等于发信」，按钮是「稍后处理」「拒绝」「批准」">
 </picture>
 
-- **谁、要什么、为什么**：框里写明是哪个 Agent，要读邮件还是写草稿，理由是什么。
-- **只给它要的那一块**：限定账号，还能限定发件人、主题或收件地址。比如只看发到 support@kubor.dev 的信，其他邮件它看不到。
-- **到点就收回**：时长由你定，可以改短；过期或你点「撤销」立刻失效。
-- **只能写草稿，发信要你点**：Agent 写的每封信都先放进「Agent 授权」，你看过点「发送」才会发出。
-- **全程有记录**：每次读、标记、写草稿都写进审计日志。
+- **读信**。授权有效期内，符合条件的读取无需逐封批准。发件人、收件地址和主题按「包含」匹配。
+- **写草稿**。只给写草稿权限时，回复会等你确认发送。也要检查已有授权。如果该 Agent 已获得这个发件账号的**直接发信**权限，创建草稿就会立即发出。
+- **查记录、撤销授权**。在「Agent 授权」里查看哪些权限仍然生效，随时撤销。审计日志也会记录被拒绝的调用。
 
-批过的、还在等你批的，都在「Agent 授权」页。每个 Agent 一行：能读哪个邮箱、什么范围、还剩多久，随时可以撤销。
+这些限制只管 Wicket 的 MCP 工具。能自由执行终端命令的 Agent 可以绕过限制。建议只给它 MCP 入口。交给 Agent 的邮件内容可能会传给它使用的模型服务。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/gate-dark.png">
   <img src="docs/assets/gate-light.png" alt="Agent 授权页：Claude Code 已授权只读 github.com 的邮件，Hermes、my-bot、vex 标着「待你批准」，Cursor 等还没接入">
 </picture>
 
-怎么接入见下面的[接入 Agent：3 步](#接入-agent3-步)。
+[接入 Agent](#接入-agent3-步) · [授权规则和存储位置](docs/agent-gate.md)
 
-## 为什么做它
+## 更多功能
 
-我有好几个邮箱，Gmail、163 都有。工作号在 Apple Mail，Gmail 开在 Chrome 标签页，163 在网易邮箱大师。想知道今天谁找过我，得挨个点一遍。
-
-最烦的是验证码。登录页在倒计时，我在三个收件箱之间来回翻，找到了还得手动选中那 6 位数字。
-
-后来我开始让 Claude Code 帮我干活。让它看信、找验证码确实省事，可我不想把邮箱密码直接交给它：它能读到我的账单和私信，还能替我把信发出去。
-
-所以我做了 Wicket：一个我自己用、也让 Agent 用的邮箱。名字的意思是大门上开的那扇小门：**我走大门，Agent 走小门，开不开由我。**
-
-## 它能做什么
-
-<table>
-<tr><td width="56"><img src="docs/assets/icons/inbox.svg" width="40" alt=""></td><td><b>所有邮箱，一个收件箱</b><br>多个 Gmail、163、126、QQ 放进一个窗口。「全部收件箱」一次看完，搜索一次搜遍。IMAP 直连邮箱服务器，邮件不经过任何第三方。</td></tr>
-<tr><td><img src="docs/assets/icons/code.svg" width="40" alt=""></td><td><b>验证码一键复制</b><br>Wicket 从邮件里认出验证码，直接摆在列表上，点一下复制。「验证码」视图把各账号最近的验证码放在一起。</td></tr>
-<tr><td><img src="docs/assets/icons/totp.svg" width="40" alt=""></td><td><b>内置两步验证身份验证器</b><br>6 位动态码和邮件验证码在一个地方拿。扫码、粘贴或拖入二维码图片添加，能从 Google Authenticator 一次迁移多个。</td></tr>
-<tr><td><img src="docs/assets/icons/wicket.svg" width="40" alt=""></td><td><b>AI Agent 走小门</b><br>Claude Code、Codex、Cursor 等 Agent 经 MCP 读写邮件，必须先申请、你批准；只能写草稿，发信要你点；每一步写进审计日志。Wicket 能找到本机装了哪些 Agent，一键接入。</td></tr>
-<tr><td><img src="docs/assets/icons/inbox.svg" width="40" alt=""></td><td><b>正文写 Markdown，发出去是排好版的邮件</b><br>标题、加粗、列表、链接、引用、表格照常写，发出时排成 HTML 邮件，另附一份纯文本给只认纯文本的邮箱。Agent 写的草稿也一样。（下个版本）</td></tr>
-<tr><td><img src="docs/assets/icons/inbox.svg" width="40" alt=""></td><td><b>通讯录</b><br>一个人存好几个邮箱，再记手机号、微信号。写信输名字联想邮箱，收件人存没存过一眼看到；读信时一键存发件人。只存在本机。（下个版本）</td></tr>
-<tr><td><img src="docs/assets/icons/redact.svg" width="40" alt=""></td><td><b>一键打码</b><br>截图分享前点一下 <kbd>⇧⌘H</kbd>，账号邮箱和验证码自动模糊，发群、提 issue 不用再手动涂。</td></tr>
-<tr><td><img src="docs/assets/icons/keychain.svg" width="40" alt=""></td><td><b>密码存 macOS 钥匙串</b><br>邮箱密码和两步验证密钥都在钥匙串里，配置文件只存引用。没有账号，没有 Wicket 服务器。</td></tr>
-<tr><td><img src="docs/assets/icons/palette.svg" width="40" alt=""></td><td><b>15 套莫兰迪配色</b><br>来自 Bloom 色板，深浅色都有。侧栏毛玻璃、触控板横滑、<kbd>⌘K</kbd> 命令面板。</td></tr>
-<tr><td><img src="docs/assets/icons/terminal.svg" width="40" alt=""></td><td><b>命令行也能用</b><br>App 自带命令行 <code>wicket</code>，只用 Python 标准库。列信、搜信、读正文、提验证码，加 <code>--json</code> 给脚本和 Agent 用。</td></tr>
-</table>
+| 功能 | 怎么用 |
+| --- | --- |
+| 快速查看附件 | 点文件名预览 PDF、图片、Word 或 Excel 文件，不用先存到下载目录。 |
+| [本机通讯录](docs/contacts.md) | 从来信保存联系人，写信时输入姓名就能选对方的不同邮箱。 |
+| Markdown 排版 | 写完先看预览，发出时附带纯文本版本。 |
+| [两步验证](docs/totp.md) | 动态码和邮件验证码放在一起，密钥保存在 macOS 钥匙串。 |
+| 截图打码 | 按 <kbd>⇧⌘H</kbd> 模糊账号和验证码，分享前再检查一次截图。 |
 
 <table>
 <tr>
@@ -75,17 +67,23 @@
 </tr>
 </table>
 
-## 安装
+## 快速开始
 
 **下载 App（推荐）**
 
-1. 到 [Releases](https://github.com/webkubor/wicket/releases/latest) 下载 `Wicket_0.11.3_aarch64.app.tar.gz`（Apple Silicon，macOS 11+）。
+1. 到 [官网下载页](https://wicket.webkubor.online/#install) 下载 `Wicket_0.14.1_aarch64.app.tar.gz`（Apple Silicon，macOS 11+）。
 2. 双击解压，把 Wicket.app 拖进「应用程序」。
 3. 第一次打开：Finder 里右键 Wicket.app →「打开」→ 再点「打开」。
 
 > Wicket 还没经过 Apple 公证，所以 macOS 第一次会拦一下。也可以去「系统设置 → 隐私与安全性」点「仍要打开」。之后正常双击，App 内更新会先验签再安装。Intel Mac 需要[从源码构建](desktop/README.md#构建-app)。
 
 App 里自带命令行 `wicket`，下载就能用。添加邮箱时要的不是登录密码：Gmail 要「应用专用密码」，163/126 要「客户端授权码」，QQ 要「授权码」。
+
+**装完 App 后一键接上本机 AI Agent（自动装 Skill + 写 MCP 配置）**
+
+```bash
+curl -fsSL https://wicket.webkubor.online/install-agent.sh | bash
+```
 
 **只要命令行**（Python 3.9+，零第三方依赖）
 
@@ -99,12 +97,14 @@ git clone https://github.com/webkubor/wicket.git && cd wicket && ./install.sh
    ```json
    {"mcpServers": {"mail": {"command": "wicket", "args": ["mcp", "--agent", "claude-code"]}}}
    ```
-2. **关后门**：在 Agent 的权限设置里禁掉 `wicket` 和 `security` 这两个 shell 命令，只留 MCP。小门是策略层，不是系统隔离；不关的话，能跑 shell 的 Agent 可以绕过它。
-3. **批准**：让 Agent 干活。它会来申请，Wicket 弹出上面那个审批框，你选账号、范围和时长；它写的草稿，你看过再点发送。
+2. **限制入口**。只给这个 Agent 接入 MCP，避免同时开放任意终端命令和钥匙串访问。
+3. **试一次**。使用上面的示例，只批准读信和写草稿。在「Agent 授权」里检查回复，试完撤销权限。
 
 规则和存储细节见 [docs/agent-gate.md](docs/agent-gate.md)。
 
 ## 命令行速查
+
+默认不启动系统「邮件」。如需查询 Apple Mail 中的账号，运行 `WICKET_CHANNELS=mail wicket accounts`。可用逗号组合通道，例如 `WICKET_CHANNELS=imap,mail wicket list`。
 
 ```bash
 wicket accounts                      # 我有哪些邮箱
@@ -121,21 +121,14 @@ wicket-tui                           # 终端界面
 
 完整命令、读信通道、配置文件和硬约束见 [docs/cli.md](docs/cli.md)，JSON 格式见 [docs/json-contract.md](docs/json-contract.md)，身份验证器见 [docs/totp.md](docs/totp.md)，邮件日报与飞书 / 企业微信推送见 [docs/digest.md](docs/digest.md)，Agent Mail 与 Cloudflare 转发地址见 [docs/agent-mail-and-aliases.md](docs/agent-mail-and-aliases.md)。
 
-## 常见问题
+## 常见问题与排查
 
-支持哪些邮箱、能不能用 Outlook、Windows 能不能装、密码存在哪，都在[官网问答](https://webkubor.github.io/wicket/#faq)。
+- **macOS 提示「无法打开」或「无法验证开发者」**：Wicket 尚未经过 Apple 公证，首次打开请在 Finder 中右键 `Wicket.app` →「打开」→ 再点「打开」，或到「系统设置 → 隐私与安全性」点「仍要打开」。
+- **添加邮箱报认证失败**：不要填网页登录密码。Gmail 需「应用专用密码」、163/126 需「客户端授权码」、QQ 需「授权码」，在对应邮箱网页端开启 IMAP 后生成即可。
+- **不想让 Agent 绕过 MCP 门禁**：在 Claude Code / Codex 等工具的权限配置中禁掉 `wicket` 与 `security` 终端命令，仅保留 MCP 入口。
+- **兼容性**：仅支持 macOS 11+（官网预编译包为 Apple Silicon）；暂不支持 Outlook、Hotmail 和 Exchange。
 
-## 路线图
-
-- [x] 多邮箱统一收件箱、验证码一键复制
-- [x] Agent 授权（MCP）、本机 Agent 一键接入
-- [x] 身份验证器（0.6.0）
-- [x] 邮件日报，推到飞书 / 企业微信（0.7.0）
-- [x] Agent Mail、Cloudflare 转发地址、验证器图标（0.8.0）
-- [x] 一键打码：截图分享前自动模糊账号和验证码
-- [x] 毛玻璃、触控板横滑、<kbd>⌘K</kbd> 命令面板
-
-想要别的，[开个 issue](https://github.com/webkubor/wicket/issues) 告诉我。
+更多文档与 API / 配置参考：[命令参考](docs/cli.md) · [JSON 契约](docs/json-contract.md) · [授权规则](docs/agent-gate.md) · [官网完整 FAQ](https://wicket.webkubor.online/#faq) · [更新日志](CHANGELOG.md) · [报告安全问题](SECURITY.md)
 
 ## 参与
 
@@ -144,6 +137,24 @@ wicket-tui                           # 终端界面
 - 官网在 `site/`，设计说明见 [site/DESIGN.md](site/DESIGN.md)
 
 欢迎提 issue 和 PR，怎么反馈、怎么提代码见 [CONTRIBUTING.md](CONTRIBUTING.md)。App 侧栏左下角也能直接去 GitHub 点 Star、开 issue。
+
+## 隐私与开源
+
+Wicket 创立之初就是为了保护隐私而设计的：邮箱密码和两步验证密钥只存本机 macOS 钥匙串，直连邮箱服务器，没有云端中转，不上报使用统计，也不做私有反馈接口。全部桌面端和命令行源码以 [MIT 协议](LICENSE) 公开在 GitHub，每一行都可以自己核查。
+
+- **提功能 / 报 Bug**：直接开 [GitHub Issue](https://github.com/webkubor/wicket/issues)
+- **支持项目**：觉得好用欢迎点个 Star，让更多在意隐私的人看到它、放心用
+
+<details>
+<summary>请作者喝杯咖啡（微信 / 支付宝）</summary>
+<br>
+<table>
+  <tr>
+    <td align="center"><img src="site/assets/sponsor/wechat.png" width="200" alt="微信赞赏码"><br><sub>微信扫一扫</sub></td>
+    <td align="center"><img src="site/assets/sponsor/alipay.png" width="200" alt="支付宝赞赏码"><br><sub>支付宝扫一扫</sub></td>
+  </tr>
+</table>
+</details>
 
 ## License
 

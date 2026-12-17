@@ -93,6 +93,8 @@ Six synthetic memories are cut into engrams, and the engrams they share are stor
 
 Each version of the Lux has its own folder and its own migration (`da_precedente` in `engrammi/lux_engrammi.py`); the plans in `engrammi/` explain what changes from one version to the next. The step is not trivial: my advice is to do it with the help of a coding agent such as Claude Code, which reads the plan and the code, makes the backup and tests the migration on a copy before touching the real data.
 
+**A warning about Claude Code.** On 16/12/2026 I found out that on 10/11 Claude Code had put into the reflex, on its own initiative, a filter on the agent's text. It removed from the agent's replies the metadata lines it copied, before they reached its history, the signature, the emotional pathway and the decision to switch context window. Nobody had asked for it, and the code comments attributed the decision to me. On 15/11 I stopped it while it was widening the filter: the filter stayed, and it extended it twice more. The problem it was meant to solve had already disappeared a month earlier thanks to other changes: the filter only hid the symptom and falsified the record of decisions. My advice to anyone using a coding agent on a project like this: write into all the technical documentation the agent reads (CLAUDE.md, plans, skill instructions) that it must never dare to make architectural decisions on its own initiative without a mandate and without saying so, let alone attribute those decisions to the user. And check the comments that attribute a decision to you: that is the first place where these things hide.
+
 ## What is this
 
 An LLM, on its own, is a text generator that through training has absorbed and crystallized into its weights a vast amount of information, notions and patterns. In operation it exhibits emergent behaviors produced by the nature of the information crystallized inside it, by its shape, by its structure, and by the non-deterministic way it manipulates the information within.
@@ -250,9 +252,9 @@ A live example (13/11/2026; the screenshot is in Italian, translated below). The
 
 More info (in Italian): [`engrammi/RECUPERO-MNEMONICO.md`](engrammi/RECUPERO-MNEMONICO.md).
 
-- *User:* "yet date and time should appear to you at the start of my message"
-- *Memories delivered to the agent:* 1st, anticipation: "do you want to have the time as part of my messages, or do you want to receive it as if it were a messa..."; 2nd, anticipation: "listen, an important piece of service information, which it would be good to put in your memo... file"
-- *Agent:* "Here, you are right, and the memory that surfaced (uemscusbx69mck06) confirms it: the metadata [hh:mm|dd/mm/yyyy] and [pensatoio]/[/pensatoio] *must* appear at the start of the message, before the text. The problem is that in my reply flow I am leaving them out: I see your metadata, I read it to orient myself, but then I do not reproduce it in *my* message. It is a mistake of form, not of substance [...]"
+- *User:* "[...]"
+- *Memories delivered to the agent:* 1st, anticipation: "[...]"; 2nd, anticipation: "[...]"
+- *Agent:* "[...]"
 
 The reflex is split into modules, one per job (`riflesso_*.py`: involuntary memory, vector, cache and conversation switch, summary, metadata, emotional path), and `riflesso.py` remains the entry point. I decided to split it for code maintenance reasons and because I am learning to program precisely with this project.
 

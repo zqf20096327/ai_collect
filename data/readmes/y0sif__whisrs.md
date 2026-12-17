@@ -41,7 +41,7 @@ What changed in each release: [GitHub Releases](https://github.com/y0sif/whisrs/
 curl -sSf https://y0sif.github.io/whisrs/install.sh | bash
 ```
 
-The script installs the latest release for x86_64 or aarch64 in `/usr/local/bin`, with its runtime libraries, then runs `whisrs setup`. Run it again to upgrade. Put `WHISRS_VERSION=v0.2.4` before `bash` to pin a release, or `WHISRS_MINIMAL=1` for the build without local models (cloud backends only).
+The script installs the latest release for x86_64 or aarch64 in `/usr/local/bin`, with its runtime libraries, then runs `whisrs setup`. Run it again to upgrade. Put `WHISRS_VERSION=v0.3.0` before `bash` to pin a release, or `WHISRS_MINIMAL=1` for the build without local models (cloud backends only).
 
 <details>
 <summary>Arch Linux (AUR)</summary>
@@ -70,11 +70,9 @@ It compiles whisper.cpp and transcribe.cpp, so it needs a C++ toolchain, clang a
 <details>
 <summary>Nix</summary>
 
-```bash
-nix profile install github:y0sif/whisrs
-```
+whisrs is in nixpkgs. On NixOS, add `whisrs` to `environment.systemPackages` in your configuration and run `sudo nixos-rebuild switch`. Then run `whisrs setup`.
 
-Or add `inputs.whisrs.url = "github:y0sif/whisrs";` to your flake. Then run `whisrs setup`.
+To build `main` from source, use the flake: `nix --extra-experimental-features 'nix-command flakes' profile install github:y0sif/whisrs`, or add `inputs.whisrs.url = "github:y0sif/whisrs";` to your flake.
 
 </details>
 
@@ -93,11 +91,12 @@ Press your hotkey, speak, and press it again: the text appears at your cursor. I
 
 ## Usage
 
-Bind `whisrs toggle` to a key; `whisrs setup` writes the binding on Hyprland (`bind = $mainMod, W, exec, whisrs toggle`) and Sway (`bindsym $mod+w exec whisrs toggle`). Bind `whisrs toggle -l de` to a second key to dictate in German. On other desktops, bind it in the keyboard shortcut settings, or set `[hotkeys]` in config.toml, which whisrs reads from the keyboard itself on any desktop ([keys are physical positions](docs/troubleshooting.md#hotkey-keys-are-physical-positions-not-layout-characters)).
+Bind `whisrs toggle` to a key; `whisrs setup` writes the binding on Hyprland (`bind = $mainMod, W, exec, whisrs toggle`) and Sway (`bindsym $mod+w exec whisrs toggle`). Bind `whisrs toggle -l de` to a second key to dictate in German. On other desktops, bind it in the keyboard shortcut settings, or set `[hotkeys]` in config.toml, which whisrs reads from the keyboard (or a mouse button) itself on any desktop ([keys are physical positions](docs/troubleshooting.md#hotkey-keys-are-physical-positions-not-layout-characters)).
 
 | Command | What it does |
 |---|---|
 | `whisrs toggle [-l LANG]` | Start or stop dictation; `-l` sets the language for one session (`de`, `en-US`, `auto`) |
+| `whisrs hold start`, `whisrs hold stop` | [Push-to-talk](docs/configuration.md#push-to-talk): bind them to a key's press and release, or set `[hotkeys] hold` |
 | `whisrs cancel` | Stop and discard the audio |
 | `whisrs speak` | Read the selected text aloud (alias `read`; run it again to stop); `--text "..."` speaks the given text |
 | `whisrs command` | Speak an instruction, and the LLM rewrites the selected text |

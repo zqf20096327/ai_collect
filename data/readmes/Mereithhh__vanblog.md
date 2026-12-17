@@ -41,6 +41,10 @@
 
 Use DeepSeek, OpenAI, Anthropic or a local Ollama model. You can also write in Markdown or rich text without a model and export your posts at any time. Already have a frontend? Use VanBlog as a [headless CMS](https://vanblog.mereith.com/en/features/headless-cms-hexo).
 
+## Ready to read
+
+VanBlog renders public posts as static HTML, including equations and highlighted code. Readers can start reading and open the mobile menu while the rest of the site scripts download. The browser only loads Mermaid when a page contains a diagram.
+
 ## Start here
 
 1. [Explore the dashboard](https://blog-demo.mereith.com/admin/user/login). Use `demo` for both the username and password. Publishing and live AI are disabled. Other visitors can see drafts, so keep private data out of them.
@@ -49,7 +53,11 @@ Use DeepSeek, OpenAI, Anthropic or a local Ollama model. You can also write in M
 
 ## What’s new
 
-**[v2.6.5](https://github.com/Mereithhh/vanblog/releases/tag/v2.6.5)** makes comment threads easier to read on phones. Replies share one level of indentation, and floating controls move out of the way while you write. Insert emoji at the cursor or switch from preview to reply without losing your draft.
+**[v2.8.2](https://github.com/Mereithhh/vanblog/releases/tag/v2.8.2)** lets you dismiss the update above the navigation on the docs and demo sites. The demo sign-in page explains the shared account and draft visibility.
+
+**[v2.8.1](https://github.com/Mereithhh/vanblog/releases/tag/v2.8.1)** delivers public posts and highlighted code in the initial HTML. Readers can open the mobile menu while scripts download. [See the slow-network test](https://vanblog.mereith.com/en/blog/vanblog-2-8-1).
+
+**[v2.8.0](https://github.com/Mereithhh/vanblog/releases/tag/v2.8.0)** adds a live typography preview, article sidebar widgets and scheduled imports from public GitHub repositories into drafts.
 
 [Preview the themes](https://vanblog.mereith.com/en/marketplace/themes) · [How to update](https://vanblog.mereith.com/en/guide/update)
 
@@ -186,15 +194,12 @@ See [Getting Started](https://vanblog.mereith.com/en/guide/get-started) and [Rev
 These blogs use VanBlog. [Submit your blog](https://github.com/Mereithhh/vanblog/issues/new?template=add-website.yml) to share it here.
 
 - [Mereith's Blog](https://www.mereith.com)
-- [oldmoon](https://www.oldmoon.top/)
 - [SnailBlog](https://blog.mldd521.com)
 - [我本无罪的博客](https://blog.rnaan.com/)
 - [青菜的杂货铺](https://211222.xyz)
 - [花菜的博客](https://blog.huacai.one)
 - [没想好的个人博客](https://blog.shizhuoran.top/)
-- [Zelda110's Blog](https://blog.zelda-110.link/)
 - [周得水的小木屋 (极域)](https://zhoudeshui.top/)
-- [落花博客](https://blog.brightweb.top)
 
 ## Community & Support
 

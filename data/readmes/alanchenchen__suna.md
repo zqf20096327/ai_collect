@@ -97,7 +97,7 @@ export PATH="$(go env GOPATH)/bin:$PATH"
 3. Fill in the model name, endpoint, API key, `context_window`, and `max_output_tokens` using the service's actual limits.
 4. Set the default model for new conversations, then start a conversation.
 
-Use `/config` for settings and `/model` to change only the current conversation's model. Changing the default model does not change existing sessions. See [Configuration](docs/configuration.md) for `strengths`, `subtask_for`, and reasoning settings.
+Use `/config` for settings and `/model` to change only the current conversation's model. Changing the default model does not change existing sessions. See [Configuration](docs/configuration.md) for `strengths`, `subtask_for`, `temperature`, and reasoning settings.
 
 Themes can be changed from Config → General → Theme. The built-in `default` theme adapts to your terminal background; custom themes are read from `~/.suna/themes/*.toml`. See [Themes](docs/themes.md).
 
@@ -198,7 +198,7 @@ For calls subject to Guard, hard checks precede allowed rules and mode policy. M
 | `auto` | Allow calls except hard-blocked ones |
 | `readonly` | Allow only statically classified read-only calls |
 
-Workspace is an optional application-level path boundary for supported local tools and recognizable paths in commands. Suna's default data directory remains accessible, subject to sensitive-path checks. Local `read_image` sources currently do not receive the Guard workspace check.
+Workspace is an optional application-level path boundary for supported local tools and recognizable paths in commands. Suna's default data directory remains accessible, subject to sensitive-path checks.
 
 Guard is not an OS sandbox: command analysis cannot constrain every path accessed by a script or program at runtime. MCP tools currently skip Guard, and MCP servers run with their process permissions. Only enable servers you trust. A subtask tool allowlist limits callable tools, not all effects of an authorized command or external tool.
 

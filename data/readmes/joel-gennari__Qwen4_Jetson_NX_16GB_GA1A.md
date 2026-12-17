@@ -1,0 +1,158 @@
+# From stock Qwen4 to GA1A OS on 16 GB
+
+**GA1A generated code at 3.35× the speed of stock Qwen4 on the same 16 GB Jetson.** Across [six long Python requests](jetson/load86/README.md) with thinking off, generation rose from **15.71 to 52.63 tokens/s**. Total wait fell from **359 to 114 seconds**. That saved just over four minutes across six requests.
+
+**[Real-time inference](ga1a_os/LIVE.md) lets you see a reply before you press Enter.** In Fast mode, pause while typing and the Jetson starts streaming a draft into the terminal’s blue panel. Change “ocean” to “moon” and a new poem takes shape. Press Enter without changing the prompt and GA1A can continue the reply already in progress.
+
+![GA1A OS on a Jetson Orin NX. A typist replaces “ocean” with “moon” in a haiku request. The ocean poem clears and a new poem about the moon streams into the blue panel before Enter.](ga1a_os/live-typing.gif)
+
+GA1A runs **Qwen4-35B-A3B IQ1_M** locally on a headless **Jetson Orin NX 16 GB**. Open a terminal in a project on your computer and run `ga1a`. Ask a question, trace a bug through several files, review a change and save it back to your project. The Jetson does the inference. Your computer controls the files.
+
+[Get GA1A running](#get-ga1a-running) · [Model selection](#model-selection-experimental) · [Work in a folder](#work-in-a-folder) · [Browser and API](#connect-to-a-headless-jetson) · [Headless jobs](#run-a-headless-job) · [Benchmarks](RESULTS.md)
+
+## Coding performance
+
+| Same Jetson, same target weights | Stock Qwen4 | GA1A | Gain |
+| --- | ---: | ---: | ---: |
+| Long Python generation | 15.71 tokens/s | **52.63 tokens/s** | 3.35× |
+| Long Python including prompt and request overhead | 15.42 tokens/s | **49.35 tokens/s** | 3.20× |
+| Three targeted edits | 15.99 tokens/s | **58.73 tokens/s** | 3.67× |
+| Six tracing and logic questions with Short thinking | 15.77 tokens/s | **50.00 tokens/s** | 3.17× |
+
+The [matched stock comparison](jetson/load86/README.md) used the original llama.cpp build and GA1A 1.4 with boost72, the runtime still used on the reference Jetson. Both used a 32K context, identical sampling settings and no prompt reuse. GA1A won all three long coding blocks. The fastest reached **53.98 tokens/s**. All three edits matched byte for byte. The long programs differed and passed syntax checks. Functional correctness was outside that timing test. Both engines scored 3/6 on the logic questions.
+
+The [original comparison](jetson/stock73/README.md) measured **3.34×**. The [replay above](results/2026-12-16/lab-86/summary.json) reproduced all 30 answer hashes. Estimated board energy per generated token fell from **1.103 J to 0.384 J** while mean input power rose from 17.34 W to 20.21 W. See the [latest engine experiments](jetson/speed95/README.md) for what still stands between this board and 60 sustained tokens/s.
+
+## What made the difference
+
+- **Verify several tokens at once.** A [small draft model](jetson/five12/README.md) proposes up to four tokens. Qwen4 checks them together. For edits the runtime can also look up matching sequences in the supplied code. [Custom CUDA kernels](jetson/speed71/README.md) reduce the cost of those checks.
+- **Reuse the beginning of a changing prompt.** In a [630-token typing test](jetson/prefix88/README.md), changing the last word reused **606 tokens**. The revised answer took **0.52 s instead of 2.21 s**. Preparing the first checkpoint cost 0.24 s.
+- **Start answering while you type.** In [three live drawing requests](jetson/typing89/README.md), reordering the prompt cut median time to first text from **1,463 ms to 100 ms**. In a separate trial, changing “light” to “light blue balloon” and pausing for 750 ms gave the first text in **7 ms** after Enter. The full reply took 9.76 s. Both test modes missed some drawing constraints.
+- **Send less source.** The workstation searches locally and offers relevant excerpts for review. In a separate [browser document test](jetson/speed94/README.md), editing three selected passages took **3.61 s instead of 10.27 s** for the whole files. All three final files matched exactly.
+- **Keep verified work after an interruption.** An [optional API client](chat/STREAM_SECTIONS.md) kept **200 of 201 streamed lines** after a late change to a JavaScript task. The [revision took 5.51 s instead of 44.63 s](quality/stream92/README.md). This requires structured sections and independent checks. Ordinary chat discards obsolete output.
+
+## Get GA1A running
+
+**Use one setup command on both machines.** Select **Code → Download ZIP** on **main** and extract it, or clone the repository. Run this from its top folder with Python 3.10+ as your normal user.
+
+```sh
+python3 -IB setup_ga1a.py
+```
+
+### Run on a dedicated Jetson
+
+**New board?** Start with the [engine and weights](SETUP.md#rebuilding-on-another-jetson). Setup requires a provisioned Orin NX 16 GB with the verified boost72 runtime under `~/qwen4`. The reference board runs JetPack 6.2.2 with NVMe storage. A [minimal Linux image](ga1a_os/IMAGE.md) still needs clean-device testing.
+
+On a provisioned Jetson, setup asks before installing the owner tools and again before starting GA1A. The model stays loaded. If GA1A is already installed, setup checks its health and leaves it running. [Automatic startup](ga1a_os/AUTOSTART.md) and [signed upgrades](ga1a_os/UPDATES.md) are separate choices.
+
+### Install on your computer
+
+With [key-based SSH to `jetson`](SETUP.md#connect-your-computer) working, run the same command on **macOS or Linux**. On **Windows**, run `py -3 -IB setup_ga1a.py`. Setup installs the workstation launcher, checks the connection and prints any PATH step needed. It asks before updating an older launcher and keeps a backup. [Platform details](ga1a_os/PROJECT.md#install-the-workstation-launcher) include the untested native Windows path.
+
+Use `python3 -IB setup_ga1a.py --check` for checks alone. Once installed, run `ga1a doctor` even if chat cannot connect. The workstation features are on **main** and work with the existing signed Jetson 1.13.0 release.
+
+### Try it on a Mac or Linux PC
+
+**Without a Jetson**, install [Magnitude](https://magnitude.dev/), load a model that fits and leave it running. In the extracted GA1A source folder run `python3 -B -m ga1a_os.local`. This [local chat option](ga1a_os/LOCAL.md) uses your computer’s model and speed and supports text chat only. It has been tested with a simulated local API.
+
+## Model selection (experimental)
+
+Type `\model` or `/model` in the **GA1A workstation terminal**. Choose **1** for the original **Qwen4** or **2** for **ISTA**. Qwen4 is faster and has a 32K context. ISTA is slightly slower and still in development, but it did much better on our [early Python repair tests](quality/ista131/README.md). With the same specialist guidance and 512 thinking tokens, **ISTA solved 19 of 20 on the first try**, compared with **11 of 20 for Qwen4**. These were short synthetic tasks.
+
+ISTA requires the [optimised builds and weights](ga1a_os/PROJECT.md#model-selection-experimental) on the Jetson. Its 2K session pauses live typing, the browser and API. Use `/model qwen4` or exit to restore Qwen4. Browser and API credentials renew on restart.
+
+## Work in a folder
+
+The starting point is familiar if you use [Claude Code](https://code.claude.com/docs/en/quickstart) or [Codex CLI](https://developers.openai.com/codex/cli/). Open a terminal in the folder you want to work on and run
+
+```sh
+ga1a
+```
+
+**Check the mode above your reply.** Starting from home gives you **Chat only**. Inside a project, choose **1** to trust that folder on this computer, **2** for this session or **3** for chat only. Enter defaults to chat only. **Project** shows the folder at startup. File sharing and each save still need approval. No special file is required. [How folder trust works](ga1a_os/PROJECT.md#folder-trust)
+
+**One prompt handles conversation and files.** Ask “How are you?” or “Write me a poem” and the live reply can start during a pause. Ordinary chat skips project search. On the [reference Mac and Jetson](ga1a_os/PROJECT.md#verification), median time to the first word after Enter was **29 ms** with a 750 ms typing pause, or **349 ms** when sent immediately. Ask “Can you edit the files in this folder?” or use `/files` to list eligible files locally.
+
+Here’s what happened in a [Mac and Jetson test](ga1a_os/PROJECT.md#verification) on a small website.
+
+> I don’t like the color that’s on this web page.
+
+GA1A followed the stylesheet link in `index.html` to `styles/main.css`, then followed its import to `styles/themes/coast.css`. It identified the header, footer and body colors and asked which should change.
+
+> Make the header background deep teal, #006060. Keep the footer as it is.
+
+```diff
+-  --masthead-bg: #9b1635;
++  --masthead-bg: #006060;
+   --footer-bg: #324053;
+```
+
+**Save this change to styles/themes/coast.css? [y/N]** Press Enter to decline. Type `y` to save and see the backup path. The workstation checks that the reviewed files still match. It can trace across files and apply one reviewed replacement in an existing file per turn. Use the [worker](#run-a-headless-job) for an approved multi-step plan.
+
+| At the prompt | What it does |
+| --- | --- |
+| `/` or `/prompts` | See [one-message prompts](ga1a_os/PROJECT.md#one-message-prompts). Try `/code Write a Python palindrome test` or `/math What is 15% of 240?` |
+| `/play` | Challenge Qwen4 to [Moon Duel](#moon-duel) in the terminal. Esc returns to chat. |
+| `/status`, `/untrust` | Check the mode or forget the active project and switch to chat only |
+| `/undo` | Review and restore the last approved project save in this session. Stops if the file has changed. |
+| `/remember Check the mobile menu` | Review and save one local note for this folder |
+| `/resume`, `/forget` | Check current files against the note with your approval, or delete the note |
+| `/doctor` | Check the connection, gateway, model, versions, RAM, temperature and folder access |
+| `/files`, `/find reset`, `/open AGENTS.md` | List, search or inspect locally |
+| `/project` followed by a question | Explicitly ask about this folder |
+| `/live fast`, `/live checked`, `/live off` | Start direct replies during pauses, check the task first or wait for Enter |
+| **Ctrl-T** | Cycle Off, Short and Full thinking for one message |
+| **Ctrl-G** or **Fn+Ctrl-G** on Mac | Load an editable starter or cycle ideas |
+| `/save` | Export a complete HTML page from chat to your Desktop |
+| `/new`, `/help`, `/exit` | Clear context, see controls or quit |
+
+**Coming back tomorrow?** Save a short reminder with `/remember`. The next time you open that project, GA1A shows the note. Use `/resume` to see what changed and what to do next. [How undo and reminders work](ga1a_os/PROJECT.md#undo-and-reminders)
+
+**Privacy.** Live typing sends unfinished messages to your Jetson. Choose `/live off` before entering sensitive text. File contents have a separate review step. Inspect the paths and line ranges, press `v` to view excerpts and approve only what you want to share. [File limits and backups](ga1a_os/PROJECT.md#boundaries) · [Privacy guide](PRIVACY.md)
+
+## Moon Duel
+
+**How many times can you hit Qwen4 before you lose five lives?** You're the blue astronaut. The same model that helps you code on the Jetson plays the red one.
+
+![Moon Duel in the GA1A terminal. The blue astronaut jumps over a red shot as a low blue shot heads towards Qwen4 on the opposite ledge.](ga1a_os/moon-duel.svg)
+
+On Mac or Linux, run `ga1a` with your Jetson connected. Type `/play`, press Enter, then press **Space** to start. Both astronauts fire automatically.
+
+**Shots at the same height cancel in midair.** Standing fires through the middle, jumping fires high and sliding fires low. Try sliding just before the next volley to sneak a shot under Qwen4’s return fire.
+
+Move with **A/D**, jump with **W** and slide with **Space**. Double-tap Space to chain slides, or jump straight out of one. At the ledge, reverse direction. If the game loses its connection, it tries to reconnect once. Press **R** if prompted to retry. **Esc** brings you back to the same chat. [Controls and how Qwen4 plays](ga1a_os/LIVE.md#moon-duel)
+
+## Connect to a headless Jetson
+
+| Interface | Where to start |
+| --- | --- |
+| Terminal | `ga1a` for the current folder, `ga1a .` for the same trust check or `ga1a chat` for chat alone |
+| Browser | [Connect over SSH](ga1a_os/HEADLESS.md#connect) to chat, [edit a document](chat/README.md#edit-one-document) or review a project |
+| Headless API | Use the authenticated [GA1A endpoint](chat/CLINE.md#connect-from-vs-code) at `/ga1a/v1` or the [raw model](SETUP.md#one-computer-over-ssh) at `/v1` |
+| Cline | [Connect the CLI or VS Code](chat/CLINE.md) for editor tools and persistent client tasks. Cline is optional. |
+
+For a single answer without conversation history or file tools, pipe a question into the terminal.
+
+```sh
+printf '%s\n' 'How do CSS custom properties work?' | ga1a ask
+```
+
+## Run a headless job
+
+The [headless worker](ga1a_worker/README.md) works on a dedicated copy of your project. Submit a reviewed plan, approve individual diffs, run trusted checks and resume after interruption. [Start the queue and submit your first plan](REFERENCE.md#run-a-headless-job).
+
+On [20 synthetic projects](quality/projects39/README.md) with 16 files each, stock Qwen4 and an earlier GA1A build both solved **15/20** with Short thinking. GA1A took **289 seconds instead of 555**. With scripted user answers to clarification questions, GA1A reached **18/20** in 513 seconds. For a complete example, try [Lunar Freight](examples/lunar-freight/README.md), a six-file offline game written by Qwen4 on the Jetson.
+
+## Try a context handoff
+
+For work that outgrows one context window, keep the original request, confirmed rules and verified progress together. [Walk through the example](REFERENCE.md#try-a-context-handoff). In a [scripted test](quality/renew59/README.md), full replay filled the window at step 10. Two reviewed handoffs carried the task through 25 steps.
+
+## Save and resume progress
+
+[Save a private checkpoint](REFERENCE.md#save-and-resume-progress) to continue a supervised task later. Saving a conversation grants no permission to edit a file or run a command.
+
+[Technical reference and benchmarks](REFERENCE.md) · [Results](RESULTS.md) · [Roadmap](ROADMAP.md#harness-priorities) · [Build guide](CODING_RUNBOOK.md) · [Updates](ga1a_os/UPDATES.md) · [License](LICENSE) · [Third-party notices](THIRD_PARTY.md)
+
+## A note from the author
+
+Thanks to **GPT Astra 6.3** for helping me tune Qwen. I asked Claude to take the benchmark but left it out of development. I wasn’t sure how keen it would be to coach the competition. Astra had no such qualms.

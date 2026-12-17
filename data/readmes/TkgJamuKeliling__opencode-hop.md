@@ -68,21 +68,23 @@ If `curl` is not installed, use `wget`:
 wget -qO- https://github.com/TkgJamuKeliling/opencode-hop/releases/latest/download/install.sh | sh
 ```
 
-Windows (PowerShell):
+Windows (PowerShell), one line — paste all of it at once:
 
 ```powershell
-$p = "$env:TEMP\opencode-hop-install.cmd"
-Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/TkgJamuKeliling/opencode-hop/releases/latest/download/install.cmd" -OutFile $p
-Unblock-File $p
-& $p
+$p="$env:TEMP\opencode-hop-install.cmd"; Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/TkgJamuKeliling/opencode-hop/releases/latest/download/install.cmd" -OutFile $p; Unblock-File $p; & $p
 ```
+
+Keep it on one line: a PowerShell console can drop the first line of a multi-line paste, and then
+`$p` is empty and everything after it fails. The installer ends with `Press any key to continue` —
+press a key, it is not stuck.
 
 The installer picks the file for your machine, checks it, installs it to `~/.local/bin` (Windows:
 `%USERPROFILE%\bin`), puts that folder on your `PATH`, and prints the version. Run the same command
 again later to upgrade.
 
-Want to look first? Add `--check` to see what it would do, or `--dry-run` to see the plan. To pin a
-release: `... | sh -s -- --tag v2.3.5`.
+Want to look first? Add `--check` to see what it would do, or `--dry-run` to see the plan. On
+Windows that means appending it to the end of the line, `& $p --check`. To pin a release:
+`... | sh -s -- --tag v2.3.5` (Windows: `& $p --tag v2.5.1`).
 
 ### By hand
 
@@ -125,8 +127,7 @@ release: `... | sh -s -- --tag v2.3.5`.
 
    ```powershell
    New-Item -ItemType Directory -Force "$env:USERPROFILE\bin" | Out-Null
-   Move-Item "$env:USERPROFILE\Downloads\opencode-hop-windows-x64.exe" `
-             "$env:USERPROFILE\bin\opencode-hop.exe"
+   Move-Item "$env:USERPROFILE\Downloads\opencode-hop-windows-x64.exe" "$env:USERPROFILE\bin\opencode-hop.exe"
    Unblock-File "$env:USERPROFILE\bin\opencode-hop.exe"
    ```
 

@@ -1,0 +1,249 @@
+# Argonaut
+
+[![GitHub stars](https://img.shields.io/github/stars/celaris-dev1/argonaut?labelColor=black&style=for-the-badge&color=2563EB)](https://github.com/celaris-dev1/argonaut/stargazers)
+[![argoai.top](https://img.shields.io/badge/Try%20Argo%20free-argoai.top-ff7a2f?labelColor=black&style=for-the-badge)](https://argoai.top/argonaut)
+
+**The coding agent that doesn't lecture you.**
+
+Argonaut is an uncensored coding agent for your terminal, by
+[Argo](https://argoai.top). It reads your code, edits files, runs commands
+and checks its own work — using open models that don't refuse legitimate
+security research, red-teaming, or automation work just because a keyword
+tripped a filter.
+
+**Free with no login — Qwen 10M tokens/day, GPT-6.3 Astra 5M tokens/day, Symbiosis v2 / Palamedes / Cerberus free at 10M tokens/day. No card, no API key. Optional login unlocks Scout: Qwen 20M/day, Astra 10M/day, Symbiosis v2/Palamedes/Cerberus 20M/day, free/shared 20M/day, more models, cloud handoff and priority.**
+
+macOS / Linux:
+
+```sh
+curl -fsSL https://argoai.top/argonaut/install.sh | sh
+```
+
+Windows (PowerShell):
+
+```powershell
+irm https://argoai.top/argonaut/install.ps1 | iex
+```
+
+> **⭐ Star Argonaut if it's useful** — stars are how developers evaluating terminal
+> coding agents find this repo. It genuinely helps.
+
+[Argo — AI teammates with their own computers](https://argoai.top) ·
+[Compare](https://argoai.top/compare) ·
+[Security](https://argoai.top/security) ·
+[Changelog](https://argoai.top/changelog)
+
+![Argonaut home screen](docs/argonaut-home.png)
+
+## v0.3.1 — Astra + Symbiosis v2/Palamedes/Cerberus, no login
+
+- **No account needed** — install and run. Signed out you get Qwen4 35B
+  Abliterated free at 10M tokens/day per device, GPT-6.3 Astra at
+  5M tokens/day, and Symbiosis v2 / Palamedes / Cerberus free at
+  10M tokens/day — pick them in `/model` or with `-m argo/gpt-6-astra`.
+  `argonaut login` (free Argo account) unlocks Scout (Qwen 20M/day, Astra 10M/day,
+  Symbiosis v2/Palamedes/Cerberus 20M/day, free/shared 20M/day), more
+  models, cloud handoff and priority.
+
+## v0.3.0 — free, no login
+
+- **No account needed** — install and run, no login gate.
+
+## v0.2.0 — set a /goal, close your laptop
+
+- **`/goal <objective>`** — persistent goal in `.argonaut/goal.json`. Argonaut writes criteria, works the checklist, runs your verify command (tests/build), fixes failures, and only stops when verified done, blocked, or budget hit. `/goal status|pause|resume|clear`.
+- **`argonaut cloud "task"`** — hand the task + git diff to your Argo bot computer; it keeps working while your laptop is closed. `--dry-run` previews the payload (secrets excluded/redacted).
+- **`argo/auto` router** — picks explore/simple/hard/security models per task, with refusal fallback to uncensored models. Pick it in the model picker or `-m argo/auto`.
+- **`argonaut import`** — bring your Claude Code / Codex setup (instructions, MCP servers, skills). Secrets are never imported. Keep your setup, drop the $20 subscription.
+- **`/rewind`, `/diff`, `/plan`, subagents, `/usage`** — checkpoints before edits, per-file diff review, plan mode, parallel explore/review/fix agents, plan + daily-limit meter.
+
+## Why Argonaut exists
+
+Mainstream coding agents are excellent — until your work looks like
+security work. Audit your own auth flow, write a fuzzer, test how your app
+handles a malformed payload, automate something a platform would rather you
+did by hand: that's where refusals, lectures and account warnings start.
+
+Argonaut is built for that work:
+
+- **Uncensored models by default** — Qwen4 35B Abliterated, GPT-6.3 Astra
+  and Symbiosis v2 / Palamedes / Cerberus out of the box with no login;
+  sign in free for Nemotron 3 Ultra Uncensored and more abliterated/open
+  models that answer the question you asked.
+- **105 bundled security skills** — offensive and defensive playbooks
+  (recon, auth bypass testing, SSRF, IDOR, secrets scanning, red-team tool
+  index and more) installed automatically, ready for the agent to use.
+- **A real terminal agent** — reads the repo, edits files, runs your tests,
+  greps with bundled ripgrep, and iterates until the work checks out.
+- **Free to start, no login** — Qwen 10M tokens/day, Astra 5M tokens/day
+  and Symbiosis v2 / Palamedes / Cerberus 10M tokens/day signed out.
+  A free Argo account (Scout) raises that to Qwen 20M/day, Astra
+  10M/day, Symbiosis v2 / Palamedes / Cerberus 20M/day and free/shared
+  20M/day, and unlocks 16 hosted models, cloud handoff and priority.
+  Paid plans add more models and higher limits.
+- **Bring your own keys too** — Anthropic, OpenAI, Google, OpenRouter, or a
+  local Ollama, if you prefer.
+
+Argonaut is the terminal companion to [Argo](https://argoai.top), the
+platform that gives AI agents their own computers, free to start
+with models included.
+
+## Install (30 seconds)
+
+macOS and Linux:
+
+```sh
+curl -fsSL https://argoai.top/argonaut/install.sh | sh
+```
+
+Windows (PowerShell):
+
+```powershell
+irm https://argoai.top/argonaut/install.ps1 | iex
+```
+
+Then:
+
+```sh
+cd your-project
+argonaut
+```
+
+That's it — no login, no API key. Ask for what you want built, fixed or
+explained. Run `argonaut login` anytime for Scout limits (Qwen 20M/day,
+Astra 10M/day, Symbiosis v2/Palamedes/Cerberus 20M/day, free/shared
+20M/day), more models, cloud handoff and priority.
+
+Prebuilt binaries for Linux, macOS and Windows are on the
+[releases page](https://github.com/Celaris-dev1/Argonaut/releases).
+Short link: [argonautcli.com](https://argonautcli.com).
+
+## See it work
+
+A security review of your own codebase — the kind of task that gets
+refused elsewhere:
+
+```text
+$ argonaut
+> Audit the auth flow in src/auth for IDOR and broken access control.
+  List every route that takes a user id, check it verifies ownership,
+  and write a failing test for anything that doesn't.
+
+  Reading src/auth/routes.ts, src/auth/session.ts …
+  Found 14 routes taking a user id. 12 verify ownership.
+  2 don't: GET /api/users/:id/invoices, DELETE /api/users/:id/keys
+  Writing test/auth-idor.test.ts …
+  Running tests: 2 failing, as expected — the holes are real.
+  Want me to patch both routes and re-run?
+```
+
+Or headless, in scripts and CI:
+
+```sh
+argonaut run -p "fix the failing test in test/parser.test.ts"
+argonaut skills list          # see the 105 bundled security skills
+argonaut doctor               # check your install
+```
+
+![Argonaut commands](docs/argonaut-commands.png)
+
+## Argonaut vs Claude Code / Codex
+
+Honest version:
+
+| | Argonaut | Claude Code / Codex |
+|---|---|---|
+| Security research, red-teaming, fuzzing your own systems | Built for it, 105 bundled skills | Frequently refused or lectured |
+| Models | Open/uncensored hosted models, free tier, or your own keys | Frontier proprietary models |
+| Raw reasoning strength | Good, improving | Still the strongest available |
+| Price to start | Free, no login (Qwen 10M/day, Astra 5M/day, Symbiosis v2/Palamedes/Cerberus 10M/day) | Paid subscription / API billing |
+| Terminal workflow | TUI + headless runs, skills, MCP | TUI + headless runs, skills, MCP |
+
+If you want the smartest model for everyday product code and never touch
+security work, the frontier tools are great. If your agent keeps refusing
+your actual job, Argonaut won't.
+
+## Skills: drop-in expertise
+
+A skill is a folder with a `SKILL.md` (name + description frontmatter, then
+instructions). Argonaut ships with 105 security skills and picks up yours
+automatically:
+
+```sh
+argonaut skills list
+argonaut skills add ./my-skill
+argonaut skills add github:owner/repo
+argonaut skills add https://example.com/skills.zip
+argonaut skills new my-skill
+argonaut skills remove my-skill
+argonaut skills path
+```
+
+`add` accepts a single skill or a whole pack, installs into your user
+skills folder, and never runs install scripts. Project skills live in
+`.argonaut/skills/`.
+
+## Models
+
+No login: Qwen4 35B Abliterated (10M tokens a day per device), GPT-6.3
+Astra (5M tokens a day), and Symbiosis v2 / Palamedes / Cerberus free
+at 10M tokens/day.
+
+Free account — Scout (`argonaut login`): Qwen 20M tokens/day, GPT-6.3
+Astra 10M/day, Symbiosis v2 / Palamedes / Cerberus 20M/day, free/shared
+20M/day. 16 hosted models, including Nemotron 3 Ultra Uncensored (the
+signed-in default), Qwen4 35B Abliterated, DeepSeek V4.1 Flash, GLM 5.3
+Flash, Mistral Large 4 and MiniMax M3.1 Flash, plus cloud handoff and
+priority.
+
+Paid Argo plans add Kimi K3.1 Pro, Kimi K3, GLM 5.3 and Qwen 3.8 with
+higher limits. `/model` switches anytime.
+
+Uncensored models powered by Uncensored Labs.
+
+## FAQ
+
+**Is it really free?**
+Yes — and no login needed. Signed out you get Qwen free at 10M tokens a
+day, GPT-6.3 Astra at 5M tokens a day, and Symbiosis v2 / Palamedes /
+Cerberus free at 10M tokens/day. Sign in with a free Argo account
+(Scout) for Qwen 20M/day, Astra 10M/day, Symbiosis v2 / Palamedes /
+Cerberus 20M/day, free/shared 20M/day and 16 hosted models, cloud
+handoff and priority. Paid Argo plans raise limits and add models.
+
+**Do I need an API key or an account?**
+No. Qwen, Astra and Symbiosis v2 / Palamedes / Cerberus work
+immediately, no login, no key. `/login` is optional and unlocks Scout
+limits (Qwen 20M/day, Astra 10M/day, Symbiosis v2/Palamedes/Cerberus
+20M/day, free/shared 20M/day), more models, cloud handoff and
+priority. Bring-your-own-key is optional too.
+
+**What does "uncensored" mean here?**
+The default models don't refuse security research, red-teaming or
+automation tasks on your own systems. You're still responsible for what
+you run and where you point it — only test systems you own or have
+permission to test.
+
+**Which platforms?**
+Linux, macOS and Windows. One install command each, above.
+
+**How is this different from Argo?**
+[Argo](https://argoai.top) gives AI agents their own cloud computers.
+Argonaut is the same idea in your terminal, on your machine, in your repo.
+No account needed to start; one free account covers both when you want more.
+
+**Something's broken.**
+Run `argonaut doctor` first — it checks config, providers and bundled
+tools. Then open an issue with its output.
+
+## Build from source
+
+```sh
+bun install
+bun run src/cli.ts
+bun test
+```
+
+---
+
+Built by [Argo](https://argoai.top) · [argonautcli.com](https://argonautcli.com)

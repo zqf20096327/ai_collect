@@ -42,6 +42,7 @@
 
 <p align="center">
   <a href="#quick-start">Install</a>&nbsp;&nbsp;
+  <a href="#demo">Demo</a>&nbsp;&nbsp;
   <a href="docs/duplex.md">Duplex voice</a>&nbsp;&nbsp;
   <a href="#how-it-works">How it works</a>&nbsp;&nbsp;
   <a href="#models">Models</a>&nbsp;&nbsp;
@@ -51,6 +52,19 @@
 </p>
 
 > Want to support us? For sponsorship inquiries: **[founders@eschatialabs.com](mailto:founders@eschatialabs.com?subject=Sponsorship%20inquiry%3A%20localdive)**. We also accept GPU sponsorships.
+
+<a id="demo"></a>
+
+## Demo
+
+<p align="center">
+  <a href="https://localdive.mertkayacs.com/">
+    <img src="https://raw.githubusercontent.com/EschatiaLabs/localdive/media/demo/v5/en.webp" alt="localdive real interface demo showing an interrupted reply, a theme change, typed input and mute" width="1200">
+  </a>
+</p>
+<p align="center"><sub>Real interface, scripted session. <a href="https://localdive.mertkayacs.com/">Watch the narrated demo.</a></sub></p>
+
+<a id="install"></a>
 
 ## Quick start
 
@@ -67,8 +81,6 @@ To keep the `localdive` command, install it globally instead:
 ```sh
 npm install -g localdive
 ```
-
-`npx localdive` and `npm install -g localdive` need the localdive npm release. Until it is published, use the Homebrew, Scoop, uv, or pipx commands below.
 
 ### macOS
 
@@ -132,13 +144,13 @@ bunx localdive
 With uv:
 
 ```sh
-uv tool install git+https://github.com/EschatiaLabs/localdive
+uv tool install "localdive[all] @ git+https://github.com/EschatiaLabs/localdive"
 ```
 
 With pipx:
 
 ```sh
-pipx install git+https://github.com/EschatiaLabs/localdive
+pipx install "localdive[all] @ git+https://github.com/EschatiaLabs/localdive"
 ```
 
 Review the recommended profile and approve its model downloads:
@@ -201,7 +213,7 @@ Speakers can make localdive hear its own voice. Headphones work best. Read [dupl
 - **Show me mode** points at the right control, draws a ring or box and explains the next step. It never clicks in this mode.
 - **Voice** keeps listening, shows the transcript and the reply on screen, and speaks when you want it to.
 - **MCP** gives other agents local screen, input and voice tools.
-- **Hermes Agent plugin** exposes the same tools through a native plugin.
+- **Hermes Agent plugin** starts the same MCP server for Hermes Agent.
 
 Show the long-lived overlay, voice input and global hotkeys with:
 
@@ -294,7 +306,7 @@ mcp_servers:
     args: ["--from", "localdive @ git+https://github.com/EschatiaLabs/localdive", "localdive", "mcp"]
 ```
 
-The native plugin is available from a clone of this repository:
+Or use the plugin from a clone of this repository:
 
 ```sh
 cp -r integrations/hermes ~/.hermes/plugins/localdive

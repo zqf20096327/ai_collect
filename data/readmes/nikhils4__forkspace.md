@@ -117,23 +117,27 @@ Step in any time by replying. The team waits, and **Carry on** has it check agai
 
 - **Rules.** When a pull request reviewer or the adversary catches something the builder had to fix, Forkspace proposes a rule if it teaches something beyond that one change. You keep or drop it. Kept rules go to every brief, build and adversary. They lapse after 90 days unless they catch a change breaking them, or you renew them.
 - **Weekly notes sweep.** A read-only check of CLAUDE.md, the README, docs and plans against the code. **Fix these notes** starts a task to update them.
-- **Pull requests.** When a finished task's pull request gets a failing check or a conflict, the team fixes it, checks it again and tells you to push. Up to 3 times, then it asks you. New comments show **Needs you**: you decide, and **Fix these** sends them. Agents never push.
+- **Pull requests.** When a finished task's pull request gets a failing check or a conflict, the team fixes it, checks it again and tells you to push. Up to 3 times, then it asks you. New comments show **Needs you**: you decide, and **Have the agent handle them** sends them. Agents never push.
 - **Parts at once.** If a brief splits into 2 or 3 parts that change different files, **Build parts at once** builds each in its own copy, checks each, then joins them and checks the whole.
 
 ## Pull requests it chases
 
 A thread keeps an eye on its pull requests until each is merged or you close the thread. A thread can have several, say a planned series opened one by one, and each is chased on its own. Forkspace links one when the agent opens or views it, when the agent pushes a branch that has one, or when you run `gh pr create` or `git push` yourself in that thread's terminal (**Run** on a command does that). A pull request it finds is linked only when it's in this project's own GitHub repo and is your work: you opened it, or its branch is in your repo. Reading someone else's (a library's fix, say) links nothing. You can also paste any link.
 
+**Work on a pull request never goes into the chat you're in.** It runs in a branch of the agent called **PR #12**, with its own copy of the code at the pull request's newest commit. Your chat, your folder and your git branch stay as they are, and it starts even while the main chat is busy. (In Team mode, a task fixes its own pull request in its own run.)
+
 Each pull request shows under its agent in the sidebar: failing checks, new comments, checks running, ready or merged. New failing checks and conflicts start a fix on their own:
 
 - **Go mode:** the agent fixes, commits and pushes, then keeps watching.
 - **Other modes:** the agent fixes and ends with the commit and push commands. Run them, and it keeps watching.
 
-**Comments are always your call, in every mode.** When a reviewer or a bug finder comments, the agent reads the comment and the code, says whether it's right and what it suggests, and changes nothing. The pull request shows **Needs you** and you get a notification. Answer in the chat ("1 yes, 2 leave it") and it does only that. **Fix these** sends everything open and counts as your yes.
+**Comments are always your call, in every mode.** When a reviewer or a bug finder comments, the agent reads the comment and the code, says whether it's right and what it suggests, and changes nothing. The pull request shows **Needs you** and you get a notification. Answer in the chat ("1 yes, 2 leave it") and it does only that. **Do what it suggests** says yes to all of it.
+
+**The main chat is on the left, its pull requests on the right**, a card each: the number, the title, where it stands, its own chat and its own reply box. The card says what it needs from you, shows the open comments and failing checks, and has the button that moves it on. Click a pull request in the sidebar and its card lights up; click a card's name to fold it. All of them take messages at any time, whatever the others are doing, and a message to a pull request without a chat starts one. The cards come up by themselves when there is something in them. Hide them with the x, and the button in the main chat's header brings them back. ⌘-click a pull request in the sidebar for GitHub.
 
 It never posts on GitHub for you; it drafts the reply for you to post. Outside Go mode a finished fix shows **Push it** until GitHub has your push, and the commands cover every fix you haven't pushed yet. After 3 fixes in a row on a pull request, or with **Fix pull requests on their own** off in project settings, the pull request shows **Needs you** with the reason.
 
-In the sidebar, an agent with an open pull request is under **Active**, with the pull request's number and state on the line below. An agent stays in the sidebar and the tabs until you close it, in either place. A merged pull request or a commit never puts it away.
+In the sidebar, an agent with an open pull request is under **Active**, with a row for each pull request branching off it: its number, its title and its state. An agent stays in the sidebar and the tabs until you close it, in either place. A merged pull request or a commit never puts it away.
 
 ## Questions first, then live notes
 
@@ -150,23 +154,24 @@ Pick how they're pitched (new to code, new to this project, or expert) in projec
 
 This is **Learn mode**, and it's on by default. Turn it off in Settings → General for a plain chat everywhere, or in one project's settings for just that project. Notes and diagrams already in a chat are hidden while it's off and come back when you turn it on.
 
-### Live diagrams
+### Learning cards
 
-When the shape of the code matters, the agent draws it in the chat as it builds that part:
+When an agent builds or changes how something works, fixes a bug, or you ask how a part works, it shows a card at that point in the chat:
 
-- **Call flow**: which function calls which, across files
-- **Data model**: tables or types, with added, changed and removed fields marked
-- **Files**: which file does what, by layer, and what uses what
-- **Request**: method, path, auth, headers and why each is there, body and responses
-- **Sequence**: who talks to whom over time
+- **One line to remember**: the idea in everyday words
+- **A picture**: a call flow (with the way out when a step fails), a data model, the files by layer, a request on the wire, a sequence over time, or the states something moves through. What the work added or changed is marked
+- **Under the hood**: what really happens, in order, with the real names and values, why it's built this way, what it was chosen over, and what would break it
+- **Quick check**: a "what happens if" question, with the answer behind a click
 
-Each one says why it's built that way. Click a box that names a file to see its code, with what the thread changed marked (on your computer; the phones show the diagram only).
+Click a box or a name to see its code, with what the thread changed marked (on your computer; the phones show the card only). The files and names on a card are checked against your code before it shows.
+
+**Got it** tells agents not to explain that again. **Explain another way** writes it again as one worked example, and agents know it wasn't clear yet. Both are kept in the Journal, and new agents start out knowing what you've been shown. Agents can get deep in the work and forget to teach, so Forkspace reminds one that has changed a fair amount of code without showing a card. Small changes get none.
 
 Screenshots show in the chat too: any image a tool returns to the agent appears where it happened.
 
 ## Journal
 
-Every concept, decision and diagram an agent makes is kept in the **Journal**, by date, with its project and the files it was about. Search it, filter by project or kind, and jump back to the step it came from. Lessons from the old Learn tab moved in as older entries.
+Every concept, decision and learning card an agent makes is kept in the **Journal**, by date, with **Not clear yet** for the ones you asked to have explained again, with its project and the files it was about. Search it, filter by project or kind, and jump back to the step it came from. Lessons from the old Learn tab moved in as older entries.
 
 ## Save a response for later
 
@@ -191,11 +196,13 @@ Agents read GitHub, pull request comments included, with the `gh` command line.
 
 ## Your phone
 
-Run your agents from the Forkspace iPhone app: reply with photos or files, start new ones, stop them, allow or deny what they ask, branch, comment on their changes and ask for an explanation. Pair it in Settings → Phone. The apps are in a private beta for now; to use one, build it yourself from [ios/](ios/README.md) or [android/](android/README.md). Your Mac does the work and keeps every file. The phone and Mac meet at a small relay and seal every message end to end, so the relay can't read them. How it works, and how to run your own relay: [ios/README.md](ios/README.md).
+Run your agents from the Forkspace iPhone app: reply with photos or files, start new ones, stop them, allow or deny what they ask, branch, comment on their changes and ask for an explanation. Pair it in Settings → Phone. The apps are in a private beta for now; to use one, build it yourself from [ios/](ios/README.md) or [android/](android/README.md). Open a project's app on the phone too: set its app address in project settings (like `http://localhost:3000`) and turn on Settings → Phone → **Open your apps on your phone**. The phone asks your Mac for each page and the Mac fetches it from that address, sealed the same way; nothing on your Mac is opened to the network. Your Mac does the work and keeps every file. The phone and Mac meet at a small relay and seal every message end to end, so the relay can't read them. How it works, and how to run your own relay: [ios/README.md](ios/README.md).
 
 ## Terminal
 
 **Terminal** in the status line (or `` Ctrl+` ``) opens a real shell in the project folder. **Run** on any command an agent suggests runs it in a terminal for that task. If that shell is busy (a dev server, a watcher), Run opens another beside it, numbered 1, 2, and never blocks.
+
+A tab is named after the command it's running or the one that failed, with a dot: green while it runs, red when it failed, grey when it waits for you. The buttons on the right are the next step: open the address a server printed, stop what runs, run a failed command again, or **Ask the agent to fix it**, which puts the command and its error in the message box for you to send. **Run** lists the scripts in the project's `package.json`. The status line shows a dot while something runs, also with the terminal hidden. Telling which command runs needs zsh; in other shells a tab shows the program's name.
 
 Each command is its own block: a line above every prompt, and a bar beside each command that pulses while it runs, turns green when it works, and red with its exit code when it fails. This comes from a small hook added after your own zsh or bash startup files; set `FORKSPACE_SHELL_INTEGRATION=0` to turn it off.
 
@@ -210,7 +217,7 @@ On Linux the terminal needs build tools for `node-pty`. Everything else works wi
 | Auto | Safe steps run; unsure ones ask |
 | Plan only | Reads and plans, changes nothing |
 | Full access | Asks only before something that can't be undone. Only for throwaway folders. |
-| Go | Runs on its own. Pushes feature branches after a clean review; protected branches, tags, releases, repo settings and anything that can't be undone wait for you |
+| Go | Runs on its own, up to opening the pull request: commits, gets a clean review, pushes its branch and opens it. Choosing Go counts as asking for that, also where a CLAUDE.md says not to push unless asked. Protected branches, tags, releases, repo settings and anything that can't be undone wait for you |
 
 **Nothing destructive without your yes, in any mode.** Every agent, Home included, stops and asks before something that can't be undone:
 
@@ -306,7 +313,7 @@ Forkspace runs agents with your user's permissions. See [SECURITY.md](SECURITY.m
 ```bash
 npm run dev        # server with reload + Vite on http://localhost:5173 (Node 22.18+)
 npm run typecheck
-npm run check:store  # saving and reading back, with damaged files (also check:guard, check:changes)
+npm run check:store  # saving and reading back, with damaged files (also check:guard, check:changes, check:patch, check:terminal)
 npm run build      # client to dist/, server to build/
 ```
 

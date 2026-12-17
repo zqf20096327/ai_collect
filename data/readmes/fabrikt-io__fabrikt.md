@@ -195,7 +195,7 @@ Latest version of the plugin: [![Gradle Plugin Portal Version](https://img.shiel
 ```kotlin
 plugins {
     // find latest version: https://github.com/acanda/fabrikt-gradle-plugin/releases
-    id("ch.acanda.gradle.fabrikt") version "2.4.0"
+    id("ch.acanda.gradle.fabrikt") version "2.5.0"
 }
 
 fabrikt {
@@ -293,6 +293,7 @@ Usage: <main class> [options]
 |                                         |   `GROUP_BY_TAG` - This option groups controllers based on the first tag rather than paths |
 |                                         |   `COMPLETION_STAGE` - This option makes generated controller functions have Type CompletionStage<T> (works only with Spring Controller generator). Can be overridden per operation using the OpenAPI extension `x-async-support: true|false` |
 |                                         |   `SSE_EMITTER` - This option makes generated controller functions have Type SseEmitter (works only with Spring Controller generator) |
+|                                         |   `WEBFLUX_FILE_PARTS` - Use `FilePart` for binary multipart uploads in Spring WebFlux controllers. Defaults to `MultipartFile` |
 |                                         |   `RESPONSE_MEDIA_TYPE_VERSIONS` - This option emits one abstract method per API version for an operation whose success responses are versioned variants of a single media type (keys carrying a `version` parameter), each with a narrow `produces` and `@RequestMapping(version = "...")` (works only with Spring Controller generator) |
 |   `--http-controller-target`            | Optionally select the target framework for the controllers that you want to be generated. Defaults to Spring Controllers |
 |                                         | CHOOSE ONE OF: |
@@ -365,6 +366,7 @@ Usage: <main class> [options]
 |                                         |   `URI_AS_URI` - Use `java.net.URI` as the uri type. Default |
 |                                         |   `UUID_AS_STRING` - Ignore string format `uuid` and use `String` as the type |
 |                                         |   `UUID_AS_UUID` - Use `java.util.UUID` as the uuid type. Default |
+|                                         |   `UUID_AS_KOTLIN_UUID` - Use `kotlin.uuid.Uuid` for `uuid` (stable in Kotlin 2.4). Jackson needs a serializer and deserializer. Spring controllers need a converter for request parameters |
 |                                         |   `DATE_AS_STRING` - Ignore string format `date` and use `String` as the type |
 |                                         |   `DATE_AS_LOCALDATE` - Use `java.time.LocalDate` as the date type. Default for Jackson |
 |                                         |   `DATE_AS_KOTLINXLOCALDATE` - Use `kotlinx.datetime.LocalDate` as the date type. Default for kotlinx.serialization |

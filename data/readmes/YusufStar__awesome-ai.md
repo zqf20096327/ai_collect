@@ -3,10 +3,10 @@
 # Awesome AI [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
 **A curated, hand-checked list of AI tools, MCP servers, agent skills and open models.**
-572 entries in 15 categories, 549 with a copy-paste setup command.
+588 entries in 15 categories, 571 with a copy-paste setup command.
 
-[![Entries](https://img.shields.io/badge/entries-572-6366f1?style=flat-square)](#-contents)
-[![Setup commands](https://img.shields.io/badge/setup%20commands-549-0ea5e9?style=flat-square)](SECURITY.md)
+[![Entries](https://img.shields.io/badge/entries-588-6366f1?style=flat-square)](#-contents)
+[![Setup commands](https://img.shields.io/badge/setup%20commands-571-0ea5e9?style=flat-square)](SECURITY.md)
 [![MCP server](https://img.shields.io/badge/MCP-server-84cc16?style=flat-square)](#-use-this-list-from-your-ai)
 [![Updated twice a week](https://img.shields.io/github/last-commit/YusufStar/awesome-ai?style=flat-square&label=updated)](CHANGELOG.md)
 [![Stars](https://img.shields.io/github/stars/YusufStar/awesome-ai?style=flat-square&color=f59e0b)](https://github.com/YusufStar/awesome-ai)
@@ -16,7 +16,7 @@
 
 [🌐 **Browse the website**](https://awesome-ai.yusufstar.com) · [🔌 Connect your AI](#-use-this-list-from-your-ai) · [📰 Changelog](CHANGELOG.md) · [🤝 Contribute](CONTRIBUTING.md) · [💖 Sponsor](https://github.com/sponsors/YusufStar)
 
-<sub>Last updated: 2026-12-14 · Every link checked by hand and by a weekly link checker.</sub>
+<sub>Last updated: 2026-12-17 · Every link checked by hand and by a weekly link checker.</sub>
 
 </div>
 
@@ -111,13 +111,13 @@ The server is read-only: it returns commands, and your agent shows them to you b
 | 🔎 | [Search & Research](#search--research) | 7 |
 | ✍️ | [Writing & Productivity](#writing--productivity) | 9 |
 | 🧑‍💻 | [Coding Agents & IDEs](#coding-agents--ides) | 25 |
-| 🔌 | [MCP Servers](#mcp-servers) | 152 |
-| 🧩 | [Agent Skills & Plugins](#agent-skills--plugins) | 86 |
+| 🔌 | [MCP Servers](#mcp-servers) | 163 |
+| 🧩 | [Agent Skills & Plugins](#agent-skills--plugins) | 90 |
 | 🤖 | [Agent Frameworks](#agent-frameworks) | 15 |
 | 🧠 | [Open Models & Local AI](#open-models--local-ai) | 19 |
 | 🛠️ | [LLM Developer Tools](#llm-developer-tools) | 20 |
 | 🎨 | [Image Generation & Editing](#image-generation--editing) | 35 |
-| 🎬 | [Video Generation & Editing](#video-generation--editing) | 17 |
+| 🎬 | [Video Generation & Editing](#video-generation--editing) | 18 |
 | 🎧 | [Audio, Music & Voice](#audio-music--voice) | 30 |
 | 🧊 | [3D & Animation](#3d--animation) | 35 |
 | 🎮 | [Game Development](#game-development) | 81 |
@@ -321,6 +321,8 @@ Model Context Protocol servers that connect AI agents to browsers, code hosts, d
   - Docker: `docker pull isokoliuk/mcp-searxng:latest`
 - [Browserless MCP Server](https://docs.browserless.io/ai-integrations/mcp) - Browserless's hosted server for scraping, searching, mapping and crawling sites, exporting pages and running browser agents in cloud browsers that handle anti-bot measures. `Freemium`
   - Codex: `codex mcp add browserless --url https://mcp.browserless.io/mcp`
+- [Social Fetch MCP](https://www.socialfetch.dev/docs/integrations/mcp) - Social Fetch's hosted server for public profiles, posts, comments, transcripts and search results from TikTok, Instagram, YouTube, X, Reddit, LinkedIn and other platforms. `Freemium`
+  - Claude Code: `claude mcp add --transport http socialfetch https://api.socialfetch.dev/mcp`
 
 ### Developer Tools & Git
 
@@ -429,6 +431,11 @@ Model Context Protocol servers that connect AI agents to browsers, code hosts, d
 - [GrowthBook MCP](https://github.com/growthbook/growthbook-mcp) - GrowthBook's server for creating and managing feature flags and experiments, with bundled GrowthBook skills and read and write passthrough to its API. `OSS`
   - npx: `npx @growthbook/mcp`
 - [Optuna MCP](https://github.com/optuna/optuna-mcp) - The Optuna project's server that lets an agent run hyperparameter optimization studies, add trials, plot results and open the Optuna Dashboard. `OSS`
+- [CircleCI MCP Server](https://circleci.com/docs/guides/toolkit/circleci-mcp-overview/) - CircleCI's hosted server for inspecting projects, pipelines, failed jobs, logs, tests and artifacts and for rerunning or canceling workflows. `Freemium`
+  - Claude Code: `claude mcp add --transport http circleci-mcp-server https://mcp.circleci.com/v1/mcp`
+- [Clerk MCP Server](https://clerk.com/docs/guides/ai/mcp/clerk-mcp-server) - Clerk's hosted server for creating and configuring Clerk applications, managing users and Organizations, setting up production domains and getting SDK snippets. `Freemium`
+  - Claude Code: `claude mcp add clerk --transport http https://mcp.clerk.com/mcp`
+  - Codex: `codex mcp add clerk --url https://mcp.clerk.com/mcp`
 
 ### Databases & Data
 
@@ -476,6 +483,10 @@ Model Context Protocol servers that connect AI agents to browsers, code hosts, d
   - Claude Code: `claude mcp add appwrite-zero -- uvx mcp-server-appwrite`
 - [Couchbase MCP Server](https://github.com/Couchbase-Ecosystem/mcp-server-couchbase) - Couchbase's server for querying and inspecting Capella or self-managed clusters, with SQL++ queries, schema inference, cluster health tools and a read-only mode. `OSS`
 - [InfluxDB 3 MCP Server](https://github.com/influxdata/influxdb3_mcp_server) - InfluxData's server for InfluxDB 3 Core, Enterprise, Cloud, Dedicated and Clustered, exposing SQL queries, schema discovery, writes and health checks with tool profiles. `OSS`
+- [Improvado MCP](https://improvado.io/docs-section-topic/improvado-mcp) - Improvado's hosted server that lets agents query and act on the advertising, analytics and CRM data connected to an Improvado workspace. `Freemium`
+- [Amplitude MCP Server](https://amplitude.com/docs/amplitude-ai/amplitude-mcp) - Amplitude's hosted server for querying product analytics, running funnels and retention, reading experiments and managing charts, dashboards and the tracking plan. `Freemium`
+  - Claude Code: `claude mcp add --transport http --scope user Amplitude https://mcp.amplitude.com/mcp`
+  - Codex: `codex mcp add amplitude --url https://mcp.amplitude.com/mcp`
 
 ### Cloud & Infrastructure
 
@@ -540,6 +551,7 @@ Model Context Protocol servers that connect AI agents to browsers, code hosts, d
   - Claude Code: `claude mcp add --transport http rootly https://mcp.rootly.com/mcp`
 - [VictoriaMetrics MCP Server](https://github.com/VictoriaMetrics/mcp-victoriametrics) - VictoriaMetrics' server for querying metrics, exploring labels and cardinality, testing alerting rules and searching embedded docs on a VictoriaMetrics instance. `OSS`
 - [Panther MCP Server](https://github.com/panther-labs/mcp-panther) - Panther's server for its cloud SIEM, letting an agent write and tune detections, query security logs in the data lake and triage alerts. `Paid`
+- [Kong Konnect MCP Server](https://developer.konghq.com/konnect-platform/konnect-mcp/) - Kong's hosted regional server for querying Konnect gateway entities, tracing API performance, querying traffic analytics, searching Kong docs and editing Dev Portal pages. `Paid`
 
 ### Productivity & Knowledge
 
@@ -601,6 +613,11 @@ Model Context Protocol servers that connect AI agents to browsers, code hosts, d
   - npx: `npx -y @discourse/mcp@latest`
 - [Lara Translate MCP](https://github.com/translated/lara-mcp) - Translated's hosted server for Lara Translate, adding context-aware translation, language detection, translation memories and glossaries to an agent. `Freemium`
   - Claude Code: `claude mcp add --transport http lara-translate https://mcp.laratranslate.com/v1`
+- [Airtable MCP Server](https://support.airtable.com/docs/using-the-airtable-mcp-server) - Airtable's hosted server for searching and editing records, creating bases, interfaces and forms, and reading automations, with the user's own permissions. `Freemium`
+  - Claude Code: `claude mcp add --transport http airtable https://mcp.airtable.com/mcp`
+- [Basecamp MCP](https://basecamp.com/ai) - Basecamp's hosted server for projects, to-dos, card tables, message boards, docs, schedules and Campfire chats. `Freemium`
+  - Claude Code: `claude mcp add --transport http basecamp https://mcp.basecamp.com/mcp`
+- [Evernote MCP](https://dev.evernote.com/mcp) - Evernote's hosted server for searching, reading and creating notes, notebooks, tags, tasks and attachments, in beta. `Freemium`
 
 ### Design & Creative
 
@@ -639,6 +656,12 @@ Model Context Protocol servers that connect AI agents to browsers, code hosts, d
   - Claude Code: `claude mcp add --transport http wix-mcp-remote https://mcp.wix.com/mcp`
   - Claude Code: `/plugin marketplace add wix/skills`
   - Claude Code: `/plugin install wix@wix`
+- [AssemblyAI MCP Server](https://www.assemblyai.com/docs/mcp-server) - AssemblyAI's hosted server that transcribes, summarizes and analyzes audio on the user's AssemblyAI account. `Freemium`
+  - Claude Code: `claude mcp add --transport http assemblyai https://mcp.assemblyai.com/mcp`
+- [Cartesia MCP Server](https://docs.cartesia.ai/tools/ai/mcp) - Cartesia's hosted or local server for text-to-speech, speech-to-text, voice cloning, voice management and pronunciation dictionaries. `Freemium`
+  - Claude Code: `claude mcp add --transport http --scope user cartesia-mcp https://mcp.cartesia.ai/mcp`
+  - Codex: `codex mcp add cartesia --url https://mcp.cartesia.ai/mcp`
+  - uvx: `uvx cartesia-mcp`
 
 ### MCP Tooling
 
@@ -782,6 +805,20 @@ Skill packs, plugins, subagents and rule files that teach coding agents new work
   - Claude Code: `claude plugin marketplace add pydantic/skills`
   - Claude Code: `claude plugin install logfire@pydantic-skills`
   - Claude Code: `claude plugin install ai@pydantic-skills`
+- [Clerk Skills](https://github.com/clerk/skills) - Clerk's Agent Skills for adding Clerk authentication to any framework, custom sign-in UI, user migration, the Clerk CLI and protecting MCP servers, with a plugin that adds the Clerk MCP server. `OSS`
+  - Claude Code: `/plugin marketplace add clerk/skills`
+  - Claude Code: `/plugin install clerk@clerk-skills`
+  - npx: `npx skills add clerk/skills`
+- [Pulumi Agent Skills](https://github.com/pulumi/agent-skills) - Pulumi's Agent Skills for writing and operating Pulumi programs and migrating Terraform, AWS CDK, CloudFormation and Azure ARM projects to Pulumi. `OSS`
+  - Claude Code: `/plugin marketplace add pulumi/agent-skills`
+  - Claude Code: `/plugin install pulumi`
+  - Codex: `codex plugin marketplace add pulumi/agent-skills`
+- [Auth0 Agent Skills](https://github.com/auth0/agent-skills) - Auth0's Agent Skills for adding Auth0 login to web, mobile, desktop and API projects, with one skill that detects the framework and loads the matching guide. `OSS`
+  - Claude Code: `claude plugin install auth0@claude-plugins-official`
+  - npx: `npx skills add auth0/agent-skills`
+- [Elastic Agent Skills](https://github.com/elastic/agent-skills) - Elastic's Agent Skills for Elasticsearch, Kibana, Elastic Observability, Elastic Security and Elastic Cloud, covering ES|QL, index design, ingest, relevance tuning and alerting. `OSS`
+  - Claude Code: `claude plugin marketplace add https://github.com/elastic/agent-skills`
+  - Claude Code: `claude plugin install elastic-elasticsearch@elastic-agent-skills`
 
 ### Skill Managers & Directories
 
@@ -1050,62 +1087,4 @@ APIs, RAG, vector databases, evaluation, observability and fine-tuning.
   - pip: `pip install arize-phoenix`
   - uv: `uvx arize-phoenix serve`
 - [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) - EleutherAI's standard framework for few-shot benchmark evaluation of language models. `OSS`
-  - pip: `pip install "lm_eval[hf]"`
-
-### Fine-Tuning
-
-- [Unsloth](https://github.com/unslothai/unsloth) - Library for faster, lower-memory LoRA, full fine-tuning and RL of open LLMs. `OSS`
-  - macOS/Linux: `curl -fsSL https://unsloth.ai/install.sh | sh`
-  - Windows: `irm https://unsloth.ai/install.ps1 | iex`
-- [Axolotl](https://docs.axolotl.ai) - YAML-configured tool for fine-tuning LLMs with LoRA, QLoRA, full fine-tuning and multi-GPU setups. `OSS`
-  - Docker: `docker run --gpus '"all"' --rm -it --ipc=host axolotlai/axolotl-uv:main-latest`
-- [LlamaFactory](https://github.com/hiyouga/LLaMA-Factory) - Unified fine-tuning toolkit for 100+ LLMs and VLMs with a web UI. `OSS`
-  - Docker: `docker run -it --rm --gpus=all --ipc=host hiyouga/llamafactory:latest`
-- [TRL](https://huggingface.co/docs/trl) - Hugging Face library for post-training with SFT, DPO, GRPO and reward modeling. `OSS`
-  - pip: `pip install trl`
-  - uv: `uv pip install trl`
-
-### Official LLM APIs & SDKs
-
-- [OpenAI API](https://platform.openai.com/docs) - OpenAI's platform and official SDKs for GPT models, the Responses API and built-in tools. `Paid`
-  - pip: `pip install openai`
-  - npm: `npm install openai`
-- [Claude API](https://docs.anthropic.com) - Anthropic's API and official SDKs for Claude models with tool use and prompt caching. `Paid`
-  - pip: `pip install anthropic`
-  - npm: `npm install @anthropic-ai/sdk`
-- [Gemini API](https://ai.google.dev/gemini-api/docs) - Google's developer API and Gen AI SDK for Gemini models with a free tier. `Freemium`
-  - pip: `pip install -U google-genai`
-  - npm: `npm install @google/genai`
-- [Mistral AI API](https://docs.mistral.ai) - Mistral's hosted API and SDKs for its open and commercial models. `Freemium`
-  - pip: `pip install mistralai`
-  - npm: `npm add @mistralai/mistralai`
-
-**[⬆ back to top](#-contents)**
-
-## 🎨 <a name="image-generation--editing"></a>Image Generation & Editing
-
-Text-to-image models, local image tools and AI image editing.
-
-### Image Generation Services
-
-- [Midjourney](https://www.midjourney.com) - Text-to-image service known for its distinctive aesthetic, now on V8.x and with short image-to-video clips and the Niji V8 anime model. `Paid`
-- [ChatGPT Images (GPT Image)](https://openai.com/index/introducing-images-2-6/) - OpenAI's image generation and editing in ChatGPT, Codex and the API; Images 2.6 (Nov 2026) adds faster renders, GIFs and SVG export through the API (gpt-image-2.6 Flare/Sunburst). `Freemium`
-- [Nano Banana (Gemini Image)](https://deepmind.google/models/nano-banana/) - Google DeepMind's Gemini image models (Nano Banana 3, 2.1, 2 Lite) for generation and conversational editing in the Gemini app, AI Studio and the Gemini API. `Freemium`
-- [Ideogram](https://ideogram.ai) - Image generator (Ideogram 4.6) built around legible typography for posters, logos and packaging, plus editing tools. `Paid`
-- [Recraft](https://www.recraft.ai) - Design-focused generator (Recraft V4.1) that outputs editable vector graphics as well as raster images. `Freemium`
-- [Adobe Firefly](https://firefly.adobe.com) - Adobe's creative AI studio for images, video and audio, combining Firefly models with 30+ partner models and links into Photoshop and Premiere. `Freemium`
-- [Krea](https://www.krea.ai) - Creative suite with a realtime live canvas, its own Krea 2 image models, hosted third-party video models, an enhancer/upscaler and LoRA training. `Freemium`
-- [Black Forest Labs (FLUX API)](https://bfl.ai) - Developer of the FLUX family; FLUX 3.1 image and video models are offered through an API and the FLUX Studio web app. `Paid`
-- [Grok Imagine](https://grok.com/imagine) - xAI's image and short-video generator inside Grok. `Freemium`
-
-### Open Image Models
-
-- [FLUX.2](https://github.com/black-forest-labs/flux2) - Official inference code and open weights for FLUX.2 [dev] (32B) and [klein] 4B/9B text-to-image and editing models. `OSS` `NC`
-- [FLUX 3 Image Klein](https://bfl.ai/models/flux-3-image-klein) - 5.6B open-weight image generation and editing model that runs on a single consumer GPU, in distilled and undistilled variants; open weights under BFL's own license, with commercial use limited by company revenue. `Free`
-  - pip: `pip install git+https://github.com/huggingface/diffusers.git`
-- [Qwen-Image](https://github.com/QwenLM/Qwen-Image) - Alibaba's open image model family (Qwen-Image-2512, Edit-2511, Layered), strong at text rendering and instruction-based editing. `OSS`
-  - pip: `pip install git+https://github.com/huggingface/diffusers`
-- [Z-Image](https://github.com/Tongyi-MAI/Z-Image) - 6B image model from Alibaba Tongyi; Z-Image-Turbo generates in 8 steps and fits in 16 GB VRAM. `OSS`
-  - pip: `pip install git+https://github.com/huggingface/diffusers`
-- [HunyuanImage-3.0](https://github.com/Tencent-Hunyuan/HunyuanImage-3.0) - Tencent's 80B-parameter MoE autoregressive multimodal image generation and editing model (needs multiple 80 GB GPUs); the community license excludes the EU, the UK and South Korea. `Free`
-- [FLUX.2 [dev]](https://huggingface.co/black-forest-labs/FLUX.2-dev)
+  - pip: `pip install "lm_eval[hf]

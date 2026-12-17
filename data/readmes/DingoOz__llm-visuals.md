@@ -3,7 +3,8 @@
 **A live terminal dashboard for the LLM running on your machine.**
 
 It finds the inference servers you already have up (llama.cpp `llama-server`,
-ollama, vLLM, SGLang, Strata, RustingStrata, Maya, Basalt, NInfer, TensorFold, TabbyAPI, Splash, …), reads their counters and NVIDIA, AMD or Intel
+ollama, vLLM, SGLang, KoboldCpp, LMDeploy, Sonar (Aphrodite), TensorRT-LLM, mistral.rs, TGI, llamafile, MLX-LM,
+Strata, RustingStrata, Maya, Basalt, NInfer, TensorFold, TabbyAPI, Splash, …), reads their counters and NVIDIA, AMD or Intel
 GPU telemetry, and turns them into a truecolor picture of what the model is doing
 right now: tokens per second, time to first token, GPU load and memory, context fill, speculative-decoding
 acceptance, which layers are busy on which GPU, and, with a small server patch,
@@ -311,6 +312,13 @@ much faster. A genuine change of level
 — faster model, deeper speculation — is held for a few polls at most: six
 rejected in a row (≈3 s at the default poll rate) re-anchor the reference,
 and the new speed is shown as fact.
+
+Some servers count a request's tokens only when it ends (KoboldCpp, TGI,
+TensorRT-LLM). While one of their requests runs the phase badge reads `BUSY`
+instead of guessing at prefill or decode, and the request's rates arrive with
+its row when it finishes, from the server's own timings. A timing such a
+server does not report (TGI's time to first token and prefill rate) reads `—`
+rather than one made up from when the polls happened to look.
 
 Under the session totals, an energy row adds up what the GPUs have drawn
 since the dashboard started — `GPU energy 2.23 Wh` — and, for the focused
@@ -1315,6 +1323,118 @@ found there: `OLLAMA_MODELS`, `~/.ollama/models`, or the Linux service's
 Ollama does not start llama-server with `--metrics`, so speculative
 acceptance is not available for its models.
 
+### KoboldCpp
+
+[KoboldCpp](https://github.com/LostRuins/koboldcpp) is detected from
+`koboldcpp.py` under Python or a packaged `koboldcpp*` binary, on port 5001
+when no port is given. The model and port are `--model` / `--port` or their
+positional forms (`koboldcpp model.gguf 5002`); `--contextsize`, `--host` and
+the space-separated `--tensor_split 7 3` are read too, and a `.kcpps` settings
+file (`--config X.kcpps`, or in the model's place) supplies whatever the
+command line leaves out. With `--endpoint` it is recognised by
+`owned_by: "koboldcpp"` in `/v1/models` or by `/api/extra/version`.
+
+KoboldCpp answers llama.cpp's `/slots` with 501 and counts nothing while a
+request runs. Its open `GET /api/extra/perf` says whether one is running
+(`idle`) and how many wait (`queue`); when a request ends, `last_input_count`
+and `last_token_count` are its prompt and output, and `last_process` /
+`last_eval` (milliseconds per token) times those are the server's own prefill
+and decode times, which give that request's prefill rate, decode rate and
+TTFT. While it runs the badge reads `BUSY`. KoboldCpp reuses a matching
+prompt prefix without saying how much of it, so cache hit is `—`. With
+`--draftmodel`, each finished request's `last_draft_success` and
+`last_draft_failed` are added up for the speculative panel (titled `draft`,
+depth `--draftamount`, 4 by default); when several requests end between two
+polls only the last one's drafts are known. The context is
+`/api/extra/true_max_context_length`. `--password` (or `KCPP_PASSWORD`) is
+sent as the key.
+
+### LMDeploy
+
+[LMDeploy](https://github.com/InternLM/lmdeploy) is detected from
+`lmdeploy serve api_server MODEL`, on port 23333 when `--server-port` is
+absent; `--server-name` is its host, `--session-len` its context and
+`--model-name` its served name. Its Prometheus `GET /metrics` is on by default
+(`--disable-metrics` turns it off) and uses vLLM's names under `lmdeploy:`, so
+it feeds the vLLM adapter: the token counters move every iteration,
+`gpu_cache_usage_perc` is the KV gauge, `iter_token_latency` the inter-token
+latency, `cached_tokens_total` the cache hit, and the `spec_decode_*` counters
+fill the speculative panel. With `--endpoint` it is recognised by
+`owned_by: "lmdeploy"` or its `lmdeploy:` samples.
+
+### Sonar (Aphrodite)
+
+[Aphrodite](https://github.com/aphrodite-engine/aphrodite-engine), now named
+Sonar, is detected from `sonar serve MODEL` (or `aphrodite run MODEL`, or its
+OpenAI server module), on port 2242 when `--port` is absent. It takes vLLM's
+flags, and its `SONAR::EngineCore` and worker processes are not listed, as
+vLLM's are not. Its `/metrics` is vLLM's metrics module under the `sonar:`
+prefix (`aphrodite:` on builds from before the rename), read exactly as
+vLLM's. With `--endpoint` it is recognised by `owned_by: "sonar"` (Aphrodite's
+`pygmalionai`) or its samples.
+
+### TensorRT-LLM
+
+`trtllm-serve MODEL` is detected, on port 8000 when `--port` is absent, with
+`--max_seq_len` as its context; its `disaggregated` router is not a model.
+The counters are its Prometheus `GET /prometheus/metrics` (`trtllm_*`; its
+`/metrics` is a JSON list of iteration stats). TensorRT-LLM records a
+request's tokens when it finishes, so while one runs the badge reads `BUSY`;
+at the end its `time_to_first_token_seconds` and
+`request_decode_time_seconds` give the request's TTFT and decode rate.
+It reports no cached-token count, so cache hit is `—`. With `--endpoint` it is
+recognised by `owned_by: "tensorrt_llm"`.
+
+### mistral.rs
+
+`mistralrs serve -m MODEL` (or the older `mistralrs-server`, unless started
+interactive) is detected, on port 1234 when `-p` / `--port` is absent. Its
+`GET /metrics` gives the per-step `mistralrs_prefill_tokens_processed_total`
+and `mistralrs_decode_tokens_processed_total`, `mistralrs_sequences_running`,
+`mistralrs_sequences_completed_total`, the KV gauge from
+`kv_cache_blocks_active` over `kv_cache_blocks_total`, and the MTP counters
+(`speculative_draft_tokens_proposed_total`, `…accepted_total`,
+`…accepted_per_pos_total`). TTFT and the inter-token latency come from its
+`time_to_first_token_seconds` and `inter_token_latency_seconds` histograms.
+The prefill counter is the
+compute done, so a reused prefix is not in it and cache hit is `—`. Its model
+list says `owned_by: "local"`; with `--endpoint` it is recognised by its
+`mistralrs_*` samples.
+
+### TGI
+
+Hugging Face [TGI](https://github.com/huggingface/text-generation-inference)
+(archived in 2026, still widely deployed) is detected from
+`text-generation-launcher`: `--model-id`, `--port` (else `PORT` from its
+environment, as the Docker image sets it, else 3000) and `--max-total-tokens`
+as the context. Its router and Python shards are folded into it. The live
+numbers come from the histograms in its Prometheus `GET /metrics`, which TGI
+records per request: the prompt length (`tgi_request_input_length`) when the
+request is validated, the generated tokens and inference time
+(`tgi_request_generated_tokens`, `tgi_request_inference_duration`) when it
+ends. So while a request runs the badge reads `BUSY` and there is no prefill
+rate, and the decode rate is the request's tokens over its inference time —
+TGI's own `time_per_token`, which includes the prefill. TGI measures no time
+to first token and no cache hit. With `--endpoint` it is recognised by
+`GET /info`, whose `router` names it and whose `max_total_tokens` is the
+context.
+
+### llamafile
+
+A [llamafile](https://github.com/mozilla-ai/llamafile) (`llamafile …` or a
+model-bundled `NAME.llamafile`) serves llama.cpp's own HTTP server, so it is
+polled exactly as llama-server is, on port 8080 when `--port` is absent, and
+labelled `llamafile`. `--chat` and `--cli` runs serve nothing and are not
+listed.
+
+### MLX-LM
+
+`mlx_lm.server` (`python -m mlx_lm.server --model …`) is detected, on port
+8080 when `--port` is absent. A repo id is found in the Hugging Face cache, so
+the header and the memory pipeline show the model's layers and weights. The
+server keeps no token counters, so the throughput panel says
+`throughput n/a` rather than drawing zeros.
+
 ---
 
 ## Command-line options
@@ -1550,119 +1670,4 @@ playback speed. Tokens come from the cumulative `session_decoded` /
 `session_prefilled` columns, spread evenly within each logged second (the
 log's resolution); each request's start, first token, end and token counts
 come from its `requests` row. A request still running when the dashboard
-quit has no row and is rebuilt from the busy samples instead. So the rates
-are the logged ones at one-second grain, and a TTFT or duration lands within
-a poll (0.2 s) of the logged figure.
-
-**What a replay cannot show.** The log keeps rates, context fill, request
-rows and GPU utilisation, VRAM, power and temperatures. It does not keep
-expert routing, speculative acceptance, host counters (disk, RAM, PCIe,
-memory controller), clocks, fans, power limits or the model's shape and
-placement, so the layers, experts, speculative and memory-pipeline panels
-say `not in log` rather than drawing a stand-in. The GPU cards show the
-logged utilisation, power draw, VRAM and temperatures: with no power limit
-logged the power gauge stays empty and the power history scales to itself,
-the VRAM bar is not split into weights and KV, and a model's own VRAM reads
-`—`. The GPU histories advance once per logged second rather than per poll,
-so they cover five times the span they do live. Concurrent requests on one
-model replay as one at a time: the newest request is followed, as a
-single-slot poller would.
-
-GPU energy is integrated from the logged power draw on the logged clock, so
-the energy row reads as it would have live. Alerts are off during a replay —
-a logged slow patch is history, and there are no live cards or servers to
-warn about — and the regression flag, which compares live samples with the
-log, says `not during a replay`.
-
-Nothing is written during a replay — `--log-db` is off, whatever it is set to
-— so the file being played can be the one another dashboard is still
-logging to. `l` and `c` read the replayed file. Opening is quick on a
-full-size log: the tables are appended in time order, so a time is found by
-a binary search over row ids and only the session played is read.
-
----
-
-## Troubleshooting
-
-**"no inference server detected".** The server must be a local process; the
-detector looks for `llama-server`, `ollama`, `vllm`, `sglang`, `exllama`,
-`text-generation` and similar names, or a `--model` / `-m` flag whose argument
-names a weights file, an existing directory or a HuggingFace id. (A bare
-`-m` after an interpreter is a module, not a model, so `python3 -m uvicorn`
-is not mistaken for a server.) Start it, then press `r`.
-
-**A model you are running is missing from the strip.** An engine daemon with
-nothing loaded is hidden whenever a server that is actually serving a model is
-present, and `--max-models` caps the list at 8 by default. Raise the cap, or
-name the process with `--pid`.
-
-**GPU panel says "Driver/library version mismatch".** `nvidia-smi` itself is
-failing: the NVIDIA userspace was upgraded under a running kernel module.
-Reload the modules or reboot. The panel shows whatever `nvidia-smi` prints so
-the cause is visible.
-
-**Fewer GPU fields on a GB10 / DGX Spark (unified-memory) machine.** Nothing is
-broken: the driver exposes no device memory, no fan tachometer and no
-memory-controller counter there. The GPU panel stays on in-process NVML for
-utilisation, power, temperature and clocks; the VRAM bar becomes `UNIFIED` with
-system RAM as the denominator and the SGLang server's own
-`memory.weight_gb + kv_cache_gb + graph_gb` from `/v1/loads` as the fill.
-
-vLLM reports no `/v1/loads`; its fill is the served directory's shard sizes
-plus the `--kv-cache-memory-bytes` pool from its command line, all of which
-vLLM allocates at start-up, and `kv_cache_usage_perc` lights the part of the
-pool that holds tokens. Launched with `--gpu-memory-utilization` instead,
-the fill is that fraction of system RAM, the budget vLLM takes for weights,
-activations, CUDA graphs and KV together, so the segment past the weights is
-all of those rather than KV alone. With neither flag only its weights are
-counted. llama.cpp reports
-neither, so its bar shows zeros. An SGLang server whose key the dashboard does
-not have shows zeros too, and the status line says `HTTP 401` (see
-[API keys and LM Studio](#api-keys-and-lm-studio)). Fan and `VRAM busy %` read
-as absent, not as errors. The two bars show the same pool at different
-units and different scopes: `UNIFIED` is GiB like every VRAM bar and counts
-only what the servers report as model occupancy; the `RAM` row is decimal GB
-(`/ 1e9`) and counts the whole system (`MemTotal − MemAvailable`). The same
-119.6 GiB pool is 128.5 G and 119 GiB to btop. The `b` memory pipeline says the
-same thing in its own labels: the PCIe hop becomes `C2C` reading `n/a` (no
-bandwidth counter exists on a unified part) and the VRAM hop becomes `UNIFIED`
-showing pool fill. Neither absent sensor may decide the bottleneck verdict —
-on a unified part a saturated-looking bus is not reportable, so the verdict
-says "GPU compute bound … no memory-controller or C2C counter exists here".
-The RAM / VRAM stream estimates still work there: SGLang names a HF repo, the
-weights are found in `~/.cache/huggingface/hub`, and the shard headers give the
-same tensor table a GGUF file would (labelled `est`).
-
-**AMD GPU panel is unavailable.** AMD telemetry requires Linux with the
-`amdgpu` driver and readable DRM sysfs/hwmon files under `/sys/class/drm`.
-No ROCm installation or privileged access is required. On other operating
-systems the dashboard continues to use the existing NVIDIA collector.
-
-**AMD APU shows a tiny, nearly-full card.** A BC-250 / Cyan Skillfish or
-Strix Halo APU is not a 512 MiB GPU: that is only the VRAM carve-out the
-driver reports, and the work happens in the GTT heap that spans the shared
-RAM pool. The backend detects the carve-out and draws the sum of both heaps
-as a `UNIFIED` pool — the same vram+gtt sum nvtop shows once libdrm flags
-the part as integrated — and keeps that driver-measured count even when a
-server declares its own occupancy.
-
-**MTP panel says "start llama-server with --metrics".** Exactly that; see
-above.
-
-**Expert panel says "simulated".** The server does not serve `/experts`. Apply
-the patch, rebuild, restart with `--expert-stats`, then press `r`.
-
-**Expert panel says "dense model".** The GGUF has no `expert_count`; there is
-nothing to route.
-
-**Colours look flat.** Your terminal did not advertise truecolor. Run with
-`--color truecolor`, or export `COLORTERM=truecolor`.
-
-**PCIe strip says "PCIe throughput unavailable".** Live PCIe throughput is
-currently NVIDIA-only. The driver may not report it for a particular NVIDIA
-card, and AMD cards still show their link generation and width but not live
-PCIe traffic. The other stages continue to work. Press `r` to retry.
-
-**RAM strip says "no tensor table".** The model path on the server's command
-line could not be opened as a GGUF (remote paths, a non-GGUF engine, or an
-Ollama daemon slot
+quit has no row and is rebuilt from the 

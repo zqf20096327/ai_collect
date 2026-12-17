@@ -7,7 +7,7 @@
 AI coding CLIs fail in three predictable ways when left on autopilot: they ignore passive skill catalogs, cut verification corners when they feel confident, and quietly rewrite what you asked for. VexJoy Agent fixes all three with a front-door router (`/do`), an optional intent-verification gate (`/d`), reusable domain skills, and hard safety hooks.
 
 <!-- Counts here must match the Four Layers table. Both count active components. Verify both: python3 scripts/validate-doc-counts.py -->
-43 skills, 26 pipelines, 49 hooks, 187 scripts. Works across Claude Code (`/do`), Antigravity CLI (`/do`), Codex (`$do`), Factory (`/do`), Reasonix (`/do`), and Hermes. Essays behind the toolkit live at [vexjoy.com](https://vexjoy.com).
+43 skills, 26 pipelines, 48 hooks, 188 scripts. Works across Claude Code (`/do`), Antigravity CLI (`/do`), Codex (`$do`), Factory (`/do`), Reasonix (`/do`), and Hermes. Essays behind the toolkit live at [vexjoy.com](https://vexjoy.com).
 
 ---
 
@@ -35,7 +35,7 @@ You do not need to memorize skill names or slash commands. `/do` reads the live 
 **What `./install.sh` changes on your machine:**
 - Installs skills, hooks, and scripts into `~/.claude/` and every other detected runtime home (`~/.codex/`, `~/.gemini/`, `~/.factory/`, `~/.hermes/`, `~/.reasonix/`, and `~/.cline/` when present). Uses symlinks in a Linux/macOS git checkout (`--copy` is default on Windows) and re-syncs automatically on `git pull` and `SessionStart`.
 - Merges toolkit hook registrations and `env` defaults into `~/.claude/settings.json` (after backing up your existing file), installs `requirements.txt` with `pip`, writes `post-merge` and `pre-commit` git hooks into this checkout, and adds a managed block to `~/.bashrc`.
-- Turns on blocking safety gates across repos: no `git commit` on `main` or `master`, no `git push` or `gh pr create` before `/pr-review` records the commit (except non-fork repos under your configured GitHub account: `VEXJOY_GH_ACCOUNT`, set by `install.sh`), and no `gh pr merge` before CI passes.
+- Turns on blocking safety gates across repos: no `git commit` on `main` or `master`, no `git push` or `gh pr create` before `/pr-review` records the commit (except non-fork repos under your configured GitHub account: `VEXJOY_GH_ACCOUNT`, set by `install.sh`), and no `gh pr merge` before CI passes (except those same repos, where tests run locally and GitHub Actions need not pass).
 
 Full details, opt-outs, and how to disable any gate: [What the installer changes](docs/start-here.md#what-the-installer-changes).
 
@@ -175,7 +175,7 @@ VexJoy Agent handles both software engineering and knowledge work from the same 
 | Goal | Example prompt | What runs under the hood |
 |---|---|---|
 | **Debug & test** | `/do debug this Go test and add a regression check` | `workflow` (systematic debugging) + `programming` + `testing` exit gates |
-| **Ship & review PRs** | `/do review my diff, push, and merge once CI is green` | `review` + `pr-workflow` + `ci-merge-gate` (blocks merge until all checks pass) |
+| **Ship & review PRs** | `/do review my diff, push, and merge once CI is green` | `review` + `pr-workflow` + `ci-merge-gate` (blocks merge until all checks pass, except on your own non-fork repos, where local tests decide) |
 | **Security & infra** | `/do audit this auth change for vulnerabilities` | `security` threat/diff review or `kubernetes` / `deploy` runbooks |
 | **Deep research & docs** | `/do compare Postgres vs SQLite WAL limits with primary sources` | `research` multi-worker protocol with inline citations, gap checks, and PDF/Office-to-Markdown conversion |
 | **Frontend & visual artifacts** | `/do build a clean dashboard / HTML deck for Q3 metrics` | `frontend` visual-craft & anti-slop guidelines, responsive checks, self-contained HTML artifacts |
@@ -201,7 +201,7 @@ VexJoy separates **hard hooks** (code that blocks an action with a non-zero exit
 | Excuse a model tries | What the skill requires instead |
 |---|---|
 | "Code looks correct, skip tests" | Run the test suite and show the output before closing the phase. |
-| "Trivial change, no verification" | Provide concrete execution proof; `ci-merge-gate` still blocks merge until CI passes. |
+| "Trivial change, no verification" | Provide concrete execution proof; `ci-merge-gate` still blocks merge until CI passes outside your own repos. |
 | "Similar to before" | Prove the current case directly. |
 | "User is in a hurry" | Verification protocol overrides time pressure. |
 | "I'm confident" | Show an exit code, not an assertion. |
@@ -216,7 +216,7 @@ VexJoy separates **hard hooks** (code that blocks an action with a non-zero exit
 |---|---|---|---|
 | **Tier 1** | **Claude Code** | `/do`, `/d` | Full parity: all skills, pipelines, 56 Python hook registrations, Jev plugins |
 | **Tier 1** | **Antigravity CLI** | `/do`, `/d` | Full skills + adapted hooks via `hooks/agy-hook-adapter.py` |
-| **Tier 1** | **Codex CLI** | `$do` | Full skills + 47 of 56 hook registrations via native events and `hooks/codex-hook-adapter.py` |
+| **Tier 1** | **Codex CLI** | `$do` | Full skills + 46 of 55 hook registrations via native events and `hooks/codex-hook-adapter.py` |
 | **Tier 2** | **Factory** | `/do` | Skills, droids, and rewritten hooks in `~/.factory/settings.json` |
 | **Tier 2** | **Reasonix** | `/do` | Skills, scripts, and UserPromptSubmit/Stop hooks from `scripts/reasonix-hooks-allowlist.txt` |
 | **Tier 2** | **Hermes** | skills | Skills synced into `~/.hermes/` (no hook surface) |
@@ -225,7 +225,7 @@ VexJoy separates **hard hooks** (code that blocks an action with a non-zero exit
 <details>
 <summary><b>Runtime-specific notes (Codex, Antigravity, Factory, Reasonix)</b></summary>
 
-- **Codex CLI (`~/.codex/`):** Codex v0.144.1+ runs **47 of the 56 hook registrations; 9 are unsupported** (one registration is one hook file on one event, listed in `scripts/codex-hooks-allowlist.txt`). `hooks/codex-hook-adapter.py` converts `apply_patch` into Write/Edit payloads for guards; it cannot intercept `unified_exec`, unmatched MCP tools, or WebSearch, and PreCompact/Stop carry less telemetry than Claude Code. After installing or updating hooks, run `/hooks` inside Codex to review and trust updated command hashes.
+- **Codex CLI (`~/.codex/`):** Codex v0.144.1+ runs **46 of the 55 hook registrations; 9 are unsupported** (one registration is one hook file on one event, listed in `scripts/codex-hooks-allowlist.txt`). `hooks/codex-hook-adapter.py` converts `apply_patch` into Write/Edit payloads for guards; it cannot intercept `unified_exec`, unmatched MCP tools, or WebSearch, and PreCompact/Stop carry less telemetry than Claude Code. After installing or updating hooks, run `/hooks` inside Codex to review and trust updated command hashes.
 - **Antigravity CLI (`~/.gemini/`):** Mirrors skills, hooks, and scripts into `~/.gemini/` and writes `~/.gemini/config/hooks.json` from `scripts/agy-hooks-allowlist.txt`. `hooks/agy-hook-adapter.py` maps Antigravity tool names (`run_command`, `write_file`, `edit_file`, `read_file`) to the Claude names guards expect.
 - **Factory CLI (`~/.factory/`):** Mirrors skills, droids, and hooks with paths rewritten to `~/.factory/`; replaces only the `hooks` key in `~/.factory/settings.json`.
 - **Reasonix (`~/.reasonix/`):** Mirrors skills, scripts, and the non-tool hooks in `scripts/reasonix-hooks-allowlist.txt`. MCP, model, and permissions in `~/.reasonix/config.json` stay user-owned.
@@ -262,8 +262,8 @@ A game built by Claude Code using these skills and pipelines:
 |---|---|---|
 | Agents | 0 | Retired (plans/009): their domain knowledge moved into skill references. Private overlay agents still install from overlays. |
 | Skills | 43 | Domain knowledge and methodology for recurring work: idiom tables, failure mode catalogs, error-to-fix mappings. |
-| Hooks | 49 | Lifecycle checks, context injection, and telemetry. |
-| Scripts | 187 | Repeatable validation, orchestration, and plumbing. |
+| Hooks | 48 | Lifecycle checks, context injection, and telemetry. |
+| Scripts | 188 | Repeatable validation, orchestration, and plumbing. |
 
 Counts reflect active components on disk: agents with a frontmatter `name`, skills not retired with `promoted_to`, hook files registered in `.claude/settings.json`, and Python scripts in `scripts/`.
 

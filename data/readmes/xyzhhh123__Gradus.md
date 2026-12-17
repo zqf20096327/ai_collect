@@ -49,6 +49,36 @@ uv run gradus
 - 🐍 **Codemode** —— 模型写 Python 调用 `tools.*`，只有 `text()` / `return` 的结果进入上下文。
 - 💾 **会话与上下文** —— JSONL 历史、断点恢复、token 预算、自动压缩、会话中途换模型。
 
+## 📊 SWE-bench Verified（22 题子集）
+
+Gradus 使用 DeepSeek V4.1 Flash 在 Modal 上运行了这 22 道题。
+
+- **19/22 (86.36%)** — 官方评测脚本原始结果
+- **22/22 (100%)** — 按[项目评分规则](bench/grade.py)扣除环境影响后
+
+其余 3 道 `requests` 题的 18 项目标测试全部通过。影响评分的 4 项回归测试均因 TLS 证书验证失败而报错，换用官方参考补丁后，同样的测试也未通过。
+
+<details>
+<summary>题目分布（11 个仓库，共 22 题）</summary>
+
+| 上游仓库 | 题数 | PR # | 原始通过数 |
+|---|---:|---|---:|
+| `psf/requests` | 3 | 1724, 1766, 1921 | 0/3 |
+| `pylint-dev/pylint` | 3 | 4604, 4661, 4970 | 3/3 |
+| `pytest-dev/pytest` | 3 | 5262, 10051, 10081 | 3/3 |
+| `django/django` | 2 | 10097, 10880 | 2/2 |
+| `pydata/xarray` | 2 | 2905, 3095 | 2/2 |
+| `scikit-learn/scikit-learn` | 2 | 10297, 10844 | 2/2 |
+| `sphinx-doc/sphinx` | 2 | 10323, 10435 | 2/2 |
+| `sympy/sympy` | 2 | 11618, 12096 | 2/2 |
+| `matplotlib/matplotlib` | 1 | 13989 | 1/1 |
+| `mwaskom/seaborn` | 1 | 3069 | 1/1 |
+| `pallets/flask` | 1 | 5014 | 1/1 |
+
+[完整题单](bench/tasks-all-unique.jsonl)
+
+</details>
+
 ## 🚀 快速开始
 
 ### 💻 运行 CLI

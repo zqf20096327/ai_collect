@@ -14,7 +14,7 @@ Have a project, benchmark result or correction? [Read the submission guide](CONT
 
 ## Contents
 
-- [3D Modeling](#3d-modeling) (598 cases)
+- [3D Modeling](#3d-modeling) (599 cases)
   - [Architecture and real-world reconstruction](#architecture-and-real-world-reconstruction)
   - [Vehicles, products and environments](#vehicles-products-and-environments)
   - [Characters and materials](#characters-and-materials)

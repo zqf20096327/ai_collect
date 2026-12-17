@@ -85,7 +85,7 @@
 </div>
 
 
-> **Safety model (v1.8.0):** Pair Programming Mode gates `exec_command`, `send_input`, keyboard-interactive authentication responses, and sensitive SFTP operations with a non-blocking approval dialog that automatically rejects after two minutes. Authentication response values are never shown in confirmation details. The dialog restores terminal focus to avoid Electron/xterm keyboard and IME issues. Read-only transfer-status tools and emergency `abort_command` remain available without approval. The server binds to `127.0.0.1` unless you change Listen address. Host and Origin checks still reject DNS names. The direct tool API is disabled by default.
+> **Safety model (v1.8.0):** Pair Programming Mode gates `exec_command`, `send_input`, keyboard-interactive authentication responses, and sensitive SFTP operations with a non-blocking approval dialog that automatically rejects after two minutes. Authentication response values are never shown in confirmation details. The dialog restores terminal focus to avoid Electron/xterm keyboard and IME issues. Read-only transfer-status tools and emergency `abort_command` remain available without approval. The server binds to `127.0.0.1` unless you change Listen address. Host and Origin checks reject DNS names that are not listed under Allowed hostnames. The direct tool API is disabled by default.
 
 API key authentication is optional on `127.0.0.1` and is mandatory for `0.0.0.0` or another non-loopback bind address. Keys are generated once, displayed once, and stored as SHA-256 hashes. Configure clients with `Authorization: Bearer <key>`.
 
@@ -175,9 +175,32 @@ npm run build
 
 ## 🔌 Connecting AI Clients
 
-### Streamable HTTP Mode (Cursor / Windsurf / Cline)
+Tabby MCP serves MCP over **Streamable HTTP** at `http://127.0.0.1:3001/mcp`. The endpoint speaks both protocol generations: **2026-07-28** (the current revision: stateless, version and client info on every request) through the official SDK v2, and **2024-11-05 – 2025-11-25** (`initialize` handshake with sessions) for older clients. Each request is routed by the SDK's own classifier, so a client gets the newest revision it supports. **Settings → MCP → Overview** shows the URL and a client configuration to copy. When an API key is required, send `Authorization: Bearer <key>`.
 
-Add to `~/.cursor/mcp.json`:
+Several clients can be connected at the same time: each gets its own session, commands in one terminal run one at a time, and Tabby shows which client is using which terminal.
+
+### Claude Code
+
+```bash
+claude mcp add --transport http tabby http://127.0.0.1:3001/mcp
+# with an API key
+claude mcp add --transport http tabby http://127.0.0.1:3001/mcp --header "Authorization: Bearer <key>"
+```
+
+### Codex CLI
+
+`~/.codex/config.toml`:
+
+```toml
+[mcp_servers.tabby]
+url = "http://127.0.0.1:3001/mcp"
+# with an API key, read from an environment variable:
+# bearer_token_env_var = "TABBY_MCP_API_KEY"
+```
+
+### Cursor / Windsurf / Cline
+
+`~/.cursor/mcp.json` (Windsurf and Cline use the same `mcpServers` shape):
 
 ```json
 {
@@ -190,9 +213,38 @@ Add to `~/.cursor/mcp.json`:
 }
 ```
 
-### STDIO Mode (Claude Desktop / VS Code)
+### VS Code (GitHub Copilot)
 
-For clients that don't support SSE, use the STDIO bridge:
+`.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "tabby": {
+      "type": "http",
+      "url": "http://127.0.0.1:3001/mcp"
+    }
+  }
+}
+```
+
+### Gemini CLI
+
+`~/.gemini/settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "tabby": {
+      "httpUrl": "http://127.0.0.1:3001/mcp"
+    }
+  }
+}
+```
+
+### STDIO bridge (Claude Desktop and other STDIO-only clients)
+
+`scripts/stdio-bridge.js` (included in the npm package) relays STDIO to the server. It needs Node.js.
 
 **Claude Desktop** (`~/Library/Application Support/Claude/claude_desktop_config.json`):
 
@@ -201,36 +253,22 @@ For clients that don't support SSE, use the STDIO bridge:
   "mcpServers": {
     "tabby-mcp-server": {
       "command": "node",
-      "args": ["/path/to/Tabby-MCP/scripts/stdio-bridge.js"]
+      "args": ["/path/to/tabby-mcp-server/scripts/stdio-bridge.js"],
+      "env": { "TABBY_MCP_API_KEY": "<key, only when required>" }
     }
   }
 }
 ```
 
-**VS Code / Other IDEs:**
+Options: `--port 3001`, `--host 127.0.0.1`, `--api-key <key>` (or the `TABBY_MCP_API_KEY` environment variable).
 
-```json
-{
-  "mcp": {
-    "servers": {
-      "tabby-mcp-server": {
-        "type": "stdio",
-        "command": "node",
-        "args": ["scripts/stdio-bridge.js"],
-        "cwd": "/path/to/Tabby-MCP"
-      }
-    }
-  }
-}
-```
-
-> **Note**: STDIO mode requires Node.js installed. The bridge script connects to the SSE server running in Tabby.
+> Client configuration formats change between client versions. If a client does not connect, compare with its current MCP documentation; the server side only needs the URL above.
 
 ### Endpoints
 
 | Endpoint | URL | Protocol |
 |----------|-----|----------|
-| Streamable HTTP | `http://127.0.0.1:3001/mcp` | 2025-03-26 (recommended) |
+| Streamable HTTP | `http://127.0.0.1:3001/mcp` | 2026-07-28 and 2024-11-05 – 2025-11-25 (recommended) |
 | Legacy SSE | `http://127.0.0.1:3001/sse` | 2024-11-05 |
 | Health | `http://127.0.0.1:3001/health` | - |
 | Info | `http://127.0.0.1:3001/info` | - |
@@ -318,23 +356,33 @@ For clients that don't support SSE, use the STDIO bridge:
 
 ## ⚙️ Configuration
 
-| Setting | Description | Default |
-|---------|-------------|---------|
-| Port | MCP server port | 3001 |
-| Listen address | Bind address. `0.0.0.0` exposes every interface for WSL; DNS hostnames stay rejected | 127.0.0.1 |
-| API key authentication | Require `Authorization: Bearer <key>`. Always on for non-loopback binds | false |
-| Start on Boot | Auto-start server | true |
-| Pair Programming | Confirm commands, raw input, and sensitive SFTP operations | true |
-| Confirmation sound | Play the system alert when a confirmation dialog appears in desktop Tabby | false |
-| Confirm SFTP Operations | Apply the approval dialog to sensitive SFTP operations (`send_input` always follows command confirmation) | true |
-| Session Tracking | Use stable UUIDs | true |
-| Background Execution | Run without focus | false |
-| Start restored tabs in the background | Let `exec_command` / `send_input` start a tab restored at launch without switching to it | false |
-| SFTP Enabled | Enable SFTP tools | true |
-| Environment Detection | Expose `get_session_environment` | false |
-| Command execution | Per tab/profile rules for `exec_command`: mode, wrapper template, prompt regex, Enter key, idle time | none (auto) |
-| Abort on exec timeout | Send Ctrl+C to shell-like sessions when `exec_command`'s timeout elapses (raw mode excluded); also applies when the MCP client cancels | false |
-| Direct Tool API | Enable compatibility endpoint `/api/tool/:name` (manual config only) | false |
+Settings → MCP has one tab per topic. Every option keeps the config key it had before 1.10, so upgrading never requires changes.
+
+| Tab | Setting | Description | Default |
+|-----|---------|-------------|---------|
+| Overview | Server | Start, stop, restart; endpoints and a client configuration to copy; connection and SFTP transfer monitors | — |
+| Connection | Port | MCP server port | 3001 |
+| Connection | Listen address | `127.0.0.1`, `0.0.0.0` (every interface, e.g. WSL) or a specific IPv4 address | 127.0.0.1 |
+| Connection | Allowed hostnames | Extra DNS names accepted in `Host` / `Origin` headers, e.g. behind a reverse proxy. Other DNS names stay rejected | empty |
+| Connection | Start server on Tabby launch | Auto-start the server | true |
+| Connection | API key authentication | Require `Authorization: Bearer <key>`. Always on when the listen address is not `127.0.0.1` | false |
+| Approvals | Pair programming mode | Approval prompts for commands, raw input and keyboard-interactive answers | true |
+| Approvals | Ask before sensitive SFTP operations | Apply the prompt to SFTP reads, writes, transfers, deletes, renames and new folders | true |
+| Approvals | Play a sound with each request | System alert when a prompt appears in desktop Tabby | false |
+| Execution | AI activity | Frame, status chip with Stop and tab progress while an AI command runs; markers on terminals AI used (30 s) or opened; Dock badge | on |
+| Execution | Ignore my typing while AI runs a command | Drop keystrokes and pastes in that terminal until the command ends | false |
+| Execution | Run commands in the background | Run without switching tabs | false |
+| Execution | Switch to the terminal that runs a command | Select the target tab when background execution is off | true |
+| Execution | Start restored tabs in the background | Let `exec_command` / `send_input` start a tab restored at launch without switching to it | false |
+| Execution | Abort on exec timeout | Send Ctrl+C to shell-like sessions when `exec_command`'s timeout elapses (raw mode excluded); also applies when the MCP client cancels | false |
+| Execution | Rules per tab | `exec_command` mode, wrapper template, prompt regex, Enter key and idle time per tab title / profile | none (auto) |
+| Execution | Environment detection | Expose `get_session_environment` | false |
+| Execution | Stream capture (beta) | Capture the output stream instead of the screen buffer | false |
+| SFTP | SFTP tools | Enable SFTP tools and their size limits and timeout | true |
+| Advanced | Close idle client sessions after | Release sessions of clients that left without disconnecting; returning clients resume automatically (0 = never) | 10 min |
+| Advanced | Session tracking, timing, logging | Stable UUIDs, session details, polling intervals, log level, log viewer/export | — |
+| Release notes | — | Notes for the installed version, earlier versions and an available update | — |
+| (config file) | Direct Tool API | Compatibility endpoint `/api/tool/:name` (`mcp.directToolApi.enabled`) | false |
 
 Click **Approve** or **Reject** to resolve an approval prompt. Clicking the backdrop or pressing Escape keeps it open until you choose or the two-minute timeout expires.
 
@@ -428,6 +476,19 @@ This project builds upon the work of [tabby-mcp-server](https://github.com/thuan
 ---
 
 ## 📝 Changelog
+
+### v1.10.0 (2026-12-17)
+
+Published to [GitHub](https://github.com/GentlemanHu/Tabby-MCP/releases/tag/v1.10.0) and npm (`tabby-mcp-server@1.10.0`). No setting was renamed or removed; existing configurations keep working.
+
+- Settings → MCP redesigned into tabs: Overview, Connection, Approvals, Execution, SFTP, Advanced and Release notes. Rows use Tabby's own layout and switches; dependent options are dimmed while their parent is off; warnings appear only in risky states.
+- Release notes in settings, in Chinese when Tabby runs in Chinese, including everything between the installed version and an available update. **Check for updates** and **Switch version** (install any published version, e.g. to go back).
+- **Allowed hostnames** for `Host` / `Origin` checks, and exact JSON-RPC ids above 2^53 ([PR #21](https://github.com/GentlemanHu/Tabby-MCP/pull/21), thanks [@Ox0400](https://github.com/Ox0400)). Cancellation and progress tokens with such ids work too, and responses carrying them are no longer truncated.
+- MCP **2026-07-28** (stateless) next to the 2025-era protocol on the same endpoint: 2026-07-28 requests are served by the official SDK v2 (`@modelcontextprotocol/server` 2.5.0), `initialize`-based clients keep their sessions (`@modelcontextprotocol/sdk` 1.32.2). zod 4.
+- Several AI clients can share Tabby ([Issue #22](https://github.com/GentlemanHu/Tabby-MCP/issues/22)): one command at a time per terminal (others wait or get `busy`), a frame and status chip with **Stop** while an AI command runs, markers for terminals AI used or opened, `aiActivity` in `get_session_list`, an optional input lock and a Dock badge.
+- Client sessions no longer pile up: idle sessions are released after 10 minutes and resumed transparently when the client returns, also after a Tabby restart.
+- The overview lists the terminals AI clients are using; click one to switch to it.
+- Client setup for Claude Code, Codex CLI, Cursor, VS Code and Gemini CLI; the STDIO bridge accepts an API key (`--api-key` or `TABBY_MCP_API_KEY`).
 
 ### v1.9.0 (2026-12-09)
 

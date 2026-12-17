@@ -23,7 +23,8 @@ Website and accounts: <https://agent.garrettstimpson.ca>
   account are available in the same chat.
 - **Dashboard chats.** Enable **Import recent web chats on this computer** in account settings to save read-only copies. Open **Dashboard chats** in the sidebar to read them without switching your active chat. Start and reply to dashboard chats on the [dashboard](https://agent.garrettstimpson.ca/chat). Importing stops at sign-out or restart. Existing copies remain.
 - **Tasks.** Give a prompt a schedule and the app runs it for you.
-- **Swarms.** Several agents working one goal together. Swarms need the Max plan.
+- **Swarms.** Several agents working one goal together. Swarms need the Max plan, and only
+  the owner of the computer can start them.
 - **Your account in Settings.** Plan, usage, purchased credits and account settings are read from your
   account and can be changed from the app. Buying credits and changing plan open your billing page in
   the browser.
@@ -43,8 +44,9 @@ desktop window on top of it.
 - **Hosted chat requires an active plan.** Without one, or with the allowance and credits used up, the chat
   stops and says so, and Settings shows where to buy credits or change plan.
 
-Models: `cyber-general-1` is the model every account uses. `cyber-advanced-2` is listed and is given
-by application.
+Models: `cyber-general-1` is the default. In **Settings > Models** you can choose the model for coding,
+thinking and prompting. `cyber-router-2` uses fewer credits. `cyber-advanced-2` is listed and is given by
+application.
 
 ## Install
 
@@ -71,16 +73,16 @@ To carry a portable profile forward on the same computer, extract Agent Garrett 
 
 These scripts install Agent Garrett in your user account. They support Windows x64 and ARM64, Intel and Apple silicon Macs, and Linux x86-64 and ARM64 with glibc 2.35 or newer.
 
-Check the [signed file list](https://github.com/gary23w/agent-garrett/releases/download/v1.1.60/SHA256SUMS-packages-v1.1.60.txt) and its [signature](https://github.com/gary23w/agent-garrett/releases/download/v1.1.60/SHA256SUMS-packages-v1.1.60.txt.asc). Run the Windows installer in PowerShell.
+Check the [signed file list](https://github.com/gary23w/agent-garrett/releases/download/v1.1.62/SHA256SUMS-packages-v1.1.62.txt) and its [signature](https://github.com/gary23w/agent-garrett/releases/download/v1.1.62/SHA256SUMS-packages-v1.1.62.txt.asc). Run the Windows installer in PowerShell.
 
 ```powershell
-irm https://github.com/gary23w/agent-garrett/releases/download/v1.1.60/install.ps1 | iex
+irm https://github.com/gary23w/agent-garrett/releases/download/v1.1.62/install.ps1 | iex
 ```
 
 Run the Mac or Linux installer in a terminal.
 
 ```sh
-curl -fsSL https://github.com/gary23w/agent-garrett/releases/download/v1.1.60/install.sh | GARRETT_VERSION=v1.1.60 sh
+curl -fsSL https://github.com/gary23w/agent-garrett/releases/download/v1.1.62/install.sh | GARRETT_VERSION=v1.1.62 sh
 ```
 
 The installer verifies the downloaded package, adds **Agent Garrett** to your applications and provides a `garrett` command. Run the same script with `GARRETT_UNINSTALL=1` set to remove it. For Linux ARM64 and x64 systems running glibc 2.35–2.38, use a current installer for each new release or the [signed repositories](https://github.com/gary23w/agent-garrett-linux#install) for package manager updates.

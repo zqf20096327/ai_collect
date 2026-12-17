@@ -56,7 +56,7 @@ which document is the authority for what.
 
 The broker speaks to its runners alone, each over its Unix socket, and to a
 guest's agent through the runner's `open`: it dials nothing on the network.
-`hostsided --check-config [PATH]` validates a config, refuses a key the
+`/opt/hostside/hostsided --check-config [PATH]` validates a config, refuses a key the
 broker no longer knows, and starts nothing. Each program's `--check-config`
 reads its own file alone; `hostside-check` (as root) runs the three and then
 reads the three configs together, which is where a grant off the gateway's
@@ -74,10 +74,12 @@ A create boots a guest in about
   privileges before starting Firecracker) and gives each guest and each
   proxy a uid of its own.
 - Docker, to build the guest image and to run the live proof.
-- Rust, stable, with the `x86_64-unknown-linux-musl` target for `hostside-agent`
-  (`rustup target add x86_64-unknown-linux-musl`). The workspace uses edition
-  2021 and pins no minimum version: CI builds with the current stable
-  toolchain, and the tree has been built with 1.94.
+- Rust 1.100.1, through rustup: `rust-toolchain.toml` pins it, and rustup
+  installs it at the first `cargo` in the checkout. Add the
+  `x86_64-unknown-linux-musl` target for `hostside-agent`
+  (`rustup target add x86_64-unknown-linux-musl`). CI, a release and the
+  guest image all build with that one version; the workspace uses edition
+  2021.
 - `image/fetch-kernel.sh` downloads Firecracker's CI kernel 6.18.62 (28 MB)
   from `s3.amazonaws.com`, checked against a SHA-256 pinned in the script,
   and Firecracker v1.18.0 from its GitHub release, checked against the
@@ -92,9 +94,9 @@ What each activity needs:
 
 | activity | needs |
 |---|---|
-| `cargo test --workspace --locked` | Rust stable and a C linker; no KVM, docker or network at run time |
+| `cargo test --workspace --locked` | the pinned Rust (through rustup) and a C linker; no KVM, docker or network at run time |
 | `image/fetch-kernel.sh` | `curl`, `sha256sum`, `sed`, `grep`, `tar`, network access to the two hosts above |
-| `image/build.sh` | docker; cargo with the musl target (it builds `hostside-agent` and three helpers, `git-remote-cap`, `hostside-gateway-relay` and `hostside-pty`, static); `strip`; `taskset`; `git` (it stamps the build with the commit); network access for the docker build, which installs Ubuntu packages and downloads Rust and Node; root inside a container, which docker gives |
+| `image/build.sh` | docker; cargo with the musl target (it builds `hostside-agent` and four helpers, `git-remote-cap`, `hostside-gateway-relay`, `hostside-cap-mcp` and `hostside-pty`, static); `strip`; `taskset`; `git` (it stamps the build with the commit); network access for the docker build, which installs Ubuntu packages and downloads Rust and Node; root inside a container, which docker gives |
 | `scripts/kvm_proof.sh` | the above done first; `/dev/kvm`, cgroups v2; a user who can run docker, who need not be able to open the device (docker's daemon, as root, gives it to the container). The container it starts runs the image `image/build.sh` tagged `sandbox-base:local` (or `HOSTSIDE_IMAGE_TAG`), which holds the Python 3, Git, OpenSSL, curl and e2fsprogs the script needs; the script builds and pulls nothing itself |
 
 ## Build and test
@@ -129,8 +131,9 @@ a client so the refusal past `long_calls_max` does, and a small CPU budget,
 so every `cap` word a client can meet is in it. Between them the files hold
 every refusal code but `broker_internal` and `broker_client_gone` (which no
 client ever receives: it is logged when a client hangs up on a read or while
-a create or resume waits for room), and
-`broker_resume_policy`, reserved and never sent. The files are golden: a run that differs fails, and leaves what it
+a create or resume waits for room), `broker_held`, `broker_protected` and
+`broker_conflict` (which the broker does send, and which no contract file
+shows yet), and `broker_resume_policy`, reserved and never sent. The files are golden: a run that differs fails, and leaves what it
 got in `target/contract-broker-<name>.json`. After an intended change:
 
 ```sh
@@ -353,7 +356,7 @@ every command's full argv, cwd, root or not and env **names**, with its
 outcome; every file transfer's direction, path and size; every profile
 change (widen); the lifecycle (create, stop, resume, delete, extend); and per
 session, the hostnames its proxy granted and refused, with counts. Never
-output, file contents, env values, addresses or bytes; a refused call by
+output, file contents, env values, addresses or tunnel content; a refused call by
 its code alone. It lives in `broker.db` (0600), is never logged and never
 served over `/v1`, and is pruned after `[audit] retention_days` (30). A
 sandbox's own client can read that sandbox's console and its session's
@@ -361,11 +364,23 @@ counts of names and capability calls (`hostside console`, `hostside
 network`), which come from the runner, not from the audit
 ([ADR-0010](docs/decisions/0010-a-sandboxs-own-console-and-network-counts.md)).
 
+HS-111's `audit_connections = true` on `[clients.<name>]` (off by
+default; easy to rename) adds private per-egress-connection start time,
+hostname, port, outcome, byte counts and duration, including failed attempts,
+bounded per session. It records no IP addresses or content. Individual rows
+appear in `hostsided audit --kind connection`; the session row reports whether
+collection was on and flags loss or capping. Rows expire with the audit and
+are never logged, metrics or served to clients. They can be lost on a failure
+or restart; see [SPEC.md](SPEC.md#connection-audit-hs-111) for bounds,
+rollout and loss semantics. Deploy the broker, runner and proxy of this
+version together before turning it on: an older part is never sent what it
+would refuse, and a session an older proxy ran is recorded off and lost.
+
 Two admin commands read it on the host, from the database opened
 read-only, beside the running broker:
 
 ```sh
-sudo /opt/hostside/hostsided audit             # everything kept, newest last
+sudo /opt/hostside/hostsided audit             # audit rows, newest last; connection details require --kind connection
 sudo /opt/hostside/hostsided audit --client mybot --kind command --since 2h
 sudo /opt/hostside/hostsided audit --sandbox sw-mybot-3 --json   # JSON lines, for jq
 sudo -u hostside /opt/hostside/hostsided ps   # sandboxes, running commands, the runner's own list
@@ -420,11 +435,11 @@ status keys and the refusal codes. In short:
   `duration_ms`, `ingress_bytes`, `egress_bytes`) for the session it
   stopped. A persistent sandbox keeps its workspace (its `snapshot`) until
   you delete it (deploy/config.toml drops it after 7 days unused) or until
-  the expiry its create asked for; a non-persistent one is deleted at once.
+  the expiry its create asked for; a non-persistent one is the broker's to delete once its session has ended, usually within seconds of a stop, with no time promised (*Resume* in SPEC.md); it is still listed until then.
 - Every command is the agent's to keep: it runs on when its client hangs up,
   and can be listed, waited on, read and killed by id (`c-<n>`). Attached,
   it streams ND-JSON `{"stream","data"}` lines (one per output frame, never
-  a character split), ending in `{"exit_code","duration_ms"}` or
+  a character split), ending in `{"exit_code","duration_ms","timed_out"}` or
   `{"error"}`. A command that still ran when its `timeout_ms` passed says
   `"timed_out": true` there and on its object, whatever then wrote its end
   (one whose main process had exited, its output held open by a child, has

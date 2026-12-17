@@ -180,40 +180,70 @@ regulatory/quality decisions without independent validation and human review.
 
 ## Quick Start
 
-### 1. Install Dependencies
+### Option 1: 3-minute offline demo
+
+No camera, GPU, or model download is required after the image is built:
+
+```bash
+docker compose -f docker-compose.demo.yml up --build
+```
+
+Open `http://localhost:8000` and sign in with `admin / admin123`. The first
+login forces a password change. The demo includes a synthetic looping video,
+mock inference, the dashboard, and a demo SOP that restarts 3 seconds after
+completion; `/health` reports `degraded/mock`. The demo binding lives inside
+the image and resets when the container is recreated; mount your own
+`SOP_BINDINGS_PATH` for persistent changes.
+
+Reset the demo state with:
+
+```bash
+docker compose -f docker-compose.demo.yml down -v
+```
+
+### Option 2: Docker production or pilot deployment
+
+```bash
+cp .env.example .env
+# Set SOP_INITIAL_ADMIN_PASSWORD and SOP_SECRET_KEY in .env
+docker compose up --build
+```
+
+Production startup fails closed when the initial administrator password is
+missing; it never falls back to demo credentials.
+
+When `SOP_SECRET_KEY` is blank, the process generates an ephemeral signing key,
+so issued JWTs become invalid after restart. Set a stable random value in
+production.
+
+RTSP, HTTP, and local-file deployments do not need `/dev/video0`. For a host USB
+camera, run:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.usb.yml up --build
+```
+
+### Option 3: Local SPA or development mode
 
 ```bash
 # Python dependencies
 pip install -r requirements.txt
 
 # Node.js dependencies
-source ~/.nvm/nvm.sh && nvm use 22
+source ~/.nvm/nvm.sh && nvm use
 cd frontend && npm ci
 ```
 
-### 2. Start Services
-
 ```bash
-# Method 1: SPA mode (recommended, starts everything with one command)
+# SPA mode (recommended, starts everything with one command)
 ./scripts/run_spa.sh
 # → Frontend build → static/ → Backend unified service
 # → Open browser: http://localhost:8000
 
-# Method 2: Development mode (frontend hot reload + backend)
+# Development mode (frontend hot reload + backend)
 ./scripts/run_dev.sh
 # → Backend: http://localhost:8000 + Frontend: http://localhost:5173
-
-# Method 3: Docker deployment
-docker compose up --build
-# → http://localhost:8000
-# → The detector downloads yolo26n.pt on first startup; failures stop startup unless mock is explicitly allowed
 ```
-
-For a fresh Docker Compose deployment, pass `SOP_INITIAL_ADMIN_PASSWORD` into
-the container through a Compose override and set a stable `SOP_SECRET_KEY`;
-the base Compose example intentionally does not hardcode either value.
-
-### 3. Access System
 
 **SPA Mode (recommended):**
 
@@ -484,6 +514,7 @@ Configure via environment variables or `.env` file (prefix `SOP_`):
 | `SOP_CAMERA_DEVICE` | 0 | Local camera index, RTSP/HTTP stream URL, or video file path |
 | `SOP_CAMERA_DEVICES` | "" | Multi-camera sources (comma-separated device indices, stream URLs, or vendor URIs) |
 | `SOP_CAMERA_ENABLED` | true | Set `false` to run API-only without touching camera devices |
+| `SOP_CAMERA_LOOP_FILE` | false | Loop local video files at EOF; only applies to file sources |
 | `SOP_CAMERA_RTSP_TRANSPORT` | "" | RTSP transport: `tcp`, `udp`, or blank for ffmpeg default |
 | `SOP_CAMERA_RTSP_OPEN_TIMEOUT_SECONDS` | 10 | RTSP open/read timeout applied through ffmpeg |
 | `SOP_CAMERA_FPS` | 15 | Capture frame rate |
@@ -495,7 +526,7 @@ Configure via environment variables or `.env` file (prefix `SOP_`):
 | `SOP_MODEL_PATH` | models/yolo26n.pt | YOLO model path |
 | `SOP_CONFIDENCE_THRESHOLD` | 0.5 | Detection confidence threshold |
 | `SOP_INFERENCE_INTERVAL` | 0.5 | Inference interval (seconds) |
-| `SOP_INFERENCE_BACKEND` | torch | Detector runtime: `torch` or `onnx` |
+| `SOP_INFERENCE_BACKEND` | torch | Detector runtime: `torch`, `onnx`, `rknn`, `tensorrt`, or `mock` |
 | `SOP_ONNX_MODEL_PATH` | models/yolo26n.onnx | ONNX detector model path |
 | `SOP_ONNX_CLASS_NAMES_PATH` | "" | Class-name sidecar (defaults to `<model>.names.json`) |
 | `SOP_INFERENCE_PROVIDER` | CPUExecutionProvider | ONNX Runtime provider |
@@ -526,6 +557,8 @@ Configure via environment variables or `.env` file (prefix `SOP_`):
 | `SOP_INITIAL_ADMIN_PASSWORD` | "" | Required on first production startup; user must change it after login |
 | `SOP_ADMIN_RECOVERY_PASSWORD` | "" | Recovery-only password for a legacy default admin; at least 12 characters and not `admin123` |
 | `SOP_DEMO_MODE` | false | Explicit demo mode; only this mode permits the documented demo credentials |
+| `SOP_DEMO_REPEAT_SOP` | false | Restart a completed SOP automatically when in demo mode |
+| `SOP_DEMO_REPEAT_DELAY_SECONDS` | 3 | Delay before replaying a completed demo SOP, in seconds |
 | `SOP_DATABASE_URL` | sqlite:///./sop_monitor.db | SQLAlchemy URL; PostgreSQL uses `postgresql+psycopg://user:pass@host/db` |
 | `SOP_BINDINGS_PATH` | sop_bindings.yaml | Persistent camera/SOP binding file |
 | `SOP_WEBHOOK_URL` | "" | Optional signed event webhook URL |
@@ -844,6 +877,17 @@ fields are documented contracts. See [Plugin SDK](docs/plugin-sdk.md) for the
 interfaces, registration points, and compatibility rules.
 
 ## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+
+- [Fork adaptation guide](docs/fork-adaptation.md)
+- [.NET 8 / C# HTTP and WebSocket integration](docs/integrations/dotnet-http-websocket.md)
+- [Third-party components and model notices](docs/third-party-notices.md)
+- [Adoption metrics and review baseline](docs/operations/adoption-metrics.md)
+- [Share a deployment report](https://github.com/MacTian/AI-SOP/issues/new?template=deployment-feedback.yml)
+- [Report a bug](https://github.com/MacTian/AI-SOP/issues/new?template=bug-report.yml)
+- [Report a security issue privately](SECURITY.md)
+- [Try the offline demo](README.md#option-1-3-minute-offline-demo)
 
 Issues, feature requests, SOP examples, deployment notes, and pull requests are welcome.
 

@@ -36,7 +36,8 @@ pipelines on Kubernetes.
   <a href="#use-the-kelos-console">Set up the Console</a>
 </p>
 
-Kelos supports Claude Code, OpenAI Codex, Google Gemini, OpenCode, Cursor, and
+Kelos supports Claude Code, OpenAI Codex, Google Gemini, OpenCode, Cursor,
+[GitHub Copilot CLI](docs/reference.md#github-copilot-cli), and
 [custom agent images](docs/agent-image-interface.md).
 
 ## Example: a coding task with its environment
@@ -94,8 +95,10 @@ For repeated runs with Codex OAuth credentials, enable
 
 ## Quick Start
 
-You need a Kubernetes 1.28+ cluster with
-[cert-manager](https://cert-manager.io/docs/installation/) installed.
+The default installation requires Kubernetes 1.28+ and
+[cert-manager](https://cert-manager.io/docs/installation/).
+For shared clusters with administrator-managed CRDs, see the
+[namespace-scoped Helm installation](internal/manifests/charts/kelos/README.md#namespace-scoped-installation).
 
 Install the CLI:
 

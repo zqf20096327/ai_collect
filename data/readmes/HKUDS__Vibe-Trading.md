@@ -17,6 +17,11 @@
 </p>
 
 <p align="center">
+  <a href="https://x.com/Warren_Wu1"><img src="https://img.shields.io/badge/Follow%20on%20X-Track%20the%20latest%20progress-000000?style=for-the-badge&amp;logo=x&amp;logoColor=white" alt="Follow on X – Track the latest progress"></a>
+  <a href="https://haozhewu.substack.com"><img src="https://img.shields.io/badge/Substack-Market%20research%20written%20with%20Vibe--Trading-FF6719?style=for-the-badge&amp;logo=substack&amp;logoColor=white" alt="Substack – Market research written with Vibe-Trading"></a>
+</p>
+
+<p align="center">
   <a href="https://www.star-history.com/HKUDS/Vibe-Trading"><img src="https://api.star-history.com/badge?repo=HKUDS/Vibe-Trading&amp;type=trending" height="55" alt="Star History: GitHub Trending"/></a>
   <a href="https://trendshift.io/repositories/25527"><img src="https://trendshift.io/api/badge/trendshift/repositories/25527/daily" height="55" alt="Trendshift: daily ranking"/></a>
   <a href="https://www.star-history.com/HKUDS/Vibe-Trading"><img src="https://api.star-history.com/badge?repo=HKUDS/Vibe-Trading" height="55" alt="Star History: global star ranking"/></a>
@@ -76,18 +81,16 @@
 </p>
 
 ## 📰 News
-- **2026-12-15** 🔄 **Duplex agent architecture and event-driven research** — [Web chat and `vibe-trading duplex`](guides/cli-and-api.md#keep-chatting-during-a-task) decouple conversation from tool execution. A persistent session queue captures mid-run instructions. The agent checks for new input before the next model request and before dispatching tools.
-  - **Background execution and wake-up** — Eligible market data queries, financial statement lookups and backtests move to the background after five seconds by default, or sooner on new input. Results return to the originating session. Idle sessions batch nearby completions into one summary to reduce model calls.
-  - **Cross-process execution and a [unified task inbox](guides/cli-and-api.md#research-task-inbox)** — An independent worker claims jobs from a persistent SQLite queue. The inbox links pending decisions, execution status and backtest reports. [Self-hosting](guides/cli-and-api.md#run-on-a-server-while-the-client-is-offline) on an always-on server lets submitted jobs continue after the client disconnects.
-  - **[Event-driven research](guides/cli-and-api.md#ask-a-question-when-an-event-arrives)** — Rules evaluate period returns, drawdowns or external events. Review is the default, with automatic execution available by opt-in. The agent selects each analysis from prior results. Event deduplication, cooldowns and call budgets limit repeated work.
-  - **[Automations](guides/cli-and-api.md#scheduled-research)** — While the service is online, new paper and shadow accounts settle daily by default. New investment theses receive 1-, 3- and 6-month reviews. Each task shows host availability, last result and next run. Imported research schedules start paused. Automated research and summaries may incur model fees.
-  - **Alpha Zoo and paper trading** — Use [`alpha bench --costs`](guides/research.md#strategy--backtesting) to compare gross and net returns for the factor with the highest in-sample IR. The replay includes slippage, market impact and short borrow fees. In five-minute paper trading, orders for the same symbol now share one volume cap per bar.
-  - **Desk** — All seats and retries within a step share its budget. Use `/desk` in place of the retired `/swarm` command. Archived reports remain available in Desk.
+- **2026-12-17** 📊 **Portfolio, Research Lab and broker checks** — [Compare accounts](guides/portfolio-and-brokers.md#compare-independently-funded-accounts) and ask the Agent why a holding’s weight changed. In [Research Lab](guides/research-lab.md), rerun a backtest with different costs, save the report to its project and track the strategy in Paper. [Broker checks](guides/portfolio-and-brokers.md#inspect-a-broker-profile) show which public data requests succeeded. They grant no live trading permissions.
 
-- **2026-12-14** 🧩 **Build a research team in Desk** — Choose **Build my team** or drag roles onto the canvas, lock steps and save the workflow. An analyst can invite a specialist mid-run for a fresh calculation in one model call. The chair can focus on the final decision while Desk checks the base and stress cases against the same limit. Resume interrupted work from verified results. [Desk preview guide](guides/research.md#desk-workflows)
+- **2026-12-16** 🔔 **Background alerts, report exports and portfolio history** — With the server running, [task notifications](guides/cli-and-api.md#task-notifications) deliver research results and failure alerts via Telegram, Discord or email even after you close the browser. Open the original task from notification history. Filter [Agent, Desk, backtest and portfolio reports](guides/cli-and-api.md#reports-and-exports) and export the selected version. If the source changes, refresh before downloading. Switching broker accounts keeps the previous account’s holdings, value history and reports out of the new view. Older snapshots stay on disk. Use `vibe-trading portfolio recover` to restore one after verifying its sources. [Guided setup](guides/cli-and-api.md#web-ui-settings) starts with the model, then walks you through data sources, brokers and notifications.
+
+- **2026-12-15** 🔄 **Duplex agent architecture and event-driven research** — [Web chat and `vibe-trading duplex`](guides/cli-and-api.md#keep-chatting-during-a-task) accept instructions mid-run. Supported market data queries, financial statement lookups and backtests move to the background after five seconds by default, or sooner on new input. Results return to the chat. Track approvals, progress and reports in the [task inbox](guides/cli-and-api.md#research-task-inbox). Jobs on an [always-on server](guides/cli-and-api.md#run-on-a-server-while-the-client-is-offline) continue when you disconnect. [Returns, drawdowns or external events](guides/cli-and-api.md#ask-a-question-when-an-event-arrives) trigger research with approval by default or automatically if enabled. While the service runs, [automations](guides/cli-and-api.md#scheduled-research) settle new paper and shadow accounts daily by default and review new theses at 1, 3 and 6 months. Imported schedules start paused. Automated research and summaries may incur model fees. [`alpha bench --costs`](guides/research.md#strategy--backtesting) replays the top in-sample IR factor net of slippage, impact and borrow fees. Paper orders share a volume cap per symbol per five-minute bar. `/desk` replaces `/swarm`, preserves reports and shares each step’s budget across seats and retries.
 
 <details>
 <summary>Earlier news</summary>
+
+- **2026-12-14** 🧩 **Build a research team in Desk** — Choose **Build my team** or drag roles onto the canvas, lock steps and save the workflow. An analyst can invite a specialist mid-run for a fresh calculation in one model call. The chair can focus on the final decision while Desk checks the base and stress cases against the same limit. Resume interrupted work from verified results. [Desk preview guide](guides/research.md#desk-workflows)
 
 - **2026-12-13** 📊 **Paper trading and shadow accounts** — Ask the agent to turn your trade journal into a strategy, replay past trades under its rules and backtest it across markets. Start a paper account to see how the strategy performs going forward, or a shadow account to compare it with your own trades as you update the journal. With automatic settlement enabled, routine daily updates use zero model tokens. The agent diagnoses exceptions. No orders go to a broker.
 
@@ -698,20 +701,4 @@ Thank you to everyone who has contributed to Vibe-Trading.
 - @c020627 — the IBKR official read-only MCP seed pointed at `/mcp-public` (#1178)
 - @guestccc — `/api` routes proxied in the Vite dev server (#1319)
 - @Jackzigen — mandate adjustments that enforce narrowing for non-numeric and list fields (#1285)
-- @JaxonHu1024 — Futu HKD valuations preserved in the portfolio (#1228)
-- @laiyierjiangsu — HK-prefixed symbols (`HK.06693` → `06693.HK`) locked in grounding (#1384)
-- @nandofmike — the Brazilian Portuguese (pt-BR) locale (#1327)
-- @P1Piyush — metals treated as metals in the forex backtest: pip size, lot size and spreads (#1226)
-- @sambazhu — per-market data-source priority in Settings and `MARKET_DATA_ORDER_*` (#1231)
-- @SiMinus — `vibe-trading swarm retry` with a resume option (#1194)
-- @sykuang — the IBKR public MCP OAuth flow (#1186)
-- @thisisjun786 — calendar-triggered partial rebalancing (#1277)
-- @wiliao — a run-stall watchdog, a bash tree-kill timeout and a compaction verification ledger (#1169)
-- @youngjincho02-arch — the historical VaR quantile formula fixed in the risk-analysis skill (#1189)
-
-</details>
-
-<details>
-<summary>v0.1.14 cycle contributors</summary>
-
-- @Shizoqua — a 13-PR correctness sweep across nearly every subsystem: groundin
+- @J

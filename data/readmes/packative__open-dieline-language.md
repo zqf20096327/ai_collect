@@ -7,10 +7,10 @@
 
 # Open Dieline Language
 
-**Packaging dielines as text.** Name the panels, the folds and the cuts.
-Get an exact die drawing and a fold that can be checked.
+**Parametric packaging dielines for people and AI agents.** Define panels, folds and cuts.
+Check geometry, preview folding cartons and corrugated boxes, and export DXF.
 
-[![Release](https://img.shields.io/badge/release-0.5-8300ff)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/release-0.6-8300ff)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-Apache--2.0-8300ff)](LICENSE)
 [![Grammar](https://img.shields.io/badge/grammar-LALR(1)-14101f)](grammar/odl.lark)
 [![Schema](https://img.shields.io/badge/output-JSON%20Schema-14101f)](schema/odl-resolved.schema.json)
@@ -44,12 +44,15 @@ write, compare and review.
 | Material | A note | Caliper, grain and allowances, usable in expressions |
 | Mistakes | Found on the sample table | `require`, `check` and geometry rules, with error codes |
 | Review | Overlay two drawings | A text diff |
-| Written by an AI model | Thousands of coordinates | About 30 lines, against a grammar a decoder can enforce |
+
+[ODL-Bench](benchmarks/README.md) compares ten designs at ten sizes each. Complete ODL source used
+61% fewer tokens than the reference DXF export with `o200k_base`. Compact SVG was smaller than
+both for flat geometry. The benchmark includes a separate model test for parameter edits.
 
 ## A dieline in 30 lines
 
 ```odl
-odl 0.5
+odl 0.6
 
 design sleeve "Open-ended sleeve" {
   param L: length = 90mm in 30mm..300mm "Inner length"
@@ -125,10 +128,14 @@ does those itself.
 
 ## Quick start
 
-Check the syntax of a program:
+[Package](https://pypi.org/project/open-dieline-language/) · [Release notes](https://github.com/packative/open-dieline-language/releases/latest)
+
+Use `python -m pip install ./validator` instead when working on the language.
+
+Install the latest stable processor. From a repository checkout, check all eleven examples:
 
 ```sh
-pip install ./validator               # or, from the first release on: pip install open-dieline-language
+python -m pip install open-dieline-language
 odl-lang check examples/*.odl
 ```
 
@@ -153,6 +160,8 @@ the common tasks: `make test`, `make check`, `make docs`,
 
 ## ODL Studio
 
+[Open the browser playground](https://opendieline.com/playground/) to edit a design and export DXF locally.
+
 An editor for ODL: the program on the left, the resolved dieline on the right, with a
 toggle for every line kind, the parameters as inputs, diagnostics linked to their line
 and a DXF download.
@@ -168,7 +177,8 @@ See [`studio/README.md`](studio/README.md) for how to use it.
 
 ## For AI agents
 
-ODL is designed to be written by language models.
+[Install the ODL skill or connect the local MCP server](docs/agents/index.md).
+Get a template, check a design, preview tooling and export DXF without an API key.
 
 - The grammar is LALR(1) with no lookahead tricks, so it can drive constrained decoding.
 - [`docs/agents/spec-card.md`](docs/agents/spec-card.md) holds the whole language on one page.

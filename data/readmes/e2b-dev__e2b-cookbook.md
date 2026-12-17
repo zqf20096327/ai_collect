@@ -147,16 +147,16 @@ Read more about E2B on the [E2B website](https://e2b.dev/?utm_source=github&utm_
     </tr>
     <tr>
       <td>Groq</td>
-      <td>Llama 3</td>
+      <td>GPT-OSS 120B</td>
       <td>Code interpreter via function calling</td>
       <td><a href="./examples/groq-code-interpreter-python/groq_code_interpreter.ipynb">Python</a></td>
       <td><a href="./examples/groq-code-interpreter-js">TypeScript</a></td>
     </tr>
     <tr>
       <td rowspan="2">Fireworks AI</td>
-      <td>Qwen2.5-Coder-32B-Instruct</td>
+      <td>Kimi K3</td>
       <td>Code interpreter</td>
-      <td><a href="./examples/fireworks-code-interpreter-python/qwen_code_interpreter.ipynb">Python</a></td>
+      <td><a href="./examples/fireworks-code-interpreter-python/kimi_code_interpreter.ipynb">Python</a></td>
       <td>-</td>
     </tr>
     <tr>
@@ -230,6 +230,12 @@ Read more about E2B on the [E2B website](https://e2b.dev/?utm_source=github&utm_
       <td>-</td>
     </tr>
     <tr>
+      <td>Strands Agents</td>
+      <td>Data analyst agent whose Python, shell, and file tools run in E2B</td>
+      <td><a href="./examples/strands-agents-python">Python</a></td>
+      <td>-</td>
+    </tr>
+    <tr>
       <td>DSPy RLMs</td>
       <td>Remote CPython and SQLite with host-side sub-model tools</td>
       <td><a href="./examples/dspy-rlms-python">Python</a></td>
@@ -239,6 +245,12 @@ Read more about E2B on the [E2B website](https://e2b.dev/?utm_source=github&utm_
       <td>CrewAI</td>
       <td>CrewAI agent with sandboxed Python execution</td>
       <td><a href="./examples/crewai-python">Python</a></td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/ag2ai/ag2">AG2</a></td>
+      <td>AG2 bug-fixer agent that runs and fixes a failing test suite in a sandbox</td>
+      <td><a href="./examples/ag2-bug-fixer-python">Python</a></td>
       <td>-</td>
     </tr>
     <tr>
@@ -411,7 +423,7 @@ Read more about E2B on the [E2B website](https://e2b.dev/?utm_source=github&utm_
 
 **Example use cases**
 
-- Upload dataset and analyze it with Llama 3.3 - [Python](./examples/upload-dataset-code-interpreter)
+- Upload dataset and analyze it with GPT-OSS 120B on Groq - [Python](./examples/upload-dataset-code-interpreter)
 - Scrape Airbnb and analyze data with Claude Opus 5 and Firecrawl - [TypeScript](./examples/firecrawl-scrape-and-analyze-airbnb-data)
 - Visualize website topics with Claude Sonnet 5 and Firecrawl - [Python](./examples/claude-visualize-website-topics)
 - Next.js app with LLM + Code Interpreter and streaming - [TypeScript](./examples/nextjs-code-interpreter)
@@ -426,6 +438,7 @@ Read more about E2B on the [E2B website](https://e2b.dev/?utm_source=github&utm_
 - Run Claude Code, OpenCode and Codex workers under NVIDIA OpenShell: keys stay outside the sandboxes, nothing else is reachable, and fixes are graded offline - [TypeScript](./examples/openshell-coding-agents-js)
 - Warm an E2B sandbox and rerun tests after adding a local regression case - [Python](./examples/crabbox-e2b-python)
 - Teach Hermes an incident-triage playbook and reuse it in a fresh session - [Python](./examples/hermes-incident-playbook-python)
+- Watch Claude Code with Rein runtime security: every prompt, command and file read in Rein's Execution Feed - [TypeScript](./examples/rein-claude-code-security-js)
 - Run a personal agent (OpenClaw) under NVIDIA OpenShell: the key stays outside the sandbox, hosts are allowed read-only while it runs, and every denial is recorded - [TypeScript](./examples/openshell-openclaw-js)
 
 ## Running the examples as a test suite

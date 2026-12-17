@@ -84,6 +84,8 @@ curl -fsSL https://raw.githubusercontent.com/linuztx/alter-zero/main/install.sh 
 
 It picks the build for your machine, verifies its SHA-256 against the checksum published with the release, installs `alter-zero` into `~/.local/bin` with `az` beside it as a shorter name, and tells you if that directory is not on your `PATH`. If another program already answers to `az`, such as the Azure CLI, the script leaves it alone.
 
+![Installing Alter Zero on Linux and launching it with `az`](assets/alter-zero-install.gif)
+
 On Windows, run this in PowerShell:
 
 ```powershell
@@ -259,7 +261,7 @@ Save its key with `/login` (this one is read from `GROQ_API_KEY`), then choose a
 ### Give the agent the right tools
 
 - **Subagents.** Delegate focused work to agents with their own context, model, and tool access. Built-in `general-purpose`, `explore` and `fork` agents are editable (a `fork` starts from a copy of the conversation, so a one-line prompt is enough), and you can open a running agent's session to chat, send follow-up work, or stop it — while the main agent does the same by each agent's id: checks its progress, sends a finished agent a follow-up with its context intact, or stops it.
-- **Skills.** Add reusable `SKILL.md` folders, mention one with `$`, or browse them with `/skills`. Built-in `skill-creator` helps you write your own; `web-search` searches the web through Exa, Parallel, Tavily and Jina Reader with no key; `jina-reader` reads public webpages and PDFs through Jina Reader; `yt-dlp` guides media downloads with the separately installed CLI; `alter-zero` answers questions about Alter Zero itself from its docs and drafts bug reports for you to check and submit.
+- **Skills.** Add reusable `SKILL.md` folders, mention one with `$`, or browse them with `/skills`. Built-in `skill-creator` helps you write your own; `web-search` searches the web and reads pages through Keenable with no key, with Exa, Parallel, Tavily and Jina Reader as fallbacks; `jina-reader` reads public webpages and PDFs through Jina Reader; `yt-dlp` guides media downloads with the separately installed CLI; `alter-zero` answers questions about Alter Zero itself from its docs and drafts bug reports for you to check and submit.
 - **Public tunnels.** The built-in `flaredantic` skill guides you through exposing a local service via Cloudflare, Microsoft Dev Tunnels, or Serveo using the separately installed `flare` CLI. A tunnel makes the service publicly reachable; review what you expose.
 - **Image generation.** Signed in with ChatGPT, any model can make and edit images through the built-in `imagegen` tool and skill, ported from Codex, on your ChatGPT plan. See [image generation](docs/tools/imagegen.md).
 - **MCP servers.** Connect tools over stdio, HTTP, or SSE, including remote servers with OAuth. Manage connections with `/mcp` or `az mcp`.
@@ -295,6 +297,7 @@ The essentials are always one keystroke away: `/` opens commands, and `?` in an 
 | `/copy` | Copy the last response to the clipboard |
 | `/export` | Copy or save the conversation as plain text |
 | `/diff` | Review staged, unstaged, and untracked Git changes in a full-screen viewer |
+| `/goal` | [Set or inspect a goal](docs/guides/everyday-use.md#set-a-goal). Type a space to choose clear, edit, pause or resume |
 | `/init` | Create an `AGENTS.md` contributor guide |
 | `/compact` | Summarise the conversation to free up context |
 | `/context` | See what fills the context window: tokens per category, the free space and the cache hit rate |

@@ -179,7 +179,7 @@ The four installed, compatible coding tools are selected automatically; Presidio
 <details>
 <summary>Install and verify the Super tools</summary>
 
-RTK (latest stable `1.3.0`, externally managed):
+RTK (latest stable `1.4.0`, externally managed):
 
 ```bash
 brew install rtk
@@ -187,9 +187,9 @@ brew install rtk
 rtk_dir="$(mktemp -d)"
 trap 'rm -rf "$rtk_dir"' EXIT
 curl -fsSLo "$rtk_dir/checksums.txt" \
-  https://github.com/rtk-ai/rtk/releases/download/v1.3.0/checksums.txt
+  https://github.com/rtk-ai/rtk/releases/download/v1.4.0/checksums.txt
 curl -fsSLo "$rtk_dir/rtk-x86_64-unknown-linux-musl.tar.gz" \
-  https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-x86_64-unknown-linux-musl.tar.gz
+  https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-x86_64-unknown-linux-musl.tar.gz
 (cd "$rtk_dir" && grep '  rtk-x86_64-unknown-linux-musl.tar.gz$' checksums.txt | sha256sum --check)
 tar -xzf "$rtk_dir/rtk-x86_64-unknown-linux-musl.tar.gz" -C "$rtk_dir"
 install -m 0755 "$rtk_dir/rtk" "$HOME/.local/bin/rtk"
@@ -201,7 +201,7 @@ prodex doctor --install
 
 The full RTK distribution includes a BUSL-1.1 engine; the separately published
 `rtk-oss` edition is Apache-2.0-only. Choose the distribution deliberately.
-Use the matching archive and checksum row from the official v1.3.0 release on
+Use the matching archive and checksum row from the official v1.4.0 release on
 other architectures. Finish any process using the old executable before an
 explicit upgrade; Prodex never replaces RTK during startup.
 
@@ -1032,7 +1032,7 @@ By default, Prodex:
 - injects a temporary `prodex-local` Codex provider
 - appends `/v1` when the URL has no path
 - disables non-function native tools that local servers commonly reject
-- advertises a conservative 16k local context window
+- checks the selected model's context window and image support at launch
 - skips quota/proxy routing for that launch
 
 Check local server reachability with:
@@ -1053,7 +1053,7 @@ Override it with `--model`:
 prodex super --url http://127.0.0.1:8131 --model local/qwen
 ```
 
-Use `--context-window` and `--auto-compact-token-limit` if your local server is configured with a larger context window.
+With `--url` and `--model`, Prodex reads the matching entry in `/v1/models` and scales the auto-compaction threshold to the reported window. If the server omits the window, Prodex keeps the 16,384-token window and 14,000-token threshold. To [set both limits manually](./LOCAL.md#context-window-and-auto-compaction), pass `--context-window` and `--auto-compact-token-limit`.
 
 The `offrail-27b` and `bonsai-2-27b` aliases from the gaming-GPU launcher use an automatic Chat Completions tool adapter, with `medium` reasoning by default. Explicit model and context choices are preserved. See [the Offrail/Bonsai profile](./LOCAL.md#offrail--bonsai-gaming-gpu-launcher) for the complete command.
 

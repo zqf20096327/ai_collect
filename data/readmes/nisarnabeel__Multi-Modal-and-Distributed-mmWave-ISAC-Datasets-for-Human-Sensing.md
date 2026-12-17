@@ -6,7 +6,7 @@ A PyTorch framework for training and evaluating deep learning models on mmWave I
 
 ![Dataset overview](https://github.com/user-attachments/assets/e848e512-4d0c-451b-b28e-bb54a9ada3d8)
 
-📄 [IEEE Access Paper](https://ieeexplore.ieee.org/document/11511681) · 📦 [Download Dataset (IEEE DataPort)](https://ieee-dataport.org/documents/mmhsense-multi-modal-and-distributed-mmwave-isac-datasets-human-sensing)
+📄 [IEEE Access Paper](https://ieeexplore.ieee.org/document/11511681) · 📦 [Download Dataset (Zenodo)](https://doi.org/10.5281/zenodo.25297076) · 📦 [Download Dataset (IEEE DataPort)](https://ieee-dataport.org/documents/mmhsense-multi-modal-and-distributed-mmwave-isac-datasets-human-sensing)
 
 ---
 

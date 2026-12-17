@@ -322,6 +322,14 @@ therefore:
 - `bench/`: frozen, hash-checked benchmark and quality gates
 - `media/`: header image and speed and quality charts (chart HTML sources, PNG/JPEG outputs)
 - `CHANGELOG.md`: release notes with measured numbers
+- `LICENSE`: MIT
+
+## License
+
+The files in this repo are released under the [MIT License](LICENSE). The model,
+the drafters, vLLM, Hibana and the container image are downloaded separately and
+keep their own licenses, as do the short vLLM excerpts (Apache-2.0) that
+`tools/apply_dflash2_taps.py` matches and patches.
 
 ## Follow along
 

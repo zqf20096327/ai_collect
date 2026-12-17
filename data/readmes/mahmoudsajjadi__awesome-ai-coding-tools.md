@@ -26,6 +26,8 @@
 Catalog metadata is not independent testing. Free clients may have inference costs. Memory calculations are estimates, not measured performance. [Methodology](https://mahmoudsajjadi.github.io/awesome-ai-coding-tools/growth/methodology.html).
 
 If the guide saved you time, [star it on GitHub](https://github.com/mahmoudsajjadi/awesome-ai-coding-tools) to keep it handy, or [contribute a correction](CONTRIBUTING.md).
+
+**Research & Collaboration:** This catalog and dataset are part of [**CodeAI Atlas: An Open Dataset and Framework for AI Coding Agents**](https://www.preprints.org/manuscript/202612.1778) (Preprints.org, Dec 2026). Contributors who submit PRs, hardware measurements, or verified evidence and want to collaborate on the broader research project (including potential co-authorship for substantial contributions) are welcome to reach out via an issue or PR.
 <!-- growth-v2:end -->
 
 
@@ -188,6 +190,7 @@ Use these questions to narrow down the right tool for your setup:
 - [MulmoTerminal](https://github.com/receptron/mulmoterminal) — Browser-based terminal grid running parallel coding agent sessions with dedicated git worktrees per cell, backed by tmux.
 - [Orca](https://github.com/stablyai/orca) — Autonomous development environment built to orchestrate and execute a fleet of parallel coding agents.
 - [Orkas](https://github.com/Orkas-AI/Orkas) — Local-first desktop AI workforce coordinating specialist agents and external coding CLIs (Claude Code, Codex, OpenCode) with custom model endpoints.
+- [Otdano](https://otdano.ru/?utm_source=github_mahmoud_ai_coding_tools&utm_medium=directory&utm_campaign=dec_icp1) — Web workspace and local daemon CLI (`otdano`) that coordinates teams of local AI coding agents (Claude Code, Codex, Gemini CLI, OpenCode) across a shared task board, role-based review stages, and scheduled autopilots ([CLI docs](https://otdano.ru/docs/cli?utm_source=github_mahmoud_ai_coding_tools&utm_medium=directory&utm_campaign=dec_icp1), [Claude Code team workflow](https://otdano.ru/usecases/claude-code-komanda?utm_source=github_mahmoud_ai_coding_tools&utm_medium=directory&utm_campaign=dec_icp1)). Local-model support depends on the connected CLI agent; closed source, Russian UI, free BYO local agent connection with optional paid cloud agents.
 - [Paradev](https://github.com/ParadevAI/Paradev) — Open-source (MIT) parallel coding agent orchestrator for running multiple agents concurrently.
 - [ProPR](https://propr.dev/) — Self-hosted web control plane (Apache-2.0) that runs coding agents in parallel with Docker and Git worktree isolation and turns GitHub issues into reviewable pull requests; the free core uses models supported by your configured agent, not a bundled local model.
 - [ruflo](https://github.com/ruvnet/ruflo) — Open-source (MIT) multi-agent swarm orchestration harness with adaptive memory, vector RAG, and native Claude Code / Codex integration.

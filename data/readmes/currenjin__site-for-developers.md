@@ -250,6 +250,7 @@
     - [AssetFeed <sub>EN, F, $</sub>](https://assetfeed.com/models) - 텍스트 임베딩·리랭킹 모델, OCR 모델, 영어 AI 작성 텍스트 탐지기를 API 키 하나로 호출하는 REST API. 임베딩은 OpenAI 호환 형식. 탐지는 영어 50단어 이상만 지원하며 결과는 추정치. 계정과 API 키 필요, 무료 계정은 월 100 크레딧. 제작자 기여.
     - [Free LLM API Hub <sub>EN, F</sub>](https://freellmapihub.com/) - 무료 티어·체험 크레딧을 제공하는 LLM/AI 모델 API 제공사를 정리한 데이터셋. 무료로 쓸 LLM API를 고를 때 한도·카드 필요 여부·상업적 이용 조건을 비교하는 데 사용. 각 항목에 확인일과 제공사 공식 문서 링크가 있음. 인증 없는 JSON API·CSV·llms.txt로 제공되며 계정·API 키 불필요. 데이터와 MCP 서버는 MIT(GitHub 저장소), 웹사이트 코드는 비공개이며 동의한 경우 Google Analytics 사용. 제작자 기여.
     - [Atlara <sub>EN, $</sub>](https://atlara.ai/) - DeepSeek·GLM·Qwen 등 오픈 모델과 Claude·GPT·Gemini를 API 키 하나로 호출하는 호스팅 OpenAI 호환 API(`https://api.atlara.ai/v1`). 계정·API 키 필요, 토큰 단위 과금. API 요청은 Atlara로 전송되며 모델에 따라 제3자 제공사에 전달될 수 있음. 데이터 처리 정책은 사용 전 atlara.ai/privacy에서 확인. 제작자 기여.
+    - [QCode <sub>KR, EN, $</sub>](https://qcode.cc/ko) - Claude Code·Codex CLI·Gemini CLI·Cursor·Cline·Antigravity 같은 AI 코딩 도구에서 Base URL과 API 키만 바꿔 Claude·GPT 등 여러 모델을 호출하는 독립 API 서비스. Anthropic·OpenAI·Google과 제휴하지 않은 제3자가 운영하며, 키 하나로 Anthropic Messages와 OpenAI 호환 프로토콜을 지원. 계정과 선불 결제가 필요하고 무료 플랜은 없음(개인 구독 30일 $9부터, 7일 종량 팩 $4부터). 가격은 한국어 요금 페이지(qcode.cc/ko/models, qcode.cc/ko/pay-as-you-go)에서 확인. 요청은 QCode를 거쳐 상위 모델 제공사로 전송됨. 리셀러용 화이트라벨 프로그램(reseller.qcode.cc) 별도. 제작자 기여.
 
   - <span id="ai-agent">에이전트 & 프레임워크</span>
     - [LangChain <sub>F, O</sub>](https://www.langchain.com) - LLM 애플리케이션 개발 프레임워크
@@ -270,6 +271,7 @@
     - [PrivateGPT <sub>F, O</sub>](https://github.com/imartinez/privateGPT) - 로컬 환경에서 문서와 상호작용할 수 있는 프라이버시 중심의 AI 솔루션
     - [NoctHost LLM 메모리 계산기 <sub>EN, F</sub>](https://nocthost.com/tools/llm-memory-calculator) - Ollama 모델을 실행하기 전에 양자화 방식과 컨텍스트 길이에 따라 필요한 VRAM·RAM을 계산하는 브라우저 도구. 가중치와 KV 캐시를 나눠 보여주고 `ollama run` 명령을 제공함. 계정 불필요, 입력값은 서버로 전송되지 않음. 결과 아래에 NoctHost 클라우드 서버 가격이 함께 표시됨. 제작자 기여.
     - [quantized.uk VRAM 계산기 <sub>EN, F</sub>](https://quantized.uk/tools/vram-calc/) - 로컬 LLM을 실행하기 전에 공개된 GGUF 파일 크기, 하이브리드 어텐션·슬라이딩 윈도우 KV 캐시(f16, q8_0, q4_0), MoE 전문가 오프로드, 멀티 GPU 분할을 반영해 VRAM을 추정하고 4K~128K 컨텍스트별 변화를 보여주는 브라우저 도구. 계정 불필요. 영어·중국어(간체) UI, 제작자 기여.
+    - [Knovum <sub>EN, F, O</sub>](https://github.com/madebyzan/knovum) - 노트·PDF·스캔 문서·녹음을 한 캔버스에 모으고 전사·OCR·검색을 기기에서 수행하는 macOS·Windows용 오픈소스(MIT) 지식 작업 공간. 검색 결과는 출처 페이지·문단·녹음 시점으로 되돌아감. 질문 답변에는 사용자가 직접 설정한 모델이 필요하며, 로컬 Ollama를 쓰면 자료가 기기에 남고 클라우드 제공자를 쓰면 해당 질문에 필요한 구절만 전송됨. 계정 불필요, 모델 제공자 비용은 별도. 릴리스 빌드는 기본적으로 하루 1회 익명 시작 이벤트를 보내며 설정의 About에서 끌 수 있음. macOS 14+와 Windows 10 2004+ x64만 지원하고 Linux 빌드는 없음. 제작자 기여.
 
   - <span id="agent-management">코딩 에이전트 관리 도구</span>
     - [YYLO <sub>EN, F, O</sub>](https://www.yylo.dev) - 코딩 에이전트를 명령줄에서 조율하고 작업별 브랜치·워크트리와 머지 큐를 관리하는 도구
@@ -626,7 +628,7 @@
     - [내도메인.한국](https://xn--220b31d95hq8o.xn--3e0b707e) - 무료 한국 도메인 발급
     - [Fast.com <sub>F</sub>](https://fast.com/ko/) - 넷플릭스에서 제공하는 인터넷 속도 측정기 (브라우저)
     - [ZoneBI <sub>KR, EN, F, $</sub>](https://zonebi.com/ko/) - 도메인 만료·DNS·SSL 인증서·사이트 가동·메일 설정(SPF·DKIM·DMARC)·Spamhaus 블랙리스트를 외부에서 점검하고 고칠 점을 알려주는 모니터링 서비스. 첫 화면의 간이 진단은 계정 없이 사용 가능하고, 감시 등록은 계정(이메일) 필요. 무료 플랜은 카드 없이 도메인 3개·5분 간격 점검, 유료 플랜은 더 많은 도메인, 더 짧은 점검 간격, SMS 알림을 제공. 데이터는 일본의 서버에 저장됨. 제작자 기여
-    - [12happy <sub>EN, F, $</sub>](https://www.12hpy.com/) - 웹사이트·API·TCP 포트·도메인의 가동 상태를 뉴욕·암스테르담·텔아비브에서 점검하고, 장애는 다른 위치에서 한 번 더 확인한 뒤 이메일·Slack·Microsoft Teams·Discord·Telegram·모바일 앱 푸시로 알리는 업타임 모니터링·상태 페이지 서비스. 감시 등록은 계정 필요. 무료 플랜은 카드 없이 모니터 50개·5분 간격·상태 페이지 1개. 제작자 기여
+    - [12happy <sub>EN, F, $</sub>](https://www.12hpy.com/) - 웹사이트·API·TCP 포트·도메인의 가동 상태를 뉴욕·암스테르담·텔아비브에서 점검하고, 장애는 다른 위치에서 한 번 더 확인한 뒤 이메일·Slack·Microsoft Teams·Discord·Telegram·모바일 앱 푸시로 알리는 업타임 모니터링·상태 페이지 서비스. 감시 등록은 계정 필요. 무료 플랜은 카드 없이 모니터 50개·5분 간격·상태 페이지 1개. 감시 등록 없이 한 번만 확인할 때는 [Website Down Checker](https://www.12hpy.com/tools/website-down-checker)에서 계정 없이 세 위치의 상태 코드·응답 시간을 바로 볼 수 있음. 제작자 기여
 
   - <span id="git-tool">Git</span>
     - [Gitmoji](https://gitmoji.dev) - 깃 커밋 이모지 모음
@@ -730,6 +732,7 @@
       - [MacMD Viewer <sub>EN, $</sub>](https://macmdviewer.com) - README·문서·코딩 에이전트가 작성한 계획 파일 같은 로컬 Markdown 파일을 읽기 위한 macOS 14 이상용 읽기 전용 뷰어. Finder 빠른 보기(Quick Look), Mermaid 다이어그램, 코드 구문 강조, 파일 변경 시 자동 새로고침, PDF 내보내기 지원. 편집 기능은 없으며 19.99달러 일회성 구매
 
   - <span id="other-tool">Other</span>
+    - [EnvBridge <sub>EN, F, O</sub>](https://github.com/uniqueopensource/envbridge#quick-start) - Colab, Kaggle, Jupyter, VS Code 사이에서 저장된 Python 노트북을 옮길 때 셀을 실행하지 않고 새 노트북과 셀별 변경 보고서를 만드는 도구. 데이터셋은 따로 옮기고 동적으로 계산되는 경로는 직접 확인해야 함. 제작자 기여
     - [TTSMaker](https://ttsmaker.com/ko) - 음성 UI 프로토타입이나 테스트용 음성 자료 제작에 활용할 수 있는 텍스트 음성 변환 도구. 음성별 이용 조건 확인 필요
     - [URL Encode and Decode](https://www.urlencoder.org/) - URL 인코딩·디코딩을 확인하는 개발 보조 도구
     - [Benchvale URL Encoder <sub>EN, F</sub>](https://benchvale.com/dev/url-encode) - 입력한 텍스트를 브라우저 안에서 퍼센트 인코딩·디코딩하고, encodeURI, encodeURIComponent, 폼 인코딩(application/x-www-form-urlencoded) 세 결과를 나란히 보여주는 도구. 입력 텍스트는 서버로 전송되지 않으며, 사이트 방문 통계에 Google Analytics 4를 사용

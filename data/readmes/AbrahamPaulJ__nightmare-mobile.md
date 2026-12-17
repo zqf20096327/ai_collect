@@ -33,8 +33,8 @@ touch. No server, no account, no cloud.
 - **A real node graph, made for fingers**: ComfyUI's nodes and wires, with a one-step Default view when you just
   want a picture. Every result reopens as the flow that made it.
 - **Your own models**: a CivitAI FLUX.2, Z-Image, Qwen Image, Krea 2, Anima or MOSS-Image fine-tune
-  (`.safetensors` or GGUF) runs as it is, with no conversion. Search and download LoRAs from CivitAI and
-  Hugging Face inside the app, or install [Mr.J's](https://huggingface.co/Mr-J-369) ([Fancy AI](https://github.com/Mr-J-369/Fancy-Ai)) phone builds from their own tab.
+  (`.safetensors` or GGUF) runs as it is, with no conversion. Search and download checkpoints from CivitAI, and LoRAs
+  from CivitAI and Hugging Face, inside the app, or install [Mr.J's](https://huggingface.co/Mr-J-369) ([Fancy AI](https://github.com/Mr-J-369/Fancy-Ai)) phone builds from their own tab.
 - **The desktop toolbox**: inpaint and outpaint, tap to select (Segment Anything), ControlNet, IP-Adapter,
   LoRAs, hires fix, Fix faces and hands (ADetailer), editing by instruction (FLUX.2 Klein, Qwen Image,
   Fibo 2.0), background removal (RMBG 3.0), upscalers, seed, setting and prompt sweeps as grids, and A1111 `parameters` in every saved PNG.
@@ -64,8 +64,8 @@ is public in [`backend-patches/`](backend-patches/):
   in flash attention (a 5 s Wan clip renders 8.6 % faster from that alone), threaded copies.
 - **DiT models below the flagships**: the engine runs on the 8 Gen 2 and the 8s chips, and every Snapdragon gets
   FLUX.2 Klein and NitroFusion 2 on the Adreno GPU, in pieces small enough that the screen keeps responding. On
-  the 8s Gen 3 and 8s Gen 4 the NPU's matrix unit turned out to return wrong results on every model, so those
-  chips run with it off.
+  the 8s Gen 3 and 8s Gen 4 the NPU's matrix unit turned out to return wrong results on every model in 16-bit, so
+  those chips use its 8-bit mode instead; it is checked at every start, and if that is wrong too they run with it off.
 - **Drop-in fine-tunes**: a CivitAI DiT checkpoint imports as it is; int8, fp8, ConvRot and mxfp8 files, and 16-bit
   MOSS-Image and Anima ones, become Q8_0 on the phone, and a self-made GGUF the engine cannot read is repaired on import.
 - **LoRA, ControlNet and IP-Adapter chosen per render** on SD 1.5 and SDXL, on an NPU whose models are compiled

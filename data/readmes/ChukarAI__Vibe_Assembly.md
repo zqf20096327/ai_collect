@@ -9,16 +9,18 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-3B82F6?style=flat-square)](LICENSE)
 
 
-**v2.7.0 - a production-hardened, pure-Rust multi-agent coding workspace closing the ChukarAI ecosystem triangle: Vibe Local zero-cost inference (127.0.0.1:20129) and LAN Pocket Workers (UDP :20131) are discovered, merged into the Liquid Glass model menu, and driven directly when the router is offline, with live tok/s and backend telemetry. Computer Use Phases 1–2 add a native Win32 click-through yellow cursor overlay with Per-Monitor v2 DPI mapping, eased motion, pre-click ring, click squash, fading ribbon trail, reduced-motion support, zero-idle redraws, and an `Esc` kill-switch. Phases 3–4 (v2.7.0) add the cross-platform action protocol and fail-closed safety policy core in `va-harness` — dry-run only: no mouse or keyboard input injection exists yet (live `SendInput` is planned for v2.8.0).**
+**v2.9.0 - the harness release: Vibe Assembly learns to spend weak models well — model-aware task sizing and harness weight by coder strength tier, a live dependency graph that makes deterministic decisions (blast radius, test selection, ranked repomap), atomic multi-file steps, a fixed-fixture eval with prompt-byte accounting, and a recovery stack hardened against every live failure shape found since v2.8.0 (format budget, strict envelopes, tolerant extraction, transport-retry budget, sandbox-probed gate execution, timeout-adaptive retry for slow upstreams). The agent binary (`vibe-assembly-agent`, MCP-first) still ships alongside the human desktop GUI and CLI under one shared version. Pure Rust, zero new dependencies. Computer Use remains dry-run only: no mouse or keyboard input injection exists yet.**
 
 Vibe Assembly lets small, focused agents build and maintain large software
 projects without exhausting a single chat context. Roles communicate through a
 regulated `.ai/` contract, and every edit passes through a deterministic,
 hash-anchored execution harness.
 
-**Current status:** 486 tests passing, clippy clean with `-D warnings`, all
-release binaries build. GitHub Actions runs the full workspace on Windows and
-the core/harness/CLI/agent crates on headless Linux. There is no browser runtime,
+**Current status:** 929 tests in the workspace (927 passing locally; the 2
+failures are the pre-existing sandbox UDP-discovery tests, where UDP loopback
+is unavailable), clippy clean with `-D warnings`, all release binaries
+build. GitHub Actions runs the full workspace on Windows and the
+core/harness/CLI/agent crates on headless Linux. There is no browser runtime,
 webview, or Node/npm toolchain.
 
 ## The problem
@@ -159,6 +161,35 @@ the nav blade — which expands into a full ring with a percentage label on
 hover — shows the used window at a glance. Router `daily-free` and
 `free` combos appear first as Daily Free with honest `$0` chain labels.
 
+The conversation header carries an **Agent | Chat** switch. Agent mode is
+the proven surface: sends run tasks, edit, and verify. **Chat mode (beta)**
+is a read-only conversation surface — ask, explore, plan; nothing is
+changed. Conversations persist locally as JSONL under `.ai/chats/` (next
+to the agent runs), so the rail list survives a relaunch and selecting a
+conversation continues it. Each reply states its measured model, latency,
+and prompt bytes when a model call produced it. **Turn into task** hands
+the conversation to Agent mode as a bounded summary prefilled in the
+composer for review — nothing runs until you send it. The CLI mirrors the
+store: `chat list`, `chat show <id>`, `chat handoff <id>`, and
+`chat --continue <id>`. Chat mode stays labelled beta until its Windows
+visual verdict lands.
+
+**Sync bundle (beta).** `sync export <file>` writes one portable JSONL
+bundle (`.va-sync.jsonl`) carrying your conversations, run metadata, and a
+workspace manifest (paths, sizes, SHA-256 hashes — no file contents unless
+you pass `--include-contents`; secret-denied paths like `.env` are never
+included and are named in the export report). Move the file to another
+device by any channel and `sync import <file>` merges it append-only:
+new conversations and runs are added, existing ones gain only what they
+lack, conflicts are stated and the local copy always wins, and importing
+the same bundle twice changes nothing. `sync inspect <file>` verifies a
+bundle's schema and checksums without importing. Workspace files are
+written only when the bundle carries contents *and* you pass
+`--apply-contents`, and only to paths that do not exist yet. Live
+transport (Vibe Grid) and the phone counterpart (Vibe Chat) are pending,
+so sync is labelled beta; the bundle format is the contract both sides
+will speak.
+
 The rail also carries **Workspaces**: named project containers, each bound to
 one or more source folders with a colour from an eight-colour palette, created
 from the New Workspace sheet (name, folders, colour, optional file index).
@@ -223,7 +254,7 @@ are capped at 60 fps and idle state burns zero frames. Windows reduced-motion pr
 
 This phase is **visual-only**. It contains no `SendInput`, mouse synthesis, or
 keyboard synthesis. The Phase 3–4 protocol and safety foundation ships in
-v2.7.0 (next section, dry-run only); live input injection and the Phase 5
+the next section (dry-run only); live input injection and the Phase 5
 screenshot transcript stream are not implemented yet.
 
 ### Computer Use action protocol & safety core (Phases 3–4, dry-run only)
@@ -276,7 +307,7 @@ A plan is either a bare array of actions, or an object with `target`,
 Verdicts are `allowed`, `needs_approval`, `takeover_required`, or `denied`.
 The same dry-run is exposed to other agents as the read-only MCP tool
 `vibe_assembly_computer_use_dry_run`. Live OS input injection (`SendInput`)
-and a Win32 capture driver remain planned for v2.8.0.
+and a Win32 capture driver remain planned for a future release.
 
 ### Paper & Ink editor workbench
 
@@ -466,13 +497,23 @@ Common environment variables:
 
 | Variable | Purpose |
 |---|---|
-| `VIBE_ROUTER_HOST` / `VIBE_ROUTER_PORT` | Router address (default `127.0.0.1:20128`) |
+| `VIBE_ROUTER_URL` | Router base URL, e.g. `http://127.0.0.1:20130` (optional `/v1` base prefix; `http` only). Moves every Router call — assignment, models, and chat completions |
+| `VIBE_ROUTER_HOST` / `VIBE_ROUTER_PORT` | Router address (default `127.0.0.1:20128`); each overrides the matching part of `VIBE_ROUTER_URL` |
 | `VIBE_ROUTER_PATH` | Assignment endpoint path (default `/v1/assignment`, public; falls back to the admin-guarded `/api/assignment` and `/v1/models`) |
 | `VIBE_ROUTER_CHAT_PATH` | Chat completions path (default `/v1/chat/completions`) |
+| `VIBE_ROUTER_MODELS_TIMEOUT_MS` | Timeout for the `GET /v1/models` catalogue fetch, whole milliseconds `100..=30000` (default `900`); raise it for a slow or non-local Router. `--models-timeout-ms` on `agent doctor` / `agent models` (and MCP `models_timeout_ms`) wins over it |
 | `VIBE_ROUTER_TOKEN` / `VIBE_ROUTER_BEARER` / `NINEROUTER_API_KEY` | Router bearer credentials (environment-first) |
 | `VIBE_ROUTER_API_KEY` / `VIBE_ROUTER_KEY` | Router API-key credentials (environment-first) |
 | `VIBE_MODE` / `VIBE_LANG` / `VIBE_MODEL` | Initial desktop selectors (CLI and TUI use flags) |
 | `VIBE_ASSEMBLY_PROFILE` | Force `auto`, `vps`, `portable`, or `workstation` |
+
+Router endpoint variables resolve as one endpoint (ADR-057):
+`VIBE_ROUTER_URL` is the base, the component variables override
+individual parts, and anything unset keeps the `127.0.0.1:20128`
+default. A set-but-malformed value (bad port, `https://` URL, a
+`host:port` in `VIBE_ROUTER_HOST`, …) refuses the run with
+`invalid_router_endpoint` before any call — it never silently falls
+back to the default Router. An empty value counts as unset.
 
 Model resolution order: pinned `--model`, per-mode override
 (`.ai/models/<mode>.txt` or `.ai/model_<mode>.txt`), live router assignment,
@@ -493,15 +534,28 @@ deterministic and independent; `--judge-model` is reported for audit and display
   shape; the sender IP wins over unresolvable hostnames). Announced workers
   are then enriched through their own `GET /v1/models`; no replies is a
   normal empty result.
-- `up` probes both nodes, spawns `vibe-local serve` from sibling release
-  paths when offline, and reports LAN workers in human and `--json` output;
-  `doctor` checks the local node informationally; `models` and
-  `run --auto-combo` merge zero-cost local models when the router is offline.
-- Liquid Glass merges router, local, and LAN catalogues without duplicates,
-  badges local models (`Vulkan` / `CUDA` / `CPU` / `LAN`, `$0 / local`), and
-  routes composer turns directly to the node's `/v1/chat/completions` when
-  the router is offline. After a local turn the Session drawer and status
-  strip show live tok/s, the backend, and `$0.00` spend.
+- Detection never adds a provider silently (ADR-113): a detected node is
+  *offered* — desktop model menu, `doctor --accept-local` /
+  `--decline-local` / `--reset-local-offer` (human + agent CLI, MCP
+  `local_offer`) — and the answer persists in `.ai/local_node.json`
+  (decline remembered across restarts; only an explicit reset re-offers;
+  no node at all is informational, never an error). Only after accept do
+  local/LAN models join the pool, `models`, `run --auto-combo`, and the
+  desktop catalogue. `up` still probes both nodes and spawns
+  `vibe-local serve` from sibling release paths when offline.
+- The role map can target the accepted node: `"model": "local:<model-id>"`
+  (fallbacks may mix Router and local candidates), validated against the
+  node's live catalogue, priced $0, with the tier stated honestly from
+  model identity (`weak · 1.7B in model id`; unknown size is Weak,
+  fail-closed). All-local runs need no Router at all.
+- Liquid Glass merges router, local, and LAN catalogues without duplicates
+  (after accept), badges local models (`Vulkan` / `CUDA` / `CPU` / `LAN`,
+  `$0 / local · <stated tier>`), shows a health badge in the status bar
+  (`Vibe Local · 3 ms · <model>`; doctor prints the same health line),
+  and routes composer turns directly to the node's
+  `/v1/chat/completions` when the router is offline. After a local turn
+  the Session drawer and status strip show live tok/s, the backend, and
+  `$0.00` spend.
 
 | Variable | Purpose |
 |---|---|
@@ -520,7 +574,7 @@ agent commands as its whole surface, no `agent` prefix (the binary IS the
 agent surface) — reusing the same va-core/va-harness as the human desktop/CLI,
 so the two cannot drift. The human CLI still exposes the same surface as the
 `agent` group (`vibe-assembly agent ...`) and `vibe-assembly mcp`, thin
-delegations into the agent crate. One shared version: v2.8.0 ships the human
+delegations into the agent crate. One shared version: v2.9.0 ships the human
 desktop and the agent binary as separate release assets under the same tag
 (`vibe-assembly-agent-windows-x64.exe` / `vibe-assembly-agent-linux-x64`).
 (ADR-023, ADR-024, ADR-025, ADR-026; the dogfooding critique is
@@ -530,7 +584,7 @@ desktop and the agent binary as separate release assets under the same tag
 put it on `PATH`, and check it answers:
 
 ```bash
-vibe-assembly-agent --version   # vibe-assembly-agent 2.7.1 (or later)
+vibe-assembly-agent --version   # vibe-assembly-agent 2.9.0 (or later)
 ```
 
 **Bootstrap a workspace.** The readiness probe is `up --json`; a fresh
@@ -641,17 +695,30 @@ vibe-assembly-agent logs run-9f2c41ab77        # the run's event log
 vibe-assembly-agent resume run-9f2c41ab77      # continue an interrupted/cancelled/failed run
 vibe-assembly-agent cancel run-9f2c41ab77      # stop a running run
 vibe-assembly-agent runs summary run-9f2c41ab77  # compact digest: what happened, what failed, what is left open
+vibe-assembly-agent runs diff run-9f2c41ab77     # bounded unified diff of what the run changed
+vibe-assembly-agent doctor --probe               # prove each role model answers, not just that it is advertised
 ```
 
 The result carries `status` (`ok` | `stagnation` | `error` |
 `router_unreachable` | `refused` | `cancelled`), `mode`, `run_id`, `models_used`, `steps`, `patches`,
 `error_kind` (`role_external` when a step needed an external role's model, `router_unreachable`, `cost_exceeded`, `scope_denied`, …),
 `verifications`, `judge_rejections`, `cost_micros`, `duration_ms`,
-`files_touched`, `estimated_cost_micros` + `cost_estimate_basis` (0 only when
+`files_touched`, a typed `stop_reason` (resume-vs-stop without parsing error
+text), `estimated_cost_micros` + `cost_estimate_basis` (0 only when
 every model is free or the run is offline-mock; otherwise `null` — unknown,
 never invented), and `answer` / `error`. Exit codes: 0 ok, 3 stagnation,
 1 anything else. The session is persisted to `.ai/session.jsonl`, so the
 run is a durable artifact, not just stdout.
+
+**Recovery, not death.** A run cannot finish `ok` unless the language's
+canonical check and test commands pass on the final file state, and the Boss
+then reviews completeness against the TASK before `Done`. Along the way the
+harness gives a failing model bounded second chances — one JSON repair,
+truncation recovery for cut-off giant patches, empty-action / false-abort /
+malformed-read re-prompts, and a refusal fallback that walks the role's
+fallback chain — while per-role `max_tokens`, a per-call timeout knob, and a
+budget downgrade at 80% of the cost cap bound the run. Past runs teach the
+next plan through a run-experience section in the Boss prompt.
 
 The same surface exists as MCP tools over stdio (`vibe-assembly-agent` with
 no args, or `vibe-assembly mcp`):
@@ -803,13 +870,14 @@ cargo build --release
 ```
 
 GitHub Actions runs the full workspace on Windows (with unlimited Bash stack)
-and excludes Windows-targeted GPUI on Linux, where `va-core`, `va-harness`, and
-`va-cli` are checked and tested headlessly. On Windows with limited resources,
+and excludes Windows-targeted GPUI on Linux, where `va-core`, `va-harness`,
+`va-cli`, and `va-agent` are checked and tested headlessly. On Windows with limited resources,
 append `-j 2` to Cargo commands.
 
-Current workspace: **486 tests passing**, clippy clean, all release binaries
-built. GitHub Actions verifies the Windows workspace and the headless Linux
-core/harness/CLI crates. The live HTTP planner is tested against a local mock
+Current workspace: **929 tests (927 passing locally; 2 pre-existing sandbox
+UDP-discovery failures)**, clippy clean, all release binaries built. GitHub
+Actions verifies the Windows workspace and the headless Linux
+core/harness/CLI/agent crates. The live HTTP planner is tested against a local mock
 OpenAI-compatible TCP server; unit tests cover compaction, think-trace eviction,
 observation slicing, repeated anchors, read-only enforcement, stagnation
 escalation, language detection, `EXPERIENCE.md` round-tripping, desktop CLI

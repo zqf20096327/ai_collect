@@ -62,6 +62,7 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 - [Paperclip](https://github.com/paperclipai/paperclip) — Open-source, self-hosted control plane for running teams of AI agents like a company. Node.js server and React UI with a mixed human/agent org chart, goal-linked tasks, heartbeat scheduling, per-agent budgets, and approval gates. Bring your own agents (OpenClaw, Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Pi, Hermes). 95K+ stars, MIT.
 - [QM](https://github.com/yc-software/qm) — Y Combinator's open-source multiplayer agent harness for companies. Personal and shared scopes, Slack + web UI, org-level policy/security posture, shared skills, crons, and durable sandboxes. Pluggable coding loops (Pi, OpenCode, Codex, Claude Code). MIT.
 - [Raven](https://github.com/EverMind-AI/Raven) — Harness of harnesses: plans tasks as DAGs and delegates them to built-in and third-party agents.
+- [RocketRide](https://github.com/rocketride-org/rocketride-server) — Open source AI meta-harness for companies and pro-builders building durable AI agents at production scale.
 - [Ruflo](https://github.com/ruvnet/ruflo) — Agent orchestration platform optimized for Claude. Features self-learning swarms, distributed intelligence, RAG integration, and native Claude Code/Codex integration. Formerly claude-flow.
 - [Seira](https://github.com/seira-bot/seira) — Open-source desktop app that runs Claude Code, Codex, Gemini and other AI engines as one team of bots, with approval before risky steps.
 - [Semantic Kernel](https://github.com/microsoft/semantic-kernel) — Microsoft's SDK for AI orchestration. Plugins, planners, and memory.
@@ -195,6 +196,7 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 
 
 ### Agent Skills & Tools
+- [a7S Builder](https://github.com/A7s-AI/a7s-builder) — Wish-driven, agent-native SaaS starter and `START.md` playbook enabling coding agents to build and deploy full-stack AI products on Cloudflare Workers. MIT.
 - [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) — Addy Osmani's production-grade engineering skills for coding agents, mapped to the development lifecycle through 9 slash commands (`/spec`, `/plan`, `/build`, `/test`, `/review`, `/ship`). Skills also auto-activate by task; installs into 70+ agents via the open skills CLI. MIT.
 - [AlphaSift](https://github.com/ZhuLinsen/alphasift) — Multi-market quantitative stock screener CLI and 14-tool read-only MCP server with no-lookahead walk-forward / T+N pattern verification. Apache-2.0.
 - [CocoIndex Code](https://github.com/cocoindex-io/cocoindex-code) — AST-based semantic code search CLI for coding agents, with tree-sitter chunking, incremental re-indexing, local or cloud embeddings, and a skill and MCP server. Apache-2.0.
@@ -223,6 +225,7 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 - [PlaceCall](https://github.com/voygr-tech/placecall) — Agent skill and MCP server that phones US businesses and returns the outcome and transcript.
 - [ponytail](https://github.com/DietrichGebert/ponytail) — Agent skill that pushes coding agents toward the smallest working solution instead of over-building. Installs as a plugin or rules file across 20 agents (Claude Code, Cursor, Codex, and more). Benchmarked against a no-skill baseline on real agentic sessions: ~54% less code and ~22% fewer tokens with every safety guard intact. MIT.
 - [PowerSkills](https://github.com/aloth/PowerSkills) — PowerShell automation toolkit for AI agents. Structured JSON control over Windows — Outlook, Edge browser, desktop, and system operations.
+- [QuantDinger](https://github.com/OpenByteInc/QuantDinger) — MCP server and CLI for comparing Python strategy backtests and inspecting the settings behind each run on a self-hosted instance.
 - [re_gent](https://github.com/regent-vcs/re_gent) — Version control purpose-built for AI coding agent activity. Auto-captures every agent turn (Claude Code, Codex, OpenCode) as an inspectable step, with `rgt log`, `rgt blame`, and `rgt show` for auditable, prompt-level history alongside your existing git workflow.
 - [sandbaseai/sandbase-harness](https://github.com/sandbaseai/sandbase-harness) — Self-hosted agent runtime with MCP tools, sandboxed execution, sessions, approvals, audit trails, and replay.
 - [Screenpipe](https://github.com/screenpipe/screenpipe) — Local computer history that gives AI agents searchable screen and audio context.
@@ -264,6 +267,7 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 - [Langfuse](https://github.com/langfuse/langfuse) — Open-source LLM observability. Traces, evals, prompt management.
 - [LangSmith](https://smith.langchain.com/) — LangChain's debugging and monitoring platform.
 - [OrcaReplay](https://github.com/Continuum-AI-Corp/OrcaReplay) — Records a coding-agent run below the harness and replays it offline byte-for-byte, or forks it from a checkpoint onto another model.
+- [traceroot](https://github.com/traceroot-ai/traceroot) — Open-source platform that traces agent runs, checks production traces with LLM-judge detectors, and groups repeated failures into signals.
 
 ### Data Extraction
 - [Crawl4AI](https://github.com/unclecode/crawl4ai) — Open-source LLM-friendly web crawler. High-performance async crawling.

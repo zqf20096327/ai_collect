@@ -10,9 +10,11 @@
 </p>
 
 <p align="center">
-  <a href="docs/media/crewbase-intro.mp4"><img src="docs/media/crewbase-intro.gif" width="860" alt="Crewbase: a crew of agents in a channel with handover, a streamed reply, an approval, schedules, the shared library, plugins and dark mode"></a>
+  <a href="docs/media/crewbase-intro.mp4"><img src="docs/media/crewbase-intro.gif" width="860" alt="Three agents investigate a search bug. The user switches Kai from DeepSeek Flash via magpie to the local Codex CLI, sends the task, reviews the diff, runs tests over SSH and approves the push."></a>
   <br>
-  <sub><a href="docs/media/crewbase-intro.mp4">▶ Watch the 70-second intro (MP4)</a></sub>
+  <b><a href="https://raw.githubusercontent.com/hedeqiang/crewbase/main/docs/media/crewbase-intro.mp4">Download the 45-second demo</a></b> · MP4 · 1080p
+  <br>
+  <sub>Follow a search bug from handoff to push approval. English and Chinese captions · Sample project data</sub>
 </p>
 
 <p align="center">
@@ -130,7 +132,7 @@ make check          # go vet + race tests
 
 The design documents are written in Chinese; English versions will follow.
 
-- [Product requirements](docs/01-product-requirements.md) · [UX design](docs/03-ux-design.md) · [Open tasks](TODO.md)
+- [Project map and acceptance checks](docs/project-guide.md) · [Product requirements](docs/01-product-requirements.md) · [UX design](docs/03-ux-design.md) · [Open tasks](TODO.md)
 - [Architecture](docs/04-architecture.md) · [Plugin system](docs/05-plugin-system.md) · [Security model](docs/06-security-model.md)
 - [Desktop app](docs/desktop.md) · [Deployment](docs/deploy.md) · [Releasing](docs/release.md)
 - Features: [Previews](docs/previews.md) · [Computer use](docs/computer-use.md) · [Open Agent Docs](docs/agentdocs.md) · [Open Artifact](docs/open-artifact.md)

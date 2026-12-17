@@ -264,7 +264,7 @@ For clients that support stdio only, configure the client to launch the server w
 
 ## Available Tools
 
-The server exposes 39 tools across 11 functional groups.
+The server exposes 46 tools (45 data tools plus `get_api_docs`) across 11 functional groups.
 
 ### Search & Discovery
 
@@ -273,12 +273,17 @@ The server exposes 39 tools across 11 functional groups.
 | `get_search` | Cross-asset search for stocks, ETFs, and mutual funds. Powers ticker autocomplete and discovery flows. |
 | `get_search_lite` | Lightweight cross-asset search with a focused field set: core identification, current pricing, and key performance metrics. |
 | `get_market_index` | Search ~39,000 global market indices with latest close, daily change, 52-week range, and one-year return. |
+| `get_sec_filings_cik` | Look up the SEC CIK, official name, tickers, and EDGAR link for a filer by name, ticker, or CIK. |
 
 ### Price Data & Exchange Rates
 
 | Tool | Description |
 |------|-------------|
 | `get_market_price` | Current market price snapshot: pre-market, regular, and post-market session prices for US-listed assets, plus the latest traded price. |
+| `get_us_stocks_quotes` | Best bid and ask prices and sizes for US stocks and ETFs over the last 24 hours. |
+| `get_us_stocks_trades` | Individual trades with price, size, and initiating side when available for US stocks and ETFs over the last 24 hours. |
+| `get_us_stocks_ohlcv` | 1-second, 1-minute, and 1-hour OHLCV candles for US stocks and ETFs over the last 24 hours. |
+| `get_us_stocks_ohlcv_history` | Historical 1-second, 1-minute, 1-hour, and daily OHLCV candles for US stocks and ETFs from 2023-03-28. |
 | `get_histories` | Historical time-series: prices, dividends, splits, and capital gains with configurable date range and interval. |
 | `get_histories_currencies` | Historical forex exchange rates (OHLC) for currency pairs with configurable date range and interval. |
 
@@ -296,6 +301,7 @@ The server exposes 39 tools across 11 functional groups.
 |------|-------------|
 | `get_news` | Latest news and press releases with headlines, descriptions, related tickers, and provider info. |
 | `get_sec_filings_events` | SEC filing events: filing dates, form types (10-K, 8-K, ...), document metadata, and source URLs. |
+| `get_sec_filings_current_reports` | Item text and exhibit descriptions from one SEC Form 8-K or 8-K/A filing. |
 | `get_events_tickers` | Past and upcoming corporate events: earnings (EPS estimate/actual/surprise) and IPOs. |
 | `get_market_calendars` | Macroeconomic release calendar: indicator releases by country with actual, prior, and originally reported values. |
 
@@ -318,12 +324,15 @@ The server exposes 39 tools across 11 functional groups.
 | `get_holders_insiders` | Insider transaction records: actions, roles, and reported positions. |
 | `get_holders_insiders_transactions` | Detailed insider transactions with share counts, values, and filer identity. |
 | `get_sec_filings_insider_transactions` | Record-level SEC Form 4 / 4/A data for one filing: insider transactions and holdings, transaction codes, ownership after the transaction, footnotes. |
+| `get_sec_filings_institutional_holdings` | Portfolio positions and underlying filing rows from one investment manager's SEC Form 13F filing. |
+| `get_sec_filings_beneficial_ownership` | Reporting persons, beneficial ownership, and voting and dispositive power from one SEC Schedule 13D or 13G filing. |
 
 ### Financial Statements & Valuation
 
 | Tool | Description |
 |------|-------------|
 | `get_financials_income_statement` | Detailed Income Statement: revenue, expenses, net income (annual/quarterly/trailing). |
+| `get_sec_filings_revenue_segments` | Revenue and operating income by product, operating segment, and region from one SEC Form 10-K or 10-Q filing. |
 | `get_financials_balance_sheet` | Balance Sheet: financial position and capital structure snapshot. |
 | `get_financials_cash_flow` | Cash Flow Statement: operating, investing, and financing cash flows. |
 | `get_financials_valuation_measures` | Valuation Measures: P/E, EV/EBITDA, P/B, and related metrics. |
@@ -337,21 +346,13 @@ The server exposes 39 tools across 11 functional groups.
 | `get_statistics_risks` | Risk-adjusted performance metrics (Alpha, Beta, Sharpe, Treynor, R-squared) across 3y/5y/10y horizons. |
 | `get_statistics_annual_returns` | Historical annual total returns by calendar year with quarterly breakdowns. |
 
-### Options Data
-
-| Tool | Description |
-|------|-------------|
-| `get_options_expirations` | Available option expiration dates for an underlying symbol. |
-| `get_options_chain` | Full option chain for a given expiration: calls and puts with pricing, bid/ask, volume, open interest, and implied volatility. |
-| `get_options_contracts` | Single option contract snapshot: pricing, bid/ask, volume, open interest, implied volatility, moneyness, and Greeks. |
-
 ### ETF & Fund Holdings
 
 | Tool | Description |
 |------|-------------|
 | `get_holdings_general` | Portfolio composition and holdings-level aggregates: asset allocation, sector exposure. |
 | `get_holdings_top_holdings` | Top holdings list with ticker, name, and weight as % of total net assets. |
-| `get_holdings_history_dates` | Available historical holdings reporting dates for an ETF. Use before `get_holdings_history`. |
+| `get_holdings_history_dates` | Available reporting dates for one ETF, returned as `history_date` (YYYY-MM-DD). |
 | `get_holdings_history` | Full ETF holdings composition (shares, weight, market value) on a historical reporting date. |
 
 ### Macroeconomic Data
@@ -359,6 +360,14 @@ The server exposes 39 tools across 11 functional groups.
 | Tool | Description |
 |------|-------------|
 | `get_macro_economics` | Annual country-level macroeconomic indicators (GDP, inflation, rates, trade, government finances). Source: OECD. |
+
+### API Documentation
+
+| Tool | Description |
+|------|-------------|
+| `get_api_docs` | FinImpulse API documentation from [developers.finimpulse.com](https://developers.finimpulse.com) as markdown: units (fraction vs percent), field meanings, request parameters. Lists all documented pages with the tool that calls each one when called without an endpoint. Does not use API quota or a token. |
+
+Units vary by endpoint. For example, `dividend_yield` is a fraction in `get_summary` and a percent in `get_metrics`. When an endpoint has a "Units and Formats" section, successful responses include a note with the endpoint, the `get_api_docs` parameters and a link to that section. Validation errors include a similar reference to the request parameters.
 
 ## Configuration
 

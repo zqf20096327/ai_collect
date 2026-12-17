@@ -200,12 +200,14 @@ method or function module, that is exactly the split you care about.
 | `Step into` (F5) | One step ahead |
 | `Step over` (F6) | One operation ahead |
 | `Step out` (F7) | Leave the current stack level |
+| `Plan` | Read a recording plan from the clipboard — see [Recording plan](#recording-plan) |
 | `Continue` (F8) | To the next break-point or watchpoint |
 | `Forward` / `Backward` | Direction switch. In `Backward` mode F6/F7 disappear, F5 becomes **Step back** and F8 becomes **to the previous stop condition** |
 | `Variables` | Show or hide all variable areas |
 | `Stack` | Show or hide the call stack |
 | `Debug History` | Replay of the recorded run on a call graph — see [Debug History](#debug-history-mermaid). Needs abapMermaid |
 | `Flow` | Program trees and the origin of a value — see [Flow](#flow) |
+| `Stat` | Show timings, read counts, the slowest variable and the executed source. Full counts complete reads of enabled categories. Skip counts unclassified steps without variable reads. |
 | `Search` | Search the recorded history and set watchpoints — see [Search and watchpoints](#search-and-watchpoints). The information icon next to it opens a help page |
 | Globe icon | Opens the documentation links in a browser |
 
@@ -216,17 +218,19 @@ every 10,000 with `Variables history` off. **Stop here** stops at the current li
 
 ## Settings
 
-`Settings` opens a window with one checkbox per switch. A change takes effect at once.
+`Settings` opens a window with one checkbox per switch and two numbers that limit a recording. A change takes effect at once.
 
 | Setting | Meaning | Default |
 |---|---|---|
 | `Visualization` | Follow the execution line by line during long runs | Off |
 | `Stack history` | Record the executed steps. Needed to step backwards | **On** |
-| `Variables history` | Record every variable change. Needed for the search, the derivation from the recording and the trace in the export | **On** |
+| `Variables history` | Record observed variable changes. Needed for the search, the derivation from the recording and the trace in the export | **On** |
 | `Include standard object instances` | Record the attributes of standard SAP object instances too | Off |
 | `Only Z code` | Off: standard SAP code is recorded as well, which is far more data | **On** |
-| `Beta engine` | Re-reads the variables on every step: slower, more precise. The default engine parses the executed statement and refreshes variables only after operations that change values | Off |
+| `Beta engine` | Re-reads the variables on every step: slower, more precise. The default engine reads explicit targets and skips unknown statements. Indirect changes can be missed. Use Beta for a more complete recording | Off |
 | `Script breakpoints` | Stop inside the debugger script itself — for developing Smart Debugger, not for debugging your program | Off |
+| `Stop after steps` | `Continue` (F8) stops after this many recorded steps; press it again to go on. `0`: no limit, only the confirmation question during long runs | 1000 |
+| `Stack depth` | How many calls below the block where you start `Continue`, `Step over` or `Step out` are recorded. `0`: this block only, every call in it runs as F6; `1`: also the routines it calls, with their own calls run as F6. The recording stops when the block ends. Break-points inside a skipped call still stop the program. `Step into` always steps in. Empty: no limit. Needs `Stack history` | 0 |
 
 ---
 
@@ -252,7 +256,7 @@ Functions in the toolbar of the `Variables` tree:
 | Refresh icon | Load or re-read the variables of the current step |
 | `Initials` | Show/hide variables with initial (empty) values |
 | `Locals` | Show/hide local variables |
-| `Globals` | Show/hide global variables |
+| `Globals` | Toggle global variable recording and display (off by default) |
 | `SYST` | Show/hide the `SY` structure (`sy-datum`, `sy-uname`, …) |
 | `CLASS-DATA` | Show/hide static (global) attributes of the active classes |
 | `LDB` | Show/hide Logical Database globals — hidden by default, because in the standard debugger this noise cannot be switched off |
@@ -434,6 +438,39 @@ to 40 characters. Other values are cut at 200 characters. Every cut is marked in
 
 The text contains source code and business data. Check it before you send it anywhere.
 
+### Recording plan
+
+Find a cause with several small recordings instead of one large one. Nothing but the clipboard is needed.
+
+1. Stop at the block to analyse, start the script and press **Continue**. With `Stack depth` 0 only this
+   block is recorded; its calls run in one go. When the block ends, press **Copy TXT**, **Copy JSON** or
+   **To buffer** and give the text to the assistant. The text explains the plan to it.
+2. The assistant names the cause, or answers with a plan for the next recording. Copy the plan.
+3. Start the scenario again, stop at the same block, start the script, press **Plan**, then **Continue**.
+
+```text
+smd-plan/1
+depth 0
+steps 3000
+skip ZCL_ORDER=====================CM003 120 | lo_log->write( ls_item ).
+deep ZCL_ORDER=====================CM003 450 1 | ls_price = lo_calc->get( ls_item ).
+```
+
+| Line | Meaning |
+|---|---|
+| `depth` | Sets `Stack depth`; `all` for no limit |
+| `steps` | Sets `Stop after steps` |
+| `skip` | The calls of this line run in one go, whatever the depth |
+| `deep` | The calls of this line are recorded, so many levels down (1 when left out) |
+
+An address is the include and line of the call, as a recorded step has them, not the called method: one
+method can be skipped at one place and recorded at another. The text after `|` is compared with the active
+source, and a plan for changed code is refused. Nothing under a skipped call is recorded. An address in a
+loop holds for every pass. With `Only Z code` on, a `deep` call of standard code is still left at once.
+The plan lasts until the script ends; **Plan** without one in the clipboard offers to drop it.
+
+The scenario must run into the same state again. Check this when the program has changed the database.
+
 ---
 
 ## AI assistants over MCP
@@ -470,6 +507,15 @@ AI assistant  ──MCP──  SAP-GUI-MCP  ──SAP GUI Scripting──  Z_SMA
   the stack, the source around the line, the variables and the recorded changes as JSON.
 - **[SAP-GUI-MCP](https://github.com/ysichov/SAP-GUI-MCP)** is the MCP server: a Windows program that
   starts the script, presses its buttons and reads the result.
+
+### Step timings in the MCP panel
+
+Click **Stat** next to **MCP | Refresh** after F5, F6, F7, F8 Trace, F8 Prompt or Rec steps.
+The report shows the most recent command without moving the debugger. Step numbers
+match the export. The initial snapshot (step 0) is excluded. **Vars** includes
+reading and recording variables. **Rec steps** skips variables. The MCP report
+shows the first source line and leaves the structure phase columns blank.
+Flow, Run to and Continue do not record per-step timings.
 
 ### Set up
 

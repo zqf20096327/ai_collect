@@ -3,10 +3,10 @@
 <!-- mcp-name: io.github.brycewang-stanford/statspai -->
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/brycewang-stanford/StatsPAI/main/docs/logo/readme-1.png" alt="StatsPAI - Python-native Stata and R replacement for applied causal inference" width="780">
+  <img src="https://raw.githubusercontent.com/brycewang-stanford/StatsPAI/main/docs/logo/readme-1.png" alt="StatsPAI - agent-native econometrics and causal inference for Python" width="780">
 </p>
 
-# StatsPAI: an Agent&Python-native Stata/R replacement for applied causal inference
+# StatsPAI: agent-native econometrics and causal inference that an AI agent can run and you can check
 
 [![PyPI version](https://img.shields.io/pypi/v/StatsPAI.svg)](https://pypi.org/project/StatsPAI/)
 [![Python versions](https://img.shields.io/pypi/pyversions/StatsPAI.svg)](https://pypi.org/project/StatsPAI/)
@@ -27,13 +27,52 @@
   Published in the <strong><em>Journal of Open Source Software</em> (JOSS)</strong>: Wang &amp; Rozelle (2026), 11(125), 10604 · <a href="https://doi.org/10.21105/joss.10604">doi:10.21105/joss.10604</a>
 </p>
 
-StatsPAI is for empirical researchers who would normally jump between Stata, R,
-and Python. Its goal is to make common Stata/R econometrics and causal-inference
-workflows feel native in Python: load a dataset, estimate a model, inspect
-diagnostics, export tables, and hand the result to an agent or notebook without
-leaving one API.
+StatsPAI is an agent-native Python toolkit for empirical researchers. One `import statspai
+as sp` covers the everyday Stata and R workflow, from regression to difference-
+in-differences, instrumental variables, regression discontinuity, synthetic
+control and double machine learning. A person and an AI agent call the same
+functions and get the same numbers: every function describes itself in a
+machine-readable schema, and the bundled MCP server lets an agent call it
+directly.
 
-It is meant to be a practical replacement path for new Python-first work:
+## Let an agent do the empirical work, and check what it did
+
+An agent can run a hundred regressions and show you one. StatsPAI puts the
+study in a file before anything is estimated, and keeps a record of what was.
+
+```bash
+statspai protocol init study --design did --y lemp --id countyreal \
+    --time year --cohort first_treat --data counties.csv --checkpoint
+statspai protocol run study --data counties.csv     # stops and asks you
+statspai protocol approve study main --by "PI" --note "same national cycle"
+statspai protocol run study                         # every estimate is recorded
+statspai protocol verify study                      # anyone can run this
+```
+
+- **A standard procedure.** Templates for DiD, IV, RD and regression name
+  one primary analysis, the variations beside it, and the checks with their
+  thresholds and sources.
+- **You can change it.** The protocol is one text file. Edit the steps, the
+  thresholds, the sample, or the points where a person has to agree.
+- **It can be checked.** One command confirms that the record is intact and
+  that a rerun gives the same numbers. Estimates nobody declared are counted.
+
+In 1,000 simulated samples with a true effect of zero, the analysis declared
+in advance was significant at 5% in 5.3% of them. The best of 72 valid
+regressions, picked afterwards, was significant in 39.8%
+([script](examples/protocol_vs_search.py)). The record makes such a search
+visible when it happens inside it. It cannot show what was run elsewhere, or
+whether an identifying assumption is true. The
+[study protocol guide](docs/guides/study_protocol.md) lists what the check
+shows and what it does not.
+
+Study protocols need StatsPAI 1.56.0 or later.
+
+## The numbers behind it
+
+The estimators are compared with Stata and R on the same data where a
+reference exists, and each function says how far that evidence goes. It is
+meant to be a practical replacement path for new Python-first work:
 
 - Stata-style routines: `regress`, `ivregress`, `reghdfe`, `csdid`, `rdrobust`,
   `synth`, `psmatch2`, `esttab` / `outreg2`.
@@ -74,14 +113,38 @@ StatsPAI is not a promise that every Stata/R command is bit-for-bit identical.
 The API is broad, and the numerical evidence behind it is uneven: some
 estimators are checked against R/Stata on identical data, others only against
 known-truth simulations, and many are API-stable without a numerical-parity
-claim yet. Every function carries a `validation_status` that says which case
-applies: `validation_status` distinguishes certified/validated evidence from API-stable breadth. See
+claim yet. Every function says which case applies:
+`validation_status` distinguishes certified/validated evidence from API-stable breadth. See
 [Validation](#validation-what-has-been-checked-and-what-has-not) before relying
 on a number for publication.
 
 ---
 
 ## Install
+
+### Ask your coding agent
+
+Most people now have a coding agent set things up. In Claude Code, Codex,
+WorkBuddy, Doubao, Cursor or any agent that can run shell commands, paste:
+
+```
+Install StatsPAI (open-source Python toolkit for causal inference and econometrics) for me:
+1. In the Python environment this project uses (Python 3.10-3.13; create a virtual environment first if there is none), run: pip install -U statspai
+2. Run statspai doctor and tell me which StatsPAI version and Python it found.
+3. If you can use MCP servers: run statspai mcp config --client <client>, picking the closest of claude-code, codex, workbuddy, cursor, vscode, windsurf, gemini or claude-desktop, and apply what it prints. If your client is not on that list, add the mcpServers entry that statspai mcp config --client cursor prints. Then run statspai mcp doctor.
+4. If you can load skills: run statspai skill install, adding --target <your skills directory> if you are not Claude Code (WorkBuddy: ~/.workbuddy/skills, Gemini CLI: ~/.gemini/skills).
+5. Check it works: python -c "import statspai as sp; print(sp.__version__)"
+Setup guide for agents: https://brycewang-stanford.github.io/StatsPAI/tasks/ai-agents-mcp/
+```
+
+The agent installs the package into the right environment, connects the MCP
+server and the `statspai-analysis` skill where the client supports them, and
+reports the version it installed. Steps 3 and 4 are skipped by agents that
+have no MCP or skill support; the package still works from Python.
+Agents can also fetch the request from
+[docs/assets/agent-install-request.txt](docs/assets/agent-install-request.txt).
+
+### Or install it yourself
 
 ```bash
 pip install statspai
@@ -114,7 +177,9 @@ print(sp.datasets.list_datasets()[["name", "design", "source"]])
 choice. If `sp` is already taken in your code (for example by
 `import scipy as sp`), `import statspai as si` works just as well.
 
-StatsPAI bundles 14 datasets that load offline. Most are real published
+StatsPAI ships 15 datasets that load offline, and fetches 5 larger real
+datasets on first use (checked against a pinned SHA-256, then cached). Most of
+the shipped ones are real published
 extracts (`source == "bundled CSV"`): Card (1995) NLSYM schooling data,
 LaLonde/NSW with a PSID comparison group, the U.S. Senate RD data distributed
 with R's `rdrobust`, California Proposition 99, the castle-doctrine panel, and
@@ -123,7 +188,7 @@ to a published design (`source == "simulated"`), including the
 Callaway–Sant'Anna `mpdta` panel used below; their numbers are not the numbers
 from the original data.
 
-At a glance: 2,266 registered functions across 98 submodules; 1088k LOC (core) + 680k LOC (tests). Run `python scripts/registry_stats.py` to reproduce these numbers.
+At a glance: 2,274 registered functions across 99 submodules; 1088k LOC (core) + 680k LOC (tests). Run `python scripts/registry_stats.py` to reproduce these numbers.
 
 ---
 
@@ -197,15 +262,11 @@ interface across the everyday Stata/R empirical workflow.
 
 ## Beginner Examples With Results
 
-The outputs below were produced with StatsPAI 1.29.0 on the bundled
-datasets and are pinned by `tests/test_readme_examples.py`, so they cannot
-drift from the code silently. Example 6 uses the Stata `vce()` grammar and
-post-estimation commands introduced in 1.29.0; on an older release install
-from source with
-`pip install "statspai @ git+https://github.com/brycewang-stanford/StatsPAI"`.
-Long summaries are abridged (`...` marks omitted lines); the numbers are pinned
-by `tests/test_readme_examples.py` and `tests/test_synth_placebo_pvalue.py`, so
-they cannot silently drift from the code again.
+The outputs below come from the current release run on the bundled
+datasets. Long summaries are abridged (`...` marks omitted lines). The numbers
+are pinned by `tests/test_readme_examples.py` and
+`tests/test_synth_placebo_pvalue.py`, so they cannot drift from the code
+silently.
 
 ### 1. OLS: the first `regress` / `lm` replacement
 
@@ -357,6 +418,26 @@ bundled `mpdta` is a calibrated simulated replica, so this is not the number R
 reports on the original `mpdta` data. What *is* checked: the same CSV run
 through R `did::att_gt()` + `aggte()` and Stata `csdid` returns the same ATT
 and standard error (Track A parity module `04_csdid`).
+
+The other staggered-DiD estimators are checked the same way: one CSV, run in
+Python, R and Stata, headline estimate within a relative error of 1e-6 of the
+R package named below (`sp.parity_status("<name>")` prints the record).
+
+| Estimator | StatsPAI | Checked against |
+| --- | --- | --- |
+| Callaway–Sant'Anna | `sp.callaway_santanna` + `sp.aggte` | R `did`, Stata `csdid` |
+| Sun–Abraham | `sp.sun_abraham` | R `fixest::sunab` |
+| Borusyak–Jaravel–Spiess imputation | `sp.did_imputation` | R `didimputation` |
+| Extended TWFE (Wooldridge) | `sp.etwfe` | R `etwfe` |
+| de Chaisemartin–D'Haultfœuille | `sp.did_multiplegt_dyn` | R `DIDmultiplegtDYN` |
+| Stacked DiD | `sp.stacked_did` | hand-written stack + `fixest::feols` |
+| Synthetic DiD | `sp.sdid` | R `synthdid` |
+| Doubly robust 2×2 | `sp.drdid` | R `DRDID` |
+| Goodman-Bacon decomposition | `sp.bacon_decomposition` | R `bacondecomp` |
+| HonestDiD sensitivity | `sp.honest_did` | R `HonestDiD` |
+
+Coming from Stata `csdid`, `method="dripw"` works as written; the full option
+mapping is in the [Callaway–Sant'Anna guide](https://brycewang-stanford.github.io/StatsPAI/guides/callaway_santanna/).
 
 ### 4. Regression discontinuity: replace `rdrobust`
 
@@ -700,6 +781,9 @@ Useful docs:
 
 ## Using StatsPAI From An Agent
 
+To have an agent install and connect StatsPAI in one go, give it the request
+under [Ask your coding agent](#ask-your-coding-agent).
+
 The same registry that powers `sp.help()` is exposed three ways.
 
 **In Python** — discover functions and their schemas without reading source:
@@ -803,10 +887,10 @@ release; `sp.list_functions(validation_status=...)` gives the live numbers):
 | --- | --- | ---: |
 | `certified` | compared with a named external reference implementation (R, Stata, or the method authors' Python package) on identical inputs, within a pre-registered tolerance | 818 |
 | `validated` | known-truth simulation, published-number, coverage, or documented-convention evidence, but not in the main R/Stata harness | 530 |
-| `api_stable` | stable public interface; unit tests exist, but **no numerical-validation claim** | 914 |
+| `api_stable` | stable public interface; unit tests exist, but **no numerical-validation claim** | 922 |
 | `experimental` | method or API may still change | 4 |
 
-In other words, 1,348 of the 2,266 registered functions carry numerical
+In other words, 1,348 of the 2,274 registered functions carry numerical
 evidence. Breadth is not the same as validation; check the tier of the
 functions you depend on.
 
@@ -939,7 +1023,8 @@ way to audit the package:
 
 If you use StatsPAI in research, cite the JOSS paper (preferred) and the
 underlying method papers for each estimator. `sp.citation()` returns the paper
-citation, `sp.citation(which="software")` the versioned software entry, and
+citation, `sp.citation(which="software")` the software entry with the version you have
+installed, and
 many result objects expose estimator-level citation helpers.
 
 <p align="center">
@@ -967,7 +1052,6 @@ many result objects expose estimator-level citation helpers.
   title   = {StatsPAI: A Unified, Agent-Native Python Toolkit for
              Causal Inference and Applied Econometrics},
   year    = {2026},
-  version = {1.29.0},
   doi     = {10.5281/zenodo.19933900},
   url     = {https://doi.org/10.5281/zenodo.19933900},
   license = {MIT}

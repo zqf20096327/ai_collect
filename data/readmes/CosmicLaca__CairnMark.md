@@ -2,9 +2,11 @@
 
 ---
 
-<!-- <img src="static/icons/flags/us.svg" alt="English (US)" title="English (US)" width="32"> <img src="static/icons/flags/de.svg" alt="Deutsch" title="Deutsch" width="32"> <img src="static/icons/flags/fr.svg" alt="Français" title="Français" width="32"> <img src="static/icons/flags/it.svg" alt="Italiano" title="Italiano" width="32"> <img src="static/icons/flags/es.svg" alt="Español" title="Español" width="32"> <img src="static/icons/flags/pt.svg" alt="Português" title="Português" width="32">
+| <a href="README.md"><img src="static/icons/flags/us.svg" alt="English (US)" title="English (US)" height="34"></a> | <a href="manual/DE/README.md"><img src="static/icons/flags/de.svg" alt="Deutsch" title="Deutsch" height="30"></a> | <img src="static/icons/flags/ch.svg" alt="Schweiz" title="Schweiz" height="30"> | <img src="static/icons/flags/at.svg" alt="Österreich" title="Österreich" height="30"> | <img src="static/icons/flags/fr.svg" alt="Français" title="Français" height="30"> | <img src="static/icons/flags/it.svg" alt="Italiano" title="Italiano" height="30"> | <img src="static/icons/flags/es.svg" alt="Español" title="Español" height="30"> | <img src="static/icons/flags/pt.svg" alt="Português" title="Português" height="30"> | <img src="static/icons/flags/nl.svg" alt="Nederlands" title="Nederlands" height="30"> | <img src="static/icons/flags/be.svg" alt="Belgium" title="Belgium" height="30"> | <img src="static/icons/flags/fi.svg" alt="Suomi" title="Suomi" height="30"> | <img src="static/icons/flags/dk.svg" alt="Dansk" title="Dansk" height="30"> | <img src="static/icons/flags/no.svg" alt="Norsk" title="Norsk" height="30"> | <img src="static/icons/flags/se.svg" alt="Svenska" title="Svenska" height="30"> | <img src="static/icons/flags/lt.svg" alt="Lietuvių" title="Lietuvių" height="30"> | <img src="static/icons/flags/gr.svg" alt="Ελληνικά" title="Ελληνικά" height="30"> | <a href="manual/HU/README.md"><img src="static/icons/flags/hu.svg" alt="Magyar" title="Magyar" height="30"></a> |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| <ins>**ENG**</ins> | DEU | GSW | DEU | FRA | ITA | SPA | POR | NLD | NLD | FIN | DAN | NOR | SWE | LIT | ELL | HUN |
 
---- -->
+---
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.14](https://img.shields.io/badge/python-3.14-blue)](https://www.python.org/)
@@ -44,8 +46,10 @@ CairnMark puts local and hosted model providers in one browser interface. Reques
 - **Opional weights:** Helps the model prioritize the current request and newer conversation context over older turns.
 - **Search on chat:** Auto or manual response #tags, keyword search and optional semantic search using local or remote embedding
 - **LoRA support** Setup LoRA adapters via llama.cpp and use or disable on the application
+- **Speculative decoding support:** **MTP** (including integrated MTP), **DFlash/DFlash2**, **EAGLE-3**, **DSpark**, **LiLiCorr**, and **n-gram**
 - **Interface templates:** switch instantly between the Default, Minimalist, and Modern designs without changing page functionality.
 - **Response safety guard:** detects suspicious command/tag patterns in model responses, blocks flagged replies, and keeps registered in-app MCP tools/update flow allowed. The red **Thr. Det.** switch on the Home page is on by default and saved per model when a request is sent. Its state applies globally to every response workflow using that model, including chat, benchmark creation, benchmark runs, and other features; pages without the switch show its state with a shield badge. See the [chat manual](manual/chat.md#21-streaming-cache-threat-detection-and-abort).
+- **Save/Export:** **.txt** plain text, **.md** markdown formatted, **.rtf** and **.pdf** export for the whole reponse
 
 ---
 
@@ -94,7 +98,7 @@ Global, service, and subtool switches limit what the model can call. Execution l
 - **[ffmpeg MCP settings and usage](manual/mcp-tools-example-ffmpeg.md)**
 - **[LanguageTool MCP installation and setup](manual/mcp-tools-examples-languagetool.md)**
 
-### Benchmark creation and checking (work in progress)
+### Benchmark creation and checking
 
 <img src="manual/benchmark/create-benchmark.jpg" width="50%" alt="Benchmark creator">
 

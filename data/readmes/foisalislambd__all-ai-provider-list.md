@@ -1,8 +1,8 @@
 # All AI providers
 
-**740 providers** · 9,176 model IDs · API URLs, env vars, and model names in one place.
+**746 providers** · 9,207 model IDs · API URLs, env vars, and model names in one place.
 
-Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-15.
+Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-16.
 
 **New:** use this catalog from any AI agent with the [MCP server](#mcp-server): `npx -y all-ai-provider-list-mcp`.
 
@@ -409,8 +409,8 @@ print(client.chat.completions.create(
 | [Frontier labs](#frontier-labs) | 82 |
 | [Inference platforms](#inference-platforms) | 108 |
 | [Cloud and enterprise](#cloud-and-enterprise) | 61 |
-| [Gateways and routers](#gateways-and-routers) | 221 |
-| [Aggregators](#aggregators) | 30 |
+| [Gateways and routers](#gateways-and-routers) | 224 |
+| [Aggregators](#aggregators) | 33 |
 | [OAuth and IDE](#oauth-and-ide) | 22 |
 | [Public endpoints](#public-endpoints) | 10 |
 | [Search APIs](#search-apis) | 23 |
@@ -421,7 +421,7 @@ print(client.chat.completions.create(
 | [Specialized](#specialized) | 31 |
 | [Local and self-hosted](#local-and-self-hosted) | 43 |
 | Web cookie adapters (in data only) | 34 |
-| **Total** | **740** |
+| **Total** | **746** |
 
 Unofficial **web-cookie / browser-session** adapters (34) stay in `data/providers.json` so they do not clutter this page. List them with `python llm_lookup.py --category "Web Cookie"`.
 
@@ -627,7 +627,7 @@ Hosted open-weight models — usually cheaper and faster.
 | [Wally](https://runanywhere.ai) | `https://inference.runanywhere.ai/v1` | minimax-m3, glm-5.3-fast, deepseek-v4.1-flash | `WALLY_API_KEY` |
 | [Watt Cloud](https://watt-cloud.com) | `https://api.watt-cloud.com/v1` | GLM-5.3, DeepSeek-V4.1-Flash-1017, GLM-5.1 | `WATT_API_KEY` |
 | [ZeroGPU](https://zerogpu.ai) | `https://api.zerogpu.ai/v1` | gpt-4.1-mini, qwen3-30b-a3b-fp8, llama-3.1-8b-instruct-fast | `ZEROGPU_API_KEY` |
-| [NotHoly](https://notholy.com) | `https://api.notholy.com/v1` | notholy-wisp, notholy-specter, notholy-pulse | `NOTHOLY_API_KEY` |
+| [NotHoly](https://notholy.com) | `https://api.notholy.com/v1` | notholy-vector-1214, notholy-specter, notholy-pulse | `NOTHOLY_API_KEY` |
 
 ## Cloud and enterprise
 
@@ -924,6 +924,9 @@ One key, many upstream providers.
 | [AICredits](https://aicredits.in) | `https://api.aicredits.in/v1` | anthropic/claude-sonnet-5.5, openai/gpt-6-luna, deepseek/deepseek-v4.1-flash | `AICREDITS_API_KEY` |
 | [Vitrie](https://vitrie.com.tr) | `https://vitrie.com.tr/v1` | claude-sonnet-5.5, claude-opus-5.5, gpt-5.2 | — |
 | [YisamaAPI](https://api.yisama.asia/) | `https://api.yisama.asia/v1` | gpt-6-sol, claude-opus-5-5, deepseek-v4-pro | `YISAMA_API_KEY` |
+| [HopBase](https://hop-base.com) | `https://api.hop-base.com/v1` | claude-sonnet-5-5, gpt-6.2-sol, deepseek-v4.1-flash | `HOPBASE_API_KEY` |
+| [Tokenlane](https://tokenlane.de) | `https://api.tokenlane.de/v1` | tokenlane/allround, deepseek/deepseek-v4.1-flash, moonshotai/kimi-k3.1-pro | `TOKENLANE_API_KEY` |
+| [iAgent](https://ai.iagent.dev/) | `https://ai.iagent.dev/v1` | gpt-6.3-astra | `IAGENT_API_KEY` |
 
 ## Aggregators
 
@@ -961,6 +964,9 @@ Multi-vendor catalogs under one bill.
 | [11book](https://11book.ai/) | `https://api.11book.ai/v1` | claude-sonnet-5-5 | `BOOK_API_KEY` |
 | [Rubk](https://rubk.ai) | `https://rubk.ai/v1` | gpt-6.2-sol, gpt-6.2-astra, gemini-4-carbon | `RUBK_API_KEY` |
 | [水果 AI 中转站](https://www.cscxigua.com/) | `https://api.cscxigua.com/v1` | — | — |
+| [321AI](https://321ai.cc) | `https://321ai.cc/v1` | gpt-6.1-sol, deepseek-v4.1-flash-1017 | `AI321_API_KEY` |
+| [Aimyria](https://aimyria.com) | `https://aimyria.com/v1` | deepseek-v4.1-flash, gpt-6-sol | `AIMYRIA_API_KEY` |
+| [PupAPI](https://pupapi.com) | `https://pupapi.com/api/v1` | openai/gpt-5.4, deepseek-v4-flash | `PUPAPI_API_KEY` |
 
 ## OAuth and IDE
 
@@ -1109,11 +1115,4 @@ Image and video generation APIs.
 | [PixVerse](https://pixverse.ai) | `https://app-api.pixverse.ai/openapi/v2` | v5 | `PIXVERSE_API_KEY` |
 | [Prodia](https://prodia.com) | `https://inference.prodia.com/v2` | inference.flux.dev.txt2img.v2, inference.flux.schnell.txt2img.v2, inference.flux.dev.img2img.v2 | `PRODIA_API_KEY` |
 | [sync.](https://sync.so) | `https://api.sync.so/v2` | lipsync-2-pro, lipsync-2 | `SYNC_API_KEY` |
-| [Synthesia](https://www.synthesia.io) | `https://api.synthesia.io/v2` | — | `SYNTHESIA_API_KEY` |
-| [Tavus](https://www.tavus.io) | `https://tavusapi.com/v2` | — | `TAVUS_API_KEY` |
-| [Tripo AI](https://www.tripo3d.ai) | `https://api.tripo3d.ai/v2/openapi` | v3.1-20260211, v3.0-20250812 | `TRIPO_API_KEY` |
-| [TwelveLabs](https://www.twelvelabs.io) | `https://api.twelvelabs.io/v1.3` | marengo3.0, pegasus1.6 | `TWELVELABS_API_KEY` |
-| [Vidu](https://www.vidu.com) | `https://api.vidu.com/ent/v2` | viduq2, viduq1 | `VIDU_API_KEY` |
-| [WaveSpeedAI](https://wavespeed.ai) | `https://api.wavespeed.ai/api/v3` | wavespeed-ai/z-image/turbo, minimax/speech-2.6-hd | `WAVESPEED_API_KEY` |
-| [Giky API](https://gikyapi.com/) | `https://gikyapi.com` | seedance-2-5, wan-3-0, qwen-image | `GIKY_API_KEY` |
-| [getimg.ai](https://getimg.ai) | `https://api.getimg.ai` | s
+| [Synthesia](https://www.synthesia.io) | `https://api.synthesia.io/v2` | — | `SYNTHESIA_API_KEY` 

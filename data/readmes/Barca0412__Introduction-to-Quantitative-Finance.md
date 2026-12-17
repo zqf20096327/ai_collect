@@ -39,6 +39,7 @@
 1. 先做[实战一：计算 A 股个股与行业的 CAPM Beta](https://quant.hfthnu.com/tutorials/01-capm-beta/)，从取数据到读懂 Beta，一讲做完（数据来自 CSMAR，需要高校或机构账号）。
 2. 打开[论文雷达](https://quant.hfthnu.com/arxiv/)，看最近 AI × 金融有哪些新论文，每篇都有中文摘要。
 3. 想自己分析这些论文，就到 [Hugging Face 数据集](https://huggingface.co/datasets/Barca21412/FinPaperRadar)下载完整数据。
+4. 想在 Codex、Claude Code 或 WorkBuddy 里查论文、核对原文和统计来源，到 [Agent 接入页](https://quant.hfthnu.com/agent/) 复制提问指令，或者配置[只读 MCP 工具](./agent/README.md)。[公开数据目录](https://quant.hfthnu.com/data/v1/catalog.json) 支持查询券商研报、金融资讯、雷达论文与会议议程。
 
 如果这个项目对你有帮助，欢迎点一个 Star ⭐，让更多量化学习者看到它。
 
@@ -63,10 +64,10 @@
 
 <!-- ARXIV_RADAR_STATUS:START -->
 <p align="center">
-  <a href="https://quant.hfthnu.com/arxiv/"><img src="./.github/assets/radar-snapshot.svg" width="100%" alt="论文雷达快照：网站收录 703 篇 AI × 金融论文，核心 497 篇，最新论文 2026-12-15。按金融领域：信用、银行与支付 130，资产定价与因子 111，交易与执行 111，组合与风险管理 110，金融文本与舆情 93，公司金融与会计 92。"></a>
+  <a href="https://quant.hfthnu.com/arxiv/"><img src="./.github/assets/radar-snapshot.svg" width="100%" alt="论文雷达快照：网站收录 710 篇 AI × 金融论文，核心 503 篇，最新论文 2026-12-16。按金融领域：信用、银行与支付 131，资产定价与因子 113，交易与执行 112，组合与风险管理 111，金融文本与舆情 94，公司金融与会计 93。"></a>
 </p>
 
-截至 2026-12-16，网站收录 703 篇 AI × 金融论文（核心 497 篇，2022 年起），最新一篇发表于 2026-12-15。
+截至 2026-12-17，网站收录 710 篇 AI × 金融论文（核心 503 篇，2022 年起），最新一篇发表于 2026-12-16。
 <!-- ARXIV_RADAR_STATUS:END -->
 
 <p align="center">

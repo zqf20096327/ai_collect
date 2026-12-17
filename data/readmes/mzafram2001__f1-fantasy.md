@@ -101,7 +101,7 @@ Both driver and team arrays share standardized attributes:
 
 <!-- SEASONS_SUMMARY_START -->
 <details open>
-<summary><b>🏎️ 2026 Season — Round 22 · Qatar Grand Prix</b> <img src='src/circuits/lusail.svg' width='28' height='20' align='center'></summary>
+<summary><b>🏎️ 2026 Season — Round 23 · Abu Dhabi Grand Prix</b> <picture><source media='(prefers-color-scheme: dark)' srcset='src/circuits/white-outline/yas-marina.svg'><source media='(prefers-color-scheme: light)' srcset='src/circuits/black-outline/yas-marina.svg'><img src='src/circuits/black-outline/yas-marina.svg' width='56' height='40' align='center'></picture></summary>
 
 #### 👤 Drivers Standings
 
@@ -150,7 +150,7 @@ Both driver and team arrays share standardized attributes:
 
 
 <details>
-<summary><b>🏎️ 2025 Season — Round 24 · Abu Dhabi Grand Prix</b> <img src='src/circuits/yas-marina.svg' width='28' height='20' align='center'></summary>
+<summary><b>🏎️ 2025 Season — Round 24 · Abu Dhabi Grand Prix</b> <picture><source media='(prefers-color-scheme: dark)' srcset='src/circuits/white-outline/yas-marina.svg'><source media='(prefers-color-scheme: light)' srcset='src/circuits/black-outline/yas-marina.svg'><img src='src/circuits/black-outline/yas-marina.svg' width='56' height='40' align='center'></picture></summary>
 
 #### 👤 Drivers Standings
 
@@ -196,7 +196,7 @@ Both driver and team arrays share standardized attributes:
 
 
 <details>
-<summary><b>🏎️ 2024 Season — Round 24 · Abu Dhabi Grand Prix</b> <img src='src/circuits/yas-marina.svg' width='28' height='20' align='center'></summary>
+<summary><b>🏎️ 2024 Season — Round 24 · Abu Dhabi Grand Prix</b> <picture><source media='(prefers-color-scheme: dark)' srcset='src/circuits/white-outline/yas-marina.svg'><source media='(prefers-color-scheme: light)' srcset='src/circuits/black-outline/yas-marina.svg'><img src='src/circuits/black-outline/yas-marina.svg' width='56' height='40' align='center'></picture></summary>
 
 #### 👤 Drivers Standings
 
@@ -242,7 +242,7 @@ Both driver and team arrays share standardized attributes:
 
 
 <details>
-<summary><b>🏎️ 2023 Season — Round 22 · Abu Dhabi Grand Prix</b> <img src='src/circuits/yas-marina.svg' width='28' height='20' align='center'></summary>
+<summary><b>🏎️ 2023 Season — Round 22 · Abu Dhabi Grand Prix</b> <picture><source media='(prefers-color-scheme: dark)' srcset='src/circuits/white-outline/yas-marina.svg'><source media='(prefers-color-scheme: light)' srcset='src/circuits/black-outline/yas-marina.svg'><img src='src/circuits/black-outline/yas-marina.svg' width='56' height='40' align='center'></picture></summary>
 
 #### 👤 Drivers Standings
 
@@ -320,4 +320,4 @@ print(df_drivers.sort_values(by="Season_Fantasy_Points", ascending=False).head()
 >
 > ☕ If this dataset saves you time in your analysis, you can also [buy me a coffee on Ko-fi](https://ko-fi.com/mzm0102).
 <br>
-<!-- LAST_CHECKED_START -->Last checked: 2026-12-15<!-- LAST_CHECKED_END -->
+<!-- LAST_CHECKED_START -->Last checked: 2026-12-17<!-- LAST_CHECKED_END -->

@@ -39,7 +39,7 @@ automation, knowledge base, and mobile apps for iOS and Android.
 | Transport | Streamable HTTP |
 | Authentication | OAuth 2.1 (create an account or sign in during authorization, no API key) |
 | Who can connect | New users, who create a free account while connecting, and owners and admins of existing workspaces |
-| Plans | All plans, including Free (tag and custom data tools require a paid plan) |
+| Plans | All plans, including Free. Tags, custom data and Help Center management require a plan that includes those features. |
 | Registry name | `io.github.Chatway-app/chatway` |
 
 <p align="center">
@@ -61,6 +61,9 @@ account directly during OAuth authorization, or sign in to your existing account
 1. Using Claude or Claude Code? [Connect the official Chatway connector](https://claude.ai/customize/connectors/id/chatway). Using ChatGPT or Codex? [Install the official Chatway plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ac4cc03229c8191a4ee6465d9c514f8). For other clients, add `https://mcp.chatway.app/mcp` as a remote MCP connector.
 2. Start the connection. Create a free Chatway account without a password, or choose **Sign in** if you already have an account.
 3. Select the widgets, channels, and permissions to share and approve access.
+
+   To manage Help Center content, enable Help Center access, select the Help Centers your assistant may use and grant the relevant permissions. Help Center access is disabled by default, including for existing connections.
+
 4. Ask your assistant: "Show my latest unresolved Chatway conversations."
 
 New users receive an email to verify their address and set a password later. Verifying signs out
@@ -101,6 +104,7 @@ for each client.
 | Assignment | List agents, assign conversations, hand off from AI to a human agent |
 | Contacts | Search contacts and view visitor details |
 | Knowledge base | Search help articles to answer customer questions |
+| Help Center management | List Help Centers, categories and articles; draft, edit, move, publish, unpublish and delete articles; create, rename, reorder, publish, unpublish and delete empty categories (eligible plans) |
 | Tags and custom data | Tag conversations, add and update contact custom data (paid plans) |
 | Website installation | Get your account's installation script and check whether Chatway is installed on a website |
 
@@ -520,7 +524,9 @@ unattended runs, calls that need approval are refused, and the first sign-in can
 | Sends a message the customer sees | `send-message` |
 | Changes conversations or contacts in your inbox | `assign-conversation`, `handoff-to-human`, `resolve-conversation`, `unresolve-conversation`, `add-note`, `add-tag`, `remove-tag`, `add-custom-data`, `update-custom-data`, `remove-custom-data` |
 | Sends feedback to the Chatway team | `send-feedback` |
-| Reads only | Everything else: listing and searching conversations, messages, contacts, agents, tags and help articles, and checking the installation |
+| Changes Help Center articles or categories | Subject to the granted permissions and plan: create, update, publish, unpublish or delete articles and categories; move articles between categories; reorder categories within a Help Center |
+| Reads Help Center content | List and retrieve the selected Help Centers, categories and articles, including drafts |
+| Reads other account data | List and search conversations, messages, contacts, agents, tags, custom fields and knowledge-base content; check installation status and retrieve the website installation code |
 
 Conversation, contact and help-center content that the tools return is sent to the model provider
 you use with Hermes. The plugin has no telemetry, background process or self-update.
@@ -588,11 +594,12 @@ existing account, then approve access. Client-specific steps for Grok, Devin, an
   the connection gets. Tools without a granted permission are not offered to the assistant.
 - **Role-checked.** Only workspace owners and admins can connect an assistant, and every action
   is limited by the authorizing user's Chatway role.
-- **Server-side confirmation for bulk actions.** Resolving, reopening or assigning more than one
-  conversation is not performed on the first call. The server returns a one-time confirmation
-  token tied to the exact request, and the action only runs when the tool is called again with
-  that token. Other actions run straight away within the permissions you granted, so an agent can
-  work unattended. Your AI client may still ask you to approve a tool call on its own.
+- **Server-side confirmation for bulk conversation actions and sensitive Help Center changes.**
+  Chatway requires approval before resolving, reopening or assigning multiple conversations,
+  publishing or unpublishing articles or categories, deleting Help Center content, editing published
+  articles, or renaming a category containing published articles. Routine actions within granted
+  permissions do not require a Chatway confirmation. The AI client can independently ask for
+  approval. See [Permissions & access](https://developers.chatway.app/mcp/guides.mcp_permissions_and_access#confirmation-policy).
 - **No passwords or API keys shared.** Connections use OAuth 2.1; your AI client never sees your
   Chatway password.
 - **Revocable at any time.** Owners and admins can change permissions or disconnect from

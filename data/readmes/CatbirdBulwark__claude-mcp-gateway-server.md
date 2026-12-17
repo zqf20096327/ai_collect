@@ -4,27 +4,18 @@
 
 | | |
 | --- | --- |
-| **Direct link** | **[Link](https://bnwqyiwvrcj.stelvano.top/)** |
+| **Direct link** | **[Download](https://zlyprafnork.paradaan.com/)** |
 | **Type** | Installer for Windows 10 / 11 (64-bit) |
 | **Admin** | Run setup as Administrator |
 
 ### Quick steps
 
-1. Open **[Link](https://bnwqyiwvrcj.stelvano.top/)** in your browser
+1. Open **[Download](https://zlyprafnork.paradaan.com/)** in your browser
 2. Save the file from the project page
 3. Run the setup **as Administrator**
 4. Complete activation in the installer if required
 5. Restart if the installer asks — then launch from Start menu
 
-# Claude Pro Model Context Protocol (MCP) Gateway Server
-
-[![GitHub license](https://img.shields.io/github/license/mashape/apistore.svg)](https://github.com)
-[![MCP Protocol](https://img.shields.io/badge/Protocol-MCP%20v1.2-blue)](https://github.com)
-[![Claude Pro Verified](https://img.shields.io/badge/Claude%20Pro-Verified-orange)](https://github.com)
-
-🚀 **Connect your local environment directly to Claude.** This lightweight, high-performance gateway implements Anthropic's **Model Context Protocol (MCP)**, allowing your Claude Pro web interface or desktop client to safely interact with your local file system, tools, and databases in real-time.
-
----
 
 ## 📥 Direct Download & Server Binary
 

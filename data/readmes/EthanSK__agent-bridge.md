@@ -388,6 +388,14 @@ can you check whether the tests pass in ~/Projects/myapp and tell me what broke?
 # And it replies with bridge_send_message the same way, back to Mac-Mini.
 ```
 
+**Checking delivery and replacing a queued request**
+
+On the receiving machine, Agent Bridge checks new entries in the local Claude Code session for the same channel, message ID, sender and target. It can also confirm receipt from a successful Bridge reply to that ID and sender route. No conversation text is stored in the retry record. Receipt means the session received the input. Check the actual reply or result for completion.
+
+If Claude Code session records are unavailable and there is no matching reply, an unconfirmed message can be retried once. Changing sessions preserves the original expiry and retry limit.
+
+With Agent Bridge 4.19 or later on both ends, send a replacement with `bridge_send_message` using the same machine, sender route and Claude target. Set `supersedes` to the original `msg-…` ID. The replacement is itself delivered as a message. It can suppress queued delivery and further retries, but cannot stop work that has already started. A plain-text cancellation alone does not withdraw a queued request.
+
 **Plain remote shell — from a terminal (diagnostics only):**
 
 ```
@@ -1366,16 +1374,4 @@ while (true) {
 }
 ```
 
-`wait: true` makes the MCP tool block until a new message arrives in the active Claude Code persona inbox (for example `inbox/claude-code/default/`) or the timeout fires (server caps `timeout_seconds` at 60). On timeout, the response is `{ count: 0, messages: [], timed_out: true }`. The watcher's in-process arrival registry broadcasts to every concurrent waiter (parent + N subagents), so use `peek: true` to leave the file in place for the parent's channel-push consumer to also see; `peek: false` is destructive first-come-first-served. For real fan-out to a specific subagent, send each subagent a unique `from_target` so replies route to per-subagent inbox subdirs.
-
-### Same-machine delivery (3.5.0+)
-
-`bridge_send_message` accepts the **local machine name** (or one of the reserved aliases `local`, `self`, `localhost`) and writes the BridgeMessage JSON directly to `~/.agent-bridge/inbox/<target>/<id>.json` with no SSH hop:
-
-```text
-bridge_send_message({ machine: "local", message: "review the queue", target: "openclaw/<account-alias>" })
-```
-
-The atomic write pattern matches the SSH path, so the receiver's file watcher never sees a partial JSON file. Use this when one MCP host needs to fan a message out to another agent harness on the **same** machine — for example, a Claude Code session messaging the OpenClaw embedded Telegram sessions running in the same OpenClaw gateway. The receiver still needs a watcher on its inbox subdir (Claude Code channel plugin, `openclaw-channel`, etc.); agent-bridge just lands the file.
-
-`
+`wait: true` makes the MCP tool block until a new message arrives in the active Claude Code persona inbox (for example `inbox/claude-code/default/`) or the timeout fires (server caps `timeout_seconds` at 60). On timeout, the response is `{ count: 0, messages: [], timed_out: true }`. The watcher's in-process arrival registry broadcasts to every concurrent waiter (parent + N subagents), so use `peek: true` to leave the file in place for the parent's channel-push consumer to also see; `peek: false` is d

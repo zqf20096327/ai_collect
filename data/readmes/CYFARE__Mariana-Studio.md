@@ -11,7 +11,7 @@
   <strong>A one-stop research and development studio for language models.</strong>
 </p>
 <p align="center">
-  <a href="VERSION.txt"><img src="https://img.shields.io/badge/version-2.3.7-4c64c5?labelColor=2f343e" alt="Version 2.3.7"></a>
+  <a href="VERSION.txt"><img src="https://img.shields.io/badge/version-2.4.0-4c64c5?labelColor=2f343e" alt="Version 2.4.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-4c64c5?labelColor=2f343e" alt="License: AGPL-3.0"></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-4c64c5?labelColor=2f343e&logo=python&logoColor=white" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/devices-CUDA%20%7C%20XPU%20%7C%20MPS%20%7C%20CPU-4c64c5?labelColor=2f343e" alt="CUDA, XPU, MPS and CPU">
@@ -106,7 +106,7 @@ flowchart LR
 | 🎛️ | **Fine-tune** | LoRA, final-layer or full fine-tuning for Mariana and Hugging Face models, with dataset discovery and a validated plan. |
 | 💬 | **Chat** | Persistent streaming chats with local or remote models, images and file previews, dictation, a context meter, and a leader-planned agent swarm or Solo mode. |
 | 🤖 | **Agents** | Canvas-first AML/AMP agent designer with debugger, schedules, templates and live runs. |
-| 💻 | **IDE** | Agentic coding in project workspaces with skills, diagnostics, snapshots, revert and Ask/Edit/Auto modes. Panels resize, stack, swap sides and dock the terminal, browser and team room from top-right controls; the terminal accepts natural-language commands for review. MCP servers and ACP agents appear as agent tools, and VNC/RDP launch from the team panel. |
+| 💻 | **IDE** | Agentic coding in project workspaces with skills, diagnostics, snapshots, revert and Ask/Edit/Auto modes. Remote folders open over SSH, SFTP, SCP, FTP or FTPS as local-speed mirrored workspaces with auto-push and conflict-aware sync. Panels resize, stack, swap sides and dock the terminal, browser and team room from top-right controls; the terminal accepts natural-language commands for review. MCP servers and ACP agents appear as agent tools, and VNC/RDP launch from the team panel. |
 | 🧰 | **Workbench** | A Studio-wide dock available in every workspace: a persistent project terminal, the shared authenticated browser, and a Mariana assistant that can read the open page and terminal output. Panels float, collapse, dock and resize from every side. Capture a page as Markdown or draft a reviewed skill from it, including from Skills. |
 | 🎛️ | **Unified settings** | One validated Settings workspace for appearance, workbench, MCP/ACP, team, access control, models, updates and about, with write-only secrets and admin-only writes. |
 | 🔐 | **Access control** | Optional local sign-in gate for RDP or publicly reachable Studio: seeded `admin`/`admin`, admin-managed accounts and roles, PBKDF2 passwords, non-expiring HttpOnly sessions, and a server-enforced lock screen that leaves running jobs and streams untouched. |
@@ -145,6 +145,11 @@ selects it automatically with `--gil`.
 ```bash
 python mariana.py studio
 ```
+ 
+`studio` opens Mariana Studio in its own app window when Chrome, Chromium or
+Edge is installed, and serves an installable web-app manifest so the same app
+window is available from the browser too. Without a Chromium browser it falls
+back to the default browser tab; add `--no-browser` to skip opening it.
  
 Other commands worth knowing:
  
@@ -210,10 +215,14 @@ One of those measurements, from the
 | Sprint-DRV `--fast` | 134,835 | `█████████████`&nbsp;4.49× | 819 MiB |
 | **Sprint-DRV** `--fast` `--compile` | **167,132** | `████████████████`&nbsp;**5.57×** | **641 MiB** |
  
-Measured on an 8 GB consumer laptop GPU (BF16, PyTorch 2.13+cu130) with the
-default dense 9M-parameter model, batch 16, context 256 and synthetic batches.
-These are throughput measurements, not a claim of identical sample efficiency or
-final quality, and compilation has a startup cost that pays off over a long run.
+Measured on an 8 GB consumer laptop GPU (BF16) with the default dense
+9M-parameter model, batch 16, context 256 and synthetic batches. A later audit
+on PyTorch 2.15.0+cu132 with bucket-addressed conditioning and the compiled
+Sprint-DRV objective measured **17.56 ms/step** (**233,248 byte-tokens/s**,
+**620 MiB** peak), **7.77×** the original trainer; see
+[docs/cuda-training.md](docs/cuda-training.md). These are throughput
+measurements, not a claim of identical sample efficiency or final quality, and
+compilation has a startup cost that pays off over a long run.
  
 ## Export
  
@@ -246,6 +255,8 @@ Runner commands and caveats are in [docs/export.md](docs/export.md).
 | Maximise CUDA training throughput | [CUDA training](docs/cuda-training.md) · [Sprint-DRV](docs/fast-training.md) |
 | Keep the Studio frontend fast | [Frontend performance](docs/frontend-performance.md) |
 | Build agents or use the coding IDE | [Agents](docs/agentic.md) · [IDE](docs/ide.md) |
+| Operate approvals, traffic, shells, failover or telemetry | [Agent operations](docs/agent-operations.md) |
+| Work on remote servers or remote folders | [Remote servers and folders](docs/remote.md) |
 | Add skills or change the palette | [Skills](docs/skills-marketplace.md) · [Themes](docs/themes.md) |
 | Use the global terminal, browser or assistant | [Workbench](docs/workbench.md) |
 | Configure Studio, accounts or MCP/ACP | [Settings](docs/settings.md) · [Access control](docs/access-control.md) · [Integrations](docs/integrations.md) |

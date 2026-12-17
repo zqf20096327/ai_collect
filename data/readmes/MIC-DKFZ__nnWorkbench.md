@@ -340,18 +340,18 @@ If nnWorkbench helps your research, please cite it together with the methods you
 
 **nnInteractive** (annotation):
 
-> Isensee, F.\*, Rokuss, M.\*, Krämer, L.\*, Dinkelacker, S., Ravindran, A., Stritzke, F., Hamm, B., Wald, T., Langenberg, M., Ulrich, C., Deissler, J., Floca, R., & Maier-Hein, K. (2025). nnInteractive: Redefining 3D Promptable Segmentation. https://arxiv.org/abs/2503.08373 \
+> Isensee, F.\*, Rokuss, M.\*, Krämer, L.\*, Hamm, B., Dreher, K. K., Dinkelacker, S., Langenberg, M., Ulrich Harsy, C., Deissler, J., Kirchhoff, Y., Gotkowski, K., Koslov, D., Cho, J., Vollmuth, P., Floca, R., & Maier-Hein, K. H. (2026). nnInteractive: universal 3D segmentation from intuitive 2D prompts. https://arxiv.org/abs/2503.08373 \
 > \*: equal contribution
 
 <details>
 <summary>BibTeX</summary>
 
 ```bibtex
-@article{isensee2025nninteractive,
-  author  = {Isensee, Fabian and Rokuss, Maximilian and Krämer, Lars and Dinkelacker, Stefan and Ravindran, Ashis and Stritzke, Florian and Hamm, Benjamin and Wald, Tassilo and Langenberg, Moritz and Ulrich, Constantin and Deissler, Jonathan and Floca, Ralf and Maier-Hein, Klaus},
-  title   = {nnInteractive: Redefining 3D Promptable Segmentation},
+@article{isensee2026nninteractive,
+  author  = {Isensee, Fabian and Rokuss, Maximilian and Krämer, Lars and Hamm, Benjamin and Dreher, Kris K. and Dinkelacker, Stefan and Langenberg, Moritz and {Ulrich Harsy}, Constantin and Deissler, Jonathan and Kirchhoff, Yannick and Gotkowski, Karol and Koslov, Dimitri and Cho, Jaeyoung and Vollmuth, Philipp and Floca, Ralf and Maier-Hein, Klaus H.},
+  title   = {nnInteractive: universal 3D segmentation from intuitive 2D prompts},
   journal = {arXiv preprint arXiv:2503.08373},
-  year    = {2025},
+  year    = {2026},
   url     = {https://arxiv.org/abs/2503.08373}
 }
 ```

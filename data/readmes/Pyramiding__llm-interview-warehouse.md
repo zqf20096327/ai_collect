@@ -5,15 +5,16 @@
 [打开网页版](https://pyramiding.github.io/llm-interview-warehouse/) · [收录说明](docs/methodology.md)
 
 <!-- STATS:START -->
-219篇面经 · 23个专题 · 29个细分方向
+270篇面经 · 23个专题 · 31个细分方向
 
-另有101份参考资料、486道专题题解和26道项目/手写练习。论文、文档和原帖共524个去重链接，见[来源目录](docs/source-catalog.md)。
+另有119份参考资料、518道专题题解和26道项目/手写练习。论文、文档和原帖共637个去重链接，见[来源目录](docs/source-catalog.md)。
 <!-- STATS:END -->
 
 ## 从这里开始
 
 | 你想做什么 | 入口 |
 |---|---|
+| 准备 Agent 和推理系统面试 | [四个方向的大厂面经](docs/interviews/frontier-cases.md) · [自进化](https://pyramiding.github.io/llm-interview-warehouse/?view=interviews&specialty=eng-evolution#library) · [长期记忆](https://pyramiding.github.io/llm-interview-warehouse/?view=interviews&specialty=eng-memory#library) · [Agentic RL](https://pyramiding.github.io/llm-interview-warehouse/?view=interviews&specialty=eng-agent-rl#library) · [LLM Infra](https://pyramiding.github.io/llm-interview-warehouse/?view=interviews&collection=infra#library) |
 | 看某家公司或方向问过什么 | [网页版面经](https://pyramiding.github.io/llm-interview-warehouse/?view=interviews#library) · [按公司](docs/interviews/by-company.md) · [按方向](docs/interviews/by-topic.md) |
 | 看岗位、确定准备范围 | [找岗位](https://pyramiding.github.io/llm-interview-warehouse/?view=jobs#library) · [岗位备战路线](https://pyramiding.github.io/llm-interview-warehouse/preparation.html) · [27 届校招](https://pyramiding.github.io/llm-interview-warehouse/career.html?module=campus) |
 | 刷题或模拟一轮 | [专题题解](https://pyramiding.github.io/llm-interview-warehouse/?view=questions#library) · [Agent 开发专项](docs/topics/07-agents-and-tool-use.md#agent-development) · [模拟面试与评分](https://pyramiding.github.io/llm-interview-warehouse/career.html?module=mock) |
@@ -48,6 +49,9 @@
 
 | 资料 | 可以查什么 |
 |---|---|
+| [土豆姐的 AI 编程课](docs/technology/lauren-tan-pstack.md) | pstack 十章导读、演讲时间点、可运行的 Python 例子和 Skill 盲评练习 |
+| [前沿实战](docs/technology/frontiers-2026-12.md#labs) · [网页版](https://pyramiding.github.io/llm-interview-warehouse/?view=resources&q=%E5%89%8D%E6%B2%BF%E5%AE%9E%E6%88%98#library) | 10 个可运行的 Python 实验，含搜索 Agent 自进化、长期记忆、Agentic RL、KV 缓存等，附 20 道新题和 20 篇延伸阅读 |
+| [12 月大模型前沿选读](docs/technology/frontiers-2026-12.md) | 按 10 个方向读 24 篇论文，每组都能跳到对应的面试题解 |
 | [公司与团队技术地图](docs/technology/team-map.md) | 团队公开项目、技术方向和项目出处 |
 | [工业技术案例库](docs/technology/industrial-cases.md) | 系统如何设计、效果怎样量、指标适用于什么条件 |
 | [JD 技能图谱](docs/technology/jd-skills.md) | 本站收录的校招、社招和实习 JD 中出现的技能词 |
@@ -99,6 +103,9 @@
 
 ## 最近更新
 
+- **2026-12-16** [四个方向的大厂面经](docs/interviews/frontier-cases.md)新增 51 篇记录和 153 个问题，另补充腾讯算法岗二面内容。
+- **2026-12-16** 补充[十个前沿实验](docs/technology/frontiers-2026-12.md#labs)，每篇附可运行代码、预期输出和两道面试题。
+- **2026-12-16** 新增[土豆姐 pstack 中文导读](docs/technology/lauren-tan-pstack.md)、[12 月前沿论文选读](docs/technology/frontiers-2026-12.md)和 12 道配套练习。 [网页版查教程](https://pyramiding.github.io/llm-interview-warehouse/?view=resources&q=%E5%9C%9F%E8%B1%86%E5%A7%90#library)
 - **2026-12-11** 整理六家大模型团队的 44 位负责人和研究者，附公开任职或贡献出处、主页及代表作。 [六家大模型团队人物](docs/people-model-teams.md)
 - **2026-12-11** 人物目录新增 22 位字节相关人物，补充 4 位已有档案的论文与学术入口。 [字节跳动与 Seed 人物](docs/people-bytedance-seed.md)
 - **2026-12-11** 新增 23 篇面经、17 条官网岗位、5 份备考资料和 8 条话题。 [更新详情](docs/incremental-2026-12-11.md)

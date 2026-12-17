@@ -131,11 +131,18 @@ a release with `0kay-pm install --build @razuresoft/0kay@0.1.4`, check with
 
 ```sh
 # one-time setup
+./scripts/install.sh        # deps + builds the plugin UI pages; --check to report only
 make deps-python           # pip install -e . for L.I.F.E
 make deps-node             # npm install for the agent
 npm --prefix webui install # WebUI dependencies
 make proto                 # generate protobuf code
 ```
+
+The plugin UI pages — the chat page included — are build output and are not in
+git. A fresh clone therefore has no page module at all, and the WebUI dies in
+the browser with `Failed to fetch dynamically imported module: …/chat.js`.
+`./scripts/install.sh` builds them (it is the same script CI, the Dockerfile and
+the packaging build call); to do it alone, run `bash scripts/build-plugin-ui.sh`.
 
 Then run each service in its own terminal:
 

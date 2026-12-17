@@ -30,7 +30,7 @@ Or to pin an SDK version (see the Go compatibility note below):
 <!-- x-release-please-start-version -->
 
 ```sh
-go get -u 'github.com/openai/openai-go/v4@v4.10.0'
+go get -u 'github.com/openai/openai-go/v4@v4.12.0'
 ```
 
 <!-- x-release-please-end -->
@@ -878,39 +878,40 @@ See the [full list of request options](https://pkg.go.dev/github.com/openai/open
 
 ### Pagination
 
-This library provides some conveniences for working with paginated list endpoints.
-
-You can use `.ListAutoPaging()` methods to iterate through items across all pages:
+Use `.ListAutoPaging()` to iterate over all files in your project. The SDK
+fetches more pages as needed. `Limit` sets the page size. Both examples
+assume the enclosing function returns an error.
 
 ```go
-iter := client.FineTuning.Jobs.ListAutoPaging(context.TODO(), openai.FineTuningJobListParams{
+iter := client.Files.ListAutoPaging(context.TODO(), openai.FileListParams{
 	Limit: openai.Int(20),
 })
-// Automatically fetches more pages as needed.
 for iter.Next() {
-	fineTuningJob := iter.Current()
-	fmt.Printf("%+v\n", fineTuningJob)
+	fmt.Println(iter.Current().ID)
 }
 if err := iter.Err(); err != nil {
-	panic(err.Error())
+	return err
 }
 ```
 
-Or you can use simple `.List()` methods to fetch a single page and receive a standard response object
-with additional helper methods like `.GetNextPage()`, e.g.:
+To fetch one page at a time, call `.List()` and then `.GetNextPage()`.
+After the last page, `.GetNextPage()` returns `nil, nil`.
 
 ```go
-page, err := client.FineTuning.Jobs.List(context.TODO(), openai.FineTuningJobListParams{
+page, err := client.Files.List(context.TODO(), openai.FileListParams{
 	Limit: openai.Int(20),
 })
+if err != nil {
+	return err
+}
 for page != nil {
-	for _, job := range page.Data {
-		fmt.Printf("%+v\n", job)
+	for _, file := range page.Data {
+		fmt.Println(file.ID)
 	}
 	page, err = page.GetNextPage()
-}
-if err != nil {
-	panic(err.Error())
+	if err != nil {
+		return err
+	}
 }
 ```
 
@@ -1268,7 +1269,15 @@ client := openai.NewClient(
 
 The SDK generates a local `CallID` and never sends it to the API. `RequestID`
 comes from the current response's `x-request-id` header when available.
-Treat it as server-supplied data when exporting telemetry.
+For metrics, copy only the fields you need. Omit both IDs. A server can
+include private data in `RequestID`.
+
+The SDK passes events by value. Copies of a retry event share its
+`ServerDelay` pointer. To keep the hint, check for `nil` and copy the
+value of `*e.ServerDelay`. All delays use `time.Duration`. To report
+seconds, use `e.PlannedDelay.Seconds()` in the retry callback and
+`e.TotalWait.Seconds()` in the completion callback.
+
 `ServerDelay` is nil for local backoff. An explicit zero delay still produces a
 notification. A server delay above the configured limit stops retries with
 `retry_delay_exceeded` and produces no wait notification.

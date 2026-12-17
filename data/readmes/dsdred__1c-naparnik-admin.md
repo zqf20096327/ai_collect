@@ -6,6 +6,16 @@
 
 Один бинарник на Go, без Node.js и внешних зависимостей: SQLite встроена, интерфейс админки вшит через `go:embed`.
 
+## [Видеокурс для администратора](https://dsdred.github.io/1c-naparnik-admin/)
+
+**17 уроков · 34 минуты 16 секунд · Русская озвучка и субтитры**
+
+**[▶ Смотреть курс в браузере](https://dsdred.github.io/1c-naparnik-admin/)** · [Уроки и памятки](course/README.md) · [Скачать проект с курсом (ZIP)](https://github.com/dsdred/1c-naparnik-admin/archive/refs/heads/main.zip)
+
+Начните с установки на [Windows](https://dsdred.github.io/1c-naparnik-admin/#start), [Linux](https://dsdred.github.io/1c-naparnik-admin/#linux) или [в Docker](https://dsdred.github.io/1c-naparnik-admin/#docker). Если шлюз уже работает, переходите к [настройке прав](https://dsdred.github.io/1c-naparnik-admin/#access), [выпуску токена](https://dsdred.github.io/1c-naparnik-admin/#token) и подключению [Cline](https://dsdred.github.io/1c-naparnik-admin/#cline), [OpenCode](https://dsdred.github.io/1c-naparnik-admin/#opencode), [Codex CLI](https://dsdred.github.io/1c-naparnik-admin/#codex) или [DeepSeek Harness](https://dsdred.github.io/1c-naparnik-admin/#dsh).
+
+Для просмотра без интернета распакуйте архив и откройте `course/index.html` в браузере.
+
 ## Кому подходит
 
 Проект рассчитан на разработку с нескольких машин и работу внутри организации. Один экземпляр шлюза может обслуживать нескольких пользователей с отдельными ключами доступа к API Напарника. В админке можно управлять токенами для IDE, смотреть журнал запросов и отслеживать лимиты по ключам.

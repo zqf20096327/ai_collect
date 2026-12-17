@@ -90,6 +90,42 @@ Let's get started: [LLM vs AI Agent](https://outcomeschool.com/blog/llm-vs-ai-ag
 
 ---
 
+## AI Agent vs Chatbot
+
+In this blog, we will learn about AI Agent vs Chatbot. We will also see what a chatbot is, how rule-based and LLM-based chatbots work, what an AI Agent is, how a chatbot and an AI Agent handle the same customer request, how they differ from each other, and when to use which one.
+
+We will cover the following:
+
+- What is a chatbot?
+- Rule-based chatbots
+- LLM-based chatbots
+- What is an AI Agent?
+- The same request: chatbot vs AI Agent
+- AI Agent vs Chatbot
+- When to use which one?
+
+Let's get started: [AI Agent vs Chatbot](https://outcomeschool.com/blog/ai-agent-vs-chatbot)
+
+---
+
+## AI Agent vs Agentic AI
+
+In this blog, we will learn about AI Agent vs Agentic AI. We will also see what an AI Agent is, how it works, what Agentic AI is, how many agents work together inside it, the same problem solved with both, how they differ from each other, and when to use which one.
+
+We will cover the following:
+
+- What is an AI Agent?
+- How does an AI Agent work?
+- What is Agentic AI?
+- How does Agentic AI work?
+- The same problem with both
+- AI Agent vs Agentic AI
+- When to use which one
+
+Let's get started: [AI Agent vs Agentic AI](https://outcomeschool.com/blog/ai-agent-vs-agentic-ai)
+
+---
+
 ## How does Function Calling work in LLMs?
 
 In this blog, we will learn about how Function Calling works in LLMs. We will see what it is, why we need it, the key insight behind it, and how it powers AI agents and assistants step by step.
@@ -562,6 +598,24 @@ We will cover the following:
 - When to use LangGraph
 
 Let's get started: [How does LangGraph work?](https://outcomeschool.com/blog/how-does-langgraph-work)
+
+---
+
+## LangChain vs LangGraph vs LangSmith
+
+In this blog, we will learn about LangChain vs LangGraph vs LangSmith. We will also see the problem each one solves, how LangChain connects the building blocks, how LangGraph controls an agent with nodes, edges, and state, how LangSmith shows us what is happening inside, how the three work together, and when to use which one.
+
+We will cover the following:
+
+- The problem: building an LLM application from scratch
+- What is LangChain?
+- What is LangGraph?
+- What is LangSmith?
+- How do the three work together?
+- LangChain vs LangGraph vs LangSmith
+- When to use which one
+
+Let's get started: [LangChain vs LangGraph vs LangSmith](https://outcomeschool.com/blog/langchain-vs-langgraph-vs-langsmith)
 
 ---
 

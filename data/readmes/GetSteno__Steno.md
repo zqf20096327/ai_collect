@@ -4,19 +4,29 @@
 
 *English · [Français](README.fr.md)*
 
-**A meeting assistant that runs on your Mac or Linux computer (Debian, Ubuntu).** Sténo
-transcribes your calls (Teams, Slack, Zoom, Webex, Discord, FaceTime, Google Meet…) and your
-in-person meetings, writes the summary, and answers your spoken questions by searching your code,
-Jira, Confluence or Datadog. It uses the AI agent you already have (Claude Code, Codex, Gemini
-CLI, OpenCode…), with your own subscription, or a local model that works offline. Audio and
-transcription never leave your computer, and **Sténo never publishes anything**: it reads, you
-publish.
+**Your notes and your meetings in one place, on your own computer.**
+
+Sténo keeps your notes, transcribes your meetings and writes sourced summaries of them;
+everything stays on your Mac or Linux computer (Debian, Ubuntu).
+
+Notes come first. The home screen, "Today", starts with a field to jot a note, then shows your day,
+your open actions and your recent notes. Notes are written in Markdown and can cite meetings,
+extracts, people, projects, actions, decisions and other notes. When you start listening during a
+call (Teams, Slack, Zoom, Webex, Discord, FaceTime, Google Meet…) or an in-person meeting, Sténo
+transcribes it, and the meeting page reads as one document, with the transcript in a side panel.
+Each decision and action of a summary points at the sentences it comes from. Sténo also answers your
+spoken questions by searching your code, Jira, Confluence or Datadog. It uses the AI agent you
+already have (Claude Code, Codex, Gemini CLI, OpenCode…), with your own subscription, or a local
+model that works offline. Audio and transcription never leave your computer, and **Sténo never
+publishes anything**: it reads, you publish.
 
 *One-minute tour:*
 
 https://github.com/user-attachments/assets/9541ed06-d9bd-410f-96b4-951504dd28b7
 
-![Meeting summary](docs/screenshots/en/meeting-summary-light.png)
+![Today, the home screen](docs/screenshots/en/today-light.png)
+
+![A meeting page and its summary](docs/screenshots/en/meeting-summary-light.png)
 
 ## Where does my data go?
 
@@ -55,17 +65,20 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
 - **End-of-meeting re-transcription** with a more accurate model and a fixed language (the
   interface language by default): no more French/English mix from the live pass.
 - **Speakers**: identified at the end of the meeting ("Speaker 1, 2…"), and renamable.
-- **Speaking time** (Transcript tab): each speaker's share and the total, worked out on your
+- **A meeting page that is one document**: your notes, the summary, the extracts and the requests
+  follow one another on a single page, and the transcript opens in a side panel (beside the page,
+  or over it when narrow) from a note's time or from a summary source, at the right sentence.
+- **Speaking time** (transcript panel): each speaker's share and the total, worked out on your
   computer from the sentences' times. Until the speakers are told apart at the end of the meeting:
   you against the others. Asides, echoes and silences do not count; when two people talk at once,
   that moment is split between them. It follows a renamed speaker, a deleted sentence and the
   re-transcription; no AI call, nothing sent anywhere, shown for confidential meetings too, and not
   in the summary, the exports or `steno mcp`.
-- **Correct a sentence by hand** once the meeting is over (Transcript tab, pencil): search, exports,
+- **Correct a sentence by hand** once the meeting is over (transcript panel, pencil): search, exports,
   `.steno` files and a new summary read the correction; the transcribed text can be restored, the
   end-of-meeting re-transcription never undoes it, and the word you fixed can be added to the
   vocabulary in one click.
-- **Edit the summary by hand** (Summary tab, « Modify »): your text is saved as a new version, and the
+- **Edit the summary by hand** (Summary section, « Modify »): your text is saved as a new version, and the
   agent's versions stay in the history; « Restore this version » makes an earlier one current again, as
   a copy. Exports, the copy for chat and mail, `.steno` files and `steno mcp` read the edited text.
   « Regenerate » asks before it replaces your edits. The decisions and actions tables do not change with
@@ -194,9 +207,10 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
 - **Extracts**: keep just the important moment of a meeting. In the transcript, "Choose a
   passage" puts a checkbox on each sentence (Space ticks one, Shift+Space every sentence since the
   last one ticked, Escape leaves); type an optional title or comment and "Save as an extract". A
-  marked moment of the notepad becomes one too (its button in the Notes tab: the sentences said
+  marked moment of the notepad becomes one too (its button in the Notes section: the sentences said
   30 s before and after it, its label as the title). Asides can never be chosen. Extracts are
-  listed above the transcript and in the project's "Extracts" tab, and Search finds them by title.
+  listed in the meeting's "Extracts" section and in the project's "Extracts" tab, and Search finds
+  them by title.
   Each one can be copied or saved as text with its context line ("Weekly committee, 12 March 2026,
   10:42–10:44"), as Markdown, or as a `.steno` file (a short meeting holding only its sentences,
   optionally protected by a password; the recipient opens it like any meeting file), renamed or
@@ -216,6 +230,11 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   actions: "Keep" saves one as an extract, "Dismiss" drops it, and nothing becomes an extract
   without you. Asides are never in a chapter or a suggestion. A confidential meeting gets chapters
   only from the local AI, and never a suggested extract.
+- **Sourced summaries**: each decision and action of a summary points at the sentences it comes
+  from, with no extra AI call. In the Summary section, ▶ plays them when the audio is kept and "Show in
+  the transcript" opens the transcript at them, highlighted; the Decisions & actions and project
+  pages link to them too. A decision gets them only when its line is the summary's own wording;
+  editing the summary by hand keeps them, writing it again replaces them.
 - **Share a meeting with another Sténo user**: in a meeting's export menu, "Share as a Sténo
   file…" asks whether the transcript goes in, then saves a `.steno` file (summary with its https
   links to code and tools, decisions, actions with their checks, participants' names and, when
@@ -286,11 +305,35 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   give this page.
 - **History**: full-text search, decisions and actions, natural-language questions, and a
   read-only MCP server (`steno mcp`) for your agents, which also exposes projects (status, open
-  actions with their checks, standing decisions) and your extracts, and filters every tool by
-  project.
+  actions with their checks, standing decisions), your extracts and your notes outside meetings
+  (`list_notes`, `get_note`), and filters every tool by project.
+- **Today**: Sténo opens on "Today" (first in the sidebar, then Notes, Meetings, Projects,
+  Decisions & actions, Live and Settings, ⌘1 to ⌘7). It lists the day's meetings, notes and calendar
+  events in time order, with a "now" line, a field to write a note straight away, the open actions
+  and the recent notes. "New note" (⌘N) sits at the top of the sidebar, and "Recent" there mixes the
+  latest notes and meetings. Nothing starts by itself: the screen never listens, calls the AI or
+  asks for the calendar permission. Collapsing the sidebar (⌘\, Ctrl+\ on Linux and Windows, or
+  the button) leaves a narrow icon rail (search, new note, the sections, listening) instead of
+  hiding it.
+- **Notes outside meetings**: the "Notes" section (second in the sidebar, after "Today") keeps what is not a
+  meeting: a title, a Markdown text saved as you type and shown formatted in place (live preview), with a
+  formatting bar, ⌘B / ⌘I / ⌘K / ⌘E (Ctrl on Linux and Windows), lists that continue on Enter and a `/` menu,
+  your own tags (the same list as meetings),
+  an optional project and a "Confidential" switch. A note in a confidential project is
+  confidential, and stays so if the project is deleted, moved or made public. Search, the tag
+  filter and project pages find them, and "Export as Markdown" saves one as a file. Retention
+  never deletes notes; "Delete everything" does. Your agent reads the non-confidential ones
+  through `steno mcp` (`list_notes`, `get_note`). Saving a note only redoes what changed, and the
+  `[[` menu never reads note texts.
+  A note can cite other content: type `[[` to cite a note, or `@` to cite a meeting, an extract, a
+  person, a project, an action or a decision, and pick it from the menu (filter by kind with
+  Alt-← / Alt-→). The reference shows as a chip with the target's current title, and a click opens
+  it (⌘-click or Ctrl-click edits it instead). `[[` also creates a note on the fly when none
+  matches. A target that was deleted stays in the text, struck through. "Update titles" in the
+  note's menu rewrites the labels to the current titles; nothing else ever rewrites them.
 - **Sténo in your agent**: a skill and the MCP server installed in one click in Claude Code,
   Codex… ("*rewrite yesterday's summary as a client email*", "*what are my open actions?*",
-  "*where does project Orion stand?*", "*stick to project Orion*").
+  "*where does project Cygne stand?*", "*stick to project Cygne*").
 - UI and summaries in **English or French** (follows the system automatically); light, dark or
   automatic appearance, in thirteen themes that colour the whole window, sidebar included
   (Sténo, Ocean, Lagoon, Forest, Olive, Sand, Terracotta, Peony, Dusk, Amethyst,
@@ -480,7 +523,7 @@ Linux specifics:
 - **Video-conferencing apps**: the unofficial Teams client (Teams for Linux), Slack, Zoom,
   Webex, Discord (.deb, Snap or Flatpak packages); Teams and Meet in a browser through the
   "Browser" entry. Sténo captures the audio of the call app only, not other apps.
-- **Global shortcuts**: they work under X11. Under Wayland (Ubuntu's default session), create
+- **Global shortcuts**: they work under X11, including double presses such as `Alt+Alt`. Under Wayland (Ubuntu's default session), create
   them in Settings › Keyboard › Custom Shortcuts with the commands Sténo shows
   (`steno-app --toggle`, `--aside`, `--note`, `--mark`, `--start [--title=…] [--project=<id>]`, `--stop`). The tray icon menu and the desktop entry also
   offer these actions.
@@ -571,16 +614,16 @@ in the log (`RUST_LOG=debug`) and every other environment variable Sténo reads:
 | Where | What |
 |---|---|
 | Menu bar (status bar on Linux) | Start / stop listening, in-person meeting, pause, mute mic, latest answers, open Sténo |
-| Window | Meetings (summary, transcript, requests, notes, context), Projects, Live, Search, Decisions & actions, Settings · zoom ⌘+ / ⌘− / ⌘0 (Linux: Ctrl) |
+| Window | Today, Notes, Meetings (summary, transcript, requests, notes, context), Projects, Decisions & actions, Live, Settings (Search: ⌘K) · zoom ⌘+ / ⌘− / ⌘0 (Linux: Ctrl) |
 | Voice | "*Hey Sténo, search / check / take a note / summarize / cancel…*", "*Hey Sténo, stop listening*" (French or English; wake word and verbs are configurable) |
-| Shortcuts | ⌃⌥S start/stop · ⌃⌥Space aside (hold) · ⌃⌥N quick note · ⌃⌥M mark this moment in the notes (Linux: Ctrl+Alt+…, or `steno-app --toggle / --start / --stop / --aside / --note / --mark` bound in the desktop settings). A shortcut that cannot be registered (taken by another app, misspelled) is reported once by a notification and no longer shown in the menu |
+| Shortcuts | ⌃⌥S start/stop · ⌃⌥Space aside (hold) · ⌃⌥N quick note · ⌃⌥M mark this moment in the notes (Linux: Ctrl+Alt+…, or `steno-app --toggle / --start / --stop / --aside / --note / --mark` bound in the desktop settings). Each one is set in Settings › Audio & transcription with a key recorder (Edit, then press the keys): one or two modifiers (⌃ ⌥ ⇧ ⌘) and one other key, or the same modifier pressed twice (`Alt+Alt`, `Shift+Shift`, `Fn+Fn` on macOS), nothing else; two shortcuts cannot share a value. A double press is watched by the audio helper, which only sees that a key is down (never which letters you type), and only while a double press is set: on macOS it needs the Accessibility permission, on Linux it works on X11 sessions only (not Wayland, even with XWayland), and on Windows it needs no permission but a lone Alt tap still opens the focused app's menu bar and a lone Windows tap opens Start. A shortcut that cannot be registered (taken by another app, no longer valid) is reported once by a notification and no longer shown in the menu |
 | CLI | `steno ask "what did we decide about the export?"` · `steno export <id> [--format txt|srt|vtt]` · `steno export <id> --format steno [--transcript] [--password-file <file>] [--out <dir>]` · `steno export-project <id> [--transcript] [--password-file <file>] [--out <dir>]` · `steno import <file>.steno [--project <id>] [--confidential] [--update] [--password-file <file>]` · `steno import <file>.steno --merge-into <meeting id>` · `steno export-selection --meetings <id>… | --projects <id>… --out <dir> [--transcript] [--password-file <file>]` · `steno import <file>.zip [--project <id>] [--confidential] [--update] [--password-file <file>]` · `steno import <recording or transcript> [--title <title>] [--date <date>] [--project <id or name>] [--confidential] [--context <text>]` · `steno import <folder or Granola export.csv> [--project <id or name>] [--confidential]` · `steno meetings delete <id>… [--yes]` · `steno doctor` · `steno mcp` · `steno mcp call <tool>` · `steno listen status | start [--title <title>] [--project <id or name>] | stop` · `steno skill install` · every command: [`docs/cli.md`](docs/cli.md) |
 
 `steno ask` exits with 0 only when it printed an answer: 1 when there is none (agent failure,
 request cancelled, timed out), 3 when the request is refused by design (confidential meeting or
 project, local AI only, publishing outside), so `steno ask "…" > answer.md && …` stops there.
 
-Give your agent read-only access to your meetings: `steno skill install` (or Settings →
+Give your agent read-only access to your notes and meetings: `steno skill install` (or Settings →
 Agent → "Sténo in your agent"). The skill is copied to `~/.claude/skills` and
 `~/.agents/skills`, and the `steno` MCP server is registered in Claude Code, Codex and Gemini CLI;
 running it again repairs a registration that still points to a former `steno` (after moving from
@@ -616,11 +659,18 @@ The interface language and the consent message are shared when the file has them
   600), without the asides, never for a confidential meeting (marking a meeting confidential
   deletes it), deleted with the meeting, by the transcript retention or with "Delete the audio".
   It is in no export, `.steno` file, MCP tool or prompt ([`docs/decisions.md`](docs/decisions.md), D-004).
+- **Notes outside meetings** (the "Notes" section) are stored on your computer like meetings.
+  A confidential note never leaves it: no AI call, and `steno mcp` answers "note not found"
+  as for an unknown one. Only the non-confidential ones are readable by your agent, through
+  `steno mcp`, read-only. A note that cites confidential content (a meeting, an extract, a
+  project, another note…) becomes confidential, and says which reference is the reason; only you
+  make it public again, once no confidential reference is left. Exports and `steno mcp` show a
+  cited person as typed in the note, never looked up.
 - **Everything is stored locally**: database `~/Library/Application Support/Steno/steno.db` on
   macOS, `~/.local/share/Steno/steno.db` on Linux (mode 600). No Sténo server, no telemetry,
   no account. Every file and folder Sténo keeps, and the ones you can add to customise it:
   [`docs/files.md`](docs/files.md).
-- **Delete everything** (Settings → Privacy) erases meetings, projects, saved repositories and
+- **Delete everything** (Settings → Privacy) erases meetings, notes outside meetings, projects, saved repositories and
   connectors, backups and logs, and rewrites the database so no deleted text is left in it.
   Settings are kept; Claude Code and Codex sessions are cleaned, not the history of other agent
   CLIs (exact scope in [`SECURITY.md`](SECURITY.md)).

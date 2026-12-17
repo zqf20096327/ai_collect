@@ -1,6 +1,10 @@
 # agent-mux
 
-Cross-engine dispatch layer for built-in harness adapters: codex, claude, gemini, experimental agy, and Grok Build CLI. One CLI, one JSON result contract, adapter boundary for more.
+**Current support is limited to Codex.** Other adapters remain available for
+legacy workflows. Verify them independently before relying on them.
+
+Dispatch Codex workers from the command line, follow their progress and
+resume work using one JSON result format.
 
 > **Go rewrite.** agent-mux was recently rewritten from TypeScript to Go -- static binary, goroutine-based supervision, no runtime dependencies.
 > The TS version is preserved on the `agent-mux-ts` branch.
@@ -8,7 +12,8 @@ Cross-engine dispatch layer for built-in harness adapters: codex, claude, gemini
 
 ## What It Does
 
-AI coding harnesses (Codex, Claude Code, Gemini CLI, experimental agy, and Grok Build CLI) are powerful but isolated -- each has its own CLI flags, event format, sandbox model, and session lifecycle. agent-mux connects them through one JSON contract and prompt-driven worker identity.
+agent-mux manages worker profiles, prompt delivery, timeouts and recovery.
+Each dispatch has a local record you can inspect after the process exits.
 
 Workers are defined as markdown files with YAML frontmatter. The prompt is the worker. No config files, no role tables, no indirection.
 
@@ -69,20 +74,26 @@ when available, and Go version.
 ./agent-mux config prompts --json
 ./agent-mux config engines
 ./agent-mux config engines --json
+./agent-mux config engines --json | jq '.[] | select(.engine == "codex") | {engine, models, model_source, model_status}'
 ./agent-mux config engines --refresh-models --engine agy --json   # explicit agy model-cache refresh
 ./agent-mux config engines --refresh-models --engine grok --json  # explicit Grok model-cache refresh
 ```
 
-`config prompts` reflects your local `~/.agent-mux/prompts/` directory. `config engines --json` is the active engine/model/capability source of truth for dispatch validation. For Codex, it queries the PATH-resolved CLI once per process: live `codex debug models`, bundled catalog on failure, then a conservative legacy fallback. Successful catalogs replace one another; they are never unioned.
+`config prompts` lists your local `~/.agent-mux/prompts/` files. Check the Codex row in `config engines --json` for the selected executable, version, visible models and reasoning levels. Discovery uses `codex debug models` first, then the bundled catalog and finally a conservative legacy list if discovery fails. Check `model_source` and `model_status` before relying on a fallback.
 
-**GPT-5.6 Sol Max and Ultra** require an explicit model and a live or bundled catalog that proves the requested tier:
+**Preview Codex settings** before running a worker. These examples use model and effort pairs listed by Codex CLI 0.177.3 and 0.178.0. Availability varies by account.
 
 ```bash
-./agent-mux preview -E codex -m gpt-5.6-sol -e max -C /repo "Hard bounded task"
-./agent-mux -E codex -m gpt-5.6-sol -e ultra -C /repo "Hardest bounded task"
+./agent-mux preview -E codex -m gpt-6-luna -e high --codex-leaf --sandbox read-only -C . "Summarize the README"
+./agent-mux preview -E codex -m gpt-6.3-astra -e ultra -C . "Review the retry logic"
+./agent-mux preview -E codex -m gpt-6.3-astra -e persistent -t 3600 -C . "Complete the bounded migration and run its tests"
 ```
 
-Codex 0.144.1 reports Max and Ultra for Sol and Terra, Max for Luna, and only through xhigh for GPT-5.5/5.4/5.4-mini. Ultra may trigger native Codex collaboration, but agent-mux does not promise delegation. Tracked opt-in profile examples live in [examples/profiles](examples/profiles/); existing personal profiles are not changed.
+`max`, `ultra` and `persistent` require an explicit model whose catalog lists the effort. A hidden profile pin fails before dispatch. Choose a visible replacement and try `agent-mux preview -P <profile> -m <model> -e <effort> -C . "Check settings"`. See [profile examples](examples/profiles/) and [catalog behavior](docs/config.md#codex-model-selection).
+
+Check `dispatch_spec.sandbox` in a Codex preview. For a read-only task, pass `--sandbox read-only` and expect `sandbox: "read-only"` and `full_access: false`. The latter describes the full-access switch. `--no-full` by itself leaves the default sandbox mode unchanged. A preview ID is reserved for the proposed run. Only a completed result proves the worker ran successfully.
+
+`--codex-leaf` disables native Codex collaboration tools on launch and resume with Codex CLI 0.177.3 or newer. Shell processes remain independent. Omit the flag for workers that need native delegation. Agent-mux timeouts still apply at every effort.
 
 **Profile-based dispatch** (engine, model, effort, timeout, system prompt all resolved from the profile):
 
@@ -120,7 +131,7 @@ Worker identity lives in `~/.agent-mux/prompts/<name>.md`. Each file is a markdo
 ```markdown
 ---
 engine: codex
-model: gpt-5.4
+model: gpt-6.3-astra
 effort: high
 timeout: 1800
 description: "Scoped implementation with built-in verification"
@@ -142,6 +153,9 @@ You are a lifter. You build what was specified, verify it works, and report back
 
 ## Engines
 
+Only the Codex row is supported. Other rows describe the last tested
+behavior of legacy adapters. They may differ from current CLI behavior.
+
 | Engine | Resume | Structured events | Activity/tokens | Steering | Multimodal/image |
 |--------|--------|-------------------|-----------------|----------|------------------|
 | `codex` | yes | yes | activity + tokens, no cost | inbox resume / abort | no |
@@ -152,9 +166,9 @@ You are a lifter. You build what was specified, verify it works, and report back
 
 Engine CLIs must be installed separately -- agent-mux dispatches to them, it does not bundle them.
 
-`agy` is CLI-first experimental support. agent-mux internally invokes the local `agy` CLI with its fixed `--sandbox`, rejects operator-supplied portable sandbox/permission/reasoning/max-turn/full-access options, stores provider diagnostics in private `agy.log`, and does not imply plugins, MCP, browser automation, Google services, or provider service actions.
+The legacy `agy` adapter uses the CLI. agent-mux internally invokes the local `agy` CLI with its fixed `--sandbox`, rejects operator-supplied portable sandbox/permission/reasoning/max-turn/full-access options, stores provider diagnostics in private `agy.log`, and does not imply plugins, MCP, browser automation, Google services, or provider service actions.
 
-`grok` is Grok Build CLI support through a conservative headless contract. The current built-in default is `grok-4.5`, verified against Grok CLI `0.2.93`; refresh the allowlist with `agent-mux config engines --refresh-models --engine grok --json` after Grok CLI updates. The default v1 path remains adapter-owned `--prompt-file` plus `--output-format streaming-json`; agent-mux writes private prompt/session/debug sidecars, predeclares an exact UUID session for resume, omits native sandbox flags by default, disables native subagents, memory, auto-update, alt-screen, web search, image/multimodal surfaces, custom sandbox policy, and native allow/deny rules. It accepts model, effort, explicit supported Grok sandbox profiles including `off`, and opt-in AgentMUX-owned v1.5 report controls. For v1.5, `grok-worker-report-schema=agent-mux.worker-report.v1` requests a text/code-only structured worker report over the same private prompt-file transport; `worker_report.json` is the sanitized canonical public artifact, while `grok_prompt.md` and resume prompt sidecars stay private. Raw native `prompt-json` and `json-schema` are not user-facing passthrough options. The v1.5 report path is fake-covered for bounded text-only worker reports and live-smoke-proven on Grok CLI 0.2.93 for bounded text dispatch, but it remains opt-in and does not imply media, search, tools, ACP, MCP, plugins, memory, or subagents. Explicit add-dir, permission-mode, reasoning, full-access, max-turns, web/X, image, native allow/deny, plugin/MCP/hook, trace/export, debug-file, best-of-n, subagent, and memory controls are rejected. It does not claim X search, web search, image input/output, structured tool telemetry, token usage, cost usage, or GAAL-native session indexing.
+The legacy `grok` adapter runs Grok Build in headless mode. The current built-in default is `grok-4.5`, verified against Grok CLI `0.2.93`; refresh the allowlist with `agent-mux config engines --refresh-models --engine grok --json` after Grok CLI updates. The default v1 path remains adapter-owned `--prompt-file` plus `--output-format streaming-json`; agent-mux writes private prompt/session/debug sidecars, predeclares an exact UUID session for resume, omits native sandbox flags by default, disables native subagents, memory, auto-update, alt-screen, web search, image/multimodal surfaces, custom sandbox policy, and native allow/deny rules. It accepts model, effort, explicit supported Grok sandbox profiles including `off`, and opt-in AgentMUX-owned v1.5 report controls. For v1.5, `grok-worker-report-schema=agent-mux.worker-report.v1` requests a text/code-only structured worker report over the same private prompt-file transport; `worker_report.json` is the sanitized canonical public artifact, while `grok_prompt.md` and resume prompt sidecars stay private. Raw native `prompt-json` and `json-schema` are not user-facing passthrough options. The v1.5 report path is fake-covered for bounded text-only worker reports and live-smoke-proven on Grok CLI 0.2.93 for bounded text dispatch, but it remains opt-in and does not imply media, search, tools, ACP, MCP, plugins, memory, or subagents. Explicit add-dir, permission-mode, reasoning, full-access, max-turns, web/X, image, native allow/deny, plugin/MCP/hook, trace/export, debug-file, best-of-n, subagent, and memory controls are rejected. It does not claim X search, web search, image input/output, structured tool telemetry, token usage, cost usage, or GAAL-native session indexing.
 
 ## Features
 
@@ -173,7 +187,7 @@ Engine CLIs must be installed separately -- agent-mux dispatches to them, it doe
 
 | Engine | Personal use (OAuth) | Otherwise (`env var`) |
 |--------|---------------------|----------------------|
-| Codex | OAuth device auth via `codex auth` (`~/.codex/auth.json`) | `OPENAI_API_KEY` |
+| Codex | `codex login` or `codex login --device-auth` | `codex login --with-api-key` reads a key from stdin |
 | Claude | OAuth via `claude` binary login (subscription) | `ANTHROPIC_API_KEY` |
 | Gemini | `gcloud auth` application-default credentials | `GEMINI_API_KEY` |
 | agy | Owned by the local `agy` CLI configuration | No agent-mux-managed fallback |

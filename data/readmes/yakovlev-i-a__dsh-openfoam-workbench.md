@@ -1,13 +1,13 @@
 # OpenFOAM Workbench (dsh-openfoam-workbench)
 
-A native **DeepSeek Harness** plugin for OpenFOAM: 71 tools and 18 on-demand
+A native **DeepSeek Harness** plugin for OpenFOAM: 72 tools and 19 on-demand
 skills for case setup, inspection, meshing, solver development, multi-region CHT
 runs, durable background jobs, off-screen renders, paper reproduction and an
 experience library. The agent gets one surface — a thin always-on core prompt
 (`CORE.md`), procedural skills, and tools that enforce the conventions instead of
 asking the model to remember them.
 
-**v0.9.69 · 71 tools · 18 skills** · validated on **OpenFOAM 14**
+**v0.9.70 · 72 tools · 19 skills** · validated on **OpenFOAM 14**
 (org) and **v2606** (com) with **ParaView 6.2** · in the
 [awesome-dsh-plugin](https://awesome-dsh-plugin.com/p/yakovlev-i-a/dsh-openfoam-workbench/)
 catalog. Pre-1.0: tools and on-disk conventions may still change between minor
@@ -92,11 +92,15 @@ All of them end with the same restart.
 contain `etc/bashrc` (org `openfoam14` and com `vYYMM` are told apart by name),
 and looks for ParaView in `/opt` and on `PATH`.
 
-Everything is editable from **Settings → Plugins → OpenFOAM Workbench** once DSH
-has mounted the plugin (`lib/settings-schema.js` exports a native schemastery
-`Config`: `foamRoots`, `caseRoots`, `paraviewPython`, `language`, `scaleAskAbove`,
+Everything is editable from **Settings → Plugins → OpenFOAM Workbench → configure**
+once DSH has mounted the plugin (`lib/settings-schema.js` exports a native
+schemastery `Config`: `foamRoots`, `allowedReadRoots`, `remoteHosts`, `remoteControl`, `paraviewPython`, `language`, `scaleAskAbove`,
 `logTailBytes`, `writeMode`, `enforceToolRouting`, `enforceWorkspaceLayout`, `escalationAuthority`,
-`extraCommands`, …). The schema borrows the schemastery copy that ships with DSH,
+`extraCommands`, …). A field appears there only if it is marked volatile — DSH
+commits a form save into the running reference and the plugin reads it on the
+next call without a restart; the form itself is rendered by `client.js`
+(`plugins.row.config`). `adoptRuns` and `corePath` are read at mount and remain
+profile-patch only. The schema borrows the schemastery copy that ships with DSH,
 so the bundle keeps zero npm dependencies.
 
 Prefer YAML, or discovery found the wrong path? Override in your **profile** patch
@@ -108,7 +112,7 @@ Prefer YAML, or discovery found the wrong path? Override in your **profile** pat
   config:
     foamRoots: { org: /opt/openfoam14, com: /usr/lib/openfoam/openfoam2606 }
     paraviewPython: /opt/paraview/bin/pvpython
-    caseRoots: [/path/to/cases]   # relative case paths resolve from cwd otherwise
+    allowedReadRoots: [/path/to/source-tree]  # extra roots for the read-only source tools
     language: ru                  # '' = OS locale, 'ru'/'en'/... or a name forces one
 ```
 
@@ -130,12 +134,17 @@ defaultDistribution: org
 
 ## What you get
 
-- **Tools** (`openfoam_*`, 71): env/version, tutorials, copy a case or a series
-  (`case_clone`), the workspace skeleton that stops a session inventing its own
-  tree (`workspace_init` + `workspace_audit`), the case and figure journals that say what each variant is and which files a picture owns (`case_record`, `figure_record`), solver clone/build/smoke,
+- **Tools** (`openfoam_*`, 74): env/version, tutorials, copy a case or a series
+  (`case_clone`), snapshot a written time into a new case (`case_restart`), the workspace skeleton that stops a session inventing its own
+  tree (`workspace_init` + `workspace_audit`), the workspace journal and research log (`journal` at the root, `note` appends a decision), the case register that says what each variant is and which files a picture owns (`case_record`, `figure_record`), solver clone/build/smoke,
   durable async runs (`run_solver_async` → `run_list` / `solver_status` /
   `run_watch`, and a harness job whose `End` wakes the agent; a run that stops
-  writing closes its job with a diagnosis after `closeStalledAfterMinutes`), progress, ETA and
+  writing closes its job with a diagnosis after `closeStalledAfterMinutes`; a
+  remote runs: `remote_sync` (rsync up/down), `remote_run` (detached `setsid`
+  launch + registration), `remote_probe` / `run_watch` (status and log over SSH),
+  `remote_stop`; a hand-started run is registered with `run_attach`;
+  `remoteControl` = off | ask | allow gates mutations on top of the `remoteHosts`
+  allowlist), progress, ETA and
   the final verdict (`solve_verify`), meshing (STL → blockMesh/snappy → checkMesh), renders (inline
   PNG, multi-region, saved frames recorded in `figures.md`), table plots (`openfoam_plot`: .dat/.csv →
   PNG + generic script + JSON data, one `figures.md` entry; `compare_series` for RMS, bias and
@@ -157,7 +166,7 @@ defaultDistribution: org
   of a PDF (`pdf_text`), papers, experience, and a usage self-audit that also
   reports the cumulative counts in the profile storage. Verdicts on huge logs read only the tail (`logTailBytes`, 4 MB
   by default) instead of the whole file.
-- **Skills** (`SKILL.md`, load on demand, 18): case-builder, cht, lts-ch,
+- **Skills** (`SKILL.md`, load on demand, 19): case-builder, cht, lts-ch, remote-runs,
   solver-development, library-dev (a run-time library in its own repo), code-modify,
   meshing, amr (adaptive refinement: the dictionaries, the flux table, the two
   flavours' different meaning for the same pair), radiation (which model, the
@@ -248,7 +257,7 @@ The long parts live in `docs/`, one page each — the README stays a map:
 
 | page | what is in it |
 |---|---|
-| [docs/conventions.md](./docs/conventions.md) | the `<case-dir-name>.foam` entry file, relative paths and `caseRoots`, the geometry-scale gate, 2D cases and the `empty` axis, multi-region (CHT) behaviour, custom `.so` libraries (`libPaths` / `env` / `libbin`) |
+| [docs/conventions.md](./docs/conventions.md) | the `<case-dir-name>.foam` entry file, relative paths and the session workspace, the geometry-scale gate, 2D cases and the `empty` axis, multi-region (CHT) behaviour, custom `.so` libraries (`libPaths` / `env` / `libbin`) |
 | [docs/write-policy.md](./docs/write-policy.md) | what each mutating tool does by default and why: previews for physics, approval for `libs`/`functions`, `changeId` + `undo` |
 | [docs/security.md](./docs/security.md) | what the gates do, what they do not cover, `enforceToolRouting`, and the audited `openfoam_escalate` path |
 | [docs/design.md](./docs/design.md) | **why** it is shaped this way: the fact/procedure/tool split, the limits and their reasons, state and what survives what, the release contract, the decision log |

@@ -184,14 +184,29 @@ with GcpuSandbox("http://127.0.0.1:8820", api_key="sk-acme", encrypted=True) as 
 ## Run the whole computer
 
 To run the model and the agent OS together on the GPU, see [docs/QWEN4_SETUP.md](docs/QWEN4_SETUP.md) and
-[docs/RUNNING.md](docs/RUNNING.md). Standard Hugging Face models (`Qwen/Qwen3-8B`, `meta-llama/Llama-3.1-8B-Instruct`, …)
-work with `--adapter auto`, which is the default.
+[docs/RUNNING.md](docs/RUNNING.md). The server picks the engine settings for the
+model (`--adapter auto`, the default):
+
+| Model | Chat API | GPU agents |
+|---|---|---|
+| Qwen4, Qwen3.5 (tested: Qwen4-35B-A3B FP8, Qwen3.5-4B) | yes | yes |
+| Standard Hugging Face models with a chat template (tested: `Qwen/Qwen3-8B`, `Qwen/Qwen2.5-7B-Instruct`) | yes | not yet: the server starts without them |
 
 ```bash
 make -j4 && make tokenizer MODEL=~/qwen4-fp8-view
-python3 sandbox/py/frontend/gcpu_serve.py --model ~/qwen4-fp8-view --gpu 0 --port 8811 --agents 8 --gpu-only \
-  --api-keys "team:sk-team"
-python3 sandbox/py/gcpu_console.py      # or open http://127.0.0.1:8811/console
+python3 sandbox/py/frontend/gcpu_serve.py --model ~/qwen4-fp8-view --gpu 0 --port 8811 --agents 8 \
+  --api-keys "team:sk-team"               # --gpu-only is now the default
+python3 sandbox/py/gcpu_console.py        # or open http://127.0.0.1:8811/console
+```
+
+Run K-way execution-verified GPU branching over HTTP or the Python SDK (all branches share one KV prefix cache; `verify_cmd` runs on the GPU in each branch's own workspace, and the first branch that passes cancels the others):
+
+```python
+from sandbox.py.gcpu_sdk import GcpuClient
+cli = GcpuClient("http://127.0.0.1:8811", api_key="sk-team")
+res = cli.run_agent_task("Fix the rounding bug", repo="/path/to/repo", branches=4,
+                         verify_cmd="python3 -m unittest discover -s tests")
+print(res["branching"]["winner_branch"], res["diff"])
 ```
 
 ---
@@ -208,8 +223,9 @@ All numbers were measured on an NVIDIA A100-SXM4-80GB with the GCPU boot process
 | CPU used while serving | **0.00 cores** at 2,471 tok/s | vLLM: 1.49 cores | `core/tests/cpu_flat.py` |
 | 1,000 isolated tool turns | **0.72 s** | `bwrap`: 94.0 s | [SANDBOX_BENCHMARK.md](docs/SANDBOX_BENCHMARK.md) |
 | 128-branch patch and verify | **0.72 s** | `bwrap`: 14.0 s | [SANDBOX_BENCHMARK.md](docs/SANDBOX_BENCHMARK.md) |
-| 100-task coding benchmark | **88 / 100** | vLLM + host loop: 66.3 | [bench/agentic/REPORT.md](bench/agentic/REPORT.md) |
-| Output matches vLLM | **64/64** token-identical | 4 models | `core/tests/acceptance.py` |
+| 100-task coding benchmark, one attempt per task | **66–72 / 100** (4 runs) | vLLM + host loop: 64–68 (3 runs) | [bench/agentic/REPORT.md](bench/agentic/REPORT.md) |
+| The same with 4 branches, the repository's own tests pick the answer | **74 / 100** | | [bench/agentic/REPORT.md](bench/agentic/REPORT.md) |
+| Output matches vLLM (batch-invariant mode) | **64/64** token-identical | A100: Llama-3.1-8B, Qwen3-8B and OLMoE-1B-7B on 1 GPU, Qwen3-32B on 2 and on 4 (4 needs vLLM 0.32). [Independently on H100](docs/H100_RESULTS.md): the same models, Qwen3-32B on 4 | `core/tests/acceptance.py` |
 | Red-team attacks | **72/72** blocked, 0 escapes | | [security_report.md](sandbox/results/security_report.md) |
 
 <!-- TODO before publishing: reconcile these numbers with docs/STATUS.md (2026-12-10):
@@ -239,12 +255,16 @@ Hybrid prompt cache (Qwen4-35B-A3B, 1.3k-token prefix): **54–58 ms** warm vs. 
 
 | Workload (A100-SXM4-80GB) | GCPU (tok/s) | vLLM (tok/s) | Speedup | Server CPU (GCPU / vLLM) |
 |---|---:|---:|---:|---|
-| **Qwen4-35B-A3B FP8 + MTP k=3**, B=1 (1× A100) | **274.7** | 203.8 | **+34.8%** | **0.0 s** / active |
+| **Qwen4-35B-A3B FP8 + MTP k=3**, B=1 (1× A100 only, see note) | **274.7** | 203.8 | **+34.8%** | **0.0 s** / active |
 | **Qwen4-35B-A3B FP8 + n-gram k=3**, copy/edit (1× A100) | **353** | 235 (MTP) | **+50.2%** | **0.0 s** / active |
 | **Qwen4-35B-A3B FP8 + MTP k=3**, code rename (1× A100) | **241** | 218 | **+10.6%** | **0.0 s** / active |
 | **Qwen4-35B-A3B FP8 + MTP k=3**, B=64 (1× A100) | **2,709** | 2,511 | **+7.9%** | **0.0 s** / active |
 | **Qwen4-35B-A3B FP8 + MTP k=3**, TP=2 B=1 / B=32 (2× A100) | **334 / 2,662** | 316 / 2,564 | **+5.7% / +3.8%** | **0.0 s** / active |
 | **Qwen3-32B BF16**, TP=4 B=64 (4× A100) | **3,400** | 3,112 | **+9.3%** | **0.0 s** / 21.9–32.1 s |
+
+**Note:** these are A100 results, and they don't all carry over to other GPUs. In particular, the single-stream MTP speedup
+(B=1, +34.8%) is specific to the A100: in an [independent H100 test](docs/H100_RESULTS.md),
+GCPU was 14.9% slower than vLLM at B=1 and 27.1% faster at B=64.
 
 On plain decoding with Llama-3.1-8B, Qwen3-8B, OLMoE-1B-7B and Qwen3-32B, GCPU is within about 1% of vLLM while using 0.0 s
 of server CPU.
@@ -260,7 +280,8 @@ of server CPU.
   **1.73 s** vs. **17.90 s** for unencrypted host `bwrap` (**6.11 s** with 8 CPUs).
 - **Native CPython 3.12 on the GPU** (`nvptx64`, no emulator): `unittest` runs in **0.143 s**, down from 2.1 s, and
   output matches native CPython on **70/74** benchmark repos.
-- **K-way search:** 12 hard tasks × 4 branches share one KV prefix cache. **9/12** pass, and losing branches are cancelled early.
+- **K-way search:** 100 tasks × 4 branches that share one KV prefix cache; the repository's own tests, run on the GPU, pick the
+  branch. **74/100** pass a hidden test suite, and 195 losing branches were cancelled early.
 </details>
 
 ---
@@ -308,8 +329,8 @@ Full status: [docs/STATUS.md](docs/STATUS.md).
 
 - **Networking on the GPU:** TCP/IP, TLS 1.3, HTTP, `curl` and `git clone` already work over a test link. Next: Python sockets and `pip install`.
 - **Hardware confidential computing:** validation inside an H100/H200/B200 confidential VM, with signed NVIDIA attestation.
-- **Smarter search:** `top_p` / `top_k` sampling for branches, then K=4 and K=8 sweeps on the full benchmark.
-- **Defaults:** making `--gpu-only` the default and promoting native `git` and `cc` out of experimental.
+- **Smarter search:** better checks than a repository's visible tests (14 of 100 tasks pass those and still fail the hidden ones), then K=8.
+- **Defaults:** promoting native `git` and `cc` out of experimental.
 
 ## License
 

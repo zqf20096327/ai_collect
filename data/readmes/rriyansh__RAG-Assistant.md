@@ -75,10 +75,15 @@ git clone https://github.com/rriyansh/RAG-Assistant.git && cd RAG-Assistant
 [ -f .env ] || cp .env.example .env
 # Keep provider credentials unset to smoke-test the UI and API without model calls.
 docker compose up --build api frontend
-Open [http://localhost:3000](http://localhost:3000) and check `curl --fail --silent --show-error http://127.0.0.1:8000/health` (the API health check still uses `127.0.0.1` and has no origin restriction).
 ```
 
-Requires Docker Engine/Desktop with Compose. Open http://127.0.0.1:3000 and check `curl --fail --silent --show-error http://127.0.0.1:8000/health` in another terminal. Stop with Ctrl+C. The Compose file already starts both services. For native development (Python 3.11 and Node.js 22), see [Run locally](#run-locally), which includes a one-command loopback-only launcher. Provider credentials or local Ollama models are required only for the corresponding inference features, not startup.
+Requires Docker Engine/Desktop with Compose. Open [http://localhost:3000](http://localhost:3000), which matches the default browser origin allowed by Compose. In a second terminal, run:
+
+```bash
+curl --fail --silent --show-error http://127.0.0.1:8000/health
+```
+
+The API health check does not call a model. Stop the stack with Ctrl+C. The Compose file already starts both services. For native development (Python 3.11 and Node.js 22), see [Run locally](#run-locally), which includes a one-command loopback-only launcher. Provider credentials or local Ollama models are required only for the corresponding inference features, not startup.
 
 ### Local Ollama + Supabase sign-in
 

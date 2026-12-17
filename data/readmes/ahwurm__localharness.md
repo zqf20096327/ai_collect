@@ -6,7 +6,7 @@
 
 [![GitHub stars](https://img.shields.io/github/stars/ahwurm/localharness?style=social)](https://github.com/ahwurm/localharness/stargazers) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Run AI agents on the models you already run locally.**
+**The agent harness, metaharness, and runtime for your local models**
 
 LocalHarness is an open-source, self-hosted agent harness for local LLMs. It connects to a model you serve over an OpenAI-compatible API (vLLM, llama.cpp, Ollama or LM Studio), or starts one for you, and gives it agents, defined in YAML, with tools, MCP servers, a permission gate in front of every tool call, and helper agents that each work in a fresh context with only the tools they are allowed. A small core runs the agent loop; memory, the phone app, Discord, image generation, the self-improvement loop and a headless browser for JavaScript-rendered pages are plugins that you turn on or off with one command. Use it as a coding and research agent on your own machine, with no account and no telemetry.
 
@@ -50,7 +50,7 @@ Agents are YAML. A project's agents live in its `.localharness/agents/` and your
 
 ## Supported runtimes
 
-Point it at vLLM, llama.cpp, Ollama or LM Studio; the agents, tools, permission gate and plugins are the same on all four. Every runtime is reached through one OpenAI-compatible client, and `init` can attach to an endpoint that is already running. Live-validated means run on the [DGX Spark](docs/reference-architectures/dgx-spark.md) reference machine; recorded bench runs exist for vLLM only. Strata is a fifth, narrower case: a third-party server for one model family (Swift Qwen3.8 Flash-Next) that the harness offers only for that model's files, launching an install you confirmed; it is validated with the `IQ3_XXS` GGUF build.
+Point it at vLLM, llama.cpp, Ollama or LM Studio; the agents, tools, permission gate and plugins are the same on all four. Every runtime is reached through one OpenAI-compatible client, and `init` can attach to an endpoint that is already running. Live-validated means run on the [DGX Spark](docs/reference-architectures/dgx-spark.md) reference machine; recorded bench runs exist for vLLM only. Strata is a fifth, narrower case: a third-party server for one model family (Swift Qwen3.8 Flash-Next) that the harness offers only for that model's files, launching an install you confirmed; it is validated with the `IQ3_XXS` GGUF build. Basalt is a sixth, attach-only case: a third-party engine for NVIDIA Blackwell GPUs that you start yourself and the harness attaches to; it is validated with Qwen4-35B-A3B's NVFP4 pack.
 
 | Runtime | Harness starts the server | Tool calling | Token counting | Live-validated |
 |---|---|---|---|---|
@@ -59,6 +59,7 @@ Point it at vLLM, llama.cpp, Ollama or LM Studio; the agents, tools, permission 
 | **Ollama** | spawns `ollama serve` | native | exact with the `exact-tokenizer` extra, else estimated | CPU round-trip |
 | **LM Studio** | drives headless `lms` | native | exact with the `exact-tokenizer` extra, else estimated | CPU round-trip |
 | **Strata** | launches the install you confirmed | native | estimated | RTX 5090 workstation: Swift Flash-Next `IQ3_XXS` launched by the harness at 205–289 tok/s, mean 244; Qwen4-35B-A3B `UD-Q4_K_XL` attached by hand at 348–444 tok/s, mean 398 ([reference](docs/reference-architectures/moe.md)) |
+| **Basalt** | no: you start it, the harness attaches | native | exact | RTX 5090 workstation: Qwen4-35B-A3B NVFP4 pack attached by hand at 451–716 tok/s, mean 569 ([reference](docs/reference-architectures/qwen4-35b-a3b.md#on-basalt)) |
 
 A session with no temperature set sends none, so the server's sampling defaults apply; pin one on the server (llama-server's `--temp`, vLLM's `--generation-config`). Setup: [llama.cpp](docs/runtimes/llamacpp.md), [Ollama](docs/runtimes/ollama.md), [LM Studio](docs/runtimes/lmstudio.md), [Strata](docs/runtimes/strata.md), vLLM ([reference architectures](docs/reference-architectures/README.md)); the code is [the provider layer](src/localharness/provider/).
 

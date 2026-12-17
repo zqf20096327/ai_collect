@@ -15,18 +15,47 @@ brew install ambujone/tap/frugl
 |---|---|
 | "Where to go on holiday can vary greatly depending on your preferences, budget, and interests. ..." | **"Arr, choose a port on the open sea, or a small island on the mainland."** |
 
-**[Make this model in 5 minutes](#try-it-in-5-minutes)** or
-**[check if your model fits](https://ambujone.github.io/frugl/)** in your browser.
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/frugl-pirate-phone.svg">
+  <img src="assets/frugl-pirate.svg" width="830" alt="A terminal: SmolLM2-135M-Instruct answers 'Where should I go on holiday?' in a general way. frugl trains it for 100 steps on 207 pirate chats in 45 seconds. Asked the same question again it answers 'Arr, choose a port on the open sea, or a small island on the mainland.'">
+</picture>
+
+*A recording on an M4 MacBook Air with the training at 20x speed. This run trained in 45 seconds.*
+
+**[Make this model in 5 minutes](#try-it-in-5-minutes)** on your computer or
+**[teach a tiny AI in your browser](https://ambujone.github.io/frugl/teach.html)**
+with no login and no install.
+[Watch a recording of the page of `frugl app`](https://ambujone.github.io/frugl/app.html),
+where you train a model with a few clicks.
+
+### Free notebooks
+
+Each one teaches Qwen3-0.6B one job on a free Colab GPU. Open it and click
+**Runtime > Run all**. You need a Google account.
+
+| Job | Start | What comes out | Before | After |
+|---|---|---|---|---|
+| Support chats | [Start on Colab](https://colab.research.google.com/github/ambujone/frugl/blob/main/notebooks/support.ipynb) (24 minutes) | The agent's next step with every detail | 42 of 400 right | **274 of 400 right** |
+| Receipts | [Start on Colab](https://colab.research.google.com/github/ambujone/frugl/blob/main/notebooks/receipt.ipynb) (25 minutes) | Each item with its count and price and the total | 2 of 187 right | **131 of 187 right** |
+| SQL | [Start on Colab](https://colab.research.google.com/github/ambujone/frugl/blob/main/notebooks/sql.ipynb) (27 minutes) | The query that answers a question about a table | 271 of 400 right | **317 of 400 right** |
+| Home assistant | [Start on Colab](https://colab.research.google.com/github/ambujone/frugl/blob/main/notebooks/assistant.ipynb) (21 minutes) | The action for a request with every detail | 17 of 400 right | **239 of 400 right** |
+<!-- Add a row only after a full pass on Colab with the scores of that pass. Next: report. The 8B notebook goes last. -->
+
+The test questions are not in the training. The scores are from our own run of
+each notebook. Before means the same model with the task explained in its prompt.
+A longer prompt does better and the [jobs page](https://ambujone.github.io/frugl/jobs.html)
+has those scores. Each notebook has a cell for your own data too.
 
 **Big models need a lot of memory to train. frugl makes them fit.** It cut this
 training step from 15.40 GiB to 8.25 GiB and then ran it on a laptop with no fan:
 
 <a href="https://ambujone.github.io/frugl/"><img src="assets/llama-memory.png" width="830" alt="Fine-tune all 1.2 billion weights of Llama 3.2 1B on a 16 GB MacBook Air. One training step of 128 tokens plans 15.40 GiB as written and 8.25 GiB with frugl."></a>
 
-- **A bigger model on a free GPU.** frugl taught Qwen3-8B from new examples on
-  Kaggle's free 16 GB GPU.
+- **A bigger model on a free GPU.** frugl taught Qwen3-8B to talk like a pirate on
+  a free 16 GB cloud GPU. [How it fits](docs/guide.md#qlora).
 - **It checks before it starts.** Training can need more memory than you have.
   frugl works that out first and tells you what to change.
+  [Check your model](https://ambujone.github.io/frugl/) in your browser.
 - **No outside packages.** You install frugl and a C compiler.
 
 frugl is a special-purpose programming language for LLMs, like SQL is for
@@ -35,7 +64,6 @@ the code.
 [The evidence](#the-evidence) has the numbers behind each line above.
 
 [![test](https://github.com/ambujone/frugl/actions/workflows/test.yml/badge.svg)](https://github.com/ambujone/frugl/actions/workflows/test.yml)
-[![Open in Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/code/adwee59412/frugl-quickstart)
 
 ## What you can use it for
 
@@ -144,9 +172,16 @@ seconds the first time.
   values in 8 bits ([the run](docs/guide.md#llama-32-1b-from-hugging-face)).
 - **Qwen3-8B on a free 16 GB Kaggle GPU.** A 30-step LoRA fine-tune with the
   model's weights in 4 bits peaked at 13,363 MiB ([the run](docs/guide.md#qlora)).
-- **GPT-2 124M trained in 3.13 GiB** at batch 16x256 on the CPU of an M4 Mac.
+- **GPT-2 124M trained in 3.13 GiB** at batch 16x256 on the CPU of an M4 Mac with
+  `--budget 3.1GiB`. That budget takes 16% more computing.
   PyTorch took 6.90 GiB in its default mode. Tuned by hand it took 3.82 GiB and
   was faster than frugl ([how it was measured](docs/memory-planning.md#measured-against-pytorch)).
+
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/pytorch-memory-dark.svg">
+    <img src="assets/pytorch-memory-light.svg" width="830" alt="Peak memory to train GPT-2 124M: PyTorch 6.90 GiB, PyTorch with checkpointing 5.32 GiB, PyTorch tuned by hand 3.82 GiB, frugl with a 3.1 GiB budget 3.13 GiB.">
+  </picture>
+
 - **No outside packages.** All 12 packages in
   [Cargo.lock](https://github.com/ambujone/frugl/blob/main/Cargo.lock) are
   frugl's own. It needs a C compiler.
@@ -163,7 +198,26 @@ line that makes it fit:
 
 A training run is one file that frugl writes for you and you can change. frugl
 runs on Macs with Apple silicon and on Linux x86_64 with or without an NVIDIA
-GPU. It is pre-alpha with one author.
+GPU. On Windows x86_64 it runs [on the CPU](docs/guide.md#windows). It is
+pre-alpha with one author.
+
+## Built with frugl
+
+These are all our own so far:
+
+- [promptjit](https://github.com/ambujone/promptjit): an add-on that moves the AI
+  calls that repeat from a big AI to a tiny one that frugl trains. In one test the
+  tiny AI took 86% of the work from an AI 60 times its size
+  ([watch it](https://ambujone.github.io/promptjit/))
+- [Teach a tiny AI in your browser](https://ambujone.github.io/frugl/teach.html):
+  it learns from a list of names and invents new ones
+- [Five jobs for a small model](https://ambujone.github.io/frugl/jobs.html):
+  every test answer before and after training
+- [A support desk's rules](examples/support): a small model that writes the next
+  step for a support agent
+
+Made something with frugl? [Show it here](https://github.com/ambujone/frugl/issues/new?template=show_what_you_built.yml)
+and I will add it to this list.
 
 ## When to use something else
 
@@ -179,7 +233,8 @@ GPU. It is pre-alpha with one author.
 
 ## Limits
 
-- frugl trains small text models such as SmolLM2, Qwen3, Llama 3.2 and Gemma 3.
+- frugl trains small text models such as SmolLM2, Qwen3, Llama 3.2, Gemma 3 and
+  Gemma 4 E2B.
   The guide lists the [models checked so far](docs/guide.md#models-checked-against-transformers).
 - A model as small as the pirate gets many facts wrong.
 - The big runs were short. The largest full one is Qwen2.5-3B for 5 steps and the

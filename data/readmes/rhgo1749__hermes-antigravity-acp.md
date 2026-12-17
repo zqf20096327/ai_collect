@@ -29,7 +29,7 @@ or emulates Google OAuth tokens.
 
 | Topic | Status |
 |---|---|
-| Current release | [v0.13.0](https://github.com/rhgo1749/hermes-antigravity-acp/releases/tag/v0.13.0), default unified CLI 1.5.29; standalone opt-out ACP server 1.5.2 |
+| Current release | [v0.13.2](https://github.com/rhgo1749/hermes-antigravity-acp/releases/tag/v0.13.2), default unified CLI 1.5.32; standalone opt-out ACP server 1.5.2 |
 | Hermes | `>=0.21.6` CI-proven floor; stable baseline v1.0.0 |
 | OS evidence | Ubuntu 24.04 x86_64 dedicated-UID clean room; Linux aarch64, macOS arm64, Windows x64/arm64 native hosted-CI lifecycle evidence |
 | Catalog (checked 2026-12-08) | Listed for Linux, macOS, and Windows at 0.12.0; see [official entry](https://github.com/NousResearch/hermes-agent/blob/main/plugin-catalog/antigravity-acp-provider.yaml) for the current pin |
@@ -45,7 +45,7 @@ No Docker, sudo, account mux, or Hermes fork is needed.
 On Linux or macOS:
 
 ```bash
-git clone --branch v0.13.0 https://github.com/rhgo1749/hermes-antigravity-acp.git
+git clone --branch v0.13.2 https://github.com/rhgo1749/hermes-antigravity-acp.git
 cd hermes-antigravity-acp
 python3 scripts/install_acp.py install
 python3 scripts/install_acp.py status
@@ -65,7 +65,7 @@ hermes plugins validate hermes-plugin/antigravity-acp --install-deps
 
 **What is verified:** the hosted clean-room runs the install and handshake
 route (see [historical evidence](docs/official-server-1.4.4-clean-room-e2e-2026-11-07.md)).
-There is no published end-to-end authentication or inference result for v0.13.0.
+There is no published end-to-end authentication or inference result for v0.13.2.
 
 **Harness behavior (observable, ours):** `verify` requires no credentials, its
 own code reads no credential stores, and the probe sends exactly one
@@ -102,7 +102,7 @@ standalone lane both remain on ACP server 1.5.2; always follow the catalog
 SHA rather than guessing.
 
 Since v0.13.0 (issue #211) the **default official runtime for both routes is the
-unified CLI (`1.5.29`)** — fresh installs, login, and the mux spawn contract
+unified CLI (`1.5.32`)** — fresh installs, login, and the mux spawn contract
 select it by default; the pinned standalone server `1.5.2` survives as an
 explicit opt-out (`--runtime standalone`, `ACP_MUX_RUNTIME=standalone`). Full
 selection and rollback contract: [docs/opt-in-cli-runtime.md](docs/opt-in-cli-runtime.md).
@@ -149,6 +149,10 @@ The Parked-MCP engine was authored by [Nanako0129](https://github.com/Nanako0129
 loopback Streamable-HTTP MCP endpoint that parks requests for Hermes to execute.
 The Replay engine is not deprecated. Existing `antigravity-acp-mcp` and
 `agy-mcp` IDs resolve as aliases of the default provider.
+
+Multimodal input support across server declaration, core send path, and plugin
+wiring (image / audio / video), including the two-sided contract required before
+native audio can work: [docs/multimodal-media-contract.md](docs/multimodal-media-contract.md).
 
 To enable Replay, set the following in the installed provider's
 `launch_config.json` under the selected Hermes home's

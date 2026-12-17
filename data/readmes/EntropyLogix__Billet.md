@@ -30,6 +30,8 @@ Billet is `blt` and [blt-loop](#blt-loop), its review loop for coding agents.
 With the shell installer, on macOS or Linux (also WSL): it installs `blt` and
 blt-loop. blt-loop needs `git`. The receive command also needs
 `gh`, logged in. Add `--no-loop` after `sh -s --` to install only `blt`.
+Add `--alias NAME` after `sh -s --` to install the skill also under a short
+alias, for example `bl`.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/EntropyLogix/Billet/main/install.sh | sh
@@ -44,9 +46,12 @@ brew install entropylogix/tap/blt
 sh "$(brew --prefix)/share/blt/loop/install.sh"
 ```
 
+Add `--alias NAME` to `loop/install.sh` to install a short alias skill.
+
 With PowerShell, on Windows: it installs `blt.exe` and puts the blt-loop files
 in `$Dir\loop` (by default `%LOCALAPPDATA%\Programs\blt\loop`). Then run the
-`Next:` command that it prints, in Git Bash (add `-NoLoop` to skip blt-loop).
+`Next:` command that it prints, in Git Bash (add `-NoLoop` to skip blt-loop,
+or `-Alias NAME` to install a short alias skill).
 If `loop/install.sh` stops with `refusing to replace …: it
 is not a blt-loop link`, remove `~/.local/bin/blt-loop` and run it again. WSL
 has no such limit: in WSL, use the shell installer.
@@ -122,14 +127,19 @@ latest release for the platform, checks it against the release's `SHA256SUMS`,
 and installs `blt` into `~/.local/bin`. Then it copies the archive's `loop/` to
 `~/.local/share/blt/loop/` and runs its `install.sh`, which installs the
 blt-loop skill for all agents and the `blt-loop` command next to `blt`. If that
-fails, `blt` stays, and the last line is
-`Next: ~/.local/share/blt/loop/install.sh`. A release without `loop/` prints
-`blt X.Y.Z has no blt-loop`. Pass `--version X.Y.Z` or `--dir DIR` after
-`sh -s --` to choose another release or directory, and `--no-loop` to skip
-blt-loop. It installs nothing when the checksum does not match.
+fails without `--alias`, `blt` stays, and the last line is
+`Next: ~/.local/share/blt/loop/install.sh`. With `--alias`, a failure keeps the
+earlier install, prints the same `Next:` line, and exits nonzero. A release
+without `loop/` prints `blt X.Y.Z has no blt-loop`. Pass `--version X.Y.Z` or
+`--dir DIR` after `sh -s --` to choose another release or directory,
+`--alias NAME` to install a short alias skill next to blt-loop, and `--no-loop`
+to skip blt-loop. It refuses an alias name that is a built-in command of an
+agent, the name of another installed skill, or not a valid skill name. It
+installs nothing when the checksum does not match.
 
 On Windows, the installer accepts `-Version X.Y.Z` or `-Dir C:\Tools\blt` to
-select a release or install directory. It verifies `SHA256SUMS` before it
+select a release or install directory, and `-Alias NAME` to add that option
+to the printed `Next:` command. It verifies `SHA256SUMS` before it
 writes `blt.exe` and adds the directory to the user `PATH` when needed. The
 `blt-<version>-<target>.zip` archive contains `blt.exe`, `LICENSE`,
 `licenses/`, and `loop/`. The installer puts `loop` in `$Dir\loop` and prints
@@ -140,13 +150,23 @@ With Cargo and Rust 1.89 or newer, each of these commands installs `blt` and
 
 ```sh
 cargo install --locked blt         # from crates.io
-cargo install --locked --git https://github.com/EntropyLogix/Billet --tag v1.5.1
+cargo install --locked --git https://github.com/EntropyLogix/Billet --tag v1.5.2
 cargo install --path . --locked    # from a checkout
 ```
 
 To install the agent skill from a checkout, run `loop/install.sh`. It uses
 `blt-loop` next to `blt` on `PATH`. Both programs must match the checkout's
 version. If they do not, run `cargo install --path . --locked` first.
+Add `--alias NAME` to install a second small skill with that name next to
+`blt-loop` for each agent. A call of the alias calls `/blt-loop` with the same
+arguments and reads `../blt-loop/SKILL.md`. It has the same `allowed-tools` as
+`blt-loop`. A new install or update rewrites the alias; `--remove-alias`
+removes it, and `--uninstall` removes it with the blt-loop skill. The
+installer refuses an alias name that is a built-in command of an agent, the
+name of another installed skill, or not valid for a skill, and the refusal
+ends with a `Next:` line. The name check is best effort; the person who picks
+the alias owns any conflict it cannot see. Without `--alias`, no alias skill
+is installed.
 
 Every release on GitHub carries `blt` for macOS (arm64 and x86_64), Linux
 (x86_64 and arm64, statically linked), and Windows (x86_64 and arm64) with a
@@ -219,8 +239,8 @@ link's target. `show`, `check`, and `start` print
 visible, and `check --json` always names the absolute path of the registry it
 read. `blt init` ignores `BLT_DIR`, initializes the current directory only,
 and warns that the variable is ignored. An unset or empty `BLT_DIR` changes
-nothing. `blt-loop` follows `BLT_DIR` in the same way: its `Root:` and the
-loop documents are in the named registry.
+nothing. `blt-loop` asks `blt` for the registry, so it follows `BLT_DIR` in
+the same way: its `Root:` and the loop documents are in the named registry.
 
 ### Linked worktrees
 
@@ -250,9 +270,10 @@ that checkout. A `.git` file that Git cannot resolve, including when Git is
 missing, is refused with the `.git` file and Git's error. `blt init` refuses
 in all of these cases before changing files, and in a usable linked worktree
 prints `Next: cd MAIN && blt init`. The rooted commands printed by blt-loop run
-from the main checkout and therefore use this same registry. `BLT_DIR` takes
-precedence over this redirection and is the way to use a registry from a
-linked worktree whose main checkout cannot be located.
+from the main checkout and therefore use this same registry. `blt-loop` asks
+`blt` for the registry when it needs it and has no lookup of its own.
+`BLT_DIR` takes precedence over this redirection and is the way to use a
+registry from a linked worktree whose main checkout cannot be located.
 
 ### Issue numbers
 
@@ -429,9 +450,12 @@ duplicate IDs, a gap in the issue numbers (a number that skips one or more
 unused numbers; give the issue the first unused number with
 `blt update KEY --number N`), conflict markers, missing blockers, dependency
 cycles, inconsistent fields, a pending or mismatched `.blt/.move` journal, an
-unreadable `memory.md`, unexpected files, and a leftover legacy `/.*.tmp-*` rule
-in `.blt/.gitignore` (the anchored form never ignored nested temporary
-files). Each problem prints as `path: problem` with a `hint:` line in text;
+unreadable `memory.md`, unexpected files, a leftover legacy `/.*.tmp-*` rule in
+`.blt/.gitignore` (the anchored form never ignored nested temporary files), and
+a missing `* text=auto eol=lf` rule or an old `* text eol=lf` rule in
+`.blt/.gitattributes` (`blt init` writes the new rule and replaces the old rule
+in place, so Git uses LF for text files under `.blt/` and leaves binary files
+unchanged). Each problem prints as `path: problem` with a `hint:` line in text;
 `check --json` prints `{"registry": PATH, "problems": [{path,problem,hint}]}`,
 where `registry` is the absolute path of the `.blt` directory it read. Exit is
 1 when problems exist, 0 when clean. `check` only reports — it never modifies
@@ -686,7 +710,9 @@ worktree it appends the `Registry:` line naming the registry.
 and Google Antigravity. It runs a review loop on top of Billet; the `blt`
 binary does not depend on it. `install.sh` installs it with `blt` (see
 [Install](#install)); each release archive has `loop/`. Or run
-`loop/install.sh` from a clone. In Google
+`loop/install.sh` from a clone. To install a short alias for the skill on your
+machine, run `loop/install.sh --alias NAME`; see [Installation
+details](#installation-details). In Google
 Antigravity (`agy`), start a role with `/blt-loop dev ID`. `blt-loop work ID`
 can run role sessions in `claude`, `codex` or `agy`; an `agy` role session
 runs with `--dangerously-skip-permissions`, so its writes are not limited to
@@ -699,8 +725,10 @@ start a role when the person asks in words, in the same session or in a new
 one (see [`loop/README.md`](loop/README.md#roles-from-words)).
 
 A copy installed before blt-loop 1.4.5 cannot warn about its version.
-Install the skill again once to get the check. The new copy warns when
-`blt` is newer or the installed skill has no `VERSION` file.
+Install the skill again once to get the check. blt-loop warns when `blt`
+is newer than the skill; then it gives the command to install the skill
+again. It also warns when `blt` on PATH is older than the skill; then it
+names that `blt` and gives the install link.
 
 Its designer, architect and contract auditor work on `open` issues, so a
 person approves a proposal before them.

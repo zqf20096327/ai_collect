@@ -21,7 +21,14 @@
   <a href="#enterprise-confidential-ai-cjae">Confidential AI Spec</a> • 
 </p>
 
+
 ---
+
+Verified Research & Benchmarks
+
+• Erdős Problem #778 (K₇ & K₈ Winning Strategy Certificates): Engineered, solved, and independently verified using JVMAI. 
+
+• OpenTron JVMAI — Deterministic NIST ACVP FIPS 203 (ML-KEM-1024) Verification Proof: Self-verified against 112/112 NIST ACVP vectors with Project Panama off-heap zeroization.
 
 ## 🚀 What is JVMAI?
 

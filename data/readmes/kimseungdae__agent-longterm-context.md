@@ -1,5 +1,7 @@
 # agent-longterm-context (ALC)
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/kimseungdae-agent-longterm-context-qyyzav?v=3a8955784970ffeba63295a3dd45cb81)](https://m8ven.ai/mcp/kimseungdae-agent-longterm-context-qyyzav?s=readme)
+
 **Long-term memory for AI agents in one SQLite file. No LLM calls to store, no embeddings, no server, zero dependencies.**
 
 On [LongMemEval-S](https://github.com/xiaowu0162/LongMemEval) (all 500 questions) Claude Haiku 5.5 answers **92.6%** correctly with this memory, at **$0.0065 per question**. The same model reading the whole history in its prompt scored 92.0% on a 50-question sample at $0.25 per question.
@@ -8,7 +10,26 @@ It runs as an MCP server (stdio) or a CLI on Node 22's built-in `node:sqlite`. R
 
 [한국어 README](README.ko.md) · [Changelog](CHANGELOG.md)
 
-> **New in 0.8.0:** domain-specific coding memory overhaul (`camelCase`/Korean-English compounds, global-bank project isolation `60.5% → 0%`, confirmed-constraint auto-injection, universal log noise sanitizer, failed `tool_result` error signatures, `inferred` staleness badges, and `focus @8k` out-of-the-box defaults). Full benchmark report (LongMemEval-S 470q + Haiku 5.5 + `gpt-6-luna` + domain coding EXP-1..10): [docs/domain-coding-benchmark.ko.md](docs/domain-coding-benchmark.ko.md) · [changelog](CHANGELOG.md).
+## Quick install
+
+Requires **Node.js 22.13+**. No npm packages (`npm install` is not needed).
+
+Tell your coding agent:
+
+```
+Clone https://github.com/kimseungdae/agent-longterm-context and install it by following AGENTS.md. Use the bank name my-project.
+```
+
+Or install it yourself:
+
+```sh
+git clone https://github.com/kimseungdae/agent-longterm-context.git
+cd agent-longterm-context
+node bin/alc.mjs doctor          # last line: 모두 통과 (all checks passed)
+claude mcp add agent-longterm-context -- node "$(pwd)/src/mcp.mjs" --bank my-project
+```
+
+Recommended coding setup, the auto-recall hook, and other clients: [Quick install details](#quick-install-details).
 
 ## Why use it
 
@@ -113,7 +134,7 @@ How to reproduce, the judge prompts, and every answer of every run: [bench/longm
 
 ---
 
-## Quick install
+## Quick install details
 
 Requires **Node.js 22.13+**. No npm packages (`npm install` is not needed).
 
@@ -213,7 +234,7 @@ Raw events are append-only: triggers forbid updating or deleting them. `context_
 
 **Ticket continuation and handoff notes (0.9.6).** When a board starts a prompt with `[티켓 세션 DEMO-42]`, the previous-session block looks for work on the same ticket in the same project. A new ticket with no previous session starts without that block. Ordinary sessions continue from ordinary sessions. Recall shows a matching excerpt from a long handoff note. Use its event ID with `context_read` to expand it.
 
-**Historical recall (0.9.5).** When a passage recurs in multiple projects or on different dates, `focus` can return the occurrence within the requested scope. An older commit hash remains searchable even if a later deployment message changes only the hash. Back up your bank before upgrading and restart your MCP client. On first open, existing banks rebuild the passage index from their original events (schema 4).
+**Historical recall (0.9.5).** When a passage recurs in multiple projects or on different dates, `focus` can return the occurrence within the requested scope. An older commit hash remains searchable even if a later deployment message changes only the hash. Back up your bank before upgrading and restart your MCP client. On first open, existing banks rebuild the passage index from their original events (schema 4). The rebuild took 9.4 to 19.9 s on a 489 MB bank copy, which can exceed hook timeouts: 15 s for `UserPromptSubmit` in `examples/claude-settings.json`, and 10 s for recall in the Pi and Hermes integrations. A killed rebuild rolls back, so the bank stays at schema 3 and the next hook tries again. Open a large bank once outside a hook (`node bin/alc.mjs state --bank <BANK>`) before you restart your clients. The upgrade is one-way: older versions cannot open a schema 4 bank, so restore the backup to go back.
 
 **Template lines (0.9.4).** Relay headers and session instructions that a bot repeats on every user message are not content. The auto-recall hook drops a line from the query when three or more earlier user messages start with the same words. A line right next to such a line (blank lines skipped) is also dropped when it repeats only twice, or when it is a short label such as "User comment:". When raw messages go into the recall ledger, lines of five or more words that occur in three or more of the latest 400 user messages or notes are folded into one `[N template lines folded]` marker (shown in Korean), and a message that matched only on such lines is left out. A message is not folded when nothing would remain. Stored events are unchanged; `context_read` shows the full text. Digits count as one word, so lines that differ only in a time, an id or a ticket number are the same template.
 
@@ -236,7 +257,7 @@ All operations in one call are applied **atomically**: if one fails, all are rol
 
 Every item carries a `certainty` (`confirmed` | `inferred`), and there is no default. The state output shows the two in separate sections. Inferred items are marked "not confirmed by the user; do not treat as fact".
 
-**Provenance check (0.9.3).** Confirmed items are injected at the start of every session. Text an agent read in a tool result or a web page must therefore not be stored as a confirmed user rule. The auto-recall hook (`--log`) and the transcript import mark the user messages they store as trusted (`event_trust`). Once a bank has any trusted user message, a confirmed `ADD` or `UPDATE` through `context_apply` needs a source the user actually typed. The source is either a trusted message id in `events`, or an `event` whose every line occurs in a trusted user message. Quotes, spacing, case and a leading `[tag]` are ignored in that comparison. Otherwise the item is stored as `inferred`, which is not auto-injected, and the result says so. `CONFIRM` without such a source is refused. Messages written through `context_log` or `context_apply` are never trusted. The check proves that the cited words came from the user. It does not prove that the item's body restates them faithfully: the history shows both side by side. Banks without the hook or the import are not checked, and messages stored before 0.9.3 are not marked. Measured on the author's bank: of the 44 confirmed operations agents wrote before this check, 21 pass and 23 would have been stored as inferred. Of those 23, 8 quoted the user and then added the agent's own note in the same quote (the note now goes in `reason`). 10 were answers to a question tool, which the transcript import already captures as confirmed. 4 predate message logging. 1 cited the agent's own note.
+**Provenance check (0.9.3).** Confirmed items are injected at the start of every session. Text an agent read in a tool result or a web page must therefore not be stored as a confirmed user rule. The auto-recall hook (`--log`) and the transcript import mark the user messages they store as trusted (`event_trust`). The check is on once the bank holds a trusted user message from the hook (`--log`). The transcript import marks messages only after the turn ends, so with the import alone a same-turn confirmed write that quotes the user verbatim would also be downgraded. Once the bank holds one hook-logged message, the check stays on for every client of that bank: use `--log` on every client that shares a bank, or on none. If clients differ, or `--log` was dropped later, set `"provenance": "off"` in `<ALC_HOME>/config.json` and restart the MCP client (the MCP server reads the config once at startup). When the check is on, a confirmed `ADD` or `UPDATE` through `context_apply` needs a source the user actually typed. The source is either a trusted message id in `events`, or an `event` whose every line occurs in a trusted user message. Quotes, spacing, case and a leading `[tag]` are ignored in that comparison. Otherwise the item is stored as `inferred`, which is not auto-injected, and the result says so. `CONFIRM` without such a source is refused. Messages written through `context_log` or `context_apply` are never trusted. The check proves that the cited words came from the user. It does not prove that the item's body restates them faithfully: the history shows both side by side. Banks without a hook-logged message are not checked. Messages stored before 0.9.3, and messages that the Pi and Hermes integrations store with `alc log`, are not marked as trusted, so with the check on their confirmed writes are stored as inferred. Measured on the author's bank: of the 44 confirmed operations agents wrote before this check, 21 pass and 23 would have been stored as inferred. Of those 23, 8 quoted the user and then added the agent's own note in the same quote (the note now goes in `reason`). 10 were answers to a question tool, which the transcript import already captures as confirmed. 4 predate message logging. 1 cited the agent's own note.
 
 ### 4. Failure-first index (probes)
 

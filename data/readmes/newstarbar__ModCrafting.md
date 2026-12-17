@@ -126,6 +126,7 @@ npx -y github:newstarbar/ModCrafting#release doctor --json
 | Pi | `pi` | ✓ | ✓ | — | — | — | — | 已验证 |
 | ZCode | `zcode` | ✓ | ✓ | — | — | — | — | 已验证 |
 | DeepSeek Harness (dsh) | `dsh` | 官方命令 | — | — | — | — | ✓ | 官方命令 |
+| Antigravity | `antigravity` | ✓ | ✓ | — | — | — | — | 已验证 |
 | 其它 MCP 客户端 | `generic` | 指定文件 | — | — | — | — | — | 按文档核对 |
 <!-- hosts:end -->
 
@@ -183,7 +184,7 @@ Stage 脚本只写 `temp/`，不改宿主配置；唯一会写宿主配置的是
 - [浏览器工作台](docs/browser-view.md) — 页面、草稿、鉴权与 session 隔离
 - [GitHub Actions 与 Release 规则](RELEASE.md) — CI 门禁、tag 与资产
 - [更新日志](CHANGELOG.md) — 按版本记录新增、变更与修复
-- [文档导航](docs/README.md) / [归档记录](docs/archive/README.md)
+- [文档导航](docs/README.md)
 
 ## 贡献
 

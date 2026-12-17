@@ -1,10 +1,18 @@
 <p align="center">
-  <img alt="Superaligned: a multiplayer memory engine for humans and AI agents." src="assets/banner.png" width="100%">
+  <img alt="Superaligned: the open-source memory layer for AI agents and teams." src="assets/banner.png" width="100%">
 </p>
 
 <p align="center">
-  <b>A multiplayer memory engine for humans and AI agents.</b><br>
-  Superaligned gives your agents one memory across tools and sessions. Save context in Claude Code, pick it up in Codex or OpenClaw, and correct it when things change without losing the history. Built in Rust on PostgreSQL, with fast, deterministic recall.
+  <b>The open-source memory layer for AI agents and teams.</b><br>
+  Superaligned gives your agents persistent, shared memory across tools and sessions. Save context in Claude Code, pick it up in Codex or OpenClaw, and correct it when things change without losing the history. Built in Rust on PostgreSQL, with fast, deterministic recall.
+</p>
+
+<p align="center">
+  <a href="https://github.com/superaligned-to/superaligned/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/superaligned-to/superaligned?label=release"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
+  <a href="https://www.npmjs.com/package/@superaligned/sdk"><img alt="npm" src="https://img.shields.io/npm/v/@superaligned/sdk?label=%40superaligned%2Fsdk"></a>
+  <a href="https://crates.io/crates/superaligned"><img alt="crates.io" src="https://img.shields.io/crates/v/superaligned"></a>
+  <a href="https://superaligned.to/docs/mcp"><img alt="MCP server" src="https://img.shields.io/badge/MCP-server-black"></a>
 </p>
 
 <p align="center">
@@ -25,7 +33,7 @@
     <img alt="Works with Claude Code, Codex, OpenCode, OpenClaw, Hermes, Cursor, Copilot CLI, Kiro CLI, Amp, Cline CLI, Devin CLI, and Claude Desktop" src="assets/logos/works-with-light.svg" width="100%">
   </picture>
   <br>
-  <sub>Agent harnesses via zero-Node <a href="https://github.com/superaligned-to/aclp">ACLP</a> hooks, Streamable HTTP MCP clients, native OpenClaw &amp; Hermes plugins, and official TypeScript, Python, and Rust SDKs.</sub>
+  <sub>Agent harnesses via zero-Node <a href="https://github.com/superaligned-to/aclp">ACLP</a> hooks, Streamable HTTP MCP clients, a native OpenClaw plugin, and official TypeScript and Rust SDKs.</sub>
 </p>
 
 ## Install
@@ -70,8 +78,8 @@ Install and set up Superaligned as my local persistent memory graph:
 - **Bitemporal graph engine:** Atomic apply batches, conditional writes, hard erasure, and time-travel reads by `revision` and `as_of` with zero model calls on the serving path.
 - **Deterministic retrieval:** BM25 lexical search, structured property queries, best-first traversal, and token-budgeted recall with strict workspace scoping, minimum relevance threshold (`minRelevance`), and archive filtering over HTTP (`/v1/*`) and Streamable HTTP MCP (`/mcp`).
 - **Automatic capture & injection via [ACLP](https://github.com/superaligned-to/aclp):** [ACLP (Agent Context Lifecycle Protocol)](https://github.com/superaligned-to/aclp) is the open lifecycle hook protocol Superaligned uses to inject relevant context before prompts and tool calls, observe session turns, and trigger memory extraction on compaction or session end without per-harness glue code. [`superaligned-worker`](docs/worker.md) serves `/aclp` and `/aclp/hooks/*`, deduplicates injected memories per session, runs an optional async context curator (`tool.requested` / `PreToolUse`), and extracts memories with your configured LLM (`superaligned worker setup`, `superaligned config`). Build custom lifecycle integrations with [aclp-sdk](https://github.com/superaligned-to/aclp-sdk).
-- **Harnesses, MCP clients & native plugins:** Zero-Node [ACLP](https://github.com/superaligned-to/aclp) hooks, Streamable HTTP MCP clients (`superaligned connect --all`), native [OpenClaw](plugins/openclaw/README.md) (`@superaligned/openclaw`) and [Hermes](plugins/hermes/README.md) plugins, OpenClaw backfill (`superaligned import openclaw`), and portable skills in [skills/superaligned/SKILL.md](skills/superaligned/SKILL.md).
-- **Official SDKs:** Idiomatic [TypeScript](sdks/typescript/README.md) (`@superaligned/sdk`), [Python](sdks/python/README.md) (`superaligned`), and [Rust](sdks/rust/README.md) (`superaligned`) clients for custom and production agents.
+- **Harnesses, MCP clients & native plugins:** Zero-Node [ACLP](https://github.com/superaligned-to/aclp) hooks, Streamable HTTP MCP clients (`superaligned connect --all`), a native [OpenClaw](plugins/openclaw/README.md) plugin (`@superaligned/openclaw`), OpenClaw backfill (`superaligned import openclaw`), and portable skills in [skills/superaligned/SKILL.md](skills/superaligned/SKILL.md).
+- **Official SDKs:** Idiomatic [TypeScript](sdks/typescript/README.md) (`@superaligned/sdk`) and [Rust](sdks/rust/README.md) (`superaligned`) clients for custom and production agents.
 - **Local, Personal Cloud, or self-hosted:** Runs locally on PostgreSQL 18 without Docker (`superaligned init`), connects to Personal Cloud (`superaligned login`), or runs in Docker Compose (`db` + `server` + `worker`) for VPS deployments. See [docs/self-hosting.md](docs/self-hosting.md).
 
 ## Quickstart
@@ -125,21 +133,6 @@ const result = await client.recall({
 console.log(result.context);
 ```
 
-### Python (`superaligned`)
-
-```python
-from superaligned import Client
-
-with Client("http://127.0.0.1:8787") as client:
-    client.remember(
-        "Use PostgreSQL as our primary database.",
-        type="decision",
-        workspace="backend",
-    )
-    result = client.recall("Which database do we use?", workspace="backend", with_memories=True)
-    print(result.context)
-```
-
 ### Rust (`superaligned`)
 
 ```rust
@@ -165,14 +158,30 @@ async fn main() -> Result<(), superaligned::Error> {
 }
 ```
 
+## FAQ
+
+**What is Superaligned?**
+An open-source memory layer for AI agents. It stores facts, decisions, and preferences in a knowledge graph on PostgreSQL, so Claude Code, Cursor, Codex, and any other MCP client share one long-term memory instead of starting from zero every session.
+
+**How is it different from Mem0, Zep, Letta, or Supermemory?**
+Recall runs BM25 search and graph traversal directly on Postgres, with no LLM call on the read path, so the same query returns the same context. Every fact keeps its revision history and can be read as of any point in time. One local binary serves every agent harness at once. See [superaligned.to/compare](https://superaligned.to/compare) for side-by-side comparisons.
+
+**Do I need a cloud account or an API key?**
+No. Self-hosting is free and runs on a local PostgreSQL. An LLM key is only used for optional background extraction (`superaligned worker setup`). [Personal Cloud](https://superaligned.to/pricing) adds sync across devices.
+
+**Is this related to superalignment research?**
+No. Superaligned is an agent memory product by Superaligned S.r.l. The name is about keeping people and agents aligned on one shared memory.
+
 ## Documentation
 
 - [docs/cheatsheet.md](docs/cheatsheet.md): Full CLI command reference with flags, schemas, extraction providers, and environment variables.
 - [docs/tools.md](docs/tools.md): MCP tools, MCP prompts, and matching CLI and HTTP routes.
 - [docs/quickstart.md](docs/quickstart.md): Installation, background services, and first graph writes.
 - [docs/agents.md](docs/agents.md): Supported agent harnesses, Streamable HTTP MCP, and ACLP lifecycle hooks.
-- [docs/api.md](docs/api.md) and [docs/sdks.md](docs/sdks.md): HTTP API and TypeScript, Python, and Rust SDK guides.
+- [docs/api.md](docs/api.md) and [docs/sdks.md](docs/sdks.md): HTTP API and TypeScript and Rust SDK guides.
 - [docs/worker.md](docs/worker.md) and [docs/self-hosting.md](docs/self-hosting.md): Background extraction worker and Docker Compose deployment.
 - [superaligned-to/aclp](https://github.com/superaligned-to/aclp) and [superaligned-to/aclp-sdk](https://github.com/superaligned-to/aclp-sdk): Agent Context Lifecycle Protocol specification and hook SDKs.
+
+Website: [superaligned.to](https://superaligned.to) · Agent-readable docs: [superaligned.to/llms.txt](https://superaligned.to/llms.txt)
 
 Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). MIT licensed; see [LICENSE](LICENSE).

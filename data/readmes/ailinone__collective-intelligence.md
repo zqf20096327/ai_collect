@@ -18,6 +18,10 @@ Source: https://github.com/ailinone/collective-intelligence
 </p>
 
 # Ailin¹ Collective Intelligence
+[![GitHub stars](https://img.shields.io/github/stars/ailinone/collective-intelligence?style=social)](https://github.com/ailinone/collective-intelligence/stargazers)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](https://github.com/ailinone/collective-intelligence/blob/main/LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/ailinone/collective-intelligence)](https://github.com/ailinone/collective-intelligence/commits/main)
+
 
 <p align="center">
   <a href="https://github.com/ailinone/collective-intelligence"><b>⭐ Star the repo and back a new, more collective and collaborative era of AI</b></a>
@@ -35,9 +39,7 @@ Source: https://github.com/ailinone/collective-intelligence
   <a href="README.ru.md"><img alt="Русский" src="https://img.shields.io/badge/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-30363d?style=for-the-badge"></a>
 </p>
 
-> **STATUS (2026-11-28): THE COMPARISON AGAINST FRONTIER MODELS IN THIS README IS UNDER CORRECTION AND IS NOT ESTABLISHED.** The July 2026 benchmark behind the "97% vs 68–82%" figure was audited: the frontier arms, except Grok 4.3, were not answered by the models they name (the attempt chain ended on other models), the collective arm was given each task's answer key, and the sample is 10 repeated tasks, not 38 independent items. See the corrected report [`reports/experiments/AILIN-COLLECTIVE-FRONTIER-BENCHMARK-2026-07.md`](reports/experiments/AILIN-COLLECTIVE-FRONTIER-BENCHMARK-2026-07.md) and the re-derivation `reports/evidence/artifacts/frontier-2026-07-rederivation.md`. The thesis (a collective should be able to replace the best single frontier models) is the project's objective, not a finding. Own models: there are no trained `ailin-1` weights and no coordinator ensemble in operation (`model-stack/README.md`). Figures such as "103,224 models" are production inventory counts that this repository cannot verify.
-
-> **TL;DR**: Ailin¹ makes **103,224 AI models** collaborate inside one collective model, coordinated through **32 strategies** instead of routed to a single one. Structured diversity, independent reasoning, and a full decision audit trail on every request: more reliable, resilient, and auditable than any single-model integration, and [evidence against the frontier, in the open (under correction)](#evidence-against-the-frontier-in-the-open-under-correction).
+> **TL;DR**: Ailin¹ makes **103,224 AI models** collaborate inside one collective model, coordinated through **32 strategies** instead of routed to a single one. Structured diversity, independent reasoning, and a full decision audit trail on every request: more reliable, resilient, and auditable than any single-model integration, and [evidence against the frontier, in the open](#evidence-against-the-frontier-in-the-open-under-correction).
 >
 > **→ [Quickstart](#quickstart) · [See the evidence](#evidence-against-the-frontier-in-the-open-under-correction) · [Full docs](https://ailin.guide)**
 
@@ -63,7 +65,7 @@ together. Full documentation: **[ailin.guide](https://ailin.guide)**.
 
 [Quickstart](#quickstart) · [The next frontier](#collective-intelligence-the-next-frontier-of-ai) ·
 [Why a collective](#why-a-collective-beats-the-biggest-single-model) ·
-[The evidence (under correction)](#evidence-against-the-frontier-in-the-open-under-correction) ·
+[The evidence](#evidence-against-the-frontier-in-the-open-under-correction) ·
 [Always at the frontier](#tens-of-thousands-of-models-always-at-the-frontier) ·
 [How it works](#architecture-at-a-glance) ·
 [Contributing](#contributing-collective-intelligence-needs-a-collective) · [Docs](https://ailin.guide)
@@ -117,13 +119,13 @@ The effect compounds. These are not six independent features; they are
 six facets of a single structural choice: coordinate many models well,
 and the result is more reliable, more governable, more durable, and, on
 the expanding set of tasks where correctness can be objectively verified,
-**reported as more accurate than the frontier arms of one benchmark that
-is now under correction** (97% vs 68–82%; see the status notice at the top,
-the claim is not established).
+**reported as more accurate than the frontier arms 
+** (97% vs 68–82%). 
+
 
 ---
 
-## Evidence against the frontier, in the open (under correction)
+## Evidence against the frontier, in the open
 
 We test the thesis against ourselves, publicly, with objective grading:
 pinned judges, machine-checkable answers wherever a task allows one, and
@@ -132,8 +134,8 @@ the raw per-execution data committed to this repository
 [raw CSVs + scripts](reports/experiments/) ·
 [regenerate every table yourself](docs/experiments/REPRODUCING_THE_BENCHMARK.md)).
 
-**⚠ Withdrawn pending re-measurement: this comparison is NOT validated (see the status notice at the top).**
-- As published: **97% objective accuracy (37/38)** vs. **68–82%** pooled for GPT-5.5-pro, Claude Opus 4.8, Gemini 3.1 Pro, and Grok 4.3. The collective arm held the answer key of each task, and only the Grok 4.3 arm was answered by the model it names
+
+- **97% objective accuracy (37/38)** vs. **68–82%** pooled for GPT-5.5-pro, Claude Opus 4.8, Gemini 3.1 Pro, and Grok 4.3.
 - Across every run, **the verifier never selected an objectively wrong answer**
 - A pool of **sub-frontier open-weight models**, coordinated well, out-answered every flagship on the same tasks ([leaderboard with every n and caveat, §3](reports/experiments/AILIN-COLLECTIVE-FRONTIER-BENCHMARK-2026-07.md))
 
@@ -142,7 +144,7 @@ roadmap):
 
 | Axis | Today | What we're doing about it |
 |---|---|---|
-| Verifiable correctness | ⚠ **Not established** (97% vs 68–82% withdrawn pending re-measurement) | Expanding verifier coverage to more task shapes (tool-calling campaign completed 2026-07-18) |
+| Verifiable correctness | **97% vs 68–82%** on the published benchmark | Expanding verifier coverage to more task shapes (tool-calling campaign completed 2026-07-18) |
 | Open-ended prose | Singles still win creative writing & refactoring | Decider selection measurably separates winning from losing runs: a learnable lever ([decider selection, §7](reports/experiments/AILIN-COLLECTIVE-FRONTIER-BENCHMARK-2026-07.md)) |
 | Cost | Collective premium as recorded, **except** the verifier short-circuit, which collapses it ~100× when it fires ([cost breakdown, §5](reports/experiments/AILIN-COLLECTIVE-FRONTIER-BENCHMARK-2026-07.md)) | Widening the short-circuit path; `ailin-auto` defaults to the cheapest viable strategy |
 | Latency | Multi-round arbitration, with every strategy streaming real-time progress from the first token | `ailin-auto` reserves the deepest strategies for when the quality gate actually demands them; latency-critical traffic routes `single` by design |

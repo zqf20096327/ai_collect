@@ -235,6 +235,9 @@ This is an atlas of AI tools that are available on the web. This directory conta
 - [kdpbook.io](https://kdpbook.io)  
    Vibe publishing for Amazon KDP: describe a book in a chat and get it written, illustrated and typeset, with the print PDF, full-wrap cover, Kindle eBook and listing ready to upload. 2,000 free credits at signup, no card.
 
+- [ImagineYourBook](https://www.imagineyourbook.com/)  
+   AI book drafting studio: plans and writes text books of roughly 5,000 to 120,000 words in many languages, with chapters, title and front cover, plus 10-second promo trailers. $0 7-day trial with a 10,000-word Small Book (payment method required), then $24.99/month.
+
 #### Image Generator
 
 - [Midjourney](https://www.midjourney.com/)  
@@ -414,6 +417,9 @@ This is an atlas of AI tools that are available on the web. This directory conta
 
 - [Vidmoat](https://vidmoat.com/)  
    Hosted AI video editor with an editing agent: describe the edit in plain English, review it on a real multi-track timeline, then export. Also works in Telegram (@vidmoat_bot) and over MCP from Claude, ChatGPT and Cursor. Free plan available.
+
+- [HyperFrames Studio](https://hyperframes.studio/)  
+   AI video editor in the browser or as a desktop app: describe a video or drop in your own footage, and an AI agent makes and edits it. Built on the open-source HyperFrames framework. Free plan available.
 
 #### Modeling & 3D
 
@@ -702,6 +708,9 @@ This is an atlas of AI tools that are available on the web. This directory conta
 - [Sentione](https://sentione.com/)  
    Monitor online discussions that matter to your brand. By finding truly relevant insights with AI-based online listening and data analysis engine, you can fully manage your online brand image.
 
+- [MaxGrowth Answers](https://maxgrowth.ai/geo/)  
+   Free cross-engine AI search visibility audit across 9 Western and Chinese AI engines (ChatGPT, Gemini, Perplexity, Claude, DeepSeek, Doubao, Qwen, ERNIE, and Hunyuan), surfacing brand mentions, cited sources, and competitor gaps.
+
 - [NOAN](https://www.getnoan.com/)  
    Develop, manage and deploy your company strategy with the AI operating system for business.
 
@@ -801,6 +810,9 @@ This is an atlas of AI tools that are available on the web. This directory conta
 - [Genaya](https://www.genaya.com)  
    One app and one AI that run a service business: an AI receptionist for calls, texts and chats, plus scheduling, CRM, estimates, invoices and payments.
 
+- [MimikFlow](https://mimikflow.com)  
+   AI SDR that finds hot leads (buying signals, post engagers, profile visitors), works them across LinkedIn, email and WhatsApp, finds their phone numbers for a call list, and books the meetings. Paid, 14-day free trial.
+
 ---
 
 ### 📱 Social Media Tools
@@ -820,6 +832,9 @@ This is an atlas of AI tools that are available on the web. This directory conta
 
 - [wisdomise](https://wisdomise.com/en)  
    Wisdomise is an AI powerhouse, driven to solve inefficiencies in web3 and decentralized economy. It aims at reconciling human and machine intelligence for the purpose of tokenizing the wisdom of crowds and democratizing DeFi for the masses.
+
+- [AutoCat](https://autocatsol.com/)  
+   Free browser tools for Solana traders and developers, including an AI token risk scan, whale and holder tracking and paper trading, plus a read-only MCP server.
 
 ---
 
@@ -879,6 +894,9 @@ This is an atlas of AI tools that are available on the web. This directory conta
 
 - [Corti](https://www.corti.ai/)  
    Corti is a clinically proven AI guide that augments, automates, and analyzes virtual care and face-to-face patient engagements.
+
+- [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com)  
+   Open 15-language evidence-based health reference directory (8 live web editions + 7 gateway locales, CC BY 4.0) with 41 free browser-private clinical & nutrition calculators, 5 installable AI agent skills (`SKILL.md`), and a zero-auth Remote MCP server (`https://healthvietnam.com/mcp`).
 
 ---
 

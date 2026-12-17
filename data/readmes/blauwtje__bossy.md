@@ -23,6 +23,8 @@
 
 <sub>In these runs the boss ran on Sonnet 5.5 at effort medium.</sub>
 
+**One command is all you need:** `/bossy:orchestrate <request>`
+
 **[Install](#install)** · [How it works](#how-it-works) · [Status line](#status-line) · [All numbers](#numbers) · [FAQ](#faq)
 
 </div>
@@ -50,8 +52,8 @@ Each row shows Opus 5.5 xhigh alone, the highest setting bossy picks by itself, 
 /plugin install bossy@blauwtje
 ```
 
-Restart Claude Code on Sonnet with `claude --model sonnet`, then give the boss a job: `/bossy:orchestrate <request>`.
-On Opus it works too, but [costs more](docs/how-it-works.md#why-the-boss-keeps-your-model).
+Restart Claude Code on Sonnet at effort medium with `claude --model sonnet --effort medium`, then give the boss a job: `/bossy:orchestrate <request>`.
+Keep that model all session: [a switch costs more](docs/how-it-works.md#why-the-boss-keeps-your-model).
 
 **Lite is on after install.** `/bossy full` for more, `/bossy off` to stop.
 
@@ -84,6 +86,8 @@ Uninstall: `/plugin uninstall bossy@blauwtje`.
 2. **The boss splits it up.** It does small jobs itself.
 3. **The hard part goes to Opus.**
 
+It builds clear work right away and writes a plan only when the work outlasts one session.
+
 How the boss picks a model: [docs/how-it-works.md](docs/how-it-works.md).
 Modes, settings and the spend report: [docs/settings.md](docs/settings.md).
 
@@ -101,9 +105,9 @@ If you already have a status line, bossy keeps it and adds its line below.
 
 | Command | What it does |
 |---|---|
-| [`/bossy:orchestrate`](skills/orchestrate/SKILL.md) | Leads one request on your session's model and gives each worker the cheapest model that fits |
-| [`/bossy:spec`](skills/spec/SKILL.md) | Turns a request into a plan with checks |
-| [`/bossy:build`](skills/build/SKILL.md) | Works through a plan, one step at a time |
+| [`/bossy:orchestrate`](skills/orchestrate/SKILL.md) | **The only one you need.** Leads one request on your session's model and gives each worker the cheapest model that fits |
+| [`/bossy:spec`](skills/spec/SKILL.md) | Optional: writes a plan file without building it |
+| [`/bossy:build`](skills/build/SKILL.md) | Optional: runs a plan file that already exists |
 | [`/bossy off\|lite\|full`](skills/bossy/SKILL.md) | Shows the mode, or sets it to off, lite or full |
 | [`/bossy line on\|off`](skills/bossy/SKILL.md) | Shows or hides the status line |
 | [`/bossy:gain`](skills/gain/SKILL.md) | Shows what you spent, per model |
@@ -127,7 +131,37 @@ The team behind the boss:
 | **0.30x** | Opus 5.5 xhigh alone | 9/9 vs 9/9 |
 | **0.53x** | Opus 5.5 medium alone | 9/9 vs 9/9 |
 
-Where bossy loses (Sonnet 5.5 medium alone is cheaper, hard tasks, a fixed cost per session), the 95% intervals and what is not measured yet: [Honest numbers](evals-cost/HONEST-NUMBERS.md).
+### Lead models on 9 fixes from real sessions
+
+| Lead | Passed | Cost of 18 runs | Cost per passed run | bossy-sonnet costs |
+| --- | --- | --- | --- | --- |
+| bossy, Sonnet 5.5 medium lead | 16/18 | $3.91 | $0.24 [0.13, 0.39] | |
+| Sonnet 5.5 medium alone | 16/18 | $2.29 | $0.14 [0.09, 0.23] | 1.71x [1.36, 2.19] |
+| Opus 5.5 medium alone | 16/18 | $5.59 | $0.35 [0.21, 0.57] | 0.70x [0.58, 0.84] |
+| bossy, Opus 5.5 medium lead | 15/18 | $7.64 | $0.51 [0.29, 0.85] | 0.48x [0.40, 0.54] |
+
+bossy here passed as often as Sonnet 5.5 medium alone and cost more; a bossy Opus lead cost about twice the Sonnet lead and passed no more often.
+Limits: 2 runs per case and 9 cases, so a pass rate is only a rough sign; costs are list prices as `claude` reports them.
+
+### It remembers what you agreed last session
+
+We split a change to 40 modules over two sessions. The second one started with no memory of the first.
+bossy finished the job correctly in 3 of 3 runs. Sonnet 5.5 high alone managed 0 of 3.
+The main reason: bossy had written down a version number agreed in the first session, and Sonnet alone missed it.
+
+### It costs less than plan mode
+
+On three one-session tasks bossy cost 0.47x to 0.58x of plan mode (`opusplan`).
+
+| One-session task | Cost vs plan mode | bossy passed | Plan mode passed |
+| --- | --- | --- | --- |
+| Small fix | **0.58x** | 3/3 | 1/3 |
+| Feature | **0.47x** | 2/2 | 2/2 |
+| Large feature | **0.57x** | 2/2 | 2/2 |
+
+The number after the slash is the number of runs counted; for the large feature, bossy's are the 2 runs after a fix to `/bossy:orchestrate`. We measured 1 task per size on 2026-12-16, with `/bossy:orchestrate` on Sonnet 5.5 at effort high, before `/bossy:spec` and `/bossy:build` were trimmed.
+
+When bossy is not worth it, the 95% intervals and what is not measured yet: [Honest numbers](evals-cost/HONEST-NUMBERS.md). [Method and data](evals-cost/RESULTS.md#task-sizes-2026-12-16).
 
 ## FAQ
 

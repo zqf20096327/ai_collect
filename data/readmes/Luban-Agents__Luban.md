@@ -11,7 +11,7 @@
   </picture></p>
   <!-- project-links:start -->
   <p>
-    <a href="https://liutong-luban-project.netlify.app/"><img src="docs/assets/badges/project-en.svg" width="107" height="32" alt="Project"></a>&nbsp;<a href="docs/project-page.md#arxiv"><img src="docs/assets/badges/arxiv.svg" width="93" height="32" alt="arXiv"></a>
+    <a href="https://luban-agents.github.io/"><img src="docs/assets/badges/project-en.svg" width="107" height="32" alt="Project"></a>&nbsp;<a href="docs/project-page.md#arxiv"><img src="docs/assets/badges/arxiv.svg" width="93" height="32" alt="arXiv"></a>
     <a href="docs/atomic-skills.md"><img src="docs/assets/badges/skills-en.svg" width="95" height="32" alt="Skills"></a>&nbsp;<a href="docs/README.md"><img src="docs/assets/badges/docs-en.svg" width="89" height="32" alt="Docs"></a>
   </p>
   <!-- project-links:end -->

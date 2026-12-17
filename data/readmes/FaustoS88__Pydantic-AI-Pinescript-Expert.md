@@ -1,9 +1,23 @@
-# PineScript Expert
+<h1 align="center">Pine Script Expert</h1>
 
-[![GitHub Stars](https://img.shields.io/github/stars/FaustoS88/Pydantic-AI-Pinescript-Expert?style=social)](https://github.com/FaustoS88/Pydantic-AI-Pinescript-Expert)
-[![GitHub Forks](https://img.shields.io/github/forks/FaustoS88/Pydantic-AI-Pinescript-Expert?style=social)](https://github.com/FaustoS88/Pydantic-AI-Pinescript-Expert/network/members)
-[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+<p align="center">
+  <em>Answers and Pine Script v6 code grounded in the official documentation.</em>
+</p>
+
+<p align="center">
+  <a href="https://github.com/FaustoS88/Pydantic-AI-Pinescript-Expert/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://img.shields.io/github/actions/workflow/status/FaustoS88/Pydantic-AI-Pinescript-Expert/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/FaustoS88/Pydantic-AI-Pinescript-Expert/actions/workflows/github-code-scanning/codeql?query=branch%3Amain"><img src="https://img.shields.io/github/actions/workflow/status/FaustoS88/Pydantic-AI-Pinescript-Expert/github-code-scanning%2Fcodeql?branch=main&style=flat-square&label=CodeQL" alt="CodeQL"></a>
+  <a href="https://github.com/FaustoS88/Pydantic-AI-Pinescript-Expert/releases"><img src="https://img.shields.io/github/v/release/FaustoS88/Pydantic-AI-Pinescript-Expert?style=flat-square" alt="Release"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.11%2B-blue?style=flat-square" alt="Python 3.11+"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/FaustoS88/Pydantic-AI-Pinescript-Expert?style=flat-square" alt="MIT license"></a>
+  <a href="https://ai.pydantic.dev/"><img src="https://img.shields.io/badge/built%20with-Pydantic%20AI-e92063?style=flat-square" alt="Built with Pydantic AI"></a>
+  <a href="https://www.tradingview.com/pine-script-docs/"><img src="https://img.shields.io/badge/Pine%20Script-v6-2962ff?style=flat-square" alt="Pine Script v6"></a>
+  <a href="#star-history"><img src="https://img.shields.io/github/stars/FaustoS88/Pydantic-AI-Pinescript-Expert?style=flat-square" alt="GitHub stars"></a>
+</p>
+
+<p align="center">
+  <a href="#quick-start">Quick Start</a> · <a href="#evaluation">Evaluation</a> · <a href="#usage">Usage</a> · <a href="#retrieval-pipeline">Retrieval</a> · <a href="#tracing-in-grafana">Tracing in Grafana</a> · <a href="#troubleshooting">Troubleshooting</a>
+</p>
 
 A [Pydantic AI](https://ai.pydantic.dev/) agent that answers questions about Pine Script v6, TradingView's language for indicators and strategies, and writes Pine Script code. It looks up the official documentation, indexed in PostgreSQL with pgvector, through a retrieval tool (RAG).
 
@@ -20,6 +34,7 @@ A [Pydantic AI](https://ai.pydantic.dev/) agent that answers questions about Pin
 - Three interfaces: a Streamlit web UI that keeps the chat history between sessions, an interactive shell, and single queries from the command line
 - OpenAI by default, or any OpenRouter model, with presets for common choices
 - Answers evaluated on recent Pine Script features, with and without the documents, and with RAGAS (results below)
+- Optional OpenTelemetry traces of every answer, with a Grafana dashboard of time, tokens and cost
 
 ## Evaluation
 
@@ -179,6 +194,7 @@ python crawler.py --contextual --clear
 - **`config.py`**: the settings, read from the environment and `.env`, and the model presets
 - **`run.py`**: the `query`, `interactive` and `check` commands
 - **`streamlit_ui.py`**: the web UI
+- **`observability.py`** and **`grafana/`**: the traces and metrics, and the Grafana stack that shows them
 - **`tests/`**: the offline tests and the two evaluations, described in [`tests/README.md`](tests/README.md)
 
 ## Advanced Configuration
@@ -190,7 +206,7 @@ Switch between LLM providers using the `--model` flag. Presets are defined in `c
 | Preset    | Model                       |
 |-----------|-----------------------------|
 | `default` | `openai/gpt-6-luna`         |
-| `sol`     | `openai/gpt-6.2-sol`        |
+| `astra`   | `openai/gpt-6.3-astra`      |
 | `opus`    | `anthropic/claude-opus-5.5` |
 | `flash`   | `google/gemini-3.8-flash`   |
 
@@ -200,7 +216,7 @@ Models that reason run with effort `low`, and each model request has up to 4,000
 
 ```bash
 # Use a preset
-python run.py query "How to use request.security?" --model sol
+python run.py query "How to use request.security?" --model astra
 python run.py interactive --model opus
 
 # Or pass any OpenRouter model ID directly
@@ -212,6 +228,22 @@ All presets route through [OpenRouter](https://openrouter.ai/) — add your API 
 ### Settings
 
 Every variable, with its default and what it does, is in [`.env.example`](.env.example). Only `OPENAI_API_KEY` is required.
+
+### Tracing in Grafana
+
+The Expert can send a trace of every answer to Grafana: the agent run, each model request with its tokens and cost, and each `retrieve` call, with the time each step took. Tracing stays off until `OTEL_EXPORTER_OTLP_ENDPOINT` is set.
+
+```bash
+pip install ".[observability]"
+docker compose -f grafana/compose.yaml up -d
+OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318 python run.py query "How do I plot a moving average?"
+```
+
+The compose file starts [`grafana/otel-lgtm`](https://github.com/grafana/docker-otel-lgtm), a development image with the OpenTelemetry Collector, Tempo, Prometheus and Grafana. Grafana opens at http://localhost:3000 on the PineScript Expert dashboard. Tempo computes the dashboard's panels from the traces: the duration of each step, the input and output tokens and the estimated cost. A table lists the answers and opens the trace of each one. Prometheus also receives the token and cost metrics, as the histograms `gen_ai_client_token_usage` and `operation_cost`.
+
+<img src="assets/grafana-dashboard.png" alt="Grafana dashboard of the Expert: duration per step, input and output tokens, estimated cost and the list of answers" width="800">
+
+The traces hold the questions, the answers and the retrieved documentation, and go only to the OTLP endpoints set in the environment. The cost comes from the prices Pydantic AI knows: for a model without one, that panel stays empty. Pydantic AI does not trace the embedding of each search, so its time falls inside the `retrieve` step and its tokens and cost are not counted. The data lives in the container and goes away with `docker compose -f grafana/compose.yaml down`.
 
 ## Troubleshooting
 
@@ -240,6 +272,8 @@ Issues and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) has the
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+Pine Script Expert is an independent project, not affiliated with or endorsed by TradingView. Pine Script and TradingView are trademarks of TradingView, Inc.
 
 ## Acknowledgments
 

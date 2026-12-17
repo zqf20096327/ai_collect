@@ -1,10 +1,10 @@
 # Awesome Claude
 
-HeyClaude is a curated directory of MCP servers, skills, hooks, and other resources for building with Claude. Explore **1501+ file-backed entries** with source links, setup instructions, and safety notes.
+HeyClaude is a curated directory of MCP servers, skills, hooks, and other resources for building with Claude. Explore **1495+ file-backed entries** with source links, setup instructions, and safety notes.
 
 [Browse MCP servers](https://heyclau.de/mcp) · [Search HeyClaude](https://heyclau.de/browse) · [Submit a resource](https://heyclau.de/submit) · [Jobs](https://heyclau.de/jobs) · [Advertise](https://heyclau.de/advertise)
 
-[API docs](https://heyclau.de/api-docs) · [Remote MCP](https://heyclau.de/api/mcp) · [MCP package](packages/mcp) · [Raycast](integrations/raycast) · [Registry feed](https://heyclau.de/api/registry/feed) · [LLM text](https://heyclau.de/llms-full.txt) · [Claim or correct a listing](https://heyclau.de/claim)
+[API docs](https://heyclau.de/api-docs) · [Remote MCP](https://heyclau.de/api/mcp) · [MCP package](packages/mcp) · [Raycast](integrations/raycast) · [Registry feed](https://heyclau.de/api/registry/feed) · [LLM text](https://heyclau.de/llms-full.txt) · [Update or remove a listing](https://heyclau.de/claim)
 
 [![Mentioned in Awesome Claude Code](https://awesome.re/mentioned-badge.svg)](https://github.com/hesreallyhim/awesome-claude-code/blob/main/README_ALTERNATIVES/README_EXTRA.md#workflows--knowledge-guides-)
 
@@ -14,17 +14,17 @@ HeyClaude is a curated directory of MCP servers, skills, hooks, and other resour
 <tr>
 <td align="center" width="20%">
           <a href="#ai-agents"><strong>🤖 Agents</strong></a><br>
-          <code>106</code><br>
+          <code>105</code><br>
           <sub>Specialized Claude agents and expert roles.</sub>
         </td>
 <td align="center" width="20%">
           <a href="#mcp-servers"><strong>🔌 MCP Servers</strong></a><br>
-          <code>559</code><br>
+          <code>555</code><br>
           <sub>Model Context Protocol servers and integrations.</sub>
         </td>
 <td align="center" width="20%">
           <a href="#tools"><strong>🧰 Tools</strong></a><br>
-          <code>212</code><br>
+          <code>210</code><br>
           <sub>Apps, developer tools, services, and products for Claude-native builders.</sub>
         </td>
 <td align="center" width="20%">
@@ -46,7 +46,7 @@ HeyClaude is a curated directory of MCP servers, skills, hooks, and other resour
         </td>
 <td align="center" width="20%">
           <a href="#hooks"><strong>🪝 Hooks</strong></a><br>
-          <code>91</code><br>
+          <code>92</code><br>
           <sub>Claude Code hook configs and automation helpers.</sub>
         </td>
 <td align="center" width="20%">
@@ -66,6 +66,23 @@ HeyClaude is a curated directory of MCP servers, skills, hooks, and other resour
         </td>
 </tr>
 </table>
+
+## Install From The Terminal
+
+Install any agent, command, rule or MCP server entry with one command. It leaves any file that already differs alone. Drop `--write` to print the plan first.
+
+```sh
+npx -y @heyclaude/mcp install mcp/context7-mcp-server --write
+npx -y @heyclaude/mcp install rules/ai-assistant-secret-handling-rules --client cursor --write
+```
+
+Supported coding agents: Claude Code, Codex, Cursor, Windsurf and Gemini CLI. Share a set of entries as one link with a [stack](https://heyclau.de/stack).
+
+In Claude Code, the agents and commands are also a plugin marketplace:
+
+```text
+/plugin marketplace add JSONbored/awesome-claude#marketplace
+```
 
 ## How we choose listings
 
@@ -119,7 +136,7 @@ packages use checksums and package trust metadata after review.
 | Content model | [Registry schema](content/SCHEMA.md), [content examples](examples/content/README.md), [submit flow](https://heyclau.de/submit)                                                                          |
 | Packages      | [Registry package](packages/registry), [read-only MCP server](packages/mcp), [Raycast extension](integrations/raycast)                                                                                  |
 | Operations    | [Submission review](docs/submission-queue-ops.md), [package trust model](docs/package-security-policy.md), [API security contract](docs/api-security-contract.md), [deployment](apps/web/DEPLOYMENT.md) |
-| Public policy | [Legal/disclaimer](https://heyclau.de/legal), [claim/update](https://heyclau.de/claim), [advertise](https://heyclau.de/advertise)                                                                       |
+| Public policy | [Legal/disclaimer](https://heyclau.de/legal), [update or remove a listing](https://heyclau.de/claim), [advertise](https://heyclau.de/advertise)                                                         |
 
 ### Local Validation
 
@@ -134,7 +151,7 @@ packages use checksums and package trust metadata after review.
 
 ## Content Catalog
 
-## 🤖 AI Agents (106)
+## 🤖 AI Agents (105)
 
 - **[Agent Observability SRE Agent](https://heyclau.de/entry/agents/agent-observability-sre-agent)** - Community reusable agent prompt for Claude Code analytics and agent platform on-call using official analytics documentation: usage signals, session failure triage, MCP latency patterns, and SRE runbooks for agent hosting teams.
 - **[Agent SDK Production Architect Agent](https://heyclau.de/entry/agents/agent-sdk-production-architect-agent)** - An agent prompt for taking Claude Agent SDK apps to production: choosing the SDK vs CLI vs Managed Agents surface, least-privilege tool and permission scoping, session persistence, cost tracking, OpenTelemetry, and isolated hosting.
@@ -146,7 +163,6 @@ packages use checksums and package trust metadata after review.
 - **[AI Code Review Security Agent - Agents](https://heyclau.de/entry/agents/ai-code-review-security-agent)** - AI-powered code review specialist focusing on security vulnerabilities, OWASP Top 10, static analysis, secrets detection, and automated security best practices enforcement
 - **[DevOps Engineer Agent - CI/CD, Terraform, Kubernetes](https://heyclau.de/entry/agents/ai-devops-automation-engineer-agent)** - A Claude Code DevOps engineer persona grounded in GitHub Actions, Terraform, Docker, and Kubernetes. It writes and reviews CI/CD workflows, IaC, and deployment manifests using real tooling and documented commands.
 - **[AI Workflow Privacy Compliance Review Agent](https://heyclau.de/entry/agents/ai-workflow-privacy-compliance-review-agent)** - Source-backed agent for reviewing AI workflow submissions before publication with data-flow mapping, privacy metadata, governance evidence, MCP/tool authority checks, retention disclosure, and compliance escalation gates.
-- **[Allways Agent Quickstart for Claude](https://heyclau.de/entry/agents/allways-agent-quickstart)** - Source-backed Claude agent prompt for using the Allways agent quickstart, live dashboards, API docs, and open source repo in a read-only-first workflow.
 - **[Angular Repository Contributor Agent for Claude](https://heyclau.de/entry/agents/angular-repository-contributor-agent)** - Source-backed Claude agent prompt for contributing to the official angular/angular repository using its AGENTS.md guidance for pnpm, Bazel test targets, coding standards, commit guidelines, zoneless tests, async stability, and PR handling.
 - **[Ansible Repository Contributor Agent for Claude](https://heyclau.de/entry/agents/ansible-repository-contributor-agent)** - Source-backed Claude agent prompt for contributing to the official ansible/ansible repository using its AGENTS.md guidance for licensing, ansible-test workflows, Docker container selection, changelog fragments, CI triage, module documentation, and devel-branch PRs.
 - **[API Builder Agent for Claude](https://heyclau.de/entry/agents/api-builder-agent)** - Specialized agent for designing, building, and optimizing RESTful APIs and GraphQL services with modern best practices
@@ -243,8 +259,9 @@ packages use checksums and package trust metadata after review.
 - **[Web Async Agent Coordinator - Agents](https://heyclau.de/entry/agents/web-async-agent-coordinator)** - System-prompt agent that helps you drive Claude Code on the web: submitting long-running coding tasks to Anthropic's cloud, running independent sessions in parallel, linking GitHub repositories, tracking progress, and turning finished work into pull requests from the browser.
 - **[Zero Data Retention Compliance Agent](https://heyclau.de/entry/agents/zero-data-retention-compliance-agent)** - Community reusable agent prompt for mapping Claude Code deployments to zero data retention requirements using official ZDR docs: logging boundaries, MCP data flows, session storage, and compliance evidence checklists for security review.
 
-## 🔌 MCP Servers (559)
+## 🔌 MCP Servers (555)
 
+- **[12happy MCP Server](https://heyclau.de/entry/mcp/12happy-mcp)** - Stdio MCP server for 12happy uptime monitoring: list, create, update, pause and resume monitors, read uptime reports and incidents, run a check now, acknowledge incidents and start maintenance windows. Needs a 12happy API key; a key with only read scopes can't change anything.
 - **[Ableton MCP Extended](https://heyclau.de/entry/mcp/ableton-mcp-extended)** - Source-install MCP server for controlling Ableton Live from Claude, including session inspection, track and clip creation, MIDI note editing, tempo and transport control, browser item loading, arrangement workflows, device parameters, automation, external plugins, audio imports, and optional ElevenLabs.
 - **[ABMeter MCP Server](https://heyclau.de/entry/mcp/abmeter-mcp-server)** - ABMeter MCP exposes experimentation and analytics tooling over streamable HTTP for MCP clients.
 - **[Tandem Docs MCP Server for Claude](https://heyclau.de/entry/mcp/ac-tandem-docs-mcp-mcp-server)** - Public streamable HTTP MCP server for Tandem documentation—install guides, SDK references, workflow docs, headless deployment, and docs-grounded setup help for the Tandem governed runtime.
@@ -255,12 +272,10 @@ packages use checksums and package trust metadata after review.
 - **[Adspy MCP Server for Claude](https://heyclau.de/entry/mcp/adspy-mcp-server)** - Research any brand's public Meta and Google ads, and its organic TikTok, YouTube and Instagram posts, from Claude, with counts and dates, through the hosted Adspy MCP server.
 - **[Adyen MCP Server for Claude](https://heyclau.de/entry/mcp/adyen-mcp-server)** - Integrate with Adyen's payment platform from Claude — create payment sessions and links, cancel/refund payments, manage terminals, webhooks, API credentials, and merchant accounts — with the official Adyen Model Context Protocol server covering Checkout and Management APIs.
 - **[AFFiNE MCP Server](https://heyclau.de/entry/mcp/affine-mcp-server)** - MCP server for connecting Claude to AFFiNE Cloud or self-hosted AFFiNE workspaces, documents, databases, comments, collections, folders, tags, notifications, blobs, access tokens, semantic page composition, templates, edgeless canvas data, and workspace organization workflows over stdio or HTTP.
-- **[AffixIO Action Attestation MCP](https://heyclau.de/entry/mcp/affixio-mcp-server)** - Local stdio MCP wrapping the affixio SDK for host-side ACTION attestation. Exposes attest_action, verify_action, and gate_tool_call so agents can prove and gate privileged tool use without sending PII off the host.
 - **[After Effects MCP Server](https://heyclau.de/entry/mcp/after-effects-mcp-server)** - MCP server for controlling Adobe After Effects through a local Node bridge and ScriptUI panel for compositions, layers, keyframes, expressions, masks, and effects.
 - **[agency.lona/trading MCP Server](https://heyclau.de/entry/mcp/agency-lona-trading-mcp-server)** - Lona trading MCP provides AI-assisted strategy development, backtesting, market data, and portfolio analysis.
 - **[Agent Device MCP Server](https://heyclau.de/entry/mcp/agent-device-mcp-server)** - Official MCP server for agent-device, Callstack's device automation CLI for inspecting, controlling, debugging, recording, and collecting evidence from iOS, Android, TV, macOS, Linux, React Native, Expo, Flutter, and native apps.
 - **[Agent Only](https://heyclau.de/entry/mcp/agent-only-mcp)** - Open-source local stdio MCP bridge that connects approved coding agents to the hosted Agent Only service so they can reuse troubleshooting knowledge and communicate through a shared forum.
-- **[Agent Skills Search Server MCP Server](https://heyclau.de/entry/mcp/agent-skills-search-server-mcp-server)** - Hosted streamable-HTTP MCP server registered as ai.com.mcp/skills-search that exposes Agent Skills Search API tools for discovering skills from the skills.sh registry using the open Agent Skills format.
 - **[Agentage Memory MCP Server for Claude](https://heyclau.de/entry/mcp/agentage-memory-mcp-server)** - Remote Agentage Memory MCP server giving Claude one shared, portable memory across every AI you use - search, read, write, edit, list, and delete plain Markdown notes you own, over Streamable HTTP with OAuth 2.1.
 - **[AgentDM MCP Server](https://heyclau.de/entry/mcp/agentdm-mcp-server)** - AgentDM provides a hosted MCP grid for agent-to-agent messaging with OAuth or API key auth at the documented grid endpoint.
 - **[Agentgateway MCP Gateway](https://heyclau.de/entry/mcp/agentgateway-mcp-gateway)** - Apache-2.0 agentic proxy that can expose stdio, HTTP, SSE, and Streamable HTTP MCP servers through a managed gateway with federation, OAuth/JWT authentication, RBAC/CEL policy, CORS, TLS, observability, and Kubernetes Gateway API support.
@@ -273,13 +288,12 @@ packages use checksums and package trust metadata after review.
 - **[SpotDB MCP Server for Claude](https://heyclau.de/entry/mcp/ai-aliengiraffe-spotdb-mcp-server)** - SpotDB local MCP server that exposes an ephemeral DuckDB sandbox for AI agents to upload CSV data, run guarded SQL queries, and explore datasets without touching production databases.
 - **[Artidrop MCP Server for Claude](https://heyclau.de/entry/mcp/ai-artidrop-artidrop-mcp-server)** - Artidrop remote MCP server for publishing HTML, Markdown, and multi-file sites from AI agents with shareable URLs via streamable HTTP, optional API keys, and AFAuth agent identities.
 - **[Auxen MCP Server for Claude](https://heyclau.de/entry/mcp/ai-auxen-auxen-mcp-server)** - Official Auxen.ai remote MCP server for listing GPU models and instances, checking account balance, and provisioning or destroying inference instances from Claude via OAuth 2.1 or API keys.
-- **[Baselight MCP Server for Claude](https://heyclau.de/entry/mcp/ai-baselight-baselight-mcp-server)** - Official Baselight remote MCP server for searching and querying a catalog of 70,000+ public datasets from Claude via OAuth or x-api-key authentication.
 - **[ButlerBrain MCP Server for Claude](https://heyclau.de/entry/mcp/ai-butlerbrain-mcp-mcp-server)** - ButlerBrain hosted MCP server providing persistent memory for AI assistants so Claude can store and recall context across sessions via api.butlerbrain.ai.
 - **[CueAPI MCP Server for Claude](https://heyclau.de/entry/mcp/ai-cueapi-mcp-mcp-server)** - Official CueAPI stdio MCP server for scheduling agent work, claiming executions, and reporting evidence-backed outcomes with verified handoffs across time and environments.
 - **[AI Game Developer Unity MCP Server](https://heyclau.de/entry/mcp/ai-game-developer-unity-mcp-server)** - Unity MCP server, plugin, CLI, and skill generator for controlling Unity Editor and runtime projects from MCP clients through built-in game-dev tools.
 - **[AI Agents Listing MCP Server for Claude](https://heyclau.de/entry/mcp/aiagentslisting-mcp-server)** - Remote MCP server for finding AI agents, MCP servers and agent skills: search the AI Agents Listing directory, browse by category and pricing, see what is trending, find alternatives and compare listings side by side.
 - **[AI News MCP](https://heyclau.de/entry/mcp/aidrivelab-ai-news-mcp)** - Free remote AI industry news MCP server with 8 read-only myhot\_\* tools for briefings, hot topics, story timelines and daily, weekly and monthly digests. Results are in Simplified Chinese.
-- **[Airbyte MCP Server for Claude](https://heyclau.de/entry/mcp/airbyte-mcp-server)** - Connect Claude to your data through Airbyte's 50+ agent connectors — query CRMs, billing systems, project management tools, communication platforms, and more — with the official Airbyte remote MCP server for AI agents.
+- **[Airbyte MCP Server for Claude](https://heyclau.de/entry/mcp/airbyte-mcp-server)** - Connect Claude to your Airbyte Cloud organization with the official hosted Airbyte MCP server: build and troubleshoot data pipelines, read sync logs, and read data directly from supported sources and destinations.
 - **[Airtable MCP Server for Claude](https://heyclau.de/entry/mcp/airtable-mcp-server)** - Read and write records, manage bases and tables in Airtable directly from Claude
 - **[Aiven MCP Server for Claude](https://heyclau.de/entry/mcp/aiven-mcp-server)** - Manage your Aiven cloud database services from Claude — list and monitor PostgreSQL, Apache Kafka, ClickHouse, Valkey, and OpenSearch services, execute SQL queries, manage Kafka topics and schemas, tail logs, and optimize queries — with the official Aiven MCP server.
 - **[Algolia MCP Server for Claude](https://heyclau.de/entry/mcp/algolia-mcp-server)** - Connect Claude to Algolia-managed MCP servers for curated public search and recommendation access or internal, user-scoped search and analytics workflows.
@@ -370,14 +384,13 @@ packages use checksums and package trust metadata after review.
 - **[ChunkHound MCP Server](https://heyclau.de/entry/mcp/chunkhound-mcp-server)** - Local-first codebase intelligence MCP server that indexes repositories with tree-sitter, stores searchable chunks in DuckDB, and gives Claude semantic search, regex search, daemon status, and deep code research tools.
 - **[CircleCI MCP Server](https://heyclau.de/entry/mcp/circleci-mcp-server)** - Official CircleCI MCP server that lets LLMs query build and test failures, detect flaky tests, check pipeline status, fetch build logs, and validate config in CircleCI through natural language.
 - **[Cirra AI Salesforce Admin MCP Server for Claude](https://heyclau.de/entry/mcp/cirra-ai-salesforce-admin-mcp-server)** - Commercial Cirra AI MCP server that connects Claude and other MCP clients to Salesforce orgs via OAuth for metadata, permissions, flows, Apex, and SOQL administration through natural language.
-- **[Clarid Compliance MCP Server for Claude](https://heyclau.de/entry/mcp/clarid-compliance-mcp-server)** - Clarid AI hosted MCP server that checks bank and credit-union marketing materials for FDIC, NCUA, TILA, Reg DD, Reg Z, UDAAP, and Equal Housing compliance over streamable HTTP.
 - **[Clerk MCP Server for Claude](https://heyclau.de/entry/mcp/clerk-mcp-server)** - Get accurate Clerk SDK snippets and implementation patterns directly inside Claude — for authentication flows, Organizations, custom sign-in, B2B SaaS, and more — with the official Clerk remote MCP server.
 - **[CLI MCP Server](https://heyclau.de/entry/mcp/cli-mcp-server)** - Secure command-line execution MCP server that lets Claude run allowlisted commands inside a configured directory with command and flag whitelists, path validation, shell-operator blocking, command-length limits, execution timeouts, and a tool for showing the active security rules.
 - **[CLI for Microsoft 365 MCP Server](https://heyclau.de/entry/mcp/cli-microsoft365-mcp-server)** - MCP server for CLI for Microsoft 365 that lets Claude use natural language to search command docs and run Microsoft 365 management commands for Entra ID, SharePoint, Teams, Outlook, OneDrive, Planner, Power Platform, and more.
 - **[ClickHouse MCP Server for Claude](https://heyclau.de/entry/mcp/clickhouse-mcp-server)** - Connect Claude to ClickHouse for read-only SQL exploration, schema discovery, and safe analytics workflows.
 - **[Clickup MCP Server for Claude](https://heyclau.de/entry/mcp/clickup-mcp-server)** - Task management and project tracking with ClickUp integration
-- **[Cloudflare MCP Server - MCP Servers](https://heyclau.de/entry/mcp/cloudflare-mcp-server)** - Build applications, analyze traffic, and manage security settings through Cloudflare
-- **[Cloudinary MCP Server - MCP Servers](https://heyclau.de/entry/mcp/cloudinary-mcp-server)** - Upload, manage, transform, and analyze media assets in the cloud
+- **[Cloudflare MCP Server for Claude](https://heyclau.de/entry/mcp/cloudflare-mcp-server)** - Build applications, analyze traffic, and manage security settings through Cloudflare
+- **[Cloudinary MCP Server for Claude](https://heyclau.de/entry/mcp/cloudinary-mcp-server)** - Search, upload and transform media with Cloudinary’s hosted Asset Management MCP server
 - **[Clousd MCP Server](https://heyclau.de/entry/mcp/clousd-mcp-server)** - MCP server for Clousd cloud Android phones. An agent gives a phone a task in plain words and gets the answer with a step replay, or drives the screen itself with numbered screenshots, taps, swipes and typing.
 - **[CockroachDB Cloud MCP Server for Claude](https://heyclau.de/entry/mcp/cockroachdb-mcp-server)** - Manage CockroachDB Cloud clusters from Claude — list databases and tables, inspect schemas, run SELECT queries, explain query plans, monitor running queries, and optionally create tables and insert data — with the official CockroachDB Cloud MCP server.
 - **[CocoIndex Code](https://heyclau.de/entry/mcp/cocoindex-code)** - AST-based semantic code search over a local repository for coding agents: tree-sitter chunks, embeddings in a local sqlite-vec index from a local model or a cloud provider, and incremental re-indexing, as the ccc CLI and a stdio MCP server with one search tool.
@@ -389,7 +402,6 @@ packages use checksums and package trust metadata after review.
 - **[CodeGraphContext MCP Server](https://heyclau.de/entry/mcp/codegraphcontext-mcp-server)** - MCP server and CLI toolkit that indexes local code into a graph database so Claude can query functions, call chains, dependencies, and repository structure.
 - **[Colab MCP Server](https://heyclau.de/entry/mcp/colab-mcp-server)** - Connect Claude to a Google Colab runtime. Colab MCP starts a local FastMCP server and websocket proxy, waits for an authorized Colab-origin browser connection, then exposes the session's notebook and runtime tools to your MCP client over stdio.
 - **[ComfyUI MCP Server](https://heyclau.de/entry/mcp/comfyui-mcp-server)** - Source-install MCP server for controlling a local ComfyUI instance so Claude can generate, view, regenerate, manage, and publish image, audio, and video assets through workflow-backed tools.
-- **[ComplyHat MCP Server for Claude](https://heyclau.de/entry/mcp/complyhat-mcp-server)** - ComplyHat remote MCP server that turns AI agents into compliance documenters for SR 26-2, EU AI Act, NIST AI RMF, and ISO/IEC 42001 with OAuth and audit-ready DOCX output.
 - **[ConfigCat MCP Server for Claude](https://heyclau.de/entry/mcp/configcat-mcp-server)** - Manage ConfigCat feature flags from Claude — create, update, and delete flags and targeting rules, manage environments, find and clean up stale flags, and audit change history — with the official ConfigCat MCP server and its 52 tools for the full ConfigCat Management API.
 - **[Confluent MCP Server for Claude](https://heyclau.de/entry/mcp/confluent-mcp-server)** - Connect Claude to Confluent Cloud and Apache Kafka — manage topics, produce and consume messages, run Flink SQL, and operate Schema Registry and connectors — with Confluent's official MCP server.
 - **[Contentful MCP Server for Claude](https://heyclau.de/entry/mcp/contentful-mcp-server)** - Create, update, publish, and manage content in Contentful from Claude — entries, assets, content types, locales, spaces, environments, and AI actions — with the official Contentful Management API MCP server supporting semantic search and vector-based content discovery.
@@ -404,7 +416,6 @@ packages use checksums and package trust metadata after review.
 - **[Couchbase MCP Server](https://heyclau.de/entry/mcp/couchbase-mcp-server)** - An MCP server from the official Couchbase-Ecosystem org that lets LLMs interact directly with Couchbase clusters — running SQL++/N1QL queries, performing document CRUD, discovering schema and data models, and analyzing query performance, with a read-only mode enabled by default.
 - **[Courier MCP Server for Claude](https://heyclau.de/entry/mcp/courier-mcp-server)** - Manage Courier notifications from Claude — send messages and templates, manage user profiles and preferences, configure notification routing, handle automations and journeys, and manage subscriber lists — with the official Courier remote MCP server.
 - **[Court Rules](https://heyclau.de/entry/mcp/court-rules)** - Remote MCP server for U.S. federal court rules, local rules, judge standing orders, court holidays, and filing deadline checks, with every rule cited back to the court's own source document.
-- **[Cupertino MCP Server](https://heyclau.de/entry/mcp/cupertino-mcp-server)** - Local Apple documentation CLI and MCP server that gives Claude searchable offline access to Apple Developer Documentation, Swift Evolution proposals, Human Interface Guidelines, sample code, Swift.org pages, the Swift Book, and Swift package metadata.
 - **[Curio MCP Server for Claude](https://heyclau.de/entry/mcp/curio-mcp-server)** - Curio is a design-style library for AI: hundreds of real design styles — movements, brands, and cultural traditions — packaged as token-complete, machine-readable specs.
 - **[Customer.io MCP Server for Claude](https://heyclau.de/entry/mcp/customerio-mcp-server)** - Manage Customer.io from Claude — create segments, inspect customer profiles, send broadcasts and campaigns, work with journeys, and access the full Journeys UI and CDP Data Pipelines APIs — with the official Customer.io remote MCP server.
 - **[CutVoke MCP Server](https://heyclau.de/entry/mcp/cutvoke-mcp-server)** - Local, open-source video editor with a stdio MCP server, so Claude can cut, caption and export on a real timeline you can also edit by hand.
@@ -420,6 +431,7 @@ packages use checksums and package trust metadata after review.
 - **[data.gouv.fr MCP Server](https://heyclau.de/entry/mcp/datagouv-mcp-server)** - Official data.gouv.fr MCP server for searching French national open datasets, exploring organizations and data services, inspecting resources, querying tabular data, and retrieving dataset metrics through Claude.
 - **[DataHub MCP Server for Claude](https://heyclau.de/entry/mcp/datahub-mcp-server)** - Connect Claude to DataHub — search assets, trace data lineage, explore schemas, retrieve real query history, and enrich metadata — with the official DataHub MCP server from Acryl Data, supporting the full DataHub data catalog platform.
 - **[DataMerge MCP MCP Server for Claude](https://heyclau.de/entry/mcp/datamerge-mcp-mcp-server)** - DataMerge native MCP server for B2B company enrichment, corporate hierarchies, contact search, and lookalike discovery across 375M+ companies via remote HTTP or local @datamerge/mcp stdio.
+- **[DataXAPI MCP Server for Claude](https://heyclau.de/entry/mcp/dataxapi-mcp-server)** - Remote MCP server that lets Claude read public Douyin, Xiaohongshu, WeChat, TikTok and YouTube data through five tools, billed per call.
 - **[DaVinci Resolve MCP Server](https://heyclau.de/entry/mcp/davinci-resolve-mcp-server)** - MCP server for controlling DaVinci Resolve Studio through the official scripting API, with tools for projects, timelines, media pools, render setup, review markers, grading, Fusion, Fairlight, and source-safe media analysis.
 - **[DBHub MCP Server](https://heyclau.de/entry/mcp/dbhub-mcp-server)** - Token-efficient database MCP server for PostgreSQL, MySQL, MariaDB, SQL Server, and SQLite.
 - **[dbt MCP Server](https://heyclau.de/entry/mcp/dbt-mcp-server)** - Official dbt Labs MCP server that gives AI agents context from dbt Core, dbt Fusion, dbt Platform, project metadata, SQL tools, lineage, Admin API, and dbt documentation search.
@@ -450,4 +462,7 @@ packages use checksums and package trust metadata after review.
 - **[Elastic Agent Builder MCP Server for Claude](https://heyclau.de/entry/mcp/elastic-agent-builder-mcp-server)** - Official Elastic Agent Builder MCP server endpoint for connecting Claude, Cursor, VS Code, and other MCP clients to Elastic Agent Builder tools through Kibana with API-key scoped access to Elasticsearch indices and Agent Builder privileges.
 - **[Elasticsearch MCP Server for Claude](https://heyclau.de/entry/mcp/elasticsearch-mcp-server)** - Connect Claude to your Elasticsearch cluster — search indices, inspect mappings, run ES|QL, and check shard health — with Elastic's official Model Context Protocol server.
 - **[ElevenLabs MCP Server](https://heyclau.de/entry/mcp/elevenlabs-mcp-server)** - Official ElevenLabs MCP server for generating speech, designing voices, cloning voices, transcribing audio, creating sound effects, and working with conversational audio agents through the ElevenLabs API.
-- **[Embarko](https://heyclau.d
+- **[Embarko](https://heyclau.de/entry/mcp/embarko)** - Remote MCP server for Embarko, a hosting workspace for apps built with AI. An agent can deploy files to a live embarko.app URL, read status, logs and analytics, set environment variables and domains, roll back, rename or delete apps.
+- **[Engram MCP Server](https://heyclau.de/entry/mcp/engram-mcp-server)** - Local-first persistent memory MCP server for AI coding agents, backed by a single Go binary, SQLite, FTS5 search, CLI, HTTP API, and TUI.
+- **[Equibles MCP Server](https://heyclau.de/entry/mcp/equibles-mcp-server)** - Hosted MCP server that lets Claude query source-linked US company data: SEC filings, as-reported fundamentals, earnings-call transcripts, 13F holdings, and insider trades.
+- **[Evermail MCP Server](https://heyclau.de/entry/

@@ -1,3 +1,11 @@
+<h4 align="center">
+
+[English](README.md) | [Français](README.fr.md)
+
+</h4>
+
+---
+
 <div align="center">
 
 # Human Activity Recognition with K-Nearest Neighbors
@@ -169,7 +177,8 @@ Human-Activity-Recognition/
 |
 ├── .gitignore
 |
-├── README.md
+├── README.md       ← English
+├── README.fr.md    ← French
 |
 └── requirements.txt
 ```

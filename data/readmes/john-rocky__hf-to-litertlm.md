@@ -60,6 +60,8 @@ uv run litert-lm run out/<model>/*.litertlm --prompt "Hello"
 
 `verify_lock.py` rebuilds the `.litertlm` file from its lock file and prints MATCH when the bytes are the same.
 
+The [Inkling 2 Mini route](docs/inkling2-route.md) selects `inkling2_loop` checkpoints, including ModelOpt NVFP4 / MXFP8 weights, and PEFT LoRAs on Inkling 2 Mini or Mini-Base automatically. It builds a text-only bundle and checks 128 greedy predictions against the original on Linux CPU.
+
 `convert.py` handles finetunes of Qwen3.5, LFM2.5, MiniCPM5, granite-4.0-h, Falcon-H1 and Nemotron-H, and every dense architecture the stock exporter handles. LoRA and PEFT repos merge automatically. It refuses gated, remote-code and pre-quantized repos and says why; for KLM and Raon-1-nano, remote-code architectures, it carries its own writer of each model and converts them without running the repo's code. For a chat model with a template it asks 8 test questions and reports a failure if fewer than 6 are right (or fewer than the source model's own score, when a measured run of it gives a lower one). For base checkpoints and models with no chat template it compares eight plain-text continuations with the original model in float32 on CPU. [All the flags and steps](docs/convert.md) are in the docs.
 
 A Gemma 4 E2B finetune saved in a local folder (merged weights or a LoRA adapter) converts on Linux x86-64: `uvx hf-to-litertlm <folder>` ([details](pypi/README.md)). It needs at least 22 GiB of available memory, and a container with a 24 GiB limit worked.
@@ -228,11 +230,11 @@ uv sync --frozen
 uv run python scripts/convert.py qvac/VisionPsy2-850M --revision b7281d837ca9cc9e76c956cdb37ee050ad0fffe8
 ```
 
-For a native `qwen3_5` checkpoint with a nonempty `vision_config` and vision tensors in its pinned safetensors checkpoint, the default command selects the image route. Use `--task text` for the decoder alone or `--task vlm` to require image support. The image route builds a 512 × 512 fast_vlm bundle with the source tokenizer, fp16 vision encoder, int8 vision adapter and int8 decoder. The bundle now carries the source processor's template, or the tokenizer's when the processor has none, including any default system message. The tokenizer used for the float32 text reference must have the same default template. Thinking is off by default, including for a source that defaults to thinking on. Each occurrence of the complete literal `<|vision_start|><|image_pad|><|vision_end|>` in the template becomes `<|vision_start|><image_soft_token><|vision_end|>`. The image probes use one image per conversation.
+For a native `qwen3_5` checkpoint with a nonempty `vision_config` and vision tensors in its pinned safetensors checkpoint, the default command selects the image route. Use `--task text` for the decoder alone or `--task vlm` to require image support. The image route builds a 512 × 512 fast_vlm bundle with the source tokenizer, fp16 vision encoder, int8 vision adapter and int8 decoder. `--recipe int4` stores the decoder's linear layers as int4 in blocks of 32 and leaves the token table, the output head and the vision files as they are (the two small `in_proj_a` and `in_proj_b` projections of each linear-attention layer stay float, as at int8), for a checkpoint whose int8 bundle is too large for the target phone. Its checks and passing scores are the same. The bundle now carries the source processor's template, or the tokenizer's when the processor has none, including any default system message. The tokenizer used for the float32 text reference must have the same default template. Thinking is off by default, including for a source that defaults to thinking on. Each occurrence of the complete literal `<|vision_start|><|image_pad|><|vision_end|>` in the template becomes `<|vision_start|><image_soft_token><|vision_end|>`. The image probes use one image per conversation.
 
 Before downloading weights, the route compares the processor's renders with MiniJinja under the runtime's settings. For a text or image+text turn, with or without an explicit system message, the generation prompt must match byte for byte after image-marker mapping. LiteRT-LM 0.18 needs each live follow-up to extend the previous render. The bundle keeps the think block that an earlier assistant turn had when generated, including its reasoning when supplied. A template that emits no block for an ordinary reply keeps that behavior. The report shows each assistant prefix and the exact blocks removed to recover the source render. A lost prefix, an unrecognized history difference or incompatible Session wrappers stop the conversion before weights (exit 2). Use `--check` to run these checks alone.
 
-After packing, the CPU engine renders the eight conversations that end with a generation prompt, with any history supplied at creation. It also sends two text questions on one live conversation and records both renders and answers. A packed prompt mismatch or a missing live reply fails the bundle stage (exit 3). The bundle also includes the basic Session user, model and system wrappers. The user and model wrappers come from the single-query render, so the user prefix carries any default system message. The system wrapper is checked on an explicit system turn. The decoder exporter is fetched at the revision in the report and patched from this checkout.
+After packing, the CPU engine renders the eight conversations that end with a generation prompt, with any history supplied at creation. It also sends three text questions in one live conversation and records each render, reply text and channels in `chat_turns`. A packed prompt mismatch or a failed live check stops the conversion (exit 3). The bundle also includes Session user, model and system wrappers. The user prefix carries any default system message. The model prefix preserves the exact assistant generation prompt, including an optional closed, empty think block and its trailing newlines. The system wrapper is checked on an explicit system turn. The decoder exporter is fetched at the revision in the report and patched from this checkout.
 
 The CPU check scores each of eight text answers with its question's expected-answer rule: a regex, or for 0.9 against 0.11, that the answer says 0.9 is larger. The passing score is the lower of `--min-correct` (default 6) and the source model's float32 score. For images, the check compares three prompts on each of three COCO val2017 photos with greedy float32 answers generated using sequential positions. All nine CLI answers must succeed and contain text; on the black image an empty answer counts. Both sides are compared with surrounding whitespace removed. At most one may differ at the first token. The median matching prefix must reach three tokens and exceed both the median against the other two photos' answers for the same prompt and the median for the same prompts on a black image. An exact match earns the full 48-token window. The report records each comparison. The conversion lock records the verified source files, toolchain, patched decoder exporter, calibration fixtures, prompt template and bundle sections.
 
@@ -262,6 +264,12 @@ The command exports base and small as float32 LiteRT graphs. It runs the NumPy h
 
 ## Speech recognition models
 
+[Trelis streaming transcription](docs/trelis-stream.md) exports ten LiteRT graphs with a NumPy host for 480 ms chunks and checks them against PyTorch on 40 LibriSpeech clips.
+
+[Qwen3-ASR](docs/asr-route.md#qwen3-asr-audio-bundles) checkpoints in the native transformers layout
+convert with `uv run --frozen python scripts/convert.py <org>/<model> --revision <sha> --task asr`.
+LiteRT-LM runs the audio-in bundle on CPU and the converter compares it with the original model on the same clips.
+
 The same command converts Parakeet TDT, Cohere Transcribe and [Whisper and Distil-Whisper](docs/asr-route.md#whisper-and-distil-whisper) checkpoints. MediaPipe's `AudioTranscriber` runs the file ([example](docs/convert.md#speech-recognition-models)).
 
 [Granite Speech 4.1 NAR](docs/granite-nar.md) transcribes a clip in one parallel editing pass. Run `uv run python scripts/convert.py ibm-granite/granite-speech-4.1-2b-nar --smoke` for LiteRT graphs and a CPU host.
@@ -275,6 +283,30 @@ The VieNeu v3 Turbo route exports a cached backbone in float32 and int8, an acou
 [VoxCPM2](docs/voxcpm2.md) synthesizes default-voice speech at 48 kHz. Run `uv run python scripts/convert.py openbmb/VoxCPM2 --task tts` for float32 or add `--recipe int8` or `--recipe int4` for smaller language models. The route includes CPU and Android runners and an eight-sentence speech comparison.
 
 Gradium Phonon 31M English exports a cached backbone, one-step flow head and streaming Mimi decoder. Both float32 and INT8 produce 24 kHz speech with the bundled default voice. [Phonon commands and comparison](docs/phonon-tts.md)
+
+## Caramel-2
+
+| Family | Output | CPU check |
+|---|---|---|
+| [Caramel-2](docs/caramel-tts.md) | Nine LiteRT graphs and a Python runner for two English voices at 48 kHz | Eight sentences, patch counts, final latents and Whisper word errors |
+
+```sh
+uv run --frozen python scripts/convert.py naklecha/caramel-2 --revision c9d3330b16626cbbf49339387c67386326aed792 --out out/caramel
+```
+
+[Cloudy](https://cloudy.so) (Cloudy Softwares Inc.) distilled Caramel-2 from OpenBMB's VoxCPM2. Keep the Apache-2.0 LICENSE and NOTICE with every copy and credit Cloudy. The command defaults to fp16 weights and also accepts `--recipe float32`. On Linux CPU, both recipes matched all 147 reference patches. Whisper counted six edits in 71 words for each recipe and for the reference. [Runner and CPU measurements](docs/caramel-tts.md)
+
+## Irodori-TTS v5 Small
+
+| Family | Output | CPU check |
+|---|---|---|
+| [Irodori-TTS v5 Small](docs/irodori-tts.md) | Seven LiteRT graphs and a Python runner for 48 kHz Japanese speech | Eight sentences, final latents and Whisper character errors |
+
+```sh
+uv run --frozen python scripts/convert.py dena-ai/Irodori-TTS-v5-Small-PDD-4step --revision a18e2a2f21398e3b870af86110804d551a6d216c --out out/irodori
+```
+
+The command reads the checkpoint header to select rectified flow, MeanFlow or PDD. It stores most weights in fp16 by default. Use `--recipe float32` for full precision. [Supported layouts, speech check and phone fixtures](docs/irodori-tts.md)
 
 ## Parler-TTS Mini
 
@@ -299,6 +331,20 @@ On a Pixel 11 Pro (96-position profile, LiteRT CPU, 2 threads, 2026-12-14), each
 Int8 is unavailable because its decoder already picks a different first token for “Good morning.” The source model’s own PyTorch dynamic int8 decoder also diverges.
 
 Indic requires approved Hub access (HTTP 401) and was not checked.
+
+## Decode speed ceiling
+
+`scripts/roofline.py` gives an estimated decode ceiling for a `.litertlm` or `.tflite` file on a device: memory bandwidth divided by the weight bytes counted for one decode token. Given a measured decode speed, it also prints that speed as a share of the ceiling. Standard library only.
+
+```sh
+python scripts/roofline.py model.litertlm --device pixel8a --decode-tok-s TOKENS_PER_SECOND
+```
+
+Replace `model.litertlm` with your file and `TOKENS_PER_SECOND` with the decode speed you measured on that device, or leave `--decode-tok-s` out.
+
+The count is the constant tensors that the operators of the `decode` signature read, each buffer once. A buffer is left out only when every use of it is the table input of a gather or embedding lookup; a buffer any other operator reads counts once. KV cache, activations and prefill are not counted, and the estimate does not model how a CPU, GPU or NPU backend runs its kernels beyond memory bandwidth and these constant bytes. The device presets (`s26`, `pixel8a`, `pixel11pro`) are bandwidth figures from memory speed and bus width; each preset's sources are in the script, and `--bandwidth-gbps` takes your own figure. `--json` prints JSON.
+
+It stops with an error when a `.tflite` has no signature named exactly `decode`, when a `.litertlm` does not hold exactly one TFLite section with that signature, or when the count is zero.
 
 ## Reproduce a published model
 

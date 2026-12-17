@@ -128,6 +128,15 @@ open it in Claude Desktop (double-click it, or Settings → Extensions), then
 enter your token in the extension's settings. It starts read-only, like the
 server.
 
+0.13.1 has no `.mcpb`: the release was published before its bundle could be
+attached. If the latest release lists none, use
+[0.13.0's bundle](https://github.com/calebl/ynab-mcp-server/releases/download/0.13.0/ynab-mcp-server-0.13.0.mcpb),
+which lacks 0.13.1's fixes (the `npx` setup above has them), or, on macOS or
+Linux, build 0.13.1's yourself with Node.js 22:
+`git clone --branch 0.13.1 https://github.com/calebl/ynab-mcp-server && cd ynab-mcp-server && npm ci && npm run pack:mcpb`
+writes `build/ynab-mcp-server-0.13.1.mcpb`. (On Windows the build's `chmod`
+step fails; use the `npx` setup above.)
+
 <details>
 <summary><b>Cursor, VS Code and other MCP clients</b></summary>
 
@@ -179,13 +188,13 @@ Antigravity, Gemini CLI, Codex and the ChatGPT desktop app run it locally; ChatG
 
 **Questions?** The [FAQ](./docs/faq.md) covers where your token goes, what leaves your computer, read-only mode, whether YNAB has its own AI assistant, and how this differs from YNAB's own server.
 
-If this server helps you, a star on GitHub helps others find it.
+If this server helps you, a star on GitHub helps others find it. If you'd like to support its development, you can [buy me a coffee](https://buymeacoffee.com/caleblenoir).
 
 ### Claude Code plugin
 
 The repository is also a Claude Code plugin marketplace. The plugin holds no
 code of its own: it starts the published package with `npx`, pinned to the
-latest release (`npx -y ynab-mcp-server@0.13.1`), and each release moves the
+latest release (`npx -y ynab-mcp-server@0.13.2`), and each release moves the
 pin.
 
 1. Inside Claude Code, run `/plugin marketplace add calebl/ynab-mcp-server`,

@@ -1,8 +1,8 @@
 # Lumeo
 
-**195 accessible Blazor components, AI-ready, motion-integrated, shadcn-inspired.**
+**196 accessible Blazor components, AI-ready, motion-integrated, shadcn-inspired.**
 
-**195 components · 10,700+ tests** · 14 locales · mobile-first · MIT · .NET 8+
+**196 components · 11,500+ tests** · 14 locales · mobile-first · MIT · .NET 8+
 
 [![NuGet](https://img.shields.io/nuget/v/Lumeo?logo=nuget&label=Lumeo)](https://www.nuget.org/packages/Lumeo)
 [![NuGet Downloads](https://img.shields.io/nuget/dt/Lumeo?logo=nuget&label=downloads)](https://www.nuget.org/packages/Lumeo)
@@ -12,13 +12,13 @@
 [![GitHub stars](https://img.shields.io/github/stars/Brain2k-0005/Lumeo?style=flat&logo=github)](https://github.com/Brain2k-0005/Lumeo/stargazers)
 [![Sponsor](https://img.shields.io/github/sponsors/Brain2k-0005?logo=github-sponsors&color=ea4aaa)](https://github.com/sponsors/Brain2k-0005)
 
-> **Lumeo 5.19.0 is on NuGet** — Gantt bar labels stay readable across the progress fill in both renderers, DataGrid exposes `FilteredRowCount`/`TotalRowCount`/`OnRowCountChanged` and pins the expanded detail panel to the visible viewport; in 5.10.2 the customizer's Menu Color follows the active theme and stays out of embedded previews (`SidebarProvider.IsolateMenuColor`); in 5.10.1 every composite uses Lumeo controls with sizing (no native select/input/date elements), the IconPicker popover scales with Size, DropdownButton/SplitButton chevrons render at 16px after hydration; in 5.10.0 a production field report is worked through end to end (Select search over composed items, OtpInput focus, Sheet swipe exit, DataGrid filtered-empty state and cell-edit commit/cancel, chart palettes, Scheduler culture titles), `IconPicker` joins the library, the date and time pickers gain `Size`, the Drawer gets vaul's modal/dismissible split, close button and background scaling, and service-opened overlays can skip their exit animation; the 5.x line measures against shadcn's live docs: control scale, radius scale, sidebar geometry, icon sizing, shadows and card spacing all land on shadcn's numbers, Excel/PDF export lives in `Lumeo.DataGrid.Export`, and `lumeo-classes.txt` ships for consumers who run their own Tailwind build. See the [changelog](CHANGELOG.md).
+> **Lumeo 5.21.0 is on NuGet** — the new `Lumeo.Spreadsheet` package: a spreadsheet with formulas, several sheets, formatting, frozen panes, tables with filters and Excel/CSV export; in 5.20.0 fourteen new components (AppShell, Terminal, LogViewer, OrgChart, SlashMenu, SelectionBar, EmojiPicker, Reactions, MentionText, Countdown, RelativeTime, Identicon, StatusDot, VideoEmbed) and `Mention` gains multiple triggers and async search; in 5.19.0 Gantt bar labels stay readable across the progress fill in both renderers, DataGrid exposes `FilteredRowCount`/`TotalRowCount`/`OnRowCountChanged` and pins the expanded detail panel to the visible viewport; in 5.10.2 the customizer's Menu Color follows the active theme and stays out of embedded previews (`SidebarProvider.IsolateMenuColor`); in 5.10.1 every composite uses Lumeo controls with sizing (no native select/input/date elements), the IconPicker popover scales with Size, DropdownButton/SplitButton chevrons render at 16px after hydration; in 5.10.0 a production field report is worked through end to end (Select search over composed items, OtpInput focus, Sheet swipe exit, DataGrid filtered-empty state and cell-edit commit/cancel, chart palettes, Scheduler culture titles), `IconPicker` joins the library, the date and time pickers gain `Size`, the Drawer gets vaul's modal/dismissible split, close button and background scaling, and service-opened overlays can skip their exit animation; the 5.x line measures against shadcn's live docs: control scale, radius scale, sidebar geometry, icon sizing, shadows and card spacing all land on shadcn's numbers, Excel/PDF export lives in `Lumeo.DataGrid.Export`, and `lumeo-classes.txt` ships for consumers who run their own Tailwind build. See the [changelog](CHANGELOG.md).
 
 ## What's new in 4.0
 
 4.0 pairs a Radix / Base UI / shadcn **parity audit** with a library-wide **correctness hardening** pass. There are **no API-signature breaks** — see [`MIGRATION.md`](./MIGRATION.md) for the handful of behaviour changes.
 
-- **NuGet-free standalone eject** — `lumeo eject` (or `lumeo init --standalone`) vendors components **plus the whole runtime** as source, so a project compiles and runs with zero `Lumeo` / satellite `PackageReference`. Proven across all 195 components.
+- **NuGet-free standalone eject** — `lumeo eject` (or `lumeo init --standalone`) vendors components **plus the whole runtime** as source, so a project compiles and runs with zero `Lumeo` / satellite `PackageReference`. Proven across all 196 components.
 - **Battle-test campaign** — an adversarial sweep of every component fixed ~355 confirmed bugs (UI state surviving data refreshes, keyboard / ARIA, edge data, lifecycle teardown, keyed reorder), each with a bUnit regression test (suite 5,900+ green).
 - **OKLCH theme palette** — base + all 8 themes (878 tokens) migrated HSL → OKLCH, exact 1:1 (brand identity unchanged), matching Tailwind v4 / current shadcn.
 - **RTL** — new `DirectionProvider` + a logical-utility migration (`ml-→ms-`, `left-→start-`, …); identical in LTR, mirrored in RTL.
@@ -29,7 +29,7 @@
 
 ## Feature overview
 
-- **195 components** — accessible UI primitives, Blazor WASM & Server
+- **196 components** — accessible UI primitives, Blazor WASM & Server
 - **Flow** — `FlowCanvas`, a first-party node/edge canvas (pan/zoom, drag, connect, minimap, auto-layout, undo/redo, virtualization) in `Lumeo.Flow`
 - **AI primitives** — `PromptInput`, `StreamingText`, `AgentMessageList`, `ToolCallCard`, `ReasoningDisplay`
 - **Motion primitives** — `Marquee`, `NumberTicker`, `TextReveal`, `BlurFade`, `BorderBeam`, `PhotoStraighten`, `ShimmerButton`, `Sparkles`, `Sparkline`
@@ -49,7 +49,7 @@
 - **Form validation** — DataAnnotations + custom validators with styled error states
 - **Accessible** — ARIA roles, keyboard navigation, focus trapping, screen-reader support
 - **Mobile-first** — touch gestures (swipe, pinch, long-press, pull-to-refresh, swipe-actions), 44×44 px hit targets per WCAG 2.5.5, iOS-style wheel pickers, haptic feedback service, safe-area helpers — try it at `/docs/mobile`
-- **10,700+ tests** — CI-enforced on every PR
+- **11,500+ tests** — CI-enforced on every PR
 
 ## Component Categories
 
@@ -58,7 +58,7 @@
 | **Layout** | Stack, Flex, Grid, Container, AppShell, Center, Spacer, AspectRatio, Resizable, ScrollArea, Separator, Splitter |
 | **Typography** | Text, Heading, Link, Code, Terminal |
 | **Forms** | Input, Select, Combobox, DatePicker, DateRangePicker, DateTimePicker, TimePicker, NumberInput, PasswordInput, InputMask, CreditCard, EmojiPicker, Reactions, Checkbox, Switch, RadioGroup, Slider, Toggle, ToggleGroup, FileUpload, OtpInput, TagInput, ColorPicker, Textarea, Form, Mention, MentionText, Cascader, PickList, RichTextEditor |
-| **Data Display** | Table, DataTable, DataGrid, Card, Badge, Ribbon, Chip, Avatar, Calendar, Scheduler, Gantt, Descriptions, DiffViewer, LogViewer, Identicon, Statistic, StatusDot, Countdown, RelativeTime, UptimeCard, Timeline, Steps, Rating, Image, ImageCompare, VideoEmbed, TreeView, OrgChart, QRCode, Watermark, Sparkline |
+| **Data Display** | Table, DataTable, DataGrid, Spreadsheet, Card, Badge, Ribbon, Chip, Avatar, Calendar, Scheduler, Gantt, Descriptions, DiffViewer, LogViewer, Identicon, Statistic, StatusDot, Countdown, RelativeTime, UptimeCard, Timeline, Steps, Rating, Image, ImageCompare, VideoEmbed, TreeView, OrgChart, QRCode, Watermark, Sparkline |
 | **Feedback** | Toast, Alert, Progress, Spinner, Skeleton, EmptyState, Result |
 | **Overlay** | Dialog, Sheet, Drawer, AlertDialog, Popover, Tooltip, HoverCard, ContextMenu, DropdownMenu, Command, PopConfirm, Tour |
 | **Navigation** | Tabs, Breadcrumb, Pagination, Sidebar, BottomNav, Menubar, NavigationMenu, MegaMenu, Accordion, Collapsible, Scrollspy, BackToTop, Affix, SpeedDial, SelectionBar, SlashMenu |
@@ -80,6 +80,7 @@ dotnet add package Lumeo
 # Add satellites only for the components you use:
 dotnet add package Lumeo.Charts      # Chart and 30+ subtypes
 dotnet add package Lumeo.DataGrid    # DataGrid, DataTable, Filter
+dotnet add package Lumeo.Spreadsheet # Spreadsheet (formulas, sheets, .xlsx / CSV export)
 dotnet add package Lumeo.Editor      # RichTextEditor
 dotnet add package Lumeo.Scheduler   # Scheduler
 dotnet add package Lumeo.Gantt       # Gantt
@@ -95,20 +96,21 @@ Or reference them in your `.csproj`. All packages share one version (lockstep) �
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Lumeo"            Version="5.19.0" />
+  <PackageReference Include="Lumeo"            Version="5.21.0" />
   <!-- add only the satellites you need: -->
-  <PackageReference Include="Lumeo.Charts"    Version="5.19.0" />
-  <PackageReference Include="Lumeo.DataGrid"  Version="5.19.0" />
-  <PackageReference Include="Lumeo.DataGrid.Export" Version="5.19.0" /> <!-- Excel / PDF export; CSV is built in -->
-  <PackageReference Include="Lumeo.Editor"    Version="5.19.0" />
-  <PackageReference Include="Lumeo.Scheduler" Version="5.19.0" />
-  <PackageReference Include="Lumeo.Gantt"     Version="5.19.0" />
-  <PackageReference Include="Lumeo.Motion"    Version="5.19.0" />
-  <PackageReference Include="Lumeo.Flow"      Version="5.19.0" />
-  <PackageReference Include="Lumeo.PdfViewer" Version="5.19.0" />
-  <PackageReference Include="Lumeo.Maps"      Version="5.19.0" />
-  <PackageReference Include="Lumeo.CodeEditor" Version="5.19.0" />
-  <PackageReference Include="Lumeo.FileViewer" Version="5.19.0" />
+  <PackageReference Include="Lumeo.Charts"    Version="5.21.0" />
+  <PackageReference Include="Lumeo.DataGrid"  Version="5.21.0" />
+  <PackageReference Include="Lumeo.DataGrid.Export" Version="5.21.0" /> <!-- Excel / PDF export; CSV is built in -->
+  <PackageReference Include="Lumeo.Spreadsheet" Version="5.21.0" />
+  <PackageReference Include="Lumeo.Editor"    Version="5.21.0" />
+  <PackageReference Include="Lumeo.Scheduler" Version="5.21.0" />
+  <PackageReference Include="Lumeo.Gantt"     Version="5.21.0" />
+  <PackageReference Include="Lumeo.Motion"    Version="5.21.0" />
+  <PackageReference Include="Lumeo.Flow"      Version="5.21.0" />
+  <PackageReference Include="Lumeo.PdfViewer" Version="5.21.0" />
+  <PackageReference Include="Lumeo.Maps"      Version="5.21.0" />
+  <PackageReference Include="Lumeo.CodeEditor" Version="5.21.0" />
+  <PackageReference Include="Lumeo.FileViewer" Version="5.21.0" />
 </ItemGroup>
 ```
 

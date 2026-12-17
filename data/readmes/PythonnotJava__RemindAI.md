@@ -1,112 +1,49 @@
 <div align="center">
-  <img src="snapshots/logos/logo_egg.png" alt="RemindAI Logo" width="128" />
-  <h1>🧠 RemindAI</h1>
-  <p><strong>开源桌面 AI 助手，不再只是对话</strong></p>
+  <img src="yu/logo.png" alt="RemindAI Logo" width="128" />
+  <h1>RemindAI Agent</h1>
   <p>
-    <a href="README_EN.md">🌐 English</a> |
-    <a href="https://github.com/PythonnotJava/RemindAI/releases">📦 下载</a> |
-  </p>
-  <p>
-    <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License" />
-    <img src="https://img.shields.io/badge/platform-Windows-brightgreen.svg" alt="Platform" />
-    <img src="https://img.shields.io/badge/Flutter-3.44+-02569B.svg?logo=flutter" alt="Flutter" />
-       <img src="https://img.shields.io/badge/MCP Support-purple.svg" alt="MCP" />
-    <img src="https://img.shields.io/badge/Skill Support-purple.svg" alt="Skill" />
-    <img src="https://img.shields.io/badge/API Server-green.svg" alt="API Server" />
-    <img src="https://img.shields.io/badge/🐱 Global Pet Agent-orange.svg" alt="Pet Agent" />
-  </p>
+    <img src="https://img.shields.io/badge/Node.js-20.14.0-339933.svg?logo=node.js&logoColor=white" alt="Node.js" />
+    <img src="https://img.shields.io/badge/pnpm-11.8.0-F69220.svg?logo=pnpm&logoColor=white" alt="pnpm" />
+    <img src="https://img.shields.io/badge/npm-10.7.0-CB3837.svg?logo=npm&logoColor=white" alt="npm" />
+    <img src="https://img.shields.io/badge/Rust-1.96.0-000000.svg?logo=rust&logoColor=white" alt="Rust" />
+    <img src="https://img.shields.io/badge/Cargo-1.96.0-000000.svg?logo=rust&logoColor=white" alt="Cargo" />
+    <img src="https://img.shields.io/badge/rust--version-1.77-orange.svg" alt="Minimum Rust Version" />
+    <img src="https://img.shields.io/badge/Tauri_CLI-2.13.0-FFC131.svg?logo=tauri&logoColor=black" alt="Tauri CLI" />
+    <a href="https://github.com/PythonnotJava/RemindAI">
+      <img src="https://img.shields.io/github/stars/PythonnotJava/RemindAI?style=flat&logo=github&label=Stars&color=yellow" alt="GitHub Stars" />
+    </a>
+</p>
 </div>
 
----
 
-<p align="center">
-  <img src="snapshots/results_promotion.png" alt="RemindAI 效果展示" width="900" />
-</p>
+## 更新解读
 
----
+> 须知：我们没有做V1版本的配置和记录兼容，请见谅。
 
-## 🚀 快速开始
+RemindAI V2采用rust+Tauri2.0实现，兼具性能和速度（**启动内存占用仅仅8.7MB**）。
 
-### 📥 下载
+这次更新，除了架构上，我们带来了**更强大的Herness工程**，并且砍掉了大部分没有用的功能，欢迎体验。
 
-前往 [Releases](https://github.com/PythonnotJava/RemindAI/releases) 下载预编译包：
+我们目前仍仅提供Windows测试的编译版本，其他系统请根据依赖自行测试编译。对于软件本地完整依赖（包含Herness工具依赖）请阅读[dependencies.txt](dependencies.txt)。
 
-| 平台 | 状态 | 说明 |
-|---|---|---|
-| 💻 Windows | ✅ 正式支持 | 提供安装包 |
-| 🐧 Linux | 🔧 自行编译 | 源码构建即可使用 |
-| 🍎 macOS | 🔧 自行编译 | 源码构建即可使用 |
+快速上手请查阅[how_to_work.md](how_to_work.md)即可。
 
-### 🔨 从源码构建
+## 软件绑定技术库或者软件说明（按随机顺序）
 
-```bash
-# 环境要求: Flutter SDK >= 3.12.1
-git clone https://github.com/PythonnotJava/RemindAI.git
-cd RemindAI
+- [archify](https://github.com/tt-a1i/archify)：提供的`\archify`命令根据上下文内容进行流程图生成
+- [rtk](https://github.com/rtk-ai/rtk)：内置`rtk`命令用于token节省
+- [ripgrep](https://github.com/BurntSushi/ripgrep)：增强匹配的实用工具
+- [qdrant](https://github.com/qdrant/qdrant)：配合长期记忆进行快速索引
+- [hiyori_free](https://www.live2d.com/en/learn/sample/momose-hiyori/)：我们从V1版本的像素精灵图换成了更为精致live2d模型，从而给软件带来了丰富灵魂。该素材`hiyori_free`仅为演示参考，请尊重版权许可。
 
-# 版本号的唯一来源是 pubspec.yaml；改完版本后同步 Dart 侧常量
-# （test/settings/version_sync_test.dart 会守护两者一致，忘了跑会红）
-dart run tool/sync_version.dart
+## 致谢
 
-# Windows
-flutter build windows --release --tree-shake-icons --split-debug-info=./debug-info
-
-# Linux 
-flutter build linux --release --tree-shake-icons --split-debug-info=./debug-info
-# macOS
-flutter create --platforms=macos
-flutter build macos --release --tree-shake-icons --split-debug-info=./debug-info
-```
-
-### 指导
-
-- [☞点这里获取快速指导](how_to_use.md)
-- [☞点这里获取RemindAI的优化方案](future_guide.md)
-
----
-
-
-## 💡 渠道推荐
-
-### 🏀 Kuncode中转站
-
-如果你正在寻找一个稳定、便捷的 AI 模型 API 中转服务，不妨了解一下 **Kuncode**！
-
-**Kuncode** 致力于提供优质的模型 API 服务，支持 24 小时不间断运行，满足日常开发、AI 应用搭建、程序调试以及各类模型调用需求。
-
-**✨ 推荐理由**
-
-- **24H 不间断服务**：提供全天候 API 服务，减少调用中断带来的影响。
-- **优质模型 API**：为开发者提供便捷的模型 API 接入渠道。
-- **便捷接入**：适用于 AI 应用开发、自动化工作流及各类项目集成。
-- **开发友好**：为有模型 API 调用需求的个人开发者和团队提供更多选择。
-
-🔗 **官方入口：** https://kuncode.120403.xyz/
-
-无论是日常 AI 开发，还是项目中的模型 API 集成，都可以了解一下 Kuncode。
-
----
-
-
-
-
-## 🙏 致谢
-
-感谢 **Yu** 为 RemindAI 设计了精巧灵动的 Logo，为产品注入了鲜活的生命力。
-
----
-
-## 优化参考
-- [https://arxiv.org/pdf/2606.24775](https://arxiv.org/pdf/2606.24775)，感谢该文章精确指出了记忆类架构的已知薄弱环节——缺乏版本管理导致检索到过时事实
+- 感谢 **Yu** 为 RemindAI 设计了精巧灵动的 Logo，为产品注入了鲜活的生命力。
 
 ## 旅程
 
-RemindAI创建于2026.03，现在完全由自身和其他Agent维护且不再发布新的编译版本，为了工作需要我可能会更新且可能偶尔同步一下源代码。 
+RemindAI创建于2026.03，为了工作需要或者明显bug反馈时我可能会更新且可能偶尔同步一下源代码。 
 
-## 📄 许可证
+## 许可证
 
-[MIT License](./LICENSE) — Copyright (c) 2026 PythonnotJava
-
-<div align="center">
-  <sub>用 Flutter 和热情构建 ❤️</sub>
-</div>
+[MIT License](LICENSE) — Copyright (c) 2026 PythonnotJava

@@ -18,11 +18,11 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-tools.svg"><img src="assets/tags/stat-tools.svg" alt="54 MCP tools" height="38" /></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-hooks.svg"><img src="assets/tags/stat-hooks.svg" alt="12 auto hooks" height="38" /></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-deps.svg"><img src="assets/tags/stat-deps.svg" alt="0 external DBs" height="38" /></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-tests.svg"><img src="assets/tags/stat-tests.svg" alt="6,200+ tests passing" height="38" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/stat-tests.svg"><img src="assets/tags/stat-tests.svg" alt="6,300+ tests passing" height="38" /></picture>
 </p>
 
 <p align="center">
-  <strong>Persistent memory across your agents.</strong><br/>
+  <strong>AgentMemory gives AI agents persistent, local-first memory.</strong><br/>
   Save a decision in Claude Code and recall it in Codex. Your project history stays on your machine by default.
 </p>
 
@@ -37,10 +37,13 @@
 ---
 
 <p align="center">
-  <strong>How much evidence fits in 200 tokens?</strong><br/>
-  In an opt-in HotpotQA test, AgentMemory selected every supporting sentence within that budget for <strong>369 of 450 questions (82%)</strong>.<br/>
-  <a href="https://www.agent-memory.dev/benchmarks#multi-hop">Explore the results</a> ·
-  <a href="docs/benchmarks/2026-12-14-multi-hop-evidence.md">Read the study</a>
+  <strong>First in all six local retrieval comparisons on HotpotQA and LoCoMo</strong><br/>
+  At 400 tokens, AgentMemory found every supporting sentence for <strong>175 of 200</strong> HotpotQA questions.
+  The next highest score was Mem0’s <strong>145 of 200</strong>.<br/>
+  <sub>0.9.37 candidate · Archived local peer runs · Retrieval only</sub><br/>
+  <a href="#benchmarks">Compare all six results</a> ·
+  <a href="docs/benchmarks/2026-12-15-retrieval.md">Read the method</a> ·
+  <a href="https://www.agent-memory.dev/benchmarks#retrieval">Explore benchmarks</a>
 </p>
 
 <details>
@@ -405,22 +408,38 @@ Latest release notes: [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
-### What's new in 0.9.36
+### What's new in 0.9.37
 
-- **Share a project across agents.** [Workspaces](docs/workspaces.md) give each client its own credentials. Keep records private or grant a team access. Scheduled workers can claim jobs and report results.
-- **Trace a search result to its source.** Workspace search returns supporting passages. File history includes structured observations alongside Markdown.
-- **Check the viewer connection.** The viewer distinguishes a rejected secret from an offline server. Saving a secret across tabs is optional.
-- **Test a handoff.** Run the [eight-suite workspace smoke test](eval/README.md#test-workspaces-across-all-eight-benchmarks) with local fixtures and stubs.
+- **Verify what an agent recalls.** Ask for [quoted evidence](docs/recall.md#request-quotes-with-a-hard-size-limit) with a size limit. Each quote links back to a memory or a specific session and includes its position in the source.
+- **Recover a worker after a crash.** File-backed [workspaces](docs/reliability/state-storage.md#workspace-recovery) save job leases and checkpoints before acknowledging them. Keep the hidden recovery directory with the store when making backups.
+- **Keep snapshots focused.** Git snapshots commit only `state.json`, even when the snapshot repository contains other staged files.
+- **Measure recall across releases.** The [benchmark workflow](.github/workflows/retrieval-benchmarks.yml) compares the candidate with the previous release and labels archived results separately.
 
-[Upgrade notes and changes](CHANGELOG.md#0936--2026-12-13).
+[Upgrade notes and changes](CHANGELOG.md#0937--2026-12-15).
 
 <h2 id="benchmarks"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/section-benchmarks.svg"><img src="assets/tags/section-benchmarks.svg" alt="Benchmarks" height="32" /></picture></h2>
 
-[Explore benchmarks](https://www.agent-memory.dev/benchmarks) or [run the suites from source](docs/benchmarks/README.md).
+### Which agent memory tools retrieved the most evidence?
+
+**AgentMemory ranked first at all three cutoffs on both datasets.** At 400 tokens it covered 30 more HotpotQA questions and 64 more LoCoMo questions than Mem0. At 1,200 tokens the HotpotQA lead narrowed to one question.
+
+| Tool | HotpotQA top 5 | 400 tokens | 1,200 tokens | LoCoMo top 5 | 400 tokens | 1,200 tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **AgentMemory 0.9.37** | **94%** | **87.5%** | **96.5%** | **56.11%** | **63.88%** | **74%** |
+| Mem0 | 85% | 72.5% | 96% | 53.69% | 59.7% | 70.61% |
+| Supermemory Local | 76% | 66.5% | 91% | 44.42% | 55.52% | 67.6% |
+| LangGraph | 79% | 69% | 94% | 43.83% | 54.41% | 68.91% |
+| Hindsight | 61% | 39.5% | 91.5% | 22.86% | 36.25% | 62.18% |
+| SQLite FTS5 | 73.5% | 55.5% | 91.5% | 42.78% | 50.16% | 61.33% |
+| AgentMemory 0.9.36 | 71.5% | 59% | 90% | 49.51% | 57.54% | 69.63% |
+
+Each score counts questions with every required sentence or conversation turn in the retrieved text. We reran the 0.9.37 candidate and 0.9.36 on 15 December 2026. The other rows come from archived local runs on 12 December. These samples informed development. The comparison measures retrieval only.
+
+[Counts, configurations and limitations](docs/benchmarks/2026-12-15-retrieval.md) · [Download the data](website/public/retrieval-0.9.37.json) · [Explore all eight suites](https://www.agent-memory.dev/benchmarks#suites) · [Reproduce the evaluations](docs/benchmarks/README.md)
 
 ### HotpotQA with 200 tokens of evidence
 
-For each of 450 questions, two versions of AgentMemory chose sentences from the same five passages. This opt-in evaluation tested sentence selection and reader instructions. The default memory search is unchanged.
+For each of 450 questions, two versions of AgentMemory chose sentences from the same five passages. This opt-in evaluation measured sentence selection and reader instructions. It used the same search results for both versions.
 
 | HotpotQA, 450 questions | Previous | Revised |
 |---|---:|---:|
@@ -436,7 +455,7 @@ With short instructions, **Qwen3 1.7B** matched 204 of 450 answers at 128 eviden
 
 On a [separate 200-question sample](docs/benchmarks/2026-12-14-multi-hop-evidence.md#earlier-budget-test-on-200-different-questions), GPT-4.1 mini matched 121 answers at 128 tokens and 122 at 200. Estimated reader API cost rose from $0.09 to $0.12 per 1,000 questions at the rates used for the run. [Check the cost assumptions](docs/benchmarks/2026-12-14-multi-hop-evidence.md#estimated-api-cost-per-1000-questions).
 
-### LongMemEval-S without a model API
+### Earlier LongMemEval-S comparison with grep
 
 | LongMemEval-S, top 5 distinct sessions | AgentMemory BM25 | grep baseline |
 |---|---:|---:|
@@ -765,7 +784,7 @@ The shim defaults to `http://localhost:3111` and can use the generated local sec
 | **Cline / Roo Code** | MCP settings | Merge the `agentmemory` server entry. |
 | **Kilo Code** | `kilo.json` | Add `"agentmemory": {"type":"local","command":["npx","-y","@agentmemory/mcp"]}` under `mcp`. |
 | **Devin CLI (MCP + hooks)** | `~/.config/devin/config.json` | `agentmemory connect devin` merges the MCP entry; `--with-hooks` adds six native auto-capture hooks (SessionStart, UserPromptSubmit, PreToolUse, PostToolUse, Stop, SessionEnd) with Devin's lowercase tool matchers. Verify with `devin mcp list` and `/hooks` inside devin. |
-| **Devin CLI (full plugin)** | `plugin/.devin-plugin/` | `devin plugins install ./plugin` from a checkout registers the bundled skills and the MCP server. Devin plugin hooks cannot fire `SessionStart`/`SessionEnd`, so pair it with `connect devin --with-hooks` for full session capture. |
+| **Devin CLI (full plugin)** | `plugin/.devin-plugin/` | With the daemon running, use `devin plugins install ./plugin` from the repository root. The plugin includes the skills and runs its bundled MCP bridge with Node.js, even before the matching npm release. For full session capture, see the hook setup above. |
 | **Devin (cloud)** | Settings → Connections → MCP servers | Run `npx -y @agentmemory/mcp@latest` with `AGENTMEMORY_URL` pointing at a reachable HTTPS [deployment](deploy/). For scoped access set `AGENTMEMORY_WORKSPACE_TOKEN` via Devin Secrets and verify `workspace_search`. A trusted client with full personal access can instead use `AGENTMEMORY_SECRET` and `AGENTMEMORY_FORCE_PROXY=1` to require a live daemon. |
 | **Grok Build TUI** | [Terminal plugin](docs/plugins/terminal.md#grok-build-tui) | Review the plugin before running `grok plugin install rohitg00/agentmemory#integrations/grok --trust`. For MCP alone, use `grok mcp add agentmemory -- npx -y @agentmemory/mcp`. |
 | **Kimi Code CLI** | [Kimi plugin](docs/plugins/terminal.md#kimi-code-cli) | Run `/plugins install https://github.com/rohitg00/agentmemory/tree/main` inside Kimi, then `/reload`. |
@@ -1160,6 +1179,8 @@ npx -y @agentmemory/mcp                # shim package alias
 
 For most hosts, use the [standard MCP block](#standard-mcp-block). Set `AGENTMEMORY_FORCE_PROXY=1` in the shim environment to require a personal daemon. For [workspace mode](docs/workspaces.md#connect-an-mcp-client), supply only the workspace token and server origin. This mode always requires a server.
 
+The shim reports HTTP errors from the liveness probe and failed `memory_recall` or `memory_smart_search` calls. It checks the connection again on the next call. For HTTP 401 or 403, check the server URL and secret in the MCP client, then restart the client. For an interrupted search, wait for the worker to reconnect and try again. Use `/agentmemory/livez` for process liveness. A busy dependency can make `/agentmemory/health` return 503 while the process is still running.
+
 OpenCode (`opencode.json`):
 ```json
 {
@@ -1267,6 +1288,10 @@ agentmemory sends session content to an LLM only after you select a provider wit
 
 OpenRouter reasoning models can spend the whole `MAX_TOKENS` budget thinking and return a blank or cut-off answer. When that happens on OpenRouter, agentmemory retries once with `max(4096, 2 × MAX_TOKENS)` tokens, capped at 16384. The retry has to finish inside the same `AGENTMEMORY_LLM_TIMEOUT_MS` budget and at least 2 s before the caller's own timeout (compression, summary, reflection or consolidation), and is skipped when less than 1 s of that is left. A blank answer is not retried when another provider from `FALLBACK_PROVIDERS` comes next; that provider gets the time instead. The retry answer is used when it finished normally, or was cut off but is at least as long as the first one. Otherwise (blank, shorter and cut off, stopped for another reason such as a content filter, failed or out of time) the first partial answer is used, as before. The retry is billed like any other completion. Set `OPENROUTER_RETRY_INCOMPLETE=false` to turn it off, and `OPENROUTER_REASONING_EFFORT=low` (or `none`, `minimal`, `medium`, `high`, `xhigh`, `max`) to send OpenRouter's `reasoning.effort` so less of the budget goes to reasoning. Gemini does not get either.
 
+If your OpenRouter model returns the requested XML in `reasoning` or `reasoning_content` with blank `content`, set `OPENROUTER_INCLUDE_REASONING=true`. Regular answer text takes priority. AgentMemory checks standalone observations and session summaries after privacy filtering. Workflow summaries keep their own format and retry behavior. If the document fails validation, the next configured provider gets a chance. With no provider left, the normal correction step can retry without seeing the rejected draft.
+
+Truncated replies, refusals and free-form reasoning are ineligible for recovery. Set the option to `false` to ask OpenRouter to exclude reasoning, or leave it unset for the provider default. Gemini ignores this setting.
+
 ### Local models (Ollama / LM Studio / vLLM)
 
 agentmemory talks to any OpenAI-API-compatible server, so anything that exposes `/v1/chat/completions` works without code changes. No paid keys, no cloud, no rate limits; runs entirely on your hardware.
@@ -1367,65 +1392,4 @@ The default file store needs no separate database service. Redis is optional wit
 
 ### Config File
 
-Put agentmemory runtime configuration in `~/.agentmemory/.env` instead of exporting variables in every shell. If the viewer shows a setup hint like `export ANTHROPIC_API_KEY=...`, copy it into this file as `ANTHROPIC_API_KEY=...` without the `export` prefix, add `AGENTMEMORY_LLM_PROVIDER=anthropic` to select it, then restart agentmemory. Set `AGENTMEMORY_ENV_FILE` to use another env-file path.
-
-Process environment variables take precedence over values in the file. Restart the server after changing its configuration.
-
-On Windows, the same file lives at `%USERPROFILE%\.agentmemory\.env`:
-
-```powershell
-New-Item -ItemType Directory -Force $HOME\.agentmemory
-notepad $HOME\.agentmemory\.env
-```
-
-To test with a Claude Code Pro/Max subscription instead of an API key, opt in explicitly:
-
-```env
-AGENTMEMORY_ALLOW_AGENT_SDK=true
-AGENTMEMORY_LLM_PROVIDER=agent-sdk
-AGENTMEMORY_AUTO_COMPRESS=true
-```
-
-LLM-written observation compression requires an active LLM provider (including this explicit subscription fallback) and `AGENTMEMORY_AUTO_COMPRESS=true`. A provider by itself leaves the default synthetic compression path in place.
-
-Consolidation defaults to on when an LLM provider or the Agent SDK fallback is active. Set `CONSOLIDATION_ENABLED=false` to disable consolidation; other LLM operations can still run while a provider is active. Graph extraction has a separate flag:
-
-```env
-GRAPH_EXTRACTION_ENABLED=true
-# CONSOLIDATION_ENABLED=false   # opt out of auto-consolidation
-```
-
-### Environment Variables
-
-Common options for `~/.agentmemory/.env`:
-
-```env
-# Semantic recall on your machine, after the first model download
-EMBEDDING_PROVIDER=local
-
-# Optional outside LLM for summaries and consolidation. A key alone does nothing;
-# this line selects the provider whose key agentmemory may use.
-# AGENTMEMORY_LLM_PROVIDER=anthropic
-
-# Optional LLM-written compression; also requires an active LLM provider
-# AGENTMEMORY_AUTO_COMPRESS=true
-
-# Show only the essential MCP tools
-# AGENTMEMORY_TOOLS=core
-
-# Disable scheduled auto-forget and lesson/insight decay
-# AUTO_FORGET_ENABLED=false
-# AUTO_FORGET_INTERVAL_MS=3600000 (60000–2147483647 ms; invalid values use 3600000)
-# LESSON_DECAY_ENABLED=false
-# INSIGHT_DECAY_ENABLED=false
-```
-
-Set `AGENTMEMORY_INJECT_CONTEXT=true` in the host agent's environment to enable context injection through the shared hooks. Set `AGENTMEMORY_ENRICH_TIMEOUT_MS` there to override the PreToolUse timeout (default 2,000 ms). Setting these in the server's env file alone does not set them for hooks.
-
-The complete reference is [`.env.example`](.env.example), including provider credentials, capture filters, retention, storage, team scope and optional features. `AGENTMEMORY_ENV_FILE` selects another file. Never commit a populated `.env` or bearer secret.
-
----
-
-<h2 id="api"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tags/light/section-api.svg"><img src="assets/tags/section-api.svg" alt="API" height="32" /></picture></h2>
-
-149 endpoints on port `3111`. The REST API binds to `127.0.0.1` by default. Protected personal endpoints use `Authorization: Bearer <secret>`. Mesh sync requires an explicitly set `AGENTMEMORY_SECRET` on both peers. The
+Put agentmemory runtime configuration in `~/.agentmemory/.env` instead of exporting variables in every shell. If the viewer shows a setup hint like `export ANTHROPIC_API_KEY=...`, copy it into this file as `ANTHROPIC_API_KEY=...` wit

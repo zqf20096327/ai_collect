@@ -70,6 +70,8 @@ Mention `@Carl` in a Slack thread to ask a question or catch up on the conversat
 
 You can also [schedule a reminder or recurring task](apps/agent/README.md#scheduled-tasks).
 
+With the [analysis sandbox](apps/agent/README.md#4-enable-coding-and-analysis-on-workers-paid) enabled, ask Carl to turn a summary into a PDF report with tables and charts. Carl attaches the PDF in the thread.
+
 ## Try it
 
 These are the five [launch-day jobs](docs/SCOPE.md#launch-day-jobs). Replace the parts in `<angle brackets>`.
@@ -98,6 +100,8 @@ Carl reads your Linear workspace and replies with a text summary in the thread.
 
 Reply `confirm` in the thread to create it. Scheduled tasks can also read your connected tools, for reports built from live data.
 
+For a temporary schedule, put `until Jan 31` after the time and before the comma. Carl runs it through that date in your Slack time zone.
+
 **4. Notes to action items.** Needs no integrations.
 
 ```text
@@ -120,7 +124,7 @@ Needs a [Tavily connection](apps/agent/README.md#connect-services-with-mcp) with
 - **Self-host on Cloudflare.** Use your own model key. Follow the [agent setup guide](apps/agent/README.md) to create your Slack app, deploy Carl, and optionally enable coding.
 - **Develop the hosted version.** Run the [web control plane](apps/web/README.md) alongside the [Slack agent](apps/agent/README.md) to work on sign-in, prepaid credits, or usage history.
 
-Slack workspace admins can also connect Linear, Notion, GitHub, Stripe, Atlassian, Sentry, PostHog, Intercom or Tavily for read-only requests. Each member can connect their own Granola. [Set up MCP connections](apps/agent/README.md#connect-services-with-mcp).
+Slack workspace admins can connect services such as Linear, Notion, GitHub, Stripe, Atlassian, Sentry, PostHog, Intercom, Tavily, Cloudflare, GitLab, incident.io, Plain and Klaviyo. Members can connect their own Granola, Apollo, Superhuman Docs and Hex accounts. [Set up MCP connections](apps/agent/README.md#connect-services-with-mcp).
 
 ## Contribute
 

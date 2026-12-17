@@ -16,10 +16,17 @@ runtime.
 
 ## Why ferrikit
 
-ferrikit is for code that has to give the results scikit-learn gives,
-without Python: a model prototyped in scikit-learn and served from a Rust
-program, a pipeline ported from Python, or a Rust tool whose numbers must
-match a Python reference.
+Train in Python, predict in Rust, and get the same results. Tuning and
+model selection stay in scikit-learn; the fitted model is
+[exported to a file](#loading-models-fitted-with-scikit-learn) and loaded
+by a Rust program, which can be a single binary on a small machine, with no
+Python runtime. Because ferrikit follows the numerical paths of
+scikit-learn and tests them, its predictions are those of scikit-learn, not
+an approximation of them.
+
+The same contract serves code that fits its models in Rust and must match a
+Python reference: a pipeline ported from Python, or a Rust tool whose
+numbers must agree with scikit-learn.
 
 - The parameters, defaults, attributes, errors and warnings are those of
   scikit-learn, down to the messages.
@@ -30,9 +37,10 @@ match a Python reference.
   explicit error instead of returning a different result.
 
 [linfa](https://github.com/rust-ml/linfa) is the established machine
-learning toolkit of Rust, with its own API and algorithms. ferrikit has a
-narrower contract: behaving as scikit-learn does, and proving it. There are
-no performance benchmarks yet.
+learning toolkit of Rust, with its own API and algorithms, and other crates
+follow the API of scikit-learn. ferrikit has a narrower contract: giving the
+results of scikit-learn, and proving it with tests. Speed is not the goal;
+there are no performance benchmarks yet.
 
 ## How results are verified
 
@@ -140,10 +148,58 @@ assert_eq!(scaler.inverse_transform(scaled.view()).unwrap(), x);
 
 The same code runs as a test in `crates/ferrikit/tests/module_paths.rs`.
 
+## WebAssembly
+
+ferrikit is pure Rust, so it compiles to WebAssembly: the CI builds it for
+`wasm32-wasip1` and `wasm32-unknown-unknown`. Its tests do not run on these
+targets yet, because some of them catch panics, which abort there.
+
+On `wasm32-unknown-unknown`, the `getrandom` crate, used to seed an unseeded
+`RandomState`, needs a source of randomness chosen by the application. For a
+web page or Node.js, enable its `wasm_js` feature in the application:
+
+```toml
+[dependencies]
+getrandom = { version = "0.4", features = ["wasm_js"] }
+```
+
+## Loading models fitted with scikit-learn
+
+A model trained in Python can predict in Rust. Export it with
+[`python/ferrikit_export.py`](python/ferrikit_export.py), a single file that
+needs only NumPy and scikit-learn:
+
+```python
+from ferrikit_export import export
+
+export(fitted_model, "model.json")
+```
+
+Then load it with the `from_model_file` constructor of the estimator:
+
+```rust,ignore
+use ferrikit::base::Predict;
+use ferrikit::linear_model::LogisticRegression;
+use ferrikit::model_file::ModelFile;
+
+let file = ModelFile::read("model.json")?;
+let model = LogisticRegression::<i64>::from_model_file(&file)?;
+let labels = model.predict(x.view())?;
+```
+
+The file is JSON with the parameters and fitted attributes of the model. It
+holds no code, so unlike a pickle it is safe to load. `StandardScaler` and
+`LogisticRegression` can be loaded, whatever the solver used for fitting.
+The tests export models fitted with scikit-learn 1.9.1, load them and check
+that ferrikit gives the same outputs; loading a model fitted with another
+version warns. This is a ferrikit extension, with no counterpart in
+scikit-learn.
+
 ## Building and testing
 
 ```sh
 cargo test --workspace --all-targets --locked
+cargo test --workspace --doc --locked
 ```
 
 ## Known limitations
@@ -158,6 +214,12 @@ cargo test --workspace --all-targets --locked
 - `LogisticRegression` supports the `lbfgs` solver only, with the L2 penalty
   or none. On ill-conditioned problems its solutions agree with
   scikit-learn only to the stopping tolerance.
+- Model files can be loaded for `StandardScaler` and `LogisticRegression`
+  only, and ferrikit cannot write them yet. They do not keep
+  `feature_names_in_`: the columns of the data must be in the order used
+  for fitting.
+- The tests do not run on WebAssembly targets; the CI only builds the
+  library for them.
 - Sparse input is not supported.
 - A `capture_warnings` scope records only the warnings emitted on its own
   thread.
@@ -172,6 +234,24 @@ cargo test --workspace --all-targets --locked
   upstream.
 
 ## Versions
+
+### 0.6.0
+
+Train in Python, predict in Rust.
+
+- Model files: `python/ferrikit_export.py` exports a fitted
+  `StandardScaler` or `LogisticRegression`, and `from_model_file` loads it
+  in ferrikit. The file is JSON and holds no code. Models fitted with the
+  `lbfgs`, `newton-cholesky`, `liblinear` and `saga` solvers are tested to
+  give the outputs of scikit-learn.
+- The library is built for `wasm32-wasip1` and `wasm32-unknown-unknown` in
+  the CI; the tests do not run there yet.
+- The readme says what ferrikit is for, and the API documentation has
+  examples that run as tests.
+- Fix: `StandardScaler.partial_fit` after a weighted fit continues from the
+  sample count as scikit-learn casts it.
+
+No breaking changes.
 
 ### 0.5.1
 

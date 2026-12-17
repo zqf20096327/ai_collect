@@ -6,7 +6,7 @@
 
 **No API key needed to start: 10 free messages + offline Extract this, Parameterize this & Workload Designer**
 
-**AI-powered assistant for Apache JMeter**
+**Build, Debug, and Fix JMeter Tests with AI.**
 
 [![Release](https://img.shields.io/github/v/release/QAInsights/jmeter-ai?logo=github&style=flat-square)](https://github.com/QAInsights/jmeter-ai/releases)
 [![Downloads](https://img.shields.io/github/downloads/QAInsights/jmeter-ai/total?logo=github&style=flat-square&label=downloads)](https://github.com/QAInsights/jmeter-ai/releases)
@@ -78,7 +78,8 @@
 | 📈 **Workload Designer** | Describe sample or message rates, iterations, users and generator hosts. Preview the sampler mix and closed-model load shape, apply JMeter properties and copy a ready CLI command without an AI call. |
 | 🔔 **Audio Chime** | Optional sound notification when AI finishes responding. |
 | 🐾 **Companion Pet** | A draggable animated pet that reacts to your test runs: cheers on success, frowns on failures. Pick from quill, glim, peacock, or monkey. |
-| 🤖 **Agent Mode** | AI autonomously edits your test plan through 24 tools with API-backed Claude, OpenAI, Gemini, DeepSeek, Grok, OpenRouter, Meta Muse, or the ChatGPT/Codex, Claude Code, and OpenCode CLI providers. |
+| 🤖 **Agent Mode** | AI autonomously edits your test plan through 25 tools with API-backed Claude, OpenAI, Gemini, DeepSeek, Grok, OpenRouter, Meta Muse, or the ChatGPT/Codex, Claude Code, and OpenCode CLI providers. |
+| 💬 **Agent questions** | When the agent needs information it cannot read from the plan, it shows a question card with option buttons, checkboxes, and a text field, then continues the same run with your answer. |
 | 🛠️ **Make it pass** | Run a plan once with one user, let a restricted Agent repair failures, and verify each round with a real JMeter run. |
 | **Jev Smart Routing** | Optional TypeSafe Jev (or OpenAI Decisions, OpenRouter Decisions with Microsoft-Decision-1, or local EmbeddingGemma through Ollama) intent routing gives Agent Mode a focused tool pack, with a visible route/confidence card and automatic full-tool fallback. |
 | 🔧 **Searchable Model Picker** | Search by model or provider, inspect context/cost/capabilities, pin favorites, reuse recent models, and hide non-chat clutter. |
@@ -195,7 +196,7 @@ The JSR223 refactor menu picks up a new provider after a JMeter restart. Smart r
 
 To turn off Feather Wand's activity animations while keeping the status outlines visible, toggle **⋯ → Preferences → Reduce motion** or set `jmeter.ai.ui.reduce_motion=true` in JMeter's `user.properties` and restart JMeter.
 
-Chat exports (HTML and Markdown) and Fix Report files and copies include “Generated with Feather Wand — jmeter.ai” by default. To omit it from new exports and anything copied with the Fix Report dialog’s **Copy** button, set `jmeter.ai.share.attribution.enabled=false` in JMeter’s `bin/user.properties` and restart JMeter. Existing files are not rewritten.
+Chat exports (HTML and Markdown) and Fix Report files and copies include “Generated with Feather Wand - jmeter.ai” by default. To omit it from new exports and anything copied with the Fix Report dialog’s **Copy** button, set `jmeter.ai.share.attribution.enabled=false` in JMeter’s `bin/user.properties` and restart JMeter. Existing files are not rewritten.
 
 Under **⋯ → Preferences → Message delivery**, choose **Queue messages** (default)
 to send follow-ups one at a time in the order you submitted them, or **Wait for
@@ -431,7 +432,7 @@ The Codex child process uses `jmeter.ai.codex.sandbox` (`read-only` by default);
 
 ## 🎨 Modern Chat UI & Model Picker
 
-The redesigned chat panel and dialogs share a unified design system (`ThemeColors`, `UiTokens`, and `Ds*` components) so every surface — chat, Provider Setup, Workload Designer, Correlation Studio, Extract this, Prompt Editor, Fix Report, Record Mode, and context menus — follows JMeter's active light/dark look-and-feel, live theme switches, keyboard focus, and UI scaling. No additional property is required.
+The redesigned chat panel and dialogs share a unified design system (`ThemeColors`, `UiTokens`, and `Ds*` components) so every surface (chat, Provider Setup, Workload Designer, Correlation Studio, Extract this, Prompt Editor, Fix Report, Record Mode, and context menus) follows JMeter's active light/dark look-and-feel, live theme switches, keyboard focus, and UI scaling. No additional property is required.
 
 ### Composer
 
@@ -596,6 +597,19 @@ All supported providers share the same tool registry, system prompt, safety gate
 
 > 💡 **Thinking in Agent Mode (Claude & Gemini)**: when the Thinking checkbox is on, each agent turn's reasoning accumulates in a collapsed **Thoughts** card next to the tool-activity group. Agent loops pay the thinking budget on *every* iteration; keep the effort at `medium`, or pin an agent-only level with `jmeter.ai.agent.thinking.effort` (empty = follows the toolbar).
 
+### Questions from the agent
+
+When a request is missing something the agent cannot read from the test plan, such as a target URL, load numbers, or a choice between approaches, it pauses the run and shows a **Question** card in the transcript instead of ending with a plain-text question.
+
+- **Options**: a question with choices shows them as buttons. A card with one such question submits as soon as you click a choice.
+- **Multiple choice**: questions that allow several answers show checkboxes.
+- **Your own answer**: type in the card's text field and press Enter, or type in the message box and press Send. Text sent from the message box goes to the first unanswered free-form question and keeps its line breaks. In Wait delivery mode the message box is disabled during a run, so use the card's field.
+- **Several questions**: one card can hold up to four questions. Answer the ones you want and choose **Submit**; the rest are reported as skipped.
+- **Skip**: the agent continues with its best guess and states the assumption in its reply.
+- **Stop**: ends the run and marks the card **Stopped**.
+
+After you answer, the card collapses to a summary of each question and answer, and the same run continues. The activity log shows only "Answers received.", not what you typed. Question cards are available in Agent Mode in the chat panel only; Chat mode, Make it pass, the AI CLI terminal, and the MCP server do not use them.
+
 ### Java Request clients
 
 Agent Mode checks loadable Java Request clients before choosing a class. For a custom client, provide the full class name and a trusted JAR path. Add the JAR under **Test Plan → Add directory or jar to classpath** (saved as `TestPlan.user_define_classpath`), then retry. JMeter adds new Test Plan classpath entries at runtime, so a new class added this way does not need a restart. Restart if you install through `lib/ext` or `search_paths`, or replace an already-loaded class. For distributed tests, install the JAR and dependencies at the configured paths on each engine.
@@ -758,7 +772,7 @@ See [Agent settings](docs/configuration.md#agent-settings) for approval defaults
 
 ### Available Tools
 
-The agent has 24 tools at its disposal. Jev Smart Routing can advertise a focused subset for one request, but all tools remain available through the standard fallback:
+The agent has 25 tools at its disposal. Jev Smart Routing can advertise a focused subset for one request, but all tools remain available through the standard fallback:
 
 **Read**
 
@@ -810,6 +824,12 @@ Before a plugin-initiated run, `run_test`, `get_test_results`, Make it pass, and
 | `save_plan` | Saves the test plan to a `.jmx` file. |
 | `open_plan` | Opens a `.jmx` file, replacing the current plan. **Confirmation gated.** |
 | `import_plan_content` | Replaces the current plan with complete JMX text (max 1 MiB, no DOCTYPE); the result is unsaved until `save_plan`. **Confirmation gated.** |
+
+**Interaction**
+
+| Tool | What it does |
+|------|--------------|
+| `ask_user` | Shows up to four questions in a [question card](#questions-from-the-agent), each with up to six options, optional multiple choice, and a text field, then returns your answers. Chat panel only. |
 
 #### Parameterize values through Agent Mode or MCP
 
@@ -1021,31 +1041,4 @@ Pending attachments appear as **chips** above the input (name · size · mode). 
 
 | Mode | What the model receives |
 |---|---|
-| **smart** (default) | `.jtl`/`.csv` results → compact digest: sample count, error rate, avg/median/p90/p95/p99, throughput, per-label breakdown, slowest + failing samples. Log files → ERROR/WARN lines (capped), counts by logger, exceptions with stack lines, first/last lines. Other text → head + tail excerpt. |
-| **raw** | Head + tail of the file within the character budget, with an explicit truncation marker. |
-
-Attachments are inlined as text at request time, so they work on **every provider** - no vision or document-upload capability needed. Follow-up questions re-include the file automatically until the history window trims it. Each message can carry up to 3 attachments (configurable), files up to 10 MB, and only valid UTF-8 text files are accepted.
-
-```properties
-# Processing mode: smart (default) or raw
-#jmeter.ai.file.mode=smart
-# Character budget for excerpts/digests (default 50000)
-#jmeter.ai.file.max.chars=50000
-# Max attachments per message (default 3)
-#jmeter.ai.file.max.count=3
-```
-
-## 💾 Conversation Persistence & Export
-
-Every conversation is **autosaved after each turn** to `~/.jmeter-ai/sessions/` - one JSON file per conversation, including attachment contents, the model in use, and per-turn timestamps. Starting a new chat (the **+** button) archives the current session and begins a fresh one; the directory keeps the 20 most recent sessions.
-
-**Restore on startup** is opt-in: with the property below, reopening the chat panel brings back the last conversation - transcript, history (so follow-ups keep their context), attachments, and the model it used.
-
-```properties
-# Restore the last conversation when the chat panel opens (default false)
-#jmeter.ai.session.restore=true
-```
-
-> ⚠️ Sessions are stored **unencrypted**, including the full text of attached logs/results. Avoid attaching files that contain credentials or secrets.
-
-**Export for reports:** the **Export** menu in the chat header writes the current conversation as **Markdown** (paste into tickets/wikis) or a self-contained styled **HTML** page - file attachments appear by name. Perfect for attaching AI analysis to a t
+| **smart** (default) | `.jtl`/`.csv` results → compact digest: sample count, error rate, avg/median/p90/p95/p99, throughput, per-label breakdown, slowest + failing samples. Log files → ERROR/WARN lines (ca

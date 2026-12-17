@@ -357,7 +357,7 @@ Read through the [self-hosting guide](https://gradiated.com/docs/training/self-h
 | TypeScript | `npm install @gradiated/grad` ([npm](https://www.npmjs.com/package/@gradiated/grad)) | [`sdks/typescript/README.md`](sdks/typescript/README.md) |
 | Go | `go get github.com/Gradiated/grad/sdks/go@latest` ([pkg.go.dev](https://pkg.go.dev/github.com/Gradiated/grad/sdks/go)) | [`sdks/go/README.md`](sdks/go/README.md) |
 | Rust | `cargo add grad-sdk` ([crates.io](https://crates.io/crates/grad-sdk)) | [`sdks/rust/README.md`](sdks/rust/README.md) |
-| CLI | `brew install gradiated/tap/grad`, `cargo install --locked grad-cli@0.5.0`, or [GitHub Releases](https://github.com/Gradiated/grad/releases) | [CLI reference](https://gradiated.com/docs/reference/cli/) |
+| CLI | `brew install gradiated/tap/grad`, `cargo install --locked grad-cli@0.5.1`, or [GitHub Releases](https://github.com/Gradiated/grad/releases) | [CLI reference](https://gradiated.com/docs/reference/cli/) |
 
 The CLI is designed to be agent friendly, all commands support `--json` for scripts and running `--help` on any command will explain how to use it. The docs are also built in at `grad docs list`.
 
@@ -381,13 +381,13 @@ The CLI is designed to be agent friendly, all commands support `--json` for scri
 
 If you're a fan, the number one way you contribute is to give us feedback! What was good, what was bad, what was missing, and what was broken. See community section below.
 
-Else PRs (and issues) are welcome - see [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, codegen, and test commands.
+We welcome ideas, bug reports, and feature requests via [issues](https://github.com/Gradiated/grad/issues) — we prefer an issue over a PR as it's easier to review. See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, codegen, and test commands.
 
 Release history is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Community
 
-PRs and issues are welcome - just raise one on the repo. If you want to ship a huge PR then it may be worth you talking to us first.
+Ideas, feedback, and bug reports are welcome — [open an issue](https://github.com/Gradiated/grad/issues) on the repo. We prefer an issue over a PR as it's easier to review.
 
 [Community discord](https://discord.gg/RbpyBCX29q) - to chat to us informally, give us feedback, feature requests or just to meet others using the platform
 

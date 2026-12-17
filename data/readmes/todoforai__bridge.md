@@ -1,5 +1,8 @@
 # TODOforAI Bridge
 
+[![GitHub release](https://img.shields.io/github/v/release/todoforai/bridge)](https://github.com/todoforai/bridge/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Native bridge runtime. Connects user machines, Firecracker sandboxes, and
 cloud VMs to the TODOforAI backend over an encrypted WebSocket channel.
 
@@ -157,6 +160,13 @@ channel (`shell:open` / `shell:data` / `shell:end` → `shell:close`). No
 curl, no TLS handshake per call. The backend accepts a stream only with the
 RUN's own token (`TODOFORAI_API_TOKEN`) for a block that is still running on
 this device. See `shell_relay.h`.
+
+**`tfa-acp COMMAND [ARG]...`** (Linux, macOS) runs an [ACP](https://agentclientprotocol.com)
+agent installed on this machine, e.g. `tfa-acp agy acp`, with plain pipes (no PTY) and
+relays its stdin/stdout to the TODOforAI agent of the run as a `pipe` stream. It is a
+dumb pipe: the protocol is spoken at the other end. The local agent stays signed in as
+the machine's user; its login never leaves the machine. stderr and the exit code are
+the run's own.
 
 ### `tfa-cat` — cat for AI agents that shows images and PDFs to the model
 
@@ -359,6 +369,10 @@ Limitations (v1):
   for all hosts) make it not ready instead of being overridden.
 - `~/.ssh` is taken from the passwd entry (as ssh does), not `$HOME`.
 - Removal is manual: delete the `Include` line and `~/.ssh/tfa_cloud*`.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup and pull-request guidelines, and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community expectations. For security reports, see [SECURITY.md](SECURITY.md).
 
 ## License
 

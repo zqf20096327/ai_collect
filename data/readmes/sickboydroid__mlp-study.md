@@ -5,7 +5,7 @@
 <h1 align="center">MLP · Machine Learning Path</h1>
 
 <p align="center">
-  Pick up where you left off. Study ML with a course map, a lecture player, Jupyter labs, and progress that lives on your computer.
+  An offline machine learning study app for Windows and Linux. Follow four course libraries, watch downloaded lectures, open Jupyter labs, and track progress on your computer.
 </p>
 
 ## Setup
@@ -14,14 +14,17 @@ Full setup installs Jupyter and downloads the course library. Allow about **35 G
 
 ### Windows
 
-On Windows 10 or 11, install Git and [Python 3.12 (64-bit x86)](https://www.python.org/downloads/release/python-31210/) with the Python launcher enabled. Open PowerShell and run the following.
+On Windows 10 or 11 (64-bit x86), clone the project with Git. Run the launcher from the project folder in PowerShell.
 
 ```powershell
 git clone https://github.com/sickboydroid/mlp-study.git
 cd mlp-study
-py -3.12 setup_study_guide.py
-py -3.12 ml_learning_path.py
+.\start-mlp.cmd
 ```
+
+The launcher uses an installed Python 3.12 or downloads a portable copy into the project folder. It sets up Jupyter and opens MLP with the course files already on your computer. Run the same command to reopen MLP.
+
+For the full offline library, run `.\start-mlp.cmd -DownloadCourses`. Rerun that command to resume an interrupted download.
 
 ### Linux
 
@@ -36,7 +39,15 @@ python3 ml_learning_path.py
 
 After setup, run the last command from the `mlp-study` folder whenever you want to open MLP in your browser. Keep the terminal open while studying. Press **Ctrl+C** to stop MLP.
 
-To browse before downloading the courses, skip the setup command. For an existing library or a smaller download, see the [download guide](docs/downloads.md).
+To browse without running setup, open `ml_learning_path.py` directly with Python. The [download guide](docs/downloads.md) covers smaller downloads and restoring an existing library.
+
+### App-menu shortcut
+
+On Windows, run `.\start-mlp.cmd -InstallShortcut` to add **MLP - Machine Learning Path** to your Start menu. On Linux, run `python3 study_shortcut.py --install` to add MLP to your desktop environment's application menu.
+
+Opening MLP from the shortcut starts the guide in your default browser and resumes the offline course download in the background. To study without starting a course download, run `.\start-mlp.cmd` on Windows or `python3 ml_learning_path.py` on Linux.
+
+Check `.course-downloads/shortcut-download.log` for progress while downloads are running. To see newly downloaded lessons, use **Data and server → Stop server**, then open MLP from the shortcut again. Run the install command again if you move the project.
 
 ## Screenshots
 
@@ -55,7 +66,8 @@ Screenshots use sample progress. [See course search](docs/screenshots/search.png
 - **Four course libraries.** Machine Learning Specialization, Deep Learning Specialization, MIT 6.S191, and both fast.ai courses.
 - **One place to come back to.** MLP remembers your lesson and local video position. Search across courses and filter by activity type or completion.
 - **Practice as you go.** Play downloaded lectures, open local notebooks in Jupyter, and check off lectures, labs, and quizzes.
-- **See your study history.** The progress view shows daily activity, totals, and course completion. Progress is saved locally.
+- **Choose your appearance.** Eclipse is the default theme. Use **Change theme** to switch themes or follow your system setting. MLP remembers your choice.
+- **See your study history.** The progress view shows daily activity, totals, and course completion. Progress is saved locally. Study days and streaks roll over at 3 AM local time.
 - **Find your next activity.** The orange segment marks the activity Continue opens. Required activities come first, followed by unfinished optional ones.
 
 [Report an issue](https://github.com/sickboydroid/mlp-study/issues) · [Developer notes](docs/maintenance.md)

@@ -21,7 +21,7 @@ Cost estimates come from current published API rates.
 
 The dashboard shows:
 
-- a calendar heatmap of the past year
+- a calendar heatmap of the past year; Tab to it and use the arrow keys to read each day
 - daily totals, stacked by tool or model
 - the split between fresh input, output, cache reads and cache writes
 - which projects, AI providers and models your tokens went to
@@ -47,6 +47,9 @@ turn off in settings.
 | `-h, --host <ip>`      | Address to bind, `127.0.0.1` by default          |
 | `--db <path>`          | Where to keep the history                        |
 | `--open` / `--no-open` | Whether to open a browser                        |
+
+Long options accept both `--port 8080` and `--port=8080`. Use `--help` for usage, since
+`-h` sets the host. Only a port already in use triggers a retry on another port.
 
 ---
 

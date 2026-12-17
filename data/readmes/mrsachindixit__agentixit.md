@@ -1,97 +1,82 @@
-# About  
-
-This is a practical textbook-style guide for building production-ready AI agents.
-It pairs concept-first chapters with runnable, module-based code examples.
-
-## 🤖 AgenticAI — Hands-On Code Companion
+# Agentic AI — Full Textbook & 100+ Runnable Local Examples
 
 <p align="left">
-    <img src="https://img.shields.io/badge/Local--First-Ollama-10b981?style=for-the-badge" alt="Local First" />
-    <img src="https://img.shields.io/badge/Python-3.9+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-    <img src="https://img.shields.io/badge/Frameworks-LangChain%20%7C%20LangGraph%20%7C%20DSPy%20%7C%20LlamaIndex-8b5cf6?style=for-the-badge" alt="Frameworks" />
+  <img src="https://img.shields.io/badge/Textbook-~12k_Words_%C2%B7_48_Diagrams-0ea5e9" alt="Textbook: ~12k Words, 48 Diagrams" />
+  <img src="https://img.shields.io/badge/Runnable_Code-104_Scripts_%C2%B7_3_Capstones_%C2%B7_41_Tests-22c55e" alt="Runnable Code: 104 Scripts, 3 Capstones, 41 Tests" />
 </p>
 
-Build real AI agents from scratch: tool-calling, RAG, memory, multi-agent systems, and production hardening — all running locally with Ollama.
-👉📘 **Start here: [`Coding Tutorial`](code/README.md)**
+*Local-first with **Ollama** (no API keys required) · **Python 3.9+** · **LangChain** · **LangGraph** · **DSPy** · **LlamaIndex** · **MCP** · **A2A***
 
-## 📚 Notes on Agentic AI — Textbook Companion
+- **📚 Read:** A ~12,000-word illustrated textbook (5 parts, 48 diagrams including 41 custom SVGs) — right on this page below.
+- **💻 Run:** 104 small, self-contained scripts across 8 progressive modules, plus 3 end-to-end capstones and 41 tests in [`code/`](code/README.md).
 
-<p align="left">
-    <img src="https://img.shields.io/badge/Textbook-Deep%20Concepts-0ea5e9?style=for-the-badge" alt="Textbook" />
-    <img src="https://img.shields.io/badge/Chapters-Mapped%20to%20Code-22c55e?style=for-the-badge" alt="Code Mapped" />
-    <img src="https://img.shields.io/badge/Learning-Self%20Study%20Friendly-a855f7?style=for-the-badge" alt="Self Study" />
-</p>
+👉 **Start here:** [Read Chapter 1](#basics-of-llms-prompts-and-tool-calls) · [Local setup](docs/setup.md) · [Code index](code/README.md)
 
-The content below is a structured textbook-style guide: concepts, diagrams, design patterns, and production trade-offs — with direct mapping to runnable modules.
+### Textbook Chapters ↔ Runnable Code
 
-The text is [CC BY-NC-SA 4.0](LICENSE); the code is [MIT](code/LICENSE). See [License](#license) at the end.
+| Textbook Part (below) | Code Modules | Focus |
+|---|---|---|
+| 1. [Basics of LLMs, Prompts & Tool Calls](#basics-of-llms-prompts-and-tool-calls) | [`module01_raw/`](code/module01_raw/) (15) · [`module02_basics/`](code/module02_basics/) (8) | Raw HTTP, prompts, tools, SDKs |
+| 2. [Foundation of Agentic AI & RAG](#foundation-of-agentic-ai) | [`module01_raw/`](code/module01_raw/) · [`module03_langchain/`](code/module03_langchain/) | Embeddings, chunking, advanced RAG |
+| 3. [Agentic Execution & Frameworks](#agentic-execution-and-patterns) | [`module03_langchain/`](code/module03_langchain/) (26) · [`module08_frameworks/`](code/module08_frameworks/) (5) | ReAct, memory, LangGraph, DSPy, Embabel |
+| 4. [Production, Security & Evaluation](#production-aspects) | [`module04_production/`](code/module04_production/) (14) · [`module05_security/`](code/module05_security/) (10) · [`module07_evaluation/`](code/module07_evaluation/) (18) | Latency, OTel, guardrails, evals |
+| 5. [Enterprise Suites & Protocols](#enterprise-suites-and-protocols) | [`module06_enterprise/`](code/module06_enterprise/) (8) | FastMCP servers/clients, auth, A2A |
+| **Capstones & Tests** | [`capstones/`](code/capstones/) (3 projects) · [`tests/`](code/tests/) (41 tests) | SQL, Research & RAG agents |
 
-**Quick links:**
-- [About](#about)
-  - [🤖 AgenticAI — Hands-On Code Companion](#-agenticai--hands-on-code-companion)
-  - [📚 Notes on Agentic AI — Textbook Companion](#-notes-on-agentic-ai--textbook-companion)
-  - [Overview](#overview)
+<details>
+<summary><strong>📑 Full Table of Contents (5 Parts · 30+ sections — click to expand)</strong></summary>
+
+- [Overview](#overview)
 - [Basics of LLMs, Prompts and Tool Calls](#basics-of-llms-prompts-and-tool-calls)
   - [What is an Agent?](#what-is-an-agent)
     - [Language Model (LLM)](#language-model-llm)
       - [Prompt Engineering](#prompt-engineering)
       - [Tool Calling (Function Calling)](#tool-calling-function-calling)
 - [Foundation of Agentic AI](#foundation-of-agentic-ai)
-    - [Retrieval-Augmented Generation (RAG)](#retrieval-augmented-generation-rag)
-    - [Advanced RAG](#advanced-rag)
+  - [Retrieval-Augmented Generation (RAG)](#retrieval-augmented-generation-rag)
+  - [Advanced RAG](#advanced-rag)
 - [Agentic Execution and Patterns](#agentic-execution-and-patterns)
-    - [An Agent](#an-agent)
-    - [The Agent Loop](#the-agent-loop)
-    - [Prompt Chaining](#prompt-chaining)
-    - [Multi-Agent Patterns](#multi-agent-patterns)
-    - [12 Factors of Agentic Design](#12-factors-of-agentic-design)
-    - [Memory](#memory)
-    - [Deep Agents](#deep-agents)
-    - [LangChain](#langchain)
-    - [LangGraph](#langgraph)
-    - [DSPy, Embabel, and LlamaIndex](#dspy-embabel-and-llamaindex)
-      - [Why these three matter](#why-these-three-matter)
-      - [LlamaIndex](#llamaindex)
-      - [DSPy](#dspy)
-      - [Embabel](#embabel)
-      - [How students should compare them](#how-students-should-compare-them)
+  - [An Agent](#an-agent)
+  - [The Agent Loop](#the-agent-loop)
+  - [Prompt Chaining](#prompt-chaining)
+  - [Multi-Agent Patterns](#multi-agent-patterns)
+  - [12 Factors of Agentic Design](#12-factors-of-agentic-design)
+  - [Memory](#memory)
+  - [Deep Agents](#deep-agents)
+  - [LangChain](#langchain)
+  - [LangGraph](#langgraph)
+  - [DSPy, Embabel, and LlamaIndex](#dspy-embabel-and-llamaindex)
+    - [Why these three matter](#why-these-three-matter)
+    - [LlamaIndex](#llamaindex)
+    - [DSPy](#dspy)
+    - [Embabel](#embabel)
+    - [How students should compare them](#how-students-should-compare-them)
 - [Production Aspects](#production-aspects)
-    - [Post-training (out of scope)](#post-training-out-of-scope)
-    - [Challenges and Limitations](#challenges-and-limitations)
-    - [Hallucinations and Factfulness](#hallucinations-and-factfulness)
-    - [Agent Benchmarks and Evaluation](#agent-benchmarks-and-evaluation)
-    - [AI Ethics and Bias](#ai-ethics-and-bias)
-    - [Context Window Limits](#context-window-limits)
-    - [Latency](#latency)
-    - [Cost and Resources Utilization](#cost-and-resources-utilization)
-    - [Safety and Guardrails](#safety-and-guardrails)
+  - [Post-training (out of scope)](#post-training-out-of-scope)
+  - [Challenges and Limitations](#challenges-and-limitations)
+  - [Hallucinations and Factfulness](#hallucinations-and-factfulness)
+  - [Agent Benchmarks and Evaluation](#agent-benchmarks-and-evaluation)
+  - [AI Ethics and Bias](#ai-ethics-and-bias)
+  - [Context Window Limits](#context-window-limits)
+  - [Latency](#latency)
+  - [Cost and Resources Utilization](#cost-and-resources-utilization)
+  - [Safety and Guardrails](#safety-and-guardrails)
 - [Enterprise Suites and Protocols](#enterprise-suites-and-protocols)
-    - [MCP (Model Context Protocol)](#mcp-model-context-protocol)
-    - [MCP Server or Client](#mcp-server-or-client)
-      - [MCP Auth](#mcp-auth)
-    - [A2A and Other Enterprise Concerns](#a2a-and-other-enterprise-concerns)
-  - [References](#references)
-  - [License](#license)
+  - [MCP (Model Context Protocol)](#mcp-model-context-protocol)
+  - [MCP Server or Client](#mcp-server-or-client)
+    - [MCP Auth](#mcp-auth)
+  - [A2A and Other Enterprise Concerns](#a2a-and-other-enterprise-concerns)
+- [References](#references)
+- [License](#license)
+
+</details>
 
 ## Overview
 I started teaching engineers about agentic AI. Over the period I realized that teaching practicing programmers about any new Framework has to be mindful of their prior learning. At times the wisdom gained so far feeds into the new framework and technology paradigm. At times the prior learnings hamper their ability to see nuances and retain curiosity about the new kid.
 So my teaching style evolved into using lots of code first to drive in the new point of view. And then supplement that with details on the new tech and also commentary on where it has continuation, breakup, evolution and new beginnings. Over period of time my notes and call transcripts were long enough to motivate me into writing this. This text is very opinionated hence, it also assumes the student has prior understanding of basic building blocks and will dig out more when clues are provided. All the text is written by me, citations have been given where due.  
 When it came to coding examples I generated them using Copilot. However I realized they were too cryptic. So I took help from Sumit Toshniwal.   First he helped me get a feel of younger generation of developers :). Then he helped me simplify the code examples according to the intended learning outcome. We have kept the code samples minimal and self contained because I am expecting experienced developers will fill in the necessary design blanks.  
 
-This repo is **dedicated to Prof. Andrew Ng** who is sharing AI related knowledge freely nurturing AI minds across the Globe.
-
-**Running the code alongside the text**
-
-| Section of this text | Code to run |
-|---|---|
-| [Basics of LLMs, Prompts and Tool Calls](#basics-of-llms-prompts-and-tool-calls) | [`code/module01_raw/`](code/module01_raw/), [`code/module02_basics/`](code/module02_basics/) |
-| [Foundation of Agentic AI](#foundation-of-agentic-ai) | [`code/module01_raw/`](code/module01_raw/), [`code/module03_langchain/`](code/module03_langchain/) |
-| [Agentic Execution and Patterns](#agentic-execution-and-patterns) | [`code/module03_langchain/`](code/module03_langchain/), [`code/module08_frameworks/`](code/module08_frameworks/) |
-| [Production Aspects](#production-aspects) | [`code/module04_production/`](code/module04_production/), [`code/module05_security/`](code/module05_security/), [`code/module07_evaluation/`](code/module07_evaluation/) |
-| [Enterprise Suites and Protocols](#enterprise-suites-and-protocols) | [`code/module06_enterprise/`](code/module06_enterprise/) |
-
-Each module is a numbered sequence of small, self-contained scripts; the full index is in
-[`code/README.md`](code/README.md).
+This repo is **dedicated to Prof. Andrew Ng** who is sharing AI related knowledge freely nurturing AI minds across the Globe. The text is [CC BY-NC-SA 4.0](LICENSE); the code is [MIT](code/LICENSE) (see [License](#license)).
 
 
 ---
@@ -110,32 +95,7 @@ The final effect is a system that can plan and execute complex tasks with a good
 *Figure: each paradigm shift traded control for capability — agents buy adaptability at the price of determinism, which is why the engineering disciplines later in this book exist*
 
 
-```mermaid
-graph TB
-    subgraph AGENT["🤖 AGENT"]
-        LLM["🧠 Language Model\n(Reasoning Engine)"]
-        Tools["🔧 Tools\n(Actions & APIs)"]
-        Memory["💾 Memory\n(State & History)"]
-        Prompt["📝 Prompts\n(Instructions)"]
-    end
-
-    ENV["🌍 Environment\n(Data, Users, Systems)"] -->|"Perception"| AGENT
-    AGENT -->|"Actions"| ENV
-    Prompt -->|"Instructs"| LLM
-    LLM -->|"Selects"| Tools
-    LLM -->|"Reads/Writes"| Memory
-    Tools -->|"Results"| LLM
-    Memory -->|"Context"| LLM
-
-    style LLM fill:#EF4444,stroke:#B91C1C,color:#fff,stroke-width:3px
-    style Tools fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
-    style Memory fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
-    style Prompt fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
-    style ENV fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
-    style AGENT fill:#F1F5F9,stroke:#3B82F6,stroke-width:3px
-
-    linkStyle default stroke:#475569,stroke-width:2px
-```
+![Anatomy of an agent showing Environment exchanging perception and actions with an Agent containing Prompts, Language Model, Memory, and Tools](images/02-anatomy-of-an-agent.svg)
 *Figure: anatomy of an agent — LLM, tools, memory, and prompts interacting with the environment*
 
 ![Five ascending rungs, from core reasoning on a bare LLM up to a self-evolving agent that learns at runtime](images/03-agent-capability-ladder.svg)
@@ -148,25 +108,7 @@ The LLM is the cognitive core of an agent. It processes natural language input a
 In this course, we use **local LLMs via Ollama** to avoid cloud dependencies. Most of the code demos show only the name of the LLM/URL when calls are made to it. However, LLMs also give us a few more parameters to tweak that can affect its outcome. Settings like top_p, top_k, and temperature help us control the randomness and sampling of the processing. There are more flags like reasoning effort, streaming, and verbosity that a given LLM might support; developers should read the documentation before moving to production.
 For most use cases, these are not things we tweak daily in our code. In some cases, one can adjust the context length and the depth of reasoning. It is recommended to read the documentation of your LLM model to understand these settings. However, given the way LLM models and agentic use cases are evolving, we are good with the defaults for all practical purposes.
 
-```mermaid
-graph LR
-    Input["📝 Input\nPrompt"] --> Tokenize["🔤 Tokenize"]
-    Tokenize --> Encode["🔢 Encode\nEmbeddings"]
-    Encode --> Attend["🧠 Multi-Head\nAttention"]
-    Attend --> Decode["📊 Decode\nProbabilities"]
-    Decode --> Sample["🎲 Sample\n(temp, top_p)"]
-    Sample --> Output["✅ Output\nTokens"]
-
-    style Input fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
-    style Tokenize fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
-    style Encode fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
-    style Attend fill:#EF4444,stroke:#B91C1C,color:#fff,stroke-width:3px
-    style Decode fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
-    style Sample fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:3px
-    style Output fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
-
-    linkStyle default stroke:#475569,stroke-width:2px
-```
+![LLM request-response lifecycle across seven stages from Input Prompt through Tokenize, Encode, Multi-Head Attention, Decode, and Sample to Output Tokens](images/04-llm-request-response-lifecycle.svg)
 *Figure: LLM request-response lifecycle — tokenize, encode, attend, decode, sample*
 
 
@@ -185,24 +127,7 @@ When it comes to getting the LLM to produce the effect we want, it is the sum to
 (*Most of the suggestions above are about text processing, but they are useful for media processing with some deductive thinking.)
 By now, you would have realized that prompts should be seen as giving instructions to an intelligent pre-teenager. All the elements of sentence structure and grammar we learned in high school come into play when using LLMs. One can also leverage experience from one's programming background by using numbering, examples, paired sentences, or even code to create effective prompts. If the prompts are long, they can be chained to get the final outcome. It is worth noting that some design patterns from classic programming might be novel when applied to prompt engineering (a fact that LLM researchers are discovering regularly). This observation applies to using data representations like graphs or time series within prompts.
 
-```mermaid
-graph TB
-    SYS["🏛️ System prompt\nidentity, standing rules"] --> DEV["🔧 Developer prompt\ntask, constraints, format"]
-    DEV --> USR["💬 User message\nthe actual request"]
-    USR --> LLM["🧠 LLM"]
-    LLM --> OUT["📄 Raw output"]
-    OUT --> GATE{"✅ Schema /\nformat gate"}
-    GATE -->|valid| DONE["Deliver"]
-    GATE -->|invalid| REPAIR["♻️ One repair attempt\n(error fed back)"]
-    REPAIR --> LLM
-
-    style SYS fill:#6366F1,stroke:#4338CA,color:#fff
-    style DEV fill:#3B82F6,stroke:#1E40AF,color:#fff
-    style USR fill:#F59E0B,stroke:#B45309,color:#fff
-    style GATE fill:#EC4899,stroke:#BE185D,color:#fff
-    style DONE fill:#10B981,stroke:#047857,color:#fff
-    linkStyle default stroke:#475569,stroke-width:2px
-```
+![Layered prompt stack from System to Developer to User feeding the LLM, raw output, schema gate, and a single error-guided repair loop](images/05-prompt-layered-contract.svg)
 *Figure: the prompt is a layered contract — instructions stack from durable (system) to transient (user), and the output earns trust only by passing the gate; when it fails, repair with the error in context rather than blind retry*
 
 
@@ -273,25 +198,7 @@ The reasoning capability of LLMs is the centerpiece of the agentic AI movement. 
 
 **Example flow:**
 
-```mermaid
-graph TD
-    User["👤 User"] -->|"Natural language"| Controller["🎛️ Controller"]
-    Controller --> LLM["🧠 Language Model"]
-    LLM --> Decision{"🔀 Tool needed?"}
-    Decision -->|"Yes"| Tool["🔧 Tool"]
-    Tool -->|"Result"| LLM
-    Decision -->|"No"| Answer["✅ Final Answer"]
-    Answer -->|"Output"| User
-
-    style User fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
-    style Controller fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
-    style LLM fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
-    style Decision fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
-    style Tool fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
-    style Answer fill:#06B6D4,stroke:#0E7490,color:#fff,stroke-width:3px
-
-    linkStyle default stroke:#475569,stroke-width:2px
-```
+![Agent controller, LLM, and tool decision loop showing natural-language input, tool-needed branching, tool result feedback, and final answer output](images/06-controller-llm-tool-loop.svg)
 *Figure: agent controller–LLM–tool decision loop*
 
 Traditionally a tool can be defined like to code snippet below. Together with the actual function definition it can be used by LLMs to invoke the tool on need.
@@ -350,31 +257,7 @@ def get_weather(city):
 
 Most of the LLMs today are deployed as web endpoints. It is technically possible to invoke them as method calls. However, production-grade models end up needing specialized processors and memory to give faster results with longer context windows. So web service calls it is. By now we have made it clear that LLMs are fed with the context that includes the user's ask, different prompt fragments, and detailed tool definitions. It must also be clear that given a user's query, the LLM has to decide if it can reply with its embedded information or needs assistance from a tool. While the decision lies with LLMs, the execution of the tool lies outside it. That outside is either raw/basic code or some curated abstraction that makes life easy for developers. Post-execution, the tool response (i.e., observation) is passed back to the LLM for final response generation. This is also a good place to emphasize that the LLM has indirect contextual awareness of the tools in effect. It is also important to remember that detailed and unique tool definitions and descriptions help.
 
-```mermaid
-graph TD
-    U["👤 User Query"] --> Raw["🔧 Raw HTTP\nrequests.post()"]
-    U --> SDK["📦 SDK Client\nOpenAI / Ollama"]
-    U --> FW["🏗️ Framework\nLangChain"]
-
-    Raw --> Payload["📋 Build JSON Payload\nmodel + prompt + tools"]
-    SDK --> Payload
-    FW --> Payload
-
-    Payload -->|"HTTP POST"| LLM["🧠 LLM Endpoint\nhttp://localhost:11434"]
-    LLM -->|"JSON Response"| Parse["📊 Parse Response\nerror check + format"]
-    Parse --> Result["✅ Result"]
-
-    style U fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
-    style Raw fill:#EF4444,stroke:#B91C1C,color:#fff,stroke-width:3px
-    style SDK fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
-    style FW fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
-    style Payload fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
-    style LLM fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:3px
-    style Parse fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:3px
-    style Result fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
-
-    linkStyle default stroke:#475569,stroke-width:2px
-```
+![Three ways to call an LLM via Raw HTTP, SDK Client, or Framework converging into a JSON payload, HTTP POST to the LLM endpoint, response parsing, and result](images/07-three-ways-to-call-an-llm.svg)
 *Figure: three ways to call an LLM — raw HTTP, SDK client, or framework abstraction*
 
 Making a call to an LLM is a typical HTTP request-response invocation. 
@@ -414,25 +297,7 @@ RAG stands literally for what it does. There are many cases where LLMs do not ha
 **Basic RAG flow:**
 (If you have been working with databases and using index and select queries with wildcards, you have already entered the search-retrieval arena. If you have experience with Unix pipes, sed, awk, or have used regex in your code, you know the direction well.)
 
-```mermaid
-graph LR
-    Q["🔍 Question"] --> E["🔢 Embed\nQuery"]
-    E --> VS[("🗄️ Vector\nStore")]
-    VS --> C["📋 Top-k\nContext"]
-    C --> P["📝 Prompt"]
-    P --> L["🧠 LLM"]
-    L --> R["✅ Response"]
-
-    style Q fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
-    style E fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
-    style VS fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
-    style C fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:3px
-    style P fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
-    style L fill:#EF4444,stroke:#B91C1C,color:#fff,stroke-width:3px
-    style R fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
-
-    linkStyle default stroke:#475569,stroke-width:2px
-```
+![Simplified seven-step RAG architecture from Question through Embed Query, Vector Store, Top-k Context, Prompt, and LLM to Response](images/08-basic-rag-flow.svg)
 *Figure: simplified RAG architecture — question, embed, retrieve, prompt, generate*
 
 In its simple form, the knowledge base might reside in a structured database, in which basic DB-level ingestion and search might be enough to fulfill your RAG requirements. If you can reduce your knowledge base to this paradigm, life is easy.
@@ -446,45 +311,7 @@ Most of the literature on RAG relies on vector based matches. This gives rise to
 **Explanation of basic RAG **
 Chunking: This is a process of breaking the document into chunks for vectorized ingestion. This chunk size and chunk overlap window depend on the model you are using as well as the nature of your documents. BAAI/BGE or OpenAI embedding models are good defaults as of this writing. In specialized domains, you might want to fine-tune these models to suit your specific needs. However, in such a case, you might need to process the user's original query so that it benefits from the tuned embedding.
 
-```mermaid
-flowchart TD
-    Start(["🔍 User Query"]) --> Embed["🔢 Embed Query using\nVector Embeddings"]
-    
-    subgraph Indexing["📚 Indexing Phase — Offline"]
-        Docs["📄 External\nDocuments"] --> Split["✂️ Split into\nChunks"]
-        Split --> VecEmbed["🔢 Generate Vector\nEmbeddings"]
-        VecEmbed --> Store[("🗄️ Vector Store\nIndex")]
-    end
-    
-    Embed --> Retrieve["🎯 Retrieve Top-K\nSimilar Documents"]
-    Store -.->|"similarity\nsearch"| Retrieve
-    
-    Retrieve --> Context["📋 Retrieved Context\nDocuments"]
-    
-    Context --> Augment["➕ Augment LLM Prompt\nwith Retrieved Context"]
-    
-    Augment --> Prompt["📝 Prompt =\nSystem Instructions +\nRetrieved Context +\nUser Query"]
-    
-    Prompt --> LLM["🧠 LLM Processes\nTraining Knowledge +\nRetrieved Context"]
-    
-    LLM --> Response(["✅ Generated Response\nGrounded in Context"])
-    
-    style Start fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
-    style Embed fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:2px
-    style Docs fill:#64748B,stroke:#334155,color:#fff,stroke-width:2px
-    style Split fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:2px
-    style VecEmbed fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:2px
-    style Store fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
-    style Retrieve fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:2px
-    style Context fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:2px
-    style Augment fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:2px
-    style Prompt fill:#F97316,stroke:#C2410C,color:#fff,stroke-width:2px
-    style LLM fill:#EF4444,stroke:#B91C1C,color:#fff,stroke-width:3px
-    style Response fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
-    style Indexing fill:#F1F5F9,stroke:#64748B,stroke-width:3px,stroke-dasharray:5 5
-
-    linkStyle default stroke:#475569,stroke-width:2px
-```
+![Dual-lane RAG pipeline separating offline indexing (documents, chunking, embeddings, vector store) from online query embedding, similarity search, prompt augmentation, and grounded generation](images/09-rag-pipeline-phases.svg)
 *Figure: retrieval-augmented generation (RAG) pipeline — indexing, retrieval, and generation phases*
 
 ### Advanced RAG
@@ -498,41 +325,7 @@ Agentic RAG with reasoning and review capability. PageRank reincarnations.
 **TODO (expand here):**
 - [ ] Semantic caching (difference from prompt caching, threshold tuning, cache invalidation risk)
 
-```mermaid
-graph TD
-    Q["🔍 User Query"] --> QR["✏️ Query\nRewriting"]
-    QR --> Multi["🔀 Multi-Source\nRetrieval"]
-
-    Multi --> VS1[("🗄️ Vector\nStore")]
-    Multi --> KG[("🕸️ Knowledge\nGraph")]
-    Multi --> BM["📑 BM25\nKeyword"]
-
-    VS1 --> Merge["🔗 Merge\nResults"]
-    KG --> Merge
-    BM --> Merge
-
-    Merge --> Rerank["🏆 Reranker\n(Cross-Encoder)"]
-    Rerank --> Filter["🎯 Top-K\nFiltered"]
-    Filter --> LLM["🧠 LLM\nGenerate"]
-    LLM --> Judge{"🧐 LLM Judge\nRelevant?"}
-    Judge -->|"Yes"| Answer["✅ Final\nAnswer"]
-    Judge -->|"No"| QR
-
-    style Q fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
-    style QR fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
-    style Multi fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
-    style VS1 fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
-    style KG fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:3px
-    style BM fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:3px
-    style Merge fill:#64748B,stroke:#334155,color:#fff,stroke-width:2px
-    style Rerank fill:#F97316,stroke:#C2410C,color:#fff,stroke-width:3px
-    style Filter fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
-    style LLM fill:#EF4444,stroke:#B91C1C,color:#fff,stroke-width:3px
-    style Judge fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:3px
-    style Answer fill:#06B6D4,stroke:#0E7490,color:#fff,stroke-width:3px
-
-    linkStyle default stroke:#475569,stroke-width:2px
-```
+![Advanced RAG pipeline with query rewriting, multi-source retrieval across vector store, knowledge graph, and BM25, merging, cross-encoder reranking, generation, and an LLM-as-judge retry loop](images/10-advanced-rag.svg)
 *Figure: advanced RAG — query rewriting, multi-source retrieval, reranking, and LLM-as-judge loop*
 
 [RAG Comparison Paper, must read](https://arxiv.org/pdf/2312.10997)
@@ -540,28 +333,7 @@ graph TD
 ![Naive, advanced and modular RAG side by side; naive retrieves once, advanced adds pre- and post-retrieval stages, modular routes between modules and can loop](images/11-the-three-rag-paradigms.svg)
 *Figure: the three RAG paradigms — naive retrieves once and hopes; advanced keeps the same spine but optimises before and after retrieval; modular breaks the pipeline into swappable parts and lets the flow loop. Redrawn from the three-paradigm taxonomy in Gao et al., ["Retrieval-Augmented Generation for Large Language Models: A Survey"](https://arxiv.org/abs/2312.10997); the framing is theirs, this drawing is not a reproduction of their figure.*
 
-```mermaid
-graph TD
-    DOC["📄 Source\nDocument"] --> FIX["📏 Fixed-size\n+ overlap"]
-    DOC --> SEM["🧩 Semantic\n(topic shifts)"]
-    DOC --> HIER["🌳 Hierarchical\n(RAPTOR tree)"]
-
-    FIX --> ONE["1️⃣ One vector\nper chunk"]
-    SEM --> ONE
-    HIER --> MULTI["🔢 Multi-vector\n(sentence / summary)"]
-
-    ONE --> IDX[("🗂️ Vector\nIndex")]
-    MULTI --> IDX
-
-    style DOC fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
-    style FIX fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:2px
-    style SEM fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:2px
-    style HIER fill:#10B981,stroke:#047857,color:#fff,stroke-width:2px
-    style ONE fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:2px
-    style MULTI fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:2px
-    style IDX fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:3px
-    linkStyle default stroke:#475569,stroke-width:2px
-```
+![Chunking strategies comparing fixed-size, semantic, and hierarchical RAPTOR tree chunking mapped to one-vector vs multi-vector storage in a vector index](images/12-chunking-strategies.svg)
 *Figure: chunking strategies and the one-vs-multi-vector tradeoff*
 
 
@@ -569,52 +341,11 @@ graph TD
 *Figure: two-stage retrieval — fast bi-encoder recall, accurate cross-encoder rerank*
 
 
-```mermaid
-graph TD
-    subgraph BUILD["🏗️ Build (offline)"]
-        SRC["📚 Documents"] --> EXT["🔬 Entity +\nRelation extraction"]
-        EXT --> TRIP["🔗 Triples\n(subj→pred→obj)"]
-        TRIP --> KGDB[("🕸️ Knowledge\nGraph")]
-    end
-    subgraph QUERY["🔎 Query (online)"]
-        NLQ["❓ NL question"] --> CYPH["🧠 LLM →\ngraph query"]
-        CYPH --> SUB["🌐 Retrieve\nsubgraph"]
-        KGDB --> SUB
-        SUB --> GEN["✅ Grounded\nanswer"]
-    end
-
-    style SRC fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:2px
-    style EXT fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:2px
-    style TRIP fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:2px
-    style KGDB fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:3px
-    style NLQ fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:2px
-    style CYPH fill:#F97316,stroke:#C2410C,color:#fff,stroke-width:2px
-    style SUB fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:2px
-    style GEN fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
-    linkStyle default stroke:#475569,stroke-width:2px
-```
+![GraphRAG dual-lane architecture showing offline entity-relation triple extraction into a knowledge graph and online natural-language-to-graph-query subgraph traversal](images/14-graphrag.svg)
 *Figure: GraphRAG — build a knowledge graph offline, traverse it at query time for multi-hop and global questions*
 
 
-```mermaid
-graph TB
-    BAD["😞 Bad RAG answer"] --> Q1{"Was the right\ndocument retrieved?\n(check Recall@k)"}
-    Q1 -->|no| Q2{"Is it even\nin the index?"}
-    Q2 -->|no| FIX1["📥 Ingestion bug or stale index\nre-crawl, check parsers"]
-    Q2 -->|yes| FIX2["🔍 Retrieval miss\ntry hybrid search, better embeddings,\nquery rewriting / HyDE"]
-    Q1 -->|yes| Q3{"Are the chunks\nusable in isolation?"}
-    Q3 -->|no| FIX3["✂️ Chunking bug\nresize, add overlap or context,\ntry semantic chunking"]
-    Q3 -->|yes| Q4{"Does the answer\ncontradict the chunks?\n(check Faithfulness)"}
-    Q4 -->|yes| FIX4["🤖 Generation failure\ntighten grounding prompt, require\ncitations, lower temperature"]
-    Q4 -->|no| FIX5["❓ Question/expectation gap\nthe pipeline worked — re-examine\nthe question or the eval label"]
-
-    style BAD fill:#EF4444,stroke:#B91C1C,color:#fff
-    style FIX1 fill:#F59E0B,stroke:#B45309,color:#fff
-    style FIX2 fill:#3B82F6,stroke:#1E40AF,color:#fff
-    style FIX3 fill:#8B5CF6,stroke:#6D28D9,color:#fff
-    style FIX4 fill:#10B981,stroke:#047857,color:#fff
-    linkStyle default stroke:#475569,stroke-width:2px
-```
+![Top-down RAG troubleshooting decision tree separating ingestion bugs, retrieval misses, chunking bugs, generation failures, and expectation gaps](images/15-rag-troubleshooting-tree.svg)
 *Figure: RAG troubleshooting — walk the tree top-down; each branch is a different root cause with a different cheap fix, and the metrics in the vocabulary above tell you which branch you are on*
 
 
@@ -662,22 +393,7 @@ ReAct is a natural progression of the Chain of Thought / Tree of Thought approac
 
 **Example flow:**
 
-```mermaid
-graph LR
-    User["👤 User"] -->|"Request"| Planner["📋 Planner\nAgent"]
-    Planner -->|"Plan"| Executor["⚡ Executor\nAgent"]
-    Executor -->|"Call"| Tool["🔧 Tool"]
-    Tool -->|"Result"| Executor
-    Executor -->|"Output"| Planner
-    Planner -->|"Answer"| User
-
-    style User fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
-    style Planner fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
-    style Executor fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
-    style Tool fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
-
-    linkStyle default stroke:#475569,stroke-width:2px
-```
+![ReAct planner-executor-tool loop with paired request, plan, call, result, output, and answer arrows](images/17-react-planner-executor.svg)
 *Figure: ReAct agent loop — plan, execute, observe, repeat*
 
 
@@ -687,30 +403,7 @@ graph LR
 ### Prompt Chaining
 In case the processing we are aiming to do is long drawn, it is possible to break it down into multiple steps — prompts such that the next prompt is groomed to process the output of the previous one. In other words, these can be small agents that have specialized processing or grounding via RAG that enriches the payload. Imagining how a compiler processes your code gives you an idea. As such, this is the typical command pattern but called out separately due to its excellent alignment with the token-focused processing that LLMs have.
 
-```mermaid
-graph LR
-    Input["📥 Input"] --> P1["📝 Prompt₁\nExtract"]
-    P1 --> O1["📤 Output₁"]
-    O1 --> P2["📝 Prompt₂\nAnalyze"]
-    P2 --> O2["📤 Output₂"]
-    O2 --> P3["📝 Prompt₃\nSynthesize"]
-    P3 --> Final["✅ Final\nResult"]
-
-    RAG1["🗄️ RAG\nContext"] -.->|"Grounds"| P2
-    Tools1["🔧 Tool\nCall"] -.->|"Enriches"| P3
-
-    style Input fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
-    style P1 fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
-    style O1 fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:2px
-    style P2 fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
-    style O2 fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:2px
-    style P3 fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:3px
-    style Final fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
-    style RAG1 fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:2px
-    style Tools1 fill:#10B981,stroke:#047857,color:#fff,stroke-width:2px
-
-    linkStyle default stroke:#475569,stroke-width:2px
-```
+![Prompt chaining across Extract, Analyze, and Synthesize stages grounded by RAG context and enriched by tool calls](images/19-prompt-chaining.svg)
 *Figure: prompt chaining — each prompt processes the previous output, optionally grounded by RAG or tools*
 
 ### Multi-Agent Patterns
@@ -730,21 +423,7 @@ The point to note is that for multi-agent systems or related patterns, one is re
 - [ ] Multi-agent deadlock prevention (hop limits, cycle detection, watchdog timeout)
 - [ ] Critic-refiner iterative loop (stop criteria, iteration budget, rubric design)
 
-```mermaid
-graph LR
-    P["📋 Planner"] --> R["🔍 Researcher"]
-    R --> C["🧐 Critic"]
-    C --> E["⚡ Executor"]
-    E --> O["✅ Output"]
-
-    style P fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
-    style R fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
-    style C fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:3px
-    style E fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
-    style O fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
-
-    linkStyle default stroke:#475569,stroke-width:2px
-```
+![Five-stage multi-agent pipeline flowing through Planner, Researcher, Critic, Executor, and Output](images/21-multi-agent-pipeline.svg)
 *Figure: multi-agent pipeline — planner, researcher, critic, executor*
 
 ![An overview of generic roles of agent and their specific domain adaptations](images/agent-role-adaptations.png)
@@ -814,44 +493,7 @@ The thing to note here is that we are really bridging the gap between the contex
 
 At the same time, with the power of vibe-coded agents, personal agents, and deep agents that run in parallel for long durations, we have started using Markdown or other file types (like JSON) for memory-instruction-ledger effects. Here is a quote from a paper called [Reasoning Bank: Scaling Agent Self-Evolving with Reasoning Memory](https://arxiv.org/pdf/2509.25140) that will give you an idea of what this is evolving into: "Instead of reasoning ad-hoc inside a single context window, Deep Agents maintain structured task plans they can update, retry, and recover from. Think of it as a living to-do list that guides the agent toward its long-term goal. To experience this, just try out Claude Code or Codex for planning; the results are significantly better once you enable it before executing any task".
 
-```mermaid
-graph TB
-    subgraph SHORT["⚡ Short-Term Memory"]
-        Conv["💬 Conversation\nHistory"]
-        Ctx["📋 Context\nWindow"]
-        Thread["🧵 Thread\nState"]
-    end
-
-    subgraph LONG["💾 Long-Term Memory"]
-        DB[("🗄️ Database\nSQL / NoSQL")]
-        VStore[("🔢 Vector\nStore")]
-        Files["📁 Files\nJSON / Markdown"]
-    end
-
-    Agent["🤖 Agent"] -->|"Read/Write"| Conv
-    Agent -->|"Manages"| Ctx
-    Conv -->|"Sliding Window\nSummarize"| Ctx
-
-    Agent -->|"Persist"| DB
-    Agent -->|"Embed & Store"| VStore
-    Agent -->|"Log & Checkpoint"| Files
-
-    DB -->|"Retrieve"| Agent
-    VStore -->|"Similarity\nSearch"| Agent
-    Files -->|"Restore\nState"| Agent
-
-    style Agent fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
-    style Conv fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
-    style Ctx fill:#EF4444,stroke:#B91C1C,color:#fff,stroke-width:3px
-    style Thread fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:3px
-    style DB fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
-    style VStore fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
-    style Files fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:3px
-    style SHORT fill:#FEF3C7,stroke:#F59E0B,stroke-width:3px
-    style LONG fill:#DBEAFE,stroke:#3B82F6,stroke-width:3px
-
-    linkStyle default stroke:#475569,stroke-width:2px
-```
+![Memory architecture showing an Agent connected to Short-Term Memory (conversation history, context window, thread state) and Long-Term Memory (database, vector store, files)](images/23-memory-architecture.svg)
 *Figure: memory architecture — short-term (conversation, context, thread) vs long-term (database, vector store, files)*
 
 ### Deep Agents
@@ -902,33 +544,7 @@ Such capabilities always existed in previous non-LLM generations of workflow fra
 
 (By now, the relationship between LangChain and LangGraph has become academic, so we will not get into it.)
 
-```mermaid
-graph TD
-    START(["▶️ START"]) --> A["📋 Node A\nPlan"]
-    A --> B["🔍 Node B\nResearch"]
-    B --> Decision{"🔀 Route?"}
-    Decision -->|"needs review"| C["🧐 Node C\nReview"]
-    Decision -->|"ready"| D["⚡ Node D\nExecute"]
-    C -->|"revise"| A
-    C -->|"approve"| D
-    D --> END(["🏁 END"])
-
-    CP["💾 Checkpointer\n(InMemorySaver)"] -.->|"saves state\nat each node"| A
-    CP -.-> B
-    CP -.-> C
-    CP -.-> D
-
-    style START fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
-    style A fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
-    style B fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
-    style Decision fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:3px
-    style C fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
-    style D fill:#EF4444,stroke:#B91C1C,color:#fff,stroke-width:3px
-    style END fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
-    style CP fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:2px
-
-    linkStyle default stroke:#475569,stroke-width:2px
-```
+![LangGraph state graph with Plan, Research, Route decision, Review revise/approve branches, Execute, and a Checkpointer saving state at each node](images/24-langgraph-state-graph.svg)
 *Figure: LangGraph state graph — nodes, conditional edges, loops, and checkpointer for state persistence*
 
 A sample LangGraph code will look like this. I have taken a basic snippet from their website to give you some idea, but you need to learn the full framework if you plan to use LangGraph in production.
@@ -1036,25 +652,7 @@ Verification boils down to verifying outputs, which can be automated (LLM-as-a-J
 "context dilution ,context compression, context management techniques, context safety, and evaluating context effectiveness (i.e., measuring how effective that context is over time)"
 ### Post-training (out of scope)
 
-```mermaid
-graph LR
-    BASE["🧠 Base model\n(pre-trained)"] --> SFT["📝 SFT\ninstruction → response"]
-    SFT --> RM["🏆 Reward model\nfrom human prefs"]
-    RM --> RL["🎛️ RLHF / PPO\nor DPO (no RM)"]
-    RL --> ALIGNED["✅ Aligned model"]
-
-    SFT -.->|"PEFT: train\nadapters only"| LORA["🧩 LoRA / QLoRA"]
-    ALIGNED -.->|"compress for\ncost"| DIST["📦 Distill →\nsmall student"]
-
-    style BASE fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
-    style SFT fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
-    style RM fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:2px
-    style RL fill:#F97316,stroke:#C2410C,color:#fff,stroke-width:2px
-    style ALIGNED fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
-    style LORA fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:2px
-    style DIST fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:2px
-    linkStyle default stroke:#475569,stroke-width:2px
-```
+![Post-training progression from Base model through SFT, Reward model, and RLHF/DPO to Aligned model, with PEFT LoRA/QLoRA and distillation cost-cutting branches](images/25-post-training-menu.svg)
 *Figure: the post-training menu — SFT → reward model → RLHF/DPO, with PEFT (adapters) and distillation as cost-cutting branches*
 
 ### Challenges and Limitations
@@ -1065,37 +663,7 @@ Observations received: What each tool returned
 Token usage: How many tokens each step consumed
 
 
-```mermaid
-graph LR
-    subgraph RUN["🤖 One agent run"]
-        REQ["Request"] --> SP1["Span: LLM call\n(tokens, latency)"]
-        SP1 --> SP2["Span: tool call\n(args, result, status)"]
-        SP2 --> SP3["Span: retrieval\n(query, chunks, scores)"]
-        SP3 --> RESP["Response"]
-    end
-    SP1 & SP2 & SP3 -->|OpenTelemetry| COL["📥 Collector"]
-    COL --> TR["🔍 Traces\n(why did step 7 happen?)"]
-    COL --> MET["📈 Metrics\n(latency, cost, success rate)"]
-    MET --> SLO["🎯 SLO check"]
-    SLO -->|breach| ALERT["🚨 Alert / page"]
-    TR --> EVAL["🧪 Sampled into\neval set"]
-    EVAL --> REG["Regression case for\nnext deploy"]
-
-    style REQ fill:#6366F1,stroke:#4338CA,color:#fff
-    style SP1 fill:#8B5CF6,stroke:#6D28D9,color:#fff
-    style SP2 fill:#8B5CF6,stroke:#6D28D9,color:#fff
-    style SP3 fill:#8B5CF6,stroke:#6D28D9,color:#fff
-    style RESP fill:#06B6D4,stroke:#0E7490,color:#fff
-    style TR fill:#14B8A6,stroke:#0F766E,color:#fff
-    style MET fill:#F59E0B,stroke:#B45309,color:#fff
-    style SLO fill:#EC4899,stroke:#BE185D,color:#fff
-    style EVAL fill:#F97316,stroke:#C2410C,color:#fff
-    style RUN fill:#F1F5F9,stroke:#64748B,stroke-width:2px
-    style COL fill:#3B82F6,stroke:#1E40AF,color:#fff
-    style ALERT fill:#EF4444,stroke:#B91C1C,color:#fff
-    style REG fill:#10B981,stroke:#047857,color:#fff
-    linkStyle default stroke:#475569,stroke-width:2px
-```
+![Agent telemetry flow emitting LLM, tool, and retrieval spans via OpenTelemetry to a Collector feeding Metrics/SLO alerts and Traces/eval-set regressions](images/26-telemetry-flow.svg)
 *Figure: telemetry flow — every run emits spans; metrics tell you something broke, traces tell you where, and failures become tomorrow's regression tests*
 
 ### Hallucinations and Factfulness
@@ -1159,52 +727,11 @@ LLMs cannot "remember" arbitrarily long conversations. Mitigation:
 - Summarize old conversations
 - Use external knowledge stores
 
-```mermaid
-graph LR
-    Full["📜 Full\nHistory"] --> SW["✂️ Sliding\nWindow"]
-    SW --> Recent["📋 Keep Last\nN Messages"]
-    Full --> Sum["🗜️ Summarize\nOlder Context"]
-    Sum --> Compact["📄 Compact\nSummary"]
-    Recent --> CW["🧠 Context\nWindow"]
-    Compact --> CW
-    CW --> LLM["🧠 LLM\nCall"]
-
-    Ext[("🗄️ External\nKnowledge Store")] -.->|"retrieve\non demand"| CW
-
-    style Full fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
-    style SW fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
-    style Recent fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
-    style Sum fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:3px
-    style Compact fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
-    style CW fill:#EF4444,stroke:#B91C1C,color:#fff,stroke-width:3px
-    style LLM fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
-    style Ext fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:3px
-
-    linkStyle default stroke:#475569,stroke-width:2px
-```
+![Context window management combining sliding window recent messages, summarized older context, and on-demand external knowledge retrieval into the LLM call](images/28-context-window-management.svg)
 *Figure: context window management — sliding window, summarization, and external knowledge retrieval*
 
 
-```mermaid
-graph LR
-    subgraph PREFILL["🐘 Prefill — pay once, pay big"]
-        P["Entire prompt\n(system + tools + history)"] --> KV[("KV-cache\ngrows with\ncontext length")]
-    end
-    subgraph DECODE["🐇 Decode — cheap per token"]
-        KV --> T1["token"] --> T2["token"] --> T3["…"]
-    end
-    PC["♻️ Prefix cache hit\n(unchanged prompt head)"] -.->|skips most of prefill| KV
-
-    style P fill:#3B82F6,stroke:#1E40AF,color:#fff
-    style T1 fill:#06B6D4,stroke:#0E7490,color:#fff
-    style T2 fill:#06B6D4,stroke:#0E7490,color:#fff
-    style T3 fill:#06B6D4,stroke:#0E7490,color:#fff
-    style PREFILL fill:#FEF3C7,stroke:#B45309,stroke-width:2px
-    style DECODE fill:#D1FAE5,stroke:#047857,stroke-width:2px
-    style KV fill:#8B5CF6,stroke:#6D28D9,color:#fff
-    style PC fill:#10B981,stroke:#047857,color:#fff
-    linkStyle default stroke:#475569,stroke-width:2px
-```
+![Prefill building the KV-cache once from the entire prompt, prefix cache hits skipping most of prefill, and cheap per-token Decode](images/29-prefill-decode-kv-cache.svg)
 *Figure: prefill is where time-to-first-token goes; the KV-cache is where the memory goes — every context-management technique in this section is really a fight against these two costs*
 
 ### Latency
@@ -1263,110 +790,22 @@ When it comes to production systems we might have to write elaborate code or pro
 *Figure: MAESTRO's seven layers — threat-model each layer separately; an attack at any layer compromises everything above it*
 
 
-```mermaid
-graph LR
-    subgraph ING["📥 Ingestion surface"]
-        DOC["Poisoned document\n(hidden instructions)"] --> SAN["🧹 Source vetting +\ncontent sanitization"]
-    end
-    subgraph VS["🗄️ Vector-store surface"]
-        SAN --> DB[("Vector store")]
-        DB --> ACL["🔐 Per-tenant isolation +\npermission-filtered retrieval"]
-    end
-    subgraph GEN["🤖 Generation surface"]
-        ACL --> CTX["Retrieved chunks\n= injected context"]
-        CTX --> CITE["📎 Citation grounding +\nfaithfulness check"]
-    end
-    CITE --> ANS["✅ Answer"]
-
-    style DB fill:#8B5CF6,stroke:#6D28D9,color:#fff
-    style CTX fill:#F97316,stroke:#C2410C,color:#fff
-    style ANS fill:#06B6D4,stroke:#0E7490,color:#fff
-    style ING fill:#FEE2E2,stroke:#B91C1C,stroke-width:2px
-    style VS fill:#EDE9FE,stroke:#6D28D9,stroke-width:2px
-    style GEN fill:#D1FAE5,stroke:#047857,stroke-width:2px
-    style DOC fill:#EF4444,stroke:#B91C1C,color:#fff
-    style SAN fill:#F59E0B,stroke:#B45309,color:#fff
-    style ACL fill:#3B82F6,stroke:#1E40AF,color:#fff
-    style CITE fill:#10B981,stroke:#047857,color:#fff
-    linkStyle default stroke:#475569,stroke-width:2px
-```
+![RAG defense-in-depth across Ingestion, Vector-store, and Generation surfaces with sanitization, per-tenant permission filtering, and citation faithfulness checks](images/32-rag-defense-in-depth.svg)
 *Figure: RAG defense-in-depth — a poisoned document must survive sanitization, permission filtering, and faithfulness checking before it can steer an answer; each gate is independent of the others*
 
 **TODO (expand here):**
 - [ ] Canary and shadow rollout patterns (promotion criteria, rollback triggers, blast-radius control)
 
-```mermaid
-graph LR
-    Input["📥 User\nInput"] --> PII["🔒 PII\nFilter"]
-    PII --> Inject["🛡️ Injection\nDetector"]
-    Inject --> Valid["✅ Input\nValidation"]
-    Valid --> LLM["🧠 LLM\nProcessing"]
-    LLM --> OutFilter["🔍 Output\nFilter"]
-    OutFilter --> Bias["⚖️ Bias\nCheck"]
-    Bias --> Safe["✅ Safe\nOutput"]
-
-    PII -->|"🚫 Block"| Reject["❌ Rejected"]
-    Inject -->|"🚫 Block"| Reject
-    OutFilter -->|"🚫 Block"| Reject
-
-    style Input fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
-    style PII fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
-    style Inject fill:#EF4444,stroke:#B91C1C,color:#fff,stroke-width:3px
-    style Valid fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
-    style LLM fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
-    style OutFilter fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:3px
-    style Bias fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:3px
-    style Safe fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
-    style Reject fill:#DC2626,stroke:#991B1B,color:#fff,stroke-width:3px
-
-    linkStyle default stroke:#475569,stroke-width:2px
-```
+![Eight-stage guardrail pipeline with PII filter, injection detector, input validation, LLM processing, output filter, bias check, and block exits to Rejected](images/33-guardrail-pipeline.svg)
 *Figure: guardrail pipeline — input filters (PII, injection), LLM processing, and output safety checks*
 
-```mermaid
-graph TB
-    L1["1️⃣ Input layer\nPII redaction · injection detection · rate limit"]
-    L2["2️⃣ Retrieval layer\nsource allow-list · treat context as untrusted"]
-    L3["3️⃣ Planning layer\nallowed tools · allowed targets · max steps"]
-    L4["4️⃣ Tool / action layer\nschema validate · param allow-list · sandbox · dry-run"]
-    L5["5️⃣ Output layer\nPII outbound · toxicity · faithfulness vs context"]
-    L6["6️⃣ Monitoring layer\naudit logs · anomaly detection · human review · kill switch"]
-
-    L1 --> L2 --> L3 --> L4 --> L5 --> L6
-    L6 -.->|"feedback"| L1
-
-    style L1 fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:2px
-    style L2 fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:2px
-    style L3 fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:2px
-    style L4 fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:2px
-    style L5 fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:2px
-    style L6 fill:#10B981,stroke:#047857,color:#fff,stroke-width:2px
-```
+![Six stacked guardrail defense layers from Input through Retrieval, Planning, Tool/action, Output, and Monitoring with a continuous feedback loop](images/34-six-layer-guardrail-defence.svg)
 *Figure: six-layer guardrail defence — each layer catches a different class of failure; defence in depth, not a single filter*
 
 
 **Example flow:**
 
-```mermaid
-graph LR
-    Dev["👨‍💻 Developer"] -->|"Code"| Repo["📦 Repository"]
-    Repo -->|"Trigger"| CI["⚙️ CI Pipeline"]
-    CI -->|"Tests"| QA{"✅ Tests\nPass?"}
-    QA -->|"Yes"| Deploy["🚀 Deployment"]
-    QA -->|"No"| Dev
-    Deploy -->|"Monitor"| Metrics["📊 Metrics"]
-    Metrics -->|"Alert"| Ops["🔔 Operations"]
-
-    style Dev fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
-    style Repo fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
-    style CI fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
-    style QA fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:3px
-    style Deploy fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
-    style Metrics fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
-    style Ops fill:#EF4444,stroke:#B91C1C,color:#fff,stroke-width:3px
-
-    linkStyle default stroke:#475569,stroke-width:2px
-```
+![Production CI/CD pipeline from Developer through Repository, CI Pipeline, Tests Pass gate with fix-and-retry loop, Deployment, Metrics, and Ops alerting](images/35-production-cicd-pipeline.svg)
 *Figure: production CI/CD pipeline — code, test, deploy, monitor*
 
 ---
@@ -1393,31 +832,7 @@ However, this articulation has two repercussions.
 
 If you use GitHub Copilot or Claude Code and have ever asked them something that needed the AWS or Azure documentation, you have already been on the client side of an MCP call without noticing it.
 
-```mermaid
-graph TB
-    AGENT["🤖 Your agent"] --> SEL{"🧠 LLM picks the tool"}
-    SEL -->|"⛔ unchanged by MCP"| CLIENT["🔌 MCP client"]
-    CAT["🗂️ Catalog<br/>tools/list · resources/list · prompts/list"]
-    CLIENT -->|"discover"| CAT
-    CAT -->|"schemas"| CLIENT
-    CLIENT -->|"✅ the standardized wire"| SERVER["📦 MCP server"]
-    SERVER --> WORK["⚙️ Request-response<br/>parsing · retries · auth"]
-    WORK --> TARGET["🎯 Vendor API · database · files"]
-
-    WORK -.-> DESK["🖥️ Desktop app<br/>user pays"]
-    WORK -.-> ENT["🏢 Enterprise workflow<br/>you pay"]
-
-    style AGENT fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
-    style SEL fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
-    style CLIENT fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
-    style CAT fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:3px
-    style SERVER fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
-    style WORK fill:#EF4444,stroke:#B91C1C,color:#fff,stroke-width:3px
-    style TARGET fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
-    style DESK fill:#D1FAE5,stroke:#047857,stroke-width:2px
-    style ENT fill:#FEE2E2,stroke:#B91C1C,stroke-width:2px
-    linkStyle default stroke:#475569,stroke-width:2px
-```
+![MCP invocation flow from Agent and LLM tool selection through MCP client, Catalog discovery, standardized wire to MCP server, plumbing, and desktop vs enterprise cost callouts](images/37-mcp-invocation-flow.svg)
 *Figure: MCP invocation flow*
 
 ### MCP Server or Client
@@ -1442,65 +857,11 @@ The spec also specifies two transports.
 **Streamable HTTP**, where the client posts to an endpoint over the network.
 Desktop applications wiring up a local connector typically use stdio.Anything hosted for agents to reach across a network uses Streamable HTTP .
 
-```mermaid
-graph LR
-    subgraph LOCAL["🖥️ stdio"]
-        C1["🔌 MCP client"] -->|"spawns subprocess"| S1["📦 MCP server"]
-        C1 -.->|"stdin"| S1
-        S1 -.->|"stdout"| C1
-    end
+![MCP transports comparing local stdio subprocess JSON-RPC and remote Streamable HTTP POST alongside a legacy HTTP+SSE deprecation notice](images/38-mcp-transport.svg)
+*Figure: MCP transport.*
 
-    subgraph REMOTE["🌐 Streamable HTTP"]
-        C2["🔌 MCP client"] -->|"HTTP POST"| S2["📦 MCP server"]
-    end
-
-    OLD["⚠️ HTTP+SSE<br/>deprecated"]
-
-    style C1 fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
-    style S1 fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
-    style C2 fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
-    style S2 fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
-    style OLD fill:#FEE2E2,stroke:#B91C1C,stroke-width:2px
-    style LOCAL fill:#EEF2FF,stroke:#4338CA,stroke-width:2px
-    style REMOTE fill:#ECFDF5,stroke:#047857,stroke-width:2px
-    linkStyle default stroke:#475569,stroke-width:2px
-```
-*Figure: MCP Trasnport.*
-
-```mermaid
-graph LR
-    subgraph CONSUME["🔽 Client side"]
-        APP["🤖 Agent"] --> FW["🔌 MCP client"]
-    end
-
-    subgraph PRIMS["🔼 Server side"]
-        T["🔧 @mcp.tool"]
-        R["📄 @mcp.resource"]
-        P["📝 @mcp.prompt"]
-    end
-
-    FW -->|"1️⃣ discover"| CATALOG["🗂️ Catalog<br/>tools/list · resources/list · prompts/list"]
-    FW ==>|"2️⃣ tools/call"| T
-    FW ==>|"2️⃣ resources/read"| R
-    FW ==>|"2️⃣ prompts/get"| P
-
-    T --> BOX
-    R --> BOX
-    P --> BOX
-    BOX["⬛ Black box<br/>may itself call an LLM"]
-
-    style APP fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
-    style FW fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
-    style CATALOG fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:3px
-    style T fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
-    style R fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
-    style P fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:3px
-    style BOX fill:#334155,stroke:#0F172A,color:#fff,stroke-width:3px
-    style CONSUME fill:#EEF2FF,stroke:#4338CA,stroke-width:2px
-    style PRIMS fill:#F5F3FF,stroke:#6D28D9,stroke-width:2px
-    linkStyle default stroke:#475569,stroke-width:2px
-```
-*Figure: MCP three primitives. *
+![MCP client discovering the Catalog and invoking server-side @mcp.tool, @mcp.resource, and @mcp.prompt primitives backed by an opaque server black box](images/39-mcp-three-primitives.svg)
+*Figure: MCP three primitives.*
 
 Experianced Developers would note that the actual functions and the decorator together make the MCP primitives discoverable and invocable over MCP.
 
@@ -1516,4 +877,108 @@ def list_items() -> str:
     ...
 
 @mcp.resource("scheme://collection/{item_id}")
-def item_detail(item_i
+def item_detail(item_id: str) -> str:
+    ...
+
+@mcp.prompt()
+def prompt_name(arg: str) -> str:
+    return f"Do the thing for {arg} and summarize it in one sentence."
+
+if __name__ == "__main__":
+    mcp.run(transport="streamable-http")
+```
+
+ Also note that  resources are addressed by a URI rather than by a function name, and  URI  template. `scheme://collection/{item_id}` .If you have written REST services in some language you would understand it easily. Also note that invoking prompt returns the instruction text to cleint; it does not execute it on server.  
+
+As part of its spec MCP also gives you the facility to list the tools on a given MCP server. This invocation returns all the available tools. This is a kind of discovery mechanism for the remote tools! The list-tools, list-prompts and list-resources calls help the creator of tools add a layer on top of existing work and expose it as MCP. For consumers/clients, the catalog makes tools discoverable so that you can then pick the tools you need and supply them to the LLM in your call. Do remember, though, that once you connect several MCP servers the discovery itself can get confusing. Capabilities overlap, names collide, and handing the model everything you discovered is a reliable way to bloat the context and degrade tool selection.
+
+One needs to also note that the tools  on the server side can also have an LLM involved in what they do, but it is presumed to be a black box for everyone except the developer/author who owns the server/tool. By now there are frameworks like FastMCP that help us decorate our existing work and expose it as MCP. And the agent frameworks like LangChain have evolved to abstract the client side of MCP invocation. This also means that the raw details like envelope-url-metadata need not be handled by developers of agents any longer. For the most part, writing MCP servers/clients is going to feel like how we wrote and consumed web services in the Spring/Node.js ecosystem.
+
+ 
+
+```python
+async with streamable_http_client(SERVER) as (read, write, _):
+    async with ClientSession(read, write) as session:
+        await session.initialize()          # handshake
+
+        # discover: what does this server offer?
+        tools     = await session.list_tools()
+        resources = await session.list_resources()
+        prompts   = await session.list_prompts()
+
+        # invoke: one call per primitive
+        result  = await session.call_tool("tool_name", {"arg": "value"})
+        content = await session.read_resource("scheme://resource/path")
+        prompt  = await session.get_prompt("prompt_name", {"arg": "value"})
+```
+
+The discovery phase is aimed at getting the list of tools, resources and prompts available on the server. For servers with many tools it makes sense to search for tools on the basis of keyword or embedding or subagents. This helps us narrow down the list before we feed it to the LLM.
+Each tool will have `name`, `description` and `inputSchema` which is similar to tool-definition JSON we wrote by hand earlier. Just that now it is fetched from the server.
+
+As such the mechanics of tool selection have not changed because of MCP, which is good and simple.
+
+#### MCP Auth
+
+The fundamentals of authentication for a remote web service endpoint remain the same even with MCP. In all practicality we need to put a gateway in front of the MCP server/s so that the enforcement of auth happens.
+
+![MCP authentication gateway resolving caller tokens and comparing granted versus required scopes to forward to the MCP server or return Denied](images/40-mcp-auth.svg)
+*Figure: MCP Auth.*
+
+Pls also check [Safety and Guardrails](#safety-and-guardrails).
+
+**TODO (expand here):**
+- [ ] Token resolution and scope checking in the wrapper: where the policy lives, and what a denied call should return to the model
+- [ ] Tool rug-pull: a server can change a tool's description or schema after you approved it, so what you trusted at install time is not necessarily what runs later
+- [ ] Prompt injection through the back door: with MCP the untrusted text arrives in tool results and resource content, not in user input, so input sanitization alone does not cover it
+- [ ] Confused deputy: a server that proxies onward to another API can be talked into spending its own credentials on the caller's behalf
+- [ ] Trusting the server itself: what running a third-party MCP server actually grants it, and what an audit of one should look for
+
+### A2A and Other Enterprise Concerns
+
+MCP plugs an agent into tools, data and prompts. A2A (Agent-to-Agent) answers a different question: how one agent discovers another agent and hands over a whole task rather than a single call. They are complementary rather than competing, and the shapes are quite different. MCP is a round trip to a resource, A2A is a delegation that may run long and report back.
+
+![MCP as a host calling resource servers in single round trips, beside A2A as a planner discovering an agent through a registry and delegating a long-running task](images/36-mcp-vs-a2a.svg)
+*Figure: MCP vs A2A. Different shapes for different problems. MCP plugs an LLM into resources; A2A lets agents discover and delegate to each other.*
+
+**TODO (expand here):**
+- [ ] A2A: agent cards, registry-based discovery, and delegating long-running tasks
+- [ ] Governance and compliance: audit logs, policy enforcement, data protection
+- [ ] Suites and orchestration: packaging agents as composable modules
+- [ ] Integration patterns: adapters for databases, queues, APIs, identity
+
+---
+
+# References
+- [DSPy](https://dspy.ai/)
+- [Ollama](https://ollama.ai) — local LLM runtime
+- [LangChain](https://python.langchain.com) — agent framework
+- [LangGraph](https://langchain-ai.github.io/langgraph/) — graph-based workflows
+- [Language Agent Tutorial](https://language-agent-tutorial.github.io/)
+- [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)
+- [Prompts Hub](https://www.promptingguide.ai/prompts)
+- [Claude Cookbooks](https://github.com/anthropics/claude-cookbooks/tree/main)
+- [12-Factor Agents — HumanLayer](https://github.com/humanlayer/12-factor-agents/tree/main)
+- [12-Factor Apps (original inspiration)](https://12factor.net/)
+- [Building Effective Agents — Anthropic](https://www.anthropic.com/engineering/building-effective-agents#agents)
+
+---
+
+# License
+
+Copyright &copy; 2026 Sachin Dixit.
+
+This repository is deliberately licensed in two parts.
+
+- **This text, and the figures in `images/`** — [Creative Commons
+  Attribution-NonCommercial-ShareAlike 4.0 International](LICENSE). Read it, quote it,
+  translate it, adapt it for your own teaching or workshops. Credit me, keep your version
+  under the same terms, and do not sell it.
+- **The code in `code/`, and `docs/`** — [MIT](code/LICENSE). Use it in anything, including
+  commercial work, with the copyright notice retained.
+
+Some figures are reproduced from third-party research papers and keep their own licences;
+each carries its credit line where it appears. The Mermaid diagrams are not reproductions
+of anyone else's figures — where one follows another author's framing, its caption says so
+and cites them.
+
+If you want to use the text in a way these terms do not allow, ask me.

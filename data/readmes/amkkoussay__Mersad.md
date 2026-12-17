@@ -4,7 +4,7 @@
 
 ![MIRSAD — one memory for every AI agent](assets/banner.svg)
 
-![License: MIT](https://img.shields.io/badge/License-MIT-E8C268.svg)
+![License: Attribution + Anti-Rebranding](https://img.shields.io/badge/License-Attribution%20%2B%20Anti--Rebranding-8B0000.svg)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-8FC1F0.svg)
 ![Protocol: MCP](https://img.shields.io/badge/Protocol-MCP-DBE7F5.svg)
 ![Local-first](https://img.shields.io/badge/Local--first-yes-58D68A.svg)
@@ -14,10 +14,7 @@
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/amkkoussay/mersad)
 [![PyPI downloads](https://static.pepy.tech/badge/mirsad-mcp)](https://pepy.tech/projects/mirsad-mcp)
 [![M8ven Score](https://m8ven.ai/badge/mcp/amkkoussay-mersad-qvj17r?v=6ae4cc333e2e157573e90df7c29c6c68)](https://m8ven.ai/mcp/amkkoussay-mersad-qvj17r?s=readme)
-[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16853/badge)](https://www.bestpractices.dev/projects/16853)
 [![amkkoussay/Mersad MCP server](https://glama.ai/mcp/servers/amkkoussay/Mersad/badges/score.svg)](https://glama.ai/mcp/servers/amkkoussay/Mersad)
-
-<sub>The OpenSSF badge is a best-practices self-attestation by the project, not a security certification or an independent audit.</sub>
 
 <p align="center">
   <img src="assets/demo.gif" alt="MIRSAD demo — an MCP client storing facts, recording a decision with its reasons, and resolving a cross-agent conflict (fictional demo data)" width="880" />
@@ -45,7 +42,7 @@ repository is `Mersad`; the PyPI package and its command are `mirsad-mcp`
 
 ## What is MIRSAD?
 
-MIRSAD is an **open-source shared memory server for AI agents**, built on the
+MIRSAD is a **shared memory server for AI agents**, built on the
 Model Context Protocol (MCP). Instead of every assistant keeping its own
 private, forgetful memory, MIRSAD gives all of them **one collective memory**
 they can read and write: Claude, ChatGPT, or any MCP client.
@@ -177,7 +174,7 @@ Visually, all of the above are tables in one SQLite file:
 
 ```mermaid
 flowchart LR
-    A["AI agents<br/>Claude - ChatGPT - any MCP client"] -->|"remember_fact - record_decision"| S["MIRSAD MCP server<br/>16 tools"]
+    A["AI agents<br/>Claude - ChatGPT - any MCP client"] -->|"remember_fact - record_decision"| S["MIRSAD MCP server<br/>19 tools"]
     S --> F[("Bi-temporal facts<br/>invalidated, never deleted")]
     S --> D[("Decision units<br/>reason - evidence - rejected alternatives - outcome")]
     S --> E[("Episodes<br/>raw provenance")]
@@ -205,7 +202,7 @@ MIRSAD_TRANSPORT=streamable-http MIRSAD_DB=~/mirsad.db .venv/bin/python -m mirsa
 .venv/bin/python -m mirsad.cli --db ~/mirsad.db resolve 3 --winner challenger --resolution "Owner ruling: B is correct"  # owner only: apply a ruling
 ```
 
-The sixteen MCP tools: `remember_fact`, `attest_fact`, `current_fact`, `fact_at`, `timeline`, `subject_brief`, `record_decision`, `record_outcome`, `add_alias`, `why`, `recall`, `list_subjects`, `fact_provenance`, `open_conflicts`, `memory_stats`, `version_info`.
+The nineteen MCP tools: `remember_fact`, `attest_fact`, `current_fact`, `fact_at`, `timeline`, `subject_brief`, `record_decision`, `record_outcome`, `add_alias`, `why`, `recall`, `list_subjects`, `fact_provenance`, `open_conflicts`, `record_rule_outcome`, `rule_health`, `challenge_rule`, `memory_stats`, `version_info`.
 
 `remember_fact` accepts `verification` (`verified` / `hypothesis` /
 `unmarked`, default `unmarked`); the CLI mirrors it as
@@ -216,7 +213,7 @@ stance explicitly (CLI: `attest FACT_ID --agent X --status disputed`). `recall` 
 
 ## Live memory map (local version)
 
-Run the local server, then open **http://127.0.0.1:8765/** in your browser: a live network of your memory — entities, decisions and values are nodes, facts and links are edges. The map updates in real time while any agent writes to memory (a new write pulses and appears in place), and clicking any node opens its story: its current facts, its timeline, the decisions it took part in, and who wrote what and when. Open conflicts are marked with a red ring. All of it is fully local — one page with no external dependencies, and the engine exposes the data via `GET /graph`.
+Run the local server, then open **http://127.0.0.1:8765/** in your browser: a live network of your memory — entities, decisions and values are nodes, facts and links are edges. The map updates in real time while any agent writes to memory (a new write pulses and appears in place), and clicking any node opens its story: its current facts, its timeline, the decisions it took part in, and who wrote what and when. Open conflicts are marked with a red ring. Entities are grouped by project: each namespace prefix (the text before the first `:` in an entity's name, e.g. `project-x:`) gets a labelled hub, and that project's entities settle around it, so each project reads as its own constellation as the map grows. All of it is fully local — one page with no external dependencies, and the engine exposes the data via `GET /graph`.
 
 ## Tests (they can genuinely fail)
 
@@ -247,6 +244,23 @@ Run the local server, then open **http://127.0.0.1:8765/** in your browser: a li
 
 ## Contributors
 
-- **Moutia Bouguerra (gwb-forge)** — HTTP token protection and owner-only purge (PR #9, Mirsad's first external contribution), discovery + namespace filter: agent IDs in `memory_stats`, `list_subjects`, and `recall(subject_prefix=...)` (PR #18), and JSON decision export (PR #19). Thank you!
+Four external contributors have merged work into MIRSAD so far:
+
+- **Moutia Bouguerra (gwb-forge)** — HTTP token protection and owner-only purge (PR #9, Mirsad's first external contribution), discovery + namespace filter: agent IDs in `memory_stats`, `list_subjects`, and `recall(subject_prefix=...)` (PR #18), JSON decision export (PR #19), owner-only conflict ruling with the two-current fix (PR #23), the quickstart/Termux HTTP fix (PR #24), `fact_at` via MCP and CLI (PR #25), the writer-claimed verification marker (PR #26), and attestations (PR #27). Thank you!
 - **Cristian Gîrlea** — compact recall + `fact_provenance` (PR #14) and grouped dependency updates (PR #15). Thank you!
 - **Shidori** — Windows launcher transport fix (PR #17). Thank you!
+- **Richard Watson (tradewithmeai)** — the live-map NaN fix (PR #28), the English viewer (PR #29), and the rule ledger: structured rule outcomes, `rule_health`, and `challenge_rule` (PR #30, schema v6; 19 tools on main, not yet released on PyPI). Thank you!
+
+## License and ownership
+
+Copyright © 2026 Koussay Mehdouani.
+
+You may use, copy, modify, and incorporate MIRSAD's code into other
+projects, and personal trial is expressly allowed — under two conditions
+only: (1) any use in another project must clearly credit **"MIRSAD by
+Koussay Mehdouani"** with a link to this repository, and keep the copyright
+and license notice; using the code without naming the author is prohibited.
+(2) You may not republish or rebrand MIRSAD itself under another name or
+present it as your own product. See [LICENSE](LICENSE) for the full terms.
+Earlier versions already released under the MIT License remain governed by
+that license for those copies only.

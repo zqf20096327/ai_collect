@@ -21,6 +21,12 @@ Weave lets you check the proposed recipient before dispatch and keep the
 mistake as a test. If you also run scripts with Weave, its Rust runtime can
 show the plan, ask your app for approval and run independent reads in parallel.
 
+**On `main` for production hosts:** [pre-execution governance](docs/governance.md)
+(plan-level policy for Rule / OPA / Cedar, HMAC approval receipts, crash-safe
+idempotent write ledger), optional [OpenTelemetry tracing](docs/observability.md)
+with privacy-first span attributes, and the security hardening from recent
+releases (sandbox budgets, MCP/WeaveTool redaction, supply-chain pins).
+
 | Start with | Try this | What you need |
 | --- | --- | --- |
 | A failing agent decision | [Fix a wrong recipient and download the test](https://atharvraotole.github.io/weave/regressions/) | A browser |
@@ -98,12 +104,14 @@ until the next package release.
 
 ## Quickstart
 
-Install [`weave-lang`](https://pypi.org/project/weave-lang/) in a fresh environment with
-standard CPython 3.9–3.14. For 3.14, [build from source](docs/reference.md#install)
-until the next release. The unrelated W&B package also imports as `weave`.
+Install [`weave-lang`](https://pypi.org/project/weave-lang/) in a fresh environment.
+Published **v1.3.0** wheels cover standard CPython **3.9–3.13**. CPython **3.14** is
+in the release matrix and works from a checkout build today; use
+[build from source](docs/reference.md#install) until a published wheel set includes it.
+The unrelated W&B package also imports as `weave`.
 
 ```bash
-python -m pip install weave-lang  # v1.3.0 wheels cover CPython 3.9–3.13
+python -m pip install weave-lang  # v1.3.0: CPython 3.9–3.13 wheels
 ```
 
 Paste this into Python. It works offline with the published 1.3.0 wheel.
@@ -228,18 +236,24 @@ the model sees them. Skip it when each step waits for a person, or when a small 
 ## How it compares
 
 Letting the model write code instead of one JSON call at a time is not new, and Weave builds on that work.
-What's different is where the code runs and what you know before it does.
+What's different is where the code runs and what you know **before** any side effect runs.
 
-| | the model writes | runs where | parallel calls | planning and approval |
+| | the model writes | runs where | parallel calls | planning, policy, and replay |
 |---|---|---|---|---|
 | Native function calling | one JSON call per tool | your app | several per turn if the model asks | this round's calls, one round at a time |
 | [LLMCompiler](https://arxiv.org/abs/2312.04511) | a DAG of calls | your app | yes, from the DAG | the DAG (no loops or branches) |
 | [CodeAct](https://arxiv.org/abs/2402.01030), [smolagents](https://github.com/huggingface/smolagents) | full Python | a Python executor or a sandbox | if the code does it | the code; bad tool calls fail at run time |
 | [Anthropic programmatic tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) | Python | Anthropic's code execution container | if the code uses async | the code |
 | [OpenAI programmatic tool calling](https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling) | JavaScript | OpenAI's hosted V8 | if the code uses promises | their docs suggest direct calls for writes and support MCP approval during execution |
-| [Cloudflare Code Mode](https://developers.cloudflare.com/agents/tools/codemode/how-it-works/) | TypeScript | isolated executor | if the code uses promises | its runtime supports action approvals and replay |
+| [Cloudflare Code Mode](https://developers.cloudflare.com/agents/tools/codemode/how-it-works/) | TypeScript | isolated executor | if the code uses promises | **runtime** pause / approval and replay of the executor; not a static pre-execution plan of every call and write |
+| [λ-Tool](https://github.com/matchcase/lambda-tool) | an effect-typed IR | your interpreter | if the IR schedules it | compile-time effect / Result / linearity checks; no plan-hash receipts or crash-safe write ledger |
 | [Pydantic AI Code Mode](https://pydantic.dev/docs/ai/harness/code-mode/) | Python | Monty sandbox | explicit in the script | tools requiring approval stay native |
-| **Weave** | a Python subset | a Rust runtime in your process | automatic, from data flow and declared effects | tool names, arguments, schemas and declared result keys checked, plus a plan of possible calls and writes you can approve |
+| **Weave** | a Python subset | a Rust runtime in your process | automatic, from data flow and declared effects | **static pre-execution plan** (calls, effects, writes) + [plan-level policy / HMAC receipts / idempotent ledger](docs/governance.md) + optional [OpenTelemetry](docs/observability.md); tool names, arguments, schemas and declared result keys checked before run |
+
+Weave’s moat is that combination: a **static plan before any tool runs**, host policy and
+cryptographic approval receipts bound to that plan hash, a crash-safe write ledger for
+idempotent replay, and privacy-first tracing — not only runtime pause/replay (Code Mode) or
+effect typing alone (λ-Tool).
 
 When to pick something else: the hosted options need no runtime on your side, and full Python can import
 libraries, which Weave's subset can't. And if a small model has to think after every single result, plain
@@ -253,9 +267,10 @@ pip install weave-lang
 # or from source (needs Rust):  pip install "git+https://github.com/AtharvRaotole/weave@v1.3.0"
 ```
 
-The package is `weave-lang` (import `weave`). The next wheel set covers standard
-CPython 3.9–3.14 on Linux, macOS and Windows. For 3.14 today, run
-`python -m pip install .` from the checkout with Rust installed.
+The package is `weave-lang` (import `weave`). Published v1.3.0 wheels cover
+standard CPython 3.9–3.13 on Linux, macOS and Windows. CPython 3.14 is supported
+from source (`python -m pip install .` with Rust installed) and in the release
+wheel matrix; install from a checkout until PyPI ships those wheels.
 More options: [getting started](https://github.com/AtharvRaotole/weave/blob/main/docs/getting-started.md).
 
 ## Connect an OpenAI model
@@ -308,12 +323,18 @@ stops when a proposed write is still ambiguous. See the
 | LangChain / LangGraph | `tool.langchain_tool()` |
 | Pydantic AI, Google ADK, MCP Python SDK | [Register one typed function](docs/bridge.md) with preview or execution selected by the host. Available from source. |
 | Claude Desktop, Cursor, VS Code, Claude Code | [Install the separate `weave-mcp` binary](https://github.com/AtharvRaotole/weave/blob/main/docs/getting-started.md#recipe-3-an-mcp-client-through-weave-mcp) and configure your client |
-| Rust hosts, the `weave` CLI | [runtime reference](https://github.com/AtharvRaotole/weave/blob/main/docs/runtime.html), [CLI](https://github.com/AtharvRaotole/weave/blob/main/docs/cli.html) |
+| TypeScript / Node (Streamable HTTP) | Zero-dependency [`@weave-lang/sdk`](sdk/typescript) client for [`weave-mcp --http`](docs/mcp-http.md) and typed `plan.v1` (checkout install; not on npm yet) |
+| Rust hosts, the `weave` CLI | [runtime reference](https://github.com/AtharvRaotole/weave/blob/main/docs/runtime.html), [CLI governance guide](docs/cli.md), [CLI HTML](https://github.com/AtharvRaotole/weave/blob/main/docs/cli.html) |
 
 ## Learn more
 
 - [Getting started](https://github.com/AtharvRaotole/weave/blob/main/docs/getting-started.md): recipes for each stack, chat assistants, MCP servers.
+- [TypeScript SDK](sdk/typescript/README.md) and [Streamable HTTP transport](docs/mcp-http.md): typed `WeaveClient` for `weave-mcp --http` (MCP 2025-06-18), plan gates, and ApprovalReceipt helpers aligned with Rust/Python.
+- [Pre-execution governance](https://github.com/AtharvRaotole/weave/blob/main/docs/governance.md): plan-level Rule / OPA / Cedar policy, approval receipts, write ledger.
+- [Rust CLI (`docs/cli.md`)](docs/cli.md): `check` / `plan` / `gate` / `run` / `replay` / `trace` / `diff` / `audit` / `receipt sign|verify` / `policy check|digest`, `--tools-file`, stdin piping, SARIF 2.1.0 (`--format sarif` / `--sarif-out`), gate receipts (`--approval-receipt`, `--approval-secret-env`, `--receipt-max-ttl-secs`), CLI receipt mint/verify (`--secret-env`, `--plan-hash`, `--ttl-secs` / `--expires-at`), policy file `policy_digest` pinning (`--expected-digest`; distinct from receipt `--policy-id`), and the reusable [`action.yml`](action.yml) composite action.
+- [OpenTelemetry tracing](https://github.com/AtharvRaotole/weave/blob/main/docs/observability.md): optional spans, attributes, privacy guarantees.
 - [Running in production](https://github.com/AtharvRaotole/weave/blob/main/docs/production.md): guarantees with their tests, isolation, budgets, privacy.
+- [Deploying weave-mcp](docs/deployment.md) / [MCP HTTP](docs/mcp-http.md): `--http`, `--policy`, `--audit-log`, `--audit-fail-closed`, `--approval-secret-env`, `--receipt-max-ttl-secs`, `--receipt-ledger`, `--metrics`, `--shutdown-grace-secs`, `--rate-limit-rps` / `--rate-limit-burst`, built-in `--probe`, non-root Dockerfile, Kubernetes checklist.
 - [Benchmarks](https://github.com/AtharvRaotole/weave/blob/main/docs/benchmarks.md) and the [paper](https://github.com/AtharvRaotole/weave/blob/main/docs/paper/weave.md): every round, every loss, pre-registrations.
 - [Full reference](https://github.com/AtharvRaotole/weave/blob/main/docs/reference.md): the long-form guide. [Architecture](https://github.com/AtharvRaotole/weave/blob/main/docs/architecture.md), [roadmap](https://github.com/AtharvRaotole/weave/blob/main/ROADMAP.md),
   [contributing](https://github.com/AtharvRaotole/weave/blob/main/CONTRIBUTING.md), [security](https://github.com/AtharvRaotole/weave/blob/main/SECURITY.md), [citation](https://github.com/AtharvRaotole/weave/blob/main/CITATION.cff).

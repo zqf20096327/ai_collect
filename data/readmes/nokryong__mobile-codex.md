@@ -4,11 +4,15 @@
 
 Run Codex on Android, invite Claude or Gemini to the conversation, and review changes in the same project. The APK bundles the Codex app-server, Git, Python and Node.js. You can work directly on your device without a separate PC server or a Termux installation.
 
-**0.6.0** · ARM64 · Android 10+ · [nokryong](https://github.com/nokryong)
+**0.6.1** · ARM64 · Android 10+ · [nokryong](https://github.com/nokryong)
 
-[Download the APK](https://github.com/nokryong/mobile-codex/releases/latest) · [0.6.0 release notes](docs/releases/0.6.0.md#english) · [Builds](https://github.com/nokryong/mobile-codex/actions/workflows/android.yml) · [Report an issue](https://github.com/nokryong/mobile-codex/issues)
+[Download the APK](https://github.com/nokryong/mobile-codex/releases/latest) · [0.6.1 release notes](docs/releases/0.6.1.md#english) · [Builds](https://github.com/nokryong/mobile-codex/actions/workflows/android.yml) · [Report an issue](https://github.com/nokryong/mobile-codex/issues)
 
 > Mobile Codex is an independent client. OpenAI does not publish this app. Codex requests require internet access and a compatible account. File and command tools run on your device.
+
+## What’s new in 0.6.1
+
+Choose **Add project → Connect internal storage root** to work across folders in one project. When you delete an empty folder, the file tool checks that it is still empty at deletion time.
 
 ## What’s new in 0.6.0
 
@@ -30,7 +34,7 @@ This release also fixes an issue that could lose the end of a streaming reply wh
 ## Install and update
 
 1. Use an **ARM64 device running Android 10 or later** with an up-to-date Android System WebView. Open the [official release](https://github.com/nokryong/mobile-codex/releases/latest) and download the file ending in `-arm64.apk`.
-2. For a manual integrity check, download the matching `.apk.sha256` file. In the same folder, run `sha256sum -c mobile-codex-0.6.0-arm64.apk.sha256` or compare the output of `Get-FileHash .\mobile-codex-0.6.0-arm64.apk -Algorithm SHA256` with the published digest.
+2. For a manual integrity check, download the matching `.apk.sha256` file. In the same folder, run `sha256sum -c mobile-codex-0.6.1-arm64.apk.sha256` or compare the output of `Get-FileHash .\mobile-codex-0.6.1-arm64.apk -Algorithm SHA256` with the published digest.
 3. Open the APK and follow Android’s prompt. Android may ask you to allow installs from the app opening the APK. Keep device protections enabled. If Android blocks the file or reports a signature mismatch, verify the source and the installed build before proceeding.
 
 **Already installed?** Update over the existing app. Uninstalling removes internal chats, sign-in data and recovery copies. Starting with 0.5.2, the official source is checked on app open or resume at most once every six hours. Automatic downloads use unmetered Wi-Fi. Custom sources require a manual check. Open **Settings → Updates** to check, download, cancel, view release notes or begin installation. Android asks you to confirm installation.
@@ -41,6 +45,7 @@ The updater checks the package, version, SHA-256 and signing certificate. Old te
 
 1. Choose **Connect your ChatGPT account** and finish device sign-in in the browser. You can reopen saved chats offline.
 2. Start a **general chat** in the app-private Codex folder, or choose **Add project** and select a folder. Expand the project to see its chats. If access expires, reconnect the folder. Unlinking a project moves its chats to general history and leaves the folder intact.
+   - To organize folders across the phone, choose **Add project → Connect internal storage root**. If prompted, allow device file access, then select the option again and confirm. Agents may read or change personal files in shared storage. Android still protects private folders belonging to other apps.
 3. Choose a model, reasoning effort, file access and an approval mode. For shell access to shared device files, review **Settings → Tools → Allow device file access**. Grant only the access your task needs.
 4. Use **+** for attachments and agents, `@` for participants, files and apps, and `$` for skills. **Settings → General → Language** changes interface labels without translating your files or chat history.
 

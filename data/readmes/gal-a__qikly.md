@@ -86,6 +86,8 @@ qikly --tasks my_module.py       # 3. the run                      a cent or so
 
 1. **`--score` scores the tests you have** and names the planted faults they did not notice,
    each as a question. It finds your tests itself, or takes `--with-tests tests/`.
+   This score covers only the kinds of change qikly plants. It does not show that the
+   code is correct or that error paths are tested.
 2. **`--scaffold` drafts the spec** as a task file. With a key, a spec agent answers each
    question from your README, docs and docstrings, never your code, and marks what it could
    not decide as a TODO for you:
@@ -163,9 +165,10 @@ In VS Code: [Install qikly MCP](https://vscode.dev/redirect/mcp/install?name=qik
 **No qikly tool returns your acceptance criteria**, on success or on failure.
 [`docs/mcp.md`](https://github.com/gal-a/qikly/blob/main/docs/mcp.md) has the tools, other hosts and troubleshooting.
 
-`qikly --install-skill` copies a Skill into `.claude/skills/qikly` that tells your agent when qikly
-is the right move. [`docs/skill.md`](https://github.com/gal-a/qikly/blob/main/docs/skill.md) has what is in it, and
-[the hosts it has been seen to load in](https://github.com/gal-a/qikly/blob/main/docs/GUIDE.md#the-skill-where-it-has-been-seen-to-load).
+The qikly Skill tells your agent when and how to use qikly.
+[Install it from the marketplace in Codex or Claude Code](https://github.com/gal-a/qikly/blob/main/docs/skill.md#from-the-marketplace),
+or use [`qikly --install-skill` for a project-local copy](https://github.com/gal-a/qikly/blob/main/docs/skill.md#from-the-qikly-package).
+[Where the Skill has been seen to load](https://github.com/gal-a/qikly/blob/main/docs/GUIDE.md#the-skill-where-it-has-been-seen-to-load).
 
 ## The idea
 

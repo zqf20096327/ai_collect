@@ -104,7 +104,7 @@ and final review. You can [choose different models](#reviewers).
 | 19 | You or a verification agent | Download a CSV in production, check the timestamps and record evidence with `gh sheriff task verify`. Sheriff marks the task Verified and closes it. |
 
 For a task marked `Release only`, Sheriff verifies it automatically on release. For a live check, arrange for a
-person or a separate agent to exercise the feature. A healthy deployment alone cannot tell you whether the CSV
+person or a [separate verifier](#following-up-on-live-checks) to exercise the feature. A healthy deployment alone cannot tell you whether the CSV
 contains the right timestamps.
 
 ### How a pull request gets merged
@@ -129,8 +129,24 @@ or `.cursor/`. Draft pull requests and pull requests into other branches than th
 Each pull request gets 3 cheap and 3 smart reviews. After the cheap ones, the smart model reviews alone; after the smart
 ones, `Review` blocks until an admin, a maintainer or a login in `SHERIFF_UNLOCK_AUTHORS` (never the pull request's
 author) comments `/sheriff review`, which allows one more smart review. It runs on the next push, or at once with
-`gh workflow run sheriff.yml -f pr=<n> -f review=true`. A review counts once it starts, so cancelling or re-running it
-gives no free retry.
+`gh workflow run sheriff.yml -f pr=<n> -f review=true`. Sheriff counts a round when it reserves it, even if the
+job is later cancelled. Starting with v1.19.4, a second request for the same commit, merge base, plan and
+owner acceptance skips the reservation while the original workflow attempt is active. Check the run linked
+from the review before retrying.
+
+### When a model call fails
+
+Open the workflow run linked from the plan or the review in progress. For a failed review, look in
+the review job for the first or final pass. Sheriff reports the CLI exit status and any recognized
+provider or npm error code. A 401 points to authentication, a 403 to permissions and a 429 to a
+usage or rate limit. An exit code alone cannot tell you whether a credential expired. Sheriff keeps
+raw provider output out of the failure message because it can contain prompts and credentials.
+
+Sheriff replaces the progress comment with the plan or a failure note. A failed plan leaves
+the issue description alone. The model job can succeed by saving a failure record. In v1.15.4 and later the
+posting job fails if no plan was produced and no newer plan took its place. A pause before
+the model call consumes no failure round. With [individual billing](COLLABORATION.md#where-the-model-runs),
+ask the operator to check the receipt and reconcile provider usage before another attempt.
 
 ## Requirements
 
@@ -286,12 +302,23 @@ PNG, JPEG, GIF or WebP) are downloaded for the planner, which looks at them; the
 reads only the first form); never Decision issues or pull requests. An issue a person opens without an ID is renamed first, when it would be planned:
 `<WORDS>-<number>: <title>`: three title words (short words such as "a", "the" or "on" dropped, each word cut to 12
 characters) plus the issue number, so `Login page broken on mobile` (#57) becomes
-`LOGIN-PAGE-BROKEN-57: Login page broken on mobile`, and the start comment says so. Within a minute of opening it
-carries its ID and "Sheriff is writing plan v1". Issues opened by bots are not renamed.
+`LOGIN-PAGE-BROKEN-57: Login page broken on mobile`. Sheriff posts a progress comment when planning starts.
+Issues opened by bots are not renamed.
 
-**Who triggers planning.** A task issue opened by a bot, an admin, a maintainer or a login in `SHERIFF_ACK_AUTHORS` is
-planned at once; for anyone else's, one of them comments `/sheriff plan`. A planned issue is not planned again, and open
-issues are never planned in bulk. Only those trusted authors' comments reach the planner.
+**Title-only issues.** After posting the first plan, Sheriff fills an empty description with
+the opening paragraph of the plan's Problem section and a link to the original plan. It uses
+the issue title if the paragraph is missing, too long or contains unsafe markup. Sheriff
+checks the description again before writing and leaves existing text alone. Replans stay
+in the comments. The latest plan and its open questions still govern the work.
+
+**Who triggers planning.** Sheriff starts planning on issues opened by a bot, an admin, a maintainer or a login
+in `SHERIFF_ACK_AUTHORS`. For other authors, one of those trusted users comments `/sheriff plan`. Only trusted
+authors' comments reach the planner. Sheriff skips already planned issues and never plans open issues in bulk.
+
+With personal accounts, the author must also opt in. If the first plan pauses for account setup or consent,
+the task keeps its ID and appears in **Needs human** with instructions. Resolve the account issue or arrange
+[sponsorship](COLLABORATION.md#how-ownership-changes), then have a maintainer comment `/sheriff plan` on
+the same issue. The first successful plan clears the hold unless it asks a decision question.
 
 **The plan binds the pull request.** `Merge gate` stays pending ("needs a Sheriff plan on #N") until the task issue has
 a current plan, and the review checks the pull request against it: a different approach, files outside the plan or
@@ -387,6 +414,138 @@ only Sheriff's App can post.
 
 ## Recommended setup with T3 Code
 
+### Quiet personal workers
+
+For a repository with personal accounts, planning and task fields, use one local workflow per GitHub
+account and repository. Open the trusted checkout in T3 Code, enable **Settings → Labs → Workflows**,
+and configure your own GitHub CLI login and coding provider. Use the same host and T3 home for installation
+and execution. The installer checks repository access and the configured provider instance. Actual model access
+and quota can still fail when an agent starts.
+
+Run these commands in the repository on the host running T3. You need Git, Python 3, GitHub CLI,
+the T3 CLI and Sheriff v1.14.0 or later. Run `gh auth login` first if this host has no personal GitHub login.
+Use `gh extension upgrade sheriff` instead of the install command if the extension is already present.
+
+```sh
+gh extension install nick-the-dev/gh-sheriff
+gh api user --jq '[.login, .id]'
+t3 workflow list
+gh sheriff task status --mine --json
+gh sheriff workers install --login alex --dry-run
+gh sheriff workers install --login alex --observe
+# Pause any old workers and reconcile claims and open PRs before allowing writes.
+gh sheriff workers install --login alex --check 'make check' --only 42
+```
+
+Replace `alex` with the login you verified, `make check` with your test command and `42` with one task
+you have already accepted. A maintainer enrolls your numeric ID for planning and review separately.
+Run again without `--only` after the pilot. If you select a different provider, include `--model instance:model`
+even for observation and dry runs. Keep T3 running on the selected host.
+Supply every desired option each time. The check is an executable with arguments, run in the task worktree
+without a shell. Use a trusted wrapper if it needs multiple commands. Checks must work in a fresh checkout.
+To use Vaultwarden, include `--refs /absolute/path/to/worker.refs` on every installation. That file contains
+one `GH_TOKEN=vw://item-name` reference. Keep it outside the checkout. The workflow passes the writer
+credential to its GitHub operations only. Use separate accounts and a trusted machine. A worktree
+isolates changes but cannot sandbox an agent with access to your host.
+
+- The default is accepted tasks only. Adding `--accept-own --login alex` lets your first successful personal
+  claim accept your own unaccepted issues and their future AI costs. See [handoffs](COLLABORATION.md#whose-worker-picks-up-a-ready-task).
+- Each five-minute scan uses Sheriff's ready order and checks the owner, current plan, dependencies, labels,
+  claims and open PRs. Empty scans skip without an agent. The board mirrors task state.
+- The default coding route is `opencode:opencode-go/deepseek-v4.1-flash`. Override it with `--model instance:model`.
+  Tasks labeled `model:smart` wait unless you add `--smart` (Claude Opus 5.5) or `--smart instance:model`.
+  Start with one slot. `--slots` permits up to four total, three ordinary and one smart. Keep the default
+  permission mode unless you have explicitly approved a different T3 runtime for this checkout.
+- The workflow uses `.worktrees/<ID>` and `ai/<ID>`. It verifies ownership before paid work and publishing,
+  checks the tested tree, includes the agent’s task-specific verification in the new PR description,
+  and waits for feedback without a coding slot. Reports can quote a local test origin such as
+  `http://localhost:4173`. Sheriff displays it as `http[:]//localhost:4173`. It only posts replies to
+  comments it supplied to the agent and checked again before posting.
+  A person merges by default. It never authorizes someone else's
+  PR, unlocks review rounds or supplies release evidence. Reconcile an uncertain claim before retrying.
+- Click outside the terminal and press **Cmd+K** on macOS or **Ctrl+K** on Windows or Linux.
+  Choose **Open workflows** in the command palette. **All runs** shows steps and **Needs you** lists questions.
+  Use `t3 workflow list --status skipped` to see idle scans and `t3 workflow show RUN_ID` to inspect one.
+  If a task waits, check the selected GitHub login, acceptance, plan, dependencies, labels, existing claim,
+  branch and PR. A model approval can also wait in the agent step. Resolve the cause before resuming.
+  A closed PR ends the run. A reopened issue or handoff requires inspection before starting again.
+- Reinstall with `--observe` to stop new writes and starts. Cancel or drain active runs, keep edits, and check
+  claims, branches and PRs before restoring a prior schedule. An in-flight operation may finish. Archive an
+  older definition outside the workflow directory only after draining it. Reinstalling the same definition
+  preserves the worker ID and existing runs.
+
+#### Optional branch updates
+
+Starting with v1.17.0, a contributor can let their personal T3 worker bring a stale PR up to date.
+Install Git 2.38 or newer. The repository needs the strict checks described below. Each contributor
+chooses independently. Repeat your other options and remove `--dry-run` to enable it.
+
+```sh
+gh sheriff workers install --login alex --check 'make check' --auto-update --dry-run
+```
+
+Only new tasks started with this option qualify. Sheriff checks your login, active claim, acceptance,
+plan, PR author, branch and clean worktree again before asking GitHub to merge the current default
+branch into that exact PR head. A handoff, fork, draft, pending auto-merge request or outside edit
+requires supervision. It never updates an existing PR just because you installed the worker.
+
+Sheriff verifies the resulting parents and tree before advancing the local branch. CI and Sheriff review
+run again on the new commit under the existing account and review limits. An unchanged patch still has
+a different base, so an earlier verdict cannot authorize it. After two automatic updates or a conflict,
+check **Needs you** in T3. Inspect both branches and any pending writes before retrying or taking over.
+Reinstall without `--auto-update` to turn it off. This option grants no merge authority.
+
+When upgrading an older workflow, drain runs and move its generated `.ts` file out of `~/.t3/workflows`
+(or your configured workflow directory) before reinstalling. Keep the matching Sheriff data directory
+so the worker retains its identity.
+
+#### Optional automatic documentation merges
+
+Sheriff v1.15.0 or later offers two separate choices. First, the maintainer enables strict freshness
+for every PR to the default branch. This can require another build and review after a teammate merges.
+Use the name of a real GitHub Actions job that runs on every PR, as displayed in the checks list.
+If that job is already required and pinned to GitHub Actions, omit its name after `--strict-checks`.
+
+```sh
+# New repository with personal planning, review and task tracking
+gh sheriff install --personal --strict-checks "Tests"
+# Or an existing installation
+gh sheriff update --strict-checks "Tests" --dry-run
+gh sheriff update --strict-checks "Tests"
+```
+
+Complete personal account onboarding before the final install. An update that needs workflow file changes
+also needs the [accepted update task](#updates). Future updates retain strict checks. The option never
+enables a worker on another person's machine.
+
+Second, after a supervised pilot, each contributor can choose GitHub native auto-merge for new documentation
+tasks. Repeat your other worker options. Preview first, then repeat without `--dry-run`.
+
+```sh
+gh sheriff workers install --login alex --check 'make check' --auto-merge-docs --dry-run
+```
+
+The worker checks the effective rules at install and merge time. It requires strict freshness, resolved
+conversations, at least one pinned GitHub Actions job, both pinned Sheriff checks, squash merging,
+auto-merge and no writer bypass. All required CI jobs must pass. The plan, claim, accepted owner,
+PR author, reviewed head and base are checked again before the merge.
+
+Only the worker owner's own P2 or P3 issues marked **Release only** qualify, on the ordinary model route.
+The entire diff must add or edit ordinary non-executable Markdown files in `docs/` or the root `README.md`.
+Use letters, numbers, underscores and hyphens for names. Agent instructions, deletions, renames, code,
+live checks and handoffs stay manual. Without `--auto-update`, a stale branch needs a supervised update.
+Before requesting a merge, the worker can yield to code PRs on the same base for up to three five-minute
+waits per documentation PR. It considers the first 30 open PRs, looking for a clean PR, a successful
+review or an auto-merge request. This courtesy delay gives code a chance to land first. It never blocks
+another writer and all normal checks still apply after the wait.
+The worker requests `gh pr merge --auto --squash --match-head-commit` only once GitHub reports the reviewed
+PR clean. If GitHub queues it instead, the worker tries to cancel its own pending request and stops for
+inspection. Check GitHub after interrupted writes. Reinstall without `--auto-merge-docs` to revoke future
+requests. Inspect any in-flight merge before changing ownership. Production verification is a
+[separate step](#following-up-on-live-checks).
+
+### Scheduled prompt for shared workers
+
 Start with one scheduled worker on a machine you keep online. T3 Code starts the coding agent. Sheriff runs planning
 and review in GitHub Actions. You can also give the prompt below to a coding agent by hand.
 
@@ -464,7 +623,10 @@ to let Opus consult [Fable 5.2](https://code.claude.com/docs/en/advisor) when ne
 [Individual accounts](COLLABORATION.md#runner-setup) must opt in separately for each stage.
 Consultations use the same Claude account and can consume usage credits depending on its plan.
 Sheriff includes both models in the stage totals. The usage record includes `fable_input` when
-Claude Code reports Fable usage.
+Claude Code reports Fable usage. If Claude Code refuses to start because the advisor needs usage
+credits, Sheriff starts the same Opus model without the advisor and says so in the plan or review.
+This only happens before a model response. No other error triggers this fallback. The next job
+checks advisor availability again. Changing a token alone does not grant access to usage credits.
 
 Not supported yet: Anthropic API keys, OpenAI or Codex.
 
@@ -476,9 +638,9 @@ cost, and exits with an error when the share of tokens without cache reads is ab
 
 | Command | Description |
 |---|---|
-| `gh sheriff install` | Set up a repository. Flags: `--repo`, `--issue NUMBER`, `--personal` or `--shared`, `--first-pass`, `--review-model`, `--plan on\|off`, `--merges serial\|bundle`, `--no-work-state`, `--project-name`, `--no-files`, `--no-browser`, `--dry-run`, `--new-key` (store a fresh App key), `--rotate-secrets` (replace reviewer keys), `--updates auto\|pinned`, `--yes` |
+| `gh sheriff install` | Set up a repository. Flags: `--repo`, `--strict-checks [CI_JOB]`, `--issue NUMBER`, `--personal` or `--shared`, `--first-pass`, `--review-model`, `--plan on\|off`, `--merges serial\|bundle`, `--no-work-state`, `--project-name`, `--no-files`, `--no-browser`, `--dry-run`, `--new-key` (store a fresh App key), `--rotate-secrets` (replace reviewer keys), `--updates auto\|pinned`, `--yes` |
 | `gh sheriff avatar` | Set the installed App's icon across its repositories. Use `--repo owner/name` to select the App or `--no-browser` to print the setup links. |
-| `gh sheriff update` | Bring an existing install to this release, keeping every setting you chose. Flags: `--repo`, `--issue NUMBER`, `--dry-run`, `--work-state on\|off`, `--project-name` |
+| `gh sheriff update` | Bring an existing install to this release, keeping every setting you chose. Flags: `--repo`, `--strict-checks [CI_JOB]`, `--issue NUMBER`, `--dry-run`, `--work-state on\|off`, `--project-name` |
 | `gh sheriff doctor` | Check the setup and print what to fix. Flags: `--repo`, `--no-work-state`, `--project-name` |
 | `gh sheriff models` | Choose the cheap and the smart reviewer. Flags: `--repo`, `--first-pass`, `--review-model`, `--rotate-secrets` |
 | `gh sheriff account add` | [Register a collaborator](COLLABORATION.md#runner-setup) in the trusted runner's repository map using numeric IDs and vault item references |
@@ -487,12 +649,12 @@ cost, and exits with an error when the share of tokens without cache reads is ab
 | `gh sheriff task new "<title>"` | Create a task issue at Stage Candidate and add it to the board. Flags: `--id`, `--type`, `--verify` (default Live check), `--body-file`, `--project`, `--blocked-by <ID>` and `--blocks <ID>` (repeatable) |
 | `gh sheriff task show <ID>` | Print one task as JSON, with the same fields as `status --json` |
 | `gh sheriff task set <ID>` | Set fields Sheriff can't infer: `--stage Parked`, `--next "..."`, `--verify` |
-| `gh sheriff task verify <ID> --evidence-file F` | Record what was checked in production; sets Verified and closes the issue. Work without a pull request can be verified once its Stage is Released |
+| `gh sheriff task verify <ID> --evidence-file F` | Record production evidence for a release or a completed manual check with no pull request. Accepts an issue number even without a task ID |
 | `gh sheriff task ask <ID> --question "..."` | Ask a person: labels the issue `sheriff:needs-person`, @mentions and assigns them; the task leaves `ready` until `--clear`. Flags: `--to <login>` (repeatable; default `SHERIFF_DECIDERS`), `--clear` |
 | `gh sheriff task drop <ID> --reason "..."` | Close a task as not planned with the reason as a comment, and release its claim |
 | `gh sheriff task claim <ID>` | Record who works on a task before the work starts; exits 1 if someone else holds it. Flags: `--by` (default `SHERIFF_AGENT`, else your gh login) |
 | `gh sheriff task release <ID>` | Clear a task's claim. Flags: `--by`, `--force` (someone else's claim) |
-| `gh sheriff task status` | List open tasks by stage, ready and blocked tasks, and comments waiting for a reply (`--json` for agents) |
+| `gh sheriff task status` | List open tasks, closed tasks awaiting deployment or verification, ready and blocked tasks, and comments waiting for a reply (`--json` for agents) |
 | `gh sheriff task sync [--apply]` | Move each task's `Stage` from pull request and release facts, which CI runs (a dry run without `--apply`; `--task`, `--pages`) |
 | `gh sheriff task board-status [--apply]` | Mirror this repository’s issue stages. Preview by default. Use `--project` to select the board, `--enroll-since <UTC timestamp>` to add missing issues and repeat `--issue <number>` to limit the scan. |
 | `gh sheriff task reply <ID> --body-file F` | Reply to a person's comment on an issue |
@@ -543,6 +705,8 @@ use your default branch for `--ref`):
 
 A comment from a person blocks `Merge gate` until an agent replies: a bot or a login in `SHERIFF_ACK_AUTHORS`, with
 `<!-- sheriff-ack -->` as the reply's last line.
+With personal accounts and planning enabled, eligible owners can instead [answer one comment revision](COLLABORATION.md#how-ownership-changes).
+When the gate fails while a review is still running, its description identifies the blocking condition first.
 
 ## Runners and Actions minutes
 
@@ -565,7 +729,10 @@ request branch cannot read them on any runner.
 ## Tracking work with Issues and Projects
 
 Each task is an issue whose title starts with an ID, like `LOGIN-FIX: fix the login page`. A pull request belongs to the
-task when its title ends with `(LOGIN-FIX)` or its branch is named like `ai/LOGIN-FIX`.
+task when its title ends with `(LOGIN-FIX)` or its branch is named like `ai/LOGIN-FIX`. For completed
+issues, Sheriff also reads the pull request that actually closed the issue on GitHub. A merge from
+the same repository into its default branch can recover a missing task ID or Stage. The release
+checks still apply, and a missing verification method defaults to **Live check**.
 
 Sheriff stores the task state in four issue fields, which also appear as board columns:
 
@@ -591,10 +758,21 @@ Stages only move forward, with three exceptions: a Parked task moves to In progr
 don't advance it), abandoned work returns to Candidate (above), and Verified without recorded evidence moves back on the
 next sync, which reopens a closed issue. That audit covers open issues and issues closed after
 `SHERIFF_WORK_STATE_SINCE`, which `install` or `update --work-state on` sets when it turns work state on, so history from before Sheriff tracked the
-work is left alone; `gh sheriff doctor` and `gh sheriff task sync` (a dry run) say how many tasks the next sync would set
-back. `task verify` works only from Released, and `task set` can't set Verified. `task verify` looks for the task's
-merge among recent pull requests and by searching for its ID; work that no pull request names at all (a setting changed
-by hand) records its evidence without a commit. The sync also runs when an issue is opened or retitled. Pull requests from forks are ignored.
+work is left alone. `gh sheriff doctor` and `gh sheriff task sync` (a dry run) show pending corrections.
+The sync also runs when an issue is opened or retitled. Pull requests from forks are ignored.
+
+**Finishing a manual check.** For work performed directly in production, such as testing an integration,
+close the issue as completed and record the URL, expected result and observations with
+`gh sheriff task verify 42 --evidence-file evidence.txt`. A completed issue without a pull request can
+take evidence from Candidate, In progress or an empty Stage. Sheriff records the evidence without a
+commit. Work with a pull request must reach Released first. `task set` cannot set Verified.
+
+**Finding missed checks.** `gh sheriff task status --json` lists recent early closures in `pending_checks`
+outside the coding queue. The list covers the last 200 updated closed issues within the work-state
+audit period. For older issues use the board and increase `gh sheriff task sync --pages N` if needed.
+To inspect a particular closing merge, run `gh sheriff task sync --task 42` and review the result before
+adding `--apply`. Use the issue number when the title has no task ID. A closed issue alone never proves
+that a live check succeeded.
 
 The board is `<repo> work` unless `SHERIFF_PROJECT` names another. On organization repositories with work state on,
 Sheriff adds new issues even without a task ID or labels. Once an issue has a `Stage`, Sheriff copies it to the board’s
@@ -620,7 +798,58 @@ Run `gh sheriff task board-status --enroll-since "$(gh variable get SHERIFF_WORK
 repair with your Projects login. Add `--apply` to write it. For personal repositories, enable GitHub’s Auto-add in
 the project’s workflow settings and run the command with your own login because Apps cannot write user-owned projects.
 
-Board views: Needs human, Blocked, Ready, In flight, Awaiting verification, All open by stage.
+On a new project Sheriff creates **All open by stage** first, followed by **All issues** (unfiltered),
+Needs human, Blocked, Ready, In flight and Awaiting verification. Once GitHub confirms all seven views,
+Sheriff removes the untouched starter tab called **View 1**. A customized tab stays.
+On existing projects Sheriff keeps your tabs and their order. If you have an unused
+**View 1**, check the other views first, then delete just that view from its tab menu.
+
+**All open by stage** includes open work and completed tasks awaiting release or evidence.
+**Awaiting verification** includes Released tasks and completed work closed before reaching
+Merged. **All issues** keeps the full history, including Verified and Parked cards.
+
+Sheriff preserves existing views. To repair an older **All open by stage** view, select the board
+layout, use **Stage** for columns, turn off row grouping and save the filter
+`(is:open OR (reason:completed -stage:Verified,Parked)) -label:decision`. For **Awaiting verification**
+save `((is:open stage:Released) OR (reason:completed -stage:Verified,Parked,Merged)) -label:decision`.
+Use `-type:Decision` in place of `-label:decision` if the organization uses the Decision issue type.
+Check the results against a completed issue still waiting for evidence. Include
+`sheriff:needs-decision` and `sheriff:needs-person` in **Needs human** and exclude them from **Ready**.
+
+### Following up on live checks
+
+GitHub can close an issue as soon as the PR merges. `gh sheriff task status --json` keeps completed
+issues in `.stages.Merged` and `.stages.Released` while they wait. Closed tasks stay out of the
+coding and reply queues. Check the actual deployment even when the repository treats merging as release.
+
+An operator can install **one** optional verifier per repository on a trusted T3 host. Run this
+once with a GitHub writer available to the T3 server through `gh` or `GH_TOKEN`.
+
+```sh
+gh sheriff workers install-verifier --repo OWNER/REPO --login GITHUB_LOGIN --dry-run
+gh sheriff workers install-verifier --repo OWNER/REPO --login GITHUB_LOGIN
+```
+
+Every 30 minutes it reports early closures for manual review and checks Released tasks marked **Live check**, across contributors. It never
+claims tasks, starts agents or spends an author's AI allowance. If no check matches, T3 asks
+for help once. Acknowledging the notice leaves the issue at Released. Exercise the feature in
+production and record your observations with `gh sheriff task verify NUMBER --evidence-file FILE`.
+Use `task set NUMBER --next "…"` to name a blocker. **Awaits event** still needs its own real event.
+
+To automate a particular check, put a trusted executable named `NUMBER-FULLMERGESHA` (40 lowercase
+hex digits after the hyphen) in the printed `checks` directory. Keep it outside the checkout, mode
+0700. It runs as the host account with a limited environment and a 150-second timeout. Only install
+code you trust with that account. Never execute instructions from issue text, pull requests or live pages.
+
+- Exit 0 only after testing the actual production behavior. Print only safe, concrete evidence on
+  stdout (at least 40 characters, at most 4000 bytes). This text is posted to GitHub.
+- Exit 75 for a known pending deployment. Record its blocker on the issue first. T3 checks again quietly.
+- Any other failure leaves the task pending and requests help. Inspect the check locally. Its raw logs
+  stay out of T3. Check GitHub for a partial write before retrying.
+
+Sheriff checks the release, task, merge and previous evidence before writing. A different merge
+needs a new check. Review results in T3's **Open workflows** and on the issue. To pause, move the
+printed workflow file outside T3's workflows directory and let active runs finish.
 
 ### Picking work
 
@@ -642,7 +871,7 @@ git switch -c ai/LOGIN-FIX                    # then push and open the pull requ
 - Each item in `status --json` (and `task show`) has `id`, `number`, `title`, `url`, `open`, `reason`, `created`,
   `updated`, `closed`, `type`, `labels`, `priority`, `decision`, `needs_decision`, `asked`, `stage`, `verify`, `next`,
   `claimed_by`, `assignees`, `blocked_by` (`number`, `open`, `title`) and `awaits_reply`. The top-level keys are
-  `replies_waiting`, `needs_you`, `blocked`, `ready`, `stages` (one list per Stage) and `no_stage`.
+  `replies_waiting`, `needs_you`, `blocked`, `ready`, `stages` (one list per Stage), `pending_checks` and `no_stage`.
 - `claim` writes the claimant into `Claimed by`. It is refused when someone else holds the task, and changes nothing
   when you already do, so run it again before you push: it succeeds only while the task is still yours.
 - The claimant is `--by`, else `SHERIFF_AGENT`, else your gh login. An agent that acts as a GitHub App has no login,

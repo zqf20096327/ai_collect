@@ -48,7 +48,7 @@ Three ways to connect, side by side:
 |---|---|---|
 | **ChatGPT** | ChatGPT on the web (developer mode) | OpenAI's Secure MCP Tunnel. The phone polls OpenAI over HTTPS; no port is opened and no public address is needed. |
 | **Local MCP** | Agents on the same device, or on a computer over `adb forward` | Streamable HTTP on `127.0.0.1:8765/mcp` (root edition: port 8766) with a bearer token. |
-| **Remote access** (root edition) | Gemini and other agents that connect to an HTTPS address with OAuth | Your own tunnel (for example Cloudflare Tunnel) to the local MCP port. Each agent is approved once with a PIN and gets its own revocable token. |
+| **Remote connection** | Gemini and other agents that connect to an HTTPS address with OAuth | Built-in Tailscale (**Public Funnel** for an automatic `https://<device>.<tailnet>.ts.net/mcp` address without a custom domain, or **Tailnet only**), or your own HTTPS tunnel (such as Cloudflare Tunnel). Each agent is approved once with a PIN (OAuth 2.1) and gets its own revocable token. |
 ## What an agent can do
 
 | Tool | What it covers |
@@ -119,7 +119,7 @@ on port 8766.
 | Screen observe / tap / type | Accessibility service | Observe/tap; typing uses Accessibility | ✓ |
 | Screen capture | Screen-capture consent | ✓ | ✓ |
 | Notifications | Notification access | Notification access | ✓ |
-| Shell commands | App identity | App and shell identity | Root identity |
+| Shell commands | App identity | App and shell identity (or root if Shizuku runs as root) | Root identity |
 | Network capture / injection | — | — | ✓ |
 | Stays alive in the background | Battery and autostart settings | Kept alive until the next reboot | Runs on its own, restored after reboot |
 
@@ -128,8 +128,8 @@ opens the right system page, and tells you when something is already covered by 
 
 ## Requirements
 
-- Android 13 to 17 on an **arm64-v8a** device. The DroidBridge app also ships **x86_64**
-  libraries, so it runs on x86_64 emulators; the root edition is arm64-v8a only.
+- Android 13 to 17 on an **arm64-v8a** device, or **x86_64** via the dedicated `x86_64` APK for
+  emulators and ChromeOS. The root edition is arm64-v8a only.
 - For ChatGPT: a plan with web developer mode (Plus or higher), a Secure MCP Tunnel and a Runtime
   API key from the OpenAI platform.
 - Optional: [Shizuku](https://shizuku.rikka.app/), [Magisk](https://github.com/topjohnwu/Magisk),
@@ -140,10 +140,9 @@ opens the right system page, and tells you when something is already covered by 
 
 **DroidBridge**
 
-1. Download `droidbridge-<version>-arm64-v8a.apk` from the
-   [latest release](https://github.com/zephyr7030/DroidBridge/releases/latest) (tag `apk-v<version>`)
-   and install it. The name is historical: this one APK carries both the arm64-v8a and the x86_64
-   libraries.
+1. From the [latest release](https://github.com/zephyr7030/DroidBridge/releases/latest)
+   (tag `apk-v<version>`), download `droidbridge-<version>-arm64-v8a.apk` for ARM64 phones, or
+   `droidbridge-<version>-x86_64.apk` for x86_64 devices and emulators, and install it.
 2. Open DroidBridge. The first-run guide asks which agent you use and walks through permissions.
 
 The release ships a `SHA256SUMS.txt` and a signed `release.json`; the app's **Updates** page uses
@@ -162,7 +161,7 @@ Module updates are offered by your root manager.
 
 1. On [platform.openai.com](https://platform.openai.com/settings/organization/tunnels) create a
    Secure MCP Tunnel, and an [API key](https://platform.openai.com/api-keys) allowed to use it.
-2. In DroidBridge open **Agent connection → ChatGPT connection**, paste the Tunnel ID and the key,
+2. In DroidBridge open **Agent connection → ChatGPT official tunnel**, paste the Tunnel ID and the key,
    and turn the tunnel on. The key is never shown again: DroidBridge encrypts it with the Android
    Keystore, and the root edition keeps it readable by root only.
 3. On a computer browser, turn on **Developer mode** in [ChatGPT security settings](https://chatgpt.com/settings/security)
@@ -171,18 +170,37 @@ Module updates are offered by your root manager.
    The app page has links to both.
 4. Ask ChatGPT to use DroidBridge. The first call shows up in the app.
 
-## Connect Gemini or another remote agent (root edition)
+## Connect Gemini or another remote agent
 
-1. Put the phone behind your own HTTPS address, for example with a
-   [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/)
-   on a domain you own. Point its service at `http://127.0.0.1:8766` and leave the Host header
-   unchanged.
-2. Turn on **Local MCP**, then open **Agent connection → Remote access**, enter the address
-   (such as `https://phone.example.com`) and a PIN of 6 to 64 characters, and save.
-3. In your agent add a connector with the **connector address** shown on that page
-   (`https://phone.example.com/mcp`). It opens an authorization page on your address: enter the PIN.
-4. Approved agents are listed on the page with their last call, and each can be revoked there.
-   Five wrong PINs lock authorization for 15 minutes.
+Remote access works in both **DroidBridge** and the **root edition**, and does not require turning
+on **Local MCP**.
+
+**Option A — Built-in Tailscale (recommended, no custom domain or Tailscale app needed):**
+
+1. Open **Agent connection → Remote connection** and choose **Tailscale Funnel (public HTTPS)** for
+   cloud agents such as Gemini or Antigravity, or **Tailnet only** for agents on your own Tailscale
+   network. It runs in userspace and does not occupy Android's VPN slot.
+2. Save and sign in with your Tailscale account (and enable Funnel once if prompted).
+3. Copy the **connector address** (`https://<device>.<tailnet>.ts.net/mcp`) into your agent, then
+   tap **Pair new agent** on the phone to get a one-time 6-digit pairing code (valid for 10
+   minutes) and enter it on the authorization page.
+
+Funnel traffic reaches the phone through Tailscale's relay servers. Where the phone cannot reach
+them quickly, for example from mainland China, where we measured 3 to 19 seconds per TLS handshake
+through the Tokyo relay, an agent may stay "connecting" for minutes or time out. In that case use
+Option B with a tunnel that is fast from your network.
+
+**Option B — Custom external tunnel (for example Cloudflare Tunnel):**
+
+1. Put the phone behind your own HTTPS address on a domain you own. Point its service at
+   `http://127.0.0.1:8765` (root edition: `8766`) and leave the `Host` header unchanged.
+2. Open **Agent connection → Remote connection**, choose **Custom external tunnel**, enter your public
+   HTTPS address (such as `https://phone.example.com`), and save.
+3. Add the **connector address** (`https://phone.example.com/mcp`) in your agent, tap **Pair new
+   agent** on the phone, and enter the one-time 6-digit pairing code on the authorization page.
+
+Approved agents are listed on the page with their last call, and each can be revoked there. Each
+pairing code is single-use, expires after 10 minutes, and is invalidated after five wrong attempts.
 
 ## Connect a local agent
 
@@ -228,10 +246,11 @@ To set it up by hand instead, copy the token and:
   permission layer to misconfigure. Only connect agents you trust with that access.
 - The ChatGPT tunnel speaks only to `api.openai.com` over TLS with a pinned WebPKI root store.
 - The local MCP endpoint listens on loopback only and requires its bearer token.
-- Remote access (root edition) serves only the address you configure. The local token is never
-  accepted there; agents get their own tokens after you enter the PIN, and only hashes of the PIN
-  and the tokens are stored. Access tokens last one hour and refresh tokens 30 days; a refresh
-  token used twice revokes the agent.
+- Remote access serves only the address you configure (or your assigned Tailscale hostname when
+  using built-in Tailscale, which runs in userspace without taking Android's VPN slot). The local
+  token is never accepted there; new agents require an on-demand 10-minute single-use 6-digit
+  pairing code generated on the device, and only hashes of the issued tokens are stored. Access
+  tokens last one hour and refresh tokens 30 days; a refresh token used twice revokes the agent.
 - Text that the system `input` command cannot type (for example Chinese or emoji) is pasted
   through the clipboard: the clip is marked sensitive and your previous clipboard is restored.
 
@@ -239,8 +258,8 @@ Please report vulnerabilities privately as described in [SECURITY.md](SECURITY.m
 
 ## Build from source
 
-Building needs the pinned toolchain (JDK 17, Android SDK 37, NDK 29, Rust 1.98) and is currently
-scripted for Windows with PowerShell 7:
+Building needs the pinned toolchain (JDK 17, Android SDK 37, NDK 29, Rust 1.98, Go 1.27.5) and is
+currently scripted for Windows with PowerShell 7:
 
 ```bash
 ./gradlew :standalone:assembleDebug :root-frontend:assembleDebugMagiskModule
@@ -270,4 +289,4 @@ DroidBridge is licensed under the [Apache License 2.0](LICENSE). Third-party com
 licenses are listed in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
 
 DroidBridge is an independent project and is not affiliated with or endorsed by OpenAI, Anthropic,
-Google, Magisk or Shizuku. Product names are trademarks of their respective owners.
+Google, Tailscale, Magisk or Shizuku. Product names are trademarks of their respective owners.

@@ -12,6 +12,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078d6?style=flat-square&logo=windows11)](https://github.com/pumu21600-boop/Pawch-Agent/releases)
 [![Backend](https://img.shields.io/badge/Backend-Rust%20%2B%20axum-dea584?style=flat-square&logo=rust)](https://www.rust-lang.org/)
 [![Frontend](https://img.shields.io/badge/Frontend-Svelte%20%2B%20Tauri-ff3e00?style=flat-square&logo=svelte)](https://tauri.app/)
+[![Website](https://img.shields.io/badge/Website-pawchagent.top-0078d6?style=flat-square&logo=googlechrome&logoColor=white)](https://pawchagent.top)
 
 [下载安装包](https://github.com/pumu21600-boop/Pawch-Agent/releases) · [快速开始](#快速开始) · [核心能力](#核心能力) · [扩展生态](#扩展生态) · [安全模型](#安全模型)
 
@@ -23,12 +24,15 @@
 
 **Pawch Agent 是一个装在 Windows 本机的桌面级 Agent**：Rust（axum）服务 + Svelte 前端 + Tauri 桌面壳。会话、记忆、日志、用量台账全落本机；模型接你自己的渠道，Key 经 DPAPI 加密，不进日志、不进沙箱。
 
+> 轻量化常驻：Rust 后端与桌面壳独占内存仅约 16 MB，托盘后台自动切换 WebView2 低内存模式并配合会话/预览 LRU 缓存上限，整套活动常驻约 160 MB。
+
 ---
 
 ## 核心能力
 
 ### 执行与上下文
 
+- 模型接入支持 OpenAI / Anthropic / Responses / **GoogleGemini** 原生协议，支持**多 Key 密钥池**快速切换与粘性缓存
 - 单轮并行工具默认 **8 路并发上限**（子代理派发豁免），同路径写操作自动排队防冲突；冲突时模型会收到原因并重新决策
 - 支持**会话级隔离**：工作区、终端、右侧边栏面板、浏览器标签页与记忆按对话独立，另提供输入栏 **Worktree 隔离分支**开关（支持一键合并回主分支、保留分支或丢弃）；从任意用户消息分叉会话时自动包含该轮完整模型回答与工具记录
 - 每次模型回复下方展示可展开的**本任务改动列表**，点击文件直达右侧红绿 diff 预览
@@ -89,8 +93,8 @@
 
 | 审批档位 | 读 | 写 | 执行（shell / git） |
 |---|---|---|---|
-| `read-only` | 自动 | 要批 | 要批 |
-| `auto`（默认） | 自动 | 自动 | 要批 |
+| `read-only` | 自动 | 需确认 | 需确认 |
+| `auto`（默认） | 自动 | 工作区内自动（越界/敏感需确认） | 常规自动（高危需确认） |
 | `full-access` | 自动 | 自动 | 自动 |
 
 - 执行沙箱：命令在受限的本地环境里运行，任务结束或中断时连同子进程一起结束；密钥不会进入命令的运行环境

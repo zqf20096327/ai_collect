@@ -604,8 +604,8 @@ Agent is a local coding agent: it reads and edits files, runs commands inside a
 working directory you choose, streams its answer while it works, folds private
 reasoning into a **Thought** disclosure and groups tool calls into a compact
 action timeline. The header shows the mode, model and working folder;
-`/help`, `/list`, `/save`, `/new` and `/compact` are available below the
-composer. A post-edit verifier catches common syntax errors so the model can
+type `/` in the composer for the session commands, such as `/new`, `/save` and
+`/compact`. A post-edit verifier catches common syntax errors so the model can
 repair them in the same turn. By default this is DStudio's own agent;
 [pi or OpenCode](#harnesses-every-engine-with-every-agent-loop) can run instead.
 
@@ -823,7 +823,8 @@ actions. It plans; it does not build.
 **Adding context while working.** In Agent, Cowork and Design, sending while a
 turn runs adds context to the **current turn** after the current model/tool
 round; it does not press Stop or repeat an executed tool. Chat keeps the partial
-answer and continues with the new context.
+answer and continues with the new context. Several messages can wait above the
+prompt; until the model reads one you can edit or cancel it.
 
 **Goals.** In Agent, `/goal <objective>` keeps working across turns towards one
 saved objective (default limit **8 turns**, no default elapsed-time cutoff).
@@ -1362,6 +1363,12 @@ MSYS2 in `C:\msys64` (DStudio adds it to `PATH`); do not copy MSYS/Cygwin DLLs
 next to the ds4 binaries. Windows installation of the current source tree has
 not been rerun.
 
+With a remote or cloud model, Agent, Cowork and Design still run their tools on
+this computer, so they need a local ds4 runtime. If the ds4 folder is missing or
+empty, the first launch installs the sources bundled with DStudio and builds
+them; it downloads nothing and needs no model weights. A folder that holds other
+data is refused and left unchanged.
+
 ## Development and tests
 
 ```sh
@@ -1437,7 +1444,15 @@ LAN**; the app shows the address to open, e.g. `http://192.168.1.207:5500`.
 <p align="center"><sub>One toggle in Settings (left) → open the address on your phone (right). The model streams over the network, with no app to install on the device.</sub></p>
 
 DStudio **reverse-proxies the engine API** (`/v1`), so the engine itself never
-leaves `127.0.0.1`: a LAN client only talks to DStudio.
+leaves `127.0.0.1`: a LAN client only talks to DStudio. This holds also when
+the engine starts or restarts while the LAN is on. Versions before December 16,
+2026 exposed the DeepSeek, GLM, Qwen3.8-Flash-Next and Laguna engines on the
+network in that case: update and restart DStudio.
+
+While the LAN is on, the host's **Chat** tab lists the conversations of the
+connected DStudio clients, read-only: which ones are working, their live
+progress, and the messages that are still pending. See
+[host supervision](docs/LAN_RECOVERY.md).
 
 > ⚠️ With LAN enabled, anyone on that network can reach the shared chat/model
 > proxy. Workspace, settings, store and Agent/Cowork/Design tool APIs remain

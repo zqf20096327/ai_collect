@@ -67,6 +67,7 @@ We strongly encourage the researchers that want to promote their fantastic work 
 - [cocomem](https://github.com/cocoindex-io/cocomem) - Local full-text retrieval over coding-agent session history: indexes the logs Claude Code, Codex, Gemini CLI, opencode and Cursor already write into one SQLite file (FTS5 plus read-only SQL), with no LLM and no embeddings, and serves search and read to the agent through a CLI, a stdio MCP server and a skill. Apache-2.0.
 - [cocoindex-code](https://github.com/cocoindex-io/cocoindex-code) - Semantic code retrieval for coding agents: the `ccc` CLI chunks a repository by syntax with tree-sitter, embeds the chunks with a local model or a cloud provider into sqlite-vec, re-indexes incrementally, and serves search through a CLI, an agent skill and a stdio MCP server. Apache-2.0.
 - [Free LLM API Hub](https://github.com/pacocartones/free-llm-api-hub) - MIT-licensed dataset of free API tiers for LLMs and for the other models a RAG pipeline calls (embeddings, rerank, OCR); each provider entry is dated and links the provider's own docs, and it ships a JSON API and an MCP server. Useful for prototyping retrieval and generation at no cost.
+- [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com) - Open CC BY 4.0 multilingual medical knowledge directory (8 live site editions + 7 gateway locales, 961 A–Z topics) paired with a zero-auth Streamable HTTP Remote MCP server (`https://healthvietnam.com/mcp` exposing 5 read-only tools for multilingual search, 2-level medical knowledge graph traversal, and 13 clinical calculators), `/api/search.json` & `/api/graph.json` endpoints, and 5 `SKILL.md` agent skills.
 
 ## Workshops and Tutorials
 - [Agent Shadow Brain](https://github.com/theihtisham/agent-shadow-brain) - Self-evolving AI coding intelligence with infinite memory (TurboQuant), genetic algorithm self-evolution, predictive bug detection, PageRank knowledge graphs, swarm intelligence, and adversarial defense.
@@ -144,6 +145,10 @@ DiamantAI - 2025 [[link](https://diamant-ai.com/rag-made-simple)]
 **Understanding Modern LLM Systems: A Field Guide to RAG, Agents, and Beyond** (Free eBook)  
 *koe*  
 [[link](https://llmknowledge.pages.dev)]
+
+**The AI Engineer's Field Guide** (Free eBook)  
+*Purple Maple (王紫楓)*  
+Free 10-chapter online handbook covering hybrid BM25 + vector RAG, RRF reranking, FSM AI agents, MCP, evaluation, and tested Python 3.12 Colab notebooks [[link](https://ai-purplemaple.com/learn/en/books/ai-engineering/)]
 
 # Papers 
 
@@ -323,6 +328,7 @@ Simulation of Conversational Intelligence in Chat, EACL 2024 [[Paper](https://ar
 - [RAG World](https://ragworld.org) - Open registry of 69 named RAG technologies, each mapped onto a 28-dimension configuration schema with compatibility constraints, and each carrying a maturity level derived from collected evidence by a deterministic rule. Published as JSON under CC BY 4.0, updated weekly, DOI 10.5281/zenodo.21943978.
 - [Stipple](https://www.stipple.sh) - Hosted MCP document-trust gate for RAG pipelines: forensic authenticity signals on ingested documents (risk bands + per-signal tamper evidence), grounded field extraction (missing values abstain as `not_found` rather than hallucinating), and AI-written-text detection. Filter tampered or synthetic sources before they enter the index. Free anonymous tier; [GitHub](https://github.com/Sketchjar/stipple-mcp).
 - [SpecStream](https://specstream.ai) - Live web data engine offering Web Search API ($1/1,000 fast), Extract API ($0.80/1,000), structured Deep Search, and hosted MCP server.
+- [Keenable](https://docs.keenable.ai) - Web search and page fetch API for RAG pipelines and AI agents: ranked results with URLs and snippets, and pages returned as clean markdown. Python and TypeScript SDKs, a CLI, and a hosted MCP server.
 
 ## RAG Long-text and Memory
 

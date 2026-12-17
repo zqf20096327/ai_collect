@@ -4,7 +4,9 @@
 
 ***DARNA HEALTH INTELLIGENCE V2.5***
 
-AGENTIC DARNAHI BEING RELEASED
+AGENTIC DARNAHI RELEASED -- https://github.com/seapoe1809/agentic_darnahi
+
+THIS REPO HAS BEEN DEPRECATED
 
 **Self Hosted Health_Server is DARNA.HI V2.5**
 

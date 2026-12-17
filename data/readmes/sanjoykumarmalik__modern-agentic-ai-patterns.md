@@ -16,10 +16,6 @@ Author: **Sanjoy Kumar Malik**
 
 **Repository:** https://github.com/sanjoykumarmalik/modern-agentic-ai-pattern
 
-## Disclaimer
-
-Everything in this repository (architectural patterns, reference architectures, diagrams, code, scripts, prompts, templates, datasets, labs and implementation examples) is provided "as is", without warranty of any kind, for educational and informational purposes only. The author accepts no liability for any damages, financial losses, cloud or API charges, data loss, security incidents, unintended agent actions, incorrect AI-generated outputs or other consequences arising from the use of or reliance on these materials. You use these materials at your own risk and only in environments you own or are authorized to use. You are responsible for independently reviewing, testing, validating and securing all implementations, ensuring compliance with applicable laws and organizational policies, managing all associated costs and cleaning up any resources created. All examples are illustrative and require independent assessment before production deployment.
-
 ## Try a pattern
 
 From the repository root, run the Memory Consolidation example in a POSIX shell with Python 3.10 or later.
@@ -259,10 +255,33 @@ sh verify.sh
 | X | [Bibliography](book/docs/appendix-x-bibliography.md) | — |
 | Y | [Alphabetical Pattern Index](book/docs/appendix-y-alphabetical-pattern-index.md) | — |
 
+## Disclaimer
+
+All materials in this repository, including architectural patterns, reference architectures, diagrams, code snippets, scripts, prompts, templates, datasets, labs, implementation examples, and engineering guidance, are provided “as is,” without warranty of any kind, express or implied, for educational and informational purposes only.
+
+This book has been developed using generative AI under human direction. The materials may contain inaccuracies, omissions, outdated information, or AI-generated errors. No guarantee is made regarding their accuracy, completeness, reliability, suitability, or fitness for any particular purpose.
+
+All scenarios, architectural patterns, configurations, and implementation examples are illustrative and require independent assessment, adaptation, validation, security review, and testing before production deployment.
+
+Agentic AI systems may exhibit unpredictable behavior, generate incorrect outputs, invoke tools inappropriately, perform unintended actions, enter uncontrolled execution loops, or interact with external systems in unexpected ways. You are responsible for implementing appropriate safeguards, including access controls, execution boundaries, human approval mechanisms, monitoring, resource limits, and termination controls.
+
+You are responsible for independently reviewing, testing, validating, and securing all implementations, protecting sensitive and proprietary information, verifying current technology and service provider capabilities, and ensuring compliance with applicable laws, regulatory requirements, contractual obligations, and organizational policies.
+
+You should use these materials only in environments you own or are authorized to use. You are responsible for monitoring and managing all associated costs, including cloud infrastructure, model inference, token consumption, API usage, tool execution, and third-party services, and for cleaning up any resources created.
+
+To the maximum extent permitted by applicable law, the curator, maintainer, and contributors accept no liability for any damages, financial losses, unexpected cloud or API charges, data loss, privacy breaches, security incidents, unauthorized operations, unintended agent actions, incorrect AI-generated outputs, operational disruptions, or other consequences arising from the use of or reliance on these materials.
+
+These materials do not constitute legal, financial, medical, regulatory, or compliance advice. Consult qualified professionals and responsible organizational stakeholders wherever appropriate.
+
+Use these materials at your own risk and exercise independent professional judgment.
+
 ## Open Knowledge Initiative
 
-*Modern Agentic AI Patterns* is an open knowledge initiative. Its goal is to help engineers and architects design, build, and operate agentic AI systems that work in production, not just in demos.
+*Modern Agentic AI Patterns* is an open knowledge initiative designed to help AI engineers, software architects, and technology practitioners design, build, and operate production-ready agentic AI systems.
 
+Its goal is to equip practitioners with reusable architectural patterns, design principles, implementation strategies, and decision frameworks to address the complexities of agent orchestration, reasoning, memory, tool integration, multi-agent collaboration, evaluation, and governance while ensuring scalability, reliability, security, and cost efficiency.
+
+This book is freely accessible to the global technology community. Readers are encouraged to explore the material, apply the patterns, share the repository, and contribute to its continuous improvement. Attribution to the original repository is appreciated.
 ### Open Access
 
 This book is free for everyone.
@@ -274,7 +293,7 @@ This book is free for everyone.
 
 ### Content Development Philosophy
 
-The book follows a human-led, AI-assisted approach to knowledge engineering. It draws on enterprise architecture principles, technology leadership experience, structured research, and scenario-based learning grounded in real practice.
+The book follows a human-led, AI-generated approach to knowledge development. It draws on enterprise architecture principles, technology leadership experience, structured research, and scenario-based learning grounded in real practice.
 
 Generative AI speeds up the work of synthesizing knowledge, exploring concepts, drafting content, and refining the writing. Human judgment stays in charge of the substance: the curriculum design, the learning objectives, the critical evaluation of ideas, and whether they hold up in an enterprise setting.
 
@@ -296,9 +315,3 @@ Feedback makes the book better. Suggestions, constructive criticism, and alterna
 If you find this book helpful, **please ⭐ star this repository** so more architects, engineers and AI practitioners can discover it.
 
 Your feedback and contributions will help make this book a better resource for the entire AI engineering community.
-
-## Copyright
-
-Copyright © 2026 Sanjoy Kumar Malik. All rights reserved.
-
-You may read this book and run the code for your own learning. No part of it may be republished or redistributed without the author's written permission.

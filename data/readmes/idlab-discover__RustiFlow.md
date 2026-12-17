@@ -112,7 +112,9 @@ RustiFlow reads files with a pure-Rust reader and reproduces libpcap's default
 microsecond behavior. A file that ends inside a record is read up to that
 record, with a warning. A corrupt record, an invalid timestamp fraction, or an
 out-of-range timestamp stops the read with an error naming the file offset.
-Earlier packets are still exported.
+RustiFlow finishes exporting earlier packets and exits with a nonzero status
+on a read error. A successful read requires all flow workers to finish and
+their combined packet count to match the number of decoded packets.
 
 ### TCP lifecycle
 
@@ -164,7 +166,8 @@ Realtime capture is Linux-only and needs root or `CAP_BPF`, `CAP_NET_ADMIN` and
 
 Ctrl-C detaches the capture hooks, drains queued events, and finalizes the
 export. A busy capture can take time to finish writing. RustiFlow reports an
-error if the decoded event count differs from the kernel submission count.
+error if a flow worker fails or if the counts of kernel submissions, decoded
+events and packets processed by the flow workers disagree.
 When updating a manual installation, update the executable before replacing
 the eBPF objects.
 
@@ -194,7 +197,10 @@ flag, so pass it on the command line or in `RUSTIFLOW_REALTIME_ARGS`.
 | `RUSTIFLOW_EBPF_DIR` | Directory holding the eBPF objects |
 | `RUSTIFLOW_REALTIME_SHARD_BATCH_SIZE` | Shard batch capacity in packets for realtime capture and replay (default: 512) |
 | `RUSTIFLOW_REALTIME_SHARD_QUEUE_CAPACITY`, `RUSTIFLOW_REALTIME_SOURCE_DISPATCH_QUEUE_CAPACITY` | Pipeline queue capacities |
-| `RUSTIFLOW_REALTIME_STATS=1` | Per-source drain and dispatch timing |
+| `RUSTIFLOW_REALTIME_STATS=1` | Per-source drain and dispatch timing, plus sampled feature update latency in live capture |
+| `RUSTIFLOW_REALTIME_STATS=latency` | In live capture, sample [feature update latency](docs/profiling/README.md#live-feature-update-latency) and count work completed during shutdown without timing every event |
+| `RUSTIFLOW_EXPERIMENT_SHARD_BY_RING=1` | Limit each live ring to a group of workers. Requires matching symmetric classifier queue assignments on both hooks. |
+| `RUSTIFLOW_EXPERIMENT_RECYCLE_SHARD_BATCHES` | Reuse empty packet buffers. Enabled for live capture and for Basic and RustiFlow replay. Set to `0` to disable or `1` to enable. |
 | `RUSTIFLOW_EXPERIMENT_RING_BYTES` | Realtime event-map data bytes, in decimal as `IPv4_per_map,IPv6_per_map,total_cap`. Unset uses the sizes in the selected eBPF object. |
 | `RUSTIFLOW_EXPERIMENT_*` | Opt-in experiments (XDP ingress, single tc classifier, staged lookup, and others) and switches for on-by-default optimizations |
 
@@ -359,6 +365,21 @@ logs.
 
 ![RustiFlow Architecture Offline](figures/offline.png)
 
+### Large offline captures
+
+On Linux x86-64 and AArch64, the optional `io-uring-prefetch` feature requests
+up to sixteen 512 KiB ranges in advance for regular pcap and pcapng files of at least
+256 MiB. The parser still reads the file in order and continues with ordinary
+reads if the hints fail.
+
+```bash
+cargo build --locked --release -p rustiflow --features io-uring-prefetch
+```
+
+Benchmark on your storage before enabling it. These hints helped cold reads
+on both test machines. Larger requests slowed one of them. The default build
+uses the operating system's normal read-ahead.
+
 ### Replay benchmark
 
 `replay-bench` measures the realtime userspace pipeline without root, traffic,
@@ -373,6 +394,8 @@ cargo build --release
 
 - `mpps` covers the first replayed event through writer close, including the
   final export of all open flows, so use far more packets than flows.
+- Replay reports throughput only after all tasks succeed and the number of
+  packets processed by the flow workers matches the number generated.
 - `cpu_ns_per_packet` is whole-process CPU time over that interval. Event
   generation is excluded.
 - Events are spread uniformly over `--flows` flows. Even flows are TCP and odd
@@ -397,8 +420,14 @@ With the sibling `concap` repository and a Kubernetes cluster,
 `./scripts/concap_smoke.sh ../concap nmap-tcp-syn-version.yaml` runs a small
 end-to-end capture and reprocesses it with the local checkout.
 
-For physical realtime benchmarks, the [host Ethernet gauntlet](docs/ethernet-gauntlet.md)
-stages Linux pktgen trials on a directly cabled pair of NICs with CAIDA-derived
-packet sizes and rates from 1 to 400 Gbit/s.
-The [DuckDB benchmark history](docs/benchmark-history.md) records matrix subsets,
-resource measurements and experiment outcomes across builds.
+### Benchmarking
+
+| Tier | Environment | Use |
+| --- | --- | --- |
+| 1 · Local | CPU-limited replay and veth, or home NICs up to 1 Gb/s | [Development and profiling](docs/profiling/README.md), [local campaigns](docs/benchmark-history.md) |
+| 2 · Reference | Separate Linux sender and receiver on an isolated physical link | [Realtime throughput and packet accounting](docs/ethernet-gauntlet.md) |
+
+Use Tier 2 whenever the hardware is available. The default runner pairs a
+capture-off Linux pktgen calibration with a full-feature RustiFlow capture.
+Report the measured wire rate, packet rate and loss at each stage. The
+negotiated link determines the available range up to 800 Gb/s.

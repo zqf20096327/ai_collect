@@ -215,6 +215,15 @@ agentsh shim install-shell \
 
 This writes `/etc/agentsh/shim.conf` with `force=true`, which the shim reads at startup. The config file works regardless of how the shell is spawned (unlike env vars or profile scripts). `AGENTSH_SHIM_FORCE=1` in the process environment achieves the same effect per-process.
 
+### In-session shell shortcut (verify socket)
+
+Inside a session the shim may skip re-wrapping a nested shell. That shortcut is only authorized over an operator-configured Unix socket with kernel peer credentials — never through `AGENTSH_SERVER` or a token alone:
+
+1. Enable the server's Unix socket (`server.unix_socket.enabled: true`, `server.unix_socket.path: /run/agentsh/agentsh.sock`, protected directory, mode `0600`/`0660`).
+2. Add `verify_socket=/run/agentsh/agentsh.sock` to `/etc/agentsh/shim.conf` (operator-owned, root-owned file).
+
+The server accepts the credential only when the connection's kernel-reported process is in that session's process tree. Without `verify_socket` the shim routes nested shells through `agentsh exec` instead.
+
 **Recommended pattern:** run agentsh as a sidecar (or PID 1) in the same pod/service and share a workspace volume; the shim ensures every shell hop stays under policy.
 
 ---
@@ -750,6 +759,7 @@ Ready-to-use snippets for configuring AI coding assistants to use agentsh:
 ## References
 
 * **MCP Protection Demo:** [`agentsh-mcp-protection-demo`](https://github.com/canyonroad/agentsh-mcp-protection-demo) - live demo of cross-server exfiltration detection, rug pull blocking, and policy generation
+* **Getting started (config vs policies):** [`docs/getting-started.md`](docs/getting-started.md) - what goes in the config file vs a policy file, where built-in policies live, how to use your own policy from a project directory, and where the YAML schema is
 * **Security & threat model:** [`SECURITY.md`](SECURITY.md) - what agentsh protects against, known limitations, operator checklist
 * **External KMS:** [`SECURITY.md#external-kms-integration`](SECURITY.md#external-kms-integration) - AWS KMS, Azure Key Vault, HashiCorp Vault, GCP Cloud KMS for audit integrity keys
 * Config template: [`configs/server-config.yaml`](configs/server-config.yaml)

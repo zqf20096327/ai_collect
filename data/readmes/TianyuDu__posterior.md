@@ -23,6 +23,7 @@ A single model gives you one opinion, with its own blind spots and its own sense
 - **how far the models agree**: a consensus score from 0 to 100, with a sentence on what they agree on and where they differ;
 - **what they said**: a summary that leads with the common ground, then what only some raised, then the disagreements;
 - **who said what**: a factor × model matrix, showing how each model ranked each point, or that it left it out;
+- **where the consensus comes from**: each model's share of it, from the points of the summary traced to the models that raised them;
 - **how sure the numbers are**: for a question that asks for quantities, each model's range and most likely value, and the panel's pooled range;
 - **what stands out**: points only one model raised, and points every model missed.
 
@@ -83,11 +84,11 @@ The agents, each installed and signed in once in a terminal:
 
 ## Download
 
-An early alpha for Apple Silicon Macs with macOS 13 or later is on the [Releases](https://github.com/TianyuDu/posterior/releases) page: `v0.1.0-alpha.4`, from 2026-12-14. Open the `.dmg` and drag Posterior to Applications.
+An early alpha for Apple Silicon Macs with macOS 13 or later is on the [Releases](https://github.com/TianyuDu/posterior/releases) page: `v0.1.0-alpha.5`, from 2026-12-16. Open the `.dmg` and drag Posterior to Applications.
 
 The app isn't notarised by Apple yet, so macOS blocks it the first time. Try to open it once, then go to **System Settings → Privacy & Security** and click **Open Anyway**. If macOS instead says the app is damaged, run `xattr -dr com.apple.quarantine /Applications/Posterior.app` in Terminal.
 
-If you used the first alpha, when the app was called Consensus: Posterior keeps using the data folder that version made, so your saved panels and settings carry over, and the old app can go to the Trash. [`changelog/0.1.0-alpha.2.md`](changelog/0.1.0-alpha.2.md), [`changelog/0.1.0-alpha.3.md`](changelog/0.1.0-alpha.3.md) and [`changelog/0.1.0-alpha.4.md`](changelog/0.1.0-alpha.4.md) list what has changed since.
+If you used the first alpha, when the app was called Consensus: Posterior keeps using the data folder that version made, so your saved panels and settings carry over, and the old app can go to the Trash. [`changelog/0.1.0-alpha.2.md`](changelog/0.1.0-alpha.2.md), [`changelog/0.1.0-alpha.3.md`](changelog/0.1.0-alpha.3.md), [`changelog/0.1.0-alpha.4.md`](changelog/0.1.0-alpha.4.md) and [`changelog/0.1.0-alpha.5.md`](changelog/0.1.0-alpha.5.md) list what has changed since.
 
 **Updates.** The download looks for a newer release when it starts and every six hours while it is open. When one is out, a notice in the corner of the window names it, with a button that opens the release's page, where the download is; Posterior installs nothing itself. **Skip this version** silences the notice for that release, **Posterior → Check for Updates…** looks at any time, and Settings → Updates turns the automatic look off. To look, the app asks GitHub for this repository's public list of releases and sends nothing about you or your panels. `v0.1.0-alpha.3` and the versions before it don't look, so they have to be replaced by hand once.
 
@@ -121,7 +122,9 @@ Everything is on the main panel:
 - **Folder.** By default the agents see none of your files. Choose a folder to ask about a project: the panelists then run in that folder and may read its files, without changing them (see Safety). Click the × on the chip to go back to no folder.
 - **Attach files.** For a question about a document: a draft, a proposal, a table. Click the chip, drop the files on the question box, or paste a file copied in Finder (up to 20 files, 100 MB together). When you ask, Posterior copies them, and the panelists read the copies, so the files you attached are never touched and a later change to them doesn't change the panel. The panel shows what was attached, **Ask again** brings the files along, and deleting the panel deletes its copies. It works with or without a folder.
 - **Reports.** Off by default. Turn it on when you want each panelist's work as a document: every agent is then asked for a detailed report in place of a short answer, and Posterior saves each one as a Markdown file, in a folder per panel with a file per agent (`claude-opus-high.md`, `codex.md`). Each file opens with the question, the agent and the date, then the answer as the agent wrote it. The pane's file button and **Show reports** find them in Finder. Reports go to `reports/` in the app's data folder, or to the folder you choose under Settings → Reports. The administrator reads the same answers, so the summary and the matrix work as usual.
+- **Discussion.** Off by default. For a hard question, choose 1, 2 or 3 rounds on the chip: once the panelists have answered on their own, each reads the others' answers, under the same random labels the administrator sees, replies to them and answers again, and the administrator sums up after the last round (see *How a panel runs*). Each round asks every model again, so it takes longer and uses more of your plans.
 - **Administrator.** Which agent, model and effort writes the summary and the matrix.
+- **Low effort** (the chip in the question box, or Settings → Developer). For trying out Posterior itself, when you don't want to wait on long thinking. While it is on, every model, the administrator included, runs at its lowest thinking effort: low where the model offers it, otherwise the lowest level it has, whatever its seat says. It holds for new panels, follow-ups and running the administrator again. The **Low effort** chip in the question box and the follow-up box switches it, and turns amber while it is on; it is always there when Posterior runs from source, and in the download it shows while low effort is on. A panel that used it says so under its question, and each model's chip shows the effort it actually ran with. The answers are shallower, so turn it off for real questions.
 
 | CLI | Model flag | Effort |
 |---|---|---|
@@ -132,13 +135,15 @@ Everything is on the main panel:
 ## How a panel runs
 
 1. **Fan out.** Every seat gets the question at the same time.
-   - **Terminals** (default): each CLI runs in its normal interactive interface, in a real terminal in the window, as if you had started it yourself. Claude Code and Codex get the question as their first message; for Kimi it is typed into its input box. You can watch each one, answer its prompts and keep chatting. When an agent finishes its reply, the app reads that reply from the CLI's own session file on your Mac.
+   - **Terminals** (default): each CLI runs in its normal interactive interface, in a real terminal in the window, as if you had started it yourself. Claude Code and Codex get the question as their first message; for Kimi it is typed into its input box. You can watch each one, answer its prompts and keep chatting. Each agent's pane starts folded to its header, which shows how it is doing (status, time, tokens); click the header to see its terminal. A pane opens by itself when its agent waits for you (a trust or permission prompt), and stays open when it failed. The administrator's terminal is folded too: the terminal button in its header shows it. When an agent finishes its reply, the app reads that reply from the CLI's own session file on your Mac.
    - **Background**: each CLI runs in its non-interactive print mode (`claude -p`, `codex exec`, `kimi -p`), fully automatic, with its output streamed into the pane.
    - Agents are asked for a numbered list, most important first, when the question calls for one. That is what puts ranks in the matrix (you can turn this off in Settings).
    - When the question asks for numbers, agents give each as a low, a most likely and a high value, with its unit and assumptions. The low and high are meant as an 80% range: the true value should fall below the low about one time in ten, and above the high about one time in ten.
-2. **Collect.** When every agent has answered (or you click **Summarize now**), the administrator receives the answers under random labels, so it can't favour a model by name. In terminal mode it works in its own terminal too. In the background, Claude Code and Codex are held to a JSON schema; everything else is parsed best-effort.
-3. **Review.** The app maps the labels back to model names. You can run the administrator again with another agent. In terminal mode, if you kept talking to a panelist, running the administrator again picks up that panelist's latest reply.
+2. **Discuss**, when the question was given rounds of discussion. Each panelist that answered gets every panelist's answer, its own marked, under the random labels (Panelist A, B, …), and is asked to say where it agrees and disagrees and why, to change its view only where an argument convinces it, and to answer the question again in full. It ends its reply by saying whether its answer changed. The next round works from those replies. The discussion stops after the rounds asked for, after a round in which no panelist changed its answer, when fewer than two panelists are left with an answer, or when you click **Summarize now**; the panel says which. Each round has its own section of panes, and each reply says whether the panelist changed its answer. In terminal mode a round runs in terminals of its own, and the round before it closes.
+3. **Collect.** When every agent has answered (or you click **Summarize now**), the administrator receives the answers under random labels, so it can't favour a model by name. After a discussion it reads the opening answers and every round, and builds the matrix and the score from each model's final answer, its last reply. In terminal mode it works in its own terminal too. In the background, Claude Code and Codex are held to a JSON schema; everything else is parsed best-effort.
+4. **Review.** The app maps the labels back to model names. You can run the administrator again with another agent. In terminal mode, if you kept talking to a panelist, running the administrator again picks up that panelist's latest reply.
    - **Consensus score.** The report opens with the administrator's rating of how far the answers agree, from 0 to 100. It rates on a fixed scale of five levels (no, weak, partial, broad and strong consensus) and compares what a reader would take away from each answer: the bottom line first, then the main points and their order, then any numbers. Beside the score, the app shows counts it takes from the matrix and the estimates itself, with no model call: how many factors every model raised, how many only one raised, how many models put the same factor first, and how many quantities have a value inside every model's range. Check the score against them. A report written before the score existed shows the counts and no score, until you run the administrator again.
+   - **Share of the consensus.** How much of the consensus comes from each model, as a percentage. The administrator lists the points its summary's answer rests on, gives each a weight (3 for the bottom line and its main reasons, 2 for a supporting point, 1 for a caveat) and says which models raised it; after a discussion, which models brought it up first, and which took it up later. The app then splits each point's weight equally among the models that raised it, with no model call. That split is each model's Shapley value: what it adds to the consensus, averaged over every order in which the models could have joined the panel. Hover a model for how many points it raised, how many only it raised (what the consensus would lose without it) and, after a discussion, how many of its points others took up; *Show as a table* lists the same figures, and the points themselves are listed under the chart. Like the score, the tracing is the administrator's judgement; a report written before the shares existed shows them once you run the administrator again.
    - **Estimates.** The administrator lines the numbers up by quantity and copies each model's values; it does not add its own. The app then pools them itself, with no extra model call: the pooled value and range are the median and the 10th to 90th percentile of an equal mix of the models' ranges (on a log scale when every value is positive). Quantities in the same unit share an axis, and *Show assumptions* shows what each number rests on.
 
 **Follow-up questions.** Once a panel has finished, the box under the report asks it more, the way you would question a council of advisers. The panelists you pick answer (all of them to begin with; click one to leave it out), then the administrator chairs: it reads their answers under the same random labels and sums up the round in a report of its own, with its score and matrix. A switch in the box decides what the panelists are given of the meeting so far:
@@ -146,11 +151,11 @@ Everything is on the main panel:
 - **Each hears only itself** (the default): every panelist gets the earlier questions and its own answers to them, and none of the others', so its answers stay its own.
 - **Panelists hear each other**: every panelist gets the earlier questions and every panelist's answers, under the labels the administrator sees (Panelist A, B, …), so it can agree, disagree and change its mind. Their answers are then no longer independent, and the administrator is told so.
 
-The administrator is given the earlier questions and its own summaries of them, so it can say where a view has moved. A follow-up runs the way its panel did, in terminals or in the background, with the same folder and attached files, and its answers aren't saved as reports. Each follow-up sends the earlier rounds along in full, so it uses more tokens than the first question, the more so when the panelists hear each other. The sidebar counts a panel's follow-ups (↳ 2).
+The administrator is given the earlier questions and its own summaries of them, so it can say where a view has moved. The **Discussion** chip works in the box too: the panelists asked then discuss their answers to the follow-up before the administrator sums up, and each recalls the earlier rounds as the switch says. A follow-up runs the way its panel did, in terminals or in the background, with the same folder and attached files, and its answers aren't saved as reports. Each follow-up sends the earlier rounds along in full, so it uses more tokens than the first question, the more so when the panelists hear each other. The sidebar counts a panel's follow-ups (↳ 2).
 
 **Copy answers.** The button above the panes opens every answer as one text, ready to copy and paste elsewhere: each answer word for word, under the name of the model that wrote it and its effort (`claude-opus-5-5-high says:`). The model's name is the one its CLI reported, where it reported one. Each follow-up has its own.
 
-Terminals stay open after a panel, so you can follow up with any agent. They close when you click **Close terminals**, ask the panel a follow-up (which opens terminals of its own), start a new panel or quit. A closed conversation can be reopened from its pane (↺).
+Terminals stay open after a panel, so you can follow up with any agent. They close when you click **Close terminals**, ask the panel a follow-up (which opens terminals of its own), start a new panel or quit; a round of discussion closes the terminals of the round before it. A closed conversation can be reopened from its pane (↺).
 
 **Minimal view.** The eye button at the right of the toolbar (⇧⌘M) hides what sits at the right of each header: status words, timers, labels, switches and buttons. Point at a header to bring its details back. Agents that wait for you and failures stay visible.
 
@@ -209,7 +214,7 @@ Distributing Posterior to others as a product raises further questions (for exam
 
 ## Known limitations
 
-- **Terminal mode reads each CLI's session files** (last checked on 2026-12-10, with Claude Code 2.1.340, Codex 0.174.0, Kimi Code 2.9.1 and Antigravity CLI 1.5.28). These are internal formats, so a CLI update could break answer collection for that CLI. Background mode uses documented interfaces and is the fallback.
+- **Terminal mode reads each CLI's session files** (last checked on 2026-12-16, with Claude Code 2.1.346, Codex 0.177.3, Kimi Code 2.10.1 and Antigravity CLI 1.5.32). These are internal formats, so a CLI update could break answer collection for that CLI. Background mode uses documented interfaces and is the fallback.
 - **Codex research mode** uses `web_search="cached"`, because some managed (enterprise) policies block live search. On a machine where Codex's code-mode host isn't installed, its web searches time out and Codex answers from knowledge instead. To try live search where your policy allows it, add `-c web_search="live"` under Codex → Extra arguments in Settings.
 - Panels use your subscriptions' usage limits. Research mode and high effort use more.
 - Every model, the administrator included, can make mistakes. Hover a matrix cell, or turn on *Show notes*, to see what each model actually said.
@@ -220,7 +225,8 @@ Distributing Posterior to others as a product raises further questions (for exam
 
 Posterior is an early alpha.
 
-- [`changelog/0.1.0-alpha.4.md`](changelog/0.1.0-alpha.4.md): what the current download changed since `v0.1.0-alpha.3`.
+- [`changelog/0.1.0-alpha.5.md`](changelog/0.1.0-alpha.5.md): what the current download changed since `v0.1.0-alpha.4`.
+- [`changelog/0.1.0-alpha.4.md`](changelog/0.1.0-alpha.4.md): what `v0.1.0-alpha.4` changed since `v0.1.0-alpha.3`.
 - [`changelog/0.1.0-alpha.3.md`](changelog/0.1.0-alpha.3.md): what `v0.1.0-alpha.3` changed since `v0.1.0-alpha.2`.
 - [`changelog/0.1.0-alpha.2.md`](changelog/0.1.0-alpha.2.md): what `v0.1.0-alpha.2` changed since the first alpha.
 - [`changelog/unreleased.md`](changelog/unreleased.md): what has changed on `main` since the current download.
@@ -235,8 +241,8 @@ src/main/          Electron main process
   terminals.ts     real terminals (node-pty) with a headless xterm mirror
   transcripts.ts   reads finished replies and token counts from each CLI's session files
   models.ts        model and effort lists from each CLI's local config
-  orchestrator.ts  fan-out, seats, stop, administrator, follow-up rounds
-  prompts.ts       panelist and follow-up prompts, administrator prompt + JSON schema
+  orchestrator.ts  fan-out, seats, stop, administrator, follow-up rounds, discussions
+  prompts.ts       panelist, follow-up and discussion prompts, administrator prompt + JSON schema
   reports.ts       names and writes the panelists' report files
   attachments.ts   checks and copies the files attached to a question
   env.ts           login-shell PATH, strips nested Claude Code session vars
@@ -246,8 +252,8 @@ src/main/          Electron main process
   updates.ts       asks the npm registry whether a CLI has a newer version
   release.ts       asks GitHub whether a newer release of the app is out
 src/preload/       typed IPC bridge
-src/shared/        types; version.ts compares the app's versions; answers.ts lays the answers out as one text to copy; estimates.ts pools numeric estimates; consensus.ts holds the consensus scale and the counts; usage.ts adds up tokens and prices them
-src/renderer/      React UI (composer with seats, terminals, administrator, consensus score, matrix, estimates, follow-ups, the notice about a new release)
+src/shared/        types; version.ts compares the app's versions; answers.ts lays the answers out as one text to copy; estimates.ts pools numeric estimates; consensus.ts holds the consensus scale and the counts; attribution.ts works out each model's share of the consensus; discussion.ts reads whether a reply changed its answer; usage.ts adds up tokens and prices them
+src/renderer/      React UI (composer with seats, terminals, administrator, consensus score, shares, matrix, estimates, follow-ups, discussions, the notice about a new release)
 build/             icon (icon.svg → `npm run icon` → icon.png, icon.icns)
 scripts/           icon renderer; node-pty install fix
 docs/              the pictures on this page

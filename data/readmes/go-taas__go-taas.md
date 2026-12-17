@@ -13,8 +13,6 @@
 
 **Go TaaS** is an open-source platform for serving and billing large language models on Kubernetes. Administrators deploy open-source models (Qwen, DeepSeek, LLaMA, etc.) on a range of heterogeneous accelerators and price them per model and card type. Agents and SDKs consume the models through an OpenAI-compatible API, with per-API-Key isolation, token metering, and settlement.
 
-> **Status**: Enterprise-ready (under construction: the WeChat SSO provider is not implemented yet) and production-proven. All 52 backlog feature points (rows 1–53; model fine-tuning, row 39, was descoped by the product owner) are implemented across both consoles, with unit + FVT suites and 52 Nightwatch end-to-end suites green on the Docker Compose stack. See the [roadmap](#roadmap) for what shipped in each phase.
-
 **English | [简体中文](./README.zh-cn.md)**
 
 ## Table of Contents
@@ -158,7 +156,7 @@ Install these with their own charts — the platform does not vendor them:
 
 | Component | Needed for | Official installation guide |
 | --- | --- | --- |
-| Gateway API CRDs + Envoy Gateway | exposing the console through a Gateway with TLS | [Gateway API](https://gateway-api.sigs.k8s.io/guides/) · [Envoy Gateway](https://gateway.envoyproxy.io/docs/install/install-helm/) |
+| Gateway API CRDs + Envoy Gateway | the chart-owned control-plane (`taas-console`) and data-plane (`taas-inference`) Gateways with TLS, each with its own EnvoyProxy | [Gateway API](https://gateway-api.sigs.k8s.io/guides/) · [Envoy Gateway](https://gateway.envoyproxy.io/docs/install/install-helm/) |
 | KServe | inference serving (`LLMInferenceService`, `InferencePool`, presets) | [KServe installation](https://kserve.github.io/docs/install/kserve) |
 | Volcano | gang scheduling + priority preemption | [Volcano](https://volcano.sh/en/docs/installation/) |
 | JuiceFS CSI (or any RWX storage) | model weights shared by the control plane and inference pods | [JuiceFS CSI](https://juicefs.com/docs/csi/getting_started/) |
@@ -189,12 +187,14 @@ and add the shared weights PVC, the Harbor registry and the Volcano scheduling b
 ### 4. Open the console
 
 ```bash
-kubectl --namespace taas port-forward svc/taas-go-taas-server 9091:9091
-# end-user console: http://127.0.0.1:9091/ · admin console: http://127.0.0.1:9091/admin
+kubectl --namespace taas port-forward svc/taas-go-taas-console 8080:8080
+# end-user console: http://127.0.0.1:8080/ · admin console: http://127.0.0.1:8080/admin
 ```
 
 Sign in as `admin` with the password from `auth.seedSso.adminLocalPassword`. To expose it on a real
-hostname behind a Gateway, apply the [console HTTPRoute](./site/docs/getting-started/installation.md#option-b--gateway-api-httproute-with-real-dns-and-tls)
+hostname, enable the [chart-owned control-plane Gateway](./site/docs/getting-started/installation.md#option-b--control-plane-gateway-owned-by-the-chart-taas-console)
+(`console.gateway.enabled`, `taas-console` + its own `EnvoyProxy`), or attach a
+[manual HTTPRoute](./site/docs/getting-started/installation.md#option-c--manual-httproute-on-the-shared-platform-gateway)
 with `timeouts.request: 900s` (model and image uploads are long transfers).
 
 > Resource names are prefixed with the release name and the chart name: release `taas` + chart
@@ -371,7 +371,7 @@ document directly:
 The [`site/docs/`](./site/docs) directory carries the full documentation set — the same
 files the browser renders:
 
-- [`site/docs/getting-started/`](./site/docs/getting-started) — the installation and deployment guide (EN + `zh-cn`).
+- [`site/docs/getting-started/`](./site/docs/getting-started) — the installation and deployment guide and the release roadmap (EN + `zh-cn`).
 - [`site/docs/deployment/`](./site/docs/deployment) — deployment guides beyond the base install, starting with offline / air-gapped installation (EN + `zh-cn`).
 - [`site/docs/design/`](./site/docs/design) — product/UI design documents, one per feature point (EN + `zh-cn`).
 - [`site/docs/architecture/`](./site/docs/architecture) — architecture and detailed design documents, one per feature point (EN + `zh-cn`).
@@ -379,17 +379,49 @@ files the browser renders:
 
 ## Roadmap
 
-All four phases below have shipped and are end-to-end verified on the Docker
-Compose stack; remaining work is operational hardening (tracked outside the
-feature backlog).
+The roadmap groups platform capabilities into major releases. **v2.0.0** is in
+progress; **v3.0.0** and **v4.0.0** are planned.
 
-| Phase | Status | Delivered |
-| --- | --- | --- |
-| Phase 1 (MVP) | ✅ Shipped | Model catalog & one-click deployment, API Key lifecycle, control/inference gateway split, gateway-side auth and metering. |
-| Phase 2 | ✅ Shipped | Price matrix, balance/quota, tiered pricing, async settlement, usage/cost analytics, payments/invoices/auto-recharge, audit logging, RBAC, notifications. |
-| Phase 3 | ✅ Shipped | Accelerator inventory & health, multi-vendor engine and image adaptation, model × engine × card-type compatibility matrix. |
-| Phase 4 | ✅ Shipped | Autoscaling, routing policies, load testing, observability & tracing, webhooks, notification center, prompt library & evaluation, batch inference, multi-cluster management, API docs explorer, data export, distributed inference runtime (KServe), external model providers, intelligent model routing, cost optimization, service quota management, vGPU slicing pools (HAMI), fault diagnosis & auto-recovery. |
-| Next | 🚧 Planned | RDMA networking; community operations are tracked separately outside the feature backlog (Helm one-click install via `deploy/helm/go-taas`, project governance via [GOVERNANCE.md](./GOVERNANCE.md)). |
+### v2.0.0 — 🚧 In progress
+
+| # | Capability |
+| --- | --- |
+| 01 | Heterogeneous compute management |
+| 02 | Inference image management |
+| 03 | Model management |
+| 04 | Inference service management |
+| 05 | Parameter template management |
+| 06 | External model provider integration |
+| 07 | Token metering & billing |
+| 08 | Model pricing |
+| 09 | Billing management |
+| 10 | Tenancy, quotas, API keys & audit |
+
+### v3.0.0 — 📋 Planned
+
+| # | Capability |
+| --- | --- |
+| 11 | vGPU slicing pool management |
+| 12 | Inference service autoscaling |
+| 13 | SSO federation |
+| 14 | Observability & tracing |
+| 15 | Batch inference |
+| 16 | Data governance |
+| 17 | Intelligent model routing |
+| 18 | Fault diagnosis & auto-recovery |
+| 19 | Multi-cluster management |
+
+### v4.0.0 — 📋 Planned
+
+| # | Capability |
+| --- | --- |
+| 20 | SDK / CLI / Skill |
+| 22 | Strong tenant isolation & dedicated node pools |
+| 23 | KV Cache pooling |
+| 24 | Automatic parameter tuning |
+| 25 | Compliance |
+| 26 | Multimodal support |
+| 27 | Green computing |
 
 ## Contributing
 

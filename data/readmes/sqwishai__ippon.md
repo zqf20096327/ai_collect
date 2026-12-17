@@ -92,9 +92,8 @@ https://github.com/sqwishai/ippon.
   published.
 - Multimodal, with text, images, audio and video, each read the way the model's own code reads it.
 - Made for agents, with many questions in one read, growing conversations and one model shared by all your agents.
-- Our own models, Kettei Core and Kettei Dot, lead the open decision models of their size, and you can fine-tune
-  Kettei on your own labelled examples at [console.sqwish.ai](https://console.sqwish.ai)
-  ([fine-tuning](#fine-tune-kettei-on-your-own-data)).
+- When a model gets your cases wrong, you can fine-tune a Kettei decision model on your own labelled examples at
+  [console.sqwish.ai](https://console.sqwish.ai) ([fine-tuning](#fine-tune-kettei-on-your-own-data)).
 - Plugs in to the [Sqwish Labs SDK](https://docs.sqwish.ai/guides/sdks), the decision APIs of TypeSafe, Perplexity and
   SGLang, Claude Code, Codex, Cursor, Hermes, OpenCode, Pi and MCP.
 - Private and light, because nothing you send leaves your Mac and ippon uses less memory than Ollama and oMLX
@@ -273,6 +272,10 @@ On Kettei Dot, `ippon serve` answers the Quick start request a second time in 0.
 keeps its answers by default. It returns the answer the model gave the first time, which is safe because a decision model
 does not sample. Agents send the same request many times, so the saving adds up. To turn the answer cache off, use
 `--answer-cache 0`.
+
+For agents that route requests across many tools, see
+[catalog-first tool selection](docs/agents.md#catalog-first-tool-selection). Keep the descriptions stable
+across calls so the model can reuse their reading.
 
 `ippon skills` teaches your agent when a decision model is worth asking, and [Agents](docs/agents.md) covers Cursor
 and other MCP hosts.

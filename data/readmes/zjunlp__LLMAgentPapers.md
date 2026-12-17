@@ -681,6 +681,14 @@ Must-read Papers on Large Language Model Agents.
 
    *Xiangyi Li, Bingran You, Bo Liu, Wenjun Ke, Shuyi Wang, Felix Schwarzfischer, Ria Rosenauer, Min Chen, Xu Huang, Ben Burtenshaw, Carrie Chen, Patrick Butler, Binxu Li, Wenbo Chen, Hanchung Lee* [[abs](https://arxiv.org/abs/2612.07814)], 2026.12
    
+10. **Learning CLI Agents with Structured Action Credit under Selective Observation**
+
+    *Haoyang Su, Ying Wen* [[abs](https://arxiv.org/abs/2605.08013)][[code](https://github.com/Hoyant-Su/Agentic-RL-A3)], NeurIPS 2026
+
+11. **JevSpawn: Adaptive Agentic Inference through Compositional Action Spaces**
+
+    *Haoyang Su, Weiran Huang* [[abs](https://arxiv.org/abs/2610.00437)][[code](https://github.com/Hoyant-Su/JevSpawn)], 2026.10
+
 ### 🤖💬🤖 Multiple Agents
 
 #### Task-Oriented Communication
@@ -1168,6 +1176,10 @@ Must-read Papers on Large Language Model Agents.
 25. **SpecBench: Measuring Reward Hacking in Long-Horizon Coding Agents**
 
     *Bingchen Zhao, Dhruv Srikanth, Yuxiang Wu, Zhengyao Jiang.* [[abs](https://arxiv.org/abs/2605.21384)] [[code](https://github.com/WecoAI/SpecBench)], 2026.5
+
+26. **Evaluating AI Agents on Open-Ended Computer Architecture Design**
+
+    *Chenyu Wang, Zishen Wan, Andrew Cheng, Minxing Chu, Steven Dillmann, Haebin Do, Varun Gohil, Haiyue Ma, Jeffrey Ma, Shvetank Prakash, Zhenting Qi, Jiahe Shi, Genhao Zhang, Yichong Zhang, Yiwei Zhao, David Brooks, Gu-Yeon Wei, Abraham Gonzalez, Akanksha Jain, Parthasarathy Ranganathan, Yilun Du, Vijay Janapa Reddi.* [[abs](https://arxiv.org/abs/2612.21142)] [[code](https://github.com/billwang485/ArchEval-Bench)], 2026.12
 
 ###  Types of Tools
 

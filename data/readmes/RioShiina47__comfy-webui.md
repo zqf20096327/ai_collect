@@ -68,23 +68,24 @@ Integrating an intuitive graphical interface (UI) with high-level semantic inter
     2. `3DGen_Hunyuan3D_2`: **Single Image to 3D (Hunyuan3D-2)**. Generates 3D assets from a single input image using Hunyuan3D-2. Accepts `image_url` or `image_data`, returning accessible 3D model files (`shape_model_url` and `textured_model_url`).
     3. `3DGen_Hunyuan3D_2_multiview`: **Tri-View to 3D (Hunyuan3D-2mv)**. Generates high-fidelity 3D assets from front, back, and left view images using Hunyuan3D-2mv, returning public URLs to the 3D model.
     4. `AudioGen_MiniMax_Music_3`: **Text to Music**. Creates high-quality music and songs from text style descriptions and optional structured lyrics using MiniMax Music-3.
-    5. `VideoGen_H3_run`: **MiniMax-H3 Video & Audio Generation**. Unified execution interface for 4 task modes (`t2va`, `i2va`, `flf2va`, `ref2va`) supporting multi-modal reference assets, keyframe guides, and ControlNet.
-    6. `VideoGen_H3_get_task_list`: **H3 Task Specifications**. Retrieves schemas, required inputs, and examples for all MiniMax-H3 tasks.
-    7. `VideoGen_H3_get_task_status`: **H3 Async Task Polling**. Queries real-time generation progress and public output video URLs.
-    8. `VideoGen_LTX_2_5_run`: **Lightricks LTX-2.5 Video & Audio Generation**. Unified execution interface for 5 task modes (`t2va`, `i2va`, `ta2va`, `ia2va`, `flf2va`) supporting audio-driven generation, keyframe interpolation, 2x spatial/temporal latent upscaling, and dynamic LoRA injection.
-    9. `VideoGen_LTX_2_5_get_task_list`: **LTX-2.5 Task Specifications**. Retrieves schemas, required inputs, and examples for all Lightricks LTX-2.5 tasks.
-    10. `VideoGen_LTX_2_5_get_task_status`: **LTX-2.5 Async Task Polling**. Queries real-time generation progress and public output video URLs.
+    5. `AudioGen_ACE_Music_Flash`: **Text to Music**. Creates complete songs from text style descriptions and optional lyrics using ACE Music v1 Flash with two-stage ABC score/plan generation.
+    6. `VideoGen_H3_run`: **MiniMax-H3 Video & Audio Generation**. Unified execution interface for 4 task modes (`t2va`, `i2va`, `flf2va`, `ref2va`) supporting multi-modal reference assets, keyframe guides, and ControlNet.
+    7. `VideoGen_H3_get_task_list`: **H3 Task Specifications**. Retrieves schemas, required inputs, and examples for all MiniMax-H3 tasks.
+    8. `VideoGen_H3_get_task_status`: **H3 Async Task Polling**. Queries real-time generation progress and public output video URLs.
+    9. `VideoGen_LTX_2_5_run`: **Lightricks LTX-2.5 Video & Audio Generation**. Unified execution interface for 5 task modes (`t2va`, `i2va`, `ta2va`, `ia2va`, `flf2va`) supporting audio-driven generation, keyframe interpolation, 2x spatial/temporal latent upscaling, and dynamic LoRA injection.
+    10. `VideoGen_LTX_2_5_get_task_list`: **LTX-2.5 Task Specifications**. Retrieves schemas, required inputs, and examples for all Lightricks LTX-2.5 tasks.
+    11. `VideoGen_LTX_2_5_get_task_status`: **LTX-2.5 Async Task Polling**. Queries real-time generation progress and public output video URLs.
 
 - **🧠 Cross-modal generation & editing**
   - **Instruction editing:** `FireRed-Image-Edit`, `LongCat-Image-Edit`, `ChronoEdit`, `Flux-Kontext-Dev` etc.
   - **Reference editing:** `ByteDance USO`
     - **Dynamic Subject & Style chains:** (for ByteDance USO) Inject an arbitrary number of subject and style reference images, automatically constructing resolution rescaling, VAE latent encoding, and multi-conditioning fusion chains for each input image.
-  - **Video generation:** [`🤗Minimax-H3`](https://huggingface.co/spaces/RioShiina/MiniMax-H3), `Pika H3 Flex`, `FastH3`, [`🤗LTX-2.5`](https://huggingface.co/spaces/RioShiina/LTX-2.5), `LTX-2.3`, `LTX-2`, `Wan-2.2`, `Wan-2.1`, `HunyuanVideo-1.5`, `HuMo`, `Kandinsky`
+  - **Video generation:** [`🤗Minimax-H3`](https://huggingface.co/spaces/RioShiina/MiniMax-H3), `Pika H3 Flex`, `FastH3`, `PAN2`, [`🤗LTX-2.5`](https://huggingface.co/spaces/RioShiina/LTX-2.5), `LTX-2.3`, `LTX-2`, `Wan-2.2`, `Wan-2.1`, `HunyuanVideo-1.5`, `HuMo`, `Kandinsky`
     - **Dynamic Multi-Modal Reference chains:** (for MiniMax-H3 / REF2VA) Dynamically mount arbitrary numbers of reference audios, reference images, and video slices at runtime to expand the model's conditioning guidance network.
     - **Dynamic Latent Spatial & Temporal Upscaling chains:** (for LTX-2.5) Seamlessly switch between standard generation, 2x spatial upscaler, 2x temporal upscaler, or multi-stage combined latent enhancement pipelines.
     - **Dynamic Track Generation & Concat chains:** (for WanMove) Dynamically generate multiple motion tracks and concatenate them on the fly into complex, continuous camera trajectories.
     - **Dynamic Long-Sequence Chunk Extension chains:** (for Wan 2.2 S2V, InfiniteTalk, Animate) Cooperating with context-passing mechanisms, dynamically calculate chunk counts and recursively assemble multi-stage extension samplers and latent conduits for seamless chunked rendering of long videos.
-  - **Audio generation:** `MiniMax-Music3`, `ACE-Step 1.5`, `ACE-Step`
+  - **Audio generation:** `ACE Music v1 Flash`, `MiniMax-Music3`, `ACE-Step 1.5`, `ACE-Step`
   - **3D generation:** `Pixal3D & TRELLIS.2`, `Hunyuan3D-2`
 
 - **⚡ Asynchronous Tasks & Persistent History**

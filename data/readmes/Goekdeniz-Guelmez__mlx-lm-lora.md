@@ -260,7 +260,7 @@ mlx_lm_lora.train \
 **Key Parameters:**
 
 - `--beta`: KL penalty strength (default: 0.1)
-- `--dpo-cpo-loss-type`: Loss function - `sigmoid`, `hinge`, `ipo`, or `dpop`
+- `--dpo-cpo-loss-type`: Loss function - `sigmoid`, `hinge`, `ipo`, `dpop`, or `dpo_norm` (DPO only: sigmoid on mean per-token log-probs, open-instruct's default)
 - `--delta`: Margin for hinge loss (default: 50.0)
 - `--reference-model-path`: Reference model path (uses main model if not specified)
 
@@ -432,6 +432,7 @@ mlx_lm_lora.train \
 - `--reward-functions-file`: Path to custom reward functions file
 - `--reward-weights`: JSON list of weights for each reward function
 - `--grpo-loss-type`: Loss variant - `grpo`, `bnpo`, or `dr_grpo`
+- `--advantage-epsilon`: Positive constant added to each group's reward standard deviation when normalizing advantages (default: 1e-4; open-instruct uses 1e-8)
 
 GRPO scores the exact sampled tokens with their prompt context, including the
 first completion token and any sampled stop token. Each rollout is used for one
@@ -970,7 +971,7 @@ store optimizer moments, so for large full fine-tunes pass
 
 ```shell
 --beta 0.1                        # KL penalty strength
---dpo-cpo-loss-type sigmoid       # sigmoid, hinge, ipo, dpop
+--dpo-cpo-loss-type sigmoid       # sigmoid, hinge, ipo, dpop (DPO: dpo_norm)
 --delta 50.0                      # Margin for hinge loss
 --reference-model-path <path>     # Reference model path
 ```
@@ -1007,6 +1008,7 @@ store optimizer moments, so for large full fine-tunes pass
 --reward-functions-file <path>    # Custom reward functions file
 --reward-weights "[0.5, 0.5]"    # JSON list of reward weights
 --grpo-loss-type grpo             # grpo, bnpo, dr_grpo
+--advantage-epsilon 1e-4          # Added to group reward std in advantages
 ```
 
 **GSPO (GRPO + Importance Sampling):**

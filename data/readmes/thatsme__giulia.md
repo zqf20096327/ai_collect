@@ -1,14 +1,10 @@
 # Giulia
 
-> **Build 210** · v0.3.15 and later unreleased builds (see `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md)) · 2026-12-15 · **Status**: pre-1.0 — APIs may break between minor releases until v1.0.
+> **Build 249** · v0.4.0 and later unreleased builds (see `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md)) · 2026-12-17 · **Status**: pre-1.0 — APIs may break between minor releases until v1.0.
 
-![Giulia Logic Monitor](docs/screenshot/giulia_monitor.jpg)
+![Giulia monitor interface: page menu, project status with the recent scans opened, dependency graph with edge-kind and fan-in/fan-out filters, and module details with the index details opened](docs/screenshot/new_monitor_04.png)
 
-![Giulia Blast Radius](docs/screenshot/blast_radius.jpg)
-
-> **Giulia is the eyes, not the brain.** It analyzes your codebase and serves structured data over REST and MCP. Your LLM client — anything that speaks REST or MCP — is the reasoner. Giulia never calls an LLM in production, never edits your source, never runs autonomously. In your project folders it writes its own cache (`.giulia/cache/`); the only other file it can touch is `mix.lock`, which the `mix deps.get` of its xref compile updates when the lock is out of date.
->
-> *Legacy note*: a self-hosted local-chat inference layer (`POST /api/command`, internal LLM-provider tree) shipped in early v0.x and still loads, but is **deprecated as of v0.3.8** and will be removed in v0.4.0. The shipped product is the read-only data surface — see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) Section 18.
+> **Giulia is the eyes, not the brain.** It analyzes your codebase and serves structured data over REST and MCP. Your LLM client — anything that speaks REST or MCP — is the reasoner. Giulia never calls an LLM, never edits your source, never runs autonomously. In your project folders it writes only its own cache (`.giulia/cache/`); the `mix deps.get` of its xref compile can rewrite `mix.lock`, and the lock is put back as it was once the compile is done.
 
 Giulia is a persistent, local-first code intelligence daemon built in Elixir/OTP. It runs as a long-lived background process with multi-project awareness, providing AST-level code intelligence, a Property Graph, runtime BEAM introspection, and semantic search -- via both a REST API and native MCP (Model Context Protocol) integration.
 
@@ -103,12 +99,12 @@ Add Giulia as an MCP server in your client config (`.mcp.json`):
 }
 ```
 
-Set `GIULIA_MCP_KEY` in your env / compose before starting; the MCP server only loads if it's set. Once wired, your LLM client sees 80 tools — every read-only Giulia endpoint becomes a tool call without HTTP plumbing.
+Set `GIULIA_MCP_KEY` in your env / compose before starting; the MCP server only loads if it's set. Once wired, your LLM client sees 75 tools — the API's endpoints become tool calls without HTTP plumbing.
 
 ## Architecture
 
 ```
-LLM client / CLI client
+LLM client / scripts
          |
          | HTTP (REST) or MCP
          v
@@ -118,7 +114,7 @@ LLM client / CLI client
 | Static analysis  |  ^  | Runtime profiling |
 | Scans, graphs,   |  |  | Burst detection   |
 | embeddings       |  |  | Performance data  |
-| MCP server       |  |  |                   |
+| MCP server       |  |  | Monitor UI (/ui)  |
 +------------------+  |  +-------------------+
   |          |        |
   v          v        | Distributed Erlang
@@ -148,28 +144,50 @@ LLM client / CLI client
 | [docs/INSTALLATION.md](docs/INSTALLATION.md) | Prerequisites, setup, configuration, troubleshooting |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System design, OTP supervision tree, data flow, scan lifecycle, 12 graph-builder passes |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | Per-variable reference for `priv/config/*.json` (scoring and enrichment caps, dispatch patterns, scan roots, OTP checks) and the cache-invalidation contract |
-| [docs/API.md](docs/API.md) | REST API and MCP reference (93 endpoints across 10 categories) |
+| [docs/API.md](docs/API.md) | REST API and MCP reference (82 endpoints across 8 categories) |
 | [docs/REPORT_RULES.md](docs/REPORT_RULES.md) | Standard report-generation procedure for AI agents and humans |
 | [docs/TESTING.md](docs/TESTING.md) | Test environment setup, running tests, conventions |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Development workflow, build counter rules, PR process |
 | [docs/CODING_CONVENTIONS.md](docs/CODING_CONVENTIONS.md) | Code style, patterns, naming conventions |
-| [SECURITY.md](SECURITY.md) | Path sandboxing, constitution enforcement, threat model |
+| [SECURITY.md](SECURITY.md) | Path sandboxing, input validation, threat model |
 
 ## Visual Dashboards
 
-### Logic Monitor (`/api/monitor`)
+### Monitor interface (`http://localhost:4001/ui`)
 
-Real-time cognitive flight recorder. Every REST call, inference step, LLM call, and tool execution streams via SSE. Project-scoped filtering lets you isolate events per codebase when analyzing multiple projects.
+A Phoenix LiveView interface served by the monitor container. It reads the
+worker's index over Erlang distribution and updates itself after every scan,
+without a page reload. A header menu switches between five pages, keeping
+the selected project.
 
-### Graph Explorer (`/api/monitor/graph`)
+**Graph page** (`/ui?project=/projects/<name>&focus=<Module>`):
+- **Project status**: index state, last scan, cache and Merkle root, freshness, compile outcome, toolchain match, graph counts, and the recent scans, refreshes and warm restores with their duration and outcome.
+- **Graph**: opens on a focus module (by default the most connected one) and its neighbours to a chosen depth (0–3), never the whole topology. A click on a module spreads its neighbours around it and dims the rest; a double-click adds its neighbours to the graph. Test modules and modules outside the project (behaviours such as `GenServer`) are left out unless asked for, any path prefix can be excluded, modules can be grouped by namespace, and the drawn graph can be filtered by edge kind (`calls`, `depends_on`, `implements`, `references`), minimum fan-in and fan-out, and a cap on the modules drawn (300 by default, the highest heatmap scores first), with a note of how many are left out.
+- **Module**: the selected module's heatmap zone and score, change risk, unresolved calls, runtime hot spots and index details.
+- **Analysis**: one analysis at a time (dependency cycles, god modules, facades, dead code, unprotected hubs, OTP process risks, behaviours with one implementer, isolated complexity, orphan specs, duplicate logic, unresolved calls), each explained in one line; its modules are listed and highlighted in the graph.
+- **Supervision tree**: the project's supervisors and their children in start order, with strategy, restart types, dynamic supervisors, conditional children and child lists built at run time; a module in it focuses the graph.
 
-Interactive dependency graph visualization powered by Cytoscape.js. Four views:
-- **Dependency Graph**: Full module topology, nodes colored by heatmap zone (red/yellow/green), sized by centrality
-- **Heatmap**: Emphasizes risky modules, dims healthy ones
-- **Blast Radius**: Click any module to see depth-1/2 impact propagation (the second screenshot above shows this view)
-- **Hub Map**: Highlights high-degree modules
+Every panel folds to its title on a click of the title.
 
-Supports force-directed, hierarchical, circle, and concentric layouts. Click any node for score, centrality, complexity, and test coverage details.
+**Requests page** (`/ui/requests`): the worker's REST calls as they happen, filtered to the selected project and by path prefixes to hide, with each response body on demand.
+
+![Requests page: the worker's REST calls for the selected project, with status and duration](docs/screenshot/requests_monitor_01.png)
+
+**Runtime page** (`/ui/runtime`): the worker's pulse, alerts, a trend of memory, processes and run queue, and its top processes by reductions, memory or message queue; the burst profiles the monitor records when the worker's activity spikes (peak usage, hot modules); the monitor's connection phase, and an observation of another BEAM node started and stopped from the page, showing that node's latest sample, trend and hottest processes while it runs, and the finished observations with their profiles. Refreshed every 5 seconds.
+
+![Runtime page: worker pulse, alerts, trends and top processes, a recorded burst profile with its peak and hottest modules, connection and observation](docs/screenshot/runtime_burst_monitor_01.png)
+
+![Runtime page observing another BEAM node: its latest sample, trend and hottest processes, with a growing message queue](docs/screenshot/observation_monitor_01.png)
+
+![A finished observation opened on its profile: peak usage, notes and hottest modules of the observed node](docs/screenshot/observation_details_monitor_01.png)
+
+**Storage page** (`/ui/storage`): for the selected project, on demand, the L2 cache check (Merkle tree), L1 against L2, L1 against L3 (ArcadeDB), and the compaction of the L2 cache (confirmed first, optionally pruning old ArcadeDB builds), each with its verdict and full report.
+
+![Storage page: L2 cache check, L1 against L2 and L3, and L2 compaction](docs/screenshot/storage_monitor_01.png)
+
+**Config page** (`/ui/config`): the `priv/config/*.json` files, each marked as the shipped default or a local version, with what a change affects. A file is edited as a form built from it (groups with their descriptions, one field per value, lists one item per line) or as JSON text. *Validate* checks the edit against the shape of the shipped default and the file's own loader; *Save locally* writes it to the override folder (`config.local/` by default) and applies it on both containers without a restart: metrics are recomputed in the background where they depend on the file, and for the files that shape the index the page offers to rescan projects. A form save changes only the text of the edited values, so the local file differs from the default by those values alone. *Back to default* removes the local version.
+
+![Config page: the configuration files with what a change affects, and scoring.json edited as a form](docs/screenshot/config_scoring_monitor_01.png)
 
 ## Self-Analysis Demo
 
@@ -189,17 +207,17 @@ Highlights from the Build 146 snapshot:
 
 ### Status
 
-- **Version**: v0.3.15; later builds are listed under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md), and `GET /health` reports the running build
+- **Version**: v0.4.0; later builds are listed under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md), and `GET /health` reports the running build
 - **Stability**: pre-1.0 — API contracts may break between minor releases until v1.0.
 - **Tests**: an ExUnit suite of unit, adversarial and integration tests, StreamData properties, and golden fixtures that freeze extraction output; the summary line of a test run gives the current counts ([docs/TESTING.md](docs/TESTING.md)).
 
 ### Capabilities
 
-- **API**: 93 endpoints across 10 categories (core, discovery, index, knowledge, intelligence, runtime, search, transaction, approval, monitor)
-- **MCP**: native server exposing 80 tools + 5 resource templates, bearer-token auth
+- **API**: 82 endpoints across 8 categories (core, discovery, index, knowledge, intelligence, runtime, search, monitor)
+- **MCP**: native server exposing 75 tools + 5 resource templates, bearer-token auth
 - **Storage**: three-tier (ETS L1 + CubDB L2 + ArcadeDB L3) with startup warm-restore from L2 so `/api/projects` stays populated across `docker compose restart`. L2 cache auto-invalidates on code-tier or config-file edits via the CodeDigest envelope.
 - **Containers**: dual-container (worker + monitor)
-- **Visualization**: Logic Monitor (SSE) + Graph Explorer (Cytoscape.js)
+- **Visualization**: monitor interface (Phoenix LiveView on the monitor container: graph, requests, runtime, storage, configuration editing)
 
 ### Design commitments
 
@@ -210,27 +228,16 @@ Highlights from the Build 146 snapshot:
 
 ### Configuration surface
 
-Tunable behaviour lives in JSON, edited and reloaded via daemon restart (no recompile). Edits to every file except `relevance.json` invalidate the cached graph and metrics through the CodeDigest envelope; `relevance.json` applies at read time (see [docs/CONFIGURATION.md](docs/CONFIGURATION.md)).
+Tunable behaviour lives in JSON (no recompile). The files in `priv/config/` are the shipped defaults; a file of the same name in the override folder (`GIULIA_CONFIG_DIR`, mounted from `config.local/` by `docker-compose.yml`, ignored by git) takes the default's place. Overrides are edited and applied live from the monitor's Config page, or by hand followed by a daemon restart. Edits to every file except `relevance.json` and `live_reindex.json` invalidate the cached graph and metrics through the CodeDigest envelope, which covers the file in use; `relevance.json` applies at read time and `live_reindex.json` only times refreshes (see [docs/CONFIGURATION.md](docs/CONFIGURATION.md)).
 
-- [`priv/config/scoring.json`](priv/config/scoring.json) — heatmap and change_risk scoring constants
-- [`priv/config/dispatch_patterns.json`](priv/config/dispatch_patterns.json) — runtime-dispatch patterns the AST walker can't see
-- [`priv/config/scan_defaults.json`](priv/config/scan_defaults.json) — source roots, enrichment payload roots, ArcadeDB history retention
-- [`priv/config/enrichment_sources.json`](priv/config/enrichment_sources.json) — enrichment source registry + per-tool severity maps
-- [`priv/config/dispatch_invariants.json`](priv/config/dispatch_invariants.json) — project-root markers, OTP/framework implicit functions, known-behaviour callback signatures, Phoenix HTTP verbs *(v0.3.8+)*
-- [`priv/config/relevance.json`](priv/config/relevance.json) — bucket boundaries for `?relevance=high|medium|all` on `dead_code` / `conventions` / `duplicates` *(v0.3.8+)*
-- [`priv/config/otp_checks.json`](priv/config/otp_checks.json) — patterns and thresholds of the OTP process-architecture checks (`otp_risks`)
-
-### Deprecated — will be removed in v0.4.0
-
-The early-v0.x local-chat inference layer (Giulia ran an internal Observe-Orient-Decide-Act loop calling LM Studio / Anthropic / etc., dispatching write-tools behind interactive approval gates):
-
-- `Giulia.Inference.*` (32 modules), `Giulia.Provider.*` (6 LLM providers)
-- HTTP endpoints `POST /api/command`, `POST /api/command/stream`, `/api/approval/*`, `/api/transaction/*`
-- MCP tools under `approval_*` / `transaction_*` prefixes
-- Write-tools `patch_function`, `bulk_replace`, `rename_mfa`
-- Compose env vars `LM_STUDIO_URL`, `ANTHROPIC_API_KEY`, `GROQ_API_KEY`, `GEMINI_API_KEY`
-
-Canonical LLM integration is now external clients calling Giulia over REST or MCP. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) Section 18 for the full deprecation set.
+- [`priv/config/scoring.json`](priv/config/scoring.json) — heatmap and change_risk scoring constants ([form view](docs/screenshot/config_scoring_monitor_01.png))
+- [`priv/config/dispatch_patterns.json`](priv/config/dispatch_patterns.json) — runtime-dispatch patterns the AST walker can't see ([form view](docs/screenshot/config_dispatch_patterns_monitor_01.png))
+- [`priv/config/scan_defaults.json`](priv/config/scan_defaults.json) — source roots, enrichment payload roots, ArcadeDB history retention ([form view](docs/screenshot/config_scan_defaults_monitor_01.png))
+- [`priv/config/enrichment_sources.json`](priv/config/enrichment_sources.json) — enrichment source registry + per-tool severity maps ([form view](docs/screenshot/config_enrichment_sources_monitor_01.png))
+- [`priv/config/dispatch_invariants.json`](priv/config/dispatch_invariants.json) — project-root markers, OTP/framework implicit functions, known-behaviour callback signatures, Phoenix HTTP verbs *(v0.3.8+)* ([form view](docs/screenshot/config_dispatch_invariants_monitor_01.png))
+- [`priv/config/relevance.json`](priv/config/relevance.json) — bucket boundaries for `?relevance=high|medium|all` on `dead_code` / `conventions` / `duplicates` *(v0.3.8+)* ([form view](docs/screenshot/config_relevance_monitor_01.png))
+- [`priv/config/otp_checks.json`](priv/config/otp_checks.json) — patterns and thresholds of the OTP process-architecture checks (`otp_risks`) ([form view](docs/screenshot/config_otp_checks_monitor_01.png))
+- [`priv/config/live_reindex.json`](priv/config/live_reindex.json) — when projects in use are refreshed after their files change ([form view](docs/screenshot/config_live_reindex_monitor_01.png))
 
 ## License
 

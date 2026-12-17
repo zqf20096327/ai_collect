@@ -1064,11 +1064,13 @@ as a TLA+ spec's state is its variables:
   rewritten to pass the vars as a map (`(f x st)` gives `[value st']`)
   and checked by writ's kernel like any other; what the rewrite cannot
   model is refused, so the law keeps writ's status.
-- Steps at once: two branches of an `all` may share a var only to read
-  it, and a step an `any` races may update none. Laws over one
-  interleaving of the branches then hold of every interleaving; anything
-  else is refused, as is a fork whose steps touch the vars in a way writ
-  cannot read.
+- Steps at once: where two branches of an `all` share a var only to
+  read it, laws over one interleaving of the branches hold of every
+  interleaving. Where one updates a var another reads or updates, those
+  laws are refused, and the model check, the ranks and action properties
+  take every interleaving of the branches' steps instead. A step an
+  `any` races may update no var, and a fork whose steps touch the vars in
+  a way writ cannot read is refused.
 - A loop whose steps pass their input on unchanged but update a var
   does not count as passing its state on: the steps on it range over
   every round.
@@ -1368,8 +1370,17 @@ relates each step's state before to its state after:
   value; without `:keep` it is the whole state, the position and the
   value. A is `(fn [s s'] ..)` or a fn's name; an outcome in `:out` is
   read by the value the run ended with.
+- In a spec with `vars` the state carries them: A may read them,
+  `(fn [s s' v v'] ..)` with the vars before and after the step (as an
+  `ensures` of four), the view may, `(fn [s v] ..)`, and the whole state
+  is the position, the value and the vars. Other temporal properties are
+  not yet built for a spec with vars.
 - `g#temporal:name` searches for a step that breaks it, fairness aside;
-  the law's run ends with that step, its two states in `:meta :breaks`.
+  the law's run ends with that step, its two states in `:meta :breaks`
+  (and the vars in `:breaks :vars`). Where the spec asks for a
+  `model-check` whose search saw every state, the search from an input is
+  that search's graph, however many states it has; else a search of its
+  own stops at 1000 states and leaves the law tested within that bound.
 - It is proved by induction: `g#temporal:name:keep:t` (the step keeps
   the type) and `:act:t` (from the type, and the invariants `:invariant`
   names, the step meets `[A]_v`) per transition, and the kernel's check of
@@ -1378,7 +1389,33 @@ relates each step's state before to its state after:
 - `(=> (eventually (always-action A ..)) (eventually p))`, or with
   `(infinitely-often p)`, is a liveness property with `◇□[A]_v` as its
   premise: a fair lasso whose loop takes only steps that meet `[A]_v`
-  breaks it. It is searched, not proved.
+  breaks it. With `:rank` it is proved as `(eventually p)` or
+  `(infinitely-often p)` would be, but its `:rank:t` and `:fair:t`
+  obligations range only over steps that meet `[A]_v`: from the point the
+  premise holds on, every step does (`writ.lean.action-live`).
+
+`(infinitely-often (must-change A v))`, also `(always (eventually ..))`,
+is TLA+'s `[]<><<A>>_v` (quint's `always(eventually(A.mustChange(v)))`):
+a step that meets A and changes the view happens infinitely often.
+
+```clojure
+;; quint's actionProperties.qnt notes, WF_vars(Machine) => []<><<Machine>>_x
+(temporal machine-infinitely-often
+  (infinitely-often (must-change (fn [s t] (machine? s t)) [:x]))
+  :fair [[:weak :machine]])
+```
+
+- The view is as for `always-action`, without one the whole state.
+- `g#temporal:name` searches for a fair lasso whose loop takes no
+  `<<A>>_v` step. In a spec with `model-check` the same search also runs
+  over the model check's graph, every state reachable from every input;
+  finding no lasso there still leaves it tested.
+- With `:rank` (and `:via` to pick the fair action H) it is proved:
+  `:rank:t` (every step is an `<<A>>_v` step or raises no rank), `:fair:t`
+  (an H step that changes the state is one, or lowers the rank),
+  `:enabled:pos` (H is enabled at every position) and `:keep:t`. The
+  kernel checks the composition, `Writ.Action.recurrent_by_rank`. H must
+  be enabled at every position, the first step's included.
 
 ### Running the graph: writ.run
 
@@ -2022,10 +2059,26 @@ is a record type, each key with the type of its value:
 
 A value of the record is a map with every key whose type is not `(Opt T)`,
 each holding a value of its type. An `(Opt T)` key may be absent or nil.
-The map is open: keys the record does not name may be there too, though
-generated values carry only the named ones, an `(Opt T)` key now absent,
-now nil, now set. `refine` names a record, as `Member` above, and carves
-states out of it, as `Fresh`.
+The map is open: keys the record does not name may be there too, in any
+order. Generated values carry the named keys, an `(Opt T)` key now absent,
+now nil, now set, and a law's values now and then one key more,
+`:writ.spec/other`, so a law that counts or compares a whole record meets
+one with a key it did not expect. `refine` names a record, as `Member`
+above, and carves states out of it, as `Fresh`.
+
+A record whose values have no other keys, quint's and TLA+'s records, a map
+over a fixed set of keys, is closed:
+
+```clojure
+(refine Stages (Closed {:a Stage, :b Stage, :c Stage}))
+```
+
+`Stages` is the record with the predicate `(writ.spec/closed? x #{:a :b
+:c})`: writ's check of the type refuses a map with another key, and a law
+over it may count its keys. The static check, the generator and the prover
+read it as the record it closes. The kernel route reads every other record
+open, its named entries and any others, so it does not check a law that
+holds only of the closed ones (see docs/trusted-base.md).
 
 The code builds records as map literals and reads them with `(:k m)`,
 `get`, `assoc`, `dissoc` and `{:keys [...]}` destructuring. The static
@@ -2130,77 +2183,4 @@ e2))))`, is proved or refuted by the solver. A spec's alias of
 
 An `exists` over a `Nat` or `Int` whose body is bounds on it, with the
 spec's own one-expression helpers read through, means the bounds meet:
-`(exists [t Nat] (and (<= s1 t) (< t e1) (<= s2 t) (< t e2)))` holds
-exactly when each lower bound is below each upper one: `(<= (+ s1 1) e1)`,
-`(<= (+ s1 1) e2)`, `(<= (+ s2 1) e1)`, `(<= (+ s2 1) e2)`. writ reads it
-that way, so a law of that shape is proved or refuted by the
-solver, where a nested `exists` of any other shape is only sampled:
-
-```clojure
-(defn holds? [s t] (and (<= (:start s) t) (< t (:end s))))
-
-(law overlap-means-a-shared-unit
-  (forall [a Span, b Span]
-    (=> (overlaps? a b) (exists [t Nat] (and (holds? a t) (holds? b t))))))
-```
-
-```clojure
-(law reading-past-the-end-throws
-  (forall [v (Vec Nat), i Nat] (= (throws? (at v i)) (>= i (count v)))))
-```
-
-A `forall` may range over fns: a variable of type `(-> Nat Bool)` is a
-pure fn, each one answering the same arguments the same way, drawn at
-random like any value. A law over them says what the code does with any
-fn it is given:
-
-```clojure
-(law what-is-kept-passes
-  (forall [p (-> Nat Bool), xs (List Nat)] (every? p (keep-where p xs))))
-```
-
-A generated fn in a counterexample prints as the calls it answered, `p =
-(fn {0 true, 3 false})`.
-
-Inside a law, a free name refers first to the target's public fns, then to
-the spec's own helpers, then to the target's private fns and values, then
-to `clojure.core`. A spec need not make anything public to say what it
-does: `(law (forall [x Int] (<= (clamp x) limit)))` may call a `defn-` and
-read a `def ^:private` of the target, and so may every law writ makes for
-it (an ann's `:requires` and `:ensures`, the state graph's steps, a
-behaviour graph's steps and routes, `fails`, `example`, termination). A
-private name the spec's namespace already resolves, a helper of its own
-or a `clojure.core` fn the target shadows, stays the spec's. The law is
-reported as written; it runs through the var, `@#'target/clamp`.
-
-### The call graph
-
-Laws say what the code computes. They can't say how the code is put
-together, and an implementation can compute the right thing through the
-wrong structure: it inlines a helper instead of calling it, so the two
-drift apart the next time the helper changes, or it skips a layer and
-checks validity itself instead of going through the fn that owns the
-rule. Every law still holds. `calls` states the structure:
-
-```clojure
-(ns my.pipeline-spec
-  (:require [clojure.string :as str]
-            [writ.spec :refer [spec ann law calls]]))
-
-(spec my.pipeline)
-
-(calls normalize [str/lower-case str/trim])
-(calls respond   [valid?])
-(calls handle    [normalize respond])   ; not valid?: respond owns that
-```
-
-`(calls f [g ...])` means `f`'s direct calls are exactly that set, no
-more and no fewer. A plan often knows the layers but not every helper, so
-the map form states reach instead:
-
-```clojure
-(calls handle {:through [normalize respond] :not [str/upper-case]})
-```
-
-`:through` names fns `handle` must reach, directly or through any chain
-of the namespace's own fns; `:not` names fn
+`(exists [t Na

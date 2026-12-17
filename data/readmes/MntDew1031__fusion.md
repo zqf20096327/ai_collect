@@ -21,19 +21,19 @@ A local-first agent for local models.
 
 | Tool approval | Side Chat | Model settings |
 | --- | --- | --- |
-| <img src="docs/images/fusion-mac-approval.png" alt="Fusion tool approval prompt" width="290"> | <img src="docs/images/fusion-mac-side-chat.png" alt="Side Chat answering a question about a project edit" width="290"> | <img src="docs/images/fusion-mac-models.png" alt="Fusion model settings" width="290"> |
+| <img src="docs/images/fusion-mac-approval.png" alt="Trail-Distance review awaiting approval to append km to the return value in trail_distance.py, with both lines visible" width="290"> | <img src="docs/images/fusion-mac-side-chat.png" alt="Temporary Side Chat in Trail-Distance explains that trail_distance.py now returns labels such as 4.2 km" width="290"> | <img src="docs/images/fusion-mac-models.png" alt="Fusion Models form showing the OpenAI compatible provider, loopback home address, and exact model ID" width="290"> |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/fusion-mac-hero-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="docs/images/fusion-mac-hero-light.png">
-  <img src="docs/images/fusion-mac-hero-light.png" alt="Fusion on Mac with expanded tool steps and an applied edit" width="880">
+  <img src="docs/images/fusion-mac-hero-light.png" alt="The Trail-Distance project chat shows the request and confirms that trail_distance.py now returns labels with km" width="880">
 </picture>
 
 ## Downloads
 
 | Platform | Status | Get it |
 | --- | --- | --- |
-| Mac | 1.0 Beta 3 (macOS 14+, Apple Silicon) | [DMG](https://github.com/MntDew1031/fusion/releases/tag/fusion-1.0.0-485). Updates are available in the app. |
+| Mac | 1.0 Beta 3 (macOS 14+, Apple Silicon) | [DMG](https://github.com/MntDew1031/fusion/releases/tag/fusion-1.0.0-492). Updates are available in the app. |
 | Windows | Early Preview (x64) | [Installer](https://github.com/MntDew1031/fusion/releases/tag/windows-0.8.0-dev.19-80020) (dev.19). Windows shows an “unknown publisher” warning because the build has no public signing certificate yet. Click **More info → Run anyway**. Updates are available in the app. |
 | Linux | Early Preview (x86_64) | [AppImage or `.deb`](https://github.com/MntDew1031/fusion/releases/tag/linux-0.8.9) (0.8.9). Only lightly tested, on one Omarchy (Arch + Hyprland) laptop. Expect rough edges. There are no automatic updates yet. Check the Releases page for new builds. If your file manager can't open the AppImage, run it from a terminal. |
 | Web | Early Preview | [Self-host with Docker Compose](docs/self-hosting.md). |
@@ -56,7 +56,7 @@ See [known limitations](docs/macos/1.0-known-limitations.md) before relying on F
 
 ## Optional account providers
 
-On Mac, Fusion supports the open-source Codex CLI (Apache-2.0) and Claude Code as optional account providers. Install a supported CLI separately and sign in with your own account. You are responsible for your use under each provider's terms and usage policies. OpenAI, OpenRouter, and compatible servers also support API-key connections on Mac.
+On Mac, Fusion supports Codex and Claude Code as optional account providers. Mac packages can include the open-source Codex CLI (Apache-2.0) and its license. Claude Code requires a separate supported CLI installation. Sign in with your own account and follow each provider's terms and usage policies. OpenAI, OpenRouter, and compatible servers also support API-key connections on Mac.
 
 Fusion is independent and is not affiliated with, endorsed by, or sponsored by OpenAI or Anthropic. OpenAI, ChatGPT, Codex, Anthropic, Claude, and Claude Code are trademarks of their respective owners; names here describe compatibility only.
 

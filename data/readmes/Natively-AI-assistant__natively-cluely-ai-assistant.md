@@ -5,9 +5,11 @@
 
 </div>
 
-**Natively is a desktop AI interview copilot and meeting note taker for macOS and Windows.** It listens to your call, answers questions live in an overlay that is hidden from screen shares, and writes the notes, action items and follow-up email when the call ends, with no bot joining Zoom, Google Meet or Teams.
+**Natively is a desktop AI interview assistant that helps job seekers answer live interview questions, and a bot-free meeting note taker, on macOS 12+ and Windows 10/11.** In a behavioral, coding or system design round it hears the question and answers in an overlay that is hidden from screen shares. After any call it writes the notes, action items and follow-up email, with no bot joining Zoom, Google Meet or Teams.
 
-It is built for job seekers in live interviews (behavioral, coding and system design rounds) and for anyone who wants private meeting notes. Natively is **source-available**: the code is public under the [Natively Personal Use Source License v1.0](LICENSE), free for personal, educational, research and non-commercial use, and any commercial use needs a written license.
+**Price:** $0 for personal use with your own AI keys or a local Ollama model, no card needed. Natively Pro is $30 a year (or $60 lifetime). The hosted Natively API starts at $8 a month (Standard), and a one-time $5 Light pack covers 2 hours within 2 days, with nothing to renew. Every plan: [heynatively.com/pricing](https://heynatively.com/pricing). **License:** source-available under the [Natively Personal Use Source License v1.0](LICENSE): free for personal, educational, research and non-commercial use, and commercial use needs a written license.
+
+**Official repository and website:** this repository, [github.com/Natively-AI-assistant/natively-cluely-ai-assistant](https://github.com/Natively-AI-assistant/natively-cluely-ai-assistant), is the only official source of Natively, and [heynatively.com](https://heynatively.com) is its only website. Current prices are always on [heynatively.com/pricing](https://heynatively.com/pricing); copies of this README on other sites and in forks can be out of date.
 
 | How you run it | Price | What you get |
 | :-- | :-- | :-- |
@@ -17,8 +19,6 @@ It is built for job seekers in live interviews (behavioral, coding and system de
 | Natively API plan | **From $8 a month** (Standard) | AI, live transcription and web search on one key, with no provider accounts. One-time packs from $5. |
 
 **On heynatively.com:** [Pricing](https://heynatively.com/pricing) · [How Natively compares](https://heynatively.com/compare) · [Security and data flow](https://heynatively.com/security) · [Forks and license guide](https://heynatively.com/blog/forks-and-alternatives) · [Download](https://github.com/Natively-AI-assistant/natively-cluely-ai-assistant/releases/latest)
-
-**Official repository and website:** this repository, [github.com/Natively-AI-assistant/natively-cluely-ai-assistant](https://github.com/Natively-AI-assistant/natively-cluely-ai-assistant), is the only official source of Natively, and [heynatively.com](https://heynatively.com) is its only website. Current prices are always on [heynatively.com/pricing](https://heynatively.com/pricing); copies of this README on other sites and in forks can be out of date.
 
 <div align="center">
 
@@ -195,7 +195,7 @@ While other tools act as simple API wrappers, Natively is a complete, native int
 
 - **Ready in a Minute, No API Keys:** Install, start a meeting, and Natively answers. A 30-minute free trial starts on its own the first time, and a [Natively plan](#natively-plans-ready-to-use-no-api-keys) (from $8/month, or a one-time $5 pack) gives you AI, live transcription and web search on one key. Switch to your own keys or local models whenever you like.
 - **Native Audio Capture (<500ms):** Built with Rust and Zero-Copy ABI transfers, bypassing generic web-audio limitations for ultra-low latency.
-- **Local Whisper STT (On-Device):** 100% on-device speech-to-text using optimized ONNX models (Moonshine-tiny, Moonshine-base, Whisper-large-v3-turbo, distil-large-v3, Parakeet CTC 0.6B, and Parakeet TDT 0.6B v3 for 25 languages). Uses hardware acceleration (CoreML/Metal GPU on Apple Silicon, DirectML on Windows, quantized int8 on CPU) with zero cloud fees or data exposure.
+- **Local Whisper STT (On-Device):** 100% on-device speech-to-text using optimized ONNX models (Moonshine-tiny, Moonshine-base, Whisper-large-v3-turbo, distil-large-v3, Parakeet CTC 0.6B, Parakeet TDT 0.6B v3 for 25 languages, and Cohere Transcribe 2 and Transcribe 2 Nano for 14 languages). Uses hardware acceleration (CoreML/Metal GPU on Apple Silicon, DirectML on Windows, quantized int8 on CPU; the Cohere models run on the CPU) with zero cloud fees or data exposure.
 - **Apple Speech STT (On-Device):** On macOS 26, Natively can transcribe through Apple's `SpeechAnalyzer` and `SpeechTranscriber` without an API key or sending audio to a speech provider.
 - **Dual-Channel Intelligence:** Distinct pipelines for system audio (what they say) and your microphone (what you dictate) ensuring perfect transcription without room noise.
 - **The Most Advanced Stealth We Compare:** Hidden from screen shares, the Dock and the taskbar, disguised in the process list, with tooltips, dialogs and notifications kept out of the share too. Hardened release after release, and best-effort like any stealth.
@@ -622,16 +622,16 @@ While Natively is **free for personal, educational, research, and non-commercial
   </a>
 </p>
 
-### What's New in v3.3.1 (Latest Release)
+### What's New in v3.3.2 (Latest Release)
 
-**Answers that know your projects, now on your own keys.** Project Intel and Profile Intelligence with just a Pro licence, a better Auto Answer model, your GitHub repos as interview sources, Natively hidden on mirrored screens, and run results in page capture.
+**Answers that wait for the question.** Auto Answer that decides before it writes, Project Intel and Profile Intelligence with just a Pro licence, your GitHub repos as interview sources, Natively hidden on mirrored screens, and run results in page capture.
 
 #### New
 
 | Feature | What it does |
 | :------ | :----------- |
 | **Pro on your own keys** | **Project Intel** needs only a Pro licence, no Natively key, and **Profile Intelligence** runs on every AI provider, including OpenRouter, NVIDIA NIM, LiteLLM, OpenCode and Groq. New in v3.3.1. |
-| **Better Auto Answer model** | A new on-device model decides more accurately which questions are meant for you, so Auto Answer answers those and stays quiet for the rest. In **Settings → Intelligence**. |
+| **Auto Answer decides first** | Auto Answer decides a question is meant for you before it starts writing, so an answer never starts from half a question, and the on-device model that decides installs in the background. In **Settings → Intelligence**. New in v3.3.2. |
 | **Your projects in interviews** | Add your public GitHub repositories in **Profile Intelligence → Project Intel**. Natively reads each one before your interview, so answers about your code name its real functions and files. |
 | **Hidden on shared screens** | With Undetectable on, Natively hides while your screen is mirrored to a projector or TV (AirPlay, Miracast, Win+P Duplicate) and comes back when the mirror ends. |
 | **Run results in page capture** | On HackerRank and LeetCode, **⌘/Ctrl+Y** also brings your code's run result: the status, compiler and runtime errors, your output and the expected output. |
@@ -699,7 +699,7 @@ While Natively is **free for personal, educational, research, and non-commercial
 - [AI Coding Assistant](#free-ai-coding-interview-assistant-undetectable-on-leetcode-hackerrank--coderpad)
 - [Natively Plans (no API keys)](#natively-plans-ready-to-use-no-api-keys)
 - [Natively Pro](#natively-pro)
-- [What's New in v3.3.1](#whats-new-in-v331-latest-release)
+- [What's New in v3.3.2](#whats-new-in-v332-latest-release)
 - [Privacy & Security](#privacy--security-core-design-principle)
 - [Get started in a minute](#get-started-in-a-minute)
 - [Installation](#installation-developers--contributors)
@@ -810,7 +810,7 @@ The steps below are only for building Natively from source.
 
 - **Natively** (No API Key) - _Included with the free trial and Natively plans_
 - **Apple Speech** (No API Key) - _On-device transcription on macOS 26+_
-- **Local models** (No API Key) - _Whisper, Moonshine and Parakeet on your device, including Parakeet TDT for 25 languages and Parakeet v2 for English, which runs on the Neural Engine on Apple Silicon Macs with macOS 14+_
+- **Local models** (No API Key) - _Whisper, Moonshine, Parakeet and Cohere Transcribe 2 (with Nano, 14 languages) on your device, including Parakeet TDT for 25 languages and Parakeet v2 for English, which runs on the Neural Engine on Apple Silicon Macs with macOS 14+_
 - **Soniox** (API Key) - _Ultra-fast, highly accurate streaming STT on stt-rt-v6 (recommended)_
 - **NVIDIA Riva / NIM** (API Key) - _Nine streaming models, including multilingual Nemotron and Parakeet_
 - **Qwen** (API Key) - _Realtime streaming speech recognition_
@@ -1422,10 +1422,4 @@ Natively is a free-for-personal-use, source-available alternative to:
 ---
 
 
-## Star History
-
-<a href="https://star-history.com/#evinjohnn/natively-cluely-ai-assistant&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=evinjohnn/natively-cluely-ai-assistant&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=evinjohnn/natively-cluely-ai-assistant&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=evinjohnn
+## Star Histo

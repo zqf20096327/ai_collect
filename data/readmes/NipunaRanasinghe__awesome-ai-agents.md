@@ -152,6 +152,7 @@ Agents designed for specific tasks or industries.
 | [Orchestrator](https://github.com/OrchestratorInc/agent-orchestrator) | ![](https://img.shields.io/github/stars/OrchestratorInc/agent-orchestrator) | Desktop app running 35+ coding agents in parallel, each in its own Git worktree  |
 | [Omnigent](https://github.com/omnigent-ai/omnigent)                   | ![](https://img.shields.io/github/stars/omnigent-ai/omnigent)               | Runs Claude Code, Codex, Cursor and custom agents behind one interface           |
 | [Frink](https://github.com/benord-labs/frink)                         | ![](https://img.shields.io/github/stars/benord-labs/frink)                  | Desktop-first app for parallel agents and custom workflows                       |
+| [AgentBox](https://github.com/madarco/agentbox)                       | ![](https://img.shields.io/github/stars/madarco/agentbox)                   | Runs coding agents in parallel in isolated containers or VMs, local or cloud     |
 
 ### 🔬 Research Agents
 
@@ -247,6 +248,7 @@ Tools and systems for managing AI agents.
 | [Busabase](https://github.com/busabase/busabase)                       | ![](https://img.shields.io/github/stars/busabase/busabase)               | Open-source agent workspace with auditable, permission-aware ChangeRequests             |
 | [SuperLocalMemory](https://github.com/qualixar/superlocalmemory)       | ![](https://img.shields.io/github/stars/qualixar/superlocalmemory)       | Local-first governed memory shared across Claude Code, Codex, Cursor and any MCP client |
 | [deja-vu](https://github.com/vshulcz/deja-vu)                          | ![](https://img.shields.io/github/stars/vshulcz/deja-vu)                 | Local cross-session memory, search, file recovery, and MCP server for 43 coding agents  |
+| [ClickHouse Loom](https://github.com/ClickHouse/loom)                  | ![](https://img.shields.io/github/stars/ClickHouse/loom)                 | Self-hosted MCP memory for coding agents that flags lessons when linked code changes    |
 
 ### 📊 Evaluation
 
@@ -274,6 +276,7 @@ Tracing, monitoring, and debugging tools for agents in production.
 | [Noveum Trace](https://github.com/Noveum/noveum-trace)           | ![](https://img.shields.io/github/stars/Noveum/noveum-trace)          | Python SDK for tracing LLM calls and agent workflows in the hosted Noveum platform                    |
 | [OrcaReplay](https://github.com/Continuum-AI-Corp/OrcaReplay)    | ![](https://img.shields.io/github/stars/Continuum-AI-Corp/OrcaReplay) | Records a coding-agent run below the harness and replays it offline byte-for-byte                     |
 | [Bifrost](https://github.com/maximhq/bifrost)                    | ![](https://img.shields.io/github/stars/maximhq/bifrost)              | OpenAI-compatible LLM gateway with multi-provider routing, failover, and tracing                      |
+| [traceroot](https://github.com/traceroot-ai/traceroot)           | ![](https://img.shields.io/github/stars/traceroot-ai/traceroot)       | Open-source platform for tracing agents and flagging failing production runs with LLM-judge detectors |
 
 ### 🚀 Deployment
 
@@ -324,20 +327,21 @@ Key research papers, benchmarks, and surveys on AI agents.
 
 ### 📄 Papers
 
-| Title                                                                   | Link                                                | Description                                                                                                     |
-| ----------------------------------------------------------------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| The Rise of LLM-Based Agents                                            | [arXiv](https://arxiv.org/abs/2309.07864)           | Comprehensive survey on LLM-based agents                                                                        |
-| Tool Learning with Foundation Models                                    | [arXiv](https://arxiv.org/abs/2304.08354)           | Tool usage in AI agents                                                                                         |
-| Multi-Agent Collaboration                                               | [arXiv](https://arxiv.org/abs/2308.08262)           | Collaboration in multi-agent systems                                                                            |
-| Large Language Model based Multi-Agents                                 | [arXiv](https://arxiv.org/abs/2312.01845)           | Survey of progress and challenges                                                                               |
-| Agentic AI Systems                                                      | [arXiv](https://arxiv.org/abs/2401.08231)           | Components and applications of agentic AI                                                                       |
-| A Survey on LLM-based Autonomous Agents                                 | [arXiv](https://arxiv.org/abs/2308.11432)           | Focus on autonomous LLM agents                                                                                  |
-| OptimAI: Optimization from Natural Language Using LLM-Powered AI Agents | [arXiv](https://arxiv.org/abs/2504.16918)           | Four-agent pipeline with bandit scheduling turns optimization problems into solver code                         |
-| Training Agents to Evolve with Their Harness (HAT)                      | [arXiv](https://arxiv.org/abs/2608.15763)           | Harness-aware training for a live-commerce agent, with evaluation on changing skills, tools, prompts, and hooks |
-| The Agent Loop: A Survey of Control Strategies, Skills, and Harnesses   | [SSRN](https://ssrn.com/abstract=7186738)           | Control strategies, agentic RL, termination and recovery, skills, and harnesses around the agent loop           |
-| AgonAlpha: Autonomous Alpha Discovery                                   | [arXiv](https://arxiv.org/abs/2608.11250)           | Alpha-mining agents with an adversarial reviewer that re-runs and can veto results                              |
-| AutoSR: Automatic Symbolic Regression by Searching Research States      | [arXiv](https://arxiv.org/abs/2608.16876)           | Proposer and reviewer agents that search research states for symbolic regression                                |
-| What's Missing in Autonomous Research? A Systematization                | [DOI](https://doi.org/10.21203/rs.3.rs-10060294/v1) | Survey of 56 autonomous research systems on seven axes; only 4 gate paper-level claims before release           |
+| Title                                                                                      | Link                                                    | Description                                                                                                       |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| The Rise of LLM-Based Agents                                                               | [arXiv](https://arxiv.org/abs/2309.07864)               | Comprehensive survey on LLM-based agents                                                                          |
+| Tool Learning with Foundation Models                                                       | [arXiv](https://arxiv.org/abs/2304.08354)               | Tool usage in AI agents                                                                                           |
+| Multi-Agent Collaboration                                                                  | [arXiv](https://arxiv.org/abs/2308.08262)               | Collaboration in multi-agent systems                                                                              |
+| Large Language Model based Multi-Agents                                                    | [arXiv](https://arxiv.org/abs/2312.01845)               | Survey of progress and challenges                                                                                 |
+| Agentic AI Systems                                                                         | [arXiv](https://arxiv.org/abs/2401.08231)               | Components and applications of agentic AI                                                                         |
+| A Survey on LLM-based Autonomous Agents                                                    | [arXiv](https://arxiv.org/abs/2308.11432)               | Focus on autonomous LLM agents                                                                                    |
+| OptimAI: Optimization from Natural Language Using LLM-Powered AI Agents                    | [arXiv](https://arxiv.org/abs/2504.16918)               | Four-agent pipeline with bandit scheduling turns optimization problems into solver code                           |
+| Training Agents to Evolve with Their Harness (HAT)                                         | [arXiv](https://arxiv.org/abs/2608.15763)               | Harness-aware training for a live-commerce agent, with evaluation on changing skills, tools, prompts, and hooks   |
+| The Agent Loop: A Survey of Control Strategies, Skills, and Harnesses                      | [SSRN](https://ssrn.com/abstract=7186738)               | Control strategies, agentic RL, termination and recovery, skills, and harnesses around the agent loop             |
+| AgonAlpha: Autonomous Alpha Discovery                                                      | [arXiv](https://arxiv.org/abs/2608.11250)               | Alpha-mining agents with an adversarial reviewer that re-runs and can veto results                                |
+| AutoSR: Automatic Symbolic Regression by Searching Research States                         | [arXiv](https://arxiv.org/abs/2608.16876)               | Proposer and reviewer agents that search research states for symbolic regression                                  |
+| What's Missing in Autonomous Research? A Systematization                                   | [DOI](https://doi.org/10.21203/rs.3.rs-10060294/v1)     | Survey of 56 autonomous research systems on seven axes; only 4 gate paper-level claims before release             |
+| Harness Engineering for Language Agents: The Harness Layer as Control, Agency, and Runtime | [DOI](https://doi.org/10.20944/preprints202603.1756.v2) | Control, agency, and runtime (CAR) view of the agent harness, with an audit of 63 works and HarnessCard reporting |
 
 ### 📊 Benchmarks
 

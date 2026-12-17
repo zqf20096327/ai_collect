@@ -109,8 +109,6 @@ The visualization compares the true periodic function with the model's predictio
 
 These measurements establish the initial NeuralPeriod baseline. Future architectures and techniques can be evaluated against the same experimental setup to determine whether they improve periodic extrapolation.
 
-## 🔬 Model Comparison
-
 ## 🔬 Benchmark Suite Results
 
 NeuralPeriod evaluates whether a model can both fit an observed periodic signal and continue that structure beyond the training interval.
@@ -276,6 +274,124 @@ current sine dataset, optimizer, training interval, model parameterization,
 and recovery tolerance. They should not be interpreted as theoretical
 guarantees.
 
+### Global Frequency Search
+
+Gradient descent can only recover the frequency from a good starting point, so
+NeuralPeriod also includes a search that does not need one.
+
+For a fixed frequency `ω`, the model `A sin(ωx + φ) + b` is linear in
+`sin(ωx)`, `cos(ωx)` and a constant. Amplitude, phase and bias can therefore be
+solved exactly by least squares. `search_frequency` scans `ω` over a grid, keeps
+the frequency with the smallest residual, and refines it with a golden-section
+search. `make_searched_harmonic` then builds a `HarmonicModel` at that optimum.
+An FFT-based estimator (`estimate_frequency_fft`) is included as a baseline.
+
+```python
+from neuralperiod.models.frequency_search import make_searched_harmonic
+
+model = make_searched_harmonic(dataset.x_train, dataset.y_train)  # no initial guess
+predictions = model(dataset.x_test)
+```
+
+Recovery means `|learned ω − true ω| < 0.05`, counted over 5 noise seeds. NMSE is
+the median extrapolation NMSE.
+
+| True ω | Noise σ | Gradient, ω₀ = 0.8 | Gradient, ω₀ = 0.55 | FFT estimate | Global search |
+| ---: | ---: | :---: | :---: | :---: | :---: |
+| 1.0 | 0.0 | 5/5 | 0/5 | 5/5 | **5/5** |
+| 1.0 | 0.2 | 5/5 | 0/5 | 5/5 | **5/5** |
+| 1.0 | 0.4 | 5/5 | 0/5 | 5/5 | **5/5** |
+| 2.7 | 0.0 | 0/5 | 0/5 | 5/5 | **5/5** |
+| 2.7 | 0.2 | 0/5 | 0/5 | 5/5 | **5/5** |
+| 2.7 | 0.4 | 0/5 | 0/5 | 5/5 | **5/5** |
+
+| True ω | Noise σ | Gradient, ω₀ = 0.8 | FFT estimate | Global search |
+| ---: | ---: | ---: | ---: | ---: |
+| 1.0 | 0.0 | 5.6e-07 | 6.2e-03 | **7.0e-16** |
+| 1.0 | 0.4 | 3.7e-02 | 1.1e-02 | 3.8e-02 |
+| 2.7 | 0.0 | 1.1e+00 | 2.8e-02 | **5.9e-16** |
+| 2.7 | 0.4 | 1.0e+00 | 3.0e-02 | 4.7e-03 |
+
+- The search needs no initial frequency. It recovered both tested frequencies in
+  every run, including `ω = 2.7`, where the gradient-based model failed from both
+  starting points.
+- On clean data the search extrapolates almost exactly. The FFT estimate
+  recovers the frequency but is limited by the resolution of the training
+  window, and that small error grows over the long extrapolation interval.
+- Under noise, the search and a successful gradient run reach similar error.
+  That is the noise floor, not a limit of the method.
+
+Reproduce with:
+
+```sh
+python -m experiments.compare_frequency_initializers
+```
+
+These results cover a single sinusoid, true frequencies `1.0` and `2.7` in the
+experiment, and the current training window. Multi-frequency signals are not
+handled yet.
+
+### Multi-Frequency Search
+
+The global search finds one sinusoid. `search_frequencies` extends it to
+`y = b + Σ Aₖ sin(ωₖx + φₖ)` with a greedy procedure:
+
+1. Scan the residual for the best single frequency.
+2. Polish every frequency in turn while re-fitting all amplitudes, phases and
+   the bias exactly by least squares.
+3. Repeat for the next component.
+
+If `min_variance_gain` is set, a new component is kept only when it explains at
+least that fraction of the signal variance, so the number of components can be
+chosen automatically instead of being given.
+
+```python
+from neuralperiod.models.multi_frequency_search import make_searched_multi_harmonic
+
+model = make_searched_multi_harmonic(
+    dataset.x_train,
+    dataset.y_train,
+    num_components=5,
+    min_variance_gain=0.01,   # stop when a component explains < 1% of variance
+)
+```
+
+Median extrapolation NMSE over 5 noise seeds (`1.0` is the constant predictor).
+"Auto K correct" counts runs where automatic selection chose the true number of
+components.
+
+| Signal | Noise σ | Single sinusoid | True K given | Auto K | Auto K correct |
+| --- | ---: | ---: | ---: | ---: | :---: |
+| `sin x + 0.5 sin 2x` | 0.0 | 8.19e-01 | **4.81e-07** | **4.81e-07** | 5/5 |
+| `sin x + 0.5 sin 2x` | 0.2 | 9.15e-01 | 1.49e-02 | 1.49e-02 | 5/5 |
+| `sin x + 0.5 sin 2x` | 0.4 | 1.01e+00 | 5.64e-02 | 5.64e-02 | 4/5 |
+| `sin x + 0.7 sin √5 x` | 0.0 | 3.41e-01 | **1.21e-12** | **1.21e-12** | 5/5 |
+| `sin x + 0.7 sin √5 x` | 0.2 | 3.36e-01 | 9.67e-03 | 9.67e-03 | 5/5 |
+| `sin x + 0.7 sin √5 x` | 0.4 | 3.42e-01 | 3.81e-02 | 4.17e-02 | 4/5 |
+| Three sinusoids (0.6, 1.7, 3.1) | 0.0 | 3.85e-01 | **6.79e-07** | **6.79e-07** | 5/5 |
+| Three sinusoids (0.6, 1.7, 3.1) | 0.2 | 3.87e-01 | 2.02e-02 | 2.02e-02 | 5/5 |
+| Three sinusoids (0.6, 1.7, 3.1) | 0.4 | 3.96e-01 | 8.19e-02 | 8.19e-02 | 4/5 |
+
+- The second signal has frequencies `1` and `√5` that are not integer multiples
+  of each other, so it is not periodic with a common period. It is still
+  recovered, and the clean extrapolation error is about `1e-12`.
+- With noise, the error rises to the noise floor and automatic selection is
+  occasionally wrong at `σ = 0.4`.
+- For comparison, the benchmark above reports extrapolation NMSE on the
+  noiseless multi-frequency dataset of `11.82` for the MLP, `1.13` for SIREN and
+  `1.38` for Snake. Those models are not given a sinusoidal form, so this is a
+  comparison of what each approach can extrapolate, not of equal assumptions.
+
+Reproduce with:
+
+```sh
+python -m experiments.compare_multi_frequency_search
+```
+
+These results are for sums of sinusoids on synthetic
+signals, with training window `0` to `4π`. Real-world signals, non-sinusoidal
+waveforms and frequencies closer than the window resolution are not evaluated.
+
 ### Current Interpretation
 
 These experiments suggest an important distinction:
@@ -284,7 +400,7 @@ These experiments suggest an important distinction:
 
 The generic neural architectures tested so far can fit the observed samples without discovering a representation that continues the periodic signal. The harmonic model can extrapolate almost perfectly when it recovers the underlying frequency, but its success is sensitive to initialization.
 
-Future experiments will investigate whether alternative parameterizations, optimization strategies, multiple-frequency models, and frequency-estimation methods can make frequency recovery more robust.
+The global frequency search removes the dependence on initialization for a single sinusoid, and the greedy multi-frequency search extends this to several sinusoids. Future experiments will investigate real-world signals, non-sinusoidal waveforms, and how the recovery basin depends on the observation window.
 
 ## 🤝 Contributing
 
@@ -344,12 +460,13 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a pull request.
 - [x] Add noisy periodic training data
 - [x] Measure frequency recovery under observational noise
 - [x] Visualize frequency recovery trajectories and robustness
+- [x] Add global frequency search and an FFT frequency-estimation baseline
+- [x] Extend frequency search to multiple frequencies
 
 ### Open for Contributions
 
 - [ ] Add a Fourier feature baseline
 - [ ] Add multi-frequency periodic datasets
-- [ ] Add frequency-estimation baselines
 - [ ] Explore alternative frequency parameterizations
 - [ ] Investigate optimization strategies for frequency recovery
 - [ ] Add additional periodic activation functions

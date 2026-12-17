@@ -75,6 +75,10 @@ This repository tracks papers and resources about large language models (LLMs) i
 
 ## Applications of Large Language Models in Legal Tasks
 
+- Hierarchical Encoders Outperform Large Language Models on Speaker and Role Attribution in Court Judgments [paper](https://arxiv.org/abs/2612.26491) — Uses a hierarchical encoder to distinguish speaker and rhetorical role in Indian court judgments for legal RAG. On 200 held-out judgments, corpus-weighted Core-4 F1 was 88.15% versus 83.38% for Claude Sonnet 5.5; this is attribution performance, not end-to-end legal QA.
+
+- SPECTER3: Embeddings for Scientific Search and Patent Retrieval [paper](https://arxiv.org/abs/2612.23488) — Trains language-model embeddings for scientific papers and patents, with a separate evaluation of patent retrieval including prior-art tasks. SPECTER3-large reached 0.969 nDCG@10 on PatenTEB, below the specialist baseline at 0.983; retrieval is not a patentability determination.
+
 - Policy-Gated Verifiable Inference for GraphRAG [paper](https://arxiv.org/abs/2612.20492) — Builds a GraphRAG pipeline over six statutory and regulatory corpora, including GDPR and the EU AI Act. Signed receipts bind retrieval evidence, policy version and response for later auditing; receipt integrity does not establish legal correctness.
 - Beyond Task Completion: Measuring AI's Ability to Anticipate Human Work [paper](https://arxiv.org/abs/2612.19590) — Evaluates LLM forecasting of remaining team hours on legal matters from one law firm. EFFORT-Bench compares 12 LLMs and 10 non-LLM baselines and separates accuracy from evidence use and uncertainty calibration; it does not assess legal reasoning.
 - Open for All, Fit for One: LLM-Embeddings of Procurement Eligibility Requirements as Ex-Ante Corruption Risk Signal [paper](https://arxiv.org/abs/2612.19432) — Encodes eligibility clauses from 4,718 Estonian public procurements to flag single-bid risk before award. Text embeddings improve within-sector ROC-AUC by up to 0.25; single bidding is an audit lead, not proof of corruption.
@@ -417,6 +421,8 @@ This repository tracks papers and resources about large language models (LLMs) i
 
 ## Legal Agent
 
+- Wikis That Disagree: Pluralism as a Representation Primitive for Deliberative Knowledge Systems [paper](https://arxiv.org/abs/2612.25242) — Tests a five-agent system for preserving attributed disagreements across four Sunni schools of jurisprudence. On 30 queries, 73.3% had cited, school-attributed answers versus 0% for same-source raw-LLM and RAG baselines; coverage of relevant wiki pages limited performance.
+
 - Atlas-Patent: Developing a High-Fidelity Search Agent for Patent Practice [paper](https://arxiv.org/abs/2612.15137) — Supports multi-turn prior-art and invalidity searches, tracks claim-element constraints, exposes evidence in original patent text, and leaves search decisions and claim-chart judgments open to practitioner review.
 
 - SELAS: Self-Evolving Legal Agent System [paper](https://arxiv.org/abs/2612.12551) — Revises Swiss statute- and case-law retrieval skills using failure traces, expert-annotated citation feedback, a lesson reviewer, and clean-context verification. The loop updates skills rather than training a new law LLM.
@@ -571,15 +577,4 @@ This repository tracks papers and resources about large language models (LLMs) i
 - Temporal Misgrounding in Legal RAG: A Versioned-Corpus Benchmark for French Tax Law [paper](https://papers.cool/arxiv/2608.09393)
 - LexKairos: Benchmarking Legal Temporal Capabilities in LLMs [paper](https://papers.cool/arxiv/2608.09106)
 - Knowing the Form, Not the Function: Automatically Auditing Answer--Authority Decoupling in Legal Benchmarks [paper](https://papers.cool/arxiv/2608.02621)
-- CrossLex: A Source-Grounded Benchmark for Cross-Jurisdictional Legal Reasoning in Large Language Models [paper](https://papers.cool/arxiv/2608.01292)
-- Semantics of Subterfuge: Benchmarking Legal Deception Detection Against General-domain State-of-the-Art [paper](https://papers.cool/arxiv/2607.29066)
-- Towards WinoQueer: Developing a Benchmark for Anti-Queer Bias in Large Language Models
-- Persistent Anti-Muslim Bias in Large Language Models
-- Understanding the Capabilities, Limitations, and Societal Impact of Large Language Models
-- The Dark Side of ChatGPT: Legal and Ethical Challenges from Stochastic Parrots and Hallucination
-- The GPTJudge: Justice in a Generative AI World [paper](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4460184)
-- Is the U.S. Legal System Ready for AI's Challenges to Human Values? [paper](http://arxiv.org/pdf/2308.15906v1)
-- Questioning Biases in Case Judgment Summaries: Legal Datasets or Large Language Models? [paper](https://arxiv.org/pdf/2312.00554.pdf)
-- Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models
-- A Legal Framework for Natural Language Processing Model Training in Portugal [paper](http://arxiv.org/pdf/2405.00536v1)
-- LegalBench-RAG: A Benchmark for Retrieval-Augmented Gene
+- CrossLex: A Source-Grounded Benc

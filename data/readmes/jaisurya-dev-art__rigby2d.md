@@ -16,6 +16,10 @@
 </p>
 
 <p align="center">
+  <b>Made for artists. No generative AI, ever.</b> <a href="#no-generative-ai-rigby2d-is-a-tool-for-artists">What that means</a>
+</p>
+
+<p align="center">
   <a href="https://rigby2d.com/editor/"><img alt="Try it in your browser" src="https://img.shields.io/badge/%E2%96%B6%20Try%20it-in%20your%20browser-b5d3e7?style=for-the-badge&labelColor=0a0a0b" height="34"></a>
   <a href="https://rigby2d.com/#download"><img alt="Download" src="https://img.shields.io/badge/%E2%AC%87%20Download-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-5ea2ff?style=for-the-badge&labelColor=0a0a0b" height="34"></a>
   <a href="https://discord.gg/VQZ875eq6s"><img alt="Join our Discord" src="https://img.shields.io/badge/Join-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white&labelColor=0a0a0b" height="34"></a>
@@ -123,9 +127,10 @@ runtimes and the MCP server. The pages are also in [`docs/`](docs/).
 - **Coming from other tools**: opens Spine exports (with a migration checker), DragonBones projects and
   Aseprite files (tags become animations). See [Coming from Spine](https://rigby2d.com/docs/migrating-from-spine.html)
   and [Coming from DragonBones](https://rigby2d.com/docs/migrating-from-dragonbones.html).
-- **Automation**: Python scripting, the `rigby` command line (convert, validate, export, AutoRig and GPU
-  renders from scripts and CI, see [Command line](https://rigby2d.com/docs/cli.html)), and a built-in
-  **MCP server** so AI assistants such as Claude can inspect, rig and animate your projects.
+- **Automation**: Python scripting and the `rigby` command line (convert, validate, export, AutoRig and
+  GPU renders from scripts and CI, see [Command line](https://rigby2d.com/docs/cli.html)). An optional,
+  separate **MCP server** opens the same project files to an AI assistant you choose, if you want one
+  (see [No generative AI](#no-generative-ai-rigby2d-is-a-tool-for-artists)).
 - **Lossless skeleton JSON (3.8, 4.2, 4.3) and binary `.skel`** with texture atlases, played by nine
   runtimes: **JavaScript, Phaser, PixiJS, Rust, C++ (Defold), Unity, Godot, Cocos Creator and Python
   (Ren'Py)**, all checked frame by frame against the editor. *Help ▸ Get runtimes* installs them.
@@ -136,6 +141,40 @@ runtimes and the MCP server. The pages are also in [`docs/`](docs/).
   [Demos page](https://rigby2d.com/demos/) with their game-ready exports (demo content © Rigby2D,
   under its own [demo license](branding/DEMO-LICENSE.md)).
 
+## No generative AI. Rigby2D is a tool for artists.
+
+**Rigby2D does not generate art or animation, and it never will.** You draw the art, you rig it and
+you animate it, by hand, the way 2D animation has always been made. Rigby2D gives you the bones,
+meshes, constraints and timeline to do that well. It does not do it for you.
+
+| Rigby2D | |
+| --- | --- |
+| Generates images, characters or animation from a prompt | **No. Never.** |
+| Includes or downloads a generative AI model | **No** |
+| Sends your art or projects to an AI service | **No.** Nothing is uploaded, there is no account. |
+| Uses your work to train anything | **No** |
+| Needs AI for any feature | **No.** Every feature works fully offline, by hand. |
+| Accepts AI-generated art in the *Made with Rigby2D* showcase | **No** |
+
+**About MCP.** [MCP](https://modelcontextprotocol.io) (Model Context Protocol) is an open standard
+for connecting apps to other software, much like a scripting API, and it is now common across
+creative tools. Rigby2D's MCP server is **not part of the editor**. It is a separate, optional
+download, it contains no AI, and it does nothing unless you install it yourself. It can only read
+and edit project files in the folders you allow, the same things the `rigby` command line and
+Python scripting already do. It exists for people who want to automate repetitive work. Most
+artists will never touch it, and nothing in Rigby2D depends on it.
+
+**Two optional helpers use small recognition models, on your computer.** They read what you give
+them. They create nothing:
+
+- *Lip-sync transcription* (Whisper) turns the speech in your own recording into words and their
+  timing, like subtitles. It is downloaded only if you press *Transcribe*, your audio never leaves
+  your computer, and you can always type the line yourself instead.
+- *Motion from video* (MediaPipe Pose) follows a person you filmed, like motion capture. The result
+  is ordinary keys that you edit by hand.
+
+See [Privacy](https://rigby2d.com/docs/privacy.html) for everything the app reads from the network.
+
 ## Getting started
 
 - **In your browser:** [open the editor](https://rigby2d.com/editor/), nothing to install.
@@ -145,7 +184,7 @@ runtimes and the MCP server. The pages are also in [`docs/`](docs/).
   (Apple silicon and Intel). **Linux:** [download the AppImage](https://github.com/jaisurya-dev-art/rigby2d/releases/latest/download/Rigby2D_amd64.AppImage)
   or the `.deb` from [Releases](https://github.com/jaisurya-dev-art/rigby2d/releases). See
   [Installation](https://rigby2d.com/docs/installation.html) for the first start.
-- **AI assistants:** install [Rigby2D-AI.mcpb](https://github.com/jaisurya-dev-art/rigby2d/releases/latest/download/Rigby2D-AI.mcpb)
+- **AI assistants (optional):** install [Rigby2D-AI.mcpb](https://github.com/jaisurya-dev-art/rigby2d/releases/latest/download/Rigby2D-AI.mcpb)
   in Claude Desktop, or see the [MCP guide](https://rigby2d.com/docs/mcp.html).
 - **From source** (Node.js 20+ and the [Tauri prerequisites](https://tauri.app/start/prerequisites/)):
 

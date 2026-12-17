@@ -4,11 +4,21 @@
 
 Preserve conversations as project books, task chapters, question sections and original evidence pages. Find a chapter from its title or question, then follow its addresses to the source. Similar codebases can reuse task names and parameters while keeping their records in explicit project namespaces. Recover decisions, corrections, constraints and failed attempts when a session ends or a client changes.
 
+**[0.14.0.dev1 source preview](docs/development-014.md)** adds whole-message search, topic selection, ordered notes, source-date labels, heading disambiguation and version-specific deletion. The published installer remains on v0.13.0.
+
 **v0.13.0 · MIT · Python 3.10+ · SQLite / FTS5 · Optional native C acceleration**
 
 **[v0.13.0 is published](https://github.com/Afloat16/AI-Memory-Book/releases/tag/v0.13.0).** The independently audited long-history replay reaches **100,000 pages across 788 projects**. At every one of seven checkpoints, the v0.13 source returns complete evidence for **56/56 answerable recall cases**, compared with **48/56** for the v0.12 baseline. Directory navigation has lower pooled p50 in all 14 measured query-stage groups; recall has both improvements and slower cases. The release also passed its own final-source CI, native build/verification matrix and public-URL installation. [Results and limits](docs/current-results.md) · [v0.13 publication proof](benchmarks/reports/v0.13-publication/README.md).
 
 [简体中文](README.zh-CN.md) · [Results](#evidence-coverage) · [Performance](#performance) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Documentation](#documentation)
+
+**New on the development branch.** For short English settings with a single
+current value, try `memory-book recall "Which channel does Relay use?" --project operations --current-snapshot --json`.
+It filters retrieved excerpts by name and session date and keeps links to the original text.
+Use ordinary recall for history or aliases. Session dates may reflect when the entry
+was written. [Public comparisons and limitations](benchmarks/reports/round13-20261216/README.md)
+
+For explicit, process-local settings, the [preference ledger](docs/preference-ledger.md) supports per-key updates, deletion and an operation log without statement text.
 
 ## At a glance
 

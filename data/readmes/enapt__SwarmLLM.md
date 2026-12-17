@@ -237,23 +237,23 @@ For the technically curious — the details are in the
 
 ## How fast is it?
 
-<!-- speeds:begin, reviewed for 0.3.347-alpha. Refreshed at every release: .claude/rules/completeness.md § "README speeds" -->
+<!-- speeds:begin, reviewed for 0.3.350-alpha. Refreshed at every release: .claude/rules/completeness.md § "README speeds" -->
 Speed is in **tokens a second**: a token is a word or part of one, and most
 people read about 5 a second. The figures are from the project's test laptop,
 with an 8 GB NVIDIA RTX 3070 graphics card and an 8-core AMD Ryzen 7 5800H
 processor, on its own or teamed up with volunteers' computers.
 
 <!-- release-check:begin -->
-<!-- from the v0.3.346 release check, timed on the downloaded release -->
+<!-- from the v0.3.349 release check, timed on the downloaded release -->
 **On one computer.** Each model reads a 1,800-token document and writes 128
 tokens about it.
 
 | Model | Runs on | Writing (tokens a second) | Reading (tokens a second) |
 |---|---|---|---|
-| Qwen2.5 Coder 7B | the graphics card | 86–87 | 2,070–2,160 |
-| Qwen2.5 14B | card and processor (too big for the card) | 13.7–14.9 | 710–720 |
-| Qwen3 30B-A3B (2-bit) | card and processor (a mixture of experts, too big for the card) | 32 | 250 |
-| Llama 3.2 3B | the processor only | 19.7–20.1 | 140 |
+| Qwen2.5 Coder 7B | the graphics card | 95–99 | 2,360 |
+| Qwen2.5 14B | card and processor (too big for the card) | 16.4–16.6 | 810–840 |
+| Qwen3 30B-A3B (2-bit) | card and processor (a mixture of experts, too big for the card) | 28–35 | 270 |
+| Llama 3.2 3B | the processor only | 21.8–22.4 | 160 |
 <!-- release-check:end -->
 
 **Across computers.** The same laptop, in Thailand, asking a volunteer's
@@ -502,13 +502,15 @@ above.
 
 Also included: tool calling with local models, streaming, an MCP server, and
 optional routing to 12 cloud providers with your own keys. Agents send long
-prompts, so raise the context size first (`max_seq_len_override = 32768`
-under `[inference]` in `config.toml`). That setting covers the parts of a model
-your computer runs; a part running on another computer follows that computer's
-own setting, and the swarm routes around one that is set too short.
+prompts: a node serves 65,536 tokens per conversation by default (or the
+model's own limit, if smaller), enough for an agent's first turn, and
+`max_seq_len_override` under `[inference]` in `config.toml` sets another. That
+setting covers the parts of a model your computer runs; a part running on
+another computer follows that computer's own setting, and the swarm routes
+around one that is set too short.
 
 - **[API reference](https://enapt.github.io/SwarmLLM/api/openai.html)** — OpenAI, Anthropic, Responses and MCP
-- **[Claude Code](https://enapt.github.io/SwarmLLM/api/anthropic.html)**, **[OpenClaw](integrations/openclaw/)** (a plugin that adds SwarmLLM to OpenClaw's setup wizard) and **[Continue, Cursor and other MCP clients](https://enapt.github.io/SwarmLLM/api/mcp.html)** — setup notes
+- **[Claude Code](https://enapt.github.io/SwarmLLM/api/anthropic.html)**, **[OpenClaw](integrations/openclaw/)** (a plugin that adds SwarmLLM to OpenClaw's setup wizard: `openclaw plugins install clawhub:openclaw-plugin-swarmllm`) and **[Continue, Cursor and other MCP clients](https://enapt.github.io/SwarmLLM/api/mcp.html)** — setup notes
 - **[Configuration](https://enapt.github.io/SwarmLLM/configuration/reference.html)** and **[command line](https://enapt.github.io/SwarmLLM/configuration/cli-env.html)**
 - **[Architecture](docs/ARCHITECTURE.md)** ([every document, one page](docs/README.md)), **[performance](https://enapt.github.io/SwarmLLM/operations/performance.html)** and **[how it compares](https://enapt.github.io/SwarmLLM/comparison.html)**
 
@@ -530,7 +532,7 @@ SwarmLLM is built by a human developer working with Claude Code, an AI
 programming assistant: the human sets the direction, tests and reviews, and
 Claude writes the code. We say so openly so you can judge the project on its
 merits. Every change is checked by thousands of automated tests
-(5378 lib tests + 80 integration tests) before it ships, and regular
+(5431 lib tests + 80 integration tests) before it ships, and regular
 automated audits are logged in the repository. Scrutiny and contributions are
 welcome.
 

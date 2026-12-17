@@ -191,7 +191,7 @@ npm run typecheck
 
 A development checkout is for working on Omnesis; to use it, install with the command in [Quick start](#quick-start). Tests use `vitest` and sit next to the code as `*.test.ts`, and every feature or fix comes with tests. [`CONTRIBUTING.md`](CONTRIBUTING.md) covers setup, conventions and the pull-request process, and [`ARCHITECTURE.md`](ARCHITECTURE.md) the big picture.
 
-[WatchBench](evals/watch/README.md) measures compiled watches against a timed fictional corpus. Run `npm run eval:watch -- --list` to inspect the requests without making model calls.
+[WatchBench](evals/watch/README.md) measures compiled watches against a timed fictional corpus. Run `npm run eval:watch -- --list` for the original suite or `npm run eval:watch -- --suite challenge --list` for Hard and Frontier. Listing makes no model calls.
 
 Native macOS development lives in [`macos-experimental/`](macos-experimental/README.md). The managed runtime and packaging boundaries are described in [`docs/desktop.md`](docs/desktop.md); the desktop app keeps its state and services separate from headless installations.
 
@@ -228,6 +228,6 @@ reserved; see [`TRADEMARKS.md`](TRADEMARKS.md).
 Two larger features are experimental: unstable research and exploration projects within the Omnesis code base, hidden unless the gateway starts with `OMNESIS_EXPERIMENTAL=1`.
 
 - **Omnesis Brain** reads your records in the background, without waiting for a question, and records what it learns: dates and deadlines buried in documents, open commitments, cited notes about documents and people, and a once-a-day morning brief of what you may want to know. What you accept, ignore or give a thumbs to teaches it what you care about. It spends model tokens with nobody asking, so it has its own spend limits.
-- **Omnesis Watch** notices when a condition becomes true — an unanswered renewal notice, a trend in your health data — and can notify your phone or wake a paired agent. Each watch is a validated definition you can trial against history before turning delivery on.
+- **Omnesis Watch** notices when a condition becomes true — an unanswered renewal notice, a trend in your health data — and can notify your phone or wake a paired agent. Each watch is a validated definition you can trial against history before turning delivery on. Watches can follow a changing deadline, count distinct active participants, classify events and investigate a question with scoped read-only tools.
 
 [Experimental](https://omnesis.dev/docs/experimental) documents both in detail. [Learn more about the Omnesis Brain →](https://omnesis.dev/brain)

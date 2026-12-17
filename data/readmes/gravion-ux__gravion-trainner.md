@@ -124,11 +124,13 @@ python3 -m gravion_trainner.cli accuracy --records reports/records.jsonl --basel
 - `params` counts parameters from stored JSON weights files (numeric leaves, booleans excluded) and writes a capacity plan for a target such as 30B parameters. The plan reports storage and training-memory estimates and the remaining gap. It is a plan only: target weights do not exist until they are trained and counted from stored files.
 - `improve` reads a mistake log (`prompt`, `rejected`, `corrected`, optional `route`, `score_before`, `score_after`), removes exact and near-duplicate mistakes, builds rejected-vs-corrected preference pairs, emits regression cases for fixed mistakes, summarizes mistake numbers by route, margin and route accuracy, and ranks improvement methods such as seed expansion, margin retraining and route fixes. A method ships only when regression tests pass, accuracy improves or holds, and no per-intent regression blocks promotion (`experiment_gate` and `promotion_gate`).
 - `dialogue` asks two models the same prompts and flags disagreements, so models effectively cross-check each other; disagreements become review candidates for the mistake log.
+- `split` writes a deterministic, intent-stratified train/holdout split of a dataset (`--seed`, `--holdout-fraction`): every intent with at least two cases appears on both sides, singleton intents stay in training and are named in the printed report, and any holdout case that exactly or nearly duplicates a training case is moved back into training, so the fixed holdout never measures memorised answers. `check_split_leakage` reports the same exact/near-duplicate pairs for a split built elsewhere.
+- `checkpoint` reads a JSON checkpoint history (`name`, `holdout_score`, `tests_passed` per checkpoint) and decides `promote`, `keep` or `rollback` for the `--current` checkpoint: only test-passing checkpoints are eligible, the best fixed-holdout score wins (earliest on a tie), a current checkpoint within `--tolerance` of the best is kept to avoid deployment churn, and a regressed or test-failing deployment rolls back to the best earlier checkpoint.
 - `accuracy` reads JSONL records with expected/predicted intents (or `correct`/`score`) and reports per-intent accuracy, confusion pairs, weakest intents and baseline regressions in a compact structured summary.
 
 ## What it measures
 
-This starter checks whether each model response includes expected phrases and reports heuristic keyword coverage. This is useful as a smoke test, not a general intelligence/reasoning score. Add rubric-based graders, factuality checks, human review, safety suites and fixed holdout datasets before using the result to promote a model.
+This starter checks whether each model response includes expected phrases and reports heuristic keyword coverage. This is useful as a smoke test, not a general intelligence/reasoning score. Add rubric-based graders, factuality checks, human review and safety suites before using the result to promote a model; use the `split` command's fixed, leakage-checked holdout for the promotion score itself.
 
 ## What it does not do
 
@@ -148,3 +150,36 @@ This repository holds one project from the four-project Gravion Toolkit. The pro
 | **This repository** | Evaluate AI models against a JSONL dataset and report quality | https://github.com/gravion-ux/gravion-trainner/tree/main |
 
 The four projects are **development foundations and MVP scaffolds**, not production services. They do not provide anonymity guarantees, CAPTCHA or anti-bot bypass, universal model retraining, or a managed multi-tenant sharing relay. See [the shared security notes](docs/SECURITY.md), [the threat model](docs/THREAT-MODEL.md) and [the roadmap](docs/ROADMAP.md) for the boundaries and the planned work.
+
+## Private-data training demo
+
+Train a Gravion classifier on your own company data, on your own
+machine. Your data never leaves the machine: this path makes no
+network calls at all.
+
+```bash
+python3 -m gravion_trainner.cli private-demo \
+  --source data/private-demo-sample.jsonl \
+  --output reports/private-demo.json
+```
+
+`--source` accepts a folder of label subfolders containing
+`.txt`/`.md` documents, a `.jsonl` file of `{"text", "label"}`
+records, or a `.csv` with `text,label` columns. The report gives an
+honest before/after: a majority-class baseline that saw no training
+data versus the locally trained sparse n-gram classifier, both
+measured on a leakage-clean holdout the model never trained on.
+On the bundled 24-document sample (support/billing/shipping) the
+demo measures 0.3333 before and 0.8333 after.
+
+Honest limits: this is a classifier over the labels you provide —
+it routes and classifies your documents (tickets, enquiries, notes).
+It is not a free-text language model and does not generate prose.
+
+## Local Gravion models
+
+Gravion catalog models can be evaluated fully offline, with no API key:
+`gravion_trainner.gravion_local.load_gravion_responder(weights_path)`
+loads Gravion JSON weights and returns the plain responder callable the
+evaluator and improvement checks accept. Any model object exposing
+`predict(prompt, threshold)` can be wrapped with `gravion_responder()`.

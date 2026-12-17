@@ -62,6 +62,10 @@ The `sh` installer accepts `--ref <tag|commit|branch>` to select a release or ch
 
 Prebuilt binaries carry their own runtime; only a from-source install needs Bun 1.4.5 or newer.
 
+### npm packages
+
+Stable releases also publish the public workspace packages to npm. Install the CLI with `npm install -g @musepi/pi-coding-agent` (`musepi` runs through the Bun on your `PATH`, 1.4.5 or newer), and install the first publishable host plugin with `musepi plugin install musepi-memory-musemem`. Pre-releases and beta channel builds never go to npm, and a publish run skips every version already on the registry.
+
 ## What is included
 
 ### Desktop workbench
@@ -73,7 +77,7 @@ Prebuilt binaries carry their own runtime; only a from-source install needs Bun 
 - **Desktop companion:** animated pet, status bubbles, tray controls, and cross-window activity updates.
 - **Capability center:** manage skills, plugins, and marketplace packages. Official modules and external packages use the Cordis lifecycle and shared component availability rather than separate package switches.
 - **Remote access:** collaborate through encrypted links, connect remote daemon instances, and use mobile clients to manage sessions.
-- **Bot lane and automations:** bot teams with a main bot, pinned sections, direct messages and group rooms; five code-mode tiers (off / hybrid / script / code-only / follow global); routines with schedule and watch triggers; per-bot computer-operation tiers and graduated preset templates.
+- **Bot lane and automations:** bot teams with a main bot, pinned sections, direct messages and group rooms; four code-mode tiers (off / hybrid / script / code-only) plus follow-global; routines with schedule and watch triggers; per-bot computer-operation tiers and graduated preset templates.
 
 ### Agent engine
 
@@ -151,7 +155,7 @@ Do not edit `packages/catalog/src/models.json` directly; update its generator an
 
 ## Packaging and releases
 
-`ci.yml` publishes standalone terminal binaries and `SHA256SUMS.txt` after its release gate. `gui-release.yml` builds desktop artifacts and the Android package for version tags, including OTA manifests. `mobile-release.yml` builds the Android APK for `mobile-v*` tags into its own release. When a version tag points to a commit already on `main` but the original main-push run did not publish terminal assets, `tui-release-recover.yml` adds them without replacing the release notes. macOS distribution requires the signing and notarization process in [`docs/macos-signing-notarization.md`](docs/macos-signing-notarization.md).
+`ci.yml` publishes standalone terminal binaries and `SHA256SUMS.txt` after its release gate. `gui-release.yml` builds desktop artifacts and the Android package for version tags, including OTA manifests. `mobile-release.yml` builds the Android APK for `mobile-v*` tags into its own release. When a version tag points to a commit already on `main` but the original main-push run did not publish terminal assets, `tui-release-recover.yml` waits for the in-flight CI run to settle and then adds them without replacing the release notes. A run that publishes a release always runs every change surface, whatever the pushed diff contained. Moving a release tag onto an already-pushed commit goes through `bun scripts/release.ts tag <tag> [<sha>]`, which refuses unless that commit's main-push CI run passed. `release-reconcile.yml` checks the latest published release against its assets, update manifest, notes, changelog section and website version weekly, and re-dispatches the TUI upload when that is the only gap. macOS distribution requires the signing and notarization process in [`docs/macos-signing-notarization.md`](docs/macos-signing-notarization.md).
 
 The Windows installer collects language and install options in its WebView2 wizard, checks for a running MusePi client, and then shows the real NSIS extraction progress and completion page. It does not hide a background installation behind simulated progress.
 

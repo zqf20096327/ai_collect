@@ -142,7 +142,7 @@ everything-muse/
 ├── docs/        17 guides (numbered 01 to 17)
 ├── prompts/     Copy-paste briefs for Muse (approval-gated)
 ├── examples/
-│   ├── muse-code/    AGENTS.md, settings.json, skill, CI workflow
+│   ├── muse-code/    AGENTS.md, settings.json, skills, CI workflow
 │   ├── model-api/    curl, Python (text, image, PDF), OpenCode, Codex, Claude Code
 │   └── connectors/   Checklist, tool-doc template, custom connector template
 └── CONTRIBUTING.md

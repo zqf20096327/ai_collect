@@ -311,6 +311,7 @@ Material can be found [here](https://github.com/aws-samples/aws-machine-learning
 - <a id="ruby">**Ruby**</a> | [Back to Top](#contents)
   - Kevin Dias's [A collection of Natural Language Processing (NLP) Ruby libraries, tools and software](https://github.com/diasks2/ruby-nlp)
   - [Practical Natural Language Processing done in Ruby](https://github.com/arbox/nlp-with-ruby)
+  - [classifier](https://github.com/cardmagic/classifier) - Text classification in Ruby: Naive Bayes, LSI, k-Nearest Neighbors, Logistic Regression, and TF-IDF, plus a CLI and a pretrained model registry.
 
 - <a id="rust">**Rust**</a> | [Back to Top](#contents)
   - [whatlang](https://github.com/greyblake/whatlang-rs) — Natural language recognition library based on trigrams
@@ -361,7 +362,7 @@ NLP as API with higher level functionality such as NER, Topic tagging and so on 
 - [Datasaur](https://datasaur.ai/) support various NLP tasks for individual or teams, freemium based
 - [Konfuzio](https://konfuzio.com/en/) - team-first hosted and on-prem text, image and PDF annotation tool powered by active learning, freemium based, costs $
 - [UBIAI](https://ubiai.tools/) - Easy-to-use text annotation tool for teams with most comprehensive auto-annotation features. Supports NER, relations and document classification as well as OCR annotation for invoice labeling, costs $
-- [Shoonya](https://github.com/AI4Bharat/Shoonya-Backend) - Shoonya is free and open source data annotation platform with wide varities of organization and workspace level management system. Shoonya is data agnostic, can be used by teams to annotate data with various level of verification stages at scale.
+- [Shoonya](https://github.com/AI4Bharat/Shoonya-Backend) - Shoonya is free and open source data annotation platform with wide varieties of organization and workspace level management system. Shoonya is data agnostic, can be used by teams to annotate data with various level of verification stages at scale.
 - [Annotation Lab](https://www.johnsnowlabs.com/annotation-lab/) - Free End-to-End No-Code platform for text annotation and DL model training/tuning. Out-of-the-box support for Named Entity Recognition, Classification, Relation extraction and Assertion Status Spark NLP models. Unlimited support for users, teams, projects, documents. Not FOSS. 
 - [FLAT](https://github.com/proycon/flat) - FLAT is a web-based linguistic annotation environment based around the [FoLiA format](http://proycon.github.io/folia), a rich XML-based format for linguistic annotation. Free and open source.
 - [Argilla](https://github.com/argilla-io/argilla) - open-source platform for collecting human feedback, building NLP and LLM datasets, and curating preference data.
@@ -514,6 +515,7 @@ Statistical and foundational neural:
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762) - transformer; reset the field.
 - [Marian NMT](https://github.com/marian-nmt/marian) - efficient C++ NMT framework.
 - [Fairseq](https://github.com/facebookresearch/fairseq) - PyTorch sequence modeling toolkit.
+- [Noisy Parallel Data Alignment](https://aclanthology.org/2023.findings-eacl.111/) (EACL 2023 Findings) - extends awesome-align with OCR noise simulation and structural biasing for word alignment in noisy low-resource and endangered-language parallel corpora.
 
 Massively multilingual:
 
@@ -1025,7 +1027,7 @@ Resources organized by human language. Click a section to expand.
 
 ### Language Models and Word Embeddings
 
-- [Hindi2Vec](https://nirantk.com/hindi2vec/) and [nlp-for-hindi](https://github.com/goru001/nlp-for-hindi) ULMFIT style languge model
+- [Hindi2Vec](https://nirantk.com/hindi2vec/) and [nlp-for-hindi](https://github.com/goru001/nlp-for-hindi) ULMFIT style language model
 - [IIT Patna Bilingual Word Embeddings Hi-En](https://www.iitp.ac.in/~ai-nlp-ml/resources.html)
 - [Fasttext word embeddings in a whole bunch of languages, trained on Common Crawl](https://fasttext.cc/docs/en/crawl-vectors.html)
 - [Hindi and Bengali Word2Vec](https://github.com/Kyubyong/wordvectors)
@@ -1144,7 +1146,7 @@ Resources organized by human language. Click a section to expand.
 
 - [Hazm](https://github.com/roshan-research/hazm) - Persian NLP toolkit.
 - [Parsivar](https://github.com/ICTRC/Parsivar) - Persian language processing toolkit.
-- [Perke](https://github.com/AlirezaTheH/perke) - Persian keyphrase extraction.
+- [Perke](https://github.com/alirezatheh/perke) - Unsupervised graph-based Persian keyphrase extraction (TextRank, SingleRank, TopicRank, PositionRank, MultipartiteRank), CLI, and native Persian RTL visualizations.
 - [Perstem](https://github.com/jonsafari/perstem) - Persian stemmer, morphological analyzer, and partial POS tagger.
 - [ParsiAnalyzer](https://github.com/NarimanN2/ParsiAnalyzer) - Persian analyzer for Elasticsearch.
 - [virastar](https://github.com/aziz/virastar) - Persian text cleaning.
@@ -1232,25 +1234,4 @@ Resources organized by human language. Click a section to expand.
 - [Spanish fastText Embeddings](https://github.com/BotCenter/spanishWordEmbeddings)
 - [Spanish sent2vec Sentence Embeddings](https://github.com/BotCenter/spanishSent2Vec)
 
-</details>
-
-<details>
-<summary>
-
-### NLP in Thai
-
-</summary>
-
-[Back to Top](#contents)
-
-### Libraries
-
-- [PyThaiNLP](https://github.com/PyThaiNLP/pythainlp) - Thai NLP in Python.
-- [JTCC](https://github.com/wittawatj/jtcc) - character cluster library in Java.
-- [CutKum](https://github.com/pucktada/cutkum) - word segmentation with deep learning in TensorFlow.
-- [Thai Language Toolkit](https://pypi.python.org/pypi/tltk/) - tokenization and POS tagging.
-- [SynThai](https://github.com/KenjiroAI/SynThai) - word segmentation and POS tagging using deep learning.
-
-### Models
-
-- [WangchanBERTa](https://git
+<

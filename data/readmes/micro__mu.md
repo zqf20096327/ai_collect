@@ -1,25 +1,24 @@
 # Mu
 
-Mu is a personal AI studio
+Mu is a personal AI workspace for building and using apps, agents and workflows. It runs on an open source, self-hostable runtime.
 
 ## Overview
 
-Build, use and sell apps on your terms. Mu is an AI studio that lets you build web apps, work with agents and 
-leverage existing services to create feature rich experiences. Self-host or try it on [Micro.mu](https://micro.mu).
-Mu includes a home dashboard, news feed, mail, video and more. Think of it like a personal workspace for everyday.
+**Home** is your personal workspace for using apps, asking agents and keeping up with your day. **Studio** is the composer for creating and managing what runs in that workspace. Mu hosts apps, agents, workflows and the services they use together. [Micro.mu](https://micro.mu) is the hosted experience, with Micro as the built-in assistant. [XYZ](https://github.com/micro/xyz) is the open catalogue of apps and other installable packages. Start with everyday tools, then compose richer experiences in Studio.
 
-## What you get
+![Mu product architecture: Home includes Feed, Inbox and Calendar; Studio is where you build, test and iterate. They share apps, agents, workflows, services and platform capabilities in Mu.](docs/images/ecosystem.svg)
 
-The web interface has five main areas, available on phones, tablets and computers.
+## Features
 
-| Area | What you can do |
+| Feature | What you can do |
 | --- | --- |
-| Home | Check the news, return to recent activity and see an overview of your day. |
-| Apps | Open, create or install focused web tools for everyday activities. |
-| Agents | Talk to Micro or configure your own agents with the services they can use. |
-| Inbox | Read mail, including connected Gmail, and follow agent conversations. |
-| Services | Use mail, calendar, tasks, docs, files, chat and other capabilities directly. |
-| Studio | A place to build and test your apps before publishing | 
+| Home | Use your personal workspace, check the feed and keep up with your day. |
+| Inbox | Read email, including connected Gmail, follow conversations and receive agent updates. |
+| Studio | Build, test, iterate and publish apps; create agents and manage workflows. |
+| Apps | Discover, open or install interactive experiences. |
+| Agents | Talk to Micro or configure focused assistants with permitted tools. |
+| Workflows | Run repeatable processes executed by agents from installed templates. |
+| Services | Use mail, events, tasks, docs, files, search and other tools and integrations. |
 
 [Explore services](https://micro.mu/services) · [Explore apps](https://micro.mu/apps)
 
@@ -50,7 +49,11 @@ Mu runs as one Go binary, hosting accounts, data and a shared web interface.
 - **Agents** use instructions and permitted service tools to help with requests.
   Micro is the default assistant; you can configure others.
 - **Apps** provide focused experiences, such as meal planning, reading practice
-  or a focus timer. Create, import or install them from the catalogue in Apps.
+  or a focus timer. Create them in Studio or install them from the catalogue.
+- **Workflows** describe reusable steps for agents to execute, defined in portable Markdown.
+  In Studio, create a private workflow or customize an installed template, then run it
+  on demand or on a schedule. Results arrive in Inbox. The initial runner uses supplied
+  text and public tools; private workspace context and built-in daily routines remain separate.
 
 You do not need to install an app to use the core services. Apps and agents can
 use the services you permit. Publishing an app shares its interface, not your
@@ -73,12 +76,16 @@ Maintained app packages live in [micro/xyz](https://github.com/micro/xyz).
 Services are available through HTTP APIs and MCP, with account permissions
 applied to calls. Connect external assistants to `/mcp` using a Services token
 restricted to the capabilities they need. Your server's `/tools` page provides
-connection instructions and `/api` documents service contracts.
+connection instructions and `/api` documents service contracts. [M3O](https://m3o.com)
+is the dedicated, wallet-facing public tool catalogue on the hosted deployment.
+Both hosts use the same runtime; supported metered calls on Micro can also
+return an x402 payment challenge.
 
 - [Developer guide](https://micro.mu/developers) — API usage and client commands.
 - [TypeScript](client/typescript) and [Python](client/python) SDKs — call Mu from your software.
 - [Apps SDK](service/apps) — build interfaces hosted within Mu.
 - [Agent integration](docs/AGENT-API.md) — embed or communicate with an agent.
+- [Agents and workflows](docs/SPECIALISTS.md) — portable agent and workflow templates.
 - [Architecture](docs/ARCHITECTURE.md) and [MUCP](docs/MUCP.md) — runtime design and protocol.
 
 ## Contribute

@@ -131,7 +131,7 @@ Skills are instructions for your coding agent; the CLI does not require an IDE. 
 | CLI transcripts | [`docs/proof/`](docs/proof/) |
 | File hashes | [`docs/proof/SHA256SUMS.txt`](docs/proof/SHA256SUMS.txt) |
 
-Reproduce: `npm test`, `npm run proof`, `npm run audit`. CI runs on Linux, Windows, and macOS—see [Actions](https://github.com/shahvatsalofficial/localsutra-ai/actions).
+Reproduce: `npm test`, `npm run proof`, `npm run audit`. CI runs on Linux and Windows. macOS is not a CI runner. See [Actions](https://github.com/shahvatsalofficial/localsutra-ai/actions).
 
 ---
 
@@ -147,6 +147,44 @@ Reproduce: `npm test`, `npm run proof`, `npm run audit`. CI runs on Linux, Windo
 | Architecture & roadmap | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`ROADMAP.md`](ROADMAP.md) |
 
 ---
+
+## Pull request comment
+
+The scan does not call GitHub unless you opt in. Copy this workflow into the repository you want to scan: [`examples/ci/github-pr.yml`](examples/ci/github-pr.yml).
+
+```yaml
+- uses: shahvatsalofficial/localsutra-ai@TAG
+  with:
+    comment: ${{ github.event.pull_request.head.repo.full_name == github.repository && 'true' || 'false' }}
+    token: ${{ github.token }}
+    pr: ${{ github.event.pull_request.number }}
+    fork: ${{ github.event.pull_request.head.repo.full_name != github.repository && 'true' || 'false' }}
+    report-url: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+```
+
+One comment is edited on the next push. A fork pull request keeps the job summary. The comment is size-capped and does not print secrets. Replace `@TAG` with a pinned commit before you rely on it.
+
+## One workflow line
+
+Call the reusable scan from the repository you want to check. The workflow reads files and does not install packages.
+
+```yaml
+jobs:
+  scan:
+    uses: shahvatsalofficial/localsutra-ai/.github/workflows/reusable-localsutra.yml@TAG
+    with:
+      fail-on: error
+```
+
+Replace `@TAG` with a pinned commit. A weekly run that opens one issue is in [`examples/ci/weekly.yml`](examples/ci/weekly.yml). It stays idle until you set `LOCALSUTRA_WEEKLY` to true or start it by hand.
+
+## Accept current findings
+
+`localsutra baseline create --out scan-baseline` writes fingerprints. `localsutra baseline compare --baseline scan-baseline.json` exits 1 only when a new finding is at or above the fail level. The same tree keeps the same fingerprints.
+
+## Measure speed on this machine
+
+`localsutra bench --runtime ollama --model NAME` times a loopback server when you opt in. Tokens per second are stored only when the runtime reports a count and a duration. `localsutra bench --simulate ram=32GB,vram=16GB` changes the memory estimate and leaves speed unknown.
 
 ## FAQ (short)
 

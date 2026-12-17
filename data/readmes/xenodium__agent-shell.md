@@ -1459,7 +1459,7 @@ always go to Evil modes if you need to with ~C-z~).
 |                                                       | agent-shell-copy-last-output                            | Copy the last agent output to the kill ring.                                   |
 |                                                       | agent-shell-copy-link-url-at-point                      | Copy the rendered Markdown link URL at POS (or point) to the kill ring.        |
 |                                                       | agent-shell-copy-session-id                             | Copy the current session ID to the kill ring.                                  |
-|                                                       | agent-shell-copy-source-block-at-point                  | Copy the rendered fenced code block body at POS (or point) to the kill ring.   |
+|                                                       | agent-shell-copy-source-block-at-point                  | Copy the body of the code block at POS (or point) to the kill ring.            |
 |                                                       | agent-shell-cursor-start-agent                          | Start an interactive Cursor agent shell.                                       |
 | C-<tab>                                               | agent-shell-cycle-session-mode                          | Cycle through available session modes for the current `agent-shell' session.   |
 |                                                       | agent-shell-deepseek-start-agent                        | Start an interactive DeepSeek Harness agent shell.                             |
@@ -1493,6 +1493,7 @@ always go to Evil modes if you need to with ~C-z~).
 |                                                       | agent-shell-list-edit-indent-line                       | Indent the current list item.                                                  |
 |                                                       | agent-shell-list-edit-mode                              | Minor mode for editing markdown-style lists.                                   |
 |                                                       | agent-shell-markdown-copy-blockquote-at-point           | Copy the markdown quoted by the blockquote at POS (or point) to the kill ring. |
+|                                                       | agent-shell-markdown-copy-source-block-at-point         | Copy the body of the code block at POS (or point) to the kill ring.            |
 |                                                       | agent-shell-markdown-copy-table-cell-at-point           | Copy the text of the table cell at POS (or point) to the kill ring.            |
 |                                                       | agent-shell-markdown-image-scale-decrease               | Narrow the image at point, or every image in the buffer, by one step.          |
 |                                                       | agent-shell-markdown-image-scale-increase               | Widen the image at point, or every image in the buffer, by one step.           |
@@ -1526,6 +1527,7 @@ always go to Evil modes if you need to with ~C-z~).
 |                                                       | agent-shell-prompt-steer                                | Steer PROMPT into the turn the agent is currently running.                     |
 |                                                       | agent-shell-qoder-start-agent                           | Start an interactive Qoder agent shell.                                        |
 |                                                       | agent-shell-quick-prompt                                | Start a new shell with the preferred agent and submit PROMPT to it.            |
+|                                                       | agent-shell-quick-prompt-yank                           | Yank text or a clipboard image into `agent-shell-quick-prompt' input.          |
 | r                                                     | agent-shell-quote-region                                | Quote the active region into the shell's latest prompt.                        |
 |                                                       | agent-shell-qwen-start                                  | Start an interactive Qwen Code CLI agent shell.                                |
 |                                                       | agent-shell-reload                                      | Reload the current session by restarting with the same session ID.             |
@@ -1549,6 +1551,4 @@ always go to Evil modes if you need to with ~C-z~).
 | C-c C-s                                               | agent-shell-set-session-config-option                   | Set a session config option.                                                   |
 | C-c RET                                               | agent-shell-set-session-mode                            | Set session mode (if any available).                                           |
 | C-c C-v                                               | agent-shell-set-session-model                           | Set session model.                                                             |
-| C-c C-t                                               | agent-shell-set-session-thought-level                   | Set thought level (reasoning effort) for the current session.                  |
-|                                                       | agent-shell-show-usage                                  | Display current session usage information in the minibuffer.                   |
-| RET                                            
+| C-c C-t                                        

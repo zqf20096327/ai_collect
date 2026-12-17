@@ -216,6 +216,23 @@ magpie watch action config <action_id> url --secret                 # asks for i
 pbpaste | magpie watch action config <action_id> url --secret --yes   # or piped
 ```
 
+A webhook signs in to its receiver with its auth: a Bearer token, Basic username and password, or a key in a header the receiver names. The secret is asked for hidden, or piped:
+
+```bash
+magpie watch action auth <action_id> bearer
+magpie watch action auth <action_id> basic --username <username>
+magpie watch action auth <action_id> api-key --header X-API-Key
+magpie watch action auth <action_id> none                          # clears it
+```
+
+Set a webhook up once and test it (Settings | Webhooks in the app does the same):
+
+```bash
+magpie webhook create -f webhook.yaml        # `magpie webhook template` for a starter
+magpie webhook auth <webhook_id> bearer      # the secret asked for hidden, or piped
+magpie webhook test <webhook_id>             # sends a sample; prints the HTTP status
+```
+
 See [AGENTS.md](AGENTS.md) for the design conventions (char pointers, typed-blob pattern, the trigger/drain/flush execution model).
 
 ## Why self-host it

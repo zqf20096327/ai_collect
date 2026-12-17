@@ -27,6 +27,8 @@ These links always give the newest version. [All releases](https://github.com/gu
 - **Real-world traffic.** The real aircraft around you on a live map, with controllers who see them and fit you in. You get the runway they are really using, and you hear them on the frequency. [More below](#real-world-traffic).
 - **Datalink (CPDLC), on trial.** Clearances, levels and hand-offs by text on the aircraft's own screens, for the Zibo 737 and the ToLiss Airbuses. All on your computer, with no network account. [How to use it](docs/cpdlc.md).
 - **Plan and sim on the same data.** Pro ATC shows which navigation data cycle (AIRAC) your sim has and whether it is the current one, and tells you when a SimBrief plan was made on another one, naming a filed departure or arrival the sim does not have.
+- **When the plan changes.** Declare an emergency and the controller offers the nearest airport the aircraft can land at. Divert, hold at a waypoint, go direct to one off your route, or ask for a new route. [How it works](docs/how-it-works.md).
+- **Small airfields and circuits.** An IFR clearance and release from a field with no tower, an approach worked by the centre into one, IFR cancelled or picked up in the air, and circuits with the tower: extend downwind, orbit, short approach, taxi back.
 - **Review my flight.** After a flight, the app reads its own record of it and tells you in plain words what went wrong: a controller that went quiet, a hand-off far too early, a clearance that never came.
 - **Free.** Voices and speech recognition run on your computer. Understanding what you said uses your own [OpenRouter](https://openrouter.ai) key (about a cent per flight) or a free local model.
 
@@ -83,7 +85,7 @@ Under the aircraft the map shows your route, the terrain, the water, borders, ai
 - **Nothing is drawn in the sim.** The aircraft are on the map and in what the controllers say, not out of the window.
 - **Off unless you switch it on.** The data is open, from [adsb.lol](https://adsb.lol) (ODbL). To ask for it, your sim position rounded to about six miles is sent every 15 to 60 seconds. With a flight plan loaded, the position of your destination airport is sent too, from 200 miles out, to read its runways before you get there. Nothing else is sent. No account or key is needed.
 
-This is new. It has been run against recorded traffic, and not yet flown for a whole flight: [tell us how it went](https://github.com/gustavorubim/proatc/issues/new/choose). [How the controllers fit you in](docs/how-it-works.md).
+It has been flown gate to gate on flights in Florida, and at few other airports so far: [tell us how it went](https://github.com/gustavorubim/proatc/issues/new/choose). [How the controllers fit you in](docs/how-it-works.md).
 
 ## Good to know
 

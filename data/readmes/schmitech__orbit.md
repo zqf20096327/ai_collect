@@ -8,7 +8,7 @@
   **Open Retrieval-Based Inference Toolkit**
 
   **Ask questions across your databases, documents, and APIs through one OpenAI-compatible endpoint.**
-  Self-hosted AI gateway for RAG, agents, and natural-language data access. Works with local or hosted models. Apache 2.0, with no paid tier.
+  Self-hosted AI gateway for RAG, agents, and natural-language data access. Works with local or hosted models.
 
   <p>
     <a href="#quick-start">Quick start</a>
@@ -39,6 +39,72 @@
   <br />
 </p>
 
+<p align="center">
+  ⭐ Like what you see? <strong><a href="https://github.com/schmitech/orbit">Star ORBIT on GitHub</a></strong>.<br />
+  Your star helps other developers discover ORBIT and lets the maintainers know you value their work.
+</p>
+
+## More demos
+
+<details>
+<summary><strong>Watch documents, multi-model, admin, decision, and MCP demos</strong></summary>
+
+<br/>
+
+<p align="center">
+  <strong>Chat with your documents and images</strong>
+  <br />
+  <img width="700" alt="ORBIT multimodal agent answering questions about uploaded documents and images" src="https://github.com/user-attachments/assets/8526017b-756c-420d-b880-8ebe1a5dd33e" />
+  <br />
+  <sub>Upload files and ask questions in plain language to find answers in your documents and images.</sub>
+  <br />
+</p>
+
+<br/>
+
+<p align="center">
+  <strong>Triangulate answers: discuss with many models at once.</strong>
+  <br />
+  <img width="700" alt="ORBIT querying multiple models and data sources at once, correlating results, and generating artifacts" src="https://github.com/user-attachments/assets/54c79988-e8ae-4990-824e-208d365d6bab" />
+  <br />
+  <sub>Discuss with many models at once, pull data from multiple sources at once, then correlate, mix, extract insights, and generate artifacts. This is <a href="docs/tutorial/customer-360-cross-adapter.md">Customer 360 cross-adapter composition</a> in action, with multiple model selection and skills.</sub>
+  <br />
+</p>
+
+<br/>
+
+<p align="center">
+  <strong>Connect your agents to MCP tools</strong>
+  <br />
+  <img width="700" alt="MCP Tool Calling" src="https://github.com/user-attachments/assets/2e3ea9a0-d0fa-4592-a8fd-7a210fccfdc5" />
+  <br />
+  <sub>Configure MCP servers in one place, then call MCP tools from your ORBIT client.</sub>
+  <br />
+</p>
+
+<br/>
+
+<p align="center">
+  <strong>ORBIT control plane</strong>
+  <br />
+  <img width="700" alt="ORBIT admin panel in action: resource monitoring, API keys, users, audit logs, and MCP tools" src="https://github.com/user-attachments/assets/9d56a174-fbf1-4caa-887b-691c4f1b07a7" />
+  <br />
+  <sub>Monitor resources, manage API keys and users, review audit logs, and configure MCP tools—all in one place.</sub>
+</p>
+
+<br/>
+
+<p align="center">
+  <strong>Real-time AI-powered decisions</strong>
+  <br />
+  <img width="700" alt="Decision Car Simulation showing ORBIT-powered lane choices in an arcade driving game" src="https://github.com/user-attachments/assets/cc4d9839-263b-4632-b0a2-770b90121e57" />
+  <br />
+  <sub>Turn context into fast, structured decisions with probabilities for routing requests, triaging tickets, and moderating content.</sub>
+  <br />
+</p>
+
+</details>
+
 ## Quick start
 
 <!-- **[Try the ORBIT Sandbox →](https://orbit.schmitech.ca/)** The quickest way to see what ORBIT can do: explore interactive demos in your browser, with no installation or account required. -->
@@ -46,6 +112,7 @@
 With Docker running, start ORBIT with a bundled local model. No API key needed:
 
 ```bash
+docker pull schmitech/orbit-ollama:latest
 docker run -d --name orbit \
   -p 127.0.0.1:5173:5173 -p 127.0.0.1:3000:3000 \
   -v orbit-data:/orbit/data \
@@ -76,8 +143,6 @@ print(response.choices[0].message.content)
 
 Next, [connect your own data](docs/tutorial/connecting-your-own-data.md).
 
-⭐ **If ORBIT is useful to you, [a star](https://github.com/schmitech/orbit) helps other people find it.**
-
 ### More ways to run it
 
 <details>
@@ -93,7 +158,7 @@ Each prebuilt image bundles the ORBIT server, OrbitChat web UI, and document cha
 | **OpenRouter** | `schmitech/orbit-openrouter:latest` | `OPENROUTER_API_KEY` exported in your shell. Free models. |
 | **Cohere** | `schmitech/orbit-cohere:latest` | `COHERE_API_KEY` exported in your shell. |
 
-Each image is also published with a version tag (e.g. `schmitech/orbit-ollama:2.3.1`) if you want to pin to a specific release instead of `:latest`.
+Each image is also published with a version tag (e.g. `schmitech/orbit-ollama:2.3.2`) if you want to pin to a specific release instead of `:latest`.
 
 Cloud flavors read the API key from your shell. Replace the placeholder in the `export` line with your key, and keep `-e` followed by the variable **name**: `-e sk-...` does not work, and the container exits with `requires OPENAI_API_KEY to be set`. If that happens, run `docker rm -f orbit` before trying again.
 
@@ -184,8 +249,8 @@ Save it: removing the container deletes its log, while the admin account stays i
 **Prerequisites:** Python 3.12+, an internet connection for downloads, and [Ollama](https://ollama.com/) installed and running. If needed, run `ollama serve` in a separate terminal. On Windows, follow the [installation guide](install/windows.md).
 
 ```bash
-curl -LO https://github.com/schmitech/orbit/releases/download/v2.3.1/orbit-2.3.1.tar.gz
-tar -xzf orbit-2.3.1.tar.gz && cd orbit-2.3.1
+curl -LO https://github.com/schmitech/orbit/releases/download/v2.3.2/orbit-2.3.2.tar.gz
+tar -xzf orbit-2.3.2.tar.gz && cd orbit-2.3.2
 ./install/setup.sh --profile default
 
 ollama pull gemma4:e2b
@@ -319,67 +384,6 @@ ORBIT is a good fit if you want to:
 - Get SSO, role-based access, and audit logs without a paid tier
 
 See the [capability matrix](docs/ORBIT_CAPABILITY_MATRIX.md) for the full feature list. Already using Open WebUI? [Connect it to ORBIT](docs/openwebui/openwebui-integration.md).
-
-## More demos
-
-<details>
-<summary><strong>Watch documents, multi-model, admin, decision, and MCP demos</strong></summary>
-
-<br/>
-
-<p align="center">
-  <strong>Chat with your documents and images</strong>
-  <br />
-  <img width="700" alt="ORBIT multimodal agent answering questions about uploaded documents and images" src="https://github.com/user-attachments/assets/8526017b-756c-420d-b880-8ebe1a5dd33e" />
-  <br />
-  <sub>Upload files and ask questions in plain language to find answers in your documents and images.</sub>
-  <br />
-</p>
-
-<br/>
-
-<p align="center">
-  <strong>Triangulate answers: discuss with many models at once.</strong>
-  <br />
-  <img width="700" alt="ORBIT querying multiple models and data sources at once, correlating results, and generating artifacts" src="https://github.com/user-attachments/assets/54c79988-e8ae-4990-824e-208d365d6bab" />
-  <br />
-  <sub>Discuss with many models at once, pull data from multiple sources at once, then correlate, mix, extract insights, and generate artifacts. This is <a href="docs/tutorial/customer-360-cross-adapter.md">Customer 360 cross-adapter composition</a> in action, with multiple model selection and skills.</sub>
-  <br />
-</p>
-
-<br/>
-
-<p align="center">
-  <strong>Connect your agents to MCP tools</strong>
-  <br />
-  <img width="700" alt="MCP Tool Calling" src="https://github.com/user-attachments/assets/2e3ea9a0-d0fa-4592-a8fd-7a210fccfdc5" />
-  <br />
-  <sub>Configure MCP servers in one place, then call MCP tools from your ORBIT client.</sub>
-  <br />
-</p>
-
-<br/>
-
-<p align="center">
-  <strong>ORBIT control plane</strong>
-  <br />
-  <img width="700" alt="ORBIT admin panel in action: resource monitoring, API keys, users, audit logs, and MCP tools" src="https://github.com/user-attachments/assets/9d56a174-fbf1-4caa-887b-691c4f1b07a7" />
-  <br />
-  <sub>Monitor resources, manage API keys and users, review audit logs, and configure MCP tools—all in one place.</sub>
-</p>
-
-<br/>
-
-<p align="center">
-  <strong>Real-time AI-powered decisions</strong>
-  <br />
-  <img width="700" alt="Decision Car Simulation showing ORBIT-powered lane choices in an arcade driving game" src="https://github.com/user-attachments/assets/cc4d9839-263b-4632-b0a2-770b90121e57" />
-  <br />
-  <sub>Turn context into fast, structured decisions with probabilities for routing requests, triaging tickets, and moderating content.</sub>
-  <br />
-</p>
-
-</details>
 
 ## Explore more
 

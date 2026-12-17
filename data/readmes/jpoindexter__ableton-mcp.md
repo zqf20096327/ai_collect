@@ -2,11 +2,9 @@
 
 AbletonMCP connects Codex, Claude Desktop and other MCP clients to Ableton Live.
 
-**261 registered MCP tools** cover 258 Remote Script commands plus three shortcuts for loading items and drum kits. See the [tool index](docs/TOOLS.md#all-mcp-tools) for exact arguments.
+**265 registered MCP tools in this checkout** cover 262 Remote Script commands plus three shortcuts for loading items and drum kits. See the [tool index](docs/TOOLS.md#all-mcp-tools) for exact arguments.
 
-Version 2.1.0 adds local audio import, plug-in browsing, and 133 MCP tools for working with clips, tracks, automation, routing, and more. See the [changelog](CHANGELOG.md#210---2026-12-15) for upgrade notes.
-
-Availability depends on Live, the selected object and installed content. For example, Live 12.4.25b3 did not expose track delay or view zoom in testing. To create a group, select the tracks in Live and press Cmd+G on macOS or Ctrl+G on Windows. The `create_group_track` tool returns these instructions.
+Availability depends on Live, the selected object and installed content. For example, Live 12.4.25b3 did not expose track delay or view zoom in testing. To create a group, select the tracks in Live and press Cmd+G on macOS or Ctrl+G on Windows. The `create_group_track` tool reports the manual step. Fold and unfold work on existing groups. On the tested build, ungroup in Live with Cmd+Shift+G (Ctrl+Shift+G on Windows).
 
 ## Three Ways to Use AbletonMCP
 
@@ -96,20 +94,20 @@ Availability depends on Live, the selected object and installed content. For exa
 
 ## Installation
 
-Use a Python 3 version of Live (tested with Live 12 Beta), Python 3.10+ for the server and [uv](https://docs.astral.sh/uv/getting-started/installation/). Keep the server and Remote Script on the same revision.
+Use the [v2.2.1 stable downloads](https://github.com/jpoindexter/ableton-mcp/releases/tag/v2.2.1) and [install guide](INSTALL.md) for the full MCP server with optional REST, Remote Script, signed Mac Setup and Max Audio and MIDI Effects. The bundle was verified on Apple Silicon with Live Suite 12.4.17. The server requires Python 3.10 or later. The [v2.1.0 downloads](https://github.com/jpoindexter/ableton-mcp/releases/tag/v2.1.0) remain available for rollback.
 
-### Install the v2.1.0 wheel and Remote Script
+### Install the v2.2.1 wheel and Remote Script
 
-1. Install the [Python wheel](https://github.com/jpoindexter/ableton-mcp/releases/download/v2.1.0/ableton_mcp-2.1.0-py3-none-any.whl) with uv.
+1. Install the [Python wheel](https://github.com/jpoindexter/ableton-mcp/releases/download/v2.2.1/ableton_mcp-2.2.1rc2-py3-none-any.whl) with uv.
 
    ```bash
-   uv tool install "https://github.com/jpoindexter/ableton-mcp/releases/download/v2.1.0/ableton_mcp-2.1.0-py3-none-any.whl"
+   uv tool install "https://github.com/jpoindexter/ableton-mcp/releases/download/v2.2.1/ableton_mcp-2.2.1rc2-py3-none-any.whl"
    uv tool dir --bin
    ```
 
    Use the directory printed by `uv tool dir --bin` to find the `ableton-mcp` executable (`ableton-mcp.exe` on Windows).
 
-2. Download the [Ableton Remote Script ZIP](https://github.com/jpoindexter/ableton-mcp/releases/download/v2.1.0/AbletonMCP-Remote-Script-v2.1.0.zip). Extract its `AbletonMCP` folder into your Live User Library’s `Remote Scripts` folder. Create `Remote Scripts` if needed. The resulting path inside the User Library should be `Remote Scripts/AbletonMCP/__init__.py`.
+2. Download the [Ableton Remote Script ZIP](https://github.com/jpoindexter/ableton-mcp/releases/download/v2.2.1/AbletonMCP-Remote-Script.zip). Extract its `AbletonMCP` folder into your Live User Library’s `Remote Scripts` folder. Create `Remote Scripts` if needed. The resulting path inside the User Library should be `Remote Scripts/AbletonMCP/__init__.py`.
 3. Restart Live. In Settings → Link, Tempo & MIDI, select `AbletonMCP` as a Control Surface and set both Input and Output to `None`.
 4. Register the server in Codex using the full executable path from step 1. Replace the example path below with yours. If you already have an `ableton-mcp` entry, use `codex mcp get ableton-mcp` to check its command. Remove that entry with `codex mcp remove ableton-mcp` before registering the new one.
 
@@ -125,7 +123,7 @@ Use a Python 3 version of Live (tested with Live 12 Beta), Python 3.10+ for the 
 Clone the tagged version, or use your existing checkout.
 
 ```bash
-git clone --branch v2.1.0 https://github.com/jpoindexter/ableton-mcp.git
+git clone --branch v2.2.1 https://github.com/jpoindexter/ableton-mcp.git
 cd ableton-mcp
 ```
 
@@ -136,6 +134,18 @@ cd ableton-mcp
 3. Restart Live. In Settings → Link, Tempo & MIDI, select `AbletonMCP` as a Control Surface and set both Input and Output to `None`.
 
 See [Ableton’s Remote Script installation guide](https://help.ableton.com/hc/en-us/articles/209072009-Installing-third-party-remote-scripts) for custom library locations.
+
+### Mac Setup companion
+
+On an Apple Silicon Mac with macOS 13 or later, extract the [v2.2.1 Setup app](https://github.com/jpoindexter/ableton-mcp/releases/download/v2.2.1/AbletonMCP-Setup-macOS-arm64.zip) and move it to `~/Applications`. In **Setup**, select your Live User Library and click **Install connection**. Restart Live after the first installation, select **AbletonMCP** as a control surface, open a Set, then click **Refresh** in Setup. **What’s my tempo?** uses the connected Codex account’s allowance.
+
+For a local build from this checkout, run `SIGN_ID=- bash setup/macos/build.sh` with Xcode command line tools and uv installed. The ad-hoc signed app and ZIP are written to `dist/`. For a Developer ID build, set `SIGN_ID` to the signing identity.
+
+#### Set chat and Global chat
+
+Open the companion’s **Chat** tab. **Set chat** keeps notes with the open Set. The first save carries an untitled Set’s notes forward. **Save As** starts a separate history for the new path. Reopen the original Set to return to its notes. Choose **Global chat** for ideas you want to see across Sets. Both histories are stored locally.
+
+Type `tempo` or `tracks` for a Live read. To preview a change, type `mute 3-Audio` or `unmute 3-Audio`, substituting your track’s name. Check the displayed track and Set, then choose **Apply edit** or **Cancel edit**. Switching Sets cancels a pending edit, including one started in Global chat.
 
 ### Configure Codex
 
@@ -244,34 +254,15 @@ AbletonMCP includes a REST API for use with any LLM provider.
 
 ## Max for Live Device
 
-For a fully integrated experience inside Ableton, use the **Max for Live device**.
+Download the [Audio and MIDI devices for Live 12](https://github.com/jpoindexter/ableton-mcp/releases/download/v2.2.1/AbletonMCP-Max-for-Live.zip) from the v2.2.1 release. Extract both folders and keep each device beside its JavaScript files. Use the Audio Effect on an audio track or after an instrument, or place the MIDI Effect before an instrument. See the [device setup guide](AbletonMCP_M4L/README.md) for the required Remote Script and model setup.
 
-### Features
-- Multi-provider support (Ollama, OpenAI, Claude API, Groq)
-- Visual chat UI inside Ableton's device view
-- 200+ tool definitions for complete LOM control
-- No external server needed
+Both devices can read and change tempo through Send with Ollama or LM Studio. They can also list tracks and inspect a named track. The independent Python MCP server offers the full tool catalog.
 
-### Installation
-
-1. Copy `AbletonMCP_M4L` folder to:
-   - macOS: `~/Music/Ableton/User Library/Presets/Audio Effects/Max Audio Effect/`
-   - Windows: `Documents\Ableton\User Library\Presets\Audio Effects\Max Audio Effect\`
-
-2. Build the `.amxd` binary (the repo includes a `.maxpat` source file):
-   ```bash
-   python3 scripts/build_amxd.py
-   ```
-   Or rename `AbletonMCP.amxd.maxpat` to `AbletonMCP.amxd`
-
-3. Drag onto any track in Ableton Live
-
-4. Select your AI provider and start chatting!
-
-See [AbletonMCP_M4L/README.md](AbletonMCP_M4L/README.md) for detailed setup.
+On Apple Silicon Macs, the Setup companion supports local Set and Global chat histories. Set chat follows the active Live Set. Global chat spans Sets. Review the target before applying a proposed edit; changing Sets cancels a stale preview. For subscription sign-in and provider-owned CLI handoffs, see the [client setup guide](docs/AGENT_CLIENTS.md).
 
 ## Documentation
 
+- [Live 12 compatibility](docs/COMPATIBILITY.md) - Tested configurations and v2.1.0 release checksums
 - [MANUAL.md](docs/MANUAL.md) - Complete command reference with examples and a step-by-step techno track tutorial
 - [CONFIG.md](docs/CONFIG.md) - Configuration and environment variables
 
@@ -322,7 +313,7 @@ REST API (FastAPI) <-> Ableton Remote Script
 
 Max for Live Device <-> LLM Provider API (Ollama/OpenAI/Claude/Groq)
        |
-  Node for Max (JavaScript)
+  Node for Max <-> Ableton Remote Script <-> Live
 ```
 
 ## Contributing

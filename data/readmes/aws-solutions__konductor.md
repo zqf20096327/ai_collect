@@ -46,8 +46,10 @@ right specialist, checks what comes back, and sends it back for fixes when it fa
   data or infrastructure, every threat model, and a document that designs authentication,
   authorization or credential handling, exposes a service or data across a network boundary, or
   handles personal or sensitive data get the reviewer. Failed checks get one fix and one re-review.
-- 🧠 **Expertise built in.** 79 skills and 19 step-by-step workflows (SOPs) cover threat models,
+- 🧠 **Expertise built in.** 79 skills and 19 step-by-step procedures (SOPs) cover threat models,
   IAM policies, DynamoDB design, code review, E2E testing and more.
+- 🧩 **Workflows (Preview).** A recipe is a YAML file of stages. `konductor flow run` runs each
+  stage in a fresh agent session, and a browser canvas draws and runs it. See [Workflows](#workflows-preview).
 - 🪶 **No infrastructure.** Agents are configuration (prompts, skills, SOPs) that your Kiro or
   Claude Code runtime runs directly. No servers, no extra accounts.
 
@@ -184,7 +186,7 @@ See [`cli/README.md`](cli/README.md#getting-started) for prerequisites and a ful
 straight from GitHub. It's a third install path, alongside the install script and a source build.
 
 1. In Kiro, open the Powers panel and choose **Add Custom Power** → **Import power from GitHub**.
-2. Enter `https://github.com/aws-solutions/konductor/tree/v2.1.0/powers/konductor`.
+2. Enter `https://github.com/aws-solutions/konductor/tree/v2.2.0/powers/konductor`.
 3. Choose **Install**. This registers the Power's manifest; onboarding itself runs separately, the first time you invoke it (step 4 below).
 4. Either say "konductor", "install konductor", or "set up konductor" in a chat session, or use the Try-power action in the installed Powers list. Both trigger the same onboarding skill.
 
@@ -400,6 +402,44 @@ More walkthroughs: [understand a codebase](docs/user-guide/use-cases/understand-
 
 ---
 
+## Workflows (Preview)
+
+A recipe is a YAML file that lists stages. Each stage hands its prompt to one Konductor agent, in a
+fresh session, one after the other. The command line calls a recipe a workflow.
+
+Run a recipe from the Library in a git project. Run `konductor init` there once first. Plan a feature
+with `k-plan`, which needs an `objective`. Build it, then review the change with `k-code-review-workflow`:
+
+```bash
+konductor flow trust library/k-plan
+konductor flow run library/k-plan --goal "Plan rate limiting for the API" --param objective="Add per-client rate limiting to the HTTP API, with tests and a config setting for the limit"
+konductor flow trust library/k-code-review-workflow
+konductor flow run library/k-code-review-workflow --goal "Review the rate limiting change"
+```
+
+Each `flow trust` shows what its recipe will run and asks you to say yes. A yes covers the recipe text only.
+The goal and params of each run are not covered. The plan lands in `work-plan.md`, and the review in
+`code-review-report.md`.
+If you installed Konductor for both Kiro CLI and Claude Code, or for neither, add `--harness kiro-cli` or
+`--harness claude`.
+
+To see and run recipes in your browser, use the canvas. The install script in Quick start
+installs a release build, which has the page in it. An older install gets it with `konductor update --cli`. Then run `konductor flow view`
+in your project. The page is built into the program. A build from source has no page in it. See
+[Troubleshooting](docs/user-guide/troubleshooting.md#10-konductor-flow-exits-64-74-75-or-77).
+Open the address it prints within 60 seconds.
+
+```bash
+konductor flow view
+```
+
+![A run on the workflow canvas](workflow-canvas/e2e/screenshots/next-run-running.png)
+
+Read more: the [Workflows chapter](docs/user-guide/workflows/README.md) of the user guide,
+[`flow` in the CLI README](cli/README.md#flow), and the [canvas README](workflow-canvas/README.md).
+
+---
+
 ## What's inside
 
 ### 🧠 79 skills
@@ -509,6 +549,8 @@ konductor/
 ├── mcp/           The skill-lookup MCP server
 ├── shared/        Shared Rust crates (telemetry)
 ├── docs/          User guide, integration guides, GitHub Pages site
+├── workflow-engine/ The engine behind `konductor flow`, and the Library recipes; see its README
+├── workflow-canvas/ Browser UI for workflows (Vite, React); see its README
 ├── scripts/       Install, release and plugin tooling
 └── tests/         Benchmark scenarios and script tests
 ```

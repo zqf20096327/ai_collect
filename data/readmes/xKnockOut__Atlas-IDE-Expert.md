@@ -48,7 +48,7 @@ The plugin consists of the core `Atlas.IDE.Base` and 15 modules. Install Base pl
 | `Atlas.IDE.Analysis` | Architecture, hotspots, unit relations, path between symbols, code lens with code metrics, “Unit relations” and “Dependent units” also from the project manager | 72 | `analysis.enabled` |
 | `Atlas.IDE.VersionControl` | Version control: Git and SVN, change marks with inline diff, line history, branch when starting an issue, working copies, project state | 36 | `vcs.enabled` |
 | `Atlas.IDE.Bookmarks` | Notes, named and quick bookmarks, TODO list | 54 | `bookmarks.enabled` |
-| `Atlas.IDE.Build` | Build tools: build on open, project tasks (also after saving and around the program start), start profiles, compiler switches, group and compare compiler messages, compare and search project options, path editor, version info, search path doctor, exe size, runtime files, stale DCUs, build all combinations and affected projects, build twin, package load times | 232 | `buildTools.enabled` |
+| `Atlas.IDE.Build` | Build tools: build on open, project tasks (also after saving and around the program start), start profiles, compiler switches, group and compare compiler messages, compare and search project options, path editor, version info, search path doctor, exe size, runtime files, stale DCUs, build all combinations and affected projects, build twin, package load times | 233 | `buildTools.enabled` |
 | `Atlas.IDE.Rules` | Rule checks: rule editor, baseline and suppressions, compiler messages into the baseline, form property rules, bulk fix, IDE errors (Error Insight) next to the findings; suppress, configure and disable a rule from a finding, report a false alarm with a minimal case, patterns in suppressions and baseline (without the module only the findings and “Explain rule” remain) | 87 | `ruleChecks.enabled` |
 | `Atlas.IDE.Tests` | DUnitX runner, test at cursor, code lens, “tested by” marks, untested methods, affected tests, wizard “DUnitX test unit for unit …”, leak check setup, time limit per test, comparison with the last run, find the culprit, mutation run, branch coverage, benchmarks, test traces | 178 | `tests.enabled` |
 | `Atlas.IDE.BuildPipeline` | Builds on request (also for MCP), check before compiling with strictness per branch, release guard, verdict and build summary with steps and comparison, SDK and deployment, delivery, bill of materials (SBOM) | 52 | `buildPipeline.enabled` |
@@ -134,7 +134,7 @@ Short overview; each heading links to the full description. Features marked *(ex
 - **Experimental style rules with few false alarms:** `hardcoded-string` skips log, check and comparison calls, date masks and markup; `magic-number` skips the DPI base 96, full bit masks, time units and point lists; `naming-prefix` keeps the parameter names of event handlers assigned in code; `public-field` skips helper classes under `private type`
 - **Types from installed packages:** the IDE tells Atlas the types of its packages (even without .pas). "Type is not declared" stays silent for them, the quick fix suggests their unit, completion offers them with a `uses` entry
 - **Members of types from installed packages:** for units without source, Atlas asks the IDE for the members it knows via RTTI (properties, methods with parameter types, fields, interfaces, enum values). Hover, member completion after `.`, parameter hints and enum values for parameters then work for these types too, without "go to declaration".
-- **Gaps in the index made visible (`index.coverage`):** If a unit from a `uses` clause is missing in the index (not on the search paths, only as `.dcu`, excluded, parse error), the status field says "Index: 3 units missing" with the reason and the rules that stay silent or check only partly there; `get_index_coverage` and `--index-coverage` give the same list to AI assistants and CI
+- **Gaps in the index made visible (`index.coverage`):** If a unit from a `uses` clause is missing in the index (not on the search paths, only as `.dcu`, excluded, parse error), the status field says "Index: 3 units missing" with the reason and the rules that stay silent or check only partly there, and "Full list" in the setup checklist opens all of them as a report in the editor; `get_index_coverage` and `--index-coverage` give the same list to AI assistants and CI
 - **Index checked against the compiler (`--index-verify`):** `AtlasServer --check <project> --index-verify <folder>` compares the symbol index with the XML output of dcc (`--doc`, which Delphi 13 writes as a list of declarations: constants, enumerations, variant fields, visibility, overloads, `deprecated`/`platform`/`experimental`) unit by unit and reports what only the compiler or only the index knows, different kind, visibility, parameters and hints (`--index-verify-report <file>`, `.json` for JSON; exit code 1 on deviations). `Tools/Probe-CompilerXml.ps1` shows what the compiler writes on your Delphi
 - **Linter for CI** with text, JSON or SARIF output. All rules: [docs/Regeln.md](docs/Regeln.md)
 
@@ -309,7 +309,6 @@ Short overview; each heading links to the full description. Features marked *(ex
 
 Tracked as issues, order in [docs/Roadmap-Entwurf.md](docs/Roadmap-Entwurf.md) (German):
 
-- 2.5: tests and build (candidate 2.5.0-rc.1)
 - 2.6: team: issue tracker, version control, CI
 - 2.7: form designer, architecture, settings and help
 - 2.8: AI
@@ -378,4 +377,4 @@ Every English page links its German original and vice versa.
 
 ### Packages of the IDE plugin in the structure
 
-All are design-time packages, built for Win32 (classic IDE) and Win64 (64-bit IDE from Delphi 12.3), with layers `Atlas
+All are design-time packages, built for Win32 (classic IDE) and Win64 (64-bit IDE

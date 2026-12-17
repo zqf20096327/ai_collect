@@ -2,7 +2,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" /></a>
   <a href="https://code.claude.com/docs/en/plugins"><img src="https://img.shields.io/badge/Claude%20Code-plugin-orange.svg" alt="Claude Code Plugin" /></a>
-  <a href="plugins/hermitd/CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.4.60-green.svg" alt="Version 1.4.60" /></a>
+  <a href="plugins/hermitd/CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.4.61-green.svg" alt="Version 1.4.61" /></a>
   <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/gtapps/hermitd/_gh_traffic_stats/.github/badges/clones.json" alt="Downloads" />
   <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome" />
   <a href="https://discord.gg/54sJqAxhUh"><img src="https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white" alt="Join" /></a>
@@ -98,7 +98,7 @@ Run the guided setup in Claude Code:
 
 Builds and starts the container, then walks you through authentication and channel pairing. Requires Docker Compose v2.17 or newer.
 
-[Docker setup](plugins/hermitd/docs/always-on.md)
+[Docker setup](plugins/hermitd/docs/always-on.md) · [Choose an account and sign-in](plugins/hermitd/docs/always-on.md#account-and-sign-in)
 
 **Customize the container.** Ask the agent to add tools, packages, or services to its Docker setup. For example: “Add ffmpeg to the container.”
 
@@ -239,9 +239,7 @@ Ask for an update from your terminal or connected chat:
 |---------|-------------------|
 | `/brief` | Current status and a summary of recent work. |
 | `/recall` | Search past sessions, knowledge, proposals, and captured conversations. |
-| `/hermit-health` | Alerts, routines, channels, blockers, and recent learnings. |
-| `/hermit-doctor` | Diagnostics for the installation, runtime, scheduling, credentials, and permissions. |
-| `/hermit-evolution` | Cost trends, proposal activity, routines, and what the agent has produced over time. |
+| `/hermit-doctor` | Diagnostics for the installation, runtime, scheduling, credentials, and permissions (`--fix` for safe repairs, `health` for alerts/routines/channels/blockers/learnings, `trends` for cost trends and evolution). |
 | `/cost-reflect` | A breakdown of usage by token type, session, and what triggered the work. |
 | `/hermit-dashboard-design` | A dashboard designed around what your agent actually tracks. |
 
@@ -320,9 +318,9 @@ See [budgets](plugins/hermitd/docs/config-reference.md#budget) and [routine sche
 **Multi-project orchestration**: The agent can start and orchestrate sessions in any project it can reach. Tasks, saved watches, and pending decisions survive a restart.
 
 - **Reach your agent.** Use a connected channel or open the running session in the Claude app with [Remote Control](https://code.claude.com/docs/en/remote-control). With [hermitd-connector](plugins/hermitd-connector/README.md), paired users can ask for work by voice or text in Claude, ChatGPT, Grok, or Gemini. They can receive files, and apps that support background tasks can follow longer replies.
+- **Start independent sessions from the Claude app.** Type [`/hermitd:rc-gate start`](plugins/hermitd/docs/remote-endpoint.md#operator-only-spawn-gate) yourself after an interactive Claude.ai login on the machine. Each new session gets its own Git worktree. This optional gate is separate from reaching your running agent.
 - **Delegate across projects.** [`/spawn-session`](plugins/hermitd/skills/spawn-session/SKILL.md) starts a Claude Code helper in a Git project. Choose a folder, model, and effort. Local helpers use worktree isolation by default. Pass `--worktree` to create one at launch. You can also send a helper to a [remote-controlled machine](https://code.claude.com/docs/en/remote-control) or run one locally under another configured Claude account.
 - **Get results and follow up.** Helpers report back in the task conversation, or give you a summary with the full report on request in the terminal and reply-only channels. Continue related work with the same helper. Use `!model` or `!effort` in its thread to switch it. Ask the agent to watch another local Claude Code session and tell you when it goes idle. [Session watching](plugins/hermitd/skills/watch/SKILL.md)
-- **Start a new session from the Claude app.** [`/rc-gate`](plugins/hermitd/skills/rc-gate/SKILL.md) opens a Remote Control server for the current Git project. Each new session gets its own worktree. Sign in with `/login` on the agent’s machine first.
 - **Steer from chat.** Operators can use `!pause`, `!resume`, `!snooze`, `!model`, `!effort`, `!advisor`, `!compact`, `!clear`, `!doctor` (or `!checkup`), and `!permission-mode`. Use [`/when-done-switch-to`](plugins/hermitd/skills/when-done-switch-to/SKILL.md) to switch model or effort after the current turn. [Who can use controls](plugins/hermitd/docs/access-model.md#control-commands)
 
 ## Extensions

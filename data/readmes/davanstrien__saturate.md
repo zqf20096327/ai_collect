@@ -1,18 +1,33 @@
 # saturate
 
-**Data → model → nicer data.** A Python library for crash-safe, self-tuning batch inference
-against any OpenAI-compatible endpoint. Run every row of a dataset — or every file in a
-bucket — through a model: OCR a corpus of page scans, embed 10M texts, classify, extract,
-translate, synthesize. What comes out is a dataset (resumable parquet you can publish),
-not a pile of responses.
+**Data → model → nicer data.** A Python library for fast, crash-safe batch inference
+against any OpenAI-compatible endpoint. `saturate` automatically adjusts how many requests
+to send in parallel to get as much throughput as your endpoint can sustain.
 
-Point it at a server you run (vLLM, SGLang, llama.cpp, TEI), an Inference Endpoint, or a
-hosted OpenAI-compatible API (HF Inference Providers, OpenAI, …), and give it two functions:
-one that turns a row into a request, one that turns a response into output columns. It
-handles everything between: how many requests to keep in flight (congestion-aware, like TCP
-— it finds the endpoint's sustainable throughput and holds it there; you never pick a
-concurrency number), retries, crash-safe output, and resume. Killing it at any point is
-fine. Re-running the same command is always safe.
+Run every row of a dataset or every file in a bucket through a model. What comes out is a
+Parquet dataset you can publish, not a pile of responses.
+
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="./docs/assets/saturate.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./docs/assets/saturate-static.svg">
+  <img src="https://raw.githubusercontent.com/davanstrien/saturate/main/docs/assets/saturate-static.svg"
+       alt="saturate cuts the parallel request limit from 5 to 3 when the OCR endpoint is busy. After an interruption it skips 4,450 saved pages and adds the remaining 550 to Parquet without duplicates.">
+</picture>
+
+Each blue lane represents one request slot. If three parallel requests deliver the same
+throughput as five, `saturate` prefers three.
+
+On the [real OCR rerun](https://github.com/davanstrien/saturate/blob/v0.3.7/spikes/RESULTS.md#L222-L226),
+saturate settled on a limit of 58 parallel requests and processed just the remaining 550 pages.
+
+Use the same pattern to
+[classify reviews](https://github.com/davanstrien/saturate/blob/main/docs/batch-classification.md),
+[embed text or transcribe audio](#other-routes).
+
+Point `pump()` at a server you run (vLLM, SGLang, llama.cpp, TEI), an Inference Endpoint
+or a hosted API. You write two functions: `to_request` turns a row into a request and
+`parse` turns the response into output columns. `saturate` retries transient failures and
+writes results as it goes.
 
 ```bash
 uv pip install 'saturate[hf]'   # or: pip install 'saturate[hf]'
@@ -22,12 +37,13 @@ The `[hf]` extra adds `huggingface_hub` and `datasets`, for `hf://` outputs and 
 Plain `saturate` works with your own iterables and local output.
 
 Jump to: [Quickstart](#quickstart-one-model-one-job-one-dataset) ·
+[Batch classification](https://github.com/davanstrien/saturate/blob/main/docs/batch-classification.md) ·
 [Hosted APIs (no GPU)](#hosted-apis) ·
 [What you get](#what-you-get) · [Scaling](#scaling-fan-out-to-storage) ·
 [Other routes](#other-routes) · [Composable layer](#the-composable-layer-for-building-on-top)
 
 > **Experimental.** The API and behaviour can change in any 0.x release, often with no
-> deprecation period. Pin an exact version (`saturate==0.3.5`) if you rely on how it behaves
+> deprecation period. Pin an exact version (`saturate==0.3.7`) if you rely on how it behaves
 > now, and read
 > [CHANGELOG.md](https://github.com/davanstrien/saturate/blob/main/CHANGELOG.md) before you
 > upgrade. See [Status](#status).
@@ -38,6 +54,8 @@ The most common shape — boot the model and pump a dataset through it, all in o
 (e.g. a single GPU Job on HF Jobs):
 
 ```python
+import sys
+
 from saturate import Engine, dataset_rows, pump
 
 MODEL = "Qwen/Qwen2.5-0.5B-Instruct"
@@ -59,7 +77,7 @@ with Engine(MODEL, engine="vllm") as endpoint:  # needs a GPU and `vllm` on PATH
         endpoint=endpoint,
         output="out",  # a local dir, hf://datasets/you/repo/data, or hf://buckets/...
     )
-print(stats.rows_processed, stats.tokens_per_sec)
+print(stats.rows_processed, stats.tokens_per_sec, file=sys.stderr)
 ```
 
 `pump()` is a plain blocking call. Already have a server running — or want to try it with no GPU
@@ -71,7 +89,7 @@ The runnable version is
 — a self-contained uv script (PEP 723) that works the same on your machine and on HF Jobs:
 
 ```bash
-hf jobs uv run --image vllm/vllm-openai:v0.22.1 --flavor a10g-small \
+hf jobs uv run --image vllm/vllm-openai:v0.30.0 --flavor a10g-small \
     --secrets HF_TOKEN examples/quickstart.py
 ```
 
@@ -178,6 +196,17 @@ A failed row is a durable *error row*, never a gap — re-running the same comma
 the done ids exactly, and `retry_errors=True` retries the errored ones. When a retry
 succeeds, the output holds both records for that id and readers let the success win
 (we call that **healing**).
+
+Because `pump()` records failures and returns normally, a zero exit does not mean every
+row succeeded. Before treating an output as complete, check for unresolved error rows:
+
+```python
+unresolved = stats.rows_failed + stats.rows_errored_prior
+if unresolved:
+    raise SystemExit(f"{unresolved} unresolved error(s); inspect the error column before retrying")
+# or reconcile against expected ids across runs:
+missing = expected_ids - existing_ids(output, retry_errors=True)
+```
 
 ## Tuning the window
 
@@ -389,6 +418,24 @@ Any iterable of dicts works as `rows`. For Hub datasets, `dataset_rows` streams 
 one sequential pass, `load_dataset(streaming=True)` reads at about local-SSD speed (see
 hf.co/blog/streaming-datasets). For files in a bucket, `bucket_rows("hf://buckets/org/b/**/*.png")`.
 
+For a local or remote Parquet file (`hf://...`, `s3://...`), stream batches instead of calling
+`pq.read_table(...).to_pylist()` — reading a whole file loads it into RAM, and passing a Python
+file handle to `pq.read_table(f)` can trigger an upstream PyArrow exit hang
+([apache/arrow#50482](https://github.com/apache/arrow/issues/50482)):
+
+```python
+import fsspec
+import pyarrow.parquet as pq
+
+
+def parquet_rows(uri: str, columns: list[str]):
+    with fsspec.open(uri, "rb") as f:
+        for batch in pq.ParquetFile(f, pre_buffer=False).iter_batches(
+            columns=columns, use_threads=False
+        ):
+            yield from batch.to_pylist()
+```
+
 `to_request` runs on the event loop. Cheap work (a dict, a template) belongs there. Real work
 per row (decoding and re-encoding an image for OCR, rendering a PDF page) serialises the whole
 pump: the GPU idles and the run-end advisor says `PREP-BOUND` with the measured ms/row. Three
@@ -527,11 +574,15 @@ With `nest_asyncio` applied, `asyncio.run` nests, and `pump()` runs in a cell as
 
 ## Running under an agent
 
-In agent mode (env `CLAUDECODE`, `CODEX_SANDBOX` or `AI_AGENT` set), stdout carries exactly
+In agent mode (when `AI_AGENT`, `AGENT`, or a supported coding-agent env var such as
+`CLAUDECODE`, `CODEX_SANDBOX`, `CODEX_CI`, `PI_CODING_AGENT`, `ANTIGRAVITY_AGENT`,
+`GEMINI_CLI`, `OPENCODE_CLIENT`, or `CURSOR_AGENT` is set — see `saturate.AGENT_ENV_VARS`),
+stdout carries exactly
 one line: the run's stats as JSON. Everything for humans goes to stderr, unless you point a
 logging handler at stdout. That includes the run-end advisor (for example "server ceiling:
 running pinned at N with a standing queue for 80% of the run — relaunch with --max-num-seqs
-2N") and the hint that re-running the same command is always safe.
+2N") and a resume hint. For a Parquet output, a plain re-run skips error rows: inspect the
+`error` column, fix the cause, then re-run with `retry_errors=True`.
 
 ## Logging
 
@@ -594,8 +645,10 @@ Each engine version gets its own archive; delete old ones by hand (`hf buckets r
 also how to start cold again. One writer per key at a time: the last save wins, with a
 warning. A failed download or upload is logged and recorded, never raised, and an archive that
 could not be read is never replaced. It needs `saturate[hf]` and a token that can write to the
-bucket. The archive holds code (`.py`, `.so`, cubins) that the engine runs: keep it in your
-own private bucket.
+bucket when saving. Pass `save=False` to restore read-only from an existing bucket with no
+write token (for example a shared team or recipe cache). The archive holds code (`.py`, `.so`,
+cubins) that the engine runs: only restore from a bucket you trust, and keep writable caches in
+your own private bucket.
 
 ## Status
 
@@ -632,6 +685,7 @@ writes, so never call it in a `finally` or `except` path: exit code 0 would hide
 
 ## More
 
+- [docs/batch-classification.md](https://github.com/davanstrien/saturate/blob/main/docs/batch-classification.md) — walkthrough: try a sample, extend it and retry failed rows (local or HF Jobs)
 - [docs/design.md](https://github.com/davanstrien/saturate/blob/main/docs/design.md) — the architecture
 - [docs/pipeline.md](https://github.com/davanstrien/saturate/blob/main/docs/pipeline.md) — how a row moves through `through()` and `drain()`
 - [docs/why.md](https://github.com/davanstrien/saturate/blob/main/docs/why.md) — "why not just use X", with receipts

@@ -502,7 +502,7 @@ the connected service starts with a free trial, then is paid.
 
 **Try browser checks:** the optional [Playwright MCP plugin](plugins/playwright/README.md) prepares checks for a task, saves your selection and lets an authorized agent use its connected browser tools and report the outcome. Installing the data plugin does not install or activate MCP.
 
-**Bring app errors in (preview):** the optional [Sentry plugin](plugins/sentry/README.md) brings sanitised summaries of errors from your authorised Sentry connection into Squadra, so you can select issues for analysis and follow their tasks. FREE · Sponsored by memoranda: development funded by memoranda, free for all users. Tested with a synthetic connection only; a live Sentry connection is not yet verified.
+**Bring app errors in (preview):** the optional [Sentry plugin](plugins/sentry/README.md) brings sanitised summaries of errors from your authorised Sentry connection into Squadra, so you can select issues for analysis and follow their tasks. Free for all users. Tested with a synthetic connection only; a live Sentry connection is not yet verified.
 
 <a id="plugin-agent-instructions"></a>
 <details>
@@ -755,6 +755,8 @@ Relayed words, withdrawals and what never counts as a decision: [details](refere
 <summary><strong>Waits, resources and presence</strong></summary>
 
 ### Waits, resources and presence
+
+`squadra status --desktop` reads the roster and task-related message acknowledgements at one revision. It returns JSON with `schema` 1, `status` and `confirmations`. Message bodies stay in the registry.
 
 Waits are computed when a view is read; defaults in seconds: **ACK 900**, **delivered 3600**, **reviewed 1800**, **heartbeat 1800**, **alive 300**. A warning never retries, reassigns or releases anything. Commands print the waits grouped, at most five; `squadra status --all` prints every one. Reserve gates, ports and databases before use. **Stand-by stops nothing:** it does not cancel processes, release resources, transfer roles or reassign work.
 
@@ -1085,12 +1087,6 @@ Squadra is free and open source, and it grows with the people who use it, extend
 If Squadra helps you, [leave a star on GitHub](https://github.com/dagoSte/squadra) ⭐ and support my work with a contribution on Ko-fi.
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/J3K52ADG60)
-
-### Sponsor
-
-<p><a href="https://memoranda.dev"><img src="docs/images/memoranda-mark.png" alt="memoranda logo" width="64" height="64"></a></p>
-
-**[memoranda](https://memoranda.dev)** supports the development of Squadra. memoranda is shared memory for your AI agents, with sources, approvals and a record of every decision.
 
 ### Featured in
 

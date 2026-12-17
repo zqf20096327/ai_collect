@@ -26,7 +26,7 @@ Keep more RAM available for other apps while chatting with Qwen4 35B-A3B. On a 4
 
 Each mode answered the same 50 GSM8K and 50 MMLU questions with thinking off. Decode speed measures generation after the first token. [Benchmark method, per-question results and signed-app tests](docs/benchmarks/qwen4-memory-saver.md)
 
-On Apple silicon, open **Qwen4 35B-A3B** from Studio’s catalogue, choose **Memory Saver → 10 GB** or **5 GB**, then click **Load model**. Both presets work for text chat and the local API. In a build from this branch, **10 GB** also accepts images with compatible Qwen4 weights. Choose **Off** for adapters, or for images in the 0.6.0 desktop release. [Get the GitHub desktop release](https://github.com/saadkamal/monstarx-studio/releases/latest)
+On Apple silicon, open **Qwen4 35B-A3B** from Studio’s catalogue, choose **Memory Saver → 10 GB** or **5 GB**, then click **Load model**. Both presets work for text chat and the local API. Since 0.7.0, **10 GB** also accepts images with compatible Qwen4 weights. Choose **Off** for adapters. [Get the GitHub desktop release](https://github.com/saadkamal/monstarx-studio/releases/latest)
 
 First use needs about **19 GB of free SSD space** in addition to the model, including a 790 MB draft model download. After setup you can chat offline. Switch budgets in model settings with **Reload** to reuse the cache. To reclaim the 18 GB expert cache, unload the model, reopen its card and click **Clear SSD cache**. Studio keeps the shared draft for future loads.
 
@@ -34,7 +34,7 @@ First use needs about **19 GB of free SSD space** in addition to the model, incl
 
 [Opensky](https://github.com/saadkamal/opensky) is my open-source experiment in controlling a desktop by voice or text. Load a vision model in Studio, choose **MonstarX Studio** in Opensky and try “Point to the mute button.” I measured a median of **1.77 seconds** to mark a control on seven sample screenshots with Qwen4 on my M3 Max.
 
-I also added two optional local servers in this branch. **Whisper** turns speech into commands. **MiniCPM-o 4.5** can follow a changing screen and answer spoken questions on its own. MiniCPM’s Memory Saver releases the model when you disconnect. [Setup, memory use and test results](docs/opensky.md)
+I also added two optional local servers in 0.7.0. **Whisper** turns speech into commands. **MiniCPM-o 4.5** can follow a changing screen and answer spoken questions on its own. MiniCPM’s Memory Saver releases the model when you disconnect. [Setup, memory use and test results](docs/opensky.md)
 
 ## Chat with OpenRouter or compare two models
 
@@ -90,7 +90,7 @@ You need a Mac with Apple silicon and macOS 14 Sonoma or later.
 
 You need 64-bit Windows 10 or 11 on an Intel or AMD processor. A graphics card makes models much faster: NVIDIA cards run on CUDA, and AMD and Intel cards on Vulkan. Without one, models run on the processor.
 
-1. [Download MonstarX Studio for Windows](https://github.com/saadkamal/monstarx-studio/releases/latest/download/MonstarX-Studio-win-x64.exe) and run it. It installs for your user account, without asking for an administrator, and opens. If Windows SmartScreen says it protected your PC, click **More info**, then **Run anyway**.
+1. [Download MonstarX Studio for Windows](https://github.com/saadkamal/monstarx-studio/releases/latest/download/MonstarX-Studio-win-x64.exe) and run it. The installer is signed by Monstar Lab Pte Ltd. It installs for your user account, without asking for an administrator, and opens. If Windows SmartScreen says it protected your PC, click **More info**, then **Run anyway**.
 1. Read the short notice about what the app is for and click **I understand**.
 1. Click **Set up engine**. This downloads llama.cpp for your graphics card: about 40 MB for Vulkan or the processor, and about 660 MB for CUDA, which includes NVIDIA's libraries.
 1. Click **Download** next to a model in the list, then **Open** when it is done. Or click **Choose GGUF file** and pick a `.gguf` model, such as one LM Studio downloaded. For a model split into parts, pick the first. A model that reads images needs its `mmproj` file in the same folder.

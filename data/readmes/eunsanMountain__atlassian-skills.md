@@ -75,6 +75,7 @@ atls config set profiles.default.jira_url https://your-jira.example.com
 atls config set profiles.default.confluence_url https://your-confluence.example.com
 atls config set profiles.default.bitbucket_url https://your-bitbucket.example.com
 ```
+`config set` changes server URLs, `storage`, `ca_bundle` and the credential commands only from an interactive terminal; elsewhere (for example an AI agent's shell) it refuses. This check guards against unattended changes; it is not a security boundary. Environment variables (`ATLS_*_URL`, tokens, proxy variables) are trusted input: never let an agent set them from page or issue content.
 Or via environment variables:
 ```bash
 export ATLS_DEFAULT_JIRA_URL="https://your-jira.example.com"
@@ -209,6 +210,8 @@ bitbucket_command  = "op read op://vault/bitbucket/token"
 ```
 
 The command runs with a 5-second timeout; exit code must be 0 and stdout is used as the token.
+
+On Linux and macOS, atls refuses `storage = "command"` when the config file is writable by group or others or owned by another user — `chmod 600` it. `atls config get` prints a configured command as `configured (redacted)`.
 
 Inspect what each product resolves to (probes keyring / runs the command — may prompt for Touch ID or a passphrase):
 
@@ -365,6 +368,8 @@ See [the 0.3 migration guide](docs/confluence-markdown-0.3-migration.md) for the
 | json | `--format=json` | Automation, structured parsing |
 | md | `--format=md` | Body/description reading |
 | raw | `--format=raw` | Byte-preserving body access |
+
+`compact` and `md` drop terminal control characters that come from the server (and show directional controls as `\uXXXX`), and `json` writes control, directional and line-separator characters as `\uXXXX` escapes; `--format=raw` is the exception and passes the server's bytes through unchanged.
 
 `--format` can be placed globally or locally on subcommands:
 
@@ -578,7 +583,7 @@ atlassian-skills is a CLI re-implementation of mcp-atlassian's Jira and Confluen
 | httpx | REST client (sync) |
 | typer + rich | CLI framework |
 | pydantic | Response models |
-| cfxmark >=0.6.1,<0.6.2 | Source-bound ownership proofs, managed Markdown projection, migration diagnostics, and Jira wiki conversion |
+| cfxmark >=0.7.0,<0.7.1 | Source-bound ownership proofs, managed Markdown projection, migration diagnostics, and Jira wiki conversion |
 | platformdirs | Config path resolution |
 
 ## Development
@@ -608,7 +613,7 @@ uv build
 bash scripts/wheel_smoke.sh 0.4.2
 ```
 
-This release requires **cfxmark 0.6.1** exactly — `cfxmark>=0.6.1,<0.6.2`. The pin is deliberate: two preservation
+This release requires **cfxmark 0.7.0** exactly — `cfxmark>=0.7.0,<0.7.1`. The pin is deliberate: two preservation
 capabilities are bound to that converter build so neither is inherited by a build it was
 never measured against, and on a newer patch they stop matching silently.
 
@@ -619,7 +624,8 @@ never measured against, and on a newer patch they stop matching silently.
 - **0.2.7** — `atls setup` interactive wizard + `atls doctor`; `setup all/codex/claude/paths/status` deprecated
 - **0.4.0** — portable Markdown-first Confluence workflow, source-bound informed consent, exact EOF-append preservation, state-free asset/body recovery, readable view/inspect, and smart asset synchronization
 - **0.4.1** — an explicit, two-step approval for a deliberate whole-page rewrite; `attachment upload-batch --if-exists` actually implemented
-- **0.4.4 (current)** — `jira issue create --parent` for Sub-task issue types; an issue type the server refuses by name is retried once by its id from the project's create-meta
+- **0.5.0 (current)** — security hardening: identifiers encoded as single path segments, no resend of writes after server errors, no silent overwrite of local files, managed publishing uploads only pulled or consented images, terminal-safe output; requires cfxmark 0.7.0
+- **0.4.4** — `jira issue create --parent` for Sub-task issue types; an issue type the server refuses by name is retried once by its id from the project's create-meta
 - **0.4.3** — publishing a document with a picture a second time no longer fails on its first image; a stored filename gets a new attachment version instead of a refused create
 - **0.4.2** — a full-replacement refusal prints the approval command it tells you to run, and only the command shape the CLI actually produces
 - **0.4.0+** — typed table-style editing, Async client, caching, non-interactive `atls setup`, fish shell support, multi-profile wizard

@@ -1,24 +1,22 @@
 # no-vibe
 
-**The most valuable investment you can make is in your own brain.**
+**The most valuable investment you can make is in your own brain.** 
 
-Don't let AI erode your skills. Don't let AI make you dumber. If you spend your precious time watching and waiting for AI to do the work, burning money on AI without gaining anything beyond shipping faster and barely understanding what you've built, you're losing more than you realize.
-
-**No-vibe** turns your AI coding assistant into a personal tutor. It teaches at your skill level, adapts to your preferred learning methods, explains concepts in a way that resonates with you, and provides hands-on exercises to reinforce your understanding.
+**No-vibe** turns your AI coding assistant into a personal tutor, it teaches at your skill level, adapts to your preferred learning methods, explains concepts in a way that resonates with you, and provides hands-on exercises to reinforce your understanding.
 
 Works with Claude Code, Codex, OpenCode, Pi, and Antigravity.
 
-> [!TIP]
-> Learning happens when you do:
-> 1. Thinking process.
-> 2. The work yourself.
+> [!NOTE]
+> No-vibe's philosophy is simple: **Learning is a marathon, not a sprint.**
 >
-> This means you should actively ask questions whenever you don't understand something. You can also ask your AI tutor to restructure its explanations or try a different teaching approach if the current one doesn't work for you.
+> Each chapter is dynamically broken down into small, sequential steps. AI can add more steps and exercises if you need additional practice or reduce them if you've already demonstrated sufficient understanding.
+>
+> Learning should be not rush, flexible and adapt to your progress, not force you to follow a rigid roadmap.
 
 ## How no-vibe works
 
 ```
-/no-vibe i wanna learn about matrix multiplication using assembly
+/no-vibe <any topics>
 ```
 1. AI assesses your current understanding of the topic to determine where to start.
 2. AI identifies your learning goals and asks clarifying questions if anything is unclear.
@@ -27,13 +25,6 @@ Works with Claude Code, Codex, OpenCode, Pi, and Antigravity.
 5. Start learning!
 
 AI guides you step by step, marks each completed step, and provides a summary of what you've learned. This allows you to continue seamlessly even if you switch AI agents or your current agent loses its context.
-
-> [!NOTE]
-> No-vibe's philosophy is simple: **Learning is a marathon, not a sprint.**
->
-> Each chapter is dynamically broken down into small, sequential steps. AI can add more steps and exercises if you need additional practice or reduce them if you've already demonstrated sufficient understanding.
->
-> Learning should be flexible and adapt to your progress, not force you to follow a rigid roadmap.
 
 Progress is saved in `.no-vibe/ROADMAP.md`: the roadmap, what each section taught you, and your notes on how you want to be taught, such as "write less text". `/no-vibe on` picks up where you left off, even in a fresh session.
 

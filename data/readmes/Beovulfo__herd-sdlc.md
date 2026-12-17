@@ -71,6 +71,11 @@ Optional, in `herd.toml`: [all settings](https://github.com/Beovulfo/herd-sdlc/w
 | `[test] command` | `uv run pytest` with `uv.lock`, else `pytest` |
 | `herd init --branch <name>` | branch `herd/<slug>` |
 
+## Evals
+
+Every change to Herd's logic or model is scored by [one eval suite](https://github.com/Beovulfo/herd-sdlc/wiki/Evals): [75 cases](https://github.com/Beovulfo/herd-sdlc/wiki/Eval-cases), from bugs mined from Herd's own history to adversarial reports, SWE-bench and UI pages.
+Each block reports the same metrics: resolve rate, false done, regressions, cost and minutes per resolved case.
+
 ## Benchmark
 
 Herd 0.19.0 against 0.18.1 on Claude Code 2.1.335 ([SUITE.md](examples/SUITE.md)): correct runs 5 of 6 against 5 of 6 on supermarket-route, 6 of 6 against 6 of 6 on bus-transfer, 29 of 33 against 30 of 33 on 11 small tasks, 17 of 21 against 18 of 21 on 7 hard tasks. No significant difference.
@@ -125,7 +130,7 @@ New here? Try a [good first issue](https://github.com/Beovulfo/herd-sdlc/labels/
 
 ## Status
 
-Version 0.21.1 ([changelog](CHANGELOG.md)). CI tests Python 3.11–3.13.
+Version 0.21.7 ([changelog](CHANGELOG.md)). CI tests Python 3.11–3.13.
 Not yet done: many live runs across project types, and issue-to-pull-request automation on GitHub.
 Checks run as shell commands with your permissions: read a task file as you read code.
 

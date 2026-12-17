@@ -63,10 +63,12 @@ For webhooks behind automatic HTTPS, set `COMPOSE_PROFILES=webhook`, `GANJEH_DOM
 | A PDF | extracts its text (Arabic presentation forms fixed) |
 | A forwarded bank SMS | records the transaction; `/spent آذر` sums a Jalali month |
 | «۲۵ آذر ساعت ۱۰ یادم بنداز قسط وام» | schedules a reminder (Tehran time) |
+| «هر روز ساعت ۸ یادم بنداز قرص»، «هر شنبه یادم بنداز مرور برنامه» or «هر ماه ۵ام یادم بنداز قسط» | repeats daily, weekly or on a Jalali calendar day (months without that day are skipped); `/reminders` marks repeating ones with 🔁 |
 | `result.json` from Telegram Desktop | imports your whole *Saved Messages* history in one go |
 
-Commands: `/search` (or start a message with `؟`), `/ask`, `/recent`, `/tag`, `/spent`,
-`/reminders`, `/cancel`, `/delete`, `/import`, `/export`, `/delete_all`.
+Commands include `/search` (or start a message with `؟`), `/ask`, `/recent`,
+`/tag`, `/tags` (list tag counts), `/spent`, `/reminders`, `/cancel`, `/delete`,
+`/import`, `/export`, and `/delete_all`.
 
 ## Search quality
 

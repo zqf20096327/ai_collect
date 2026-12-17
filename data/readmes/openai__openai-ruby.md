@@ -17,7 +17,7 @@ To use this gem, install via Bundler by adding the following to your application
 <!-- x-release-please-start-version -->
 
 ```ruby
-gem "openai", "~> 1.14.0"
+gem "openai", "~> 1.15.0"
 ```
 
 <!-- x-release-please-end -->
@@ -79,7 +79,7 @@ Collect final output from an Agents creation stream:
 
 ```ruby
 stream = openai.beta.agents.sessions.create_streaming(
-  agent: {model: "gpt-5.2", instructions: "Explain the supplied policy clearly."},
+  agent: {model: "gpt-6.2-sol", instructions: "Explain the supplied policy clearly."},
   environment: {type: :none},
   input: "Explain this policy: ..."
 )
@@ -110,7 +110,7 @@ class Report < OpenAI::BaseModel
 end
 
 result = openai.beta.agents.sessions.create_streaming(
-  agent: {model: "gpt-5.2"}, environment: {type: :none},
+  agent: {model: "gpt-6.2-sol"}, environment: {type: :none},
   input: "Summarize these notes: ...", output_type: Report
 ).get_final_result
 puts(result.output_parsed.summary)
@@ -236,29 +236,26 @@ multiplexing, stored continuation, stateless replay, and operation deadlines.
 
 ### Pagination
 
-List methods in the OpenAI API are paginated.
-
-This library provides auto-paginating iterators with each list response, so you do not have to request successive pages manually:
+Use `auto_paging_each` to iterate over all files in your project. The SDK
+fetches more pages as needed. The `limit` parameter sets the page size.
 
 ```ruby
-page = openai.fine_tuning.jobs.list(limit: 20)
-
-# Fetch single item from page.
-job = page.data[0]
-puts(job.id)
-
-# Automatically fetches more pages as needed.
-page.auto_paging_each do |job|
-  puts(job.id)
+page = openai.files.list(limit: 20)
+page.auto_paging_each do |file|
+  puts(file.id)
 end
 ```
 
-Alternatively, you can use the `#next_page?` and `#next_page` methods for more granular control working with pages.
+To fetch pages manually, iterate over `page.data` and check `next_page?`
+before calling `next_page`:
 
 ```ruby
-if page.next_page?
-  new_page = page.next_page
-  puts(new_page.data[0].id)
+page = openai.files.list(limit: 20)
+loop do
+  page.data.each { |file| puts(file.id) }
+  break unless page.next_page?
+
+  page = page.next_page
 end
 ```
 
@@ -1239,8 +1236,9 @@ client = OpenAI::Client.new(
   attempt in the retry budget. `reason` is `:http`, `:timeout`, `:connection` or
   `:authentication`. `server_delay` is the valid server hint before capping,
   or `nil`. `delay` is the planned wait in seconds and `delay_source` is
-  `:retry_after_ms`, `:retry_after` or `:backoff`. The existing `response` and
-  `error` fields can contain sensitive details. Log selected fields only.
+  `:retry_after_ms`, `:retry_after` or `:backoff`. `inspect` shows only
+  `attempt` and `max_attempts`. Treat `event.error` as read-only. A custom
+  transport can reuse the same exception on a later attempt.
 * **At completion**, `OpenAI::CallFinishedEvent` reports `outcome`
   (`:success`, `:error` or `:cancelled`), `stop_reason`, `status`, `request_id`,
   `attempts_sent`, `retries_sent`, actual `total_wait` and `elapsed` in seconds.
@@ -1249,14 +1247,20 @@ client = OpenAI::Client.new(
   A returned stream completes the call at handoff. Reading it later emits
   no further completion event.
 
+Log selected fields, such as `status`, `reason`, and `delay` for retries
+and `outcome` and `total_wait` at completion. Omit `call_id` and `request_id` from
+metrics. Don't serialize events. `response`, `error`, and `request_id`
+can contain private data.
+
 Both events share an opaque `call_id`. The send count includes authentication
 replays and excludes credential exchanges, redirect hops and retries inside
 the HTTP transport. An interrupted wait can end without another send.
 
 Callbacks run synchronously. Keep them short. The SDK ignores `StandardError`
-from either callback. Override callbacks independently via `with_options`
-or `request_options`, for example `client.models.list(request_options: {on_retry: nil})`
-silences waits for that call. Try [the offline example](examples/retries.rb)
+from either callback. To turn off retry notifications for one call, use
+`client.models.list(request_options: {on_retry: nil})`. Retries and wait
+times stay the same. Use `with_options` to override either callback for
+several calls. Try [the offline example](examples/retries.rb)
 with `bundle exec ruby examples/retries.rb`.
 
 ### Timeouts

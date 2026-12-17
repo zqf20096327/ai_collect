@@ -26,6 +26,7 @@ Language: **English** | [Portugues (BR)](README.pt-BR.md)
 | Session isolation | Each conversation gets its own Muse session and dedicated connection (validated with parallel subagents, zero cross-bleed) |
 | Turn reliability | Agent-discipline injection + automated recovery turns when the model ends a turn on a preamble instead of the answer |
 | Vision | Images in messages are delivered as native multimodal items; the model actually sees them |
+| Media generation | Generated images/video arrive as markdown with gateway-proxied URLs (`GET /media/<token>` — the VM host only resolves inside the Noise tunnel); lazy fetch + content-addressed disk cache, plus `POST /v1/images/generations` (OpenAI Images API) |
 | Live dashboard | `GET /live` (HTML, 1s refresh) — see what the model is doing right now: phase, TTFT, chunks, tool calls, raw daemon events |
 | Cold-start pre-warm | Standby connections **with pre-materialized empty sessions** kept hot in the background; arriving conversations inherit both — no TLS + Noise handshake, no `open_session` round-trips |
 | Local-first security | Loopback bind, mandatory API key, no CORS, host allowlist |
@@ -86,7 +87,10 @@ http://127.0.0.1:18081
   POST /v1/chat/completions   (OpenAI, stream + JSON, native tool_calls)
   POST /v1/messages           (Anthropic, stream + JSON, native tool_use)
   POST /v1/messages/count_tokens
+  POST /v1/images/generations (OpenAI Images API)
   GET  /v1/models | GET /healthz (includes pool statistics)
+  GET  /media/<token>         (generated attachment bytes, no API key —
+                               the 144-bit token is the capability)
 ```
 
 ## Quick start
@@ -290,10 +294,35 @@ flattened by the backend.
 | `MUSE_AGENT_DISCIPLINE` | `1` | Inject an agent-discipline block into every prompt's system section (stops intent-only preamble turns; set `0` to disable) |
 | `MUSE_KEEPALIVE_S` | `600` | Seconds between cookie-session renewals (`GET /api/session`, rotated cookies merged back into the cookie file atomically). `0` disables |
 | `MUSE_SSE_KEEPALIVE_S` | `15` | Seconds between SSE `: keepalive` comments while waiting for the first token. `0` disables |
+| `MUSE_PRESENCE` | `0` | Persistent paired presence node (read-only file access for Muse web/app chats) — `1` enables. See "Persistent presence" below |
+| `MUSE_PRESENCE_ROOTS` | your `Downloads` | Semicolon-separated root allowlist for the presence node's file commands |
+| `MUSE_WATCHDOG_S` | `120` | Seconds between internal watchdog `identity` probes and metrics snapshots. `0` disables |
+| `MUSE_WATCHDOG_FAILS` | `3` | Consecutive internal watchdog failures before emitting a `watchdog_alerta` record |
 
 `GET /healthz` (requires the API key) reports VM status, Noise state and pool
 statistics. `GET /debug/tasks` (same API key) dumps suspended asyncio task
 stacks and per-entry pool state — use it to diagnose hung handlers.
+
+## Persistent presence (read-only paired node)
+
+With `MUSE_PRESENCE=1` the gateway keeps a dedicated paired node online
+(`muse-gateway-presence`, outside the connection pool) registered with
+read-only commands: `list_dir`, `stat`, `read_text`, `zip_list`,
+`zip_read_text` (zips are processed in memory — never extracted to disk).
+Conversations in the Muse web/app can then read allowed folders on your
+machine through Meta's paired-device routing — no chat needs to pass
+through the gateway, and the node stays online while idle (automatic
+reconnect with backoff).
+
+Security model — the executor is the boundary: root allowlist
+(`MUSE_PRESENCE_ROOTS`, semicolon-separated; default: your `Downloads`),
+secret denylist (`.env*`, cookies, `.ssh`, browser profiles... rejected
+even through symlinks), byte caps and zip-bomb protection, 30
+invokes/min rate limit, 10s timeout, an audit log line per invoke and
+`presence_invokes` / `presence_denied` counters in `/healthz`. Shell and
+write are never registered on this node — if writing is ever added, it
+will be a different node, a different flag, a different decision.
+`MUSE_PRESENCE=0` (default) disables everything.
 
 ## Native tool calling
 
@@ -374,12 +403,189 @@ error anywhere.
 {"type": "image", "mime_type": "image/png", "data_base64": "<base64>", "filename": "photo.png"}
 ```
 
-Images are ingested into the VM media library and the model sees them. The
-gateway extracts images from OpenAI (`image_url` data/remote URLs) and
-Anthropic (`image` base64 blocks) messages; images in the latest user message
-are attached natively, older ones become placeholders in the flattened
-history (the Muse session remembers them anyway). Remote URLs are downloaded
-server-side; inline images are limited to ~10 MB.
+Attachments are forwarded as native items. Backend acceptance and actual
+reading depend on the format; local validation alone proves neither.
+The gateway extracts them from OpenAI (`image_url`/`input_image` data or
+remote URLs, `file`/`input_file` with `file_data` data URL or raw base64, or
+`file_url` -- Chat Completions and Responses shapes) and Anthropic (`image`
+and `document` base64/url/text blocks) messages; attachments in the latest
+user message are attached natively, older ones become placeholders in the
+flattened history (the Muse session remembers them anyway). Remote URLs are
+downloaded server-side (public IPs only, ports 80/443, connecting to the
+validated IP). Limits: ~10 MB per attachment, 10 attachments and 25 MB total
+per turn, and a MIME allowlist (png/jpeg/webp/gif/bmp/heic/avif/tiff, pdf,
+txt/md/csv/json, docx/xlsx/pptx; svg/zip are excluded) validated by magic
+bytes -- anything else, and provider `file_id`s
+the gateway cannot resolve, become a visible `[file unavailable: ...]`
+placeholder instead of being silently dropped.
+
+What the gateway does **not** have: a `/fs/upload` route (or any local file
+storage) — attachments are always inline in the message itself
+(`file_data`/`file_url`). Likewise `file_ref` (the Muse native
+post-upload reference format, not verified here) is neither produced nor accepted by the gateway; send
+`file_data` or `file_url` instead. Continuation turns (after `tool_use`
+/ `client.invoke`) carry results as text only — the continuation protocol
+has no attachment channel, so send a new attachment in the next new-turn
+message and it rides a fresh round.
+
+Manual backend probe: `python scripts/probe_attachment_acceptance.py --only txt`
+(or `--only all`). It creates isolated sessions with synthetic files and
+checks a marker present only inside the attachment. `ACCEPTED_INGESTED`
+means the marker was recovered; `ACCEPTED_IGNORED` means reading was not
+proven, not that the backend necessarily discarded the file. `file_ref`
+is `NOT_TESTED`. `--json-out probe-results.json` creates a new JSONL file;
+existing output files are never overwritten.
+
+Backend probe (2026-12-17): TXT and a valid one-page PDF recovered their
+hidden markers. A ZIP sent directly by the diagnostic client did too;
+ZIP remains excluded from the gateway allowlist. Malformed base64 returned
+HTTP 500. The PNG control completed without a marker; `file_ref` was not
+tested. These observations do not establish support for every allowed MIME.
+
+## Media generation (images and video)
+
+When the model generates an image or a video, the daemon emits a
+`delta.presentation` event pointing at the VM's media host
+(`<vm-id>.metaaivm.com`) — a host that only resolves **inside** the Noise
+tunnel, so the URL in the raw event is useless to API clients. The gateway
+rewrites it to a proxy URL and streams the attachment into the chat content
+as markdown:
+
+```text
+![an old library](http://127.0.0.1:18081/media/<token>)
+```
+
+The token is a 144-bit capability (no API key on that route — image
+renderers can't send auth headers; the host allowlist still applies). On
+the first `GET /media/<token>` the gateway pulls the bytes through the
+tunnel (any pooled connection — the attachment is *not* private to the
+connection that generated it, and it stays fetchable for minutes), caches
+them content-addressed on disk and serves them with
+`Cache-Control: immutable`. The chat request itself never waits for the
+download.
+
+- `MUSE_MEDIA_PROXY=0` — serve the original VM URL instead (debug)
+- `MUSE_MEDIA_CACHE_DIR` — cache location (default
+  `%LOCALAPPDATA%\muse-gateway\media`)
+- `MUSE_MEDIA_TTL_S` — map/cache retention (default 30 days, pruned at boot
+  and checked per request; `0` disables pruning)
+- `MUSE_MEDIA_PUBLIC_BASE` — override the base URL embedded in the markdown
+  (its hostname is added to the guard's host allowlist)
+- `MUSE_MEDIA_MAX_BYTES` — per-attachment fetch cap (default 256 MB)
+
+Notes: the gateway assumes a **single instance per state directory**
+(both `media_map.json` and the cache are per-process); `MUSE_MEDIA_PROXY=0`
+stops URL rewriting but `/media/<token>` keeps serving already-issued
+tokens until they expire (debug-friendly); browsers may keep a fetched
+attachment in their private cache for up to a year (`immutable`) even
+after the 30-day server-side token expiry — attachments are
+content-unique per generation, so this is intentional.
+
+`POST /v1/images/generations` (OpenAI Images API) wraps a full chat turn:
+`prompt`, `n` (sequential generations, max 10), `response_format` `url`
+(default) or `b64_json`. `size` is accepted and ignored — the model picks
+the resolution. If the `delta.presentation` event is ever lost, the
+`resources[]` of the final `message_done` are used as a fallback source for
+the same URL (deduplicated by URL, so both sources never double-deliver).
+
+## Observability
+
+Metrics, protocol-drift detection and watchdogs are best-effort: I/O or
+recording failures never break a chat turn or probe.
+
+**State directory:** `metrics_history.jsonl` (and `turns_journal.jsonl`)
+live next to `server.py` by default — or in `MUSE_STATE_DIR` if set — and
+are git-ignored. The **external** watchdog writes to
+`%LOCALAPPDATA%\muse-gateway` (alongside `gateway.log`).
+
+- **Rotating history (`metrics_history.jsonl`, rotates to `.old` at 5 MB,
+  two generations on disk ≈ ~12 days in idle):**
+  append-only JSONL with two record types; the last 1000 records are also
+  kept in memory so `GET /metrics` never reads the file in the hot path:
+  - `turn` — recorded at the end of every turn: `dur_ms`, `ok`, `protocol`,
+    `session`, `pck`, `turn_id`, aggregated best-effort from `/live`
+    (`ttft_ms` from the turn's FIRST segment, `chunks`/`chars` summed over
+    all segments — tool-call/nudge turns record the real turn metrics;
+    duration/outcome stay accurate even if parallel turns evict `/live`).
+  - `snapshot` — recorded on each watchdog probe: `probe_ok`, `probe_ms`,
+    `erro` and `stats` containing `pool`, `rescue`, `keepalive`, `media`,
+    `protocol`, `watchdog`, `sessions` and `mapa_media`.
+- **Protocol drift tripwire:** `PROTOCOL_STATS`/`note_event` counts every
+  event parsed by the client (capped at 64 event names, names truncated to
+  64 chars; when the cap is full the least-counted name is evicted so new
+  events always become visible). Events outside the known prefixes
+  (`delta.`, `task.`, `client.`, `media.`, `presence.`, `command.`,
+  `session.`) go into `desconhecidos` (visible in `/healthz` →
+  `protocol`). Coverage: NEW/unknown event names and frequency shifts via
+  `top_eventos` — a rename *within* a known prefix shows up only through
+  the top list.
+- **`GET /healthz` additions:** now includes `media` (`fetches`, `falhas`,
+  `bytes`, `serves`, `serve_404`, `serve_502`), `protocol` (`total`,
+  `desconhecidos`, `ultimo_desconhecido`, `top_eventos`) and `watchdog`
+  (`probes`, `falhas_consecutivas`, `alertas`, `ultimo_ok_ts`,
+  `ultimo_erro`).
+- **Environment variables:** `MUSE_WATCHDOG_S` (default `120`, `0` disables),
+  `MUSE_WATCHDOG_FAILS` (default `3`) and `MUSE_WATCHDOG_TIMEOUT_S`
+  (default `30`, `0` disables — hard ceiling on each probe so a congested
+  pool can never hang the watchdog loop). A pool busy with legitimate
+  turns (`PoolBusyError`) does not count as a probe failure.
+
+### Internal vs. external watchdog
+
+| Watchdog | Runs | Covers | Alert after | Output |
+|---|---|---|---|---|
+| Internal (`muse/metrics.py`) | In-process loop in lifespan | Sick session or protocol (cheap `GET /identity` via pool, no generation) | `MUSE_WATCHDOG_FAILS` consecutive failures (default `3`), once per burst | Loud log line + `watchdog_alerta` in `metrics_history.jsonl` |
+| External (`scripts/watchdog.py`) | Out-of-process via Scheduled Task (every 5 min) | Dead process, closed port, hung event loop (`GET /healthz` with Bearer key; optional `--chat` runs a real 1-sentence generation, ~2–5s, for diagnostics) | `3` consecutive failures (tracked in `watchdog_state.json`) | Alert record in `watchdog.jsonl` + exit code `0` (ok) / `1` (fail) |
+
+Register the external watchdog on Windows (adjust paths to your install):
+
+```powershell
+$action   = New-ScheduledTaskAction -Execute "<python>" `
+                                      -Argument '"<repo>\scripts\watchdog.py"' `
+                                      -WorkingDirectory "<repo>"
+$trigger  = New-ScheduledTaskTrigger -Once -At (Get-Date) `
+                                       -RepetitionInterval (New-TimeSpan -Minutes 5)
+$settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries `
+              -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
+Register-ScheduledTask -TaskName "muse-gateway-watchdog" -Action $action `
+                       -Trigger $trigger -Settings $settings -Force
+```
+
+Manual run: `python scripts\watchdog.py [--chat] [--verbose]`.
+
+**External watchdog environment variables** (set them on the Scheduled
+Task action if you deviate from the defaults — the task runs outside
+your shell): `MUSE_GW_BASE` (full base URL, overrides port), `MUSE_GW_PORT`
+(default `18081`), `MUSE_STATE_DIR` (where `watchdog_state.json` /
+`watchdog.jsonl` are written; default `%LOCALAPPDATA%\muse-gateway`). The
+script never uses system proxies for its loopback calls. If the Scheduled
+Task has `MultipleInstances IgnoreNew` (shown above), a manual run during
+a task run is still serialized by the OS for the task itself — manual and
+task runs may overlap, but state writes are atomic (temp file with PID +
+replace).
+
+### `GET /metrics`
+
+Protected by the API key. Returns the last `tail` records (default `100`,
+cap `500`) — read from the in-memory window, which is pre-loaded from disk
+at boot (via `to_thread` if the disk fallback is needed) — plus `5min` and
+`1h` aggregates over the returned turns (`truncado: true` when the
+in-memory window is full and older records are outside the calculation):
+
+```json
+{
+  "now": 1765936800.12,
+  "tail": 100,
+  "agregados": {
+    "5min": {"turnos": 4, "erros": 0, "dur_ms_mediana": 6420, "dur_ms_max": 11850, "ttft_ms_mediana": 2310},
+    "1h":   {"turnos": 18, "erros": 1, "dur_ms_mediana": 5900, "dur_ms_max": 19400, "ttft_ms_mediana": 2180}
+  },
+  "registros": [
+    {"ev": "turn", "ts": 1765936790.4, "dur_ms": 6420, "ok": true, "protocol": "openai", "session": "a1b2c3d4", "turn_id": "...", "ttft_ms": 2310, "chunks": 14, "chars": 512, "phase": "done"},
+    {"ev": "snapshot", "ts": 1765936740.1, "probe_ok": true, "probe_ms": 185, "erro": null, "stats": {"pool": {}, "media": {}, "protocol": {}, "watchdog": {}}}
+  ]
+}
+```
 
 ## Security
 
@@ -432,6 +638,8 @@ default:
 | `muse/transport.py` | RPC over Noise: request/response, body chunks, reassembly |
 | `muse/client.py` | Token, wake, WebSocket, handshake, dispatcher, session materialization, chat/continue_turn, per-connection tool registry, invoke-result |
 | `muse/bridge.py` | OpenAI/Anthropic schema conversion, history normalization/flattening, image extraction |
+| `muse/metrics.py` | Rotating JSONL metrics history, protocol-drift tripwire, internal watchdog loop |
+| `scripts/watchdog.py` | External out-of-process watchdog probe (for Scheduled Task) |
 | `opencode.example.json` | Example OpenCode provider config |
 | `sessions.json` | Persistent `conv_key -> session` map (runtime, local) |
 | `gateway-nodes.json` | Fixed node UUIDs for pool slots (runtime, local) |

@@ -4,48 +4,41 @@
 
 <br>
 
-**An open-source, real-time computer-use agent for macOS, written in Rust.**<br>
-Talk or type. It sees your screen, moves the mouse, clicks, types, talks back, and shows you what it is doing.
+**An open-source skydive works from anywhere using tailscale and control, real-time computer-use agent for macOS, even when the lid is close! written in Rust.**<br>
+Talk or type. It sees your screen, clicks, types and talks back, and you can run it from your phone.
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 [![Rust 1.85+](https://img.shields.io/badge/rust-1.85%2B-orange.svg)](https://www.rust-lang.org)
 [![Platform: macOS](https://img.shields.io/badge/platform-macOS%2012.3%2B-lightgrey.svg)](#permissions)
-[![MCP](https://img.shields.io/badge/MCP-client-8A2BE2.svg)](#skills-and-mcp)
+[![MCP](https://img.shields.io/badge/MCP-client%20%26%20server-8A2BE2.svg)](#skills-and-mcp)
 
-[Website](https://rikinshah787.github.io/open-skydive/) · [Quick start](#quick-start) · [Using it](#using-it) · [Models](#choose-a-model) · [Live calls](#live-calls) · [Skills and MCP](#skills-and-mcp) · [Benchmarks](#benchmarks) · [Under the hood](#under-the-hood)
-
-<br>
-
-<img src="docs/demo.gif" alt="Open Skydive teaching where Add layer mask is, then clicking Export, typing in a team chat and waiting for review before sending" width="820">
-
-<sub>The real interface from <code>--demo</code>, shown over a mock desktop.</sub>
+[Website](https://rikinshah787.github.io/open-skydive/) · [Quick start](#quick-start) · [Phone](#new-your-mac-on-your-phone) · [Decision model](#recommended-the-decision-model-jev) · [Live calls](#live-calls) · [Models](#choose-a-model) · [Benchmarks](#benchmarks) · [Architecture](#under-the-hood) · [Docs](#documentation)
 
 </div>
 
-## What it does
 
-1. **You ask.** Say it out loud or type it: *“send the edited photo to the design channel”*.
-2. **It looks and acts.** It watches your screen, moves its own cursor, clicks and types. Ask it to *show* you instead, and it circles and labels where to click.
-3. **You stay in charge.** Sensitive steps pause with a countdown you can cancel, and “stop” stops it.
+## New: your Mac on your phone
 
-| | |
-|---|---|
-| **Any model** | Ollama, LM Studio and vLLM on your own Mac, or OpenAI, Anthropic, OpenRouter and other OpenAI-compatible servers |
-| **Live voice calls** | Talk with Gemini Live or OpenAI Realtime while it watches your screen; first spoken audio in 0.6–0.7 s with Gemini Live |
-| **42 ms reflexes** | A local engine clicks coloured targets with no model in the loop |
-| **Extensible** | 12 bundled skills, your own `SKILL.md` skills, and tools from any MCP server |
-| **Private by default** | Screenshots, video and audio are never written to disk; with a local model, your screen stays on your Mac |
+<img src="docs/phone.png" alt="Three phones showing the Open Skydive phone page: a live voice call while the agent works, an Approve / Cancel card for sending a message, and control mode with tap-to-click and a key row" width="100%">
 
-<table>
-<tr>
-<td width="62%"><img src="docs/chat.png" alt="The chat window: the conversation with every step the agent takes"></td>
-<td width="38%"><img src="docs/review.png" alt="The bar with a review card: Send the photo to #design, Cancel or Continue"></td>
-</tr>
-<tr>
-<td><sub><b>Chat window.</b> Every thought and action appears as it happens. Pick any model at the top, including local ones.</sub></td>
-<td><sub><b>A pause before risky steps.</b> Sending messages, permanent deletes and purchases pause with a countdown: <i>Cancel</i> or Esc Esc stops it, <i>Continue</i> skips the wait.</sub></td>
-</tr>
-</table>
+Open one link on your phone and you have your Mac: the whole screen live, a voice call with the agent, a chat box for tasks, Approve / Cancel for risky steps, taps that click, and the Mac's sound. It runs in the phone's browser with nothing to install, reaches your Mac over your own [Tailscale](https://tailscale.com) network from anywhere, and keeps working with the lid closed.
+
+```sh
+tailscale serve --bg 8787     # once; then Settings → Phone → scan the QR code (no key needed on your own Tailscale account)
+```
+
+Setup, privacy and troubleshooting: **[docs/phone.md](docs/phone.md)**. How it works: [below](#how-the-phone-works).
+
+## Recommended: the decision model (Jev)
+
+For the best click accuracy, add a [TypeSafe](https://docs.typesafe.ai/introduction) key. Vision models name controls well but point at them badly. Open Skydive checks every click by name, and when those rules are unsure, Jev settles the click in about a tenth of a second: it picks the element meant, finds icons nothing names on the screenshot, and checks the screen before an unconfirmed `done`.
+
+| Measured end to end in the real app | Without Jev | With Jev |
+|---|---:|---:|
+| Clicks on unnamed icon buttons, aimed off target | 0/3 | **3/3** |
+| Clicks that went wrong in real calls, replayed | | 3/4 |
+
+Turn it on in **Settings → Decision model (Jev)**: tick the box, paste the key, *Save key*, *Save*. Without a key, nothing changes and the rules decide. How it decides and how it is tested: [below](#how-the-decision-model-works).
 
 ## Quick start
 
@@ -99,10 +92,22 @@ Things to try:
 | Start with a task | `cargo run --release -- --task "Open Safari and find the weather in Lisbon"` |
 | Use a small floating orb | Set `compact = true` under `[behavior]` |
 
+<table>
+<tr>
+<td width="62%"><img src="docs/chat.png" alt="The chat window: the conversation with every step the agent takes"></td>
+<td width="38%"><img src="docs/review.png" alt="The bar with a review card: Send the photo to #design, Cancel or Continue"></td>
+</tr>
+<tr>
+<td><sub><b>Chat window.</b> Every thought and action appears as it happens. Pick any model at the top, including local ones.</sub></td>
+<td><sub><b>Your OK before it posts.</b> Sending, posting, paying and permanent deletes wait for you: <i>Approve</i> goes ahead, <i>Cancel</i> or Esc Esc stops it.</sub></td>
+</tr>
+</table>
+
 ### Safety and privacy
 
-- **Review before risky steps.** Sending messages, permanent deletes and purchases pause with a countdown. Destructive commands are blocked.
-- **What leaves your Mac.** With a local model, your screen stays on your Mac. With a hosted model, screenshots go to that provider, and live calls also send microphone audio.
+- **Wait for your OK before it sends, posts, pays or deletes.** Clicking Send, Post, Buy, Delete and the like waits until you approve (Approve, say “go ahead”, or tap Approve on your phone). The check reads the button the click really lands on, not only what the model calls it. Pressing Return in a message box, ⌘Return in any text box, and Reply, Comment or Share after it typed something count too; search and address bars don't. Turn it off in **Settings › Behavior** to get the old countdown back.
+- **Review before other risky steps.** Typing into a password, card-number, security-code or one-time-code field, judged from the field in focus, not from what the model says, pauses with a countdown. Destructive commands are blocked.
+- **What leaves your Mac.** With a local model, your screen stays on your Mac. With a hosted model, screenshots go to that provider, and live calls also send microphone audio. The phone page is off by default; when on, it is reached only through your own Tailscale network, and opens for your own Tailscale account or with a secret key link (see [docs/phone.md](docs/phone.md#who-can-open-it)).
 - **What is saved.** Your settings, text transcripts and weekly active time, all on your Mac. Turn transcripts off in **Settings → Usage & privacy**.
 
 These checks are a safety net, not a guarantee. Watch what it does, especially at first.
@@ -113,7 +118,7 @@ macOS asks the first time each permission is needed (**System Settings → Priva
 
 | Permission | Why |
 |---|---|
-| Screen Recording | To see the screen |
+| Screen Recording | To see the screen (and, for the phone, to hear the Mac's sound) |
 | Accessibility | To move the mouse, click and type |
 | Microphone | Voice input |
 | Speech Recognition | On-device transcription |
@@ -161,13 +166,17 @@ frames_per_second = 1.0
 
 Then click the mic, or launch straight into a call with `--listen`. You can talk over it at any time; headphones make interrupting instant.
 
-What a call does on each step:
-- **Every click is checked:** each click names its target, and Accessibility checks the point before the mouse moves.
-- **Aim check:** on a screen with no names to check against (such as a chess board), the model's aim is checked once first.
-- **Advisor:** a stronger model is asked when the call is stuck.
-- **Lessons:** past mistakes go into the next call's prompt.
+On each step:
 
-It works in silence and says at most one line when it is done. The full guide is [docs/live-calls.md](docs/live-calls.md).
+| | |
+|---|---|
+| **Checked clicks** | Each click names its target, and Accessibility checks the point before the mouse moves; [Jev](#recommended-the-decision-model-jev) settles the unsure ones |
+| **Aim check** | On a screen with no names to check against (a chess board), the model's aim is checked once first |
+| **Advisor** | A stronger model is asked when the call is stuck |
+| **Stays awake** | The Mac doesn't sleep while it works; with the lid-closed switch on, a virtual display keeps a desktop |
+| **Private mode** | Models see only the app in front and the menu bar |
+
+It works in silence and says at most one line when it is done. The full guide is [docs/live-calls.md](docs/live-calls.md); everything else it does (instant commands, guide mode, Telegram, the MCP server, link and key safety) is in [docs/features.md](docs/features.md).
 
 ## Skills and MCP
 
@@ -198,6 +207,14 @@ Every number here can be reproduced. Each benchmark's method, the ideas that did
 | **With the per-screen aim check** | **58/64 (91%)** | **6/8** |
 
 **Clicks on named controls:** the model named “Polish” correctly 6/6 times but aimed 240–440 pt away. With checked clicks, 6/6 landed on Polish (0/6 before).
+
+**Decision model** ([Jev](#how-the-decision-model-works), measured end to end in the real app on [`bench/clicks.html`](bench/clicks.html), every click aimed off target on purpose, the page's own log as the judge):
+
+| | Without Jev | With Jev |
+|---|---:|---:|
+| Unnamed icon buttons (like, save, comment) | 0/3 | **3/3**, in 357–434 ms |
+| Clicks that went wrong in real calls, replayed | | 3/4, in 57–138 ms |
+| A "Close" aimed 60 pt from a tab's × | | no tab closed (the guard holds) |
 
 **Acting without narrating** (`live_probe`): it talked before acting in 0/15 runs (5/6 before), and said more than one line in 0/15 (6/6 before).
 
@@ -239,45 +256,153 @@ Open Skydive is one Rust binary built around a shared screen feed and a single a
 | **Live** *(experimental)* | conversational, full duplex | talking through a task while it watches and acts | Gemini Live or OpenAI Realtime |
 | **Reflex** | milliseconds | anything that needs a reaction: games, “click it when it lights up” | none: runs locally |
 
-<details>
-<summary><b>Architecture diagram</b></summary>
+Around them:
+
+| Part | What it adds | What it needs |
+|---|---|---|
+| **[Phone page](#how-the-phone-works)** | your screen live, a voice call, a chat box, taps that click and the Mac's sound, in any phone browser, lid closed too | Settings › Phone and [Tailscale](https://tailscale.com); no app, no relay server |
+| **[Decision model](#how-the-decision-model-works)** *(recommended)* | settles clicks the name rules are unsure of, finds icons nothing names, checks the screen before an unconfirmed `done`, ignores talk not meant for it | a TypeSafe key; asked only when the rules are unsure; 57–434 ms measured |
+| **Telegram** | text or voice-note tasks from anywhere; steps, replies and a screenshot back | a bot from @BotFather |
+
+### Architecture
 
 ```mermaid
 flowchart LR
-    subgraph Input
+    subgraph Input["On the Mac"]
         MIC[Microphone]
         KB[Bar / chat window]
         SCR[Screen]
     end
 
-    MIC --> VOICE[voice<br/>on-device STT, phrase cutting]
-    VOICE --> INTENT{intent<br/>stop · wait · go ahead}
+    subgraph Away["From anywhere"]
+        PHONE["Phone browser<br/>screen · call · chat · taps"]
+        TG[Telegram]
+    end
+
+    PHONE <-->|"Tailscale HTTPS + WebSocket"| PSRV["phone<br/>page server on 127.0.0.1"]
+    TG <--> TGB[telegram bot]
+
+    MIC --> VOICE["voice<br/>on-device STT, phrase cutting"]
+    VOICE --> INTENT{"intent<br/>stop · wait · go ahead"}
     INTENT -- instant command --> SHARED[(shared state)]
     INTENT -- new direction --> AGENT
     KB --> AGENT
+    PSRV -- typed task --> AGENT
+    TGB -- task --> AGENT
 
-    SCR --> CAP[capture<br/>live feed, settle detection]
-    CAP --> AGENT[agent loop<br/>streams replies, runs tools as they arrive]
-    CAP --> LIVE[live session<br/>audio + video over WebSocket]
+    LID["awake + vdisplay<br/>lid closed: virtual display"] --> SCR
+    SCR --> CAP["capture<br/>live feed, settle detection"]
+    CAP --> AGENT["agent loop<br/>streams replies, runs tools as they arrive"]
+    CAP --> LIVE["live session<br/>audio + video over WebSocket"]
+    CAP -- sharp frames --> PSRV
     MIC -.-> LIVE
-    AGENT <--> LLM[llm<br/>OpenAI-compatible · Anthropic]
-    LIVE <--> RT[realtime<br/>Gemini Live · OpenAI Realtime]
+    PSRV <-->|"phone mic · agent voice"| LIVE
+    MSND["macsound<br/>ScreenCaptureKit audio"] --> PSRV
+    AGENT <--> LLM["llm<br/>OpenAI-compatible · Anthropic"]
+    LIVE <--> RT["realtime<br/>Gemini Live · OpenAI Realtime"]
 
-    AGENT -- reflex tool --> REFLEX[reflex<br/>up to 120 fps capture, blob detection, direct clicks]
+    AGENT -- reflex tool --> REFLEX["reflex<br/>up to 120 fps capture, blob detection, direct clicks"]
     AGENT --> EXEC
     LIVE --> EXEC
     SKILLS[skills · MCP tools] --> AGENT
 
-    EXEC[tools executor] --> GUARD{guard<br/>allow · review · block}
-    GUARD --> CTRL[control<br/>mouse and keyboard]
-    GUARD --> OVL[overlay<br/>marks, captions, cursor]
+    EXEC[tools executor] -- click --> CHECK{"click check<br/>Accessibility names"}
+    CHECK -- unsure --> JEV["decider<br/>Jev, about 0.1 s"]
+    JEV -- "pick · box · aim" --> CHECK
+    LIVE -. "done?" .-> JEV
+    CHECK --> GUARD
+    EXEC --> GUARD{"guard<br/>allow · review · block"}
+    GUARD --> CTRL["control<br/>mouse and keyboard"]
+    GUARD --> OVL["overlay<br/>marks, captions, cursor"]
     REFLEX --> CTRL
+    PSRV -- "tap · scroll · type" --> CTRL
 
-    WATCH[watch<br/>takeover, Esc Esc, hotkey] --> SHARED
+    WATCH["watch<br/>takeover, Esc Esc, hotkey"] --> SHARED
     SHARED --> AGENT
 ```
 
-</details>
+### How the phone works
+
+The phone is a second way into the same app, not a separate product: it drives the same agent loop and live call, through the same click checks and safety pauses. Nothing is installed on the phone; it is one web page served by the Mac.
+
+```mermaid
+flowchart LR
+    subgraph Phone["Phone browser"]
+        VIEW["Screen<br/>full screen, pinch, tap"]
+        CALL["Call<br/>mic + speaker"]
+        CHAT["Chat<br/>task, Approve / Cancel"]
+        SND[Mac sound]
+    end
+    TS{{"tailscale serve<br/>HTTPS, your tailnet only"}}
+    subgraph Mac["Mac: phone.rs on 127.0.0.1:8787"]
+        WS["WebSocket session<br/>your Tailscale account or key"]
+        CAPT["capture<br/>1920 px sharp copy"]
+        LV["live call<br/>Gemini Live · OpenAI Realtime"]
+        AG[agent loop]
+        MS["macsound<br/>48 kHz, app's own sound left out"]
+        CT["control<br/>click, scroll, type"]
+        VD["awake + vdisplay"]
+    end
+    VIEW & CALL & CHAT & SND <--> TS <--> WS
+    CAPT -- "01 JPEG, at most 6/s, on change" --> WS
+    LV -- "02 agent voice" --> WS
+    WS -- "02 phone mic, 16 kHz" --> LV
+    MS -- "03 Mac sound" --> WS
+    WS -- "task · approve · stop" --> AG
+    WS -- "tap · scroll · type · key" --> CT
+    VD -- "lid closed: desktop on a virtual display" --> CAPT
+```
+
+- **Reaching it.** The server listens on 127.0.0.1:8787 only (unless you turn on the plain-Wi-Fi option, which has no calls). `tailscale serve --bg 8787` puts HTTPS in front of it on your own tailnet, so the page works on Wi-Fi, on mobile data and away from home, with no port opened to the internet and no relay of ours in between. A phone signed in to the Mac's own Tailscale account opens the plain link: `tailscale serve` names the visitor's account, and the app believes it only on connections from the Mac itself. Anyone else needs the secret key link. Settings › Phone shows the link as a QR code, can require the key as well, and can make a new key. The link is tailnet only (not Funnel), so it is not on the public internet. One page at a time: the newest page takes over, and the replaced one waits for a tap on **Use here** instead of reconnecting.
+- **The screen.** While a phone is connected, each frame of the live feed also gets a sharp copy (1920 px wide), sent only when the screen changed and at most 6 a second. Full screen with pinch, pan and double-tap zoom up to 6×.
+- **The call.** The phone's microphone streams 16 kHz audio into the same realtime session as the Mac's microphone, and the agent's voice plays on the phone. The phone's mic is held back while that voice plays and for 600 ms after, so the agent doesn't hear itself and stop mid-sentence; tap the orb to cut in.
+- **The chat.** A typed task goes to the agent loop, or into the call when one is on. A step that needs a review waits for Approve / Cancel on the phone instead of counting down. Guide mode is skipped while a phone is connected, since no one is at the Mac.
+- **Taps.** A tap clicks that point on the Mac; scroll, typing and keys go through too. They count as your input, so the agent pauses for them as it does when you move the real mouse.
+- **The Mac's sound.** ScreenCaptureKit audio at 48 kHz, leaving out the app's own voice, sent only while 🔊 is on.
+- **The lid closed.** With *Keep working with the lid closed* on, closing the lid with no monitor attached makes a virtual display at the built-in screen's size and mirrors the built-in screen onto it, so macOS keeps a desktop to draw, click and capture. The live feed follows the new main display. Opening the lid, or quitting, gives the desktop back.
+
+The wire format (binary `01` / `02` / `03`, JSON commands) is in [docs/phone.md](docs/phone.md#how-it-works).
+
+### How the decision model works
+
+Vision models name things well but point at them badly, so every click carries the name of its target and macOS Accessibility checks the point before the mouse moves (see *Checked clicks* below). Those name rules settle most clicks. For the ones they can't, Open Skydive asks TypeSafe's [Jev](https://docs.typesafe.ai/introduction), a decision model that answers typed questions with probabilities in about a tenth of a second. It is used in the agent loop and in live calls.
+
+| Question | Asked when | Its answer is used when |
+|---|---|---|
+| **Which element does the click mean?** Jev picks from up to 12 named controls near the point, nearest first, or "click where it aimed" | the rules would move the click off the point, the thing under it has another name, or nothing there can be read. A click already on its target is never asked about | confidence ≥ 0.7 |
+| **Where is the target on the screen?** The same question, with the newest screenshot | nothing at the point can be read (icons, canvases, unnamed buttons) | Jev is ≥ 0.7 sure the target is on screen and ≥ 0.5 sure of a control-sized box (≤ 40% of the screen). A second look at a 320 px square around the box sharpens it for small icons. Below 0.3 that it is on screen, the click is held once |
+| **Does the screen show the task done?** The screenshot after, and the one before | a live call's `done` follows a click that couldn't be confirmed, or one that changed nothing | ≥ 0.8 passes; ≤ 0.3 holds it and tells the model to finish or fix it; in between, the rules decide. Each `done` is checked once |
+| **Was that phrase meant for me?** Text only | spoken input between tasks that isn't clearly a request (a call, a TV, someone in the room) | below 0.2 it is ignored |
+
+**It can't make a click riskier.** It never lets a click through that the rules refused. A click on close, delete, remove, discard, trash, quit, unfollow, unsubscribe, leave, log out or sign out is never moved more than 24 pt on its say-so, since such buttons come many to a name.
+
+**It never blocks.** Without a key, after 1.5 s without an answer, or below its thresholds, the rules decide exactly as before. Screenshots are sent to TypeSafe only for the two screen questions above. Every answer is logged with its timing, for example `decider: "Close": Answer { … } -> Some(Pick(Aim)) in 104ms`.
+
+**Turn it on** in **Settings → Decision model (Jev)**, where *Check connection* sends one tiny question and shows how long Jev took. Or in the config file:
+
+```toml
+[decider]
+api_key_env = "TYPESAFE_API_KEY"      # or api_key_file = "~/.config/open-skydive/typesafe.key"
+# min_confidence = 0.7                # below this, the rules decide
+# timeout_ms = 1500                   # give up and use the rules after this long
+```
+
+**How it is tested.** The offline tests run with `cargo test`; the four probes ask the real model and need a key:
+
+```sh
+cargo test decider        # 18 tests: only unsure clicks are asked, sure answers win, a refusal is never undone, risky clicks never move far
+
+export TYPESAFE_API_KEY=…
+cargo test --release jev_probe -- --ignored --nocapture                 # replays clicks that went wrong in real calls
+PROBE_FRAME=shot.jpg PROBE_TARGET=Like PROBE_SPOT=0.33,0.52 \
+  cargo test --release jev_box_probe -- --ignored --nocapture           # boxes a target on a real screenshot and scores the box
+PROBE_AFTER=after.jpg PROBE_BEFORE=before.jpg PROBE_REQUEST="…" PROBE_SUMMARY="…" \
+  cargo test --release jev_done_probe -- --ignored --nocapture          # is this screen done, with and without the one before?
+PROBE_PHRASES="open my mail|no, I already sent it" \
+  cargo test --release jev_addressed_probe -- --ignored --nocapture     # which phrases are meant for the agent (uses [decider] from your config)
+```
+
+Measured results are in [Benchmarks](#benchmarks); every run, with timings, is in [docs/benchmarks.md](docs/benchmarks.md#the-decision-model-jev).
 
 <details>
 <summary><b>The agent loop</b></summary>
@@ -346,19 +471,36 @@ cargo run --release -- --bench-reflex --seconds 30    # the reflex engine plays 
 
 | Path | Role |
 |---|---|
+| `phone.rs`, `phone.html` | The phone page and its WebSocket: frames, the call's audio, chat, taps |
+| `vdisplay.rs`, `awake.rs` | Staying awake; the virtual display that keeps a desktop with the lid closed |
+| `macsound.rs` | The Mac's sound for the phone (ScreenCaptureKit audio) |
+| `telegram.rs` | The Telegram bot |
+| `decider.rs` | The optional decision model (Jev): element picks, boxes on a screenshot, `done` checks, addressed speech |
+| `ax.rs`, `page.rs` | What is under a point (Accessibility) and where a control is on a web page |
 | `agent.rs`, `agent/live.rs` | Agent loop and live sessions |
+| `advisor.rs`, `lessons.rs` | A stronger model to ask when a call is stuck; past mistakes carried into the next call |
 | `realtime/` | Gemini Live and OpenAI Realtime clients, low-latency audio playback |
 | `reflex.rs` | Local perception → action loops |
 | `llm/` | Streaming OpenAI-compatible and Anthropic clients, Hermes tag parser |
 | `capture.rs` | Live screen feed, frame history, settle detection, fast raw stream |
-| `tools.rs`, `guard.rs` | Tool definitions and safety checks on every action |
+| `tools.rs`, `guard.rs`, `redact.rs` | Tool definitions, safety checks on every action, keys kept out of errors and logs |
 | `control.rs`, `watch.rs` | Mouse and keyboard output; takeover and hotkey detection |
 | `voice.rs`, `intent.rs`, `speech.rs` | Voice input, instant commands, spoken replies |
-| `skills.rs`, `mcp.rs` | Skills loader and MCP client |
+| `skills.rs`, `mcp.rs`, `bridge.rs` | Skills loader, MCP client, and the MCP server other agents use |
 | `bench.rs` | Reaction benchmark |
 | `ui/` | Bar, orb, chat window, settings and overlay (`egui`) |
 
 </details>
+
+## Documentation
+
+| Guide | What's in it |
+|---|---|
+| [Your Mac on your phone](docs/phone.md) | Setup with Tailscale, the call, control, the Mac's sound, the lid closed, privacy, troubleshooting, the protocol |
+| [Live calls](docs/live-calls.md) | Checked clicks, finding things by name, the decision model, the aim check, the advisor, lessons |
+| [Everything it does](docs/features.md) | Instant commands, guide mode, Telegram, the MCP server, private mode, link and key safety |
+| [Benchmarks](docs/benchmarks.md) | Every measurement, what didn't help, and the commands to reproduce them |
+| [MCP server](docs/mcp-server.md) | Letting Claude Code, Cursor and other agents drive Open Skydive |
 
 ## Limitations
 
@@ -378,6 +520,7 @@ cargo test                              # unit, protocol and streaming tests
 cargo clippy --all-targets
 RUST_LOG=open_skydive=debug cargo run   # verbose logs
 scripts/render-hero.sh                  # re-render docs/hero.png from docs/src/hero.html (needs Chrome)
+node scripts/render-phone-shots.mjs     # re-render the phone screenshots from src/phone.html (needs Chrome)
 ```
 
 <details>

@@ -31,6 +31,7 @@
         * Лекция №12 - в разработке
         * Лекция №13 - в разработке
         * Лекция №14 - в разработке
+        * Лекция №15 - в разработке
 
 * Функциональное программирование
 
@@ -45,6 +46,7 @@
         * [Лекция №9](https://pelmesh619.github.io/itmo_conspects/funcprog/funcprog-holopov/funcprog-holopov_2026_10_29.html)
         * [Лекция №11](https://pelmesh619.github.io/itmo_conspects/funcprog/funcprog-holopov/funcprog-holopov_2026_11_12.html)
         * [Лекция №13](https://pelmesh619.github.io/itmo_conspects/funcprog/funcprog-holopov/funcprog-holopov_2026_11_26.html)
+        * [Лекция №15](https://pelmesh619.github.io/itmo_conspects/funcprog/funcprog-holopov/funcprog-holopov_2026_12_10.html)
 
 * Разработка нагруженных систем (лектор Суховицкий А. А.)
 
@@ -54,6 +56,15 @@
 
     * [Заметка №1. Введение](https://pelmesh619.github.io/itmo_conspects/highload/highload_01_intro.html)
     * [Заметка №2. Ограничение нагрузки](https://pelmesh619.github.io/itmo_conspects/highload/highload_02_rate_limit.html)
+    * Заметка №3. Метрики - в разработке
+    * Заметка №4. Повторные вызовы - в разработке
+    * Заметка №5. Таймауты и квантили - в разработке
+    * Заметка №6. Блокирующее взаимодействие и потоки - в разработке
+    * Заметка №7. Пулы потоков - в разработке
+    * Заметка №8. Асинхронные операции - в разработке
+    * Заметка №9. Исследование и поиск проблемы - в разработке
+    * Заметка №10. HTTP/1.1 vs HTTP/2 и мультиплексирование - в разработке
+    * Заметка №11. Отказоустойчивость - в разработке
 
 * Тестирование ПО
 
@@ -76,6 +87,7 @@
         * Лекция №12 - в разработке
         * Лекция №13 - в разработке
         * Лекция №14 - в разработке
+        * Лекция №15 - в разработке
 
 * Введение в технологическое предпринимательство (лектор Волхонцев А. А.)
 
@@ -88,7 +100,7 @@
     * [Лекция №9](https://pelmesh619.github.io/itmo_conspects/techentrep/techentrep_2026_10_31.html)
     * Лекция №11 - в разработке
     * Лекция №13 - в разработке
-    * Лекция №14 - в разработке
+    * Лекция №15 - в разработке
 
 * Администрирование в ОС Windows (лектор Береснев А. Д.)
 
@@ -100,9 +112,10 @@
     * Лекция №8 - перенесена
     * [Лекция №10](https://pelmesh619.github.io/itmo_conspects/admwindows/admwindows_2026_11_02.html)
     * Лекция №12 - в разработке
-    * Лекция №14 - в разработке
+    * [Лекция №14](https://pelmesh619.github.io/itmo_conspects/admwindows/admwindows_2026_11_26.html)
+    * Лекция №16 - в разработке
 
-* Анализ данных и информационных поиск (лектор Хлопотов М. В.)
+* Анализ данных и информационный поиск (лектор Хлопотов М. В.)
 
     [**Весь курс**](https://pelmesh619.github.io/itmo_conspects/dataanalysis/dataanalysis_superconspect.html)
 

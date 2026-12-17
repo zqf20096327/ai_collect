@@ -6,12 +6,13 @@
 [![arXiv: 2610.41994](assets/badges/arxiv.svg)](https://arxiv.org/abs/2610.41994)
 [![GitHub: Code](assets/badges/github.svg)](https://github.com/SpeedAI-Lab/DAMI)
 [![Hugging Face: Checkpoints](assets/badges/huggingface.svg)](https://huggingface.co/SpeedAI-Lab/DAMI)
+[![ModelScope: Checkpoints](assets/badges/modelscope.svg)](https://www.modelscope.cn/models/SpeedAI-Lab/DAMI)
 
 </div>
 
 Zhangchi Feng · Harry Jiang · Yangyifei Luo · Ray Zhang · Richong Zhang
 
-[Paper](https://arxiv.org/abs/2610.41994) · [Project page](https://speedai.com/research/dami) · [Checkpoints](https://huggingface.co/SpeedAI-Lab/DAMI)
+[Paper](https://arxiv.org/abs/2610.41994) · [Project page](https://speedai.com/research/dami) · [Hugging Face](https://huggingface.co/SpeedAI-Lab/DAMI) · [ModelScope](https://www.modelscope.cn/models/SpeedAI-Lab/DAMI)
 
 ## Table of Contents
 
@@ -55,7 +56,7 @@ Model implementations and kernels come from FLA and Mamba; the training loop use
 
 Included: **5,500 fixed samples** across 11 task/length settings and **82,500 original predictions** from the 15 paper checkpoints.
 
-**Model weights:** [SpeedAI-Lab/DAMI on Hugging Face](https://huggingface.co/SpeedAI-Lab/DAMI). Access requires authentication and repository permission while the weight repository is private. Weights are stored under `checkpoints/`; the checkpoint directory names are:
+**Model weights:** [SpeedAI-Lab/DAMI on Hugging Face](https://huggingface.co/SpeedAI-Lab/DAMI) · [SpeedAI-Lab/DAMI on ModelScope](https://www.modelscope.cn/models/SpeedAI-Lab/DAMI). Weights are stored under `checkpoints/`; the checkpoint directory names are:
 
 | Architecture | Random | PoST | DAMI |
 | --- | --- | --- | --- |

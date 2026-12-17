@@ -1,21 +1,34 @@
 ## Open-Neon
 
-<p align="left">
-  <img src="assets/open_neon_architecture.png" alt="Open-Neon Architecture" width="480" />
+
+
+<p align="center">
+  <img src="assets/open_neon_banner.png" alt="OpenNeon Banner" width="100%" />
 </p>
 
-A single-file PyTorch implementation of an open, research-oriented Gemini 4 Neon-inspired architecture, combining a Sparse Mixture-of-Experts backbone with Gemma 4's hybrid attention, Attention Residuals (AttnRes), and Gemma 4's Multi-Token Prediction (MTP) drafter.
+<p align="left">
+  <a href="https://pypi.org/project/open-neon/"><img src="https://img.shields.io/pypi/v/open-neon?style=for-the-badge&logo=pypi&logoColor=white&color=3670A0" alt="PyPI version"></a>
+  <a href="https://pypi.org/project/open-neon/"><img src="https://img.shields.io/pypi/dm/open-neon?style=for-the-badge&logo=pypi&logoColor=white&color=3670A0" alt="PyPI downloads"></a>
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.10+-3670A0?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+"></a>
+  <a href="https://pytorch.org/"><img src="https://img.shields.io/badge/PyTorch-2.2+-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch 2.2+"></a>
+  <a href="https://github.com/kyegomez/Open-Neon/stargazers"><img src="https://img.shields.io/github/stars/kyegomez/Open-Neon?style=for-the-badge&logo=github&logoColor=white&color=181717" alt="GitHub stars"></a>
+  <a href="https://discord.gg/EamjgSaEQf"><img src="https://img.shields.io/badge/Swarms%20Discord-Join-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Swarms Discord"></a>
+</p>
 
-
+A single-file PyTorch implementation of an open, research-oriented Gemini 4 Neon-inspired architecture, combining a Sparse Mixture-of-Experts backbone with Gemma 4's hybrid attention, Attention Residuals (AttnRes), optional encoder-free multimodality, and Gemma 4's Multi-Token Prediction (MTP) drafter.
 
 ---
 
 ### Install
 
-Only PyTorch is required.
+```bash
+uv pip install open-neon
+```
+
+From GitHub source:
 
 ```bash
-pip install torch
+uv pip install "git+https://github.com/kyegomez/Open-Neon.git"
 ```
 
 ---
@@ -73,12 +86,16 @@ print(draft_tokens.shape)  # (1, 5)
 Run the included end-to-end example:
 
 ```bash
-python example.py
+uv run python example.py
 ```
 
 ---
 
 ### Architecture
+
+<p align="center">
+  <img src="assets/open_neon_architecture.png" alt="Open-Neon Detailed Architecture" width="520" />
+</p>
 
 - **Gemma 4 Hybrid Attention** — Interleaves local sliding-window attention and global full attention at a `5:1` ratio (with the final layer always global). Local layers use standard RoPE (`θ = 10,000`); global layers use **Proportional RoPE (`p-RoPE`, `θ = 1,000,000`, `p = 0.25`)** with a NoPE tail, **QK-Norm** (`q_norm`, `k_norm`, scale-free `v_norm`) with unity attention scaling, **K=V sharing** on global layers, and sandwich `RMSNorm`.
 - **Sparse Mixture-of-Experts (MoE)** — Top-`k` routed GeGLU experts (default `128` experts, `8` active per token) paired with an always-active shared GeGLU expert and Switch-style load-balancing auxiliary loss.
@@ -97,6 +114,24 @@ Google DeepMind does not disclose exact parameter counts, layer depths, or activ
 - **Native Early-Fusion Multimodality** — Processes text, code, images, audio, and video in a single unified token stream rather than late-stage bolted encoders — modeled here via optional encoder-free raw patch/waveform projection [[Gemma 4 Unified Multimodal (12B)](https://huggingface.co/blog/gemma4#unified-multimodal-12b)].
 - **Serving & Multi-Agent Clues** — Implicit-only prefix caching (≥ 4K tokens, 95% cache-hit discount), locked sampling pipelines (`temperature`/`top_p` fixed), and an identical wire protocol across Neon, Hydrogen, and Carbon for hierarchical subagent routing.
 - **Depth Stability** — Replaces static residual addition with depth-wise softmax attention over preceding layer/block representations [[Attention Residuals, arXiv:2603.15031](https://arxiv.org/abs/2603.15031)].
+
+---
+
+# References
+
+- Gemma 4 Technical Report (arXiv): https://arxiv.org/abs/2607.02770
+- Gemma 4 Technical Report (§2.6 MTP Drafter HTML): https://arxiv.org/html/2607.02770v1
+- Gemma 4 Unified Multimodal (12B) — Hugging Face Blog: https://huggingface.co/blog/gemma4#unified-multimodal-12b
+- Attention Residuals (Kimi Team, Moonshot AI): https://arxiv.org/abs/2603.15031
+- Google DeepMind Model Cards (Gemini 4 Argon, Carbon, Neon): https://deepmind.google/discover/model-cards/
+- Gemini 4 Argon Model Card: https://deepmind.google/models/model-cards/gemini-4-argon/
+- Gemini 4 Carbon Model Card (PDF): https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Carbon-Model-Card.pdf
+- Google AI Studio — Gemini 4 Neon Docs: https://ai.google.dev/docs/models/gemini-4-neon
+- Google AI Studio — What's New in Gemini 4 Neon: https://ai.google.dev/docs/whats-new-gemini-4-neon
+- Google Official Blog — Introducing Gemini 4 Neon: https://blog.google
+- Artificial Analysis — Gemini 4 Neon Benchmarks & Pricing: https://artificialanalysis.ai
+- HoneyHive — Gemini 4 Models Analysis: https://honeyhive.ai
+- explainx.ai — Gemini 4 Rubric-Based RL Post-Training Breakdown: https://explainx.ai
 
 ---
 

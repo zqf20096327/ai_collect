@@ -117,7 +117,27 @@ there; delete it to reset). On Ubuntu 24.04+ prefix with
 
 ### Windows (this fork, work in progress)
 
-Needs Python 3.10+, Node.js 18+ and git on PATH; no administrator rights.
+One command in a PowerShell window — no administrator rights:
+
+```powershell
+powershell -ExecutionPolicy Bypass -Command "iwr https://github.com/SliverFold/LLM-Manager/releases/latest/download/install-manager.ps1 | iex"
+```
+
+It unpacks the release into `%LOCALAPPDATA%\Programs\llm-manager`, builds the
+Python venv and the frontend there, and registers the two logon tasks. **Re-run
+the same command to update** (the venv is kept). SmartScreen warns once — the
+package is not code-signed yet.
+
+Needs Python 3.10+, Node.js 18+ and git on PATH (git is what the source-based
+media installers clone with). To have them installed for you, download that
+script and run it with the switch, then open a **new** PowerShell window and run
+it again (PATH only refreshes for new processes):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install-manager.ps1 -WithPrereqs
+```
+
+From a git checkout instead of the release package:
 
 ```powershell
 git clone https://github.com/SliverFold/LLM-Manager.git
@@ -131,9 +151,12 @@ interfaces). `windows\manager.ps1 status|start|stop|restart` controls it,
 `windows\uninstall.ps1` removes the tasks, logs are in
 `%USERPROFILE%\logs\llm-manager-*.log`. Works today: GPU/system monitor
 (NVIDIA), llama.cpp and Ollama services, vLLM through Docker Desktop
-(`docker pull vllm/vllm-openai:latest` first), ComfyUI start/stop, and the
-llama.cpp, Ollama, LM Studio (both through winget) and ComfyUI installers.
-Status and plan:
+(`docker pull vllm/vllm-openai:latest` first), ComfyUI start/stop, and
+installers for llama.cpp, Ollama, LM Studio, ComfyUI, Basalt, the LiteLLM
+gateway, KoboldCpp, LocalAI, llamafile and InvokeAI. Not on Windows yet: the
+Training Center and OpenViking — each refused with the reason named in the
+dashboard rather than hidden, and written up in section 5c of
+[docs/windows-parity-plan.md](docs/windows-parity-plan.md). Status and plan:
 [docs/windows-plan.md](docs/windows-plan.md).
 
 ---
@@ -230,6 +253,53 @@ endpoint up or down, and **Launch chat** opens the endpoint in your chat
 frontend — including a full **Hermes** agent session bound to the endpoint
 (tools and memory included, the key never leaves the backend). Up to 12
 endpoints.
+
+### Share your models with other devices — the gateway & Model access
+
+The **LiteLLM Gateway** puts one **OpenAI-compatible URL** (`:4000`) in front
+of your whole rig: every running service card **and** every saved cloud
+endpoint, with local-first routing (your GPUs answer; cloud APIs only catch a
+failure) and dialect translation — a Claude-style `/v1/messages` or OpenAI
+`/v1/responses` app can talk to it too. You control it from the **Network**
+card, where its installer card lives: Install/Update/Uninstall plus **Start**
+/ **Stop** / **Open UI**, with a **Running :4000** chip while it's up. Start
+rebuilds the gateway's model list from what is actually running — start or
+stop a service, restart the gateway, and its model list follows. There are no
+router config files to edit by hand.
+
+The **Model access** panel on the same card turns that URL into something you
+can hand out safely:
+
+- **Keys** — mint an API key with a name, an optional requests-per-minute
+  cap, and an optional model scope (pick the served models from a list; you
+  never type model ids). The plaintext key is shown **exactly once**, so
+  store it when it appears. Keys never expire on their own — you revoke them
+  from the same panel. A one-click **key database** (a small local database
+  the Manager runs for it) keeps keys durable across gateway restarts.
+- **QR pairing** — every key row opens a QR popup. Point a phone camera at it
+  and it lands on your Hermes chat sign-in over the tailnet — if the chat
+  isn't served yet, the QR falls back to the pairing link and the popup says
+  which. The popup also breaks the connection into **Base URL**, **API key**
+  and **Model** rows you can copy one at a time into any app's
+  "custom provider" settings — that is all a phone needs to chat with your
+  rig.
+- **Friends** — after inviting a friend to your tailnet, one click mints them
+  a full account: a key scoped to the models you choose, their own OpenViking
+  memory space, and a setup script for their machine — pick **Linux / macOS** or
+  **Windows** there, because the script has to match the *friend's* OS, not the
+  one you are browsing from. Revoking kills the key and the memory account
+  together.
+
+Getting that URL to other machines is the **Tailscale** section on the same
+card: publishing the gateway port with *tailscale serve* yields
+`https://<machine>.<tailnet>.ts.net:4000` — reachable only from your tailnet.
+Tailnet membership is the per-device gate, which is exactly why the keys are
+scoped and why the dashboard refuses to be served at all until you have a
+**network password** — and one account covers both doors: if you created an
+account under **Settings → Phone sign-in (Hermes Web UI)**, that very password
+*is* a Manager login (the Manager verifies it where Hermes stores it, nothing
+is copied). The Manager only ever guides tailnet-only routes — it never opens
+a port to the public internet.
 
 ### Add a new model
 
@@ -508,7 +578,13 @@ To reach it from other machines on your network:
 1. `cp config/security.env.example config/security.env`
 2. Set `MANAGER_TOKEN=<long random string>` (`openssl rand -hex 24`) and
    `HOSTNAME=0.0.0.0` — then `systemctl --user daemon-reload` and restart
-   both Manager services.
+   both Manager services. (Or set a **network password** from the Network
+   card → Tailscale section; it is stored hashed and behaves identically.
+   Serving the dashboard to a tailnet requires one either way.) If you
+   already made an account in **Settings → Phone sign-in (Hermes Web UI)**,
+   that is already your Manager login: the gate checks your chat sign-in
+   password where Hermes keeps it, so there is no second password to create
+   (and changing it in Settings flows to the Manager automatically).
 3. On the other machine open `http://<this-machine>:3000/?token=<token>`
    **once** — the browser remembers the token and sends it on every request
    afterwards.
@@ -708,10 +784,10 @@ MIT — see [LICENSE](LICENSE).
 
 ## Changelog
 
-- 0.5.514 (2026-12-15): **Training card: hover popouts + dataset catalog** — wordy explanations moved onto hover popouts (run overview, backend trade-offs, hardware caveats, VRAM estimate, method notes) and the run form is now one selection per row, full card width (model → dataset → method → GPU); a Catalog of 30 labeled, curated HuggingFace training sets with Download/Delete, dataset-page links and a filter joined the dataset picker; the 'Add your own' inline hint moved into a popout. In the AppImage, dataset-page links now open the system browser, and two CodeQL **Critical** command-injection paths are closed at the source (downloader data travels via environment variables to a fixed checked-in script; ComfyUI launches with a constant relative argv — allow-lists + home containment stay as defense in depth); a full CodeQL sweep then bounded ~110 reported findings with ~30 chokepoint guards — path allow-lists + containment, ReDoS-free regex, re.escape log patterns, CR/LF header guard in the shim, secret files chmod 600, service scripts 0700 — and all 201 GitHub alerts were closed with per-family justifications (the 22 re-flagged after the push were the same families — dismissed, fingerprints now quiet). Post-release CI hardening: ComfyUI dir containment also accepts `/data`, `/mnt`, `/media` roots (checkouts on other drives keep working), and `safe_path` now accepts Windows drive paths (`C:\Users\…` — they were rejected outright), with the test suite made separator-agnostic; green on ubuntu + windows. Details in [CHANGELOG.md](CHANGELOG.md).
-- 0.5.513 (2026-12-15): **Finer compaction triggers** — the compaction % dropdown steps every 5% from 70 up: Off / 50 / 70 / 75 / 80 / 85 / 90 / 95 (setters already accept any ratio). Details in [CHANGELOG.md](CHANGELOG.md).
-- 0.5.512 (2026-12-15): **Visible archives scrollbar + honest compaction timing** — the totals card's archive list caps at 192 px with a forced-visible scrollbar at 5+ entries; the compaction explainer now states that trigger changes land when a Hermes process (re)starts. Details in [CHANGELOG.md](CHANGELOG.md).
-- 0.5.511 (2026-12-15): **Compaction row on the LM Studio card** — the service-card context section exists twice (once per loader branch); the compaction row was added to the shared branch only, so LM Studio-based services never showed it. Both branches now render it under the context slider, independent of the GPU-strategy block (which hides when LM Studio owns the strategy). Details in [CHANGELOG.md](CHANGELOG.md).
-- 0.5.510 (2026-12-15): **Instant compaction card** — reading it used to fire seven Hermes-CLI subprocesses (~10-15 s of pure boot time); reads now parse profile YAML in-process (0.09 s), writes still go via the CLI. Details in [CHANGELOG.md](CHANGELOG.md).
-- Older releases (0.5.509 and before) live on their own page:
+- 0.5.563 (2026-12-17): **LocalAI installs on Windows machines** - the second media backend ported, and the one that changed how PowerShell gets checked. Upstream is `mudler/LocalAI` (not `LocalAI/LocalAI`, which 404s) and its Windows asset name is built from the tag, so the installer resolves the live release and asks for `local-ai-<tag>-windows-amd64.exe`; because that binary is ~214 MB, the download is verified against the release's checksums file and an unverifiable download aborts the install rather than skipping the check, and the version is stamped into `local-ai.version` so the dashboard never runs a 214 MB binary just to print a version. Every shipped `.ps1` is now AST-parsed whenever PowerShell is available, which caught a `$asset:` scope-variable reference that had made the new script unparseable before it could reach anyone. Llamafile arrived in the same release: it is a Cosmopolitan/APE polyglot, so Windows runs the *same* GitHub asset Linux downloads once it is named `llamafile.exe`, with no vendor branch because the fat build bundles the CUDA and Vulkan ggml libraries; and all three single-binary backends now write the tag they installed into a `.version` file, so the card shows a version without running a 200-400 MB binary. InvokeAI came too: it publishes no release assets at all, so Windows gets the same git-checkout-plus-venv install Linux uses, with the launcher found at `Scripts\invokeai-web.exe` and the torch-stack probe finally taught that Windows venvs keep packages under `Lib\site-packages`. And Windows now has a release package: one PowerShell line downloads, installs and — on a re-run — updates it. Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.562 (2026-12-17): **Hermes Desktop launches from Windows machines** — and a correction, because the Manager had it backwards: Hermes Desktop ships for Windows (Microsoft Store / signed `.appinstaller` MSIX on Windows 11 22H2+, or `install.ps1`), so the old "POSIX-only — use the Start menu entry" refusal is gone. A registered Store package starts by AUMID through `shell:AppsFolder`, a source install starts with `hermes desktop`, and the Build button hides where there is no source tree to build. Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.561 (2026-12-17): **KoboldCpp installs on Windows machines** — the first media backend ported in the Windows parity push. The installer picks `koboldcpp.exe` on NVIDIA boxes and `koboldcpp-nocuda.exe` (Vulkan, for AMD/Intel) everywhere else, Install / Update / Uninstall run PowerShell there, and detection, Start and the GGUF folder all agree on one file name — so the model you download is the model it boots. Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.560 (2026-12-17): **LAN peer discovery finally gets its firewall rule** — the copy-paste commands in the Network card opened TCP 3000/9000/9120 but never mDNS, so on any machine with a default-deny inbound policy the ports worked while *Other Managers on the LAN* stayed empty. All three dialects now carry a link-local UDP 5353 rule (`netsh … remoteip=LocalSubnet`, `ufw allow proto udp from <subnet>`, the firewalld rich rule). And the friend setup script now names the platform it is written for — a Windows friend installs Hermes with `install.ps1` (0.5.562 corrected the claim that Hermes had no Windows build). Details in [CHANGELOG.md](CHANGELOG.md).
+- 0.5.532–0.5.559 (2026-12-16–17): **Friend accounts, tailnet Model access, the Manager itself behind a password, one password for chat and Manager, a real sign-in screen, and a phone drawer** — mint friends a full account (scoped LiteLLM key + pinned OpenViking memory) with a scannable `hermes://connect` QR whose Base URL / key / Model rows copy individually; serve the dashboard itself on the tailnet behind a hashed network password (the Hermes chat sign-in doubles as it, and a Serve hop can no longer masquerade as local); an unpaired Manager over LAN/tailnet shows a password card instead of a dead "couldn't load" wall; on phones the sidebar became an off-canvas drawer; the Model access QR lands a phone camera straight on the chat sign-in; Tailscale Serve moved to the Network card, the gateway installer card picked up Start/Stop and Open UI while the Media Generation engine list dropped it, Hermes Desktop gained Build/Launch, and served-model pickers default to running services, and the model search boxes refill themselves when a catalog load comes up empty, and the sharing story got a written end-to-end guide in the README (*Share your models with other devices*), the Settings account now says plainly that its one password also opens the Manager, and the Network card split into named sections that each collapse and remember on their own., and the LiteLLM gateway installer moved out of the dropdown into the first collapsible section of the Network card, and Windows machines got a PowerShell installer for the LiteLLM gateway, and a Windows box that is connected to Tailscale is no longer reported as daemon-inactive because there is no systemd unit to ask there. Details in [CHANGELOG.md](CHANGELOG.md).
+- Older releases (0.5.531 and before) live on their own page:
   **[CHANGELOG-archive.md](CHANGELOG-archive.md)** — the full per-release history.

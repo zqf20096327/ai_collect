@@ -839,7 +839,7 @@ So in AI, the load balancer is much smarter than in regular system design.
 
 ## Caching in AI
 
-Caching in AI is much richer than caching in regular systems. The basic shape of any cache is the same. On every request, we check the cache first. If the data is there (a **cache hit**), we return it without calling the LLM. If not (a **cache miss**), we call the LLM, store the result in the cache, and return the answer.
+Caching in AI is much richer than caching in regular systems. The basic shape of any cache is the same. On every request, we check the cache first. If the data is there (a **cache hit**), we return it without calling the LLM. If not (a **cache miss**), we call the LLM, store the result in the cache, and return the answer. We have a detailed blog on [What is a CDN and How Does It Work?](https://outcomeschool.com/blog/content-delivery-network-cdn) that explains cache hits and cache misses in regular systems.
 
 ```
 Cache Hit (data already cached, skip the LLM)
@@ -1525,8 +1525,4 @@ Let me tabulate the differences between Vector RAG and Vectorless RAG for your b
 
 We must use **Vector RAG** for a very large number of short documents where speed and low cost matter, like a help center with a million articles. We must use **Vectorless RAG** for long, well structured documents where a wrong answer is expensive, like insurance policies, legal contracts, annual reports, and technical manuals. Many strong systems use both: a cheap vector or keyword search narrows millions of documents down to twenty, and then tree search finds the exact section inside those twenty.
 
-To learn RAG, Vector Databases, embeddings, and retrieval pipelines end to end with hands-on projects, check out the [AI and Machine Learning Program](https://outcomeschool.com/program/ai-and-machine-learning) by Outcome School.
-
-## Context Window Management
-
-Every LLM has a m
+To learn RAG, Vector Databases, embeddings, and retrieval pipelines end to end with hands

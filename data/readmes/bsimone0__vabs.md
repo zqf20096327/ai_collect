@@ -1,4 +1,4 @@
-# V.A.B.S — a terminal AI agent on free-tier models, with optional Claude Code
+# V.A.B.S — terminal AI agent for Windows, macOS and Linux: spares your Claude quota, private by design, free models or any you connect
 
 **Language:** English · [Italiano](README.it.md)
 
@@ -18,6 +18,15 @@ also available in Italian (`/language it`).*
 > [docs/en/PLATFORMS.md](docs/en/PLATFORMS.md).
 
 ## Why V.A.B.S
+
+- **Spares your Claude quota**: measured against a real Claude Code setup, V.A.B.S cost 58% less at the same speed
+  (table [below](#claude-code-with-far-fewer-tokens)).
+- **Linux, macOS and Windows**: one install per system, the same features everywhere (macOS and Windows not yet
+  tested on real hardware, see the note above).
+- **Private by design**: API keys and secrets are filtered out before anything reaches a model, `.agentignore` hides
+  files from it, and chats, notes and settings stay on your PC.
+- **Your models, free works fine**: connect the models you want (free-tier providers, local models with Ollama,
+  Claude Code or your own Anthropic key), and it also works very well with free models alone.
 
 - **Free-tier models first, many providers**: it rotates between several providers and models and moves to the next one
   when a quota runs out. A guard only accepts providers documented as having a free tier and models that pass each
@@ -54,10 +63,20 @@ checks their answers, while making it consume **much less** of your quota:
 - **Delegation**: Claude does not read whole files or long logs; it asks the free "team" and only receives the summary.
 - **Quota under control**: close to the plan's limit, V.A.B.S switches to the free models by itself.
 
-In one internal test on 5 programming tasks, with results we judged of comparable quality, V.A.B.S used about
-**8 times less** of the Claude plan than Claude Code used directly. It is a small, indicative test, not independently
-reproduced: real savings depend on your tasks and can be much lower. Without Claude Code, V.A.B.S still works, only
-with the free models.
+Measured on 8 programming tasks (hidden tests, same prompts and model for every setup; Claude Code "real" = `claude -p`
+with the owner's own plugins, skills, MCP and CLAUDE.md; costs are estimated at API prices, not a plan bill):
+
+| Setup | Hidden tests | Time (8 tasks) | Estimated cost |
+|---|---|---|---|
+| Claude Code, bare (no plugins) | 8/8 tasks | 200 s | $0.79 |
+| **V.A.B.S** | 8/8 tasks | 296 s | **$0.91** |
+| Claude Code, real setup | 8/8 tasks | 287 s | $2.17 |
+
+Against the real Claude Code, V.A.B.S cost **58% less** (2.4× cheaper) at about the same time: its isolated session
+does not carry ~45k tokens of plugins, MCP and skills into every request. Against a bare Claude Code, V.A.B.S cost 15%
+more and was slower on code-only work. Limits: 8 tasks, one repetition for the real setup, not independently
+reproduced; real savings depend on your tasks and setup. Without Claude Code, V.A.B.S still works, only with the free
+models.
 
 V.A.B.S always starts the **official, unmodified** `claude` program and never reads, stores or copies Claude
 credentials. How Claude gets access:
@@ -217,6 +236,15 @@ approve it from the main device or from the PC.
 
 The prompt can be written in English too ("check the disk space and warn me if it is below 10%"); `--jobs` lists the jobs.
 
+### Videos and images (optional tools)
+
+Ask "what error shows in demo.mp4?" or give a link: V.A.B.S turns a **video file** in your folder into text (length,
+speech from subtitles or a local transcript, and a few frames described with their time) using a free model that can
+see images. For a **web link** it reads only the title and subtitles and does not download the video (many sites forbid
+it in their terms). It needs `ffmpeg` (`sudo apt install ffmpeg` / `brew install ffmpeg` / `winget install Gyan.FFmpeg`)
+and, for links, `yt-dlp`; V.A.B.S suggests them and never installs them. Frames are sent to the free provider you
+configured, like any image. The idea comes from [claude-video](https://github.com/bradautomates/claude-video) (MIT).
+
 ### Binary analysis (optional tools)
 
 Ask "analyze the binary prog.exe": V.A.B.S reads it without running or changing it (format, SHA-256, strings, symbols,
@@ -324,6 +352,12 @@ On the free tiers, some providers may use the texts you send to improve their se
 personal data** or confidential information. Free tiers have rate and daily limits: they are not unlimited. Age limits,
 data use and regional rules of each provider, as read on 2026-12-14:
 [AI provider terms](docs/en/THIRD-PARTY-LICENSES.md#ai-provider-terms).
+
+## Free and non-commercial
+
+V.A.B.S is and stays a free, non-commercial hobby project: no paid version, no paid service, no sponsorship or
+donation scheme. It is released under the GPL-3.0 «as is» (articles 15-16). Security reports are welcome through
+GitHub private reporting (see `SECURITY.md`) and are handled as soon as possible.
 
 ## License
 

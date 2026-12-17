@@ -1,4 +1,4 @@
-<p align="center"><i> Next: QDH - Qwen4-35B at full speed, with Qwen3.8 experts brought in only where they add quality (living-model branch).</i></p>
+<p align="center"><i> Next: QDH - Qwen4-35B at full speed, with a stronger model's experts brought in only where they add quality, when Qwen4 Air comes (work so far: living-model branch).</i></p>
 
 <p align="center">We don't take on other hardware: we have only an NVIDIA card to test on, and only weekends, which go into new
 ideas for running big models on small machines. You are free to fork this and make your own changes for your hardware;
@@ -117,7 +117,7 @@ architecture (layers, experts, shapes) is read from the model file.
 | Model | Files | Status | Measured |
 |---|---|---|---|
 | **Qwen3.8-Flash-Next** (125B) | IQ3_S (setup) or UD-Q4_K_XL | Set up by `setup.py`. Stand-ins, the learned look-ahead and its learners, the learned mask, MTP drafts, and loop passes (opt-in, off by default). | IQ3_S: 50-70 tokens/s at 131K context, short answers (24 Oct); UD-Q4_K_XL: 15-22 tokens/s (14 Nov, learners still cold). |
-| **Qwen4-35B-A3B** (arch `qwen4exp`: 40 layers, 256 experts, top-8) | Unsloth UD-Q4_K_XL, 2 shards | First-class. Starts like any model. On: stand-ins and their learners, GPU look-ahead, MTP drafts with MTP slots, fused top-8 router, mode by fit (all in RAM when it fits, else tiered), RAM tier, adaptive swaps, route prior (opt-in), low-rank copies (opt-in), HC up-projection and multi-token stream kernels. Not on Qwen4: the loop adapter and DFlash ([status](#qwen4-status)). | MTP drafts: 110-138 tok/s, up to 140; lookup drafts: 71-76 tok/s, 262K context (13 Dec). | 13 Dec 2026: 110-138 tok/s with the MTP draft head (140+ at peak), decode over whole answers as the engine reports it; 71-76 tok/s with lookup drafts. Short coding prompt, one request. |
+| **Qwen4-35B-A3B** (arch `qwen4exp`: 40 layers, 256 experts, top-8) | Unsloth UD-Q4_K_XL, 2 shards | First-class. Starts like any model. On: stand-ins and their learners, GPU look-ahead, MTP drafts with MTP slots, fused top-8 router, mode by fit (all in RAM when it fits, else tiered), RAM tier, adaptive swaps, route prior (opt-in), low-rank copies (opt-in), HC up-projection and multi-token stream kernels. Loop passes on Qwen4: own mode only (no file; a short GPU run on 16 Dec 2026 was correct and 25-35% slower); the trained adapter file is Qwen3.8's ([status](#qwen4-status)). | MTP drafts: 110-138 tok/s, up to 140; lookup drafts: 71-76 tok/s, 262K context (13 Dec). | 13 Dec 2026: 110-138 tok/s with the MTP draft head (140+ at peak), decode over whole answers as the engine reports it; 71-76 tok/s with lookup drafts. Short coding prompt, one request. |
 
 Speed figures are for one RTX 3060-class 12 GB card, 31 GB RAM, NVMe, and a 262,144-token context unless noted.
 
@@ -258,7 +258,9 @@ last run's lowest free VRAM plus this line.
 - **On Qwen4:** stand-ins and their learners (stand-in learner, subfit, learned mask), GPU look-ahead with a per-model
   learner, MTP drafts with MTP slots, fused top-8 router, mode by fit (all in RAM when it fits, else tiered), RAM tier,
   adaptive swaps, route prior (opt-in), low-rank copies (opt-in), HC up-projection and multi-token stream kernels (opt-in: `STRATA_HC_UPMIX=1`, `STRATA_GR_UP75=1`; default on in the next push).
-- **Not on Qwen4:** the loop adapter and DFlash. Both are Qwen3.8-only.
+- **Loop passes:** the code admits the Qwen4 shape (top-8 records, core layers 13-26). `--loop-adapter own` (no file) is the only mode that can run there, and it ran on a GPU on 16 Dec 2026 (two passes, four short prompts, answers correct, 55-73 tokens/s against 65-94 with the loop off; no quality claim). A trained adapter file is Qwen3.8's: its width (2560) is refused on Qwen4 at load. No Qwen4 adapter file exists yet.
+- **DFlash2 (opt-in):** works on Qwen4: `--draft dflash2 --draft-model PACK`, the pack made by `tools/dflash2_gguf_to_pack.py` from the Unsloth conversion of RadixArk/Qwen4-35B-A3B-Dflash2. Measured on one RTX 3060 (17 Dec 2026, six prompts, GSQ-RCO IQ3_XXS): about 83% of the drafts it reaches are accepted (MTP: 80%), 3.0 tokens per round against 2.6, and 91 tok/s against 96 with the MTP head, so it is not faster than MTP on this card; the MTP head stays the default.
+- **LoRA adapters:** `--lora PATH[:SCALE]` (repeatable; a PEFT folder or a llama.cpp GGUF LoRA), or a `"lora"` list in the server config. Applied at run time as extra low-rank products on the attention (QSA q/k/v/o), the GDN in_proj_qkv / in_proj_z / out_proj and the shared expert; refused with a reason: the router, routed experts, embeddings, the MTP head, DoRA, and the GDN in_proj_a / in_proj_b. With no `--lora` the output is byte-identical to the build without it.
 - **Speed switches checked on Qwen4 (13 Dec):** all seven earlier left off (`STRATA_QFUSE`, `STRATA_B6_MMVQ_ROWS`,
   `STRATA_EXP_MODE`, `STRATA_GR_UP75`, `STRATA_QSA_ROWS`, `STRATA_HC_UPMIX`, `STRATA_HC_Q8`) run correctly or fall back
   with a note; `STRATA_HC_UPMIX` and `STRATA_GR_UP75` become default on in the next push (=0 will turn them off).
@@ -324,7 +326,7 @@ this fork's own. Works at 512, 384, 257, 256, 130 and 96 experts per layer (Qwen
 
 Measured on Qwen3.8-Flash-Next on one RTX 3060 (UD-Q4_K_XL): a decode window takes about 130 ms with the loop off, 168 ms on. We claim no quality gain.
 
-**Looping and DFlash** are Qwen3.8-only and are not on Qwen4 ([status](#qwen4-status)).
+**Looping** on Qwen4 is own mode only (no trained Qwen4 adapter exists); a short GPU run on 16 Dec 2026 was correct and about 25-35% slower. **DFlash2** on Qwen4 is opt-in and not faster than the MTP head on one RTX 3060 ([status](#qwen4-status)). **LoRA adapters** load with `--lora` ([status](#qwen4-status)).
 
 **Also:** MTP speculation (up to 3 drafted tokens; `--mtp`, `--spec 4` for Qwen4) · conversation cache (a 45K-token follow-up
 in about 0.4 s) · optional vision · the Monitor and About pages ([What you see](#what-you-see)).

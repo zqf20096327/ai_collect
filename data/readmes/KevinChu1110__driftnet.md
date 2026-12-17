@@ -15,6 +15,7 @@
 [![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-install-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/driftnet/inmlinbodfopmanbllkkjcgheelacddm)
 [![Glama MCP server](https://glama.ai/mcp/servers/KevinChu1110/driftnet/badges/score.svg)](https://glama.ai/mcp/servers/KevinChu1110/driftnet)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/kevinchu1110/driftnet)
+[![driftnet — listed on Serverdex](https://serverdex.io/brand/badge.svg)](https://serverdex.io/server/io-github-kevinchu1110-driftnet?utm_source=badge)
 [![driftnet MCP server](https://mcprush.com/badge/driftnet-mcp/card.svg)](https://mcprush.com/to/driftnet-mcp?ref=badge)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -213,6 +214,18 @@ bot ▸ 📌 This week in AI (3/11)｜News ＋ Paperclip, RealWonder
 ### Backup and restore
 
 **⚙ Settings › General › Backup** downloads one zip of your catalogue and settings (passwords and keys left out unless you ask); `npx driftnet backup` does the same from a terminal. See [Settings](docs/settings.md#backup-and-restore).
+
+## Ecosystem
+
+driftnet also ships as a plugin for the AI tools you already use, so every
+agent can search and save to the same collection:
+
+| | |
+|---|---|
+| [Gemini CLI extension](https://github.com/KevinChu1110/driftnet-gemini-extension) | driftnet inside Gemini CLI |
+| [Antigravity plugin](https://github.com/KevinChu1110/driftnet-antigravity-plugin) | driftnet inside Antigravity |
+| [Orca plugin](https://github.com/KevinChu1110/driftnet-orca-plugin) | Shared link memory for your Orca agent fleet |
+| [ClawHub](https://clawhub.ai) | Search "driftnet" in the ClawHub skill directory |
 
 ## Contributing
 

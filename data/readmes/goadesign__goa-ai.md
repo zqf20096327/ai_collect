@@ -181,9 +181,10 @@ service wiring, and connecting a model. For MCP, follow the
   and validate field references against typed `Args` at generation time. Compose
   sub-prompts via `{{ render "<prompt_id>" . }}` and manage scoped overrides
   dynamically with exact-scope reset and OpenTelemetry model span tracing.
-- **Correction of invalid tool calls.** Missing fields, wrong types, and invalid
-  values receive specific feedback and authored examples. The runtime can ask
-  the model for a replacement within your recovery budget, before execution.
+- **Correction of invalid tool calls.** Missing fields, wrong types, invalid
+  values, and overlong strings can receive field-specific feedback and authored
+  examples. The runtime can ask the model for a replacement within your recovery
+  budget, before execution.
 - **Specialist agents.** Expose agents as tools and compose real child runs with
   linked progress and cancellation. Cancellation preserves completed results
   and waits for required cleanup before closing the run; cleanup failures remain errors.
@@ -327,10 +328,12 @@ Custom stores must follow the [preparation ownership upgrade](docs/runtime.md#pr
   retain every call and result for the next planner activity, including after
   suspension. Completed tool results, accepted arguments, media, and rendered
   previews remain readable through clarification resumes after their generated
-  result type changes or their tool is removed. Pending execution, result
-  materialization, confirmations, child runs, and unfinished paging still use current
-  generated contracts. Original provider messages and reasoning signatures stay
-  unchanged.
+  result type changes or their tool is removed. A completed page with a next
+  cursor is history too: when a release changes or removes the declarations its
+  next page needs, the answer still resumes and that query offers no page action.
+  Pending execution, result materialization, confirmations and child runs still
+  use current generated contracts. Original provider messages and reasoning
+  signatures stay unchanged.
   The in-memory engine supports local development.
 - **Exact root worker builds.** `WithRootExecutionTarget` selects one worker
   deployment and build for an accepted root request. Prepared starts, retries,

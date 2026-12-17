@@ -96,6 +96,7 @@ The field has grown quickly: papers in this list and its [archive](archive/) wer
 
 ### Survey/Review papers
 
+- [ChemRxiv 2026] Kretschmer, Fleming, Michael Witting, and Sebastian Böcker. [Retention Time Prediction for Small Molecule Liquid Chromatography: From Direct Prediction to Transferable Models](https://doi.org/10.26434/chemrxiv.15013588/v1)
 - [Annu. Rev. Anal. Chem. 2025] Hong, Yuhui, et al. [Machine Learning in Small-Molecule Mass Spectrometry](https://www.annualreviews.org/content/journals/10.1146/annurev-anchem-071224-082157)
 - [J. Am. Soc. Mass Spectrom. 2024] Nguyen, Julia, et al. [Advancing the Prediction of MS/MS Spectra Using Machine Learning](https://pubs.acs.org/doi/10.1021/jasms.4c00154)  
 - [IJCAI 2023] Xia, Jun, et al. [A Systematic Survey of Chemical Pre-trained Models](https://www.ijcai.org/proceedings/2023/760)
@@ -114,7 +115,7 @@ The field has grown quickly: papers in this list and its [archive](archive/) wer
 - [J. Cheminform. 2026] Wang, Yufeng, et al. [How well can off-the-shelf LLMs elucidate molecular structures from mass spectra using chain-of-thought reasoning?](https://doi.org/10.1186/s13321-026-01234-1) [\[code\]](https://github.com/Airscker/DDP-benchmark)
 - [arXiv 2026] [MassSpecGym v1.5] Liu, Hongxuan, et al. [MassSpecGym in the Wild: Uncovering and Correcting Evaluation Pitfalls in AI-Driven Molecule Discovery](https://arxiv.org/abs/2606.19624) [\[code\]](https://github.com/pluskal-lab/MassSpecGym)
 - [J. Am. Soc. Mass Spectrom. 2026] Giné, Roger, et al. [Benchmarking MS/MS Featurization Strategies for Machine Learning-Driven Metabolite Structure Annotation](https://doi.org/10.1021/jasms.5c00428) [\[code\]](https://github.com/RogerGinBer/benchmark_ms2_featurization)
-- [Nat. Commun 2025] Kretschmer, Fleming, et al. [Coverage bias in small molecule machine learning](https://www.nature.com/articles/s41467-024-55462-w) 
+- [Nat. Commun 2025] Kretschmer, Fleming, et al. [Coverage bias in small molecule machine learning](https://www.nature.com/articles/s41467-024-55462-w) [\[code\]](https://github.com/boecker-lab/myopic-mces-data)
 - [Anal. Chem. 2024] Hoang, Corey, et al. [Tandem Mass Spectrometry across Platforms](https://pubs.acs.org/doi/10.1021/acs.analchem.3c05576)
 - [J. Cheminform. 2024] Jonge, Niek De, et al. [Reproducible MS/MS library cleaning pipeline in matchms](https://doi.org/10.1186/s13321-024-00878-1) [\[code\]](https://github.com/matchms/matchms)
 - [JCIM 2022] Bremer, Parker Ladd, et al. [How Well Can We Predict Mass Spectra from Structures? Benchmarking Competitive Fragmentation Modeling for Metabolite Identification on Untrained Tandem Mass Spectra](https://doi.org/10.1021/acs.jcim.2c00936) [\[code\]](https://github.com/plbremer/cfmid_2)

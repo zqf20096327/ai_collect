@@ -171,7 +171,7 @@ error text) — see [Privacy](#privacy--security) for the full contract.
 | MiniMax | MiniMax Code sign-in or API key (Settings, env var, or CLI config) + token-plan API; extra plans by API key, each with its own bars on the card |
 | OpenRouter | API key (Settings) or key stored by OpenCode |
 | Z.ai | API key (Settings), CLI key file, or env var |
-| Antigravity | Local language server, or Google Cloud Code API via Credential Manager; local conversation databases for spend |
+| Antigravity | `agy usage --json` for unified sign-ins; otherwise local language server or Google Cloud Code API via Credential Manager; local conversation databases for spend |
 | DeepSeek | API key (Settings) → balance |
 | StepFun | API key (Settings, or Step Code's saved `platform_*` key as fallback) → balance + vouchers with credits-used meter, usage trend; Step Code sessions and `step`/`stepfun*` pi spend count here — `step-*` models in other apps stay on those apps' cards |
 | Kimi API | Platform API key (Settings) → wallet balance and credits-used meter (global + CN endpoints) |
@@ -219,6 +219,9 @@ whatever the community asks for loudest.
   dollars ⇄ tokens.
 - **Banked reset credits** — Claude and Codex both bank rate-limit
   resets: see each credit's exact expiry and redeem it with one click.
+- **Codex API balance** — click **API balance** on the full Codex card
+  to open OpenAI Platform billing in your browser. The credits shown in
+  Pane are Codex credits, separate from your organization's API balance.
 - **Signed auto-updates** — Pane checks for updates every time you open
   it (and every 4 hours in the background); when a release is out, the
   footer version stamp becomes an Update button — one click downloads,

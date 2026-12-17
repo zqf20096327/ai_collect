@@ -1,43 +1,9 @@
 <p align="center">
-  <a href="https://mlx.studio"><img src="https://raw.githubusercontent.com/jjang-ai/jangq/main/assets/mlx-studio-light.png" alt="MLX Studio" width="500"></a>
-</p>
-
-<p align="center">
-  <a href="https://mlx.studio"><img src="https://mlx.studio/assets/screenshots/mlx-studio-featured.png?v=1" alt="MLX Studio App" width="600"></a>
-</p>
-
-<h4 align="center"><a href="https://mlx.studio">MLX Studio</a> — native JANG support with reasoning, VLM, and full mixed-precision inference</h4>
-
----
-
-<p align="center">
-  <a href="README-USER.md"><b>JANG Studio</b></a> — native macOS wizard for converting HuggingFace models to JANG and JANGTQ formats. Five-step flow with live logs, 10-row preflight gate, 12-row post-convert verifier, in-app chat preview, and one-click HuggingFace publishing. Ships as a signed DMG.
-</p>
-
-<p align="center">
-  <a href="README-USER.md"><img src="docs/screenshots/step3-profile.png" alt="JANG Studio" width="720"></a>
-</p>
-
-<p align="center">
-  See the <a href="README-USER.md">full user guide</a> for install + wizard walkthrough + CLI usage + Swift integration.
-</p>
-
----
-
-> **App Support:** [MLX Studio](https://mlx.studio) has full native JANG support. LM Studio, Ollama, and Inferencer do not support JANG yet — ask your favorite app's creators to add support, or use `pip install "jang[mlx]"`.
-
----
-
-<p align="center">
   <img src="https://raw.githubusercontent.com/jjang-ai/jangq/main/assets/jangq-logo-dark.png" alt="JANG" width="300">
 </p>
 
 <h3 align="center"><b>J</b>ang <b>A</b>daptive <b>N</b>-bit <b>G</b>rading</h3>
-<h4 align="center">Mixed-Precision Quantization for Apple Silicon</h4>
-
-<p align="center">
-  The GGUF equivalent for MLX — models stay quantized in GPU memory at full Metal speed.
-</p>
+<h4 align="center">Adaptive Mixed-Precision, Hadamard-Codebook, and Trellis Quantization for Apple Silicon</h4>
 
 <p align="center">
   <img alt="License" src="https://img.shields.io/badge/license-Apache%202.0-blue">
@@ -50,397 +16,227 @@
   <a href="https://jangq.ai">Website</a> •
   <a href="https://huggingface.co/JANGQ-AI">Models</a> •
   <a href="https://pypi.org/project/jang/">PyPI</a> •
-  <a href="https://github.com/jjang-ai/jangq/blob/main/FORMAT.md">Format Spec</a>
+  <a href="FORMAT.md">Format Spec</a> •
+  <a href="INTEGRATION.md">Integration Guide</a> •
+  <a href="docs/QUANTIZATION-GUIDE.md">Quantization Guide</a> •
+  <a href="examples/runtimes/README.md">Reference Runtimes</a>
 </p>
 
-## Highlights
+---
 
-- **397B on 128 GB Mac** — JANG_1L: 112 GB, 36 tok/s, 86.5% MMLU with reasoning
-- **DeepSeek-V4-Flash runtime** — first MLX runtime for DSV4's hybrid **SWA + CSA + HSA** attention (sliding-window + compressor-pool + hash-sparse) with mHC residuals and 1M-context pool quant cache
-- **JangPress for routed-MoE** — load 167 GB Kimi-K2.6 on a 128 GB Mac via `mmap` + `madvise` cold-tier eviction (see [`docs/JANGPRESS.md`](docs/JANGPRESS.md))
-- **Nemotron-Cascade-2 in 10 GB** — IMO Gold Medal reasoning model at 130 tok/s on 16 GB MacBooks
-- **MiniMax: only JANG works** — MLX scores 25% (random), JANG scores 74%
-- **Nemotron-3-Super-120B in 43 GB** — first working Nemotron-H quantization for Apple Silicon
-- **Mistral Small 4 (119B) — first on Apple Silicon** — 82 tok/s, 5x faster prefill than MLX Community 4-bit, code/math/reasoning/VLM all working
-- **bfloat16 auto-detection** — fixes float16 overflow on 512-expert models
-- **Reasoning mode** — `<think>...</think>` / `[THINK]...[/THINK]` with configurable thinking on/off
+**JANG** is an open quantization toolkit, file format family, and reference runtime collection for running frontier dense, MoE, Vision-Language (VLM), Omni (vision + audio), and speculative-decoding (MTP / DFlash / DSpark) models on Apple Silicon via MLX and Metal.
 
-## Results (200-question MMLU)
+Weights stay quantized in unified GPU memory with **per-tensor / per-unit mixed precision** (from sub-2-bit trellis and Hadamard codebooks up to 8-bit / MXFP8 / NVFP4 control planes), loaded directly via zero-copy page-aligned `safetensors` mmap.
 
-### Qwen3.5-397B-A17B — JANG runs where MLX can't
+> **App Support:** [MLX Studio](https://mlx.studio) and [vMLX](https://github.com/jjang-ai/vmlx) support JANG, JANGTQ, JANGH, JANGT, and JANGHT natively. You can also run models in Python with `pip install "jang[mlx]"` or integrate the reference runtimes in [`examples/runtimes/`](examples/runtimes/).
 
-| Model | No-Think | Reasoning | Size | Speed |
-|-------|:--------:|:---------:|:----:|:-----:|
-| **JANG_1L** | 81.0% | **86.5%** | **112 GB** | 36 tok/s |
-| **JANG_2L** | 79.5% | **92.0%** | 187 GB | 36 tok/s |
-| MLX 4-bit | 81.5% | 94.0% | 209 GB | ~36 tok/s |
-| MLX 2/3-bit | **NaN** | **NaN** | — | — |
+---
 
-MLX cannot quantize 397B below 4-bit (float16 overflow). JANG solves this with bfloat16.
+## Quantization Format Family
 
-### Nemotron-Cascade-2-30B — IMO Gold Medal in 10 GB
+JANG spans a family of MLX-native formats sharing one aligned `safetensors` bundle layout and `jang_config.json` contract:
 
-| Model | No-Think | Reasoning | Size | Speed |
-|-------|:--------:|:---------:|:----:|:-----:|
-| **JANG_2L** | 59.0% | **88.0%** | **10.3 GB** | 130 tok/s |
-| **JANG_4M** | 69.0% | **93.0%** | 17 GB | 55 tok/s |
-| MLX 4-bit | 69.0% | 92.5% | 16.6 GB | — |
-| MLX 6-bit | 71.0% | 94.5% | 23.9 GB | — |
+| Format | Target | How It Works | Bundle Naming |
+|--------|--------|--------------|---------------|
+| **JANG v2 Affine** | Dense, MoE, VLM, Omni | Per-tensor mixed-precision MLX affine (`2–8` bit, per-tensor `group_size`, `bfloat16`/`float16` scales) with AWQ, imatrix, and GPTQ calibration | `<Model>-JANG_1L` … `JANG_8M` |
+| **JANG Hadamard / Ternary** | Ultra-low-bit dense & MoE | Hadamard-rotated affine (`jang_hadamard`), 1-bit affine storage (`jang_affine_storage`), and 2-bit packed ternary (`PTQ1_0`) | `<Model>-JANG_2S` / `JANG_1.5` |
+| **JANGTQ (TurboQuant)** | MoE, MLA, VLM | Rotation + Lloyd-Max codebook + QJL residual quantization with pre-stacked `SwitchGLU` experts and `mxtq_bits` (flat or per-role dict) | `<Model>-JANGTQ` / `JANGTQ_2L` |
+| **JANGH (`tq2_*`)** | Sub-4-bit MoE & dense | Walsh-Hadamard-32 rotation + Gaussian Lloyd-Max codebook + per-row `fp16` scales + Hessian GPTQ (`tq2_packed`, `tq2_scales`) | `<Model>-JANGH2` / `JANGH3` / `JANGH4` |
+| **JANGT** | 2–3 bit MoE experts | Viterbi trellis-coded (`K=2, V=2, L=12/16`) routed experts with sensitivity-driven per-layer bit allocation | `<Model>-JANGT2` / `JANGT3` |
+| **JANGHT** | Frontier MoE (100B–1T+) | **Mixed JANGT trellis + JANGH Hadamard-codebook** (and optional MXFP8/NVFP4) per-layer / per-unit expert allocation under an exact byte budget | `<Model>-JANGHT2.5`, `JANGHT2.7`, … |
+| **Codebook VQ** | Vector-quantized MoE | Lookup-table codebook experts with dedicated Metal matvec/MoE kernels | `<Model>-VQ` |
+| **Image (mflux)** | Diffusion / DiT models | Mixed-precision quantization for Qwen-Image-2.1, Qwen-Image-2.1-Turbo, Ideogram-4, and FLUX-3 Klein | `jang_tools.mflux_image` |
 
-JANG_4M beats MLX 4-bit (93.0% vs 92.5%) at the same size.
+See [`FORMAT.md`](FORMAT.md) for the exact tensor schemas, bit-width shape formulas, aligned shard rules, and metadata contracts.
 
-### Mistral Small 4 (119B-A6B) — First on Apple Silicon, fastest inference
+---
 
-| Model | Size | Gen tok/s | Prefill tok/s | RAM | Features |
-|-------|:----:|:---------:|:-------------:|:---:|----------|
-| **JANG_2L** | **30 GB** | **82** | **216** | 40 GB | Code, math, [THINK] reasoning, VLM |
-| **JANG_4M** | **57 GB** | **80** | **202** | 68 GB | Code, math, [THINK] reasoning, VLM |
-| **JANG_6M** | **84 GB** | **74** | **160** | 95 GB | Code, math, [THINK] reasoning, VLM |
-| MLX Community 4-bit | 63 GB | 84 | 43 | 68 GB | VLM |
-
-**94.0% MMLU** at 2-bit (JANG_2L) — five subjects at 100%. 5x faster prefill than MLX Community. JANG_2L fits on 48 GB Macs at half the size.
-
-119B total parameters, 6B active per token. MLA attention + 128 MoE experts + Pixtral vision. First model to support MLA + MoE quantization on Apple Silicon.
-
-#### JANG_2L MMLU Results (200 Questions, Reasoning Mode)
-
-| Subject | Score |
-|---------|:-----:|
-| Abstract Algebra | 13/20 (65%) |
-| Anatomy | **20/20 (100%)** |
-| Astronomy | **20/20 (100%)** |
-| College CS | **20/20 (100%)** |
-| College Physics | 19/20 (95%) |
-| HS Biology | 19/20 (95%) |
-| HS Chemistry | **20/20 (100%)** |
-| HS Mathematics | 18/20 (90%) |
-| Logical Fallacies | 19/20 (95%) |
-| World Religions | **20/20 (100%)** |
-| **Total** | **188/200 (94.0%)** |
-
-### Nemotron-3-Super-120B — Only JANG can go below 4-bit
-
-| Model | No-Think | Reasoning | Size | Speed |
-|-------|:--------:|:---------:|:----:|:-----:|
-| **JANG_2L** | **75.0%** | 86.0% | **43 GB** | 52 tok/s |
-| **JANG_4M** | 72.5% | **93.0%** | 63 GB | 55 tok/s |
-| MLX 4-bit | 71.0% | 93.5% | 63 GB | 60 tok/s |
-| MLX 3-bit | **Crashes** | — | — | — |
-
-MLX `mlx_lm.convert` crashes on Nemotron's mtp.* weights. Only JANG can produce sub-4-bit.
-
-### MiniMax-M2.5 — JANG is the ONLY working option
-
-| Model | MMLU | Size |
-|-------|:----:|:----:|
-| **JANG_2L** | **74%** | 63 GB |
-| **JANG_3M** | **74.5%** | 82 GB |
-| MLX 4-bit | 26.5% | 120 GB |
-| MLX 3-bit | 24.5% | 93 GB |
-| MLX 2-bit | 25% | — |
-
-MLX is broken on MiniMax at ALL bit levels (~25% = random). MiniMax has 256 experts — MLX compresses attention to the same bits as expert MLP, destroying coherence.
-
-### Qwen3.5 MoE (122B, 35B)
-
-| Model | JANG | MLX 4-bit | JANG Size | MLX Size |
-|-------|:----:|:---------:|:---------:|:--------:|
-| 122B JANG_4K | **86%** | 85% | 69 GB | 64 GB |
-| 122B JANG_2S | **79%** | 56.5% (2-bit) | 38 GB | 36 GB |
-| 35B JANG_4K | **77.5%** | 77.0% | 16.7 GB | 18 GB |
-| 35B JANG_2S | **65.5%** | ~20% (2-bit) | 12 GB | 10 GB |
-
-### The Full Picture: JANG vs MLX Across All Models
-
-| Model | JANG Best | MLX Best | JANG Size | MLX Size | MLX Broken? |
-|-------|:---------:|:--------:|:---------:|:--------:|:-----------:|
-| Qwen3.5-397B | **92.0%** | 94.0% | **187 GB** | 209 GB | NaN below 4-bit |
-| Qwen3.5-397B (128 GB Mac) | **86.5%** | — | **112 GB** | Can't fit | — |
-| Nemotron-Cascade-2 | **93.0%** | 92.5% | 17 GB | 16.6 GB | — |
-| Nemotron-Cascade-2 (16 GB Mac) | **88.0%** | — | **10.3 GB** | Can't fit | — |
-| Nemotron-Super-120B | **93.0%** | 93.5% | 63 GB | 63 GB | Crashes below 4-bit |
-| Nemotron-Super-120B (64 GB Mac) | **86.0%** | — | **43 GB** | Can't fit | — |
-| MiniMax-M2.5 | **74.5%** | 26.5% | **82 GB** | 120 GB | Broken at ALL bits |
-| Qwen3.5-122B | **86%** | 85% | 69 GB | 64 GB | 56.5% at 2-bit |
-| Qwen3.5-35B | **77.5%** | 77.0% | 16.7 GB | 18 GB | ~20% at 2-bit |
-
-**JANG wins at every size point.** At equivalent sizes, JANG matches or beats MLX. At smaller sizes, JANG runs where MLX literally cannot (NaN, crashes, or random output).
-
-### Why MLX Fails on MoE Models
-
-On MoE models, attention is only **1-5% of total parameters** but controls 100% of coherence. MLX compresses everything equally:
+## Repository Structure
 
 ```
-MLX 4-bit: attention at 4-bit, experts at 4-bit → works but wastes bits on experts
-MLX 2-bit: attention at 2-bit, experts at 2-bit → attention breaks → model breaks
-
-JANG 2-bit: attention at 8-bit, experts at 2-bit → attention preserved → model works
+jangq/
+├── jang-tools/                  # Python package (`jang`): CLI, converters, calibrators, allocators, stampers
+│   ├── jang_tools/
+│   │   ├── convert.py           # Core JANG v2 affine mixed-precision converter (AWQ / imatrix / GPTQ)
+│   │   ├── allocate.py          # Sensitivity-based per-tensor bit allocator & tier profiles
+│   │   ├── calibrate.py         # Activation / Hessian / imatrix calibration
+│   │   ├── awq*.py              # AWQ salient-channel scaling & norm folding
+│   │   ├── turboquant/          # JANGTQ (TurboQuant) codebooks, rotation, QJL, KV cache & Metal kernels
+│   │   ├── jangh/               # JANGH (tq2_*) encoder, GPTQ, Metal kernels, GLM-5.3 & Naive-N0.5 pipelines
+│   │   ├── jangt/               # JANGT trellis & JANGHT mixed-expert encoder, Viterbi core, allocator, kernels
+│   │   ├── mflux_image/         # Image model quantization (Qwen-Image-2.1, Turbo, Ideogram-4, FLUX-3)
+│   │   ├── dflash/              # DFlash / DFlash2 speculative drafter quantization & runtime helpers
+│   │   ├── pipelines/           # 20 model-family JANG/JANGH/JANGT/JANGHT/DSpark/DFlash/MTP/VL pipelines
+│   │   ├── format/              # Aligned safetensors writer, JANG v2 spec & metadata contracts
+│   │   ├── mtp_head_guard.py    # Measured-truth MTP proposal-head validator & stamper
+│   │   └── capabilities.py      # Authoritative model-family capability & parser registry
+│   └── tests/                   # Unit & contract test suite
+├── examples/
+│   ├── runtimes/                # Clean reference MLX runtimes extracted from vMLX for every JANG format
+│   │   ├── jang_affine/         # Mixed-precision JANG loader, Hadamard, 1-bit affine, ternary bridges
+│   │   ├── jangh/               # JANGH (tq2_*) routed & dense reference runtime + contract validation
+│   │   ├── jangt/               # JANGT trellis & JANGHT mixed-expert reference runtime
+│   │   ├── janght_adapters/     # Model-family JANGHT adapters (MiMo-V2.6, Inkling-2)
+│   │   ├── codebook/            # Codebook VQ MoE runtime + Metal kernels + weight cache
+│   │   ├── loaders/             # JANGTQ / JANG model-family loaders (text, VLM, DSV4, Laguna, Mistral 3, Zaya)
+│   │   ├── models/              # Reference MLX model runtimes (Ergo, ERNIE-4.5, Gemma-4, MiMo-V2.6, MiniCPM-V, etc.)
+│   │   └── speculative/         # Reference MTP, DFlash, and DSpark speculative decoding runtime
+│   ├── convert_model.py         # Minimal conversion script
+│   ├── inference_text.py        # Text generation example
+│   ├── inference_reasoning.py   # Reasoning (<think>) example
+│   └── inference_vlm.py         # Vision-Language example
+├── jang-runtime/                # Swift + Metal JANG/JANGTQ runtime package
+├── jang-server/                 # Local FastAPI quantization backend
+├── JANGStudio/                  # Native macOS SwiftUI wizard for converting & verifying bundles
+├── docs/                        # Adoption guides, porting checklist, JangPress memory policy
+├── FORMAT.md                    # Complete JANG / JANGTQ / JANGH / JANGT / JANGHT specification
+└── INTEGRATION.md               # App & runtime integration guide
 ```
 
-The more experts a model has, the worse MLX performs at low bits:
-- **128 experts** (Cascade-2): MLX 4-bit still works, JANG slightly better
-- **256 experts** (122B, MiniMax): MLX 2-bit breaks badly, JANG dominates
-- **512 experts** (397B, Super-120B): MLX NaN/crash below 4-bit, only JANG works
-
-## DeepSeek-V4-Flash runtime — Hybrid SWA + CSA + HSA attention
-
-DSV4-Flash is the first DeepSeek-class model whose attention is **not**
-plain MLA. JANG ships the only Apple-Silicon runtime that handles all
-three layer types correctly:
-
-| Layer type | Description | JANG path |
-|---|---|---|
-| **SWA** (Sliding-Window Attention) | local windowed attention; cheap fast layers | `jang_tools.dsv4.mlx_model.DSV4SlidingWindow` |
-| **CSA** (Compressor / Compressed-State Attention) | per-layer compressor pool + windowed buffer; carries pooled-K/V across the whole context | `DeepseekV4Cache` + `accumulate_windows` + `update_pool` |
-| **HSA** (Hash-Sparse Attention via Indexer) | indexer chooses top-K hash buckets per-token; sparse attention over the global compressed pool | `Indexer` module + `DSV4LayerCache` indexer state |
-| **mHC residuals** | multi-Head-Compressed residual stream stabilises 43-layer 284B model | residual-axis fix in `mlx_model.py` |
-| **Pool quant cache** | quantized streaming KV pool with proportional `trim()` (mirrors `llama.cpp` `dsv4_clear_rows`) | `DeepseekV4Cache.trim(n)` |
-
-End-to-end verified: 1M-context pool accumulation, multi-turn `/v1/chat/completions`
-with prefix-cache reuse, dual-mode reasoning, 20.5 tok/s decode on
-M3 Ultra @ JANGTQ2 (79.5 GB), 24.5 tok/s on Swift.
-
-## JangPress — fit routed-MoE bundles bigger than RAM
-
-JangPress is the load-time memory policy in
-[`osaurus-ai/vmlx-swift-lm`](https://github.com/osaurus-ai/vmlx-swift-lm)
-that combines mmap-backed safetensors, per-token router-aware
-`MADV_DONTNEED` over canonical routed-expert pages, and an optional
-prestack overlay. It lets routed-MoE bundles bigger than RAM serve
-from a single Mac:
-
-| Bundle | Size | Host RAM | Post-load RSS |
-|---|---|---|---|
-| Kimi-K2.6-Small-JANGTQ | 153 GB | 128 GB | ~0.7 GB |
-| Kimi-K2.6-Med-JANGTQ | 167 GB | 128 GB | ~1 GB |
-| DSV4-Flash JANG_2L | 96.6 GB | 128 GB+ | varies |
-
-Python serve + bench scripts: [`scripts/jangpress/`](scripts/jangpress/).
-Full guide: [`docs/JANGPRESS.md`](docs/JANGPRESS.md).
-
-## Install
-
-```bash
-pip install "jang[mlx]>=2.5.18"
-```
-
-For Vision-Language models:
-```bash
-pip install "jang[vlm]>=2.5.18"
-```
+---
 
 ## Quick Start
 
-### Convert any model
+### Install
 
 ```bash
-# K-quant 4-bit (same size as MLX, smarter allocation)
-jang convert Qwen/Qwen3.5-35B-A3B -p 4
+# Core quantization tools (macOS Apple Silicon)
+pip install "jang[mlx]"
 
-# 2-bit for extreme compression
-jang convert Qwen/Qwen3.5-122B-A10B -p 2
+# With Vision-Language (VLM) support
+pip install "jang[vlm]"
 
-# Specific profile
-jang convert model -p JANG_2L
+# With JANGH / JANGT / JANGHT calibration & conversion dependencies
+pip install "jang[jangh]"
+
+# Everything (MLX + VLM + PyTorch source loaders + JANGH/JANGT)
+pip install "jang[all]"
 ```
 
-### Run inference
+From a local clone:
+
+```bash
+pip install -e "jang-tools[all]"
+```
+
+### Convert a Model (JANG v2 Affine)
+
+```bash
+# Automatic mixed-precision conversion (recommended profiles: JANG_2L, JANG_3M, JANG_4M, JANG_6M)
+jang convert /path/to/source-model --profile JANG_4M --output /path/to/output-JANG_4M
+
+# With activation-aware calibration (AWQ + imatrix)
+jang calibrate /path/to/source-model --output calib.safetensors
+jang convert /path/to/source-model --profile JANG_2L --imatrix calib.safetensors --output /path/to/output-JANG_2L
+
+# Inspect any bundle's actual per-tensor bit widths and metadata
+jang info /path/to/output-JANG_4M
+```
+
+### Run a JANGH / JANGT / JANGHT Pipeline
+
+Calibrated sub-4-bit Hadamard-codebook (**JANGH**) and mixed trellis + Hadamard (**JANGHT**) pipelines follow a layer-streamed capture → per-unit error curves → budget-optimal allocation → GPTQ/Viterbi encode → aligned bundle assembly flow:
+
+```bash
+# Disable TF32 during Hessian calibration and evaluation
+export MLX_ENABLE_TF32=0
+
+# 1. Verify JANGH kernel & SwitchGLU contracts
+python -m jang_tools.jangh.tests.test_jangtq2
+python -m jang_tools.jangh.tests.test_switch
+
+# 2. Example JANGH pipeline (see jang-tools/jang_tools/jangh/README.md)
+python -m jang_tools.jangh.glm53.stream_capture --help
+python -m jang_tools.jangh.glm53.calib_tq --help
+python -m jang_tools.jangh.glm53.plan --help
+python -m jang_tools.jangh.glm53.convert_tq --help
+
+# 3. Example JANGT / JANGHT mixed trellis + Hadamard pipeline (see jang-tools/jang_tools/jangt/README.md)
+python -m jang_tools.jangt.curves_jt --help
+python -m jang_tools.jangt.allocate --help
+python -m jang_tools.jangt.moe_encode --help
+```
+
+See [`jang-tools/jang_tools/pipelines/README.md`](jang-tools/jang_tools/pipelines/README.md) for all 20 model-family quantization, calibration, DSpark, DFlash, MTP, and VL pipelines.
+
+### Run Inference / Inspect a Bundle
+
+```bash
+# Inspect format contract without loading weights into RAM
+python examples/runtimes/run_example.py /path/to/bundle --inspect-only
+
+# Generate with MLX
+python examples/runtimes/run_example.py /path/to/bundle --prompt "Explain mixed-precision quantization."
+```
 
 ```python
 from jang_tools.loader import load_jang_model
 from mlx_lm import generate
 
-model, tokenizer = load_jang_model("JANGQ-AI/Qwen3.5-397B-A17B-JANG_1L")
-
-# With reasoning (recommended for hard questions)
-messages = [{"role": "user", "content": "Prove that sqrt(2) is irrational."}]
-prompt = tokenizer.apply_chat_template(messages, tokenize=False,
-    add_generation_prompt=True, enable_thinking=True)
-result = generate(model, tokenizer, prompt=prompt, max_tokens=2048)
-
-# Without reasoning (faster)
-prompt = tokenizer.apply_chat_template(messages, tokenize=False,
-    add_generation_prompt=True, enable_thinking=False)
-result = generate(model, tokenizer, prompt=prompt, max_tokens=100)
+model, tokenizer = load_jang_model("/path/to/model-JANG_4M")
+prompt = tokenizer.apply_chat_template(
+    [{"role": "user", "content": "Hello!"}],
+    tokenize=False,
+    add_generation_prompt=True,
+)
+print(generate(model, tokenizer, prompt=prompt, max_tokens=256))
 ```
-
-### VLM (Vision-Language) inference
-
-```python
-from jang_tools.loader import load_jang_vlm_model
-from mlx_vlm import generate as vlm_generate
-
-model, processor = load_jang_vlm_model("JANGQ-AI/Qwen3.5-397B-A17B-JANG_2L")
-messages = [{"role": "user", "content": [
-    {"type": "image"},
-    {"type": "text", "text": "Describe this image."},
-]}]
-prompt = processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-result = vlm_generate(model, processor, prompt=prompt, image=["photo.jpg"], max_tokens=200)
-```
-
-### MMLU Benchmark
-
-```bash
-python -m jang_tools.benchmark /path/to/model --max-thinking 1024
-```
-
-Smart two-pass: no-thinking first, then reasoning retry on wrong answers. Checkpointing, forced answers, full output logging.
-
-## Pre-quantized Models
-
-| Model | Profile | MMLU | Size | Fits |
-|-------|---------|:----:|:----:|:----:|
-| [Qwen3.5-397B JANG_1L](https://huggingface.co/JANGQ-AI/Qwen3.5-397B-A17B-JANG_1L) | 2.1-bit | 86.5%* | 112 GB | 128 GB Mac |
-| [Qwen3.5-397B JANG_2L](https://huggingface.co/JANGQ-AI/Qwen3.5-397B-A17B-JANG_2L) | 3.7-bit | 92.0%* | 187 GB | 256 GB Mac |
-| [Nemotron-Cascade-2 JANG_2L](https://huggingface.co/JANGQ-AI/Nemotron-Cascade-2-30B-A3B-JANG_2L) | 2.3-bit | 88.0%* | 10 GB | 16 GB Mac |
-| [Nemotron-Cascade-2 JANG_4M](https://huggingface.co/JANGQ-AI/Nemotron-Cascade-2-30B-A3B-JANG_4M) | 4.1-bit | 93.0%* | 17 GB | 24 GB Mac |
-| [Nemotron-Super-120B JANG_2L](https://huggingface.co/JANGQ-AI/Nemotron-3-Super-120B-A12B-JANG_2L) | 2.8-bit | 86.0%* | 43 GB | 64 GB Mac |
-| [Nemotron-Super-120B JANG_4M](https://huggingface.co/JANGQ-AI/Nemotron-3-Super-120B-A12B-JANG_4M) | 4.1-bit | 93.0%* | 63 GB | 64 GB Mac |
-| [Qwen3.5-122B JANG_4K](https://huggingface.co/JANGQ-AI/Qwen3.5-122B-A10B-JANG_4K) | 4.0-bit | 86% | 69 GB | 192 GB Mac |
-| [Qwen3.5-122B JANG_2S](https://huggingface.co/JANGQ-AI/Qwen3.5-122B-A10B-JANG_2S) | 2.1-bit | 79% | 38 GB | 64 GB Mac |
-| [Qwen3.5-35B JANG_4K](https://huggingface.co/JANGQ-AI/Qwen3.5-35B-A3B-JANG_4K) | 4.0-bit | 77.5% | 17 GB | 36 GB Mac |
-| [MiniMax-M2.5 JANG_2L](https://huggingface.co/JANGQ-AI/MiniMax-M2.5-JANG_2L) | 2.3-bit | 74% | 63 GB | 128 GB Mac |
-| [Qwen3.5-27B JANG_4S](https://huggingface.co/JANGQ-AI/Qwen3.5-27B-JANG_4S) | 4.1-bit | 84.5% | 16 GB | 24 GB Mac |
-
-*\* with reasoning mode*
-
-[Full collection](https://huggingface.co/collections/jangq/jang-quantized-gguf-for-mlx)
-
-## Profiles
-
-| Profile | Type | Bits | Best for |
-|---------|------|:----:|----------|
-| `JANG_4K` | K-quant | 4.0 | Same size as MLX 4-bit, smarter |
-| `JANG_4M` | Profile | 4.0 | 8-bit attention, 4-bit experts |
-| `JANG_4S` | Profile | 4.0 | Dense models (27B) |
-| `JANG_3K` | K-quant | 3.0 | Same size as MLX 3-bit, smarter |
-| `JANG_2L` | Profile | ~2.3 | Quality 2-bit, best for MoE |
-| `JANG_1L` | Profile | ~2.1 | Maximum quality 2-bit |
-
-## App Developers: Add JANG Support
-
-**JANG models are standard MLX safetensors.** If your app loads MLX quantized models, adding JANG is minimal work.
-
-### Quickest Integration (5 lines)
-
-```python
-# Detect JANG model
-from pathlib import Path
-is_jang = (Path(model_path) / "jang_config.json").exists()
-
-# Load with jang-tools
-if is_jang:
-    from jang_tools.loader import load_jang_model
-    model, tokenizer = load_jang_model(model_path)
-    # model is a standard mlx_lm model — use like any MLX model
-```
-
-### What's Different from Standard MLX
-
-1. **Mixed bit widths** — different tensors have different bits (attention at 8-bit, experts at 2-bit). Each `QuantizedLinear` needs its `bits` and `group_size` set from tensor shapes.
-2. **bfloat16 for large models** — 512+ expert models need `model.set_dtype(mx.bfloat16)` to prevent float16 overflow.
-3. **Nemotron-H weight renaming** — `switch_mlp.up_proj→fc1`, `down_proj→fc2`, gate dequantization.
-
-### Full Integration Guide
-
-See **[INTEGRATION.md](https://github.com/jjang-ai/jangq/blob/main/INTEGRATION.md)** for complete step-by-step with code for:
-- Loading without jang-tools dependency
-- Per-tensor bit inference from shapes
-- bfloat16 auto-detection
-- Nemotron-H special handling
-- Chat template with thinking on/off
-- VLM support
-- Edge cases and gotchas
-
-## Supported Architectures
-
-- **Qwen3.5** (hybrid SSM + MoE + VLM) — 4B, 9B, 27B, 35B, 122B, 397B
-- **Nemotron-H** (Mamba-2 + Latent MoE + Attention) — Cascade-2 30B, Super-120B
-- **MiniMax-M2.5** (256-expert MoE, FP8 source)
-- **DeepSeek-V2/V3** (MLA + MoE)
-- **Mixtral / Qwen2-MoE** (standard MoE)
-- **Dense Transformers** (Llama, Mistral, Gemma, Phi)
-- **Vision-Language** (Qwen3.5-VL, Pixtral)
-- **Mamba / Hybrid SSM** (Jamba, Nemotron-H)
-- **FP8 source models** (auto-dequantization)
-- **Mistral Small 4** (119B MoE + MLA + Pixtral VL) — 94% MMLU, 82 tok/s, 30-84 GB
-
-## Changelog
-
-### v2.1.5 (2026-03-21)
-- **Nemotron-H loader**: fc1/fc2 rename, gate weight dequantization, mtp.* key filtering
-- **bfloat16 auto-detection** for 512+ expert models (prevents float16 overflow)
-- **MLP asymmetry floors**: gate_proj=4-bit, down_proj=3-bit for 512+ expert models
-- **Benchmark script**: smart two-pass MMLU with reasoning, checkpointing, forced answers
-- **eos_token_id auto-fix** for Qwen3.5 (248044→248046)
-- **Auto-copy all .py files** for trust_remote_code models
-- Nemotron-3-Super-120B: 86% MMLU at 43 GB
-- Qwen3.5-397B: 92% MMLU at 187 GB, 86.5% at 112 GB
-
-### v2.1.4 (2026-03-19)
-- MLP asymmetry fix for 512-expert models
-- eos_token_id auto-fix for Qwen3.5
-- Auto-copy custom .py files
-
-### v2.1.3 (2026-03-18)
-- Per-tensor group_size (router=64, experts=128 for 150+ expert models)
-- Precision floor rules for shared expert
-- VLM support for all Qwen3.5 models
-
-## How It Works
-
-JANG redistributes bits based on tensor sensitivity — same total size, smarter allocation:
-
-```
-CRITICAL  (attention, MoE routers, MLA latent)  →  6-8 bit  →  Controls coherence
-IMPORTANT (embeddings, linear attention)         →  4-6 bit  →  Moderate sensitivity
-COMPRESS  (MLP, MoE experts)                     →  2-4 bit  →  95%+ of parameters
-```
-
-On MoE models, attention is only 1-5% of parameters. Boosting it to 8-bit costs ~2% overhead but dramatically improves quality. MLX compresses everything equally — that's why it breaks on MoE models at low bits.
-
-## Technical Features
-
-- **bfloat16 compute**: Auto-detected for 512+ expert models. Prevents float16 overflow at shared expert down_proj.
-- **MLP asymmetry**: gate_proj gets 4-bit floor (SiLU amplifier), down_proj gets 3-bit floor for 512+ expert models.
-- **FP8 dequantization**: Handles FP8 source models (MiniMax, Nemotron) automatically.
-- **Latent MoE**: Supports Nemotron-H's fc1/fc2_latent_proj compression.
-- **v2 format**: MLX-native safetensors, instant mmap loading, no repack needed.
-
-## Requirements
-
-- **Python**: 3.11+
-- **Conversion**: any platform (numpy + safetensors)
-- **Inference**: Apple Silicon Mac (M1/M2/M3/M4) with MLX
-- **Dependencies**: `safetensors>=0.4`, `numpy>=1.24`, `tqdm>=4.60`, `huggingface_hub>=0.20`
-- **Optional**: `mlx>=0.22`, `mlx-lm>=0.20` (inference), `mlx-vlm>=0.1` (VLM)
-
-## Links
-
-- [GitHub](https://github.com/jjang-ai/jangq) | [HuggingFace](https://huggingface.co/JANGQ-AI) | [MLX Studio](https://mlx.studio) | [PyPI](https://pypi.org/project/jang/) | [Format Spec](https://github.com/jjang-ai/jangq/blob/main/FORMAT.md)
 
 ---
 
-## 한국어
+## Supported Architectures & Model Families
 
-**JANG**은 Apple Silicon을 위한 혼합정밀도 양자화 포맷입니다. MLX를 위한 GGUF.
+JANG ships architecture detection, converters, calibration pipelines, and reference runtimes across dense, MoE, hybrid SSM/attention, multimodal (VL/Audio/Omni), and speculative-decoding architectures:
 
-| 모델 | MMLU | 크기 | 최소 Mac |
-|------|:----:|:----:|:--------:|
-| Qwen3.5-397B JANG_1L | 86.5%* | 112 GB | 128 GB |
-| Nemotron-Cascade-2 JANG_2L | 88.0%* | 10 GB | 16 GB |
-| Nemotron-Super-120B JANG_2L | 86.0%* | 43 GB | 64 GB |
-| MiniMax-M2.5 JANG_2L | 74% | 63 GB | 128 GB |
-
-*\* 추론 모드 사용*
-
-```bash
-pip install "jang[mlx]>=2.1.5"
-```
-
-[GitHub](https://github.com/jjang-ai/jangq) · [HuggingFace](https://huggingface.co/JANGQ-AI) · [MLX Studio](https://mlx.studio) · [PyPI](https://pypi.org/project/jang/)
+- **MoE & Frontier Architectures:** DeepSeek-V3 / V4 / V4.1 (MLA, SWA+CSA+HSA, mHC, Engram, DSpark), Qwen3 / Qwen3.5 / Qwen3.6 / Qwen3.8 Flash-Next / Qwen4 (GDN + QSA + MTP), GLM-5 / GLM-5.3, MiMo-V2.5 / V2.6 (VL + Audio + JANGHT), MiniMax-M2 / M3 / M3.1 (Eagle3 + JANGHT), ERNIE-4.5 / ERNIE-5.5 (MTP / DSpark + JANGHT), Kimi-K2.5 / K2.6 / K3.1 (MLA + VL + JANGT + JangPress), Inkling / Inkling-2 / Inkling-2-Mini (looped + VL + DFlash2 + JANGHT), Naive-N0.5 (SWA+DSA + JANGHT), Amazon Ergo (JANGHT + DSpark), Ling-3 / Bailing-MoE (KDA + VL + MTP), HY3 / HY4 (MTP), Nemotron-H / Nemotron-3.5 Bolt / Super-VL / Omni (Mamba-2 + Vision + Audio), LFM2 / LFM2.5 (LIV-conv + MoE), Mistral 3 / Small 4, Laguna, Zaya / Zaya-VL, OpenPangu V2, Ripple-65B, Flint-40B, Ornith-1.5 (+ DFlash2).
+- **Dense, Looped & Edge Architectures:** Gemma-4 (unified text + vision + audio + QAT), Bonsai-2 / 2.5 (Hadamard affine & 2-bit ternary), Nanbeige 4.x (looped transformer), MiniCPM5 / MiniCPM-V 4.7, Spark-X2.5, Kolibri-1, K2-Horizon, Dots3-Note (omni), Muse-Glimmer (VL), Step-3.7 (VL), VoiceChat (speech).
+- **Speculative Decoding:** Native **MTP** (with shard-measured proposal-head stamping via `jang_tools.mtp_head_guard`), **DFlash / DFlash2** drafter quantization & packaging (`jang_tools.dflash`), and **DSpark** drafter conversion.
+- **Image Generation (`mflux_image`):** Qwen-Image-2.1, Qwen-Image-2.1-Turbo, Ideogram-4, and FLUX-3 Klein.
 
 ---
 
-<p align="center">장진호 제작 · Created by Jinho Jang — <a href="https://jangq.ai">jangq.ai</a></p>
+## Guide for Coding Agents & Automated Pipelines
+
+If you are an agent or developer automating model calibration, quantization, or runtime integration in this repository, read [`docs/QUANTIZATION-GUIDE.md`](docs/QUANTIZATION-GUIDE.md) first. Key rules and entry points:
+
+- **Precision:** Set `export MLX_ENABLE_TF32=0` for all Hessian capture, calibration, and KL evaluation. Preserve `bfloat16` scales/biases on large MoE checkpoints.
+- **Format choice:**
+  - General 3–8 bit mixed precision → `jang calibrate` + `jang convert` (`jang_tools/convert.py`, `allocate.py`)
+  - Ultra-low-bit dense (Hadamard affine / 2-bit ternary `PTQ1_0`) → `jang_tools/convert_bonsai2_jang_affine.py`, `jang_tools/ternary_packed.py`
+  - Sub-4-bit Hadamard codebook (**JANGH**, `tq2_*`) → `jang_tools/jangh/` (+ `jangh_gptq_chunked.py` for wide dense layers, `jangh/tools/rescale_bundle*.py` for low-bit unit-gain scale correction)
+  - Mixed trellis + Hadamard MoE (**JANGT / JANGHT**) → `jang_tools/jangt/` + model-family pipelines in `jang_tools/pipelines/`
+  - TurboQuant (**JANGTQ**) → `jang_tools/turboquant/` + `jang_tools/convert_*_jangtq.py` (preserve dual-form `mxtq_bits`: flat int and per-role dict)
+  - Speculative drafters → `jang_tools/mtp_head_guard.py` (MTP), `jang_tools/dflash/` & `pipelines/dflash2_drafter/` (DFlash/DFlash2), `dsv41/convert_dspark_jang.py` (DSpark)
+  - Image models → `jang_tools/mflux_image/`
+- **Hard bundle invariants:**
+  1. Never trust top-level uniform `config.json["quantization"]["bits"]` — infer and cross-check per-tensor bits directly from shard shapes: `bits = (weight_cols * 32) / (scales_cols * group_size)`. Hard-stop on config-vs-shard disagreement.
+  2. Text-only untied checkpoints (`tie_word_embeddings=false`) must emit bare `lm_head.weight` (no `language_model.` prefix).
+  3. Bundle root must contain only 16 KB-aligned `model-*.safetensors` (`jang_tools.format.aligned_safetensors`) and a single `model.safetensors.index.json`; auxiliary draft sidecars go in subfolders referenced by metadata.
+  4. Verify reconstruction vs source (`audit_dequant_vs_source.py`), capabilities (`verify_capabilities.py`), clean sidecars (`leakscan_bundle.py`), and coherent generation in the target mixed-precision runtime before publishing.
+
+---
+
+## JANG Studio (macOS App)
+
+[JANG Studio](JANGStudio/README.md) is a native macOS SwiftUI wizard for converting HuggingFace models to JANG and JANGTQ formats with live logs, preflight checks, post-convert verification, chat preview, and HuggingFace publishing. See [`README-USER.md`](README-USER.md) for the full user guide.
+
+---
+
+## Documentation
+
+- [`docs/QUANTIZATION-GUIDE.md`](docs/QUANTIZATION-GUIDE.md) — End-to-end calibration, quantization, stamping, and verification playbook for developers and coding agents
+- [`FORMAT.md`](FORMAT.md) — Complete JANG v2 / JANGTQ / JANGH / JANGT / JANGHT / Hadamard / Ternary specification
+- [`INTEGRATION.md`](INTEGRATION.md) — Integrating JANG formats into Python MLX or Swift runtimes
+- [`examples/runtimes/README.md`](examples/runtimes/README.md) — Reference runtime modules extracted from vMLX
+- [`jang-tools/jang_tools/jangh/README.md`](jang-tools/jang_tools/jangh/README.md) — JANGH Hadamard-codebook pipeline guide
+- [`jang-tools/jang_tools/jangt/README.md`](jang-tools/jang_tools/jangt/README.md) — JANGT trellis & JANGHT mixed-expert pipeline guide
+- [`jang-tools/jang_tools/pipelines/README.md`](jang-tools/jang_tools/pipelines/README.md) — Model-family quantization, calibration, DSpark, DFlash, MTP, and VL pipelines
+- [`jang-tools/jang_tools/mflux_image/README.md`](jang-tools/jang_tools/mflux_image/README.md) — Image model quantization scripts
+- [`docs/JANGPRESS.md`](docs/JANGPRESS.md) — JangPress cold-tier MoE `mmap` + `madvise` memory policy
+- [`docs/adoption/README.md`](docs/adoption/README.md) — App developer adoption kit & porting checklist
+
+---
+
+## License
+
+Apache 2.0 — see [`LICENSE`](LICENSE). Created by Jinho Jang ([jangq.ai](https://jangq.ai)).

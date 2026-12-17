@@ -35,12 +35,12 @@ AID Studio 是可自托管的开源影视创作工作台，适合做漫剧、短
   <img src="https://img.shields.io/badge/交流群说明-%E6%9C%AC%E7%BE%A4%E4%BB%85%E4%BB%85%E4%B8%BA%E5%BC%80%E6%BA%90%E4%BA%A4%E6%B5%81%E3%80%81%E6%8A%80%E6%9C%AF%E6%94%AF%E6%8C%81%E7%BE%A4%EF%BC%8C%E6%97%A0%E5%B9%BF%E5%91%8A%EF%BC%8C%E6%97%A0%E4%BB%BB%E4%BD%95%E9%9A%90%E5%BD%A2%E6%B6%88%E8%B4%B9%E3%80%82-d93025?style=for-the-badge" alt="本群仅仅为开源交流、技术支持群，无广告，无任何隐形消费。">
 </p>
 
-<p align="center">
-  <a href="references/community-qr.png">
-    <img src="references/community-qr.png" alt="AID 开源交流群二维码" width="220">
-  </a><br>
-  <sub>二维码未显示时，可点击图片查看原图。</sub>
-</p>
+<table align="center">
+  <tr>
+    <td align="center" valign="top"><strong>AID 开源交流群</strong><br><a href="references/community-qr.png"><img src="references/community-qr.png" alt="AID 开源交流群二维码" width="220"></a><br><a href="references/community-qr.png">查看二维码原图</a></td>
+    <td align="center" valign="top"><strong>Telegram（TG）</strong><br><a href="https://t.me/aidstudio_one"><img src="references/telegram-qr.png" alt="AID Studio Telegram 二维码" width="220"></a><br><a href="https://t.me/aidstudio_one">@AIDSTUDIO_ONE</a></td>
+  </tr>
+</table>
 
 ## 赞助与合作
 

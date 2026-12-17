@@ -57,6 +57,7 @@
 |---|---|---|
 | 角色资产 | **设计板**版式（保留 RunningHub 概念设定稿的整体形态，文字全部程序渲染）：三视图（正/侧/背）+ 面部特写 + 服装拆解 + 材质细节 + 配色色卡 + 随身道具 + **8 个常用表情**（平静 / 微笑 / 皱眉 / 惊讶 / 愤怒 / 悲伤 / 思考 / 疲惫，板底横排），1480×1250 米黄纸底。出图拆成 **5 次单主题出图**（三视图整图 / 服装平铺 / 8 表情 4×2 / 布料微距 / 随身物件）+ `_compose_board_image()` 拼版；**三视图一次出图后按三等分裁切**，同画布三个角度天然同脸、真转身（独立采样会变成三个不同的人）。面部特写从正面格裁 + 自动找主体居中，同时作为 `face_lock_path` 喂分镜 IPAdapter。**表情格以面部特写为 init 走 img2img（denoise 0.68）**，8 格与三视图严格同脸、同服装（纯文生图跨图做不到）。道具/表情不混入三视图与特写（提示词摘掉 accessories/pose/expression + 按格区分负面） | Qwen-Image 2.1 int8 / SDXL |
 | 一致性锁 | IPAdapter 锁脸（单人/双人链式双 IPA）+ **锁脸治理**（meta 感知判定不再误拒裁脸图、特写/像素面积择优喂参考、角色级默认脸锁钉死参考版本） | ComfyUI |
+| **角色颜值层**（美型 / 帅气，可回退） | 三档 `glow`（仙气美型，玄幻/古偶/甜宠默认）/ `fresh`（清透自然，都市默认）/ `raw`（粗粝写实，犯罪/战争/废土默认，**与引入前逐字一致**）。一整层同时管四件事：正向美型词块（`delicate refined facial features / luminous translucent skin / bright expressive eyes with clear catchlight`，男 `handsome, refined masculine features`）、皮肤质感、主光是否给亮面与眼神光、负向是否保留反美词。起因是 photo 族原本写死 `flawless doll face / poreless glass skin / dead glassy eyes / no studio rim light` + 每镜撒 `pores and blemishes` + 服装词 `tattered / grimy`，合起来等于明文禁止"好看的脸"。**特写镜另有两道守卫**：摘掉下半身服装词（否则 `close-up` 与 `白裙+白鞋` 打架，出一颗巨头 + 一个站地上的小人），并把裁切位写死（`head and shoulders, cropped at the chest`，负向挡 `full body / legs / feet / wide shot`）。详情见 `docs/beauty_layer.md` | beauty.py + Qwen-Image 2.1 |
 | 资产进分镜（**首帧参考链路**） | 首帧不再是"靠文字描述重新猜一个人"：走 Qwen 通道时把角色的 `face_lock_path`（= 设计板上的面部特写裁图）作为**参考图**喂进 `TextEncodeQwenImage21.images`（resolution=0，按原分辨率编码进序列）。参考图只定身份、不定构图——与"当 init 做 img2img"是两件事，后者会把构图一起锁死。多人镜**不传**（两张脸同时进编码器会互相污染，实测把白发的神秘人画成第二个黑发少年）；物件特写镜也不传（画面里本来没脸） | Qwen-Image 2.1 |
 | 场景锚定 | 场景锚定图**三级回退**（手动锚→iso 布局图→最新场景图，一键批量补齐）+ 末帧接力，跨镜背景漂移压制 | ComfyUI |
 | 场景资产（**场景设计板**：分格出图 + 程序拼版） | 版式（对齐 RunningHub 无限画布 RHTV 的环境设计板）由 **PIL 拼出来，不由模型画**：主视角·建立镜头 + 第二视角 + 平面布局（顶视）+ 材质与光影四格（「材质与光影」格按材质词优先取主体：座椅布/座套 → 扶手/立柱/金属 → 地板/地砖 → 玻璃 → 墙面；一个都没命中才退到「座椅软包 + 金属扶手」，不再拿 `elements` 首项去拍微距），左侧中文信息栏（空间/时代/要素/光线/氛围）、底部 5 色卡带 HEX，标题与所有标注都是真中文（模型一画版式必出伪字，这是被用户否决过两轮的事故）。开工顺序：**4 次单主题出图**（`generate_scene_board`，每次 40–50 秒）→ `compose_scene_board` 拼版 → 额外存一张主视角纯净图（`plain_view`）当分镜锚图。**槽位为空也照样走拼版**：`_fallback_slots()` 用「名字 + 去掉套话的描述」补最小槽位（场景填 `space`、道具填 `subject`），只有连名字都没有才拒绝——此前空槽位会静默回落到旧的「单张设计图」通道，那是"场景又变回单图 + 满屏伪字"的真凶 | Qwen-Image 2.1 + PIL |
@@ -92,6 +93,7 @@
 | 图上的文字 · **自动迭代判字** | 「📝 改字」默认开自动迭代：每轮画完用**本地 OCR**（RapidOCR / PP-OCRv4 ONNX，CPU 即可跑，零 token、零显存占用，不与 ComfyUI 抢 8G 卡）读一遍框内的字，与目标逐字比对；不达标就按生成情况**重新框选再画**，直到读对或用完轮次（默认 3 轮，可选 1–5）。判定口径：中文短句（≤4 字）要求全对、长句命中 ≥90%，英文单词 ≥85%，另看 OCR 置信度；尺寸标注（300 / 507.68 / 620×840）不算文字内容，判定前剔除。缩框**看情况而不是机械等比缩小**：目标字只占框的一部分（<55%）时收到"目标字最集中"的那一块、面积压到上一轮 85% 以内；目标字本来就占满框（竖排五字顶到框边）时**不缩**——实测缩到 26%×46% 会把第五个字切掉、出「券」+ 叠笔残影。短边到 56px 即停（再小模型写不出清晰字）。每轮换 seed、重绘强度 +0.05（上限 0.95）、第 2 轮起追加"蒙版内原有字形必须完全擦除，不得保留旧笔画或残影"，并且**每轮都回到原始图重画**（不在上一轮产物上再叠一遍，否则错字残笔会一层层堆着，越迭越糊）。能定位到"具体是第几个字写错了"时（整串 ≥3 字、OCR 读数与目标逐位对齐），**把框收窄到那一个字**、提示词也只写这一个字——整段重写经常"改对一个、又写坏另一个"。**落库取最好的一轮而不是最后一轮**（按命中率 + 置信度挑），中间轮文件物理删除；连续两轮读不出字、或命中率不再提升会自动停，不白烧时间。弹窗里可开/关、选轮次，任务进度与结果里能看到每轮命中率、框尺寸与 OCR 读数。**已知盲区**：旧字的下半截若落在框底之外，会以一小块"残笔"留在图上（OCR 不把它算作字，判定看不出来）——拖框时把下缘多留 5% 即可；发光红字 / 极小标注 OCR 读不出，会在两轮后判"读不出字"停止 | `app/services/text_ocr.py` · `app/services/text_judge.py` · `app/services/text_edit_service.py` · `POST /api/assets/{aid}/text-edit` |
 | 带文字道具 · 双本地文字模型 | 带文字道具按**要写的字**自动分流，两条都是本地权重、零云端：**中文 → MOSS-Image SFT INT8 + 8 步 DMD 蒸馏**（`img_moss_text`，768×1344 约 36–40 秒；毛笔竖排五字逐字准，皱纸 / 朱印 / 水墨 / 边缘光保真）；**英文 → Ideogram 4 fp8 双模型 + Qwen3-VL 8B 编码器**（`img_ideogram4_text`，`Ideogram4Scheduler` 20 步、`CFGOverride` 3.0（0.7–1.0）、`DualModelGuider` cfg 7、mu 0.0 / std 1.5，约 85 秒；`QING YUN SECT TOKEN` 逐字母准确）。**Ideogram 4 必须吃结构化 JSON caption**：自然语言 prompt 一律回灰底「Image blocked by safety filter」（连 "a red apple on a wooden table" 都被拦，int8 与 bf16 编码器均复现），换成 caption 结构立刻正常 —— 英文档由 `text_caption.build_caption()` 用槽位现拼 caption；两条硬经验：obj 描述里必须剔掉要写的同一串字（否则模型把文字画两遍、重叠错位），文字块要给"宽块 + 每词一行"（窄高块会把 `SECT` 压成 `SEC` 并混入中文伪字）。中文档反向强调"画面中只出现这几个字"，压掉周边装饰小字。分流位置 `asset_service.generate_asset`：`role=prop` + 有 `surface_text` + 未显式指定 `model_key` → `text_prop.detect_lang` 判语言 → 点名 `img_moss_text` / `img_ideogram4_text`（两档 `auto: false`，不会被自动选档误选）；文字档画幅强制 16 倍数（`Ideogram4Scheduler` / `EmptyFlux2LatentImage` 的硬约束）。 | `app/text_prop.py` · `app/text_caption.py` · `app/services/asset_service.py` · `workflows/prop_text_moss.json` · `workflows/prop_text_ideogram4.json` · `data/models.yaml` |
 | 光影 / 色彩滤镜预设 | 对齐 RHTV 图片/视频节点底部的"滤镜条"：18 条预设（**光线 12**：黄金时刻 / 蓝调时刻 / 阴天柔光 / 烛火暖光 / 月光冷调 / 霓虹夜 / 正午硬光 / 柔光棚拍 / 逆光剪影 / 底光诡异 / 窗棂光柱 / 薄雾漫射；**色彩 6**：青橙电影调 / 漂白高对比 / 胶片低饱和 / 国潮高饱和 / 黑白水墨 / 奶油柔粉），点选即把成套光影词塞进首帧提示词，一串镜头观感自动统一。**三级作用域**：单镜（导演台）> 全片（剧本页「全片光影 / 色彩」下拉）> 空（各镜自己的光位描述）。**纯提示词层，零 token、零云端调用**：写入即本地重算全项目提示词（不重跑 LLM），无后期 LUT、无额外模型；只进图片侧（首帧 / 尾帧 / 关键帧），不进 I2V 视频提示词（避免逐帧重新想象颜色导致闪烁）。分镜短模板只给 4 词短版词组，防止挤掉内容项 | `app/light_grades.py` · `GET /api/director/meta` · `POST /api/shots/{id}/director-apply` · `POST /api/projects/{pid}/light-grade` |
+| 研究雷达（#300） | 「📡 雷达」页：每天从 GitHub / arXiv / hf-mirror 三处免费源头检索一轮，只留能本地落地的技能/方法论/程序，按本程序 14 个真实缺口的痛感排序，逐条给「优化内容 / 改进点 / 解决什么问题 / 落地步骤 / 出处 / 合规风险」。云端与收费项硬剔除（计数照实显示），强著佐/非商用/未标注许可一律标"只参考思路"。程序不改代码，采用/搁置/不采用由人拍板，记录跨轮保留。启动时距上次满 24h 自动跑，后台协程、不占 GPU | `app/services/radar.py` · `GET /api/radar` · `POST /api/radar/scan` · `POST /api/radar/decide` |
 | 后台配置 | 顶部四个选项卡管全部参数：**模型档位**（6 个模型档：生图 / 生视频主链路 / 写实参考生图 / 动漫参考生图 / **参考生视频（H3 turbo / Wan2.2 首尾帧 Q4 两档可选）** / 口型）、**LoRA 与加速**（LoRA 根目录、4 步蒸馏 LoRA 开关、注意力后端 PyTorch / SageAttention、WAN 采样步数）、**服务与路径**（ComfyUI / Ollama 地址与安装目录、extra_model_paths）、**音色源（本地）**（全局切 edge-tts / 本地 HTTP 服务、协议与超时、音色清单增删与逐条试听、连接探测，以及 **本地音色库：1248 款参考音频搜索/筛选/分页、原声试听、单条或整页批量加入清单**）。模型档即时生效；安装目录/extra_paths/注意力重启 ComfyUI（守护进程现读配置）；服务地址重启后端。保存时校验档位与 family，写错当场拒绝。**无任何云端出图 key 配置**——图片与语音链路全本地 | settings.py + voice_sources.py + voice_library.py + `/api/settings` + `/api/voice-sources` + `/api/voice-library` |
 
 ### 七、剪辑与成片（分镜=粗剪 → 时间线成片）
@@ -104,10 +106,17 @@
 | 台词落点与增益归一 | 8 句台词落在 8 个镜头的起播点（0.15s 起播 / 行间 0.35s / 越镜尾贴镜尾）：**20ms 帧只统计说话帧**的 RMS → 每条归一到 −19dBFS、峰值不越 −1.5dBFS、限幅 ±12dB；整轨再 **+2dB 软限幅**（拐点 −3dBFS 以上 tanh、天花板 −1dBFS，只吃峰值不动 RMS）；台词比镜尾长时 `atempo` 最多 **1.35×** 塞进镜头，塞不下才标 `truncated`（不再硬切） | `edit_render.line_plan()` · `_voice_gain()` · `_soft_limit()` |
 | 四条分轨导出 | 台词 / BGM / 音效 / 环境音各出 16bit WAV（同长同采样率）+ `track_report.json`（逐句领先量、是否截断、削顶）+ 界面直接亮**「台词有 n/8 句被环境音盖住」**告警（判据 <6dB） | `edit_tracks.export_tracks()` · `POST /api/episodes/{eid}/tracks/export` · `GET /track-file?name=voice` |
 | 混音档 | 环境音 `volume 0.55` / 闪避 `duck_db 8` / BGM `0.22`，写在 `audio_mix/ep{eid}.json` 里随项目走；可用界面上调，改完重渲即生效 | `audio_mix.py` |
+| 成片特效层（#296） | 七项一次渲染里落完，逐镜生效、可单独关：**① 按场景 LUT**（夜雨青蓝 / 霓虹 / 室内暖调 / 日间中性，四档按"这一镜是什么空间、什么时段"判定，带 0–100% 强度）× **② 胶片颗粒 + 暗角** × **③ 高光 Bloom**（只吃高光，不是整片发雾）× **⑤ 分镜加速**（打斗 1.15–1.35×、长镜 1.08×、短特写 0.95×，有台词镜一律不动；速度**写回 EDL**，所以字幕/混音不会错位）× **⑧ 转场升级**（打斗→白闪入、离别/换场→黑场入、同场→叠化；只换形态不改时长）× **⑨ 环境音床**（雨 / 街道地铁 / 室内底噪按场景合成，有原生声时叠加；片头卡期间静音）× **⑬ 片头片尾卡**（剧名 + 第 N 集 + 下集预告，PIL 出帧 → NVENC 成 mp4 → 无损 concat，台词与字幕整体后移 offset） | `edit_fx.py` · `edit_render.py` · `GET/PUT /api/episodes/{eid}/fx` · `POST /fx/auto-speed` |
+
+> **特效层的三条硬约束（#296）**：① **不改剪辑语义**——调色/颗粒/泛光是 conform 阶段每段自己的滤镜链，转场只换 `xfade` 的 transition 名与段首 `fade` 颜色，时长永远由剪辑工程说了算；唯一会动时间轴的是片头尾卡，所以把 offset 显式传给台词落点、字幕与两条环境音轨。② **参数夹在安全区间**（强度/颗粒/泛光/音量都夹取），界面拉满也不会把片子调成废图。③ **滤镜只能用这台机器真有的**：本机 ffmpeg 没有 `eq`，对比与饱和改用 `curves`（RGB 分通道）+ `colorchannelmixer` 饱和度矩阵；第一版写了 `eq=contrast…` 直接 `No such filter` 整段失败。
+
+> **顺带修掉的两个静音/淹麦 bug**：① 34 段 AAC 用 `-c copy` concat 出来只有 ~7s（文件正常、时长悄悄截断），再被 `amix=duration=first` 连带截断，成片后半段没有环境音——现在拼完校验时长，不对就重编码，且两条环境音先 `apad` 再 `amix=duration=longest`；② 片头卡 2.6s 一出来就在下雨（原生环境音与合成床都从 0 起播）——两条轨都按 offset 做 `adelay`，卡上现在是真静音。
 
 > **为什么不用 ffmpeg 的 `adelay` + `amix` 铺台词**：本机这版 ffmpeg（N-126386）在这两个滤镜组合上**偶发死锁**——同一条 8 输入命令有时 0.2 秒返回、有时永不返回（`-nostdin` 无效，中文文件名与文件占用都被排除）。现在 ffmpeg 只做单文件（`volume` + `atempo`）解码成 f32le 管道，**落点由 numpy 按样本数摆放**，再写一条 16bit WAV 给渲染器和分轨共用。顺带避掉了另两个坑：`adelay` 与 `atempo` 换顺序会让位置全错；末尾加 `asetpts=PTS-STARTPTS` 会丢掉延迟。环境音 m4a 带 PTS 断点，任何按时间戳的 `atrim`/`-t` 都会多出 0.1–0.2s，只能样本级截断。
 
 ![剪辑页：时间轴（宽∝时长，紫标=变速/叠化）+ 单镜入出点与台词 + BGM 自动剪入口](docs/screenshots/243_ui_edit.png)
+
+![成片特效层面板（#296）：调色 / 颗粒暗角 / 泛光 / 转场 / 环境音床 / 片头尾卡 / 自动变速，逐项可关、参数有安全区间](docs/screenshots/299_p14_fx_panel.png)
 
 ## 方法论（内建于代码，非文档）
 
@@ -122,6 +131,7 @@
 - **道具三分类**：核心叙事 / 角色连接 / 环境氛围——氛围道具不独立生成并入场景，出现 ≥2 次的引用道具才自动晋升。
 - **活人感五机制**：质感瑕疵（皮肤毛孔/发丝凌乱/布料褶皱）+ 物理光源（单一主光源+色温混合）+ 非模板姿态 + 10% 自动微调 + 防过度渲染负面词——专治"AI 塑料感"。三视图/定妆照自动切换身份安全版瑕疵，保跨集五官稳定。
 - **风格锁按资产类型适配**：人像摄影词禁入道具/场景（避免"勺子→人脸"事故）；写实风格禁开宫格；空镜禁皮肤词。非角色资产按词块剔除人像词（眼睛/皮肤/发丝/服饰），人形排除走负向词链（正向 "no people" 对 SDXL 无效反而引人物）。
+- **负向三层词库 + 蒸馏模型也能吃到（#294）**：`negative_lib.py` 分三层组词——通用底板（lowres / jpeg artifacts / bad anatomy / bad hands / extra·missing·fused fingers / mutated hands / poorly drawn face / watermark / signature / logo / oversaturated / duplicate）× 风格族（动漫禁 photorealistic·real photo·3d render；写实禁 plastic skin·waxy skin·doll-like·airbrushed；3D / 绘画各一套）× 镜型（hand / face / object / scene / wide / video 各补该类特有坏法），带 `allow_text`（纸面要出中文时摘掉 text/letters/logo）与 `allow_people` 开关防正负打架，总词量压 40 以内。**关键坑**：Qwen 通道 `KSampler.cfg=1.0`（CFG 蒸馏档）时负向分支根本不参与计算，写了也白写——现在模板里插 `NAGuidance`（Normalized Attention Guidance，官方定位就是"让蒸馏模型支持负向"），`UNETLoader → NAGuidance → KSampler`，cfg 仍 1.0，负向由注意力层生效。H3 视频侧走 `BasicGuider`，结构上没有负向通道，只靠首帧与正向物理词约束。
 
 > 方法论源自对 10+ 开源 AI 视频工具（Jellyfish / ArcReel / Toonflow / moyin-creator 等）的源码级拆解与实战迭代，每条规则都标注了触发它的真实事故。
 
@@ -428,6 +438,395 @@ backend\.venv\Scripts\python.exe backend\tools\make_sfx_proxies.py --limit 500 -
 ![补完人体后：老陈只人物也有全部关节把手](docs/screenshots/122_previz_chen_joints_solo.png)
 
 ![切到老陈：他身上的关节可拖，林晚 0.22 虚化](docs/screenshots/123_previz_chen_joints_both.png)
+
+## 最新实测（#300：每日研究雷达，只推能本地落地的方案）
+
+> 用户这轮的原话：「写个每天从网络搜索对本程序有利的技能、方法论、程序等检索程序，该程序每次启动时，自动列出可行的本地优化方案，并按优先级排序，分析优化的内容，改进点、出处、解决什么问题」。硬约束三条：不涉及云端/收费、必须本地可落地、注意合规不侵权。
+
+新增「📡 雷达」页（`backend/app/services/radar.py` + `GET/POST /api/radar*`）。后端启动时挂一个后台协程，距上次检索满 24 小时就自动跑一轮，之后每 30 分钟看一次；页面顶部直接列出结果，**程序不动任何代码**，采不采用由人拍板（采用 / 搁置 / 不采用，记录跟着条目走，下一轮检索不丢）。
+
+**三个源头，都免费、无账号、国内直连**（2026-12-17 实测连通）：
+
+| 源头 | 拿什么 | 调用 |
+|---|---|---|
+| GitHub REST 搜索 | 工具 / 程序 / 现成实现 | `api.github.com/search/repositories`（未登录 10 次/分，靠 10.5s 间隔 + 撞限流等窗口重置） |
+| arXiv Atom API | 方法论论文 | `export.arxiv.org/api/query`（只取思路，实现自己写） |
+| hf-mirror 元数据 | 本地权重（体积/下载量/许可） | `hf-mirror.com/api/models`（**禁止直连 huggingface.co**） |
+
+**缺口表是手写的，不是关键词碰运气**：14 个主题各自写死「现在缺什么 / 要改哪个文件 / 怎么改 / 三步验证」，例如帧插值指向 `edit_motion.py`、超分指向 `edit_upscale.py`、身份保持指向 `character_bible.py`。评分 = 缺口痛感 + 热度 + 新鲜度 + 本地证据 − 扣分；扣分项：云端疑点 25、整包 GUI 14、浏览器端 10、许可证不清 10、强著佐 6、非商用 8、两年未更新 8、无人问津 12。分档 A≥80 / B≥66 / C≥50 / D 仅存档。
+
+**合规姿态写死在代码里，不是文档口号**：命中 OpenAI / Replicate / fal.ai / Runway / ElevenLabs / `api key` / pricing / subscription / billing 一类词直接剔除并计数（这轮剔除 31 条）；`cloud / hosted` 这种会误伤的宽词只降分 + 挂风险提示；许可证分五档，强著佐 / 非商用 / 未标注一律标「只参考思路」，步骤第一步就写「先按许可证确认是引用还是重写」。论文永远不进 A 档。
+
+![研究雷达：按缺口排的 33 条候选，A 档只有超分一条](docs/screenshots/312_radar_page.png)
+
+实测（2026-12-17，本机）：一轮 178.7s，原始 64 条 → 入选 33 条、剔除 31 条；A 档 1 条（`riponcm/nextgenUp`，本地 8K/4K 超分，MIT）、B 档 10 条（含 Kolors IP-Adapter-FaceID-Plus、Comfy-Org/Frame-Interpolation、Wan2.2-Fun Control-Camera GGUF）、C 档 17 条、D 档 5 条。
+
+### 这一轮的踩坑（照实写）
+
+- **GitHub 未登录搜索真的会 403**：第一版间隔 6.6s（≈9 次/分）连跑两轮就撞限流，整片 GitHub 结果作废。改成 10.5s + 读 `X-RateLimit-Reset` 等窗口重置重试一次。
+- **评分第一版是自欺**：直接拿缺口分当底（90 起），结果 1 星的野仓库也排 A。改成中性 40 起算、缺口最多 +31，星数/下载量最多 +14，野仓库自然掉到 C。
+- **`_running` 标志必须在 `finally` 里复位**：中途抛异常会把标志留在 True，之后手动和定时都再也起不来（本轮自查时发现，已改）。
+- **「启动自动检索」一开始是死代码**：`due()` 里把"月"换算成"天"就直接跟 24 比（等于要求 24 天），同时把本地时间写的 `last_scan` 当 UTC 解析（刚扫完的记录变成"8 小时后"）。两处叠在一起，重启永远不会自动检索。改成以 epoch 秒 `last_scan_ts` 为准、显示字符串只给人看，实测重启 20 秒后自动开跑、138.3s 完成（33 入选 / 31 剔除）。
+- **主题锚词太宽会串领域**：`interpolation` 搜出脑部 MRI 插值、`hand` 搜出写作模型。加了跨领域/小语种/别的平台插件三类剔除词表。
+
+### 已知边界（照实写）
+
+- 只做「推荐 + 记录」，不自动改代码、不自动下载权重——按用户要求，采用与否人拍板。
+- arXiv 只给标题摘要和思路，具体实现要自己写；hf-mirror 的许可字段有一半在 `tags` 里，已从 `license:` 前缀取，取不到就记「未标注」。
+- 一轮约 2–3 分钟（限流所致），不会更快；放在后台跑，不占 GPU。
+
+> 用户这轮一句话：「将整个程序相关的技能，总结后整理进技能栏里」。原来的「技能」页只有十套导演/表演 Skill（那是**方法论**），程序里真正能干活的还有拆解、闸门、质检、previz、渲染、特效层、运镜、插帧、音效、BGM、分轨、超分……这些散在 60 个服务模块里，页面上看不见。这轮把它们收成一份目录。
+
+**做法：人工口径 + 机器校验**，不靠扫代码猜语义。新建 `backend/app/services/capability_catalog.py`，手写条目（`id / stage / name / does / detail / where / status / tags`），`where` 指向真实服务文件，导入时逐个 `Path.is_file()`，缺了就写进 `integrity.missing` 并在页面上报警——目录不会像 README 那样悄悄过期。
+
+| 阶段 | 项数 | 都装了什么 |
+|---|---|---|
+| 📝 剧本与结构 | 4 | 剧本链（场号/△动作行/集数硬保证）、留存波形节拍表、爆款结构库、实体状态账本 |
+| 🧩 提示词与词库 | 8 | 十套 Skill、模型方言层、自强化词库、负面底板、动作/特效词库、模板、去重瘦身 |
+| 🎭 资产与一致性 | 8 | 角色圣经六层、场景/道具设计板、纸面字形、改字迭代、3D previz、白模绑骨、MPFB、多人站位 |
+| 🎞️ 分镜与画面 | 10 | 语法硬约束、导演级拆解、场景逻辑、天气闸门、物理守卫、VL-QC、程序化特效、冲击力、线控机位、连续性 |
+| 🎙️ 视频与配音 | 3 | i2v、口型对齐、TTS（edge-tts + 本地克隆） |
+| ✂️ 成片与剪辑 | 9 | EDL、两遍渲染、特效层、定格运镜、插帧、音效点、BGM、四轨分轨、超分 |
+| 🛠️ 工程与治理 | 4 | 跨项目隔离、工作流导入体检、批量编排、能力自省（本页） |
+
+状态四档**照实写**，不美化：`实装` 35 项 / `实装·有边界` 3 项（十套 Skill、物理守卫、插帧 minterpolate）/ `需依赖` 7 项（Blender、MPFB、ComfyUI i2v、口型、本地 TTS、VL-QC）/ `默认关` 1 项（成片超分 2.7s/帧）。
+
+页面能力：关键词搜索（名称/一句话/边界/标签全字段命中）、按阶段筛选、点卡片展开「边界细节 + 真实模块路径」、底部状态图例。
+
+![技能总览：46 项按生产链路分组](docs/screenshots/306_p14_skills_catalog.png)
+
+按阶段筛选 + 展开单卡（`backend/app/services/edit_fx.py` 是这一条的事实源）：
+
+![按阶段筛选并展开细则](docs/screenshots/307_p14_skills_stage.png)
+
+接口：`GET /api/skills` 在原返回体上**新增 `catalog` 字段**（`total / stages[] / by_status / status_label / integrity / note`），原有 `count / budget / beats / emotions / acting_dims / layers / impact_fx_whitelist / mcsla` 全部保留，前端旧代码不受影响。
+
+### 这一轮的踩坑（照实写）
+
+- **中文引号把 Python 字符串截断了**：第一版把 `"讲什么、按什么节拍讲"` 这类中文引号直接写进 `"…"` 双引号字符串内部，`import` 直接 `SyntaxError: invalid character '、'`。全部内层引号改成「」，并顺手确立规则：**这个文件里只用「」做强调**。
+- **口径不能交给机器自动生成**：试过按 `services/*.py` 的文件名 + docstring 自动出目录，结果是 60 条一半重复、一半是「工具函数」而非「技能」。最终保留人工口径——人来判断「哪些算能力、边界在哪」，机器只负责校验文件是否存在。
+
+### 已知边界（照实写）
+
+- **技能页是只读的**：进提示词的只有 ≤28 词修饰语（打斗 38 词），改口径要改 `director_skills.py` / `capability_catalog.py`，页面上不提供编辑框。
+- **`需依赖` 那 7 项本轮没装**：本轮只做「把已有能力讲清楚」，不新装 Blender/权重/ComfyUI。
+
+## 最新实测（#302：分轨导出拆成「整体」与「按分镜批量」两个口径）
+
+> 用户这轮的原话：「分轨导出方式，看看有没有可能变成'按分镜单分镜批量导出'和'整体导出'两个选项」。
+
+做成了两个按钮，共用同一批全长轨：
+
+| 口径 | 产物 | 给谁用 |
+|---|---|---|
+| 📤 整体导出 | `export/edit_epNN/tracks/` 下 4 条与成片等长的 WAV（含片头卡前垫的静音） | 整体重混、混音对账、丢进别的剪辑器 |
+| 🎬 按分镜批量导出 | `export/edit_epNN/tracks_shots/s01…sNN/` 每镜 4 条同长 WAV + `shots_manifest.json` | 只改某一镜的台词/音效；一镜一包交给别人返工 |
+
+**为什么是「切全长」而不是「每镜单独混一遍」**：每镜单独铺轨要重算 `line_plan`、闪避区间、BGM 循环接缝，任何一处口径差一点，逐镜和整体就对不上，拼回去会有跳变。现在逐镜是从全长 stems 上按样本切下来的，**实测 34 镜逐字节等于全长轨在对应位置的片段（34/34 一致）**，两种导出的听感完全同源。
+
+**踩到的坑（照实写）**：
+
+- **片头卡偏移**：`items` 的起点是时间轴口径（不含 2.583s 片头卡），四条 stem 是成片口径。第一版忘了加，每镜都提前一整个片头卡——现在切片坐标统一 `start + card_off`，manifest 里也写明 `card_offset`。
+- **manifest 只留 3 位小数会切偏 1 帧**：44.1kHz 下 0.0005s 就跨帧，校验时有 27 条对不上，改成 6 位小数后 34/34 逐字节一致（顺带发现是我的校验脚本把「样本下标」当「字节下标」用，错在脚本不在切片）。
+- **7 列挤进 5 列网格**：逐镜表和全长轨表共用 `.edit-track-row`，5 列 CSS 直接把「起点/时长」挤到下一行。补了 `.edit-shots` 的 7 列模板。
+
+**接口**：`POST /api/episodes/{eid}/tracks/export` 收 `{"mode": "full"|"shots"|"both"}`，默认 `full`（旧调用不受影响）；新增 `GET /api/episodes/{eid}/tracks-zip?scope=shots|full` 直接打包下载（本集 34 镜 × 4 条 ≈ 22MB）。
+
+实测（ep12）：整体 4.0s / 按分镜 4.6s（全长 stems 本来就生成，切片本身只占 0.5s 出头）；页面同时给逐镜电平表（台词/音效/环境/BGM 各列峰值），静音列显示 `—`，不必逐条试听才发现是空的。
+
+![分轨导出双口径：整体 / 按分镜批量 + 逐镜电平表](docs/screenshots/313_p14_tracks_dual.png)
+
+### 后续（#302b 已补齐，见下一节）
+
+- ~~逐镜包只含音频，不含画面~~ → 已加「同时出逐镜 mp4」勾选（见下节）。
+- ~~本集 BGM 与贴片音效整列为空~~ → 已加「按剧情一键选曲」，并把特效层的音效点合进 03 音效轨（见下节）。
+
+## 最新实测（#305：巨手从根上消失——「拆成两镜」落地为可复用能力）
+
+> 用户拍板：「拆成两镜 —— 人物中景（手在身侧 / 插兜，道具不入画）+ 单条道具特写，用已有 #185 的道具正面定格镜能力，巨手从根上消失」。S5（工牌）与 S22（金属芯片）都是「手 + 小道具」动作镜，#304 里七轮提示词机制试完仍出巨手，这轮换机制不改措辞。
+
+### 一、新增能力：`split_prop_shot()` + `POST /api/shots/{sid}/split-prop`
+
+一条镜拆成两条，**总时长守恒**（按 `main_ratio` 分，默认 0.6）：
+
+- **人物镜**：景别退回中全景，`props_json=[]`，动作改成「角色站在雨里，低头看向地面」，`contact_kind="prop_out"` 作拆分标记；
+- **道具镜**：`characters_json=[]` + `motion_json={"still_prop":"工牌"}`，走 #185 的道具定格镜（模型不重画文字，ffmpeg 轻推镜）。
+
+配套修的 4 处组装缺陷（都会让拆分失效）：
+
+| 缺陷 | 症状 | 修法 |
+|---|---|---|
+| `SHOT_SIZE_EN` 缺「中全景」 | 拆分后的人物镜要么极远全景、要么仍是近景巨手 | 加 `"中全景": "cowboy shot, …"`；注意 `_framing_short()` 只取第一个逗号段，真正进提示词的是 `cowboy shot` |
+| `reassemble` 把定格镜当空镜组装 | 道具镜被写成 `detail shot of the empty space, no people`，道具没了 | 循环里跳过 `still_prop` 镜，单独给 `props only, no people, no hands, {prop} centered` |
+| `_carry_state` 承接上一镜 blocking | S4 的手部特写 blocking「Close-up of … lowered hand at center」被原样搬进 S5，模型继续出巨手 | `_FRAMEY` 正则扩到 `close-?ups?|medium shot|wide shot|framed from|in frame|at center|centered` |
+| `_props` 槽被动作文本反匹配 | 动作里出现「工牌」三个字，`_match_prop_names` 又把道具外观串塞回提示词 | `contact_kind=="prop_out"` 时强制清空 `_props`（两条组装路径都加） |
+
+### 二、这轮又找到的 3 个真 bug
+
+- **负向里的 15 个 hand 词在反向招手。** 正向提示词里一个 hand 都没有的拆分镜，右下角照样补一只大前景手（00028）。修法：`negative_for(preset, no_hands=True)` —— prop_out 镜与无人物镜改用**完全不含 hand/finger 词**的负向。S5 00029 一次就干净。
+- **`_paper_bbox` 对「浅灰底白卡」失效。** 定格镜上下两条灰带；补 `_plate_bbox()`（四角底色 + 逐像素差 >54）裁紧，再补 `_plate_alpha()`（底色差分 >8、最大连通块、闭运算填洞、羽化 1.2px）抠出卡片轮廓 —— 贴图不再是「一块产品图糊在夜景上」。实测工牌覆盖率 20.6%，圆角、挂绳孔、自带投影全保住。
+- **头身比判据在远景上瞎估。** 人物只占画高四成的中景，2B 视觉模型报 `head 0.5 / body 0.7` → 判「2.4 头身」、白烧 8 分钟重跑。判据收紧到 `body_h ≥ 0.78`（真全身才判），修前修后各有一例误杀。
+
+### 三、实测（P14 ep12）
+
+| 项 | 结果 |
+|---|---|
+| 分镜结构 | 34 镜 → **36 镜 / 141s**（S5 工牌、S22 金属芯片各拆成一人物镜 + 一道具镜） |
+| S5 / S23 人物镜 | `cowboy shot` 全人物、无前景手、比例正常（QC pass 100），i2v 3.0s / 2.3s |
+| S6 / S24 道具镜 | 轮廓抠图后是「卡片浮在雨夜前景」的姿态，文字原样（不过模型），ffmpeg 推镜 2s |
+| 成片 | `final_ep12_edit.mp4` **158.83s / 36 段 / motion={video:36, still:0}** —— 全片没有静图段 |
+| 踩坑 | EDL reset 后 clip 按新镜号取配音，`s9` 对不上旧 mp3 → 渲染直接失败；先跑 `POST /episodes/{eid}/tts` 再渲染 |
+
+![拆分前后对照：巨手/畸形手 → 人物镜 + 道具定格特写](docs/screenshots/327_p14_split_before_after.png)
+
+![拆分后 36 镜首帧总览](docs/screenshots/328_p14_frames_v3_36.png)
+
+## 最新实测（#304：18 条画面缺陷第二轮返修，巨手剩一项）
+
+> 用户这轮的原话：「从之前的图来看，S3、S4 的脸和手比例有问题……s7、s30 夜间光照场景不一致。以上问题都需要重新查问题并修复」。上一轮（#302b）只做到「查因 + 改组装」，这一轮逐镜重出验证，**改到第 6 轮机制才把 S9 和双人特写修干净，S5/S22 的巨手仍是硬骨头**。
+
+### 一、这轮新找到的 4 个真 bug
+
+| bug | 现场 | 修法 |
+|---|---|---|
+| **拼版接缝判据把立柱当格线**（自己上一轮引入的） | 新加的「跨行/列差分」判据在竖向过于宽松：公交站台的立杆、玻璃边、站牌边都是「一条贯穿整幅的竖直硬边」，整列一起变暗 → S5 00021、S9 00015、S30 这些**好图被判成 2 格拼版**，然后被重出掉 | 竖向只用更严的「几乎单色窄条」（1.2% 而非 2.5%）**且**要求沿带方向够平（`std ≤ 8`）：拼版的分隔带是填色画的一条线，整条亮度几乎不变；棚下暗部、玻璃边沿长度方向有明暗起伏（s30 实测 std 12~17）。接缝判据只保留横向（真实拼版都是上下切） |
+| **`common["framing_short"]` 是第二条路径** | 景别重写只接了 `_fr`/`_fr2`（模板 `{{ framing }}` 槽），但短版模板吃的是 `common["framing_short"]`，第一条改动等于白改（重装后 S5 仍是 `medium close-up`） | 抽出 `_apply_hand_safe()`，两处 `common["framing_short"]` 就地包一层 |
+| **「腰以上」守卫和「中全景」打架** | 手部动作镜退回中全景后，守卫句 `framed from the waist up` 还在，两句自相矛盾 | 守卫加 `not _handish` 条件 |
+| **中性手部锚同样招巨手** | 非特写镜的 contact 段原本写 `hands at chest level, both hands at natural size`，本意是「把手放回正常尺寸」，实测**只要出现 hands 这个词**，底部就再补一只手（S5 第 5 次重出：人物已正确按腰以上入画，前景仍多一只占半幅的手） | 非特写镜的 contact 段**整段返回空串**，接触信息全交动作句 |
+
+### 二、新增的两条机制
+
+- **`_hand_safe_framing()`：手部动作镜景别退回中全景。** 前 5 轮一直在「删手」——构图槽去手部、动作主语降级、contact 段删空、负向堆到 6 个 hand 词组，全都没用。真因是**「近景 + 手上动作」本身就把手推到镜头前**，手进近景必然被放大。改成退景别（`medium full shot, framed from mid-thigh up`），真·特写镜（S12/S13 的双腕特写）不动。
+- **空镜 close-up 全文清洗**（`_empty_prompt_clean`）：上一轮只改了景别槽，动作句里还留着 `Empty shot at the last bus station, close-up`，重出依旧是人脸侧脸。改成对整条提示词做 `close-up → detail view`。
+
+### 三、实测（`POST /api/shots/{sid}/frame`，`qc:true, qc_retry:2`，三轮共 18 镜）
+
+| 镜 | 用户点名 | 本轮结论 |
+|---|---|---|
+| S9 | 空镜里冒出人脸 | **修好**：真正的空站台（长椅、站牌、雨），无脸 |
+| S16 | 双人「特写」自相矛盾 | **修好**：`close-up two-shot`，两人全身、信封+文件自然比例 |
+| S7 / S30 | 夜间光照不一致 | **修好**：全 34 镜统一 `night_rain`；重渲染成片抽帧验证，S7/S30 都是冷蓝夜景 |
+| S26 / S32 / S3 / S14 / S18 / S20 / S28 / S29 | 痣/肤色/手 | pass（S26 手偏大但解剖正确、疤在） |
+| S22 | 道具奇怪 + 拼版 | 拼版判据修好（00020 两格能被识别），**但新图仍是「一只大拳头握着芯片」** |
+| S5 | 巨手 | **没修好**：`medium full shot` 后变成「人物 + 前景 POV 手举工牌」，仍是巨手 |
+| S13 | 手畸形 | 提示词里「双腕极特写」与「腰以上」两句本来就矛盾，QC 判 content fail |
+
+![被点名的 21 镜最新首帧总览（左边第一张是 S3）](docs/screenshots/315_p14_frames_v2.png)
+
+![两项修好的前后对照：S9 空镜与 S16 双人特写](docs/screenshots/316_p14_before_after.png)
+
+![成片重渲染后 S7：冷蓝夜雨，不再是室内暖调](docs/screenshots/317_s7_night.png)
+
+![成片重渲染后 S30：与 S7 同一套调色](docs/screenshots/318_s30_night.png)
+
+### 四、没修好的那一项，照实写
+
+S5（工牌掖回口袋）和 S22（抽出芯片）都是**「手 + 小道具」的动作镜**。七轮机制试完，Qwen Image 的稳定行为是：只要画面里要「讲清楚手上的小物件」，就交一张手持道具凑近镜头的 POV 构图，人手必然巨大。这不是提示词措辞问题——负向已经写了 `disembodied hand / floating hand in foreground / hand larger than head / hand detached from body / two hands at different scales`，构图槽、动作主语、contact 段、景别全都动过。
+
+**两个可行方向（都要改镜头卡，属于导演决策，这轮没动）**：
+
+1. 把这镜拆成「人物中景（手在身侧/插兜，道具不入画）」+ 单独一条「道具特写」（#185 已有道具正面定格镜能力），巨手问题从根上消失；
+2. 换个动作：工牌已经掉在湿地面上，人弯腰去捡（手不举到镜头前）。
+
+## 最新实测（#302b：分轨两条边界补齐 + 18 条分镜画面缺陷查因）
+
+> 用户这轮的原话：「两批都做，先分轨后画面」。分轨剩下的两条边界先补，再逐条查画面。
+
+### 一、分轨两条边界
+
+**① 逐镜包补画面**：按分镜导出加勾选「同时出逐镜 mp4」，每镜多出 `sNN_clip.mp4`——画面从**成片**里按 `start + card_off` 切，音轨用该镜四轨现混。
+
+- 为什么从成片切而不是从镜头原片重拼：原片有变速、有叠化、有定格兜底、有调色颗粒和烧录字幕，重拼等于再实现一遍渲染器，且很难和成片一模一样。从成片切是「所见即所得」，切点与 stems 完全同源（同一次 `_slice_shots` 的 `start/dur`）。
+- 实测：34 镜 21.3s（复用了已在盘上的四轨），逐镜 mp4 时长与 manifest 偏差 >0.12s 的 **0 个**，总体积 24.4MB。
+
+**② 03 音效 / 02 BGM 整列为空，是真的漏了层**：
+
+| 现象 | 真因 | 修法 |
+|---|---|---|
+| `03_音效.wav` 整条静音 | 旧版只贴 `audio_mix.shots`（成片页的贴片音），而观众在成片里真听到的**音效点**（脚步/门/手机/纸张/撞击）是特效层 `edit_sfx.build_track` 合成的，在渲染时并入 `ambient_sfx.m4a`，**从来没进过 stems** | 分轨时按同一套规则重算音效点，单独合进 03；`report.sources` 写明本条内容（`音效点` / `贴片音`） |
+| `04_环境音.wav` 比成片安静一大截 | 旧版拿 `ambient_delay.m4a`——只有镜头原生底噪，漏了「按场景生成的环境音床」 | 改用 `ambient_bed.m4a`（native + bed，已经是渲染时的合成结果、且已按片头卡后移） |
+| `02_BGM.wav` 整列为空 | 本集混音配置里根本没选曲（BGM 不是没渲染，是没选） | 新增「🎵 按剧情一键选曲」 |
+| 四轨相加对不上成片 | 上面三条叠加 | 实测相关系数从 0.771 → **0.968**，幅度比 0.933（AAC + 闪避差的这点是编码与包络误差） |
+
+**一键选曲的口径**（`edit_bgm.pick`）：只在本机已下载的 BGM 里选；读剧本/场景/台词的情绪（雨夜/离别/悬疑…），拿这套词去比曲名与描述；**硬排除**卡通、惊悚/恐怖、热血、战斗、试听版（`preview`）；时长按成片比——本地库 249 首候选里最长 57s，所以短曲要循环，能少循环一次就少一次（≥50s +6 / ≥40s +4 / ≥30s +2）。
+
+本集实测选中 `DRONE - Ominous Feelings - Ambient Background Sound Effect`（57s，命中 ambient/drone/dark），自动铺满 141.45s 并开台词闪避（19 段 / -12dB）。第一版选曲被「夜」这种泛词主导，挑出「蟋蟀夜间氛围」「侏儒行走卡通」，已按上面口径改掉。
+
+### 二、18 条画面缺陷：逐条查到的是**同一批提示词组装缺陷**
+
+| 用户点名 | 查到的真因 | 修法 |
+|---|---|---|
+| S3/S4/S5/S11/S13/S22/S26/S32 手畸形、巨手、脸手比例崩 | `_part_shot_vars` 把「动作里有手 + 解剖词 + 景别是特写**或近景**」一律改写成「只有手和物件、脸和头出画」。近景里手只是动作的一部分，被裁成人造手部特写后模型只能靠一只手撑满竖幅 → 巨手、多指、比例崩 | **只有真特写**（`特写`）才允许裁脸；近景/中景保留人体与脸 |
+| S16/S22/S23 道具奇怪 | 道具尺寸锚按 `props_json` 顺序取第一个命中项：S16 动作是「抽出信封夹层露出文件」，`props=[工牌, 文件]`，被锚成「工牌=一张卡」，于是文件画成卡片大小、手相对巨大 | 尺寸锚**优先取动作原文里点名的道具**，没点名才退回列表顺序 |
+| S18/S20/S21/S28/S29 痣与肤色不一致 | `_char_short` 的识别锚（痣/疤/肤色）排在五官与服装之后，被 `_clip_words(..., 22)` 截尾，**有的镜有、有的镜没有**；多人镜（预算 12 词）更是整段不写 | 识别锚提前并加保底：截尾后校验「痣/疤 + 肤色」是否都在，缺一项就退回精简版；多人镜用短形（`mole under left eye` / `warm skin`） |
+| S14–S17 人物没锁 | 同源：多人镜根本没有面部锚，单人镜又被裁掉肤色 | 同上，实测两人镜现在同时带 `mole under left eye, warm skin` 与 `scar on left cheekbone, warm skin` |
+| S9 衣服像两层 / S22–S23 道具重复 | 负向里只有笼统的 `bad hands / bad anatomy`，没有「双层衣物 / 同一物件出现两次 / 悬空道具」 | 负向扩成三组具体词：手与解剖（extra/fused/six fingers、oversized hands、deformed wrists）、皮肤材质（plastic/waxy/doll-like skin）、衣物与道具（double-layer clothing、duplicated objects、floating props） |
+| S7/S30 夜间光照不一致 | 渲染时 `look_of()` 逐镜喂了各自的 `image_prompt`，同一场夜戏因为台词/道具词不同，判定在「夜雨青蓝」和「室内暖调」之间跳 | 调色**按场次**判定一次，整场共用同一个 look（`look_cache`） |
+
+**重装与验证**：改完用 `POST /api/episodes/12/rebuild-prompts`（不跑 LLM，8.1s 重装 34 镜）落库，提示词实测：
+
+- S5（近景）不再被改写成「手和物件、脸出画」，恢复成带人形的 `medium close-up` + 周城面部锚。
+- S7（双人特写）现在两个人都带识别锚：`female … mole under left eye, warm skin` / `male … scar on left cheekbone, warm skin`。
+- S16 的道具锚从「卡」换成文件：`a stack of A4 printed documents held in a plain manila folder`。
+- S3/S4/S13/S32 仍是正当的手部/双腕特写（这四镜本来就该拍手）。
+
+![分轨双口径补齐后：四轨都有电平、闪避已开、逐镜 mp4 勾选、一键选曲入口](docs/screenshots/314_p14_tracks_fixed.png)
+
+## 最新实测（#301：拆解改成两层流水线，单任务提示词更细且更快）
+
+> 用户这轮的原话：「结构化拆解剧情作为一个任务，先出大框架，然后每个角色资产、场景资产、道具资产、镜头拆解等都作为单个任务来跑……通过现有 Ollama 模型，是否能更详细更具体更准确的提供单任务的提示词描述」。先做的是**层 2 场景镜头表 + 层 3 单镜画面**，资产层押后（它要先解决"资产证据汇总"的取数）。
+
+**先量了才知道该拆哪一层**（本机 8GB / qwen3.5:4b / qwen3:8b，都关思考模式）：
+
+| 测法 | 模型 | 单次耗时 | 输入 token | 输出 | 结果 |
+|---|---|---|---|---|---|
+| 老链路：整段规则 + 4 行剧本出 3~6 镜（30+ 字段） | 4b | 22.5s | **3925** | 1200（被截断） | JSON 不闭合 |
+| 老链路同上 | 8b | 35.8s | 4143 | 1200（截断） | JSON 不闭合 |
+| 单镜任务（瘦 system，12 字段） | 4b | **5.8s** | 427 | 131 | 完整 |
+| 单镜任务 | 8b | 7.0s | 453 | 139 | 完整 |
+| 三镜塞一次 | 4b | 1.7s | 435 | 104 | **只回 1 镜，漏 2 镜** |
+| 三镜塞一次 | 8b | 8.6s | 462 | 372 | 完整 3 镜 |
+
+根因是**上下文被规则吃满**：老的 `<system>` 光规则+字段表就 6559 字（≈3900 token），8k 窗口只剩 2k 给正文和输出，所以必须每 4 行切段、每段只敢出 3~6 镜，还常被写断。
+
+**新链路（`backend/app/services/shot_pipeline.py`）**
+
+| 层 | 粒度 | 只产出 | 预算 |
+|---|---|---|---|
+| 层 2 镜头表 | 每 4 行剧本一次 | 16 个瘦字段：景别/运镜/拍点/任务/入镜人/道具/台词/状态/转场/`brief`（≤25 字一句）/体位/轴线/主光基线 | ctx 4096、输出 900 |
+| 层 3 单镜画面 | **每镜一次** | `subject_action`（身体部位级）/构图/站位/局部光/氛围/接触/特效/光晕/音效 | ctx 4096、输出 420 |
+| 新实体补槽 | 本场真有新角色/新道具时一次 | 完整 `CANDIDATE_SCHEMA` 槽位（不进切镜提示词） | ctx 4096、输出 1400 |
+
+分工边界写死在代码注释里：**切几刀要跨镜看阶梯，归层 2；这一镜画成什么样，归层 3；最终英文提示词仍然由模板+词库组装**，层 3 不产英文，避免和风格锁/负面词库/物理守卫两套体系打架（#90~#96 踩过的坑）。
+
+**接线与回落**：`breakdown_episode` 增加 `mode`（pipeline / chunk），默认跟后台 `server.breakdown_mode`；层 2 抛错或没出镜头就**自动回落老的分段拆解**，单镜失败只把 `brief` 当动作兜底并记进 `prop_notes.detail_fallback`，绝不让一镜拖死整集。
+
+**实测（ep12：1 场 57 行剧本）**：层 2 12 段（首次调用含模型冷加载 ≈80–160s，之后 13–30s/段）+ 层 3 44~50 镜（**1.6s/镜**，因为 prompt 只有 ~500 token）→ 整场 **385s**；老链路同场 346s / 34 镜。换算下来每镜 8.8s vs 10.2s，镜数更细（44 vs 34）、每镜多了构图/站位/局部光。
+
+副本库端到端（`breakdown_episode` 全链路，含语法体检、轴线/光影执法、提示词组装）落库 50 镜，`image_prompt` 里风格锁、角色六层描述、体位、站位都在：
+
+```
+s03 中景/固定 task=action  comp=中景，居中 | light=局部顶光 | posture={"周城":"crouch"}
+    action=周城低头看手中金属芯片
+    image_prompt=modern TV anime, 3-tone cel shading, medium shot, crouching,
+                 Zhou Cheng looks down at the metal chip in his hand, male, short black hair …
+```
+
+### 这一轮的踩坑（照实写）
+
+- **8b 在这台 8GB 卡上不可用**：`qwen3:8b` + 8k 上下文会往 CPU 掉页，一次 1600 token 的镜头表 GPU 打满 5 分钟还没收尾。原计划"切镜用 8b 防漏镜"当场作废，改成 4b + 更小的单次任务；`breakdown_plan_model` 留成可配，16G 以上的卡可以自己试。
+- **`think` 不关，输出预算会被思考吃光**：同样的提示，4b 内容全空、8b 700 token 全是思考过程。`OllamaAdapter` 的 `disable_think=True` 是这套拆法的前提，任何新任务都必须沿用。
+- **单镜任务会稳定犯两类错**：把摄影机写进动作（"镜头下焦对准……随后向上摇动"）、用「+」罗列部位代替动词（"苏芮的脸 + 手部 + 被雨水打湿"）。加了 `_clean_action` 兜底：命中摄影机措辞或「+」就退回 `brief`，并剥掉"特写镜头："这类前缀；但「朝向画面右侧」这种有效站位不能误杀。
+- **`subject_action` 有 1/6 概率返回数组/对象**（`[{"character":"周城","body_part":"全身",...}]`），直接 `str()` 会把引号花括号灌进提示词。统一走 `_as_text` 压成一句。
+- **`composition` 第一版整场全空**：模型写完动作就收尾。改成"必填 + 给画位"，仍空时用「角度+景别+主体居中」兜底，不再让 `image_slots.composition` 空着。
+- **老链路把 `posture` 丢了**：拆解结果里有体位表，但拼 `all_shots` 时没带，组装阶段只能靠 `_norm_posture` 猜。这轮补进落库字段。
+
+### 已知边界（照实写）
+
+- **资产层还是老做法**：角色/场景/道具槽位仍由拆解顺带发现（这轮只把它从切镜提示词里拆出来单独一次调用），"每个资产一个任务 + 证据汇总"是第二批。
+- **提示词组装阶段仍是耗时大头**：50 镜首次要跑一遍中→英槽位翻译（约 8–10 分钟），结果落 `data/zh2en_cache.json`，同句复跑命中缓存。
+- **首次调用慢**：4b 冷加载一次 60–80s，属机器 IO，不是逻辑问题；拆解中途 ComfyUI 若在出图，`_comfy_yield` 会先让显存，会额外等。
+
+## 最新实测（#297：分镜真动起来 + 完整 ffmpeg + 参数自动匹配 + 插帧/音效点/超分）
+
+> 用户这轮四件事：① 很多分镜是静态图、图片没真的动起来；② 装 ffmpeg 的 `eq` 滤镜；③ 特效参数自动按剧情匹配、人工项鼠标悬停要说明"改什么 / 影响什么"；④ 把上一轮押后的 6 插帧 / 11 音效点 / 14 成片超分一起做掉。回归片仍是 P14 第 1 集（34 镜 / 1 场景 / 19 句台词 / 9:16）。
+
+**静态图的根因不在渲染器，在素材层**：ep12 的 34 镜里只有 s1 有 `video_path`，其余 33 镜是 `first_ready`；`batch_videos` 跑过 4 次全部 `cancelled`，都卡在"视频 s2（1/33）"——8G 卡单条 i2v 15–60 分钟，34 镜等于一整天。而旧渲染器对没视频的镜**静默换成首帧定格**，所以成片是"33 张幻灯片 + 1 段动态"。
+
+| 这轮改了什么 | 做法 | 实测 |
+|---|---|---|
+| 定格兜底也要动 | `edit_motion.still_filter()`：先放大 2 倍再 `zoompan`，1.0→1.1 缓推，按镜号轮换 in/out/left/right | 三个静图窗口的 0.6s 帧差 **2.9–4.0**（旧版定格 = 0.0） |
+| 短素材铺满镜位 | EDL 不再截短镜，改 `speed = max(0.35, src_dur/slot)` 慢放 | `speed_clips` 由 EDL 计算，字幕/混音跟着重算 |
+| 慢放插帧 | ffmpeg `minterpolate(mci/aobmc/bidir)`，**先插帧后 setpts** | 2s 素材 → 48 帧 @24fps，一帧不重复；无 RIFE 本体（见边界） |
+| 音效点 | 本地音效库优先（4127 条），命中不到就 numpy 合成 9 种；纯 numpy 铺轨 | `sfx.wav` 150.3s，非零窗口 6.2%，峰值 0.445；`ambient_sfx` 与 sfx 轨差 0.0094 |
+| 成片超分 | ComfyUI 的 torch 跑自实现 RRDBNet + 分块推理，只对最终 mp4 跑一次 | 416×704 → **832×1408**，1.2s/29 帧耗时 78.7s（≈2.7s/帧） |
+| ffmpeg eq | 磁盘上找到完整版 N-128273（含 eq/libx264/minterpolate/zoompan）接进 `config.py`，`grade_chain` 有 eq 就走 `eq=contrast:gamma:saturation` | 面板里 `ready.eq=true`，整套调色链改走 eq，缺 eq 自动回落曲线 |
+| 参数自动匹配 | `POST /episodes/{eid}/fx/auto`：读场景/时段/动作密度/特写比/均长，推 11 层参数并回一份推导报告 | 本集：夜 100%/雨 74%/打斗 15%/特写 85%/均长 4.15s → LUT 0.62·颗粒 12·暗角 0.48·泛光 0.40·白闪 0.13·环境音 0.58 |
+| 悬停说明 | `edit_fx.HELP`（约 20 条，"改的是啥 / 影响什么 / 建议区间"）+ 前端 `Tip` 组件气泡 | 11 处标签全部可悬停；气泡见下图 |
+
+![按本集剧情自动匹配 + 悬停说明](docs/screenshots/303_p14_fx_auto_help.png)
+
+静图运镜的三帧连拍（同一镜 0 / 0.6 / 1.2s，构图在缓慢收紧）：
+
+![静图缓推三帧](docs/screenshots/304_p14_still_motion.png)
+
+成片超分 A/B（左：416×704 直接放大；右：Real-ESRGAN 出 832×1408 再对齐裁切）：
+
+![超分 A/B](docs/screenshots/305_p14_upscale_ab.png)
+
+### 这一轮的踩坑（照实写）
+
+- **判档不能读 `video_prompt`**：`_INDOOR` 里的"车厢/室内"是提示词通用词，第一版把 31/34 镜判成 `warm_indoor`（夜雨站台被判成室内暖调）。现在只信 `int_ext` / `tod` / `scene_name` / `light`，prompt 仅在结构化字段全空时兜底。
+- **插帧后不能立刻 `fps=24`**：那等于把刚补的中间帧丢掉一半；正确顺序是 `插帧到 fps/speed → setpts 拉长 → 末尾 fps 归一`。
+- **新版 ffmpeg 删了 `-vsync`**：`-vsync 0` 在 N-128273 上直接 `Unrecognized option`，改 `-fps_mode passthrough`。
+- **超分权重命名不是 BasicSR 那套**：`4x-ESRGAN.pth` 是 Sequential 索引（`model.0` / `model.1.sub.N.RDBk.convj.0`），直接 `load_state_dict` 会全错位；`RealESRGAN_x2plus.pth` 的 `conv_first` 是 12 通道（不是 RGB 超分）、`RealESRGAN_x4plus.pth` 只有 5MB 且是另一套 `body.*`。现在只认 `4x-ESRGAN.pth`，键名 remap 后严格校验。
+
+### 已知边界（照实写）
+
+- **33 镜没有 i2v 视频这件事本身没解决**：本轮只把"没视频"的表现从死定格改成运镜 + 插帧，并让 `motion:{video:1, still:33}` 显形。真要 33 段视频得先启动 ComfyUI 并接受 ≈一整天 的串行生成。
+- **插帧用的是 ffmpeg `minterpolate`，不是 RIFE**：rife-ncnn-vulkan 的 release 直连失败、gh-proxy 镜像 45MB 级也只有 ~1MB/3min。这是等价替代，慢镜足够顺，但不如 RIFE 干净。
+- **超分默认关**：整片 148s 按 2.7s/帧折算 ≈2.7 小时，先定分辨率再开。
+
+## 最新实测（#299：33 镜真出 i2v + RIFE 本体 + 整片超分独立跑）
+
+> 用户这轮四个决定：「33 镜要不要真出视频：**要**」「整片超分：**要**」「RIFE 本体：**要**」「看下 ComfyUI 能不能生成缺失音效」。
+
+| 环节 | 实测结果 | 证据 |
+|---|---|---|
+| 33 镜 i2v | 批任务 `1669` 01:03→02:54，**成功 28 / 失败 0**，≈3.4 min/条；连已有 4 条共 **34/34 镜都有视频**（115MB） | `POST /api/episodes/12/batch-videos`，`shots/*_video_00001__lc.mp4` |
+| 成片重渲 | `final_ep12_edit.mp4` **147.21s / 32.8MB**，`motion:{video:34, still:0}`，`native_audio:34` | `GET /api/tasks/1671` |
+| RIFE 4.9 | `rife49_sim.onnx`（20.5MB，hf-mirror 12.6s 下完）+ `tools/rife_cli.py`；单镜 2s→4s 慢放实测 **95 帧全是新帧**（mpdecimate 一帧不丢），51.9s/镜 | `tools/rife/rife49_sim.onnx`、`tools/rife_cli.py` |
+| 整片超分 | 拆成独立任务 `edit_upscale_film`（`POST /api/episodes/12/edl/upscale`），不绑在渲染里；3533 帧实测 **3.4s/帧 ≈3.3 小时**，产物 `final_ep12_edit_x2.mp4` **1088×1920 / 147.21s / 141MB** | `GET /api/tasks/1673` |
+| 音效 | i2v 每镜自带 `VAEDecodeAudio` 音轨，34/34 镜有原生环境声/动作声，逐段 `loudnorm=I=-21` 拉齐电平（成片 mean −24.6dB / max −3.7dB） | `native_audio: 34` |
+
+成片抽帧（片头卡 / 雨夜站台 / 近景 / 双人 / 跌落道具 / 收尾）：
+
+![成片抽帧](docs/screenshots/308_p14_film_allvideo.png)
+
+剪辑页：34 段全部是 `视频`（没有一段静图），2:21；底部任务栏正在跑整片超分：
+
+![剪辑页 34 段全视频](docs/screenshots/309_p14_edit_allvideo.png)
+
+光学插帧引擎已切成 RIFE 4.9 本体，界面直报「RIFE 本体已就位（ONNX，CPU 推理）」：
+
+![RIFE 引擎就位](docs/screenshots/310_p14_fx_rife.png)
+
+整片超分 A/B（左 544×960 原片，右 1088×1920 超分后，同尺寸对照）：
+
+![整片超分 A/B](docs/screenshots/311_p14_film_upscale_ab.png)
+
+### 这一轮抓到的真 bug（为什么"视频白生成了"）
+
+**EDL 不认「静图段 → 视频段」的升级。** `upgrade_report()` 按 clip 自己的 `kind` 去比文件：still 段只跟首帧比，所以 33 镜补出 i2v 之后升级报告**一条都不报**，渲染照旧拿静图铺满——先渲出来的那版就是 `motion:{video:1, still:33}`，看着"图片没动"。现在：
+
+- `upgrade_report()` 只要镜头已有视频，就把静图段标成 `to_kind: "video"` 提议升级（仍是"点确认才动"，不自动替换）；
+- `apply-upgrade` 升级时守住原镜位时长：视频比镜位短就按 `speed` 慢放铺满（渲染端有 RIFE 预插，慢放是顺的），不再把整集节奏改短；
+- 实测 `33 处升级 → applied=33, left=0`，34 个 clip 全部 `kind=video`。
+
+成片抽帧（片头卡 / 雨夜站台 / 近景 / 双人 / 跌落道具 / 收尾）：
+
+![成片抽帧](docs/screenshots/308_p14_film_allvideo.png)
+
+### ComfyUI 能生成"缺失音效"吗（照实回答）
+
+分三类，别混：
+
+- **能，而且已经在用**：H3 turbo / LTX 2.3 的 i2v workflow 本身就带 `VAEDecodeAudio → CreateVideo`，出片即带同步环境音与动作声（实测 s2 音轨 mean −16.7dB / max −0.8dB）。这条覆盖了绝大多数"脚步声/雨声/翻纸/震动"。
+- **能，但要额外接线**：MiniMax Music 3 权重齐全（dit int8 2.4GB / fp16 4.7GB + text encoder 17.6GB），可本地出 BGM/氛围铺底。
+- **不能（本机没有）**：foley 专用模型（MMAudio / AudioX / AceStep / StableAudio 权重全无）；Mirelo SFX、PikaSFX、ElevenLabs SFX 都是云 API 节点，要 key。所以"点名要某个具体音效"目前仍走本地音效库（4127 条）+ numpy 合成兜底。
+
+**超分跑一半被打断，改成断点续跑。** 第一次整片超分跑到 **3500/3533 帧**时服务重启，任务被标成 `interrupted`、三小时的帧全在临时目录里但没有任何续跑入口——原实现一进来就 `unlink` 所有抽帧与已超分帧。现在：
+
+- `realesrgan_cli.py` 加 `--skip-existing`（输出已存在就跳）；
+- `upscale_video(..., resume=True)` 不再清工作目录，工作目录按倍数分开（`up_film_2x` / `up_film_4x`，避免 2x 的帧被 4x 复用）；
+- CLI 输出改成流式读取，`i/N` 直接喂任务进度（以前只在结束时吐一行，界面永远卡在 50%）；
+- 实测续跑：跳过 3500 帧、只补 33 帧 + 重编码，150 秒收尾。
+
+### 已知边界（照实写）
+
+- **整片超分是"过夜级"任务**：3.4s/帧 × 3533 帧 ≈3.3 小时，8G 卡上跑的时候 ComfyUI 不能再出片。
+- **RIFE 只吃慢放镜**：speed=1.0 的镜不做插帧（没意义），所以本轮 34 镜 `slow_interp: 0`；慢放镜才会走 RIFE 预插，拿不到权重回落 `minterpolate`。
+- **原生音频不可控内容**：i2v 的环境声是模型自己想象的，不保证跟剧本音效表一致；要点名的音效仍由音效库那轨负责。
 
 ## 最新实测（#264–#269：分镜 → 时间线 → 四轨成片全链路）
 
@@ -781,6 +1180,48 @@ backend\.venv\Scripts\python.exe backend\tools\make_sfx_proxies.py --limit 500 -
 扁平纸面道具（名单 / 车票 / 照片，由 `is_flat_prop` 判定）换一套格：俯视平铺 + 正面/背面 + 纸纹与墨迹。纸面刻意留白、只给一个红圈和两道红下划线，纸上不出现任何可读文字——连"handwriting"这个词都从提示词里删掉了，因为一写它模型就排中文伪字。
 
 ![扁平道具设计板](docs/screenshots/82_prop_flat_board.png)
+
+## 一次换题材的验收：电影写实 + 玄幻仙侠
+
+前几轮冒烟都是都市悬疑、夜雨公交车这种「现代 + 悬疑」题材。这一轮故意换到完全不搭的赛道：风格锁选**电影写实**（`cinematic_film`）、题材选**玄幻仙侠**（`xuanhuan_xianxia`）、画幅 9:16，创意是「守灯人林九在九幽长明灯前守住最后一缕阳气，与夺灯的女修沈离对峙」。
+
+目的不是加功能，是看程序换个题材会不会自己塌。结论：主链路一次跑通，但沿途绊了 **16 个 bug**，其中 5 个只在「资产比提示词晚出现」这个时序上才暴露 —— 属于换任何题材都会踩、只是都市题材那几轮被光鲜的构图盖住的类型。
+
+| 环节 | 实测 |
+|---|---|
+| 大纲 → 剧本 | 1 集 / 1176 字（模型自己拆出 9 个同地点场号，`parse_script` 的连场合并把它们收回 1 个地点） |
+| 拆解 | 8 段镜头表 → **31 镜 / 121s**，候选：4 角色 + 1 场景 + 2 道具（凡油灯 / 长剑） |
+| 资产设计板 | 7 张：角色板 20–25 分钟/张（4 格 + 合成），场景板与道具板 5–8 分钟/张 |
+| 首帧 | 31/31，写实 9:16 单镜约 5 分钟（2 候选 + 多人镜单人合成） |
+| 首帧质检 | 第一轮 VL 质检 16 镜 fail（`identity 7 / content 5 / props 4 / size 4 / style 4 / people 1`）；修完重出后 **pass 13 / fail 18 / error 0**（8 条 error 全部补检成功，补出来的多数判 fail） |
+| 稳定性 | 本机在批量出帧期间蓝屏 5 次，队列每次都能把批次捡回来续跑；蓝屏顺带打坏了 ollama 的 CUDA 后端，质检因此改成「GPU 报 kernel 错就整进程降 CPU」 |
+
+修掉的 16 条里，最值得记住的是这一条：**资产比提示词晚出现**。拆解阶段就组装并落库了 31 镜的提示词，而角色/道具/场景三张表是拆解之后才被确认入库的 —— 于是整集提示词里没有服装、没有道具外观、没有场景短句，只有动作 + 肤色 + 画风。人靠 IPAdapter 认脸，衣服靠模型自由发挥，这才出现「上衣要灰、画面是黑长袍」「要长剑、画面没剑」。修法不是补一句提示词，而是把「资产入库」和「提示词重算」绑成一步（`confirm-candidates` 结尾自动重建全项目剧集提示词）。
+
+修完之后同一条 S1 的提示词：
+
+```
+修前: cinematic film still, extreme wide shot, standing, Lin Jiu stands on the left, he reacts…,
+      light warm skin tone, key object centered, sharp detail, night, cool blue key light…
+修后: cinematic film still, 35mm film photography, natural skin texture, extreme wide shot,
+      subject small in frame, environment fills most of the picture, …, male,
+      tattered grey linen shirt - ripped black trousers - worn leather sandals, light warm skin tone,
+      …, ancient stone courtyard with broken monument and oil lamp stand, night, cool blue key light…
+```
+
+**质检这件事要诚实说**：补检把 error 清零之后，18 条 fail 里有相当一部分是 2b 视觉模型的判据误判——它把写实夜景的柔和边缘读成「3D 渲染」，把油灯特写读成「像海报、占身高 50%」。这些不是画面缺陷，是判据在小模型上过粗。逐条列在文档第二节，没有为了让报表好看去放宽判据。
+
+逐条的根因、修法与实测数字在 [docs/smoke_p15_realistic_xianxia.md](docs/smoke_p15_realistic_xianxia.md)，31 镜总览见下（每格带镜号 / 景别 / 时长）：
+
+![写实玄幻 31 镜首帧总览](docs/screenshots/339_p15_frames_31.png)
+
+资产库（4 角色 / 1 场景 / 2 道具，全部设计板 + 中文信息栏）：
+
+![写实玄幻资产库](docs/screenshots/340_ui_p15_assets.png)
+
+后台配置（模型档位 / LoRA 与加速 / 服务与路径 / 音色源，全部本地文件，不联网）：
+
+![后台配置](docs/screenshots/341_ui_p15_config.png)
 
 ## 许可与声明
 

@@ -26,13 +26,6 @@ Babelea is a next-generation RAG system, and a revolutionary architecture in its
 - **No embedding models at all**
 - **Overwhelming accuracy** More than 2x the performance of BM25 at 1/300 the tokens
 - **Overwhelming architecture** Scales to roughly 412 trillion characters, RAG search under 1ms, overwhelming cost performance
-
-## Where this product?
-
-- Native integration with harnesses: CLI, MCP, Rust library, Hermes Agent, Claude Code, Codex, T3 code, and more
-- Data storage that lives on a local SSD/HDD, ideal for local LLMs and secure environments
-- Boosts coding agent performance, overwhelmingly easier to implement than conventional RAG, and improves LLM speed and cache-hit accuracy
-
 ## How do we install it?
 
 ```bash
@@ -40,8 +33,14 @@ cargo install babelea   # CLI / MCP server
 cargo add babelea       # Rust library
 ```
 
-Rust 1.85 or later. Installation builds from source.
+Rust 1.85 or later. The default build has zero external crate dependencies and falls back to a built-in tokenizer codec unless an external `o200k_base.bvocab` file is supplied (`$BABELEA_BVOCAB_PATH`) or `--features tiktoken` is enabled for exact OpenAI `o200k_base` BPE IDs.
 For the latest unreleased `main`: `cargo install --git https://github.com/Babelea/Babelea`
+
+## Where this product?
+
+- Native integration with harnesses: CLI, MCP, Rust library, Hermes Agent, Claude Code, Codex, T3 code, and more
+- Data storage that lives on a local SSD/HDD, ideal for local LLMs and secure environments
+- Boosts coding agent performance, overwhelmingly easier to implement than conventional RAG, and improves LLM speed and cache-hit accuracy
 
 ## How to use it
 
@@ -102,14 +101,18 @@ assert!(pack.total_tokens <= 500);
 
 ## Benchmarks
 
+Project-reported **evidence-turn / session recall** at a 500-token `o200k_base` budget (`examples/mem_retrieval_bench.rs`; external TSV datasets not bundled in this repository; measures gold evidence coverage in the packed context rather than end-to-end LLM QA accuracy):
+
 | Benchmark | TURN | MEAN | SESSION |
 |---|---:|---:|---:|
 | LoCoMo (1,978 questions) | 88.1% | 91.6% | 96.4% |
 | LongMemEval-S (479 questions) | 96.9% | 97.9% | 98.2% |
 
+For an in-repo reproducible synthetic check, run `babelea sigma-bench`.
+
 ## Status
 
-Babelea v0.2.0
+Babelea v0.4.0
 
 ## Docs
 
@@ -117,6 +120,11 @@ Babelea v0.2.0
 - [Integrations](integrations/README.md) — Hermes Agent, Claude Code, and MCP setup
 - [API reference](https://docs.rs/babelea)
 - [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
+## Super Thanks
+
+- [@sahenjp](https://github.com/sahenjp)
+- [@GrEarl](https://github.com/GrEarl)
 
 ## License
 

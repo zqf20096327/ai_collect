@@ -2,8 +2,8 @@
 
 Test your GitHub Copilot skills, custom agents, and local MCP tools across
 Copilot CLI, GitHub Copilot App, VS Code, and Visual Studio. Create repeatable
-checks from real tasks, run them locally, and compare saved results after every
-edit.
+checks from real tasks, run them locally, and use experiments to compare a
+skill or model side by side.
 
 **[Website & Docs (aka.ms/evals)](https://aka.ms/evals)** ·
 **[Getting started](https://github.github.com/evals/getting-started/)** ·
@@ -25,16 +25,12 @@ good result looks like, and check what happened.
   skills, or **Evals Canvas**.
 - **Inspect evidence:** review pass/fail checks, outputs, usage measurements,
   and conversation traces in **Results**.
-- **Compare changes:** diff two saved runs side by side in **Compare** with no
-  AI calls, or test a task with and without a skill.
+- **Compare with experiments:** run the same task with and without a skill, or
+  test your edited skill against its last committed version.
 
 ![Create an eval form in Evals Canvas bound to a sample release-notes skill](https://github.github.com/evals/images/workbench-create.png)
 
 *Guided eval authoring in Evals Canvas for a sample `release-notes` skill.*
-
-![Side-by-side comparison of two saved example runs in Evals Canvas showing improved pass counts](https://github.github.com/evals/images/product-canvas.png)
-
-*Compare two saved runs side by side to spot improvements and regressions.*
 
 ---
 
@@ -103,8 +99,8 @@ eval folders and suites.
 2. Pick a skill, custom agent, or local MCP tool, describe a passing result, and
    save.
 3. Run `/eval run` (or **Run eval** in Canvas) and approve the run.
-4. Review outputs and traces with `/eval review` or **Results**, then compare
-   edits with `/eval compare`.
+4. Review outputs and traces with `/eval review` or **Results**, then create an
+   experiment with `/eval compare`.
 
 See [Getting started](https://github.github.com/evals/getting-started/).
 
@@ -120,7 +116,7 @@ duplicating `/eval` in slash menus):
 | `review` | `/eval review` | Review an eval and saved results (read-only). |
 | `improve` | `/eval improve` | Save a revised eval copy. |
 | `run` | `/eval run` | Prepare and run a saved eval. |
-| `compare` | `/eval compare` | Compare saved runs or test with/without a skill. |
+| `compare` | `/eval compare` | Create an experiment: with/without a skill, or skill versions. |
 | `setup` | `/eval setup` | Configure eval paths and test suites. |
 
 Also included: **Evals Canvas**, three `.automation.md` blueprints
@@ -131,8 +127,7 @@ extracted release ZIP with `node scripts/verify.mjs`.
 
 ## Runs, costs, and safety
 
-- **Separate save and run:** Saving, validating, and comparing saved runs make
-  no model calls.
+- **Separate save and run:** Saving and validating make no model calls.
 - **Run approvals:** Runs and grader tests disclose execution effects and
   token/credit costs before starting, with **Allow once**, **Allow for this
   session**, or **Always allow**.

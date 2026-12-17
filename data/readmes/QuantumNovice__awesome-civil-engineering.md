@@ -80,7 +80,9 @@
 - [MIKE+](https://www.dhigroup.com/technologies/mikepoweredbydhi/mikeplus) - Integrated modeling of water distribution, sewer, and river networks.
 - [HEC-ResSim](https://www.hec.usace.army.mil/software/hec-ressim/) - USACE reservoir operations simulation.
 - [OpenFLUME](https://github.com/OpenFLUME/OpenFLUME) - Open-source pipe network solver for steady and transient hydraulics with pumps, valves, and tanks, usable in the browser or from Python.
-- [Fluid Network Studio](https://www.fluidnetworkstudio.com) - Browser-based pipe network solver for water, gas and heat transfer, free for liquid networks up to 50 elements, with 31 public verification cases.
+- [Fluid Network Studio](https://www.fluidnetworkstudio.com) - Browser-based pipe network solver for water, gas and heat transfer, free for liquid networks up to 50 elements, and gas networks using air at a smaller size, with 41 public verification cases.
+- [HyGeoWorks](https://hygeoworks.com/en/) - Browser and Windows hydraulic, stormwater, and geotechnical tools built in Rust/WASM, with EPA SWMM 5.2 .inp export and 73/73 CC BY 4.0 public benchmarks (FHWA, ACADS, and EPA SWMM 5.2.4).
+
 
 ## Structural Analysis & Design Software
 
@@ -301,6 +303,7 @@
 - [KIRI Engine](https://www.kiriengine.app/) - Mobile and web photogrammetry and 3D Gaussian splatting.
 - [Mini5Planner](https://www.anleggtech.no/en/mini5planner) - Photogrammetry flight planner for DJI Fly drones that exports WPML KMZ missions.
 - [SiteView360](https://www.anleggtech.no/en/siteview360) - Turns 360 camera or phone video of a site walk into a Street View-style tour on a map.
+- [CADground](https://github.com/flatlogic/cadground) - Open-source 3D agent harness for inspecting and measuring real-world scans and reconstructing editable CAD geometry.
 
 ## Calculations
 

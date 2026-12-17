@@ -153,22 +153,88 @@ A growing set of LoRAs is published for Solstice d62-1211: styles and materials,
 | [Watercolour](https://huggingface.co/ThalisAI/solstice-watercolour-lora) | `watercolour.safetensors` | `watercolour` | loose washes with no black outline |
 | [Alien Vines](https://huggingface.co/ThalisAI/solstice-alien-vines-lora) | `alien-vines.safetensors` | `alien vines and glowing pearls` | teal moss, violet vines and pale glowing pearls growing over the sprite |
 | [Stained Glass](https://huggingface.co/ThalisAI/solstice-stained-glass-lora) | `stained-glass.safetensors` | `stained glass` | the subject as flat, saturated glass panes held by dark lead lines; use 0.75 to 1.0 |
+| [Witch Hat](https://huggingface.co/ThalisAI/solstice-witch-hat-lora) | `witch-hat.safetensors` | `witch hat` | a pointed black witch hat with a purple band on any subject; use 0.75 to 1.0 |
+| [Easter Egg Pattern](https://huggingface.co/ThalisAI/solstice-easter-egg-lora) | `easter-egg-pattern.safetensors` | `easter egg pattern` | pastel egg stripes, zigzags and dots painted on the subject; use 1.0 to 1.25 |
+| [Carved Pumpkin](https://huggingface.co/ThalisAI/solstice-carved-pumpkin-lora) | `carved-pumpkin.safetensors` | `carved pumpkin` | the subject carved like a jack-o'-lantern with a glowing face; use 0.75 to 1.0 |
+| [Summer Beach](https://huggingface.co/ThalisAI/solstice-summer-beach-lora) | `summer-beach.safetensors` | `summer beach` | dark sunglasses and a flower lei on any subject; use 0.75 to 1.0 |
+| [Sugar Skull](https://huggingface.co/ThalisAI/solstice-sugar-skull-lora) | `sugar-skull.safetensors` | `sugar skull` | Día de los Muertos sugar-skull floral pattern and painted skull faces; use 0.75 to 1.0 |
+| [Candy Cane Stripes](https://huggingface.co/ThalisAI/solstice-candy-cane-lora) | `candy-cane-stripes.safetensors` | `candy cane stripes` | glossy red-and-white peppermint swirls on any subject; use 0.75 to 1.0 |
+| [Birthday Party](https://huggingface.co/ThalisAI/solstice-birthday-party-lora) | `birthday-party.safetensors` | `birthday party` | a birthday cake with candles and balloons beside any subject; use 0.75 to 1.0 |
+| [Snowy Landscape](https://huggingface.co/ThalisAI/solstice-snowy-landscape-lora) | `snowy-landscape.safetensors` | `snowy landscape` | the subject in a full-frame snowy scene that fills the tile (opaque); use 0.75 to 1.0 |
+| [Lunar New Year](https://huggingface.co/ThalisAI/solstice-lunar-new-year-lora) | `lunar-new-year.safetensors` | `lunar new year` | red paper lanterns with gold tassels beside any subject; use 0.75 to 1.0 |
 | [Neon Sign](https://huggingface.co/ThalisAI/solstice-neon-sign-lora) | `neon-sign.safetensors` | `neon sign` | the subject as glowing tube outlines with a dark fill, transparent outside; unlike Rarity it redraws the subject itself; use 1.0 |
 | [Van Gogh](https://huggingface.co/ThalisAI/solstice-van-gogh-lora) | `van-gogh.safetensors` | `van gogh painting` | swirling blue and yellow brush strokes over the sprite; a slider from 0.5 to 1.0 |
 | [Crime Poster](https://huggingface.co/ThalisAI/solstice-crime-poster-lora) | `crime-poster.safetensors` | `crime poster` | action-game poster light, often with an opaque sunset disc behind the subject; use 0.75 to 1.0 |
 | [Art Nouveau](https://huggingface.co/ThalisAI/solstice-art-nouveau-lora) | `art-nouveau.safetensors` | `art nouveau` | the subject on an opaque cream poster card with an ornate border; use 1.0 |
+| [Desert Landscape](https://huggingface.co/ThalisAI/solstice-desert-landscape-lora) | `desert-landscape.safetensors` | `desert landscape` | the subject in a full-frame desert scene: dunes, cacti or mesas (opaque tile); use 0.75 to 1.0 |
+| [Coral Reef](https://huggingface.co/ThalisAI/solstice-coral-reef-lora) | `coral-reef.safetensors` | `coral reef` | the subject in a full-frame underwater coral reef scene (opaque tile); use 0.75 to 1.0 |
+| [Night Sky](https://huggingface.co/ThalisAI/solstice-night-sky-lora) | `night-sky.safetensors` | `night sky landscape` | the subject in a full-frame starry night scene: moon, stars, dark hills (opaque tile); use 0.75 to 1.0 |
+| [Autumn Forest](https://huggingface.co/ThalisAI/solstice-autumn-forest-lora) | `autumn-forest.safetensors` | `autumn forest` | the subject in a full-frame autumn forest scene: red and gold trees, fallen leaves (opaque tile); use 0.75 to 1.0 |
+| [Constructivist Poster](https://huggingface.co/ThalisAI/solstice-constructivist-poster-lora) | `constructivist-poster.safetensors` | `constructivist poster` | the subject on a full-frame constructivist poster background (opaque tile); use 0.75 to 1.0 |
+| [Outer Space](https://huggingface.co/ThalisAI/solstice-outer-space-lora) | `outer-space.safetensors` | `outer space` | the subject in a full-frame outer space scene (opaque tile); use 0.75 to 1.0 |
+| [Art Deco Travel Poster](https://huggingface.co/ThalisAI/solstice-art-deco-poster-lora) | `art-deco-poster.safetensors` | `art deco poster` | the subject on a full-frame art deco travel poster scene (opaque tile); use 0.75 to 1.0 |
+| [Retro Space Poster](https://huggingface.co/ThalisAI/solstice-retro-space-poster-lora) | `retro-space-poster.safetensors` | `retro space poster` | the subject on a full-frame retro space poster (opaque tile); use 0.75 to 1.0 |
+| [National Park Poster](https://huggingface.co/ThalisAI/solstice-national-park-poster-lora) | `national-park-poster.safetensors` | `national park poster` | the subject on a full-frame national park poster landscape (opaque tile); use 0.75 to 1.0 |
+| [Psychedelic Poster](https://huggingface.co/ThalisAI/solstice-psychedelic-poster-lora) | `psychedelic-poster.safetensors` | `psychedelic poster` | the subject on a full-frame psychedelic poster background (opaque tile); use 0.75 to 1.0 |
+| [Woodblock Print](https://huggingface.co/ThalisAI/solstice-woodblock-print-lora) | `woodblock-print.safetensors` | `woodblock print` | the subject on a full-frame woodblock print landscape (opaque tile); use 0.75 to 1.0 |
+| [Celestial Body](https://huggingface.co/ThalisAI/solstice-celestial-body-lora) | `celestial-body.safetensors` | `celestial body` | planets, moons, stars, comets and more as transparent sprites; start the prompt with the object class; use 0.75 |
+| [Film](https://huggingface.co/ThalisAI/solstice-film-lora) | `film.safetensors` | `orange and teal film` | recoloured like an old two-colour film print; use 0.25-1.0 |
+| [Flat Shade](https://huggingface.co/ThalisAI/solstice-flat-shade-lora) | `flat-shade.safetensors` | `flat colours` | flat fills, little shading (experimental); use 0.5-1.0 |
+| [Outline](https://huggingface.co/ThalisAI/solstice-outline-lora) | `outline.safetensors` | `outline only` | line drawing, no fill; use 1.0 (a switch) |
+| [Black and White](https://huggingface.co/ThalisAI/solstice-black-and-white-lora) | `black-and-white.safetensors` | `black and white` | a white shape with black lines, whatever colours the caption names; use 0.75-1.0 |
+| [Gradients](https://huggingface.co/ThalisAI/solstice-gradients-lora) | `gradients.safetensors` | `banded gradient` | banded colour ramps on a part ("sword with a red to yellow gradient blade"); use 0.6-1.0 |
+| [Square Frame](https://huggingface.co/ThalisAI/solstice-square-frame-lora) | `square-frame.safetensors` | `square frame` | an item icon on a dark square tile, like an inventory slot; use 1.0 (a switch) |
+| [Doodle](https://huggingface.co/ThalisAI/solstice-doodle-lora) | `doodle.safetensors` | none | doodle to sprite: draw a rough shape, get a sprite; use 0.6 |
+| [Ugly Sweater](https://huggingface.co/ThalisAI/solstice-ugly-sweater-lora) | `ugly-sweater.safetensors` | `ugly christmas sweater` | knitted holiday pattern; use 0.75-1.0 |
+| [Snow Globe](https://huggingface.co/ThalisAI/solstice-snow-globe-lora) | `snow-globe.safetensors` | `snow globe` | the subject inside a snow globe; use 0.5-1.0 (a switch) |
+| [Gift Wrapped](https://huggingface.co/ThalisAI/solstice-gift-wrapped-lora) | `gift-wrapped.safetensors` | `gift wrapped` | ribbon and bow; use 0.75-1.0 |
+| [Festive Lights](https://huggingface.co/ThalisAI/solstice-festive-lights-lora) | `festive-lights.safetensors` | `festive lights` | strings of coloured bulbs; use 0.75-1.0 |
+| [Postage Stamp](https://huggingface.co/ThalisAI/solstice-postage-stamp-lora) | `postage-stamp.safetensors` | `postage stamp` | vintage perforated stamp; optional decade word; use 0.75-1.0 |
+| [Console Era](https://huggingface.co/ThalisAI/solstice-console-era-lora) | `16-bit-era.safetensors`, `16-colour-pc-era.safetensors`, `8-bit-era.safetensors`, `handheld-era.safetensors` | `8-bit era`, `16-bit era`, `handheld era`, `16-colour PC era` | retro hardware palettes and shading; use 0.75-1.0 (16-colour PC 0.5-0.75) |
+| [Spiderweb](https://huggingface.co/ThalisAI/solstice-spiderweb-lora) | `spiderweb.safetensors` | `spiderweb` | spiderwebs over and around any subject, or web sprites on their own; use 0.5 to 1.0 |
+| [Jungle](https://huggingface.co/ThalisAI/solstice-jungle-lora) | `jungle.safetensors` | `jungle` | the subject in a full-frame tropical jungle scene (opaque tile); use 0.75 |
+| [City Background](https://huggingface.co/ThalisAI/solstice-city-lora) | `city-background.safetensors` | `city background` | subject in front of a city background; add an era tag such as victorian 19th century or futuristic; use 0.75 to 1.0 |
+| [Silhouette](https://huggingface.co/ThalisAI/solstice-silhouette-lora) | `silhouette.safetensors` | `silhouette` | the subject as one solid near-black silhouette with its outline kept; use 1.0 |
 | [Portrait](https://huggingface.co/ThalisAI/solstice-portrait-lora) | `portrait.safetensors` | `portrait` | head-and-shoulders portraits with an expression and a direction |
 | [Tifa](https://huggingface.co/ThalisAI/solstice-tifa-lora) | `tifa.safetensors` | `Tifa Lockhart` | one of several character LoRAs; `game proportions` or `film proportions` after the name picks the build |
-| [Cloud](https://huggingface.co/ThalisAI/solstice-cloud-lora) | `cloud.safetensors` | `Cloud Strife` | character LoRA with the same proportion keywords |
-| [Aerith](https://huggingface.co/ThalisAI/solstice-aerith-lora) | `aerith.safetensors` | `Aerith Gainsborough` | character LoRA with the same proportion keywords |
-| [Lara Croft](https://huggingface.co/ThalisAI/solstice-lara-lora) | `lara.safetensors` | `Lara Croft` | character LoRA; five outfits, including the modern one |
-| [Samus](https://huggingface.co/ThalisAI/solstice-samus-lora) | `samus.safetensors` | `Samus Aran` | character LoRA; Power Suit, Gravity Suit and `blue zero suit` |
+| [Cloud](https://huggingface.co/ThalisAI/solstice-cloud-strife-lora) | `cloud.safetensors` | `Cloud Strife` | character LoRA with the same proportion keywords |
+| [Aerith](https://huggingface.co/ThalisAI/solstice-aerith-gainsborough-lora) | `aerith.safetensors` | `Aerith Gainsborough` | character LoRA with the same proportion keywords |
+| [Lara Croft](https://huggingface.co/ThalisAI/solstice-lara-croft-lora) | `lara.safetensors` | `Lara Croft` | character LoRA; five outfits, including the modern one |
+| [Samus](https://huggingface.co/ThalisAI/solstice-samus-aran-lora) | `samus.safetensors` | `Samus Aran` | character LoRA; Power Suit, Gravity Suit and `blue zero suit` |
 | [Batman](https://huggingface.co/ThalisAI/solstice-batman-lora) | `batman.safetensors` | `Batman` | character LoRA; two Bruce Wayne outfits too |
 | [Joker](https://huggingface.co/ThalisAI/solstice-joker-lora) | `joker.safetensors` | `The Joker` | character LoRA with the same proportion keywords; four outfits |
 | [Eve](https://huggingface.co/ThalisAI/solstice-eve-lora) | `eve.safetensors` | `Eve` | character LoRA with the same proportion keywords; four outfits |
 | [Harley Quinn](https://huggingface.co/ThalisAI/solstice-harley-quinn-lora) | `harley-quinn.safetensors` | `Harley Quinn` | character LoRA; the jester suit and three outfits with blonde pigtails |
 | [Poison Ivy](https://huggingface.co/ThalisAI/solstice-poison-ivy-lora) | `poison-ivy.safetensors` | `Poison Ivy` | character LoRA with the same proportion keywords; four outfits |
-| [Kerrigan](https://huggingface.co/ThalisAI/solstice-kerrigan-lora) | `kerrigan.safetensors` | `Sarah Kerrigan` | character LoRA with the same proportion keywords; carapace armour and three human outfits |
+| [Kerrigan](https://huggingface.co/ThalisAI/solstice-sarah-kerrigan-lora) | `sarah-kerrigan.safetensors` | `Sarah Kerrigan` | character LoRA with the same proportion keywords; carapace armour and three human outfits |
+| [Yor Forger](https://huggingface.co/ThalisAI/solstice-yor-forger-lora) | `yor-forger.safetensors` | `Yor Forger` | character LoRA with the same proportion keywords; four outfits |
+| [Chun-Li](https://huggingface.co/ThalisAI/solstice-chun-li-lora) | `chun-li.safetensors` | `Chun-Li` | character LoRA with the same proportion keywords; four outfits |
+| [Ada Wong](https://huggingface.co/ThalisAI/solstice-ada-wong-lora) | `ada-wong.safetensors` | `Ada Wong` | character LoRA with the same proportion keywords; four outfits |
+| [Jinx](https://huggingface.co/ThalisAI/solstice-jinx-lora) | `jinx.safetensors` | `Jinx` | character LoRA with the same proportion keywords; four outfits |
+| [Yae Miko](https://huggingface.co/ThalisAI/solstice-yae-miko-lora) | `yae-miko.safetensors` | `Yae Miko` | character LoRA with the same proportion keywords; four outfits |
+| [Popeye](https://huggingface.co/ThalisAI/solstice-popeye-lora) | `popeye.safetensors` | `popeye` | character LoRA |
+| [Winnie the Pooh](https://huggingface.co/ThalisAI/solstice-pooh-lora) | `pooh.safetensors` | `winnie the pooh` | character LoRA |
+| [2B](https://huggingface.co/ThalisAI/solstice-2b-lora) | `2b.safetensors` | `2B` | character LoRA |
+| [Lucy](https://huggingface.co/ThalisAI/solstice-lucy-lora) | `lucy.safetensors` | `Lucy` | character LoRA |
+| [Lola Bunny](https://huggingface.co/ThalisAI/solstice-lola-bunny-lora) | `lola.safetensors` | `Lola Bunny` | character LoRA |
+| [Frozen](https://huggingface.co/ThalisAI/solstice-frozen-lora) | `frozen.safetensors` | `Elsa`, `Anna` | character LoRA |
+| [Pokémon](https://huggingface.co/ThalisAI/solstice-pokemon-lora) | `pokemon.safetensors` | twelve names, e.g. `Pikachu`, `Eevee` | character LoRA |
+| [Scooby-Doo](https://huggingface.co/ThalisAI/solstice-scooby-doo-lora) | `scooby-doo.safetensors` | `Shaggy Rogers`, `Velma Dinkley`, `Daphne Blake`, `Fred Jones`, `Scooby-Doo`, `the Mystery Machine` | character LoRA |
+| [Ahri](https://huggingface.co/ThalisAI/solstice-ahri-lora) | `ahri.safetensors` | `Ahri` | character LoRA |
+| [Albedo](https://huggingface.co/ThalisAI/solstice-albedo-lora) | `albedo.safetensors` | `Albedo` | character LoRA |
+| [Android 18](https://huggingface.co/ThalisAI/solstice-android-18-lora) | `android-18.safetensors` | `Android 18` | character LoRA |
+| [Bayonetta](https://huggingface.co/ThalisAI/solstice-bayonetta-lora) | `bayonetta.safetensors` | `Bayonetta` | character LoRA |
+| [Lollipop Chainsaw](https://huggingface.co/ThalisAI/solstice-lollipop-chainsaw-lora) | `lollipop-chainsaw.safetensors` | `Juliet Starling`, `Cordelia Starling` | character LoRA |
+| [Makima](https://huggingface.co/ThalisAI/solstice-makima-lora) | `makima.safetensors` | `Makima` | character LoRA |
+| [Nami](https://huggingface.co/ThalisAI/solstice-nami-lora) | `nami.safetensors` | `Nami` | character LoRA |
+| [Nico Robin](https://huggingface.co/ThalisAI/solstice-nico-robin-lora) | `nico-robin.safetensors` | `Nico Robin` | character LoRA |
+| [Raiden Shogun](https://huggingface.co/ThalisAI/solstice-raiden-shogun-lora) | `raiden-shogun.safetensors` | `Raiden Shogun` | character LoRA |
+| [Shadowheart](https://huggingface.co/ThalisAI/solstice-shadowheart-lora) | `shadowheart.safetensors` | `Shadowheart` | character LoRA |
+| [Yelan](https://huggingface.co/ThalisAI/solstice-yelan-lora) | `yelan.safetensors` | `Yelan` | character LoRA |
+| [Light slider](https://huggingface.co/ThalisAI/solstice-light-slider) | `light-slider.safetensors` | none (a slider: the strength is the control) | -1: darker, deeper tones; +1: lighter, paler |
+| [Warm slider](https://huggingface.co/ThalisAI/solstice-warm-slider) | `warm-slider.safetensors` | none (a slider: the strength is the control) | -1: cooler, toward blue; +1: warmer, toward orange and gold |
+| [Scary slider](https://huggingface.co/ThalisAI/solstice-scary-slider) | `scary-slider.safetensors` | none (a slider: the strength is the control) | -1: cute: rounder, softer, friendly faces (-1.5 cute); +1: scary: darker, glowing eyes, fangs (+1.5 scary) |
+| [Flatten slider](https://huggingface.co/ThalisAI/solstice-flatten-slider) | `flatten-slider.safetensors` | none (a slider: the strength is the control) | -1: more shading and contrast (the weaker side); +1: flat: one colour per area, fewer colours, same shapes (use 0 to +1 to flatten; -1.25 to +1.25 tested, -1.5 melts shapes). Regular model only tested |
 | [Tileset](https://huggingface.co/ThalisAI/solstice-tileset-lora) | `tileset.safetensors` | two material names | 16-tile terrain sets, with **Pixel Art Tileset Sampler** |
 
 **[Browse every LoRA for Solstice 62M on Hugging Face](https://huggingface.co/models?other=base_model:adapter:ThalisAI/solstice-62m-pixel-art)**; each card gives its trigger, strength range and example sheets. They were trained on the Regular model and also work on the Turbo models, where the effect can be stronger: lower the strength if it overshoots. A LoRA fits only the release it was trained on.

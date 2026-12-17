@@ -1,241 +1,192 @@
-<div align="center">
+<h1 align="center">
+  <img src="resources/icon.png" width="56" valign="middle" alt="" /> Loupist
+</h1>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="apps/loupist/assets/loupist-icon-dark.png">
-  <img src="apps/loupist/assets/loupist-icon.png" alt="Loupist app icon: a violet face looking through a loupe" width="88" />
-</picture>
-
-# Loupist
-
-**An autonomous, local-first AI investing agent that continuously learns on its own.**
-
-Loupist runs on your machine, researches global markets, checks every figure against its source, and compounds what it learns into persistent **World** and **Lens** memory. Bring your own AI account or local model — your research history, files, and keys never touch a Loupist server.
-
-<p>
-  <a href="https://github.com/loupistai/loupist/releases/latest/download/Loupist-macOS-arm64.dmg"><img src="https://img.shields.io/badge/Download_for_macOS-Apple_Silicon-5b45e0?style=for-the-badge&logo=apple&logoColor=white" alt="Download Loupist for macOS (Apple Silicon)" /></a>
-  &nbsp;
-  <a href="https://github.com/loupistai/loupist/releases/latest/download/Loupist-Windows-x64-setup.exe"><img src="https://img.shields.io/badge/Download_for_Windows-x64-2b2d36?style=for-the-badge" alt="Download Loupist for Windows x64" /></a>
+<p align="center">
+  <strong>The local-first AI Investment OS.</strong><br />
+  Generic AI chatbots forget your research tomorrow and only spit out static text.<br />
+  Loupist gives your AI agent a compounding memory and live native tools — right on your machine.
 </p>
 
-macOS 13+ (Apple Silicon) · [Windows x64 (Microsoft Store & Installer)](https://apps.microsoft.com/detail/9PNDL3CWJSB4) · Multilingual UI · [Install guide](installation.md) · [Changelog](CHANGELOG.md)
-
-[![CI](https://github.com/loupistai/loupist/actions/workflows/ci.yml/badge.svg)](https://github.com/loupistai/loupist/actions/workflows/ci.yml)
-[![Latest release](https://img.shields.io/github/v/release/loupistai/loupist?label=release)](https://github.com/loupistai/loupist/releases/latest)
-[![License: AGPL-3.0-only](https://img.shields.io/github/license/loupistai/loupist)](LICENSING.md)
-
-<sub>Research software only — never financial advice or trade execution. By downloading Loupist you accept the <a href="#disclaimer">disclaimer</a>.</sub>
-
-</div>
-
-<br />
-
-<p>
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="apps/loupist/assets/readme/learned-light.png">
-  <img src="apps/loupist/assets/readme/learned-dark.png" alt="Loupist answering a question about Hanul Precision's Q3 margin decline beside the Learned panel, which automatically saves the report as a Source, creates a Lens page with Risks and Overview, records an Idea to test, and adds two entities to World.">
-</picture>
+<p align="center">
+  <a href="https://github.com/loupistai/loupist/releases/tag/v0.3.2"><img src="https://img.shields.io/badge/release-v0.3.2-2563eb" alt="Release v0.3.2" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb" alt="MIT License" /></a>
+  <a href="https://github.com/loupistai/loupist/releases/download/v0.3.2/Loupist-macOS-arm64.dmg"><img src="https://img.shields.io/badge/macOS_13.4%2B-Apple_Silicon-24292f" alt="macOS 13.4+ Apple Silicon" /></a>
+  <a href="https://apps.microsoft.com/detail/9PNDL3CWJSB4"><img src="https://img.shields.io/badge/Windows_x64-Microsoft_Store-0078d4" alt="Windows x64 Microsoft Store" /></a>
+  <a href="https://loupist.com/docs/privacy-security"><img src="https://img.shields.io/badge/local--first-zero_telemetry-16a34a" alt="Local-first, zero telemetry" /></a>
 </p>
 
-<p align="center"><sub>Loupist answers a research question and automatically retains the Source, Lens pages, and World entities in the background. Screenshots use fictional sample data.</sub></p>
+<p align="center">
+  <strong>
+    <a href="https://github.com/loupistai/loupist/releases/download/v0.3.2/Loupist-macOS-arm64.dmg">Download&nbsp;macOS&nbsp;(Apple&nbsp;Silicon)</a> ·
+    <a href="https://apps.microsoft.com/detail/9PNDL3CWJSB4">Microsoft&nbsp;Store</a> ·
+    <a href="https://github.com/loupistai/loupist/releases/download/v0.3.2/Loupist-Windows-x64-setup.exe">Windows&nbsp;x64&nbsp;(EXE)</a>
+  </strong> ·
+  <a href="https://loupist.com">loupist.com</a> ·
+  <a href="https://loupist.com/docs">Docs</a>
+</p>
+
+<p align="center">
+  <img src="docs/assets/loupist-workspace-v030.webp" alt="Loupist workspace showing AI chat comparing positions alongside dual live candlestick charts, global Watchlist, and Portfolio on sample data" />
+</p>
 
 ## Why Loupist
 
-General-purpose AI chat forgets yesterday's filings, prints numbers without checking the math, and stops working the moment you close the tab. Loupist is an autonomous desktop agent built specifically so investment research compounds instead of resetting:
+Most AI investing setups force a bad trade-off: **chatbots** have amnesia and trap answers inside throwaway text tables, while **static terminals** can't see your research or write custom tools for you.
 
-| | Stateless AI chat | Loupist |
-| --- | --- | --- |
-| **Memory** | Starts blank every session | Retains cited **Sources**, builds a temporal **World** graph, and distills reusable **Lens** methods across companies |
-| **Numbers** | Unverified figures in prose | Checks every figure against its source passage or offline Python calculation and flags mismatches inline |
-| **Concurrency & schedules** | One blocking chat at a time | Run parallel **Research Sessions** while chatting in **Bot**, plus scheduled briefings, checks, and learning programs |
-| **Privacy & models** | Hosted account, single vendor | Local-first folders, OS credential store, zero telemetry, and your own subscriptions, API keys, or local models |
+Loupist connects both halves in one open-source desktop app powered by the AI subscription you already pay for (**OpenAI Codex, Claude, Gemini, Grok, OpenCode**, and other supported CLI agents).
 
-## Autonomous, compounding memory
+|                       | Ordinary AI Chatbots & Static Terminals        | Loupist v0.3.2                                                                                                                        |
+| :-------------------- | :--------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------ |
+| **Memory**            | Resets every chat; notes drift out of date     | Agent learns continuously into a **World** supply-chain graph + **Lens** Markdown wiki                                                |
+| **Verification**      | Unchecked quotes and hallucinated arithmetic   | Verbatim source passages with byte offsets + **0-LLM exact-decimal Checks** on reported figures                                       |
+| **Charts**            | AI can't see your chart; terminals can't adapt | **Native Charts** where your agent reads the trendlines & levels you drew and writes live **Chart Scripts**                           |
+| **Live Data & Tools** | Manual CSV exports and brittle side scripts    | Agent writes local **My code** collectors, syncs **Watchlist & Portfolio**, and connects your broker/exchange **Open API** or **MCP** |
+| **Automations**       | You have to remember to check every morning    | Scheduled **Automations & Investment Bots** plus chart-signal wakeups running locally                                                 |
+| **Privacy & Cost**    | Another cloud SaaS holding your portfolio data | **100% local-first & MIT open source.** No Loupist account, no server, zero telemetry                                                 |
 
-Ask a question once, and Loupist keeps the evidence it rested on without being asked:
+## How the compounding loop works
 
-- **Sources** — Filings, web pages, and reports retained locally with the exact passages cited.
-- **World** — A temporal knowledge graph built in the background, tracking companies, events, relationships, dated facts, contradictions, and point-in-time (`as of`) history as new reports supersede older ones.
-- **Lens** — Living research pages on companies, assets, and themes, plus reusable **methods** Loupist works out on its own when sessions across different companies surface the same analytical check.
+```mermaid
+flowchart LR
+  Agent["Your AI Agent<br/>OpenAI Codex · Claude · Gemini · Grok · OpenCode"]
+  Sources["Your Sources & Connections<br/>Filings · PDFs · Broker/Exchange Open API · MCP"]
 
-When a later question touches related companies or patterns, Loupist starts from everything it has already learned — naming the saved notes and methods it applied, each linked straight back to its evidence.
+  Sources --> Agent
 
-<p>
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="apps/loupist/assets/readme/lens-history-light.png">
-  <img src="apps/loupist/assets/readme/lens-history-dark.png" alt="Lens History tab showing methods Loupist learned autonomously, a review that kept nothing, and user-taught principles, alongside the steps of a learned method.">
-</picture>
-</p>
+  subgraph Learn["1. Learns Continuously (Knowledge)"]
+    World["World<br/>Verifiable supply-chain<br/>& fact graph"]
+    Lens["Lens<br/>Obsidian-style Markdown wiki<br/>+ 0-LLM exact-decimal checks"]
+    World <--> Lens
+  end
 
-<details>
-<summary><b>Worked example: how Loupist distills a method on its own</b> (fictional sample data)</summary>
+  subgraph Build["2. Assembles Live Tools"]
+    MyCode["My code<br/>Local collectors & sync bridges"]
+    Charts["Native Charts + Chart Script<br/>Drawing-aware AI & live signals"]
+    Portfolio["Watchlist & Portfolio<br/>Live multi-currency tracking"]
+    Bots["Automations & Bots<br/>Scheduled briefs & signal wakeups"]
+    MyCode --> Charts
+    MyCode --> Portfolio
+    Charts --> Bots
+  end
 
-1. You ask about Hanul Precision's Q3 operating review: *"What explains the margin decline?"* Loupist reads the filing and answers. Without being asked, it retains the report as a **Source**, creates a **Lens** page on Hanul Precision, notes an idea to test (*margins recover once utilization passes 80%*), and adds Hanul Precision and Morrow Components to **World** (first screenshot above).
-2. Later research sessions investigate other manufacturers ramping new capacity, each citing its own disclosures.
-3. Once independent sessions across different companies have filed notes, Loupist reviews them together and writes a reusable **method**: *Test whether capacity costs are temporary*. **Lens → History** logs every review, including reviews that chose to keep nothing (screenshot above).
-4. Future questions about another manufacturer can apply that method automatically, citing both the method and the underlying reports.
-
-</details>
-
-You stay in full control of what is kept. Inspect any page with its evidence and revision history in **Lens**, edit, archive, or undo entries, pause learning, or switch on **Private chat** for a conversation that neither reads nor writes Memory. You can also teach Loupist explicit **principles** — a principle you state always outranks anything it learned.
-
-> [!NOTE]
-> Learning means persistent, source-grounded local Memory and analytical methods that later sessions read. Loupist does not train or fine-tune AI model weights, and retained memory is not a promise of investment returns.
-
-## Verifiable numbers and offline Python
-
-Every figure in a Loupist answer links to the source passage it came from or the local calculation that produced it. Loupist verifies each number automatically and flags discrepancies inline — showing the answer's figure, the source or calculated figure, and why they differ.
-
-<p>
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="apps/loupist/assets/readme/number-check-light.png">
-  <img src="apps/loupist/assets/readme/number-check-dark.png" alt="An answer about Solsup Foods' operating margin showing 4 figures checked and 1 figure to check, with an expanded popover displaying the local formula (38.1 / 452.3 = 8.42%), OpenDART inputs, and the mismatch warning against 8.5%.">
-</picture>
-</p>
-
-- **Built-in Python Code Mode (`run_python`)** — Runs locally in a pinned, offline WASI Python sandbox (no shell, no network, no host environment). Loupist computes over saved Sources and connected datasets in Python instead of eyeballing tables in prose.
-- **Inspectable artifacts** — Interactive charts, tables, workbooks, and printable PDF reports open beside the chat and stay inside your Loupist's local folder.
-
-## Parallel research and autonomous schedules
-
-Loupist works across multiple threads and keeps monitoring even when you step away:
-
-- **Non-blocking Bot + parallel Research Sessions** — Keep talking to **Bot** while handing deeper questions to dedicated **Research Sessions** (including plan-approved Deep Research). Queue follow-ups while a session runs; completed results report back to Bot automatically.
-- **Scheduled briefings, checks, and learning programs** — Set up morning or evening briefings, ongoing learning programs that build on prior runs, and zero-AI threshold or fact-change checks that run locally and invoke a model only when a condition actually fires. Keep Loupist in the menu bar / system tray so scheduled runs continue after a restart.
-- **Asset monitoring** — Follow any company or asset to get automatic price and chart context, report-over-report diffs, and Bot alerts whenever tracked **World** facts end, update, or conflict across dated sources.
-
-<p>
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="apps/loupist/assets/readme/briefing-light.png">
-  <img src="apps/loupist/assets/readme/briefing-dark.png" alt="Bot displaying a scheduled morning briefing on Hanul Precision's qualification costs and operating margin, two dated checks coming due, and suggested follow-up questions.">
-</picture>
-</p>
-
-## Global markets, bring your own AI
-
-### Ready for global markets out of the box
-
-**No market-data connector is required.** Loupist researches stocks on global markets immediately using public web sources, independent blogs, company reports, and built-in keyless market data.
-
-When you want deeper structured filings or market series, enable optional read-only packs per Loupist. Regional packs sit side by side: SEC EDGAR, FRED, World Bank, OpenDART, KRX, OpenBB, DefiLlama, OpenFIGI, and Korea Investment & Securities. Web search, Exa, and any custom MCP server are optional tools on the same list.
-
-### Bring your own AI — zero lock-in
-
-Connect what you already use and pick the model per conversation:
-
-| Connection type | Supported options |
-| --- | --- |
-| **Personal subscriptions** | **ChatGPT**, **SuperGrok**, **Google Antigravity** *(text Chat via the official Antigravity client)* |
-| **API keys & custom endpoints** | **Anthropic**, **OpenAI**, **Google Gemini**, **xAI**, **Upstage Solar**, **OpenRouter**, DeepSeek, Groq, Mistral, and 20+ more providers, plus any OpenAI-compatible endpoint |
-| **Local models** | **Ollama**, **LM Studio**, **llama.cpp** *(loopback auto-detection)* |
-
-Every Loupist has a multilingual UI, supports light and dark themes, and stores each research profile in its own isolated folder — so you can keep separate Loupists for different markets or styles without mixing their memories.
-
-## Install
-
-### macOS (Apple Silicon, macOS 13+)
-
-1. Download [Loupist-macOS-arm64.dmg](https://github.com/loupistai/loupist/releases/latest/download/Loupist-macOS-arm64.dmg).
-2. Open the disk image, drag **Loupist** to **Applications**, and launch it. Releases are signed with Developer ID and notarized by Apple.
-3. Connect an AI account — or look around first without one.
-
-### Windows x64 (Microsoft Store and installer)
-
-Loupist uses Microsoft Edge WebView2 Runtime. Choose one installation method.
-
-- **[Microsoft Store](https://apps.microsoft.com/detail/9PNDL3CWJSB4)** manages installation and updates.
-- **Standalone installer** — Download and run [Loupist-Windows-x64-setup.exe](https://github.com/loupistai/loupist/releases/latest/download/Loupist-Windows-x64-setup.exe) for your Windows account. The installer is unsigned, so Windows may display an unknown-publisher warning. From v0.2.1 onward, **Settings → Updates** verifies the installer's Tauri signature before updating.
-
-See the [installation guide](installation.md) for SHA-256 verification, GitHub build attestations, macOS signature checks, and upgrade details.
-
-## Security model
-
-| What | Where it lives or runs |
-| --- | --- |
-| Research sessions, Sources, World, Lens, Journal, and outputs | A portable folder on your machine, one per Loupist |
-| AI sign-ins and API keys | Loupist's private app data folder on your machine |
-| Data-connection keys | Native OS credential store (macOS Keychain / Windows Credential Manager) |
-| Calculations (`run_python`) | Pinned offline Python runtime (CPython on WASI) — no shell, network, DNS, process spawn, or host environment |
-
-Loupist reads and researches. Every bundled data connector is read-only, and the app has no brokerage or order-execution capability.
-
-**What leaves your machine, and to whom**
-
-- **Your AI provider** receives your messages and the Sources or saved notes used for an answer or World building. Each message includes your machine's UTC offset and local date (no time zone name or location). *Private chat* still sends messages to your chosen AI provider; local models stay on loopback.
-- **Data services you enable** receive the tickers, names, or queries you look up (asset lookup sends search text to OpenFIGI when enabled).
-- **The web** receives the pages Loupist opens and the searches it runs through your AI provider's search or Exa.
-- **Loupist's maintainers receive nothing**: no Loupist account, no cloud sync, no analytics, and no telemetry. The app checks GitHub for signed updates about every 4 hours, and again on launch after at least 15 minutes, and always asks before installing.
-
-<details>
-<summary><b>How the app enforces these boundaries</b></summary>
-
-- **React UI** submits typed intent through the Tauri bridge and has no direct filesystem, process, credential, or Memory-write authority.
-- **Rust host** owns Loupist isolation, credentials, persistence, Memory transactions, grants, and worker lifetimes.
-- **Native file tools** stay restricted to the active Loupist folder, run scratch, attachments, bounded global-instruction paths, and read-only bundled Skills; private app data and credentials are refused. See [Native tool permissions](docs/runtime/permissions.md).
-- **`run_python`** is the only agent code-execution tool. It runs inside a pinned WASI worker that may write only `outputs/`, its own run scratch, and host-granted workspace subdirectories. See [Python execution](docs/runtime/permissions.md#python-execution).
-- **Workers & secrets**: Model, market-data, and Python workers run behind Rust authority; World building runs in-process. Saving an AI key uses private process input rather than process environment variables. Workspace instructions and Skills load through bounded, hash-checked snapshots.
-
-Report security vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
-
-</details>
-
-<details>
-<summary><b>How Memory is structured</b></summary>
-
-The sidebar organizes each Loupist into **Bot · Following · World · Lens · Schedule**, with **Settings** below. **World** also houses the Library (**Sources · Journal · Notes**). Each Loupist keeps its own isolated Memory folder.
-
-| Kind | What it holds |
-| --- | --- |
-| **Source** | Retained filings, articles, and tables with origin metadata and exact cited passages |
-| **World** | Entities, events, and dated relationships backed by retained Sources, with history and `as of` views |
-| **Lens** | User-taught principles plus editable pages for perspectives, methods, topics, and ideas, with evidence and revision history |
-| **Research note** | The Loupist's saved analysis, linked to its supporting evidence |
-| **Journal** | Dated checkpoints, records, and later outcomes with their exact inputs |
-
-Method reviews start automatically once two research sessions on different subjects (citing distinct Sources) have filed notes, subject to rate and daily allowance bounds. Every outcome is logged in **Lens → History**, and revised methods show dated **Then / Now** summaries.
-
-Quit Loupist and copy a Loupist's folder (including `.loupist/`) to back up or move its conversations, Memory, and retained originals. See [Knowledge and Memory](docs/knowledge-model.md) for the full architecture.
-
-</details>
-
-## Develop
-
-Loupist is built with [Tauri 2](https://tauri.app): a Rust host owning storage, credentials, and permissions; a React and TypeScript UI; the [Pi](https://github.com/earendil-works/pi) agent runtime; per-Loupist SQLite; CPython on Wasmtime for `run_python`; a bundled OpenBB read-only worker; and a local multilingual embedding model for World search.
-
-Prerequisites: Node.js 26.13+ (see `.nvmrc`), Python 3.12 with `uv`, and Rust (CI pins `1.97.1`).
-
-```sh
-cd apps/loupist
-sh scripts/setup.sh && sh scripts/stage-macos-arm64.sh
-npm run tauri dev
+  Agent <--> Learn
+  Agent --> Build
+  Bots --> Agent
 ```
 
-Development builds store state in `~/.loupist/development/` and never touch an installed app's data.
+---
 
-- [Desktop development](apps/loupist/README.md) — staging, configuration, and local workflows
-- [Native UI testing](apps/loupist/e2e/README.md) — driving the real app on macOS and Linux (Xvfb)
-- [Repository guide](docs/README.md) — architecture, runtime, knowledge model, and checks
-- [Release acceptance](LOUPIST.md) — end-to-end journeys a release must pass
+## 1. Your agent learns continuously
 
-From the repository root, run `npm --prefix apps/loupist run check:changed` for [quick checks](docs/dev/checks.md#quick-checks-for-a-diff). Run `scripts/verify.sh --affected` before opening a pull request.
+Turn on **Knowledge** in chat and your AI agent stops starting from zero. As it reads earnings calls, filings, transcripts, and reports, it checks what it already knows and autonomously records new verified facts and analysis into two modular, local libraries.
 
-## Contribute
+### [World](https://loupist.com/docs/map) — Verifiable supply-chain & fact graph
 
-Open bug reports and feature ideas in [Issues](https://github.com/loupistai/loupist/issues). For code contributions, read [CONTRIBUTING.md](CONTRIBUTING.md): branch from `main`, sign off commits (`git commit -s`), and review the [Contributor License Agreement](CLA.md). Coding agents start from [AGENTS.md](AGENTS.md).
+![Loupist World graph tracing optical module supply chains with Entity Inspector showing reported figures and verbatim byte-range source citations on sample data](docs/assets/loupist-world-v030.webp)
 
-## License
+- **Autonomous graph memory**: Maps suppliers, customers, intermediaries, and reported figures across companies and themes as your agent investigates.
+- **Zero-trust verification**: Every edge and metric links directly back to its verbatim source passage (with exact byte offsets), lets you trace multi-hop paths (`Orin → ASTR → Koyo`), and isolates contested claims.
+- **Portable & independent**: [Export, import, and share](https://loupist.com/docs/backup) your **World** graph independently from your notes.
 
-Loupist is licensed under [AGPL-3.0-only](LICENSE). See [Licensing](LICENSING.md) for app code, contributions, shared packs, and provider data, and [Trademarks](TRADEMARKS.md) for project name and logo usage.
+### [Lens](https://loupist.com/docs/lens) — Obsidian-style Markdown wiki + 0-LLM checks
+
+![Loupist Lens peer comparison page with wikilinks, inline citations, and right-side 0-LLM exact-decimal Checks showing Clear and Triggered states on sample data](docs/assets/loupist-lens-v030.webp)
+
+- **Living research wiki**: Your agent writes and updates structured Markdown pages with `[[wikilinks]]`, backlinks, properties, inline citations, and change history — while keeping your own `## My Notes` sections protected.
+- **0-LLM exact-decimal Checks**: Attach deterministic numeric checks directly to reported figures (like revenue or margin thresholds) so Loupist flags `Clear` vs. `Triggered` with exact decimal arithmetic, zero LLM hallucination, and zero token cost.
+- **Peer comparisons & modular sharing**: Compare companies side by side, [export or share](https://loupist.com/docs/backup) **Lens** independently from **World**, or open any existing Obsidian / Markdown folder as a local workspace via **Add project → Browse folder…** ([Connect research notes](https://loupist.com/docs/connections)).
+
+---
+
+## 2. Your agent builds live tools inside the app
+
+Instead of dumping a static markdown table and calling it a day, your agent assembles working tools right inside your desktop workspace.
+
+### [Native Charts & Chart Script](https://loupist.com/docs/calculations) — Drawing-aware AI charting
+
+![Loupist Native Chart displaying candlestick prices, a custom Volatility Channel overlay, and the built-in Chart Script editor with Run & Apply and Ask Agent to Adapt controls on sample data](docs/assets/loupist-charts-v030.webp)
+
+- **Your AI sees what you drew**: Draw trendlines, mark price levels, or highlight a bar range on a live candlestick chart — your agent reads your exact drawings, candles, and study values directly.
+- **Clean-room Chart Script**: Ask your agent to write custom indicators, overlays, and `signal(...)` alerts in **Chart Script** (Loupist's clean-room indicator language), apply them live, and click **Ask Agent to Adapt** whenever you want to refine the logic.
+- **Wake an agent from a chart**: Link a Chart Script signal to a local automation in the indicator's **Signals** settings so your agent wakes up automatically when price breaks your level.
+
+### Live collectors, accounts, MCP, and scheduled bots
+
+- **My code (Local Collectors & Bridges)**: Ask your agent to write Python or Node scripts that stream real-time quotes, pull filings, or sync accounts. Every script starts as a stopped draft for you to inspect before clicking **Start**, and Loupist checks its SHA-256 digest so unexpected edits pause automatic runs for review.
+- **[Portfolio & Watchlist](https://loupist.com/docs/following)**: Track global equities, FX, and digital assets across live and paper books with multi-currency valuations, portfolio weights, and unrealized P&L.
+- **[Broker / Exchange Open API & Custom MCP](https://loupist.com/docs/data-sources)**: Connect your own broker or exchange Open API or any custom MCP server — from read-only portfolio tracking all the way to human-approved order workflows. Loupist itself never places orders, and API keys stay strictly on your machine and out of chat.
+- **[Automations](https://loupist.com/docs/schedule) & [Investment Bots](https://loupist.com/docs/research)**: Schedule weekday watchlist briefs, daily earnings & filing monitors, weekly World supply-chain checks, or custom Investment Bots locally while Loupist is open.
+
+---
+
+## Try these prompts first
+
+[Connect your AI agent](https://loupist.com/docs/ai-account) using your existing **OpenAI Codex, Claude, Gemini, Grok, OpenCode**, or other supported CLI agent subscription. Turn on **Knowledge** in chat and paste any of these:
+
+**1. Spin up a live dashboard + paper portfolio**
+
+```text
+Load 6 months of daily OHLCV for NVDA, TSM, and AVGO into Native Charts, add them to my Watchlist, and build a paper Portfolio with a 40/35/25 split so I can track weights, daily moves, and P&L side by side.
+```
+
+**2. Sync your broker or exchange via Open API (keys stay local)**
+
+```text
+Write a read-only Python bridge in My code for my broker/exchange Open API that loads credentials from my local .env file (never print keys to chat) and streams live positions and cash balances into a dedicated Portfolio book. Test it on sample data first so I can inspect the code and click Start.
+```
+
+**3. Build a compounding supply-chain graph + 0-LLM metric check**
+
+```text
+Research who supplies optical transceivers, glass substrates, and advanced packaging across NVIDIA's Blackwell rack supply chain. Map every cited supplier-to-customer link in World with verbatim source passages, write a peer comparison page in Lens, and add a 0-LLM exact-decimal check that flags if gross margin drops below 70%.
+```
+
+**4. Analyze your chart drawings + write a custom Chart Script alert**
+
+```text
+Read the trendline and support zone I drew on my MSFT daily chart. Write a Chart Script that plots a 20-day volatility channel with a breakout signal whenever price closes above the upper band on 1.5x average volume, apply it live, and draft an automation brief I can link to that signal under the indicator's Signals settings.
+```
+
+**5. Launch a weekday morning market & filing brief**
+
+```text
+Create a weekday 8:00 AM automation that scans overnight moves across my Watchlist, checks for new filings or earnings releases on my top holdings, flags anything that contradicts my Lens pages, and posts a concise morning brief with clickable links to every source.
+```
+
+---
+
+## Download v0.3.2
+
+| Platform                        | Channel                                                                                                                      | Notes                                                          |
+| :------------------------------ | :--------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------- |
+| **macOS 13.4+ (Apple Silicon)** | [Loupist-macOS-arm64.dmg](https://github.com/loupistai/loupist/releases/download/v0.3.2/Loupist-macOS-arm64.dmg)             | Signed & notarized by Apple · Apple Silicon only               |
+| **Windows x64**                 | [Microsoft Store (`9PNDL3CWJSB4`)](https://apps.microsoft.com/detail/9PNDL3CWJSB4)                                           | Recommended on Windows · Managed Store updates                 |
+| **Windows x64 (Standalone)**    | [Loupist-Windows-x64-setup.exe](https://github.com/loupistai/loupist/releases/download/v0.3.2/Loupist-Windows-x64-setup.exe) | Per-user NSIS installer · **Unsigned** — verify checksum first |
+
+- **Verify standalone downloads**: Compare your file's SHA-256 hash against [SHA256SUMS](https://github.com/loupistai/loupist/releases/download/v0.3.2/SHA256SUMS) on the [v0.3.2 Release page](https://github.com/loupistai/loupist/releases/tag/v0.3.2) (see the [install & verification guide](https://loupist.com/docs/install)).
+- **Check for updates** in Help or Settings → General. Starting with v0.3.2, direct installs on Mac and Windows check GitHub at launch and every 4 hours. Choose **Later** to snooze that release for 24 hours. Turn off periodic checks in General at any time. Choose **View release** to download an update yourself. Loupist never runs the unsigned Windows installer. Microsoft Store manages updates for its own installs.
+
+### Updating from v0.3.0 or v0.3.1
+
+Direct installs need a manual upgrade to v0.3.2. Save your work and quit Loupist. On macOS, drag the new app into Applications and choose **Replace**. On Windows, run the standalone installer under the same user account or, if you installed from Microsoft Store, update there when available. Keep your existing profile in place. Loupist reopens your World, Lens pages, Portfolio history, scripts, and settings.
+
+### Coming from v0.2.x
+
+If you are upgrading directly from v0.2.x, Loupist starts with a fresh `loupist-desktop` profile. Your legacy databases, settings, and credentials in `~/.loupist` stay untouched — there is no automatic import. To browse existing Markdown research inside v0.3.2, open your notes folder as a local workspace via **Add project → Browse folder…**.
+
+## Privacy
+
+Loupist is local-first. Your workspaces, World graph, Lens wiki, scripts, and API credentials stay on your computer. No Loupist account or hosted server is required, and telemetry and mobile pairing are disabled. External AI providers, remote hosts, MCP servers, and data feeds you connect receive only what you share with them. See [Privacy and security](https://loupist.com/docs/privacy-security).
 
 ## Disclaimer
 
-Loupist is research software, provided free of charge and "as is" under the AGPL-3.0 licence, without warranty of any kind.
+Loupist is open-source research software. It does not provide investment advice, portfolio management, or automated trade execution. Always verify market data, exact-decimal checks, custom scripts, and AI-generated output against primary sources before making financial decisions.
 
-It is not a licensed investment adviser, broker, or dealer. Nothing it produces is investment, legal, or tax advice, or a recommendation to buy, sell, or hold any asset.
+## Development
 
-AI output can be wrong, incomplete, or out of date, and so can data from the services you connect. Verify anything you rely on against its primary source.
+Want to build from source or contribute? Start with the [Development guide](docs/development.md), read the [Security policy](.github/SECURITY.md), or explore the [Loupist documentation](https://loupist.com/docs).
 
-You alone are responsible for how you use Loupist and for every decision you make with it, including any investment loss.
+---
 
-You are also responsible for your accounts, API keys, and data, for the security of your computer, and for complying with the terms of the AI and data services you connect.
-
-To the fullest extent the law allows, the authors and contributors are not liable for any loss or damage arising from the use of this software.
+Loupist is a fork of [Orca](https://github.com/stablyai/orca) by Lovecast Inc. The desktop source is [MIT licensed](LICENSE). See [NOTICE](NOTICE) and [third-party notices](THIRD_PARTY_NOTICES.md) for attribution, data sources, and separate terms.

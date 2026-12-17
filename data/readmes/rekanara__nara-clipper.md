@@ -1,0 +1,117 @@
+# Nara Clipper
+
+Open source (AGPL-3.0) clip engine for clippers and clipping agencies: upload a long video or paste a YouTube link, press one button, download vertical clips with word-by-word captions. Self-hostable, with a local path for every AI step.
+
+Status: **v1.0** (Phase 1, the clip engine; see Known limitations in the changelog). Install guides and the recipe schema reference are in the project site, a separate static repo: [rekanara/nara-clipper-site](https://github.com/rekanara/nara-clipper-site); changes in [`CHANGELOG.md`](CHANGELOG.md). The spec is in [`docs/PRD-Nara-Clipper.md`](docs/PRD-Nara-Clipper.md), the design in [`docs/DESIGN.md`](docs/DESIGN.md), milestone plans in [`docs/plan/`](docs/plan/), decisions in [`docs/decisions.md`](docs/decisions.md).
+
+```
+engine/          Python 3.12 package `naraclipper`: core (analysis, recipe, render), worker, CLI
+be/              Server: Go 1.26, Fiber v2, pgx + sqlc, goose migrations
+fe/              Dashboard: pnpm workspace, apps/admin (Vite SPA), packages/ui (shadcn), packages/contracts
+schema/recipe/   Clip recipe JSON Schema, source of the Python/Go/TS types (`make schema`)
+fixtures/        Small offline test media and the Indonesian test set
+eval/            Golden set manifest for the quality metrics
+```
+
+The server and dashboard are built on Rekanara's `govite-fullstack` boilerplate; the sections below describe what it already provides.
+
+[![Demo: a 30-minute podcast uploaded in the dashboard, ten clips back, clip 1 following the speaker and splitting top and bottom](screenshots/demo.gif)](https://clipper.rekanara.id/#demo)
+
+A real run, sped up: 12 minutes of processing on a CPU-only worker. Clip 1 follows whoever is talking and splits top and bottom when both talk. [Watch the full demo](https://clipper.rekanara.id/#demo).
+
+## Screenshots
+
+Dark mode with the Nara theme is the default; the dashboard follows the browser language (Bahasa Indonesia or English, switchable in one click; these shots use English). Names, emails and the demo video are made up.
+
+Clipper (one-click flow):
+
+| | |
+| --- | --- |
+| ![Create clips](screenshots/clipper-new.png) Create clips: upload or YouTube link | ![Progress](screenshots/clipper-progress.png) Live progress per stage |
+| ![Results](screenshots/clipper-results.png) Results: word-by-word captions, MP4/ZIP, rerun | ![History](screenshots/clipper-history.png) History |
+| ![Workers](screenshots/clipper-workers.png) Workers and install command | ![Settings](screenshots/clipper-settings.png) Clip defaults |
+| ![Results, light](screenshots/clipper-results-light.png) Results, light | ![Users, light](screenshots/users-light.png) Users, light |
+| ![Results, phone](screenshots/clipper-results-phone.png) Results on a phone | ![Create clips, phone](screenshots/clipper-new-phone.png) Create clips on a phone |
+
+Admin (from the boilerplate, plus the worker queue):
+
+| | |
+| --- | --- |
+| ![Sign in](screenshots/login-dark.png) Sign in | ![Sign in, light](screenshots/login-light.png) Sign in, light |
+| ![Jobs](screenshots/jobs.png) Jobs: worker queue | ![Workers](screenshots/admin-workers.png) Workers and tokens |
+| ![AI provider](screenshots/ai-provider.png) AI provider: model chain with fallback and round robin | ![Dashboard](screenshots/dashboard.png) Dashboard |
+| ![Users](screenshots/users.png) Users: filters, bulk actions, export/import | ![User detail](screenshots/user-detail.png) User detail |
+| ![Roles](screenshots/roles.png) Roles: permission matrix with scopes | ![Permissions](screenshots/permissions.png) Permission catalog |
+| ![Settings](screenshots/settings.png) Settings | ![Audit log](screenshots/audit-log.png) Audit log |
+| ![Announcements](screenshots/announcements.png) Announcements | ![Notifications](screenshots/notifications.png) Notifications |
+| ![System status](screenshots/system-status.png) System status | ![Account](screenshots/account.png) Account: profile, 2FA, sessions |
+| ![Webhooks](screenshots/webhooks.png) Webhook events | ![API keys](screenshots/api-keys.png) API keys |
+| ![Search](screenshots/search.png) Menu search (Ctrl K) | |
+
+## Features
+
+- Auth: JWT access token + rotating refresh cookie (reuse revokes the session), forgot/reset password (web link or mobile OTP), invites, email verification, session list/revoke, mobile clients via `X-Client: mobile`.
+- RBAC: roles, permission catalog, `self|team|all` scopes, role-required TOTP 2FA with backup codes.
+- Users: list/sort/filter, bulk actions, soft delete/restore, CSV/XLSX export, CSV import with preview.
+- Audit log with filters and CSV export. App settings and public branding. Health, Prometheus-style metrics and system status.
+- Notifications: in-app + optional FCM push, device registration and push opt-outs.
+- Announcements: drafts, pinning, image upload and one-time notification on publish.
+- Optional MinIO/S3-compatible storage: avatars, branding, announcement images, private signed attachments.
+- Verified, idempotent Midtrans webhooks; API key management; daily cleanup with a Postgres advisory lock; optional Sentry.
+
+## Setup
+
+```bash
+docker compose up -d postgres redis mailpit minio     # postgres :5434, redis :6380, mailpit :8025, MinIO console :9101
+cd be && cp .env.example .env && make migrate seed
+cd fe && pnpm install && cp apps/admin/.env.example apps/admin/.env
+cd engine && uv sync && uv run naraclipper doctor     # needs FFmpeg >= 6
+```
+
+## Development
+
+```bash
+cd be && make dev     # or: make run          → http://localhost:3000/api/v1
+cd fe && pnpm dev     # admin                 → http://localhost:5173
+```
+
+Vite proxies `/api` to `:3000`, so the browser sees one origin (no CORS, refresh cookie just works).
+Sign in with `SUPER_ADMIN_EMAIL` / `SUPER_ADMIN_PASSWORD` from `be/.env` (the example values are public: change them before exposing the app).
+Super Admin starts without required 2FA; turn it on per role in Roles (the next login shows a QR code). Re-running `make seed` keeps that choice.
+Outside production, Swagger UI is at `/api/docs`; raw OpenAPI is at `/api/docs-json` and `/api/docs-yaml`.
+
+## Verification
+
+```bash
+cd be && make lint test
+docker compose up -d postgres_test && make test-e2e
+cd fe && pnpm lint && pnpm typecheck && pnpm test && pnpm build
+cd engine && uv run ruff check && uv run mypy && uv run pytest
+make schema-check && scripts/spdx.py --check && scripts/check-licenses.py
+scripts/e2e.sh                                                # browser e2e (Playwright), needs postgres_test
+API_BASE_URL=http://localhost:3000/api/v1 scripts/smoke.sh   # SUPER_ADMIN_* must not require 2FA
+```
+
+## Adding a frontend (e.g. SEO landing)
+
+```bash
+cd fe && pnpm create astro@latest apps/landing
+```
+
+Add `"@app/ui": "workspace:*"` (and `@astrojs/react` for React islands), import `@app/ui/globals.css`.
+`packages/ui` already scans `apps/*/src/**/*.astro` for Tailwind classes.
+
+## Production checklist
+
+- `APP_ENV=production`, strong `JWT_ACCESS_SECRET`, `REFRESH_TOKEN_PEPPER`, `APP_ENCRYPTION_KEYS`, `SUPER_ADMIN_PASSWORD`.
+- Serve web and API on one origin behind HTTPS (refresh cookie is `Secure`, path `/api/v1/auth`). If they must be on separate origins, set `CORS_ORIGIN` and `VITE_API_BASE_URL`.
+- Behind a reverse proxy set `TRUST_PROXY=true` so rate limits see the client IP.
+- Set `REDIS_URL` when running more than one API instance (shared rate limits, permission cache).
+- Run `api migrate` before serving traffic; `api seed` after changing the permission catalog.
+- Replace every placeholder from `.env.example` (`JWT_ACCESS_SECRET`, `REFRESH_TOKEN_PEPPER`, `SUPER_ADMIN_PASSWORD`, MinIO keys). With `APP_ENV=production` the API refuses to boot while the JWT secret or pepper still contains `change-me`, or `APP_ENCRYPTION_KEYS` is still the example key.
+- Turn on required 2FA for the Super Admin role after the first sign-in.
+- Production stack: `docker-compose.prod.yml` (public GHCR images; MinIO under profile `storage`, worker under profile `worker`). Set `BACKUP_DIR` so `api migrate` backs up first; schedule `api backup` with cron.
+
+## License
+
+[AGPL-3.0-only](LICENSE). Contributions need a one-time [CLA](CLA.md); see [CONTRIBUTING.md](CONTRIBUTING.md).

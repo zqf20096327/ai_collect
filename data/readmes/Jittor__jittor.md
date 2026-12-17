@@ -1,382 +1,230 @@
-# Jittor: a Just-in-time(JIT) deep learning framework
+# 计图 Jittor
+
+中文 | [English](README.en.md)
 
 ![Jittor Logo](https://cg.cs.tsinghua.edu.cn/jittor/favicon_package_v0/JittorLogo_Final1220.svg)
 
-[Quickstart](#quickstart) | [Install](#install) | [Tutorial](#tutorial) | [简体中文](./README.cn.md)
-
-
-Jittor is a high-performance deep learning framework based on JIT compiling and meta-operators. The whole framework and meta-operators are compiled just-in-time. A powerful op compiler and tuner are integrated into Jittor. It allowed us to generate high-performance code with specialized for your model. Jittor also contains a wealth of high-performance model libraries, including: image recognition, detection, segmentation, generation, differentiable rendering, geometric learning, reinforcement learning, etc. .
-
-
-The front-end language is Python. Module Design and Dynamic Graph Execution is used in the front-end, which is the most popular design for deeplearning framework interface. The back-end is implemented by high performance language, such as CUDA,C++.
-
-
-Related Links:
-*  [Jittor Website](https://cg.cs.tsinghua.edu.cn/jittor/)
-*  [Jittor Tutorials](https://cg.cs.tsinghua.edu.cn/jittor/tutorial/)
-*  [Jittor Models](https://cg.cs.tsinghua.edu.cn/jittor/resources/)
-*  [Jittor Documents](https://cg.cs.tsinghua.edu.cn/jittor/assets/docs/index.html)
-*  [Github](https://github.com/jittor/jittor), [GitLink](https://www.gitlink.org.cn/jittor/jittor), [Gitee](https://gitee.com/jittor/jittor)
-*  [Jittor Forum](https://discuss.jittor.org/)
-*  [Awesome Jittor List (EN)](https://github.com/Jittor/jittor/blob/master/AWESOME-JITTOR-LIST.md)
-*  [Awesome Jittor List (CN)](https://github.com/Jittor/jittor/blob/master/AWESOME-JITTOR-LIST.cn.md)
-*  IM: QQ Group(761222083)
-
-
-
-The following example shows how to model a two-layer neural network step by step and train from scratch In a few lines of Python code.
-
-
-```python
-import jittor as jt
-from jittor import Module
-from jittor import nn
-import numpy as np
-
-class Model(Module):
-    def __init__(self):
-        self.layer1 = nn.Linear(1, 10)
-        self.relu = nn.Relu() 
-        self.layer2 = nn.Linear(10, 1)
-    def execute (self,x) :
-        x = self.layer1(x)
-        x = self.relu(x)
-        x = self.layer2(x)
-        return x
-
-def get_data(n): # generate random data for training test.
-    for i in range(n):
-        x = np.random.rand(batch_size, 1)
-        y = x*x
-        yield jt.float32(x), jt.float32(y)
-
-
-learning_rate = 0.1
-batch_size = 50
-n = 1000
-
-model = Model()
-optim = nn.SGD(model.parameters(), learning_rate)
-
-for i,(x,y) in enumerate(get_data(n)):
-    pred_y = model(x)
-    dy = pred_y - y
-    loss = dy * dy
-    loss_mean = loss.mean()
-    optim.step(loss_mean)
-    print(f"step {i}, loss = {loss_mean.data.sum()}")
-```
-
-## Contents
-
-* [Quickstart](#quickstart)
-* [Install](#install)
-* [Tutorial](#tutorial)
-* [Contributing](#contributing)
-* [The Team](#theteam)
-* [License](#license)
-
-
-
-## Quickstart
-
-
-We provide some jupyter notebooks to help you quick start with Jittor.
-
-
-- [Example: Model definition and training][1]
-- [Basics: Op, Var][2]
-- [Meta-operator: Implement your own convolution with Meta-operator][3]
-
-## Install
-
-
-
-Jittor environment requirements:
-
-| OS                                                     | CPU                                 | Python | Compiler     | (Optional) GPU platform                                |
-|--------------------------------------------------------|-------------------------------------|--------|--------------|---------------------------------------------|
-| Linux<br>(Ubuntu, CentOS, Arch, <br>UOS, KylinOS, ...) | x86 <br>x86_64 <br>ARM <br>loongson | >= 3.7 | g++ >=5.4    | Nvidia CUDA >= 10.0, [cuDNN](https://docs.nvidia.com/deeplearning/cudnn/install-guide/index.html#installlinux-tar) <br> or [AMD ROCm](https://docs.amd.com/) >= 4.0 <br> or [Hygon DCU DTK](https://tycloud.hpccube.com/doc/1.0.6/11277/general-handbook/software-tutorial/jittor.html) >= 22.04 |
-| Windows 10 & 11                                        | x86_64                              | [>= 3.8](https://www.python.org/downloads/windows/) | -            | Nvidia CUDA >= 10.2 [cuDNN](https://docs.nvidia.com/deeplearning/cudnn/install-guide/index.html#install-windows)                               |
-
-
-Jittor offers three ways to install: pip, docker, or manual.
-
-
-## Pip install
-
-
-```bash
-sudo apt install python3.7-dev libomp-dev
-python3.7 -m pip install jittor
-# or install from github(latest version)
-# python3.7 -m pip install git+https://github.com/Jittor/jittor.git
-python3.7 -m jittor.test.test_example
-```
-
-
-
-
-
-### Windows install
-
-
-
-```bash
-# check your python version(>=3.8)
-python --version
-python -m pip install jittor
-# if conda is used
-conda install pywin32
-```
-
-
-In Windows, jittor will automatically detect and install CUDA, please make sure your NVIDIA driver support CUDA 10.2  or above, or you can manually let jittor install CUDA for you:
-
-```bash
-python -m jittor_utils.install_cuda
-```
-
-
-## Docker Install
-
-
-
-We provide a Docker installation method to save you from configuring the environment. The Docker installation method is as follows:
-
-```
-# CPU only(Linux)
-docker run -it --network host jittor/jittor
-# CPU and CUDA(Linux)
-docker run -it --network host --gpus all jittor/jittor-cuda
-# CPU only(Mac and Windows)
-docker run -it -p 8888:8888 jittor/jittor
-```
-
-
-## manual install
-
-We will show how to install Jittor in Ubuntu 16.04 step by step, Other Linux distributions may have similar commands.
-
-
-### Step 1: Choose your back-end compiler
-
-
-```bash
-# g++
-sudo apt install g++ build-essential libomp-dev
-
-# OR clang++-8
-wget -O - https://raw.githubusercontent.com/Jittor/jittor/master/script/install_llvm.sh > /tmp/llvm.sh
-bash /tmp/llvm.sh 8
-```
-### Step 2: Install Python and python-dev
-
-
-Jittor need python version >= 3.7.
-
-
-```bash
-sudo apt install python3.7 python3.7-dev
-```
-
-### Step 3: Run Jittor
-
-
-The whole framework is compiled Just-in-time. Let's install jittor via pip
-
+**基于即时编译与元算子的深度学习框架。**
+
+Jittor 提供 Python 动态图、自动微分和神经网络接口，按实际计算需求编译算子。
+你可以用原生 Jittor API 编写模型，也可以通过 `jittor-compat` 使用 Torch 风格的接口，
+计算由 Jittor 运行时执行。
+
+[安装](#install) · [快速开始](#quickstart) · [Torch 兼容与生态](#ecosystem) ·
+[文档与教程](#tutorials) · [贡献](#contributing)
+
+> 本页对应 **`master` 主分支（Jittor 2.0）**（升级变化与破坏性变更见 [Jittor 2.0 发布说明](docs/project/releases/2.0.md)）。
+> 当前源码树版本为 `2.0.0`。2.0 正式发版到 PyPI 之前，PyPI 上仍为 1.3.x，请按下方源码步骤安装。
+> **2.0 发布到 PyPI 后，`pip install jittor` 将默认安装 2.x**；依赖 1.x 原生语义的项目请锁定 `pip install "jittor<2"` 或改用 `1.3.11` 分支。
+
+> [!IMPORTANT]
+> **分支调整（2026-12）**：`master` 已指向 Jittor 2.0 代码线；原 1.x 代码线保留在 [`1.3.11`](https://github.com/Jittor/jittor/tree/1.3.11) 分支。
+> 两条线历史不同源，**已有克隆无法直接 `git pull`**。继续用 2.0 请重新克隆，或在确认本地无未提交改动后执行：
+>
+> ```bash
+> git fetch origin
+> git checkout master && git reset --hard origin/master
+> ```
+>
+> 需要停留在 1.x 的项目请改用 `git checkout 1.3.11`，或继续从 PyPI 安装 `jittor<2`。
+
+## 1. 项目组成
+
+| 部分 | 用途 | 入口 |
+| --- | --- | --- |
+| Jittor 核心 | 张量、自动微分、模型训练、JIT 编译与设备执行 | [快速开始](docs/getting-started/quickstart.md) |
+| `jittor-compat` | 可选的 Torch 兼容前端，与核心共享计算运行时 | [兼容指南](docs/compatibility/index.md) |
+| JittorEcosystem | 各下游库的版本组合、适配、官方用例与功能/芯片验证 | [生态仓库](https://github.com/JittorEcosystem) |
+
+计图在 CPU、CUDA、昇腾 NPU 及其它计算硬件上的功能覆盖范围各有不同：各后端支持的操作系统、
+Python 版本、设备与分布式能力见[平台支持](docs/guides/hardware/platform-support.md)，
+使用前也请查看[已知限制](docs/guides/known-limitations.md)。
+
+<a id="install"></a>
+## 2. 安装
+
+Jittor 在本机编译内核，需要 **Python、C++ 编译器与 OpenMP**。
+依赖包的版本要求以 [`pyproject.toml`](pyproject.toml) 为准，仓库维护环境使用 Python 3.11。
+建议使用独立虚拟环境；Linux、macOS 与兼容包的准备步骤见
+[安装指南](docs/getting-started/installation.md)。
+
+> **Linux 无系统 `g++` / 无 `sudo` 权限（如精简容器、集群节点，或系统 GCC 过新被 `nvcc` 拒绝）**：可直接通过 pip 安装 Jittor 提供的可重定位 GCC 12 wheel（内置 `g++`、`libgomp` 与 sysroot，无需 root）：
+> ```bash
+> python -m pip install jittor-gcc --extra-index-url https://cg.cs.tsinghua.edu.cn/jittor/assets/whl/
+> ```
+> 安装后 Jittor 会自动发现环境内的 `jittor-gcc` 与 OpenMP 运行库；如需指定系统编译器，设置 `JT_BUILD_CC_PATH` 即可覆盖。
+
+### 2.1 从源码安装
 
 ```bash
 git clone https://github.com/Jittor/jittor.git
-sudo pip3.7 install ./jittor
-export cc_path="clang++-8"
-# if other compiler is used, change cc_path
-# export cc_path="g++"
-# export cc_path="icc"
-
-# run a simple test
-python3.7 -m jittor.test.test_example
+cd jittor
+python -m pip install --config-settings editable_mode=compat -e .
+python -m jittor.selftest
 ```
-if the test is passed, your Jittor is ready.
 
-
-### Optional Step 4: Enable CUDA
-
-
-Using CUDA in Jittor is very simple, Just setup environment value `nvcc_path`
-
+### 2.2 从 PyPI 安装（2.0 发布到 PyPI 后；发布前 PyPI 仍为 1.3.x）
 
 ```bash
-# replace this var with your nvcc location 
-export nvcc_path="/usr/local/cuda/bin/nvcc" 
-# run a simple cuda test
-python3.7 -m jittor.test.test_cuda 
-```
-if the test is passed, your can use Jittor with CUDA by setting `use_cuda` flag.
-
-
-```python
-import jittor as jt
-jt.flags.use_cuda = 1
+python -m pip install jittor
+python -m jittor.selftest
 ```
 
-### Optional Step 5: Test Resnet18 training
+> 仍需停留在 1.x 旧语义的项目请显式锁定版本：`python -m pip install "jittor<2"`。
 
+### 2.3 使用 CUDA
 
-To check the integrity of Jittor, you can run Resnet18 training test. Note: 6G GPU RAM is requires in this test.
-
+在 Linux（`x86_64` / `aarch64`）上，只需本机已装好对应版本的 NVIDIA 驱动，即可像 PyTorch 一样直接通过 PyPI extras 一键安装全套 CUDA 环境包（包含编译器、运行库、cuBLAS、cuDNN 9、NCCL 与 cuDNN frontend，无需单独安装系统 CUDA Toolkit）：
 
 ```bash
-python3.7 -m jittor.test.test_resnet
+# CUDA 12.x（范围版本，兼容 PyTorch 2.5+ 同环境安装）
+python -m pip install "jittor[cuda12]"
+
+# 或按需指定具体 CUDA 版本（也支持 cu124 / cu126 / cu128 / cu129 / cu13 / cu130）
+python -m pip install "jittor[cu128]"
+python -m pip install "jittor[cu13]"
+
+# 从本仓库源码安装时：
+python -m pip install --config-settings editable_mode=compat -e ".[cu128]"
+
+# 若需要匹配小版本的 nvcc 12.x（支持 cu122/cu124/cu126/cu128/cu129，例如老卡或仅装 CUDA 12 驱动），
+# 或在无系统 g++ / libgomp1 的精简 Linux 容器中一步装齐全部编译工具链：
+python -m pip install "jittor[cu128]" jittor-nvcc-cu128 jittor-gcc \
+  --extra-index-url https://cg.cs.tsinghua.edu.cn/jittor/assets/whl/
+
+# 可选：零编译安装预编译纯 C-ABI CUDA 扩展（CUDA 12，跨 Python 3.9+ 通用）
+# - FlashAttention 2: jittor-flash-attn-cu12
+# - tiny-cuda-nn (HashGrid / FullyFusedMLP): jittor-tcnn-cu12
+# - gsplat (3D Gaussian Splatting): jittor-gsplat-cu12
+python -m pip install jittor-flash-attn-cu12 jittor-tcnn-cu12 jittor-gsplat-cu12 \
+  --extra-index-url https://cg.cs.tsinghua.edu.cn/jittor/assets/whl/
 ```
-if those tests are failed, please report bugs for us, and feel free to contribute ^_^
 
+安装完成后运行自检验证 GPU 计算：
 
-## Tutorial
+```bash
+JT_USE_CUDA=1 python -m jittor.selftest
+```
 
+如果机器已安装系统 CUDA 工具链并希望显式指定，可设置 `CUDA_HOME` 或 `JT_BUILD_NVCC_PATH`（旧名 `nvcc_path` 仍可识别）。运行模型时可设置 `jt.flags.use_cuda = 1`；Jittor 在导入时**不会自动下载**旧版 CUDA 压缩包。
 
-In the tutorial section, we will briefly explain the basic concept of Jittor.
+### 2.4 使用昇腾
 
+昇腾配置见 [910B 指南](docs/guides/hardware/ascend-910b.md)与
+[310P 指南](docs/guides/hardware/ascend-310p.md)。
 
-To train your model with Jittor, there are only three main concepts you need to know:
+### 2.5 离线安装
 
+在联网的源码开发环境运行 `python -m nox -s prefetch`，
+将准备好的依赖目录复制到目标机器，并设置 `JITTOR_OFFLINE_PATH` 指向它。
+再运行 `python -m jittor_utils.preflight` 确认依赖齐全。
 
-* Var: basic data type of jittor
-* Operations: Jittor'op is simular with numpy
+### 2.6 首次运行与缓存
 
-### Var
+首次导入和首次使用算子时会编译 C++ 核心与算子内核（核心首次构建通常需要数分钟，大型扩散/视觉模型冷编译可达 10–20 分钟，视机器与模型规模而定）；后续运行直接复用缓存。
+按启用的后端，构建过程可能下载第三方依赖。缓存也会随模型和编译配置增长，
+请为它预留磁盘空间（通常建议预留 2 GB 以上）。
 
+- `JITTOR_HOME`：调整缓存根位置；并行验证可用不同目录或 `cache_name` 隔离。
+- `python -m jittor_utils.preflight`：检查编译器、依赖与运行条件。
+- `python -m jittor_utils.clean_cache help`：查看缓存清理选项。
 
-First, let's get started with Var. Var is the basic data type of jittor. Computation process in Jittor is asynchronous for optimization. If you want to access the data, `Var.data` can be used for synchronous data accessing.
+<a id="quickstart"></a>
+## 3. 快速开始
 
+下面用 CPU 训练一个线性模型，包含前向、反向和参数更新，不需要下载数据。
 
 ```python
 import jittor as jt
-a = jt.float32([1,2,3])
-print (a)
-print (a.data)
-# Output: float32[3,]
-# Output: [ 1. 2. 3.]
+from jittor import nn
+
+jt.flags.use_cuda = 0
+jt.set_global_seed(0)
+
+x = jt.array([[0.0], [1.0], [2.0], [3.0]])
+y = 2 * x + 1
+model = nn.Linear(1, 1)
+optimizer = jt.optim.SGD(model.parameters(), lr=0.05)
+
+for step in range(100):
+    loss = ((model(x) - y) ** 2).mean()
+    optimizer.step(loss)
+    if step % 20 == 0:
+        print(step, loss.item())
+
+print(model(x).numpy())
 ```
 
-And we can give the variable a name.
+预测值会逐步接近 `1、3、5、7`。原生训练用 `optimizer.step(loss)` 完成梯度的反向传播和模型参数更新；
+读取 `.item()` 或 `.numpy()` 会同步计算。继续阅读
+[完整入门教程](examples/notebooks/getting_started.md)。
 
+<a id="ecosystem"></a>
+## 4. Torch 兼容与生态
 
-```python
-a.name('a')
-print(a.name())
-# Output: a
+`jittor-compat` 是独立发行模块，源码在本仓库的 [`compat/`](compat/)。
+在安装好对应版本 `jittor` 的专用环境中执行：
+
+```bash
+# PyPI 安装（正式发布后）
+python -m pip install jittor-compat
+
+# 或从本仓库源码安装
+python -m pip install -e ./compat
+
+# 部署环境级 import torch 入口并校验
+jittor-torch-shim
+jittor-torch-shim --check
 ```
 
-### Operations
+随后按[Torch 兼容指南](docs/compatibility/torch.md)运行训练示例。在 CUDA 上、每步输入形状保持不变时，
+推理可用 `torch.compile(model, mode="reduce-overhead")`，它会在 `no_grad` 下重放已捕获的计算图；训练则需把完整训练步（前向、反向与 `optimizer.step()`）封装为函数后调用 `torch.compile(train_step, mode="reduce-overhead")`，以捕获整步设备图（详见[静态图重放](docs/development/runtime/static-graph-replay.md)）。
+详细部署与排查见[安装与部署](docs/compatibility/torch-shim.md)。`jittor-compat` 提供的 `torch` 入口与真实 PyTorch 会争用同一个模块名，两者请分别安装在不同的 Python 环境中。
 
+vLLM、Transformers、verl 等下游集成在
+**[JittorEcosystem](https://github.com/JittorEcosystem)** 独立维护。
+每个仓库负责上游版本、适配代码、测试、教程入口，以及功能和芯片支持范围。
+请以目标仓库的固定版本与验收记录为准：导入成功不代表训练、推理和分布式路径均可用。
 
-Jittor'op is simular with numpy. Let's try some operations. We create Var `a` and `b` via operation `jt.float32`, and add them. Printing those variables shows they have the same shape and dtype.
+<a id="tutorials"></a>
+## 5. 文档与教程
 
+| 你要做什么 | 从这里开始 |
+| --- | --- |
+| 了解 Jittor 2.0 升级变更与迁移清单 | [2.0 发布说明](docs/project/releases/2.0.md) |
+| 安装并训练第一个模型 | [入门指南](docs/getting-started/index.md) |
+| 系统学习原生 Jittor 或 Torch 兼容接口 | [教程目录](examples/notebooks/README.md) |
+| 查 API、设备、精度与执行机制 | [API 参考](docs/api/index.md) · [核心概念](docs/notes/index.md) |
+| 配置分布式训练或排查错误 | [使用指南](docs/guides/index.md) |
+| 分析性能和显存 | [性能优化](docs/performance/index.md) · [基准仓库](https://github.com/JittorEcosystem/jittor-benchmark) |
+| 查看可运行示例和社区模型 | [示例](examples/README.md) · [社区项目](docs/project/community/projects.md) |
 
-```python
-import jittor as jt
-a = jt.float32([1,2,3])
-b = jt.float32([4,5,6])
-c = a*b
-print(a,b,c)
-print(type(a), type(b), type(c))
-# Output: float32[3,] float32[3,] float32[3,]
-# Output: <class 'jittor_core.Var'> <class 'jittor_core.Var'> <class 'jittor_core.Var'>
-```
-Beside that, All the operators we used `jt.xxx(Var, ...)` have alias `Var.xxx(...)`. For example:
+完整入口：[Jittor 2.0 文档](docs/index.md)。教程以 Markdown 维护，生成 notebook 的方法见
+[示例说明](examples/README.md#怎么跑教程)。官网资源与历史教程见
+[Jittor 官网](https://cg.cs.tsinghua.edu.cn/jittor/)。
 
+<a id="contributing"></a>
+## 6. 贡献
 
-```python
-c.max() # alias of jt.max(c)
-c.add(a) # alias of jt.add(c, a)
-c.min(keepdims=True) # alias of jt.min(c, keepdims=True)
-```
+欢迎提交缺陷复现、代码、测试、文档和性能改进。先阅读[贡献指南](CONTRIBUTING.md)，
+再按[开发文档](docs/development/index.md)选择相关模块与验证方式。
+问题报告请附版本、设备、最小脚本及完整错误信息，提交到
+[GitHub Issues](https://github.com/Jittor/jittor/issues)。
 
-if you want to know all the operation which Jittor supports. try `help(jt.ops)`. All the operation you found in `jt.ops.xxx`, can be used via alias `jt.xxx`.
+| 目录 | 内容 |
+| --- | --- |
+| `python/`、`src/`、`backends/` | Python 接口、C++ 核心与设备后端 |
+| `compat/` | 可选 Torch 兼容模块及其测试 |
+| `tests/` | 核心与仓库契约测试 |
+| `docs/`、`examples/` | 文档与示例 |
+| `tools/` | 维护工具 |
 
+目录和打包规则见[仓库布局](docs/development/repository-layout.md)。参与项目请遵守
+[行为准则](CODE_OF_CONDUCT.md)与[治理规则](docs/project/community/governance.md)。
 
-```python
-help(jt.ops)
-# Output:
-#   abs(x: core.Var) -> core.Var
-#   add(x: core.Var, y: core.Var) -> core.Var
-#   array(data: array) -> core.Var
-#   binary(x: core.Var, y: core.Var, op: str) -> core.Var
-#   ......
-```
-### More
+## 7. 引用
 
-
-If you want to know more about Jittor, please check out the notebooks below:
-
-
-* Quickstart
-    - [Example: Model definition and training][1]
-    - [Basics: Op, Var][2]
-    - [Meta-operator: Implement your own convolution with Meta-operator][3]
-* Advanced
-    - [Custom Op: write your operator with C++ and CUDA and JIT compile it][4]
-    - [Profiler: Profiling your model][5]
-    - Jtune: Tool for performance tuning
-
-
-
-[1]: python/jittor/notebook/example.src.md	"example"
-[2]: python/jittor/notebook/basics.src.md	"basics"
-[3]: python/jittor/notebook/meta_op.src.md	"meta_op"
-[4]: python/jittor/notebook/custom_op.src.md	"custom_op"
-[5]: python/jittor/notebook/profiler.src.md	"profiler"
-
-Those notebooks can be started in your own computer by `python3.7 -m jittor.notebook`
-
-
-## Contributing
-
-
-Jittor is still young. It may contain bugs and issues. Please report them in our bug track system. Contributions are welcome. Besides, if you have any ideas about Jittor, please let us know.
-
-**Before contributing, please read our [Contributing Guide](CONTRIBUTING.md).** We also ask that all participants follow our [Code of Conduct](CODE_OF_CONDUCT.md). For information about the project's governance structure and how contributors can grow within the community, see our [Governance Document](GOVERNANCE.md).
-
-You can help Jittor in the following ways:
-
-* Citing Jittor in your paper
-* recommend Jittor to your friends
-* Contributing code (see [Contributing Guide](CONTRIBUTING.md))
-* Contributed tutorials and documentation
-* File an issue
-* Answer jittor related questions
-* Light up the stars
-* Keep an eye on jittor
-* ......
-
-## Contact Us
-
-
-
-
-
-Website: http://cg.cs.tsinghua.edu.cn/jittor/
-
-Email: jittor@qq.com
-
-File an issue: https://github.com/Jittor/jittor/issues
-
-QQ Group: 836860279
-
-
-<img src="https://github.com/Jittor/jittor/assets/62846124/8dd830bd-b31c-4e4f-9a78-5fd7a3409145" width="200"/>
-
-## The Team
-
-
-Jittor is currently maintained by the [Tsinghua CSCG Group](https://cg.cs.tsinghua.edu.cn/). If you are also interested in Jittor and want to improve it, Please join us!
-
-
-## Citation
-
-
-```
+```bibtex
 @article{hu2020jittor,
   title={Jittor: a novel deep learning framework with meta-operators and unified graph execution},
   author={Hu, Shi-Min and Liang, Dun and Yang, Guo-Ye and Yang, Guo-Wei and Zhou, Wen-Yang},
@@ -388,9 +236,6 @@ Jittor is currently maintained by the [Tsinghua CSCG Group](https://cg.cs.tsingh
 }
 ```
 
-## License
+## 8. 许可证
 
-
-Jittor is Apache 2.0 licensed, as found in the LICENSE.txt file.
-
-
+[Apache License 2.0](LICENSE.txt)。

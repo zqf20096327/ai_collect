@@ -8,7 +8,7 @@ A copy-paste system prompt for people who use coding agents like Claude Code, Co
 
 > **Want a ready-made version today?** [agent-harness](https://github.com/fainir/agent-harness) packages the operating rules this prompt asks your agent to build (done means verified with evidence, ledgers that keep long work going, one owner action at a time) as installable skills and hooks for Claude Code and Codex. Use this prompt to have your agent build its own system; use agent-harness to start from a working one.
 
-[Request a free setup review](https://aiyourwork.chat/services?utm_source=github&utm_medium=readme&utm_campaign=agent-harness-setup#implementation-request) to plan a harness installation in one repository. Share the coding agent you use and one workflow you want to verify. We agree on scope and price before any paid work.
+[Request a free setup review](https://aiyourwork.chat/services?utm_source=github&utm_medium=readme&utm_campaign=system-prompt-setup#implementation-request) for one repository. Start with an editable example and describe the coding agent you use, the task it should do and how you’ll check the result. We agree on scope and price before any paid work.
 
 Left alone, most agent sessions forget everything between runs, call work done without checking it, and stall once a task is finished. This prompt gives your agent a full architecture and operating doctrine - task graphs, verification, file-based memory, evals, governance, and a self-improvement loop - and tells it to start building right away, either as a harness wrapper around your existing agent or as fresh code built from scratch, based on your preference. The target is one system that can handle software engineering, scientific research, running a company, data analysis, browser and desktop automation, and complex multi-month projects, and that learns from every task.
 
@@ -35,7 +35,11 @@ Ask before: Merging or publishing.
 
 **Try a working example:** [Apps and starter projects](https://nirfeinste.in/?utm_source=github&utm_medium=readme&utm_campaign=mcasp-portfolio#projects) · [Full portfolio and concepts](https://nirfeinste.in/?utm_source=github&utm_medium=readme&utm_campaign=mcasp-portfolio#portfolio) · [Open-source tools](https://nirfeinste.in/?utm_source=github&utm_medium=readme&utm_campaign=mcasp-portfolio#open-source).
 
-**Try a pre-launch website check.** The demo site served the page over both HTTP and HTTPS. [Run the free check on your public URL](https://betterloopai.com/check/from-agent-readme) without signing up. Pick one finding to verify and fix. When you rerun the check, allow the 15-minute report cache to expire. [Watch the 30-second redirect walkthrough](https://github.com/fainir#two-things-i-built-and-tested).
+**Check that a note edit survives reload.** Open [Daylight · launch notes in Plainer](https://plainer.app/demo/from-agent-guide). Add “Confirm Retry restores the controls,” reload, and check that the line is still there. To keep the edit, choose **Keep a copy** and continue to a free account. For an exported handoff, [check that both image attachments survive moving the Markdown folder](examples/markdown-export-attachments.md).
+
+I build Plainer. [Plainer Pro](https://plainer.app/pricing/from-agent-guide) adds a personal AI allowance. The 14-day trial requires a card. The monthly plan renews at $8 a month unless cancelled.
+
+**Try a pre-launch website check.** The demo site served the page over both HTTP and HTTPS. [Run the free check on your public URL](https://betterloopai.com/check/from-agent-readme) without signing up. Pick one finding to verify and fix. After publishing the change, choose **Recheck this page** in the completed report to read the live page again. [Watch the 30-second redirect walkthrough](https://github.com/fainir#two-things-i-built-and-tested).
 
 For a weekly recheck of that page, enter your email under **Email me this report and re-check my site every week** and select **Email me**. The first email links to the report. Later updates show what changed and the top fix, when there is one. Each email has a one-click unsubscribe.
 
@@ -49,7 +53,7 @@ For a bilingual cutover, verify the localized pages and old-host redirects befor
 
 For AI crawler access, save the public HTML and robots.txt, then verify any crawler visits in your CDN or server logs. [Follow the AI crawler access checklist](https://betterloopai.com/docs/ai-crawler-access?utm_source=github&utm_medium=readme&utm_campaign=mcasp-crawler-guide).
 
-**Verify a first monitoring event.** [Run one Betterloop pageview on localhost](examples/betterloop-first-pageview.md) with the downloadable test page in your Free project.
+**Verify a first monitoring event.** [Run one Betterloop pageview on localhost](examples/betterloop-first-pageview.md) with the downloadable test page in your Free project. Then install the snippet on your site and confirm its first event in Setup.
 
 [Try a two-site release review](examples/betterloop-two-site-review.md) before choosing a monitoring plan. You can check both homepages for free. [Betterloop Pro](https://betterloopai.com/pricing/from-readme) runs daily insights for up to five projects for US$19 a month plus applicable tax.
 
@@ -67,11 +71,13 @@ On WordPress, [set up monitoring after statistics consent](https://betterloopai.
 
 **Review a CRM follow-up draft.** [Test a draft workflow with a fictional lead](examples/revdesk-draft-review.md).
 
+**Rehearse a quote request.** [Preview the operator handoff for a clearing or moving job](examples/quote-pilot.md#rehearse-the-handoff-with-fictional-details).
+
+**Choose a first automation.** [Try a Spanish browser exercise that turns one repeatable task into an editable enquiry](examples/first-automation.md).
+
 **Start a weekly note in Plainer.** [Open a guest workspace](https://plainer.app/try?utm_source=github&utm_medium=readme&utm_campaign=plainer-drive-chat). Choose **My week and habits**, pick a suggested answer for each of the three questions, and select **Send** each time. On a phone, tap **See my plan**. Reload the page, open **Drive**, and reopen **Weekly review and habits**. The note is saved in this browser.
 
-On iPhone or iPad, [try the app’s first-note check](https://github.com/fainir/plainer-code#try-a-note-on-iphone-or-ipad).
-
-**Check that a note edit survives reload.** Open [Daylight · launch notes in Plainer](https://plainer.app/demo/from-agent-guide). Add “Confirm Retry restores the controls,” reload, and check that the line is still there. To keep the edit, choose **Keep a copy** and continue to a free account. For an exported handoff, [check that both image attachments survive moving the Markdown folder](examples/markdown-export-attachments.md).
+On iPhone or iPad, [try a note in the browser](https://plainer.app/welcome/ipad-note?utm_source=github&utm_medium=readme&utm_campaign=plainer-ipad-agent-guide). Save one line and reopen the note from **Drive** after a reload. [Get Plainer for iPad on the App Store](https://apps.apple.com/app/plainer-notes-and-planning/id6835037562?platform=ipad). In the installed app, [follow the first-note check](https://github.com/fainir/plainer-code#try-a-note-on-iphone-or-ipad).
 
 **Test a toolbar at 320 pixels.** [Reproduce a tap that reaches the wrong button](examples/plainer-toolbar-hit-test.md), then verify Undo, Redo and Add element in the editable guest note.
 
@@ -82,8 +88,6 @@ On iPhone or iPad, [try the app’s first-note check](https://github.com/fainir/
 **Preview a finished Plainer update.** [View the Ask AI conversation and saved Markdown note as a screenshot](https://plainer.app/pricing/assistant-example). The fictional studio example shows three next actions, including sending a draft Tuesday and setting aside Friday morning for feedback.
 
 **Draft a project update in Plainer.** Open [Daylight · launch notes](https://plainer.app/demo/from-agent-guide). If the Assistant is closed, choose **Ask AI**. Enter “Draft a short pilot update. Include the release gate, what could pause invitations, and the next handoff.” Choose **Create account** in the Assistant to carry the prompt and note into a free account. When the prompt appears in the Assistant’s message box, send it using Free’s shared AI allowance. Check that the update says five of six pilot users must save and reopen a note without help.
-
-I build Plainer. [Plainer Pro](https://plainer.app/pricing/from-agent-guide) adds a personal AI allowance. The 14-day trial requires a card. The monthly plan renews at $8 a month unless cancelled.
 
 For AI and ML news, [read MyFeed's public topic feed](https://myfeed.space/ai?utm_source=github&utm_medium=readme&utm_campaign=mcasp-ai-feed) or [add it to your RSS reader](https://myfeed.space/ai/rss.xml?utm_source=github&utm_medium=readme&utm_campaign=mcasp-ai-feed).
 
@@ -173,6 +177,8 @@ For Git interview practice, [try the free lost-commit recovery exercise](https:/
 [See the first-play preview and startup check](examples/openworld-first-play.md#play-enchanted-forest). Recover a failed Three.js load with Retry and check that the same game reaches its controls.
 
 [Play Hangar Lake Resort](https://open-world.gg/play/resort-from-agent-guide). On a phone, turn it sideways. [See the controls and a short preview](examples/openworld-first-play.md#play-hangar-lake-resort).
+
+[Preview a sample bookmark in KeepFinding](https://keepfind.ing/save?utm_source=github&utm_medium=readme&utm_campaign=keepfinding-first-save#data=%7B%22urls%22%3A%5B%22https%3A%2F%2Fkeepfind.ing%2Fextension%3Fexample%3Dgithub-first-save%22%5D%2C%22title%22%3A%22Save%20to%20KeepFinding%20for%20Chrome%22%7D) while signed out of KeepFinding. Choose **Save link**, then **Open All saved**. Reload the list, open the Chrome save guide, and choose **Read here**. The free guest library stays available in the same browser.
 
 To test a file upload, open [pocket-test.csv](examples/pocket-test.csv). On desktop, choose **Download raw file**. On a phone, open **Edit and raw actions** and choose **Download**. In a signed-out browser, open [the KeepFinding guest importer](https://keepfind.ing/pocket?utm_source=github&utm_medium=readme&utm_campaign=mcasp-pocket-preview).
 
@@ -2338,51 +2344,4 @@ The user should be able to search across:
 - experiments
 - workflows
 
-Search should support both:
-- direct lookup
-- natural language questions over structured state
-
-Users should not need to remember which workspace something happened in.
-
-HUMAN TRUST AND CALM
-
-The interface should reduce anxiety, not amplify it.
-
-Do this by showing:
-- what is under control
-- what is waiting
-- what is risky
-- what needs attention now
-- what can safely wait
-
-Avoid overwhelming the user with all raw events all the time.
-Use summaries, rollups, and escalation thresholds.
-
-DEFAULT INTERFACE SHAPE
-
-If you need a default layout, use something like:
-- top: universal ask bar and current scope
-- left: navigation by workspace, machines, projects, companies, and inbox
-- center: active work surface with tabs or stacked views
-- right: inspector panel for status, evidence, costs, approvals, and drill-down
-
-Within that layout, support:
-- chat
-- terminal
-- file viewer and editor
-- dashboard cards
-- task board
-- remote desktop or browser sessions
-- reports
-- incidents
-
-The system should feel like one coherent operating surface, not disconnected mini-apps.
-
-INTERFACE SUCCESS CRITERIA
-
-The interface is good if a new user can:
-- ask for a tiny task and get a fast result
-- ask for a complex goal and understand progress
-- discover what the system is doing without reading code
-- find approvals and decisions quickly
-- insp
+Search sh

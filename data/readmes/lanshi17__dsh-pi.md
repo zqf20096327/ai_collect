@@ -1,10 +1,62 @@
 # dsh-pi
 
-**English** · [中文](docs/README.zh-CN.md)
+[![npm version](https://img.shields.io/npm/v/%40deepseek-harness-pi%2Fdsh-pi?color=5B58FF)](https://www.npmjs.com/package/@deepseek-harness-pi/dsh-pi)
+[![license](https://img.shields.io/npm/l/%40deepseek-harness-pi%2Fdsh-pi)](https://github.com/lanshi17/dsh-pi/blob/master/LICENSE)
+[![node](https://img.shields.io/node/v/%40deepseek-harness-pi%2Fdsh-pi)](https://nodejs.org)
 
-Terminal front end and plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). DSH owns agents, models, tools, permissions and sessions; dsh-pi adds an interactive terminal, durable rules, memory, skills, prompt commands and `/dsh` controls.
+**English** · [中文](https://github.com/lanshi17/dsh-pi/blob/master/docs/README.zh-CN.md) · [Live Demos](#live-demos) · [Quick Start](#quick-start) · [Commands](https://github.com/lanshi17/dsh-pi/blob/master/docs/COMMANDS.md) · [Configuration](https://github.com/lanshi17/dsh-pi/blob/master/docs/CONFIGURATION.md)
 
-## Install
+**A native fullscreen coding terminal and plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH).**
+
+Review Git diffs, run workspace tests inline, predict your next prompt with `Tab` ghost completion, inspect live token & KV-cache usage, manage encrypted credentials, and run multi-agent workflows—all inside one responsive terminal that shares the same agent loop across interactive TUI, print/JSON, RPC, SDK, and ACP.
+
+![Live dsh-pi v0.17.0 walkthrough: /git diff, inline !node test execution, and a real deepseek-v4.1-flash conversation referencing @shipping.mjs](https://raw.githubusercontent.com/lanshi17/dsh-pi/master/docs/assets/demo-review.gif)
+
+*Real-machine capture (`deepseek-v4.1-flash`): `/git diff` inspects a one-character change (`>` → `>=`), `!node shipping.test.mjs` verifies `$49`/`$50`/`$51` carts inline, and the agent reads `@shipping.mjs` to summarize the boundary table.*
+
+---
+
+## Highlights
+
+- **Fullscreen Pinned Composer & Cross-Screen Copy** — Your prompt stays pinned at the bottom with a thin divider while mouse wheel or `PgUp`/`PgDn` scrolls the transcript. Hold left-click and drag across screens to copy verbatim, or switch to inline mode in `/settings`.
+- **Model-Generated Prompt Prediction (`v0.17.0`)** — After each turn (or on a typing pause), the model predicts your likely next follow-up as inline ghost text. Press **`Tab`** or **`Right Arrow`** at the end of the line to fill, narrow by typing its prefix, press `Esc` to dismiss, or toggle live in `/settings`.
+- **Framed Diagnostics & Live Side Panel** — Toggle the live right-hand session panel with `Ctrl+B`, or open rounded, scrollable overlays for `/status`, `/context`, `/settings`, `/dsh hub`, `/dsh stats`, `/tool`, `/git diff`, `/model`, `/resume`, and `/keys`.
+- **Built-in Provider Catalog & DeepSeek APIs** — Supports DeepSeek Responses, Anthropic Messages, and OpenAI-compatible routes. `/provider add` searches the built-in catalog, accepts masked API keys into AES-256-GCM encrypted SQLite storage, and selects a default model automatically.
+- **Live OCR & 11-Engine Web Search** — Configure DeepSeek OCR, MinerU, or PaddleOCR via `/settings ocr` and built-in multi-engine `web_search` fallback (Exa, Tavily, SerpApi, Semantic Scholar, OpenAlex, Startpage, DuckDuckGo, Ecosia, Google, Mojeek, Bing) via `/settings search`.
+- **Encrypted Data Center & Multi-Agent Orchestration** — Manage cross-workspace sessions, backups, routes, and encrypted keys in `/data` and `/secrets`; coordinate subagents with `/supervisor`, `/team`, `dsh_decide`, `dsh_dispatch`, and `dsh_assess`.
+
+---
+
+## Live Demos
+
+Every recording below is captured directly from a real `dsh-pi v0.17.0` PTY session running live conversations on `deepseek-v4.1-flash`.
+
+### 1. Model-Generated Prompt Prediction (`Tab` / `→` Ghost Completion)
+
+After the model explains `shipping.mjs`, `dsh-pi` predicts the next follow-up (`Change the free-shipping threshold to 75. · Tab`) directly inside the composer. One `Tab` fills it and `Enter` executes a real multi-step edit + verification turn.
+
+![Real-machine demo of v0.17.0 model-generated prompt prediction and Tab acceptance](https://raw.githubusercontent.com/lanshi17/dsh-pi/master/docs/assets/demo-predict.gif)
+
+### 2. Live Side Panel, Context Meter, Settings & Diagnostics
+
+Toggle the persistent right-hand session panel (`Ctrl+B`), inspect token composition in `/context`, adjust live toggles in `/settings` (`Prompt prediction`, `TypeSafe`, `OCR`, `Web Search`), and browse `/dsh stats` and `/status` with full pagination.
+
+![Real-machine tour of Ctrl+B side panel, /context, /settings, /dsh stats, and /status overlays](https://raw.githubusercontent.com/lanshi17/dsh-pi/master/docs/assets/demo-panels.gif)
+
+### 3. Guided Provider Setup & Masked Key Entry
+
+Search the built-in catalog via `/provider add`, enter your API key in the masked input field (stored in AES-256-GCM encrypted SQLite), and inherit the route's endpoint, protocol, and model list automatically.
+
+<details>
+<summary>Watch provider onboarding · catalog search, masked API key entry, and model selection</summary>
+
+![Real-machine demo of /provider add catalog search and masked API key entry](https://raw.githubusercontent.com/lanshi17/dsh-pi/master/docs/assets/demo-provider.gif)
+
+</details>
+
+---
+
+## Quick Start
 
 Requires Node `^22.19 || >=24` and DSH `0.3.x` (`>=0.3.0-rc.2 <0.4.0`). Interactive profiles need `pnpm`.
 
@@ -13,36 +65,65 @@ npm install -g pnpm@12 @deepseek-ai/dsh @deepseek-harness-pi/dsh-pi
 dsh-pi
 ```
 
-`dsh-pi setup` creates the profile explicitly; `dsh-pi doctor` checks runtime and profile. Interactive startup checks for a newer DSH at most once every six hours (`DSH_PI_AUTO_UPDATE=0` disables it; `dsh-pi update-dsh` checks immediately).
+1. **Explore the workspace** — Launch `dsh-pi` in any Git repository. Type `/` to browse commands, `/git diff` to inspect unstaged edits, or `Ctrl+B` to toggle the live session panel.
+2. **Connect a provider** — Run `/provider add`, search for DeepSeek or any built-in provider, enter your API key in the masked field, and press `Enter` to activate the default model (or press `Tab` to customize endpoint/protocol).
+3. **Start working** — Try `Explain the first example in @README.md`. Press `Ctrl+O` to cycle tool detail levels, and press `Tab` or `→` to accept predicted follow-ups.
 
-## Usage
+The first interactive launch initializes a DSH profile automatically. Use `dsh-pi setup` to repair a profile and `dsh-pi doctor` to check runtime health. Set `DSH_PI_AUTO_UPDATE=0` to disable the 6-hour DSH update check or run `dsh-pi update-dsh` manually.
+
+---
+
+## Work in the Terminal
+
+| When you want to… | Try this |
+| --- | --- |
+| Accept a predicted follow-up | Press `Tab` or `→` at the end of the prompt; press `Esc` to dismiss or toggle in `/settings`. |
+| Compare two approaches | Use `/fork` to branch the conversation and `/tree` to inspect session lineage. |
+| Find an earlier decision | Search transcripts with `Ctrl+F` / `/find`, or reuse past prompts via `Ctrl+P` / `/history`. |
+| Inspect tokens & KV cache | Open `/context` for message-level occupancy or `Ctrl+B` for the live session panel. |
+| Review a larger change | Run `/supervisor --plan Review the API and tests` to preview parallel workers; open `/team` for the task board. |
+| Reuse project conventions | Manage rules, memory, and skills via `/dsh` (`dsh_rule`, `dsh_memory`, `/skill:<name>`). |
+| Work over SSH | Run `dsh-pi attach` locally to paste images/files to a remote session; use `/copy code` to copy code blocks back. |
+| Share a walkthrough | Export a self-contained HTML transcript with `/export` or Markdown with `/save`. |
+
+Switch models with `/model`, tune reasoning effort with `/effort`, or personalize the terminal with `/theme`, `/vim on`, and `/lang zh`.
+
+---
+
+## From the Shell (Headless & Scripting)
 
 ```sh
-dsh-pi                               # interactive terminal, or one initial prompt
-dsh-pi -p 'Summarize this repository' # native DSH one-shot answer
-git diff | dsh-pi                    # native DSH reads stdin
-dsh-pi -c                            # continue the latest available chat here, or start fresh
-dsh-pi --resume <session-id>         # resume a session
+dsh-pi                                       # interactive terminal, or pass an initial prompt
+dsh-pi -p 'Summarize this repository'        # native DSH one-shot answer
+git diff | dsh-pi                            # native DSH reads stdin
+dsh-pi --mode json 'Summarize this repo'     # newline-delimited JSON events
+dsh-pi -c                                    # continue the latest session in this directory
+dsh-pi --resume <session-id>                 # resume a specific session
 ```
 
-Highlights: `/provider add` (`Ctrl+K` masked key), `/model`, `/provider`, `/effort`; `/new`, `/resume`, `/fork`, `/rewind`; `/find`, `/history`; `!<command>` shell lines and `/bg`; `/dsh` for rules, memory, skills, keywords and workflows; `/commit`, `/export`, `/shake`, `/retry`, `/reload-plugins`.
+Piped stdin, redirected stdout, and `-p` / `--mode json` run through native DSH headless while still loading `dsh-pi` rules, memory, skills, hooks, and tools.
 
-## Data and backups
+---
 
-Open `/data` for conversation search, archive and resume, provider and model settings, masked API key entry, and SQLite backups. `dsh-pi data --help` lists [offline management commands](docs/COMMANDS.md#data-center). Database snapshots exclude the encryption key and attachments.
+## Data, Credentials & Backups
 
-Persistent data lives under the directory printed by `dsh-pi data`: sessions, providers, models, presets and AES-256-GCM encrypted credentials in `data/dsh/dsh-pi.sqlite`. Before upgrading or uninstalling, stop all processes and back up that whole directory; keep `data/dsh/credentials.key` with the database. `dsh-pi import-data` copies trusted legacy data and leaves the originals in place.
+Open `/data` (or `/secrets`) for cross-workspace session search, archiving, provider/model editing, masked AES-256-GCM API key storage, and SQLite snapshots. Run `dsh-pi data --help` for offline CLI management.
+
+Persistent data lives under the path printed by `dsh-pi data` (`data/dsh/dsh-pi.sqlite` + `data/dsh/credentials.key`). Before upgrading or uninstalling, stop running instances and back up that whole directory. Use `dsh-pi import-data` to migrate legacy DSH data non-destructively.
+
+---
 
 ## Documentation
 
 | Document | Contents |
 | --- | --- |
-| [docs/FEATURES.md](docs/FEATURES.md) | Terminal surfaces, SSH attachments, rules/memory/skills |
-| [docs/COMMANDS.md](docs/COMMANDS.md) | Terminal commands and `/dsh` subcommands |
-| [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | Config keys, defaults and environment variables |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Row map, profile layout and package invariants |
-| [CHANGELOG.md](CHANGELOG.md) | Release history |
-| [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) | Upstream attribution |
+| [docs/README.zh-CN.md](https://github.com/lanshi17/dsh-pi/blob/master/docs/README.zh-CN.md) | 完整中文文档与中文实机演示 |
+| [docs/FEATURES.md](https://github.com/lanshi17/dsh-pi/blob/master/docs/FEATURES.md) | Terminal surfaces, prompt prediction, SSH attachments, OCR, Web Search, TypeSafe judge |
+| [docs/COMMANDS.md](https://github.com/lanshi17/dsh-pi/blob/master/docs/COMMANDS.md) | All terminal slash commands and `/dsh` subcommands |
+| [docs/CONFIGURATION.md](https://github.com/lanshi17/dsh-pi/blob/master/docs/CONFIGURATION.md) | Configuration schema, defaults, and environment variables |
+| [docs/ARCHITECTURE.md](https://github.com/lanshi17/dsh-pi/blob/master/docs/ARCHITECTURE.md) | Architecture map, profile layout, and package invariants |
+| [CHANGELOG.md](https://github.com/lanshi17/dsh-pi/blob/master/CHANGELOG.md) | Release history |
+| [THIRD_PARTY_NOTICES.md](https://github.com/lanshi17/dsh-pi/blob/master/THIRD_PARTY_NOTICES.md) | Upstream attribution |
 
 Development: `pnpm install && pnpm run check`.
 

@@ -32,7 +32,7 @@ references and assets, into `.claude/skills/` for Claude Code or
 
 ## Skills
 
-26 skills. Install any of them with `npx skills add av/skills --skill <name>`.
+27 skills. Install any of them with `npx skills add av/skills --skill <name>`.
 
 ### Orchestration & autonomous work
 
@@ -93,6 +93,8 @@ references and assets, into `.claude/skills/` for Claude Code or
 ### Agent craft
 
 <img src="./assets/logos/discipline.svg" width="26" align="top" alt="">&nbsp;**[discipline](./discipline)** — Bulletproof agent operating protocol for failure prevention.
+
+<img src="./assets/logos/prime.svg" width="26" align="top" alt="">&nbsp;**[prime](./prime)** — Use when the user asks you to prime yourself, think through the approach before starting, or consider how a particular expert would tackle the task.
 
 <img src="./assets/logos/improve-skill.svg" width="26" align="top" alt="">&nbsp;**[improve-skill](./improve-skill)** — Improve an existing agent SKILL.md through one gated cycle: select the target (default this skill), snapshot the committed baseline, diagnose against skill-design-principles plus four…
 

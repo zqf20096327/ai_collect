@@ -165,7 +165,9 @@ All three systems use **DeepSeek-V4-Pro** as the base model, so the comparison i
 
 ## What's in This Edition
 
-This repository is the open, single-user MatOS edition. It ships two asset profiles:
+Run `./deploy.sh` for a personal installation. For a shared server, use `./deploy.sh --multi-user` to start [team mode](docs/team.md) with separate per-user containers, the same OpenDesign workspace, and the same DSH runtime. The team gateway requires Node.js 24 and Docker.
+
+Two asset profiles are available.
 
 | | Workspace profile (default) | Benchmark profile |
 |---|:---:|:---:|
@@ -239,7 +241,7 @@ On first visit, the welcome page asks for a DeepSeek API key if you did not give
 | `./deploy.sh report` | Bundle diagnostics for whoever helps you troubleshoot |
 | `./deploy.sh uninstall` | Stop the service and remove autostart; files and data are kept |
 
-Every check and failure prints a code (`C01`–`C18`, `I01`–`I06`, `R01`–`R03`, `A01`). The [deployment guide](docs/deploy.md) (Chinese) explains each code and its fix, plus upgrades, backup and migration.
+Every check and failure prints a code (`C01`–`C18`, `I01`–`I07`, `R01`–`R03`, `A01`). The [deployment guide](docs/deploy.md) (Chinese) explains each code and its fix, plus upgrades, backup and migration.
 
 <details>
 <summary><strong>Manual setup</strong> (system Node.js 24 and Bun 1.3.14)</summary>

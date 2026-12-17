@@ -13,8 +13,7 @@
 </p>
 
 <p align="center">
-  <b>LumReels</b> turns a piece of text into a 1080×1920 vertical video in one of 160+ visual styles, with new styles added every week.<br>
-  No stock footage and no drag-and-drop templates. The AI reads a written description of the style and <b>codes a brand-new HTML/SVG/WebGL scene</b> for your content. Then it renders an MP4 with music, sound effects and an English or Vietnamese voice-over.
+  <b>LumReels turns a piece of text into a vertical video in one of 160+ styles: the AI codes a brand-new animated scene for your words and renders it to MP4 with music and voice-over.</b>
 </p>
 
 <p align="center">
@@ -22,9 +21,18 @@
   <br><sub>Black hole · Ten materials · Risograph poster · Nacre desert · PS1 low-poly game · Long-exposure light trails</sub>
 </p>
 
+**Install**
+
+- **macOS / Linux:** `curl -fsSL https://raw.githubusercontent.com/lumtekvn/lumreels/main/install/unix/install.sh | bash` then run `lumreels`
+- **Windows:** download [`LumReels-Setup.zip`](https://github.com/lumtekvn/lumreels/releases/latest/download/LumReels-Setup.zip), extract it, double-click `LumReels-Setup.cmd`
+
+Then paste an Anthropic key, or use Claude Code or a local model, and make your first video. Watch every style with sound on **[reels.lumtek.net](https://reels.lumtek.net)** · [Install details](#install)
+
 ---
 
 ## What it does
+
+No stock footage and no drag-and-drop templates. The AI reads a written description of the style and **codes a brand-new HTML/SVG/WebGL scene** for your content, checks its own preview frames, then renders a 1080×1920 MP4 with music, sound effects and an English or Vietnamese voice-over.
 
 |  |  |
 |---|---|
@@ -37,7 +45,7 @@
 | 🔤 **Typography that holds up** | 25 font families with full Vietnamese diacritics. Missing glyphs, overflowing text and tiny type are flagged before rendering. |
 | ✂️ **Edit your own footage** (beta) | Drop in a talking-head clip you filmed and pick an edit style: LumReels transcribes it (Whisper large-v3, Vietnamese), lets Claude cut the pauses, false starts and retakes, then adds word-timed captions, punch-in zooms, a 9:16 reframe that follows your face, your music ducked under your voice and sound effects, mixed to −14 LUFS. Revise in plain words ("cut the first 3 seconds", "fewer zooms") without re-analysing. One-time setup: `node edit/setup.mjs` (Python 3.10–3.12, ~6 GB with the speech model). UI tab, `node cli.mjs edit`, REST `/api/edits`, MCP `edit_video`. |
 | 🎞️ **Long video to reels** (beta) | Paste a file path or a YouTube link (yt-dlp, only videos you have the rights to) of a podcast or livestream up to 4 hours: LumReels transcribes it in resumable 5-minute blocks, Claude picks moments that stand on their own, scores them 0–100 and says why. Review, nudge the edges, pick a style per clip, then build each one into a 9:16 reel you can keep editing in Studio, or let it auto-build the top N. UI tab, `node cli.mjs long`, REST `/api/longs`, MCP `cut_long_video`. |
-| 🎥 **B-roll** (beta) | In Edit, LumReels reads what you say and suggests matching cutaways: free stock from Pexels and Pixabay (your own free key), your own clips from **My footage** (tag them, say the tag, it cuts in), or a segment you pick from YouTube right inside the app (search by keyword, Creative Commons by default, set in/out while watching, up to 60 s). B-roll gets its own row on the Studio timeline. CLI `broll-lib`, MCP `add_broll`. |
+| 🎥 **B-roll** (beta) | In Edit, LumReels reads what you say and suggests matching cutaways: free stock from Pexels and Pixabay (your own free key), your own clips from **My footage** (tag them, say the tag, it cuts in), or a segment you pick from YouTube right inside the app (search by keyword, Creative Commons by default, set in/out while watching, up to 60 s). Or tick up to 5 clips with **Let AI look** and press **AI pick segments**: the AI watches them and proposes which 2–6 s parts fit which moment of your talk, with a reason for each; accept one or all. B-roll gets its own row on the Studio timeline. CLI `broll-lib`, MCP `add_broll`. |
 
 ## Style library
 
@@ -47,6 +55,24 @@
 </p>
 
 ## Install
+
+### macOS / Linux: one command
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/lumtekvn/lumreels/main/install/unix/install.sh | bash
+lumreels        # starts the app and opens http://127.0.0.1:4400
+```
+
+1. The installer checks for **Node 22+**, **ffmpeg**, **Chrome or Chromium** and **git**. On macOS it installs what is missing with Homebrew if you have it (it never installs Homebrew itself; without it you get the command for each tool). On Linux it uses `apt`, `dnf` or `pacman`: it shows the exact `sudo` command and runs it only after you answer `y`.
+2. It clones LumReels into `~/.lumreels/app` at the **latest release tag** (`v*`), runs `npm install`, and writes a small `lumreels` command into `~/.local/bin`. It does not edit your shell profile: if `~/.local/bin` is not on your `PATH`, it prints the line to add.
+3. On first launch the **System check** screen opens: paste an Anthropic key or sign in to Claude Code, then click **Make your first video**.
+
+- Check only, change nothing: `curl -fsSL …/install.sh | bash -s -- --dry-run`. Prefer to read it first: `curl -fsSLO https://raw.githubusercontent.com/lumtekvn/lumreels/main/install/unix/install.sh`, read `install.sh`, then `bash install.sh`.
+- Options: `--ref v0.6.0` (tag, commit or branch), `--dir <path>` (or `LUMREELS_INSTALL_DIR`), `--bin <path>`, `--yes` (no questions before `sudo`), `--no-deps` (only report missing tools).
+- Safe to re-run, and that is how you update. `lumreels update` does the same from the installed copy, once that copy includes `install/unix/install.sh` (releases after v0.6.0; on v0.6.0 run the one-line command again). A clone you switched to your own branch stays on that branch. Log: `~/.lumreels/install.log`.
+- Linux: many distros ship a Node older than 22. The installer only takes the distro's `nodejs` package when it is 22 or newer; otherwise it points you to [nodejs.org](https://nodejs.org/en/download) or `nvm install 22`. Chrome installed somewhere unusual: `export CHROME_PATH=/path/to/chrome`.
+- `lumreels <command>` runs the CLI, for example `lumreels templates` or `lumreels make --template 009 --content "…"`.
+- Uninstall: move any videos you want to keep out of `~/.lumreels/app/jobs`, then `rm -rf ~/.lumreels/app ~/.local/bin/lumreels`. Keys and voices stay in `~/.lumreels` until you delete it.
 
 ### Windows: one file, double-click
 
@@ -71,7 +97,7 @@ powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/lum
 **For maintainers:** the installer only sees a new version once a `v*` tag exists on GitHub. To release: bump `version` in `package.json`, commit to `main`, then
 `git tag -a v0.2.0 -m "LumReels 0.2.0" && git push origin v0.2.0`. Then attach `LumReels-Setup.zip` (built by `node install/windows/make-setup-zip.mjs`) to the release and paste its SHA-256 into the notes. Use `vX.Y.Z` (the installer sorts by version, so `v0.10.0` beats `v0.9.0`).
 
-### Manual install (macOS, Linux, or by hand on Windows)
+### Manual install (any OS)
 
 You need **Node 22+**, **ffmpeg** and **Google Chrome**.
 
@@ -84,7 +110,7 @@ npm start        # opens http://127.0.0.1:4400
 
 `npm start` checks GitHub for a newer version first and offers to update (`git pull` + `npm install` when dependencies changed). The UI also shows a banner when an update is available. Skip with `LUMREELS_SKIP_UPDATE=1`, auto-accept with `LUMREELS_AUTO_UPDATE=1`.
 
-Pick a style, type your content, choose length, music and voice, then hit **Create video**. The web UI is in Vietnamese for now; the API, CLI and MCP tools work with content in any language.
+Pick a style, type your content, choose length, music and voice, then hit **Build video**. The web UI is in English and Vietnamese: it follows your browser language, and the **EN / VI** switch in the top-right corner changes it. The API, CLI and MCP tools work with content in any language.
 
 <p align="center"><img src="docs/img/ui-luoi-mau.png" alt="LumReels UI: style grid on the left; content, length and audio on the right" width="88%"></p>
 
@@ -123,7 +149,34 @@ pip install vieneu             # Vietnamese voices, runs locally
 pip install edge-tts           # online fallback for both
 ```
 
-## Connect an AI agent
+## Try it with your agent
+
+LumReels ships an MCP server (stdio) at `mcp/server.mjs`. With the macOS/Linux installer it lives in `~/.lumreels/app/mcp/server.mjs`, with the Windows installer in `%LOCALAPPDATA%\LumReels\app\mcp\server.mjs`; with a manual install, use the folder you cloned.
+
+**Claude Code**
+
+```bash
+claude mcp add --scope user lumreels -- node /path/to/lumreels/mcp/server.mjs
+claude mcp list    # lumreels should show as Connected
+```
+
+**Codex CLI**
+
+```bash
+codex mcp add lumreels -- node /path/to/lumreels/mcp/server.mjs
+```
+
+or add it to `~/.codex/config.toml` yourself:
+
+```toml
+[mcp_servers.lumreels]
+command = "node"
+args = ["/path/to/lumreels/mcp/server.mjs"]
+startup_timeout_sec = 30
+tool_timeout_sec = 180
+```
+
+**Claude Desktop or any other MCP client**
 
 ```jsonc
 // claude_desktop_config.json, .mcp.json, or any MCP client config

@@ -243,7 +243,8 @@ it can query and the query method from the paper. The MCP server says the same w
 carries a short `notice`: the data is medical only, extracted by AI, may be wrong, and is not advice.
 
 **In plain English.** Type a question in the Ask box on [open-aristotle.com](https://open-aristotle.com): Claude Opus writes one
-Prolog clause with the paper's query method, and the engine answers. [examples/query_agent](examples/query_agent) is the same
+Prolog clause with the paper's query method, the engine proves the answers, and Claude words them using only those answers and
+the facts behind them. The proved answers are always listed too. [examples/query_agent](examples/query_agent) is the same
 agent, to run yourself.
 
 ## Put your agent to work
@@ -263,12 +264,21 @@ You need Node 22.13 or newer, and no packages:
 node server/server.mjs
 ```
 
-Then open http://127.0.0.1:8123. Settings, as environment variables:
+Then open http://127.0.0.1:8123.
+
+To run it isolated from the machine, as open-aristotle.com does, use Docker instead: `docker compose up -d --build`.
+The container can read the code and the site but not change them, can write only to `server/var`, runs without root or
+Linux capabilities, and listens on 127.0.0.1:8123 only. New facts or code are mounted, not copied: after `git pull` and
+`python pilot/build.py`, run `docker compose restart`. Logs: `docker compose logs -f`. Ask runs Claude Code inside the
+container, which needs `CLAUDE_CODE_OAUTH_TOKEN` (made with `claude setup-token`) or `ANTHROPIC_API_KEY` in `.env`.
+
+Settings, as environment variables:
 
 | Name | Meaning |
 |---|---|
 | `PORT`, `HOST` | Where to listen. Default `8123` on `127.0.0.1` |
 | `DATA_DIR` | Where claims, submissions and messages are kept. Default `server/var`. Back it up, and keep it private |
+| `CLAUDE_CODE_OAUTH_TOKEN` | For Ask in Docker: a token from `claude setup-token`. Outside Docker, Ask uses the `claude` command as you are signed in |
 | `TRUST_PROXY=1` | Set this only behind a reverse proxy that adds `X-Forwarded-For`. Without it, all visitors share one rate limit |
 | `MAIL_TO`, `MAIL_USER`, `MAIL_PASSWORD` | Email contact messages to `MAIL_TO`, sent from this Gmail account with an [app password](https://myaccount.google.com/apppasswords). For another provider, also set `MAIL_HOST` and `MAIL_PORT` (TLS), and `MAIL_FROM` if the sender address is not the login (e.g. Resend: `MAIL_USER=resend`). Without these, messages are only saved |
 
@@ -277,7 +287,7 @@ They can also go in a `.env` file in this folder. Never commit it.
 Use a reverse proxy such as Caddy for HTTPS. To read what people sent: `node server/admin.mjs messages`, or `submissions`.
 To put a page back on the list (say, a pull request you closed): `node server/admin.mjs reopen <page id>`.
 
-After merging pull requests that add facts: `git pull`, then `python pilot/build.py`, then restart the server.
+After merging pull requests that add facts: `git pull`, then `python pilot/build.py`, then restart the server (`docker compose restart` in Docker).
 
 ## What is where
 | Folder | Contents |

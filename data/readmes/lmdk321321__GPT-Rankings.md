@@ -4,7 +4,7 @@
 
 <h1 align="center">GPT-Rankings</h1>
 <h1 align="center">国内AI中转站排行榜</h1>
-<p align="center"><strong>更新日期:2026.12.14</strong></p>
+<p align="center"><strong>更新日期:2026.12.17</strong></p>
 
 <p align="center">
   <a href="#overview"><img alt="收录站点: 150" src="https://img.shields.io/badge/%E6%94%B6%E5%BD%95%E7%AB%99%E7%82%B9-150-377DFF?style=flat-square" /></a>

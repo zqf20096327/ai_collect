@@ -7,172 +7,113 @@
     </picture>
   </a>
 </p>
-<p align="center">A closed-loop orchestrator + specialized subagent system for <a href="https://opencode.ai">opencode</a>.</p>
+<p align="center">Closed-loop multi-agent control architecture for <a href="https://opencode.ai">opencode</a>.</p>
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-2.0-8b5cf6?style=flat-square" />
+  <img alt="Version" src="https://img.shields.io/badge/version-3.0.0--preview-8b5cf6?style=flat-square" />
   <img alt="License" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" />
-  <img alt="Platform" src="https://img.shields.io/badge/platform-opencode-38bdf8?style=flat-square" />
+  <img alt="OpenCode" src="https://img.shields.io/badge/opencode-v2.5%2B-38bdf8?style=flat-square" />
 </p>
-
 <p align="center">
   <a href="./README.md">English</a> |
   <a href="./README.zh-CN.md">简体中文</a>
 </p>
 
-> **Version lines**: `main` is the original v1-compatible line; the `v2` branch carries Solo v2.0 for opencode v2. Both lines are actively maintained and will continue to receive updates and iterations.
+> [!NOTE]
+> **Solo 3.0 (`3.0.0-preview`)** is a distilled closed-loop refactor currently in preview dogfooding.
+> Looking for legacy `v2.x` or `v1.x` releases? Download them from [**Releases**](https://github.com/Dqz00116/opencode-solo/releases).
 
----
+## Closed-Loop Control Architecture
 
-### Overview
-
-Solo is a primary agent that orchestrates a **closed-loop workflow** — it directly senses test results via bash and delegates all code changes to specialized subagents. It iterates: edit → run tests → decide, until target tests pass.
+Solo treats software engineering as a single closed-loop control system built purely on native OpenCode V2 tools — no custom tool sprawl and no arbitrary numeric quotas. Keeping state estimation (`explore`), bounded edits (`editor`), and blind falsification (`verify`) in isolated contexts prevents context rot, lets trivial syntax and type errors converge inside a fast inner loop, and ensures closure is decided solely by raw command outputs and real disk changes rather than agent prose.
 
 ```mermaid
-graph TB
-    Solo["Solo — Closed-loop Orchestrator<br/>Expert Model + bash test sensing"]
-    Solo -->|"1. Initialize once"| Explore["explore<br/>Fast Model — find target tests + root cause"]
-    Solo -->|"2a. Fix"| Editor["editor<br/>Fast Model — minimal diff"]
-    Solo -->|"2b. Test directly"| Tests["Solo runs tests via bash<br/>reads raw output"]
-    Solo -->|"3. Conditional"| Verify["verify<br/>Expert Model — adversarial"]
-    Solo -.->|"on-demand"| Reviewer["reviewer<br/>Expert Model"]
-    Solo -.->|"on-demand"| Observer["observer<br/>Vision Model"]
-    Solo -.->|"fallback"| General["general<br/>Configurable"]
+flowchart LR
+  Task(["Task"]) --> Solo["solo<br/>Closed-Loop Controller"]
+  Solo <-->|"Sense: citations & HANDOFF"| Explore["explore<br/>Read-Only Estimator"]
+  Solo <-->|"Act: minimal edits + local checks"| Editor["editor<br/>Inner-Loop Actuator"]
+  Solo <-->|"Blind Verify: diff + contract only"| Verify["verify<br/>Adversarial Falsifier"]
 ```
 
-### Why Solo?
-
-**Closed-loop feedback.** Solo directly runs target tests via bash and reads raw output, using the failing-test count as an error signal. It iterates until tests pass — then stops immediately. This eliminates the open-loop "plan-then-execute" pattern where an agent fires off changes and hopes they work.
-
-**Context isolation saves tokens.** Heavy file reads and tool outputs stay in subagent sessions. Solo's context holds only summaries and decisions (~5-10K tokens), not the 100K+ accumulated by traditional single-agent setups.
-
-> [!TIP]
-> This tiering gives you expert-quality planning at a fraction of the cost — the expert model processes 10K tokens instead of 100K+.
-
-<details>
-<summary>Research backing</summary>
-
-This architecture is grounded in active research on cost-efficient LLM systems:
-
-1. Cai, T., Wang, X., Ma, T., Chen, X., & Zhou, D. (2023). [Large Language Models as Tool Makers](https://arxiv.org/abs/2305.17126). *arXiv preprint arXiv:2305.17126*. Google DeepMind.
-2. Chen, L., Zaharia, M., & Zou, J. (2023). [FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance](https://arxiv.org/abs/2305.05176). *arXiv preprint arXiv:2305.05176*. Stanford University.
-3. Ong, I., Almahairi, A., Wu, V., Chiang, W.-L., Wu, T., Gonzalez, J. E., Kadous, M. W., & Stoica, I. (2024). [RouteLLM: Learning to Route LLMs with Preference Data](https://arxiv.org/abs/2406.18665). *arXiv preprint arXiv:2406.18665*. UC Berkeley.
-4. Hong, S., Zhuge, M., Chen, J., Zheng, X., Cheng, Y., Zhang, C., et al. (2024). [MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework](https://arxiv.org/abs/2308.00352). In *ICLR 2024*.
-5. Qian, C., Liu, W., Liu, H., Chen, N., Dang, Y., et al. (2024). [ChatDev: Communicative Agents for Software Development](https://arxiv.org/abs/2307.07924). In *ACL 2024*.
-
-</details>
-
-### Benchmark
-
-Evaluated on **SWE-bench Verified** (50 random instances, DeepSeek v4-pro / v4-flash):
-
-**Overall:**
-
-| Metric | Solo | Build Agent |
-|--------|------|-------------|
-| **Resolution** | 35/50 (70%) | 34/50 (68%) |
-| **Total prompt tokens** | 63.9M | 63.2M |
-| **Total output tokens** | 653K | 432K |
-| **Avg duration** | 356s | 296s |
-| **Stall timeouts** | 5 | 3 |
-| **Cache hit rate** | 95.4% | 97.1% |
-
-**Token distribution by agent (Solo):**
-
-| Agent | Prompt | Output | Sessions | Model | Role |
-|-------|--------|--------|----------|-------|------|
-| **solo** | 29.2M | 243K | 50 | v4-pro | Orchestrator + test sensing |
-| **explore** | 31.7M | 326K | 54 | v4-flash | Codebase mapping + test execution |
-| **editor** | 1.5M | 48K | 66 | v4-flash | Code changes (minimal diff) |
-| **verify** | 1.4M | 36K | 3 | v4-pro | Conditional adversarial (rarely triggered) |
-
-> [!TIP]
-> Solo puts **52% of tokens** (33.2M) on the cheaper v4-flash model (explore + editor), while Build uses v4-pro exclusively. Similar total tokens (63.9M vs 63.2M), but Solo's macro cost is lower — the tiered architecture delivers expert-quality orchestration at a fraction of the price.
-
-> [!NOTE]
-> SWE-bench instances are **single-bug-fix tasks** — small, self-contained, short-horizon. This is not where Solo's multi-agent architecture shines. On these tasks, Solo **matches the monolith** in both resolution and total tokens, despite the orchestration overhead.
->
-> Solo's real advantage emerges in **long-horizon, multi-file tasks** where context management, specialized exploration, and iterative verification compound. The architecture is designed for complex engineering — not isolated bug fixes.
->
-> These results are for reference only — actual performance depends on the task, model, and runtime environment.
 ### Agents
 
-- **solo** - Closed-loop orchestrator. Runs tests via bash, delegates edits to @editor, decides on raw test output. Read-only except for bash-based test execution.
-- **explore** - Read-only research. Fast model. Runs once: maps codebase, finds target tests, identifies root cause.
-- **editor** - File I/O + Shell. Fast model. Makes minimal focused changes. Does not self-test.
-- **verify** - Adversarial verification. Expert model. Conditional — only for large or risky changes.
-- **reviewer** - Code quality review. Expert model. On-demand.
-- **observer** - Visual analysis. Vision model. Screenshots, diagrams, charts.
-- **general** - Fallback. Research + execution in one agent.
+| Agent | Mode | Role | Boundary |
+|---|---|---|---|
+| `solo` | primary | Closed-loop controller orchestrating delegation, verification, and closure | Delegates source browsing/edits; `shell` for checks/diffs only; `read` on visuals/PDFs only |
+| `explore` | subagent | Read-only state estimator for code (`lsp`/`grep`/`read`), visuals, PDFs, and web docs | Strictly read-only; adapts between direct cited answers and structured `HANDOFF` |
+| `editor` | subagent | Bounded actuator owning minimal cohesive edits and immediate local sanity checks | Treats handoffs as hypotheses; halts with `EVIDENCE CONFLICT` on contradiction |
+| `verify` | subagent | Blind adversarial falsifier (**Author != Judge**) across runtime, contracts, and citations | Never edits workspace; throwaway probes restricted to `/tmp/opencode` |
 
-### Quick Start
+### Control Principles
 
-**1. Install agent files**
+- **Inner vs. Blind Outer Loop** — `editor` resolves local syntax, import, type, and focused test errors immediately in its tight inner loop. `solo` gates final closure in the outer loop using raw check output and, when independent judgment is needed, dispatches `verify` behind an information barrier that omits `editor`'s rationale.
+- **Verification Sufficiency** — Closure matches the evidence available:
+  - *Tested code / deterministic queries*: raw passing output with no regressions.
+  - *Untested / compile-only / UI / cross-module / concurrency / security*: compile success is never sufficient; require blind contract or visual falsification by `verify`.
+  - *Unconfirmed runtime faults*: probe or instrument first instead of mutating business logic on a guess.
+  - *Research & audits*: verbatim re-verification of every `path:line` citation and source claim.
+- **Warm `sessionID` Continuation** — `solo` continues the same `editor` `sessionID` while descending a single hypothesis to keep its file cache warm, and pivots to a fresh `sessionID` after reverting if evidence falsifies the hypothesis.
+
+### Optional Guardrail Plugin
+
+All four agents work standalone using native OpenCode tools. Installing the optional zero-tool `opencode-solo` plugin adds four deterministic runtime hooks:
+
+1. **Symlink-safe sandbox** — Mechanically blocks `explore` mutations and restricts `verify` writes strictly to `/tmp/opencode` (resolving real paths and dangling symlinks).
+2. **Irreversible action confirmation** — Triggers OpenCode's native `ask` confirmation prompt on `git commit`, `git push`, `git reset --hard`, `svn commit`/`revert`, and `.uasset`/`.umap` deletions or overwrites.
+3. **`sessionID` self-healing** — Tracks valid child sessions per parent and silently strips unknown or malformed `sessionID`s so subagent calls never fail with `Subagent session not found`.
+4. **Ground-truth disk receipt** — Computes pre/post SHA-256 workspace diffs for `editor` runs (both synchronous calls and async `experimental.idle` background completions) and appends `[disk receipt: ...]`.
+
+## Quick Start
+
+**Prerequisites:** [OpenCode](https://opencode.ai) `v2.5+` (and [Bun](https://bun.sh) `1.3+` if enabling the optional plugin).
+
+### Option A — Agents-Only (Zero Dependencies)
 
 ```bash
-git clone https://github.com/Dqz00116/opencode-solo.git
-cp opencode-solo/agent/*.md ~/.config/opencode/agent/
+git clone https://github.com/Dqz00116/opencode-solo.git && cd opencode-solo
+mkdir -p ~/.config/opencode/agent && cp agent/*.md ~/.config/opencode/agent/
 ```
 
-> [!TIP]
-> Windows PowerShell: `Copy-Item opencode-solo\agent\*.md $env:USERPROFILE\.config\opencode\agent\`
+Configure `~/.config/opencode/opencode.jsonc`:
 
-**2. Configure models**
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "solo",
+  "agents": {
+    "solo":    { "model": "google-ai-plan/gemini-4-carbon#high" },
+    "explore": { "model": "google-ai-plan/gemini-4-neon#high" },
+    "editor":  { "model": "google-ai-plan/gemini-4-neon#high" },
+    "verify":  { "model": "google-ai-plan/gemini-4-carbon#high" }
+  }
+}
+```
 
-Agent files are **model-agnostic**. Map each agent to a provider in your `opencode.jsonc`:
+### Option B — With Optional Guardrail Plugin
+
+Install dependencies in your checkout (`bun install`) and add the plugin path to `~/.config/opencode/opencode.jsonc`:
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "solo",
+  "plugins": ["/path/to/opencode-solo"],
+  "agents": {
+    "solo":    { "model": "google-ai-plan/gemini-4-carbon#high" },
+    "explore": { "model": "google-ai-plan/gemini-4-neon#high" },
+    "editor":  { "model": "google-ai-plan/gemini-4-neon#high" },
+    "verify":  { "model": "google-ai-plan/gemini-4-carbon#high" }
+  }
+}
+```
+
+## Development
 
 ```bash
-cp opencode-solo/opencode.jsonc.example ~/.config/opencode/opencode.jsonc
+bun install
+bun test
+bun run typecheck
 ```
 
-Edit the file — replace placeholders with your own models. See [opencode.jsonc.example](./opencode.jsonc.example).
+## License
 
-**3. Enable background subagents** (recommended)
-
-```bash
-# macOS / Linux
-export OPENCODE_EXPERIMENTAL_BACKGROUND_SUBAGENTS=true
-```
-
-```powershell
-# Windows PowerShell (persistent, restart terminal after)
-[System.Environment]::SetEnvironmentVariable("OPENCODE_EXPERIMENTAL_BACKGROUND_SUBAGENTS", "true", "User")
-```
-
-**4. Launch opencode and select the `solo` agent.**
-
-### Workflow
-
-```mermaid
-flowchart TD
-    Req["User request"] --> Init["explore — find target tests + root cause"]
-    Init -->|"findings"| Loop
-    subgraph Loop ["Closed-loop — max 5 rounds"]
-        Edit["editor — fix failing tests"] --> Test["Solo runs target tests via bash"]
-        Test --> Check{"All pass + no regression?"}
-        Check -->|"No"| Edit
-    end
-    Check -->|"Yes"| Size{"Large or risky change?"}
-    Size -->|"No"| Done["Report to user"]
-    Size -->|"Yes"| Verify["verify — adversarial testing"]
-    Verify -->|"PASS"| Done
-```
-
-### File Structure
-
-```
-agent/
-├── solo.md         Orchestrator — closed-loop, bash test sensing + editor delegation
-├── explore.md      Initializer — find target tests + root cause (runs once)
-├── editor.md       Actuator — minimal diff, no self-test
-├── verify.md       Conditional adversarial verification — only for large/risky changes
-├── general.md      Fallback — research + execution in one agent
-├── observer.md     Vision — screenshots, diagrams, image analysis
-└── reviewer.md     Code review — quality, architecture, conventions
-```
-
-All `.md` files contain only behavior (prompt, permissions, mode). Models are configured separately in `opencode.jsonc`.
-
-### Requirements
-
-- [opencode](https://opencode.ai)
-- At least one LLM provider configured
+MIT

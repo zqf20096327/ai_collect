@@ -93,7 +93,7 @@ You can install DeepChat using one of the following methods:
 Download the latest version for your system from the [GitHub Releases](https://github.com/ThinkInAIXYZ/deepchat/releases) page:
 
 - Windows: `.exe` installation file
-- macOS: `.dmg` installation file
+- macOS 14+: `.dmg` installation file
 - Linux: `.AppImage` or `.deb` installation file
 
 On Linux, bundled Light OCR on amd64 and arm64 requires glibc 2.38 and libstdc++ with `GLIBCXX_3.4.32`. S3-compatible cloud backup on amd64 also requires glibc 2.38.
@@ -463,8 +463,8 @@ Common commands include `/start`, `/help`, `/pair`, `/new`, `/sessions`, `/use`,
   </tr>
   <tr align="center">
     <td>
-      <img src="./src/renderer/src/assets/llm-icons/uberllm-color.svg" width="50" height="50" alt="UberLLM Icon"><br/>
-      <a href="https://uberllm.dev/">UberLLM</a>
+      <img src="./src/renderer/src/assets/llm-icons/martllm.svg" width="50" height="50" alt="MartLLM Icon"><br/>
+      <a href="https://martllm.com/?ref=agent:deepchat">MartLLM</a>
     </td>
     <td>
       <img src="./src/renderer/src/assets/llm-icons/openllm.svg" width="50" height="50" alt="OpenLLM Icon"><br/>
@@ -598,6 +598,10 @@ Common commands include `/start`, `/help`, `/pair`, `/new`, `/sessions`, `/use`,
     <td>
       <img src="./src/renderer/src/assets/llm-icons/bf16.svg" width="50" height="50" alt="bf16.ai Icon"><br/>
       <a href="https://bf16.ai">bf16.ai</a>
+    </td>
+    <td>
+      <img src="./src/renderer/src/assets/llm-icons/kunavo.svg" width="50" height="50" alt="Kunavo Icon"><br/>
+      <a href="https://kunavo.com">Kunavo</a>
     </td>
   </tr>
 

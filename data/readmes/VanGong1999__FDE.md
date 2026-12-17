@@ -8,6 +8,8 @@
 
 [在线阅读](https://vangong1999.github.io/FDE/) · [四周转岗路径](https://vangong1999.github.io/FDE/#/docs/00-导读/学习路径-转岗者.md) · [面试题库](https://vangong1999.github.io/FDE/#/docs/09-面试题/README.md) · [贡献指南](CONTRIBUTING.md)
 
+我在 [**X @huahua11022**](https://x.com/huahua11022) 分享 AI 前沿资讯、AI Agent 开发和 AI Infra 实践，也聊开源项目和企业 AI 落地案例。欢迎关注！
+
 如果你正在从后端/全栈转向 FDE、Applied AI、Solutions Engineer 或 AI Architect，这个仓库可以作为一套中文学习路线、交付手册和面试训练场。
 
 ## 为什么值得收藏

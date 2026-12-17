@@ -2,6 +2,8 @@
 
 <h1>BizDiag</h1>
 
+![Version](https://img.shields.io/badge/Version-2.0-blue.svg)
+
 <h2>Research-Driven Enterprise Architecture Intelligence for Digital Strategy & Business Diagnostics</h2>
 
 </div>
@@ -50,11 +52,16 @@ BizDiag-Premium, but provide different levels of functionality.
 
 > 🔒 **Capability Based Planning Modules: Premium Edition Functionality**
 > 
-> The `Capability_Based_Planning` module in BizDiag-Premium extends the capabilities of its open-source counterpart by 
-> automatically generating Excel-based data-entry files. These files provide users with a convenient, consolidated 
+> The `Capability-Based Planning` module in `BizDiag-Premium` includes a guided data-entry wizard that displays each 
+> property name alongside its value field. Enter values directly in the wizard—no need to locate model elements 
+> individually or use the Excel template. Now the user have three options for the data-entry step of CBP module: 
+> data-entry through the Properties tab of the visually-selected elements; data-entry through the 
+> automatically-generated Excel template; and data-entry directly in the supplied wizard of `CBP_Move_1_Setup.ajs` 
+> sctipt. All three options are user-friendly. However, `BizDiag` only supports the first option, while `BizDiag-Premium` 
+> provides users with all three options. The Excel template and wizard GUI provide users with a convenient, consolidated 
 > interface for supplying the enterprise information required by the planning process, relieving them of much of the 
-> cumbersome manual data-entry work within Archi and enabling them to take advantage of Excel's ease of use and rapid 
-> data-entry capabilities. The collected information can then be processed by the module's automation scripts to 
+> cumbersome manual data-entry work within Archi and enabling them to take advantage of Excel's ease of use or rapid 
+> data-entry through the wizard. The collected information can then be processed by the module's automation scripts to 
 > populate the corresponding ArchiMate model elements and programmatically generate the required to-be architectural 
 > views.
 
@@ -1623,7 +1630,7 @@ individual components, and provides a consistent working environment tailored to
 architecture and digital strategy needs.
 
 > **NOTE** For an all-in-one pre-packaged version of __`{Archi + jArchi + coArchi2 + custom splash screen + other custom plugins + BizDiag + custom BizDiag Industry Intelligence modules}`__,
-> please [contact me](mailto:ebrahimpak@mailfence.com), and I will provide you with the terms and conditions for obtaining the downloadable custom package.
+> please [email me](mailto:ebrahimpak@mailfence.com), or contact me on **WhatsApp:** [@BizDiag](https://wa.me/447385990306) and I will provide you with the terms and conditions for obtaining the downloadable custom package.
 
 ---
 
@@ -1734,17 +1741,4 @@ Professional services may be provided separately, including:
 Such services may be provided under separate commercial agreements defining their respective scope, deliverables, 
 responsibilities, fees, support arrangements, intellectual-property provisions, and other applicable terms.
 
-The open-source software and professional services are therefore complementary but legally distinct: BizDiag provides an
-open and reusable technical foundation, while professional services may address organization-specific architecture, 
-implementation, integration, development, training, and consulting requirements.
-
-Nothing in the CeCILL-B license obliges the copyright holder or any contributor to provide technical assistance, 
-maintenance, customization, implementation services, or other professional services for BizDiag.
-
----
-
-## 17. Design Principles
-
-BizDiag's design principles describe how the suite turns architecture models
-into useful analysis while keeping the model, tools, and human decisions
-connected. They are reflected across its jArchi diagnostics,
+The open-source software and professional services are therefore com

@@ -181,6 +181,7 @@ inventory without changing anything.
 | Store | Found at |
 | --- | --- |
 | Claude Code and Codex session logs | `~/.claude/projects`, `~/.codex/sessions` |
+| Antigravity conversations (user and assistant turns) | `~/.gemini/antigravity/conversations/*.db` |
 | Claude Code auto-memory and `CLAUDE.md` | `~/.claude/projects/*/memory`, `~/.claude` |
 | Codex memories and `AGENTS.md` | `~/.codex/memories`, `~/.codex` |
 | Gemini CLI, OpenCode, Cursor | `~/.gemini/GEMINI.md`, `~/.config/opencode`, `~/.cursor/rules` |

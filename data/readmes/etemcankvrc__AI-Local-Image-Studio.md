@@ -1,60 +1,61 @@
-# 🎨 AI Local Image Studio (Open Source)
+# AI Local Image Studio · Free v2.3.4
 
-[![AI Local Image Studio — video preview](media/promo_preview.gif)](media/promo_free_60s_EN.mp4)
+![Free edition · 60-second animated demo](media/tour-234.gif)
 
-🔊 **[Watch the video with English voiceover (MP4)](media/promo_free_60s_EN.mp4)**
+*This animated walkthrough uses sample data.*
 
-### ⬇️ [Download for Windows (Setup EXE)](https://github.com/etemcankvrc/AI-Local-Image-Studio/releases/download/v2.1/AI_Local_Image_Studio_Setup_v2.1.0_FREE.exe) &nbsp;·&nbsp; [Source code (ZIP)](https://github.com/etemcankvrc/AI-Local-Image-Studio/releases/download/v2.1/AI_Local_Image_Studio_free_v2.1.0.zip)
+**[Windows installer · Free v2.3.4 (EXE)](https://github.com/etemcankvrc/AI-Local-Image-Studio/releases/download/v2.3.4/AI_Local_Image_Studio_Setup_v2.3.4_FREE.exe)**  
+**[Free source code · v2.3.4 (ZIP)](https://github.com/etemcankvrc/AI-Local-Image-Studio/releases/download/v2.3.4/AI_Local_Image_Studio_2.3.4_FREE.zip)**
 
-**100% local AI image generator with built-in LoRA training.** Generate images with Stable Diffusion 1.5, SDXL, Z-Image-Turbo, and FLUX.2 [klein] on your own PC — no cloud, no API keys. A local LLM (Ollama) translates prompts from your own language into English. The interface is available in **English, Türkçe, 한국어, and Deutsch**.
+[Release tag v2.3.4](https://github.com/etemcankvrc/AI-Local-Image-Studio/releases/tag/v2.3.4) · [All releases](https://github.com/etemcankvrc/AI-Local-Image-Studio/releases)
 
-> 🇹🇷 Ayrıntılı Türkçe kılavuz ve sürüm notları: **[BENIOKU.md](BENIOKU.md)**
+[🇹🇷 Türkçe sürüm notları ve kurulum](BENIOKU.md)
 
-<img width="2560" height="1392" alt="AI Local Image Studio preview" src="https://github.com/user-attachments/assets/3ee340d2-f65d-4758-85c0-7675acd7e250" />
+Generate images, train LoRAs and refine faces and hands on your own computer. Use the desktop app or send a job from your phone.
 
----
+*Illustrated walkthroughs of the Free interface. All images, prompts and progress values are examples.*
 
-## 🆕 NEW in v2.1
+**Queue and gallery** · Choose a model, describe the scene and select **Enqueue**. Open **Queue** to pause pending requests or remove one. Select a thumbnail under **Recent images** to see it in the large preview.
 
-<table>
-<tr>
-<td width="62%" valign="top">
+[Models](#model-manager) · [Face and hand correction](#face-and-hand-correction) · [Phone training](#train-from-your-phone)
 
-### 🗂️ Model Manager
+## What's new in Free v2.3.4
 
-<img src="media/model_manager.gif" alt="Model manager with separate tabs" width="100%" />
+- **Gallery** — Scrolling reuses thumbnails. Large previews use less memory.
+- **LoRA training** — Consecutive crops from the same image can reuse a single resized copy.
+- **Face and hand correction** — If the first scan finds no face, the app tries another scale. Rescanning matches settings to the location of each region.
 
-Every downloadable part in one window, split into tabs: **Engine · Image · LLM (text) · VLM (image analysis) · Upscale · Face/hand, captions**. Each row shows size, license, whether it runs on your PC, and what it does — select and press **Download**. More vision (Qwen3-VL 2B–30B, Qwen2.5-VL, Gemma 3) and text models were added.
+### Fixes
 
-</td>
-<td width="38%" valign="top">
+- Changing LoRAs preserves face correction when you switched it on manually.
+- Opening a new image clears old selections. Retrying a hand correction uses the last successful hand edit.
+- If a manual correction runs out of memory, the app can retry with a lower memory profile.
 
-### 📱 Train a LoRA from your phone
+## Generation queue and gallery
 
-<img src="media/phone_train.gif" alt="LoRA training from the phone" width="100%" />
+![Dark desktop interface showing the image queue and a gallery of mountain lake illustrations](media/studio-234.gif)
 
-The new **Train** tab sends photos from your phone straight into a dataset on your PC, starts LoRA training, and shows progress with the latest sample. Generate also has a **🙂 Face fix** tick, and the Upscale tab got a **face & hand fix** card.
+## Model manager
 
-</td>
-</tr>
-<tr>
-<td colspan="2" valign="top">
+![Model manager switching from image models to face and hand components](media/models-234.gif)
 
-### 🙂 Face & Hand Refine Studio
+Check the model size, license and installation status before downloading. The **Face & hand** tab lists the detectors used by the correction tools.
 
-<img src="media/face_hand_refine.gif" alt="Face and hand refine studio" width="100%" />
+## Face and hand correction
 
-Blurry or broken faces and hands get redrawn — free version included. Faces and hands are found and boxed automatically (Y1, Y2… / E1…); tick the ones to fix, optionally pick a LoRA for each face, and press **Process**. Only that region is redrawn, the rest of the picture stays untouched. **Hold to compare** shows the original, a missed hand can be boxed by dragging with the mouse, and **Try again with a new seed** gives another version.
+![Selecting a face, drawing a hand region and saving the edited portrait](media/refine-234.gif)
 
-</td>
-</tr>
-</table>
+- **Faces** · Select the numbered regions you want to redraw. Choose a LoRA for each face or keep **No LoRA** to sharpen it.
+- **Hands** · Drag a box around a missed hand. Try a new seed for another version.
+- **Compare** · Hold the comparison button to view the original before saving.
 
----
+## Train from your phone
 
-## 📱 Phone App
+![Phone demo showing dataset selection, training progress and the results gallery](media/phone-234.gif)
 
-<img src="media/phone_preview.gif" alt="AI Local Image Studio on your phone" width="300" />
+Choose a dataset, start training on your PC and follow the step count and sample previews from your phone. Open **Results** to save or share generated images.
+
+### Phone controls and setup
 
 **Use your PC from anywhere, straight from your phone.** Pair once — scan a QR code or paste a key — and the phone reaches your PC as long as it is on, over home Wi-Fi **or** mobile data. The menus mirror the desktop app: the work runs on the PC and the result lands on your phone, where **Save / Share** drops it into your gallery. It installs as a Progressive Web App (add it to your home screen) over a free Cloudflare tunnel — images travel directly between your phone and your PC, never through a third party, and everyone runs their own private relay.
 
@@ -80,8 +81,6 @@ Blurry or broken faces and hands get redrawn — free version included. Faces an
 - **Face & Hand Refine Studio:** every face and hand is boxed and numbered (Y1, Y2… / E1, E2…). Pick a LoRA, weight and prompt per face, draw or move boxes around broken hands, and redraw only what you tick — one at a time, with a feathered blend, without regenerating the picture. A quick face fix can also run during generation.
 - **Local prompt writer (Ollama):** Uses a local Ollama model (Qwen3, etc. — locally or over LAN) to write English prompts and settings, then unloads itself so the image model gets the VRAM. Translates faithfully without adding details you didn't ask for, validates nationality/details, and trims overly long prompts.
 
-
-
 ### 🧠 Built-in LoRA Training & Dataset Tools
 - **Dataset creation:** Build datasets from folders, images, and **videos** (automatically picks sharp, varied frames), or optionally from openly licensed images (Openverse). Files are cleanly renamed after the dataset (`istanbul_street_0001.jpg`).
 - **Auto-captioning:** Images without descriptions are captioned automatically via **Florence-2**.
@@ -93,15 +92,10 @@ Blurry or broken faces and hands get redrawn — free version included. Faces an
   - **RAM-assisted training (block swapping):** If your GPU is smaller than the full-speed requirement (e.g., FLUX.2 on 4 GB VRAM), weights stay in system RAM and swap to the GPU piece by piece. Slower, but works with **≥ 3.5 GB VRAM** and enough RAM (**SDXL:** 16 GB, **FLUX.2:** 24 GB, **Z-Image:** 28 GB). Out-of-memory errors automatically retry at a lower resolution.
   - **Large datasets & self-learning:** Supports thousands of images (caches prepared data to disk when RAM is full and cleans up afterward) and includes **Diffusion-DPO** self-learning (SD 1.5) from 👍 / 👎 ratings.
 
-
-
-
 ### 📦 Custom Models & LoRA Management
 - **Bring your own models:** Drop single-file SD 1.5 or SDXL `.safetensors` models (e.g., from Civitai or Hugging Face) into `addons\models\` to see them in the model list (📦). The app never downloads third-party checkpoints and refuses `.ckpt` / `.pt` files for safety. First-time use needs either the matching built-in model or a ~4 MB config pack (no weights, asked first). Model licenses are your responsibility.
 - **Bring your own models:** add bigger or different image models yourself — **FLUX.2 [klein] 9B, FLUX.2 [dev], Qwen-Image, FLUX.3** or any **SD 1.5 / SDXL checkpoint** from Civitai. Put the model in `models\image\` or `addons\models\` and it appears as 📦 (never downloaded by the app). Video LoRAs for Wan2.1 1.3B / Wan2.2 5B can be added too (PRO). Step-by-step guide with Hugging Face download commands and what works with each model: **[ADDING_MODELS.md](ADDING_MODELS.md)** · 🇹🇷 **[MODEL_EKLEME.md](MODEL_EKLEME.md)**
 - **LoRA picker:** Lists LoRAs from `addons\` alongside your trained LoRAs with search, weight sliders, and compatibility checks. Deleted LoRAs move safely to `loras\.trash` without overwriting existing files.
-
-
 
 ### 🌐 Local Network Image Server (LAN API)
 Use one PC's GPU and models from other devices on your network (like Ollama, but for images). Enable via **Section 4 → 🌐 Network server…** (off by default):
@@ -140,17 +134,17 @@ Use one PC's GPU and models from other devices on your network (like Ollama, but
 
 ### ⬇️ Download
 
-**Option 1 — Windows installer (easiest, no Python needed):**
+**Option 1 — Windows installer**
 
-**[💿 Download the Setup EXE — free v2.1.1](https://github.com/etemcankvrc/AI-Local-Image-Studio/releases/download/v2.1FİX/AI_Local_Image_Studio_Setup_v2.1.1_FREE.exe)**
+**[Windows installer · Free v2.3.4 (EXE)](https://github.com/etemcankvrc/AI-Local-Image-Studio/releases/download/v2.3.4/AI_Local_Image_Studio_Setup_v2.3.4_FREE.exe)**
 
-Run the setup and start the app from the Start menu or desktop shortcut. If Windows SmartScreen shows "Windows protected your PC", click **More info → Run anyway**.
+Once installation is complete, open the app from the Start menu or desktop shortcut.
 
-The free v2.1.0 build includes image generation, LoRA training, the 📦 model manager, the 🙂 face & hand fix studio and the phone app (including LoRA training from your phone). The editor, AI upscale, image → video and Dataset Studio are in the **[PRO build](https://www.patreon.com/GTEtemcan/posts/ai-local-image-176779143)**.
+The free v2.3.4 build includes image generation, LoRA training, the 📦 model manager, the 🙂 face & hand fix studio and the phone app (including LoRA training from your phone). The editor, AI upscale, image → video and Dataset Studio are in the **[PRO build](https://www.patreon.com/GTEtemcan/posts/ai-local-image-176779143)**.
 
-**Option 2 — Source code (for developers):**
+**Option 2 — Run from source**
 
-**[📦 Download the source code — free v2.1.1 (ZIP)](https://github.com/etemcankvrc/AI-Local-Image-Studio/releases/download/v2.1FİX/AI_Local_Image_Studio_free_v2.1.1.zip)**
+**[Free source code · v2.3.4 (ZIP)](https://github.com/etemcankvrc/AI-Local-Image-Studio/releases/download/v2.3.4/AI_Local_Image_Studio_2.3.4_FREE.zip)**
 
 Extract it anywhere, open the folder and run `python ai_local_image_studio.py` (Python 3.10+). On first start the app sets up its own environment in a data folder you choose.
 
@@ -209,11 +203,9 @@ Everything in this repository is free and open source: **image generation, the p
 
 The PRO license is locked to one computer. You can also support development on **[patreon.com/GTEtemcan](https://www.patreon.com/GTEtemcan)**.
 
-### 🎬 What PRO adds — in 90 seconds
+### PRO preview
 
-[![AI Local Image Studio PRO — what it adds](media/promo_pro_preview.gif)](media/promo_pro_EN.mp4)
-
-🔊 **[Watch the PRO video with English voiceover (MP4)](media/promo_pro_EN.mp4)**
+![Animated preview of PRO tools](media/promo_pro_preview.gif)
 
 ---
 

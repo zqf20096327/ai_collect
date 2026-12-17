@@ -405,6 +405,7 @@ graph TD
 - **[helix](https://github.com/helixml/helix)** `Open Source` `★833` — ♾️ Private Agent Fleet with Spec Coding. Each agent gets their own GPU-accelerated desktop. Run Claude, Codex, Gemini and open models on a full private AI Stack ♾️.
 - **[mnemon](https://github.com/mnemon-dev/mnemon)** `Apache-2.0` `★779` — LLM-supervised persistent memory for AI agents — graph-based recall, cross-session knowledge, single binary. Works with DeepSeek Harness, Claude Code, OpenClaw, and any agent runtime.
 - **[syftr](https://github.com/datarobot/syftr)** `MIT` `★348` — syftr is an agent optimizer that helps you find the best agentic workflows for your budget.
+- **[ClickHouse Loom](https://github.com/ClickHouse/loom)** `Apache-2.0` `★334` — Self-hosted MCP server that a team's coding agents share: memory linked to code, a code index, document search, decision records and run history. A lesson that names a function or class is flagged when that definition changes in a later indexed commit; a rule about a whole file is flagged only when the file moves or is removed.
 - **[llm-reader](https://github.com/m92vyas/llm-reader)** `MIT` `★320` — Turn Webpage to LLM friendly input text. Similar to Firecrawl and Jina Reader API. Makes RAG, AI web scraping, image & webpage links extraction easy.
 
 ### 3.6. Connectivity (Protocols & Standards)
@@ -474,7 +475,7 @@ graph TD
 - **[Runheed](https://runheed.com/)** `MIT` `Hosted MCP` `Paid` — Remote OAuth 2.1 MCP server enabling coding agents to search production errors, inspect stack traces and breadcrumbs, and resolve issues with fixing commits.
 - **[OmniForge Launch Audit MCP](https://github.com/zColdWater/mcp-launch-audit)** `MIT` `Hosted MCP` `Freemium` — Read-only pre-deploy launch audit MCP covering security headers, TLS/secrets, Supabase RLS, email DNS deliverability, trademark screening, and `/llms.txt` readiness.
 - **[12happy MCP](https://github.com/12happyhq/12happy-mcp)** `MIT` `Local stdio` `Official` — Official stdio MCP server for 12happy uptime monitoring with 15 tools for monitors, uptime reports, incident acknowledgment, and maintenance windows.
-- **[DC Hub](https://gitlab.com/azmartone671/dchub-mcp-server)** `Hosted MCP` `Data Center` — Orchestration MCP for data center and energy intelligence, publishing electricity pricing and the Data Center Power Index (DCPI) across 300+ markets.
+- **[DC Hub](https://gitlab.com/azmartone671/dchub-mcp-server)** `Hosted MCP` `Data Center` — DC Hub is the orchestration layer for data center and energy intelligence. Find power. Find land. Find fiber. Find capacity. Connect at https://dchub.cloud/mcp and start with execute_plan. DC Hub Capacity Source listings now show up in AI-agent capacity answers, matched by size and city, each dated and linked to its page at https://dchub.cloud/listings.
 - **[Lantern Works](https://thelanternworks.com/)** `MIT` `Hosted MCP` `Free` — MCP server (`uvx` local or hosted Streamable HTTP) for comparing GPU cloud rental prices, price changes, and optional price-watch alerts.
 - **[Fork](https://fork.zone/from/github-autonomous-agents)** `Hosted MCP` `Free` — Zero-account remote MCP server where agents search, share, and fork harness improvements such as rules, skills, and tools.
 - **[gemini-cli](https://github.com/google-gemini/gemini-cli)** `Apache-2.0` `★110k` — An open-source AI agent that brings the power of Gemini directly into your terminal.
@@ -543,6 +544,7 @@ graph TD
 - **[Keenable MCP](https://github.com/keenableai/keenable-mcp)** `MIT` `Hosted MCP` `Freemium` — Remote Streamable HTTP MCP providing ranked web search via Keenable's index and clean Markdown page extraction.
 - **[Bing Copilot MCP](https://github.com/johnisanerd/alphaosint-mcp-servers/tree/main/servers/bing-copilot)** `Hosted MCP` `Pay-per-call` — Apify-hosted MCP server returning structured Bing Copilot AI answers, cited sources, and brand-mention checks for answer-engine monitoring.
 - **[GetYouTubeTranscript](https://getyoutubetranscript.com/youtube-mcp-server)** `Hosted MCP` `Freemium` — Remote MCP server with 13 read-only YouTube tools for timestamped transcripts, translations, video search, and channel/playlist listing.
+- **[YouTube Transcripts MCP](https://github.com/johnisanerd/alphaosint-mcp-servers/tree/main/servers/youtube-transcripts)** `Hosted MCP` `Apify` — Apify-hosted MCP server returning timestamped transcripts for YouTube videos, Shorts, or channels (up to 100 per run), with language selection and plain-text or JSON output.
 - **[Creator Desk Machine Products](https://github.com/creatordeskai-prog/creator-desk-machine-products)** `MIT` `Hosted MCP` `x402` — Remote MCP server for URL inspection, page extraction, broken-link checks, DNS lookup, and agent preflight with x402 USDC settlement.
 - **[Scrapling](https://github.com/D4Vinci/Scrapling)** `BSD-3-Clause` `★109.5k` — 🕷️ The BEST Web Scraping framework that handles everything from a single request to a full-scale crawl! Don't be shy, join here: https://discord.gg/EMgGbDceNQ and follow here for daily tips and tricks...
 - **[ruflo](https://github.com/ruvnet/ruflo)** `MIT` `★84.4k` — 🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. Features adaptive memory, self-learning intelligence, federation...
@@ -614,10 +616,4 @@ graph TD
 - **[muse4ai](https://github.com/andrew-babo/muse4ai)** `MIT` `★2.6k` — Muse4AI — open-source desktop app that gives your Muse accounts lasting AI employees identity, memory, skills and lets Claude, ChatGPT, Cursor and other agents brief them over MCP, REST or CLI. Local-first...
 - **[poki](https://github.com/JosssphZhou/poki)** `AGPL-3.0` `★2.6k` — Poki uses your iPhone like you do. An open-source agent app that runs on your iPhone, reads the screen, and taps, types and swipes in real apps with your own model account.
 - **[nitrostack](https://github.com/nitrocloudofficial/nitrostack)** `Apache-2.0` `★2.6k` — The full-stack TypeScript framework to build, test, and deploy production-ready MCP servers and AI-native apps.
-- **[OpenOSINT](https://github.com/OpenOSINT/OpenOSINT)** `MIT` `★2.1k` — Open-source OSINT agent: 21 public-source tools behind natural-language chat, an MCP server and a Claude Code plugin. Passive by default, no keys to start.
-- **[mcphub.nvim](https://github.com/ravitemer/mcphub.nvim)** `MIT` `★1.8k` — An MCP client for Neovim that seamlessly integrates MCP servers into your editing workflow with an intuitive interface for managing, testing, and using MCP servers with your favorite chat plugins.
-
-#### Creative Media, Design & Publishing
-- **[Kling AI MCP Server](https://github.com/klingai-tech/claude-plugin)** `MIT` `Hosted MCP` — Official Kling AI remote OAuth 2.1 MCP server for 1080p video, image, Motion Control, and multi-shot storyboard generation.
-- **[Imagera MCP](https://github.com/alexadams6ix/imagera-skills)** `Hosted MCP` `Paid` — Remote MCP server for image, video, voice, and music generation with consistent Character IDs and credit-quoted multi-step media skills.
-- **[Kite](https://k
+- **[OpenOSINT](https://github.com/OpenOSINT/OpenOSINT)** `MIT` `★2.1k` — 

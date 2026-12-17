@@ -10,11 +10,12 @@
 [![License](https://img.shields.io/github/license/iTroy0/Keyhole?style=flat-square)](LICENSE)
 <br>
 ![Windows 11](https://img.shields.io/badge/Windows_11-0078D4?style=flat-square&logo=windows11&logoColor=white)
+![Linux, a preview](https://img.shields.io/badge/Linux-preview-FCC624?style=flat-square&logo=linux&logoColor=black)
 ![Vulkan](https://img.shields.io/badge/Vulkan-AC162C?style=flat-square&logo=vulkan&logoColor=white)
 ![Rust](https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white)
 [![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/itroy0)
 
-[**Download**](https://github.com/iTroy0/Keyhole/releases/latest) · [Quick start](#quick-start) · [Benchmarks](#benchmarks) · [How it works](#how-it-works) · [Docs](docs/README.md)
+[**Download**](https://github.com/iTroy0/Keyhole/releases/latest) · [Linux preview](#linux-a-preview) · [Quick start](#quick-start) · [Benchmarks](#benchmarks) · [How it works](#how-it-works) · [Docs](docs/README.md)
 
 </div>
 
@@ -41,6 +42,9 @@ One PC (Radeon RX 7900 GRE 16 GB, Ryzen 7 7800X3D, 32 GB DDR5, NVMe SSD, Windows
 context of 32,768 (the 100,000-token reads at 131,072), replies of 3,000 tokens (writing, the faster of two runs).
 llama.cpp b13358, its newest build, on Vulkan at the best of its placements for each cell: its writing is `llama-bench`'s
 250 tokens from an empty context; its server wrote slower with its own drafting (MTP or DFlash) than without.
+
+**Every number with its command, and other PCs' results** (an RX 9070 XT with a Ryzen 7 9800X3D wrote 309.3 tok/s):
+[docs/benchmarks.md](docs/benchmarks.md).
 
 | | Keyhole | llama.cpp | |
 |---|---:|---:|---:|
@@ -86,6 +90,17 @@ timings, shown by the app over a scripted conversation ([assets/screenshots/src]
 **Tried on** Windows 11 with a 16 GB AMD card (an RX 7900 GRE and an RX 9070 XT), 32 GB of RAM and an NVMe SSD. Other
 setups may well work but are not verified (Limits, below). Building from
 source: [docs/setup.md](docs/setup.md). The app's guide: [docs/app.md](docs/app.md).
+
+### Linux, a preview
+
+1. Download `Keyhole-X.Y.Z-linux-x64.tar.gz` (about 59 MB) from the newest [release](https://github.com/iTroy0/Keyhole/releases)
+   that has one, marked **Pre-release**, and unpack it in your home folder.
+2. Run `./Keyhole` in it, then go on from step 3 above. `./keyhole-cli serve qwen4-35b-iq4xs` serves a model to other
+   programs without the window.
+
+It needs a Vulkan driver and WebKitGTK 4.1, on Ubuntu 24.04, Fedora 40, Debian 13 or newer, and updates itself in one
+click as on Windows. What else the PC needs and what was not checked: [docs/linux-app.md](docs/linux-app.md). Please say how
+it runs on yours in [issue #17](https://github.com/iTroy0/Keyhole/issues/17).
 
 ## Models
 
@@ -141,15 +156,20 @@ stands in for those rather than wait.
 
 - **The Keyhole app**: the model reads, writes and runs things in your folder, each step shown, commands asked first.
 - **Claude Code**: `bash code.sh qwen4-35b-iq4xs` in the folder to work in, or the app's "Open in Claude Code".
-- **Any OpenAI or Anthropic client**: `bash serve.sh qwen4-35b-iq4xs` serves both APIs at `http://127.0.0.1:8080/v1`,
-  with streaming, tool calls and pictures.
+- **Any OpenAI or Anthropic client**: `keyhole-cli serve qwen4-35b-iq4xs` (or `bash serve.sh qwen4-35b-iq4xs`) serves
+  both APIs at `http://127.0.0.1:8080/v1`, with streaming, tool calls and pictures; `keyhole-cli list` names the models
+  (since 0.1.17: [docs/other-tools.md](docs/other-tools.md)). With `--lan`, or the app's setting, to your network's other
+  devices too, with a key (since 0.1.19).
 
 ## Limits
 
-- Measured on one PC: an RX 7900 GRE, a Ryzen 7 7800X3D and DDR5. One other has run the engine: a contributor's
-  RX 9070 XT (RDNA4) with an older Ryzen 9 5900X (no AVX-512) and DDR4, where RDNA4's driver needed some kernels
-  compiled another way, now chosen at start. Cards with less VRAM, NVIDIA and Intel cards, less RAM and Linux may
+- Measured on one PC: an RX 7900 GRE, a Ryzen 7 7800X3D and DDR5. Others have run the engine: an RX 9070 XT (RDNA4)
+  with an older Ryzen 9 5900X (no AVX-512) and DDR4, where RDNA4's driver needed some kernels compiled another way, now
+  chosen at start; an RX 9070 XT with a Ryzen 7 9800X3D, which wrote 309.3 tok/s in the app's Measure this PC
+  ([docs/benchmarks.md](docs/benchmarks.md), "Other PCs"). Cards with less VRAM, NVIDIA and Intel cards and less RAM may
   work but are not verified.
+- **Linux is a preview** ([docs/linux-app.md](docs/linux-app.md)): the engine and the app run there, on an RX 9070 XT and a
+  Radeon 890M so far.
 - One request at a time.
 - A long context costs speed as it fills, and past 131,072 tokens Qwen4-35B-A3B holds its keys in 16 bits, which
   moves its output a little.

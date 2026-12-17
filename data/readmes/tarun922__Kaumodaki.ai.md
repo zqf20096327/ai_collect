@@ -7,7 +7,7 @@
 ### An open-source AI coding agent that lives in your IDE.
 **Free-model friendly · Your keys, your machine · Review before anything touches your repo**
 
-![Status](https://img.shields.io/badge/status-launching%2015%20Dec%202026-f4b73f?style=for-the-badge)
+![Status](https://img.shields.io/badge/status-launching%2015%20Jan%202027-f4b73f?style=for-the-badge)
 [![License: BSD 3-Clause](https://img.shields.io/badge/license-BSD%203--Clause-8b5cf6?style=for-the-badge)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/tarun922/Kaumodaki.ai?style=for-the-badge&logo=github&color=fbbf24)](https://github.com/tarun922/Kaumodaki.ai/stargazers)
 ![Platforms](https://img.shields.io/badge/Windows%20·%20macOS%20·%20Linux-lightgrey?style=for-the-badge)
@@ -18,13 +18,16 @@
 
 ---
 
-## 🚀 Coming soon: launching 15 December 2026
+## 🚀 Coming soon: launching 15 January 2027
 
-> **Kaumodaki is not out yet.** The first public release lands on **15 December 2026**. Until then this page is a preview of what is coming.
+> **Kaumodaki is not out yet.** The first public release lands on **15 January 2027**. Until then this page is a preview of what is coming.
 >
 > 👁️ **Watch → Custom → Releases** to get a notification the moment it ships.
 > ⭐ **Star the repo** so you can find it again.
 > 🌐 See the preview at **[tarun922.github.io/Kaumodaki.ai](https://tarun922.github.io/Kaumodaki.ai/)** (it has a live countdown).
+
+> **A note on the delay 🙏**
+> Sorry for pushing the launch from 15 December 2026 to **15 January 2027**. I would rather ship Kaumodaki properly than ship it rushed, so I'm using the extra time to polish things, fix bugs and test it on every platform. Thank you for waiting and for the stars, it genuinely means a lot. See you on launch day! 💜
 
 *Kaumodaki was previously called Buddy. A few internal names still use the old name (the `buddy` branch, the `.buddy/` folder, the "Ok Buddy" wake phrase) and will change over time.*
 
@@ -118,7 +121,7 @@ Open **Studio** (`Ctrl/Cmd+Shift+B`, the tray menu, or the *Studio* button) and 
 
 ## ⬇️ Download
 
-**Builds unlock on launch day, 15 December 2026.** Then you will find them on the [latest release](https://github.com/tarun922/Kaumodaki.ai/releases/latest):
+**Builds unlock on launch day, 15 January 2027.** Then you will find them on the [latest release](https://github.com/tarun922/Kaumodaki.ai/releases/latest):
 
 | System | File | Notes |
 |:--|:--|:--|
@@ -229,7 +232,7 @@ Drop a plugin folder into `buddysap/plugins/` and it appears in the 🧩 tab. Pl
 
 ## 🗺️ Roadmap
 
-- [ ] 🚀 **Public launch: 15 December 2026**
+- [ ] 🚀 **Public launch: 15 January 2027**
 - [ ] Signed installers for Windows / macOS / Linux
 - [ ] More wake-word languages (Hindi / Hinglish)
 - [ ] Plugin marketplace
@@ -272,7 +275,7 @@ test/        test suites  →  npm test
 ## ❓ FAQ
 
 <details><summary><b>When does it launch?</b></summary>
-On <b>15 December 2026</b>. Watch the repo (Releases) to be notified.
+On <b>15 January 2027</b>. Watch the repo (Releases) to be notified.
 </details>
 
 <details><summary><b>Does it send my code anywhere?</b></summary>

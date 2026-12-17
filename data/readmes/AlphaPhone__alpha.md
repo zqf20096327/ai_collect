@@ -22,9 +22,9 @@ If you already use Alpha OS, keep your installation. Launcher updates arrive sep
 - [Security policy](SECURITY.md) — how to report vulnerabilities privately
 - [Report a bug](https://github.com/AlphaPhone/alpha/issues/new?template=bug_report.yml) or [share a device report](https://github.com/AlphaPhone/alpha/issues/new?template=device_report.yml)
 
-## This branch
+## Architecture
 
-`vibestack` rebuilds Alpha on the [Vibestack](vibestack/README.md)
+Alpha is built on the [Vibestack](vibestack/README.md)
 toolchain: requirements as stories and rules with their Quint in
 [`spec/`](spec/index.md), a generated and proved core, the shell in VibeLang
 on Effect, and the interface in React on one design system.
@@ -134,9 +134,7 @@ The same test uses Alpha’s local fixture by default. With the shared provider 
 
 APK builds, emulator HOME-role tests, an AOSP image boot, real integrations
 and device or owner acceptance are separate results; record each on its own,
-and never one as proof of another. Historical references to the pre-migration
-tree point at Alpha `develop` at
-[`bd70db55b2b`](https://github.com/eliza-research/alpha/tree/bd70db55b2b3cab4c6f0ec2f4faa28edfa83979a).
+and never one as proof of another.
 
 ### Screen awareness
 
@@ -358,7 +356,7 @@ both example identifiers with the AVD name and serial for that emulator.
 
 ```sh
 pnpm cli qa native --only floats-native-apps,stowed-over-app-bar-apps,calendar-dock-and-back,hidden-on-lock-screen --serial emulator-5632
-pnpm cli alpha-next emulator-e2e --overlay-lab --target all --avd AlphaReview --serial emulator-5632
+pnpm cli suite emulator-e2e --overlay-lab --target all --avd AlphaReview --serial emulator-5632
 ```
 
 The first command checks all 20 native launchers. Camera and the full
@@ -647,8 +645,7 @@ and back to **1 of 2**. **Close find in page** closed the bar and kept the
 same public page open. The Browser APK uses the lab Eliza build from
 `68bdd807b6`. Its parent `e0819d84b9` already has the native match steps.
 The lab revision repairs the Inbox route declarations so the resident can
-start. At the former pin `32593d70b1`, Ask Alpha offered the Find field
-and Close. The current pin `5d83ada8add` provides the native match-step
+start. The current pin `5d83ada8add` provides the native match-step
 interface used for both arrows.
 [Eliza Inbox route fix](https://github.com/elizaOS/eliza/pull/41775) ·
 [Android WebView find listener](https://developer.android.com/reference/android/webkit/WebView.FindListener)
@@ -673,7 +670,7 @@ The launcher and its optional per-view Android tasks share the React
 renderer. The 18 companion APKs package views from that renderer in
 separate activities, where the current view opts in its supported controls.
 To list their application IDs and build tasks, run
-`node apps/app/android/suite/build-thin.ts --all --dry-run --json`.
+`node apps/app/android/suite/build-suite.ts --all --dry-run --json`.
 Compose Notes, Phone and Messages and the native Settings hub publish their
 own offers. Nested menus, drafts and detail views use a fresh offer when
 they replace the prior view.
@@ -800,7 +797,7 @@ on Android 35. The Android lab verified each installed digest. The shared
 Launcher-control, Reminders and Calendar Chromium journeys passed all
 71 tests at the same revision.
 
-The signed monolithic Launcher from `4ba2f96f55` served as Android 35's
+The signed integrated Launcher from `4ba2f96f55` served as Android 35's
 selected Home on the isolated lab device. With Calendar access granted,
 Ask Alpha described the Calendar day and the blank editor, opened **New
 event**, filled **Title**, and pressed **Back to calendar**. A new screen
@@ -1018,20 +1015,20 @@ Clock** dismissed the Clock alarms dialog and returned to the same Add to
 Workflows screen. Core confirmed the press. Reopening Clock alarms showed
 the same unsent synthetic alarm label in the draft.
 
-In the signed monolithic Launcher from `7a54535ecf`, the Ask Alpha
+In the signed integrated Launcher from `7a54535ecf`, the Ask Alpha
 composer opened inside the actual **Describe a workflow** sheet. **Fill
 What should it do? with Alpha launcher workflow fixture** set the exact
 prompt. **Press Cancel** closed the sheet without adding a workflow
 step. Reopening it showed the original prompt. Mounted Chromium separately
 checked cancellation during generation and discarding a completed suggestion.
 
-In the signed monolithic Launcher from `dd35873b82` on Android 35,
+In the signed integrated Launcher from `dd35873b82` on Android 35,
 Ask Alpha pressed **Add to Home** from portrait Home edit mode. The
 chooser opened with its own mounted Ask Alpha composer. **Press Close
 Add to Home** from that composer dismissed the chooser and returned to
 the same edit mode with all 14 tiles in their original order.
 
-In the signed monolithic Launcher from `fddc213e23`, the owner opened a
+In the signed integrated Launcher from `fddc213e23`, the owner opened a
 Calendar event draft and denied Android’s Calendar permission. Ask Alpha
 answered **What do you see on screen?** and **What controls are visible
 right now?** from that editor, listing **Title** and **Start time** while
@@ -1537,4 +1534,7 @@ the unsent synthetic draft after closing the sheet. SMS read, SMS send
 and Contacts accesses were denied throughout.
 
 With signed Core from `40ade956fd` and native Messages from `163981e5e6`,
-Ask Alpha descri
+Ask Alpha described a filtered list and pressed **Start chat**. It filled
+**Recipient** and **Phone number** in the mounted **New conversation**
+editor. Declining the **Message (optional)** review left the field empty.
+Approving it filled the exact synthetic draft. **Cancel** returned t

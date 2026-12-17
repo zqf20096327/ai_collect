@@ -286,7 +286,8 @@ providers:
 |---|:-:|:-:|:-:|:-:|:-:|
 | OpenAI, Azure OpenAI | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Azure AI Foundry (as far as each deployed model allows) | ✅ | ✅ | ✅ | ✅ | — |
-| Anthropic, Gemini, Vertex AI, Bedrock, Grok, Mistral, Ollama | ✅ | ✅ | ✅ | ✅ | — |
+| Anthropic, Gemini | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Vertex AI, Bedrock, Grok, Mistral, Ollama | ✅ | ✅ | ✅ | ✅ | — |
 | Cohere, Groq | ✅ | ✅ | ✅ | — | — |
 | DeepSeek, Moonshot, ChatGLM | ✅ | — | ✅ | — | — |
 | Qwen | ✅ | — | — | — | — |
@@ -310,6 +311,45 @@ Baidu ERNIE uses Qianfan's OpenAI-compatible API with a Qianfan API Key (`QIANFA
 chat models and the `embedding-*`, `bge-*` and `tao-*` embedding models. With `QIANFAN_AUTH=access-token` it uses the
 older ERNIE API instead, signed in with an access token fetched from `QIANFAN_CLIENT_ID` and `QIANFAN_CLIENT_SECRET`
 and renewed before it expires; that API takes text chat only, with no tools, images or embeddings.
+
+Batches to Anthropic and Gemini use the OpenAI Batch API too (`/v1/files`, then `/v1/batches`). Each line of the
+input file must be a `/v1/chat/completions` request. When more than one batch provider is configured, add
+`?provider=anthropic` or `?provider=gemini` to the upload and to the batch request. Results come back in the OpenAI
+batch shape: the output file holds the requests that succeeded, with their usage, and the error file holds the rest.
+An upload whose `file` part has no file name, as OpenAI's SDKs send bytes, is still accepted. It is stored as
+`upload.jsonl` for `purpose=batch` and as `file` otherwise. An upload with no `file` part gets a `400`. The audio,
+image and video uploads accept a part with no file name too.
+
+- **Gemini** runs a batch on one model, so every line of a file must name the same model. The file goes to Gemini's
+  File API. Gemini does not give an input file back.
+- **Anthropic** has no file upload for batches, so the gateway keeps the input file until the batch is created. It
+  keeps it for 24 hours and refuses a file over 50 MB; the store holds 1 GB in all. Change these with
+  `dvara.llm-gateway.batch.input-files.time-to-live`, `.max-file-size` and `.max-total-size`. The file is kept in
+  memory, so it works with one gateway instance: create the batch on the instance you uploaded to. An application
+  that runs several instances can register its own `BatchInputFileStore` bean that they share. A `custom_id` must be
+  1 to 64 letters, digits, `_` or `-`.
+
+Gemini's explicit context caches work through the gateway's Gemini API, at
+`/v1/gemini/v1beta/cachedContents`. Gemini 3.x and 2.5 models offer them; Gemini 4 models cache on their own, and
+the usage shows those reads already.
+
+- **Create** a cache through the gateway. Its system instruction, contents and tools get the same policy, PII and
+  guardrail checks as a `generateContent` request. Content a check refuses gets the same error, and no cache is
+  made. Content a check changes, such as redacted PII, is cached as changed. A cache too small for Google gets
+  Google's own error.
+- **Use** it by naming it in `cachedContent`. The gateway allows that only when the same API key created the cache
+  through the gateway, the cache has not expired, and the request is for the cache's model. Any other cache is
+  refused with `400`, because the gateway never checked what it holds.
+- **Get, list, change the expiry (`ttl` or `expireTime`) and delete** a cache. A key sees only its own caches; any
+  other cache is not found. A list comes back in one page.
+- **Usage**: creating a cache is metered as input tokens of its model, from the count Google gives. A request that
+  uses the cache shows the tokens read from it in `cachedContentTokenCount`. Google also charges for each hour a
+  cache is kept; the gateway does not meter that, so delete a cache when it is no longer needed.
+- Only on Gemini's API (`GEMINI_API_KEY`). A model that routes to Vertex AI or another provider is refused.
+- The gateway remembers which key made each cache in memory, up to 100,000 caches
+  (`dvara.llm-gateway.gemini.cached-contents.max-entries`). It works with one gateway instance, and a restart
+  forgets the caches made before it. An application that runs several instances can register its own
+  `GeminiCacheRegistry` bean that they share.
 
 Embedding hosts serve `/v1/embeddings` only, and a chat call routed to one is refused. Ask for a model by its own
 name or with the type as a prefix. They embed text only. Nomic is asked to embed for `search_document`, its own
@@ -383,7 +423,7 @@ providers:
 <dependency>
   <groupId>com.dvarahq</groupId>
   <artifactId>dvara-spring-boot-starter</artifactId>
-  <version>1.40.0</version>
+  <version>1.42.0</version>
 </dependency>
 ```
 

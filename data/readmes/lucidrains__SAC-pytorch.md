@@ -87,6 +87,29 @@ agent = SAC(
 uv run train_lunar.py --use-damper
 ```
 
+## Horizon Split
+
+Per-horizon critic ensembles with separate discount rates and normalized actor updates (Yang et al.):
+
+```python
+critics = [
+    [Critic(dim_state = 15, num_cont_actions = 3) for _ in range(2)]
+    for _ in range(3)
+]
+
+agent = SAC(
+    actor = actor,
+    critics = critics,
+    reward_discount_rate = (0.75, 0.96, 0.998),
+    lane_actor_combine = 'adv_norm' # 'q' | 'return_mean' | 'adv_norm'
+)
+```
+
+```bash
+python train_horizon_split_microgrid.py
+python train_horizon_split_microgrid.py --mode hs3_adv_norm
+```
+
 ## Citations
 
 ```bibtex
@@ -369,5 +392,41 @@ uv run train_lunar.py --use-damper
     archivePrefix = {arXiv},
     primaryClass = {cs.LG},
     url     = {https://arxiv.org/abs/2609.38903},
+}
+```
+
+```bibtex
+@misc{yang2026longlearningunifiedhumanoid,
+    title   = {LoNG: Learning Unified Humanoid Locomotion, Navigation, and Gaze},
+    author  = {Fan Yang and David Hoeller and Mitja Alge and Dylan Vogel and Julian Nubert and Nikita Rudin and Cesar Cadena and Marco Hutter},
+    year    = {2026},
+    eprint  = {2612.15247},
+    archivePrefix = {arXiv},
+    primaryClass = {cs.RO},
+    url     = {https://arxiv.org/abs/2612.15247},
+}
+```
+
+```bibtex
+@inproceedings{fedus2019hyperbolic,
+    title     = {Hyperbolic Discounting and Learning over Multiple Horizons},
+    author    = {William Fedus and Carles Gelada and Yoshua Bengio and Marc G. Bellemare and Hugo Larochelle},
+    booktitle = {International Conference on Machine Learning},
+    year      = {2019},
+    eprint    = {1902.06865},
+    archivePrefix = {arXiv},
+    url       = {https://arxiv.org/abs/1902.06865},
+}
+```
+
+```bibtex
+@inproceedings{romoff2019separating,
+    title     = {Separating Value Functions Across Time-Scales},
+    author    = {Joshua Romoff and Peter Henderson and Ahmed Touati and Emma Brunskill and Joelle Pineau and Yann Ollivier},
+    booktitle = {International Conference on Machine Learning},
+    year      = {2019},
+    eprint    = {1905.00856},
+    archivePrefix = {arXiv},
+    url       = {https://arxiv.org/abs/1905.00856},
 }
 ```

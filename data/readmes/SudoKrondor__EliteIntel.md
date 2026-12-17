@@ -6,6 +6,7 @@
 
 ---
 
+
 Elite Intel connects your voice to your ship. There are no command lists to memorize and no syntax to learn: say what
 you mean, and the AI works out what you want and does it. It handles ship systems, route plotting, trade, exploration,
 exobiology, colonisation and pirate massacre missions. It also gives you real analysis, such as a breakdown of your
@@ -51,5 +52,12 @@ Report bugs on [GitHub Issues](https://github.com/stone-alex/EliteIntel/issues),
 
 ## License
 
-[MIT](LICENSE). Third-party components keep their own licenses. See
-[THIRD_PARTY_NOTICES.md](distribution/THIRD_PARTY_NOTICES.md).
+Copyright (C) 2026 SudoKrondor, DawnTreader, FuriaMou.
+
+Elite Intel is free software: you can redistribute it and/or modify it under the terms of the
+[GNU General Public License](LICENSE) as published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version. It is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY, without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Versions up to and including V1.2 were released under the MIT License, and those releases stay under it.
+Third-party components keep their own licenses. See [THIRD_PARTY_NOTICES.md](distribution/THIRD_PARTY_NOTICES.md).

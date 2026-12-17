@@ -50,7 +50,8 @@ pages and a knowledge graph of what links to what.
 2. **Make a vault**, or open a folder of Markdown you already have: Vaultite changes none of it. Or try the playground,
    a made-up vault, first.
 3. **Connect your AI** in Settings, AI: Claude, ChatGPT, Muse or Grok Bot, on the web and your phone (they
-   reach Vaultite through Vaultite Cloud's relay or a tunnel of your own: [SECURITY.md](SECURITY.md)). Claude Code and
+   reach Vaultite through Vaultite Cloud's relay or a tunnel of your own: [SECURITY.md](SECURITY.md); what the relay
+   sees and keeps: [its section](SECURITY.md#what-vaultite-clouds-relay-sees-and-keeps)). Claude Code and
    Codex in Vaultite's terminals already know the vault.
 
 Then try "log a 30 minute run this morning" or "what did I tell you about Alice?". Layouts and packs add more: the Browser
@@ -111,7 +112,8 @@ which can ask Tailscale who you are. Do not expose port 8793 directly to the int
 ## Run it on a server without Docker
 
 On a box at home or a VPS (Linux, a Mac or Windows), next to your agents. Open it from the desktop app (Connect to a server) or
-a browser on your tailnet.
+a browser on your tailnet. Behind a sign-in proxy of your own, the phone and desktop apps take its https address and
+sign in through it ([SECURITY.md](SECURITY.md)).
 
 ```sh
 git clone https://github.com/Vaultite/vaultite && cd vaultite

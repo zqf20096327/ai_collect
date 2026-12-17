@@ -33,7 +33,7 @@
   <br><sub>The <a href="https://sieveaml.org/">Sanctions watch</a>, pictured every night from the live data.</sub>
 </p>
 
-Sieve fetches sanctions, export-control, debarment, wanted-person and politically exposed person (PEP) lists from 45 official sources, turns them into one entity model with relations and provenance, and screens names, crypto wallets, customers and payment messages against them. It runs as a CLI, two REST servers, an MCP server for AI assistants and a public site, **[sieveaml.org](https://sieveaml.org/)**, rebuilt from the lists every night. MIT licensed.
+Sieve fetches sanctions, export-control, debarment, wanted-person and politically exposed person (PEP) lists from 62 official sources, turns them into one entity model with relations and provenance, and screens names, crypto wallets, customers and payment messages against them. It runs as a CLI, two REST servers, an MCP server for AI assistants and a public site, **[sieveaml.org](https://sieveaml.org/)**, rebuilt from the lists every night. MIT licensed.
 
 ## Why Sieve
 
@@ -102,16 +102,16 @@ cd dashboard && npm install && npm run dev
 
 ## Data sources
 
-**45 list sources**: 26 national governments, the United Nations, the European Union (5 lists, including Europol's most wanted), the World Bank, and two open registries (Wikidata for PEPs, GLEIF for state-owned and sanction-linked companies). 44 are fetched every night; Ukraine's list waits on an API key. Each source's licence is checked before its records go into the [nightly downloads](https://sieveaml.org/#/downloads).
+**62 list sources**: 28 national governments and registers, the United Nations, the European Union (7 lists, including Europol's most wanted and two ESMA registers), the World Bank, two open registries (Wikidata for PEPs, GLEIF for state-owned and sanction-linked companies) and the UK company register for companies that listed parties control. 61 are fetched every night; Ukraine's list waits on an API key. Each source's licence is checked before its records go into the [nightly downloads](https://sieveaml.org/#/downloads).
 
 | Region | Lists | Includes |
 |--------|------:|----------|
 | International | 1 | UN Security Council consolidated list |
-| North America | 9 | OFAC SDN and Non-SDN, US Consolidated Screening List, BIS Entity and Military End-User lists, HHS-OIG exclusions, FBI wanted, Canada |
-| Europe and global registries | 19 | EU consolidated, Official Journal, Sanctions Map and travel bans, UK, Switzerland, France, Belgium, Poland, Latvia, Monaco, Moldova, Netherlands, Lithuania, Europol most wanted, World Bank debarment, Wikidata PEPs, GLEIF |
-| Asia-Pacific | 6 | Australia, New Zealand, Japan, Taiwan, India |
+| North America | 12 | OFAC SDN and Non-SDN, US Consolidated Screening List, BIS Entity and Military End-User lists, HHS-OIG and SAM.gov exclusions, State Department terrorist lists, FBI wanted, Canada |
+| Europe and global registries | 25 | EU consolidated, Official Journal, Sanctions Map and travel bans, ESMA sanctions and trading suspensions registers, UK, Switzerland, France, Belgium, Czech Republic, Poland, Latvia, Monaco, Moldova, Netherlands, Lithuania, Europol most wanted, World Bank debarment, Wikidata PEPs, GLEIF |
+| Asia-Pacific | 9 | Australia, New Zealand, Japan, Taiwan, India |
 | Middle East & Africa | 7 | Israel (including crypto seizures), Turkey, Qatar, South Africa, Saudi Arabia, Iraq |
-| Latin America | 2 | Argentina terrorism registry, Brazil slave labour register |
+| Latin America | 6 | Argentina terrorism registry, Brazil slave labour register, debarment register (CEIS), Clean Company Act register (CNEP) and TCU lists of firms unfit to bid and of people barred from office |
 
 <details>
 <summary><b>Every list, with its publisher, format and size</b></summary>
@@ -132,8 +132,11 @@ cd dashboard && npm install && npm run dev
 | US BIS Entity List | U.S. Commerce Dept — Bureau of Industry and Security Entity List (from the CSL) | JSON | ~3,400 |
 | US BIS MEU | U.S. Commerce Dept — Bureau of Industry and Security Military End-User List (from the CSL) | JSON | ~70 |
 | US HHS-OIG LEIE | U.S. Dept of Health and Human Services, Office of Inspector General — people and businesses excluded from Medicare, Medicaid and other federal health care programs, with date of birth, NPI, address and the exclusion authority | CSV | ~84,000 |
+| US SAM Exclusions | U.S. General Services Administration — SAM.gov exclusions: people, companies and vessels excluded from federal contracts and assistance, with excluding agency, exclusion type, UEI, CAGE code, address and dates | CSV | ~150,000 |
 | Canada Consolidated | Global Affairs Canada (SEMA, FACFOA, Terrorists) | XML | ~2,700 |
 | CA Listed Terrorists | Public Safety Canada — entities listed as terrorist under section 83.05 of the Criminal Code, with aliases and the listing text | XML (Atom) | ~90 |
+| US State FTO | U.S. Department of State — Foreign Terrorist Organizations under INA section 219, with designation dates; "aka" names and acronyms become aliases, delisted groups are left out | HTML | ~100 |
+| US State TEL | U.S. Department of State — Terrorist Exclusion List (USA PATRIOT Act section 411); "a.k.a." and "f.k.a." names become aliases, delisted groups are left out | HTML | ~55 |
 | US FBI Wanted | U.S. Federal Bureau of Investigation — wanted persons (open posters naming a suspect) | JSON | ~500 |
 
 ### Europe and global registries
@@ -144,17 +147,24 @@ cd dashboard && npm install && npm run dev
 | EU Journal | EU Official Journal designations | XML | ~5,900 |
 | EU Sanctions Map | EU Sanctions Map API | JSON | ~1,000 |
 | EU Travel Bans | EU Travel Bans list | XML | ~5,900 |
+| EU ESMA Sanctions | European Securities and Markets Authority — sanctions imposed by EU and EEA financial regulators (MiFID II, UCITS, EMIR, MAR), with LEI, authority, date and decision text | JSON | ~670 |
+| EU ESMA Suspensions | European Securities and Markets Authority — issuers with instruments suspended from trading (still in force) or suspended or removed because of EU sanctions or market abuse, with LEI and ISINs | JSON | ~370 |
 | UK HMT | FCDO — UK Sanctions List | XML | ~6,400 |
+| UK Proscribed Organisations | Home Office — organisations proscribed under Schedule 2 of the Terrorism Act 2000, from the current text on legislation.gov.uk; bracketed names become aliases | XML | ~90 |
+| UK Disqualified Directors | Companies House — register of people and companies disqualified from running a UK company (Company Directors Disqualification Act 1986), with date of birth and post town | HTML | ~10,000 |
 | CH SECO | Switzerland — State Secretariat for Economic Affairs | XML | ~5,700 |
 | FR Trésor | France — Direction Générale du Trésor | JSON | ~6,000 |
 | BE FOD | Belgium — FOD/SPF Finance | JSON | ~800 |
+| CZ Terrorist List | Czech Republic — Government Regulation 210/2008 Coll. on special measures to combat terrorism, annex of people and groups, read from e-Sbírka; birth details and identity cards parsed, other names and acronyms become aliases | JSON | ~49 |
 | PL MSWiA | Poland — Ministry of Interior and Administration | HTML | ~560 |
+| PL GIIF Restrictive Measures | Poland — Ministry of Finance (GIIF) national list under art. 118(1)(2) of the AML/CFT Act; the UN lists the same page republishes are loaded from the UN | XLSX | ~2 |
 | LV FIU | Latvia — Financial Intelligence Unit | XML | ~160 |
 | EU Most Wanted | Europol / ENFAST — Europe's most wanted fugitives | HTML | ~50 |
 | World Bank Debarred | World Bank Group — firms and individuals debarred from Bank-financed contracts | JSON | ~1,500 |
 | Wikidata PEPs | Wikidata — living holders of national offices (heads of state and government, ministers, central bank governors, military chiefs, members of parliament, judges, deputy ministers, ambassadors, attorneys general, party leaders) and the heads of first-level regions (state governors, regional premiers), current or within 5 years, plus their living relatives and close associates (spouses, partners, children, parents, siblings, relatives, business partners), each linked to their PEP; each PEP's listing reasons cite the directive category of the office and the state's own entry in the EU list of prominent public functions (OJ C/2023/724), which Sieve ships as a reference table | JSON (SPARQL) | ~81,000 PEPs, ~7,500 RCAs |
 | GLEIF State-Owned | Global Legal Entity Identifier Foundation — companies whose direct or ultimate accounting parent in the LEI register is a government entity (states, regions, cities, sovereign and public pension funds), with their government owners and the ownership links between them; LEI, registration number and BIC as identifiers | JSON (API) + CSV (relationship file) | ~1,300 |
 | GLEIF Sanction-Linked | Global Legal Entity Identifier Foundation — companies whose accounts a party on the OFAC SDN or EU consolidated list consolidates, directly or through other companies, found by following the LEI register's relationship records down from the LEIs those lists state (the OFAC and EU 50% rules); each carries a link to the listed owner's record and is left out when it is listed itself | JSON (API) + CSV (relationship file) | ~70 |
+| UK PSC Sanction-Linked | Companies House — UK companies that a party on the UK, OFAC SDN, EU or UN list controls (more than 50% of shares or votes, or the right to appoint the board), directly or through other UK companies, found by streaming the daily register of people with significant control; people are matched by name and month and year of birth (plus nationality for short names), companies by UK company number or by name and country; each carries a link to the listed owner's record, and dissolved or listed companies are left out | JSON (2.7 GB zip, streamed) + CSV | ~30 |
 | MC Fund Freezing | Monaco — Budget and Treasury Dept | JSON | ~6,000 |
 | MD Terror | Moldova — Security and Intelligence Service | XLSX | ~710 |
 | NL Terrorism List | Netherlands — Ministry of Foreign Affairs national terrorism list (Sanctieregeling terrorisme 2007-II), with aliases, date and place of birth and the decision date | ODS | ~115 |
@@ -165,8 +175,11 @@ cd dashboard && npm install && npm run dev
 | Provider | Source | Format | Entities |
 |----------|--------|--------|----------|
 | AU DFAT | Australia — Dept of Foreign Affairs and Trade | XLSX | ~900 |
+| AU Listed Terrorist Organisations | Australia — Department of Home Affairs, organisations listed under the Criminal Code Act 1995, with listing dates; acronyms and former names become aliases | HTML | ~30 |
 | NZ Russia | New Zealand — Russia Sanctions Register | JSON | ~1,900 |
+| NZ Designated Terrorist Entities | New Zealand — Police, entities designated under the Terrorism Suppression Act 2002 (UNSCR 1373), with designation dates and aliases; revoked and expired designations are left out | HTML | ~20 |
 | JP MoF | Japan — Ministry of Finance | CSV | ~4,200 |
+| JP METI End User List | Japan — Ministry of Economy, Trade and Industry End User List (catch-all export controls), read from the table in the published PDF: country, other names and type of concern (biological, chemical, missile, nuclear, conventional weapons) | PDF | ~835 |
 | TW SHTC | Taiwan — International Trade Administration entity list for strategic high-tech commodities (export control), with aliases, names in Chinese and Cyrillic script, addresses and ID numbers | CSV | ~11,600 |
 | IN MHA | India — Ministry of Home Affairs individual terrorists under UAPA | HTML | ~60 |
 | IN MHA Organisations | India — Ministry of Home Affairs banned organisations under UAPA: terrorist organisations of the First Schedule and unlawful associations under Section 3, read from the ministry's PDFs | PDF | ~75 |
@@ -188,6 +201,10 @@ cd dashboard && npm install && npm run dev
 | Provider | Source | Format | Entities |
 |----------|--------|--------|----------|
 | BR Slave Labour Register | Brazil — Ministry of Labour and Employment register of employers found keeping workers in conditions analogous to slavery, with CPF or CNPJ, establishment, workers rescued and inclusion date | CSV | ~500 |
+| BR CEIS | Brazil — Comptroller General of the Union (CGU) register of companies and people barred from public contracts, with CPF or CNPJ, sanctioning body, legal basis and dates; sanctions in force only | CSV | ~20,000 |
+| BR CNEP | Brazil — Comptroller General of the Union (CGU) register of companies punished under the Clean Company Act, with CNPJ, sanctioning body, fine, legal basis and dates; sanctions in force only | CSV | ~1,500 |
+| BR TCU Inidoneos | Brazil — Federal Court of Accounts (TCU) firms and people declared unfit to bid in federal tenders, with CPF or CNPJ, town, case, ruling and end date | CSV | ~120 |
+| BR TCU Inabilitados | Brazil — Federal Court of Accounts (TCU) people barred from positions of trust in the federal administration, with CPF, town, case, ruling and end date | CSV | ~600 |
 | AR RePET | Argentina — Ministry of Justice terrorism registry (RePET) | JSON | ~700 |
 
 ### Not Yet Available
@@ -207,7 +224,7 @@ How data moves through Sieve:
 
 ```mermaid
 flowchart LR
-    SRC["45 publishers<br/>XML · JSON · CSV · XLSX · ODS · HTML · PDF · SPARQL"] -->|"providers fetch in parallel<br/>(virtual threads)"| ING["sieve-ingest<br/>parse · stable ids · relations<br/>country and name normalisation"]
+    SRC["62 publishers<br/>XML · JSON · CSV · XLSX · ODS · HTML · PDF · SPARQL"] -->|"providers fetch in parallel<br/>(virtual threads)"| ING["sieve-ingest<br/>parse · stable ids · relations<br/>country and name normalisation"]
     ING -->|"replace a list on refresh<br/>stamp first/last seen"| IDX[("Entity index<br/>in memory")]
     ING -->|Spring Boot server| PG[("PostgreSQL<br/>system of record<br/>removed-entity history")]
     PG -->|load at startup| IDX
@@ -244,6 +261,7 @@ sieve/
 ├── sieve-ingest/            # List fetchers and parsers
 ├── sieve-match/             # Matching engines, evidence scoring, onboarding rules
 ├── sieve-risk/              # Behavioural risk scoring of transactions
+├── sieve-store/             # PostgreSQL schema and stores (audit trail) shared by both servers
 ├── sieve-server/            # High-performance Vert.x REST API
 ├── sieve-spring-server/     # Spring Boot REST API (PostgreSQL, audit trail, Swagger, scheduling)
 ├── sieve-cli/               # Command-line interface
@@ -365,12 +383,12 @@ curl -X POST http://localhost:8080/api/v1/screen \
   -H "Content-Type: application/json" \
   -d '{"name": "John Doe", "dateOfBirth": "1970", "country": "GB", "identifiers": ["AB123456"]}'
 
-# Screen a crypto wallet address (Spring server): the records carrying it and who the lists name as holder
+# Screen a crypto wallet address (both servers): the records carrying it and who the lists name as holder
 curl -X POST http://localhost:8080/api/v1/screen/wallet \
   -H "Content-Type: application/json" \
   -d '{"address": "0x098B716B8Aaf21512996dC57EB0615e2383E2f96"}'
 
-# Onboarding scan (Spring server): a customer, its owners and directors, and its wallets in one call.
+# Onboarding scan: a customer, its owners and directors, and its wallets in one call.
 # Returns clear, review or match with the reasons, and appends the scan to data/onboarding-cases.jsonl
 curl -X POST http://localhost:8080/api/v1/onboarding/screen \
   -H "Content-Type: application/json" \
@@ -378,6 +396,12 @@ curl -X POST http://localhost:8080/api/v1/onboarding/screen \
        "relatedParties": [{"role": "owner", "name": "John Doe", "dateOfBirth": "1970-05-12", "ownership": 60}],
        "wallets": ["0x098B716B8Aaf21512996dC57EB0615e2383E2f96"]}'
 curl http://localhost:8080/api/v1/onboarding/cases/<caseId>
+
+# With SIEVE_COMPANIES_HOUSE_API_KEY set, "ukCompanyNumber" adds the owners the UK register names
+# for the company and that the request does not declare, and screens them too
+curl -X POST http://localhost:8080/api/v1/onboarding/screen \
+  -H "Content-Type: application/json" \
+  -d '{"customer": {"type": "company", "name": "Acme Trading Ltd", "country": "GB"}, "ukCompanyNumber": "01234567"}'
 
 # Screening audit trail (Spring server): every screening stored, hash-chained; export it or check the chain
 curl "http://localhost:8080/api/v1/audit"
@@ -435,7 +459,7 @@ Two ways to ask GDELT:
 java -jar sieve-cli/target/sieve-cli-0.1.0-SNAPSHOT.jar media "John Doe" "Acme Holdings"
 java -jar sieve-cli/target/sieve-cli-0.1.0-SNAPSHOT.jar media --index doc-api --days 30 "John Doe"
 
-# Spring Boot server, with sieve.adverse-media.enabled=true (off by default)
+# Either server, off by default: sieve.adverse-media.enabled=true (Spring) or SIEVE_ADVERSE_MEDIA_ENABLED=true (Vert.x)
 curl -X POST http://localhost:8080/api/v1/adverse-media \
   -H "Content-Type: application/json" \
   -d '{"name": "John Doe", "lookbackDays": 30, "maxArticles": 10}'
@@ -464,7 +488,7 @@ docker compose up sieve-server
 
 | Area | State |
 |------|-------|
-| Data coverage | 45 list sources, 44 fetched nightly (Ukraine waits on an API key); roadmap Phase 1 complete |
+| Data coverage | 62 list sources, 61 fetched nightly (Ukraine waits on an API key); roadmap Phase 1 complete |
 | Matching | Exact, Jaro-Winkler, Double Metaphone and token engines on one transliterating name key; date of birth, country, identifiers, address and gender weighed into the score; wallet addresses matched exactly; cross-list entity resolution in the published snapshot |
 | Screening | Names, crypto wallets, customers with their owners and directors (onboarding), ISO 20022 and SWIFT MT103 payment messages, and a daily rescreen of a customer file |
 | Storage | In memory (Vert.x server, CLI); PostgreSQL system of record with first-seen and last-seen per value and a hash-chained screening audit trail (Spring Boot server) |

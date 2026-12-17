@@ -58,6 +58,18 @@ flowchart LR
     ADMIN --> DB
     ADMIN --> N[Nacos]
     CALL --> N
+    subgraph CRM["External CRM"]
+        CRM_WEB["base-web<br/>CRM UI and embedded softphone"]
+        CRM_API["base_server<br/>CRM API"]
+        CRM_WEB -- "Business API / call setup" --> CRM_API
+    end
+    CRM_WEB <-- "CTI WebSocket" --> CALL
+    CRM_WEB <-- "SIP over WebSocket / WebRTC audio" --> FS
+    CRM_API -- "Agent login" --> CALL
+    CRM_API -- "Batch tasks / recording URLs" --> ADMIN
+    CALL -- "CDR callback with CRM context" --> CRM_API
+    DIALER["voxai-dialer<br/>Batch scheduler"] -- "Task polling / results" --> ADMIN
+    DIALER -- "Capacity / originate requests" --> CALL
 ```
 
 The recording file service (Nginx) serves FreeSWITCH local recording files over HTTP on port `7430`. FreeSWITCH handles call media and generates recordings; after hangup, `voxai-call` downloads the files from Nginx and uploads them to MinIO. See [Recording Upload Flow](docs/12-录音上传MinIO.md).
@@ -172,6 +184,28 @@ Independent scheduler with cruise/predictive pacing, command acknowledgements, l
 - **Real-time monitoring**: agent state, call state
 - **Statistics**: call volume, answer rate, average talk time
 - **Report export**: Excel report export
+
+## CRM and Call Center Integration
+
+CRM uses customer, contact, and lead records as entry points for calling. Integrated softphone, call control, call records, and recordings support telephone conversations and subsequent follow-up.
+
+- CRM backend repository — [base_server](https://github.com/dongjb741280/base_server)
+- CRM frontend repository — [base-web](https://github.com/dongjb741280/base-web)
+
+| Main feature | Business functionality |
+| --- | --- |
+| Click-to-call from business records | Start calls from customer, contact, or lead details using the record's mobile or landline number. Customer details also support selecting a related contact's number. |
+| Embedded softphone and real-time status | Connect a SIP/WebSocket softphone within CRM for outbound calls, incoming call alerts, answering, and hanging up, with ringing, connected, and ended states. |
+| Automatic call record synchronization | Carry CRM business context through a call and associate the final call record with the original business record through asynchronous callbacks. Display direction, number, agent, answer result, duration, and timestamps, with retries and idempotent persistence. |
+| Authorized recording playback | Retrieve and play recordings from CRM call records after permission checks, using URLs issued by the call center with a five-minute validity period. |
+| Batch outbound calls and owner assignment | Select customers for batch follow-up, group them by CRM owner, and map owners to call center agents. Owners without a mapping use a configured fallback skill group. `voxai-dialer` handles task execution, concurrency control, and retries. |
+| Follow-up assignment and status tracking | Automatically mark new call records as pending follow-up and assign them to the CRM owner, falling back to the initiating user. Users can view their pending follow-ups and set their status to processing, completed, or failed. |
+| AI transcription and summaries | Connect an HTTP recording analysis service to generate transcripts and summaries for recorded calls, track processing status, and retry failed analysis. |
+| Business permissions and tenant isolation | Validate CRM record read permissions and tenant ownership for dialing, call history, and recording access. Authenticate CDR callbacks and the internal recording endpoint with a shared secret. |
+
+The integration requires the CRM frontend and backend, the call center, and FreeSWITCH, with agent, SIP/WebSocket, CDR callback, and MinIO recording configuration. Batch calling also requires a data source, number pool, transfer target, and dialer. AI transcription and summaries require an external analysis service.
+
+For interfaces, deployment settings, and business workflows, see the [CRM and Call Center Integration Guide (Chinese)](docs/16-CRM呼叫中心融合业务说明.md).
 
 ## Getting Started
 

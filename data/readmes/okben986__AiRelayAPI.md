@@ -16,7 +16,7 @@
 
 ## 推荐的中转站
 
-### [PackyCode](https://www.packyapi.com/register?aff=7NGy)
+### [PackyCode](https://www.packyapi.ai/register?aff=7NGy)
 PackyCode 大约是 24 年底 25 年初开始活跃，是国内比较早针对 Claude Code 进行优化的供应商。
 
 这个站点与开源社区互动比较频繁，站长在 X 上也非常活跃，客服响应比较快。随着发展，这个站已经是很多中转站的上游供应商。
@@ -33,7 +33,9 @@ Gemini 现在好多渠道都用不了，或者响应速度巨慢，用下来只�
 
 新人注册送 1 元，可以先试试再决定购买。最少充值 50 块，支持开发票。
 
-[官网地址](https://www.packyapi.com/register?aff=7NGy)
+仅限 12 月 11 日至 30 日。充值时使用折扣码，实付 8.5 折。折扣码：PACKY1212
+
+[官网地址](https://www.packyapi.ai/register?aff=7NGy)
 
 
 ### [RightCode](https://www.right.codes/register?aff=f875c7bb)

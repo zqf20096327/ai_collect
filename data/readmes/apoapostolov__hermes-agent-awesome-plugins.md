@@ -27,13 +27,13 @@
 </div>
 
 ## Latest plugin update
-**Next Steps 1.2.1** (**UPDATED TO HERMES AGENT DESKTOP DEC-2026 RELEASE**) makes **Carry unanswered options forward** take effect when you turn it off. With the setting off, carried options no longer appear on new replies, and a next-step block that held only those options is removed instead of leaving an empty chip strip. Turning the setting back on keeps the carry behavior from earlier releases, and replies already stored in a chat are not rewritten. Install the pack for personal, or install `public/hermes-next-steps` by URL, then reload the window.
+**Next Steps 1.2.7** hardens reply routing: a desktop or webapp client keeps its chips even when the platform label drifts, a phone turn still gets the text list, and the emit rule warns against imitating numbered lists left in a compacted transcript. Install the pack for personal, or install `public/hermes-next-steps` by URL, then reload the window.
 
 **Voice Gate 1.4.8** gives the personal edition **Quiet mode**, the **Quiet mode file allowlist** and **Scheduled and headless runs** (`unattended_mode`, default `log`). A personal install can narrow the turn gate to the files it names, keep the findings in the plugin log when a scheduled turn has nobody to act on them, and skip any answer of `[SILENT]`. This release also records the `voice_gate_review` plan without the `diagnostics.summary` crash. Install `personal/voice-gate` from your own source, or `public/voice-gate` by URL, then reload the window.
 
 ---
 
-**RSS Reader 1.3.2** restores public-subreddit reads in the personal edition through the configured Reddit plugin's app-only token when RSS Reader's own Reddit sign-in is unavailable, while keeping the own sign-in first and the public edition SDK-only. The Reddit client loads without adding the plugins folder to the Python import path, and the 1.3.1 chat digest sender check stays in place. Update the plugin and restart the backend once.
+**RSS Reader 1.3.3** resolves the Hermes home through the host's `get_hermes_home()` in both editions, so a process serving several profiles keeps settings, saved articles and tool flags under the requesting profile instead of the launch one. `HERMES_HOME` remains the fallback for hosts where core cannot be imported. Update the plugin and restart the backend once.
 
 Restart Hermes Desktop after updating; the Python and desktop halves do not reload in place.
 

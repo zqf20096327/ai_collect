@@ -1,5 +1,6 @@
 # Kaggle Notebooks
 
+- [Magnetospheric Electron Density Modeling and Geomagnetic Field Calibration from IMAGE RPI Passive Plasma Emissions](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/magnetospheric-electron-density-t96-calibration.ipynb)
 - [Thermodynamic State-Space Analysis & Physics-Informed Neural Modeling of NASA GEOS-5 FP Land Surface Forcing](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/nasa-geos5-land-forcing-decadal-pinn-eof-analysis.ipynb)
 - [Interferometric Aperture Synthesis, Closure-Invariant Modeling, and Horizon-Scale Reconstruction of M87*](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/m87-eht-vlbi-closure-invariant-imaging.ipynb)
 - [Global Terrestrial & Marine Heat Flow: Geostatistical Characterization and Physics-Informed Neural Modeling](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/planetary-heat-flux-geostatistics-fourier-pinn.ipynb)
@@ -182,6 +183,8 @@
 
 # Competition Notebooks
 
+- [Longitudinal Multi-Task Prediction of 48-Month Total Knee Replacement and Radiographic Osteoarthritis Progression](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/oai-knee-oa-multitask-survival-tkr.ipynb)
+- [Cross-Table Manifold Geometry, Copula Conformity, and Transductive Density-Ratio Modeling for the Dal Tabular Turing Test](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/dal-tabular-turing-cross-table-manifold-copula.ipynb)
 - [Multi-Modal Fibre-Optic Road-Vehicle Passage Detection: Physics-Informed Riemannian Kinematics & Spatio-Temporal Radon-CNN Filtering](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/riemannian-sop-radon-das-vehicle-sensing.ipynb)
 - [Cross-Building HVAC Optimal Control via Physics-Informed Model Predictive Control & Permutation-Invariant Residual Neural Policies](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/physics-informed-mpc-rls-cross-building-hvac.ipynb)
 - [End-to-End Neuro-Symbolic & Information-Set MCTS Agent for the Pokémon Trading Card Game AI Battle Challenge](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/ptcg-neuro-symbolic-ismcts-agent.ipynb)

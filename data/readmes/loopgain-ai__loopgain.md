@@ -22,6 +22,12 @@ AI agent loops waste time and money when they don't know when to stop. LoopGain 
 
 Works for **any iterative AI workflow with a measurable error signal** — verify-revise loops, refinement passes, tool-use retry chains, RAG with self-correction, code-gen with linter feedback, multi-step reasoning loops. **Pre-built adapters for [LangGraph](#langgraph), [CrewAI](#crewai), [AutoGen](#autogen-v04), [LangChain](#langchain), [OpenAI Agents SDK](#openai-agents-sdk), and [Claude Agent SDK](#claude-agent-sdk)**; drop-in via the raw API for any custom stack. Pure Python, no runtime dependencies.
 
+### Also from LoopGain Technologies: RailSpec
+
+Your AGENTS.md rules are suggestions an agent can forget. **RailSpec** turns them into a contract it can't. Describe a feature in plain English, and your coding agent maps the fuzzy words to your real schema and works out the edge cases with you in one `intent.yaml`. RailSpec compiles that into Vitest or pytest tests, blocks rule-breaking tool calls before they run, and flags drift between spec and code in CI. Apache-2.0; works with Claude Code, Cursor, Codex and Antigravity.
+
+`npx railspec init` · [railspec.dev](https://railspec.dev) · [GitHub](https://github.com/loopgain-ai/railspec)
+
 ---
 
 ## Why

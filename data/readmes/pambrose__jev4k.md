@@ -90,7 +90,7 @@ artifact for each target, so a JVM project and a Kotlin Multiplatform project (i
 
 ```kotlin
 dependencies {
-    implementation("com.pambrose.jev4k:jev4k:0.5.0")
+    implementation("com.pambrose.jev4k:jev4k:0.5.1")
 }
 ```
 
@@ -100,7 +100,7 @@ Maven doesn't read Gradle's module metadata, so a Maven build depends on the JVM
 <dependency>
     <groupId>com.pambrose.jev4k</groupId>
     <artifactId>jev4k-jvm</artifactId>
-    <version>0.5.0</version>
+    <version>0.5.1</version>
 </dependency>
 ```
 
@@ -181,7 +181,7 @@ The question definitions themselves are `NoulQuestion`, `ChoiceQuestion`, `Score
 
 TypeSafe's experimental Box question type finds where something is in an image. jev4k supports it, and images in the
 state, instructions and criteria, behind the `@ExperimentalJevImages` opt-in; see [Images](#images). Box needs Jev 1.14
-(`jev-latest` or `jev-1.14.0`).
+or later, such as `jev-latest` or `jev-1.16.0`.
 
 ## Defining questions
 
@@ -431,7 +431,7 @@ calls for scripts, `main`, and tests.
 also carries the call's `requestId`. Any other `JevApi`, a fake say, gets the blocking calls from `api.blocking()`.
 
 Each call accepts `model = "..."` to override the default for that request. `jev-latest` points at the newest stable
-model. If you've tuned thresholds against a particular version, pin it by name, e.g. `jev-1.14.0`, because an alias can
+model. If you've tuned thresholds against a particular version, pin it by name, e.g. `jev-1.16.0`, because an alias can
 move to a new model.
 
 Close the client when done. `use { }` does this for you.
@@ -454,7 +454,9 @@ val result = jev.withOptions(interactive).ask(Triage, state = ticket)
 `evaluate` and `models` also take options directly. A setting left unset keeps the client's value.
 
 TypeSafe's long context is a header. `headers["TypeSafe-Danger-Zone-Long-Context"] = "true"` raises both context limits
-to 262k tokens, at the same price per token but slower and less accurate, so set it only on the calls that need it.
+to 262k tokens, on every current Jev version, at the same price per token. The header only raises the limits: a request
+that fits them behaves the same with or without it, and it's a longer request that is slower and may be less accurate,
+so set it on the calls that need the room.
 
 ### Configuration
 
@@ -477,19 +479,31 @@ printable ASCII with no spaces, and `headers` must have HTTP token names and ASC
 own; otherwise the builder reports every problem at once in a `JevConfigException`, and neither its messages nor
 `JevConfig.toString()` print the key.
 
+To keep processing in the United States, set `baseUrl` (or `TYPESAFE_BASE_URL`) to TypeSafe's US-only endpoint,
+`https://api.us.typesafe.ai`, which costs 1.1× the usual rate. TypeSafe has announced that `api.typesafe.ai` will also
+process requests in the EU and APAC from mid-January 2027, not before January 16. See
+[Regional endpoints](https://jev4k.com/client/configuration/#regional-endpoints).
+
 ### Running with Ollaya
 
-jev4k works with [Ollaya](https://ollaya.dev), which serves the same API from your own machine. Ollaya runs Laya, a
-different model from Jev, so answers can differ from TypeSafe's. No code changes are needed; point the client at it
-with three environment variables:
+[Ollaya](https://ollaya.dev) serves the same API from your own machine, and says its `/v1/*` API is "wire-identical
+to TypeSafe's". It runs open decision models from many authors rather than Jev, so answers can differ from TypeSafe's.
+No code changes are needed; point the client at it with three environment variables:
 
 ```bash
-TYPESAFE_API_KEY=demo
-TYPESAFE_BASE_URL=http://localhost:11435
-TYPESAFE_DEFAULT_MODEL=laya
+export TYPESAFE_API_KEY=demo
+export TYPESAFE_BASE_URL=http://localhost:11435
+export TYPESAFE_DEFAULT_MODEL=laya
 ```
 
 For an Ollaya server on another host, such as `http://ollaya:11435` in Docker, also set `allowInsecureHttp = true`.
+
+### Other compatible endpoints
+
+Other hosted APIs (such as Celeris, OpenRouter and Microsoft Foundry), servers you run yourself (such as Ollama, SGLang
+and vLLM) and gateways (LiteLLM) say they serve the same System One API. jev4k hasn't tested them.
+[Compatibility](https://jev4k.com/getting-started/compatibility/) lists each one with the base URL, key and model that
+point jev4k at it, and what its maker says differs from Jev.
 
 ### Retries and timeouts
 
@@ -549,7 +563,7 @@ dropped:
 
 ```kotlin
 dependencies {
-    implementation("com.pambrose.jev4k:jev4k:0.5.0") {
+    implementation("com.pambrose.jev4k:jev4k:0.5.1") {
         exclude(group = "io.ktor", module = "ktor-client-cio-jvm")
     }
     implementation("io.ktor:ktor-client-okhttp:3.6.2")

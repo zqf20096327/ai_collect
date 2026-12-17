@@ -32,27 +32,27 @@
 
 ## Latest News 🗞️🚀
 
-**7.15.0** · Unreleased
+**7.15.0**
 
-- **NF28 and NF57** store FP32 weights at 28 bits per weight and FP64 weights at 57 bits per weight in the main stream, with escapes for exact reconstruction. Packed linear inference supports CPU, CUDA, ROCm and MLX/Metal. [Formats and kernels](gptqmodel_ext/nfx/README.md) · [Peak memory vs dense](gptqmodel_ext/nfx/README.md#peak-memory-per-projection)
+- **Standalone PyTorch** supports checkpoint conversion, packed inference, calibrated GPTQ, and continuous decoding without installing Transformers. Coverage varies by model. New ports include DeepSeek V4.1, Kimi Linear, LongCat Flash, MiMo V2 and V2.5, and MiniMax M3. [Coverage matrix](docs/standalone-transformers-coverage.md)
+- **Model support** adds Qwen4 dense and MoE, including 35B-A3B, and Molmo3. `EngramConfig` quantizes Qwen4 MoE’s tagged n-gram embedding tables separately. The integrated package targets the Transformers 5.26 ABI when Transformers is installed; Transformers is a test-only dependency (`requirements/test.txt`), not a runtime requirement. [Qwen4](docs/qwen4.md) · [Engram usage](https://github.com/ModelCloud/GPTQModel/pull/6849) · [Model ports](docs/transformers5-model-ports.md)
+- **Generation** adds continuous batching and paged KV prefix sharing for supported native decoders. SealKV compresses keys and values independently to 2, 3, or 4 bits per coordinate, with fused CUDA replay and an MLX cache for Apple silicon. [Continuous decoding](#continuous-decoding-with-a-native-kv-cache) · [SealKV](docs/turboquant.md#sealkv)
+- **NF28 and NF57** losslessly compress FP32 and FP64 weights at nominal rates of 28 and 57 bits per weight before escapes and metadata. Packed linear inference runs on CPU, CUDA, ROCm, and MLX/Metal. [Formats and kernels](gptqmodel_ext/nfx/README.md) · [Peak memory measurements](gptqmodel_ext/nfx/README.md#peak-memory-per-projection)
+- **LLVQ** adds 2-bit Leech-lattice shape–gain quantization with CUDA and ROCm acceleration. On NVIDIA GB10, balanced quantization of Llama 3.2 1B took 9m30s, down from 42m07s, with identical checkpoint tensors. [LLVQ](docs/llvq.md) · [GB10 benchmark](https://github.com/ModelCloud/GPTQModel/pull/6869)
+- **FITQ and FTQ** add two trellis formats. FITQ offers seven rates from 2 to 6 bits per weight, native CPU encoding, and packed inference on CPU, CUDA, ROCm, and MLX. FTQ offers 1 to 8 bits per weight, Safetensors v1 projection interchange, and GB10 kernels for encoding, decode, prefill, and grouped experts. [FITQ](docs/fitq.md) · [FTQ](docs/ftq.md)
+- **Checkpoint loading** adds native dense GGUF loading for 12 architectures, including Llama, Mistral, Gemma 3, and Qwen3. GPT-QModel can also quantize supported block-FP8 sources such as DeepSeek V3, Kimi K2, LongCat Flash, and A.X-K2 to 4 bits without materializing the full source weights in dense form. [Dense GGUF loader](gptqmodel/models/ports/runtime/gguf_quantizer.py) · [FP8 block-scale decode](docs/fp8-block-scale-decode.md)
+- **Calibration** uses `CalibrationConfig.attention_sink` for per-token policies. Use `SinkTokenPolicy(exclude=True)` to drop selected rows from calibration statistics or `SinkTokenPolicy(weight=...)` to keep them and adjust their contribution to the GPTQ Hessian. In-place activation-order permutation and fewer embedding-table copies reduce peak memory with bit-identical results. [Attention-sink policy](docs/calibration-attention-sinks.md) · [Quantization memory](docs/quantization-memory.md)
+- **Apple silicon** gains Metal packed inference for LLVQ, Tetra, CPTC, NVFP4, SINQ, TWLA, VPTQ, EXL3 Q4NX/R4NX, and Tenstorrent block-float weights. Metal also accelerates the Hessian factorization used by GPTQ and related quantizers. [MLX runtime](docs/mlx-runtime.md) · [Hessian factorization](docs/mlx-runtime.md#exact-fp32-metal-linear-algebra-for-the-hessian)
+- **GPU kernels** add fused FP16/BF16 NVFP4 inference, native EXL3 R4NX encoding on CUDA and ROCm, and grouped AllSpark W8A16 inference on CUDA and RDNA4. EXL3’s persistent Viterbi encoder reduces scratch memory at integer bit rates. [NVFP4](docs/nvfp4.md) · [EXL3](docs/exl3-native-decode.md) · [AllSpark](docs/allspark-checkpoint-layout.md)
+- **Dependencies** move calibration datasets and SafeTensors I/O to DataShoal. The `media` extra replaces `vision` and enables optional vision and remote media support.
 
-- **LLVQ** adds native 2-bit Leech-lattice shape–gain checkpoints, attention-sink exclusion during calibration, and accelerated CUDA encoding and inference. On NVIDIA GB10, balanced quantization of Llama 3.2 1B fell from 42m07s to 9m30s with identical checkpoint tensors. [LLVQ](docs/llvq.md) · [Benchmark](https://github.com/ModelCloud/GPTQModel/pull/6869)
-- **Standalone PyTorch** runs checkpoint conversion, packed inference, calibrated GPTQ, and continuous decoding for **249 model types** without installing Transformers, adding A.X-K2, Klear, ZAYA1, LongCat Flash, MiMo V2 / V2.5 / V2.5-Pro, HY-V4, Beam, ChatGLM3, GIT, MOSS, OmniASR, GLM-ASR, Voxtral, CPM-Ant, OLMo Hybrid, GLM-4V, RecurrentGemma, JetMoE, XLNet, Zamba2, and Nemotron-H Puzzle. [Coverage matrix](docs/standalone-transformers-coverage.md)
-- **Checkpoints** convert released block-FP8 DeepSeek V3, Kimi K2, LongCat Flash and A.X-K2 sources, plus per-channel FP8 Beam, to 4-bit without materializing the FP8 weights — including LongCat's unindexed companion scales and MiMo V2's rank-interleaved fused QKV rows. [FP8 block-scale decode](docs/fp8-block-scale-decode.md)
-- **Generation** adds continuous batching with native paged KV prefix sharing on supported decoders. SealKV adds 2–4-bit KV-cache compression with fused CUDA decode for native Llama and Qwen3. [Continuous decoding](#continuous-decoding-with-a-native-kv-cache) · [SealKV](docs/turboquant.md#sealkv)
-- **Qwen4 MoE** supports separate quantization of tagged n-gram embedding tables through `EngramConfig`. [Implementation and usage](https://github.com/ModelCloud/GPTQModel/pull/6849)
-- **Models** add Qwen4 dense and MoE (including 35B-A3B), Molmo3, and the standalone ports above. Transformers 5.26.0 is the new minimum. [Model ports](docs/transformers5-model-ports.md)
-- **Quantization memory** keeps two embedding-table copies instead of four, permutes the activation-order working weight in place, and accumulates the GPTQ trailing block error with `addmm(out=...)` — all bit-identical. [Quantization memory](docs/quantization-memory.md)
-- **FITQ** adds 2–6-bit trellis quantization with CPU encoding and accelerated inference. [FITQ](docs/fitq.md)
-- **Kernels** gain fused FP16/BF16 NVFP4 inference and native EXL3 R4NX encoding on CUDA and ROCm. [NVFP4](docs/nvfp4.md) · [EXL3](docs/exl3-native-decode.md)
-- **EXL3 quantization** uses a persistent Viterbi encoder with smaller scratch buffers for integer bit rates and speeds up LDLQ. It fixes tail-biting state selection and keeps tensors alive across CUDA streams. ReLU² layers use bounded output scales and input-scale-weighted Hessians, and workers can finalize their private Hessians concurrently. [Kernel scratch lifecycle](docs/kernel-scratch-lifecycle.md) · [EXL3 numerical diagnostics](docs/exl3-numerical-diagnostics.md)
-- **DataShoal** handles calibration datasets and SafeTensors I/O. The `media` extra replaces `vision`. [7.15.0 changelog](docs/changelog/recent.md#7150)
+[Detailed 7.15.0 changelog](docs/changelog/recent.md#7150)
 
 **7.14.0**
 
 - **New quantizers:** [SINQ](docs/sinq.md) (calibration-free, or calibrated A-SINQ with `SINQConfig(awq=True)`; NF4/NF3 codebooks and opt-in 2D tiling), [TWLA](docs/twla.md) ternary weights with optional low-bit activations, [Tetra](docs/tetra.md) 2-bit Leech-lattice blocks, [NVFP4](docs/nvfp4.md) weight-only with Schur Replay, an [OSTQuant](docs/ostquant.md) W4A16 stage, [JointQ](docs/jointq.md), [ADMM-Q](docs/admmq.md), [MoEQuant](docs/moequant.md) EBSS/AGQ calibration for MoE models, [G2PTQ](docs/g2ptq.md), [LeapQuant](docs/leapquant.md) recurrent-state quantization, and [CPTC](docs/cptc.md) trellis coding with two-sided YAQA calibration.
 - **New `package()` API:** `gptqmodel.package(PackageConfig)` converts a quantized checkpoint into a single-file runtime container and is the long-term replacement for export. Its first target, `GGUFPackageConfig`, writes a llama.cpp `.gguf` byte-exactly, with no re-quantization ([GGUF packaging](docs/gguf-package.md)).
-- **Calibration accuracy:** `CalibrationConfig.exclude_attention_sinks` now defaults to `None`, so each model decides. Llama 3 models exclude the BOS attention sink for GPTQ and QQQ by default. On Llama-3.2-1B this takes default QQQ from unusable (perplexity 135) to 10.9 ([attention sinks](docs/calibration-attention-sinks.md)).
+- **Calibration accuracy:** `SinkTokenPolicy.exclude` (in `CalibrationConfig.attention_sink`) defaults to `None`, so each model decides. Llama 3 models exclude the BOS attention sink for GPTQ and QQQ by default. On Llama-3.2-1B this takes default QQQ from unusable (perplexity 135) to 10.9 ([attention sinks](docs/calibration-attention-sinks.md)).
 - **Calibration memory:** `CalibrationConfig(spill_path=...)` streams the layer-to-layer calibration activations to disk instead of RAM or VRAM, for every quantization method ([spilling layer inputs](docs/calibration-config.md#spilling-layer-inputs-to-disk)).
 - **Checkpoints:** Quantization runs can [resume at subset granularity](docs/looper-checkpoint-redesign.md), and resume validates the packed tensor schema. Interrupted and resumed GPTQ/AWQ runs produce bit-identical checkpoints. `model.save(..., split_by="layer")` is re-enabled and writes one directory per decoder layer; SGLang cannot load that layout yet, so save with `split_by=None` for SGLang ([per-layer save](docs/quantization-guide.md)).
 - **Inference:** New [TurboQuant](docs/turboquant.md) runtime KV-cache quantization for softmax attention (no checkpoint change). New [Humming](docs/humming.md) CUDA GEMM backend, a native BF16 epilogue for QQQ W4A8, and a retuned portable W4A8 GEMM. Whole-model `cpu>`/`disk>` placement keeps weights off the accelerator, tied embeddings stay with the output head under an explicit placement, and FNUZ FP8 checkpoints load. AWQ GEMV_FAST checkpoints dequantize much faster on ROCm.
@@ -137,7 +137,7 @@ compatible deployment engine.
 | **[QQQ](https://github.com/ModelCloud/GPTQModel/wiki/QQQ)** | INT4 weights with dynamic INT8 activation quantization for W4A8 inference. |
 | **[GGUF](https://github.com/ModelCloud/GPTQModel/wiki/GGUF)** | Block-quantized checkpoints for GGUF-oriented workflows and native inference. [Bits and subtype resolution](docs/gguf-config-resolution.md). [Single-file llama.cpp packaging](docs/gguf-package.md). [Torch fused dispatch](https://github.com/ModelCloud/GPTQModel/blob/main/docs/gguf-torch-fused-dispatch.md). [CPU zero-copy packed weights](https://github.com/ModelCloud/GPTQModel/blob/main/docs/gguf-kernel-selection.md#cpu-zero-copy-packed-weight). [mmap pages after the aligned copy](https://github.com/ModelCloud/GPTQModel/blob/main/docs/gguf-kernel-selection.md#mmap-pages-after-the-aligned-copy). [Checkpoint load policy](https://github.com/ModelCloud/GPTQModel/blob/main/docs/gguf-load-policy.md). [Q8_1 auxiliary-field range](https://github.com/ModelCloud/GPTQModel/blob/main/docs/gguf-q8-1-auxiliary-field-range.md). [Q4_0/Q8_0 block-scale range](https://github.com/ModelCloud/GPTQModel/blob/main/docs/gguf-simple-block-fp16-scale-range.md). [Simple block FP16 scale underflow](https://github.com/ModelCloud/GPTQModel/blob/main/docs/gguf-simple-block-fp16-scale-underflow.md). |
 | **[FP8](https://github.com/ModelCloud/GPTQModel/wiki/FP8-and-NVFP4)** | Floating-point weight quantization with scaled E4M3/E5M2 formats. Native inference is weight-only W8A16; [W8A8 is an explicit per-token opt-in](docs/fp8-weight-only-dispatch.md). [Packed-weight load and move lifecycle](docs/fp8-packed-weight-lifecycle.md). [Lean decode epilogue](docs/fp8-lean-decode-epilogue.md). [Block-scale decode](docs/fp8-block-scale-decode.md) · [Packed MXFP8 scale range](docs/nvfp4.md#mxfp8-scale-range-in-packed-experts).  NVFP4 decode keeps the [effective-weight range](docs/fp4-effective-weight-range.md) instead of rounding the reconstructed weight to the activation dtype. |
-| **[EXL3](https://github.com/ModelCloud/GPTQModel/wiki/EXL3)** | Variable-rate compression with target average bits per weight and mixed-tier allocation. [BF16 activation dispatch, the fused pre-scale, and the folded input-range guard](docs/exl3-wide-activation-dispatch.md). |
+| **[EXL3](https://github.com/ModelCloud/GPTQModel/wiki/EXL3)** | Variable-rate compression with target average bits per weight and mixed-tier allocation. [BF16 activation dispatch, the fused pre-scale, and the folded input-range guard](docs/exl3-wide-activation-dispatch.md). [Output head rate selection](docs/exl3-runtime-weights.md#output-head-rate-selection). |
 | **[LeapQuant](docs/leapquant.md)** | Runtime quantization of the linear-attention recurrent state for Gated DeltaNet and Kimi Delta Attention, with per-window quantization and Compensator Tokens. It is not a checkpoint format. |
 | **[SealKV](docs/turboquant.md#sealkv)** | Runtime KV-cache compression with independently selectable 2-, 3-, or 4-bit keys and values and CUDA trellis encoding and fused decode. On Qwen4-35B-A3B layers 3 and 7, the MLX per-token and four-token value-scale presets reduced median attention-output error by **23.3%** and **23.2%** versus stock K2V2 in replays through 128K. [Value-scale results](docs/sealkv-k2v2-research.md#value-scale-presets) · [KV-cache sizes](docs/turboquant.md#kv-cache-size-reductions-versus-bf16) |
 | **Qwen4 MoE engram compression** | `EngramConfig` provides quantization settings for model-tagged hashed n-gram embedding tables. Pass `engram=EngramConfig(bits=3)` to `GPTQModel.load` to pack the tagged PLE n-gram embedding tables at 2, 3, or 4 bits per coordinate. Import `EngramConfig` from `gptqmodel`. Lookup decodes the requested rows. A 128-coordinate BF16 row takes 34, 50, or 66 bytes respectively including its scale, versus 256 bytes dense, plus a small shared codebook and rotation per table. |
@@ -439,7 +439,7 @@ GPT-QModel covers 198 of the 200 model types in the Transformers 5.25.1 causal-L
 | RecursiveSI Flint | `flint` |
 | RefinedWeb | `refinedWeb`, `refinedWebModel` |
 | Reformer | `reformer` |
-| [Ricursive Ripple](https://huggingface.co/ricursiveAI/Ripple-65B-Preview) ([cached generation](ricursive-cached-generation.md)) | `ricursive` |
+| [Ricursive Ripple](https://huggingface.co/ricursiveAI/Ripple-65B-Preview) ([cached generation](docs/ricursive-cached-generation.md)) | `ricursive` |
 | RoBERTa / PreLayerNorm | `roberta`, `roberta-prelayernorm` |
 | RoFormer | `roformer` |
 | RWKV | `rwkv` |
@@ -536,11 +536,12 @@ print(model.tokenizer.decode(tokens))
 ```
 
 [Loading and inference](https://github.com/ModelCloud/GPTQModel/wiki/Loading-and-Inference)
-covers backend selection, generation, and adapters. GPT-QModel requires
-Transformers 5.26 (`transformers>=5.26.0`) and Python 3.11+. Model definitions use native Transformers
-implementations or model ports shipped with GPT-QModel; ports ignore checkpoint
-`auto_map`. Running unsupported checkpoint Python requires both
-`trust_remote_code=True` and `GPTQ_BYPASS_SAFETY_CHECKS=1`. See the
+covers backend selection, generation, and adapters. GPT-QModel requires Python
+3.11+ and targets the Transformers 5.26 ABI when Transformers is installed.
+Transformers is a test-only dependency (`requirements/test.txt`), not a runtime
+requirement. Model definitions use package-owned ports shipped with GPT-QModel;
+ports ignore checkpoint `auto_map`. Running unsupported checkpoint Python
+requires both `trust_remote_code=True` and `GPTQ_BYPASS_SAFETY_CHECKS=1`. See the
 [model loading policy](docs/trust-remote-code-isolation.md) and the
 [model port inventory](docs/transformers5-model-ports.md).
 Generation settings preserved during quantized checkpoint re-save are described
@@ -587,7 +588,7 @@ model.save("Qwen3-0.6B-GPTQ-4bit")
 
 `quantize()` takes every calibration choice in one `CalibrationConfig`: `dataset`,
 `concat_size`, `sort` (`"desc"`), `batch_size` (`1`), `min_length` (`10`),
-`concat_separator`, `exclude_attention_sinks` (`None`: per-model default, on for Llama 3 GPTQ and QQQ), the EoRA
+`concat_separator`, `attention_sink` (`[SinkTokenPolicy()]`: per-model default, on for Llama 3 GPTQ and QQQ; or `[SinkTokenPolicy(weight=...)]` to weight the sink rows in GPTQ), the EoRA
 `adapter_dataset` and `spill_path`, which streams layer inputs to disk for every method. See
 [the calibration API](https://github.com/ModelCloud/GPTQModel/blob/main/docs/calibration-config.md).
 
@@ -733,6 +734,7 @@ details are available in the [citation reference](https://github.com/ModelCloud/
 | QTIP (trellis foundation for EXL3 and CPTC) | Albert Tseng, Qingyao Sun, David Hou, and Christopher De Sa | [Paper](https://arxiv.org/abs/2406.11235) · [Code](https://github.com/Cornell-RelaxML/qtip) |
 | [CPTC](docs/cptc.md) | Muhammed Fatih Balın | [Paper](https://arxiv.org/abs/2611.22019) |
 | [FITQ](docs/fitq.md) | Morrowmake | [Specification](https://github.com/Morrowmake/fitq) |
+| [FTQ](docs/ftq.md) | Feiteng Li | [Project](https://github.com/lifeiteng/FTQ) · [Citation](https://github.com/lifeiteng/FTQ/blob/main/CITATION.cff) |
 | [YAQA (CPTC calibration)](docs/cptc.md#yaqa-calibration) | Albert Tseng, Zhaofeng Sun, and Christopher De Sa | [Paper](https://arxiv.org/abs/2505.22988) · [Code](https://github.com/Cornell-RelaxML/yaqa-quantization) |
 | [NF28 / NF57](gptqmodel_ext/nfx/README.md) | [@Qubitium](https://github.com/Qubitium) ([X](https://x.com/qubitum)), FP32 and FP64 formats and GPT-QModel inference kernels | [Design and prior work](gptqmodel_ext/nfx/README.md#credits-and-prior-work) |
 | [NF12 / NyoomFloat12](https://github.com/ModelCloud/GPTQModel/wiki/NF12) | Liberman, Fang, Zhang, Dao and Fu (Together AI) for NyoomFloat12; AlpinDale and dphnAI contributors for the tiled codec | [NyoomFloat12 paper](https://www.alphaxiv.org/abs/2610.nyoomfloat12.pdf) · [Upstream implementation](https://github.com/dphnAI/nf12) |

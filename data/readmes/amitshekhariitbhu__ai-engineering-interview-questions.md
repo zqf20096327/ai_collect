@@ -244,6 +244,8 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
 
 - What is prompt engineering, and why is it critical for AI applications?
   - Answer: [How does Prompt Engineering work?](https://outcomeschool.com/blog/prompt-engineering)
+- What is the difference between prompt engineering and context engineering?
+  - Answer: [Prompt Engineering vs Context Engineering](https://outcomeschool.com/blog/prompt-engineering-vs-context-engineering)
 - Explain zero-shot, one-shot, and few-shot prompting with examples.
   - Answer: [Explain zero-shot, one-shot, and few-shot prompting with examples](https://www.linkedin.com/posts/pallavi-shekhar_llm-prompting-ai-activity-7441801012472078336-JsHr) and [How does In-Context Learning work?](https://outcomeschool.com/blog/in-context-learning)
 - What is in-context learning, and how does it differ from fine-tuning?
@@ -366,6 +368,10 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
 
 - What is an AI agent, and how does it differ from a simple LLM call?
   - Answer: Explained in this video: [AI Engineering Explained: LLM, RAG, MCP, Agent, Fine-Tuning, Quantization](https://www.youtube.com/watch?v=lnfWvX66FUk), [AI Agent Explained](https://outcomeschool.com/blog/ai-agent) and [LLM vs AI Agent](https://outcomeschool.com/blog/llm-vs-ai-agent)
+- What is the difference between an AI agent and a chatbot?
+  - Answer: [AI Agent vs Chatbot](https://outcomeschool.com/blog/ai-agent-vs-chatbot)
+- What is the difference between an AI agent and Agentic AI?
+  - Answer: [AI Agent vs Agentic AI](https://outcomeschool.com/blog/ai-agent-vs-agentic-ai)
 - What is Agentic AI, and how is it different from Generative AI?
   - Answer: [What is Agentic AI? Agentic AI vs Generative AI Explained](https://outcomeschool.com/blog/agentic-ai-vs-generative-ai)
 - AI Agent Memory
@@ -463,6 +469,8 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
   - Answer: [How does LangChain work?](https://outcomeschool.com/blog/how-does-langchain-work)
 - How does LangGraph work?
   - Answer: [How does LangGraph work?](https://outcomeschool.com/blog/how-does-langgraph-work)
+- What is the difference between LangChain, LangGraph, and LangSmith?
+  - Answer: [LangChain vs LangGraph vs LangSmith](https://outcomeschool.com/blog/langchain-vs-langgraph-vs-langsmith)
 - What is OKF (Open Knowledge Format)?
   - Answer: [What is OKF (Open Knowledge Format)?](https://outcomeschool.com/blog/what-is-okf-open-knowledge-format)
 

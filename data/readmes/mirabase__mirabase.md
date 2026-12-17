@@ -125,6 +125,8 @@ In a [LoCoMo evaluation](#benchmarks) with Claude Haiku, the Context Compiler re
 
 To try a write, version history and search without a model key, [run one Docker container](#run-it-in-one-container). To set up a coding assistant, [let your agent install the starter](#let-your-agent-set-it-up).
 
+**Moving from Mem0, Zep, or Letta?** [Import your data from a local JSON file](integrations/migrate/). With Node.js 22 or later, run `npx @mirabase/migrate mem0 memories.json` to preview a Mem0 memory list without uploading it.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/quickstart-flow-en-dark.svg">
   <img alt="Where should Mirabase run? On your machine (Docker) → Local starter: Let Claude Code or Codex set it up for you / Run the installer → Set up a model for memories and answers (provider key or Ollama) → Connect an agent over MCP, or use the SDK, CLI or REST API. No server to run → Mirabase Cloud: Sign in at console.mirabase.io and create an API key → Connect an agent over MCP, or use the SDK, CLI or REST API." src="docs/assets/quickstart-flow-en-light.svg" width="560">
@@ -207,7 +209,11 @@ docker logs -f mirabase                                               # wait for
 docker exec mirabase node /app/dist/starter/main.js demo
 ```
 
+`0.11.3` is the newest all-in-one image on Docker Hub: release 0.11.4 came without one. A release that publishes the image says so in its notes (“All-in-one image”), and this line moves to that version then.
+
 The first start downloads the embedding model (610 MiB) into the volume. The demo writes and edits `/demo/launch.md`. Look for the edited version and “We ship the Quokka release on Monday.” in step 4. Skipping memories and answers is expected until you connect a language model.
+
+Stop it with `docker stop -t 90 mirabase`. A clean shutdown can take about 30 seconds; Docker's default of 10 seconds kills the container (exit code 137), and PostgreSQL then recovers the database from its log at the next start. `--stop-timeout 90` on `docker run` sets the same wait for every `docker stop`, and 90 is safe whatever the image's shutdown time. The data volume stays.
 
 Use this image for local trials. To add a model, [pass the model settings on docker run](docs/self-hosting.md#the-all-in-one-image) and reuse the same volume. The `setup-models.sh` hint in the 0.11.3 demo is for Compose only. If you need the SDK or CLI, load the root key in a separate administration shell. Keep it out of agent configurations.
 
@@ -622,7 +628,7 @@ Each agent can have its own key and a viewer or editor role, and works on the sa
 
 <details><summary>Client differences</summary>
 
-`npx @mirabase/mcp install` writes the configuration for Claude Code, Codex, Cursor, Windsurf, VS Code, Claude Desktop and DeepSeek Harness. By default the plugin's hooks run only in Claude Code. Without them, Codex connects over MCP and reads a section in `AGENTS.md`, and its conversations are not saved. Cursor and other MCP-only clients get the tools without hooks, so they have no handoffs or edit leases.
+`npx @mirabase/mcp install` writes the configuration for Claude Code, Codex, Cursor, Windsurf, VS Code, Claude Desktop and DeepSeek Harness (since 0.11.5). By default the plugin's hooks run only in Claude Code. Without them, Codex connects over MCP and reads a section in `AGENTS.md`, and its conversations are not saved. Cursor and other MCP-only clients get the tools without hooks, so they have no handoffs or edit leases.
 
 `mirabase-team init` creates one agent per role (lead, worker, reviewer, reader), each with its own key and display name; the worker changes other agents' files through proposals, and the reader only reads. `assign --codex` gives a Codex checkout the same hooks: its handoffs and edit leases work, and its conversations are saved to the Space like Claude Code's. The commands are in [mirabase/skills](https://github.com/mirabase/skills#several-agents-on-one-project).
 
@@ -686,7 +692,7 @@ All three systems ran in the same evaluation framework (EverOS) with the same an
 | [Self-hosted on AWS](docs/self-hosting.md#aws) | The template creates RDS | PostgreSQL by default, or supply an existing Qdrant endpoint via `VectorIndexUrl` | S3 |
 | [Kubernetes](docs/self-hosting.md#kubernetes) | Bring your own | Bring Qdrant by default, or use PostgreSQL with the minimal values | S3-compatible store or persistent volume |
 
-For real data, run the one-machine stack: the engine with its database, vector index and object store, set up by one script. Free port 4010 first. Use `docker stop mirabase` for the single container or `docker compose -f compose.quickstart.yml down` for the starter. Both keep the data volume. From a clone, or from the `mirabase` directory you already have (then skip the first line):
+For real data, run the one-machine stack: the engine with its database, vector index and object store, set up by one script. Free port 4010 first. Use `docker stop -t 90 mirabase` for the single container or `docker compose -f compose.quickstart.yml down` for the starter. Both keep the data volume. From a clone, or from the `mirabase` directory you already have (then skip the first line):
 
 ```bash
 git clone https://github.com/mirabase/mirabase.git && cd mirabase
@@ -760,7 +766,7 @@ MCP for coding agents, SDKs for TypeScript, Python and Go, a CLI, and adapters f
 
 | Category | Included |
 |---|---|
-| Agent clients | MCP server at `/mcp`; configs and an installer for Claude Code, Codex, Cursor, Windsurf, VS Code, Claude Desktop and DeepSeek Harness ([integrations/mcp](integrations/mcp/)); an agent plugin with skills and hooks ([mirabase/skills](https://github.com/mirabase/skills)) |
+| Agent clients | MCP server at `/mcp`; configs and an installer for Claude Code, Codex, Cursor, Windsurf, VS Code, Claude Desktop and DeepSeek Harness (since 0.11.5) ([integrations/mcp](integrations/mcp/)); an agent plugin with skills and hooks ([mirabase/skills](https://github.com/mirabase/skills)) |
 | SDKs | TypeScript (`@mirabase/sdk`), Python (`mirabase`), Go, and a Go CLI that mounts and syncs a Space ([docs/sdks.md](docs/sdks.md#cli)) |
 | TypeScript frameworks | Vercel AI SDK, LangChain.js, LangGraph.js, OpenAI Agents SDK, Mastra |
 | Python frameworks | LangChain, LangGraph, LlamaIndex, OpenAI Agents SDK, CrewAI, Google ADK |

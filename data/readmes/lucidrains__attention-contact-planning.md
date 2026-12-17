@@ -50,6 +50,14 @@ loss = contact_probs_loss(
 )
 ```
 
+## Stepping Stones
+
+Validate the decoupled `TerrainContactPlanner` (spatial contact + occupancy) against a baseline tracker on a procedural MuJoCo stepping-stones quadruped, with per-course comparison and a side-by-side rollout video:
+
+```bash
+uv run train_stepping_stones.py
+```
+
 ## Citations
 
 ```bibtex
