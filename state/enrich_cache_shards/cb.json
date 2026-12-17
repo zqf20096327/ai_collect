@@ -1004,11 +1004,11 @@
   }
  },
  "Glade-tool/glade-mcp": {
-  "commit_90d": 10,
-  "commit_7d": 0,
+  "commit_90d": 6,
+  "commit_7d": 2,
   "rel_ver": "godot-v0.7.14",
   "rel_pub": "2026-10-21",
-  "rel_days": 27,
+  "rel_days": 57,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1022,10 +1022,10 @@
    "GDScript": 30,
    "Python": 25
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1057,8 +1057,8 @@
   }
  },
  "langchain-ai/retrieval-agent-template": {
-  "commit_90d": 71,
-  "commit_7d": 3,
+  "commit_90d": 55,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1070,10 +1070,10 @@
    "Python": 94,
    "Makefile": 6
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

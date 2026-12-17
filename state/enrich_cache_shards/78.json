@@ -1338,9 +1338,9 @@
   }
  },
  "RobThePCGuy/Claude-Patent-Creator": {
-  "commit_90d": 40,
-  "commit_7d": 17,
-  "rel_ver": "v0.3.2",
+  "commit_90d": 38,
+  "commit_7d": 0,
+  "rel_ver": "v0.3.4",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -1352,22 +1352,22 @@
    "Shell": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   },
-  "rel_pub": "2026-11-17",
-  "rel_days": 0,
-  "rel_n90": 3,
+  "rel_pub": "2026-11-26",
+  "rel_days": 21,
+  "rel_n90": 5,
   "rel_pre": false
  },
  "Orion-zhen/abliteration": {
   "commit_90d": 5,
-  "commit_7d": 1,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1378,20 +1378,20 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "fiyo/DBCheck": {
-  "commit_90d": 228,
-  "commit_7d": 22,
-  "rel_ver": "v26.11.17.2",
-  "rel_pub": "2026-11-17",
+  "commit_90d": 241,
+  "commit_7d": 64,
+  "rel_ver": "v26.12.17.0",
+  "rel_pub": "2026-12-17",
   "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
@@ -1408,10 +1408,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1440,8 +1440,8 @@
   }
  },
  "biuworks/bilibili-digest": {
-  "commit_90d": 63,
-  "commit_7d": 0,
+  "commit_90d": 17,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1455,21 +1455,21 @@
    "HTML": 3,
    "Shell": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "alheekmahlib/alquranalkareem": {
-  "commit_90d": 97,
+  "commit_90d": 73,
   "commit_7d": 0,
   "rel_ver": "v5.5.6+129",
   "rel_pub": "2026-10-26",
-  "rel_days": 22,
+  "rel_days": 52,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -1485,10 +1485,10 @@
    "C++": 1,
    "TypeScript": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

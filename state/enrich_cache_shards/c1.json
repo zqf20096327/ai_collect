@@ -735,7 +735,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.5.0",
   "rel_pub": "2026-10-12",
-  "rel_days": 36,
+  "rel_days": 66,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -747,21 +747,21 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "NRCan/geo-deep-learning": {
-  "commit_90d": 0,
+  "commit_90d": 3,
   "commit_7d": 0,
   "rel_ver": "test_github_ui_tag_push_gh_actions",
   "rel_pub": "2025-10-21",
-  "rel_days": 392,
+  "rel_days": 422,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -775,10 +775,10 @@
    "Python": 14,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -814,11 +814,11 @@
   }
  },
  "googleapis/mcp-toolbox-sdk-python": {
-  "commit_90d": 35,
-  "commit_7d": 10,
-  "rel_ver": "toolbox-llamaindex-v0.9.0",
-  "rel_pub": "2026-09-01",
-  "rel_days": 77,
+  "commit_90d": 32,
+  "commit_7d": 5,
+  "rel_ver": "toolbox-llamaindex-v0.9.1",
+  "rel_pub": "2026-12-16",
+  "rel_days": 1,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -834,10 +834,10 @@
    "JavaScript": 0,
    "SCSS": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -944,11 +944,11 @@
   }
  },
  "AviVahl/ts-tools": {
-  "commit_90d": 29,
-  "commit_7d": 3,
+  "commit_90d": 25,
+  "commit_7d": 1,
   "rel_ver": "v7.0.0",
   "rel_pub": "2026-07-09",
-  "rel_days": 131,
+  "rel_days": 161,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -961,10 +961,10 @@
    "TypeScript": 98,
    "JavaScript": 2
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

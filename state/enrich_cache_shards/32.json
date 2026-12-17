@@ -990,11 +990,11 @@
   }
  },
  "microsoft/Agents-for-net": {
-  "commit_7d": 24,
-  "commit_90d": 487,
-  "rel_ver": "v1.9.205",
-  "rel_pub": "2026-10-19",
-  "rel_days": 29,
+  "commit_7d": 16,
+  "commit_90d": 364,
+  "rel_ver": "v1.10.90",
+  "rel_pub": "2026-12-09",
+  "rel_days": 8,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1008,10 +1008,10 @@
    "HTML": 0,
    "PowerShell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1019,7 +1019,7 @@
  },
  "Vieeeeeee/wibi-style": {
   "commit_7d": 0,
-  "commit_90d": 86,
+  "commit_90d": 47,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1030,10 +1030,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

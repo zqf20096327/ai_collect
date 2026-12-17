@@ -987,7 +987,7 @@
   "commit_7d": 0,
   "rel_ver": "1.3.2",
   "rel_pub": "2026-03-02",
-  "rel_days": 260,
+  "rel_days": 290,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1003,21 +1003,21 @@
    "Python": 0,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "nntrainer/nntrainer": {
-  "commit_90d": 581,
-  "commit_7d": 2,
+  "commit_90d": 598,
+  "commit_7d": 0,
   "rel_ver": "v0.5.0",
   "rel_pub": "2023-04-04",
-  "rel_days": 1323,
+  "rel_days": 1353,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1033,10 +1033,10 @@
    "Kotlin": 2,
    "Assembly": 2
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1099,12 +1099,12 @@
   }
  },
  "astro-stack/django-orbit": {
-  "commit_90d": 49,
+  "commit_90d": 38,
   "commit_7d": 0,
   "rel_ver": "v0.14.0",
   "rel_pub": "2026-10-15",
-  "rel_days": 33,
-  "rel_n90": 5,
+  "rel_days": 63,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1119,22 +1119,22 @@
    "Shell": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "steipete/brabble": {
-  "commit_90d": 18,
-  "commit_7d": 4,
+  "commit_90d": 9,
+  "commit_7d": 1,
   "rel_ver": "v0.1.6",
   "rel_pub": "2026-11-16",
-  "rel_days": 1,
-  "rel_n90": 5,
+  "rel_days": 31,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1147,10 +1147,10 @@
    "Makefile": 1,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1346,12 +1346,12 @@
   }
  },
  "like-attract/video-to-note": {
-  "commit_90d": 132,
-  "commit_7d": 0,
-  "rel_ver": "v1.4.8",
-  "rel_pub": "2026-11-08",
-  "rel_days": 9,
-  "rel_n90": 12,
+  "commit_90d": 89,
+  "commit_7d": 21,
+  "rel_ver": "v1.5.2",
+  "rel_pub": "2026-12-16",
+  "rel_days": 1,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1366,10 +1366,10 @@
    "HTML": 3,
    "PowerShell": 2
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1431,12 +1431,12 @@
   }
  },
  "SoFluffyOS/lumide": {
-  "commit_90d": 5,
+  "commit_90d": 7,
   "commit_7d": 1,
-  "rel_ver": "0.25.0",
-  "rel_pub": "2026-11-14",
+  "rel_ver": "1.0.0",
+  "rel_pub": "2026-12-14",
   "rel_days": 3,
-  "rel_n90": 5,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1445,10 +1445,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

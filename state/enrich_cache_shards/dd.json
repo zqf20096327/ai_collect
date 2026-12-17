@@ -816,12 +816,12 @@
   }
  },
  "gustavoeenriquez/MakerAi": {
-  "commit_90d": 137,
-  "commit_7d": 0,
-  "rel_ver": "v3.9.0",
-  "rel_pub": "2026-10-05",
-  "rel_days": 43,
-  "rel_n90": 4,
+  "commit_90d": 237,
+  "commit_7d": 18,
+  "rel_ver": "v4.2.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 3,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -838,10 +838,10 @@
    "PowerShell": 0,
    "C++": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1025,12 +1025,12 @@
   }
  },
  "ProfessionalWiki/MediaWiki-MCP-Server": {
-  "commit_90d": 184,
-  "commit_7d": 6,
-  "rel_ver": "v0.21.0",
-  "rel_pub": "2026-11-05",
-  "rel_days": 12,
-  "rel_n90": 5,
+  "commit_90d": 222,
+  "commit_7d": 18,
+  "rel_ver": "v0.26.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 2,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1045,10 +1045,10 @@
    "Dockerfile": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

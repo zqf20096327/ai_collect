@@ -827,7 +827,7 @@
  },
  "yoloshii/ClawMem": {
   "commit_7d": 0,
-  "commit_90d": 41,
+  "commit_90d": 46,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -842,10 +842,10 @@
    "Dockerfile": 0,
    "HTML": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -902,10 +902,10 @@
   }
  },
  "iamtouchskyer/opc": {
-  "commit_7d": 0,
-  "commit_90d": 19,
-  "rel_ver": null,
-  "rel_none": true,
+  "commit_7d": 2,
+  "commit_90d": 10,
+  "rel_ver": "v0.12.1",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -917,22 +917,26 @@
    "HTML": 1,
    "Python": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
-  }
+  },
+  "rel_pub": "2026-12-13",
+  "rel_days": 4,
+  "rel_n90": 2,
+  "rel_pre": false
  },
  "NVIDIA/nvImageCodec": {
   "commit_7d": 0,
-  "commit_90d": 2,
-  "rel_ver": "v0.10.0",
-  "rel_pub": "2026-11-04",
-  "rel_days": 13,
-  "rel_n90": 1,
+  "commit_90d": 4,
+  "rel_ver": "v0.10.1",
+  "rel_pub": "2026-11-19",
+  "rel_days": 28,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -947,10 +951,10 @@
    "CMake": 1,
    "C": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

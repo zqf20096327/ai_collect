@@ -834,10 +834,10 @@
  },
  "microsoft/Agents-for-python": {
   "commit_90d": 61,
-  "commit_7d": 4,
-  "rel_ver": "v1.9.0",
-  "rel_pub": "2026-10-19",
-  "rel_days": 29,
+  "commit_7d": 6,
+  "rel_ver": "v1.11.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 2,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -852,17 +852,17 @@
    "PowerShell": 0,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "gyrdym/ml_algo": {
-  "commit_90d": 1,
+  "commit_90d": 2,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -878,10 +878,10 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

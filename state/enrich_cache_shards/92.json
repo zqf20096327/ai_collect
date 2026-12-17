@@ -1078,7 +1078,7 @@
  },
  "XmYx/deforum-comfy-nodes": {
   "commit_7d": 0,
-  "commit_90d": 4,
+  "commit_90d": 9,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1090,10 +1090,10 @@
    "Python": 91,
    "JavaScript": 9
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1116,10 +1116,10 @@
    "C": 1,
    "Dockerfile": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1179,11 +1179,11 @@
   }
  },
  "oratis/LISA": {
-  "commit_7d": 52,
-  "commit_90d": 321,
-  "rel_ver": "v0.32.0",
-  "rel_pub": "2026-11-17",
-  "rel_days": 0,
+  "commit_7d": 2,
+  "commit_90d": 322,
+  "rel_ver": "v0.36.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1199,19 +1199,19 @@
    "JavaScript": 5,
    "CSS": 2
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "zeiss-microscopy/OAD": {
-  "commit_7d": 0,
-  "commit_90d": 2,
-  "rel_ver": "zen-api-utils-v0.1.0",
+  "commit_7d": 2,
+  "commit_90d": 11,
+  "rel_ver": "zen-api-utils-v0.3.0",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -1225,17 +1225,17 @@
    "MATLAB": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   },
-  "rel_pub": "2026-10-30",
-  "rel_days": 18,
-  "rel_n90": 4,
+  "rel_pub": "2026-12-11",
+  "rel_days": 6,
+  "rel_n90": 7,
   "rel_pre": false
  },
  "coleam00/dark-factory-experiment": {
@@ -1265,8 +1265,8 @@
   }
  },
  "yegor256/prompt": {
-  "commit_7d": 2,
-  "commit_90d": 33,
+  "commit_7d": 0,
+  "commit_90d": 21,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1275,22 +1275,22 @@
   "sec_ids": [],
   "contrib_n": 5,
   "lang": {},
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "GuyMannDude/mnemo-cortex": {
-  "commit_7d": 42,
-  "commit_90d": 178,
-  "rel_ver": "v4.28.4",
-  "rel_pub": "2026-11-12",
-  "rel_days": 5,
-  "rel_n90": 3,
+  "commit_7d": 8,
+  "commit_90d": 212,
+  "rel_ver": "v4.29.2",
+  "rel_pub": "2026-12-11",
+  "rel_days": 6,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1305,10 +1305,10 @@
    "HTML": 1,
    "TypeScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

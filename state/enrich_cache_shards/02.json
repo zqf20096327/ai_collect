@@ -1078,8 +1078,8 @@
   }
  },
  "SENATOROVAI/Data-Science-For-Beginners-from-scratch-course": {
-  "commit_90d": 9,
-  "commit_7d": 2,
+  "commit_90d": 14,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1090,10 +1090,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1114,21 +1114,21 @@
    "Makefile": 25,
    "Dockerfile": 22
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "fal-ai/fal-js": {
-  "commit_90d": 26,
-  "commit_7d": 8,
+  "commit_90d": 24,
+  "commit_7d": 0,
   "rel_ver": "client-v1.10.1",
   "rel_pub": "2026-05-04",
-  "rel_days": 197,
+  "rel_days": 227,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1143,10 +1143,10 @@
    "JavaScript": 1,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1179,11 +1179,11 @@
   }
  },
  "KKingZero/Zypheron-CLI": {
-  "commit_90d": 8,
+  "commit_90d": 10,
   "commit_7d": 0,
   "rel_ver": "v2.0.2",
   "rel_pub": "2026-09-30",
-  "rel_days": 48,
+  "rel_days": 78,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1199,10 +1199,10 @@
    "HTML": 3,
    "Jinja": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1269,8 +1269,8 @@
   }
  },
  "satellite-image-deep-learning/software": {
-  "commit_90d": 12,
-  "commit_7d": 2,
+  "commit_90d": 15,
+  "commit_7d": 5,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1279,10 +1279,10 @@
   "sec_ids": [],
   "contrib_n": 4,
   "lang": {},
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1319,8 +1319,8 @@
   }
  },
  "microsoft/ArgusAgent": {
-  "commit_90d": 27,
-  "commit_7d": 1,
+  "commit_90d": 2,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1335,10 +1335,10 @@
    "TeX": 1,
    "Rust": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

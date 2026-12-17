@@ -847,10 +847,10 @@
  },
  "kaanaksit/odak": {
   "commit_7d": 2,
-  "commit_90d": 68,
+  "commit_90d": 45,
   "rel_ver": "0.2.7",
   "rel_pub": "2026-04-11",
-  "rel_days": 220,
+  "rel_days": 250,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -864,10 +864,10 @@
    "TeX": 1,
    "HTML": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -904,11 +904,11 @@
   }
  },
  "ai-markdown/ai-markdown": {
-  "commit_7d": 10,
-  "commit_90d": 513,
-  "rel_ver": "v3.5.1",
-  "rel_pub": "2026-11-11",
-  "rel_days": 6,
+  "commit_7d": 126,
+  "commit_90d": 369,
+  "rel_ver": "v3.12.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -924,10 +924,10 @@
    "Astro": 1,
    "MDX": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

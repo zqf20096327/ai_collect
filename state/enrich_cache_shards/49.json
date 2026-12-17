@@ -1203,8 +1203,8 @@
   }
  },
  "Anaconda-Labs/building-intelligent-apps-with-anaconda": {
-  "commit_90d": 26,
-  "commit_7d": 2,
+  "commit_90d": 20,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1218,18 +1218,18 @@
    "Shell": 10,
    "HTML": 4
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "scarletkc/agents": {
-  "commit_90d": 32,
-  "commit_7d": 0,
+  "commit_90d": 10,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1240,10 +1240,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1274,11 +1274,11 @@
   }
  },
  "KRLabsOrg/verbatim-rag": {
-  "commit_90d": 93,
+  "commit_90d": 91,
   "commit_7d": 0,
   "rel_ver": "v0.3.0",
   "rel_pub": "2026-11-10",
-  "rel_days": 7,
+  "rel_days": 37,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1294,10 +1294,10 @@
    "CSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1330,11 +1330,11 @@
   }
  },
  "nokodo-labs/os1": {
-  "commit_90d": 54,
+  "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": "frontend-v0.3.0-rc.2",
   "rel_pub": "2026-06-11",
-  "rel_days": 159,
+  "rel_days": 189,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1350,18 +1350,18 @@
    "JavaScript": 1,
    "CSS": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "okx/agent-skills": {
-  "commit_90d": 9,
-  "commit_7d": 1,
+  "commit_90d": 7,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1372,10 +1372,10 @@
   "lang": {
    "Shell": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1571,12 +1571,12 @@
   }
  },
  "birdnet-team/birdnet": {
-  "commit_90d": 62,
-  "commit_7d": 1,
-  "rel_ver": "v1.4.0",
-  "rel_pub": "2026-10-31",
-  "rel_days": 17,
-  "rel_n90": 6,
+  "commit_90d": 100,
+  "commit_7d": 5,
+  "rel_ver": "v1.7.0",
+  "rel_pub": "2026-12-09",
+  "rel_days": 8,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1589,20 +1589,20 @@
    "Shell": 0,
    "PureBasic": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "openai/fence": {
-  "commit_90d": 170,
-  "commit_7d": 7,
-  "rel_ver": "v0.13.1",
-  "rel_pub": "2026-11-16",
+  "commit_90d": 251,
+  "commit_7d": 33,
+  "rel_ver": "v0.17.0",
+  "rel_pub": "2026-12-16",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -1616,10 +1616,10 @@
    "Rust": 80,
    "TypeScript": 20
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1712,11 +1712,11 @@
   }
  },
  "cLin-c/paper-skill": {
-  "commit_90d": 6,
+  "commit_90d": 7,
   "commit_7d": 0,
   "rel_ver": "v0.8.2",
   "rel_pub": "2026-07-20",
-  "rel_days": 120,
+  "rel_days": 150,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1730,10 +1730,10 @@
    "PowerShell": 6,
    "Shell": 4
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

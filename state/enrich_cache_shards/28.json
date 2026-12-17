@@ -1044,11 +1044,11 @@
   }
  },
  "traceopt-ai/traceml": {
-  "commit_7d": 1,
+  "commit_7d": 0,
   "commit_90d": 25,
-  "rel_ver": "v0.5.1",
-  "rel_pub": "2026-11-09",
-  "rel_days": 8,
+  "rel_ver": "v0.5.2",
+  "rel_pub": "2026-12-03",
+  "rel_days": 14,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -1063,10 +1063,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

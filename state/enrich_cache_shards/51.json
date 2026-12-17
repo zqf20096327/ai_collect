@@ -760,11 +760,11 @@
   }
  },
  "PerryLink/dsh-industry-research": {
-  "commit_90d": 179,
-  "commit_7d": 2,
-  "rel_ver": "v0.3.25",
-  "rel_pub": "2026-11-05",
-  "rel_days": 12,
+  "commit_90d": 133,
+  "commit_7d": 17,
+  "rel_ver": "v0.3.38",
+  "rel_pub": "2026-12-17",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -777,10 +777,10 @@
    "TypeScript": 93,
    "JavaScript": 7
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -913,11 +913,11 @@
   }
  },
  "PhySpace/SimpleCADAPI": {
-  "commit_90d": 644,
-  "commit_7d": 28,
+  "commit_90d": 426,
+  "commit_7d": 0,
   "rel_ver": "v2.3.0.post1",
   "rel_pub": "2026-11-17",
-  "rel_days": 0,
+  "rel_days": 30,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -932,10 +932,10 @@
    "CSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

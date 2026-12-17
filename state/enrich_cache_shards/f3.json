@@ -1087,12 +1087,12 @@
   }
  },
  "biasvariancelabs/aitlas": {
-  "commit_90d": 13,
-  "commit_7d": 13,
-  "rel_ver": "v2.0.2",
-  "rel_pub": "2026-11-13",
-  "rel_days": 4,
-  "rel_n90": 1,
+  "commit_90d": 33,
+  "commit_7d": 9,
+  "rel_ver": "v2.0.4",
+  "rel_pub": "2026-12-11",
+  "rel_days": 6,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1106,10 +1106,10 @@
    "Cuda": 0,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1228,11 +1228,11 @@
   }
  },
  "DCBIA-OrthoLab/SlicerAutomatedDentalTools": {
-  "commit_90d": 384,
-  "commit_7d": 4,
+  "commit_90d": 204,
+  "commit_7d": 6,
   "rel_ver": "MRI2CBCT_Dataset516",
   "rel_pub": "2026-10-26",
-  "rel_days": 22,
+  "rel_days": 52,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1245,10 +1245,10 @@
    "Python": 99,
    "CMake": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1271,16 +1271,16 @@
    "Dockerfile": 1,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   },
   "rel_pub": "2026-11-04",
-  "rel_days": 13,
+  "rel_days": 43,
   "rel_n90": 1,
   "rel_pre": false
  },

@@ -1185,11 +1185,11 @@
   }
  },
  "huggingface/simulate": {
-  "commit_90d": 4,
+  "commit_90d": 3,
   "commit_7d": 0,
   "rel_ver": "0.1.0",
   "rel_pub": "2022-11-18",
-  "rel_days": 1460,
+  "rel_days": 1490,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1205,10 +1205,10 @@
    "Makefile": 1,
    "CMake": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1340,12 +1340,12 @@
   }
  },
  "grregis/MuckScraper": {
-  "commit_90d": 266,
-  "commit_7d": 9,
-  "rel_ver": "v1.2.0",
-  "rel_pub": "2026-11-14",
-  "rel_days": 3,
-  "rel_n90": 6,
+  "commit_90d": 348,
+  "commit_7d": 12,
+  "rel_ver": "v1.4.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 4,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1360,10 +1360,10 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1501,8 +1501,8 @@
   }
  },
  "agent-for-dummys/Agent-For-Dummies": {
-  "commit_90d": 43,
-  "commit_7d": 2,
+  "commit_90d": 48,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1517,10 +1517,10 @@
    "CSS": 4,
    "TypeScript": 4
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

@@ -727,11 +727,11 @@
   }
  },
  "ROCm/MIVisionX": {
-  "commit_90d": 70,
-  "commit_7d": 14,
+  "commit_90d": 90,
+  "commit_7d": 9,
   "rel_ver": "mivisionx-3.6.0",
   "rel_pub": "2026-06-27",
-  "rel_days": 143,
+  "rel_days": 173,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -746,10 +746,10 @@
    "CMake": 2,
    "Python": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -806,10 +806,10 @@
   }
  },
  "BESSER-PEARL/BESSER": {
-  "commit_90d": 953,
-  "commit_7d": 34,
-  "rel_ver": "v8.10.1",
-  "rel_pub": "2026-11-17",
+  "commit_90d": 1956,
+  "commit_7d": 64,
+  "rel_ver": "v9.0.1",
+  "rel_pub": "2026-12-17",
   "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
@@ -826,10 +826,10 @@
    "ANTLR": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -881,10 +881,10 @@
    "Tape": 0,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

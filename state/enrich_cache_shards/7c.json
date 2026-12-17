@@ -1133,11 +1133,11 @@
   }
  },
  "Azure/agent-app-ingestion": {
-  "commit_90d": 141,
+  "commit_90d": 180,
   "commit_7d": 0,
-  "rel_ver": "v3.1.4",
-  "rel_pub": "2026-10-30",
-  "rel_days": 18,
+  "rel_ver": "v3.1.12",
+  "rel_pub": "2026-12-08",
+  "rel_days": 9,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1153,10 +1153,10 @@
    "Shell": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1186,12 +1186,12 @@
   }
  },
  "mistralai/client-ts": {
-  "commit_90d": 36,
-  "commit_7d": 0,
-  "rel_ver": "v3.5.0",
-  "rel_pub": "2026-11-01",
-  "rel_days": 16,
-  "rel_n90": 6,
+  "commit_90d": 35,
+  "commit_7d": 2,
+  "rel_ver": "v4.2.0",
+  "rel_pub": "2026-12-16",
+  "rel_days": 1,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -1206,10 +1206,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

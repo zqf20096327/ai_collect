@@ -913,13 +913,13 @@
   }
  },
  "Puzzaks/PAIOS": {
-  "commit_7d": 8,
-  "commit_90d": 9,
-  "rel_ver": "v1.8.8-nightly.26111606",
-  "rel_pub": "2026-11-16",
-  "rel_days": 1,
-  "rel_n90": 5,
-  "rel_pre": true,
+  "commit_7d": 13,
+  "commit_90d": 25,
+  "rel_ver": "v1.9.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 0,
+  "rel_n90": 8,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -931,10 +931,10 @@
    "Kotlin": 10,
    "PowerShell": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -968,11 +968,11 @@
  },
  "diodeme/Gold-Band": {
   "commit_7d": 0,
-  "commit_90d": 646,
+  "commit_90d": 259,
   "rel_ver": "v0.20.0",
   "rel_pub": "2026-11-09",
-  "rel_days": 8,
-  "rel_n90": 12,
+  "rel_days": 38,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -987,10 +987,10 @@
    "Python": 2,
    "CSS": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

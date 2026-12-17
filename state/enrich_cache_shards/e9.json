@@ -703,8 +703,8 @@
   }
  },
  "microsoft/Building-AI-Agents-From-Zero-To-Production": {
-  "commit_7d": 0,
-  "commit_90d": 53,
+  "commit_7d": 5,
+  "commit_90d": 31,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -719,10 +719,10 @@
    "Bicep": 2,
    "HTML": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -752,7 +752,7 @@
  },
  "eclarson/MachineLearningNotebooks": {
   "commit_7d": 0,
-  "commit_90d": 21,
+  "commit_90d": 15,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -764,10 +764,10 @@
    "Jupyter Notebook": 100,
    "Python": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -935,10 +935,10 @@
  },
  "Ge-Shun/origin-mcp": {
   "commit_7d": 0,
-  "commit_90d": 6,
+  "commit_90d": 3,
   "rel_ver": "v0.1.4",
   "rel_pub": "2026-07-19",
-  "rel_days": 121,
+  "rel_days": 151,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -951,10 +951,10 @@
    "Python": 100,
    "Batchfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

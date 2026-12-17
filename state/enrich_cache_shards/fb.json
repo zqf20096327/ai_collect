@@ -804,12 +804,12 @@
   }
  },
  "MohamedAbdallah-14/unslop": {
-  "commit_7d": 1,
-  "commit_90d": 26,
+  "commit_7d": 0,
+  "commit_90d": 9,
   "rel_ver": "unslop-v0.7.0",
   "rel_pub": "2026-08-21",
-  "rel_days": 88,
-  "rel_n90": 1,
+  "rel_days": 118,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -824,10 +824,10 @@
    "PowerShell": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -835,7 +835,7 @@
  },
  "huggingface/kernels-community": {
   "commit_7d": 13,
-  "commit_90d": 178,
+  "commit_90d": 179,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -850,18 +850,18 @@
    "Cuda": 18,
    "Metal": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "Tcotl/AgentCapture": {
-  "commit_7d": 1,
-  "commit_90d": 1,
+  "commit_7d": 37,
+  "commit_90d": 159,
   "rel_ver": null,
   "rel_pub": "2026-09-20",
   "rel_days": 28,
@@ -880,10 +880,10 @@
    "Shell": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

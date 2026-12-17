@@ -986,11 +986,11 @@
   }
  },
  "nikolai-vysotskyi/trace-mcp": {
-  "commit_90d": 1205,
-  "commit_7d": 8,
-  "rel_ver": "v3.44.2",
-  "rel_pub": "2026-11-16",
-  "rel_days": 1,
+  "commit_90d": 496,
+  "commit_7d": 4,
+  "rel_ver": "v3.45.4",
+  "rel_pub": "2026-12-07",
+  "rel_days": 10,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1006,10 +1006,10 @@
    "CSS": 1,
    "Batchfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1085,12 +1085,12 @@
   }
  },
  "lordmathis/llamactl": {
-  "commit_90d": 145,
-  "commit_7d": 5,
-  "rel_ver": "v0.23.0",
-  "rel_pub": "2026-11-07",
-  "rel_days": 10,
-  "rel_n90": 6,
+  "commit_90d": 137,
+  "commit_7d": 4,
+  "rel_ver": "v0.23.1",
+  "rel_pub": "2026-11-26",
+  "rel_days": 21,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1105,10 +1105,10 @@
    "Python": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

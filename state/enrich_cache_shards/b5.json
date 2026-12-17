@@ -1053,7 +1053,7 @@
   }
  },
  "chatwoot/ai-agents": {
-  "commit_90d": 4,
+  "commit_90d": 5,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -1066,10 +1066,10 @@
    "Ruby": 100,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1251,13 +1251,13 @@
   }
  },
  "diceframe/diceframe": {
-  "commit_90d": 2135,
-  "commit_7d": 330,
-  "rel_ver": "v3.3.0-beta.3",
-  "rel_pub": "2026-11-17",
-  "rel_days": 0,
+  "commit_90d": 2839,
+  "commit_7d": 320,
+  "rel_ver": "v4.1.0",
+  "rel_pub": "2026-12-08",
+  "rel_days": 9,
   "rel_n90": 12,
-  "rel_pre": true,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -1271,10 +1271,10 @@
    "CSS": 3,
    "C#": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

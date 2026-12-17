@@ -1216,8 +1216,8 @@
   }
  },
  "zijinz456/OpenTutor": {
-  "commit_7d": 8,
-  "commit_90d": 107,
+  "commit_7d": 34,
+  "commit_90d": 145,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1232,10 +1232,10 @@
    "PowerShell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

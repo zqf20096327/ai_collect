@@ -1077,7 +1077,7 @@
  },
  "Azure-Samples/eShopLite": {
   "commit_7d": 0,
-  "commit_90d": 19,
+  "commit_90d": 18,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1092,18 +1092,18 @@
    "CSS": 8,
    "PowerShell": 2
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "tiingweii-shii/Awesome-Resource-Efficient-LLM-Papers": {
-  "commit_7d": 7,
-  "commit_90d": 10,
+  "commit_7d": 0,
+  "commit_90d": 25,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1112,21 +1112,21 @@
   "sec_ids": [],
   "contrib_n": 11,
   "lang": {},
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "adaptive-machine-learning/CapyMOA": {
-  "commit_7d": 7,
-  "commit_90d": 76,
+  "commit_7d": 0,
+  "commit_90d": 78,
   "rel_ver": "v0.15.1",
   "rel_pub": "2026-09-25",
-  "rel_days": 53,
+  "rel_days": 83,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1141,10 +1141,10 @@
    "Dockerfile": 0,
    "Java": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

@@ -1030,10 +1030,10 @@
    "Ruby": 11,
    "Shell": 4
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1070,13 +1070,13 @@
   }
  },
  "mlx-node/mlx-node": {
-  "commit_90d": 190,
-  "commit_7d": 40,
-  "rel_ver": "mlx-prebuilt-849f89346ff3-3d951e0b",
-  "rel_pub": "2026-11-15",
-  "rel_days": 2,
+  "commit_90d": 357,
+  "commit_7d": 47,
+  "rel_ver": "v0.0.35",
+  "rel_pub": "2026-12-17",
+  "rel_days": 0,
   "rel_n90": 12,
-  "rel_pre": true,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -1090,10 +1090,10 @@
    "Metal": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

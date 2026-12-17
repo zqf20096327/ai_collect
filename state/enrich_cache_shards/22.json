@@ -1121,10 +1121,10 @@
    "Python": 84,
    "HTML": 16
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1157,12 +1157,12 @@
   }
  },
  "oryx-labs/oryxos": {
-  "commit_90d": 846,
-  "commit_7d": 6,
+  "commit_90d": 397,
+  "commit_7d": 3,
   "rel_ver": "v0.1.9-RELEASE",
   "rel_pub": "2026-11-01",
-  "rel_days": 16,
-  "rel_n90": 6,
+  "rel_days": 46,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1177,22 +1177,22 @@
    "JavaScript": 1,
    "Python": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "Onyx-Dev-Labs/doodle-note": {
-  "commit_90d": 478,
-  "commit_7d": 3,
+  "commit_90d": 203,
+  "commit_7d": 0,
   "rel_ver": "v1.0.1",
   "rel_pub": "2026-11-12",
-  "rel_days": 5,
-  "rel_n90": 12,
+  "rel_days": 35,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1207,10 +1207,10 @@
    "CSS": 2,
    "Python": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

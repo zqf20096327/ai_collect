@@ -1124,11 +1124,11 @@
   }
  },
  "lidge-ai/cli-jaw": {
-  "commit_90d": 1563,
-  "commit_7d": 3,
+  "commit_90d": 244,
+  "commit_7d": 0,
   "rel_ver": "v2.17.78",
   "rel_pub": "2026-11-11",
-  "rel_days": 6,
+  "rel_days": 36,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1144,10 +1144,10 @@
    "Shell": 1,
    "HTML": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1178,11 +1178,11 @@
   }
  },
  "DIAGNijmegen/rse-grand-challenge": {
-  "commit_90d": 208,
-  "commit_7d": 19,
+  "commit_90d": 271,
+  "commit_7d": 6,
   "rel_ver": "v2026.11",
   "rel_pub": "2026-11-10",
-  "rel_days": 7,
+  "rel_days": 37,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -1198,10 +1198,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1287,12 +1287,12 @@
   }
  },
  "0xBallpoint/trapster-community": {
-  "commit_90d": 10,
+  "commit_90d": 61,
   "commit_7d": 0,
-  "rel_ver": "v1.2.3",
-  "rel_pub": "2026-09-23",
-  "rel_days": 55,
-  "rel_n90": 1,
+  "rel_ver": "v1.3.0",
+  "rel_pub": "2026-12-05",
+  "rel_days": 12,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -1309,10 +1309,10 @@
    "Shell": 5,
    "Jinja": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

@@ -4258,10 +4258,10 @@
   }
  },
  "liguozheng-ac/Lingbo-Desk": {
-  "commit_90d": 9,
+  "commit_90d": 20,
   "commit_7d": 5,
-  "rel_ver": null,
-  "rel_none": true,
+  "rel_ver": "showcase-2026-12",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -4274,14 +4274,18 @@
    "HTML": 1,
    "Python": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261117",
    "contrib": "20261117",
    "lang": "20261117"
-  }
+  },
+  "rel_pub": "2026-12-15",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false
  },
  "tianxia--/artemis-ondevice": {
   "rel_ver": "v0.4.0",

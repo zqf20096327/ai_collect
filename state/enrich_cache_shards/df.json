@@ -4952,8 +4952,8 @@
   }
  },
  "wycocoyu/cococv": {
-  "commit_90d": 57,
-  "commit_7d": 42,
+  "commit_90d": 172,
+  "commit_7d": 18,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4968,10 +4968,10 @@
    "TeX": 1,
    "CSS": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261117",
    "contrib": "20261117",
    "lang": "20261117"

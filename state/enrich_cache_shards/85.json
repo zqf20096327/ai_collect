@@ -904,10 +904,10 @@
  },
  "rtemis-org/rtemis": {
   "commit_7d": 0,
-  "commit_90d": 252,
+  "commit_90d": 145,
   "rel_ver": "v1.4.3",
   "rel_pub": "2026-11-03",
-  "rel_days": 14,
+  "rel_days": 44,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -922,10 +922,10 @@
    "Python": 0,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1067,10 +1067,10 @@
   }
  },
  "garfiec/Librechat-Mobile": {
-  "commit_7d": 61,
-  "commit_90d": 418,
-  "rel_ver": "v2026.11.2",
-  "rel_pub": "2026-11-15",
+  "commit_7d": 15,
+  "commit_90d": 530,
+  "rel_ver": "v2026.12.0",
+  "rel_pub": "2026-12-15",
   "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
@@ -1087,10 +1087,10 @@
    "Swift": 0,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

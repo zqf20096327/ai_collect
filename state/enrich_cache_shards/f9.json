@@ -1004,8 +1004,8 @@
   }
  },
  "KaiWU5/Awesome-AI4AI": {
-  "commit_90d": 49,
-  "commit_7d": 1,
+  "commit_90d": 48,
+  "commit_7d": 8,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1016,10 +1016,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

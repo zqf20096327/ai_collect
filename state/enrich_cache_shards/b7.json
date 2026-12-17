@@ -903,8 +903,8 @@
   }
  },
  "gokayfem/ComfyUI-fal-API": {
-  "commit_7d": 7,
-  "commit_90d": 53,
+  "commit_7d": 8,
+  "commit_90d": 49,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -917,21 +917,21 @@
    "JavaScript": 4,
    "CSS": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "node9-ai/node9-proxy": {
-  "commit_7d": 43,
-  "commit_90d": 1135,
-  "rel_ver": "v2.65.0",
-  "rel_pub": "2026-11-17",
-  "rel_days": 0,
+  "commit_7d": 93,
+  "commit_90d": 1215,
+  "rel_ver": "v2.97.1",
+  "rel_pub": "2026-12-16",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -945,10 +945,10 @@
    "JavaScript": 1,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1029,12 +1029,12 @@
   }
  },
  "huggingface/pwc-cli": {
-  "commit_7d": 7,
-  "commit_90d": 48,
-  "rel_ver": "pwc-cli-0.4.4",
-  "rel_pub": "2026-10-12",
-  "rel_days": 36,
-  "rel_n90": 7,
+  "commit_7d": 5,
+  "commit_90d": 46,
+  "rel_ver": "pwc-cli-0.5.3",
+  "rel_pub": "2026-12-17",
+  "rel_days": 0,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1046,10 +1046,10 @@
    "Python": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1057,7 +1057,7 @@
  },
  "huggingface/Google-Cloud-Containers": {
   "commit_7d": 0,
-  "commit_90d": 3,
+  "commit_90d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1071,10 +1071,10 @@
    "Python": 3,
    "Makefile": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

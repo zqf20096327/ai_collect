@@ -1089,11 +1089,11 @@
   }
  },
  "VerisimilitudeX/DNAnalyzer": {
-  "commit_7d": 1,
-  "commit_90d": 7,
+  "commit_7d": 0,
+  "commit_90d": 8,
   "rel_ver": "v3.6.1",
   "rel_pub": "2025-02-16",
-  "rel_days": 639,
+  "rel_days": 669,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1109,10 +1109,10 @@
    "CSS": 16,
    "Shell": 3
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1120,11 +1120,11 @@
  },
  "ather-techie/rag-interview-system": {
   "commit_7d": 0,
-  "commit_90d": 75,
+  "commit_90d": 32,
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-09-16",
-  "rel_days": 62,
-  "rel_n90": 1,
+  "rel_days": 92,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1138,23 +1138,23 @@
    "CSS": 5,
    "Python": 4
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "NetX-lab/Frontier": {
-  "commit_7d": 3,
-  "commit_90d": 700,
-  "rel_ver": "pre-release-v0.2",
-  "rel_pub": "2026-06-22",
-  "rel_days": 148,
-  "rel_n90": 0,
-  "rel_pre": true,
+  "commit_7d": 6,
+  "commit_90d": 479,
+  "rel_ver": "v1.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -1165,21 +1165,21 @@
    "Python": 98,
    "Shell": 2
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "cramt/m365-copilot-proxy": {
-  "commit_7d": 18,
-  "commit_90d": 151,
+  "commit_7d": 42,
+  "commit_90d": 421,
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-04-02",
-  "rel_days": 229,
+  "rel_days": 259,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1194,10 +1194,10 @@
    "Shell": 4,
    "Nix": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

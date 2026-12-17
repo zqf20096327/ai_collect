@@ -799,12 +799,12 @@
   }
  },
  "milvus-io/milvus-sdk-node": {
-  "commit_7d": 12,
-  "commit_90d": 33,
-  "rel_ver": "v3.0.7",
-  "rel_pub": "2026-11-16",
-  "rel_days": 1,
-  "rel_n90": 3,
+  "commit_7d": 4,
+  "commit_90d": 87,
+  "rel_ver": "v3.0.11",
+  "rel_pub": "2026-11-23",
+  "rel_days": 24,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -817,10 +817,10 @@
    "JavaScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -831,7 +831,7 @@
   "commit_90d": 20,
   "rel_ver": "v0.7.0",
   "rel_pub": "2026-10-27",
-  "rel_days": 21,
+  "rel_days": 51,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -847,10 +847,10 @@
    "HTML": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1050,11 +1050,11 @@
   }
  },
  "ljxpython/ai-agent-platform": {
-  "commit_7d": 17,
-  "commit_90d": 257,
-  "rel_ver": "v0.5.0",
-  "rel_pub": "2026-09-29",
-  "rel_days": 49,
+  "commit_7d": 2,
+  "commit_90d": 309,
+  "rel_ver": "v0.6.0",
+  "rel_pub": "2026-11-18",
+  "rel_days": 29,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1070,10 +1070,10 @@
    "HTML": 1,
    "Shell": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1161,8 +1161,8 @@
   }
  },
  "TingdeLiu/tingdeliu.github.io": {
-  "commit_7d": 22,
-  "commit_90d": 388,
+  "commit_7d": 21,
+  "commit_90d": 368,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1177,10 +1177,10 @@
    "JavaScript": 18,
    "CSS": 4
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

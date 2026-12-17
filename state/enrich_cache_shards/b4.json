@@ -637,10 +637,10 @@
  },
  "bartvantuijn/noton": {
   "commit_7d": 0,
-  "commit_90d": 2,
+  "commit_90d": 4,
   "rel_ver": "v1.0.21",
   "rel_pub": "2026-10-26",
-  "rel_days": 22,
+  "rel_days": 52,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -656,18 +656,18 @@
    "CSS": 1,
    "Dockerfile": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "intel/gprofiler-performance-studio": {
-  "commit_7d": 0,
-  "commit_90d": 31,
+  "commit_7d": 1,
+  "commit_90d": 35,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -682,10 +682,10 @@
    "PLpgSQL": 5,
    "Shell": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

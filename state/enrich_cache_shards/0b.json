@@ -990,12 +990,12 @@
   }
  },
  "OWASP/www-project-agent-memory-guard": {
-  "commit_7d": 17,
-  "commit_90d": 256,
+  "commit_7d": 14,
+  "commit_90d": 241,
   "rel_ver": "v0.4.0",
   "rel_pub": "2026-10-28",
-  "rel_days": 20,
-  "rel_n90": 4,
+  "rel_days": 50,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 3,
@@ -1012,10 +1012,10 @@
    "HTML": 0,
    "Ruby": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1034,10 +1034,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1070,11 +1070,11 @@
   }
  },
  "suncityldp/zx-bench": {
-  "commit_7d": 0,
-  "commit_90d": 183,
-  "rel_ver": "v0.2.13",
-  "rel_pub": "2026-10-28",
-  "rel_days": 20,
+  "commit_7d": 31,
+  "commit_90d": 133,
+  "rel_ver": "v0.3.9",
+  "rel_pub": "2026-12-16",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1090,10 +1090,10 @@
    "Python": 8,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1311,8 +1311,8 @@
   }
  },
  "leaningtech/browsercode": {
-  "commit_7d": 20,
-  "commit_90d": 143,
+  "commit_7d": 27,
+  "commit_90d": 210,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1327,10 +1327,10 @@
    "JavaScript": 4,
    "Vue": 2
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

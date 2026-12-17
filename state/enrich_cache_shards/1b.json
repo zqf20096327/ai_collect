@@ -766,7 +766,7 @@
  },
  "DPIRD-DMA/OmniCloudMask": {
   "commit_7d": 0,
-  "commit_90d": 62,
+  "commit_90d": 64,
   "rel_ver": "v1.8.1",
   "rel_none": false,
   "sec_n": 0,
@@ -778,22 +778,22 @@
    "Python": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   },
   "rel_pub": "2026-10-26",
-  "rel_days": 22,
+  "rel_days": 52,
   "rel_n90": 2,
   "rel_pre": false
  },
  "Shannon-Data/ShannonBase": {
-  "commit_7d": 6,
-  "commit_90d": 165,
+  "commit_7d": 9,
+  "commit_90d": 133,
   "rel_ver": "shannonbase-v0.1.0",
   "rel_none": false,
   "sec_n": 0,
@@ -808,16 +808,16 @@
    "C#": 2,
    "CMake": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   },
   "rel_pub": "2026-11-16",
-  "rel_days": 1,
+  "rel_days": 31,
   "rel_n90": 1,
   "rel_pre": true
  },

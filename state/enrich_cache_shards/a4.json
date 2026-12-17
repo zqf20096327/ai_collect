@@ -874,7 +874,7 @@
   "commit_90d": 0,
   "rel_ver": "Neural-HMM",
   "rel_pub": "2022-01-28",
-  "rel_days": 1754,
+  "rel_days": 1784,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -889,10 +889,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -923,8 +923,8 @@
   }
  },
  "sammcj/agentic-coding": {
-  "commit_7d": 3,
-  "commit_90d": 124,
+  "commit_7d": 10,
+  "commit_90d": 102,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -939,10 +939,10 @@
    "TypeScript": 7,
    "CSS": 3
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -950,10 +950,10 @@
  },
  "thustorage/PipeANN": {
   "commit_7d": 0,
-  "commit_90d": 3,
+  "commit_90d": 4,
   "rel_ver": "0.4.0",
   "rel_pub": "2026-06-22",
-  "rel_days": 148,
+  "rel_days": 178,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -969,10 +969,10 @@
    "Shell": 1,
    "CMake": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1001,10 +1001,10 @@
   }
  },
  "chattermate/chattermate.chat": {
-  "commit_7d": 205,
-  "commit_90d": 759,
-  "rel_ver": "v1.0.32",
-  "rel_pub": "2026-11-16",
+  "commit_7d": 38,
+  "commit_90d": 1116,
+  "rel_ver": "v1.0.43",
+  "rel_pub": "2026-12-16",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -1028,10 +1028,10 @@
    "JavaScript": 5,
    "HTML": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

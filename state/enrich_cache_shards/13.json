@@ -1182,8 +1182,8 @@
   }
  },
  "bonigarcia/context-engineering": {
-  "commit_90d": 849,
-  "commit_7d": 76,
+  "commit_90d": 892,
+  "commit_7d": 74,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1198,21 +1198,21 @@
    "JavaScript": 7,
    "HTML": 3
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "jpezzulli/sglang-rtxpro6000": {
-  "commit_90d": 1004,
-  "commit_7d": 0,
-  "rel_ver": "pennyroyal-v3.1.6",
-  "rel_pub": "2026-11-06",
-  "rel_days": 11,
+  "commit_90d": 797,
+  "commit_7d": 54,
+  "rel_ver": "pennyroyal-v3.2.2",
+  "rel_pub": "2026-12-12",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1228,10 +1228,10 @@
    "C++": 2,
    "Shell": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

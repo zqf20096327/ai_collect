@@ -982,12 +982,12 @@
   }
  },
  "Joanium/Joanium": {
-  "commit_90d": 287,
-  "commit_7d": 12,
-  "rel_ver": "v2026.1111.0",
-  "rel_pub": "2026-11-11",
-  "rel_days": 6,
-  "rel_n90": 12,
+  "commit_90d": 277,
+  "commit_7d": 27,
+  "rel_ver": "v2026.1217.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 0,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1002,10 +1002,10 @@
    "Batchfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1042,11 +1042,11 @@
   }
  },
  "pandazki/pneuma-skills": {
-  "commit_90d": 357,
-  "commit_7d": 8,
-  "rel_ver": "v3.63.3",
-  "rel_pub": "2026-11-17",
-  "rel_days": 0,
+  "commit_90d": 234,
+  "commit_7d": 4,
+  "rel_ver": "v3.68.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1062,17 +1062,17 @@
    "CSS": 1,
    "Python": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "baz-scm/awesome-reviewers": {
-  "commit_90d": 153,
+  "commit_90d": 167,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -1088,10 +1088,10 @@
    "SCSS": 8,
    "Ruby": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

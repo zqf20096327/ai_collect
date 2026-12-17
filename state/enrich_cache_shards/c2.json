@@ -1581,11 +1581,11 @@
   }
  },
  "JuiceBoxxGames/utsuwa": {
-  "commit_90d": 124,
-  "commit_7d": 0,
-  "rel_ver": "v0.21.4",
-  "rel_pub": "2026-11-07",
-  "rel_days": 10,
+  "commit_90d": 135,
+  "commit_7d": 19,
+  "rel_ver": "v0.23.1",
+  "rel_pub": "2026-12-17",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1601,10 +1601,10 @@
    "Python": 2,
    "JavaScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

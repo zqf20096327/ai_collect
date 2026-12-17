@@ -815,12 +815,12 @@
   }
  },
  "Private-Garden-Labs/garden-desk": {
-  "commit_90d": 154,
+  "commit_90d": 82,
   "commit_7d": 0,
   "rel_ver": "v1.3.0",
   "rel_pub": "2026-10-20",
-  "rel_days": 28,
-  "rel_n90": 5,
+  "rel_days": 58,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -835,10 +835,10 @@
    "CSS": 6,
    "Python": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

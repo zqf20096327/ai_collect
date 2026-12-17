@@ -1132,11 +1132,11 @@
   }
  },
  "yantrikos/yantrikdb-server": {
-  "commit_90d": 20,
+  "commit_90d": 33,
   "commit_7d": 1,
-  "rel_ver": "v0.20.0",
-  "rel_pub": "2026-10-15",
-  "rel_days": 33,
+  "rel_ver": "v0.24.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 3,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -1152,10 +1152,10 @@
    "CSS": 1,
    "HTML": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1188,12 +1188,12 @@
   }
  },
  "RevEngAI/plugin-ida": {
-  "commit_90d": 42,
-  "commit_7d": 9,
-  "rel_ver": "v3.29.0",
-  "rel_pub": "2026-11-16",
-  "rel_days": 1,
-  "rel_n90": 7,
+  "commit_90d": 45,
+  "commit_7d": 4,
+  "rel_ver": "v3.31.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 3,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1205,10 +1205,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1238,12 +1238,12 @@
   }
  },
  "Visterainer/aidea-zotero": {
-  "commit_90d": 48,
-  "commit_7d": 7,
-  "rel_ver": "v3.8.0",
-  "rel_pub": "2026-11-12",
-  "rel_days": 5,
-  "rel_n90": 8,
+  "commit_90d": 84,
+  "commit_7d": 3,
+  "rel_ver": "v4.3.0",
+  "rel_pub": "2026-12-08",
+  "rel_days": 9,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1258,10 +1258,10 @@
    "Astro": 1,
    "Fluent": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

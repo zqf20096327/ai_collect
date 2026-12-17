@@ -1006,10 +1006,10 @@
  },
  "Novartis/torchsurv": {
   "commit_7d": 0,
-  "commit_90d": 5,
+  "commit_90d": 3,
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-06-17",
-  "rel_days": 153,
+  "rel_days": 183,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1024,10 +1024,10 @@
    "TeX": 3,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1163,7 +1163,7 @@
   "commit_90d": 0,
   "rel_ver": "0.0.1",
   "rel_pub": "2023-09-30",
-  "rel_days": 1144,
+  "rel_days": 1174,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1176,10 +1176,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

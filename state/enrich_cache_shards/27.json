@@ -797,8 +797,8 @@
   }
  },
  "CNSeniorious000/free-chat": {
-  "commit_90d": 120,
-  "commit_7d": 31,
+  "commit_90d": 166,
+  "commit_7d": 22,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -813,22 +813,22 @@
    "JavaScript": 4,
    "CSS": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "arconia-io/arconia": {
-  "commit_90d": 396,
-  "commit_7d": 38,
+  "commit_90d": 720,
+  "commit_7d": 23,
   "rel_ver": "early-access",
-  "rel_pub": "2026-11-17",
-  "rel_days": 0,
-  "rel_n90": 3,
+  "rel_pub": "2026-12-16",
+  "rel_days": 1,
+  "rel_n90": 6,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
@@ -841,10 +841,10 @@
    "Shell": 0,
    "Nix": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -877,12 +877,12 @@
   }
  },
  "brendanhasz/probflow": {
-  "commit_90d": 145,
-  "commit_7d": 0,
+  "commit_90d": 67,
+  "commit_7d": 13,
   "rel_ver": "v2.7.2",
   "rel_pub": "2026-09-26",
-  "rel_days": 52,
-  "rel_n90": 7,
+  "rel_days": 82,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -895,10 +895,10 @@
    "Python": 36,
    "Makefile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

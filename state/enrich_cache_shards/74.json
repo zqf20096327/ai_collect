@@ -1180,11 +1180,11 @@
   }
  },
  "withceleste/celeste-python": {
-  "commit_90d": 181,
-  "commit_7d": 11,
+  "commit_90d": 196,
+  "commit_7d": 29,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-10-21",
-  "rel_days": 27,
+  "rel_days": 57,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1198,22 +1198,22 @@
    "Jupyter Notebook": 1,
    "Makefile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "VirtusLab/orca": {
-  "commit_90d": 155,
-  "commit_7d": 2,
+  "commit_90d": 124,
+  "commit_7d": 8,
   "rel_ver": "v0.2.1",
   "rel_pub": "2026-10-22",
-  "rel_days": 26,
-  "rel_n90": 9,
+  "rel_days": 56,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1226,10 +1226,10 @@
    "Shell": 0,
    "TypeScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

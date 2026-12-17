@@ -858,10 +858,10 @@
  },
  "mcsoto/cosmos": {
   "commit_7d": 0,
-  "commit_90d": 19,
+  "commit_90d": 22,
   "rel_ver": "tag",
   "rel_pub": "2026-10-07",
-  "rel_days": 41,
+  "rel_days": 71,
   "rel_n90": 1,
   "rel_pre": true,
   "rel_none": false,
@@ -877,10 +877,10 @@
    "Makefile": 0,
    "C": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

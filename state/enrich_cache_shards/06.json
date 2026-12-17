@@ -1027,7 +1027,7 @@
   }
  },
  "lumenastrum/clio-style-preview": {
-  "commit_90d": 10,
+  "commit_90d": 14,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -1041,17 +1041,17 @@
    "Python": 23,
    "JavaScript": 20
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "machuangtao/LLM-KG4QA": {
-  "commit_90d": 4,
+  "commit_90d": 5,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -1065,10 +1065,10 @@
    "HTML": 19,
    "CSS": 10
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

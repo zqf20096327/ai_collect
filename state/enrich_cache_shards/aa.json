@@ -733,11 +733,11 @@
   }
  },
  "devlint/GitWand": {
-  "commit_7d": 6,
-  "commit_90d": 568,
-  "rel_ver": "v3.13.2",
-  "rel_pub": "2026-11-16",
-  "rel_days": 1,
+  "commit_7d": 3,
+  "commit_90d": 972,
+  "rel_ver": "v3.15.2",
+  "rel_pub": "2026-12-10",
+  "rel_days": 7,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -753,10 +753,10 @@
    "JavaScript": 7,
    "CSS": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -767,7 +767,7 @@
   "commit_90d": 0,
   "rel_ver": "v4.1.0",
   "rel_pub": "2026-05-10",
-  "rel_days": 191,
+  "rel_days": 221,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -783,10 +783,10 @@
    "CSS": 5,
    "JavaScript": 4
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

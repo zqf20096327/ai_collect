@@ -821,11 +821,11 @@
   }
  },
  "epfml/disco": {
-  "commit_90d": 47,
-  "commit_7d": 0,
+  "commit_90d": 57,
+  "commit_7d": 9,
   "rel_ver": "v3.0.0",
   "rel_pub": "2024-07-24",
-  "rel_days": 846,
+  "rel_days": 876,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -841,10 +841,10 @@
    "Python": 0,
    "CSS": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -874,11 +874,11 @@
   }
  },
  "NexusGPU/tensor-fusion": {
-  "commit_90d": 47,
-  "commit_7d": 1,
-  "rel_ver": "v2.18.8",
-  "rel_pub": "2026-11-11",
-  "rel_days": 6,
+  "commit_90d": 38,
+  "commit_7d": 2,
+  "rel_ver": "v2.20.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -894,21 +894,21 @@
    "Python": 1,
    "HCL": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "alexei-led/spotinfo": {
-  "commit_90d": 1,
+  "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": "v3.0.0",
   "rel_pub": "2026-08-12",
-  "rel_days": 97,
+  "rel_days": 127,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -923,10 +923,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1023,11 +1023,11 @@
   }
  },
  "VeraTools/vera": {
-  "commit_90d": 201,
-  "commit_7d": 4,
-  "rel_ver": "v2.4.1",
-  "rel_pub": "2026-11-12",
-  "rel_days": 5,
+  "commit_90d": 39,
+  "commit_7d": 0,
+  "rel_ver": "v2.5.0",
+  "rel_pub": "2026-11-18",
+  "rel_days": 29,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1043,10 +1043,10 @@
    "JavaScript": 3,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

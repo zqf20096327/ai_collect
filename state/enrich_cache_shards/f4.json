@@ -966,10 +966,10 @@
   }
  },
  "edgehero/pi-dispatch": {
-  "commit_90d": 1338,
-  "commit_7d": 230,
-  "rel_ver": "v5.3.3",
-  "rel_pub": "2026-11-16",
+  "commit_90d": 2096,
+  "commit_7d": 388,
+  "rel_ver": "v5.7.6",
+  "rel_pub": "2026-12-16",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -986,10 +986,10 @@
    "Dockerfile": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1064,10 +1064,10 @@
    "CSS": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

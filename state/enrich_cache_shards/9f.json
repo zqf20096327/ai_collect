@@ -970,10 +970,10 @@
  },
  "kbterm/kubeterm": {
   "commit_7d": 0,
-  "commit_90d": 7,
-  "rel_ver": "v2.8.3",
-  "rel_pub": "2026-10-19",
-  "rel_days": 29,
+  "commit_90d": 8,
+  "rel_ver": "v2.8.4",
+  "rel_pub": "2026-11-19",
+  "rel_days": 28,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -983,10 +983,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1052,11 +1052,11 @@
  },
  "mitre-atlas/atlas-data": {
   "commit_7d": 0,
-  "commit_90d": 3,
-  "rel_ver": "v2026.10",
-  "rel_pub": "2026-10-28",
+  "commit_90d": 2,
+  "rel_ver": "v2026.11",
+  "rel_pub": "2026-11-27",
   "rel_days": 20,
-  "rel_n90": 3,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1067,10 +1067,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1081,7 +1081,7 @@
   "commit_90d": 0,
   "rel_ver": "3.49.1",
   "rel_pub": "2026-06-05",
-  "rel_days": 165,
+  "rel_days": 195,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1093,10 +1093,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1202,11 +1202,11 @@
   }
  },
  "toon-format/toon-java": {
-  "commit_7d": 4,
-  "commit_90d": 57,
-  "rel_ver": "v3.0.1",
-  "rel_pub": "2026-11-14",
-  "rel_days": 3,
+  "commit_7d": 0,
+  "commit_90d": 55,
+  "rel_ver": "v3.0.2",
+  "rel_pub": "2026-11-30",
+  "rel_days": 17,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -1218,10 +1218,10 @@
   "lang": {
    "Java": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

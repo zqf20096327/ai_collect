@@ -942,10 +942,10 @@
  },
  "WhitzardAgent/AgentGuard": {
   "commit_7d": 0,
-  "commit_90d": 9,
+  "commit_90d": 8,
   "rel_ver": "v2.1",
   "rel_pub": "2026-07-05",
-  "rel_days": 135,
+  "rel_days": 165,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -961,10 +961,10 @@
    "HTML": 2,
    "Shell": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -972,10 +972,10 @@
  },
  "maps-as-data/MapReader": {
   "commit_7d": 0,
-  "commit_90d": 15,
+  "commit_90d": 16,
   "rel_ver": "v1.3.10",
   "rel_pub": "2024-09-03",
-  "rel_days": 805,
+  "rel_days": 835,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -990,10 +990,10 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

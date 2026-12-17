@@ -996,8 +996,8 @@
   }
  },
  "saccofrancesco/deepshot": {
-  "commit_90d": 128,
-  "commit_7d": 18,
+  "commit_90d": 157,
+  "commit_7d": 24,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1009,10 +1009,10 @@
    "Jupyter Notebook": 73,
    "Python": 27
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

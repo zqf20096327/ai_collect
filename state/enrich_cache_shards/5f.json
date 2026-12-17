@@ -994,11 +994,11 @@
   }
  },
  "PeculiarVentures/GammaCV": {
-  "commit_90d": 10,
+  "commit_90d": 14,
   "commit_7d": 0,
   "rel_ver": "v0.5.3",
   "rel_pub": "2023-03-27",
-  "rel_days": 1331,
+  "rel_days": 1361,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1014,10 +1014,10 @@
    "Sass": 4,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1156,12 +1156,12 @@
   }
  },
  "IlhamriSKY/TEDI": {
-  "commit_90d": 163,
-  "commit_7d": 4,
-  "rel_ver": "v0.4.86",
-  "rel_pub": "2026-11-11",
-  "rel_days": 6,
-  "rel_n90": 10,
+  "commit_90d": 71,
+  "commit_7d": 3,
+  "rel_ver": "v0.4.87",
+  "rel_pub": "2026-12-10",
+  "rel_days": 7,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1176,10 +1176,10 @@
    "CSS": 1,
    "NSIS": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1216,7 +1216,7 @@
   "commit_7d": 0,
   "rel_ver": "rcssserver-19.0.0",
   "rel_pub": "2024-03-25",
-  "rel_days": 967,
+  "rel_days": 997,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1232,10 +1232,10 @@
    "CMake": 1,
    "Makefile": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1294,7 +1294,7 @@
   }
  },
  "kennethleungty/Finance-LLMs": {
-  "commit_90d": 2,
+  "commit_90d": 4,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -1304,10 +1304,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

@@ -985,12 +985,12 @@
   }
  },
  "livid/exe": {
-  "commit_7d": 4,
-  "commit_90d": 637,
-  "rel_ver": "2026.11.11",
-  "rel_pub": "2026-11-11",
-  "rel_days": 6,
-  "rel_n90": 6,
+  "commit_7d": 0,
+  "commit_90d": 582,
+  "rel_ver": "2026.12.04",
+  "rel_pub": "2026-12-03",
+  "rel_days": 14,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1005,10 +1005,10 @@
    "CSS": 1,
    "Shell": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

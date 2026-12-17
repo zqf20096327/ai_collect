@@ -948,13 +948,13 @@
   }
  },
  "LettuceAI/app": {
-  "commit_90d": 35,
-  "commit_7d": 3,
-  "rel_ver": "desktop-release-2.2.7",
-  "rel_pub": "2026-11-13",
-  "rel_days": 4,
-  "rel_n90": 12,
-  "rel_pre": false,
+  "commit_90d": 16,
+  "commit_7d": 0,
+  "rel_ver": "onnxruntime-1.28.0",
+  "rel_pub": "2026-11-24",
+  "rel_days": 23,
+  "rel_n90": 7,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -968,10 +968,10 @@
    "Kotlin": 0,
    "Python": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

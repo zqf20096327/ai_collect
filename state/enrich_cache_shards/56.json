@@ -743,11 +743,11 @@
   }
  },
  "kontext-security/kontext": {
-  "commit_7d": 7,
-  "commit_90d": 288,
-  "rel_ver": "v1.24.1",
-  "rel_pub": "2026-11-14",
-  "rel_days": 3,
+  "commit_7d": 9,
+  "commit_90d": 284,
+  "rel_ver": "v1.26.0",
+  "rel_pub": "2026-12-01",
+  "rel_days": 16,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -763,10 +763,10 @@
    "Assembly": 0,
    "Ruby": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -822,12 +822,12 @@
   }
  },
  "DearVa/LiveMarkdown.Avalonia": {
-  "commit_7d": 6,
-  "commit_90d": 24,
-  "rel_ver": "v2.7.0",
-  "rel_pub": "2026-11-14",
-  "rel_days": 3,
-  "rel_n90": 9,
+  "commit_7d": 3,
+  "commit_90d": 23,
+  "rel_ver": "v3.2.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 4,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -841,10 +841,10 @@
    "CSS": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

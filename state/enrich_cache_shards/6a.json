@@ -1274,10 +1274,10 @@
    "Shell": 0,
    "Python": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1307,10 +1307,10 @@
  },
  "hwdsl2/self-hosted-ai-stack": {
   "commit_90d": 45,
-  "commit_7d": 5,
+  "commit_7d": 2,
   "rel_ver": "v2026.11.1",
   "rel_pub": "2026-11-16",
-  "rel_days": 1,
+  "rel_days": 31,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -1322,10 +1322,10 @@
   "lang": {
    "Shell": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1390,11 +1390,11 @@
   }
  },
  "microsoft/mcp-interviewer": {
-  "commit_90d": 4,
-  "commit_7d": 1,
+  "commit_90d": 27,
+  "commit_7d": 0,
   "rel_ver": "v0.0.12",
   "rel_pub": "2025-10-11",
-  "rel_days": 402,
+  "rel_days": 432,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1406,10 +1406,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

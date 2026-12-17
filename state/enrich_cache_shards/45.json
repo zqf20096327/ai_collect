@@ -800,11 +800,11 @@
   }
  },
  "agentjido/jido_ai": {
-  "commit_90d": 40,
+  "commit_90d": 38,
   "commit_7d": 1,
   "rel_ver": "v2.4.0",
   "rel_pub": "2026-10-09",
-  "rel_days": 39,
+  "rel_days": 69,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -816,22 +816,22 @@
   "lang": {
    "Elixir": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "EuroEval/EuroEval": {
-  "commit_90d": 338,
-  "commit_7d": 112,
-  "rel_ver": "v18.3.0",
-  "rel_pub": "2026-10-08",
-  "rel_days": 40,
-  "rel_n90": 3,
+  "commit_90d": 538,
+  "commit_7d": 27,
+  "rel_ver": "v18.6.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 7,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -846,10 +846,10 @@
    "JavaScript": 2,
    "CSS": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

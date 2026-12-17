@@ -641,12 +641,12 @@
   }
  },
  "MAIF/eurybia": {
-  "commit_7d": 2,
-  "commit_90d": 12,
-  "rel_ver": "v1.4.3",
-  "rel_pub": "2026-11-13",
-  "rel_days": 4,
-  "rel_n90": 3,
+  "commit_7d": 0,
+  "commit_90d": 13,
+  "rel_ver": "v1.4.4",
+  "rel_pub": "2026-12-10",
+  "rel_days": 7,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -660,10 +660,10 @@
    "CSS": 4,
    "Makefile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -895,8 +895,8 @@
   }
  },
  "OpenEnvision/BlogrXiv": {
-  "commit_7d": 2,
-  "commit_90d": 21,
+  "commit_7d": 0,
+  "commit_90d": 10,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -910,10 +910,10 @@
    "CSS": 13,
    "PLpgSQL": 3
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -944,7 +944,7 @@
   "commit_90d": 0,
   "rel_ver": "v0.99.0",
   "rel_pub": "2026-05-06",
-  "rel_days": 195,
+  "rel_days": 225,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -960,10 +960,10 @@
    "HTML": 1,
    "TypeScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

@@ -808,12 +808,12 @@
   }
  },
  "BiaPyX/BiaPy": {
-  "commit_90d": 163,
-  "commit_7d": 14,
+  "commit_90d": 165,
+  "commit_7d": 18,
   "rel_ver": "v3.7.3",
   "rel_pub": "2026-11-04",
-  "rel_days": 13,
-  "rel_n90": 3,
+  "rel_days": 43,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -825,10 +825,10 @@
    "Jupyter Notebook": 89,
    "Python": 11
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -860,12 +860,12 @@
   }
  },
  "kibae/onnxruntime-server": {
-  "commit_90d": 21,
-  "commit_7d": 4,
-  "rel_ver": "v1.32.0",
-  "rel_pub": "2026-11-14",
-  "rel_days": 3,
-  "rel_n90": 6,
+  "commit_90d": 26,
+  "commit_7d": 0,
+  "rel_ver": "v1.32.0a",
+  "rel_pub": "2026-11-26",
+  "rel_days": 21,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -880,10 +880,10 @@
    "CMake": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -980,10 +980,10 @@
    "Ruby": 0,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

@@ -599,12 +599,12 @@
   }
  },
  "novitalabs/pegaflow": {
-  "commit_90d": 26,
-  "commit_7d": 3,
+  "commit_90d": 20,
+  "commit_7d": 4,
   "rel_ver": "v0.25.1",
   "rel_pub": "2026-10-19",
-  "rel_days": 29,
-  "rel_n90": 9,
+  "rel_days": 59,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -618,17 +618,17 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "zhihengli-casia/AI-Paper-Trends": {
-  "commit_90d": 2,
+  "commit_90d": 3,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -641,10 +641,10 @@
    "Python": 89,
    "Jupyter Notebook": 11
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -671,7 +671,7 @@
   }
  },
  "seanghay/awesome-khmer-language": {
-  "commit_90d": 1,
+  "commit_90d": 3,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -683,10 +683,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

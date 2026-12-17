@@ -958,12 +958,12 @@
   }
  },
  "Xposed-Modules-Repo/com.niki914.zafiro": {
-  "commit_90d": 9,
-  "commit_7d": 1,
-  "rel_ver": "19-1.11.0",
-  "rel_pub": "2026-11-15",
-  "rel_days": 2,
-  "rel_n90": 11,
+  "commit_90d": 3,
+  "commit_7d": 3,
+  "rel_ver": "22-2.2.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 4,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -972,10 +972,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1012,7 +1012,7 @@
   }
  },
  "BerriAI/agentchat": {
-  "commit_90d": 62,
+  "commit_90d": 65,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -1027,10 +1027,10 @@
    "JavaScript": 5,
    "TypeScript": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

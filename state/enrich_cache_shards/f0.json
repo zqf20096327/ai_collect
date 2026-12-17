@@ -983,7 +983,7 @@
  },
  "yohasebe/wp2txt": {
   "commit_7d": 0,
-  "commit_90d": 34,
+  "commit_90d": 39,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -996,10 +996,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1030,10 +1030,10 @@
   }
  },
  "jupyter-naas/abi": {
-  "commit_7d": 40,
-  "commit_90d": 1775,
-  "rel_ver": "naas-abi-v4.1.1",
-  "rel_pub": "2026-11-17",
+  "commit_7d": 269,
+  "commit_90d": 2741,
+  "rel_ver": "naas-abi-v8.5.0",
+  "rel_pub": "2026-12-17",
   "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
@@ -1050,10 +1050,10 @@
    "CSS": 2,
    "HTML": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1107,11 +1107,11 @@
   }
  },
  "coder/blink": {
-  "commit_7d": 4,
-  "commit_90d": 16,
+  "commit_7d": 0,
+  "commit_90d": 12,
   "rel_ver": "blink-server-0.1.6",
   "rel_pub": "2026-10-23",
-  "rel_days": 25,
+  "rel_days": 55,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1127,10 +1127,10 @@
    "Handlebars": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

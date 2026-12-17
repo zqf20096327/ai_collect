@@ -1050,7 +1050,7 @@
   }
  },
  "zhangxjohn/LLM-Agent-Benchmark-List": {
-  "commit_90d": 17,
+  "commit_90d": 27,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -1060,10 +1060,10 @@
   "sec_ids": [],
   "contrib_n": 15,
   "lang": {},
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

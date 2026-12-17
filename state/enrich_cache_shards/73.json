@@ -1415,12 +1415,12 @@
   }
  },
  "boommanpro/gaia-workflow-engine": {
-  "commit_7d": 8,
-  "commit_90d": 78,
-  "rel_ver": "v1.2.1",
-  "rel_pub": "2026-11-08",
-  "rel_days": 9,
-  "rel_n90": 2,
+  "commit_7d": 13,
+  "commit_90d": 120,
+  "rel_ver": "v1.4.0",
+  "rel_pub": "2026-12-06",
+  "rel_days": 11,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1435,21 +1435,21 @@
    "Python": 0,
    "CSS": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "google/scaaml": {
-  "commit_7d": 3,
-  "commit_90d": 29,
+  "commit_7d": 1,
+  "commit_90d": 27,
   "rel_ver": "v3.0.5",
   "rel_pub": "2025-08-25",
-  "rel_days": 449,
+  "rel_days": 479,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1465,10 +1465,10 @@
    "Shell": 0,
    "MDX": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1503,11 +1503,11 @@
   }
  },
  "dwebagents/AgentPipe": {
-  "commit_7d": 7,
-  "commit_90d": 111,
+  "commit_7d": 8,
+  "commit_90d": 96,
   "rel_ver": "v12.5-prerelease",
   "rel_pub": "2026-06-24",
-  "rel_days": 146,
+  "rel_days": 176,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1523,10 +1523,10 @@
    "Shell": 4,
    "JavaScript": 3
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1632,11 +1632,11 @@
   }
  },
  "antonbabenko/deliberation": {
-  "commit_7d": 6,
-  "commit_90d": 86,
-  "rel_ver": "v4.2.0",
-  "rel_pub": "2026-11-17",
-  "rel_days": 0,
+  "commit_7d": 0,
+  "commit_90d": 113,
+  "rel_ver": "v4.10.1",
+  "rel_pub": "2026-12-09",
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1652,10 +1652,10 @@
    "HTML": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

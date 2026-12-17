@@ -995,7 +995,7 @@
  },
  "Emory-Melody/awesome-graph-reduction": {
   "commit_7d": 0,
-  "commit_90d": 2,
+  "commit_90d": 4,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1004,10 +1004,10 @@
   "sec_ids": [],
   "contrib_n": 6,
   "lang": {},
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1034,12 +1034,12 @@
   }
  },
  "vespa-engine/pyvespa": {
-  "commit_7d": 17,
-  "commit_90d": 191,
-  "rel_ver": "v1.2.10",
-  "rel_pub": "2026-10-30",
-  "rel_days": 18,
-  "rel_n90": 6,
+  "commit_7d": 8,
+  "commit_90d": 162,
+  "rel_ver": "v1.2.13",
+  "rel_pub": "2026-12-17",
+  "rel_days": 0,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1053,10 +1053,10 @@
    "HTML": 2,
    "Ruby": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

@@ -851,8 +851,8 @@
   }
  },
  "qdrant/examples": {
-  "commit_7d": 3,
-  "commit_90d": 50,
+  "commit_7d": 0,
+  "commit_90d": 26,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -867,10 +867,10 @@
    "Go": 0,
    "CSS": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

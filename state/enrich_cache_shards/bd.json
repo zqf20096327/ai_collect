@@ -814,11 +814,11 @@
   }
  },
  "llm-ring/lmring": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 53,
+  "commit_7d": 16,
   "rel_ver": "v1.7.0",
   "rel_pub": "2026-06-11",
-  "rel_days": 159,
+  "rel_days": 189,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -834,10 +834,10 @@
    "Dockerfile": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -892,12 +892,12 @@
   }
  },
  "lumpenspace/raft": {
-  "commit_90d": 27,
+  "commit_90d": 3,
   "commit_7d": 0,
-  "rel_ver": "v3.1.0",
-  "rel_pub": "2026-09-14",
-  "rel_days": 64,
-  "rel_n90": 8,
+  "rel_ver": "v3.2.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 10,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -908,17 +908,17 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "Malitha123/awesome-video-self-supervised-learning": {
-  "commit_90d": 9,
+  "commit_90d": 3,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -931,18 +931,18 @@
    "HTML": 58,
    "Python": 42
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "tubecreate/tubecli": {
-  "commit_90d": 628,
-  "commit_7d": 34,
+  "commit_90d": 395,
+  "commit_7d": 29,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -957,10 +957,10 @@
    "CSS": 3,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1015,11 +1015,11 @@
   }
  },
  "sweetrb/apple-notes-mcp": {
-  "commit_90d": 158,
-  "commit_7d": 7,
-  "rel_ver": "v2.16.8",
-  "rel_pub": "2026-11-12",
-  "rel_days": 5,
+  "commit_90d": 149,
+  "commit_7d": 4,
+  "rel_ver": "v2.16.17",
+  "rel_pub": "2026-12-16",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1035,10 +1035,10 @@
    "Objective-C": 1,
    "Python": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

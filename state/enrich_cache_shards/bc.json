@@ -942,8 +942,8 @@
   }
  },
  "sohaibt/product-mode": {
-  "commit_7d": 1,
-  "commit_90d": 25,
+  "commit_7d": 2,
+  "commit_90d": 24,
   "rel_ver": "v1.2.0",
   "rel_none": false,
   "sec_n": 0,
@@ -954,16 +954,16 @@
   "lang": {
    "TypeScript": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   },
   "rel_pub": "2026-11-14",
-  "rel_days": 3,
+  "rel_days": 33,
   "rel_n90": 1,
   "rel_pre": false
  },

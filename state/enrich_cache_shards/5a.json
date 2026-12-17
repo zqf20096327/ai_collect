@@ -882,8 +882,8 @@
   }
  },
  "Shatlyk1011/my-best-resources": {
-  "commit_90d": 5,
-  "commit_7d": 0,
+  "commit_90d": 10,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -892,10 +892,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -993,8 +993,8 @@
   }
  },
  "EuniAI/awesome-code-agents": {
-  "commit_90d": 54,
-  "commit_7d": 1,
+  "commit_90d": 56,
+  "commit_7d": 8,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1007,10 +1007,10 @@
    "HTML": 20,
    "TypeScript": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

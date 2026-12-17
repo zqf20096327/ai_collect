@@ -1046,8 +1046,8 @@
   }
  },
  "deepset-ai/haystack-core-integrations": {
-  "commit_7d": 64,
-  "commit_90d": 620,
+  "commit_7d": 65,
+  "commit_90d": 672,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1061,10 +1061,10 @@
    "Shell": 0,
    "HTML": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1122,11 +1122,11 @@
   }
  },
  "teunlao/swift-ai-sdk": {
-  "commit_7d": 2,
-  "commit_90d": 232,
+  "commit_7d": 0,
+  "commit_90d": 231,
   "rel_ver": "v0.20.0",
   "rel_pub": "2026-10-17",
-  "rel_days": 31,
+  "rel_days": 61,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1142,10 +1142,10 @@
    "Astro": 0,
    "TypeScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

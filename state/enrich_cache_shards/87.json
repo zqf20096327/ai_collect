@@ -772,12 +772,12 @@
   }
  },
  "zgsm-ai/everything-ai-coding": {
-  "commit_90d": 20,
+  "commit_90d": 16,
   "commit_7d": 1,
-  "rel_ver": "catalog-bundle-manual-3148bdd",
-  "rel_pub": "2026-11-16",
-  "rel_days": 1,
-  "rel_n90": 7,
+  "rel_ver": "catalog-bundle-manual-2820ef8",
+  "rel_pub": "2026-12-07",
+  "rel_days": 10,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -792,10 +792,10 @@
    "PowerShell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -879,11 +879,11 @@
   "rel_pre": false
  },
  "Sibyl-Labs/Sibyl-Memory": {
-  "commit_90d": 40,
-  "commit_7d": 3,
+  "commit_90d": 17,
+  "commit_7d": 0,
   "rel_ver": "release-2026-11-14",
   "rel_pub": "2026-11-15",
-  "rel_days": 2,
+  "rel_days": 32,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -897,10 +897,10 @@
    "Shell": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

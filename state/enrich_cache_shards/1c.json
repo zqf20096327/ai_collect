@@ -1220,7 +1220,7 @@
   }
  },
  "huggingface/leLab": {
-  "commit_90d": 76,
+  "commit_90d": 72,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -1236,18 +1236,18 @@
    "Dockerfile": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "jeho-lee/Awesome-On-Device-AI-Systems": {
-  "commit_90d": 8,
-  "commit_7d": 2,
+  "commit_90d": 9,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1256,10 +1256,10 @@
   "sec_ids": [],
   "contrib_n": 9,
   "lang": {},
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1289,7 +1289,7 @@
  },
  "microsoft/eureka-ml-insights": {
   "commit_90d": 1,
-  "commit_7d": 1,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1304,10 +1304,10 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1418,8 +1418,8 @@
   }
  },
  "Zzz1phyrf/ComfyUI-H3-LongVideo": {
-  "commit_90d": 68,
-  "commit_7d": 4,
+  "commit_90d": 54,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1432,10 +1432,10 @@
    "JavaScript": 23,
    "CSS": 4
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

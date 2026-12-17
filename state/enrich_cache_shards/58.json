@@ -943,10 +943,10 @@
  },
  "tryAGI/Ollama": {
   "commit_7d": 2,
-  "commit_90d": 43,
+  "commit_90d": 37,
   "rel_ver": "v1.15.1",
   "rel_pub": "2026-04-30",
-  "rel_days": 201,
+  "rel_days": 231,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -959,10 +959,10 @@
    "C#": 100,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1000,10 +1000,10 @@
  },
  "leek-wars/leek-wars": {
   "commit_7d": 0,
-  "commit_90d": 18,
+  "commit_90d": 22,
   "rel_ver": "v3.01",
   "rel_pub": "2026-10-02",
-  "rel_days": 46,
+  "rel_days": 76,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1019,10 +1019,10 @@
    "HTML": 2,
    "JavaScript": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1053,12 +1053,12 @@
   }
  },
  "jakobhoeg/browser-ai": {
-  "commit_7d": 1,
-  "commit_90d": 8,
+  "commit_7d": 0,
+  "commit_90d": 10,
   "rel_ver": "@browser-ai/web-llm@3.0.4",
   "rel_pub": "2026-10-01",
-  "rel_days": 47,
-  "rel_n90": 6,
+  "rel_days": 77,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1069,10 +1069,10 @@
   "lang": {
    "TypeScript": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1181,11 +1181,11 @@
   }
  },
  "langchain-ai/langchain-azure": {
-  "commit_7d": 32,
-  "commit_90d": 349,
-  "rel_ver": "libs/azure-ai/v1.4.0",
-  "rel_pub": "2026-11-17",
-  "rel_days": 0,
+  "commit_7d": 28,
+  "commit_90d": 354,
+  "rel_ver": "libs/azure-cosmosdb/v1.2.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1203,10 +1203,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1240,8 +1240,8 @@
   }
  },
  "Free-AI-Things/g4f-working": {
-  "commit_7d": 4,
-  "commit_90d": 75,
+  "commit_7d": 2,
+  "commit_90d": 64,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1252,10 +1252,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
