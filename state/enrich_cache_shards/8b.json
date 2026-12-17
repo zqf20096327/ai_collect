@@ -754,11 +754,11 @@
   }
  },
  "vivekchand/clawmetry": {
-  "commit_7d": 86,
-  "commit_90d": 1037,
-  "rel_ver": "v0.12.899",
-  "rel_pub": "2026-10-01",
-  "rel_days": 47,
+  "commit_7d": 138,
+  "commit_90d": 766,
+  "rel_ver": "v0.12.971",
+  "rel_pub": "2026-12-16",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -774,10 +774,10 @@
    "CSS": 1,
    "TypeScript": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -835,12 +835,12 @@
   }
  },
  "niaka3dayo/agent-skills-vrc-udon": {
-  "commit_7d": 19,
-  "commit_90d": 56,
-  "rel_ver": "v4.3.1",
-  "rel_pub": "2026-11-10",
-  "rel_days": 7,
-  "rel_n90": 7,
+  "commit_7d": 4,
+  "commit_90d": 57,
+  "rel_ver": "v4.4.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 5,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -854,20 +854,20 @@
    "Python": 17,
    "PowerShell": 11
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "mindroom-ai/mindroom": {
-  "commit_7d": 89,
-  "commit_90d": 1874,
-  "rel_ver": "v2026.11.366",
-  "rel_pub": "2026-11-17",
+  "commit_7d": 195,
+  "commit_90d": 3484,
+  "rel_ver": "v2026.12.533",
+  "rel_pub": "2026-12-17",
   "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
@@ -884,10 +884,10 @@
    "Shell": 0,
    "Go Template": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -941,7 +941,7 @@
  },
  "caido/skills": {
   "commit_7d": 0,
-  "commit_90d": 4,
+  "commit_90d": 8,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -952,10 +952,10 @@
   "lang": {
    "TypeScript": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1014,8 +1014,8 @@
   }
  },
  "nvidia-holoscan/holohub": {
-  "commit_7d": 1,
-  "commit_90d": 23,
+  "commit_7d": 2,
+  "commit_90d": 35,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1030,22 +1030,22 @@
    "CMake": 8,
    "Cuda": 3
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "izumi0uu/better-github-stars-manager": {
-  "commit_7d": 0,
-  "commit_90d": 68,
+  "commit_7d": 2,
+  "commit_90d": 7,
   "rel_ver": "v2.1.0",
   "rel_pub": "2026-11-10",
-  "rel_days": 7,
-  "rel_n90": 2,
+  "rel_days": 37,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1060,10 +1060,10 @@
    "HTML": 0,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

@@ -1037,12 +1037,12 @@
   }
  },
  "labsai/EDDI": {
-  "commit_90d": 2265,
-  "commit_7d": 196,
-  "rel_ver": "6.7.0",
-  "rel_pub": "2026-11-05",
-  "rel_days": 12,
-  "rel_n90": 5,
+  "commit_90d": 2096,
+  "commit_7d": 50,
+  "rel_ver": "6.7.1",
+  "rel_pub": "2026-11-24",
+  "rel_days": 23,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 2,
@@ -1060,21 +1060,21 @@
    "Shell": 0,
    "Python": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "ml-energy/zeus": {
-  "commit_90d": 24,
-  "commit_7d": 2,
+  "commit_90d": 17,
+  "commit_7d": 0,
   "rel_ver": "zeus-v0.17.0",
   "rel_pub": "2026-11-15",
-  "rel_days": 2,
+  "rel_days": 32,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1090,10 +1090,10 @@
    "Dockerfile": 0,
    "Mako": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1126,11 +1126,11 @@
   }
  },
  "ROCm/AMDMIGraphX": {
-  "commit_90d": 224,
-  "commit_7d": 14,
-  "rel_ver": "rocm-10.1",
-  "rel_pub": "2026-10-07",
-  "rel_days": 41,
+  "commit_90d": 269,
+  "commit_7d": 26,
+  "rel_ver": "rocm-10.2",
+  "rel_pub": "2026-11-27",
+  "rel_days": 20,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1146,10 +1146,10 @@
    "C": 0,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1548,11 +1548,11 @@
   }
  },
  "oaslananka/kicad-mcp-pro": {
-  "commit_90d": 999,
-  "commit_7d": 79,
-  "rel_ver": "mcp-server-v4.18.0",
-  "rel_pub": "2026-11-17",
-  "rel_days": 0,
+  "commit_90d": 1203,
+  "commit_7d": 96,
+  "rel_ver": "mcp-server-v4.32.1",
+  "rel_pub": "2026-12-16",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1570,10 +1570,10 @@
    "HTML": 0,
    "Rust": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -2795,18 +2795,18 @@
    "Standard ML": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "release": "20261210",
+   "release": "20261217",
    "security": "20261120",
    "contrib": "20261021",
    "lang": "20261021",
-   "commit": "20261210"
+   "commit": "20261217"
   },
-  "commit_90d": 692,
-  "commit_7d": 127,
+  "commit_90d": 901,
+  "commit_7d": 232,
   "rel_pub": "2026-12-09",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 2,
   "rel_pre": false
  },

@@ -871,11 +871,11 @@
   }
  },
  "Dest1ny-Sec/Des-CTF-Knowledge": {
-  "commit_90d": 7,
+  "commit_90d": 9,
   "commit_7d": 2,
-  "rel_ver": "v2.1.0",
-  "rel_pub": "2026-11-02",
-  "rel_days": 15,
+  "rel_ver": "v2.1.1",
+  "rel_pub": "2026-12-14",
+  "rel_days": 3,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -888,10 +888,10 @@
    "Python": 90,
    "JavaScript": 10
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -990,12 +990,12 @@
   }
  },
  "temporalio/skill-temporal-developer": {
-  "commit_90d": 43,
-  "commit_7d": 4,
-  "rel_ver": "v0.6.3",
-  "rel_pub": "2026-10-09",
-  "rel_days": 39,
-  "rel_n90": 4,
+  "commit_90d": 59,
+  "commit_7d": 0,
+  "rel_ver": "v0.7.0",
+  "rel_pub": "2026-11-24",
+  "rel_days": 23,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1004,10 +1004,10 @@
   "sec_ids": [],
   "contrib_n": 14,
   "lang": {},
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1340,10 +1340,10 @@
   }
  },
  "vstorm-co/agenticos": {
-  "commit_90d": 834,
-  "commit_7d": 88,
-  "rel_ver": "v1.118.1",
-  "rel_pub": "2026-12-09",
+  "commit_90d": 785,
+  "commit_7d": 81,
+  "rel_ver": "v1.126.0",
+  "rel_pub": "2026-12-16",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -1360,10 +1360,10 @@
    "Rust": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261210",
    "contrib": "20261018",
    "lang": "20261018"

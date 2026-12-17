@@ -804,10 +804,10 @@
    "Cuda": 3,
    "CMake": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -844,12 +844,12 @@
   }
  },
  "NVIDIA/cosmos-curator": {
-  "commit_90d": 197,
-  "commit_7d": 2,
-  "rel_ver": "v2.10.0",
-  "rel_pub": "2026-11-10",
-  "rel_days": 7,
-  "rel_n90": 7,
+  "commit_90d": 145,
+  "commit_7d": 0,
+  "rel_ver": "v2.11.0",
+  "rel_pub": "2026-12-02",
+  "rel_days": 15,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -864,10 +864,10 @@
    "Go Template": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -981,11 +981,11 @@
   }
  },
  "Mooshieblob1/MooshieUI": {
-  "commit_90d": 338,
-  "commit_7d": 77,
-  "rel_ver": "v2.4.1",
-  "rel_pub": "2026-11-17",
-  "rel_days": 0,
+  "commit_90d": 441,
+  "commit_7d": 27,
+  "rel_ver": "v2.4.27",
+  "rel_pub": "2026-12-10",
+  "rel_days": 7,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1001,10 +1001,10 @@
    "Python": 4,
    "JavaScript": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

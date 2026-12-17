@@ -548,11 +548,11 @@
   }
  },
  "cv-cat/catbus": {
-  "commit_90d": 118,
-  "commit_7d": 67,
+  "commit_90d": 143,
+  "commit_7d": 2,
   "rel_ver": "v0.3.0",
   "rel_pub": "2026-11-05",
-  "rel_days": 12,
+  "rel_days": 42,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -568,10 +568,10 @@
    "HTML": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -624,11 +624,11 @@
   }
  },
  "1yefuwang1/vectorlite": {
-  "commit_90d": 2,
-  "commit_7d": 0,
+  "commit_90d": 17,
+  "commit_7d": 3,
   "rel_ver": "v0.2.0",
   "rel_pub": "2024-08-19",
-  "rel_days": 820,
+  "rel_days": 850,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -644,10 +644,10 @@
    "CMake": 2,
    "C": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -726,12 +726,12 @@
   }
  },
  "ROCm/FlyDSL": {
-  "commit_90d": 215,
-  "commit_7d": 15,
-  "rel_ver": "v0.5.0",
-  "rel_pub": "2026-11-11",
-  "rel_days": 6,
-  "rel_n90": 6,
+  "commit_90d": 220,
+  "commit_7d": 10,
+  "rel_ver": "v0.5.4",
+  "rel_pub": "2026-11-29",
+  "rel_days": 18,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -746,10 +746,10 @@
    "Shell": 1,
    "CMake": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -778,11 +778,11 @@
   }
  },
  "ai-dynamo/aitune": {
-  "commit_90d": 154,
-  "commit_7d": 12,
-  "rel_ver": "v0.6.0",
-  "rel_pub": "2026-09-16",
-  "rel_days": 62,
+  "commit_90d": 222,
+  "commit_7d": 36,
+  "rel_ver": "v0.7.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 10,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -798,10 +798,10 @@
    "CSS": 0,
    "TypeScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -860,7 +860,7 @@
   }
  },
  "liyupi/ai-model-world": {
-  "commit_90d": 162,
+  "commit_90d": 199,
   "commit_7d": 14,
   "rel_ver": null,
   "rel_none": true,
@@ -874,10 +874,10 @@
    "CSS": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -909,12 +909,12 @@
   }
  },
  "healthchainai/HealthChain": {
-  "commit_90d": 7,
-  "commit_7d": 2,
-  "rel_ver": "0.16.1",
-  "rel_pub": "2026-08-14",
-  "rel_days": 95,
-  "rel_n90": 0,
+  "commit_90d": 36,
+  "commit_7d": 4,
+  "rel_ver": "0.18.1",
+  "rel_pub": "2026-12-15",
+  "rel_days": 2,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -927,10 +927,10 @@
    "Liquid": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1041,12 +1041,12 @@
   }
  },
  "vcmf/dim0": {
-  "commit_90d": 122,
+  "commit_90d": 48,
   "commit_7d": 0,
-  "rel_ver": "v0.3.102",
-  "rel_pub": "2026-11-04",
-  "rel_days": 13,
-  "rel_n90": 12,
+  "rel_ver": "v0.3.103",
+  "rel_pub": "2026-11-18",
+  "rel_days": 29,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1061,10 +1061,10 @@
    "CSS": 2,
    "HTML": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5028,11 +5028,11 @@
   }
  },
  "saya-ch/dsh-mobile": {
-  "commit_90d": 1579,
-  "commit_7d": 187,
-  "rel_ver": "v0.9.14",
-  "rel_pub": "2026-12-08",
-  "rel_days": 2,
+  "commit_90d": 1749,
+  "commit_7d": 258,
+  "rel_ver": "v0.9.17",
+  "rel_pub": "2026-12-14",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -5048,10 +5048,10 @@
    "C#": 5,
    "Rust": 3
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126"

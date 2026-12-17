@@ -1,10 +1,10 @@
 {
  "datawhalechina/hello-agents": {
-  "commit_7d": 3,
-  "commit_90d": 55,
+  "commit_7d": 26,
+  "commit_90d": 92,
   "rel_ver": "V1.0.3",
   "rel_pub": "2026-07-17",
-  "rel_days": 146,
+  "rel_days": 153,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "HTML": 5,
    "TypeScript": 3
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -752,7 +752,7 @@
   "commit_90d": 9,
   "rel_ver": "1.2.6",
   "rel_pub": "2025-12-06",
-  "rel_days": 346,
+  "rel_days": 376,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -768,10 +768,10 @@
    "CSS": 2,
    "Shell": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -940,12 +940,12 @@
   }
  },
  "rsynnot/magic-lists-for-navidrome": {
-  "commit_7d": 1,
-  "commit_90d": 1,
-  "rel_ver": "V1.4.2",
-  "rel_pub": "2025-11-02",
-  "rel_days": 380,
-  "rel_n90": 0,
+  "commit_7d": 0,
+  "commit_90d": 5,
+  "rel_ver": "v1.4.3",
+  "rel_pub": "2026-11-23",
+  "rel_days": 24,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -959,10 +959,10 @@
    "JavaScript": 14,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -999,8 +999,8 @@
   }
  },
  "arch3rPro/1Panel-Appstore": {
-  "commit_7d": 68,
-  "commit_90d": 847,
+  "commit_7d": 72,
+  "commit_90d": 931,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1015,10 +1015,10 @@
    "JavaScript": 3,
    "Smarty": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

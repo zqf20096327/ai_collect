@@ -531,10 +531,10 @@
   }
  },
  "Agent-Field/CodeAF": {
-  "commit_90d": 1965,
-  "commit_7d": 36,
-  "rel_ver": "dev-20261117-a597fdcc394f",
-  "rel_pub": "2026-11-17",
+  "commit_90d": 485,
+  "commit_7d": 67,
+  "rel_ver": "dev-20261217-c7ad8e03a290",
+  "rel_pub": "2026-12-17",
   "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": true,
@@ -551,10 +551,10 @@
    "JavaScript": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -641,12 +641,12 @@
   }
  },
  "yzr278892/arxiv-daily-researcher": {
-  "commit_90d": 456,
+  "commit_90d": 72,
   "commit_7d": 0,
   "rel_ver": "v4.7",
   "rel_pub": "2026-09-26",
-  "rel_days": 52,
-  "rel_n90": 8,
+  "rel_days": 82,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -661,10 +661,10 @@
    "HTML": 2,
    "Shell": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -725,13 +725,13 @@
   }
  },
  "helixnow/deep-student": {
-  "commit_90d": 1417,
-  "commit_7d": 26,
-  "rel_ver": "v0.20.4",
-  "rel_pub": "2026-11-16",
-  "rel_days": 1,
+  "commit_90d": 982,
+  "commit_7d": 5,
+  "rel_ver": "v0.20.25",
+  "rel_pub": "2026-12-10",
+  "rel_days": 7,
   "rel_n90": 12,
-  "rel_pre": true,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -745,10 +745,10 @@
    "JavaScript": 1,
    "Python": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -814,8 +814,8 @@
   }
  },
  "iusztinpaul/squid": {
-  "commit_90d": 34,
-  "commit_7d": 12,
+  "commit_90d": 17,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -949,11 +949,11 @@
   }
  },
  "movieclaw/MovieClaw": {
-  "commit_90d": 2114,
-  "commit_7d": 81,
-  "rel_ver": "windows-v0.2.0",
-  "rel_pub": "2026-11-12",
-  "rel_days": 5,
+  "commit_90d": 2023,
+  "commit_7d": 47,
+  "rel_ver": "v0.53.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -969,10 +969,10 @@
    "Kotlin": 10,
    "JavaScript": 3
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

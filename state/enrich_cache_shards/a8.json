@@ -662,11 +662,11 @@
   }
  },
  "finos/jupyterlab_templates": {
-  "commit_90d": 45,
+  "commit_90d": 65,
   "commit_7d": 0,
   "rel_ver": "v0.5.2",
   "rel_pub": "2024-03-26",
-  "rel_days": 966,
+  "rel_days": 996,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -680,10 +680,10 @@
    "Python": 43,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -739,11 +739,11 @@
   }
  },
  "wiresage/mikrotik-mcp": {
-  "commit_90d": 107,
-  "commit_7d": 21,
-  "rel_ver": "v0.29.4",
-  "rel_pub": "2026-11-15",
-  "rel_days": 2,
+  "commit_90d": 140,
+  "commit_7d": 19,
+  "rel_ver": "v0.37.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -757,10 +757,10 @@
    "Shell": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -841,11 +841,11 @@
   }
  },
  "langfuse/langfuse-k8s": {
-  "commit_90d": 35,
-  "commit_7d": 3,
-  "rel_ver": "langfuse-2.2.4",
-  "rel_pub": "2026-11-09",
-  "rel_days": 8,
+  "commit_90d": 50,
+  "commit_7d": 5,
+  "rel_ver": "langfuse-2.4.1",
+  "rel_pub": "2026-12-14",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -857,22 +857,22 @@
   "lang": {
    "Go Template": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "Goekdeniz-Guelmez/MLX-LoRA-Studio": {
-  "commit_90d": 64,
+  "commit_90d": 58,
   "commit_7d": 0,
   "rel_ver": "v3.0.0",
   "rel_pub": "2026-10-27",
-  "rel_days": 21,
-  "rel_n90": 3,
+  "rel_days": 51,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -885,10 +885,10 @@
    "Python": 14,
    "Shell": 2
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -955,9 +955,9 @@
   }
  },
  "idavidov13/agentic-playwright": {
-  "commit_90d": 59,
-  "commit_7d": 34,
-  "rel_ver": "v2.0.4",
+  "commit_90d": 74,
+  "commit_7d": 12,
+  "rel_ver": "v2.0.8",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -971,17 +971,17 @@
    "TypeScript": 11,
    "JavaScript": 6
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   },
-  "rel_pub": "2026-11-16",
-  "rel_days": 1,
-  "rel_n90": 5,
+  "rel_pub": "2026-12-13",
+  "rel_days": 4,
+  "rel_n90": 9,
   "rel_pre": false
  },
  "rojaAchary/30-Days-of-ML-Kaggle": {

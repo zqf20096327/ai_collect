@@ -596,10 +596,10 @@
   }
  },
  "ZhuLinsen/alphasift": {
-  "commit_90d": 47,
+  "commit_90d": 303,
   "commit_7d": 4,
-  "rel_ver": null,
-  "rel_none": true,
+  "rel_ver": "v0.5.0",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -608,18 +608,22 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
-  }
+  },
+  "rel_pub": "2026-12-09",
+  "rel_days": 8,
+  "rel_n90": 5,
+  "rel_pre": false
  },
  "marimo-team/learn": {
-  "commit_90d": 4,
-  "commit_7d": 4,
+  "commit_90d": 7,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -634,10 +638,10 @@
    "Makefile": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -745,12 +749,12 @@
   }
  },
  "hud-evals/hud-python": {
-  "commit_90d": 267,
-  "commit_7d": 39,
-  "rel_ver": "v0.6.23",
-  "rel_pub": "2026-11-10",
-  "rel_days": 7,
-  "rel_n90": 12,
+  "commit_90d": 219,
+  "commit_7d": 8,
+  "rel_ver": "v0.6.25",
+  "rel_pub": "2026-12-15",
+  "rel_days": 2,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -763,20 +767,20 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "kaishi00/hermes-conduit": {
-  "commit_90d": 3547,
-  "commit_7d": 533,
-  "rel_ver": "ios/v2.4.0-build-275",
-  "rel_pub": "2026-11-16",
+  "commit_90d": 4593,
+  "commit_7d": 334,
+  "rel_ver": "ios/v2.7.0-build-304",
+  "rel_pub": "2026-12-16",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -792,10 +796,10 @@
    "Shell": 2,
    "Metal": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -874,8 +878,8 @@
   }
  },
  "Amal-David/awesome-jev": {
-  "commit_90d": 271,
-  "commit_7d": 20,
+  "commit_90d": 327,
+  "commit_7d": 10,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -888,10 +892,10 @@
    "HTML": 6,
    "Shell": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

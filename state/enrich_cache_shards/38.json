@@ -614,12 +614,12 @@
   }
  },
  "milvus-io/milvus-sdk-java": {
-  "commit_90d": 68,
-  "commit_7d": 6,
-  "rel_ver": "v2.6.27",
-  "rel_pub": "2026-10-28",
-  "rel_days": 20,
-  "rel_n90": 8,
+  "commit_90d": 54,
+  "commit_7d": 1,
+  "rel_ver": "v3.0.15",
+  "rel_pub": "2026-12-09",
+  "rel_days": 8,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -632,10 +632,10 @@
    "Shell": 0,
    "XSLT": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -672,12 +672,12 @@
   }
  },
  "OEvortex/llm4free": {
-  "commit_90d": 96,
-  "commit_7d": 0,
+  "commit_90d": 100,
+  "commit_7d": 7,
   "rel_ver": "v2026.11.3",
   "rel_pub": "2026-11-03",
-  "rel_days": 14,
-  "rel_n90": 11,
+  "rel_days": 44,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -689,17 +689,17 @@
    "Python": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "Bria-AI/FIBO": {
-  "commit_90d": 0,
+  "commit_90d": 1,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -712,21 +712,21 @@
    "Python": 99,
    "Makefile": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "chengrouter/chengos": {
-  "commit_90d": 58,
-  "commit_7d": 4,
-  "rel_ver": "v0.3.1",
-  "rel_pub": "2026-11-16",
-  "rel_days": 1,
+  "commit_90d": 63,
+  "commit_7d": 2,
+  "rel_ver": "v0.4.2",
+  "rel_pub": "2026-12-14",
+  "rel_days": 3,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -741,10 +741,10 @@
    "HTML": 6,
    "Python": 2
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

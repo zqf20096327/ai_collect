@@ -643,8 +643,8 @@
   }
  },
  "Tiledesk/design-studio": {
-  "commit_90d": 49,
-  "commit_7d": 7,
+  "commit_90d": 47,
+  "commit_7d": 2,
   "rel_ver": "1.0.7",
   "rel_none": false,
   "sec_n": 0,
@@ -659,25 +659,25 @@
    "JavaScript": 2,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   },
   "rel_pub": "2026-10-06",
-  "rel_days": 42,
+  "rel_days": 72,
   "rel_n90": 1,
   "rel_pre": false
  },
  "NVIDIA/aicr": {
-  "commit_90d": 935,
-  "commit_7d": 95,
-  "rel_ver": "v1.3.0",
-  "rel_pub": "2026-11-17",
-  "rel_days": 0,
+  "commit_90d": 980,
+  "commit_7d": 109,
+  "rel_ver": "v1.5.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 3,
   "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
@@ -693,10 +693,10 @@
    "Markdown": 5,
    "HTML": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -729,8 +729,8 @@
   }
  },
  "fregu856/papers": {
-  "commit_90d": 91,
-  "commit_7d": 5,
+  "commit_90d": 102,
+  "commit_7d": 11,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -739,10 +739,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -779,12 +779,12 @@
   }
  },
  "TNY-Robotics/TNY-360": {
-  "commit_90d": 15,
-  "commit_7d": 0,
-  "rel_ver": "v1.2.0",
-  "rel_pub": "2026-08-27",
-  "rel_days": 82,
-  "rel_n90": 1,
+  "commit_90d": 66,
+  "commit_7d": 10,
+  "rel_ver": "v2.0.2",
+  "rel_pub": "2026-12-15",
+  "rel_days": 2,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -799,10 +799,10 @@
    "HTML": 0,
    "CMake": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -865,12 +865,12 @@
   }
  },
  "linearis-oss/linearis": {
-  "commit_90d": 17,
+  "commit_90d": 14,
   "commit_7d": 0,
   "rel_ver": "v2026.9.0-next.1",
   "rel_pub": "2026-09-09",
-  "rel_days": 69,
-  "rel_n90": 1,
+  "rel_days": 99,
+  "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
@@ -882,10 +882,10 @@
    "TypeScript": 99,
    "JavaScript": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -991,12 +991,12 @@
   }
  },
  "andreiramani/pgvector_pgsql_windows": {
-  "commit_90d": 3,
+  "commit_90d": 15,
   "commit_7d": 0,
-  "rel_ver": "0.8.6_18",
-  "rel_pub": "2026-07-30",
-  "rel_days": 110,
-  "rel_n90": 1,
+  "rel_ver": "1.0.0",
+  "rel_pub": "2026-12-08",
+  "rel_days": 9,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1005,10 +1005,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

@@ -410,11 +410,11 @@
   }
  },
  "emotixco/claude-skills-founder": {
-  "commit_90d": 48,
-  "commit_7d": 4,
+  "commit_90d": 50,
+  "commit_7d": 2,
   "rel_ver": "v2.4.0",
   "rel_pub": "2026-11-01",
-  "rel_days": 39,
+  "rel_days": 46,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -426,10 +426,10 @@
   "lang": {
    "Shell": 100
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261210",
    "contrib": "20261017",
    "lang": "20261017"
@@ -519,12 +519,12 @@
   }
  },
  "devcxl/mattpocock-skills-zh": {
-  "commit_90d": 36,
-  "commit_7d": 1,
-  "rel_ver": "v1.3.7",
-  "rel_pub": "2026-11-01",
-  "rel_days": 16,
-  "rel_n90": 8,
+  "commit_90d": 65,
+  "commit_7d": 13,
+  "rel_ver": "v1.4.9",
+  "rel_pub": "2026-12-15",
+  "rel_days": 2,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -536,10 +536,10 @@
    "Shell": 69,
    "JavaScript": 31
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -762,12 +762,12 @@
   }
  },
  "HinataYoki/YokiFrame": {
-  "commit_90d": 80,
+  "commit_90d": 53,
   "commit_7d": 0,
   "rel_ver": "v2.1.0",
   "rel_pub": "2026-10-07",
-  "rel_days": 41,
-  "rel_n90": 3,
+  "rel_days": 71,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -782,10 +782,10 @@
    "PowerShell": 0,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -904,12 +904,12 @@
   }
  },
  "YashjitPal/BetterGravity": {
-  "commit_90d": 125,
+  "commit_90d": 37,
   "commit_7d": 0,
   "rel_ver": "v3.0.0",
   "rel_pub": "2026-09-18",
-  "rel_days": 60,
-  "rel_n90": 9,
+  "rel_days": 90,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -924,10 +924,10 @@
    "Python": 4,
    "C#": 4
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

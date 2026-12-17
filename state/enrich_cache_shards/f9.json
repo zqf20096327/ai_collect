@@ -646,10 +646,10 @@
   }
  },
  "elevenlabs/elevenlabs-js": {
-  "commit_90d": 25,
-  "commit_7d": 6,
-  "rel_ver": "v2.79.0",
-  "rel_pub": "2026-11-16",
+  "commit_90d": 41,
+  "commit_7d": 7,
+  "rel_ver": "v2.84.0",
+  "rel_pub": "2026-12-16",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -664,10 +664,10 @@
    "JavaScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -705,9 +705,9 @@
  "eleiton/ollama-intel-arc": {
   "commit_90d": 3,
   "commit_7d": 0,
-  "rel_ver": "3.4.11",
-  "rel_pub": "2026-11-01",
-  "rel_days": 16,
+  "rel_ver": "3.4.12",
+  "rel_pub": "2026-11-28",
+  "rel_days": 19,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -719,10 +719,10 @@
   "lang": {
    "Dockerfile": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -835,12 +835,12 @@
   }
  },
  "stereolabs/zed-unity": {
-  "commit_90d": 13,
-  "commit_7d": 0,
-  "rel_ver": "v5.5.0",
-  "rel_pub": "2026-09-22",
-  "rel_days": 56,
-  "rel_n90": 1,
+  "commit_90d": 7,
+  "commit_7d": 2,
+  "rel_ver": "v5.6.0",
+  "rel_pub": "2026-11-17",
+  "rel_days": 30,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -853,10 +853,10 @@
    "ShaderLab": 6,
    "HLSL": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1026,11 +1026,11 @@
   }
  },
  "snake-aabb-wtf/deepseek-web2api-free": {
-  "commit_90d": 42,
-  "commit_7d": 0,
-  "rel_ver": "v4.1.5",
-  "rel_pub": "2026-10-28",
-  "rel_days": 20,
+  "commit_90d": 53,
+  "commit_7d": 7,
+  "rel_ver": "v4.2.0",
+  "rel_pub": "2026-11-23",
+  "rel_days": 24,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1046,10 +1046,10 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

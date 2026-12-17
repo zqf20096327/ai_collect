@@ -673,13 +673,13 @@
   }
  },
  "pgEdge/pgedge-postgres-mcp": {
-  "commit_7d": 12,
-  "commit_90d": 40,
-  "rel_ver": "v1.2.0-beta1",
-  "rel_pub": "2026-11-11",
-  "rel_days": 6,
+  "commit_7d": 1,
+  "commit_90d": 43,
+  "rel_ver": "v1.2.0",
+  "rel_pub": "2026-12-04",
+  "rel_days": 13,
   "rel_n90": 4,
-  "rel_pre": true,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 5,
   "sec_worst": "high",
@@ -699,10 +699,10 @@
    "Makefile": 0,
    "HTML": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1032,7 +1032,7 @@
  },
  "zzhahn/a_stock_level2_data": {
   "commit_7d": 0,
-  "commit_90d": 9,
+  "commit_90d": 13,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1041,10 +1041,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

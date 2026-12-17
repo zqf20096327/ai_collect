@@ -678,7 +678,7 @@
   "commit_7d": 0,
   "rel_ver": "v3.0.0",
   "rel_pub": "2026-02-19",
-  "rel_days": 271,
+  "rel_days": 301,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -696,10 +696,10 @@
    "HTML": 0,
    "HCL": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -755,8 +755,8 @@
   }
  },
  "sophgo/LLM-TPU": {
-  "commit_90d": 26,
-  "commit_7d": 0,
+  "commit_90d": 27,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -771,10 +771,10 @@
    "Shell": 1,
    "CMake": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -889,11 +889,11 @@
   }
  },
  "patrickfreyer/apple-mail-mcp": {
-  "commit_90d": 104,
-  "commit_7d": 8,
+  "commit_90d": 128,
+  "commit_7d": 0,
   "rel_ver": "v3.3.0",
   "rel_pub": "2026-11-03",
-  "rel_days": 14,
+  "rel_days": 44,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -907,10 +907,10 @@
    "HTML": 5,
    "Shell": 2
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

@@ -872,11 +872,11 @@
   }
  },
  "FujitsuResearch/OneCompression": {
-  "commit_7d": 6,
-  "commit_90d": 112,
-  "rel_ver": "v1.4.2",
-  "rel_pub": "2026-11-12",
-  "rel_days": 5,
+  "commit_7d": 0,
+  "commit_90d": 92,
+  "rel_ver": "v1.5.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 7,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -892,10 +892,10 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1006,11 +1006,11 @@
  },
  "cool-japan/scirs": {
   "commit_7d": 0,
-  "commit_90d": 0,
-  "rel_ver": "v0.6.5",
-  "rel_pub": "2026-07-31",
-  "rel_days": 109,
-  "rel_n90": 0,
+  "commit_90d": 1,
+  "rel_ver": "v0.6.6",
+  "rel_pub": "2026-12-09",
+  "rel_days": 8,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1025,10 +1025,10 @@
    "Shell": 0,
    "Cuda": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1058,12 +1058,12 @@
   }
  },
  "helmholtz-analytics/heat": {
-  "commit_7d": 3,
-  "commit_90d": 112,
-  "rel_ver": "v1.9.0",
-  "rel_pub": "2026-09-24",
-  "rel_days": 54,
-  "rel_n90": 1,
+  "commit_7d": 12,
+  "commit_90d": 87,
+  "rel_ver": "v1.9.1",
+  "rel_pub": "2026-12-16",
+  "rel_days": 1,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1077,10 +1077,10 @@
    "Jupyter Notebook": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

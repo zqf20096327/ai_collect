@@ -583,12 +583,12 @@
   }
  },
  "materialyzeai/maml": {
-  "commit_7d": 8,
-  "commit_90d": 29,
-  "rel_ver": "v2026.11.12",
-  "rel_pub": "2026-11-12",
-  "rel_days": 5,
-  "rel_n90": 1,
+  "commit_7d": 0,
+  "commit_90d": 34,
+  "rel_ver": "v2026.11.17",
+  "rel_pub": "2026-11-17",
+  "rel_days": 30,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -602,10 +602,10 @@
    "Inform 7": 3,
    "Makefile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -622,10 +622,10 @@
   "sec_ids": [],
   "contrib_n": 5,
   "lang": {},
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -659,10 +659,10 @@
   }
  },
  "ModelEngine-Group/unified-cache-management": {
-  "commit_7d": 13,
-  "commit_90d": 164,
-  "rel_ver": "nightly/v0.10.0-20261117-1",
-  "rel_pub": "2026-11-17",
+  "commit_7d": 18,
+  "commit_90d": 179,
+  "rel_ver": "nightly/develop-20261217",
+  "rel_pub": "2026-12-17",
   "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": true,
@@ -679,10 +679,10 @@
    "Shell": 1,
    "Cuda": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

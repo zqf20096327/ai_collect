@@ -651,11 +651,11 @@
   }
  },
  "xr843/fojin": {
-  "commit_7d": 17,
-  "commit_90d": 191,
+  "commit_7d": 1,
+  "commit_90d": 347,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-03-23",
-  "rel_days": 239,
+  "rel_days": 269,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -671,10 +671,10 @@
    "Shell": 1,
    "HTML": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -825,10 +825,10 @@
  },
  "a-Fig/Accordion": {
   "commit_7d": 0,
-  "commit_90d": 24,
+  "commit_90d": 1,
   "rel_ver": "0.1",
   "rel_pub": "2026-07-25",
-  "rel_days": 115,
+  "rel_days": 145,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -844,10 +844,10 @@
    "Python": 1,
    "Rust": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -877,11 +877,11 @@
   }
  },
  "btsouth/toolport": {
-  "commit_7d": 80,
-  "commit_90d": 891,
-  "rel_ver": "v2.3.7",
-  "rel_pub": "2026-11-16",
-  "rel_days": 1,
+  "commit_7d": 11,
+  "commit_90d": 710,
+  "rel_ver": "v2.4.8",
+  "rel_pub": "2026-12-11",
+  "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -897,10 +897,10 @@
    "Shell": 1,
    "PowerShell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1039,11 +1039,11 @@
   }
  },
  "SnowLeopard-Elysia/SnowLeopard-Vision": {
-  "commit_7d": 0,
-  "commit_90d": 20,
-  "rel_ver": "V2.4",
-  "rel_pub": "2026-10-21",
-  "rel_days": 27,
+  "commit_7d": 1,
+  "commit_90d": 13,
+  "rel_ver": "V2.6",
+  "rel_pub": "2026-12-12",
+  "rel_days": 5,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -1055,10 +1055,10 @@
   "lang": {
    "HTML": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

@@ -749,8 +749,8 @@
   }
  },
  "notque/vexjoy-agent": {
-  "commit_7d": 44,
-  "commit_90d": 462,
+  "commit_7d": 35,
+  "commit_90d": 617,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -765,10 +765,10 @@
    "Shell": 1,
    "CSS": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -824,11 +824,11 @@
   }
  },
  "7df-lab/devo": {
-  "commit_7d": 331,
-  "commit_90d": 577,
-  "rel_ver": "v0.2.22",
-  "rel_pub": "2026-11-13",
-  "rel_days": 4,
+  "commit_7d": 0,
+  "commit_90d": 552,
+  "rel_ver": "v0.2.25",
+  "rel_pub": "2026-11-24",
+  "rel_days": 23,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -844,18 +844,18 @@
    "MDX": 2,
    "JavaScript": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "helloianneo/obsidian-ai-second-brain": {
-  "commit_7d": 0,
-  "commit_90d": 1,
+  "commit_7d": 1,
+  "commit_90d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -864,10 +864,10 @@
   "sec_ids": [],
   "contrib_n": 0,
   "lang": {},
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -924,11 +924,11 @@
   }
  },
  "acryldev/acryl": {
-  "commit_7d": 98,
-  "commit_90d": 1920,
-  "rel_ver": "v0.2.7",
-  "rel_pub": "2026-11-12",
-  "rel_days": 5,
+  "commit_7d": 238,
+  "commit_90d": 3367,
+  "rel_ver": "acryl-v0.4.3",
+  "rel_pub": "2026-12-15",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -944,21 +944,21 @@
    "Shell": 1,
    "CSS": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "Gurobi/gurobi-machinelearning": {
-  "commit_7d": 18,
-  "commit_90d": 42,
+  "commit_7d": 0,
+  "commit_90d": 44,
   "rel_ver": "v1.7.0",
   "rel_pub": "2026-07-28",
-  "rel_days": 112,
+  "rel_days": 142,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -972,10 +972,10 @@
    "Jupyter Notebook": 28,
    "Makefile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

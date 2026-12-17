@@ -756,10 +756,10 @@
   }
  },
  "liliang-cn/cortexdb": {
-  "commit_90d": 595,
-  "commit_7d": 45,
-  "rel_ver": "v2.154.6",
-  "rel_pub": "2026-11-16",
+  "commit_90d": 521,
+  "commit_7d": 25,
+  "rel_ver": "v2.185.0",
+  "rel_pub": "2026-12-16",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -776,10 +776,10 @@
    "Python": 1,
    "TypeScript": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -963,7 +963,7 @@
   }
  },
  "simple-agent-lab/RSIHub": {
-  "commit_90d": 93,
+  "commit_90d": 7,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -979,10 +979,10 @@
    "Shell": 1,
    "HTML": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5469,8 +5469,8 @@
   }
  },
  "dbeaver/cloudbeaver": {
-  "commit_90d": 274,
-  "commit_7d": 14,
+  "commit_90d": 285,
+  "commit_7d": 29,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 5,
@@ -5491,10 +5491,10 @@
    "JavaScript": 1,
    "MDX": 0
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"

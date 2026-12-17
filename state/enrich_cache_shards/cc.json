@@ -710,10 +710,10 @@
  },
  "ngageoint/hootenanny": {
   "commit_7d": 0,
-  "commit_90d": 11,
+  "commit_90d": 8,
   "rel_ver": "v0.2.87",
   "rel_pub": "2025-10-03",
-  "rel_days": 410,
+  "rel_days": 440,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -729,10 +729,10 @@
    "Shell": 1,
    "Python": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -851,12 +851,12 @@
   }
  },
  "billy-enrizky/openbrowser-ai": {
-  "commit_7d": 42,
-  "commit_90d": 86,
-  "rel_ver": "v0.1.56",
-  "rel_pub": "2026-11-16",
+  "commit_7d": 512,
+  "commit_90d": 1763,
+  "rel_ver": "v0.1.203",
+  "rel_pub": "2026-12-16",
   "rel_days": 1,
-  "rel_n90": 6,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -871,10 +871,10 @@
    "Shell": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -882,7 +882,7 @@
  },
  "chrisvdweth/selene": {
   "commit_7d": 0,
-  "commit_90d": 56,
+  "commit_90d": 49,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -894,10 +894,10 @@
    "Jupyter Notebook": 100,
    "Python": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1035,11 +1035,11 @@
   }
  },
  "MiniMax-AI/OpenAgentCore": {
-  "commit_7d": 10,
-  "commit_90d": 1069,
-  "rel_ver": "v0.0.14",
-  "rel_pub": "2026-11-07",
-  "rel_days": 10,
+  "commit_7d": 33,
+  "commit_90d": 1107,
+  "rel_ver": "v0.14.0",
+  "rel_pub": "2026-12-16",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1055,22 +1055,22 @@
    "JavaScript": 3,
    "CSS": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "habit-hooks/habit-hooks": {
-  "commit_7d": 5,
-  "commit_90d": 170,
+  "commit_7d": 0,
+  "commit_90d": 71,
   "rel_ver": "v1.5.0",
   "rel_pub": "2026-09-05",
-  "rel_days": 73,
-  "rel_n90": 7,
+  "rel_days": 103,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -1087,10 +1087,10 @@
    "jq": 1,
    "Ruby": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1313,9 +1313,9 @@
   }
  },
  "Tencent-Hunyuan/Hyra-results": {
-  "commit_7d": 2,
-  "commit_90d": 22,
-  "rel_ver": "hypde-weights",
+  "commit_7d": 0,
+  "commit_90d": 40,
+  "rel_ver": "hym140-hy4-trajectories",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -1329,17 +1329,17 @@
    "C++": 9,
    "Shell": 2
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   },
-  "rel_pub": "2026-11-05",
-  "rel_days": 12,
-  "rel_n90": 3,
+  "rel_pub": "2026-12-02",
+  "rel_days": 15,
+  "rel_n90": 5,
   "rel_pre": false
  },
  "visresearch/WordAgent": {
@@ -1373,8 +1373,8 @@
   }
  },
  "Wind-Alice/AliceMarket": {
-  "commit_7d": 0,
-  "commit_90d": 11,
+  "commit_7d": 1,
+  "commit_90d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1386,10 +1386,10 @@
    "Python": 74,
    "JavaScript": 26
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

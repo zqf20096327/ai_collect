@@ -63,11 +63,11 @@
   }
  },
  "google-deepmind/gemma": {
-  "commit_7d": 0,
-  "commit_90d": 12,
+  "commit_7d": 4,
+  "commit_90d": 14,
   "rel_ver": "v4.0.1",
   "rel_pub": "2026-05-20",
-  "rel_days": 204,
+  "rel_days": 211,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -81,10 +81,10 @@
    "Jupyter Notebook": 32,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -506,7 +506,7 @@
   "commit_90d": 0,
   "rel_ver": "v0.8.3",
   "rel_pub": "2026-05-29",
-  "rel_days": 172,
+  "rel_days": 202,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -518,10 +518,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -551,7 +551,7 @@
  },
  "BoxcarsAI/boxcars": {
   "commit_7d": 0,
-  "commit_90d": 6,
+  "commit_90d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -564,10 +564,10 @@
    "Jupyter Notebook": 11,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -600,7 +600,7 @@
  },
  "fastmachinelearning/hls4ml-tutorial": {
   "commit_7d": 0,
-  "commit_90d": 4,
+  "commit_90d": 6,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -612,10 +612,10 @@
    "Jupyter Notebook": 99,
    "Python": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -702,11 +702,11 @@
   }
  },
  "nicosuave/memex": {
-  "commit_7d": 0,
-  "commit_90d": 221,
-  "rel_ver": "v0.34.0",
-  "rel_pub": "2026-11-10",
-  "rel_days": 7,
+  "commit_7d": 10,
+  "commit_90d": 118,
+  "rel_ver": "v0.40.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -722,10 +722,10 @@
    "QML": 2,
    "Shell": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -755,11 +755,11 @@
   }
  },
  "MIO-456/Lumi_Nox": {
-  "commit_7d": 12,
-  "commit_90d": 12,
+  "commit_7d": 1,
+  "commit_90d": 15,
   "rel_ver": "v0.6.0",
   "rel_pub": "2026-07-21",
-  "rel_days": 119,
+  "rel_days": 149,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -774,10 +774,10 @@
    "Lua": 5,
    "HTML": 2
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -841,11 +841,11 @@
   }
  },
  "Deno2026/comfyui-deno-custom-nodes": {
-  "commit_7d": 1,
-  "commit_90d": 77,
-  "rel_ver": "v0.7.128",
-  "rel_pub": "2026-11-12",
-  "rel_days": 5,
+  "commit_7d": 0,
+  "commit_90d": 53,
+  "rel_ver": "v0.7.134",
+  "rel_pub": "2026-12-02",
+  "rel_days": 15,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -860,10 +860,10 @@
    "Batchfile": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

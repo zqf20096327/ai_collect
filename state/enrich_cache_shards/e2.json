@@ -233,11 +233,11 @@
   }
  },
  "argmaxinc/argmax-oss-swift": {
-  "commit_90d": 18,
-  "commit_7d": 4,
+  "commit_90d": 28,
+  "commit_7d": 10,
   "rel_ver": "v1.1.1",
   "rel_pub": "2026-10-08",
-  "rel_days": 63,
+  "rel_days": 70,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -252,10 +252,10 @@
    "Python": 1,
    "Makefile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -733,11 +733,11 @@
   }
  },
  "runpod-workers/worker-vllm": {
-  "commit_90d": 102,
-  "commit_7d": 12,
-  "rel_ver": "v2.31.0",
-  "rel_pub": "2026-11-16",
-  "rel_days": 1,
+  "commit_90d": 103,
+  "commit_7d": 3,
+  "rel_ver": "v2.33.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 7,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -751,10 +751,10 @@
    "Dockerfile": 2,
    "HCL": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -897,11 +897,11 @@
   }
  },
  "javifalces/HFTFramework": {
-  "commit_90d": 112,
-  "commit_7d": 8,
+  "commit_90d": 83,
+  "commit_7d": 14,
   "rel_ver": "V0",
   "rel_pub": "2022-07-16",
-  "rel_days": 1585,
+  "rel_days": 1615,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -917,10 +917,10 @@
    "Python": 3,
    "MQL4": 3
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -953,11 +953,11 @@
   }
  },
  "musnows/scriverse": {
-  "commit_90d": 996,
-  "commit_7d": 0,
-  "rel_ver": "v1.2.2",
-  "rel_pub": "2026-10-17",
-  "rel_days": 31,
+  "commit_90d": 213,
+  "commit_7d": 10,
+  "rel_ver": "v1.2.3",
+  "rel_pub": "2026-12-15",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -973,10 +973,10 @@
    "HTML": 2,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1185,8 +1185,8 @@
   }
  },
  "graph-robots/graph-as-policy": {
-  "commit_90d": 20,
-  "commit_7d": 1,
+  "commit_90d": 4,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1201,10 +1201,10 @@
    "JavaScript": 0,
    "HTML": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

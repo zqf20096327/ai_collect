@@ -750,11 +750,11 @@
   }
  },
  "wuwangzhang1216/abliterix": {
-  "commit_90d": 95,
+  "commit_90d": 84,
   "commit_7d": 0,
   "rel_ver": "v1.12.2",
   "rel_pub": "2026-08-06",
-  "rel_days": 103,
+  "rel_days": 133,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -767,10 +767,10 @@
    "Python": 94,
    "Shell": 6
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -778,10 +778,10 @@
  },
  "agenticmail/agenticmail": {
   "commit_90d": 14,
-  "commit_7d": 13,
+  "commit_7d": 0,
   "rel_ver": "agenticmail-cli-v0.9.110",
   "rel_pub": "2026-11-13",
-  "rel_days": 4,
+  "rel_days": 34,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -802,10 +802,10 @@
    "TeX": 1,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

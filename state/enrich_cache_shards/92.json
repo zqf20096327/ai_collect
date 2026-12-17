@@ -34,7 +34,7 @@
   "commit_90d": 10,
   "rel_ver": "release_23_tag",
   "rel_pub": "2025-09-02",
-  "rel_days": 464,
+  "rel_days": 471,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -50,10 +50,10 @@
    "ShaderLab": 0,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -741,11 +741,11 @@
    "HTML": 0,
    "Shell": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261217",
   "dim_ts": {
    "commit": "20261128",
    "release": "20261128",
-   "security": "20261117",
+   "security": "20261217",
    "contrib": "20261018",
    "lang": "20261018"
   }
@@ -781,11 +781,11 @@
  },
  "GRAAL-Research/deepparse": {
   "commit_7d": 0,
-  "commit_90d": 40,
+  "commit_90d": 32,
   "rel_ver": "1.0.0",
   "rel_pub": "2026-11-02",
-  "rel_days": 15,
-  "rel_n90": 2,
+  "rel_days": 45,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -798,22 +798,22 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "DevDock-AI/claude-unlimited": {
-  "commit_7d": 6,
-  "commit_90d": 121,
-  "rel_ver": "v1.6.0",
-  "rel_pub": "2026-11-12",
-  "rel_days": 5,
-  "rel_n90": 12,
+  "commit_7d": 0,
+  "commit_90d": 61,
+  "rel_ver": "v1.7.0",
+  "rel_pub": "2026-12-01",
+  "rel_days": 16,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -828,10 +828,10 @@
    "HTML": 9,
    "PowerShell": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -864,12 +864,12 @@
   }
  },
  "XimilalaXiang/DeLive": {
-  "commit_7d": 0,
-  "commit_90d": 42,
-  "rel_ver": "v2.3.0-beta.2",
-  "rel_pub": "2026-09-21",
-  "rel_days": 57,
-  "rel_n90": 2,
+  "commit_7d": 143,
+  "commit_90d": 182,
+  "rel_ver": "v2.4.0-beta.4",
+  "rel_pub": "2026-12-16",
+  "rel_days": 1,
+  "rel_n90": 8,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
@@ -883,10 +883,10 @@
    "JavaScript": 2,
    "CSS": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

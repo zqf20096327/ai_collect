@@ -60,13 +60,13 @@
   }
  },
  "bitsandbytes-foundation/bitsandbytes": {
-  "commit_90d": 30,
-  "commit_7d": 6,
-  "rel_ver": "continuous-release_main",
-  "rel_pub": "2026-12-08",
-  "rel_days": 2,
-  "rel_n90": 1,
-  "rel_pre": true,
+  "commit_90d": 37,
+  "commit_7d": 7,
+  "rel_ver": "0.51.0",
+  "rel_pub": "2026-12-11",
+  "rel_days": 6,
+  "rel_n90": 2,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -80,10 +80,10 @@
    "CMake": 2,
    "C": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -642,11 +642,11 @@
   }
  },
  "qdrant/rust-client": {
-  "commit_90d": 15,
+  "commit_90d": 14,
   "commit_7d": 0,
   "rel_ver": "v1.20.0",
   "rel_pub": "2026-10-22",
-  "rel_days": 26,
+  "rel_days": 56,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -659,17 +659,17 @@
    "Rust": 100,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "kimtth/azure-openai-llm-notes": {
-  "commit_90d": 11,
+  "commit_90d": 14,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -681,10 +681,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -717,11 +717,11 @@
   }
  },
  "zillionare/zillionare": {
-  "commit_90d": 256,
-  "commit_7d": 30,
+  "commit_90d": 270,
+  "commit_7d": 0,
   "rel_ver": "v1.0.0",
   "rel_pub": "2021-04-25",
-  "rel_days": 2032,
+  "rel_days": 2062,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -736,10 +736,10 @@
    "Go Template": 11,
    "Shell": 3
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -795,11 +795,11 @@
   }
  },
  "niki914/zafiro": {
-  "commit_90d": 758,
-  "commit_7d": 82,
-  "rel_ver": "v19-1.11.0",
-  "rel_pub": "2026-11-15",
-  "rel_days": 2,
+  "commit_90d": 681,
+  "commit_7d": 55,
+  "rel_ver": "v22-2.2.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -815,10 +815,10 @@
    "Shell": 0,
    "AIDL": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -916,10 +916,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

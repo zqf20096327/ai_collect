@@ -531,10 +531,10 @@
   }
  },
  "openai/openai-ruby": {
-  "commit_90d": 526,
-  "commit_7d": 11,
-  "rel_ver": "v0.125.0",
-  "rel_pub": "2026-11-16",
+  "commit_90d": 460,
+  "commit_7d": 80,
+  "rel_ver": "v1.15.0",
+  "rel_pub": "2026-12-16",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -550,10 +550,10 @@
    "JavaScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -604,11 +604,11 @@
   }
  },
  "microsoft/RAMPART": {
-  "commit_90d": 68,
-  "commit_7d": 0,
+  "commit_90d": 50,
+  "commit_7d": 1,
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-05-20",
-  "rel_days": 181,
+  "rel_days": 211,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -621,10 +621,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -654,11 +654,11 @@
   }
  },
  "Eppie-io/Eppie-App": {
-  "commit_90d": 55,
-  "commit_7d": 5,
+  "commit_90d": 57,
+  "commit_7d": 2,
   "rel_ver": "v1.2.34-preview",
   "rel_pub": "2026-10-13",
-  "rel_days": 35,
+  "rel_days": 65,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -672,10 +672,10 @@
    "CSS": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -706,12 +706,12 @@
   }
  },
  "Codename-11/hermes-relay": {
-  "commit_90d": 813,
+  "commit_90d": 237,
   "commit_7d": 0,
   "rel_ver": "server-v1.13.1",
   "rel_pub": "2026-10-20",
-  "rel_days": 28,
-  "rel_n90": 12,
+  "rel_days": 58,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -726,10 +726,10 @@
    "JavaScript": 2,
    "CSS": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -822,7 +822,7 @@
   }
  },
  "InternScience/ResearchClawBench": {
-  "commit_90d": 18,
+  "commit_90d": 12,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -838,18 +838,18 @@
    "TeX": 9,
    "HTML": 9
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "huggingface/open_asr_leaderboard": {
-  "commit_90d": 97,
-  "commit_7d": 9,
+  "commit_90d": 91,
+  "commit_7d": 16,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -862,10 +862,10 @@
    "Shell": 36,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -894,11 +894,11 @@
   }
  },
  "mfmezger/conversational-agent-langchain": {
-  "commit_90d": 11,
+  "commit_90d": 6,
   "commit_7d": 0,
   "rel_ver": "4.0.0",
   "rel_pub": "2025-11-30",
-  "rel_days": 352,
+  "rel_days": 382,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -914,10 +914,10 @@
    "Bru": 1,
    "Dockerfile": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

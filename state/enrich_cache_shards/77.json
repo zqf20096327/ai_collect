@@ -723,8 +723,8 @@
   }
  },
  "Kotlin/Kotlin-AI-Examples": {
-  "commit_90d": 19,
-  "commit_7d": 0,
+  "commit_90d": 27,
+  "commit_7d": 5,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -739,10 +739,10 @@
    "Shell": 0,
    "Smalltalk": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -802,8 +802,8 @@
   }
  },
  "modelpack/model-spec": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 7,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -815,10 +815,10 @@
    "Go": 100,
    "Makefile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -882,11 +882,11 @@
   }
  },
  "Yamz-Labs/kyojin": {
-  "commit_90d": 793,
-  "commit_7d": 42,
-  "rel_ver": "v1.8.26",
-  "rel_pub": "2026-11-16",
-  "rel_days": 1,
+  "commit_90d": 1065,
+  "commit_7d": 0,
+  "rel_ver": "v1.9.3",
+  "rel_pub": "2026-11-21",
+  "rel_days": 26,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -902,10 +902,10 @@
    "Shell": 1,
    "HIP": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

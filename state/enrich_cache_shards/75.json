@@ -466,10 +466,10 @@
  },
  "AaronGIG/pdf2zh-desktop": {
   "commit_7d": 0,
-  "commit_90d": 47,
-  "rel_ver": "v2.3.42",
-  "rel_pub": "2026-10-28",
-  "rel_days": 20,
+  "commit_90d": 23,
+  "rel_ver": "v2.3.43",
+  "rel_pub": "2026-11-26",
+  "rel_days": 21,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -485,10 +485,10 @@
    "SIP": 2,
    "Cython": 2
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -526,7 +526,7 @@
   "commit_90d": 7,
   "rel_ver": "v16.4.test1",
   "rel_pub": "2026-10-30",
-  "rel_days": 18,
+  "rel_days": 48,
   "rel_n90": 2,
   "rel_pre": true,
   "rel_none": false,
@@ -541,21 +541,21 @@
    "CMake": 2,
    "C": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "huabeitech/agent-desk": {
-  "commit_7d": 2,
-  "commit_90d": 222,
+  "commit_7d": 3,
+  "commit_90d": 28,
   "rel_ver": "v1.6.3",
   "rel_pub": "2026-07-30",
-  "rel_days": 110,
+  "rel_days": 140,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -571,21 +571,21 @@
    "CSS": 1,
    "Less": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "pyg-team/pyg-lib": {
-  "commit_7d": 0,
+  "commit_7d": 4,
   "commit_90d": 16,
-  "rel_ver": "0.9.0",
-  "rel_pub": "2026-09-04",
-  "rel_days": 74,
+  "rel_ver": "0.10.0",
+  "rel_pub": "2026-12-04",
+  "rel_days": 13,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -601,10 +601,10 @@
    "CMake": 1,
    "C": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -817,11 +817,11 @@
   }
  },
  "shuishuipingan/qoder2api-hub": {
-  "commit_7d": 15,
-  "commit_90d": 247,
-  "rel_ver": "v1.9.10",
-  "rel_pub": "2026-11-16",
-  "rel_days": 1,
+  "commit_7d": 3,
+  "commit_90d": 304,
+  "rel_ver": "v1.10.8",
+  "rel_pub": "2026-12-14",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -837,10 +837,10 @@
    "Shell": 1,
    "Batchfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

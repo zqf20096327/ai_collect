@@ -372,11 +372,11 @@
   }
  },
  "abhinavxd/libredesk": {
-  "commit_90d": 606,
-  "commit_7d": 19,
+  "commit_90d": 618,
+  "commit_7d": 59,
   "rel_ver": "v2.10.0",
   "rel_pub": "2026-12-02",
-  "rel_days": 8,
+  "rel_days": 15,
   "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
@@ -395,10 +395,10 @@
    "HTML": 1,
    "CSS": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -848,8 +848,8 @@
   }
  },
  "Beliavsky/Fortran-code-on-GitHub": {
-  "commit_90d": 33,
-  "commit_7d": 12,
+  "commit_90d": 119,
+  "commit_7d": 38,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -858,10 +858,10 @@
   "sec_ids": [],
   "contrib_n": 7,
   "lang": {},
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -973,11 +973,11 @@
   }
  },
  "alibaba/tair-kvcache": {
-  "commit_90d": 98,
-  "commit_7d": 12,
+  "commit_90d": 131,
+  "commit_7d": 33,
   "rel_ver": "__binary-dependency-0.0.2",
   "rel_pub": "2026-02-12",
-  "rel_days": 278,
+  "rel_days": 308,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -993,17 +993,17 @@
    "Java": 1,
    "Shell": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "dataforseo/mcp-server-typescript": {
-  "commit_90d": 10,
+  "commit_90d": 11,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -1017,18 +1017,18 @@
    "JavaScript": 1,
    "Dockerfile": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "hanishrao/collective-ai-tools": {
-  "commit_90d": 481,
-  "commit_7d": 83,
+  "commit_90d": 721,
+  "commit_7d": 62,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1042,10 +1042,10 @@
    "CSS": 2,
    "HTML": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1074,11 +1074,11 @@
   }
  },
  "SyntheticAutonomicMind/CLIO": {
-  "commit_90d": 464,
-  "commit_7d": 75,
-  "rel_ver": "20261117.1",
-  "rel_pub": "2026-11-17",
-  "rel_days": 0,
+  "commit_90d": 311,
+  "commit_7d": 2,
+  "rel_ver": "20261215.1",
+  "rel_pub": "2026-12-15",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1094,10 +1094,10 @@
    "Dockerfile": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

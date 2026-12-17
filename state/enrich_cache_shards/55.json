@@ -505,11 +505,11 @@
   }
  },
  "lucidrains/rectified-flow-pytorch": {
-  "commit_90d": 14,
-  "commit_7d": 0,
+  "commit_90d": 22,
+  "commit_7d": 1,
   "rel_ver": "0.6.6",
   "rel_pub": "2026-01-28",
-  "rel_days": 293,
+  "rel_days": 323,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -521,10 +521,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -681,11 +681,11 @@
   }
  },
  "opensec-git/Pi-Bolt": {
-  "commit_90d": 3318,
-  "commit_7d": 70,
-  "rel_ver": "bolt-v1.2.1",
-  "rel_pub": "2026-11-11",
-  "rel_days": 6,
+  "commit_90d": 7721,
+  "commit_7d": 419,
+  "rel_ver": "bolt-v1.4.9",
+  "rel_pub": "2026-12-13",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -701,10 +701,10 @@
    "HTML": 2,
    "Shell": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -862,12 +862,12 @@
   }
  },
  "AnkleBreaker-Studio/unity-mcp-plugin": {
-  "commit_90d": 75,
+  "commit_90d": 77,
   "commit_7d": 0,
-  "rel_ver": "v2.41.4",
-  "rel_pub": "2026-10-09",
-  "rel_days": 39,
-  "rel_n90": 8,
+  "rel_ver": "v2.41.5",
+  "rel_pub": "2026-11-21",
+  "rel_days": 26,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -880,10 +880,10 @@
    "PowerShell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

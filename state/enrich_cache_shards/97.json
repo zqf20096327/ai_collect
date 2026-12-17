@@ -376,7 +376,7 @@
  },
  "CopilotKit/OpenIntelligentUI": {
   "commit_90d": 29,
-  "commit_7d": 3,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -391,10 +391,10 @@
    "Dockerfile": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -664,11 +664,11 @@
   }
  },
  "usemoss/moss": {
-  "commit_90d": 47,
+  "commit_90d": 48,
   "commit_7d": 3,
-  "rel_ver": "v0.17.0",
-  "rel_pub": "2026-11-23",
-  "rel_days": 17,
+  "rel_ver": "v0.18.0",
+  "rel_pub": "2026-12-11",
+  "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -684,10 +684,10 @@
    "Elixir": 5,
    "Go": 4
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261126",
    "contrib": "20261017",
    "lang": "20261017"
@@ -858,8 +858,8 @@
   }
  },
  "pingan8787/awesome-ai-tools": {
-  "commit_90d": 7,
-  "commit_7d": 0,
+  "commit_90d": 98,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -868,10 +868,10 @@
   "sec_ids": [],
   "contrib_n": 39,
   "lang": {},
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -908,8 +908,8 @@
   }
  },
  "rwjdk/agent-framework-samples": {
-  "commit_90d": 44,
-  "commit_7d": 3,
+  "commit_90d": 43,
+  "commit_7d": 4,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -923,10 +923,10 @@
    "CSS": 3,
    "Python": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1076,7 +1076,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.10.10",
   "rel_pub": "2025-10-19",
-  "rel_days": 394,
+  "rel_days": 424,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1090,10 +1090,10 @@
    "Makefile": 9,
    "Dockerfile": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1284,11 +1284,11 @@
   }
  },
  "sitor-ai/frametell": {
-  "commit_90d": 372,
+  "commit_90d": 378,
   "commit_7d": 0,
   "rel_ver": "v0.7.4",
   "rel_pub": "2026-10-29",
-  "rel_days": 19,
+  "rel_days": 49,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1304,10 +1304,10 @@
    "HTML": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

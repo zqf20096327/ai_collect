@@ -932,7 +932,7 @@
   }
  },
  "friedrichor/Awesome-Multimodal-Papers": {
-  "commit_90d": 5,
+  "commit_90d": 7,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -942,17 +942,17 @@
   "sec_ids": [],
   "contrib_n": 4,
   "lang": {},
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "supermemoryai/memorybench": {
-  "commit_90d": 8,
+  "commit_90d": 50,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -966,10 +966,10 @@
    "CSS": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

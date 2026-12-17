@@ -108,10 +108,10 @@
   }
  },
  "Sylinko/Everywhere": {
-  "commit_7d": 75,
-  "commit_90d": 406,
-  "rel_ver": "v1.0.0-canary.20261208.36",
-  "rel_pub": "2026-12-08",
+  "commit_7d": 41,
+  "commit_90d": 438,
+  "rel_ver": "v1.0.0-canary.20261215.41",
+  "rel_pub": "2026-12-15",
   "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": true,
@@ -130,10 +130,10 @@
    "Python": 0,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -810,7 +810,7 @@
   "commit_90d": 11,
   "rel_ver": "v0.9.5",
   "rel_pub": "2024-07-18",
-  "rel_days": 852,
+  "rel_days": 882,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -822,10 +822,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -860,9 +860,9 @@
  "Project-AgML/AgML": {
   "commit_7d": 0,
   "commit_90d": 12,
-  "rel_ver": "v0.8.2",
-  "rel_pub": "2026-10-20",
-  "rel_days": 28,
+  "rel_ver": "v0.8.3",
+  "rel_pub": "2026-11-24",
+  "rel_days": 23,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -878,10 +878,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -948,7 +948,7 @@
   "commit_90d": 0,
   "rel_ver": "2.1.1-preview.2025-2008-201",
   "rel_pub": "2025-08-20",
-  "rel_days": 454,
+  "rel_days": 484,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -964,10 +964,10 @@
    "Astro": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -975,10 +975,10 @@
  },
  "jolibrain/joliGEN": {
   "commit_7d": 0,
-  "commit_90d": 25,
+  "commit_90d": 40,
   "rel_ver": "v5.0.0",
   "rel_pub": "2026-10-27",
-  "rel_days": 21,
+  "rel_days": 51,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -993,22 +993,22 @@
    "Shell": 1,
    "C++": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "raketenkater/ggrun": {
-  "commit_7d": 2,
-  "commit_90d": 508,
+  "commit_7d": 31,
+  "commit_90d": 875,
   "rel_ver": "v3.2.13",
   "rel_pub": "2026-10-29",
-  "rel_days": 19,
-  "rel_n90": 6,
+  "rel_days": 49,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1023,22 +1023,22 @@
    "PowerShell": 1,
    "C": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "vegidio/open-photo-ai": {
-  "commit_7d": 2,
-  "commit_90d": 139,
-  "rel_ver": "26.11.0",
-  "rel_pub": "2026-11-01",
-  "rel_days": 16,
-  "rel_n90": 12,
+  "commit_7d": 0,
+  "commit_90d": 134,
+  "rel_ver": "26.12.1",
+  "rel_pub": "2026-12-07",
+  "rel_days": 10,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1053,10 +1053,10 @@
    "Just": 0,
    "HTML": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

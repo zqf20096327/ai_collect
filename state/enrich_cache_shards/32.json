@@ -114,12 +114,12 @@
   }
  },
  "clearml/clearml": {
-  "commit_7d": 2,
-  "commit_90d": 39,
-  "rel_ver": "v2.4.0",
-  "rel_pub": "2026-12-08",
-  "rel_days": 2,
-  "rel_n90": 3,
+  "commit_7d": 9,
+  "commit_90d": 49,
+  "rel_ver": "v2.4.2",
+  "rel_pub": "2026-12-13",
+  "rel_days": 4,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -130,10 +130,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -657,8 +657,8 @@
   }
  },
  "Mintplex-Labs/anythingllm-docs": {
-  "commit_7d": 2,
-  "commit_90d": 36,
+  "commit_7d": 4,
+  "commit_90d": 23,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -672,21 +672,21 @@
    "JavaScript": 1,
    "CSS": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "agentmorris/MegaDetector": {
-  "commit_7d": 1,
-  "commit_90d": 118,
+  "commit_7d": 12,
+  "commit_90d": 119,
   "rel_ver": "v1000.0",
   "rel_pub": "2025-07-23",
-  "rel_days": 482,
+  "rel_days": 512,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -702,10 +702,10 @@
    "Shell": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -760,8 +760,8 @@
   }
  },
  "acvnace/awesome-vibe-coding-resources": {
-  "commit_7d": 1,
-  "commit_90d": 363,
+  "commit_7d": 5,
+  "commit_90d": 422,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -770,10 +770,10 @@
   "sec_ids": [],
   "contrib_n": 117,
   "lang": {},
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -829,11 +829,11 @@
  },
  "smaramwbc/statewave": {
   "commit_7d": 0,
-  "commit_90d": 116,
+  "commit_90d": 64,
   "rel_ver": "v1.5.0",
   "rel_pub": "2026-08-30",
-  "rel_days": 79,
-  "rel_n90": 1,
+  "rel_days": 109,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -848,10 +848,10 @@
    "Dockerfile": 0,
    "Mako": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -888,11 +888,11 @@
   }
  },
  "ANDRETRIPOL/OpenGhost": {
-  "commit_7d": 3,
-  "commit_90d": 133,
-  "rel_ver": "v1.5.5",
-  "rel_pub": "2026-11-13",
-  "rel_days": 4,
+  "commit_7d": 1,
+  "commit_90d": 150,
+  "rel_ver": "v1.6.1",
+  "rel_pub": "2026-12-09",
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -906,10 +906,10 @@
    "CSS": 15,
    "HTML": 4
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

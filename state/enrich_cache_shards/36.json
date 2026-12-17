@@ -647,11 +647,11 @@
   }
  },
  "mrwogu/promptscript": {
-  "commit_7d": 3,
-  "commit_90d": 446,
+  "commit_7d": 1,
+  "commit_90d": 412,
   "rel_ver": "v1.29.1",
   "rel_pub": "2026-11-04",
-  "rel_days": 13,
+  "rel_days": 43,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -667,10 +667,10 @@
    "CSS": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -681,7 +681,7 @@
   "commit_90d": 0,
   "rel_ver": "v0.22.0-beta.2",
   "rel_pub": "2026-04-14",
-  "rel_days": 217,
+  "rel_days": 247,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -697,10 +697,10 @@
    "Shell": 0,
    "HTML": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -731,7 +731,7 @@
  },
  "AspirinCode/awesome-AI4MolConformation-MD": {
   "commit_7d": 9,
-  "commit_90d": 116,
+  "commit_90d": 129,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -740,10 +740,10 @@
   "sec_ids": [],
   "contrib_n": 4,
   "lang": {},
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -845,8 +845,8 @@
   }
  },
  "langfuse/langfuse-docs": {
-  "commit_7d": 111,
-  "commit_90d": 972,
+  "commit_7d": 98,
+  "commit_90d": 1035,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -861,10 +861,10 @@
    "JavaScript": 3,
    "CSS": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -899,12 +899,12 @@
   }
  },
  "Exploit-Garbage/0day-Rubbish": {
-  "commit_7d": 1,
-  "commit_90d": 19,
-  "rel_ver": "batch-17-2026-11",
-  "rel_pub": "2026-11-10",
-  "rel_days": 7,
-  "rel_n90": 11,
+  "commit_7d": 0,
+  "commit_90d": 16,
+  "rel_ver": "batch-20-2026-12",
+  "rel_pub": "2026-12-07",
+  "rel_days": 10,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -918,10 +918,10 @@
    "Java": 0,
    "C#": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

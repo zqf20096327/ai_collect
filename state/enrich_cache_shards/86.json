@@ -721,10 +721,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -732,11 +732,11 @@
  },
  "cosai-oasis/project-codeguard": {
   "commit_7d": 0,
-  "commit_90d": 22,
-  "rel_ver": "v1.5.0",
-  "rel_pub": "2026-09-29",
-  "rel_days": 49,
-  "rel_n90": 1,
+  "commit_90d": 23,
+  "rel_ver": "v2.0.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 10,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -748,21 +748,21 @@
    "Python": 99,
    "Dockerfile": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "hiddenstateresearch/visualtorch": {
-  "commit_7d": 0,
-  "commit_90d": 2,
+  "commit_7d": 2,
+  "commit_90d": 3,
   "rel_ver": "v1.4.1",
   "rel_pub": "2026-07-28",
-  "rel_days": 112,
+  "rel_days": 142,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -775,10 +775,10 @@
    "Python": 99,
    "TeX": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4374,11 +4374,11 @@
   }
  },
  "kortix-ai/CompanyOS": {
-  "commit_90d": 6328,
-  "commit_7d": 457,
+  "commit_90d": 6343,
+  "commit_7d": 469,
   "rel_ver": "dev-latest",
   "rel_pub": "2026-05-31",
-  "rel_days": 193,
+  "rel_days": 200,
   "rel_n90": 11,
   "rel_pre": true,
   "rel_none": false,
@@ -4394,10 +4394,10 @@
    "JavaScript": 1,
    "PLpgSQL": 1
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261205",
    "contrib": "20261105",
    "lang": "20261105"

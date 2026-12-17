@@ -614,10 +614,10 @@
    "PowerShell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -702,11 +702,11 @@
   }
  },
  "Fergana-Labs/stash": {
-  "commit_7d": 6,
-  "commit_90d": 399,
+  "commit_7d": 12,
+  "commit_90d": 292,
   "rel_ver": "pr-815-images",
   "rel_pub": "2026-07-15",
-  "rel_days": 125,
+  "rel_days": 155,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -722,10 +722,10 @@
    "HTML": 1,
    "CSS": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -762,7 +762,7 @@
  },
  "yohasebe/openai-chat-api-workflow": {
   "commit_7d": 0,
-  "commit_90d": 10,
+  "commit_90d": 7,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -773,10 +773,10 @@
   "lang": {
    "Ruby": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -809,11 +809,11 @@
   }
  },
  "unixwin/WinuxCmd": {
-  "commit_7d": 438,
-  "commit_90d": 1531,
-  "rel_ver": "v1.2.1",
-  "rel_pub": "2026-11-02",
-  "rel_days": 15,
+  "commit_7d": 136,
+  "commit_90d": 2587,
+  "rel_ver": "v1.2.8",
+  "rel_pub": "2026-12-12",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -829,19 +829,19 @@
    "Shell": 1,
    "CMake": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "etkecc/baibot": {
-  "commit_7d": 21,
-  "commit_90d": 158,
-  "rel_ver": "v2026.11.16.0",
+  "commit_7d": 6,
+  "commit_90d": 195,
+  "rel_ver": "v2026.12.15.0",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -854,17 +854,17 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   },
-  "rel_pub": "2026-11-16",
-  "rel_days": 1,
-  "rel_n90": 10,
+  "rel_pub": "2026-12-15",
+  "rel_days": 2,
+  "rel_n90": 12,
   "rel_pre": false
  },
  "Eric-Terminal/ETOS-LLM-Studio": {

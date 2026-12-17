@@ -580,11 +580,11 @@
    "TeX": 6,
    "C#": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
    "commit": "20261111",
    "release": "20261111",
-   "security": "20261117",
+   "security": "20261217",
    "contrib": "20261018",
    "lang": "20261018"
   }
@@ -687,11 +687,11 @@
   }
  },
  "nurettincoban/ai-prd-workflow": {
-  "commit_90d": 31,
-  "commit_7d": 1,
+  "commit_90d": 42,
+  "commit_7d": 0,
   "rel_ver": "v2.3.0",
   "rel_pub": "2026-10-01",
-  "rel_days": 47,
+  "rel_days": 77,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -705,10 +705,10 @@
    "HTML": 18,
    "Shell": 14
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -770,11 +770,11 @@
   }
  },
  "Dodaios/Dodaios": {
-  "commit_90d": 3432,
-  "commit_7d": 453,
-  "rel_ver": "v5.5.1",
-  "rel_pub": "2026-11-16",
-  "rel_days": 1,
+  "commit_90d": 3176,
+  "commit_7d": 143,
+  "rel_ver": "v7.1.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -790,10 +790,10 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -925,12 +925,12 @@
   }
  },
  "timoncool/dub-studio": {
-  "commit_90d": 679,
-  "commit_7d": 59,
-  "rel_ver": "v4.6.0",
-  "rel_pub": "2026-11-11",
-  "rel_days": 6,
-  "rel_n90": 11,
+  "commit_90d": 714,
+  "commit_7d": 7,
+  "rel_ver": "v4.6.1",
+  "rel_pub": "2026-11-19",
+  "rel_days": 28,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -945,10 +945,10 @@
    "Python": 5,
    "Batchfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

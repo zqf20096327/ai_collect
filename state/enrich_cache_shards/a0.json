@@ -866,11 +866,11 @@
   }
  },
  "useagenthq/useagent": {
-  "commit_90d": 1301,
-  "commit_7d": 13,
-  "rel_ver": "native-runtime-c3a1dd480534",
-  "rel_pub": "2026-11-06",
-  "rel_days": 11,
+  "commit_90d": 1427,
+  "commit_7d": 35,
+  "rel_ver": "native-runtime-8de445c630ce",
+  "rel_pub": "2026-12-13",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -886,21 +886,21 @@
    "PLpgSQL": 0,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "imfeh2/fora": {
-  "commit_90d": 842,
-  "commit_7d": 46,
+  "commit_90d": 567,
+  "commit_7d": 0,
   "rel_ver": "v0.0.22",
   "rel_pub": "2026-11-07",
-  "rel_days": 10,
+  "rel_days": 40,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -916,21 +916,21 @@
    "Rust": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "huggingface/hf-mcp-server": {
-  "commit_90d": 150,
-  "commit_7d": 4,
-  "rel_ver": "v0.4.34",
-  "rel_pub": "2026-11-10",
-  "rel_days": 7,
+  "commit_90d": 231,
+  "commit_7d": 29,
+  "rel_ver": "v0.5.8",
+  "rel_pub": "2026-12-16",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -946,18 +946,18 @@
    "HTML": 2,
    "Shell": 2
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "langchain-ai/new-langgraph-project": {
-  "commit_90d": 12,
-  "commit_7d": 1,
+  "commit_90d": 11,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -969,10 +969,10 @@
    "Python": 52,
    "Makefile": 48
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1036,11 +1036,11 @@
  },
  "PriorLabs/tabpfn-client": {
   "commit_90d": 84,
-  "commit_7d": 8,
-  "rel_ver": "v0.9.0",
-  "rel_pub": "2026-11-17",
-  "rel_days": 0,
-  "rel_n90": 10,
+  "commit_7d": 5,
+  "rel_ver": "v0.11.6",
+  "rel_pub": "2026-12-14",
+  "rel_days": 3,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1051,21 +1051,21 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "chenxiachan/textfold": {
-  "commit_90d": 635,
-  "commit_7d": 21,
-  "rel_ver": "v0.10.60",
-  "rel_pub": "2026-12-08",
-  "rel_days": 2,
+  "commit_90d": 648,
+  "commit_7d": 12,
+  "rel_ver": "v0.10.62",
+  "rel_pub": "2026-12-13",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1083,11 +1083,11 @@
    "TypeScript": 4,
    "HTML": 1
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
-   "security": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
+   "security": "20261217",
    "contrib": "20261018",
    "lang": "20261018"
   }

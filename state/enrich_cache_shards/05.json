@@ -516,12 +516,12 @@
   }
  },
  "Brhiza/mingyu": {
-  "commit_7d": 4,
-  "commit_90d": 611,
-  "rel_ver": "android-v1.3.1",
-  "rel_pub": "2026-10-07",
-  "rel_days": 41,
-  "rel_n90": 11,
+  "commit_7d": 6,
+  "commit_90d": 117,
+  "rel_ver": "v2.2.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 3,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -536,10 +536,10 @@
    "Java": 0,
    "HTML": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -775,11 +775,11 @@
   }
  },
  "pinecone-io/pinecone-ts-client": {
-  "commit_7d": 0,
-  "commit_90d": 352,
-  "rel_ver": "v9.2.0",
-  "rel_pub": "2026-11-05",
-  "rel_days": 12,
+  "commit_7d": 4,
+  "commit_90d": 89,
+  "rel_ver": "v10.0.0",
+  "rel_pub": "2026-12-11",
+  "rel_days": 6,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -794,10 +794,10 @@
    "Shell": 1,
    "CSS": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -964,11 +964,11 @@
   }
  },
  "hamedgitty/bloks": {
-  "commit_7d": 9,
-  "commit_90d": 1228,
-  "rel_ver": "v3.2.8",
-  "rel_pub": "2026-11-10",
-  "rel_days": 7,
+  "commit_7d": 20,
+  "commit_90d": 1302,
+  "rel_ver": "v3.3.0",
+  "rel_pub": "2026-12-16",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -984,10 +984,10 @@
    "Swift": 0,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

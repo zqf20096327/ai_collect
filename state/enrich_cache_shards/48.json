@@ -621,7 +621,7 @@
  },
  "yandexdataschool/deep_vision_and_graphics": {
   "commit_7d": 1,
-  "commit_90d": 11,
+  "commit_90d": 14,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -635,10 +635,10 @@
    "Cuda": 0,
    "C++": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -674,7 +674,7 @@
   "commit_90d": 63,
   "rel_ver": "v3.8.5",
   "rel_pub": "2025-12-18",
-  "rel_days": 334,
+  "rel_days": 364,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -687,10 +687,10 @@
    "Python": 91,
    "HTML": 9
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -814,11 +814,11 @@
   }
  },
  "JGRFW/comfyui-AICG3D": {
-  "commit_7d": 5,
-  "commit_90d": 85,
-  "rel_ver": "v1.1.13",
-  "rel_pub": "2026-10-19",
-  "rel_days": 29,
+  "commit_7d": 3,
+  "commit_90d": 76,
+  "rel_ver": "v1.1.37",
+  "rel_pub": "2026-12-12",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -832,10 +832,10 @@
    "JavaScript": 48,
    "CSS": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -900,11 +900,11 @@
   }
  },
  "Muvon/octomind": {
-  "commit_7d": 62,
-  "commit_90d": 904,
-  "rel_ver": "0.72.0",
-  "rel_pub": "2026-11-15",
-  "rel_days": 2,
+  "commit_7d": 94,
+  "commit_90d": 958,
+  "rel_ver": "0.80.0",
+  "rel_pub": "2026-12-16",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -920,10 +920,10 @@
    "Makefile": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

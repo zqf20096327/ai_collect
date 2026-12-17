@@ -721,7 +721,7 @@
   }
  },
  "duckbugio/flock": {
-  "commit_90d": 79,
+  "commit_90d": 21,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -737,10 +737,10 @@
    "Jinja": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -792,11 +792,11 @@
   }
  },
  "goruck/home-generative-agent": {
-  "commit_90d": 1031,
-  "commit_7d": 130,
-  "rel_ver": "v3.46.0-beta.1",
-  "rel_pub": "2026-11-12",
-  "rel_days": 5,
+  "commit_90d": 1247,
+  "commit_7d": 114,
+  "rel_ver": "v3.47.0-beta.5",
+  "rel_pub": "2026-12-13",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -811,22 +811,22 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "kldhsh123/Afterglow": {
-  "commit_90d": 27,
-  "commit_7d": 0,
-  "rel_ver": "v0.4.1",
-  "rel_pub": "2026-10-24",
-  "rel_days": 24,
-  "rel_n90": 3,
+  "commit_90d": 35,
+  "commit_7d": 1,
+  "rel_ver": "v0.4.2",
+  "rel_pub": "2026-12-06",
+  "rel_days": 11,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -841,22 +841,22 @@
    "Jinja": 1,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "google/bigframes": {
-  "commit_90d": 119,
-  "commit_7d": 11,
-  "rel_ver": "v2.53.0",
-  "rel_pub": "2026-11-11",
-  "rel_days": 6,
-  "rel_n90": 5,
+  "commit_90d": 103,
+  "commit_7d": 14,
+  "rel_ver": "v2.55.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 3,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -871,10 +871,10 @@
    "TypeScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -905,12 +905,12 @@
   }
  },
  "microsoft/clarity-agent": {
-  "commit_90d": 16,
+  "commit_90d": 5,
   "commit_7d": 0,
   "rel_ver": "v0.1.5",
   "rel_pub": "2026-08-19",
-  "rel_days": 90,
-  "rel_n90": 1,
+  "rel_days": 120,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -925,10 +925,10 @@
    "CSS": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -978,12 +978,12 @@
   }
  },
  "pkalivas/radiate": {
-  "commit_90d": 285,
-  "commit_7d": 12,
+  "commit_90d": 241,
+  "commit_7d": 0,
   "rel_ver": "v1.3.3",
   "rel_pub": "2026-11-14",
-  "rel_days": 3,
-  "rel_n90": 3,
+  "rel_days": 33,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -996,10 +996,10 @@
    "Python": 19,
    "Just": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1229,11 +1229,11 @@
   }
  },
  "prime-radiant-inc/evener": {
-  "commit_90d": 6011,
-  "commit_7d": 335,
-  "rel_ver": "v0.3.30",
-  "rel_pub": "2026-11-08",
-  "rel_days": 9,
+  "commit_90d": 4694,
+  "commit_7d": 262,
+  "rel_ver": "v0.3.47",
+  "rel_pub": "2026-12-16",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1249,10 +1249,10 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

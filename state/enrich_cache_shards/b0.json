@@ -728,7 +728,7 @@
  },
  "MiniMax-AI/MSA": {
   "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_90d": 8,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -743,10 +743,10 @@
    "Jinja": 1,
    "Makefile": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -861,11 +861,11 @@
   }
  },
  "saksham2001/PulseLoopiOS": {
-  "commit_7d": 2,
-  "commit_90d": 26,
-  "rel_ver": "v2.6.0-beta.1",
-  "rel_pub": "2026-08-31",
-  "rel_days": 78,
+  "commit_7d": 1,
+  "commit_90d": 40,
+  "rel_ver": "v2.7.0-beta.1",
+  "rel_pub": "2026-11-30",
+  "rel_days": 17,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -878,10 +878,10 @@
    "Swift": 100,
    "Python": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -915,11 +915,11 @@
   }
  },
  "licyk/sd-webui-all-in-one": {
-  "commit_7d": 20,
-  "commit_90d": 209,
+  "commit_7d": 0,
+  "commit_90d": 153,
   "rel_ver": "mizuoto_tts_webui_installer",
   "rel_pub": "2026-10-16",
-  "rel_days": 32,
+  "rel_days": 62,
   "rel_n90": 2,
   "rel_pre": true,
   "rel_none": false,
@@ -935,10 +935,10 @@
    "Tcl": 1,
    "Batchfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

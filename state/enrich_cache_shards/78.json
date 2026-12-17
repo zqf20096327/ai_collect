@@ -1167,7 +1167,7 @@
   }
  },
  "cncf/k8s-ai-conformance": {
-  "commit_90d": 64,
+  "commit_90d": 45,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -1179,10 +1179,10 @@
   "lang": {
    "Go": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4590,8 +4590,8 @@
   }
  },
  "OpenMontageInc/OpenMontage": {
-  "commit_90d": 257,
-  "commit_7d": 2,
+  "commit_90d": 272,
+  "commit_7d": 21,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4606,10 +4606,10 @@
    "TypeScript": 4,
    "CSS": 1
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261209",
    "contrib": "20261109",
    "lang": "20261109"

@@ -232,7 +232,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.1.7",
   "rel_pub": "2023-09-01",
-  "rel_days": 1173,
+  "rel_days": 1203,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -247,10 +247,10 @@
    "Shell": 3,
    "R": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -279,11 +279,11 @@
   }
  },
  "PaddlePaddle/PaddleScience": {
-  "commit_90d": 8,
+  "commit_90d": 60,
   "commit_7d": 3,
   "rel_ver": "v1.4.0",
   "rel_pub": "2025-04-08",
-  "rel_days": 588,
+  "rel_days": 618,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -299,18 +299,18 @@
    "Shell": 1,
    "C": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "langchain-ai/docs": {
-  "commit_90d": 1567,
-  "commit_7d": 149,
+  "commit_90d": 1923,
+  "commit_7d": 212,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -325,10 +325,10 @@
    "Kotlin": 1,
    "Go": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -361,11 +361,11 @@
   }
  },
  "rwth-i6/returnn": {
-  "commit_90d": 266,
-  "commit_7d": 13,
+  "commit_90d": 147,
+  "commit_7d": 2,
   "rel_ver": "v2.1.0-beta",
   "rel_pub": "2018-11-20",
-  "rel_days": 2919,
+  "rel_days": 2949,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -380,22 +380,22 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "ai-shifu/ai-shifu": {
-  "commit_90d": 826,
-  "commit_7d": 21,
-  "rel_ver": "v3.1.2",
-  "rel_pub": "2026-11-11",
-  "rel_days": 6,
-  "rel_n90": 11,
+  "commit_90d": 592,
+  "commit_7d": 27,
+  "rel_ver": "v3.1.7",
+  "rel_pub": "2026-12-16",
+  "rel_days": 1,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -412,10 +412,10 @@
    "JavaScript": 0,
    "MDX": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -452,11 +452,11 @@
   }
  },
  "403errors/repomind": {
-  "commit_90d": 14,
+  "commit_90d": 13,
   "commit_7d": 1,
   "rel_ver": "v1.3.4",
   "rel_pub": "2026-01-26",
-  "rel_days": 295,
+  "rel_days": 325,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -472,10 +472,10 @@
    "CSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -509,11 +509,11 @@
   }
  },
  "feenlace/mcp-1c": {
-  "commit_90d": 88,
-  "commit_7d": 9,
-  "rel_ver": "v1.24.1",
-  "rel_pub": "2026-11-17",
-  "rel_days": 0,
+  "commit_90d": 137,
+  "commit_7d": 38,
+  "rel_ver": "v1.25.1",
+  "rel_pub": "2026-12-05",
+  "rel_days": 12,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -529,10 +529,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

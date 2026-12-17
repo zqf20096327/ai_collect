@@ -890,12 +890,12 @@
   }
  },
  "sh4den/Montscan": {
-  "commit_90d": 38,
-  "commit_7d": 0,
-  "rel_ver": "v2.0.0",
-  "rel_pub": "2026-11-02",
-  "rel_days": 15,
-  "rel_n90": 2,
+  "commit_90d": 46,
+  "commit_7d": 10,
+  "rel_ver": "v2.2.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 3,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -907,10 +907,10 @@
    "Go": 99,
    "Dockerfile": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -941,7 +941,7 @@
   }
  },
  "lfai/lfai-landscape": {
-  "commit_90d": 18,
+  "commit_90d": 12,
   "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
@@ -951,10 +951,10 @@
   "sec_ids": [],
   "contrib_n": 120,
   "lang": {},
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -962,7 +962,7 @@
  },
  "ChaitanyaEswarRajeshJakki/gemini-youtube-automation": {
   "commit_90d": 86,
-  "commit_7d": 6,
+  "commit_7d": 7,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -973,10 +973,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1005,12 +1005,12 @@
   }
  },
  "holoviz/lumen": {
-  "commit_90d": 135,
-  "commit_7d": 17,
-  "rel_ver": "v1.4.0",
-  "rel_pub": "2026-10-26",
-  "rel_days": 22,
-  "rel_n90": 2,
+  "commit_90d": 152,
+  "commit_7d": 9,
+  "rel_ver": "v1.4.1",
+  "rel_pub": "2026-12-01",
+  "rel_days": 16,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1024,10 +1024,10 @@
    "JavaScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1143,12 +1143,12 @@
   }
  },
  "aimeos/prisma": {
-  "commit_90d": 58,
-  "commit_7d": 3,
+  "commit_90d": 35,
+  "commit_7d": 0,
   "rel_ver": "0.8.0",
   "rel_pub": "2026-11-13",
-  "rel_days": 4,
-  "rel_n90": 2,
+  "rel_days": 34,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1162,10 +1162,10 @@
    "HTML": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1198,8 +1198,8 @@
   }
  },
  "ailinone/collective-intelligence": {
-  "commit_90d": 36,
-  "commit_7d": 4,
+  "commit_90d": 25,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1214,10 +1214,10 @@
    "Shell": 0,
    "PLpgSQL": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

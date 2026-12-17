@@ -554,12 +554,12 @@
   }
  },
  "radareorg/r2ai": {
-  "commit_90d": 59,
-  "commit_7d": 0,
+  "commit_90d": 106,
+  "commit_7d": 32,
   "rel_ver": "1.5.4",
   "rel_pub": "2026-11-06",
-  "rel_days": 11,
-  "rel_n90": 4,
+  "rel_days": 41,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -574,10 +574,10 @@
    "TypeScript": 9,
    "Makefile": 6
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -690,12 +690,12 @@
   }
  },
  "notepower2k1/CapCap": {
-  "commit_90d": 242,
-  "commit_7d": 14,
-  "rel_ver": "LocalUIV9.1",
-  "rel_pub": "2026-11-15",
-  "rel_days": 2,
-  "rel_n90": 10,
+  "commit_90d": 230,
+  "commit_7d": 15,
+  "rel_ver": "CapCapV9.4.2",
+  "rel_pub": "2026-12-16",
+  "rel_days": 1,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -709,10 +709,10 @@
    "GLSL": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

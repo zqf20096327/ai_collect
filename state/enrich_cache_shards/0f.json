@@ -561,12 +561,12 @@
   }
  },
  "juyterman1000/entroly": {
-  "commit_90d": 465,
-  "commit_7d": 74,
-  "rel_ver": "entroly-v1.0.90",
-  "rel_pub": "2026-11-14",
-  "rel_days": 3,
-  "rel_n90": 10,
+  "commit_90d": 462,
+  "commit_7d": 10,
+  "rel_ver": "entroly-v1.0.93",
+  "rel_pub": "2026-12-02",
+  "rel_days": 15,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -581,22 +581,22 @@
    "HTML": 1,
    "CSS": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "9tigerio/db2rest": {
-  "commit_90d": 27,
-  "commit_7d": 12,
-  "rel_ver": "1.6.9",
-  "rel_pub": "2026-11-13",
-  "rel_days": 4,
-  "rel_n90": 1,
+  "commit_90d": 64,
+  "commit_7d": 0,
+  "rel_ver": "1.6.10",
+  "rel_pub": "2026-11-23",
+  "rel_days": 24,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -611,10 +611,10 @@
    "TSQL": 1,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -694,12 +694,12 @@
   }
  },
  "PriorLabs/tabpfn-extensions": {
-  "commit_90d": 33,
+  "commit_90d": 20,
   "commit_7d": 0,
-  "rel_ver": "v0.6.3",
-  "rel_pub": "2026-09-21",
-  "rel_days": 57,
-  "rel_n90": 4,
+  "rel_ver": "v0.7.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 10,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -710,21 +710,21 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "jiabaobei/memory-bridge": {
-  "commit_90d": 71,
+  "commit_90d": 23,
   "commit_7d": 0,
-  "rel_ver": "v0.33.0",
-  "rel_pub": "2026-11-08",
-  "rel_days": 9,
+  "rel_ver": "v0.33.2",
+  "rel_pub": "2026-11-24",
+  "rel_days": 23,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -737,21 +737,21 @@
    "Python": 100,
    "Batchfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "vllm-project/compressed-tensors": {
-  "commit_90d": 97,
-  "commit_7d": 1,
+  "commit_90d": 85,
+  "commit_7d": 7,
   "rel_ver": "0.20.1",
   "rel_pub": "2026-10-28",
-  "rel_days": 20,
+  "rel_days": 50,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -765,21 +765,21 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "theexperiencecompany/gaia": {
-  "commit_90d": 447,
-  "commit_7d": 29,
-  "rel_ver": "web-v0.26.0",
-  "rel_pub": "2026-10-26",
-  "rel_days": 22,
+  "commit_90d": 671,
+  "commit_7d": 48,
+  "rel_ver": "web-v0.29.0",
+  "rel_pub": "2026-12-08",
+  "rel_days": 9,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -795,10 +795,10 @@
    "JavaScript": 1,
    "HTML": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

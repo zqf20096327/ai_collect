@@ -962,12 +962,12 @@
   }
  },
  "Ammaar-Alam/minebench": {
-  "commit_90d": 639,
-  "commit_7d": 10,
+  "commit_90d": 203,
+  "commit_7d": 3,
   "rel_ver": "4.8.0",
   "rel_pub": "2026-11-12",
-  "rel_days": 5,
-  "rel_n90": 10,
+  "rel_days": 35,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -981,10 +981,10 @@
    "CSS": 1,
    "PLpgSQL": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1040,10 +1040,10 @@
   }
  },
  "JiangNanGenius/floe-agent": {
-  "commit_90d": 4436,
-  "commit_7d": 347,
-  "rel_ver": "v1.8.41",
-  "rel_pub": "2026-11-17",
+  "commit_90d": 4168,
+  "commit_7d": 132,
+  "rel_ver": "v1.9.5",
+  "rel_pub": "2026-12-17",
   "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
@@ -1060,22 +1060,22 @@
    "Shell": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "jegly/OfflineLLM": {
-  "commit_90d": 58,
-  "commit_7d": 11,
-  "rel_ver": "v5.1.4",
-  "rel_pub": "2026-10-31",
-  "rel_days": 17,
-  "rel_n90": 2,
+  "commit_90d": 88,
+  "commit_7d": 4,
+  "rel_ver": "v5.1.5",
+  "rel_pub": "2026-11-26",
+  "rel_days": 21,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1088,10 +1088,10 @@
    "C++": 12,
    "CMake": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1289,11 +1289,11 @@
   }
  },
  "Changan-Su/Forsion": {
-  "commit_90d": 5361,
-  "commit_7d": 489,
-  "rel_ver": "v2.14.2",
-  "rel_pub": "2026-11-16",
-  "rel_days": 1,
+  "commit_90d": 7962,
+  "commit_7d": 1135,
+  "rel_ver": "v2.15.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1309,10 +1309,10 @@
    "Java": 1,
    "Kotlin": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

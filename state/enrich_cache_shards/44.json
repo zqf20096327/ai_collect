@@ -714,10 +714,10 @@
  },
  "Lyellr88/marm-memory": {
   "commit_7d": 0,
-  "commit_90d": 596,
+  "commit_90d": 434,
   "rel_ver": "v2.60.1",
   "rel_pub": "2026-10-12",
-  "rel_days": 36,
+  "rel_days": 66,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -733,21 +733,21 @@
    "JavaScript": 0,
    "HTML": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "convertigo/convertigo": {
-  "commit_7d": 82,
-  "commit_90d": 1052,
-  "rel_ver": "8.4.7",
-  "rel_pub": "2026-11-09",
-  "rel_days": 8,
+  "commit_7d": 132,
+  "commit_90d": 1251,
+  "rel_ver": "8.4.8",
+  "rel_pub": "2026-12-07",
+  "rel_days": 10,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -763,10 +763,10 @@
    "CSS": 2,
    "TypeScript": 2
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -869,12 +869,12 @@
   }
  },
  "agent-sh/agent-workspace-linux": {
-  "commit_7d": 5,
-  "commit_90d": 104,
-  "rel_ver": "v0.6.4",
-  "rel_pub": "2026-11-06",
-  "rel_days": 11,
-  "rel_n90": 9,
+  "commit_7d": 1,
+  "commit_90d": 159,
+  "rel_ver": "v0.8.0",
+  "rel_pub": "2026-12-09",
+  "rel_days": 8,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -887,10 +887,10 @@
    "JavaScript": 14,
    "Shell": 4
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

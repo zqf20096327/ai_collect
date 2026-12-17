@@ -504,7 +504,7 @@
  },
  "qdrant/vector-db-benchmark": {
   "commit_7d": 0,
-  "commit_90d": 17,
+  "commit_90d": 5,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -519,10 +519,10 @@
    "Jupyter Notebook": 3,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -558,12 +558,12 @@
   }
  },
  "dragonked2/alphacode": {
-  "commit_7d": 36,
-  "commit_90d": 152,
-  "rel_ver": "v1.1.9",
-  "rel_pub": "2026-11-16",
+  "commit_7d": 121,
+  "commit_90d": 918,
+  "rel_ver": "v1.1.46",
+  "rel_pub": "2026-12-16",
   "rel_days": 1,
-  "rel_n90": 12,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -578,22 +578,22 @@
    "Python": 0,
    "RenderScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "The-AI-Alliance/tapestry": {
-  "commit_7d": 11,
-  "commit_90d": 335,
+  "commit_7d": 45,
+  "commit_90d": 269,
   "rel_ver": "V0.1.0-M0",
   "rel_pub": "2026-09-09",
-  "rel_days": 69,
-  "rel_n90": 1,
+  "rel_days": 99,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -608,10 +608,10 @@
    "HTML": 2,
    "Shell": 2
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

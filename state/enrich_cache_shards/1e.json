@@ -535,11 +535,11 @@
   }
  },
  "modelence/modelence": {
-  "commit_90d": 104,
-  "commit_7d": 13,
-  "rel_ver": "modelence@0.31.0",
-  "rel_pub": "2026-11-10",
-  "rel_days": 7,
+  "commit_90d": 136,
+  "commit_7d": 22,
+  "rel_ver": "modelence@0.38.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -553,18 +553,18 @@
    "JavaScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "waynesutton/builder-skills": {
-  "commit_90d": 8,
-  "commit_7d": 1,
+  "commit_90d": 13,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -575,10 +575,10 @@
   "lang": {
    "JavaScript": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

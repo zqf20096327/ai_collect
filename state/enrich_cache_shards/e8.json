@@ -846,12 +846,12 @@
   }
  },
  "SciML/ComponentArrays.jl": {
-  "commit_90d": 21,
-  "commit_7d": 0,
-  "rel_ver": "v0.15.50",
-  "rel_pub": "2026-09-29",
-  "rel_days": 49,
-  "rel_n90": 5,
+  "commit_90d": 11,
+  "commit_7d": 1,
+  "rel_ver": "v0.15.51",
+  "rel_pub": "2026-12-05",
+  "rel_days": 12,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -862,22 +862,22 @@
   "lang": {
    "Julia": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "elbwalker/walkerOS": {
-  "commit_90d": 249,
-  "commit_7d": 0,
-  "rel_ver": "v4.9.0",
-  "rel_pub": "2026-11-04",
-  "rel_days": 13,
-  "rel_n90": 9,
+  "commit_90d": 274,
+  "commit_7d": 28,
+  "rel_ver": "v4.11.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 2,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -892,10 +892,10 @@
    "HTML": 1,
    "SCSS": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -928,8 +928,8 @@
   }
  },
  "xai-org/plugin-marketplace": {
-  "commit_90d": 82,
-  "commit_7d": 4,
+  "commit_90d": 79,
+  "commit_7d": 7,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -940,10 +940,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1085,12 +1085,12 @@
   }
  },
  "zendev-sh/goai": {
-  "commit_90d": 104,
+  "commit_90d": 53,
   "commit_7d": 0,
   "rel_ver": "v0.11.0",
   "rel_pub": "2026-10-31",
-  "rel_days": 17,
-  "rel_n90": 12,
+  "rel_days": 47,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1105,10 +1105,10 @@
    "HTML": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1145,8 +1145,8 @@
   }
  },
  "konflux-ci/konflux-ci": {
-  "commit_90d": 1510,
-  "commit_7d": 87,
+  "commit_90d": 1606,
+  "commit_7d": 194,
   "rel_ver": "v0.2.3-rc.8",
   "rel_pub": "2026-11-09",
   "rel_days": 8,

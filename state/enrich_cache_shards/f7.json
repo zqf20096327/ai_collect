@@ -786,8 +786,8 @@
   }
  },
  "lupantech/MathVista": {
-  "commit_90d": 3,
-  "commit_7d": 1,
+  "commit_90d": 8,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -801,10 +801,10 @@
    "Shell": 2,
    "Dockerfile": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1239,11 +1239,11 @@
   }
  },
  "S4US/Roqer": {
-  "commit_90d": 540,
+  "commit_90d": 598,
   "commit_7d": 0,
   "rel_ver": "v0.3.0",
   "rel_pub": "2026-11-09",
-  "rel_days": 8,
+  "rel_days": 38,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1259,10 +1259,10 @@
    "Lua": 1,
    "Python": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

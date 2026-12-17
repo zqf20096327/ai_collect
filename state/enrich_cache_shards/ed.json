@@ -766,12 +766,12 @@
   }
  },
  "Tiberriver256/mcp-server-azure-devops": {
-  "commit_7d": 5,
-  "commit_90d": 71,
-  "rel_ver": "mcp-server-azure-devops-v0.1.54",
-  "rel_pub": "2026-11-02",
-  "rel_days": 15,
-  "rel_n90": 8,
+  "commit_7d": 27,
+  "commit_90d": 136,
+  "rel_ver": "mcp-server-azure-devops-v0.2.9",
+  "rel_pub": "2026-12-15",
+  "rel_days": 2,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -784,10 +784,10 @@
    "Shell": 2,
    "JavaScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -843,12 +843,12 @@
   }
  },
  "mcneel/RhinoAI": {
-  "commit_7d": 5,
-  "commit_90d": 500,
+  "commit_7d": 63,
+  "commit_90d": 418,
   "rel_ver": "plugin-v0.4.0",
   "rel_pub": "2026-11-03",
-  "rel_days": 14,
-  "rel_n90": 4,
+  "rel_days": 44,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -862,10 +862,10 @@
    "JavaScript": 6,
    "CSS": 2
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -873,7 +873,7 @@
  },
  "qianlima-lab/awesome-lifelong-llm-agent": {
   "commit_7d": 0,
-  "commit_90d": 18,
+  "commit_90d": 13,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -884,10 +884,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -948,12 +948,12 @@
   }
  },
  "FaqFirebase/pi-desktop": {
-  "commit_7d": 0,
-  "commit_90d": 275,
-  "rel_ver": "v0.2.2-alpha",
-  "rel_pub": "2026-11-07",
-  "rel_days": 10,
-  "rel_n90": 7,
+  "commit_7d": 8,
+  "commit_90d": 278,
+  "rel_ver": "v0.2.4-alpha",
+  "rel_pub": "2026-12-11",
+  "rel_days": 6,
+  "rel_n90": 6,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
@@ -968,21 +968,21 @@
    "Shell": 0,
    "Python": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "dondai44423/bladebro": {
-  "commit_7d": 31,
-  "commit_90d": 457,
-  "rel_ver": "v4.6.9",
-  "rel_pub": "2026-11-13",
-  "rel_days": 4,
+  "commit_7d": 6,
+  "commit_90d": 478,
+  "rel_ver": "v4.9.2",
+  "rel_pub": "2026-12-16",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -998,18 +998,18 @@
    "HTML": 2,
    "Shell": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "caojiaolong/spaces-index": {
-  "commit_7d": 7,
-  "commit_90d": 50,
+  "commit_7d": 3,
+  "commit_90d": 60,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1023,18 +1023,18 @@
    "JavaScript": 1,
    "CSS": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "NousResearch/hermes-official-plugins": {
-  "commit_7d": 25,
-  "commit_90d": 561,
+  "commit_7d": 34,
+  "commit_90d": 1291,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1048,10 +1048,10 @@
    "TypeScript": 1,
    "Shell": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1059,11 +1059,11 @@
  },
  "UNLINEARITY/Obsidian-CodeSpace": {
   "commit_7d": 1,
-  "commit_90d": 64,
+  "commit_90d": 31,
   "rel_ver": "2.6.3",
   "rel_pub": "2026-10-23",
-  "rel_days": 25,
-  "rel_n90": 8,
+  "rel_days": 55,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1077,10 +1077,10 @@
    "JavaScript": 2,
    "Standard ML": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1140,11 +1140,11 @@
   }
  },
  "dotnet/maui-labs": {
-  "commit_7d": 9,
-  "commit_90d": 201,
+  "commit_7d": 25,
+  "commit_90d": 311,
   "rel_ver": "v0.1.0-preview.10",
   "rel_pub": "2026-05-24",
-  "rel_days": 177,
+  "rel_days": 207,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1160,10 +1160,10 @@
    "Shell": 1,
    "TypeScript": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261217",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261217",
+   "release": "20261217",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
