@@ -5577,5 +5577,50 @@
    "contrib": "20261214",
    "lang": "20261214"
   }
+ },
+ "outer-loop/brain-core": {
+  "rel_ver": "boss-27",
+  "rel_pub": "2026-12-16",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Kotlin": 65,
+   "Python": 28,
+   "Shell": 7
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "TomYang-TZ/Gstrl": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Swift": 99,
+   "Makefile": 1
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
  }
 }

@@ -1188,8 +1188,8 @@
   }
  },
  "endend2003-cmd/Tactical-Matrix-Console": {
-  "commit_7d": 25,
-  "commit_90d": 575,
+  "commit_7d": 16,
+  "commit_90d": 358,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1200,10 +1200,10 @@
   "lang": {
    "HTML": 100
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1259,12 +1259,12 @@
   }
  },
  "qkycir-123/dsh-run2skill": {
-  "commit_7d": 3,
-  "commit_90d": 90,
+  "commit_7d": 0,
+  "commit_90d": 21,
   "rel_ver": "v0.3.1",
   "rel_pub": "2026-08-28",
-  "rel_days": 82,
-  "rel_n90": 5,
+  "rel_days": 112,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1278,10 +1278,10 @@
    "PowerShell": 1,
    "CSS": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1334,8 +1334,8 @@
   }
  },
  "LawDigital/redink": {
-  "commit_7d": 6,
-  "commit_90d": 162,
+  "commit_7d": 0,
+  "commit_90d": 156,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1350,10 +1350,10 @@
    "JavaScript": 0,
    "Visual Basic 6.0": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

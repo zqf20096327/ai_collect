@@ -1031,7 +1031,7 @@
   "commit_90d": 27,
   "rel_ver": "0.10.0-alpha.4",
   "rel_pub": "2026-10-06",
-  "rel_days": 43,
+  "rel_days": 73,
   "rel_n90": 6,
   "rel_pre": true,
   "rel_none": false,
@@ -1047,10 +1047,10 @@
    "Python": 1,
    "Shell": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1058,7 +1058,7 @@
  },
  "day50-dev/sidechat": {
   "commit_7d": 0,
-  "commit_90d": 18,
+  "commit_90d": 12,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1070,10 +1070,10 @@
    "Shell": 73,
    "Python": 27
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

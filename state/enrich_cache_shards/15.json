@@ -1014,8 +1014,8 @@
   }
  },
  "Apil-Shrestha/token-efficiency-lex": {
-  "commit_7d": 24,
-  "commit_90d": 552,
+  "commit_7d": 16,
+  "commit_90d": 346,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1026,10 +1026,10 @@
   "lang": {
    "HTML": 100
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1085,7 +1085,7 @@
  },
  "clawdotnet/SharpClawCode": {
   "commit_7d": 0,
-  "commit_90d": 38,
+  "commit_90d": 37,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1097,10 +1097,10 @@
    "C#": 100,
    "TypeScript": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5135,6 +5135,88 @@
   "enriched_at": "20261218",
   "dim_ts": {
    "commit": "20261218",
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "gero-science/HARVEST": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "sannyuntwin/open-source-llm": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "deepbluemoon/mneme": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "syed-imadulla/FLOVA": {
+  "rel_ver": "v2.8.2",
+  "rel_pub": "2026-12-13",
+  "rel_days": 5,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "TypeScript": 79,
+   "HTML": 10,
+   "PLpgSQL": 3,
+   "JavaScript": 3,
+   "Python": 2
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
    "release": "20261218",
    "security": "20261218",
    "contrib": "20261218",

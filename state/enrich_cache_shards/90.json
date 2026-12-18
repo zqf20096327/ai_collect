@@ -5428,5 +5428,32 @@
    "contrib": "20261216",
    "lang": "20261216"
   }
+ },
+ "schmarante/upscalr": {
+  "rel_ver": "models-18615b1df764",
+  "rel_pub": "2026-11-06",
+  "rel_days": 42,
+  "rel_n90": 1,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 75,
+   "JavaScript": 17,
+   "Astro": 6,
+   "CSS": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
  }
 }

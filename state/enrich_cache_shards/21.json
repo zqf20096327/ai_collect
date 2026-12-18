@@ -1076,7 +1076,7 @@
  },
  "aartikis/RTEC": {
   "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_90d": 10,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1089,21 +1089,21 @@
    "Shell": 2,
    "Python": 2
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "gaixianggeng/mimi-remote": {
-  "commit_7d": 73,
-  "commit_90d": 1320,
-  "rel_ver": "v1.1.14",
-  "rel_pub": "2026-11-14",
-  "rel_days": 4,
+  "commit_7d": 248,
+  "commit_90d": 1872,
+  "rel_ver": "v1.1.20",
+  "rel_pub": "2026-12-15",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1119,10 +1119,10 @@
    "Shell": 4,
    "TypeScript": 3
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4905,6 +4905,72 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "lsszz2100/n8n_Auto_Guide": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {},
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "Dogwind221/img2img-studio": {
+  "rel_ver": "plugin-v0.1.0",
+  "rel_pub": "2026-10-23",
+  "rel_days": 56,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 58,
+   "JavaScript": 40,
+   "PowerShell": 2,
+   "Shell": 0
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "Deali-Axy/llm-ime": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 85,
+   "Lua": 8,
+   "CSS": 3,
+   "JavaScript": 3,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

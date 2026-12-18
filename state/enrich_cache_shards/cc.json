@@ -1504,11 +1504,11 @@
   }
  },
  "insideout10/wordlift-plugin": {
-  "commit_7d": 0,
-  "commit_90d": 13,
+  "commit_7d": 3,
+  "commit_90d": 21,
   "rel_ver": "3.32.3",
   "rel_pub": "2021-08-02",
-  "rel_days": 1934,
+  "rel_days": 1964,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1524,10 +1524,10 @@
    "HTML": 6,
    "CoffeeScript": 3
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1608,10 +1608,10 @@
  },
  "Marker-Inc-Korea/ko-pii": {
   "commit_7d": 0,
-  "commit_90d": 34,
-  "rel_ver": "v1.22.17",
-  "rel_pub": "2026-11-03",
-  "rel_days": 15,
+  "commit_90d": 43,
+  "rel_ver": "v1.28.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1623,10 +1623,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019"
@@ -1649,10 +1649,10 @@
    "CSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261218",
   "dim_ts": {
    "commit": "20261119",
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019"
@@ -5328,6 +5328,27 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "TheHumanAPI/the-human-api": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 61,
+   "JavaScript": 39,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

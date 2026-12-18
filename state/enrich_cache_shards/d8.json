@@ -3942,16 +3942,16 @@
    "C": 0,
    "Cuda": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261218",
   "dim_ts": {
    "release": "20261126",
    "security": "20261024",
    "contrib": "20261024",
    "lang": "20261024",
-   "commit": "20261118"
+   "commit": "20261218"
   },
   "commit_90d": 1692,
-  "commit_7d": 4,
+  "commit_7d": 0,
   "rel_pub": "2026-11-14",
   "rel_days": 12,
   "rel_n90": 10,
@@ -5599,6 +5599,133 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "nidrissi/mathbox": {
+  "rel_ver": "v5.0.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Python": 99,
+   "TeX": 1,
+   "Shell": 0,
+   "Lean": 0
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "p10node/aot-llm": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 81,
+   "Python": 10,
+   "Metal": 6,
+   "C": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "Lukshys/chatgpt-comfyui-bridge": {
+  "rel_ver": "v0.1.0rc1",
+  "rel_pub": "2026-12-10",
+  "rel_days": 8,
+  "rel_n90": 1,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 87,
+   "PowerShell": 9,
+   "HTML": 4,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "chc108/SimulSub-app": {
+  "rel_ver": "v0.1.6",
+  "rel_pub": "2026-12-18",
+  "rel_days": 0,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 98,
+   "Swift": 2,
+   "Shell": 1
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "TangGee/taie-aios": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 8,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Java": 49,
+   "Python": 48,
+   "Shell": 1,
+   "C++": 1,
+   "C": 0
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

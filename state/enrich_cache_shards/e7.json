@@ -1232,12 +1232,12 @@
   }
  },
  "changkun/wallfacer": {
-  "commit_90d": 513,
+  "commit_90d": 276,
   "commit_7d": 0,
   "rel_ver": "v0.6.1",
   "rel_pub": "2026-09-26",
-  "rel_days": 53,
-  "rel_n90": 9,
+  "rel_days": 83,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1252,10 +1252,10 @@
    "CSS": 3,
    "JavaScript": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4518,13 +4518,16 @@
    "CSS": 10,
    "HTML": 2
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
    "release": "20261118",
    "security": "20261118",
    "contrib": "20261118",
-   "lang": "20261118"
-  }
+   "lang": "20261118",
+   "commit": "20261218"
+  },
+  "commit_90d": 2,
+  "commit_7d": 0
  },
  "niatheelf777/xiaofeiyu": {
   "rel_ver": null,

@@ -1236,11 +1236,11 @@
   }
  },
  "Kitware/dive": {
-  "commit_7d": 0,
+  "commit_7d": 27,
   "commit_90d": 164,
   "rel_ver": "v1.9.12",
   "rel_pub": "2026-08-03",
-  "rel_days": 107,
+  "rel_days": 137,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1256,10 +1256,10 @@
    "Dockerfile": 0,
    "HCL": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

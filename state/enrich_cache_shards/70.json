@@ -1617,12 +1617,12 @@
   }
  },
  "Unstructured-IO/unstructured-ingest": {
-  "commit_90d": 30,
+  "commit_90d": 24,
   "commit_7d": 0,
-  "rel_ver": "1.12.0",
-  "rel_pub": "2026-10-27",
-  "rel_days": 22,
-  "rel_n90": 11,
+  "rel_ver": "1.12.11",
+  "rel_pub": "2026-11-19",
+  "rel_days": 29,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1637,10 +1637,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -6016,6 +6016,33 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "ars2062/mergewise": {
+  "rel_ver": "@mergewise/web@0.2.1",
+  "rel_pub": "2026-12-11",
+  "rel_days": 7,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 100,
+   "JavaScript": 0,
+   "Shell": 0,
+   "Dockerfile": 0,
+   "Go Template": 0
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

@@ -1302,11 +1302,11 @@
   }
  },
  "italo-goncalves/geoML": {
-  "commit_7d": 18,
-  "commit_90d": 250,
+  "commit_7d": 65,
+  "commit_90d": 381,
   "rel_ver": "v0.6.6",
   "rel_pub": "2026-08-17",
-  "rel_days": 93,
+  "rel_days": 123,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1318,10 +1318,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1356,10 +1356,10 @@
  },
  "moeru-ai/unspeech": {
   "commit_7d": 0,
-  "commit_90d": 2,
+  "commit_90d": 3,
   "rel_ver": "v0.1.20",
   "rel_pub": "2026-10-19",
-  "rel_days": 30,
+  "rel_days": 60,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1374,10 +1374,10 @@
    "Dockerfile": 0,
    "Just": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5405,6 +5405,47 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "VandanaSh178/ai-teaching-assistant": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 63,
+   "JavaScript": 33,
+   "CSS": 3,
+   "HTML": 1
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "modelgo/dsh-modelgo-provider": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 100
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

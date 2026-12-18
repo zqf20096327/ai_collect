@@ -1606,8 +1606,8 @@
   }
  },
  "kserve/website": {
-  "commit_90d": 29,
-  "commit_7d": 1,
+  "commit_90d": 44,
+  "commit_7d": 6,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1622,10 +1622,10 @@
    "Python": 2,
    "CSS": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1654,12 +1654,12 @@
   }
  },
  "OneYoungMean/KimodoUnityBridge": {
-  "commit_90d": 468,
-  "commit_7d": 10,
-  "rel_ver": "v2.0.18",
-  "rel_pub": "2026-08-07",
-  "rel_days": 103,
-  "rel_n90": 0,
+  "commit_90d": 270,
+  "commit_7d": 6,
+  "rel_ver": "v3.0.17",
+  "rel_pub": "2026-12-08",
+  "rel_days": 10,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1674,10 +1674,10 @@
    "Shell": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5583,6 +5583,29 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "Open-Ultron/OpenUltron": {
+  "rel_ver": "ultron-v1.1.0",
+  "rel_pub": "2026-12-16",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

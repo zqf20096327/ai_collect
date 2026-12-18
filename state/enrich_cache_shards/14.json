@@ -1072,7 +1072,7 @@
   }
  },
  "microsoft/Agent365-Samples": {
-  "commit_90d": 14,
+  "commit_90d": 24,
   "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
@@ -1088,10 +1088,10 @@
    "Apex": 8,
    "PowerShell": 4
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1121,11 +1121,11 @@
   }
  },
  "microsoft/intelligence-toolkit": {
-  "commit_90d": 20,
-  "commit_7d": 5,
+  "commit_90d": 26,
+  "commit_7d": 0,
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-10-14",
-  "rel_days": 35,
+  "rel_days": 65,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1140,10 +1140,10 @@
    "HCL": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1180,8 +1180,8 @@
   }
  },
  "AppitStudio/awesome-jev": {
-  "commit_90d": 5795,
-  "commit_7d": 520,
+  "commit_90d": 7724,
+  "commit_7d": 334,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1193,10 +1193,10 @@
    "Python": 61,
    "JavaScript": 39
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

@@ -4329,8 +4329,8 @@
   }
  },
  "hengfengliya/beayy": {
-  "rel_ver": "v0.2.42",
-  "rel_pub": "2026-10-30",
+  "rel_ver": "v0.3.3",
+  "rel_pub": "2026-12-17",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -4347,13 +4347,16 @@
    "Python": 9,
    "CSS": 4
   },
-  "enriched_at": "20261031",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261031",
+   "release": "20261218",
    "security": "20261031",
    "contrib": "20261031",
-   "lang": "20261031"
-  }
+   "lang": "20261031",
+   "commit": "20261218"
+  },
+  "commit_90d": 109,
+  "commit_7d": 13
  },
  "TOMOSIA-VIETNAM/open-erd": {
   "rel_ver": null,
@@ -5702,6 +5705,75 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "AryaBandhu/jiwa": {
+  "rel_ver": "v0.6.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 0,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 94,
+   "CSS": 2,
+   "Python": 1,
+   "HTML": 1,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "85599/kjscreener": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-07-16",
+  "rel_days": 155,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "craftlab-ai/skycraft": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 100
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

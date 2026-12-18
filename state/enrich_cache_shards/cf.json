@@ -1474,7 +1474,7 @@
   }
  },
  "AIDASLab/Awesome-Diffusion-LLM": {
-  "commit_90d": 15,
+  "commit_90d": 19,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -1484,10 +1484,10 @@
   "sec_ids": [],
   "contrib_n": 15,
   "lang": {},
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1581,7 +1581,7 @@
  "DevXT-LLC/ezlocalai": {
   "rel_ver": "v1.0.8",
   "rel_pub": "2026-03-26",
-  "rel_days": 237,
+  "rel_days": 267,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1597,9 +1597,9 @@
    "C++": 0,
    "PowerShell": 0
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
@@ -5967,13 +5967,16 @@
    "Java": 0,
    "AIDL": 0
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261218",
   "dim_ts": {
    "release": "20261213",
    "security": "20261213",
    "contrib": "20261213",
-   "lang": "20261213"
-  }
+   "lang": "20261213",
+   "commit": "20261218"
+  },
+  "commit_90d": 70,
+  "commit_7d": 70
  },
  "JatinRawal30/Cognify-AI": {
   "rel_ver": null,

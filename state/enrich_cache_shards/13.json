@@ -1377,10 +1377,10 @@
  },
  "lucidrains/evolutionary-policy-optimization": {
   "commit_90d": 10,
-  "commit_7d": 0,
+  "commit_7d": 1,
   "rel_ver": "0.2.15",
   "rel_pub": "2025-08-03",
-  "rel_days": 472,
+  "rel_days": 502,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1392,10 +1392,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

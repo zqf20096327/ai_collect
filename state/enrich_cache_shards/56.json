@@ -1003,10 +1003,10 @@
  },
  "Ladbaby/PyOmniTS": {
   "commit_7d": 0,
-  "commit_90d": 10,
+  "commit_90d": 1,
   "rel_ver": "v2.0.2",
   "rel_pub": "2026-10-11",
-  "rel_days": 38,
+  "rel_days": 68,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1019,10 +1019,10 @@
    "Python": 84,
    "Shell": 16
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

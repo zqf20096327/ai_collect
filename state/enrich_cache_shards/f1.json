@@ -5540,13 +5540,16 @@
    "JavaScript": 1,
    "Shell": 0
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261218",
   "dim_ts": {
    "release": "20261208",
    "security": "20261208",
    "contrib": "20261208",
-   "lang": "20261208"
-  }
+   "lang": "20261208",
+   "commit": "20261218"
+  },
+  "commit_90d": 67,
+  "commit_7d": 5
  },
  "tijs/mei": {
   "rel_ver": "v0.29.0",
@@ -5736,6 +5739,30 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "aw-121-wa/openmv-lite": {
+  "rel_ver": "v0.5.0-beta.1",
+  "rel_pub": "2026-12-18",
+  "rel_days": 0,
+  "rel_n90": 6,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 98,
+   "Python": 2
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

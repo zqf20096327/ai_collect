@@ -1283,11 +1283,11 @@
   }
  },
  "aerele/jarvis": {
-  "commit_90d": 3488,
-  "commit_7d": 402,
-  "rel_ver": "v16.8.3",
-  "rel_pub": "2026-11-17",
-  "rel_days": 1,
+  "commit_90d": 3594,
+  "commit_7d": 188,
+  "rel_ver": "v16.10.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1303,10 +1303,10 @@
    "CSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1343,12 +1343,12 @@
   }
  },
  "sirsjg/flux": {
-  "commit_90d": 34,
+  "commit_90d": 7,
   "commit_7d": 0,
-  "rel_ver": "v0.7.0",
-  "rel_pub": "2026-10-21",
-  "rel_days": 28,
-  "rel_n90": 3,
+  "rel_ver": "v0.8.0",
+  "rel_pub": "2026-11-26",
+  "rel_days": 22,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1363,18 +1363,18 @@
    "PowerShell": 0,
    "Shell": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "arn-c0de/Crawllama": {
-  "commit_90d": 62,
-  "commit_7d": 1,
+  "commit_90d": 106,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1389,20 +1389,20 @@
    "Batchfile": 1,
    "PowerShell": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "elevenlabs/cli": {
-  "commit_90d": 50,
-  "commit_7d": 8,
-  "rel_ver": "v1.12.2",
-  "rel_pub": "2026-11-17",
+  "commit_90d": 51,
+  "commit_7d": 4,
+  "rel_ver": "v1.20.0",
+  "rel_pub": "2026-12-17",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -1416,10 +1416,10 @@
    "Rust": 100,
    "Shell": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019"
@@ -5915,6 +5915,55 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "woodti/whisk": {
+  "rel_ver": "v0.1.9",
+  "rel_pub": "2026-12-18",
+  "rel_days": 0,
+  "rel_n90": 10,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Swift": 96,
+   "Shell": 4
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "surlymochan/evalid": {
+  "rel_ver": "v0.5.39",
+  "rel_pub": "2026-11-22",
+  "rel_days": 26,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "JavaScript": 81,
+   "Python": 18,
+   "Shell": 1
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

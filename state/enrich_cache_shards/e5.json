@@ -1128,7 +1128,7 @@
   }
  },
  "discourselab/scrapai-cli": {
-  "commit_90d": 6,
+  "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -1144,10 +1144,10 @@
    "Mako": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1317,7 +1317,7 @@
   }
  },
  "cosai-oasis/secure-ai-tooling": {
-  "commit_90d": 196,
+  "commit_90d": 101,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -1333,10 +1333,10 @@
    "Mermaid": 0,
    "CSS": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019"

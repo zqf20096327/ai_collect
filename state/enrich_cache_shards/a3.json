@@ -1310,7 +1310,7 @@
   }
  },
  "The-Martyr/Awesome-Multimodal-Reasoning": {
-  "commit_90d": 19,
+  "commit_90d": 24,
   "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
@@ -1320,10 +1320,10 @@
   "sec_ids": [],
   "contrib_n": 5,
   "lang": {},
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1379,12 +1379,12 @@
   }
  },
  "chefroger/smart-trade-ai": {
-  "rel_ver": null,
-  "rel_pub": "2026-06-23",
-  "rel_days": 118,
-  "rel_n90": 0,
+  "rel_ver": "v0.9.80",
+  "rel_pub": "2026-12-14",
+  "rel_days": 4,
+  "rel_n90": 12,
   "rel_pre": false,
-  "rel_none": true,
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -1397,9 +1397,9 @@
    "PowerShell": 2,
    "CSS": 2
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
@@ -5346,13 +5346,16 @@
   "lang": {
    "Jupyter Notebook": 100
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261218",
   "dim_ts": {
    "release": "20261206",
    "security": "20261206",
    "contrib": "20261206",
-   "lang": "20261206"
-  }
+   "lang": "20261206",
+   "commit": "20261218"
+  },
+  "commit_90d": 88,
+  "commit_7d": 0
  },
  "getbridgekit/bridgekit": {
   "rel_ver": "v0.3.11",
@@ -5668,6 +5671,54 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "ramgopal99/saydo": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 71,
+   "C#": 15,
+   "JavaScript": 12,
+   "CSS": 1,
+   "HTML": 0
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "lipengtao1985-tech/ASC": {
+  "rel_ver": "v0.3.2-preview",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
+  "rel_n90": 7,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 100,
+   "Batchfile": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

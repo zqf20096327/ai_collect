@@ -1260,10 +1260,10 @@
  "opentiny/tiny-robot": {
   "commit_7d": 3,
   "commit_90d": 79,
-  "rel_ver": "v1.0.1",
-  "rel_pub": "2026-11-10",
-  "rel_days": 8,
-  "rel_n90": 2,
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-11",
+  "rel_days": 7,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1278,19 +1278,19 @@
    "Less": 1,
    "CSS": 1
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261218",
   "dim_ts": {
    "commit": "20261120",
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019"
   }
  },
  "shengyanlin/claude-overlay": {
-  "rel_ver": "v1.28.0",
-  "rel_pub": "2026-11-11",
-  "rel_days": 7,
+  "rel_ver": "v1.32.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1304,9 +1304,9 @@
    "Batchfile": 4,
    "PowerShell": 3
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",

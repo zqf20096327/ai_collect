@@ -4757,8 +4757,8 @@
   }
  },
  "anhnx000/viet-nhu-nguoi": {
-  "rel_ver": null,
-  "rel_none": true,
+  "rel_ver": "v2.28.1",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -4768,13 +4768,20 @@
    "Python": 98,
    "Shell": 2
   },
-  "enriched_at": "20261112",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261112",
+   "release": "20261218",
    "security": "20261112",
    "contrib": "20261112",
-   "lang": "20261112"
-  }
+   "lang": "20261112",
+   "commit": "20261218"
+  },
+  "commit_90d": 42,
+  "commit_7d": 0,
+  "rel_pub": "2026-11-29",
+  "rel_days": 19,
+  "rel_n90": 12,
+  "rel_pre": false
  },
  "Prajwal7-2002/streamspec": {
   "rel_ver": "v1.1.0",
@@ -5624,6 +5631,49 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "StationSheave/repomix-desktop-gui": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 73,
+   "C": 27
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "rorkai/rork-markdown": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 63,
+   "Swift": 33,
+   "Kotlin": 1,
+   "C": 1,
+   "Makefile": 1
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

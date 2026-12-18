@@ -1098,7 +1098,7 @@
   }
  },
  "natnew/Awesome-Prompt-Engineering": {
-  "commit_90d": 25,
+  "commit_90d": 64,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -1113,10 +1113,10 @@
    "CSS": 8,
    "HTML": 2
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

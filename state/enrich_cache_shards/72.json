@@ -1527,11 +1527,11 @@
   }
  },
  "AVADSA25/codec": {
-  "commit_7d": 53,
-  "commit_90d": 299,
+  "commit_7d": 4,
+  "commit_90d": 278,
   "rel_ver": "v3.2.0",
   "rel_pub": "2026-05-29",
-  "rel_days": 173,
+  "rel_days": 203,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1547,10 +1547,10 @@
    "Shell": 1,
    "Swift": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1828,15 +1828,15 @@
    "CSS": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261218",
   "dim_ts": {
    "release": "20261126",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261118"
+   "commit": "20261218"
   },
-  "commit_90d": 73,
+  "commit_90d": 44,
   "commit_7d": 0
  },
  "ray-project/kuberay-helm": {

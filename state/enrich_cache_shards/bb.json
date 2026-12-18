@@ -1251,11 +1251,11 @@
  },
  "weaviate/typescript-client": {
   "commit_7d": 3,
-  "commit_90d": 41,
-  "rel_ver": "v3.15.1",
-  "rel_pub": "2026-10-27",
-  "rel_days": 22,
-  "rel_n90": 2,
+  "commit_90d": 75,
+  "rel_ver": "v3.15.4-wc",
+  "rel_pub": "2026-12-08",
+  "rel_days": 10,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1268,10 +1268,10 @@
    "JavaScript": 1,
    "Shell": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019"
@@ -6232,6 +6232,67 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "jailsonbronk21-sketch/coregold-usdt-vcc-xai-grok-4-2-coding-reasoning-multi-model-beginner-guide": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "mitulbidx/open-source-llm": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "qcri/cvscan": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 76,
+   "TypeScript": 23,
+   "Dockerfile": 0,
+   "CSS": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

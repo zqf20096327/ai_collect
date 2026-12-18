@@ -1227,11 +1227,11 @@
   }
  },
  "MediaMolder/mediamolder": {
-  "commit_90d": 95,
-  "commit_7d": 5,
+  "commit_90d": 217,
+  "commit_7d": 44,
   "rel_ver": "face-expression-model-v1",
   "rel_pub": "2026-08-10",
-  "rel_days": 100,
+  "rel_days": 130,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1247,10 +1247,10 @@
    "Shell": 1,
    "C": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1328,12 +1328,12 @@
   }
  },
  "umutkeltek/healthsave-observatory": {
-  "commit_90d": 438,
-  "commit_7d": 124,
-  "rel_ver": "v1.4.0",
-  "rel_pub": "2026-11-07",
-  "rel_days": 11,
-  "rel_n90": 4,
+  "commit_90d": 473,
+  "commit_7d": 36,
+  "rel_ver": "v1.6.9",
+  "rel_pub": "2026-12-15",
+  "rel_days": 3,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1348,10 +1348,10 @@
    "PLpgSQL": 3,
    "Shell": 2
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019"
@@ -1403,9 +1403,9 @@
   }
  },
  "libre-webui/libre-webui": {
-  "rel_ver": "v0.45.1",
-  "rel_pub": "2026-11-16",
-  "rel_days": 2,
+  "rel_ver": "v0.46.3",
+  "rel_pub": "2026-12-11",
+  "rel_days": 7,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1421,9 +1421,9 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
@@ -1435,8 +1435,8 @@
  "adamzhang1987/kingdee-k3cloud-mcp": {
   "rel_ver": "v1.4.2",
   "rel_pub": "2026-11-10",
-  "rel_days": 8,
-  "rel_n90": 3,
+  "rel_days": 38,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1448,9 +1448,9 @@
    "Python": 100,
    "Makefile": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
@@ -5328,6 +5328,46 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "0xTres/diagram-architect": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 83,
+   "Shell": 17
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "swaraj-khan/pocketfire": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Swift": 100,
+   "Shell": 0
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

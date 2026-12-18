@@ -1824,7 +1824,7 @@
   "commit_7d": 0,
   "rel_ver": "v.0.2.1",
   "rel_pub": "2025-02-27",
-  "rel_days": 629,
+  "rel_days": 659,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1838,10 +1838,10 @@
    "Jupyter Notebook": 17,
    "Dockerfile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -7106,6 +7106,48 @@
   "enriched_at": "20261218",
   "dim_ts": {
    "commit": "20261218",
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "YunhaoFu/dsv4ga-news-gather": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "SawhneySatvik/opendive": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Swift": 80,
+   "HTML": 15,
+   "Python": 3,
+   "CSS": 2,
+   "Shell": 0
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
    "release": "20261218",
    "security": "20261218",
    "contrib": "20261218",

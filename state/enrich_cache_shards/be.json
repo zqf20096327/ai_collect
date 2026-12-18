@@ -1496,8 +1496,8 @@
   }
  },
  "j5onrf/dots": {
-  "commit_90d": 17,
-  "commit_7d": 0,
+  "commit_90d": 22,
+  "commit_7d": 11,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1511,10 +1511,10 @@
    "QML": 9,
    "Python": 2
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1734,9 +1734,9 @@
   }
  },
  "asaotomo/Hx0-HawkEye": {
-  "rel_ver": "v1.0.7",
-  "rel_pub": "2026-10-11",
-  "rel_days": 38,
+  "rel_ver": "v1.0.8",
+  "rel_pub": "2026-12-12",
+  "rel_days": 6,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1746,9 +1746,9 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261212",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",

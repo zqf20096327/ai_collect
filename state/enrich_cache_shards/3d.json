@@ -1355,12 +1355,12 @@
   }
  },
  "ElliotXie/CASSIA": {
-  "commit_7d": 0,
-  "commit_90d": 6,
+  "commit_7d": 8,
+  "commit_90d": 9,
   "rel_ver": "v1.4.0",
   "rel_pub": "2026-09-10",
-  "rel_days": 69,
-  "rel_n90": 1,
+  "rel_days": 99,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1374,10 +1374,10 @@
    "HTML": 5,
    "Jupyter Notebook": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5884,6 +5884,46 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "Snarefrominlet/Hyperliquid-Market-Maker-CLI": {
+  "rel_ver": "v1.5",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "LevapVeeskela/lv24-vending-machine": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 100
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

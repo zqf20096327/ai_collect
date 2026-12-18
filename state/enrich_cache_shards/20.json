@@ -1186,8 +1186,8 @@
   }
  },
  "avrabyt/YouTube-Tutorials": {
-  "commit_90d": 5,
-  "commit_7d": 0,
+  "commit_90d": 6,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1198,10 +1198,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1279,11 +1279,11 @@
   }
  },
  "SimplyLiz/ckb": {
-  "commit_90d": 9,
+  "commit_90d": 400,
   "commit_7d": 0,
-  "rel_ver": "v9.3.1",
-  "rel_pub": "2026-09-13",
-  "rel_days": 66,
+  "rel_ver": "v9.4.0",
+  "rel_pub": "2026-11-20",
+  "rel_days": 28,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1299,10 +1299,10 @@
    "JavaScript": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1350,13 +1350,16 @@
    "C#": 100,
    "TypeScript": 0
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261218",
   "dim_ts": {
    "release": "20261019",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261218"
+  },
+  "commit_90d": 0,
+  "commit_7d": 0
  },
  "tingruew/DiffusionModels-In-RecSys": {
   "rel_ver": null,

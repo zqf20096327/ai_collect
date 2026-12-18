@@ -1562,10 +1562,10 @@
   }
  },
  "mengrru/Spherse": {
-  "rel_ver": "v0.6.1",
-  "rel_pub": "2026-10-21",
-  "rel_days": 28,
-  "rel_n90": 12,
+  "rel_ver": "v0.7.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 5,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1580,16 +1580,16 @@
    "Shell": 0,
    "HTML": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261118"
+   "commit": "20261218"
   },
-  "commit_90d": 124,
-  "commit_7d": 0
+  "commit_90d": 175,
+  "commit_7d": 29
  },
  "Kyros-494/kyros-ai": {
   "rel_ver": "v0.1.1",
@@ -6008,6 +6008,30 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "syed-imadulla/hack-kit": {
+  "rel_ver": "v1.2.1",
+  "rel_pub": "2026-11-19",
+  "rel_days": 29,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 98,
+   "JavaScript": 2
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

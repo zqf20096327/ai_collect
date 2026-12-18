@@ -1176,7 +1176,7 @@
   "commit_90d": 3,
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-01-01",
-  "rel_days": 321,
+  "rel_days": 351,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1190,10 +1190,10 @@
    "Makefile": 2,
    "Dockerfile": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1377,8 +1377,8 @@
   }
  },
  "jaimasih05-commits/swarm-foraging-qlearn": {
-  "commit_7d": 29,
-  "commit_90d": 564,
+  "commit_7d": 16,
+  "commit_90d": 358,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1389,10 +1389,10 @@
   "lang": {
    "HTML": 100
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5760,6 +5760,60 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "yazinsai/localgpt": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 85,
+   "Python": 13,
+   "Kotlin": 2,
+   "JavaScript": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "Wyh-4/secretgator": {
+  "rel_ver": "v0.4.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 3,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 48,
+   "TypeScript": 31,
+   "JavaScript": 19,
+   "CSS": 1,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

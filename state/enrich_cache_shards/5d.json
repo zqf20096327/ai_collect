@@ -1188,10 +1188,10 @@
    "JavaScript": 2,
    "Dockerfile": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1218,12 +1218,12 @@
   }
  },
  "VictoriaMetrics/mcp-victorialogs": {
-  "commit_7d": 0,
-  "commit_90d": 31,
-  "rel_ver": "v1.9.0",
-  "rel_pub": "2026-04-10",
-  "rel_days": 222,
-  "rel_n90": 0,
+  "commit_7d": 10,
+  "commit_90d": 66,
+  "rel_ver": "v1.12.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 0,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1238,10 +1238,10 @@
    "CSS": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5522,6 +5522,57 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "ljchang/mecha": {
+  "rel_ver": "v0.1.25",
+  "rel_pub": "2026-12-11",
+  "rel_days": 7,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 85,
+   "Python": 7,
+   "Svelte": 4,
+   "JavaScript": 4,
+   "Shell": 1
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "yihannangua/memory-playbook": {
+  "rel_ver": "v2.4.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Python": 96,
+   "Shell": 4
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

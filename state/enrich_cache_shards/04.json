@@ -5348,5 +5348,32 @@
    "contrib": "20261216",
    "lang": "20261216"
   }
+ },
+ "jaseyou/tela-rocm": {
+  "rel_ver": "v0.5.23-rocm",
+  "rel_pub": "2026-12-18",
+  "rel_days": 0,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 21,
+  "lang": {
+   "C++": 66,
+   "Cuda": 28,
+   "Python": 5,
+   "CMake": 0,
+   "C": 0
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
  }
 }

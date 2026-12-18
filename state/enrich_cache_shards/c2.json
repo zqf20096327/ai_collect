@@ -1694,11 +1694,11 @@
   }
  },
  "mr-karan/hodor": {
-  "commit_90d": 71,
-  "commit_7d": 0,
-  "rel_ver": "v0.14.0",
-  "rel_pub": "2026-11-01",
-  "rel_days": 17,
+  "commit_90d": 80,
+  "commit_7d": 7,
+  "rel_ver": "v0.16.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1713,10 +1713,10 @@
    "Just": 0,
    "Nix": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -6010,6 +6010,29 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "microsoft/frontier-sre-agent-rvas": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 8,
+  "lang": {
+   "HTML": 49,
+   "Python": 41,
+   "Shell": 2,
+   "C#": 2,
+   "HCL": 1
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

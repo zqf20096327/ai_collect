@@ -1060,8 +1060,8 @@
   }
  },
  "tidy-finance/website": {
-  "commit_90d": 18,
-  "commit_7d": 7,
+  "commit_90d": 9,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1076,10 +1076,10 @@
    "R": 1,
    "CSS": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1112,12 +1112,12 @@
   }
  },
  "dpc/tau": {
-  "commit_90d": 1226,
-  "commit_7d": 0,
-  "rel_ver": "v0.3.0",
-  "rel_pub": "2026-11-03",
-  "rel_days": 15,
-  "rel_n90": 5,
+  "commit_90d": 1082,
+  "commit_7d": 334,
+  "rel_ver": "v0.4.1",
+  "rel_pub": "2026-12-07",
+  "rel_days": 11,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1132,10 +1132,10 @@
    "Shell": 0,
    "Nix": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5307,6 +5307,128 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "lenadweb/stream-deck-ai-limits": {
+  "rel_ver": "v0.1.35.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 0,
+  "rel_n90": 10,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 7,
+  "lang": {
+   "TypeScript": 41,
+   "HTML": 35,
+   "JavaScript": 24
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "DaniyalMughal1/moonlid": {
+  "rel_ver": "v0.1.0-alpha.1",
+  "rel_pub": "2026-12-16",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Swift": 80,
+   "Kotlin": 18,
+   "Python": 1,
+   "Shell": 1,
+   "Ruby": 0
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "Tencent/TCRL": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "Shabich/Streamlet": {
+  "rel_ver": "v1.3",
+  "rel_pub": "2026-12-14",
+  "rel_days": 4,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 35,
+   "JavaScript": 27,
+   "Shell": 21,
+   "PowerShell": 10,
+   "HTML": 7
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "Fato07/llm-prompt-injection-test-pack": {
+  "rel_ver": "v0.3.0",
+  "rel_pub": "2026-12-09",
+  "rel_days": 9,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 98,
+   "Tape": 2
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

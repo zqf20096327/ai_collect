@@ -892,12 +892,12 @@
   }
  },
  "aymara/lima": {
-  "commit_7d": 0,
-  "commit_90d": 21,
-  "rel_ver": "Lima-2.1.0-bb02c516d901a8b943d2",
-  "rel_pub": "2019-06-14",
-  "rel_days": 2714,
-  "rel_n90": 0,
+  "commit_7d": 16,
+  "commit_90d": 163,
+  "rel_ver": "4.2.1",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -912,21 +912,21 @@
    "QML": 1,
    "Shell": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "master/tensorflow-riemopt": {
-  "commit_7d": 4,
-  "commit_90d": 56,
+  "commit_7d": 0,
+  "commit_90d": 63,
   "rel_ver": "v0.1.0",
   "rel_pub": "2020-10-16",
-  "rel_days": 2224,
+  "rel_days": 2254,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -938,10 +938,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -975,10 +975,10 @@
  },
  "sQUlearn/squlearn": {
   "commit_7d": 0,
-  "commit_90d": 44,
+  "commit_90d": 14,
   "rel_ver": "v0.12.0",
   "rel_pub": "2026-10-26",
-  "rel_days": 23,
+  "rel_days": 53,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -990,10 +990,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5577,6 +5577,31 @@
   "enriched_at": "20261218",
   "dim_ts": {
    "commit": "20261218",
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "caudal-labs/caudal": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 4,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 7,
+  "lang": {
+   "Python": 57,
+   "Java": 42,
+   "Shell": 1
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
    "release": "20261218",
    "security": "20261218",
    "contrib": "20261218",

@@ -1580,13 +1580,16 @@
    "HTML": 2,
    "Shell": 0
   },
-  "enriched_at": "20261020",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261020",
+   "release": "20261218",
    "security": "20261020",
    "contrib": "20261020",
-   "lang": "20261020"
-  }
+   "lang": "20261020",
+   "commit": "20261218"
+  },
+  "commit_90d": 2249,
+  "commit_7d": 315
  },
  "Rayyan9477/AutoApply-AI-Agentic-Browser-Automation-for-Job-Search": {
   "rel_ver": null,
@@ -5963,6 +5966,29 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "qlheric/frontend-showcase": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 57,
+   "Vue": 29,
+   "CSS": 6,
+   "JavaScript": 5,
+   "HTML": 2
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

@@ -1439,12 +1439,12 @@
   }
  },
  "T-Crypt/aphotic-hypr": {
-  "commit_7d": 0,
-  "commit_90d": 808,
+  "commit_7d": 1,
+  "commit_90d": 350,
   "rel_ver": "v2.0.10",
   "rel_pub": "2026-11-01",
-  "rel_days": 17,
-  "rel_n90": 12,
+  "rel_days": 47,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1459,21 +1459,21 @@
    "JavaScript": 6,
    "Lua": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "xiaobaidadada/filecat": {
-  "commit_7d": 17,
-  "commit_90d": 329,
-  "rel_ver": "v7.30.0",
-  "rel_pub": "2026-11-13",
-  "rel_days": 5,
+  "commit_7d": 65,
+  "commit_90d": 425,
+  "rel_ver": "v7.62.4",
+  "rel_pub": "2026-12-18",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1489,10 +1489,10 @@
    "HTML": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5820,13 +5820,16 @@
    "Shell": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261218",
   "dim_ts": {
    "release": "20261211",
    "security": "20261211",
    "contrib": "20261211",
-   "lang": "20261211"
-  }
+   "lang": "20261211",
+   "commit": "20261218"
+  },
+  "commit_90d": 5,
+  "commit_7d": 0
  },
  "brunocampos01/predicting-retail-churn-with-azure-ml-studio": {
   "rel_ver": null,

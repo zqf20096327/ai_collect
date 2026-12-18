@@ -1411,22 +1411,22 @@
    "Shell": 0,
    "C++": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "wso2/agent-manager": {
-  "commit_90d": 2349,
-  "commit_7d": 141,
-  "rel_ver": "amp/v2026.11.0",
-  "rel_pub": "2026-10-29",
-  "rel_days": 20,
-  "rel_n90": 7,
+  "commit_90d": 2615,
+  "commit_7d": 116,
+  "rel_ver": "amp-instrumentation/v0.5.1",
+  "rel_pub": "2026-12-10",
+  "rel_days": 8,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1441,10 +1441,10 @@
    "Shell": 5,
    "CSS": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1529,10 +1529,10 @@
   }
  },
  "stabgan/openrouter-mcp-multimodal": {
-  "rel_ver": "v5.1.3",
-  "rel_pub": "2026-10-22",
-  "rel_days": 27,
-  "rel_n90": 11,
+  "rel_ver": "v6.1.1",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1546,9 +1546,9 @@
    "Python": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
@@ -5401,6 +5401,104 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "Ray-zuo/DeepDive": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-12-16",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 12,
+  "lang": {
+   "Python": 61,
+   "Swift": 28,
+   "Rust": 7,
+   "HTML": 2,
+   "Shell": 1
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "Zoe4370/TransInterp": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 83,
+   "TeX": 17
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "solo812/Contexture": {
+  "rel_ver": "1.3",
+  "rel_pub": "2026-12-16",
+  "rel_days": 2,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 81,
+   "JavaScript": 10,
+   "TypeScript": 4,
+   "Rust": 3,
+   "CSS": 1
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "wayofell/international-student-rag-agent": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 99,
+   "Dockerfile": 1
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

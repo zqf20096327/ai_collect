@@ -1424,11 +1424,11 @@
   }
  },
  "tlcdv/the_consciousness_ai": {
-  "commit_7d": 7,
-  "commit_90d": 179,
+  "commit_7d": 2,
+  "commit_90d": 151,
   "rel_ver": "v1.7.0",
   "rel_pub": "2026-11-15",
-  "rel_days": 3,
+  "rel_days": 33,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1443,10 +1443,10 @@
    "C#": 0,
    "HTML": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4384,13 +4384,16 @@
    "JavaScript": 1,
    "Swift": 0
   },
-  "enriched_at": "20261109",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261109",
+   "release": "20261218",
    "security": "20261109",
    "contrib": "20261109",
-   "lang": "20261109"
-  }
+   "lang": "20261109",
+   "commit": "20261218"
+  },
+  "commit_90d": 92,
+  "commit_7d": 3
  },
  "Sushegaad/Responsible-AI-Model-Evaluations": {
   "rel_ver": "v1.0.0",
@@ -5318,6 +5321,23 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "hecateadis-ux/coregold-usdt-vcc-free-trial-saas-codeant-ai-prevent-auto-renewal-guide": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

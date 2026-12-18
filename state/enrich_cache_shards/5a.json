@@ -1253,11 +1253,11 @@
   }
  },
  "argonne-lcf/dlio_benchmark": {
-  "commit_90d": 4,
-  "commit_7d": 0,
+  "commit_90d": 13,
+  "commit_7d": 1,
   "rel_ver": "v2.0.1",
   "rel_pub": "2025-10-28",
-  "rel_days": 386,
+  "rel_days": 416,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1270,24 +1270,24 @@
    "Python": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "BeOnAuto/runtime": {
-  "commit_90d": 250,
-  "commit_7d": 105,
-  "rel_ver": "v0.57.0",
+  "commit_90d": 1,
+  "commit_7d": 0,
+  "rel_ver": null,
   "rel_pub": "2026-11-16",
   "rel_days": 2,
   "rel_n90": 10,
   "rel_pre": false,
-  "rel_none": false,
+  "rel_none": true,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -1298,10 +1298,10 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5645,6 +5645,33 @@
    "security": "20261214",
    "contrib": "20261214",
    "lang": "20261214"
+  }
+ },
+ "MoonlightClarity/BLACKICE": {
+  "rel_ver": "v2.52.1",
+  "rel_pub": "2026-12-18",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "JavaScript": 97,
+   "CSS": 2,
+   "PowerShell": 1,
+   "C#": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

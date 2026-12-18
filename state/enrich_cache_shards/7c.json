@@ -1429,7 +1429,7 @@
   }
  },
  "jube-home/aml-fraud-transaction-monitoring": {
-  "commit_90d": 119,
+  "commit_90d": 74,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -1445,22 +1445,22 @@
    "HTML": 1,
    "Smalltalk": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "murf-ai/murf-python-sdk": {
-  "commit_90d": 3,
+  "commit_90d": 11,
   "commit_7d": 0,
-  "rel_ver": "2.3.0",
-  "rel_pub": "2026-03-05",
-  "rel_days": 258,
-  "rel_n90": 0,
+  "rel_ver": "2.4.2",
+  "rel_pub": "2026-12-03",
+  "rel_days": 15,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1471,10 +1471,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1483,7 +1483,7 @@
  "Codeturion/unreal-api-mcp": {
   "rel_ver": "v0.3.1",
   "rel_pub": "2026-10-11",
-  "rel_days": 38,
+  "rel_days": 68,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1495,16 +1495,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261118"
+   "commit": "20261218"
   },
-  "commit_90d": 3,
-  "commit_7d": 0
+  "commit_90d": 4,
+  "commit_7d": 1
  },
  "aws-samples/serverless-genai-food-analyzer-app": {
   "rel_ver": null,

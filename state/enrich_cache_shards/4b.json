@@ -781,8 +781,8 @@
   }
  },
  "r1c7/CluxMate": {
-  "commit_90d": 253,
-  "commit_7d": 1,
+  "commit_90d": 10,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -797,10 +797,10 @@
    "CSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1045,10 +1045,10 @@
   }
  },
  "omarluq/cc-relay": {
-  "rel_ver": "v0.0.18",
-  "rel_pub": "2026-11-16",
-  "rel_days": 2,
-  "rel_n90": 1,
+  "rel_ver": "v0.0.24",
+  "rel_pub": "2026-12-15",
+  "rel_days": 3,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1062,9 +1062,9 @@
    "HTML": 2,
    "Dockerfile": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
@@ -4872,6 +4872,26 @@
   "enriched_at": "20261218",
   "dim_ts": {
    "commit": "20261218",
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "danielwh2/afm": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 69,
+   "Python": 31
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
    "release": "20261218",
    "security": "20261218",
    "contrib": "20261218",

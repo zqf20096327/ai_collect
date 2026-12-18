@@ -1187,7 +1187,7 @@
   }
  },
  "RioShiina47/comfy-webui": {
-  "commit_90d": 30,
+  "commit_90d": 25,
   "commit_7d": 4,
   "rel_ver": null,
   "rel_none": true,
@@ -1199,10 +1199,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1279,13 +1279,13 @@
   }
  },
  "NeuroSkill-com/skill": {
-  "commit_90d": 72,
-  "commit_7d": 15,
-  "rel_ver": "v0.1.2",
-  "rel_pub": "2026-11-13",
-  "rel_days": 5,
+  "commit_90d": 76,
+  "commit_7d": 0,
+  "rel_ver": "v0.1.4-rc.4",
+  "rel_pub": "2026-12-09",
+  "rel_days": 9,
   "rel_n90": 12,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -1299,10 +1299,10 @@
    "JavaScript": 3,
    "Shell": 2
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5234,6 +5234,33 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "valuz-ai/valuz-oss": {
+  "rel_ver": "v0.6.0",
+  "rel_pub": "2026-09-10",
+  "rel_days": 99,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 8,
+  "lang": {
+   "Python": 62,
+   "TypeScript": 33,
+   "Go": 2,
+   "JavaScript": 1,
+   "HTML": 1
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

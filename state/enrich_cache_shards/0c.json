@@ -5943,5 +5943,32 @@
    "contrib": "20261218",
    "lang": "20261218"
   }
+ },
+ "starixs/SeedDive": {
+  "rel_ver": "v0.5.4-nc.1",
+  "rel_pub": "2026-12-16",
+  "rel_days": 2,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 14,
+  "lang": {
+   "Python": 53,
+   "Swift": 38,
+   "Rust": 8,
+   "Shell": 1,
+   "Makefile": 0
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
  }
 }

@@ -1164,18 +1164,18 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "aws-samples/generative-ai-on-amazon-sagemaker": {
-  "commit_90d": 140,
-  "commit_7d": 27,
+  "commit_90d": 187,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1189,21 +1189,21 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "mitmath/JuliaComputation": {
-  "commit_90d": 73,
-  "commit_7d": 1,
+  "commit_90d": 61,
+  "commit_7d": 5,
   "rel_ver": "Fall2022",
   "rel_pub": "2023-09-04",
-  "rel_days": 1171,
+  "rel_days": 1201,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1217,10 +1217,10 @@
    "HTML": 32,
    "Julia": 22
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1353,10 +1353,10 @@
   }
  },
  "microsoft/AI-in-One-Dashboard": {
-  "rel_ver": "v2.0.1-preview",
-  "rel_pub": "2026-11-17",
-  "rel_days": 1,
-  "rel_n90": 2,
+  "rel_ver": "v2.0.2-preview",
+  "rel_pub": "2026-12-16",
+  "rel_days": 2,
+  "rel_n90": 4,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
@@ -1370,9 +1370,9 @@
    "Python": 7,
    "Bicep": 2
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
@@ -5334,6 +5334,52 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "parabol-tum/i2dl-exam-qa": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 55,
+   "TypeScript": 18,
+   "CSS": 11,
+   "Vue": 7,
+   "Astro": 7
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "Miracleofwinds/macflash": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Objective-C++": 54,
+   "Python": 16,
+   "Metal": 11,
+   "C++": 11,
+   "Shell": 7
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

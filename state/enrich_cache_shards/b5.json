@@ -5081,13 +5081,16 @@
    "Kotlin": 3,
    "HTML": 0
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261218",
   "dim_ts": {
    "release": "20261122",
    "security": "20261122",
    "contrib": "20261122",
-   "lang": "20261122"
-  }
+   "lang": "20261122",
+   "commit": "20261218"
+  },
+  "commit_90d": 62,
+  "commit_7d": 7
  },
  "visitantexbox64-byte/coregold-usdt-vcc-november-terms-churn-selection-guide": {
   "rel_ver": null,
@@ -5665,6 +5668,29 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "minkhant1996/SoeMind-OpenCreator": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 88,
+   "JavaScript": 6,
+   "Rust": 2,
+   "Shell": 2,
+   "Batchfile": 1
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

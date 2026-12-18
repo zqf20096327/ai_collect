@@ -1463,12 +1463,12 @@
   }
  },
  "AmineDjeghri/generative-ai-project-template": {
-  "commit_7d": 0,
-  "commit_90d": 19,
-  "rel_ver": "v1.1.0",
-  "rel_pub": "2026-11-05",
-  "rel_days": 13,
-  "rel_n90": 6,
+  "commit_7d": 10,
+  "commit_90d": 44,
+  "rel_ver": "v1.1.3",
+  "rel_pub": "2026-12-11",
+  "rel_days": 7,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1481,10 +1481,10 @@
    "Makefile": 22,
    "Dockerfile": 2
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1525,7 +1525,7 @@
   "commit_90d": 106,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-06-02",
-  "rel_days": 169,
+  "rel_days": 199,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1540,18 +1540,18 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "auto-agent-protocol/auto-agent-protocol": {
-  "commit_7d": 0,
-  "commit_90d": 18,
+  "commit_7d": 1,
+  "commit_90d": 11,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1566,10 +1566,10 @@
    "JavaScript": 5,
    "Python": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

@@ -1699,9 +1699,9 @@
    "Python": 95,
    "Shell": 5
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
@@ -5873,13 +5873,16 @@
    "Shell": 3,
    "JavaScript": 1
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261218",
   "dim_ts": {
    "release": "20261206",
    "security": "20261206",
    "contrib": "20261206",
-   "lang": "20261206"
-  }
+   "lang": "20261206",
+   "commit": "20261218"
+  },
+  "commit_90d": 616,
+  "commit_7d": 123
  },
  "di37/system-design-skills": {
   "rel_ver": null,
@@ -6270,6 +6273,80 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "Lornatang/ESPCN-PyTorch": {
+  "commit_90d": 1,
+  "commit_7d": 1,
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2021-12-01",
+  "rel_days": 1843,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "commit": "20261218",
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "CR10-dv/geospatial-learn": {
+  "rel_ver": "v0.3",
+  "rel_pub": "2020-07-31",
+  "rel_days": 2331,
+  "rel_n90": 0,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 92,
+   "Jupyter Notebook": 8,
+   "TeX": 0
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "ReaVideoLab/videomd": {
+  "rel_ver": "v1.2.0",
+  "rel_pub": "2026-11-12",
+  "rel_days": 36,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

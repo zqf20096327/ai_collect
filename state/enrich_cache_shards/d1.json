@@ -1357,8 +1357,8 @@
   }
  },
  "heavenaruba/codified-prompt-rule-engine": {
-  "commit_90d": 556,
-  "commit_7d": 28,
+  "commit_90d": 354,
+  "commit_7d": 15,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1369,10 +1369,10 @@
   "lang": {
    "HTML": 100
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1432,11 +1432,11 @@
   }
  },
  "ianalloway/solvent-agent": {
-  "commit_90d": 133,
-  "commit_7d": 8,
+  "commit_90d": 155,
+  "commit_7d": 7,
   "rel_ver": "v0.3.1",
   "rel_pub": "2026-10-31",
-  "rel_days": 18,
+  "rel_days": 48,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -1451,10 +1451,10 @@
    "HTML": 0,
    "CSS": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1511,7 +1511,7 @@
  "rosenthj/Winter": {
   "rel_ver": "v5.0",
   "rel_pub": "2026-05-27",
-  "rel_days": 175,
+  "rel_days": 205,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1525,9 +1525,9 @@
    "C": 5,
    "Makefile": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
@@ -6166,6 +6166,71 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "kendrekaran/glide": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Swift": 99,
+   "Shell": 0,
+   "Python": 0
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "phongvanvu/model-hub": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "luumlabs/Faro": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 88,
+   "Swift": 5,
+   "CSS": 2,
+   "Python": 2,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

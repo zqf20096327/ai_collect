@@ -1570,8 +1570,8 @@
   }
  },
  "aliang-one/aliangboard": {
-  "commit_90d": 1329,
-  "commit_7d": 3,
+  "commit_90d": 116,
+  "commit_7d": 6,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1586,21 +1586,21 @@
    "HTML": 0,
    "Shell": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "wink-wink-wink555/MarkiNote": {
-  "commit_90d": 6,
+  "commit_90d": 27,
   "commit_7d": 0,
   "rel_ver": "v3.0.1",
   "rel_pub": "2026-04-12",
-  "rel_days": 220,
+  "rel_days": 250,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1616,10 +1616,10 @@
    "PowerShell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4397,13 +4397,13 @@
   }
  },
  "IBM/aspera-cli": {
-  "commit_90d": 823,
-  "commit_7d": 102,
-  "rel_ver": "v4.29.0",
-  "rel_pub": "2026-11-17",
-  "rel_days": 1,
+  "commit_90d": 830,
+  "commit_7d": 21,
+  "rel_ver": "nightly",
+  "rel_pub": "2026-11-22",
+  "rel_days": 26,
   "rel_n90": 8,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -4417,10 +4417,10 @@
    "JavaScript": 0,
    "PowerShell": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261118",
    "contrib": "20261118",
    "lang": "20261118"
@@ -5079,6 +5079,33 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "caiobarbosa-ads/hipocampo": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 92,
+   "CSS": 6,
+   "HTML": 1,
+   "Shell": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

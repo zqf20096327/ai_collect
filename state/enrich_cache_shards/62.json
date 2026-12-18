@@ -1012,7 +1012,7 @@
  },
  "boris-kz/CogAlg": {
   "commit_7d": 7,
-  "commit_90d": 74,
+  "commit_90d": 90,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1026,19 +1026,19 @@
    "Julia": 0,
    "C": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019"
   }
  },
  "antiv/mate": {
-  "rel_ver": "v2.0.1",
-  "rel_pub": "2026-11-16",
-  "rel_days": 2,
+  "rel_ver": "v2.4.0",
+  "rel_pub": "2026-12-08",
+  "rel_days": 10,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1056,9 +1056,9 @@
    "CSS": 1,
    "PLpgSQL": 1
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
@@ -4972,6 +4972,27 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "phd-benel/VPMBGI": {
+  "rel_ver": "dataset",
+  "rel_pub": "2023-02-14",
+  "rel_days": 1403,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

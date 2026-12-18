@@ -1263,12 +1263,12 @@
   }
  },
  "gesta-run/subpool": {
-  "commit_90d": 154,
-  "commit_7d": 5,
+  "commit_90d": 126,
+  "commit_7d": 1,
   "rel_ver": "v0.5.0",
   "rel_pub": "2026-10-12",
-  "rel_days": 37,
-  "rel_n90": 5,
+  "rel_days": 67,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1283,18 +1283,18 @@
    "JavaScript": 1,
    "HTML": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "deepset-ai/haystack-integrations": {
-  "commit_90d": 48,
-  "commit_7d": 1,
+  "commit_90d": 47,
+  "commit_7d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1306,10 +1306,10 @@
    "Python": 93,
    "Shell": 7
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

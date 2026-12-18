@@ -1213,7 +1213,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.7.0",
   "rel_pub": "2022-03-23",
-  "rel_days": 1701,
+  "rel_days": 1731,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1226,18 +1226,18 @@
    "Python": 100,
    "JavaScript": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "onlyoneshakibul/magic-eraser-studio": {
-  "commit_90d": 564,
-  "commit_7d": 29,
+  "commit_90d": 357,
+  "commit_7d": 16,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1248,10 +1248,10 @@
   "lang": {
    "HTML": 100
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1308,12 +1308,12 @@
   }
  },
  "VeriTeknik/pluggedin-app": {
-  "commit_90d": 108,
+  "commit_90d": 8,
   "commit_7d": 0,
   "rel_ver": "v4.1.0",
   "rel_pub": "2026-09-11",
-  "rel_days": 68,
-  "rel_n90": 2,
+  "rel_days": 98,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 6,
@@ -1335,10 +1335,10 @@
    "PLpgSQL": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5392,6 +5392,26 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "AzamatSafarov/hermes-notebooklm-bridge": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Python": 81,
+   "JavaScript": 19
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

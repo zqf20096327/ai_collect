@@ -1095,11 +1095,11 @@
  },
  "windreamer/flash-attention3-wheels": {
   "commit_7d": 0,
-  "commit_90d": 6,
-  "rel_ver": "2026.11.09-71be1b9",
-  "rel_pub": "2026-11-09",
-  "rel_days": 9,
-  "rel_n90": 5,
+  "commit_90d": 1,
+  "rel_ver": "2026.12.07-058d025",
+  "rel_pub": "2026-12-07",
+  "rel_days": 11,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1113,10 +1113,10 @@
    "Jinja": 25,
    "Shell": 4
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5048,6 +5048,60 @@
   "enriched_at": "20261218",
   "dim_ts": {
    "commit": "20261218",
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "hungga1711/workaio": {
+  "rel_ver": "v1.1.1",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 92,
+   "JavaScript": 4,
+   "PLpgSQL": 2,
+   "MDX": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "rekanara/nara-clipper": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 3,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Go": 40,
+   "TypeScript": 37,
+   "Python": 20,
+   "CSS": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
    "release": "20261218",
    "security": "20261218",
    "contrib": "20261218",

@@ -1153,7 +1153,7 @@
   "commit_90d": 0,
   "rel_ver": "rocm-7.2.3",
   "rel_pub": "2026-05-05",
-  "rel_days": 197,
+  "rel_days": 227,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1169,10 +1169,10 @@
    "CMake": 0,
    "C": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1206,11 +1206,11 @@
   }
  },
  "milvus-io/milvus-docs": {
-  "commit_7d": 35,
-  "commit_90d": 341,
+  "commit_7d": 7,
+  "commit_90d": 369,
   "rel_ver": "v2.4.6-preview",
   "rel_pub": "2024-07-08",
-  "rel_days": 863,
+  "rel_days": 893,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1223,10 +1223,10 @@
    "JavaScript": 100,
    "Shell": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5780,6 +5780,52 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "oyedelemartins480-lab/spam-classifier": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "therealacaii/codeberth": {
+  "rel_ver": "2.5.0-codeberth.23",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 62,
+   "MDX": 23,
+   "Rust": 12,
+   "CSS": 2,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }
