@@ -1,9 +1,9 @@
 {
  "unslothai/unsloth": {
-  "commit_7d": 1227,
-  "commit_90d": 10301,
-  "rel_ver": "v0.1.932-beta",
-  "rel_pub": "2026-12-10",
+  "commit_7d": 1338,
+  "commit_90d": 11241,
+  "rel_ver": "v0.1.936-beta",
+  "rel_pub": "2026-12-17",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -20,20 +20,20 @@
    "Shell": 2,
    "Rust": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "can1357/oh-my-pi": {
-  "commit_7d": 1553,
-  "commit_90d": 25324,
-  "rel_ver": "v19.4.11",
-  "rel_pub": "2026-12-10",
+  "commit_7d": 1203,
+  "commit_90d": 25467,
+  "rel_ver": "v19.8.0",
+  "rel_pub": "2026-12-17",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -50,10 +50,10 @@
    "CSS": 0,
    "Nix": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -111,11 +111,11 @@
   }
  },
  "vllm-project/semantic-router": {
-  "commit_90d": 1857,
-  "commit_7d": 147,
+  "commit_90d": 1952,
+  "commit_7d": 214,
   "rel_ver": "v0.5.0",
   "rel_pub": "2026-12-02",
-  "rel_days": 9,
+  "rel_days": 16,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -133,10 +133,10 @@
    "CSS": 2,
    "Shell": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -259,11 +259,11 @@
   }
  },
  "NxcoreAI/EverRoom": {
-  "commit_90d": 65,
+  "commit_90d": 12,
   "commit_7d": 0,
   "rel_ver": "fa-v0.1.9-fa.20261122.5",
   "rel_pub": "2026-11-22",
-  "rel_days": 13,
+  "rel_days": 26,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -279,10 +279,10 @@
    "HTML": 0,
    "Python": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1318,11 +1318,11 @@
   }
  },
  "yeasy/ai_security_guide": {
-  "commit_90d": 55,
-  "commit_7d": 0,
+  "commit_90d": 74,
+  "commit_7d": 13,
   "rel_ver": "preview-pdf",
   "rel_pub": "2026-03-29",
-  "rel_days": 234,
+  "rel_days": 264,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1334,10 +1334,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1372,12 +1372,12 @@
   }
  },
  "hyperfx-ai/marketing-skills": {
-  "commit_90d": 14,
-  "commit_7d": 1,
-  "rel_ver": "v1.2.7",
-  "rel_pub": "2026-11-11",
-  "rel_days": 7,
-  "rel_n90": 5,
+  "commit_90d": 27,
+  "commit_7d": 12,
+  "rel_ver": "v1.3.2",
+  "rel_pub": "2026-12-16",
+  "rel_days": 2,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1389,10 +1389,10 @@
    "Python": 86,
    "Shell": 14
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

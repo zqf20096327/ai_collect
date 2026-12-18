@@ -1,7 +1,7 @@
 {
  "speedyapply/2027-AI-College-Jobs": {
-  "commit_7d": 6,
-  "commit_90d": 88,
+  "commit_7d": 8,
+  "commit_90d": 89,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -10,22 +10,22 @@
   "sec_ids": [],
   "contrib_n": 2,
   "lang": {},
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "FlorianBruniaux/claude-code-ultimate-guide": {
-  "commit_7d": 20,
-  "commit_90d": 388,
+  "commit_7d": 31,
+  "commit_90d": 382,
   "rel_ver": "v3.47.0",
   "rel_pub": "2026-12-02",
-  "rel_days": 9,
-  "rel_n90": 12,
+  "rel_days": 16,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -40,10 +40,10 @@
    "TypeScript": 12,
    "Shell": 10
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -80,11 +80,11 @@
   }
  },
  "yvgude/lean-ctx": {
-  "commit_7d": 18,
-  "commit_90d": 735,
-  "rel_ver": "v3.12.17",
-  "rel_pub": "2026-12-10",
-  "rel_days": 1,
+  "commit_7d": 24,
+  "commit_90d": 711,
+  "rel_ver": "v3.12.23",
+  "rel_pub": "2026-12-18",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -109,10 +109,10 @@
    "JavaScript": 2,
    "TypeScript": 2
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1348,11 +1348,11 @@
    "JavaScript": 8,
    "Shell": 4
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261218",
   "dim_ts": {
    "commit": "20261214",
    "release": "20261214",
-   "security": "20261118",
+   "security": "20261218",
    "contrib": "20261019",
    "lang": "20261019"
   }
@@ -1455,9 +1455,9 @@
    "TypeScript": 6,
    "Astro": 3
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
@@ -5723,6 +5723,32 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "nums-ai/causilo": {
+  "commit_90d": 57,
+  "commit_7d": 2,
+  "rel_ver": "v1.5.1",
+  "rel_pub": "2026-11-26",
+  "rel_days": 22,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "commit": "20261218",
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

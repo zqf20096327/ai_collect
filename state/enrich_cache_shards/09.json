@@ -1,10 +1,10 @@
 {
  "qax-os/excelize": {
-  "commit_7d": 5,
-  "commit_90d": 58,
+  "commit_7d": 7,
+  "commit_90d": 59,
   "rel_ver": "v2.11.1",
   "rel_pub": "2026-11-02",
-  "rel_days": 39,
+  "rel_days": 46,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -25,10 +25,10 @@
   "lang": {
    "Go": 100
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5060,6 +5060,60 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "turbo-tan/tqllm": {
+  "commit_90d": 482,
+  "commit_7d": 222,
+  "rel_ver": "v3.3.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 8,
+  "lang": {
+   "C++": 62,
+   "Cuda": 29,
+   "Python": 5,
+   "HTML": 1,
+   "NASL": 1
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "commit": "20261218",
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
+  }
+ },
+ "galinabell/world-machine": {
+  "commit_90d": 8,
+  "commit_7d": 6,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 67,
+   "Python": 16,
+   "Ruby": 16
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "commit": "20261218",
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

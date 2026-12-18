@@ -89,11 +89,11 @@
   }
  },
  "huggingface/tokenizers": {
-  "commit_7d": 35,
-  "commit_90d": 187,
+  "commit_7d": 10,
+  "commit_90d": 171,
   "rel_ver": "v1.0.0-rc.6",
   "rel_pub": "2026-12-10",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 6,
   "rel_pre": true,
   "rel_none": false,
@@ -109,10 +109,10 @@
    "TypeScript": 1,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -120,11 +120,11 @@
  },
  "miurla/morphic": {
   "commit_7d": 4,
-  "commit_90d": 92,
+  "commit_90d": 82,
   "rel_ver": "v1.11.0",
   "rel_pub": "2026-11-28",
-  "rel_days": 13,
-  "rel_n90": 5,
+  "rel_days": 20,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -139,10 +139,10 @@
    "JavaScript": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -306,7 +306,7 @@
   "commit_90d": 1,
   "rel_ver": "v3.12.3",
   "rel_pub": "2026-08-29",
-  "rel_days": 103,
+  "rel_days": 111,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -320,10 +320,10 @@
    "Batchfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

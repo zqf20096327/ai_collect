@@ -1,7 +1,7 @@
 {
  "punkpeye/awesome-mcp-servers": {
-  "commit_7d": 12,
-  "commit_90d": 3523,
+  "commit_7d": 16,
+  "commit_90d": 2923,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -10,10 +10,10 @@
   "sec_ids": [],
   "contrib_n": 446,
   "lang": {},
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -230,11 +230,11 @@
   }
  },
  "letta-ai/letta-code": {
-  "commit_90d": 1146,
-  "commit_7d": 105,
-  "rel_ver": "v0.34.98",
-  "rel_pub": "2026-12-08",
-  "rel_days": 3,
+  "commit_90d": 1100,
+  "commit_7d": 71,
+  "rel_ver": "v0.34.104",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -250,10 +250,10 @@
    "Python": 0,
    "MDX": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -285,7 +285,7 @@
  },
  "rafska/awesome-local-llm": {
   "commit_90d": 47,
-  "commit_7d": 3,
+  "commit_7d": 5,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -294,10 +294,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261216",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1062,12 +1062,12 @@
   }
  },
  "huggingface/swift-jinja": {
-  "commit_90d": 40,
-  "commit_7d": 7,
-  "rel_ver": "3.2.1",
-  "rel_pub": "2026-11-17",
-  "rel_days": 1,
-  "rel_n90": 8,
+  "commit_90d": 44,
+  "commit_7d": 1,
+  "rel_ver": "3.4.0",
+  "rel_pub": "2026-12-08",
+  "rel_days": 10,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1078,10 +1078,10 @@
   "lang": {
    "Swift": 100
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1308,11 +1308,11 @@
    "Dockerfile": 1,
    "Makefile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
    "commit": "20261019",
    "release": "20261019",
-   "security": "20261118",
+   "security": "20261218",
    "contrib": "20261019",
    "lang": "20261019"
   }

@@ -52,11 +52,11 @@
   }
  },
  "langchain-ai/langchainjs": {
-  "commit_7d": 51,
-  "commit_90d": 278,
-  "rel_ver": "@langchain/xai@1.5.10",
-  "rel_pub": "2026-12-10",
-  "rel_days": 1,
+  "commit_7d": 24,
+  "commit_90d": 300,
+  "rel_ver": "@langchain/xai@1.5.12",
+  "rel_pub": "2026-12-16",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -78,10 +78,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -145,11 +145,11 @@
   }
  },
  "haris-musa/excel-mcp-server": {
-  "commit_90d": 221,
-  "commit_7d": 14,
-  "rel_ver": "v2.5.1",
-  "rel_pub": "2026-12-10",
-  "rel_days": 1,
+  "commit_90d": 231,
+  "commit_7d": 10,
+  "rel_ver": "v2.5.4",
+  "rel_pub": "2026-12-13",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -171,10 +171,10 @@
    "Python": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -302,11 +302,11 @@
   }
  },
  "Kav-K/GPTDiscord": {
-  "commit_90d": 28,
-  "commit_7d": 6,
+  "commit_90d": 29,
+  "commit_7d": 1,
   "rel_ver": "v13.2.6",
   "rel_pub": "2026-10-18",
-  "rel_days": 54,
+  "rel_days": 61,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -319,10 +319,10 @@
    "Python": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -789,7 +789,7 @@
   }
  },
  "microsoft/Build-CLI": {
-  "commit_90d": 12,
+  "commit_90d": 11,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -802,10 +802,10 @@
    "TypeScript": 86,
    "JavaScript": 14
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1295,12 +1295,12 @@
   }
  },
  "kishormorol/cli-faq-shortcuts": {
-  "commit_90d": 43,
+  "commit_90d": 41,
   "commit_7d": 0,
   "rel_ver": "v1.3.2",
   "rel_pub": "2026-10-29",
-  "rel_days": 20,
-  "rel_n90": 6,
+  "rel_days": 50,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1311,10 +1311,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

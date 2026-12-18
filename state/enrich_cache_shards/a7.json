@@ -1,7 +1,7 @@
 {
  "asgeirtj/system_prompts_leaks": {
-  "commit_7d": 19,
-  "commit_90d": 247,
+  "commit_7d": 45,
+  "commit_90d": 284,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -16,21 +16,21 @@
    "Jinja": 0,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "langchain-ai/langgraph": {
-  "commit_7d": 55,
-  "commit_90d": 336,
-  "rel_ver": "cli==0.5.1",
-  "rel_pub": "2026-12-11",
-  "rel_days": 0,
+  "commit_7d": 19,
+  "commit_90d": 346,
+  "rel_ver": "1.3.4",
+  "rel_pub": "2026-12-16",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -55,10 +55,10 @@
    "JavaScript": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -382,11 +382,11 @@
   }
  },
  "proxysoul/Empryo": {
-  "commit_90d": 24,
-  "commit_7d": 0,
+  "commit_90d": 15,
+  "commit_7d": 4,
   "rel_ver": "v2.20.25",
   "rel_pub": "2026-07-12",
-  "rel_days": 136,
+  "rel_days": 159,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -402,10 +402,10 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261125",
-   "release": "20261125",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -472,12 +472,12 @@
   }
  },
  "openai/mcp-extensions": {
-  "commit_90d": 33,
-  "commit_7d": 3,
-  "rel_ver": "node-v0.2.2",
-  "rel_pub": "2026-12-11",
-  "rel_days": 0,
-  "rel_n90": 9,
+  "commit_90d": 38,
+  "commit_7d": 5,
+  "rel_ver": "python-v0.3.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 3,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -492,10 +492,10 @@
    "JavaScript": 3,
    "CSS": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1490,11 +1490,11 @@
   }
  },
  "sleep2agi/agent-network": {
-  "rel_ver": "cli-v2.3.0-preview.242",
-  "rel_pub": "2026-11-17",
-  "rel_days": 1,
+  "rel_ver": "commhub-server@v0.9.9",
+  "rel_pub": "2026-12-16",
+  "rel_days": 2,
   "rel_n90": 12,
-  "rel_pre": true,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -1508,9 +1508,9 @@
    "Python": 2,
    "Shell": 1
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
@@ -4806,12 +4806,12 @@
   }
  },
  "ARUNAGIRINATHAN-K/ai-agent-registry": {
-  "commit_90d": 244,
-  "commit_7d": 18,
+  "commit_90d": 195,
+  "commit_7d": 0,
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-09-15",
-  "rel_days": 64,
-  "rel_n90": 2,
+  "rel_days": 94,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4825,10 +4825,10 @@
    "CSS": 3,
    "Dockerfile": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261118",
    "contrib": "20261118",
    "lang": "20261118"

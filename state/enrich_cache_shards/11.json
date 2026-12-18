@@ -1,9 +1,9 @@
 {
  "HumanSignal/label-studio": {
-  "commit_7d": 46,
-  "commit_90d": 486,
+  "commit_7d": 54,
+  "commit_90d": 516,
   "rel_ver": "nightly",
-  "rel_pub": "2026-12-11",
+  "rel_pub": "2026-12-18",
   "rel_days": 0,
   "rel_n90": 3,
   "rel_pre": true,
@@ -29,10 +29,10 @@
    "CSS": 8,
    "HTML": 2
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -68,11 +68,11 @@
   }
  },
  "InternLM/xtuner": {
-  "commit_7d": 17,
-  "commit_90d": 159,
+  "commit_7d": 39,
+  "commit_90d": 185,
   "rel_ver": "v1.0.1",
   "rel_pub": "2026-05-15",
-  "rel_days": 210,
+  "rel_days": 217,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -86,10 +86,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -176,8 +176,8 @@
   }
  },
  "Mayandev/notion-avatar": {
-  "commit_7d": 3,
-  "commit_90d": 3,
+  "commit_7d": 7,
+  "commit_90d": 10,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -192,10 +192,10 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261031",
-   "release": "20261031",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -438,8 +438,8 @@
   }
  },
  "0xsline/awesome-deepseek-harness": {
-  "commit_7d": 115,
-  "commit_90d": 1695,
+  "commit_7d": 133,
+  "commit_90d": 634,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -450,10 +450,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261107",
-   "release": "20261107",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1044,11 +1044,11 @@
   }
  },
  "Hack23/cia": {
-  "commit_7d": 18,
-  "commit_90d": 205,
-  "rel_ver": "2026.10.14",
-  "rel_pub": "2026-10-14",
-  "rel_days": 4,
+  "commit_7d": 66,
+  "commit_90d": 182,
+  "rel_ver": "2026.12.13",
+  "rel_pub": "2026-12-13",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1064,10 +1064,10 @@
    "PLpgSQL": 5,
    "Shell": 2
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1465,12 +1465,12 @@
   }
  },
  "JetBrains/teamcity-cli": {
-  "commit_7d": 18,
-  "commit_90d": 93,
+  "commit_7d": 10,
+  "commit_90d": 67,
   "rel_ver": "v1.9.1",
   "rel_pub": "2026-11-17",
-  "rel_days": 1,
-  "rel_n90": 10,
+  "rel_days": 31,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1485,10 +1485,10 @@
    "Just": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

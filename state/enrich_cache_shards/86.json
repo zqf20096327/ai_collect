@@ -1,10 +1,10 @@
 {
  "photoprism/photoprism": {
-  "commit_7d": 284,
-  "commit_90d": 1872,
+  "commit_7d": 301,
+  "commit_90d": 2038,
   "rel_ver": "261029-963b58c50",
   "rel_pub": "2026-10-29",
-  "rel_days": 43,
+  "rel_days": 50,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -20,20 +20,20 @@
    "CSS": 1,
    "Dockerfile": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "charmbracelet/crush": {
-  "commit_7d": 89,
-  "commit_90d": 870,
-  "rel_ver": "v1.0.0",
-  "rel_pub": "2026-12-10",
+  "commit_7d": 108,
+  "commit_90d": 944,
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-17",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -50,10 +50,10 @@
    "CSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -89,8 +89,8 @@
   }
  },
  "naganandy/graph-based-deep-learning-literature": {
-  "commit_7d": 13,
-  "commit_90d": 28,
+  "commit_7d": 1,
+  "commit_90d": 30,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -101,10 +101,10 @@
   "lang": {
    "Jupyter Notebook": 100
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261023",
-   "release": "20261023",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

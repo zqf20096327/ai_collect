@@ -57,11 +57,11 @@
   }
  },
  "google/adk-python": {
-  "commit_7d": 105,
-  "commit_90d": 1312,
-  "rel_ver": "v2.16.1",
-  "rel_pub": "2026-12-09",
-  "rel_days": 2,
+  "commit_7d": 136,
+  "commit_90d": 1349,
+  "rel_ver": "v2.17.1",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -77,20 +77,20 @@
    "JavaScript": 0,
    "HCL": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "iii-hq/iii": {
-  "commit_7d": 26,
-  "commit_90d": 285,
-  "rel_ver": "iii-alpha/v0.27.1-alpha.2",
-  "rel_pub": "2026-12-10",
+  "commit_7d": 16,
+  "commit_90d": 272,
+  "rel_ver": "iii-alpha/v0.28.0-alpha.1",
+  "rel_pub": "2026-12-17",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": true,
@@ -107,10 +107,10 @@
    "Go": 2,
    "CSS": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -281,7 +281,7 @@
   "commit_7d": 0,
   "rel_ver": "v3.2.4",
   "rel_pub": "2024-04-20",
-  "rel_days": 956,
+  "rel_days": 972,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -296,10 +296,10 @@
    "CSS": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1077,8 +1077,8 @@
   }
  },
  "alecs5am/ralphy": {
-  "commit_90d": 7,
-  "commit_7d": 7,
+  "commit_90d": 13,
+  "commit_7d": 3,
   "rel_ver": null,
   "rel_pub": "2026-06-02",
   "rel_days": 138,
@@ -1097,10 +1097,10 @@
    "HTML": 1,
    "Python": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

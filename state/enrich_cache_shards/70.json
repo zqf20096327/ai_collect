@@ -1,11 +1,11 @@
 {
  "MemPalace/mempalace": {
-  "commit_7d": 32,
-  "commit_90d": 783,
+  "commit_7d": 39,
+  "commit_90d": 750,
   "rel_ver": "v3.12.0",
   "rel_pub": "2026-11-12",
-  "rel_days": 29,
-  "rel_n90": 3,
+  "rel_days": 36,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -22,10 +22,10 @@
    "HTML": 1,
    "CSS": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -91,12 +91,12 @@
   }
  },
  "lutzroeder/netron": {
-  "commit_7d": 13,
-  "commit_90d": 193,
-  "rel_ver": "v9.3.9",
-  "rel_pub": "2026-12-04",
+  "commit_7d": 11,
+  "commit_90d": 195,
+  "rel_ver": "v9.4.0",
+  "rel_pub": "2026-12-11",
   "rel_days": 7,
-  "rel_n90": 11,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -111,21 +111,21 @@
    "HTML": 1,
    "CSS": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "oblien/openship": {
-  "commit_7d": 48,
-  "commit_90d": 2109,
-  "rel_ver": "v1.0.2",
-  "rel_pub": "2026-11-23",
-  "rel_days": 18,
+  "commit_7d": 134,
+  "commit_90d": 2075,
+  "rel_ver": "v2.1.2",
+  "rel_pub": "2026-12-16",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -150,10 +150,10 @@
    "CSS": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1530,11 +1530,11 @@
   }
  },
  "robsonfelix/robsonfelix-hass-addons": {
-  "commit_90d": 38,
-  "commit_7d": 6,
+  "commit_90d": 34,
+  "commit_7d": 0,
   "rel_ver": "v1.2.75",
   "rel_pub": "2026-11-01",
-  "rel_days": 17,
+  "rel_days": 47,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -1548,10 +1548,10 @@
    "Dockerfile": 35,
    "Shell": 22
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1587,11 +1587,11 @@
   }
  },
  "orziz/odai": {
-  "commit_90d": 104,
-  "commit_7d": 0,
+  "commit_90d": 48,
+  "commit_7d": 5,
   "rel_ver": "v1.2.1",
   "rel_pub": "2026-08-04",
-  "rel_days": 106,
+  "rel_days": 136,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1607,10 +1607,10 @@
    "Shell": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

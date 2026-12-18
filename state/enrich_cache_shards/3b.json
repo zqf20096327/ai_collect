@@ -1,10 +1,10 @@
 {
  "lightgbm-org/LightGBM": {
-  "commit_7d": 0,
-  "commit_90d": 45,
+  "commit_7d": 5,
+  "commit_90d": 49,
   "rel_ver": "v4.7.0",
   "rel_pub": "2026-07-18",
-  "rel_days": 146,
+  "rel_days": 153,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "Cuda": 8,
    "C": 3
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -135,11 +135,11 @@
   }
  },
  "IBM/mcp-context-forge": {
-  "commit_7d": 17,
-  "commit_90d": 311,
+  "commit_7d": 19,
+  "commit_90d": 304,
   "rel_ver": "v1.1.3",
   "rel_pub": "2026-12-09",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -164,10 +164,10 @@
    "Rust": 2,
    "Makefile": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -422,11 +422,11 @@
  },
  "microsoft/skills-for-fabric": {
   "commit_7d": 2,
-  "commit_90d": 16,
-  "rel_ver": "v0.3.23",
-  "rel_pub": "2026-11-20",
-  "rel_days": 20,
-  "rel_n90": 7,
+  "commit_90d": 18,
+  "rel_ver": "v0.3.26",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -440,10 +440,10 @@
    "PowerShell": 5,
    "Shell": 4
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1172,8 +1172,8 @@
   }
  },
  "symisc/pixlab": {
-  "commit_7d": 1,
-  "commit_90d": 1,
+  "commit_7d": 0,
+  "commit_90d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1187,10 +1187,10 @@
    "PHP": 26,
    "JavaScript": 8
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1406,12 +1406,12 @@
   }
  },
  "gojargo/jargo": {
-  "commit_7d": 262,
-  "commit_90d": 719,
-  "rel_ver": "v0.6.1",
-  "rel_pub": "2026-11-12",
-  "rel_days": 6,
-  "rel_n90": 7,
+  "commit_7d": 229,
+  "commit_90d": 1603,
+  "rel_ver": "v1.8.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 8,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1425,10 +1425,10 @@
    "HTML": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5250,9 +5250,9 @@
    "JavaScript": 6,
    "HTML": 0
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261118",
    "contrib": "20261118",
    "lang": "20261118",

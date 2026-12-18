@@ -1,10 +1,10 @@
 {
  "Fission-AI/OpenSpec": {
-  "commit_7d": 2,
-  "commit_90d": 246,
-  "rel_ver": "v2.3.0",
-  "rel_pub": "2026-12-02",
-  "rel_days": 9,
+  "commit_7d": 17,
+  "commit_90d": 224,
+  "rel_ver": "v2.4.1",
+  "rel_pub": "2026-12-12",
+  "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -20,21 +20,21 @@
    "Nix": 0,
    "CSS": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "microsoft/semantic-kernel": {
-  "commit_7d": 4,
-  "commit_90d": 158,
+  "commit_7d": 9,
+  "commit_90d": 167,
   "rel_ver": "python-1.48.0",
   "rel_pub": "2026-12-08",
-  "rel_days": 3,
+  "rel_days": 10,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -53,21 +53,21 @@
    "TypeScript": 0,
    "Bicep": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "StarTrail-org/LEANN": {
-  "commit_7d": 22,
-  "commit_90d": 99,
+  "commit_7d": 13,
+  "commit_90d": 112,
   "rel_ver": "v0.3.9",
   "rel_pub": "2026-11-02",
-  "rel_days": 39,
+  "rel_days": 46,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -83,10 +83,10 @@
    "Jupyter Notebook": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -123,11 +123,11 @@
   }
  },
  "InternLM/lmdeploy": {
-  "commit_7d": 15,
-  "commit_90d": 145,
+  "commit_7d": 12,
+  "commit_90d": 138,
   "rel_ver": "v0.18.0",
   "rel_pub": "2026-09-28",
-  "rel_days": 74,
+  "rel_days": 81,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -152,21 +152,21 @@
    "CMake": 0,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "LibrePhotos/librephotos": {
-  "commit_7d": 156,
-  "commit_90d": 953,
-  "rel_ver": "1.8.0",
-  "rel_pub": "2026-12-08",
-  "rel_days": 3,
+  "commit_7d": 112,
+  "commit_90d": 1030,
+  "rel_ver": "1.9.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -191,20 +191,20 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "ArvinLovegood/go-stock": {
-  "commit_7d": 46,
-  "commit_90d": 198,
-  "rel_ver": "v2026.12.10.5-release",
-  "rel_pub": "2026-12-10",
+  "commit_7d": 61,
+  "commit_90d": 252,
+  "rel_ver": "v2026.12.18.1-release",
+  "rel_pub": "2026-12-17",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -221,20 +221,20 @@
    "JavaScript": 2,
    "NSIS": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "open-multi-agent/open-multi-agent": {
-  "commit_7d": 38,
-  "commit_90d": 138,
-  "rel_ver": "v1.27.0",
-  "rel_pub": "2026-12-04",
+  "commit_7d": 24,
+  "commit_90d": 157,
+  "rel_ver": "v1.28.0",
+  "rel_pub": "2026-12-11",
   "rel_days": 7,
   "rel_n90": 11,
   "rel_pre": false,
@@ -250,21 +250,21 @@
    "TypeScript": 99,
    "JavaScript": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "raullenchai/Rapid-MLX": {
-  "commit_7d": 109,
-  "commit_90d": 1582,
-  "rel_ver": "v1.1.7",
-  "rel_pub": "2026-12-09",
-  "rel_days": 2,
+  "commit_7d": 64,
+  "commit_90d": 1537,
+  "rel_ver": "v1.2.1",
+  "rel_pub": "2026-12-18",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -280,10 +280,10 @@
    "HTML": 0,
    "Jinja": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -827,8 +827,8 @@
   }
  },
  "visualbruno/ComfyUI-Hunyuan3d-2-1": {
-  "commit_7d": 0,
-  "commit_90d": 3,
+  "commit_7d": 1,
+  "commit_90d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -842,10 +842,10 @@
    "Cuda": 1,
    "Shell": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1156,11 +1156,11 @@
   }
  },
  "S2thend/cursor-history": {
-  "commit_7d": 0,
-  "commit_90d": 17,
+  "commit_7d": 3,
+  "commit_90d": 15,
   "rel_ver": "v0.18.0",
   "rel_pub": "2026-08-16",
-  "rel_days": 93,
+  "rel_days": 124,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1174,10 +1174,10 @@
    "JavaScript": 3,
    "Shell": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1289,12 +1289,12 @@
   }
  },
  "HsienW/chat-gun": {
-  "commit_7d": 28,
-  "commit_90d": 571,
+  "commit_7d": 15,
+  "commit_90d": 508,
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-10-04",
-  "rel_days": 45,
-  "rel_n90": 8,
+  "rel_days": 75,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1309,10 +1309,10 @@
    "Dockerfile": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1342,12 +1342,12 @@
   }
  },
  "born-ml/born": {
-  "commit_7d": 0,
-  "commit_90d": 6,
-  "rel_ver": "v0.9.24",
-  "rel_pub": "2026-09-25",
-  "rel_days": 54,
-  "rel_n90": 1,
+  "commit_7d": 3,
+  "commit_90d": 8,
+  "rel_ver": "v0.9.25",
+  "rel_pub": "2026-12-15",
+  "rel_days": 3,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1361,10 +1361,10 @@
    "Shell": 1,
    "Makefile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1394,10 +1394,10 @@
  },
  "Lvyizhuo/MyProject-SDAgent": {
   "commit_7d": 0,
-  "commit_90d": 15,
+  "commit_90d": 10,
   "rel_ver": "V1.0",
   "rel_pub": "2026-03-27",
-  "rel_days": 235,
+  "rel_days": 266,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1413,10 +1413,10 @@
    "Shell": 3,
    "Python": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -3145,16 +3145,16 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261218",
   "dim_ts": {
    "release": "20261121",
    "security": "20261022",
    "contrib": "20261022",
    "lang": "20261022",
-   "commit": "20261118"
+   "commit": "20261218"
   },
-  "commit_90d": 364,
-  "commit_7d": 4
+  "commit_90d": 371,
+  "commit_7d": 19
  },
  "xie12321/JUZI-RAGnet": {
   "rel_ver": "v1.0.0",

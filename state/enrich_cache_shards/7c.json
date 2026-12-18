@@ -75,8 +75,8 @@
   }
  },
  "Thysrael/Horizon": {
-  "commit_7d": 8,
-  "commit_90d": 147,
+  "commit_7d": 20,
+  "commit_90d": 162,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -89,10 +89,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

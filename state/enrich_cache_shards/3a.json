@@ -28,11 +28,11 @@
  },
  "altic-dev/FluidVoice": {
   "commit_7d": 11,
-  "commit_90d": 451,
-  "rel_ver": "v1.6.14",
-  "rel_pub": "2026-12-09",
+  "commit_90d": 390,
+  "rel_ver": "v1.6.15",
+  "rel_pub": "2026-12-16",
   "rel_days": 2,
-  "rel_n90": 9,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -47,20 +47,20 @@
    "C": 0,
    "HTML": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "OpenWhispr/openwhispr": {
-  "commit_7d": 120,
-  "commit_90d": 963,
-  "rel_ver": "windows-system-audio-helper-v1.3.0",
-  "rel_pub": "2026-12-10",
+  "commit_7d": 107,
+  "commit_90d": 1021,
+  "rel_ver": "windows-text-monitor-v1.1.0",
+  "rel_pub": "2026-12-17",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -77,10 +77,10 @@
    "C": 1,
    "CSS": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -113,12 +113,12 @@
   }
  },
  "OpenBMB/UltraRAG": {
-  "commit_90d": 61,
+  "commit_90d": 58,
   "commit_7d": 0,
   "rel_ver": "v0.3.0.3",
   "rel_pub": "2026-09-15",
-  "rel_days": 87,
-  "rel_n90": 1,
+  "rel_days": 94,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -133,10 +133,10 @@
    "JavaScript": 4,
    "Jinja": 2
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1302,8 +1302,8 @@
   }
  },
  "dukeluo/awesome-awesome-ai": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 2,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1312,10 +1312,10 @@
   "sec_ids": [],
   "contrib_n": 3,
   "lang": {},
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1352,12 +1352,12 @@
   }
  },
  "mrinalwadhwa/fluent": {
-  "commit_90d": 1128,
+  "commit_90d": 903,
   "commit_7d": 0,
   "rel_ver": "v0.8.0",
   "rel_pub": "2026-11-11",
-  "rel_days": 7,
-  "rel_n90": 6,
+  "rel_days": 37,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1372,10 +1372,10 @@
    "TLA": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1445,9 +1445,9 @@
    "Shell": 2,
    "JavaScript": 2
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
@@ -4336,12 +4336,12 @@
   }
  },
  "jupyterlab/jupyter-ai": {
-  "commit_90d": 55,
+  "commit_90d": 60,
   "commit_7d": 7,
-  "rel_ver": "v3.2.0",
-  "rel_pub": "2026-09-03",
-  "rel_days": 99,
-  "rel_n90": 0,
+  "rel_ver": "v3.3.0",
+  "rel_pub": "2026-12-11",
+  "rel_days": 7,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4355,10 +4355,10 @@
    "Shell": 9,
    "JavaScript": 6
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261213",
    "contrib": "20261113",
    "lang": "20261113"

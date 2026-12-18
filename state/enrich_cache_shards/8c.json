@@ -82,11 +82,11 @@
   }
  },
  "ogkalu2/comic-translate": {
-  "commit_90d": 11,
+  "commit_90d": 0,
   "commit_7d": 0,
-  "rel_ver": "v3.0.3",
-  "rel_pub": "2026-11-09",
-  "rel_days": 5,
+  "rel_ver": "v3.1.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -98,10 +98,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -851,11 +851,11 @@
   }
  },
  "nikolausm/imap-mcp-server": {
-  "commit_90d": 57,
-  "commit_7d": 3,
+  "commit_90d": 36,
+  "commit_7d": 1,
   "rel_ver": "v2.2.0",
   "rel_pub": "2026-10-09",
-  "rel_days": 40,
+  "rel_days": 70,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -871,10 +871,10 @@
    "PowerShell": 1,
    "Shell": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

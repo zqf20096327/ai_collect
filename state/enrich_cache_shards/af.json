@@ -1,9 +1,9 @@
 {
  "AstrBotDevs/AstrBot": {
-  "commit_7d": 65,
-  "commit_90d": 553,
-  "rel_ver": "v4.30.4",
-  "rel_pub": "2026-12-09",
+  "commit_7d": 71,
+  "commit_90d": 598,
+  "rel_ver": "v4.30.5",
+  "rel_pub": "2026-12-16",
   "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
@@ -23,21 +23,21 @@
    "JavaScript": 2,
    "HTML": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "google/magika": {
-  "commit_7d": 12,
-  "commit_90d": 251,
+  "commit_7d": 11,
+  "commit_90d": 266,
   "rel_ver": "cli/v2.0.0-rc.1",
   "rel_pub": "2026-12-04",
-  "rel_days": 7,
+  "rel_days": 14,
   "rel_n90": 2,
   "rel_pre": true,
   "rel_none": false,
@@ -53,10 +53,10 @@
    "TypeScript": 7,
    "Shell": 3
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1204,8 +1204,8 @@
   }
  },
  "AgustiPuigserver/opus-prompt-architect": {
-  "commit_7d": 29,
-  "commit_90d": 556,
+  "commit_7d": 0,
+  "commit_90d": 337,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1216,10 +1216,10 @@
   "lang": {
    "HTML": 100
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1227,10 +1227,10 @@
  },
  "dssg/mlforpublicpolicylab": {
   "commit_7d": 0,
-  "commit_90d": 106,
+  "commit_90d": 52,
   "rel_ver": "Fall2025",
   "rel_pub": "2026-08-16",
-  "rel_days": 94,
+  "rel_days": 124,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1244,10 +1244,10 @@
    "Python": 1,
    "Shell": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1282,11 +1282,11 @@
   "rel_pre": false
  },
  "elevenlabs/packages": {
-  "commit_7d": 16,
-  "commit_90d": 124,
-  "rel_ver": "@elevenlabs/types@0.30.0",
-  "rel_pub": "2026-11-17",
-  "rel_days": 1,
+  "commit_7d": 14,
+  "commit_90d": 158,
+  "rel_ver": "@elevenlabs/react@1.26.6",
+  "rel_pub": "2026-12-16",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1302,10 +1302,10 @@
    "CSS": 0,
    "GLSL": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1477,9 +1477,9 @@
   }
  },
  "METR/hawk": {
-  "rel_ver": "v4.2.0",
-  "rel_pub": "2026-11-17",
-  "rel_days": 1,
+  "rel_ver": "v4.4.0",
+  "rel_pub": "2026-11-30",
+  "rel_days": 18,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1495,9 +1495,9 @@
    "Dockerfile": 0,
    "CSS": 0
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
@@ -5281,6 +5281,32 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "xuliang2024/lowb": {
+  "commit_90d": 2,
+  "commit_7d": 2,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 69,
+   "CSS": 18,
+   "JavaScript": 12,
+   "Shell": 1,
+   "HTML": 0
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "commit": "20261218",
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

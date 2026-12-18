@@ -1,10 +1,10 @@
 {
  "weaviate/weaviate": {
-  "commit_7d": 167,
-  "commit_90d": 3986,
+  "commit_7d": 218,
+  "commit_90d": 3886,
   "rel_ver": "v1.41.3",
   "rel_pub": "2026-12-10",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -22,10 +22,10 @@
    "Shell": 0,
    "C": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -92,12 +92,12 @@
   }
  },
  "PriorLabs/TabPFN": {
-  "commit_7d": 3,
-  "commit_90d": 129,
-  "rel_ver": "v10.3.0",
-  "rel_pub": "2026-11-26",
-  "rel_days": 15,
-  "rel_n90": 7,
+  "commit_7d": 5,
+  "commit_90d": 121,
+  "rel_ver": "v10.5.0",
+  "rel_pub": "2026-12-16",
+  "rel_days": 2,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -108,10 +108,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1161,10 +1161,10 @@
   }
  },
  "BigStrongSun/ccswitchmulti": {
-  "commit_7d": 8,
-  "commit_90d": 694,
-  "rel_ver": "v3.20.4-15",
-  "rel_pub": "2026-11-17",
+  "commit_7d": 13,
+  "commit_90d": 147,
+  "rel_ver": "v3.20.4-32",
+  "rel_pub": "2026-12-17",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -1181,10 +1181,10 @@
    "HTML": 1,
    "Python": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1239,10 +1239,10 @@
   }
  },
  "edmozley/freeitsm": {
-  "commit_7d": 271,
-  "commit_90d": 1613,
-  "rel_ver": "v5.5.0",
-  "rel_pub": "2026-11-17",
+  "commit_7d": 87,
+  "commit_90d": 1872,
+  "rel_ver": "v6.8.0",
+  "rel_pub": "2026-12-17",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -1259,10 +1259,10 @@
    "HTML": 1,
    "Shell": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1379,9 +1379,9 @@
   }
  },
  "wkentaro/osam": {
-  "rel_ver": "v0.11.9",
-  "rel_pub": "2026-11-17",
-  "rel_days": 1,
+  "rel_ver": "v0.12.2",
+  "rel_pub": "2026-12-11",
+  "rel_days": 7,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1394,9 +1394,9 @@
    "Python": 98,
    "Just": 2
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
@@ -2379,16 +2379,16 @@
    "JavaScript": 3,
    "Swift": 2
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261218",
   "dim_ts": {
    "release": "20261120",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021",
-   "commit": "20261118"
+   "commit": "20261218"
   },
-  "commit_90d": 986,
-  "commit_7d": 70
+  "commit_90d": 1125,
+  "commit_7d": 5
  },
  "scicloj/metamorph.ml": {
   "rel_ver": null,
@@ -5538,13 +5538,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
    "release": "20261215",
    "security": "20261215",
    "contrib": "20261215",
-   "lang": "20261215"
-  }
+   "lang": "20261215",
+   "commit": "20261218"
+  },
+  "commit_90d": 10,
+  "commit_7d": 10
  },
  "SimformSolutionsPvtLtd/flutter-ai-skills": {
   "rel_ver": null,

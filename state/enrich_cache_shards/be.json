@@ -1,11 +1,11 @@
 {
  "LibreChat-AI/LibreChat": {
-  "commit_7d": 411,
-  "commit_90d": 2603,
+  "commit_7d": 108,
+  "commit_90d": 2627,
   "rel_ver": "v0.8.9",
   "rel_pub": "2026-11-17",
-  "rel_days": 24,
-  "rel_n90": 5,
+  "rel_days": 31,
+  "rel_n90": 4,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 30,
@@ -29,10 +29,10 @@
    "Go": 0,
    "Handlebars": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -119,12 +119,12 @@
   }
  },
  "openvinotoolkit/openvino": {
-  "commit_7d": 119,
-  "commit_90d": 1211,
+  "commit_7d": 120,
+  "commit_90d": 1260,
   "rel_ver": "2026.5.1",
   "rel_pub": "2026-12-09",
-  "rel_days": 2,
-  "rel_n90": 4,
+  "rel_days": 9,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -139,10 +139,10 @@
    "CMake": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1466,13 +1466,13 @@
   }
  },
  "tiwe0/GeoChat": {
-  "commit_90d": 197,
+  "commit_90d": 103,
   "commit_7d": 0,
-  "rel_ver": "dsh-plugin-v0.1.5",
-  "rel_pub": "2026-10-16",
-  "rel_days": 33,
+  "rel_ver": "v0.8.0-preview",
+  "rel_pub": "2026-12-09",
+  "rel_days": 9,
   "rel_n90": 12,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -1486,10 +1486,10 @@
    "CSS": 1,
    "Python": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

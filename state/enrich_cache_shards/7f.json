@@ -1,10 +1,10 @@
 {
  "EverMind-AI/EverOS": {
-  "commit_7d": 29,
-  "commit_90d": 156,
+  "commit_7d": 28,
+  "commit_90d": 184,
   "rel_ver": "v1.8.0",
   "rel_pub": "2026-11-25",
-  "rel_days": 16,
+  "rel_days": 23,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -24,10 +24,10 @@
    "HTML": 2,
    "CSS": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1080,10 +1080,10 @@
   }
  },
  "docling-project/docling-java": {
-  "commit_7d": 20,
-  "commit_90d": 114,
-  "rel_ver": "v0.7.2",
-  "rel_pub": "2026-11-17",
+  "commit_7d": 12,
+  "commit_90d": 138,
+  "rel_ver": "v0.8.2",
+  "rel_pub": "2026-12-17",
   "rel_days": 1,
   "rel_n90": 7,
   "rel_pre": false,
@@ -1097,19 +1097,19 @@
    "Java": 99,
    "Kotlin": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "weijt606/anti-vibe-writing": {
-  "commit_7d": 12,
-  "commit_90d": 12,
-  "rel_ver": "v1.9.0",
+  "commit_7d": 3,
+  "commit_90d": 21,
+  "rel_ver": "v1.10.0",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -1117,17 +1117,17 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   },
-  "rel_pub": "2026-11-15",
-  "rel_days": 3,
-  "rel_n90": 11,
+  "rel_pub": "2026-12-11",
+  "rel_days": 7,
+  "rel_n90": 12,
   "rel_pre": false
  },
  "alexanderizh/spark-agent": {
@@ -1359,11 +1359,11 @@
    "Python": 7,
    "Swift": 1
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261218",
   "dim_ts": {
    "commit": "20261214",
    "release": "20261214",
-   "security": "20261118",
+   "security": "20261218",
    "contrib": "20261019",
    "lang": "20261019"
   }
@@ -1387,11 +1387,11 @@
    "Python": 9,
    "JavaScript": 8
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
    "commit": "20261019",
    "release": "20261019",
-   "security": "20261118",
+   "security": "20261218",
    "contrib": "20261019",
    "lang": "20261019"
   }
@@ -5557,6 +5557,36 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "yldm-ai/kando": {
+  "commit_90d": 1098,
+  "commit_7d": 1,
+  "rel_ver": "v1.11.5",
+  "rel_pub": "2026-12-10",
+  "rel_days": 8,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Go": 96,
+   "TypeScript": 3,
+   "JavaScript": 0,
+   "CSS": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "commit": "20261218",
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

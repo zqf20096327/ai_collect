@@ -1,12 +1,12 @@
 {
  "ComposioHQ/composio": {
-  "commit_7d": 56,
-  "commit_90d": 1451,
-  "rel_ver": "@composio/cli@0.6.7-beta.628",
-  "rel_pub": "2026-12-10",
+  "commit_7d": 55,
+  "commit_90d": 1342,
+  "rel_ver": "py@0.37.0",
+  "rel_pub": "2026-12-17",
   "rel_days": 1,
   "rel_n90": 12,
-  "rel_pre": true,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -20,10 +20,10 @@
    "JavaScript": 1,
    "Tape": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -146,9 +146,9 @@
   }
  },
  "civitai/civitai": {
-  "commit_90d": 9849,
-  "commit_7d": 896,
-  "rel_ver": "feed-go-v0.0.117",
+  "commit_90d": 10097,
+  "commit_7d": 535,
+  "rel_ver": "feed-go-v0.0.131",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -162,15 +162,15 @@
    "PLpgSQL": 1,
    "Shell": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   },
-  "rel_pub": "2026-12-10",
+  "rel_pub": "2026-12-17",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false
@@ -1211,10 +1211,10 @@
   }
  },
  "virtuehearts/HiveMind": {
-  "commit_90d": 0,
-  "commit_7d": 0,
-  "rel_ver": null,
-  "rel_none": true,
+  "commit_90d": 15,
+  "commit_7d": 15,
+  "rel_ver": "v0.2.0-rc2",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -1227,14 +1227,18 @@
    "JavaScript": 0,
    "HTML": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
-  }
+  },
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false
  },
  "microsoft/eval-guide": {
   "commit_90d": 1,
@@ -1503,7 +1507,7 @@
  "darshi1337/apogee": {
   "rel_ver": "v0.2.5",
   "rel_pub": "2026-10-28",
-  "rel_days": 21,
+  "rel_days": 51,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -1517,9 +1521,9 @@
    "HTML": 5,
    "CSS": 4
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
@@ -4620,11 +4624,11 @@
   }
  },
  "apache/pinot": {
-  "commit_90d": 748,
-  "commit_7d": 72,
-  "rel_ver": "release-1.6.0",
-  "rel_pub": "2026-10-23",
-  "rel_days": 49,
+  "commit_90d": 740,
+  "commit_7d": 48,
+  "rel_ver": "release-1.6.1",
+  "rel_pub": "2026-12-11",
+  "rel_days": 7,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -4640,10 +4644,10 @@
    "Python": 0,
    "Shell": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261206",
    "contrib": "20261106",
    "lang": "20261106"

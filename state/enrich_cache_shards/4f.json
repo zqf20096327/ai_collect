@@ -59,10 +59,10 @@
   }
  },
  "zhouxiaoka/autoclip": {
-  "commit_7d": 174,
-  "commit_90d": 1816,
-  "rel_ver": "v1.7.3",
-  "rel_pub": "2026-12-10",
+  "commit_7d": 114,
+  "commit_90d": 1920,
+  "rel_ver": "v1.7.8",
+  "rel_pub": "2026-12-17",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -79,10 +79,10 @@
    "CSS": 1,
    "HTML": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -152,11 +152,11 @@
   }
  },
  "agentscope-ai/ReMe": {
-  "commit_7d": 16,
-  "commit_90d": 187,
+  "commit_7d": 4,
+  "commit_90d": 176,
   "rel_ver": "v0.4.2.3",
   "rel_pub": "2026-11-17",
-  "rel_days": 24,
+  "rel_days": 31,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -172,10 +172,10 @@
    "CSS": 1,
    "HTML": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1335,7 +1335,7 @@
  },
  "tgm-team/tgm": {
   "commit_7d": 0,
-  "commit_90d": 2,
+  "commit_90d": 4,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1347,10 +1347,10 @@
    "Python": 98,
    "Shell": 2
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1492,8 +1492,8 @@
   "commit_90d": 54,
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-09-06",
-  "rel_days": 73,
-  "rel_n90": 1,
+  "rel_days": 103,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1508,10 +1508,10 @@
    "C": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261218",
   "dim_ts": {
    "commit": "20261208",
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019"
@@ -5942,6 +5942,26 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "ChenZiHong-Gavin/paper-prompt": {
+  "commit_90d": 6,
+  "commit_7d": 5,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "commit": "20261218",
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

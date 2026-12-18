@@ -1022,11 +1022,11 @@
   }
  },
  "NygenAnalytics/CyteType": {
-  "commit_90d": 5,
+  "commit_90d": 6,
   "commit_7d": 0,
   "rel_ver": "0.21.0",
   "rel_pub": "2026-10-18",
-  "rel_days": 31,
+  "rel_days": 61,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1039,10 +1039,10 @@
    "Python": 98,
    "HTML": 2
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1079,12 +1079,12 @@
   }
  },
  "bessagroup/f3dasm": {
-  "commit_90d": 15,
+  "commit_90d": 9,
   "commit_7d": 0,
   "rel_ver": "v2.4.1",
   "rel_pub": "2026-11-05",
-  "rel_days": 13,
-  "rel_n90": 2,
+  "rel_days": 43,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1097,10 +1097,10 @@
    "Shell": 1,
    "Makefile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1156,12 +1156,12 @@
   }
  },
  "ChrisChen667788/pixcull": {
-  "commit_90d": 230,
-  "commit_7d": 0,
+  "commit_90d": 62,
+  "commit_7d": 1,
   "rel_ver": "v3.95.0",
   "rel_pub": "2026-10-23",
-  "rel_days": 26,
-  "rel_n90": 8,
+  "rel_days": 56,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1176,10 +1176,10 @@
    "CSS": 3,
    "Swift": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

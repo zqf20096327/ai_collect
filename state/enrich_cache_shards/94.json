@@ -56,11 +56,11 @@
   }
  },
  "ggml-org/ggml": {
-  "commit_7d": 5,
-  "commit_90d": 1044,
-  "rel_ver": "v1.2.0",
-  "rel_pub": "2026-12-04",
-  "rel_days": 7,
+  "commit_7d": 215,
+  "commit_90d": 1216,
+  "rel_ver": "v1.3.0",
+  "rel_pub": "2026-12-16",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -76,21 +76,21 @@
    "Metal": 3,
    "GLSL": 2
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "google/ax": {
-  "commit_7d": 12,
-  "commit_90d": 212,
+  "commit_7d": 14,
+  "commit_90d": 226,
   "rel_ver": "v0.4.0",
   "rel_pub": "2026-12-07",
-  "rel_days": 4,
+  "rel_days": 11,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -105,10 +105,10 @@
    "Python": 1,
    "Makefile": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1144,12 +1144,12 @@
   }
  },
  "qrak/LLM_trader": {
-  "commit_7d": 30,
-  "commit_90d": 224,
-  "rel_ver": "build-2026.11.17-0445",
-  "rel_pub": "2026-11-17",
-  "rel_days": 1,
-  "rel_n90": 4,
+  "commit_7d": 0,
+  "commit_90d": 250,
+  "rel_ver": "build-2026.12.10-2243",
+  "rel_pub": "2026-12-10",
+  "rel_days": 8,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1164,10 +1164,10 @@
    "Astro": 2,
    "CSS": 2
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

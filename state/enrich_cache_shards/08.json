@@ -86,10 +86,10 @@
   }
  },
  "rcourtman/Pulse": {
-  "commit_7d": 1303,
-  "commit_90d": 12438,
-  "rel_ver": "v6.11.0-rc.2",
-  "rel_pub": "2026-12-10",
+  "commit_7d": 1140,
+  "commit_90d": 13517,
+  "rel_ver": "v6.11.0-beta.8",
+  "rel_pub": "2026-12-17",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": true,
@@ -115,10 +115,10 @@
    "JavaScript": 2,
    "Shell": 2
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

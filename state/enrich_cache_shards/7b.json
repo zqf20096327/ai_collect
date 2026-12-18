@@ -61,12 +61,12 @@
   }
  },
  "huggingface/transformers.js": {
-  "commit_7d": 10,
-  "commit_90d": 33,
+  "commit_7d": 9,
+  "commit_90d": 39,
   "rel_ver": "4.3.2",
   "rel_pub": "2026-10-28",
-  "rel_days": 44,
-  "rel_n90": 3,
+  "rel_days": 51,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -79,10 +79,10 @@
    "TypeScript": 5,
    "Vim Snippet": 3
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -202,11 +202,11 @@
   }
  },
  "clidey/whodb": {
-  "commit_7d": 46,
-  "commit_90d": 749,
+  "commit_7d": 33,
+  "commit_90d": 690,
   "rel_ver": "0.142.0",
   "rel_pub": "2026-12-04",
-  "rel_days": 7,
+  "rel_days": 14,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -231,23 +231,23 @@
    "Python": 3,
    "Rust": 2
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "JabRef/jabref": {
-  "commit_7d": 56,
-  "commit_90d": 792,
-  "rel_ver": "v6.0-beta.2",
-  "rel_pub": "2026-11-24",
-  "rel_days": 17,
-  "rel_n90": 2,
-  "rel_pre": true,
+  "commit_7d": 46,
+  "commit_90d": 760,
+  "rel_ver": "v6.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 4,
+  "rel_n90": 3,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 2,
   "sec_worst": null,
@@ -264,10 +264,10 @@
    "XSLT": 1,
    "Python": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5556,6 +5556,34 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "covrom/gonec": {
+  "commit_90d": 9,
+  "commit_7d": 9,
+  "rel_ver": "4.0.1",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 99,
+   "Yacc": 1,
+   "Makefile": 0
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "commit": "20261218",
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

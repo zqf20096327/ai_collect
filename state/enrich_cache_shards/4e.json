@@ -1,10 +1,10 @@
 {
  "infiniflow/ragflow": {
-  "commit_7d": 213,
-  "commit_90d": 2514,
+  "commit_7d": 171,
+  "commit_90d": 2437,
   "rel_ver": "nightly",
   "rel_pub": "2025-12-01",
-  "rel_days": 375,
+  "rel_days": 382,
   "rel_n90": 6,
   "rel_pre": true,
   "rel_none": false,
@@ -29,22 +29,22 @@
    "Python": 3,
    "C": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "mem0ai/mem0": {
-  "commit_7d": 1,
-  "commit_90d": 61,
+  "commit_7d": 2,
+  "commit_90d": 49,
   "rel_ver": "v2.2.1",
   "rel_pub": "2026-09-25",
-  "rel_days": 77,
-  "rel_n90": 12,
+  "rel_days": 84,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -61,10 +61,10 @@
    "CSS": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -121,12 +121,12 @@
   }
  },
  "shimat/opencvsharp": {
-  "commit_7d": 6,
-  "commit_90d": 282,
-  "rel_ver": "4.14.0.20261127",
-  "rel_pub": "2026-11-27",
-  "rel_days": 14,
-  "rel_n90": 9,
+  "commit_7d": 49,
+  "commit_90d": 329,
+  "rel_ver": "5.1.0.20261213",
+  "rel_pub": "2026-12-13",
+  "rel_days": 5,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -143,10 +143,10 @@
    "CMake": 0,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -312,10 +312,10 @@
    "Jupyter Notebook": 84,
    "Python": 16
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

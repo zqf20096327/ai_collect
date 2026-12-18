@@ -84,7 +84,7 @@
   "commit_90d": 22,
   "rel_ver": "v1.12.4",
   "rel_pub": "2026-09-06",
-  "rel_days": 96,
+  "rel_days": 103,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -99,10 +99,10 @@
    "CSS": 4,
    "HTML": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1019,7 +1019,7 @@
   "commit_7d": 0,
   "rel_ver": "2.6.2",
   "rel_pub": "2026-07-18",
-  "rel_days": 123,
+  "rel_days": 153,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1035,10 +1035,10 @@
    "JavaScript": 2,
    "Pawn": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

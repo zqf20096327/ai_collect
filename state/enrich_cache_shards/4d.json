@@ -58,10 +58,10 @@
  },
  "datawhalechina/easy-vibe": {
   "commit_7d": 1,
-  "commit_90d": 14,
+  "commit_90d": 15,
   "rel_ver": "v0.4.0",
   "rel_pub": "2026-08-07",
-  "rel_days": 113,
+  "rel_days": 133,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -75,20 +75,20 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "LMCache/LMCache": {
-  "commit_7d": 94,
-  "commit_90d": 939,
+  "commit_7d": 78,
+  "commit_90d": 964,
   "rel_ver": "nightly-xpu",
-  "rel_pub": "2026-12-10",
+  "rel_pub": "2026-12-17",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": true,
@@ -114,10 +114,10 @@
    "C++": 2,
    "Cuda": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -179,13 +179,13 @@
   }
  },
  "SwanHubX/SwanLab": {
-  "commit_7d": 3,
-  "commit_90d": 34,
-  "rel_ver": "v0.10.7",
-  "rel_pub": "2026-12-09",
-  "rel_days": 2,
+  "commit_7d": 1,
+  "commit_90d": 35,
+  "rel_ver": "v0.11.0rc5",
+  "rel_pub": "2026-12-11",
+  "rel_days": 7,
   "rel_n90": 11,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -198,10 +198,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -296,8 +296,8 @@
   }
  },
  "Guang000/Awesome-Dataset-Distillation": {
-  "commit_7d": 2,
-  "commit_90d": 84,
+  "commit_7d": 13,
+  "commit_90d": 56,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -311,10 +311,10 @@
    "JavaScript": 3,
    "Python": 2
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

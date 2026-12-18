@@ -80,13 +80,13 @@
   }
  },
  "logancyang/obsidian-copilot": {
-  "commit_7d": 46,
-  "commit_90d": 587,
-  "rel_ver": "4.1.2",
-  "rel_pub": "2026-12-09",
-  "rel_days": 2,
+  "commit_7d": 64,
+  "commit_90d": 615,
+  "rel_ver": "4.2.1-canary.4516",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
   "rel_n90": 12,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -99,21 +99,21 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "WenyuChiou/awesome-agentic-ai-zh": {
-  "commit_7d": 30,
-  "commit_90d": 271,
-  "rel_ver": "v2026.12.06",
-  "rel_pub": "2026-12-06",
-  "rel_days": 5,
+  "commit_7d": 26,
+  "commit_90d": 287,
+  "rel_ver": "v2026.12.11",
+  "rel_pub": "2026-12-11",
+  "rel_days": 7,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -128,10 +128,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -232,12 +232,12 @@
   }
  },
  "ngxson/wllama": {
-  "commit_7d": 4,
-  "commit_90d": 71,
-  "rel_ver": "4.0.0",
-  "rel_pub": "2026-11-22",
-  "rel_days": 19,
-  "rel_n90": 3,
+  "commit_7d": 5,
+  "commit_90d": 76,
+  "rel_ver": "4.1.0",
+  "rel_pub": "2026-12-16",
+  "rel_days": 2,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -252,10 +252,10 @@
    "CMake": 1,
    "Shell": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

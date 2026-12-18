@@ -1,11 +1,11 @@
 {
  "onnx/onnx": {
-  "commit_7d": 31,
-  "commit_90d": 277,
+  "commit_7d": 33,
+  "commit_90d": 297,
   "rel_ver": "v1.23.2",
   "rel_pub": "2026-10-06",
-  "rel_days": 66,
-  "rel_n90": 3,
+  "rel_days": 73,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 13,
@@ -29,21 +29,21 @@
    "C": 0,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "T8RIN/ImageToolbox": {
-  "commit_7d": 58,
-  "commit_90d": 808,
-  "rel_ver": "4.3.0-rc06",
-  "rel_pub": "2026-12-09",
-  "rel_days": 2,
+  "commit_7d": 88,
+  "commit_90d": 893,
+  "rel_ver": "4.3.0-rc07",
+  "rel_pub": "2026-12-13",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -56,10 +56,10 @@
    "Kotlin": 100,
    "CSS": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -126,10 +126,10 @@
  },
  "Mai-with-u/MaiBot": {
   "commit_7d": 1,
-  "commit_90d": 1156,
-  "rel_ver": "v1.4.10",
-  "rel_pub": "2026-12-07",
-  "rel_days": 4,
+  "commit_90d": 1096,
+  "rel_ver": "v1.4.11",
+  "rel_pub": "2026-12-12",
+  "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -145,10 +145,10 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4598,9 +4598,9 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261124",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261118",
    "contrib": "20261118",
    "lang": "20261118",

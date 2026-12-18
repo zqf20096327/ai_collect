@@ -1,7 +1,7 @@
 {
  "openai/openai-cookbook": {
-  "commit_7d": 2,
-  "commit_90d": 35,
+  "commit_7d": 22,
+  "commit_90d": 50,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -13,10 +13,10 @@
    "Jupyter Notebook": 93,
    "MDX": 7
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -48,11 +48,11 @@
   }
  },
  "semantica-agi/semantica": {
-  "commit_7d": 26,
-  "commit_90d": 400,
+  "commit_7d": 0,
+  "commit_90d": 347,
   "rel_ver": "v0.8.0",
   "rel_pub": "2026-12-08",
-  "rel_days": 3,
+  "rel_days": 10,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -77,10 +77,10 @@
    "JavaScript": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -782,11 +782,11 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261218",
   "dim_ts": {
    "commit": "20261214",
    "release": "20261214",
-   "security": "20261118",
+   "security": "20261218",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -1540,10 +1540,10 @@
  },
  "Project-MONAI/monai-deploy-app-sdk": {
   "commit_7d": 0,
-  "commit_90d": 11,
+  "commit_90d": 9,
   "rel_ver": "3.0.0",
   "rel_pub": "2025-04-23",
-  "rel_days": 574,
+  "rel_days": 604,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1559,22 +1559,22 @@
    "Dockerfile": 0,
    "Jinja": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "FalkorDB/falkordb-browser": {
-  "commit_7d": 293,
-  "commit_90d": 1049,
-  "rel_ver": "v2.8.0",
-  "rel_pub": "2026-11-17",
-  "rel_days": 1,
-  "rel_n90": 11,
+  "commit_7d": 20,
+  "commit_90d": 1068,
+  "rel_ver": "v2.9.3",
+  "rel_pub": "2026-12-07",
+  "rel_days": 11,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1589,10 +1589,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

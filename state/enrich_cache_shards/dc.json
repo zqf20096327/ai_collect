@@ -1,9 +1,9 @@
 {
  "rtk-ai/rtk": {
-  "commit_7d": 37,
-  "commit_90d": 1102,
-  "rel_ver": "dev-1.4.0-rc.720",
-  "rel_pub": "2026-12-10",
+  "commit_7d": 33,
+  "commit_90d": 1054,
+  "rel_ver": "dev-1.4.1-rc.736",
+  "rel_pub": "2026-12-17",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": true,
@@ -24,10 +24,10 @@
    "Python": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -90,11 +90,11 @@
   }
  },
  "MervinPraison/PraisonAI": {
-  "commit_7d": 321,
-  "commit_90d": 3063,
-  "rel_ver": "v4.9.0",
-  "rel_pub": "2026-12-10",
-  "rel_days": 1,
+  "commit_7d": 411,
+  "commit_90d": 3355,
+  "rel_ver": "v4.9.7",
+  "rel_pub": "2026-12-18",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -119,10 +119,10 @@
    "JavaScript": 1,
    "HTML": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -180,11 +180,11 @@
   }
  },
  "nageoffer/ragent": {
-  "commit_7d": 3,
-  "commit_90d": 124,
+  "commit_7d": 12,
+  "commit_90d": 118,
   "rel_ver": "1.1.0",
   "rel_pub": "2026-08-11",
-  "rel_days": 120,
+  "rel_days": 129,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -200,10 +200,10 @@
    "JavaScript": 1,
    "Smalltalk": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261209",
-   "release": "20261209",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1281,12 +1281,12 @@
   }
  },
  "brillcp/PocketDex": {
-  "commit_7d": 0,
-  "commit_90d": 46,
-  "rel_ver": "v1.2.0",
-  "rel_pub": "2026-10-16",
-  "rel_days": 33,
-  "rel_n90": 1,
+  "commit_7d": 31,
+  "commit_90d": 100,
+  "rel_ver": "v1.3.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 3,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1297,10 +1297,10 @@
   "lang": {
    "Swift": 100
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1334,11 +1334,11 @@
   }
  },
  "opengeos/qgis-samgeo-plugin": {
-  "commit_7d": 1,
-  "commit_90d": 2,
-  "rel_ver": "v1.4.2",
-  "rel_pub": "2026-08-22",
-  "rel_days": 88,
+  "commit_7d": 0,
+  "commit_90d": 13,
+  "rel_ver": "v1.6.0",
+  "rel_pub": "2026-11-28",
+  "rel_days": 20,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1351,10 +1351,10 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1362,7 +1362,7 @@
  },
  "janosh/blog": {
   "commit_7d": 1,
-  "commit_90d": 7,
+  "commit_90d": 6,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1377,10 +1377,10 @@
    "Python": 3,
    "HTML": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1427,11 +1427,11 @@
    "Jupyter Notebook": 17,
    "HTML": 2
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
    "commit": "20261019",
    "release": "20261019",
-   "security": "20261118",
+   "security": "20261218",
    "contrib": "20261019",
    "lang": "20261019"
   }

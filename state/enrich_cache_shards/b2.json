@@ -1,11 +1,11 @@
 {
  "deepspeedai/DeepSpeed": {
-  "commit_7d": 27,
-  "commit_90d": 368,
+  "commit_7d": 14,
+  "commit_90d": 342,
   "rel_ver": "v0.20.3",
   "rel_pub": "2026-12-11",
-  "rel_days": 0,
-  "rel_n90": 7,
+  "rel_days": 7,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -20,10 +20,10 @@
    "C": 0,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1074,12 +1074,12 @@
   }
  },
  "traccia-ai/traccia-py": {
-  "commit_90d": 85,
-  "commit_7d": 4,
-  "rel_ver": "v0.1.34",
-  "rel_pub": "2026-11-03",
-  "rel_days": 15,
-  "rel_n90": 6,
+  "commit_90d": 118,
+  "commit_7d": 16,
+  "rel_ver": "v0.1.36",
+  "rel_pub": "2026-11-27",
+  "rel_days": 21,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1090,22 +1090,22 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "agentcathq/agentcat-typescript-sdk": {
-  "commit_90d": 16,
-  "commit_7d": 3,
-  "rel_ver": "v2.1.0",
-  "rel_pub": "2026-08-31",
-  "rel_days": 79,
-  "rel_n90": 1,
+  "commit_90d": 19,
+  "commit_7d": 1,
+  "rel_ver": "v2.2.1",
+  "rel_pub": "2026-11-26",
+  "rel_days": 22,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1117,10 +1117,10 @@
    "TypeScript": 100,
    "JavaScript": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1452,9 +1452,9 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
@@ -1463,7 +1463,7 @@
   "commit_90d": 79,
   "commit_7d": 4,
   "rel_pub": "2026-10-20",
-  "rel_days": 29,
+  "rel_days": 59,
   "rel_n90": 1,
   "rel_pre": false
  },

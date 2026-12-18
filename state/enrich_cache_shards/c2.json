@@ -1,10 +1,10 @@
 {
  "tt-a1i/archify": {
-  "commit_7d": 174,
-  "commit_90d": 3030,
+  "commit_7d": 17,
+  "commit_90d": 2798,
   "rel_ver": "v3.3.5",
   "rel_pub": "2026-12-06",
-  "rel_days": 5,
+  "rel_days": 12,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -20,21 +20,21 @@
    "Astro": 1,
    "TypeScript": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "netdata/netdata": {
-  "commit_7d": 170,
-  "commit_90d": 1301,
-  "rel_ver": "v2.13.0",
-  "rel_pub": "2026-11-19",
-  "rel_days": 22,
+  "commit_7d": 213,
+  "commit_90d": 1424,
+  "rel_ver": "v2.13.1",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -59,10 +59,10 @@
    "Python": 3,
    "Shell": 2
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -152,7 +152,7 @@
   "commit_7d": 1,
   "rel_ver": "v1.0.0",
   "rel_pub": "2024-05-20",
-  "rel_days": 935,
+  "rel_days": 942,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -168,10 +168,10 @@
    "Dockerfile": 0,
    "HTML": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -507,11 +507,11 @@
   }
  },
  "chriswritescode-dev/opencode-manager": {
-  "commit_90d": 613,
-  "commit_7d": 7,
+  "commit_90d": 682,
+  "commit_7d": 70,
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-10-26",
-  "rel_days": 45,
+  "rel_days": 53,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -529,10 +529,10 @@
    "Dockerfile": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1533,7 +1533,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.2.0b0",
   "rel_pub": "2026-03-12",
-  "rel_days": 251,
+  "rel_days": 281,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1549,10 +1549,10 @@
    "Go Template": 1,
    "Makefile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1611,12 +1611,12 @@
   }
  },
  "appclawhq/AppClaw": {
-  "commit_90d": 10,
-  "commit_7d": 2,
+  "commit_90d": 3,
+  "commit_7d": 0,
   "rel_ver": "v2.7.0",
   "rel_pub": "2026-09-03",
-  "rel_days": 76,
-  "rel_n90": 4,
+  "rel_days": 106,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1631,10 +1631,10 @@
    "JavaScript": 0,
    "CSS": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1664,11 +1664,11 @@
   }
  },
  "GeiserX/whisper-subs": {
-  "commit_90d": 76,
-  "commit_7d": 1,
+  "commit_90d": 64,
+  "commit_7d": 2,
   "rel_ver": "v4.18.0.0",
   "rel_pub": "2026-10-26",
-  "rel_days": 23,
+  "rel_days": 53,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1684,10 +1684,10 @@
    "JavaScript": 1,
    "Shell": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

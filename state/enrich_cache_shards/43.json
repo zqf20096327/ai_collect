@@ -1,10 +1,10 @@
 {
  "tensorflow/tensorflow": {
-  "commit_7d": 429,
-  "commit_90d": 6092,
+  "commit_7d": 433,
+  "commit_90d": 6238,
   "rel_ver": "v2.22.0",
   "rel_pub": "2026-11-30",
-  "rel_days": 11,
+  "rel_days": 18,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -29,20 +29,20 @@
    "Starlark": 4,
    "HTML": 4
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "Arize-ai/phoenix": {
-  "commit_7d": 85,
-  "commit_90d": 1018,
-  "rel_ver": "arize-phoenix-client-v4.0.0",
-  "rel_pub": "2026-12-10",
+  "commit_7d": 89,
+  "commit_90d": 1039,
+  "rel_ver": "arize-phoenix-evals-v5.1.1",
+  "rel_pub": "2026-12-17",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -62,10 +62,10 @@
    "C": 1,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -135,11 +135,11 @@
   }
  },
  "HelixDB/helix-db": {
-  "commit_7d": 132,
-  "commit_90d": 1761,
+  "commit_7d": 127,
+  "commit_90d": 1825,
   "rel_ver": "v3.10.0",
   "rel_pub": "2026-12-09",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -155,10 +155,10 @@
    "Go": 1,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -353,8 +353,8 @@
   }
  },
  "leomaurodesenv/game-datasets": {
-  "commit_7d": 1,
-  "commit_90d": 19,
+  "commit_7d": 5,
+  "commit_90d": 22,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -363,10 +363,10 @@
   "sec_ids": [],
   "contrib_n": 17,
   "lang": {},
-  "enriched_at": "20261216",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261204",
-   "release": "20261204",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -764,10 +764,10 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1414,8 +1414,8 @@
   }
  },
  "GenAI-Gurus/awesome-eu-ai-act": {
-  "commit_7d": 0,
-  "commit_90d": 57,
+  "commit_7d": 80,
+  "commit_90d": 147,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1424,10 +1424,10 @@
   "sec_ids": [],
   "contrib_n": 30,
   "lang": {},
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1483,10 +1483,10 @@
   "commit_7d": 0
  },
  "guimatheus92/mcp-video-analyzer": {
-  "rel_ver": "v0.11.0",
-  "rel_pub": "2026-10-13",
-  "rel_days": 36,
-  "rel_n90": 2,
+  "rel_ver": "v0.12.1",
+  "rel_pub": "2026-11-30",
+  "rel_days": 18,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -1501,9 +1501,9 @@
    "Dockerfile": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",

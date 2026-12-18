@@ -1,9 +1,9 @@
 {
  "milvus-io/milvus": {
-  "commit_7d": 109,
-  "commit_90d": 928,
-  "rel_ver": "v2.6.28",
-  "rel_pub": "2026-12-09",
+  "commit_7d": 75,
+  "commit_90d": 934,
+  "rel_ver": "v3.0.8",
+  "rel_pub": "2026-12-16",
   "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
@@ -29,18 +29,18 @@
    "Shell": 0,
    "Groovy": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "ahujasid/mcp-for-blender": {
-  "commit_7d": 6,
-  "commit_90d": 99,
+  "commit_7d": 34,
+  "commit_90d": 120,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -55,10 +55,10 @@
    "PowerShell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -177,11 +177,11 @@
   }
  },
  "RediSearch/RediSearch": {
-  "commit_90d": 632,
-  "commit_7d": 72,
+  "commit_90d": 645,
+  "commit_7d": 49,
   "rel_ver": "v2.10.31",
   "rel_pub": "2026-06-17",
-  "rel_days": 177,
+  "rel_days": 184,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -199,10 +199,10 @@
    "C++": 8,
    "Shell": 2
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1064,11 +1064,11 @@
   }
  },
  "uncbiag/uniGradICON": {
-  "commit_90d": 5,
-  "commit_7d": 4,
+  "commit_90d": 6,
+  "commit_7d": 1,
   "rel_ver": "v1.0.4",
   "rel_pub": "2025-06-04",
-  "rel_days": 501,
+  "rel_days": 562,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1080,10 +1080,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1368,12 +1368,12 @@
   }
  },
  "zozo-ai-inc/zodiac": {
-  "commit_90d": 158,
-  "commit_7d": 2,
-  "rel_ver": "v1.8.14",
-  "rel_pub": "2026-11-15",
-  "rel_days": 3,
-  "rel_n90": 6,
+  "commit_90d": 139,
+  "commit_7d": 10,
+  "rel_ver": "v1.8.17",
+  "rel_pub": "2026-12-13",
+  "rel_days": 5,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1388,10 +1388,10 @@
    "JavaScript": 1,
    "PowerShell": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

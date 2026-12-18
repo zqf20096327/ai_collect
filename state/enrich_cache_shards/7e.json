@@ -1,10 +1,10 @@
 {
  "agentscope-ai/agentscope": {
-  "commit_7d": 60,
-  "commit_90d": 662,
+  "commit_7d": 83,
+  "commit_90d": 713,
   "rel_ver": "v2.0.13",
   "rel_pub": "2026-12-08",
-  "rel_days": 3,
+  "rel_days": 10,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -18,10 +18,10 @@
    "Dockerfile": 0,
    "Mako": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1001,10 +1001,10 @@
  },
  "martosaur/instructor_lite": {
   "commit_7d": 0,
-  "commit_90d": 10,
+  "commit_90d": 5,
   "rel_ver": "v1.3.0",
   "rel_pub": "2026-07-26",
-  "rel_days": 115,
+  "rel_days": 145,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1016,10 +1016,10 @@
   "lang": {
    "Elixir": 100
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1185,8 +1185,8 @@
   }
  },
  "langchain-ai/paid-media-agent": {
-  "commit_7d": 8,
-  "commit_90d": 80,
+  "commit_7d": 0,
+  "commit_90d": 48,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1201,10 +1201,10 @@
    "Jinja": 2,
    "HTML": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

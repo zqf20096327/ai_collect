@@ -1,11 +1,11 @@
 {
  "google-deepmind/mujoco": {
-  "commit_7d": 182,
-  "commit_90d": 1558,
-  "rel_ver": "4.1.0",
-  "rel_pub": "2026-12-01",
-  "rel_days": 10,
-  "rel_n90": 7,
+  "commit_7d": 162,
+  "commit_90d": 1628,
+  "rel_ver": "4.2.0",
+  "rel_pub": "2026-12-16",
+  "rel_days": 2,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -20,10 +20,10 @@
    "C": 14,
    "C#": 4
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

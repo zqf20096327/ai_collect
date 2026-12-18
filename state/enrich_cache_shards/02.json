@@ -1,10 +1,10 @@
 {
  "deepseek-ai/deepseek-harness": {
-  "commit_7d": 112,
-  "commit_90d": 13512,
-  "rel_ver": "dsh-v0.2.3-alpha.4",
-  "rel_pub": "2026-12-05",
-  "rel_days": 6,
+  "commit_7d": 490,
+  "commit_90d": 13392,
+  "rel_ver": "dsh-v0.3.0-rc.4",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -20,22 +20,22 @@
    "JavaScript": 1,
    "Swift": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "pytorch/pytorch": {
-  "commit_7d": 486,
-  "commit_90d": 5592,
-  "rel_ver": "v2.15.0",
-  "rel_pub": "2026-10-28",
-  "rel_days": 44,
-  "rel_n90": 2,
+  "commit_7d": 439,
+  "commit_90d": 5530,
+  "rel_ver": "v2.16.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 6,
@@ -57,22 +57,22 @@
    "C": 1,
    "Objective-C++": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "1Panel-dev/1Panel": {
-  "commit_7d": 34,
-  "commit_90d": 426,
-  "rel_ver": "v2.6.0",
-  "rel_pub": "2026-12-10",
-  "rel_days": 1,
-  "rel_n90": 9,
+  "commit_7d": 28,
+  "commit_90d": 430,
+  "rel_ver": "v2.6.1",
+  "rel_pub": "2026-12-15",
+  "rel_days": 3,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 16,
@@ -96,10 +96,10 @@
    "Makefile": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -136,12 +136,12 @@
   }
  },
  "NVIDIA/SkillSpector": {
-  "commit_7d": 3,
-  "commit_90d": 2697,
-  "rel_ver": "v2.13.9",
-  "rel_pub": "2026-12-04",
-  "rel_days": 7,
-  "rel_n90": 11,
+  "commit_7d": 378,
+  "commit_90d": 3048,
+  "rel_ver": "v2.14.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 3,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -156,10 +156,10 @@
    "YARA": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -196,11 +196,11 @@
   }
  },
  "SciSharp/LLamaSharp": {
-  "commit_90d": 140,
-  "commit_7d": 19,
+  "commit_90d": 151,
+  "commit_7d": 11,
   "rel_ver": "v0.30.0",
   "rel_pub": "2026-10-17",
-  "rel_days": 55,
+  "rel_days": 62,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -215,10 +215,10 @@
    "HTML": 1,
    "CSS": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1402,11 +1402,11 @@
   }
  },
  "Porabuild/Poracode": {
-  "commit_90d": 1453,
-  "commit_7d": 79,
-  "rel_ver": "v2.0.0-nightly.202611172358",
-  "rel_pub": "2026-11-18",
-  "rel_days": 0,
+  "commit_90d": 1240,
+  "commit_7d": 103,
+  "rel_ver": "v2.0.0-nightly.202612172136",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -1422,10 +1422,10 @@
    "JavaScript": 3,
    "Rust": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1479,8 +1479,8 @@
   }
  },
  "QuantumNovice/awesome-civil-engineering": {
-  "commit_90d": 113,
-  "commit_7d": 12,
+  "commit_90d": 159,
+  "commit_7d": 22,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1491,10 +1491,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019"
@@ -4705,10 +4705,10 @@
   }
  },
  "mifsopo1/MifBlender": {
-  "rel_ver": "v1.4.0",
-  "rel_pub": "2026-11-18",
-  "rel_days": 0,
-  "rel_n90": 2,
+  "rel_ver": "v1.5.6",
+  "rel_pub": "2026-12-15",
+  "rel_days": 3,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4719,9 +4719,9 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261118",
    "contrib": "20261118",
    "lang": "20261118",

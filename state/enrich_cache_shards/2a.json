@@ -112,12 +112,12 @@
   }
  },
  "memgraph/memgraph": {
-  "commit_7d": 23,
-  "commit_90d": 317,
+  "commit_7d": 18,
+  "commit_90d": 312,
   "rel_ver": "v3.14.0",
   "rel_pub": "2026-10-21",
-  "rel_days": 51,
-  "rel_n90": 3,
+  "rel_days": 58,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -132,10 +132,10 @@
    "Gherkin": 4,
    "Shell": 3
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -862,7 +862,7 @@
   "commit_90d": 4,
   "rel_ver": "v1.3.1",
   "rel_pub": "2026-10-01",
-  "rel_days": 48,
+  "rel_days": 78,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -876,10 +876,10 @@
    "Shell": 3,
    "Makefile": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4797,9 +4797,9 @@
    "CSS": 3,
    "Shell": 2
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261118",
    "contrib": "20261118",
    "lang": "20261118",
@@ -4809,8 +4809,8 @@
   "commit_7d": 1
  },
  "kobimusic/dettato": {
-  "rel_ver": null,
-  "rel_none": true,
+  "rel_ver": "v2.0.1",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -4819,16 +4819,20 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261118",
    "contrib": "20261118",
    "lang": "20261118",
    "commit": "20261121"
   },
   "commit_90d": 11,
-  "commit_7d": 11
+  "commit_7d": 11,
+  "rel_pub": "2026-11-28",
+  "rel_days": 20,
+  "rel_n90": 1,
+  "rel_pre": false
  },
  "sanchorelaxo/openclaw-raspberry-installer": {
   "rel_ver": null,

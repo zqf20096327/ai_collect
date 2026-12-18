@@ -63,11 +63,11 @@
   }
  },
  "jeinlee1991/chinese-llm-benchmark": {
-  "commit_90d": 32,
+  "commit_90d": 31,
   "commit_7d": 1,
   "rel_ver": "v5.10",
   "rel_pub": "2026-04-21",
-  "rel_days": 234,
+  "rel_days": 241,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -77,10 +77,10 @@
   "sec_ids": [],
   "contrib_n": 2,
   "lang": {},
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -480,11 +480,11 @@
  "deepsense-ai/ragbits": {
   "commit_90d": 0,
   "commit_7d": 0,
-  "rel_ver": "v1.6.2",
-  "rel_pub": "2026-03-31",
-  "rel_days": 247,
-  "rel_n90": 0,
-  "rel_pre": false,
+  "rel_ver": "v2.0.0rc1",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -498,10 +498,10 @@
    "HTML": 0,
    "CSS": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1520,12 +1520,12 @@
   }
  },
  "ultralytics/llm": {
-  "commit_90d": 4,
-  "commit_7d": 0,
-  "rel_ver": "v0.2.12",
-  "rel_pub": "2026-06-10",
-  "rel_days": 161,
-  "rel_n90": 0,
+  "commit_90d": 7,
+  "commit_7d": 2,
+  "rel_ver": "v0.2.13",
+  "rel_pub": "2026-11-29",
+  "rel_days": 19,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1537,10 +1537,10 @@
    "JavaScript": 97,
    "Python": 3
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1633,11 +1633,11 @@
   }
  },
  "llopresto87/Cypress": {
-  "commit_90d": 390,
-  "commit_7d": 24,
-  "rel_ver": "v8.6.0",
-  "rel_pub": "2026-11-11",
-  "rel_days": 7,
+  "commit_90d": 633,
+  "commit_7d": 18,
+  "rel_ver": "v12.0.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1652,10 +1652,10 @@
    "HTML": 1,
    "TypeScript": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1828,9 +1828,9 @@
   }
  },
  "trefeon/pi-freeflow": {
-  "rel_ver": "v1.47.0",
-  "rel_pub": "2026-11-17",
-  "rel_days": 1,
+  "rel_ver": "v1.50.0",
+  "rel_pub": "2026-12-16",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1843,9 +1843,9 @@
    "TypeScript": 98,
    "JavaScript": 2
   },
-  "enriched_at": "20261125",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
@@ -5733,12 +5733,15 @@
    "HTML": 2,
    "NSIS": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261218",
   "dim_ts": {
    "release": "20261216",
    "security": "20261216",
    "contrib": "20261216",
-   "lang": "20261216"
-  }
+   "lang": "20261216",
+   "commit": "20261218"
+  },
+  "commit_90d": 236,
+  "commit_7d": 236
  }
 }

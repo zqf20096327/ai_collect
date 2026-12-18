@@ -1,10 +1,10 @@
 {
  "paperclipai/paperclip": {
-  "commit_7d": 432,
-  "commit_90d": 4937,
-  "rel_ver": "v2026.1207.0",
-  "rel_pub": "2026-12-08",
-  "rel_days": 3,
+  "commit_7d": 809,
+  "commit_90d": 5629,
+  "rel_ver": "v2026.1214.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 4,
   "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
@@ -29,21 +29,21 @@
    "PLpgSQL": 1,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "vercel/ai": {
-  "commit_7d": 81,
-  "commit_90d": 1577,
-  "rel_ver": "ai@6.0.346",
-  "rel_pub": "2026-12-11",
-  "rel_days": 0,
+  "commit_7d": 129,
+  "commit_90d": 1579,
+  "rel_ver": "ai@7.1.14",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -66,10 +66,10 @@
    "Vue": 0,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1067,12 +1067,12 @@
   }
  },
  "civai-technologies/cursor-agent": {
-  "commit_90d": 6,
-  "commit_7d": 2,
+  "commit_90d": 2,
+  "commit_7d": 0,
   "rel_ver": "v0.1.43",
   "rel_pub": "2026-09-11",
-  "rel_days": 68,
-  "rel_n90": 2,
+  "rel_days": 98,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1084,10 +1084,10 @@
    "Python": 98,
    "Shell": 2
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4612,11 +4612,11 @@
   }
  },
  "guohuiyuan/go-music-dl": {
-  "commit_90d": 93,
-  "commit_7d": 13,
-  "rel_ver": "v1.1.9",
-  "rel_pub": "2026-12-05",
-  "rel_days": 6,
+  "commit_90d": 108,
+  "commit_7d": 21,
+  "rel_ver": "v1.1.10",
+  "rel_pub": "2026-12-15",
+  "rel_days": 3,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -4632,10 +4632,10 @@
    "HTML": 6,
    "Rust": 2
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261120",
    "contrib": "20261120",
    "lang": "20261120"

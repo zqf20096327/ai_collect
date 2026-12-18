@@ -30,11 +30,11 @@
   }
  },
  "yzhao062/pyod": {
-  "commit_7d": 0,
-  "commit_90d": 70,
-  "rel_ver": "v3.6.9",
-  "rel_pub": "2026-11-22",
-  "rel_days": 7,
+  "commit_7d": 24,
+  "commit_90d": 81,
+  "rel_ver": "v3.6.10",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -47,10 +47,10 @@
    "Python": 94,
    "Jupyter Notebook": 6
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261129",
-   "release": "20261129",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -988,10 +988,10 @@
   }
  },
  "Antseed/antseed": {
-  "commit_7d": 585,
-  "commit_90d": 2760,
-  "rel_ver": "v0.2.88",
-  "rel_pub": "2026-11-17",
+  "commit_7d": 294,
+  "commit_90d": 4312,
+  "rel_ver": "cli-v0.1.283",
+  "rel_pub": "2026-12-17",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -1008,10 +1008,10 @@
    "SCSS": 3,
    "CSS": 2
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1049,10 +1049,10 @@
  },
  "merill/msgraph": {
   "commit_7d": 7,
-  "commit_90d": 90,
+  "commit_90d": 89,
   "rel_ver": "v1.0.19",
   "rel_pub": "2026-03-26",
-  "rel_days": 237,
+  "rel_days": 267,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1068,10 +1068,10 @@
    "Shell": 1,
    "PowerShell": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1128,7 +1128,7 @@
  },
  "metaevo-ai/harness-zero": {
   "commit_7d": 0,
-  "commit_90d": 17,
+  "commit_90d": 23,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1142,10 +1142,10 @@
    "Dockerfile": 2,
    "Makefile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1309,10 +1309,10 @@
  "Jueze-2019/dsh-redteam-mode": {
   "commit_7d": 2,
   "commit_90d": 137,
-  "rel_ver": "v0.15.8",
-  "rel_pub": "2026-11-04",
-  "rel_days": 14,
-  "rel_n90": 12,
+  "rel_ver": "v0.16.1",
+  "rel_pub": "2026-11-25",
+  "rel_days": 23,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1324,10 +1324,10 @@
    "JavaScript": 98,
    "Shell": 2
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261218",
   "dim_ts": {
    "commit": "20261120",
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019"

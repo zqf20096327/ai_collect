@@ -1,10 +1,10 @@
 {
  "github/spec-kit": {
-  "commit_7d": 51,
-  "commit_90d": 650,
-  "rel_ver": "v1.5.0",
-  "rel_pub": "2026-12-09",
-  "rel_days": 2,
+  "commit_7d": 30,
+  "commit_90d": 642,
+  "rel_ver": "v1.5.1",
+  "rel_pub": "2026-12-15",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -18,10 +18,10 @@
    "Shell": 1,
    "PowerShell": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -180,8 +180,8 @@
   }
  },
  "xhongc/ai_story": {
-  "commit_90d": 14,
-  "commit_7d": 1,
+  "commit_90d": 11,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -196,10 +196,10 @@
    "CSS": 5,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1483,11 +1483,11 @@
   }
  },
  "flamehaven01/AI-SLOP-Detector": {
-  "commit_90d": 225,
-  "commit_7d": 47,
-  "rel_ver": "v3.16.1",
-  "rel_pub": "2026-11-17",
-  "rel_days": 1,
+  "commit_90d": 420,
+  "commit_7d": 18,
+  "rel_ver": "v3.23.1",
+  "rel_pub": "2026-12-14",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1503,10 +1503,10 @@
    "Batchfile": 0,
    "Rust": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1619,7 +1619,7 @@
   }
  },
  "blendbunjaku/optimaizr": {
-  "rel_ver": "v0.13.1",
+  "rel_ver": "v0.15.0",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -1630,9 +1630,9 @@
    "TypeScript": 66,
    "JavaScript": 34
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
@@ -1640,9 +1640,9 @@
   },
   "commit_90d": 28,
   "commit_7d": 1,
-  "rel_pub": "2026-11-12",
-  "rel_days": 6,
-  "rel_n90": 2,
+  "rel_pub": "2026-12-06",
+  "rel_days": 12,
+  "rel_n90": 4,
   "rel_pre": false
  },
  "trustabl/agent-reliability-analyzer": {
@@ -6037,8 +6037,8 @@
   }
  },
  "jackwener/bilibili-cli": {
-  "commit_90d": 3,
-  "commit_7d": 3,
+  "commit_90d": 6,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -6049,10 +6049,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261210",
    "contrib": "20261210",
    "lang": "20261210"
@@ -6244,6 +6244,29 @@
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
+  }
+ },
+ "tfaehse/DashcamCleaner": {
+  "commit_90d": 7,
+  "commit_7d": 7,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 10,
+  "lang": {
+   "Python": 99,
+   "Dockerfile": 1
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "commit": "20261218",
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

@@ -124,12 +124,12 @@
   }
  },
  "iflytek/astron-agent": {
-  "commit_90d": 42,
-  "commit_7d": 3,
-  "rel_ver": "v2.0.0",
-  "rel_pub": "2026-11-24",
-  "rel_days": 17,
-  "rel_n90": 1,
+  "commit_90d": 43,
+  "commit_7d": 2,
+  "rel_ver": "v2.0.1",
+  "rel_pub": "2026-12-15",
+  "rel_days": 3,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -146,10 +146,10 @@
    "JavaScript": 8,
    "SCSS": 2
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -686,11 +686,11 @@
   "rel_pre": false
  },
  "IBM/lale": {
-  "commit_90d": 14,
-  "commit_7d": 7,
+  "commit_90d": 10,
+  "commit_7d": 0,
   "rel_ver": "v0.9.6",
   "rel_pub": "2026-11-18",
-  "rel_days": 0,
+  "rel_days": 30,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -704,10 +704,10 @@
    "Makefile": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1082,14 +1082,18 @@
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 4,
-  "sec_worst": "critical",
-  "sec_last": "2026-11-04",
+  "sec_n": 30,
+  "sec_worst": "high",
+  "sec_last": "2026-11-27",
   "sec_ids": [
-   "GHSA-2x6x-8r52-pm58(-,low)",
-   "GHSA-qqg9-qv48-j8m8(-,medium)",
-   "GHSA-phrw-3wm4-3xcx(-,critical)",
-   "GHSA-26f3-684h-hpjh(-,high)"
+   "GHSA-9c29-f2f7-5rxc(-,low)",
+   "GHSA-4xrh-4vmh-x56x(-,low)",
+   "GHSA-w9qm-gqpq-76f6(-,low)",
+   "GHSA-wp5p-q684-hp5r(-,low)",
+   "GHSA-p4gh-mjw5-mjvj(-,low)",
+   "GHSA-qq99-q777-7r59(-,medium)",
+   "GHSA-pfjf-63jr-cxvx(-,low)",
+   "GHSA-72r7-6r5c-3pjw(-,medium)"
   ],
   "contrib_n": 9,
   "lang": {
@@ -1099,11 +1103,11 @@
    "Shell": 2,
    "JavaScript": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
    "commit": "20261215",
    "release": "20261215",
-   "security": "20261118",
+   "security": "20261218",
    "contrib": "20261018",
    "lang": "20261018"
   }
@@ -1532,9 +1536,9 @@
   }
  },
  "alamops/agetor": {
-  "rel_ver": "v1.2.1",
-  "rel_pub": "2026-11-16",
-  "rel_days": 2,
+  "rel_ver": "v1.2.4",
+  "rel_pub": "2026-12-05",
+  "rel_days": 13,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1550,9 +1554,9 @@
    "Swift": 0,
    "HTML": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",

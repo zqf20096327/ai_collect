@@ -1,7 +1,7 @@
 {
  "anthropics/claude-plugins-official": {
-  "commit_7d": 139,
-  "commit_90d": 1054,
+  "commit_7d": 23,
+  "commit_90d": 797,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -16,10 +16,10 @@
    "JavaScript": 8,
    "Shell": 3
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1285,11 +1285,11 @@
   }
  },
  "huggingface/doc-builder": {
-  "commit_90d": 82,
-  "commit_7d": 2,
+  "commit_90d": 78,
+  "commit_7d": 1,
   "rel_ver": "v0.6.0",
   "rel_pub": "2026-11-06",
-  "rel_days": 12,
+  "rel_days": 42,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1305,10 +1305,10 @@
    "TypeScript": 2,
    "CSS": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1341,11 +1341,11 @@
   }
  },
  "the-database/traiNNer-redux": {
-  "commit_90d": 42,
-  "commit_7d": 2,
+  "commit_90d": 365,
+  "commit_7d": 100,
   "rel_ver": "onnx-for-benchmarking",
   "rel_pub": "2026-04-08",
-  "rel_days": 224,
+  "rel_days": 254,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1359,10 +1359,10 @@
    "Shell": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1396,8 +1396,8 @@
   }
  },
  "erogol/BlaGPT": {
-  "commit_90d": 72,
-  "commit_7d": 1,
+  "commit_90d": 126,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,

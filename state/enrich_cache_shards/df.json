@@ -1,10 +1,10 @@
 {
  "docmost/docmost": {
-  "commit_7d": 2,
-  "commit_90d": 240,
+  "commit_7d": 25,
+  "commit_90d": 265,
   "rel_ver": "v0.98.1",
   "rel_pub": "2026-12-02",
-  "rel_days": 9,
+  "rel_days": 16,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -29,10 +29,10 @@
    "Dockerfile": 0,
    "HTML": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1402,10 +1402,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1544,11 +1544,11 @@
   }
  },
  "AskTheWay/dsh-auto-memory": {
-  "commit_7d": 6,
-  "commit_90d": 62,
-  "rel_ver": "v1.10.0",
-  "rel_pub": "2026-11-17",
-  "rel_days": 1,
+  "commit_7d": 0,
+  "commit_90d": 68,
+  "rel_ver": "v1.13.0",
+  "rel_pub": "2026-12-04",
+  "rel_days": 14,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1561,10 +1561,10 @@
    "TypeScript": 90,
    "JavaScript": 10
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1800,8 +1800,8 @@
  "Evvvvvvvan/XianYuSmart": {
   "rel_ver": "v2.1.2",
   "rel_pub": "2026-11-11",
-  "rel_days": 7,
-  "rel_n90": 6,
+  "rel_days": 37,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1816,9 +1816,9 @@
    "CSS": 6,
    "HTML": 1
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",

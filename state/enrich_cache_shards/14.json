@@ -1,7 +1,7 @@
 {
  "google/skills": {
-  "commit_7d": 50,
-  "commit_90d": 411,
+  "commit_7d": 56,
+  "commit_90d": 449,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -16,10 +16,10 @@
    "HCL": 3,
    "Go Template": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -267,11 +267,11 @@
   }
  },
  "tmwgsicp/wechat-download-api": {
-  "commit_90d": 1,
+  "commit_90d": 2,
   "commit_7d": 1,
   "rel_ver": "v1.7.0",
   "rel_pub": "2026-07-20",
-  "rel_days": 135,
+  "rel_days": 151,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -287,10 +287,10 @@
    "Batchfile": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1019,11 +1019,11 @@
   }
  },
  "1661169091kiwi/Knote": {
-  "commit_90d": 110,
-  "commit_7d": 5,
-  "rel_ver": "v1.1.102",
-  "rel_pub": "2026-11-16",
-  "rel_days": 2,
+  "commit_90d": 83,
+  "commit_7d": 0,
+  "rel_ver": "v1.1.105",
+  "rel_pub": "2026-11-23",
+  "rel_days": 25,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1039,10 +1039,10 @@
    "C#": 2,
    "CSS": 2
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

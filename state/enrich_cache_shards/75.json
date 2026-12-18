@@ -30,11 +30,11 @@
   }
  },
  "InsForge/InsForge": {
-  "commit_7d": 6,
+  "commit_7d": 1,
   "commit_90d": 76,
   "rel_ver": "v2.3.5",
   "rel_pub": "2026-10-23",
-  "rel_days": 49,
+  "rel_days": 56,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -50,10 +50,10 @@
    "JavaScript": 0,
    "CSS": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -110,11 +110,11 @@
   }
  },
  "opengeos/segment-geospatial": {
-  "commit_7d": 1,
-  "commit_90d": 22,
+  "commit_7d": 3,
+  "commit_90d": 25,
   "rel_ver": "v1.6.0",
   "rel_pub": "2026-11-28",
-  "rel_days": 13,
+  "rel_days": 20,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -129,10 +129,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1042,12 +1042,12 @@
   }
  },
  "SapienXai/AgentOS": {
-  "commit_7d": 1,
-  "commit_90d": 469,
-  "rel_ver": "agentos-v0.8.0",
-  "rel_pub": "2026-09-14",
-  "rel_days": 65,
-  "rel_n90": 3,
+  "commit_7d": 33,
+  "commit_90d": 397,
+  "rel_ver": "agentos-v0.11.1",
+  "rel_pub": "2026-12-02",
+  "rel_days": 16,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1062,22 +1062,22 @@
    "Rust": 0,
    "HTML": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "jasoncheng7115/jt-ipam": {
-  "commit_7d": 4,
-  "commit_90d": 181,
-  "rel_ver": "guacd-1.6.1-pre.d9ec474-4",
-  "rel_pub": "2026-10-23",
-  "rel_days": 26,
-  "rel_n90": 2,
+  "commit_7d": 10,
+  "commit_90d": 145,
+  "rel_ver": "v1.0.30",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1092,10 +1092,10 @@
    "Shell": 2,
    "PowerShell": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5556,6 +5556,39 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "mynaparrot/plugNmeet": {
+  "commit_90d": 140,
+  "commit_7d": 19,
+  "rel_ver": "v2.5.7",
+  "rel_pub": "2026-11-03",
+  "rel_days": 45,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 4,
+  "sec_worst": "high",
+  "sec_last": "2026-11-07",
+  "sec_ids": [
+   "GHSA-2fr7-jpj5-gwpr(-,medium)",
+   "GHSA-vh7g-m2p2-6r9x(-,medium)",
+   "GHSA-9px7-66rq-fv45(-,high)",
+   "GHSA-7769-q3c6-fv9v(-,medium)"
+  ],
+  "contrib_n": 6,
+  "lang": {
+   "Go": 99,
+   "Shell": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261218",
+  "dim_ts": {
+   "commit": "20261218",
+   "release": "20261218",
+   "security": "20261218",
+   "contrib": "20261218",
+   "lang": "20261218"
   }
  }
 }

@@ -1,10 +1,10 @@
 {
  "bytedance/deer-flow": {
-  "commit_7d": 97,
-  "commit_90d": 2045,
+  "commit_7d": 147,
+  "commit_90d": 2052,
   "rel_ver": "v2.2.0",
   "rel_pub": "2026-11-04",
-  "rel_days": 37,
+  "rel_days": 44,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -20,22 +20,22 @@
    "Shell": 0,
    "HTML": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "serengil/deepface": {
-  "commit_7d": 13,
+  "commit_7d": 3,
   "commit_90d": 118,
   "rel_ver": "v0.0.106",
   "rel_pub": "2026-12-10",
-  "rel_days": 1,
-  "rel_n90": 6,
+  "rel_days": 8,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -49,21 +49,21 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "alibaba/MNN": {
-  "commit_7d": 12,
-  "commit_90d": 230,
+  "commit_7d": 8,
+  "commit_90d": 215,
   "rel_ver": "3.6.2",
   "rel_pub": "2026-10-29",
-  "rel_days": 43,
+  "rel_days": 50,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -79,20 +79,20 @@
    "Kotlin": 2,
    "Assembly": 2
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "paradedb/paradedb": {
-  "commit_7d": 85,
-  "commit_90d": 735,
-  "rel_ver": "v0.27.2",
-  "rel_pub": "2026-12-10",
+  "commit_7d": 66,
+  "commit_90d": 751,
+  "rel_ver": "v0.28.2",
+  "rel_pub": "2026-12-17",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -109,10 +109,10 @@
    "Nix": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -173,11 +173,11 @@
   }
  },
  "bytebase/dbhub": {
-  "commit_7d": 19,
-  "commit_90d": 181,
+  "commit_7d": 6,
+  "commit_90d": 178,
   "rel_ver": "v2.2.0",
   "rel_pub": "2026-12-10",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -197,10 +197,10 @@
    "Dockerfile": 0,
    "HTML": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1377,11 +1377,11 @@
   }
  },
  "MiaoWuNYA/rikkahub-sillytavern-android": {
-  "commit_7d": 64,
-  "commit_90d": 1132,
-  "rel_ver": "v3.2.0-huadeng",
-  "rel_pub": "2026-11-16",
-  "rel_days": 2,
+  "commit_7d": 10,
+  "commit_90d": 828,
+  "rel_ver": "v3.3.1-huadeng",
+  "rel_pub": "2026-11-22",
+  "rel_days": 26,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1397,10 +1397,10 @@
    "Java": 2,
    "JavaScript": 2
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019"
@@ -4951,11 +4951,11 @@
   }
  },
  "JosssphZhou/poki": {
-  "commit_90d": 3045,
-  "commit_7d": 82,
+  "commit_90d": 3046,
+  "commit_7d": 1,
   "rel_ver": "ios-prealpha-latest",
   "rel_pub": "2026-11-08",
-  "rel_days": 33,
+  "rel_days": 40,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -4971,10 +4971,10 @@
    "Objective-C": 3,
    "TypeScript": 1
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261120",
    "contrib": "20261120",
    "lang": "20261120"

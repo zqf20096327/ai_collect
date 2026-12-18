@@ -1,10 +1,10 @@
 {
  "danielmiessler/Fabric": {
-  "commit_7d": 35,
-  "commit_90d": 707,
-  "rel_ver": "v1.4.596",
-  "rel_pub": "2026-12-09",
-  "rel_days": 2,
+  "commit_7d": 75,
+  "commit_90d": 794,
+  "rel_ver": "v1.4.612",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -24,10 +24,10 @@
    "Python": 5,
    "Shell": 3
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -72,11 +72,11 @@
   }
  },
  "mindee/doctr": {
-  "commit_7d": 18,
-  "commit_90d": 119,
+  "commit_7d": 10,
+  "commit_90d": 128,
   "rel_ver": "v1.2.0",
   "rel_pub": "2026-11-24",
-  "rel_days": 17,
+  "rel_days": 24,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -90,10 +90,10 @@
    "Dockerfile": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -991,12 +991,12 @@
   }
  },
  "Future-House/ldp": {
-  "commit_7d": 2,
-  "commit_90d": 16,
-  "rel_ver": "v1.11.0",
-  "rel_pub": "2026-11-10",
-  "rel_days": 8,
-  "rel_n90": 5,
+  "commit_7d": 1,
+  "commit_90d": 24,
+  "rel_ver": "v1.12.1",
+  "rel_pub": "2026-12-14",
+  "rel_days": 4,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1010,10 +1010,10 @@
    "Jinja": 3,
    "TeX": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

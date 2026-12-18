@@ -59,12 +59,12 @@
   }
  },
  "OpenNMT/CTranslate2": {
-  "commit_90d": 69,
-  "commit_7d": 7,
-  "rel_ver": "v4.9.2",
-  "rel_pub": "2026-12-04",
-  "rel_days": 7,
-  "rel_n90": 6,
+  "commit_90d": 107,
+  "commit_7d": 38,
+  "rel_ver": "v4.9.4",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -79,18 +79,18 @@
    "CMake": 1,
    "Shell": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "SamurAIGPT/llm-wiki-agent": {
-  "commit_90d": 14,
-  "commit_7d": 1,
+  "commit_90d": 16,
+  "commit_7d": 4,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -101,10 +101,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -141,11 +141,11 @@
   }
  },
  "jnMetaCode/agency-orchestrator": {
-  "commit_90d": 180,
-  "commit_7d": 3,
+  "commit_90d": 152,
+  "commit_7d": 1,
   "rel_ver": "desktop-v0.4.16",
   "rel_pub": "2026-12-03",
-  "rel_days": 5,
+  "rel_days": 15,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -161,10 +161,10 @@
    "Shell": 2,
    "CSS": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261208",
-   "release": "20261208",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1184,8 +1184,8 @@
   }
  },
  "mongodb-developer/genai-devday-notebooks": {
-  "commit_90d": 42,
-  "commit_7d": 0,
+  "commit_90d": 21,
+  "commit_7d": 8,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1198,10 +1198,10 @@
    "Python": 2,
    "Shell": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1254,8 +1254,8 @@
   }
  },
  "vahapogut/antigravity-add-model": {
-  "rel_ver": null,
-  "rel_none": true,
+  "rel_ver": "v2.2.0",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -1268,16 +1268,20 @@
    "CSS": 1,
    "PowerShell": 0
   },
-  "enriched_at": "20261129",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
    "commit": "20261129"
   },
   "commit_90d": 104,
-  "commit_7d": 9
+  "commit_7d": 9,
+  "rel_pub": "2026-12-15",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false
  },
  "P-Slark/MiniGPT": {
   "rel_ver": null,

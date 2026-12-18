@@ -26,12 +26,12 @@
   }
  },
  "TykTechnologies/tyk": {
-  "commit_7d": 13,
-  "commit_90d": 89,
-  "rel_ver": "v5.8.20",
-  "rel_pub": "2026-11-06",
-  "rel_days": 35,
-  "rel_n90": 7,
+  "commit_7d": 17,
+  "commit_90d": 101,
+  "rel_ver": "v5.13.9",
+  "rel_pub": "2026-12-17",
+  "rel_days": 1,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -46,10 +46,10 @@
    "JavaScript": 0,
    "Java": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -239,8 +239,8 @@
   }
  },
  "MicrosoftDocs/mcp": {
-  "commit_90d": 1,
-  "commit_7d": 0,
+  "commit_90d": 3,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -252,10 +252,10 @@
    "TypeScript": 85,
    "PowerShell": 15
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

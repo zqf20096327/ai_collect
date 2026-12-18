@@ -83,12 +83,12 @@
   }
  },
  "NVIDIA/DALI": {
-  "commit_7d": 7,
-  "commit_90d": 168,
-  "rel_ver": "v2.4.0",
-  "rel_pub": "2026-10-26",
-  "rel_days": 46,
-  "rel_n90": 1,
+  "commit_7d": 15,
+  "commit_90d": 172,
+  "rel_ver": "v2.5.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 4,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -103,10 +103,10 @@
    "CMake": 2,
    "C": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -983,12 +983,12 @@
   }
  },
  "decionis/docker": {
-  "commit_7d": 0,
-  "commit_90d": 80,
+  "commit_7d": 29,
+  "commit_90d": 29,
   "rel_ver": "cli-v0.1.0",
   "rel_pub": "2026-08-18",
-  "rel_days": 61,
-  "rel_n90": 1,
+  "rel_days": 122,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1003,10 +1003,10 @@
    "Dockerfile": 2,
    "Shell": 1
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1055,11 +1055,11 @@
   }
  },
  "deepnoodle-ai/dive": {
-  "commit_7d": 10,
-  "commit_90d": 81,
-  "rel_ver": "v1.45.0",
-  "rel_pub": "2026-11-17",
-  "rel_days": 1,
+  "commit_7d": 0,
+  "commit_90d": 67,
+  "rel_ver": "v1.46.0",
+  "rel_pub": "2026-11-19",
+  "rel_days": 29,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1074,10 +1074,10 @@
    "Makefile": 0,
    "Go Template": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1100,21 +1100,21 @@
    "EJS": 0,
    "SCSS": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "avirtual/clodex": {
-  "commit_7d": 393,
-  "commit_90d": 8160,
-  "rel_ver": "v5.188.3",
-  "rel_pub": "2026-11-17",
-  "rel_days": 1,
+  "commit_7d": 568,
+  "commit_90d": 7055,
+  "rel_ver": "v5.252.1",
+  "rel_pub": "2026-12-18",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1130,21 +1130,21 @@
    "Shell": 1,
    "Python": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "devsy-org/devsy": {
-  "commit_7d": 18,
-  "commit_90d": 609,
+  "commit_7d": 1,
+  "commit_90d": 969,
   "rel_ver": "v1.27.1",
   "rel_pub": "2026-11-16",
-  "rel_days": 2,
+  "rel_days": 32,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1160,21 +1160,21 @@
    "MDX": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   }
  },
  "ceilf6/FrontAgent": {
-  "commit_7d": 11,
-  "commit_90d": 13,
+  "commit_7d": 2,
+  "commit_90d": 16,
   "rel_ver": "v2.2.0",
   "rel_pub": "2026-07-30",
-  "rel_days": 111,
+  "rel_days": 141,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1190,10 +1190,10 @@
    "CSS": 1,
    "HTML": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -3111,16 +3111,16 @@
    "JavaScript": 1,
    "CSS": 0
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261218",
   "dim_ts": {
    "release": "20261210",
    "security": "20261023",
    "contrib": "20261023",
    "lang": "20261023",
-   "commit": "20261118"
+   "commit": "20261218"
   },
-  "commit_90d": 350,
-  "commit_7d": 5
+  "commit_90d": 77,
+  "commit_7d": 2
  },
  "frankluise5220/ComfyUI-Lorahelper": {
   "rel_ver": null,

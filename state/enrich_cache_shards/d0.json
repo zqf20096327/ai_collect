@@ -1,10 +1,10 @@
 {
  "openai/codex-security": {
-  "commit_7d": 614,
-  "commit_90d": 2228,
-  "rel_ver": "npm-v0.13.0",
-  "rel_pub": "2026-12-10",
-  "rel_days": 1,
+  "commit_7d": 255,
+  "commit_90d": 2439,
+  "rel_ver": "npm-v0.14.1",
+  "rel_pub": "2026-12-16",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "Rust": 0,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -52,11 +52,11 @@
   }
  },
  "Giskard-AI/giskard-oss": {
-  "commit_90d": 92,
-  "commit_7d": 9,
+  "commit_90d": 104,
+  "commit_7d": 15,
   "rel_ver": "giskard-scan/v1.0.2",
   "rel_pub": "2026-11-16",
-  "rel_days": 25,
+  "rel_days": 32,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -75,10 +75,10 @@
    "Jinja": 4,
    "Makefile": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -592,11 +592,11 @@
   }
  },
  "StanfordSpezi/SpeziLLM": {
-  "commit_90d": 2,
-  "commit_7d": 0,
+  "commit_90d": 5,
+  "commit_7d": 5,
   "rel_ver": "0.13.8",
   "rel_pub": "2026-04-04",
-  "rel_days": 228,
+  "rel_days": 258,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -612,10 +612,10 @@
    "Dockerfile": 1,
    "Shell": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -918,8 +918,8 @@
   }
  },
  "lucidrains/x-jepa": {
-  "commit_90d": 15,
-  "commit_7d": 0,
+  "commit_90d": 18,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -930,10 +930,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

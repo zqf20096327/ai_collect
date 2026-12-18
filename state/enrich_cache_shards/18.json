@@ -132,8 +132,8 @@
   }
  },
  "langchain-ai/chat-langchain": {
-  "commit_90d": 151,
-  "commit_7d": 9,
+  "commit_90d": 161,
+  "commit_7d": 12,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -148,10 +148,10 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -211,8 +211,8 @@
   }
  },
  "dtyq/magic": {
-  "commit_90d": 5374,
-  "commit_7d": 637,
+  "commit_90d": 2077,
+  "commit_7d": 4,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -227,10 +227,10 @@
    "Go": 7,
    "JavaScript": 5
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261026",
-   "release": "20261026",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -267,11 +267,11 @@
   }
  },
  "oracle-devrel/oracle-ai-developer-hub": {
-  "commit_90d": 149,
-  "commit_7d": 4,
+  "commit_90d": 140,
+  "commit_7d": 0,
   "rel_ver": "OCW24",
   "rel_pub": "2024-11-19",
-  "rel_days": 752,
+  "rel_days": 759,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -287,10 +287,10 @@
    "Go": 3,
    "JavaScript": 3
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1064,11 +1064,11 @@
   }
  },
  "microsoft/agentic-applications-for-unified-data-foundation-solution-accelerator": {
-  "commit_90d": 57,
-  "commit_7d": 3,
+  "commit_90d": 32,
+  "commit_7d": 0,
   "rel_ver": "v1.25.4",
   "rel_pub": "2026-06-08",
-  "rel_days": 163,
+  "rel_days": 193,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1084,10 +1084,10 @@
    "TypeScript": 9,
    "PowerShell": 4
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1119,11 +1119,11 @@
   }
  },
  "mooch443/trex": {
-  "commit_90d": 0,
+  "commit_90d": 128,
   "commit_7d": 0,
   "rel_ver": "v2.0.1",
   "rel_pub": "2026-05-29",
-  "rel_days": 173,
+  "rel_days": 203,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1139,10 +1139,10 @@
    "C": 6,
    "CMake": 2
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

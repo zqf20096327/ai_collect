@@ -60,11 +60,11 @@
   }
  },
  "espnet/espnet": {
-  "commit_7d": 165,
-  "commit_90d": 2616,
+  "commit_7d": 53,
+  "commit_90d": 2547,
   "rel_ver": "v.202612.post1",
   "rel_pub": "2026-12-08",
-  "rel_days": 3,
+  "rel_days": 10,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -85,10 +85,10 @@
    "MATLAB": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -254,11 +254,11 @@
   }
  },
  "code-yeongyu/lazycodex": {
-  "commit_90d": 120,
-  "commit_7d": 4,
-  "rel_ver": "v5.1.101",
-  "rel_pub": "2026-12-06",
-  "rel_days": 5,
+  "commit_90d": 138,
+  "commit_7d": 34,
+  "rel_ver": "v5.1.146",
+  "rel_pub": "2026-12-18",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -274,10 +274,10 @@
    "Shell": 1,
    "CSS": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1656,12 +1656,12 @@
   }
  },
  "VkRainB/ccMesh": {
-  "commit_90d": 182,
+  "commit_90d": 86,
   "commit_7d": 0,
-  "rel_ver": "v0.2.11",
-  "rel_pub": "2026-10-26",
-  "rel_days": 23,
-  "rel_n90": 8,
+  "rel_ver": "v0.2.12",
+  "rel_pub": "2026-11-24",
+  "rel_days": 24,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1676,10 +1676,10 @@
    "Vue": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1740,11 +1740,11 @@
   }
  },
  "Vasallo94/ObsidianRAG": {
-  "commit_90d": 1,
-  "commit_7d": 1,
+  "commit_90d": 4,
+  "commit_7d": 0,
   "rel_ver": "plugin-v4.0.1",
   "rel_pub": "2026-08-03",
-  "rel_days": 107,
+  "rel_days": 137,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1760,10 +1760,10 @@
    "JavaScript": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261218",
+   "release": "20261218",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1978,9 +1978,9 @@
   "sec_ids": [],
   "contrib_n": 16,
   "lang": {},
-  "enriched_at": "20261125",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
@@ -2001,9 +2001,9 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
@@ -5573,8 +5573,8 @@
  "Axia-Growth/OperationKit": {
   "rel_ver": "v0.1.1",
   "rel_pub": "2026-08-30",
-  "rel_days": 80,
-  "rel_n90": 2,
+  "rel_days": 110,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5589,9 +5589,9 @@
    "CSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261218",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261218",
    "security": "20261118",
    "contrib": "20261118",
    "lang": "20261118",
